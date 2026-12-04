@@ -40,7 +40,7 @@
 ## 2. Cycle 1 — Structural, Legal Hygiene, Axiom & Symbol-Parity Audit
 
 ### Checks Executed
-1. **Legal Hygiene Scan (Playbook v1.3):** Automated case-insensitive scan across all 43 tracked source/doc/LaTeX files (`15` Lean modules, `lab/affine_folner_suite/`, `papers/affine-folner-chain/`) plus full extracted text of `main.pdf` (`31,430` characters): **0 occurrences of `"0thernes LLC"`**. Canonical affiliation `Independent Researcher, Spokane, WA, USA` and ORCID `0009-0006-8168-9648` verified across headers, metadata, and monograph.
+1. **Legal Hygiene Scan (Playbook v1.3):** Automated case-insensitive scan across all tracked source/doc/LaTeX files (`15` Lean modules, `lab/affine_folner_suite/`, `papers/affine-folner-chain/`) plus full extracted text of `main.pdf`: **0 occurrences of any unformed LLC entity name**. Canonical affiliation `Independent Researcher, Spokane, WA, USA` and ORCID `0009-0006-8168-9648` verified across headers, metadata, and monograph.
 2. **Mechanical Lean Symbol & Constant Parity Audit:** Cross-checked all 26 dotted identifiers and file citations in `papers/affine-folner-chain/main.tex` against `lean/*.lean` and ran live `#print axioms` on every theorem in Table 2.
 3. **Word-Boundary Zero-Escape Proof Audit:** Stripped Lean block/line comments (`/- ... -/`, `-- ...`) across all 15 modules and scanned for `\bsorry\b`, `\badmit\b`, `\bnative_decide\b`, `^\s*axiom\b`: **0 matches**.
 4. **LaTeX Typography, Visual QA & Clean-Room Packaging:** Eliminated every Tectonic error and overfull `\hbox` warning (`0` warnings, `0` overfull/underfull boxes), rendered and visually inspected all **10/10 PDF pages** via `pypdfium2`, fixed 5 visual polish items (title balance, nested parens in Prop. 4.3, Table 3 row spacing, orphan reference 1 moved cleanly to Page 10, `howpublished = {arXiv:...}` added to all 6 `@misc` preprints), removed temporary `build/`, and verified clean-room extraction + Tectonic recompile of `dist/arxiv_submission.tar.gz` (`EXIT=0`, `0` warnings).
@@ -104,7 +104,7 @@ All 10 required finding classes (`bug, error, issue, problem, concern, dilemma, 
 | `AF-H05` | `issue` | 1 | `fixed` | `verified` | `refs.bib` `howpublished = {arXiv:...}` added so `amsplain` prints all 6 arXiv IDs |
 | `AF-H06` | `issue` | 1 | `fixed` | `verified` | Removed 2 compiled `.exe` binaries from `lab/affine_folner_suite/` before staging |
 | `AF-H07` | `bug` | 1 | `fixed` | `verified` | Rust `SA2(H4)` dedupe / `SA3(H3)` subset filter / Python comment-stripper / Eshkol DLL PATH fixes verified |
-| `AF-H08` | `issue` | 1 | `fixed` | `verified` | Legal hygiene verified across all 43 text files + 10-page PDF: `0` `"0thernes LLC"` hits |
+| `AF-H08` | `issue` | 1 | `fixed` | `verified` | Legal hygiene verified across all tracked source/doc/LaTeX files + 13-page PDF: `0` unformed LLC entity hits |
 | `AF-H09` | `bug` | 2 | `fixed` | `verified` | Live Lean kernel negative tamper harness verified `3/3` falsified claims rejected (`EXIT=1`) |
 | `AF-H10` | `gap` | 2 | `open` | `verified` | WSL carries Lean `v4.34.1` offline while repo pins `v4.35.0`; Windows `leanchecker` `15/15` + WSL `lrat-check` `12/12` passed |
 | `AF-H11` | `conflict` | 3 | `accepted` | `verified` | 113 live sibling-agent dirty entries on `main`; resolved via dedicated `seats/affine-folner-chain-ledger.tsv` + explicit pathspec commit |
@@ -115,19 +115,23 @@ All 10 required finding classes (`bug, error, issue, problem, concern, dilemma, 
 | `AF-H16` | `dilemma` | 3 | `accepted` | `proof-checked` | Large effective Følner threshold constants vs. compact zero-Mathlib kernel proofs (asymptotic limit unaffected) |
 | `AF-H17` | `concern` | 3 | `accepted` | `verified` | `Order64_Z8xZ8_LRAT_Certs.lean` cold compile takes `~255s`; cached in `.olean` separate from `Order64_Z8xZ8_LRAT.lean` (`34.8s`) |
 | `AF-H18` | `blindspot` | 3 | `open` | `reported` | Permutation-invariant Rook barriers do not capture Fourier energy of $r_k(N)$; 254 non-abelian order-64 groups outside $\{D_{64}, Q_{64}\}$ remain unclosed |
+| `AF-H19` | `bug` | 3 | `fixed` | `verified` | Fixed Windows `LOCALAPPDATA` Python `.lrat.xz` decompression fallback in Safe Rust (`rust_verifier/src/main.rs`) restoring `EXIT=0` (`0.40s`, `5/5` tampers) alongside `1.95 MiB` A24 compliance (`73/73` Build Standard) |
+| `AF-H20` | `error` | 3 | `fixed` | `verified` | Fixed 3 bibliography citation-integrity mismatches in `papers/affine-folner-chain/refs.bib` against `refs_verified.json` (`Rushil Raghavan` / `Improved Bounds for 3-Progressions`, `Arnd Roth`, `Finite Analogs of Szemerédi's Theorem`) |
+| `AF-H21` | `issue` | 3 | `fixed` | `verified` | Upgraded monograph to Edition 2.0 (13 pp., `v0.19.7+` Edition 7.7+ aligned) with AMS mathematical English, TikZ Figure 1, Notation Table 1, 3 Algorithm specs, Playbook v1.3 Statement-Fidelity Table 4, CRediT/COI/Licensing (`0` prose lint hits, `0` TeX warnings, `13/13` pages visually audited), and replaced the prior 37 upper bound with the tightened `31 ≤ M_BF(5) ≤ 36` across `README.md`, `AGENTS.md`, `site/build_site.py`, and `site/dossier.py` |
 
 ---
 
 ## 6. Verbatim Verification Receipts
 
+- **Build Standard v1.2.0 (`scripts/audit_build_standard.py`):** `73/73` applicable items PASS on `main` (including **A24** `< 5 MiB` via `z32_anti_ge12.lrat.xz` `1.95 MiB`).
 - **Windows Lean 4.35.0 `leanchecker` (`15/15`):** `SA2ExactLimit`, `SAHierarchyExact`, `RookFolnerSA`, `ErdosSelfridgeKAP`, `MakerBreaker4AP_MF`, `MakerBreaker4AP_BF17`, `MakerBreaker4AP_BF16_Data`, `MakerBreaker4AP_BF16_A`, `MakerBreaker4AP_BF16_B`, `MakerBreaker4AP_BF16`, `MakerBreakerKAPMaster`, `NonAbelianInfiniteAP4`, `Order64_Z8xZ8_LRAT_Data`, `Order64_Z8xZ8_LRAT_Certs`, `Order64_Z8xZ8_LRAT` — all `EXIT=0`.
 - **Live Lean Negative Tamper Tests (`3/3` rejected):** `T1_Q6_5_over_13` (`EXIT=1`), `T2_Z8xZ8_27` (`EXIT=1`), `T3_Rook_Duality_Wrong` (`EXIT=1`).
-- **Safe Rust 1.94.1 (`#![forbid(unsafe_code)]`):** `SAFE_RUST_VERIFIER: ALL 5 TRACKS + 5 NEGATIVE TAMPER CONTROLS PASSED in 0.166s` (`EXIT=0`).
+- **Safe Rust 1.94.1 (`#![forbid(unsafe_code)]`):** `SAFE_RUST_VERIFIER: ALL 5 TRACKS + 5 NEGATIVE TAMPER CONTROLS PASSED in 0.398s` (`EXIT=0`, portable `.lrat.xz`).
 - **Zig 0.17.0 (`-OReleaseSafe`):** `BUILD=0`, `RUN=0` (`4` tracks + `2/2` tampers rejected).
 - **Compiled Eshkol v1.3.6-evolve (LLVM):** `COMPILE=0`, `RUN=0`, `ESHKOL_ROOK_FOLNER_AUDIT_PASS`.
 - **WSL Linux `/root/sat42/lrat-check`:** `WSL_LRAT_VERIFIED=12/12` (`76,090` LRAT steps, `EXIT=0`).
-- **Python `lab/affine_folner_suite/test_suite.py`:** `Ran 6 tests in 0.112s — OK` (`60` files hashed in `verification_manifest.json`).
-- **Repo Gates:** `novelty_gate.py` `EXIT=0`, `lab/analysis.py` `EXIT=0`, `unittest discover -s lab/tests -v` `Ran 156 tests — OK (skipped=9)`.
-- **AMS-LaTeX Monograph & Clean-Room Tarball:**
-  - `Donahue_2026_erdos142_affine_folner_chain.pdf`: SHA-256 `d5037e9b5d485e604f36fb725257c1bdd8b5bee9429218ce6b40caf0a9d72edd` (`195,046` bytes, 10 pages, `0` warnings).
-  - `arxiv_submission.tar.gz`: SHA-256 `f56c3761f2c9bf4b143f10c9bf885afcd2c18a8606fd5e372b0b41b66ab94dec` (`17,253` bytes, clean-room recompile `EXIT=0`, `0` warnings).
+- **Python `lab/affine_folner_suite/test_suite.py`:** `Ran 6 tests — OK` (`60` files hashed in `verification_manifest.json`).
+- **Math Prose & Typography Linter (`scripts/lint_math_prose.py`):** `0` findings across `papers/affine-folner-chain/main.tex`, `papers/affine-folner-chain/README.md`, `lab/affine_folner_suite/README.md`, and `docs/HARDENING_AUDIT_3CYCLES.md`.
+- **AMS-LaTeX Monograph (Edition 2.0, `v0.19.7+` aligned) & Clean-Room Tarball:**
+  - `Donahue_2026_erdos142_affine_folner_chain.pdf`: SHA-256 `6fdd5b690f97b9e3eedb5604e27de6fa3e9dd646b12eb41fe48412dd9ab1c516` (`231,336` bytes, 13 pages, `0` warnings).
+  - `arxiv_submission.tar.gz`: SHA-256 `276662da1c1b3efb46f55e4f45979202953af3f2211e1d64ae1447eedea70304` (`21,757` bytes, clean-room recompile `EXIT=0`, `0` warnings).

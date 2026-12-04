@@ -829,7 +829,17 @@ fn read_lrat_text(path: &Path) -> Result<String, String> {
         cmds.push(("xz".into(), vec!["-dc".into(), xz_str.clone()]));
         cmds.push(("python3".into(), vec!["-c".into(), py_one.clone(), xz_str.clone()]));
         cmds.push(("python".into(), vec!["-c".into(), py_one.clone(), xz_str.clone()]));
-        cmds.push(("py".into(), vec!["-3".into(), "-c".into(), py_one, xz_str]));
+        cmds.push(("py".into(), vec!["-3".into(), "-c".into(), py_one.clone(), xz_str.clone()]));
+        if let Ok(local_app) = std::env::var("LOCALAPPDATA") {
+            for ver in ["Python312", "Python313", "Python311"] {
+                let cand = PathBuf::from(&local_app).join("Programs").join("Python").join(ver).join("python.exe");
+                if cand.is_file() {
+                    if let Some(s) = cand.to_str() {
+                        cmds.push((s.to_string(), vec!["-c".into(), py_one.clone(), xz_str.clone()]));
+                    }
+                }
+            }
+        }
         for (prog, args) in cmds {
             if let Ok(out) = std::process::Command::new(&prog).args(&args).output() {
                 if out.status.success() {

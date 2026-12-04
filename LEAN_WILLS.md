@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 181 rows
+## bound - 182 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -128,6 +128,7 @@ side by side instead of one being merged away.
 | CDXSAT2B | finite saturation |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: ATLAS.md §8.1; papers/suite/ERRATA-2026-12-01.md |
 | CDX54B | finite upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Cutoff27Period54.lean: period54_cap; lab/cutoff27-period54/README.md; AST427PER; priority: unverified |
 | B046 | identity |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/out/results.json state_identity |
+| AG20B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre2LinearBarrier.lean; lean/VerifyLinearL2Axioms.lean; lab/q7_linear_l2/verify_q7_linear.py; lab/q7_linear_l2/q7_linear_l2_report.json; NW18B5; doi:10.1137/S1052623400366802; priority: unverified |
 | ASB01 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A2 |
 | B008 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
 | B009 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
@@ -364,7 +365,7 @@ side by side instead of one being merged away.
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 
-## finding - 669 rows, 387 marked open
+## finding - 670 rows, 387 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -675,6 +676,7 @@ side by side instead of one being merged away.
 | AG03 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | Target exact closure of beta_5(25) inside [5/9, 11/18]. |
 | AG04 | gap | Counting | fixed | computer-assisted | FINDINGS.tsv | Maintain multi-language verification on future r_3 jump points past N = 104. |
 | AG05 | gap | Unusual | fixed | computer-assisted | FINDINGS.tsv | Keep LRAT receipt archived as an independent non-algebraic cross-check. |
+| AG20F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Determine whether degree-6 SoS (Order-3 Lasserre L_3(H_3(N))) stays Omega(N) or drops to o(N), and complete external MathSciNet/zbMATH screening plus human referee review of papers/journal/. |
 | AGAPMEM | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Sharpness concerns contiguous suffix length. Other representations may compress the states. |
 | AHEIS3 | gap | Unknown | open | computer-assisted | FINDINGS.tsv | AHB03 and AHEIS4 give the sharper literature interval. Exact value remains unresolved here. |
 | AIMAX | gap | Unknown | accepted | proof-checked | FINDINGS.tsv | The asymptotic formula for fixed k at least three remains open. |
@@ -4395,8 +4397,8 @@ Colliding identifiers: **118**.
 | close | 737 |
 | other | 315 |
 | resolve | 296 |
+| replay | 283 |
 | correct | 282 |
-| replay | 282 |
 | apply | 208 |
 | check | 182 |
 | address | 152 |
@@ -4411,7 +4413,7 @@ Colliding identifiers: **118**.
 | record | 21 |
 | reconcile | 19 |
 | retain | 17 |
-| determine | 15 |
+| determine | 16 |
 | re-derive | 15 |
 | state | 15 |
 | use | 15 |
@@ -4458,5 +4460,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4144**.
+Total rows with a stated lean will: **4146**.
 

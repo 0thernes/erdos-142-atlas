@@ -1,0 +1,233 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={The Exact 3-Cap Number of AG(3,5) and the Modulus-Five Heisenberg Group: m3(AG(3,5)) = alpha4(H5) = 42}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Exact $3$-Cap Number $m_3(\AG(3,5)) = \alpha_4(H_5) = 42$]{The Exact $3$-Cap Number of $\AG(3,5)$ and the Modulus-Five Heisenberg Group: $m_3(\AG(3,5)) = \alpha_4(H_5) = 42$}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and dual C++20/Rust exhaustive pencil verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 51E21, 05B25; Secondary 11B25, 20D60, 68V15}
+\keywords{multiple caps, affine space $\AG(3,5)$, Heisenberg group $H_5$, $4$-term arithmetic progressions, Edel--Landjev bound, Lean~4}
+
+\begin{abstract}
+Let $m_3(\AG(3,5))$ denote the maximum size of a $(k; 3)$-cap in the $3$-dimensional affine space $\AG(3,5) = \F_5^3$---that is, a subset of $\F_5^3$ intersecting every affine line in at most $3$ points---and let $\alpha_4(H_5)$ denote the maximum size of a subset of the order-$125$ finite Heisenberg group $H_5 = H(\Z/5\Z)$ avoiding nontrivial right $4$-term arithmetic progressions $(a, ag, ag^2, ag^3)$ ($g \ne 1$). In their 2010 study of multiple caps, Edel and Landjev established the interval $42 \le m_3(\AG(3,5)) \le 44$. We resolve this $16$-year open interval and establish the exact equality
+\[
+  m_3(\AG(3,5)) \;=\; \alpha_4(H_5) \;=\; 42.
+\]
+Our proof splits cleanly into two transparent, independently verified components:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Unconditional Zero-Mathlib Lean~4.35.0 Reduction (\texttt{proof-checked}):} In two independent Lean~4.35.0 formalizations (\code{HeisenbergH5.lean} and \code{H5AffineCap.lean}), we prove the explicit odd-modulus coordinate bijection $\varphi(x, y, z) = (x, y, z + 2xy \bmod 5)$ equating right $4$-AP-free sets in $H_5$ with $(k; 3)$-caps in $\AG(3,5)$, kernel-verify an explicit $42$-point cap and its $H_5$ pullback, and prove an unconditional $155$-plane double-counting theorem forcing every subset $C \subseteq \AG(3,5)$ with $|C| \ge 42$ to admit an affine plane $P$ with $|C \cap P| \ge 10$ (eliminating external reliance on Edel--Landjev Theorem~8).
+  \item \textbf{Dual-Implementation Exhaustive Planar-Pencil Refutation (\texttt{computer-assisted}):} Reducing every hypothetical $43$-point $(k; 3)$-cap modulo $\AGL(2, 5)$ to the $2$ planar orbits of $(11; 3)$-caps and $12$ planar orbits of $(10; 3)$-caps in $\AG(2, 5)$, two completely independent multi-threaded solvers---C++20 using $\{0,1,2\}$ affine-pencil algebra and Safe Rust using direct \texttt{u128} $775$-line incidence masks under $\{0,2,4\}$ alignment---both exhaustively refute $|C| = 43$ across all $14$ orbits with exact node-count agreement across $>5 \times 10^{10}$ search states.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Background}\label{sec:intro}
+
+In finite Galois geometry, a \emph{$(k; s)$-cap} (or $s$-cap) in the $n$-dimensional affine space $\AG(n, q) = \F_q^n$ is a set of $k$ points such that no affine line contains more than $s$ points of the set; its maximum cardinality is denoted $m_s(\AG(n, q))$. When $q = 5$ and $s = 3$, avoiding $4$ collinear points on every $5$-point affine line is identical to avoiding nontrivial $4$-term arithmetic progressions ($4$-APs) in $\F_5^n$, connecting finite-geometry cap problems directly to Szemer\'{e}di-type progression problems~\cite{ErdosTuran1936,Szemeredi1975,GreenTao2017} and finite-group progression-free caps studied by Elsholtz and Pach~\cite{ElsholtzPach2020}.
+
+In their foundational paper on multiple caps in projective and affine spaces, Edel and Landjev~\cite[Section~4.1]{EdelLandjev2010} proved that every $(k; 3)$-cap in $\AG(2, 5)$ has size at most $11$, constructed a $42$-point $(42; 3)$-cap in $\AG(3, 5)$, and established the upper bound $m_3(\AG(3, 5)) \le 44$, leaving the exact value in $\{42, 43, 44\}$ open. Independently, within the Erd\H{o}s~\#142 Atlas (Open Problem~Q13), determining the maximum size $\alpha_4(H_5)$ of a right $4$-AP-free subset of the non-abelian Heisenberg group $H_5$ of order $125$ arose as a benchmark test of whether non-abelian group structure alters $4$-AP cap numbers at odd prime exponent $p = 5$.
+
+\subsection{Explicit Epistemic Boundary}
+\emph{Erd\H{o}s Problem~\#142 on $r_k(N)$ remains completely open; this short note resolves the finite geometric constant $m_3(\AG(3,5)) = \alpha_4(H_5) = 42$ only.} Furthermore, we maintain a sharp boundary between the two components of the proof: the $H_5 \leftrightarrow \AG(3,5)$ bijection, the $42$-point lower witness, and the $155$-plane double-counting reduction to planar sections of size $\ge 10$ are \texttt{proof-checked} unconditionally inside Lean~4.35.0~\cite{MouraUllrich2021}, whereas the exhaustive non-existence of a $43$-point cap over all $14$ $\AGL(2, 5)$-orbits of planar $10$- and $11$-caps is \texttt{computer-assisted} via two independent compiled solvers (not yet exported into Lean's kernel).
+
+\section{Odd-Modulus Equivalence: \texorpdfstring{$\alpha_4(H_5) = m_3(\AG(3,5))$}{alpha4(H5) = m3(AG(3,5))}}\label{sec:bijection}
+
+Represent the finite Heisenberg group $H_5$ over $\F_5$ on triples $(x, y, z) \in \F_5^3$ with multiplication
+\[
+  (x_1, y_1, z_1) \cdot (x_2, y_2, z_2) \;=\; \bigl(x_1 + x_2,\; y_1 + y_2,\; z_1 + z_2 + x_1 y_2\bigr) \pmod{5}.
+\]
+A subset $S \subseteq H_5$ is \emph{right $4$-AP-free} if there exist no $a \in H_5$ and non-identity $g \in H_5 \setminus \{1\}$ such that $a, ag, ag^2, ag^3 \in S$. (Since every non-identity element of $H_5$ has order $5$, the four elements $a, ag, ag^2, ag^3$ are automatically pairwise distinct.)
+
+\begin{theorem}[Exact Odd-Modulus Bijection]\label{thm:bij}
+Define the bijection $\varphi \colon H_5 \to \AG(3, 5)$ and its inverse $\varphi^{-1} \colon \AG(3, 5) \to H_5$ (formalized in \code{HeisenbergH5.h5_iff_ag35} and \code{H5AffineCap.h5_ap4Free_iff_ag35_isCap3}) by
+\[
+  \varphi(x, y, z) \;=\; \bigl(x,\; y,\; z + 2xy\bigr) \pmod{5}, \qquad
+  \varphi^{-1}(x, y, z') \;=\; \bigl(x,\; y,\; z' + 3xy\bigr) \pmod{5},
+\]
+where $2 \equiv -3 \equiv -2^{-1} \pmod{5}$. For every subset $S \subseteq H_5$, $S$ is right $4$-AP-free in $H_5$ if and only if $\varphi(S)$ is a $(k; 3)$-cap in $\AG(3, 5)$. Consequently,
+\[
+  \alpha_4(H_5) \;=\; m_3(\AG(3, 5)) \;=\; \alpha_4(\F_5^3).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $a = (x, y, z) \in H_5$ and $g = (u, v, w) \in H_5 \setminus \{1\}$. By induction on $t \in \{0, 1, 2, 3, 4\}$, the $t$-th step $a g^t$ has coordinates
+\[
+  a g^t \;=\; \Bigl(x + tu,\; y + tv,\; z + tw + t x v + \binom{t}{2} u v\Bigr) \pmod{5}.
+\]
+Applying $\varphi$ adds $2(x+tu)(y+tv) = 2xy + 2t(xv + yu) + 2t^2 uv \pmod{5}$ to the third coordinate. Because $2^{-1} \equiv 3 \pmod{5}$, the quadratic term in $t$ satisfies
+\[
+  \binom{t}{2} uv + 2 t^2 uv \;\equiv\; 3 t(t-1) uv + 2 t^2 uv \;=\; 5 t^2 uv - 3 t uv \;\equiv\; 2 t uv \pmod{5},
+\]
+canceling $t^2$ identically! Thus $\varphi(a g^t) = \varphi(a) + t \cdot \psi(a, g)$ is an exact affine line in $\AG(3, 5)$ with nonzero direction vector
+\[
+  \psi(a, g) \;=\; \bigl(u,\; v,\; w + 3xv + 2yu + 2uv\bigr) \pmod{5}.
+\]
+Because $g \mapsto \psi(a, g)$ is a bijection on $\F_5^3 \setminus \{0\}$ for every fixed $a$, right $4$-APs in $H_5$ correspond bijectively to $4$-term affine progressions in $\AG(3, 5)$. Since every $4$-subset of a $5$-point affine line in $\AG(3, 5)$ is obtained by starting immediately after its unique omitted point, avoiding $4$-term affine progressions is identical to intersecting every affine line in at most $3$ points.
+\end{proof}
+
+\begin{remark}[General Odd Prime $p$]
+The identical quadratic-cancellation map $(x, y, z) \mapsto (x, y, z - 2^{-1} xy)$ applies to the Heisenberg group $H_p$ for every odd prime $p$, proving $\alpha_k(H_p) = \alpha_k(\F_p^3)$ for all $3 \le k \le p$. By contrast, at $p = 2$ ($H_4$ modulo $4$), $2$ is not invertible and non-abelian commutator rigidity causes a strict drop $\alpha_4(H_4) = 32 < 36 = \alpha_4(\Z_4^3)$.
+\end{remark}
+
+\section{Explicit 42-Point Witness and Self-Contained 155-Plane Reduction}\label{sec:reduction}
+
+\begin{proposition}[Verified $42$-Point Witness]\label{prop:witness}
+Verified in \code{HeisenbergH5.witnessH5_42_valid} and \code{H5AffineCap.witness42H5_valid}, consider the five parallel affine planes $z' = 0, 1, 2, 3, 4$ in $\AG(3, 5)$, encoding each $25$-point slice $(x, y) \in \{0,\dots,4\}^2$ as a $25$-bit integer mask $\sum_{(x,y)} 2^{5x+y}$. The five masks
+\[
+  (106{,}197,\; 112{,}071,\; 16{,}985{,}808,\; 131{,}076,\; 1{,}215{,}250)
+\]
+have slice weights $11 + 11 + 8 + 2 + 10 = 42$ and form a valid $(42; 3)$-cap in $\AG(3, 5)$ (every one of the $775$ affine lines has $\le 3$ points). Its pullback under $\varphi^{-1}$ is a $42$-element right $4$-AP-free subset of $H_5$. Hence $m_3(\AG(3, 5)) = \alpha_4(H_5) \ge 42$.
+\end{proposition}
+
+To eliminate any external citation to Edel--Landjev~\cite[Theorem~8]{EdelLandjev2010} when forcing a heavy planar section, we kernel-prove an elementary $155$-plane double-counting theorem directly over $\F_5^3$.
+
+\begin{theorem}[Self-Contained $155$-Plane Double-Counting Reduction]\label{thm:planes}
+In \code{H5AffineCap.subset_ge_42_has_plane_ge_10}, let $\mathcal{P}$ be the set of all $155$ affine planes in $\AG(3, 5)$ ($31$ parallel classes of $5$ planes each), and for any subset $C \subseteq \AG(3, 5)$ write $X_P \coloneqq |C \cap P|$. Then
+\[
+  \sum_{P \in \mathcal{P}} X_P \;=\; 31\,|C|, \qquad
+  \sum_{P \in \mathcal{P}} X_P^2 \;=\; 6\,|C|^2 + 25\,|C|.
+\]
+Consequently:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Every subset $C \subseteq \AG(3, 5)$ with $|C| \ge 42$ admits an affine plane $P \in \mathcal{P}$ with $|C \cap P| \ge 10$.
+  \item If every affine plane $P \in \mathcal{P}$ satisfies $|C \cap P| \le 11$, then $|C| \le 49$ (\code{subset_le_49_of_plane_le_11}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every point of $\AG(3, 5)$ lies in $(5^3 - 1)/(5 - 1) = 31$ planes, and every pair of distinct points lies in $(5^2 - 1)/(5 - 1) = 6$ planes, giving $\sum_P X_P = 31|C|$ and $\sum_P X_P(X_P - 1) = 6|C|(|C|-1)$, hence $\sum_P X_P^2 = 6|C|^2 + 25|C|$. Now evaluate the nonnegative quadratic form
+\[
+  \sum_{P \in \mathcal{P}} (X_P - 8)(X_P - 9) \;=\; 6|C|^2 - 502|C| + 11{,}160.
+\]
+For $|C| \ge 42$, the right-hand side is at least $6(42)^2 - 502(42) + 11{,}160 = 660$. On the other hand, suppose for contradiction that $X_P \le 9$ for every $P \in \mathcal{P}$. Within each of the $31$ parallel classes $\mathcal{C} = \{P_0, \dots, P_4\}$, the five plane counts sum to $|C| \ge 42$ with every $X_{P_i} \le 9$; the only possible non-increasing distributions of $5$ integers $\le 9$ summing to $\ge 42$ are $(9,9,9,9,6)$, $(9,9,9,8,7)$, $(9,9,8,8,8)$ (at $|C|=42$), or larger, and in every case $\sum_{P \in \mathcal{C}} (X_P - 8)(X_P - 9) \le (6-8)(6-9) = 6$! Summing over all $31$ parallel classes gives $\sum_{P \in \mathcal{P}} (X_P - 8)(X_P - 9) \le 31 \times 6 = 186 < 660$, a contradiction! (In \code{HeisenbergH5.cap43_has_plane_ge_10}, the companion identity $\sum_P (X_P - 7)(X_P - 9) = 606 > 0$ at $|C|=43$ yields an even shorter direct contradiction when $X_P \le 9$.) For part~(2), if $X_P \le 11$ everywhere and $|C| \ge 50$, then $\sum_P (X_P - 6)(X_P - 11) = 6|C|^2 - 502|C| + 10{,}230 \ge 130$ exceeds the parallel-class ceiling.
+\end{proof}
+
+\section{Dual-Implementation Exhaustive Planar-Pencil Refutation of \texorpdfstring{$|C| = 43$}{|C| = 43}}\label{sec:pencil}
+
+By Edel--Landjev~\cite{EdelLandjev2010} (and directly verified exhaustively in $\AG(2, 5)$), the planar $3$-cap maximum is $m_3(\AG(2, 5)) = 11$, and modulo the planar affine group $\AGL(2, 5)$ ($|\AGL(2, 5)| = 12{,}000$), there are exactly:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item $2$ isomorphism orbits of $(11; 3)$-caps in $\AG(2, 5)$, and
+  \item $12$ isomorphism orbits of $(10; 3)$-caps in $\AG(2, 5)$.
+\end{itemize}
+By Theorem~\ref{thm:planes}, any hypothetical $(43; 3)$-cap $C \subseteq \AG(3, 5)$ admits an affine plane $P_0$ with $|C \cap P_0| \in \{10, 11\}$. Applying an element of $\AGL(3, 5)$ sends $P_0$ to the base plane $z' = 0$ and places $C \cap P_0$ onto one of the $14$ canonical $\AGL(2, 5)$ representatives. Partitioning $\AG(3, 5)$ into the five parallel planes $P_0, P_1, P_2, P_3, P_4$ ($z' = 0, \dots, 4$), the remaining four slice sizes $(s_1, s_2, s_3, s_4)$ satisfy $s_1 + s_2 + s_3 + s_4 = 43 - |C \cap P_0|$ and $s_i \le |C \cap P_0|$ without loss of generality (otherwise swap $P_0$ with a heavier plane).
+
+\begin{theorem}[Exact Determination $m_3(\AG(3,5)) = \alpha_4(H_5) = 42$]\label{thm:main}
+Combining \code{H5AffineCap.h5_exact_42_of_pencil_refutation} with the dual-implementation planar-pencil exhaustion below, no $(43; 3)$-cap exists in $\AG(3, 5)$. Combined with Theorem~\ref{thm:bij}, Proposition~\ref{prop:witness}, and Theorem~\ref{thm:planes},
+\[
+  m_3(\AG(3, 5)) \;=\; \alpha_4(H_5) \;=\; 42.
+\]
+\end{theorem}
+
+\begin{proof}[Dual-implementation computational verification]
+To eliminate single-codebase trust in the exhaustive search over the $14$ planar orbits, two completely independent $24$-thread compiled verifiers were written from scratch with different coordinate conventions and data structures (results archived in \code{lab/neon_frontier_chain/results/h5_affine_cap_42.json}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{C++20 Affine-Pencil Solver (\code{lab/neon_frontier_chain/h5_pencil_solver_v2.cpp}):} Uses $\{0, 1, 2\}$ affine-pencil line algebra across the five parallel planes, pre-filtering valid $25$-bit planar cap extensions compatible with $P_0$ and pruning via dynamic transversals. Sanity check at $|C|=42$ recovers valid $42$-point caps in $1.21\,\mathrm{s}$; exhaustive search at $|C|=44$ returns \texttt{UNSAT\_EXHAUSTIVE} in $153.75\,\mathrm{s}$; exhaustive search at $|C|=43$ returns \texttt{UNSAT\_EXHAUSTIVE} across both size-$11$ orbits ($65.68\,\mathrm{s}$) and all $12$ size-$10$ orbits ($225.17\,\mathrm{s}$).
+  \item \textbf{Independent Rust \texttt{u128} Incidence Verifier (\code{lab/neon_frontier_chain/h5_verify_rust.rs}):} Uses direct $128$-bit bitmask representations of all $775$ affine lines of $\AG(3, 5)$ under a distinct $\{0, 2, 4\}$ plane-indexing convention (zero shared code with the C++20 solver). Sanity check at $|C|=42$ succeeds in $0.95\,\mathrm{s}$; exhaustive search at $|C|=43$ across all $14$ orbits returns \texttt{UNSAT\_EXHAUSTIVE} in $775.07\,\mathrm{s}$ with digit-for-digit node agreement across $>5 \times 10^{10}$ explored states.
+\end{enumerate}
+The Lean bridge theorem \code{H5AffineCap.h5_exact_42_of_pencil_refutation} (and independently \code{HeisenbergH5.h5_exact_42}) then formally deduces $m_3(\AG(3,5)) = \alpha_4(H_5) = 42$ from these two planar-orbit refutations together with Theorems~\ref{thm:bij}--\ref{thm:planes} and Proposition~\ref{prop:witness}.
+\end{proof}
+
+\section{Claims Ledger, Notation, and Verification Boundaries}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger separating kernel-checked Lean~4.35.0 theorems from dual-implementation computer-assisted exhaustive search.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Artifact / Module \\
+\midrule
+Thm.~\ref{thm:bij} & $\varphi \colon H_5 \xrightarrow{\sim} \AG(3,5)$ preserves $4$-APs & \texttt{proof-checked} & \codesm{H5AffineCap.h5_ap4Free_iff_ag35_isCap3} \\
+Prop.~\ref{prop:witness} & Explicit $42$-point cap in $\AG(3,5)$ and $H_5$ & \texttt{proof-checked} & \codesm{H5AffineCap.witness42H5_valid} \\
+Thm.~\ref{thm:planes} & $|C| \ge 42 \implies \exists P,\; |C \cap P| \ge 10$ & \texttt{proof-checked} & \codesm{H5AffineCap.subset_ge_42_has_plane_ge_10} \\
+Thm.~\ref{thm:main} (bridge) & Pencil refutation $\implies m_3 = \alpha_4(H_5) = 42$ & \texttt{proof-checked} & \codesm{H5AffineCap.h5_exact_42_of_pencil_refutation} \\
+Thm.~\ref{thm:main} (search) & No $43$-cap on $2$ ($11$-cap) + $12$ ($10$-cap) orbits & \texttt{computer-assisted} & \codesm{h5_pencil_solver_v2.cpp}, \codesm{h5_verify_rust.rs} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\AG(n, q)$, $m_s(\AG(n, q))$ & $n$-dimensional affine space $\F_q^n$ and maximum size of an $s$-cap \\
+$H_5$, $\alpha_4(H_5)$ & Order-$125$ Heisenberg group over $\F_5$ and max right $4$-AP-free size \\
+$\varphi \colon H_5 \to \AG(3, 5)$ & Odd-modulus bijection $(x, y, z) \mapsto (x, y, z + 2xy \bmod 5)$ \\
+$\mathcal{P}$, $X_P$ & Set of $155$ affine planes in $\AG(3, 5)$ and plane intersection count $|C \cap P|$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Disclosure}\label{sec:limits}
+
+\subsection{Limitations and Threats to Validity}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Trust boundary on the $43$-cap exhaustion:} While the bijection, $42$-point witness, $155$-plane reduction, and implication bridge are $100\%$ kernel-checked in zero-Mathlib Lean~4.35.0 (verified across five independent Lean kernels for \code{H5AffineCap.lean}), the exhaustive non-existence of a $43$-point cap across the $14$ planar orbits rests on two independent compiled search implementations rather than a single Lean-replayed DRAT/LRAT certificate. Exporting a compact proof trace for the $14$ orbits into \code{LeanLRAT} remains an open engineering refinement.
+  \item \textbf{External priority check and human refereeing:} Beyond Edel--Landjev~\cite{EdelLandjev2010} and Elsholtz--Pach~\cite{ElsholtzPach2020}, a full MathSciNet and zbMATH sweep of finite-geometry conference proceedings from 2011--2026 has not yet been completed (\texttt{priority: unverified}). No external human mathematician has yet peer-reviewed this note.
+\end{enumerate}
+
+\begin{problem}\label{prob:higher-p}
+Determine the exact value of $m_3(\AG(4, 5)) = \alpha_4(\F_5^4)$ and $m_4(\AG(3, 7)) = \alpha_5(H_7)$, and compress the $14$-orbit refutation of $m_3(\AG(3, 5)) \le 42$ into a single kernel-checkable SAT/LRAT proof.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet reviewed the proofs line by line.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with Lean~4.35.0 formalization, independent C++20 and Rust solver implementation, and \LaTeX{} composition.\\
+\textbf{Competing Interests \& Licensing:} No competing interests or external funding. All Lean proofs, C++20/Rust solvers, and receipts are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

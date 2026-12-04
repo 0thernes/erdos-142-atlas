@@ -1,0 +1,290 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Linear Blindness of Order-2 Lasserre and Degree-6 Sum-of-Squares Separation on Progression-Free Hypergraphs}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\capthree}{cap_3}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Order-$2$ Lasserre Linear Blindness and Degree-$6$ SoS Separation]{Linear Blindness of Order-$2$ Lasserre and Degree-$6$ Sum-of-Squares Separation on Progression-Free Hypergraphs}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and independent exact-arithmetic verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 90C22, 05D10; Secondary 11B25, 14P10, 68V15}
+\keywords{Lasserre hierarchy, Sum-of-Squares relaxations, $3$-term arithmetic progressions, Roth's theorem, integrality gaps, Lean~4}
+
+\begin{abstract}
+Let $H_3(N)$ denote the $3$-uniform hypergraph of nontrivial $3$-term arithmetic progressions ($3$-APs) on $\{0, 1, \dots, N-1\}$, and let $L_r(H_3(N))$ and $L_r^+(H_3(N))$ denote the optima of the Order-$r$ (degree-$2r$ Sum-of-Squares) Lasserre semidefinite relaxation and its entrywise-nonnegative strengthening, respectively. While Roth's theorem and Raghavan's 2026 bound show $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6}) = o(N)$, it has remained open (Erd\H{o}s~\#142 Atlas Tier-A Open Problem~Q7, SDP half) whether the degree-$4$ Sum-of-Squares relaxation $L_2(H_3(N))$ stays linear $\Omega(N)$ or drops to $o(N)$. We resolve this question affirmatively and map the surrounding Order-$2$ and Order-$3$ Lasserre frontier:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Unconditional Linear Blindness of Order-$2$ Lasserre (\texttt{proof-checked}):} Constructing an explicit purely rational, physical-space Sum-of-Squares plus diagonal-dominance decomposition on $[0, N)$---requiring no Fourier analysis, no primes, and no floating-point arithmetic---we prove inside zero-Mathlib Lean~4.35.0 (\code{Lasserre2LinearBarrier.lean}) that for \emph{every} $N \in \N$,
+  \[
+    L_2(H_3(N)) \;\ge\; L_2^+(H_3(N)) \;\ge\; \frac{N}{16}.
+  \]
+  An exact rational census across all $52$ nonzero off-diagonal line intersections sharpens the same family to $L_2^+(H_3(N)) \ge N/10$ for all $N$ (margin $+62$ at denominator $D = 60{,}000$), superseding our earlier biased-Fourier $\frac{1}{2} N^{2/3}$ barrier.
+  \item \textbf{Tight Finite-Interval Upper Bounds:} Combined with Lean-certified finite duals ($L_2(H_3(N)) < N/2$ for all $N \ge 17$ and $\limsup L_2(H_3(N))/N < 0.4032$) and zero-float integer SoS certificates for $14 \le N \le 29$ (all $16/16$ tight floors $\lfloor L_2(H_3(N)) \rfloor = r_3(N)$, dropping to $0.384367$ at $N=29$), the asymptotic Order-$2$ density is pinned inside $[0.1000, 0.3844]$.
+  \item \textbf{Cyclic Prime Frontier ($5 \le p \le 41$) and Exact First Prime Gap:} Streaming quadtree Lean certificates prove $\lfloor L_2(\Z_p) \rfloor = \capthree(\Z_p)$ for all $10$ odd primes $5 \le p \le 37$, while at $p = 41$, CaDiCaL LRAT ($6{,}351$ lines) and Safe Rust \texttt{i128} Cholesky establish the exact first prime floor-level gap $\capthree(\Z_{41}) = 9 < 10 < 10.293788 \le L_2(\Z_{41}) \le 10.848255$.
+  \item \textbf{Strict Degree-$6$ (Order-$3$) Separation on $\Z_{13}$ (\texttt{proof-checked}):} Without symmetry assumptions, Lean certifies $\alpha_3(\Z_{13}) = 4 \le L_3^+(\Z_{13}) \le 40{,}001/10{,}000 < 40{,}859/10{,}000 \le L_2^+(\Z_{13})$ via $\AGL(1, \F_{13})$ degree-$6$ SoS duality and a full $92 \times 92$ integer Cholesky primal, with Safe Rust \texttt{i128} extending the separation to $p \in \{23, 29\}$.
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Context, and Epistemic Scope}\label{sec:intro}
+
+By Roth's theorem~\cite{Roth1953} and Szemer\'{e}di's theorem~\cite{Szemeredi1975} (answering the density conjecture of Erd\H{o}s and Tur\'{a}n~\cite{ErdosTuran1936}), the maximum size $r_3(N)$ of a $3$-AP-free subset of $[0, N) = \{0, 1, \dots, N-1\}$ satisfies $r_3(N) = o(N)$. Quantitative bounds currently place $r_3(N)$ between Behrend-type lower bounds $N\exp(-C\sqrt{\log N})$~\cite{Behrend1946,ElsholtzRoth2026} and Raghavan's upper bound $N\exp(-c(\log N/\log\log N)^{1/6})$~\cite{Raghavan2026} (sharpening Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023}).
+
+A natural proof-complexity question asks whether low-degree semidefinite programming hierarchies---specifically the Lasserre / Sum-of-Squares (SoS) hierarchy~\cite{Lasserre2001,Laurent2003}---can even detect $r_3(N) = o(N)$. Whereas linear Sherali--Adams relaxations~\cite{SheraliAdams1990} are easily fooled by cardinality-symmetric moments ($\SA_r(H_3(N)) \ge \frac{2(r+1)}{r^2+3r+3} N$), the Order-$2$ Lasserre relaxation $L_2(H_3(N))$ enforces positive semidefiniteness of the full $\binom{N}{\le 2} \times \binom{N}{\le 2}$ moment matrix $M_2(\mu)_{I, J} = \mu(I \cup J)$. Indeed, naive Bernoulli truncation $\mu_{\mathrm{Bern}}(S) = \alpha^{|S|}\mathbf{1}_{S\text{ 3-AP-free}}$ fails to remain PSD at any constant density $\alpha > 0$: as shown in our earlier Lean module \code{Lasserre2BernoulliBarrier.lean}, the degree-$(1, 2)$ $3$-AP cross-terms force $\alpha \lesssim N^{-1/3}$, yielding only $L_2(H_3(N)) \ge \frac{1}{2} N^{2/3}$.
+
+The main theorem of this paper (Section~\ref{sec:linear}) breaks past the $N^{2/3}$ barrier completely, proving unconditionally that $L_2^+(H_3(N)) \ge N/16$ for \emph{every} $N \in \N$ inside zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} (and $L_2^+(H_3(N)) \ge N/10$ via an exact rational line-intersection census). Thus degree-$4$ Sum-of-Squares is completely blind to Roth's theorem on $[0, N)$, suffering an $\Omega(N / r_3(N))$ asymptotic integrality gap! Sections~\ref{sec:upper}--\ref{sec:lasserre3} complement this lower barrier with exact finite-interval upper bounds, the cyclic prime frontier through the exact first prime gap at $p = 41$, and the first pure-kernel strict separation $L_3^+(\Z_{13}) < L_2^+(\Z_{13})$.
+
+\emph{Explicit epistemic boundary:} Nothing in this paper sharpens bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142; all theorems govern the Lasserre/SoS semidefinite relaxations of $H_3(N)$ and $H_3(\Z_p)$.
+
+\section{Unconditional Linear Blindness of Order-2 Lasserre: \texorpdfstring{$L_2^+(H_3(N)) \ge N/16$}{L2+(H3(N)) at least N/16}}\label{sec:linear}
+
+\begin{definition}[Integer-Scaled Order-$2$ Lasserre Feasibility; \code{Lasserre2Cert.FeasibleL2}]\label{def:l2}
+Fix $N \in \N$ and a positive integer scale $D > 0$. Let $\mathcal{B}_N = \{\emptyset\} \cup \{\{i\} : i < N\} \cup \{\{a, b\} : a < b < N\}$ index the $m(N) = 1 + N + \binom{N}{2}$ monomial rows of degree $\le 2$. A degree-$4$ moment vector $\mu \colon \mathcal{P}_{\le 4}([0, N)) \to \Z$ satisfies $\mathsf{FeasibleL2}(N, D, \mu)$ if:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item \emph{Normalization:} $\mu(\emptyset) = D$;
+  \item \emph{$3$-AP vanishing:} $\mu(S) = 0$ whenever $S$ contains three distinct elements $x < y < z$ with $x + z = 2y$;
+  \item \emph{Positive semidefiniteness:} $\sum_{I, J \in \mathcal{B}_N} v_I v_J \mu(I \cup J) \ge 0$ for every integer vector $v \colon \mathcal{B}_N \to \Z$.
+\end{enumerate}
+If additionally $\mu(S) \ge 0$ for all $|S| \le 4$, then $\mu$ is feasible for the nonnegative strengthening $L_2^+(H_3(N))$, giving $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge \frac{1}{D}\sum_{i=0}^{N-1} \mu(\{i\})$.
+\end{definition}
+
+\subsection{Why Simple Bernoulli Truncation Stalled at \texorpdfstring{$N^{2/3}$}{N\^{}(2/3)}, and the Additive-Quadruple Fix}
+When $\mu(\{i\}) = \alpha$, $\mu(\{i, j\}) = \alpha^2$, and $\mu(\{a, b, c\}) = \alpha^3 \mathbf{1}_{\text{3-AP-free}}$, the moment matrix has $\Theta(N)$ nonzero $(v_i, v_{a,b})$ cross-entries where $\{i, a, b\}$ forms a $3$-AP (either $a + b = 2i$, or $2a - b = i$, or $2b - a = i$). Canceling these $\Theta(N)$-degree cross-terms requires subtracting complete squares of the form
+\[
+  d_1 \sum_z \bigl(b_1 v_z + b_2 A_z - M_{2z}\bigr)^2 \;+\; d_2 \sum_z \bigl(c_1 v_z + c_2 A_z - E_z\bigr)^2,
+\]
+where $A_z = \sum_{x \ne z} v_{\{x, z\}}$, $M_s = \sum_{a < b,\, a+b=s} v_{\{a, b\}}$, and $E_z = \sum_{a < b} (\mathbf{1}_{2a-b=z} + \mathbf{1}_{2b-a=z}) v_{\{a, b\}}$. Expanding $M_{2z}^2$ and $E_z^2$ generates positive correlations of size $d_1 = \frac{3\alpha^5}{1-\alpha}$ on \emph{additive quadruples} ($a + b = c + d$) and $d_2 = \frac{d_1}{2} = \frac{3\alpha^5}{2(1-\alpha)}$ on pairs sharing an \emph{outer $3$-AP completion} ($2x_1 - x_2 = 2y_1 - y_2$). Crucially, on a $4$-element $3$-AP-free set $Q$, the correlation $S_{ee}(Q)$ counts outer completions across \emph{all three} partitions of $Q$ into two pairs, which introduces two secondary pair-pair shadow kernels: gap doubling ($b - a = d$ or $2d$) and weighted $3$-sums ($2a + b = z$ or $a + 2b = z$). Adding three explicit nonnegative square families $Q_{\mathrm{oddM}}$, $Q_{\mathrm{gap}}$, and $Q_W$ absorbs \emph{every} $\Theta(N)$-degree pair-pair correlation identically, leaving a sparse residual matrix $R(e, f)$ supported exclusively on intersections of two distinct lines among $28$ affine lines!
+
+\subsection{Exact Integer Parameterization and Main Theorem}
+For any integer $m \equiv 1 \pmod{3}$, set $c_4 = \frac{2(m-1)}{3}$, $d_1 = 2$, $d_2 = 1$, $y_3 = c_4 m$, $y_2 = c_4 m^2$, $y_1 = c_4 m^3$, $D = c_4 m^4$, $b_1 = y_3/2$, $c_1 = y_3$, $b_2 = c_4/2$, and $c_2 = c_4$. For any $4$-element $3$-AP-free set $Q = \{a < b < c < d\}$, define
+\[
+  S_{mm}(Q) \coloneqq \mathbf{1}[a + d = b + c], \qquad
+  S_{ee}(Q) \coloneqq \sum_{\{\{x_1, x_2\}, \{y_1, y_2\}\}} \bigl|\{2x_1-x_2, 2x_2-x_1\} \cap \{2y_1-y_2, 2y_2-y_1\}\bigr|
+\]
+(summed over the $3$ partitions of $Q$ into two pairs, counting multiplicity), and define $\mu_m(S) = 0$ if $S$ contains a $3$-AP, and otherwise $\mu_m(\emptyset) = D$, $\mu_m(\{i\}) = y_1$, $\mu_m(\{i, j\}) = y_2$, $\mu_m(\{a, b, c\}) = y_3$, and $\mu_m(Q) = c_4 + 2 S_{mm}(Q) + S_{ee}(Q)$.
+
+\begin{theorem}[Unconditional Linear Order-$2$ Lasserre Barrier]\label{thm:q7-linear}
+In \code{Lasserre2LinearBarrier.lasserre2_linear_barrier_all_N}, at $m = 16$ ($D = 655{,}360$, $y_1 = 40{,}960$, $y_2 = 2{,}560$, $y_3 = 160$, $c_4 = 10$, $d_1 = 2$, $d_2 = 1$), the moment vector $\mu_{\mathrm{lin}} \coloneqq \mu_{16}$ satisfies all three conditions inside zero-Mathlib Lean~4.35.0 (\code{leanchecker} exit code~$0$, zero \code{sorry}, zero \code{native_decide}, strictly standard axioms \texttt{[propext, Classical.choice, Quot.sound]}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\mu_{\mathrm{lin}}(S) \ge 0$ for every $S$ (\code{muLin_nonneg}, axioms \texttt{[propext, Quot.sound]});
+  \item $\mathsf{FeasibleL2}(N, 655{,}360, \mu_{\mathrm{lin}})$ for \emph{every} $N \in \N$ (\code{muLin_feasible});
+  \item $16 \sum_{i=0}^{N-1} \mu_{\mathrm{lin}}(\{i\}) = 655{,}360\, N$ (\code{muLin_sumObj}).
+\end{enumerate}
+Consequently, for \emph{every} $N \in \N$,
+\[
+  L_2(H_3(N)) \;\ge\; L_2^+(H_3(N)) \;\ge\; \frac{N}{16}.
+\]
+\end{theorem}
+
+\begin{proof}[Exact physical-space SOS + diagonal-dominance proof]
+For any $N \in \N$ and $v \colon \mathcal{B}_N \to \Z$, define the $7$-family nonnegative quadratic sum of squares (\code{quadSOS}, proved $\ge 0$ in \code{quadSOS_nonneg}):
+\begin{align*}
+  Q_{\mathrm{SOS}}(v) \;=\;&
+  c_4\Bigl(m^2 v_\emptyset + m\textstyle\sum_i v_i + \sum_e v_e\Bigr)^2
+  + 2\sum_{z=-N}^{2N-1} \bigl(b_1 v_z + b_2 A_z - M_{2z}\bigr)^2 \\
+  &+ \sum_{z=-N}^{2N-1} \bigl(c_1 v_z + c_2 A_z - E_z\bigr)^2
+  + 2\sum_{\substack{0 \le s < 2N \\ s\text{ odd}}} M_s^2 \\
+  &+ \sum_{d=1}^{N-1} (G_d + G_{2d})^2
+  + \sum_{\substack{1 \le d < N \\ d\text{ odd}}} G_d^2
+  + \sum_{z=0}^{3N-1} W_z^2,
+\end{align*}
+where $G_d = \sum_{b-a=d} v_{\{a,b\}}$ and $W_z = \sum_{a<b}(\mathbf{1}_{2a+b=z}+\mathbf{1}_{a+2b=z})v_{\{a,b\}}$. Expanding $Q_{\mathrm{SOS}}(v)$ bilinearly (\code{quadSOS_eq_bilinear}) and subtracting from $v^\top M_2(\mu_m) v$ cancels \emph{every} entry involving $\emptyset$ or any singleton $v_i$ identically ($0$ residual), because $c_4 m^2 + 2 b_1^2 + c_1^2 = y_1$, $c_4 m + 2 b_1 b_2 + c_1 c_2 = y_2$, and $2 b_1 = c_1 = y_3$. On pair-pair entries $(e, f)$ with $e = \{a < b\}$ and $f = \{c < d\}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item On the diagonal $e = f$, $R(e, e) = y_2 - c_4 - 2(2b_2^2 + c_2^2) - 8$, which at $m = 16$ equals $2{,}560 - 10 - 300 - 8 = 2{,}242$.
+  \item For $e \ne f$ disjoint and $3$-AP-free, every term of $c_4 + 2S_{mm}(e \cup f) + S_{ee}(e \cup f)$ is matched \emph{identically} by $Q_0, Q_{1a} + Q_{\mathrm{oddM}}, Q_{1b}, Q_{\mathrm{gap}}, Q_W$! Hence $R(e, f) = 0$ identically whenever $e$ and $f$ neither overlap nor form a $3$-AP.
+  \item When $e$ and $f$ overlap ($|e \cap f| = 1$) without forming a $3$-AP, the overlapping $(b_2, c_2)$ term equals $2b_2^2 + c_2^2 = 150$ while $y_3 - c_4 = 150$---canceling \emph{identically} unless $e, f$ also hit one of the $12$ shadow lines!
+  \item When $e \cup f$ contains a $3$-AP without overlapping, $c_4 - 2b_2 = 0$ and $c_4 - c_2 = 0$ cancel the single $3$-AP cross-term \emph{identically}, leaving $R(e, f) = 0$ unless $(c, d)$ lies at the intersection of \emph{two distinct lines} among the $4$ overlap lines, $12$ $3$-AP lines, and $12$ shadow lines!
+\end{itemize}
+Because any two non-parallel lines intersect in at most one pair $(c, d) \in [0, N)^2$, bounding each intersection family directly without casework in Lean (\code{rPair_off_diag_row_sum_le}) yields for every $e$ and every $N$:
+\[
+  \sum_{f \ne e} |R(e, f)| \;\le\; 6 \cdot 174 + 4 \cdot 14 + 10 \cdot 66 + 12 \cdot 14 \;=\; 1{,}928 \;<\; 2{,}242 \;=\; R(e, e)
+\]
+(strict positive margin $+314$). Elementary integer Cauchy--Schwarz $2 R(e,f) v_e v_f + |R(e,f)|(v_e^2 + v_f^2) \ge 0$ closes $\sum_{e, f} R(e,f) v_e v_f \ge 0$ (\code{quadResidual_nonneg}), proving $v^\top M_2(\mu_{\mathrm{lin}}) v \ge 0$ for all $N \in \N$.
+\end{proof}
+
+\begin{proposition}[Sharper Rational Barrier $L_2^+(H_3(N)) \ge N/10$ and Exact Line-Intersection Census; \texttt{computer-assisted}]\label{prop:q7-tenth}
+By translation and scaling invariance $(c, d) \mapsto (\frac{c-a}{b-a}, \frac{d-a}{b-a}) \in \Q^2$, enumerating all pairwise intersections of the $28$ overlap, $3$-AP, and shadow lines in exact rational arithmetic (\code{lab/q7_linear_l2/verify_q7_linear.py}) proves that for every $m \equiv 1 \pmod 3$, at most $52$ off-diagonal rational points have $R(e, f) \ne 0$, giving the exact universal bounds in Table~\ref{tab:q7-params}. In particular, at $m = 10$ ($D = 60{,}000$), $\sum_{f \ne e} |R(e, f)| \le 416 < 478 = R(e, e)$ (margin $+62 > 0$), proving $L_2^+(H_3(N)) \ge N/10$ for every $N \in \N$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Exact integer parameterizations of the physical-space SOS + diagonal-dominance family $\mu_m$ (\texttt{lab/q7\_linear\_l2/verify\_q7\_linear.py}).}
+\label{tab:q7-params}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+Density $\alpha$ & Scale $D$ & $c_4$ & Diag $R_{ee}$ & Exact $\max\sum_{f\ne e}|R_{ef}|$ & Margin & $\lambda_{\min}(M_2, N=25)$ & Status \\
+\midrule
+$1/16$ & $655{,}360$ & $10$ & $2{,}242$ & $1{,}040$ (Lean $\le 1{,}928$) & $+1{,}202$ & $1{,}539.30$ & \texttt{proof-checked} (Lean~4) \\
+$1/13$ & $228{,}488$ & $8$  & $1{,}144$ & $692$ ($52$ rational pts) & $+452$ & --- & \texttt{computer-assisted} \\
+$\mathbf{1/10}$ & $\mathbf{60{,}000}$ & $\mathbf{6}$ & $\mathbf{478}$ & $\mathbf{416}$ ($52$ rational pts) & $\mathbf{+62}$ & $250.60$ & \texttt{computer-assisted} \\
+$1/7$ (tamper) & $9{,}604$ & $4$ & $136$ & $212$ (DD fails) & $-76$ & --- & Negative control PASS \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Finite-Interval Upper Frontier and Asymptotic Corridor \texorpdfstring{$[0.1000, 0.3844]$}{[0.1000, 0.3844]}}\label{sec:upper}
+
+To bracket the true limiting Order-$2$ density $\lim_{N\to\infty} L_2(H_3(N))/N$ from above, we combine two layers of zero-float exact Sum-of-Squares dual certificates:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Pure-Kernel Lean Thresholds (\code{Lasserre2Cert.lean}):} Lean certifies $L_2(H_3(N)) \ge N/2$ for $1 \le N \le 16$ (\code{lasserre2_ge_half_le_16}), $L_2(H_3(N)) < N/2$ for every $N \ge 17$ (\code{lasserre2_below_half_all_ge_17}), and by subadditivity from $N = 23$, $\limsup_{N\to\infty} L_2(H_3(N))/N \le L_2(H_3(23))/23 < 0.4032$ (\code{lasserre2_density_lt_4032}, \code{lasserre2_limiting_density_23}).
+  \item \textbf{Zero-Float Integer SoS Interval Frontier for $14 \le N \le 29$ (\texttt{computer-assisted}):} Using $\Z_2$-reflection block-diagonal ADMM followed by exact integer dual lifting (\code{lab/neon_spectral_sos/results/interval_l2_z2_frontier.json}), we obtain exact integer SoS duals certifying $\lfloor L_2(H_3(N)) \rfloor = r_3(N)$ for all $16$ values $14 \le N \le 29$, dropping strictly below $0.400$ at $N = 28$ ($L_2 \le 11.009519$, density $0.393197$) and reaching $0.384367$ at $N = 29$ ($L_2 \le 11.146633$, $436 \times 436$ moment matrix). Subadditivity gives $\limsup_{N\to\infty} L_2(H_3(N))/N \le 0.384367$, exhibiting pronounced plateau-tail fractional gaps just before jumps of $r_3(N)$ ($N = 18, 19, 22, 23, 29$) and snapping back within $< 0.013$ of integrality immediately after each jump ($N = 16, 17, 21, 25, 28$).
+\end{enumerate}
+Together with Theorem~\ref{thm:q7-linear} and Proposition~\ref{prop:q7-tenth}, the Order-$2$ asymptotic limiting density is unconditionally confined inside $[1/16, 0.4032]$ in Lean~4.35.0 and $[1/10, 0.3844]$ with exact rational certificates.
+
+\section{Cyclic Prime Order-2 Frontier (\texorpdfstring{$5 \le p \le 41$}{5 to 41}) and Exact First Prime Gap}\label{sec:cyclic}
+
+On the cyclic group $\Z_p$ for odd primes $p$, the affine group $\AGL(1, \Z_p)$ of order $p(p-1)$ preserves cyclic $3$-APs and block-diagonalizes the $m(p) \times m(p)$ Order-$2$ dual into two irreducible blocks $B_0$ ($2 + (p-1)/2$) and $B_1$ ($1 + (p-1)/2$). Using a verified depth-$3$ quadtree orbit index and per-row forced accumulator merge inside zero-Mathlib Lean~4.35.0 (\code{lab/neon_spectral_sos/lean/}), we certify all $11$ primes $5 \le p \le 41$ (Table~\ref{tab:cyclic}) and pinpoint the exact first prime floor-level integrality gap at $p = 41$.
+
+\begin{theorem}[Cyclic Order-$2$ Frontier and Exact First Prime Gap at $p = 41$]\label{thm:cyclic}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\texttt{proof-checked}, \code{Lasserre2CertsA}--\code{Lasserre2Certs41}, cross-checked in Safe Rust and Zig \texttt{i256}):} For every odd prime $p \in \{5, 7, 11, 13, 17, 19, 23, 29, 31, 37\}$, $\lfloor L_2(\Z_p) \rfloor = \capthree(\Z_p)$, while at $p = 41$, Lean certifies $L_2(\Z_{41}) \le 10.848255$.
+  \item \textup{(\texttt{computer-assisted}, CaDiCaL LRAT + Safe Rust \texttt{i128} Cholesky):} At $p = 41$, a $6{,}351$-line pure-RUP LRAT proof~\cite{CruzFilipe2017} proves $\capthree(\Z_{41}) = 9$, while an explicit $\AGL(1, \Z_{41})$-invariant $862 \times 862$ integer moment matrix certified strictly positive definite in Safe Rust \texttt{i128} (\code{min_dd_margin} $= +9.995 \times 10^{17} > 0$) proves
+  \[
+    \capthree(\Z_{41}) \;=\; 9 \;<\; 10 \;<\; 10.293788 \;\le\; L_2(\Z_{41}) \;\le\; 10.848255.
+  \]
+  Hence $p = 41$ is the exact smallest odd prime with $\lfloor L_2(\Z_p) \rfloor > \capthree(\Z_p)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Certified cyclic Order-$2$ Lasserre upper bounds $L_2(\Z_p)$ versus exact $\capthree(\Z_p)$ across all $11$ odd primes $5 \le p \le 41$.}
+\label{tab:cyclic}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$p$ & $m(p)$ & $\capthree(\Z_p)$ & Lean $L_2$ UB & $L_2/p$ & $\capthree/p$ & Floor tight? & Verification \\
+\midrule
+5  & 16  & 2  & 2.000888  & 0.400178 & 0.400000 & Yes & Lean + Rust + Zig \\
+7  & 29  & 3  & 3.000000  & 0.428571 & 0.428571 & Yes & Lean + Rust + Zig \\
+11 & 67  & 4  & 4.044696  & 0.367700 & 0.363636 & Yes & Lean + Rust + Zig \\
+13 & 92  & 4  & 4.284953  & 0.329612 & 0.307692 & Yes & Lean + Rust + Zig \\
+17 & 154 & 5  & 5.008635  & 0.294626 & 0.294118 & Yes & Lean + Rust + Zig \\
+19 & 191 & 6  & 6.011600  & 0.316400 & 0.315789 & Yes & Lean + Rust + Zig \\
+23 & 277 & 6  & 6.931029  & 0.301349 & 0.260870 & Yes & Lean + Rust + Zig \\
+29 & 436 & 8  & 8.484630  & 0.292573 & 0.275862 & Yes & Lean + Rust + Zig \\
+31 & 497 & 8  & 8.873054  & 0.286228 & 0.258065 & Yes & Lean + Rust + Zig \\
+37 & 704 & 10 & 10.064558 & 0.272015 & 0.270270 & Yes & Lean + Rust + Zig \\
+41 & 862 & 9  & 10.848255 & 0.264592 & 0.219512 & \textbf{Gap} & LRAT ($=9$), Rust ($\ge 10.294$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Strict Degree-6 (Order-3) Lasserre Separation on \texorpdfstring{$\Z_{13}$}{Z13}}\label{sec:lasserre3}
+
+Ascension from Order-$2$ (degree-$4$ SoS) to Order-$3$ (degree-$6$ SoS) strictly sharpens the semidefinite relaxation already at $p = 13$. Crucially, our Lean formalization \code{Lasserre3CyclicSOS.lean} imposes \emph{no} symmetry assumption on $\mu$; instead, \code{Lasserre3Theory.aglAvg_feasible} proves unconditionally that averaging any feasible non-symmetric moment vector over $\AGL(1, \F_p)$ preserves feasibility and objective value.
+
+\begin{theorem}[Unconditional Strict $L_3^+(\Z_{13}) < L_2^+(\Z_{13})$ Separation]\label{thm:l3}
+In zero-Mathlib Lean~4.35.0 (\code{Lasserre3CyclicSOS.strict_L3_lt_L2_separation_Z13}, verified across five independent Lean kernels with three negative tamper controls):
+\[
+  \alpha_3(\Z_{13}) \;=\; 4 \;\le\; L_3^+(\Z_{13}) \;\le\; \frac{40{,}001}{10{,}000} \;<\; \frac{40{,}859}{10{,}000} \;\le\; L_2^+(\Z_{13}),
+\]
+where the upper bound uses an exact integer degree-$6$ SoS dual over $B_0$ and $B_1$ (scaled integer cosine/sine tables) and the lower bound certifies the full non-symmetric $92 \times 92$ moment matrix $1000^2 W M_{92}(\mu_{13}) W = Q^\top Q + R$ with strict Gershgorin margin $\ge +2{,}923{,}515 > 0$. Independently, Safe Rust \texttt{i128} zero-float degree-$6$ duals certify $L_3^+(\Z_{11}) \le 4.000584$, $L_3^+(\Z_{23}) \le 6.025723$, and $L_3^+(\Z_{29}) \le 8.010331$ (with \texttt{f64} primal PSD check $\lambda_{\min} > 4 \times 10^{-7}$ indicating $6 < 6.007186 \le L_3^+(\Z_{23}) \le 6.025723 < 6.9218 = L_2^+(\Z_{23})$).
+\end{theorem}
+
+\section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger for this manuscript.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Lean Module / Verifier \\
+\midrule
+Thm.~\ref{thm:q7-linear} & $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/16$ ($\forall N \in \N$) & \texttt{proof-checked} & \codesm{Lasserre2LinearBarrier.lasserre2_linear_barrier_all_N} \\
+Prop.~\ref{prop:q7-tenth} & $L_2^+(H_3(N)) \ge N/10$ ($52$ rational pts, $+62$ margin) & \texttt{computer-assisted} & \codesm{lab/q7_linear_l2/verify_q7_linear.py} \\
+Sec.~\ref{sec:upper} & $L_2(H_3(N)) < N/2$ ($\forall N \ge 17$); $\limsup \le 0.4032$ & \texttt{proof-checked} & \codesm{Lasserre2Cert.lasserre2_limiting_density_23} \\
+Sec.~\ref{sec:upper} & Zero-float interval SoS $14 \le N \le 29$ ($\le 0.384367$) & \texttt{computer-assisted} & \codesm{lab/neon_spectral_sos/interval_l2_z2.py} \\
+Thm.~\ref{thm:cyclic}(1) & Cyclic $\lfloor L_2(\Z_p)\rfloor = \capthree(\Z_p)$ ($5 \le p \le 37$) & \texttt{proof-checked} & \codesm{Lasserre2CertsA}--\codesm{Lasserre2Certs41} \\
+Thm.~\ref{thm:cyclic}(2) & First prime gap at $p = 41$: $9 < 10.294 \le L_2 \le 10.848$ & \texttt{computer-assisted} & CaDiCaL LRAT + Safe Rust \texttt{i128} \\
+Thm.~\ref{thm:l3} & Strict $4 \le L_3^+(\Z_{13}) \le 4.0001 < 4.0859 \le L_2^+(\Z_{13})$ & \texttt{proof-checked} & \codesm{Lasserre3CyclicSOS.strict_L3_lt_L2_separation_Z13} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$L_r(H_3(N))$, $L_r^+(H_3(N))$ & Order-$r$ (degree-$2r$ SoS) Lasserre optimum and nonnegative strengthening \\
+$M_2(\mu)$, $Q_{\mathrm{SOS}}$, $R(e,f)$ & Order-$2$ moment matrix, $7$-family quadratic SOS, and pair-pair residual \\
+$S_{mm}(Q)$, $S_{ee}(Q)$ & Additive-quadruple and shared outer $3$-AP completion counts on $4$-set $Q$ \\
+$\capthree(\Z_p)$, $\AGL(1, \Z_p)$ & Max cyclic $3$-AP-free size in $\Z_p$ and affine automorphism group \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+(1) Theorem~\ref{thm:q7-linear} resolves linear blindness at Order~$2$ (degree-$4$ SoS) unconditionally for all $N$, leaving open whether higher fixed orders $r \ge 3$ (starting at degree-$6$ SoS, $L_3(H_3(N))$) remain $\Omega(N)$ or collapse to $o(N)$. (2) Formalizing the sharper $m = 10$ ($N/10$) $52$-point exact rational census directly inside Lean (upgrading Proposition~\ref{prop:q7-tenth} from \texttt{computer-assisted} to \texttt{proof-checked}) is straightforward engineering left for future work. (3) Worldwide priority beyond Lasserre~\cite{Lasserre2001} and Laurent~\cite{Laurent2003} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}), and no external human mathematician has yet peer-reviewed these proofs.
+
+\begin{problem}[Degree-$6$ SoS Scaling and Exact Order-$2$ Limit]\label{prob:l3-linear}
+Determine the exact limiting Order-$2$ Lasserre density $\lim_{N\to\infty} L_2(H_3(N))/N \in [1/10, 0.3844]$, and decide whether Order-$3$ Lasserre (degree-$6$ SoS) satisfies $L_3(H_3(N)) = \Omega(N)$ or $L_3(H_3(N)) = o(N)$.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet reviewed the proofs line by line.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with discovering the physical-space SOS decomposition, Lean~4.35.0 proof engineering, Rust/Zig/Python verification scripts, and \LaTeX{} composition. Every Lean theorem passes \code{leanchecker} with zero \code{sorry} and strictly standard axioms.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, certificates, and verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

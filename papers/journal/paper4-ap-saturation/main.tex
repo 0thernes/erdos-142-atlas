@@ -1,0 +1,257 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Super-Square-Root Saturation, Prime-Base Lifting, and Exact 4-AP Censuses for Progression-Free Sets}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Saturation, Prime-Base Lifting, and Exact $4$-AP Censuses]{Super-Square-Root Saturation, Prime-Base Lifting, and Exact $4$-AP Censuses for Progression-Free Sets}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs, native CaDiCaL LRAT proofs, and Zig verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 05D05, 68V15}
+\keywords{arithmetic progressions, saturation number, additive energy, prime-base lifting, LRAT certification, Lean~4}
+
+\begin{abstract}
+Let $s_k(N)$ denote the minimum cardinality of an \emph{inclusion-maximal} $k$-term arithmetic-progression-free ($k$-AP-free) subset of $[0, N) = \{0, 1, \dots, N-1\}$. Whereas Csajb\'{o}k and Nagy established $s_3(N) = \Theta(\sqrt{N})$ with $\sqrt{2N/3} \le s_3(N) \le 2\sqrt{N}$ asymptotically, the asymptotic order and small-$N$ structure of $s_k(N)$ for $k \ge 4$ display qualitatively stronger additive constraints. We establish four machine-checked results in standalone zero-Mathlib Lean~4.35.0:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Universal $\sqrt{3/2}$ Barrier Separating $k \ge 4$ from $k = 3$:} Every inclusion-maximal $k$-AP-free subset $S \subseteq [0, N)$ satisfies $N \le |S|^2$ for all $k \ge 4$ (forcing $s_k(N) \ge \lceil\sqrt{N}\rceil$), contrasted with $2N \le 3|S|^2 - |S|$ for $k = 3$.
+  \item \textbf{Uniform $k$-Independent Constant-$16$ Energy Gap and Super-$\sqrt{N}$ Separation:} For \emph{every} $k \ge 4$ and every inclusion-maximal $k$-AP-free $A \subseteq [0, N)$,
+  \[
+    N \;\le\; |A| + 2\,T_{1,1}(A) + T_{1,2}(A) + T_{2,1}(A), \qquad
+    (N - |A|)^2 \;\le\; 16\,|A|\,\max\bigl(E_{1,1}(A),\, E_{2,1}(A)\bigr),
+  \]
+  improving the naive $k^2$ prefactor to the uniform constant $16$ for all $k \ge 4$ (with sharp failure at $k = 3$). Coupled with the Balog--Szemer\'{e}di--Gowers/Freiman principle and Szemer\'{e}di's theorem as explicit hypotheses, this implies $s_k(N)/\sqrt{N} \to \infty$ for every $k \ge 4$.
+  \item \textbf{Signed Carry-Free Prime-Base Lifting and Sub-$N^{4/5}$ $k = 5$ Family:} Whenever $k \ge 3$ and $p = k+1$ is prime, $s_k((k+1)^t) \le (k-1)^t = N^{\log_{k+1}(k-1)}$ for all $t \ge 0$ (verified constructively, with composite-base failure certified at $k=5, b=6$). Using prime bases $b \in \{23, 31, 37, 43\}$ with signed slot-$2$ carry-free witness maps, we obtain the infinite sub-$N^{4/5}$ $k = 5$ family
+  \[
+    s_5(43^t) \;\le\; 20^t \;=\; N^{\log_{43} 20} \;\approx\; N^{0.796483} \;<\; N^{4/5} \qquad (\forall t \ge 1).
+  \]
+  \item \textbf{Exact $4$-AP Saturation Census $s_4(1\text{--}46)$:} We determine $s_4(N)$ for all $1 \le N \le 46$, certifying $s_4(1\text{--}22)$ and all maximal upper witnesses $23\text{--}46$ (including the palindromic optimal witness $W_{33}$ at $N=33$) inside Lean~4.35.0 via \code{LeanLRAT}, and independently verifying all $46$ witnesses and $30/30$ native CaDiCaL LRAT proofs ($4 \le N \le 33$, $\approx 6.04 \times 10^6$ hints) in Zig~0.17.0.
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on the maximum $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}\label{sec:intro}
+
+Dual to the classical Erd\H{o}s--Tur\'{a}n / Szemer\'{e}di maximum $r_k(N)$~\cite{ErdosTuran1936,Szemeredi1975,GreenTao2017,LengSahSawhney2024,Raghavan2026}, the \emph{$k$-AP saturation number} $s_k(N)$ asks for the \emph{minimum} cardinality of an inclusion-maximal $k$-AP-free subset $A \subseteq [0, N)$: a subset $A$ containing no nontrivial $k$-term arithmetic progression such that adding any $x \in [0, N) \setminus A$ creates a nontrivial $k$-AP in $A \cup \{x\}$. In the $3$-term case, Csajb\'{o}k and Nagy~\cite{CsajbokNagy2025} established that $s_3(N) = \Theta(\sqrt{N})$, bounded tightly between $\sqrt{2N/3}$ and $2\sqrt{N}$. For $k \ge 4$, however, every missing point $x \notin A$ must complete at least a $4$-term progression using three elements of $A$, imposing additive-energy constraints that forbid $O(\sqrt{N})$ saturation altogether.
+
+\emph{Explicit epistemic boundary:} Nothing in this paper solves Erd\H{o}s Problem~\#142 on $r_k(N)$. Every algebraic incidence bound, prime-base lifting family, and finite $s_4(1\text{--}22)$ / witness $23\text{--}46$ statement is \texttt{proof-checked} in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021}; the asymptotic corollary $s_k(N)/\sqrt{N} \to \infty$ is machine-checked \emph{conditionally} on explicit Lean predicates encoding BSG--Freiman and Szemer\'{e}di's theorem; and the lower bounds $s_4(23\text{--}33)$ (Zig LRAT~\cite{CruzFilipe2017}) and $s_4(34\text{--}46)$ (CaDiCaL SAT) are \texttt{computer-assisted}.
+
+\section{Universal \texorpdfstring{$\sqrt{3/2}$}{sqrt(3/2)} Barrier and Uniform Constant-16 Additive-Energy Gap}\label{sec:energy}
+
+\begin{theorem}[Universal $\sqrt{N}$ versus $\sqrt{2N/3}$ Separation]\label{thm:sqrt-sep}
+In \code{lean/SaturationK4Theory.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{saturation_lower_sqrt_all_k_ge_4}):} For every $k \ge 4$, every $N \in \N$, and every inclusion-maximal $k$-AP-free subset $S \subseteq [0, N)$, we have $[0, N) \subseteq \{2u - v : u, v \in S\}$, hence $N \le |S|^2$ and $s_k(N) \ge \lceil\sqrt{N}\rceil$.
+  \item \textup{(\code{saturation_k3_lower_all_N}):} For every $N \in \N$ and every inclusion-maximal $3$-AP-free subset $S \subseteq [0, N)$, $2N \le 3|S|^2 - |S|$, giving $s_3(N) \ge \sqrt{2N/3}$ asymptotically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $x \in [0, N) \setminus S$ completes a $k$-AP $(a, a+d, \dots, a+(k-1)d)$ in $S \cup \{x\}$ with $x = a + jd$ ($0 \le j < k$), then since $k \ge 4$, either $j \ge 2$ (yielding $u = a+(j-1)d, v = a+(j-2)d \in S$ with $x = 2u - v$) or $j \le k-3$ (yielding $u = a+(j+1)d, v = a+(j+2)d \in S$ with $x = 2u - v$). Since every $s \in S$ satisfies $s = 2s - s$, $|[0, N)| \le |S|^2$. At $k = 3$, midpoints $x = (u+v)/2$ add at most $\binom{|S|}{2}$ extra covered sites beyond $2S - S$, giving $N \le |S|^2 + |S|(|S|-1)/2 = (3|S|^2 - |S|)/2$.
+\end{proof}
+
+To go strictly past $\sqrt{N}$ for $k \ge 4$, define for any finite set $A \subset \N$ the ordered gap-ratio triple count and generalized $(p, q)$-additive energy:
+\[
+  T_{p,q}(A) \;\coloneqq\; \bigl|\{(a,b,c) \in A^3 : a < b < c,\; q(b-a) = p(c-b)\}\bigr|,
+\]
+\[
+  E_{p,q}(A) \;\coloneqq\; \bigl|\{(a_1,c_1,a_2,c_2) \in A^4 : p a_1 + q c_1 = p a_2 + q c_2\}\bigr|.
+\]
+Grouping triples by middle term in \code{SaturationEnergyGap.lean} (theorem \code{saturation_forces_dense_energy}) yields $(N-|A|)^2 \le k^2 |A| \max(E_{1,1}(A), E_{2,1}(A))$. In \code{PrimeBaseSaturation.lean}, extracting a $4$-term subprogression around every missing site eliminates the $k$-dependence completely, tightening $k^2$ to the uniform constant $16$ for all $k \ge 4$.
+
+\begin{theorem}[Constant-$16$ Energy Bound and Super-$\sqrt{N}$ Separation]\label{thm:energy}
+Let $k \ge 4$ and let $A \subseteq [0, N)$ be inclusion-maximal $k$-AP-free:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Four-term incidence, \code{PrimeBaseSaturation.k_ge_4_uniform_four_term_incidence}):}
+  \[
+    N \;\le\; |A| + 2\,T_{1,1}(A) + T_{1,2}(A) + T_{2,1}(A).
+  \]
+  \item \textup{(Constant-$16$ energy bound, \code{PrimeBaseSaturation.k_ge_4_uniform_energy_lower}):}
+  \[
+    (N - |A|)^2 \;\le\; 16\,|A|\,\max\bigl(E_{1,1}(A),\, E_{2,1}(A)\bigr).
+  \]
+  \item \textup{(Sharpness at $k = 3$, \code{neg_control_k3_violates_four_term}):} $A = \{1, 2\} \subseteq [0, 4)$ is inclusion-maximal $3$-AP-free yet satisfies $4 > |A| + 2T_{1,1}(A) + T_{1,2}(A) + T_{2,1}(A) = 2$.
+  \item \textup{(Conditional super-$\sqrt{N}$ divergence, \code{SaturationEnergyGap.super_sqrt_saturation_all_k_ge_4}):} Assuming the Balog--Szemer\'{e}di--Gowers / Freiman theorem and Szemer\'{e}di's theorem as explicit hypotheses, if $|A| \le C\sqrt{N}$, then (2) forces $\max(E_{1,1}(A), E_{2,1}(A)) \ge \Omega_C(|A|^3)$, contradicting $k$-AP-freeness via a dense proper generalized arithmetic progression; hence $s_k(N)/\sqrt{N} \to \infty$ for every $k \ge 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (1) and (2)]
+For every $x \in [0, N) \setminus A$, choose four consecutive elements of the $k$-AP completed by $x$ in $A \cup \{x\}$ containing $x$. Depending on whether $x$ sits in slot $0, 1, 2,$ or $3$ of that $4$-AP, the remaining three elements $(a, b, c) \in A^3$ ($a < b < c$) satisfy $(b-a) = (c-b)$ (recovering $x = 2a - b$ or $x = 2c - b$, contributing at most $2T_{1,1}(A)$ sites), $2(b-a) = c-b$ (recovering $x = 2b - a$, at most $T_{1,2}(A)$ sites), or $b-a = 2(c-b)$ (recovering $x = a + c - b$, at most $T_{2,1}(A)$ sites). Summing gives~(1). Since $q(b-a) = p(c-b) \iff qa + pc = (p+q)b$, grouping by $b \in A$ and applying Cauchy--Schwarz gives $T_{p,q}(A)^2 \le |A| E_{q,p}(A)$. Since $E_{1,2}(A) = E_{2,1}(A)$, squaring $N - |A| \le 2T_{1,1} + T_{1,2} + T_{2,1}$ and using $(2u + v + w)^2 \le (2+1+1)(2u^2 + v^2 + w^2) \le 16 \max(u^2, v^2, w^2)$ gives~(2).
+\end{proof}
+
+\section{Signed Carry-Free Prime-Base Lifting and Sub-\texorpdfstring{$N^{4/5}$}{N4/5} \texorpdfstring{$k=5$}{k=5} Families}\label{sec:primebase}
+
+To construct sparse inclusion-maximal $k$-AP-free sets on arbitrarily large intervals $N = b^t$, we formalize a \emph{signed carry-free base-$b$ saturation lift} (\code{PrimeBaseSaturation.base_generator_saturation_lift}): fix a base $b \ge 2$, a digit subset $G \subseteq [0, b)$ that is cyclically $k$-AP-free in $\Z_b$, an interior slot $0 \le s < k$, and a signed witness step map $\delta \colon [0, b) \setminus G \to \Z \setminus \{0\}$ such that for every missing digit $r \notin G$, all $k$ points $\{r + (j - s)\delta(r) : 0 \le j < k\}$ stay strictly inside $[0, b)$ (zero base-$b$ carries) and land in $G$ for all $j \ne s$. Then the $t$-fold base-$b$ digit set $\mathcal{D}_b(G, t) = \{\sum_{m=0}^{t-1} d_m b^m : d_m \in G\} \subseteq [0, b^t)$ is inclusion-maximal $k$-AP-free of exact size $|G|^t$.
+
+\begin{theorem}[Universal Prime $p = k+1$ Saturation and Sub-$N^{4/5}$ $k = 5$ Family]\label{thm:primebase}
+In \code{lean/PrimeBaseSaturation.lean} (verified across five independent Lean~4.35.0 kernels):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Prime $p = k+1$ family, \code{prime_k_plus_one_saturation}):} For every $k \ge 3$ such that $p = k+1$ is prime, $G = \{1, 2, \dots, k-1\} \subset [0, p)$ yields for every integer $t \ge 0$
+  \[
+    s_k\bigl((k+1)^t\bigr) \;\le\; (k-1)^t \;=\; N^{\log_{k+1}(k-1)}.
+  \]
+  \item \textup{(Composite-base failure, \code{neg_control_base6_k5_fails}):} Primality of $k+1$ is essential: at $k = 5$ ($b = 6$), $\mathcal{D}_6(\{1,2,3,4\}, 2)$ contains a nontrivial $5$-AP.
+  \item \textup{(Sub-$N^{4/5}$ $k = 5$ family, \code{k5_base43_saturation}, \code{k5_base43_sub_four_fifths}):} Using prime bases $b \in \{23, 31, 37, 43\}$ with signed slot-$2$ carry-free witness maps (Table~\ref{tab:primebase}), we obtain at $b = 43$, $|G| = 20$:
+  \[
+    s_5(43^t) \;\le\; 20^t \;=\; N^{\log_{43} 20} \;\approx\; N^{0.796483} \;<\; N^{4/5} \qquad (\forall t \ge 1),
+  \]
+  certified in exact integer arithmetic via $(20^t)^5 = 3{,}200{,}000^t < 3{,}418{,}801^t = (43^t)^4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Kernel-checked infinite saturation families ($N = b^t$, $|A| = |G|^t$) in \texttt{PrimeBaseSaturation.lean}.}
+\label{tab:primebase}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & Prime base $b$ & $|G|$ & Exponent $\log_b |G|$ & $(k-1)/k$ & Lean Theorem \\
+\midrule
+$4$  & $5$  & $3$  & $0.682606$ & $0.7500$ & \codesm{k4_base5_saturation} \\
+$6$  & $7$  & $5$  & $0.827087$ & $0.8333$ & \codesm{k6_base7_saturation} \\
+$10$ & $11$ & $9$  & $0.916291$ & $0.9000$ & \codesm{k10_base11_saturation} \\
+$12$ & $13$ & $11$ & $0.934868$ & $0.9167$ & \codesm{k12_base13_saturation} \\
+$16$ & $17$ & $15$ & $0.955779$ & $0.9375$ & \codesm{k16_base17_saturation} \\
+$18$ & $19$ & $17$ & $0.962266$ & $0.9444$ & \codesm{k18_base19_saturation} \\
+\midrule
+$5$ & $23$ & $13$ & $0.818037$ & $0.8000$ & \codesm{k5_base23_saturation} \\
+$5$ & $31$ & $16$ & $0.807396$ & $0.8000$ & \codesm{k5_base31_saturation} \\
+$5$ & $37$ & $18$ & $0.800453$ & $0.8000$ & \codesm{k5_base37_saturation} \\
+$5$ & $\mathbf{43}$ & $\mathbf{20}$ & $\mathbf{0.796483}$ & $0.8000$ & \codesm{k5_base43_saturation} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact 4-AP Saturation Census for \texorpdfstring{$1 \le N \le 46$}{1 to 46}}\label{sec:s4}
+
+Using SAT encodings with native CaDiCaL LRAT proof generation~\cite{CruzFilipe2017} embedded into Lean via \code{LeanLRAT} (\code{SaturationK4Exact.lean}) and cross-verified by a standalone Zig~0.17.0 verifier (\code{lab/saturation_k4/verify_s4.zig}), we determine exact values of $s_4(N)$ for all $1 \le N \le 46$ (Table~\ref{tab:s4}).
+
+\begin{theorem}[Exact $s_4(1\text{--}22)$, Upper Witnesses $23\text{--}46$, and Palindromic $N = 33$]\label{thm:s4}
+In \code{lean/SaturationK4Exact.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{exact_s4_1_to_22}):} Exact kernel-checked values hold for all $1 \le N \le 22$, capturing both the $5$-point plateau $s_4(12\text{--}16) = 7$ and the $6$-point plateau $s_4(17\text{--}22) = 8$.
+  \item \textup{(\code{upper_s4_23_to_46}, \code{palindromic_maximal_s4_33}):} Kernel-checked inclusion-maximal $4$-AP-free witnesses exist for every $23 \le N \le 46$, including the exact palindromic optimal witness at $N = 33$:
+  \[
+    W_{33} \;=\; \{5, 9, 11, 13, 14, 16, 18, 19, 21, 23, 27\}, \qquad |W_{33}| = 11.
+  \]
+  \item \textup{(Independent Zig~0.17.0 verification, \texttt{computer-assisted}):} \code{verify_s4.zig} verifies all $46/46$ witnesses and all $30/30$ native CaDiCaL LRAT UNSAT proofs for $4 \le N \le 33$ ($\approx 6.04 \times 10^6$ hints) plus two tamper controls; $34 \le N \le 46$ match exact CaDiCaL SAT optimality, exhibiting repeated $6$-point plateaus ($28\text{--}33 = 11$, $34\text{--}39 = 12$, $40\text{--}45 = 13$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $4$-AP saturation census $s_4(N)$ for $1 \le N \le 46$ (boldface marks $5$- and $6$-point plateaus; $^\dagger$palindromic optimal witness $W_{33}$).}
+\label{tab:s4}
+\scriptsize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}r|cccccccccccccccc@{}}
+\toprule
+$N$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\
+$s_4(N)$ & 1 & 2 & 3 & 3 & 3 & 4 & 4 & 5 & 5 & 6 & 6 & \textbf{7} & \textbf{7} & \textbf{7} & \textbf{7} & \textbf{7} \\
+\midrule
+$N$ & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31 & 32 \\
+$s_4(N)$ & \textbf{8} & \textbf{8} & \textbf{8} & \textbf{8} & \textbf{8} & \textbf{8} & 9 & 9 & 9 & 10 & 10 & \textbf{11} & \textbf{11} & \textbf{11} & \textbf{11} & \textbf{11} \\
+\midrule
+$N$ & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 & 41 & 42 & 43 & 44 & 45 & 46 & & \\
+$s_4(N)$ & \textbf{11}$^\dagger$ & \textbf{12} & \textbf{12} & \textbf{12} & \textbf{12} & \textbf{12} & \textbf{12} & \textbf{13} & \textbf{13} & \textbf{13} & \textbf{13} & \textbf{13} & \textbf{13} & 14 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger for this manuscript.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Lean Module / Verifier \\
+\midrule
+Thm.~\ref{thm:sqrt-sep} & $N \le |S|^2$ ($k \ge 4$) versus $2N \le 3|S|^2 - |S|$ ($k=3$) & \texttt{proof-checked} & \codesm{SaturationK4Theory.saturation_lower_sqrt_all_k_ge_4} \\
+Thm.~\ref{thm:energy}(1--3) & Constant-$16$ energy bound for all $k \ge 4$ & \texttt{proof-checked} & \codesm{PrimeBaseSaturation.k_ge_4_uniform_energy_lower} \\
+Thm.~\ref{thm:energy}(4) & $s_k(N)/\sqrt{N} \to \infty$ given BSG--Freiman + Szemer\'{e}di & \texttt{proof-checked} & \codesm{SaturationEnergyGap.super_sqrt_saturation_all_k_ge_4} \\
+Thm.~\ref{thm:primebase} & $s_k((k+1)^t) \le (k-1)^t$; $s_5(43^t) \le 20^t < N^{4/5}$ & \texttt{proof-checked} & \codesm{PrimeBaseSaturation.k5_base43_sub_four_fifths} \\
+Thm.~\ref{thm:s4}(1--2) & Exact $s_4(1\text{--}22)$ (\code{LeanLRAT}); witnesses $23\text{--}46$ & \texttt{proof-checked} & \codesm{SaturationK4Exact} \\
+Thm.~\ref{thm:s4}(3) & Lower bounds $s_4(23\text{--}33)$ (Zig LRAT) and $34\text{--}46$ (SAT) & \texttt{computer-assisted} & \codesm{verify_s4.zig}; CaDiCaL~2.1.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$s_k(N)$ & Minimum cardinality of an inclusion-maximal $k$-AP-free subset of $[0, N)$ \\
+$T_{p,q}(A)$, $E_{p,q}(A)$ & Ordered $(p, q)$ gap-ratio triple count and generalized $(p, q)$-additive energy \\
+$\mathcal{D}_b(G, t)$ & $t$-fold base-$b$ digit set with digits restricted to $G \subseteq [0, b)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+(1) Theorem~\ref{thm:energy}(4) takes BSG--Freiman and Szemer\'{e}di's theorem as explicit hypotheses in Lean; formalizing both inside zero-Mathlib Lean remains open. (2) For $s_4(N)$, lower bounds at $23 \le N \le 33$ are Zig-checked LRAT proofs and at $34 \le N \le 46$ are CaDiCaL SAT runs rather than kernel-replayed Lean LRAT. (3) Worldwide priority beyond Csajb\'{o}k--Nagy~\cite{CsajbokNagy2025} awaits a full MathSciNet/zbMATH sweep (\texttt{priority: unverified}), and no external human mathematician has yet peer-reviewed these proofs.
+
+\begin{problem}\label{prob:sat-exp}
+Determine the true asymptotic exponent $\lim_{N\to\infty} \log s_4(N) / \log N \in [1/2, \log_5 3 \approx 0.6826]$ and determine whether an explicit unconditional rate $s_4(N) \ge \sqrt{N}\,\omega(N)$ with $\omega(N) \to \infty$ follows from quantitative bounds for $r_4(N)$~\cite{GreenTao2017}.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet reviewed the proofs line by line.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with prime-base generator search, SAT/LRAT proof pipelines, Lean~4.35.0 formalization, and \LaTeX{} drafting. All Lean modules pass \code{leanchecker} with zero \code{sorry} and strictly standard axioms.\\
+\textbf{Competing Interests \& Licensing:} None. All artifacts are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,205 @@
+"""Permanent regression tests guarding all seven single-topic journal-submission
+manuscripts under papers/journal/ against Playbook v1.3 Gold Standard integrity,
+bibliography accuracy, AMS-LaTeX hygiene, legal hygiene, clean-room arXiv bundles,
+SHA-256 manifest parity, pure-math scope isolation, and live Lean symbol parity."""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+import re
+import tarfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+JOURNAL_PAPERS = [
+    ("papers/journal/paper1-rook-folner-sa", "Donahue_2026_rook_folner_sa.pdf", True),
+    ("papers/journal/paper2a-ag35-cap42", "Donahue_2026_ag35_cap42.pdf", True),
+    ("papers/journal/paper2b-finite-group-ap4", "Donahue_2026_finite_group_ap4.pdf", True),
+    ("papers/journal/paper3-lasserre-sos-barriers", "Donahue_2026_lasserre_sos_barriers.pdf", True),
+    ("papers/journal/paper4-ap-saturation", "Donahue_2026_ap_saturation.pdf", True),
+    ("papers/journal/paper5-bounded-difference-cutoffs", "Donahue_2026_bounded_difference_cutoffs.pdf", True),
+    ("papers/journal/paper6-lean-multiagent-verification", "Donahue_2026_lean_multiagent_verification.pdf", False),
+]
+
+FORBIDDEN_BIB_PATTERNS = [
+    (r"Anirudh\s+Raghavan|Raghavan,\s*Anirudh|S\.~?Raghavan", "Wrong Raghavan first name/initial"),
+    (r"Florian\s+Roth|Roth,\s*Florian|[MS]\.~?Roth", "Wrong Roth first name/initial"),
+    (r"A381964", "Unverified OEIS ID A381964"),
+    (r"163--181", "Wrong Edel-Landjev 2010 page range (Crossref: 163--175)"),
+    (r"containing \$k\$ elements in arithmetic progression", "Missing 'no' in Szemeredi (1975) title"),
+    (r"Sparse sequences avoiding arithmetic progressions of bounded difference", "Paraphrased Raff-Zeilberger title"),
+    (r"On the maximal size of a cap in", "Paraphrased Edel-Landjev title"),
+    (r"On the saturation number of \$k\$-term", "Paraphrased Csajbok-Nagy title"),
+]
+
+# Key Module.theorem pairs cited in Papers 1-6 that MUST exist verbatim in lean/*.lean
+CITED_LEAN_SYMBOLS = [
+    ("lean/SheraliAdamsUniversal.lean", "sa_universal_blindness"),
+    ("lean/SAHierarchyExact.lean", "sa1_exact_limit_all_k"),
+    ("lean/SA2ExactLimit.lean", "sa2Full_exact_limit_6_over_13"),
+    ("lean/SA2ExactSixThirteenths.lean", "sa2Full_exact_limit_six_thirteenths"),
+    ("lean/RookFolnerSA.lean", "rookBoard_symm"),
+    ("lean/RookFolnerSA.lean", "rook_sa_lower_all_k_r"),
+    ("lean/RookFolnerSA.lean", "sa2_H4_exact_limit_21_over_34"),
+    ("lean/RookFolnerSA.lean", "sa2_H5_exact_limit_52_over_73"),
+    ("lean/RookFolnerSA.lean", "sa3_H3_strict_separation_from_sa2"),
+    ("lean/SA2FullCerts.lean", "thm_5_13_unconditional"),
+    ("lean/HeisenbergH5.lean", "h5_iff_ag35"),
+    ("lean/H5AffineCap.lean", "h5_ap4Free_iff_ag35_isCap3"),
+    ("lean/H5AffineCap.lean", "witness42H5_valid"),
+    ("lean/H5AffineCap.lean", "subset_ge_42_has_plane_ge_10"),
+    ("lean/H5AffineCap.lean", "h5_exact_42_of_pencil_refutation"),
+    ("lean/Exponent4GroupBound.lean", "exponent4_abelian_upper"),
+    ("lean/Z4RankObstruction.lean", "z4Pow_sharp_dichotomy"),
+    ("lean/Order64AbelianComplete.lean", "all_eleven_order64_abelian_exact"),
+    ("lean/Order64AbelianComplete.lean", "z2x16_no_7_7"),
+    ("lean/Order64_Z8xZ8_LRAT.lean", "exact_Z8xZ8_lrat"),
+    ("lean/Order64CommutatorStaircase.lean", "identical_spectrum_pure_commutator_drop"),
+    ("lean/NonAbelianInfiniteAP4.lean", "dihedral_ap4_exact_all_n"),
+    ("lean/NonAbelianInfiniteAP4.lean", "quaternion_ap4_exact_all_n"),
+    ("lean/NonAbelianOrder16Atlas.lean", "pauli_isospectral_4ap_drop"),
+    ("lean/NonAbelianOrder32Splitting.lean", "nonabelian_Q32_beats_all7_abelian32_on_3ap"),
+    ("lean/Lasserre2LinearBarrier.lean", "lasserre2_linear_barrier_all_N"),
+    ("lean/Lasserre2LinearBarrier.lean", "muLin_feasible"),
+    ("lean/Lasserre2LinearBarrier.lean", "rPair_off_diag_row_sum_le"),
+    ("lean/Lasserre2Cert.lean", "lasserre2_limiting_density_23"),
+    ("lean/Lasserre3CyclicSOS.lean", "strict_L3_lt_L2_separation_Z13"),
+    ("lean/SaturationEnergyGap.lean", "super_sqrt_saturation_all_k_ge_4"),
+    ("lean/PrimeBaseSaturation.lean", "k_ge_4_uniform_energy_lower"),
+    ("lean/PrimeBaseSaturation.lean", "k5_base43_sub_four_fifths"),
+    ("lean/SaturationK4Exact.lean", "palindromic_maximal_s4_33"),
+    ("lean/GeneralCompression.lean", "compressed_potential_sound_all_k"),
+    ("lean/RothEscapeCascade.lean", "cyclic6_ceiling_all_ge_8"),
+]
+
+
+class JournalPapersIntegrityTests(unittest.TestCase):
+    def test_01_zero_forbidden_bib_patterns(self):
+        for rel, _, _ in JOURNAL_PAPERS:
+            for fname in ("main.tex", "refs.bib"):
+                txt = (ROOT / rel / fname).read_text(encoding="utf-8")
+                for pat, reason in FORBIDDEN_BIB_PATTERNS:
+                    self.assertIsNone(re.search(pat, txt), f"{rel}/{fname}: {reason}")
+
+    def test_02_legal_hygiene_orcid_and_apache(self):
+        apache_rx = re.compile(r"Apache(?:[- ]License[~ ]|-)2\.0")
+        for rel, _, _ in JOURNAL_PAPERS:
+            txt = (ROOT / rel / "main.tex").read_text(encoding="utf-8")
+            self.assertIn("0009-0006-8168-9648", txt, f"{rel}: missing ORCID")
+            self.assertIsNotNone(apache_rx.search(txt), f"{rel}: missing Apache-2.0 notice")
+            self.assertTrue((ROOT / rel / "README.md").is_file(), f"{rel}: missing README.md")
+            for ln in txt.splitlines():
+                if re.search(r"0thernes\s+LLC", ln, re.I):
+                    self.fail(f"{rel}: unauthorized corporate entity reference: {ln}")
+
+    def test_03_required_sections_present(self):
+        for rel, _, _ in JOURNAL_PAPERS:
+            txt = (ROOT / rel / "main.tex").read_text(encoding="utf-8")
+            self.assertRegex(txt, r"(?i)Claims\s+Ledger", f"{rel}: missing Claims Ledger")
+            self.assertRegex(txt, r"(?i)Summary\s+of\s+Notation|Glossary", f"{rel}: missing Summary of Notation")
+            self.assertRegex(txt, r"(?i)Limitations|Threats\s+to\s+Validity", f"{rel}: missing Limitations")
+            self.assertRegex(txt, r"(?i)CRediT|AI[- ]Contribution", f"{rel}: missing CRediT/AI disclosure")
+
+    def test_04_ams_latex_and_tone_hygiene(self):
+        hype_rx = re.compile(r"\b(breakthroughs?|groundbreaking|revolutionary|game[- ]changing|unprecedented)\b", re.I)
+        dotdot_rx = re.compile(r"\$[^$\n]*\.\.[^$\n]*\$")
+        cli_dash_rx = re.compile(r"\\texttt\{[^}]*--[^}]*\}")
+        map_colon_rx = re.compile(r"[A-Za-z0-9\}]\s+:\s+[^$\n]*\\(?:to|rightarrow|longrightarrow)\b")
+        unbraced_bb_rx = re.compile(r"\\mathbb\s+[A-Z]")
+        bad_diac_rx = re.compile(r"\b(?:Folner|Renyi-2)\b")
+        prose_iff_rx = re.compile(r"(?<![\\A-Za-z_])iff(?![A-Za-z_])")
+        for rel, _, _ in JOURNAL_PAPERS:
+            txt = (ROOT / rel / "main.tex").read_text(encoding="utf-8")
+            self.assertNotIn(r"\usepackage{xurl}", txt)
+            self.assertNotIn(r"\usepackage[utf8]{inputenc}", txt)
+            self.assertNotIn(r"\begin{table}[h!]", txt)
+            body = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in txt.splitlines())
+            body = re.sub(r"\\(?:url|href|path|code|codesm|nolinkurl)\{[^}]*\}", "", body)
+            self.assertIsNone(hype_rx.search(body), f"{rel}: hype wording found")
+            self.assertIsNone(dotdot_rx.search(body), f"{rel}: ASCII '..' inside math span")
+            self.assertIsNone(cli_dash_rx.search(body), f"{rel}: unescaped '--' inside \\texttt")
+            self.assertIsNone(map_colon_rx.search(body), f"{rel}: bare ':' before map arrow")
+            self.assertIsNone(unbraced_bb_rx.search(body), f"{rel}: unbraced \\mathbb")
+            self.assertIsNone(bad_diac_rx.search(body), f"{rel}: missing Folner/Renyi-2 diacritic")
+            self.assertIsNone(prose_iff_rx.search(body), f"{rel}: prose 'iff' found")
+
+    def test_05_pdfs_a24_compliant_and_sha256_match(self):
+        max_bytes = 5 * 1024 * 1024
+        for rel, pdf_name, _ in JOURNAL_PAPERS:
+            dist = ROOT / rel / "dist"
+            pdf = dist / pdf_name
+            self.assertTrue(pdf.is_file(), f"Missing PDF: {pdf}")
+            sz = pdf.stat().st_size
+            self.assertGreater(sz, 40_000, f"Tiny PDF: {pdf}")
+            self.assertLessEqual(sz, max_bytes, f"A24 violation >5 MiB: {pdf}")
+            mf = dist / "SHA256SUMS"
+            self.assertTrue(mf.is_file(), f"Missing SHA256SUMS: {mf}")
+            seen = set()
+            for ln in mf.read_text(encoding="utf-8").splitlines():
+                if not ln.strip():
+                    continue
+                digest, fname = ln.split(None, 1)
+                target = dist / fname.strip()
+                self.assertTrue(target.is_file(), f"Missing target {target}")
+                actual = hashlib.sha256(target.read_bytes()).hexdigest()
+                self.assertEqual(actual, digest, f"SHA-256 mismatch for {target}")
+                seen.add(fname.strip())
+            self.assertIn(pdf_name, seen)
+            self.assertIn("arxiv_submission.tar.gz", seen)
+
+    def test_06_clean_room_arxiv_tarballs(self):
+        for rel, _, _ in JOURNAL_PAPERS:
+            tar_p = ROOT / rel / "dist" / "arxiv_submission.tar.gz"
+            self.assertTrue(tar_p.is_file(), f"Missing tarball: {tar_p}")
+            with tarfile.open(tar_p, "r:gz") as tf:
+                members = sorted(m.name for m in tf.getmembers())
+            self.assertEqual(members, ["main.bbl", "main.tex", "refs.bib"], f"{rel}: dirty tarball {members}")
+
+    def test_07_exact_bibtex_citation_parity(self):
+        for rel, _, _ in JOURNAL_PAPERS:
+            body = "\n".join(
+                re.sub(r"(?<!\\)%.*", "", ln)
+                for ln in (ROOT / rel / "main.tex").read_text(encoding="utf-8").splitlines()
+            )
+            cites = set()
+            for m in re.finditer(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", body):
+                for key in m.group(1).split(","):
+                    cites.add(key.strip())
+            btxt = (ROOT / rel / "refs.bib").read_text(encoding="utf-8")
+            bibs = set(re.findall(r"@\w+\{([^,]+),", btxt))
+            self.assertTrue(bibs, f"{rel}: empty refs.bib")
+            self.assertEqual(sorted(bibs - cites), [], f"{rel}: uncited BibTeX entries")
+            self.assertEqual(sorted(cites - bibs), [], f"{rel}: undefined citation keys")
+
+    def test_08_pure_math_papers_free_of_quantum_clutter(self):
+        clutter_rx = re.compile(r"\b(Moonlab|QGTL|QRNG|libquantumsim|quantum_rng)\b", re.I)
+        for rel, _, is_pure_math in JOURNAL_PAPERS:
+            if not is_pure_math:
+                continue
+            txt = (ROOT / rel / "main.tex").read_text(encoding="utf-8")
+            self.assertIsNone(clutter_rx.search(txt), f"{rel}: exploratory quantum clutter in pure-math paper")
+
+    def test_09_cited_lean_symbols_exist_verbatim(self):
+        for lean_rel, sym in CITED_LEAN_SYMBOLS:
+            p = ROOT / lean_rel
+            self.assertTrue(p.is_file(), f"Missing Lean file: {lean_rel}")
+            txt = p.read_text(encoding="utf-8")
+            self.assertRegex(
+                txt,
+                rf"(?m)^(?:private\s+)?(?:theorem|lemma|def)\s+{re.escape(sym)}\b",
+                f"{lean_rel}: missing cited declaration {sym}",
+            )
+
+    def test_10_index_md_lists_all_seven_papers_and_hashes(self):
+        idx = (ROOT / "papers/journal/INDEX.md").read_text(encoding="utf-8")
+        for rel, pdf_name, _ in JOURNAL_PAPERS:
+            pdf = ROOT / rel / "dist" / pdf_name
+            sha16 = hashlib.sha256(pdf.read_bytes()).hexdigest()[:16]
+            self.assertIn(pdf_name, idx, f"INDEX.md missing {pdf_name}")
+            self.assertIn(sha16, idx, f"INDEX.md SHA-256 prefix drift for {pdf_name}")
+
+
+if __name__ == "__main__":
+    unittest.main()

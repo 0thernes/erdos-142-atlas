@@ -1,7 +1,8 @@
 /-!
 # All-`N` Biased-Fourier Order-2 Lasserre Barrier on `H_3(N)`: `L_2(H_3(N)) = Ω(N^{2/3})`
 
-Pure zero-Mathlib, zero-`Classical.choice`, zero-axiom (`[]`) Lean 4.35.0 proof of an
+Pure zero-Mathlib Lean 4.35.0 proof (standard axioms `[propext, Classical.choice, Quot.sound]`,
+with `integral_L2Interval_feasible` strictly `[propext, Quot.sound]`, zero `sorry`, zero custom axioms) of an
 unconditional all-`N` polynomial lower bound for the Order-2 Lasserre / Sum-of-Squares
 SDP relaxation of 3-AP-free subsets on the integer interval `[0, N)`.
 

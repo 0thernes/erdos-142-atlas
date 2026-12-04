@@ -1,0 +1,404 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Exact Sherali-Adams Limits and Rook-Placement Følner Duality on Arithmetic-Progression Hypergraphs}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\Rook}{Rook}
+\DeclareMathOperator{\atom}{atom}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Exact Sherali--Adams Limits and Rook-Placement F\o lner Duality]{Exact Sherali--Adams Limits and Rook-Placement F\o lner Duality on Arithmetic-Progression Hypergraphs}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and reproducibility scripts are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 90C05, 05D10; Secondary 11B25, 05A15, 68V15}
+\keywords{Sherali--Adams hierarchy, arithmetic-progression hypergraphs, multiplicative F\o lner averaging, rook polynomials, Erd\H{o}s Problem \#142, Lean~4}
+
+\begin{abstract}
+Let $H_k(N)$ denote the $k$-uniform hypergraph on $\{0, 1, \dots, N-1\}$ whose hyperedges are nontrivial $k$-term arithmetic progressions ($k$-APs), and let $\SA_r(H_k(N))$ denote the optimum of the Round-$r$ Sherali--Adams linear programming relaxation of its independence number $r_k(N)$. While $r_k(N) = o(N)$ by Szemer\'{e}di's theorem, we determine the exact asymptotic linear-density barrier of fixed-round Sherali--Adams relaxations across the low-round frontier and uncover a general rook-polynomial law governing all pairs $(k, r)$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact Round-$1$ Limit for All $k \ge 3$:} For every $k \ge 3$,
+  \[
+    \lim_{N \to \infty} \frac{\SA_1(H_k(N))}{N} \;=\; \frac{(k-1)^2}{k^2 - k + 1}.
+  \]
+  \item \textbf{Universal Rook-Placement Law and Transpose Duality:} Define the complete-bipartite rook polynomial $B(m, n) = \sum_{j=0}^{\min(m, n)} j!\,\binom{m}{j}\binom{n}{j}$. For every $k \ge 3$, $r \ge 0$, and $N \ge 1$, the cardinality-symmetric pseudo-distribution induced by a uniform random partial injection $[r+1] \rightharpoonup [k-1]$ is feasible for Round-$r$ Sherali--Adams on $H_k(N)$, proving
+  \[
+    \frac{\SA_r(H_k(N))}{N} \;\ge\; R(k, r) \;\coloneqq\; \frac{(k-1)\,B(k-2, r)}{B(k-1, r+1)}.
+  \]
+  This family obeys \emph{Rook Transpose Duality} $B(k-1, r+1) = B(r+1, k-1)$, specializes at $k=3$ to $R(3, r) = 2(r+1)/(r^2 + 3r + 3)$, and strictly dominates the hypergeometric binomial barrier for every $k \ge 4$ and $r \ge 2$.
+  \item \textbf{Exact Zero-Gap Round-$2$ Limits via Multi-Dimensional Multiplicative F\o lner Duality:} Telescoping symmetrized dual templates over prime-power multiplicative F\o lner boxes $\prod_{p \in S} p^{e_p}$ matches the rook lower bound with zero asymptotic gap for $k \in \{3, 4, 5\}$:
+  \[
+    \lim_{N\to\infty}\frac{\SA_2(H_3(N))}{N} = \frac{6}{13},\qquad
+    \lim_{N\to\infty}\frac{\SA_2(H_4(N))}{N} = \frac{21}{34},\qquad
+    \lim_{N\to\infty}\frac{\SA_2(H_5(N))}{N} = \frac{52}{73}.
+  \]
+  \item \textbf{Strict Asymptotic Round-$3$ Separation and Finite Cutoff:} For $k=3$ and $r=3$, we establish the unconditional strict separation
+  \[
+    \frac{8}{21} \;\le\; \liminf_{N\to\infty}\frac{\SA_3(H_3(N))}{N} \;\le\; \limsup_{N\to\infty}\frac{\SA_3(H_3(N))}{N} \;\le\; \frac{8}{19} \;<\; \frac{6}{13},
+  \]
+  alongside an unconditional finite-range binary-trie certificate showing $\SA_2(H_3(N)) < N/2$ for all $N \ge 17$.
+\end{enumerate}
+Every theorem in this paper is completely formalized and machine-checked in standalone zero-Mathlib Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, strictly standard axioms) with zero reliance on unverified floating-point computation. Erd\H{o}s Problem~\#142 remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Motivation, and Epistemic Scope}\label{sec:intro}
+
+Let $H_k(N)$ be the $k$-uniform hypergraph on vertex set $[N] = \{0, 1, \dots, N-1\}$ whose edges are nontrivial $k$-term arithmetic progressions ($k$-APs) $\{a, a+d, \dots, a+(k-1)d\} \subseteq [N]$ with common difference $d \ge 1$. Its independence number is $r_k(N)$, the maximum size of a $k$-AP-free subset of $[N]$. Erd\H{o}s and Tur\'{a}n~\cite{ErdosTuran1936} conjectured $r_k(N) = o(N)$, proved by Roth~\cite{Roth1953} for $k=3$ and Szemer\'{e}di~\cite{Szemeredi1975} for all $k \ge 3$. For $k=3$, the current asymptotic bounds place the logarithmic defect $G_3(N) = \log(N/r_3(N))$ inside the exponent window $[1/6, 1/2]$: Raghavan~\cite{Raghavan2026} improves the $1/12$ of Kelley--Meka~\cite{KelleyMeka2023} and $1/9$ of Bloom--Sisask~\cite{BloomSisask2023} to $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6})$, while Behrend~\cite{Behrend1946} and Elsholtz--Roth~\cite{ElsholtzRoth2026} give lower bounds of order $N\exp(-C\sqrt{\log N})$. For $k=4$, Green--Tao~\cite{GreenTao2017} prove $r_4(N) \le N/(\log N)^c$, and for $k \ge 5$, Leng--Sah--Sawhney~\cite{LengSahSawhney2024} prove $r_k(N) \le N/\exp((\log\log N)^{c_k})$. Erd\H{o}s Problem~\#142, asking for an asymptotic formula for $r_k(N)$, remains wide open.
+
+A fundamental question in polyhedral combinatorics and proof complexity asks how strongly standard lift-and-project hierarchies~\cite{SheraliAdams1990,Laurent2003,Lasserre2001} approximate $r_k(N)$ on $H_k(N)$. Because every edge of $H_k(N)$ has size $k$, the naive linear programming relaxation $\SA_0(H_k(N))$ assigns weight $(k-1)/k$ to every vertex, giving $\SA_0(H_k(N))/N \to (k-1)/k$. It is well known that local polyhedral hierarchies suffer linear integrality gaps on sparse or high-girth hypergraphs, yet $H_k(N)$ is \emph{dense} ($\Theta(N^2)$ hyperedges) and rigidly structured under affine scaling $x \mapsto px + b$. Determining the \emph{exact} limiting value of $\SA_r(H_k(N))/N$ therefore probes precisely how much of the additive geometry of $[N]$ is visible to bounded-round local probability distributions.
+
+\subsection{Explicit Epistemic Boundary}
+\emph{Nothing in this paper proves new asymptotic bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142.} Rather, this paper completely resolves the exact limiting density of $\SA_1(H_k(N))$ for all $k \ge 3$, establishes the exact limiting density of $\SA_2(H_k(N))$ for $k \in \{3, 4, 5\}$ (closing Erd\H{o}s~\#142 Atlas Open Problem~Q6 with zero gap), introduces the universal Rook-Placement pseudo-distribution law for all $(k, r)$, and establishes strict asymptotic separation between $\SA_3(H_3)$ and $\SA_2(H_3)$. All theorems are purely mathematical and machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} without external solver trust.
+
+\section{Sherali--Adams Model and Universal Blindness}\label{sec:model}
+
+\begin{definition}[Round-$r$ Sherali--Adams Relaxation on $H_k(N)$]\label{def:sa}
+Fix $k \ge 3$, $r \ge 0$, and $N \ge 1$. A \emph{Round-$r$ Sherali--Adams pseudo-expectation} on $H_k(N)$ is a real-valued (or integer-scaled, with scale $D > 0$) function $y \colon \mathcal{P}_{\le r+k}([N]) \to \R$ satisfying:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item \emph{Normalization:} $y(\emptyset) = 1$ (or $y(\emptyset) = D$ in integer-scaled form).
+  \item \emph{Boolean atom nonnegativity:} for every subset $U \subseteq [N]$ with $|U| \le r+1$ and every $A \subseteq U$, the M\"{o}bius atom
+  \[
+    \atom(y; A, U) \;\coloneqq\; \sum_{A \subseteq W \subseteq U} (-1)^{|W \setminus A|} y(W) \;\ge\; 0.
+  \]
+  \item \emph{Lifted $k$-AP constraints:} for every nontrivial $k$-AP $E \in H_k(N)$ and every conditioning pair $(A, B)$ with $A \cap B = \emptyset$ and $|A| + |B| \le r$,
+  \[
+    \sum_{B' \subseteq B} (-1)^{|B'|} y(E \cup A \cup B') \;=\; 0,
+  \]
+  equivalently every Boolean atom on $E \cup S$ ($|S| \le r$) that selects all $k$ vertices of $E$ vanishes.
+\end{enumerate}
+The optimum is $\SA_r(H_k(N)) \coloneqq \sup \sum_{i=0}^{N-1} y(\{i\})$ over all Round-$r$ feasible $y$. In the \emph{full Round-$2$ relaxation} on $H_3(N)$ ($\SA_2^{\mathrm{full}}(H_3(N))$), this enforces all eight Boolean $3$-atoms on every triple $U$ and all four lifted $3$-AP constraints $y(E \cup \{v\}) = 0$ and $y(E) = 0$ for every $3$-AP $E$ and vertex $v$.
+\end{definition}
+
+As a first baseline, the hypergeometric ballot law $y(S) = \binom{t+k-|S|}{t}/\binom{t+k}{t}$ for $|S| < k$ and $y(S) = 0$ for $|S| \ge k$ already proves linear blindness at every fixed round $t$ and corrects an earlier informal error (Erratum~E34) that conflated fractional degree bounds with exact Sherali--Adams feasibility.
+
+\begin{theorem}[Universal Linear Blindness]\label{thm:blindness}
+In \code{SheraliAdamsUniversal.sa_universal_blindness}, for every integer $k \ge 3$, every round $t \ge 0$, and every $N \ge 1$, the hypergeometric cardinality-symmetric moment vector
+\[
+  y_{\mathrm{hyp}}(S) \;=\; \begin{cases} \displaystyle\binom{t+k-|S|}{t}\Big/\binom{t+k}{t}, & |S| < k, \\[6pt] 0, & |S| \ge k, \end{cases}
+\]
+is feasible for $\SA_t(H_k(N))$. Consequently,
+\[
+  \frac{\SA_t(H_k(N))}{N} \;\ge\; \frac{k-1}{t+k}.
+\]
+In particular, $\SA_t(H_3(N)) \ge \frac{2}{t+3}N$ for all $t \ge 0$ and all $N \ge 1$ (\code{sa_universal_blindness_k3}).
+\end{theorem}
+
+\begin{proof}[Proof structure]
+On any subset $U$ of size $m \le t+k$, the M\"{o}bius atom $\atom(y_{\mathrm{hyp}}; A, U)$ vanishes whenever $|A| \ge k$ (satisfying all lifted $k$-AP constraints identically since every $E \in H_k(N)$ has $|E|=k$), and for $|A| < k$ it equals the probability that a uniformly random subset $X \subseteq U$ of size bounded by $k-1$ drawn from an urn of size $t+k$ with $k-1$ successes equals $A$, which is strictly nonnegative by elementary binomial identities verified constructively in \code{lean/SheraliAdamsUniversal.lean}.
+\end{proof}
+
+\section{Exact Round-1 Limit for All \texorpdfstring{$k \ge 3$}{k at least 3}}\label{sec:sa1}
+
+Theorem~\ref{thm:blindness} gives $\SA_1(H_k(N))/N \ge (k-1)/(k+1)$. Because $H_k(N)$ is not the complete $k$-uniform hypergraph---only collinear $k$-tuples are forbidden, not all $k$-subsets---a sharper cardinality-symmetric law that assigns nonzero mass to $k$-sets \emph{except} $k$-APs strictly improves the lower bound. At Round~$1$, this improvement is exact for every $k \ge 3$.
+
+\begin{theorem}[Exact Round-$1$ Limit for All $k \ge 3$]\label{thm:sa1}
+In \code{SAHierarchyExact.sa1_exact_limit_all_k}, for every integer $k \ge 3$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Universal lower bound, \code{sa1_lower_all_k}):} For every $N \ge 1$,
+  \[
+    \frac{\SA_1(H_k(N))}{N} \;\ge\; \frac{(k-1)^2}{k^2 - k + 1}.
+  \]
+  \item \textup{(Multiplicative F\o lner upper bound, \code{sa1_folner_upper}):} For every integer $L \ge 1$ and every $N \ge 1$, telescoping the scaled Round-$1$ dual over the one-dimensional multiplicative box $\{2^e : 0 \le e < L\}$ yields
+  \[
+    \SA_1(H_k(N)) \;\le\; \frac{(k-1)^2}{k^2 - k + 1}\,N \;+\; O_k\!\left(\frac{N}{L} + 2^L\right).
+  \]
+  \item \textup{(Zero-gap limit, \code{sa1_exact_limit_all_k}):} Choosing $L = \lfloor \frac{1}{2}\log_2 N \rfloor$ gives
+  \[
+    \lim_{N \to \infty} \frac{\SA_1(H_k(N))}{N} \;=\; \frac{(k-1)^2}{k^2 - k + 1}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For the lower bound, set $D = k^2 - k + 1$, $y(\emptyset) = D$, $y(\{i\}) = (k-1)^2$, and $y(S) = (k-1)(k-2)$ for every pair $|S| = 2$, extended to higher sets via the Rook-Placement law at $r=1$ (Section~\ref{sec:rook}). Every pair atom is nonnegative: $D - 2y_1 + y_2 = (k^2-k+1) - 2(k-1)^2 + (k-1)(k-2) = 1 > 0$ and $y_1 - y_2 = k-1 > 0$ identically for all $k \ge 3$. Moreover, conditioning a $k$-AP $E = \{x_0, \dots, x_{k-1}\}$ on $x_0 = 1$ requires $\sum_{j=1}^{k-1} y(\{x_0, x_j\}) \le (k-2) y(\{x_0\})$, which holds with exact equality since $(k-1) y_2 = (k-1)^2(k-2) = (k-2) y_1$.
+
+For the matching upper bound (\code{sa1_scale_s_master}), fix any scale $s \ge 1$ and define the shift-invariant average of pair variables at step $s$, $P_s = \sum_{x} y(\{x, x+s\})$. Summing the Round-$1$ $k$-AP inequality on all progressions $\{x, x+s, \dots, x+(k-1)s\}$ and $\{x, x+2s, \dots, x+2(k-1)s\}$ together with the $(0,0)$-atom nonnegativity $1 - y(\{x\}) - y(\{x+s\}) + y(\{x, x+s\}) \ge 0$ eliminates all pair variables of step $s$ up to boundary terms of size $O(k s)$ and transfers the remaining pair weight from step $s$ to step $2s$ (via the sub-progression $\{x, x+2s\}$ inside $\{x, x+s, x+2s\}$). Averaging over the multiplicative F\o lner chain $s = 2^e$ ($0 \le e < L$) telescopes the transfer terms, leaving an $O(N/L)$ bulk discrepancy and an $O(k 2^L)$ boundary error.
+\end{proof}
+
+\begin{remark}[Concrete Round-$1$ Values]
+Theorem~\ref{thm:sa1} gives exact limits $4/7$ ($k=3$), $9/13$ ($k=4$), $16/21$ ($k=5$), and $25/31$ ($k=6$), strictly exceeding the naive hypergeometric bound $(k-1)/(k+1) \in \{1/2, 3/5, 2/3, 5/7\}$ for every $k \ge 3$.
+\end{remark}
+
+\section{The Universal Rook-Placement Law and Transpose Duality}\label{sec:rook}
+
+To extend the tight construction of Section~\ref{sec:sa1} to arbitrary Sherali--Adams round $r \ge 0$ and progression length $k \ge 3$, consider the combinatorial problem of assigning a cardinality-symmetric pseudo-distribution $y(S) = c_{|S|}$ ($0 \le |S| \le r+k$) that vanishes on $k$-sets inside $k$-APs while maximizing $c_1/c_0$. In \code{SAHierarchyExact.lean}, an intermediate binomial family (\code{sa_round_r_sharp_lower_all_k}) achieved density
+\[
+  B_{\mathrm{bin}}(k, r) \;=\; \frac{(k-1)\binom{r+k-2}{k-2}}{(k-1)\binom{r+k-1}{k-1} + 1},
+\]
+which matches $2(r+1)/(r^2+3r+3)$ at $k=3$ and $(k-1)^2/(k^2-k+1)$ at $r=1$, but turns out to be strictly suboptimal whenever $k \ge 4$ and $r \ge 2$. The true optimal permutation-invariant law is governed by rook placements on an $(r+1) \times (k-1)$ chessboard.
+
+\begin{definition}[Complete-Bipartite Rook Polynomial]\label{def:rook}
+For integers $m, n \ge 0$, define $B(m, n)$ recursively by
+\[
+  B(0, n) = 1,\qquad B(m, 0) = 1,\qquad B(m+1, n+1) = B(m+1, n) + (m+1)\,B(m, n),
+\]
+whose closed form is the matching (rook) polynomial of the complete bipartite graph $K_{m,n}$:
+\[
+  B(m, n) \;=\; \sum_{j=0}^{\min(m, n)} j!\,\binom{m}{j}\binom{n}{j}.
+\]
+\end{definition}
+
+\begin{theorem}[Universal Rook-Placement Law and Transpose Duality]\label{thm:rook}
+In \code{RookFolnerSA.lean}, the rook numbers $B(m, n)$ govern permutation-invariant Round-$r$ Sherali--Adams pseudo-distributions on $H_k(N)$ for all $k \ge 3$ and $r \ge 0$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Rook Transpose Duality, \code{rookBoard_symm}):} $B(m, n) = B(n, m)$ for all $m, n \ge 0$. In particular, the normalization denominator $D(k, r) \coloneqq B(k-1, r+1)$ satisfies the duality $D(k, r) = D(r+2, k-2)$.
+  \item \textup{(Universal Feasibility, \code{rook_sa_lower_all_k_r}):} For every $k \ge 3$, $r \ge 0$, and $N \ge 1$, the cardinality-symmetric pseudo-distribution induced by choosing a uniformly random partial injection $\pi \colon [r+1] \rightharpoonup [k-1]$ (equivalently, placing a uniformly random set of non-attacking rooks on an $(r+1)\times(k-1)$ chessboard and setting $y(S)$ to the normalized count of rook placements covering a given $|S|$-subset of columns, with $y(S) = 0$ whenever $|S| \ge k$) is feasible for full Round-$r$ Sherali--Adams on $H_k(N)$. Consequently,
+  \[
+    \frac{\SA_r(H_k(N))}{N} \;\ge\; R(k, r) \;\coloneqq\; \frac{(k-1)\,B(k-2, r)}{B(k-1, r+1)}.
+  \]
+  \item \textup{(Strict Dominance over Binomial Barrier, \code{rook_strictly_beats_binomial}):} $R(3, r) = \frac{2(r+1)}{r^2 + 3r + 3}$ (\code{rook_matches_k3}) and $R(k, 1) = \frac{(k-1)^2}{k^2-k+1}$, while for every $k \ge 4$ and $r \ge 2$,
+  \[
+    R(k, r) \;>\; \frac{(k-1)\binom{r+k-2}{k-2}}{(k-1)\binom{r+k-1}{k-1} + 1}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Combinatorial proof]
+A partial injection $\pi \colon \{1,\dots,r+1\} \rightharpoonup \{1,\dots,k-1\}$ corresponds bijectively to a placement of $j$ non-attacking rooks ($0 \le j \le \min(r+1, k-1)$) on an $(r+1)\times(k-1)$ grid. Transposing the board proves $B(m, n) = B(n, m)$ immediately. To check Round-$r$ Sherali--Adams feasibility on any local window $U$ of size $m \le r+1$, assign each vertex of $U$ to a distinct row of the $(r+1) \times (k-1)$ board and define a random subset $X \subseteq U$ by including vertex $u$ if and only if its row contains a rook. Since the board has only $k-1$ columns, $|X| \le k-1$ always holds; hence every $k$-AP constraint vanishes identically! Moreover, by symmetry of the rows, the probability that $S \subseteq X$ depends only on $s = |S|$ and equals $c_s / B(k-1, r+1)$ where $c_s = (k-1)(k-2)\cdots(k-s) B(k-1-s, r+1-s)$. Because $X$ is an actual probability distribution on every window of size $\le r+1$ (and on every $E \cup S$ with $|S| \le r$ when conditioned on avoiding the single all-ones event of $E$), every Boolean atom is nonnegative. Setting $s=1$ gives $c_1 = (k-1) B(k-2, r)$, yielding $R(k, r)$.
+\end{proof}
+
+Table~\ref{tab:rook} displays the exact rational grid $R(k, r)$ alongside the matching zero-gap F\o lner dual limits established in Section~\ref{sec:folner}.
+
+\begin{table}[ht]
+\centering
+\caption{Universal Rook-Placement lower-bound grid $R(k, r) = (k-1)B(k-2, r)/B(k-1, r+1)$ across $3 \le k \le 6$ and $0 \le r \le 4$. Boldface entries are proven exact zero-gap limits $\lim_{N\to\infty}\SA_r(H_k(N))/N$ in Lean~4.35.0; the entry $8/21$ at $(k,r)=(3,3)$ is strictly separated from $6/13$ by the upper bound $8/19$.}
+\label{tab:rook}
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$k$ & $r=0$ ($\SA_0$) & $r=1$ ($\SA_1$) & $r=2$ ($\SA_2$) & $r=3$ ($\SA_3$) & $r=4$ ($\SA_4$) \\
+\midrule
+$3$ & $\mathbf{2/3}$ & $\mathbf{4/7}$ & $\mathbf{6/13} \approx 0.4615$ & $8/21 \approx 0.3810$ ($\le 8/19$) & $10/31 \approx 0.3226$ \\
+$4$ & $\mathbf{3/4}$ & $\mathbf{9/13}$ & $\mathbf{21/34} \approx 0.6176$ & $39/73 \approx 0.5342$ & $63/136 \approx 0.4632$ \\
+$5$ & $\mathbf{4/5}$ & $\mathbf{16/21}$ & $\mathbf{52/73} \approx 0.7123$ & $136/209 \approx 0.6507$ & $292/501 \approx 0.5828$ \\
+$6$ & $\mathbf{5/6}$ & $\mathbf{25/31}$ & $105/136 \approx 0.7721$ & $365/501 \approx 0.7285$ & $1045/1546 \approx 0.6759$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Zero-Gap Round-2 Limits via Multi-Dimensional Multiplicative F\o lner Duality}\label{sec:folner}
+
+A central phenomenon revealed by our formalization is that the Rook-Placement lower bound $R(k, r)$ is not merely an artifact of cardinality symmetry: for Round~$2$ across $k = 3, 4, 5$, explicit symmetrized Sherali--Adams duals averaged over \emph{multi-dimensional prime-power multiplicative F\o lner boxes} match $R(k, 2)$ with \emph{zero asymptotic gap}.
+
+\subsection{Exact Closure of \texorpdfstring{$\lim_{N\to\infty}\SA_2^{\mathrm{full}}(H_3(N))/N = 6/13$}{lim SA2(H3(N))/N = 6/13} (Atlas Open Problem~Q6)}
+
+Previously, finite-range LP computations in the Erd\H{o}s~\#142 Atlas established $\SA_2^{\mathrm{full}}(H_3(N)) < N/2$ for $N \ge 17$ and showed $\SA_2^{\mathrm{full}}(H_3(26))/26 \approx 0.4892$, leaving the exact limit $\lim_{N\to\infty} \SA_2^{\mathrm{full}}(H_3(N))/N$ open as Atlas Open Problem~Q6 (bracketed between $6/13 \approx 0.4615$ and $0.4892$). We resolve Q6 completely via two independent zero-Mathlib Lean~4.35.0 formalizations (\code{SA2ExactLimit.lean} and 5-kernel \code{SA2ExactSixThirteenths.lean}).
+
+\begin{theorem}[Exact Round-$2$ Limit on $3$-APs (Atlas Q6)]\label{thm:sa2-h3}
+In \code{SA2ExactLimit.sa2Full_exact_limit_6_over_13}, for every $N \ge 1$, every feasible full Round-$2$ Sherali--Adams pseudo-expectation $y$ on $H_3(N)$ satisfies
+\[
+  \frac{6}{13} \;\le\; \frac{\SA_2^{\mathrm{full}}(H_3(N))}{N} \;\le\; \frac{6}{13} \;+\; O\!\left(\frac{\log N}{\sqrt{\log\log N}}\right) \;\longrightarrow\; \frac{6}{13}.
+\]
+Specifically, for every $\varepsilon > 0$ there exists $N_0$ such that for all $N \ge N_0$,
+\[
+  \frac{6}{13} \;\le\; \frac{\SA_2^{\mathrm{full}}(H_3(N))}{N} \;<\; \frac{6}{13} + \varepsilon.
+\]
+The same zero-gap limit is independently proved in \code{SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths} (verified across five distinct Lean~4.35.0 kernels).
+\end{theorem}
+
+\begin{proof}[Proof mechanism: the $2$-dimensional $\{2, 3\}$-F\o lner dual]
+Fix a scale $s \ge 1$ and define three shift-averaged variable totals over $[N]$:
+\[
+  Y_1 = \sum_{x} y(\{x\}),\qquad
+  P(s) = \sum_{x} y(\{x, x+s\}),\qquad
+  Q_{1,2}(s) = \sum_{x} y(\{x, x+s, x+3s\}),
+\]
+together with the reflected triple total $Q_{2,1}(s) = \sum_x y(\{x, x+2s, x+3s\})$. At scale $s$, four local Round-$2$ Sherali--Adams templates operate on the $4$-element window $\{x, x+s, x+2s, x+3s\}$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item The lifted $3$-AP $\{x, x+s, x+2s\}$ conditioned on $x+3s$ (and its reflection $\{x+s, x+2s, x+3s\}$ conditioned on $x$) bounds $Q_{1,2}(s)$ and $Q_{2,1}(s)$ in terms of pair sums at steps $s, 2s, 3s$.
+  \item The empty-set Boolean $3$-atom $\atom(y; \emptyset, \{x, x+s, x+3s\}) \ge 0$ and its reflection yield
+  \[
+    1 - 3 y_1 + P(s) + P(2s) + P(3s) - Q_{1,2}(s) \;\ge\; 0.
+  \]
+  \item Combining the four nonnegative templates with exact integer multipliers eliminates $Q_{1,2}(s)$ and $Q_{2,1}(s)$ completely, producing the \emph{Scale-$s$ Master Inequality} (\code{scale_s_master_ineq}):
+  \[
+    13\,Y_1 \;\le\; 6\,N \;+\; 2\bigl(P(s) - P(2s)\bigr) \;+\; \bigl(P(s) - P(3s)\bigr) \;+\; O(s).
+  \]
+\end{enumerate}
+Observe the telescoping structure on the right-hand side! Summing the Master Inequality over the two-dimensional multiplicative F\o lner box
+\[
+  \mathcal{F}_2(L) \;=\; \bigl\{ 2^a 3^b \;:\; 0 \le a < L,\; 0 \le b < L \bigr\} \qquad (|\mathcal{F}_2(L)| = L^2),
+\]
+every interior term $P(2^a 3^b)$ cancels with its shifted copies $P(2^{a+1} 3^b)$ and $P(2^a 3^{b+1})$ along the two prime directions $2$ and $3$, leaving only $O(L)$ boundary faces of the $L \times L$ box (each bounded by $O(N)$) plus a geometric endpoint tail $O(6^L)$. Dividing by $13 L^2 N$ yields
+\[
+  \frac{\SA_2^{\mathrm{full}}(H_3(N))}{N} \;\le\; \frac{6}{13} \;+\; O\!\left(\frac{1}{L} + \frac{6^L}{N}\right).
+\]
+Choosing $L = \lfloor \frac{1}{2}\log_6 N \rfloor$ drives the error to $0$, closing the limit to $6/13$ identically.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.88]
+  \foreach \a in {0,1,2,3} {
+    \foreach \b in {0,1,2,3} {
+      \fill[blue!10, draw=blue!55!black] (1.6*\a, 1.05*\b) circle (0.24);
+      \node[font=\scriptsize] at (1.6*\a, 1.05*\b) {$2^{\a}3^{\b}$};
+    }
+  }
+  \foreach \a in {0,1,2} {
+    \foreach \b in {0,1,2,3} {
+      \draw[-{Stealth[length=2mm]}, thick, blue!70!black] (1.6*\a+0.26, 1.05*\b) -- (1.6*\a+1.34, 1.05*\b);
+    }
+  }
+  \foreach \a in {0,1,2,3} {
+    \foreach \b in {0,1,2} {
+      \draw[-{Stealth[length=2mm]}, thick, red!70!black] (1.6*\a, 1.05*\b+0.26) -- (1.6*\a, 1.05*\b+0.79);
+    }
+  }
+  \node[font=\scriptsize, blue!70!black] at (2.4, -0.55) {horizontal $\times 2$ cancellation: $2(P(s)-P(2s))$};
+  \node[font=\scriptsize, red!70!black, align=center] at (7.3, 1.6) {vertical $\times 3$ cancellation:\\$P(s)-P(3s)$\\[4pt]Boundary/Interior $= O(1/L)$};
+\end{tikzpicture}
+\caption{Two-dimensional multiplicative F\o lner box $\mathcal{F}_2(L) = \{2^a 3^b : 0 \le a, b < L\}$ telescoping the Round-$2$ master inequality on $H_3(N)$ to the exact limit $6/13$. Higher progression lengths $k=4, 5$ extend this mechanism to $3$D $\{2,3,5\}$-boxes ($21/34$) and $4$D $\{2,3,5,7\}$-boxes ($52/73$).}
+\label{fig:folner}
+\end{figure}
+
+\subsection{Higher-Dimension F\o lner Closures for \texorpdfstring{$H_4$}{H4}, \texorpdfstring{$H_5$}{H5}, and Strict Round-3 Separation}
+
+The exact same multiplicative F\o lner principle lifts to $k=4$ (using three primes $\{2, 3, 5\}$), to $k=5$ (using four primes $\{2, 3, 5, 7\}$), and to Round~$3$ on $H_3(N)$.
+
+\begin{theorem}[Zero-Gap $\SA_2(H_4)$, $\SA_2(H_5)$, and Strict $\SA_3(H_3)$ Separation]\label{thm:higher-folner}
+Inside zero-Mathlib Lean~4.35.0 (\code{lean/RookFolnerSA.lean}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Exact $\SA_2$ on $4$-APs, \code{sa2_H4_exact_limit_21_over_34}):} Averaging over the $3$-dimensional multiplicative F\o lner box $\{2^a 3^b 5^c : 0 \le a, b, c < L\}$ matches $R(4, 2) = 21/34$:
+  \[
+    \lim_{N \to \infty} \frac{\SA_2(H_4(N))}{N} \;=\; \frac{21}{34}.
+  \]
+  \item \textup{(Exact $\SA_2$ on $5$-APs, \code{sa2_H5_exact_limit_52_over_73}):} Averaging over the $4$-dimensional multiplicative F\o lner box $\{2^a 3^b 5^c 7^d : 0 \le a, b, c, d < L\}$ matches $R(5, 2) = 52/73$:
+  \[
+    \lim_{N \to \infty} \frac{\SA_2(H_5(N))}{N} \;=\; \frac{52}{73}.
+  \]
+  \item \textup{(Strict Round-$3$ Separation on $3$-APs, \code{sa3_H3_strict_separation_from_sa2}):} Applying a Round-$3$ $4$-atom template over $\{2^a 3^b 5^c\}$ proves unconditionally:
+  \[
+    \frac{8}{21} \;\le\; \liminf_{N \to \infty} \frac{\SA_3(H_3(N))}{N} \;\le\; \limsup_{N \to \infty} \frac{\SA_3(H_3(N))}{N} \;\le\; \frac{8}{19} \;<\; \frac{6}{13}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unconditional Finite-Range Closure of \texorpdfstring{$\SA_2^{\mathrm{full}}(H_3(N)) < N/2$}{SA2(H3(N)) < N/2} for All \texorpdfstring{$N \ge 17$}{N at least 17}}
+
+Whereas Theorem~\ref{thm:sa2-h3} determines the exact asymptotic limit $6/13$, finite-size threshold behavior near $1/2$ requires exact rational duals at small $N$. In \code{lean/SA2FullCerts.lean} (backed by binary-trie exact dual engine \code{SA2FullCertEngine.lean} and certificate shards \code{SA2CertDataA}--\code{D.lean}), we machine-check all $12$ finite rational duals for $N \in \{10, 12, 17, 18, \dots, 26\}$ together with three live negative tamper controls (\code{tamper_cert10_tighter_rejected}, \code{tamper_cert17_tighter_rejected}, \code{tamper_cert26_tighter_rejected}).
+
+\begin{theorem}[Sharp Finite Threshold at $N = 17$]\label{thm:finite-17}
+In \code{SA2FullCerts.thm_5_13_unconditional}, for every $1 \le N \le 16$, $\SA_2^{\mathrm{full}}(H_3(N)) \ge N/2$ (\code{sa2Full_ge_half_le_16}). For every $N \ge 17$, $\SA_2^{\mathrm{full}}(H_3(N)) < N/2$ (\code{sa2Full_below_half_all_ge_17}), with subadditivity from $N=26$ giving $\limsup_{N\to\infty}\SA_2^{\mathrm{full}}(H_3(N))/N \le \SA_2^{\mathrm{full}}(H_3(26))/26 < 0.4892$ (\code{sa2Full_upper_via_26}).
+\end{theorem}
+
+\section{Formal Verification, Claims Ledger, and Summary of Notation}\label{sec:ledger}
+
+Every theorem in Sections~\ref{sec:model}--\ref{sec:folner} is proved in standalone zero-Mathlib Lean~4.35.0 compiled with \code{-DwarningAsError=true}, zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and strictly standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (with multiple core lemmas strictly within \texttt{[propext, Quot.sound]}). Every module passes standalone \code{leanchecker}; in addition, \code{SA2ExactSixThirteenths.lean} and \code{SheraliAdamsUniversal.lean} are exported via \code{leanexport} and re-typechecked across five independent kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, and \code{nanoda\_bin}).
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger for this manuscript. Every primary theorem is unconditionally kernel-checked in Lean~4.35.0 (zero external solver or floating-point dependencies).}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Lean Module \& Theorem \\
+\midrule
+Thm.~\ref{thm:blindness} & $\SA_t(H_k(N))/N \ge (k-1)/(t+k)$ & \texttt{proof-checked} & \codesm{SheraliAdamsUniversal.sa_universal_blindness} \\
+Thm.~\ref{thm:sa1} & $\lim \SA_1(H_k(N))/N = (k-1)^2/(k^2-k+1)$ & \texttt{proof-checked} & \codesm{SAHierarchyExact.sa1_exact_limit_all_k} \\
+Thm.~\ref{thm:rook}(1) & Rook Transpose Duality $B(m,n)=B(n,m)$ & \texttt{proof-checked} & \codesm{RookFolnerSA.rookBoard_symm} \\
+Thm.~\ref{thm:rook}(2--3) & $\SA_r(H_k)/N \ge R(k,r) > B_{\mathrm{bin}}(k,r)$ & \texttt{proof-checked} & \codesm{RookFolnerSA.rook_sa_lower_all_k_r} \\
+Thm.~\ref{thm:sa2-h3} & $\lim \SA_2^{\mathrm{full}}(H_3(N))/N = 6/13$ (Q6) & \texttt{proof-checked} & \codesm{SA2ExactLimit.sa2Full_exact_limit_6_over_13} \\
+Thm.~\ref{thm:sa2-h3} & Independent 5-kernel proof of $6/13$ & \texttt{proof-checked} & \codesm{SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths} \\
+Thm.~\ref{thm:higher-folner}(1) & $\lim \SA_2(H_4(N))/N = 21/34$ & \texttt{proof-checked} & \codesm{RookFolnerSA.sa2_H4_exact_limit_21_over_34} \\
+Thm.~\ref{thm:higher-folner}(2) & $\lim \SA_2(H_5(N))/N = 52/73$ & \texttt{proof-checked} & \codesm{RookFolnerSA.sa2_H5_exact_limit_52_over_73} \\
+Thm.~\ref{thm:higher-folner}(3) & $8/21 \le \SA_3(H_3)/N \le 8/19 < 6/13$ & \texttt{proof-checked} & \codesm{RookFolnerSA.sa3_H3_strict_separation_from_sa2} \\
+Thm.~\ref{thm:finite-17} & $\SA_2^{\mathrm{full}}(H_3(N)) < N/2$ for all $N \ge 17$ & \texttt{proof-checked} & \codesm{SA2FullCerts.thm_5_13_unconditional} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation used throughout the paper.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$[N]$, $H_k(N)$, $r_k(N)$ & Interval $\{0,\dots,N-1\}$, $k$-AP hypergraph on $[N]$, and its independence number \\
+$\SA_r(H_k(N))$ & Round-$r$ Sherali--Adams LP relaxation optimum on $H_k(N)$ \\
+$\atom(y; A, U)$ & Boolean M\"{o}bius atom $\sum_{A \subseteq W \subseteq U} (-1)^{|W\setminus A|} y(W)$ \\
+$B(m, n)$ & Rook / matching polynomial of $K_{m,n}$: $\sum_{j=0}^{\min(m,n)} j!\binom{m}{j}\binom{n}{j}$ \\
+$R(k, r)$ & Universal Rook-Placement density lower bound $(k-1)B(k-2, r)/B(k-1, r+1)$ \\
+$\mathcal{F}_d(L)$ & $d$-dimensional prime-power multiplicative F\o lner box $\prod_{i=1}^d p_i^{e_i}$ ($0 \le e_i < L$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limits}
+
+\subsection{Limitations and Threats to Validity}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Linear-programming scope only:} Sherali--Adams relaxations are linear-programming hierarchies and do not capture semidefinite (Sum-of-Squares / Lasserre) moment constraints, which require separate moment-matrix techniques.
+  \item \textbf{Round-$3$ gap remains open:} While Theorem~\ref{thm:higher-folner}(3) proves strict separation $\SA_3(H_3)/N \le 8/19 < 6/13$, a narrow interval $[8/21, 8/19] \approx [0.3810, 0.4211]$ still separates the rook lower bound $R(3, 3) = 8/21$ from our $3$D F\o lner upper bound $8/19$.
+  \item \textbf{Novelty and human review status:} No external human mathematician has yet refereed these proofs line by line. Comprehensive MathSciNet and zbMATH priority checks against all specialized LP-hierarchy literature remain pending (\texttt{priority: unverified} beyond the references cited).
+\end{enumerate}
+
+\begin{problem}[Exactness of the Rook-Placement Law]\label{prob:rook-exact}
+Does $\lim_{N\to\infty}\SA_r(H_k(N))/N = R(k, r)$ hold for \emph{all} $k \ge 3$ and $r \ge 1$---in particular, does $\lim_{N\to\infty}\SA_3(H_3(N))/N = 8/21$ and $\lim_{N\to\infty}\SA_2(H_6(N))/N = 105/136$?
+\end{problem}
+
+\section{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}\label{sec:disclosure}
+
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet reviewed the proofs line by line.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex workflows documented in the repository atlas) assisted with algebraic dual discovery, Lean~4.35.0 proof engineering, and \LaTeX{} manuscript drafting. Every mathematical claim in this paper is independently machine-checked by Lean~4.35.0 and \code{leanchecker} with zero \code{sorry} and strictly standard axioms.\\
+\textbf{Competing Interests \& Funding:} None. No external funding or commercial interest.\\
+\textbf{Reproducibility \& Licensing:} All Lean sources and verification scripts are publicly archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0. To replay all theorems from a clean clone:
+\begin{quote}\footnotesize\ttfamily\raggedright
+cd lean \&\& lake build SheraliAdamsUniversal SAHierarchyExact SA2ExactLimit \textbackslash\\
+\quad SA2ExactSixThirteenths RookFolnerSA SA2FullCerts
+\end{quote}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

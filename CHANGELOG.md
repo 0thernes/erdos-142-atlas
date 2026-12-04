@@ -2,7 +2,8 @@
 
 ## [Unreleased]
 
-- Ongoing external venue submissions (Palomar Registry, Zenodo/OSF DOI, Software Heritage snapshot, independent human replication) and open mathematical fronts (Erdős #142, fixed-level Lasserre Q7, $r_3(212) \in \{43, 44\}$, $D = 85$).
+- **Unconditional Q7 Order-2 Lasserre linear barrier (`L_2^+(H_3(N)) ≥ N/16` in zero-Mathlib Lean 4.35.0), 7-paper single-topic journal submission suite (`papers/journal/`), and branch/discrepancy reconciliation (`AG20F2`, `AG20B1`).** Proved `Lasserre2LinearBarrier.lasserre2_linear_barrier_all_N` (`L_2(H_3(N)) ≥ L_2^+(H_3(N)) ≥ N/16` for every `N : Nat` on the exact `Lasserre2Cert.FeasibleL2` model, `D = 655,360`, physical-space 7-family Sum-of-Squares + strict diagonal dominance, `leanchecker` exit 0, strictly standard axioms in `VerifyLinearL2Axioms.lean`, live negative tamper rejected, registered as the `202`nd `lean_lib` / `127`th default target; sharpened to `L_2^+(H_3(N)) ≥ N/10` at `D = 60,000` over `52` exact rational intersections in `lab/q7_linear_l2/verify_q7_linear.py`); reconciled `affine-folner-ed2-v0197` Edition 2.0 upgrades onto `main` and repaired live discrepancies across the atlas and standalone dossier `0TH-2026-030` (`117` additional exact cutoff entries beyond Raff–Zeilberger 2009 p. 2, `M_BF(5) ≤ 36`, `standard-axiom` 3-AP AE parity, `36` verified + `1` open cert rows, `PREREGISTRATION.md` QRNG citation, `SG(16,3)` + Pass 10 alignment); and authored, compiled (`0` overfulls), bundled (`arxiv_submission.tar.gz`, `SHA256SUMS`), and CI-guarded (`lab/tests/test_journal_papers.py`, `10/10` pass) seven single-topic journal manuscripts under `papers/journal/` (`INDEX.md`).
+- Ongoing external venue submissions (Palomar Registry, Zenodo/OSF DOI, Software Heritage snapshot, independent human replication) and open mathematical fronts (Erdős #142, degree-6+ Lasserre $L_3(H_3(N))$ scaling, $r_3(212) \in \{43, 44\}$, $D = 85$).
 
 ## v0.20.0 (Edition 8.0) — 2026-12-03
 

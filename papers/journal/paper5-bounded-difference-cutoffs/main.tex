@@ -1,0 +1,220 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Bounded-Difference Progression-Free Densities Beyond Raff-Zeilberger: Exact Ladders, Orbit Stability, and Hyper-Periodic Roth Escapes}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\capk}{cap}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Bounded-Difference Densities Beyond Raff--Zeilberger]{Bounded-Difference Progression-Free Densities Beyond Raff--Zeilberger:\\
+Exact Ladders, Orbit Stability, and Hyper-Periodic Roth Escapes}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Lean~4.35.0 formalizations, bit-exact Zig/Rust/C++/ASM potential verifiers, and witnesses are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 68R15, 68V15}
+\keywords{bounded-difference arithmetic progressions, Raff--Zeilberger constants, transfer-matrix potentials, periodic orbit stability, Roth escape, Lean~4}
+
+\begin{abstract}
+For integers $k \ge 3$ and $D \ge 1$, let $f_{k, D}(n)$ denote the maximum size of a subset of $\{1, \dots, n\}$ containing no $k$-term arithmetic progression ($k$-AP) with common difference $d \in \{1, \dots, D\}$, and let $\beta_k(D) \coloneqq \lim_{n \to \infty} f_{k, D}(n)/n$ be the bounded-difference limiting density introduced by Raff and Zeilberger, who proved that every $\beta_k(D)$ is rational and printed exact tables through $\beta_3(17)$, $\beta_4(8)$, $\beta_5(5)$, and $\beta_6(5)$. Combining a universal lossless automaton state-compression theorem formalized in Lean~4.35.0 with multi-language compiled potential verifiers (Zig~0.17.1, Safe Rust, C++20, and inline x86-64 assembly), we extend the exact bounded-difference frontier by $117$ additional $(k, D)$ entries beyond the printed Raff--Zeilberger table and uncover three structural phenomena:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Extended Exact Ladders ($+117$ Entries Beyond Raff--Zeilberger 2009):} Exact three-term densities through $D = 84$ ($\beta_3(52\text{--}64) = 14/65$, $\beta_3(65\text{--}68) = 14/69$, $\beta_3(69\text{--}84) = 1/5$, $+67$ entries); exact four-term densities through $D = 34$ ($\beta_4(22) = 16/39$, $\beta_4(23\text{--}26) = 11/27$, $\beta_4(27\text{--}34) = 2/5$, $+26$ entries); exact five-term densities through $D = 24$ ($\beta_5(7\text{--}24) = 16/25$, $+19$ entries, plus $5/9 \le \beta_5(25\text{--}26) \le 3/5$); and exact six-term densities through $D = 10$ ($\beta_6(6) = 5/7$, $\beta_6(7) = 28/41$, $\beta_6(8) = 277/412$, $\beta_6(9) = 75/112$, $\beta_6(10) = 17/26$, $+5$ entries beyond printed $\beta_6(5) = 11/15$, plus $13/20 \le \beta_6(11) \le 15/23$).
+  \item \textbf{Universal Lossless State Compression (\texttt{proof-checked}):} For every $k \ge 3$ and $D \ge 1$, replacing raw suffix history by pending $(k-1)$-prefix bitmasks is provably lossless inside zero-Mathlib Lean~4.35.0 (\code{GeneralCompression.compressed_potential_sound_all_k}), enabling exact potential certification across $>1.27 \times 10^8$ transitions.
+  \item \textbf{Orbit Stability and Hyper-Periodic Roth-Escape Cascades:} On the $8/27$ plateau ($19 \le D \le 26$), exactly $81$ maximizing period-$27$ orbits exist (yielding exact finite maxima $f_{3, D}(27q+14) = 8(q+1)$ and an aperiodic maximizing word). Conversely, at $k=3, D=12$ ($\beta_3(12) = 56/177 > 6/19$) and across five consecutive $k = 6$ cutoffs $D = 7\text{--}11$, the true density strictly exceeds the universal cyclic ceiling $\sup_{P \ge 8}\capk_6(\Z_P)/P \le 2/3$ (\code{RothEscapeCascade.lean}).
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on unrestricted $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}\label{sec:intro}
+
+By Szemer\'{e}di's theorem~\cite{ErdosTuran1936,Roth1953,Szemeredi1975}, the unrestricted $k$-AP-free density $r_k(N)/N$ tends to $0$ as $N \to \infty$ (with current $k=3$ asymptotic bounds between $N\exp(-C\sqrt{\log N})$~\cite{ElsholtzRoth2026} and $N\exp(-c(\log N/\log\log N)^{1/6})$~\cite{Raghavan2026}). Restricting the forbidden common differences to a finite cutoff $d \in \{1, \dots, D\}$ converts the problem into a finite-state subshift of finite type: Raff and Zeilberger~\cite{RaffZeilberger2009} proved that the limiting density $\beta_k(D) = \lim_{n\to\infty} f_{k,D}(n)/n$ exists, is always rational, and equals the maximum mean cycle weight of the De Bruijn transition digraph on admissible suffixes of length $(k-1)D$. In their printed table~\cite[p.~2]{RaffZeilberger2009}, exact rational values were recorded for $k=3$ through $D=17$, $k=4$ through $D=8$, $k=5$ through $D=5$, and $k=6$ through $D=5$ ($\beta_6(5) = 22/30 = 11/15$).
+
+\emph{Explicit epistemic boundary:} Determining $\beta_k(D)$ for finite $D$ does not determine the asymptotic growth of unrestricted $r_k(N)$, and \emph{Erd\H{o}s Problem~\#142 remains open}. Even through $D = 84$, empirical fits to $\beta_3(D)$ cannot discriminate among competing asymptotic defect exponents. Our results establish exact rational constants, machine-checked compression and periodic lower-bound theorems in Lean~4.35.0~\cite{MouraUllrich2021}, and bit-exact dual-language potential certificates for upper bounds.
+
+\section{Universal Lossless Compression and Dual Potential Certification}\label{sec:compression}
+
+Direct enumeration of $(k-1)D$-bit suffix histories becomes intractable quickly as $k$ or $D$ grows (for example, $k=6, D=11$ has raw suffix length $55$). However, two admissible histories $u, v$ induce identical future legality constraints if and only if they forbid the exact same set of future extension offsets. Tracking only the pending $(k-1)$-prefix states that can still complete a $k$-AP of step $d \le D$ collapses the transition graph dramatically without losing any exactness.
+
+\begin{theorem}[Universal Lossless Compression for All $k \ge 3$]\label{thm:compress}
+In zero-Mathlib Lean~4.35.0 (theorem \code{GeneralCompression.compressed_potential_sound_all_k}, axioms strictly \texttt{[propext, Quot.sound]}), for every integer $k \ge 3$, every cutoff $D \ge 1$, and every rational slope $p/q$, if a finite nonnegative potential function $\phi$ on compressed pending-prefix states satisfies
+\[
+  \phi(s) + q \cdot b - p \;\le\; \phi\bigl(\mathrm{step}(s, b)\bigr) \qquad (\text{for every legal bit } b \in \{0, 1\})
+\]
+with $\phi(s) \le M$ on all reachable states, then $q\,f_{k, D}(n) \le p\,n + M$ holds for \emph{every} $n \ge 0$, and hence $\beta_k(D) \le p/q$.
+\end{theorem}
+
+Conversely, any periodic binary word $w$ of period $P$ and Hamming weight $W$ whose infinite repetition avoids all $k$-APs of step $1 \le d \le D$ immediately yields $\beta_k(D) \ge W/P$. Whenever a kernel-checked periodic lower witness matches a compressed-graph potential upper bound $p/q = W/P$, the exact limiting density $\beta_k(D) = W/P$ is closed unconditionally (with Lean checking the lower witness, the sharp additive intercept $M$, and the exact-density implication from the all-word potential inequality).
+
+\section{Extended Exact Cutoff Ladders (\texorpdfstring{$+117$}{+117} Entries Beyond Raff--Zeilberger 2009)}\label{sec:ladders}
+
+Table~\ref{tab:summary} summarizes the $117$ additional exact $(k, D)$ entries established beyond Raff--Zeilberger~\cite[p.~2]{RaffZeilberger2009}, and Table~\ref{tab:ladders} records the exact plateau-by-plateau rational values across $k \in \{3, 4, 5, 6\}$.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exact bounded-difference coverage beyond Raff--Zeilberger~\cite[p.~2]{RaffZeilberger2009}. Every entry counts exact $(k, D)$ parameter pairs closed by a matching periodic witness and all-length potential certificate.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrc@{}}
+\toprule
+$k$ & RZ 2009 last $D$ & Atlas exact $D$ & Additional exact entries & Next open cutoff bracket \\
+\midrule
+$3$ & $17$ & $84$ & $67$ & $D = 85$ open \\
+$4$ & $8$  & $34$ & $26$ & $D = 35$: $\ge 21/55$ (period $55$, valid to $D=54$) \\
+$5$ & $5$  & $24$ & $19$ & $5/9 \le \beta_5(25\text{--}26) \le 3/5$ \\
+$6$ & $5$  & $10$ & $5$  & $13/20 \le \beta_6(11) \le 15/23$ (width $1/460$) \\
+\midrule
+\textbf{Total} & --- & --- & $\mathbf{117}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Complete exact plateau ladders beyond Raff--Zeilberger 2009 across $k = 3, 4, 5, 6$.}
+\label{tab:ladders}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rll@{}}
+\toprule
+$k$ & Exact $(D \mapsto \beta_k(D))$ plateau schedule beyond RZ 2009 & Primary Lean / Verifier Modules \\
+\midrule
+$3$ & $18\mapsto \frac{6}{19}$, $19\text{--}26\mapsto \frac{8}{27}$, $27\mapsto \frac{2}{7}$, $28\mapsto \frac{8}{29}$, $29\text{--}36\mapsto \frac{10}{37}$, $37\text{--}38\mapsto \frac{10}{39}$, & \codesm{Cutoff19Plateau}, \codesm{Cutoff52Plateau}, \\
+    & $39\text{--}51\mapsto \frac{3}{13}$, $52\text{--}64\mapsto \frac{14}{65}$ ($M=466$), $65\text{--}68\mapsto \frac{14}{69}$ ($M=530$), $69\text{--}84\mapsto \frac{1}{5}$ ($M=39$) & \codesm{Cutoff65Plateau}, \codesm{Cutoff69Plateau} \\
+\midrule
+$4$ & $9\text{--}10\mapsto \frac{6}{11}$, $11\mapsto \frac{27}{56}$, $12\text{--}13\mapsto \frac{33}{70}$, $14\text{--}16\mapsto \frac{8}{17}$, $17\text{--}21\mapsto \frac{5}{11}$, & \codesm{CertificateGap}, \codesm{Cutoff23Plateau}, \\
+    & $22\mapsto \frac{16}{39}$ ($M=236$), $23\text{--}26\mapsto \frac{11}{27}$ ($M=166$), $27\text{--}34\mapsto \frac{2}{5}$ ($M=32$) & \codesm{Cutoff27Plateau} \\
+\midrule
+$5$ & $6\mapsto \frac{11}{17}$, $7\text{--}24\mapsto \frac{16}{25}$ ($M=96$); $D\in\{25,26\}\mapsto [5/9, 3/5]$ ($M=38$) & \codesm{Cutoff5_25}; Halbeisen--Halbeisen~\cite{HalbeisenHalbeisen2005} \\
+\midrule
+$6$ & $6\mapsto \frac{5}{7}$, $7\mapsto \frac{28}{41}$ ($M=174$), $8\mapsto \frac{277}{412}$ ($M=1862$), $9\mapsto \frac{75}{112}$ ($M=514$), & \codesm{HigherCutoffsFrontier}, \codesm{RothEscapeCascade}, \\
+    & $10\mapsto \frac{17}{26}$ ($M=14$ for $2/3$ ceiling); $D=11\mapsto [13/20, 15/23]$ & Zig~0.17.1 + Safe Rust ($127.66\text{M}$ edges) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Sharp Additive Intercepts and Prior Cyclic Witnesses]
+At $k = 5, D \in [7, 24]$, the cyclic period-$25$ witness of weight~$16$ (and period-$27$ witness of weight~$15$ at $D = 25$) were previously published by Halbeisen and Halbeisen~\cite[pp.~118--119]{HalbeisenHalbeisen2005}; similarly, the period-$27$ weight-$8$ $3$-AP witness appears in~\cite[p.~119]{HalbeisenHalbeisen2005}. Our contribution adds the all-length interval upper bounds (e.g., $25 f_{5,D}(n) \le 16n + 96$ sharp at $n=19$; $27 f_{3,D}(n) \le 8n + 104$ sharp at $n = 27q+14$), exact finite-length formulas, and machine-checked Lean implications. At $k = 6, D = 5$, Raff--Zeilberger~\cite[p.~2]{RaffZeilberger2009} already printed $\beta_6(5) = 22/30 = 11/15$, so we exclude $(6, 5)$ from the $+117$ new-entry count while noting that \code{K6RothEscape.lean} independently provides a machine-checked Lean proof.
+\end{remark}
+
+\section{81-Orbit Stability on the \texorpdfstring{$8/27$}{8/27} Plateau and Hyper-Periodic Roth Escapes}\label{sec:phenomena}
+
+\subsection{81-Orbit Stability and Aperiodic Maximizers at \texorpdfstring{$19 \le D \le 26$}{19 to 26}}
+Analyzing the exact tight-transition equality subgraph of the $27 f_{3, D}(n) \le 8n + 104$ potential certificate across the plateau $19 \le D \le 26$ (\code{lab/astra_step27/result.json}, \code{Cutoff19Plateau.lean}) yields three sharp structural conclusions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact finite maxima:} For every $19 \le D \le 26$ and every $q \ge 0$, $f_{3, D}(27q + 14) = 8(q + 1)$ (attained by repeating the Halbeisen--Halbeisen~\cite{HalbeisenHalbeisen2005} witness whose $8$ ones all lie inside $\{0, \dots, 13\}$).
+  \item \textbf{Exact $81$-orbit classification:} Up to translation, there are \emph{exactly $81$} maximizing periodic orbits, all of least period $27$; every sequence of near-optimal intervals has local fixed-length window distribution concentrating on these $81$ orbits with step-$27$ triple density tending to $8/27$.
+  \item \textbf{Aperiodic maximizer:} Switching along valid bridge edges between distinct orbits produces an explicit \emph{aperiodic} infinite word achieving exact density $8/27$ while differing from every individual periodic maximizer on a set of density at least $7/27$.
+\end{enumerate}
+
+\subsection{Hyper-Periodic Roth-Escape Cascades}
+A natural heuristic asks whether $\beta_k(D)$ is always attained by a \emph{cyclic} $k$-AP-free subset of $\Z_P$ (which avoids \emph{all} nonzero residue steps modulo $P$, not just $1 \le d \le D$). When $\beta_k(D)$ strictly exceeds the supremum of cyclic $k$-AP-free densities $\capk_k(\Z_P)/P$ over all $P > D$, we call cutoff $D$ a \emph{Roth escape}: every maximizing periodic word must intentionally contain a $k$-AP of step $> D$!
+
+\begin{theorem}[Roth Escapes at $k = 3$ and Five-Step Cascade at $k = 6$]\label{thm:roth-escape}
+In \code{RothEscapeCascade.lean} and \code{HigherCutoffsFrontier.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{($k = 3, D = 12$ escape):} $\beta_3(12) = 56/177$ (unique maximizing orbit of period $177$, containing $10$ step-$13$ triples), strictly exceeding the all-period cyclic ceiling $\sup_{P \ge 13} \capk_3(\Z_P)/P = 6/19$ by $2/3363$. By contrast, for every other $1 \le D \le 16$, at least one maximizing word is cyclically $3$-AP-free.
+  \item \textup{($k = 6$ universal cyclic ceiling, \code{RothEscapeCascade.cyclic6_ceiling_all_ge_8}):} Exhaustive kernel checks prove $\capk_6(\Z_8) \le 4$, $\capk_6(\Z_9) \le 5$, and $\capk_6(\Z_{10}) \le 5$; combined with the verified cutoff-$10$ inequality $3 f_{6,10}(n) \le 2n + 14$ evaluated at $n = 15P$ for every $P \ge 11$, this proves
+  \[
+    \sup_{P \ge 8} \frac{\capk_6(\Z_P)}{P} \;\le\; \frac{2}{3}
+    \;<\; \frac{75}{112} = \beta_6(9)
+    \;<\; \frac{277}{412} = \beta_6(8)
+    \;<\; \frac{28}{41} = \beta_6(7).
+  \]
+  \item \textup{(Five consecutive $k = 6$ hyper-periodic escapes, \code{HigherCutoffsFrontier.lean}):} At $D = 7, 8, 9, 10, 11$, the optimal periodic witnesses (periods $41, 412, 112, 26, 60$) avoid all $6$-APs of step $\le D$ while containing explicit step-$(D+1)$ $6$-APs (\code{word26_step11_escape}, \code{word60_step12_escape}).
+\end{enumerate}
+\end{theorem}
+
+\section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger for this manuscript.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Module / Verifier \\
+\midrule
+Thm.~\ref{thm:compress} & Universal lossless compression for all $k \ge 3$ & \texttt{proof-checked} & \codesm{GeneralCompression.compressed_potential_sound_all_k} \\
+Table~\ref{tab:ladders} (lower) & Periodic witnesses, intercepts, exact implications & \texttt{proof-checked} & \codesm{Cutoff52/65/69Plateau}, \codesm{Cutoff23/27Plateau}, \codesm{HigherCutoffsFrontier} \\
+Table~\ref{tab:ladders} (upper) & All-length potential inequalities ($+117$ entries) & \texttt{computer-assisted} & Zig~0.17.1 + Safe Rust + C++20/ASM ($>1.27 \times 10^8$ edges) \\
+Sec.~\ref{sec:phenomena} & $81$-orbit stability on $8/27$; $f_{3,D}(27q+14)=8(q+1)$ & \texttt{computer-assisted} & \codesm{Cutoff19Plateau.lean}; \codesm{lab/astra_step27/} \\
+Thm.~\ref{thm:roth-escape} & $k=3, D=12$ escape; $k=6$ cyclic ceiling $\le 2/3$ & \texttt{proof-checked} & \codesm{RothEscapeCascade.cyclic6_ceiling_all_ge_8} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$f_{k,D}(n)$, $\beta_k(D)$ & Max size of $k$-AP-free subset of $[1, n]$ (steps $\le D$) and limit $\lim f_{k,D}(n)/n$ \\
+$\capk_k(\Z_P)$ & Max size of a cyclic $k$-AP-free subset of $\Z/P\Z$ (all nonzero steps forbidden) \\
+$M$ & Sharp additive intercept in affine potential inequality $q f_{k,D}(n) \le p n + M$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+(1) While periodic lower witnesses, lossless compression soundness, cyclic ceilings, and exact-density implications are \texttt{proof-checked} inside Lean~4.35.0, the large-graph potential inequalities ($10^6\text{--}10^9$ compressed transitions) are \texttt{computer-assisted}, cross-verified bit-for-bit across independent compiled languages (Zig, Safe Rust, C++20, ASM) with live negative tamper controls (tighter slopes diverge cleanly). (2) Bounded-difference densities do not determine unrestricted $r_k(N)$; Erd\H{o}s Problem~\#142 remains open. (3) Worldwide priority beyond Raff--Zeilberger~\cite{RaffZeilberger2009}, Halbeisen--Halbeisen~\cite{HalbeisenHalbeisen2005}, and OEIS~\cite{OEIS} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}), and no external human mathematician has yet refereed this paper.
+
+\begin{problem}\label{prob:cutoffs}
+Determine $\beta_3(85)$, $\beta_4(35)$, $\beta_5(25) \in [5/9, 3/5]$, and $\beta_6(11) \in [13/20, 15/23]$, and decide whether infinitely many $k=3$ cutoffs $D$ exhibit Roth escapes satisfying $\beta_3(D) > \sup_{P > D} \capk_3(\Z_P)/P$.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet reviewed the proofs line by line.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with compressed-automaton solver engineering, multi-language verification, Lean~4.35.0 formalization, and \LaTeX{} composition.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, native verifiers, and receipts are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0; referenced OEIS sequences (\texttt{A003002}, \texttt{A304884}) retain CC BY-SA~4.0 attribution~\cite{OEIS}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

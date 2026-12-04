@@ -1,0 +1,188 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Zero-Mathlib Multi-Kernel Lean 4 Certification and Adversarial Statement-Fidelity Verification in Experimental Combinatorics}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{case}{Case Study}[section]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Zero-Mathlib Multi-Kernel Lean~4 Certification and Statement Fidelity]{Zero-Mathlib Multi-Kernel Lean~4 Certification and Adversarial Statement-Fidelity Verification in Experimental Combinatorics}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. All Lean~4.35.0 modules, independent kernel audit scripts, native systems-language verifiers, and tamper controls are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 68V15, 68V20; Secondary 05D10, 68Q25, 90C05}
+\keywords{Lean~4, multi-kernel verification, LRAT SAT certification, binary totalizers, statement fidelity, adversarial auditing, experimental combinatorics}
+
+\begin{abstract}
+Large-scale AI-assisted mathematical experimentation introduces a sharp verification paradox: modern interactive theorem provers such as Lean~4 eliminate deduction errors inside the kernel, yet real-world mathematical failures routinely enter \emph{outside} the kernel---through vacuous theorem definitions, missing constraint families, duplicated finite algebraic structures, compiler-trusted \texttt{native\_decide} shortcuts, integer overflow in external certificate readers, or unrecorded experimental confounders. We report the formal-verification architecture and adversarial audit lessons distilled from the Erd\H{o}s~\#142 Atlas ($326$ zero-Mathlib Lean~4.35.0 files, $127$ default build targets, $>5{,}600$ proved-tier theorems, $0$ proved-tier \texttt{sorry}, $0$ \texttt{native\_decide}, strictly standard axioms):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Multi-Kernel Certification Without Mathlib or \texttt{native\_decide}:} Core theorem suites are exported via \code{leanexport} and independently re-typechecked across \emph{five distinct Lean~4.35.0 kernels} (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, and \code{nanoda\_bin}) with mandatory live negative tamper controls rejecting corrupted certificates.
+  \item \textbf{Kernel-Scale Pure-Reduction Proof Engines:} We design four zero-Mathlib pure-reduction verification engines inside Lean's kernel: (a) a verified Bailleux--Boufkhad Binary-Totalizer \code{LeanLRAT} verifier cutting SAT cardinality variables by $4.7\times$ ($1{,}549 \to 328$) and replaying $112{,}319$ LRAT steps across $23$ sub-$1\,\mathrm{MiB}$ shards; (b) a depth-$3$ streaming quadtree Gram evaluator cutting peak kernel C-stack depth by $21\times$ ($18{,}081 \to 861$ frames on $862 \times 862$ SoS certificates); (c) $8$-way radix strategy tries (\code{STrie8}) certifying $12{,}268$-node positional-game DAGs; and (d) binary-trie exact rational LP dual verifiers.
+  \item \textbf{Five Empirical Statement-Fidelity Case Studies:} We document five concrete defects caught by adversarial multi-seat auditing---\emph{vacuous asymptotic targets}, \emph{missing Sherali--Adams constraint families} (\code{E33}/\code{E34}), \emph{an order-$16$ group-table duplication that passed five Lean kernels} (\code{SG(16,3)} in \code{Extraspecial3APEscape}), \emph{$32$-bit external certificate overflow}, and \emph{the exponent-$8$ Heisenberg confounder}---together with the automated regression gates that prevent their recurrence.
+  \item \textbf{Clean-Room Multi-Language Cross-Verification and Pre-Registered Null Diagnostics:} Every large computational bound is replayed across independent Safe Rust, Zig, and C++20 verifiers, while exploratory physics/entropy diagnostics (including a pre-registered randomized trial comparing hardware quantum-RNG seeding against deterministic SplitMix64 that yielded a clean $0.14\sigma$ null result) are strictly quarantined from formal claims.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction: Beyond Kernel Soundness}\label{sec:intro}
+
+Interactive theorem provers such as Lean~4~\cite{MouraUllrich2021} provide an exceptionally strong guarantee: once a proof checks in the kernel with standard axioms and zero \code{sorry}, the stated Lean proposition follows logically from the definitions in scope. However, during intensive AI-assisted research on Erd\H{o}s Problem~\#142~\cite{ErdosTuran1936,Szemeredi1975}---spanning Sherali--Adams~\cite{SheraliAdams1990} and Lasserre~\cite{Lasserre2001} hierarchies, Raff--Zeilberger bounded-difference cutoffs~\cite{RaffZeilberger2009}, Maker--Breaker and Avoider--Enforcer games~\cite{ErdosSelfridge1973}, $k$-AP saturation, and finite-group caps---we repeatedly observed that the dominant failure mode is \emph{not} unsound kernel deduction, but \emph{statement-fidelity drift} between the human mathematical claim and the formalized Lean predicate.
+
+This paper synthesizes the engineering architecture, pure-kernel proof engines, adversarial auditing protocols, and five real failure case studies developed across the Erd\H{o}s~\#142 Atlas (\code{v0.20.0}). \emph{Explicit epistemic boundary:} Erd\H{o}s Problem~\#142 remains open; this paper contributes formal-verification methodology, proof-checking engineering, and empirical audit evidence rather than new asymptotic bounds on $r_k(N)$.
+
+\section{Zero-Mathlib Multi-Kernel Architecture}\label{sec:kernels}
+
+Every theorem module in the proved tier of the Atlas adheres to four structural invariants enforced automatically by continuous-integration scripts (\code{scripts/lean_sorry_fence_audit.py}, \code{lab/tests/test_monograph_integrity.py}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Zero Mathlib dependency:} Importing zero external libraries pins the trusted base to Lean~4.35.0 core alone, ensures sub-minute incremental builds, and permits fast \code{leanexport} serialization across independent checkers.
+  \item \textbf{Zero \texttt{native\_decide} and zero custom axioms:} Banning \code{native_decide} removes the compiler and C runtime from the trusted computing base (zero \code{Lean.ofReduceBool} or \code{Lean.trustCompiler} axioms). Every proved-tier theorem is audited via \code{\#print axioms} strictly within \texttt{[propext, Classical.choice, Quot.sound]} (with constructive sub-theorems strictly within \texttt{[propext, Quot.sound]}).
+  \item \textbf{Five independent kernel implementations:} Core modules are checked by the reference \code{lean}~4.35.0 kernel, standalone \code{leanchecker}, \code{leanchecker-paranoid}, and three independent Rust typecheckers (\code{con-leche {-}{-}verified}, \code{con-ron {-}{-}verified}, and \code{nanoda\_bin} with \code{unpermitted_axiom_hard_error=true}).
+  \item \textbf{Mandatory live negative tamper controls:} Every certificate checker (LRAT, LP dual, SoS Gram, game DAG) ships with an explicit Lean theorem or automated test demonstrating that tightening the claimed bound, dropping a proof square, or permuting an instance is rejected by the kernel.
+\end{enumerate}
+
+\section{Four Kernel-Scale Pure-Reduction Proof Engines}\label{sec:engines}
+
+Eliminating \code{native_decide} forces large finite verifications to execute inside Lean's pure definitional kernel reducer. Standard textbook encodings exhaust memory or overflow the C call stack quickly; we developed four reusable zero-Mathlib engines to bring large combinatorial proofs cleanly inside pure kernel reduction (Table~\ref{tab:engines}).
+
+\begin{table}[ht]
+\centering
+\caption{Zero-Mathlib pure-kernel verification engines developed in the Erd\H{o}s~\#142 Atlas (zero \texttt{native\_decide}).}
+\label{tab:engines}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Engine & Key Algorithmic Technique & Scale Achieved in Kernel & Lean Modules \\
+\midrule
+Binary-Totalizer \code{LeanLRAT} & Bailleux--Boufkhad~\cite{BailleuxBoufkhad2003} merge tree + \code{CTree8} & $112{,}319$ LRAT steps ($23$ shards) & \codesm{LeanLRAT}, \codesm{Order64N8Engine}, \codesm{Staircase64SplitEngine} \\
+Streaming Quadtree SoS & Depth-$3$ \code{QTree} + per-row forced merge & $862 \times 862$ Gram ($21\times$ less stack) & \codesm{Lasserre2CyclicStream}, \codesm{Lasserre2CyclicRowMerge} \\
+Radix Strategy Trie & $8$-way \code{STrie8} + Kernighan bit-pairing & $12{,}268$-node Maker/Avoider DAGs & \codesm{ErdosSelfridgeKAP}, \codesm{AvoiderEnforcerOscillation} \\
+Binary-Trie LP Dual & Exact integer dual over all $8$ $3$-atoms & $12$ full $\SA_2$ duals ($N \le 26$) & \codesm{SA2FullCertEngine}, \codesm{SA2FullCerts} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Binary-Totalizer \texttt{LeanLRAT} versus Sinz Sequential Counters}
+When certifying SAT refutations~\cite{CruzFilipe2017} of $4$-AP-free sets on order-$64$ groups inside \code{LeanLRAT}, standard Sinz~\cite{Sinz2005} sequential cardinality counters produced $1{,}549$ variables for $56$ free sites, causing severe kernel slowdown. Replacing Sinz counters with a kernel-verified Bailleux--Boufkhad binary totalizer (\code{Order64N8Engine.totEncode_extend}) cut CNF variable counts to $328\text{--}336$ ($>20\times$ kernel speedup). Paired with $O(1)$ $24$-bit trie deduplication (\code{CTree8}), bit-packed GMP automorphism tables, and $N_8$-stabilizer symmetry breaking (\code{Staircase64M255Split}), all $23$ sharded LRAT proofs ($112{,}319$ steps total) remain under $1.0\,\mathrm{MiB}$ each and typecheck cleanly in \code{leanchecker} and \code{leanchecker-paranoid}.
+
+\subsection{Streaming Depth-3 Quadtree SoS Evaluator}
+Certifying $\AGL(1, \Z_p)$-reduced Order-$2$ Lasserre duals up to $p = 41$ ($862 \times 862$ moment matrix) purely inside the Lean kernel initially triggered C-stack overflow due to deferred reduction thunks across $\binom{41}{2}$ pair rows. Storing orbit sums in a pure algebraic depth-$3$ quadtree (\code{QTree}) and forcing row-by-row accumulator merges (\code{QTreeNat.merge}) reduced peak kernel C-stack depth from $18{,}081$ to $861$ frames ($21\times$ reduction), allowing all $11$ primes $5 \le p \le 41$ to pass five Lean kernels without \code{native_decide}.
+
+\section{Five Adversarial Statement-Fidelity Case Studies}\label{sec:cases}
+
+Our multi-seat adversarial review protocol (assigning distinct review roles to hunt for vacuous statements, missing constraints, and unstated assumptions) uncovered five concrete defects that illustrate why \emph{passing a formal kernel is strictly weaker than mathematical validity}:
+
+\begin{case}[Vacuous Asymptotic Targets and Missing Degeneracy Guards]\label{case:vacuity}
+In an external benchmark encoding of Erd\H{o}s~\#142, the placeholder existential witness \code{answer := r} satisfied the literal theorem via \code{IsEquivalent.refl}, and the top-level signature omitted the hypothesis $3 \le k$ (making $k \in \{0, 1, 2\}$ degenerate). Auditing literal statement fidelity before proving any lemma caught both issues immediately and led to our patched constructive specification (\code{Erdos142Patched.lean}, \code{IntervalMaximum.lean}).
+\end{case}
+
+\begin{case}[Missing LP Hierarchy Constraints (\code{E33} and \code{E34})]\label{case:sa}
+An early Round-$2$ Sherali--Adams predicate omitted lifted $3$-AP constraints and full Boolean $3$-atoms (\code{E33}), while an early lower-bound argument conflated fractional degree bounds with true Sherali--Adams feasibility (\code{E34}). Both passed Lean's kernel cleanly because the Lean statements matched the weakened definitions! Replacing the predicate with the full literal $8$-atom / $4$-lift model (\code{SA2FullCerts.lean}, \code{SheraliAdamsUniversal.lean}, \code{SA2ExactLimit.lean}) closed both errata permanently.
+\end{case}
+
+\begin{case}[An Order-$16$ Group Duplication That Passed Five Lean Kernels (\code{SG(16,3)})]\label{case:sg163}
+In \code{lean/Extraspecial3APEscape.lean}, fourteen explicit $16 \times 16$ multiplication tables were defined to survey all $14$ groups of order~$16$. Every theorem in the file passed all \emph{five} independent Lean kernels. Yet a subsequent cross-module invariant audit discovered that the table labeled \code{G16_SG16_3} had cyclic center $\Z_4$ and was literally isomorphic to \code{G16_D8cpZ4} ($\cong D_8 * \Z_4 = \mathrm{SG}(16, 13)$) via an explicit permutation of $\mathrm{Fin}\,16$! Consequently, the true value $\alpha_4(\mathrm{SG}(16, 3)) = 12$ had been misreported as $10$. Our fix (\code{NonAbelianOrder16Atlas.lean}) encodes \emph{all $\binom{14}{2} = 91$ pairwise non-isomorphisms as kernel-checked theorems} (\code{all14_pairwise_noniso}) and adds an automated regression test (\code{test_monograph_integrity.py::test_13}) preventing recurrence.
+\end{case}
+
+\begin{case}[$32$-Bit External Certificate Overflow]\label{case:overflow}
+An early external dump reader for bounded-difference cutoff potentials used a $32$-bit signed intermediate accumulator. A crafted regression test (\texttt{110110110} at $k=3, D=1$) caused silent wraparound accepting the false inequality $10{,}800{,}000{,}000 \le 10{,}600{,}000{,}000$. Upgrading to $64$/$128$-bit overflow-checked arithmetic and adding a mandatory tamper suite (\code{lab/tests/test_prefix_dump.py}) eliminated this failure class.
+\end{case}
+
+\begin{case}[Confounded Experimental Comparison ($H_4$ versus $\Z_4^3$)]\label{case:h4}
+Comparing $\alpha_4(H_4) = 32$ against $\alpha_4(\Z_4^3) = 36$ initially suggested a pure commutator-rigidity drop, until spectral inspection exposed that $H_4$ has exponent~$8$ and $832$ unordered $4$-APs versus exponent~$4$ and $448$ $4$-APs in $\Z_4^3$. Controlling for exponent, order spectrum $(1,7,56,0)$, and edge count ($448$) led directly to the unconfounded five-group staircase (\code{Order64CommutatorStaircase.lean}) proving $\alpha_4(\mathrm{Twist2}) = 34 < 36$.
+\end{case}
+
+\section{Palomar Multi-Language Cross-Verification and Pre-Registered Null Diagnostics}\label{sec:palomar}
+
+For computational upper bounds that exceed pure kernel reduction (such as $>10^8$-edge bounded-difference potential graphs or $5 \times 10^{10}$-state affine-cap pencil searches), we enforce \emph{Palomar multi-language verification}: at least two (often three) clean-room compiled verifiers written in distinct systems languages---Safe Rust (\texttt{\#![forbid(unsafe\_code)]}), Zig~0.17, and C++20/BMI2---with distinct data layouts and mandatory live tamper controls. Every published PDF, arXiv bundle, and verification receipt is sealed by SHA-256 manifests guarded by permanent Python unit tests.
+
+Finally, to prevent exploratory diagnostics from contaminating formal claims, we adopt strict pre-registration and epistemic quarantine. In pre-registered randomized trial \code{NEON4-QRNG-RCT-2026-12-01} ($40$ versus $40$ simulated-annealing runs on $(\Z/4\Z)^4$, order~$256$), seeding search with hardware/quantum-entropy streams (\code{quantum\_rng}) yielded $98.950 \pm 7.169$ (best $116$) versus $99.175 \pm 7.155$ (best $120$) for deterministic SplitMix64---a clean $0.14\sigma$ null difference. Similarly, finite-size quantum-walk and bipartite entanglement observables (\code{COMB-042}, Moonlab/QGTL) are classified strictly as empirical diagnostics carrying zero proof power on $r_k(N)$ and are excised completely from pure-mathematics manuscripts.
+
+\section{Claims Ledger, Glossary, Limitations, and Disclosure}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger for this methodology and formal-verification paper.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Artifact / Audit Gate \\
+\midrule
+Sec.~\ref{sec:kernels} & $326$ Lean files, $0$ proved-tier \code{sorry}, $5$-kernel audit & \texttt{verified} & \codesm{scripts/lean_sorry_fence_audit.py} \\
+Sec.~\ref{sec:engines} & Binary-Totalizer \code{LeanLRAT} ($112{,}319$ steps) & \texttt{proof-checked} & \codesm{Order64N8Engine.lean}, \codesm{Order64CommutatorStaircase.lean} \\
+Sec.~\ref{sec:engines} & Depth-$3$ streaming quadtree SoS ($21\times$ stack cut) & \texttt{proof-checked} & \codesm{Lasserre2CyclicStream.lean}, \codesm{Lasserre2CyclicRowMerge.lean} \\
+Sec.~\ref{sec:cases} & Five statement-fidelity case studies + regression guards & \texttt{verified} & \codesm{NonAbelianOrder16Atlas.lean}, \codesm{test_monograph_integrity.py} \\
+Sec.~\ref{sec:palomar} & Pre-registered QRNG RCT null ($0.14\sigma$) & \texttt{verified} & \codesm{NEON4-QRNG-RCT-2026-12-01}; \codesm{PREREGISTRATION.md} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation and Verification Terminology.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Term / Symbol & Definition \\
+\midrule
+\texttt{proof-checked} & Machine-checked in Lean~4.35.0 kernel (zero \code{sorry}, zero \code{native_decide}, std axioms) \\
+\texttt{computer-assisted} & Certified by independent compiled verifiers outside Lean's kernel \\
+\code{LeanLRAT}, \code{CTree8} & Zero-Mathlib Lean RUP/LRAT checker and $O(1)$ $24$-bit clause-deduplication trie \\
+\code{QTree}, \code{STrie8} & Pure algebraic depth-$3$ quadtree accumulator and $8$-way radix strategy trie \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations and Threats to Validity}
+(1) Even five independent Lean kernels and automated regression tests cannot replace external human peer review of mathematical definitions and historical novelty. (2) \code{nanoda\_bin} hits a Windows main-thread stack limit (\code{0xC00000FD}) on live $1{,}186$-step LRAT list reductions (while \code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, and \code{con-ron} all pass); multi-shard exports above $75\,\mathrm{MiB}$ are checked by \code{lean}, \code{leanchecker}, and \code{leanchecker-paranoid}. (3) Erd\H{o}s Problem~\#142 remains open.
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Verification architecture, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human specialist has yet peer-reviewed this manuscript.\\
+\textbf{AI-Contribution Statement:} AI coding and theorem-proving assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with Lean~4.35.0 engine synthesis, multi-language verifier implementation, adversarial cross-auditing, and \LaTeX{} drafting.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, verification scripts, and receipts are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

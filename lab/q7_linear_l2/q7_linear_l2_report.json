@@ -1,0 +1,183 @@
+{
+  "lean_alpha_1_over_16": {
+    "alpha": "1/16",
+    "params": {
+      "m": 16,
+      "D": 655360,
+      "y1": 40960,
+      "y2": 2560,
+      "y3": 160,
+      "c4": 10,
+      "d1": 2,
+      "d2": 1,
+      "b1": 80,
+      "b2": 5,
+      "c1": 160,
+      "c2": 10
+    },
+    "diag_R": 2242,
+    "candidate_intersection_points": 70,
+    "nonzero_points_even_gap": 52,
+    "row_sum_even_gap": 1040,
+    "margin_even_gap": 1202,
+    "nonzero_points_odd_gap": 30,
+    "row_sum_odd_gap": 672,
+    "margin_odd_gap": 1570,
+    "strictly_dd_universal": true,
+    "n_checks": [
+      {
+        "N": 5,
+        "dim": 16,
+        "identity_exact": true,
+        "min_eig": 1770.141502,
+        "obj_ratio": "5/16"
+      },
+      {
+        "N": 10,
+        "dim": 56,
+        "identity_exact": true,
+        "min_eig": 1641.3252,
+        "obj_ratio": "10/16"
+      },
+      {
+        "N": 15,
+        "dim": 121,
+        "identity_exact": true,
+        "min_eig": 1593.236574,
+        "obj_ratio": "15/16"
+      },
+      {
+        "N": 20,
+        "dim": 211,
+        "identity_exact": null,
+        "min_eig": 1564.063709,
+        "obj_ratio": "20/16"
+      },
+      {
+        "N": 25,
+        "dim": 326,
+        "identity_exact": null,
+        "min_eig": 1539.301778,
+        "obj_ratio": "25/16"
+      }
+    ]
+  },
+  "sharp_alpha_1_over_10": {
+    "alpha": "1/10",
+    "params": {
+      "m": 10,
+      "D": 60000,
+      "y1": 6000,
+      "y2": 600,
+      "y3": 60,
+      "c4": 6,
+      "d1": 2,
+      "d2": 1,
+      "b1": 30,
+      "b2": 3,
+      "c1": 60,
+      "c2": 6
+    },
+    "diag_R": 478,
+    "candidate_intersection_points": 70,
+    "nonzero_points_even_gap": 52,
+    "row_sum_even_gap": 416,
+    "margin_even_gap": 62,
+    "nonzero_points_odd_gap": 30,
+    "row_sum_odd_gap": 264,
+    "margin_odd_gap": 214,
+    "strictly_dd_universal": true,
+    "n_checks": [
+      {
+        "N": 5,
+        "dim": 16,
+        "identity_exact": true,
+        "min_eig": 320.619212,
+        "obj_ratio": "5/10"
+      },
+      {
+        "N": 10,
+        "dim": 56,
+        "identity_exact": true,
+        "min_eig": 286.58062,
+        "obj_ratio": "10/10"
+      },
+      {
+        "N": 15,
+        "dim": 121,
+        "identity_exact": true,
+        "min_eig": 276.689155,
+        "obj_ratio": "15/10"
+      },
+      {
+        "N": 20,
+        "dim": 211,
+        "identity_exact": null,
+        "min_eig": 259.845409,
+        "obj_ratio": "20/10"
+      },
+      {
+        "N": 25,
+        "dim": 326,
+        "identity_exact": null,
+        "min_eig": 250.597643,
+        "obj_ratio": "25/10"
+      }
+    ]
+  },
+  "intermediate_alpha_1_over_13": {
+    "alpha": "1/13",
+    "params": {
+      "m": 13,
+      "D": 228488,
+      "y1": 17576,
+      "y2": 1352,
+      "y3": 104,
+      "c4": 8,
+      "d1": 2,
+      "d2": 1,
+      "b1": 52,
+      "b2": 4,
+      "c1": 104,
+      "c2": 8
+    },
+    "diag_R": 1144,
+    "candidate_intersection_points": 70,
+    "nonzero_points_even_gap": 52,
+    "row_sum_even_gap": 692,
+    "margin_even_gap": 452,
+    "nonzero_points_odd_gap": 30,
+    "row_sum_odd_gap": 444,
+    "margin_odd_gap": 700,
+    "strictly_dd_universal": true,
+    "n_checks": [
+      {
+        "N": 5,
+        "dim": 16,
+        "identity_exact": true,
+        "min_eig": 849.089829,
+        "obj_ratio": "5/13"
+      },
+      {
+        "N": 10,
+        "dim": 56,
+        "identity_exact": true,
+        "min_eig": 774.313311,
+        "obj_ratio": "10/13"
+      },
+      {
+        "N": 15,
+        "dim": 121,
+        "identity_exact": true,
+        "min_eig": 748.712394,
+        "obj_ratio": "15/13"
+      }
+    ]
+  },
+  "negative_tamper_controls": {
+    "tamper_alpha_1_over_7_dd_fails": true,
+    "alpha_1_over_7_diag": 136,
+    "alpha_1_over_7_row_sum": 212,
+    "tamper_nonzero_3ap_rejected": true
+  }
+}

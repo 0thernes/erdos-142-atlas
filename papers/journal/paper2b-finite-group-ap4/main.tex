@@ -1,0 +1,305 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Rank Obstruction in Finite Exponent-4 Groups, Commutator Rigidity at Order 64, and Progression-Free Caps}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\AP}{AP}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\Sq}{Sq}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Rank Obstruction, Commutator Rigidity, and Group AP-Free Caps]{Rank Obstruction in $(\Z/4\Z)^n$, Commutator Rigidity at Order~$64$, and Progression-Free Caps in Finite Groups}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and independent LRAT/systems-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+
+\date{December 4, 2026}
+
+\subjclass[2020]{Primary 20D60, 05D10; Secondary 11B25, 20D15, 68V15}
+\keywords{progression-free sets in finite groups, rank obstruction, commutator rigidity, dihedral groups, quaternion groups, extraspecial $2$-groups, Lean~4, LRAT}
+
+\begin{abstract}
+For a finite group $G$ written multiplicatively, let $\alpha_k(G)$ denote the maximum size of a subset $S \subseteq G$ avoiding nontrivial right $k$-term arithmetic progressions $(a, ag, \dots, ag^{k-1})$ of $k$ pairwise distinct elements (requiring $\ord(g) \ge k$). Extending the abelian cap-set framework of Elsholtz and Pach to higher-rank exponent-$4$ groups, complete order-$64$ abelian classifications, and non-abelian $2$-groups, we establish five machine-checked structural theorems in zero-Mathlib Lean~4.35.0:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Infinite $(\Z/4\Z)^n$ Rank-Obstruction Dichotomy:} For every abelian group $G$ of exponent dividing $4$, $2\alpha_4(G) \le |G| + |G[2]|$. On $(\Z/4\Z)^n$, equality $\alpha_4((\Z/4\Z)^n) = 2^{n-1}(2^n+1)$ holds if and only if $n \le 3$ ($\alpha_4 = 3, 10, 36$), whereas for \emph{every} $n \ge 4$ a skew-tournament parity obstruction forces a strict drop $\alpha_4((\Z/4\Z)^n) \le 2^{n-1}(2^n+1) - 1$ (giving $120 \le \alpha_4((\Z/4\Z)^4) \le 135$).
+  \item \textbf{Complete $11/11$ Order-$64$ Abelian Closure:} We determine $\alpha_4(G)$ for all $11$ abelian groups of order~$64$ in pure-kernel Lean~4.35.0 (dual-verified by $345$ pure-RUP CaDiCaL LRAT proofs), closing $\alpha_4(\Z_{64})=24$, $\alpha_4(\Z_4\times\Z_{16})=26$, and $\alpha_4(\Z_8^2)=28$ and separating the $1{,}632$-hyperedge co-count twins $\Z_4\times\Z_{16}$ and $\Z_8^2$ via an index-$2$ parity obstruction in $\Z_2\times\Z_{16}$.
+  \item \textbf{Unconfounded Order-$64$ Commutator Rigidity Staircase:} Separating out the exponent-$8$ confounder $H_4$ ($\alpha_4(H_4)=32$, $832$ $4$-APs), we exhibit four order-$64$ exponent-$4$ groups with \emph{identical} order spectrum $(1, 7, 56, 0)$ and \emph{identical} $448$ unordered $4$-AP hyperedges whose exact optima step down from $36$ ($|G'| \le 2$: $\Z_4^3$, $H_4^{(2)}$, $\Z_2 \times Q_8 \times \Z_4$) to $34$ ($G' \cong \Z_2^2$: $\mathrm{Twist2}$), certified via $112{,}319$ Binary-Totalizer Lean LRAT steps, alongside the central-square decoupling control $\alpha_4(Q_8 \times Q_8) = 28 < 32$.
+  \item \textbf{Infinite Non-Abelian Families:} For all $n \ge 1$, $\alpha_4(D_{2n}) = 2\alpha_4(\Z_n)$; for all $n \ge 2$, $\alpha_4(Q_{4n}) = \alpha_4(\Z_{2n}) + \alpha_4^{\mathrm{anti}}(\Z_{2n})$ (closing $\alpha_4(D_{64}) = 26$, $\alpha_4(Q_{64}) = 24$); and every extraspecial $2$-group $E_d^\pm$ of order $2^{2d+1}$ admits a half-density transversal avoiding both $3$-APs and $4$-APs ($\alpha_3, \alpha_4 \ge |G|/2$).
+  \item \textbf{Complete Order-$16$ ($14/14$) and Order-$32$ ($51/51$) Non-Abelian Atlases:} We prove all $91$ pairwise non-isomorphisms and $42$ exact constants at order~$16$ (resolving an earlier $\mathrm{SG}(16,3)$ encoding duplication erratum) and four sharp isospectral splitting theorems at order~$32$, including the first non-abelian $3$-AP record strictly below all abelian peers ($\alpha_3(Q_{32}) = 8 < 9 \le \alpha_3(A)$) and a quadruple isospectral $3$-AP split $(8 < 10 < 12 < 16)$.
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Scope}\label{sec:intro}
+
+Studying sets free of $k$-term arithmetic progressions in finite groups extends the classical Szemer\'{e}di problem~\cite{ErdosTuran1936,Szemeredi1975} to structured algebraic settings where subgroup lattices, torsion profiles, and non-abelian commutator structure interact directly with progression avoidance~\cite{ElsholtzPach2020,EdelLandjev2010}. For any finite group $G$ written multiplicatively, a \emph{right $k$-AP} is a $k$-tuple $(a, ag, ag^2, \dots, ag^{k-1})$ of $k$ pairwise distinct elements (equivalently $\ord(g) \ge k$), and a \emph{two-sided $4$-AP} is a $4$-tuple $(a, gah, g^2 a h^2, g^3 a h^3)$ of $4$ pairwise distinct elements. We write $\alpha_k(G)$ and $\alpha_4^{2s}(G)$ for the maximum sizes of subsets of $G$ avoiding right $k$-APs and two-sided $4$-APs, respectively. (Because inversion $x \mapsto x^{-1}$ maps right progressions bijectively onto left progressions, $\alpha_k^{\mathrm{left}}(G) = \alpha_k^{\mathrm{right}}(G)$ for every finite group $G$.)
+
+Two foundational questions motivate this paper:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item For abelian $2$-groups, when does elementary torsion counting determine $\alpha_4(G)$ exactly, and how do higher-rank obstructions appear in $(\Z/4\Z)^n$ and across all $11$ abelian groups of order~$64$?
+  \item For non-abelian $2$-groups, do the element-order spectrum $n_m(G) = |\{g \in G : \ord(g) = m\}|$ and the exact progression hyperedge count $\#\AP_k(G)$ determine $\alpha_k(G)$, or can pure commutator structure split $\alpha_k(G)$ at identical order spectrum and identical hyperedge count?
+\end{enumerate}
+\emph{Explicit epistemic boundary:} Nothing in this paper solves Erd\H{o}s Problem~\#142 on $r_k(N)$. Every main theorem below is machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} (zero \code{sorry}, zero \code{native_decide}, strictly standard axioms), with dual independent verification in compiled systems languages and CaDiCaL LRAT proof checking~\cite{CruzFilipe2017}.
+
+\section{Universal Exponent-4 Bound and the Infinite \texorpdfstring{$(\Z/4\Z)^n$}{(Z/4Z)^n} Rank-Obstruction Dichotomy}\label{sec:z4}
+
+For any abelian group $G$ of exponent dividing $4$, let $G[2] = \{x \in G : 2x = 0\}$ denote its $2$-torsion subgroup. Because every element $g \in G \setminus G[2]$ has exact order $4$, every coset $a + \langle g \rangle$ is a $4$-AP of size $4$, while the cosets of $G[2]$ partition $G$ into fibers of size $|G[2]|$.
+
+\begin{theorem}[Universal Exponent-$4$ Bound]\label{thm:exp4}
+In \code{Exponent4GroupBound.exponent4_abelian_upper}, for every finite abelian group $G$ of exponent dividing $4$ and every $4$-AP-free subset $S \subseteq G$,
+\[
+  2|S| \;\le\; |G| + |G[2]|.
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Partition $G$ into the $|G|/|G[2]|$ cosets (fibers) of $G[2]$. Any fiber $F$ with $|S \cap F| > |G[2]|/2$ is called \emph{heavy}. If two distinct fibers $F_1 = a_1 + G[2]$ and $F_2 = a_2 + G[2]$ were both heavy, then $g \coloneqq a_2 - a_1 \notin G[2]$ has exact order~$4$ and $2g \in G[2] \setminus \{0\}$. Set $H = (S \cap F_1) - a_1 \subseteq G[2]$ and $K = (S \cap F_2) - a_2 \subseteq G[2]$. Since $|H| + |K| > |G[2]|$, the pigeonhole principle forces elements in $H, H+2g, K, K+2g$ to align into a $4$-AP $(a_1+h, a_2+h, a_1+h+2g, a_2+h+2g) \subseteq S$, a contradiction. Thus at most one fiber is heavy (contributing at most $|G[2]|$), and every other fiber contributes at most $|G[2]|/2$, yielding $|S| \le |G[2]| + (|G|/|G[2]| - 1)\cdot |G[2]|/2 = (|G| + |G[2]|)/2$.
+\end{proof}
+
+On $G = (\Z/4\Z)^n$, $|G| = 4^n$ and $|G[2]| = 2^n$, so Theorem~\ref{thm:exp4} gives $\alpha_4((\Z/4\Z)^n) \le 2^{n-1}(2^n + 1)$. Remarkably, this bound is sharp for $n = 1, 2, 3$ ($\alpha_4 = 3, 10, 36$) and fails strictly for \emph{every} $n \ge 4$.
+
+\begin{theorem}[Infinite $(\Z/4\Z)^n$ Rank-Obstruction Dichotomy]\label{thm:z4-dichotomy}
+In \code{Z4RankObstruction.z4Pow_sharp_dichotomy}, for every integer $n \ge 1$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item If $n \in \{1, 2, 3\}$, then $\alpha_4((\Z/4\Z)^n) = 2^{n-1}(2^n + 1)$, attaining $3, 10, 36$ respectively.
+  \item If $n \ge 4$, then $\alpha_4((\Z/4\Z)^n) \le 2^{n-1}(2^n + 1) - 1$ (\code{z4Pow_strict_drop_ge_4}). In particular, $\alpha_4((\Z/4\Z)^4) \le 135 < 136$ (\code{upper_Z4Pow4_135}), and an exhaustively verified witness establishes $120 \le \alpha_4((\Z/4\Z)^4) \le 135$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Mechanism: skew-tournament rank obstruction]
+Equality in Theorem~\ref{thm:exp4} requires one full fiber $F_0 = G[2]$ (of size $2^n$) and all remaining $2^n - 1$ fibers $F_v$ ($v \in \F_2^n \setminus \{0\}$) to be exact half-fibers ($|S \cap F_v| = 2^{n-1}$) whose indicator functions avoid every nonzero step $2w$ ($w \in \F_2^n \setminus \{0\}$) paired with a cross-fiber direction. Because $S$ contains all of $F_0$, avoiding $4$-APs crossing $F_0$ and $F_v$ forces $S \cap F_v$ to be a union of cosets of a codimension-$1$ subspace avoiding direction $v$, assigning a unique avoiding hyperplane $H_v = \ker(\lambda_v)$ ($\lambda_v \in (\F_2^n)^*$, $\lambda_v(v) = 1$) to every $v \ne 0$. Avoiding cross-fiber $4$-APs between $F_u$ and $F_v$ then forces the skew-alternating tournament condition $\lambda_u(v) + \lambda_v(u) = 1$ for every pair of distinct nonzero $u, v \in \F_2^n$ (\code{ap4Free_avoids_cross}). Over $\F_2$, an alternating bilinear form cannot have a non-degenerate tournament structure on $\F_2^n \setminus \{0\}$ for $n \ge 4$ (\code{no_skew_tournament_ge_4}), forcing at least one fiber strictly below $2^{n-1}$.
+\end{proof}
+
+\section{Complete 11/11 Order-64 Abelian Closure}\label{sec:o64-abelian}
+
+Of the $11$ abelian groups of order~$64$, $8$ were previously settled by $\Z_2$-doubling ($\alpha_4(\Z_2 \times H) = 2\alpha_4(H)$) or Theorem~\ref{thm:exp4}, leaving three harder groups open: $\Z_{64}$, $\Z_8 \times \Z_8$, and $\Z_4 \times \Z_{16}$. Strikingly, $\Z_8 \times \Z_8$ and $\Z_4 \times \Z_{16}$ are \emph{co-count twins}: both contain exactly $1{,}632$ unordered $4$-AP hyperedges, yet their exact optima separate strictly because $\Z_4 \times \Z_{16}$ contains index-$2$ subgroups isomorphic to $\Z_2 \times \Z_{16}$, whereas $\Z_8 \times \Z_8$ has exponent~$8$.
+
+\begin{theorem}[Subgroup Parity Obstruction and Order-$64$ Closure]\label{thm:o64-abelian}
+In \code{Order64AbelianComplete.lean}, the following exact characterizations hold:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{z2x16_no_7_7}):} Partitioning $\Z_2 \times \Z_{16}$ into its even-$b$ coset $E$ and odd-$b$ coset $O$ (each $\cong \Z_2 \times \Z_8$), every $4$-AP-free subset $T \subseteq \Z_2 \times \Z_{16}$ satisfies $|T \cap E| \le 6$ or $|T \cap O| \le 6$.
+  \item \textup{(\code{all_eleven_order64_abelian_exact}):} All $11$ abelian groups of order~$64$ attain the exact maxima recorded in Table~\ref{tab:o64-ab}, closing $\alpha_4(\Z_{64}) = 24$, $\alpha_4(\Z_4 \times \Z_{16}) = 26$, and $\alpha_4(\Z_8 \times \Z_8) = 28$.
+\end{enumerate}
+\end{theorem}
+
+The three new proofs are certified inside Lean~4.35.0 via two completely orthogonal kernel paths:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Dynamic clique-cover refutation forests (\code{Order64AbelianComplete.lean}):} Factoring over an index-$2$ subgroup collapses $\Z_{64}$, $\Z_8^2$, and $\Z_4 \times \Z_{16}$ into $78$, $88$, and $176$ canonical orbits ($24{,}319$ total tree branches verified purely via \code{by decide}).
+  \item \textbf{Independent SAT/LRAT verification:} All $345$ orbit cubes are independently refuted by CaDiCaL~2.1.2 using Sinz~\cite{Sinz2005} sequential counters ($464{,}086$ pure-RUP additions, $0$ RAT steps, checked by a standalone Safe Rust LRAT verifier in $9.56\,\mathrm{s}$). In addition, \code{lean/Order64_Z8xZ8_LRAT.lean} (\code{exact_Z8xZ8_lrat}) provides a second independent pure-kernel proof of $\alpha_4(\Z_8^2) = 28$ via $11$ $\AGL(2, \Z_4)$ orbits and $4{,}786$ \code{LeanLRAT} steps.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Complete $11/11$ census of $\alpha_4(G)$ over all abelian groups of order~$64$ (\texttt{Order64AbelianComplete}). Asterisks ($*$) denote the three newly closed groups.}
+\label{tab:o64-ab}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}clrrl@{}}
+\toprule
+\# & Abelian Group $G$ ($|G|=64$) & $\#4\text{-APs}$ & $\alpha_4(G)$ & Proof Method \\
+\midrule
+1 & $\Z_2^6$ & $0$ & $64$ & $\Z_2$-doubling \\
+2 & $\Z_2^4 \times \Z_4$ & $256$ & $48$ & $\Z_2$-doubling \\
+3 & $\Z_2^3 \times \Z_8$ & $1{,}152$ & $40$ & $\Z_2$-doubling \\
+4 & $\Z_2^2 \times \Z_4^2$ & $384$ & $40$ & $\Z_2$-doubling \\
+5 & $\Z_4^3$ & $448$ & $36$ & Theorem~\ref{thm:exp4} ($2|S|\le |G|+|G[2]|$) \\
+6 & $\Z_2^2 \times \Z_{16}$ & $1{,}600$ & $32$ & $\Z_2$-doubling \\
+7 & $\Z_2 \times \Z_4 \times \Z_8$ & $1{,}216$ & $32$ & $\Z_2$-doubling + $\Z_4\times\Z_8$ \\
+$8^*$ & $\Z_8 \times \Z_8$ (co-count twin) & $1{,}632$ & $\mathbf{28}$ & $88$ orbits + dual \code{LeanLRAT} \\
+9 & $\Z_2 \times \Z_{32}$ & $1{,}824$ & $26$ & $\Z_2$-doubling + $\Z_{32}$ \\
+$10^*$ & $\Z_4 \times \Z_{16}$ (co-count twin) & $1{,}632$ & $\mathbf{26}$ & \code{z2x16_no_7_7} + $176$ orbits + LRAT \\
+$11^*$ & $\Z_{64}$ & $1{,}936$ & $\mathbf{24}$ & $78$ orbits + LRAT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unconfounded Order-64 Commutator Rigidity Staircase}\label{sec:staircase}
+
+Comparing the mod-$4$ Heisenberg group $H_4$ ($\alpha_4(H_4) = 32$) directly against $\Z_4^3$ ($\alpha_4(\Z_4^3) = 36$) suffers from a severe structural confounder: in $H_4$, any element $(x, y, z)$ with $x, y$ odd has $(x, y, z)^4 = (0, 0, 2) \ne 0$, giving $H_4$ \emph{exponent~$8$}, $16$ elements of order~$8$, and $832$ unordered $4$-AP hyperedges---nearly double the $448$ hyperedges of $\Z_4^3$. To isolate pure commutator rigidity at fixed exponent~$4$, fixed order spectrum $(1, 7, 56, 0)$, and fixed $448$ unordered $4$-APs, we construct a four-group unconfounded ladder on $(\Z/4\Z)^3$ (plus $H_4$ and the decoupling control $Q_8 \times Q_8$):
+\begin{align*}
+  H_4^{(2)} &\colon (x_1, y_1, z_1)(x_2, y_2, z_2) = (x_1+x_2,\; y_1+y_2,\; z_1+z_2 + 2x_1 y_2) \pmod{4}, \\
+  \mathrm{Twist2} &\colon (x_1, y_1, z_1)(x_2, y_2, z_2) = (x_1+x_2,\; y_1+y_2 + 2x_1 z_2,\; z_1+z_2 + 2x_1 y_2) \pmod{4}.
+\end{align*}
+
+\begin{theorem}[Unconfounded Pure Commutator-Rank Drop]\label{thm:staircase}
+Inside zero-Mathlib Lean~4.35.0 (\code{Order64CommutatorStaircase.identical_spectrum_pure_commutator_drop}, verified via $112{,}319$ Binary-Totalizer~\cite{BailleuxBoufkhad2003} \code{LeanLRAT} steps across $23$ sharded modules, dual-checked across Zig~0.17.1, Safe Rust~1.94.1, and C++20/BMI2 on $151{,}271$ total LRAT steps):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item The four exponent-$4$ groups $\Z_4^3$ ($|G'|=1$), $H_4^{(2)}$ ($G' \cong \Z_2$), $\Z_2 \times Q_8 \times \Z_4$ ($G' \cong \Z_2$), and $\mathrm{Twist2}$ ($G' \cong \Z_2^2$) have identical order spectrum $(1, 7, 56, 0)$ and identical $448$ unordered $4$-AP hyperedges.
+  \item Both commutator-order-$2$ extensions preserve the abelian optimum: $\alpha_4(\Z_4^3) = \alpha_4(H_4^{(2)}) = \alpha_4(\Z_2 \times Q_8 \times \Z_4) = 36$.
+  \item Raising commutator rank to $G' \cong \Z_2^2$ at identical spectrum and edge count causes a strict drop: $\alpha_4(\mathrm{Twist2}) = 34 < 36$.
+  \item The confounded exponent-$8$ Heisenberg group satisfies $\alpha_4(H_4) = 32 < 34$ (spectrum $(1, 7, 40, 16)$, $832$ $4$-APs).
+\end{enumerate}
+\end{theorem}
+
+Moreover, decoupling the shared central square of the extraspecial central product $E_2^+ \cong Q_8 * Q_8$ (where $\alpha_4 \ge |G|/2$; Section~\ref{sec:infinite}) into the direct product $Q_8 \times Q_8$ (order~$64$, $G' \cong \Z_2^2$, spectrum $(1, 3, 60, 0)$, $480$ $4$-APs) drops the exact optimum to $\alpha_4(Q_8 \times Q_8) = 28 < 32 = |G|/2$ (\texttt{computer-assisted}, triple-verified in Zig, Safe Rust, and C++20).
+
+\begin{table}[ht]
+\centering
+\caption{Order-$64$ Commutator Rigidity Staircase and $Q_8 \times Q_8$ control.}
+\label{tab:staircase}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccrcrll@{}}
+\toprule
+Group $G$ ($|G|=64$) & $G'$ & Exp & Spectrum & $4$-APs & $\alpha_4(G)$ & LRAT Steps & Status \\
+\midrule
+$\Z_4^3$ & $1$ & $4$ & $(1,7,56,0)$ & $448$ & $\mathbf{36}$ & $3{,}227$ & \texttt{proof-checked} \\
+$H_4^{(2)}$ & $\Z_2$ & $4$ & $(1,7,56,0)$ & $448$ & $\mathbf{36}$ & $6{,}994$ & \texttt{proof-checked} \\
+$\Z_2 \times Q_8 \times \Z_4$ & $\Z_2$ & $4$ & $(1,7,56,0)$ & $448$ & $\mathbf{36}$ & $1{,}186$ & \texttt{proof-checked} \\
+$\mathrm{Twist2}$ & $\Z_2^2$ & $4$ & $(1,7,56,0)$ & $448$ & $\mathbf{34}$ & $48{,}962$ & \texttt{proof-checked} \\
+\midrule
+$H_4$ (confounded) & $\Z_4$ & $8$ & $(1,7,40,16)$ & $832$ & $\mathbf{32}$ & $51{,}950$ & \texttt{proof-checked} \\
+$Q_8 \times Q_8$ (control) & $\Z_2^2$ & $4$ & $(1,3,60,0)$ & $480$ & $\mathbf{28}$ & $29$-UNSAT & \texttt{computer-assisted} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Infinite Non-Abelian Families: \texorpdfstring{$D_{2n}$}{D2n}, \texorpdfstring{$Q_{4n}$}{Q4n}, and Extraspecial \texorpdfstring{$2$}{2}-Groups}\label{sec:infinite}
+
+\begin{theorem}[Exact Dihedral and Dicyclic/Quaternion Formulas]\label{thm:dihedral}
+In \code{NonAbelianInfiniteAP4.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{dihedral_ap4_exact_all_n}):} For every integer $n \ge 1$, every reflection in the dihedral group $D_{2n} = \langle r, s \mid r^n = s^2 = 1,\, srs = r^{-1} \rangle$ has order~$2$, so no right $4$-AP crosses between the rotation subgroup $\langle r \rangle$ and its reflection coset $s\langle r \rangle$. Hence
+  \[
+    \alpha_4(D_{2n}) \;=\; 2\,\alpha_4(\Z_n).
+  \]
+  In particular, $\alpha_4(D_8) = 6$, $\alpha_4(D_{16}) = 10$, $\alpha_4(D_{32}) = 16$, and $\alpha_4(D_{64}) = 26$.
+  \item \textup{(\code{quaternion_ap4_exact_all_n}):} For every integer $n \ge 2$, the generalized quaternion (dicyclic) group $Q_{4n} = \langle r, j \mid r^{2n} = 1,\, j^2 = r^n,\, j r j^{-1} = r^{-1} \rangle$ decomposes into $\langle r \rangle \cong \Z_{2n}$ and $j \langle r \rangle$, where every element of $j \langle r \rangle$ has order~$4$ with square $r^n$. Consequently, right $4$-APs crossing $j \langle r \rangle$ correspond strictly to antipodal pairs $\{a, a+n\}$ inside $\Z_{2n}$, yielding
+  \[
+    \alpha_4(Q_{4n}) \;=\; \alpha_4(\Z_{2n}) + \alpha_4^{\mathrm{anti}}(\Z_{2n}),
+  \]
+  where $\alpha_4^{\mathrm{anti}}(\Z_{2n})$ is the maximum size of a $4$-AP-free subset of $\Z_{2n}$ containing no antipodal pair $\{x, x+n\}$. Evaluating $\alpha_4^{\mathrm{anti}}(\Z_{32}) = 11$ (\code{exact_anti_Z32}) closes $\alpha_4(Q_{64}) = 13 + 11 = 24$ (\code{exact_Q64}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Extraspecial $2$-Group Half-Density Escape]\label{thm:extraspecial}
+In \code{Extraspecial3APEscape.lean}, let $G$ be any finite $2$-group with a unique central involution $z$ such that $g^2 \in \{1, z\}$ for every $g \in G$ (in particular, every extraspecial $2$-group $E_d^\pm$ of order $2^{2d+1}$ for all $d \ge 1$). Choosing one representative from each $2$-element coset $\{x, xz\}$ produces a transversal $T \subseteq G$ of cardinality $|G|/2$ that simultaneously avoids all right $3$-APs and all right $4$-APs. Hence $\alpha_3(E_d^\pm) \ge |E_d^\pm|/2$ and $\alpha_4(E_d^\pm) \ge |E_d^\pm|/2$.
+\end{theorem}
+
+\begin{proof}
+For any $a \in G$ and $g \in G$ with $\ord(g) \ge 3$, the hypothesis $g^2 \in \{1, z\}$ forces $g^2 = z$ (since $g^2 \ne 1$). Hence $a g^2 = a z$, so any right $3$-AP $(a, ag, ag^2)$ contains both $a$ and $az$, which cannot both belong to a $\{1, z\}$-transversal $T$. Avoiding $3$-APs immediately implies avoiding $4$-APs.
+\end{proof}
+
+\section{Complete Order-16 (14/14) and Order-32 (51/51) Non-Abelian Atlases}\label{sec:o16-o32}
+
+Finally, we map the complete small-order non-abelian landscape at orders $16$ and $32$, demonstrating that neither the element-order spectrum nor the progression hyperedge count determines $\alpha_3(G)$, $\alpha_4(G)$, or $\alpha_4^{2s}(G)$.
+
+\begin{theorem}[Order-$16$ Atlas and Isospectral Splittings]\label{thm:o16}
+In \code{lean/NonAbelianOrder16Atlas.lean}, which certifies all $14$ group tables, all $\binom{14}{2} = 91$ pairwise non-isomorphisms, and all $42$ exact constants $\alpha_3, \alpha_4, \alpha_4^{2s}$ (cross-checked in Safe Rust and C11+ASM):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{pauli_isospectral_4ap_drop}):} $D_8 * \Z_4 = \mathrm{SG}(16,13)$ (single-qubit Pauli group), $\Z_4 \times \Z_2^2$, and $\mathrm{SG}(16,3) = (\Z_4 \times \Z_2) \rtimes \Z_2$ share order spectrum $(1, 7, 8, 0, 0)$, $\#\AP_3 = 64$, $\alpha_3 = 8$, and $\#\AP_4 = 16$, yet $\alpha_4(D_8 * \Z_4) = 10 < 12 = \alpha_4(\Z_4 \times \Z_2^2) = \alpha_4(\mathrm{SG}(16,3))$.
+  \item \textup{(\code{opposite_sign_3ap_isospectral_lift}):} $\Z_4 \times \Z_4$, $\Z_4 \rtimes \Z_4$, and $Q_8 \times \Z_2$ share order spectrum $(1, 3, 12, 0, 0)$ and $\#\AP_3 = 96$, yet $\alpha_3(\Z_4 \times \Z_4) = 6 < 8 = \alpha_3(\Z_4 \rtimes \Z_4) = \alpha_3(Q_8 \times \Z_2)$.
+  \item \textup{(\code{modular_two_sided_4ap_splitting}):} $M_{16}$ and $\Z_8 \times \Z_2$ share spectrum $(1, 3, 4, 8, 0)$, $\alpha_3 = 8$, $\#\AP_4 = 72$, and $\alpha_4 = 10$, yet two-sided $4$-APs split them: $\alpha_4^{2s}(M_{16}) = 8 < 10 = \alpha_4^{2s}(\Z_8 \times \Z_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Transparent Erratum on \code{Extraspecial3APEscape.G16_SG16_3}]\label{rem:sg163}
+An internal isomorphism audit revealed that the earlier module \code{Extraspecial3APEscape.lean} inadvertently encoded $D_8 * \Z_4 = \mathrm{SG}(16, 13)$ twice under the label \code{G16_SG16_3}, covering $13$ distinct order-$16$ groups rather than $14$. That historical module is preserved intact; \code{NonAbelianOrder16Atlas.lean} certifies all $14$ pairwise non-isomorphic tables with the true value $\alpha_4(\mathrm{SG}(16,3)) = 12$.
+\end{remark}
+
+\begin{theorem}[Order-$32$ Non-Abelian Splitting Theorems]\label{thm:o32}
+Across the complete $51$-group census of order~$32$ (audited in Zig~0.17.0 across $51 \times 32^3 = 1{,}671{,}168$ associativity triples) and kernel-certified in \code{NonAbelianOrder32Splitting.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{nonabelian_Q32_beats_all7_abelian32_on_3ap}):} $\alpha_3(Q_{32}) = 8 < 9 \le \alpha_3(A)$ for every one of the $7$ abelian groups $A$ of order~$32$, establishing the minimal order where a non-abelian group strictly undercuts every abelian group on $3$-APs.
+  \item \textup{(\code{quadruple_isospectral_3ap_splitting_order32}):} Four pairwise non-isomorphic order-$32$ groups sharing order spectrum $(1, 7, 24, 0, 0, 0)$ and $\#\AP_3 = 384$ split into four distinct optima $8 < 10 < 12 < 16$.
+  \item \textup{(\code{bidirectional_isospectral_4ap_splitting_order32}):} Non-abelian structure can both drop ($\alpha_4(G_{32,38}) = 20 < 24 = \alpha_4(\Z_4 \times \Z_2^3)$ on spectrum $(1, 15, 16, 0, 0, 0)$) and raise ($\alpha_4(G_{32,12}) = 17 > 16 = \alpha_4(\Z_8 \times \Z_4)$ on spectrum $(1, 3, 12, 16, 0, 0)$) the $4$-AP optimum at identical spectrum and edge count.
+  \item \textup{(\code{pauli2_extraspecial_isospectral_4ap_drop}):} The two-qubit Pauli extraspecial group $2_-^{1+4} \cong D_8 * Q_8$ satisfies $\alpha_4(2_-^{1+4}) = 18 < 20 \le \alpha_4(G_{32,50})$ at identical spectrum $(1, 11, 20, 0, 0, 0)$ and $80$ distinct $4$-AP hyperedges.
+\end{enumerate}
+\end{theorem}
+
+\section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger for this manuscript.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Lean Module / Verifier \\
+\midrule
+Thm.~\ref{thm:exp4} & $2\alpha_4(G) \le |G| + |G[2]|$ (exp $\mid 4$) & \texttt{proof-checked} & \codesm{Exponent4GroupBound.exponent4_abelian_upper} \\
+Thm.~\ref{thm:z4-dichotomy} & $(\Z/4\Z)^n$ sharp if and only if $n \le 3$; $\alpha_4(\Z_4^4) \le 135$ & \texttt{proof-checked} & \codesm{Z4RankObstruction.z4Pow_sharp_dichotomy} \\
+Thm.~\ref{thm:o64-abelian} & All $11/11$ order-$64$ abelian $\alpha_4(G)$ & \texttt{proof-checked} & \codesm{Order64AbelianComplete}, \codesm{Order64_Z8xZ8_LRAT} \\
+Thm.~\ref{thm:staircase} & Unconfounded $36,36,36,34,32$ staircase & \texttt{proof-checked} & \codesm{Order64CommutatorStaircase} \\
+Control & $\alpha_4(Q_8 \times Q_8) = 28 < 32$ & \texttt{computer-assisted} & Zig / Safe Rust / C++20 LRAT \\
+Thm.~\ref{thm:dihedral} & Exact $\alpha_4(D_{2n})$ and $\alpha_4(Q_{4n})$ all $n$ & \texttt{proof-checked} & \codesm{NonAbelianInfiniteAP4} \\
+Thm.~\ref{thm:extraspecial} & Extraspecial $E_d^\pm$ half-density escape & \texttt{proof-checked} & \codesm{Extraspecial3APEscape} \\
+Thm.~\ref{thm:o16} & All $14$ order-$16$ groups ($91$ non-iso) & \texttt{proof-checked} & \codesm{NonAbelianOrder16Atlas} \\
+Thm.~\ref{thm:o32} & Order-$32$ splittings ($Q_{32} = 8 < 9$, etc.) & \texttt{proof-checked} & \codesm{NonAbelianOrder32Splitting} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\alpha_k(G)$, $\alpha_4^{2s}(G)$ & Max right $k$-AP-free and two-sided $4$-AP-free subset sizes in finite group $G$ \\
+$G[2]$, $G'$ & $2$-torsion subgroup $\{x : 2x = 0\}$ (abelian) and commutator subgroup $[G, G]$ \\
+$D_{2n}$, $Q_{4n}$, $E_d^\pm$ & Dihedral group, generalized quaternion (dicyclic) group, extraspecial $2$-group \\
+$\alpha_4^{\mathrm{anti}}(\Z_{2n})$ & Max $4$-AP-free subset of $\Z_{2n}$ avoiding antipodal pairs $\{x, x+n\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+(1) The control value $\alpha_4(Q_8 \times Q_8) = 28$ and the $120$-element lower witness for $(\Z/4\Z)^4$ are \texttt{computer-assisted} across independent compiled verifiers rather than imported into Lean's kernel. (2) All results concern finite groups and right-power (or explicitly marked two-sided) progressions; they do not establish asymptotic bounds on $r_k(N)$ or resolve Erd\H{o}s Problem~\#142. (3) Comprehensive MathSciNet/zbMATH novelty screening beyond Elsholtz--Pach~\cite{ElsholtzPach2020} and Edel--Landjev~\cite{EdelLandjev2010} remains pending (\texttt{priority: unverified}), and no external human mathematician has yet refereed these proofs line by line.
+
+\begin{problem}\label{prob:z4-4}
+Determine the exact value of $\alpha_4((\Z/4\Z)^4) \in [120, 135]$, determine the asymptotic growth of the rank defect $2^{n-1}(2^n+1) - \alpha_4((\Z/4\Z)^n)$ as $n \to \infty$, and complete the full $267$-group census of order-$64$ non-abelian $4$-AP maxima.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet reviewed the proofs line by line.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (including Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with SAT/LRAT engineering, Lean~4.35.0 proof synthesis, multi-language verifier construction, and \LaTeX{} drafting. All Lean theorems pass \code{leanchecker} with zero \code{sorry} and strictly standard axioms.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, LRAT certificates, and native verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

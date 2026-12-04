@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 716,
-    "merged_claims": 716,
+    "input_claims": 717,
+    "merged_claims": 717,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 698,
+      "in": 699,
       "out": 16,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 264,
       "construction": 64,
       "asymptotic": 124,
-      "meta": 264
+      "meta": 265
     },
     "reflection_edges": []
   },
@@ -24543,6 +24543,48 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "d28cc556342536582f543b0b84f49cc0f5606312700ed1abf72583e32ee1a993",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AG20F2",
+      "seat": "GLM",
+      "zone": "Relaxations",
+      "cls": "gap",
+      "statement": "Resolved Order-2 Lasserre / Degree-4 SoS linear blindness (Q7 SDP half) unconditionally in standalone zero-Mathlib Lean 4.35.0 (lean/Lasserre2LinearBarrier.lean, registered in lean/lakefile.toml as 202nd lean_lib / 127th default target, leanchecker exit 0, VerifyLinearL2Axioms.lean strictly standard axioms, live negative tamper exit 1): proves L_2(H_3(N)) >= L_2^+(H_3(N)) >= N/16 for every N : Nat via a purely rational physical-space 7-family Sum-of-Squares + strict diagonal dominance decomposition (D = 655,360, additive-quadruple S_mm and outer-completion S_ee degree-4 moments, zero-casework row sum <= 1,928 < 2,242), sharpened to L_2^+(H_3(N)) >= N/10 (D = 60,000, 52 exact rational points, 416 < 478, margin +62) in lab/q7_linear_l2/verify_q7_linear.py; reconciled affine-folner-ed2-v0197 onto main (v0.20.0) and corrected live discrepancies (117 additional exact cutoff entries beyond Raff-Zeilberger 2009 p. 2, M_BF(5) <= 36, standard-axiom 3-AP AE parity, 36 verified + 1 open cert rows, PREREGISTRATION.md QRNG attribution); and carved out 7 single-topic submission-ready AMS-LaTeX journal papers under papers/journal/ (INDEX.md, 0 overfulls, clean-room arXiv tarballs, SHA256SUMS, guarded by lab/tests/test_journal_papers.py).",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "AG20B1",
+        "NW18B5",
+        "doi:10.1137/S1052623400366802",
+        "lab/q7_linear_l2/verify_q7_linear.py",
+        "lab/tests/test_journal_papers.py",
+        "lean/Lasserre2LinearBarrier.lean",
+        "lean/VerifyLinearL2Axioms.lean",
+        "papers/journal/INDEX.md",
+        "priority: unverified"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "FINDINGS:AG20F2",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "9e2289f8d91aa5428a7c53cb95d64a7287d4cc6d4b4177b1a4665cd1e8ee9a0b",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
