@@ -1,0 +1,13 @@
+=== PART 1: NATIVE MOONLAB (libquantumsim.dll) + QGTL ACROSS H_4 PHASE TRANSITION ===
+hypergraph,N,cyc,edges,alpha4,deg,purity,S2_bits,max_diag_err,qgtl_peak_gbb,peak_beta
+H4_Z7_cyc   , 7,1, 21, 4,   14,0.1734693878,2.52724700,2.776e-17,5.780507,0.05
+H4_Z11_cyc  ,11,1, 55, 6,   22,0.0702479339,3.83140040,1.388e-17,14.766235,0.05
+H4_Z13_cyc  ,13,1, 78, 6,  208,0.0397559172,4.65268659,6.939e-18,20.834607,0.05
+H4_int_10   ,10,0, 12, 8,    1,1.0000000000,0.00000000,0.000e+00,3.077597,0.05
+H4_int_12   ,12,0, 18, 8,   32,0.1328125000,2.91253716,1.388e-17,4.718686,0.05
+H4_int_14   ,14,0, 26, 9,   30,0.2111111111,2.24392558,2.776e-17,6.951711,0.05
+
+=== PART 2: PRE-REGISTERED TSOTCHKE QUANTUM_RNG vs SPLITMIX64 RCT ON Z_17 & Z_23 ===
+RCT_Z17 (n=50): QRNG mean=6.320 sd=0.653 best=7 | SplitMix64 mean=6.340 sd=0.593 best=7 | Welch_z=-0.160 (honest null expectation)
+RCT_Z23 (n=50): QRNG mean=8.040 sd=0.638 best=9 | SplitMix64 mean=8.180 sd=0.691 best=10 | Welch_z=-1.053 (honest null expectation)
+MOONLAB_QGTL_QRNG_DEGREE6_ALL_PASS

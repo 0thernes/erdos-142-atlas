@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Degree-6 Sum-of-Squares Linear Blindness and Exact Sherali-Adams Phase Transitions on Progression-Free Hypergraphs}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\Rook}{Rook}
+\DeclareMathOperator{\RB}{RB}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Degree-$6$ SoS Linear Blindness and Exact Sherali--Adams Phase Transitions]{Degree-$6$ Sum-of-Squares Linear Blindness and Exact Sherali--Adams Phase Transitions on Progression-Free Hypergraphs}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable zero-Mathlib Lean~4.35.0 proofs (audited across up to six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 90C22, 90C05; Secondary 05D10, 11B25, 14P10, 68V15}
+\keywords{Lasserre hierarchy, degree-$6$ Sum-of-Squares, Sherali--Adams hierarchy, arithmetic progressions, Rook polynomials, F{\o}lner duality, Lean~4}
+
+\begin{abstract}
+Let $H_k(N)$ and $H_k(\Z/p\Z)$ denote the $k$-uniform hypergraphs of nontrivial $k$-term arithmetic progressions ($k$-APs) on $\{0, 1, \dots, N-1\}$ and $\Z/p\Z$, respectively. While Szemer\'{e}di's theorem guarantees that the independence number satisfies $r_k(N) = o(N)$, lift-and-project relaxations---the primal Lasserre / Sum-of-Squares (SoS) semidefinite hierarchy $L_r^+(H_k)$ and the dual Sherali--Adams linear hierarchy $\SA_r(H_k)$---exhibit a unified structural phase transition along the critical diagonal $r = k - 1$. Below this diagonal ($r \le k - 2$), pure cardinality-symmetric constructions govern both hierarchies; at $r = k - 1$, cardinality-only moments fail on both sides and geometric lifting becomes mandatory. We establish four linked families of unconditional theorems in zero-Mathlib Lean~4.35.0 (strictly standard axioms, zero \code{sorry}, zero \code{native_decide}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Critical-Diagonal Degree-$6$ SoS Linear Blindness on $H_4(N)$ (\texttt{proof-checked}):} Breaking past the pure truncated-Bernoulli wall ($r \le k - 2$) to $r = k - 1 = 3$, an explicit integer centered-basis witness $\mu_{17}$ ($D_{17} = 8 \cdot 17^6 = 193{,}100{,}552$) combining $Q_1$ vertex-completion SoS cancellation with $C_6$ pair-completion $6$-set moment lifting proves unconditionally that $L_3(H_4(N)) \ge L_3^+(H_4(N)) \ge N/17$ for \emph{every} $N \in \N$.
+  \item \textbf{Universal Sub-Diagonal Rook-Duality Laws (\texttt{proof-checked}, \texttt{[propext, Quot.sound]}):} Explicit algebraic polynomial dual weights eliminate higher moments identically for all $k \ge 3$ ($r = 1$), all $k \ge 4$ ($r = 2$), and all $k \ge 5$ ($r = 3$, cubic weights), matching the Rook-placement barrier $\Rook(r+1, k-1)$ with zero gap on cardinality-symmetric distributions and confirming $r = k - 1$ as the exact phase boundary shared with Lasserre/SoS.
+  \item \textbf{Exact Non-Symmetric Cyclic $\AGL(1, \F_p)$ Phase Transitions (\texttt{proof-checked}):} Without symmetry assumptions on the moment vector, affine orbit averaging and exact integer duals prove $\SA_3(H_3(\Z/p\Z))/p = 8/21$ for all $p \in \{11, 13, 17, 19\}$, and establish a sharp integrality-to-Rook collapse on $H_4(\Z/p\Z)$ at $p = 13$: $\SA_3(H_4(\Z_7)) = 4 = \alpha_4(\Z_7)$ and $\SA_3(H_4(\Z_{11})) = 6 = \alpha_4(\Z_{11})$ are integrally exact, whereas $\SA_3(H_4(\Z_p))/p = 39/73$ for $p \in \{13, 17\}$, strictly above $\alpha_4(\Z_{13})/13 = 6/13$ and $\alpha_4(\Z_{17})/17 = 8/17$.
+  \item \textbf{Sharp Round-$3$/$4$ F{\o}lner Tower and $\SA_2$ Ladder ($k \le 12$, \texttt{proof-checked}):} Exact zero-gap limits $\lim_{N\to\infty} \SA_2(H_6(N))/N = 105/136$, $\lim_{N\to\infty} \SA_2(H_8(N))/N = 301/358$, and $\lim_{N\to\infty} \SA_2(H_{12}(N))/N = 1221/1354$, together with the tight $k = 11$ window $910/1021 \le \SA_2(H_{11}) \le 41/46$ (width $1/46{,}966$) and sharp Round-$3$ and Round-$4$ upper bounds $\SA_3(H_3) \le 192/497$, $\SA_3(H_4) \le 12{,}672/23{,}197$, $\SA_3(H_5) \le 30{,}071{,}800/45{,}541{,}347$ ($< 2/3$), $\SA_3(H_6) \le 9{,}061{,}210/12{,}349{,}019$ ($< 3/4$), and $\SA_4(H_3) \le 220{,}840/600{,}631$ ($< 3/8$).
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and the Shared \texorpdfstring{$r = k - 1$}{r = k - 1} Phase Boundary}\label{sec:intro}
+
+The Erd\H{o}s--Tur\'{a}n density conjecture~\cite{ErdosTuran1936}, proved for $k = 3$ by Roth~\cite{Roth1953} and for all $k \ge 3$ by Szemer\'{e}di~\cite{Szemeredi1975}, establishes that the largest $k$-AP-free subset of $[0, N) \coloneqq \{0, 1, \dots, N-1\}$ satisfies $r_k(N) = o(N)$. Quantitative upper bounds now reach $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6})$ (Raghavan~\cite{Raghavan2026}, sharpening Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023}), $r_4(N) \ll N/(\log N)^c$ (Green--Tao~\cite{GreenTao2017}), and $r_k(N) \ll N\exp(-(\log\log N)^{c_k})$ for $k \ge 5$ (Leng--Sah--Sawhney~\cite{LengSahSawhney2024}), while Behrend-type lower bounds reach $r_3(N) \ge N\exp(-(C + o(1))\sqrt{\log N})$ with $C < 2.17035$~\cite{Behrend1946,ElsholtzRoth2026}.
+
+A central question in proof complexity and convex optimization asks to what extent canonical lift-and-project hierarchies---the Sherali--Adams linear programming hierarchy $\SA_r(H_k)$~\cite{SheraliAdams1990} and the Lasserre / Sum-of-Squares (SoS) semidefinite hierarchy $L_r(H_k)$~\cite{Lasserre2001,Laurent2003}---can witness $r_k(N) = o(N)$, or whether fixed levels suffer unconditional linear integrality gaps $\Omega(N)$. Earlier machine-checked work in \code{erdos-142-atlas} (archived in \code{HigherOrderLasserreBarrier.lean} and \code{RookFolnerSA.lean}) revealed a striking structural wall at $r = k - 2$ for unboosted $p$-biased Bernoulli moments in Lasserre/SoS:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item Whenever $k \ge r + 2$, every $(I, J)$ block with $|I|, |J| \le r$ has $|I \cup J| \le 2r$, and in the $(1, r)$ block $|I \cup J| \le r + 1 < k$, so no progression of length $k$ can span a singleton and an $r$-tuple. Pure truncated $p$-biased Bernoulli moments therefore keep every row degree bounded independently of $N$, giving $L_r^+(H_k(N)) = \Omega_{r,k}(N)$ across the entire sub-diagonal region $k \ge r + 2$.
+  \item Exactly on the \emph{critical diagonal} $r = k - 1$ (e.g., $(r, k) = (2, 3)$ for Order-$2$ Lasserre on $3$-APs, and $(r, k) = (3, 4)$ for Order-$3$ Lasserre / degree-$6$ SoS on $4$-APs), a singleton $\{i\}$ together with an $r$-tuple $T$ can form a $k$-AP! Every vertex $i$ participates in $\Theta(N)$ such $(1, r)$ progression completions, destroying pure-Bernoulli diagonal dominance at any constant density $\alpha > 0$.
+\end{itemize}
+
+The main theme of this paper is that \textbf{the exact same diagonal $r = k - 1$ governs both primal Lasserre/SoS and dual Sherali--Adams relaxations}, and we cross this boundary explicitly in four tightly linked zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} developments:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Link 1 (Section~\ref{sec:link1}):} On the critical diagonal $(r, k) = (3, 4)$, we lift the degree-$6$ pseudomoment $\mu_{17}$ by an explicit $6$-set pair-completion count $C_6$ and cancel all $\Theta(N)$ degree-$(1, 3)$ cross-terms via an exact $Q_1$ vertex-completion Sum-of-Squares decomposition. Universal $N$-independent row-sum domination in the centered basis then proves $L_3(H_4(N)) \ge L_3^+(H_4(N)) \ge N/17$ for \emph{every} $N \in \N$.
+  \item \textbf{Link 2 (Section~\ref{sec:link2}):} On the Sherali--Adams side, we prove universal exact algebraic Rook-Duality laws for all $k \ge r + 2$ at rounds $r \in \{1, 2, 3\}$ (explicit linear, quadratic, and cubic dual weight polynomials) that eliminate all higher cardinality-symmetric moments identically and match the Rook-placement density $\Rook(r+1, k-1)$ with zero gap---showing that cardinality-symmetric single-AP lifting saturates precisely in the sub-diagonal regime $r \le k - 2$ (and $r = 1, k \ge 3$), whereas $r \ge k - 1$ requires genuine multi-AP geometry.
+  \item \textbf{Link 3 (Section~\ref{sec:link3}):} Moving to non-symmetric cyclic hypergraphs $H_k(\Z/p\Z)$ with \emph{zero} symmetry assumptions on the moment vector, $\AGL(1, \F_p)$ orbit averaging and exact integer lifted-AP duals prove $\SA_3(H_3(\Z/p\Z))/p = 8/21$ for $p \in \{11, 13, 17, 19\}$, and expose a sharp \emph{integrality-to-Rook phase transition} on $H_4(\Z/p\Z)$ at $p = 13$: Round-$3$ Sherali--Adams is integrally exact at $p = 7$ ($\SA_3 = 4 = \alpha_4$) and $p = 11$ ($\SA_3 = 6 = \alpha_4$), then collapses abruptly to the exact universal Rook barrier $\SA_3/p = 39/73$ at $p = 13$ and $p = 17$.
+  \item \textbf{Link 4 (Section~\ref{sec:link4}):} Using certified multi-scale F{\o}lner averaging over multiplicative prime semigroups, we prove exact zero-gap asymptotic limits $\lim_{N\to\infty}\SA_2(H_k(N))/N = \Rook(3, k-1)$ for $k = 6$ ($105/136$), $k = 8$ ($301/358$), and $k = 12$ ($1221/1354$), establish the first tight $k = 11$ window $910/1021 \le \SA_2(H_{11}) \le 41/46$ (width $1/46{,}966$), and tighten the entire Round-$3$ and Round-$4$ upper frontier across $H_3, H_4, H_5, H_6$.
+\end{enumerate}
+
+\emph{Explicit epistemic boundary:} Nothing in this paper sharpens asymptotic bounds on $r_k(N)$ or resolves Erd\H{o}s Problem~\#142. Every theorem governs the Lasserre/SoS semidefinite hierarchy and the Sherali--Adams linear hierarchy on $H_k(N)$ and $H_k(\Z/p\Z)$.
+
+\section{Link 1: Critical-Diagonal Order-3 Lasserre Linear Blindness on \texorpdfstring{$H_4(N)$}{H\_4(N)}}\label{sec:link1}
+
+\subsection{Literal Integer-Scaled Degree-\texorpdfstring{$6$}{6} SoS Feasibility and Integral Soundness}
+
+Let $\mathcal{B}_N^{(3)} \coloneqq \{I \subseteq [0, N) : |I| \le 3\}$ denote the $1 + N + \binom{N}{2} + \binom{N}{3}$ canonical monomial rows of degree at most $3$ (\code{Lasserre3H4.Row3}), represented as strictly sorted lists. For any integer scale $D > 0$ and degree-$6$ moment functional $\mu \colon \mathcal{P}_{\le 6}([0, N)) \to \Z$, define the quadratic form of the Order-$3$ moment matrix $M_3(\mu)$ by
+\[
+  \mathrm{quad}_{L_3}(N, \mu, v) \coloneqq \sum_{I, J \in \mathcal{B}_N^{(3)}} v_I\, v_J\, \mu(I \cup J)
+  \qquad (\text{\code{Lasserre3H4.quadL3}}).
+\]
+
+\begin{definition}[Non-Symmetric Order-$3$ Lasserre Feasibility on $H_4(N)$; \texttt{FeasibleL3H4}]\label{def:l3h4}
+A triple $(N, D, \mu)$ satisfies $\mathsf{FeasibleL3H4}(N, D, \mu)$ if:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item $D > 0$ and $\mu(\emptyset) = D$;
+  \item $\mu(U) = 0$ whenever $U$ contains four terms $a, a+d, a+2d, a+3d$ with $d > 0$ (\code{has4APList U = true});
+  \item $\mu(U) \ge 0$ for every $U$ (nonnegative Lasserre strengthening $L_3^+$);
+  \item $\mathrm{quad}_{L_3}(N, \mu, v) \ge 0$ for every integer test vector $v \colon \mathcal{B}_N^{(3)} \to \Z$.
+\end{enumerate}
+\end{definition}
+
+To rule out any vacuity or definitional mismatch in Definition~\ref{def:l3h4}, \code{Lasserre3H4Basis.indicator_feasibleL3H4} proves that for \emph{every} genuine $4$-AP-free subset $A \subseteq [0, N)$, its indicator moment vector $\mu_A(U) \coloneqq \mathbf{1}_{U \subseteq A}$ satisfies $\mathsf{FeasibleL3H4}(N, 1, \mu_A)$ with objective $\sum_{i=0}^{N-1} \mu_A(\{i\}) = |A|$ (since $\mathrm{quad}_{L_3}(N, \mu_A, v) = (\sum_{I} v_I \mu_A(I))^2 \ge 0$). Hence any $\mathsf{FeasibleL3H4}(N, D, \mu)$ certifies $L_3(H_4(N)) \ge L_3^+(H_4(N)) \ge \frac{1}{D}\sum_{i=0}^{N-1} \mu(\{i\}) \ge r_4(N)$.
+
+\subsection{Crossing the \texorpdfstring{$r = k - 2$}{r = k - 2} Wall: \texorpdfstring{$Q_1$}{Q1} Vertex-Completion SoS and \texorpdfstring{$C_6$}{C6} Moment Lifting}
+
+On $H_4(N)$ at level $r = 3$, any vertex $i \in [0, N)$ and sorted triple $T = \{a < b < c\} \subseteq [0, N)$ with $i \notin T$ can satisfy $\mathrm{is4APTripleWith}(a, b, c, i)$ (meaning $\{a, b, c, i\}$ in sorted order is a $4$-AP). Fix $p = 1/17$ and integer scale $D_{17} \coloneqq 8 \cdot 17^6 = 193{,}100{,}552$. For two sorted triples $T_1 = (x_0, x_1, x_2)$ and $T_2 = (y_0, y_1, y_2)$, let
+\[
+  \mathrm{commonComp}(N, T_1, T_2) \coloneqq \bigl|\{i \in [0, N) : \mathrm{is4APTripleWith}(T_1, i) \wedge \mathrm{is4APTripleWith}(T_2, i)\}\bigr|
+\]
+count vertices simultaneously completing both triples to a $4$-AP. Crucially, on a $6$-element $4$-AP-free set $U = \{u_0 < u_1 < u_2 < u_3 < u_4 < u_5\}$, we lift the $6$-th moment by summing $\mathrm{commonComp}$ symmetrically over all $\frac{1}{2}\binom{6}{3} = 10$ unordered $(3, 3)$ partitions of $U$:
+\[
+  C_6(N, U) \coloneqq \sum_{\{T_1, T_2\} \in \Pi_{3,3}(U)} \mathrm{commonComp}(N, T_1, T_2)
+  \qquad (\text{\code{Lasserre3H4.c6Count}}).
+\]
+(Note that $C_6(N, U) = 0$ identically for all $N \le 9$; its first strictly positive evaluation occurs at $N = 10$ on $U = \{0, 1, 2, 5, 7, 9\}$, where $\{0, 1, 2\}$ and $\{5, 7, 9\}$ both complete with $i = 3$ to $\{0,1,2,3\}$ and $\{3,5,7,9\}$.) Define the exact integer witness $\mu_{17} \coloneqq \text{\code{muL3H4 N}}$ by
+\begin{equation}\label{eq:mu17}
+  \mu_{17}(U) \coloneqq
+  \begin{cases}
+    0, & \text{if } U \text{ contains a } 4\text{-AP}, \\
+    8 \cdot 17^{6 - |U|} + \mathbf{1}_{|U| = 6}\, C_6(N, U), & \text{otherwise.}
+  \end{cases}
+\end{equation}
+Equivalently, $\mu_{17}(U) = 17^{6 - |U|}(8 + f_{\mathrm{pert}}(N, U))$, where $f_{\mathrm{pert}}(N, U) = -8$ if $U$ contains a $4$-AP, $f_{\mathrm{pert}}(N, U) = C_6(N, U)$ if $|U| = 6$ and $U$ is $4$-AP-free, and $f_{\mathrm{pert}}(N, U) = 0$ otherwise.
+
+Pass to the exact integer centered coordinates $W_I \coloneqq \sum_{K \supseteq I,\, K \in \mathcal{B}_N^{(3)}} 17^{3 - |K|} v_K$ (\code{Lasserre3H4.W3}). In this basis, \code{Lasserre3H4Basis.quadL3_muL3H4_eq_centered} proves the exact algebraic identity
+\[
+  \mathrm{quad}_{L_3}(N, \mu_{17}, v) = \sum_{I, J \in \mathcal{B}_N^{(3)}} W_I W_J \bigl(\mathrm{bernDiag}(I, J) + \Delta_W(N, I, J)\bigr),
+\]
+where $\mathrm{bernDiag}(I, I) = 8 \cdot 16^{|I|}$ (giving diagonal weights $8, 128, 2048, 32{,}768$ for $|I| = 0, 1, 2, 3$) and $\Delta_W(N, I, J) = \chi(I, J; f_{\mathrm{pert}})$ is the exact $p$-biased M\"{o}bius transform with weights $w_{\mathrm{take}} = 15$, $w_{\mathrm{skip}} = 1$ on $I \cap J$ and $w_{\mathrm{take}} = 1$, $w_{\mathrm{skip}} = -1$ on $I \triangle J$.
+
+Now isolate the $\Theta(N)$ degree-$(1, 3)$ cross-terms! Because $f_{\mathrm{pert}}(U) = 0$ for all $|U| \le 3$, $\Delta_W(\{i\}, T) = -8$ if and only if $\mathrm{is4APTripleWith}(T, i)$ (and $0$ otherwise). Splitting the degree-$1$ diagonal $128 = 64 + 64$ yields the exact vertex-completion square family (\code{Lasserre3H4.Q1Sum}):
+\begin{equation}\label{eq:q1sum}
+  Q_1(N, W) \coloneqq \sum_{i=0}^{N-1} \Bigl(8\, W_{\{i\}} - \sum_{\substack{a < b < c < N \\ \mathrm{is4APTripleWith}(a,b,c,i)}} W_{\{a,b,c\}}\Bigr)^2 \;\ge\; 0.
+\end{equation}
+Expanding $Q_1(N, W)$ cancels \emph{every} $(1, 3)$ cross-term identically and adds $\sum_{T_1, T_2} W_{T_1} W_{T_2}\, c(T_1, T_2)$ to the $(3, 3)$ block, where $c(T_1, T_2) \coloneqq \mathrm{commonComp}(N, T_1, T_2)$. Subtracting this term yields the identity \code{Lasserre3H4.quadL3_muL3H4_eq_Q1_split}:
+\begin{align}\label{eq:q1split}
+  \mathrm{quad}_{L_3}(N, \mu_{17}, v)
+  &= 8 W_\emptyset^2 + 64 \sum_i W_{\{i\}}^2 + Q_1(N, W) + 2048 \sum_{|e|=2} W_e^2 + 32{,}768 \sum_{|T|=3} W_T^2 \nonumber\\
+  &\quad + \sum_{|e|=|f|=2} W_e W_f\, \Delta_W(e, f)
+   + 2 \sum_{|e|=2,\, |T|=3} W_e W_T\, \Delta_W(e, T) \nonumber\\
+  &\quad + \sum_{|T_1|=|T_2|=3} W_{T_1} W_{T_2} \bigl(\Delta_W(T_1, T_2) - \mathrm{commonComp}(N, T_1, T_2)\bigr).
+\end{align}
+Here is why $C_6$ moment lifting is indispensable: on any disjoint $4$-AP-free pair $(T_1, T_2)$ of triples, $\Delta_W(T_1, T_2) = C_6(N, T_1 \cup T_2)$ (\code{deltaW_len6_no4ap_eq_c6}). Subtracting $\mathrm{commonComp}(N, T_1, T_2)$ cancels the \emph{unmixed} partition $\{T_1, T_2\}$ of $T_1 \cup T_2$---which otherwise has $\Theta(N)$ row degree---leaving only the $9$ \emph{mixed} partitions where elements of $T_1$ and $T_2$ intermix, each of which determines $T_2$ up to $O(1)$ choices from $T_1$!
+
+\subsection{Universal \texorpdfstring{$N$}{N}-Independent Row-Sum Domination and Main Theorem}
+
+Every remaining off-diagonal block in~\eqref{eq:q1split} now has a finite, strictly $N$-independent $\ell_1$ row-sum bound proved purely combinatorially in \code{Lasserre3H4BarrierMain.lean} (via a 455-case $6$-set $4$-AP classification ruling out $4$-AP triangles) and \code{Lasserre3H4RowSums.lean}:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{$(2, 2)$ block (\code{rowSum_22_le_48}):} $\sum_{|f|=2} |\Delta_W(e, f)| \le 48$ for every pair $e$ (at most $6$ disjoint pairs complete $e$ to a $4$-AP, each with $|\Delta_W| = 8$).
+  \item \textbf{$(2, 3)$ and $(3, 2)$ blocks (\code{rowSum_23_le_1520}, \code{rowSum_32_le_800}):} $\sum_{|T|=3} |\Delta_W(e, T)| \le 1{,}520$ for every pair $e$, and $\sum_{|e|=2} |\Delta_W(e, T)| \le 800$ for every triple $T$.
+  \item \textbf{$(3, 3)$ residual block (\code{rowSum_33_le_21908}):} Decomposing by $|T_1 \cup T_2|$ and $4$-AP containment gives four universal sub-bounds: overlap $2$ ($\le 10{,}800$, \code{rowSum_33_ov2_le_10800}), overlap $1$ ($\le 6{,}144$, \code{rowSum_33_ov1_le_6144}), disjoint containing a $4$-AP ($\le 4{,}608$, \code{rowSum_33_ov0_4ap_le_4608}), and the $Q_1 - C_6$ mixed-completion residual ($\le 216 + 140 = 356$, \code{rowSum_33_q1c6_le_356}), totaling $10{,}800 + 6{,}144 + 4{,}608 + 356 = 21{,}908$.
+\end{itemize}
+
+Applying symmetric AM--GM to $(2, 2)$ and $(3, 3)$, and $\lambda = 4$ asymmetric AM--GM ($8xyc \ge -|c|(x^2 + 16y^2)$) to $2 S_{23}$ inside $4 \cdot \mathrm{quad}_{L_3}(N, \mu_{17}, v)$ leaves strictly positive residual diagonal margins on both pairs and triples:
+\begin{align*}
+  4 \cdot 2048 - (4 \cdot 48 + 1520) &= 8192 - 1712 = 6{,}480 > 0, \\
+  4 \cdot 32{,}768 - (16 \cdot 800 + 4 \cdot 21{,}908) &= 131{,}072 - 100{,}432 = 30{,}640 > 0.
+\end{align*}
+
+\begin{theorem}[Critical-Diagonal Order-$3$ Lasserre Linear Barrier on $H_4(N)$; \texttt{Lasserre3H4Final}]\label{thm:link1}
+In zero-Mathlib Lean~4.35.0 (\code{Lasserre3H4.lasserre3_H4_linear_barrier_all_N}), for \emph{every} $N \in \N$, the exact integer witness $\mu_{17}$ at $D_{17} = 8 \cdot 17^6 = 193{,}100{,}552$ satisfies $\mathsf{FeasibleL3H4}(N, D_{17}, \mu_{17})$ and $17 \sum_{i=0}^{N-1} \mu_{17}(\{i\}) = N \cdot D_{17}$. Consequently, unconditionally for every $N \in \N$,
+\[
+  L_3(H_4(N)) \;\ge\; L_3^+(H_4(N)) \;\ge\; \frac{N}{17}.
+\]
+Furthermore, \code{Lasserre3H4.lasserre3_H4_nonvacuity} certifies at $N = 1000$ that $\mu_{17}$ satisfies $\mathsf{FeasibleL3H4}(1000, D_{17}, \mu_{17})$ with $\sum_{i=0}^{999} \mu_{17}(\{i\}) = 11{,}358{,}856{,}000$ (exact value $1000/17 \approx 58.8235$).
+\end{theorem}
+
+Theorem~\ref{thm:link1} strengthens the earlier $N/65$ barrier by a factor of $65/17 \approx 3.8235\times$, proving that degree-$6$ Sum-of-Squares suffers an unconditional $\Omega(N / r_4(N)) = \Omega((\log N)^c)$ integrality gap on $4$-APs even at the critical diagonal $r = k - 1$.
+
+\section{Link 2: Universal Sub-Diagonal Rook-Duality Laws (\texorpdfstring{$r = 1, 2, 3$}{r = 1, 2, 3})}\label{sec:link2}
+
+We now pass to the dual LP side: the Round-$r$ Sherali--Adams relaxation $\SA_r(H_k)$~\cite{SheraliAdams1990}. Recall the Rook-placement board numbers $\RB(m, n) \coloneqq \sum_{j=0}^{\min(m, n)} j!\binom{m}{j}\binom{n}{j}$ satisfying $\RB(m, n+1) = \RB(m, n) + m\,\RB(m-1, n)$, and the universal Rook-placement lower density $\Rook(r+1, k-1) \coloneqq \frac{(k-1)\RB(r, k-2)}{\RB(r+1, k-1)}$ (proved feasible for all $N, k, r$ in \code{RookFolnerSA.rook_sa_lower_all_k_r}).
+
+A natural structural question asks: \emph{when do the single-AP cardinality-symmetric Sherali--Adams constraints already match $\Rook(r+1, k-1)$ with zero gap, and when must multi-AP geometry intervene?} Consider a cardinality-symmetric Round-$r$ distribution $(y_0, y_1, \dots, y_{r+1})$ on $H_k$. Lifting a single $k$-AP constraint $\sum_{v \in e} x_v \le k - 1$ by $(I, J)$ with $|I| = j$, $|J| = r - j$ and $I \cup J \subseteq e$ (possible whenever $r \le k$, and yielding non-trivial lifted inequalities $E_0, \dots, E_r$ for $r \le k - 2$ plus $r = 1, k \ge 3$) yields the $(r+1)$ linear inequalities:
+\begin{align*}
+  E_j^{(r,k)} \coloneqq \sum_{t=0}^{r-j} (-1)^t \binom{r-j}{t} \bigl((k - 1 - j - t)\, y_{j+t} - (k - j - t)\, y_{j+t+1}\bigr) \;\ge\; 0 \qquad (0 \le j \le r).
+\end{align*}
+On the sub-diagonal regime $k \ge r + 2$, every $E_j^{(r,k)}$ is strictly non-degenerate ($k - 1 - r \ge 1$), and we discover explicit polynomial dual weights $(w_0(k), \dots, w_r(k))$ that eliminate $y_2, \dots, y_{r+1}$ identically!
+
+\begin{theorem}[Universal Sub-Diagonal Rook-Duality Laws for $r \in \{1, 2, 3\}$]\label{thm:rook-duality}
+Inside zero-Mathlib Lean~4.35.0, using only \textup{\texttt{[propext, Quot.sound]}} (not even \textup{\texttt{Classical.choice}}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Round $r = 1$, all $k \ge 3$ (\code{RookFolnerSAExt.subdiagonal_rook_duality_r1_all_k}):} With weights $(w_0, w_1) = (k - 1, k)$, the combination $w_0 E_0^{(1,k)} + w_1 E_1^{(1,k)} \ge 0$ eliminates $y_2$ identically and proves
+  \[
+    (k^2 - k + 1)\, y_1 \;\le\; (k - 1)^2\, y_0,
+  \]
+  matching $\Rook(2, k-1) = \frac{(k-1)^2}{k^2-k+1}$ with zero gap.
+  \item \textbf{Round $r = 2$, all $k \ge 4$ (\code{RookFolnerSAExt.subdiagonal_rook_duality_r2_all_k}):} With quadratic weights
+  \[
+    w_0 = k^2 - 3k + 3 = \RB(2, k-2), \qquad w_1 = 2(k - 1)^2, \qquad w_2 = k^2 - k + 1 = \RB(2, k-1),
+  \]
+  the combination $w_0 E_0^{(2,k)} + w_1 E_1^{(2,k)} + w_2 E_2^{(2,k)} \ge 0$ eliminates both $y_2$ and $y_3$ identically and proves
+  \[
+    \bigl((k - 1)^3 + 2k - 1\bigr)\, y_1 \;\le\; (k - 1)(k^2 - 3k + 3)\, y_0,
+  \]
+  matching $\Rook(3, k-1)$ ($21/34, 52/73, 105/136, 186/229, 301/358, \dots$) with zero gap.
+  \item \textbf{Round $r = 3$, all $k \ge 5$ (\code{Round3SATowerSharp.rookBoard_closed_r3} and \code{subdiagonal_rook_duality_r3_all_k}):} With cubic weights
+  \begin{align*}
+    w_0 &= k^3 - 6k^2 + 14k - 11 = \RB(3, k-2), & w_1 &= 3(k^3 - 5k^2 + 9k - 4), \\
+    w_2 &= 3(k - 1)(k^2 - 3k + 3), & w_3 &= k^3 - 3k^2 + 5k - 2 = \RB(3, k-1),
+  \end{align*}
+  the combination $\sum_{j=0}^{3} w_j E_j^{(3,k)} \ge 0$ eliminates $y_2, y_3, y_4$ identically and proves
+  \[
+    \bigl((k - 1)\RB(3, k-2) + \RB(3, k-1)\bigr)\, y_1 \;\le\; (k - 1)\RB(3, k-2)\, y_0,
+  \]
+  matching $\Rook(4, k-1) = \frac{(k-1)\RB(3, k-2)}{\RB(4, k-1)}$ ($136/209, 365/501, 816/1045, 1603/1961, \dots$) with zero gap for every $k \ge 5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[The Shared $r = k - 1$ Structural Wall]\label{rem:shared-wall}
+Observe what fails at $r = k - 1$ in Theorem~\ref{thm:rook-duality}: at $(r, k) = (2, 3)$, $E_2^{(2,3)} = -y_3 \ge 0$ collapses because $k - 3 = 0$, while $w_2 = 7$ multiplies an empty inequality; at $(r, k) = (3, 4)$, $E_3^{(3,4)} = -y_4 \ge 0$ collapses because $k - 4 = 0$. In every case $r \ge k - 1$, single-AP cardinality-symmetric inequalities alone \emph{cannot} prove $\Rook(r+1, k-1)$---just as unboosted Bernoulli moments fail at $r = k - 1$ in Lasserre/SoS! Reaching the Rook value on or above the diagonal $r \ge k - 1$ strictly requires multi-AP lifting across overlapping progressions (as executed in Sections~\ref{sec:link3} and~\ref{sec:link4}).
+\end{remark}
+
+\section{Link 3: Exact Non-Symmetric Cyclic \texorpdfstring{$\AGL(1, \F_p)$}{AGL(1, F\_p)} Phase Transitions}\label{sec:link3}
+
+We next study the cyclic hypergraphs $H_3(\Z/p\Z)$ and $H_4(\Z/p\Z)$ for odd primes $p$ \emph{without imposing any symmetry assumption on the moment vector $y$}. Let $\mathsf{CyclicSA3Feasible}(p, D, y)$ (\code{RookFolnerSAExt.CyclicSA3Feasible}) and $\mathsf{CyclicSA3H4Feasible}(p, D, y)$ (\code{CyclicSA3H4Transition.CyclicSA3H4Feasible}) denote the literal non-symmetric Round-$3$ Sherali--Adams constraints on $H_3(\Z/p\Z)$ and $H_4(\Z/p\Z)$: $D > 0$, $y(\emptyset) = D$, $y(S) = 0$ whenever $S$ contains a nontrivial cyclic $k$-AP, $y(S) \ge 0$ for $|S| \le 4$, and every lifted $k$-AP inequality on $(I, J)$ with $|I| + |J| \le 3$ is nonnegative.
+
+Both Lean modules first prove integral soundness (\code{cyclic_indicator_feasible} and \code{cyclic_h4_indicator_feasible}) and Rook-moment feasibility (\code{cyclic_rook3_feasible} with $y_{\Rook}^{(3)} = [21, 8, 3, 1, 0]$ for $H_3$, and \code{cyclic_h4_rook3_feasible} with $y_{\Rook}^{(4)} = [73, 39, 18, 6, 0]$ for $H_4$). To bound arbitrary \emph{non-symmetric} feasible vectors $y$, we form the exact integer $\AGL(1, \F_p)$-orbit average
+\[
+  \bar{y}(S) \coloneqq \sum_{a = 1}^{p - 1} \sum_{b = 0}^{p - 1} y\bigl(\{(a x + b) \bmod p : x \in S\}\bigr).
+\]
+Because $\AGL(1, \F_p)$ preserves cyclic $k$-APs and acts transitively on points, $\bar{y}$ inherits every lifted $k$-AP inequality, satisfies $\bar{y}(\emptyset) = p(p-1)D$ and $\bar{y}(\{0\}) = (p-1)\sum_{i=0}^{p-1} y(\{i\})$, and collapses every subset $S$ to its canonical $\AGL(1, \F_p)$-orbit representative. Combining a finite list of nonnegative integer-weighted lifted templates over $\bar{y}$ then yields an exact, purely algebraic upper bound on $\sum_{i=0}^{p-1} y(\{i\})$!
+
+\begin{theorem}[Exact Zero-Gap Non-Symmetric $\SA_3(H_3(\Z/p\Z))$ for $p \in \{11, 13, 17, 19\}$]\label{thm:cyc-h3}
+In \code{RookFolnerSAExt.cyclic_sa3_exact_8_over_21_primes}, for every prime $p \in \{11, 13, 17, 19\}$, without any symmetry assumption on $y$:
+\[
+  \frac{\SA_3\bigl(H_3(\Z/p\Z)\bigr)}{p} \;=\; \frac{8}{21} \;=\; \Rook(4, 2).
+\]
+Specifically, $y_{\Rook}^{(3)}$ attains $\sum_{i=0}^{p-1} y(\{i\}) = 8p$ at $D = 21$, while certified $\AGL(1, \F_p)$ duals of sizes $4, 6, 7, 10$ templates (for $p = 11, 13, 17, 19$) prove $21 \sum_{i=0}^{p-1} y(\{i\}) \le 8pD$ for every $\mathsf{CyclicSA3Feasible}(p, D, y)$.
+\end{theorem}
+
+On $4$-APs, a much richer phenomenon appears: for small primes, the true maximum $4$-AP-free density $\alpha_4(\Z/p\Z)/p$ \emph{exceeds} the universal Rook barrier $39/73 \approx 0.534247$, forcing Round-$3$ Sherali--Adams to be integrally exact; precisely at $p = 13$, $\alpha_4(\Z/p\Z)/p$ drops below $39/73$, triggering an abrupt phase transition to the universal Rook ceiling!
+
+\begin{theorem}[Exact Non-Symmetric Integrality-to-Rook Phase Transition on $H_4(\Z/p\Z)$ at $p = 13$]\label{thm:cyc-h4}
+In \code{CyclicSA3H4Transition.cyclic_sa3_H4_integrality_to_rook_transition}, without any symmetry assumption on $y$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Integrally exact at $p = 7$:} $\SA_3(H_4(\Z_7)) = 4 = \alpha_4(\Z_7)$, attained integrally by $\{0, 1, 2, 4\}$ ($D = 1$) and matched by a $4$-template dual proving $\sum_{i=0}^{6} y(\{i\}) \le 4D$.
+  \item \textbf{Integrally exact at $p = 11$:} $\SA_3(H_4(\Z_{11})) = 6 = \alpha_4(\Z_{11})$, attained integrally by $\{0, 1, 2, 4, 5, 7\}$ ($D = 1$) and matched by a $4$-template dual proving $\sum_{i=0}^{10} y(\{i\}) \le 6D$.
+  \item \textbf{Exact Rook collapse at $p = 13$ and $p = 17$:} $\SA_3(H_4(\Z_p))/p = 39/73 = \Rook(4, 3)$, attained by $y_{\Rook}^{(4)} = [73, 39, 18, 6, 0]$ ($D = 73$) and matched by $11$- and $10$-template duals proving $73\sum_{i=0}^{p-1} y(\{i\}) \le 39pD$.
+  \item \textbf{Strict ordering across the transition:}
+  \[
+    \frac{\alpha_4(\Z_{13})}{13} = \frac{6}{13}
+    \;<\; \frac{\alpha_4(\Z_{17})}{17} = \frac{8}{17}
+    \;<\; \frac{39}{73}
+    \;<\; \frac{\alpha_4(\Z_{11})}{11} = \frac{6}{11}
+    \;<\; \frac{\alpha_4(\Z_7)}{7} = \frac{4}{7}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact cyclic Round-$3$ Sherali--Adams optima versus exhaustive integral maxima $\alpha_k(\Z/p\Z)$, certified in Lean~4 and cross-checked in C++20 and Safe Rust.}\label{tab:cyclic}
+\footnotesize
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Hypergraph & $\alpha_k(\Z/p\Z)$ & Opt.\ deg. & $\alpha_k / p$ & Exact $\SA_3 / p$ & Dual templ. & Regime \\
+\midrule
+$H_3(\Z_{11})$ & $4$ & $55$  & $0.363636$ & $8/21 \approx 0.380952$ & $4$  & Rook collapse ($8/21$) \\
+$H_3(\Z_{13})$ & $4$ & $169$ & $0.307692$ & $8/21 \approx 0.380952$ & $6$  & Rook collapse ($8/21$) \\
+$H_3(\Z_{17})$ & $5$ & $272$ & $0.294118$ & $8/21 \approx 0.380952$ & $7$  & Rook collapse ($8/21$) \\
+$H_3(\Z_{19})$ & $6$ & $57$  & $0.315789$ & $8/21 \approx 0.380952$ & $10$ & Rook collapse ($8/21$) \\
+\midrule
+$H_4(\Z_7)$    & $4$ & $14$  & $4/7 \approx 0.571429$  & $4/7 \approx 0.571429$  & $4$  & Integrally exact (gap $0$) \\
+$H_4(\Z_{11})$ & $6$ & $22$  & $6/11 \approx 0.545455$ & $6/11 \approx 0.545455$ & $4$  & Integrally exact (gap $0$) \\
+$H_4(\Z_{13})$ & $6$ & $208$ & $6/13 \approx 0.461538$ & $39/73 \approx 0.534247$ & $11$ & Rook collapse ($39/73$) \\
+$H_4(\Z_{17})$ & $8$ & $34$  & $8/17 \approx 0.470588$ & $39/73 \approx 0.534247$ & $10$ & Rook collapse ($39/73$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Link 4: Sharp F{\o}lner Tower and Exact \texorpdfstring{$\SA_2$}{SA\_2} Ladder Through \texorpdfstring{$k = 12$}{k = 12}}\label{sec:link4}
+
+On the integer interval $H_k(N)$, we apply the certified multiplicative-dilation F{\o}lner averaging engine \code{RookFolnerSA.certified_folner_upper_limit} to reflection-paired lifted $k$-AP templates over finite prime semigroups $P$. Because a dilation $x \mapsto s x + t$ maps any lifted $k$-AP template inside a window $[0, M]$ to a valid lifted $k$-AP constraint in $[0, N)$, averaging over a multiplicative F{\o}lner box $\{ \prod_{p \in P} p^{a_p} : 0 \le a_p < B \}$ collapses all affine-equivalent pattern classes up to explicit $O(1/B)$ boundary terms.
+
+\begin{theorem}[Exact Zero-Gap $\SA_2(H_k)$ Limits Through $k = 12$ and Tight $k = 11$ Window]\label{thm:sa2-ladder}
+In zero-Mathlib Lean~4.35.0 (\code{RookFolnerSAExt} and \code{SA2ExactLadderExt}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{$k = 6$ exact:} By \code{sa2_H6_exact_limit_105_over_136}, $\lim_{N\to\infty} \SA_2(H_6(N))/N = 105/136 = \Rook(3, 5)$ ($M = 8$, $14$ templates, $P = \{2, 3, 5, 7\}$).
+  \item \textbf{$k = 8$ exact:} By \code{sa2_H8_exact_limit_301_over_358}, $\lim_{N\to\infty} \SA_2(H_8(N))/N = 301/358 = \Rook(3, 7)$ ($M = 11$, $28$ templates, $P = \{2, 3, 5, 7, 11\}$), closing the sole remaining gap in the continuous exact $\SA_2(H_k)$ ladder for $3 \le k \le 10$.
+  \item \textbf{$k = 11$ tight window:} By \code{sa2_H11_tight_window_41_over_46},
+  \[
+    \frac{910}{1021} \;\le\; \liminf_{N\to\infty}\frac{\SA_2(H_{11}(N))}{N}
+    \;\le\; \limsup_{N\to\infty}\frac{\SA_2(H_{11}(N))}{N}
+    \;\le\; \frac{41}{46}
+  \]
+  ($M = 22$, $64$ templates, $P = \{2, 3, 5, 7, 11, 13, 17, 19\}$), where $910 \cdot 46 + 1 = 41 \cdot 1021$ gives an exact window width of $1/46{,}966 \approx 2.13 \times 10^{-5}$.
+  \item \textbf{$k = 12$ exact:} $\lim_{N\to\infty} \SA_2(H_{12}(N))/N = 1221/1354 = \Rook(3, 11)$ (\code{sa2_H12_exact_limit_1221_over_1354}), certified on window $M = 22$ with $148$ templates and prime semigroup $P = \{2, 3, 5, 7, 11, 13, 17, 19\}$, the highest exact zero-gap $\SA_2$ limit formalized to date.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Prime Versus Composite F{\o}lner Window Behavior]
+A notable arithmetic pattern emerges in Theorem~\ref{thm:sa2-ladder}: composite progression lengths $k \in \{6, 8, 12\}$ achieve exact zero-gap $\Rook(3, k-1)$ closure already at window widths $M \le 2(k - 1)$ ($M = 8, 11, 22$), whereas prime $k = 11$ stalls at the adjacent Farey fraction $41/46$ through $M = 22$ (mirroring prime $k = 7$, which required $M = 30$ to close $186/229$). The divisibility of $k$ and $k - 1$ governs short-step pattern collisions in the F{\o}lner quotient graph.
+\end{remark}
+
+\begin{theorem}[Sharp Round-$3$ and Round-$4$ F{\o}lner Tower Across $H_3, H_4, H_5, H_6$]\label{thm:sa34-tower}
+In zero-Mathlib Lean~4.35.0 (\code{RookFolnerSAExt}, \code{Round3SATowerSharp}, \code{SA2ExactLadderExt}), every entry below satisfies both the exact $\Rook(r+1, k-1)$ lower bound for all $N \in \N$ and the certified F{\o}lner asymptotic upper bound:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \code{sa3_H3_sharp_folner_upper_192_over_497}: $\frac{8}{21} \le \SA_3(H_3) \le \frac{192}{497} < \frac{24}{61} < \frac{8}{19} < \frac{6}{13}$ ($M = 12$, $64$ templates; cuts $86.6\%$ of gap from $8/19$ toward $8/21$).
+  \item \code{sa3_H4_sharp_12672_over_23197}: $\frac{39}{73} \le \SA_3(H_4) \le \frac{12{,}672}{23{,}197} < \frac{2{,}589}{4{,}642} < \frac{21}{34}$ ($M = 9$, $94$ templates; cuts $85.6\%$ of gap from $\SA_2(H_4) = 21/34$ toward $39/73$).
+  \item \code{sa3_H5_sharp_30071800_over_45541347}: $\frac{136}{209} \le \SA_3(H_5) \le \frac{30{,}071{,}800}{45{,}541{,}347} < \frac{2}{3} < \frac{7}{10} < \frac{52}{73}$ ($M = 10$, $96$ templates; cuts $80.5\%$ of gap from $7/10$ toward $136/209$).
+  \item \code{sa3_H6_sharp_9061210_over_12349019}: $\frac{365}{501} \le \SA_3(H_6) \le \frac{9{,}061{,}210}{12{,}349{,}019} < \frac{3}{4} < \frac{105}{136}$ ($M = 8$, $84$ templates; cuts $75.7\%$ of gap from $3/4$ toward $365/501$).
+  \item \code{sa4_H3_sharp_220840_over_600631}: $\frac{10}{31} \le \SA_4(H_3) \le \frac{220{,}840}{600{,}631} < \frac{3}{8} < \frac{8}{21}$ ($M = 9$, $98$ templates; sharpens the $5$-tier strict separation tower on $H_3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of certified F{\o}lner Sherali--Adams bounds proved in Links~2--4 (all upper thresholds are explicit elementary functions of $m$ certified in Lean~4.35.0; lower bounds hold for all $N \in \N$).}\label{tab:sa-tower}
+\footnotesize
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+Target & Rook Lower & New Upper Bound & Decimal Window & $M$ & Templ. & Gap vs.\ Rook \\
+\midrule
+$\SA_2(H_6)$  & $105/136$ & $105/136$ (exact) & $0.772059$ & $8$  & $14$  & $0$ (exact) \\
+$\SA_2(H_8)$  & $301/358$ & $301/358$ (exact) & $0.840782$ & $11$ & $28$  & $0$ (exact) \\
+$\SA_2(H_{11})$ & $910/1021$ & $41/46$ & $[0.891283, 0.891304]$ & $22$ & $64$  & $2.13\times 10^{-5}$ \\
+$\SA_2(H_{12})$ & $1221/1354$ & $1221/1354$ (exact) & $0.901773$ & $22$ & $148$ & $0$ (exact) \\
+\midrule
+$\SA_3(H_3)$  & $8/21$    & $192/497$ & $[0.380952, 0.386318]$ & $12$ & $64$  & $0.005366$ \\
+$\SA_3(H_4)$  & $39/73$   & $12{,}672/23{,}197$ & $[0.534247, 0.546278]$ & $9$  & $94$  & $0.012031$ \\
+$\SA_3(H_5)$  & $136/209$ & $30{,}071{,}800/45{,}541{,}347$ & $[0.650718, 0.660319]$ & $10$ & $96$  & $0.009601$ \\
+$\SA_3(H_6)$  & $365/501$ & $9{,}061{,}210/12{,}349{,}019$ & $[0.728543, 0.733760]$ & $8$  & $84$  & $0.005217$ \\
+$\SA_4(H_3)$  & $10/31$   & $220{,}840/600{,}631$ & $[0.322581, 0.367680]$ & $9$  & $98$  & $0.045099$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Claims Ledger and Multi-Kernel Certification Summary}\label{sec:ledger}
+
+Every theorem in Sections~\ref{sec:link1}--\ref{sec:link4} is compiled from zero-Mathlib Lean~4.35.0 source with \code{-DwarningAsError=true}, zero \code{sorry}, zero \code{native_decide}, and zero custom axioms. All $22$ headline theorems in \code{VerifyDegree6ChainAxioms.lean} (zero forbidden axioms; $4$ strictly \texttt{[propext, Quot.sound]}) pass five independent Lean typecheckers (\code{lean}, \code{leanchecker} and \code{leanchecker-paranoid} with \code{--fresh}, \code{con-leche}, and \code{con-ron} in \code{--verified} mode; $2{,}634$--$3{,}998$ declarations per module), plus a live negative tamper test rejecting $16 \cdot 8 \cdot 17^5 = 8 \cdot 17^6$. Moreover, \code{Lasserre3H4Final}, \code{CyclicSA3H4Transition}, and the universal algebraic Rook-Duality theorems ($r \in \{1, 2, 3\}$) pass all six kernels including \code{nanoda_bin} (with unpermitted axioms configured as hard errors), while \code{nanoda_bin} hits its documented Windows $1$\,MiB PE stack limit (\code{0xC00000FD}) on the deepest multi-template F{\o}lner \code{decide} expansions.
+
+As an orthogonal sanity layer against specification bugs, five independent native computational verifiers under \code{lab/degree6_sos_duality/} (compiled cleanly with strict warning flags into temporary directories and checked via live tamper controls) independently reproduce the finite moment matrices, exact algebraic identities, and cyclic exhaustive searches:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{ISO C11 + x86-64 inline assembly (\code{verify_l3h4_asm_c11.c}):} Recomputes $\mu_{17}$ at $N = 1000$ ($\sum \mu_{17}(\{i\}) = 11{,}358{,}856{,}000$), verifies full $LDL^\top$ PSDness of $M_3(\mu_{17})$ for $N \in \{4, \dots, 12\}$ (up to $299 \times 299$, minimum pivot $1.677 \times 10^{-4}$), and catches live tamper controls (corrupting $C_6$ at $N = 10$ on $\{0,1,2,5,7,9\}$ yields pivot $-890.6$).
+  \item \textbf{Safe Rust (\code{verify_degree6_chain.rs}, \code{#![forbid(unsafe_code)]}):} Verifies universal $r \in \{1, 2, 3\}$ Rook-Duality for $k \in \{3, \dots, 60\}$, all strict tower inequalities, exhaustive $\alpha_4(\Z/p\Z)$ for $p \in \{7, 11, 13, 17\}$, and four live tamper controls.
+  \item \textbf{Zig (\code{verify_degree6_chain.zig}, \code{-OReleaseSafe}):} Verifies Link~1 diagonal dominance, $r = 3$ Rook-Duality for $k \in \{5, \dots, 80\}$, lifted feasibility of $y_{\Rook}^{(4)} = [73, 39, 18, 6, 0]$ (and catches corrupted $[73, 39, 15, 3, 0]$), and $\SA_2(H_{12}) = 1221/1354$.
+  \item \textbf{C++20 (\code{verify_cyclic_and_sos.cpp}):} Exhaustively computes $\alpha_3(\Z/p\Z)$ ($p \in \{11, 13, 17, 19\}$) and $\alpha_4(\Z/p\Z)$ ($p \in \{7, 11, 13, 17\}$) with optimal-set degeneracies (Table~\ref{tab:cyclic}), verifying the $p = 13$ phase transition.
+  \item \textbf{Eshkol LLVM AD (\code{eshkol_degree6_ad.esk}):} Evaluates exact automatic derivatives of $\Rook(r+1, k-1)$ and Link~1 margin ratios.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Claims Ledger for the four-link degree-$6$ SoS and Sherali--Adams duality chain (Playbook~v1.3 provenance; Erd\H{o}s Problem~\#142 remains open).}\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{5.55cm} >{\raggedright\arraybackslash}p{4.45cm} l@{}}
+\toprule
+Claim ID & Statement & Lean~4 Module / Theorem & Label \\
+\midrule
+Thm.~\ref{thm:link1} (Link~1) & $L_3(H_4(N)) \ge L_3^+(H_4(N)) \ge N/17$ for all $N \in \N$ ($D_{17} = 193{,}100{,}552$); integral soundness & \codesm{Lasserre3H4Final.lasserre3_H4_linear_barrier_all_N}, \codesm{indicator_feasibleL3H4} & \texttt{proof-checked} \\
+Thm.~\ref{thm:rook-duality} (Link~2/3) & Universal algebraic Rook-Duality for all $k \ge 3$ ($r=1$), $k \ge 4$ ($r=2$), $k \ge 5$ ($r=3$) & \codesm{RookFolnerSAExt.subdiagonal_rook_duality_r1_all_k}, \codesm{..._r2_all_k}, \codesm{Round3SATowerSharp.subdiagonal_rook_duality_r3_all_k} & \texttt{proof-checked} \\
+Thm.~\ref{thm:cyc-h3} (Link~2) & Non-symmetric $\SA_3(H_3(\Z/p\Z))/p = 8/21$ for $p \in \{11, 13, 17, 19\}$ & \codesm{RookFolnerSAExt.cyclic_sa3_exact_8_over_21_primes} & \texttt{proof-checked} \\
+Thm.~\ref{thm:cyc-h4} (Link~3B) & Non-symmetric $H_4(\Z/p\Z)$ transition: $4/7, 6/11$ exact $\to 39/73$ Rook at $p \in \{13, 17\}$ & \codesm{CyclicSA3H4Transition.cyclic_sa3_H4_integrality_to_rook_transition} & \texttt{proof-checked} \\
+Thm.~\ref{thm:sa2-ladder} (Link~2/4) & Exact $\SA_2(H_6)=105/136$, $\SA_2(H_8)=301/358$, $\SA_2(H_{12})=1221/1354$; $910/1021 \le \SA_2(H_{11}) \le 41/46$ & \codesm{RookFolnerSAExt.sa2_H6_...}, \codesm{SA2ExactLadderExt.sa2_H8_...}, \codesm{sa2_H11_...}, \codesm{sa2_H12_...} & \texttt{proof-checked} \\
+Thm.~\ref{thm:sa34-tower} (Link~2--4) & Sharp $\SA_3(H_3, \dots, H_6)$ and $\SA_4(H_3) \le 220{,}840/600{,}631 < 3/8$ & \codesm{RookFolnerSAExt.sa3_H3_...}, \codesm{Round3SATowerSharp.sa3_H4/H5/sa4_H3_...}, \codesm{SA2ExactLadderExt.sa3_H6_...} & \texttt{proof-checked} \\
+Erd\H{o}s~\#142 & Asymptotic formula for $r_k(N)$ ($k \ge 3$) & Out of scope; not solved & \texttt{open} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\clearpage
+\section{Summary of Notation, Limitations, and Disclosure}\label{sec:meta}
+
+Table~\ref{tab:notation} collects the principal symbols used throughout this manuscript.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Notation used throughout this manuscript.}\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$H_k(N)$, $H_k(\Z/p\Z)$ & $k$-uniform hypergraph of nontrivial $k$-APs on $[0, N)$ or $\Z/p\Z$ \\
+$r_k(N)$, $\alpha_k(\Z/p\Z)$ & Maximum $k$-AP-free subset size in $[0, N)$ or $\Z/p\Z$ \\
+$L_r(H_k)$, $L_r^+(H_k)$ & Order-$r$ (degree-$2r$ SoS) Lasserre optimum and nonnegative strengthening \\
+$\SA_r(H_k)$ & Round-$r$ Sherali--Adams linear relaxation optimum \\
+$\RB(m, n)$, $\Rook(r+1, k-1)$ & Rook board polynomial count and universal Rook-placement density \\
+$W_I$, $\Delta_W(I, J)$ & Centered degree-$\le 3$ basis coordinates and $p$-biased M\"{o}bius perturbation \\
+$Q_1(N, W)$, $C_6(N, U)$ & Vertex-completion SoS family and $6$-set pair-completion lifting count \\
+$\AGL(1, \F_p)$, $\bar{y}$ & Affine automorphism group $\{x \mapsto ax+b : a \in \F_p^\times\}$ and orbit-averaged moments \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Super-diagonal degree-$6$ SoS ($k \le r$):} Theorem~\ref{thm:link1} crosses the critical diagonal $r = k - 1$ for $(r, k) = (3, 4)$, proving $L_3^+(H_4(N)) \ge N/17$, and prior work settled $(r, k) = (2, 3)$ ($L_2^+(H_3(N)) \ge N/10$). Whether Order-$3$ Lasserre on $3$-APs ($k = 3 = r$) stays linear ($L_3(H_3(N)) = \Omega(N)$) or drops to $o(N)$ remains open.
+  \item \textbf{Exact F{\o}lner convergence on $r \ge 3$ and prime $k = 11$:} While Theorem~\ref{thm:sa34-tower} reduces the interval gaps above $\Rook(r+1, k-1)$ by $75\%$--$87\%$, exact zero-gap interval limits for $\SA_3(H_k)$ ($k \ge 3$), $\SA_4(H_3)$, and prime $\SA_2(H_{11})$ (currently confined within $2.13 \times 10^{-5}$) remain open.
+  \item \textbf{Priority and peer review:} Worldwide literature priority beyond the cited references~\cite{SheraliAdams1990,Lasserre2001,Laurent2003} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}). This manuscript is an unrefereed preprint with no minted DOI; no external human mathematician has yet reviewed the proofs line by line.
+\end{enumerate}
+
+\begin{problem}[Super-Diagonal SoS Scaling and All-$k$ Rook Closure]\label{prob:open}
+Decide whether $L_3(H_3(N)) = \Omega(N)$ or $L_3(H_3(N)) = o(N)$, prove or refute that $\lim_{N\to\infty}\SA_r(H_k(N))/N = \Rook(r+1, k-1)$ for every $k \ge 3$ and $r \ge 2$, and determine the exact threshold prime $p_0(k, r)$ at which $\SA_r(H_k(\Z/p\Z))/p$ collapses to $\Rook(r+1, k-1)$ for all $p \ge p_0(k, r)$.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet peer-reviewed these proofs.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with discovering the $Q_1 + C_6$ lifting, universal Rook-Duality weight polynomials, LP dual templates, Lean~4.35.0 proof engineering, multi-language native verifiers, and \LaTeX{} composition. Every mathematical theorem is independently checked by five to six Lean~4.35.0 kernels with zero \code{sorry} and strictly standard axioms.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, certificates, and verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

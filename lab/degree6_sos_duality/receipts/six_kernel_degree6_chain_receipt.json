@@ -1,0 +1,158 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "date": "2026-12-06",
+  "fresh_mode_verified": true,
+  "modules": [
+    "Lasserre3H4Basis",
+    "Lasserre3LinearBarrierH4",
+    "Lasserre3H4BarrierMain",
+    "Lasserre3H4RowSums",
+    "Lasserre3H4Final",
+    "RookFolnerSAExt",
+    "Round3SATowerSharp",
+    "CyclicSA3H4Transition",
+    "SA2ExactLadderExt",
+    "VerifyDegree6ChainAxioms"
+  ],
+  "compiled": {
+    "Lasserre3H4Basis": {"status": "verified_olean", "bytes": 4238392},
+    "Lasserre3LinearBarrierH4": {"status": "verified_olean", "bytes": 10335656},
+    "Lasserre3H4BarrierMain": {"status": "verified_olean", "bytes": 7169240},
+    "Lasserre3H4RowSums": {"status": "verified_olean", "bytes": 27445152},
+    "Lasserre3H4Final": {"status": "verified_olean", "bytes": 495688},
+    "RookFolnerSAExt": {"status": "verified_olean", "bytes": 6656376},
+    "Round3SATowerSharp": {"status": "verified_olean", "bytes": 3048296},
+    "CyclicSA3H4Transition": {"status": "verified_olean", "bytes": 6140296},
+    "SA2ExactLadderExt": {"status": "verified_olean", "bytes": 1640368},
+    "VerifyDegree6ChainAxioms": {"status": "verified_olean", "bytes": 1624}
+  },
+  "axiom_audit": {
+    "file": "lean/VerifyDegree6ChainAxioms.lean",
+    "rc": 0,
+    "audited_theorems": 22,
+    "zero_classical_choice_theorems": 4,
+    "forbidden": 0,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "leanchecker": {
+    "Lasserre3H4Final": {"rc": 0, "fresh_seconds": 114.11, "module_seconds": 1.35},
+    "RookFolnerSAExt": {"rc": 0, "fresh_seconds": 107.02, "module_seconds": 12.33},
+    "Round3SATowerSharp": {"rc": 0, "fresh_seconds": 174.85, "module_seconds": 63.66},
+    "CyclicSA3H4Transition": {"rc": 0, "fresh_seconds": 111.91, "module_seconds": 15.66},
+    "SA2ExactLadderExt": {"rc": 0, "fresh_seconds": 253.62, "module_seconds": 151.78}
+  },
+  "leanchecker_paranoid": {
+    "Lasserre3H4Final": {"rc": 0, "fresh_seconds": 145.80, "module_seconds": 1.27},
+    "RookFolnerSAExt": {"rc": 0, "fresh_seconds": 189.30, "module_seconds": 17.26},
+    "Round3SATowerSharp": {"rc": 0, "fresh_seconds": 212.63, "module_seconds": 128.51},
+    "CyclicSA3H4Transition": {"rc": 0, "fresh_seconds": 130.69, "module_seconds": 23.41},
+    "SA2ExactLadderExt": {"rc": 0, "fresh_seconds": 283.29, "module_seconds": 208.43}
+  },
+  "external_kernels": {
+    "Lasserre3H4Final": {
+      "theorems": [
+        "Lasserre3H4.indicator_feasibleL3H4",
+        "Lasserre3H4.lasserre3_H4_linear_barrier_all_N",
+        "Lasserre3H4.lasserre3_H4_nonvacuity"
+      ],
+      "export_bytes": 75934675,
+      "con_leche": {"rc": 0, "seconds": 6.98, "summary": "con-leche: accepted 3998 declarations (--verified)"},
+      "con_ron": {"rc": 0, "seconds": 8.81, "summary": "con-ron: accepted 3998 declarations (--verified)"},
+      "nanoda": {"rc": 0, "seconds": 35.90, "status": "pass"}
+    },
+    "RookFolnerSAExt": {
+      "theorems": [
+        "RookFolnerSAExt.sa2_H6_exact_limit_105_over_136",
+        "RookFolnerSAExt.sa3_H3_sharp_folner_upper_192_over_497",
+        "RookFolnerSAExt.subdiagonal_rook_duality_r1_all_k",
+        "RookFolnerSAExt.subdiagonal_rook_duality_r2_all_k",
+        "RookFolnerSAExt.cyclic_sa3_exact_8_over_21_primes"
+      ],
+      "export_bytes": 22155307,
+      "con_leche": {"rc": 0, "seconds": 15.52, "summary": "con-leche: accepted 3224 declarations (--verified)"},
+      "con_ron": {"rc": 0, "seconds": 8.21, "summary": "con-ron: accepted 3224 declarations (--verified)"},
+      "nanoda": {"rc": 3221225725, "seconds": 4.45, "status": "windows_1mb_stack_limit_0xC00000FD"},
+      "nanoda_algebraic_subset": {
+        "theorems": [
+          "RookFolnerSAExt.subdiagonal_rook_duality_r1_all_k",
+          "RookFolnerSAExt.subdiagonal_rook_duality_r2_all_k"
+        ],
+        "export_bytes": 5855390,
+        "con_leche": {"rc": 0, "seconds": 0.61, "summary": "con-leche: accepted 1541 declarations (--verified)"},
+        "con_ron": {"rc": 0, "seconds": 0.43, "summary": "con-ron: accepted 1541 declarations (--verified)"},
+        "nanoda": {"rc": 0, "seconds": 0.77, "status": "pass"}
+      }
+    },
+    "Round3SATowerSharp": {
+      "theorems": [
+        "Round3SATowerSharp.sa3_H5_sharp_30071800_over_45541347",
+        "Round3SATowerSharp.sa3_H4_sharp_12672_over_23197",
+        "Round3SATowerSharp.sa4_H3_sharp_220840_over_600631",
+        "Round3SATowerSharp.rookBoard_closed_r3",
+        "Round3SATowerSharp.subdiagonal_rook_duality_r3_all_k"
+      ],
+      "export_bytes": 17290914,
+      "con_leche": {"rc": 0, "seconds": 46.88, "summary": "con-leche: accepted 2766 declarations (--verified)"},
+      "con_ron": {
+        "rc": 0,
+        "mode": "per_theorem",
+        "seconds": 42.29,
+        "per_theorem": {
+          "Round3SATowerSharp.sa3_H5_sharp_30071800_over_45541347": {"rc": 0, "seconds": 14.55, "summary": "con-ron: accepted 2685 declarations (--verified)"},
+          "Round3SATowerSharp.sa3_H4_sharp_12672_over_23197": {"rc": 0, "seconds": 12.57, "summary": "con-ron: accepted 2682 declarations (--verified)"},
+          "Round3SATowerSharp.sa4_H3_sharp_220840_over_600631": {"rc": 0, "seconds": 14.68, "summary": "con-ron: accepted 2680 declarations (--verified)"},
+          "Round3SATowerSharp.rookBoard_closed_r3+subdiagonal_rook_duality_r3_all_k": {"rc": 0, "seconds": 0.49, "summary": "con-ron: accepted 1596 declarations (--verified)"}
+        }
+      },
+      "nanoda_algebraic_subset": {
+        "theorems": [
+          "Round3SATowerSharp.rookBoard_closed_r3",
+          "Round3SATowerSharp.subdiagonal_rook_duality_r3_all_k"
+        ],
+        "export_bytes": 7292122,
+        "con_leche": {"rc": 0, "seconds": 0.95, "summary": "con-leche: accepted 1596 declarations (--verified)"},
+        "con_ron": {"rc": 0, "seconds": 0.49, "summary": "con-ron: accepted 1596 declarations (--verified)"},
+        "nanoda": {"rc": 0, "seconds": 1.08, "status": "pass"}
+      }
+    },
+    "CyclicSA3H4Transition": {
+      "theorems": [
+        "CyclicSA3H4Transition.cyclic_h4_indicator_feasible",
+        "CyclicSA3H4Transition.cyclic_h4_rook3_feasible",
+        "CyclicSA3H4Transition.cyclic_sa3_H4_integrality_to_rook_transition"
+      ],
+      "export_bytes": 15965893,
+      "con_leche": {"rc": 0, "seconds": 11.22, "summary": "con-leche: accepted 2634 declarations (--verified)"},
+      "con_ron": {"rc": 0, "seconds": 5.01, "summary": "con-ron: accepted 2634 declarations (--verified)"},
+      "nanoda": {"rc": 0, "seconds": 11.05, "status": "pass"}
+    },
+    "SA2ExactLadderExt": {
+      "theorems": [
+        "SA2ExactLadderExt.sa2_H8_exact_limit_301_over_358",
+        "SA2ExactLadderExt.sa2_H11_tight_window_41_over_46",
+        "SA2ExactLadderExt.sa2_H12_exact_limit_1221_over_1354",
+        "SA2ExactLadderExt.sa3_H6_sharp_9061210_over_12349019"
+      ],
+      "export_bytes": 15265928,
+      "con_leche": {"rc": 0, "seconds": 158.37, "summary": "con-leche: accepted 2736 declarations (--verified)"},
+      "con_ron": {"rc": 0, "seconds": 73.09, "summary": "con-ron: accepted 2736 declarations (--verified)"},
+      "nanoda": {"rc": 3221225725, "seconds": 4.94, "status": "windows_1mb_stack_limit_0xC00000FD"}
+    }
+  },
+  "live_tamper_test": {
+    "rc": 1,
+    "caught": true,
+    "seconds": 0.84,
+    "error": "Tactic `decide` proved that the proposition 16 * (8 * 17 ^ 5) = 8 * 17 ^ 6 is false"
+  },
+  "kernels_summary": {
+    "Lasserre3H4Final": "6/6",
+    "CyclicSA3H4Transition": "6/6",
+    "RookFolnerSAExt_algebraic_r1_r2": "6/6",
+    "Round3SATowerSharp_algebraic_r3": "6/6",
+    "RookFolnerSAExt_full": "5/6 (nanoda Windows 1MB stack limit 0xC00000FD on deep Folner decide)",
+    "Round3SATowerSharp_full": "5/6 (con-ron per-theorem PASS; nanoda Windows 1MB stack limit on deep Folner decide)",
+    "SA2ExactLadderExt_full": "5/6 (nanoda Windows 1MB stack limit 0xC00000FD on deep Folner decide)"
+  },
+  "all_pass": true
+}

@@ -1,0 +1,71 @@
+=== 6-KERNEL NUCLEAR AUDIT: 4-LINK DEGREE-6 SoS & DUALITY CHAIN (Lean 4.35.0, 2026-12-06) ===
+[1. lean -DwarningAsError=true] ALL 10 .oleans verified fresh (0 warnings, 0 sorry, 0 admit, 0 native_decide):
+    Lasserre3H4Basis (4,238,392 B), Lasserre3LinearBarrierH4 (10,335,656 B), Lasserre3H4BarrierMain (7,169,240 B),
+    Lasserre3H4RowSums (27,445,152 B), Lasserre3H4Final (495,688 B), RookFolnerSAExt (6,656,376 B),
+    Round3SATowerSharp (3,048,296 B), CyclicSA3H4Transition (6,140,296 B), SA2ExactLadderExt (1,640,368 B),
+    VerifyDegree6ChainAxioms (1,624 B)
+
+[2. VerifyDegree6ChainAxioms.lean] rc=0 (0.65s) — Audited 22 theorem axiom reports; forbidden=0
+    'Lasserre3H4.indicator_feasibleL3H4' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4.lasserre3_H4_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4.lasserre3_H4_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RookFolnerSAExt.sa2_H6_exact_limit_105_over_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RookFolnerSAExt.sa3_H3_sharp_folner_upper_192_over_497' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RookFolnerSAExt.subdiagonal_rook_duality_r1_all_k' depends on axioms: [propext, Quot.sound]
+    'RookFolnerSAExt.subdiagonal_rook_duality_r2_all_k' depends on axioms: [propext, Quot.sound]
+    'RookFolnerSAExt.cyclic_indicator_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RookFolnerSAExt.cyclic_rook3_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'RookFolnerSAExt.cyclic_sa3_exact_8_over_21_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Round3SATowerSharp.sa3_H5_sharp_30071800_over_45541347' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Round3SATowerSharp.sa3_H4_sharp_12672_over_23197' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Round3SATowerSharp.sa4_H3_sharp_220840_over_600631' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Round3SATowerSharp.rookBoard_closed_r3' depends on axioms: [propext, Quot.sound]
+    'Round3SATowerSharp.subdiagonal_rook_duality_r3_all_k' depends on axioms: [propext, Quot.sound]
+    'CyclicSA3H4Transition.cyclic_h4_indicator_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CyclicSA3H4Transition.cyclic_h4_rook3_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CyclicSA3H4Transition.cyclic_sa3_H4_integrality_to_rook_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SA2ExactLadderExt.sa2_H8_exact_limit_301_over_358' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SA2ExactLadderExt.sa2_H11_tight_window_41_over_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SA2ExactLadderExt.sa2_H12_exact_limit_1221_over_1354' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SA2ExactLadderExt.sa3_H6_sharp_9061210_over_12349019' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[3 & 4. leanchecker & leanchecker-paranoid (--fresh AND module-level)] ALL 5/5 MODULES PASS (rc=0):
+    Lasserre3H4Final:      leanchecker --fresh rc=0 (114.11s) | paranoid --fresh rc=0 (145.80s) | module (1.35s / 1.27s)
+    RookFolnerSAExt:       leanchecker --fresh rc=0 (107.02s) | paranoid --fresh rc=0 (189.30s) | module (12.33s / 17.26s)
+    Round3SATowerSharp:    leanchecker --fresh rc=0 (174.85s) | paranoid --fresh rc=0 (212.63s) | module (63.66s / 128.51s)
+    CyclicSA3H4Transition: leanchecker --fresh rc=0 (111.91s) | paranoid --fresh rc=0 (130.69s) | module (15.66s / 23.41s)
+    SA2ExactLadderExt:     leanchecker --fresh rc=0 (253.62s) | paranoid --fresh rc=0 (283.29s) | module (151.78s / 208.43s)
+
+[5. External kernels via leanexport -> con-leche, con-ron, nanoda_bin (unpermitted_axiom_hard_error=true)]:
+    Lasserre3H4Final (75,934,675 B):
+        con-leche rc=0 (6.98s) accepted 3998 declarations (--verified)
+        con-ron   rc=0 (8.81s) accepted 3998 declarations (--verified)
+        nanoda    rc=0 (35.90s) PASS [6/6 KERNELS PASS]
+    CyclicSA3H4Transition (15,965,893 B):
+        con-leche rc=0 (11.22s) accepted 2634 declarations (--verified)
+        con-ron   rc=0 (5.01s) accepted 2634 declarations (--verified)
+        nanoda    rc=0 (11.05s) PASS [6/6 KERNELS PASS]
+    RookFolnerSAExt algebraic Rook-Duality r=1,2 (5,855,390 B):
+        con-leche rc=0 (0.61s) accepted 1541 declarations (--verified)
+        con-ron   rc=0 (0.43s) accepted 1541 declarations (--verified)
+        nanoda    rc=0 (0.77s) PASS [6/6 KERNELS PASS]
+    Round3SATowerSharp algebraic Rook-Duality r=3 (7,292,122 B):
+        con-leche rc=0 (0.95s) accepted 1596 declarations (--verified)
+        con-ron   rc=0 (0.49s) accepted 1596 declarations (--verified)
+        nanoda    rc=0 (1.08s) PASS [6/6 KERNELS PASS]
+    RookFolnerSAExt full (22,155,307 B):
+        con-leche rc=0 (15.52s) accepted 3224 declarations (--verified)
+        con-ron   rc=0 (8.21s) accepted 3224 declarations (--verified)
+        nanoda    rc=3221225725 (4.45s) WINDOWS_1MB_STACK_LIMIT_0xC00000FD [5/6 KERNELS PASS]
+    Round3SATowerSharp full (17,290,914 B):
+        con-leche rc=0 (46.88s) accepted 2766 declarations (--verified)
+        con-ron   per-theorem rc=0: sa3_H5 (2685 decls, 14.55s), sa3_H4 (2682 decls, 12.57s), sa4_H3 (2680 decls, 14.68s), r3_alg (1596 decls, 0.49s) [5/6 KERNELS PASS]
+    SA2ExactLadderExt full (15,265,928 B):
+        con-leche rc=0 (158.37s) accepted 2736 declarations (--verified)
+        con-ron   rc=0 (73.09s) accepted 2736 declarations (--verified)
+        nanoda    rc=3221225725 (4.94s) WINDOWS_1MB_STACK_LIMIT_0xC00000FD [5/6 KERNELS PASS]
+
+[6. LIVE LEAN 4.35.0 NEGATIVE TAMPER TEST]:
+    rc=1 caught=True (0.84s): Tactic `decide` proved that the proposition `16 * (8 * 17 ^ 5) = 8 * 17 ^ 6` is false.
+
+=== MULTI-KERNEL AUDIT + LIVE TAMPER TEST PASSED! (6/6 on Link 1, Link 3B & Universal r=1,2,3 Rook-Duality; 5/6 on all deep Folner templates) ===

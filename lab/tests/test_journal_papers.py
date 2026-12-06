@@ -22,6 +22,7 @@ JOURNAL_PAPERS = [
     ("papers/journal/paper5-bounded-difference-cutoffs", "Donahue_2026_bounded_difference_cutoffs.pdf", True),
     ("papers/journal/paper6-lean-multiagent-verification", "Donahue_2026_lean_multiagent_verification.pdf", False),
     ("papers/journal/paper7-algebraic-polynomial-obstructions", "Donahue_2026_algebraic_polynomial_obstructions.pdf", True),
+    ("papers/journal/paper8-degree6-sos-and-duality", "Donahue_2026_degree6_sos_and_duality.pdf", True),
 ]
 
 FORBIDDEN_BIB_PATTERNS = [
@@ -134,6 +135,35 @@ CITED_LEAN_SYMBOLS = [
     ("lean/CutoffK7ExactLadder.lean", "cantor2_has_step_p_sq_ap"),
     ("lean/CutoffK7ExactLadder.lean", "k7_D7_roth_escape_step8"),
     ("lean/CutoffK7ExactLadder.lean", "k7_D9_to_D48_exact_36_49_transfer"),
+    ("lean/Lasserre3H4Basis.lean", "indicator_feasibleL3H4"),
+    ("lean/Lasserre3H4Basis.lean", "quadL3_muL3H4_eq_centered"),
+    ("lean/Lasserre3LinearBarrierH4.lean", "quadL3_muL3H4_eq_Q1_split"),
+    ("lean/Lasserre3H4BarrierMain.lean", "deltaW_len6_no4ap_eq_c6"),
+    ("lean/Lasserre3H4RowSums.lean", "rowSum_22_le_48"),
+    ("lean/Lasserre3H4RowSums.lean", "rowSum_23_le_1520"),
+    ("lean/Lasserre3H4RowSums.lean", "rowSum_32_le_800"),
+    ("lean/Lasserre3H4RowSums.lean", "rowSum_33_le_21908"),
+    ("lean/Lasserre3H4Final.lean", "lasserre3_H4_linear_barrier_all_N"),
+    ("lean/Lasserre3H4Final.lean", "lasserre3_H4_nonvacuity"),
+    ("lean/RookFolnerSAExt.lean", "sa2_H6_exact_limit_105_over_136"),
+    ("lean/RookFolnerSAExt.lean", "sa3_H3_sharp_folner_upper_192_over_497"),
+    ("lean/RookFolnerSAExt.lean", "subdiagonal_rook_duality_r1_all_k"),
+    ("lean/RookFolnerSAExt.lean", "subdiagonal_rook_duality_r2_all_k"),
+    ("lean/RookFolnerSAExt.lean", "cyclic_indicator_feasible"),
+    ("lean/RookFolnerSAExt.lean", "cyclic_rook3_feasible"),
+    ("lean/RookFolnerSAExt.lean", "cyclic_sa3_exact_8_over_21_primes"),
+    ("lean/Round3SATowerSharp.lean", "sa3_H5_sharp_30071800_over_45541347"),
+    ("lean/Round3SATowerSharp.lean", "sa3_H4_sharp_12672_over_23197"),
+    ("lean/Round3SATowerSharp.lean", "sa4_H3_sharp_220840_over_600631"),
+    ("lean/Round3SATowerSharp.lean", "rookBoard_closed_r3"),
+    ("lean/Round3SATowerSharp.lean", "subdiagonal_rook_duality_r3_all_k"),
+    ("lean/CyclicSA3H4Transition.lean", "cyclic_h4_indicator_feasible"),
+    ("lean/CyclicSA3H4Transition.lean", "cyclic_h4_rook3_feasible"),
+    ("lean/CyclicSA3H4Transition.lean", "cyclic_sa3_H4_integrality_to_rook_transition"),
+    ("lean/SA2ExactLadderExt.lean", "sa2_H8_exact_limit_301_over_358"),
+    ("lean/SA2ExactLadderExt.lean", "sa2_H11_tight_window_41_over_46"),
+    ("lean/SA2ExactLadderExt.lean", "sa2_H12_exact_limit_1221_over_1354"),
+    ("lean/SA2ExactLadderExt.lean", "sa3_H6_sharp_9061210_over_12349019"),
 ]
 
 
