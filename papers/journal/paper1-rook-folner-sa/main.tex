@@ -71,10 +71,11 @@ Let $H_k(N)$ denote the $k$-uniform hypergraph on $\{0, 1, \dots, N-1\}$ whose h
     \lim_{N\to\infty}\frac{\SA_2(H_k(N))}{N} \;\in\; \left\{\frac{6}{13},\,\frac{21}{34},\,\frac{52}{73},\,\frac{105}{136},\,\frac{186}{229},\,\frac{301}{358},\,\frac{456}{529},\,\frac{657}{748}\right\},
   \]
   including the multi-step prime-$5$ resonance closure for $k = 7$ ($186/229$, closing an intermediate $13/16$ gap) and the $6$- and $7$-prime F\o lner closures for $k = 8, 9, 10$.
-  \item \textbf{Strict Asymptotic Round-$3$ Separations on $H_3$, $H_5$, and $H_6$ and Finite Cutoff:} At Round~$3$, we establish unconditional strict separations from Round~$2$ across three progression lengths:
+  \item \textbf{Strict Asymptotic Round-$3$ Separations on $H_3$, $H_4$, $H_5$, and $H_6$ and Finite Cutoff:} At Round~$3$, we establish unconditional strict separations from Round~$2$ across all four consecutive lengths $k \in \{3, 4, 5, 6\}$:
   \begin{align*}
-    \frac{8}{21} \le \frac{\SA_3(H_3)}{N} \le \frac{192}{497} < \frac{8}{19} < \frac{6}{13},\qquad
-    \frac{136}{209} \le \frac{\SA_3(H_5)}{N} \le \frac{7}{10} < \frac{52}{73}, \\
+    \frac{8}{21} \le \frac{\SA_3(H_3)}{N} \le \frac{192}{497} < \frac{6}{13},\qquad
+    \frac{39}{73} \le \frac{\SA_3(H_4)}{N} \le \frac{2589}{4642} < \frac{21}{34}, \\
+    \frac{136}{209} \le \frac{\SA_3(H_5)}{N} \le \frac{7}{10} < \frac{52}{73},\qquad
     \frac{365}{501} \le \frac{\SA_3(H_6)}{N} \le \frac{3}{4} < \frac{105}{136}
   \end{align*}
   (stated in $\liminf/\limsup$ form as $N \to \infty$), alongside an unconditional finite-range binary-trie certificate showing $\SA_2(H_3(N)) < N/2$ for all $N \ge 17$.
@@ -91,7 +92,7 @@ Let $H_k(N)$ be the $k$-uniform hypergraph on vertex set $[N] = \{0, 1, \dots, N
 A fundamental question in polyhedral combinatorics and proof complexity asks how strongly standard lift-and-project hierarchies~\cite{SheraliAdams1990,Laurent2003,Lasserre2001} approximate $r_k(N)$ on $H_k(N)$. Because every edge of $H_k(N)$ has size $k$, the naive linear programming relaxation $\SA_0(H_k(N))$ assigns weight $(k-1)/k$ to every vertex, giving $\SA_0(H_k(N))/N \to (k-1)/k$. It is well known that local polyhedral hierarchies suffer linear integrality gaps on sparse or high-girth hypergraphs, yet $H_k(N)$ is \emph{dense} ($\Theta(N^2)$ hyperedges) and rigidly structured under affine scaling $x \mapsto px + b$. Determining the \emph{exact} limiting value of $\SA_r(H_k(N))/N$ therefore probes precisely how much of the additive geometry of $[N]$ is visible to bounded-round local probability distributions.
 
 \subsection{Explicit Epistemic Boundary}
-\emph{Nothing in this paper proves new asymptotic bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142.} Rather, this paper completely resolves the exact limiting density of $\SA_1(H_k(N))$ for all $k \ge 3$, establishes the exact zero-gap limiting density of $\SA_2(H_k(N))$ for all eight consecutive progression lengths $k \in \{3, 4, 5, 6, 7, 8, 9, 10\}$ (closing Erd\H{o}s~\#142 Atlas Open Problem~Q6 and matching the closed-form cubic rook law $R(k, 2)$ across eight consecutive values), introduces the universal Rook-Placement pseudo-distribution law for all $(k, r)$, and establishes unconditional strict asymptotic separations between $\SA_3(H_k)$ and $\SA_2(H_k)$ for $k \in \{3, 5, 6\}$. All theorems are purely mathematical and machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} without external solver trust, with independent exact-integer cross-verification in Safe Rust and Zig.
+\emph{Nothing in this paper proves new asymptotic bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142.} Rather, this paper completely resolves the exact limiting density of $\SA_1(H_k(N))$ for all $k \ge 3$, establishes the exact zero-gap limiting density of $\SA_2(H_k(N))$ for all eight consecutive progression lengths $k \in \{3, 4, 5, 6, 7, 8, 9, 10\}$ (closing Erd\H{o}s~\#142 Atlas Open Problem~Q6 and matching the closed-form cubic rook law $R(k, 2)$ across eight consecutive values), introduces the universal Rook-Placement pseudo-distribution law for all $(k, r)$, and establishes unconditional strict asymptotic separations between $\SA_3(H_k)$ and $\SA_2(H_k)$ for all four consecutive lengths $k \in \{3, 4, 5, 6\}$. All theorems are purely mathematical and machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} without external solver trust, with independent exact-integer cross-verification in Safe Rust and Zig.
 
 \section{Sherali--Adams Model and Universal Blindness}\label{sec:model}
 

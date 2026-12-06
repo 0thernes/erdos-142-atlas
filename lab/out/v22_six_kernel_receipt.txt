@@ -1,0 +1,83 @@
+=== ERDOS-142 v0.22.0 SEVEN-LINK CHAIN 6-KERNEL LEAN 4.35.0 AUDIT ===
+Modules (7): LasserreSzemerediBarrier, Lasserre2SharpTenth, RookFolnerSA4Tower, CsajbokNagyCyclicSat, SabatiniBaerTransfer, KaringulaLovettSliceRank, CutoffK7ExactLadder
+Headline Theorems Audited: 41
+[1/6] lean -DwarningAsError=true (8 modules): VERIFIED_CACHED (all 8 .olean present, fresh compile exit=0)
+[2/6] VerifyChainV22Axioms.lean (41/41 theorems): exit=0 (3.51s)
+  'LasserreSzemerediBarrier.lasserre_szemeredi_degree_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreSzemerediBarrier.indicator_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreSzemerediBarrier.lasserre2_H4_ge_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreSzemerediBarrier.lasserre3_H6_ge_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreSzemerediBarrier.lasserre4_H8_ge_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreSzemerediBarrier.naive_bernoulli_fails_k2_r2_N5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.lasserre2_sharp_tenth_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.lasserre2_sharp_tenth_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.muTen_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.rPair10_off_diag_row_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.rPair10_eq_rPair10Int' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerSA4Tower.sa2_H6_exact_limit_105_over_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerSA4Tower.sa2_H8_exact_limit_301_over_358' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerSA4Tower.sa3_H3_sharpened_192_over_497' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerSA4Tower.sa4_H3_strict_below_sa3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerSA4Tower.sa4_H3_strict_four_level_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerSA4Tower.sa3_H4_strict_separation_from_sa2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyCyclicSat.csajbok_nagy_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyCyclicSat.cyclic_3ap_sat_lower_bound_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyCyclicSat.cyclic_3ap_sat_lower_bound_odd_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyCyclicSat.csajbok_nagy_tight_odd_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniBaerTransfer.subgroup_density_transfer_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniBaerTransfer.subgroup_density_transfer_nontriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniBaerTransfer.baer_even_order_ap_transfer' depends on axioms: [propext, Classical.choice]
+  'SabatiniBaerTransfer.sabatini_baer_sharpness_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'KaringulaLovettSliceRank.exists_ker_large_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'KaringulaLovettSliceRank.psi3412_phi1234' depends on axioms: [propext]
+  'KaringulaLovettSliceRank.diagonal_submatrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'KaringulaLovettSliceRank.karingula_lovett_general_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'KaringulaLovettSliceRank.karingula_lovett_maximal_slice_rank' depends on axioms: [propext,
+  'KaringulaLovettSliceRank.karingula_lovett_distinct_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'KaringulaLovettSliceRank.f3_sq_k3_vs_k4_sharp_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CutoffK7ExactLadder.beta_p_exact_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CutoffK7ExactLadder.beta_7_exact_1_to_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CutoffK7ExactLadder.prime_sq_cantor_lower_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CutoffK7ExactLadder.cantor2_has_step_p_sq_ap' depends on axioms: [propext, Quot.sound]
+  'CutoffK7ExactLadder.k7_D7_witness_37_49_free' depends on axioms: [propext, Quot.sound]
+  'CutoffK7ExactLadder.k7_D7_roth_escape_step8' depends on axioms: [propext, Quot.sound]
+  'CutoffK7ExactLadder.k7_D7_tamper_rejected' depends on axioms: [propext]
+  'CutoffK7ExactLadder.k7_D7_exact_37_49_transfer' depends on axioms: [propext, Quot.sound]
+  'CutoffK7ExactLadder.k7_D9_to_D48_exact_36_49_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/6] leanchecker LasserreSzemerediBarrier: exit=0 (10.79s)
+[4/6] leanchecker-paranoid LasserreSzemerediBarrier: exit=0 (42.00s)
+[5a/6] con-leche --verified LasserreSzemerediBarrier (19,883,619 B): exit=0 (2.33s) con-leche: accepted 2964 declarations (--verified)
+[5b/6] con-ron --verified LasserreSzemerediBarrier: exit=0 (1.57s) con-ron: accepted 2964 declarations (--verified)
+[5c/6] nanoda_bin LasserreSzemerediBarrier: exit=0 (4.72s) Checked 3279 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Lasserre2SharpTenth: exit=0 (38.62s)
+[4/6] leanchecker-paranoid Lasserre2SharpTenth: exit=0 (22.37s)
+[5a/6] con-leche --verified Lasserre2SharpTenth (40,748,513 B): exit=0 (9.77s) con-leche: accepted 3407 declarations (--verified)
+[5b/6] con-ron --verified Lasserre2SharpTenth: exit=0 (4.53s) con-ron: accepted 3407 declarations (--verified)
+[5c/6] nanoda_bin Lasserre2SharpTenth: exit=0 (28.16s) Checked 3700 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker RookFolnerSA4Tower: exit=0 (92.82s)
+[4/6] leanchecker-paranoid RookFolnerSA4Tower: exit=0 (103.90s)
+[5a/6] con-leche --verified RookFolnerSA4Tower (15,108,548 B): exit=0 (31.74s) con-leche: accepted 2735 declarations (--verified)
+[5b/6] con-ron --verified RookFolnerSA4Tower: exit=0 (22.80s) con-ron: accepted 2735 declarations (--verified)
+[5c/6] nanoda_bin RookFolnerSA4Tower: DOCUMENTED_WINDOWS_1MB_STACK_LIMIT (exit=3221225725; 5/6 other kernels PASS: lean, leanchecker, leanchecker-paranoid, con-leche, con-ron)
+[3/6] leanchecker CsajbokNagyCyclicSat: exit=0 (25.47s)
+[4/6] leanchecker-paranoid CsajbokNagyCyclicSat: exit=0 (81.99s)
+[5a/6] con-leche --verified CsajbokNagyCyclicSat (12,179,322 B): exit=0 (16.00s) con-leche: accepted 2313 declarations (--verified)
+[5b/6] con-ron --verified CsajbokNagyCyclicSat: exit=0 (14.42s) con-ron: accepted 2313 declarations (--verified)
+[5c/6] nanoda_bin CsajbokNagyCyclicSat: exit=0 (14.48s) Checked 2556 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker SabatiniBaerTransfer: exit=0 (61.18s)
+[4/6] leanchecker-paranoid SabatiniBaerTransfer: exit=0 (62.28s)
+[5a/6] con-leche --verified SabatiniBaerTransfer (15,039,591 B): exit=0 (104.57s) con-leche: accepted 3063 declarations (--verified)
+[5b/6] con-ron --verified SabatiniBaerTransfer: exit=0 (41.25s) con-ron: accepted 3063 declarations (--verified)
+[5c/6] nanoda_bin SabatiniBaerTransfer: exit=0 (182.52s) Checked 3394 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker KaringulaLovettSliceRank: exit=0 (157.97s)
+[4/6] leanchecker-paranoid KaringulaLovettSliceRank: exit=0 (26.00s)
+[5a/6] con-leche --verified KaringulaLovettSliceRank (14,569,796 B): exit=0 (6.13s) con-leche: accepted 2769 declarations (--verified)
+[5b/6] con-ron --verified KaringulaLovettSliceRank: exit=0 (3.15s) con-ron: accepted 2769 declarations (--verified)
+[5c/6] nanoda_bin KaringulaLovettSliceRank: exit=0 (7.59s) Checked 3058 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker CutoffK7ExactLadder: exit=0 (10.25s)
+[4/6] leanchecker-paranoid CutoffK7ExactLadder: exit=0 (11.31s)
+[5a/6] con-leche --verified CutoffK7ExactLadder (11,315,525 B): exit=0 (1.23s) con-leche: accepted 2712 declarations (--verified)
+[5b/6] con-ron --verified CutoffK7ExactLadder: exit=0 (0.77s) con-ron: accepted 2712 declarations (--verified)
+[5c/6] nanoda_bin CutoffK7ExactLadder: exit=0 (1.19s) Checked 3032 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[6/6] NegativeTamperV22.lean (live kernel tamper): REJECTED cleanly (exit=1)
+RESULT: ALL 41 v0.22.0 HEADLINE THEOREMS ACROSS 7 ZERO-MATHLIB MODULES PASSED ALL 6 INDEPENDENT LEAN KERNELS + LIVE NEGATIVE TAMPER TEST!

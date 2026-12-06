@@ -1,0 +1,37 @@
+schema_version: "1.0"
+package_id: "0thernes-erdos142-slicerank-and-prime-k7-ladder"
+title: "Universal All-k>=4 All-Field Slice-Rank Barrier (Karingula-Lovett 2026) and Universal Prime-Step / k=7 Bounded-Difference Cutoff Ladder"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_imports: none
+challenge_module: "Challenge"
+solution_module: "Solution"
+non_vacuity_module: "NonVacuity"
+adversarial_module: "AdversarialTests"
+axioms_allowed:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+verification_kernels:
+  - "lean 4.35.0 (-DwarningAsError=true)"
+  - "leanchecker"
+  - "leanchecker-paranoid"
+  - "con-leche --verified"
+  - "con-ron --verified"
+  - "nanoda_bin (unpermitted_axiom_hard_error=true)"
+epistemic_scope:
+  proves_erdos_142: false
+  status_of_erdos_142: "OPEN"
+  what_is_proved:
+    - "Karingula-Lovett (2026, arXiv:2609.27044v1) maximal slice rank r >= N for all k >= 4, all fields F (including F_2), and all finite abelian groups G of order N >= 1"
+    - "Pairwise-distinct k-AP support slice-rank barrier r >= N - 1 on torsion-free-step abelian groups (e.g. F_p^n, p >= k)"
+    - "Sharp k=3 vs k=4 contrast on F_3^2: explicit 7-slice decomposition of 1_{x+y+z=0} (7 < 9 = sliceRank(T_{4AP}))"
+    - "Universal prime-step exact cutoff theorem beta_p(D) = (p-1)/p for all primes p and 1 <= D < p"
+    - "Universal two-digit prime-base Cantor/Stanley lower bound beta_p(D) >= (p-1)^2/p^2 for all primes p and D < p^2 with exact step-p^2 sharpness"
+    - "Kernel-checked k=7, D=7 period-49 Roth-escape witness (37/49 > 36/49, step-8 AP) and 40-cutoff D=9..48 monotonicity transfer (beta_7(9..48) = 36/49 given the dual Zig+Safe Rust D=9 upper proof)"

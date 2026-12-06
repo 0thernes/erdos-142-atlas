@@ -1,0 +1,27 @@
+=== ZIG 0.17.1 (x86_64 inline tzcntq, -OReleaseFast) ===
+WITNESS_K7_D6: valid=true 6/7 first_ap=7
+WITNESS_K7_D7_SPIKE: valid=true 37/49 first_ap=8
+TAMPER_K7_D7_BIT5: valid=false 38/49 first_ap=1
+WITNESS_K7_D48_CANTOR: valid=true 36/49 first_ap=49
+ZIG_K7 D=6 6/7 (0.8571429): PROVED states=6 visits=6 max_surplus=6 verified_edges=5
+ZIG_K7 D=7 37/49 (0.7551020): PROVED states=120875 visits=127080 max_surplus=247 verified_edges=125631
+ZIG_K7 D=7 36/49 (0.7346939): STATE_CAP states=754974 visits=799648 max_surplus=288 verified_edges=0
+ZIG_K7 D=8 31/42 (0.7380952): PROVED states=21382876 visits=34182867 max_surplus=241 verified_edges=25168805
+ZIG_K7 D=9 36/49 (0.7346939): PROVED states=5243761 visits=7215653 max_surplus=288 verified_edges=5689173
+ZIG_K7 D=9 5/7 (0.7142857): STATE_CAP states=3019898 visits=2118852 max_surplus=40 verified_edges=0
+ZIG_K7_ALL_PASS total_verified_edges=30983614
+ZIG_EXIT=0
+
+=== SAFE RUST 1.94.1 (#![forbid(unsafe_code)], zero crates, -O -D warnings) ===
+WITNESS_K7_D6: valid=true 6/7 first_ap=7
+WITNESS_K7_D7_SPIKE: valid=true 37/49 first_ap=8
+TAMPER_K7_D7_BIT5: valid=false 38/49 first_ap=1
+WITNESS_K7_D48_CANTOR: valid=true 36/49 first_ap=49
+RUST_K7 D=6 6/7 (0.8571429): PROVED states=6 visits=6 max_surplus=6 verified_edges=5
+RUST_K7 D=7 37/49 (0.7551020): PROVED states=120875 visits=127080 max_surplus=247 verified_edges=125631
+RUST_K7 D=7 36/49 (0.7346939): STATE_CAP states=754974 visits=799648 max_surplus=288 verified_edges=0
+RUST_K7 D=8 31/42 (0.7380952): PROVED states=21382876 visits=34182867 max_surplus=241 verified_edges=25168805
+RUST_K7 D=9 36/49 (0.7346939): PROVED states=5243761 visits=7215653 max_surplus=288 verified_edges=5689173
+RUST_K7 D=9 5/7 (0.7142857): STATE_CAP states=3019898 visits=2118852 max_surplus=40 verified_edges=0
+RUST_K7_ALL_PASS total_verified_edges=30983614
+RUST_EXIT=0

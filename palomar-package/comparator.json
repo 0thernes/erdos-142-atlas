@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarErdos142V22.solve_karingula_lovett_maximal_slice_rank",
+    "PalomarErdos142V22.solve_karingula_lovett_distinct_barrier",
+    "PalomarErdos142V22.solve_f3_sq_k3_vs_k4_sharp_contrast",
+    "PalomarErdos142V22.solve_beta_p_exact_all_primes",
+    "PalomarErdos142V22.solve_prime_sq_cantor_lower_all_primes",
+    "PalomarErdos142V22.solve_k7_D7_roth_escape_spike",
+    "PalomarErdos142V22.solve_k7_D9_to_D48_monotonicity_transfer",
+    "PalomarErdos142V22.nonvacuity_checks",
+    "PalomarErdos142V22.adversarial_checks"
+  ]
+}

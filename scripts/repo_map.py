@@ -146,6 +146,7 @@ EXPLICIT = {
     "erdos142-opus-computation": ("evidence", "another lane's code, data and certificates"),
     "erdos142-codex-computation": ("evidence", "the verified finite-range certificates"),
     "lean": ("tooling", "the canonical Lean project and its finite theorems"),
+    "palomar-package": ("tooling", "standalone zero-import Palomar comparator package verified across six independent Lean kernels"),
     "evals": ("tooling", "the regression evals, including citation integrity"),
     "examples": ("evidence", "worked examples kept for reference"),
     "LICENSES": ("config", "the licence texts of vendored material"),

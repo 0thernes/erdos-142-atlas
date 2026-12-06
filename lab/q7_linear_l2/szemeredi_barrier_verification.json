@@ -1,0 +1,88 @@
+{
+  "theorem": "LasserreSzemerediBarrier.lasserre_szemeredi_degree_barrier",
+  "bound": "L_r^+(H_k(N)) >= N / 4 for all r >= 2, k >= 2r, N >= 0",
+  "cases": [
+    {
+      "r": 2,
+      "k": 4,
+      "N": 8,
+      "D": 256,
+      "objective": "8/4",
+      "moment_dim": 37,
+      "loc_dim": 9,
+      "num_kaps": 7,
+      "min_eig_moment": 0.016534671471887807,
+      "min_eig_loc_all_kaps": 0.18400346259051112,
+      "exact_rational_ldlt_checked": true,
+      "min_exact_pivot_P0": "27/104",
+      "status": "PASS"
+    },
+    {
+      "r": 2,
+      "k": 5,
+      "N": 9,
+      "D": 256,
+      "objective": "9/4",
+      "moment_dim": 46,
+      "loc_dim": 10,
+      "num_kaps": 6,
+      "min_eig_moment": 0.015301721493705733,
+      "min_eig_loc_all_kaps": 0.28059250610440867,
+      "exact_rational_ldlt_checked": true,
+      "min_exact_pivot_P0": "189/464",
+      "status": "PASS"
+    },
+    {
+      "r": 2,
+      "k": 6,
+      "N": 10,
+      "D": 256,
+      "objective": "10/4",
+      "moment_dim": 56,
+      "loc_dim": 11,
+      "num_kaps": 5,
+      "min_eig_moment": 0.014220380536024646,
+      "min_eig_loc_all_kaps": 0.3609298800328055,
+      "exact_rational_ldlt_checked": true,
+      "min_exact_pivot_P0": "75/136",
+      "status": "PASS"
+    },
+    {
+      "r": 3,
+      "k": 6,
+      "N": 8,
+      "D": 4096,
+      "objective": "8/4",
+      "moment_dim": 93,
+      "loc_dim": 37,
+      "num_kaps": 3,
+      "min_eig_moment": 0.0025371295591320115,
+      "min_eig_loc_all_kaps": 0.043062029660200056,
+      "exact_rational_ldlt_checked": true,
+      "min_exact_pivot_P0": "6075/73472",
+      "status": "PASS"
+    },
+    {
+      "r": 3,
+      "k": 7,
+      "N": 9,
+      "D": 4096,
+      "objective": "9/4",
+      "moment_dim": 130,
+      "loc_dim": 46,
+      "num_kaps": 3,
+      "min_eig_moment": 0.002268866566954531,
+      "min_eig_loc_all_kaps": 0.053968391912841626,
+      "exact_rational_ldlt_checked": false,
+      "min_exact_pivot_P0": "skipped_dim_gt_40",
+      "status": "PASS"
+    }
+  ],
+  "negative_controls": {
+    "k2_r2_single_witness_val": -16,
+    "k3_r2_loc_min_eig": 0.05447101742528075,
+    "k3_r3_loc_min_eig_fails_strictly": -0.06308130994173346,
+    "controls_passed": true
+  },
+  "all_passed": true
+}

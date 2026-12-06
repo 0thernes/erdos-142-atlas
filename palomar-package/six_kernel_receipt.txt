@@ -1,0 +1,29 @@
+=== PALOMAR-PACKAGE 6-KERNEL ZERO-IMPORT AUDIT ===
+leanchecker Challenge: exit=0
+leanchecker-paranoid Challenge: exit=0
+leanchecker Solution: exit=0
+leanchecker-paranoid Solution: exit=0
+leanchecker NonVacuity: exit=0
+leanchecker-paranoid NonVacuity: exit=0
+leanchecker AdversarialTests: exit=0
+leanchecker-paranoid AdversarialTests: exit=0
+Axiom audit (9 targets): exit=0
+  'PalomarErdos142V22.solve_karingula_lovett_maximal_slice_rank' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'PalomarErdos142V22.solve_karingula_lovett_distinct_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PalomarErdos142V22.solve_f3_sq_k3_vs_k4_sharp_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PalomarErdos142V22.solve_beta_p_exact_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PalomarErdos142V22.solve_prime_sq_cantor_lower_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PalomarErdos142V22.solve_k7_D7_roth_escape_spike' depends on axioms: [propext, Quot.sound]
+  'PalomarErdos142V22.solve_k7_D9_to_D48_monotonicity_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PalomarErdos142V22.nonvacuity_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PalomarErdos142V22.adversarial_checks' depends on axioms: [propext]
+leanexport Solution (17,658,588 B): exit=0
+con-leche --verified: exit=0 con-leche: accepted 3211 declarations (--verified)
+con-ron --verified: exit=0 con-ron: accepted 3211 declarations (--verified)
+nanoda_bin: exit=0 Checked 3539 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+NegativeTamper (IsPrime 4): REJECTED cleanly (exit=1)
+RESULT: PALOMAR-PACKAGE PASSED ALL 6 INDEPENDENT KERNELS + ZERO-IMPORT CHALLENGE + LIVE TAMPER TEST!
