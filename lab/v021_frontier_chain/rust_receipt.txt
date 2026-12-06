@@ -1,0 +1,5 @@
+LINK1_RUST_PASS: all_level_1_5(t=2..12) sharp(2/7,4/15,1/4) loc_8sq_id=OK L2_N10_margin=+38
+LINK2_RUST_PASS: 5_tier_strict_tower=OK SA2_H6=105/136 SA2_H7_width=1/3664
+LINK3_RUST_PASS: Z4Pow4_128_4AP_free=OK maximal_tamper=128/128 Heis3_Baer_iso=OK cap9=OK Twist2_H0_exp2=8
+LINK4_RUST_PASS: adaptive_radix_complete_3AP_free m=81..1000 checked=920 (all |A|^2 < 4m)
+V021_SAFE_RUST_CLEAN_ROOM_ALL_PASS

@@ -51,11 +51,12 @@ Exact Ladders, Orbit Stability, and Hyper-Periodic Roth Escapes}
 \keywords{bounded-difference arithmetic progressions, Raff--Zeilberger constants, transfer-matrix potentials, periodic orbit stability, Roth escape, Lean~4}
 
 \begin{abstract}
-For integers $k \ge 3$ and $D \ge 1$, let $f_{k, D}(n)$ denote the maximum size of a subset of $\{1, \dots, n\}$ containing no $k$-term arithmetic progression ($k$-AP) with common difference $d \in \{1, \dots, D\}$, and let $\beta_k(D) \coloneqq \lim_{n \to \infty} f_{k, D}(n)/n$ be the bounded-difference limiting density introduced by Raff and Zeilberger, who proved that every $\beta_k(D)$ is rational and printed exact tables through $\beta_3(17)$, $\beta_4(8)$, $\beta_5(5)$, and $\beta_6(5)$. Combining a universal lossless automaton state-compression theorem formalized in Lean~4.35.0 with multi-language compiled potential verifiers (Zig~0.17.1, Safe Rust, C++20, and inline x86-64 assembly), we extend the exact bounded-difference frontier by $117$ additional $(k, D)$ entries beyond the printed Raff--Zeilberger table and uncover three structural phenomena:
+For integers $k \ge 3$ and $D \ge 1$, let $f_{k, D}(n)$ denote the maximum size of a subset of $\{1, \dots, n\}$ containing no $k$-term arithmetic progression ($k$-AP) with common difference $d \in \{1, \dots, D\}$, and let $\beta_k(D) \coloneqq \lim_{n \to \infty} f_{k, D}(n)/n$ be the bounded-difference limiting density introduced by Raff and Zeilberger, who proved that every $\beta_k(D)$ is rational and printed exact tables through $\beta_3(17)$, $\beta_4(8)$, $\beta_5(5)$, and $\beta_6(5)$. Combining a universal lossless automaton state-compression theorem and universal prime-base modular theorems formalized in Lean~4.35.0 with multi-language compiled potential verifiers (Zig~0.17.1, Safe Rust, C++20, and inline x86-64 assembly), we extend the exact bounded-difference frontier by $164$ additional $(k, D)$ entries beyond the printed Raff--Zeilberger table (including the first exact $k = 7$ ladder across $47$ of the first $48$ cutoffs) and uncover four structural phenomena:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Extended Exact Ladders ($+117$ Entries Beyond Raff--Zeilberger 2009) and Strict Plateau Breaks Across $k = 3, 4, 5$:} Exact three-term densities through $D = 84$ ($\beta_3(52\text{--}64) = 14/65$, $\beta_3(65\text{--}68) = 14/69$, $\beta_3(69\text{--}84) = 1/5$, $+67$ entries), followed by a strict break below $1/5$ at $D = 85$ ($17/91 \le \beta_3(85\text{--}90) \le 5/26 < 1/5$); exact four-term densities through $D = 34$ ($\beta_4(22) = 16/39$, $\beta_4(23\text{--}26) = 11/27$, $\beta_4(27\text{--}34) = 2/5$, $+26$ entries), followed by a strict break below $2/5$ at $D = 35$ bracketing all twenty cutoffs $35 \le D \le 54$ within width $2/715$ ($21/55 \le \beta_4(35\text{--}54) \le 5/13 < 2/5$); exact five-term densities through $D = 24$ ($\beta_5(7\text{--}24) = 16/25$, $+19$ entries) plus a sharpened ceiling at $D = 25\text{--}26$ ($5/9 \le \beta_5(25\text{--}26) \le 11/19 < 3/5$, cutting the prior $[5/9, 3/5]$ gap nearly in half); and exact six-term densities through $D = 10$ ($\beta_6(6) = 5/7$, $\beta_6(7) = 28/41$, $\beta_6(8) = 277/412$, $\beta_6(9) = 75/112$, $\beta_6(10) = 17/26$, $+5$ entries beyond printed $\beta_6(5) = 11/15$, plus $13/20 \le \beta_6(11) \le 15/23$).
+  \item \textbf{Extended Exact Ladders ($+164$ Entries Beyond Raff--Zeilberger 2009) and Strict Plateau Breaks Across $k = 3, 4, 5, 6, 7$:} Exact three-term densities through $D = 84$ ($\beta_3(52\text{--}64) = 14/65$, $\beta_3(65\text{--}68) = 14/69$, $\beta_3(69\text{--}84) = 1/5$, $+67$ entries), followed by a strict break below $1/5$ at $D = 85$ ($17/91 \le \beta_3(85\text{--}90) \le 5/26 < 1/5$); exact four-term densities through $D = 34$ ($\beta_4(22) = 16/39$, $\beta_4(23\text{--}26) = 11/27$, $\beta_4(27\text{--}34) = 2/5$, $+26$ entries), followed by a strict break below $2/5$ at $D = 35$ bracketing all twenty cutoffs $35 \le D \le 54$ within width $2/715$ ($21/55 \le \beta_4(35\text{--}54) \le 5/13 < 2/5$); exact five-term densities through $D = 24$ ($\beta_5(7\text{--}24) = 16/25$, $+19$ entries) plus a sharpened ceiling at $D = 25\text{--}26$ ($5/9 \le \beta_5(25\text{--}26) \le 11/19 < 3/5$, cutting the prior $[5/9, 3/5]$ gap nearly in half); exact six-term densities through $D = 10$ ($\beta_6(6) = 5/7$, $\beta_6(7) = 28/41$, $\beta_6(8) = 277/412$, $\beta_6(9) = 75/112$, $\beta_6(10) = 17/26$, $+5$ entries beyond printed $\beta_6(5) = 11/15$, plus $13/20 \le \beta_6(11) \le 15/23$); and the first exact seven-term ladder across $47$ of the first $48$ cutoffs ($\beta_7(1\text{--}6) = 6/7$, exact hyper-periodic Roth-escape spike $\beta_7(7) = 37/49 > 36/49$, bracket $36/49 \le \beta_7(8) \le 31/42$ of width $1/294$, and exact $40$-cutoff monotonicity plateau $\beta_7(9\text{--}48) = 36/49$, $+47$ entries, dual-verified bit-for-bit over $30{,}983{,}614$ compressed transitions in Zig~0.17.1 and Safe Rust).
+  \item \textbf{Universal Prime-Step Exactness and Prime-Base Cantor Lifting (\texttt{proof-checked}):} In zero-Mathlib Lean~4.35.0 (\codesm{CutoffK7ExactLadder.lean}), for \emph{every} prime $p \ge 2$ we prove unconditionally that $\beta_p(D) = (p-1)/p$ for $1 \le D < p$ (\codesm{beta_p_exact_all_primes}) and $\beta_p(D) \ge (p-1)^2/p^2$ for $1 \le D < p^2$ (\codesm{prime_sq_cantor_lower_all_primes}), with exact step-$p^2$ sharpness (\codesm{cantor2_has_step_p_sq_ap}).
   \item \textbf{Universal Compression and Strict-Prefix Soundness (\texttt{proof-checked}):} For every $k \ge 3$ and $D \ge 1$, both compressed pending-prefix potential verification (in \codesm{GeneralCompression.lean}) and zero-checkpoint strict-positive-prefix block decomposition (in \codesm{CutoffFrontierV021.lean}) are formalized inside zero-Mathlib Lean~4.35.0, enabling exact upper certification across up to $1.33 \times 10^{11}$ tree visits with bit-exact C++20/Safe Rust visit parity.
-  \item \textbf{Orbit Stability and Hyper-Periodic Roth-Escape Cascades:} On the $8/27$ plateau ($19 \le D \le 26$), exactly $81$ maximizing period-$27$ orbits exist (yielding exact finite maxima $f_{3, D}(27q+14) = 8(q+1)$ and an aperiodic maximizing word). Conversely, at $k=3, D=12$ ($\beta_3(12) = 56/177 > 6/19$) and across five consecutive $k = 6$ cutoffs $D = 7\text{--}11$, the true density strictly exceeds the universal cyclic ceiling $\sup_{P \ge 8}\capk_6(\Z_P)/P \le 2/3$ (\code{RothEscapeCascade.lean}).
+  \item \textbf{Orbit Stability and Hyper-Periodic Roth-Escape Cascades:} On the $8/27$ plateau ($19 \le D \le 26$), exactly $81$ maximizing period-$27$ orbits exist (yielding exact finite maxima $f_{3, D}(27q+14) = 8(q+1)$ and an aperiodic maximizing word). Conversely, at $k=3, D=12$ ($\beta_3(12) = 56/177 > 6/19$), across five consecutive $k = 6$ cutoffs $D = 7\text{--}11$ (exceeding $\sup_{P \ge 8}\capk_6(\Z_P)/P \le 2/3$, \code{RothEscapeCascade.lean}), and at $k = 7, D = 7$ ($\beta_7(7) = 37/49 > 36/49$ with explicit step-$8$ escape), optimal periodic words strictly beat cyclic/Cantor baselines by admitting a step-$(D+1)$ progression.
 \end{enumerate}
 Erd\H{o}s Problem~\#142 on unrestricted $r_k(N)$ remains open.
 \end{abstract}
@@ -73,7 +74,7 @@ By Szemer\'{e}di's theorem~\cite{ErdosTuran1936,Roth1953,Szemeredi1975}, the unr
 Direct enumeration of $(k-1)D$-bit suffix histories becomes intractable quickly as $k$ or $D$ grows (for example, $k=6, D=11$ has raw suffix length $55$). However, two admissible histories $u, v$ induce identical future legality constraints if and only if they forbid the exact same set of future extension offsets. Tracking only the pending $(k-1)$-prefix states that can still complete a $k$-AP of step $d \le D$ collapses the transition graph dramatically without losing any exactness.
 
 \begin{theorem}[Universal Lossless Compression for All $k \ge 3$]\label{thm:compress}
-In zero-Mathlib Lean~4.35.0 (theorem \code{GeneralCompression.compressed_potential_sound_all_k}, axioms strictly \texttt{[propext, Quot.sound]}), for every integer $k \ge 3$, every cutoff $D \ge 1$, and every rational slope $p/q$, if a finite nonnegative potential function $\phi$ on compressed pending-prefix states satisfies
+In zero-Mathlib Lean~4.35.0 (\codesm{GeneralCompression.compressed_potential_sound_all_k}, axioms strictly \texttt{[propext, Quot.sound]}), for every integer $k \ge 3$, cutoff $D \ge 1$, and rational slope $p/q$, if a finite nonnegative potential function $\phi$ on compressed pending-prefix states satisfies
 \[
   \phi(s) + q \cdot b - p \;\le\; \phi\bigl(\mathrm{step}(s, b)\bigr) \qquad (\text{for every legal bit } b \in \{0, 1\})
 \]
@@ -82,9 +83,9 @@ with $\phi(s) \le M$ on all reachable states, then $q\,f_{k, D}(n) \le p\,n + M$
 
 Conversely, any periodic binary word $w$ of period $P$ and Hamming weight $W$ whose infinite repetition avoids all $k$-APs of step $1 \le d \le D$ immediately yields $\beta_k(D) \ge W/P$. Whenever a kernel-checked periodic lower witness matches a compressed-graph potential upper bound $p/q = W/P$, the exact limiting density $\beta_k(D) = W/P$ is closed unconditionally (with Lean checking the lower witness, the sharp additive intercept $M$, and the exact-density implication from the all-word potential inequality).
 
-\section{Extended Exact Cutoff Ladders (\texorpdfstring{$+117$}{+117} Entries Beyond Raff--Zeilberger 2009)}\label{sec:ladders}
+\section{Extended Exact Cutoff Ladders (\texorpdfstring{$+164$}{+164} Entries Beyond Raff--Zeilberger 2009)}\label{sec:ladders}
 
-Table~\ref{tab:summary} summarizes the $117$ additional exact $(k, D)$ entries established beyond Raff--Zeilberger~\cite[p.~2]{RaffZeilberger2009}, and Table~\ref{tab:ladders} records the exact plateau-by-plateau rational values across $k \in \{3, 4, 5, 6\}$.
+Table~\ref{tab:summary} summarizes the $164$ additional exact $(k, D)$ entries established beyond Raff--Zeilberger~\cite[p.~2]{RaffZeilberger2009}, and Table~\ref{tab:ladders} records the exact plateau-by-plateau rational values across $k \in \{3, 4, 5, 6, 7\}$.
 
 \begin{table}[ht]
 \centering
@@ -101,15 +102,16 @@ $3$ & $17$ & $84$ & $67$ & $D \in [85, 90]$: $17/91 \le \beta_3(D) \le 5/26 < 1/
 $4$ & $8$  & $34$ & $26$ & $D \in [35, 54]$: $21/55 \le \beta_4(D) \le 5/13 < 2/5$ (width $2/715$) \\
 $5$ & $5$  & $24$ & $19$ & $D \in [25, 26]$: $5/9 \le \beta_5(D) \le 11/19 < 3/5$ \\
 $6$ & $5$  & $10$ & $5$  & $D = 11$: $13/20 \le \beta_6(11) \le 15/23$ (width $1/460$) \\
+$7$ & ---  & $1\text{--}7,\,9\text{--}48$ & $47$ & $D = 8$: $36/49 \le \beta_7(8) \le 31/42$ (width $1/294$); next $D = 49$ \\
 \midrule
-\textbf{Total} & --- & --- & $\mathbf{117}$ & --- \\
+\textbf{Total} & --- & --- & $\mathbf{164}$ & --- \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{table}[ht]
 \centering
-\caption{Complete exact plateau ladders beyond Raff--Zeilberger 2009 across $k = 3, 4, 5, 6$.}
+\caption{Complete exact plateau ladders beyond Raff--Zeilberger 2009 across $k = 3, 4, 5, 6, 7$.}
 \label{tab:ladders}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -128,6 +130,9 @@ $5$ & $6\mapsto \frac{11}{17}$, $7\text{--}24\mapsto \frac{16}{25}$ ($M=96$); $D
 \midrule
 $6$ & $6\mapsto \frac{5}{7}$, $7\mapsto \frac{28}{41}$ ($M=174$), $8\mapsto \frac{277}{412}$ ($M=1862$), $9\mapsto \frac{75}{112}$ ($M=514$), & \codesm{HigherCutoffsFrontier}, \codesm{RothEscapeCascade}, \\
     & $10\mapsto \frac{17}{26}$ ($M=14$ for $2/3$ ceiling); $D=11\mapsto [13/20, 15/23]$ & Zig~0.17.1 + Safe Rust ($127.66\text{M}$ edges) \\
+\midrule
+$7$ & $1\text{--}6\mapsto \frac{6}{7}$ (universal prime law), $7\mapsto \frac{37}{49}$ ($M=247$, step-$8$ escape), & \codesm{CutoffK7ExactLadder}, \\
+    & $8\mapsto [36/49, 31/42]$ ($M=241$), $9\text{--}48\mapsto \frac{36}{49}$ ($M=288$, $40$-cutoff plateau) & Zig~0.17.1 + Safe Rust ($30.98\text{M}$ edges) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -182,6 +187,18 @@ $(5, 25)$ & $\mathbf{19 f_{5,25}(n) \le 11n + 182}$ & $\mathbf{11/19}$ & $66$ & 
 \end{tabular}}
 \end{table}
 
+\subsection{Universal Prime-Step Laws and the First Exact \texorpdfstring{$k = 7$}{k = 7} Ladder (\texorpdfstring{$\beta_7(1\text{--}48)$}{beta\_7(1--48)})}
+
+\begin{theorem}[Universal Prime-Step Exactness, Two-Digit Cantor Lifting, and $\beta_7(1\text{--}48)$]\label{thm:k7-ladder}
+In zero-Mathlib Lean~4.35.0 (\code{CutoffK7ExactLadder.lean}, audited across all six independent kernels plus standalone zero-import \code{palomar-package/}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(All primes $p \ge 2$, $1 \le D < p$, \code{beta_p_exact_all_primes}):} Every prime $p$ satisfies $\beta_p(D) = (p-1)/p$ unconditionally via the step-$1$ block bound $p f_{p,D}(n) \le (p-1)n + (p-1)$ and the modular word $i \bmod p \neq p - 1$ (specializing to $\beta_7(1\text{--}6) = 6/7$ in \code{beta_7_exact_1_to_6}).
+  \item \textup{(Two-digit prime-base Cantor floor, \code{prime_sq_cantor_lower_all_primes}):} For every prime $p \ge 2$ and every $1 \le D < p^2$, the period-$p^2$ word omitting base-$p$ digit $p - 1$ in the two lowest digits avoids all $p$-APs of step $1 \le d \le D$ and contains an explicit step-$p^2$ progression (\code{cantor2_has_step_p_sq_ap}), establishing $\beta_p(D) \ge (p-1)^2/p^2$ (hence $\beta_7(D) \ge 36/49$ for all $1 \le D \le 48$).
+  \item \textup{(Exact $k = 7, D = 7$ Roth-escape spike, \code{k7_D7_exact_37_49_transfer}):} The kernel-checked period-$49$ witness \code{mask49_k7} (weight $37$, strictly exceeding $36/49$ by $+1/49$, with explicit step-$8$ $7$-AP at start~$1$ in \code{k7_D7_roth_escape_step8} and single-bit tamper rejection in \code{k7_D7_tamper_rejected}) paired with the dual Zig~0.17.1 + Safe Rust compressed-DP proof $49 f_{7,7}(n) \le 37n + 247$ ($120{,}875$ states, $125{,}631$ verified edges) closes $\beta_7(7) = 37/49$ exactly.
+  \item \textup{(Exact $40$-cutoff monotonicity plateau $\beta_7(9\text{--}48) = 36/49$, \code{k7_D9_to_D48_exact_36_49_transfer}):} Combining the single $D = 9$ dual Zig~0.17.1 + Safe Rust compressed-DP proof $49 f_{7,9}(n) \le 36n + 288$ ($5{,}243{,}761$ states, $5{,}689{,}173$ verified edges) with monotonicity (\code{admissible_smaller_cutoff}) and $\beta_7(48) \ge 36/49$ closes all forty cutoffs $\beta_7(9) = \dots = \beta_7(48) = 36/49$ simultaneously, while $42 f_{7,8}(n) \le 31n + 241$ ($21{,}382{,}876$ states, $25{,}168{,}805$ verified edges) brackets $\beta_7(8) \in [36/49, 31/42]$ (width $1/294$; total $30{,}983{,}614$ bit-exact cross-verified edges in \code{lab/k7_exact_ladder/k7_dual_verify_receipt.txt}, with three negative tamper controls rejected by both engines).
+\end{enumerate}
+\end{theorem}
+
 \section{81-Orbit Stability on the \texorpdfstring{$8/27$}{8/27} Plateau and Hyper-Periodic Roth Escapes}\label{sec:phenomena}
 
 \subsection{81-Orbit Stability and Aperiodic Maximizers at \texorpdfstring{$19 \le D \le 26$}{19 to 26}}
@@ -225,7 +242,8 @@ Claim & Statement Summary & Epistemic Label & Module / Verifier \\
 \midrule
 Thm.~\ref{thm:compress} & Universal lossless compression and strict-prefix soundness & \texttt{proof-checked} & \codesm{GeneralCompression}, \codesm{CutoffFrontierV021.strict_prefix_upper_sound} \\
 Table~\ref{tab:ladders} (lower) & Periodic witnesses ($W_{91}, W_{55}, W_{27}$), intercepts, exact implications & \texttt{proof-checked} & \codesm{Cutoff52/65/69Plateau}, \codesm{Cutoff23/27Plateau}, \codesm{CutoffFrontierV021} \\
-Table~\ref{tab:ladders}--\ref{tab:frontier-breaks} & All-length upper certificates ($+117$ exact + $k=3,4,5$ breaks) & \texttt{computer-assisted} & Zig~0.17.1 + Safe Rust + C++20/ASM (up to $1.33 \times 10^{11}$ visits) \\
+Table~\ref{tab:ladders}--\ref{tab:frontier-breaks} & All-length upper certificates ($+164$ exact + $k=3,4,5,7$ breaks) & \texttt{computer-assisted} & Zig~0.17.1 + Safe Rust + C++20/ASM (up to $1.33 \times 10^{11}$ visits) \\
+Thm.~\ref{thm:k7-ladder} & Universal prime-step exactness $\beta_p(1\text{--}(p{-}1))$, Cantor $p^2$ floor, $k=7$ lower/transfer & \texttt{proof-checked} & \codesm{CutoffK7ExactLadder.lean}; \codesm{palomar-package/} (6 kernels) \\
 Sec.~\ref{sec:phenomena} & $81$-orbit stability on $8/27$; $f_{3,D}(27q+14)=8(q+1)$ & \texttt{computer-assisted} & \codesm{Cutoff19Plateau.lean}; \codesm{lab/astra_step27/} \\
 Thm.~\ref{thm:roth-escape} & $k=3, D=12$ escape; $k=6$ cyclic ceiling $\le 2/3$ & \texttt{proof-checked} & \codesm{RothEscapeCascade.cyclic6_ceiling_all_ge_8} \\
 \bottomrule
@@ -253,7 +271,7 @@ $M$ & Sharp additive intercept in affine potential inequality $q f_{k,D}(n) \le 
 (1) While periodic lower witnesses, lossless compression soundness, cyclic ceilings, and exact-density implications are \texttt{proof-checked} inside Lean~4.35.0, the large-graph potential inequalities ($10^6\text{--}10^9$ compressed transitions) are \texttt{computer-assisted}, cross-verified bit-for-bit across independent compiled languages (Zig, Safe Rust, C++20, ASM) with live negative tamper controls (tighter slopes diverge cleanly). (2) Bounded-difference densities do not determine unrestricted $r_k(N)$; Erd\H{o}s Problem~\#142 remains open. (3) Worldwide priority beyond Raff--Zeilberger~\cite{RaffZeilberger2009}, Halbeisen--Halbeisen~\cite{HalbeisenHalbeisen2005}, and OEIS~\cite{OEIS} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}), and no external human mathematician has yet refereed this paper.
 
 \begin{problem}\label{prob:cutoffs}
-Pin down the exact rational values $\beta_3(85) \in [17/91, 5/26]$, $\beta_4(35) \in [21/55, 5/13]$, $\beta_5(25) \in [5/9, 11/19]$, and $\beta_6(11) \in [13/20, 15/23]$, and decide whether infinitely many $k=3$ cutoffs $D$ exhibit Roth escapes satisfying $\beta_3(D) > \sup_{P > D} \capk_3(\Z_P)/P$.
+Pin down the exact rational values $\beta_3(85) \in [17/91, 5/26]$, $\beta_4(35) \in [21/55, 5/13]$, $\beta_5(25) \in [5/9, 11/19]$, $\beta_6(11) \in [13/20, 15/23]$, and $\beta_7(8) \in [36/49, 31/42]$, and decide whether infinitely many $k=3$ cutoffs $D$ exhibit Roth escapes satisfying $\beta_3(D) > \sup_{P > D} \capk_3(\Z_P)/P$.
 \end{problem}
 
 \subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}

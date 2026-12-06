@@ -8,8 +8,8 @@ authors:
     alias: "0thernes"
     affiliation: "Independent researcher"
     orcid: "https://orcid.org/0009-0006-8168-9648"
-version: "0.20.0"
-date-released: "2026-12-03"
+version: "0.21.0"
+date-released: "2026-12-06"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos-142-atlas"
 keywords:

@@ -45,7 +45,7 @@
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and independent LRAT/systems-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and independent LRAT/systems-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
 
 \date{December 4, 2026}
 
@@ -243,6 +243,33 @@ Across the complete $51$-group census of order~$32$ (audited in Zig~0.17.0 acros
 \end{enumerate}
 \end{theorem}
 
+\section{Exponential Surplus Collapse in \texorpdfstring{$(\Z/4\Z)^n$}{(Z/4Z)\^{}n} and the Sabatini Nilpotent Bridge}\label{sec:collapse-sabatini}
+
+Two further six-kernel Lean~4.35.0 modules (\code{Z4SurplusCollapse.lean}, $3{,}299$ verified declarations; \code{SabatiniNilpotentBridge.lean}, $3{,}253$ verified declarations) resolve the asymptotic growth of the $(\Z/4\Z)^n$ rank defect beyond $n=3$ and diagnose the boundary of recent nilpotent transfer techniques~\cite{Sabatini2026}.
+
+\begin{theorem}[Exponential $(\Z/4\Z)^n$ Surplus Collapse and Order-$256$ Record Bracket]\label{thm:z4-collapse}
+In \code{Z4SurplusCollapse.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{z4Pow_exponential_surplus_collapse}):} For every integer $n \ge 2$, every $4$-AP-free subset $S \subseteq (\Z/4\Z)^n$ satisfies
+  \[
+    |S| \;\le\; 2^{2n-1} + n + 1.
+  \]
+  This collapses the surplus above half-density $|G|/2 = 2^{2n-1}$ from the linear torsion ceiling $2^{n-1}$ to $n+1$, matching exact sharpness $\alpha_4((\Z/4\Z)^3) = 36$ at $n = 3$ (\code{z4Pow3_sharp_boundary}) and yielding $\alpha_4((\Z/4\Z)^4) \le 133$, $\alpha_4((\Z/4\Z)^5) \le 518$, and $\alpha_4((\Z/4\Z)^{10}) \le 524{,}299$.
+  \item \textup{(\code{lower_Z4Pow4_128}, \code{z4Pow4_bracket_128_133}):} Lifting the $n=3$ hyperplane tournament via a palindromic $16$-hyperplane parity extension produces a kernel-verified $4$-AP-free subset of size $128$ in $(\Z/4\Z)^4$ (improving the prior $120$-element witness by $+8$ and proving $128 \le \alpha_4((\Z/4\Z)^4) \le 133$).
+  \item \textup{(Exact Order-$256$ Closure and $n=5$ Phase Transition, \texttt{computer-assisted}):} Exhaustive $\mathbb{F}_2^4$ sumset profiling ($235$ Pareto-optimal profiles across all $65{,}536$ subsets) combined with exact integer programming closes $\alpha_4((\Z/4\Z)^4) = 128$ (heavy-fiber maximum $120$, all-fiber $\le 8$ maximum $128$; surplus $0$), while CaDiCaL~1.9.5 certifies that $512$ all-hyperplane half-fibers in $(\Z/4\Z)^5$ (order $1{,}024$) are unsatisfiable ($802$ conflicts, $0.03\,\mathrm{s}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sabatini Nilpotent Transfer, Exact $\alpha_3(\mathrm{Heis}(3))=9$, and Exponent-$4$ $H_0$ Obstruction]\label{thm:sabatini}
+In \code{SabatiniNilpotentBridge.lean} (formalizing~\cite[Lemmas~2.1 and~3.2]{Sabatini2026}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(\code{subgroup_density_transfer}, \code{odd_class2_baer_abelianization}):} For every finite group $G$, injective subgroup embedding $\iota : H \hookrightarrow G$, and progression length $k$, $|H|\cdot\alpha_k(G) \le |G|\cdot\alpha_k(H)$. Moreover, every odd-order class-$2$ nilpotent group $G$ admits a Baer abelianization $(G, \oplus)$ with identical $k$-AP-free subsets for all $k$.
+  \item \textup{(\code{heis3_exact_ap3_nine}):} Combining Baer abelianization with a zero-Mathlib proof of Bose's affine cap theorem in $\mathbb{F}_3^3$ (\code{upper_F3Cube_ap3_9}) closes the exact non-abelian optimum $\alpha_3(\mathrm{Heis}(3)) = \alpha_3(\mathbb{F}_3^3) = 9$.
+  \item \textup{(\code{twist2_sabatini_H0_obstruction}, \code{extraspecial_sabatini_H0_obstruction}):} On the order-$64$ class-$2$ group $\mathrm{Twist}_2$ (Theorem~\ref{thm:staircase}), Sabatini's square-containing central subgroup satisfies $H_0(\mathrm{Twist}_2) = Z(\mathrm{Twist}_2) \cong \Z_2^3$ with $\alpha_4(\Z_2^3) = 8 = |H_0|$ (trivial density $1$), and on every extraspecial $2$-group $E_d^\pm$, $H_0(E_d^\pm) = \Z_2$. Thus $H_0$-transfer cannot detect the commutator rigidity drop $\alpha_4(\mathrm{Twist}_2) = 34 < 36$.
+\end{enumerate}
+\end{theorem}
+
+\clearpage
 \section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
 
 \begin{table}[ht]
@@ -265,6 +292,8 @@ Thm.~\ref{thm:dihedral} & Exact $\alpha_4(D_{2n})$ and $\alpha_4(Q_{4n})$ all $n
 Thm.~\ref{thm:extraspecial} & Extraspecial $E_d^\pm$ half-density escape & \texttt{proof-checked} & \codesm{Extraspecial3APEscape} \\
 Thm.~\ref{thm:o16} & All $14$ order-$16$ groups ($91$ non-iso) & \texttt{proof-checked} & \codesm{NonAbelianOrder16Atlas} \\
 Thm.~\ref{thm:o32} & Order-$32$ splittings ($Q_{32} = 8 < 9$, etc.) & \texttt{proof-checked} & \codesm{NonAbelianOrder32Splitting} \\
+Thm.~\ref{thm:z4-collapse} & $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1}+n+1$; $128 \le \alpha_4(\Z_4^4) \le 133$ & \texttt{proof-checked} & \codesm{Z4SurplusCollapse} (exact $128$ Pareto-MILP) \\
+Thm.~\ref{thm:sabatini} & Sabatini transfer, $\alpha_3(\mathrm{Heis}(3))=9$, $\mathrm{Twist}_2$ $H_0$ & \texttt{proof-checked} & \codesm{SabatiniNilpotentBridge} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -288,10 +317,10 @@ $\alpha_4^{\mathrm{anti}}(\Z_{2n})$ & Max $4$-AP-free subset of $\Z_{2n}$ avoidi
 \FloatBarrier
 
 \subsection{Limitations, Threats to Validity, and Open Problems}
-(1) The control value $\alpha_4(Q_8 \times Q_8) = 28$ and the $120$-element lower witness for $(\Z/4\Z)^4$ are \texttt{computer-assisted} across independent compiled verifiers rather than imported into Lean's kernel. (2) All results concern finite groups and right-power (or explicitly marked two-sided) progressions; they do not establish asymptotic bounds on $r_k(N)$ or resolve Erd\H{o}s Problem~\#142. (3) Comprehensive MathSciNet/zbMATH novelty screening beyond Elsholtz--Pach~\cite{ElsholtzPach2020} and Edel--Landjev~\cite{EdelLandjev2010} remains pending (\texttt{priority: unverified}), and no external human mathematician has yet refereed these proofs line by line.
+(1) The control value $\alpha_4(Q_8 \times Q_8) = 28$, the exact Pareto-MILP upper bound $\alpha_4((\Z/4\Z)^4) \le 128$ (sharpening the Lean-proved bracket $[128, 133]$), and the $(\Z/4\Z)^5$ $512$-all-hyperplane UNSAT certificate are \texttt{computer-assisted} across independent compiled verifiers rather than imported into Lean's kernel. (2) All results concern finite groups and right-power (or explicitly marked two-sided) progressions; they do not establish asymptotic bounds on $r_k(N)$ or resolve Erd\H{o}s Problem~\#142. (3) Comprehensive MathSciNet/zbMATH novelty screening beyond Elsholtz--Pach~\cite{ElsholtzPach2020}, Edel--Landjev~\cite{EdelLandjev2010}, and Sabatini~\cite{Sabatini2026} remains pending (\texttt{priority: unverified}), and no external human mathematician has yet refereed these proofs line by line.
 
 \begin{problem}\label{prob:z4-4}
-Determine the exact value of $\alpha_4((\Z/4\Z)^4) \in [120, 135]$, determine the asymptotic growth of the rank defect $2^{n-1}(2^n+1) - \alpha_4((\Z/4\Z)^n)$ as $n \to \infty$, and complete the full $267$-group census of order-$64$ non-abelian $4$-AP maxima.
+Lift the $235$-profile Pareto-MILP upper bound $\alpha_4((\Z/4\Z)^4) \le 128$ into Lean LRAT, determine whether $\alpha_4((\Z/4\Z)^5) < 512$ holds across all fiber profiles (extending the $512$-all-hyperplane UNSAT threshold), and complete the full $267$-group census of order-$64$ non-abelian $4$-AP maxima.
 \end{problem}
 
 \subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}

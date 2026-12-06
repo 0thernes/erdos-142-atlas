@@ -1,0 +1,305 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "total_modules": 6,
+  "total_headline_theorems": 40,
+  "modules": {
+    "LasserreAllLevelBarrier": {
+      "theorems": [
+        "LasserreAllLevelBarrier.lasserre_binomial_barrier",
+        "LasserreAllLevelBarrier.lasserre_all_level_linear_barrier",
+        "LasserreAllLevelBarrier.lasserre2_H4_two_sevenths",
+        "LasserreAllLevelBarrier.lasserre3_H6_four_fifteenths",
+        "LasserreAllLevelBarrier.lasserre4_H8_quarter",
+        "LasserreAllLevelBarrier.lasserre2_H4_localized_psd",
+        "LasserreAllLevelBarrier.integral_Lt_feasible",
+        "LasserreAllLevelBarrier.tamper_k_ap_rejected"
+      ],
+      "theorem_count": 8,
+      "export_bytes": 20782492,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 11.86
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 14.14
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 19.01
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 2.54,
+        "summary": "con-leche: accepted 3084 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 1.77,
+        "summary": "con-ron: accepted 3084 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 6.8,
+        "summary": ""
+      }
+    },
+    "Lasserre2Sharp10": {
+      "theorems": [
+        "Lasserre2Sharp10.mu10_feasible",
+        "Lasserre2Sharp10.lasserre2_sharp_10_all_N",
+        "Lasserre2Sharp10.lasserre2_sharp_10_nonvacuity"
+      ],
+      "theorem_count": 3,
+      "export_bytes": 41431946,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 37.81
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 27.83
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 33.92
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 7.59,
+        "summary": "con-leche: accepted 3978 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 5.1,
+        "summary": "con-ron: accepted 3978 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 40.0,
+        "summary": ""
+      }
+    },
+    "RookFolnerTower": {
+      "theorems": [
+        "RookFolnerTower.sa2_H6_exact_limit_105_over_136",
+        "RookFolnerTower.sa2_H7_tight_window",
+        "RookFolnerTower.sa3_H3_tightened_24_over_61",
+        "RookFolnerTower.sa_five_tier_strict_tower_H3"
+      ],
+      "theorem_count": 4,
+      "export_bytes": 15010176,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 23.72
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 28.68
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 30.34
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 18.85,
+        "summary": "con-leche: accepted 2715 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 9.6,
+        "summary": "con-ron: accepted 2715 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 17.21,
+        "summary": ""
+      }
+    },
+    "Z4SurplusCollapse": {
+      "theorems": [
+        "Z4SurplusCollapse.non_hyperplane_avoids_le_quarter",
+        "Z4SurplusCollapse.skew_tournament_card_le",
+        "Z4SurplusCollapse.z4Pow_exponential_surplus_collapse",
+        "Z4SurplusCollapse.upper_Z4Pow4_133",
+        "Z4SurplusCollapse.upper_Z4Pow5_518",
+        "Z4SurplusCollapse.upper_Z4Pow10_524299",
+        "Z4SurplusCollapse.z4Pow3_sharp_boundary",
+        "Z4SurplusCollapse.lower_Z4Pow4_128",
+        "Z4SurplusCollapse.z4Pow4_bracket_128_133"
+      ],
+      "theorem_count": 9,
+      "export_bytes": 18009749,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 9.83
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 9.56
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 11.88
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 7.82,
+        "summary": "con-leche: accepted 3299 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 3.15,
+        "summary": "con-ron: accepted 3299 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 8.31,
+        "summary": ""
+      }
+    },
+    "SabatiniNilpotentBridge": {
+      "theorems": [
+        "SabatiniNilpotentBridge.subgroup_density_transfer",
+        "SabatiniNilpotentBridge.lagrange_pow_eq_one",
+        "SabatiniNilpotentBridge.baer_abelianization_ap_equiv",
+        "SabatiniNilpotentBridge.odd_class2_baer_abelianization",
+        "SabatiniNilpotentBridge.heis3_apKFree_iff_F3Cube",
+        "SabatiniNilpotentBridge.upper_F3Cube_ap3_9",
+        "SabatiniNilpotentBridge.heis3_exact_ap3_nine",
+        "SabatiniNilpotentBridge.sabatini_exp2_H0_trivial",
+        "SabatiniNilpotentBridge.twist2_sabatini_H0_obstruction",
+        "SabatiniNilpotentBridge.extraspecial_sabatini_H0_obstruction"
+      ],
+      "theorem_count": 10,
+      "export_bytes": 17426938,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 48.58
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 51.39
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 60.27
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 19.38,
+        "summary": "con-leche: accepted 3253 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 9.67,
+        "summary": "con-ron: accepted 3253 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 40.21,
+        "summary": ""
+      }
+    },
+    "CyclicSaturationSqrt": {
+      "theorems": [
+        "CyclicSaturationSqrt.subsetSums_isComplete3APFreeMod",
+        "CyclicSaturationSqrt.exists_valid_weights",
+        "CyclicSaturationSqrt.cyclic_complete_3ap_free_ge_81",
+        "CyclicSaturationSqrt.csajbok_nagy_all_m",
+        "CyclicSaturationSqrt.saturation_k3_vs_k_ge_4_dichotomy",
+        "CyclicSaturationSqrt.neg_control_incomplete_rejected"
+      ],
+      "theorem_count": 6,
+      "export_bytes": 12652317,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 72.57
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 40.65
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 52.09
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 40.44,
+        "summary": "con-leche: accepted 2332 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 15.21,
+        "summary": "con-ron: accepted 2332 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 18.02,
+        "summary": ""
+      }
+    }
+  },
+  "umbrella_fresh_audit": {
+    "module": "VerifyV021Axioms",
+    "leanchecker_fresh": {
+      "rc": 0,
+      "seconds": 364.0
+    },
+    "leanchecker_paranoid_fresh": {
+      "rc": 0,
+      "seconds": 328.06
+    },
+    "axioms_lines": [
+      "'LasserreAllLevelBarrier.lasserre_binomial_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreAllLevelBarrier.lasserre_all_level_linear_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreAllLevelBarrier.lasserre2_H4_two_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreAllLevelBarrier.lasserre3_H6_four_fifteenths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreAllLevelBarrier.lasserre4_H8_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreAllLevelBarrier.lasserre2_H4_localized_psd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreAllLevelBarrier.integral_Lt_feasible' depends on axioms: [propext, Quot.sound]",
+      "'LasserreAllLevelBarrier.tamper_k_ap_rejected' depends on axioms: [propext, Quot.sound]",
+      "'Lasserre2Sharp10.mu10_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre2Sharp10.lasserre2_sharp_10_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre2Sharp10.lasserre2_sharp_10_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'RookFolnerTower.sa2_H6_exact_limit_105_over_136' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'RookFolnerTower.sa2_H7_tight_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'RookFolnerTower.sa3_H3_tightened_24_over_61' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'RookFolnerTower.sa_five_tier_strict_tower_H3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.non_hyperplane_avoids_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.skew_tournament_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.z4Pow_exponential_surplus_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.upper_Z4Pow4_133' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.upper_Z4Pow5_518' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.upper_Z4Pow10_524299' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.z4Pow3_sharp_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.lower_Z4Pow4_128' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Z4SurplusCollapse.z4Pow4_bracket_128_133' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniNilpotentBridge.subgroup_density_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniNilpotentBridge.lagrange_pow_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniNilpotentBridge.baer_abelianization_ap_equiv' depends on axioms: [propext]",
+      "'SabatiniNilpotentBridge.odd_class2_baer_abelianization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniNilpotentBridge.heis3_apKFree_iff_F3Cube' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniNilpotentBridge.upper_F3Cube_ap3_9' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniNilpotentBridge.heis3_exact_ap3_nine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniNilpotentBridge.sabatini_exp2_H0_trivial' depends on axioms: [propext, Quot.sound]",
+      "'SabatiniNilpotentBridge.twist2_sabatini_H0_obstruction' depends on axioms: [propext, Quot.sound]",
+      "'SabatiniNilpotentBridge.extraspecial_sabatini_H0_obstruction' depends on axioms: [propext, Quot.sound]",
+      "'CyclicSaturationSqrt.subsetSums_isComplete3APFreeMod' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicSaturationSqrt.exists_valid_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicSaturationSqrt.cyclic_complete_3ap_free_ge_81' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicSaturationSqrt.csajbok_nagy_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicSaturationSqrt.saturation_k3_vs_k_ge_4_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicSaturationSqrt.neg_control_incomplete_rejected' depends on axioms: [propext, Quot.sound]"
+    ],
+    "zero_classical_choice_count": 7
+  },
+  "negative_tamper_test": {
+    "sorry_rejected_rc": 1,
+    "wrong_proof_rejected_rc": 1,
+    "pass": true
+  },
+  "status": "ALL_6_KERNELS_PASS"
+}

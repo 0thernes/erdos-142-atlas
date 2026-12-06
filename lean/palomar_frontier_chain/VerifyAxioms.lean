@@ -1,0 +1,17 @@
+import NonVacuity
+import Falsify.NegControlV021
+
+#print axioms PalomarFrontierChain.solve_lasserre_all_level
+#print axioms PalomarFrontierChain.solve_lasserre2_H4_localized
+#print axioms PalomarFrontierChain.solve_lasserre2_sharp_10
+#print axioms PalomarFrontierChain.solve_sa2_H6_exact
+#print axioms PalomarFrontierChain.solve_sa_five_tier_tower
+#print axioms PalomarFrontierChain.solve_z4_exponential_collapse
+#print axioms PalomarFrontierChain.solve_z4pow4_record_bracket
+#print axioms PalomarFrontierChain.solve_sabatini_subgroup_transfer
+#print axioms PalomarFrontierChain.solve_heis3_exact_nine
+#print axioms PalomarFrontierChain.solve_twist2_H0_obstruction
+#print axioms PalomarFrontierChain.solve_csajbok_nagy_dichotomy
+#print axioms PalomarFrontierChain.nonvacuity_all_four_links
+#print axioms PalomarFrontierChain.Falsify.tampered_4ap_indicator_rejected
+#print axioms PalomarFrontierChain.Falsify.incomplete_cyclic_witness_rejected

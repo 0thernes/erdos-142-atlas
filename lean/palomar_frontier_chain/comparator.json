@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarFrontierChain.solve_lasserre_all_level",
+    "PalomarFrontierChain.solve_lasserre2_H4_localized",
+    "PalomarFrontierChain.solve_lasserre2_sharp_10",
+    "PalomarFrontierChain.solve_sa2_H6_exact",
+    "PalomarFrontierChain.solve_sa_five_tier_tower",
+    "PalomarFrontierChain.solve_z4_exponential_collapse",
+    "PalomarFrontierChain.solve_z4pow4_record_bracket",
+    "PalomarFrontierChain.solve_sabatini_subgroup_transfer",
+    "PalomarFrontierChain.solve_heis3_exact_nine",
+    "PalomarFrontierChain.solve_twist2_H0_obstruction",
+    "PalomarFrontierChain.solve_csajbok_nagy_dichotomy"
+  ]
+}

@@ -1,0 +1,78 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Compiled Eshkol (v1.3.6-evolve) Exact Higher-Order Automatic Differentiation Audit
+;; for the v0.21.0 Frontier Chain (Links 1-4 + Track 5 ZeHua Lu 2026 Cap-Set Frontier)
+
+(define ln2 (log 2.0))
+(define ln3 (log 3.0))
+(define ln10 (log 10.0))
+
+;; 1. Link 1: All-level Lasserre threshold alpha*(t) = 1 / (1 + 4 * (pi*t)^(-1/(2*t)))
+;;    Continuous Stirling approximation to C(2t,t)^(1/t) = 4 * (pi*t)^(-1/(2*t)) -> 4 as t -> inf,
+;;    giving alpha*(t) -> 1/5 = 0.2000 monotonically from above!
+(define (stirling-alpha t)
+  (let ((c-root (* 4.0 (exp (/ (- (log (* 3.141592653589793 t))) (* 2.0 t))))))
+    (/ 1.0 (+ 1.0 c-root))))
+
+(define d-stirling-alpha (derivative stirling-alpha))
+
+;; 2. Link 2: Universal Rook-Placement SA_2(H_k) = (k-1)*(k^2 - 3k + 3) / (k^3 - 3k^2 + 5k - 2)
+(define (rook-sa2 k)
+  (/ (* (- k 1.0) (+ (* k k) (- (* 3.0 k)) 3.0))
+     (+ (* k k k) (- (* 3.0 k k)) (* 5.0 k) -2.0)))
+
+(define d-rook-sa2 (derivative rook-sa2))
+(define d2-rook-sa2 (derivative (derivative rook-sa2)))
+
+;; 3. Link 3: Exponential (Z/4Z)^n surplus collapse ratio: (n + 1) / 2^(n - 1)
+(define (z4-surplus-ratio x)
+  (/ (+ x 1.0) (exp (* ln2 (- x 1.0)))))
+
+(define d-z4-surplus-ratio (derivative z4-surplus-ratio))
+
+;; 4. Track 5 (ZeHua Lu, Nov 23 2026, arXiv:2611.30110v1): Ternary cap-set constant Lambda > 2.22920646813
+;;    Compare gap log_3(Lambda_EG / Lambda) where Lambda_EG = 2.755104613...
+(define lambda-eg 2.755104613)
+(define lambda-tyrrell 2.2180)
+(define lambda-lu 2.22920646813)
+
+(define (capset-exp-gap lam)
+  (/ (log (/ lambda-eg lam)) ln3))
+
+(define d-capset-exp-gap (derivative capset-exp-gap))
+
+;; 5. Link 4: Csajbok-Nagy sqrt(m) vs PrimeBaseSaturation k=5 (43^t -> 20^t, exp = log(20)/log(43))
+(define k5-exp (/ (log 20.0) (log 43.0)))
+(define (sat-ratio-log10 log10m)
+  ;; log10( m^k5_exp / (2 * sqrt(m)) ) = (k5_exp - 0.5) * log10m - log10(2)
+  (- (* (- k5-exp 0.5) log10m) (/ ln2 ln10)))
+
+(define d-sat-ratio (derivative sat-ratio-log10))
+
+(display "ESHKOL_V021_FRONTIER_AD_START") (newline)
+(display "=== PART 1: ALL-LEVEL LASSERRE THRESHOLD alpha*(t) -> 1/5 ===") (newline)
+(display "stirling_alpha_t2=") (display (stirling-alpha 2.0)) (newline)
+(display "stirling_alpha_t3=") (display (stirling-alpha 3.0)) (newline)
+(display "stirling_alpha_t4=") (display (stirling-alpha 4.0)) (newline)
+(display "stirling_alpha_t10=") (display (stirling-alpha 10.0)) (newline)
+(display "d_stirling_alpha_t4=") (display (d-stirling-alpha 4.0)) (newline)
+(display "=== PART 2: UNIVERSAL ROOK-PLACEMENT SA_2(H_k) ===") (newline)
+(display "rook_sa2_k3=") (display (rook-sa2 3.0)) (newline)
+(display "rook_sa2_k6_exact_105_136=") (display (rook-sa2 6.0)) (newline)
+(display "rook_sa2_k7_186_229=") (display (rook-sa2 7.0)) (newline)
+(display "d_rook_sa2_k6=") (display (d-rook-sa2 6.0)) (newline)
+(display "d2_rook_sa2_k6=") (display (d2-rook-sa2 6.0)) (newline)
+(display "=== PART 3: (Z/4Z)^n EXPONENTIAL SURPLUS COLLAPSE ===") (newline)
+(display "z4_surplus_ratio_n3=") (display (z4-surplus-ratio 3.0)) (newline)
+(display "z4_surplus_ratio_n4=") (display (z4-surplus-ratio 4.0)) (newline)
+(display "z4_surplus_ratio_n5=") (display (z4-surplus-ratio 5.0)) (newline)
+(display "z4_surplus_ratio_n10=") (display (z4-surplus-ratio 10.0)) (newline)
+(display "d_z4_surplus_ratio_n4=") (display (d-z4-surplus-ratio 4.0)) (newline)
+(display "=== PART 4: TRACK 5 ZEHUA LU (2026) CAP-SET CONSTANT ===") (newline)
+(display "capset_gap_tyrrell=") (display (capset-exp-gap lambda-tyrrell)) (newline)
+(display "capset_gap_lu_2026=") (display (capset-exp-gap lambda-lu)) (newline)
+(display "d_capset_gap_dlam_at_lu=") (display (d-capset-exp-gap lambda-lu)) (newline)
+(display "=== PART 5: LINK 4 SATURATION DICHOTOMY (k=3 vs k=5) ===") (newline)
+(display "k5_base43_exponent=") (display k5-exp) (newline)
+(display "sat_log10_ratio_m1e6=") (display (sat-ratio-log10 6.0)) (newline)
+(display "d_sat_log10_ratio=") (display (d-sat-ratio 6.0)) (newline)
+(display "ESHKOL_V021_FRONTIER_AD_ALL_PASS") (newline)

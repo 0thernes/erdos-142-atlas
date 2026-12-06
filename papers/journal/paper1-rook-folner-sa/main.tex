@@ -47,9 +47,9 @@
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and reproducibility scripts are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and reproducibility scripts are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
 
-\date{December 4, 2026}
+\date{December 6, 2026}
 
 \subjclass[2020]{Primary 90C05, 05D10; Secondary 11B25, 05A15, 68V15}
 \keywords{Sherali--Adams hierarchy, arithmetic-progression hypergraphs, multiplicative F\o lner averaging, rook polynomials, Erd\H{o}s Problem \#142, Lean~4}
@@ -66,17 +66,18 @@ Let $H_k(N)$ denote the $k$-uniform hypergraph on $\{0, 1, \dots, N-1\}$ whose h
     \frac{\SA_r(H_k(N))}{N} \;\ge\; R(k, r) \;\coloneqq\; \frac{(k-1)\,B(k-2, r)}{B(k-1, r+1)}.
   \]
   This family obeys \emph{Rook Transpose Duality} $B(k-1, r+1) = B(r+1, k-1)$, specializes at $k=3$ to $R(3, r) = 2(r+1)/(r^2 + 3r + 3)$, and strictly dominates the hypergeometric binomial barrier for every $k \ge 4$ and $r \ge 2$.
-  \item \textbf{Exact Zero-Gap Round-$2$ Limits via Multi-Dimensional Multiplicative F\o lner Duality:} Telescoping symmetrized dual templates over prime-power multiplicative F\o lner boxes $\prod_{p \in S} p^{e_p}$ matches the rook lower bound with zero asymptotic gap for $k \in \{3, 4, 5\}$:
+  \item \textbf{Exact Zero-Gap Round-$2$ Limits for All Consecutive $3 \le k \le 10$ via Multi-Dimensional Multiplicative F\o lner Duality:} Telescoping symmetrized dual templates over prime-power multiplicative F\o lner boxes $\prod_{p \in S} p^{e_p}$ matches the closed-form cubic rook law $R(k, 2) = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)$ with zero asymptotic gap across all eight consecutive progression lengths $k \in \{3, 4, 5, 6, 7, 8, 9, 10\}$:
   \[
-    \lim_{N\to\infty}\frac{\SA_2(H_3(N))}{N} = \frac{6}{13},\qquad
-    \lim_{N\to\infty}\frac{\SA_2(H_4(N))}{N} = \frac{21}{34},\qquad
-    \lim_{N\to\infty}\frac{\SA_2(H_5(N))}{N} = \frac{52}{73}.
+    \lim_{N\to\infty}\frac{\SA_2(H_k(N))}{N} \;\in\; \left\{\frac{6}{13},\,\frac{21}{34},\,\frac{52}{73},\,\frac{105}{136},\,\frac{186}{229},\,\frac{301}{358},\,\frac{456}{529},\,\frac{657}{748}\right\},
   \]
-  \item \textbf{Strict Asymptotic Round-$3$ Separation and Finite Cutoff:} For $k=3$ and $r=3$, we establish the unconditional strict separation
-  \[
-    \frac{8}{21} \;\le\; \liminf_{N\to\infty}\frac{\SA_3(H_3(N))}{N} \;\le\; \limsup_{N\to\infty}\frac{\SA_3(H_3(N))}{N} \;\le\; \frac{8}{19} \;<\; \frac{6}{13},
-  \]
-  alongside an unconditional finite-range binary-trie certificate showing $\SA_2(H_3(N)) < N/2$ for all $N \ge 17$.
+  including the multi-step prime-$5$ resonance closure for $k = 7$ ($186/229$, closing an intermediate $13/16$ gap) and the $6$- and $7$-prime F\o lner closures for $k = 8, 9, 10$.
+  \item \textbf{Strict Asymptotic Round-$3$ Separations on $H_3$, $H_5$, and $H_6$ and Finite Cutoff:} At Round~$3$, we establish unconditional strict separations from Round~$2$ across three progression lengths:
+  \begin{align*}
+    \frac{8}{21} \le \frac{\SA_3(H_3)}{N} \le \frac{192}{497} < \frac{8}{19} < \frac{6}{13},\qquad
+    \frac{136}{209} \le \frac{\SA_3(H_5)}{N} \le \frac{7}{10} < \frac{52}{73}, \\
+    \frac{365}{501} \le \frac{\SA_3(H_6)}{N} \le \frac{3}{4} < \frac{105}{136}
+  \end{align*}
+  (stated in $\liminf/\limsup$ form as $N \to \infty$), alongside an unconditional finite-range binary-trie certificate showing $\SA_2(H_3(N)) < N/2$ for all $N \ge 17$.
 \end{enumerate}
 Every theorem in this paper is completely formalized and machine-checked in standalone zero-Mathlib Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, strictly standard axioms) with zero reliance on unverified floating-point computation. Erd\H{o}s Problem~\#142 remains open.
 \end{abstract}
@@ -90,7 +91,7 @@ Let $H_k(N)$ be the $k$-uniform hypergraph on vertex set $[N] = \{0, 1, \dots, N
 A fundamental question in polyhedral combinatorics and proof complexity asks how strongly standard lift-and-project hierarchies~\cite{SheraliAdams1990,Laurent2003,Lasserre2001} approximate $r_k(N)$ on $H_k(N)$. Because every edge of $H_k(N)$ has size $k$, the naive linear programming relaxation $\SA_0(H_k(N))$ assigns weight $(k-1)/k$ to every vertex, giving $\SA_0(H_k(N))/N \to (k-1)/k$. It is well known that local polyhedral hierarchies suffer linear integrality gaps on sparse or high-girth hypergraphs, yet $H_k(N)$ is \emph{dense} ($\Theta(N^2)$ hyperedges) and rigidly structured under affine scaling $x \mapsto px + b$. Determining the \emph{exact} limiting value of $\SA_r(H_k(N))/N$ therefore probes precisely how much of the additive geometry of $[N]$ is visible to bounded-round local probability distributions.
 
 \subsection{Explicit Epistemic Boundary}
-\emph{Nothing in this paper proves new asymptotic bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142.} Rather, this paper completely resolves the exact limiting density of $\SA_1(H_k(N))$ for all $k \ge 3$, establishes the exact limiting density of $\SA_2(H_k(N))$ for $k \in \{3, 4, 5\}$ (closing Erd\H{o}s~\#142 Atlas Open Problem~Q6 with zero gap), introduces the universal Rook-Placement pseudo-distribution law for all $(k, r)$, and establishes strict asymptotic separation between $\SA_3(H_3)$ and $\SA_2(H_3)$. All theorems are purely mathematical and machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} without external solver trust.
+\emph{Nothing in this paper proves new asymptotic bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142.} Rather, this paper completely resolves the exact limiting density of $\SA_1(H_k(N))$ for all $k \ge 3$, establishes the exact zero-gap limiting density of $\SA_2(H_k(N))$ for all eight consecutive progression lengths $k \in \{3, 4, 5, 6, 7, 8, 9, 10\}$ (closing Erd\H{o}s~\#142 Atlas Open Problem~Q6 and matching the closed-form cubic rook law $R(k, 2)$ across eight consecutive values), introduces the universal Rook-Placement pseudo-distribution law for all $(k, r)$, and establishes unconditional strict asymptotic separations between $\SA_3(H_k)$ and $\SA_2(H_k)$ for $k \in \{3, 5, 6\}$. All theorems are purely mathematical and machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} without external solver trust, with independent exact-integer cross-verification in Safe Rust and Zig.
 
 \section{Sherali--Adams Model and Universal Blindness}\label{sec:model}
 
@@ -203,25 +204,30 @@ Table~\ref{tab:rook} displays the exact rational grid $R(k, r)$ alongside the ma
 
 \begin{table}[ht]
 \centering
-\caption{Universal Rook-Placement lower-bound grid $R(k, r) = (k-1)B(k-2, r)/B(k-1, r+1)$ across $3 \le k \le 6$ and $0 \le r \le 4$. Boldface entries are proven exact zero-gap limits $\lim_{N\to\infty}\SA_r(H_k(N))/N$ in Lean~4.35.0; the entry $8/21$ at $(k,r)=(3,3)$ is strictly separated from $6/13$ by the upper bound $8/19$.}
+\caption{Universal Rook-Placement lower-bound grid $R(k, r) = (k-1)B(k-2, r)/B(k-1, r+1)$ across $3 \le k \le 10$ and $0 \le r \le 4$. At $r = 2$, $R(k, 2) = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)$. Boldface entries are proven exact zero-gap limits $\lim_{N\to\infty}\SA_r(H_k(N))/N$ in Lean~4.35.0; parenthetical bounds at $r = 3$ denote unconditional strict separations $\limsup \SA_3(H_k)/N < R(k, 2)$.}
 \label{tab:rook}
 \footnotesize
-\setlength{\tabcolsep}{5.5pt}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 $k$ & $r=0$ ($\SA_0$) & $r=1$ ($\SA_1$) & $r=2$ ($\SA_2$) & $r=3$ ($\SA_3$) & $r=4$ ($\SA_4$) \\
 \midrule
-$3$ & $\mathbf{2/3}$ & $\mathbf{4/7}$ & $\mathbf{6/13} \approx 0.4615$ & $8/21 \approx 0.3810$ ($\le 8/19$) & $10/31 \approx 0.3226$ \\
-$4$ & $\mathbf{3/4}$ & $\mathbf{9/13}$ & $\mathbf{21/34} \approx 0.6176$ & $39/73 \approx 0.5342$ & $63/136 \approx 0.4632$ \\
-$5$ & $\mathbf{4/5}$ & $\mathbf{16/21}$ & $\mathbf{52/73} \approx 0.7123$ & $136/209 \approx 0.6507$ & $292/501 \approx 0.5828$ \\
-$6$ & $\mathbf{5/6}$ & $\mathbf{25/31}$ & $105/136 \approx 0.7721$ & $365/501 \approx 0.7285$ & $1045/1546 \approx 0.6759$ \\
+$3$  & $\mathbf{2/3}$ & $\mathbf{4/7}$   & $\mathbf{6/13} \approx 0.4615$    & $8/21 \approx 0.3810$ ($\le 192/497$) & $10/31 \approx 0.3226$ \\
+$4$  & $\mathbf{3/4}$ & $\mathbf{9/13}$  & $\mathbf{21/34} \approx 0.6176$   & $39/73 \approx 0.5342$ ($\le 2589/4642$) & $63/136 \approx 0.4632$ \\
+$5$  & $\mathbf{4/5}$ & $\mathbf{16/21}$ & $\mathbf{52/73} \approx 0.7123$   & $136/209 \approx 0.6507$ ($\le 7/10$) & $292/501 \approx 0.5828$ \\
+$6$  & $\mathbf{5/6}$ & $\mathbf{25/31}$ & $\mathbf{105/136} \approx 0.7721$ & $365/501 \approx 0.7285$ ($\le 3/4$)  & $1045/1546 \approx 0.6759$ \\
+$7$  & $\mathbf{6/7}$ & $\mathbf{36/43}$ & $\mathbf{186/229} \approx 0.8122$ & $816/1045 \approx 0.7809$             & $3006/4051 \approx 0.7420$ \\
+$8$  & $\mathbf{7/8}$ & $\mathbf{49/57}$ & $\mathbf{301/358} \approx 0.8408$ & $1603/1961 \approx 0.8174$            & $7315/9276 \approx 0.7886$ \\
+$9$  & $\mathbf{8/9}$ & $\mathbf{64/73}$ & $\mathbf{456/529} \approx 0.8620$ & $2864/3393 \approx 0.8441$            & $15688/19081 \approx 0.8222$ \\
+$10$ & $\mathbf{9/10}$ & $\mathbf{81/91}$ & $\mathbf{657/748} \approx 0.8783$ & $4761/5509 \approx 0.8642$            & $30537/36046 \approx 0.8472$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Zero-Gap Round-2 Limits via Multi-Dimensional Multiplicative F\o lner Duality}\label{sec:folner}
 
-A central phenomenon revealed by our formalization is that the Rook-Placement lower bound $R(k, r)$ is not merely an artifact of cardinality symmetry: for Round~$2$ across $k = 3, 4, 5$, explicit symmetrized Sherali--Adams duals averaged over \emph{multi-dimensional prime-power multiplicative F\o lner boxes} match $R(k, 2)$ with \emph{zero asymptotic gap}.
+A central phenomenon revealed by our formalization is that the Rook-Placement lower bound $R(k, r)$ is not merely an artifact of cardinality symmetry: for Round~$2$ across all eight consecutive progression lengths $k \in \{3, 4, 5, 6, 7, 8, 9, 10\}$, explicit symmetrized Sherali--Adams duals averaged over \emph{multi-dimensional prime-power multiplicative F\o lner boxes} match $R(k, 2)$ with \emph{zero asymptotic gap}.
 
 \subsection{Exact Closure of \texorpdfstring{$\lim_{N\to\infty}\SA_2^{\mathrm{full}}(H_3(N))/N = 6/13$}{lim SA2(H3(N))/N = 6/13} (Atlas Open Problem~Q6)}
 
@@ -274,18 +280,18 @@ Choosing $L = \lfloor \frac{1}{2}\log_6 N \rfloor$ drives the error to $0$, clos
 \begin{tikzpicture}[scale=0.88]
   \foreach \a in {0,1,2,3} {
     \foreach \b in {0,1,2,3} {
-      \fill[blue!10, draw=blue!55!black] (1.6*\a, 1.05*\b) circle (0.24);
+      \fill[blue!10, draw=blue!55!black] (1.6*\a, 1.05*\b) circle (0.32);
       \node[font=\scriptsize] at (1.6*\a, 1.05*\b) {$2^{\a}3^{\b}$};
     }
   }
   \foreach \a in {0,1,2} {
     \foreach \b in {0,1,2,3} {
-      \draw[-{Stealth[length=2mm]}, thick, blue!70!black] (1.6*\a+0.26, 1.05*\b) -- (1.6*\a+1.34, 1.05*\b);
+      \draw[-{Stealth[length=2mm]}, thick, blue!70!black] (1.6*\a+0.34, 1.05*\b) -- (1.6*\a+1.26, 1.05*\b);
     }
   }
   \foreach \a in {0,1,2,3} {
     \foreach \b in {0,1,2} {
-      \draw[-{Stealth[length=2mm]}, thick, red!70!black] (1.6*\a, 1.05*\b+0.26) -- (1.6*\a, 1.05*\b+0.79);
+      \draw[-{Stealth[length=2mm]}, thick, red!70!black] (1.6*\a, 1.05*\b+0.34) -- (1.6*\a, 1.05*\b+0.71);
     }
   }
   \node[font=\scriptsize, blue!70!black] at (2.4, -0.55) {horizontal $\times 2$ cancellation: $2(P(s)-P(2s))$};
@@ -295,25 +301,45 @@ Choosing $L = \lfloor \frac{1}{2}\log_6 N \rfloor$ drives the error to $0$, clos
 \label{fig:folner}
 \end{figure}
 
-\subsection{Higher-Dimension F\o lner Closures for \texorpdfstring{$H_4$}{H4}, \texorpdfstring{$H_5$}{H5}, and Strict Round-3 Separation}
+\subsection{Higher-Dimension F\o lner Closures for \texorpdfstring{$4 \le k \le 10$}{4 to 10} and Strict Round-3 Separations}
 
-The exact same multiplicative F\o lner principle lifts to $k=4$ (using three primes $\{2, 3, 5\}$), to $k=5$ (using four primes $\{2, 3, 5, 7\}$), and to Round~$3$ on $H_3(N)$.
+The exact same multiplicative F\o lner principle lifts across all progression lengths $4 \le k \le 10$ at Round~$2$ and yields unconditional strict Round-$3$ separations on $H_3$, $H_4$, $H_5$, and $H_6$. Notice that at $r = 2$, Definition~\ref{def:rook} evaluates explicitly to the cubic rational staircase
+\[
+  R(k, 2) \;=\; \frac{(k-1)\,B(k-2, 2)}{B(k-1, 3)} \;=\; \frac{(k-1)(k^2 - 3k + 3)}{k^3 - 3k^2 + 5k - 2} \;=\; 1 - \frac{k^2 - k + 1}{k^3 - 3k^2 + 5k - 2}.
+\]
+While single-step templates ($d_0 = 1$ or $d_0 = 2$) suffice for $k \in \{4, 5, 6, 8, 9, 10\}$, the prime-$7$ progression hypergraph $H_7(N)$ exhibits a prime-$5$ resonance barrier where single-step templates stall at $13/16 = 0.8125 > 186/229 \approx 0.812227$ (\code{RookFolnerTower.sa2_H7_folner_upper_13_over_16}). Combining multi-step templates with base differences $d_0 \in \{1, 2, 3, 5\}$ over the $8$-prime F\o lner box $\{2, 3, 5, 7, 11, 13, 17, 19\}$ resolves this resonance completely.
 
-\begin{theorem}[Zero-Gap $\SA_2(H_4)$, $\SA_2(H_5)$, and Strict $\SA_3(H_3)$ Separation]\label{thm:higher-folner}
-Inside zero-Mathlib Lean~4.35.0 (\code{lean/RookFolnerSA.lean}):
+\begin{theorem}[Zero-Gap $\SA_2(H_k)$ for All $4 \le k \le 10$ and Strict Round-$3$ Separations]\label{thm:higher-folner}
+Inside zero-Mathlib Lean~4.35.0 (\code{RookFolnerSA.lean}, \code{RookFolnerSAExt.lean}, \code{RookFolnerSA4Tower.lean}, \code{SAFrontierExact.lean}, and \code{SA2ExactH8.lean}, independently verified in Safe Rust and Zig exact \texttt{i128} arithmetic):
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textup{(Exact $\SA_2$ on $4$-APs, \code{sa2_H4_exact_limit_21_over_34}):} Averaging over the $3$-dimensional multiplicative F\o lner box $\{2^a 3^b 5^c : 0 \le a, b, c < L\}$ matches $R(4, 2) = 21/34$:
+  \item \textup{(Exact $\SA_2$ on $H_4$, $H_5$, $H_6$):} Over $\{2, 3, 5\}$ and $\{2, 3, 5, 7\}$, \codesm{sa2_H4_exact_limit_21_over_34}, \codesm{sa2_H5_exact_limit_52_over_73}, and \codesm{RookFolnerSAExt.sa2_H6_exact_limit_105_over_136} prove
   \[
-    \lim_{N \to \infty} \frac{\SA_2(H_4(N))}{N} \;=\; \frac{21}{34}.
+    \lim_{N\to\infty}\frac{\SA_2(H_4(N))}{N} = \frac{21}{34},\qquad
+    \lim_{N\to\infty}\frac{\SA_2(H_5(N))}{N} = \frac{52}{73},\qquad
+    \lim_{N\to\infty}\frac{\SA_2(H_6(N))}{N} = \frac{105}{136}.
   \]
-  \item \textup{(Exact $\SA_2$ on $5$-APs, \code{sa2_H5_exact_limit_52_over_73}):} Averaging over the $4$-dimensional multiplicative F\o lner box $\{2^a 3^b 5^c 7^d : 0 \le a, b, c, d < L\}$ matches $R(5, 2) = 52/73$:
-  \[
-    \lim_{N \to \infty} \frac{\SA_2(H_5(N))}{N} \;=\; \frac{52}{73}.
-  \]
-  \item \textup{(Strict Round-$3$ Separation on $3$-APs, \code{sa3_H3_strict_separation_from_sa2}):} Applying a Round-$3$ $4$-atom template over $\{2^a 3^b 5^c\}$ proves unconditionally:
-  \[
-    \frac{8}{21} \;\le\; \liminf_{N \to \infty} \frac{\SA_3(H_3(N))}{N} \;\le\; \limsup_{N \to \infty} \frac{\SA_3(H_3(N))}{N} \;\le\; \frac{8}{19} \;<\; \frac{6}{13}.
-  \]
+  \item \textup{(Exact $\SA_2$ on $H_7$, $H_8$, $H_9$, $H_{10}$):} Using multi-step $d_0 \in \{1, 2, 3, 5\}$ templates over the $8$-prime box $\{2, 3, \dots, 19\}$ ($76$ templates, $M = 30$) for $k = 7$, $30$ templates over $\{2, 3, \dots, 13\}$ ($M = 14$) for $k = 8$, $64$ templates over $\{2, 3, \dots, 13\}$ ($M = 16$) for $k = 9$, and $77$ templates over $\{2, 3, \dots, 17\}$ ($M = 18$) for $k = 10$, the Lean theorems in \code{SAFrontierExact} and \code{SA2ExactH8} (Table~\ref{tab:claims}) prove with zero gap:
+  \begin{align*}
+    \lim_{N\to\infty}\frac{\SA_2(H_7(N))}{N} &= \frac{186}{229}, &
+    \lim_{N\to\infty}\frac{\SA_2(H_8(N))}{N} &= \frac{301}{358}, \\
+    \lim_{N\to\infty}\frac{\SA_2(H_9(N))}{N} &= \frac{456}{529}, &
+    \lim_{N\to\infty}\frac{\SA_2(H_{10}(N))}{N} &= \frac{657}{748}.
+  \end{align*}
+  \item \textup{(Strict Round-$3$ Separations on $H_3$, $H_4$, $H_5$, and $H_6$):} Applying compact Round-$3$ $4$-atom templates over $\{2,3,5,7,11\}$ ($H_3$, \codesm{RookFolnerSAExt.sa3_H3_sharp_folner_upper_192_over_497}, sharpening $8/19$ by $86.6\%$ toward $8/21$), over $\{2,3,5,7\}$ on $H_4$ (\codesm{RookFolnerSA4Tower.sa3_H4_strict_separation_from_sa2}, closing the previously open $k = 4$ gap with $2589/4642 \approx 0.5577 < 21/34 \approx 0.6176$), and over $\{2,3,5,7\}$ on $H_5$ and $H_6$ ($H_5$: $23$ templates, $M = 7$, $\max w = 46$; $H_6$: $24$ templates, $M = 8$, $\max w = 16$; \codesm{SAFrontierExact.sa3_H5_strict_separation_from_sa2} and \codesm{SAFrontierExact.sa3_H6_strict_separation_from_sa2}) proves unconditionally:
+  \begin{align*}
+    \frac{8}{21} \;\le\; \liminf_{N\to\infty}\frac{\SA_3(H_3(N))}{N} &\;\le\; \limsup_{N\to\infty}\frac{\SA_3(H_3(N))}{N} \;\le\; \frac{192}{497} \;<\; \frac{24}{61} \;<\; \frac{8}{19} \;<\; \frac{6}{13}, \\
+    \frac{39}{73} \;\le\; \liminf_{N\to\infty}\frac{\SA_3(H_4(N))}{N} &\;\le\; \limsup_{N\to\infty}\frac{\SA_3(H_4(N))}{N} \;\le\; \frac{2589}{4642} \;<\; \frac{21}{34}, \\
+    \frac{136}{209} \;\le\; \liminf_{N\to\infty}\frac{\SA_3(H_5(N))}{N} &\;\le\; \limsup_{N\to\infty}\frac{\SA_3(H_5(N))}{N} \;\le\; \frac{7}{10} \;<\; \frac{52}{73}, \\
+    \frac{365}{501} \;\le\; \liminf_{N\to\infty}\frac{\SA_3(H_6(N))}{N} &\;\le\; \limsup_{N\to\infty}\frac{\SA_3(H_6(N))}{N} \;\le\; \frac{3}{4} \;<\; \frac{105}{136}.
+  \end{align*}
+  \item \textup{(Five-Tier Strict Asymptotic Tower on $H_3(N)$):} In 6-kernel zero-Mathlib \code{RookFolnerTower.lean} (\codesm{sa2_H6_exact_limit_105_over_136}, \codesm{sa3_H3_tightened_24_over_61}, and \codesm{sa_five_tier_strict_tower_H3}; $47$-template Round-$4$ dual with cost $360$, $2{,}715$ declarations verified across \code{con-leche}, \code{con-ron}, and \code{nanoda_bin}), we establish the unconditional five-tier strict separation tower
+  \begin{align*}
+    \frac{10}{31} \;\le\; \frac{\SA_4(H_3)}{N} \;\le\; \frac{3}{8}
+      &\;<\; \frac{8}{21} \;\le\; \frac{\SA_3(H_3)}{N} \;\le\; \frac{24}{61} \\
+      &\;<\; \frac{6}{13} = \frac{\SA_2(H_3)}{N}
+      \;<\; \frac{4}{7} = \frac{\SA_1(H_3)}{N}
+      \;<\; \frac{2}{3} = \frac{\SA_0(H_3)}{N}.
+  \end{align*}
 \end{enumerate}
 \end{theorem}
 
@@ -327,7 +353,7 @@ In \code{SA2FullCerts.thm_5_13_unconditional}, for every $1 \le N \le 16$, $\SA_
 
 \section{Formal Verification, Claims Ledger, and Summary of Notation}\label{sec:ledger}
 
-Every theorem in Sections~\ref{sec:model}--\ref{sec:folner} is proved in standalone zero-Mathlib Lean~4.35.0 compiled with \code{-DwarningAsError=true}, zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and strictly standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (with multiple core lemmas strictly within \texttt{[propext, Quot.sound]}). Every module passes standalone \code{leanchecker}; in addition, \code{SA2ExactSixThirteenths.lean} and \code{SheraliAdamsUniversal.lean} are exported via \code{leanexport} and re-typechecked across five independent kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, and \code{nanoda\_bin}).
+Every theorem in Sections~\ref{sec:model}--\ref{sec:folner} is proved in standalone zero-Mathlib Lean~4.35.0 compiled with \code{-DwarningAsError=true}, zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and strictly standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (with multiple core lemmas strictly within \texttt{[propext, Quot.sound]}). Every module passes standalone \code{leanchecker}; in addition, \code{SA2ExactSixThirteenths.lean}, \code{SheraliAdamsUniversal.lean}, \code{SAFrontierExact.lean}, and \code{SA2ExactH8.lean} are exported via \code{leanexport} and re-typechecked across five independent kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, and \code{nanoda_bin}), with independent exact-\texttt{i128} verification in Safe Rust and Zig.
 
 \begin{table}[ht]
 \centering
@@ -346,9 +372,13 @@ Thm.~\ref{thm:rook}(1) & Rook Transpose Duality $B(m,n)=B(n,m)$ & \texttt{proof-
 Thm.~\ref{thm:rook}(2--3) & $\SA_r(H_k)/N \ge R(k,r) > B_{\mathrm{bin}}(k,r)$ & \texttt{proof-checked} & \codesm{RookFolnerSA.rook_sa_lower_all_k_r} \\
 Thm.~\ref{thm:sa2-h3} & $\lim \SA_2^{\mathrm{full}}(H_3(N))/N = 6/13$ (Q6) & \texttt{proof-checked} & \codesm{SA2ExactLimit.sa2Full_exact_limit_6_over_13} \\
 Thm.~\ref{thm:sa2-h3} & Independent 5-kernel proof of $6/13$ & \texttt{proof-checked} & \codesm{SA2ExactSixThirteenths.sa2Full_exact_limit_six_thirteenths} \\
-Thm.~\ref{thm:higher-folner}(1) & $\lim \SA_2(H_4(N))/N = 21/34$ & \texttt{proof-checked} & \codesm{RookFolnerSA.sa2_H4_exact_limit_21_over_34} \\
-Thm.~\ref{thm:higher-folner}(2) & $\lim \SA_2(H_5(N))/N = 52/73$ & \texttt{proof-checked} & \codesm{RookFolnerSA.sa2_H5_exact_limit_52_over_73} \\
-Thm.~\ref{thm:higher-folner}(3) & $8/21 \le \SA_3(H_3)/N \le 8/19 < 6/13$ & \texttt{proof-checked} & \codesm{RookFolnerSA.sa3_H3_strict_separation_from_sa2} \\
+Thm.~\ref{thm:higher-folner}(1) & $\lim \SA_2(H_4)/N = 21/34$, $H_5 = 52/73$, $H_6 = 105/136$ & \texttt{proof-checked} & \codesm{RookFolnerSA}, \codesm{RookFolnerSAExt.sa2_H6_exact_limit_105_over_136} \\
+Thm.~\ref{thm:higher-folner}(2) & $\lim \SA_2(H_7)/N = 186/229$, $H_8 = 301/358$ & \texttt{proof-checked} & \codesm{SAFrontierExact.sa2_H7_exact_limit_186_over_229}, \codesm{SA2ExactH8} \\
+Thm.~\ref{thm:higher-folner}(2) & $\lim \SA_2(H_9)/N = 456/529$, $H_{10} = 657/748$ & \texttt{proof-checked} & \codesm{SAFrontierExact.sa2_H9_exact_limit_456_over_529}, \codesm{sa2_H10_...} \\
+Thm.~\ref{thm:higher-folner}(3) & $8/21 \le \SA_3(H_3)/N \le 192/497 < 8/19 < 6/13$ & \texttt{proof-checked} & \codesm{RookFolnerSA}, \codesm{RookFolnerSAExt.sa3_H3_sharp_folner_upper_192_over_497} \\
+Thm.~\ref{thm:higher-folner}(3) & $39/73 \le \SA_3(H_4)/N \le 2589/4642 < 21/34$ & \texttt{proof-checked} & \codesm{RookFolnerSA4Tower.sa3_H4_strict_separation_from_sa2} \\
+Thm.~\ref{thm:higher-folner}(3) & $\SA_3(H_5)/N \le 7/10 < 52/73$; $\SA_3(H_6)/N \le 3/4 < 105/136$ & \texttt{proof-checked} & \codesm{SAFrontierExact.sa3_H5_strict_separation_from_sa2}, \codesm{sa3_H6_...} \\
+Thm.~\ref{thm:higher-folner}(4) & Five-tier tower $\SA_4 \le 3/8 < 8/21 \le \SA_3 \le 24/61 < 6/13 < 4/7 < 2/3$ & \texttt{proof-checked} & \codesm{RookFolnerTower.sa_five_tier_strict_tower_H3} \\
 Thm.~\ref{thm:finite-17} & $\SA_2^{\mathrm{full}}(H_3(N)) < N/2$ for all $N \ge 17$ & \texttt{proof-checked} & \codesm{SA2FullCerts.thm_5_13_unconditional} \\
 \bottomrule
 \end{tabular}}
@@ -379,12 +409,12 @@ $\mathcal{F}_d(L)$ & $d$-dimensional prime-power multiplicative F\o lner box $\p
 \subsection{Limitations and Threats to Validity}
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \textbf{Linear-programming scope only:} Sherali--Adams relaxations are linear-programming hierarchies and do not capture semidefinite (Sum-of-Squares / Lasserre) moment constraints, which require separate moment-matrix techniques.
-  \item \textbf{Round-$3$ gap remains open:} While Theorem~\ref{thm:higher-folner}(3) proves strict separation $\SA_3(H_3)/N \le 8/19 < 6/13$, a narrow interval $[8/21, 8/19] \approx [0.3810, 0.4211]$ still separates the rook lower bound $R(3, 3) = 8/21$ from our $3$D F\o lner upper bound $8/19$.
+  \item \textbf{Round-$3$ gaps remain open:} Theorem~\ref{thm:higher-folner}(3) proves strict separation $\limsup \SA_3(H_k)/N < R(k, 2)$ for all four consecutive lengths $k \in \{3, 4, 5, 6\}$, yet positive intervals remain between $R(k, 3)$ and our F\o lner upper bounds ($[8/21, 192/497]$ for $H_3$, $[39/73, 2589/4642]$ for $H_4$, $[136/209, 7/10]$ for $H_5$, and $[365/501, 3/4]$ for $H_6$).
   \item \textbf{Novelty and human review status:} No external human mathematician has yet refereed these proofs line by line. Comprehensive MathSciNet and zbMATH priority checks against all specialized LP-hierarchy literature remain pending (\texttt{priority: unverified} beyond the references cited).
 \end{enumerate}
 
 \begin{problem}[Exactness of the Rook-Placement Law]\label{prob:rook-exact}
-Does $\lim_{N\to\infty}\SA_r(H_k(N))/N = R(k, r)$ hold for \emph{all} $k \ge 3$ and $r \ge 1$---in particular, does $\lim_{N\to\infty}\SA_3(H_3(N))/N = 8/21$ and $\lim_{N\to\infty}\SA_2(H_6(N))/N = 105/136$?
+Does $\lim_{N\to\infty}\SA_r(H_k(N))/N = R(k, r)$ hold for \emph{all} $k \ge 3$ and $r \ge 1$? In particular, does exact equality hold for all $k \ge 11$ at Round~$2$, and at Round~$3$ for $k \in \{3, 4, 5, 6\}$ (values $8/21$, $39/73$, $136/209$, and $365/501$)?
 \end{problem}
 
 \section{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}\label{sec:disclosure}
@@ -395,7 +425,7 @@ Does $\lim_{N\to\infty}\SA_r(H_k(N))/N = R(k, r)$ hold for \emph{all} $k \ge 3$ 
 \textbf{Reproducibility \& Licensing:} All Lean sources and verification scripts are publicly archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0. To replay all theorems from a clean clone:
 \begin{quote}\footnotesize\ttfamily\raggedright
 cd lean \&\& lake build SheraliAdamsUniversal SAHierarchyExact SA2ExactLimit \textbackslash\\
-\quad SA2ExactSixThirteenths RookFolnerSA SA2FullCerts
+\quad SA2ExactSixThirteenths RookFolnerSA RookFolnerSAExt RookFolnerSA4Tower SAFrontierExact SA2ExactH8 SA2FullCerts
 \end{quote}
 
 \bibliographystyle{amsplain}

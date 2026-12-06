@@ -1,0 +1,209 @@
+{
+  "exact_cross_checks": {
+    "link1_binomial_t2_12": [
+      {
+        "t": 2,
+        "C_2t_t": 6,
+        "ratio_4t": 0.375
+      },
+      {
+        "t": 3,
+        "C_2t_t": 20,
+        "ratio_4t": 0.3125
+      },
+      {
+        "t": 4,
+        "C_2t_t": 70,
+        "ratio_4t": 0.2734375
+      },
+      {
+        "t": 5,
+        "C_2t_t": 252,
+        "ratio_4t": 0.24609375
+      },
+      {
+        "t": 6,
+        "C_2t_t": 924,
+        "ratio_4t": 0.2255859375
+      },
+      {
+        "t": 7,
+        "C_2t_t": 3432,
+        "ratio_4t": 0.20947265625
+      },
+      {
+        "t": 8,
+        "C_2t_t": 12870,
+        "ratio_4t": 0.196380615234375
+      },
+      {
+        "t": 9,
+        "C_2t_t": 48620,
+        "ratio_4t": 0.1854705810546875
+      },
+      {
+        "t": 10,
+        "C_2t_t": 184756,
+        "ratio_4t": 0.17619705200195312
+      },
+      {
+        "t": 11,
+        "C_2t_t": 705432,
+        "ratio_4t": 0.16818809509277344
+      },
+      {
+        "t": 12,
+        "C_2t_t": 2704156,
+        "ratio_4t": 0.1611802577972412
+      }
+    ],
+    "link2_sa_5tier_strict": [
+      [
+        "SA_4_lower",
+        "10/31"
+      ],
+      [
+        "SA_4_upper",
+        "3/8"
+      ],
+      [
+        "SA_3_lower",
+        "8/21"
+      ],
+      [
+        "SA_3_upper",
+        "24/61"
+      ],
+      [
+        "SA_2_exact",
+        "6/13"
+      ],
+      [
+        "SA_1_exact",
+        "4/7"
+      ],
+      [
+        "SA_0_exact",
+        "2/3"
+      ]
+    ],
+    "link2_rook_sa2": {
+      "H_3": "6/13",
+      "H_4": "21/34",
+      "H_5": "52/73",
+      "H_6": "105/136",
+      "H_7": "186/229"
+    },
+    "link2_h7_width": "1/3664",
+    "link3_z4pow4_pareto_profiles": 235,
+    "link3_z4pow4_case1_heavy_exact": 120,
+    "link3_z4pow4_case2_noheavy_exact": 128,
+    "link3_z4pow4_exact_alpha4": 128,
+    "link3_z4pow5_512_all_hyperplane_sat": false
+  },
+  "rct_b28_b32": {
+    "n_per_arm": 50,
+    "total_trials": 200,
+    "kruskal_wallis_H": 4.9482,
+    "kruskal_wallis_p": 0.175629,
+    "null_equivalence_supported": true,
+    "arms": {
+      "QRNG": {
+        "n": 50,
+        "mean": 90.46,
+        "sd": 9.7713,
+        "median": 87.5,
+        "iqr": 11.5,
+        "max": 116,
+        "min": 74,
+        "boot95_ci": [
+          87.92,
+          93.28
+        ]
+      },
+      "RDSEED": {
+        "n": 50,
+        "mean": 89.54,
+        "sd": 8.5814,
+        "median": 89.0,
+        "iqr": 12.5,
+        "max": 109,
+        "min": 71,
+        "boot95_ci": [
+          87.239,
+          91.86
+        ]
+      },
+      "MOONLAB_BORN": {
+        "n": 50,
+        "mean": 93.12,
+        "sd": 8.7076,
+        "median": 93.0,
+        "iqr": 10.75,
+        "max": 109,
+        "min": 78,
+        "boot95_ci": [
+          90.6395,
+          95.56
+        ]
+      },
+      "SPLITMIX64": {
+        "n": 50,
+        "mean": 91.42,
+        "sd": 9.515,
+        "median": 90.0,
+        "iqr": 9.75,
+        "max": 116,
+        "min": 73,
+        "boot95_ci": [
+          88.7795,
+          94.14
+        ]
+      }
+    },
+    "pairwise_mann_whitney_holm": [
+      {
+        "pair": "QRNG_vs_RDSEED",
+        "u_stat": 1271.5,
+        "p_raw": 0.884779,
+        "cliffs_delta": 0.0172,
+        "p_holm": 1.0
+      },
+      {
+        "pair": "QRNG_vs_MOONLAB_BORN",
+        "u_stat": 980.5,
+        "p_raw": 0.063406,
+        "cliffs_delta": -0.2156,
+        "p_holm": 0.317031
+      },
+      {
+        "pair": "QRNG_vs_SPLITMIX64",
+        "u_stat": 1127.5,
+        "p_raw": 0.399855,
+        "cliffs_delta": -0.098,
+        "p_holm": 1.0
+      },
+      {
+        "pair": "RDSEED_vs_MOONLAB_BORN",
+        "u_stat": 968.5,
+        "p_raw": 0.052512,
+        "cliffs_delta": -0.2252,
+        "p_holm": 0.315074
+      },
+      {
+        "pair": "RDSEED_vs_SPLITMIX64",
+        "u_stat": 1122.0,
+        "p_raw": 0.379058,
+        "cliffs_delta": -0.1024,
+        "p_holm": 1.0
+      },
+      {
+        "pair": "MOONLAB_BORN_vs_SPLITMIX64",
+        "u_stat": 1402.5,
+        "p_raw": 0.294237,
+        "cliffs_delta": 0.122,
+        "p_holm": 1.0
+      }
+    ]
+  }
+}

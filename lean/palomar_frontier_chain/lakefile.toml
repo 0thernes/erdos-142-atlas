@@ -1,0 +1,23 @@
+name = "palomar_frontier_chain"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "NonVacuity", "Falsify"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "erdos142-patched"
+path = ".."
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "Falsify"

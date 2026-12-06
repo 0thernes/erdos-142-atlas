@@ -270,6 +270,14 @@ In zero-Mathlib Lean~4.35.0 (\code{Lasserre3CyclicSOS.strict_L3_lt_L2_separation
 where the upper bound uses an exact integer degree-$6$ SoS dual over $B_0$ and $B_1$ (scaled integer cosine/sine tables) and the lower bound certifies the full non-symmetric $92 \times 92$ moment matrix $1000^2 W M_{92}(\mu_{13}) W = Q^\top Q + R$ with strict Gershgorin margin $\ge +2{,}923{,}515 > 0$. Independently, Safe Rust \texttt{i128} zero-float degree-$6$ duals certify $L_3^+(\Z_{11}) \le 4.000584$, $L_3^+(\Z_{23}) \le 6.025723$, and $L_3^+(\Z_{29}) \le 8.010331$ (with \texttt{f64} primal PSD check $\lambda_{\min} > 4 \times 10^{-7}$ indicating $6 < 6.007186 \le L_3^+(\Z_{23}) \le 6.025723 < 6.9218 = L_2^+(\Z_{23})$).
 \end{theorem}
 
+\subsection{Six-Kernel Lean Closure of $L_2^+(H_3(N)) \ge N/10$ and Inequality-Localized $H_4(N)$ PSD}
+
+Two companion six-kernel zero-Mathlib Lean~4.35.0 modules strengthen our Order-$2$ and all-level barriers directly inside Lean's kernel (audited in \code{VerifyV021Axioms.lean} and packaged in \code{lean/palomar_frontier_chain/}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Sharp Order-$2$ $N/10$ Barrier in Lean, \code{Lasserre2Sharp10.lean}, $3{,}978$ decls):} Theorem \codesm{lasserre2_sharp_10_all_N} promotes Proposition~\ref{prop:q7-tenth} from rational script verification to a full six-kernel Lean~4.35.0 proof: $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/10$ for every $N \in \N$ ($D = 60{,}000$, $7$-family physical-space SOS kernel \code{quadSOS10}, residual PSD margin $478 \ge 440$, non-vacuity \codesm{lasserre2_sharp_10_nonvacuity} at $N = 1000$).
+  \item \textup{(Inequality-Localized Order-$2$ PSD on $H_4(N)$ and All-Level $N/5$, \code{LasserreAllLevelBarrier.lean}, $3{,}084$ verified decls):} Beyond moment-matrix PSD $M_t(\mu) \succeq 0$ (\code{lasserre_all_level_linear_barrier}: $L_t^+(H_k(N)) \ge N/5$ for all $t \ge 2, k \ge 2t$, with sharp $2N/7$ on $H_4$, $4N/15$ on $H_6$, and $N/4$ on $H_8$), \code{lasserre2_H4_localized_psd} proves via an exact $8$-square pure-integer identity that every $4$-AP inequality localizing matrix $M_1((3 - x_{e_0} - x_{e_1} - x_{e_2} - x_{e_3})\mu)$ is positive semidefinite at density $2/7$ ($D = 2{,}401$).
+\end{enumerate}
+
 \section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
 
 \begin{table}[ht]
@@ -284,7 +292,8 @@ where the upper bound uses an exact integer degree-$6$ SoS dual over $B_0$ and $
 Claim & Statement Summary & Epistemic Label & Lean Module / Verifier \\
 \midrule
 Thm.~\ref{thm:q7-linear} & $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/16$ ($\forall N \in \N$) & \texttt{proof-checked} & \codesm{Lasserre2LinearBarrier.lasserre2_linear_barrier_all_N} \\
-Prop.~\ref{prop:q7-tenth} & $L_2^+(H_3(N)) \ge N/10$ ($52$ rational pts, $+62$ margin) & \texttt{computer-assisted} & \codesm{lab/q7_linear_l2/verify_q7_linear.py} \\
+Prop.~\ref{prop:q7-tenth} & $L_2^+(H_3(N)) \ge N/10$ ($\forall N \in \N$, $+60\%$ over $N/16$) & \texttt{proof-checked} & \codesm{Lasserre2Sharp10.lasserre2_sharp_10_all_N} (6 kernels) \\
+Sec.~\ref{sec:lasserre3} & Localized $M_1((3-\sum x_e)\mu) \succeq 0$ on $H_4(N)$ + $L_t^+(H_k) \ge N/5$ & \texttt{proof-checked} & \codesm{LasserreAllLevelBarrier.lasserre2_H4_localized_psd} \\
 Thm.~\ref{thm:higher-lasserre}(1) & $L_r^+(H_k(N)) \ge \frac{2}{7} N$ ($\forall r \ge 2, k \ge 2r, N$); $= N$ ($2r < k$) & \texttt{proof-checked} & \codesm{HigherOrderLasserreBarrier.lasserre_critical_two_sevenths_all_r_k} \\
 Thm.~\ref{thm:higher-lasserre}(2--3) & Bounded-codegree and $H_k(N)$ linear barrier ($\forall r \ge 1, k \ge r+2$) & \texttt{proof-checked} & \codesm{HigherOrderLasserreBarrier.bounded_codegree_lasserre_linear_barrier} \\
 Thm.~\ref{thm:higher-lasserre}(4) & Exact $\Theta(N)$ row-degree sharpness at $k = r + 1$ & \texttt{proof-checked} & \codesm{HigherOrderLasserreBarrier.pure_bernoulli_unbounded_degree_at_k_eq_r_plus_1} \\
@@ -318,7 +327,7 @@ $\capthree(\Z_p)$, $\AGL(1, \Z_p)$ & Max cyclic $3$-AP-free size in $\Z_p$ and a
 \FloatBarrier
 
 \subsection{Limitations, Threats to Validity, and Open Problems}
-(1) Theorems~\ref{thm:q7-linear} and~\ref{thm:higher-lasserre} unconditionally establish linear blindness across Order~$2$ on $H_3(N)$ and across \emph{all} levels $r \ge 1$ whenever $k \ge r + 2$, leaving open the exact sub-boundary regime $r \ge 3$ with $3 \le k \le r + 1$---most sharply degree-$6$ SoS on $3$-APs ($L_3(H_3(N))$) and $4$-APs ($L_3(H_4(N))$). (2) The universal bounded-codegree denominator $q(r, k, \Delta_2) = 2 + 8^r(r + r^2 \Delta_2 k + 1)^r$ is engineered for clean all-$(r, k, \Delta_2)$ kernel certification rather than optimal constants; tightening it for specific $(r, k)$ (and formalizing the $N/10$ rational line census inside Lean) remains future work. (3) Worldwide priority beyond Lasserre~\cite{Lasserre2001} and Laurent~\cite{Laurent2003} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}), and no external human mathematician has yet peer-reviewed these proofs.
+(1) Theorems~\ref{thm:q7-linear} and~\ref{thm:higher-lasserre} (together with \code{Lasserre2Sharp10} and \code{LasserreAllLevelBarrier}) unconditionally establish linear blindness across Order~$2$ on $H_3(N)$ up to $N/10$, inequality-localized Order-$2$ PSD on $H_4(N)$, and across \emph{all} levels $r \ge 1$ whenever $k \ge r + 2$, leaving open the exact sub-boundary regime $r \ge 3$ with $3 \le k \le r + 1$---most sharply degree-$6$ SoS on $3$-APs ($L_3(H_3(N))$) and $4$-APs ($L_3(H_4(N))$). (2) The universal bounded-codegree denominator $q(r, k, \Delta_2) = 2 + 8^r(r + r^2 \Delta_2 k + 1)^r$ is engineered for clean all-$(r, k, \Delta_2)$ kernel certification rather than optimal constants; tightening it for specific $(r, k)$ and extending inequality-localized PSD to $r \ge 3$ remains future work. (3) Worldwide priority beyond Lasserre~\cite{Lasserre2001} and Laurent~\cite{Laurent2003} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}), and no external human mathematician has yet peer-reviewed these proofs.
 
 \begin{problem}[Sub-Boundary Higher-Order SoS Scaling and Exact Order-$2$ Limit]\label{prob:l3-linear}
 Determine the exact limiting Order-$2$ Lasserre density $\lim_{N\to\infty} L_2(H_3(N))/N \in [1/10, 0.3844]$, and decide whether Order-$3$ Lasserre (degree-$6$ SoS) at $k \le r + 1$ satisfies $L_3(H_3(N)) = \Omega(N)$ or $L_3(H_3(N)) = o(N)$ (and similarly for $L_3(H_4(N))$).

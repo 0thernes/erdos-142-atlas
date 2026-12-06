@@ -1,0 +1,69 @@
+=== 6-KERNEL INDEPENDENT AUDIT: v0.21.0 INTERLOCKED FRONTIER CHAIN ===
+Toolchain: C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin
+Modules: 6 | Headline theorems: 40
+[0. lake build (6 modules + VerifyV021Axioms)] rc=0 (1.41s)
+[1. VerifyV021Axioms.lean] audited=40/40 forbidden=0 zero_Classical_choice=7 (3.25s)
+
+=== 6-Kernel Verification: LasserreAllLevelBarrier (8 headline theorems) ===
+  [Kernel 1: lean -DwarningAsError=true] rc=0 (11.86s)
+  [Kernel 2: leanchecker] rc=0 (14.14s)
+  [Kernel 3: leanchecker-paranoid] rc=0 (19.01s)
+  [Export: leanexport] rc=0 bytes=20,782,492 (4.37s)
+  [Kernel 4: con-leche --verified] rc=0 (2.54s) con-leche: accepted 3084 declarations (--verified)
+  [Kernel 5: con-ron --verified] rc=0 (1.77s) con-ron: accepted 3084 declarations (--verified)
+  [Kernel 6: nanoda_bin] rc=0 (6.80s) 
+
+=== 6-Kernel Verification: Lasserre2Sharp10 (3 headline theorems) ===
+  [Kernel 1: lean -DwarningAsError=true] rc=0 (37.81s)
+  [Kernel 2: leanchecker] rc=0 (27.83s)
+  [Kernel 3: leanchecker-paranoid] rc=0 (33.92s)
+  [Export: leanexport] rc=0 bytes=41,431,946 (9.73s)
+  [Kernel 4: con-leche --verified] rc=0 (7.59s) con-leche: accepted 3978 declarations (--verified)
+  [Kernel 5: con-ron --verified] rc=0 (5.10s) con-ron: accepted 3978 declarations (--verified)
+  [Kernel 6: nanoda_bin] rc=0 (40.00s) 
+
+=== 6-Kernel Verification: RookFolnerTower (4 headline theorems) ===
+  [Kernel 1: lean -DwarningAsError=true] rc=0 (23.72s)
+  [Kernel 2: leanchecker] rc=0 (28.68s)
+  [Kernel 3: leanchecker-paranoid] rc=0 (30.34s)
+  [Export: leanexport] rc=0 bytes=15,010,176 (4.43s)
+  [Kernel 4: con-leche --verified] rc=0 (18.85s) con-leche: accepted 2715 declarations (--verified)
+  [Kernel 5: con-ron --verified] rc=0 (9.60s) con-ron: accepted 2715 declarations (--verified)
+  [Kernel 6: nanoda_bin] rc=0 (17.21s) 
+
+=== 6-Kernel Verification: Z4SurplusCollapse (9 headline theorems) ===
+  [Kernel 1: lean -DwarningAsError=true] rc=0 (9.83s)
+  [Kernel 2: leanchecker] rc=0 (9.56s)
+  [Kernel 3: leanchecker-paranoid] rc=0 (11.88s)
+  [Export: leanexport] rc=0 bytes=18,009,749 (4.79s)
+  [Kernel 4: con-leche --verified] rc=0 (7.82s) con-leche: accepted 3299 declarations (--verified)
+  [Kernel 5: con-ron --verified] rc=0 (3.15s) con-ron: accepted 3299 declarations (--verified)
+  [Kernel 6: nanoda_bin] rc=0 (8.31s) 
+
+=== 6-Kernel Verification: SabatiniNilpotentBridge (10 headline theorems) ===
+  [Kernel 1: lean -DwarningAsError=true] rc=0 (48.58s)
+  [Kernel 2: leanchecker] rc=0 (51.39s)
+  [Kernel 3: leanchecker-paranoid] rc=0 (60.27s)
+  [Export: leanexport] rc=0 bytes=17,426,938 (3.98s)
+  [Kernel 4: con-leche --verified] rc=0 (19.38s) con-leche: accepted 3253 declarations (--verified)
+  [Kernel 5: con-ron --verified] rc=0 (9.67s) con-ron: accepted 3253 declarations (--verified)
+  [Kernel 6: nanoda_bin] rc=0 (40.21s) 
+
+=== 6-Kernel Verification: CyclicSaturationSqrt (6 headline theorems) ===
+  [Kernel 1: lean -DwarningAsError=true] rc=0 (72.57s)
+  [Kernel 2: leanchecker] rc=0 (40.65s)
+  [Kernel 3: leanchecker-paranoid] rc=0 (52.09s)
+  [Export: leanexport] rc=0 bytes=12,652,317 (5.01s)
+  [Kernel 4: con-leche --verified] rc=0 (40.44s) con-leche: accepted 2332 declarations (--verified)
+  [Kernel 5: con-ron --verified] rc=0 (15.21s) con-ron: accepted 2332 declarations (--verified)
+  [Kernel 6: nanoda_bin] rc=0 (18.02s) 
+
+=== Umbrella --fresh Full-Stdlib Replay: VerifyV021Axioms ===
+  [leanchecker --fresh VerifyV021Axioms] rc=0 (364.00s)
+  [leanchecker-paranoid --fresh VerifyV021Axioms] rc=0 (328.06s)
+
+=== Live Negative Tamper Rejection Controls ===
+  [Tamper 1: sorry under -DwarningAsError=true] REJECTED rc=1 (4.02s)
+  [Tamper 2: wrong proof 2+2=5] REJECTED rc=1 (4.53s)
+
+SIX_KERNEL_V021_AUDIT_ALL_PASS

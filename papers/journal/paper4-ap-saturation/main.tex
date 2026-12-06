@@ -228,6 +228,14 @@ Using totalizer SAT/UNSAT encodings in CaDiCaL~1.9.5 (\code{lab/higher_lasserre_
 \end{itemize}
 \end{proposition}
 
+\begin{theorem}[All-$m$ Cyclic $3$-AP Saturation and Unified $k=3$ versus $k \ge 4$ Dichotomy]\label{thm:cn2026}
+In six-kernel zero-Mathlib Lean~4.35.0 (\code{CyclicSaturationSqrt.lean}, $2{,}332$ declarations verified across \code{con-leche}, \code{con-ron}, and \code{nanoda_bin}, formalizing~\cite[Theorem~1.2]{CsajbokNagy2026} and uniting it with Theorem~\ref{thm:energy}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textup{(\code{csajbok_nagy_all_m}):} For \emph{every} integer $m \ge 1$, there exists an inclusion-maximal (complete) $3$-AP-free subset $A \subseteq \Z/m\Z$ satisfying $|A|^2 < 4m$. For all $m \ge 81$ (\code{cyclic_complete_3ap_free_ge_81}), adaptive-radix binary subset sums with weights $2S_k + 1 \le w_k \le 3S_k + 1$ avoid all wraparound and cover $\Z/m\Z$ via $2A - A$ (with the exact predecessor gap $S \le 5 \lor 10 \le S$ discharged inside \code{exists_valid_weights}); $1 \le m \le 80$ are discharged by $80$ explicit kernel-checked witnesses.
+  \item \textup{(\code{saturation_k3_vs_k_ge_4_dichotomy}, \code{neg_control_incomplete_rejected}):} In one unified theorem, the cyclic $k=3$ bound $|A| < 2\sqrt{m}$ holds for all $m \ge 1$, whereas every maximal $k$-AP-free set for $k \ge 4$ obeys $(N - |A|)^2 \le 16|A|\max(E_{1,1}(A), E_{2,1}(A))$, together with the negative control $\neg\,\mathrm{IsComplete3APFreeMod}\ 3\ [0]$.
+\end{enumerate}
+\end{theorem}
+
 \begin{table}[ht]
 \centering
 \caption{Exact $5$-AP saturation census $s_5(1\text{--}42)$ and $6$-AP saturation census $s_6(1\text{--}35)$ (\texttt{s5\_s6\_exact\_censuses.json}; boldface marks length-$3$/$4$ plateaus; $^\dagger$Lean-verified endpoint maximal witnesses).}
@@ -269,6 +277,7 @@ Thm.~\ref{thm:prime-k} & $s_p(p^t) \le (p-1)^t$ ($\forall$ prime $p \ge 3$); $b 
 Thm.~\ref{thm:s4}(1--2) & Exact $s_4(1\text{--}22)$ (\code{LeanLRAT}); witnesses $23\text{--}46$ & \texttt{proof-checked} & \codesm{SaturationK4Exact} \\
 Thm.~\ref{thm:s4}(3) & Lower bounds $s_4(23\text{--}33)$ (Zig LRAT) and $34\text{--}46$ (SAT) & \texttt{computer-assisted} & \codesm{verify_s4.zig}; CaDiCaL~2.1.2 \\
 Prop.~\ref{prop:s5s6} & Exact $s_5(1\text{--}42)$, $s_6(1\text{--}35)$; Lean witnesses $s_5(42) \le 18, s_6(35) \le 20$ & \texttt{computer-assisted} / \texttt{proof-checked} & \codesm{HigherKSaturation.s5_42_upper_18}, \codesm{s6_35_upper_20} \\
+Thm.~\ref{thm:cn2026} & All-$m$ cyclic $3$-AP $|A|^2 < 4m$ + $k \ge 4$ energy dichotomy & \texttt{proof-checked} & \codesm{CyclicSaturationSqrt.saturation_k3_vs_k_ge_4_dichotomy} \\
 \bottomrule
 \end{tabular}}
 \end{table}

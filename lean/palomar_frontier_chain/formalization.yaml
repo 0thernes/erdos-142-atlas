@@ -1,0 +1,35 @@
+schema_version: "1.0"
+package_id: "0thernes-erdos142-v021-interlocked-frontier-chain"
+title: "Interlocked v0.21.0 Erdős #142 Frontier Chain: All-Level & Sharp-N/10 Lasserre Barriers, Five-Tier Sherali–Adams Tower, Exponential (ℤ/4ℤ)^n Surplus Collapse, Sabatini Nilpotent Bridge, and All-m Cyclic 3-AP Saturation"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_module: "Challenge"
+solution_module: "Solution"
+non_vacuity_module: "NonVacuity"
+axioms_allowed:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+verification_kernels:
+  - "lean 4.35.0 (-DwarningAsError=true)"
+  - "leanchecker (+ --fresh VerifyV021Axioms)"
+  - "leanchecker-paranoid (+ --fresh VerifyV021Axioms)"
+  - "con-leche --verified (3084 + 3978 + 2715 + 3299 + 3253 + 2332 decls)"
+  - "con-ron --verified (3084 + 3978 + 2715 + 3299 + 3253 + 2332 decls)"
+  - "nanoda_bin (unpermitted_axiom_hard_error=true)"
+epistemic_scope:
+  proves_erdos_142: false
+  status_of_erdos_142: "OPEN"
+  what_is_proved:
+    - "All-level non-negative Lasserre barrier L_t^+(H_k(N)) >= N/5 for all t >= 2, k >= 2t, N, plus inequality-localized PSD M_1((3 - sum x_e) mu) >= 0 on H_4(N)"
+    - "Sharp Order-2 Lasserre barrier L_2^+(H_3(N)) >= N/10 for all N (+60% sharpening of N/16)"
+    - "Exact lim SA_2(H_6(N))/N = 105/136, tight SA_2(H_7) in [186/229, 13/16], tightened SA_3(H_3) in [8/21, 24/61], and unconditional 5-tier strict Sherali-Adams separation tower on H_3(N)"
+    - "Exponential (Z/4Z)^n surplus collapse alpha_4((Z/4Z)^n) <= 2^(2n-1) + n + 1 for all n >= 2, plus record order-256 lower witness 128 and bracket [128, 133]"
+    - "Sabatini 2026 Lemma 2.1 (all k, G, H) & Lemma 3.2 (all odd-order class-2 nilpotent groups via Baer abelianization), exact alpha_3(Heis(3)) = alpha_3(F_3^3) = 9, and exponent-4 H_0 obstruction on Twist2 & extraspecial 2-groups"
+    - "Csajbok-Nagy 2026 Theorem 1.2 for EVERY m >= 1 (|A|^2 < 4m) unified with k >= 4 additive-energy saturation lower bound"
