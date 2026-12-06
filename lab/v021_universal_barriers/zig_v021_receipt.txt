@@ -1,0 +1,6 @@
+=== ZIG 0.17.0 + x86-64 INLINE ASM (popcntq/tzcntq) INDEPENDENT VERIFIER (v0.21.0) ===
+[PASS] LINK 1 (Zig+ASM): Z_4^4 crystal |S|=128 (tamper_129_rej=true); F_2^4 cover 3072/3072; LRAT4 (177v,638c,3108s,tamper_rej=true); LRAT5 (992v,3193c,980s,tamper_rej=true)
+[PASS] LINK 2 (Zig i128): L_2^+(H_3(N)) >= N/10 census |pts|=52, diag=478, sum_off=416 (margin=+62)
+[PASS] LINK 3 (Zig i128): SA_2(H_6)=105/136, SA_2(H_8)=301/358, 4-level strict chain 12432/33491 < 8/21 < 188/487 < 6/13 < 4/7 PASS
+[PASS] LINK 4 (Zig + x86-64 popcntq/tzcntq ASM): Strict AE k=4 AF (10:AV,11:ENF,12:AV,13:ENF,14:AV,15:ENF,16:ENF) & EF (11:AV..16:ENF) ALL VERIFIED FROM SCRATCH!
+ALL 4 LINKS VERIFIED IN ZIG 0.17.0 + x86-64 INLINE ASM!

@@ -5,8 +5,8 @@ import Lasserre2LinearBarrier
 # Sharp Unconditional Order-2 Lasserre Linear Barrier on `H_3(N)`: `L_2^+(H_3(N)) ≥ N / 10` (`Q7` SDP Half)
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
-Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, strictly constructive
-(`#print axioms` strictly within `[propext, Quot.sound]`, zero `Classical.choice`!) Lean 4.35.0
+Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, strictly standard axioms
+(`#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`; tamper control `[propext, Quot.sound]`) Lean 4.35.0
 formalization sharpening `Lasserre2LinearBarrier` (`N / 16`, `+60%` improvement!) directly on the
 exact `Lasserre2Cert.FeasibleL2` model for **every** `N : Nat`:
 

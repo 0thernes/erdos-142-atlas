@@ -1,0 +1,346 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Exact Progression-Free Phase Transitions in (Z/4Z)n, Sharp Lasserre and Sherali-Adams Barriers, and Pure-GMP Misere 4-AP Closure}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Exact $(\Z/4\Z)^n$ Phase Transitions, Optimization Barriers, and Mis\`{e}re $4$-AP Closure]{Exact Progression-Free Phase Transitions in $(\Z/4\Z)^n$, Sharp Lasserre and Four-Level Sherali--Adams Barriers, and Pure-GMP Mis\`{e}re $4$-AP Closure}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 formalizations ($29$~audited headline theorems across $17$~source files in $5$~headline modules), multi-kernel receipts, and clean-room Safe Rust, Zig~0.17.0, ISO~C11, and Eshkol~v1.3.6 verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 05D10, 11B25; Secondary 20K01, 90C05, 90C22, 91A46, 68V15}
+\keywords{arithmetic progressions, finite abelian groups, Hadamard rank, LRAT certificates, Sherali--Adams hierarchy, Lasserre hierarchy, Avoider--Enforcer games, Lean~4}
+
+\begin{abstract}
+We establish four structurally linked, zero-Mathlib Lean~4.35.0 formalizations spanning finite-group progression-free caps, semidefinite and linear-programming proof complexity, and mis\`{e}re positional games on arithmetic progressions. All $29$~headline theorems are independently checked across multiple Lean~4 kernels (\codesm{lean 4.35.0}, \codesm{leanchecker}, \codesm{leanchecker-paranoid}, \codesm{con-leche}, and \codesm{con-ron} passing on all $5$~modules, plus \codesm{nanoda_bin} passing on \codesm{Z4HadamardRankCollapse}, \codesm{Lasserre2SharpN10}, and standalone \codesm{palomar_z4_hadamard}) with zero \code{sorry}, zero \code{native_decide}, strictly standard axioms, and live negative tamper rejection, corroborated by clean-room Safe Rust, Zig~0.17.0 (with x86-64 inline \code{popcntq}/\code{tzcntq} assembly), ISO~C11, and compiled Eshkol automatic-differentiation verifiers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Exact Three-Phase Transition in $(\Z/4\Z)^n$ (\textup{\texttt{proof-checked}}):} Closing the open interval $\alpha_4((\Z/4\Z)^4) \in [128, 133]$ inside the Lean kernel, we prove $\alpha_4((\Z/4\Z)^4) = 128 = |G|/2$ (\codesm{Z4Pow4Exact128.exact_Z4Pow4_128}) and \emph{uniform half-fiber rigidity}: every $128$-element $4$-AP-free subset places exactly $8$~elements in every squaring fiber (\codesm{z4Pow4_uniform_half_fiber_rigidity}). For $n = 5$ (order $1{,}024$), a pure-RUP LRAT proof rules out all $512$-element all-half-cube configurations (\codesm{z4Pow5_no_all_half_cube}). For \emph{every} $n \ge 8$, an $\F_2$-biorthogonal Hadamard rank bound breaks half density by an exponentially growing deficit: $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1} - (2^{n-1} - (n+1)^2 - 1) < |G|/2$ (\codesm{z4Pow_sub_half_collapse_all_ge_8}).
+  \item \textbf{Sharp Order-$2$ Lasserre $N/10$ Barrier and Phase Boundary (\textup{\texttt{proof-checked}}):} Auditing \codesm{Lasserre2SharpN10} ($L_2^+(H_3(N)) \ge N/10$ for all $N \in \N$ via a $52$-point exact rational census at $D = 60{,}000$, margin $+62$), exact higher-order AD locates the critical diagonal-dominance boundary at $p_{\mathrm{crit}} = 0.10719321161055217$ (zero residual).
+  \item \textbf{Tightest $\mathrm{SA}_3(H_3)$ Window and Four-Level Chain (\textup{\texttt{proof-checked}}):} Via Rook-Placement F\o lner duality (\codesm{RookFolnerFourLevel.lean}), we prove exact zero-gap limits $\mathrm{SA}_2(H_6)/N \to 105/136$ and $\mathrm{SA}_2(H_8)/N \to 301/358$, sharpen $\mathrm{SA}_3(H_3)$ to $[8/21, 188/487]$ ($[0.380952, 0.386037]$, width $0.005085$, contracting $24/61$ by $59.3\%$ and beating $192/497$), and prove the four-level strict chain $\mathrm{SA}_4(H_3) \le 3/8 < \allowbreak 8/21 \le \mathrm{SA}_3(H_3) \le 188/487 < \allowbreak 6/13 = \mathrm{SA}_2(H_3) < \allowbreak 4/7 = \mathrm{SA}_1(H_3)$.
+  \item \textbf{Pure-GMP Kummer-Carry Strict $4$-AP Closure (\textup{\texttt{proof-checked}}):} Replacing bitwise kernel reductions and mutable tries with Kummer's binary-carry identity $\mathrm{pop}(a) + \mathrm{pop}(b) = \mathrm{pop}(a+b)$ if and only if $(a \mathbin{\&} b) = 0$ over a static read-only $8$-shard radix table (\codesm{AvoiderEnforcerK4Lockin.lean}), we compress the $N = 16$ winning DAG by $48\%$ to $26{,}214$ fused steps and unconditionally discharge the all-$N$ strict $4$-AP Avoider--Enforcer classification.
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on the asymptotic formula for $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Chain Architecture, and Epistemic Scope}\label{sec:intro}
+
+By the theorems of Roth~\cite{Roth1953} and Szemer\'{e}di~\cite{Szemeredi1975}, resolving the conjecture of Erd\H{o}s and Tur\'{a}n~\cite{ErdosTuran1936}, the largest $k$-term arithmetic progression ($k$-AP)-free subset $r_k(N)$ of $[0, N) = \{0, 1, \dots, N-1\}$ satisfies $r_k(N) = o(N)$ for every fixed $k \ge 3$. Quantitative upper bounds for $k = 3$ progressed from Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023} to Raghavan's unrefereed preprint bound $r_3(N) \le N \exp(-c(\log N / \log\log N)^{1/6})$~\cite{Raghavan2026}, while lower bounds progressed from Behrend~\cite{Behrend1946} to Elsholtz--Roth's unrefereed preprint bound $r_3(N) \ge N \exp(-(C'+o(1))\sqrt{\log N})$ with $C' < 2.17035$~\cite{ElsholtzRoth2026}.
+
+Rather than attacking the still-open asymptotic formula of Erd\H{o}s Problem~\#142 directly, this work closes four interlocking structural and proof-complexity frontiers governing \emph{exact progression-free thresholds} across finite abelian groups, convex relaxation hierarchies, and positional games:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Link~1 (Finite-Group Cap Geometry, Section~\ref{sec:z4}):} Moving from $\F_3^n$~\cite{EllenbergGijswijt2017} to exponent-$4$ groups $(\Z/4\Z)^n$~\cite{ElsholtzPach2020}, where $4$-APs couple distinct squaring fibers through XOR differences in $\F_2^n$, we prove a sharp \emph{three-phase transition} around half density $|G|/2 = 2^{2n-1}$: exact super-half maxima at $n \in \{1, 2, 3\}$ ($3, 10, 36$), exact critical equilibrium $\alpha_4((\Z/4\Z)^4) = 128 = |G|/2$ with uniform $8$-fiber rigidity, non-existence of all-half-cube $512$-configurations in $(\Z/4\Z)^5$, and unconditional exponentially growing sub-half collapse for every $n \ge 8$.
+  \item \textbf{Link~2 (Semidefinite Proof Complexity, Section~\ref{sec:lasserre}):} On $3$-AP hypergraphs $H_3(N)$, the Order-$2$ nonnegative Lasserre / Sum-of-Squares relaxation~\cite{Lasserre2001,Laurent2003} satisfies $L_2^+(H_3(N)) \ge N/10$ for every $N \in \N$, sitting strictly inside the exact diagonal-dominance boundary $p_{\mathrm{crit}} \approx 0.107193$ discovered via higher-order automatic differentiation.
+  \item \textbf{Link~3 (Linear-Programming Hierarchy Duality, Section~\ref{sec:sa}):} On $k$-AP hypergraphs $H_k(N)$, Rook-Placement F\o lner duality in the Sherali--Adams hierarchy~\cite{SheraliAdams1990} pins down exact zero-gap Round-$2$ limits for $k = 6$ ($105/136$) and $k = 8$ ($301/358$), tightens $\mathrm{SA}_3(H_3)$ to $[8/21, 188/487]$, and establishes an unconditional four-level strict separation tower on $H_3$.
+  \item \textbf{Link~4 (Mis\`{e}re Positional Games and Kernel Engineering, Section~\ref{sec:ae}):} Strict mis\`{e}re $4$-AP Avoider--Enforcer games~\cite{HefetzKrivelevichStojakovicSzabo2010} lock in at $N = 16$; we engineer a pure-GMP Kummer-carry static-table Lean~4 kernel architecture that compresses the certificate to $26{,}214$ fused steps and discharges all $N \in \N$ unconditionally.
+\end{itemize}
+
+\emph{Explicit epistemic scope and prior-art boundary:} Erd\H{o}s Problem~\#142 remains open, and no external human peer review has been completed. Prior atlas work established $128 \le \alpha_4((\Z/4\Z)^4) \le 133$ in Lean~4 (\code{Z4SurplusCollapse.lean}, \code{Z4ExponentialDrop.lean}) with an external Pareto-MILP upper bound and external CaDiCaL $(\Z/4\Z)^5$ check; Link~1 discharges both inside the Lean kernel via LRAT~\cite{CruzFilipe2017} and adds the new uniform half-fiber rigidity theorem plus the universal $n \ge 8$ Hadamard rank collapse. Link~2 audits \code{Lasserre2SharpN10.lean} (previously committed to the repository) across five kernels and adds exact AD critical-boundary analysis. Link~3 strictly tightens prior $\mathrm{SA}_3(H_3)$ bounds ($24/61$ and $192/497$) to $188/487$ while unifying $\mathrm{SA}_2(H_6)$, $\mathrm{SA}_2(H_8)$, and the four-level strict chain. Link~4 provides an independent, $48\%$-more-compact pure-GMP static-table Lean~4 proof of the $N = 16$ strict $4$-AP closure alongside a from-scratch Zig~0.17.0 + x86-64 assembly solver. Exploratory quantum-simulator diagnostics (Section~\ref{sec:quantum}) are strictly quarantined from the deductive proofs.
+
+\section{Link 1: Exact Three-Phase Transition in \texorpdfstring{$(\Z/4\Z)^n$}{(Z/4Z)\textasciicircum n}}\label{sec:z4}
+
+Write every element of $G_n = (\Z/4\Z)^n$ uniquely as $x = (c, v) \in \F_2^n \times \F_2^n$ representing $c + 2v \pmod 4$, where the projection $x \mapsto c$ indexes the $2^n$ cosets (\emph{fibers}) of $2 G_n \cong \F_2^n$. For $S \subseteq G_n$, denote its $c$-th fiber by $S_c = \{v \in \F_2^n : (c, v) \in S\}$. In $G_n$, a nontrivial $4$-term arithmetic progression $(a, a+g, a+2g, a+3g)$ has four distinct terms if and only if $g$ has order~$4$, i.e., $g = (d, w)$ with $d \neq 0 \in \F_2^n$. Since $2g = (0, d)$, the four terms split into two parallel XOR-$d$ pairs lying in the distinct fibers $c_1 = c$ and $c_2 = c \oplus d$. Consequently, $S \subseteq G_n$ is $4$-distinct-AP-free if and only if for every pair of distinct fibers $c_1 \neq c_2 \in \F_2^n$, setting $d = c_1 \oplus c_2 \neq 0$, at least one of $S_{c_1}$ or $S_{c_2}$ \emph{avoids direction $d$} (contains no pair $\{v, v \oplus d\}$). Let $\alpha_4(G_n)$ denote the maximum cardinality of a $4$-distinct-AP-free subset of $G_n$.
+
+\subsection{Universal $\F_2$-Biorthogonal Rank Collapse for All $n \ge 8$}
+
+If a fiber $A \subseteq \F_2^n$ avoids any nonzero direction $d$, the involutive pairing $v \leftrightarrow v \oplus d$ forces $|A| \le 2^{n-1}$. Equality $|A| = 2^{n-1}$ imposes a rigid affine constraint on all directions avoided by~$A$.
+
+\begin{lemma}[Half-Fiber Hyperplane Cover]\label{lem:half-hyperplane}
+Let $n \ge 1$ and $A \subseteq \F_2^n$ satisfy $|A| = 2^{n-1}$. Then (\codesm{Z4HadamardRankCollapse.half_slice_avoids_in_hyperplane}) there exists a dual functional $\lambda \in \F_2^n$ such that every direction $d \in \F_2^n$ avoided by $A$ satisfies $\langle \lambda, d \rangle = 1$ over $\F_2$.
+\end{lemma}
+
+\begin{proof}[Proof structure (machine-checked)]
+If $A$ avoids no direction, $\lambda = 0$ is vacuous. Otherwise pick $d_0$ avoided by $A$. Because $|A| = 2^{n-1}$, avoiding $d$ is equivalent to $A(v \oplus d) = \neg A(v)$ for all $v \in \F_2^n$. Hence the translation stabilizer $V = \{s \in \F_2^n : \forall v,\ A(v \oplus s) = A(v)\}$ is an $\F_2$-subspace not containing $d_0$, and $d \oplus d_0 \in V$ for every avoided direction $d$. Constructive induction on dimension $n$ yields a separating functional $\lambda \in \F_2^n$ with $\langle \lambda, V \rangle = \{0\}$ and $\langle \lambda, d_0 \rangle = 1$, forcing $\langle \lambda, d \rangle = 1$ on all avoided directions.
+\end{proof}
+
+\begin{theorem}[Biorthogonal $\F_2$-Hadamard Rank Bound]\label{thm:hadamard-bound}
+Let $u_1, \dots, u_m \in \F_2^n$ and $\lambda_1, \dots, \lambda_m \in \F_2^n$ satisfy the asymmetric separation condition
+\[
+  \forall\, i \neq j,\qquad \langle \lambda_i, u_i \oplus u_j \rangle = 1 \;\;\lor\;\; \langle \lambda_j, u_i \oplus u_j \rangle = 1 \quad\text{in }\F_2.
+\]
+Then $m \le (n + 1)^2$ (\codesm{Z4HadamardRankCollapse.hadamard_rank_cover_bound}).
+\end{theorem}
+
+\begin{proof}[Proof structure (machine-checked)]
+Define the $m \times m$ matrix $M_{i,j} = (1 - \langle \lambda_i, u_i \oplus u_j \rangle)(1 - \langle \lambda_j, u_i \oplus u_j \rangle) \in \F_2$. On the diagonal $M_{i,i} = 1$, while for $i \neq j$ the separation condition forces $M_{i,j} = 0$; hence $M = I_m$ has full rank $m$. On the other hand, expanding $1 - \langle \lambda_i, u_i \oplus u_j \rangle = (1 \oplus \langle \lambda_i, u_i \rangle) \oplus \sum_{t=0}^{n-1} (\lambda_i)_t (u_j)_t$ expresses $M$ as the entrywise Hadamard product of two rank-$(n+1)$ matrices over $\F_2$, so $M_{i,j} = \langle \Phi(i), \Psi(j) \rangle_{\F_2}$ for explicit feature maps $\Phi, \Psi \colon [m] \to \F_2^{(n+1)^2}$. A direct finite-pigeonhole argument over $\F_2$ (\code{biorthogonal_f2_bound}: if $m > D$, then $2^m > 2^D$ forces two distinct subsets of $\{v_0, \dots, v_{m-1}\}$ to share the same XOR sum, yielding a nonzero mask $M$ with $\bigoplus_{i \in M} v_i = 0$; pairing with $w_k$ for any $k \in M$ yields $1 = 0$) proves $m \le (n+1)^2$.
+\end{proof}
+
+\begin{theorem}[Universal Sub-Half Collapse for All $n \ge 8$]\label{thm:z4-subhalf}
+For every integer $n \ge 8$ and every $4$-AP-free subset $S \subseteq (\Z/4\Z)^n$ (\codesm{Z4HadamardRankCollapse.z4Pow_sub_half_collapse_all_ge_8}),
+\[
+  |S| \;\le\; 2^{2n-1} - \bigl(2^{n-1} - (n+1)^2 - 1\bigr) \;<\; 2^{2n-1} \;=\; \frac{|G_n|}{2}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof structure (machine-checked)]
+Partition the $2^n$ fibers into heavy ($|S_c| > 2^{n-1}$, count $n_H$), exact-half ($|S_c| = 2^{n-1}$, count $n_E$), and small ($|S_c| \le 2^{n-1} - 1$, count $n_S$). At most one fiber can be heavy ($n_H \le 1$), since any two heavy fibers avoid no nonzero direction and violate the cross-fiber condition. By Lemma~\ref{lem:half-hyperplane} and Theorem~\ref{thm:hadamard-bound}, $n_E \le (n+1)^2$. Therefore $n_S = 2^n - n_H - n_E \ge 2^n - 1 - (n+1)^2$, and summing $|S_c| \le 2^n$ on heavy, $2^{n-1}$ on exact-half, and $2^{n-1} - 1$ on small fibers yields $|S| + n_S \le (2^n + n_H) 2^{n-1} \le 2^{2n-1} + 2^{n-1}$, whence $|S| \le 2^{2n-1} - (2^{n-1} - (n+1)^2 - 1)$. Induction proves $(n+1)^2 + 1 < 2^{n-1}$ for all $n \ge 8$ (\code{sq_succ_lt_pow_pred}), making the deficit strictly positive and exponentially growing.
+\end{proof}
+
+\subsection{Exact Closure $\alpha_4((\Z/4\Z)^4) = 128$, Uniform Rigidity, and $(\Z/4\Z)^5$ All-Half UNSAT}
+
+At $n = 4$, $(n+1)^2 = 25 > 16$, so the asymptotic Hadamard bound alone does not pin down $\alpha_4((\Z/4\Z)^4)$. We close $n = 4$ exactly and prove the $n = 5$ half-cube obstruction directly inside the Lean~4 kernel by combining $\mathrm{GL}(n, \F_2)$ orbit pullback with pure-RUP LRAT verification~\cite{CruzFilipe2017}.
+
+\begin{theorem}[Exact $\alpha_4((\Z/4\Z)^4) = 128$ and Uniform Half-Fiber Rigidity]\label{thm:z4-128}
+In $G_4 = (\Z/4\Z)^4$ (order $256$, proved in \codesm{Z4Pow4Exact128.lean}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Exact optimum:} $\alpha_4((\Z/4\Z)^4) = 128 = |G_4|/2$ (\codesm{exact_Z4Pow4_128}). The lower bound (\codesm{lower_Z4Pow4_128}) is attained by the explicit $16$-fiber half-cube crystal $S^* = \{(c, v) : \langle \lambda^*(c), v \rangle = 0\}$ with $\lambda^* = (11,11,9,9,13,13,7,7,5,5,3,3,1,1,15,15)$.
+  \item \textbf{Heavy-fiber strict gap:} Any $4$-AP-free subset $S \subseteq G_4$ having at least one fiber of size $\ge 9$ satisfies $|S| \le 124 < 128$ (\codesm{z4Pow4_heavy_fiber_le_124}).
+  \item \textbf{Uniform half-fiber rigidity:} Every $4$-AP-free subset $S \subseteq G_4$ of maximum size $|S| = 128$ satisfies $|S_c| = 8$ for \emph{all} $16$~fibers $c \in \F_2^4$ (\codesm{z4Pow4_uniform_half_fiber_rigidity}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure (machine-checked)]
+For any $S \subseteq G_4$ with a heavy fiber $|S_{c_0}| \ge 9$, shift $c_0$ to $0 \in \F_2^4$. Every nonzero fiber $c \neq 0$ must avoid direction $c$, so $|S_c| \le 8$. Applying an explicit $\mathrm{GL}(4, \F_2)$ map sending $c \mapsto 1 \in \F_2^4$, exhaustive kernel verification over all $3^8 = 6{,}561$ subsets of $\F_2^4$ avoiding direction~$1$ proves that \emph{every} fiber $S_c$ of size $|S_c| \in \{6, 7, 8\}$ has all its avoided directions contained in a single hyperplane coset $\{d : \langle \lambda_c, d \rangle = 1\}$ with $\langle \lambda_c, c \rangle = 1$. Encoding the existence of $\ge 12$ nonzero fibers of size $\ge 6$ via sequential cardinality counters yields a $177$-variable, $638$-clause CNF refuted by a $3{,}108$-step pure-RUP LRAT proof (\code{Z4Pow4Exact128_Certs.z4Pow4Half12_lrat_ok}) checked directly by \code{LeanLRAT}. Thus at most $11$ nonzero fibers have size $\ge 6$, forcing $|S| \le 16 + 11 \cdot 8 + 4 \cdot 5 = 124 < 128$. If instead no fiber has size $\ge 9$, then $|S_c| \le 8$ for all $16$ fibers, giving $|S| \le 128$ with equality if and only if $|S_c| = 8$ for every $c \in \F_2^4$.
+\end{proof}
+
+\begin{theorem}[$(\Z/4\Z)^5$ All-Half-Cube UNSAT and Three-Phase Dichotomy]\label{thm:z4-phase}
+In \codesm{Z4Pow4Exact128.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{$(\Z/4\Z)^5$ obstruction:} In $G_5 = (\Z/4\Z)^5$ (order $1{,}024$), there exists \emph{no} $4$-AP-free subset $S$ with $|S_c| = 16$ for all $32$ fibers $c \in \F_2^5$ (\codesm{z4Pow5_no_all_half_cube}). Certified via $\mathrm{GL}(5, \F_2)$ basis normalization ($\lambda'(0) = 1$, $\lambda'(2) \in \{2, 3\}$) and a $992$-variable, $3{,}193$-clause, $980$-step pure-RUP LRAT proof (\codesm{Z4Pow5AllHalf_Certs.z4Pow5AllHalf_lrat_ok}).
+  \item \textbf{Unified three-phase transition:} Combining Theorems~\ref{thm:z4-subhalf}--\ref{thm:z4-phase} with prior $n \in \{1, 2, 3\}$ closures (\codesm{Z4RankObstruction}) yields Table~\ref{tab:z4-phases} (\codesm{z4Pow_three_phase_transition}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Three-phase transition of $\alpha_4((\Z/4\Z)^n)$ relative to half-group density $|G_n|/2 = 2^{2n-1}$.}
+\label{tab:z4-phases}
+\footnotesize
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$n$ & $|G_n| = 4^n$ & $|G_n|/2$ & Certified Bound on $\alpha_4((\Z/4\Z)^n)$ & Surplus vs.\ $|G_n|/2$ & Phase / Lean Status \\
+\midrule
+$1$ & $4$ & $2$ & $= 3$ & $+1$ & Phase~I (super-half, exact) \\
+$2$ & $16$ & $8$ & $= 10$ & $+2$ & Phase~I (super-half, exact) \\
+$3$ & $64$ & $32$ & $= 36$ & $+4$ & Phase~I (super-half, exact) \\
+$4$ & $256$ & $128$ & $\mathbf{= 128}$ (all fibers $= 8$) & $\mathbf{0}$ & \textbf{Phase~II (critical exact)} \\
+$5$ & $1{,}024$ & $512$ & no all-half $512$; $\le 519$ & all-half UNSAT & Phase~III onset (LRAT) \\
+$8$ & $65{,}536$ & $32{,}768$ & $\mathbf{\le 32{,}722}$ & $\mathbf{\le -46}$ & \textbf{Phase~III (sub-half, $\forall n \ge 8$)} \\
+$9$ & $262{,}144$ & $131{,}072$ & $\mathbf{\le 130{,}917}$ & $\mathbf{\le -155}$ & Phase~III ($-2^{n-1}+(n+1)^2+1$) \\
+$10$ & $1{,}048{,}576$ & $524{,}288$ & $\mathbf{\le 523{,}898}$ & $\mathbf{\le -390}$ & Phase~III (exponential deficit) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Link 2: Sharp Order-2 Lasserre \texorpdfstring{$N/10$}{N/10} Barrier and AD Boundary}\label{sec:lasserre}
+
+Let $H_k(N)$ be the $k$-uniform hypergraph of nontrivial $k$-APs on $[0, N)$. In integer-scaled Order-$2$ nonnegative Lasserre feasibility (\code{Lasserre2Cert.FeasibleL2}), a degree-$4$ moment map $\mu$ with scale $D > 0$ satisfies $\mu(\emptyset) = D$, $\mu(S) = 0$ whenever $S$ contains a $3$-AP, $\mu(S) \ge 0$ everywhere, and $v^\top M_2(\mu) v \ge 0$ for every integer vector $v$ indexed by subsets of $[0, N)$ of size $\le 2$.
+
+\begin{theorem}[Sharp Order-$2$ Lasserre $N/10$ Barrier; \code{Lasserre2SharpN10}]\label{thm:l2-n10}
+For every $N \in \N$, \code{Lasserre2SharpN10.lasserre2_sharp_tenth_all_N} certifies an explicit feasible nonnegative moment vector $\mu_{10}$ at scale $D = 60{,}000$ with $\mu_{10}(\{i\}) = 6{,}000$, $\mu_{10}(\{a,b\}) = 600$, $\mu_{10}(\{a,b,c\}) = 60 \cdot \mathbf{1}_{\text{3-AP-free}}$, and shadow-boosted $4$-set moments $\mu_{10}(Q) = (6 + 2 S_{mm}(Q) + S_{ee}(Q))\mathbf{1}_{\text{3-AP-free}}$, yielding
+\[
+  10 \sum_{i=0}^{N-1} \mu_{10}(\{i\}) \;=\; 60{,}000 \cdot N, \qquad\text{whence}\qquad L_2(H_3(N)) \;\ge\; L_2^+(H_3(N)) \;\ge\; \frac{N}{10}.
+\]
+\end{theorem}
+
+Seven nonnegative quadratic SOS families annihilate all $(0,0)$, $(0,1)$, $(0,2)$, $(1,1)$, and $(1,2)$ blocks, collapsing the pair-pair residual $R(e, f)$ onto $C(28, 2) = 378$ line-pair intersections, yielding $70$ candidate points and exactly $52$ nonzero off-diagonal entries with $\sum_{f \ne e} |R(e, f)| \le 416 < 478 \le R(e, e)$ (margin $+62$). Concrete non-vacuity is certified at $N = 1000$ (\code{lasserre2_sharp_tenth_nonvacuity}), and setting $\mu_{10}$ nonzero on a $3$-AP breaks feasibility (\code{tamper_mu10_ap3_rejected}).
+
+To quantify why $p = 1/10$ succeeds sharply without slack to spare for $1/9$, our compiled Eshkol~v1.3.6 exact automatic-differentiation audit (\code{eshkol_v021_ad_audit.esk}) differentiates the normalized diagonal-dominance margin $g(p)$ with respect to the marginal density~$p$: at $p = 0.10$, $g(0.10) = 62/60{,}000 = 0.0010333333$, $g'(0.10) = -0.13866667$, $g''(0.10) = -1.38666667$, and Newton's method finds the exact zero-residual diagonal-dominance cutoff at
+\[
+  p_{\mathrm{crit}} \;=\; 0.10719321161055217 \qquad (g(p_{\mathrm{crit}}) = 0).
+\]
+Thus $p = 1/10 = 0.10$ is the sharpest unit fraction $1/m$ inside the diagonally dominant cone of the seven-family SOS template ($1/9 \approx 0.111111 > p_{\mathrm{crit}}$).
+
+\section{Link 3: Exact \texorpdfstring{$\mathrm{SA}_2(H_6, H_8)$}{SA\_2(H\_6, H\_8)}, Tight \texorpdfstring{$\mathrm{SA}_3(H_3)$}{SA\_3(H\_3)}, and Four-Level Strict Chain}\label{sec:sa}
+
+Let $\mathrm{SA}_r(H_k(N))$ denote the Round-$r$ Sherali--Adams LP relaxation value~\cite{SheraliAdams1990} for maximum $k$-AP-free sets in $[0, N)$. Prior work (\code{RookFolnerSA.lean}) established the Rook-Placement lower law $\liminf_{N\to\infty}\mathrm{SA}_r(H_k(N))/N \ge R(k, r)$ alongside exact Round-$2$ limits for $k \in \{3, 4, 5\}$ ($6/13$, $21/34$, $52/73$). By generalizing \code{certified_folner_upper_limit} to arbitrary finite-window F\o lner dual templates over multiplicative prime grids, \code{RookFolnerFourLevel.lean} closes $k = 6$ and $k = 8$ exactly, delivers the tightest Round-$3$ upper bound on $H_3$, and establishes an unconditional four-level strict separation chain.
+
+\begin{theorem}[Exact $\mathrm{SA}_2(H_6, H_8)$, Tight $\mathrm{SA}_3(H_3)$, and Four-Level Chain]\label{thm:sa-chain}
+In \codesm{RookFolnerFourLevel.lean}, for every tolerance parameter $m \ge 1$ and explicit threshold $N \ge N_0(m)$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Exact zero-gap Round-$2$ limits:}
+  \[
+    \lim_{N\to\infty} \frac{\mathrm{SA}_2(H_6(N))}{N} \;=\; \frac{105}{136} \;\approx\; 0.772059, \qquad
+    \lim_{N\to\infty} \frac{\mathrm{SA}_2(H_8(N))}{N} \;=\; \frac{301}{358} \;\approx\; 0.840782,
+  \]
+  proved via $16$~templates (\codesm{sa2_H6_exact_limit_105_over_136}) and $30$~templates (\codesm{sa2_H8_exact_limit_301_over_358}).
+  \item \textbf{Sharpened Round-$3$ window on $H_3$:} Using $64$~orbit-certified templates on window $M = 15$ (\codesm{sa3_H3_tight_window_188_over_487}),
+  \[
+    \frac{8}{21} \;\approx\; 0.380952 \;\le\; \liminf_{N\to\infty}\frac{\mathrm{SA}_3(H_3(N))}{N} \;\le\; \limsup_{N\to\infty}\frac{\mathrm{SA}_3(H_3(N))}{N} \;\le\; \frac{188}{487} \;\approx\; 0.386037,
+  \]
+  shrinking the interval width to $0.005085$ (a $59.3\%$ contraction relative to $24/61 \approx 0.393443$, and strictly sharper than $192/497 \approx 0.386318$).
+  \item \textbf{Unconditional four-level strict chain:} Via $98$~templates on $M = 9$ certifying an asymptotic upper bound $12{,}432/33{,}491 < 3/8$ on $\mathrm{SA}_4(H_3)$,
+  \[
+    \mathrm{SA}_4(H_3) \le \frac{12{,}432}{33{,}491} < \frac{3}{8} < \frac{8}{21} \le \mathrm{SA}_3(H_3) \le \frac{188}{487} < \frac{6}{13} = \mathrm{SA}_2(H_3) < \frac{4}{7} = \mathrm{SA}_1(H_3)
+  \]
+  (\codesm{sa4_H3_strict_separation_from_sa3} and \codesm{sa_four_level_strict_chain_H3}).
+\end{enumerate}
+\end{theorem}
+
+A live negative tamper control (\code{tamper_SA2_H6_rejected}) confirms that perturbing the certified dual objective below $105/136$ fails the F\o lner orbit check inside Lean. Furthermore, Eshkol~v1.3.6 exact AD on the continuous Round-$1$ vs.\ Round-$2$ gap $\Delta_{1,2}(k) = \frac{(k-1)^2}{k^2-k+1} - \frac{(k-1)(k^2-3k+3)}{k^3-3k^2+4k-1}$ finds its unique global maximum at $k^* = 2.5752843272921506$ ($\Delta_{1,2}(k^*) = 0.118150$, $\Delta'_{1,2}(k^*) = 0$, $\Delta''_{1,2}(k^*) = -0.131583$), explaining why $k = 3$ ($\Delta_{1,2}(3) = 10/91 \approx 0.109890$) achieves the largest integer Round-$1 \to$ Round-$2$ drop across all progression lengths.
+
+\section{Link 4: Pure-GMP Kummer-Carry Kernel Closure of All-\texorpdfstring{$N$}{N} Strict \texorpdfstring{$4$-AP}{4-AP} Avoider--Enforcer}\label{sec:ae}
+
+In the strict mis\`{e}re $k$-AP Avoider--Enforcer game on $[0, N)$~\cite{HefetzKrivelevichStojakovicSzabo2010}, Avoider and Enforcer alternate claiming elements of $[0, N)$ until the board is full; Enforcer wins if and only if Avoider's final set contains a $k$-AP. Earlier work (\code{AvoiderEnforcerOscillation.lean}) established parity-step-$2$ monotonicity and reduced the entire all-$N$ strict $4$-AP classification to discharging the single critical base case $\mathsf{EnforcerWins}(16, 4, \mathrm{true}, 0, 0)$ (Avoider moving first on $N = 16$).
+
+\subsection{Why Bitwise Kernel Reductions Stall and How Kummer's Carry Identity Eliminates Them}
+
+In Lean~4's kernel reducer~\cite{MouraUllrich2021}, only arithmetic primitives (\code{Nat.add}, \code{Nat.sub}, \code{Nat.mul}, \code{Nat.div}, \code{Nat.mod}, \code{Nat.pow}, \code{Nat.beq}, \code{Nat.ble}) execute via native GMP intrinsics, whereas bitwise operations (\code{Nat.land}, \code{Nat.lor}, \code{Nat.xor}) reduce bit-by-bit through \code{Nat.bitwise} and mutable tries accumulate lazy \code{whnf} thunk chains. To achieve clean multi-kernel certification across independent Lean checkers without \code{native_decide}, we introduce three architectural ideas in \code{AvoiderEnforcerK4LockinCore.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Kummer Binary-Carry Disjointness:} Define the $16$-bit Hamming weight purely via GMP arithmetic divisions and modulos (\code{gmpPop16}), and prove in Lean (\code{add_eq_or_of_gmpPop16}) that for $a, b < 2^{16}$, $\mathrm{pop}(a) + \mathrm{pop}(b) = \mathrm{pop}(a + b)$ implies $(a \mathbin{\&} b) = 0$ and $a + b = a \mathbin{|} b$ (zero carry in binary addition). Every board-state union and membership check then executes purely via GMP integer addition.
+  \item \textbf{Fused Zero-\code{small4} DAG Compression:} By eliminating intermediate minimax leaves and checking $4$-AP pigeonhole forcing directly via $O(1)$ arithmetic checks, the raw $31{,}729$-node certificate compresses to $26{,}214$ fused steps ($7{,}669$ \code{avReply} nodes and $18{,}545$ \code{pigeon} leaves)---$48\%$ smaller than the prior $50{,}357$-step \code{AvoiderEnforcerK4N16Uncond} encoding.
+  \item \textbf{Static Read-Only $8$-Shard Radix Table (\code{Tbl8}):} All $26{,}214$ keys are frozen into a single read-only $8$-bit radix tree (\code{AvoiderEnforcerK4LockinTable.lean}); strict acyclicity is enforced by the topological index guard $j < \mathrm{curIdx}$, enabling $8$~independent shard theorems (\code{S0}--\code{S7}) that assemble in $1.4\,\mathrm{s}$ in \code{AvoiderEnforcerK4Lockin.lean}.
+\end{enumerate}
+
+\begin{theorem}[Unconditional All-$N$ Strict $4$-AP Avoider--Enforcer Closure]\label{thm:ae-k4}
+For strict mis\`{e}re $4$-AP Avoider--Enforcer games on $[0, N)$ (\codesm{AvoiderEnforcerK4Lockin.lean}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Critical base cases:} $\mathsf{EnforcerWins}(16, 4, \mathrm{true}, 0, 0)$ is proved by \codesm{k4_N16_AF_enforcer_uncond}, and $\mathsf{EnforcerWins}(17, 4, \mathrm{false}, 0, 0)$ follows via \codesm{k4_N17_EF_enforcer_uncond}.
+  \item \textbf{Complete all-$N$ classification (\codesm{ae_k4_complete_uncond}):}
+  \begin{itemize}[leftmargin=1.5em,itemsep=0.5pt]
+    \item Avoider-first: Avoider wins for $N \in \{0, \dots, 10, 12, 14\}$; Enforcer wins for $N \in \{11, 13\}$ and all $N \ge 15$ (\codesm{ae_k4_avoiderFirst_complete_uncond}).
+    \item Enforcer-first: Avoider wins for $N \in \{0, \dots, 11, 13, 15\}$; Enforcer wins for $N \in \{12, 14\}$ and all $N \ge 16$ (\codesm{ae_k4_enforcerFirst_complete_uncond}).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Two zero-axiom kernel tamper controls (\code{tamper_k4_N16_empty_pigeon_rejected} and \code{tamper_k4_N16_cycle_rejected}) prove that both vacuous pigeonhole leaves and cyclic self-references $j = \mathrm{curIdx}$ are rejected unconditionally by the verifier.
+
+\section{Multi-Kernel Certification and Orthogonal Native Verification}\label{sec:verify}
+
+All $29$~headline theorems across our five Lean modules (listed in Table~\ref{tab:kernels}) are audited by \codesm{VerifyUniversalBarriersAxioms.lean} and checked across independent Lean kernels by \codesm{verify_six_kernels_v021.py}, alongside a live negative tamper control (\codesm{NegativeTamperV021.lean}, attempting \codesm{LowerBound 129} on $(\Z/4\Z)^4$, which exits~$1$).
+
+In addition, we ship a standalone zero-import Palomar Registry submission bundle under \codesm{lean/palomar_z4_hadamard/} containing \codesm{Challenge.lean}, \codesm{Solution.lean}, \codesm{NonVacuity.lean}, \codesm{Falsify/NegControlTamper129.lean}, \codesm{comparator.json}, and \codesm{formalization.yaml}. It packages Theorems~\ref{thm:hadamard-bound}--\ref{thm:z4-subhalf} together with the $128$-element $(\Z/4\Z)^4$ crystal, passing all six kernel runs (\codesm{lean -DwarningAsError=true}, \codesm{leanchecker}, \codesm{leanchecker-paranoid}, \codesm{con-leche} and \codesm{con-ron} accepting $3{,}090$ declarations, and \codesm{nanoda_bin} checking $3{,}394$ declarations with zero errors) plus clean tamper rejection (exit~$1$). Table~\ref{tab:kernels} summarizes both verbatim receipts (\codesm{six_kernel_v021_audit.txt} and \codesm{six_kernel_palomar_receipt.json}).
+
+\begin{table}[ht]
+\centering
+\caption{Multi-kernel Lean~4.35.0 audit across all $5$~headline modules ($29/29$ theorems) plus standalone zero-import \texttt{palomar\_z4\_hadamard} ($5/5$ theorems), zero \texttt{sorry}, zero \texttt{native\_decide}, strictly standard axioms. ($\dagger$: \texttt{nanoda\_bin} hits its documented Windows main-thread $1\,\mathrm{MiB}$ PE stack limit \texttt{0xC00000FD} on deep LRAT/list reductions, not a typechecker error; all four other kernels pass.)}
+\label{tab:kernels}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Lean Module & Thms & \code{leanchecker} & \code{paranoid} & Export Size & \code{con-leche}/\code{con-ron} & \code{nanoda_bin} \\
+\midrule
+\codesm{Z4HadamardRankCollapse}   &  4 & PASS (5.1\,s)  & PASS (5.6\,s)  & 14.0\,MB & 3,052 decls & 3,356 decls \\
+\codesm{Z4Pow4Exact128}           &  8 & PASS (15.5\,s) & PASS (21.0\,s) & 39.2\,MB & 4,341 decls & Win $1\,\mathrm{MiB}$ stack$^\dagger$ \\
+\codesm{Lasserre2SharpN10}        &  4 & PASS (17.7\,s) & PASS (21.9\,s) & 39.7\,MB & 3,368 decls & 3,659 decls \\
+\codesm{RookFolnerFourLevel}      &  6 & PASS (32.8\,s) & PASS (38.7\,s) & 15.2\,MB & 2,731 decls & Win $1\,\mathrm{MiB}$ stack$^\dagger$ \\
+\codesm{AvoiderEnforcerK4Lockin}  &  7 & PASS (5.6\,s)  & PASS (5.4\,s)  & 63.0\,MB & 3,237 decls & Win $1\,\mathrm{MiB}$ stack$^\dagger$ \\
+\midrule
+\codesm{palomar_z4_hadamard}      &  5 & PASS (3/3)     & PASS (3/3)     & standalone & 3,090 decls & 3,394 decls \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Orthogonal Four-Language Deterministic Cross-Verification}
+
+Every computational certificate and algebraic invariant is independently re-verified outside Lean without shared code:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Safe Rust (\code{verify_v021_rust.rs}, \code{#![forbid(unsafe_code)]}, zero external crates):} Re-verifies the $128$-element $(\Z/4\Z)^4$ crystal and rejects the $129$-element tamper, exhaustively checks all $3{,}072/3{,}072$ $\F_2^4$ size-$\ge 6$ covers, re-checks both pure-RUP LRAT proofs ($177\text{v}/638\text{c}/3{,}108\text{s}$ and $992\text{v}/3{,}193\text{c}/980\text{s}$) plus tampered LRAT rejections, certifies $L_2^+(H_3)$ exact $52$-point census ($416 < 478$, margin $+62$) and Cholesky PSD for $N = 5\text{--}18$ ($\min\text{pivot} = 8.830255\times 10^{-2}$), checks all four Link~3 F\o lner duals in exact \code{i128} with tamper rejection, and verifies all $31{,}729$ raw nodes of the Link~4 $N = 16$ DAG (\code{rust_v021_receipt.txt}).
+  \item \textbf{Zig~0.17.0 + x86-64 Inline Assembly (\code{verify_v021_zig.zig}, \texttt{-OReleaseSafe}):} Independently verifies Links~1--3 in exact \code{i128} and solves strict mis\`{e}re $k = 4$ Avoider--Enforcer \emph{from scratch} for $N = 10\text{--}16$ (both Avoider-first and Enforcer-first) using hardware \code{popcntq}/\code{tzcntq} bitboard search, reproducing the exact oscillation \texttt{10:AV, 11:ENF, 12:AV, 13:ENF, 14:AV, 15:ENF, 16:ENF} (\code{zig_v021_receipt.txt}).
+  \item \textbf{Compiled Eshkol~v1.3.6-evolve AD (\code{eshkol_v021_ad_audit.esk}):} Computes exact higher-order derivatives across all four links: Hadamard onset root $x^* = 7.034645566871118$ ($D(7) = -1$, $D(8) = +46$, $D'(8) = +70.7228$, $D''(8) = +59.4980$, residual $-5.68\times 10^{-14}$), Lasserre diagonal-dominance boundary $p_{\mathrm{crit}} = 0.10719321161055217$ (zero residual), unique Round-$1 \to$ Round-$2$ Sherali--Adams gap peak $k^* = 2.5752843272921506$ ($d_1 = 0$, $d_2 = -0.131583$), and lock-in ratios $7/9$ ($k = 3$) vs.\ $3/7$ ($k = 4$) (\code{eshkol_v021_receipt.txt}).
+\end{itemize}
+
+\subsection{Quarantined Exploratory Diagnostics: ISO~C11 Moonlab, QGTL, and QRNG RCT}\label{sec:quantum}
+
+Strictly quarantined from all deductive theorems above (and contributing zero algebraic proof power), our ISO~C11 verifier (\codesm{moonlab_v021_z4_crystal.c}, compiled with \codesm{-O3} \codesm{-std=c11} \codesm{-Wall} \codesm{-Wextra} \codesm{-Werror}) links Tsotchke Moonlab (\codesm{libquantumsim.dll}) and Tsotchke \codesm{quantum_rng.o} for two diagnostic measurements (\codesm{moonlab_v021_receipt.txt}, with floating-point entries tagged \texttt{numerical\_approximation}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{$16$-Qubit Moonlab Entanglement and QGTL Susceptibility:} Encoding the $8$~distinct half-cube fibers (each of multiplicity~$2$) of the Link~1 exact $128$-element $(\Z/4\Z)^4$ crystal as a $16$-qubit ($65{,}536$-amplitude) state yields exact bipartite purity $\mathrm{Tr}(\rho_L^2) = 1/4 = 0.250000000000$ and exact integer R\'{e}nyi-$2$ entropy $S_2 = 2.00000000\,\mathrm{bits}$ ($\text{max\_diag\_err} = 0.000\times 10^0$). On the Link~4 interval hypergraph $H_4(16)$ ($35$ $4$-APs, exact $r_4(16) = 10$, degeneracy $45$), Moonlab yields $S_2 = 3.14450240\,\mathrm{bits}$ ($\text{max\_diag\_err} = 0.000\times 10^0$) and peak Fubini--Study susceptibility $g_{\beta\beta}^{\max} = 9.466708$ at $\beta = 0.05$. Exhaustive $O(|G|^2)$ C11 checks independently confirm the $128$-element crystal and reject the $129$-element tamper.
+  \item \textbf{Honest Null $40$-vs.-$40$ QRNG vs.\ SplitMix64 RCT on $(\Z/4\Z)^5$:} Across $80$ simulated-annealing trials on order-$1{,}024$ $(\Z/4\Z)^5$ (where Theorem~\ref{thm:z4-phase} proves all-half $512$ is UNSAT), Tsotchke \code{quantum_rng} achieves mean $284.050 \pm 10.191$ (best $302$) vs.\ SplitMix64 mean $284.325 \pm 10.340$ (best $306$, exhaustively verified $4$-AP-free over all $1{,}024 \times 992$ progressions), giving Welch $z = -0.120$---an honest null result confirming that physical/quantum entropy offers no combinatorial search advantage over deterministic PRNGs.
+\end{enumerate}
+
+\section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger and verification boundary for all four links.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Primary Lean / Native Artifact \\
+\midrule
+Thm.~\ref{thm:hadamard-bound} & Biorthogonal $\F_2$-Hadamard rank bound $m \le (n+1)^2$ & \texttt{proof-checked} & \codesm{Z4HadamardRankCollapse.hadamard_rank_cover_bound} \\
+Thm.~\ref{thm:z4-subhalf} & $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1} - (2^{n-1}-(n+1)^2-1) < |G_n|/2$ ($\forall n \ge 8$) & \texttt{proof-checked} & \codesm{Z4HadamardRankCollapse.z4Pow_sub_half_collapse_all_ge_8} \\
+Thm.~\ref{thm:z4-128} & Exact $\alpha_4((\Z/4\Z)^4) = 128$, heavy $\le 124$, uniform $8$-fiber rigidity & \texttt{proof-checked} & \codesm{Z4Pow4Exact128.exact_Z4Pow4_128}, \codesm{z4Pow4_uniform_half_fiber_rigidity} \\
+Thm.~\ref{thm:z4-phase} & $(\Z/4\Z)^5$ all-half $512$ UNSAT (LRAT) + three-phase dichotomy & \texttt{proof-checked} & \codesm{Z4Pow4Exact128.z4Pow5_no_all_half_cube}, \codesm{z4Pow_three_phase_transition} \\
+Thm.~\ref{thm:l2-n10} & $L_2^+(H_3(N)) \ge N/10$ ($\forall N \in \N$) + AD $p_{\mathrm{crit}} = 0.107193$ & \texttt{proof-checked} & \codesm{Lasserre2SharpN10.lasserre2_sharp_tenth_all_N}, \codesm{eshkol_v021_receipt.txt} \\
+Thm.~\ref{thm:sa-chain} & Exact $\mathrm{SA}_2(H_6) = 105/136$, $\mathrm{SA}_2(H_8) = 301/358$, $\mathrm{SA}_3(H_3) \le 188/487$, $4$-tier chain & \texttt{proof-checked} & \codesm{RookFolnerFourLevel.sa_four_level_strict_chain_H3} \\
+Thm.~\ref{thm:ae-k4} & Pure-GMP $26{,}214$-step $8$-shard closure of all-$N$ strict $4$-AP AE & \texttt{proof-checked} & \codesm{AvoiderEnforcerK4Lockin.ae_k4_complete_uncond} \\
+Sec.~\ref{sec:verify} & Multi-kernel Lean audit ($4\text{--}5$ kernels) + Palomar + Rust/Zig/Eshkol & \texttt{verified} & \codesm{lab/v021_universal_barriers/*_receipt.txt} \\
+Sec.~\ref{sec:quantum} & Quarantined Moonlab $S_2 = 2.00$ bits + null $40\text{v}40$ QRNG RCT ($z = -0.120$) & \texttt{verified} & \codesm{moonlab_v021_receipt.txt} (\texttt{numerical\_approximation}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$G_n = (\Z/4\Z)^n$, $S_c$ & Exponent-$4$ abelian group of order $4^n$ and fiber $S_c = \{v \in \F_2^n : c + 2v \in S\}$ \\
+$\alpha_4(G_n)$ & Maximum size of a $4$-distinct-AP-free subset of $G_n$ \\
+$H_k(N)$, $r_k(N)$ & $k$-AP hypergraph on $[0, N)$ and its maximum $k$-AP-free subset size \\
+$L_2^+(H_3(N))$, $R(e, f)$ & Nonnegative Order-$2$ Lasserre optimum and pair-pair SOS residual matrix \\
+$\mathrm{SA}_r(H_k(N))$, $R(k, r)$ & Round-$r$ Sherali--Adams LP optimum and Rook-Placement lower bound \\
+$\mathsf{EnforcerWins}(N, k, t)$ & Strict mis\`{e}re Avoider--Enforcer winning predicate ($t = \mathrm{true}$: Avoider first) \\
+$S_2$, $g_{\beta\beta}^{\max}$ & Bipartite R\'{e}nyi-$2$ entanglement entropy and peak Fubini--Study susceptibility \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+(1)~Although Theorem~\ref{thm:z4-subhalf} breaks half density $|G_n|/2$ unconditionally for every $n \ge 8$ and Theorem~\ref{thm:z4-128} closes $n = 4$ to $\alpha_4((\Z/4\Z)^4) = 128$, the exact values of $\alpha_4((\Z/4\Z)^n)$ for $n \in \{5, 6, 7\}$ (and whether $\alpha_4((\Z/4\Z)^n) < 2^{2n-1}$ already holds at $n = 5, 6, 7$ or decays as $o(4^n)$) remain open. (2)~The Round-$3$ Sherali--Adams window $[8/21, 188/487]$ on $H_3$ retains a nonzero gap of $52/10{,}227 \approx 0.005085$. (3)~Sub-boundary Order-$3$ Lasserre scaling $L_3(H_3(N))$ and Erd\H{o}s Problem~\#142 remain open. (4)~Preprints~\cite{Raghavan2026,ElsholtzRoth2026} are unrefereed; no external human mathematician has yet reviewed these Lean scripts or this manuscript line by line (\texttt{priority: unverified}).
+
+\begin{problem}[Intermediate $(\Z/4\Z)^n$ Exactness and Sub-Half Asymptotics]\label{prob:open}
+(a)~Determine whether $\alpha_4((\Z/4\Z)^5) < 512$ and evaluate $\alpha_4((\Z/4\Z)^n)$ for $n \in \{5, 6, 7\}$. (b)~Determine whether $\alpha_4((\Z/4\Z)^n) / 4^n \to 0$ as $n \to \infty$ or remains bounded away from $0$. (c)~Close the exact zero-gap value of $\lim_{N\to\infty}\mathrm{SA}_3(H_3(N))/N \in [8/21, 188/487]$.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet peer-reviewed the proofs.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (Antigravity / Gemini in \code{erdos-142-atlas}) assisted with Lean~4.35.0 proof engineering, LRAT and static-table DAG compilation, Safe Rust / Zig / ISO~C11 / Eshkol verification scripts, and \LaTeX{} composition. Every deductive theorem is independently machine-checked across four to five independent Lean~4 kernels with zero \code{sorry}, zero \code{native_decide}, and strictly standard axioms.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, certificates, native verifiers, and receipts are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\medskip
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

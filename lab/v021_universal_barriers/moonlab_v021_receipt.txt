@@ -1,0 +1,14 @@
+=== V0.21.0 MOONLAB (libquantumsim.dll) + QGTL + TSOTCHKE QUANTUM_RNG AUDIT ===
+system,qubits,distinct_or_aps,alpha_or_r4,deg,half_cut,moonlab_trace,moonlab_purity,moonlab_S2_bits,max_diag_err[,qgtl_peak_gbb,peak_beta]
+Z4Pow4_128_crystal,16,8,128,16,8,1.000000000000,0.250000000000,2.00000000,0.000e+00
+H4_interval_16,16,35,10,45,8,1.000000000000,0.113086419753,3.14450240,0.000e+00,9.466708,0.05
+
+=== PART 2A: C11 EXHAUSTIVE O(|G|^2) CHECK OF LINK 1 (Z/4Z)^4 = 128 CRYSTAL ===
+Z4POW4_CRYSTAL_CARD=128 EXHAUSTIVE_4AP_FREE=TRUE TAMPER_129_REJECTED=TRUE
+
+=== PART 2B: TSOTCHKE QUANTUM_RNG vs SPLITMIX64 RCT ON (Z/4Z)^5 (ORDER 1024; ALL-HALF 512 PROVED UNSAT) ===
+QRNG_TRIALS=40 mean=284.050 sd=10.191 best=302
+PRNG_TRIALS=40 mean=284.325 sd=10.340 best=306
+WELCH_Z=-0.120 (honest null check: RNG source provides stochastic exploration, not proof)
+BEST_Z4POW5_WITNESS_CARD=306 EXHAUSTIVE_4AP_FREE=TRUE (order 1024; all-half 512 proved UNSAT in Lean)
+MOONLAB_QGTL_QRNG_V021_ALL_PASS

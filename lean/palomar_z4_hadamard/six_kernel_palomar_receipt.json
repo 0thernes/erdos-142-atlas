@@ -1,0 +1,78 @@
+{
+  "package": "palomar_z4_hadamard",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "steps": [
+    {
+      "step": "lake_build",
+      "exit": 0,
+      "sec": 4.13
+    },
+    {
+      "step": "print_axioms",
+      "exit": 0,
+      "sec": 1.36,
+      "axioms": [
+        "'PalomarZ4Hadamard.solution_half_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarZ4Hadamard.solution_hadamard_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarZ4Hadamard.solution_sub_half_collapse_all_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarZ4Hadamard.solution_z4pow4_lower_128' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarZ4Hadamard.nonvacuity_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "step": "leanchecker_Challenge",
+      "exit": 0,
+      "sec": 5.86
+    },
+    {
+      "step": "leanchecker_paranoid_Challenge",
+      "exit": 0,
+      "sec": 6.52
+    },
+    {
+      "step": "leanchecker_Solution",
+      "exit": 0,
+      "sec": 9.48
+    },
+    {
+      "step": "leanchecker_paranoid_Solution",
+      "exit": 0,
+      "sec": 11.95
+    },
+    {
+      "step": "leanchecker_NonVacuity",
+      "exit": 0,
+      "sec": 5.71
+    },
+    {
+      "step": "leanchecker_paranoid_NonVacuity",
+      "exit": 0,
+      "sec": 6.13
+    },
+    {
+      "step": "con-leche",
+      "exit": 0,
+      "sec": 3.04,
+      "msg": "con-leche: accepted 3090 declarations (--verified)"
+    },
+    {
+      "step": "con-ron",
+      "exit": 0,
+      "sec": 2.81,
+      "msg": "con-ron: accepted 3090 declarations (--verified)"
+    },
+    {
+      "step": "nanoda_bin",
+      "exit": 0,
+      "sec": 5.04,
+      "msg": "Checked 3394 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+    },
+    {
+      "step": "neg_control_tamper_129",
+      "exit": 1,
+      "rejected": true,
+      "sec": 2.79
+    }
+  ],
+  "status": "ALL_6_KERNELS_AND_NEGATIVE_CONTROL_PASS"
+}

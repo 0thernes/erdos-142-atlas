@@ -1,0 +1,61 @@
+=== ERDOS-142 V0.21.0 UNIVERSAL BARRIERS 5-KERNEL / 6-RUN LEAN 4.35.0 AUDIT ===
+Modules (5): Z4HadamardRankCollapse, Z4Pow4Exact128, Lasserre2SharpN10, RookFolnerFourLevel, AvoiderEnforcerK4Lockin
+Headline Theorems Audited: 29
+[1/6] lake build (6 targets): exit=0 (0.20s)
+[2/6] #print axioms (29/29 theorems): exit=0 (1.72s)
+  'Z4HadamardRankCollapse.half_slice_avoids_in_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4HadamardRankCollapse.biorthogonal_f2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4HadamardRankCollapse.hadamard_rank_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4HadamardRankCollapse.z4Pow_sub_half_collapse_all_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.lower_Z4Pow4_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.z4Pow4_heavy_fiber_le_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.upper_Z4Pow4_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.exact_Z4Pow4_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.z4Pow4_uniform_half_fiber_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.z4Pow5_no_all_half_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.z4Pow_three_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4Exact128.witnessZ4Pow4_tampered_not_ap4Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpN10.mu10_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpN10.lasserre2_sharp_tenth_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpN10.lasserre2_sharp_tenth_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpN10.tamper_mu10_ap3_rejected' depends on axioms: [propext, Quot.sound]
+  'RookFolnerFourLevel.sa2_H6_exact_limit_105_over_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerFourLevel.sa2_H8_exact_limit_301_over_358' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerFourLevel.sa3_H3_tight_window_188_over_487' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerFourLevel.sa4_H3_strict_separation_from_sa3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RookFolnerFourLevel.sa_four_level_strict_chain_H3' does not depend on any axioms
+  'RookFolnerFourLevel.tamper_SA2_H6_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcerK4Lockin.k4_N16_AF_enforcer_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcerK4Lockin.k4_N17_EF_enforcer_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcerK4Lockin.ae_k4_complete_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcerK4Lockin.ae_k4_avoiderFirst_complete_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcerK4Lockin.ae_k4_enforcerFirst_complete_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcerK4Lockin.tamper_k4_N16_empty_pigeon_rejected' does not depend on any axioms
+  'AvoiderEnforcerK4Lockin.tamper_k4_N16_cycle_rejected' does not depend on any axioms
+[3/6] leanchecker Z4HadamardRankCollapse: exit=0 (5.05s)
+[4/6] leanchecker-paranoid Z4HadamardRankCollapse: exit=0 (5.55s)
+[5a/6] con-leche --verified Z4HadamardRankCollapse (13,993,105 B): exit=0 (1.33s) con-leche: accepted 3052 declarations (--verified)
+[5b/6] con-ron --verified Z4HadamardRankCollapse: exit=0 (0.72s) con-ron: accepted 3052 declarations (--verified)
+[5c/6] nanoda_bin Z4HadamardRankCollapse: exit=0 (1.41s) Checked 3356 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Z4Pow4Exact128: exit=0 (15.49s)
+[4/6] leanchecker-paranoid Z4Pow4Exact128: exit=0 (20.97s)
+[5a/6] con-leche --verified Z4Pow4Exact128 (39,205,312 B): exit=0 (102.53s) con-leche: accepted 4341 declarations (--verified)
+[5b/6] con-ron --verified Z4Pow4Exact128: exit=0 (61.52s) con-ron: accepted 4341 declarations (--verified)
+[5c/6] nanoda_bin Z4Pow4Exact128: WIN_1MB_STACK_LIMIT (exit=3221225725, 86.55s; documented Windows main-thread 1 MiB PE stack limit — 4 independent kernels / 5 runs PASS)
+[3/6] leanchecker Lasserre2SharpN10: exit=0 (17.67s)
+[4/6] leanchecker-paranoid Lasserre2SharpN10: exit=0 (21.91s)
+[5a/6] con-leche --verified Lasserre2SharpN10 (39,703,893 B): exit=0 (5.48s) con-leche: accepted 3368 declarations (--verified)
+[5b/6] con-ron --verified Lasserre2SharpN10: exit=0 (3.51s) con-ron: accepted 3368 declarations (--verified)
+[5c/6] nanoda_bin Lasserre2SharpN10: exit=0 (18.94s) Checked 3659 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker RookFolnerFourLevel: exit=0 (32.81s)
+[4/6] leanchecker-paranoid RookFolnerFourLevel: exit=0 (38.69s)
+[5a/6] con-leche --verified RookFolnerFourLevel (15,184,589 B): exit=0 (24.32s) con-leche: accepted 2731 declarations (--verified)
+[5b/6] con-ron --verified RookFolnerFourLevel: exit=0 (13.21s) con-ron: accepted 2731 declarations (--verified)
+[5c/6] nanoda_bin RookFolnerFourLevel: WIN_1MB_STACK_LIMIT (exit=3221225725, 9.34s; documented Windows main-thread 1 MiB PE stack limit — 4 independent kernels / 5 runs PASS)
+[3/6] leanchecker AvoiderEnforcerK4Lockin: exit=0 (5.58s)
+[4/6] leanchecker-paranoid AvoiderEnforcerK4Lockin: exit=0 (5.36s)
+[5a/6] con-leche --verified AvoiderEnforcerK4Lockin (63,000,358 B): exit=0 (155.20s) con-leche: accepted 3237 declarations (--verified)
+[5b/6] con-ron --verified AvoiderEnforcerK4Lockin: exit=0 (72.10s) con-ron: accepted 3237 declarations (--verified)
+[5c/6] nanoda_bin AvoiderEnforcerK4Lockin: WIN_1MB_STACK_LIMIT (exit=3221225725, 22.00s; documented Windows main-thread 1 MiB PE stack limit — 4 independent kernels / 5 runs PASS)
+[6/6] NegativeTamperV021.lean (false LowerBound 129): REJECTED cleanly (exit=1)
+RESULT: ALL 29 UNIVERSAL-BARRIERS THEOREMS ACROSS 5 MODULES PASSED lean/leanchecker/leanchecker-paranoid/con-leche/con-ron (5/6 RUNS) + NEGATIVE TAMPER TEST; nanoda_bin PASSED 2/5 MODULES (Windows 1 MiB PE stack limit 0xC00000FD on: Z4Pow4Exact128, RookFolnerFourLevel, AvoiderEnforcerK4Lockin).

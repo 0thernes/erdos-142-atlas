@@ -1,0 +1,28 @@
+# Four-Link Universal Barriers Chain (`lab/v021_universal_barriers/`)
+
+Independent formalization, certificate synthesis, five-kernel Lean 4.35.0 audit, and five-language native verification for the **Universal Barriers Chain** in `0thernes/erdos-142-atlas`.
+
+- **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`; ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648))
+- **License:** Apache-2.0
+- **Epistemic Status:** Machine-checked in zero-Mathlib Lean 4.35.0 across 5 independent kernels and cross-verified natively in Safe Rust, Zig + x86-64 inline ASM, ISO C11 (Moonlab + QGTL + Tsotchke QRNG), and Compiled Eshkol v1.3.6-evolve. **Erdős Problem #142 remains open**; no external human peer review has occurred.
+
+## Interlocked Four-Link Chain (29 Audited Headline Theorems)
+
+| Link | Mathematical Closure | Lean 4.35.0 Modules | Axiom Class |
+|---|---|---|---|
+| **Link 1** | Exact $\alpha_4((\mathbb{Z}/4\mathbb{Z})^4) = 128$ (closing $P5\ Q13$ from $[120,135]$ / $[128,133]$), **uniform 8-fiber rigidity** ($\forall S, |S|=128 \Rightarrow \forall c, |S_c|=8$), $(\mathbb{Z}/4\mathbb{Z})^5$ **all-half-cube `512` UNSAT** (order $1{,}024$, pure-RUP LRAT `992v, 3193c, 980s`), and **universal $n \ge 8$ Hadamard sub-half collapse** $\alpha_4((\mathbb{Z}/4\mathbb{Z})^n) \le 2^{2n-1} - (2^{n-1} - (n+1)^2 - 1) < |G|/2$ | `Z4HadamardRankCollapse`, `Z4Pow4Exact128_Certs`, `Z4Pow5AllHalf_Certs`, `Z4Pow4Exact128` | Standard (`[propext, Classical.choice, Quot.sound]`) |
+| **Link 2** | Sharp Order-2 Lasserre/SoS linear barrier $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/10$ for every $N \in \mathbb{N}$ ($D = 60{,}000$, 52-point exact rational affine census, margin $+62$) + Eshkol AD critical boundary $p_{\mathrm{crit}} = 0.10719321161055217$ | `Lasserre2SharpN10` | Standard (`[propext, Classical.choice, Quot.sound]`) |
+| **Link 3** | Exact $\mathrm{SA}_2(H_6) = 105/136$ and $\mathrm{SA}_2(H_8) = 301/358$, **sharpest Round-3 window** $\mathrm{SA}_3(H_3) \in [8/21, 188/487]$ ($[0.380952, 0.386037]$, width $0.005085$, tightening $24/61$ by $59.3\%$), and first unified **4-level strict chain** $\mathrm{SA}_4(H_3) \le 3/8 < 8/21 \le \mathrm{SA}_3(H_3) \le 188/487 < 6/13 = \mathrm{SA}_2(H_3) < 4/7 = \mathrm{SA}_1(H_3)$ | `RookFolnerFourLevel` | Standard (`[propext, Classical.choice, Quot.sound]`) |
+| **Link 4** | Unconditional all-$N$ strict $k = 4$ Avoider–Enforcer closure via **pure-GMP Kummer-carry 8-shard static-table kernel architecture** (`26,214` fused steps, zero `Nat.bitwise`, zero `.small4`, zero mutable trie updates, 48% smaller than the 50,357-step baseline) | `AvoiderEnforcerK4LockinCore`, `AvoiderEnforcerK4LockinTable`, `AvoiderEnforcerK4LockinS0..S7`, `AvoiderEnforcerK4Lockin` | Standard (`[propext, Classical.choice, Quot.sound]`; tamper controls zero axioms) |
+
+## Native Multi-Language Verification Receipts
+
+1. **Multi-Kernel Lean 4.35.0 Audit (`verify_six_kernels_v021.py` → `six_kernel_v021_audit.txt`) & Standalone Zero-Import Palomar Bundle (`lean/palomar_z4_hadamard/`):** All 29 headline theorems across 5 modules pass `lean 4.35.0`, `#print axioms` (`VerifyUniversalBarriersAxioms.lean`), `leanchecker`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, and live `NegativeTamperV021.lean` rejection (`exit=1`); `nanoda_bin` passes on `Z4HadamardRankCollapse` (3,356 decls), `Lasserre2SharpN10` (3,659 decls), and standalone zero-import `lean/palomar_z4_hadamard/` (3,090 / 3,394 decls + `NegControlTamper129.lean` rejected `exit=1`), while hitting its documented Windows 1 MiB PE stack limit (`0xC00000FD`) on the deep LRAT/list reductions of `Z4Pow4Exact128`, `RookFolnerFourLevel`, and `AvoiderEnforcerK4Lockin`.
+2. **Safe Rust (`verify_v021_rust.rs`, `#![forbid(unsafe_code)]`, 0 external crates → `rust_v021_receipt.txt`):** Independent verification of all 4 links, exact `i128` Følner duals, LRAT proofs, Cholesky PSD check, 31,729-node Avoider–Enforcer DAG, and negative tamper controls on every link.
+3. **Zig 0.17.0 + x86-64 Inline ASM (`verify_v021_zig.zig`, `-OReleaseSafe`, `popcntq`/`tzcntq` → `zig_v021_receipt.txt`):** Independent verification of Links 1–3 plus from-scratch strict $k = 4$ Avoider–Enforcer solver for $N = 10..16$ (both Avoider-first and Enforcer-first).
+4. **Compiled Eshkol v1.3.6-evolve AD (`eshkol_v021_ad_audit.esk` → `eshkol_v021_receipt.txt`):** Exact higher-order automatic differentiation locating the continuous Hadamard collapse root $x^* = 7.034646$, Lasserre diagonal-dominance boundary $p_{\mathrm{crit}} = 0.107193$, and unique Round-1/Round-2 SA gap peak $k^* = 2.575284$.
+5. **ISO C11 + Moonlab (`libquantumsim.dll`) + QGTL + Tsotchke Quantum RNG (`moonlab_v021_z4_crystal.c`, `-std=c11 -O3 -Wall -Wextra -Werror` → `moonlab_v021_receipt.txt`):** Exact 16-qubit Moonlab entanglement of the 128-element $(\mathbb{Z}/4\mathbb{Z})^4$ fiber crystal (**exact purity $1/4 = 0.250000000000$, $S_2 = 2.00000000$ bits**, `max_diag_err = 0.000e+00`) and $H_4(16)$ ($r_4(16) = 10$, deg $45$, $S_2 = 3.14450240$ bits, $g_{\beta\beta}^{\max} = 9.466708$), exhaustive $O(|G|^2)$ C11 check of `128`/tamper `129`, and pre-registered 40v40 QRNG vs SplitMix64 RCT on $(\mathbb{Z}/4\mathbb{Z})^5$ (honest null `Welch Z = -0.120`, best verified witness $|S| = 306$).
+
+## Standalone AMS-LaTeX Monograph
+
+See [`papers/universal-barriers-v021/`](../../papers/universal-barriers-v021/) for the Playbook v1.3 Gold Standard AMS-LaTeX monograph (`main.tex`, `refs.bib`, `dist/Donahue_2026_universal_barriers_z4_sa_ae.pdf`, `dist/arxiv_submission.tar.gz`, `dist/SHA256SUMS`), guarded by [`lab/tests/test_universal_barriers_v021.py`](../tests/test_universal_barriers_v021.py).

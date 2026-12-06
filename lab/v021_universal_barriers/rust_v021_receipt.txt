@@ -1,0 +1,10 @@
+=== SAFE RUST (#![forbid(unsafe_code)]) INDEPENDENT VERIFIER (v0.21.0) ===
+[PASS] LINK 1: Z_4^4 crystal |S|=128 4AP-free=true (tamper_129_rej=true); F_2^4 size>=6 cover 3072/3072; LRAT Z_4^4 (177v,638c,3108s) PASS (tamper_rej=true); LRAT Z_4^5 (992v,3193c,980s) PASS (tamper_rej=true); Hadamard collapse n=8..30 PASS
+[PASS] LINK 2: L_2^+(H_3(N)) >= N/10 exact census |pts|=52, diag=478, sum_off=416 (margin=+62), Cholesky PSD N=5..18 min_piv=8.830255e-2
+[PASS] LINK 3 (SA2_H6): exact 105/136 (0.772059), 16 templates, valid <=0 orbit residuals, tamper_rej=true
+[PASS] LINK 3 (SA2_H8): exact 301/358 (0.840782), 30 templates, valid <=0 orbit residuals, tamper_rej=true
+[PASS] LINK 3 (SA3_H3_M15): exact 188/487 (0.386037), 64 templates, valid <=0 orbit residuals, tamper_rej=true
+[PASS] LINK 3 (SA4_H3_ap_M9): exact 12432/33491 (0.371204), 98 templates, valid <=0 orbit residuals, tamper_rej=true
+[PASS] LINK 3 (4-LEVEL CHAIN): 12432/33491 < 8/21 < 188/487 < 6/13 < 4/7 verified in exact i128
+[PASS] LINK 4: Strict AE k=4 N=16 AF EnforcerWin clean-room DAG (31729 raw nodes) PASS=true (tamper_rej=true)
+ALL 4 LINKS + ALL NEGATIVE TAMPER CONTROLS VERIFIED IN SAFE RUST!

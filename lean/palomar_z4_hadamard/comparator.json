@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarZ4Hadamard.solution_half_hyperplane",
+    "PalomarZ4Hadamard.solution_hadamard_rank_bound",
+    "PalomarZ4Hadamard.solution_sub_half_collapse_all_ge_8",
+    "PalomarZ4Hadamard.solution_z4pow4_lower_128",
+    "PalomarZ4Hadamard.nonvacuity_concrete"
+  ]
+}

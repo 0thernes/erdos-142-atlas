@@ -1,0 +1,22 @@
+{
+  "z4_4_half12_sym2": {
+    "label": "z4_4_half12_sym2",
+    "n_vars": 177,
+    "orig_clauses": 638,
+    "kept_clauses": 638,
+    "add_steps": 3108,
+    "total_hints": 63386,
+    "cnf_sha256": "7aac0d4eaeb7ceb8e3faf0cda7e1f0b0e69a1ee7722c9e7acef4c21ea40a1b9a",
+    "lrat_sha256": "bd0b50e7cb657ce13442954e3a162277387c56f7d44252bd09954479bfd3a7e2"
+  },
+  "z4_5_allhalf_sym2_core": {
+    "label": "z4_5_allhalf_sym2_core",
+    "n_vars": 992,
+    "orig_clauses": 15410,
+    "kept_clauses": 3193,
+    "add_steps": 980,
+    "total_hints": 10380,
+    "cnf_sha256": "64a328f58b3401e5a956a7d4d4a9531d5f5dbf9520341f12d21f944b0b437416",
+    "lrat_sha256": "7c0b334e76ffe286d7ad9d79b18106ffeeece715b5015defc2f9339ca1dc0557"
+  }
+}

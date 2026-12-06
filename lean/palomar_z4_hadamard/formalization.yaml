@@ -1,0 +1,36 @@
+schema_version: "1.0"
+package_id: "0thernes-erdos142-z4-hadamard-subhalf-collapse"
+title: "Universal Hadamard-Product F_2-Rank Sub-Half Collapse for 4-AP-Free Sets in (Z/4Z)^n (All n >= 8) and Exact 128-Element Crystal in (Z/4Z)^4"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_module: "Challenge"
+solution_module: "Solution"
+non_vacuity_module: "NonVacuity"
+axioms_allowed:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+verification_kernels:
+  - "lean 4.35.0 (-DwarningAsError=true)"
+  - "leanchecker"
+  - "leanchecker-paranoid"
+  - "con-leche --verified"
+  - "con-ron --verified"
+  - "nanoda_bin (unpermitted_axiom_hard_error=true)"
+epistemic_scope:
+  proves_erdos_142: false
+  status_of_erdos_142: "OPEN"
+  what_is_proved:
+    - "Half-fiber affine hyperplane cover for every half-size A in F_2^n (all n >= 1)"
+    - "Biorthogonal F_2-Hadamard rank bound m <= (n + 1)^2 (all n >= 1)"
+    - "Universal sub-half collapse alpha_4((Z/4Z)^n) <= 2^(2n-1) - (2^(n-1) - (n+1)^2 - 1) < |G|/2 for every n >= 8"
+    - "Explicit 128-element 4-AP-free crystal lower bound in (Z/4Z)^4 plus live 129-element tamper rejection"
+  what_is_not_proved_in_this_standalone_bundle:
+    - "The finite LRAT upper-bound closure alpha_4((Z/4Z)^4) <= 128 and (Z/4Z)^5 all-half-cube UNSAT live in root lean/Z4Pow4Exact128.lean"
+    - "Exact values of alpha_4((Z/4Z)^n) for n in {5, 6, 7} and Erdos #142 remain OPEN"

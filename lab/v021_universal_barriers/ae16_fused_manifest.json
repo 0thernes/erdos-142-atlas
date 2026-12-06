@@ -1,0 +1,82 @@
+{
+  "source_json": "lab/maker_breaker_k4/ae16_min_dag.json",
+  "N": 16,
+  "k": 4,
+  "av_first": true,
+  "architecture": "pure_gmp_static_table_8_shard",
+  "total_fused_steps": 26214,
+  "avReply_steps": 7669,
+  "pigeon_steps": 18545,
+  "core_bytes": 62089,
+  "table_bytes": 466004,
+  "master_bytes": 4903,
+  "shards": [
+    {
+      "module": "AvoiderEnforcerK4LockinS0",
+      "start": 0,
+      "end": 3277,
+      "steps": 3277,
+      "bytes": 184265,
+      "sha256": "481206b3adc2fd812cebd10dd8390cb80016e84b50f494f1c3c1fd16700640dd"
+    },
+    {
+      "module": "AvoiderEnforcerK4LockinS1",
+      "start": 3277,
+      "end": 6554,
+      "steps": 3277,
+      "bytes": 193226,
+      "sha256": "4a895eadbdc72f21c71ce7ae49f52a8877f50d81c63bed06cfcc4655706d61a9"
+    },
+    {
+      "module": "AvoiderEnforcerK4LockinS2",
+      "start": 6554,
+      "end": 9831,
+      "steps": 3277,
+      "bytes": 190874,
+      "sha256": "87ca36f34b57005dca7657207bba0666771a1c505e6a57f081fe06473eb91b4f"
+    },
+    {
+      "module": "AvoiderEnforcerK4LockinS3",
+      "start": 9831,
+      "end": 13108,
+      "steps": 3277,
+      "bytes": 195796,
+      "sha256": "be9043d3edd5faa24678e7bc0b9940d140486c35376fea89d1ec9ba4a814645f"
+    },
+    {
+      "module": "AvoiderEnforcerK4LockinS4",
+      "start": 13108,
+      "end": 16385,
+      "steps": 3277,
+      "bytes": 201263,
+      "sha256": "cc376be994ffddb2098e370772b858fbcb42ea125dbc4e34de3b8041ea6d499a"
+    },
+    {
+      "module": "AvoiderEnforcerK4LockinS5",
+      "start": 16385,
+      "end": 19662,
+      "steps": 3277,
+      "bytes": 201450,
+      "sha256": "e878544ac97e5ef5702861c15ea7ae61f94134c3fe42a230d8f7210a1858799f"
+    },
+    {
+      "module": "AvoiderEnforcerK4LockinS6",
+      "start": 19662,
+      "end": 22939,
+      "steps": 3277,
+      "bytes": 204180,
+      "sha256": "c4657245a35835d4ed4f5ed018bbebf0f7bfad2de82abeb11b9c910fbe9dd9e2"
+    },
+    {
+      "module": "AvoiderEnforcerK4LockinS7",
+      "start": 22939,
+      "end": 26214,
+      "steps": 3275,
+      "bytes": 214904,
+      "sha256": "a8f6c430fbc1614c7e7449caca7d104d87b80ab8e3be79657d51ec7a8aae842b"
+    }
+  ],
+  "core_sha256": "6a8a96ecc621e8f19beaf66b03d741c059ea6d34a734ab6ba609f1e7c8aba09a",
+  "table_sha256": "6e7ed47d1b9340856f8862142d02481c225076a5e66fee32abc1683ab3a62645",
+  "master_sha256": "1642f7d01f25f2489998b1eb8102484a879948ac1c2953e2caf34824aa08f76e"
+}
