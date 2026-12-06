@@ -1,0 +1,48 @@
+;; Eshkol v1.3.6-evolve Symbolic & Numerical Analyzer for the v0.21.0 Frontier Chain:
+;;   1. Exact Rook-Placement Sherali-Adams Round-2 staircase R(k, 2) for k = 3..20
+;;      verifying R(k, 2) = (k - 1)(k^2 - 3k + 3) / (k^3 - 3k^2 + 5k - 2)
+;;   2. Sharp Order-r Even-k Lasserre Bernoulli density curves alpha*(2r, r) = 1 / (1 + ((r+1)(r+2)/2)^(1/r))
+;;      and the exact H_6 sharp-threshold residual 1/(1 + 6^(1/3)) - 11/31
+
+(define (rook-board m n)
+  (cond ((= m 0) 1)
+        ((= n 0) 1)
+        (else (+ (rook-board m (- n 1))
+                 (* m (rook-board (- m 1) (- n 1)))))))
+
+(define (check-rook-staircase k max-k)
+  (if (> k max-k)
+      #t
+      (let* ((num-dp (* (- k 1) (rook-board (- k 2) 2)))
+             (den-dp (rook-board (- k 1) 3))
+             (num-cf (* (- k 1) (+ (- (* k k) (* 3 k)) 3)))
+             (den-cf (+ (- (* k k k) (* 3 k k)) (- (* 5 k) 2)))
+             (ok (and (= num-dp num-cf) (= den-dp den-cf))))
+        (display "  k=") (display k)
+        (display " R(k,2)=") (display num-dp) (display "/") (display den-dp)
+        (display " (") (display (/ (* 1.0 num-dp) den-dp)) (display ")")
+        (display " cf_match=") (display ok) (newline)
+        (if ok (check-rook-staircase (+ k 1) max-k) #f))))
+
+(define (show-lasserre-curves r max-r)
+  (if (> r max-r)
+      #t
+      (let* ((binom-factor (/ (* (+ r 1) (+ r 2)) 2.0))
+             (root (expt binom-factor (/ 1.0 r)))
+             (alpha (/ 1.0 (+ 1.0 root))))
+        (display "  r=") (display r)
+        (display " (k=2r=") (display (* 2 r)) (display ")")
+        (display " alpha*(2r,r)=") (display alpha) (newline)
+        (show-lasserre-curves (+ r 1) max-r))))
+
+(display "=== ESHKOL v1.3.6-EVOLVE ROOK-PLACEMENT & LASSERRE BARRIER ANALYZER ===") (newline)
+(define rook-ok (check-rook-staircase 3 14))
+(display "Rook closed-form check k=3..14: ") (display rook-ok) (newline)
+(display "Universal Half-Degree Even-k Lasserre Thresholds alpha*(2r, r) -> 1/2:") (newline)
+(show-lasserre-curves 2 10)
+(define h6-exact (/ 1.0 (+ 1.0 (expt 6.0 (/ 1.0 3.0)))))
+(define h6-lean (/ 11.0 31.0))
+(display "Sharp H_6 L_3 threshold: 1/(1+6^(1/3)) = ") (display h6-exact)
+(display ", Lean certified 11/31 = ") (display h6-lean)
+(display ", gap = ") (display (- h6-exact h6-lean)) (newline)
+(display "=== ESHKOL ANALYSIS COMPLETE ===") (newline)

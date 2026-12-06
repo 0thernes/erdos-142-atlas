@@ -1,0 +1,81 @@
+{
+  "N50_exact_primal": {
+    "N": 50,
+    "r3_50": 16,
+    "method": "Z2-ADMM (4500 iters) + optimal p=0.11 Bernoulli interior blend + exact arbitrary-precision integer Sylvester-Gershgorin congruence",
+    "D": 10000000000,
+    "safe_bern_p": 0.11,
+    "blend_tau": 0.01,
+    "exact_primal_obj_num": 170958795650,
+    "exact_primal_obj_den": 10000000000,
+    "exact_primal_obj": 17.095879565,
+    "certified_strict_pd": true,
+    "proves_strict_floor_gap_gt_17": true,
+    "block_plus": {
+      "certified": true,
+      "label": "N50_plus",
+      "dim": 651,
+      "R_scale": 1884338412,
+      "eig_min_float": 524001.07092789194,
+      "min_diag_int": "3550586490000000000",
+      "min_sdd_margin_int": "3385762158321046383",
+      "worst_off_over_diag": 0.046422
+    },
+    "block_minus": {
+      "certified": true,
+      "label": "N50_minus",
+      "dim": 625,
+      "R_scale": 1923555541,
+      "eig_min_float": 497971.9611712967,
+      "min_diag_int": "3699989224003832292",
+      "min_sdd_margin_int": "3643992961121453874",
+      "worst_off_over_diag": 0.015152
+    },
+    "admm_elapsed_s": 1662.46,
+    "elapsed_s": 1686.37
+  },
+  "N49_decision": {
+    "N": 49,
+    "r3_49": 16,
+    "admm_elapsed_s": 777.11,
+    "exact_sos_dual_ub_num": 17051700290503,
+    "exact_sos_dual_ub_den": 1000000000000,
+    "exact_sos_dual_ub": 17.0517,
+    "exact_sos_density": 0.347994,
+    "slack_ub": 0.083637,
+    "floor_tight_proved_lt_17": false,
+    "exact_primal": {
+      "N": 49,
+      "D": 1000000000,
+      "blend_tau": 0.03,
+      "safe_bern_p": 0.06,
+      "exact_primal_obj_num": 16549051052,
+      "exact_primal_obj_den": 1000000000,
+      "exact_primal_obj": 16.549051052,
+      "certified_strict_pd": true,
+      "block_plus": {
+        "certified": true,
+        "label": "N49_plus",
+        "dim": 626,
+        "R_scale": 587305783,
+        "eig_min_float": 111852.73117620619,
+        "min_diag_int": "344919184000000000",
+        "min_sdd_margin_int": "329580477787185956",
+        "worst_off_over_diag": 0.04447
+      },
+      "block_minus": {
+        "certified": true,
+        "label": "N49_minus",
+        "dim": 600,
+        "R_scale": 607724705,
+        "eig_min_float": 123658.68454943466,
+        "min_diag_int": "369318018999654096",
+        "min_sdd_margin_int": "363978118832813720",
+        "worst_off_over_diag": 0.014511
+      },
+      "mu_int_nonneg_count": 102783,
+      "mu_int_total_orbits": 102839
+    },
+    "floor_gap_proved_gt_17": false
+  }
+}

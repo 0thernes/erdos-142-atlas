@@ -1,0 +1,129 @@
+{
+  "timestamp_utc": "2026-12-06T15:48:37.415199+00:00",
+  "source_sha256": {
+    "sa_frontier_certs.json": "035e6036e2c299ac747e964decbb99efa0fde24bd8bff807f252a45a1dbc55da",
+    "rust_verifier.rs": "08c865608de35e4c8b043aa9539575717b23ae1f6a0e569a6c2252b78238cf26",
+    "zig_verifier.zig": "f06dfc3f659230a6d6988411a16a2e2911b6f233af82fe6ca0f78c1e90a5e069",
+    "ap_popcnt_x64.asm": "d274cb37b57189fb57668a483b7d1ac1508729a073e10d857dd46282564ded51",
+    "c_asm_kap_verifier.c": "d7b50ec9b114e92ac1edb8be2daf3985b5581f8bb198e79a608f5aa93436bdce",
+    "eshkol_lasserre_curves.esk": "ea4112ac4f13413cdf65b00fcac425f0191493844b6fc61e655499c745648d4b",
+    "qgtl_qrng_rct.py": "f7daa94a873002370e15cefe8a0d19f27f5eb1985c176f0e7fd00226c61062a4"
+  },
+  "toolchains": {
+    "safe_rust": {
+      "passed": true,
+      "flags": "#![forbid(unsafe_code)] --edition=2021 -D warnings -O",
+      "compile_s": 0.895,
+      "run_s": 0.069,
+      "output_lines": [
+        "=== SAFE RUST (#![forbid(unsafe_code)]) ZERO-FLOAT FRONTIER VERIFIER ===",
+        "  [SA] H7: PASS (k=7, r=2, M=30, tpls=76, ratio=186/229, cost=326577, E=68650140, groups=32)",
+        "  [SA] H8: PASS (k=8, r=2, M=14, tpls=30, ratio=301/358, cost=10552, E=714000, groups=18)",
+        "  [SA] H9: PASS (k=9, r=2, M=16, tpls=64, ratio=456/529, cost=865406, E=52723392, groups=22)",
+        "  [SA] H10: PASS (k=10, r=2, M=18, tpls=77, ratio=657/748, cost=6091641, E=458199630, groups=28)",
+        "  [SA] SA3_H5: PASS (k=5, r=3, M=7, tpls=23, ratio=7/10, cost=1054, E=44856, groups=4)",
+        "  [SA] SA3_H6: PASS (k=6, r=3, M=8, tpls=24, ratio=3/4, cost=384, E=31504, groups=7)",
+        "  [SA-SEP] PASS: 7/10 < 52/73 (511 < 520) and 3/4 < 105/136 (408 < 420)",
+        "  [ROOK] PASS: R(k,2) = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2) verified against 2D rook recurrence for k=3..25",
+        "  [LASSERRE] PASS: exact integer inequalities verified (6*11^3=7986<=8000, L2_N10 margin 416<478, L3_H3 budget ok)",
+        "=== ALL SAFE RUST EXACT-INTEGER CHECKS PASSED 100% ==="
+      ]
+    },
+    "zig_release_safe": {
+      "passed": true,
+      "flags": "-OReleaseSafe (runtime overflow-checked i128)",
+      "compile_s": 6.853,
+      "run_s": 0.04,
+      "output_lines": [
+        "=== ZIG (-OReleaseSafe) EXACT-INTEGER WALSH & SA_3 VERIFIER ===",
+        "  [WALSH] PASS: exact integer Walsh diagonalization verified on (r=2,N=6), (r=3,N=6), (r=3,N=7) + H_3 PSD",
+        "  [ROOK] PASS: R(k,2) closed form verified k=3..20; R(5,3)=136/209 & R(6,3)=365/501 exact",
+        "  [SA3] PASS: SA3_H5 (224/320 = 7/10, cost=1054, E=44856) & SA3_H6 (150/200 = 3/4, cost=384, E=31504)",
+        "=== ALL ZIG (-OReleaseSafe) EXACT-INTEGER CHECKS PASSED 100% ==="
+      ]
+    },
+    "iso_c11_x64_asm": {
+      "passed": true,
+      "flags": "nasm -f win64 + gcc -O3 -std=c11 -Wall -Wextra -Werror",
+      "assemble_s": 0.018,
+      "compile_s": 0.333,
+      "run_s": 0.045,
+      "output_lines": [
+        "=== ISO C11 + x86-64 HARDWARE POPCNT/BIT-PARALLEL ASM VERIFIER ===",
+        "  [ASM-DIFF] PASS: 200,000 differential checks (k=3..6) match ISO C11 100%",
+        "  [EXACT-R3] PASS: exhaustive ASM branch-and-bound confirmed r_3(1..20) = [1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,9]",
+        "  [WITNESS] PASS: Cantor-16 (r_3(41..50)=16), H_3(8) NonVacuity witness, and 3-AP negative control verified via ASM",
+        "=== ALL ISO C11 + x86-64 ASM CHECKS PASSED 100% ==="
+      ]
+    },
+    "eshkol_v1_3_6": {
+      "passed": true,
+      "flags": "eshkol-run -r (JIT)",
+      "run_s": 0.063,
+      "output_lines": [
+        "=== ESHKOL v1.3.6-EVOLVE ROOK-PLACEMENT & LASSERRE BARRIER ANALYZER ===",
+        "  k=3 R(k,2)=6/13 (0.46153846153846156) cf_match=#t",
+        "  k=4 R(k,2)=21/34 (0.6176470588235294) cf_match=#t",
+        "  k=5 R(k,2)=52/73 (0.7123287671232876) cf_match=#t",
+        "  k=6 R(k,2)=105/136 (0.7720588235294118) cf_match=#t",
+        "  k=7 R(k,2)=186/229 (0.8122270742358079) cf_match=#t",
+        "  k=8 R(k,2)=301/358 (0.840782122905028) cf_match=#t",
+        "  k=9 R(k,2)=456/529 (0.8620037807183365) cf_match=#t",
+        "  k=10 R(k,2)=657/748 (0.8783422459893048) cf_match=#t",
+        "  k=11 R(k,2)=910/1021 (0.89128305582762) cf_match=#t",
+        "  k=12 R(k,2)=1221/1354 (0.9017725258493353) cf_match=#t",
+        "  k=13 R(k,2)=1596/1753 (0.910439247005134) cf_match=#t",
+        "  k=14 R(k,2)=2041/2224 (0.9177158273381295) cf_match=#t",
+        "Rook closed-form check k=3..14: #t",
+        "Universal Half-Degree Even-k Lasserre Thresholds alpha*(2r, r) -> 1/2:",
+        "  r=2 (k=2r=4) alpha*(2r,r)=0.28989794855663564",
+        "  r=3 (k=2r=6) alpha*(2r,r)=0.31701401305280863",
+        "  r=4 (k=2r=8) alpha*(2r,r)=0.33692839624123105",
+        "  r=5 (k=2r=10) alpha*(2r,r)=0.3523091396040268",
+        "  r=6 (k=2r=12) alpha*(2r,r)=0.3646200258005827",
+        "  r=7 (k=2r=14) alpha*(2r,r)=0.37474089837745084",
+        "  r=8 (k=2r=16) alpha*(2r,r)=0.38323662782688594",
+        "  r=9 (k=2r=18) alpha*(2r,r)=0.39048851295758197",
+        "  r=10 (k=2r=20) alpha*(2r,r)=0.3967643295551428",
+        "Sharp H_6 L_3 threshold: 1/(1+6^(1/3)) = 0.3549723794374981, Lean certified 11/31 = 0.3548387096774194, gap = 0.0001336697600787251",
+        "=== ESHKOL ANALYSIS COMPLETE ==="
+      ]
+    },
+    "qgtl_qrng_rct_paper6_only": {
+      "passed": true,
+      "isolation": "Paper 6 telemetry ONLY; ZERO reference in pure-math Papers 1-5",
+      "run_s": 1.774,
+      "benchmarks": [
+        {
+          "benchmark": "H3_N100_randomized_greedy",
+          "N": 100,
+          "k": 3,
+          "paired_trials": 200,
+          "hardware_entropy_mean": 20.15,
+          "hardware_entropy_max": 23,
+          "splitmix64_mean": 20.31,
+          "splitmix64_max": 24,
+          "mean_delta": -0.16,
+          "cohen_d_paired": -0.0945,
+          "two_sided_permutation_p": 0.1991,
+          "reject_null_at_0_05": false
+        },
+        {
+          "benchmark": "H6_N80_randomized_greedy",
+          "N": 80,
+          "k": 6,
+          "paired_trials": 200,
+          "hardware_entropy_mean": 47.975,
+          "hardware_entropy_max": 52,
+          "splitmix64_mean": 47.875,
+          "splitmix64_max": 52,
+          "mean_delta": 0.1,
+          "cohen_d_paired": 0.0512,
+          "two_sided_permutation_p": 0.4899,
+          "reject_null_at_0_05": false
+        }
+      ],
+      "mirrors_count": 26
+    }
+  }
+}

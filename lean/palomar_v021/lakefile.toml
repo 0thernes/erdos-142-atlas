@@ -1,0 +1,15 @@
+name = "palomar_v021"
+version = "0.21.0"
+defaultTargets = ["Challenge", "Solution", "NonVacuity", "Falsify"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "Falsify"

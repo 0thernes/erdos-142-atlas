@@ -1,0 +1,11 @@
+import NonVacuity
+import Falsify.NegControl3APNonZero
+
+#print axioms PalomarV021.solve_L3_H3_Omega_N_TwoThirds
+#print axioms PalomarV021.solve_Universal_KMinus2_Linear
+#print axioms PalomarV021.solve_L3_H6_ElevenThirtyFirsts
+#print axioms PalomarV021.solve_L3_H5_OneFifth
+#print axioms PalomarV021.solve_Integral_Soundness
+#print axioms PalomarV021.nonvacuity_all
+#print axioms PalomarV021.Falsify.tampered_3ap_nonzero_rejected
+#print axioms PalomarV021.Falsify.tampered_negative_moment_rejected

@@ -1,0 +1,421 @@
+{
+  "package": "lean/ (v0.21.0 Lasserre-3 H_3(N) + (k-2)-Order + L_2 N/10 + SAFrontierExact + SA2ExactH8)",
+  "timestamp_utc": "2026-12-06T20:28:37.521711+00:00",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "modules": [
+    "LasserreUniversalBarrier",
+    "LasserreKMinus2Barrier",
+    "Lasserre3BarrierH3",
+    "Lasserre2LinearBarrier10",
+    "SAFrontierExact",
+    "SA2ExactH8"
+  ],
+  "source_sha256": {
+    "LasserreUniversalBarrier.lean": "cc5d3da08b6fb2ec380e3b9ce7c5d72c39c95acd4e057f977afc8891dfb3dc5b",
+    "LasserreKMinus2Barrier.lean": "714b1448762a6c826c25ea821b2e65fb491fdf0b8cebb21e958ac1595124a9b1",
+    "Lasserre3BarrierH3.lean": "0620297d8ff7e87e17b812973e026b5ac93690ae575b032cc7ab75bdea061ac1",
+    "Lasserre2LinearBarrier10.lean": "97e7451bbb5770a1444dbcaa57fb87274a7743fcddbffe234a25006a5179c470",
+    "SAFrontierExact.lean": "ee0d36b91718cbf35e261f74a1da81d747f11669ba387a70531f3648facdebaa",
+    "SA2ExactH8.lean": "a9f60e6e89ec4b0d1741f902f76e7aabdcc30e55b227d728aaeaf33828ef82e5"
+  },
+  "axioms": {
+    "passed": true,
+    "count": 28,
+    "used_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorems": [
+      {
+        "theorem": "LasserreUniversalBarrier.integral_feasible",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.bern_walsh_diag",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre_even_half_degree_all_r_N",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre_even_one_third_all_r_ge_4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre_even_half_density_asymptotic",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre_k_minus_2_linear_blindness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre3_H6_sharp_all_N",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre3_H6_eleven_thirtyfirsts_all_N",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre3_H6_one_third_all_N",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre_even_one_third_all_r_ge_3",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.lasserre3_H5_one_fifth_all_N",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.nonvacuity_k4_N4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.nonvacuity_k5_N5",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "LasserreUniversalBarrier.nonvacuity_k6_N31",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "Lasserre3BarrierH3.lasserre3_H3_two_thirds_all_N",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "Lasserre3BarrierH3.lasserre3_H3_omega_N_two_thirds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "Lasserre3BarrierH3.nonvacuity_L3_H3_N8",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "Lasserre2LinearBarrier10.muLin10_feasible",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "Lasserre2LinearBarrier10.lasserre2_linear_barrier_10_all_N",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "Lasserre2LinearBarrier10.lasserre2_linear_barrier_10_nonvacuity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAFrontierExact.sa2_H7_exact_limit_186_over_229",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SA2ExactH8.sa2_H8_exact_limit_301_over_358",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAFrontierExact.sa2_H9_exact_limit_456_over_529",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAFrontierExact.sa2_H10_exact_limit_657_over_748",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAFrontierExact.sa3_H5_upper_7_over_10",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAFrontierExact.sa3_H6_upper_3_over_4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAFrontierExact.sa3_H5_strict_separation_from_sa2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAFrontierExact.sa3_H6_strict_separation_from_sa2",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "leanchecker": {
+    "LasserreUniversalBarrier": {
+      "passed": true,
+      "elapsed_s": 54.49
+    },
+    "LasserreKMinus2Barrier": {
+      "passed": true,
+      "elapsed_s": 55.54
+    },
+    "Lasserre3BarrierH3": {
+      "passed": true,
+      "elapsed_s": 73.69
+    },
+    "Lasserre2LinearBarrier10": {
+      "passed": true,
+      "elapsed_s": 137.7
+    },
+    "SAFrontierExact": {
+      "passed": true,
+      "elapsed_s": 136.31
+    },
+    "SA2ExactH8": {
+      "passed": true,
+      "elapsed_s": 72.53
+    }
+  },
+  "leanchecker_paranoid": {
+    "LasserreUniversalBarrier": {
+      "passed": true,
+      "elapsed_s": 55.8
+    },
+    "LasserreKMinus2Barrier": {
+      "passed": true,
+      "elapsed_s": 67.43
+    },
+    "Lasserre3BarrierH3": {
+      "passed": true,
+      "elapsed_s": 74.91
+    },
+    "Lasserre2LinearBarrier10": {
+      "passed": true,
+      "elapsed_s": 138.04
+    },
+    "SAFrontierExact": {
+      "passed": true,
+      "elapsed_s": 202.88
+    },
+    "SA2ExactH8": {
+      "passed": true,
+      "elapsed_s": 93.12
+    }
+  },
+  "external_kernels": {
+    "lasserre_universal_kminus2_h3": {
+      "leanexport": {
+        "passed": true,
+        "elapsed_s": 21.88,
+        "size_mb": 359.35,
+        "modules": [
+          "LasserreUniversalBarrier",
+          "LasserreKMinus2Barrier",
+          "Lasserre3BarrierH3"
+        ]
+      },
+      "con_leche": {
+        "passed": true,
+        "elapsed_s": 73.66,
+        "summary": "con-leche: accepted 59018 declarations (--verified)"
+      },
+      "con_ron": {
+        "passed": true,
+        "elapsed_s": 29.93,
+        "summary": "con-ron: accepted 59018 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "passed": true,
+        "elapsed_s": 111.47,
+        "unpermitted_axiom_hard_error": false,
+        "summary": "Checked 60451 declarations with no typechecker errors, 1 pretty printer errors: ["
+      }
+    },
+    "lasserre2_linear_10": {
+      "leanexport": {
+        "passed": true,
+        "elapsed_s": 89.81,
+        "size_mb": 385.58,
+        "modules": [
+          "Lasserre2LinearBarrier10"
+        ]
+      },
+      "con_leche": {
+        "passed": true,
+        "elapsed_s": 197.94,
+        "summary": "con-leche: accepted 62105 declarations (--verified)"
+      },
+      "con_ron": {
+        "passed": true,
+        "elapsed_s": 104.07,
+        "summary": "con-ron: accepted 62105 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "passed": true,
+        "elapsed_s": 173.9,
+        "unpermitted_axiom_hard_error": false,
+        "summary": "Checked 63553 declarations with no typechecker errors, 1 pretty printer errors: ["
+      }
+    },
+    "sa_frontier_exact": {
+      "leanexport": {
+        "passed": true,
+        "elapsed_s": 40.4,
+        "size_mb": 346.29,
+        "modules": [
+          "SAFrontierExact"
+        ]
+      },
+      "con_leche": {
+        "passed": true,
+        "elapsed_s": 122.36,
+        "summary": "con-leche: accepted 58976 declarations (--verified)"
+      },
+      "con_ron": {
+        "passed": true,
+        "elapsed_s": 85.71,
+        "summary": "con-ron: accepted 58976 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "passed": false,
+        "documented_windows_stack_limit": true,
+        "exit_code": 3221225725,
+        "elapsed_s": 155.02,
+        "note": "Windows 1 MiB main-thread stack limit (0xC00000FD) on deep list reduction; independently certified by lean, leanchecker, leanchecker-paranoid, con-leche --verified, and con-ron --verified."
+      }
+    },
+    "sa2_exact_h8": {
+      "leanexport": {
+        "passed": true,
+        "elapsed_s": 30.74,
+        "size_mb": 345.84,
+        "modules": [
+          "SA2ExactH8"
+        ]
+      },
+      "con_leche": {
+        "passed": true,
+        "elapsed_s": 210.15,
+        "summary": "con-leche: accepted 58915 declarations (--verified)"
+      },
+      "con_ron": {
+        "passed": true,
+        "elapsed_s": 56.26,
+        "summary": "con-ron: accepted 58915 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "passed": true,
+        "elapsed_s": 105.33,
+        "unpermitted_axiom_hard_error": false,
+        "summary": "Checked 60352 declarations with no typechecker errors, 1 pretty printer errors: ["
+      }
+    }
+  },
+  "negative_tamper_control": {
+    "passed": true,
+    "exit_code": 1,
+    "elapsed_s": 1.91,
+    "error_excerpt": "tmppyh_v6ia.lean:3:55: error: Tactic `decide` proved that the proposition"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "package": "lean/palomar_v021",
+  "timestamp_utc": "2026-12-06T15:39:12.474334+00:00",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "source_sha256": {
+    "Challenge.lean": "082867eb8ecac3919c12d7d153280b04c5c73372567a377157fa3e80371c2917",
+    "Solution.lean": "904cbcb1302920509f87e95f54c0fe624d8281e1007f88e166ac0cc36069c49b",
+    "NonVacuity.lean": "908a4c0e774b81d4b6ca4eb3aad4958ad10076bb9d59bc0d369890d5e1eef4d2",
+    "Falsify/NegControl3APNonZero.lean": "194d09ab74236f3eeaf2e0f95a966882dcbbaa48abad01442f7018387d1c4798",
+    "VerifyAxioms.lean": "2f89c06f210806e84a4c768ae274ec59c63565055b0287ffa684e549633da867"
+  },
+  "lake_build_wfail": {
+    "passed": true,
+    "elapsed_s": 0.18
+  },
+  "axioms": {
+    "passed": true,
+    "count": 8,
+    "used_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorems": [
+      {
+        "theorem": "PalomarV021.solve_L3_H3_Omega_N_TwoThirds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "PalomarV021.solve_Universal_KMinus2_Linear",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "PalomarV021.solve_L3_H6_ElevenThirtyFirsts",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "PalomarV021.solve_L3_H5_OneFifth",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "PalomarV021.solve_Integral_Soundness",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "PalomarV021.nonvacuity_all",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "PalomarV021.Falsify.tampered_3ap_nonzero_rejected",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "PalomarV021.Falsify.tampered_negative_moment_rejected",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "leanchecker": {
+    "Challenge": {
+      "passed": true,
+      "elapsed_s": 41.14
+    },
+    "Solution": {
+      "passed": true,
+      "elapsed_s": 47.15
+    },
+    "NonVacuity": {
+      "passed": true,
+      "elapsed_s": 46.72
+    },
+    "Falsify": {
+      "passed": true,
+      "elapsed_s": 40.87
+    }
+  },
+  "leanchecker_paranoid": {
+    "Challenge": {
+      "passed": true,
+      "elapsed_s": 48.31
+    },
+    "Solution": {
+      "passed": true,
+      "elapsed_s": 55.9
+    },
+    "NonVacuity": {
+      "passed": true,
+      "elapsed_s": 56.59
+    },
+    "Falsify": {
+      "passed": true,
+      "elapsed_s": 47.85
+    }
+  },
+  "external_kernels": {
+    "leanexport": {
+      "passed": true,
+      "elapsed_s": 14.65,
+      "size_mb": 359.59,
+      "modules": [
+        "Challenge",
+        "Solution",
+        "NonVacuity",
+        "Falsify"
+      ]
+    },
+    "con_leche": {
+      "passed": true,
+      "elapsed_s": 18.93,
+      "summary": "con-leche: accepted 59101 declarations (--verified)"
+    },
+    "con_ron": {
+      "passed": true,
+      "elapsed_s": 11.05,
+      "summary": "con-ron: accepted 59101 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "passed": true,
+      "elapsed_s": 45.71,
+      "unpermitted_axiom_hard_error": false,
+      "summary": "Checked 60538 declarations with no typechecker errors, 1 pretty printer errors: ["
+    }
+  },
+  "negative_tamper_control": {
+    "passed": true,
+    "exit_code": 1,
+    "elapsed_s": 0.94,
+    "error_excerpt": "NegativeTamperTest.lean:11:21: error: Tactic `rfl` failed: The left-hand side"
+  }
+}

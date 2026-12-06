@@ -2614,7 +2614,7 @@ private theorem checkAndCostPatterns_sound {k r N D L : Nat} {y : List Nat → I
     with `constC = num > 0` and `y1C = -den < 0` over prime list `ms` (`ms.length ≥ 1`),
     proves unconditionally for EVERY `m ≥ 1` and explicit `N ≥ N₀(m)`:
     `den * m * sumY1 N y ≤ (num * m + den) * N * D` (i.e. `SA_r(H_k(N)) / N ≤ num/den + 1/m`). -/
-private theorem certified_folner_upper_limit
+theorem certified_folner_upper_limit
     (k r M : Nat) (ms : List Nat) (drop3AP : Bool)
     (hdrop : drop3AP = true → k = 3 ∧ 2 ≤ r)
     (hms : ∀ p ∈ ms, 2 ≤ p) (hms_ne : 1 ≤ ms.length)
