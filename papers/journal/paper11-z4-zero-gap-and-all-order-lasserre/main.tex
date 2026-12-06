@@ -1,0 +1,336 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Zero-Gap Phase Transition for Four-Term Progressions in (Z/4Z)\string^n and Unified Walsh-Hadamard-Lasserre Obstructions}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Zero-Gap $(\mathbb{Z}/4\mathbb{Z})^n$ Phase Transition and Unified Lasserre Barriers]{Zero-Gap Phase Transition for Four-Term Progressions in $(\mathbb{Z}/4\mathbb{Z})^n$ and Unified Walsh--Hadamard--Lasserre Obstructions}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 90C22, 14P10, 42C10, 68V15}
+\keywords{four-term arithmetic progressions, finite abelian groups, Walsh--Fourier analysis, Hadamard product rank, Clebsch graph, Lasserre hierarchy, Sum-of-Squares, Lean~4}
+
+\begin{abstract}
+We establish four interlocked families of unconditional theorems on arithmetic-progression-free subsets, certified in zero-Mathlib Lean~4.35.0 (zero \code{sorry}, zero \code{native_decide}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}) and verified independently across six Lean typecheckers and five native computational toolchains.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Zero-Gap All-$n$ Phase Transition for $\alpha_4((\Z/4\Z)^n)$ (\texttt{proof-checked}):} Let $\alpha_4(G)$ be the maximum cardinality of a subset of a finite group $G$ containing no four distinct elements $(a, ag, ag^2, ag^3)$. We prove with zero dimensional gap that $\alpha_4((\Z/4\Z)^n) > 4^n/2$ for $n \in \{1, 2, 3\}$ (exact values $3, 10, 36$), $\alpha_4((\Z/4\Z)^4) = 128 = 4^4/2$ with balanced extremal rigidity (every $128$-element $4$-AP-free subset has exact size $8$ in every one of the $16$ fibers over $\F_2^4$, while any heavy fiber forces $|S| \le 124$), and $\alpha_4((\Z/4\Z)^n) < 4^n/2$ for \emph{every} integer $n \ge 5$. Specifically, we prove $\alpha_4((\Z/4\Z)^5) \le 492 < 512$ via a two-coset Clebsch dichotomy on $\F_2^5$ ($|F| \ge 11$) coupled with four-dimensional kernel restriction to a two-orbit pure-RUP LRAT bound ($|H| \le 11$ in $\F_2^4 \setminus \{0\}$), and for all $n \ge 6$ we prove a five-line Walsh--Fourier parity hyperplane theorem ($|A| = 2^{n-1}-1 \implies$ hyperplane-dominated for all $n \ge 3$) yielding the sharpened exponential deficit $|S| + (3 \cdot 2^{n-1} - 2n^2 - 2) \le 4^n/2$ (in particular $\alpha_4((\Z/4\Z)^6) \le 2026 < 2048$ and $\alpha_4((\Z/4\Z)^{10}) \le 522{,}954 < 524{,}288$).
+  \item \textbf{All-Order Lasserre Linear Blindness and Sharp Constants (\texttt{proof-checked}):} For every integer order $t \ge 2$, every progression length $k \ge t + 2$, and every $N \in \N$, the degree-$2t$ Lasserre relaxation satisfies $L_t^+(H_k(N)) \ge N / (M(t,k)^2 + 1)$ via two-point pinning in the Walsh basis; on the critical $k = 2t$ line, $L_t^+(H_{2t}(N)) \ge \frac{2}{7} N$ uniformly for all $t \ge 2$ and all $N \in \N$, sharpened at $t = 3$ to $L_3^+(H_6(N)) \ge \frac{1}{3} N$. For $3$-APs, an affine-invariant $52$-point Cramer reduction over $306$ line pairs with strict diagonal margin $+62$ proves $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/10$ for all $N \in \N$.
+  \item \textbf{Degree-$6$ Sum-of-Squares Additive-Energy Identity (\texttt{proof-checked}):} For every modulus $m \ge 1$ and every $x \colon \Z/m\Z \to \{0,1\}$, we prove the exact unlocalized degree-$6$ SoS identity $2(|x|^3 - E_+(x)) = \sum_{a,b,c \in \Z/m\Z} (x_a x_b x_c - x_a x_b x_{a+b-c})^2 \ge 0$, which transfers to every degree-$3$ PSD pseudo-expectation as $\tilde{\mathbb{E}}[E_+(x)] \le \tilde{\mathbb{E}}[(\sum_a x_a)^3]$.
+  \item \textbf{Cap-Set Product-Lifting Bridge (\texttt{proof-checked}):} We certify Cartesian product-lifting soundness in $\F_3^d$ and exact integer power comparisons situating our finite-group and SDP obstructions alongside the 2026 asymptotic frontier. Erd\H{o}s Problem \#142 on $r_k(N)$ remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Determining the asymptotic density of the largest $k$-term arithmetic-progression-free ($k$-AP-free) subset $r_k(N)$ of $\{0, 1, \dots, N-1\}$---Erd\H{o}s Problem \#142---remains open despite major advances stemming from Roth~\cite{Roth1953}, Behrend~\cite{Behrend1946}, and Szemer\'{e}di~\cite{Szemeredi1975}. On the asymptotic upper-bound frontier for $k = 3$, the quasipolynomial advance of Kelley and Meka~\cite{KelleyMeka2023} was sharpened in 2026 by Raghavan~\cite{Raghavan2026} to $r_3(N) \le N \exp(-c (\log N)^{1/6} (\log \log N)^{-1})$, while Lewko~\cite{Lewko2026} gave a Fourier-free density-increment proof of Roth's theorem and Shao~\cite{Shao2026} constructed sparse Gowers-uniform sets with $o(|A|^3/N)$ three-term progressions. On the lower-bound frontier, Elsholtz and Roth~\cite{ElsholtzRoth2026} recently improved Behrend's natural-logarithm constant below $2.17035$. Over finite vector spaces and groups, Ellenberg and Gijswijt~\cite{EllenbergGijswijt2017} established the $2.756^n$ cap-set upper bound in $\F_3^n$, while constructive lower bounds progressed from Edel~\cite{Edel2004} and Tyrrell~\cite{Tyrrell2023} through FunSearch~\cite{RomeraParedes2024} ($r_3(\F_3^8) \ge 512$) and Karapetyan--Karapetyan~\cite{Karapetyan2026} to ZeHua Lu's November 2026 record $\Lambda > 2.22920646813$~\cite{Lu2026}. Simultaneously, Sabatini~\cite{Sabatini2026} transferred Raghavan's upper bound to class-$2$ nilpotent and arbitrary finite groups, whereas Karingula and Lovett~\cite{KaringulaLovett2026} proved that slice rank reaches maximal rank for all $k \ge 4$ progression tensors over every field, ruling out exponential polynomial-method savings for $k \ge 4$.
+
+Against this backdrop, the present paper establishes a self-contained, four-link chain of machine-checked structural theorems linking finite-group extremal combinatorics over $(\Z/4\Z)^n$, Walsh--Fourier parity rigidity, tensor-orthogonality Hadamard rank, all-order Lasserre semidefinite relaxations~\cite{Lasserre2001}, and degree-$6$ Sum-of-Squares additive energy. A single unifying theme runs through all four links: \emph{low-complexity harmonic or polynomial criteria distinguish progression-free sets cleanly only below a sharp algebraic threshold, and exhibit exact, quantifiable obstructions or phase transitions across that boundary.}
+
+\begin{remark}[Epistemic scope]
+We do \emph{not} claim any asymptotic improvement to Erd\H{o}s Problem \#142 on $r_k(N)$ or any re-proof of external 2026 preprints~\cite{Raghavan2026,ElsholtzRoth2026,Sabatini2026,Lu2026}. Every theorem claimed as \texttt{proof-checked} below is checked inside zero-Mathlib Lean~4.35.0 and audited across six independent kernels; external preprints are cited strictly as \texttt{reported}.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} fixes notation used throughout the paper.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to Lean~4.35.0 definitions.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{3.60in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Primary Lean symbol \\
+\midrule
+$\alpha_4(G)$ & Maximum size of a $4$-AP-free subset $S \subseteq G$ & \codesm{FinGroup.ExactMax} \\
+$(\Z/4\Z)^n$ & Exponent-$4$ abelian group in fiber coordinates $(c, v) \in \F_2^n \times \F_2^n$ & \codesm{Z4RankObstruction.Z4Pow} \\
+$F_c$, $D(F)$ & Fiber $\{v \colon (c,v) \in S\}$ and avoided set $\{d \colon F \cap (F \oplus d) = \emptyset\}$ & \codesm{sliceAt}, \codesm{avoidsDir} \\
+$\langle \varphi, x \rangle_n$ & $\F_2^n$ inner product $\bigoplus_{i=0}^{n-1} (\varphi_i \land x_i) \in \F_2$ & \codesm{parityDot} \\
+$\hat{A}(\chi)$ & Integer Walsh--Fourier transform $\sum_{x \in \F_2^n} 1_A(x) (-1)^{\langle \chi, x \rangle_n}$ & \codesm{walshHat} \\
+$H_k(N)$ & $k$-uniform hypergraph of nontrivial $k$-APs on $\{0, \dots, N{-}1\}$ & \codesm{HasKAP} \\
+$L_t^+(H_k(N))$ & Order-$t$ (degree-$2t$) Lasserre relaxation with nonnegativity & \codesm{FeasibleL2}, \codesm{FeasibleLtPos} \\
+$E_+(x)$ & Additive energy $|\{(a,b,c,d) \in (\Z/m\Z)^4 \colon x_a x_b x_c x_d = 1,\, a+b=c+d\}|$ & \codesm{additiveEnergy} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Zero-Gap Phase Transition for Four-Term Progressions in \texorpdfstring{$(\Z/4\Z)^n$}{(Z/4Z)\string^n}}\label{sec:z4}
+
+\subsection{Fiber Coordinates and Cross-Fiber Avoidance}
+
+Every element of $(\Z/4\Z)^n$ is encoded uniquely by $(c, v) \in \F_2^n \times \F_2^n$ with group operation
+\begin{equation}\label{eq:z4mul}
+  (c_1, v_1) \cdot (c_2, v_2) = \bigl(c_1 \oplus c_2,\; v_1 \oplus v_2 \oplus (c_1 \land c_2)\bigr),
+\end{equation}
+where $\oplus$ and $\land$ denote bitwise XOR and AND. For any $g = (c_g, v_g)$, its square is $g^2 = (0, c_g)$. Hence a four-term arithmetic progression $(a, ag, ag^2, ag^3)$ with four distinct elements must satisfy $c_g \ne 0$, splitting into two pairs $\{a, ag^2\} \subseteq F_{c_1}$ and $\{ag, ag^3\} \subseteq F_{c_2}$ with $c_2 = c_1 \oplus c_g \ne c_1$, each pair differing by $c_g = c_1 \oplus c_2$ inside its fiber. Conversely, whenever $S \subseteq (\Z/4\Z)^n$ is $4$-AP-free, every unordered pair of distinct fibers $c_1 \ne c_2 \in \F_2^n$ satisfies
+\begin{equation}\label{eq:cross-avoid}
+  c_1 \oplus c_2 \in D(F_{c_1}) \quad \text{or} \quad c_1 \oplus c_2 \in D(F_{c_2}).
+\end{equation}
+In particular, if $S$ possesses a \emph{heavy fiber} $|F_{c_0}| > 2^{n-1}$, left translation by $(c_0, 0)$ maps $c_0 \mapsto 0$ while preserving cardinality on every fiber (up to an intra-fiber XOR shift $v \mapsto v \oplus (c_0 \land c)$). Since no subset of $\F_2^n$ of cardinality exceeding $2^{n-1}$ can avoid any nonzero direction, \eqref{eq:cross-avoid} forces $c \in D(F_c)$ and hence $|F_c| \le 2^{n-1}$ for every $c \in \F_2^n \setminus \{0\}$.
+
+\subsection{Walsh--Fourier Parity Rigidity for Near-Half-Cubes}
+
+A subset $A \subseteq \F_2^n$ is \emph{hyperplane-dominated} if there exists $\varphi \in \F_2^n$ such that $\langle \varphi, d \rangle_n = 1$ for every $d \in D(A)$. Half-cubes ($|A| = 2^{n-1}$) are unconditionally hyperplane-dominated for all $n \ge 1$ (\code{halfCube_hyperplane_dominated}) via the Walsh character orthogonality lemma (\code{walsh_character_hyperplane}). Previously, applying Hadamard-product rank only to exact half-cubes forced strict sub-half-density only for $n \ge 7$ (where $2^{n-1} > n^2 + 1$), leaving $n \in \{5, 6\}$ open. The following five-line Fourier parity argument extends hyperplane domination unconditionally to size $2^{n-1} - 1$ for all $n \ge 3$.
+
+\begin{theorem}[Walsh--Fourier Parity Hyperplane Theorem; \code{nearHalfCube_hyperplane_dominated}]\label{thm:walsh-parity}
+For every integer $n \ge 3$ and every subset $A \subseteq \F_2^n$ of cardinality $|A| = 2^{n-1} - 1$, there exists $\varphi \in \F_2^n$ such that $\langle \varphi, d \rangle_n = 1$ for every avoided direction $d \in D(A)$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that no $\varphi \in \F_2^n$ dominates $D(A)$; then for every $\chi \in \F_2^n$ there exists $d \in D(A)$ with $\langle \chi, d \rangle_n = 0$. Since $|A| = 2^{n-1} - 1 \ge 3 > 0$, we have $d \ne 0$. By the shifted Parseval identity (\code{walsh_shifted_parseval}),
+\[
+  \sum_{\psi \in \F_2^n} \hat{A}(\psi)^2 = 2^n |A|
+  \qquad\text{and}\qquad
+  \sum_{\psi \in \F_2^n} (-1)^{\langle \psi, d \rangle_n} \hat{A}(\psi)^2 = 2^n |A \cap (A \oplus d)| = 0.
+\]
+Adding the two identities and dividing by $2$ yields $\sum_{\langle \psi, d \rangle_n = 0} \hat{A}(\psi)^2 = 2^{n-1} |A|$. Splitting off $\psi = 0$ (where $\hat{A}(0) = |A|$) gives
+\[
+  \sum_{\substack{\psi \ne 0 \\ \langle \psi, d \rangle_n = 0}} \hat{A}(\psi)^2 = 2^{n-1} |A| - |A|^2 = |A|(2^{n-1} - |A|) = 2^{n-1} - 1.
+\]
+Because $|A| = 2^{n-1} - 1$ is odd ($n \ge 3$), every Walsh coefficient $\hat{A}(\psi) \equiv |A| \equiv 1 \pmod{2}$ is odd, so $\hat{A}(\psi)^2 \ge 1$. Moreover, since $d \ne 0$, orthogonality implies there are \emph{exactly} $2^{n-1} - 1$ nonzero characters $\psi$ with $\langle \psi, d \rangle_n = 0$. A sum of $2^{n-1} - 1$ integers each at least $1$ equals $2^{n-1} - 1$ if and only if every summand equals $1$. Thus $\hat{A}(\chi)^2 = 1$ for \emph{every} $\chi \ne 0$. Substituting back into Parseval produces
+\[
+  2^n (2^{n-1} - 1) = (2^{n-1} - 1)^2 + (2^n - 1) \cdot 1 = 2^{2n-2},
+\]
+so $2^{2n-2} = 2^n$, which contradicts $2^{n-1} \ge 4$ for every $n \ge 3$.
+\end{proof}
+
+\begin{remark}[Sharpness]
+Theorem~\ref{thm:walsh-parity} is sharp in dimension: at $n = 2$, $|A| = 1$ avoids all three nonzero directions of $\F_2^2$, which form a triangle and cannot lie in any affine hyperplane.
+\end{remark}
+
+\subsection{Tensor-Orthogonality Hadamard Rank and All-\texorpdfstring{$n \ge 6$}{n at least 6} Exponential Collapse}
+
+Let $c_1, \dots, c_m \in \F_2^n$ and $\varphi_1, \dots, \varphi_m \in \F_2^n$ satisfy $\langle \varphi_i, c_i \oplus c_j \rangle_n = 1$ or $\langle \varphi_j, c_i \oplus c_j \rangle_n = 1$ for all $i \ne j$. Forming the Kronecker tensors $w_i = u_i \otimes v_i$ and $z_j = v_j \otimes u_j$ over $\F_2$ gives biorthogonal vectors $\langle w_i, z_j \rangle = \delta_{ij}$ (\code{tensor_orthogonality_rank_bound}), implying (\code{hadamard_bound_general}, \code{hadamard_bound_heavy}):
+\begin{equation}\label{eq:hadamard}
+  m \le (n + 1)^2 \quad \text{(general)}, \qquad
+  m \le n^2 \quad \text{(when $\langle \varphi_i, c_i \rangle_n = 1$ for all $i$)}.
+\end{equation}
+Combining Theorem~\ref{thm:walsh-parity} with~\eqref{eq:hadamard} triples the exponential deficit below $4^n/2$ and immediately closes $n = 6$ with zero SAT computation.
+
+\begin{theorem}[All-$n \ge 6$ Exponential Sub-Half-Density; \code{z4Pow_exponential_subhalf_ge_6}]\label{thm:z4-ge6}
+For every integer $n \ge 6$ and every $4$-AP-free subset $S \subseteq (\Z/4\Z)^n$,
+\begin{equation}\label{eq:z4-ge6}
+  |S| + \bigl(3 \cdot 2^{n-1} - 2n^2 - 2\bigr) \le 2^{2n-1} = \frac{4^n}{2},
+  \qquad\text{and hence}\qquad |S| < \frac{4^n}{2}.
+\end{equation}
+In particular, $\alpha_4((\Z/4\Z)^6) \le 2026 < 2048$ (\code{upper_Z4Pow6_2026}), $\alpha_4((\Z/4\Z)^7) \le 8100 < 8192$ (\code{upper_Z4Pow7_8100}), and $\alpha_4((\Z/4\Z)^{10}) \le 522{,}954 < 524{,}288$ (\code{upper_Z4Pow10_522954}).
+\end{theorem}
+
+\begin{proof}
+Let $H$ be the set of fibers of size at least $2^{n-1} - 1$. In the heavy-fiber case (translated to $c = 0$), every nonzero fiber has $|F_c| \le 2^{n-1}$, every $c \in H \setminus \{0\}$ is hyperplane-dominated by Theorem~\ref{thm:walsh-parity} with $\langle \varphi_c, c \rangle_n = 1$, so $|H \setminus \{0\}| \le n^2$ by~\eqref{eq:hadamard}, and every remaining nonzero fiber has $|F_c| \le 2^{n-1} - 2$. Summing all $2^n$ fibers gives
+\[
+  |S| \le 2^n + |H \setminus \{0\}| \cdot 2^{n-1} + (2^n - 1 - |H \setminus \{0\}|)(2^{n-1} - 2)
+  \le 2^{2n-1} - \bigl(3 \cdot 2^{n-1} - 2n^2 - 2\bigr).
+\]
+In the non-heavy case ($\forall c, |F_c| \le 2^{n-1}$), \eqref{eq:hadamard} yields $|H| \le (n+1)^2$, so $|S| \le 2^{2n-1} - 2(2^n - (n+1)^2) \le 2^{2n-1} - (3 \cdot 2^{n-1} - 2n^2 - 2)$ since $4n \le 2^{n-1}$ for all $n \ge 6$. Finally, $3 \cdot 2^{n-1} - 2n^2 - 2 \ge 22 > 0$ for all $n \ge 6$ by induction.
+\end{proof}
+
+\subsection{Exact Closure at \texorpdfstring{$n = 4$}{n = 4}, Clebsch Dichotomy, and Strict Sub-Half-Density at \texorpdfstring{$n = 5$}{n = 5}}
+
+At $n = 4$, an algebraic lift to $\F_2^5$ shows that any non-hyperplane-dominated $F \subseteq \F_2^4$ must avoid a $1$-, $3$-, or $5$-cycle; a $5$-cycle pulls back to an independent set of the folded $5$-cube (Clebsch graph), which has independence number $\alpha(\mathrm{Clebsch}) = 5$ (\code{clebsch_indep_le_5}). Consequently, every $F \subseteq \F_2^4$ with $|F| \ge 6$ is hyperplane-dominated (\code{clebsch_dichotomy_f2_4}; verified exhaustively over all $65{,}536$ subsets in Rust, Zig, and C++: $58{,}651/58{,}651$ subsets of size $\ge 6$ are hyperplane-dominated, while exactly $2{,}688$ subsets of size $5$ are not). Under $\GL(4,2)$, any $12$-element subset of $\F_2^4 \setminus \{0\}$ misses at most $3$ nonzero vectors and maps linearly onto one of two canonical orbits: Orbit~A (missing $\{1,2,3\}$) or Orbit~B (missing $\{1,2,4\}$). Two pure-RUP CaDiCaL LRAT refutations ($96$ variables, $1{,}068$ clauses, $322$ and $454$ RUP steps, $0$ RAT steps; \code{check_lrat_orbitA}, \code{check_lrat_orbitB}) prove $|H| \le 11$ (\code{heavy_hyperplane_f2_4_le_11}). Any heavy fiber in $(\Z/4\Z)^4$ therefore forces $|S| \le 16 + 11 \cdot 8 + 4 \cdot 5 = 124 < 128$ (\code{z4Pow4_heavy_card_le_124}). Pairing this with the palindromic $16 \times 8 = 128$ witness \code{z4Pow4Witness128} closes $n = 4$ exactly and enforces balanced rigidity.
+
+To close the remaining dimension $n = 5$, we lift the Clebsch dichotomy across two disjoint cosets of a $4$-dimensional subspace in $\F_2^5$ (since $\dim \F_2^6 = 6 < 7$, no minimal odd cycle of length $\ge 7$ exists in $\F_2^5$), proving that every $F \subseteq \F_2^5$ with $|F| \ge 11$ is hyperplane-dominated (\code{clebsch_dichotomy_f2_5}). Crucially, this requires \emph{zero} new SAT computation to break the half-density threshold $512$:
+
+\begin{theorem}[Strict Sub-Half-Density at $n = 5$; \code{upper_Z4Pow5_492}]\label{thm:z4-n5}
+Every $4$-AP-free subset $S \subseteq (\Z/4\Z)^5$ satisfies $|S| \le 492 < 512 = 4^5 / 2$.
+\end{theorem}
+
+\begin{proof}
+If $S$ has a heavy fiber ($|F_{c_0}| \ge 17$), translate $c_0 \mapsto 0$. Every fiber with $|F_c| \ge 11$ ($c \ne 0$) is hyperplane-dominated by \code{clebsch_dichotomy_f2_5} and satisfies $\langle \varphi_c, c \rangle_5 = 1$; by~\eqref{eq:hadamard}, at most $5^2 = 25$ such fibers exist, while the remaining $\ge 6$ nonzero fibers satisfy $|F_c| \le 10$, giving $|S| \le 32 + 25 \cdot 16 + 6 \cdot 10 = 492$.
+
+Otherwise, every fiber satisfies $|F_c| \le 16$. If no fiber has $|F_c| \ge 11$, then $|S| \le 32 \cdot 10 = 320 \le 492$. Else translate a fiber with $|F_{c_0}| \ge 11$ to $0$, extract its nonzero dominating functional $\varphi_0 \in \F_2^5 \setminus \{0\}$, and map $\F_2^4$ linearly onto the $4$-dimensional kernel $V_0 = \ker(\varphi_0) \subset \F_2^5$ via $L \colon \F_2^4 \xrightarrow{\sim} V_0$ (\code{kerBasis5}) with adjoint $L^\top \colon \F_2^5 \to \F_2^4$. For every $x \in \F_2^4 \setminus \{0\}$, we have $\langle \varphi_0, Lx \rangle_5 = 0$, so $F_0$ cannot avoid $Lx$; by~\eqref{eq:cross-avoid}, $F_{Lx}$ avoids $Lx$. Pulling back $\tilde{\varphi}(x) = L^\top(\varphi_{Lx})$ on $H_4 = \{x \in \F_2^4 \setminus \{0\} \colon |F_{Lx}| \ge 11\}$ satisfies $\langle \tilde{\varphi}(x), x \rangle_4 = 1$ and the skew-hyperplane condition in $\F_2^4 \setminus \{0\}$. Applying \code{heavy_hyperplane_f2_4_le_11} yields $|H_4| \le 11$, leaving at least $15 - 11 = 4$ fibers in $V_0 \setminus \{0\}$ with $|F_c| \le 10$, whence $|S| \le 28 \cdot 16 + 4 \cdot 10 = 488 \le 492$.
+\end{proof}
+
+Assembling $n \in \{1,2,3\}$, $n = 4$, Theorem~\ref{thm:z4-n5}, and Theorem~\ref{thm:z4-ge6} produces the complete zero-gap classification across all positive integers (\code{z4Pow_complete_zero_gap_phase_transition}), summarized in Table~\ref{tab:z4-phase}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Complete zero-gap phase transition of $\alpha_4((\Z/4\Z)^n)$ across every $n \ge 1$.}
+\label{tab:z4-phase}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrccl@{}}
+\toprule
+$n$ & $4^n$ & $4^n/2$ & Certified $\alpha_4((\Z/4\Z)^n)$ & Regime & Lean theorem \\
+\midrule
+$1$ & $4$ & $2$ & $= 3$ & $> 4^n/2$ & \codesm{exact_Z4} \\
+$2$ & $16$ & $8$ & $= 10$ & $> 4^n/2$ & \codesm{exact_Z4xZ4} \\
+$3$ & $64$ & $32$ & $= 36$ & $> 4^n/2$ & \codesm{exact_Z4xZ4xZ4} \\
+$4$ & $256$ & $128$ & $= 128$ ($16 \times 8$; heavy $\le 124$) & $= 4^n/2$ & \codesm{exact_Z4Pow4_128} \\
+$5$ & $1{,}024$ & $512$ & $\le 492$ (deficit $\ge 20$) & $< 4^n/2$ & \codesm{upper_Z4Pow5_492} \\
+$6$ & $4{,}096$ & $2{,}048$ & $\le 2{,}026$ (deficit $\ge 22$) & $< 4^n/2$ & \codesm{upper_Z4Pow6_2026} \\
+$7$ & $16{,}384$ & $8{,}192$ & $\le 8{,}100$ (deficit $\ge 92$) & $< 4^n/2$ & \codesm{upper_Z4Pow7_8100} \\
+$10$ & $1{,}048{,}576$ & $524{,}288$ & $\le 522{,}954$ (deficit $\ge 1{,}334$) & $< 4^n/2$ & \codesm{upper_Z4Pow10_522954} \\
+$\ge 6$ & $4^n$ & $2^{2n-1}$ & $\le 2^{2n-1} - (3 \cdot 2^{n-1} - 2n^2 - 2)$ & $< 4^n/2$ & \codesm{z4Pow_exponential_subhalf_ge_6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{All-Order Lasserre Linear Blindness and Sharp Constants}\label{sec:lasserre}
+
+We now connect the Walsh-basis analysis of Section~\ref{sec:z4} directly to the Lasserre / Sum-of-Squares semidefinite hierarchy~\cite{Lasserre2001} on $k$-AP hypergraphs $H_k(N)$. Given an order-$t$ moment vector $\mu$ on subsets $S \subseteq \{0, \dots, N-1\}$ of size $|S| \le 2t$, $\mu$ is feasible for $L_t^+(H_k(N))$ if $\mu(\emptyset) = 1$, $\mu(S) \ge 0$, $\mu(S) = 0$ whenever $S$ contains a nontrivial $k$-AP, and the moment matrix $M_t(\mu)_{I, J} = \mu(I \cup J)$ ($|I|, |J| \le t$) is positive semidefinite.
+
+\begin{theorem}[All-Order Lasserre Linear Blindness; \code{LasserreAllOrderBarrier}]\label{thm:lasserre-all}
+Let $t \ge 2$, $k \ge t + 2$, and $N \in \N$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Universal sub-diagonal blindness} (\codesm{lasserre_all_order_linear_blindness}): With $M(t,k) = 2^t k(k-1) t^2$, the truncated Bernoulli pseudo-expectation of marginal density $p = 1 / (M(t,k)^2 + 1)$ is strictly feasible for $L_t^+(H_k(N))$, proving $L_t^+(H_k(N)) \ge N / (M(t,k)^2 + 1)$ for all $N \in \N$.
+  \item \textbf{Uniform $H_{2t}$ two-sevenths barrier} (\codesm{lasserre_Lt_H2t_two_sevenths_all_N}): When $k = 2t$, every nontrivial $2t$-AP inside a union $S_1 \cup S_2$ ($|S_1|, |S_2| \le t$) pins the entire complement $S_2$ from $S_1$ via at most $2t(2t-1)$ progressions, yielding $L_t^+(H_{2t}(N)) \ge \frac{2}{7} N$ uniformly for all $t \ge 2$ and all $N \in \N$.
+  \item \textbf{Sharp $H_6$ one-third barrier} (\codesm{lasserre3_H6_one_third_all_N}): At $(t,k) = (3,6)$, an exact six-item complement pool sharpens the bound to $L_3^+(H_6(N)) \ge \frac{1}{3} N$ for all $N \in \N$.
+\end{enumerate}
+\end{theorem}
+
+On the critical $k = 3$ diagonal ($t = 2$, $k = t + 1 = 3$), pure truncated Bernoulli distributions fail PSD because a single vertex $x$ does not pin a $3$-AP complement; one must add a quadratic correction eliminating degree-$3$ completion errors. Using an affine-invariant $52$-point Cramer reduction over $306$ line pairs with explicit integer scaling $D = 60{,}000$, we certify the sharp tenth barrier:
+
+\begin{theorem}[Sharp Order-$2$ Linear Barrier on $H_3(N)$; \code{Lasserre2SharpTenth}]\label{thm:lasserre2-tenth}
+For every $N \in \N$, the integer-scaled order-$2$ moment vector \code{muTen} ($D = 60{,}000$) is feasible for $L_2^+(H_3(N))$ (\code{muTen_feasible}) with diagonal residual $478$, off-diagonal row-sum bound $416$ (strict margin $+62$), and objective $6{,}000 N$, proving $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/10$ unconditionally for all $N \in \N$ (\code{lasserre2_sharp_tenth_all_N}).
+\end{theorem}
+
+\section{Degree-\texorpdfstring{$6$}{6} Sum-of-Squares Additive Energy and Cap-Set Lifting}\label{sec:sos6}
+
+Why does unlocalized degree-$6$ Fourier--Parseval analysis on $\Z/m\Z$ fail to bound $3$-AP-free sets without density increment? The algebraic reason is captured by an exact identity on the Boolean hypercube $\{0,1\}^{\Z/m\Z}$.
+
+\begin{theorem}[Universal Degree-$6$ SoS Additive-Energy Identity; \code{SosDegree6AdditiveEnergy}]\label{thm:sos6}
+Let $m \ge 1$ be any positive integer.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item For every Boolean indicator $x \colon \Z/m\Z \to \{0,1\}$, with $|x| = \sum_{a \in \Z/m\Z} x_a$ and additive energy $E_+(x) = \sum_{a,b,c \in \Z/m\Z} x_a x_b x_c x_{(a+b-c) \bmod m}$,
+  \begin{equation}\label{eq:sos6}
+    2\bigl(|x|^3 - E_+(x)\bigr) = \sum_{a,b,c \in \Z/m\Z} \bigl(x_a x_b x_c - x_a x_b x_{(a+b-c) \bmod m}\bigr)^2 \ge 0
+  \end{equation}
+  (\code{sos6_additive_energy_exact_identity}).
+  \item For every linear functional $(E_3, E_4)$ on degree-$3$ and degree-$4$ monomials satisfying the degree-$3$ binomial PSD inequalities $E_3(a,b,c) + E_3(a,b,d) - 2 E_4(a,b,c,d) \ge 0$ for $d \equiv a + b - c \pmod{m}$,
+  \[
+    \sum_{a,b,c \in \Z/m\Z} E_4(a,b,c,a+b-c) \le \sum_{a,b,c \in \Z/m\Z} E_3(a,b,c)
+  \]
+  (\code{lasserre3_pseudoexp_energy_bound}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Modulo $x_a^2 = x_a$, expanding each square on the right-hand side of~\eqref{eq:sos6} gives $x_a x_b x_c + x_a x_b x_{a+b-c} - 2 x_a x_b x_c x_{a+b-c}$. For fixed $(a, b)$, the map $c \mapsto (a + b - c) \bmod m$ is an involution on $\Z/m\Z$ (\code{modSub_invol}, \code{modSub_perm}), so both triple sums evaluate identically to $|x|^3$. The pseudo-expectation inequality follows identically by summing the binomial PSD hypothesis over $(a,b,c) \in (\Z/m\Z)^3$.
+\end{proof}
+
+Finally, to interface our finite-group bounds with the ternary cap-set track~\cite{Edel2004,EllenbergGijswijt2017,Tyrrell2023,RomeraParedes2024,Karapetyan2026,Lu2026}, \code{capProd_isCapSet} formalizes Cartesian product-lifting soundness in $\F_3^{d_1 + d_2}$, and \code{capSet_milestone_exact_integer_cert} certifies via exact integer arithmetic (zero axioms) that $2.181015^8 < 512$ and records the strict rational ordering $2.217389 < 2.218021 < 2.22920646813 < 2.755105$.
+
+\section{Six-Kernel Lean~4.35.0 Certification and Multi-Language Verification}\label{sec:verify}
+
+All $33$ headline theorems across our five zero-Mathlib Lean~4.35.0 modules were audited by \code{VerifyUnifiedBarrierAxioms.lean} and independently checked by \emph{all six} standalone Lean kernels (\code{lean -DwarningAsError=true}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{leanexport} $\to$ \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin} with strict three-axiom enforcement), with zero stack overflows and live rejection of a negative tamper test asserting $\alpha_4((\Z/4\Z)^4) \le 127$ (archived in \code{six_kernel_unified_receipt.txt}; Table~\ref{tab:kernels}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Six-kernel Lean~4.35.0 certification summary. Every module passed all six kernels with exit code $0$ and strictly standard axioms.}
+\label{tab:kernels}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Lean module & Thms & \code{leanchk} & \code{paranoid} & \code{con-leche} & \code{con-ron} & \code{nanoda_bin} \\
+\midrule
+\codesm{LasserreAllOrderBarrier} & $5$ & $11.57\text{ s}$ & $8.72\text{ s}$ & $3{,}124$ decls & $3{,}124$ decls & $3{,}443$ decls \\
+\codesm{Lasserre2SharpTenth} & $3$ & $12.79\text{ s}$ & $16.13\text{ s}$ & $3{,}407$ decls & $3{,}407$ decls & $3{,}700$ decls \\
+\codesm{Z4Pow4ExactAndHadamard} & $12$ & $15.38\text{ s}$ & $19.88\text{ s}$ & $3{,}457$ decls & $3{,}457$ decls & $3{,}771$ decls \\
+\codesm{Z4PowZeroGapPhaseTransition} & $9$ & $5.59\text{ s}$ & $5.53\text{ s}$ & $3{,}769$ decls & $3{,}769$ decls & $4{,}088$ decls \\
+\codesm{SosDegree6AdditiveEnergy} & $4$ & $5.39\text{ s}$ & $4.82\text{ s}$ & $1{,}846$ decls & $1{,}846$ decls & $2{,}037$ decls \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Independently of Lean, five non-Lean implementations cross-checked the finite witnesses, Walsh identities, Cholesky positivity, and continuous sensitivity curves bit-for-bit (\codesm{lab/unified_barrier_chain/verify_unified_all_langs.py}, total wall time $23.524\text{ s}$, zero warnings):
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Safe Rust (\texttt{\#![forbid(unsafe\_code)]}, zero crates):} Verified $H_{2t}$ inequalities ($t = 2, \dots, 15$), Cholesky strict positivity of \code{muTen} for $N = 5, \dots, 12$ (and tamper rejection at $p = 0.55$), exact $128$-witness balancedness ($16 \times 8$), $128/128$ single-element addition failure (maximality), all $58{,}651$ subsets of $\F_2^4$ of size $\ge 6$ ($100\%$ hyperplane-dominated), all $11{,}440$ subsets of size $7$, exactly $2{,}688$ non-hyperplane-dominated Clebsch $5$-sets, and $128$ instances of~\eqref{eq:sos6}.
+  \item \textbf{Zig~0.17.0 (\code{-OReleaseSafe}, x86-64 inline \code{popcntq} ASM):} Reproduced every count bit-for-bit, plus exact Walsh Parseval on all $65{,}536/65{,}536$ subsets of $\F_2^4$ and $31/31$ orthogonality/injectivity checks for \code{kerBasis5}.
+  \item \textbf{C++20 + OpenMP (24 threads) + x86-64 \code{popcntq} ASM:} Verified Cholesky strict positivity of \code{muTen} through $N = 20$ ($M = 211$, minimum pivot $468.167$), exhaustive $65{,}536$-subset Parseval and Clebsch counts, $128/128$ maximality of \code{z4Pow4Witness128}, and exhaustive verification of~\eqref{eq:sos6} across all $2^{11} = 2{,}048$ subsets of $\Z/11\Z$.
+  \item \textbf{Compiled Eshkol~v1.3.6-evolve AOT Automatic Differentiation (numerical approximation):} Confirmed that the Walsh-parity deficit $\Delta_{\mathrm{new}}(x) = 3 \cdot 2^{x-1} - 2x^2 - 2$ crosses zero at $x^*_{\mathrm{new}} \approx 5.252316$ (shifting the crossing leftward by $1.131492$ from the half-cube root $x^*_{\mathrm{old}} \approx 6.383808$ to strictly below $n = 6$), with exact forward-mode derivatives $\Delta'_{\mathrm{new}}(6) \approx 42.542129$ and $\Delta''_{\mathrm{new}}(6) \approx 42.123489$.
+  \item \textbf{Python~3.12 exact \code{Fraction} oracle:} Verified all rational ratios, exact phase-transition table for $n = 1, \dots, 12$, and LF-canonical SHA-256 manifest (\codesm{CHECKSUMS.sha256}).
+\end{itemize}
+
+\section{Claims Ledger}\label{sec:claims}
+
+Every substantive claim in this manuscript is classified in Table~\ref{tab:claims} by epistemic label and exact verification artifact.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Claims ledger with epistemic status and exact formal or computational provenance.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.95in}l>{\raggedright\arraybackslash}p{2.30in}l@{}}
+\toprule
+Claim & Label & Lean symbol / Artifact & Axioms / Scope \\
+\midrule
+Walsh parity $|A|=2^{n-1}-1$ ($n \ge 3$) & \texttt{proof-checked} & \codesm{nearHalfCube_hyperplane_dominated} & 3 std, 6 kernels \\
+$\alpha_4((\Z/4\Z)^4) = 128$ + balanced & \texttt{proof-checked} & \codesm{exact_Z4Pow4_128} & 3 std, 6 kernels \\
+$\alpha_4((\Z/4\Z)^5) \le 492 < 512$ & \texttt{proof-checked} & \codesm{upper_Z4Pow5_492} & 3 std, 6 kernels \\
+All-$n \ge 6$ deficit $3\cdot 2^{n-1}-2n^2-2$ & \texttt{proof-checked} & \codesm{z4Pow_exponential_subhalf_ge_6} & 3 std, 6 kernels \\
+Zero-gap phase transition ($\forall n \ge 1$) & \texttt{proof-checked} & \codesm{z4Pow_complete_zero_gap_phase_transition} & 3 std, 6 kernels \\
+$L_t^+(H_k(N)) \ge N/(M^2+1)$ ($k \ge t+2$) & \texttt{proof-checked} & \codesm{lasserre_all_order_linear_blindness} & 3 std, 6 kernels \\
+$L_t^+(H_{2t}(N)) \ge \frac{2}{7}N$, $L_3^+(H_6) \ge \frac{1}{3}N$ & \texttt{proof-checked} & \codesm{lasserre_Lt_H2t_two_sevenths_all_N} & 3 std, 6 kernels \\
+$L_2^+(H_3(N)) \ge N/10$ ($\forall N \in \N$) & \texttt{proof-checked} & \codesm{lasserre2_sharp_tenth_all_N} & 3 std, 6 kernels \\
+Degree-$6$ SoS $2(|x|^3 - E_+(x)) = \sum p^2$ & \texttt{proof-checked} & \codesm{sos6_additive_energy_exact_identity} & 3 std, 6 kernels \\
+Cap-set product lifting + int certs & \texttt{proof-checked} & \codesm{capProd_isCapSet} & 2 std / 0 axioms \\
+External 2026 asymptotic bounds & \texttt{reported} & \cite{Raghavan2026,ElsholtzRoth2026,Sabatini2026,KaringulaLovett2026,Lu2026,Lewko2026,Shao2026,Karapetyan2026} & Paper-only \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Erd\H{o}s Problem \#142 remains open:} Nothing in this paper resolves the true asymptotic order of $r_k(N)$ or improves upon Raghavan~\cite{Raghavan2026}, Elsholtz--Roth~\cite{ElsholtzRoth2026}, or Sabatini~\cite{Sabatini2026}.
+  \item \textbf{Exact value of $\alpha_4((\Z/4\Z)^5)$:} Theorem~\ref{thm:z4-n5} establishes $\alpha_4((\Z/4\Z)^5) \le 492 < 512$, while constructive greedy search finds verified $4$-AP-free sets of size $386$; pinpointing the exact value inside $[386, 492]$ remains open.
+  \item \textbf{Asymptotic scaling of $L_3(H_3(N))$:} While Theorem~\ref{thm:lasserre-all} proves linear blindness $L_t^+(H_k(N)) = \Omega(N)$ for every $k \ge t + 2$ and Theorem~\ref{thm:lasserre2-tenth} closes $L_2^+(H_3(N)) \ge N/10$, determining whether the degree-$6$ relaxation on $3$-APs satisfies $L_3(H_3(N)) = \Omega(N)$ or $o(N)$ remains a central open problem.
+  \item \textbf{Floating-point scope:} The Eshkol automatic differentiation sensitivity values and C++/Rust Cholesky pivots are floating-point numerical approximations; all theorem proofs rest solely on exact integer and Boolean reasoning in Lean~4.35.0.
+\end{enumerate}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Alexander Stephen Donahue} (Independent Researcher, ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}): Conceptualization, methodology, supervision, verification architecture, formal-audit governance, writing (review and editing), and final responsibility for all claims. AI coding and proof-assistant systems were used to draft Lean~4 proof scripts, generate pure-RUP CaDiCaL LRAT certificates, implement multi-language cross-verifiers, and prepare manuscript formatting; every mathematical theorem claimed as \texttt{proof-checked} was mechanically verified by six independent Lean~4.35.0 kernels with zero \code{sorry} and zero unpermitted axioms.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

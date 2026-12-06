@@ -1,0 +1,5 @@
+=== ZIG 0.17.0 UNIFIED 4-LINK BARRIER VERIFIER (x86-64 inline popcntq, -OReleaseSafe) ===
+LINK1_ZIG_PASS: H2t_2_7_all_t2..15=true | L2_H3_tenth_margin=+62
+LINK2_3_ZIG_PASS: Z4Pow4=128 (tamper_129=128/128) | parseval=65536/65536 | Clebsch_ge6=58651 | WalshParity_sz7=11440 | sharp_sz5_nonhyp=2688 | kerBasis5=31/31
+LINK4_ZIG_PASS: sos6_energy_identity_verified=128 instances (m=5,7,11,13)
+ZIG_UNIFIED_ALL_PASS

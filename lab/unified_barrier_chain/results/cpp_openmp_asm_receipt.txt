@@ -1,0 +1,6 @@
+=== C++20 + OpenMP + x86-64 ASM UNIFIED 4-LINK BARRIER VERIFIER ===
+OpenMP max_threads=24
+LINK1_CPP_PASS: L2_H3_tenth_Cholesky_PD=N5..20 (max_M=211) | min_pivot=468.167
+LINK2_3_CPP_PASS: parseval=65536/65536 | Clebsch_ge6=58651 | WalshParity_sz7=11440 | sharp_sz5_nonhyp=2688 | Z4Pow4_128_maximal=128/128
+LINK4_CPP_PASS: Z11_exhaustive_sos6_energy_identity=2048/2048 (100%)
+CPP_OPENMP_ASM_UNIFIED_ALL_PASS

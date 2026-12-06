@@ -1,0 +1,5 @@
+=== SAFE RUST UNIFIED 4-LINK BARRIER VERIFIER (#![forbid(unsafe_code)]) ===
+LINK1_RUST_PASS: H2t_2_7_verified=t2..15 | L2_H3_tenth_cholesky_PD=N5..12 (8 sizes) | margin=+62 | tamper_p055_rejected=true
+LINK2_3_RUST_PASS: Z4Pow4_witness=128 (balanced=16x8, 0_4APs, tamper_129_all_rejected=128/128) | F2_4_Clebsch_ge6=58651 (100% hyp) | F2_4_WalshParity_sz7=11440 (100% hyp) | sharp_Clebsch_sz5_nonhyp=2688 | Z4Pow5<=492<512 | all_n_6..20_deficit>=22
+LINK4_RUST_PASS: sos6_energy_identity_verified=128 instances (m=5,7,11,13) | FunSearch_pow8_u128_cert=true | Lu2026_vs_EG_order=true
+RUST_UNIFIED_ALL_PASS

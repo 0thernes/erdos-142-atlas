@@ -838,3 +838,21 @@ name = "SA2ExactLadderExt"
 
 [[lean_lib]]
 name = "VerifyDegree6ChainAxioms"
+
+[[lean_lib]]
+name = "LasserreAllOrderBarrier"
+
+[[lean_lib]]
+name = "Z4Pow4LRATData"
+
+[[lean_lib]]
+name = "Z4Pow4ExactAndHadamard"
+
+[[lean_lib]]
+name = "Z4PowZeroGapPhaseTransition"
+
+[[lean_lib]]
+name = "SosDegree6AdditiveEnergy"
+
+[[lean_lib]]
+name = "VerifyUnifiedBarrierAxioms"

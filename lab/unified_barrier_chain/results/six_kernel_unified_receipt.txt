@@ -1,0 +1,65 @@
+=== ERDOS-142 UNIFIED 4-LINK BARRIER & ZERO-GAP CHAIN — 6-KERNEL LEAN 4.35.0 AUDIT ===
+Modules (5): LasserreAllOrderBarrier, Lasserre2SharpTenth, Z4Pow4ExactAndHadamard, Z4PowZeroGapPhaseTransition, SosDegree6AdditiveEnergy
+Headline Theorems Audited: 33
+[1/6] lean -DwarningAsError=true (7 modules): VERIFIED_CACHED (all .olean present, 0 warnings)
+[2/6] VerifyUnifiedBarrierAxioms.lean (33/33 theorems): exit=0 (2.24s)
+  'LasserreAllOrderBarrier.lasserre_all_order_linear_blindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreAllOrderBarrier.lasserre_Lt_H2t_two_sevenths_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreAllOrderBarrier.lasserre2_H4_two_sevenths_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreAllOrderBarrier.lasserre3_H6_one_third_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreAllOrderBarrier.lasserre3_H5_linear_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.muTen_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.lasserre2_sharp_tenth_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpTenth.lasserre2_sharp_tenth_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.walsh_character_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.halfCube_hyperplane_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.clebsch_dichotomy_f2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.hadamard_bound_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.hadamard_bound_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.check_lrat_orbitA' depends on axioms: [propext]
+  'Z4Pow4ExactAndHadamard.check_lrat_orbitB' depends on axioms: [propext]
+  'Z4Pow4ExactAndHadamard.heavy_hyperplane_f2_4_le_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.z4Pow4_heavy_card_le_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.exact_Z4Pow4_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.z4Pow4_extremal_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4Pow4ExactAndHadamard.z4Pow_exponential_subhalf_ge_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.walsh_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.nearHalfCube_hyperplane_dominated' depends on axioms: [propext,
+  'Z4PowZeroGapPhaseTransition.z4Pow_exponential_subhalf_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.upper_Z4Pow6_2026' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.upper_Z4Pow7_8100' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.upper_Z4Pow10_522954' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.clebsch_dichotomy_f2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.upper_Z4Pow5_492' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4PowZeroGapPhaseTransition.z4Pow_complete_zero_gap_phase_transition' depends on axioms: [propext,
+  'SosDegree6AdditiveEnergy.sos6_additive_energy_exact_identity' depends on axioms: [propext,
+  'SosDegree6AdditiveEnergy.lasserre3_pseudoexp_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SosDegree6AdditiveEnergy.capProd_isCapSet' depends on axioms: [propext, Quot.sound]
+  'SosDegree6AdditiveEnergy.capSet_milestone_exact_integer_cert' does not depend on any axioms
+[3/6] leanchecker LasserreAllOrderBarrier: exit=0 (11.57s)
+[4/6] leanchecker-paranoid LasserreAllOrderBarrier: exit=0 (8.72s)
+[5a/6] con-leche --verified LasserreAllOrderBarrier (20,170,928 B): exit=0 (1.26s) con-leche: accepted 3124 declarations (--verified)
+[5b/6] con-ron --verified LasserreAllOrderBarrier: exit=0 (1.38s) con-ron: accepted 3124 declarations (--verified)
+[5c/6] nanoda_bin LasserreAllOrderBarrier: exit=0 (3.65s) Checked 3443 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Lasserre2SharpTenth: exit=0 (12.79s)
+[4/6] leanchecker-paranoid Lasserre2SharpTenth: exit=0 (16.13s)
+[5a/6] con-leche --verified Lasserre2SharpTenth (40,750,527 B): exit=0 (3.39s) con-leche: accepted 3407 declarations (--verified)
+[5b/6] con-ron --verified Lasserre2SharpTenth: exit=0 (2.42s) con-ron: accepted 3407 declarations (--verified)
+[5c/6] nanoda_bin Lasserre2SharpTenth: exit=0 (12.17s) Checked 3700 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Z4Pow4ExactAndHadamard: exit=0 (15.38s)
+[4/6] leanchecker-paranoid Z4Pow4ExactAndHadamard: exit=0 (19.88s)
+[5a/6] con-leche --verified Z4Pow4ExactAndHadamard (24,454,053 B): exit=0 (10.79s) con-leche: accepted 3457 declarations (--verified)
+[5b/6] con-ron --verified Z4Pow4ExactAndHadamard: exit=0 (7.16s) con-ron: accepted 3457 declarations (--verified)
+[5c/6] nanoda_bin Z4Pow4ExactAndHadamard: exit=0 (14.77s) Checked 3771 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Z4PowZeroGapPhaseTransition: exit=0 (5.59s)
+[4/6] leanchecker-paranoid Z4PowZeroGapPhaseTransition: exit=0 (5.53s)
+[5a/6] con-leche --verified Z4PowZeroGapPhaseTransition (30,268,498 B): exit=0 (11.37s) con-leche: accepted 3769 declarations (--verified)
+[5b/6] con-ron --verified Z4PowZeroGapPhaseTransition: exit=0 (7.20s) con-ron: accepted 3769 declarations (--verified)
+[5c/6] nanoda_bin Z4PowZeroGapPhaseTransition: exit=0 (16.59s) Checked 4088 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker SosDegree6AdditiveEnergy: exit=0 (5.39s)
+[4/6] leanchecker-paranoid SosDegree6AdditiveEnergy: exit=0 (4.82s)
+[5a/6] con-leche --verified SosDegree6AdditiveEnergy (7,073,597 B): exit=0 (0.57s) con-leche: accepted 1846 declarations (--verified)
+[5b/6] con-ron --verified SosDegree6AdditiveEnergy: exit=0 (0.37s) con-ron: accepted 1846 declarations (--verified)
+[5c/6] nanoda_bin SosDegree6AdditiveEnergy: exit=0 (0.50s) Checked 2037 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[6/6] NegativeTamperUnified.lean (live kernel type-mismatch tamper): REJECTED cleanly (exit=1) E:\Temp\tmpfcd56yua\NegativeTamperUnified.lean:3:2: error: Type mismatch | Z4Pow4ExactAndHadamard.upper_Z4Pow4_128 | has type
+RESULT: ALL 33 UNIFIED 4-LINK HEADLINE THEOREMS ACROSS 5 ZERO-MATHLIB MODULES PASSED INDEPENDENT LEAN KERNEL CERTIFICATION + LIVE NEGATIVE TAMPER TEST!

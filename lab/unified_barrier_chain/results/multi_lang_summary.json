@@ -1,0 +1,117 @@
+{
+  "python_fraction_oracle": {
+    "status": "PYTHON_FRACTION_ORACLE_ALL_PASS",
+    "h2t_ratios_exact": {
+      "t=2": "12/25",
+      "t=3": "12/25",
+      "t=4": "224/625",
+      "t=5": "144/625",
+      "t=6": "2112/15625"
+    },
+    "L2_H3_margin": 62,
+    "z4_zero_gap_table": {
+      "1": {
+        "exact": 3,
+        "half": 2,
+        "density": "3/4",
+        "regime": "super_half"
+      },
+      "2": {
+        "exact": 10,
+        "half": 8,
+        "density": "5/8",
+        "regime": "super_half"
+      },
+      "3": {
+        "exact": 36,
+        "half": 32,
+        "density": "9/16",
+        "regime": "super_half"
+      },
+      "4": {
+        "exact": 128,
+        "half": 128,
+        "density": "1/2",
+        "regime": "exact_critical_half"
+      },
+      "5": {
+        "upper": 492,
+        "half": 512,
+        "deficit_below_half": 20,
+        "density_upper": "123/256",
+        "regime": "strict_sub_half_n5"
+      },
+      "6": {
+        "upper": 2026,
+        "half": 2048,
+        "deficit_below_half": 22,
+        "density_upper": "1013/2048",
+        "regime": "exponential_sub_half"
+      },
+      "7": {
+        "upper": 8100,
+        "half": 8192,
+        "deficit_below_half": 92,
+        "density_upper": "2025/4096",
+        "regime": "exponential_sub_half"
+      },
+      "8": {
+        "upper": 32514,
+        "half": 32768,
+        "deficit_below_half": 254,
+        "density_upper": "16257/32768",
+        "regime": "exponential_sub_half"
+      },
+      "9": {
+        "upper": 130468,
+        "half": 131072,
+        "deficit_below_half": 604,
+        "density_upper": "32617/65536",
+        "regime": "exponential_sub_half"
+      },
+      "10": {
+        "upper": 522954,
+        "half": 524288,
+        "deficit_below_half": 1334,
+        "density_upper": "261477/524288",
+        "regime": "exponential_sub_half"
+      },
+      "11": {
+        "upper": 2094324,
+        "half": 2097152,
+        "deficit_below_half": 2828,
+        "density_upper": "523581/1048576",
+        "regime": "exponential_sub_half"
+      },
+      "12": {
+        "upper": 8382754,
+        "half": 8388608,
+        "deficit_below_half": 5854,
+        "density_upper": "4191377/8388608",
+        "regime": "exponential_sub_half"
+      }
+    },
+    "capset_funsearch_exact_lt": true
+  },
+  "rust": {
+    "exit": 0,
+    "seconds": 1.512
+  },
+  "zig_asm": {
+    "exit": 0,
+    "seconds": 14.658
+  },
+  "cpp20_openmp_asm": {
+    "exit": 0,
+    "seconds": 1.818
+  },
+  "eshkol_v1_3_6_ad": {
+    "exit": 0,
+    "seconds": 3.775
+  },
+  "c11_moonlab_qgtl_qrng": {
+    "exit": 0,
+    "seconds": 1.753
+  },
+  "total_seconds": 23.524
+}

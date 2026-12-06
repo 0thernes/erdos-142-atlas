@@ -23,6 +23,7 @@ JOURNAL_PAPERS = [
     ("papers/journal/paper6-lean-multiagent-verification", "Donahue_2026_lean_multiagent_verification.pdf", False),
     ("papers/journal/paper7-algebraic-polynomial-obstructions", "Donahue_2026_algebraic_polynomial_obstructions.pdf", True),
     ("papers/journal/paper8-degree6-sos-and-duality", "Donahue_2026_degree6_sos_and_duality.pdf", True),
+    ("papers/journal/paper11-z4-zero-gap-and-all-order-lasserre", "Donahue_2026_z4_zero_gap_and_all_order_lasserre.pdf", True),
 ]
 
 FORBIDDEN_BIB_PATTERNS = [
@@ -164,6 +165,35 @@ CITED_LEAN_SYMBOLS = [
     ("lean/SA2ExactLadderExt.lean", "sa2_H11_tight_window_41_over_46"),
     ("lean/SA2ExactLadderExt.lean", "sa2_H12_exact_limit_1221_over_1354"),
     ("lean/SA2ExactLadderExt.lean", "sa3_H6_sharp_9061210_over_12349019"),
+    ("lean/LasserreAllOrderBarrier.lean", "lasserre_all_order_linear_blindness"),
+    ("lean/LasserreAllOrderBarrier.lean", "lasserre_Lt_H2t_two_sevenths_all_N"),
+    ("lean/LasserreAllOrderBarrier.lean", "lasserre3_H6_one_third_all_N"),
+    ("lean/Lasserre2SharpTenth.lean", "muTen_feasible"),
+    ("lean/Lasserre2SharpTenth.lean", "lasserre2_sharp_tenth_all_N"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "halfCube_hyperplane_dominated"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "walsh_character_hyperplane"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "walsh_shifted_parseval"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "tensor_orthogonality_rank_bound"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "hadamard_bound_general"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "hadamard_bound_heavy"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "clebsch_indep_le_5"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "clebsch_dichotomy_f2_4"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "heavy_hyperplane_f2_4_le_11"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "z4Pow4_heavy_card_le_124"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "exact_Z4Pow4_128"),
+    ("lean/Z4Pow4ExactAndHadamard.lean", "z4Pow4_extremal_balanced"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "nearHalfCube_hyperplane_dominated"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "z4Pow_exponential_subhalf_ge_6"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "upper_Z4Pow6_2026"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "upper_Z4Pow7_8100"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "upper_Z4Pow10_522954"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "clebsch_dichotomy_f2_5"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "upper_Z4Pow5_492"),
+    ("lean/Z4PowZeroGapPhaseTransition.lean", "z4Pow_complete_zero_gap_phase_transition"),
+    ("lean/SosDegree6AdditiveEnergy.lean", "sos6_additive_energy_exact_identity"),
+    ("lean/SosDegree6AdditiveEnergy.lean", "lasserre3_pseudoexp_energy_bound"),
+    ("lean/SosDegree6AdditiveEnergy.lean", "capProd_isCapSet"),
+    ("lean/SosDegree6AdditiveEnergy.lean", "capSet_milestone_exact_integer_cert"),
 ]
 
 

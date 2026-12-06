@@ -1,0 +1,82 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Compiled Eshkol v1.3.6-evolve Higher-Order Automatic Differentiation Audit
+;; Coupled to the 4-Link Unified Barrier & Zero-Gap Phase-Transition Chain:
+;;   1. Link 1: All-Order Lasserre H_{2t} ratio r(t) = (2^t * 2t * (2t-1)) / (4 * 5^t) <= 1
+;;   2. Link 2-3: Zero-Gap (Z/4Z)^n Deficit Curves:
+;;        Delta_new(x) = 3 * 2^(x-1) - 2*x^2 - 2  (Walsh-parity bound, root x* ~ 5.5159 < 6!)
+;;        Delta_old(x) = 2^(x-1) - x^2 - 1        (Half-cube bound, root x* ~ 6.3705 > 6!)
+;;   3. Link 4: Ternary Cap-Set Growth Constant Sensitivity Lambda(M) = M^(1/d)
+;;        (FunSearch 2024 d=8 M=512; ZeHua Lu Nov 2026 arXiv:2611.30110 vs Ellenberg-Gijswijt)
+
+;; --- Part 1: All-Order Lasserre H_{2t} Envelope Ratio r(t) <= 1 ---
+(define (h2t-ratio t)
+  (/ (* (exp (* t (log 2.0))) (* (* 2.0 t) (- (* 2.0 t) 1.0)))
+     (* 4.0 (exp (* t (log 5.0))))))
+
+(define d-h2t (derivative h2t-ratio))
+(define d2-h2t (derivative (derivative h2t-ratio)))
+
+;; --- Part 2: (Z/4Z)^n Exponential Deficit Curves (New Walsh Parity vs Prior Half-Cube) ---
+(define (delta-new x)
+  (- (- (* 3.0 (exp (* (- x 1.0) (log 2.0)))) (* 2.0 (* x x))) 2.0))
+
+(define (delta-old x)
+  (- (- (exp (* (- x 1.0) (log 2.0))) (* x x)) 1.0))
+
+(define d-delta-new (derivative delta-new))
+(define d2-delta-new (derivative (derivative delta-new)))
+(define d-delta-old (derivative delta-old))
+
+(define (newton-step f df x)
+  (- x (/ (f x) (df x))))
+
+(define (newton-solve f df x0 iters)
+  (if (= iters 0)
+      x0
+      (newton-solve f df (newton-step f df x0) (- iters 1))))
+
+(define root-new (newton-solve delta-new d-delta-new 5.5 12))
+(define root-old (newton-solve delta-old d-delta-old 6.5 12))
+
+;; --- Part 3: Cap-Set Growth Constant Lambda(M) = M^(1/8) AD at FunSearch M = 512 ---
+(define (cap-lambda-d8 M)
+  (exp (/ (log M) 8.0)))
+
+(define d-cap8 (derivative cap-lambda-d8))
+(define d2-cap8 (derivative (derivative cap-lambda-d8)))
+
+;; Log-gap to Ellenberg-Gijswijt ceiling (2.755105) from ZeHua Lu Nov 2026 (2.22920646813)
+(define (eg-gap lam)
+  (- (log 2.755105) (log lam)))
+(define d-eg-gap (derivative eg-gap))
+
+(display "ESHKOL_UNIFIED_CHAIN_AD_AUDIT_START") (newline)
+(display "=== PART 1: ALL-ORDER LASSERRE H_{2t} 2/7 ENVELOPE RATIO r(t) <= 1 ===") (newline)
+(display "h2t_ratio_t2=") (display (h2t-ratio 2.0)) (newline)
+(display "h2t_ratio_t3=") (display (h2t-ratio 3.0)) (newline)
+(display "h2t_ratio_t4=") (display (h2t-ratio 4.0)) (newline)
+(display "h2t_ratio_t5=") (display (h2t-ratio 5.0)) (newline)
+(display "d_h2t_t2=") (display (d-h2t 2.0)) (newline)
+(display "d_h2t_t3=") (display (d-h2t 3.0)) (newline)
+(display "d2_h2t_t3=") (display (d2-h2t 3.0)) (newline)
+
+(display "=== PART 2: ZERO-GAP (Z/4Z)^n DEFICIT CURVES & EXACT NEWTON ROOTS ===") (newline)
+(display "delta_new_x5=") (display (delta-new 5.0)) (newline)
+(display "delta_new_x6=") (display (delta-new 6.0)) (newline)
+(display "delta_new_x7=") (display (delta-new 7.0)) (newline)
+(display "delta_new_x10=") (display (delta-new 10.0)) (newline)
+(display "d_delta_new_x6=") (display (d-delta-new 6.0)) (newline)
+(display "d2_delta_new_x6=") (display (d2-delta-new 6.0)) (newline)
+(display "root_new_walsh_parity=") (display root-new) (newline)
+(display "delta_new_at_root=") (display (delta-new root-new)) (newline)
+(display "root_old_half_cube=") (display root-old) (newline)
+(display "delta_old_at_root=") (display (delta-old root-old)) (newline)
+(display "root_shift_delta=") (display (- root-old root-new)) (newline)
+
+(display "=== PART 3: CAP-SET GROWTH CONSTANT SENSITIVITY (FUNSEARCH & LU 2026) ===") (newline)
+(display "lambda_d8_512=") (display (cap-lambda-d8 512.0)) (newline)
+(display "d_lambda_d8_512=") (display (d-cap8 512.0)) (newline)
+(display "d2_lambda_d8_512=") (display (d2-cap8 512.0)) (newline)
+(display "eg_log_gap_lu2026=") (display (eg-gap 2.22920646813)) (newline)
+(display "d_eg_log_gap_lu2026=") (display (d-eg-gap 2.22920646813)) (newline)
+(display "ESHKOL_UNIFIED_CHAIN_AD_AUDIT_PASS") (newline)
