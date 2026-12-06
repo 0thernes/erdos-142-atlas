@@ -467,6 +467,36 @@ BOUNDS.extend([
      "Antigravity/Atlas lane 2026-12-04; resolving Order-2 SDP half of Q7 beyond NW18B5 N^{2/3}/2", "lower",
      "zero-Mathlib Lean 4.35.0 physical-space 7-family Sum-of-Squares + strict diagonal dominance proof on exact Lasserre2Cert.FeasibleL2 (lean/Lasserre2LinearBarrier.lean: lasserre2_linear_barrier_all_N, muLin_feasible, muLin_nonneg, rPair_off_diag_row_sum_le; leanchecker exit 0; VerifyLinearL2Axioms.lean strictly standard axioms; live tamper exit 1), corroborated by exact integer/spectral verifier lab/q7_linear_l2/verify_q7_linear.py",
      "proof-checked", "lean/Lasserre2LinearBarrier.lean; lean/VerifyLinearL2Axioms.lean; lab/q7_linear_l2/verify_q7_linear.py; lab/q7_linear_l2/q7_linear_l2_report.json; NW18B5; doi:10.1137/S1052623400366802; priority: unverified"),
+    ("AG21B1", "Class-2 nilpotent finite group progression density reduction (Sabatini 2026)",
+     "rho_k(G) ≤ rho_k(H) for every subgroup H ≤ G; for every class-2 nilpotent H and H_0 = H^2 Z(H), r_k(H_0) = r_k(H_0, oplus) for all k ≥ 3 under the even-order Baer abelianization a oplus b = a b beta(a,b)^(-1)",
+     "Luca Sabatini 2026 (preprint, 2026-11-10)", "transfer",
+     "generalizes odd-order Baer correspondence to arbitrary even-order class-2 nilpotent groups via H_0 = H^2 Z(H) and beta(u^2 z, v^2 t) = [u, v]^2 (S59)",
+     "reported", "arXiv:2611.14464v1 Lemmas 2.1, 3.2, 3.3 (S59)"),
+    ("AG21B2", "Complete 3-AP-free saturation in Z_m for all m ≥ 1 (Csajbok-Nagy 2026)",
+     "For every integer m ≥ 1 there exists a complete (inclusion-maximal) 3-AP-free subset A of Z_m with |A| < 2 sqrt(m)",
+     "Bence Csajbok, Zoltan Lorant Nagy 2026 (preprint, 2026-06-29)", "upper",
+     "binary R-complete subset-sum sets of size 2^n cover all m ≥ 81 with (2^n)^2 < 4m, supplemented by finite witnesses for 1 ≤ m ≤ 80; contrasts sharply with k ≥ 4 super-sqrt(N) lower barrier NW15B2 (S60)",
+     "reported", "arXiv:2606.30186v1 Thm 1.2, Lemmas 3.2-3.3, Cor 3.5 (S60); extends arXiv:2401.06283v4 (S61)"),
+    ("AG21B3", "Higher-k slice-rank obstruction for arithmetic progression tensors (Karingula-Lovett 2026)",
+     "The k-AP diagonal tensor has maximal slice rank for every k ≥ 4 over every field",
+     "Sankeerth Rao Karingula, Shachar Lovett 2026 (preprint, 2026-09-22)", "obstruction",
+     "establishes an algebraic barrier explaining why the k = 3 Ellenberg-Gijswijt slice-rank cap-set method does not lift directly to k ≥ 4 (S63)",
+     "reported", "arXiv:2609.27044v1 (S63)"),
+    ("AG21B4", "Elementary Fourier-free density-increment Roth bound (Lewko 2026)",
+     "r_3(N) ≤ C N / (log log N)^(1/11) via a purely elementary Fourier-free density increment",
+     "Mark Lewko 2026 (preprint, 2026-05-19)", "upper",
+     "avoids discrete Fourier analysis completely while retaining quantitative decay; complements Raghavan 1/6 (B001) and Bloom-Sisask 1/9 (B003) (S64)",
+     "reported", "arXiv:2605.19310v1 (S64)"),
+    ("AG21B5", "Sparse U^s-uniform sets with few 3-APs (Shao 2026) & complete AG(15,3) cap set (Karapetyana-Karapetyana 2026)",
+     "Sparse U^s-uniform A with o(|A|^3/N) 3-APs (Shao 2026); explicit complete cap set of size 124,928 in AG(15,3) (Karapetyana-Karapetyana 2026)",
+     "Xuancheng Shao 2026; Iskandar Karapetyana, Karen Karapetyana 2026", "constructions",
+     "extends late-2026 Gowers-uniformity counterexample and affine complete-cap-set frontiers (S65, S66)",
+     "reported", "arXiv:2611.29676v1 (S65); arXiv:2601.16917v1 (S66)"),
+    ("AG21B6", "Exact kernel-checked Roth numbers r_3(50) = 16, r_3(51) = 17, plateau r_3(41..50) = 16, and 10-area zero-Mathlib Lean 4.35.0 suite",
+     "r_3(50) = 16, r_3(51) = 17, r_3(N) = 16 for 41 ≤ N ≤ 50; complete formalizations of Sabatini Lemmas 2.1/3.2-3.3, Csajbok-Nagy Thm 1.2 (all m ≥ 1), Karingula-Lovett k=4 Thm 3, Elsholtz-Roth Thm 3.5 & T_3 (10522/64000), Rankin l_{2m}-spheres, Varnavides 3/5 bound, Biased (1:q) k-AP game, plus companion Block-12 I_3(N) ≤ 705^(N/12)*2^(N%12) and Lu Round-9 spectral dominance",
+     "Alexander S. Donahue / Antigravity lane 2026-12-06 (formalizing S57, S59, S60, S62, S63, S64)", "exact",
+     "219 zero-Mathlib Lean 4.35.0 theorems (0 sorry, 0 custom axioms, 0 native_decide) in standalone public repo 0thernes/erdos-142-ten-frontiers (commit 861d533) with 206-line zero-import PalomarChallenge/PalomarSolution (10 compared declarations, 4/10 strictly [propext, Quot.sound]), 10/10 negative Falsify tests, and 6-kernel + official palomar-preflight replay",
+     "proof-checked", "https://github.com/0thernes/erdos-142-ten-frontiers (S69); OEIS A003002; arXiv:2611.14464v1; arXiv:2606.30186v1; arXiv:2609.27044v1; arXiv:2611.40206v1; arXiv:2611.30110v1; arXiv:2605.19310v1"),
 ])
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -1813,6 +1843,14 @@ add("AG20F2", "gap", "Relaxations",
     "Resolved Order-2 Lasserre / Degree-4 SoS linear blindness (Q7 SDP half) unconditionally in standalone zero-Mathlib Lean 4.35.0 (lean/Lasserre2LinearBarrier.lean, registered in lean/lakefile.toml as 202nd lean_lib / 127th default target, leanchecker exit 0, VerifyLinearL2Axioms.lean strictly standard axioms, live negative tamper exit 1): proves L_2(H_3(N)) ≥ L_2^+(H_3(N)) ≥ N/16 for every N : Nat via a purely rational physical-space 7-family Sum-of-Squares + strict diagonal dominance decomposition (D = 655,360, additive-quadruple S_mm and outer-completion S_ee degree-4 moments, zero-casework row sum ≤ 1,928 < 2,242), sharpened to L_2^+(H_3(N)) ≥ N/10 (D = 60,000, 52 exact rational points, 416 < 478, margin +62) in lab/q7_linear_l2/verify_q7_linear.py; reconciled affine-folner-ed2-v0197 onto main (v0.20.0) and corrected live discrepancies (117 additional exact cutoff entries beyond Raff–Zeilberger 2009 p. 2, M_BF(5) ≤ 36, standard-axiom 3-AP AE parity, 36 verified + 1 open cert rows, PREREGISTRATION.md QRNG attribution); and carved out 7 single-topic submission-ready AMS-LaTeX journal papers under papers/journal/ (INDEX.md, 0 overfulls, clean-room arXiv tarballs, SHA256SUMS, guarded by lab/tests/test_journal_papers.py).",
     "lean/Lasserre2LinearBarrier.lean; lean/VerifyLinearL2Axioms.lean; lab/q7_linear_l2/verify_q7_linear.py; papers/journal/INDEX.md; lab/tests/test_journal_papers.py; AG20B1; NW18B5; doi:10.1137/S1052623400366802; priority: unverified",
     "Determine whether degree-6 SoS (Order-3 Lasserre L_3(H_3(N))) stays Omega(N) or drops to o(N), and complete external MathSciNet/zbMATH screening plus human referee review of papers/journal/.", "fixed", "proof-checked")
+add("AG21F1", "gap", "Everything",
+    "December 4-5, 2026 global external-frontier audit mapped 10 areas where external researchers or live registries currently sit ahead of the atlas and ingested nine primary late-2026 arXiv preprints plus live Palomar Registry / LeanAPAP benchmarks (SOURCES.md S59-S68, BOUND_ZOO AG21B1-AG21B5): Sabatini 2026 class-2 nilpotent even-order Baer reduction (arXiv:2611.14464v1), Csajbok-Nagy 2026 complete 3-AP-free sets < 2 sqrt(m) in Z_m for all m ≥ 1 (arXiv:2606.30186v1), Lu 2026 ternary cap-set growth constant 2.229206 (arXiv:2611.30110v1), Karingula-Lovett 2026 slice-rank barrier for k ≥ 4 AP tensors (arXiv:2609.27044v1), Lewko 2026 Fourier-free Roth density increment (arXiv:2605.19310v1), Shao 2026 sparse U^s-uniform sets (arXiv:2611.29676v1), Karapetyana-Karapetyana 2026 AG(15,3) complete cap set (arXiv:2601.16917v1), Zhi 2026 branch-sensitive density increments (arXiv:2610.03750v1), and live Palomar Registry entries (Dahia PALOMAR-2026-09-06-000005 / 10-22-000029, Goel PALOMAR-2026-12-03-000086, Buehler PALOMAR-2026-12-03-000044 / 12-04-000076) confirming a 0 to LIVE Palomar gap for Erdős #142.",
+    "SOURCES.md S59-S68; BOUND_ZOO.csv AG21B1-AG21B5; arXiv:2611.14464v1; arXiv:2606.30186v1; arXiv:2611.30110v1; arXiv:2609.27044v1; arXiv:2605.19310v1; arXiv:2611.29676v1; arXiv:2601.16917v1; arXiv:2610.03750v1",
+    "Closed by companion zero-Mathlib Lean 4.35.0 repository 0thernes/erdos-142-ten-frontiers (AG21F2, S69) and live Palomar Registry submission.", "fixed", "verified")
+add("AG21F2", "gap", "Formalization",
+    "Shipped standalone public zero-Mathlib Lean 4.35.0 repository 0thernes/erdos-142-ten-frontiers (commit 861d533, 219 audited theorems across 9 modules, 0 sorry, 0 native_decide, 0 custom axioms, 10/10 negative Falsify tests, 6-kernel + official palomar-preflight green) covering all 10 external-frontier areas: Sabatini Lemmas 2.1 and 3.2-3.3 strictly constructively in [propext, Quot.sound], Csajbok-Nagy complete Thm 1.2 for all m ≥ 1, Karingula-Lovett k=4 Thm 3 maximal slice rank over every field and finite abelian group, Elsholtz-Roth Thm 3.5 discrete block induction and T_3(1/8,2/5) exact cardinality 10,522/64,000 beating EHPS and 555tery (with explicit inT3Bool ↔ T3Block bridge), Reflection Half-Split SWAR kernel proof pushing exact Roth numbers past N = 49 to r_3(50) = 16, r_3(51) = 17, and plateau r_3(41..50) = 16, Behrend-Rankin l_{2m}-sphere (2m+1)-AP-freeness, quantitative Varnavides 3/5 quadratic bound, cheat-proof disjoint-partition Biased (1:q) k-AP Maker-Breaker theorem, plus companion modules for Lewko L^2 variance increment, Block-12 I_3(N) container compression (I_3(12) = 705 < 7^4), and Lu Round-9 integer 2x2 spectral dominance.",
+    "SOURCES.md S69; BOUND_ZOO.csv AG21B6; https://github.com/0thernes/erdos-142-ten-frontiers; OEIS A003002; arXiv:2611.14464v1; arXiv:2606.30186v1; arXiv:2609.27044v1; arXiv:2611.40206v1; arXiv:2611.30110v1; arXiv:2605.19310v1",
+    "Track live Palomar Registry review and registration ID for 0thernes/erdos-142-ten-frontiers and extend exact Lean r_3(N) beyond N = 51.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
