@@ -1,0 +1,9 @@
+=== STRICT ISO C11 + HAND-WRITTEN x86-64 NASM ASSEMBLY v0.22.0 VERIFIER ===
+[ASM SELF-CHECK PASS] asm_negsum7_f3 matches reference C on all test pairs
+[C11+NASM LINK 3 PASS] ZeHua Lu 7D F_3^7 via asm_negsum7_f3: |T0|=160, |M|=182, |U|=200, (-M-M)capU=0, 80 lines in U, collinear U-triple (277,1007,1734) verified
+[C11+NASM WITNESSES PASS] Period-56 k=8 verified via asm_check_8ap_mod56 (first_ap=8,10,14); tampers caught at steps (1,1,3)
+  [NASM x86-64 k=8 D=1 7/8] BIT-EXACT MATCH: states=11, max_surp=7, edges=11
+  [NASM x86-64 k=8 D=2 6/7] BIT-EXACT MATCH: states=25, max_surp=8, edges=26
+  [NASM x86-64 k=8 D=7 11/14] BIT-EXACT MATCH: states=593440, max_surp=66, edges=648892
+  [NASM x86-64 k=8 D=9 43/56] BIT-EXACT MATCH: states=9212333, max_surp=314, edges=9362914
+ALL_C11_AND_X86_64_NASM_VERIFIED_PASS

@@ -1,6 +1,6 @@
 # Threat model for the Erdős #142 atlas
 
-This is a research artifact with no server, no user data and no secrets. The realistic
+This is a research artefact with no server, no user data and no secrets. The realistic
 failure modes are epistemic, not technical.
 
 ## Assets
@@ -28,7 +28,7 @@ failure modes are epistemic, not technical.
 
 No authentication, no network service, no personal data, no secrets, no supply chain
 beyond the Python standard library. The repository is a static, read-only research
-artifact.
+artefact.
 
 ## What is deliberately not done
 

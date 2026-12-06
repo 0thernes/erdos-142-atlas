@@ -1,0 +1,14 @@
+Wrote q9_rtl_dual_122.cpp cleanly
+Q9_RTL_BUILD=0
+[SELF-TEST PASS] Bit-exact match vs 2^N brute force for all N=5..16 (O(1) shift-forbid + ASM)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,ratio,verdict,elapsed_s
+104,28,76618,268,1,0.937430,FAIL,157.869
+[SELF-TEST PASS] Bit-exact match vs 2^N brute force for all N=5..16 (O(1) shift-forbid + ASM)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,ratio,verdict,elapsed_s
+111,29,494870,2120,6,1.513664,PASS,702.660
+[SELF-TEST PASS] Bit-exact match vs 2^N brute force for all N=5..16 (O(1) shift-forbid + ASM)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,ratio,verdict,elapsed_s
+114,30,112848,360,1,1.148447,PASS,511.646
+[SELF-TEST PASS] Bit-exact match vs 2^N brute force for all N=5..16 (O(1) shift-forbid + ASM)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,ratio,verdict,elapsed_s
+122,32,43999,320,1,2.327326,PASS,438.556

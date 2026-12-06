@@ -1,0 +1,259 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "modules": [
+    "Lasserre2CapSetBarrier",
+    "ExtraspecialExactArfWitt",
+    "SabatiniBaerTransfer",
+    "CsajbokNagySaturation",
+    "Lasserre3H4LinearBarrier"
+  ],
+  "compiled": {
+    "Lasserre2CapSetBarrier": {
+      "status": "cached_fresh",
+      "bytes": 4106984
+    },
+    "ExtraspecialExactArfWitt": {
+      "status": "cached_fresh",
+      "bytes": 5501432
+    },
+    "SabatiniBaerTransfer": {
+      "status": "cached_fresh",
+      "bytes": 1029928
+    },
+    "CsajbokNagySaturation": {
+      "status": "cached_fresh",
+      "bytes": 4614720
+    },
+    "Lasserre3H4LinearBarrier": {
+      "status": "cached_fresh",
+      "bytes": 117755608
+    }
+  },
+  "axiom_audit": {
+    "rc": 0,
+    "seconds": 0.86,
+    "audited_theorems": 39,
+    "forbidden": 0,
+    "entries": [
+      "'Lasserre3H4LinearBarrier.muH4_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3H4LinearBarrier.res33_diag_ge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3H4LinearBarrier.res33_off_diag_row_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3H4LinearBarrier.quadResidual_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3H4LinearBarrier.quadL3_muH4_eq_sos_plus_res' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3H4LinearBarrier.lasserre3_H4_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3H4LinearBarrier.lasserre3_H4_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre2CapSetBarrier.qCapMat_eq_muCap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre2CapSetBarrier.quadL2_muCap_eq_quadCapSOS' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre2CapSetBarrier.muCap_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre2CapSetBarrier.lasserre2_capset_barrier_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre2CapSetBarrier.capset_exponential_gap_exceeds_at_14' does not depend on any axioms",
+      "'Lasserre2CapSetBarrier.capset_exponential_gap_all_ge_14' depends on axioms: [propext, Quot.sound]",
+      "'Lasserre2CapSetBarrier.lasserre2_capset_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.gaussSum_esQ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.singular_clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.extraspecialPlus_ap4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.extraspecialMinus_ap4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.extraspecial_arf_witt_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.extraspecial_ap3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.extraspecial_ap3_transversal_stability' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.d8_non_transversal_max3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.extraspecialPlus_doubled_core_real_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.exact_E3Plus_order128_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.exact_E3Minus_order128_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.exact_E4Plus_order512_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExtraspecialExactArfWitt.exact_E4Minus_order512_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniBaerTransfer.subgroup_density_transfer_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniBaerTransfer.subgroup_density_transfer_nontriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SabatiniBaerTransfer.baer_progression_identity' depends on axioms: [propext, Classical.choice]",
+      "'SabatiniBaerTransfer.baer_progression_converse' depends on axioms: [propext, Classical.choice]",
+      "'SabatiniBaerTransfer.baer_even_order_ap_transfer' depends on axioms: [propext, Classical.choice]",
+      "'SabatiniBaerTransfer.sabatini_baer_sharpness_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CsajbokNagySaturation.rComplete_double' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CsajbokNagySaturation.rComplete_level_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CsajbokNagySaturation.csajbok_nagy_cyclic_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CsajbokNagySaturation.interval_sat3_universal_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CsajbokNagySaturation.interval_sat3_sharp_infinitely_often' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CsajbokNagySaturation.interval_sat3_universal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "leanchecker": {
+    "Lasserre2CapSetBarrier": {
+      "rc": 0,
+      "seconds": 40.84
+    },
+    "ExtraspecialExactArfWitt": {
+      "rc": 0,
+      "seconds": 66.81
+    },
+    "SabatiniBaerTransfer": {
+      "rc": 0,
+      "seconds": 81.72
+    },
+    "CsajbokNagySaturation": {
+      "rc": 0,
+      "seconds": 55.83
+    },
+    "Lasserre3H4LinearBarrier": {
+      "rc": 0,
+      "seconds": 88.96
+    }
+  },
+  "leanchecker_paranoid": {
+    "Lasserre2CapSetBarrier": {
+      "rc": 0,
+      "seconds": 55.94
+    },
+    "ExtraspecialExactArfWitt": {
+      "rc": 0,
+      "seconds": 90.23
+    },
+    "SabatiniBaerTransfer": {
+      "rc": 0,
+      "seconds": 107.7
+    },
+    "CsajbokNagySaturation": {
+      "rc": 0,
+      "seconds": 74.24
+    },
+    "Lasserre3H4LinearBarrier": {
+      "rc": 0,
+      "seconds": 110.42
+    }
+  },
+  "external_kernels": {
+    "Lasserre3H4LinearBarrier": {
+      "theorems": [
+        "Lasserre3H4LinearBarrier.muH4_feasible",
+        "Lasserre3H4LinearBarrier.res33_diag_ge",
+        "Lasserre3H4LinearBarrier.res33_off_diag_row_sum_le",
+        "Lasserre3H4LinearBarrier.quadResidual_nonneg",
+        "Lasserre3H4LinearBarrier.lasserre3_H4_linear_barrier_all_N",
+        "Lasserre3H4LinearBarrier.lasserre3_H4_nonvacuity"
+      ],
+      "export_bytes": 184382208,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 172.49,
+        "summary": "con-leche: accepted 4862 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 101.91,
+        "summary": "con-ron: accepted 4862 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 46.89,
+        "summary": ""
+      }
+    },
+    "Lasserre2CapSetBarrier": {
+      "theorems": [
+        "Lasserre2CapSetBarrier.qCapMat_eq_muCap",
+        "Lasserre2CapSetBarrier.quadL2_muCap_eq_quadCapSOS",
+        "Lasserre2CapSetBarrier.muCap_feasible",
+        "Lasserre2CapSetBarrier.lasserre2_capset_barrier_all_n",
+        "Lasserre2CapSetBarrier.capset_exponential_gap_all_ge_14"
+      ],
+      "export_bytes": 13597375,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 0.66,
+        "summary": "con-leche: accepted 2513 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 0.42,
+        "summary": "con-ron: accepted 2513 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 1.19,
+        "summary": ""
+      }
+    },
+    "ExtraspecialExactArfWitt": {
+      "theorems": [
+        "ExtraspecialExactArfWitt.gaussSum_esQ",
+        "ExtraspecialExactArfWitt.extraspecialPlus_ap4_exact",
+        "ExtraspecialExactArfWitt.extraspecialMinus_ap4_exact",
+        "ExtraspecialExactArfWitt.extraspecial_arf_witt_splitting",
+        "ExtraspecialExactArfWitt.extraspecial_ap3_exact",
+        "ExtraspecialExactArfWitt.extraspecial_ap3_transversal_stability",
+        "ExtraspecialExactArfWitt.exact_E4Plus_order512_ap4",
+        "ExtraspecialExactArfWitt.exact_E4Minus_order512_ap4"
+      ],
+      "export_bytes": 17732759,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 1.5,
+        "summary": "con-leche: accepted 2990 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 0.79,
+        "summary": "con-ron: accepted 2990 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 2.24,
+        "summary": ""
+      }
+    },
+    "SabatiniBaerTransfer": {
+      "theorems": [
+        "SabatiniBaerTransfer.subgroup_density_transfer_distinct",
+        "SabatiniBaerTransfer.subgroup_density_transfer_nontriv",
+        "SabatiniBaerTransfer.baer_even_order_ap_transfer",
+        "SabatiniBaerTransfer.sabatini_baer_sharpness_obstruction"
+      ],
+      "export_bytes": 15039591,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 4.34,
+        "summary": "con-leche: accepted 3063 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 2.04,
+        "summary": "con-ron: accepted 3063 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 5.92,
+        "summary": ""
+      }
+    },
+    "CsajbokNagySaturation": {
+      "theorems": [
+        "CsajbokNagySaturation.rComplete_double",
+        "CsajbokNagySaturation.csajbok_nagy_cyclic_all_m",
+        "CsajbokNagySaturation.interval_sat3_universal_all_N",
+        "CsajbokNagySaturation.interval_sat3_sharp_infinitely_often",
+        "CsajbokNagySaturation.interval_sat3_universal_lower"
+      ],
+      "export_bytes": 12347664,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 7.0,
+        "summary": "con-leche: accepted 2149 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 3.0,
+        "summary": "con-ron: accepted 2149 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 3.4,
+        "summary": ""
+      }
+    }
+  },
+  "negative_tamper": {
+    "rc": 1,
+    "caught": true,
+    "seconds": 0.59
+  },
+  "all_pass": true
+}

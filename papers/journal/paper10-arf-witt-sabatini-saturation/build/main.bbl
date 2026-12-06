@@ -1,0 +1,63 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Arf1941}
+Cahit Arf, \emph{Untersuchungen \"{u}ber quadratische {F}ormen in {K}\"{o}rpern
+  der {C}harakteristik 2}, Journal f\"{u}r die reine und angewandte Mathematik
+  \textbf{183} (1941), 148--167.
+
+\bibitem{Baer1938}
+Reinhold Baer, \emph{Groups with abelian central quotient group}, Transactions
+  of the American Mathematical Society \textbf{44} (1938), no.~3, 357--386.
+
+\bibitem{CalderbankRainsShorSloane1998}
+A.~Robert Calderbank, Eric~M. Rains, Peter~W. Shor, and Neil J.~A. Sloane,
+  \emph{Quantum error correction via codes over {GF}(4)}, IEEE Transactions on
+  Information Theory \textbf{44} (1998), no.~4, 1369--1387.
+
+\bibitem{CsajbokNagy2024}
+Bence Csajb\'{o}k and Zolt\'{a}n~L\'{o}r\'{a}nt Nagy, \emph{Complete 3-term
+  arithmetic progression free sets of small size in vector spaces and other
+  abelian groups}, arXiv:2401.06283v4 (unrefereed preprint), 2024.
+
+\bibitem{CsajbokNagy2026}
+\bysame, \emph{Small complete 3-term progression free sets in cyclic groups and
+  vector spaces}, arXiv:2606.30186v1 (unrefereed preprint), 2026.
+
+\bibitem{MouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{ErdosTuran1936}
+Paul Erd\H{o}s and Paul Tur\'{a}n, \emph{On some sequences of integers},
+  Journal of the London Mathematical Society \textbf{s1-11} (1936), no.~4,
+  261--264.
+
+\bibitem{Gorenstein1980}
+Daniel Gorenstein, \emph{Finite groups}, 2nd ed., Chelsea Publishing Company,
+  New York, 1980.
+
+\bibitem{Raghavan2026}
+Rushil Raghavan, \emph{Improved bounds for 3-progressions}, arXiv:2603.27045v3
+  (unrefereed preprint), 2026.
+
+\bibitem{Roth1953}
+Klaus~F. Roth, \emph{On certain sets of integers}, Journal of the London
+  Mathematical Society \textbf{s1-28} (1953), no.~1, 104--109.
+
+\bibitem{Sabatini2026}
+Luca Sabatini, \emph{Progression-free sets in class 2 and arbitrary finite
+  groups}, arXiv:2611.14464v1 (unrefereed preprint), 2026.
+
+\bibitem{Szemeredi1975}
+Endre Szemer\'{e}di, \emph{On sets of integers containing no $k$ elements in
+  arithmetic progression}, Acta Arithmetica \textbf{27} (1975), 199--245.
+
+\end{thebibliography}

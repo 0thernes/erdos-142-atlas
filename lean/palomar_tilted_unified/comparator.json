@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarTiltedUnified.solve_tilted_continuous_enclosure",
+    "PalomarTiltedUnified.solve_er_continuous_upper",
+    "PalomarTiltedUnified.solve_tilted_beats_er",
+    "PalomarTiltedUnified.solve_behrend_base2",
+    "PalomarTiltedUnified.solve_behrend_nat",
+    "PalomarTiltedUnified.solve_k8_D1_exact",
+    "PalomarTiltedUnified.solve_k8_D2_to_D6_exact",
+    "PalomarTiltedUnified.solve_k8_period56_staircase",
+    "PalomarTiltedUnified.solve_q9_jump_points",
+    "PalomarTiltedUnified.nonvacuity_checks",
+    "PalomarTiltedUnified.adversarial_checks"
+  ]
+}

@@ -1,0 +1,44 @@
+schema_version: "1.0"
+package: palomar_tilted_unified
+title: "World-Record Slope-Tilted Reducible Tower (Beating Elsholtz-Roth 2026) & Composite k=8 Cutoff Ladder"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+license: Apache-2.0
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+zero_import_challenge: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+forbidden_axioms:
+  - sorryAx
+  - Lean.ofReduceBool
+  - Lean.trustCompiler
+targets:
+  - name: PalomarTiltedUnified.solve_tilted_continuous_enclosure
+    kind: continuous_spectral_enclosure
+    claim: "0.559323 <= r_inf <= 0.559431 for all rationals w in [0, 3/4) via 1,051 quadratic Bernstein cells"
+  - name: PalomarTiltedUnified.solve_tilted_beats_er
+    kind: world_record_separation
+    claim: "Strict exponential separation 0.559323 > 0.55515 (> 1.00751x per dimension) over Elsholtz-Roth Nov 30, 2026 (arXiv:2611.40206v1)"
+  - name: PalomarTiltedUnified.solve_behrend_base2
+    kind: behrend_exponent
+    claim: "C < 2.58960 (strictly beating Elsholtz-Roth 2.60685)"
+  - name: PalomarTiltedUnified.solve_behrend_nat
+    kind: behrend_exponent
+    claim: "C' < 2.15598 (strictly beating Elsholtz-Roth 2.17035 and 555tery 2.219010)"
+  - name: PalomarTiltedUnified.solve_k8_D1_exact
+    kind: cutoff_exact
+    claim: "beta_8(1) = 7/8 unconditional exact"
+  - name: PalomarTiltedUnified.solve_k8_D2_to_D6_exact
+    kind: cutoff_exact
+    claim: "beta_8(2..6) = 6/7 unconditional exact via 25-state Bellman-Ford potential"
+  - name: PalomarTiltedUnified.solve_k8_period56_staircase
+    kind: cutoff_lower
+    claim: "beta_8(7) >= 44/56 = 11/14, beta_8(8..9) >= 43/56, beta_8(10..13) >= 42/56 = 3/4"
+  - name: PalomarTiltedUnified.solve_q9_jump_points
+    kind: exact_integer_arithmetic
+    claim: "Q9 top-tail ratios at N=104 (FAIL) vs N=111,114,121,122 (PASS)"

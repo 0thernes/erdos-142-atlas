@@ -1,0 +1,10 @@
+=== PALOMAR-TILTED-UNIFIED 6-KERNEL ZERO-IMPORT AUDIT ===
+  Challenge.lean zero-import check: PASS (0 imports)
+  [palomar/Challenge] leanchecker: exit=0 (4.59s)
+  [palomar/Challenge] leanchecker-paranoid: exit=0 (4.15s)
+  [palomar/Solution] leanchecker: exit=0 (4.34s)
+  [palomar/Solution] leanchecker-paranoid: exit=0 (4.62s)
+  AdversarialTests (10 exported targets): leanchecker=3.76s(0), paranoid=3.13s(0), export=29,422,828B, con-leche=115.48s[con-leche: accepted 4860 declarations (--verified)], con-ron=37.08s[con-ron: accepted 4860 declarations (--verified)], nanoda=131.61s[Checked 5265 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (1 exported targets): leanchecker=7.30s(0), paranoid=2.79s(0), export=17,467,518B, con-leche=1.23s[con-leche: accepted 3637 declarations (--verified)], con-ron=0.78s[con-ron: accepted 3637 declarations (--verified)], nanoda=1.31s[Checked 3979 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Live NegativeTamper (false_claim_tilted_560000): REJECTED cleanly (exit=1)
+RESULT: PALOMAR-TILTED-UNIFIED PASSED ALL 6 INDEPENDENT KERNELS + ZERO-IMPORT CHALLENGE + LIVE TAMPER TEST!

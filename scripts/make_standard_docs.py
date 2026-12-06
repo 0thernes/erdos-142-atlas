@@ -165,7 +165,7 @@ Report only; it never edits a file and never blocks anything.
 |---|---|---|---|---|
 | 2026-11-30 | MCode seat (independent solver, three routes) | 24 certificates, 13 + 19 frontier lists, 256 families, 69 r_k values, 48 brute-force comparisons | PASS, 0 conflicts | a different implementation, not a re-run |
 | 2026-11-30 | Grok seat (DRAT/LRAT via drat-trim) | exact r_k for k = 3,4,5,6 up to N = 77, 67, 102, 80 | PASS | certificates external (arXiv 2606.04016) |
-| 2026-11-30 | Neon4 seat (Rust solver + Rust verifier + C++ replay) | beta_3(D) = 8/27 for 19 <= D <= 26 | PASS | 14,273,328 vertices, 19,925,242 edges |
+| 2026-11-30 | Neon4 seat (Rust solver + Rust verifier + C++ replay) | beta_3(D) = 8/27 for 19 ≤ D ≤ 26 | PASS | 14,273,328 vertices, 19,925,242 edges |
 
 Open: an external replication by someone who did not build any of this. Until then the
 atlas is internally cross-checked, not independently replicated.
@@ -344,7 +344,7 @@ DOCS["docs/operations.md"] = """# Operations for the Erdős #142 atlas
   Never hand-edit a register.
 """
 
-DOCS["THIRD_PARTY_NOTICES.md"] = """# Third-party notices and attribution - Erdos #142 Atlas
+DOCS["THIRD_PARTY_NOTICES.md"] = """# Third-party notices and attribution — Erdős #142 Atlas
 
 This repository contains no vendored third-party source code. It cites third-party
 results; the citations are reproduced below with the provenance and tier recorded in
@@ -352,12 +352,12 @@ SOURCES.md.
 
 | Work | Role here | Provenance | Tier |
 |---|---|---|---|
-| Erdos, Some old and new problems in various branches of mathematics (1980) | the original statement and the order-of-magnitude question | primary | P |
-| Erdos, Problems and results in additive number theory (1981) | the prize and the asymptotic formulation | primary | P |
+| Erdős, Some old and new problems in various branches of mathematics (1980) | the original statement and the order-of-magnitude question | primary | P |
+| Erdős, Problems and results in additive number theory (1981) | the prize and the asymptotic formulation | primary | P |
 | Szemeredi (1975) | the qualitative bound r_k(N) = o(N) | primary | P |
 | Behrend (1946), Rankin (1961), O'Bryant (arXiv:0811.3057) | lower-bound constructions | primary | P |
 | Kelley-Meka (arXiv:2302.05537), Bloom-Sisask (arXiv:2007.03528, arXiv:2309.02353) | upper bounds | primary | P |
-| Leng-Sah-Sawhney (arXiv:2402.17995) | upper bounds for k >= 5 | primary | P |
+| Leng–Sah–Sawhney (arXiv:2402.17995) | upper bounds for k ≥ 5 | primary | P |
 | Elsholtz-Hunter-Proske-Sauermann (arXiv:2406.12290) | the improved Behrend constant | primary | P |
 | Green-Tao (2017) | the k = 4 upper bound | primary | P |
 | Raff-Zeilberger (arXiv:0907.2831) | the bounded-difference model | primary | P |
@@ -367,7 +367,7 @@ SOURCES.md.
 | OpenAI (2026 preprint) | a claimed quasipolynomial bound | **AI-generated** | paper-only |
 | Pollard and OpenAI Codex (2026 manuscript) | the counting asymptotic | **AI-generated** | S |
 | Kiral (2026, Zenodo 24643030) | a claimed removal of the log-log loss | **AI-generated, self-declared** | W |
-| Salem-Spencer, Moser-de Bruijn, Erdos-Turan | historical constructions and the conjecture's name | primary | P |
+| Salem–Spencer, Moser–de Bruijn, Erdős–Turán | historical constructions and the conjecture's name | primary | P |
 | OEIS A003002-A003005 | exact value tables | primary | P |
 | Ergezer (arXiv:2606.04016) | released DRAT/LRAT certificates | primary | P |
 | teorth/erdosproblems, formal-conjectures | registry and Lean formalisations | primary | P |
@@ -532,7 +532,7 @@ DOCS[".github/labels.yml"] = """# Finding classes from Build Standard v1.2.0 (R7
   description: Something outside current attention - a user, platform, failure mode or assumption nobody has examined.
 """
 
-DOCS["PREREGISTRATION.md"] = """# Pre-registration - Erdos #142 Atlas
+DOCS["PREREGISTRATION.md"] = """# Pre-registration — Erdős #142 Atlas
 
 This file records, in advance, what the atlas's computational programs are allowed to
 claim and what would count as a refutation. It exists because the standard asks for
@@ -548,13 +548,13 @@ over-reading a small-D fit.
    reproduce, or a potential that fails on any edge.
 2. **The D-flow is non-increasing in D.** *Refuted by:* a computed beta_k(D) >
    beta_k(D+1).
-3. **The sandwich holds.** beta_k(D) <= delta(L_D) <= (1 + D/L_D) beta_k(D).
+3. **The sandwich holds.** β_k(D) ≤ δ(L_D) ≤ (1 + D/L_D) β_k(D).
    *Refuted by:* a computed violation at any D.
 4. **The 54/202 lattice.** Among the 256 subsets of {1,...,8}, exactly 54 have density
    exactly 4/9 and 202 exceed it. *Refuted by:* a recomputed family count that differs.
 5. **The minimal and maximal frontier lists.** 13 inclusion-minimal families at 4/9 and
    19 maximal families above it. *Refuted by:* a recomputed list that differs.
-6. **The Roth-escape dichotomy (bounded).** For 1 <= D <= 16, exactly one cutoff (D = 12)
+6. **The Roth-escape dichotomy (bounded).** For 1 ≤ D ≤ 16, exactly one cutoff (D = 12)
    has an extremizer that is not 3-term-progression-free. *Refuted by:* a fully
    progression-free residue set of density above the recorded optimum at any cutoff in
    range, or a certified extremizer for D = 12 that is progression-free.

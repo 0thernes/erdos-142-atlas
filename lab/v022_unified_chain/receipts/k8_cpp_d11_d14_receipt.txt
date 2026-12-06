@@ -1,0 +1,5 @@
+=== Check k=8 D=10..15 at 23/30 (0.766667) and 13/17 (0.764706) with l2=27 ===
+RESULT k=8 D=10 frac=23/30 (0.766667) status=STATE_CAP states=100663296 pops=346682194 max_surplus=170 verified_edges=0 secs=203.540
+RESULT k=8 D=11 frac=13/17 (0.764706) status=PROVED states=11800200 pops=11854222 max_surplus=98 verified_edges=11824891 secs=15.094
+RESULT k=8 D=12 frac=13/17 (0.764706) status=PROVED states=11809087 pops=11831193 max_surplus=98 verified_edges=11824582 secs=15.779
+RESULT k=8 D=14 frac=13/17 (0.764706) status=PROVED states=11812224 pops=11815285 max_surplus=98 verified_edges=11814659 secs=16.119

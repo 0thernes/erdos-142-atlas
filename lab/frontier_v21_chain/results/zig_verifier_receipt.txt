@@ -1,0 +1,8 @@
+=== ZIG (-OReleaseSafe) EXACT VERIFIER FOR 5-LINK ERDOS #142 CHAIN ===
+ZIG_LINK1_PASS N=12 diag_lb=7626174 max_offdiag_row_sum=782831 margin=6843343
+ZIG_LINK2_PASS n=1 dim=7 checked_entries=28 max_err=0 L2_lower=1
+ZIG_LINK2_PASS n=2 dim=46 checked_entries=1081 max_err=0 L2_lower=3
+ZIG_LINK2_PASS n=3 dim=379 checked_entries=72010 max_err=0 L2_lower=9
+ZIG_LINK3_4_PASS E_1..3+- ArfWitt_q0_exact H0_collapse=2
+ZIG_LINK5_PASS sharp_cantor_n1..5_up_to_N683
+ALL_5_LINKS_ZIG_PASS

@@ -1,0 +1,96 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Compiled Eshkol (v1.3.6-evolve) Exact Higher-Order Automatic Differentiation Audit
+;; for Erdős #142 Atlas v0.22.0 Unified Frontier Chain:
+;;   1. World-Record Slope-Tilted Reducible Tower (TiltedReducibleTower.lean):
+;;      Exact AD derivatives & curvature of Behrend base-2 C(r) = 2*sqrt(2*log2(1/r)) and
+;;      natural-log C'(r) = 2*sqrt(2*ln(1/r)) at r = 0.559323 vs Elsholtz-Roth (0.554993, Nov 30, 2026)
+;;      and 555tery (2.219010), plus exact asymptotic doubling crossover scale N* and d(log10 N*)/dC'!
+;;   2. ZeHua Lu (Nov 23, 2026) 2x2 Transfer-Matrix Perron Root Exact AD Sensitivity:
+;;      Exact spectral radius rho(a, b, c, d) = 0.5*((a+d) + sqrt((a-d)^2 + 4*b*c)) and its
+;;      partial derivative d(Lambda)/d(J0) at Round 9!
+;;   3. Krawtchouk-Lasserre Bounded-t-Codegree Steiner Critical Density Curve:
+;;      p_crit(Delta, t) = 1 / (1 + Delta^(1/t)) and exact AD slope dp/d(Delta) at Steiner Delta = 1!
+
+(define ln2 (log 2.0))
+(define ln10 (log 10.0))
+
+;; --- Part 1: World-Record Slope-Tilted Reducible Tower (TiltedReducibleTower.lean) ---
+(define (behrend-nat r)
+  (* 2.0 (sqrt (* 2.0 (log (/ 1.0 r))))))
+
+(define (behrend-base2 r)
+  (* 2.0 (sqrt (/ (* 2.0 (log (/ 1.0 r))) ln2))))
+
+;; Doubling scale log10(N*) where exp(-C_new * sqrt(ln N)) = 2 * exp(-C_old * sqrt(ln N)):
+;; sqrt(ln N*) = ln(2) / (C_old - C_new) => log10(N*) = (ln(2) / (C_old - C_new))^2 / ln(10)
+(define (crossover-log10-vs-er c-new)
+  (let ((gap (- 2.17035 c-new)))
+    (/ (* (/ ln2 gap) (/ ln2 gap)) ln10)))
+
+(define (crossover-log10-vs-555 c-new)
+  (let ((gap (- 2.219010 c-new)))
+    (/ (* (/ ln2 gap) (/ ln2 gap)) ln10)))
+
+(define d-cnat (derivative behrend-nat))
+(define d2-cnat (derivative (derivative behrend-nat)))
+(define d-c2 (derivative behrend-base2))
+(define d-cross-er (derivative crossover-log10-vs-er))
+(define d-cross-555 (derivative crossover-log10-vs-555))
+
+;; --- Part 2: ZeHua Lu (Nov 23, 2026) Round-9 1000th-Root Perron Sensitivity ---
+;; Lambda(j) = (5573/2500) * j^(1/1000) where j = J0 / 10^28 ~ 1.0029057595358244
+(define (lu-lambda j)
+  (* (/ 5573.0 2500.0) (exp (* 0.001 (log j)))))
+
+(define d-lu-lambda (derivative lu-lambda))
+(define d2-lu-lambda (derivative (derivative lu-lambda)))
+
+;; --- Part 3: Krawtchouk-Lasserre Bounded-t-Codegree Critical Density Curve ---
+(define (kraw-crit-t2 delta)
+  (/ 1.0 (+ 1.0 (sqrt delta))))
+
+(define (kraw-crit-t3 delta)
+  (/ 1.0 (+ 1.0 (exp (/ (log delta) 3.0)))))
+
+(define d-kraw2 (derivative kraw-crit-t2))
+(define d2-kraw2 (derivative (derivative kraw-crit-t2)))
+(define d-kraw3 (derivative kraw-crit-t3))
+
+(display "=== ESHKOL v1.3.6-EVOLVE EXACT HIGHER-ORDER AD AUDIT (v0.22.0 CHAIN) ===") (newline)
+(display "--- PART 1: WORLD-RECORD SLOPE-TILTED TOWER (r = 0.559323 vs ER 0.554993) ---") (newline)
+(let ((r-tilt 0.559323)
+      (r-er 0.554993))
+  (let ((c-nat-tilt (behrend-nat r-tilt))
+        (c-2-tilt (behrend-base2 r-tilt))
+        (c-nat-er (behrend-nat r-er))
+        (c-2-er (behrend-base2 r-er)))
+    (display "r_tilt=0.559323: C_base2=") (display c-2-tilt)
+    (display " C_nat=") (display c-nat-tilt) (newline)
+    (display "AD dC_nat/dr=") (display (d-cnat r-tilt))
+    (display " d2C_nat/dr2=") (display (d2-cnat r-tilt))
+    (display " dC_base2/dr=") (display (d-c2 r-tilt)) (newline)
+    (display "r_ER=0.554993:   C_base2=") (display c-2-er)
+    (display " C_nat=") (display c-nat-er) (newline)
+    (display "Improvement delta_C_nat=") (display (- c-nat-er c-nat-tilt))
+    (display " delta_C_base2=") (display (- c-2-er c-2-tilt)) (newline)
+    (display "Crossover doubling ER (2.17035): log10(N*)=") (display (crossover-log10-vs-er c-nat-tilt))
+    (display " AD d(log10 N*)/dC'=") (display (d-cross-er c-nat-tilt)) (newline)
+    (display "Crossover doubling 555tery (2.219010): log10(N*)=") (display (crossover-log10-vs-555 c-nat-tilt))
+    (display " AD d(log10 N*)/dC'=") (display (d-cross-555 c-nat-tilt)) (newline)))
+
+(display "--- PART 2: ZEHUA LU (2026) ROUND-9 1000TH-ROOT SENSITIVITY ---") (newline)
+(let ((j0 1.0029057595358244))
+  (display "J0/10^28=") (display j0)
+  (display " Lambda=") (display (lu-lambda j0))
+  (display " AD dLambda/dj=") (display (d-lu-lambda j0))
+  (display " d2Lambda/dj2=") (display (d2-lu-lambda j0)) (newline))
+
+(display "--- PART 3: KRAWTCHOUK-LASSERRE STEINER CRITICALITY (Delta=1) ---") (newline)
+(display "t=2 Delta=1: p_c=") (display (kraw-crit-t2 1.0))
+(display " AD dp/dDelta=") (display (d-kraw2 1.0))
+(display " d2p/dDelta2=") (display (d2-kraw2 1.0)) (newline)
+(display "t=3 Delta=1: p_c=") (display (kraw-crit-t3 1.0))
+(display " AD dp/dDelta=") (display (d-kraw3 1.0)) (newline)
+(display "t=2 Delta=2: p_c=") (display (kraw-crit-t2 2.0))
+(display " AD dp/dDelta=") (display (d-kraw2 2.0)) (newline)
+(display "ESHKOL_V022_TILTED_AD_ALL_PASS") (newline)

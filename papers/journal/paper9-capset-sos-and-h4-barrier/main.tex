@@ -1,0 +1,364 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[top=0.95in,bottom=0.95in,left=1.0in,right=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Zero-Residual Degree-4 Sum-of-Squares Cap-Set Barriers on F3n and Standalone Degree-6 Linear Blindness for Four-Term Progressions}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Degree-$4$ Cap-Set SoS Barriers and Degree-$6$ $H_4(N)$ Blindness]{Zero-Residual Degree-$4$ Sum-of-Squares Cap-Set Barriers on $\F_3^n$ and Standalone Degree-$6$ Linear Blindness for Four-Term Progressions}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 90C22; Secondary 05D10, 11B25, 14P10, 51E22, 68V15}
+\keywords{Lasserre hierarchy, Sum-of-Squares, cap-set problem, Ellenberg--Gijswijt bound, four-term arithmetic progressions, diagonal dominance, Lean~4}
+
+\begin{abstract}
+We establish two unconditional, strictly constructive semidefinite lower bounds for the nonnegative Lasserre / Sum-of-Squares (SoS) hierarchy on arithmetic-progression hypergraphs, formalized from scratch in zero-Mathlib Lean~4.35.0 (standard axioms only, zero \code{sorry}, zero \code{native_decide}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Zero-Residual Degree-$4$ SoS Cap-Set Barrier (\texttt{proof-checked}):} On the $3$-uniform affine-line hypergraph $H_3(\F_3^n)$ of the ternary cap-set problem ($N = 3^n$ vertices, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, with the integer separation theorems strictly in \texttt{[propext, Quot.sound]} and \texttt{[]}), we construct an explicit nonnegative integer-scaled degree-$4$ moment functional $\mu_{\mathrm{cap}}$ at denominator $D = 162$ incorporating affine-parallelogram lifting on $4$-tuples, and prove an \emph{exact zero-residual four-term algebraic Sum-of-Squares identity} matching every entry of the $(1 + 3^n + \binom{3^n}{2}) \times (1 + 3^n + \binom{3^n}{2})$ Order-$2$ Lasserre moment matrix with zero error for every $n \in \N$. Consequently,
+  \[
+    L_2\bigl(H_3(\F_3^n)\bigr) \;\ge\; L_2^+\bigl(H_3(\F_3^n)\bigr) \;\ge\; 3^{n-1}
+    \qquad (\forall n \ge 1).
+  \]
+  Against the Ellenberg--Gijswijt upper bound $r_3(\F_3^n) \le 2.756^n$, this certifies an \emph{exponential} degree-$4$ SoS integrality gap exceeding $\frac{1}{3}(3000/2756)^n$ (already strictly exceeding $1$ at every $n \ge 14$ and producing the finite gap $L_2^+(H_3(\F_3^4)) \ge 27 > 20 = r_3(\F_3^4)$ at $n = 4$).
+  \item \textbf{Standalone Physical-Space Degree-$6$ SoS Linear Barrier on $H_4(N)$ (\texttt{proof-checked}):} At the critical boundary $r = k - 1 = 3$ on the integer $4$-AP hypergraph $H_4(N)$, we construct an independent six-term physical-space Sum-of-Squares factorization paired with $5$-set inclusion--exclusion cancellation and a four-channel overlap-stratified Gershgorin residual audit ($\text{diag} \ge 7{,}626{,}174 > 2{,}434{,}524 \ge \text{off-diag}$, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), proving unconditionally that
+  \[
+    L_3\bigl(H_4(N)\bigr) \;\ge\; L_3^+\bigl(H_4(N)\bigr) \;\ge\; \frac{N}{65}
+    \qquad (\forall N \in \N)
+  \]
+  at integer scale $D = 32 \cdot 65^6 = 2{,}413{,}388{,}000{,}000$.
+\end{enumerate}
+Both theorems are independently audited across six Lean~4.35.0 typecheckers and cross-verified by Safe Rust, Zig, C++20/OpenMP, and Eshkol AD implementations. Erd\H{o}s Problem~\#142 on $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The Erd\H{o}s--Tur\'{a}n conjecture~\cite{ErdosTuran1936}, proved for $3$-term arithmetic progressions ($3$-APs) by Roth~\cite{Roth1953} and for all $k \ge 3$ by Szemer\'{e}di~\cite{Szemeredi1975}, shows that $r_k(N) = o(N)$ on $[0, N) \coloneqq \{0, 1, \dots, N-1\}$. Modern quantitative bounds give $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6})$ (Raghavan~\cite{Raghavan2026}, sharpening Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023}), $r_4(N) \ll N/(\log N)^c$ (Green--Tao~\cite{GreenTao2017}), and Behrend-type lower bounds $r_3(N) \ge N\exp(-(C + o(1))\sqrt{\log N})$ with $C < 2.17035$~\cite{Behrend1946,ElsholtzRoth2026}. In the finite-field model $\F_3^n$ (the cap-set problem), the polynomial slice-rank method of Croot--Lev--Pach~\cite{CrootLevPach2017} and Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} establishes the exponentially decaying upper bound
+\[
+  r_3(\F_3^n) \;\le\; 2.756^n,
+\]
+whereas constructive lower bounds reach $r_3(\F_3^n) \ge \Lambda^{n - o(n)}$ with $\Lambda > 2.22920646813$ (Lu~\cite{Lu2026}, extending Edel~\cite{Edel2004}).
+
+A fundamental problem in proof complexity and semidefinite optimization asks whether fixed levels of the Lasserre / Sum-of-Squares (SoS) hierarchy~\cite{Lasserre2001,Laurent2003} can detect either the exponential cap-set decay $r_3(\F_3^n) \le 2.756^n$ or Szemer\'{e}di decay $r_k(N) = o(N)$. In both settings, the critical regime occurs at the exact diagonal $r = k - 1$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item For $3$-APs ($k = 3$), Order-$2$ Lasserre (degree-$4$ SoS, $r = 2 = k - 1$) is the first level where a singleton $\{x\}$ and a pair $\{a, b\}$ can form a forbidden affine line $\{x, a, b\}$ ($x + a + b = 0$ in $\F_3^n$).
+  \item For $4$-APs ($k = 4$), Order-$3$ Lasserre (degree-$6$ SoS, $r = 3 = k - 1$) is the first level where a singleton $\{i\}$ and a triple $\{a, b, c\}$ form a forbidden $4$-AP, and where two triples $\{a_1, b_1, c_1\}$ and $\{a_2, b_2, c_2\}$ interact through $4$-AP completions, $5$-AP overlap clusters, and shared $4$-AP completions inside the $(3, 3)$ block.
+\end{itemize}
+
+This paper resolves both critical-diagonal barriers via fully explicit, strictly constructive integer algebraic decompositions verified in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Part~I (Section~\ref{sec:capset}, \code{Lasserre2CapSetBarrier.lean}):} On $H_3(\F_3^n)$, we discover an \emph{exact zero-residual} four-term SoS factorization of a nonnegative degree-$4$ pseudomoment $\mu_{\mathrm{cap}}$ with density $1/3$. Remarkably, unlike diagonal-dominance barriers on $[0, N)$, no positive residual block is needed at all: the parallelogram-lifted fourth moments match the four-term SoS expansion \emph{identically} for every dimension $n \in \N$, certifying $L_2^+(H_3(\F_3^n)) \ge 3^{n-1}$ and an exponential integrality gap against Ellenberg--Gijswijt's $2.756^n$.
+  \item \textbf{Part~II (Section~\ref{sec:l3h4}, \code{Lasserre3H4LinearBarrier.lean}):} On $H_4(N)$, we give a self-contained single-file physical-space six-term SoS plus four-channel Gershgorin construction certifying $L_3^+(H_4(N)) \ge N/65$ for all $N \in \N$. We explicitly compare this standalone physical-space construction with the sharper centered-basis $N/17$ route in companion Paper~8 (\code{Lasserre3H4Final.lean}): the two proofs use distinct algebraic decompositions and provide mutually independent certification of critical-diagonal degree-$6$ linear blindness.
+\end{enumerate}
+
+\emph{Explicit epistemic boundary:} Nothing in this paper improves upper or lower bounds on $r_3(\F_3^n)$ or $r_k(N)$, nor does it resolve Erd\H{o}s Problem~\#142. Every theorem bounds the Lasserre/SoS semidefinite relaxations $L_2^+(H_3(\F_3^n))$ and $L_3^+(H_4(N))$.
+
+\section{Part I: Exact Zero-Residual Degree-\texorpdfstring{$4$}{4} SoS Cap-Set Barrier on \texorpdfstring{$\F_3^n$}{F3n}}\label{sec:capset}
+
+\subsection{Base-\texorpdfstring{$3$}{3} Vector-Space Encoding and Literal Order-\texorpdfstring{$2$}{2} Lasserre Feasibility}
+
+Identify $\F_3^n$ constructively with $\{0, 1, \dots, 3^n - 1\}$ via base-$3$ digit expansion, defining digitwise addition \code{f3Add}, negation \code{f3Neg}, subtraction \code{f3Sub}, and the unique collinear third point $\tau(a, b) \coloneqq -(a + b)$ (\code{f3Third}). Three distinct vertices $a, b, c \in \F_3^n$ form an affine line (equivalently, a nontrivial $3$-AP in $\F_3^n$) if and only if $a + b + c = 0$, i.e., $c = \tau(a, b)$. Four distinct vertices $a, b, c, d \in \F_3^n$ form an \emph{affine parallelogram} if
+\[
+  \mathrm{isParallelogram}(a, b, c, d) \iff (a + b = c + d) \;\lor\; (a + c = b + d) \;\lor\; (a + d = b + c).
+\]
+Notice that in characteristic $3$, an affine parallelogram is automatically line-free: if $a + b = c + d$ and $a + b + c = 0$, then $c + d = -c$, so $d = c$, contradicting distinctness.
+
+Let $\mathcal{B}^{(2)}_n \coloneqq \{\emptyset\} \cup \{\{x\} : x < 3^n\} \cup \{\{a, b\} : a < b < 3^n\}$ denote the $1 + 3^n + \binom{3^n}{2}$ canonical degree-$\le 2$ monomial rows (\code{Lasserre2Cert.Row2}), and let $\mathrm{quad}_{L_2}(3^n, \mu, v) \coloneqq \sum_{I, J \in \mathcal{B}^{(2)}_n} v_I v_J\, \mu(I \cup J)$.
+
+\begin{definition}[Order-$2$ Lasserre Feasibility on $H_3(\F_3^n)$; \texttt{FeasibleL2F3}]\label{def:l2f3}
+A triple $(n, D, \mu)$ satisfies $\mathsf{FeasibleL2F3}(n, D, \mu)$ if:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item $D > 0$ and $\mu(\emptyset) = D$;
+  \item $\mu(S) = 0$ whenever $S \subseteq \F_3^n$ ($|S| \le 4$) contains three distinct collinear points $a + b + c = 0$;
+  \item $\mathrm{quad}_{L_2}(3^n, \mu, v) \ge 0$ for every integer test vector $v \colon \mathcal{B}^{(2)}_n \to \Z$.
+\end{enumerate}
+If additionally $\mu(S) \ge 0$ for every $S$, then $\mu$ is feasible for the nonnegative strengthening $L_2^+(H_3(\F_3^n))$.
+\end{definition}
+
+\subsection{The Parallelogram-Lifted Moment Functional and Exact Four-Term SoS Identity}
+
+Fix integer scale $D = 162$ and define the degree-$4$ moment functional $\mu_{\mathrm{cap}}$ (\code{Lasserre2CapSetBarrier.muCap}) on canonical subsets $S \subseteq \F_3^n$ of size $|S| \le 4$ by
+\begin{equation}\label{eq:mucap}
+  \mu_{\mathrm{cap}}(S) \coloneqq
+  \begin{cases}
+    162, & |S| = 0, \\
+    54,  & |S| = 1, \\
+    18,  & |S| = 2, \\
+    6 \cdot \mathbf{1}_{S \text{ line-free}}, & |S| = 3, \\
+    \bigl(2 + \mathbf{1}_{\mathrm{isParallelogram}(S)}\bigr) \cdot \mathbf{1}_{S \text{ line-free}}, & |S| = 4.
+  \end{cases}
+\end{equation}
+Plainly $\mu_{\mathrm{cap}}(S) \in \{0, 2, 3, 6, 18, 54, 162\}$ is nonnegative everywhere, vanishes on every collinear triple and every $4$-tuple containing a collinear triple, and has objective $\sum_{x \in \F_3^n} \mu_{\mathrm{cap}}(\{x\}) = 54 \cdot 3^n = \frac{1}{3} \cdot 3^n \cdot 162$.
+
+To prove positive semidefiniteness for \emph{all} $n \in \N$ without any error residual, define the explicit four-term Sum-of-Squares quadratic form (\code{quadCapSOS}):
+\begin{align}
+  \mathcal{Q}_{\mathrm{cap}}(n, v)
+  &\coloneqq 2\Bigl(9 v_\emptyset + 3 \sum_{x \in \F_3^n} v_x + \sum_{a < b} v_{ab}\Bigr)^2
+    \;+\; \sum_{z \in \F_3^n}\Bigl(6 v_z + 2 \sum_{e \ni z} v_e - \sum_{\substack{a < b \\ a+b = -z}} v_{ab}\Bigr)^2 \nonumber \\
+  &\quad +\; \sum_{\substack{\delta \in \F_3^n \setminus \{0\} \\ \delta < -\delta}}
+      \Bigl(\sum_{\substack{a < b \\ b - a \in \{\delta, -\delta\}}} v_{ab}\Bigr)^2
+    \;+\; 3 \sum_{\substack{a < b < c \\ a + b + c = 0}}
+      \Bigl((v_{ab} - v_{ac})^2 + (v_{ab} - v_{bc})^2 + (v_{ac} - v_{bc})^2\Bigr). \label{eq:capsos}
+\end{align}
+
+\begin{lemma}[Exact Entrywise Matrix Identity; \texttt{qCapMat\_eq\_muCap}]\label{lem:qcap-entry}
+Let $Q_{\mathrm{cap}}(n)_{I, J}$ be the symmetric bilinear matrix induced by expanding~\eqref{eq:capsos}. For every $n \in \N$ and every pair of valid degree-$\le 2$ monomial rows $I, J \in \mathcal{B}^{(2)}_n$,
+\[
+  Q_{\mathrm{cap}}(n)_{I, J} \;=\; \mu_{\mathrm{cap}}(I \cup J).
+\]
+\end{lemma}
+
+\begin{proof}[Proof overview]
+Expanding the four squared families in~\eqref{eq:capsos} yields the exact bilinear matrix coefficients on each degree block (verified in \code{Lasserre2CapSetBarrier.lean}):
+\begin{itemize}[leftmargin=1.8em,itemsep=0.5pt,topsep=2pt]
+  \item \textbf{$(\emptyset, \emptyset)$, $(\emptyset, x)$, $(\emptyset, ab)$:} Only the global rank-$1$ square contributes, yielding $2 \cdot 9^2 = 162$, $2 \cdot 9 \cdot 3 = 54$, and $2 \cdot 9 \cdot 1 = 18$.
+  \item \textbf{$(x, y)$:} $2 \cdot 3^2 + 6^2 \cdot \mathbf{1}_{x=y} = 18 + 36\,\mathbf{1}_{x=y} \in \{18, 54\}$.
+  \item \textbf{$(x, ab)$:} The global square gives $2 \cdot 3 \cdot 1 = 6$. In the vertex-$z$ family, $z = x$ contributes $6 \cdot 2 = 12$ when $x \in \{a, b\}$, $-6$ when $x = \tau(a, b)$ (cancelling $6 - 6 = 0$ on collinear triples), and $0$ otherwise. Thus the sum is $18$ if $x \in \{a, b\}$, $0$ if $\{x, a, b\}$ is a line, and $6$ otherwise.
+  \item \textbf{$(ab, cd)$:} When $\{a, b\} = \{c, d\}$ (diagonal), the four terms give $2 + (4 + 4 + 1) + 1 + 3 \cdot 2 = 18$. When $|\{a, b\} \cap \{c, d\}| = 1$ (say $u$ shared, $p \neq q$ distinct), the global square gives $2$, the $z = u$ term gives $4$, the remaining $z$ terms give $-2$ if $p + q + u = 0$ and $0$ otherwise, the direction term gives $+1$ if $p + q + u = 0$ (since $p - u = \pm(q - u)$ in $\F_3^n$ forces $p + q + u = 0$) and $0$ otherwise, and the line-Laplacian term gives $-3$ if $p + q + u = 0$ and $0$ otherwise. Hence collinear pairs sum to $2 + 4 - 2 + 1 - 3 = 0$, while non-collinear overlapping pairs sum to $2 + 4 = 6$.
+  \item \textbf{Disjoint $(ab, cd)$:} The global square gives $2$. The $z$-family contributes $-2$ whenever one pair's third point lies in the other pair (i.e., $a + b + c = 0$, $a + b + d = 0$, $c + d + a = 0$, or $c + d + b = 0$), which cannot occur twice simultaneously when $\{a, b, c, d\}$ is disjoint, cancelling $2 - 2 = 0$ on every collinear $4$-tuple. On a line-free disjoint $4$-tuple $\{a, b, c, d\}$, the three parallelogram equations $a + b = c + d$, $a + c = b + d$, and $a + d = b + c$ are pairwise mutually exclusive: the first yields $(-1)(-1) = +1$ in the $z = -(a+b)$ square, while the latter two correspond in characteristic $3$ to $b - a = \pm(d - c)$ and yield $+1$ in the direction square. Hence every line-free disjoint $4$-tuple receives exactly $2 + \mathbf{1}_{\mathrm{isParallelogram}}$.
+\end{itemize}
+All case splits and characteristic-$3$ identities are verified unconditionally in Lean~4 by \code{qCapMat_eq_muCap} and \code{quadL2_muCap_eq_quadCapSOS}.
+\end{proof}
+
+\begin{theorem}[Unconditional Exponential Degree-$4$ SoS Cap-Set Barrier]\label{thm:capset}
+For every $n \in \N$ (proved in \code{Lasserre2CapSetBarrier.lean} by \code{lasserre2_capset_barrier_all_n} and \code{capset_exponential_gap_all_ge_14}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\mathsf{FeasibleL2F3}(n, 162, \mu_{\mathrm{cap}})$, $\mu_{\mathrm{cap}}(S) \ge 0$ for all $S$, and $3 \sum_{x < 3^n} \mu_{\mathrm{cap}}(\{x\}) = 3^n \cdot 162$, whence
+  \[
+    L_2\bigl(H_3(\F_3^n)\bigr) \;\ge\; L_2^+\bigl(H_3(\F_3^n)\bigr) \;\ge\; 3^{n-1} \qquad (\forall n \ge 1).
+  \]
+  \item Combined with the Ellenberg--Gijswijt upper bound $r_3(\F_3^n) \le 2.756^n$~\cite{EllenbergGijswijt2017}, the degree-$4$ SoS integrality gap grows exponentially:
+  \[
+    \frac{L_2^+(H_3(\F_3^n))}{r_3(\F_3^n)} \;\ge\; \frac{1}{3}\left(\frac{3000}{2756}\right)^n \;>\; \frac{1}{3}\,(1.0885)^n.
+  \]
+  In exact integer arithmetic, $2756^n < 1000^n \cdot 3^{n-1}$ holds for every $n \ge 14$ (\code{capset_exponential_gap_exceeds_at_14}, \code{capset_exponential_gap_all_ge_14}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact degree-$4$ SoS cap-set barrier $L_2^+(H_3(\F_3^n)) \ge 3^{n-1}$ versus exact cap-set optima $r_3(\F_3^n)$ ($n \le 6$), Ellenberg--Gijswijt upper ceiling $2.756^n$, and direct multi-language matrix verification.}\label{tab:capset}
+\footnotesize
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$n$ & $|\F_3^n|$ & $\dim M_2$ & $L_2^+$ lower ($3^{n-1}$) & $r_3(\F_3^n)$ or UB & Gap ratio & Direct entry check \\
+\midrule
+$1$ & $3$   & $7$       & $1$   & $2$ (exact)       & $0.50\times$ & $28$ entries, err $0$ (Rust/Zig) \\
+$2$ & $9$   & $46$      & $3$   & $4$ (exact)       & $0.75\times$ & $1{,}081$ entries, err $0$ (Rust/Zig) \\
+$3$ & $27$  & $379$     & $9$   & $9$ (exact)       & $1.00\times$ & $72{,}010$ entries, err $0$ (Rust/Zig) \\
+$4$ & $81$  & $3{,}322$ & $27$  & $20$ (exact)      & $1.35\times$ & $5{,}519{,}503$ entries, err $0$ (C++20) \\
+$5$ & $243$ & $29{,}647$& $81$  & $45$ (exact)      & $1.80\times$ & Algebraic all-$n$ Lean proof \\
+$6$ & $729$ & $266{,}086$&$243$ & $112$ (exact)     & $2.17\times$ & Algebraic all-$n$ Lean proof \\
+$14$& $3^{14}$&---      & $3^{13}$ & $\le 2.756^{14}$ & $> 1.09\times$ & \codesm{capset_exponential_gap_exceeds_at_14} \\
+$50$& $3^{50}$&---      & $3^{49}$ & $\le 2.756^{50}$ & $> 23.17\times$ & Eshkol AD + Lean all-$n$ \\
+$100$&$3^{100}$&---     & $3^{99}$ & $\le 2.756^{100}$& $> 1{,}610.95\times$ & Eshkol AD + Lean all-$n$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{remark}[Sharp Finite Separation at $n = 4$ and Contrast with Slice Rank]
+Table~\ref{tab:capset} shows that our degree-$4$ SoS lower bound already matches $r_3(\F_3^3) = 9$ at $n = 3$ and strictly breaks past the exact cap-set optimum at $n = 4$ ($L_2^+(H_3(\F_3^4)) \ge 27 > 20 = r_3(\F_3^4)$). Thus degree-$4$ Sum-of-Squares cannot reproduce even the qualitative exponential saving of the Ellenberg--Gijswijt / Croot--Lev--Pach slice-rank proof~\cite{CrootLevPach2017,EllenbergGijswijt2017}, and at $n = 95$ the guaranteed gap ratio already exceeds $1000\times$ (exact Newton-AD threshold $n^* \approx 94.379$).
+\end{remark}
+
+\section{Part II: Standalone Physical-Space Degree-\texorpdfstring{$6$}{6} SoS Linear Barrier on \texorpdfstring{$H_4(N)$}{H4(N)}}\label{sec:l3h4}
+
+\subsection{Crossing the Critical Boundary \texorpdfstring{$r = k - 1 = 3$}{r = k - 1 = 3} in Physical Space}
+
+Let $H_4(N)$ be the $4$-uniform hypergraph of nontrivial $4$-term arithmetic progressions $\{a, a+d, a+2d, a+3d\} \subseteq [0, N)$ ($d > 0$). Let $\mathcal{B}_N^{(3)} \coloneqq \{I \subseteq [0, N) : |I| \le 3\}$ denote the canonical strictly sorted rows (\code{Lasserre3H4LinearBarrier.Row3}), and define $\mathsf{FeasibleL3H4}(N, D, \mu)$ by: $D > 0$, $\mu(\emptyset) = D$, $\mu(L) = 0$ whenever $L$ contains a $4$-AP (\code{has4APList}), and $\mathrm{quad}_{L_3}(N, \mu, v) \coloneqq \sum_{I, J \in \mathcal{B}_N^{(3)}} v_I v_J \mu(I \cup J) \ge 0$ for every $v \colon \mathcal{B}_N^{(3)} \to \Z$. By \code{integral_feasible_L3H4}, every $4$-AP-free subset $A \subseteq [0, N)$ lifts via its rank-$1$ indicator $\mu_A(L) \coloneqq \mathbf{1}_{L \subseteq A}$ to a feasible nonnegative solution of objective $|A|$, establishing literal soundness $r_4(N) \le L_3^+(H_4(N)) \le L_3(H_4(N))$.
+
+To break past the pure truncated-Bernoulli wall ($k \ge r + 2$) at $(r, k) = (3, 4)$ without changing basis, fix density $\alpha = 1/65$ ($m = 65$), base $6$-tuple weight $c_6 = 32$, denominator
+\[
+  D \coloneqq 32 \cdot 65^6 = 2{,}413{,}388{,}000{,}000 \qquad (\text{\code{DVal}}),
+\]
+pair-level surplus $\eta \coloneqq 32 \cdot 64^2 = 131{,}072$ (\code{etaVal}), and define the nonnegative moment functional $\mu_{H_4}$ (\code{muH4}) on sorted lists $L$ of length $|L| \le 6$ by: $\mu_{H_4}(L) = 0$ if $L$ contains a $4$-AP, and otherwise
+\[
+  \mu_{H_4}(L) \coloneqq
+  \begin{cases}
+    32 \cdot 65^{6 - |L|}, & |L| \le 5, \\
+    32 + s_{\mathrm{ext},6}(L), & |L| = 6,
+  \end{cases}
+\]
+where $s_{\mathrm{ext},6}(L) \in [0, 20]$ counts unordered $(3, 3)$ partitions of the $6$-set $L$ sharing a common external $4$-AP completion (\code{sExt6}).
+
+\subsection{Six-Term Physical-Space SoS Factorization and Exact \texorpdfstring{$5$}{5}-Set Inclusion--Exclusion}
+
+Define the physical-space Sum-of-Squares form $\mathcal{Q}_{\mathrm{SOS}}(N, v)$ (\code{quadSOS}) directly on the raw monomial coordinates $v_I$ by summing six explicit square families:
+\begin{equation}\label{eq:qsos6}
+  \mathcal{Q}_{\mathrm{SOS}}(N, v)
+  \;\coloneqq\; Q_0 + Q_1 + Q_{2,\text{4AP}} + Q_{\text{ov4}} + Q_{5\text{AP}} + Q_{2,\text{rem}},
+\end{equation}
+where $U_e \coloneqq 64 v_e + \sum_{t \supset e} v_t$ denotes the pair-lift linear form and:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.5pt,topsep=2pt]
+  \item $Q_0 = c_6\bigl(\sum_{I \in \mathcal{B}_N^{(3)}} 65^{3 - |I|} v_I\bigr)^2$ matches all baseline Bernoulli products;
+  \item $Q_1 = \sum_{z \in [-N, 2N)} \bigl(L_o(z)^2 + L_i(z)^2\bigr)$ cancels all $(1, 3)$ outer and inner $4$-AP completions (and induces the $(3, 3)$ shared-completion term \code{sharedComp});
+  \item $Q_{2,\text{4AP}} = c_6 \sum_{\{e, p\} \text{ disj.\ 4-AP}} (U_e - U_p)^2$ cancels all $(2, 2)$ disjoint $4$-APs;
+  \item $Q_{\text{ov4}} = c_6 \sum_{|e \cap t| = 1,\, e \cup t \text{ 4-AP}} (U_e - 63 v_t)^2$ cancels overlapping $(2, 3)$ $4$-APs;
+  \item $Q_{5\text{AP}} = c_6 \sum_{|e \cap t| = 0,\, e \cup t \text{ 5-AP}} (U_e + v_t)^2$ corrects double-counted $4$-APs inside every disjoint $5$-AP;
+  \item $Q_{2,\text{rem}} = \sum_{e} (\eta - \mathrm{spent}_U(e))\, U_e^2$, with $\mathrm{spent}_U(e) \le 28 c_6 = 896 \le 131{,}072 = \eta$ (\code{quadSOS_nonneg}).
+\end{itemize}
+
+The key combinatorial identity eliminating every single non-$(3, 3)$ residual entry is proved unconditionally in Lean~4 by \code{five_set_core_identity}: for every strictly increasing $5$-tuple $U_5 = \{u_0 < u_1 < u_2 < u_3 < u_4\}$ and every $(2, 3)$ disjoint partition $e \cup t = U_5$,
+\[
+  c_{1,3}(t, e) + c_{2,2}(t, e) - \mathbf{1}_{\mathrm{is5AP}(U_5)} \;=\; \mathbf{1}_{\mathrm{has4AP}(U_5)}.
+\]
+Consequently, \code{quadL3_muH4_eq_sos_plus_res} proves the exact decomposition
+\begin{equation}\label{eq:decomp}
+  \mathrm{quad}_{L_3}(N, \mu_{H_4}, v)
+  \;=\; \mathcal{Q}_{\mathrm{SOS}}(N, v)
+  \;+\; \sum_{t_1, t_2} v_{t_1} v_{t_2}\, R_{3,3}(N; t_1, t_2),
+\end{equation}
+where $R_{3,3}(N; t_1, t_2) \coloneqq \mu_{H_4}(t_1 \cup t_2) - Q_{\mathrm{mat}}(N; t_1, t_2)$ lives purely on the $(3, 3)$ triple block.
+
+\subsection{Four-Channel Overlap-Stratified Gershgorin Domination}
+
+Every diagonal entry of $R_{3,3}$ satisfies the universal lower bound (\code{res33_diag_ge})
+\[
+  R_{3,3}(N; t, t) \;\ge\; 7{,}626{,}174 \qquad (\forall N,\; \forall t = \{a < b < c\} \subseteq [0, N)).
+\]
+Off the diagonal ($t_1 \neq t_2$), the $5$-set inclusion--exclusion identity and $s_{\mathrm{ext},6} - \mathrm{sharedComp}$ cancellation eliminate all $O(N)$ free-vertex families, confining every nonzero off-diagonal entry $R_{3,3}(N; t_1, t_2) \neq 0$ to four explicit $N$-independent geometric candidate lists indexed solely by $|t_1 \cap t_2| \in \{0, 1, 2\}$ (Table~\ref{tab:l3h4-channels}).
+
+\begin{table}[htbp]
+\centering
+\caption{Four-channel overlap-stratified $\ell_1$ row-sum budget for the $(3, 3)$ residual block $R_{3,3}$ in \texttt{Lasserre3H4LinearBarrier.lean} (holds universally for every $N \in \N$).}\label{tab:l3h4-channels}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Ch. & Overlap / Geometry & Max cand. & Entry UB & Row budget & Lean~4 lemma \\
+\midrule
+$f_{4a}$ & $|t_1 \cap t_2| = 2$, $4$-AP & $6$   & $136{,}000$ & $816{,}000$   & \codesm{res33_ov2_bound_and_cover} \\
+$f_{4s}$ & $|t_1 \cap t_2| = 2$, $4$-AP-free & $12$  & $2$         & $24$          & \codesm{res33_ov2_bound_and_cover} \\
+$f_5$    & $|t_1 \cap t_2| = 1$ & $84$  & $15{,}000$  & $1{,}260{,}000$ & \codesm{res33_ov1_bound_and_cover} \\
+$f_6$    & $|t_1 \cap t_2| = 0$ & $717$ & $500$       & $358{,}500$   & \codesm{res33_ov0_bound_and_cover} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Total off-diagonal $\ell_1$ ceiling (\codesm{res33_off_diag_row_sum_le})}} & \textbf{$2{,}434{,}524$} & \\
+\multicolumn{4}{@{}l}{\textbf{Universal diagonal floor (\codesm{res33_diag_ge})}} & \textbf{$7{,}626{,}174$} & Margin $+5{,}191{,}650$ ($3.13\times$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{theorem}[Standalone Physical-Space Degree-$6$ SoS Linear Barrier on $H_4(N)$]\label{thm:l3h4}
+For every $N \in \N$ (\code{Lasserre3H4LinearBarrier.lasserre3_H4_linear_barrier_all_N}), the nonnegative integer moment functional $\mu_{H_4}$ at scale $D = 32 \cdot 65^6 = 2{,}413{,}388{,}000{,}000$ satisfies $\mathsf{FeasibleL3H4}(N, D, \mu_{H_4})$, $\mu_{H_4}(L) \ge 0$ for all $L$, and $65 \sum_{i=0}^{N-1} \mu_{H_4}(\{i\}) = N \cdot D$, establishing unconditionally
+\[
+  L_3\bigl(H_4(N)\bigr) \;\ge\; L_3^+\bigl(H_4(N)\bigr) \;\ge\; \frac{N}{65}
+  \qquad (\forall N \in \N).
+\]
+\end{theorem}
+
+\begin{remark}[Relationship to the Centered-Basis $N/17$ Bound in Companion Paper~8]
+Companion Paper~8 (\code{Lasserre3H4Final.lean}) proves the tighter linear constant $L_3^+(H_4(N)) \ge N/17$ by passing to a centered M\"{o}bius coordinate basis $W_I$ and applying a $Q_1 + C_6$ block-diagonal-dominance argument across all $(2, 2)$, $(2, 3)$, and $(3, 3)$ blocks. Theorem~\ref{thm:l3h4} (\code{Lasserre3H4LinearBarrier.lean}) was developed independently in physical space with zero basis transformation: all six SoS square families are evaluated directly on raw monomial variables $v_I$, forcing exact zero error on every non-$(3, 3)$ block and isolating the residual purely to the $(3, 3)$ diagonal-dominant matrix $R_{3,3}$. Both independent constructions certify linear blindness at the critical boundary $(r, k) = (3, 4)$ under strictly standard axioms.
+\end{remark}
+
+\section{Claims Ledger and Multi-Kernel Certification}\label{sec:ledger}
+
+Both headline modules (\code{lean/Lasserre2CapSetBarrier.lean} and \code{lean/Lasserre3H4LinearBarrier.lean}) compile from zero-Mathlib Lean~4.35.0 source under \code{-DwarningAsError=true} with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and strictly standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} (with the threshold lemma \codesm{capset_exponential_gap_exceeds_at_14} axiom-free and the universal gap \codesm{capset_exponential_gap_all_ge_14} strictly inside \code{[propext, Quot.sound]}). All headline theorems are audited in \code{lean/VerifyFrontierV21Axioms.lean} across six independent Lean typecheckers (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid} with fresh-environment checking, and \code{leanexport} verified by \code{con-leche}, \code{con-ron}, and \code{nanoda_bin} with \code{unpermitted_axiom_hard_error=true}), alongside live negative tamper rejection in \code{lean/NegativeTamperV21.lean}.
+
+As an independent computational sanity layer under \code{lab/frontier_v21_chain/}:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.5pt,topsep=2pt]
+  \item \textbf{Safe Rust (\code{verify_chain.rs}, \code{#![forbid(unsafe_code)]}):} Verifies full-matrix Cholesky strict positive definiteness of $M_3(\mu_{H_4})$ for $N \in \{4, \dots, 11\}$ (up to $232 \times 232$, minimum pivot $3.473295 \times 10^{-6}$), exact $128$-bit integer $(3, 3)$ off-diagonal dominance at $N = 14$ (actual maximum row sum $785{,}006 \ll 7{,}626{,}174$), and exact zero-residual four-term SoS entry parity on $\F_3^1, \F_3^2, \F_3^3$ ($72{,}010$ entries, error $0$).
+  \item \textbf{Zig (\code{verify_chain.zig}, \code{-OReleaseSafe}):} Independently verifies Link~1 at $N = 12$ (max row sum $782{,}831$) and Link~2 exact zero-residual parity through $\F_3^3$.
+  \item \textbf{C++20 + OpenMP (\code{verify_chain_avx_omp.cpp}, $24$ threads):} Verifies Link~1 at $N = 16$ ($560$ triples, $313{,}040$ pairs, max row sum $785{,}078$) and checks every single one of the $5{,}519{,}503$ upper-triangular entries of $M_2(\mu_{\mathrm{cap}})$ on $\F_3^4$ ($\dim = 3{,}322$) with $0$ mismatches, directly witnessing $L_2^+(H_3(\F_3^4)) \ge 27 > 20 = r_3(\F_3^4)$.
+  \item \textbf{Eshkol LLVM AD (\code{eshkol_frontier_v22_ad.esk}):} Evaluates exact automatic derivatives of the exponential gap $\frac{1}{3}(3/2.756)^n$ (confirming $23.17\times$ at $n = 50$, $1{,}610.95\times$ at $n = 100$, and Newton-AD $1000\times$ threshold $n^* = 94.379$) and Link~1 parametric sensitivity at $\alpha = 1/65$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Claims Ledger for this manuscript (Playbook~v1.3 provenance; Erd\H{o}s Problem~\#142 remains open).}\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.55cm} >{\raggedright\arraybackslash}p{4.6cm} l@{}}
+\toprule
+Claim ID & Statement & Lean~4 Module / Theorem & Label \\
+\midrule
+Lem.~\ref{lem:qcap-entry} & Exact zero-residual $4$-term SoS identity $Q_{\mathrm{cap}}(n)_{I,J} = \mu_{\mathrm{cap}}(I \cup J)$ on $\F_3^n$ & \codesm{Lasserre2CapSetBarrier.qCapMat_eq_muCap}, \codesm{quadL2_muCap_eq_quadCapSOS} & \texttt{proof-checked} \\
+Thm.~\ref{thm:capset}(1) & $L_2(H_3(\F_3^n)) \ge L_2^+(H_3(\F_3^n)) \ge 3^{n-1}$ for all $n \in \N$ ($D = 162$) & \codesm{Lasserre2CapSetBarrier.lasserre2_capset_barrier_all_n}, \codesm{muCap_feasible} & \texttt{proof-checked} \\
+Thm.~\ref{thm:capset}(2) & Exact integer exponential gap $2756^n < 1000^n \cdot 3^{n-1}$ for all $n \ge 14$ & \codesm{Lasserre2CapSetBarrier.capset_exponential_gap_all_ge_14} & \texttt{proof-checked} \\
+Thm.~\ref{thm:l3h4} & Physical-space degree-$6$ SoS barrier $L_3^+(H_4(N)) \ge N/65$ for all $N \in \N$ ($D = 32 \cdot 65^6$) & \codesm{Lasserre3H4LinearBarrier.lasserre3_H4_linear_barrier_all_N}, \codesm{quadResidual_nonneg} & \texttt{proof-checked} \\
+Row budget & $\text{diag}(R_{3,3}) \ge 7{,}626{,}174 > 2{,}434{,}524 \ge \text{off-diag}(R_{3,3})$ for all $N \in \N$ & \codesm{Lasserre3H4LinearBarrier.res33_diag_ge}, \codesm{res33_off_diag_row_sum_le} & \texttt{proof-checked} \\
+Erd\H{o}s~\#142 & Asymptotic formula for $r_k(N)$ ($k \ge 3$) & Out of scope; not solved & \texttt{open} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Summary of Notation, Limitations, and Disclosure}\label{sec:meta}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Notation used throughout this manuscript.}\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$H_3(\F_3^n)$, $H_4(N)$ & Affine-line hypergraph on $\F_3^n$ ($3^n$ vertices) and $4$-AP hypergraph on $[0, N)$ \\
+$r_3(\F_3^n)$, $r_4(N)$ & Maximum cap-set size in $\F_3^n$ and maximum $4$-AP-free subset size in $[0, N)$ \\
+$L_r(H)$, $L_r^+(H)$ & Order-$r$ (degree-$2r$ SoS) Lasserre optimum and nonnegative moment strengthening \\
+$\tau(a, b)$, $\mu_{\mathrm{cap}}$ & Collinear third point $-(a + b)$ in $\F_3^n$ and parallelogram-lifted moment vector ($D = 162$) \\
+$\mathcal{Q}_{\mathrm{cap}}(n, v)$ & Zero-residual four-term Sum-of-Squares quadratic form on $\mathcal{B}^{(2)}_n$ \\
+$\mu_{H_4}$, $s_{\mathrm{ext},6}(L)$ & Degree-$6$ moment functional ($D = 32 \cdot 65^6$) and $6$-set external-completion lift \\
+$\mathcal{Q}_{\mathrm{SOS}}$, $R_{3,3}$ & Six-term physical-space SoS form and $(3, 3)$ diagonal-dominant residual matrix \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Degree-$6$ SoS on cap sets ($L_3(H_3(\F_3^n))$):} Theorem~\ref{thm:capset} establishes an exponential gap for degree-$4$ SoS ($L_2^+$). Whether Order-$3$ Lasserre (degree-$6$ SoS) on $H_3(\F_3^n)$ still exhibits exponential blindness $L_3(H_3(\F_3^n)) = \Omega(3^n)$ or captures an Ellenberg--Gijswijt-type sub-$3^n$ exponent remains open.
+  \item \textbf{Constant sharpness on $H_4(N)$:} Our standalone physical-space witness $\mu_{H_4}$ yields density $1/65$ (with a $3.13\times$ Gershgorin slack); as noted above, the centered-basis witness in companion Paper~8 achieves the sharper constant $1/17$. Determining the exact limiting constant $\liminf_{N \to \infty} L_3^+(H_4(N))/N$ remains open.
+  \item \textbf{Priority and peer review:} Worldwide literature priority beyond the cited references~\cite{Lasserre2001,Laurent2003,CrootLevPach2017,EllenbergGijswijt2017,Lu2026} awaits comprehensive MathSciNet/zbMATH review (\texttt{priority: unverified}). This manuscript is an unrefereed preprint with no minted DOI; no external human mathematician has yet line-audited the proofs.
+\end{enumerate}
+
+\begin{problem}[Higher-Degree SoS on $\F_3^n$ Cap Sets and $H_3(N)$]\label{prob:open}
+Determine the smallest Lasserre level $r(n)$ at which $L_{r(n)}(H_3(\F_3^n)) \le (3 - \varepsilon)^n$ for some constant $\varepsilon > 0$ (in particular, whether $r = 3$ suffices or $r(n) = \omega(1)$ is required), and decide whether $L_3(H_3(N)) = \Omega(N)$ or $o(N)$ on $[0, N)$.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet peer-reviewed these proofs.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with discovering the zero-residual four-term cap-set SoS identity, engineering the six-term physical-space $H_4(N)$ proof in Lean~4.35.0, writing the independent native verifiers, and typesetting the manuscript. Every formal theorem is independently checked by six Lean~4.35.0 typecheckers with zero \code{sorry} and strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, multi-kernel audit receipts, and verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

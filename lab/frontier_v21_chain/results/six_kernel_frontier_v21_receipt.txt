@@ -1,0 +1,78 @@
+=== 6-KERNEL NUCLEAR AUDIT: 5-LINK ERDOS #142 FRONTIER CHAIN (Lean 4.35.0) ===
+[1. lean Lasserre2CapSetBarrier] cached_fresh (4,106,984 bytes)
+[1. lean ExtraspecialExactArfWitt] cached_fresh (5,501,432 bytes)
+[1. lean SabatiniBaerTransfer] cached_fresh (1,029,928 bytes)
+[1. lean CsajbokNagySaturation] cached_fresh (4,614,720 bytes)
+[1. lean Lasserre3H4LinearBarrier] cached_fresh (117,755,608 bytes)
+[2. VerifyFrontierV21Axioms.lean] rc=0 (0.86s)
+    Audited 39 theorem axiom reports; forbidden=0
+    'Lasserre3H4LinearBarrier.muH4_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4LinearBarrier.res33_diag_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4LinearBarrier.res33_off_diag_row_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4LinearBarrier.quadResidual_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4LinearBarrier.quadL3_muH4_eq_sos_plus_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4LinearBarrier.lasserre3_H4_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3H4LinearBarrier.lasserre3_H4_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2CapSetBarrier.qCapMat_eq_muCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2CapSetBarrier.quadL2_muCap_eq_quadCapSOS' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2CapSetBarrier.muCap_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2CapSetBarrier.lasserre2_capset_barrier_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2CapSetBarrier.capset_exponential_gap_exceeds_at_14' does not depend on any axioms
+    'Lasserre2CapSetBarrier.capset_exponential_gap_all_ge_14' depends on axioms: [propext, Quot.sound]
+    'Lasserre2CapSetBarrier.lasserre2_capset_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.gaussSum_esQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.singular_clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.extraspecialPlus_ap4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.extraspecialMinus_ap4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.extraspecial_arf_witt_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.extraspecial_ap3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.extraspecial_ap3_transversal_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.d8_non_transversal_max3' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.extraspecialPlus_doubled_core_real_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.exact_E3Plus_order128_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.exact_E3Minus_order128_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.exact_E4Plus_order512_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'ExtraspecialExactArfWitt.exact_E4Minus_order512_ap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SabatiniBaerTransfer.subgroup_density_transfer_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SabatiniBaerTransfer.subgroup_density_transfer_nontriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SabatiniBaerTransfer.baer_progression_identity' depends on axioms: [propext, Classical.choice]
+    'SabatiniBaerTransfer.baer_progression_converse' depends on axioms: [propext, Classical.choice]
+    'SabatiniBaerTransfer.baer_even_order_ap_transfer' depends on axioms: [propext, Classical.choice]
+    'SabatiniBaerTransfer.sabatini_baer_sharpness_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CsajbokNagySaturation.rComplete_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CsajbokNagySaturation.rComplete_level_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CsajbokNagySaturation.csajbok_nagy_cyclic_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CsajbokNagySaturation.interval_sat3_universal_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CsajbokNagySaturation.interval_sat3_sharp_infinitely_often' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'CsajbokNagySaturation.interval_sat3_universal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3. leanchecker --fresh Lasserre2CapSetBarrier] rc=0 (40.84s)
+[4. leanchecker-paranoid --fresh Lasserre2CapSetBarrier] rc=0 (55.94s)
+[3. leanchecker --fresh ExtraspecialExactArfWitt] rc=0 (66.81s)
+[4. leanchecker-paranoid --fresh ExtraspecialExactArfWitt] rc=0 (90.23s)
+[3. leanchecker --fresh SabatiniBaerTransfer] rc=0 (81.72s)
+[4. leanchecker-paranoid --fresh SabatiniBaerTransfer] rc=0 (107.7s)
+[3. leanchecker --fresh CsajbokNagySaturation] rc=0 (55.83s)
+[4. leanchecker-paranoid --fresh CsajbokNagySaturation] rc=0 (74.24s)
+[3. leanchecker --fresh Lasserre3H4LinearBarrier] rc=0 (88.96s)
+[4. leanchecker-paranoid --fresh Lasserre3H4LinearBarrier] rc=0 (110.42s)
+[5. leanexport Lasserre3H4LinearBarrier (6 thms)] rc=0 bytes=184,382,208 (6.83s)
+    [con-leche Lasserre3H4LinearBarrier] rc=0 (172.49s) con-leche: accepted 4862 declarations (--verified)
+    [con-ron   Lasserre3H4LinearBarrier] rc=0 (101.91s) con-ron: accepted 4862 declarations (--verified)
+    [nanoda    Lasserre3H4LinearBarrier] rc=0 (46.89s) 
+[5. leanexport Lasserre2CapSetBarrier (5 thms)] rc=0 bytes=13,597,375 (1.2s)
+    [con-leche Lasserre2CapSetBarrier] rc=0 (0.66s) con-leche: accepted 2513 declarations (--verified)
+    [con-ron   Lasserre2CapSetBarrier] rc=0 (0.42s) con-ron: accepted 2513 declarations (--verified)
+    [nanoda    Lasserre2CapSetBarrier] rc=0 (1.19s) 
+[5. leanexport ExtraspecialExactArfWitt (8 thms)] rc=0 bytes=17,732,759 (1.8s)
+    [con-leche ExtraspecialExactArfWitt] rc=0 (1.5s) con-leche: accepted 2990 declarations (--verified)
+    [con-ron   ExtraspecialExactArfWitt] rc=0 (0.79s) con-ron: accepted 2990 declarations (--verified)
+    [nanoda    ExtraspecialExactArfWitt] rc=0 (2.24s) 
+[5. leanexport SabatiniBaerTransfer (4 thms)] rc=0 bytes=15,039,591 (1.12s)
+    [con-leche SabatiniBaerTransfer] rc=0 (4.34s) con-leche: accepted 3063 declarations (--verified)
+    [con-ron   SabatiniBaerTransfer] rc=0 (2.04s) con-ron: accepted 3063 declarations (--verified)
+    [nanoda    SabatiniBaerTransfer] rc=0 (5.92s) 
+[5. leanexport CsajbokNagySaturation (5 thms)] rc=0 bytes=12,347,664 (0.98s)
+    [con-leche CsajbokNagySaturation] rc=0 (7.0s) con-leche: accepted 2149 declarations (--verified)
+    [con-ron   CsajbokNagySaturation] rc=0 (3.0s) con-ron: accepted 2149 declarations (--verified)
+    [nanoda    CsajbokNagySaturation] rc=0 (3.4s) 
+[6. NEGATIVE TAMPER TEST NegativeTamperV21.lean] rc=1 caught=True (0.59s)

@@ -1,0 +1,335 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Exact Arf-Witt Progression-Free Laws for Extraspecial 2-Groups, Generalized Baer Transfer Obstructions, and Universal Square-Root Saturation}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\Arf}{Arf}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Arf--Witt Laws, Baer Transfer Obstructions, and $\Theta(\sqrt{N})$ Saturation]{Exact Arf--Witt Progression-Free Laws for Extraspecial $2$-Groups, Generalized Baer Transfer Obstructions, and Universal Square-Root Saturation}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 05D10, 11B25, 20D15; Secondary 11E04, 20F18, 68V15}
+\keywords{extraspecial $2$-groups, Arf invariant, Baer correspondence, class-$2$ nilpotent groups, arithmetic progressions, saturation number, Lean~4}
+
+\begin{abstract}
+We present three tightly coupled families of unconditional additive-combinatorial theorems connecting non-abelian finite groups and arithmetic-progression saturation, formalized from scratch in zero-Mathlib Lean~4.35.0 (standard axioms only, zero \code{sorry}, zero \code{native_decide}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact All-$d$ Arf--Witt Classification for Extraspecial $2$-Groups (\texttt{proof-checked}):} For every integer $d \ge 1$, let $E_d^+ = 2_+^{1+2d}$ and $E_d^- = 2_-^{1+2d}$ denote the two non-isomorphic extraspecial $2$-groups of order $2^{2d+1}$ (distinguished by the Arf invariant of the associated $\F_2$-quadratic form $Q^\pm$). Via an integer Parseval and quadratic Gauss-sum identity on $\F_2^{2d}$, we prove the exact closed-form $4$-AP and $3$-AP independence numbers for every $d \ge 1$:
+  \[
+    \alpha_4(E_d^+) = 2^{2d} + 2^d, \qquad
+    \alpha_4(E_d^-) = 2^{2d} + 2^{d-1}, \qquad
+    \alpha_4(E_d^+) - \alpha_4(E_d^-) = 2^{d-1}, \qquad
+    \alpha_3(E_d^\pm) = 2^{2d}.
+  \]
+  We further prove strict $z$-transversal stability for all maximum $3$-AP-free sets on $E_d^+$ ($d \ge 2$) and $E_d^-$ ($d \ge 1$), exhibit the sharp non-transversal escape witness on $D_8 = E_1^+$, establish the bijection between doubled-coset $4$-AP-free cores in $E_d^+$ and mutually commuting real $d$-qubit Pauli stabilizer subsets, and extract the exact order-$128$ ($72, 68, 64$) and order-$512$ ($272, 264, 256$) non-abelian optima.
+  \item \textbf{Even-Order Baer Transfer and Sharpness Obstruction (\texttt{proof-checked}):} For every finite class-$2$ nilpotent group $G$ (even or odd order), we formalize Sabatini's subgroup density transfer $|H| \cdot |S| \le |G| \cdot M$ and generalized Baer abelianization $(H_0, \oplus)$ on $H_0 = G^2 Z(G)$, proving exact all-$k$ progression equivalence $a g^m = a \oplus (g \beta(a, g))^{\oplus m}$ under both distinct-term and non-identity-step conventions. We then prove a sharp boundary obstruction: on both the order-$64$ class-$2$ group $\mathrm{Twist}_2$ ($\alpha_4(\mathrm{Twist}_2) = 34 < 36 = \alpha_4(\Z_4^3)$) and the entire extraspecial tower $E_d^\pm$, the Baer subgroup $H_0$ has exponent $2$, containing zero distinct-term $3$-APs or $4$-APs.
+  \item \textbf{Universal All-$m$ Cyclic and All-$N$ Interval $\Theta(\sqrt{N})$ Saturation (\texttt{proof-checked}):} Using a single recursive $R$-complete doubling engine, we prove the all-modulus Csajb\'{o}k--Nagy cyclic bound $s_3(\Z/m\Z) < 2\sqrt{m}$ for every $m \ge 1$, and simultaneously close the integer-interval $3$-AP saturation order without any logarithmic factor:
+  \[
+    2N \;\le\; 3|A|^2
+    \quad\text{and}\quad
+    s_3([0, N)) \;<\; \sqrt{6N} \quad (\forall N \ge 1),
+  \]
+  together with the sharp infinite Cantor subsequence $2|A|^2 < 3 N_n$ ($s_3(N_n) < \sqrt{3/2}\sqrt{N_n}$) along $N_n = (2 \cdot 4^n + 1)/3$.
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Progress on the Erd\H{o}s--Tur\'{a}n density problem~\cite{ErdosTuran1936,Roth1953,Szemeredi1975} has recently expanded rapidly along two complementary axes: progression-free subsets of non-abelian finite groups and minimal inclusion-maximal (saturated) progression-free sets in cyclic groups and integer intervals. On the group-theoretic side, Sabatini~\cite{Sabatini2026} transferred Raghavan's abelian $3$-AP bound~\cite{Raghavan2026} to arbitrary finite groups by passing to a class-$2$ nilpotent subgroup $H$ and applying a generalized even-order Baer correspondence~\cite{Baer1938} on the characteristic subgroup $H_0 = H^2 Z(H)$. On the saturation side, Csajb\'{o}k and Nagy~\cite{CsajbokNagy2024,CsajbokNagy2026} established the universal cyclic bound $s_3(\Z/m\Z) < 2\sqrt{m}$ for all $m \ge 1$ via recursive $R$-complete binary subset-sum sets.
+
+This paper connects these two tracks and extends both with three families of machine-checked theorems in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Section~\ref{sec:arf-witt} (\code{ExtraspecialExactArfWitt.lean}):} While Sabatini's transfer governs the asymptotic non-identity-step function $r_3(G)$ when $H_0 = G^2 Z(G)$ is large, extraspecial $2$-groups $E_d^\pm = 2_\pm^{1+2d}$~\cite{Gorenstein1980} sit at the exact collapse boundary where $H_0(E_d^\pm) = Z(E_d^\pm) \cong \Z_2$ has order $2$. We determine the exact distinct-term extremal numbers $\alpha_3(E_d^\pm)$ and $\alpha_4(E_d^\pm)$ for \emph{every} $d \ge 1$ in closed form, proving that the Arf invariant~\cite{Arf1941} controls an exact $2^{d-1}$ splitting between the hyperbolic and elliptic extraspecial families, proving strict $z$-transversal stability on $3$-APs for all $d \ge 2$ (and $d \ge 1$ on $E_d^-$), and connecting the doubled-coset core of $E_d^+$ directly to real $d$-qubit Pauli stabilizer geometry~\cite{CalderbankRainsShorSloane1998}.
+  \item \textbf{Section~\ref{sec:sabatini} (\code{SabatiniBaerTransfer.lean}):} We formalize both Sabatini's subgroup density transfer and the generalized even-order Baer correspondence on $H_0 = G^2 Z(G)$ for arbitrary finite class-$2$ nilpotent groups and all progression lengths $k \ge 1$, then prove the sharp obstruction separating the $H_0$-visible abelianized regime from pure commutator-rigidity drops (such as $\mathrm{Twist}_2$ at order $64$) and extraspecial $2$-groups.
+  \item \textbf{Section~\ref{sec:saturation} (\code{CsajbokNagySaturation.lean}):} We formalize a strictly constructive recursive $R$-complete doubling engine that proves both the all-modulus cyclic theorem $s_3(\Z/m\Z) < 2\sqrt{m}$~\cite{CsajbokNagy2026} and the matching all-$N$ integer-interval theorem $\sqrt{2/3}\sqrt{N} \le s_3([0, N)) < \sqrt{6N}$ (eliminating any $\sqrt{\log N}$ factor for every $N \ge 1$), sharpened infinitely often to $s_3(N_n) < \sqrt{3/2}\sqrt{N_n}$.
+\end{itemize}
+
+\emph{Explicit epistemic boundary:} Nothing in this paper resolves Erd\H{o}s Problem~\#142 on the asymptotic formula for $r_k(N)$ or sharpens asymptotic upper bounds on $r_3(N)$.
+
+\section{Exact All-\texorpdfstring{$d$}{d} Arf--Witt Laws for Extraspecial \texorpdfstring{$2$}{2}-Groups}\label{sec:arf-witt}
+
+\subsection{Quadratic Forms, Symplectic Structure, and Extraspecial \texorpdfstring{$2$}{2}-Groups}
+
+For every $d \ge 1$, represent the $2^{2d+1}$ elements of the extraspecial $2$-groups $E_d^+ = 2_+^{1+2d}$ and $E_d^- = 2_-^{1+2d}$ as pairs $(w, b) \in \F_2^{2d} \times \F_2$ encoded on $\mathrm{Fin}(2^{2d+1})$ by $2w + b$, where $w = (x, y) \in \F_2^d \times \F_2^d$ ($x = w \bmod 2^d$, $y = \lfloor w / 2^d \rfloor$). The central element is $z = (0, 1)$, the group quotient is $E_d^\pm / \langle z \rangle \cong \F_2^{2d}$, and the non-degenerate alternating symplectic form on $\F_2^{2d}$ is
+\[
+  B(u, v) \coloneqq \langle x_u, y_v \rangle + \langle y_u, x_v \rangle \pmod{2} \qquad (\text{\code{esB}}).
+\]
+Define the two canonical $\F_2$-quadratic forms polarizing to $B$ (\code{esQ}):
+\begin{align*}
+  Q^+(x, y) &\coloneqq \langle x, y \rangle \pmod{2} && (\Arf = 0), \\
+  Q^-(x, y) &\coloneqq \langle x, y \rangle + x_0 + y_0 + x_0 y_0 \pmod{2} && (\Arf = 1),
+\end{align*}
+so that $Q^\pm(u \oplus v) = Q^\pm(u) \oplus Q^\pm(v) \oplus B(u, v)$ and $g^2 = (0, Q^\pm(w))$ for every $g = (w, b) \in E_d^\pm$. In particular, an element $(w, b)$ has order dividing $2$ if and only if $Q^\pm(w) = 0$, and order $4$ if and only if $Q^\pm(w) = 1$.
+
+A subset $S \subseteq G$ of a finite group is $k$-AP-free under the distinct-term right-progression convention (\code{AP3Free}, \code{AP4Free}) if there exist no $a, g \in G$ such that $a, ag, \dots, ag^{k-1} \in S$ are pairwise distinct; denote the maximum cardinality of such a subset by $\alpha_k(G)$.
+
+\subsection{Integer Parseval Identity, Quadratic Gauss Sum, and Singular Cliques}
+
+For any subset $S \subseteq E_d^\pm$, partition the $2^{2d}$ central cosets $\{w, wz\}$ into empty cosets ($|S \cap \{w, wz\}| = 0$), singleton cosets ($|S \cap \{w, wz\}| = 1$), and \emph{doubled cosets} ($|S \cap \{w, wz\}| = 2$). Let $U_2(S) \subseteq \F_2^{2d}$ denote the set of doubled cosets, so $|S| \le 2^{2d} + |U_2(S)|$.
+
+If $u, v \in U_2(S)$ are distinct doubled cosets with $Q^\pm(u \oplus v) = 1$, then any element $g = (u \oplus v, 0)$ has order $4$ ($g^2 = z$) and generates the four distinct elements $(u, 0), (u, 0)g = (v, b'), (u, 0)g^2 = (u, 1), (u, 0)g^3 = (v, b' \oplus 1)$, all four lying inside $S$. Hence every $4$-AP-free subset $S \subseteq E_d^\pm$ forces $U_2(S)$ to be a \emph{singular clique}: $Q^\pm(u \oplus v) = 0$ for all $u, v \in U_2(S)$.
+
+To bound $|U|$ for \emph{any} singular clique $U \subseteq \F_2^{2d}$ in strictly constructive integer arithmetic, define the Walsh transform $S_U(v) \coloneqq \sum_{u \in U} (-1)^{B(u, v)}$ and establish the quadratic Gauss-sum identity (\code{gaussSum_esQ}):
+\begin{equation}\label{eq:gauss-sum}
+  \sum_{w \in \F_2^{2d}} (-1)^{Q^\pm(w)} \;=\; \pm 2^d.
+\end{equation}
+Pairing~\eqref{eq:gauss-sum} with integer Parseval $\sum_{v \in \F_2^{2d}} S_U(v)^2 = 2^{2d} |U|$ and the weighted correlation identity $\sum_{v \in \F_2^{2d}} (-1)^{Q^\pm(v)} S_U(v)^2 = \pm 2^d |U|^2$ yields the constructive singular-clique theorem (\code{singular_clique_bound}):
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item For $E_d^+$ ($\Arf = 0$): nonnegativity of $\sum_v (1 - (-1)^{Q^+(v)}) S_U(v)^2 \ge 0$ gives $2^d |U|^2 \le 2^{2d} |U|$, hence $|U| \le 2^d$.
+  \item For $E_d^-$ ($\Arf = 1$): isolating $v = 0$ (where $S_U(0) = |U|$ and $Q^-(0) = 0$) in $\sum_{v} (1 + (-1)^{Q^-(v)}) S_U(v)^2 = 2^{2d}|U| - 2^d |U|^2$, together with $B$-orthogonality of $U$ (which forces $S_U(u) = |U|$ and $Q^-(u) = 0$ for every $u \in U$ after translation to $0 \in U$), gives $2|U|^3 + 2^d |U|^2 \le 2^{2d} |U|$, whence $|U| \le 2^{d-1}$.
+\end{itemize}
+
+\begin{theorem}[Exact All-$d$ Arf--Witt Classification for Extraspecial $2$-Groups]\label{thm:arf-witt}
+For every integer $d \ge 1$ (\code{ExtraspecialExactArfWitt.lean}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact $4$-AP Arf--Witt Laws (\codesm{extraspecialPlus_ap4_exact}, \codesm{extraspecialMinus_ap4_exact}, \codesm{extraspecial_arf_witt_splitting}):}
+  \[
+    \alpha_4(E_d^+) = 2^{2d} + 2^d, \qquad
+    \alpha_4(E_d^-) = 2^{2d} + 2^{d-1}, \qquad
+    \alpha_4(E_d^+) - \alpha_4(E_d^-) = 2^{d-1}.
+  \]
+  \item \textbf{Exact $3$-AP Law and Strict Transversal Stability (\codesm{extraspecial_ap3_exact}, \codesm{extraspecial_ap3_transversal_stability}, \codesm{d8_non_transversal_max3}):}
+  For every $d \ge 1$, $\alpha_3(E_d^+) = \alpha_3(E_d^-) = 2^{2d} = |E_d^\pm|/2$. Moreover, for every $d \ge 2$ on $E_d^+$ and every $d \ge 1$ on $E_d^-$, \emph{every} $3$-AP-free subset $S$ of maximum size $2^{2d}$ is strictly a $z$-transversal ($\forall x, S(xz) = \neg S(x)$). The hypothesis $d \ge 2$ for $E_d^+$ is sharp: on $D_8 = E_1^+$, the explicit $4$-element subset $\{(0,0), (0,1), (1,0), (2,0)\}$ (bitmask \code{0x17}) is $3$-AP-free of maximum size $4$ and is not a $z$-transversal.
+  \item \textbf{Real $d$-Qubit Pauli Stabilizer Isomorphism (\codesm{extraspecialPlus_doubled_core_real_commuting}):}
+  For every $4$-AP-free subset $S \subseteq E_d^+$ containing the central pair $\{(0, 0), (0, 1)\}$, its doubled-coset core $U_2(S)$ consists strictly of mutually commuting real symmetric $d$-qubit Pauli operators ($Q^+(u) = 0$ and $B(u, v) = 0$ for all $u, v \in U_2(S)$), attaining the maximum $|U_2(S)| = 2^d$ if and only if $U_2(S)$ is a maximal real $d$-qubit Pauli stabilizer subgroup~\cite{CalderbankRainsShorSloane1998}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Arf--Witt optima on extraspecial $2$-groups $E_d^\pm = 2_\pm^{1+2d}$ for $d \in \{1, 2, 3, 4\}$ (orders $8, 32, 128, 512$), proved unconditionally for all $d \ge 1$ in \texttt{ExtraspecialExactArfWitt.lean} and verified via Rust, Zig, and C++20/x86-64 \texttt{popcntq}.}\label{tab:arf-witt}
+\footnotesize
+\begin{tabular}{@{}clrrrrrl@{}}
+\toprule
+$d$ & Group & $|G|$ & $\alpha_3(G)$ & $\alpha_4(G)$ & $\alpha_4^+ - \alpha_4^-$ & $|H_0(G)|$ & $3$-AP stability \\
+\midrule
+$1$ & $E_1^+ = D_8$ & $8$   & $4$   & $6$   & $1$ & $2$ & Non-transversal escape (\code{0x17}) \\
+$1$ & $E_1^- = Q_8$ & $8$   & $4$   & $5$   &     & $2$ & Strict $z$-transversal only \\
+$2$ & $E_2^+$       & $32$  & $16$  & $20$  & $2$ & $2$ & Strict $z$-transversal only \\
+$2$ & $E_2^-$       & $32$  & $16$  & $18$  &     & $2$ & Strict $z$-transversal only \\
+$3$ & $E_3^+$       & $128$ & $64$  & $72$  & $4$ & $2$ & Strict $z$-transversal only \\
+$3$ & $E_3^-$       & $128$ & $64$  & $68$  &     & $2$ & Strict $z$-transversal only \\
+$4$ & $E_4^+$       & $512$ & $256$ & $272$ & $8$ & $2$ & Strict $z$-transversal only \\
+$4$ & $E_4^-$       & $512$ & $256$ & $264$ &     & $2$ & Strict $z$-transversal only \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Sabatini Generalized Even-Order Baer Transfer and Sharpness Obstructions}\label{sec:sabatini}
+
+Let $G$ be any finite group of order $n$ represented as \code{FinGroup n}. Recall that $G$ is \emph{class-$2$ nilpotent} (\code{IsClass2}) if every commutator $[x, y] \coloneqq x^{-1} y^{-1} x y$ lies in the center $Z(G)$. Following Sabatini~\cite{Sabatini2026}, define the characteristic subgroup
+\[
+  H_0(G) \;\coloneqq\; G^2 Z(G) \;=\; \{u^2 z : u \in G,\; z \in Z(G)\} \qquad (\text{\code{InH0}}).
+\]
+On $H_0(G)$, the pairing $\beta(u^2 z_1, v^2 z_2) \coloneqq [u, v]^2 = [u^2 z_1, v]$ is a well-defined central alternating bihomomorphism satisfying $\beta(a, b)^2 = [a, b]$ (\code{beta_eq_comm_sq}, \code{beta_sq_eq_comm}), and the twisted product
+\[
+  a \oplus b \;\coloneqq\; a \cdot b \cdot \beta(a, b)^{-1}
+\]
+turns $H_0(G)$ into an \emph{abelian} group even when $|G|$ is even (where $2$ is not invertible in $G$ and classical odd-order Baer correspondence~\cite{Baer1938} does not apply directly on $G$).
+
+\begin{theorem}[Sabatini Subgroup Transfer, Generalized Even-Order Baer Correspondence, and Sharpness Obstruction]\label{thm:sabatini}
+In zero-Mathlib Lean~4.35.0 (\code{SabatiniBaerTransfer.lean}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Subgroup Density Transfer:}
+  For every finite group $G$, every subset $H \subseteq G$, and every $k \in \N$, if every $k$-AP-free subset $T \subseteq H$ satisfies $|T| \le M$, then every $k$-AP-free subset $S \subseteq G$ satisfies $|H| \cdot |S| \le |G| \cdot M$, proved under both the distinct-term $\alpha_k$ convention (\codesm{subgroup_density_transfer_distinct}) and Sabatini's non-identity-step $g \neq 1$ convention $r_k$ (\codesm{subgroup_density_transfer_nontriv}).
+  \item \textbf{All-$k$ Even-Order Baer Equivalence:}
+  For every finite class-$2$ nilpotent group $G$, every $a, g \in H_0(G)$, and every $m \in \N$ (\codesm{baer_progression_identity}, \codesm{baer_progression_converse}, \codesm{baer_even_order_ap_transfer}),
+  \[
+    a \cdot g^m \;=\; a \oplus \bigl(g \cdot \beta(a, g)\bigr)^{\oplus m}
+    \qquad\text{and}\qquad
+    g = 1 \iff g \cdot \beta(a, g) = 1.
+  \]
+  Hence a subset $S \subseteq H_0(G)$ is $k$-AP-free in $(H_0(G), \cdot)$ if and only if it is $k$-AP-free in the abelian group $(H_0(G), \oplus)$, for every $k \ge 1$ and under both progression conventions.
+  \item \textbf{Sharpness-Obstruction Theorem:}
+  The order-$64$ exponent-$4$ group $\mathrm{Twist}_2$ is non-abelian and class-$2$ nilpotent with exact $\alpha_4(\mathrm{Twist}_2) = 34 < 36 = \alpha_4(\Z_4^3)$, yet every element of $H_0(\mathrm{Twist}_2)$ satisfies $x^2 = 1$, so $H_0(\mathrm{Twist}_2)$ contains \emph{zero} distinct-term $3$-APs or $4$-APs ($\alpha_4(H_0) = |H_0|$). Likewise, for every $d \ge 1$, $H_0(E_d^\pm) = Z(E_d^\pm) \cong \Z_2$ collapses to order $2$ and exponent $2$, whereas $\alpha_3(E_d^\pm) = 2^{2d}$ and $\alpha_4(E_d^\pm) \ge 2^{2d} + 2^{d-1}$ (\codesm{sabatini_baer_sharpness_obstruction}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Reconciling Distinct-Term $\alpha_k$ with Non-Identity-Step $r_k$]
+Theorem~\ref{thm:sabatini}(3) explains precisely why Theorem~\ref{thm:arf-witt} requires direct symplectic/Arf--Witt harmonic analysis rather than reduction to $H_0$: whenever a class-$2$ group has exponent $4$ with $G^2 \subseteq Z(G)$ of exponent $2$, $H_0(G)$ is elementary abelian of exponent $2$. Under the non-identity-step convention $g \neq 1$, any involution $g \neq 1$ creates the degenerate $3$-AP $(a, ag, a)$, forcing $r_3(\Z_2) = 1$ (so Sabatini's transfer bounds $r_3$ nontrivially); under the distinct-term convention $\alpha_k$, exponent-$2$ subgroups have zero distinct-term progressions of length $k \ge 3$, leaving the entire commutator-rigidity structure ($\mathrm{Twist}_2$ and $E_d^\pm$) invisible to $H_0$-transfer.
+\end{remark}
+
+\section{Universal All-\texorpdfstring{$m$}{m} Cyclic and All-\texorpdfstring{$N$}{N} Interval \texorpdfstring{$\Theta(\sqrt{N})$}{Theta(sqrt(N))} Saturation}\label{sec:saturation}
+
+For an integer $N \ge 1$ (respectively, modulus $m \ge 1$), let $s_3([0, N))$ (respectively, $s_3(\Z/m\Z)$) denote the minimum cardinality of an \emph{inclusion-maximal} (complete / saturated) $3$-AP-free subset of $[0, N)$ (respectively, $\Z/m\Z$).
+
+\subsection{The Recursive \texorpdfstring{$R$}{R}-Complete Doubling Engine}
+
+\begin{definition}[$R$-Complete Set; \texttt{IsRComplete}]\label{def:rcomplete}
+A duplicate-free finite list $A \subseteq [0, R]$ is \emph{$R$-complete} if $A$ is $3$-AP-free in $\N$ and the generalized difference set $2A - A \coloneqq \{2x - y : x, y \in A\}$ covers every integer in the closed interval $[-R, 2R]$.
+\end{definition}
+
+Starting from the base set $A_1 = \{0, 1\}$ ($1$-complete, $|A_1| = 2$), the core doubling lemma (\code{rComplete_double}) proves constructively that if $A$ is $R$-complete and $2R + 1 \le d \le 3R + 1$, then the shifted union $A \cup (A + d)$ is $(R + d)$-complete of exact cardinality $2|A|$: no cross-$3$-AP can bridge the gap $d \ge 2R + 1$, and the three translates of $[-R, 2R]$ cover $[-(R+d), 2(R+d)]$ continuously because $d \le 3R + 1$. Inductively (\code{rComplete_level_range}):
+\begin{equation}\label{eq:rlevel}
+  \forall n \ge 1,\;\forall R \in \left[\frac{3^n - 1}{2},\; \frac{4^n - 1}{3}\right],
+  \quad \exists\, A \text{ that is } R\text{-complete with } |A| = 2^n.
+\end{equation}
+
+\subsection{Simultaneous Closure of Cyclic \texorpdfstring{$\Z/m\Z$}{Z/mZ} and Integer-Interval \texorpdfstring{$[0, N)$}{[0, N)} Saturation}
+
+Projecting a single $R$-complete set $A$ onto $\Z/m\Z$ for any modulus $m \in [2R + 1, 3R + 1]$ yields an inclusion-maximal $3$-AP-free subset of $\Z/m\Z$ of size $2^n$ covering every $m \in [3^n, 4^n]$. Since $3^n \le 4^{n-1}$ for all $n \ge 5$, every modulus $m \ge 81$ falls in the dyadic band $m \in (4^{n-1}, 4^n] \subseteq [3^n, 4^n]$ for a unique level $n \ge 4$, giving an explicit complete set of size $|A| = 2^n$ satisfying $|A|^2 = 4^n < 4m$. The remaining $32$ small gap moduli $m \in \{1, 2, 5, \dots, 8, 17, \dots, 26, 65, \dots, 80\}$ are certified by explicit kernel-decided witnesses.
+
+Remarkably, projecting the \emph{exact same} $R$-complete family~\eqref{eq:rlevel} onto the integer interval $[0, N)$ for any $N \in [R + 1, 2R + 1]$ yields an inclusion-maximal $3$-AP-free subset of $[0, N)$ covering every $N \in [(3^n + 1)/2, (2 \cdot 4^n + 1)/3]$. Because $(3^{n+1} + 1)/2 \le (2 \cdot 4^n + 1)/3 + 1$ holds for \emph{every} $n \ge 3$, these intervals tile $[14, \infty)$ with zero gaps and eliminate the classical $\sqrt{\log N}$ upper-bound factor completely.
+
+\begin{theorem}[Universal All-$m$ Cyclic and All-$N$ Interval $\Theta(\sqrt{N})$ Saturation]\label{thm:sat3}
+In zero-Mathlib Lean~4.35.0 (\code{CsajbokNagySaturation.lean}, standard axioms \code{[propext, Classical.choice, Quot.sound]}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Csajb\'{o}k--Nagy All-$m$ Cyclic Theorem (\codesm{csajbok_nagy_cyclic_all_m}):}
+  For every integer $m \ge 1$, there exists an inclusion-maximal $3$-AP-free subset $A \subseteq \Z/m\Z$ satisfying $|A|^2 < 4m$, i.e., $s_3(\Z/m\Z) < 2\sqrt{m}$.
+  \item \textbf{Universal All-$N$ Interval Upper Bound (\codesm{interval_sat3_universal_all_N}):}
+  For every integer $N \ge 1$, there exists an inclusion-maximal $3$-AP-free subset $A \subseteq [0, N)$ satisfying $|A|^2 < 6N$, i.e., $s_3([0, N)) < \sqrt{6N}$.
+  \item \textbf{Sharp Infinite Cantor Subsequence (\codesm{interval_sat3_sharp_infinitely_often}):}
+  For every $n \ge 1$, setting $N_n \coloneqq (2 \cdot 4^n + 1)/3$, the base-$4$ Cantor set of size $2^n$ is inclusion-maximal $3$-AP-free in $[0, N_n)$ and satisfies $2|A|^2 < 3 N_n$, i.e., $s_3([0, N_n)) < \sqrt{3/2}\,\sqrt{N_n} \approx 1.2247\sqrt{N_n}$.
+  \item \textbf{Universal Quadratic Lower Bound (\codesm{interval_sat3_universal_lower}):}
+  For every $N \ge 1$ and every inclusion-maximal $3$-AP-free subset $A \subseteq [0, N)$,
+  \[
+    2N \;\le\; 3|A|^2,
+    \qquad\text{whence}\qquad
+    s_3([0, N)) \;\ge\; \sqrt{\tfrac{2}{3}\,N}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Cantor subsequence $N_n = (2 \cdot 4^n + 1)/3$ from Theorem~\ref{thm:sat3}(3) versus the universal lower bound $\sqrt{2N/3}$ and universal upper bound $\sqrt{6N}$, independently cross-verified in Rust, Zig, and C++20 through $n = 6$ ($N_6 = 2{,}731$).}\label{tab:sat3}
+\footnotesize
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$n$ & $N_n = (2 \cdot 4^n + 1)/3$ & $|A_n| = 2^n$ & $2|A_n|^2$ & $3 N_n$ & $|A_n|/\sqrt{N_n}$ & Verification \\
+\midrule
+$1$ & $3$       & $2$  & $8$     & $9$     & $1.1547$ & Lean all-$n$ + Rust/Zig/C++20 \\
+$2$ & $11$      & $4$  & $32$    & $33$    & $1.2060$ & Lean all-$n$ + Rust/Zig/C++20 \\
+$3$ & $43$      & $8$  & $128$   & $129$   & $1.2200$ & Lean all-$n$ + Rust/Zig/C++20 \\
+$4$ & $171$     & $16$ & $512$   & $513$   & $1.2235$ & Lean all-$n$ + Rust/Zig/C++20 \\
+$5$ & $683$     & $32$ & $2{,}048$& $2{,}049$& $1.2244$ & Lean all-$n$ + Rust/Zig/C++20/Eshkol \\
+$6$ & $2{,}731$ & $64$ & $8{,}192$& $8{,}193$& $1.2247$ & Lean all-$n$ + C++20 ($m, N \le 1000$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Claims Ledger and Multi-Kernel Certification}\label{sec:ledger}
+
+All three zero-Mathlib Lean~4.35.0 modules compile cleanly under \code{-DwarningAsError=true} with zero \code{sorry}, zero \code{admit}, and zero \code{native_decide}: \codesm{ExtraspecialExactArfWitt.lean}, \codesm{SabatiniBaerTransfer.lean}, and \codesm{CsajbokNagySaturation.lean} depend strictly on the standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} (with the Baer progression equivalence theorems using only \code{[propext, Classical.choice]}). Every headline theorem is audited in \code{lean/VerifyFrontierV21Axioms.lean} across six independent Lean~4.35.0 typecheckers (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, and \code{leanexport} checked by \code{con-leche}, \code{con-ron}, and \code{nanoda_bin} with strict axiom enforcement), accompanied by live negative tamper rejection in \code{lean/NegativeTamperV21.lean}.
+
+Independent multi-language verifiers under \code{lab/frontier_v21_chain/} cross-check every concrete instance:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Safe Rust (\codesm{verify_chain.rs}, \codesm{#![forbid(unsafe_code)]}):} Verifies $E_1^\pm, E_2^\pm, E_3^\pm$ (orders $8, 32, 128$) and exhaustive $D_8/Q_8$, exact Baer $5$-AP equivalence on $\mathrm{Heis}(\Z_3)$ ($702$ checks) and $\mathrm{Heis}(\Z_5)$ ($15{,}500$ checks), $H_0(E_d^\pm) = Z(E_d^\pm)$ collapse, and $R$-complete saturation across $m \in [81, 400]$, $N \in [14, 400]$, and $N_5 = 683$.
+  \item \textbf{Zig (\code{verify_chain.zig}, \code{-OReleaseSafe}):} Cross-verifies $E_{1\text{--}3}^\pm$ Arf--Witt counts, $H_0$ collapse, and sharp Cantor saturation through $N_5 = 683$.
+  \item \textbf{C++20 + OpenMP + x86-64 \code{popcntq} (\code{verify_chain_avx_omp.cpp}, $24$ threads):} Verifies order-$512$ $E_4^+$ ($q_0 = 136$, $\alpha_3 = 256$, $\alpha_4 = 272$) and $E_4^-$ ($q_0 = 120$, $\alpha_3 = 256$, $\alpha_4 = 264$), checks all $586{,}530$ exact Baer $5$-AP equivalences on $\mathrm{Heis}(\Z_7)$ (order $343$, $0$ mismatches), and verifies $N_6 = 2{,}731$ ($2 \cdot 64^2 = 8{,}192 < 8{,}193 = 3 N_6$) plus every $m \in [81, 1000]$ and $N \in [14, 1000]$.
+  \item \textbf{Eshkol LLVM AD (\code{eshkol_frontier_v22_ad.esk}):} Computes exact automatic derivatives of the Arf--Witt density convergence ($E_d^\pm / 2^{2d+1}$) and $\Theta(\sqrt{N})$ saturation constant curves at $N_5 = 683$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Claims Ledger for this manuscript (Playbook~v1.3 provenance; Erd\H{o}s Problem~\#142 remains open).}\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.55cm} >{\raggedright\arraybackslash}p{4.6cm} l@{}}
+\toprule
+Claim ID & Statement & Lean~4 Module / Theorem & Label \\
+\midrule
+Thm.~\ref{thm:arf-witt}(1) & $\alpha_4(E_d^+) = 2^{2d}+2^d$, $\alpha_4(E_d^-) = 2^{2d}+2^{d-1}$, exact splitting $2^{d-1}$ ($\forall d \ge 1$) & \codesm{ExtraspecialExactArfWitt.extraspecialPlus_ap4_exact}, \codesm{extraspecialMinus_ap4_exact}, \codesm{extraspecial_arf_witt_splitting} & \texttt{proof-checked} \\
+Thm.~\ref{thm:arf-witt}(2) & $\alpha_3(E_d^\pm) = 2^{2d}$, strict $z$-transversal stability ($d \ge 2$ / $E_d^-$), $D_8$ escape & \codesm{ExtraspecialExactArfWitt.extraspecial_ap3_exact}, \codesm{extraspecial_ap3_transversal_stability}, \codesm{d8_non_transversal_max3} & \texttt{proof-checked} \\
+Thm.~\ref{thm:arf-witt}(3) & Real $d$-qubit Pauli stabilizer core isomorphism + orders $128, 512$ & \codesm{ExtraspecialExactArfWitt.extraspecialPlus_doubled_core_real_commuting}, \codesm{exact_E4Plus_order512_ap4} & \texttt{proof-checked} \\
+Thm.~\ref{thm:sabatini}(1--2) & Subgroup density transfer + even-order Baer all-$k$ equivalence on $H_0 = G^2 Z(G)$ & \codesm{SabatiniBaerTransfer.subgroup_density_transfer_distinct}, \codesm{baer_even_order_ap_transfer} & \texttt{proof-checked} \\
+Thm.~\ref{thm:sabatini}(3) & Sharp $H_0$ exponent-$2$ obstruction on $\mathrm{Twist}_2$ (order $64$) and $E_d^\pm$ & \codesm{SabatiniBaerTransfer.sabatini_baer_sharpness_obstruction} & \texttt{proof-checked} \\
+Thm.~\ref{thm:sat3}(1--4) & All-$m$ $s_3(\Z/m\Z) < 2\sqrt{m}$; all-$N$ $2N \le 3|A|^2$ and $s_3([0, N)) < \sqrt{6N}$; $N_n$ sharp & \codesm{CsajbokNagySaturation.csajbok_nagy_cyclic_all_m}, \codesm{interval_sat3_universal_all_N}, \codesm{interval_sat3_sharp_infinitely_often}, \codesm{interval_sat3_universal_lower} & \texttt{proof-checked} \\
+Erd\H{o}s~\#142 & Asymptotic formula for $r_k(N)$ ($k \ge 3$) & Out of scope; not solved & \texttt{open} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Summary of Notation, Limitations, and Disclosure}\label{sec:meta}
+
+Table~\ref{tab:notation} summarizes the principal notation used in this paper.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Notation used throughout this manuscript.}\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$E_d^\pm = 2_\pm^{1+2d}$ & Extraspecial $2$-groups of order $2^{2d+1}$ (hyperbolic $+$ and elliptic $-$) \\
+$Q^\pm, B, \Arf$ & $\F_2$-quadratic forms on $\F_2^{2d}$, symplectic polarization $B$, and Arf invariant \\
+$\alpha_k(G), r_k(G)$ & Maximum $k$-AP-free subset size (distinct-term vs.\ non-identity-step $g \neq 1$) \\
+$U_2(S)$ & Doubled-coset core $\{w \in \F_2^{2d} : (w, 0), (w, 1) \in S\}$ of $S \subseteq E_d^\pm$ \\
+$H_0(G), \beta, \oplus$ & Sabatini subgroup $G^2 Z(G)$, alternating pairing $\beta(u^2 z_1, v^2 z_2) = [u, v]^2$, Baer sum \\
+$s_3(\Z/m\Z), s_3([0, N))$ & Minimum cardinality of an inclusion-maximal $3$-AP-free subset \\
+$N_n = (2 \cdot 4^n + 1)/3$ & Sharp base-$4$ Cantor interval sequence satisfying $2|A_n|^2 < 3 N_n$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Odd-prime extraspecial $p$-groups $p^{1+2d}$:} Theorem~\ref{thm:arf-witt} resolves the complete extraspecial $2$-group tower ($p = 2$). For odd primes $p \ge 3$, $H_0(p^{1+2d}) = p^{1+2d}$ has full order and the odd-order Baer correspondence applies directly, reducing $\alpha_k(p_\pm^{1+2d})$ to abelian groups $(\Z/p\Z)^{2d+1}$ or $\Z/p^2\Z \times (\Z/p\Z)^{2d-1}$, where exact $\alpha_k$ values remain open for large $d$.
+  \item \textbf{Exact constant of interval $3$-AP saturation:} Theorem~\ref{thm:sat3} pins $s_3([0, N)) / \sqrt{N}$ to the universal window $[\sqrt{2/3}, \sqrt{6})$ for all $N \ge 1$ (and below $\sqrt{3/2}$ infinitely often), leaving open the exact $\liminf$ and $\limsup$ constants as $N \to \infty$, as well as whether $s_4([0, N))$ admits a sharp polynomial exponent.
+  \item \textbf{Priority and peer review:} Worldwide literature priority beyond the cited sources~\cite{Baer1938,Arf1941,Gorenstein1980,Sabatini2026,CsajbokNagy2024,CsajbokNagy2026} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}). This manuscript is an unrefereed preprint with no minted DOI; no external human mathematician has yet reviewed the proofs line by line.
+\end{enumerate}
+
+\begin{problem}[Exact Saturation Constants and General Class-$2$ Commutator Drops]\label{prob:open}
+Determine the exact limiting constants
+\[
+  \liminf_{N \to \infty} \frac{s_3([0, N))}{\sqrt{N}} \in \left[\sqrt{\tfrac{2}{3}},\, \sqrt{\tfrac{3}{2}}\right]
+  \qquad\text{and}\qquad
+  \limsup_{N \to \infty} \frac{s_3([0, N))}{\sqrt{N}} \in \left[\sqrt{\tfrac{2}{3}},\, \sqrt{6}\right],
+\]
+and classify $\alpha_4(G)$ for all exponent-$4$ class-$2$ nilpotent $2$-groups whose $H_0 = G^2 Z(G)$ has exponent $2$.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet peer-reviewed these proofs.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (Antigravity / Gemini, OpenCode, Claude, and Codex lanes in \code{erdos-142-atlas}) assisted with the integer Parseval/Gauss-sum proof, Lean~4.35.0 formalization of all three tracks, independent native verifiers, and \LaTeX{} composition. Every mathematical theorem is independently checked by six Lean~4.35.0 typecheckers with zero \code{sorry} and strictly standard axioms.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, multi-kernel audit receipts, and verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

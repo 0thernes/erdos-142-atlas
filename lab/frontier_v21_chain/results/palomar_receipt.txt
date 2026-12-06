@@ -1,0 +1,16 @@
+# Palomar Zero-Import Bundle Verification Receipt (`lab/frontier_v21_chain/palomar/`)
+# Toolchain: leanprover/lean4:v4.35.0
+# Date: 2026-12-06
+# Flags: -DwarningAsError=true, leanchecker --fresh NonVacuity
+
+=== palomar Challenge rc=0 (0.76s) ===
+=== palomar Solution rc=0 (1.26s) ===
+=== palomar NonVacuity rc=0 (0.68s) ===
+'PalomarFrontierV22.solve_lasserre3_H4_linear_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarFrontierV22.solve_lasserre2_capset_exponential_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarFrontierV22.solve_extraspecial_arf_witt_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarFrontierV22.solve_sat3_cyclic_and_interval_theta_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarFrontierV22.nonvacuity_all_four_tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== palomar leanchecker --fresh NonVacuity rc=0 (145.44s) ===
+
+Status: ALL_PASS (0 errors, 0 warnings, 0 sorry, 0 admit, 0 native_decide, strictly standard axioms)

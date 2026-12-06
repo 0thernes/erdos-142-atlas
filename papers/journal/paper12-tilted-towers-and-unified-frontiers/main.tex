@@ -1,0 +1,386 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Slope-Tilted Reducible Towers, Localizing Krawtchouk-Lasserre Steiner Barriers, and Multi-Kernel Certification of Progression-Free Frontiers}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\Lines}{Lines}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Slope-Tilted Reducible Towers and Unified Progression-Free Frontiers]{Slope-Tilted Reducible Towers, Localizing Krawtchouk--Lasserre Steiner Barriers, and Multi-Kernel Certification of Progression-Free Frontiers}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0; referenced OEIS sequences remain CC BY-SA~4.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 05B07, 90C22, 91A46, 68V15}
+\keywords{three-term arithmetic progressions, Behrend construction, reducible sets, ternary cap sets, Krawtchouk--Lasserre hierarchy, Steiner systems, bounded differences, Maker--Breaker games, Lean~4}
+
+\begin{abstract}
+We present a four-link chain of unconditional theorems and machine-checked frontier certificates in progression-free combinatorics, formalized in zero-Mathlib Lean~4.35.0 ($69$ headline theorems, zero \code{sorry}, zero \code{native_decide}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}), audited across six independent Lean kernels, and cross-verified by five independent native implementations.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Slope-Tilted Reducible Tower Improving Elsholtz--Roth 2026 (\texttt{proof-checked}):} Generalizing the unit-slope tower of Elsholtz and Roth (arXiv:2611.40206v1, Nov.~30, 2026) to an affine slope $\alpha \ge 0$, we prove unconditionally that all three reducible-block axioms, Lemma~2.7, and bounded rational potentials are preserved for every valid pair $(\alpha, \beta)$. At $(\alpha, \beta) = (7/5, 23/180)$, a $1{,}051$-subcell quadratic Bernstein certificate proves the continuous spectral enclosure $0.559323 \le r_\infty \le 0.559431$ across all rationals $w \in [0, 3/4)$---strictly exceeding Elsholtz--Roth's continuous upper bound $\le 0.55515$ (growth factor $> 1.00751^d$ per dimension). This improves the $(\Z/m\Z)^n$ lower-bound base from $0.554993$ to $c = 0.559323$ and sharpens Behrend's integer $r_3(N)$ exponent constants to $C < 2.58960$ (base~$2$, exact $2.589589$, down from $2.60685$) and $C' < 2.15598$ (natural logarithm, exact $2.155974$, down from $2.17035$).
+  \item \textbf{Localizing Krawtchouk--Lasserre Hypergraph and Steiner Barrier (\texttt{proof-checked}):} Extending the Krawtchouk--Lasserre telescoping pivot from integer progressions to arbitrary $k$-uniform hypergraphs $E$ with both order-$t$ moment PSD and all order-$(t-1)$ hyperedge localizing matrices PSD, we prove $L_t^{\mathrm{loc}+}(E) \ge \frac{k-t}{k} N$ whenever $k \ge 2t + 1$ (covering $\Z/m\Z$, arbitrary finite groups, and $\F_p^n$ affine lines) and $L_t^{\mathrm{loc}+}(E) \ge \frac{p}{q} N$ at $k = 2t$ whenever $2p \le q$ and $\Delta p^t \le (q-p)^t$. For every $t$-linear Steiner hypergraph ($\Delta = 1$), including $4$-point affine lines in $\F_4^n$ and the explicit plane $\AG(2,4)$, the bound closes with zero gap at $L_t^{\mathrm{loc}+}(E) \ge N/2$, matching the exact Krawtchouk localizing ceiling.
+  \item \textbf{ZeHua Lu's 2026 Cap-Set Architecture (\texttt{proof-checked}):} We formalize ZeHua Lu's two-color slot synchronization, $14$-step closed-walk port conservation, $3$-dimensional $9$-point paraboloid seed, $7$-dimensional local alphabets ($|T_0|=160$, $|M|=182$, $|U|=200$, $(-M-M) \cap U = \emptyset$, $80$ lines in $U$), Round-$9$ Perron dominance, and exact $1000$th-power bracket certifying $\Lambda > 2.229206468135675727981404$ (explicitly isolating the external raw-row DP bundle).
+  \item \textbf{Composite $k=8$ Cutoff Ladder, $M_{\mathrm{BF}}(5) \le 35$, and $N \le 122$ Top-Tail Census (\texttt{proof-checked} / \texttt{computer-assisted}):} We prove unconditionally in Lean that $\beta_8(1) = 7/8$ and $\beta_8(2) = \dots = \beta_8(6) = 6/7$ (refuting the naive $13/15$ candidate), certify period-$56$ witnesses for $D \in \{7,\dots,13\}$, close $\beta_8(7) = 11/14$, $\beta_8(8) = \beta_8(9) = 43/56$, and $\beta_8(11,\dots,13) \in [3/4, 13/17]$ bit-exact over $50{,}557{,}873$ edges across C++20, Safe Rust, Zig, and x86-64 NASM Assembly, improve the Breaker-first $5$-AP Maker--Breaker threshold to $31 \le M_{\mathrm{BF}}(5) \le 35$, and extend dual-verified $3$-AP top-tail log-concavity counts through $N = 122$. Erd\H{o}s Problem \#142 remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Determining an asymptotic formula for $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{0, 1, \dots, N-1\}$---Erd\H{o}s Problem \#142---remains open despite foundational advances by Behrend~\cite{Behrend1946}, Roth~\cite{Roth1953}, Szemer\'{e}di~\cite{Szemeredi1975}, Kelley and Meka~\cite{KelleyMeka2023}, and Raghavan~\cite{Raghavan2026}. On the $k = 3$ lower-bound frontier, the classical Behrend constant $2\sqrt{2 \log_2 e}$ stood for nearly eight decades until Elsholtz, Hunter, Proske, and Sauermann~\cite{EHPS2024} lowered it to $2\sqrt{\log_2(24/7)} \approx 2.66654$ (natural logarithm $2.22004$). On November~30, 2026, Elsholtz and Roth~\cite{ElsholtzRoth2026} introduced an inductive tower of non-midpoint reducible sets of fixed unit slope $\alpha = 1$, pushing the $(\Z/m\Z)^n$ base to $c = 0.554993$ and lowering the integer Behrend constants to $C < 2.60685$ (base~$2$) and $C' < 2.17035$ (natural logarithm). In parallel, ternary cap-set lower bounds in $\F_3^d$ progressed from Edel~\cite{Edel2004} and Tyrrell~\cite{Tyrrell2023} through FunSearch~\cite{RomeraParedes2024} to ZeHua Lu's November~23, 2026 construction~\cite{Lu2026} achieving $\Lambda > 2.22920646813$ below the Ellenberg--Gijswijt upper bound $2.756$~\cite{EllenbergGijswijt2017}.
+
+This paper links four interconnected advances across constructive lower bounds, semidefinite proof complexity, finite-field cap sets, and exact finite-horizon extremal combinatorics, unified by zero-Mathlib Lean~4.35.0 formalization~\cite{MouraUllrich2021} and six-kernel verification:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Link~1 (Section~\ref{sec:tilted}):} Introducing an affine slope parameter $\alpha \ge 0$ into the Elsholtz--Roth reducible tower preserves every inductive invariant and potential bound while strictly outperforming unit slope at $(\alpha, \beta) = (7/5, 23/180)$, establishing new record constants $c = 0.559323$, $C < 2.58960$, and $C' < 2.15598$.
+  \item \textbf{Link~2 (Section~\ref{sec:lasserre}):} Generalizing the Krawtchouk--Lasserre localizing barrier~\cite{Lasserre2001} from integer progressions to arbitrary $k$-uniform hypergraphs closes the critical $k = 2t$ regime with zero gap ($L_t^{\mathrm{loc}+}(E) \ge N/2$) for every $t$-linear Steiner system ($\Delta = 1$), including $\Lines(\F_4^n)$ and $\AG(2,4)$.
+  \item \textbf{Link~3 (Section~\ref{sec:lu}):} We machine-check the combinatorial synchronization, $7$-dimensional $\F_3^7$ alphabet geometry, and Round-$9$ exact integer Perron bracket of ZeHua Lu's cap-set construction~\cite{Lu2026}, cleanly separating kernel-checked theorems from external raw-row DP data.
+  \item \textbf{Link~4 (Section~\ref{sec:frontiers}):} We establish the first exact bounded-difference ladder for composite length $k = 8$ beyond Raff--Zeilberger~\cite{RaffZeilberger2009}, narrow the $5$-AP Breaker-first Maker--Breaker threshold~\cite{ErdosSelfridge1973} to $31 \le M_{\mathrm{BF}}(5) \le 35$, and extend dual-verified $3$-AP top-tail log-concavity counts~\cite{OEIS} through $N = 122$.
+\end{itemize}
+
+\begin{remark}[Epistemic scope]
+The slope-tilted tower strictly improves the asymptotic lower-bound constants $c$, $C$, and $C'$ for $r_3((\Z/m\Z)^n)$ and $r_3(N)$ (keeping the square-root Behrend exponent $1/2$ unchanged), but Erd\H{o}s Problem \#142 on the true asymptotic order of $r_k(N)$ remains open. Every claim is classified in Section~\ref{sec:claims} as \texttt{proof-checked}, \texttt{computer-assisted}, or \texttt{reported}.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} records the mathematical symbols and corresponding Lean~4.35.0 declarations used throughout the manuscript.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to zero-Mathlib Lean~4.35.0 definitions.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{3.45in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Primary Lean symbol \\
+\midrule
+$r_k(N)$ & Maximum size of a $k$-AP-free subset of $\{0, \dots, N-1\}$ & \codesm{AvoidsKAP} \\
+$\mathcal{L}_{\alpha,\beta}$ & Affine slope-tilted reducible-tower transfer operator & \codesm{evalLLoQ}, \codesm{evalLHiQ} \\
+$r_\infty(\alpha,\beta)$ & Spectral growth rate of the tilted tower ($\lambda_- \le r_\infty \le \lambda_+$) & \codesm{checkFullSpec} \\
+$C, C'$ & Behrend constants $2\sqrt{\log_2(r_\infty^{-2})}$ and $2\sqrt{\ln(r_\infty^{-2})}$ & \codesm{behrend_constant_nat_lt_2_15598} \\
+$L_t^{\mathrm{loc}+}(E)$ & Order-$t$ Lasserre SDP with all hyperedge localizing PSD & \codesm{FeasibleHyperLocLasserre} \\
+$\Delta$ & Maximum $t$-codegree of a $2t$-uniform hypergraph $E$ & \codesm{hypergraph_critical_2t_loc_barrier} \\
+$\AG(2,4)$ & $16$-point, $20$-line $2$-linear Steiner plane $S(2,4,16)$ & \codesm{ag24Lines} \\
+$T_0, M, U$ & ZeHua Lu $7$-dimensional alphabets in $\F_3^7$ ($160, 182, 200$) & \codesm{alphabet_7d_axiom1_color_exclusion} \\
+$\beta_k(D)$ & Upper density avoiding $k$-APs with step $1 \le d \le D$ & \codesm{k8_D2_upper_unconditional} \\
+$M_{\mathrm{BF}}(k)$ & Minimum $N$ for Maker to win Breaker-first $k$-AP game & \codesm{mb_k5_finish35.cpp} \\
+$c_j(N)$ & Number of $3$-AP-free subsets of $\{1,\dots,N\}$ of size $j$ & \codesm{q9_jump_points_exact_ratios} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{The Slope-Tilted Reducible Tower}\label{sec:tilted}
+
+\subsection{Affine-Slope Induction and Potential Preservation}
+
+In Elsholtz and Roth~\cite{ElsholtzRoth2026}, a reducible torus block $B \subseteq [0,1)^d$ is lifted to dimension $d+1$ via a fixed unit-slope map ($\alpha = 1$) whose upper and lower boundary surfaces shift linearly by $w \mapsto w + \beta$. While $\alpha = 1$ is optimal at the base floor $d = 2$ (where $[0, 1/2)$ carries uniform slice density), at dimensions $d \ge 3$ the limiting Perron eigenfunction concentrates mass non-uniformly across $w \in [0, 3/4)$, breaking the $\alpha = 1$ symmetry.
+
+Replace unit slope $1$ by a general rational slope $\alpha \ge 0$ and offset $\beta \ge 0$ satisfying $\alpha/4 + \beta \le 1/2$, defining the three affine boundary functions on $w \in [0, 3/4)$:
+\begin{equation}\label{eq:tilted-maps}
+  U_{\alpha,\beta}(w) = \alpha w + \beta, \qquad
+  L_{\alpha,\beta}(w) = \max\bigl(0,\, \alpha w + \beta - \tfrac{1}{4}\bigr), \qquad
+  C_{\alpha,\beta}(w) = \max\bigl(0,\, \alpha(w - \tfrac{1}{2}) + \beta\bigr).
+\end{equation}
+On the low zone $w \in [0, 1/4]$ and high zone $w \in [1/4, 3/4]$, the induced transfer operator $\mathcal{L}_{\alpha,\beta}$ acts on slice densities $b(w)$ and total volume $f$ by integrating $b$ over $[L_{\alpha,\beta}(w), U_{\alpha,\beta}(w)]$ on $[0,1/4]$ and $[C_{\alpha,\beta}(w), 3/4]$ on $[1/4,3/4]$, with total volume $f' = \int_0^{3/4} b(w)\,dw$.
+
+\begin{theorem}[Tilted Block Induction and Potential Preservation; \code{TiltedReducibleTower}]\label{thm:tilted-ind}
+For every rational pair $(\alpha, \beta)$ with $\alpha \ge 0$, $\beta \ge 0$, and $\alpha/4 + \beta \le 1/2$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Tilted Lemma~2.7 (\codesm{lemma27_tilted}):} No three-term arithmetic progression on the torus $(\Q/\Z)^d$ has midpoint in the forbidden shifted slab induced by~\eqref{eq:tilted-maps}.
+  \item \textbf{Inductive block axioms (\codesm{tilted_block_induction}, \codesm{tilted_tower_all_floors_are_blocks}):} All three non-midpoint reducible block axioms $(L)$, $(R)$, and $(B)$ are preserved unconditionally at every floor $d \ge 1$.
+  \item \textbf{Bounded rational potential (\codesm{tilted_potential_preservation}, \codesm{potential_lifts_to_3ap_free}):} Using an explicit piecewise-linear $3$-adic rational exponential $\phi_3$, bounded rational potentials propagate inductively through every tilted floor and lift to $3$-AP-free subsets of $(\Z/m\Z)^n$ and of $\{0,\dots,N-1\}$ via Behrend's sphere method without exponent loss.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact Continuous Quadratic Bernstein Enclosure at \texorpdfstring{$(\alpha,\beta) = (7/5, 23/180)$}{(7/5, 23/180)}}
+
+Because $b$ is represented as a continuous piecewise-linear spline on a uniform grid of step $1/(4K)$, its indefinite integral $\int_0^x b(t)\,dt$ is piecewise quadratic. Consequently, on every subcell $[p_0/D, p_1/D]$ contained within a single spline interval for $b(w)$ and for each endpoint in~\eqref{eq:tilted-maps}, the residual $\mathcal{L}_{\alpha,\beta}(b)(w) - \lambda\,b(w)$ is an exact quadratic polynomial $q(w) = c_2 w^2 + c_1 w + c_0$. Writing $q$ in the quadratic Bernstein basis on $[w_0, w_1]$ with midpoint $w_m = (w_0 + w_1)/2$,
+\begin{equation}\label{eq:bernstein}
+  q(w) = q(w_0)(1-t)^2 + \bigl(4 q(w_m) - q(w_0) - q(w_1)\bigr) t(1-t) + q(w_1) t^2, \qquad t = \frac{w - w_0}{w_1 - w_0} \in [0,1],
+\end{equation}
+nonnegativity of the three exact integer Bernstein coefficients $(b_0, b_1, b_2) = (q(w_0), 4q(w_m) - q(w_0) - q(w_1), q(w_1))$ guarantees $q(w) \ge 0$ for \emph{every} rational $w \in [w_0, w_1]$ (\code{quad_nonneg_of_bernstein}, \code{checkFullSpec_sound}).
+
+\begin{theorem}[Continuous Spectral Enclosure and Behrend Constants; \codesm{TiltedReducibleTower}]\label{thm:tilted-record}
+At $(\alpha, \beta) = (7/5, 23/180)$ (with grid $K = 180$, common denominator $D = 5{,}040$, and $1{,}051$ exact Bernstein subcells in \code{TiltedTowerCertData}), together with the Elsholtz--Roth baseline $(\alpha, \beta) = (1, 1/6)$ ($K = 30$, $90$ subcells):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Continuous spectral enclosure (\codesm{tilted_spectral_enclosure_continuous}):} For every rational $w \in [0, 3/4)$ and the volume component $f$,
+  \[
+    0.559323\, u \le \mathcal{L}_{7/5,\, 23/180}(u) \le 0.559431\, u,
+  \]
+  whereas the Elsholtz--Roth baseline satisfies $\mathcal{L}_{1,\, 1/6}(u_{\mathrm{ER}}) \le 0.55515\, u_{\mathrm{ER}}$ everywhere on $[0, 3/4)$ (\codesm{er_spectral_upper_continuous}).
+  \item \textbf{Strict exponential separation (\codesm{tilted_strictly_beats_elsholtz_roth_2026}):} $0.559323 > 1.00751 \times 0.55515$, yielding a per-dimension volume advantage exceeding $1.00751^d$ and a new $(\Z/m\Z)^n$ lower-bound base $c = 0.559323$ (improving $0.554993$~\cite{ElsholtzRoth2026}).
+  \item \textbf{Exact integer Behrend constants (\codesm{behrend_constant_base2_lt_2_58960}, \codesm{behrend_constant_nat_lt_2_15598}):} Via kernel-verified $4{,}000$-digit repeated-squaring and $12$-term rational Taylor bounds,
+  \[
+    (10^6 / 559323)^{4000} < 2^{3353} \implies C = 2\sqrt{\log_2(r_\infty^{-2})} < 2.58960 \quad (\text{exact } 2.589589),
+  \]
+  \[
+    (10^6 / 559323)^2 < \sum_{j=0}^{12} \frac{(1.16206)^j}{j!} < e^{1.16206} \implies C' = 2\sqrt{\ln(r_\infty^{-2})} < 2.15598 \quad (\text{exact } 2.155974),
+  \]
+  improving both Elsholtz--Roth ($C < 2.60685$, $C' < 2.17035$) and 555tery's Lean-replayed constant ($C' \approx 2.219010$).
+  \item \textbf{Zero-axiom sharpness controls (\codesm{tilted_sharpness_control_fails_560000}, \codesm{er_sharpness_control_fails_556000}):} \code{checkFullSpec} returns \code{false} for tilted $\lambda_- = 0.560000$ and baseline $\lambda_- = 0.556000$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:behrend} summarizes the progression of $r_3(N)$ and $(\Z/m\Z)^n$ lower-bound constants. Automatic differentiation in Eshkol~v1.3.6-evolve (Section~\ref{sec:verify}) gives local sensitivity $dC'/dr = -3.317063$ at $r = 0.559323$ and shows that the tilted tower overtakes 555tery's $2.219010$ by a factor of $2$ around $N^* \approx 10^{52.51}$ (compared to $10^{88.12}$ for unit slope) and doubles Elsholtz--Roth around $10^{1009.67}$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Evolution of Behrend-type lower-bound constants for $r_3((\Z/m\Z)^n)$ and $r_3(N)$.}
+\label{tab:behrend}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Construction & $(\Z/m\Z)^n$ base $c$ & Base-$2$ $C$ & Natural $C'$ & Status \\
+\midrule
+Behrend (1946)~\cite{Behrend1946} & $0.500000$ & $2.828427$ & $2.354820$ & \texttt{verified} \\
+EHPS (2024)~\cite{EHPS2024} & $\sqrt{7/24} \approx 0.540062$ & $2.666539$ & $2.220039$ & \texttt{reported} \\
+555tery (2026 Lean replay) & $\sqrt{73/250} \approx 0.540370$ & $2.665303$ & $2.219010$ & \texttt{proof-checked} \\
+Elsholtz--Roth (Nov.~30, 2026)~\cite{ElsholtzRoth2026} & $0.554993$ & $< 2.60685$ & $< 2.17035$ & \texttt{reported} \\
+\textbf{Tilted Tower $(7/5, 23/180)$ (this work)} & \textbf{$0.559323$} & \textbf{$< 2.58960$} & \textbf{$< 2.15598$} & \texttt{proof-checked} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Localizing Krawtchouk--Lasserre Hypergraph and Steiner Barriers}\label{sec:lasserre}
+
+For any $k$-uniform hypergraph $E$ on $[0, N) = \{0, \dots, N-1\}$, the full order-$t$ localizing Lasserre relaxation $L_t^{\mathrm{loc}+}(E)$ maximizes $\sum_{i < N} \mu(\{i\}) / D$ over integer-scaled functionals $\mu \colon 2^{[0,N)} \to \Z$ with $\mu(\emptyset) = D > 0$, $\mu(S) \ge 0$, exact edge-vanishing $\mu(S) = 0$ whenever $e \subseteq S$ ($e \in E$, $|S| \le 2t$), order-$t$ moment PSD $M_t(\mu) \succeq 0$, and \emph{every} order-$(t-1)$ hyperedge localizing matrix PSD:
+\begin{equation}\label{eq:loc-psd}
+  M_{t-1}\!\left(\Bigl(k - 1 - \sum_{u \in e} x_u\Bigr)\,\mu\right) \succeq 0 \qquad \forall e \in E.
+\end{equation}
+In \code{LasserreLocalizingExact.lean}, we establish the exact Krawtchouk--Lasserre telescoping pivot identity on the Boolean cube: for the Bernoulli$(p/q)$ moment functional $\mu_{\mathrm{Bern}}(S) = p^{|S|} q^{2t-|S|}$, \eqref{eq:loc-psd} holds if and only if $k p \le (k - t) q$ (\code{localizing_bernoulli_psd_all_N}, \code{krawtchouk_jacobi_neg}), proving the exact localizing spectral ceiling $\alpha^*(k, t) = (k-t)/k$. Crucially, \code{bernoulli_moment_top_slack} extracts an exact top-degree diagonal margin $p^t (q-p)^t \sum_{|T|=t} v(T)^2$ inside $v^\top M_t(\mu_{\mathrm{Bern}}) v$.
+
+In \code{KrawtchoukLocalizingHypergraphs.lean}, we lift this mechanism to arbitrary $k$-uniform hypergraphs $E$ (\code{FeasibleHyperLocLasserre}).
+
+\begin{theorem}[Localizing Hypergraph and Steiner Barrier; \codesm{KrawtchoukLocalizingHypergraphs}]\label{thm:hyper-loc}
+Let $E$ be any $k$-uniform hypergraph on $[0, N)$ without duplicate edges.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Super-critical regime (\codesm{hypergraph_supercritical_loc_barrier}):} For every $t \ge 1$ and $k \ge 2t + 1$, no subset of size $\le 2t$ contains a hyperedge, so $\mu_{\mathrm{Bern}}$ is feasible at $(k-t)/k$ and proves $L_t^{\mathrm{loc}+}(E) \ge \frac{k-t}{k} N$. In particular, this holds for $k$-APs in $\Z/m\Z$ (\codesm{cyclic_ap_supercritical_loc_barrier}), arbitrary finite groups $G$ (\codesm{finite_group_supercritical_loc_barrier}), and affine lines in $\F_p^n$ for $p \ge 2t+1$ (\codesm{affine_lines_Fp_loc_barrier}).
+  \item \textbf{Critical bounded-$t$-codegree regime (\codesm{hypergraph_critical_2t_loc_barrier}):} Let $t \ge 2$, $k = 2t$, and suppose every $t$-subset of $[0, N)$ belongs to at most $\Delta \ge 1$ hyperedges of $E$. Then for every rational $0 < p < q$ satisfying both $2p \le q$ and $\Delta p^t \le (q-p)^t$ (equivalently $p/q \le 1/(1 + \Delta^{1/t})$), zeroing $\mu_{\mathrm{Bern}}$ on $E$ preserves both moment PSD (via the Schur top-degree slack) and every localizing matrix~\eqref{eq:loc-psd}, proving $L_t^{\mathrm{loc}+}(E) \ge \frac{p}{q} N$.
+  \item \textbf{Zero-gap Steiner closure (\codesm{steiner_linear_critical_sharp_half}):} Whenever $E$ is $t$-linear ($\Delta = 1$), the Schur condition collapses to $p \le q - p$, matching the Krawtchouk ceiling $\alpha^*(2t, t) = 1/2$ with zero gap:
+  \[
+    L_t^{\mathrm{loc}+}(E) \ge \frac{1}{2}\, N,
+  \]
+  while \codesm{krawtchouk_jacobi_neg} certifies that every density $p/q > 1/2$ violates~\eqref{eq:loc-psd}.
+  \item \textbf{Affine lines in $\F_4^n$ and $\AG(2,4)$ (\codesm{affine_lines_F4_exact_half_loc_barrier}, \codesm{ag24_exact_half_loc_barrier}):} Since every two points of $\F_4^n$ determine a unique $4$-point affine line ($\Delta = 1$), $L_2^{\mathrm{loc}+}(\Lines(\F_4^n)) \ge \frac{1}{2} \cdot 4^n$ for every $n \in \N$. Concretely, on the explicit $20$-line Steiner system $\AG(2,4) = S(2,4,16)$ (whose true $4$-line-free cap number is $\alpha_4(\AG(2,4)) = 9$ with degeneracy $1{,}120$), kernel verification certifies $L_2^{\mathrm{loc}+}(\AG(2,4)) \ge 8$ at denominator $D = 16$.
+\end{enumerate}
+\end{theorem}
+
+For integer $2t$-AP hypergraphs $H_{2t}(N)$, every $t$-subset lies in at most $\binom{2t}{2} = t(2t-1)$ progressions (\code{critical_ap2t_row_degree_le}), and $t(2t-1) \cdot 2^t \le 5^t$ for all $t \ge 2$, specializing Theorem~\ref{thm:hyper-loc} to $L_t^{\mathrm{loc}+}(H_{2t}(N)) \ge \frac{2}{7} N$ uniformly for all $t \ge 2$ and all $N \in \N$ (\code{lasserre_critical_2t_barrier_all_t}, \code{lasserre_k4_t2_sharp_2_over_7}).
+
+\section{Machine-Checked Certification of ZeHua Lu's 2026 Cap-Set Architecture}\label{sec:lu}
+
+ZeHua Lu~\cite{Lu2026} established the ternary cap-set growth lower bound
+\[
+  \Lambda = \lim_{d \to \infty} r_3(\F_3^d)^{1/d} > 2.229206468135675727981404,
+\]
+improving Edel~\cite{Edel2004}, Tyrrell~\cite{Tyrrell2023}, and FunSearch~\cite{RomeraParedes2024} via two-color slot recursion, $14$-step closed-walk synchronization, a $7$-dimensional local alphabet over $\F_3^7$, and a $9$-round $2 \times 2$ spectral transfer-matrix iteration. In \code{ZeHuaLuCapSetCert.lean}, we certify $22$ headline theorems covering the complete algebraic, geometric, and final integer-arithmetic core of~\cite{Lu2026}.
+
+\begin{theorem}[Formal Certification of ZeHua Lu's Architecture; \code{ZeHuaLuCapSetCert}]\label{thm:lu}
+Inside zero-Mathlib Lean~4.35.0 (strictly standard axioms):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Two-color slot and closed-walk synchronization:} Definition~2.1 through Proposition~2.3 are certified by \codesm{lemma22_color_disjointness_and_uniqueness}, \codesm{prop23_gluing_synchronization}, and \codesm{prop23_scalar_deletion}; moreover, \codesm{lemma31_port_state_conservation} and \codesm{prop32_synchronization_W} prove constant port-state conservation on $\Z/14\Z$ and full closed-walk synchronization.
+  \item \textbf{$3$D seed and $7$D $\F_3^7$ alphabet geometry:} \codesm{paraboloid_9_is_cap_set} verifies the $9$-point cap set in $\F_3^3$. Reconstructing the $27$ Appendix~B Table~4 hex bitmasks directly inside the kernel via $O(1)$ balanced \code{Chunks27} lookups (\codesm{listFromChunks_eq_lits}) certifies $|T_0| = 160$, $|M| = 182$, $|U| = 200$, bidirectional equality $U = \F_3^7 \setminus (-T_0 - T_0)$, exact color exclusion $(-M - M) \cap U = \emptyset$ (\codesm{alphabet_7d_axiom1_color_exclusion}), and the complete internal geometry of $U$ ($80$ proper lines, $64$ isolated points, $8$ degree-$10$ centers $\{1007, 1034, 1247, 1274, 1735, 1762, 1975, 2002\}$, and $8$ rainbow lines in $E \cup C$; \codesm{alphabet_7d_internal_geometry}).
+  \item \textbf{Round-$9$ Perron dominance and $1000$th-power bracket:} \codesm{cone_exclusion_tail_bound}, \codesm{perron_upper_cert_sound}, \codesm{perron_floor_cert_sound}, \codesm{round9_perron_floors_and_tail_dominance}, and \codesm{round9_lambda_exact_1000th_power_bracket} verify that Round-$9$ tail matrices $P_1, P_2$ have spectral radii strictly below $J_0 = 10029057595358243801843755621$ and certify Eq.~(A.6) in exact arithmetic:
+  \[
+    2.229206468135675727981404 < f\,(J_0 / S)^{1/1000} < 2.229206468135675727981405.
+  \]
+  \item \textbf{Negative sharpness controls:} Incrementing the $24$th decimal digit fails Eq.~(A.6) (\codesm{sharpness_control_lambda_upper_fails}), tail dominance fails at $J_2 = \lfloor \rho(P_2) \rfloor$ (\codesm{sharpness_control_tail_dominance_fails_at_J2}), and $(277, 1007, 1734)$ is an explicit collinear triple inside $U$ (\codesm{sharpness_control_U_contains_collinear_triple}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest verification boundary for~\cite{Lu2026}]
+Our Lean certification verifies every structural theorem, the full $7$D Table~4 alphabet, Table~2 safe witnesses (\code{table2_safe_witnesses_eqA1}), and the final Round-$9$ Perron matrices and $1000$th-power bracket. The intermediate $9$-round raw-row DP generating $(P_0, P_1, P_2)$ resides in ZeHua Lu's external Appendix~C archive (\code{node_rates.tsv}, \code{appendix_a_data.json}), which is not embedded in the arXiv HTML source and is therefore kept explicitly outside our kernel-checked scope.
+\end{remark}
+
+\section{Composite \texorpdfstring{$k = 8$}{k = 8} Cutoff Ladder, \texorpdfstring{$M_{\mathrm{BF}}(5) \le 35$}{M\_BF(5) <= 35}, and \texorpdfstring{$N \le 122$}{N <= 122} Top-Tail Census}\label{sec:frontiers}
+
+\subsection{First Exact Bounded-Difference Ladder for Composite Length \texorpdfstring{$k = 8$}{k = 8}}
+
+Let $\beta_k(D) = \lim_{n \to \infty} f_{k,D}(n)/n$ denote the Raff--Zeilberger bounded-difference upper density~\cite{RaffZeilberger2009} avoiding $k$-APs with common difference $1 \le d \le D$. Unlike prime lengths $k = p$ (where $\beta_p(D) = (p-1)/p$ throughout $1 \le D \le p-1$), composite length $k = 8$ exhibits an immediate phase drop at $D = 2$.
+
+\begin{theorem}[Exact $k = 8$ Bounded-Difference Ladder; \code{FrontierV022Cert}]\label{thm:k8}
+In zero-Mathlib Lean~4.35.0:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Unconditional $D = 1$ (\codesm{k8_D1_upper_unconditional}, \codesm{k8_D1_lower_witness}):} Every step-$1$ $8$-AP-free set $S$ satisfies $8\,|S \cap [0, n)| \le 7n + 7$ for all $n \in \N$, attained by period-$8$ word \code{01111111} (first $8$-AP at step~$2$), hence $\beta_8(1) = 7/8$.
+  \item \textbf{Unconditional $D \in \{2,\dots,6\}$ (\codesm{k8_D2_upper_unconditional}, \codesm{k8_D2_to_D6_lower_witness}):} A kernel-checked $25$-state compressed Bellman--Ford potential \code{phi25} proves $7\,|S \cap [0, n)| \le 6n + 8$ for all $n \in \N$ and every step-$\{1,2\}$ $8$-AP-free set $S$. Combined with the prime-$7$ witness \code{0111111} (first $8$-AP at step~$7$), this proves $\beta_8(2) = \beta_8(3) = \beta_8(4) = \beta_8(5) = \beta_8(6) = 6/7$ with zero gap. Moreover, \codesm{k8_D2_refutes_naive_13_15} refutes the naive period-$15$ candidate \code{011111101111111} (density $13/15 > 6/7$) via the explicit step-$2$ $8$-AP $\{2, 4, 6, 8, 10, 12, 14, 16\}$.
+  \item \textbf{Period-$56$ ($7 \times 8$) staircase witnesses (\codesm{k8_period56_staircase_certified}):} Explicit period-$56$ masks \code{0xf97f7bfa7dfb7e}, \code{0xfbf7efdfbc1fcd}, and \code{0xbf3efdfab6ef1f} establish $\beta_8(7) \ge 44/56 = 11/14$ (first $8$-AP at step~$8$), $\beta_8(8), \beta_8(9) \ge 43/56$ (first $8$-AP at step~$10$), and $\beta_8(10),\dots,\beta_8(13) \ge 42/56 = 3/4$ (first $8$-AP at step~$14$), with three single-bit tamper controls (\codesm{k8_period56_tamper_controls}).
+\end{enumerate}
+\end{theorem}
+
+Independent strict-prefix upper-bound solvers in C++20/BMI2, Safe Rust, Zig~0.17.1, and x86-64 NASM Assembly agree bit-for-bit across $50{,}557{,}873$ compressed transition edges (Table~\ref{tab:k8}), closing $\beta_8(7) = 11/14$ and $\beta_8(8) = \beta_8(9) = 43/56$ exactly and bracketing $\beta_8(10) \in [3/4, 43/56]$ and $\beta_8(11,\dots,13) \in [3/4, 13/17]$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Composite $k = 8$ bounded-difference ladder: exact closures ($D = 1,\dots,9$) and tight brackets ($D = 10,\dots,13$), bit-exact across C++20, Safe Rust, Zig, and NASM Assembly.}
+\label{tab:k8}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Cutoffs $D$ & Value / Bracket & States & Edges & Max surp. & First $8$-AP step / Status \\
+\midrule
+$D = 1$ & $7/8$ (exact) & $11$ & $11$ & $7$ & step $2$ (\texttt{proof-checked}) \\
+$D \in \{2,\dots,6\}$ & $6/7$ (exact) & $25$ & $26$ & $8$ & step $7$ (\texttt{proof-checked}) \\
+$D = 7$ & $11/14 = 44/56$ (exact) & $593{,}440$ & $648{,}892$ & $66$ & step $8$ (\texttt{computer-assisted}) \\
+$D = 8$ & $43/56$ (exact) & $26{,}084{,}975$ & $28{,}721{,}139$ & $314$ & step $10$ (\texttt{computer-assisted}) \\
+$D = 9$ & $43/56$ (exact) & $9{,}212{,}333$ & $9{,}362{,}914$ & $314$ & step $10$ (\texttt{computer-assisted}) \\
+$D = 10$ & $[3/4,\, 43/56]$ & (monotone) & --- & --- & step $14$ (\texttt{computer-assisted}) \\
+$D \in \{11,\dots,13\}$ & $[3/4,\, 13/17]$ & $11{,}800{,}200$ & $11{,}824{,}891$ & $98$ & step $14$ (\texttt{computer-assisted}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Breaker-First \texorpdfstring{$5$}{5}-AP Maker--Breaker Threshold \texorpdfstring{$31 \le M_{\mathrm{BF}}(5) \le 35$}{31 <= M\_BF(5) <= 35}}
+
+In the unbiased Maker--Breaker game on $k$-APs inside $\{0, \dots, N-1\}$~\cite{ErdosSelfridge1973}, let $M_{\mathrm{BF}}(k)$ be the smallest $N$ at which Maker wins when Breaker moves first. Prior bounds bracketed $31 \le M_{\mathrm{BF}}(5) \le 36$. Using an exact alpha-beta solver (\code{mb_k5_fork_omp.cpp}, \code{mb_k5_finish35.cpp}) equipped with sound two-ply Maker double-threat fork pruning and passing all eight exact $k \in \{3, 4\}$ self-checks ($M_{\mathrm{MF}}(3)=5$, $M_{\mathrm{BF}}(3)=10$, $M_{\mathrm{MF}}(4)=13$, $M_{\mathrm{BF}}(4)=17$), we refuted all $18/18$ symmetry-inequivalent Breaker opening moves at $N = 35$ (moves $0,\dots,17$; the two hardest openings, $10$ and $16$, closed in $471{,}620{,}031$ and $467{,}276{,}639$ nodes respectively), establishing the tightened bound $31 \le M_{\mathrm{BF}}(5) \le 35$ (\texttt{computer-assisted}). At $N = 34$, $12/17$ openings are already refuted by Maker.
+
+\subsection{Dual-Verified \texorpdfstring{$3$}{3}-AP Top-Tail Log-Concavity Through \texorpdfstring{$N = 122$}{N = 122}}
+
+Let $c_j(N)$ count $3$-AP-free subsets of $\{1,\dots,N\}$ of cardinality $j$, with $r = r_3(N)$~\cite{OEIS}, and define the top-tail log-concavity ratio $\rho(N) = c_{r-1}(N)^2 / (c_{r-2}(N)\, c_r(N))$. Following the discovery of the failure $\rho(104) = 0.937430 < 1$ at the unique-maximizer jump point $N = 104$ ($c_{28}(104) = 1$), a natural heuristic conjectured that subsequent unique-maximizer jump points also fail top-tail log-concavity. Using two completely independent bit-parallel counters---left-to-right \code{u128} shift-forbid in Zig~0.17.1 and right-to-left C++20 with x86-64 Assembly---we obtained bit-for-bit agreement across all tested jump points through $N = 122$ (Table~\ref{tab:q9}; exact integer ratio verification in \code{q9_jump_points_exact_ratios}), refuting the unique-maximizer heuristic at both $N = 114$ ($c_{30} = 1$, $\rho = 1.148447 > 1$) and $N = 122$ ($c_{32} = 1$, $\rho = 2.327326 > 1$).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Dual-verified (Zig LTR vs.\ C++20/x86-64 ASM RTL) $3$-AP top-tail counts at jump points $N \in \{104, 111, 114, 121, 122\}$; $N = 121$ verified by Zig LTR.}
+\label{tab:q9}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$N$ & $r_3(N)$ & $c_{r-2}(N)$ & $c_{r-1}(N)$ & $c_r(N)$ & $\rho(N)$ & Verdict \\
+\midrule
+$104$ & $28$ & $76{,}618$ & $268$ & $1$ & $0.937430$ & \texttt{FAIL\_TOP} (dual-verified) \\
+$111$ & $29$ & $494{,}870$ & $2{,}120$ & $6$ & $1.513664$ & \texttt{PASS} (dual-verified) \\
+$114$ & $30$ & $112{,}848$ & $360$ & $1$ & $1.148447$ & \texttt{PASS} (dual-verified; unique max) \\
+$121$ & $31$ & $1{,}359{,}380$ & $15{,}147$ & $70$ & $2.411095$ & \texttt{PASS} (Zig LTR) \\
+$122$ & $32$ & $43{,}999$ & $320$ & $1$ & $2.327326$ & \texttt{PASS} (dual-verified; unique max) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Six-Kernel Lean~4.35.0 Audit and Multi-Language Cross-Verification}\label{sec:verify}
+
+Every one of the $69$ headline theorems across our five Lean~4.35.0 modules was audited via \codesm{VerifyV022UnifiedAxioms.lean} (\code{lean -DwarningAsError=true}, strictly within \code{[propext, Classical.choice, Quot.sound]}), exported through a standalone zero-import Palomar contract (\code{lean/palomar_tilted_unified/}), and independently checked by six standalone kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin}) together with live rejection of a false tilted-tower claim at $\lambda_- = 0.560000$ (Table~\ref{tab:kernels}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Six-kernel Lean~4.35.0 certification summary for all five main modules and the zero-import Palomar package \texttt{palomar\_tilted\_unified}.}
+\label{tab:kernels}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Lean module / package & Thms & \code{leanchk} & \code{paranoid} & \code{con-leche} & \code{con-ron} & \code{nanoda_bin} \\
+\midrule
+\codesm{LasserreLocalizingExact} & $12$ & $13.91\text{ s}$ & $16.75\text{ s}$ & $3{,}699$ decls & $3{,}699$ decls & $4{,}016$ decls \\
+\codesm{KrawtchoukLocalizingHypergraphs} & $8$ & $4.14\text{ s}$ & $3.42\text{ s}$ & $3{,}816$ decls & $3{,}816$ decls & $4{,}185$ decls \\
+\codesm{TiltedReducibleTower} & $15$ & $127.98\text{ s}$ & $182.90\text{ s}$ & $4{,}928$ decls & $4{,}928$ decls & $5{,}339$ decls \\
+\codesm{ZeHuaLuCapSetCert} & $22$ & $57.36\text{ s}$ & $68.29\text{ s}$ & $2{,}056$ decls & $2{,}056$ decls & $2{,}261$ decls \\
+\codesm{FrontierV022Cert} & $12$ & $4.40\text{ s}$ & $5.38\text{ s}$ & $2{,}845$ decls & $2{,}845$ decls & $3{,}140$ decls \\
+\codesm{palomar_tilted_unified} (Adv.) & $10$ & $3.76\text{ s}$ & $3.13\text{ s}$ & $4{,}860$ decls & $4{,}860$ decls & $5{,}265$ decls \\
+\codesm{palomar_tilted_unified} (NonVac.) & $1$ & $7.30\text{ s}$ & $2.79\text{ s}$ & $3{,}637$ decls & $3{,}637$ decls & $3{,}979$ decls \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Independently of Lean, five non-Lean implementations cross-checked every computational witness, Bernstein cell, $7$D alphabet axiom, and cutoff automaton bit-for-bit (\code{lab/v022_unified_chain/receipts/}):
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Safe Rust (\code{#![forbid(unsafe_code)]}, zero crates, \code{-O -D warnings}):} Verified $\AG(2,4)$ ($\Delta = 1$, $\alpha_4 = 9$, degeneracy $1{,}120$, $L_2^{\mathrm{loc}+} \ge 8$), all $1{,}051$ tilted Bernstein cells and $90$ baseline cells, ZeHua Lu's $7$D alphabet ($|T_0|=160$, $|M|=182$, $|U|=200$, $80$ lines) and $1000$th-power Eq.~(A.6), all $50{,}557{,}873$ compressed $k=8$ cutoff edges ($D \in \{1,2,7,8,9,11\}$), and $10$ negative tamper rejections ($47.95\text{ s}$).
+  \item \textbf{Zig~0.17.1 (\code{-OReleaseSafe}):} Independently verified $\AG(2,4)$, all $1{,}051 + 90$ Bernstein cells, ZeHua Lu's $\F_3^7$ axioms, $k=8$ exact automata ($D=1,2,7$), and left-to-right \code{u128} $3$-AP top-tail counts through $N = 122$.
+  \item \textbf{Strict ISO C11 (\code{-Wall -Wextra -Werror}) + Hand-Written x86-64 Win64 NASM Assembly:} Linked \code{v022_asm_kernel.asm} (\code{asm_negsum7_f3}, \code{asm_check_8ap_mod56}, \code{asm_k8_step_gap}) directly into C11, matching ZeHua Lu's $7$D alphabet, period-$56$ witnesses, and $k=8$ automata ($D=1,2,7,9$) bit-for-bit.
+  \item \textbf{C++20 / OpenMP / BMI2:} Generated the $k=8$ upper-bound closures, closed $M_{\mathrm{BF}}(5) \le 35$ ($18/18$ openings), and provided the right-to-left dual verification of $3$-AP top-tail counts at $N \in \{104, 111, 114, 122\}$.
+  \item \textbf{Compiled Eshkol~v1.3.6-evolve AOT Automatic Differentiation (numerical approximation):} Evaluated exact forward-mode derivatives of $C'(r)$ ($dC'/dr = -3.317063$, $d^2C'/dr^2 = 0.827046$), crossover scales $\log_{10} N^*$, ZeHua Lu's $1000$th-root sensitivity ($d\Lambda/dj = 0.002223$), and Steiner criticality $dp_c/d\Delta = -1/8$ at $(t,\Delta)=(2,1)$.
+\end{itemize}
+
+\section{Claims Ledger}\label{sec:claims}
+
+Every substantive claim in this manuscript is classified in Table~\ref{tab:claims} by epistemic label and verification artifact.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Claims ledger with epistemic status and exact formal or computational provenance.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.70in}l>{\raggedright\arraybackslash}p{2.05in}l@{}}
+\toprule
+Claim & Label & Lean symbol / Artifact & Axioms / Scope \\
+\midrule
+Tilted block induction + potential & \texttt{proof-checked} & \codesm{tilted_block_induction} & 3 std, 6 kernels \\
+Continuous $0.559323 \le r_\infty \le 0.559431$ & \texttt{proof-checked} & \codesm{tilted_spectral_enclosure_continuous} & 3 std, 6 kernels \\
+Strictly beats Elsholtz--Roth ($>1.00751^d$) & \texttt{proof-checked} & \codesm{tilted_strictly_beats_elsholtz_roth_2026} & 0 axioms, 6 kernels \\
+$C < 2.58960$ and $C' < 2.15598$ & \texttt{proof-checked} & \codesm{behrend_constant_nat_lt_2_15598} & 3 std, 6 kernels \\
+Hypergraph $L_t^{\mathrm{loc}+}(E) \ge \frac{k-t}{k}N$ & \texttt{proof-checked} & \codesm{hypergraph_supercritical_loc_barrier} & 3 std, 6 kernels \\
+Steiner $\Delta=1$ zero-gap $L_t^{\mathrm{loc}+} \ge N/2$ & \texttt{proof-checked} & \codesm{steiner_linear_critical_sharp_half} & 3 std, 6 kernels \\
+$\AG(2,4)$ concrete $L_2^{\mathrm{loc}+} \ge 8$ & \texttt{proof-checked} & \codesm{ag24_exact_half_loc_barrier} & 3 std, 6 kernels \\
+Lu 2026 slot, $7$D alphabet, Eq.~(A.6) & \texttt{proof-checked} & \codesm{round9_lambda_exact_1000th_power_bracket} & 3 std, 6 kernels \\
+$\beta_8(1)=7/8$ and $\beta_8(2,\dots,6)=6/7$ & \texttt{proof-checked} & \codesm{k8_D2_upper_unconditional} & 3 std, 6 kernels \\
+Period-$56$ $k=8$ staircase witnesses & \texttt{proof-checked} & \codesm{k8_period56_staircase_certified} & 0 axioms, 6 kernels \\
+$\beta_8(7)=\frac{11}{14}$, $\beta_8(8,9)=\frac{43}{56}$, $\beta_8(11,\dots,13) \le \frac{13}{17}$ & \texttt{computer-assisted} & \codesm{rust_v022_receipt.txt} ($50.56\text{M}$ edges) & 4 languages \\
+$31 \le M_{\mathrm{BF}}(5) \le 35$ ($18/18$ moves) & \texttt{computer-assisted} & \codesm{mbf5_n35_final2_receipt.txt} & C++20 + 8 self-checks \\
+Q9 counts $N \in \{104,111,114,121,122\}$ & \texttt{computer-assisted} & \codesm{q9_cpp_rtl_dual_104_122_receipt.txt} & Zig LTR + C++ RTL \\
+External 2026 preprints & \texttt{reported} & \cite{Raghavan2026,ElsholtzRoth2026,Lu2026} & Paper-only \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Erd\H{o}s Problem \#142 remains open:} Our slope-tilted reducible tower improves the leading Behrend constants $C$ and $C'$ while retaining the classical $\sqrt{\log N}$ exponent; closing the gap between $\exp(-C'\sqrt{\log N})$ and Raghavan's $\exp(-c(\log N/\log\log N)^{1/6})$~\cite{Raghavan2026} remains wide open.
+  \item \textbf{Optimality across nonlinear boundary curves:} We restricted~\eqref{eq:tilted-maps} to a fixed affine slope $(\alpha,\beta) = (7/5, 23/180)$ across all floors. Optimizing floor-dependent slopes $\alpha_d$ or piecewise-nonlinear boundary profiles may push $r_\infty$ strictly above $0.559431$ and $C'$ further below $2.15598$.
+  \item \textbf{External raw-row DP scope for ZeHua Lu~\cite{Lu2026}:} While every structural theorem, the $7$D Table~4 alphabet, and the final Round-$9$ Perron bracket are kernel-checked in Lean, the $9$-round DP producing $(P_0, P_1, P_2)$ depends on external Appendix~C data files not present in the arXiv HTML source.
+  \item \textbf{Exact closures for $M_{\mathrm{BF}}(5)$ and $\beta_8(10,\dots,13)$:} Resolving the remaining $5/17$ Breaker openings at $N = 34$ for $M_{\mathrm{BF}}(5)$, pinning down the exact rational value of $\beta_8(10)$ inside $[3/4, 43/56]$ and $\beta_8(11,\dots,13)$ inside $[3/4, 13/17]$, and lifting the $50.56$-million-edge upper closures into a compressed Lean certificate remain open.
+  \item \textbf{Floating-point scope:} The Eshkol automatic differentiation derivatives and crossover scales are floating-point numerical approximations; all theorems labeled \texttt{proof-checked} rely solely on exact integer, rational, and Boolean kernel verification in Lean~4.35.0.
+\end{enumerate}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Alexander Stephen Donahue} (Independent Researcher, ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}): Conceptualization, methodology, supervision, verification architecture, formal-audit governance, writing (review and editing), and final responsibility for all claims. AI coding and proof-assistant systems were used to explore affine-slope tower parameters, draft Lean~4 proof scripts, implement multi-language cross-verifiers and C++20/Zig/Rust/NASM solvers, and prepare manuscript formatting; every mathematical theorem claimed as \texttt{proof-checked} was mechanically verified by six independent Lean~4.35.0 kernels with zero \code{sorry} and zero unpermitted axioms.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

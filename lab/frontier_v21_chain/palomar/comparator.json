@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarFrontierV22.solve_lasserre3_H4_linear_barrier",
+    "PalomarFrontierV22.solve_lasserre2_capset_exponential_barrier",
+    "PalomarFrontierV22.solve_extraspecial_arf_witt_exact",
+    "PalomarFrontierV22.solve_sat3_cyclic_and_interval_theta_sqrt",
+    "PalomarFrontierV22.nonvacuity_all_four_tracks"
+  ]
+}

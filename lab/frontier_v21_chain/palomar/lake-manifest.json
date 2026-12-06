@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "«erdos142-patched»",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../../lean",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "palomar_frontier_v22",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

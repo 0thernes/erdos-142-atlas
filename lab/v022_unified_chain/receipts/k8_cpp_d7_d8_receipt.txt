@@ -1,0 +1,15 @@
+=== Tighten k=8 D=7 (known [11/14=0.785714, 4/5=0.800000]) ===
+RESULT k=8 D=7 frac=11/14 (0.785714) status=PROVED states=593440 pops=673429 max_surplus=66 verified_edges=648892 secs=0.788
+RESULT k=8 D=7 frac=15/19 (0.789474) status=PROVED states=227549 pops=252932 max_surplus=86 verified_edges=244592 secs=0.465
+RESULT k=8 D=7 frac=19/24 (0.791667) status=PROVED states=164816 pops=174519 max_surplus=106 verified_edges=175417 secs=0.374
+RESULT k=8 D=7 frac=23/29 (0.793103) status=PROVED states=150777 pops=159298 max_surplus=126 verified_edges=160048 secs=0.366
+=== Tighten k=8 D=8,9 (known [43/56=0.767857, 7/9=0.777778]) ===
+RESULT k=8 D=8 frac=10/13 (0.769231) status=PROVED states=12768767 pops=15515711 max_surplus=72 verified_edges=13960952 secs=12.827
+RESULT k=8 D=8 frac=27/35 (0.771429) status=PROVED states=7086102 pops=8311710 max_surplus=190 verified_edges=7687560 secs=7.658
+RESULT k=8 D=8 frac=34/44 (0.772727) status=PROVED states=4039239 pops=4323508 max_surplus=236 verified_edges=4326457 secs=3.648
+=== Tighten k=8 D=10..13 (known [3/4=0.750000, 7/9=0.777778]) ===
+RESULT k=8 D=10 frac=13/17 (0.764706) status=STATE_CAP states=25165824 pops=50073798 max_surplus=98 verified_edges=0 secs=24.158
+RESULT k=8 D=10 frac=19/25 (0.760000) status=STATE_CAP states=25165824 pops=24974915 max_surplus=150 verified_edges=0 secs=10.416
+RESULT k=8 D=11 frac=19/25 (0.760000) status=STATE_CAP states=25165824 pops=24680881 max_surplus=150 verified_edges=0 secs=10.814
+RESULT k=8 D=12 frac=19/25 (0.760000) status=STATE_CAP states=25165824 pops=24652172 max_surplus=150 verified_edges=0 secs=10.752
+RESULT k=8 D=13 frac=19/25 (0.760000) status=STATE_CAP states=25165824 pops=24652172 max_surplus=150 verified_edges=0 secs=12.890

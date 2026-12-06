@@ -1,0 +1,20 @@
+=== Testing N=104 ===
+ZIG_LTR_BITSHIFT_SELF_CHECK_1_16_AND_58_59_63_74: PASS (threads=20)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,c_gt_r,lhs_sq,rhs_prod,verdict,ratio,time_s
+104,28,76618,268,1,0,71824,76618,FAIL_TOP,0.937430,70.011007
+=== Testing N=111 ===
+ZIG_LTR_BITSHIFT_SELF_CHECK_1_16_AND_58_59_63_74: PASS (threads=20)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,c_gt_r,lhs_sq,rhs_prod,verdict,ratio,time_s
+111,29,494870,2120,6,0,4494400,2969220,PASS,1.513664,271.011521
+=== Testing N=114 ===
+ZIG_LTR_BITSHIFT_SELF_CHECK_1_16_AND_58_59_63_74: PASS (threads=20)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,c_gt_r,lhs_sq,rhs_prod,verdict,ratio,time_s
+114,30,112848,360,1,0,129600,112848,PASS,1.148447,233.390167
+=== Testing N=121 ===
+ZIG_LTR_BITSHIFT_SELF_CHECK_1_16_AND_58_59_63_74: PASS (threads=20)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,c_gt_r,lhs_sq,rhs_prod,verdict,ratio,time_s
+121,31,1359380,15147,70,0,229431609,95156600,PASS,2.411095,923.858805
+=== Testing N=122 ===
+ZIG_LTR_BITSHIFT_SELF_CHECK_1_16_AND_58_59_63_74: PASS (threads=20)
+N,r3,c_r_minus_2,c_r_minus_1,c_r,c_gt_r,lhs_sq,rhs_prod,verdict,ratio,time_s
+122,32,43999,320,1,0,102400,43999,PASS,2.327326,151.651712

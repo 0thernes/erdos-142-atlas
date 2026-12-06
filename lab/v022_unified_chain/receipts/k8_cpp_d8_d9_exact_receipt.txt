@@ -1,0 +1,8 @@
+=== Test EXACT closure of k=8 D=8,9 at 43/56 (0.767857) (l2=27) ===
+RESULT k=8 D=9 frac=43/56 (0.767857) status=PROVED states=9212333 pops=9830311 max_surplus=314 verified_edges=9362914 secs=11.165
+RESULT k=8 D=8 frac=43/56 (0.767857) status=PROVED states=26084975 pops=35500512 max_surplus=314 verified_edges=28721139 secs=29.510
+=== Also test negative tamper controls for k=8 D=2 (6/7), D=3 (11/13), D=7 (43/56) ===
+RESULT k=8 D=2 frac=6/7 (0.857143) status=PROVED states=25 pops=29 max_surplus=8 verified_edges=26 secs=0.009
+CYCLE_FOUND k=8 D=3 P=7 W=6 density=6/7 (0.857143) first_ap=7 word=0111111
+RESULT k=8 D=3 frac=11/13 (0.846154) status=CYCLE_EXTRACTED states=62216 pops=1061248 max_surplus=79 verified_edges=0 secs=0.235
+RESULT k=8 D=7 frac=43/56 (0.767857) status=STATE_CAP states=12582912 pops=13138737 max_surplus=314 verified_edges=0 secs=6.864

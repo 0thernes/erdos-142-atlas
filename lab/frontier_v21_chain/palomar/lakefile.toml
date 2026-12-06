@@ -1,0 +1,16 @@
+name = "palomar_frontier_v22"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "NonVacuity"]
+
+[[require]]
+name = "erdos142-patched"
+path = "../../../lean"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"

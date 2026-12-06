@@ -1,0 +1,25 @@
+=== SAFE RUST EXACT VERIFIER FOR 5-LINK ERDOS #142 FRONTIER CHAIN ===
+LINK1_CHOLESKY_PASS N= 4 dim= 15 min_pivot=3.473335e-6 L3_lower=0.061538
+LINK1_CHOLESKY_PASS N= 5 dim= 26 min_pivot=3.473296e-6 L3_lower=0.076923
+LINK1_CHOLESKY_PASS N= 6 dim= 42 min_pivot=3.473295e-6 L3_lower=0.092308
+LINK1_CHOLESKY_PASS N= 7 dim= 64 min_pivot=3.473295e-6 L3_lower=0.107692
+LINK1_CHOLESKY_PASS N= 8 dim= 93 min_pivot=3.473295e-6 L3_lower=0.123077
+LINK1_CHOLESKY_PASS N= 9 dim=130 min_pivot=3.473295e-6 L3_lower=0.138462
+LINK1_CHOLESKY_PASS N=10 dim=176 min_pivot=3.473295e-6 L3_lower=0.153846
+LINK1_CHOLESKY_PASS N=11 dim=232 min_pivot=3.473295e-6 L3_lower=0.169231
+LINK1_PASS min_cholesky_pivot=3.473295e-6 diag_lb=7626174 max_offdiag_row_sum_N14=785006 margin=6841168
+LINK2_PASS n=1 |F_3^n|= 3 dim=  7 exact_4term_SoS_entries=28 max_err=0 L2_cap_lower=1
+LINK2_PASS n=2 |F_3^n|= 9 dim= 46 exact_4term_SoS_entries=1081 max_err=0 L2_cap_lower=3
+LINK2_PASS n=3 |F_3^n|=27 dim=379 exact_4term_SoS_entries=72010 max_err=0 L2_cap_lower=9
+LINK3_PASS E_1+ order=  8 q0= 3 alpha3=4 alpha4=6
+LINK3_PASS E_1- order=  8 q0= 1 alpha3=4 alpha4=5
+LINK3_PASS E_2+ order= 32 q0=10 alpha3=16 alpha4=20
+LINK3_PASS E_2- order= 32 q0= 6 alpha3=16 alpha4=18
+LINK3_PASS E_3+ order=128 q0=36 alpha3=64 alpha4=72
+LINK3_PASS E_3- order=128 q0=28 alpha3=64 alpha4=68
+LINK3_EXHAUSTIVE_D1_PASS alpha3(D8)=4 alpha4(D8)=6 alpha3(Q8)=4 alpha4(Q8)=5
+LINK4_BAER_PASS Heis(Z_3) order=27 exact_kAP_triples_5aps_checked=702
+LINK4_BAER_PASS Heis(Z_5) order=125 exact_kAP_triples_5aps_checked=15500
+LINK4_H0_COLLAPSE_PASS E_1..3+- H0=Z(G) card=2 (sharp boundary of Sabatini Baer transfer)
+LINK5_PASS sharp_cantor_n1..5_up_to_N683 cyclic_Rcomplete_m81..400_lt_4m interval_Rcomplete_N14..400_lt_6N
+ALL_5_LINKS_SAFE_RUST_PASS

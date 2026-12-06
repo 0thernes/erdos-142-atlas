@@ -1,0 +1,8 @@
+=== C++20 + OpenMP + x86-64 POPCNTQ HIGH-SCALE VERIFIER (threads=24) ===
+CPP_OMP_LINK1_PASS N=16 triples=560 pairs=313040 diag_lb=7626174 max_row_sum=785078 margin=6841096
+CPP_OMP_LINK2_PASS F_3^4 dim=3322 checked_entries=5519503 mismatches=0 L2_lower=27 r3_F3_4=20 gap=1.3500x
+CPP_ASM_LINK3_PASS E_4+ order=512 q0=136 alpha3=256 alpha4=272 H0_card=2
+CPP_ASM_LINK3_PASS E_4- order=512 q0=120 alpha3=256 alpha4=264 H0_card=2
+CPP_OMP_LINK4_PASS Heis(Z_7) order=343 exact_Baer_5AP_checks=586530 mismatches=0
+CPP_LINK5_PASS N_6=2731 |A_6|=64 2|A|^2=8192<8193=3N_6 cyclic_m81..1000 interval_N14..1000
+ALL_5_LINKS_CPP_OMP_ASM_PASS

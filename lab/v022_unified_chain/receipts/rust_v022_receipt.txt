@@ -1,0 +1,12 @@
+=== SAFE RUST (#![forbid(unsafe_code)]) v0.22.0 UNIFIED 4-LINK VERIFIER ===
+[LINK 1 PASS] AG(2,4) S(2,4,16): 16 pts, 20 lines, exact Delta=1, alpha_4(AG(2,4))=9 (deg=1120), L2_loc+(AG(2,4)) >= 8 exact; tamper 501/1000 REJECTED
+[LINK 2 PASS] World-Record Tilted Tower (7/5, 23/180): 1051/1051 Bernstein cells verified (0.559323 <= r_inf <= 0.559431) vs ER 90/90 (<= 0.555150); C=2.589589 < 2.58960, C'=2.155974 < 2.15598; Z_13^3 check (6 pts 3-AP-free); tampers 0.560 & 0.556 REJECTED
+[LINK 3 PASS] ZeHua Lu 2026: |T0|=160, |M|=182, |U|=200, U=F3^7\(-T0-T0), (-M-M)capU=0, 80 lines in U, 64 iso + 8 deg-10 centers; Round-9 P1/P2 strictly < J0; exact 1000th-power Eq.(A.6) Lambda in (2.229206468135675727981404, ...405); collinear U-triple (277,1007,1734) confirmed
+  [k=8 D= 1 7/8] BIT-EXACT MATCH: states=11, max_surp=7, edges=11, 0.00s
+  [k=8 D= 2 6/7] BIT-EXACT MATCH: states=25, max_surp=8, edges=26, 0.00s
+  [k=8 D= 7 11/14] BIT-EXACT MATCH: states=593440, max_surp=66, edges=648892, 0.26s
+  [k=8 D= 9 43/56] BIT-EXACT MATCH: states=9212333, max_surp=314, edges=9362914, 6.96s
+  [k=8 D= 8 43/56] BIT-EXACT MATCH: states=26084975, max_surp=314, edges=28721139, 29.68s
+  [k=8 D=11 13/17] BIT-EXACT MATCH: states=11800200, max_surp=98, edges=11824891, 10.76s
+[LINK 4 PASS] World-First k=8 Ladder BIT-EXACT across 50557873 verified edges! Witnesses (44/56->ap8, 43/56->ap10, 42/56->ap14) PASS; 5 negative tampers (d=1,1,3,2; D=7@43/56) REJECTED
+ALL_4_LINKS_SAFE_RUST_VERIFIED_PASS (47.95s)
