@@ -1,0 +1,5 @@
+OBSTRUCTION_CHAIN_RUST_VERIFIER_START
+RUST_LINK1_LASSERRE_N10_PSD N=5..18 max_dim=172 min_ldlt_pivot=467.8405 tamper=REJECTED PASS
+RUST_LINK2_KARINGULA_LOVETT checks=15 groups=5 fields=GF(2,3,5) all_full_N2_flattening_rank=TRUE k3_Z4_collisions=8 PASS
+RUST_LINK6_AE16_DAG nodes=31729 root=(0,0,AF)_WIN=TRUE ap4_leaves=0 pigeon_leaves=26191 enf_moves=23927 av_branches=7802 tamper=REJECTED PASS
+OBSTRUCTION_CHAIN_RUST_VERIFIER_ALL_PASS

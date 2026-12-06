@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarObstructionChain.solve_karingula_lovett_maximal_slice_rank",
+    "PalomarObstructionChain.solve_karingula_lovett_nontrivial_kap",
+    "PalomarObstructionChain.solve_csajbok_nagy_all_m_cyclic_3ap_sat",
+    "PalomarObstructionChain.solve_csajbok_nagy_pow4_exact_sqrt",
+    "PalomarObstructionChain.solve_sabatini_class2_baer_transfer",
+    "PalomarObstructionChain.solve_sabatini_odd_class2_exact_max",
+    "PalomarObstructionChain.nonvacuity_all_three_tracks"
+  ]
+}

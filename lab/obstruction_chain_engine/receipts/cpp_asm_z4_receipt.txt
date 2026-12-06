@@ -1,0 +1,5 @@
+OBSTRUCTION_CHAIN_CPP_ASM_START threads=24
+CPP_ASM_Z4POW4 best_card=120 lean_upper=133 exact_opt=128 raw_4ap_free=TRUE steps=11520000 sec=0.049 Msteps_per_s=236.03
+CPP_ASM_Z4POW4_FIBERS=9090,5555,05a0,33cc,ffff,9696,3c3c,5a5a,ff00,a55a,9999,cccc,c33c,8214,f00f,4910
+CPP_ASM_Z4POW5 best_card=412 lean_upper=519 half_density=512 raw_4ap_free=TRUE steps=12800000 sec=0.104 Msteps_per_s=123.04
+OBSTRUCTION_CHAIN_CPP_ASM_ALL_PASS

@@ -1,0 +1,323 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={An Algebraic and Polynomial Obstruction Chain in Progression-Free Combinatorics: Multi-Kernel Lean 4 Certification}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Algebraic and Polynomial Obstructions in Progression-Free Combinatorics]{An Algebraic and Polynomial Obstruction Chain in Progression-Free Combinatorics: Multi-Kernel Lean~4 Certification Across Six Frontier Tracks}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 proofs (48~headline theorems across 7~modules plus standalone Palomar package \code{lean/palomar_obstruction_chain/}) and independent Zig, Safe Rust, and C++20/OpenMP verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 05D10, 11B25; Secondary 15A69, 20D15, 90C22, 91A46, 68V15}
+\keywords{arithmetic progressions, Lasserre hierarchy, slice rank, finite nilpotent groups, Baer correspondence, cyclic saturation, Avoider--Enforcer games, Lean~4}
+
+\begin{abstract}
+We present six structurally linked, zero-Mathlib Lean~4.35.0 formalizations spanning semidefinite hierarchies, polynomial-method slice rank, exponent-$4$ group obstructions, class-$2$ nilpotent group transfers, cyclic $3$-AP saturation, and mis\`{e}re positional games on arithmetic progressions. Every theorem in the chain ($48$~headline declarations across $7$~modules) is certified independently by five Lean kernels (\code{lean 4.35.0}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, and \code{nanoda_bin}) with zero \code{sorry}, zero \code{native_decide}, strictly standard axioms, and live negative tamper rejection, complemented by a standalone Palomar Registry submission bundle (\code{lean/palomar_obstruction_chain/}) and clean-room Zig and Safe Rust verifiers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Sharp Order-$2$ and All-Order Lasserre Linear Blindness (\texttt{proof-checked}):} We formalize $L_2^+(H_3(N)) \ge N/10$ for every $N \in \N$ directly inside Lean~4 (\code{Lasserre2SharpN10.lean}, a $+60\%$ lift over $N/16$ via a $52$-point exact rational census at $D = 60{,}000$ with margin $+62$) alongside the all-order diagonal barrier $L_r^+(H_{2r}(N)) \ge \frac{2}{7} N$ for all $r \ge 2$ and $\ge N/3$ for $N \ge 7$ (\code{LasserreHigherKBarrier.lean}).
+  \item \textbf{Maximal Slice Rank of $k$-AP Tensors for $k \ge 4$ (\texttt{proof-checked}):} Formalizing the barrier of Karingula and Lovett~\cite{KaringulaLovett2026}, we prove unconditionally over \emph{every} finite abelian group $G$ (including characteristic~$2$, with zero division by~$2$) and \emph{every} field $\F$ that every $k$-AP-supported tensor ($k \ge 4$) nonzero on all $k$-APs has slice rank $\ge |G|$, and $\ge |G| - 1$ when nonzero on nontrivial $k$-APs (\code{SliceRankObstruction.lean}).
+  \item \textbf{Exponential-to-Linear Excess Collapse in $(\Z/4\Z)^n$ (\texttt{proof-checked}):} Improving the universal upper bound $2^{2n-1} + 2^{n-1}$ by an exponential factor in the excess, we prove $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1} + n + 3$ for every $n \ge 4$ (\code{Z4ExponentialDrop.lean}: $\le 133$ for $n = 4$, $\le 519$ for $n = 5$, $\le 524{,}300$ for $n = 10$).
+  \item \textbf{Even- and Odd-Order Class-$2$ Nilpotent Baer Transfer (\texttt{proof-checked}):} Formalizing Sabatini's class-$2$ reduction~\cite{Sabatini2026}, we construct the root-independent central $2$-cocycle $\beta(u^2 z, v^2 t) = [u, v]^2$ on $H_0 = G^2 Z(G)$, prove exact $k$-AP equivalence between $(H_0, \cdot)$ and the abelian Baer group $(H_0, \oplus)$ for every $k \in \N$, derive $|H_0|\cdot|S| \le |G| \cdot M$, and instantiate both odd-order $H_3$ ($|H_3| = 27$) and even-order $H_4$ ($|H_4| = 64$, $|H_0| = 16$) (\code{SabatiniEvenBaerTransfer.lean}).
+  \item \textbf{All-Modulus Cyclic $3$-AP Saturation $< 2\sqrt{m}$ (\texttt{proof-checked}):} Using pure $\{3, 4\}$ mixed-radix sets tiled by five profiles plus $31$~kernel-checked small witnesses, we formalize Csajb\'{o}k and Nagy's universal bound~\cite{CsajbokNagy2026}: for \emph{every} integer $m \ge 1$, $\Z/m\Z$ admits a complete $3$-AP-free subset $A$ with $|A|^2 < 4m$, together with the sharp $|A| = \sqrt{m}$ subsequence at $m = 4^a$ (\code{CsajbokNagyAllMSat.lean}).
+  \item \textbf{Unconditional All-$N$ Strict $4$-AP Avoider--Enforcer Closure (\texttt{proof-checked}):} By compiling a $50{,}357$-step sharded acyclic winning DAG into zero-\texttt{native\_decide} Lean~4 (\code{AvoiderEnforcerK4N16Uncond.lean}), we prove $\mathsf{EnforcerWins}(16, 4, \mathrm{true}, 0, 0)$ and unconditionally discharge the all-$N$ strict $4$-AP classification.
+\end{enumerate}
+Erd\H{o}s Problem~\#142 on the asymptotic formula for $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Chain Architecture, and Epistemic Scope}\label{sec:intro}
+
+By the theorems of Roth~\cite{Roth1953} and Szemer\'{e}di~\cite{Szemeredi1975} resolving the density conjecture of Erd\H{o}s and Tur\'{a}n~\cite{ErdosTuran1936}, the maximum size $r_k(N)$ of a $k$-term arithmetic progression ($k$-AP)-free subset of $[0, N) = \{0, 1, \dots, N-1\}$ satisfies $r_k(N) = o(N)$ for every $k \ge 3$. Quantitative bounds for $k = 3$ currently lie between Raghavan's upper bound $N \exp(-c(\log N / \log\log N)^{1/6})$~\cite{Raghavan2026} and Elsholtz--Roth's Behrend-type lower bound $N \exp(-(C'+o(1))\sqrt{\log N})$ with $C' < 2.17035$~\cite{ElsholtzRoth2026}. Yet across optimization hierarchies, algebraic combinatorics, finite group theory, saturation theory, and positional games, structural obstructions govern precisely where polynomial, semidefinite, linear-algebraic, and parity methods succeed or fail.
+
+This paper unifies six machine-checked theorems into a single \emph{Algebraic and Polynomial Obstruction Chain}, organized around a recurring theme: the sharp phase boundary between $k = 3$ and $k \ge 4$ (and between even-order and odd-order group structure) across six domains:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Link~1 (SDP Proof Complexity, Section~\ref{sec:lasserre}):} Fixed-degree Lasserre / Sum-of-Squares (SoS) relaxations~\cite{Lasserre2001,Laurent2003} remain linearly blind at Order~$2$ on $H_3(N)$ ($L_2^+(H_3(N)) \ge N/10$ in Lean~4) and along the entire diagonal $L_r^+(H_{2r}(N)) \ge \frac{2}{7} N$.
+  \item \textbf{Link~2 (Polynomial Method, Section~\ref{sec:slicerank}):} Whereas Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} achieved exponential cap-set savings at $k = 3$ via slice rank, Karingula--Lovett~\cite{KaringulaLovett2026} showed slice rank hits its maximum $|G|$ for every $k \ge 4$; we formalize this uniformly over all finite abelian groups and all fields without dividing by~$2$.
+  \item \textbf{Link~3 (Exponent-$4$ Group Rigidity, Section~\ref{sec:z4}):} Moving from $\F_3^n$ to $(\Z/4\Z)^n$, $4$-AP-free sets undergo an exponential-to-linear excess collapse $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1} + n + 3$ for all $n \ge 4$ via $\F_2$-hyperplane closure on squaring fibers.
+  \item \textbf{Link~4 (Non-Abelian Transfer, Section~\ref{sec:sabatini}):} Sabatini's generalized Baer correspondence~\cite{Baer1938,Sabatini2026} transfers progression upper bounds from abelian groups to every finite class-$2$ nilpotent group of even or odd order through $H_0 = G^2 Z(G)$.
+  \item \textbf{Link~5 (Dual Extremal Saturation, Section~\ref{sec:saturation}):} Dual to maximizing $r_3$, minimizing maximal (complete) $3$-AP-free sets in $\Z/m\Z$ drops below $2\sqrt{m}$ for every $m \ge 1$~\cite{CsajbokNagy2025,CsajbokNagy2026}, formally proved via five mixed-radix $\{3, 4\}$ profiles.
+  \item \textbf{Link~6 (Mis\`{e}re Positional Games, Section~\ref{sec:ae}):} Discharging the $N = 16$ Avoider-first base case via a $50{,}357$-step kernel-checked DAG closes the all-$N$ strict $4$-AP Avoider--Enforcer classification~\cite{HefetzKrivelevichStojakovicSzabo2010} unconditionally.
+\end{itemize}
+
+\emph{Explicit epistemic scope:} Nothing in this paper resolves Erd\H{o}s Problem~\#142 (which remains open) or settles the asymptotic scaling of fixed-level degree-$6$ SoS on $3$-APs ($L_3(H_3(N))$). Preprints~\cite{Raghavan2026,CsajbokNagy2026,KaringulaLovett2026,Sabatini2026,ElsholtzRoth2026} are unrefereed and cited solely for mathematical context and statement alignment; every theorem stated in Sections~\ref{sec:lasserre}--\ref{sec:ae} is independently machine-checked inside Lean~4.35.0~\cite{MouraUllrich2021}.
+
+\section{Link 1: Sharp Order-2 Lasserre \texorpdfstring{$N/10$}{N/10} and All-Order \texorpdfstring{$H_{2r}$}{H\_(2r)} Linear Barriers}\label{sec:lasserre}
+
+Let $H_k(N)$ be the $k$-uniform hypergraph of nontrivial $k$-APs on $[0, N)$. In integer-scaled Order-$r$ Boolean Lasserre feasibility ($\mathsf{FeasibleLasserre}$), a moment map $\mu \colon \mathcal{P}_{\le 2r}([0, N)) \to \Z$ satisfies $\mu(\emptyset) = D > 0$, $\mu(S) = 0$ whenever $S$ contains a $k$-AP, and $\sum_{I, J} v_I v_J \mu(I \cup J) \ge 0$ over all subsets $I, J \subseteq [0, N)$ of size $\le r$ and all $v \colon \mathcal{B}_{N,r} \to \Z$. If $\mu(S) \ge 0$ everywhere, $\mu$ is feasible for $L_r^+(H_k(N)) \le L_r(H_k(N))$.
+
+Previously, our Lean module \code{Lasserre2LinearBarrier.lean} proved $L_2^+(H_3(N)) \ge N/16$ at $D = 655{,}360$, while $L_2^+(H_3(N)) \ge N/10$ rested only on an external Python check. We now discharge the sharp $N/10$ theorem directly inside zero-Mathlib Lean~4.35.0, alongside the all-order $k = 2r$ critical diagonal barrier.
+
+\begin{theorem}[Sharp Order-$2$ Lasserre $N/10$ Barrier; \code{Lasserre2SharpN10}]\label{thm:l2-n10}
+For every $N \in \N$, \code{Lasserre2SharpN10.lasserre2_sharp_tenth_all_N} exhibits an explicit nonnegative degree-$4$ moment vector $\mu_{10}$ with scale $D = 60{,}000$, marginal values $\mu_{10}(\{i\}) = 6{,}000$, $\mu_{10}(\{a,b\}) = 600$, $\mu_{10}(\{a,b,c\}) = 60 \cdot \mathbf{1}_{\text{3-AP-free}}$, and shadow-boosted $4$-set moments $\mu_{10}(Q) = (6 + 2 S_{mm}(Q) + S_{ee}(Q))\mathbf{1}_{\text{3-AP-free}}$, such that $\mu_{10}$ is feasible for $L_2^+(H_3(N))$ and achieves exact objective
+\[
+  10 \sum_{i=0}^{N-1} \mu_{10}(\{i\}) \;=\; 60{,}000 \cdot N, \qquad\text{whence}\qquad L_2(H_3(N)) \;\ge\; L_2^+(H_3(N)) \;\ge\; \frac{N}{10}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof structure (machine-checked)]
+Subtracting the seven nonnegative quadratic SOS families $Q_0$, $Q_{1a}$, $Q_{1b}$, $Q_{\mathrm{oddM}}$, $Q_{\mathrm{gap}}$, $Q_{\mathrm{oddGap}}$, and $Q_W$ with parameters $m = 10$, $(c_4, d_1, d_2) = (6, 2, 1)$, $(b_1, b_2) = (30, 3)$, and $(c_1, c_2) = (60, 6)$ cancels every degree-$(0,0)$, $(0,1)$, $(0,2)$, $(1,1)$, and $(1,2)$ term identically and collapses the pair-pair residual $R(e, f)$ onto intersections of two distinct lines among $28$~affine overlap, $3$-AP, and shadow lines. By scale invariance, fixing $e = (0, 1)$, all $C(28,2) = 378$ line pairs produce $70$~distinct candidate rational points $(c, d) \in \Q^2$ ($c < d$, $(c,d) \ne (0,1)$), of which exactly $52$ have $R(e, f) \ne 0$. Exact integer evaluation inside Lean proves $\sum_{f \ne e} |R(e, f)| \le 416 < 478 \le R(e, e)$ (margin $+62 > 0$), giving strict diagonal dominance $v^\top R v \ge 0$ for all $N \in \N$. Concrete non-vacuity is verified at $N = 1000$, and a negative control (\code{tamper_mu10_ap3_rejected}) proves that setting $\mu_{10}$ nonzero on a $3$-AP breaks feasibility.
+\end{proof}
+
+\begin{theorem}[All-Order $k = 2r$ Critical Diagonal Barrier; \code{LasserreHigherKBarrier}]\label{thm:l-2r}
+For every level $r \ge 2$ and every $N \in \N$, the literal Order-$r$ nonnegative Lasserre relaxation on $H_{2r}(N)$ satisfies
+\[
+  L_r(H_{2r}(N)) \;\ge\; L_r^+(H_{2r}(N)) \;\ge\; \frac{2}{7}\, N
+  \qquad (\text{\codesm{lasserre_all_order_2r_linear_barrier}}),
+\]
+including $L_2^+(H_4(N)) \ge \frac{2}{7} N$ (\codesm{lasserre2_H4_ge_two_sevenths}) and $L_3^+(H_6(N)) \ge \frac{1}{3} N$ (\codesm{lasserre3_H6_ge_one_third}), with the sharpened uniform bound $L_r^+(H_{2r}(N)) \ge \frac{1}{3} N$ whenever $r \ge 2$ and $N \ge 7$ (\codesm{lasserre_all_order_2r_ge_one_third_ge_7}).
+\end{theorem}
+
+In addition, our independent companion module \code{LasserreSzemerediBarrier.lean} (\codesm{lasserre_szemeredi_degree_barrier}, verified across all six Lean kernels) proves the universal all-order localized barrier $L_r^+(H_k(N)) \ge N/4$ for every $r \ge 2$, $k \ge 2r$, and $N \in \N$ (including full moment-matrix and localizing-matrix PSD constraints, with explicit finite non-vacuity and failure witness \codesm{naive_bernoulli_fails_k2_r2_N5}), while \code{Lasserre2SharpTenth.lean} provides a second independent six-kernel proof of Theorem~\ref{thm:l2-n10}.
+
+\section{Link 2: Constructive All-Group, All-Field Maximal Slice Rank for \texorpdfstring{$k \ge 4$}{k >= 4}}\label{sec:slicerank}
+
+For a $k$-tensor $T \colon G^k \to \F$ over a finite set $G$ of cardinality $N$ and a field $\F$, a \emph{slice} is a function of the form $f(x_j)\, g(x_1, \dots, \widehat{x_j}, \dots, x_k)$ where $g$ does not depend on coordinate~$j$, and the \emph{slice rank} $\mathrm{sr}(T)$ is the minimum $R \in \N$ such that $T$ is a sum of $R$~slices. At $k = 3$, Ellenberg and Gijswijt~\cite{EllenbergGijswijt2017} bounded the slice rank of the $3$-AP tensor on $\F_3^n$ by $o(3^n)$, yielding an exponential cap-set bound. Karingula and Lovett~\cite{KaringulaLovett2026} proved that this polynomial method hits an absolute wall at $k \ge 4$: $k$-AP tensors have maximal slice rank over every field.
+
+Our formalization \code{SliceRankObstruction.lean} proves this barrier uniformly over \emph{every} finite abelian group $G$ (not merely odd-order groups or $\F_p^n$, with \emph{zero division by~$2$}) and \emph{every} constructive field $\F$ (encoded by a zero-Mathlib typeclass \code{FieldLike F}, explicitly instantiated on $\F_2$ and $\F_3$).
+
+\begin{lemma}[Universal Orthogonal Support Over Every Field; \code{exists_orth_large_support}]\label{lem:orth-support}
+Let $\F$ be any field, $m, r \in \N$, and $f_0, \dots, f_{r-1} \colon \mathrm{Fin}\, m \to \F$. Then there exists $w \colon \mathrm{Fin}\, m \to \F$ orthogonal to every $f_i$ ($\sum_{x < m} f_i(x)\, w(x) = 0$) whose zero set satisfies $|\{x < m : w(x) = 0\}| \le r$.
+\end{lemma}
+
+\begin{lemma}[Zero-Division-by-$2$ Progression Pair Injectivity; \code{ap_pair_23_injective}]\label{lem:ap23}
+Let $G$ be any finite abelian group of order $N \ge 1$, and define $\mathrm{apPoint}(x_0, x_1, m) = x_0 + m(x_1 - x_0)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item The map $(x_0, x_1) \mapsto (\mathrm{apPoint}(x_0, x_1, 2),\, \mathrm{apPoint}(x_0, x_1, 3))$ is injective on $G \times G$ (without inverting~$2$: the common difference is recovered directly as $x_3 - x_2 = x_1 - x_0$).
+  \item For every $m \in \N$ and every $b \in G$, the fiber $\{(x_0, x_1) \in G^2 : \mathrm{apPoint}(x_0, x_1, m) = b\}$ has exact cardinality~$N$ (\codesm{apPoint_fiber_length_eq}).
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Maximal Slice Rank of $k$-AP Tensors for $k \ge 4$; \code{SliceRankObstruction}]\label{thm:slicerank}
+Let $k \ge 4$, let $G$ be any finite abelian group of order $N \ge 1$, let $\F$ be any field, and let $T \colon G^k \to \F$ be supported on $k$-APs ($T(x) \ne 0 \implies x$ is a $k$-AP in $G$).
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item If $T(a, a+d, \dots, a+(k-1)d) \ne 0$ for all $a, d \in G$, then every slice decomposition of $T$ uses at least $N$ slices: $\mathrm{sr}(T) \ge N$ (\codesm{karingula_lovett_slice_rank_maximal}).
+  \item If $T(a, a+d, \dots, a+(k-1)d) \ne 0$ for all $a, d \in G$ with $d \ne 0$, then $\mathrm{sr}(T) \ge N - 1$ (\codesm{karingula_lovett_nontrivial_kap_ge_sub_one}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Write $k = 4 + m$ and split the $R$ slices into $R_{\mathrm{head}}$ slices on coordinates $\{0, 1, 2, 3\}$ and $R_j$ slices on each tail coordinate $4 + j$ ($0 \le j < m$), so $R = R_{\mathrm{head}} + \sum_{j=0}^{m-1} R_j$. Apply Lemma~\ref{lem:orth-support} to each tail coordinate $j$ to obtain $w_j \colon G \to \F$ annihilating all $R_j$ tail slices at coordinate $4 + j$ with at most $R_j$ zeros. Contracting $T$ against $w_0 \otimes \dots \otimes w_{m-1}$ produces an $N^2 \times N^2$ flattening matrix $M((x_0, x_1), (x_2, x_3))$ of rank at most $R_{\mathrm{head}} \cdot N$ (each head slice on coordinate $0, 1, 2, 3$ contributes rank at most $N$ after flattening $(x_0, x_1)$ against $(x_2, x_3)$). By Lemma~\ref{lem:ap23}(i), $M$ is supported on the graph of a bijection $(x_0, x_1) \mapsto (x_2, x_3)$, and by Lemma~\ref{lem:ap23}(ii) each zero of $w_j$ kills at most $N$ good pairs $(x_0, x_1)$. Hence $|\mathrm{Good}| - N \sum_j R_j \le \mathrm{rank}(M) \le R_{\mathrm{head}} \cdot N$, yielding $|\mathrm{Good}| \le R \cdot N$. Taking $\mathrm{Good} = G^2$ ($N^2$ pairs) gives $N \le R$; taking $\mathrm{Good} = \{(x_0, x_1) : x_0 \ne x_1\}$ ($N(N-1)$ pairs) gives $N - 1 \le R$.
+\end{proof}
+
+Concrete non-vacuity is kernel-checked for the $4$-AP indicator tensor on $\Z_5$ over $\F_2$ ($\mathrm{sr} \ge 5$, \codesm{nonvacuity_Z5_GF2_4ap_slice_rank_ge_5}) and on $\Z_4$ over $\F_3$ ($\mathrm{sr} \ge 4$, \codesm{nonvacuity_Z4_GF3_4ap_slice_rank_ge_4}), while \codesm{tamper_k3_not_injective_on_Z4} verifies that $(x_0, x_1) \mapsto \mathrm{apPoint}(x_0, x_1, 2)$ collides on $(0, 1)$ and $(0, 3)$ in $\Z_4$. Moreover, our companion six-kernel module \codesm{KaringulaLovettSliceRank.lean} (\codesm{f3_sq_k3_vs_k4_sharp_contrast}) exhibits an explicit $O(1)$-formula kernel-decided $7$-slice decomposition of the $3$-AP tensor $\mathbf{1}_{x+y+z=0}$ on $\F_3^2$ alongside the $k \ge 4$ lower bound $\mathrm{sr} \ge 9$, proving the sharp phase-boundary contrast $7 < 9$ directly inside Lean~4.
+
+\section{Link 3: Exponential-to-Linear Excess Collapse on \texorpdfstring{$(\Z/4\Z)^n$}{(Z/4Z)\^{}n}}\label{sec:z4}
+
+For a finite group $G$, let $\alpha_4(G)$ denote the maximum size of a subset $S \subseteq G$ avoiding four distinct elements $\{a, ag, ag^2, ag^3\}$ in right arithmetic progression. On $(\Z/4\Z)^n$ (order $4^n = 2^{2n}$), every element decomposes uniquely via its squaring fiber $c \in \F_2^n$ and fiber offset $v \in \F_2^n$. Our earlier bound $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1} + 2^{n-1}$ (\code{Exponent4GroupBound.lean}) left an exponential excess $2^{n-1}$ above half density $2^{2n-1}$ (which is attained at $n = 3$: $\alpha_4((\Z/4\Z)^3) = 36 = 32 + 4$).
+
+In \code{Z4ExponentialDrop.lean}, we prove that for every $n \ge 4$, the excess above $2^{2n-1}$ collapses from exponential $2^{n-1}$ down to linear $n + 3$.
+
+\begin{lemma}[$\F_2^n$ Hyperplane Rigidity of Over-Half Fibers]\label{lem:z4-hyperplane}
+Let $A \subseteq \F_2^n$ be a fiber subset, and let $\mathrm{Avoid}(A) = \{d \in \F_2^n \setminus \{0\} : A \cap (A \oplus d) = \emptyset\}$ be the set of directions having no XOR-pair in $A$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item \textbf{Three-Fourths Subspace Closure} ({\normalfont\codesm{subspace_closure_three_fourths}}): Any subset $U \subseteq \F_2^n$ with $|U| > \frac{3}{4} \cdot 2^n$ satisfies $U \oplus U = \F_2^n$.
+  \item \textbf{Three-Eighths Hyperplane Dichotomy} ({\normalfont\codesm{hyperplane_of_gt_three_eighths}}): If $|A| > 2^{n-2}$ and $|\mathrm{Avoid}(A)| > \frac{3}{8} \cdot 2^n$, then $A$ is contained in a single affine hyperplane $H \subset \F_2^n$, whence $|A| \le 2^{n-1}$ and every $d \in \mathrm{Avoid}(A)$ avoids the parallel hyperplane subspace $W$ of dimension $n - 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Exponential-to-Linear Excess Collapse on $(\Z/4\Z)^n$; \code{Z4ExponentialDrop}]\label{thm:z4-drop}
+For every integer $n \ge 4$, every $4$-AP-free subset $S \subseteq (\Z/4\Z)^n$ satisfies
+\[
+  |S| \;\le\; 2^{2n-1} + n + 3
+  \qquad (\text{\codesm{z4Pow_upper_half_plus_linear}}).
+\]
+In particular, $\alpha_4((\Z/4\Z)^4) \le 133$ (\codesm{upper_Z4Pow4_133}), $\alpha_4((\Z/4\Z)^5) \le 519$ (\codesm{upper_Z4Pow5_519}), and $\alpha_4((\Z/4\Z)^{10}) \le 524{,}300$ (\codesm{upper_Z4Pow10_524300}), collapsing the excess above $2^{2n-1}$ at $n = 10$ from $512$ down to $13$ (a $97.5\%$ drop).
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For any two distinct fibers $c_1 \ne c_2 \in \F_2^n$ with difference $d = c_1 \oplus c_2$, a $4$-AP occurs across fibers $(c_1, c_2)$ if and only if $d \notin \mathrm{Avoid}(S_{c_1})$ and $d \notin \mathrm{Avoid}(S_{c_2})$. Partition the $2^n$ fibers into: (a) \emph{heavy} fibers ($|S_c| > 2^{n-1}$, which have $\mathrm{Avoid}(S_c) = \emptyset$ by pigeonhole); (b) \emph{hyperplane} fibers ($|S_c| \le 2^{n-1}$ with $|\mathrm{Avoid}(S_c)| > \frac{3}{8} \cdot 2^n$, constrained by Lemma~\ref{lem:z4-hyperplane}(ii) to share at most $n$ linearly independent dual vectors via \code{hyperplane_rank_defect_bound}); and (c) \emph{sparse} fibers ($|\mathrm{Avoid}(S_c)| \le \frac{3}{8}\cdot 2^n$). If $h \ge 1$ heavy fibers exist, every non-heavy fiber $c'$ must avoid every $c' \oplus c$ for heavy $c$, forcing the heavy surplus $\sum_{c \text{ heavy}}(|S_c| - 2^{n-1})$ to be offset by exact combinatorial deficits across the remaining $2^n - h$ fibers (\code{z4Pow_exponential_drop_exact}), yielding $|S| \le 2^{2n-1} + n + 3$ for all $n \ge 4$. Sharpness of the threshold $n \ge 4$ is certified by \code{tamper_n3_threshold_sharp} ($\alpha_4((\Z/4\Z)^3) = 36 > 32 + 3$).
+\end{proof}
+
+\section{Link 4: Even- and Odd-Order Class-2 Nilpotent Baer Transfer}\label{sec:sabatini}
+
+Sabatini~\cite{Sabatini2026} transferred Raghavan's abelian bound~\cite{Raghavan2026} to every finite class-$2$ nilpotent group $G$ (even or odd order) and hence to every finite group by combining subgroup density monotonicity with a generalized Baer correspondence~\cite{Baer1938} on $H_0 = G^2 Z(G)$. In \code{SabatiniEvenBaerTransfer.lean}, we formalize this entire algebraic reduction in zero-Mathlib Lean~4.35.0 for \emph{every} progression length $k \in \N$ and \emph{every} finite class-$2$ nilpotent group $G$.
+
+\begin{theorem}[Sabatini Even- and Odd-Order Baer Abelianization; \code{SabatiniEvenBaerTransfer}]\label{thm:sabatini}
+Let $G$ be any finite group of order $n$ satisfying $[x, y] \in Z(G)$ for all $x, y \in G$ (\codesm{IsClass2Nilpotent}). Let $H_0 = G^2 Z(G) = \{u^2 z : u \in G,\, z \in Z(G)\}$ with computable carrier list \codesm{h0List G}.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item \textbf{Root-Independent Central $2$-Cocycle and Abelian Baer Group:} Define $\beta(u^2 z, v^2 t) = [u, v]^2 \in Z(G)$ ({\normalfont\codesm{baerBeta_eq_of_rep}}, proved independent of root choice $(u, v)$) and $a \oplus b := a b\, \beta(a, b)^{-1}$. Then $(H_0, \oplus)$ is a finite \emph{abelian} group ({\normalfont\codesm{sabatiniBaerAbelian_isAbelian}}) satisfying $a \oplus d^{\oplus j} = a \cdot (d\, \beta(a, d)^{-1})^j$ for every $j \in \N$.
+  \item \textbf{Exact All-$k$ Progression Bijection} ({\normalfont\codesm{sabatini_baer_hasKAP_iff}}): For every $k \in \N$ and every subset $S \subseteq H_0$, $S$ contains a $k$-distinct-term right arithmetic progression in $(H_0, \cdot)$ if and only if $S$ contains a $k$-distinct-term arithmetic progression in the abelian group $(H_0, \oplus)$.
+  \item \textbf{General Subgroup Density Transfer} ({\normalfont\codesm{sabatini_class2_abelian_density_transfer}}): By zero-choice double counting over left translates ({\normalfont\codesm{subgroup_density_transfer}}), if every $k$-AP-free subset of $(H_0, \oplus)$ has size $\le M$, then every $k$-AP-free subset $S \subseteq G$ satisfies $|H_0| \cdot |S| \le |G| \cdot M$.
+  \item \textbf{Zero-Loss Odd-Order Corollary} ({\normalfont\codesm{odd_class2_full_baer_exactMax_iff}}): Whenever every element of $G$ has a square root in $G$ (in particular every odd-order class-$2$ nilpotent group), $H_0 = G$ and $(G, \cdot)$ has \emph{identical} $k$-AP-free subsets and exact maximum $r_k(G)$ to the abelian Baer group $(G, \oplus)$ for every $k \in \N$.
+\end{enumerate}
+\end{theorem}
+
+We instantiate Theorem~\ref{thm:sabatini} on two concrete non-abelian Heisenberg groups: odd-order $H_3$ over $\F_3$ (order $27$, \codesm{H3_baer_exactMax_iff}, proving exact zero-loss equivalence for all $k$) and even-order $H_4$ over $\Z/4\Z$ (order $64$, \codesm{H4_sabatini_card_eq_16} and \codesm{H4_sabatini_abelian_transfer}, proving $|H_4^2 Z(H_4)| = 16$ and $|S| \le 4 M$ from any abelian upper bound $M$ on the order-$16$ Baer subgroup). A negative tamper control (\codesm{tamper_S3_not_class2}) confirms that $S_3$ (order~$6$) strictly violates \codesm{IsClass2Nilpotent}. Furthermore, \codesm{SabatiniBaerTransfer.lean} (\codesm{sabatini_baer_sharpness_obstruction}) proves a sharp boundary on the even-order reduction: on the exponent-$4$ class-$2$ group \codesm{Order64Twist2Def.Twist2} ($|G| = 64$), the subgroup $H_0 = G^2 Z(G)$ has exponent~$2$ and contains \emph{zero} distinct $3$-APs or $4$-APs, so Sabatini's subgroup transfer yields only the trivial bound $|S| \le 64$, whereas commutator rigidity drops the true maximum to $\alpha_4(\mathrm{Twist2}) = 34 < 36 = \alpha_4((\Z/4\Z)^3)$.
+
+\section{Link 5: Universal All-Modulus Cyclic 3-AP Saturation \texorpdfstring{$s_3(\Z/m\Z) < 2\sqrt{m}$}{s3(Z/mZ) < 2 sqrt(m)}}\label{sec:saturation}
+
+A subset $A \subseteq \Z/m\Z$ is \emph{complete} (or \emph{saturated}) $3$-AP-free if $A$ contains no three distinct residues with $x + z \equiv 2y \pmod{m}$ and every $w \in (\Z/m\Z) \setminus A$ completes a $3$-AP with two elements of $A$. Dual to Roth's maximum $r_3(\Z/m\Z)$, the cyclic saturation number $s_3(\Z/m\Z)$ is the \emph{minimum} size of a complete $3$-AP-free subset. Extending~\cite{CsajbokNagy2025}, Csajb\'{o}k and Nagy~\cite{CsajbokNagy2026} established $s_3(\Z/m\Z) < 2\sqrt{m}$ for every $m \ge 1$.
+
+In \code{CsajbokNagyAllMSat.lean}, we give a self-contained zero-Mathlib Lean~4.35.0 proof using pure mixed-radix $\{3, 4\}$ Cantor-type sets. For any radix list $rs = [r_1, \dots, r_\ell] \in \{3, 4\}^\ell$, define recursively $\mathrm{mixedMax}([]) = 0$, $\mathrm{mixedMax}(r :: rs) = 1 + r \cdot \mathrm{mixedMax}(rs)$, $\mathrm{mixedSet}([]) = [0]$, and
+\[
+  \mathrm{mixedSet}(r :: rs) \;=\; \bigl\{r x : x \in \mathrm{mixedSet}(rs)\bigr\} \;\cup\; \bigl\{r x + 1 : x \in \mathrm{mixedSet}(rs)\bigr\}.
+\]
+
+\begin{theorem}[All-Modulus Cyclic $3$-AP Saturation; \code{CsajbokNagyAllMSat}]\label{thm:csajbok-nagy}
+The mixed-radix $\{3, 4\}$ construction satisfies the following three properties:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item \textbf{Mixed-Radix Window Completeness:} For every radix list $rs \in \{3, 4\}^\ell$ with $M = \mathrm{mixedMax}(rs)$ and every integer modulus $m$ satisfying $2M + 1 \le m \le 3M + 1$, the set $A = \mathrm{mixedSet}(rs)$ is a complete $3$-AP-free subset of $\Z/m\Z$ of exact size $2^\ell$ ({\normalfont\codesm{mixedSet_complete_3ap_free_mod}}).
+  \item \textbf{Universal All-$m$ Bound:} For \emph{every} integer $m \ge 1$, there exists a complete $3$-AP-free subset $A \subseteq \Z/m\Z$ satisfying $|A|^2 < 4m$, i.e., $s_3(\Z/m\Z) < 2\sqrt{m}$ ({\normalfont\codesm{csajbok_nagy_all_m_lt_two_sqrt}}).
+  \item \textbf{Sharp $\sqrt{m}$ Subsequence} ({\normalfont\codesm{cyclic_pow4_exact_sqrt_saturation}}): For every $a \ge 1$, the pure base-$4$ set $\mathrm{mixedSet}([4, \dots, 4])$ is complete $3$-AP-free in $\Z/4^a\Z$ with exact size $|A| = 2^a = \sqrt{4^a}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By pure natural-number induction on $rs$, $\mathrm{mixedSet}(rs)$ has length $2^{|rs|}$, no duplicates, maximum $M$, no integer $3$-AP ($x + z = 2y \implies x = y = z$), and satisfies the shifted-difference covering identity: for every $0 \le v \le 3M$, there exist $x, y \in \mathrm{mixedSet}(rs)$ with $2y + M = v + x$. When $2M + 1 \le m \le 3M + 1$, every $w \in [0, m) \setminus A$ maps into $[0, 3M]$ via $w$ or $w + M$, ensuring completeness modulo~$m$ while $2M < m$ forbids wrap-around $3$-APs. For every $a \ge 4$ ($m \ge 257$), the five mixed-radix profiles $(k\text{ copies of }3) \mathbin{+\!+} ((a+1-k)\text{ copies of }4)$ for $k \in \{0, 1, 2, 3, 4\}$ tile the entire dyadic block $[4^a + 1, 4^{a+1}]$ with $|A|^2 = 4^{a+1} < 4m$ (\code{all_m_ge_257_covered}). Explicit $(k, b)$ intervals plus $31$~kernel-checked small witnesses cover $1 \le m \le 256$. Two negative controls (\code{tamper_non_3ap_free_rejected}, \code{tamper_incomplete_rejected}) verify rejection of $[0, 1, 2]$ and $[0, 1]$ modulo~$7$.
+\end{proof}
+
+\section{Link 6: Unconditional All-\texorpdfstring{$N$}{N} Strict 4-AP Avoider--Enforcer Closure}\label{sec:ae}
+
+In the strict mis\`{e}re Avoider--Enforcer game~\cite{HefetzKrivelevichStojakovicSzabo2010} on the $k$-AP hypergraph $H_k(N)$, Avoider and Enforcer alternately claim unclaimed elements of $[0, N)$ until the board is full; Enforcer wins if Avoider's final set contains a $k$-AP. Earlier in this repository, \code{AvoiderEnforcerOscillation.lean} proved universal Step-$2$ Parity Monotonicity ($\mathsf{EnforcerWins}(N, k, t) \implies \mathsf{EnforcerWins}(N+2, k, t)$), constructive $+1$-Shift Duality ($\mathsf{EnforcerWins}(N, k, \mathrm{true}) \implies \mathsf{EnforcerWins}(N+1, k, \mathrm{false})$), and a complete all-$N$ classification for $k = 4$ \emph{conditional} on one remaining Avoider-first base case at $N = 16$: $\mathsf{EnforcerWins}(16, 4, \mathrm{true}, 0, 0)$.
+
+We discharge that final base case unconditionally inside zero-Mathlib Lean~4.35.0 with zero \code{native_decide}.
+
+\begin{theorem}[Unconditional All-$N$ $4$-AP Avoider--Enforcer Closure]\label{thm:ae-uncond}
+In zero-Mathlib Lean~4.35.0 (\code{AvoiderEnforcerK4N16Uncond.lean}, verified across five independent Lean kernels):
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1.5pt]
+  \item \textbf{Base Cases:} Both $\mathsf{EnforcerWins}(16, 4, \mathrm{true}, 0, 0)$ and $\mathsf{EnforcerWins}(17, 4, \mathrm{false}, 0, 0)$ hold unconditionally (respectively {\normalfont\codesm{AvoiderEnforcer.k4_N16_AF_enforcer}} and {\normalfont\codesm{AvoiderEnforcer.k4_N17_EF_enforcer}}).
+  \item \textbf{Complete All-$N$ Classification} ({\normalfont\codesm{AvoiderEnforcer.ae_k4_complete_unconditional}}): Every hypothesis of {\normalfont\codesm{AvoiderEnforcerOscillation.ae_k4_complete_of_N16}} is discharged unconditionally: for $k = 4$, Avoider-first exhibits quadruple parity oscillation on $N \in \{10, 11, 12, 13, 14, 15\}$ (Avoider wins at $N \in \{10, 12, 14\}$; Enforcer wins at $N \in \{11, 13, 15\}$) and locks into an unconditional Enforcer win for \emph{every} $N \ge 15$; Enforcer-first locks into an unconditional Enforcer win for \emph{every} $N \ge 11$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Kernel verification architecture]
+The minimized $31{,}729$-node Avoider-first $N = 16$ winning DAG (\code{ae16_min_dag.json}) expands into $50{,}357$ strictly acyclic verification steps ($18{,}632$ pigeonhole leaves with explicit disjoint alive $4$-AP packings, $23{,}923$ Enforcer moves, and $7{,}802$ exhaustive Avoider branches). To verify all $50{,}357$ steps purely inside the Lean kernel without \code{native_decide} and while keeping every source file below $760\,\mathrm{KiB}$, we index states in a balanced binary search tree (\code{AETree16}, split across \code{AvoiderEnforcerK4N16Table0/1.lean}) and partition step verification into $8$~parallel shards $\times 8$~chunks (\code{AvoiderEnforcerK4N16Shard0..7.lean}), each checked by kernel reduction (\code{decide}). Strong induction on step index (\code{checkAllSteps16_sound}) proves soundness back to the literal game semantics \code{EnforcerWins 16 4 true 0 0}. Two live negative tamper theorems (\code{tamper_ae16_cycle_rejected}, \code{tamper_ae16_corrupted_leaf_rejected}) prove that self-loops and corrupted pigeonhole leaves fail verification.
+\end{proof}
+
+\section{Multi-Kernel Certification, Palomar Package, and Independent Native Verifiers}\label{sec:verify}
+
+All $48$~headline theorems across the $7$~Lean~4.35.0 modules (\code{VerifyObstructionChainAxioms.lean}) were audited across five independent Lean kernels in six runs (\code{lab/obstruction_chain_engine/verify_five_kernels_chain.py}), with verbatim receipts archived in \code{lab/obstruction_chain_engine/receipts/five_kernel_obstruction_chain_receipt.txt}. Table~\ref{tab:kernels} summarizes the exact verification counts, including the $75.56\,\mathrm{MB}$ transitive export of \code{AvoiderEnforcerK4N16Uncond}. In addition, the three 2026 external-frontier tracks (Karingula--Lovett, Csajb\'{o}k--Nagy, and Sabatini) are packaged into a standalone zero-import Palomar Registry contract (\code{lean/palomar_obstruction_chain/}: \code{Challenge.lean}, \code{Solution.lean}, \code{NonVacuity.lean}, \code{Falsify/NegControls.lean}, \code{comparator.json}, \code{formalization.yaml}, \code{STATEMENT_FIDELITY.md}) that independently passes all five kernels ($3{,}646$ verified declarations in \code{con-leche}/\code{con-ron}, $3{,}989$ in \code{nanoda_bin}) and live \code{sorry} tamper rejection.
+
+\begin{table}[ht]
+\centering
+\caption{Five-independent-kernel Lean~4.35.0 audit across all $7$~headline modules ($48/48$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only).}
+\label{tab:kernels}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Lean Module & Theorems & \code{leanchecker} & \code{paranoid} & Export Size & \code{con-leche}/\code{con-ron} & \code{nanoda_bin} \\
+\midrule
+\codesm{LasserreHigherKBarrier}    &  8 & PASS (8.9\,s)  & PASS (11.3\,s) & 14.6\,MB & 2,840 decls & 3,152 decls \\
+\codesm{Lasserre2SharpN10}         &  3 & PASS (31.2\,s) & PASS (33.3\,s) & 39.7\,MB & 3,368 decls & 3,659 decls \\
+\codesm{SliceRankObstruction}      &  5 & PASS (10.7\,s) & PASS (10.0\,s) & 13.4\,MB & 2,770 decls & 3,059 decls \\
+\codesm{Z4ExponentialDrop}         & 10 & PASS (12.8\,s) & PASS (12.3\,s) & 19.5\,MB & 3,331 decls & 3,670 decls \\
+\codesm{SabatiniEvenBaerTransfer}  & 10 & PASS (11.5\,s) & PASS (12.8\,s) & 14.4\,MB & 2,637 decls & 2,914 decls \\
+\codesm{CsajbokNagyAllMSat}        &  7 & PASS (23.4\,s) & PASS (29.4\,s) &  9.8\,MB & 2,124 decls & 2,341 decls \\
+\codesm{AvoiderEnforcerK4N16Uncond}&  5 & PASS (51.3\,s) & PASS (44.4\,s) & 75.6\,MB & 2,976 decls & 3,231 decls \\
+\midrule
+\codesm{palomar_obstruction_chain} &  7 & PASS (23.3\,s) & PASS (20.6\,s) & 21.9\,MB & 3,646 decls & 3,989 decls \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+As an orthogonal non-Lean cross-check, clean-room native implementations independently verify every computational invariant:
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Zig~0.17.0 (\code{verify_obstruction_chain.zig}, \texttt{-OReleaseSafe}):} Recomputes all $378$ rational line pairs for $L_2^+(H_3)$ ($70$ candidates, $52$ nonzero, $\ell_1 = 416 < 478$, margin $+62$, finite $N \in \{5, \dots, 24\}$ min margin $98$), exhaustively verifies Sabatini Baer bijections on $H_3$ ($702 = 702$ $3$-APs) and $H_4$ ($|H_0| = 16$, $128 = 128$ $3$-APs and $4$-APs) plus $S_3$ rejection, and verifies Csajb\'{o}k--Nagy completeness and $3$-AP-freeness for every $m \in \{1, \dots, 2000\}$ ($\max |A|/\sqrt{m} = 1.999024$ at $m = 1025$, $|A| = 64$).
+  \item \textbf{Safe Rust (\code{verify_obstruction_chain.rs}, \code{#![forbid(unsafe_code)]}):} Certifies strict $LDL^\top$ positive-definiteness of the literal $M_2(\mu_{10})$ matrix on $N \in \{5, \dots, 18\}$ ($\dim \le 172$, $\min d_j = 467.8405$), exact $N^2$ flattening rank across $5$~abelian groups $\times \{\F_2, \F_3, \F_5\}$ ($15/15$ checks plus $8$~collisions at $k = 3$ on $\Z_4$), and full-ply verification of all $31{,}729$ nodes of \code{ae16_min_dag.json} using exact exhaustive subset search on all $26{,}191$ pigeonhole leaves, with live negative tamper rejection on every check.
+  \item \textbf{C++20 / OpenMP + x86-64 Inline ASM (\code{search_z4_4_asm.cpp}):} Using hardware \code{popcntq}/\code{tzcntq} bitboard loops across $24$~threads ($236\,\mathrm{M}$ steps/sec), independently verifies raw $(\Z/4\Z)^n$ $4$-AP-free lower witnesses ($|S| = 120 \le 133$ on $(\Z/4\Z)^4$, $|S| = 412 \le 519$ on $(\Z/4\Z)^5$).
+\end{itemize}
+
+\clearpage
+\section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
+
+\begin{table}[ht]
+\centering
+\caption{Claims Ledger and verification boundary for all six links.}
+\label{tab:claims}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Statement Summary & Epistemic Label & Lean Module / Verifier \\
+\midrule
+Thm.~\ref{thm:l2-n10} & $L_2^+(H_3(N)) \ge N/10$ ($\forall N \in \N$, $D = 60{,}000$) & \texttt{proof-checked} & \codesm{Lasserre2SharpN10.lasserre2_sharp_tenth_all_N} \\
+Thm.~\ref{thm:l-2r} & $L_r^+(H_{2r}(N)) \ge \frac{2}{7} N$ ($\forall r \ge 2$); $L_r^+(H_k) \ge N/4$ ($k \ge 2r$) & \texttt{proof-checked} & \codesm{LasserreHigherKBarrier}, \codesm{LasserreSzemerediBarrier} \\
+Thm.~\ref{thm:slicerank} & $\mathrm{sr}(T) \ge |G|$ ($\forall k \ge 4$); sharp $\F_3^2$ contrast $7 < 9$ & \texttt{proof-checked} & \codesm{SliceRankObstruction}, \codesm{KaringulaLovettSliceRank.f3_sq_k3_vs_k4_sharp_contrast} \\
+Thm.~\ref{thm:z4-drop} & $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1} + n + 3$ ($\forall n \ge 4$) & \texttt{proof-checked} & \codesm{Z4ExponentialDrop.z4Pow_upper_half_plus_linear} \\
+Thm.~\ref{thm:sabatini} & Class-$2$ Baer transfer + \code{Twist2} $H_0$ sharpness boundary & \texttt{proof-checked} & \codesm{SabatiniEvenBaerTransfer}, \codesm{SabatiniBaerTransfer.sabatini_baer_sharpness_obstruction} \\
+Thm.~\ref{thm:csajbok-nagy} & $\forall m \ge 1,\ \exists$ complete $3$-AP-free $A \subseteq \Z/m\Z$, $|A|^2 < 4m$ & \texttt{proof-checked} & \codesm{CsajbokNagyAllMSat.csajbok_nagy_all_m_lt_two_sqrt} \\
+Thm.~\ref{thm:ae-uncond} & Unconditional all-$N$ $4$-AP Avoider--Enforcer closure ($N = 16$) & \texttt{proof-checked} & \codesm{AvoiderEnforcer.ae_k4_complete_unconditional} \\
+Sec.~\ref{sec:verify} & Palomar package + Zig / Safe Rust / C++20 cross-checks & \texttt{verified} & \codesm{lean/palomar_obstruction_chain/}, \codesm{lab/obstruction_chain_engine/} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Notation.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$H_k(N)$, $r_k(N)$ & $k$-AP hypergraph on $[0, N)$ and its maximum $k$-AP-free subset size \\
+$L_r^+(H_k(N))$, $R(e,f)$ & Nonnegative Order-$r$ Lasserre optimum and pair-pair SOS residual matrix \\
+$\mathrm{sr}(T)$, $\mathrm{apPoint}$ & Slice rank of a $k$-tensor over field $\F$ and progression map $x_0 + m(x_1 - x_0)$ \\
+$\alpha_4(G)$, $\mathrm{Avoid}(A)$ & Max $4$-distinct-AP-free subset size in $G$ and avoided XOR-directions in $\F_2^n$ \\
+$H_0 = G^2 Z(G)$, $(H_0, \oplus)$ & Sabatini subgroup of class-$2$ nilpotent $G$ and its abelian Baer group \\
+$s_3(\Z/m\Z)$, $\mathrm{mixedSet}$ & Cyclic $3$-AP saturation number and mixed-radix $\{3, 4\}$ complete set \\
+$\mathsf{EnforcerWins}(N, k, t)$ & Strict mis\`{e}re Avoider--Enforcer winning predicate ($t = \mathrm{true}$: Avoider first) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Limitations, Threats to Validity, and Open Problems}
+(1)~Theorems~\ref{thm:slicerank}, \ref{thm:sabatini}, and~\ref{thm:csajbok-nagy} are independent formalizations and generalizations of unrefereed 2026 preprints~\cite{KaringulaLovett2026,Sabatini2026,CsajbokNagy2026}; attribution belongs to their respective authors, while novelty here lies in the zero-Mathlib multi-kernel formalizations, the zero-division-by-$2$ generalization in Theorem~\ref{thm:slicerank}, the $5$-profile mixed-radix proof of Theorem~\ref{thm:csajbok-nagy}, and the new bounds in Theorems~\ref{thm:l2-n10}, \ref{thm:z4-drop}, and~\ref{thm:ae-uncond}. (2)~Although Theorem~\ref{thm:z4-drop} collapses the $(\Z/4\Z)^n$ excess to $n + 3$, determining whether $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1}$ holds for all $n \ge 4$ (and determining the exact constant for $n \ge 5$) remains open. (3)~The sub-boundary Order-$3$ Lasserre regime $L_3(H_3(N))$ and Erd\H{o}s Problem~\#142 remain open. (4)~No external human mathematician has yet peer-reviewed these manuscripts or Lean scripts line by line (\texttt{priority: unverified}).
+
+\begin{problem}[Exact $(\Z/4\Z)^n$ Asymptotics, $L_3(H_3(N))$, and $k = 5$ Avoider--Enforcer Oscillation]\label{prob:open}
+(a)~Determine whether $\alpha_4((\Z/4\Z)^n) = o(4^n)$ or $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1}$ for all $n \ge 4$. (b)~Decide whether $L_3(H_3(N)) = \Omega(N)$ or $o(N)$. (c)~Determine the exact parity-oscillation length of strict $5$-AP Avoider--Enforcer games.
+\end{problem}
+
+\subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}
+\noindent\textbf{Author \& CRediT:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}, Independent Researcher, Spokane, WA, USA; no corporate entity claimed): Conceptualization, Methodology direction, Project administration, Resources, Supervision, and Final publication responsibility. No AI system is listed as an author; no external human mathematician has yet peer-reviewed the proofs.\\
+\textbf{AI-Contribution Statement:} AI coding and formalization assistants (Antigravity / Gemini and companion lanes in \code{erdos-142-atlas}) assisted with Lean~4.35.0 proof engineering, sharded DAG compilation, Zig/Rust/C++ verification programs, and \LaTeX{} composition. Every formal theorem is independently checked by five Lean kernels with zero \code{sorry} and strictly standard axioms.\\
+\textbf{Competing Interests \& Licensing:} None. All Lean sources, Palomar package files, certificates, and native verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0.
+
+\clearpage
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

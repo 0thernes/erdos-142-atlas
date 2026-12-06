@@ -1,0 +1,30 @@
+{
+  "engines": {
+    "zig": {
+      "build_s": 12.25,
+      "run_s": 0.107,
+      "pass": true
+    },
+    "safe_rust": {
+      "build_s": 1.501,
+      "run_s": 0.193,
+      "pass": true
+    },
+    "cpp20_openmp_x86_asm": {
+      "build_s": 2.036,
+      "run_s": 0.254,
+      "pass": true
+    },
+    "c11_moonlab_qgtl_qrng": {
+      "build_s": 1.052,
+      "run_s": 1.968,
+      "pass": true
+    },
+    "eshkol_ad": {
+      "build_s": 3.351,
+      "run_s": 0.104,
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

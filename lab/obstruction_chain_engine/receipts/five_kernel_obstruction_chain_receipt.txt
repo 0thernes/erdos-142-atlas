@@ -1,0 +1,90 @@
+=== ERDOS-142 6-LINK OBSTRUCTION CHAIN: 5-INDEPENDENT-KERNEL / 6-RUN AUDIT ===
+Modules (7): LasserreHigherKBarrier, Lasserre2SharpN10, SliceRankObstruction, Z4ExponentialDrop, SabatiniEvenBaerTransfer, CsajbokNagyAllMSat, AvoiderEnforcerK4N16Uncond
+Headline Theorems Audited: 48
+[1/6] lake build (7 modules): exit=0 (0.47s)
+[2/6] #print axioms (48/48 theorems): exit=0 (1.68s)
+  'LasserreHigherKBarrier.lasserre_all_order_2r_linear_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreHigherKBarrier.lasserre2_H4_ge_two_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreHigherKBarrier.lasserre3_H6_ge_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreHigherKBarrier.lasserre_all_order_2r_ge_one_third_ge_7' depends on axioms: [propext,
+  'LasserreHigherKBarrier.lasserre2_H4_nonvacuity_N7' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreHigherKBarrier.tamper_4ap_vanishes' does not depend on any axioms
+  'LasserreHigherKBarrier.tamper_6ap_vanishes' does not depend on any axioms
+  'LasserreHigherKBarrier.tamper_H4_partner_count_N7' depends on axioms: [propext, Quot.sound]
+  'Lasserre2SharpN10.lasserre2_sharp_tenth_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpN10.lasserre2_sharp_tenth_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre2SharpN10.tamper_mu10_ap3_rejected' depends on axioms: [propext, Quot.sound]
+  'SliceRankObstruction.karingula_lovett_slice_rank_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SliceRankObstruction.karingula_lovett_nontrivial_kap_ge_sub_one' depends on axioms: [propext,
+  'SliceRankObstruction.nonvacuity_Z5_GF2_4ap_slice_rank_ge_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SliceRankObstruction.nonvacuity_Z4_GF3_4ap_slice_rank_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SliceRankObstruction.tamper_k3_not_injective_on_Z4' depends on axioms: [propext, Quot.sound]
+  'Z4ExponentialDrop.subspace_closure_three_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.subspace_four_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.hyperplane_of_gt_three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.hyperplane_rank_defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.z4Pow_exponential_drop_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.z4Pow_upper_half_plus_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.upper_Z4Pow4_133' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.upper_Z4Pow5_519' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.upper_Z4Pow10_524300' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Z4ExponentialDrop.tamper_n3_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.subgroup_density_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.subgroup_upper_bound_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.sabatini_baer_hasKAP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.sabatini_class2_abelian_density_transfer' depends on axioms: [propext,
+  'SabatiniEvenBaerTransfer.sabatiniBaerAbelian_isAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.odd_class2_full_baer_exactMax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.H3_baer_exactMax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.H4_sabatini_card_eq_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.H4_sabatini_abelian_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SabatiniEvenBaerTransfer.tamper_S3_not_class2' depends on axioms: [propext, Quot.sound]
+  'CsajbokNagyAllMSat.mixedSet_complete_3ap_free_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyAllMSat.all_m_ge_257_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyAllMSat.csajbok_nagy_all_m_lt_two_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyAllMSat.cyclic_pow4_exact_sqrt_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyAllMSat.nonvacuity_m1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CsajbokNagyAllMSat.tamper_non_3ap_free_rejected' does not depend on any axioms
+  'CsajbokNagyAllMSat.tamper_incomplete_rejected' does not depend on any axioms
+  'AvoiderEnforcer.k4_N16_AF_enforcer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcer.k4_N17_EF_enforcer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcer.ae_k4_complete_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'AvoiderEnforcer.tamper_ae16_cycle_rejected' depends on axioms: [propext]
+  'AvoiderEnforcer.tamper_ae16_corrupted_leaf_rejected' depends on axioms: [propext]
+[3/6] leanchecker LasserreHigherKBarrier: exit=0 (8.88s)
+[4/6] leanchecker-paranoid LasserreHigherKBarrier: exit=0 (11.26s)
+[5a/6] con-leche --verified LasserreHigherKBarrier (14,616,668 B): exit=0 (2.77s) con-leche: accepted 2840 declarations (--verified)
+[5b/6] con-ron --verified LasserreHigherKBarrier: exit=0 (1.80s) con-ron: accepted 2840 declarations (--verified)
+[5c/6] nanoda_bin LasserreHigherKBarrier: exit=0 (3.78s) Checked 3152 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Lasserre2SharpN10: exit=0 (31.22s)
+[4/6] leanchecker-paranoid Lasserre2SharpN10: exit=0 (33.25s)
+[5a/6] con-leche --verified Lasserre2SharpN10 (39,699,967 B): exit=0 (9.94s) con-leche: accepted 3368 declarations (--verified)
+[5b/6] con-ron --verified Lasserre2SharpN10: exit=0 (4.53s) con-ron: accepted 3368 declarations (--verified)
+[5c/6] nanoda_bin Lasserre2SharpN10: exit=0 (33.91s) Checked 3659 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker SliceRankObstruction: exit=0 (10.66s)
+[4/6] leanchecker-paranoid SliceRankObstruction: exit=0 (10.04s)
+[5a/6] con-leche --verified SliceRankObstruction (13,395,265 B): exit=0 (1.64s) con-leche: accepted 2770 declarations (--verified)
+[5b/6] con-ron --verified SliceRankObstruction: exit=0 (1.33s) con-ron: accepted 2770 declarations (--verified)
+[5c/6] nanoda_bin SliceRankObstruction: exit=0 (2.01s) Checked 3059 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker Z4ExponentialDrop: exit=0 (12.78s)
+[4/6] leanchecker-paranoid Z4ExponentialDrop: exit=0 (12.27s)
+[5a/6] con-leche --verified Z4ExponentialDrop (19,527,520 B): exit=0 (6.88s) con-leche: accepted 3331 declarations (--verified)
+[5b/6] con-ron --verified Z4ExponentialDrop: exit=0 (3.26s) con-ron: accepted 3331 declarations (--verified)
+[5c/6] nanoda_bin Z4ExponentialDrop: exit=0 (9.37s) Checked 3670 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker SabatiniEvenBaerTransfer: exit=0 (11.54s)
+[4/6] leanchecker-paranoid SabatiniEvenBaerTransfer: exit=0 (12.81s)
+[5a/6] con-leche --verified SabatiniEvenBaerTransfer (14,434,199 B): exit=0 (2.40s) con-leche: accepted 2637 declarations (--verified)
+[5b/6] con-ron --verified SabatiniEvenBaerTransfer: exit=0 (1.59s) con-ron: accepted 2637 declarations (--verified)
+[5c/6] nanoda_bin SabatiniEvenBaerTransfer: exit=0 (4.38s) Checked 2914 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker CsajbokNagyAllMSat: exit=0 (23.39s)
+[4/6] leanchecker-paranoid CsajbokNagyAllMSat: exit=0 (29.37s)
+[5a/6] con-leche --verified CsajbokNagyAllMSat (9,760,783 B): exit=0 (24.96s) con-leche: accepted 2124 declarations (--verified)
+[5b/6] con-ron --verified CsajbokNagyAllMSat: exit=0 (12.33s) con-ron: accepted 2124 declarations (--verified)
+[5c/6] nanoda_bin CsajbokNagyAllMSat: exit=0 (15.35s) Checked 2341 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[3/6] leanchecker AvoiderEnforcerK4N16Uncond: exit=0 (51.29s)
+[4/6] leanchecker-paranoid AvoiderEnforcerK4N16Uncond: exit=0 (44.40s)
+[5a/6] con-leche --verified AvoiderEnforcerK4N16Uncond (75,560,594 B): exit=0 (260.61s) con-leche: accepted 2976 declarations (--verified)
+[5b/6] con-ron --verified AvoiderEnforcerK4N16Uncond: exit=0 (161.44s) con-ron: accepted 2976 declarations (--verified)
+[5c/6] nanoda_bin AvoiderEnforcerK4N16Uncond: exit=0 (673.49s) Checked 3231 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[6/6] Live NegativeTamperTest: REJECTED as required (exit=1)
+=== ALL 5 INDEPENDENT KERNELS PASSED (6/6 RUNS, 48/48 THEOREMS, 1585.40s) ===

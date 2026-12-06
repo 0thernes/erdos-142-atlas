@@ -1,0 +1,34 @@
+schema_version: "1.0"
+package_id: "0thernes-erdos142-algebraic-obstruction-chain"
+title: "Constructive Multi-Kernel Formalization of Karingula-Lovett Maximal Slice Rank, Csajbok-Nagy All-Modulus Cyclic 3-AP Saturation, and Sabatini Class-2 Nilpotent Baer Transfer"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_module: "Challenge"
+solution_module: "Solution"
+non_vacuity_module: "NonVacuity"
+axioms_allowed:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+verification_kernels:
+  - "lean 4.35.0 (-DwarningAsError=true)"
+  - "leanchecker"
+  - "leanchecker-paranoid"
+  - "con-leche --verified"
+  - "con-ron --verified"
+  - "nanoda_bin (unpermitted_axiom_hard_error=true)"
+epistemic_scope:
+  proves_erdos_142: false
+  status_of_erdos_142: "OPEN"
+  what_is_proved:
+    - "Karingula-Lovett (arXiv:2609.27044v1): Maximal slice rank >= |G| (and >= |G|-1 on nontrivial k-APs) for every k >= 4, every finite abelian group G, and every field F (including char 2)"
+    - "Csajbok-Nagy (arXiv:2606.30186v1): Universal all-modulus cyclic 3-AP saturation |A|^2 < 4m (s_3(Z/mZ) < 2*sqrt(m)) for every integer m >= 1, plus exact sqrt(m) subsequence at m = 4^a"
+    - "Sabatini (arXiv:2611.14464v1): Exact even- and odd-order class-2 nilpotent Baer abelianization on H_0 = G^2 Z(G) with identical k-APs and exact density transfer |H_0|*|S| <= |G|*M, plus full-group zero-loss Baer abelianization for odd-order class-2 nilpotent groups"
+  zero_sorry: true
+  zero_native_decide: true

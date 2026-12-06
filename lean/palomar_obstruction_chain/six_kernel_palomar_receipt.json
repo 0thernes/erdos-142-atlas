@@ -1,0 +1,150 @@
+{
+  "package": "palomar_obstruction_chain",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "zero_sorry_zero_native_decide": true,
+  "steps": {
+    "lake_build": {
+      "cmd": [
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 0.558,
+      "stdout": "Build completed successfully (7 jobs).",
+      "stderr": ""
+    },
+    "warning_as_error": {
+      "Challenge.lean": {
+        "exit": 0,
+        "seconds": 2.259,
+        "stderr": ""
+      },
+      "Solution.lean": {
+        "exit": 0,
+        "seconds": 33.518,
+        "stderr": ""
+      },
+      "NonVacuity.lean": {
+        "exit": 0,
+        "seconds": 3.881,
+        "stderr": ""
+      },
+      "Falsify/NegControls.lean": {
+        "exit": 0,
+        "seconds": 5.322,
+        "stderr": ""
+      }
+    },
+    "axiom_audit": {
+      "exit": 0,
+      "seconds": 5.073,
+      "theorems_checked": 7,
+      "axioms": {
+        "PalomarObstructionChain.solve_karingula_lovett_maximal_slice_rank": [
+          "propext"
+        ],
+        "PalomarObstructionChain.solve_karingula_lovett_nontrivial_kap": [
+          "propext"
+        ],
+        "PalomarObstructionChain.solve_csajbok_nagy_all_m_cyclic_3ap_sat": [
+          "propext"
+        ],
+        "PalomarObstructionChain.solve_csajbok_nagy_pow4_exact_sqrt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PalomarObstructionChain.solve_sabatini_class2_baer_transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PalomarObstructionChain.solve_sabatini_odd_class2_exact_max": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PalomarObstructionChain.nonvacuity_all_three_tracks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "violations": {}
+    },
+    "leanchecker": {
+      "cmd": [
+        "lake",
+        "env",
+        "leanchecker",
+        "NonVacuity"
+      ],
+      "exit": 0,
+      "seconds": 23.307,
+      "stdout": "",
+      "stderr": ""
+    },
+    "leanchecker_paranoid": {
+      "cmd": [
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "NonVacuity"
+      ],
+      "exit": 0,
+      "seconds": 20.613,
+      "stdout": "",
+      "stderr": ""
+    },
+    "leanexport_bytes": 21897277,
+    "leanexport_seconds": 13.039,
+    "con_leche": {
+      "cmd": [
+        "lake",
+        "env",
+        "con-leche",
+        "--verified",
+        "Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\lean\\palomar_obstruction_chain\\.lake\\NonVacuity.export"
+      ],
+      "exit": 0,
+      "seconds": 30.851,
+      "stdout": "con-leche: accepted 3646 declarations (--verified)",
+      "stderr": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+    },
+    "con_ron": {
+      "cmd": [
+        "lake",
+        "env",
+        "con-ron",
+        "--verified",
+        "Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\lean\\palomar_obstruction_chain\\.lake\\NonVacuity.export"
+      ],
+      "exit": 0,
+      "seconds": 15.671,
+      "stdout": "con-ron: accepted 3646 declarations (--verified)",
+      "stderr": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+    },
+    "nanoda_bin": {
+      "cmd": [
+        "lake",
+        "env",
+        "nanoda_bin",
+        "Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\lean\\palomar_obstruction_chain\\.lake\\nanoda_cfg.json"
+      ],
+      "exit": 0,
+      "seconds": 21.642,
+      "stdout": "Checked 3989 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "stderr": ""
+    },
+    "live_negative_tamper": {
+      "exit": 1,
+      "rejected": true
+    }
+  },
+  "all_pass": true
+}
