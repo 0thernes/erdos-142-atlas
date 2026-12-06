@@ -107,7 +107,7 @@ including $L_2^+(H_4(N)) \ge \frac{2}{7} N$ (\codesm{lasserre2_H4_ge_two_seventh
 
 In addition, our independent companion module \code{LasserreSzemerediBarrier.lean} (\codesm{lasserre_szemeredi_degree_barrier}, verified across all six Lean kernels) proves the universal all-order localized barrier $L_r^+(H_k(N)) \ge N/4$ for every $r \ge 2$, $k \ge 2r$, and $N \in \N$ (including full moment-matrix and localizing-matrix PSD constraints, with explicit finite non-vacuity and failure witness \codesm{naive_bernoulli_fails_k2_r2_N5}), while \code{Lasserre2SharpTenth.lean} provides a second independent six-kernel proof of Theorem~\ref{thm:l2-n10}.
 
-\section{Link 2: Constructive All-Group, All-Field Maximal Slice Rank for \texorpdfstring{$k \ge 4$}{k >= 4}}\label{sec:slicerank}
+\section{Link 2: Constructive All-Group, All-Field Maximal Slice Rank for \texorpdfstring{$k \ge 4$}{k at least 4}}\label{sec:slicerank}
 
 For a $k$-tensor $T \colon G^k \to \F$ over a finite set $G$ of cardinality $N$ and a field $\F$, a \emph{slice} is a function of the form $f(x_j)\, g(x_1, \dots, \widehat{x_j}, \dots, x_k)$ where $g$ does not depend on coordinate~$j$, and the \emph{slice rank} $\mathrm{sr}(T)$ is the minimum $R \in \N$ such that $T$ is a sum of $R$~slices. At $k = 3$, Ellenberg and Gijswijt~\cite{EllenbergGijswijt2017} bounded the slice rank of the $3$-AP tensor on $\F_3^n$ by $o(3^n)$, yielding an exponential cap-set bound. Karingula and Lovett~\cite{KaringulaLovett2026} proved that this polynomial method hits an absolute wall at $k \ge 4$: $k$-AP tensors have maximal slice rank over every field.
 
