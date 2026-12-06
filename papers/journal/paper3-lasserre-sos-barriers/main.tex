@@ -11,7 +11,7 @@
 \usepackage{xcolor}
 \usepackage[margin=1.0in]{geometry}
 \usepackage[obeyspaces,spaces]{url}
-\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Linear Blindness of Order-2 Lasserre and Degree-6 Sum-of-Squares Separation on Progression-Free Hypergraphs}]{hyperref}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Universal Higher-Order Lasserre Blindness, Order-2 Linear Barriers, and Degree-6 Sum-of-Squares Separation on Progression-Free Hypergraphs}]{hyperref}
 
 \raggedbottom
 \emergencystretch=1.5em
@@ -40,29 +40,25 @@
 
 \begin{document}
 
-\title[Order-$2$ Lasserre Linear Blindness and Degree-$6$ SoS Separation]{Linear Blindness of Order-$2$ Lasserre and Degree-$6$ Sum-of-Squares Separation on Progression-Free Hypergraphs}
+\title[Higher-Order Lasserre Linear Blindness and Degree-$6$ SoS Separation]{Universal Higher-Order Lasserre Blindness, Order-$2$ Linear Barriers, and Degree-$6$ Sum-of-Squares Separation on Progression-Free Hypergraphs}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and independent exact-arithmetic verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs (including standalone Palomar verification package \code{lean/palomar_higher_lasserre/}) and independent exact-arithmetic verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
 
-\date{December 4, 2026}
+\date{December 6, 2026}
 
 \subjclass[2020]{Primary 90C22, 05D10; Secondary 11B25, 14P10, 68V15}
 \keywords{Lasserre hierarchy, Sum-of-Squares relaxations, $3$-term arithmetic progressions, Roth's theorem, integrality gaps, Lean~4}
 
 \begin{abstract}
-Let $H_3(N)$ denote the $3$-uniform hypergraph of nontrivial $3$-term arithmetic progressions ($3$-APs) on $\{0, 1, \dots, N-1\}$, and let $L_r(H_3(N))$ and $L_r^+(H_3(N))$ denote the optima of the Order-$r$ (degree-$2r$ Sum-of-Squares) Lasserre semidefinite relaxation and its entrywise-nonnegative strengthening, respectively. While Roth's theorem and Raghavan's 2026 bound show $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6}) = o(N)$, it has remained open (Erd\H{o}s~\#142 Atlas Tier-A Open Problem~Q7, SDP half) whether the degree-$4$ Sum-of-Squares relaxation $L_2(H_3(N))$ stays linear $\Omega(N)$ or drops to $o(N)$. We resolve this question affirmatively and map the surrounding Order-$2$ and Order-$3$ Lasserre frontier:
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Unconditional Linear Blindness of Order-$2$ Lasserre (\texttt{proof-checked}):} Constructing an explicit purely rational, physical-space Sum-of-Squares plus diagonal-dominance decomposition on $[0, N)$---requiring no Fourier analysis, no primes, and no floating-point arithmetic---we prove inside zero-Mathlib Lean~4.35.0 (\code{Lasserre2LinearBarrier.lean}) that for \emph{every} $N \in \N$,
-  \[
-    L_2(H_3(N)) \;\ge\; L_2^+(H_3(N)) \;\ge\; \frac{N}{16}.
-  \]
-  An exact rational census across all $52$ nonzero off-diagonal line intersections sharpens the same family to $L_2^+(H_3(N)) \ge N/10$ for all $N$ (margin $+62$ at denominator $D = 60{,}000$), superseding our earlier biased-Fourier $\frac{1}{2} N^{2/3}$ barrier.
-  \item \textbf{Tight Finite-Interval Upper Bounds:} Combined with Lean-certified finite duals ($L_2(H_3(N)) < N/2$ for all $N \ge 17$ and $\limsup L_2(H_3(N))/N < 0.4032$) and zero-float integer SoS certificates for $14 \le N \le 29$ (all $16/16$ tight floors $\lfloor L_2(H_3(N)) \rfloor = r_3(N)$, dropping to $0.384367$ at $N=29$), the asymptotic Order-$2$ density is pinned inside $[0.1000, 0.3844]$.
-  \item \textbf{Cyclic Prime Frontier ($5 \le p \le 41$) and Exact First Prime Gap:} Streaming quadtree Lean certificates prove $\lfloor L_2(\Z_p) \rfloor = \capthree(\Z_p)$ for all $10$ odd primes $5 \le p \le 37$, while at $p = 41$, CaDiCaL LRAT ($6{,}351$ lines) and Safe Rust \texttt{i128} Cholesky establish the exact first prime floor-level gap $\capthree(\Z_{41}) = 9 < 10 < 10.293788 \le L_2(\Z_{41}) \le 10.848255$.
-  \item \textbf{Strict Degree-$6$ (Order-$3$) Separation on $\Z_{13}$ (\texttt{proof-checked}):} Without symmetry assumptions, Lean certifies $\alpha_3(\Z_{13}) = 4 \le L_3^+(\Z_{13}) \le 40{,}001/10{,}000 < 40{,}859/10{,}000 \le L_2^+(\Z_{13})$ via $\AGL(1, \F_{13})$ degree-$6$ SoS duality and a full $92 \times 92$ integer Cholesky primal, with Safe Rust \texttt{i128} extending the separation to $p \in \{23, 29\}$.
+Let $H_k(N)$ denote the $k$-uniform hypergraph of nontrivial $k$-term arithmetic progressions ($k$-APs) on $\{0, 1, \dots, N-1\}$, and let $L_r(H_k(N))$ and $L_r^+(H_k(N))$ denote the Order-$r$ (degree-$2r$ Sum-of-Squares) Lasserre optimum and its entrywise-nonnegative strengthening. While Szemer\'{e}di's theorem gives $r_k(N) = o(N)$ (Raghavan 2026: $r_3(N) \le N\exp(-c(\log N/\log\log N)^{1/6})$), it has remained open (Erd\H{o}s~\#142 Atlas Open Problem~Q7, SDP half) when fixed-level Lasserre relaxations stay linear $\Omega(N)$ or drop to $o(N)$. We resolve linear blindness unconditionally at Order~$2$ on $H_3(N)$ and across \emph{all} levels $r \ge 1$ for $k \ge r + 2$, and map the finite frontier:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Order-$2$ Linear Blindness on $H_3(N)$ (\texttt{proof-checked}):} Via an explicit rational physical-space SoS plus diagonal-dominance decomposition on $[0, N)$, zero-Mathlib Lean~4.35.0 (\code{Lasserre2LinearBarrier.lean}) proves $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/16$ for \emph{every} $N \in \N$, sharpened to $N/10$ across $52$ exact rational line intersections (margin $+62$ at $D = 60{,}000$), superseding our earlier $\frac{1}{2} N^{2/3}$ barrier.
+  \item \textbf{Universal Higher-Order Blindness for All $r \ge 1, k \ge r + 2$ (\texttt{proof-checked}, $6$ kernels):} Via a pure-integer $p$-biased M\"{o}bius decomposition and support-cancellation lemma (\code{HigherOrderLasserreBarrier.lean}), we prove for \emph{every} $N \in \N$: (a)~$L_r^+(H_k(N)) \ge \frac{2}{7} N$ for all $r \ge 2, k \ge 2r$ (including $L_2^+(H_4)$ and $L_3^+(H_6)$, plus $L_r^+(H_k) = N$ when $2r < k$); (b)~an abstract bounded-pair-codegree barrier $L_r^+(\mathcal{H}) \ge N / (2 + 8^r(r + r^2 \Delta_2 k + 1)^r)$ for all $r \ge 1, k \ge r + 2$, yielding $L_r^+(H_k(N)) = \Omega_{r,k}(N)$ (including degree-$6$ SoS on $5$-APs and degree-$8$ SoS on $6$-APs); and (c)~an exact sharpness witness of $\Theta(N)$ row degree at $k = r + 1$.
+  \item \textbf{Interval Upper Frontier and Cyclic Prime Frontier ($5 \le p \le 41$):} Lean finite duals ($L_2(H_3(N)) < N/2$ for $N \ge 17$, $\limsup \le 0.4032$) and integer SoS for $14 \le N \le 29$ ($0.384367$) confine $\lim L_2(H_3(N))/N \in [0.1000, 0.3844]$. On $\Z_p$, quadtree Lean certificates prove $\lfloor L_2(\Z_p) \rfloor = \capthree(\Z_p)$ for $5 \le p \le 37$, while CaDiCaL LRAT and Safe Rust \texttt{i128} establish the first prime gap at $p = 41$: $\capthree(\Z_{41}) = 9 < 10.293788 \le L_2(\Z_{41}) \le 10.848255$.
+  \item \textbf{Strict Degree-$6$ Separation on $\Z_{13}$ (\texttt{proof-checked}):} Without symmetry assumptions, Lean certifies $4 \le L_3^+(\Z_{13}) \le 4.0001 < 4.0859 \le L_2^+(\Z_{13})$, with Safe Rust extending separation to $p \in \{23, 29\}$.
 \end{enumerate}
 Erd\H{o}s Problem~\#142 on $r_k(N)$ remains open.
 \end{abstract}
@@ -75,9 +71,9 @@ By Roth's theorem~\cite{Roth1953} and Szemer\'{e}di's theorem~\cite{Szemeredi197
 
 A natural proof-complexity question asks whether low-degree semidefinite programming hierarchies---specifically the Lasserre / Sum-of-Squares (SoS) hierarchy~\cite{Lasserre2001,Laurent2003}---can even detect $r_3(N) = o(N)$. Whereas linear Sherali--Adams relaxations~\cite{SheraliAdams1990} are easily fooled by cardinality-symmetric moments ($\SA_r(H_3(N)) \ge \frac{2(r+1)}{r^2+3r+3} N$), the Order-$2$ Lasserre relaxation $L_2(H_3(N))$ enforces positive semidefiniteness of the full $\binom{N}{\le 2} \times \binom{N}{\le 2}$ moment matrix $M_2(\mu)_{I, J} = \mu(I \cup J)$. Indeed, naive Bernoulli truncation $\mu_{\mathrm{Bern}}(S) = \alpha^{|S|}\mathbf{1}_{S\text{ 3-AP-free}}$ fails to remain PSD at any constant density $\alpha > 0$: as shown in our earlier Lean module \code{Lasserre2BernoulliBarrier.lean}, the degree-$(1, 2)$ $3$-AP cross-terms force $\alpha \lesssim N^{-1/3}$, yielding only $L_2(H_3(N)) \ge \frac{1}{2} N^{2/3}$.
 
-The main theorem of this paper (Section~\ref{sec:linear}) breaks past the $N^{2/3}$ barrier completely, proving unconditionally that $L_2^+(H_3(N)) \ge N/16$ for \emph{every} $N \in \N$ inside zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} (and $L_2^+(H_3(N)) \ge N/10$ via an exact rational line-intersection census). Thus degree-$4$ Sum-of-Squares is completely blind to Roth's theorem on $[0, N)$, suffering an $\Omega(N / r_3(N))$ asymptotic integrality gap! Sections~\ref{sec:upper}--\ref{sec:lasserre3} complement this lower barrier with exact finite-interval upper bounds, the cyclic prime frontier through the exact first prime gap at $p = 41$, and the first pure-kernel strict separation $L_3^+(\Z_{13}) < L_2^+(\Z_{13})$.
+The main theorems of this paper break past the $N^{2/3}$ barrier in two complementary directions inside zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021}: Section~\ref{sec:linear} proves unconditionally that $L_2^+(H_3(N)) \ge N/16$ for \emph{every} $N \in \N$ (and $L_2^+(H_3(N)) \ge N/10$ via an exact rational line-intersection census), showing degree-$4$ Sum-of-Squares suffers an $\Omega(N / r_3(N))$ integrality gap on $H_3(N)$; and Section~\ref{sec:higher} establishes universal higher-order Lasserre linear blindness across \emph{all} levels $r \ge 1$ and progression lengths $k \ge r + 2$ (plus the sharp uniform constant $L_r^+(H_k(N)) \ge \frac{2}{7} N$ whenever $r \ge 2$ and $k \ge 2r$), together with a tightness witness pinpointing $k = r + 1$ as the exact phase boundary of unboosted $p$-biased Bernoulli moments. Sections~\ref{sec:upper}--\ref{sec:lasserre3} complement these lower barriers with exact finite-interval upper bounds, the cyclic prime frontier through the exact first prime gap at $p = 41$, and the first pure-kernel strict separation $L_3^+(\Z_{13}) < L_2^+(\Z_{13})$.
 
-\emph{Explicit epistemic boundary:} Nothing in this paper sharpens bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142; all theorems govern the Lasserre/SoS semidefinite relaxations of $H_3(N)$ and $H_3(\Z_p)$.
+\emph{Explicit epistemic boundary:} Nothing in this paper sharpens bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142; all theorems govern the Lasserre/SoS semidefinite relaxations of $H_k(N)$ and $H_3(\Z_p)$.
 
 \section{Unconditional Linear Blindness of Order-2 Lasserre: \texorpdfstring{$L_2^+(H_3(N)) \ge N/16$}{L2+(H3(N)) at least N/16}}\label{sec:linear}
 
@@ -168,6 +164,50 @@ $1/7$ (tamper) & $9{,}604$ & $4$ & $136$ & $212$ (DD fails) & $-76$ & --- & Nega
 \end{tabular}}
 \end{table}
 
+\section{Universal Higher-Order Lasserre Linear Blindness (\texorpdfstring{$k \ge r + 2$}{k at least r+2} and Critical \texorpdfstring{$2/7$}{2/7} Regime)}\label{sec:higher}
+
+To extend linear blindness beyond Order~$2$ to \emph{arbitrary} Lasserre level $r \ge 1$ and arbitrary $k$-uniform hypergraphs $\mathcal{H} = ([0, N), \mathcal{E})$ (including $H_k(N)$), we formalize the literal integer-scaled level-$r$ Boolean moment relaxation $\mathsf{FeasibleLasserre}(\mathsf{bad}, N, r, D, \mu)$ indexed by all canonically sorted subsets $I \subseteq [0, N)$ of cardinality $|I| \le r$ (\code{HigherOrderLasserreBarrier.lean}, independently verified across all six Lean~4.35.0 kernels and packaged as standalone Palomar verification contract \code{lean/palomar_higher_lasserre/}). Soundness (\code{indicator_feasible}, axioms strictly \texttt{[propext, Quot.sound]}) confirms that every $\mathsf{bad}$-free subset $A \subseteq [0, N)$ induces a feasible rank-$1$ moment vector at scale $D = 1$ with exact objective $|A|$, so $r_k(N) \le L_r^+(H_k(N)) \le L_r(H_k(N))$.
+
+\subsection{Pure-Integer \texorpdfstring{$p$}{p}-Biased M\"{o}bius Decomposition and Support Cancellation}
+Fix coprime-style integers $0 < p \le q$ and let $\alpha = p/q$. Define the integer-scaled $p$-biased Bernoulli moment vector truncated on forbidden sets $\mathsf{badB} \colon \mathcal{P}([0, N)) \to \{0, 1\}$:
+\[
+  \mu_{r, p, q}(S) \;\coloneqq\; \begin{cases} 0 & \text{if } \mathsf{badB}(S) = 1, \\ p^{|S|}\,q^{2r - |S|} & \text{otherwise,} \end{cases}
+\]
+with scale $D = q^{2r}$ and objective $\frac{1}{D}\sum_{i=0}^{N-1} \mu_{r,p,q}(\{i\}) = (p/q) N$. Passing to the $p$-biased Boolean Fourier/M\"{o}bius coordinates $u_A = \sum_{I \supseteq A} p^{|I|-|A|} q^{r-|I|} v_I$ yields an \emph{exact pure-integer identity} with zero fractions (\code{quad_bernoulli_mobius_decomp}):
+\[
+  v^\top M_r(\mu_{r,p,q}) v \;=\; \sum_{|A| \le r} p^{|A|}(q - p)^{|A|} q^{2(r - |A|)}\,u_A^2 \;-\; \sum_{|A|, |B| \le r} \Delta_{p,q}(A, B)\,u_A u_B,
+\]
+where the off-diagonal defect matrix is
+\[
+  \Delta_{p,q}(A, B) \;\coloneqq\; \sum_{\substack{A \subseteq I,\; B \subseteq J \\ |I|, |J| \le r,\; \mathsf{badB}(I \cup J) = 1}} (-1)^{|I \setminus A| + |J \setminus B|} p^{|I| + |J| - |A| - |B|} (q - p)^{|A| + |B|} p^{|I \cup J|} q^{2r - |I \cup J|}.
+\]
+The key structural mechanism is a three-line cancellation lemma (\code{deltaInt_eq_zero_of_unhit}): if $A \cup B$ fails to hit every vertex of some subset toggling freely outside $A \cup B$ without altering $\mathsf{badB}(I \cup J)$, then the alternating signs $(-1)^{|I \setminus A| + |J \setminus B|}$ cancel identically, forcing $\Delta_{p,q}(A, B) = 0$. Consequently, $\Delta_{p,q}(A, B) \ne 0$ only when $A$ and $B$ jointly pin a forbidden hyperedge of size $k$ inside some $(I, J)$ with $|I|, |J| \le r$. In particular, for any $k$-uniform hypergraph with pair-codegree $\le \Delta_2$ (every two distinct vertices lie in at most $\Delta_2$ hyperedges):
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item Whenever $k = 2r$ (the critical threshold where $|I| + |J| = 2r = k$), $\Delta_{p,q}(A, B)$ is nonzero \emph{only} when $|A| = |B| = r$, $A \cap B = \emptyset$, and $A \cup B$ is itself a $k$-AP! Fixing $A$ of size $r \ge 2$ fixes at least two vertices, which lie in at most $\binom{2r}{2} = r(2r-1)$ progressions of length $2r$, so every row of $\Delta_{p,q}$ has at most $r(2r-1)$ nonzero entries (independent of $N$).
+  \item Whenever $k \ge r + 2$ (for \emph{any} $r \ge 1$), any forbidden $k$-edge $E \subseteq I \cup J$ with $|I|, |J| \le r$ must intersect \emph{both} $I$ and $J$ in at least $k - r \ge 2$ vertices. By \code{deltaInt_nonzero_subset_neighborPool}, every vertex of $B$ is forced into the pair-codegree neighbor pool of $A$ of size at most $r + r^2 \Delta_2 k$, bounding the entire off-diagonal row support of $\Delta_{p,q}(A, \cdot)$ independently of $N$.
+\end{itemize}
+
+\begin{theorem}[Universal Critical-$2/7$ and Bounded-Pair-Codegree Higher-Order Lasserre Barriers]\label{thm:higher-lasserre}
+Inside zero-Mathlib Lean~4.35.0 (\code{HigherOrderLasserreBarrier.lean}, audited across all six independent kernels \code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}, and \code{nanoda_bin}, with zero \code{sorry}, zero \code{native_decide}, and strictly standard axioms \texttt{[propext, Classical.choice, Quot.sound]}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Universal $2/7$ critical barrier, \code{lasserre_critical_two_sevenths_all_r_k}):} For \emph{every} $r \ge 2$, \emph{every} $k \ge 2r$, and \emph{every} $N \in \N$,
+  \[
+    L_r(H_k(N)) \;\ge\; L_r^+(H_k(N)) \;\ge\; \frac{2}{7}\,N.
+  \]
+  In particular, $L_2^+(H_4(N)) \ge \frac{2}{7} N$ (\code{lasserre2_H4_two_sevenths}) and $L_3^+(H_6(N)) \ge \frac{2}{7} N$ (\code{lasserre3_H6_two_sevenths}) for all $N \in \N$; moreover, whenever $2r < k$ and $k \ge 2$, the constant-$1$ moment vector gives exact $100\%$ blindness $L_r^+(H_k(N)) = N$ (\code{lasserre_exact_full_blindness_lt}).
+  \item \textup{(Abstract bounded-pair-codegree linear barrier, \code{bounded_codegree_lasserre_linear_barrier}):} Let $\mathcal{H} = ([0, N), \mathcal{E})$ be \emph{any} $k$-uniform hypergraph in which every pair of distinct vertices lies in at most $\Delta_2$ edges. Then for \emph{every} $r \ge 1$, \emph{every} $k \ge r + 2$, and \emph{every} $N \in \N$, setting $q(r, k, \Delta_2) \coloneqq 2 + 8^r(r + r^2 \Delta_2 k + 1)^r$ (independent of $N$),
+  \[
+    L_r(\mathcal{H}) \;\ge\; L_r^+(\mathcal{H}) \;\ge\; \frac{N}{2 + 8^r(r + r^2 \Delta_2 k + 1)^r}.
+  \]
+  \item \textup{(All-$k \ge r+2$ progression hypergraphs, \code{lasserre_linear_blindness_all_k_ge_r_plus_2}):} Since every two integers lie in at most $\Delta_2 = \binom{k}{2}$ progressions of length $k$, $L_r^+(H_k(N)) \ge N / q(r, k, \binom{k}{2}) = \Omega_{r, k}(N)$ for \emph{every} $r \ge 1$, $k \ge r + 2$, and $N \in \N$. In particular, degree-$6$ SoS on $5$-APs (\code{lasserre3_H5_linear_barrier_all_N}) and degree-$8$ SoS on $6$-APs (\code{lasserre4_H6_linear_barrier_all_N}) are unconditionally linearly blind for all $N \in \N$.
+  \item \textup{(Exact tightness at $k = r + 1$, \code{pure_bernoulli_unbounded_degree_at_k_eq_r_plus_1}):} For every $r \ge 1$ and $m \ge 1$, on $N = r m + 1$, the singleton $A = \{0\}$ has at least $m$ distinct $r$-element subsets $B_d = \{d, 2d, \dots, r d\}$ ($1 \le d \le m$) completing an $(r+1)$-AP with $\{0\}$ while remaining $(r+1)$-AP-free themselves. Thus unboosted $p$-biased Bernoulli hits unbounded $\Theta(N)$ row degree precisely at $k = r + 1$, explaining mathematically why Order-$2$ on $H_3(N)$ ($k = 3 = r + 1$) required the explicit additive-quadruple $Q_{\mathrm{SOS}}$ construction of Section~\ref{sec:linear}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Discrete Clearing of $2/7$ and Continuous Minimum via Compiled Automatic Differentiation]
+In Theorem~\ref{thm:higher-lasserre}(1), integer AM--GM dominance holds whenever $r(2r - 1) p^r \le (q - p)^r$, i.e., $\alpha \le \alpha_r \coloneqq \bigl(1 + (r(2r-1))^{1/r}\bigr)^{-1}$. Exact compiled automatic differentiation (\code{lab/higher_lasserre_chain/eshkol_higher_lasserre_ad.esk}) reveals a subtle discrete-versus-continuous phenomenon: as a function of real $r \in [2, \infty)$, $\alpha(r)$ achieves its unique global minimum at $r^* = 2.4493784$ with $\alpha(r^*) = 0.284703 < 2/7 \approx 0.285714$ ($\alpha'(2) = -0.027872 < 0 < +0.011587 = \alpha'(3)$). Because $r^*$ falls strictly between the adjacent integers $r = 2$ ($\alpha_2 = 0.289898 > 2/7$) and $r = 3$ ($\alpha_3 = 0.288499 > 2/7$), the uniform rational constant $2/7$ clears \emph{every} integer $r \ge 2$ (certified by the exact integer induction $r(2r-1)\cdot 2^r \le 5^r$ in \code{critical_degree_pow_bound}) even though the continuous relaxation dips below $2/7$ on $(2.21, 2.74)$! Independent spectral checks in Python/NumPy (\code{verify_higher_lasserre.py}) confirm strictly positive minimum eigenvalues ($\lambda_{\min} = 9.50 \times 10^{-3}$ for $L_2^+(H_4(10))$ at $\alpha=2/7$, $6.60 \times 10^{-3}$ for $L_2^+(H_4(14))$, $1.01 \times 10^{-4}$ for $L_3^+(H_5(9))$ at $\alpha=1/20$, $2.17 \times 10^{-3}$ for $L_3^+(H_6(9))$ at $\alpha=2/7$) with live negative tamper controls ($\lambda_{\min} < -1.0$), corroborated in independent NASM x86-64 assembly + ISO~C11, Safe Rust, and Zig~0.17.0 verifiers.
+\end{remark}
+
 \section{Finite-Interval Upper Frontier and Asymptotic Corridor \texorpdfstring{$[0.1000, 0.3844]$}{[0.1000, 0.3844]}}\label{sec:upper}
 
 To bracket the true limiting Order-$2$ density $\lim_{N\to\infty} L_2(H_3(N))/N$ from above, we combine two layers of zero-float exact Sum-of-Squares dual certificates:
@@ -245,6 +285,9 @@ Claim & Statement Summary & Epistemic Label & Lean Module / Verifier \\
 \midrule
 Thm.~\ref{thm:q7-linear} & $L_2(H_3(N)) \ge L_2^+(H_3(N)) \ge N/16$ ($\forall N \in \N$) & \texttt{proof-checked} & \codesm{Lasserre2LinearBarrier.lasserre2_linear_barrier_all_N} \\
 Prop.~\ref{prop:q7-tenth} & $L_2^+(H_3(N)) \ge N/10$ ($52$ rational pts, $+62$ margin) & \texttt{computer-assisted} & \codesm{lab/q7_linear_l2/verify_q7_linear.py} \\
+Thm.~\ref{thm:higher-lasserre}(1) & $L_r^+(H_k(N)) \ge \frac{2}{7} N$ ($\forall r \ge 2, k \ge 2r, N$); $= N$ ($2r < k$) & \texttt{proof-checked} & \codesm{HigherOrderLasserreBarrier.lasserre_critical_two_sevenths_all_r_k} \\
+Thm.~\ref{thm:higher-lasserre}(2--3) & Bounded-codegree and $H_k(N)$ linear barrier ($\forall r \ge 1, k \ge r+2$) & \texttt{proof-checked} & \codesm{HigherOrderLasserreBarrier.bounded_codegree_lasserre_linear_barrier} \\
+Thm.~\ref{thm:higher-lasserre}(4) & Exact $\Theta(N)$ row-degree sharpness at $k = r + 1$ & \texttt{proof-checked} & \codesm{HigherOrderLasserreBarrier.pure_bernoulli_unbounded_degree_at_k_eq_r_plus_1} \\
 Sec.~\ref{sec:upper} & $L_2(H_3(N)) < N/2$ ($\forall N \ge 17$); $\limsup \le 0.4032$ & \texttt{proof-checked} & \codesm{Lasserre2Cert.lasserre2_limiting_density_23} \\
 Sec.~\ref{sec:upper} & Zero-float interval SoS $14 \le N \le 29$ ($\le 0.384367$) & \texttt{computer-assisted} & \codesm{lab/neon_spectral_sos/interval_l2_z2.py} \\
 Thm.~\ref{thm:cyclic}(1) & Cyclic $\lfloor L_2(\Z_p)\rfloor = \capthree(\Z_p)$ ($5 \le p \le 37$) & \texttt{proof-checked} & \codesm{Lasserre2CertsA}--\codesm{Lasserre2Certs41} \\
@@ -263,8 +306,10 @@ Thm.~\ref{thm:l3} & Strict $4 \le L_3^+(\Z_{13}) \le 4.0001 < 4.0859 \le L_2^+(\
 \toprule
 Symbol & Meaning \\
 \midrule
-$L_r(H_3(N))$, $L_r^+(H_3(N))$ & Order-$r$ (degree-$2r$ SoS) Lasserre optimum and nonnegative strengthening \\
-$M_2(\mu)$, $Q_{\mathrm{SOS}}$, $R(e,f)$ & Order-$2$ moment matrix, $7$-family quadratic SOS, and pair-pair residual \\
+$L_r(H_k(N))$, $L_r^+(H_k(N))$ & Order-$r$ (degree-$2r$ SoS) Lasserre optimum and nonnegative strengthening on $k$-APs \\
+$M_r(\mu)$, $\Delta_{p,q}(A, B)$ & Order-$r$ moment matrix and pure-integer $p$-biased M\"{o}bius defect matrix \\
+$\Delta_2$, $q(r, k, \Delta_2)$ & Hypergraph pair-codegree bound and universal linear-barrier denominator \\
+$Q_{\mathrm{SOS}}$, $R(e,f)$ & Order-$2$ $7$-family quadratic SOS on $H_3(N)$ and pair-pair residual \\
 $S_{mm}(Q)$, $S_{ee}(Q)$ & Additive-quadruple and shared outer $3$-AP completion counts on $4$-set $Q$ \\
 $\capthree(\Z_p)$, $\AGL(1, \Z_p)$ & Max cyclic $3$-AP-free size in $\Z_p$ and affine automorphism group \\
 \bottomrule
@@ -273,10 +318,10 @@ $\capthree(\Z_p)$, $\AGL(1, \Z_p)$ & Max cyclic $3$-AP-free size in $\Z_p$ and a
 \FloatBarrier
 
 \subsection{Limitations, Threats to Validity, and Open Problems}
-(1) Theorem~\ref{thm:q7-linear} resolves linear blindness at Order~$2$ (degree-$4$ SoS) unconditionally for all $N$, leaving open whether higher fixed orders $r \ge 3$ (starting at degree-$6$ SoS, $L_3(H_3(N))$) remain $\Omega(N)$ or collapse to $o(N)$. (2) Formalizing the sharper $m = 10$ ($N/10$) $52$-point exact rational census directly inside Lean (upgrading Proposition~\ref{prop:q7-tenth} from \texttt{computer-assisted} to \texttt{proof-checked}) is straightforward engineering left for future work. (3) Worldwide priority beyond Lasserre~\cite{Lasserre2001} and Laurent~\cite{Laurent2003} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}), and no external human mathematician has yet peer-reviewed these proofs.
+(1) Theorems~\ref{thm:q7-linear} and~\ref{thm:higher-lasserre} unconditionally establish linear blindness across Order~$2$ on $H_3(N)$ and across \emph{all} levels $r \ge 1$ whenever $k \ge r + 2$, leaving open the exact sub-boundary regime $r \ge 3$ with $3 \le k \le r + 1$---most sharply degree-$6$ SoS on $3$-APs ($L_3(H_3(N))$) and $4$-APs ($L_3(H_4(N))$). (2) The universal bounded-codegree denominator $q(r, k, \Delta_2) = 2 + 8^r(r + r^2 \Delta_2 k + 1)^r$ is engineered for clean all-$(r, k, \Delta_2)$ kernel certification rather than optimal constants; tightening it for specific $(r, k)$ (and formalizing the $N/10$ rational line census inside Lean) remains future work. (3) Worldwide priority beyond Lasserre~\cite{Lasserre2001} and Laurent~\cite{Laurent2003} awaits full MathSciNet/zbMATH screening (\texttt{priority: unverified}), and no external human mathematician has yet peer-reviewed these proofs.
 
-\begin{problem}[Degree-$6$ SoS Scaling and Exact Order-$2$ Limit]\label{prob:l3-linear}
-Determine the exact limiting Order-$2$ Lasserre density $\lim_{N\to\infty} L_2(H_3(N))/N \in [1/10, 0.3844]$, and decide whether Order-$3$ Lasserre (degree-$6$ SoS) satisfies $L_3(H_3(N)) = \Omega(N)$ or $L_3(H_3(N)) = o(N)$.
+\begin{problem}[Sub-Boundary Higher-Order SoS Scaling and Exact Order-$2$ Limit]\label{prob:l3-linear}
+Determine the exact limiting Order-$2$ Lasserre density $\lim_{N\to\infty} L_2(H_3(N))/N \in [1/10, 0.3844]$, and decide whether Order-$3$ Lasserre (degree-$6$ SoS) at $k \le r + 1$ satisfies $L_3(H_3(N)) = \Omega(N)$ or $L_3(H_3(N)) = o(N)$ (and similarly for $L_3(H_4(N))$).
 \end{problem}
 
 \subsection{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}

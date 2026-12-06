@@ -1,0 +1,163 @@
+{
+  "title": "v0.21.0 Open Bounded-Difference Cutoff Breakthroughs (Q3/Q4)",
+  "method": "Zero-checkpoint strict-positive-prefix DFS (Lean-proved sound via CutoffFrontierV021.strict_prefix_upper_sound) + CaDiCaL 1.9.5 periodic witness search + Lean/ASM/Rust/Zig multi-language verification",
+  "frontiers": [
+    {
+      "k": 3,
+      "D_range": "85..90",
+      "prior_status": "beta_3(69..84) = 1/5 exact plateau; D = 85 open",
+      "lower_bound": {
+        "fraction": "17/91",
+        "decimal": 0.186813,
+        "period": 91,
+        "ones": 17,
+        "valid_D_max": 90,
+        "witness": [0, 5, 9, 12, 14, 20, 30, 33, 34, 37, 39, 47, 49, 53, 83, 88, 90],
+        "lean_theorem": "CutoffFrontierV021.k3_D85_to_90_lower_17_91"
+      },
+      "upper_bounds_D85": [
+        {
+          "inequality": "5 * f_{3,85}(n) <= n + 39",
+          "fraction": "1/5",
+          "decimal": 0.200000,
+          "max_depth": 35,
+          "peak": 39,
+          "visits": 5871983093,
+          "dual_verified_rust_exact_visits": 5871983093,
+          "cpp_seconds": 46.73,
+          "rust_seconds": 31.24
+        },
+        {
+          "inequality": "96 * f_{3,85}(n) <= 19 * n + 757",
+          "fraction": "19/96",
+          "decimal": 0.197917,
+          "max_depth": 36,
+          "peak": 757,
+          "visits": 14303967131,
+          "cpp_seconds": 126.24
+        },
+        {
+          "inequality": "46 * f_{3,85}(n) <= 9 * n + 374",
+          "fraction": "9/46",
+          "decimal": 0.195652,
+          "max_depth": 44,
+          "peak": 374,
+          "visits": 30538817659,
+          "cpp_seconds": 306.33
+        },
+        {
+          "inequality": "26 * f_{3,85}(n) <= 5 * n + 222",
+          "fraction": "5/26",
+          "decimal": 0.192308,
+          "max_depth": 48,
+          "peak": 222,
+          "visits": 79186871485,
+          "cpp_seconds": 645.26
+        }
+      ],
+      "headline": "Breaks the beta_3(69..84) = 1/5 plateau strictly at D = 85: 17/91 (0.186813) <= beta_3(85..90) <= 5/26 (0.192308) < 1/5 (gap 0.005495)!"
+    },
+    {
+      "k": 4,
+      "D_range": "35..54",
+      "prior_status": "beta_4(27..34) = 2/5 exact plateau; D = 35 open",
+      "lower_bound": {
+        "fraction": "21/55",
+        "decimal": 0.381818,
+        "period": 55,
+        "ones": 21,
+        "valid_D_max": 54,
+        "witness": [0, 6, 13, 15, 17, 18, 21, 23, 31, 32, 33, 35, 36, 40, 41, 42, 45, 47, 48, 49, 52],
+        "lean_theorem": "CutoffFrontierV021.k4_D35_to_54_lower_21_55",
+        "verified_in": ["Lean 4 (6 kernels)", "NASM x86-64 ASM + C11", "Safe Rust", "Zig 0.17.0", "Python"]
+      },
+      "upper_bounds_D35": [
+        {
+          "inequality": "5 * f_{4,35}(n) <= 2 * n + 32",
+          "fraction": "2/5",
+          "decimal": 0.400000,
+          "max_depth": 52,
+          "peak": 32,
+          "visits": 2279529420,
+          "dual_verified_rust_exact_visits": 2279529420,
+          "cpp_seconds": 14.28,
+          "rust_seconds": 16.50
+        },
+        {
+          "inequality": "48 * f_{4,35}(n) <= 19 * n + 318",
+          "fraction": "19/48",
+          "decimal": 0.395833,
+          "max_depth": 56,
+          "peak": 318,
+          "visits": 9416073636,
+          "cpp_seconds": 53.15
+        },
+        {
+          "inequality": "18 * f_{4,35}(n) <= 7 * n + 126",
+          "fraction": "7/18",
+          "decimal": 0.388889,
+          "max_depth": 71,
+          "peak": 126,
+          "visits": 45576864492,
+          "cpp_seconds": 364.77
+        },
+        {
+          "inequality": "13 * f_{4,35}(n) <= 5 * n + 94",
+          "fraction": "5/13",
+          "decimal": 0.384615,
+          "max_depth": 95,
+          "peak": 94,
+          "visits": 133409549035,
+          "cpp_seconds": 910.12
+        }
+      ],
+      "headline": "Breaks the beta_4(27..34) = 2/5 plateau strictly at D = 35 and brackets ALL 20 cutoffs D = 35..54 within 2/715 = 0.002797: 21/55 <= beta_4(35..54) <= 5/13!"
+    },
+    {
+      "k": 5,
+      "D_range": "25..26",
+      "prior_status": "5/9 <= beta_5(25..26) <= 3/5 (gap 0.044444)",
+      "lower_bound": {
+        "fraction": "5/9",
+        "decimal": 0.555556,
+        "period": 27,
+        "ones": 15,
+        "valid_D_max": 26,
+        "witness": [0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 17, 25],
+        "lean_theorem": "CutoffFrontierV021.k5_D25_to_26_lower_5_9"
+      },
+      "upper_bounds_D25": [
+        {
+          "inequality": "22 * f_{5,25}(n) <= 13 * n + 186",
+          "fraction": "13/22",
+          "decimal": 0.590909,
+          "max_depth": 65,
+          "peak": 186,
+          "visits": 3808044827,
+          "dual_verified_rust_exact_visits": 3808044827,
+          "cpp_seconds": 60.63,
+          "rust_seconds": 63.17
+        },
+        {
+          "inequality": "12 * f_{5,25}(n) <= 7 * n + 110",
+          "fraction": "7/12",
+          "decimal": 0.583333,
+          "max_depth": 65,
+          "peak": 110,
+          "visits": 19992056841,
+          "cpp_seconds": 305.34
+        },
+        {
+          "inequality": "19 * f_{5,25}(n) <= 11 * n + 182",
+          "fraction": "11/19",
+          "decimal": 0.578947,
+          "max_depth": 66,
+          "peak": 182,
+          "visits": 59751122184,
+          "cpp_seconds": 856.40
+        }
+      ],
+      "headline": "Shatters the open beta_5(25..26) <= 3/5 ceiling down to 11/19 = 0.578947, nearly halving the bracket width!"
+    }
+  ]
+}

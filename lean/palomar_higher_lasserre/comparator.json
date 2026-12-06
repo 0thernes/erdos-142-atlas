@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "HigherOrderLasserreBarrier.indicator_feasible",
+    "HigherOrderLasserreBarrier.quad_bernoulli_mobius_decomp",
+    "HigherOrderLasserreBarrier.deltaInt_eq_zero_of_unhit",
+    "HigherOrderLasserreBarrier.lasserre_critical_two_sevenths_all_r_k",
+    "HigherOrderLasserreBarrier.lasserre2_H4_two_sevenths",
+    "HigherOrderLasserreBarrier.lasserre3_H6_two_sevenths",
+    "HigherOrderLasserreBarrier.lasserre_exact_full_blindness_lt",
+    "HigherOrderLasserreBarrier.bounded_codegree_lasserre_linear_barrier",
+    "HigherOrderLasserreBarrier.lasserre_linear_blindness_all_k_ge_r_plus_2",
+    "HigherOrderLasserreBarrier.lasserre3_H5_linear_barrier_all_N",
+    "HigherOrderLasserreBarrier.lasserre4_H6_linear_barrier_all_N",
+    "HigherOrderLasserreBarrier.pure_bernoulli_unbounded_degree_at_k_eq_r_plus_1",
+    "HigherOrderLasserreBarrier.higher_lasserre_nonvacuity"
+  ]
+}

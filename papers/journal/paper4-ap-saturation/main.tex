@@ -42,9 +42,9 @@
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, WA, USA}
 \email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs, native CaDiCaL LRAT proofs, and Zig verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI.}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs, native CaDiCaL LRAT proofs, and Zig verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
 
-\date{December 4, 2026}
+\date{December 6, 2026}
 
 \subjclass[2020]{Primary 11B25, 05D10; Secondary 05D05, 68V15}
 \keywords{arithmetic progressions, saturation number, additive energy, prime-base lifting, LRAT certification, Lean~4}
@@ -59,11 +59,11 @@ Let $s_k(N)$ denote the minimum cardinality of an \emph{inclusion-maximal} $k$-t
     (N - |A|)^2 \;\le\; 16\,|A|\,\max\bigl(E_{1,1}(A),\, E_{2,1}(A)\bigr),
   \]
   improving the naive $k^2$ prefactor to the uniform constant $16$ for all $k \ge 4$ (with sharp failure at $k = 3$). Coupled with the Balog--Szemer\'{e}di--Gowers/Freiman principle and Szemer\'{e}di's theorem as explicit hypotheses, this implies $s_k(N)/\sqrt{N} \to \infty$ for every $k \ge 4$.
-  \item \textbf{Signed Carry-Free Prime-Base Lifting and Sub-$N^{4/5}$ $k = 5$ Family:} Whenever $k \ge 3$ and $p = k+1$ is prime, $s_k((k+1)^t) \le (k-1)^t = N^{\log_{k+1}(k-1)}$ for all $t \ge 0$ (verified constructively, with composite-base failure certified at $k=5, b=6$). Using prime bases $b \in \{23, 31, 37, 43\}$ with signed slot-$2$ carry-free witness maps, we obtain the infinite sub-$N^{4/5}$ $k = 5$ family
+  \item \textbf{Signed Carry-Free Prime-Base Lifting (Both Prime $k+1$ and Prime $k$) and Sub-$N^{4/5}$ $k = 5$ Family:} Whenever $k \ge 3$ and $p = k+1$ is prime, $s_k((k+1)^t) \le (k-1)^t = N^{\log_{k+1}(k-1)}$ for all $t \ge 0$; complementing this in \code{HigherKSaturation.lean} (six independent Lean kernels), whenever $p = k \ge 3$ itself is prime, $s_p(p^t) \le (p-1)^t = N^{\log_p(p-1)}$ for every omitted residue slot and every $t \ge 0$, supplying the first kernel-checked infinite sublinear saturation upper bounds for $k \in \{7, 11, 13, 17, 19, 23\}$ (e.g., $s_7(7^t) \le 6^t \approx N^{0.920782}$), with sharp composite-base obstructions certified at $b \in \{6, 8, 9, 10\}$. Using prime bases $b \in \{23, 31, 37, 43\}$ with signed slot-$2$ carry-free witness maps, we obtain the infinite sub-$N^{4/5}$ $k = 5$ family
   \[
     s_5(43^t) \;\le\; 20^t \;=\; N^{\log_{43} 20} \;\approx\; N^{0.796483} \;<\; N^{4/5} \qquad (\forall t \ge 1).
   \]
-  \item \textbf{Exact $4$-AP Saturation Census $s_4(1\text{--}46)$:} We determine $s_4(N)$ for all $1 \le N \le 46$, certifying $s_4(1\text{--}22)$ and all maximal upper witnesses $23\text{--}46$ (including the palindromic optimal witness $W_{33}$ at $N=33$) inside Lean~4.35.0 via \code{LeanLRAT}, and independently verifying all $46$ witnesses and $30/30$ native CaDiCaL LRAT proofs ($4 \le N \le 33$, $\approx 6.04 \times 10^6$ hints) in Zig~0.17.0.
+  \item \textbf{Exact Saturation Censuses $s_4(1\text{--}46)$, $s_5(1\text{--}42)$, and $s_6(1\text{--}35)$:} We determine $s_4(N)$ for all $1 \le N \le 46$ (certifying $s_4(1\text{--}22)$ and all maximal upper witnesses $23\text{--}46$, including palindromic $W_{33}$, inside Lean~4.35.0 via \code{LeanLRAT}, with $30/30$ CaDiCaL LRAT proofs verified in Zig~0.17.0), and extend exact saturation censuses to $s_5(1\text{--}42)$ and $s_6(1\text{--}35)$ via CaDiCaL totalizer SAT/UNSAT with kernel-checked endpoint maximal witnesses $s_5(42) \le 18$ ($\log 18/\log 42 = 0.773467 < 4/5$) and $s_6(35) \le 20$.
 \end{enumerate}
 Erd\H{o}s Problem~\#142 on the maximum $r_k(N)$ remains open.
 \end{abstract}
@@ -139,9 +139,23 @@ In \code{lean/PrimeBaseSaturation.lean} (verified across five independent Lean~4
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Universal Prime-$k$ Saturation]\label{thm:prime-k}
+\leavevmode\\
+In \codesm{HigherKSaturation.lean} (importing \codesm{PrimeBaseSaturation}, checked across six independent Lean~4.35.0 kernels):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Prime-$k$ family, \code{prime_k_saturation}):} For every prime $p \ge 3$, every omitted digit $s \in [0, p)$, and every $t \in \N$, taking $G = [0, p) \setminus \{s\}$ ($|G| = p - 1$) is cyclically $p$-AP-free in $\Z_p$ by pigeonhole (every nonzero step $d \in [1, p)$ permutes $\Z_p$ transitively) and admits the unit carry-free witness map $\delta(s) = 1$, proving
+  \[
+    s_p(p^t) \;\le\; (p - 1)^t \;=\; N^{\log_p(p - 1)} \qquad (\forall t \ge 0).
+  \]
+  In particular, this closes the prime gaps left by Theorem~\ref{thm:primebase}(1) at $k \in \{7, 11, 13, 17, 19, 23\}$ (Table~\ref{tab:primebase}), starting with $s_7(7^t) \le 6^t \approx N^{0.920782}$ (\code{k7_base7_saturation}).
+  \item \textup{(Unified covering law, \codesm{prime_or_succ_prime_saturation}):} Whenever $k \ge 3$ satisfies $\operatorname{IsPrime}(k) \lor \operatorname{IsPrime}(k + 1)$, there exist explicit $b \ge 2$ and $1 \le m < b$ with $s_k(b^t) \le m^t$ for every $t \in \N$.
+  \item \textup{(Sharp composite-base obstructions, \codesm{neg_control_base8_k7_fails}, \codesm{base9_k8}, \codesm{base10_k9}):} Strictly within \texttt{[propext, Quot.sound]}, for $(k, b) \in \{(7, 8), (8, 9), (9, 10)\}$ the base-$b$ digit set $\mathcal{D}_b(\{1, \dots, k-1\}, 2)$ contains an explicit nontrivial $k$-AP (with steps $4, 3, 5$ starting at $9, 10, 11$, respectively; certified by \codesm{neg_control_base9_k8_fails} and \codesm{neg_control_base10_k9_fails}), confirming that primality of $b$ is sharp throughout.
+\end{enumerate}
+\end{theorem}
+
 \begin{table}[ht]
 \centering
-\caption{Kernel-checked infinite saturation families ($N = b^t$, $|A| = |G|^t$) in \texttt{PrimeBaseSaturation.lean}.}
+\caption{Kernel-checked infinite saturation families ($N = b^t$, $|A| = |G|^t$) in \texttt{PrimeBaseSaturation.lean} and \texttt{HigherKSaturation.lean}.}
 \label{tab:primebase}
 \footnotesize
 \begin{tabular}{@{}cccccc@{}}
@@ -155,6 +169,13 @@ $12$ & $13$ & $11$ & $0.934868$ & $0.9167$ & \codesm{k12_base13_saturation} \\
 $16$ & $17$ & $15$ & $0.955779$ & $0.9375$ & \codesm{k16_base17_saturation} \\
 $18$ & $19$ & $17$ & $0.962266$ & $0.9444$ & \codesm{k18_base19_saturation} \\
 \midrule
+$7$  & $7$  & $6$  & $0.920782$ & $0.8571$ & \codesm{HigherKSaturation.k7_base7_saturation} \\
+$11$ & $11$ & $10$ & $0.960253$ & $0.9091$ & \codesm{HigherKSaturation.k11_base11_saturation} \\
+$13$ & $13$ & $12$ & $0.968794$ & $0.9231$ & \codesm{HigherKSaturation.k13_base13_saturation} \\
+$17$ & $17$ & $16$ & $0.978602$ & $0.9412$ & \codesm{HigherKSaturation.k17_base17_saturation} \\
+$19$ & $19$ & $18$ & $0.981638$ & $0.9474$ & \codesm{HigherKSaturation.k19_base19_saturation} \\
+$23$ & $23$ & $22$ & $0.985826$ & $0.9565$ & \codesm{HigherKSaturation.k23_base23_saturation} \\
+\midrule
 $5$ & $23$ & $13$ & $0.818037$ & $0.8000$ & \codesm{k5_base23_saturation} \\
 $5$ & $31$ & $16$ & $0.807396$ & $0.8000$ & \codesm{k5_base31_saturation} \\
 $5$ & $37$ & $18$ & $0.800453$ & $0.8000$ & \codesm{k5_base37_saturation} \\
@@ -163,7 +184,7 @@ $5$ & $\mathbf{43}$ & $\mathbf{20}$ & $\mathbf{0.796483}$ & $0.8000$ & \codesm{k
 \end{tabular}
 \end{table}
 
-\section{Exact 4-AP Saturation Census for \texorpdfstring{$1 \le N \le 46$}{1 to 46}}\label{sec:s4}
+\section{Exact Saturation Censuses for \texorpdfstring{$s_4(1\text{--}46)$}{s4(1-46)}, \texorpdfstring{$s_5(1\text{--}42)$}{s5(1-42)}, and \texorpdfstring{$s_6(1\text{--}35)$}{s6(1-35)}}\label{sec:s4}
 
 Using SAT encodings with native CaDiCaL LRAT proof generation~\cite{CruzFilipe2017} embedded into Lean via \code{LeanLRAT} (\code{SaturationK4Exact.lean}) and cross-verified by a standalone Zig~0.17.0 verifier (\code{lab/saturation_k4/verify_s4.zig}), we determine exact values of $s_4(N)$ for all $1 \le N \le 46$ (Table~\ref{tab:s4}).
 
@@ -199,6 +220,34 @@ $s_4(N)$ & \textbf{11}$^\dagger$ & \textbf{12} & \textbf{12} & \textbf{12} & \te
 \end{tabular}
 \end{table}
 
+\begin{proposition}[Exact $5$-AP and $6$-AP Saturation Censuses and Kernel-Checked Endpoint Witnesses]\label{prop:s5s6}
+Using totalizer SAT/UNSAT encodings in CaDiCaL~1.9.5 (\code{lab/higher_lasserre_chain/s5_s6_exact_censuses.json}, \texttt{computer-assisted}), we determine the exact saturation numbers $s_5(1\text{--}42)$ and $s_6(1\text{--}35)$ (Table~\ref{tab:s5s6}). Both endpoint maximal upper witnesses are kernel-checked in zero-Mathlib Lean~4.35.0 (\code{HigherKSaturation.s5_42_upper_18} and \code{HigherKSaturation.s6_35_upper_20}, \texttt{proof-checked}):
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt]
+  \item $s_5(42) = 18$ ($\log 18/\log 42 = 0.773467 < 4/5$), with four-point plateaus at $s_5(26\text{--}29) = 14$ and $s_5(39\text{--}42) = 18$;
+  \item $s_6(35) = 20$, with three-point plateaus at $s_6(18\text{--}20) = 12$, $s_6(26\text{--}28) = 16$, and $s_6(30\text{--}32) = 18$.
+\end{itemize}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $5$-AP saturation census $s_5(1\text{--}42)$ and $6$-AP saturation census $s_6(1\text{--}35)$ (\texttt{s5\_s6\_exact\_censuses.json}; boldface marks length-$3$/$4$ plateaus; $^\dagger$Lean-verified endpoint maximal witnesses).}
+\label{tab:s5s6}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}r|cccccccccccccccccccccc@{}}
+\toprule
+$N$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 \\
+$s_5(N)$ & 1 & 2 & 3 & 4 & 4 & 4 & 5 & 6 & 6 & 7 & 7 & 8 & 8 & 9 & 9 & 10 & 10 & 10 & 11 & 11 & 12 & 12 \\
+$s_6(N)$ & 1 & 2 & 3 & 4 & 5 & 5 & 5 & 6 & 7 & 8 & 8 & 9 & 9 & 10 & 10 & 11 & 11 & \textbf{12} & \textbf{12} & \textbf{12} & 13 & 13 \\
+\midrule
+$N$ & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 & 41 & 42 & & \\
+$s_5(N)$ & 12 & 13 & 13 & \textbf{14} & \textbf{14} & \textbf{14} & \textbf{14} & 15 & 15 & 15 & 16 & 16 & 16 & 17 & 17 & 17 & \textbf{18} & \textbf{18} & \textbf{18} & \textbf{18}$^\dagger$ & & \\
+$s_6(N)$ & 14 & 15 & 15 & \textbf{16} & \textbf{16} & \textbf{16} & 17 & \textbf{18} & \textbf{18} & \textbf{18} & 19 & 19 & 20$^\dagger$ & --- & --- & --- & --- & --- & --- & --- & & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
 
 \begin{table}[ht]
@@ -216,8 +265,10 @@ Thm.~\ref{thm:sqrt-sep} & $N \le |S|^2$ ($k \ge 4$) versus $2N \le 3|S|^2 - |S|$
 Thm.~\ref{thm:energy}(1--3) & Constant-$16$ energy bound for all $k \ge 4$ & \texttt{proof-checked} & \codesm{PrimeBaseSaturation.k_ge_4_uniform_energy_lower} \\
 Thm.~\ref{thm:energy}(4) & $s_k(N)/\sqrt{N} \to \infty$ given BSG--Freiman + Szemer\'{e}di & \texttt{proof-checked} & \codesm{SaturationEnergyGap.super_sqrt_saturation_all_k_ge_4} \\
 Thm.~\ref{thm:primebase} & $s_k((k+1)^t) \le (k-1)^t$; $s_5(43^t) \le 20^t < N^{4/5}$ & \texttt{proof-checked} & \codesm{PrimeBaseSaturation.k5_base43_sub_four_fifths} \\
+Thm.~\ref{thm:prime-k} & $s_p(p^t) \le (p-1)^t$ ($\forall$ prime $p \ge 3$); $b \in \{8,9,10\}$ obstructions & \texttt{proof-checked} & \codesm{HigherKSaturation.prime_k_saturation} \\
 Thm.~\ref{thm:s4}(1--2) & Exact $s_4(1\text{--}22)$ (\code{LeanLRAT}); witnesses $23\text{--}46$ & \texttt{proof-checked} & \codesm{SaturationK4Exact} \\
 Thm.~\ref{thm:s4}(3) & Lower bounds $s_4(23\text{--}33)$ (Zig LRAT) and $34\text{--}46$ (SAT) & \texttt{computer-assisted} & \codesm{verify_s4.zig}; CaDiCaL~2.1.2 \\
+Prop.~\ref{prop:s5s6} & Exact $s_5(1\text{--}42)$, $s_6(1\text{--}35)$; Lean witnesses $s_5(42) \le 18, s_6(35) \le 20$ & \texttt{computer-assisted} / \texttt{proof-checked} & \codesm{HigherKSaturation.s5_42_upper_18}, \codesm{s6_35_upper_20} \\
 \bottomrule
 \end{tabular}}
 \end{table}

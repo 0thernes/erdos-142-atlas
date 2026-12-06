@@ -1,0 +1,93 @@
+{
+  "status": "ALL_PASS",
+  "link1_spectral_checks": [
+    {
+      "r": 2,
+      "k": 4,
+      "N": 10,
+      "p": 2,
+      "q": 7,
+      "num_subsets": 56,
+      "objective": 2.85714286,
+      "expected_objective": 2.85714286,
+      "min_eig": 0.009498752981780344,
+      "neg_tamper_min_eig": -1.380424488932243,
+      "pass": true
+    },
+    {
+      "r": 2,
+      "k": 4,
+      "N": 14,
+      "p": 2,
+      "q": 7,
+      "num_subsets": 106,
+      "objective": 4.0,
+      "expected_objective": 4.0,
+      "min_eig": 0.006600896939379999,
+      "neg_tamper_min_eig": -1.4650276605383952,
+      "pass": true
+    },
+    {
+      "r": 3,
+      "k": 5,
+      "N": 9,
+      "p": 1,
+      "q": 20,
+      "num_subsets": 130,
+      "objective": 0.45,
+      "expected_objective": 0.45,
+      "min_eig": 0.000100836195968602,
+      "neg_tamper_min_eig": -1.0208026780661745,
+      "pass": true
+    },
+    {
+      "r": 3,
+      "k": 6,
+      "N": 9,
+      "p": 2,
+      "q": 7,
+      "num_subsets": 130,
+      "objective": 2.57142857,
+      "expected_objective": 2.57142857,
+      "min_eig": 0.002169880667986984,
+      "neg_tamper_min_eig": -1.3571368417209504,
+      "pass": true
+    }
+  ],
+  "link3_cutoff_and_saturation_checks": {
+    "k4_D35_54_witness": {
+      "P": 55,
+      "ones": 21,
+      "density": "21/55",
+      "valid_D_max": 54
+    },
+    "k5_D25_26_witness": {
+      "P": 27,
+      "ones": 15,
+      "density": "5/9",
+      "valid_D_max": 26
+    },
+    "k3_D85_90_witness": {
+      "P": 91,
+      "ones": 17,
+      "density": "17/91",
+      "valid_D_max": 90
+    },
+    "k3_D85_legacy_witness": {
+      "P": 86,
+      "ones": 16,
+      "density": "8/43",
+      "valid_D_max": 85
+    },
+    "s5_42_exact": 18,
+    "s6_35_exact": 20,
+    "prime_k_exponents": {
+      "7": 0.920782,
+      "11": 0.960253,
+      "13": 0.968794,
+      "17": 0.978602,
+      "19": 0.981638,
+      "23": 0.985823
+    }
+  }
+}

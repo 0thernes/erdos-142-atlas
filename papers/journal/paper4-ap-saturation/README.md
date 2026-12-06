@@ -2,7 +2,7 @@
 
 - **Target Venue:** *The Electronic Journal of Combinatorics*
 - **Author:** Alexander Stephen Donahue (`ORCID 0009-0006-8168-9648`), Independent Researcher, Spokane, WA, USA
-- **Epistemic Scope:** Zero-Mathlib Lean 4.35.0 (`SaturationK4Theory.lean`, `SaturationEnergyGap.lean`, `PrimeBaseSaturation.lean`, `SaturationK4Exact.lean`) + Zig 0.17.0 native LRAT verification for `s_4(4..33)` and exact CaDiCaL SAT census through `s_4(46)`. Erdős Problem #142 remains open.
+- **Epistemic Scope:** Zero-Mathlib Lean 4.35.0 (`SaturationK4Theory.lean`, `SaturationEnergyGap.lean`, `PrimeBaseSaturation.lean`, `HigherKSaturation.lean` — 6-kernel verified `s_p(p^t) ≤ (p-1)^t` for all prime `p ≥ 3`, composite obstructions `b ∈ {8,9,10}`, and endpoint witnesses `s_5(42) ≤ 18, s_6(35) ≤ 20` — plus `SaturationK4Exact.lean`) + Zig 0.17.0 native LRAT verification for `s_4(4..33)` and exact CaDiCaL SAT censuses `s_4(1..46)`, `s_5(1..42)`, and `s_6(1..35)`. Erdős Problem #142 remains open.
 - **Artifacts:**
   - `main.tex`, `refs.bib`
   - `dist/Donahue_2026_ap_saturation.pdf`

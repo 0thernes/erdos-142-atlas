@@ -1,0 +1,36 @@
+{
+  "title": "Exact 5-AP and 6-AP Saturation Censuses s_5(1..42) and s_6(1..35)",
+  "solver": "PySAT CaDiCaL 1.9.5 (totalizer cardinality encoding, exact SAT + UNSAT at m-1)",
+  "lean_verified_witnesses": {
+    "s_5(42)": {"module": "HigherKSaturation", "theorem": "s5_42_upper_18", "value": 18},
+    "s_6(35)": {"module": "HigherKSaturation", "theorem": "s6_35_upper_20", "value": 20}
+  },
+  "s_5_1_to_42": [
+    1, 2, 3, 4, 4, 4, 5, 6, 6, 7,
+    7, 8, 8, 9, 9, 10, 10, 10, 11, 11,
+    12, 12, 12, 13, 13, 14, 14, 14, 14, 15,
+    15, 15, 16, 16, 16, 17, 17, 17, 18, 18,
+    18, 18
+  ],
+  "s_6_1_to_35": [
+    1, 2, 3, 4, 5, 5, 5, 6, 7, 8,
+    8, 9, 9, 10, 10, 11, 11, 12, 12, 12,
+    13, 13, 14, 15, 15, 16, 16, 16, 17, 18,
+    18, 18, 19, 19, 20
+  ],
+  "notable_plateaus": {
+    "s_5_plateau_14": "N = 26..29 (4 consecutive values equal to 14)",
+    "s_5_plateau_18": "N = 39..42 (4 consecutive values equal to 18; log(18)/log(42) = 0.773467 < 4/5)",
+    "s_6_plateau_12": "N = 18..20 (3 consecutive values equal to 12)",
+    "s_6_plateau_16": "N = 26..28 (3 consecutive values equal to 16)",
+    "s_6_plateau_18": "N = 30..32 (3 consecutive values equal to 18)"
+  },
+  "prime_k_infinite_families": [
+    {"k": 7,  "base": 7,  "size": 6,  "exponent": 0.920782, "theorem": "HigherKSaturation.k7_base7_saturation"},
+    {"k": 11, "base": 11, "size": 10, "exponent": 0.960253, "theorem": "HigherKSaturation.k11_base11_saturation"},
+    {"k": 13, "base": 13, "size": 12, "exponent": 0.968794, "theorem": "HigherKSaturation.k13_base13_saturation"},
+    {"k": 17, "base": 17, "size": 16, "exponent": 0.978602, "theorem": "HigherKSaturation.k17_base17_saturation"},
+    {"k": 19, "base": 19, "size": 18, "exponent": 0.981638, "theorem": "HigherKSaturation.k19_base19_saturation"},
+    {"k": 23, "base": 23, "size": 22, "exponent": 0.985826, "theorem": "HigherKSaturation.k23_base23_saturation"}
+  ]
+}

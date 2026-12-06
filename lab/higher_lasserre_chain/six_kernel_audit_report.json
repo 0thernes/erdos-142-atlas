@@ -1,0 +1,196 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "modules": {
+    "HigherOrderLasserreBarrier": {
+      "theorems": [
+        "HigherOrderLasserreBarrier.indicator_feasible",
+        "HigherOrderLasserreBarrier.quad_bernoulli_mobius_decomp",
+        "HigherOrderLasserreBarrier.deltaInt_eq_zero_of_unhit",
+        "HigherOrderLasserreBarrier.lasserre_critical_two_sevenths_all_r_k",
+        "HigherOrderLasserreBarrier.lasserre2_H4_two_sevenths",
+        "HigherOrderLasserreBarrier.lasserre3_H6_two_sevenths",
+        "HigherOrderLasserreBarrier.lasserre_exact_full_blindness_lt",
+        "HigherOrderLasserreBarrier.bounded_codegree_lasserre_linear_barrier",
+        "HigherOrderLasserreBarrier.lasserre_linear_blindness_all_k_ge_r_plus_2",
+        "HigherOrderLasserreBarrier.lasserre3_H5_linear_barrier_all_N",
+        "HigherOrderLasserreBarrier.lasserre4_H6_linear_barrier_all_N",
+        "HigherOrderLasserreBarrier.pure_bernoulli_unbounded_degree_at_k_eq_r_plus_1",
+        "HigherOrderLasserreBarrier.higher_lasserre_nonvacuity"
+      ],
+      "theorem_count": 13,
+      "export_bytes": 17489644,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 4.01
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'HigherOrderLasserreBarrier.indicator_feasible' depends on axioms: [propext, Quot.sound]",
+          "'HigherOrderLasserreBarrier.quad_bernoulli_mobius_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherOrderLasserreBarrier.deltaInt_eq_zero_of_unhit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherOrderLasserreBarrier.lasserre_critical_two_sevenths_all_r_k' depends on axioms: [propext,",
+          "'HigherOrderLasserreBarrier.lasserre2_H4_two_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherOrderLasserreBarrier.lasserre3_H6_two_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherOrderLasserreBarrier.lasserre_exact_full_blindness_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherOrderLasserreBarrier.bounded_codegree_lasserre_linear_barrier' depends on axioms: [propext,",
+          "'HigherOrderLasserreBarrier.lasserre_linear_blindness_all_k_ge_r_plus_2' depends on axioms: [propext,",
+          "'HigherOrderLasserreBarrier.lasserre3_H5_linear_barrier_all_N' depends on axioms: [propext,",
+          "'HigherOrderLasserreBarrier.lasserre4_H6_linear_barrier_all_N' depends on axioms: [propext,",
+          "'HigherOrderLasserreBarrier.pure_bernoulli_unbounded_degree_at_k_eq_r_plus_1' depends on axioms: [propext,",
+          "'HigherOrderLasserreBarrier.higher_lasserre_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 5.28
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 5.23
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 0.8,
+        "summary": "con-leche: accepted 2908 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 0.54,
+        "summary": "con-ron: accepted 2908 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 1.68,
+        "summary": ""
+      }
+    },
+    "HigherKSaturation": {
+      "theorems": [
+        "HigherKSaturation.prime_k_saturation",
+        "HigherKSaturation.k7_base7_saturation",
+        "HigherKSaturation.k11_base11_saturation",
+        "HigherKSaturation.k13_base13_saturation",
+        "HigherKSaturation.k17_base17_saturation",
+        "HigherKSaturation.k19_base19_saturation",
+        "HigherKSaturation.k23_base23_saturation",
+        "HigherKSaturation.prime_or_succ_prime_saturation",
+        "HigherKSaturation.neg_control_base8_k7_fails",
+        "HigherKSaturation.neg_control_base9_k8_fails",
+        "HigherKSaturation.neg_control_base10_k9_fails",
+        "HigherKSaturation.s5_42_upper_18",
+        "HigherKSaturation.s6_35_upper_20"
+      ],
+      "theorem_count": 13,
+      "export_bytes": 11850681,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 15.19
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'HigherKSaturation.prime_k_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.k7_base7_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.k11_base11_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.k13_base13_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.k17_base17_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.k19_base19_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.k23_base23_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.prime_or_succ_prime_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.neg_control_base8_k7_fails' depends on axioms: [propext, Quot.sound]",
+          "'HigherKSaturation.neg_control_base9_k8_fails' depends on axioms: [propext, Quot.sound]",
+          "'HigherKSaturation.neg_control_base10_k9_fails' depends on axioms: [propext, Quot.sound]",
+          "'HigherKSaturation.s5_42_upper_18' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'HigherKSaturation.s6_35_upper_20' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 13.79
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 20.36
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 10.91,
+        "summary": "con-leche: accepted 2467 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 6.27,
+        "summary": "con-ron: accepted 2467 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 10.88,
+        "summary": ""
+      }
+    },
+    "CutoffFrontierV021": {
+      "theorems": [
+        "CutoffFrontierV021.periodic_cutoff_lower",
+        "CutoffFrontierV021.k3_D85_to_90_lower_17_91",
+        "CutoffFrontierV021.k4_D35_to_54_lower_21_55",
+        "CutoffFrontierV021.k5_D25_to_26_lower_5_9",
+        "CutoffFrontierV021.neg_ctrl_W91_fails_D91",
+        "CutoffFrontierV021.neg_ctrl_W55_fails_D55",
+        "CutoffFrontierV021.neg_ctrl_W27_fails_D27",
+        "CutoffFrontierV021.strict_prefix_upper_sound"
+      ],
+      "theorem_count": 8,
+      "export_bytes": 6779552,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 37.55
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'CutoffFrontierV021.periodic_cutoff_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'CutoffFrontierV021.k3_D85_to_90_lower_17_91' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'CutoffFrontierV021.k4_D35_to_54_lower_21_55' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'CutoffFrontierV021.k5_D25_to_26_lower_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'CutoffFrontierV021.neg_ctrl_W91_fails_D91' depends on axioms: [propext, Quot.sound]",
+          "'CutoffFrontierV021.neg_ctrl_W55_fails_D55' depends on axioms: [propext, Quot.sound]",
+          "'CutoffFrontierV021.neg_ctrl_W27_fails_D27' depends on axioms: [propext, Quot.sound]",
+          "'CutoffFrontierV021.strict_prefix_upper_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 29.79
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 35.24
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 22.49,
+        "summary": "con-leche: accepted 2011 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 8.52,
+        "summary": "con-ron: accepted 2011 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 16.44,
+        "summary": ""
+      }
+    }
+  },
+  "negative_tamper_test": {
+    "sorry_rejected_rc": 1,
+    "wrong_proof_rejected_rc": 1,
+    "pass": true
+  },
+  "status": "ALL_6_KERNELS_PASS"
+}

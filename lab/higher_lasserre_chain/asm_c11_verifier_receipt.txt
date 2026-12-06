@@ -1,0 +1,9 @@
+HIGHER_LASSERRE_ASM_VERIFIER_START
+ASM_LASSERRE_CHECK r=2 k=4 N=8 nsub=37 D=2401 obj_ok=1 min_qf=142532 tamper_caught=1
+ASM_LASSERRE_CHECK r=2 k=4 N=10 nsub=56 D=2401 obj_ok=1 min_qf=212900 tamper_caught=1
+ASM_LASSERRE_CHECK r=3 k=6 N=8 nsub=93 D=117649 obj_ok=1 min_qf=10264571 tamper_caught=1
+ASM_LASSERRE_CHECK r=3 k=6 N=9 nsub=130 D=117649 obj_ok=1 min_qf=14147540 tamper_caught=1
+ASM_AMGM_MARGIN m1=338 m2=490 PASS
+ASM_PERIOD55_WITNESS k=4 P=55 ones=21 valid_D1_54=1 fail_D55_neg_ctrl=1 PASS
+ASM_PERIOD27_WITNESS k=5 P=27 ones=15 valid_D1_26=1 fail_D27_neg_ctrl=1 PASS
+HIGHER_LASSERRE_ASM_VERIFIER_ALL_PASS

@@ -1,0 +1,84 @@
+{
+  "package": "lean/palomar_higher_lasserre",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lake_build": {
+    "rc": 0,
+    "seconds": 11.68
+  },
+  "falsify_neg_control_bad_zero": {
+    "rc": 0,
+    "seconds": 2.08
+  },
+  "modules": {
+    "Solution": {
+      "targets": [
+        "PalomarHigherLasserre.solve_critical_two_sevenths",
+        "PalomarHigherLasserre.solve_bounded_codegree_linear",
+        "PalomarHigherLasserre.solve_all_k_ge_r_plus_2",
+        "PalomarHigherLasserre.solve_tightness_at_k_eq_r_plus_1",
+        "HigherOrderLasserreBarrier.indicator_feasible"
+      ],
+      "declarations_verified": 2956,
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 11.87
+      },
+      "leanchecker_fresh": {
+        "rc": 0,
+        "seconds": 124.96
+      },
+      "leanexport": {
+        "rc": 0,
+        "seconds": 24.28,
+        "bytes": 17604866
+      },
+      "con_leche_verified": {
+        "rc": 0,
+        "seconds": 2.87,
+        "msg": "con-leche: accepted 2956 declarations (--verified)"
+      },
+      "con_ron_verified": {
+        "rc": 0,
+        "seconds": 1.38,
+        "msg": "con-ron: accepted 2956 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 4.62
+      }
+    },
+    "NonVacuity": {
+      "targets": [
+        "PalomarHigherLasserre.nonvacuity_concrete"
+      ],
+      "declarations_verified": 2751,
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 16.42
+      },
+      "leanchecker_fresh": {
+        "rc": 0,
+        "seconds": 119.06
+      },
+      "leanexport": {
+        "rc": 0,
+        "seconds": 5.1,
+        "bytes": 15067684
+      },
+      "con_leche_verified": {
+        "rc": 0,
+        "seconds": 2.76,
+        "msg": "con-leche: accepted 2751 declarations (--verified)"
+      },
+      "con_ron_verified": {
+        "rc": 0,
+        "seconds": 1.11,
+        "msg": "con-ron: accepted 2751 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 3.77
+      }
+    }
+  }
+}

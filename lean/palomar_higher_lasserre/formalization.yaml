@@ -1,0 +1,34 @@
+schema_version: "1.0"
+package_id: "0thernes-erdos142-higher-order-lasserre-barriers"
+title: "Universal Higher-Order Lasserre / Degree-2r Sum-of-Squares Linear Blindness on Bounded-Pair-Codegree Hypergraphs and H_k(N)"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_module: "Challenge"
+solution_module: "Solution"
+non_vacuity_module: "NonVacuity"
+axioms_allowed:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+verification_kernels:
+  - "lean 4.35.0 (-DwarningAsError=true)"
+  - "leanchecker"
+  - "leanchecker-paranoid"
+  - "con-leche --verified"
+  - "con-ron --verified"
+  - "nanoda_bin (unpermitted_axiom_hard_error=true)"
+epistemic_scope:
+  proves_erdos_142: false
+  status_of_erdos_142: "OPEN"
+  what_is_proved:
+    - "Soundness of literal integer-scaled level-r Boolean Lasserre relaxation (r_k(N) <= L_r^+(H_k(N)) <= L_r(H_k(N)))"
+    - "Universal critical-threshold barrier L_r^+(H_k(N)) >= (2/7) N for all r >= 2, k >= 2r, N"
+    - "Universal bounded-pair-codegree hypergraph barrier L_r^+(H) >= N / (2 + 8^r * (r + r^2 * Delta_2 * k + 1)^r) for all r >= 1, k >= r + 2, N"
+    - "Specialization to k-AP hypergraphs H_k(N) with Delta_2 = k(k-1)/2 (including Degree-6 SoS on H_5 and Degree-8 SoS on H_6)"
+    - "Exact tightness witness showing unbounded Theta(N) row degree at k = r + 1 for pure unboosted Bernoulli"

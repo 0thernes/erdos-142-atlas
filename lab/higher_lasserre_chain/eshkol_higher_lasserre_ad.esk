@@ -1,0 +1,107 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; LINK 4A (v0.21.0): Compiled Eshkol Exact Higher-Order Automatic Differentiation Audit
+;; Coupled Directly to:
+;;   1. Link 1 (HigherOrderLasserreBarrier.lean):
+;;      Critical Lasserre threshold alpha_r = 1 / (1 + (r * (2*r - 1))^(1/r)) for L_r^+(H_{2r}(N))
+;;      Exact derivatives d(alpha_r)/dr, d^2(alpha_r)/dr^2, unique critical minimum r*,
+;;      strict global floor alpha_r >= 2/7 (r >= 2), and asymptotic approach alpha_r -> 1/2.
+;;   2. Link 3A (Open Cutoffs k=4 D=35 and k=5 D=25):
+;;      Exact AD sensitivity of the bounded-difference power-law exponent gamma = -log(beta)/log(D).
+;;   3. Link 3B (HigherKSaturation.lean):
+;;      Prime-k saturation exponent e_p(x) = log(x - 1) / log(x) vs prime-(k+1) exponent
+;;      e_succ(x) = log(x - 1) / log(x + 1), exact gap sensitivity and curvature.
+
+(define ln2 (log 2.0))
+
+;; --- Part 1: Universal Critical Lasserre Curve alpha(r) = 1 / (1 + (r*(2r-1))^(1/r)) ---
+(define (crit-deg r)
+  (* r (- (* 2.0 r) 1.0)))
+
+(define (crit-root r)
+  (exp (/ (log (crit-deg r)) r)))
+
+(define (alpha-crit r)
+  (/ 1.0 (+ 1.0 (crit-root r))))
+
+(define d-alpha-crit (derivative alpha-crit))
+(define d2-alpha-crit (derivative (derivative alpha-crit)))
+
+;; Margin above our proved universal constant 2/7 (exact Lean theorem for all r >= 2):
+(define (margin-above-2-7 r)
+  (- (alpha-crit r) (/ 2.0 7.0)))
+
+;; Newton-Raphson on d(alpha_crit)/dr = 0 to locate the exact real minimum r*!
+(define (newton-min r steps)
+  (if (= steps 0)
+      r
+      (let ((g (d-alpha-crit r))
+            (dg (d2-alpha-crit r)))
+        (newton-min (- r (/ g dg)) (- steps 1)))))
+
+(define r-star (newton-min 2.2 12))
+
+;; --- Part 2: Universal Bounded-Codegree Denominator log10 q(r, k) for k = r + 2 ---
+;; q(r) = 2 + 8^r * (r + r^2 * ((r+2)*(r+1)/2) * (r+2) + 1)^r
+(define (log10-universal-denom r)
+  (let* ((k (+ r 2.0))
+         (delta2 (* 0.5 k (- k 1.0)))
+         (pool (+ r (* r r delta2 k) 1.0)))
+    (/ (log (+ 2.0 (exp (* r (+ (log 8.0) (log pool)))))) (log 10.0))))
+
+(define d-log10-denom (derivative log10-universal-denom))
+
+;; --- Part 3: Prime-k vs Prime-(k+1) Saturation Exponent Curves ---
+(define (exp-prime-k x)
+  (/ (log (- x 1.0)) (log x)))
+
+(define (exp-prime-k-plus-1 x)
+  (/ (log (- x 1.0)) (log (+ x 1.0))))
+
+(define (exp-gap x)
+  (- (exp-prime-k x) (exp-prime-k-plus-1 x)))
+
+(define d-exp-prime-k (derivative exp-prime-k))
+(define d-exp-prime-k-plus-1 (derivative exp-prime-k-plus-1))
+(define d-exp-gap (derivative exp-gap))
+
+;; --- Part 4: Bounded-Difference Cutoff Effective Scaling Exponent ---
+(define (cutoff-gamma beta D)
+  (/ (- (log beta)) (log D)))
+
+(define (gamma-k4-at-35 beta)
+  (cutoff-gamma beta 35.0))
+
+(define d-gamma-k4-35 (derivative gamma-k4-at-35))
+
+(display "ESHKOL_HIGHER_LASSERRE_AD_START") (newline)
+(display "=== PART 1: UNIVERSAL CRITICAL LASSERRE CURVE alpha_r (k = 2r) ===") (newline)
+(display "alpha_r2=") (display (alpha-crit 2.0)) (newline)
+(display "alpha_r3=") (display (alpha-crit 3.0)) (newline)
+(display "alpha_r4=") (display (alpha-crit 4.0)) (newline)
+(display "alpha_r10=") (display (alpha-crit 10.0)) (newline)
+(display "alpha_r100=") (display (alpha-crit 100.0)) (newline)
+(display "d_alpha_r2=") (display (d-alpha-crit 2.0)) (newline)
+(display "d_alpha_r3=") (display (d-alpha-crit 3.0)) (newline)
+(display "d2_alpha_r2=") (display (d2-alpha-crit 2.0)) (newline)
+(display "newton_r_star=") (display r-star) (newline)
+(display "alpha_at_r_star=") (display (alpha-crit r-star)) (newline)
+(display "margin_r2_above_2_7=") (display (margin-above-2-7 2.0)) (newline)
+(display "margin_r_star_above_2_7=") (display (margin-above-2-7 r-star)) (newline)
+(display "=== PART 2: BOUNDED-CODEGREE DENOMINATOR log10(q(r, r+2)) ===") (newline)
+(display "log10_q_r2_k4=") (display (log10-universal-denom 2.0)) (newline)
+(display "log10_q_r3_k5=") (display (log10-universal-denom 3.0)) (newline)
+(display "log10_q_r4_k6=") (display (log10-universal-denom 4.0)) (newline)
+(display "d_log10_q_dr_at_r3=") (display (d-log10-denom 3.0)) (newline)
+(display "=== PART 3: PRIME-k vs PRIME-(k+1) SATURATION EXPONENTS ===") (newline)
+(display "exp_prime_k7=") (display (exp-prime-k 7.0)) (newline)
+(display "exp_prime_k11=") (display (exp-prime-k 11.0)) (newline)
+(display "exp_prime_k13=") (display (exp-prime-k 13.0)) (newline)
+(display "exp_succ_k6=") (display (exp-prime-k-plus-1 6.0)) (newline)
+(display "exp_succ_k10=") (display (exp-prime-k-plus-1 10.0)) (newline)
+(display "d_exp_prime_k_at_7=") (display (d-exp-prime-k 7.0)) (newline)
+(display "d_exp_gap_at_7=") (display (d-exp-gap 7.0)) (newline)
+(display "=== PART 4: CUTOFF SCALING SENSITIVITY (k=4 D=35) ===") (newline)
+(display "gamma_k4_D35_lo_21_55=") (display (gamma-k4-at-35 (/ 21.0 55.0))) (newline)
+(display "gamma_k4_D35_hi_5_13=") (display (gamma-k4-at-35 (/ 5.0 13.0))) (newline)
+(display "d_gamma_dbeta_k4_D35=") (display (d-gamma-k4-35 (/ 21.0 55.0))) (newline)
+(display "ESHKOL_HIGHER_LASSERRE_AD_PASS") (newline)
