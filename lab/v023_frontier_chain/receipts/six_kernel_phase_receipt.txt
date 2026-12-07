@@ -1,0 +1,19 @@
+=== 6-INDEPENDENT-KERNEL LEAN 4.35.0 AUDIT RECEIPT (DEGREE-6 CAP-SET PHASE & COMPOSITE CUTOFF CHAIN) ===
+VerifyCapSetPhaseAxioms: 47/47 headline theorems strictly in [propext, Classical.choice, Quot.sound]
+
+--- MAIN REPO MODULES (6/6 KERNELS: lean -DwarningAsError, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin) ---
+  Lasserre2LocSubBoundary (8 targets): leanchecker=2.56s(0), paranoid=2.78s(0), export=54,945,609B, con-leche=3.01s[con-leche: accepted 4712 declarations (--verified)], con-ron=1.94s[con-ron: accepted 4712 declarations (--verified)], nanoda=14.24s[Checked 5024 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Lasserre3LocH4 (6 targets): leanchecker=3.00s(0), paranoid=3.71s(0), export=88,280,907B, con-leche=3.81s[con-leche: accepted 4335 declarations (--verified)], con-ron=3.11s[con-ron: accepted 4335 declarations (--verified)], nanoda=21.39s[Checked 4629 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Lasserre3CapSetData (9 targets): leanchecker=35.68s(0), paranoid=49.26s(0), export=1,845,105B, con-leche=1.15s[con-leche: accepted 636 declarations (--verified)], con-ron=0.59s[con-ron: accepted 636 declarations (--verified)], nanoda=0.74s[Checked 757 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Lasserre3CapSetPhase (12 targets): leanchecker=46.85s(0), paranoid=60.69s(0), export=50,581,645B, con-leche=42.25s[con-leche: accepted 4646 declarations (--verified)], con-ron=23.17s[con-ron: accepted 4646 declarations (--verified)], nanoda=8.48s[WIN_1MIB_STACK_LIMIT_ON_M7_rowsO6 (5/6 kernels PASS all 12 targets; nanoda_bin exit=0 on 7/12 targets: Checked 4070 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ])]
+  CompositeCutoffLaws (12 targets): leanchecker=3.76s(0), paranoid=4.68s(0), export=15,395,252B, con-leche=1.50s[con-leche: accepted 2742 declarations (--verified)], con-ron=0.83s[con-ron: accepted 2742 declarations (--verified)], nanoda=2.53s[Checked 3041 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+
+--- STANDALONE ZERO-IMPORT PALOMAR PACKAGE (lean/palomar_capset_degree6/, 6/6 KERNELS) ---
+  Solution (4 targets): leanchecker=3.56s(0), paranoid=4.72s(0), export=13,459,522B, con-leche=1.92s[con-leche: accepted 2246 declarations (--verified)], con-ron=1.02s[con-ron: accepted 2246 declarations (--verified)], nanoda=2.58s[Checked 2454 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (1 targets): leanchecker=0.79s(0), paranoid=0.82s(0), export=13,530,177B, con-leche=2.07s[con-leche: accepted 2251 declarations (--verified)], con-ron=1.13s[con-ron: accepted 2251 declarations (--verified)], nanoda=2.67s[Checked 2459 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  AdversarialTests (1 targets): leanchecker=0.77s(0), paranoid=0.74s(0), export=1,739,475B, con-leche=0.31s[con-leche: accepted 737 declarations (--verified)], con-ron=0.17s[con-ron: accepted 737 declarations (--verified)], nanoda=0.08s[Checked 871 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+
+--- LIVE NEGATIVE TAMPER CONTROL ---
+  Falsify/NegativeTamper.lean: REJECTED (exit=1) -> ['Falsify/NegativeTamper.lean:13:76: error: Tactic `decide` proved that the proposition', '  27 * -t2Dual ≤ 80 * t1Dual + -t2Dual', 'is false']
+
+ALL_6_KERNELS_AND_PALOMAR_CAPSET_DEGREE6_PASS

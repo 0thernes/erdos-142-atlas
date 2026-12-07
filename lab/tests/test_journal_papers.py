@@ -34,6 +34,7 @@ JOURNAL_PAPERS = [
     ("papers/journal/paper17-critical-sos-and-exact-frontiers", "Donahue_2026_critical_sos_and_exact_frontiers.pdf", True),
     ("papers/journal/paper18-allk-towers-abelian-sos-sa-cutoffs", "Donahue_2026_allk_towers_abelian_sos_sa_cutoffs.pdf", True),
     ("papers/journal/paper19-walsh-hoffman-and-supercritical-sos", "Donahue_2026_walsh_hoffman_and_supercritical_sos.pdf", True),
+    ("papers/journal/paper20-degree6-capset-phase-and-exact-frontiers", "Donahue_2026_degree6_capset_phase_and_exact_frontiers.pdf", True),
 ]
 
 FORBIDDEN_BIB_PATTERNS = [
@@ -522,6 +523,37 @@ CITED_LEAN_SYMBOLS = [
     ("lean/Lasserre2DPhaseDiagramMaster.lean", "lasserre2_H3_full_loc_unified"),
     ("lean/Lasserre2DPhaseDiagramMaster.lean", "lasserre_complete_2d_full_loc_phase_diagram"),
     ("lean/Lasserre2DPhaseDiagramMaster.lean", "ag27_unified_four_link_master"),
+    # Paper 20 (CP20: Unconditional Non-Symmetric Degree-6 Cap-Set Phase Transition, Sub-Boundary Localizing Barriers, Exact M_BF(5)=32, Exact Composite/k=7,9 Cutoffs)
+    ("lean/Lasserre2LocSubBoundary.lean", "quadLoc1F3_muCap_exact_sos"),
+    ("lean/Lasserre2LocSubBoundary.lean", "lasserre2_loc_capset_all_n"),
+    ("lean/Lasserre2LocSubBoundary.lean", "lasserre2_loc_capset_exp_gap_all_ge_14"),
+    ("lean/Lasserre2LocSubBoundary.lean", "lasserre2_loc_interval_all_N"),
+    ("lean/Lasserre3LocH4.lean", "quadLoc2H4_muL3H4_nonneg"),
+    ("lean/Lasserre3LocH4.lean", "lasserre3_loc_H4_all_N"),
+    ("lean/Lasserre3CapSetData.lean", "f3_2_every_5_has_line"),
+    ("lean/Lasserre3CapSetData.lean", "sq7_eq_Y7"),
+    ("lean/Lasserre3CapSetData.lean", "sqF_eq_YF"),
+    ("lean/Lasserre3CapSetData.lean", "dualTrace_exact"),
+    ("lean/Lasserre3CapSetData.lean", "dual_ratio_le_13_40"),
+    ("lean/Lasserre3CapSetPhase.lean", "indicator_feasibleL3F3"),
+    ("lean/Lasserre3CapSetPhase.lean", "feasibleL3F3_cauchy_schwarz"),
+    ("lean/Lasserre3CapSetPhase.lean", "lasserre3_F3_2_upper_4"),
+    ("lean/Lasserre3CapSetPhase.lean", "lasserre3_F3_2_exact_4"),
+    ("lean/Lasserre3CapSetPhase.lean", "μBar_eq_orbitVal"),
+    ("lean/Lasserre3CapSetPhase.lean", "MF_eq_BF3"),
+    ("lean/Lasserre3CapSetPhase.lean", "M7_eq_B7"),
+    ("lean/Lasserre3CapSetPhase.lean", "μBar_dual_ineq"),
+    ("lean/Lasserre3CapSetPhase.lean", "lasserre3_capset_exact_bound_all_n"),
+    ("lean/Lasserre3CapSetPhase.lean", "lasserre3_capset_upper_all_n"),
+    ("lean/Lasserre3CapSetPhase.lean", "capset_degree4_vs_degree6_phase_transition"),
+    ("lean/Lasserre3CapSetPhase.lean", "lasserre3_F3_3_paraboloid_9"),
+    ("lean/CompositeCutoffLaws.lean", "beta_k_exact_below_lpf"),
+    ("lean/CompositeCutoffLaws.lean", "even_step2_parity_block_upper"),
+    ("lean/CompositeCutoffLaws.lean", "beta_even_half_split_exact"),
+    ("lean/CompositeCutoffLaws.lean", "beta_prime_plus_one_exact"),
+    ("lean/CompositeCutoffLaws.lean", "periodicBlock_lower_bound"),
+    ("lean/CompositeCutoffLaws.lean", "beta_7_lower_D8_31_42"),
+    ("lean/CompositeCutoffLaws.lean", "beta_9_lower_D9_50_63"),
 ]
 
 

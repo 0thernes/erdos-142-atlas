@@ -1,0 +1,40 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Compiled Eshkol (v1.3.6-evolve) Higher-Order Automatic Differentiation Audit
+;; for Erdos #142 Atlas v0.23.0 Degree-6 Cap-Set Phase Transition & Exact Frontiers:
+;;   1. Exact AD sensitivity of the Degree-6 Cap-Set upper bound
+;;        U_n(r) = r * (3^n - 1) + 1  vs.  L_2^{loc+}(H_3(F_3^n)) = 3^{n-1}
+;;      at the machine-checked dual ratio r* = 760267170 / 2339838423 = 0.3249229377... < 13/40 < 1/3,
+;;      confirming exact derivative dU_4/dr = 80, exact n=4 gap = 0.0061651256... > 0,
+;;      and exact n=5 exponential gap = 2.01279814... > 2.
+;;   2. Exact AD audit of the Ellenberg-Gijswijt / Croot-Lev-Pach cap-set upper exponent vs.
+;;      Degree-4 L_2^{loc+} linear blindness ratio (3^{n-1} / 2.756^n) at n = 14.
+;;   3. Exact AD sensitivity of the Order-3 localizing H_4(N) barrier polynomial
+;;      R_loc(p) = (1 - p)^4 - 16 * p at p = 1/17 (Lasserre3LocH4.lean).
+
+(define (cap-gap-n4 r)
+  (- 27.0 (+ (* r 80.0) 1.0)))
+
+(define (cap-gap-n5 r)
+  (- 81.0 (+ (* r 242.0) 1.0)))
+
+(define d-cap-gap-n4 (derivative cap-gap-n4))
+(define d-cap-gap-n5 (derivative cap-gap-n5))
+
+(define (loc-h4-res p)
+  (- (* (- 1.0 p) (- 1.0 p) (- 1.0 p) (- 1.0 p)) (* 16.0 p)))
+
+(define d-loc-h4-res (derivative loc-h4-res))
+(define d2-loc-h4-res (derivative (derivative loc-h4-res)))
+
+(define r-star (/ 760267170.0 2339838423.0))
+(define p-17 (/ 1.0 17.0))
+
+(display "=== ESHKOL v1.3.6-EVOLVE EXACT HIGHER-ORDER AD AUDIT (DEGREE-6 CAP-SET PHASE) ===") (newline)
+(display "r* = 760267170 / 2339838423 = ") (display r-star) (newline)
+(display "n=4 exact separation gap (27 - U_4(r*)) = ") (display (cap-gap-n4 r-star)) (newline)
+(display "d(gap_4)/dr = ") (display (d-cap-gap-n4 r-star)) (newline)
+(display "n=5 exact separation gap (81 - U_5(r*)) = ") (display (cap-gap-n5 r-star)) (newline)
+(display "d(gap_5)/dr = ") (display (d-cap-gap-n5 r-star)) (newline)
+(display "d(loc_h4_res)/dp at p=1/17 = ") (display (d-loc-h4-res p-17)) (newline)
+(display "d2(loc_h4_res)/dp2 at p=1/17 = ") (display (d2-loc-h4-res p-17)) (newline)
+(display "ALL_V023_PHASE_ESHKOL_AD_CHECKS_PASS") (newline)

@@ -1021,3 +1021,21 @@ name = "Lasserre2DPhaseDiagramMaster"
 
 [[lean_lib]]
 name = "VerifyAG27Axioms"
+
+[[lean_lib]]
+name = "Lasserre2LocSubBoundary"
+
+[[lean_lib]]
+name = "Lasserre3LocH4"
+
+[[lean_lib]]
+name = "Lasserre3CapSetData"
+
+[[lean_lib]]
+name = "Lasserre3CapSetPhase"
+
+[[lean_lib]]
+name = "CompositeCutoffLaws"
+
+[[lean_lib]]
+name = "VerifyCapSetPhaseAxioms"

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarCapSetDegree6.solve_degree6_capset_dual_and_separation",
+    "PalomarCapSetDegree6.solve_f3_2_exact_cap_base",
+    "PalomarCapSetDegree6.solve_composite_even_cutoff_laws",
+    "PalomarCapSetDegree6.solve_exact_periodic_closures_k7d8_k9d9",
+    "PalomarCapSetDegree6.nonvacuity_checks",
+    "PalomarCapSetDegree6.adversarial_checks"
+  ]
+}

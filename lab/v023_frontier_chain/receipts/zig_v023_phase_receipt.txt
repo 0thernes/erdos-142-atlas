@@ -1,0 +1,5 @@
+=== ZIG 0.17.1 (-OReleaseSafe) v0.23.0 FRONTIER CHAIN INDEPENDENT VERIFIER ===
+[ZIG PART 1 PASS] Direct F_3^3 10-orbit census + 44-sq PSD + exact trace cancellation: t1=760267170, -t2=2339838423, n=4 margin=14425398
+[ZIG MN64 PASS] k=7 D=8 frac=31/42 states=19163421 verified_edges=30809329 max_surplus=241
+[ZIG MN128 PASS] k=9 D=9 frac=50/63 states=15042903 verified_edges=24339451 max_surplus=300
+ALL_V023_PHASE_ZIG_CHECKS_PASS

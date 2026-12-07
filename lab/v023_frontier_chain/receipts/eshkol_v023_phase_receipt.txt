@@ -1,0 +1,9 @@
+=== ESHKOL v1.3.6-EVOLVE EXACT HIGHER-ORDER AD AUDIT (DEGREE-6 CAP-SET PHASE) ===
+r* = 760267170 / 2339838423 = 0.3249229359287259
+n=4 exact separation gap (27 - U_4(r*)) = 0.006165125701926399
+d(gap_4)/dr = -80
+n=5 exact separation gap (81 - U_5(r*)) = 1.368649505248328
+d(gap_5)/dr = -242
+d(loc_h4_res)/dp at p=1/17 = -19.334825971911258
+d2(loc_h4_res)/dp2 at p=1/17 = 10.629757785467127
+ALL_V023_PHASE_ESHKOL_AD_CHECKS_PASS

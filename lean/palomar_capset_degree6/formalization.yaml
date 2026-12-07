@@ -1,0 +1,26 @@
+package: palomar-capset-degree6
+version: "0.23.0"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+zero_mathlib: true
+zero_imports_challenge: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+targets:
+  - name: PalomarCapSetDegree6.solve_degree6_capset_dual_and_separation
+    main_module: Lasserre3CapSetPhase.capset_degree4_vs_degree6_phase_transition
+    status: proof-checked
+  - name: PalomarCapSetDegree6.solve_f3_2_exact_cap_base
+    main_module: Lasserre3CapSetPhase.lasserre3_F3_2_exact_4
+    status: proof-checked
+  - name: PalomarCapSetDegree6.solve_composite_even_cutoff_laws
+    main_module: CompositeCutoffLaws.beta_even_half_split_exact
+    status: proof-checked
+  - name: PalomarCapSetDegree6.solve_exact_periodic_closures_k7d8_k9d9
+    main_module: CompositeCutoffLaws.beta_7_lower_D8_31_42
+    status: proof-checked
