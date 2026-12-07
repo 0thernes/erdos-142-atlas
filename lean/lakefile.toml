@@ -940,3 +940,18 @@ name = "FrontierV023Cert"
 
 [[lean_lib]]
 name = "VerifyV023UnifiedAxioms"
+
+[[lean_lib]]
+name = "LasserreCriticalDiagonalAllR"
+
+[[lean_lib]]
+name = "Lasserre2AllPrimesCapSet"
+
+[[lean_lib]]
+name = "BaerNilpotentAndArfProduct"
+
+[[lean_lib]]
+name = "SharpIntervalSaturation"
+
+[[lean_lib]]
+name = "VerifyCriticalDiagV23Axioms"

@@ -1,0 +1,10 @@
+=== C++20 + OpenMP + x86-64 INLINE ASM ORACLE: CD26 4-LINK CHAIN ===
+OpenMP max threads: 24
+LINK1_OMP H_4(10)  N=10 r=3 deg=6 edges=12 rows=176 q=8 m=65 nz01=0 max_nz= 43 min_margin=0.895324 PASS
+LINK1_OMP H_5(11)  N=11 r=4 deg=8 edges=10 rows=562 q=10 m=101 nz01=0 max_nz= 92 min_margin=0.908524 PASS
+LINK2_MIXED Z_5^1 x Z_7 |G|=  35 det5_hits=   5 (exact 5^k=5)
+LINK2_MIXED Z_5^2 x Z_7 |G|= 175 det5_hits=  25 (exact 5^k=25)
+LINK2_MIXED Z_5^3 x Z_7 |G|= 875 det5_hits= 125 (exact 5^k=125)
+LINK3_OMP 5_+^(1+2) (|G|=125) all 125*124=15500 k-APs (k=3,4,5) exact phi_shear->F_5^3 mismatch=0 PASS
+LINK4_CPP N=17..50000 (exact 17/26/31/64 octave breakpoints) 17*s^2 < 36*N PASS
+CPP20_ASM_CD26_CHAIN_ALL_PASS

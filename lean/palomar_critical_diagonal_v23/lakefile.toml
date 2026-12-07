@@ -1,0 +1,67 @@
+name = "palomar_critical_diagonal_v23"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "NonVacuity", "AdversarialTests"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "LasserreCriticalDiagonalAllR"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre2Cert"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre2AllPrimesCapSet"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Order64Abelian"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Extraspecial3APEscape"
+srcDir = ".."
+
+[[lean_lib]]
+name = "ExtraspecialExactArfWitt"
+srcDir = ".."
+
+[[lean_lib]]
+name = "BaerNilpotentAndArfProduct"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Erdos142Patched"
+srcDir = ".."
+
+[[lean_lib]]
+name = "IntervalMaximum"
+srcDir = ".."
+
+[[lean_lib]]
+name = "PrimeBaseSaturation"
+srcDir = ".."
+
+[[lean_lib]]
+name = "CsajbokNagySaturation"
+srcDir = ".."
+
+[[lean_lib]]
+name = "SharpIntervalSaturation"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "AdversarialTests"

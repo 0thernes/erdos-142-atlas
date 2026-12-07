@@ -1,0 +1,10 @@
+=== PALOMAR-CRITICAL-DIAGONAL-V23 6-KERNEL ZERO-IMPORT AUDIT ===
+  Challenge.lean zero-import check: PASS (0 imports)
+  [palomar/Challenge] leanchecker --fresh: exit=0 (109.00s)
+  [palomar/Challenge] leanchecker-paranoid --fresh: exit=0 (126.10s)
+  [palomar/Solution] leanchecker --fresh: exit=0 (229.47s)
+  [palomar/Solution] leanchecker-paranoid --fresh: exit=0 (296.70s)
+  AdversarialTests (11 exported targets): leanchecker=236.33s(0), paranoid=418.33s(0), export=53,709,121B, con-leche=8.68s[con-leche: accepted 5541 declarations (--verified)], con-ron=4.47s[con-ron: accepted 5541 declarations (--verified)], nanoda=17.82s[Checked 5889 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (1 exported targets): leanchecker=167.44s(0), paranoid=224.32s(0), export=27,873,341B, con-leche=3.49s[con-leche: accepted 3637 declarations (--verified)], con-ron=2.17s[con-ron: accepted 3637 declarations (--verified)], nanoda=8.15s[Checked 3967 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Live NegativeTamperCD26 (tamper_false_ag24_line_count): REJECTED cleanly (exit=1)
+RESULT: PALOMAR-CRITICAL-DIAGONAL-V23 PASSED ALL 6 INDEPENDENT KERNELS + ZERO-IMPORT CHALLENGE + LIVE TAMPER TEST!

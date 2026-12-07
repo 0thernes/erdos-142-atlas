@@ -1,0 +1,13 @@
+=== ZIG (-OReleaseSafe) INDEPENDENT VERIFIER: CD26 4-LINK CHAIN ===
+LINK1 H_4(7)   N= 7 r=3 edges= 5 rows= 64 q=8 m=65 nz01=0 max_nz=29 min_margin=0.895588 PASS
+LINK1 H_5(9)   N= 9 r=4 edges= 6 rows=256 q=8 m=65 nz01=0 max_nz=73 min_margin=0.852941 PASS
+LINK1 AG(2,4)  N=16 r=3 edges=20 rows=697 q=8 m=65 nz01=0 max_nz= 9 min_margin=0.948811 PASS
+LINK2 EG_CONST p= 3 c_p=0.918368 (< 0.8924 for p>=5)
+LINK2 EG_CONST p= 5 c_p=0.892316 (< 0.8924 for p>=5)
+LINK2 EG_CONST p= 7 c_p=0.879458 (< 0.8924 for p>=5)
+LINK2 EG_CONST p=11 c_p=0.866699 (< 0.8924 for p>=5)
+LINK2 EG_CONST p=13 c_p=0.863070 (< 0.8924 for p>=5)
+LINK2 EG_CONST p=17 c_p=0.858242 (< 0.8924 for p>=5)
+LINK2 EG_CONST p=19 c_p=0.856555 (< 0.8924 for p>=5)
+LINK4 ZIG N=17..10000 (exact S5/S6/S7/A_(m+3) 17/26/31/64 breakpoints) 17*s^2 < 36*N PASS
+ZIG_CD26_CHAIN_ALL_PASS

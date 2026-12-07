@@ -1,0 +1,583 @@
+{
+  "main_modules": {
+    "LasserreCriticalDiagonalAllR": {
+      "module": "LasserreCriticalDiagonalAllR",
+      "targets": 13,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 112.12
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 149.6
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 20889880,
+        "time_s": 4.85
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 5.69,
+        "detail": "con-leche: accepted 3200 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 3.56,
+        "detail": "con-ron: accepted 3200 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 9.5,
+        "detail": "Checked 3503 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "Lasserre2AllPrimesCapSet": {
+      "module": "Lasserre2AllPrimesCapSet",
+      "targets": 11,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 137.9
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 180.15
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 20789926,
+        "time_s": 4.96
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 2.26,
+        "detail": "con-leche: accepted 2932 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 1.56,
+        "detail": "con-ron: accepted 2932 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 7.23,
+        "detail": "Checked 3234 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "BaerNilpotentAndArfProduct": {
+      "module": "BaerNilpotentAndArfProduct",
+      "targets": 12,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 208.31
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 258.05
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 21291514,
+        "time_s": 3.68
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 3.94,
+        "detail": "con-leche: accepted 3100 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 2.24,
+        "detail": "con-ron: accepted 3100 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 7.33,
+        "detail": "Checked 3383 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "SharpIntervalSaturation": {
+      "module": "SharpIntervalSaturation",
+      "targets": 11,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 143.99
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 211.54
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 15000176,
+        "time_s": 2.86
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 7.4,
+        "detail": "con-leche: accepted 2655 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 3.92,
+        "detail": "con-ron: accepted 2655 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 6.16,
+        "detail": "Checked 2927 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar": {
+    "AdversarialTests": {
+      "module": "AdversarialTests",
+      "targets": 11,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 236.33
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 418.33
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 53709121,
+        "time_s": 4.94
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 8.68,
+        "detail": "con-leche: accepted 5541 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 4.47,
+        "detail": "con-ron: accepted 5541 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 17.82,
+        "detail": "Checked 5889 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "NonVacuity": {
+      "module": "NonVacuity",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 167.44
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 224.32
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 27873341,
+        "time_s": 3.29
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 3.49,
+        "detail": "con-leche: accepted 3637 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 2.17,
+        "detail": "con-ron: accepted 3637 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 8.15,
+        "detail": "Checked 3967 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar_checkers": {
+    "Challenge": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 109.0
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 126.1
+      }
+    },
+    "Solution": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 229.47
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 296.7
+      }
+    }
+  },
+  "verify_axioms_count": 48,
+  "axiom_entries": [
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.independent_set_feasible_all_r",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.BoundedHypergraph.quadLr_eq_centered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.BoundedHypergraph.delta0_eq_zero_of_isolated",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.BoundedHypergraph.R0_singleton_all",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.BoundedHypergraph.mem_candRows_of_R0_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.BoundedHypergraph.quadR0_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.BoundedHypergraph.lasserre_critical_diagonal_all_r",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.lasserre_steiner_critical_diagonal_all_r",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.lasserre_linesF4_all_n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.ag24_line_count_exact",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.lasserre_Hkp1_critical_diagonal_all_r",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.lasserre_degree8_H5_all_N",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "LasserreCriticalDiagonalAllR.ap_edge_counts_H4_7_H5_9",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.AbelianGroup6.integral_L2Group_feasible",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.AbelianGroup6.quadL2_muGrp_eq_sos_plus_res",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.AbelianGroup6.rPair_off_diag_row_sum_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.AbelianGroup6.quadResidualGrp_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.AbelianGroup6.muGrp_feasible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.AbelianGroup6.lasserre2_all_abelian6_uniform5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.lasserre2_capset_all_primes_ge_5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.lasserre2_cyclic_all_coprime30",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.exp_separation_39_8924_all_ge_33",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.capset_all_primes_ge_5_exponential_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Lasserre2AllPrimesCapSet.lasserre2_F5_2_and_F7_2_nonvacuity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.baer_hasKAP_iff_all_k",
+      "axioms": []
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.baer_ap3_iff",
+      "axioms": []
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.baer_ap4_iff",
+      "axioms": []
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.oddHeis_isClass2",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.oddHeis_exponent_p",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.oddHeis_hasKAP_iff_vec",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.extraspecial3Minus_nonabelian",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.extraspecial3Minus_hasKAP_iff_Z9xZ3",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.extraspecialPlus_z2r_ap4_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.extraspecialMinus_z2r_ap4_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.extraspecial_z2r_arf_witt_splitting",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "BaerNilpotentAndArfProduct.extraspecial_z2Prod_cross_slice_singular",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.interval_sat3_pow4_exact_sqrt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.cyclic_sat3_pow4_exact_sqrt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.rComplete_shift_product_interval",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.genS5_valid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.genS6_valid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.genS7_valid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.interval_sat3_sharp_17_36_all_ge_8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.interval_sat3_N6_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.interval_sat3_global_supremum_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.rComplete_end_rigidity",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "SharpIntervalSaturation.rComplete_no_card_3_5_6_7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "oddHeis_baer_lasserre2_crosslink",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "live_negative_tamper_exit": 1,
+  "live_negative_tamper_error": "NegativeTamperCD26.lean:16:2: error: Tactic `decide` proved that the proposition\n  (List.filter (LasserreCriticalDiagonalAllR.isLineF4 2) (LasserreCriticalDiagonalAllR.subsetsOfSize 16 4)).length = 19\nis false"
+}

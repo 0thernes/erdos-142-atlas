@@ -1,0 +1,96 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Arf1941}
+Cahit Arf, \emph{Untersuchungen \"{u}ber quadratische {F}ormen in {K}\"{o}rpern
+  der {C}harakteristik 2}, Journal f\"{u}r die reine und angewandte Mathematik
+  \textbf{183} (1941), 148--167.
+
+\bibitem{Baer1938}
+Reinhold Baer, \emph{Groups with abelian central quotient group}, Transactions
+  of the American Mathematical Society \textbf{44} (1938), no.~3, 357--386.
+
+\bibitem{Behrend1946}
+Felix~A. Behrend, \emph{On sets of integers which contain no three terms in
+  arithmetical progression}, Proceedings of the National Academy of Sciences
+  \textbf{32} (1946), no.~12, 331--332.
+
+\bibitem{CrootLevPach2017}
+Ernie Croot, Vsevolod~F. Lev, and P\'{e}ter~P\'{a}l Pach,
+  \emph{Progression-free sets in $\mathbb{Z}_4^n$ are exponentially small},
+  Annals of Mathematics \textbf{185} (2017), no.~1, 331--337.
+
+\bibitem{CsajbokNagy2024}
+Bence Csajb\'{o}k and Zolt\'{a}n~L\'{o}r\'{a}nt Nagy, \emph{Complete 3-term
+  arithmetic progression free sets of small size in vector spaces and other
+  abelian groups}, arXiv:2401.06283v4 (unrefereed preprint), 2024.
+
+\bibitem{CsajbokNagy2026}
+\bysame, \emph{Small complete 3-term progression free sets in cyclic groups and
+  vector spaces}, arXiv:2606.30186v1 (unrefereed preprint), 2026.
+
+\bibitem{MouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{EllenbergGijswijt2017}
+Jordan~S. Ellenberg and Dion Gijswijt, \emph{On large subsets of
+  $\mathbb{F}_q^n$ with no three-term arithmetic progression}, Annals of
+  Mathematics \textbf{185} (2017), no.~1, 339--343.
+
+\bibitem{ElsholtzRoth2026}
+Christian Elsholtz and Arnd Roth, \emph{A tower of reducible sets and new lower
+  bounds for three-term progression-free sets in $\mathbb{F}_p^n$ and in the
+  integers}, arXiv:2611.40206v1 (unrefereed preprint), 2026.
+
+\bibitem{ErdosTuran1936}
+Paul Erd\H{o}s and Paul Tur\'{a}n, \emph{On some sequences of integers},
+  Journal of the London Mathematical Society \textbf{s1-11} (1936), no.~4,
+  261--264.
+
+\bibitem{Gorenstein1980}
+Daniel Gorenstein, \emph{Finite groups}, 2nd ed., Chelsea Publishing Company,
+  New York, 1980.
+
+\bibitem{KelleyMeka2023}
+Zander Kelley and Raghu Meka, \emph{Strong bounds for $3$-progressions},
+  arXiv:2302.05537, 2023.
+
+\bibitem{Lasserre2001}
+Jean~B. Lasserre, \emph{Global optimization with polynomials and the problem of
+  moments}, SIAM Journal on Optimization \textbf{11} (2001), no.~3, 796--817.
+
+\bibitem{Laurent2003}
+Monique Laurent, \emph{A comparison of the {S}herali--{A}dams,
+  {L}ov\'{a}sz--{S}chrijver, and {L}asserre relaxations for 0--1 programming},
+  Mathematics of Operations Research \textbf{28} (2003), no.~3, 470--496.
+
+\bibitem{Lu2026}
+ZeHua Lu, \emph{A constructive lower bound for the growth constant of ternary
+  cap sets: Two-color recursion and closed-walk synchronization},
+  arXiv:2611.30110v1 (unrefereed preprint), 2026.
+
+\bibitem{Raghavan2026}
+Rushil Raghavan, \emph{Improved bounds for 3-progressions}, arXiv:2603.27045v3
+  (unrefereed preprint), 2026.
+
+\bibitem{Roth1953}
+Klaus~Friedrich Roth, \emph{On certain sets of integers}, Journal of the London
+  Mathematical Society \textbf{s1-28} (1953), no.~1, 104--109.
+
+\bibitem{Sabatini2026}
+Luca Sabatini, \emph{Progression-free sets in class 2 and arbitrary finite
+  groups}, arXiv:2611.14464v1 (unrefereed preprint), 2026.
+
+\bibitem{Szemeredi1975}
+Endre Szemer\'{e}di, \emph{On sets of integers containing no $k$ elements in
+  arithmetic progression}, Acta Arithmetica \textbf{27} (1975), 199--245.
+
+\end{thebibliography}

@@ -1,0 +1,8 @@
+=== QUARANTINED MOONLAB + QGTL + TSOTCHKE QRNG BRIDGE: CD26 CHAIN ===
+label,N,edges,alpha,deg,purity,S2_bits,max_diag_err,peak_gbb,peak_beta
+AG(2,4)   ,16,20, 9, 1120,0.0408163265,4.61470984,3.469e-18,5.470503,0.05
+H_5(9)    , 9, 6, 8,    1,1.0000000000,0.00000000,0.000e+00,1.272456,0.05
+H_5(10)   ,10, 8, 8,    9,0.4074074074,1.29545588,0.000e+00,1.606435,0.05
+RCT AG(2,4)_cap    trials=60 qrng_mean=8.9333 (sd=0.2515) splitmix_mean=8.9167 (sd=0.2787) welch_z=0.3439 [HONEST_NULL_QUARANTINED]
+RCT Sat3_[0,64)    trials=60 qrng_mean=15.8000 (sd=0.8596) splitmix_mean=15.2667 (sd=1.0229) welch_z=3.0918 [HONEST_NULL_QUARANTINED]
+MOONLAB_QGTL_QRNG_CD26_ALL_PASS
