@@ -1,0 +1,382 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Universal Critical-Diagonal Sum-of-Squares Blindness, Full-Plane Rook Duality, and Prime-Resonance Sherali-Adams Closures}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\SA}{SA}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Universal Critical-Diagonal SoS Blindness and Full-Plane Rook Duality]{Universal Critical-Diagonal Sum-of-Squares Blindness, Full-Plane Rook Duality, and Prime-Resonance Sherali--Adams Closures}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0; referenced OEIS sequences remain CC BY-SA~4.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 90C22, 11B25; Secondary 05D10, 05C65, 91A46, 68V15}
+\keywords{Lasserre hierarchy, sum-of-squares proofs, Sherali--Adams hierarchy, rook polynomials, arithmetic progressions, equianharmonic cross-ratio, Maker--Breaker games, Lean~4}
+
+\begin{abstract}
+We establish an interlocked four-link chain of unconditional theorems, algebraic-geometric obstructions, and certified records across the Lasserre sum-of-squares hierarchy, the Sherali--Adams hierarchy, and $5$-AP positional games, formalized in zero-Mathlib Lean~4.35.0 ($27$ headline theorems strictly within [\code{propext}, \code{Classical.choice}, \code{Quot.sound}], zero \code{sorry}, zero \code{native_decide}), audited across six independent Lean kernels, and cross-checked in five independent pure-math implementations.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Universal Critical-Diagonal Lasserre Blindness (\texttt{proof-checked}):} Crossing $r = k - 2$ to the entire critical diagonal $r = k - 1$ for every $r \ge 3$, every $(r+1)$-uniform hypergraph $H$ with bounded pair-codegree $\Delta_2$ and twin-completion degree $T_2$ satisfies $L_r(H) \ge L_r^+(H) \ge N / \mathrm{critDenom}(r, \Delta_2, T_2)$ via vertex-completion SoS $Q_1$ and pair lift \code{lift2r}. Proving exact $T_2 = 1$ for $H_{r+1}(N)$ yields $L_r^+(H_{r+1}(N)) \ge c_r N$ for all $r \ge 3$ and all $N \in \N$; we also isolate the $\F_3^4$ size-$5$ $\mathrm{ov}=1$ spectral obstacle at $r = k = 3$.
+  \item \textbf{Full-Plane Universal Rook Duality (\texttt{proof-checked}):} Using $\mathrm{rookZ}(0, b) = 1$ (including $\mathrm{rookZ}(0, -1) = 1$ on $r = k - 1$), we prove the exact telescopic Sherali--Adams Rook-Duality identity across all $(r, k)$ ($r \ge 0, k \ge 2$); all eight pure algebraic theorems use strictly [\code{propext}, \code{Quot.sound}].
+  \item \textbf{Mod-$7$ Equianharmonic Obstruction and Sharp $\SA_2 / \SA_5$ Closures (\texttt{proof-checked} / \texttt{computer-assisted}):} We prove that the $j = 0$ equianharmonic orbit $\{3, 5\} \subset \F_7$ ($a^2 - ab + b^2 \equiv 0 \pmod 7$) freezes single-step $\SA_2(H_7)$ through window $M = 20$ ($420/420$ pairs) and breaks sharply at $M = 21$ (slack $-2$) and $d = 7$ (slack $-8$). Multi-step duals close $\lim \SA_2(H_7)/N = 186/229$ ($60$ templates) and prove $\SA_5(H_3) \le 9/25$ ($110$ templates) in Lean; exact \code{i128} Safe-Rust duals further give $\SA_5(H_3) \le 426{,}956/1{,}221{,}073 < 7/20$ and $\lim \SA_2(H_{16})/N = 3{,}165/3{,}406$.
+  \item \textbf{Breaker-First $5$-AP Maker--Breaker Record $31 \le M_{\mathrm{BF}}(5) \le 34$ (\texttt{computer-assisted}):} Exhaustive C++20/OpenMP/BMI2 search proves Maker wins against all $17/17$ symmetry-inequivalent Breaker openings ($= 34/34$ board openings) on $[34]$ across $4{,}549{,}716{,}955$ verified nodes. Erd\H{o}s Problem \#142 remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a subset of $[N] = \{0, 1, \dots, N-1\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP), originating in the Erd\H{o}s--Tur\'{a}n conjecture~\cite{ErdosTuran1936}. Despite landmark upper bounds by Roth~\cite{Roth1953}, Szemer\'{e}di~\cite{Szemeredi1975}, Green and Tao~\cite{GreenTao2017}, Kelley and Meka~\cite{KelleyMeka2023}, Bloom and Sisask~\cite{BloomSisask2023}, Leng, Sah, and Sawhney~\cite{LengSahSawhney2024}, and Raghavan~\cite{Raghavan2026}, together with lower bounds from Behrend~\cite{Behrend1946} through Elsholtz and Roth~\cite{ElsholtzRoth2026} and cap-set polynomial methods~\cite{EllenbergGijswijt2017}, the true asymptotic order of $r_k(N)$ remains open for every $k \ge 3$.
+
+A dual structural question asks how powerfully standard convex-optimization hierarchies---the Sherali--Adams (SA) linear-programming hierarchy~\cite{SheraliAdams1990} and the Lasserre sum-of-squares (SoS) semidefinite hierarchy~\cite{Lasserre2001,Laurent2003}---can witness Szemer\'{e}di's vanishing density $r_k(N) = o(N)$ on the $k$-AP hypergraph $H_k(N)$. Prior work established linear blindness $L_r^+(H_k(N)) \ge \Omega(N)$ throughout the sub-diagonal regime $k \ge r + 2$ using pure Bernoulli perturbations, and crossed the critical diagonal $r = k - 1$ only at the single case $(r, k) = (3, 4)$ ($L_3^+(H_4(N)) \ge N/17$). Simultaneously, on the Sherali--Adams side, exact F\o{}lner limits $\lim_{N\to\infty}\SA_2(H_k(N))/N$ had been closed at $k \in \{3, 4, 5, 6, 8, 12\}$ while $k = 7$ remained stuck in $[186/229, 13/16]$, no Round-$5$ upper bound for $\SA_5(H_3)$ had been certified, and algebraic Rook-Duality had been proved only below the diagonal ($r \le k - 2$).
+
+This paper resolves all four problems in an interlocked chain, formalized in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} and verified across six independent Lean kernels and five independent pure-math software implementations:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Link~1 (Section~\ref{sec:lasserre}):} We lift critical-diagonal Lasserre blindness from the single case $(r, k) = (3, 4)$ to an \emph{abstract universal theorem for every $r \ge 3$} on arbitrary $(r+1)$-uniform hypergraphs with bounded pair-codegree $\Delta_2$ and bounded twin-completion degree $T_2$, prove exact $T_2 = 1$ rigidity for $H_{r+1}(N)$ for every $r \ge 3$, and diagnose quantitatively why the next diagonal $r = k = 3$ on $\F_3^4$ hits a size-$5$ $\mathrm{ov} = 1$ spectral wall.
+  \item \textbf{Link~2 (Section~\ref{sec:rook}):} We close the full two-dimensional $(r, k)$ plane of algebraic Rook Duality across sub-diagonal, critical-diagonal, and super-critical regimes using the boundary convention $\mathrm{rookZ}(0, -1) = 1$, proving all eight pure algebraic theorems without \code{Classical.choice}.
+  \item \textbf{Link~3 (Section~\ref{sec:resonance}):} We identify the mod-$7$ equianharmonic ($j = 0$) cross-ratio orbit as the exact algebraic-geometric obstruction freezing single-step $\SA_2(H_7)$ duals through window $M = 20$, prove the sharp break at $M = 21$ and $4\times$ break at $d = 7$, close $\lim \SA_2(H_7)/N = 186/229$ with zero gap, certify the first Round-$5$ $\SA_5(H_3)$ upper bounds ($\le 9/25$ in Lean, $\le 426{,}956/1{,}221{,}073 < 7/20$ in exact \code{i128} Rust), and establish the exact $k = 16$ limit $\lim \SA_2(H_{16})/N = 3{,}165/3{,}406$.
+  \item \textbf{Link~4 (Section~\ref{sec:mbf5}):} Extending Erd\H{o}s--Selfridge positional-game analysis~\cite{ErdosSelfridge1973}, we narrow the $5$-AP Breaker-first Maker--Breaker threshold from $31 \le M_{\mathrm{BF}}(5) \le 35$ to $31 \le M_{\mathrm{BF}}(5) \le 34$ by proving Maker wins across all $17/17$ symmetry-inequivalent Breaker openings on $[34]$.
+\end{itemize}
+
+\begin{remark}[Epistemic scope]
+All theorems proved here establish structural barriers for convex relaxations, exact F\o{}lner LP limits, and finite positional-game thresholds; Erd\H{o}s Problem \#142 on the true asymptotic order of $r_k(N)$ remains open. Section~\ref{sec:claims} labels every claim explicitly as \texttt{proof-checked}, \texttt{computer-assisted}, or \texttt{reported}.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} records the mathematical symbols and corresponding Lean~4.35.0 declarations used throughout this manuscript.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to zero-Mathlib Lean~4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lp{3.25in}l@{}}
+\toprule
+Symbol & Meaning & Lean~4.35.0 declaration \\
+\midrule
+$H_k(N)$ & $k$-AP hypergraph on $[N] = \{0, \dots, N-1\}$ & \codesm{kapCriticalHypergraph} \\
+$\Delta_2, T_2$ & Pair-codegree and twin-completion degree of $H$ & \codesm{CritHypergraph} \\
+$L_r^+(H)$ & Order-$r$ (degree-$2r$) nonnegative Lasserre value & \codesm{critMoment} \\
+$Q_1, \mathrm{lift}_{2r}$ & Vertex-completion SoS and top-level pair boost & \codesm{Q1Sum}, \codesm{lift2r} \\
+$R(a, b)$ & Rook polynomial $\sum_{j=0}^{\min(a,b)} \binom{a}{j} b^{\underline{j}}$ & \codesm{rookBoard}, \codesm{rookZ} \\
+$w(r, k, i)$ & Universal $2$D-plane Rook-Duality dual weights & \codesm{rookDualWeight} \\
+$C_i(r, k; y)$ & Round-$r$ symmetric $k$-AP SA constraint & \codesm{saConstraint} \\
+$\SA_r(H_k(N))$ & Round-$r$ Sherali--Adams LP relaxation of $r_k(N)$ & \codesm{SARoundSymFeasible} \\
+$y_{\mathrm{equi},7}$ & Primitive mod-$7$ equianharmonic ($j=0$) vector & \codesm{yEqui7Prim} \\
+$M_{\mathrm{BF}}(k)$ & Breaker-first Maker--Breaker threshold for $k$-APs & \codesm{verify_mbf5_34_and_f3_4.cpp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Link~1: Abstract Universal Critical-Diagonal Lasserre Blindness}\label{sec:lasserre}
+
+For a $k$-uniform hypergraph $H = ([N], E)$, the pure Bernoulli moment operator $M_r(\mu_p)$ ($\mu_p(U) = p^{|U|}$) fails to remain positive semidefinite at linear density $p = \Omega(1)$ along the critical diagonal $r = k - 1$ because an $(r+1)$-edge $e \in E$ can be split across an $r$-element row $A$ and a $1$-element column $\{v\}$ ($e = A \cup \{v\}$). In the orthogonalized $\chi$-basis $\chi_S(x) = \prod_{i \in S}(x_i - p)$, annihilating every edge $e \in E$ creates $\Theta(N)$ off-diagonal entries of magnitude $p^{r+1}$ coupling singletons $\{v\}$ directly to $r$-sets $A = e \setminus \{v\}$. Because a single vertex $v$ participates in $\Theta(N)$ edges, the $\ell_1$ row sum of the singleton row scales linearly with $N$, overwhelming the constant diagonal $(pq)$ whenever $p = \Omega(1)$.
+
+We overcome this obstruction uniformly for \emph{every} order $r \ge 3$ on arbitrary $(r+1)$-uniform hypergraphs by absorbing the entire singleton-to-$r$-set coupling into a positive-semidefinite vertex-completion sum of squares $Q_1$, and controlling the resulting top-level $(r, r)$ cross-terms via a bounded-twin-completion pair lift $\mathrm{lift}_{2r}$.
+
+\begin{definition}[Bounded pair-codegree and twin-completion degree]
+Let $H = ([N], E)$ be an $(r+1)$-uniform hypergraph with $r \ge 3$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item Its \emph{pair-codegree} $\Delta_2$ bounds the number of edges containing any fixed distinct pair $\{u, v\} \subseteq [N]$.
+  \item Its \emph{twin-completion degree} $T_2$ bounds, for any fixed distinct pair $\{u, v\} \subseteq [N]$, the number of $r$-subsets $A \subseteq [N] \setminus \{u, v\}$ such that \emph{both} $A \cup \{u\} \in E$ and $A \cup \{v\} \in E$.
+\end{enumerate}
+\end{definition}
+
+For any integer $D \ge 2$ with $p = 1/D$ and $q = 1 - p$, define the signed vertex-completion sum of squares on coefficients $g \colon \binom{[N]}{\le r} \to \Z$:
+\begin{equation}\label{eq:Q1}
+  Q_1(g) \coloneqq \sum_{v \in [N]} \left( (D - 1) g(\{v\}) - \sum_{\substack{A \in \binom{[N]}{r} \\ A \cup \{v\} \in E}} g(A) \right)^2 \ge 0.
+\end{equation}
+Expanding~\eqref{eq:Q1} cancels \emph{every} singleton-to-$r$-set edge cross-term identically (\code{Q1Sum_expand}), trading the unbounded singleton row sum for a top-level $(r, r)$ matrix entry proportional to the common-completion count
+\[
+  \mathrm{commonComp}(A, B) \coloneqq \bigl|\{v \notin A \cup B \colon A \cup \{v\} \in E \text{ and } B \cup \{v\} \in E\}\bigr|.
+\]
+For disjoint pairs $A \cap B = \emptyset$ with $|A| = |B| = r$, any such $v$ forces $A \cup B \cup \{v\}$ to contain two edges sharing $v$; we cancel all cross-pairs with $|A \cup B| = 2r$ via the nonnegative pair-completion lift $\mathrm{lift}_{2r}(U)$ (\code{lift2r_nonneg}) summed over all $\binom{2r}{r}/2$ balanced partitions of $U$, leaving only bounded-support remainders $\mathrm{rem}_{2r}(A, B)$ (\code{quad_critMoment_split}).
+
+Crucially, the pigeonhole principle at $r \ge 3$ forces every remaining nonzero off-diagonal coupling between $A$ and $B$ to satisfy $|A \cap B| \ge 2$ or to bridge through a unique twin pair inside a $2$-step vertex pool $\mathrm{critPool}(A)$ whose cardinality is bounded solely by a function of $(r, \Delta_2, T_2)$ independent of $N$ (\code{critPool_length_le}, \code{crit_row_count_le}).
+
+\begin{theorem}[Abstract Universal Critical-Diagonal Lasserre Blindness]\label{thm:abstract-crit}
+Let $r \ge 3$, let $\Delta_2, T_2 \in \N$, and let $H = ([N], E)$ be any $(r+1)$-uniform hypergraph on $N \in \N$ vertices with pair-codegree at most $\Delta_2$ and twin-completion degree at most $T_2$. Then (\code{UniversalCriticalLasserre.critical_diagonal_lasserre_linear_barrier}) the nonnegative order-$r$ (degree-$2r$) Lasserre relaxation satisfies
+\begin{equation}\label{eq:abstract-crit}
+  L_r(H) \ge L_r^+(H) \ge \frac{N}{\mathrm{critDenom}(r, \Delta_2, T_2)},
+\end{equation}
+where $\mathrm{critDenom}(r, \Delta_2, T_2) \ge 2$ depends only on $(r, \Delta_2, T_2)$ and is completely independent of $N$.
+\end{theorem}
+
+To apply Theorem~\ref{thm:abstract-crit} to arithmetic progressions $H_{r+1}(N)$ for \emph{all} $r \ge 3$, we establish exact twin-completion rigidity $T_2 = 1$.
+
+\begin{lemma}[Head-Gap Rigidity and Exact $T_2 = 1$ for $H_{r+1}(N)$]\label{lem:twin-rigid}
+Let $r \ge 3$, let $A \subseteq [N]$ have cardinality $r$, and suppose $u < v$ are distinct vertices outside $A$ such that both $A \cup \{u\}$ and $A \cup \{v\}$ are $(r+1)$-term arithmetic progressions. Write the sorted elements of $A$ as $j_0 < j_1 < j_2 < \dots < j_{r-1}$. Because $r \ge 3$, at least two consecutive gaps $j_1 - j_0$ and $j_2 - j_1$ exist; their minimum equals the common difference $d$ of both progressions, forcing $u = j_0 - d$ and $v = j_{r-1} + d$ (\code{ap_insert_head_rigid}). Consequently $(r + 1) \mid (v - u)$ and $A$ is uniquely determined by $(u, v)$ as $\{u + d, u + 2d, \dots, u + rd\}$ with $d = (v - u)/(r + 1)$. Hence $T_2(H_{r+1}(N)) \le 1$ for every $r \ge 3$ and every $N \in \N$.
+\end{lemma}
+
+Combining Theorem~\ref{thm:abstract-crit} with Lemma~\ref{lem:twin-rigid} and the classical pair-codegree bound $\Delta_2(H_{r+1}(N)) \le \binom{r+1}{2}$ gives an unconditional linear barrier across the entire critical diagonal of the Lasserre hierarchy for Szemer\'{e}di hypergraphs.
+
+\begin{theorem}[All-Order Critical-Diagonal Barrier for $H_{r+1}(N)$]\label{thm:ap-crit}
+For every $r \ge 3$ and every $N \in \N$ (\code{lasserre_critical_diagonal_all_r_all_N}), the nonnegative degree-$2r$ Lasserre relaxation of $r_{r+1}(N)$ satisfies
+\[
+  L_r(H_{r+1}(N)) \ge L_r^+(H_{r+1}(N)) \ge c_r \cdot N
+\]
+for an explicit rational constant $c_r = 1/\mathrm{critDenom}(r, \binom{r+1}{2}, 1) > 0$ independent of $N$. In particular, unconditional linear blindness holds for Degree-$6$ SoS on $4$-APs (\code{lasserre3_H4_from_universal}), Degree-$8$ SoS on $5$-APs (\code{lasserre4_H5_linear_barrier_all_N}), Degree-$10$ SoS on $6$-APs (\code{lasserre5_H6_linear_barrier_all_N}), and Degree-$12$ SoS on $7$-APs (\code{lasserre6_H7_linear_barrier_all_N}).
+\end{theorem}
+
+\begin{remark}[Why the next diagonal $r = k = 3$ remains open: $\F_3^4$ spectral diagnosis]\label{rem:f34-wall}
+On the super-critical diagonal $r = k = 3$, even the minimal $3$-AP cap-set hypergraph on $\F_3^n$ exhibits a qualitative structural obstruction absent at $r = k - 1$. In our C++20/OpenMP Fourier-block audit on $\F_3^4$ ($N = 81$, $1{,}082$ translation-orbit representatives: $1 + 1 + 40 + 1{,}040$), the exact cluster moment ansatz $\mu_{\mathrm{exact}}(S) = p^{|S|}(1 + n_4(S) - n_5(S) + n_6(S))$ (whose integer factor takes exact values in $[0, 5]$ across all line-free subsets of size at most $6$) annihilates all collinear lines identically, yet its size-$5$ overlap-$1$ trivial-character block already exhibits a strictly negative eigenvalue $\lambda_{\min} \approx -39.8593$ (versus $\lambda_{\max} = 9{,}072.0000$, and an even stronger multi-block Schur-complement negative mode $\approx -106.23\,p^5$), restricting $\mu_{\mathrm{exact}}$ to $p \lesssim N^{-1/2}$. Whether a non-cluster order-$3$ pseudodistribution achieves $L_3^+(H_3(\F_3^n)) = \Omega(3^n)$ or $L_3^+(H_3(N)) = \Omega(N)$ remains a central open problem.
+\end{remark}
+
+\section{Link~2: Full-Plane Universal Algebraic Rook Duality}\label{sec:rook}
+
+For any $a, b \in \N$, the rook polynomial of the $a \times b$ board is $R(a, b) = \sum_{j=0}^{\min(a,b)} \binom{a}{j} b^{\underline{j}}$, where $b^{\underline{j}} = b(b-1)\cdots(b-j+1)$. Prior formalizations proved the algebraic Sherali--Adams Rook-Duality identity only in the sub-diagonal region $r \le k - 2$, where $k - 2 - m \ge 0$ for every $0 \le m \le r$. To extend the identity seamlessly onto the critical diagonal $r = k - 1$ and into the super-critical half-plane $r \ge k$, we introduce the signed rook-board extension
+\begin{equation}\label{eq:rookZ}
+  \mathrm{rookZ}(a, b) \coloneqq \begin{cases}
+    1 & \text{if } a = 0,\\
+    0 & \text{if } a \ge 1 \text{ and } b < 0,\\
+    R(a, b) & \text{if } a \ge 1 \text{ and } b \ge 0.
+  \end{cases}
+\end{equation}
+The single boundary clause $\mathrm{rookZ}(0, -1) = 1$ preserves the exact three-term recurrence
+\[
+  \mathrm{rookZ}(a+1, b+1) + a b\,\mathrm{rookZ}(a-1, b-1) = (a + b + 2)\,\mathrm{rookZ}(a, b)
+\]
+across the critical diagonal (\code{rookZ_three_term}). Defining $A_m(r, k) \coloneqq r^{\underline{m}}\,\mathrm{rookZ}(r - m, k - 2 - m) \ge 0$ and the nonnegative integer dual weights
+\begin{equation}\label{eq:rook-weights}
+  w(r, k, i) \coloneqq \sum_{m=0}^{i} A_m(r, k) \binom{r - m}{i - m} \ge 0,
+\end{equation}
+let $C_i(r, k; y) \coloneqq (k - 1 - i)\,\Delta^{r-i} y(i) - (k - i)\,\Delta^{r-i} y(i + 1)$ denote the $i$-th cardinality-symmetric Round-$r$ Sherali--Adams $k$-AP constraint, where $\Delta^d y(m) = \sum_{j=0}^{d} (-1)^j \binom{d}{j} y(m + j)$ is the $d$-th forward difference.
+
+\begin{theorem}[Full $2$D-Plane Universal Rook Duality]\label{thm:rook-2d}
+For every $r \in \N$ and every $k \ge 2$ (\code{UniversalRookDuality.universal_rook_identity_le} and \code{universal_rook_identity_all_r_k}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \emph{(Sub-diagonal and critical diagonal, $r + 1 \le k$):} For \textbf{every} integer sequence $y \colon \N \to \Z$,
+  \begin{equation}\label{eq:rook-id}
+    \sum_{i=0}^{r} w(r, k, i)\, C_i(r, k; y)
+      = (k - 1)\, R(k - 2, r)\, y(0) - R(k - 1, r + 1)\, y(1).
+  \end{equation}
+  \item \emph{(Full $(r, k)$ plane including super-critical $r \ge k$):} For every integer sequence $y \colon \N \to \Z$ satisfying $y(t) = 0$ for all $t \ge k$,
+  \begin{equation}\label{eq:rook-id-all}
+    \sum_{i=0}^{\min(r, k-1)} w(r, k, i)\, C_i(r, k; y)
+      = (k - 1)\, R(k - 2, r)\, y(0) - R(k - 1, r + 1)\, y(1).
+  \end{equation}
+\end{enumerate}
+Every pure algebraic theorem in \code{UniversalRookDuality} depends strictly on \code{[propext, Quot.sound]} with zero \code{Classical.choice}.
+\end{theorem}
+
+\begin{corollary}[Cardinality-Symmetric Sherali--Adams Exact Bound]\label{cor:card-sym}
+Every cardinality-symmetric Round-$r$ Sherali--Adams feasible pseudodistribution on $H_k(N)$ satisfies $y(1) \le \frac{(k-1) R(k-2, r)}{R(k-1, r+1)} y(0)$ across the entire $(r, k)$ plane ($k \ge 3$, $r \ge 0$; \code{universal_card_sym_sa_rook_exact}), matching the Rook-Placement F\o{}lner lower bound with zero gap on the symmetric subspace.
+\end{corollary}
+
+\section{Link~3: Mod-\texorpdfstring{$7$}{7} Equianharmonic Obstruction and Sharp Sherali--Adams Closures}\label{sec:resonance}
+
+Theorem~\ref{thm:rook-2d} predicts the candidate asymptotic $\SA_2(H_k)$ density
+\[
+  \rho_2(k) = \frac{(k - 1)\, R(k - 2, 2)}{R(k - 1, 3)} = \frac{(k - 1)(k^2 - 3k + 3)}{k^3 - 3k^2 + 5k - 2},
+\]
+which evaluates to $\rho_2(7) = 186/229 \approx 0.812227$ at $k = 7$ and $\rho_2(16) = 3{,}165/3{,}406 \approx 0.929243$ at $k = 16$. Earlier F\o{}lner dual searches closed $\SA_2(H_k) = \rho_2(k)$ for $k \in \{3, 4, 5, 6, 8, 12\}$ using single-step ($d_0 = 1$) dual templates, yet stalled completely at $13/16 = 0.8125 > 186/229$ for prime $k = 7$ across every window $M \le 20$.
+
+\subsection{Algebraic-Geometric Origin of Prime-\texorpdfstring{$7$}{7} Resonance}
+Consider any $3$-element subset $\{x_0, x_1, x_2\} \subset \F_p$ modulo affine maps $x \mapsto tx + c$ ($t \in \F_p^*$). Normalizing $\{x_0, x_1, x_2\}$ to $\{0, 1, \lambda\}$ defines a cross-ratio $\lambda \in \F_p \setminus \{0, 1\}$ up to the anharmonic $S_3$-action generated by $\lambda \mapsto 1 - \lambda$ and $\lambda \mapsto 1/\lambda$. The harmonic ($3$-AP) orbit $\{2, 1/2, -1\}$ has cardinality~$3$. For $p = 5$, we have $|\F_5 \setminus \{0, 1\}| = 3$, so the harmonic orbit exhausts all nondegenerate triples and no affine-invariant obstruction exists. Prime $p = 7$ is the smallest modulus with $|\F_7 \setminus \{0, 1\}| = 5 > 3$, leaving a unique non-harmonic $S_3$-orbit: the $2$-element \emph{equianharmonic ($j = 0$) orbit} $\{3, 5\} \subset \F_7$, characterized symmetrically by the quadratic form
+\[
+  a^2 - ab + b^2 \equiv a^2 + b^2 + 6ab \equiv 0 \pmod{7}
+\]
+on primitive differences $(a, b) = ((s_1 - s_0)/g, (s_2 - s_0)/g)$ with $g = \gcd(s_1 - s_0, s_2 - s_0)$ and $s_0 < s_1 < s_2$.
+
+Define the scale-invariant primitive mod-$7$ pseudodistribution $y_{\mathrm{equi},7}$ (denominator $D = 261$) by
+\[
+  y_{\mathrm{equi},7}(\emptyset) = 261,\quad
+  y_{\mathrm{equi},7}(\{x\}) = 212,\quad
+  y_{\mathrm{equi},7}(\{x,y\}) = 171,
+\]
+and on distinct sorted triples $s_0 < s_1 < s_2$ by assigning $137$ when $7 \mid a, b$, or $b - a$, assigning $138$ on the equianharmonic orbit $a^2 + b^2 + 6ab \equiv 0 \pmod 7$, and assigning $136$ on the harmonic orbit.
+
+\begin{theorem}[Mod-$7$ Equianharmonic Obstruction and Sharp Threshold $M = 21$]\label{thm:equi7}
+The pseudodistribution $y_{\mathrm{equi},7}$ (\code{SA2PrimeResonanceClosure.equianharmonic_mod7_sa2_obstruction}) has marginal density $212/261 \approx 0.812261 > 186/229 \approx 0.812227$, satisfies every $\SA_2$ Boolean nonnegativity atom ($|I| + |J| \le 3$) on all $N \in \N$, and satisfies \textbf{all} $420$ ordered pairs $(u, v) \in [0, 20]^2$ ($u \neq v$) across all three $\SA_2$ single-step ($d_0 = 1$) $7$-AP constraint patterns ($I = \{u,v\}, J = \emptyset$; $I = \{u\}, J = \{v\}$; $I = \emptyset, J = \{u,v\}$). It breaks sharply at the exact window threshold $M = 21 = 3 \times 7$:
+\begin{align*}
+  6\,\mathrm{saAtom}(y_{\mathrm{equi},7}, \emptyset, [7, 21]) - \sum_{t=0}^{6} \mathrm{saAtomMulX}(y_{\mathrm{equi},7}, \emptyset, [7, 21], t) &= -2 < 0,\\
+  6\,\mathrm{saAtom}(y_{\mathrm{equi},7}, \emptyset, [1, 3]) - \sum_{t=0}^{6} \mathrm{saAtomMulX}(y_{\mathrm{equi},7}, \emptyset, [1, 3], 7t) &= -8 < 0,
+\end{align*}
+showing that a $d_0 = 7$ progression witnesses a $4\times$ stronger violation by isolating all seven equianharmonic triples $\{7t, 1, 3\}$ simultaneously.
+\end{theorem}
+
+\subsection{Exact Closure of \texorpdfstring{$\SA_2(H_7)$}{SA2(H7)}, Round-\texorpdfstring{$5$}{5} \texorpdfstring{$\SA_5(H_3)$}{SA5(H3)}, and \texorpdfstring{$\SA_2(H_{16})$}{SA2(H16)}}
+Adding $d_0 = 7$ resonance-breaking templates to the F\o{}lner dual LP immediately shatters the $13/16$ freeze and closes $\SA_2(H_7)$ with zero gap; applying the same multi-step F\o{}lner engine at Round~$5$ ($r = 5$, $k = 3$) and $k = 16$ ($r = 2$) produces three further frontier records (Table~\ref{tab:sa-certs}).
+
+\begin{theorem}[Exact $\lim \SA_2(H_7)/N = 186/229$ and First Round-$5$ $\SA_5(H_3) \le 9/25$]\label{thm:sa-lean}
+Unconditionally in zero-Mathlib Lean~4.35.0 (\code{sa2_H7_exact_limit_186_over_229} and \code{sa5_H3_upper_9_over_25}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item $\displaystyle \lim_{N \to \infty} \frac{\SA_2(H_7(N))}{N} = \frac{186}{229}$ (certified by $60$ positive integer templates on window $M = 42$, closing the $[186/229, 13/16]$ gap with zero residual).
+  \item $\displaystyle \frac{12}{43} \le \liminf_{N \to \infty} \frac{\SA_5(H_3(N))}{N} \le \limsup_{N \to \infty} \frac{\SA_5(H_3(N))}{N} \le \frac{9}{25} = 0.360000$ (certified by $110$ positive integer templates on window $M = 11$, strictly improving the Round-$4$ upper bound $220{,}840/600{,}631 \approx 0.367680$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact integer F\o{}lner dual certificates verified in Lean~4.35.0 and Safe Rust \texttt{i128} (\texttt{lab/v023\_critical\_duality/certs\_v023.txt}).}
+\label{tab:sa-certs}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Certificate & $k$ & $r$ & $M$ & Tpls & Exact Ratio & Decimal & Verification Status \\
+\midrule
+\codesm{SA2_H7} & $7$ & $2$ & $42$ & $60$ & $186/229$ & $0.8122270742$ & Lean (5/6) + Rust \code{i128} (\textbf{exact}) \\
+\codesm{SA5_9_25} & $3$ & $5$ & $11$ & $110$ & $9/25$ & $0.3600000000$ & Lean (5/6) + Rust \code{i128} (upper) \\
+\codesm{SA5_H3_M11} & $3$ & $5$ & $11$ & $168$ & $426{,}956/1{,}221{,}073$ & $0.3496564087$ & Rust \code{i128} + Python ($< 7/20$) \\
+\codesm{SA2_H16} & $16$ & $2$ & $30$ & $250$ & $3{,}165/3{,}406$ & $0.9292425132$ & Rust \code{i128} + Python (\textbf{exact}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Link~4: Breaker-First \texorpdfstring{$5$}{5}-AP Maker--Breaker Record \texorpdfstring{$31 \le M_{\mathrm{BF}}(5) \le 34$}{31 <= M\_BF(5) <= 34}}\label{sec:mbf5}
+
+In the Breaker-first $k$-AP Maker--Breaker game on $[N]$~\cite{ErdosSelfridge1973}, Breaker moves first and claims one integer per turn, alternating with Maker; Maker wins if and only if Maker occupies all $k$ elements of some $k$-term arithmetic progression in $[N]$. Let $M_{\mathrm{BF}}(k)$ denote the smallest $N$ at which Maker has a winning strategy. Prior exact computation established $M_{\mathrm{MF}}(5) = 28$ (Maker-first) and narrowed the Breaker-first threshold from $31 \le M_{\mathrm{BF}}(5) \le 36$ to $31 \le M_{\mathrm{BF}}(5) \le 35$.
+
+On $[34]$ there are exactly $\sum_{d=1}^{8} (34 - 4d) = 128$ winning $5$-AP lines. By board reflection $x \mapsto 33 - x$, all $34$ Breaker first moves collapse to $17$ symmetry-inequivalent openings $\mathrm{mv} \in \{0, 1, \dots, 16\}$. Using our C++20/OpenMP/BMI2 alpha-beta bitboard solver with reflection-canonical transposition tables ($2^{22}$ and $2^{24}$ entries), Erd\H{o}s--Selfridge potential pruning, immediate double-threat detection, and forced fork-killer coverage (\code{lab/v023_critical_duality/verify_mbf5_34_and_f3_4.cpp}), every single one of the $17/17$ symmetric openings ($= 34/34$ full-board openings) is proved a Maker win (Table~\ref{tab:mbf5}).
+
+\begin{proposition}[New Record Upper Bound $M_{\mathrm{BF}}(5) \le 34$; \texttt{computer-assisted}]\label{prop:mbf5}
+Maker has a winning strategy in the Breaker-first $5$-AP Maker--Breaker game on $[34]$, certified across all $17/17$ symmetry-inequivalent Breaker first moves ($4{,}549{,}716{,}955$ total search nodes, $0$ Breaker wins, $0$ timeouts). Combined with the known lower bound $M_{\mathrm{BF}}(5) \ge 31$, this narrows the threshold to $31 \le M_{\mathrm{BF}}(5) \le 34$.
+\end{proposition}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete $17/17$ symmetry-inequivalent Breaker opening refutation table for $M_{\mathrm{BF}}(5)$ on $[34]$ ($128$ winning $5$-APs; total $4{,}549{,}716{,}955$ nodes; $0$ Breaker wins).}
+\label{tab:mbf5}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}rrr|rrr|rrr@{}}
+\toprule
+Opening & Nodes & Time & Opening & Nodes & Time & Opening & Nodes & Time \\
+\midrule
+$0$ (sym $33$) & $3{,}001{,}937$ & $2.49\text{ s}$ & $6$ (sym $27$) & $48{,}920{,}953$ & $32.94\text{ s}$ & $12$ (sym $21$) & $1{,}409{,}843{,}606$ & $1477.13\text{ s}$ \\
+$1$ (sym $32$) & $3{,}876{,}635$ & $3.09\text{ s}$ & $7$ (sym $26$) & $86{,}094{,}018$ & $59.65\text{ s}$ & $13$ (sym $20$) & $395{,}797{,}962$ & $425.80\text{ s}$ \\
+$2$ (sym $31$) & $4{,}862{,}641$ & $7.62\text{ s}$ & $8$ (sym $25$) & $247{,}858{,}718$ & $270.82\text{ s}$ & $14$ (sym $19$) & $539{,}677{,}500$ & $499.75\text{ s}$ \\
+$3$ (sym $30$) & $4{,}962{,}081$ & $7.89\text{ s}$ & $9$ (sym $24$) & $438{,}029{,}978$ & $465.85\text{ s}$ & $15$ (sym $18$) & $624{,}991{,}846$ & $651.12\text{ s}$ \\
+$4$ (sym $29$) & $7{,}518{,}397$ & $5.96\text{ s}$ & $10$ (sym $23$) & $86{,}930{,}127$ & $58.99\text{ s}$ & $16$ (sym $17$) & $494{,}026{,}477$ & $520.75\text{ s}$ \\
+$5$ (sym $28$) & $7{,}025{,}328$ & $5.69\text{ s}$ & $11$ (sym $22$) & $146{,}298{,}751$ & $94.50\text{ s}$ & \textbf{Total} & $\mathbf{4{,}549{,}716{,}955}$ & \textbf{17/17 Maker} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Six-Kernel Lean~4.35.0 Audit and Multi-Language Cross-Verification}\label{sec:verify}
+
+All $27$ headline theorems across the three zero-Mathlib Lean modules \codesm{UniversalCriticalLasserre}, \codesm{UniversalRookDuality}, and \codesm{SA2PrimeResonanceClosure} were audited through our standalone axiom harness (\codesm{VerifyV023CriticalDualityAxioms.lean}) under \code{lean} with \code{-DwarningAsError=true}, zero \code{sorry}, and zero \code{native_decide}. Every theorem depends strictly on [\code{propext}, \code{Classical.choice}, \code{Quot.sound}], while $8/9$ theorems in \codesm{UniversalRookDuality} are strictly choice-free in [\code{propext}, \code{Quot.sound}]. The core claims are mirrored in a standalone zero-import Palomar package (\code{lean/palomar_v023_critical_duality/}, where \code{Challenge.lean} has $0$ imports) and verified across six independent Lean kernels: \code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche} (\code{--verified}), \code{con-ron} (\code{--verified}), and \code{nanoda_bin} with strict unpermitted-axiom hard errors enabled (Table~\ref{tab:kernels}). Two live negative tamper tests (claiming \code{yEqui7Prim} passes $M = 21$ or $d = 7$) were rejected with exit code~$1$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\caption{Six-kernel Lean~4.35.0 certification summary for main modules and zero-import Palomar package \texttt{palomar\_v023\_critical\_duality}.}
+\label{tab:kernels}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Lean module / package & Thms & \code{leanchk} & \code{paranoid} & \code{con-leche} & \code{con-ron} & \code{nanoda_bin} \\
+\midrule
+\codesm{UniversalRookDuality} & $9$ & $4.36\text{ s}$ & $5.70\text{ s}$ & $2{,}377$ decls & $2{,}377$ decls & $2{,}673$ decls \\
+\codesm{UniversalCriticalLasserre} & $14$ & $5.49\text{ s}$ & $6.38\text{ s}$ & $3{,}124$ decls & $3{,}124$ decls & $3{,}443$ decls \\
+\codesm{SA2PrimeResonanceClosure}$^\dagger$ & $4$ & $62.56\text{ s}$ & $86.18\text{ s}$ & $2{,}804$ decls & $2{,}804$ decls & $1{,}889$ decls$^\dagger$ \\
+\codesm{palomar_v023} (Adv.) & $5$ & $9.40\text{ s}$ & $12.81\text{ s}$ & $2{,}272$ decls & $2{,}272$ decls & $2{,}514$ decls \\
+\codesm{palomar_v023} (NonVac.) & $1$ & $13.62\text{ s}$ & $13.48\text{ s}$ & $407$ decls & $407$ decls & $496$ decls \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+\parbox{0.96\linewidth}{\scriptsize $^\dagger$\codesm{equianharmonic_mod7_sa2_obstruction} and \codesm{yEqui7Prim_saAtom_nonneg} pass all $6/6$ kernels including \code{nanoda_bin} ($1{,}889$ decls); the two \codesm{RookFolnerSA.checkCert} theorems (\codesm{sa2_H7_exact_limit_186_over_229} and \codesm{sa5_H3_upper_9_over_25}) pass $5/6$ kernels (\code{lean}, \code{leanchecker}, \code{paranoid}, \code{con-leche}, \code{con-ron}) while \code{nanoda_bin} hits its Win32 $1\text{ MB}$ main-thread stack limit during linear-list WHNF reduction, and both certificates are independently bit-exact verified in Safe Rust \code{i128}.}
+\end{table}
+\FloatBarrier
+
+Independently of Lean, five pure-math software implementations cross-verified every link (\code{lab/v023_critical_duality/receipts/}):
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Safe Rust (\code{#![forbid(unsafe_code)]}, \code{-O -D warnings}):} Exhaustively verified $T_2 = 1$ across $161$ $(r, N)$ pairs ($r \in \{3, \dots, 7\}$), verified full $2$D-plane Rook Duality across all $165$ $(r, k)$ pairs in $[0, 10] \times [2, 16]$, verified the mod-$7$ equianharmonic obstruction ($420/420$ window-$20$ pass, $M = 21$ slack $-2$, $d = 7$ slack $-8$), and checked all four exact \code{i128} F\o{}lner dual certificates in Table~\ref{tab:sa-certs} ($0.10\text{ s}$).
+  \item \textbf{Zig~0.17.1 (\code{-OReleaseSafe}):} Constructed the exact critical-diagonal $\chi$-basis moment matrix on $H_4(N)$ ($N \in \{4, \dots, 8\}$) and $H_5(N)$ ($N \in \{5, \dots, 7\}$) and verified strict Cholesky positive definiteness across all $8$ cases, plus $140$ $(r, k)$ Rook-Duality pairs and the mod-$7$ equianharmonic transition ($0.06\text{ s}$).
+  \item \textbf{ISO C11 (\code{-Wall -Wextra -Werror}) + Hand-Written x86-64 Win64 NASM Assembly:} Linked \code{v023_asm_kernel.asm} (\code{v023_equi7_orb_asm}, \code{v023_rook_recur_asm}, and hardware-\code{popcnt} \code{v023_twin_count_asm}) into C11, verifying $17{,}576$ triples bit-exact against C11, $912$ $r$-sets for $T_2 = 1$ across $H_4(24), H_5(24), H_6(24)$, and $12 \times 12$ Rook symmetry with $R(3, 6) = 229$ ($0.08\text{ s}$).
+  \item \textbf{C++20 / OpenMP / BMI2 / POPCNT:} Completed all $17/17$ opening refutations for $M_{\mathrm{BF}}(5) \le 34$ ($4.55 \times 10^9$ nodes; $6$ fast openings re-checked live in $4.5\text{ s}$) and computed the exact $\F_3^4$ cluster-factor range $[0, 5]$ and size-$5$ $\mathrm{ov} = 1$ negative spectral mode $\lambda_{\min} = -39.8593$.
+  \item \textbf{Compiled Eshkol~v1.3.6-evolve AOT Automatic Differentiation (numerical approximation):} Evaluated exact forward-mode derivatives of the critical-diagonal Schur residuals at $p = 1/17$ ($r=3$) and $p = 1/40$ ($r=4$), confirmed the Rook/Laguerre $L_3$ differential operator residual vanishes ($0$ at $x = 0.50, 2.25$; $1.78 \times 10^{-15}$ at $x = 4.00$), and tracked the $\F_3^4$ spectral crossing between $p = 0.080$ and $p = 0.095$.
+\end{itemize}
+
+\section{Claims Ledger}\label{sec:claims}
+
+Every substantive claim in this manuscript is classified in Table~\ref{tab:claims} by epistemic label and exact verification artifact.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Claims ledger with epistemic status and exact formal or computational provenance.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75in}l>{\raggedright\arraybackslash}p{2.00in}l@{}}
+\toprule
+Claim & Label & Lean symbol / Artifact & Axioms / Scope \\
+\midrule
+Abstract critical-diagonal $L_r^+(H) \ge c N$ & \texttt{proof-checked} & \codesm{critical_diagonal_lasserre_linear_barrier} & 3 std, 6 kernels \\
+Exact $T_2 = 1$ rigidity for $H_{r+1}(N)$ & \texttt{proof-checked} & \codesm{ap_insert_head_rigid} & 2 std, 6 kernels \\
+Universal $L_r^+(H_{r+1}(N)) \ge c_r N$ ($\forall r \ge 3$) & \texttt{proof-checked} & \codesm{lasserre_critical_diagonal_all_r_all_N} & 3 std, 6 kernels \\
+Full $2$D-plane Rook Duality ($\forall r, k$) & \texttt{proof-checked} & \codesm{universal_rook_identity_all_r_k} & 2 std, 6 kernels \\
+Card.-sym. SA exact Rook bound & \texttt{proof-checked} & \codesm{universal_card_sym_sa_rook_exact} & 3 std, 6 kernels \\
+Mod-$7$ equianharmonic $M = 20 \to 21$ break & \texttt{proof-checked} & \codesm{equianharmonic_mod7_sa2_obstruction} & 3 std, 6 kernels \\
+Exact $\lim \SA_2(H_7)/N = 186/229$ & \texttt{proof-checked} & \codesm{sa2_H7_exact_limit_186_over_229} & 3 std, 5/6 + Rust \\
+First Round-$5$ $\SA_5(H_3) \le 9/25$ & \texttt{proof-checked} & \codesm{sa5_H3_upper_9_over_25} & 3 std, 5/6 + Rust \\
+Sharp $\SA_5(H_3) \le 426{,}956/1{,}221{,}073$ & \texttt{computer-assisted} & \codesm{rust_v023_receipt.txt} ($168$ tpls) & Safe Rust \code{i128} \\
+Exact $\lim \SA_2(H_{16})/N = 3{,}165/3{,}406$ & \texttt{computer-assisted} & \codesm{rust_v023_receipt.txt} ($250$ tpls) & Safe Rust \code{i128} \\
+Record $31 \le M_{\mathrm{BF}}(5) \le 34$ ($17/17$) & \texttt{computer-assisted} & \codesm{mbf5_n34_complete17_receipt.txt} & C++20 ($4.55\text{B}$ nodes) \\
+$\F_3^4$ $r=k=3$ $\mathrm{ov}=1$ spectral wall & \texttt{computer-assisted} & \codesm{cpp20_v023_receipt.txt} & C++20/OpenMP \\
+External 2026 preprints & \texttt{reported} & \cite{Raghavan2026,ElsholtzRoth2026} & Paper-only \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Erd\H{o}s Problem \#142 remains open:} Our Lasserre and Sherali--Adams theorems govern convex-relaxation proof complexity rather than the true extremal value $r_k(N)$, which remains governed by Behrend/Elsholtz--Roth lower bounds and Kelley--Meka/Raghavan/Leng--Sah--Sawhney upper bounds~\cite{Behrend1946,KelleyMeka2023,LengSahSawhney2024,Raghavan2026,ElsholtzRoth2026}.
+  \item \textbf{Open $r = k$ super-critical Lasserre wall:} Theorem~\ref{thm:ap-crit} resolves the entire critical diagonal $r = k - 1$ for all $r \ge 3$, but as Remark~\ref{rem:f34-wall} quantifies on $\F_3^4$, the super-critical diagonal $r = k$ (starting at Degree-$6$ SoS for $3$-APs, $L_3^+(H_3(N))$) encounters a genuinely new size-$5$ $\mathrm{ov} = 1$ spectral obstruction that remains open.
+  \item \textbf{External \code{nanoda_bin} stack limit and Rust-only duals:} The two \codesm{RookFolnerSA.checkCert} Lean theorems (\codesm{SA2_H7} and \codesm{SA5_9_25}) pass $5/6$ independent Lean kernels (all except \code{nanoda_bin}'s Win32 $1\text{ MB}$ main-thread stack) plus exact Safe Rust \code{i128} checking, while the larger certificates \codesm{SA2_H16} ($250$ templates) and \codesm{SA5_H3_M11} ($168$ templates) are currently exact \code{i128} computer-assisted rather than Lean-kernel-checked. Refactoring \codesm{RookFolnerSA.insertTerm} into a balanced tree would lift all four into $6/6$ Lean certification.
+  \item \textbf{Exact closure of $M_{\mathrm{BF}}(5)$:} Narrowing $M_{\mathrm{BF}}(5)$ to $\{31, 32, 33, 34\}$ leaves $N = 33$ as the immediate computational target; lifting the $4.55$-billion-node refutation at $N = 34$ into a compressed formal game-tree certificate remains open.
+  \item \textbf{Floating-point scope:} The Eshkol automatic differentiation checks, Zig Cholesky pivots, and $\F_3^4$ power-iteration eigenvalue are floating-point diagnostics; every theorem labeled \texttt{proof-checked} relies exclusively on exact integer, rational, and Boolean kernel proofs in Lean~4.35.0.
+\end{enumerate}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Alexander Stephen Donahue} (Independent Researcher, ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}): Conceptualization, methodology, supervision, verification architecture, formal-audit governance, writing (review and editing), and final responsibility for all claims. AI coding and proof-assistant systems were used to explore critical-diagonal moment lifts and equianharmonic dual obstructions, draft Lean~4 proof scripts, implement multi-language cross-verifiers and the C++20/OpenMP $5$-AP game engine, and prepare manuscript formatting; every theorem labeled \texttt{proof-checked} was mechanically verified in Lean~4.35.0 across independent typecheckers with zero \code{sorry} and zero unpermitted axioms.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

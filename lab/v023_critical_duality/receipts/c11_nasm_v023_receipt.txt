@@ -1,0 +1,5 @@
+=== ISO C11 + x86-64 NASM ASSEMBLY v0.23.0 INDEPENDENT VERIFIER ===
+[C11+ASM LINK 1 PASS] x86-64 POPCNT twin-completion rigidity T_2 = 1 across H_4(24), H_5(24), H_6(24) (912 r-sets)
+[C11+ASM LINK 2 PASS] x86-64 NASM Rook 12x12 grid symmetry & 3-term recurrence verified (R(3,6)=229)
+[C11+ASM LINK 3 PASS] 17,576 triples bit-exact C11==x86-64 NASM; 420/420 M<=20 PASS; M=21=-2; d=7=-8
+ALL_V023_C11_ASM_CHECKS_PASS

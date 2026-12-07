@@ -1,0 +1,224 @@
+{
+  "main_modules": {
+    "UniversalRookDuality": {
+      "module": "UniversalRookDuality",
+      "targets": 9,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 4.36
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 5.7
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 13662240,
+        "time_s": 2.25
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 1.32,
+        "detail": "con-leche: accepted 2377 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 0.96,
+        "detail": "con-ron: accepted 2377 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 3.83,
+        "detail": "Checked 2673 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "UniversalCriticalLasserre": {
+      "module": "UniversalCriticalLasserre",
+      "targets": 14,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 5.49
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 6.38
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 21329655,
+        "time_s": 3.05
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 1.95,
+        "detail": "con-leche: accepted 3124 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 1.37,
+        "detail": "con-ron: accepted 3124 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 6.2,
+        "detail": "Checked 3443 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "SA2PrimeResonanceClosure": {
+      "module": "SA2PrimeResonanceClosure",
+      "targets": 4,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 62.56
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 86.18
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 15692431,
+        "time_s": 3.34
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 59.55,
+        "detail": "con-leche: accepted 2804 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 47.13,
+        "detail": "con-ron: accepted 2804 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 2.93,
+        "detail": "[2/4 targets; RookFolnerSA.checkCert 5/6 due to Win32 1MB nanoda stack] Checked 1889 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar": {
+    "AdversarialTests": {
+      "module": "AdversarialTests",
+      "targets": 5,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 9.4
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 12.81
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 12207303,
+        "time_s": 4.66
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 9.75,
+        "detail": "con-leche: accepted 2272 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 6.17,
+        "detail": "con-ron: accepted 2272 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 23.3,
+        "detail": "Checked 2514 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "NonVacuity": {
+      "module": "NonVacuity",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 13.62
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 13.48
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 886747,
+        "time_s": 2.85
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 0.67,
+        "detail": "con-leche: accepted 407 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 0.54,
+        "detail": "con-ron: accepted 407 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 0.36,
+        "detail": "Checked 496 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar_checkers": {
+    "Challenge": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 14.64
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 14.34
+      }
+    },
+    "Solution": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 21.94
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 16.8
+      }
+    }
+  },
+  "tamper_controls": {
+    "palomar_equi7_m21_false_exit": 1,
+    "main_false_sa5_third_exit": 1
+  },
+  "verify_axioms_count": 27,
+  "verify_axioms_time_s": 1.31,
+  "rook_choice_free_count": 8,
+  "axiom_lines": [
+    "'UniversalCriticalLasserre.Q1Sum_nonneg' depends on axioms: [propext, Quot.sound]",
+    "'UniversalCriticalLasserre.Q1Sum_expand' depends on axioms: [propext, Quot.sound]",
+    "'UniversalCriticalLasserre.quad_critMoment_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.critPool_length_le' depends on axioms: [propext, Quot.sound]",
+    "'UniversalCriticalLasserre.crit_deltaInt_in_pool' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.crit_rem2r_in_pool' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.crit_row_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.critical_diagonal_lasserre_linear_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.ap_insert_head_rigid' depends on axioms: [propext, Quot.sound]",
+    "'UniversalCriticalLasserre.lasserre_critical_diagonal_all_r_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.lasserre3_H4_from_universal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.lasserre4_H5_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.lasserre5_H6_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalCriticalLasserre.lasserre6_H7_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalRookDuality.rookBoard_three_term' depends on axioms: [propext, Quot.sound]",
+    "'UniversalRookDuality.rookZ_three_term' depends on axioms: [propext, Quot.sound]",
+    "'UniversalRookDuality.sum_binom_fwdDiff' depends on axioms: [propext, Quot.sound]",
+    "'UniversalRookDuality.inner_sum_eq_S' depends on axioms: [propext, Quot.sound]",
+    "'UniversalRookDuality.rookA_three_term_cancel' depends on axioms: [propext, Quot.sound]",
+    "'UniversalRookDuality.universal_rook_identity_le' depends on axioms: [propext, Quot.sound]",
+    "'UniversalRookDuality.universal_rook_identity_all_r_k' depends on axioms: [propext, Quot.sound]",
+    "'UniversalRookDuality.universal_card_sym_sa_rook_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'UniversalRookDuality.rook_duality_r4_k5_k6' does not depend on any axioms",
+    "'SA2PrimeResonanceClosure.yEqui7Prim_saAtom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceClosure.equianharmonic_mod7_sa2_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceClosure.sa2_H7_exact_limit_186_over_229' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceClosure.sa5_H3_upper_9_over_25' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

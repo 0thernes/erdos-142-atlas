@@ -1,0 +1,5 @@
+=== ZIG 0.17.1 (-OReleaseSafe) v0.23.0 INDEPENDENT VERIFIER ===
+[ZIG LINK 1 PASS] Exact critical-diagonal chi-basis moment matrix Cholesky PSD verified on all 8 (r,N) cases (r=3..4, H_4 & H_5)
+[ZIG LINK 2 PASS] Universal 2D-Plane Rook-Duality exact across all 140 (r,k) pairs (r=0..9, k=2..15)
+[ZIG LINK 3 PASS] Mod-7 Equianharmonic obstruction verified: 420/420 M<=20 PASS, M=21 slack=-2, d=7 slack=-8
+ALL_V023_ZIG_CHECKS_PASS

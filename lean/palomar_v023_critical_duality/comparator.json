@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarV023CriticalDuality.solve_universal_rook_2d_plane",
+    "PalomarV023CriticalDuality.solve_twin_completion_rigidity",
+    "PalomarV023CriticalDuality.solve_equianharmonic_mod7_obstruction",
+    "PalomarV023CriticalDuality.solve_critical_diagonal_exponent_gap",
+    "PalomarV023CriticalDuality.nonvacuity_checks",
+    "PalomarV023CriticalDuality.adversarial_checks"
+  ]
+}

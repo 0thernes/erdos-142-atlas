@@ -1,0 +1,35 @@
+schema_version: 1
+package: palomar-v023-critical-duality
+version: "0.23.0"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+imports: []
+zero_mathlib: true
+zero_sorry: true
+zero_native_decide: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+kernels_required:
+  - lean -DwarningAsError=true
+  - leanchecker
+  - leanchecker-paranoid
+  - con-leche --verified
+  - con-ron --verified
+  - nanoda_bin
+targets:
+  - name: solve_universal_rook_2d_plane
+    statement: Target_Universal_Rook_2D_Plane
+    paper_ref: "Paper 13 Theorem 2"
+  - name: solve_twin_completion_rigidity
+    statement: Target_Twin_Completion_Rigidity
+    paper_ref: "Paper 13 Lemma 1.3"
+  - name: solve_equianharmonic_mod7_obstruction
+    statement: Target_Equianharmonic_Mod7_Obstruction
+    paper_ref: "Paper 13 Theorem 3"
+  - name: solve_critical_diagonal_exponent_gap
+    statement: Target_Critical_Diagonal_Exponent_Gap
+    paper_ref: "Paper 13 Proposition 1.1"
