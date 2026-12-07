@@ -1,0 +1,19 @@
+=== SAFE RUST (#![forbid(unsafe_code)]) AG26 FOUR-LINK VERIFIER ===
+LINK1_RUST_PASS: Dirichlet peeling + 1D sharpness (m=1..8) + m=2 partial-wrap witness verified
+  M_2(mu_10) on Z/5Z (dim=16x16): STRICTLY PD, min_cholesky_pivot=444.4444
+  M_2(mu_10) on Z/7Z (dim=29x29): STRICTLY PD, min_cholesky_pivot=449.1074
+  M_2(mu_10) on Z/11Z (dim=67x67): STRICTLY PD, min_cholesky_pivot=451.2627
+  M_2(mu_10) on Z/13Z (dim=92x92): STRICTLY PD, min_cholesky_pivot=451.3024
+  M_2(mu_10) on Z/17Z (dim=154x154): STRICTLY PD, min_cholesky_pivot=451.1400
+  M_2(mu_10) on F_5^2 (dim=326x326): STRICTLY PD, min_cholesky_pivot=444.0279
+LINK2_RUST_PASS: Sharp L_2^+(H_3(G)) >= |G|/10 Cholesky PD + EG threshold n=14 verified
+  SA2_H16 BIT-EXACT i128 PASS: tpls=250 pats=253 abs=61158011976000 cost=10594700036230 ratio=3145609944000/3385133481600 (0.929243)
+  SA3_H7 BIT-EXACT i128 PASS: tpls=122 pats=34 abs=188283285545336 cost=7905378809282 ratio=3120369075984/3959584616232 (0.788055)
+  SA3_H8 BIT-EXACT i128 PASS: tpls=158 pats=56 abs=477182844024603260 cost=43522643378506824 ratio=7912455671901032/9635672711750244 (0.821163)
+  SA5_H3_M11 BIT-EXACT i128 PASS: tpls=168 pats=44 abs=3532329440 cost=215591848 ratio=10246944/29305752 (0.349656)
+LINK3_RUST_PASS: All 4 world-record SA certificates bit-exact in i128
+  k=10 D=3 (20/23): states=481 max_phi=38 (tamper 19/22 rejected)
+  k=10 D=4 (13/15): states=668 max_phi=26 (period-15 max=12/15 < 13/15, tamper 6/7 rejected)
+  k=10 D=5 (6/7):   states=1950 max_phi=14
+LINK4_RUST_PASS: Complete k=10 ladder + forced double-period-30 verified
+RUST_AG26_UNIVERSAL_ALL_PASS

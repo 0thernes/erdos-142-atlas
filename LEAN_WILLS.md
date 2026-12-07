@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 259 rows
+## bound - 264 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -124,6 +124,7 @@ side by side instead of one being merged away.
 | UB25B1 | exact and rigidity |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Z4Pow4Exact128.lean; lean/Z4Pow4Exact128_Certs.lean; lean/Z4Pow5AllHalf_Certs.lean; lean/VerifyUniversalBarriersAxioms.lean; lab/v021_universal_barriers/six_kernel_v021_audit.txt; lab/v021_universal_barriers/rust_v021_receipt.txt; AG22B3; OC23B3; doi:10.1007/s10623-020-00769-0; priority: unverified |
 | NW18B6 | exact and separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/NonAbelianInfiniteAP4.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/README.md; doi:10.1007/s10623-020-00769-0; NW15B3; priority: unverified |
 | AG22V2B1 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lean/CutoffK7ExactLadder.lean; palomar-package/six_kernel_receipt.txt; lab/k7_exact_ladder/k7_dual_verify_receipt.txt; lab/out/v22_six_kernel_receipt.txt; arXiv:0907.2831; OEIS A304884; priority: unverified |
+| AG26B4 | exact and two-sided |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/CutoffUniversalCompositeLaws.lean; lean/VerifyAG26UnifiedAxioms.lean; lean/palomar_ag26_universal/six_kernel_receipt.txt; lab/ag26_universal_chain/receipts/c11_nasm_ag26_receipt.txt; lab/ag26_universal_chain/receipts/cpp20_openmp_ag26_receipt.txt; arXiv:0907.2831; TL26B4; MS23B4; priority: unverified |
 | AGB03 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/hpc_cutoffs/hpc_cutoff_engine.cpp; lab/hpc_cutoffs/verify_cutoffs.rs; lab/hpc_cutoffs/verify_cutoffs.zig; lean/CutoffFrontierExt.lean; lab/sa_hierarchy/six_kernel_audit_receipt.txt; K5B25; NW10B1; arXiv:0907.2831; priority: unverified |
 | MS23B4 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lean/FrontierV023Cert.lean; lean/palomar_multispecies_chain/six_kernel_receipt.txt; lab/v023_multispecies_chain/receipts/rust_v023_receipt.txt; lab/v023_multispecies_chain/receipts/c11_nasm_v023_receipt.txt; lab/v023_multispecies_chain/receipts/k9_d9_upper_39_49_receipt.txt; arXiv:0907.2831; TL26B4; OEIS A304884; priority: unverified |
 | NW10B1 | exact and two-sided |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: neon4-dossier/CLAIMS.md C40; lean/RothEscape.lean: word30_free_5, beta6_5_lower_all_n; arXiv:0907.2831; priority: unverified |
@@ -135,6 +136,7 @@ side by side instead of one being merged away.
 | D6B2 | exact and universal |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/RookFolnerSAExt.lean; lean/Round3SATowerSharp.lean; lean/VerifyDegree6ChainAxioms.lean; lab/degree6_sos_duality/receipts/six_kernel_degree6_chain_receipt.json; lab/degree6_sos_duality/receipts/rust_degree6_chain_receipt.txt; NW18B1; doi:10.1137/0403036; priority: unverified |
 | HB14B1 | exact and universal |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/UniversalRookDualityAllR.lean; lean/VerifyHierarchyBoundariesAxioms.lean; lab/hierarchy_boundaries/receipts/six_kernel_hierarchy_boundaries_receipt.json; lab/hierarchy_boundaries/receipts/rust_hierarchy_chain_receipt.txt; papers/journal/paper14-exact-hierarchy-boundaries/dist/Donahue_2026_exact_hierarchy_boundaries.pdf; doi:10.1137/0403036; D6B2; priority: unverified |
 | AG24B3 | exact and upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SAFrontierExact.lean; lean/SA2ExactH8.lean; lean/VerifyL3H3SAFrontierAxioms.lean; lab/lasserre3_h3_sa_frontier/sa_frontier_certs.json; lab/lasserre3_h3_sa_frontier/multilang_verification_receipt.json; NW18B1; AG22B2; doi:10.1137/0403036; priority: unverified |
+| AG26B3 | exact and upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/RookFolnerFastAnyR.lean; lean/SAFrontierH16AndRound3.lean; lean/VerifyAG26UnifiedAxioms.lean; lab/ag26_universal_chain/receipts/six_kernel_ag26_receipt.txt; lab/ag26_universal_chain/receipts/rust_ag26_receipt.txt; doi:10.1137/0403036; CD27B4; CS26B3; priority: unverified |
 | CD26B4 | exact and upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SharpIntervalSaturation.lean; lean/VerifyCriticalDiagV23Axioms.lean; lab/critical_diagonal_chain/receipts/six_kernel_cd26_receipt.txt; lab/critical_diagonal_chain/receipts/rust_cd26_receipt.txt; lab/critical_diagonal_chain/receipts/zig_cd26_receipt.txt; doi:10.1016/j.disc.2012.02.025; arXiv:2606.30186v1; FV22B4; priority: unverified |
 | D6B4 | exact and upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SA2ExactLadderExt.lean; lean/Round3SATowerSharp.lean; lean/RookFolnerSAExt.lean; lean/VerifyDegree6ChainAxioms.lean; lab/degree6_sos_duality/receipts/six_kernel_degree6_chain_receipt.json; NW18B1; AG22V2B2; AG24B3; doi:10.1137/0403036; priority: unverified |
 | B034 | exact asymptotic |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: classical |
@@ -148,6 +150,7 @@ side by side instead of one being merged away.
 | HB14B4 | exact-threshold |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lean/Q8ExactThresholdCert.lean; lean/VerifyHierarchyBoundariesAxioms.lean; lab/hierarchy_boundaries/receipts/q8_exact_threshold_receipt.json; lab/hierarchy_boundaries/receipts/q8_all_plateaus_receipt.json; lab/hierarchy_boundaries/receipts/rust_hierarchy_chain_receipt.txt; lab/hierarchy_boundaries/receipts/c11_asm_hierarchy_receipt.txt; doi:10.1137/S1052623400366802; OEIS A003002; AG24B4; priority: unverified |
 | AG22B6 | exploratory |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: lab/v021_frontier_chain/moonlab_qgtl_sabatini_qrng.c; lab/v021_frontier_chain/moonlab_qgtl_sabatini_qrng_receipt.txt; lab/v021_frontier_chain/v021_exact_summary.json; lab/tests/test_v021_frontier_chain.py; priority: unverified |
 | AG22V2B4 | exploratory |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: lab/tsotchke_quantum_bridges/eshkol_v22_chain_ad.esk; lab/tsotchke_quantum_bridges/eshkol_v22_receipt.txt; lab/tsotchke_quantum_bridges/moonlab_qgtl_v22_bridge.c; lab/tsotchke_quantum_bridges/moonlab_qgtl_v22_receipt.txt; priority: unverified |
+| AG26B5 | exploratory |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: lab/ag26_universal_chain/README.md; lab/ag26_universal_chain/receipts/six_kernel_ag26_receipt.txt; lab/ag26_universal_chain/receipts/eshkol_ag26_ad_receipt.txt; lab/ag26_universal_chain/receipts/moonlab_qgtl_qrng_ag26_receipt.txt; lab/tests/test_ag26_universal_chain.py; AG26B1; priority: unverified |
 | CD26B5 | exploratory |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: lab/critical_diagonal_chain/README.md; lab/critical_diagonal_chain/receipts/multilang_cd26_summary.json; lab/critical_diagonal_chain/receipts/eshkol_cd26_ad_receipt.txt; lab/critical_diagonal_chain/receipts/moonlab_qgtl_qrng_cd26_receipt.txt; lab/tests/test_critical_diagonal_chain.py; CD26B1; priority: unverified |
 | CS26B5 | exploratory |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: lab/v023_critical_sos_chain/README.md; lab/v023_critical_sos_chain/receipts/rust_v023_receipt.txt; lab/v023_critical_sos_chain/receipts/zig_v023_receipt.txt; lab/v023_critical_sos_chain/receipts/c11_nasm_v023_receipt.txt; lab/v023_critical_sos_chain/receipts/eshkol_v023_receipt.txt; lab/v023_critical_sos_chain/receipts/moonlab_qrng_v023_receipt.txt; lab/tests/test_v023_critical_sos_chain.py; CS26B1; priority: unverified |
 | D6B5 | exploratory |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: lab/degree6_sos_duality/run_all_verifiers.py; lab/degree6_sos_duality/receipts/moonlab_qgtl_h4_phase_receipt.txt; lab/degree6_sos_duality/receipts/eshkol_degree6_ad_receipt.txt; lab/tests/test_degree6_sos_duality.py; D6B3; priority: unverified |
@@ -169,6 +172,7 @@ side by side instead of one being merged away.
 | AG24B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3BarrierH3.lean; lean/VerifyL3H3SAFrontierAxioms.lean; lean/palomar_v021/six_kernel_palomar_receipt.json; lab/lasserre3_h3_sa_frontier/six_kernel_v021_receipt.json; doi:10.1137/S1052623400366802; priority: unverified |
 | AG24B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LasserreUniversalBarrier.lean; lean/LasserreKMinus2Barrier.lean; lean/Lasserre2LinearBarrier10.lean; lean/VerifyL3H3SAFrontierAxioms.lean; lab/lasserre3_h3_sa_frontier/six_kernel_v021_receipt.json; lab/lasserre3_h3_sa_frontier/multilang_verification_receipt.json; doi:10.1137/S1052623400366802; priority: unverified |
 | AG25B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LasserreAllOrderBarrier.lean; lean/Lasserre2SharpTenth.lean; lean/VerifyUnifiedBarrierAxioms.lean; lab/unified_barrier_chain/results/six_kernel_unified_receipt.txt; lab/unified_barrier_chain/results/cpp_openmp_asm_receipt.txt; doi:10.1137/S1052623400366802; priority: unverified |
+| AG26B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre2AllOddAbelian.lean; lean/VerifyAG26UnifiedAxioms.lean; lean/palomar_ag26_universal/six_kernel_receipt.txt; lab/ag26_universal_chain/receipts/rust_ag26_receipt.txt; lab/ag26_universal_chain/receipts/eshkol_ag26_ad_receipt.txt; doi:10.4007/annals.2017.185.1.8; doi:10.1137/S1052623400366802; CD26B2; priority: unverified |
 | ASB01 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: seats/astra-sparse-differences.md A2 |
 | B008 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
 | B009 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2406.12290 |
@@ -200,6 +204,7 @@ side by side instead of one being merged away.
 | STR01 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0, record and title read 2026-12-01); github.com/dhrstrijker/erdos-142-d4-block |
 | STR02 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0); same volume as STR01 |
 | TL26B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/TiltedReducibleTower.lean; lean/TiltedTowerCertData.lean; lean/VerifyV022UnifiedAxioms.lean; lean/palomar_tilted_unified/six_kernel_receipt.txt; lab/v022_unified_chain/receipts/six_kernel_v022_receipt.txt; papers/journal/paper12-tilted-towers-and-unified-frontiers/dist/Donahue_2026_tilted_towers_and_unified_frontiers.pdf; arXiv:2611.40206v1; ERB01; priority: unverified |
+| AG26B1 | lower and exact-threshold |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/AllKReducibleTowers.lean; lean/VerifyAG26UnifiedAxioms.lean; lean/palomar_ag26_universal/six_kernel_receipt.txt; lab/ag26_universal_chain/receipts/six_kernel_ag26_receipt.txt; papers/journal/paper18-allk-towers-abelian-sos-sa-cutoffs/dist/Donahue_2026_allk_towers_abelian_sos_sa_cutoffs.pdf; arXiv:2611.40206v1; TL26B1; priority: unverified |
 | TL26B2 | lower and exact-threshold |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LasserreLocalizingExact.lean; lean/KrawtchoukLocalizingHypergraphs.lean; lean/VerifyV022UnifiedAxioms.lean; lab/v022_unified_chain/receipts/six_kernel_v022_receipt.txt; lab/v022_unified_chain/receipts/rust_v022_receipt.txt; doi:10.1137/S1052623400366802; priority: unverified |
 | AG22V2B3 | lower and separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LasserreSzemerediBarrier.lean; lean/Lasserre2SharpTenth.lean; lean/KaringulaLovettSliceRank.lean; lean/SabatiniBaerTransfer.lean; lean/CsajbokNagyCyclicSat.lean; lean/VerifyChainV22Axioms.lean; lab/out/v22_six_kernel_receipt.txt; arXiv:2609.27044v1; arXiv:2611.14464v1; arXiv:2606.30186v1; doi:10.1137/S1052623400366802; priority: unverified |
 | NW18B5 | lower, exact, and separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/neon_spectral_sos/README.md; lab/neon_spectral_sos/results/six_kernel_audit.txt; lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf; priority: unverified |
@@ -442,7 +447,7 @@ side by side instead of one being merged away.
 | E33 | error | Opus/Antigravity lane; Grok | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean |
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 
-## finding - 744 rows, 387 marked open
+## finding - 749 rows, 387 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -509,6 +514,7 @@ side by side instead of one being merged away.
 | AG22V2F4 | bug | Meta | fixed | verified | FINDINGS.tsv | Keep all 8 journal papers, root palomar-package/, site front doors, and SHA-256 manifests synchronized. |
 | AG24F4 | bug | Meta | fixed | verified | FINDINGS.tsv | Maintain 73/73 Build Standard, 0 novelty-gate hits, and synchronized front doors across concurrent lanes. |
 | AG25F4 | bug | Meta | fixed | verified | FINDINGS.tsv | Maintain 73/73 Build Standard, 0 novelty-gate hits, 10/10 test_journal_papers.py, 7/7 test_unified_barrier_chain.py, and clean SHA-256 seals. |
+| AG26F5 | bug | Meta | fixed | verified | FINDINGS.tsv | Maintain 73/73 Build Standard, 0 novelty-gate hits, 0 prose-lint regressions, 10/10 test_journal_papers.py, 5/5 test_ag26_universal_chain.py, and clean SHA-256 seals. |
 | AGRAPHINT | bug | D-flow | fixed | verified | FINDINGS.tsv | Replay the arithmetic controls and compare all archived solver outputs. |
 | AGRAPHPER | bug | D-flow | fixed | verified | FINDINGS.tsv | Retain the short-period control in the independent cross-check. |
 | ALADREP | bug | D-flow | fixed | verified | FINDINGS.tsv | Inspect both full Python summaries and the two separate C upper replays. |
@@ -787,6 +793,10 @@ side by side instead of one being merged away.
 | AG25F1 | gap | Groups | fixed | proof-checked | FINDINGS.tsv | Pin down the exact value of alpha_4((Z/4Z)^5) inside the certified window [386, 492] and determine whether alpha_4((Z/4Z)^n)/4^n vanishes asymptotically. |
 | AG25F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Determine whether L_3(H_3(N)) scales linearly Omega(N) or strictly sublinearly o(N) as N grows. |
 | AG25F3 | gap | Methods | fixed | proof-checked | FINDINGS.tsv | Combine localized degree-6 SoS identities with Fourier density-increment steps to probe L_3(H_3(N)) upper bounds. |
+| AG26F1 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Optimize high-dimensional spectral radii r_inf(m) for m ≥ 2 to beat Rankin-type integer lower bounds on r_k(N). |
+| AG26F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Extend sharp 1/10 Degree-4 Lasserre barriers to mixed 5-torsion abelian groups such as Z/25Z and Z/5Z × Z/7Z. |
+| AG26F3 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Split patterns_H16 into balanced sublists for 6/6 nanoda_bin clearance and extend general-round SA_3 strict separations to k ≥ 9. |
+| AG26F4 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Close the exact upper bound for beta_10(7) inside the certified window [9/11, 6/7]. |
 | AGAPMEM | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Sharpness concerns contiguous suffix length. Other representations may compress the states. |
 | AHEIS3 | gap | Unknown | open | computer-assisted | FINDINGS.tsv | AHB03 and AHEIS4 give the sharper literature interval. Exact value remains unresolved here. |
 | AIMAX | gap | Unknown | accepted | proof-checked | FINDINGS.tsv | The asymptotic formula for fixed k at least three remains open. |
@@ -4545,13 +4555,13 @@ Colliding identifiers: **118**.
 | leading verb | rows |
 |---|---:|
 | keep | 984 |
-| close | 742 |
-| other | 347 |
-| replay | 347 |
+| close | 743 |
+| replay | 351 |
+| other | 349 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
-| check | 190 |
+| check | 191 |
 | address | 152 |
 | prove | 92 |
 | reduce | 75 |
@@ -4561,7 +4571,7 @@ Colliding identifiers: **118**.
 | determine | 34 |
 | decide | 33 |
 | fix | 31 |
-| extend | 29 |
+| extend | 30 |
 | record | 22 |
 | reconcile | 19 |
 | retain | 17 |
@@ -4588,6 +4598,7 @@ Colliding identifiers: **118**.
 | relabel | 5 |
 | write | 5 |
 | program | 4 |
+| split | 4 |
 | verify | 4 |
 | attribute | 3 |
 | audit | 3 |
@@ -4596,7 +4607,6 @@ Colliding identifiers: **118**.
 | map | 3 |
 | rename | 3 |
 | solve | 3 |
-| split | 3 |
 | confirm | 2 |
 | extract | 2 |
 | leave | 2 |
@@ -4611,5 +4621,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4297**.
+Total rows with a stated lean will: **4307**.
 

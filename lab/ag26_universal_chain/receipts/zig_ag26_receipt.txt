@@ -1,0 +1,10 @@
+=== ZIG (-OReleaseSafe) AG26 FOUR-LINK VERIFIER ===
+LINK1_ZIG_PASS: Dirichlet circle peeling + 1D sharpness core (m=1..10) verified
+  M_2(mu_10) on Z/5Z (dim=16x16): STRICTLY PD min_piv=444.4444
+  M_2(mu_10) on Z/7Z (dim=29x29): STRICTLY PD min_piv=449.1074
+  M_2(mu_10) on Z/11Z (dim=67x67): STRICTLY PD min_piv=451.2627
+  M_2(mu_10) on Z/13Z (dim=92x92): STRICTLY PD min_piv=451.3024
+LINK2_ZIG_PASS: Sharp L_2^+(H_3(G)) >= |G|/10 Cholesky PD verified
+LINK3_ZIG_PASS: Exact u128 strict separations SA_3(H_7)<SA_2, SA_3(H_8)<SA_2, SA_5(H_3)<7/20 verified
+LINK4_ZIG_PASS: phiEven universal (m=2..12), k=10 P=23 (20/23), P=30 (26/30), period-15 max=12/15 verified
+ZIG_AG26_UNIVERSAL_ALL_PASS

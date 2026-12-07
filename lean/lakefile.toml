@@ -988,3 +988,21 @@ name = "SA2UnbrokenLadder15"
 
 [[lean_lib]]
 name = "VerifyV023CriticalSoSAxioms"
+
+[[lean_lib]]
+name = "AllKReducibleTowers"
+
+[[lean_lib]]
+name = "Lasserre2AllOddAbelian"
+
+[[lean_lib]]
+name = "RookFolnerFastAnyR"
+
+[[lean_lib]]
+name = "SAFrontierH16AndRound3"
+
+[[lean_lib]]
+name = "CutoffUniversalCompositeLaws"
+
+[[lean_lib]]
+name = "VerifyAG26UnifiedAxioms"

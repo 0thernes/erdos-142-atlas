@@ -1,0 +1,436 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Universal All-k Reducible Towers, Sharp Odd-Abelian Degree-4 Lasserre Barriers, Exact Sherali-Adams Frontiers, and Composite Bounded-Difference Cutoff Laws}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\lpf}{lpf}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[All-$k$ Reducible Towers, Abelian SoS Barriers, and Cutoff Laws]{Universal All-$k$ Reducible Towers, Sharp Odd-Abelian Degree-4 Lasserre Barriers, Exact Sherali--Adams Frontiers, and Composite Bounded-Difference Cutoff Laws}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 formalizations (audited across independent typecheckers and a zero-import standalone package) and independent multi-language integer verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 11B25, 90C22; Secondary 05D10, 90C27, 68V15}
+\keywords{Arithmetic progressions, reducible sets, Lasserre hierarchy, cap sets, Sherali--Adams hierarchy, F\o lner duality, bounded-difference cutoffs, Lean~4}
+
+\begin{abstract}
+We establish an interlocked four-link chain of universal structural theorems and exact frontier closures in progression-free combinatorics, formalized in zero-Mathlib Lean~4.35.0 (zero \code{sorry}, zero \code{native_decide}, $40/40$ flagship theorems audited strictly within \code{[propext, Classical.choice, Quot.sound]}), certified across independent Lean kernels and a standalone zero-import Palomar bundle, and cross-verified from scratch in Safe Rust, Zig, ISO~C11 with hand-written x86-64 NASM assembly, C++20/OpenMP/BMI2, and compiled Eshkol automatic differentiation.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{All-$k$ Reducible Towers (\texttt{proof-checked}):} Generalizing the non-midpoint reducible tower framework of Elsholtz and Roth from $k = 3$ to all odd lengths $k = 2m + 1$ ($m \ge 1$, also covering $k = 2m + 2$), we prove universal Dirichlet circle peeling on $[0, m/(m+1)) \subseteq [0,1)_\Q$, an exact $1$D sharpness obstruction refuting $[0, H)$ for every rational $H \in (m/(m+1), 1]$, universal $2$-fold half-mod lifting, exact all-$m$ wrap rigidity with the partial-wrap bifurcation witness $[0, 1/2, 0, 1/2, 0]$ at $m = 2$, universal all-$m$ slope-tilted block induction at height $3/4$, and finite-group transfer giving explicit $(2m+1)$-AP-free lower bounds in $(\Z/M\Z)^n$ (bases $5/7$ in $\F_7^n$, $8/11$ in $\F_{11}^n$ for $5$-APs, and $9/11$ in $\F_{11}^n$ for $7$-APs).
+  \item \textbf{Sharp $3.9\times$ Odd-Abelian Degree-4 Lasserre Barrier (\texttt{proof-checked}):} We prove $L_2^+(H_3(G)) \ge |G|/10$ ($D = 60{,}000$, off-diagonal row sum $470 < 478$) for every finite abelian group $G$ with $\gcd(|G|, 30) = 1$ or exponent~$5$, and unify this with $p = 3$ to obtain $L_2^+(H_3(\F_p^n)) \ge p^n / 10$ for every odd prime $p \ge 3$ and every $n \in \N$. This sharpens the prior all-primes bound $p^n/39$ by $3.9\times$ and cuts the uniform Ellenberg--Gijswijt exponential separation threshold from $n \ge 33$ to $n \ge 14$ ($10 \cdot 8415^{14} < 10000^{14}$, zero axioms).
+  \item \textbf{General-Round Trie Engine and Sherali--Adams Frontiers (\texttt{proof-checked}):} Generalizing our shallow $4$-way radix-trie F\o lner verifier to arbitrary round $r \ge 1$ with optional $3$-AP pruning (\code{RookFolnerFastAnyR.lean}), we extend the unbroken exact $\SA_2$ Rook-Duality ladder to $14$ rungs ($3 \le k \le 16$) via $\lim \SA_2(H_{16})/N = 3{,}165/3{,}406$, prove the first Round-$3$ strict separations $\limsup \SA_3(H_7)/N \le 130015378166/164982692343 < 186/229$ and $\limsup \SA_3(H_8)/N \le 86004952955446/104735572953807 < 301/358$, and certify $\limsup \SA_5(H_3)/N \le 426{,}956/1{,}221{,}073 < 7/20 < 9/25$.
+  \item \textbf{Composite Cutoff Laws and $k = 10$ Ladder (\texttt{proof-checked} / \texttt{computer-assisted}):} We prove $\beta_k(D) = (k-1)/k$ for all $k \ge 3$ and $1 \le D < \lpf(k)$, and a universal $2$-state potential proving $\beta_{2m}(D) = (2m-2)/(2m-1)$ for all $m \ge 2$ and $2 \le D < \lpf(2m-1)$ (closing infinitely many prime plateaus including $\beta_{12}(2,\dots,10) = 10/11$ and $\beta_{14}(2,\dots,12) = 12/13$). Using balanced BST evaluation (\code{CertTree}), we close the full composite $k = 10$ ladder across $D \in \{1,\dots,6\}$: $9/10$, $8/9$, isolated prime-$23$ Roth-escape spike $20/23$ ($481$ states, refuting $7/8$), forced double-period-$30$ optimum $13/15$ ($668$ states; no period-$15$ realization exists), and prime-$7$ plateau $6/7$ at $D = 5, 6$ ($1{,}950$ states), plus a C++20/OpenMP frontier witness $\beta_{10}(7,\dots,10) \ge 9/11$. Erd\H{o}s Problem \#142 remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Szemer\'{e}di's theorem~\cite{Szemeredi1975} establishes that the maximum size $r_k(N)$ of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{0, 1, \dots, N-1\}$ satisfies $r_k(N) = o(N)$ for every integer $k \ge 3$, extending Roth's theorem for $k = 3$~\cite{Roth1953}. On the quantitative frontier for $k = 3$, upper bounds progressed through Kelley--Meka~\cite{KelleyMeka2023} and Raghavan~\cite{Raghavan2026} ($r_3(N) \le N \exp(-c(\log N)^{1/6}(\log\log N)^{-1})$), while lower bounds descended from Behrend's sphere construction~\cite{Behrend1946} through Elsholtz--Hunter--Proske--Sauermann~\cite{EHPS2024} to the reducible-tower framework of Elsholtz and Roth~\cite{ElsholtzRoth2026}. In finite-field vector spaces $\F_p^n$, Croot--Lev--Pach~\cite{CrootLevPach2017} and Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} established exponential decay $r_3(\F_p^n) \le c_p^n$ with $c_p \le 0.8415\,p$ uniformly over all odd primes $p \ge 3$. Determining an exact asymptotic formula for $r_k(N)$---Erd\H{o}s Problem \#142---remains open.
+
+In this paper we resolve four interconnected structural questions arising across four tracks of progression-free combinatorics, unified by exact modular progression geometry and finite-certificate potential methods:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \emph{All-$k$ Reducible Towers (Link~1):} The Elsholtz--Roth reducible-set tower~\cite{ElsholtzRoth2026} and our prior slope-tilted extensions were formulated specifically for $3$-APs ($k = 3$). What is the exact $1$D reducibility threshold on the torus $[0, 1)_\Q$ for arbitrary odd length $k = 2m + 1$ ($m \ge 1$), where does $k = 3$ wrap rigidity bifurcate for $k \ge 5$, and does tilted block induction plus potential transfer to $(\Z/M\Z)^n$ survive universally?
+  \item \emph{Sharp Odd-Abelian Degree-4 SoS Blindness (Link~2):} In prior work on the Lasserre/Sum-of-Squares hierarchy~\cite{Lasserre2001,Laurent2003}, we proved $L_2^+(H_3(\F_3^n)) \ge 3^{n-1}$ for $p = 3$ (exponential separation against $2.756^n$ at $n \ge 14$) but only $L_2^+(H_3(\F_p^n)) \ge p^n / 39$ for odd primes $p \ge 5$ (separating uniformly only at $n \ge 33$). Can the sharp $1/10$ barrier of $H_3(N)$ be lifted to \emph{every} odd prime $p \ge 3$ and every finite abelian group with $\gcd(|G|,30) = 1$ or exponent~$5$, restoring the $n \ge 14$ threshold uniformly?
+  \item \emph{General-Round Sherali--Adams Frontiers (Link~3):} Prior machine-checked F\o lner duality~\cite{SheraliAdams1990} reached an unbroken $13$-rung exact $\SA_2$ ladder ($3 \le k \le 15$), strict $\SA_3(H_k) < \SA_2(H_k)$ only through $k = 6$, and $\SA_5(H_3) \le 9/25 = 0.36$. Can a general-round bitmask radix-trie verifier certify $\SA_2(H_{16}) = 3{,}165/3{,}406$, push strict Round-$3$ separation to $k = 7, 8$, and break $7/20 = 0.35$ at Round~$5$ directly inside Lean~4?
+  \item \emph{Universal Composite Cutoffs and the $k = 10$ Ladder (Link~4):} Beyond Raff and Zeilberger's bounded-difference density $\beta_k(D)$~\cite{RaffZeilberger2009}, exact ladders were known for prime and prime-power lengths ($k \in \{3, 4, 5, 7, 8, 9\}$) and $k = 6$, leaving the general least-prime-factor law for arbitrary $k$, the universal even-$k$ plateau law, and the first doubly-composite even length $k = 10 = 2 \cdot 5$ open.
+\end{enumerate}
+
+All four links are formalized from scratch in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} across six modules totaling $40$ audited flagship theorems, packaged with a zero-import standalone Palomar audit bundle (\code{lean/palomar_ag26_universal/}), and independently verified across Safe Rust, Zig, ISO~C11 with hand-written x86-64 NASM assembly, C++20/OpenMP/BMI2, and compiled Eshkol automatic differentiation.
+
+\begin{remark}[Epistemic scope]
+Every theorem in this manuscript concerns explicit lower-bound tower geometry (Link~1), convex-relaxation proof complexity for $L_2^+$ and $\SA_r$ (Links~2 and~3), and bounded-difference densities $\beta_k(D)$ (Link~4). Erd\H{o}s Problem \#142 on $r_k(N)$ remains open. Section~\ref{sec:audit} documents all verification boundaries transparently, including the exact kernel coverage of each Lean module.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} maps all mathematical objects in this manuscript to their literal zero-Mathlib Lean~4.35.0 declarations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to zero-Mathlib Lean 4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{2.55in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Lean~4.35.0 declaration \\
+\midrule
+$[0, 1)_\Q^d$ & Rational $d$-torus under mod-$1$ arithmetic & \codesm{AllKReducibleTowers.Torus} \\
+$\mathrm{Red}_m(R)$ & Non-center $(2m+1)$-AP reducibility on $R$ & \codesm{AllKReducibleTowers.IsCenterReducible} \\
+$F_{1,m}$ & $2$-fold half-mod set ($\mathrm{halfMod}(x) < \frac{m}{2m+2}$) & \codesm{AllKReducibleTowers.HalfModBase} \\
+$\mathrm{Block}_{m,d}$ & $(d+1)$-D $(2m+1)$-AP block at height $3/4$ & \codesm{AllKReducibleTowers.IsKBlock} \\
+$L_2^+(H_3(G))$ & Nonnegative Order-$2$ Lasserre on $3$-APs in $G$ & \codesm{Lasserre2AllOddAbelian.FeasibleL2Fp} \\
+$H_k(N)$, $\SA_r$ & $k$-AP hypergraph and Round-$r$ SA LP & \codesm{RookFolnerSA.SARoundSymFeasible} \\
+$R(k, 2)$ & Exact Rook limit $\frac{(k-1)(k^2-3k+3)}{k^3-3k^2+5k-2}$ & \codesm{RookFolnerSA.rookNum / rookD} \\
+\codesm{PatTrie} & $16$-bit depth-$8$ $4$-way trie (any round $r$) & \codesm{RookFolnerFastAnyR.PatTrie} \\
+$\beta_k(D)$ & Max density avoiding $k$-APs of step $\le D$ & \codesm{CutoffUniversalCompositeLaws.AvoidsKAP} \\
+$\lpf(k)$ & Least prime factor of integer $k \ge 3$ & Divisor-free hypothesis on $[2, D]$ \\
+\codesm{CertTree} & Balanced BST potential certificate & \codesm{CutoffUniversalCompositeLaws.CertTree} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Link 1: Universal All-\texorpdfstring{$k$}{k} Reducible Towers and Wrap Bifurcation}\label{sec:link1}
+
+Fix an integer $m \ge 1$ and write $k = 2m + 1 \ge 3$. (Every $(2m+1)$-AP-free set is automatically $(2m+2)$-AP-free, so the family covers all $k \ge 3$.) On the rational $d$-torus $[0, 1)_\Q^d$, a subset $R \subseteq [0, 1)_\Q^d$ is called \emph{non-center $(2m+1)$-AP reducible} (\code{IsCenterReducible m R}) if every nonempty finite subset $S \subseteq R$ contains a point $y \in S$ that is not the center term (index $m$) of any pairwise-distinct $(2m+1)$-term arithmetic progression $x_i \equiv y + (i - m)d \pmod{1}$ ($0 \le i \le 2m$) wholly contained in $S$.
+
+\subsection{Universal Dirichlet Circle Peeling and Exact 1D Sharpness}
+
+At $m = 1$ ($k = 3$), the interval $[0, 1/2)$ is non-midpoint reducible and $1/2$ is sharp. The exact generalization to all $m \ge 1$ is governed by a circle pigeonhole principle on the $(m+1)$ multiples $\{0, d, 2d, \dots, m d\} \pmod{1}$: sorting these $m + 1$ distinct points on the unit circle produces $m + 1$ consecutive arcs summing to $1$, so at least one positive arc length $\delta \equiv (i_b - i_a)d \pmod{1}$ satisfies $0 < \delta \le 1/(m+1)$ with $1 \le |i_b - i_a| \le m$. Shifting backward from the minimum element $y = \min S$ by $\delta$ forces the term $y - \delta \pmod{1} = y + 1 - \delta \ge 1 - 1/(m+1) = m/(m+1)$ to escape $[0, m/(m+1))$.
+
+\begin{theorem}[Universal Dirichlet Circle Peeling and Exact 1D Sharpness; \code{AllKReducibleTowers}]\label{thm:dirichlet}
+For every integer $m \ge 1$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textup{(\code{dirichlet_circle_peeling_all_m})} The interval $[0, m/(m+1)) \subseteq [0, 1)_\Q$ is non-center $(2m+1)$-AP reducible.
+  \item \textup{(\code{interval_gt_m_over_m1_not_reducible})} Conversely, for every rational $H$ with $m/(m+1) < H \le 1$, the interval $[0, H)$ is \emph{not} non-center $(2m+1)$-AP reducible: setting $\delta = H - m/(m+1) > 0$, $K = (m+1) + \mathrm{den}(\delta)\cdot m + 1$, and $Q = (m+1)K + 1$, the explicit finite core
+  \[
+    S_{m,K} \;=\; \left\{\,\frac{0}{Q},\,\frac{1}{Q},\,\dots,\,\frac{mK + m}{Q}\,\right\} \;\subseteq\; [0, H)
+  \]
+  has the property that every $j/Q \in S_{m,K}$ is the center of a pairwise-distinct $(2m+1)$-AP in $S_{m,K}$ using step $1/Q$ for interior points $m \le j \le mK$ and step $K/Q$ for boundary points $j < m$ or $j > mK$.
+  \item \textup{(\code{halfMod_reducible_all_m})} The $2$-interval half-mod set $F_{1,m} = \{x \in [0, 1)_\Q \colon \mathrm{halfMod}(x) < m/(2m+2)\}$ (of total Lebesgue measure $m/(m+1)$) is non-center $(2m+1)$-AP reducible.
+\end{enumerate}
+\end{theorem}
+
+The proof of item~(3) exploits a subtle collision analysis: doubling $\mathrm{halfMod}(x) \mapsto 2\,\mathrm{halfMod}(x)$ maps a $(2m+1)$-AP $x$ into a $(2m+1)$-AP $u$ in $[0, m/(m+1))$, and although $u$ can have period $r \in (m, 2m]$ (failing pairwise distinctness across all $2m+1$ indices), any collision among the first $m+1$ indices $0 \le i < j \le m$ would force $2(j - i) \le 2m$ and $x_{m+(j-i)} = x_{m-(j-i)}$, contradicting distinctness of $x$. Thus the $(m+1)$-point circle pigeonhole still applies verbatim.
+
+\subsection{All-\texorpdfstring{$m$}{m} Wrap Rigidity, Partial-Wrap Bifurcation, and Tilted Block Induction}
+
+At $m = 1$ ($k = 3$), a progression has only one symmetric pair ($j = 1$) around its center, so ``all symmetric pairs wrap'' and ``some symmetric pair wraps'' coincide. For $m \ge 2$ ($k \ge 5$), we discover a sharp structural bifurcation between \code{AllPairsWrap} and \code{SomePairWraps}:
+
+\begin{theorem}[All-$m$ Wrap Rigidity and Tilted Block Induction]\label{thm:wrap}
+Fix $m \ge 1$, block height $H_m = (2m+1)/(2m+2)$, and low-zone threshold $\ell_m = 1/(2m+2)$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textup{(\code{all_m_wrap_rigidity})} If a $(2m+1)$-AP $x \colon \mathrm{Fin}(2m+1) \to [0, H_m)$ satisfies $x_{m-j} + x_{m+j} = 2x_m + 1$ for every $1 \le j \le m$ (\code{AllPairsWrap m x}), then necessarily $x_m < \ell_m$ and $x_{m \pm j} > \ell_m$ for all $1 \le j \le m$. (Proof: if $x_m \ge \ell_m$, shifting downward by $x_m$ embeds the entire progression inside $[0, H_m - \ell_m) = [0, m/(m+1))$ centered at $0$, contradicting Theorem~\ref{thm:dirichlet}.)
+  \item \textup{(\code{partial_wrap_split_at_m2})} At $m = 2$ ($k = 5$), the explicit progression $x = (0, 1/2, 0, 1/2, 0)$ in $[0, 5/6)$ satisfies \code{SomePairWraps 2 x} ($j = 1 \colon 1/2 + 1/2 = 1$) while falsifying \code{AllPairsWrap 2 x} ($j = 2 \colon 0 + 0 = 0 \ne 1$).
+  \item \textup{(\code{halfIntervalBlock_isKBlock}, \code{all_m_tilted_block_induction})} Define a $(d+1)$-dimensional $(2m+1)$-AP block \code{IsKBlock m d B} at the universal height $3/4$ (where $1 - 3/4 = 3/4 - 1/2 = 1/4$ independently of $m$) by requiring $x_{d} < 3/4$, non-center $(2m+1)$-AP reducibility, and forbidding \code{SomePairWraps} on the last coordinate. Then $B_0 = [0, 1/2)$ is an \code{IsKBlock m 0}, and for every $d \in \N$ and every affine tilt $(\alpha, \beta) \in \Q^2$, the slope-tilted lift
+  \[
+    \mathrm{TiltedBlockLift}_{\alpha,\beta}(B) \;=\; \left\{(x', w) \in [0,1)_\Q^{d+2} \colon w < \tfrac{3}{4},\; x' \in B,\;
+    \begin{cases}
+      x'_{d} < \beta + \alpha w, & w < \tfrac{1}{4}, \\
+      x'_{d} \ge \beta + \alpha(w - \tfrac{1}{2}), & w \ge \tfrac{1}{4}
+    \end{cases}
+    \right\}
+  \]
+  is unconditionally an \code{IsKBlock m (d + 1)}.
+\end{enumerate}
+\end{theorem}
+
+The algebraic miracle in item~(3) is exact slope cancellation on whichever symmetric pair $j \in \{1,\dots,m\}$ wraps on the last coordinate: $w_{m-j} + w_{m+j} = 2w_m + 1$ forces $w_m < 1/4 \le w_{m\pm j}$ and $(w_{m-j} - 1/2) + (w_{m+j} - 1/2) = 2w_m$, which yields $t_{m-j} + t_{m+j} > 2t_m$ on the previous coordinate and therefore triggers \code{SomePairWraps} on $B$.
+
+\subsection{Universal Potential Transfer to \texorpdfstring{$(\Z/M\Z)^n$}{(Z/MZ)\^{}n}}
+
+Iterated peeling of a non-center $(2m+1)$-AP reducible finite set $S$ produces a strict peeling rank $\mathrm{rank} \colon S \to \{0, \dots, |S|-1\}$ such that every nontrivial $(2m+1)$-AP in $S$ has a non-center term of strictly larger rank than its center. Defining $\psi(x) = (2m+1)^{\mathrm{rank}(x)}$ enforces $\sum_{i \ne m} \psi(x_i) > 2m\,\psi(x_m)$ on every nontrivial $(2m+1)$-AP. Passing to the largest level set of $\sum_{r=1}^n \psi(v_r)$ on $S^n \subseteq (\Z/M\Z)^n$ yields:
+
+\begin{theorem}[Universal $(\Z/M\Z)^n$ Potential Transfer; \code{AllKReducibleTowers}]\label{thm:zm}
+Let $m \ge 1$, $M \ge 2$, and suppose $(t d) \not\equiv 0 \pmod{M}$ for all $1 \le t \le 2m$ and $0 < d < M$ (in particular, any prime $M > 2m$). Setting $L = \lfloor(mM - 1)/(m+1)\rfloor + 1$, for every $n \in \N$ there exists a $(2m+1)$-AP-free subset $A \subseteq (\Z/M\Z)^n$ satisfying
+\begin{equation}\label{eq:zm-lower}
+  L^n \;\le\; |A| \cdot \bigl(n \cdot (2m+1)^L + 1\bigr).
+\end{equation}
+In particular \textup{(\code{concrete_F7_5ap_lower}, \code{concrete_F11_5ap_lower}, \code{concrete_F11_7ap_lower})}, for every $n \in \N$:
+\begin{align*}
+  r_5(\F_7^n) &\;\ge\; \frac{5^n}{n \cdot 5^5 + 1}, &
+  r_5(\F_{11}^n) &\;\ge\; \frac{8^n}{n \cdot 5^8 + 1}, &
+  r_7(\F_{11}^n) &\;\ge\; \frac{9^n}{n \cdot 7^9 + 1}.
+\end{align*}
+\end{theorem}
+
+\section{Link 2: Sharp \texorpdfstring{$3.9\times$}{3.9x} Record Degree-4 Lasserre Barrier on Odd-Prime \texorpdfstring{$\F_p^n$}{F\_p\^{}n}}\label{sec:link2}
+
+For a finite abelian group $G$ of odd order $N = |G|$, let $H_3(G)$ denote the $3$-uniform hypergraph of nontrivial $3$-term arithmetic progressions $\{a, b, c\} \subseteq G$ satisfying $a + c = 2b$ with $a, b, c$ pairwise distinct. Because $N$ is odd, every unordered pair $\{x, y\} \subseteq G$ uniquely determines three completion vertices: $2x - y$, $2y - x$, and the midpoint $(x + y) \cdot 2^{-1}$.
+
+In Paper~16 we established $L_2^+(H_3(G)) \ge |G|/13$ under the assumption \code{HasUniformFive} (every $4$-subset contains at most one $3$-AP) and $L_2^+(H_3(\F_p^n)) \ge p^n/39$ for odd primes $p \ge 5$, yielding exponential separation against the Ellenberg--Gijswijt cap-set upper bound $r_3(\F_p^n) \le (0.8415\,p)^n$ only for $n \ge 33$. The obstacle to a sharper uniform factor on $\F_5^n$ was the existence of $5$-torsion $4$-subsets $\{x, x+d, x+2d, x+3d\}$ containing \emph{two} distinct $3$-APs (making the $3$-AP-pair incidence count vary between $0, 1, 2$).
+
+We completely overcome both bottlenecks in \code{lean/Lasserre2AllOddAbelian.lean} by lifting the sharp $D = 60{,}000$ Order-$2$ Lasserre moment functional $\mu_{10}$ (originally built on intervals $[N]$) directly to general finite abelian groups with $\gcd(|G|, 30) = 1$ \emph{or} exponent~$5$.
+
+\subsection{Exact Integer Moment Functional and Uniform Row-Sum Margin \texorpdfstring{$470 < 478$}{470 < 478}}
+
+Scale moments by $D = 60{,}000$ and set single-vertex density $1/10$:
+\[
+  \mu_{10}(\emptyset) = 60{,}000, \qquad
+  \mu_{10}(\{x\}) = 6{,}000, \qquad
+  \mu_{10}(\{x, y\}) = 600,
+\]
+and on $3$-subsets $T$ and $4$-subsets $U$:
+\[
+  \mu_{10}(T) = \begin{cases} 0, & T \in E(H_3(G)), \\ 60, & \text{otherwise}, \end{cases}
+  \qquad
+  \mu_{10}(U) = \begin{cases} 0, & U \text{ contains a } 3\text{-AP}, \\ 10, & \text{otherwise}. \end{cases}
+\]
+Crucially, the quadratic form $v^T M_2(\mu_{10}) v$ splits identically into an explicit nonnegative Sum-of-Squares term $Q_{\mathrm{SOS}}(v) \ge 0$ (absorbing all degree-$0$ and degree-$1$ interactions, plus every $3$-AP pair-completion term via $10 \sum_{a \in G} (v_{\{a\}} - \sum_{T \text{ completes } a} v_T)^2$) plus a pure pair-indexed residual $R_{\mathrm{pair}}$ over unordered pairs $P \in \binom{G}{2}$.
+
+\begin{lemma}[Exact Pair-Residual Bounds; \code{Lasserre2AllOddAbelian}]\label{lem:rowsum}
+Let $G$ be a finite abelian group such that either $\gcd(|G|, 30) = 1$ or $G$ has exponent~$5$ ($5g = 0$ for all $g \in G$). For every unordered pair $P = \{x, y\} \in \binom{G}{2}$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item Every diagonal entry of the residual matrix satisfies $R_{\mathrm{pair}}(P, P) \ge 478$.
+  \item Every off-diagonal row sum of $|R_{\mathrm{pair}}(P, Q)|$ over $Q \ne P$ is bounded by $470$: specifically, overlapping pairs ($|P \cap Q| = 1$) contribute at most $234$ when $\gcd(|G|,30)=1$ and at most $230$ in exponent~$5$ (since $3$-AP cycles of length $5$ collapse two distinct triple types into one), while disjoint pairs ($|P \cap Q| = 0$) contribute at most $236$ when $\gcd(|G|,30)=1$ and at most $240$ in exponent~$5$, giving
+  \[
+    \sum_{Q \ne P} \bigl|R_{\mathrm{pair}}(P, Q)\bigr| \;\le\; 470 \;<\; 478 \;\le\; R_{\mathrm{pair}}(P, P)
+  \]
+  with strict Gershgorin diagonal-dominance margin $+8$ independent of $|G|$.
+\end{enumerate}
+\end{lemma}
+
+Unifying Lemma~\ref{lem:rowsum} (which covers $\F_5^n$ via exponent~$5$ and every $\F_p^n$ for $p \ge 7$ via $\gcd(p^n, 30) = 1$) with our earlier zero-residual $3^{n-1} \ge 3^n / 10$ barrier on $\F_3^n$ (\code{Lasserre2CapSetBarrier}) yields the headline theorem of Link~2:
+
+\begin{theorem}[Sharp $1/10$ Lasserre Barrier for All Odd Primes]\label{thm:lasserre-allodd}
+The following unconditional bounds hold in \code{Lasserre2AllOddAbelian.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textup{(\code{lasserre2_abelian_odd35_tenth}, \code{lasserre2_zmod_coprime30_tenth})} For every finite abelian group $G$ with $\gcd(|G|, 30) = 1$ or exponent~$5$, $L_2^+(H_3(G)) \ge |G|/10$.
+  \item \textup{(\code{lasserre2_Fp_all_odd_primes_tenth})} For \emph{every} odd prime $p \ge 3$ and \emph{every} dimension $n \in \N$,
+  \[
+    L_2\bigl(H_3(\F_p^n)\bigr) \;\ge\; L_2^+\bigl(H_3(\F_p^n)\bigr) \;\ge\; \frac{p^n}{10}.
+  \]
+  \item \textup{(\code{eg_uniform_gap_base14}, \code{capset_Fp_exponential_gap_all_odd_primes})} Because $10 \cdot 8415^{14} < 10000^{14}$ (verified with zero axioms), for every odd prime $p \ge 3$ and every dimension $n \ge 14$, the nonnegative Degree-4 Lasserre relaxation strictly exceeds the uniform Ellenberg--Gijswijt cap-set ceiling $(0.8415\,p)^n$ by the exponential factor $\frac{1}{10}(10000/8415)^n > 1.12 \cdot 1.18835^{n-14}$.
+\end{enumerate}
+\end{theorem}
+
+Independent Safe Rust and Zig exact Cholesky factorizations confirm strict positive definiteness of the concrete full moment matrix $M_2(\mu_{10})$ on $\Z/5\Z$ ($16\times 16$, minimum pivot $444.4444$), $\Z/7\Z$ ($29\times 29$, $449.1074$), $\Z/11\Z$ ($67\times 67$, $451.2627$), $\Z/13\Z$ ($92\times 92$, $451.3024$), $\Z/17\Z$ ($154\times 154$, $451.1400$), and $\F_5^2$ ($326\times 326$, $444.0279$). Compiled Eshkol automatic differentiation computes the continuous crossover $n^*(c) = \ln(c)/\ln(10000/8415)$: sharpening $c = 39$ to $c = 10$ reduces $n^*$ from $21.2295$ to $13.3430$ (saving $7.887$ dimensions, and dropping the integer threshold under the Paper~16 bound from $n \ge 33$ to $n \ge 14$).
+
+\section{Link 3: General-Round Bitmask Radix-Trie Engine and Exact Sherali--Adams Frontiers}\label{sec:link3}
+
+For $k \ge 3$ and round $r \ge 0$, let $\SA_r(H_k(N))$ denote the Round-$r$ Sherali--Adams LP relaxation of $r_k(N)$~\cite{SheraliAdams1990}. Previously (Paper~17), we introduced a depth-$8$ $4$-way radix trie (\code{RookFolnerFast.lean}) specialized to $r = 2$, closing an unbroken $13$-rung exact $\SA_2$ ladder for $3 \le k \le 15$:
+\[
+  \lim_{N \to \infty} \frac{\SA_2(H_k(N))}{N} \;=\; R(k, 2) \;=\; \frac{(k-1)(k^2 - 3k + 3)}{k^3 - 3k^2 + 5k - 2}.
+\]
+However, at higher rounds $r \ge 3$---particularly Round~$3$ on $H_7, H_8$ and Round~$5$ on $H_3$ (where $168$ templates expand to $5{,}376$ raw inclusion-exclusion monomials)---quadratic list-based monomial aggregation stalled inside the Lean~4 kernel.
+
+\subsection{General-Round 16-Bit Bitmask \texttt{PatTrie} Architecture}
+
+In \code{lean/RookFolnerFastAnyR.lean}, we build a general-round F\o lner verifier supporting arbitrary round $r \ge 1$ on windows $[0, M]$ with $M \le 15$:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.5pt]
+  \item Every shifted subset $T \subseteq \{0, \dots, 15\}$ is encoded as a $16$-bit natural-number bitmask $m \in [0, 65535]$, indexed in exactly $8$ base-$4$ digits by a shallow $4$-way radix trie \code{PatTrie} of recursion depth $\le 8$.
+  \item An optional Boolean flag \code{drop3AP} omits leaves containing a $3$-term arithmetic progression (sound because any valid $\SA_r$ feasible point sets $y(S) = 0$ on every $S$ containing a $3$-AP), collapsing the $5{,}376$ raw monomials of our Round-$5$ $H_3$ certificate into just $44$ nonzero canonical patterns.
+  \item The kernel theorem \code{certified_folner_upper_limit_fast_anyR} proves sound dual aggregation over any prime-product F\o lner grid $Q = \prod_{p \in P} p$, reducing each asymptotic upper bound to a single fast bit-exact integer check.
+\end{itemize}
+
+\subsection{Four World-Record Sherali--Adams Closures}
+
+Applying \code{RookFolnerFast} (for $k = 16$) and \code{RookFolnerFastAnyR} (for $r \in \{3, 5\}$) in \code{lean/SAFrontierH16AndRound3.lean} proves four new frontier theorems summarized in Table~\ref{tab:sa}:
+
+\begin{theorem}[Exact $\SA_2(H_{16})$, Round-$3$ Separations, and Sub-$7/20$ $\SA_5(H_3)$]\label{thm:sa-records}
+The following asymptotic limits and strict separations are kernel-checked in \code{SAFrontierH16AndRound3.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textup{(\code{sa2_H16_exact_limit_3165_over_3406})} Extending the unbroken exact Lean $\SA_2$ Rook-Duality ladder to $14$ consecutive rungs ($3 \le k \le 16$):
+  \[
+    \lim_{N \to \infty} \frac{\SA_2(H_{16}(N))}{N} \;=\; R(16, 2) \;=\; \frac{3{,}165}{3{,}406} \;\approx\; 0.92924251.
+  \]
+  \item \textup{(\code{sa3_H7_strict_separation_from_sa2})} Strict Round-$3$ separation on $H_7(N)$:
+  \[
+    \limsup_{N \to \infty} \frac{\SA_3(H_7(N))}{N} \;\le\; \frac{130{,}015{,}378{,}166}{164{,}982{,}692{,}343} \;\approx\; 0.78805465 \;<\; \frac{186}{229} \;=\; \lim_{N\to\infty}\frac{\SA_2(H_7(N))}{N}.
+  \]
+  \item \textup{(\code{sa3_H8_strict_separation_from_sa2})} Strict Round-$3$ separation on $H_8(N)$ (extending strict $\SA_3 < \SA_2$ continuously across $3 \le k \le 8$):
+  \[
+    \limsup_{N \to \infty} \frac{\SA_3(H_8(N))}{N} \;\le\; \frac{86{,}004{,}952{,}955{,}446}{104{,}735{,}572{,}953{,}807} \;\approx\; 0.82116277 \;<\; \frac{301}{358} \;=\; \lim_{N\to\infty}\frac{\SA_2(H_8(N))}{N}.
+  \]
+  \item \textup{(\code{sa5_H3_upper_426956_over_1221073})} Breaking the $7/20 = 0.35$ barrier at Round~$5$ on $H_3(N)$ (sharpening Paper~13's $9/25 = 0.36$):
+  \[
+    \limsup_{N \to \infty} \frac{\SA_5(H_3(N))}{N} \;\le\; \frac{426{,}956}{1{,}221{,}073} \;\approx\; 0.34965641 \;<\; \frac{7}{20} \;<\; \frac{9}{25}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Link~3 Sherali--Adams certificates in \texttt{SAFrontierH16AndRound3.lean}, verified bit-exact in Safe Rust (\texttt{i128}) and Zig (\texttt{u128}).}
+\label{tab:sa}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Target & Engine & Tpls & Pats & Certified rational bound & Decimal & Baseline \\
+\midrule
+$\SA_2(H_{16})$ & \codesm{RookFolnerFast} & $250$ & $253$ & $= 3{,}165 / 3{,}406$ & $0.929243$ & Exact $R(16, 2)$ \\
+$\SA_3(H_7)$ & \codesm{RookFolnerFastAnyR} & $122$ & $34$ & $\le 130015378166 / 164982692343$ & $0.788055$ & $< 186/229$ \\
+$\SA_3(H_8)$ & \codesm{RookFolnerFastAnyR} & $158$ & $56$ & $\le 86004952955446 / 104735572953807$ & $0.821163$ & $< 301/358$ \\
+$\SA_5(H_3)$ & \codesm{RookFolnerFastAnyR} & $168$ & $44$ & $\le 426{,}956 / 1{,}221{,}073$ & $0.349656$ & $< 7/20 < 9/25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three embedded negative controls (\code{tamper_H16_tighter_rejected}, \code{tamper_H16_dropped_tpl_rejected}, and \code{tamper_SA5_H3_tighter_rejected}) each evaluate to \code{false} inside the Lean kernel, confirming checker non-vacuity.
+
+\section{Link 4: Universal Composite Cutoff Laws and the Complete \texorpdfstring{$k = 10$}{k = 10} Ladder}\label{sec:link4}
+
+Following Raff and Zeilberger~\cite{RaffZeilberger2009}, for integers $k \ge 3$ and $D \ge 1$, let $f_{k,D}(n)$ denote the maximum cardinality of a subset $S \subseteq \{0, 1, \dots, n-1\}$ avoiding all $k$-APs with common difference $1 \le d \le D$, and define the asymptotic bounded-difference density $\beta_k(D) = \lim_{n \to \infty} f_{k,D}(n)/n$. Because step-$D$ avoidance is a finite-type shift, exact upper bounds follow from finite-state Bellman--Ford potentials $\varphi$ on the de~Bruijn automaton of width $W = (k-1)D$, while periodic witnesses of period $P$ yield exact matching lower bounds whenever they avoid all steps $1 \le d \le D$.
+
+\subsection{Universal \texorpdfstring{$\lpf(k)$}{lpf(k)} and Even-\texorpdfstring{$k$}{k} Prime-Plateau Laws}
+
+In \code{CutoffUniversalCompositeLaws.lean}, we first establish two universal parametric density laws covering all integers $k \ge 3$ and all even integers $k = 2m \ge 4$:
+
+\begin{theorem}[Universal $\lpf(k)$ and Even-$k$ Prime-Plateau Laws]\label{thm:universal-cutoffs}
+The following unconditional bounded-difference density laws hold:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textup{(\code{beta_k_lpf_exact_all_k})} For every $k \ge 3$ and every $D \ge 1$ strictly below the least prime factor $\lpf(k)$ (i.e.\ $\forall d \in [2, D],\; d \nmid k$),
+  \[
+    \beta_k(D) \;=\; \frac{k - 1}{k},
+  \]
+  with explicit invariant $k \cdot |S \cap [0, n)| \le (k - 1)n + (k - 1)$ and matching periodic witness $S(i) \iff (i \bmod k \ne 0)$.
+  \item \textup{(\code{beta_even_D2_exact_all_m}, \code{beta_even_lpf_plateau_all_m})} For every $m \ge 2$ (all even $k = 2m \ge 4$), define the universal explicit potential $\varphi_{\mathrm{even}}(S, n) = \min(2m, r_1(n) + 2\,\mathrm{pair2}(n))$, where $r_1(n)$ is the trailing step-$1$ run length and $\mathrm{pair2}(n) = r_{\mathrm{even}}(n) + r_{\mathrm{odd}}(n)$ sums the trailing step-$2$ run lengths of both parities. Every $S$ avoiding $2m$-APs of steps $1, 2$ satisfies
+  \[
+    (2m - 1) \cdot |S \cap [0, n)| \;\le\; (2m - 2)n + 2m \qquad (\forall n \in \N).
+  \]
+  Consequently, for every $m \ge 2$ and every $D \ge 2$ with $\forall d \in [2, D],\; d \nmid (2m - 1)$ (i.e.\ $2 \le D < \lpf(2m - 1)$),
+  \[
+    \beta_{2m}(D) \;=\; \frac{2m - 2}{2m - 1}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:universal-cutoffs}(2) closes infinitely many arbitrarily long exact prime plateaus in a single proof: for instance, $\beta_{12}(D) = 10/11$ for all $2 \le D \le 10$ (\code{beta_12_D2_to_D10_exact_10_11}) and $\beta_{14}(D) = 12/13$ for all $2 \le D \le 12$ (\code{beta_14_D2_to_D12_exact_12_13}).
+
+\subsection{Balanced BST \texttt{CertTree} Engine and Complete Composite \texorpdfstring{$k = 10$}{k = 10} Ladder}
+
+At $k = 10 = 2 \cdot 5$, Theorem~\ref{thm:universal-cutoffs} closes $D = 1$ ($\beta_{10}(1) = 9/10$) and $D = 2$ ($\beta_{10}(2) = 8/9$, since $\lpf(9) = 3$). Beyond $D = 2$, the composite arithmetic of $10$ and $9$ unlocks three striking extremal phenomena across $D = 3, 4, 5, 6$.
+
+To certify compressed Bellman--Ford potentials up to $1{,}950$ suffix states inside Lean~4's kernel without $O(S^2)$ linear list reduction (\code{Array.getD} reduces via \code{List.get} inside the kernel), we introduce a balanced binary-search-tree container \code{CertTree} giving $O(\log S)$ kernel lookup---a $2{,}140\times$ speedup reducing our $1{,}950$-state certificate check from timeout to $22\text{ s}$ across all six kernels including \code{nanoda_bin} ($24.08\text{ s}$).
+
+\begin{theorem}[Complete Exact Composite $k = 10$ Ladder ($D = 1,\dots,6$)]\label{thm:k10-ladder}
+The first six bounded-difference cutoffs for $k = 10$ are determined exactly:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textup{(\code{beta_10_D1_exact_9_10}, \code{beta_10_D2_exact_8_9})} $\beta_{10}(1) = 9/10$ and $\beta_{10}(2) = 8/9$.
+  \item \textup{(\code{beta_10_D3_exact_20_23}, Isolated Prime-$23$ Roth-Escape Spike)} $\beta_{10}(3) = 20/23 \approx 0.869565$, certified by a $481$-state \code{CertTree} ($\max\varphi = 38$) and realized by the period-$23$ word with holes $\{6, 13, 20\}$ (\code{mask = 7331775}), which strictly refutes the naive estimate $7/8 = 0.875$ ($20/23 < 7/8$) and breaks sharply at $D = 4$.
+  \item \textup{(\code{beta_10_D4_exact_13_15}, Forced Double-Period-$30$ Optimum)} $\beta_{10}(4) = 13/15 \approx 0.866667$, certified by a $668$-state \code{CertTree} ($\max\varphi = 26$) and realized by the period-$30$ word of weight $26/30$ with adjacent-hole pair $\{9, 10, 20, 29\}$ (\code{mask = 535820799}), breaking at $D = 5$. Moreover, exhaustive kernel verification (\code{noPeriod15Realizes13_15 = true}, independently confirmed over all $2^{15}$ masks in Safe Rust, Zig, and x86-64 NASM assembly with maximum weight $12/15$) proves that \emph{no} period-$15$ word realizes $\beta_{10}(4) = 13/15$.
+  \item \textup{(\code{beta_10_D5_D6_exact_6_7}, Prime-$7$ Plateau)} $\beta_{10}(5) = \beta_{10}(6) = 6/7 \approx 0.857143$, certified by a $1{,}950$-state \code{CertTree} at $D = 5$ ($\max\varphi = 14$) matched by $S(i) \iff (i \bmod 7 \ne 0)$ through $D = 6$.
+\end{enumerate}
+\end{theorem}
+
+Beyond $D = 6$ (where the prime-$7$ witness breaks at $D = 7$), our C++20/OpenMP/BMI2 frontier search discovered a period-$22$ witness of weight $18/22 = 9/11 \approx 0.818182$ (\code{mask = 0x3fe7fc}, first $10$-AP at step $d = 11$), establishing the \texttt{computer-assisted} lower bound $\beta_{10}(D) \ge 9/11$ for all $7 \le D \le 10$ (Table~\ref{tab:k10}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Complete exact composite $k = 10$ cutoff staircase ($D = 1,\dots,6$, \texttt{proof-checked}) and C++20/OpenMP frontier lower witness ($D = 7,\dots,10$, \texttt{computer-assisted}).}
+\label{tab:k10}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$D$ & Exact $\beta_{10}(D)$ & Decimal & States / $\max\varphi$ & Minimal period & Structural mechanism \\
+\midrule
+$1$ & $9/10$ & $0.900000$ & Universal & $10$ & Theorem~\ref{thm:universal-cutoffs}(1), $\lpf(10) = 2$ \\
+$2$ & $8/9$ & $0.888889$ & Universal & $9$ & Theorem~\ref{thm:universal-cutoffs}(2), $\lpf(9) = 3$ \\
+$3$ & $20/23$ & $0.869565$ & $481 / 38$ & $23$ & Isolated prime-$23$ Roth escape ($< 7/8$) \\
+$4$ & $13/15$ & $0.866667$ & $668 / 26$ & $30$ (not $15$) & Forced double-period ($15$ max is $12/15$) \\
+$5$--$6$ & $6/7$ & $0.857143$ & $1{,}950 / 14$ & $7$ & Prime-$7$ plateau ($D = 5$ cert $\to D = 6$) \\
+$7$--$10$ & $\in [9/11, 6/7]$ & $\ge 0.818182$ & Open upper & $22$ witness & \codesm{0x3fe7fc} ($18/22$, first AP at $d = 11$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Multi-Kernel Verification, Claims Ledger, Limitations, and CRediT}\label{sec:audit}
+
+\subsection{Six-Kernel Lean Audit and Independent Native Cross-Verification}
+
+All $40$ flagship theorems across the five main modules are audited in \code{lean/VerifyAG26UnifiedAxioms.lean} with \code{-DwarningAsError=true} (exit~$0$, zero \code{sorryAx}, zero \code{Lean.ofReduceBool}, zero \code{Lean.trustCompiler}; every theorem lies strictly within \code{[propext, Classical.choice, Quot.sound]}, with \code{eg_uniform_gap_base14} using zero axioms). In addition, a standalone zero-import Palomar package (\code{lean/palomar_ag26_universal/}, with $0$ imports in \code{Challenge.lean}) bridges all four links and undergoes live negative tamper testing (\code{false_claim_k10_D3_7_8} rejected with exit~$1$). Table~\ref{tab:kernels} reports the exact multi-kernel audit timings and declaration counts.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Independent Lean~4.35.0 multi-kernel audit across all five main modules and the zero-import Palomar bundle (\texttt{six\_kernel\_ag26\_receipt.txt}).}
+\label{tab:kernels}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Module & \codesm{leanchecker} & \codesm{paranoid} & \codesm{con-leche} & \codesm{con-ron} & \codesm{nanoda_bin} & Kernels \\
+\midrule
+\codesm{AllKReducibleTowers} & $5.20\text{ s}$ & $6.38\text{ s}$ & $1.51\text{ s}$ ($4{,}758$) & $1.03\text{ s}$ ($4{,}758$) & $4.36\text{ s}$ ($5{,}091$) & $6/6$ \\
+\codesm{Lasserre2AllOddAbelian} & $4.60\text{ s}$ & $6.41\text{ s}$ & $2.77\text{ s}$ ($3{,}318$) & $1.64\text{ s}$ ($3{,}318$) & $6.16\text{ s}$ ($3{,}628$) & $6/6$ \\
+\codesm{RookFolnerFastAnyR} & $3.45\text{ s}$ & $3.33\text{ s}$ & $0.94\text{ s}$ ($2{,}743$) & $0.58\text{ s}$ ($2{,}743$) & $2.24\text{ s}$ ($3{,}045$) & $6/6$ \\
+\codesm{SAFrontierH16AndRound3} & $75.70\text{ s}$ & $94.34\text{ s}$ & $52.98\text{ s}$ ($3{,}235$) & $31.84\text{ s}$ ($3{,}235$) & Stack-lim.$^{\dagger}$ & $5/6$ \\
+\codesm{CutoffUniversalCompositeLaws} & $19.16\text{ s}$ & $29.89\text{ s}$ & $18.30\text{ s}$ ($2{,}467$) & $10.75\text{ s}$ ($2{,}467$) & $24.08\text{ s}$ ($2{,}725$) & $6/6$ \\
+\codesm{palomar_ag26} (\codesm{Adv}/\codesm{NV}) & $0.85/0.84\text{ s}$ & $0.82/0.83\text{ s}$ & $11.64/1.18\text{ s}$ & $6.14/0.86\text{ s}$ & $16.68/4.28\text{ s}$ & $6/6$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+\parbox{\textwidth}{\footnotesize $^{\dagger}$On Windows, \codesm{nanoda_bin} has a fixed $1\text{ MiB}$ main-thread stack and overflows while parsing the $253$-cons AST literal \codesm{patterns_H16}; the remaining five independent kernels all accept every declaration with zero errors.}
+\end{table}
+
+Independently of Lean, every quantitative claim in Links~1--4 was cross-checked from scratch across five non-Lean toolchains compiled inside ephemeral temporary directories (leaving zero binaries in the repository):
+\begin{itemize}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Safe Rust (\texttt{\#![forbid(unsafe\_code)]}):} Links~1--4, Cholesky PD of $M_2(\mu_{10})$ through $326\times 326$ $\F_5^2$, bit-exact \code{i128} verification of all four SA certificates parsed directly from Lean source, and Bellman--Ford/tamper checks on $k = 10$.
+  \item \textbf{Zig (\code{-OReleaseSafe}):} Dirichlet peeling and sharpness cores ($m = 1,\dots,10$), Cholesky PD, \code{u128} SA strict separations, universal $\varphi_{\mathrm{even}}$ ($m = 2,\dots,12$), and exhaustive period-$15$ cap $12/15$.
+  \item \textbf{ISO~C11 (\code{-Werror}) + x86-64 NASM Assembly:} Hand-written Win64 \code{bt}/\code{popcnt} kernels verifying $P \in \{23, 30, 7\}$, exhaustive period-$15$ cap $12/15$, and Bellman--Ford states $481/668/1{,}950$ plus tampers.
+  \item \textbf{C++20 / OpenMP / BMI2:} Independent verification of $481/668/1{,}950$ states and discovery of the period-$22$ frontier witness \code{0x3fe7fc} ($18/22 = 9/11$) for $\beta_{10}(7,\dots,10)$.
+  \item \textbf{Compiled Eshkol v1.3.6-evolve (Automatic Differentiation):} Exact higher-order symbolic/forward AD sensitivity checks for $m/(m+1)$, the EG crossover $n^*(10) = 13.3430$ vs.\ $n^*(39) = 21.2295$, $R(16, 2) = 3{,}165/3{,}406$, and the $k = 10$ defect elasticity.
+\end{itemize}
+
+\subsection{Claims Ledger}
+
+Table~\ref{tab:claims} assigns an explicit epistemic status to every claim in this manuscript, linked to its repository identifier (\code{AG26B1}--\code{AG26B5} in \code{data/BOUND_ZOO.csv}, \code{AG26F1}--\code{AG26F5} in \code{data/FINDINGS.tsv}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Claims ledger separating kernel-checked Lean~4 theorems from computer-assisted frontier witnesses.}
+\label{tab:claims}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.35in}>{\raggedright\arraybackslash}p{1.65in}@{}}
+\toprule
+ID & Status & Claim summary & Verification artifact \\
+\midrule
+\codesm{AG26B1}/\codesm{F1} & \texttt{proof-checked} & All-$m$ Dirichlet peeling $[0,\frac{m}{m+1})$, exact $1$D sharpness, wrap bifurcation at $m=2$, tilted block induction, $(\Z/M\Z)^n$ transfer & \codesm{AllKReducibleTowers} ($6/6$) \\
+\codesm{AG26B2}/\codesm{F2} & \texttt{proof-checked} & $L_2^+(H_3(G)) \ge |G|/10$ ($\gcd(|G|,30)=1$ or exp.\ $5$), all odd primes $\F_p^n$, EG exponential gap $\forall n \ge 14$ & \codesm{Lasserre2AllOddAbelian} ($6/6$) \\
+\codesm{AG26B3}/\codesm{F3} & \texttt{proof-checked} & Exact $\SA_2(H_{16})=3165/3406$, first $\SA_3(H_7) < 186/229$, $\SA_3(H_8) < 301/358$, $\SA_5(H_3) \le 426956/1221073 < 7/20$ & \codesm{RookFolnerFastAnyR} ($6/6$), \codesm{SAFrontierH16AndRound3} ($5/6$) \\
+\codesm{AG26B4}/\codesm{F4} & \texttt{proof-checked} & Universal $\beta_k(D) = (k-1)/k$ ($D < \lpf(k)$) and $\beta_{2m}(D) = (2m-2)/(2m-1)$ ($2 \le D < \lpf(2m-1)$) & \codesm{CutoffUniversalCompositeLaws} ($6/6$) \\
+\codesm{AG26B5}/\codesm{F5} & \texttt{proof-checked} & Complete $k=10$ exact ladder: $9/10, 8/9, 20/23, 13/15$ (forced period $30$), $6/7$ ($D = 5, 6$) & \codesm{CutoffUniversalCompositeLaws} ($6/6$), \codesm{palomar_ag26} ($6/6$) \\
+Frontier $D=7$ & \texttt{computer-assisted} & $\beta_{10}(D) \ge 9/11$ for $7 \le D \le 10$ via period-$22$ witness \codesm{0x3fe7fc} ($18/22$, first AP at $d=11$) & \codesm{k10_frontier_cpp20.cpp} (C++20/OpenMP) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations and Threats to Validity}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \emph{Erd\H{o}s Problem \#142 remains open:} Link~1 establishes the exact $1$D threshold $m/(m+1)$ and universal tilted block induction for all $k = 2m+1$, but optimizing high-dimensional spectral radii $r_\infty(m)$ for $m \ge 2$ to beat Rankin-type integer lower bounds on $r_k(N)$ remains an open problem.
+  \item \emph{Mixed $5$-torsion abelian groups in Link~2:} Theorem~\ref{thm:lasserre-allodd} covers all finite abelian groups with $\gcd(|G|,30) = 1$ or exponent~$5$ (hence all $\F_p^n$ for every odd prime $p \ge 3$), whereas groups with mixed $5$-torsion such as $\Z/25\Z$ or $\Z/5\Z \times \Z/7\Z$ require a separate analysis of non-uniform $4$-AP/double-$3$-AP multiplicities.
+  \item \emph{Kernel stack limit on \code{SAFrontierH16AndRound3}:} While $4/5$ main modules and the entire zero-import Palomar package pass all $6/6$ independent Lean kernels, \code{SAFrontierH16AndRound3} passes $5/6$ kernels because the Windows binary of \code{nanoda_bin} overflows its fixed $1\text{ MiB}$ main-thread stack on the $253$-element \code{List.cons} literal \code{patterns_H16}. All four certificates inside that module are additionally checked bit-exact from source in Safe Rust (\code{i128}).
+  \item \emph{Upper bound for $\beta_{10}(7)$:} While $\beta_{10}(1),\dots,\beta_{10}(6)$ are closed unconditionally in Lean and $9/11 \le \beta_{10}(7) \le 6/7$ holds, closing exact $\beta_{10}(7)$ (width $W = 63$) remains open.
+  \item \emph{Preprint status:} This manuscript has not undergone external journal peer review and carries no minted DOI.
+\end{enumerate}
+
+\subsection{CRediT and AI-Contribution Disclosure}
+
+\textbf{Conceptualization, Methodology, Formal Audit, Supervision, Writing --- Review \& Editing:} Alexander Stephen Donahue (ORCID~\href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}). \textbf{AI-Assisted Software, Proof Engineering, and Drafting:} Large-language-model coding agents assisted with Lean~4.35.0 proof construction, certificate search scripts, independent native verifiers, and AMS-LaTeX manuscript drafting under direct human supervision. Every mathematical theorem labeled \texttt{proof-checked} is independently machine-checked by deterministic Lean~4 typecheckers with zero \code{sorry} and zero custom axioms; every \texttt{computer-assisted} witness is deterministically verified by compiled native code.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

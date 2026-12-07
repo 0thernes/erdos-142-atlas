@@ -1,0 +1,44 @@
+schema_version: "1.0"
+package: palomar_ag26_universal
+title: "Universal All-k Reducible Towers, Sharp Odd-Prime Degree-4 Lasserre Barrier (p^n/10), SA_2(H_16)/Round-3/5 Separations, and Universal Even-k / Composite k=10 Cutoffs"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+license: Apache-2.0
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+zero_import_challenge: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+forbidden_axioms:
+  - sorryAx
+  - Lean.ofReduceBool
+  - Lean.trustCompiler
+targets:
+  - name: PalomarAG26Universal.solve_A1_allk_towers_bridge
+    kind: universal_reducible_tower
+    claim: "Universal Dirichlet circle peeling for [0, m/(m+1)) and 2-fold half-mod reducibility for all m >= 1, plus explicit m=2 partial-wrap split witness"
+  - name: PalomarAG26Universal.solve_B2_all_odd_primes_tenth
+    kind: sharp_lasserre_barrier
+    claim: "L_2^+(H_3(F_p^n)) >= p^n / 10 for every odd prime p >= 3 and every n (3.9x sharpening over p^n / 39)"
+  - name: PalomarAG26Universal.solve_B3_eg_exponential_gap_all_odd_primes
+    kind: exponential_sos_gap
+    claim: "Unconditional exponential Degree-4 SoS integrality gap vs Ellenberg-Gijswijt (0.8415 p)^n for every odd prime p >= 3 and every n >= 14"
+  - name: PalomarAG26Universal.solve_C1_sa_strict_separations
+    kind: sa_hierarchy_separations
+    claim: "World-record SA_2(H_16) = 3165/3406, first Lean Round-3 SA_3(H_7) < 186/229 and SA_3(H_8) < 301/358, and first Lean sub-7/20 Round-5 SA_5(H_3) <= 426,956/1,221,073"
+  - name: PalomarAG26Universal.solve_D1_universal_even_k_D2
+    kind: universal_cutoff_law
+    claim: "Universal all-even-k D=2 bound beta_{2m}(D) = (2m-2)/(2m-1) for all m >= 2 and 2 <= D < lpf(2m-1), closing beta_12(2..10)=10/11 and beta_14(2..12)=12/13"
+  - name: PalomarAG26Universal.solve_D2_k10_D3_prime23_spike
+    kind: composite_cutoff_exact
+    claim: "World-first isolated prime-23 Roth-escape spike beta_10(3) = 20/23 (481-state BST cert, refuting 7/8, breaking at D=4)"
+  - name: PalomarAG26Universal.solve_D3_k10_D4_forced_double_period
+    kind: composite_cutoff_exact
+    claim: "World-first forced double-period-30 realization beta_10(4) = 13/15 (668-state BST cert, 26/30 witness, exhaustive period-15 impossibility)"
+  - name: PalomarAG26Universal.solve_D4_k10_D5_D6_prime7_plateau
+    kind: composite_cutoff_exact
+    claim: "Exact beta_10(5) = beta_10(6) = 6/7 (1,950-state BST cert), completing the 6-cutoff composite k=10 ladder"
