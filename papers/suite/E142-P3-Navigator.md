@@ -14,7 +14,7 @@ License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.23.0, build commit `2404fc6aedaf93b810221b7efadf08655862400e`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (3,504 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.23.0, build commit `572fb83d40403db37f5694a4e911e65e816588d7`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (3,743 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 743 findings rows, a bound zoo of 257 entries,
+At this release it holds 768 findings rows, a bound zoo of 282 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 781 commits.
+between seats, and 789 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach **$`D=84`$** for three terms ($`\beta_3(52\text{--}64)=14/65`$,
@@ -97,7 +97,7 @@ $`31\le M_{\mathrm{BF}}(5)\le37`$) plus complete all-$`N`$
 Avoider–Enforcer parity oscillations (`AvoiderEnforcerOscillation`); for
 log-concavity, $`87\le N\le 100`$ is triple-verified (`OI24` closed)
 with a new failure at $`N=104`$ ($`\rho=0.9374`$). Default-CI Lean
-(`126` targets, 10,586 proved-tier theorems across 496 proved files, 0
+(`126` targets, 12,328 proved-tier theorems across 551 proved files, 0
 sorry) proves $`r_3(N)`$ ($`0\le N\le 49`$), $`r_4(N)`$
 ($`0\le N\le 30`$), $`r_5(N)`$ ($`0\le N\le 28`$), $`r_6(N)`$
 ($`0\le N\le 29`$), and unconditional Prop. 5.7 + $`\beta_3(D)`$
@@ -277,21 +277,21 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 3,504 tracked files at build commit
-`2404fc6aedaf93b810221b7efadf08655862400e`. Table 3 counts them by
+The repository has 3,743 tracked files at build commit
+`572fb83d40403db37f5694a4e911e65e816588d7`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 1067  |
-| `lean`                       | 459   |
+| `lab`                        | 1180  |
+| `lean`                       | 549   |
 | `research_notes`             | 343   |
+| `papers`                     | 325   |
 | `erdos142-opus-computation`  | 304   |
 | `grok-dossier`               | 304   |
-| `papers`                     | 294   |
 | `neon4-dossier`              | 250   |
-| `docs`                       | 79    |
+| `docs`                       | 84    |
 | `(root files)`               | 78    |
 | `scripts`                    | 66    |
 | `seats`                      | 50    |

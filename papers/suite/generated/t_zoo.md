@@ -14,15 +14,15 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | diagnostic | · | · | · | · | · | · | 1 | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
 | entropy | 1 | · | · | · | · | · | · | 1 |
-| exact | 28 | 5 | 1 | 27 | 1 | · | 5 | 67 |
+| exact | 30 | 5 | 1 | 29 | 1 | · | 5 | 71 |
 | exact and exploratory | · | · | · | 1 | · | · | · | 1 |
-| exact and lower | · | · | · | 1 | · | · | · | 1 |
+| exact and lower | · | · | · | 3 | · | · | · | 3 |
 | exact and phase-transition | · | · | · | 2 | · | · | · | 2 |
 | exact and rigidity | · | · | · | 1 | · | · | · | 1 |
 | exact and separation | · | · | · | 1 | · | · | · | 1 |
-| exact and two-sided | 8 | · | · | 1 | · | · | · | 9 |
+| exact and two-sided | 8 | · | · | 2 | · | · | · | 10 |
 | exact and universal | · | · | · | 2 | · | · | · | 2 |
-| exact and upper | · | · | · | 3 | · | · | · | 3 |
+| exact and upper | · | · | · | 5 | · | · | · | 5 |
 | exact asymptotic | · | · | · | · | 1 | · | 1 | 2 |
 | exact classification | · | · | · | 1 | · | · | · | 1 |
 | exact in restricted family | 2 | · | · | · | · | · | · | 2 |
@@ -31,7 +31,7 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | exact-dichotomy | · | · | · | 1 | · | · | · | 1 |
 | exact-partial | · | · | · | · | 1 | · | · | 1 |
 | exact-threshold | 1 | · | · | · | · | · | · | 1 |
-| exploratory | · | · | · | · | · | · | 5 | 5 |
+| exploratory | · | · | · | · | · | · | 10 | 10 |
 | exploratory and lower | · | · | · | · | · | · | 1 | 1 |
 | finite ratio | 3 | · | · | · | · | · | · | 3 |
 | finite relaxation | · | 1 | · | · | · | · | · | 1 |
@@ -39,8 +39,8 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | finite upper | · | · | · | 1 | · | · | · | 1 |
 | identity | 1 | · | · | · | · | · | · | 1 |
 | identity and lower | · | · | · | 1 | · | · | · | 1 |
-| lower | · | 1 | · | 24 | 9 | · | 1 | 35 |
-| lower and exact-threshold | · | · | · | 1 | · | · | · | 1 |
+| lower | · | 1 | · | 31 | 9 | · | 1 | 42 |
+| lower and exact-threshold | · | · | · | 2 | · | · | · | 2 |
 | lower and separation | · | · | · | 1 | · | · | · | 1 |
 | lower and structural | · | · | · | 1 | · | · | · | 1 |
 | lower, exact, and separation | · | · | · | 1 | · | · | · | 1 |
@@ -55,8 +55,10 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 | two-sided | 12 | 3 | · | 6 | · | · | · | 21 |
 | two-sided and exact | 1 | · | · | · | · | · | · | 1 |
 | two-sided and separation | 1 | · | · | 1 | · | · | · | 2 |
+| two-sided and upper | · | · | · | 1 | · | · | · | 1 |
 | two-sided separation | · | · | · | 1 | · | · | · | 1 |
 | upper | 5 | · | 1 | 7 | 6 | 1 | 7 | 27 |
-| upper and exact | 1 | · | · | · | · | · | · | 1 |
+| upper and exact | 2 | · | · | · | · | · | · | 2 |
 | upper and lower | · | · | · | 1 | · | · | · | 1 |
+| upper and separation | · | · | · | 1 | · | · | · | 1 |
 | window | · | 1 | · | · | · | · | · | 1 |

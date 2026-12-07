@@ -1,6 +1,6 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `2404fc6aedaf93b810221b7efadf08655862400e`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `572fb83d40403db37f5694a4e911e65e816588d7`. The source commit identifies the input artifacts for this rendering.
 
 **Register inputs.**
 
@@ -15,7 +15,7 @@ These SHA-256 values identify Git blob bytes at source commit `2404fc6aedaf93b81
 - `seats/CONFLICTS.tsv`  
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`  
-  `88fac40a5a4bb26c3337ce4a46c58e701ef9f48a1ab4384fc69d743039e50d05`
+  `7b2cf41f3b4461bcf92e41271b9e868f1ac88117358e082e741e58e5b0a0473e`
 
 **Generators.**
 
