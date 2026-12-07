@@ -2,7 +2,7 @@ Table: The register ids most often named by other findings rows. Source: `FINDIN
 
 | id | named by | first words of the row |
 |---|---|---|
-| C11 | 15 | No data for N>211. |
+| C11 | 23 | No data for N>211. |
 | C13 | 8 | b-file licence: OEIS data is CC BY-SA 4.0 (OEIS End-User License Agreement), not CC-BY-NC… |
 | E21 | 8 | fixed at f7ae8aa & v0.11.0: neon4-dossier/CLAIMS.md C18 states s₃(N) ≤ 2 sqrt(N), and Gro… |
 | C18 | 7 | No RG iteration. |

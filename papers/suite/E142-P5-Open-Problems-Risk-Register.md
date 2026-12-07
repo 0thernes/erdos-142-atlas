@@ -1,6 +1,6 @@
 # Open Problems, Errata and Risk Register for Erdős #142 and Its Atlas: A Research Agenda
 
-*Erdős #142 Atlas paper series, P5 (atlas release v0.22.0)*
+*Erdős #142 Atlas paper series, P5 (atlas release v0.23.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -8,13 +8,13 @@ Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas
 Not peer-reviewed  
 License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
-3 December 2026 (US Pacific, UTC−8)
+7 December 2026 (US Pacific, UTC−8)
 
 ## Abstract
 
 **In brief.** Everything that is still open, wrong or risky, written as a research agenda: open mathematical questions with what is known, every erratum with its status, every conflict between seats with its decision, and the risks to the evidence. Nothing here is hidden or closed by fiat.
 
-This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.22.0: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 724 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
+This paper collects, in one place, everything that is open, wrong, uncertain or risky about Erdős Problem #142 and about the atlas that studies it, and turns it into a research agenda. It has two halves. The mathematical half lists the open questions (fifteen, from #142 itself to small exact values), ranks them by what a resolution would change, and proposes concrete next steps. The register half reports the state of the atlas's error and issue register at release v0.23.0: 33 sweep items, 34 consolidated errata, 53 distinct conflicts, 743 findings rows and 8 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata and 39 conflict rows not closed (six of them counted twice); at this build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are either closed (fixed, or decided with a recorded reason) or handed off to the lane that owns the file, with the correction already recorded. The paper states every decision taken on a dilemma or conflict, and why. Nothing is deleted; every closed item keeps its row.
 
 **Keywords:** open problems; research agenda; errata; risk register; Erdős problems; arithmetic progressions; research integrity.
 
@@ -32,9 +32,9 @@ a judgment, not a measurement.
 |----|----|----|----|----|
 | A | Q1 | an asymptotic formula for $`r_k(N)`$, any fixed $`k\ge3`$ | solves \#142 | out of reach of every method in the atlas; follow the density-increment literature (Kelley and Meka 2023; Bloom and Sisask 2023; Raghavan 2026) |
 | A | Q11 | $`r_3(N)/r_4(N)\to0`$? | answers Erdős’s ratio question for $`k=3`$ | Identify a specific index. Published inputs give a positive upper-density set of small ratios for some $`3\le j\le4096`$. \[P1, Cor. 5.9\] |
-| A | Q7 | does a fixed level of Sherali–Adams or Lasserre give $`o(N)`$ on $`H_k(N)`$? | a “no” (integrality gap) would show that bounded-level relaxations cannot reach \#142 | **Sherali–Adams AND ENTIRE CLOSED HALF-PLANE $`k \ge \max(3, r + 1)`$ of Lasserre/SoS settled (`proof-checked`, 6 kernels):** `SheraliAdamsBarrier`, `SheraliAdamsHierarchyBarrier`, & `RookFolnerSA` prove $`\mathrm{SA}_t(H_k(N))=\Omega_{k,t}(N)`$ ($`\forall k\ge3, t\ge1`$); `Lasserre2LinearBarrier` ($`N/16`$, rational $`N/10`$), `HigherOrderLasserreBarrier` ($`k\ge 2r`$ at $`2/7`$ & bounded-codegree $`k\ge r+2`$), and **`CriticalLasserreLinearBarrier`** (critical diagonal $`k = r + 1`$ for all $`r \ge 3`$ including $`L_3^+(H_4), L_4^+(H_5), L_5^+(H_6)`$ + standalone Palomar packages `palomar_higher_lasserre`, `palomar_critical_lasserre`) seal $`L_r^+(H_k(N)) = \Omega_{r,k}(N)`$ for EVERY $`r \ge 1, k \ge \max(3, r + 1), N \in \mathbb{N}`$, with sharp $`(2, 3)`$ pair-level obstruction at $`L_3(H_3)`$; strictly the sub-diagonal wedge $`3 \le k \le r`$ (starting at $`L_3(H_3(N))`$) remains open |
+| A | Q7 | does a fixed level of Sherali–Adams or Lasserre give $`o(N)`$ on $`H_k(N)`$? | a “no” (integrality gap) would show that bounded-level relaxations cannot reach \#142 | **Sherali–Adams, ENTIRE CLOSED HALF-PLANE $`k \ge \max(3, r + 1)`$ of Lasserre/SoS, AND sub-diagonal cap-set $`\Omega(N^{3/4}) > N^{2/3}`$ settled (`proof-checked`, 6 kernels):** `SheraliAdamsBarrier`, `SheraliAdamsHierarchyBarrier`, & `RookFolnerSA` prove $`\mathrm{SA}_t(H_k(N))=\Omega_{k,t}(N)`$ ($`\forall k\ge3, t\ge1`$); `Lasserre2LinearBarrier` / `Lasserre2Sharp10` ($`N/10`$), `HigherOrderLasserreBarrier` ($`k\ge 2r`$ at $`2/7`$ & $`k\ge r+2`$), and `CriticalLasserreLinearBarrier` (critical diagonal $`k = r + 1`$ for all $`r \ge 3`$ + `palomar_critical_lasserre`) seal $`L_r^+(H_k(N)) = \Omega_{r,k}(N)`$ for EVERY $`r \ge 1, k \ge \max(3, r + 1), N \in \mathbb{N}`$; and `Lasserre3CapSetBarrier` (`palomar_capset_l3`, 6 kernels) breaks strictly past $`N^{2/3}`$ on $`H_3(\mathbb{F}_3^n)`$ to $`L_3^+(H_3(\mathbb{F}_3^n)) \ge \frac{1}{13} N^{3/4} > N^{2/3}`$ ($`\forall n \ge 28`$, $`\ge \frac{1}{698} N^{3/4}`$ all $`n`$). Lifting $`L_3(H_3(N))`$ above $`\Omega(N^{2/3})`$ on $`[0, N)`$ or lifting $`L_3(H_3(\mathbb{F}_3^n))`$ above Ellenberg–Gijswijt’s $`2.756^n`$ remains open |
 | B | Q5 | decay rate of $`\beta_3(D)`$ | ties the bounded-difference model to $`r_3`$ quantitatively | prove a two-sided bound sharper than \[P1, Thm 5.5\] |
-| B | Q6 | $`\lim U(N)/N`$ for round-2 Sherali–Adams | quantifies the strongest relaxation computed | **CLOSED (`proof-checked`, v0.17.0–v0.22.0):** two independent Lean proofs (`SA2ExactLimit`, `SA2ExactSixThirteenths`) prove $`\lim U_{\mathrm{full}}(N)/N = 6/13`$; `SAHierarchyExact` proves all-$`k`$ $`\mathrm{SA}_1`$; `RookFolnerSA` & **`RookFolnerExactExt`** prove exact $`\mathrm{SA}_2(H_4)\to 21/34`$, $`\mathrm{SA}_2(H_5)\to 52/73`$, **$`\mathrm{SA}_2(H_6)\to 105/136`$**, **$`\mathrm{SA}_2(H_8)\to 301/358`$**, $`\mathrm{SA}_2(H_7)\in[186/229, 13/16]`$, **$`\mathrm{SA}_3(H_3)\in[8/21, 848/2177] < 46/117 < 2/5`$**, and exact cyclic $`\mathbb{Z}_{11}/\mathbb{Z}_{13}`$ limits ($`8/21`$, $`186/229`$) |
+| B | Q6 | $`\lim U(N)/N`$ for round-2 Sherali–Adams | quantifies the strongest relaxation computed | **CLOSED (`proof-checked`, v0.17.0–v0.23.0):** two independent Lean proofs (`SA2ExactLimit`, `SA2ExactSixThirteenths`) prove $`\lim U_{\mathrm{full}}(N)/N = 6/13`$; `SAHierarchyExact` proves all-$`k`$ $`\mathrm{SA}_1`$; `RookFolnerSA`, `SAFrontierExact`, `SA2ExactLadderExt`, `RookFolnerExactExt`, & **`SA2UniversalAndK11Exact`** establish unbroken zero-gap $`\lim \mathrm{SA}_2(H_k)/N = R(k,2)`$ across all ten consecutive $`k \in \{3,\dots,12\}`$ (closing $`H_{11} = 910/1021`$ at $`M=33`$) plus world-record $`H_{14} = 2041/2224`$, universal all-$`k \ge 3`$ non-symmetric $`\mathrm{SA}_2(K_{k+2}^{(k)})/(k+2) = R(k,2)`$ and infinite prime-cyclic $`H_k(\mathbb{Z}/(k+2)\mathbb{Z})`$ family (6/6 kernels), and $`\mathrm{SA}_3(H_3)\in[8/21, 188/487]`$ |
 | B | Q2 | is $`\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb{Z}_P)/P`$ for $`D\ge13`$? | would reduce the ladder to cyclic caps | confirmed through **$`D=84`$** by exact $`\beta_3(52\text{--}64)=14/65`$, $`\beta_3(65\text{--}68)=14/69`$, $`\beta_3(69\text{--}84)=1/5`$ (`lean/Cutoff52Plateau.lean`, `lean/Cutoff65Plateau.lean`, `lean/Cutoff69Plateau.lean`); general proof and $`D\ge85`$ remain open |
 | B | Q9 | infinitely many failures of top-coefficient log-concavity? | structural fact about AP-free families | **extended through $`N=100`$ (triple-verified C++/Zig/Rust, closing OI24) plus new quadruple-corroborated failure at jump $`N=104`$** ($`r_3(104)=28`$, $`268^2=71{,}824<76{,}618`$, $`\rho=0.9374`$); next: jump points $`N\ge111`$ |
 | B | Q15 | a non-vacuous formal statement of \#142 accepted upstream | makes the problem formally well posed | revise the patch in `neon4-dossier/upstream-proposal/` |
@@ -87,7 +87,7 @@ not yet worked. Table 2 and Figure 1 give the counts.
 | sweep items        | 33    | 19     | 11         | 3    | —       | 29                   |
 | errata             | 34    | 29     | 5          | 0    | —       | 16                   |
 | conflicts (unique) | 53    | 51     | 2          | 0    | —       | 39 (6 counted twice) |
-| findings rows      | 724   | 336    | —          | 387  | 1       | 376                  |
+| findings rows      | 743   | 355    | —          | 387  | 1       | 376                  |
 | Alex-only actions  | 8     | 0      | 0          | 8    | —       | 8                    |
 
 Register parts at this build against the v0.3.7 baseline. Closed =
@@ -111,7 +111,7 @@ closed here on its owner’s behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the [finding
-dispositions](https://github.com/0thernes/erdos-142-atlas/blob/2b88bd66bb02220850049f01e56df3960dabbfa2/docs/research/finding_dispositions.tsv).
+dispositions](https://github.com/0thernes/erdos-142-atlas/blob/2404fc6aedaf93b810221b7efadf08655862400e/docs/research/finding_dispositions.tsv).
 
 | owner | blindspot | bug | concern | conflict | dilemma | error | gap | hole | issue | problem | total |
 |----|----|----|----|----|----|----|----|----|----|----|----|
@@ -392,7 +392,7 @@ Raghavan, Rushil. 2026. “Improved Bounds for 3-Progressions.”
 # Appendix A. Artifact digests
 
 These SHA-256 values identify Git blob bytes at source commit
-`2b88bd66bb02220850049f01e56df3960dabbfa2`. The source commit identifies
+`2404fc6aedaf93b810221b7efadf08655862400e`. The source commit identifies
 the input artifacts for this rendering.
 
 **Register inputs.**
@@ -408,7 +408,7 @@ the input artifacts for this rendering.
 - `seats/CONFLICTS.tsv`  
   `f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4`
 - `FINDINGS.tsv`  
-  `226646223315adacb8c7b51dc8bc053f7540f5ae86a2cc55b840ebb9838326d4`
+  `88fac40a5a4bb26c3337ce4a46c58e701ef9f48a1ab4384fc69d743039e50d05`
 
 **Generators.**
 

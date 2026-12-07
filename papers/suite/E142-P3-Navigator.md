@@ -1,6 +1,6 @@
 # A Navigator to the Erdős #142 Atlas: Contents, Index, Glossary, Notation and Summary
 
-*Erdős #142 Atlas paper series, P3 (atlas release v0.22.0)*
+*Erdős #142 Atlas paper series, P3 (atlas release v0.23.0)*
 
 Alexander S. Donahue (0thernes), maintainer  
 Independent researcher (no institution); ORCID 0009-0006-8168-9648  
@@ -8,13 +8,13 @@ Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas
 Not peer-reviewed  
 License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0
 
-3 December 2026 (US Pacific, UTC−8)
+7 December 2026 (US Pacific, UTC−8)
 
 ## Abstract
 
 **In brief.** The entry point to the series: a one-page summary, a reading guide, generated contents of all five papers, a map of the repository, a glossary, the single notation table and an index. It contains no new mathematics.
 
-This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.22.0, build commit `2b88bd66bb02220850049f01e56df3960dabbfa2`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (3,329 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
+This is the companion and entry point of the five-paper series on Erdős Problem #142 and the multi-seat atlas that studies it (`0thernes/erdos-142-atlas`, release v0.23.0, build commit `2404fc6aedaf93b810221b7efadf08655862400e`). It contains no new mathematics. It gives an executive summary of the whole series; a reading guide; the contents of all five papers, generated from their sources; a map of the repository (3,504 tracked files); a glossary and a table of notation; a subject index generated from the paper sources; and the series' conclusions. Erdős #142 is open. The atlas does not solve it and does not claim to; its contribution is a careful consolidation of bounds, exact finite computations, machine-checked certificates and a complete error register, produced with heavy AI assistance and not reviewed by a human mathematician.
 
 **Keywords:** Erdős problems; arithmetic progressions; research atlas; glossary; index.
 
@@ -40,9 +40,9 @@ normalized defect exponent converges remains open \[P1, §2\].
 **What the atlas is.** A public repository in which several AI “seats”
 (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI search and
 others) and one human maintainer recorded what they found about \#142.
-At this release it holds 724 findings rows, a bound zoo of 238 entries,
+At this release it holds 743 findings rows, a bound zoo of 257 entries,
 80 research zones, 88 portals to related problems, 53 distinct conflicts
-between seats, and 775 commits.
+between seats, and 781 commits.
 
 **What the atlas establishes.** The exact bounded-difference densities
 reach **$`D=84`$** for three terms ($`\beta_3(52\text{--}64)=14/65`$,
@@ -97,7 +97,7 @@ $`31\le M_{\mathrm{BF}}(5)\le37`$) plus complete all-$`N`$
 Avoider–Enforcer parity oscillations (`AvoiderEnforcerOscillation`); for
 log-concavity, $`87\le N\le 100`$ is triple-verified (`OI24` closed)
 with a new failure at $`N=104`$ ($`\rho=0.9374`$). Default-CI Lean
-(`126` targets, 9,695 proved-tier theorems across 462 proved files, 0
+(`126` targets, 10,586 proved-tier theorems across 496 proved files, 0
 sorry) proves $`r_3(N)`$ ($`0\le N\le 49`$), $`r_4(N)`$
 ($`0\le N\le 30`$), $`r_5(N)`$ ($`0\le N\le 28`$), $`r_6(N)`$
 ($`0\le N\le 29`$), and unconditional Prop. 5.7 + $`\beta_3(D)`$
@@ -135,7 +135,7 @@ should read P2, then P5 §§2–4. A newcomer to the repository should read
 this paper’s §4, then P4. Historical editions of the main paper are
 preserved in `grok-dossier/WHITE_PAPER_edition2.1.md` (edition 2.1),
 while `white-paper/` holds the current 10-format consolidated academic
-white-paper edition rebuilt at each release (`v0.22.0`).
+white-paper edition rebuilt at each release (`v0.23.0`).
 
 # 3 Contents of the series
 
@@ -194,7 +194,7 @@ white-paper edition rebuilt at each release (`v0.22.0`).
 | P1 | 8.24 |    Updates in edition 7.10 (3 December 2026, atlas v0.19.10) |
 | P1 | 8.25 |    Updates in edition 7.11 (3 December 2026, atlas v0.19.11) |
 | P1 | 8.26 |    Updates in edition 8.0 (3 December 2026, atlas v0.20.0) |
-| P1 | 8.27 |    Updates in editions 8.1–10.0 (6 December 2026, atlas v0.21.0–v0.22.0) |
+| P1 | 8.27 |    Updates in editions 8.1–11.0 (6–7 December 2026, atlas v0.21.0–v0.23.0) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |
@@ -277,22 +277,22 @@ by `tools/navigator.py`.
 
 # 4 Map of the repository
 
-The repository has 3,329 tracked files at build commit
-`2b88bd66bb02220850049f01e56df3960dabbfa2`. Table 3 counts them by
+The repository has 3,504 tracked files at build commit
+`2404fc6aedaf93b810221b7efadf08655862400e`. Table 3 counts them by
 top-level directory; Table 4 names the files a reader is most likely to
 need. P4 describes how they relate.
 
 | directory                    | files |
 |------------------------------|-------|
-| `lab`                        | 964   |
-| `lean`                       | 403   |
+| `lab`                        | 1067  |
+| `lean`                       | 459   |
 | `research_notes`             | 343   |
 | `erdos142-opus-computation`  | 304   |
 | `grok-dossier`               | 304   |
-| `papers`                     | 281   |
+| `papers`                     | 294   |
 | `neon4-dossier`              | 250   |
+| `docs`                       | 79    |
 | `(root files)`               | 78    |
-| `docs`                       | 76    |
 | `scripts`                    | 66    |
 | `seats`                      | 50    |
 | `mcode-lab`                  | 48    |
