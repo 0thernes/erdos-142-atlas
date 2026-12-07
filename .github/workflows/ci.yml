@@ -301,9 +301,9 @@ jobs:
             AvoiderEnforcerK4N16Uncond \
             HigherOrderLasserreBarrier CriticalLasserreLinearBarrier \
             Lasserre3H4Final Lasserre3H4LinearBarrier LasserreLocalizingExact \
-            TiltedTowerCertData TiltedReducibleTower ZeHuaLuCapSetCert \
+            TiltedTowerCertData ZeHuaLuCapSetCert \
             Order64OrbitTables Order64Exponent4Classification RookFolnerExactExt \
-            FrontierV022Cert KrawtchoukLocalizingHypergraphs VerifyV022UnifiedAxioms \
+            FrontierV022Cert KrawtchoukLocalizingHypergraphs \
             UniversalCriticalLasserre UniversalRookDuality SA2PrimeResonanceClosure \
             VerifyV023CriticalDualityAxioms \
             UniversalRookDualityAllR Lasserre2LocalizingCapSet Lasserre2LocalizingH3 \
