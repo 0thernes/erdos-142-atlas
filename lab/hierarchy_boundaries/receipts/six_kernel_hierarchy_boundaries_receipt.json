@@ -1,0 +1,237 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "fresh_mode": false,
+  "modules": [
+    "UniversalRookDualityAllR",
+    "Lasserre2LocalizingCapSet",
+    "Lasserre2LocalizingH3",
+    "Lasserre3LocalizingH4",
+    "Q8ExactThresholdCert",
+    "VerifyHierarchyBoundariesAxioms"
+  ],
+  "compiled": {
+    "UniversalRookDualityAllR": {
+      "status": "cached_fresh",
+      "bytes": 3505112
+    },
+    "Lasserre2LocalizingCapSet": {
+      "status": "cached_fresh",
+      "bytes": 4002168
+    },
+    "Lasserre2LocalizingH3": {
+      "status": "cached_fresh",
+      "bytes": 4674136
+    },
+    "Lasserre3LocalizingH4": {
+      "status": "cached_fresh",
+      "bytes": 28462376
+    },
+    "Q8ExactThresholdCert": {
+      "status": "cached_fresh",
+      "bytes": 3381920
+    },
+    "VerifyHierarchyBoundariesAxioms": {
+      "status": "cached_fresh",
+      "bytes": 3904
+    }
+  },
+  "axiom_audit": {
+    "rc": 0,
+    "seconds": 2.19,
+    "audited_theorems": 40,
+    "forbidden": 0
+  },
+  "leanchecker": {
+    "UniversalRookDualityAllR": {
+      "rc": 0,
+      "seconds": 8.98
+    },
+    "Lasserre2LocalizingCapSet": {
+      "rc": 0,
+      "seconds": 3.62
+    },
+    "Lasserre2LocalizingH3": {
+      "rc": 0,
+      "seconds": 5.71
+    },
+    "Lasserre3LocalizingH4": {
+      "rc": 0,
+      "seconds": 31.09
+    },
+    "Q8ExactThresholdCert": {
+      "rc": 0,
+      "seconds": 7.29
+    }
+  },
+  "leanchecker_paranoid": {
+    "UniversalRookDualityAllR": {
+      "rc": 0,
+      "seconds": 5.89
+    },
+    "Lasserre2LocalizingCapSet": {
+      "rc": 0,
+      "seconds": 3.83
+    },
+    "Lasserre2LocalizingH3": {
+      "rc": 0,
+      "seconds": 7.04
+    },
+    "Lasserre3LocalizingH4": {
+      "rc": 0,
+      "seconds": 49.85
+    },
+    "Q8ExactThresholdCert": {
+      "rc": 0,
+      "seconds": 5.48
+    }
+  },
+  "external_kernels": {
+    "UniversalRookDualityAllR": {
+      "theorems": [
+        "UniversalRookDualityAllR.universal_rook_duality_identity",
+        "UniversalRookDualityAllR.universal_rook_duality_all_r_all_k",
+        "UniversalRookDualityAllR.rook_primal_complementary_slackness_all_r_all_k",
+        "UniversalRookDualityAllR.cyclic_sa1_upper_all_k_all_primes",
+        "UniversalRookDualityAllR.cyclic_sa1_primal_attains_all_k_all_primes",
+        "UniversalRookDualityAllR.cyclic_sa1_phase_transition_p_eq_k"
+      ],
+      "export_bytes": 11011962,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 1.8,
+        "summary": "con-leche: accepted 2256 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 1.12,
+        "summary": "con-ron: accepted 2256 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 3.13,
+        "status": "pass",
+        "summary": ""
+      }
+    },
+    "Lasserre2LocalizingCapSet": {
+      "theorems": [
+        "Lasserre2LocalizingCapSet.indicator_loc1F3_nonneg",
+        "Lasserre2LocalizingCapSet.quadLoc1_muCap_eq_quadLoc1CapSOS",
+        "Lasserre2LocalizingCapSet.muCap_loc1_psd_all_n",
+        "Lasserre2LocalizingCapSet.lasserre2_localizing_capset_all_n",
+        "Lasserre2LocalizingCapSet.lasserre2_localizing_capset_nonvacuity"
+      ],
+      "export_bytes": 18560013,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 1.28,
+        "summary": "con-leche: accepted 2657 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 0.94,
+        "summary": "con-ron: accepted 2657 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 3.18,
+        "status": "pass",
+        "summary": ""
+      }
+    },
+    "Lasserre2LocalizingH3": {
+      "theorems": [
+        "Lasserre2LocalizingH3.indicator_loc1H3_nonneg",
+        "Lasserre2LocalizingH3.quadBern10_exact_sos",
+        "Lasserre2LocalizingH3.mu10_loc1_psd_all_N",
+        "Lasserre2LocalizingH3.lasserre2_localizing_H3_all_N",
+        "Lasserre2LocalizingH3.lasserre2_localizing_H3_nonvacuity"
+      ],
+      "export_bytes": 47710457,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 6.09,
+        "summary": "con-leche: accepted 4197 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 4.65,
+        "summary": "con-ron: accepted 4197 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 35.55,
+        "status": "pass",
+        "summary": ""
+      }
+    },
+    "Lasserre3LocalizingH4": {
+      "theorems": [
+        "Lasserre3LocalizingH4.indicator_loc2H4_nonneg",
+        "Lasserre3LocalizingH4.quadLoc2H4_muL3H4_eq_centered",
+        "Lasserre3LocalizingH4.quadLoc2H4_muL3H4_nonneg",
+        "Lasserre3LocalizingH4.muL3H4_feasibleL3LocH4",
+        "Lasserre3LocalizingH4.lasserre3_localizing_H4_all_N",
+        "Lasserre3LocalizingH4.lasserre3_localizing_H4_nonvacuity"
+      ],
+      "export_bytes": 116266000,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 11.63,
+        "summary": "con-leche: accepted 4826 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 9.17,
+        "summary": "con-ron: accepted 4826 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 68.89,
+        "status": "pass",
+        "summary": ""
+      }
+    },
+    "Q8ExactThresholdCert": {
+      "theorems": [
+        "Q8ExactThresholdCert.r3_table_0_to_49",
+        "Q8ExactThresholdCert.q8_unconditional_small_intervals",
+        "Q8ExactThresholdCert.gershgorin_symm_quad_pos",
+        "Q8ExactThresholdCert.congruence_psd_of_scaled_surj",
+        "Q8ExactThresholdCert.z2_involution_psd_of_blocks",
+        "Q8ExactThresholdCert.q8_certificate_margins_exact",
+        "Q8ExactThresholdCert.q8_exact_floor_threshold_50"
+      ],
+      "export_bytes": 30481107,
+      "con_leche": {
+        "rc": 0,
+        "seconds": 78.09,
+        "summary": "con-leche: accepted 3589 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 45.94,
+        "summary": "con-ron: accepted 3589 declarations (--verified)"
+      },
+      "nanoda": {
+        "rc": 0,
+        "seconds": 291.22,
+        "status": "pass",
+        "summary": ""
+      }
+    }
+  },
+  "live_tamper_test": {
+    "rc": 1,
+    "caught": true,
+    "seconds": 1.23
+  },
+  "kernels_summary": {
+    "UniversalRookDualityAllR": "6/6",
+    "Lasserre2LocalizingCapSet": "6/6",
+    "Lasserre2LocalizingH3": "6/6",
+    "Lasserre3LocalizingH4": "6/6",
+    "Q8ExactThresholdCert": "6/6"
+  },
+  "all_pass": true
+}

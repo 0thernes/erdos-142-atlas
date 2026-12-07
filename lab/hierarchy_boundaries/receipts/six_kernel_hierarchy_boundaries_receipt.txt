@@ -1,0 +1,80 @@
+=== 6-KERNEL NUCLEAR AUDIT: 4-LINK EXACT HIERARCHY BOUNDARIES CHAIN (Lean 4.35.0) ===
+[1. lean UniversalRookDualityAllR] cached_fresh (3,505,112 bytes)
+[1. lean Lasserre2LocalizingCapSet] cached_fresh (4,002,168 bytes)
+[1. lean Lasserre2LocalizingH3] cached_fresh (4,674,136 bytes)
+[1. lean Lasserre3LocalizingH4] cached_fresh (28,462,376 bytes)
+[1. lean Q8ExactThresholdCert] cached_fresh (3,381,920 bytes)
+[1. lean VerifyHierarchyBoundariesAxioms] cached_fresh (3,904 bytes)
+[2. VerifyHierarchyBoundariesAxioms.lean (-DwarningAsError=true)] rc=0 (2.19s)
+    Audited 40 theorem axiom reports; forbidden=0
+    'UniversalRookDualityAllR.universal_rook_duality_identity' depends on axioms: [propext, Quot.sound]
+    'UniversalRookDualityAllR.universal_rook_duality_all_r_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'UniversalRookDualityAllR.rook_primal_complementary_slackness_all_r_all_k' depends on axioms: [propext, Quot.sound]
+    'UniversalRookDualityAllR.rook_exact_frontier_values' does not depend on any axioms
+    'UniversalRookDualityAllR.cyclic_sa1_upper_all_k_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'UniversalRookDualityAllR.cyclic_sa1_primal_attains_all_k_all_primes' depends on axioms: [propext, Quot.sound]
+    'UniversalRookDualityAllR.cyclic_sa1_phase_transition_p_eq_k' does not depend on any axioms
+    'Lasserre2LocalizingCapSet.indicator_loc1F3_nonneg' depends on axioms: [propext, Quot.sound]
+    'Lasserre2LocalizingCapSet.quadLoc1CapSOS_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2LocalizingCapSet.quadLoc1_muCap_eq_quadLoc1CapSOS' depends on axioms: [propext, Quot.sound]
+    'Lasserre2LocalizingCapSet.muCap_loc1_psd_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2LocalizingCapSet.lasserre2_localizing_capset_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2LocalizingCapSet.lasserre2_localizing_capset_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2LocalizingH3.indicator_loc1H3_nonneg' depends on axioms: [propext, Quot.sound]
+    'Lasserre2LocalizingH3.quadBern10_exact_sos' depends on axioms: [propext, Quot.sound]
+    'Lasserre2LocalizingH3.mu10_loc1_psd_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2LocalizingH3.lasserre2_localizing_H3_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre2LocalizingH3.lasserre2_localizing_H3_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3LocalizingH4.indicator_loc2H4_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3LocalizingH4.quadLoc2H4_muL3H4_eq_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3LocalizingH4.quadLoc2H4_muL3H4_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3LocalizingH4.muL3H4_feasibleL3LocH4' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3LocalizingH4.lasserre3_localizing_H4_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Lasserre3LocalizingH4.lasserre3_localizing_H4_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.r3_table_0_to_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.r3_50_ge_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.a003002_49_plateaus' depends on axioms: [propext]
+    'Q8ExactThresholdCert.q8_unconditional_small_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.gershgorin_symm_quad_ge_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.gershgorin_symm_quad_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.gershgorin_symm_quad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.quadMat_congruence' depends on axioms: [propext, Quot.sound]
+    'Q8ExactThresholdCert.congruence_psd_of_scaled_surj' depends on axioms: [propext, Quot.sound]
+    'Q8ExactThresholdCert.z2_involution_quad_split' depends on axioms: [propext, Quot.sound]
+    'Q8ExactThresholdCert.z2_involution_psd_of_blocks' depends on axioms: [propext, Quot.sound]
+    'Q8ExactThresholdCert.q8_certificate_margins_exact' does not depend on any axioms
+    'Q8ExactThresholdCert.q8_exact_floor_threshold_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'Q8ExactThresholdCert.tamper_non_gershgorin_negative' does not depend on any axioms
+    'Q8ExactThresholdCert.tamper_prior_n49_fails_lt_17' does not depend on any axioms
+    'Q8ExactThresholdCert.tamper_n49_below_cert_false' does not depend on any axioms
+[3. leanchecker UniversalRookDualityAllR] rc=0 (8.98s)
+[4. leanchecker-paranoid UniversalRookDualityAllR] rc=0 (5.89s)
+[3. leanchecker Lasserre2LocalizingCapSet] rc=0 (3.62s)
+[4. leanchecker-paranoid Lasserre2LocalizingCapSet] rc=0 (3.83s)
+[3. leanchecker Lasserre2LocalizingH3] rc=0 (5.71s)
+[4. leanchecker-paranoid Lasserre2LocalizingH3] rc=0 (7.04s)
+[3. leanchecker Lasserre3LocalizingH4] rc=0 (31.09s)
+[4. leanchecker-paranoid Lasserre3LocalizingH4] rc=0 (49.85s)
+[3. leanchecker Q8ExactThresholdCert] rc=0 (7.29s)
+[4. leanchecker-paranoid Q8ExactThresholdCert] rc=0 (5.48s)
+[5. leanexport UniversalRookDualityAllR (6 thms)] rc=0 bytes=11,011,962 (3.45s)
+    [con-leche UniversalRookDualityAllR] rc=0 (1.8s) con-leche: accepted 2256 declarations (--verified)
+    [con-ron   UniversalRookDualityAllR] rc=0 (1.12s) con-ron: accepted 2256 declarations (--verified)
+    [nanoda    UniversalRookDualityAllR] rc=0 (3.13s) PASS 
+[5. leanexport Lasserre2LocalizingCapSet (5 thms)] rc=0 bytes=18,560,013 (2.11s)
+    [con-leche Lasserre2LocalizingCapSet] rc=0 (1.28s) con-leche: accepted 2657 declarations (--verified)
+    [con-ron   Lasserre2LocalizingCapSet] rc=0 (0.94s) con-ron: accepted 2657 declarations (--verified)
+    [nanoda    Lasserre2LocalizingCapSet] rc=0 (3.18s) PASS 
+[5. leanexport Lasserre2LocalizingH3 (5 thms)] rc=0 bytes=47,710,457 (4.56s)
+    [con-leche Lasserre2LocalizingH3] rc=0 (6.09s) con-leche: accepted 4197 declarations (--verified)
+    [con-ron   Lasserre2LocalizingH3] rc=0 (4.65s) con-ron: accepted 4197 declarations (--verified)
+    [nanoda    Lasserre2LocalizingH3] rc=0 (35.55s) PASS 
+[5. leanexport Lasserre3LocalizingH4 (6 thms)] rc=0 bytes=116,266,000 (12.66s)
+    [con-leche Lasserre3LocalizingH4] rc=0 (11.63s) con-leche: accepted 4826 declarations (--verified)
+    [con-ron   Lasserre3LocalizingH4] rc=0 (9.17s) con-ron: accepted 4826 declarations (--verified)
+    [nanoda    Lasserre3LocalizingH4] rc=0 (68.89s) PASS 
+[5. leanexport Q8ExactThresholdCert (7 thms)] rc=0 bytes=30,481,107 (3.59s)
+    [con-leche Q8ExactThresholdCert] rc=0 (78.09s) con-leche: accepted 3589 declarations (--verified)
+    [con-ron   Q8ExactThresholdCert] rc=0 (45.94s) con-ron: accepted 3589 declarations (--verified)
+    [nanoda    Q8ExactThresholdCert] rc=0 (291.22s) PASS 
+[6. LIVE LEAN TAMPER TEST] rc=1 caught=True (1.23s)
