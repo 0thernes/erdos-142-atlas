@@ -175,7 +175,7 @@ class TestAG27SpectralSoS(unittest.TestCase):
         )
         self.assertEqual(sorted(entries.keys()), actual_files, "CHECKSUMS.sha256 file list mismatch")
         for rel, expected_hash in entries.items():
-            actual_hash = hashlib.sha256((LAB_DIR / rel).read_bytes()).hexdigest()
+            actual_hash = hashlib.sha256((LAB_DIR / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             self.assertEqual(actual_hash, expected_hash, f"SHA-256 mismatch on {rel}")
 
         # Live exact Python replay (writes identical receipt)

@@ -29,6 +29,7 @@ name = "SatPrefixCounter"
 
 [[lean_lib]]
 name = "CutoffDensity"
+srcDir = "../lab/atlas_review_20261130"
 
 [[lean_lib]]
 name = "CutoffWindow"
@@ -53,9 +54,11 @@ name = "Cutoff22Induction"
 
 [[lean_lib]]
 name = "BlockInduction"
+srcDir = "../lab/cutoff22-future"
 
 [[lean_lib]]
 name = "Compression"
+srcDir = "../lab/cutoff22-future"
 
 [[lean_lib]]
 name = "Cutoff23Plateau"
@@ -68,15 +71,27 @@ name = "Cutoff27Period54"
 
 [[lean_lib]]
 name = "Witness211"
+srcDir = "../lab/witness211"
 
 [[lean_lib]]
 name = "Period78"
+srcDir = "../lab/cutoff22-lower"
 
 [[lean_lib]]
 name = "FiniteFrontier"
 
 [[lean_lib]]
 name = "VerifyFiniteAxioms"
+
+[[lean_exe]]
+name = "cutoff22_replay"
+root = "Cutoff22Replay"
+srcDir = "../lab/cutoff22-23-55"
+
+[[lean_exe]]
+name = "replay_blocks"
+root = "ReplayBlocks"
+srcDir = "../lab/cutoff22-future"
 
 [[lean_lib]]
 name = "G2SequentialCounter"
@@ -263,6 +278,11 @@ name = "HeisenbergH5"
 
 [[lean_lib]]
 name = "SheraliAdamsBarrier"
+
+[[lean_exe]]
+name = "replay_blocks_27"
+root = "ReplayBlocks27"
+srcDir = "../lab/cutoff27-34"
 
 [[lean_lib]]
 name = "SheraliAdamsUniversal"
