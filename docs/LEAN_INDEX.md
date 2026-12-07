@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 474 |
+| `.lean` files indexed | 476 |
 | Lake projects | 13 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 9848 |
+| `theorem` + `lemma` declarations | 9856 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -44,7 +44,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 321 | 7366 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 323 | 7374 | 1 |
 | `lean/palomar_critical_lasserre` | `leanprover/lean4:v4.35.0` | no | 5 | 160 | 0 |
 | `lean/palomar_frontier_chain` | `leanprover/lean4:v4.35.0` | no | 6 | 14 | 0 |
 | `lean/palomar_higher_lasserre` | `leanprover/lean4:v4.35.0` | no | 4 | 103 | 0 |
@@ -201,7 +201,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/CyclicSA3H4Transition.lean` | `lean` | `leanprover/lean4:v4.35.0` | 57 | 0 | no | lake target (lean_lib CyclicSA3H4Transition) |
 | `lean/CyclicSaturationSqrt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 20 | 0 | no | lake target (lean_lib CyclicSaturationSqrt) |
 | `lean/Debug.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
-| `lean/Erdos142Patched.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 1 | no | lake target (lean_lib Erdos142Patched) |
+| `lean/Erdos142Core.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib Erdos142Core) |
+| `lean/Erdos142Patched.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 1 | no | lake target (lean_lib Erdos142Patched) |
 | `lean/ErdosSelfridgeKAP.lean` | `lean` | `leanprover/lean4:v4.35.0` | 91 | 0 | no | lake target (lean_lib ErdosSelfridgeKAP) |
 | `lean/Exponent4GroupBound.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib Exponent4GroupBound) |
 | `lean/ExportG2Counter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
@@ -426,6 +427,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Staircase64Z4Cube.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Staircase64Z4Cube) |
 | `lean/StrictPrefixCertEngine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib StrictPrefixCertEngine) |
 | `lean/StrictPrefixReduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib StrictPrefixReduction) |
+| `lean/Szekeres.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Szekeres) |
 | `lean/TiltedReducibleTower.lean` | `lean` | `leanprover/lean4:v4.35.0` | 86 | 0 | no | lake target (lean_lib TiltedReducibleTower) |
 | `lean/TiltedTowerCertData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib TiltedTowerCertData) |
 | `lean/VerifyAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
@@ -555,7 +557,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | File | Line | Enclosing declaration | Recorded axiom status |
 | --- | --- | --- | --- |
-| `lean/Erdos142Patched.lean` | 160 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
+| `lean/Erdos142Patched.lean` | 23 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 99 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
@@ -682,6 +684,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 474 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 476 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
