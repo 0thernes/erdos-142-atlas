@@ -1,0 +1,449 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Walsh-Hoffman Spectral Collapse in Powers of Z/4Z, Critical-Diagonal Localizing Barriers, and the Complete Two-Dimensional Full-Localizing Lasserre Phase Diagram}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Walsh--Hoffman Collapse and the 2D Localizing Lasserre Phase Diagram]{Walsh--Hoffman Spectral Collapse in $(\Z/4\Z)^n$, Critical-Diagonal Localizing Barriers, and the Complete Two-Dimensional Full-Localizing Lasserre Phase Diagram}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 formalizations (audited across six independent typecheckers and a zero-import standalone package) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 90C22, 11B25; Secondary 05D10, 05C50, 68V15}
+\keywords{Arithmetic progressions, Walsh--Hadamard analysis, Hoffman ratio bound, Lasserre hierarchy, Sum-of-Squares localizing matrices, Lean~4}
+
+\begin{abstract}
+We establish an interlocked four-link chain of universal spectral and Sum-of-Squares theorems in progression-free combinatorics, formalized from scratch in zero-Mathlib Lean~4.35.0 (zero \code{sorry}, zero \code{native_decide}, $38/38$ flagship theorems audited strictly within \code{[propext, Classical.choice, Quot.sound]}), independently certified across six Lean kernels (including \code{nanoda_bin} checking $9{,}458$ declarations on the unified master theorem and a standalone zero-import Palomar package with live mathematical \code{Type mismatch} tamper controls), and cross-verified in Python~3.12 exact arithmetic, Safe Rust, Zig with x86-64 \code{popcntq} assembly, C++20/OpenMP with dense Jacobi eigenspectra, ISO~C11, and compiled Eshkol automatic differentiation.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Walsh--Hoffman Folded-Cube Spectral Collapse in $(\Z/4\Z)^n$ (\texttt{proof-checked}):} For every $n \in \N$, every $r \ge 1$, and every subset $A \subseteq \F_2^n$ avoiding an odd cycle of directions $d_1, \dots, d_{2r+1} \in \F_2^n$ with $d_1 \oplus \dots \oplus d_{2r+1} = 0$, we prove $4r\,|A| \le (2r - 1)\,2^n$. For the folded $7$-cube $\square_7$ ($n = 6, r = 3$), the weight-$\{0, 2, 5\}$ witness establishes $22 \le \alpha(\square_7) \le 26$. Lifting this spectral ceiling into the $2$-torsion coset fibers of $(\Z/4\Z)^n$ yields a \emph{macroscopic} $\Omega(4^n/n)$ sub-half-density collapse for every $n \ge 6$:
+  \[
+    4\lfloor n/2\rfloor \bigl(2^{2n-1} - \alpha_4((\Z/4\Z)^n)\bigr) \;\ge\; 2^n\bigl(2^n - (n + 1)^2\bigr),
+  \]
+  sharpening our prior $O(2^n)$ deficit exponentially and tightening concrete upper records to $\alpha_4((\Z/4\Z)^6) \le 1{,}958$ ($-68$), $\alpha_4((\Z/4\Z)^7) \le 7{,}488$ ($-612$), and $\alpha_4((\Z/4\Z)^{10}) \le 477{,}332$ ($-45{,}622$). At the sharp transition dimension $n = 5$, projective double-counting over all $31$ hyperplanes in $\F_2^5$ ($15\,|H| \le 341 \implies |H| \le 22$) and an explicit $32$-fiber affine-subspace witness narrow $\alpha_4((\Z/4\Z)^5)$ from $[386, 492]$ to $[428, 488]$.
+  \item \textbf{All-Order Critical-Diagonal Full-Localizing Lasserre Blindness (\texttt{proof-checked}):} Via a pure-integer Shifted-Bernoulli M\"obius Rank-$1$ Identity and a universal quarter-slack lemma, we upgrade critical-diagonal ($k = r + 1$) moment-only blindness for every $r \ge 3$ to the \emph{full localizing} nonnegative Lasserre hierarchy $L_r^{\mathrm{loc}+}(H_{r+1}(N)) \ge N / \mathrm{critDenom}(r, \binom{r+1}{2}, 1)$ for all $N \in \N$ with \emph{zero density loss}, covering Degree-$8$ $H_5$, Degree-$10$ $H_6$, and Degree-$12$ $H_7$.
+  \item \textbf{Universal Super-Critical Full-Localizing Lasserre Barriers (\texttt{proof-checked}):} Crossing the $r = k$ super-critical wall for \emph{every} $k \ge 3$ and \emph{every} $N \in \N$, we prove via exact intersection-exponent cancellation, zero-division asymmetric weighted AM--GM, complete $k = 3$ twin completion (including the sharp boundary $v = 4u$), and zero-row moment and localizing reductions that
+  \[
+    L_k(H_k(N)) \;\ge\; L_k^{\mathrm{loc}+}(H_k(N)) \;\ge\; \frac{N}{\mathrm{supConst}(k)\,\lceil N^{1/k}\rceil} \;=\; \Omega_k\!\bigl(N^{1 - 1/k}\bigr),
+  \]
+  giving Degree-$6$ $\Omega(N^{2/3})$ on $H_3$, Degree-$8$ $\Omega(N^{3/4})$ on $H_4$, Degree-$10$ $\Omega(N^{4/5})$ on $H_5$, and Degree-$12$ $\Omega(N^{5/6})$ on $H_6$.
+  \item \textbf{Complete Two-Dimensional Full-Localizing Lasserre Phase Diagram (\texttt{proof-checked}):} Lifting our sharp $(r = 2, k = 3)$ localizing barrier $N/10$ into the unified \code{FeasibleLocLasserre} predicate closes $100\%$ of the entire two-dimensional region $\{2 \le r \le k,\; k \ge 3\}$ across all three regimes (sub-diagonal linear, critical-diagonal linear, and super-critical polynomial) in one machine-checked theorem. Erd\H{o}s Problem \#142 remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Szemer\'{e}di's theorem~\cite{Szemeredi1975} establishes that the maximum cardinality $r_k(N)$ of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{0, 1, \dots, N - 1\}$ satisfies $r_k(N) = o(N)$ for every integer $k \ge 3$, generalizing Roth's theorem for $k = 3$~\cite{Roth1953}. On the quantitative frontier for $k = 3$, upper bounds progressed through Kelley--Meka~\cite{KelleyMeka2023} and Raghavan~\cite{Raghavan2026}, while in finite abelian groups Croot--Lev--Pach~\cite{CrootLevPach2017} and Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} established exponential decay for $3$-AP-free sets in $(\Z/4\Z)^n$ and $\F_p^n$. Determining an exact asymptotic formula for $r_k(N)$---Erd\H{o}s Problem \#142---remains open.
+
+In contrast to $3$-APs, four-term progressions ($4$-APs) in $(\Z/4\Z)^n$ interact nontrivially with the $2$-torsion subgroup $2(\Z/4\Z)^n \cong \F_2^n$: every element $g \in (\Z/4\Z)^n$ satisfies $2g \in \F_2^n$, so any $4$-AP $\{a, a+g, a+2g, a+3g\}$ pairs $(a, a+2g)$ inside one $2$-torsion coset fiber and $(a+g, a+3g)$ inside a second fiber separated by the same XOR direction $d = \pi(g) \in \F_2^n$. In prior work we established a zero-gap phase transition in $(\Z/4\Z)^n$: $\alpha_4((\Z/4\Z)^n) = 2^{2n-1}$ for $n \in \{1, 2, 3, 4\}$ (with exact rigidity at $n = 4$: $\alpha_4((\Z/4\Z)^4) = 128$), $\alpha_4((\Z/4\Z)^5) \in [386, 492]$ strictly below $512$, and an $O(2^n)$ sub-half-density drop $2^{2n-1} - \alpha_4((\Z/4\Z)^n) \ge 3 \cdot 2^{n-1} - 2n^2 - 2$ for all $n \ge 6$. Because that prior deficit decays as $O(2^{-n})$ relative to the group size $4^n$, a natural structural question remained open: \emph{can Walsh--Hadamard spectral graph theory force a macroscopic $\Omega(4^n/n)$ density deficit in $(\Z/4\Z)^n$ for every $n \ge 6$, and tighten the critical $n = 5$ window from both sides?}
+
+In parallel, the Lasserre / Sum-of-Squares (SoS) semidefinite programming hierarchy~\cite{Lasserre2001,Laurent2003}---whose proof-complexity limitations on random constraint satisfaction problems were pioneered by Schoenebeck~\cite{Schoenebeck2008} and Kothari--Mori--O'Donnell--Witmer~\cite{KMOW2017}---has been systematically mapped on deterministic progression-free hypergraphs $H_k(N)$. Across prior formalizations, three major regions of the two-dimensional $(r, k)$ phase plane of the \emph{full localizing} nonnegative Lasserre relaxation $L_r^{\mathrm{loc}+}(H_k(N))$ remained open or disconnected:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \emph{Critical diagonal ($k = r + 1$, all $r \ge 3$):} Moment-only linear blindness $L_r^+(H_{r+1}(N)) = \Omega_r(N)$ had been proved for all $r \ge 3$, whereas full Order-$(r - 1)$ hyperedge localizing PSD was proved only at $(r, k) = (2, 3)$ and $(3, 4)$ and in the sub-diagonal region $k \ge r + 2$. Does \emph{full localizing} linear blindness hold along the entire critical diagonal $k = r + 1$ for every $r \ge 3$ with zero density loss?
+  \item \emph{Super-critical diagonal ($r = k$, all $k \ge 3$):} On $r = k$, every $k$-AP hyperedge $e$ is itself a row of the Order-$k$ moment matrix $M_k(\mu)$, and every $(k - 1)$-subset $I \subset e$ is a row of the Order-$(k - 1)$ localizing matrix $M_{k-1}((k - 1 - \sum_{u \in e} x_u)\,\mu)$. Standard bounded-codegree M\"obius perturbation fails because row degrees grow as $\Theta(N)$ and $k$-AP rows vanish identically. Can one prove an unconditional full-localizing polynomial lower bound $L_k^{\mathrm{loc}+}(H_k(N)) = \Omega_k(N^{1 - 1/k})$ for \emph{every} $k \ge 3$ and \emph{every} $N \in \N$?
+  \item \emph{Unified two-dimensional full-localizing phase diagram ($2 \le r \le k$, $k \ge 3$):} Can all three regimes---sub-diagonal linear ($k \ge r + 2$), critical-diagonal linear ($k = r + 1$, including the sharp $(2, 3)$ corner $N/10$), and super-critical polynomial ($k = r \ge 3$)---be bridged into a single unified formal feasibility predicate \code{LasserreLocalizingExact.FeasibleLocLasserre} with zero gaps across the entire region $2 \le r \le k$ ($k \ge 3$)?
+\end{enumerate}
+
+In this paper we answer all four questions affirmatively and link them into one machine-checked chain in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021}.
+
+\begin{remark}[Epistemic scope]
+Every theorem proved in this manuscript concerns finite-group $4$-AP combinatorics in $(\Z/4\Z)^n$ (Link~1) and convex-relaxation proof complexity for the full-localizing Lasserre hierarchy $L_r^{\mathrm{loc}+}(H_k(N))$ (Links~2--4). Erd\H{o}s Problem \#142 on $r_k(N)$ remains open. Section~\ref{sec:audit} records all kernel audits, multi-language cross-checks, and explicit limitations transparently.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} maps all mathematical objects used in this manuscript to their literal zero-Mathlib Lean~4.35.0 declarations.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Summary of notation and correspondence to zero-Mathlib Lean~4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.20in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Lean~4.35.0 declaration \\
+\midrule
+$\alpha_4((\Z/4\Z)^n)$ & Max $4$-AP-free subset size in $(\Z/4\Z)^n$ & \codesm{Z4RankObstruction.Z4Pow} \\
+$\langle \chi, x\rangle_2$ & $\F_2^n$ inner product $\bigoplus_{j=0}^{n-1} (\chi_j \wedge x_j)$ & \codesm{Z4Pow4ExactAndHadamard.parityDot} \\
+$\widehat{A}(\chi)$ & Walsh--Hadamard transform of $A \subseteq \F_2^n$ & \codesm{Z4PowZeroGapPhaseTransition.walshHat} \\
+$\square_7$ & Folded $7$-cube Cayley graph on $\F_2^6$ & \codesm{Z4WalshHoffmanCollapse.foldedCube7Gens} \\
+$H_k(N)$ & $k$-uniform $k$-AP hypergraph on $\{0,\dots,N-1\}$ & \codesm{HigherOrderLasserreBarrier.kapHypergraph} \\
+$L_r^{\mathrm{loc}+}(H_k(N))$ & Full-localizing nonnegative Order-$r$ Lasserre & \codesm{LasserreLocalizingExact.FeasibleLocLasserre} \\
+$\Delta(A, B), \Delta_u(A, B)$ & Unshifted and $u$-shifted M\"obius error kernels & \codesm{HigherOrderLasserreBarrier.deltaInt} \\
+$\mathrm{critDenom}(r, \Delta_2, T_2)$ & Critical-diagonal universal denominator & \codesm{UniversalCriticalLasserre.critDenom} \\
+$\lceil N^{1/k} \rceil$ & Constructive integer ceiling $k$-th root & \codesm{LasserreSuperCriticalAllK.ceilKthRoot} \\
+$\mathrm{supDenom}(k, N)$ & Super-critical denominator $\mathrm{supConst}(k)\lceil N^{1/k}\rceil$ & \codesm{LasserreSuperCriticalAllK.supDenom} \\
+$\mathrm{phaseDenom}(r,k,N)$ & Unified 2D phase-diagram denominator & \codesm{Lasserre2DPhaseDiagramMaster.phaseDiagramDenom} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Link 1: Walsh--Hoffman Spectral Collapse in \texorpdfstring{$(\Z/4\Z)^n$}{(Z/4Z)n} and \texorpdfstring{$(\Z/4\Z)^5 \in [428, 488]$}{(Z/4Z)5 in [428, 488]}}\label{sec:link1}
+
+\subsection{Universal Walsh--Hoffman Odd-Cycle Spectral Bound}
+
+Let $A \subseteq \F_2^n$ be identified with its Boolean indicator $A \colon \F_2^n \to \{0, 1\}$, and write its Walsh--Hadamard transform as $\widehat{A}(\chi) = \sum_{x \in A} (-1)^{\langle \chi, x \rangle_2}$ for $\chi \in \F_2^n$. We say that $A$ \emph{avoids direction} $d \in \F_2^n$ if $x \in A \implies x \oplus d \notin A$ for all $x \in \F_2^n$. Our starting point is an elementary, purely integer Walsh-spectral version of Hoffman's ratio bound~\cite{Hoffman1970,Haemers2021} tailored to arbitrary odd cycles of avoided directions in $\F_2^n$.
+
+\begin{theorem}[Walsh--Hoffman Folded-Cube Spectral Bound]\label{thm:wh-folded}
+Let $n \in \N$, $r \ge 1$, and $A \subseteq \F_2^n$. Suppose $L = [d_1, \dots, d_{2r+1}]$ is a list of $2r + 1$ directions in $\F_2^n$ such that $A$ avoids every $d_j \in L$ and $\bigoplus_{j=1}^{2r+1} d_j = 0$. Then (\code{Z4WalshHoffmanCollapse.walsh_hoffman_folded_cube})
+\begin{equation}\label{eq:wh-ratio}
+  4r\,|A| \;\le\; (2r - 1)\,2^n.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each avoided direction $d \in L$, expanding the zero indicator-correlation $\sum_{x \in \F_2^n} A(x) A(x \oplus d) = 0$ in the Walsh basis yields the orthogonality identity
+\[
+  \sum_{\chi \in \F_2^n} (-1)^{\langle \chi, d \rangle_2}\,\widehat{A}(\chi)^2 \;=\; 0.
+\]
+Summing over all $d \in L$ gives $\sum_{\chi \in \F_2^n} S_L(\chi)\,\widehat{A}(\chi)^2 = 0$, where $S_L(\chi) = \sum_{j=1}^{2r+1} (-1)^{\langle \chi, d_j \rangle_2}$. At $\chi = 0$ we have $\widehat{A}(0) = |A|$ and $S_L(0) = 2r + 1$. For every $\chi \in \F_2^n$, the zero-XOR hypothesis $\bigoplus_{j=1}^{2r+1} d_j = 0$ implies
+\[
+  \bigoplus_{j=1}^{2r+1} \langle \chi, d_j \rangle_2 \;=\; \Bigl\langle \chi,\, \bigoplus_{j=1}^{2r+1} d_j \Bigr\rangle_2 \;=\; 0,
+\]
+so the number $m(\chi)$ of indices $j$ with $\langle \chi, d_j \rangle_2 = 1$ is \emph{even}. Since $m(\chi) \le 2r + 1$ is even, $m(\chi) \le 2r$, and therefore $S_L(\chi) = (2r + 1) - 2m(\chi) \ge -(2r - 1)$ for every $\chi \in \F_2^n$. Splitting off the $\chi = 0$ term and applying Parseval's identity $\sum_{\chi \in \F_2^n} \widehat{A}(\chi)^2 = 2^n |A|$ gives
+\[
+  0 \;=\; (2r + 1)\,|A|^2 + \sum_{\chi \neq 0} S_L(\chi)\,\widehat{A}(\chi)^2
+  \;\ge\; 4r\,|A|^2 - (2r - 1)\sum_{\chi \in \F_2^n} \widehat{A}(\chi)^2
+  \;=\; |A|\bigl(4r\,|A| - (2r - 1)\,2^n\bigr).
+\]
+If $|A| = 0$ then \eqref{eq:wh-ratio} is trivial; if $|A| > 0$, dividing by $|A|$ yields \eqref{eq:wh-ratio}.
+\end{proof}
+
+As an immediate concrete specialization, the folded $7$-cube $\square_7$ is the Cayley graph on $\F_2^6$ with the $7$ generators $\{e_1, \dots, e_6, \mathbf{1}\}$ ($e_1 \oplus \dots \oplus e_6 \oplus \mathbf{1} = 0$, $r = 3$). Taking the Hamming-weight union $W_0 \cup W_2 \cup W_5 \subseteq \F_2^6$ (of cardinality $\binom{6}{0} + \binom{6}{2} + \binom{6}{5} = 1 + 15 + 6 = 22$) yields an independent set in $\square_7$ because adding any $e_j$ changes weight by $\pm 1$ while adding $\mathbf{1}$ maps weight $w \mapsto 6 - w$ ($0 \leftrightarrow 6$, $2 \leftrightarrow 4$, $5 \leftrightarrow 1$). Together with Theorem~\ref{thm:wh-folded} at $(n, r) = (6, 3)$ ($12\,|A| \le 5 \cdot 64 = 320 \implies |A| \le 26$), this proves \codesm{Z4WalshHoffmanCollapse.foldedCube7_bounds}:
+\[
+  22 \;\le\; \alpha(\square_7) \;\le\; 26.
+\]
+
+\subsection{Non-Hyperplane Odd Cycles and Macroscopic \texorpdfstring{$\Omega(4^n/n)$}{Omega(4n/n)} Collapse}
+
+We say that a subset $A \subseteq \F_2^n$ is \emph{hyperplane-dominated} if there exists a nonzero linear functional $\varphi \in \F_2^n \setminus \{0\}$ such that $A$ avoids every direction $d$ with $\langle \varphi, d \rangle_2 = 1$ (equivalently, $A$ lies inside an affine hyperplane $\langle \varphi, x \rangle_2 = b$).
+
+\begin{lemma}[Universal Non-Hyperplane Spectral Ceiling]\label{lem:nonhyp}
+For every $n \ge 2$ and every $A \subseteq \F_2^n$ that is not hyperplane-dominated, there exists an avoided odd cycle of length $2r + 1 \le n + 1$ ($1 \le r \le \lfloor n/2 \rfloor$), and hence (\code{Z4WalshHoffmanCollapse.nonHyperplane_odd_cycle_spectral_bound})
+\begin{equation}\label{eq:nonhyp}
+  4\lfloor n/2 \rfloor\,|A| \;\le\; \bigl(2\lfloor n/2 \rfloor - 1\bigr)\,2^n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the set $D(A) \subseteq \F_2^n$ of directions avoided by $A$. Because $A$ is not hyperplane-dominated, no linear functional $\varphi \neq 0$ sends $D(A)$ into $\{1\}$; equivalently, the $\F_2$-affine span of $D(A)$ contains $0$ via an odd-length linear combination. Extracting a minimal odd-length zero-sum list from $D(A)$ via basis construction (\code{buildSpan_invariants} and finite pigeonhole over $\F_2^n$) produces $L = [d_1, \dots, d_{2r+1}]$ with $\bigoplus L = 0$ and $2r + 1 \le n + 1$, whence $1 \le r \le \lfloor n/2 \rfloor$. Since $(2r - 1)/(4r) = \frac{1}{2} - \frac{1}{4r}$ is strictly increasing in $r$, Theorem~\ref{thm:wh-folded} implies \eqref{eq:nonhyp}.
+\end{proof}
+
+Now decompose any $4$-AP-free subset $S \subseteq (\Z/4\Z)^n$ into its $2^n$ coset fibers $S_c \subseteq \F_2^n$ ($c \in \F_2^n$). By the tensor-orthogonality rank bound formalized in our prior zero-gap work (\code{Z4Pow4ExactAndHadamard.tensor_orthogonality_rank_bound}), at most $(n + 1)^2$ fibers $S_c$ can be hyperplane-dominated (each of size at most $2^{n-1}$). Every remaining fiber---at least $2^n - (n + 1)^2$ fibers when $n \ge 6$---is \emph{not} hyperplane-dominated, and therefore satisfies the macroscopic spectral ceiling \eqref{eq:nonhyp}.
+
+\begin{theorem}[Macroscopic $\Omega(4^n/n)$ Collapse in $(\Z/4\Z)^n$]\label{thm:z4-collapse}
+For every $n \ge 2$ and every $4$-AP-free subset $S \subseteq (\Z/4\Z)^n$ (\code{z4Pow_walsh_hoffman_all_n}, \code{z4Pow_macroscopic_collapse_all_ge_6}),
+\[
+  4\lfloor n/2 \rfloor\,|S| \;\le\; \bigl(2\lfloor n/2 \rfloor - 1\bigr)\,4^n + (n + 1)^2\,2^n.
+\]
+Moreover, for every $n \ge 6$ (where $2^n > (n + 1)^2$), $|S| < 2^{2n-1}$ with the exact integer-floor bound and macroscopic $\Omega(4^n/n)$ deficit:
+\begin{align}
+  |S| &\;\le\; (n + 1)^2\,2^{n-1} + \bigl(2^n - (n + 1)^2\bigr)\left\lfloor \frac{(2\lfloor n/2\rfloor - 1)\,2^n}{4\lfloor n/2\rfloor} \right\rfloor, \label{eq:z4-floor}\\
+  4\lfloor n/2\rfloor\bigl(2^{2n-1} - |S|\bigr) &\;\ge\; 2^n\bigl(2^n - (n + 1)^2\bigr). \label{eq:z4-deficit}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Partition the $2^n$ fibers $S_c$ into the set $H$ of hyperplane-dominated fibers and its complement $H^c$. Every $c \in H$ satisfies $|S_c| \le 2^{n-1}$, while every $c \in H^c$ satisfies $|S_c| \le \lfloor (2R - 1)\,2^n / (4R) \rfloor$ where $R = \lfloor n/2 \rfloor$ by Lemma~\ref{lem:nonhyp}. Because $|H| \le (n + 1)^2$ and the upper bound on $H^c$ is strictly smaller than $2^{n-1}$, maximizing $|H| \le \min((n+1)^2, 2^n)$ yields both \eqref{eq:z4-floor} and the linear relaxation $4R\,|S| \le (2R - 1)\,4^n + (n+1)^2\,2^n$. Rearranging $2R \cdot 4^n - 4R\,|S| = 4R(2^{2n-1} - |S|)$ gives \eqref{eq:z4-deficit} immediately for every $n \ge 6$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Quantitative tightening of $\alpha_4((\Z/4\Z)^n)$ by Theorem~\ref{thm:z4-collapse} ($n \ge 6$) and Theorem~\ref{thm:z4-n5} ($n = 5$) against the prior zero-gap upper bounds of Paper~11.}
+\label{tab:z4-records}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$n$ & $2^{2n-1}$ & Prior UB (P11) & New UB (Link~1) & Gain & Deficit vs.\ $2^{2n-1}$ & Lean~4.35.0 Theorem \\
+\midrule
+$5$ & $512$ & $492$ & $\mathbf{488}$ & $-4$ & $\ge 24$ & \codesm{upper_Z4Pow5_488} \\
+$6$ & $2{,}048$ & $2{,}026$ & $\mathbf{1{,}958}$ & $-68$ & $\ge 90$ & \codesm{upper_Z4Pow6_1958} \\
+$7$ & $8{,}192$ & $8{,}100$ & $\mathbf{7{,}488}$ & $-612$ & $\ge 704$ & \codesm{upper_Z4Pow7_7488} \\
+$10$ & $524{,}288$ & $522{,}954$ & $\mathbf{477{,}332}$ & $-45{,}622$ & $\ge 46{,}956$ & \codesm{upper_Z4Pow10_477332} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Projective Hyperplane Double-Counting and \texorpdfstring{$(\Z/4\Z)^5 \in [428, 488]$}{(Z/4Z)5 in [428, 488]}}
+
+At $n = 5$, $(n + 1)^2 = 36 > 32 = 2^5$, so Theorem~\ref{thm:z4-collapse} is inactive (confirming that $n = 6$ is the exact sharp onset of the universal Walsh--Hoffman collapse). Instead, we tighten \emph{both} sides of the $n = 5$ window using two complementary geometric techniques.
+
+\begin{theorem}[Projective Double-Counting Upper Bound and $428$-Element Witness]\label{thm:z4-n5}
+The maximum $4$-AP-free subset of $(\Z/4\Z)^5$ satisfies (\code{heavy_hyperplane_f2_5_le_22}, \code{upper_Z4Pow5_488}, \code{lower_Z4Pow5_428})
+\[
+  428 \;\le\; \alpha_4\bigl((\Z/4\Z)^5\bigr) \;\le\; 488.
+\]
+Specifically:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \emph{Projective heavy-fiber ceiling:} If $S \subseteq (\Z/4\Z)^5$ is $4$-AP-free and contains a heavy fiber $|S_{c_0}| \ge 17$, then translating $c_0$ to $0$ yields at most $22$ fibers of size $\ge 13$ (by double-counting the $31$ linear hyperplanes $\ker(\psi) \subset \F_2^5$: each nonzero coset $c \in \F_2^5 \setminus \{0\}$ lies in exactly $15$ hyperplanes, while every hyperplane $\ker(\psi) \cong \F_2^4$ contains at most $11$ heavy fibers by \code{heavy_hyperplane_f2_4_le_11}, forcing $15\,|H| \le 31 \cdot 11 = 341 \implies |H| \le 22$), giving $|S| \le 474$ (\codesm{z4Pow5_heavy_card_le_474}). Combining this with the balanced-fiber bound $|S| \le 488$ when all fibers satisfy $|S_c| \le 16$ proves $\alpha_4((\Z/4\Z)^5) \le 488$.
+  \item \emph{Affine-subspace $428$-element witness:} The explicit $32$-fiber subset $W_{428} \subseteq (\Z/4\Z)^5$ defined by Table~\ref{tab:witness428}---comprising $23$ affine hyperplanes of size $16$, $6$ codimension-$2$ affine subspaces of size $8$, and $3$ codimension-$3$ affine subspaces of size $4$ ($23 \cdot 16 + 6 \cdot 8 + 3 \cdot 4 = 428$)---is $4$-AP-free, beating the prior $386$-element lower bound by $+42$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact $32$-fiber affine-subspace specification $(\varphi_1, \varphi_2, \varphi_3, b_1)$ of the $4$-AP-free witness $W_{428} \subseteq (\Z/4\Z)^5$: $v \in S_c$ if and only if $\langle \varphi_1, v\rangle_2 = b_1$ and $\langle \varphi_2, v\rangle_2 = \langle \varphi_3, v\rangle_2 = 0$ (\texttt{Z4WalshHoffmanCollapse.fiberSpec428}).}
+\label{tab:witness428}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}rcccc|rcccc|rcccc|rcccc@{}}
+\toprule
+$c$ & $\varphi_1$ & $\varphi_2$ & $\varphi_3$ & $b_1$ & $c$ & $\varphi_1$ & $\varphi_2$ & $\varphi_3$ & $b_1$ & $c$ & $\varphi_1$ & $\varphi_2$ & $\varphi_3$ & $b_1$ & $c$ & $\varphi_1$ & $\varphi_2$ & $\varphi_3$ & $b_1$ \\
+\midrule
+$0$ & $21$ & $0$ & $0$ & $1$ & $8$ & $13$ & $0$ & $0$ & $1$ & $16$ & $4$ & $0$ & $0$ & $1$ & $24$ & $25$ & $0$ & $0$ & $1$ \\
+$1$ & $2$ & $24$ & $0$ & $0$ & $9$ & $2$ & $4$ & $16$ & $0$ & $17$ & $3$ & $4$ & $24$ & $0$ & $25$ & $7$ & $18$ & $0$ & $0$ \\
+$2$ & $7$ & $25$ & $0$ & $0$ & $10$ & $7$ & $8$ & $16$ & $0$ & $18$ & $2$ & $0$ & $0$ & $1$ & $26$ & $7$ & $8$ & $0$ & $0$ \\
+$3$ & $28$ & $0$ & $0$ & $1$ & $11$ & $16$ & $0$ & $0$ & $1$ & $19$ & $1$ & $0$ & $0$ & $1$ & $27$ & $8$ & $0$ & $0$ & $1$ \\
+$4$ & $11$ & $0$ & $0$ & $1$ & $12$ & $2$ & $0$ & $0$ & $1$ & $20$ & $19$ & $0$ & $0$ & $1$ & $28$ & $4$ & $27$ & $0$ & $0$ \\
+$5$ & $30$ & $0$ & $0$ & $1$ & $13$ & $3$ & $0$ & $0$ & $1$ & $21$ & $10$ & $0$ & $0$ & $1$ & $29$ & $18$ & $0$ & $0$ & $1$ \\
+$6$ & $15$ & $0$ & $0$ & $1$ & $14$ & $6$ & $0$ & $0$ & $1$ & $22$ & $23$ & $0$ & $0$ & $1$ & $30$ & $27$ & $0$ & $0$ & $1$ \\
+$7$ & $26$ & $0$ & $0$ & $1$ & $15$ & $3$ & $4$ & $0$ & $0$ & $23$ & $14$ & $0$ & $0$ & $1$ & $31$ & $22$ & $0$ & $0$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Link 2: All-Order Critical-Diagonal Full-Localizing Lasserre Blindness}\label{sec:link2}
+
+Recall that an integer-scaled degree-$2t$ pseudo-distribution $\mu \colon \binom{[N]}{\le 2t} \to \Z$ with scale $D > 0$ satisfies \emph{full localizing Order-$t$ Lasserre feasibility} (\code{LasserreLocalizingExact.FeasibleLocLasserre}~$k\;t\;N\;D\;\mu$) for a $k$-uniform hypergraph $E$ on $[N] = \{0, \dots, N-1\}$ if:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item $\mu(\emptyset) = D > 0$ and $\mu(S) = 0$ for every $S$ containing an edge $e \in E$ ($|S| \le 2t$);
+  \item the Order-$t$ moment matrix $M_t(\mu)_{I, J} = \mu(I \cup J)$ ($|I|, |J| \le t$) is positive semidefinite ($M_t(\mu) \succeq 0$);
+  \item for \emph{every} hyperedge $e \in E$, the Order-$(t - 1)$ hyperedge localizing matrix
+  \[
+    M_{t-1}\!\Bigl(\Bigl(k - 1 - \sum_{u \in e} x_u\Bigr)\mu\Bigr)_{I, J}
+    \;=\; (k - 1)\,\mu(I \cup J) - \sum_{u \in e} \mu(I \cup J \cup \{u\})
+    \qquad (|I|, |J| \le t - 1)
+  \]
+  is positive semidefinite.
+\end{enumerate}
+
+Our key algebraic engine---shared across both Link~2 and Link~3---is an exact pure-integer identity for the shifted Bernoulli-$1/q$ moment form $\mu_{\mathrm{Bern}}(S) = q^{2t - |S|}$ in the Order-$m$ M\"obius basis $U_A = \sum_{I \supseteq A,\, |I| \le m} v(I)\,q^{m - |I|}$ ($m = t - 1$).
+
+\begin{lemma}[Shifted-Bernoulli M\"obius Rank-$1$ Identity and Universal Quarter-Slack]\label{lem:quarter-slack}
+Let $N, m \in \N$, $u < N$, $q \in \Z$ with $q \ge 2$, and $v \colon \binom{[N]}{\le m} \to \Z$. Then (\code{quadShift_muBern_mobius})
+\begin{equation}\label{eq:shift-mobius}
+  \sum_{|I|, |J| \le m} v(I)\,v(J)\,q^{2(m+1) - |I \cup J \cup \{u\}|}
+  \;=\; q \sum_{\substack{|A| \le m \\ u \notin A}} (q - 1)^{|A|}\,\bigl(U_A + \mathbf{1}_{|A| < m}\,(q - 1)\,U_{A \cup \{u\}}\bigr)^2.
+\end{equation}
+Consequently, for every $t \ge 2$, $k \ge 2$, every $k$-element subset $P \subseteq [N]$, every $q \ge 4(k - 1)(2k - 1)$, and every vector $v$ whose M\"obius transform satisfies $U_A = 0$ whenever $|A \cap P| \ge k - 1$, the pure-Bernoulli localizing quadratic form obeys the universal quarter-slack bound (\code{bernoulli_loc_quarter_slack}):
+\begin{equation}\label{eq:quarter-slack}
+  q^2 \sum_{|A| \le t - 1} (q - 1)^{|A|}\,U_A^2
+  \;\le\; 4\,v^{\mathsf{T}} M_{t-1}\!\Bigl(\Bigl(k - 1 - \sum_{u \in P} x_u\Bigr)\mu_{\mathrm{Bern}}\Bigr) v.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding the right-hand side of \eqref{eq:shift-mobius} and applying the binomial identity $\sum_{A \subseteq (I \cap J) \setminus \{u\}} (q - 1)^{|A|} = q^{|(I \cap J) \setminus \{u\}|}$ matches all four membership cases of $(u \in I,\, u \in J)$ to $q^{2(m+1) - |I \cup J \cup \{u\}|}$.
+
+For \eqref{eq:quarter-slack}, set $K = k - 1 \ge 1$ and $M = 2K$. For each $u \in P$ and each $A$ with $u \notin A$, apply the pure-integer inequality $M(x + y)^2 \le M(M + 1)x^2 + (M + 1)y^2$ (whose gap is $(Mx - y)^2 \ge 0$) with $x = U_A$ and $y = (q - 1)\,U_{A \cup \{u\}}$. Since $q(q - 1)^2 \le q^2(q - 1)$, reindexing $B = A \cup \{u\}$ bounds $M$ times \eqref{eq:shift-mobius} above by
+\[
+  \sum_{|A| \le m} \bigl(\mathbf{1}_{u \in A}\,(M + 1)q^2 + \mathbf{1}_{u \notin A}\,M(M + 1)q\bigr)\,(q - 1)^{|A|}\,U_A^2.
+\]
+Summing over $u \in P$ and subtracting from $M K q^2 \sum_{|A| \le m} (q - 1)^{|A|} U_A^2$, each subset $A$ with $c = |A \cap P|$ receives net coefficient at least $M K q^2 - c(M + 1)q^2 - (k - c)M(M + 1)q$. If $c \ge K$, then $U_A = 0$ by hypothesis. If $c \le K - 1$, then $M K - c(M + 1) \ge 2K^2 - (K - 1)(2K + 1) = K + 1$, while $q \ge 4K(2K + 1) = 2M(M + 1)$ gives $(k - c)M(M + 1)q \le (K + 1)\,\frac{q^2}{2}$. Hence the net coefficient is at least $\frac{K + 1}{2} q^2 \ge \frac{M}{4} q^2$. Multiplying by $4$ and cancelling $M > 0$ yields \eqref{eq:quarter-slack}.
+\end{proof}
+
+Applying Lemma~\ref{lem:quarter-slack} on the critical diagonal $k = r + 1$ ($r \ge 3$) yields a zero-loss upgrade: the \emph{exact same} critical-diagonal pseudo-distribution \code{UniversalCriticalLasserre.critMoment} at the \emph{exact same} denominator $q = \mathrm{critDenom}(r, \Delta_2, T_2)$ automatically satisfies all Order-$(r - 1)$ hyperedge localizing PSD matrices.
+
+\begin{theorem}[All-Order Critical-Diagonal Full-Localizing Barrier with Zero Density Loss]\label{thm:crit-loc}
+Let $r \ge 3$ and let $H$ be any $(r + 1)$-uniform hypergraph on $[N]$ with bounded pair-codegree $\Delta_2$ and bounded twin-completion multiplicity $T_2$. Let $q = \mathrm{critDenom}(r, \Delta_2, T_2)$ and $D = 2(q - 1)\,q^{2r}$. Then (\code{critical_diagonal_full_loc_barrier}, \code{lasserre_critical_diagonal_full_loc_all_r}) the exact nonnegative pseudo-distribution $\mu = \mathrm{critMoment}(N, r, q, H)$ satisfies full \code{FeasibleHyperLocLasserre}~$(r + 1)\;r\;N\;E\;D\;\mu$ with
+\[
+  L_r(H) \;\ge\; L_r^{\mathrm{loc}+}(H) \;\ge\; \frac{N}{\mathrm{critDenom}(r, \Delta_2, T_2)}.
+\]
+In particular, since $H_{r+1}(N)$ satisfies $\Delta_2 = \binom{r+1}{2}$ and exact head-gap twin rigidity $T_2 = 1$ for every $r \ge 3$, every $N \in \N$ satisfies full \code{FeasibleLocLasserre}~$(r + 1)\;r\;N\;D\;\mu$:
+\[
+  L_r^{\mathrm{loc}+}\bigl(H_{r+1}(N)\bigr) \;\ge\; \frac{N}{\mathrm{critDenom}\bigl(r, \binom{r+1}{2}, 1\bigr)} \;=\; \Omega_r(N).
+\]
+Explicitly, full-localizing linear blindness holds unconditionally for Degree-$8$ $H_5$ (\codesm{lasserre4_H5_full_loc_all_N}), Degree-$10$ $H_6$ (\codesm{lasserre5_H6_full_loc_all_N}), and Degree-$12$ $H_7$ (\codesm{lasserre6_H7_full_loc_all_N}).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Because $\mathrm{critMoment}$ sets $\mu(S) = 2(q - 1)\mu_{\mathrm{Bern}}(S)$ on every set of size $|S| \le 2r - 1$ (since the lift correction vanishes on all $|S| < 2r$ by \codesm{lift2r_eq_zero_of_len_lt_2r}), the Order-$(r - 1)$ localizing matrix depends only on sets of size $|I \cup J \cup \{u\}| \le 2(r - 1) + 1 = 2r - 1$ and never touches the degree-$2r$ pair-completion lift. Furthermore, for $m = r - 1$ and $k = r + 1$, every row $A$ has $|A| \le r - 1 < k - 1 = r$, so the hypothesis $U_A = 0$ on $|A \cap P| \ge k - 1$ holds \emph{vacuously}. Finally, on $M_{r-1}$ the maximum support size is $2(r - 1) + 1 = 2r - 1$, leaving an extra $q^4$ margin ($2(r + 1) - (2r - 2) = 4$) in both $\Delta(A, B)$ and $\Delta_u(A, B)$ whose row supports lie inside the bounded critical neighbor pool (\codesm{deltaShiftInt_row_support_le_crit}), which $\mathrm{critDenom}(r, \Delta_2, T_2)$ already dominates with zero density loss.
+\end{proof}
+
+\section{Link 3: Universal Super-Critical Full-Localizing Lasserre Barriers \texorpdfstring{$L_k^{\mathrm{loc}+}(H_k(N)) = \Omega_k(N^{1 - 1/k})$}{Lk(Hk(N)) = Omega(N(1 - 1/k))}}\label{sec:link3}
+
+Crossing from the critical diagonal $k = r + 1$ onto the \emph{super-critical diagonal} $r = k$ ($k \ge 3$) requires overcoming three simultaneous structural obstructions that defeated all prior constant-density constructions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \emph{Zero-row degeneracy:} Every $k$-AP $e \in H_k(N)$ is itself a row of $M_k(\mu)$ with $\mu(e \cup J) = 0$ for all $J$, and every $(k - 1)$-subset $I \subset e$ is a row of $M_{k-1}((k - 1 - \sum_{u \in e} x_u)\mu)$ whose entire row vanishes identically.
+  \item \emph{Unbounded $\Theta(N)$ row degrees:} Pairs $(A, B)$ with $|B \setminus A| = k$ (or $|B \setminus A| = k - 1$ and $|A \setminus B| = 1$) can form $k$-APs using $k - 1$ vertices of $B$ and $1$ vertex of $A$, giving $\Theta(N)$ nonzero M\"obius entries per row instead of $O(1)$.
+  \item \emph{$k = 3$ twin completion:} Head-gap twin rigidity $T_2 = 1$ holds only for $k \ge 4$; at $k = 3$, two distinct vertices $u < v$ can share up to three $2$-element twins $J = \{j_0, j_1\}$ forming $3$-APs with both $u$ and $v$.
+\end{enumerate}
+
+We overcome all three obstructions uniformly for \emph{every} $k \ge 3$ and \emph{every} $N \in \N$ via five interlocked pure-integer lemmas in \code{LasserreSuperCriticalAllK.lean}.
+
+\begin{lemma}[Constructive Ceiling $k$-th Root and Complete All-$k \ge 3$ Twin Completion]\label{lem:twin-root}
+The following two arithmetic bounds hold (\code{ceilKthRoot_spec}, \code{kapTwinAllK_complete}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item For every $k \ge 1$ and $N \in \N$, the constructive integer function $t = \mathrm{ceilKthRoot}(k, N)$ satisfies $1 \le t$, $N \le t^k$, and $(1 \le N \implies (t - 1)^k < N)$ (proved choice-free in \code{[propext, Quot.sound]}).
+  \item For $k = 3$ and $u < v$, every $2$-element sorted pair $J = [j_0, j_1]$ with $u, v \notin J$ such that both $J \cup \{u\}$ and $J \cup \{v\}$ are $3$-APs belongs to the explicit $3$-candidate list
+  \[
+    \mathrm{kapTwin3}(u, v) \subseteq \Bigl\{
+      \Bigl[\frac{u + 2v}{3},\, \frac{4v - u}{3}\Bigr],\;
+      \Bigl[\frac{2u + v}{3},\, \frac{u + 2v}{3}\Bigr],\;
+      \Bigl[\frac{4u - v}{3},\, \frac{2u + v}{3}\Bigr]
+    \Bigr\},
+  \]
+  where the third branch requires the sharp non-strict inequality $v \le 4u$ (attained at the boundary $(u, v) = (1, 4)$, $J = [0, 2]$, where $[0, 1, 2]$ and $[0, 2, 4]$ are both $3$-APs). Combined with $T_2 = 1$ for $k \ge 4$, every $k \ge 3$ has twin multiplicity $T_2 \le 3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Sharp Intersection-Exponent Cancellation and Asymmetric Weighted AM--GM]\label{lem:asym-amgm}
+For every $q \ge 1$ and strictly sorted subsets $A, B \subseteq [N]$ (\code{abs_deltaInt_le_inter}, \code{abs_deltaShiftInt_le_inter}, \code{asymmetric_amgm_dom}),
+\begin{align}
+  |\Delta(A, B)| &\;\le\; 2^{|A| + |B|}\,q^{|A \cap B|}, \label{eq:delta-inter}\\
+  |\Delta_u(A, B)| &\;\le\; 2^{|A| + |B|}\,q^{\mathbf{1}_{u \in A \cup B} + 1 + |A \cap B|}. \label{eq:deltashift-inter}
+\end{align}
+Moreover, for any matrix $D$ on $\binom{[N]}{\le r}$ whose nonzero entries split into light ($\le M$ per row/column) and heavy ($\le N_1 M$ per row/column, $N_1 = \max(N, 1)$) regimes with weights $c_{\mathrm{row}}, c_{\mathrm{col}} \in \{1, N_1\}$, if every nonzero pair $(A, B)$ satisfies
+\[
+  (2 C N_1 M\, D(A, B))^2 \;\le\; c_{\mathrm{row}}(A, B)\,c_{\mathrm{col}}(A, B)\,S^2\,(q - 1)^{|A| + |B|},
+\]
+then $\bigl|C \sum_{A, B} U_A U_B D(A, B)\bigr| \le S \sum_A (q - 1)^{|A|} U_A^2$.
+\end{lemma}
+
+The central mechanism of \eqref{eq:delta-inter}--\eqref{eq:deltashift-inter} is \emph{exact cancellation}: writing $|A| + |B| = E + 2|A \cap B|$ where $E = |A \setminus B| + |B \setminus A|$, the squared factor $q^{2|A \cap B|}$ cancels identically against $(q - 1)^{2|A \cap B|}$, leaving pure excess budget $q^E$. On $H_k(N)$ with $q = \mathrm{supDenom}(k, N) = \mathrm{supConst}(k)\,\lceil N^{1/k}\rceil \ge \mathrm{supConst}(k)\,N_1^{1/k}$, our $3$-regime support classification (\codesm{deltaInt_supercritical_support}, \codesm{deltaShiftInt_supercritical_support}) pins every active pair $(A, B)$ into:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.5pt]
+  \item \textbf{Light--light ($c_{\mathrm{row}} = c_{\mathrm{col}} = N_1$, $N_1^2$ cancels completely):} $E \ge 2$, cleared by $q^2 \ge \mathrm{supConst}(k)^2$;
+  \item \textbf{One heavy ($c_{\mathrm{row}} c_{\mathrm{col}} = N_1$, one $N_1$ cancels):} $E \ge k$, cleared by $q^k \ge N_1\,\mathrm{supConst}(k)^k$;
+  \item \textbf{Heavy--heavy ($c_{\mathrm{row}} = c_{\mathrm{col}} = 1$):} $E = 2k$, cleared by $q^{2k} \ge N_1^2\,\mathrm{supConst}(k)^{2k}$.
+\end{itemize}
+For shifted $\Delta_u(A, B)$ in Order-$(k - 1)$ localizing matrices, when $u \in A \cup B$ the condition $u \in A$ prevents $(A, B)$ from being simultaneously row- and column-heavy, while when $u \notin A \cup B$ inequality \eqref{eq:deltashift-inter} gains an additional factor of $q^2$ (eliminating twin completion from localizing matrices completely).
+
+\begin{lemma}[Zero-Row Moment and Localizing Reductions]\label{lem:zero-row}
+Let $\mu$ denote the pure-Bernoulli moment $\mathrm{bernoulliMoment}(k, 1, q, \mathrm{hasKAPBool}_k)$ on $[N]$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item Zeroing $v'(I) = 0$ on every $k$-AP row $I$ leaves $v^{\mathsf{T}} M_k(\mu) v$ unchanged and forces $U_A(v') = 0$ on every $k$-AP $A$ via top-level M\"obius identity (\codesm{mobiusU_top_eq}, \codesm{supercritical_moment_psd}).
+  \item For every $k$-AP $e \subseteq [N]$, every $(k - 1)$-subset $I \subset e$, and every $|J| \le k - 1$, letting $w$ be the unique element of $e \setminus I$, we have $\mu(I \cup J \cup \{w\}) = 0$ and $\mu(I \cup J \cup \{u\}) = \mu(I \cup J)$ for all $u \in I$, hence (\codesm{loc_zero_row_of_subset_edge})
+  \[
+    (k - 1)\,\mu(I \cup J) - \sum_{u \in e} \mu(I \cup J \cup \{u\}) \;=\; 0.
+  \]
+  Thus zeroing $v_{\mathrm{loc}}(I) = 0$ on all $k$ subsets $I \subset e$ of size $k - 1$ leaves the Order-$(k - 1)$ localizing quadratic form unchanged and enforces $U_A(v_{\mathrm{loc}}) = 0$ on all $|A \cap e| \ge k - 1$, activating Lemma~\ref{lem:quarter-slack}.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Universal Super-Critical Full-Localizing Lasserre Barrier]\label{thm:supercrit}
+For every $k \ge 3$ and every $N \in \N$, setting $q = \mathrm{supDenom}(k, N) = \mathrm{supConst}(k)\,\lceil N^{1/k} \rceil$ and $D = q^{2k}$, there exists a nonnegative integer pseudo-distribution $\mu$ satisfying full \code{FeasibleLocLasserre}~$k\;k\;N\;D\;\mu$ with $q \cdot \mathrm{sumObj}(N, \mu) = N \cdot D$ (\codesm{lasserre_supercritical_full_loc_all_k}), proving unconditionally
+\[
+  L_k\bigl(H_k(N)\bigr) \;\ge\; L_k^{\mathrm{loc}+}\bigl(H_k(N)\bigr) \;\ge\; \frac{N}{\mathrm{supConst}(k)\,\lceil N^{1/k} \rceil} \;=\; \Omega_k\!\bigl(N^{1 - 1/k}\bigr).
+\]
+In particular, full-localizing polynomial blindness holds unconditionally at Degree-$6$ $L_3^{\mathrm{loc}+}(H_3(N)) = \Omega(N^{2/3})$ (\codesm{lasserre3_H3_full_loc_N23}), Degree-$8$ $L_4^{\mathrm{loc}+}(H_4(N)) = \Omega(N^{3/4})$ (\codesm{lasserre4_H4_full_loc_N34}), Degree-$10$ $L_5^{\mathrm{loc}+}(H_5(N)) = \Omega(N^{4/5})$ (\codesm{lasserre5_H5_full_loc_N45}), and Degree-$12$ $L_6^{\mathrm{loc}+}(H_6(N)) = \Omega(N^{5/6})$ (\codesm{lasserre6_H6_full_loc_N56}).
+\end{theorem}
+
+Independent dense high-precision C++20 Jacobi eigenspectra corroborate Lemma~\ref{lem:zero-row} and Theorem~\ref{thm:supercrit} sharply: on $H_3(9)$ ($q = 20$), the $130 \times 130$ super-critical matrix $M_3(\mu)$ has \emph{exactly $16$ zero eigenvalues} (matching the $16$ three-term progressions in $[9]$) with $\lambda_{\min}^+ = 7.616 \times 10^{-5} > 0$; its $46 \times 46$ localizing matrix $M_2((2 - x_0 - x_2 - x_4)\mu)$ has \emph{exactly $3$ zero eigenvalues} (the three $2$-subsets of $\{0, 2, 4\}$) with $\lambda_{\min}^+ = 1.867 \times 10^{-3} > 0$; and on $H_4(8)$ ($q = 30$), the $93 \times 93$ critical-diagonal localizing matrix $M_3((3 - x_0 - x_2 - x_4 - x_6)\mu)$ has \emph{exactly $4$ zero eigenvalues} with $\lambda_{\min}^+ = 2.925 \times 10^{-5} > 0$.
+
+\section{Link 4: Complete Two-Dimensional Full-Localizing Lasserre Phase Diagram}\label{sec:link4}
+
+To close the single remaining corner $(r = 2, k = 3)$ inside the exact unified list-based predicate \code{LasserreLocalizingExact.FeasibleLocLasserre}, we construct a canonical isomorphism between the specialized Order-$2$ structures \code{Supp4}/\code{Row1}/\code{Row2} of \code{Lasserre2LocalizingH3.mu10} and sorted lists \code{rowsUpTo}~$N\;1$ and \code{rowsUpTo}~$N\;2$ (\codesm{lasserre2_H3_full_loc_unified} in \code{Lasserre2DPhaseDiagramMaster.lean}), proving \code{FeasibleLocLasserre}~$3\;2\;N\;60000\;\mathrm{mu10List}$ with $10 \cdot \mathrm{sumObj}(N, \mathrm{mu10List}) = 60{,}000\,N$ for every $N \in \N$. Combining this bridge with \code{SubKrawtchoukUniversalLoc} (Regime~I: $k \ge r + 2$), Theorem~\ref{thm:crit-loc} (Regime~II: $k = r + 1$, $r \ge 3$), and Theorem~\ref{thm:supercrit} (Regime~III: $k = r \ge 3$) closes $100\%$ of the two-dimensional full-localizing region $\{2 \le r \le k,\; k \ge 3\}$ in one theorem.
+
+\begin{theorem}[Complete 2D Full-Localizing Lasserre Phase Diagram]\label{thm:2d-phase}
+Define the unified denominator $\mathrm{phaseDenom}(r, k, N)$ by
+\[
+  \mathrm{phaseDenom}(r, k, N) \;=\;
+  \begin{cases}
+    \mathrm{universalLocDenom}\bigl(r, k, \binom{k}{2}\bigr), & \text{if } k \ge r + 2 \text{ (Regime I)},\\
+    10, & \text{if } (r, k) = (2, 3) \text{ (Regime II, } r = 2\text{)},\\
+    \mathrm{critDenom}\bigl(r, \binom{r+1}{2}, 1\bigr), & \text{if } k = r + 1,\; r \ge 3 \text{ (Regime II, } r \ge 3\text{)},\\
+    \mathrm{supConst}(k)\,\lceil N^{1/k}\rceil, & \text{if } k = r \ge 3 \text{ (Regime III)}.
+  \end{cases}
+\]
+Then (\codesm{lasserre_complete_2d_full_loc_phase_diagram}) for \emph{every} integer pair $(r, k)$ with $2 \le r \le k$ and $k \ge 3$, and \emph{every} $N \in \N$, we have $\mathrm{phaseDenom}(r, k, N) \ge 2$ and there exist $D > 0$ and a nonnegative integer pseudo-distribution $\mu$ satisfying full \code{FeasibleLocLasserre}~$k\;r\;N\;D\;\mu$ with
+\[
+  \mathrm{phaseDenom}(r, k, N) \cdot \mathrm{sumObj}(N, \mu) \;=\; N \cdot D.
+\]
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Two-dimensional full-localizing Lasserre phase diagram $L_r^{\mathrm{loc}+}(H_k(N))$ for all $2 \le r \le k$, $k \ge 3$ (Theorem~\ref{thm:2d-phase}).}
+\label{tab:2d-phase}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Order $r$ & $k = 3$ & $k = 4$ & $k = 5$ & $k = 6$ & General $k \ge r$ \\
+\midrule
+$r = 2$ (Deg.\ $4$) & $\mathbf{N/10}$ (II) & $\Omega(N)$ (I) & $\Omega(N)$ (I) & $\Omega(N)$ (I) & $\Omega_{2,k}(N)$ \\
+$r = 3$ (Deg.\ $6$) & $\mathbf{\Omega(N^{2/3})}$ (III) & $\Omega(N)$ (II) & $\Omega(N)$ (I) & $\Omega(N)$ (I) & II/I for $k \ge 4$ \\
+$r = 4$ (Deg.\ $8$) & open ($r > k$) & $\mathbf{\Omega(N^{3/4})}$ (III) & $\mathbf{\Omega(N)}$ (II) & $\Omega(N)$ (I) & II/I for $k \ge 5$ \\
+$r = 5$ (Deg.\ $10$) & open ($r > k$) & open ($r > k$) & $\mathbf{\Omega(N^{4/5})}$ (III) & $\mathbf{\Omega(N)}$ (II) & II/I for $k \ge 6$ \\
+$r = 6$ (Deg.\ $12$) & open ($r > k$) & open ($r > k$) & open ($r > k$) & $\mathbf{\Omega(N^{5/6})}$ (III) & $\Omega(N)$ at $k = 7$ (II) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, \codesm{Lasserre2DPhaseDiagramMaster.ag27_unified_four_link_master} bundles Theorems~\ref{thm:wh-folded}, \ref{thm:z4-collapse}, \ref{thm:z4-n5}, \ref{thm:crit-loc}, \ref{thm:supercrit}, and \ref{thm:2d-phase} into a single audited theorem checked simultaneously by all six independent Lean~4.35.0 kernels.
+
+\section{Claims Ledger, Multi-Kernel Audit, Limitations, and Disclosure}\label{sec:audit}
+
+\subsection{Claims Ledger and Independent Multi-Kernel Certification}
+
+Table~\ref{tab:claims} summarizes every flagship claim together with its verification status, Lean~4.35.0 theorem identifier, and six-kernel audit metrics. All four main modules and the standalone zero-import Palomar package (\code{lean/palomar_ag27_spectral_sos/}, zero imports in \code{Challenge.lean}) were independently checked by \code{lean -DwarningAsError=true}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin} (with \code{unpermitted_axiom_hard_error=true}), with $38/38$ audited theorems strictly inside \code{[propext, Classical.choice, Quot.sound]} and zero stack overflows. Two live mathematical negative tamper tests---attempting to cast \code{upper_Z4Pow5_488} as \code{UpperBound 427} and asserting \code{ceilKthRoot 3 28 = 3} by \code{rfl}---both exited non-zero with verified \code{Type mismatch} rejections. All numerical and spectral quantities were independently cross-verified in Python~3.12 exact \code{Fraction}, Safe Rust (\code{#![forbid(unsafe_code)]}), Zig~0.17 with inline x86-64 \code{popcntq} assembly, C++20/OpenMP with dense Jacobi eigenspectra, ISO~C11, and compiled Eshkol automatic differentiation (\code{lab/ag27_spectral_sos/}, regression test \code{lab/tests/test_ag27_spectral_sos.py}, $5/5$ passing).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Claims Ledger and 6-kernel Lean~4.35.0 certification summary (\texttt{con-leche} / \texttt{nanoda\_bin} declaration counts).}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{1.90in}l>{\raggedright\arraybackslash}p{1.55in}r@{}}
+\toprule
+ID & Claim summary & Status & Primary Lean symbol & Decls (6/6) \\
+\midrule
+\code{AG27B1} & Walsh--Hoffman $\Omega(4^n/n)$ collapse ($\forall n \ge 6$), $1{,}958$/$7{,}488$/$477{,}332$, $\square_7 \in [22, 26]$, $\Z_4^5 \in [428, 488]$ & \texttt{proof-checked} & \codesm{z4Pow_macroscopic_collapse_all_ge_6} & $3{,}691$ / $4{,}005$ \\
+\code{AG27B2} & All-order critical-diagonal full-localizing $L_r^{\mathrm{loc}+}(H_{r+1}(N)) = \Omega_r(N)$ ($\forall r \ge 3$, zero loss) & \texttt{proof-checked} & \codesm{lasserre_critical_diagonal_full_loc_all_r} & $4{,}253$ / $4{,}633$ \\
+\code{AG27B3} & Universal super-critical full-localizing $L_k^{\mathrm{loc}+}(H_k(N)) = \Omega_k(N^{1-1/k})$ ($\forall k \ge 3, N$) & \texttt{proof-checked} & \codesm{lasserre_supercritical_full_loc_all_k} & $4{,}132$ / $4{,}509$ \\
+\code{AG27B4} & Complete 2D full-localizing phase diagram ($\forall\, 2 \le r \le k, k \ge 3$) and $4$-link master & \texttt{proof-checked} & \codesm{lasserre_complete_2d_full_loc_phase_diagram} & $9{,}030$ / $9{,}458$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations and Open Problems}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Erd\H{o}s Problem \#142 remains open:} Links~2--4 prove lower-bound barriers against constant-order Lasserre SDP relaxations; they do not improve asymptotic upper or lower bounds on $r_k(N)$.
+  \item \textbf{Strictly super-critical regime $r > k$:} Whether $L_r^{\mathrm{loc}+}(H_k(N))$ exhibits a sharp phase transition at $r = k + 1$ (e.g., Degree-$8$ $L_4^{\mathrm{loc}+}(H_3(N))$) or continues to satisfy polynomial lower bounds remains open.
+  \item \textbf{Exact gap closure for $(\Z/4\Z)^5$ and $\square_7$:} Closing the residual interval $428 \le \alpha_4((\Z/4\Z)^5) \le 488$ and formalizing the computationally observed exact value $\alpha(\square_7) = 22$ (tightening Hoffman's spectral bound $26$) in Lean~4 remain open.
+  \item \textbf{Quantitative constant sharpening on $L_k^{\mathrm{loc}+}(H_k(N))$:} The universal constant $\mathrm{supConst}(k)$ is chosen for uniform all-$k$ clarity rather than small-$N$ sharpness; optimizing the constant and determining whether $N^{1 - 1/k}$ is the exact optimal exponent for $L_k^{\mathrm{loc}+}(H_k(N))$ remain open.
+\end{enumerate}
+
+\subsection{CRediT Authorship and AI-Contribution Disclosure}
+
+Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}) conceived the problem selection, mathematical architecture, verification standards, and final manuscript review, and takes full responsibility for all claims and code. AI coding and proof-engineering assistants assisted in drafting Lean~4 tactic proofs, multi-language cross-verifiers, and manuscript typesetting; every mathematical theorem claimed as \texttt{proof-checked} was mechanically verified from scratch by six independent Lean~4.35.0 typechecking kernels with zero \code{sorry} and zero unverified axioms, and every numerical witness was independently re-checked across six compiled/exact programming languages.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

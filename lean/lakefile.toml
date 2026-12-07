@@ -1006,3 +1006,18 @@ name = "CutoffUniversalCompositeLaws"
 
 [[lean_lib]]
 name = "VerifyAG26UnifiedAxioms"
+
+[[lean_lib]]
+name = "Z4WalshHoffmanCollapse"
+
+[[lean_lib]]
+name = "LasserreLocalizingCriticalAllR"
+
+[[lean_lib]]
+name = "LasserreSuperCriticalAllK"
+
+[[lean_lib]]
+name = "Lasserre2DPhaseDiagramMaster"
+
+[[lean_lib]]
+name = "VerifyAG27Axioms"

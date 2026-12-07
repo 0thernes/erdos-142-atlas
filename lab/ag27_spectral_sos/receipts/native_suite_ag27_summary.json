@@ -1,0 +1,37 @@
+{
+  "python_exact": {
+    "exit": 0,
+    "time_s": 3.901,
+    "stdout": "=== PYTHON 3.12 EXACT ARBITRARY-PRECISION AG27 AUDIT: PASS ===\n  Link 1: (Z/4Z)^5 428 witness 4-AP-free (1024x1023 exhaustive), hist={16: 23, 8: 6, 4: 3}\n          Folded 7-cube alpha >= 22, Hoffman <= 26, eigs=[-5, -1, 3, 7]\n          Macroscopic collapse: n=6->1958, n=7->7488, n=10->477332\n  Links 2-4: ceilKthRoot=1005 cases, kapTwin3=1560 twins, Mobius rank-1 & zero-row localizing exact PASS!"
+  },
+  "safe_rust": {
+    "exit": 0,
+    "time_s": 0.144,
+    "stdout": "=== SAFE RUST (#![forbid(unsafe_code)]) AG27 BIT-EXACT AUDIT: PASS ===\n  (Z/4Z)^5 428 witness: card=428, fibers=(23x16, 6x8, 3x4), exhaustive_pairs=1047552\n  Folded 7-cube Q_7: card=22, Parseval=1408, weighted=0, min_eig=-5, Hoffman<=26\n  Macroscopic collapse: n=6->1958, n=7->7488, n=10->477332\n  kapTwin3 (0<=u<v<80): 2814 twins 100% matched; Shifted-Bernoulli Mobius i128 exact (5/5); ceilKthRoot (2505/2505) PASS!"
+  },
+  "zig_asm": {
+    "exit": 0,
+    "time_s": 0.05,
+    "stdout": "=== ZIG 0.17 (-OReleaseSafe) + x86-64 popcntq ASM AG27 AUDIT: PASS ===\n  (Z/4Z)^5 428 witness: card=428, fibers=(23x16, 6x8, 3x4), 0 4-APs\n  Folded 7-cube Q_7: card=22, Parseval=1408, weighted=0, min_eig=-5, Hoffman<=26\n  Macroscopic collapse: n=6->1958, n=7->7488, n=10->477332; ceilKthRoot 2505/2505 PASS"
+  },
+  "cpp20_openmp_jacobi": {
+    "exit": 0,
+    "time_s": 0.084,
+    "stdout": "=== C++20/OPENMP + x86-64 ASM + JACOBI SPECTRAL AG27 AUDIT: PASS ===\n  (Z/4Z)^5 428 witness: card=428, OpenMP 4-AP violations=0\n  H_3(9) Super-Critical M_3 (130x130, q=20): zero_eigs=16 (exact #3-APs=16), min_pos_eig=7.616293e-05, min_eig=0.000000e+00\n  H_3(9) Super-Critical Loc M_2(e=[0,2,4]) (46x46): zero_eigs=3 (exact #kill_rows=3), min_pos_eig=1.867295e-03, min_eig=0.000000e+00\n  H_4(8) Critical-Diag Loc M_3(e=[0,2,4,6]) (93x93, q=30): zero_eigs=4 (exact #kill_rows=4), min_pos_eig=2.925488e-05, min_eig=0.000000e+00"
+  },
+  "iso_c11_asm": {
+    "exit": 0,
+    "time_s": 0.049,
+    "stdout": "=== ISO C11 + x86-64 popcntq ASM AG27 AUDIT: PASS ===\n  (Z/4Z)^5 428 witness verified (card=428, 0 4-APs); Folded 7-cube Q_7 (card=22, Parseval=1408, weighted=0)\n  Macroscopic collapse: n=6->1958, n=7->7488, n=10->477332"
+  },
+  "eshkol_ad": {
+    "exit": 0,
+    "time_s": 0.078,
+    "stdout": "=== ESHKOL v1.3.6-EVOLVE EXACT HIGHER-ORDER AD AUDIT (AG27 / PAPER 19) ===\n--- PART 1: WALSH-HOFFMAN FOLDED-CUBE SPECTRAL RATIO rho(r) = (2r-1)/(4r) ---\nr=3 (folded 7-cube): rho=0.4166666666666667 d_rho/dr=0.027777777777777773 d2_rho/dr2=-0.018518518518518514 exact_1/(4r^2)=0.027777777777777776\n--- PART 2: MACROSCOPIC (Z/4Z)^n DEFICIT FRACTION delta(n) ---\nn=6:  delta=0.019531249999999972 d/dn=0.02273985917635069 d2/dn2=-0.015567031999295806\nn=7:  delta=0.035714285714285705 d/dn=0.010724644203671517\nn=10: delta=0.044091796875 d/dn=-0.0013881440992307918\n--- PART 3: SUPER-CRITICAL LASSERRE EXPONENT alpha(k) = 1 - 1/k ---\nk=3 (L_3(H_3)): alpha=0.6666666666666667 alpha'=0.1111111111111111 alpha''=-0.07407407407407407\nk=4 (L_4(H_4)): alpha=0.75 alpha'=0.0625 alpha''=-0.03125\nk=5 (L_5(H_5)): alpha=0.8 alpha'=0.04 alpha''=-0.016\nk=6 (L_6(H_6)): alpha=0.8333333333333334 alpha'=0.027777777777777776 alpha''=-0.009259259259259259\nRESULT: ESHKOL AOT HIGHER-ORDER AD AUDIT PASS"
+  },
+  "moonlab_qgtl_qrng_quarantined": {
+    "exit": 0,
+    "time_s": 0.086,
+    "stdout": "=== PART 1: MOONLAB (libquantumsim.dll) + QGTL ON AG27 SPECTRAL & SUPER-CRITICAL HYPERGRAPHS ===\nsystem    ,N ,edges,alpha,deg ,moonlab_trace,moonlab_purity,moonlab_S2_bits,max_diag_err,qgtl_peak_gbb,peak_beta\nQ_7(W025) , 6,  7,22,  22,1.000000000000,0.342975206612,1.54382381,2.776e-17,0.000000,0.00\nH_3(12)   ,12, 30, 6,  25,1.000000000000,0.232000000000,2.10780329,2.776e-17,2.653901,0.05\nH_4(12)   ,12, 18, 8,  32,1.000000000000,0.132812500000,2.91253716,1.388e-17,0.682740,0.05\n\n=== PART 2: PRE-REGISTERED TSOTCHKE QUANTUM_RNG vs SPLITMIX64 HONEST NULL RCT ((Z/4Z)^5 AFFINE FIBERS) ===\nQRNG_TRIALS=80 mean=356.30 sd=10.31 best=380/1024\nPRNG_TRIALS=80 mean=357.25 sd=10.07 best=380/1024\nDIFF_MEAN=-0.95 (honest null RCT: zero quantum-advantage claim; deterministic MILP witness=428)\nMOONLAB_QGTL_QRNG_AG27_ALL_PASS"
+  }
+}

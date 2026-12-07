@@ -1,0 +1,14 @@
+{
+  "package": "palomar-ag27-spectral-sos",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorems": [
+    "PalomarAG27SpectralSoS.solve_Target_Walsh_Hoffman_Folded_Cube",
+    "PalomarAG27SpectralSoS.solve_Target_Z4Pow5_428_Witness_And_Projective",
+    "PalomarAG27SpectralSoS.solve_Target_SuperCritical_CeilRoot_And_Twin3",
+    "PalomarAG27SpectralSoS.solve_Target_Localizing_ZeroRow_And_Phase_Regimes",
+    "PalomarAG27SpectralSoS.nonvacuity_witnesses",
+    "PalomarAG27SpectralSoS.adversarial_checks"
+  ]
+}
