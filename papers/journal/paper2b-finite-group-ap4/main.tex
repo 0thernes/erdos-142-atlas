@@ -269,6 +269,15 @@ In \code{SabatiniNilpotentBridge.lean} (formalizing~\cite[Lemmas~2.1 and~3.2]{Sa
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Zero-LRAT $16$-Orbit Classification of Central-$N_8$ Order-$64$ Groups]\label{thm:o64-16orbits}
+In six-kernel zero-Mathlib Lean~4.35.0 (\codesm{Order64OrbitTables.lean} and \codesm{Order64Exponent4Classification.lean}, $2{,}926$ verified declarations across all six kernels including \code{nanoda_bin} in $22.25\,\mathrm{s}$, with zero SAT/LRAT proof imports, cross-verified in Safe Rust, Zig, NASM x86-64/C11, and Python in \codesm{lab/v022_frontier_chain/}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(35-Gap Impossibility, \codesm{centralN8_no_35_gap}):} Across all $126$ $\mathbb{F}_2^3$-hyperplane configurations of a central-$N_8$ exponent-$4$ group $G$ of order~$64$, no group attains $\alpha_4(G) = 35$: every valid group satisfies $\alpha_4(G) \in \{34, 36\}$.
+  \item \textup{(Exhaustive $16$-Orbit Classification, \codesm{all_102942_centralN8_complete_classification}):} All $102{,}942$ valid order-$64$ exponent-$4$ central-$N_8$ extensions (out of $2^{18} = 262{,}144$ bilinear cocycles) partition into exactly $16$ pairwise-distinct $\mathrm{GL}(3,2) \times \mathrm{GL}(3,2)$ orbits (\codesm{orbits16_invariants_distinct}): exactly $14$ orbits attain $\alpha_4 = 36$, and exactly $2$ rank-$2$ commutator orbits (Orbit~\#7 and Orbit~\#11 $\cong \mathrm{Twist}_2$) drop to $\alpha_4 = 34$ (\codesm{orbit7_exact_34}, \codesm{orbit11_exact_34}).
+  \item \textup{(Refutation of Commutator-Rank Monotonicity \& Zero-LRAT $\mathrm{Twist}_2 = 34$, \codesm{commutator_rank_nonmonotonicity_paradox}, \codesm{twist2_exact_34_pure_algebraic}):} Every one of the $4$ maximal commutator-rank-$3$ orbits ($\#13$--$\#16$) rebounds to $\alpha_4 = 36$ (\codesm{orbit13_exact_36}, \codesm{orbit16_exact_36}), refuting naive commutator-rank monotonicity and supplying an independent pure-algebraic proof of $\alpha_4(\mathrm{Twist}_2) = 34$ without LRAT search.
+\end{enumerate}
+\end{theorem}
+
 \clearpage
 \section{Claims Ledger, Notation, Limitations, and Disclosure}\label{sec:ledger}
 
@@ -294,6 +303,7 @@ Thm.~\ref{thm:o16} & All $14$ order-$16$ groups ($91$ non-iso) & \texttt{proof-c
 Thm.~\ref{thm:o32} & Order-$32$ splittings ($Q_{32} = 8 < 9$, etc.) & \texttt{proof-checked} & \codesm{NonAbelianOrder32Splitting} \\
 Thm.~\ref{thm:z4-collapse} & $\alpha_4((\Z/4\Z)^n) \le 2^{2n-1}+n+1$; $128 \le \alpha_4(\Z_4^4) \le 133$ & \texttt{proof-checked} & \codesm{Z4SurplusCollapse} (exact $128$ Pareto-MILP) \\
 Thm.~\ref{thm:sabatini} & Sabatini transfer, $\alpha_3(\mathrm{Heis}(3))=9$, $\mathrm{Twist}_2$ $H_0$ & \texttt{proof-checked} & \codesm{SabatiniNilpotentBridge} \\
+Thm.~\ref{thm:o64-16orbits} & All $102{,}942$ central-$N_8$ groups ($16$ orbits, zero LRAT, rank-3 bounce) & \texttt{proof-checked} & \codesm{Order64Exponent4Classification} ($6/6$ kernels) \\
 \bottomrule
 \end{tabular}}
 \end{table}

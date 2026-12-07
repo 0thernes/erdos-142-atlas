@@ -1,0 +1,184 @@
+{
+  "release": "v0.22.0",
+  "erdos_142_status": "OPEN ($10,000 prize)",
+  "links": {
+    "link1_critical_lasserre": {
+      "module": "CriticalLasserreLinearBarrier.lean",
+      "palomar_package": "lean/palomar_critical_lasserre/",
+      "halfplane": "all r >= 1, k >= max(3, r + 1), all N : Nat",
+      "subdiagonal_obstruction": "L_3(H_3) unbounded degree at (r, k) = (3, 3)"
+    },
+    "link2_order64_classification": {
+      "module": "Order64Exponent4Classification.lean",
+      "total_cocycles": 262144,
+      "valid_cocycles": 102942,
+      "orbits": 16,
+      "alpha4_36_orbits": 14,
+      "alpha4_34_orbits": 2,
+      "obstructed_orbit_ids": [
+        7,
+        11
+      ],
+      "rank3_bounce_back": "4/4 (100% at alpha_4 = 36)",
+      "no_35_gap_proved": true,
+      "twist2_pure_algebraic_zero_lrat": true
+    },
+    "link3_rook_folner_ext": {
+      "module": "RookFolnerExactExt.lean",
+      "rook_r2_exact_table": {
+        "SA2_H3": {
+          "num": 6,
+          "den": 13,
+          "decimal": 0.46153846
+        },
+        "SA2_H4": {
+          "num": 21,
+          "den": 34,
+          "decimal": 0.61764706
+        },
+        "SA2_H5": {
+          "num": 52,
+          "den": 73,
+          "decimal": 0.71232877
+        },
+        "SA2_H6": {
+          "num": 105,
+          "den": 136,
+          "decimal": 0.77205882
+        },
+        "SA2_H7": {
+          "num": 186,
+          "den": 229,
+          "decimal": 0.81222707
+        },
+        "SA2_H8": {
+          "num": 301,
+          "den": 358,
+          "decimal": 0.84078212
+        }
+      },
+      "sa3_H3_window": {
+        "lower": "8/21",
+        "upper_m8": "46/117",
+        "upper_m10": "848/2177",
+        "gap_reduction_vs_8_19_pct": 78.617,
+        "gap_reduction_vs_24_61_pct": 31.35
+      },
+      "exact_cyclic_closures": {
+        "SA3_Z11_k3": "8/21 (3 templates)",
+        "SA3_Z13_k3": "8/21 (7 templates)",
+        "SA2_Z11_k7": "186/229 (4 templates, exact zero higher orbits)"
+      }
+    },
+    "link4_ae_k4_unconditional": {
+      "module": "AvoiderEnforcerK4Unconditional.lean",
+      "shards": 8,
+      "internal_dag_nodes": 31729,
+      "unconditional_af": "EnforcerWins N 4 true 0 0 <-> (N = 11 \\/ N = 13 \\/ 15 <= N)",
+      "unconditional_ef": "EnforcerWins N 4 false 0 0 <-> (N = 12 \\/ N = 14 \\/ 16 <= N)"
+    }
+  },
+  "native_receipts": {
+    "eshkol_ad": {
+      "file": "eshkol_v022_receipt.txt",
+      "exists": true,
+      "marker": "ESHKOL_V022_FRONTIER_AD_PASS",
+      "pass": true,
+      "sha256": "3af589d1508595e912dd13f94d83709cdfa0f5f86fcbf24712aadce17cd867cb"
+    },
+    "asm_c11": {
+      "file": "asm_c11_v022_receipt.txt",
+      "exists": true,
+      "marker": "V022_ASM_C11_VERIFIER_PASS",
+      "pass": true,
+      "sha256": "2474192dfe82634e0f5f21bb903437dbad8c948eb79488ba3646dd01437573f6"
+    },
+    "safe_rust": {
+      "file": "rust_v022_receipt.txt",
+      "exists": true,
+      "marker": "V022_SAFE_RUST_VERIFIER_PASS",
+      "pass": true,
+      "sha256": "a578ea1e89a3cdb647142b163caef3f322e3d840a0ddf60ac328c9bba500f1df"
+    },
+    "zig_releasesafe": {
+      "file": "zig_v022_receipt.txt",
+      "exists": true,
+      "marker": "V022_ZIG_VERIFIER_PASS",
+      "pass": true,
+      "sha256": "e2de70c8df7c523d5923377757c9ba3c94b9c6cea501e4215f65069be2f3bb0b"
+    },
+    "cpp20": {
+      "file": "cpp_v022_receipt.txt",
+      "exists": true,
+      "marker": "V022_CPP20_VERIFIER_PASS",
+      "pass": true,
+      "sha256": "c120e3ac53b0121081056dcc0625f18896ff5a940d6ff88e130e4e761750e2b3"
+    },
+    "moonlab_qgtl_qrng_quarantined": {
+      "file": "moonlab_qgtl_qrng_v022_receipt.txt",
+      "exists": true,
+      "marker": "MOONLAB_QGTL_QRNG_V022_PASS",
+      "pass": true,
+      "sha256": "8617c2d8d6c8887abd3521d22e4e63b4d5a82e9ea21d6eba8ae69ced66935a09"
+    }
+  },
+  "lean_files": {
+    "CriticalLasserreLinearBarrier.lean": {
+      "bytes": 172490,
+      "sha256": "b2249db016249c6d49922708080f13e2fde09df4058ea2ad4675ba319a9d72bc"
+    },
+    "Order64OrbitTables.lean": {
+      "bytes": 51574,
+      "sha256": "b1683e808d9ec2936faac0e576de52e348c63f753b9080d4c970d4827000af4e"
+    },
+    "Order64Exponent4Classification.lean": {
+      "bytes": 88018,
+      "sha256": "915f6ac686f9f714f31eccbfa479fdbdbe2cf01968ed8021ee218cadb2bb9ac8"
+    },
+    "RookFolnerExactExt.lean": {
+      "bytes": 117800,
+      "sha256": "b95e43e73324bc4cfc20891c87e41742f6e78d38547271b99beeb31dea2a725a"
+    },
+    "AvoiderEnforcerK4Unconditional.lean": {
+      "bytes": 4243,
+      "sha256": "e94905cb610bcd8b4d93b092903e5f05c70a1d1f4ef4c1a597219429f39861a3"
+    },
+    "VerifyV022Axioms.lean": {
+      "bytes": 2916,
+      "sha256": "f6dd0979fb06da01271997987b1cf76454b8a3b3137473ef7d3a72537f38714c"
+    },
+    "AvoiderEnforcerK4N16X0.lean": {
+      "bytes": 765192,
+      "sha256": "70ff301655635a1c8befa138d77903e48570de466f94761915eef222e552dac6"
+    },
+    "AvoiderEnforcerK4N16X1.lean": {
+      "bytes": 760535,
+      "sha256": "3447b3c5364943338b2a9b3ebc2c8be89722fe680cff315f035b00f34fdea3c6"
+    },
+    "AvoiderEnforcerK4N16X2.lean": {
+      "bytes": 759354,
+      "sha256": "0a10fd240e8d360a535870433414340174f4ba770f786c091e07a3c4d451ab16"
+    },
+    "AvoiderEnforcerK4N16X3.lean": {
+      "bytes": 692320,
+      "sha256": "6a768e69c344e94e0125e21a43d2624f179fa339cc6184b5d182895c9074ea87"
+    },
+    "AvoiderEnforcerK4N16X4.lean": {
+      "bytes": 521336,
+      "sha256": "506b9a9628e1162d0e72d23ee32ef76c5d00966474f4522de8cf26d96753b201"
+    },
+    "AvoiderEnforcerK4N16X5.lean": {
+      "bytes": 520341,
+      "sha256": "e5d069dd2434c91ea7480cfef0e6f0b066fab1a9b75162a301a9318a9bfdcb78"
+    },
+    "AvoiderEnforcerK4N16X6.lean": {
+      "bytes": 514923,
+      "sha256": "d2b9a6da4f180a5047f2d027d6faf8c3eadd3b673e7ee1140ee35ce00a0e002c"
+    },
+    "AvoiderEnforcerK4N16X7.lean": {
+      "bytes": 491873,
+      "sha256": "e050fed6a0ab8ec09cb0042c403bde86d8530bff574c11d67752370b3338c190"
+    }
+  },
+  "status": "ALL_V022_VERIFIERS_PASS"
+}

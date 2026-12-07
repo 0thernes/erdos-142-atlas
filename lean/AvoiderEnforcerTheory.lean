@@ -2264,6 +2264,44 @@ theorem checkEnfDAG_sound {N k : Nat} {aps : List Nat} {avFirst : Bool} {steps :
         rw [heq] at hVc
         exact enfCodeValid_elim (by decide) (by decide) hVc
 
+/-- General-root bottom-up Enforcer-win DAG verifier starting at arbitrary `(rootAv, rootEnf, rootTurn)`. -/
+def checkEnfDAGFrom (N k : Nat) (aps : List Nat) (rootAv rootEnf : Nat) (rootTurn : Bool)
+    (steps : List EnfStep) : Bool :=
+  Nat.blt rootAv 65536 && Nat.blt rootEnf 65536 &&
+  (aps == allAPMasks N k) &&
+  match checkEnfDAGAux N k aps steps 0 .empty with
+  | none => false
+  | some (n, tr) =>
+      if Nat.beq n 0 then false
+      else match tr.get (Nat.sub n 1) with
+           | some c => Nat.beq c (packState rootAv rootEnf rootTurn)
+           | none => false
+
+theorem checkEnfDAGFrom_sound {N k rootAv rootEnf : Nat} {aps : List Nat} {rootTurn : Bool}
+    {steps : List EnfStep}
+    (h : checkEnfDAGFrom N k aps rootAv rootEnf rootTurn steps = true) :
+    EnforcerWins N k rootTurn rootAv rootEnf := by
+  unfold checkEnfDAGFrom at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨⟨⟨hav, henf⟩, hapsB⟩, h⟩ := h
+  have haps : aps = allAPMasks N k := beq_iff_eq.mp hapsB
+  cases haux : checkEnfDAGAux N k aps steps 0 .empty with
+  | none => rw [haux] at h; exact Bool.noConfusion h
+  | some res =>
+    rcases res with ⟨n, tr⟩
+    rw [haux] at h; dsimp only at h
+    split at h
+    · exact Bool.noConfusion h
+    · cases hg : tr.get (Nat.sub n 1) with
+      | none => rw [hg] at h; exact Bool.noConfusion h
+      | some c =>
+        rw [hg] at h
+        have heq : c = packState rootAv rootEnf rootTurn := Nat.beq_eq.mp h
+        have hV := checkEnfDAGAux_sound haps steps 0 .empty n tr trivial haux
+        have hVc := allVals8_get hV hg
+        rw [heq] at hVc
+        exact enfCodeValid_elim (Nat.blt_eq.mp hav) (Nat.blt_eq.mp henf) hVc
+
 /-! ### Bottom-Up Avoider-Win DAG Verifier (`STrie8`) -/
 
 def checkAvChildRef (N : Nat) (aps : List Nat) (tr : STrie8) (av enf : Nat) (avTurn : Bool) (code : Nat) : Bool :=

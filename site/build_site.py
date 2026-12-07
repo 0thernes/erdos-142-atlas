@@ -588,13 +588,13 @@ def page_papers() -> str:
     items.append("</ul>")
     addendum = file_url("papers/suite/FRONTIER-ADDENDUM.md")
     inner = typeset(
-        "<p>These five papers (Edition 8.0) are built from one repository state. They are unrefereed working papers; "
+        "<p>These five papers (Edition 10.0) are built from one repository state. They are unrefereed working papers; "
         "Erd\u0151s #142 remains open. The current tagged edition is <a href=\"%s\">v%s</a>. "
-        "Current frontier closures — including \u03b2_3(1\u201384) exact, \u03b2_4(1\u201334) exact, \u03b2_5(25\u201326) \u2208 [5/9, 3/5], "
-        "\u03b2_6(1\u201310) exact + cyclic ceiling \u2264 2/3, \u03b1_4(H_5) = 42, complete 11/11 order-64 abelian Lean + 345 pure-RUP LRAT, "
-        "exact Q6 = 6/13 (two independent proofs) + Rook-Placement SA (21/34, 52/73, SA_3 &lt; SA_2), strict L_3^+ &lt; L_2^+ on \u2124_{13}, "
-        "all-N L_2(H_3(N)) \u2265 N^{2/3}/2 &amp; p = 41 prime gap, sub-N^{4/5} s_5(43^t) \u2264 20^t, complete 51-group order-32 non-abelian atlas, "
-        "Q14 Maker\u2013Breaker k = 4 (13/17) &amp; k = 5 (M_MF(5) = 28), and Q9 N = 104 failure — "
+        "Current frontier closures — including complete closed half-plane Lasserre linear blindness (k \u2265 max(3, r+1)), "
+        "complete 16-orbit order-64 exponent-4 classification (102,942 cocycles, 35-gap impossibility, 4/4 rank-3 bounce), "
+        "exact Rook-Placement SA (SA_2(H_3..H_6, H_8), SA_3(H_3) \u2264 848/2177, cyclic \u2124_{11}/\u2124_{13} exact), "
+        "unconditional all-N 4-AP Avoider\u2013Enforcer (8 shards), triple-crown open cutoff breaks (\u03b2_3(85), \u03b2_4(35), \u03b2_5(25)), "
+        "prime-k saturation s_p(p^t) \u2264 (p\u22121)^t, and all 11/11 order-64 abelian optima — "
         "are recorded in the <a href=\"%s\">frontier addendum</a> and in the generated status box "
         "on the <a href=\"index.html\">dossier</a>.</p>\n"
         "%s\n"
@@ -1008,7 +1008,7 @@ def build(variant: str = "index"):
         masthead = """<header class="masthead">
   <p class="notice">%(banner)s</p>
   <h1 id="page-heading" tabindex="-1">%(h1)s</h1>
-  <p class="status"><strong>v0.20.0 Edition 8.0 Grand Unification Closures.</strong> Exact bounded-difference densities reach <strong>D = 84</strong> for triples (\u03b2<sub>3</sub>(52\u201364) = 14/65, \u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5), <strong>D = 34</strong> for four terms (\u03b2<sub>4</sub>(27\u201334) = 2/5; <a href="diagrams.html#period-35">see the 35-site witness</a>), and <strong>D = 10</strong> for six terms (117 additional exact entries beyond Raff\u2013Zeilberger 2009 + cyclic ceiling \u2264 2/3); all <strong>11/11 order-64 abelian optima</strong> (plus 345/345 pure-RUP LRAT proofs and independent <code>Order64_Z8xZ8_LRAT</code>), \u03b1<sub>4</sub>(H<sub>5</sub>) = 42, infinite (\u2124/4\u2124)<sup>n</sup> / D<sub>2n</sub> / Q<sub>4n</sub> laws, and the complete <strong>51-group order-32 non-abelian atlas</strong> (Q<sub>32</sub> = 8 &lt; 9) are kernel-certified; exact Q6 = 6/13 (two independent Lean proofs), Rook-Placement SA (SA<sub>2</sub>(H<sub>4</sub>) \u2192 21/34, SA<sub>2</sub>(H<sub>5</sub>) \u2192 52/73, strict SA<sub>3</sub> &lt; SA<sub>2</sub>), strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>, all-N L<sub>2</sub>(H<sub>3</sub>(N)) \u2265 N<sup>2/3</sup>/2 + p = 41 prime gap, sub-N<sup>4/5</sup> saturation s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup>, and Maker\u2013Breaker k = 4 (13/17) / k = 5 (M<sub>MF</sub>(5) = 28) are verified across 126 default Lean 4.35.0 targets (313 proved-tier files, 5,619 proved theorems, 411 + 39 audited axioms, 0 sorry; 73/73 = 100%% Build Standard).</p>
+  <p class="status"><strong>v0.22.0 Edition 10.0 Four-Link Frontier Closures.</strong> Complete closed half-plane Lasserre linear blindness (L<sub>r</sub><sup>+</sup>(H<sub>k</sub>(N)) = \u03a9<sub>r,k</sub>(N) for all r \u2265 1, k \u2265 max(3, r+1), plus sharp (2,3) obstruction at L<sub>3</sub>(H<sub>3</sub>) and 6-kernel Palomar packages); complete 6-kernel zero-LRAT 16-orbit classification of all 102,942 central-N<sub>8</sub> order-64 exponent-4 groups (35-gap impossibility, 4/4 rank-3 bounce refuting commutator-rank monotonicity, pure-algebraic Twist2 = 34); exact Rook\u2013F\u00f8lner limits SA<sub>2</sub>(H<sub>6</sub>) = 105/136, SA<sub>2</sub>(H<sub>8</sub>) = 301/358, SA<sub>3</sub>(H<sub>3</sub>) \u2264 848/2177 &lt; 2/5, and exact cyclic \u2124<sub>11</sub>/\u2124<sub>13</sub> closures; 100%% unconditional all-N 4-AP Avoider\u2013Enforcer closure (8 reflection-reduced shards); triple-crown open cutoff breaks (\u03b2<sub>3</sub>(85\u201390), \u03b2<sub>4</sub>(35\u201474) after \u03b2<sub>4</sub>(27\u201334) = 2/5 &mdash; <a href="diagrams.html#period-35">see the 35-site witness</a>, \u03b2<sub>5</sub>(25\u201326)); and prime-k saturation s<sub>p</sub>(p<sup>t</sup>) \u2264 (p\u22121)<sup>t</sup> verified across 185 default Lean 4.35.0 targets (462 proved-tier files, 302 lean_lib, 9,695 proved theorems, 411 + 39 audited axioms + 446 in v0.20\u2013v0.22 audits = 896 total, 0 sorry; 73/73 = 100%% Build Standard).</p>
   <p class="status">%(status)s</p>
   <p class="meta">%(credit)s <a href="#research-synthesis">Contributions and evidence</a></p>
   %(current)s

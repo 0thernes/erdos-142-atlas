@@ -344,6 +344,10 @@ Inside zero-Mathlib Lean~4.35.0 (\code{RookFolnerSA.lean}, \code{RookFolnerSAExt
 \end{enumerate}
 \end{theorem}
 
+\begin{remark}[Exact Cyclic $\mathrm{AGL}(1, \mathbb{F}_p)$ Closures and Independent Five-Kernel Verification]\label{rem:rook-ext}
+The standalone module \code{RookFolnerExactExt.lean} ($3{,}280$ declarations verified across five independent Lean kernels \code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, and \code{con-ron}, with \code{nanoda_bin} hitting a Windows stack limit on $M=10$ list reduction; cross-verified in \code{lab/v022_frontier_chain/}) supplies independent exact F\o lner proofs of $\lim \SA_2(H_6)/N = 105/136$ (\codesm{RookFolnerExactExt.sa2_H6_exact_limit_105_over_136}), $\lim \SA_2(H_8)/N = 301/358$ (\codesm{sa2_H8_exact_limit_301_over_358}), and $\limsup \SA_3(H_3)/N \le 848/2177 < 46/117 < 24/61 < 2/5$ (\codesm{sa3_H3_upper_848_over_2177}, complementary to the tighter $192/497$ bound above), together with exact zero-gap cyclic $\mathrm{AGL}(1, \mathbb{F}_p)$ closures $\SA_3(\Z_{11})/11 = \SA_3(\Z_{13})/13 = 8/21$ (\codesm{sa3_cyclic_Z11_exact_8_21}, \codesm{sa3_cyclic_Z13_exact_8_21}) and $\SA_2(\Z_{11}, k=7)/11 = 186/229$ (\codesm{sa2_cyclic_Z11_k7_exact_186_229}).
+\end{remark}
+
 \subsection{Unconditional Finite-Range Closure of \texorpdfstring{$\SA_2^{\mathrm{full}}(H_3(N)) < N/2$}{SA2(H3(N)) < N/2} for All \texorpdfstring{$N \ge 17$}{N at least 17}}
 
 Whereas Theorem~\ref{thm:sa2-h3} determines the exact asymptotic limit $6/13$, finite-size threshold behavior near $1/2$ requires exact rational duals at small $N$. In \code{lean/SA2FullCerts.lean} (backed by binary-trie exact dual engine \code{SA2FullCertEngine.lean} and certificate shards \code{SA2CertDataA}--\code{D.lean}), we machine-check all $12$ finite rational duals for $N \in \{10, 12, 17, 18, \dots, 26\}$ together with three live negative tamper controls (\code{tamper_cert10_tighter_rejected}, \code{tamper_cert17_tighter_rejected}, \code{tamper_cert26_tighter_rejected}).
@@ -380,6 +384,7 @@ Thm.~\ref{thm:higher-folner}(3) & $8/21 \le \SA_3(H_3)/N \le 192/497 < 8/19 < 6/
 Thm.~\ref{thm:higher-folner}(3) & $39/73 \le \SA_3(H_4)/N \le 2589/4642 < 21/34$ & \texttt{proof-checked} & \codesm{RookFolnerSA4Tower.sa3_H4_strict_separation_from_sa2} \\
 Thm.~\ref{thm:higher-folner}(3) & $\SA_3(H_5)/N \le 7/10 < 52/73$; $\SA_3(H_6)/N \le 3/4 < 105/136$ & \texttt{proof-checked} & \codesm{SAFrontierExact.sa3_H5_strict_separation_from_sa2}, \codesm{sa3_H6_...} \\
 Thm.~\ref{thm:higher-folner}(4) & Five-tier tower $\SA_4 \le 3/8 < 8/21 \le \SA_3 \le 24/61 < 6/13 < 4/7 < 2/3$ & \texttt{proof-checked} & \codesm{RookFolnerTower.sa_five_tier_strict_tower_H3} \\
+Rem.~\ref{rem:rook-ext} & Cyclic $\SA_3(\Z_{11}), \SA_3(\Z_{13}) = 8/21$; $\SA_2(\Z_{11}, k=7) = 186/229$ & \texttt{proof-checked} & \codesm{RookFolnerExactExt.sa2_cyclic_Z11_k7_exact_186_229} \\
 Thm.~\ref{thm:finite-17} & $\SA_2^{\mathrm{full}}(H_3(N)) < N/2$ for all $N \ge 17$ & \texttt{proof-checked} & \codesm{SA2FullCerts.thm_5_13_unconditional} \\
 \bottomrule
 \end{tabular}}

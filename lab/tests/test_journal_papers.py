@@ -277,6 +277,28 @@ CITED_LEAN_SYMBOLS = [
     ("lean/FrontierV022Cert.lean", "k8_period56_staircase_certified"),
     ("lean/FrontierV022Cert.lean", "k8_period56_tamper_controls"),
     ("lean/FrontierV022Cert.lean", "q9_jump_points_exact_ratios"),
+    # v0.22.0 Four-Link Critical-Diagonal & 16-Orbit Chain (Papers 1, 2b, 3, 6)
+    ("lean/CriticalLasserreLinearBarrier.lean", "critical_boundary_lasserre_linear_barrier"),
+    ("lean/CriticalLasserreLinearBarrier.lean", "lasserre_critical_diagonal_all_r_ge_3"),
+    ("lean/CriticalLasserreLinearBarrier.lean", "lasserre_halfplane_linear_blindness"),
+    ("lean/CriticalLasserreLinearBarrier.lean", "subdiagonal_pair_unbounded_degree"),
+    ("lean/Order64Exponent4Classification.lean", "centralN8_no_35_gap"),
+    ("lean/Order64Exponent4Classification.lean", "all_valid_centralN8_in_16_orbits"),
+    ("lean/Order64Exponent4Classification.lean", "all_102942_centralN8_complete_classification"),
+    ("lean/Order64Exponent4Classification.lean", "commutator_rank_nonmonotonicity_paradox"),
+    ("lean/Order64Exponent4Classification.lean", "twist2_exact_34_pure_algebraic"),
+    ("lean/Order64Exponent4Classification.lean", "orbits16_invariants_distinct"),
+    ("lean/Order64Exponent4Classification.lean", "orbit7_exact_34"),
+    ("lean/Order64Exponent4Classification.lean", "orbit11_exact_34"),
+    ("lean/Order64Exponent4Classification.lean", "orbit13_exact_36"),
+    ("lean/Order64Exponent4Classification.lean", "orbit16_exact_36"),
+    ("lean/RookFolnerExactExt.lean", "sa2_H6_exact_limit_105_over_136"),
+    ("lean/RookFolnerExactExt.lean", "sa2_H8_exact_limit_301_over_358"),
+    ("lean/RookFolnerExactExt.lean", "sa3_H3_upper_848_over_2177"),
+    ("lean/RookFolnerExactExt.lean", "sa3_cyclic_Z11_exact_8_21"),
+    ("lean/RookFolnerExactExt.lean", "sa3_cyclic_Z13_exact_8_21"),
+    ("lean/RookFolnerExactExt.lean", "sa2_cyclic_Z11_k7_exact_186_229"),
+    ("lean/AvoiderEnforcerK4Unconditional.lean", "ae_k4_allN_unconditional"),
 ]
 
 
