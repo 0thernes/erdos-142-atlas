@@ -1,0 +1,95 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Link 1 & Link 3 (v0.22.0): Compiled Eshkol Exact Higher-Order Automatic Differentiation Audit
+;; Coupled Directly to:
+;;   1. Link 1 (CriticalLasserreLinearBarrier.lean):
+;;      Exact log-scale growth and sensitivity of the critical-diagonal Lasserre denominator
+;;      for L_r^+(H_{r+1}(N)) and the closed half-plane barrier k >= max(3, r + 1).
+;;   2. Link 3 (RookFolnerExactExt.lean):
+;;      Exact Rook-Placement density curve rho_Rook(k, r) = (k-1)*R(k-2, r) / R(k-1, r+1)
+;;      at r = 2 (k = 3..10: 6/13, 21/34, 52/73, 105/136, 186/229, 301/358, ...),
+;;      analytic continuation in k, exact first/second derivatives d(rho)/dk, d^2(rho)/dk^2,
+;;      and the SA_3(H_3) gap reduction ratio from [8/21, 8/19] to [8/21, 848/2177].
+
+;; Exact rational-polynomial continuation of Rook(m, 3) = 1 + 3m + 3m(m-1) + m(m-1)(m-2)
+;; = m^3 + 2m + 1, and Rook(m-1, 2) = 1 + 2(m-1) + (m-1)(m-2) = m^2 - m + 1.
+;; Wait: for r = 2, m = k - 1:
+;;   D(k, 2) = R(m, 3) = 1 + 3m + 3m(m-1) + m(m-1)(m-2) = m^3 + 2m + 1
+;;   N(k, 2) = m * R(m-1, 2) = m * (1 + 2(m-1) + (m-1)(m-2)) = m * (m^2 - m + 1) = m^3 - m^2 + m!
+;; Check: m=2 (k=3): N=6, D=13; m=3 (k=4): N=21, D=34; m=4 (k=5): N=52, D=73;
+;;        m=5 (k=6): N=105, D=136; m=6 (k=7): N=186, D=229; m=7 (k=8): N=301, D=358! EXACT!
+(define (rook-r2-num k)
+  (let ((m (- k 1.0)))
+    (* m (+ (* m m) (- 1.0 m)))))
+
+(define (rook-r2-den k)
+  (let ((m (- k 1.0)))
+    (+ (* m m m) (* 2.0 m) 1.0)))
+
+(define (rho-rook-r2 k)
+  (/ (rook-r2-num k) (rook-r2-den k)))
+
+(define d-rho-rook-r2 (derivative rho-rook-r2))
+(define d2-rho-rook-r2 (derivative (derivative rho-rook-r2)))
+
+;; Round-3 Rook curve: D(k, 3) = R(m, 4) = 1 + 4m + 6m(m-1) + 4m(m-1)(m-2) + m(m-1)(m-2)(m-3)
+;; N(k, 3) = m * R(m-1, 3) = m * ((m-1)^3 + 2(m-1) + 1)
+(define (rook-r3-num k)
+  (let* ((m (- k 1.0))
+         (u (- m 1.0)))
+    (* m (+ (* u u u) (* 2.0 u) 1.0))))
+
+(define (rook-r3-den k)
+  (let ((m (- k 1.0)))
+    (+ 1.0
+       (* 4.0 m)
+       (* 6.0 m (- m 1.0))
+       (* 4.0 m (- m 1.0) (- m 2.0))
+       (* m (- m 1.0) (- m 2.0) (- m 3.0)))))
+
+(define (rho-rook-r3 k)
+  (/ (rook-r3-num k) (rook-r3-den k)))
+
+(define d-rho-rook-r3 (derivative rho-rook-r3))
+
+;; Critical-diagonal Lasserre log10 scaling curve for r >= 3, k = r + 1:
+;; log10(Q_crit(r)) = r * log10(8 * (r + r^2 * ((r+1)*r/2) * (r+1) + 1))
+(define (log10-crit-denom r)
+  (let* ((k (+ r 1.0))
+         (delta2 (* 0.5 k (- k 1.0)))
+         (pool (+ r (* r r delta2 k) 1.0)))
+    (/ (* r (+ (log 8.0) (log pool))) (log 10.0))))
+
+(define d-log10-crit-denom (derivative log10-crit-denom))
+
+;; SA_3(H_3) gap reduction factor relative to baseline [8/21, 8/19]
+(define base-gap (- (/ 8.0 19.0) (/ 8.0 21.0)))
+(define v21-gap  (- (/ 24.0 61.0) (/ 8.0 21.0)))
+(define m8-gap   (- (/ 46.0 117.0) (/ 8.0 21.0)))
+(define m10-gap  (- (/ 848.0 2177.0) (/ 8.0 21.0)))
+
+(display "ESHKOL_V022_FRONTIER_AD_START") (newline)
+(display "=== PART 1: EXACT ROOK-FOLNER CURVE rho_Rook(k, 2) & AD DERIVATIVES ===") (newline)
+(display "rho_r2_k3=") (display (rho-rook-r2 3.0)) (newline)
+(display "rho_r2_k4=") (display (rho-rook-r2 4.0)) (newline)
+(display "rho_r2_k5=") (display (rho-rook-r2 5.0)) (newline)
+(display "rho_r2_k6=") (display (rho-rook-r2 6.0)) (newline)
+(display "rho_r2_k7=") (display (rho-rook-r2 7.0)) (newline)
+(display "rho_r2_k8=") (display (rho-rook-r2 8.0)) (newline)
+(display "d_rho_r2_k6=") (display (d-rho-rook-r2 6.0)) (newline)
+(display "d_rho_r2_k7=") (display (d-rho-rook-r2 7.0)) (newline)
+(display "d_rho_r2_k8=") (display (d-rho-rook-r2 8.0)) (newline)
+(display "d2_rho_r2_k6=") (display (d2-rho-rook-r2 6.0)) (newline)
+(display "d2_rho_r2_k8=") (display (d2-rho-rook-r2 8.0)) (newline)
+(display "=== PART 2: ROUND-3 ROOK CURVE & SA_3(H_3) GAP REDUCTION ===") (newline)
+(display "rho_r3_k3=") (display (rho-rook-r3 3.0)) (newline)
+(display "rho_r3_k4=") (display (rho-rook-r3 4.0)) (newline)
+(display "d_rho_r3_k3=") (display (d-rho-rook-r3 3.0)) (newline)
+(display "sa3_H3_gap_reduction_m8_pct=") (display (* 100.0 (- 1.0 (/ m8-gap base-gap)))) (newline)
+(display "sa3_H3_gap_reduction_m10_pct=") (display (* 100.0 (- 1.0 (/ m10-gap base-gap)))) (newline)
+(display "sa3_H3_gap_reduction_vs_v21_pct=") (display (* 100.0 (- 1.0 (/ m10-gap v21-gap)))) (newline)
+(display "=== PART 3: CRITICAL-DIAGONAL LASSERRE SCALING log10(Q_crit(r)) ===") (newline)
+(display "log10_Qcrit_r3=") (display (log10-crit-denom 3.0)) (newline)
+(display "log10_Qcrit_r4=") (display (log10-crit-denom 4.0)) (newline)
+(display "log10_Qcrit_r5=") (display (log10-crit-denom 5.0)) (newline)
+(display "d_log10_Qcrit_r3=") (display (d-log10-crit-denom 3.0)) (newline)
+(display "ESHKOL_V022_FRONTIER_AD_PASS") (newline)

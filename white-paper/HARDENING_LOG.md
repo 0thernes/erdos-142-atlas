@@ -1,4 +1,4 @@
-# Hardening log — Erdős #142 atlas white paper 0.21.0
+# Hardening log — Erdős #142 atlas white paper 0.22.0
 
 **Edition date:** 2026-12-06, from the release citation. The paper uses the canonical atlas, appendices, findings register and bounds register.
 

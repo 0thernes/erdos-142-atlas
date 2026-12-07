@@ -1,0 +1,15 @@
+name = "palomar_critical_lasserre"
+version = "0.1.0"
+defaultTargets = ["Challenge", "HigherOrderLib", "Solution", "NonVacuity"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "HigherOrderLib"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"

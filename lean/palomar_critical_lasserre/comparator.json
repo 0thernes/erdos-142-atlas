@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarCriticalLasserre.solve_critical_diagonal_all_r_ge_3",
+    "PalomarCriticalLasserre.solve_lasserre3_H4",
+    "PalomarCriticalLasserre.solve_lasserre4_H5",
+    "PalomarCriticalLasserre.solve_subdiagonal_pair_obstruction",
+    "PalomarCriticalLasserre.nonvacuity_concrete"
+  ]
+}

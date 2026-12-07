@@ -28,8 +28,8 @@ lean_projects:
   - path: "lean/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
-    default_targets: 180
-    lean_lib_targets: 288
+    default_targets: 185
+    lean_lib_targets: 302
     axiom_audit_files:
       - "lean/VerifyFiniteAxioms.lean"
       - "lean/VerifyStaircaseAxioms.lean"
@@ -45,6 +45,8 @@ lean_projects:
       - "lean/VerifyFrontierV21Axioms.lean"
       - "lean/VerifyV022UnifiedAxioms.lean"
       - "lean/VerifyHierarchyBoundariesAxioms.lean"
+      - "lean/VerifyV022Axioms.lean"
+      - "lean/VerifyV023UnifiedAxioms.lean"
     negative_tamper_files:
       - "lean/NegativeTamperTest.lean"
   - path: "lean/palomar_tilted_unified/"
@@ -54,6 +56,13 @@ lean_projects:
     solution_file: "lean/palomar_tilted_unified/Solution.lean"
     comparator_config: "lean/palomar_tilted_unified/comparator.json"
     statement_fidelity_file: "lean/palomar_tilted_unified/STATEMENT_FIDELITY.md"
+  - path: "lean/palomar_critical_lasserre/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    dependencies: []
+    challenge_file: "lean/palomar_critical_lasserre/Challenge.lean"
+    solution_file: "lean/palomar_critical_lasserre/Solution.lean"
+    comparator_config: "lean/palomar_critical_lasserre/comparator.json"
+    statement_fidelity_file: "lean/palomar_critical_lasserre/STATEMENT_FIDELITY.md"
   - path: "lean/palomar_higher_lasserre/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
@@ -91,15 +100,15 @@ lean_projects:
       - "grok-dossier/lean-ci/proofs/TamperMustFail.lean"
 
 corpus_metrics:
-  tracked_lean_files: 455
-  proved_tier_files: 443
-  proved_tier_theorems: 9298
+  tracked_lean_files: 474
+  proved_tier_files: 462
+  proved_tier_theorems: 9695
   fenced_open_draft_files: 8
   proved_tier_sorries: 0
   proved_tier_custom_axioms: 0
   proved_tier_admits: 0
   proved_tier_native_decide: 0
-  audited_axioms_root: 866
+  audited_axioms_root: 896
   fence_audit_script: "scripts/lean_sorry_fence_audit.py"
   statement_fidelity_table: "docs/STATEMENT_FIDELITY.md"
   algorithms_reference: "docs/ALGORITHMS_AND_COMPLEXITY.md"
@@ -145,7 +154,7 @@ ai_provenance:
 
 limitations:
   - "Erdős Problem #142 remains open for every k >= 3."
-  - "Sub-boundary higher-order Lasserre/SDP linear scaling for L_3(H_3(N)) (r = k = 3) remains open (while L_2^+(H_3(N)) >= N/10, abstract & AP all-order critical-diagonal L_r^+(H_{r+1}(N)) >= c_r N for every r >= 3 via Q_1/lift2r in UniversalCriticalLasserre.lean, all-level L_r^+(H_k(N)) >= N/5 for k >= 2r, and universal bounded-pair-codegree L_r^+(H_k(N)) = Omega(N) for k >= r + 2 are kernel-proved; F_3^4 exact cluster-factor audit isolates a size-5 ov=1 trivial-char negative mode lambda_min = -39.8593 at r = k = 3)."
+  - "Sub-boundary higher-order Lasserre/SDP linear scaling strictly in the sub-diagonal regime 3 <= k <= r (starting at L_3(H_3(N)), r = k = 3) remains open (while the entire closed half-plane r >= 1, k >= max(3, r + 1) is unconditionally proved linearly blind in CriticalLasserreLinearBarrier.lean, UniversalCriticalLasserre.lean, and lean/palomar_critical_lasserre/, alongside full-localizing barriers L_t^{loc+}(H_k(N)) = Omega(N) for all t >= 2, k >= t + 2 in SubKrawtchoukUniversalLoc.lean, sharp constants L_2^{loc+}(H_3) >= N/10 and L_3^{loc+}(H_4) >= N/17, and F_3^4 size-5 ov=1 negative mode lambda_min = -39.8593 at r = k = 3)."
   - "Exact r_3(212) in {43, 44}, exact cutoff values inside [17/91, 5/26] (k=3, D=85), [21/55, 5/13] (k=4, D=35), [5/9, 11/19] (k=5, D=25), [13/20, 15/23] (k=6, D=11), and asymptotic order of s_k(N) for k >= 4 remain open."
   - "Worldwide priority for finite cutoff, group, and game computations is unverified outside the logged English/arXiv/OEIS searches."
   - "No external human mathematician has yet completed an independent line-by-line review."

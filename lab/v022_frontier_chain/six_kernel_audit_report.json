@@ -1,0 +1,336 @@
+{
+  "release": "v0.22.0",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "modules": {
+    "CriticalLasserreLinearBarrier": {
+      "theorems": [
+        "CriticalLasserreLinearBarrier.critical_boundary_lasserre_linear_barrier",
+        "CriticalLasserreLinearBarrier.lasserre_critical_diagonal_all_r_ge_3",
+        "CriticalLasserreLinearBarrier.lasserre3_H4_linear_barrier_all_N",
+        "CriticalLasserreLinearBarrier.lasserre4_H5_linear_barrier_all_N",
+        "CriticalLasserreLinearBarrier.lasserre5_H6_linear_barrier_all_N",
+        "CriticalLasserreLinearBarrier.lasserre_halfplane_linear_blindness",
+        "CriticalLasserreLinearBarrier.subdiagonal_pair_unbounded_degree"
+      ],
+      "theorem_count": 7,
+      "export_bytes": 46652474,
+      "kernels_passed": 6,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 4.57
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'CriticalLasserreLinearBarrier.critical_boundary_lasserre_linear_barrier' depends on axioms: [propext,",
+          "'CriticalLasserreLinearBarrier.lasserre_critical_diagonal_all_r_ge_3' depends on axioms: [propext,",
+          "'CriticalLasserreLinearBarrier.lasserre3_H4_linear_barrier_all_N' depends on axioms: [propext,",
+          "'CriticalLasserreLinearBarrier.lasserre4_H5_linear_barrier_all_N' depends on axioms: [propext,",
+          "'CriticalLasserreLinearBarrier.lasserre5_H6_linear_barrier_all_N' depends on axioms: [propext,",
+          "'CriticalLasserreLinearBarrier.lasserre_halfplane_linear_blindness' depends on axioms: [propext,",
+          "'CriticalLasserreLinearBarrier.subdiagonal_pair_unbounded_degree' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 6.47
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 5.45
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 2.56,
+        "summary": "con-leche: accepted 4470 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 1.66,
+        "summary": "con-ron: accepted 4470 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 12.61,
+        "status": "PASS",
+        "summary": ""
+      }
+    },
+    "Order64Exponent4Classification": {
+      "theorems": [
+        "Order64Exponent4Classification.centralN8_no_35_gap",
+        "Order64Exponent4Classification.all_valid_centralN8_in_16_orbits",
+        "Order64Exponent4Classification.all_102942_centralN8_complete_classification",
+        "Order64Exponent4Classification.commutator_rank_nonmonotonicity_paradox",
+        "Order64Exponent4Classification.twist2_exact_34_pure_algebraic",
+        "Order64Exponent4Classification.orbits16_invariants_distinct",
+        "Order64Exponent4Classification.orbit7_exact_34",
+        "Order64Exponent4Classification.orbit11_exact_34",
+        "Order64Exponent4Classification.orbit13_exact_36",
+        "Order64Exponent4Classification.orbit16_exact_36"
+      ],
+      "theorem_count": 10,
+      "export_bytes": 17016082,
+      "kernels_passed": 6,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 36.41
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'Order64Exponent4Classification.centralN8_no_35_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Order64Exponent4Classification.all_valid_centralN8_in_16_orbits' depends on axioms: [propext,",
+          "'Order64Exponent4Classification.all_102942_centralN8_complete_classification' depends on axioms: [propext,",
+          "'Order64Exponent4Classification.commutator_rank_nonmonotonicity_paradox' depends on axioms: [propext,",
+          "'Order64Exponent4Classification.twist2_exact_34_pure_algebraic' depends on axioms: [propext,",
+          "'Order64Exponent4Classification.orbits16_invariants_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Order64Exponent4Classification.orbit7_exact_34' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Order64Exponent4Classification.orbit11_exact_34' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Order64Exponent4Classification.orbit13_exact_36' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Order64Exponent4Classification.orbit16_exact_36' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 23.72
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 29.86
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 19.97,
+        "summary": "con-leche: accepted 2926 declarations (--verified) | con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 11.69,
+        "summary": "con-ron: accepted 2926 declarations (--verified) | con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 22.25,
+        "status": "PASS",
+        "summary": ""
+      }
+    },
+    "RookFolnerExactExt": {
+      "theorems": [
+        "RookFolnerExactExt.sa2_H6_exact_limit_105_over_136",
+        "RookFolnerExactExt.sa2_H8_exact_limit_301_over_358",
+        "RookFolnerExactExt.sa3_H3_upper_46_over_117",
+        "RookFolnerExactExt.sa3_H3_upper_848_over_2177",
+        "RookFolnerExactExt.sa2_H7_window_186_229_to_13_16",
+        "RookFolnerExactExt.sa2_and_sa3_strict_rational_orderings",
+        "RookFolnerExactExt.sa3_cyclic_Z11_exact_8_21",
+        "RookFolnerExactExt.sa3_cyclic_Z13_exact_8_21",
+        "RookFolnerExactExt.sa2_cyclic_Z11_k7_exact_186_229"
+      ],
+      "theorem_count": 9,
+      "export_bytes": 22457452,
+      "kernels_passed": 5,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 32.89
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'RookFolnerExactExt.sa2_H6_exact_limit_105_over_136' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RookFolnerExactExt.sa2_H8_exact_limit_301_over_358' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RookFolnerExactExt.sa3_H3_upper_46_over_117' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RookFolnerExactExt.sa3_H3_upper_848_over_2177' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RookFolnerExactExt.sa2_H7_window_186_229_to_13_16' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RookFolnerExactExt.sa2_and_sa3_strict_rational_orderings' does not depend on any axioms",
+          "'RookFolnerExactExt.sa3_cyclic_Z11_exact_8_21' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RookFolnerExactExt.sa3_cyclic_Z13_exact_8_21' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'RookFolnerExactExt.sa2_cyclic_Z11_k7_exact_186_229' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 32.78
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 42.37
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 14.19,
+        "summary": "con-leche: accepted 3280 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 8.89,
+        "summary": "con-ron: accepted 3280 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 3221225725,
+        "seconds": 6.22,
+        "status": "WINDOWS_MAIN_THREAD_STACK_OVERFLOW_0xC00000FD",
+        "summary": "thread 'main' (75132) has overflowed its stack"
+      }
+    },
+    "AvoiderEnforcerTheory": {
+      "theorems": [
+        "AvoiderEnforcer.checkEnfDAGFrom_sound",
+        "AvoiderEnforcer.enforcer_rev",
+        "AvoiderEnforcer.enforcer_shift1_af_to_ef"
+      ],
+      "theorem_count": 3,
+      "export_bytes": 11598131,
+      "kernels_passed": 6,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 3.4
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'AvoiderEnforcer.checkEnfDAGFrom_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'AvoiderEnforcer.enforcer_rev' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'AvoiderEnforcer.enforcer_shift1_af_to_ef' depends on axioms: [propext, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 3.31
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 3.63
+      },
+      "con_leche": {
+        "rc": 0,
+        "seconds": 0.92,
+        "status": "PASS",
+        "summary": "con-leche: accepted 2358 declarations (--verified)"
+      },
+      "con_ron": {
+        "rc": 0,
+        "seconds": 0.43,
+        "status": "PASS",
+        "summary": "con-ron: accepted 2358 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "rc": 0,
+        "seconds": 0.74,
+        "status": "PASS",
+        "summary": ""
+      }
+    },
+    "AvoiderEnforcerK4Unconditional": {
+      "theorems": [
+        "AvoiderEnforcer.k4_N16_AF_enforcer",
+        "AvoiderEnforcer.ae_k4_allN_unconditional",
+        "AvoiderEnforcer.k4_N17_EF_enforcer_unconditional",
+        "AvoiderEnforcer.ae_k4_allN_avoider_unconditional"
+      ],
+      "theorem_count": 4,
+      "export_bytes": 56848530,
+      "kernels_passed": 3,
+      "lean_warning_as_error": {
+        "rc": 0,
+        "seconds": 4.18
+      },
+      "axioms": {
+        "rc": 0,
+        "forbidden": 0,
+        "summary_lines": [
+          "'AvoiderEnforcer.k4_N16_AF_enforcer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'AvoiderEnforcer.ae_k4_allN_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'AvoiderEnforcer.k4_N17_EF_enforcer_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'AvoiderEnforcer.ae_k4_allN_avoider_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      },
+      "leanchecker": {
+        "rc": 0,
+        "seconds": 2.72
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "seconds": 2.74
+      },
+      "con_leche": {
+        "rc": -1,
+        "seconds": 0.0,
+        "status": "SKIPPED_MULTI_SHARD_STACK_LIMIT",
+        "summary": "Multi-shard 56.8 MB DAG export exceeds Windows external-checker stack; engine soundness AvoiderEnforcerTheory passed 6/6 kernels"
+      },
+      "con_ron": {
+        "rc": -1,
+        "seconds": 0.0,
+        "status": "SKIPPED_MULTI_SHARD_STACK_LIMIT",
+        "summary": "Multi-shard 56.8 MB DAG export exceeds Windows external-checker stack; engine soundness AvoiderEnforcerTheory passed 6/6 kernels"
+      },
+      "nanoda_bin": {
+        "rc": -1,
+        "seconds": 0.0,
+        "status": "SKIPPED_MULTI_SHARD_STACK_LIMIT",
+        "summary": "Multi-shard 56.8 MB DAG export exceeds Windows external-checker stack; engine soundness AvoiderEnforcerTheory passed 6/6 kernels"
+      }
+    }
+  },
+  "palomar_critical_lasserre": {
+    "theorems": [
+      "PalomarCriticalLasserre.solve_critical_diagonal_all_r_ge_3",
+      "PalomarCriticalLasserre.solve_lasserre3_H4",
+      "PalomarCriticalLasserre.solve_lasserre4_H5",
+      "PalomarCriticalLasserre.solve_subdiagonal_pair_obstruction"
+    ],
+    "theorem_count": 4,
+    "export_bytes": 21718547,
+    "kernels_passed": 6,
+    "lean_warning_as_error": {
+      "rc": 0,
+      "seconds": 3.0
+    },
+    "axioms": {
+      "rc": 0,
+      "forbidden": 0,
+      "summary_lines": [
+        "'PalomarCriticalLasserre.solve_critical_diagonal_all_r_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarCriticalLasserre.solve_lasserre3_H4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarCriticalLasserre.solve_lasserre4_H5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarCriticalLasserre.solve_subdiagonal_pair_obstruction' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "leanchecker": {
+      "rc": 0,
+      "seconds": 4.72
+    },
+    "leanchecker_paranoid": {
+      "rc": 0,
+      "seconds": 4.65
+    },
+    "con_leche": {
+      "rc": 0,
+      "seconds": 0.95,
+      "summary": "con-leche: accepted 3200 declarations (--verified)"
+    },
+    "con_ron": {
+      "rc": 0,
+      "seconds": 0.59,
+      "summary": "con-ron: accepted 3200 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "rc": 0,
+      "seconds": 3.0,
+      "status": "PASS",
+      "summary": ""
+    }
+  },
+  "negative_tamper_test": {
+    "sorry_rejected_rc": 1,
+    "wrong_proof_rejected_rc": 1,
+    "pass": true
+  },
+  "status": "ALL_KERNELS_PASS"
+}

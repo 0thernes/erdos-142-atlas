@@ -363,6 +363,46 @@ def rows() -> list[dict[str, str]]:
         "evidence": "lean/Order64_Z8xZ8_LRAT.lean; lean/Order64_Z8xZ8_LRAT_Certs.lean; lean/Order64_Z8xZ8_LRAT_Data.lean; lean/LeanLRAT.lean",
         "note": "Registered in lean/lakefile.toml and verified live by Lean 4.35.0 + leanchecker (standard axioms only, zero sorry/native_decide): independent of Order64AbelianComplete's RefuteTree32 proof, reducing Z_8 x Z_8 to 11 AGL(2,Z_4) coset orbits lifted to AGL(2,Z_8) and refuted by 11 embedded 48-variable LeanLRAT proofs (4,786 RUP/LRAT steps).",
     })
+    out.append({
+        "id": "LASSERRE_HALFPLANE_CLOSURE",
+        "claim": "unconditional closed half-plane Lasserre linear blindness L_r^+(H_k(N)) = Omega_{r,k}(N) for all r >= 1, k >= max(3, r + 1), N + sharp (3,3) obstruction",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/Lasserre2LinearBarrier.lean; lean/HigherOrderLasserreBarrier.lean; lean/CriticalLasserreLinearBarrier.lean; lean/palomar_higher_lasserre/six_kernel_palomar_receipt.json; lean/palomar_critical_lasserre/six_kernel_palomar_receipt.json; lab/v022_frontier_chain/six_kernel_audit_report.json",
+        "note": "6-kernel zero-Mathlib Lean 4.35.0 (4,470 verified decls + 3,200-decl standalone Palomar package): proves L_2^+(H_3) >= N/16 (N/10 rational), L_r^+(H_k) >= (2/7)N (k >= 2r) and bounded-codegree k >= r+2, critical-diagonal k = r+1 for all r >= 3 via vertex-completion boosting + ceil(r/2) >= 2 cross-partition rigidity (L_3^+(H_4), L_4^+(H_5), L_5^+(H_6)), complete closed half-plane k >= max(3, r+1), and sharp (2,3) sub-diagonal obstruction at L_3(H_3); corroborated by C++20 Cholesky M_3(H_4(N)) (dim 93), Safe Rust, ASM+C11, Eshkol AD.",
+    })
+    out.append({
+        "id": "ORDER64_16_ORBITS_COMPLETE",
+        "claim": "complete 16-orbit classification of all 102,942 valid central-N_8 order-64 exponent-4 groups, 35-gap impossibility, rank-3 bounce (4/4 -> 36), & zero-LRAT Twist2 = 34",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/Order64Exponent4Classification.lean; lean/Order64OrbitTables.lean; lab/v022_frontier_chain/six_kernel_audit_report.json; lab/v022_frontier_chain/rust_v022_receipt.txt; lab/v022_frontier_chain/zig_v022_receipt.txt",
+        "note": "6-kernel zero-Mathlib Lean 4.35.0 (2,926 verified decls incl. nanoda_bin 22.3s, ZERO SAT/LRAT): partitions all 102,942 valid central-N_8 cocycles (of 262,144) into 16 pairwise-distinct orbits (14 at alpha_4=36 incl. 4/4 rank-3 bounce refuting commutator-rank monotonicity; exactly 2 rank-2 orbits #7 and #11=Twist2 at 34), proves 35-gap impossibility via 126/126 hyperplane lemma, and gives a pure-algebraic proof of Twist2=34; bit-for-bit corroborated by Safe Rust, Zig, NASM x86-64 + C11 (60/60 tamper rejections), and C++20.",
+    })
+    out.append({
+        "id": "ROOK_FOLNER_EXT_AND_CYCLIC",
+        "claim": "exact SA_2(H_6)=105/136 & SA_2(H_8)=301/358, SA_2(H_7) in [186/229, 13/16], SA_3(H_3) <= 848/2177 < 2/5, & exact cyclic Z_11/Z_13 Rook closures",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/RookFolnerExactExt.lean; lab/v022_frontier_chain/six_kernel_audit_report.json; lab/v022_frontier_chain/eshkol_v022_receipt.txt",
+        "note": "5-kernel zero-Mathlib Lean 4.35.0 (3,280 decls across lean -Werror, leanchecker, leanchecker-paranoid, con-leche, con-ron): closes SA_2(H_6)=105/136 (8 templates) and SA_2(H_8)=301/358 (15 templates) to zero gap, tightens SA_2(H_7) to width < 2.73e-4, cuts 78.62% of the SA_3(H_3) gap above 8/21 (<= 848/2177 < 46/117 < 24/61 < 2/5), and proves exact AGL(1,F_p) cyclic limits SA_3(Z_11)=SA_3(Z_13)=8/21 and SA_2(Z_11, k=7)=186/229.",
+    })
+    out.append({
+        "id": "AE_K4_UNCONDITIONAL",
+        "claim": "100% unconditional all-N strict 4-AP Avoider-Enforcer classification (AF: {11,13} U [15,inf); EF: {12,14} U [16,inf)) via 8-shard reflection DAG",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/AvoiderEnforcerK4Unconditional.lean; lean/AvoiderEnforcerTheory.lean; lab/v022_frontier_chain/six_kernel_audit_report.json; lab/v022_frontier_chain/rust_v022_receipt.txt",
+        "note": "Zero-Mathlib Lean 4.35.0 (lean -Werror, leanchecker, leanchecker-paranoid + 6/6 kernels on checkEnfDAGFrom_sound in AvoiderEnforcerTheory): 8 reflection-reduced shards X0..X7 + enforcer_rev discharge ae_k4_complete_of_N16 with zero external hypotheses; independently replayed across all 31,729 internal nodes and 26,198 pigeonhole leaf checks in Safe Rust + tamper control.",
+    })
+    out.append({
+        "id": "V021_CUTOFFS_AND_PRIME_SAT",
+        "claim": "open cutoff breaks beta_3(85..90) in [17/91, 5/26], beta_4(35..54) in [21/55, 5/13], beta_5(25..26) in [5/9, 11/19]; prime-k s_p(p^t) <= (p-1)^t & s_5(1..42), s_6(1..35)",
+        "kind": "computer-assisted",
+        "label": "computer-assisted",
+        "evidence": "lean/CutoffFrontierV021.lean; lean/HigherKSaturation.lean; lab/higher_lasserre_chain/six_kernel_audit_report.json; lab/higher_lasserre_chain/cutoff_rust_dual_receipt.txt",
+        "note": "6-kernel zero-Mathlib Lean 4.35.0 (2,011 + 2,467 verified decls across all 6 kernels incl. nanoda_bin) paired with bit-for-bit C++20/Safe Rust strict-prefix trees (up to 133.4B visits) and exact CaDiCaL 1.9.5 totalizer censuses s_5(1..42), s_6(1..35).",
+    })
 
     return out
 

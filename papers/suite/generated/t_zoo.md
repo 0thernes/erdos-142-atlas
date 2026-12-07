@@ -4,38 +4,56 @@ Table: Bound-zoo rows by bound type and label. Source: `BOUND_ZOO.csv`.
 |---|---|---|---|---|---|---|---|---|
 | bounded-difference | 9 | · | · | · | 1 | · | 2 | 12 |
 | bounds | · | · | · | · | 7 | · | 1 | 8 |
+| certification | · | · | · | 1 | · | · | · | 1 |
 | conjecture | · | · | · | · | 1 | · | · | 1 |
+| constructions | · | · | · | · | 1 | · | · | 1 |
 | counterexample | 1 | · | · | · | · | · | · | 1 |
 | counting | · | · | · | · | 1 | · | · | 1 |
 | deduction | · | 1 | · | · | · | · | · | 1 |
 | derived | · | 1 | · | · | · | · | · | 1 |
 | empirical | 1 | · | · | · | · | · | · | 1 |
 | entropy | 1 | · | · | · | · | · | · | 1 |
-| exact | 28 | 5 | 1 | 16 | 1 | · | 5 | 56 |
+| exact | 28 | 5 | 1 | 23 | 1 | · | 5 | 63 |
+| exact and exploratory | · | · | · | 1 | · | · | · | 1 |
 | exact and lower | · | · | · | 1 | · | · | · | 1 |
+| exact and phase-transition | · | · | · | 2 | · | · | · | 2 |
+| exact and rigidity | · | · | · | 1 | · | · | · | 1 |
 | exact and separation | · | · | · | 1 | · | · | · | 1 |
-| exact and two-sided | 5 | · | · | 1 | · | · | · | 6 |
+| exact and two-sided | 7 | · | · | 1 | · | · | · | 8 |
+| exact and universal | · | · | · | 1 | · | · | · | 1 |
+| exact and upper | · | · | · | 3 | · | · | · | 3 |
 | exact asymptotic | · | · | · | · | 1 | · | 1 | 2 |
+| exact classification | · | · | · | 1 | · | · | · | 1 |
 | exact in restricted family | 2 | · | · | · | · | · | · | 2 |
 | exact relaxation | 1 | · | · | · | · | · | · | 1 |
 | exact separation threshold | 1 | · | · | · | · | · | · | 1 |
 | exact-dichotomy | · | · | · | 1 | · | · | · | 1 |
 | exact-partial | · | · | · | · | 1 | · | · | 1 |
+| exploratory | · | · | · | · | · | · | 3 | 3 |
+| exploratory and lower | · | · | · | · | · | · | 1 | 1 |
 | finite ratio | 3 | · | · | · | · | · | · | 3 |
 | finite relaxation | · | 1 | · | · | · | · | · | 1 |
 | finite saturation | · | 1 | · | 1 | · | · | · | 2 |
 | finite upper | · | · | · | 1 | · | · | · | 1 |
 | identity | 1 | · | · | · | · | · | · | 1 |
-| lower | · | 1 | · | 6 | 9 | · | 1 | 17 |
+| identity and lower | · | · | · | 1 | · | · | · | 1 |
+| lower | · | 1 | · | 18 | 9 | · | 1 | 29 |
+| lower and exact-threshold | · | · | · | 1 | · | · | · | 1 |
+| lower and separation | · | · | · | 1 | · | · | · | 1 |
+| lower and structural | · | · | · | 1 | · | · | · | 1 |
 | lower, exact, and separation | · | · | · | 1 | · | · | · | 1 |
 | numerical | 1 | · | · | · | · | · | · | 1 |
+| obstruction | · | · | · | · | 1 | · | · | 1 |
 | open | · | · | · | · | · | · | 1 | 1 |
 | sandwich | 1 | · | · | 2 | · | · | · | 3 |
 | separation | 1 | · | · | 3 | · | · | · | 4 |
 | strength-note | · | 1 | · | · | · | · | · | 1 |
 | theorem | · | · | · | · | 3 | · | 5 | 8 |
-| two-sided | 11 | 3 | · | 2 | · | · | · | 16 |
+| transfer | · | · | · | 1 | 1 | · | · | 2 |
+| two-sided | 12 | 3 | · | 6 | · | · | · | 21 |
+| two-sided and separation | 1 | · | · | 1 | · | · | · | 2 |
 | two-sided separation | · | · | · | 1 | · | · | · | 1 |
-| upper | 3 | · | 1 | 3 | 4 | 1 | 7 | 19 |
+| upper | 3 | · | 1 | 7 | 6 | 1 | 7 | 25 |
+| upper and exact | 1 | · | · | · | · | · | · | 1 |
 | upper and lower | · | · | · | 1 | · | · | · | 1 |
 | window | · | 1 | · | · | · | · | · | 1 |
