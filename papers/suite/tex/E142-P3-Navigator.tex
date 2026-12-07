@@ -68,7 +68,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.20.0 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.23.0 — P3 Navigator and Companion}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -91,10 +91,10 @@ Notation and Summary}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.20.0)}
+\subtitle{Erdős \#142 Atlas paper series, P3 (atlas release v0.23.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
-\date{3 December 2026 (US Pacific, UTC−8)}
+\date{7 December 2026 (US Pacific, UTC−8)}
 
 \begin{document}
 \maketitle
@@ -107,11 +107,11 @@ contains no new mathematics.
 This is the companion and entry point of the five-paper series on Erdős
 Problem \#142 and the multi-seat atlas that studies it
 (\texttt{0thernes/\allowbreak{}erdos-\allowbreak{}142-\allowbreak{}atlas},
-release v0.20.0, build commit
-\texttt{03b6b0d5292375b9037ee698c0baef6e1590b0ef}). It contains no new
+release v0.23.0, build commit
+\texttt{2404fc6aedaf93b810221b7efadf08655862400e}). It contains no new
 mathematics. It gives an executive summary of the whole series; a
 reading guide; the contents of all five papers, generated from their
-sources; a map of the repository (2,798 tracked files); a glossary and a
+sources; a map of the repository (3,504 tracked files); a glossary and a
 table of notation; a subject index generated from the paper sources; and
 the series' conclusions. Erdős \#142 is open. The atlas does not solve
 it and does not claim to; its contribution is a careful consolidation of
@@ -153,9 +153,9 @@ Whether the normalized defect exponent converges remains open {[}P1,
 \textbf{What the atlas is.} A public repository in which several AI
 ``seats'' (Grok, Astra, Codex/OpenCode, Neon, MCode, Opus, Google-AI
 search and others) and one human maintainer recorded what they found
-about \#142. At this release it holds 669 findings rows, a bound zoo of
-181 entries, 80 research zones, 88 portals to related problems, 53
-distinct conflicts between seats, and 754 commits.
+about \#142. At this release it holds 743 findings rows, a bound zoo of
+257 entries, 80 research zones, 88 portals to related problems, 53
+distinct conflicts between seats, and 781 commits.
 
 \textbf{What the atlas establishes.} The exact bounded-difference
 densities reach \textbf{\(D=84\)} for three terms
@@ -218,7 +218,7 @@ Avoider--Enforcer parity oscillations
 (\texttt{AvoiderEnforcerOscillation}); for log-concavity,
 \(87\le N\le 100\) is triple-verified (\texttt{OI24} closed) with a new
 failure at \(N=104\) (\(\rho=0.9374\)). Default-CI Lean (\texttt{126}
-targets, 5,619 proved-tier theorems across 313 proved files, 0 sorry)
+targets, 10,586 proved-tier theorems across 496 proved files, 0 sorry)
 proves \(r_3(N)\) (\(0\le N\le 49\)), \(r_4(N)\) (\(0\le N\le 30\)),
 \(r_5(N)\) (\(0\le N\le 28\)), \(r_6(N)\) (\(0\le N\le 29\)), and
 unconditional Prop. 5.7 + \(\beta_3(D)\) (\(1\le D\le 18\)). The
@@ -275,18 +275,18 @@ length
 \bottomrule\noalign{}
 \endlastfoot
 P1 & Main White Paper (edition 8.0) & the problem, the frontier, every
-result with its evidence label, novelty, errata, open questions & 53
+result with its evidence label, novelty, errata, open questions & 54
 pp. \\
 P2 & Methods, Verification and Audit Dossier & how each claim was
-produced, tested, certified and can be falsified or reproduced & 23
+produced, tested, certified and can be falsified or reproduced & 24
 pp. \\
 P3 & Navigator (this paper) & contents, repository map, glossary,
 notation, index, summary & 9 pp. \\
 P4 & Atlas: Maps, Taxonomy and Entity Model & the structure of the
 atlas: classes, entities, dependency graphs, charts from the registers &
-16 pp. \\
+17 pp. \\
 P5 & Open Problems, Errata and Risk Register & what is open, wrong,
-uncertain or risky, as a research agenda & 13 pp. \\
+uncertain or risky, as a research agenda & 14 pp. \\
 \end{longtable}
 
 A mathematician should read P1 §§1--2, §5 and §11, then P5 §1. An
@@ -296,14 +296,14 @@ paper are preserved in
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}WHITE\_\allowbreak{}PAPER\_\allowbreak{}edition2.\allowbreak{}1.\allowbreak{}md}
 (edition 2.1), while \texttt{white-\allowbreak{}paper/\allowbreak{}}
 holds the current 10-format consolidated academic white-paper edition
-rebuilt at each release (\texttt{v0.\allowbreak{}20.\allowbreak{}0}).
+rebuilt at each release (\texttt{v0.\allowbreak{}23.\allowbreak{}0}).
 
 \section{Contents of the series}\label{contents-of-the-series}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1599}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1790}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6410}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1592}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1787}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6421}}@{}}
 \caption{Every numbered section of the five papers, generated from their
 sources by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -403,6 +403,8 @@ P1 & 8.25 & ~~~Updates in edition 7.11 (3 December 2026, atlas
 v0.19.11) \\
 P1 & 8.26 & ~~~Updates in edition 8.0 (3 December 2026, atlas
 v0.20.0) \\
+P1 & 8.27 & ~~~Updates in editions 8.1--11.0 (6--7 December 2026, atlas
+v0.21.0--v0.23.0) \\
 P1 & 9 & Reproducibility \\
 P1 & 10 & Cross-seat attribution \\
 P1 & 11 & Open questions, problems, risks and gaps \\
@@ -483,14 +485,14 @@ P5 & 7 & Conclusion \\
 
 \section{Map of the repository}\label{map-of-the-repository}
 
-The repository has 2,798 tracked files at build commit
-\texttt{03b6b0d5292375b9037ee698c0baef6e1590b0ef}. Table 3 counts them
+The repository has 3,504 tracked files at build commit
+\texttt{2404fc6aedaf93b810221b7efadf08655862400e}. Table 3 counts them
 by top-level directory; Table 4 names the files a reader is most likely
 to need. P4 describes how they relate.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6679}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3121}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3116}}@{}}
 \caption{Tracked files by top-level directory. Source:
 \texttt{git ls-\allowbreak{}files} at the build commit.}\tabularnewline
 \toprule\noalign{}
@@ -511,16 +513,16 @@ files
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{lab} & 737 \\
+\texttt{lab} & 1067 \\
+\texttt{lean} & 459 \\
 \texttt{research\_\allowbreak{}notes} & 343 \\
 \texttt{erdos142-\allowbreak{}opus-\allowbreak{}computation} & 304 \\
 \texttt{grok-\allowbreak{}dossier} & 304 \\
+\texttt{papers} & 294 \\
 \texttt{neon4-\allowbreak{}dossier} & 250 \\
-\texttt{lean} & 210 \\
-\texttt{papers} & 186 \\
+\texttt{docs} & 79 \\
 \texttt{(root files)} & 78 \\
-\texttt{docs} & 71 \\
-\texttt{scripts} & 65 \\
+\texttt{scripts} & 66 \\
 \texttt{seats} & 50 \\
 \texttt{mcode-\allowbreak{}lab} & 48 \\
 \texttt{opus-\allowbreak{}dossier} & 35 \\
@@ -529,6 +531,7 @@ files
 \texttt{white-\allowbreak{}paper} & 19 \\
 \texttt{.\allowbreak{}github} & 12 \\
 \texttt{repo-\allowbreak{}checklist} & 11 \\
+\texttt{palomar-\allowbreak{}package} & 10 \\
 \texttt{google-\allowbreak{}ai-\allowbreak{}search} & 9 \\
 \texttt{erdos142-\allowbreak{}codex-\allowbreak{}computation} & 6 \\
 \texttt{.\allowbreak{}cursor} & 1 \\
@@ -803,11 +806,11 @@ complete for the listed terms but blind to synonyms not in the pattern
 (\texttt{tools/\allowbreak{}navigator.\allowbreak{}py}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2127}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3294}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2172}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1109}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1099}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2121}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3312}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2166}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1106}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1096}}@{}}
 \caption{Subject index: the numbered sections of each paper whose text
 matches the term (P3 itself excluded). Generated by
 \texttt{tools/\allowbreak{}navigator.\allowbreak{}py}.}\tabularnewline
@@ -857,8 +860,8 @@ Raghavan preprint & 2.1, 5.2, 5.3, 8.1, 8.7, 8.18, 8.22, 11.1, 11.4,
 Sherali--Adams (SA) & 3, 4, 5.4, 6.3, 7, 8.3, 8.5, 8.8, 8.9, 8.10, 8.11,
 8.12 \ldots{} & 3.1, 4.1, 4.2, 4.4, 5.1, 6, 7.3 & 3.2 & 1.1, 1.3, 4,
 7 \\
-Lasserre /\allowbreak{} PSD lift & 3, 5.4, 6.3, 7, 8.8, 8.9, 8.14, 10,
-11.1, 11.2, 11.6 & 4.1, 4.2, 6 & 3.2 & 1.1, 7 \\
+Lasserre /\allowbreak{} PSD lift & 3, 5.4, 6.3, 6.4, 7, 8.8, 8.9, 8.14,
+8.27, 10, 11.1, 11.2 \ldots{} & 4.1, 4.2, 6 & 3.2 & 1.1, 7 \\
 strict-prefix method & 5.1, 5.2, 6.1, 10, 11.2 & 4.1, 5.1 & · & 1.2 \\
 certificate & 1.4, 4, 5.1, 5.2, 5.4, 5.6, 6.1, 6.3, 7, 8.5, 8.6, 8.8
 \ldots{} & 1.2, 3.1, 3.2, 4, 4.1, 4.2, 4.4, 5.1, 5.3, 6, 8, 9 \ldots{} &
@@ -887,13 +890,14 @@ errata & 5.4, 8, 8.2, 8.3, 8.4, 8.5, 8.9, 8.16, 8.17, 8.18, 8.20, 8.21
 handoff & 8, 8.3, 8.5, 8.21, 11.3, 11.5 & 2.1 & · & 2.1, 3, 5 \\
 evidence labels & 2.1, 8.6, 8.21 & 1.2, 2.1, 2.2, 2.3, 5.2 & 1.2, 1.3 &
 7 \\
-register classes & 5.2, 5.5, 6.1, 7, 8.4, 8.26, 9, 11.5, 13 & 1.1, 1.2,
+register classes & 5.2, 5.5, 6.1, 7, 8.4, 8.27, 9, 11.5, 13 & 1.1, 1.2,
 2.2, 2.3, 6 & 1.3 & 2.1 \\
 novelty search /\allowbreak{} gate & 4, 7, 8.17, 8.22, 8.26, 9, 11.4, 12
 & 2.5, 3.1, 6, 8, 9, 10 & · & 1.3, 5 \\
 reproducibility & 4, 6, 8.15, 9, 11.5 & 4.1, 7, 7.1 & · & · \\
 manifest /\allowbreak{} SHA-256 & 8.3, 8.16, 8.17, 8.18, 8.19, 8.21,
-8.22, 8.23, 8.25, 8.26, 9, 11.3 & 3.1, 4.4, 5.4, 7.1, 7.2, 8 & 2 & 5 \\
+8.22, 8.23, 8.25, 8.26, 8.27, 9 \ldots{} & 3.1, 4.4, 5.4, 7.1, 7.2, 8 &
+2 & 5 \\
 fixed-point CI check & 8.3, 8.24, 9 & 2.2, 3.1, 8, 9 & 2 & 5 \\
 seat (AI lane) & 1.3, 2.1, 2.3, 4, 5.2, 5.3, 5.4, 5.5, 5.7, 8, 8.3, 10
 \ldots{} & 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, 4.4, 5.1, 5.2, 5.3, 5.4, 7.2
@@ -902,9 +906,9 @@ owner-only actions & · & 2.2 & · & 2.1, 7 \\
 licence (Apache-2.0) & 8.5, 8.26, 10, 13 & 2.1, 7.3, 9 & · & 4 \\
 risk & 11, 11.4, 12 & 5.3 & 1.2 & 5 \\
 threats to validity & 8.21, 8.23, 12 & 8 & · & · \\
-falsification & 8.13, 8.21, 8.22 & 2.4, 3.1, 6 & · & · \\
+falsification & 8.13, 8.21, 8.22, 11.6 & 2.4, 3.1, 6 & · & · \\
 peer review (absence of) & 2.1, 5, 5.2, 5.3, 7, 8.3, 8.18, 8.20, 8.26,
-11.4, 13 & 1.2, 4.2, 4.3, 8, 9 & 3.1, 3.2, 3.3 & 5 \\
+8.27, 11.4, 13 & 1.2, 4.2, 4.3, 8, 9 & 3.1, 3.2, 3.3 & 5 \\
 AI use and disclosure & 1.3, 2.1, 5.5, 8.1, 8.22, 10, 11.4, 11.5, 11.6,
 11.7, 12, 13 & 1.2, 1.3, 2.1, 3.1, 5.2, 5.3, 8, 9, 10 & · & 5 \\
 \end{longtable}

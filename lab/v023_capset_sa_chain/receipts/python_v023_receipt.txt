@@ -1,0 +1,6 @@
+=== STDLIB PYTHON 3.12 INDEPENDENT CROSS-VERIFIER (v0.23.0 CHAIN) ===
+  [PASS] SA_2(H_11) = 910/1021 (74 templates, M=33, D=164710, y1=-184801, cost=1091953, E=109753875)
+  [PASS] SA_2(H_14) = 2041/2224 (60 templates, M=26, D=212264, y1=-231296, cost=1428243, E=108562896)
+  [PASS] Universal 3-weight symbolic SA_2 dual exact for ALL k=3..250 + prime cyclic equivalence p<=29 (composite p=9 fails control)
+  [PASS] Lasserre3CapSet mCap3(n) verified for n=0..100: global >= (1/698) N^{3/4}, n>=28 >= (1/13) N^{3/4} > N^{2/3}, sharpness n=27 fails
+PYTHON_STDLIB_V023_ALL_PASS

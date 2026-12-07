@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "palomar_critical_lasserre",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

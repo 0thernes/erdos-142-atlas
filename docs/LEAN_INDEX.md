@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 455 |
-| Lake projects | 12 |
-| Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 9451 |
+| `.lean` files indexed | 563 |
+| Lake projects | 21 |
+| Files in no Lake project | 46 |
+| `theorem` + `lemma` declarations | 12491 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -44,26 +44,44 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 307 | 7129 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 369 | 9762 | 1 |
+| `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
+| `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
+| `lean/palomar_capset_degree6` | `leanprover/lean4:v4.35.0` | no | 5 | 36 | 0 |
+| `lean/palomar_capset_l3` | `leanprover/lean4:v4.35.0` | no | 4 | 17 | 0 |
+| `lean/palomar_critical_diagonal_v23` | `leanprover/lean4:v4.35.0` | no | 4 | 14 | 0 |
+| `lean/palomar_critical_lasserre` | `leanprover/lean4:v4.35.0` | no | 5 | 160 | 0 |
+| `lean/palomar_critical_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 11 | 0 |
 | `lean/palomar_frontier_chain` | `leanprover/lean4:v4.35.0` | no | 6 | 14 | 0 |
 | `lean/palomar_higher_lasserre` | `leanprover/lean4:v4.35.0` | no | 4 | 103 | 0 |
+| `lean/palomar_multispecies_chain` | `leanprover/lean4:v4.35.0` | no | 4 | 21 | 0 |
 | `lean/palomar_obstruction_chain` | `leanprover/lean4:v4.35.0` | no | 4 | 217 | 0 |
 | `lean/palomar_tilted_unified` | `leanprover/lean4:v4.35.0` | no | 4 | 15 | 0 |
 | `lean/palomar_v021` | `leanprover/lean4:v4.35.0` | no | 7 | 180 | 0 |
+| `lean/palomar_v023_critical_duality` | `leanprover/lean4:v4.35.0` | no | 4 | 52 | 0 |
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 18 | 220 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 38 | 443 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 46 | 483 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
 - `lab/neon_spectral_sos/lean` requires: none
 - `lean` requires: none
+- `lean/palomar_ag26_universal` requires: none
+- `lean/palomar_ag27_spectral_sos` requires: none
+- `lean/palomar_capset_degree6` requires: none
+- `lean/palomar_capset_l3` requires: none
+- `lean/palomar_critical_diagonal_v23` requires: none
+- `lean/palomar_critical_lasserre` requires: none
+- `lean/palomar_critical_sos` requires: none
 - `lean/palomar_frontier_chain` requires: erdos142-patched
 - `lean/palomar_higher_lasserre` requires: none
+- `lean/palomar_multispecies_chain` requires: none
 - `lean/palomar_obstruction_chain` requires: none
 - `lean/palomar_tilted_unified` requires: none
 - `lean/palomar_v021` requires: none
+- `lean/palomar_v023_critical_duality` requires: none
 - `lean/palomar_z4_hadamard` requires: none
 - `neon4-dossier/lean` requires: none
 - `palomar-package` requires: none
@@ -131,14 +149,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/neon_spectral_sos/lean/NeonSpectralSos/PositionalGamesProofs.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 18 | 0 | no | lake target (lean_lib NeonSpectralSos) |
 | `lab/neon_spectral_sos/lean/Solution.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Solution) |
 | `lab/neon_spectral_sos/lean/VerifyAxioms.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
-| `lab/atlas_review_20261130/CutoffDensity.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib CutoffDensity) |
-| `lab/cutoff22-23-55/Cutoff22Replay.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe cutoff22_replay) |
-| `lab/cutoff22-future/BlockInduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib BlockInduction) |
-| `lab/cutoff22-future/Compression.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib Compression) |
-| `lab/cutoff22-future/ReplayBlocks.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe replay_blocks) |
-| `lab/cutoff22-lower/Period78.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib Period78) |
-| `lab/cutoff27-34/ReplayBlocks27.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe replay_blocks_27) |
-| `lab/witness211/Witness211.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Witness211) |
+| `lean/AllKReducibleTowers.lean` | `lean` | `leanprover/lean4:v4.35.0` | 105 | 0 | no | lake target (lean_lib AllKReducibleTowers) |
 | `lean/AvoiderEnforcerK3AllN.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib AvoiderEnforcerK3AllN) |
 | `lean/AvoiderEnforcerK4Base.lean` | `lean` | `leanprover/lean4:v4.35.0` | 34 | 0 | no | lake target (lean_lib AvoiderEnforcerK4Base) |
 | `lean/AvoiderEnforcerK4Lockin.lean` | `lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib AvoiderEnforcerK4Lockin) |
@@ -165,10 +176,22 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/AvoiderEnforcerK4N16Table1.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16Table1) |
 | `lean/AvoiderEnforcerK4N16Theory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16Theory) |
 | `lean/AvoiderEnforcerK4N16Uncond.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16Uncond) |
+| `lean/AvoiderEnforcerK4N16X0.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X0) |
+| `lean/AvoiderEnforcerK4N16X1.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X1) |
+| `lean/AvoiderEnforcerK4N16X2.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X2) |
+| `lean/AvoiderEnforcerK4N16X3.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X3) |
+| `lean/AvoiderEnforcerK4N16X4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X4) |
+| `lean/AvoiderEnforcerK4N16X5.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X5) |
+| `lean/AvoiderEnforcerK4N16X6.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X6) |
+| `lean/AvoiderEnforcerK4N16X7.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AvoiderEnforcerK4N16X7) |
+| `lean/AvoiderEnforcerK4Unconditional.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib AvoiderEnforcerK4Unconditional) |
 | `lean/AvoiderEnforcerOscillation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib AvoiderEnforcerOscillation) |
-| `lean/AvoiderEnforcerTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 73 | 0 | no | lake target (lean_lib AvoiderEnforcerTheory) |
+| `lean/AvoiderEnforcerTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 74 | 0 | no | lake target (lean_lib AvoiderEnforcerTheory) |
+| `lean/BaerNilpotentAndArfProduct.lean` | `lean` | `leanprover/lean4:v4.35.0` | 78 | 0 | no | lake target (lean_lib BaerNilpotentAndArfProduct) |
 | `lean/BlockTransfer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib BlockTransfer) |
 | `lean/CertificateGap.lean` | `lean` | `leanprover/lean4:v4.35.0` | 23 | 0 | no | lake target (lean_lib CertificateGap) |
+| `lean/CompositeCutoffLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 45 | 0 | no | lake target (lean_lib CompositeCutoffLaws) |
+| `lean/CriticalLasserreLinearBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 66 | 0 | no | lake target (lean_lib CriticalLasserreLinearBarrier) |
 | `lean/CsajbokNagyAllMSat.lean` | `lean` | `leanprover/lean4:v4.35.0` | 26 | 0 | no | lake target (lean_lib CsajbokNagyAllMSat) |
 | `lean/CsajbokNagyCyclicSat.lean` | `lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | lake target (lean_lib CsajbokNagyCyclicSat) |
 | `lean/CsajbokNagySaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib CsajbokNagySaturation) |
@@ -185,6 +208,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/CutoffFrontierExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 26 | 0 | no | lake target (lean_lib CutoffFrontierExt) |
 | `lean/CutoffFrontierV021.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | in project dir; not a declared lake target |
 | `lean/CutoffK7ExactLadder.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib CutoffK7ExactLadder) |
+| `lean/CutoffUniversalCompositeLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 45 | 0 | no | lake target (lean_lib CutoffUniversalCompositeLaws) |
 | `lean/CutoffWindow.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib CutoffWindow) |
 | `lean/CyclicSA3H4Transition.lean` | `lean` | `leanprover/lean4:v4.35.0` | 57 | 0 | no | lake target (lean_lib CyclicSA3H4Transition) |
 | `lean/CyclicSaturationSqrt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 20 | 0 | no | lake target (lean_lib CyclicSaturationSqrt) |
@@ -198,6 +222,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/ExtraspecialExactArfWitt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 85 | 0 | no | lake target (lean_lib ExtraspecialExactArfWitt) |
 | `lean/FiniteFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib FiniteFrontier) |
 | `lean/FrontierV022Cert.lean` | `lean` | `leanprover/lean4:v4.35.0` | 29 | 0 | no | lake target (lean_lib FrontierV022Cert) |
+| `lean/FrontierV023Cert.lean` | `lean` | `leanprover/lean4:v4.35.0` | 30 | 0 | no | lake target (lean_lib FrontierV023Cert) |
 | `lean/G2SequentialCounter.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib G2SequentialCounter) |
 | `lean/GapHistory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib GapHistory) |
 | `lean/GeneralCompression.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib GeneralCompression) |
@@ -221,20 +246,38 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/HeisenbergH5.lean` | `lean` | `leanprover/lean4:v4.35.0` | 54 | 0 | no | lake target (lean_lib HeisenbergH5) |
 | `lean/HigherCutoffsFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 41 | 0 | no | lake target (lean_lib HigherCutoffsFrontier) |
 | `lean/HigherKSaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | in project dir; not a declared lake target |
-| `lean/HigherOrderLasserreBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 90 | 0 | no | in project dir; not a declared lake target |
+| `lean/HigherOrderLasserreBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 90 | 0 | no | lake target (lean_lib HigherOrderLasserreBarrier) |
 | `lean/IntervalLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib IntervalLaws) |
 | `lean/IntervalMaximum.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib IntervalMaximum) |
 | `lean/K6RothEscape.lean` | `lean` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib K6RothEscape) |
 | `lean/KaringulaLovettSliceRank.lean` | `lean` | `leanprover/lean4:v4.35.0` | 55 | 0 | no | lake target (lean_lib KaringulaLovettSliceRank) |
 | `lean/KrawtchoukLocalizingHypergraphs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 23 | 0 | no | lake target (lean_lib KrawtchoukLocalizingHypergraphs) |
+| `lean/Lasserre2AllOddAbelian.lean` | `lean` | `leanprover/lean4:v4.35.0` | 127 | 0 | no | lake target (lean_lib Lasserre2AllOddAbelian) |
+| `lean/Lasserre2AllPrimesCapSet.lean` | `lean` | `leanprover/lean4:v4.35.0` | 184 | 0 | no | lake target (lean_lib Lasserre2AllPrimesCapSet) |
 | `lean/Lasserre2CapSetBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 70 | 0 | no | lake target (lean_lib Lasserre2CapSetBarrier) |
 | `lean/Lasserre2Cert.lean` | `lean` | `leanprover/lean4:v4.35.0` | 116 | 0 | no | lake target (lean_lib Lasserre2Cert) |
+| `lean/Lasserre2DPhaseDiagramMaster.lean` | `lean` | `leanprover/lean4:v4.35.0` | 25 | 0 | no | lake target (lean_lib Lasserre2DPhaseDiagramMaster) |
 | `lean/Lasserre2LinearBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 58 | 0 | no | lake target (lean_lib Lasserre2LinearBarrier) |
 | `lean/Lasserre2LinearBarrier10.lean` | `lean` | `leanprover/lean4:v4.35.0` | 44 | 0 | no | lake target (lean_lib Lasserre2LinearBarrier10) |
+| `lean/Lasserre2LocSubBoundary.lean` | `lean` | `leanprover/lean4:v4.35.0` | 49 | 0 | no | lake target (lean_lib Lasserre2LocSubBoundary) |
+| `lean/Lasserre2LocalizingCapSet.lean` | `lean` | `leanprover/lean4:v4.35.0` | 26 | 0 | no | lake target (lean_lib Lasserre2LocalizingCapSet) |
+| `lean/Lasserre2LocalizingH3.lean` | `lean` | `leanprover/lean4:v4.35.0` | 13 | 0 | no | lake target (lean_lib Lasserre2LocalizingH3) |
 | `lean/Lasserre2Sharp10.lean` | `lean` | `leanprover/lean4:v4.35.0` | 36 | 0 | no | lake target (lean_lib Lasserre2Sharp10) |
 | `lean/Lasserre2SharpN10.lean` | `lean` | `leanprover/lean4:v4.35.0` | 41 | 0 | no | lake target (lean_lib Lasserre2SharpN10) |
 | `lean/Lasserre2SharpTenth.lean` | `lean` | `leanprover/lean4:v4.35.0` | 34 | 0 | no | lake target (lean_lib Lasserre2SharpTenth) |
 | `lean/Lasserre3BarrierH3.lean` | `lean` | `leanprover/lean4:v4.35.0` | 34 | 0 | no | lake target (lean_lib Lasserre3BarrierH3) |
+| `lean/Lasserre3CapSetAff.lean` | `lean` | `leanprover/lean4:v4.35.0` | 150 | 0 | no | lake target (lean_lib Lasserre3CapSetAff) |
+| `lean/Lasserre3CapSetBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 88 | 0 | no | lake target (lean_lib Lasserre3CapSetBarrier) |
+| `lean/Lasserre3CapSetData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib Lasserre3CapSetData) |
+| `lean/Lasserre3CapSetPhase.lean` | `lean` | `leanprover/lean4:v4.35.0` | 199 | 0 | no | lake target (lean_lib Lasserre3CapSetPhase) |
+| `lean/Lasserre3CapSetPoly.lean` | `lean` | `leanprover/lean4:v4.35.0` | 82 | 0 | no | lake target (lean_lib Lasserre3CapSetPoly) |
+| `lean/Lasserre3CyclicDual17.lean` | `lean` | `leanprover/lean4:v4.35.0` | 33 | 0 | no | lake target (lean_lib Lasserre3CyclicDual17) |
+| `lean/Lasserre3CyclicDual19.lean` | `lean` | `leanprover/lean4:v4.35.0` | 38 | 0 | no | lake target (lean_lib Lasserre3CyclicDual19) |
+| `lean/Lasserre3CyclicDualSmall.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib Lasserre3CyclicDualSmall) |
+| `lean/Lasserre3CyclicFastCheck.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib Lasserre3CyclicFastCheck) |
+| `lean/Lasserre3CyclicP23B0.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Lasserre3CyclicP23B0) |
+| `lean/Lasserre3CyclicPhaseTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib Lasserre3CyclicPhaseTheory) |
+| `lean/Lasserre3CyclicPhaseTransition.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Lasserre3CyclicPhaseTransition) |
 | `lean/Lasserre3CyclicSOS.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib Lasserre3CyclicSOS) |
 | `lean/Lasserre3DualCerts.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Lasserre3DualCerts) |
 | `lean/Lasserre3H4BarrierMain.lean` | `lean` | `leanprover/lean4:v4.35.0` | 25 | 0 | no | lake target (lean_lib Lasserre3H4BarrierMain) |
@@ -243,6 +286,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Lasserre3H4LinearBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 148 | 0 | no | lake target (lean_lib Lasserre3H4LinearBarrier) |
 | `lean/Lasserre3H4RowSums.lean` | `lean` | `leanprover/lean4:v4.35.0` | 56 | 0 | no | lake target (lean_lib Lasserre3H4RowSums) |
 | `lean/Lasserre3LinearBarrierH4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 32 | 0 | no | lake target (lean_lib Lasserre3LinearBarrierH4) |
+| `lean/Lasserre3LocH4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 56 | 0 | no | lake target (lean_lib Lasserre3LocH4) |
+| `lean/Lasserre3LocalizingH4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 65 | 0 | no | lake target (lean_lib Lasserre3LocalizingH4) |
 | `lean/Lasserre3PrimalData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Lasserre3PrimalData) |
 | `lean/Lasserre3PrimalSliceA.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib Lasserre3PrimalSliceA) |
 | `lean/Lasserre3PrimalSliceB.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib Lasserre3PrimalSliceB) |
@@ -250,9 +295,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Lasserre3Theory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 67 | 0 | no | lake target (lean_lib Lasserre3Theory) |
 | `lean/LasserreAllLevelBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 97 | 0 | no | lake target (lean_lib LasserreAllLevelBarrier) |
 | `lean/LasserreAllOrderBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 86 | 0 | no | lake target (lean_lib LasserreAllOrderBarrier) |
+| `lean/LasserreCriticalDiagonalAllR.lean` | `lean` | `leanprover/lean4:v4.35.0` | 166 | 0 | no | lake target (lean_lib LasserreCriticalDiagonalAllR) |
 | `lean/LasserreHigherKBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 63 | 0 | no | lake target (lean_lib LasserreHigherKBarrier) |
+| `lean/LasserreKMinus1Barrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib LasserreKMinus1Barrier) |
 | `lean/LasserreKMinus2Barrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 56 | 0 | no | lake target (lean_lib LasserreKMinus2Barrier) |
+| `lean/LasserreLocalizingCriticalAllR.lean` | `lean` | `leanprover/lean4:v4.35.0` | 27 | 0 | no | lake target (lean_lib LasserreLocalizingCriticalAllR) |
 | `lean/LasserreLocalizingExact.lean` | `lean` | `leanprover/lean4:v4.35.0` | 144 | 0 | no | lake target (lean_lib LasserreLocalizingExact) |
+| `lean/LasserreSuperCriticalAllK.lean` | `lean` | `leanprover/lean4:v4.35.0` | 44 | 0 | no | lake target (lean_lib LasserreSuperCriticalAllK) |
 | `lean/LasserreSzemerediBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 75 | 0 | no | lake target (lean_lib LasserreSzemerediBarrier) |
 | `lean/LasserreUniversalBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 69 | 0 | no | lake target (lean_lib LasserreUniversalBarrier) |
 | `lean/LeanLRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 84 | 0 | no | lake target (lean_lib LeanLRAT) |
@@ -287,6 +336,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/MaxCardR5.lean` | `lean` | `leanprover/lean4:v4.35.0` | 68 | 0 | no | lake target (lean_lib MaxCardR5) |
 | `lean/MaxCardR6.lean` | `lean` | `leanprover/lean4:v4.35.0` | 69 | 0 | no | lake target (lean_lib MaxCardR6) |
 | `lean/MaxCardR6Ext.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib MaxCardR6Ext) |
+| `lean/MultiSpeciesCertData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib MultiSpeciesCertData) |
+| `lean/MultiSpeciesReducibleTower.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib MultiSpeciesReducibleTower) |
+| `lean/NegativeTamperCD26.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lean/NegativeTamperNeon4.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
 | `lean/NegativeTamperTest.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | in project dir; not a declared lake target |
 | `lean/NegativeTamperV21.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
@@ -309,6 +361,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Order64DataZ4xZ16.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Order64DataZ4xZ16) |
 | `lean/Order64DataZ64.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Order64DataZ64) |
 | `lean/Order64DataZ8xZ8.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Order64DataZ8xZ8) |
+| `lean/Order64Exponent4Classification.lean` | `lean` | `leanprover/lean4:v4.35.0` | 92 | 0 | no | lake target (lean_lib Order64Exponent4Classification) |
 | `lean/Order64H4Def.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Order64H4Def) |
 | `lean/Order64H4HalfLRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 24 | 0 | no | lake target (lean_lib Order64H4HalfLRAT) |
 | `lean/Order64H4LRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Order64H4LRAT) |
@@ -328,6 +381,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Order64H4Shard5.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Order64H4Shard5) |
 | `lean/Order64LRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib Order64LRAT) |
 | `lean/Order64N8Engine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 26 | 0 | no | lake target (lean_lib Order64N8Engine) |
+| `lean/Order64OrbitTables.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Order64OrbitTables) |
 | `lean/Order64TreeEngine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 49 | 0 | no | lake target (lean_lib Order64TreeEngine) |
 | `lean/Order64Twist2Def.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib Order64Twist2Def) |
 | `lean/Order64Twist2LRAT.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Order64Twist2LRAT) |
@@ -354,6 +408,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/PSDSeparationTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib PSDSeparationTheory) |
 | `lean/PrimeBaseSaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib PrimeBaseSaturation) |
 | `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib ProgressionClauses) |
+| `lean/Q8ExactThresholdCert.lean` | `lean` | `leanprover/lean4:v4.35.0` | 27 | 0 | no | lake target (lean_lib Q8ExactThresholdCert) |
+| `lean/RookFolnerExactExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 65 | 0 | no | lake target (lean_lib RookFolnerExactExt) |
+| `lean/RookFolnerFast.lean` | `lean` | `leanprover/lean4:v4.35.0` | 61 | 0 | no | lake target (lean_lib RookFolnerFast) |
+| `lean/RookFolnerFastAnyR.lean` | `lean` | `leanprover/lean4:v4.35.0` | 72 | 0 | no | lake target (lean_lib RookFolnerFastAnyR) |
 | `lean/RookFolnerFourLevel.lean` | `lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | lake target (lean_lib RookFolnerFourLevel) |
 | `lean/RookFolnerSA.lean` | `lean` | `leanprover/lean4:v4.35.0` | 102 | 0 | no | lake target (lean_lib RookFolnerSA) |
 | `lean/RookFolnerSA4Tower.lean` | `lean` | `leanprover/lean4:v4.35.0` | 21 | 0 | no | lake target (lean_lib RookFolnerSA4Tower) |
@@ -381,7 +439,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/SA2ExactSixThirteenths.lean` | `lean` | `leanprover/lean4:v4.35.0` | 48 | 0 | no | lake target (lean_lib SA2ExactSixThirteenths) |
 | `lean/SA2FullCertEngine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 30 | 0 | no | lake target (lean_lib SA2FullCertEngine) |
 | `lean/SA2FullCerts.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib SA2FullCerts) |
+| `lean/SA2PrimeResonanceClosure.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib SA2PrimeResonanceClosure) |
+| `lean/SA2UnbrokenLadder15.lean` | `lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | lake target (lean_lib SA2UnbrokenLadder15) |
+| `lean/SA2UniversalAndK11Exact.lean` | `lean` | `leanprover/lean4:v4.35.0` | 43 | 0 | no | lake target (lean_lib SA2UniversalAndK11Exact) |
 | `lean/SAFrontierExact.lean` | `lean` | `leanprover/lean4:v4.35.0` | 23 | 0 | no | lake target (lean_lib SAFrontierExact) |
+| `lean/SAFrontierH16AndRound3.lean` | `lean` | `leanprover/lean4:v4.35.0` | 18 | 0 | no | lake target (lean_lib SAFrontierH16AndRound3) |
 | `lean/SAHierarchyBlindness.lean` | `lean` | `leanprover/lean4:v4.35.0` | 40 | 0 | no | lake target (lean_lib SAHierarchyBlindness) |
 | `lean/SAHierarchyExact.lean` | `lean` | `leanprover/lean4:v4.35.0` | 64 | 0 | no | lake target (lean_lib SAHierarchyExact) |
 | `lean/SabatiniBaerTransfer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 66 | 0 | no | lake target (lean_lib SabatiniBaerTransfer) |
@@ -398,6 +460,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/SaturationK4CertsB3.lean` | `lean` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib SaturationK4CertsB3) |
 | `lean/SaturationK4Exact.lean` | `lean` | `leanprover/lean4:v4.35.0` | 29 | 0 | no | lake target (lean_lib SaturationK4Exact) |
 | `lean/SaturationK4Theory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib SaturationK4Theory) |
+| `lean/SharpIntervalSaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 40 | 0 | no | lake target (lean_lib SharpIntervalSaturation) |
 | `lean/SheraliAdams1.lean` | `lean` | `leanprover/lean4:v4.35.0` | 35 | 0 | no | lake target (lean_lib SheraliAdams1) |
 | `lean/SheraliAdams1Certs.lean` | `lean` | `leanprover/lean4:v4.35.0` | 52 | 0 | no | lake target (lean_lib SheraliAdams1Certs) |
 | `lean/SheraliAdamsBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib SheraliAdamsBarrier) |
@@ -411,13 +474,24 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Staircase64Z4Cube.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Staircase64Z4Cube) |
 | `lean/StrictPrefixCertEngine.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib StrictPrefixCertEngine) |
 | `lean/StrictPrefixReduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib StrictPrefixReduction) |
+| `lean/SubKrawtchoukCapAndH3Loc.lean` | `lean` | `leanprover/lean4:v4.35.0` | 30 | 0 | no | lake target (lean_lib SubKrawtchoukCapAndH3Loc) |
+| `lean/SubKrawtchoukH4Loc.lean` | `lean` | `leanprover/lean4:v4.35.0` | 43 | 0 | no | lake target (lean_lib SubKrawtchoukH4Loc) |
+| `lean/SubKrawtchoukUniversalLoc.lean` | `lean` | `leanprover/lean4:v4.35.0` | 30 | 0 | no | lake target (lean_lib SubKrawtchoukUniversalLoc) |
 | `lean/TiltedReducibleTower.lean` | `lean` | `leanprover/lean4:v4.35.0` | 86 | 0 | no | lake target (lean_lib TiltedReducibleTower) |
 | `lean/TiltedTowerCertData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib TiltedTowerCertData) |
+| `lean/UniversalCriticalLasserre.lean` | `lean` | `leanprover/lean4:v4.35.0` | 47 | 0 | no | lake target (lean_lib UniversalCriticalLasserre) |
+| `lean/UniversalRookDuality.lean` | `lean` | `leanprover/lean4:v4.35.0` | 49 | 0 | no | lake target (lean_lib UniversalRookDuality) |
+| `lean/UniversalRookDualityAllR.lean` | `lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib UniversalRookDualityAllR) |
+| `lean/VerifyAG26UnifiedAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAG26UnifiedAxioms) |
+| `lean/VerifyAG27Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAG27Axioms) |
 | `lean/VerifyAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/VerifyCapSetPhaseAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyCapSetPhaseAxioms) |
 | `lean/VerifyChainV22Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyChainV22Axioms) |
+| `lean/VerifyCriticalDiagV23Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib VerifyCriticalDiagV23Axioms) |
 | `lean/VerifyDegree6ChainAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyDegree6ChainAxioms) |
 | `lean/VerifyFiniteAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyFiniteAxioms) |
 | `lean/VerifyFrontierV21Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyFrontierV21Axioms) |
+| `lean/VerifyHierarchyBoundariesAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyHierarchyBoundariesAxioms) |
 | `lean/VerifyHigherLasserreAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lean/VerifyL3H3SAFrontierAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyL3H3SAFrontierAxioms) |
 | `lean/VerifyLinearL2Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
@@ -426,7 +500,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/VerifyUnifiedBarrierAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyUnifiedBarrierAxioms) |
 | `lean/VerifyUniversalBarriersAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyUniversalBarriersAxioms) |
 | `lean/VerifyV021Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyV021Axioms) |
+| `lean/VerifyV022Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyV022Axioms) |
 | `lean/VerifyV022UnifiedAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyV022UnifiedAxioms) |
+| `lean/VerifyV023Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyV023Axioms) |
+| `lean/VerifyV023CriticalDualityAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyV023CriticalDualityAxioms) |
+| `lean/VerifyV023CriticalSoSAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyV023CriticalSoSAxioms) |
+| `lean/VerifyV023UnifiedAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyV023UnifiedAxioms) |
 | `lean/Z4ExponentialDrop.lean` | `lean` | `leanprover/lean4:v4.35.0` | 56 | 0 | no | lake target (lean_lib Z4ExponentialDrop) |
 | `lean/Z4HadamardRankCollapse.lean` | `lean` | `leanprover/lean4:v4.35.0` | 29 | 0 | no | lake target (lean_lib Z4HadamardRankCollapse) |
 | `lean/Z4Pow4Exact128.lean` | `lean` | `leanprover/lean4:v4.35.0` | 75 | 0 | no | lake target (lean_lib Z4Pow4Exact128) |
@@ -437,7 +516,38 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Z4PowZeroGapPhaseTransition.lean` | `lean` | `leanprover/lean4:v4.35.0` | 41 | 0 | no | lake target (lean_lib Z4PowZeroGapPhaseTransition) |
 | `lean/Z4RankObstruction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 61 | 0 | no | lake target (lean_lib Z4RankObstruction) |
 | `lean/Z4SurplusCollapse.lean` | `lean` | `leanprover/lean4:v4.35.0` | 47 | 0 | no | lake target (lean_lib Z4SurplusCollapse) |
+| `lean/Z4WalshHoffmanCollapse.lean` | `lean` | `leanprover/lean4:v4.35.0` | 45 | 0 | no | lake target (lean_lib Z4WalshHoffmanCollapse) |
 | `lean/ZeHuaLuCapSetCert.lean` | `lean` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib ZeHuaLuCapSetCert) |
+| `lean/palomar_ag26_universal/AdversarialTests.lean` | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lean/palomar_ag26_universal/Challenge.lean` | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_ag26_universal/NonVacuity.lean` | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_ag26_universal/Solution.lean` | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib Solution) |
+| `lean/palomar_ag27_spectral_sos/AdversarialTests.lean` | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lean/palomar_ag27_spectral_sos/Challenge.lean` | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_ag27_spectral_sos/NonVacuity.lean` | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_ag27_spectral_sos/Solution.lean` | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | 34 | 0 | no | lake target (lean_lib Solution) |
+| `lean/palomar_capset_degree6/AdversarialTests.lean` | `lean/palomar_capset_degree6` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lean/palomar_capset_degree6/Challenge.lean` | `lean/palomar_capset_degree6` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_capset_degree6/Falsify/NegativeTamper.lean` | `lean/palomar_capset_degree6` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lean/palomar_capset_degree6/NonVacuity.lean` | `lean/palomar_capset_degree6` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_capset_degree6/Solution.lean` | `lean/palomar_capset_degree6` | `leanprover/lean4:v4.35.0` | 33 | 0 | no | lake target (lean_lib Solution) |
+| `lean/palomar_capset_l3/Challenge.lean` | `lean/palomar_capset_l3` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_capset_l3/Falsify/NegControlLineZero.lean` | `lean/palomar_capset_l3` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lean/palomar_capset_l3/NonVacuity.lean` | `lean/palomar_capset_l3` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_capset_l3/Solution.lean` | `lean/palomar_capset_l3` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib Solution) |
+| `lean/palomar_critical_diagonal_v23/AdversarialTests.lean` | `lean/palomar_critical_diagonal_v23` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lean/palomar_critical_diagonal_v23/Challenge.lean` | `lean/palomar_critical_diagonal_v23` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_critical_diagonal_v23/NonVacuity.lean` | `lean/palomar_critical_diagonal_v23` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_critical_diagonal_v23/Solution.lean` | `lean/palomar_critical_diagonal_v23` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib Solution) |
+| `lean/palomar_critical_lasserre/Challenge.lean` | `lean/palomar_critical_lasserre` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_critical_lasserre/Falsify/NegControlBadZero.lean` | `lean/palomar_critical_lasserre` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lean/palomar_critical_lasserre/HigherOrderLib.lean` | `lean/palomar_critical_lasserre` | `leanprover/lean4:v4.35.0` | 90 | 0 | no | lake target (lean_lib HigherOrderLib) |
+| `lean/palomar_critical_lasserre/NonVacuity.lean` | `lean/palomar_critical_lasserre` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_critical_lasserre/Solution.lean` | `lean/palomar_critical_lasserre` | `leanprover/lean4:v4.35.0` | 68 | 0 | no | lake target (lean_lib Solution) |
+| `lean/palomar_critical_sos/AdversarialTests.lean` | `lean/palomar_critical_sos` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lean/palomar_critical_sos/Challenge.lean` | `lean/palomar_critical_sos` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_critical_sos/NonVacuity.lean` | `lean/palomar_critical_sos` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_critical_sos/Solution.lean` | `lean/palomar_critical_sos` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib Solution) |
 | `lean/palomar_frontier_chain/Challenge.lean` | `lean/palomar_frontier_chain` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lean/palomar_frontier_chain/Falsify.lean` | `lean/palomar_frontier_chain` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Falsify) |
 | `lean/palomar_frontier_chain/Falsify/NegControlV021.lean` | `lean/palomar_frontier_chain` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib Falsify) |
@@ -448,6 +558,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_higher_lasserre/Falsify/NegControlBadZero.lean` | `lean/palomar_higher_lasserre` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lean/palomar_higher_lasserre/NonVacuity.lean` | `lean/palomar_higher_lasserre` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `lean/palomar_higher_lasserre/Solution.lean` | `lean/palomar_higher_lasserre` | `leanprover/lean4:v4.35.0` | 101 | 0 | no | lake target (lean_lib Solution) |
+| `lean/palomar_multispecies_chain/AdversarialTests.lean` | `lean/palomar_multispecies_chain` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lean/palomar_multispecies_chain/Challenge.lean` | `lean/palomar_multispecies_chain` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_multispecies_chain/NonVacuity.lean` | `lean/palomar_multispecies_chain` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_multispecies_chain/Solution.lean` | `lean/palomar_multispecies_chain` | `leanprover/lean4:v4.35.0` | 13 | 0 | no | lake target (lean_lib Solution) |
 | `lean/palomar_obstruction_chain/Challenge.lean` | `lean/palomar_obstruction_chain` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lean/palomar_obstruction_chain/Falsify/NegControls.lean` | `lean/palomar_obstruction_chain` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | in project dir; not a declared lake target |
 | `lean/palomar_obstruction_chain/NonVacuity.lean` | `lean/palomar_obstruction_chain` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
@@ -463,6 +577,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_v021/NonVacuity.lean` | `lean/palomar_v021` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `lean/palomar_v021/Solution.lean` | `lean/palomar_v021` | `leanprover/lean4:v4.35.0` | 176 | 0 | no | lake target (lean_lib Solution) |
 | `lean/palomar_v021/VerifyAxioms.lean` | `lean/palomar_v021` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/palomar_v023_critical_duality/AdversarialTests.lean` | `lean/palomar_v023_critical_duality` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lean/palomar_v023_critical_duality/Challenge.lean` | `lean/palomar_v023_critical_duality` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lean/palomar_v023_critical_duality/NonVacuity.lean` | `lean/palomar_v023_critical_duality` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lean/palomar_v023_critical_duality/Solution.lean` | `lean/palomar_v023_critical_duality` | `leanprover/lean4:v4.35.0` | 50 | 0 | no | lake target (lean_lib Solution) |
 | `lean/palomar_z4_hadamard/Challenge.lean` | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib Challenge) |
 | `lean/palomar_z4_hadamard/Falsify/NegControlTamper129.lean` | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lean/palomar_z4_hadamard/NonVacuity.lean` | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
@@ -506,14 +624,22 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/astra_heisenberg/FiveTerm.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/FiveTermIncrements.lean` | _(none)_ | _(none)_ | 26 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/OddCoordinates.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
+| `lab/atlas_review_20261130/CutoffDensity.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/CyclicDensity.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/FiveTermCutoffs.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/StrictPrefix28.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/cutoff22-23-55/Cutoff22Replay.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/cutoff22-future/BlockInduction.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/cutoff22-future/Compression.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
+| `lab/cutoff22-future/ReplayBlocks.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/cutoff22-lower/Period78.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `lab/cutoff27-34/ReplayBlocks27.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/witness211/Witness211.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -605,7 +731,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-38 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+46 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -626,14 +752,22 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/astra_heisenberg/FiveTerm.lean` | 12 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/FiveTermIncrements.lean` | 26 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/OddCoordinates.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/atlas_review_20261130/CutoffDensity.lean` | 5 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/CyclicDensity.lean` | 8 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/FiveTermCutoffs.lean` | 14 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/atlas_review_20261130/StrictPrefix28.lean` | 9 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/ReturnCone.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/cutoff22-23-55/Cutoff22Replay.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-future/BlockInduction.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-future/Compression.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-future/ReplayBlocks.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff22-lower/Period78.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `lab/cutoff27-34/ReplayBlocks27.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sparse_formal/FormulaAudit.lean` | 9 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | 4 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | 24 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/witness211/Witness211.lean` | 4 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | 0 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | 12 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -661,6 +795,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 455 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 563 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

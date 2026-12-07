@@ -1,6 +1,6 @@
 name = "erdos142-patched"
 version = "0.1.0"
-defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "GeneralCompression", "HigherCutoffsFrontier", "CutoffFrontierExt", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "Cutoff27Plateau", "Cutoff52Plateau", "Cutoff65Plateau", "Cutoff69Plateau", "Cutoff5_25", "HeisenbergH5", "H5AffineCap", "SheraliAdamsBarrier", "SheraliAdamsUniversal", "SA2FullCertEngine", "SA2CertDataA", "SA2CertDataB", "SA2CertDataC", "SA2CertDataD", "SA2FullCerts", "RothEscapeCascade", "MakerBreaker5AP", "MakerBreaker5APTable", "MakerBreaker5APShard0", "MakerBreaker5APShard1", "MakerBreaker5APShard2", "MakerBreaker5APShard3", "MakerBreaker5APShard4", "MakerBreaker5APShard5", "MakerBreaker5APShard6", "MakerBreaker5APShard7", "MakerBreaker5APFinal", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "StrictPrefixCertEngine", "RothEscapeD13", "RothEscapeD12", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "GrokMaxCardBitFast49Eq", "GrokMaxCardBitFast49Take01", "GrokMaxCardBitFast49Take0Skip1", "GrokMaxCardBitFast49Take", "GrokMaxCardBitFast49Skip", "GrokMaxCardBitFast49", "LratSoundness", "RothEscape", "SA2DualSoundness", "SA2CertEngine", "SA2CertsPart1", "SA2CertsPart2", "SA2CertsPart3", "SA2Cert40", "SA2CertsKernel", "K6RothEscape", "SAHierarchyBlindness", "SheraliAdamsHierarchyBarrier", "MakerBreaker3AP", "MakerBreaker4AP", "Order64Abelian", "Order64AbelianExt", "Exponent4GroupBound", "Z4RankObstruction", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "Lasserre2LinearBarrier", "SA2ExactLimit", "SAHierarchyExact", "SA2ExactSixThirteenths", "RookFolnerSA", "PrimeBaseSaturation", "Lasserre3Theory", "Lasserre3DualCerts", "Lasserre3PrimalData", "Lasserre3PrimalSliceA", "Lasserre3PrimalSliceB", "Lasserre3PrimalZ13", "Lasserre3CyclicSOS", "NonAbelianInfiniteAP4", "ErdosSelfridgeKAP", "MakerBreakerKAPMaster", "SaturationEnergyGap", "Extraspecial3APEscape", "NonAbelianOrder16Atlas", "Order64N8Engine", "Staircase64SplitEngine", "Staircase64M255Split", "Staircase64Q8Z4Z2", "Order64H4Def", "Order64Twist2Def", "AvoiderEnforcerOscillation", "NonAbelianOrder32Splitting", "SaturationK4Exact", "Order64AbelianComplete", "LasserreHigherKBarrier", "Lasserre2SharpN10", "SliceRankObstruction", "Z4ExponentialDrop", "SabatiniEvenBaerTransfer", "CsajbokNagyAllMSat", "AvoiderEnforcerK4N16Theory", "AvoiderEnforcerK4N16Table0", "AvoiderEnforcerK4N16Table1", "AvoiderEnforcerK4N16Table", "AvoiderEnforcerK4N16Shard0", "AvoiderEnforcerK4N16Shard1", "AvoiderEnforcerK4N16Shard2", "AvoiderEnforcerK4N16Shard3", "AvoiderEnforcerK4N16Shard4", "AvoiderEnforcerK4N16Shard5", "AvoiderEnforcerK4N16Shard6", "AvoiderEnforcerK4N16Shard7", "AvoiderEnforcerK4N16Uncond", "LasserreAllLevelBarrier", "Lasserre2Sharp10", "RookFolnerTower", "Z4SurplusCollapse", "SabatiniNilpotentBridge", "CyclicSaturationSqrt", "VerifyV021Axioms", "LasserreUniversalBarrier", "LasserreKMinus2Barrier", "Lasserre3BarrierH3", "Lasserre2LinearBarrier10", "SAFrontierExact", "SA2ExactH8", "VerifyL3H3SAFrontierAxioms", "LasserreSzemerediBarrier", "Lasserre2SharpTenth", "RookFolnerSA4Tower", "CsajbokNagyCyclicSat", "SabatiniBaerTransfer", "KaringulaLovettSliceRank", "CutoffK7ExactLadder", "VerifyChainV22Axioms", "Lasserre3H4LinearBarrier", "Lasserre2CapSetBarrier", "ExtraspecialExactArfWitt", "CsajbokNagySaturation", "VerifyFrontierV21Axioms", "LasserreLocalizingExact", "KrawtchoukLocalizingHypergraphs", "TiltedTowerCertData", "TiltedReducibleTower", "ZeHuaLuCapSetCert", "FrontierV022Cert", "VerifyV022UnifiedAxioms", "UniversalCriticalLasserre", "UniversalRookDuality", "SA2PrimeResonanceClosure", "VerifyV023CriticalDualityAxioms", "UniversalRookDualityAllR", "Lasserre2LocalizingCapSet", "Lasserre2LocalizingH3", "Lasserre3LocalizingH4", "Q8ExactThresholdCert", "VerifyHierarchyBoundariesAxioms", "VerifyFiniteAxioms"]
+defaultTargets = ["G2SequentialCounter", "SaturationCensusCriterion", "ProgressionClauses", "IntervalMaximum", "BlockTransfer", "CutoffWindow", "SaturationEndpoints", "SaturationIncidence", "CertificateGap", "Cutoff22Induction", "BlockInduction", "Compression", "GeneralCompression", "HigherCutoffsFrontier", "CutoffFrontierExt", "Witness211", "Period78", "Cutoff23Plateau", "Cutoff27Period35", "Cutoff27Period54", "Cutoff27Plateau", "Cutoff52Plateau", "Cutoff65Plateau", "Cutoff69Plateau", "Cutoff5_25", "HeisenbergH5", "H5AffineCap", "SheraliAdamsBarrier", "SheraliAdamsUniversal", "SA2FullCertEngine", "SA2CertDataA", "SA2CertDataB", "SA2CertDataC", "SA2CertDataD", "SA2FullCerts", "RothEscapeCascade", "MakerBreaker5AP", "MakerBreaker5APTable", "MakerBreaker5APShard0", "MakerBreaker5APShard1", "MakerBreaker5APShard2", "MakerBreaker5APShard3", "MakerBreaker5APShard4", "MakerBreaker5APShard5", "MakerBreaker5APShard6", "MakerBreaker5APShard7", "MakerBreaker5APFinal", "GapHistory", "FiniteFrontier", "StrictPrefixReduction", "StrictPrefixCertEngine", "RothEscapeD13", "RothEscapeD12", "OppositeRegime", "SheraliAdams1", "SheraliAdams1Certs", "PSDSeparationTheory", "PSDSeparation", "MaxCardBitmask", "GrokMaxCardBitmaskExt", "GrokMaxCardBitmaskExt46", "GrokMaxCardBitmaskExtTable", "MaxCardFast", "MaxCardR4", "MaxCardR5", "MaxCardR6", "MaxCardHigherK", "MaxCardBitFast", "MaxCardBitFast47", "MaxCardBitFast48", "GrokMaxCardBitFast49Eq", "GrokMaxCardBitFast49Take01", "GrokMaxCardBitFast49Take0Skip1", "GrokMaxCardBitFast49Take", "GrokMaxCardBitFast49Skip", "GrokMaxCardBitFast49", "LratSoundness", "RothEscape", "SA2DualSoundness", "SA2CertEngine", "SA2CertsPart1", "SA2CertsPart2", "SA2CertsPart3", "SA2Cert40", "SA2CertsKernel", "K6RothEscape", "SAHierarchyBlindness", "SheraliAdamsHierarchyBarrier", "MakerBreaker3AP", "MakerBreaker4AP", "Order64Abelian", "Order64AbelianExt", "Exponent4GroupBound", "Z4RankObstruction", "LeanLRAT", "Order64LRAT", "Lasserre2Cert", "Lasserre2LinearBarrier", "SA2ExactLimit", "SAHierarchyExact", "SA2ExactSixThirteenths", "RookFolnerSA", "PrimeBaseSaturation", "Lasserre3Theory", "Lasserre3DualCerts", "Lasserre3PrimalData", "Lasserre3PrimalSliceA", "Lasserre3PrimalSliceB", "Lasserre3PrimalZ13", "Lasserre3CyclicSOS", "NonAbelianInfiniteAP4", "ErdosSelfridgeKAP", "MakerBreakerKAPMaster", "SaturationEnergyGap", "Extraspecial3APEscape", "NonAbelianOrder16Atlas", "Order64N8Engine", "Staircase64SplitEngine", "Staircase64M255Split", "Staircase64Q8Z4Z2", "Order64H4Def", "Order64Twist2Def", "AvoiderEnforcerOscillation", "NonAbelianOrder32Splitting", "SaturationK4Exact", "Order64AbelianComplete", "LasserreHigherKBarrier", "Lasserre2SharpN10", "SliceRankObstruction", "Z4ExponentialDrop", "SabatiniEvenBaerTransfer", "CsajbokNagyAllMSat", "AvoiderEnforcerK4N16Theory", "AvoiderEnforcerK4N16Table0", "AvoiderEnforcerK4N16Table1", "AvoiderEnforcerK4N16Table", "AvoiderEnforcerK4N16Shard0", "AvoiderEnforcerK4N16Shard1", "AvoiderEnforcerK4N16Shard2", "AvoiderEnforcerK4N16Shard3", "AvoiderEnforcerK4N16Shard4", "AvoiderEnforcerK4N16Shard5", "AvoiderEnforcerK4N16Shard6", "AvoiderEnforcerK4N16Shard7", "AvoiderEnforcerK4N16Uncond", "LasserreAllLevelBarrier", "Lasserre2Sharp10", "RookFolnerTower", "Z4SurplusCollapse", "SabatiniNilpotentBridge", "CyclicSaturationSqrt", "VerifyV021Axioms", "LasserreUniversalBarrier", "LasserreKMinus2Barrier", "Lasserre3BarrierH3", "Lasserre2LinearBarrier10", "SAFrontierExact", "SA2ExactH8", "VerifyL3H3SAFrontierAxioms", "LasserreSzemerediBarrier", "Lasserre2SharpTenth", "RookFolnerSA4Tower", "CsajbokNagyCyclicSat", "SabatiniBaerTransfer", "KaringulaLovettSliceRank", "CutoffK7ExactLadder", "VerifyChainV22Axioms", "Lasserre3H4LinearBarrier", "Lasserre2CapSetBarrier", "ExtraspecialExactArfWitt", "CsajbokNagySaturation", "VerifyFrontierV21Axioms", "LasserreLocalizingExact", "KrawtchoukLocalizingHypergraphs", "TiltedTowerCertData", "TiltedReducibleTower", "ZeHuaLuCapSetCert", "FrontierV022Cert", "VerifyV022UnifiedAxioms", "UniversalCriticalLasserre", "UniversalRookDuality", "SA2PrimeResonanceClosure", "VerifyV023CriticalDualityAxioms", "UniversalRookDualityAllR", "Lasserre2LocalizingCapSet", "Lasserre2LocalizingH3", "Lasserre3LocalizingH4", "Q8ExactThresholdCert", "VerifyHierarchyBoundariesAxioms", "VerifyFiniteAxioms", "CriticalLasserreLinearBarrier", "Order64OrbitTables", "Order64Exponent4Classification", "RookFolnerExactExt", "VerifyV022Axioms", "Lasserre3CapSetPoly", "Lasserre3CapSetAff", "Lasserre3CapSetBarrier", "SA2UniversalAndK11Exact", "VerifyV023Axioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -29,7 +29,6 @@ name = "SatPrefixCounter"
 
 [[lean_lib]]
 name = "CutoffDensity"
-srcDir = "../lab/atlas_review_20261130"
 
 [[lean_lib]]
 name = "CutoffWindow"
@@ -54,11 +53,9 @@ name = "Cutoff22Induction"
 
 [[lean_lib]]
 name = "BlockInduction"
-srcDir = "../lab/cutoff22-future"
 
 [[lean_lib]]
 name = "Compression"
-srcDir = "../lab/cutoff22-future"
 
 [[lean_lib]]
 name = "Cutoff23Plateau"
@@ -71,27 +68,15 @@ name = "Cutoff27Period54"
 
 [[lean_lib]]
 name = "Witness211"
-srcDir = "../lab/witness211"
 
 [[lean_lib]]
 name = "Period78"
-srcDir = "../lab/cutoff22-lower"
 
 [[lean_lib]]
 name = "FiniteFrontier"
 
 [[lean_lib]]
 name = "VerifyFiniteAxioms"
-
-[[lean_exe]]
-name = "cutoff22_replay"
-root = "Cutoff22Replay"
-srcDir = "../lab/cutoff22-23-55"
-
-[[lean_exe]]
-name = "replay_blocks"
-root = "ReplayBlocks"
-srcDir = "../lab/cutoff22-future"
 
 [[lean_lib]]
 name = "G2SequentialCounter"
@@ -278,11 +263,6 @@ name = "HeisenbergH5"
 
 [[lean_lib]]
 name = "SheraliAdamsBarrier"
-
-[[lean_exe]]
-name = "replay_blocks_27"
-root = "ReplayBlocks27"
-srcDir = "../lab/cutoff27-34"
 
 [[lean_lib]]
 name = "SheraliAdamsUniversal"
@@ -940,6 +920,66 @@ name = "FrontierV023Cert"
 
 [[lean_lib]]
 name = "VerifyV023UnifiedAxioms"
+
+[[lean_lib]]
+name = "HigherOrderLasserreBarrier"
+
+[[lean_lib]]
+name = "CriticalLasserreLinearBarrier"
+
+[[lean_lib]]
+name = "Order64OrbitTables"
+
+[[lean_lib]]
+name = "Order64Exponent4Classification"
+
+[[lean_lib]]
+name = "RookFolnerExactExt"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X0"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X1"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X2"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X3"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X4"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X5"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X6"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4N16X7"
+
+[[lean_lib]]
+name = "AvoiderEnforcerK4Unconditional"
+
+[[lean_lib]]
+name = "VerifyV022Axioms"
+
+[[lean_lib]]
+name = "Lasserre3CapSetPoly"
+
+[[lean_lib]]
+name = "Lasserre3CapSetAff"
+
+[[lean_lib]]
+name = "Lasserre3CapSetBarrier"
+
+[[lean_lib]]
+name = "SA2UniversalAndK11Exact"
+
+[[lean_lib]]
+name = "VerifyV023Axioms"
 
 [[lean_lib]]
 name = "LasserreCriticalDiagonalAllR"

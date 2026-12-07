@@ -2756,7 +2756,7 @@ theorem certified_folner_upper_limit
 set_option maxRecDepth 200000
 set_option maxHeartbeats 2000000
 
-private theorem scale_div_le {g : Int} (hg : 0 < g) {a b : Int}
+theorem scale_div_le {g : Int} (hg : 0 < g) {a b : Int}
     (h : g * a ≤ g * b) : a ≤ b :=
   Int.le_of_mul_le_mul_left h hg
 

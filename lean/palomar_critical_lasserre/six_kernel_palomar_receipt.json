@@ -1,0 +1,54 @@
+{
+  "package": "lean/palomar_critical_lasserre",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "audit": {
+    "theorems": [
+      "PalomarCriticalLasserre.solve_critical_diagonal_all_r_ge_3",
+      "PalomarCriticalLasserre.solve_lasserre3_H4",
+      "PalomarCriticalLasserre.solve_lasserre4_H5",
+      "PalomarCriticalLasserre.solve_subdiagonal_pair_obstruction"
+    ],
+    "theorem_count": 4,
+    "export_bytes": 21718547,
+    "kernels_passed": 6,
+    "lean_warning_as_error": {
+      "rc": 0,
+      "seconds": 3.0
+    },
+    "axioms": {
+      "rc": 0,
+      "forbidden": 0,
+      "summary_lines": [
+        "'PalomarCriticalLasserre.solve_critical_diagonal_all_r_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarCriticalLasserre.solve_lasserre3_H4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarCriticalLasserre.solve_lasserre4_H5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'PalomarCriticalLasserre.solve_subdiagonal_pair_obstruction' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "leanchecker": {
+      "rc": 0,
+      "seconds": 4.72
+    },
+    "leanchecker_paranoid": {
+      "rc": 0,
+      "seconds": 4.65
+    },
+    "con_leche": {
+      "rc": 0,
+      "seconds": 0.95,
+      "summary": "con-leche: accepted 3200 declarations (--verified)"
+    },
+    "con_ron": {
+      "rc": 0,
+      "seconds": 0.59,
+      "summary": "con-ron: accepted 3200 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "rc": 0,
+      "seconds": 3.0,
+      "status": "PASS",
+      "summary": ""
+    }
+  },
+  "status": "ALL_6_KERNELS_PASS"
+}

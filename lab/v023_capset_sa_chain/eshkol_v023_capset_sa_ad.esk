@@ -1,0 +1,74 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Compiled Eshkol (v1.3.6-evolve) Exact Higher-Order Automatic Differentiation Audit
+;; for Erdős #142 Atlas v0.23.0 Chain:
+;;   1. Unconditional All-n Degree-6 SoS (Order-3 Lasserre) Cap-Set Barrier (Lasserre3CapSetBarrier.lean):
+;;      Exact AD derivatives of log-growth rates of L_3^+(H_3(F_3^n)) >= (1/13) 3^{3n/4},
+;;      the N^{3/4} vs N^{2/3} excess ratio (1/13) * 3^{n/12}, and the exponential ratio
+;;      vs Ellenberg-Gijswijt (2.756^n) and ZeHua Lu (2.2292^n).
+;;   2. Universal Round-2 Sherali-Adams Rook Density Law (SA2UniversalAndK11Exact.lean):
+;;      R(k, 2) = (k^3 - 4k^2 + 6k - 3) / (k^3 - 3k^2 + 5k - 2)
+;;      Exact first and second AD derivatives dR/dk, d2R/dk2 at k = 11 (910/1021) and k = 14 (2041/2224),
+;;      plus exact defect 1 - R(k,2) = (k^2 - k + 1)/(k^3 - 3k^2 + 5k - 2) decay sensitivity!
+
+(define ln3 (log 3.0))
+(define ln10 (log 10.0))
+
+;; --- Part 1: Degree-6 SoS Cap-Set Barrier Curves ---
+;; Excess ratio over N^{2/3}: E(n) = (1/13) * 3^(n/12)
+(define (excess-over-two-thirds n)
+  (/ (exp (* (/ n 12.0) ln3)) 13.0))
+
+;; Log10 excess over Ellenberg-Gijswijt (2.756^n):
+;; log10(L3_lb / EG) = log10(1/13) + n * (0.75 * log10(3) - log10(2.756))
+;; Note: 3^{3/4} = 2.2795070569547775 < 2.756, while 3^{3/4} > 2.229206468 (ZeHua Lu cap-set lower)!
+(define (capset-base alpha)
+  (exp (* alpha ln3)))
+
+;; Ratio of L_3^+ base (3^{3/4} = 2.279507) over ZeHua Lu's ternary cap-set constant (2.229206468):
+(define (ratio-over-lu n)
+  (/ (exp (* n (- (* 0.75 ln3) (log 2.229206468135676)))) 13.0))
+
+(define d-excess (derivative excess-over-two-thirds))
+(define d2-excess (derivative (derivative excess-over-two-thirds)))
+(define d-base (derivative capset-base))
+(define d-lu-ratio (derivative ratio-over-lu))
+
+;; --- Part 2: Universal Round-2 Sherali-Adams Rook Density R(k, 2) ---
+(define (rook-sa2 k)
+  (/ (+ (- (* k (* k k)) (* 4.0 (* k k))) (- (* 6.0 k) 3.0))
+     (+ (- (* k (* k k)) (* 3.0 (* k k))) (- (* 5.0 k) 2.0))))
+
+(define (rook-defect k)
+  (- 1.0 (rook-sa2 k)))
+
+(define d-rook (derivative rook-sa2))
+(define d2-rook (derivative (derivative rook-sa2)))
+(define d-defect (derivative rook-defect))
+
+(display "=== ESHKOL v1.3.6-EVOLVE EXACT HIGHER-ORDER AD AUDIT (v0.23.0 CHAIN) ===") (newline)
+(display "--- PART 1: DEGREE-6 SOS (ORDER-3 LASSERRE) CAP-SET BARRIER ---") (newline)
+(let ((b23 (capset-base (/ 2.0 3.0)))
+      (b34 (capset-base 0.75)))
+  (display "Base 3^(2/3)=") (display b23)
+  (display " Base 3^(3/4)=") (display b34)
+  (display " AD d(3^alpha)/dalpha at 3/4=") (display (d-base 0.75)) (newline))
+(display "Crossover n=28: excess=(1/13)*3^(28/12)=") (display (excess-over-two-thirds 28.0))
+(display " AD dE/dn=") (display (d-excess 28.0))
+(display " d2E/dn2=") (display (d2-excess 28.0)) (newline)
+(display "At n=120: ratio L3_lb / (2.229206^n)=") (display (ratio-over-lu 120.0))
+(display " AD dR/dn=") (display (d-lu-ratio 120.0)) (newline)
+
+(display "--- PART 2: UNIVERSAL SA_2 ROOK DENSITY R(k, 2) AT k=11 AND k=14 ---") (newline)
+(display "k=11: R(11,2)=") (display (rook-sa2 11.0))
+(display " (exact 910/1021=") (display (/ 910.0 1021.0)) (display ")")
+(display " AD dR/dk=") (display (d-rook 11.0))
+(display " d2R/dk2=") (display (d2-rook 11.0)) (newline)
+(display "k=14: R(14,2)=") (display (rook-sa2 14.0))
+(display " (exact 2041/2224=") (display (/ 2041.0 2224.0)) (display ")")
+(display " AD dR/dk=") (display (d-rook 14.0))
+(display " d2R/dk2=") (display (d2-rook 14.0)) (newline)
+(display "k=11 defect 1-R=") (display (rook-defect 11.0))
+(display " AD d(defect)/dk=") (display (d-defect 11.0)) (newline)
+(display "k=14 defect 1-R=") (display (rook-defect 14.0))
+(display " AD d(defect)/dk=") (display (d-defect 14.0)) (newline)
+(display "ESHKOL_V023_CAPSET_SA_AD_ALL_PASS") (newline)

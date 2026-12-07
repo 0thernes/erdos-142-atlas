@@ -1,0 +1,11 @@
+=== PALOMAR-CAPSET-L3 6-KERNEL ZERO-IMPORT AUDIT ===
+  Challenge.lean zero-import check: PASS (0 imports)
+  Falsify/NegControlLineZero.lean (-DwarningAsError=true): exit=0
+  [palomar/Challenge] leanchecker: exit=0 (3.25s)
+  [palomar/Challenge] leanchecker-paranoid: exit=0 (3.13s)
+  [palomar/Solution] leanchecker: exit=0 (3.17s)
+  [palomar/Solution] leanchecker-paranoid: exit=0 (3.16s)
+  Solution (3 exported targets): leanchecker=3.27s(0), paranoid=3.13s(0), export=60,508,389B, con-leche=9.99s[con-leche: accepted 4603 declarations (--verified)], con-ron=6.98s[con-ron: accepted 4603 declarations (--verified)], nanoda=27.31s(exit=0)[Checked 4942 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (1 exported targets): leanchecker=4.43s(0), paranoid=3.18s(0), export=60,178,998B, con-leche=12.31s[con-leche: accepted 4578 declarations (--verified)], con-ron=7.43s[con-ron: accepted 4578 declarations (--verified)], nanoda=30.22s(exit=0)[Checked 4917 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Live NegativeTamper (capset_false_crossover_n26): REJECTED cleanly (exit=1)
+RESULT: PALOMAR-CAPSET-L3 PASSED ALL 6 INDEPENDENT KERNELS + ZERO-IMPORT CHALLENGE + LIVE TAMPER TEST!

@@ -1,0 +1,6 @@
+=== ZIG 0.17 (-OReleaseSafe) EXACT i128 VERIFIER (v0.23.0 CHAIN) ===
+  [PASS] SA_2(H_11) = 910/1021 (74 tpls, M=33, D=164710, y1=-184801, cost=1091953)
+  [PASS] SA_2(H_14) = 2041/2224 (60 tpls, M=26, D=212264, y1=-231296, cost=1428243)
+  [PASS] Universal 3-weight SA_2 dual verified exact for all k=3..250
+  [PASS] Lasserre3CapSet mCap3(n) verified n=0..80 (u256, mCap3(28)=26916, mCap3(26)=15981) + 4/4 live tampers rejected
+ZIG_V023_CAPSET_SA_ALL_PASS

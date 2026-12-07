@@ -60,8 +60,15 @@ NEW_LEAN_MODULES = [
 ]
 
 
-def sha256_file(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+def sha256_eol_variants(p: Path) -> set[str]:
+    raw = p.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return {
+        hashlib.sha256(raw).hexdigest(),
+        hashlib.sha256(lf).hexdigest(),
+        hashlib.sha256(crlf).hexdigest(),
+    }
 
 
 def strip_lean_comments(src: str) -> str:
@@ -136,7 +143,7 @@ class Lasserre3H3SAFrontierTests(unittest.TestCase):
         self.assertTrue(rec["negative_tamper_control"]["passed"])
         self.assertNotEqual(rec["negative_tamper_control"]["exit_code"], 0)
         for rel, h in rec["source_sha256"].items():
-            self.assertEqual(sha256_file(PALOMAR / rel), h, f"Palomar SHA-256 drift on {rel}")
+            self.assertIn(h, sha256_eol_variants(PALOMAR / rel), f"Palomar SHA-256 drift on {rel}")
 
     def test_04_main_six_kernel_receipt(self):
         rp = LAB / "six_kernel_v021_receipt.json"
@@ -159,7 +166,7 @@ class Lasserre3H3SAFrontierTests(unittest.TestCase):
         self.assertTrue(rec["negative_tamper_control"]["passed"])
         self.assertNotEqual(rec["negative_tamper_control"]["exit_code"], 0)
         for fname, h in rec["source_sha256"].items():
-            self.assertEqual(sha256_file(LEAN / fname), h, f"Main Lean SHA-256 drift on {fname}")
+            self.assertIn(h, sha256_eol_variants(LEAN / fname), f"Main Lean SHA-256 drift on {fname}")
 
     def test_05_multilang_receipt_and_zero_binaries(self):
         rp = LAB / "multilang_verification_receipt.json"
@@ -168,7 +175,7 @@ class Lasserre3H3SAFrontierTests(unittest.TestCase):
         for tc in ("safe_rust", "zig_release_safe", "iso_c11_x64_asm", "eshkol_v1_3_6", "qgtl_qrng_rct_paper6_only"):
             self.assertTrue(rec["toolchains"][tc]["passed"], f"Toolchain {tc} did not pass")
         for fname, h in rec["source_sha256"].items():
-            self.assertEqual(sha256_file(LAB / fname), h, f"Multi-lang source SHA-256 drift on {fname}")
+            self.assertIn(h, sha256_eol_variants(LAB / fname), f"Multi-lang source SHA-256 drift on {fname}")
         # Enforce Build Standard A24: zero stray compiled binaries inside lab/lasserre3_h3_sa_frontier/
         bad_exts = {".exe", ".obj", ".o", ".dll", ".pdb", ".lib"}
         for f in LAB.rglob("*"):

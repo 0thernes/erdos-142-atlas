@@ -1,0 +1,10 @@
+MOONLAB_QGTL_QRNG_V022_START
+QUARANTINE_NOTE=Exploratory_diagnostic_only_never_cited_in_pure_math_Papers_1_to_5
+MOONLAB_ORBIT id=7 label=rk2_obstructed_#7 alpha4=34 trace=1.000000 purity=0.543253 S2_fiber=0.880305 QGTL_peak_gbb=0.548123 peak_beta=0.05
+MOONLAB_ORBIT id=11 label=rk2_Twist2_#11 alpha4=34 trace=1.000000 purity=0.460208 S2_fiber=1.119643 QGTL_peak_gbb=0.532229 peak_beta=0.05
+MOONLAB_ORBIT id=8 label=rk2_twin_#8 alpha4=36 trace=1.000000 purity=0.438272 S2_fiber=1.190103 QGTL_peak_gbb=1.035407 peak_beta=0.05
+MOONLAB_ORBIT id=13 label=rk3_bounce_#13 alpha4=36 trace=1.000000 purity=0.475309 S2_fiber=1.073063 QGTL_peak_gbb=0.524881 peak_beta=0.05
+MOONLAB_ORBIT id=16 label=rk3_bounce_#16 alpha4=36 trace=1.000000 purity=0.438272 S2_fiber=1.190103 QGTL_peak_gbb=0.950759 peak_beta=0.05
+QRNG_VS_SPLITMIX_RCT_TWIST2 n=40 qrng_mean=31.200(max=34) splitmix_mean=31.850(max=34) welch_z=-1.488 verdict=HONEST_NULL_NO_QUANTUM_ADVANTAGE
+MOONLAB_QGTL_QRNG_V022_PASS
+

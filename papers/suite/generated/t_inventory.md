@@ -2,16 +2,16 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 
 | directory | files |
 |---|---|
-| `lab` | 737 |
+| `lab` | 1067 |
+| `lean` | 459 |
 | `research_notes` | 343 |
 | `erdos142-opus-computation` | 304 |
 | `grok-dossier` | 304 |
+| `papers` | 294 |
 | `neon4-dossier` | 250 |
-| `lean` | 210 |
-| `papers` | 186 |
+| `docs` | 79 |
 | `(root files)` | 78 |
-| `docs` | 71 |
-| `scripts` | 65 |
+| `scripts` | 66 |
 | `seats` | 50 |
 | `mcode-lab` | 48 |
 | `opus-dossier` | 35 |
@@ -20,6 +20,7 @@ Table: Tracked files by top-level directory. Source: `git ls-files` at the build
 | `white-paper` | 19 |
 | `.github` | 12 |
 | `repo-checklist` | 11 |
+| `palomar-package` | 10 |
 | `google-ai-search` | 9 |
 | `erdos142-codex-computation` | 6 |
 | `.cursor` | 1 |

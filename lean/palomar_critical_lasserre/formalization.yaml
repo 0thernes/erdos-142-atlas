@@ -1,0 +1,32 @@
+schema_version: "1.0"
+package_id: "0thernes-erdos142-critical-lasserre-diagonal"
+title: "Universal Critical-Boundary (k = r + 1) Lasserre / Degree-2r Sum-of-Squares Linear Blindness via Single-Vertex Completion Squares & Cross-Partition Rigidity"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_module: "Challenge"
+solution_module: "Solution"
+non_vacuity_module: "NonVacuity"
+axioms_allowed:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+verification_kernels:
+  - "lean 4.35.0 (-DwarningAsError=true)"
+  - "leanchecker"
+  - "leanchecker-paranoid"
+  - "con-leche --verified"
+  - "con-ron --verified"
+  - "nanoda_bin (unpermitted_axiom_hard_error=true)"
+epistemic_scope:
+  proves_erdos_142: false
+  status_of_erdos_142: "OPEN"
+  what_is_proved:
+    - "Universal critical-boundary hypergraph barrier L_r^+(H) >= N / criticalDenom(r, Delta_2, Delta_twin) for all r >= 3, k = r + 1, N"
+    - "Universal critical-diagonal k-AP barrier L_r^+(H_{r+1}(N)) >= N / diagDenom(r) for all r >= 3 and all N (including Degree-6 SoS on 4-APs H_4, Degree-8 SoS on 5-APs H_5, Degree-10 SoS on 6-APs H_6)"
+    - "Sharp sub-diagonal k = r = 3 obstruction showing unbounded Theta(N) pair-level (2, 3) degree for L_3(H_3)"

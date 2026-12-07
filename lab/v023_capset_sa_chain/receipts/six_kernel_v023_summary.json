@@ -1,0 +1,237 @@
+{
+  "main_modules": {
+    "Lasserre3CapSetPoly": {
+      "module": "Lasserre3CapSetPoly",
+      "targets": 0,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 22.45
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 30.84
+      }
+    },
+    "Lasserre3CapSetAff": {
+      "module": "Lasserre3CapSetAff",
+      "targets": 0,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 6.08
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 7.46
+      }
+    },
+    "Lasserre3CapSetBarrier": {
+      "module": "Lasserre3CapSetBarrier",
+      "targets": 10,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 15.24
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 18.61
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 60417311,
+        "time_s": 5.53
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 11.51,
+        "detail": "con-leche: accepted 4550 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 7.64,
+        "detail": "con-ron: accepted 4550 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 29.18,
+        "detail": "Checked 4887 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "SA2UniversalAndK11Exact": {
+      "module": "SA2UniversalAndK11Exact",
+      "targets": 8,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 48.42
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 59.69
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 24766669,
+        "time_s": 1.74
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 40.72,
+        "detail": "con-leche: accepted 3221 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 21.48,
+        "detail": "con-ron: accepted 3221 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 3221225725,
+        "time_s": 2.31,
+        "detail": "WINDOWS_1MB_STACK_LIMIT_0xC00000FD"
+      }
+    },
+    "SA2UniversalAndK11Exact_symbolic": {
+      "module": "SA2UniversalAndK11Exact_symbolic",
+      "targets": 6,
+      "leanexport": {
+        "exit": 0,
+        "bytes": 16911353,
+        "time_s": 1.55
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 1.13,
+        "detail": "con-leche: accepted 2565 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 0.67,
+        "detail": "con-ron: accepted 2565 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 2.5,
+        "detail": "Checked 2867 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar": {
+    "Solution": {
+      "module": "Solution",
+      "targets": 3,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.27
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.13
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 60508389,
+        "time_s": 3.06
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 9.99,
+        "detail": "con-leche: accepted 4603 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 6.98,
+        "detail": "con-ron: accepted 4603 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 27.31,
+        "detail": "Checked 4942 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "NonVacuity": {
+      "module": "NonVacuity",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 4.43
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.18
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 60178998,
+        "time_s": 2.76
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 12.31,
+        "detail": "con-leche: accepted 4578 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 7.43,
+        "detail": "con-ron: accepted 4578 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 30.22,
+        "detail": "Checked 4917 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar_checkers": {
+    "Challenge": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.25
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.13
+      }
+    },
+    "Solution": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.17
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.16
+      }
+    }
+  },
+  "tampers": {
+    "capset_false_crossover_n26": 1,
+    "sa2_false_h11_tighter_909": 1
+  },
+  "verify_axioms_count": 25,
+  "axiom_lines": [
+    "'Lasserre3CapSet.RU_low_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.RU_23_support_and_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.RU_33_diag_ge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.RU_33_offdiag_classify' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.quadLasserre_muCap3_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.mCap3_ge_672' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSet.mCap3_pow4_ge' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSet.mCap3_cube_lt_pow3' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSet.mCap3_pow4_le_all' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSet.mCap3_pow4_le_ge28' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSet.lasserre3_capset_integral_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.lasserre3_capset_barrier_param' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.lasserre3_capset_three_fourths_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.lasserre3_capset_strictly_beats_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.lasserre3_capset_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSet.muCap3_line_zero' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSet.muCap3_single' depends on axioms: [propext, Quot.sound]",
+    "'SA2UniversalAndK11Exact.sa2_H11_exact_limit_910_over_1021' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2UniversalAndK11Exact.sa2_H14_exact_limit_2041_over_2224' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2UniversalAndK11Exact.indicator_SA2HyperFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2UniversalAndK11Exact.rook_SA2HyperFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2UniversalAndK11Exact.sa2_complete_hypergraph_exact_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2UniversalAndK11Exact.complete_eq_cyclic_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2UniversalAndK11Exact.sa2_cyclic_prime_k_plus_2_exact_all_k' depends on axioms: [propext,",
+    "'SA2UniversalAndK11Exact.sa2_cyclic_prime_infinite_family' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "palomar_falsify_exit": 0
+}

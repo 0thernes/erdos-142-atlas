@@ -4,4 +4,4 @@ Every erratum the atlas has recorded is listed in Table 5 with its status at thi
 
 <!-- include: generated/t_errata.md -->
 
-The paper-level errata of the main white paper (P-1 to P-7) and edition updates (U-1 to U-58) are in [P1, §8].
+The paper-level errata of the main white paper (P-1 to P-7) and edition updates (U-1 to U-61) are in [P1, §8].
