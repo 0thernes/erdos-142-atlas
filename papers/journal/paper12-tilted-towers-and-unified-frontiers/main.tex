@@ -232,7 +232,7 @@ Inside zero-Mathlib Lean~4.35.0 (strictly standard axioms):
 Our Lean certification verifies every structural theorem, the full $7$D Table~4 alphabet, Table~2 safe witnesses (\code{table2_safe_witnesses_eqA1}), and the final Round-$9$ Perron matrices and $1000$th-power bracket. The intermediate $9$-round raw-row DP generating $(P_0, P_1, P_2)$ resides in ZeHua Lu's external Appendix~C archive (\code{node_rates.tsv}, \code{appendix_a_data.json}), which is not embedded in the arXiv HTML source and is therefore kept explicitly outside our kernel-checked scope.
 \end{remark}
 
-\section{Composite \texorpdfstring{$k = 8$}{k = 8} Cutoff Ladder, \texorpdfstring{$M_{\mathrm{BF}}(5) \le 35$}{M\_BF(5) <= 35}, and \texorpdfstring{$N \le 122$}{N <= 122} Top-Tail Census}\label{sec:frontiers}
+\section{Composite \texorpdfstring{$k = 8$}{k = 8} Cutoff Ladder, \texorpdfstring{$M_{\mathrm{BF}}(5) \le 35$}{M\_BF(5) at most 35}, and \texorpdfstring{$N \le 122$}{N at most 122} Top-Tail Census}\label{sec:frontiers}
 
 \subsection{First Exact Bounded-Difference Ladder for Composite Length \texorpdfstring{$k = 8$}{k = 8}}
 
@@ -271,7 +271,7 @@ $D \in \{11,\dots,13\}$ & $[3/4,\, 13/17]$ & $11{,}800{,}200$ & $11{,}824{,}891$
 \end{table}
 \FloatBarrier
 
-\subsection{Breaker-First \texorpdfstring{$5$}{5}-AP Maker--Breaker Threshold \texorpdfstring{$31 \le M_{\mathrm{BF}}(5) \le 35$}{31 <= M\_BF(5) <= 35}}
+\subsection{Breaker-First \texorpdfstring{$5$}{5}-AP Maker--Breaker Threshold \texorpdfstring{$31 \le M_{\mathrm{BF}}(5) \le 35$}{M\_BF(5) in [31, 35]}}
 
 In the unbiased Maker--Breaker game on $k$-APs inside $\{0, \dots, N-1\}$~\cite{ErdosSelfridge1973}, let $M_{\mathrm{BF}}(k)$ be the smallest $N$ at which Maker wins when Breaker moves first. Prior bounds bracketed $31 \le M_{\mathrm{BF}}(5) \le 36$. Using an exact alpha-beta solver (\code{mb_k5_fork_omp.cpp}, \code{mb_k5_finish35.cpp}) equipped with sound two-ply Maker double-threat fork pruning and passing all eight exact $k \in \{3, 4\}$ self-checks ($M_{\mathrm{MF}}(3)=5$, $M_{\mathrm{BF}}(3)=10$, $M_{\mathrm{MF}}(4)=13$, $M_{\mathrm{BF}}(4)=17$), we refuted all $18/18$ symmetry-inequivalent Breaker opening moves at $N = 35$ (moves $0,\dots,17$; the two hardest openings, $10$ and $16$, closed in $471{,}620{,}031$ and $467{,}276{,}639$ nodes respectively), establishing the tightened bound $31 \le M_{\mathrm{BF}}(5) \le 35$ (\texttt{computer-assisted}). At $N = 34$, $12/17$ openings are already refuted by Maker.
 
