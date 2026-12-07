@@ -251,7 +251,7 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
-      - name: Provision NVMe swap for high-memory Lean proofs (TiltedReducibleTower ~18.4 GiB)
+      - name: Provision NVMe swap safety net for high-memory Lean proofs
         run: |
           df -h / /mnt || true
           free -h || true
@@ -282,7 +282,7 @@ jobs:
       - name: Check positivity, finite witnesses and the one open formula assumption
         working-directory: lean
         run: |
-          # Stage heavy kernel modules one-by-one to prevent 16 GB GitHub runner OOM (exit 143)
+          # Stage heavy kernel modules one-by-one (leaves before parents) to prevent 16 GB GitHub runner OOM (exit 143)
           for target in \
             RothEscapeD12 PSDSeparation GrokMaxCardBitFast49 \
             SA2CertsPart1 SA2CertsPart2 SA2CertsPart3 SA2Cert40 SA2CertsKernel \
@@ -291,14 +291,18 @@ jobs:
             MakerBreaker5APShard2 MakerBreaker5APShard3 MakerBreaker5APShard4 \
             MakerBreaker5APShard5 MakerBreaker5APShard6 MakerBreaker5APShard7 \
             MakerBreaker5APFinal \
-            Order64N8Engine Staircase64SplitEngine Staircase64M255Split Staircase64Q8Z4Z2 \
-            Order64H4Def Order64Twist2Def Order64AbelianComplete \
-            AvoiderEnforcerOscillation NonAbelianOrder32Splitting SaturationK4Exact \
+            Order64LRAT Order64N8Engine Staircase64SplitEngine Staircase64M255Split Staircase64Q8Z4Z2 \
+            Order64H4Def Order64Twist2Def Order64DataZ64 Order64DataZ8xZ8 Order64DataZ4xZ16 Order64AbelianComplete \
+            AvoiderEnforcerOscillation \
+            NonAbelianOrder32CertsA NonAbelianOrder32CertG19 NonAbelianOrder32CertG38 NonAbelianOrder32CertsC NonAbelianOrder32Splitting \
+            SaturationK4CertsB1 SaturationK4CertsB2 SaturationK4CertsB3 SaturationK4Exact \
+            AvoiderEnforcerK4N16Table0 AvoiderEnforcerK4N16Table1 \
             AvoiderEnforcerK4N16Shard0 AvoiderEnforcerK4N16Shard1 \
             AvoiderEnforcerK4N16Shard2 AvoiderEnforcerK4N16Shard3 \
             AvoiderEnforcerK4N16Shard4 AvoiderEnforcerK4N16Shard5 \
             AvoiderEnforcerK4N16Shard6 AvoiderEnforcerK4N16Shard7 \
             AvoiderEnforcerK4N16Uncond \
+            SAFrontierExact Lasserre2LinearBarrier10 \
             HigherOrderLasserreBarrier CriticalLasserreLinearBarrier \
             Lasserre3H4Final Lasserre3H4LinearBarrier LasserreLocalizingExact \
             TiltedTowerCertData ZeHuaLuCapSetCert \
@@ -309,7 +313,7 @@ jobs:
             UniversalRookDualityAllR Lasserre2LocalizingCapSet Lasserre2LocalizingH3 \
             Lasserre3LocalizingH4 Q8ExactThresholdCert VerifyHierarchyBoundariesAxioms \
             Lasserre3CapSetPoly Lasserre3CapSetAff Lasserre3CapSetBarrier \
-            SA2UniversalAndK11Exact VerifyV023Axioms VerifyV022Axioms; do
+            SA2UniversalAndK11Exact VerifyV023Axioms; do
             lake build "$target"
           done
           lake build

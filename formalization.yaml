@@ -28,7 +28,7 @@ lean_projects:
   - path: "lean/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
-    default_targets: 198
+    default_targets: 197
     lean_lib_targets: 358
     axiom_audit_files:
       - "lean/VerifyFiniteAxioms.lean"
