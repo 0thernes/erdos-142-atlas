@@ -1,32 +1,32 @@
 # Appendix A. Artifact digests {.unnumbered}
 
-These SHA-256 values identify Git blob bytes at source commit `03b6b0d5292375b9037ee698c0baef6e1590b0ef`. The source commit identifies the input artifacts for this rendering.
+These SHA-256 values identify Git blob bytes at source commit `2b88bd66bb02220850049f01e56df3960dabbfa2`. The source commit identifies the input artifacts for this rendering.
 
 **Registers and generators.**
 
 - `FINDINGS.tsv`  
-  `324bdca836d549222a1f3c80ee3e5abfdec58452fc7b85440dcfcf3a44db8aad`
+  `226646223315adacb8c7b51dc8bc053f7540f5ae86a2cc55b840ebb9838326d4`
 - `BOUND_ZOO.csv`  
-  `969ce1827e7c96192b2f7772b5fab7347adfbb553ccd5abcbd2c7b000242c27b`
+  `aac0e2affc305205ba76edd7eccbfd5fcac27fd12655f1b331033c1d9df8596e`
 - `ZONES.csv`  
   `2541a40ff3364a63a061f47b219dac1e57f64743a46657e88481335a8202a8d1`
 - `PORTALS.csv`  
   `a854ce350d0c95f05cede1a328d947b069c55f74b57639f95a9c3d1cc7d52b5d`
 - `scripts/gen_tables.py`  
-  `96ce58cea31b2c20eb9c44ec908000061a5dcc2e6f47db1c541e2121b64bde7a`
+  `7dddaff6701cafceb465de36301323247bae56b7dacd2eeb66e561e1c9b53666`
 - `lab/dedupe.py`  
   `b08f2e70d0286b2d78c0bd9160961b32d44c1209189634d222896a2c5084f00d`
 - `lab/out/dedupe.json`  
-  `c5544f4b41ac1444a2b057ad5f870d52e09de38941b7c7d7bf3533cfdf33de3b`
+  `c1feba49cff20145029d847ec05dcd2fc8bde6cec66a848997d7d3785236ba12`
 
 **Manifests.**
 
 - `MANIFEST.sha256`  
-  `bdd0a11fac6c49bd14cdbfb433ae29e4a6b260f475f4abbc76074ae836d31720`
+  `2bd6447be1dc6407d27c961646e58fe6fb76d37cc81deb01bd88170b0fa2522e`
 - `RELEASE_MANIFEST.sha256`  
-  `592022c8555b583bcce5b9ff6a6b511527c58b5a241dbe299889e35629ba93bc`
+  `0cd85670b6dd22da3cb6d64959f948411466358ce3b4a74337a3e89109ac0314`
 - `data/MANIFEST.sha256`  
-  `5a9c6e3b60387ab38cf9c605b1345295ec50d88f0bf6fd39ff06f3389552a2fd`
+  `cadda6d90de3b26320df9abca0d03f365bf512f8a8a905ee745bd4f68106f769`
 - `grok-dossier/MANIFEST.sha256`  
   `7552bbf67a9f03548090942c42441d7d67587a8d8c3de5e732d55e9072de9121`
 - `grok-dossier/lab/MANIFEST.sha256`  

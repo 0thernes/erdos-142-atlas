@@ -83,7 +83,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.20.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.22.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -106,7 +106,7 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.20.0)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.22.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
 \date{3 December 2026 (US Pacific, UTC−8)}
@@ -126,8 +126,8 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.20.0: 33 sweep items,
-34 consolidated errata, 53 distinct conflicts, 669 findings rows and 8
+the atlas's error and issue register at release v0.22.0: 33 sweep items,
+34 consolidated errata, 53 distinct conflicts, 724 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -158,11 +158,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgment, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0478}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0478}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2601}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1672}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4571}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0466}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0466}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2538}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1631}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4698}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -204,29 +204,44 @@ A & Q11 & \(r_3(N)/r_4(N)\to0\)? & answers Erdős's ratio question for
 upper-density set of small ratios for some \(3\le j\le4096\). {[}P1,
 Cor. 5.9{]} \\
 A & Q7 & does a fixed level of Sherali--Adams or Lasserre give \(o(N)\)
-on \(H_3(N)\)? & a ``no'' (integrality gap) would show that
+on \(H_k(N)\)? & a ``no'' (integrality gap) would show that
 bounded-level relaxations cannot reach \#142 & \textbf{Sherali--Adams
-half settled (\texttt{proof-\allowbreak{}checked}) +
-\(L_2\ge N^{2/3}/2\) proved:} \texttt{SheraliAdamsBarrier},
+AND ENTIRE CLOSED HALF-PLANE \(k \ge \max(3, r + 1)\) of
+Lasserre/\allowbreak{}SoS settled (\texttt{proof-\allowbreak{}checked},
+6 kernels):} \texttt{SheraliAdamsBarrier},
 \texttt{SheraliAdamsHierarchyBarrier}, \& \texttt{RookFolnerSA} prove
 \(\mathrm{SA}_t(H_k(N))=\Omega_{k,t}(N)\) (\(\forall k\ge3, t\ge1\));
-standalone 18-module 5-kernel
-\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}}
-proves \(L_2(H_3(N))\ge N^{2/3}/2\) (\(\forall N\ge1000\)); whether
-fixed-level \(L_t(H_3(N))\) stays \(\Omega(N)\) or drops to \(o(N)\)
+\texttt{Lasserre2LinearBarrier} (\(N/16\), rational \(N/10\)),
+\texttt{HigherOrderLasserreBarrier} (\(k\ge 2r\) at \(2/7\) \&
+bounded-codegree \(k\ge r+2\)), and
+\textbf{\texttt{CriticalLasserreLinearBarrier}} (critical diagonal
+\(k = r + 1\) for all \(r \ge 3\) including
+\(L_3^+(H_4), L_4^+(H_5), L_5^+(H_6)\) + standalone Palomar packages
+\texttt{palomar\_\allowbreak{}higher\_\allowbreak{}lasserre},
+\texttt{palomar\_\allowbreak{}critical\_\allowbreak{}lasserre}) seal
+\(L_r^+(H_k(N)) = \Omega_{r,k}(N)\) for EVERY
+\(r \ge 1, k \ge \max(3, r + 1), N \in \mathbb{N}\), with sharp
+\((2, 3)\) pair-level obstruction at \(L_3(H_3)\); strictly the
+sub-diagonal wedge \(3 \le k \le r\) (starting at \(L_3(H_3(N))\))
 remains open \\
 B & Q5 & decay rate of \(\beta_3(D)\) & ties the bounded-difference
 model to \(r_3\) quantitatively & prove a two-sided bound sharper than
 {[}P1, Thm 5.5{]} \\
 B & Q6 & \(\lim U(N)/N\) for round-2 Sherali--Adams & quantifies the
 strongest relaxation computed & \textbf{CLOSED
-(\texttt{proof-\allowbreak{}checked}, v0.17.0--v0.20.0):} two
-independent Lean proofs (\texttt{SA2ExactLimit} + 5-kernel
+(\texttt{proof-\allowbreak{}checked}, v0.17.0--v0.22.0):} two
+independent Lean proofs (\texttt{SA2ExactLimit},
 \texttt{SA2ExactSixThirteenths}) prove
 \(\lim U_{\mathrm{full}}(N)/N = 6/13\); \texttt{SAHierarchyExact} proves
-all-\(k\) \(\mathrm{SA}_1\); \texttt{RookFolnerSA} proves exact
-\(\mathrm{SA}_2(H_4)\to 21/34\), \(\mathrm{SA}_2(H_5)\to 52/73\), and
-strict \(8/21\le\mathrm{SA}_3(H_3)/N\le 8/19<6/13\) \\
+all-\(k\) \(\mathrm{SA}_1\); \texttt{RookFolnerSA} \&
+\textbf{\texttt{RookFolnerExactExt}} prove exact
+\(\mathrm{SA}_2(H_4)\to 21/34\), \(\mathrm{SA}_2(H_5)\to 52/73\),
+\textbf{\(\mathrm{SA}_2(H_6)\to 105/136\)},
+\textbf{\(\mathrm{SA}_2(H_8)\to 301/358\)},
+\(\mathrm{SA}_2(H_7)\in[186/229, 13/16]\),
+\textbf{\(\mathrm{SA}_3(H_3)\in[8/21, 848/2177] < 46/117 < 2/5\)}, and
+exact cyclic \(\mathbb{Z}_{11}/\mathbb{Z}_{13}\) limits (\(8/21\),
+\(186/229\)) \\
 B & Q2 & is
 \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb{Z}_P)/P\) for
 \(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed through
@@ -245,22 +260,24 @@ jump points \(N\ge111\) \\
 B & Q15 & a non-vacuous formal statement of \#142 accepted upstream &
 makes the problem formally well posed & revise the patch in
 \texttt{neon4-\allowbreak{}dossier/\allowbreak{}upstream-\allowbreak{}proposal/\allowbreak{}} \\
-C & Q3, Q4 & \(\beta_3(52\text{--}84)\), \(\beta_4(27\text{--}34)\),
+C & Q3, Q4 & \(\beta_3(52\text{--}90)\), \(\beta_4(27\text{--}54)\),
 \(\beta_5(25\text{--}26)\), and \(\beta_6(7\text{--}11)\) &
 bounded-difference densities & \textbf{Q3 (through \(D=84\)), Q4a, and
 \(k=6\) through \(D=10\) closed (\texttt{computer-\allowbreak{}assisted}
-+ 5/\allowbreak{}6-kernel Lean):} \(\beta_3(52\text{--}64)=14/65\),
++ 5/\allowbreak{}6-kernel Lean), plus strict plateau breaks at
+\(k=3,4,5\):} \(\beta_3(52\text{--}64)=14/65\),
 \(\beta_3(65\text{--}68)=14/69\), \(\beta_3(69\text{--}84)=1/5\)
 (\texttt{Cutoff52/\allowbreak{}65/\allowbreak{}69Plateau}),
 \(\beta_4(27\text{--}34)=2/5\) (\texttt{Cutoff27Plateau}), and
-\(\beta_6(7\text{--}10)=28/41, 277/412, 75/112, 17/26\) + constructive
-all-period cyclic ceiling \(\le 2/3\) (\texttt{RothEscapeCascade},
-\texttt{HigherCutoffsFrontier}); \textbf{Q4b tightened:}
-\(5/9\le\beta_5(25\text{--}26)\le 3/5\)
-(\texttt{Cutoff5\_\allowbreak{}25}), and
-\(13/20\le\beta_6(11)\le 15/23\). Next open cutoffs: \textbf{\(D=85\)
-(\(k=3\))}, \(D=35\) (\(k=4\)), narrowing \([5/9,3/5]\) (\(k=5\)), and
-\(D=11\) (\(k=6\)). \\
+\(\beta_6(7\text{--}10)=28/41, 277/412, 75/112, 17/26\) + cyclic ceiling
+\(\le 2/3\) (\texttt{RothEscapeCascade},
+\texttt{HigherCutoffsFrontier}); \textbf{v0.21.0 strict breaks
+(\texttt{CutoffFrontierV021}, 6 kernels + C++20/\allowbreak{}Safe Rust
+exact visit parity):} \(17/91\le\beta_3(85\text{--}90)\le 5/26<1/5\),
+\(21/55\le\beta_4(35\text{--}54)\le 5/13<2/5\) (20 cutoffs within
+\(2/715\)), \(5/9\le\beta_5(25\text{--}26)\le 11/19<3/5\), and
+\(13/20\le\beta_6(11)\le 15/23\). Next: exact rational values inside
+these four brackets. \\
 C & Q8 & \(L_2(n)\) (\(n\ge18\)); \(L_3^+\) versus \(L_2^+\); rational
 \(L_2(17)=8\) & finite SoS values & strict
 \(L_3^+(\mathbb{Z}_{13})<L_2^+(\mathbb{Z}_{13})\) proved
@@ -268,21 +285,24 @@ C & Q8 & \(L_2(n)\) (\(n\ge18\)); \(L_3^+\) versus \(L_2^+\); rational
 \(L_2<0.400\) (\(N=28,29\)) \& cyclic \(p=41\) gap proved
 (\texttt{lab/\allowbreak{}neon\_\allowbreak{}spectral\_\allowbreak{}sos/\allowbreak{}});
 next: rational \(L_2(17)=8\) and \(L_2(18)\) \\
-C & Q10 & \(\lim s_3(N)/\sqrt{N}\); order of \(s_4(N)\) and \(s_5(N)\) &
-saturation constant &
+C & Q10 & \(\lim s_3(N)/\sqrt{N}\); order of \(s_4(N)\), \(s_5(N)\),
+\(s_k(N)\) & saturation constant &
 \texttt{PrimeBaseSaturation.\allowbreak{}k\_\allowbreak{}ge\_\allowbreak{}4\_\allowbreak{}uniform\_\allowbreak{}energy\_\allowbreak{}lower}
-proves the universal \(k\)-independent barrier
-\((N-\lvert A\rvert)^2\le 16\lvert A\rvert\max(E_{1,1}, E_{2,1})\)
-(sharpening \texttt{SaturationEnergyGap}'s \(k^2\)),
+proves
+\((N-\lvert A\rvert)^2\le 16\lvert A\rvert\max(E_{1,1}, E_{2,1})\),
 \texttt{prime\_\allowbreak{}k\_\allowbreak{}plus\_\allowbreak{}one\_\allowbreak{}saturation}
-proves \(s_k((k+1)^t)\le(k-1)^t\) whenever \(k+1\) is prime, and
-\texttt{PrimeBaseSaturation} proves sub-\(N^{4/5}\)
-\(s_5(43^t)\le 20^t\); \texttt{SaturationK4Exact} proves universal
+proves \(s_k((k+1)^t)\le(k-1)^t\) (\(k+1\) prime), and
+\texttt{PrimeBaseSaturation} proves \(s_5(43^t)\le 20^t < N^{4/5}\);
+\textbf{\texttt{HigherKSaturation} (6 kernels)} proves universal
+prime-\(k\) saturation \(s_p(p^t)\le (p-1)^t\) (\(\forall\) prime
+\(p\ge3\), unlocking \(k=7,11,13,17,19,23\)), composite obstructions
+\(b\in\{8,9,10\}\), and endpoint witnesses \(s_5(42)\le 18\),
+\(s_6(35)\le 20\) matching exact CaDiCaL censuses \(s_5(1\text{--}42)\)
+and \(s_6(1\text{--}35)\); \texttt{SaturationK4Exact} proves
 \(N\le\lvert S\rvert^2\) versus
 \(2N\le 3\lvert S\rvert^2-\lvert S\rvert\), LeanLRAT
 \(s_4(1\text{--}22)\), and Zig \(s_4(1\text{--}46)\) +
-30/\allowbreak{}30 CaDiCaL LRAT; next: extend exact tables and sharpen
-\(s_4\) \\
+30/\allowbreak{}30 LRAT; next: sharpen \(s_4\) exponent \\
 C & Q12 & \(r_3(212)\in\{43,44\}\) & one exact value & Ergezer's hard
 pocket \citep{ergezer2026}; 43-site model verified
 (\texttt{model-\allowbreak{}replay.\allowbreak{}json}), 2 December 2026
@@ -290,29 +310,26 @@ pocket \citep{ergezer2026}; 43-site model verified
 \texttt{grok-\allowbreak{}dossier/\allowbreak{}lab/\allowbreak{}r3\_\allowbreak{}212/\allowbreak{}cnc-\allowbreak{}20261202/\allowbreak{}}) \\
 C & Q13, Q14 & Heisenberg \(H_m\) (\(m>4\)), non-abelian \&
 \((\mathbb{Z}/4\mathbb{Z})^n\); Maker--Breaker \& Avoider--Enforcer
-\(k\ge4\) & small structures & \textbf{Q13 at \(m=5\), all
-11/\allowbreak{}11 order-64 abelian groups \& Order-64 Commutator
-Rigidity Staircase closed in Lean:} \(\alpha_4(H_5)=42\)
-(\texttt{HeisenbergH5}/\allowbreak{}\texttt{H5AffineCap}), all
-11/\allowbreak{}11 order-64 abelian groups
-(\texttt{Order64AbelianComplete} + 345 pure-RUP LRAT in
-\texttt{lab/\allowbreak{}order64\_\allowbreak{}lrat/\allowbreak{}}),
-5-group staircase
+\(k\ge4\) & small structures & \textbf{Q13 (\(m=5\), 11/\allowbreak{}11
+order-64 abelian, 5-group staircase, AND complete 16-orbit
+central-\(N_8\) order-64 classification) closed in Lean:}
+\(\alpha_4(H_5)=42\), 11/\allowbreak{}11 order-64 abelian
+(\texttt{Order64AbelianComplete}), 5-group staircase
 \texttt{36,\allowbreak{}36,\allowbreak{}36,\allowbreak{}34,\allowbreak{}32}
-+ \(Q_8\times Q_8=28\) (\texttt{Order64CommutatorStaircase} +
-112,319-step Binary-Totalizer LRAT), infinite
-\((\mathbb{Z}/4\mathbb{Z})^n\) /\allowbreak{} \(D_{2n}\) /\allowbreak{}
-\(Q_{4n}\) laws, and \textbf{51-group order-32 non-abelian atlas}
-(\(Q_{32}=8<9\), \texttt{NonAbelianOrder32Splitting}). \textbf{Q14:}
-\(k=3,4\) Maker--Breaker dual Lean + exact \(M_{\mathrm{MF}}(5)=28\)
-(\texttt{MakerBreaker5APFinal} + dual C++20/\allowbreak{}Rust),
-\(31\le M_{\mathrm{BF}}(5)\le37\), and 5-kernel
-\texttt{AvoiderEnforcerOscillation} (all-\(N,k\) Step-2 parity
-monotonicity, all-\(N\) \(k=3\), quadruple \(k=4\) oscillation
-\(10\text{--}15\) (AF) and \(11\text{--}16\) (EF) +
-Zig/\allowbreak{}C++20 \(N=16\)). Next: exact
-\(\alpha_4((\mathbb{Z}/4\mathbb{Z})^4)\), \(H_7\), exact
-\(M_{\mathrm{BF}}(5)\), and \(k\ge6\) \\
+(\texttt{Order64CommutatorStaircase}), AND \textbf{6-kernel zero-LRAT
+\texttt{Order64Exponent4Classification}} partitioning all \(102{,}942\)
+valid central-\(N_8\) order-64 exponent-4 groups into 16 orbits (14 at
+36 including \(4/4\) rank-3 bounce refuting commutator-rank
+monotonicity, 2 rank-2 \texttt{\#7}/\allowbreak{}\texttt{\#11} at 34,
+35-gap impossibility, pure-algebraic \(\mathrm{Twist}_2=34\)), plus
+\(D_{2n}/Q_{4n}\) and order-16/\allowbreak{}32 atlases. \textbf{Q14:}
+\(k=3,4\) Maker--Breaker all-\(N\) + \(M_{\mathrm{MF}}(5)=28\)
+(\(31\le M_{\mathrm{BF}}(5)\le36\)), AND \textbf{100\% UNCONDITIONAL
+all-\(N\) strict Avoider--Enforcer for both \(k=3\) and \(k=4\)}
+(\texttt{AvoiderEnforcerOscillation} + 8-shard
+\textbf{\texttt{AvoiderEnforcerK4Unconditional}}: zero external
+hypotheses!). Next: exact \(\alpha_4((\mathbb{Z}/4\mathbb{Z})^4)\),
+\(H_7\), exact \(M_{\mathrm{BF}}(5)\), and \(k\ge 5\) AE oscillation \\
 \end{longtable}
 
 \subsection{Problems with the methods}\label{problems-with-the-methods}
@@ -409,7 +426,7 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
 errata & 34 & 29 & 5 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 669 & 281 & --- & 387 & 1 & 376 \\
+findings rows & 724 & 336 & --- & 387 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
@@ -430,7 +447,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/03b6b0d5292375b9037ee698c0baef6e1590b0ef/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/2b88bd66bb02220850049f01e56df3960dabbfa2/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -923,7 +940,7 @@ N so CertifiedSA2Blocks SA2Upper → False\ldots{} \\
 \end{longtable}
 
 The paper-level errata of the main white paper (P-1 to P-7) and edition
-updates (U-1 to U-58) are in {[}P1, §8{]}.
+updates (U-1 to U-61) are in {[}P1, §8{]}.
 
 \section{Conflicts, dilemmas and the decisions
 taken}\label{conflicts-dilemmas-and-the-decisions-taken}
@@ -1296,7 +1313,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{03b6b0d5292375b9037ee698c0baef6e1590b0ef}. The source commit
+\texttt{2b88bd66bb02220850049f01e56df3960dabbfa2}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1320,7 +1337,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{324bdca836d549222a1f3c80ee3e5abfdec58452fc7b85440dcfcf3a44db8aad}
+  \texttt{226646223315adacb8c7b51dc8bc053f7540f5ae86a2cc55b840ebb9838326d4}
 \end{itemize}
 
 \textbf{Generators.}
@@ -1332,7 +1349,7 @@ identifies the input artifacts for this rendering.
   \texttt{98dd05818312bd6e3c418b7068d60fe7e84e33c2c9c6577ffca95fb67e190159}
 \item
   \texttt{papers/\allowbreak{}suite/\allowbreak{}tools/\allowbreak{}suite\_\allowbreak{}data.\allowbreak{}py}\\
-  \texttt{873b00fc29ae88796cf9f57df8358cf06f9e9f2c3740e9c578df4afa56bcb2b2}
+  \texttt{3aabf6c12330ebc785f7b64630b4e71c77d7a1ae0b829efc50645f109a09337f}
 \end{itemize}
 
 \textbf{Build environment.}

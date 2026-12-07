@@ -71,6 +71,7 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "C5.4S" -> "lean/MaxCardBitmask.lean";
 "T5.13" [fillcolor="#1b9e77", label="T5.13 (proved)"];
 "T5.13" -> "grok-dossier/lean-ci/proofs/GrokThm513.lean";
+"T5.13" -> "lean/RookFolnerExactExt.lean";
 "T5.13" -> "lean/RookFolnerSA.lean";
 "T5.13" -> "lean/SA2CertsKernel.lean";
 "T5.13" -> "lean/SA2ExactLimit.lean";
@@ -80,8 +81,11 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "T5.13" -> "lean/SAHierarchyExact.lean";
 "T5.13" -> "lean/SheraliAdamsBarrier.lean";
 "T5.13" -> "lean/SheraliAdamsHierarchyBarrier.lean";
-"P5.14" [fillcolor="#fdb863", label="P5.14 (partial)"];
+"P5.14" [fillcolor="#1b9e77", label="P5.14 (proved)"];
+"P5.14" -> "lean/CriticalLasserreLinearBarrier.lean";
+"P5.14" -> "lean/HigherOrderLasserreBarrier.lean";
 "P5.14" -> "lean/Lasserre2Cert.lean";
+"P5.14" -> "lean/Lasserre2LinearBarrier.lean";
 "P5.14" -> "lean/Lasserre3CyclicSOS.lean";
 "P5.15" [fillcolor="#1b9e77", label="P5.15 (proved)"];
 "P5.15" -> "grok-dossier/lean-ci/proofs/BehrendRounding.lean";
@@ -118,10 +122,12 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "P5.21" -> "lean/Order64AbelianComplete.lean";
 "P5.21" -> "lean/Order64AbelianExt.lean";
 "P5.21" -> "lean/Order64CommutatorStaircase.lean";
+"P5.21" -> "lean/Order64Exponent4Classification.lean";
 "P5.21" -> "lean/Order64LRAT.lean";
 "P5.21" -> "lean/Order64_Z8xZ8_LRAT.lean";
 "P5.21" -> "lean/Z4RankObstruction.lean";
 "P5.22" [fillcolor="#1b9e77", label="P5.22 (proved)"];
+"P5.22" -> "lean/AvoiderEnforcerK4Unconditional.lean";
 "P5.22" -> "lean/AvoiderEnforcerOscillation.lean";
 "P5.22" -> "lean/ErdosSelfridgeKAP.lean";
 "P5.22" -> "lean/MakerBreaker3AP.lean";
@@ -202,7 +208,9 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lab/atlas_review_20261130/StrictPrefix28.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/cutoff22-future/BlockInduction.lean" [shape=component, fillcolor="#e8f0fe"];
 "lab/cutoff22-lower/Period78.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/AvoiderEnforcerK4Unconditional.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/AvoiderEnforcerOscillation.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/CriticalLasserreLinearBarrier.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Cutoff23Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Cutoff27Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Cutoff52Plateau.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -220,8 +228,10 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/H5AffineCap.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/HeisenbergH5.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/HigherCutoffsFrontier.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/HigherOrderLasserreBarrier.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/K6RothEscape.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Lasserre2Cert.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/Lasserre2LinearBarrier.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Lasserre3CyclicSOS.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/LeanLRAT.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/LratSoundness.lean" [shape=component, fillcolor="#e8f0fe"];
@@ -242,11 +252,13 @@ digraph CE { graph [rankdir=LR, fontsize=9, fontname="DejaVu Serif", nodesep=0.0
 "lean/Order64AbelianComplete.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64AbelianExt.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64CommutatorStaircase.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/Order64Exponent4Classification.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64LRAT.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/Order64_Z8xZ8_LRAT.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparation.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PSDSeparationTheory.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/PrimeBaseSaturation.lean" [shape=component, fillcolor="#e8f0fe"];
+"lean/RookFolnerExactExt.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/RookFolnerSA.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/RothEscape.lean" [shape=component, fillcolor="#e8f0fe"];
 "lean/RothEscapeCascade.lean" [shape=component, fillcolor="#e8f0fe"];
