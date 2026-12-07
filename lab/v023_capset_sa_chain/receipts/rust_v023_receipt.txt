@@ -1,0 +1,7 @@
+=== SAFE RUST (#![forbid(unsafe_code)]) EXACT i128 VERIFIER (v0.23.0 CHAIN) ===
+  [PASS] SA_2(H_11) = 910/1021: 74 tpls, M=33, raw=2004, cost=1091953, E=109753875
+  [PASS] SA_2(H_14) = 2041/2224: 60 tpls, M=26, raw=1305, cost=1428243, E=108562896
+  [PASS] Universal 3-weight SA_2 dual exact for all k=3..250; cyclic==K_{k+2}^{(k)} verified on all 8 primes p in [5, 29]
+  [PASS] Lasserre3CapSet mCap3(n) verified n=0..55 (checked_mul, mCap3(28)=26916, 26916^3 < 3^28); F_3^3 lines=117
+  [PASS] 6/6 live negative tamper & sharpness controls rejected cleanly
+SAFE_RUST_V023_CAPSET_SA_ALL_PASS

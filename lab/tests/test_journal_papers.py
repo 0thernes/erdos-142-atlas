@@ -388,6 +388,26 @@ CITED_LEAN_SYMBOLS = [
     ("lean/RookFolnerExactExt.lean", "sa3_cyclic_Z13_exact_8_21"),
     ("lean/RookFolnerExactExt.lean", "sa2_cyclic_Z11_k7_exact_186_229"),
     ("lean/AvoiderEnforcerK4Unconditional.lean", "ae_k4_allN_unconditional"),
+    # v0.23.0 Two-Link Chain (Degree-6 SoS Cap-Set Barrier & Universal/Exact SA_2 Suite — Papers 1, 3, 6, 9)
+    ("lean/Lasserre3CapSetAff.lean", "affMap5_RU_eq"),
+    ("lean/Lasserre3CapSetBarrier.lean", "RU_low_zero"),
+    ("lean/Lasserre3CapSetBarrier.lean", "RU_23_support_and_bound"),
+    ("lean/Lasserre3CapSetBarrier.lean", "RU_33_diag_ge"),
+    ("lean/Lasserre3CapSetBarrier.lean", "RU_33_offdiag_classify"),
+    ("lean/Lasserre3CapSetBarrier.lean", "quadLasserre_muCap3_nonneg"),
+    ("lean/Lasserre3CapSetBarrier.lean", "lasserre3_capset_integral_soundness"),
+    ("lean/Lasserre3CapSetBarrier.lean", "lasserre3_capset_barrier_param"),
+    ("lean/Lasserre3CapSetBarrier.lean", "lasserre3_capset_three_fourths_all_n"),
+    ("lean/Lasserre3CapSetBarrier.lean", "lasserre3_capset_strictly_beats_two_thirds"),
+    ("lean/Lasserre3CapSetBarrier.lean", "lasserre3_capset_nonvacuity"),
+    ("lean/SA2UniversalAndK11Exact.lean", "sa2_H11_exact_limit_910_over_1021"),
+    ("lean/SA2UniversalAndK11Exact.lean", "sa2_H14_exact_limit_2041_over_2224"),
+    ("lean/SA2UniversalAndK11Exact.lean", "indicator_SA2HyperFeasible"),
+    ("lean/SA2UniversalAndK11Exact.lean", "rook_SA2HyperFeasible"),
+    ("lean/SA2UniversalAndK11Exact.lean", "sa2_complete_hypergraph_exact_all_k"),
+    ("lean/SA2UniversalAndK11Exact.lean", "complete_eq_cyclic_of_prime"),
+    ("lean/SA2UniversalAndK11Exact.lean", "sa2_cyclic_prime_k_plus_2_exact_all_k"),
+    ("lean/SA2UniversalAndK11Exact.lean", "sa2_cyclic_prime_infinite_family"),
 ]
 
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-*Status refreshed 2026-12-06 (**v0.22.0**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (724 rows), `BOUND_ZOO.csv` (238 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 10.0).*
+*Status refreshed 2026-12-07 (**v0.23.0**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (743 rows), `BOUND_ZOO.csv` (257 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 11.0).*
 
 ## Now
 
@@ -24,13 +24,13 @@
 
 ## Later
 
-- [x] Lasserre level-2/3 and higher-order half-plane (P7). **Q6 CLOSED EXACT: `lim UFull(N)/N = 6/13`** (`SA2ExactLimit.lean` + `SA2ExactSixThirteenths.lean`), exact all-`k` `SA_1`, **Rook-Placement SA law** (`RookFolnerSA.lean`, `RookFolnerExactExt.lean`: exact `SA_2(H_4)=21/34`, `SA_2(H_5)=52/73`, `SA_2(H_6)=105/136`, `SA_2(H_8)=301/358`, `SA_2(H_7) ∈ [186/229, 13/16]`, `SA_3(H_3) ≤ 848/2177 < 2/5`, exact cyclic `Z_11`/`Z_13` closures), **Q7 COMPLETE CLOSED HALF-PLANE LASSERRE LINEAR BLINDNESS** (`Lasserre2LinearBarrier.lean`, `HigherOrderLasserreBarrier.lean`, `CriticalLasserreLinearBarrier.lean` + Palomar packages: unconditional `L_r^+(H_k(N)) = Ω_{r,k}(N)` for EVERY `r ≥ 1, k ≥ max(3, r+1)`, plus sharp `(2,3)` sub-diagonal obstruction at `L_3(H_3)`), **strict `L_3^+(Z_13) < L_2^+(Z_13)`** (`Lasserre3CyclicSOS.lean`), and cyclic `p=5..41` gap; only sub-diagonal `k ≤ r` (starting at `L_3(H_3)`) remains open.
+- [x] Lasserre level-2/3 and higher-order half-plane (P7). **Q6 CLOSED EXACT: `lim UFull(N)/N = 6/13`** (`SA2ExactLimit.lean` + `SA2ExactSixThirteenths.lean`), exact all-`k` `SA_1`, **Rook-Placement SA law** (`RookFolnerSA.lean`, `RookFolnerExactExt.lean`, `SA2UniversalAndK11Exact.lean`: unbroken exact `SA_2(H_3..H_12)` including `SA_2(H_11)=910/1021` plus world-record `SA_2(H_14)=2041/2224`, universal all-`k` non-symmetric `SA_2(K_{k+2}^{(k)})/(k+2) = R(k,2)` & infinite prime-cyclic `H_k(Z/(k+2)Z)` family, `SA_3(H_3) ≤ 188/487 < 2/5`), **Q7 COMPLETE CLOSED HALF-PLANE LASSERRE LINEAR BLINDNESS & SUB-DIAGONAL CAP-SET $\Omega(N^{3/4}) > N^{2/3}$** (`Lasserre2LinearBarrier.lean`, `HigherOrderLasserreBarrier.lean`, `CriticalLasserreLinearBarrier.lean`, `Lasserre3CapSetBarrier.lean` + Palomar packages: unconditional `L_r^+(H_k(N)) = Ω_{r,k}(N)` for EVERY `r ≥ 1, k ≥ max(3, r+1)`, and unconditional all-`n` `L_3^+(H_3(F_3^n)) ≥ (1/698) N^{3/4}` [`≥ (1/13) N^{3/4}` & `> N^{2/3}` for all `n ≥ 28`]), **strict `L_3^+(Z_13) < L_2^+(Z_13)`** (`Lasserre3CyclicSOS.lean`), and cyclic `p=5..41` gap; lifting `L_3(H_3(N))` above `N^{2/3}` or `L_3(H_3(F_3^n))` past Ellenberg–Gijswijt `2.756^n` remains open.
 - [ ] Half-extension table beyond 50 cases (P5).
 - [ ] Saturation minimum for N≤100 (P6). Exact `s_3(1..65)` (Safe Rust) and `s_4(1..46)` (Zig 0.17.0 + `30/30` CaDiCaL LRAT + LeanLRAT `s_4(1..22)` in `SaturationK4Exact.lean`); Lean proves `√(2N/3) ≤ s_3(N) ≤ 2√N`, prime-base `p=k+1` lifting and first infinite sub-`N^{4/5}` `k=5` bound **`s_5(43^t) ≤ 20^t ≈ N^{0.796483}`** (`PrimeBaseSaturation.lean`), and super-`√N` separation `s_k(N)/√N → ∞` (`∀ k ≥ 4`, `SaturationEnergyGap.lean`).
 - [ ] Countermodel formalization (P8).
 - [x] Constant search below 2.220 (P12). Met externally: 555tery 2.219010 (kernel-checked), Elsholtz–Roth < 2.17035 (reported). The open target is below 2.17035.
 - [ ] Belief market with four seats and experts (P13).
-- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.22.0 academic pack, A24 `≤ 5 MiB`), `papers/suite/` (5-volume Edition 10.0 PDFs), and 13 single-topic journal manuscripts in `papers/journal/`, built and verified with `scripts/build_white_paper.py`, `papers/suite/build.py`, and `lab/tests/test_journal_papers.py`.
+- [x] Full PDF/HTML pack with manifests: `white-paper/` (10-format v0.23.0 academic pack, A24 `≤ 5 MiB`), `papers/suite/` (5-volume Edition 11.0 PDFs), and 13 single-topic journal manuscripts in `papers/journal/`, built and verified with `scripts/build_white_paper.py`, `papers/suite/build.py`, and `lab/tests/test_journal_papers.py`.
 
 ## Not planned
 

@@ -1,0 +1,5 @@
+=== ISO C11 + HAND-WRITTEN x86-64 NASM ASSEMBLY VERIFIER (v0.23.0 CHAIN) ===
+  [PASS] x86-64 NASM asm_f3_third_point matched C11 bit-for-bit over all 59,049 pairs in F_3^5 (9,801 exact affine lines)
+  [PASS] x86-64 NASM asm_f3_has_collinear_triple verified all 2,925 triples in F_3^3 (117 lines, 2,808 non-collinear) + F_3^2 cap controls
+  [PASS] x86-64 NASM asm_rook_sa2_poly exact across k=3..250 (k=11 -> 910/1021, k=14 -> 2041/2224)
+C11_X86_64_NASM_V023_ALL_PASS

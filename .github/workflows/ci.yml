@@ -279,7 +279,21 @@ jobs:
             MakerBreaker5APFinal \
             Order64N8Engine Staircase64SplitEngine Staircase64M255Split Staircase64Q8Z4Z2 \
             Order64H4Def Order64Twist2Def Order64AbelianComplete \
-            AvoiderEnforcerOscillation NonAbelianOrder32Splitting SaturationK4Exact; do
+            AvoiderEnforcerOscillation NonAbelianOrder32Splitting SaturationK4Exact \
+            AvoiderEnforcerK4N16Shard0 AvoiderEnforcerK4N16Shard1 \
+            AvoiderEnforcerK4N16Shard2 AvoiderEnforcerK4N16Shard3 \
+            AvoiderEnforcerK4N16Shard4 AvoiderEnforcerK4N16Shard5 \
+            AvoiderEnforcerK4N16Shard6 AvoiderEnforcerK4N16Shard7 \
+            AvoiderEnforcerK4N16Uncond \
+            HigherOrderLasserreBarrier CriticalLasserreLinearBarrier \
+            Lasserre3H4Final Lasserre3H4LinearBarrier LasserreLocalizingExact \
+            TiltedTowerCertData TiltedReducibleTower ZeHuaLuCapSetCert \
+            Order64OrbitTables Order64Exponent4Classification RookFolnerExactExt \
+            UniversalCriticalLasserre UniversalRookDuality SA2PrimeResonanceClosure \
+            UniversalRookDualityAllR Lasserre2LocalizingCapSet Lasserre2LocalizingH3 \
+            Lasserre3LocalizingH4 Q8ExactThresholdCert \
+            Lasserre3CapSetPoly Lasserre3CapSetAff Lasserre3CapSetBarrier \
+            SA2UniversalAndK11Exact VerifyV023Axioms; do
             lake build "$target"
           done
           lake build
@@ -385,6 +399,11 @@ jobs:
           lake env leanchecker NonAbelianOrder32Splitting
           lake env leanchecker SaturationK4Exact
           lake env leanchecker Staircase64Q8Z4Z2
+          lake env leanchecker Lasserre3CapSetPoly
+          lake env leanchecker Lasserre3CapSetAff
+          lake env leanchecker Lasserre3CapSetBarrier
+          lake env leanchecker SA2UniversalAndK11Exact
+          lake env lean -DwarningAsError=true VerifyV023Axioms.lean
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

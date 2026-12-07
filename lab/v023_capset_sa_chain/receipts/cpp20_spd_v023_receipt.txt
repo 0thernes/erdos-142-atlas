@@ -1,0 +1,13 @@
+=== C++20 FULL DENSE ORDER-3 LASSERRE MOMENT MATRIX CHOLESKY AUDIT (v0.23.0) ===
+F_3^2 (N=9, full=130, zero_line_rows=12, spd_core=118): m=672 PSD=TRUE min_rel_pivot=0.9955290974 | sharp_onset m=4 (m=3 fails: YES, piv=-0.000000)
+F_3^3 (N=27, full=3304, zero_line_rows=117, spd_core=3187): m=672 PSD=TRUE min_rel_pivot=0.9955290974 | neg_control m=2 fails=YES (piv=0.000000)
+--- EXACT CROSSOVER TABLE: L_3^+(F_3^n) >= 3^n / mCap3(n) vs N^{2/3} & EG 2.756^n ---
+  n=25: mCap3= 12336  L3_lb=     6.868e+07  N^(2/3)=     8.954e+07  ratio_2/3=0.767072  L3/(N^(3/4)/13)=1.011060  EG=     1.016e+11  beats_N23=NO
+  n=26: mCap3= 15981  L3_lb=     1.591e+08  N^(2/3)=     1.863e+08  ratio_2/3=0.853978  L3/(N^(3/4)/13)=1.027135  EG=     2.801e+11  beats_N23=NO
+  n=27: mCap3= 19626  L3_lb=     3.885e+08  N^(2/3)=     3.874e+08  ratio_2/3=1.002904  L3/(N^(3/4)/13)=1.100728  EG=     7.719e+11  beats_N23=YES
+  n=28: mCap3= 26916  L3_lb=     8.499e+08  N^(2/3)=     8.059e+08  ratio_2/3=1.054681  L3/(N^(3/4)/13)=1.056286  EG=     2.127e+12  beats_N23=YES
+  n=29: mCap3= 35664  L3_lb=     1.924e+09  N^(2/3)=     1.676e+09  ratio_2/3=1.148001  L3/(N^(3/4)/13)=1.049162  EG=     5.863e+12  beats_N23=YES
+  n=30: mCap3= 46599  L3_lb=     4.418e+09  N^(2/3)=     3.487e+09  ratio_2/3=1.267173  L3/(N^(3/4)/13)=1.056760  EG=     1.616e+13  beats_N23=YES
+  n=31: mCap3= 57534  L3_lb=     1.074e+10  N^(2/3)=     7.253e+09  ratio_2/3=1.480227  L3/(N^(3/4)/13)=1.126441  EG=     4.453e+13  beats_N23=YES
+  n=32: mCap3= 79404  L3_lb=     2.334e+10  N^(2/3)=     1.509e+10  ratio_2/3=1.546860  L3/(N^(3/4)/13)=1.074165  EG=     1.227e+14  beats_N23=YES
+CPP20_FULL_DENSE_L3_CAPSET_CHOLESKY_ALL_PASS

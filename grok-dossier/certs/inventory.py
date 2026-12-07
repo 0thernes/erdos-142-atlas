@@ -403,6 +403,22 @@ def rows() -> list[dict[str, str]]:
         "evidence": "lean/CutoffFrontierV021.lean; lean/HigherKSaturation.lean; lab/higher_lasserre_chain/six_kernel_audit_report.json; lab/higher_lasserre_chain/cutoff_rust_dual_receipt.txt",
         "note": "6-kernel zero-Mathlib Lean 4.35.0 (2,011 + 2,467 verified decls across all 6 kernels incl. nanoda_bin) paired with bit-for-bit C++20/Safe Rust strict-prefix trees (up to 133.4B visits) and exact CaDiCaL 1.9.5 totalizer censuses s_5(1..42), s_6(1..35).",
     })
+    out.append({
+        "id": "V023_CAPSET_L3_BARRIER",
+        "claim": "unconditional all-n Degree-6 SoS cap-set barrier L_3^+(H_3(F_3^n)) >= (1/698) N^(3/4) (all n >= 0), >= (1/13) N^(3/4) and > N^(2/3) (all n >= 28)",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/Lasserre3CapSetPoly.lean; lean/Lasserre3CapSetAff.lean; lean/Lasserre3CapSetBarrier.lean; lean/VerifyV023Axioms.lean; lean/palomar_capset_l3/six_kernel_palomar_receipt.json; lab/v023_capset_sa_chain/receipts/six_kernel_v023_receipt.txt",
+        "note": "6-of-6 independent-kernel zero-Mathlib Lean 4.35.0 proof (4,550/4,887 decls, nanoda_bin 29.18s + standalone zero-import palomar_capset_l3 4,603/4,942 decls + NegControlLineZero + live n=26 tamper exit 1) via 7-square centered Mobius decomposition and Affine-Dimension-5 Universality (442 orbits in F_3^5), cross-verified across C++20 3,304x3,304 dense Cholesky SPD, Safe Rust, Zig u256, ISO C11/NASM x86-64, Eshkol AD, and Python.",
+    })
+    out.append({
+        "id": "V023_SA2_UNIVERSAL_K11_K14",
+        "claim": "exact lim SA_2(H_11)/N = 910/1021 (closing k=3..12), lim SA_2(H_14)/N = 2041/2224, universal all-k non-symmetric SA_2(K_{k+2}^(k))/(k+2) = R(k,2), and infinite prime-cyclic H_k(Z/(k+2)Z) family",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lean/SA2UniversalAndK11Exact.lean; lean/VerifyV023Axioms.lean; lab/v023_capset_sa_chain/receipts/six_kernel_v023_receipt.txt; lab/v023_capset_sa_chain/receipts/rust_v023_receipt.txt",
+        "note": "Zero-Mathlib Lean 4.35.0 proof: all 6 Section-3 universal/infinite theorems pass 6/6 kernels (con-leche/con-ron 2,565 decls, nanoda_bin 2,867 decls in 2.50s); full module including ultra-sparse H_11 (74 templates, M=33) and H_14 (60 templates, M=26) passes 5/6 kernels (3,221 decls; nanoda_bin Windows 1MB stack limit 0xC00000FD recorded) + live 909/1021 tamper exit 1 + 6-language independent cross-verification.",
+    })
 
     return out
 
