@@ -234,7 +234,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/HeisenbergH5.lean` | `lean` | `leanprover/lean4:v4.35.0` | 54 | 0 | no | lake target (lean_lib HeisenbergH5) |
 | `lean/HigherCutoffsFrontier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 41 | 0 | no | lake target (lean_lib HigherCutoffsFrontier) |
 | `lean/HigherKSaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 19 | 0 | no | in project dir; not a declared lake target |
-| `lean/HigherOrderLasserreBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 90 | 0 | no | in project dir; not a declared lake target |
+| `lean/HigherOrderLasserreBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 90 | 0 | no | lake target (lean_lib HigherOrderLasserreBarrier) |
 | `lean/IntervalLaws.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib IntervalLaws) |
 | `lean/IntervalMaximum.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib IntervalMaximum) |
 | `lean/K6RothEscape.lean` | `lean` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib K6RothEscape) |

@@ -894,6 +894,9 @@ name = "FrontierV022Cert"
 name = "VerifyV022UnifiedAxioms"
 
 [[lean_lib]]
+name = "HigherOrderLasserreBarrier"
+
+[[lean_lib]]
 name = "CriticalLasserreLinearBarrier"
 
 [[lean_lib]]
