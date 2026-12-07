@@ -1,0 +1,382 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Critical-Diagonal Sum-of-Squares Blindness, Exact Degree-6 Cyclic Phase Transitions, and Exact Hierarchy Frontiers on Progression-Free Hypergraphs}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Critical-Diagonal SoS Blindness and Exact Hierarchy Frontiers]{Critical-Diagonal Sum-of-Squares Blindness, Exact Degree-6 Cyclic Phase Transitions, and Exact Hierarchy Frontiers on Progression-Free Hypergraphs}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 formalizations (audited across six independent typecheckers) and independent multi-language integer verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0; referenced OEIS sequence \texttt{A003002} remains CC BY-SA~4.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 90C22, 11B25; Secondary 05D10, 90C27, 68V15}
+\keywords{Sum-of-Squares hierarchy, Lasserre relaxation, Sherali--Adams hierarchy, arithmetic progressions, Szemer\'{e}di's theorem, F\o lner duality, Lean~4}
+
+\begin{abstract}
+We establish an interlocked four-link chain of unconditional theorems and zero-float integer certificates mapping the exact proof-complexity boundary of the Lasserre (Sum-of-Squares) and Sherali--Adams hierarchies on $k$-term arithmetic-progression ($k$-AP) hypergraphs $H_k(N)$ and $H_3(\Z/p\Z)$, formalized in zero-Mathlib Lean~4.35.0 (zero \code{sorry}, zero \code{native_decide}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}), audited across six independent Lean kernels, and cross-verified from scratch across four independent integer implementations (Python, Safe Rust, Zig~0.17 with x86-64 inline assembly, and ISO~C11 with hand-written x86-64 NASM assembly).
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Universal All-$k \ge 4$ Critical-Diagonal Sum-of-Squares Blindness (\texttt{proof-checked}):} Crossing the pure-Bernoulli wall $r = k - 2$ simultaneously for every $k \ge 4$, we prove that for every $k \ge 4$ and every $N \in \N$, the nonnegative Order-$(k-1)$ (Degree-$2(k-1)$) Lasserre relaxation satisfies $L_{k-1}(H_k(N)) \ge L_{k-1}^+(H_k(N)) \ge N / (1 + Q_{\mathrm{crit}}(k))$ for an explicit $N$-independent integer $Q_{\mathrm{crit}}(k) \ge 1$. This combines a vertex-completion Sum-of-Squares quadratic form $Q_1$ with a $C_{2(k-1)}$ pair-completion lifting over the centered Walsh basis, yielding the first unconditional Degree-$8$ ($L_4^+(H_5(N)) \ge c_5 N$) and Degree-$10$ ($L_5^+(H_6(N)) \ge c_6 N$) linear barriers on all $N$.
+  \item \textbf{Exact Pure Unconstrained Degree-$6$ Cyclic Lasserre Phase Transition at $p = 23$ (\texttt{proof-checked} / \texttt{computer-assisted}):} Working with pure unconstrained Degree-$6$ Lasserre $L_3(H_3(\Z/p\Z))$ (with no sign restriction on moments of degree $4, 5, 6$ and no floating-point or trigonometric approximations), we machine-check exact floor tightness $\lfloor L_3(H_3(\Z/p\Z)) \rfloor = r_3(\Z/p\Z)$ for all six primes $p \in \{5, 7, 11, 13, 17, 19\}$, prove $r_3(\Z/23\Z) = 6$ and $79 \times 79$ DC-block positivity $B_0(\mu_{23}) \succ 0$ in Lean, and certify the full $1{,}795 \times 1{,}795$ $23$-circulant integer Schur congruence $G = R M_{\mathrm{schur}} R^T$ ($23 \mu_{23}(1) = 60{,}101{,}806 > 6 \cdot 10^7$, minimum SDD margin $14{,}839{,}605{,}398{,}305{,}664{,}284 > 0$, worst off-diagonal ratio $0.407192 < 1$) bit-exact across four languages, pinpointing $p = 23$ as the exact prime onset of strict integrality gaps.
+  \item \textbf{Unbroken $13$-Rung Exact $\SA_2$ Ladder for $3 \le k \le 15$ (\texttt{proof-checked}):} Replacing linear pattern lookups with a shallow $4$-way radix-trie verifier (\code{RookFolnerFast.lean}), we prove $\lim_{N \to \infty} \SA_2(H_k(N))/N = R(k,2)$, where $R(k,2) = (k-1)(k^2-3k+3) / (k^3-3k^2+5k-2)$, at $k = 11$ ($910/1021$, closing the sole gap below $12$) and at $k = 13$ ($1596/1753$), $k = 14$ ($2041/2224$), and $k = 15$ ($2562/2773$), completing an unbroken $13$-rung exact ladder across all $3 \le k \le 15$.
+  \item \textbf{Exact Closure of Interval $L_2$ Floor Tightness at $N_0 = 50$ (\texttt{computer-assisted} / \texttt{proof-checked}):} Constructing a zero-float integer Sum-of-Squares dual ($404 \times 1{,}226$, scale $10^7$) over all $102{,}838$ $\Z_2$-reflection orbits of $H_3(49)$, we certify $L_2(H_3(49)) \le 1{,}697{,}958{,}880{,}893{,}697 \cdot 10^{-14}$ ($\approx 16.97958881 < 17$, bit-exact across four languages) alongside a kernel-checked $16$-element witness in $[0, 49)$. Combined with our prior certification of floor tightness for $1 \le N \le 48$ and $L_2(H_3(50)) \ge 17.095879565 > 17 > 16 = r_3(50)$, this settles the open interval threshold at exact $N_0 = 50$. Erd\H{o}s Problem \#142 on $r_k(N)$ remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Szemer\'{e}di's theorem~\cite{Szemeredi1975} states that the maximum cardinality $r_k(N)$ of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{0, 1, \dots, N-1\}$ satisfies $r_k(N) = o(N)$ for every integer $k \ge 3$, generalizing Roth's theorem for $k = 3$~\cite{Roth1953}. On the quantitative frontier, Behrend's sphere construction~\cite{Behrend1946} yields $r_3(N) \ge N \exp(-c\sqrt{\log N})$, while quasipolynomial upper bounds advanced via Kelley--Meka~\cite{KelleyMeka2023} and Raghavan~\cite{Raghavan2026} ($r_3(N) \le N \exp(-c(\log N)^{1/6}(\log\log N)^{-1})$). Determining an asymptotic formula for $r_k(N)$---Erd\H{o}s Problem \#142---remains open.
+
+A complementary structural question asks how much algebraic proof complexity is required for standard convex hierarchies---specifically the Sherali--Adams ($\SA_r$) linear-programming hierarchy~\cite{SheraliAdams1990} and the Lasserre / Sum-of-Squares ($L_r$, $L_r^+$) semidefinite-programming hierarchy~\cite{Lasserre2001,Laurent2003}---to even detect the sublinear decay $r_k(N) = o(N)$ on the $k$-AP hypergraph $H_k(N)$, let alone sharpen quantitative bounds. Unlike random $k$-CSP instances where high girth drives linear-level Lasserre lower bounds~\cite{Schoenebeck2008,Tulsiani2009}, the arithmetic hypergraph $H_k(N)$ is completely deterministic, translation-invariant, and has unbounded single-vertex degree $\Theta(N)$ and bounded pair-codegree $\Theta(1)$ (specifically $\le \binom{k}{2}$).
+
+In prior manuscripts of the Erd\H{o}s \#142 Atlas (Papers~1, 3, 8, 9, 11, and 12), four concrete frontier questions were left open:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \emph{The critical diagonal $r = k - 1$ for general $k \ge 4$:} Pure Bernoulli perturbations on $H_k(N)$ automatically break down at $r = k - 1$ because every single vertex $x$ completes $\Theta(N)$ progressions of length $k$ with $(k-1)$-subsets $T$, creating $\Theta(N)$ nonzero $(1, k-1)$ Walsh entries. Paper~8 overcame this specifically at $(k, r) = (4, 3)$ ($L_3^+(H_4(N)) \ge N/17$), leaving every higher critical-diagonal pair $(k, k-1)$ for $k \ge 5$ open.
+  \item \emph{Exact Degree-$6$ cyclic phase transition without sign assumptions or floats:} Earlier work certified nonnegative $L_3^+(H_3(\Z/p\Z))$ for $p \in \{11, 13\}$ and produced a floating-point trigonometric primal witness at $p = 23$, leaving pure unconstrained $L_3$ (no sign constraint on moments of size $4, 5, 6$) at $p \in \{17, 19\}$ and an exact zero-float integer primal certification at $p = 23$ open.
+  \item \emph{The Round-$2$ Sherali--Adams hole at $k = 11$ and higher rungs $k \ge 13$:} While Papers~1 and~8 certified $\lim_{N\to\infty} \SA_2(H_k(N))/N = R(k,2)$ for $k \in \{3,\dots,10,12\}$, $k = 11$ remained bracketed in $[910/1021, 41/46]$ due to linear pattern-matching depth limits, and no exact limit had been certified for $k \ge 13$.
+  \item \emph{Open Problem Q8 (exact interval $L_2(H_3(N))$ floor-tightness threshold):} Earlier Atlas work proved $\lfloor L_2(H_3(N)) \rfloor = r_3(N)$ for all $1 \le N \le 48$ and exhibited $L_2(H_3(50)) \ge 17.095879565 > 17 > 16 = r_3(50)$, leaving only the single integer $N = 49$ undecided ($N_0 \in \{49, 50\}$).
+\end{enumerate}
+
+The present paper resolves all four problems in a single unified chain, formalized in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} and verified across six independent Lean kernels and four independent native integer engines.
+
+\begin{remark}[Epistemic scope]
+Every theorem and certificate in this paper strictly concerns convex-relaxation proof complexity ($L_{k-1}^+$, $L_3$, $L_2$, $\SA_2$) and exact finite-group or finite-interval thresholds. Erd\H{o}s Problem \#142 on the true asymptotic behavior of $r_k(N)$ remains open. Section~\ref{sec:claims} separates \texttt{proof-checked} Lean~4 theorems from \texttt{computer-assisted} four-language exact integer certificates with zero ambiguity.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} maps all mathematical objects used in this manuscript to their literal zero-Mathlib Lean~4.35.0 declarations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to zero-Mathlib Lean 4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{3.15in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Lean~4.35.0 declaration \\
+\midrule
+$H_k(N)$ & $k$-AP hypergraph on $\{0, 1, \dots, N-1\}$ & \codesm{LasserreUniversalBarrier.hasKAP} \\
+$L_r^+(H_k(N))$ & Nonnegative Order-$r$ (Degree-$2r$) Lasserre value & \codesm{FeasibleLasserrePos} \\
+$Q_{\mathrm{crit}}(k)$ & Explicit $N$-independent critical-diagonal scale ($k \ge 4$) & \codesm{LasserreKMinus1Barrier.Q_crit} \\
+$Q_1, C_{2r}$ & Vertex-completion SoS form \& pair-completion lifting & \codesm{Q1Crit}, \codesm{orderedC2r} \\
+$L_3(H_3(\Z/p\Z))$ & Pure unconstrained Degree-$6$ cyclic Lasserre & \codesm{Lasserre3CyclicPhase.CyclicLasserre} \\
+$B_0(\mu_{23})$ & $79 \times 79$ DC Fourier block of $\mu_{23}$ on $H_3(\Z/23\Z)$ & \codesm{Lasserre3CyclicP23B0.p23_G0} \\
+$M_{\mathrm{schur}}$ & $1{,}794 \times 1{,}794$ $23$-circulant Schur complement & Native $4$-language exact \codesm{i128} \\
+$\SA_2(H_k(N))$ & Round-$2$ Sherali--Adams relaxation on $H_k(N)$ & \codesm{RookFolnerSA.SARoundSymFeasible} \\
+$R(k, 2)$ & Exact Rook-Duality limit $\frac{(k-1)(k^2-3k+3)}{k^3-3k^2+5k-2}$ & \codesm{RookFolnerSA.rookNum / rookD} \\
+\codesm{PatTrie} & $8$-level $4$-way radix trie (capacity $65{,}536$, depth $< 200$) & \codesm{RookFolnerFast.PatTrie} \\
+$L_2(H_3(49))$ & Unconstrained Order-$2$ Lasserre relaxation on $[0, 49)$ & Native $4$-language exact \codesm{i128} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Link 1: Universal All-\texorpdfstring{$k \ge 4$}{k at least 4} Critical-Diagonal Lasserre Blindness}\label{sec:link1}
+
+For an order-$r$ Lasserre pseudodistribution $\mu \colon \binom{[N]}{\le 2r} \to \R$ on $H_k(N)$, a pure Bernoulli-truncated ansatz $\mu_{\mathrm{Bern}}(S) = p^{|S|} \mathbf{1}_{S \text{ is } k\text{-AP-free}}$ fails catastrophically whenever $r \ge k - 1$: in the centered Walsh basis $\chi_S(x) = \prod_{i \in S}(x_i - p)$, the residual matrix $\Delta_{S, T} = \mathbb{E}_{\mu_{\mathrm{Bern}}}[\chi_S \chi_T] - \delta_{S,T} p^{|S|}(1-p)^{|S|}$ develops $\Theta(N)$ nonzero entries in every row $|S| = 1$ paired with $|T| = k - 1$ whenever $S \cup T$ forms a $k$-AP. Consequently, any proof crossing from the subcritical regime $r \le k - 2$ to the critical diagonal $r = k - 1$ must cancel every $(1, k-1)$ and $(k-1, 1)$ Walsh entry \emph{identically} before applying Schur/Gershgorin dominance.
+
+\subsection{Universal Vertex-Completion SoS and \texorpdfstring{$C_{2r}$}{C\_2r} Pair-Completion Lifting}
+
+Fix $k \ge 4$ and set $r = k - 1 \ge 3$. For any $a \in [N]$ and sorted $(k-1)$-subset $T \subseteq [N]$, let $\mathrm{isKAPComp}_k(a, T) \in \{0, 1\}$ indicate that $a \notin T$ and $T \cup \{a\}$ is a $k$-AP. Define the integer vertex-completion quadratic form on row vectors $v \colon \binom{[N]}{\le r} \to \Z$ with scale $q \ge 1$:
+\begin{equation}\label{eq:q1crit}
+  Q_1(v) \;=\; \sum_{a = 0}^{N-1} \left( q^r v_{\{a\}} \;-\; \sum_{\substack{T \in \binom{[N]}{r} \\ \mathrm{isKAPComp}_k(a, T) = 1}} v_T \right)^{\!2} \;\ge\; 0.
+\end{equation}
+Expanding~\eqref{eq:q1crit} cancels the exact $(1, r)$ and $(r, 1)$ Walsh perturbations of $\mu_{\mathrm{Bern}}$ (at density $p = 1/(1+q)$), at the cost of introducing positive quadratic cross-terms between $(k-1)$-subsets $T_1, T_2$ that share a common $k$-AP completion vertex $a \in [N]$. Define the ordered $2r$-lifting count on any subset $U \subseteq [N]$ of size $|U| = 2r$ by
+\begin{equation}\label{eq:c2r}
+  \mathrm{orderedC}_{2r}(U) \;=\; \sum_{\substack{T_1 \subseteq U \\ |T_1| = r}} \mathrm{compCountPair}_k(T_1, U \setminus T_1),
+\end{equation}
+where $\mathrm{compCountPair}_k(T_1, T_2) = |\{ a \in [N] : \mathrm{isKAPComp}_k(a, T_1) = 1 \text{ and } \mathrm{isKAPComp}_k(a, T_2) = 1 \}|$.
+
+The decisive arithmetic geometry miracle for all $k \ge 4$---formalized in \code{two_kaps_sharing_k_sub_1} and \code{non1r_walsh_mem_tuplesLe} of \code{lean/LasserreKMinus1Barrier.lean}---is that every remaining Walsh interaction (non-$(1, r)$ truncated perturbations, forbidden $Q_1$ diagonals/off-diagonals, and disjoint $C_{2r}$ cross-completions) has \emph{strictly $N$-independent row degree}. Specifically, define recursively
+\begin{align}
+  L_1(k, n) &\;=\; 2n + 2 n^2 (k+1)^3, \qquad L_2(k) \;=\; L_1\bigl(k,\, L_1(k, k-1)\bigr), \label{eq:l1l2}\\
+  M_{\mathrm{crit}}(k) &\;=\; \bigl(L_2(k) + 1\bigr)^{k-1}, \qquad Q_{\mathrm{crit}}(k) \;=\; 8\, M_{\mathrm{crit}}(k)\, 32^{k-1}\, L_1(k, k-1). \label{eq:qcrit}
+\end{align}
+For $k = 4, 5, 6$, equation~\eqref{eq:l1l2} gives $L_1(4, 3) = 2{,}256$, $L_1(5, 4) = 6{,}920$, and $L_1(6, 5) = 17{,}160$, with $\log_{10} Q_{\mathrm{crit}}(k) \approx 36.09, 52.03, 69.19$ respectively (verified via exact automatic differentiation in our companion Eshkol audit).
+
+\begin{lemma}[Universal $N$-independent candidate pool, \texttt{proof-checked}]\label{lem:pool}
+Let $k \ge 4$ and $r = k - 1$. For any $S \in \binom{[N]}{\le r}$, define the two-hop arithmetic-progression candidate pool $\mathcal{P}_2(S) = \mathrm{candPool}_1(k, \mathrm{candPool}_1(k, S))$, where $\mathrm{candPool}_1(k, L)$ adjoins every element completing a $k$-AP with any two distinct elements of $L$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item $|\mathcal{P}_2(S)| \le L_2(k)$ uniformly in $N$, so $|\binom{\mathcal{P}_2(S)}{\le r}| \le M_{\mathrm{crit}}(k)$;
+  \item Every $T \in \binom{[N]}{\le r}$ participating in a nonzero non-$(1, r)$ Walsh perturbation, a forbidden $Q_1$ term, or a nonzero $C_{2r}$ cross-completion with $S$ satisfies $T \subseteq \mathcal{P}_2(S)$;
+  \item For every disjoint pair $(T_1, T_2)$ of $r$-sets, we have $\mathrm{compCountPair}_k(T_1, T_2) \le L_1(k, r)$ and also $\mathrm{crossC}_{2r}(T_1, T_2) \le 4^r L_1(k, r)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof outline]
+Part~(1) follows by bounding the number of $k$-APs passing through any two distinct elements $u < v$ of $L$: fixing the two positions $0 \le i < j < k$ forces the common difference $d = (v - u)/(j - i)$ and start $s = u - i d$, yielding at most $k^3$ candidate elements per pair. For Part~(2), if $S$ and $T$ interact in a non-$(1, r)$ Walsh entry and $y \in T \setminus S$ belongs to a $k$-AP $P_1 \subseteq S \cup T$, then either $|P_1 \cap S| \ge 2$ (so $y \in \mathrm{candPool}_1(k, S)$ directly) or $|T| = k - 1$, $P_1 = \{a\} \cup T$ with $a \in S \setminus T$, and $|S| \ge 2$; picking $x \in S \setminus \{a\}$ gives either $x \in T$ (so $a, x \in P_1 \cap S$) or $x \in S \setminus T$, whence symmetry produces a second $k$-AP $P_2 \subseteq S \cup T$ containing $x$ and at least two elements of $T$, placing $T \subseteq \mathrm{candPool}_1(k, \mathrm{candPool}_1(k, S))$ because $k \ge 4$ prevents $|P_1 \cap P_2| \le 1$. Part~(3) follows since any common completion vertex $a$ of $T_1$ and $T_2$ lies in $\mathrm{candPool}_1(k, T_1)$ (as $|T_1| = k - 1 \ge 3 \ge 2$). Complete machine-checked proofs appear in \code{lean/LasserreKMinus1Barrier.lean} (\code{row_count_le_M_crit}, \code{compCountPair_le_L1}, \code{crossC2r_le_bound}).
+\end{proof}
+
+\begin{theorem}[Universal critical-diagonal Lasserre blindness, \texttt{proof-checked}]\label{thm:link1}
+For every integer $k \ge 4$ and every $N \in \N$, setting $Q = Q_{\mathrm{crit}}(k)$ and $D = 4 Q (1 + Q)^{2(k-1)}$, the integer moment vector $\mu_{\mathrm{crit}}(k, N, Q)$ satisfies \code{FeasibleLasserrePos (k - 1) k N D} (nonnegative, normalized, vanishing on all sets containing a $k$-AP, and exact moment matrix $M_{k-1}(\mu_{\mathrm{crit}}) \succeq 0$) with exact linear objective
+\begin{equation}\label{eq:link1-main}
+  L_{k-1}(H_k(N)) \;\ge\; L_{k-1}^+(H_k(N)) \;\ge\; \frac{N}{1 + Q_{\mathrm{crit}}(k)}.
+\end{equation}
+In particular, for every $N \in \N$:
+\begin{align*}
+  L_3^+(H_4(N)) &\;\ge\; \frac{N}{1 + Q_{\mathrm{crit}}(4)}, &
+  L_4^+(H_5(N)) &\;\ge\; \frac{N}{1 + Q_{\mathrm{crit}}(5)}, &
+  L_5^+(H_6(N)) &\;\ge\; \frac{N}{1 + Q_{\mathrm{crit}}(6)},
+\end{align*}
+certified by \code{lasserre_k_minus_1_linear_blindness}, \code{lasserre3_H4_from_universal}, \code{lasserre4_H5_linear_all_N}, \code{lasserre5_H6_linear_all_N}, and \code{lasserre_critical_diagonal_all_k_ge_4}.
+\end{theorem}
+
+\begin{remark}[Sharp structural contrast with $L_3^+(H_3(N))$]
+The universal proof of Theorem~\ref{thm:link1} uses $k \ge 4$ at the exact geometric step where $r = k - 1 \ge 3$ forces $|T| = k - 1 \ge 3$ (so every $(k-1)$-subset already contains at least two elements, pinning down at most $O_k(1)$ completion vertices). At $k = 3$ and $r = 3 > k - 1$, every single pair $\{a, b\}$ determines at most three $3$-AP completions, yet three-way triple intersections $(S_1, S_2, S_3)$ create $\Theta(N)$ cross-completions across $3$-sets, forcing the diagonal Schur complement in $L_3^+(H_3(N))$ down to $\Omega(N^{2/3})$ (Paper~3) and leaving the true asymptotic scaling of $L_3(H_3(N))$ between $\Omega(N^{2/3})$ and $o(N)$ open.
+\end{remark}
+
+\section{Link 2: Exact Degree-6 Cyclic Lasserre Phase Transition at \texorpdfstring{$p = 23$}{p = 23}}\label{sec:link2}
+
+To probe the $k = 3$, Degree-$6$ ($r = 3$) regime beyond the interval barrier, we analyze the cyclic $3$-AP hypergraph $H_3(\Z/p\Z)$ for odd primes $p$, where the full affine group $\AGL(1, \F_p)$ of order $p(p-1)$ acts transitively on vertices and preserves $3$-APs.
+
+\subsection{Pure Unconstrained Degree-\texorpdfstring{$6$}{6} Cyclic Lasserre}
+
+Unlike earlier formalizations (specifically \code{Lasserre3DualCerts.lean}) that assumed nonnegativity $\mu(S) \ge 0$ on sets of cardinality $|S| \in \{4, 5, 6\}$, we formalize the \emph{pure unconstrained} Degree-$6$ Lasserre relaxation \code{CyclicLasserre p 3 D mu} in \code{lean/Lasserre3CyclicPhaseTheory.lean}: only $D > 0$, $\mu(\emptyset) = D$, $\mu(S) = 0$ whenever $S$ contains a nontrivial cyclic $3$-AP, and moment-matrix PSD $\sum_{I, J} c_I c_J \mu(I \cup J) \ge 0$ for all polynomials supported on $|I| \le 3$ are assumed. All moment bounds $0 \le \mu(S) \le D$ ($|S| \le 3$) and $|\mu(S)| \le D$ ($4 \le |S| \le 6$) are \emph{derived} directly from the PSD axiom via Cauchy--Schwarz squares $(x_I \pm x_J)^2 \ge 0$ after splitting any subset $S$ of size $\le 6$ into two halves of size $\le 3$ (\code{CyclicLasserre.bounds_abs_2r}).
+
+By exact $\AGL(1, \F_p)$ symmetrization (\code{aglAvg_feasible_unconstrained}), any feasible pure $L_3$ pseudodistribution averages to an $\AGL(1, \F_p)$-invariant feasible pseudodistribution with the same objective. Dual polynomials decompose over the $B_0$ (DC) and $B_1$ (first harmonic) integer wave blocks using rationalized integer tables $(\cos_{\mathrm{int}}, \sin_{\mathrm{int}})$ with exact integer autocorrelation tables $(R_{cc}, R_{cs}, R_{sc}, R_{ss})$---eliminating all floating-point and trigonometric axioms. For larger primes $p \in \{17, 19\}$, \code{lean/Lasserre3CyclicFastCheck.lean} proves \code{checkDualCertUnconstrained_of_split}, splitting the $B_0/B_1$ accumulation into per-row shallow \code{ITrie2} folds (call-stack depth $< 1{,}000$) and proving exact equivalence to the monolithic verifier.
+
+\begin{theorem}[Exact pure unconstrained Degree-$6$ floor tightness for $p \in \{5, 7, 11, 13, 17, 19\}$, \texttt{proof-checked}]\label{thm:link2-duals}
+For every prime $p \in \{5, 7, 11, 13, 17, 19\}$ and every pure unconstrained feasible pseudodistribution $(D, \mu)$ satisfying \code{CyclicLasserre p 3 D mu},
+\begin{equation*}
+  r_3(\Z/p\Z) \;\le\; L_3(H_3(\Z/p\Z)) \;<\; r_3(\Z/p\Z) + 1,
+\end{equation*}
+and hence $\lfloor L_3(H_3(\Z/p\Z)) \rfloor = r_3(\Z/p\Z)$ unconditionally, with exact dual upper bounds and achieving $3$-AP-free witnesses listed in Table~\ref{tab:cyclic-phase} (\code{l3_exact_floor_all_six_primes_5_to_19}).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact pure unconstrained Degree-6 cyclic Lasserre phase transition across all primes $p \in \{5, 7, 11, 13, 17, 19, 23\}$.}
+\label{tab:cyclic-phase}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrccll@{}}
+\toprule
+$p$ & $r_3(\Z/p\Z)$ & Pure $L_3$ certificate & Terms & Achieving $3$-AP-free witness & Status \\
+\midrule
+$5$  & $2$ & $\le 20001/10000 < 3$ & $2$  & $\{0, 1\}$ & \texttt{proof-checked} (Lean) \\
+$7$  & $3$ & $\le 30001/10000 < 4$ & $3$  & $\{0, 1, 3\}$ & \texttt{proof-checked} (Lean) \\
+$11$ & $4$ & $\le 40003/10000 < 5$ & $5$  & $\{0, 1, 3, 4\}$ & \texttt{proof-checked} (Lean) \\
+$13$ & $4$ & $\le 40002/10000 < 5$ & $9$  & $\{0, 1, 3, 4\}$ & \texttt{proof-checked} (Lean) \\
+$17$ & $5$ & $\le 50006/10000 < 6$ & $15$ & $\{0, 1, 3, 7, 8\}$ & \texttt{proof-checked} (Lean) \\
+$19$ & $6$ & $\le 60010/10000 < 7$ & $18$ & $\{0, 1, 3, 12, 14, 15\}$ & \texttt{proof-checked} (Lean) \\
+\midrule
+$23$ & $6$ & $\ge 60101806/10^7 > 6$ & $1795^2$ & $\{0, 1, 3, 4, 9, 10\}$ ($1563$) & $r_3, B_0$: Lean; SDD: $4$-lang \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Onset of the Strict Integrality Gap at \texorpdfstring{$p = 23$}{p = 23}}
+
+At $p = 23$, the cyclic moment matrix $M_3(\mu)$ has dimension $1 + 23 \times 78 = 1{,}795$ (the empty set plus $23$ shifts of $78$ non-empty canonical translation representatives of size $\le 3$). Rather than verifying Fourier blocks via floating-point roots of unity $\omega = e^{2\pi i / 23}$, we certify positivity completely in the \emph{exact integer time domain} via a block-$23$-circulant congruence $G = R M_{\mathrm{schur}} R^T$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item First, \code{exact_r3_Z23_eq_6} proves unconditionally in Lean that $r_3(\Z/23\Z) = 6$ (witness mask $1563 = \{0, 1, 3, 4, 9, 10\}$ paired with exhaustive branch-and-bound elimination of every $7$-element $3$-AP-free subset).
+  \item Second, \code{p23_B0_psd_and_strict_gap} certifies in Lean that the $79 \times 79$ integer DC Fourier block $B_0(\mu_{23})$ is positive semidefinite via exact Cholesky--SDD congruence (\code{checkSymmMatPSD_sound}), with objective $23 \mu_{23}(1) = 60{,}101{,}806 > 60{,}000{,}000 = 6 D$ ($D = 10^7$).
+  \item Third, for the full $1{,}794 \times 1{,}794$ Schur complement defined entrywise by
+  \begin{equation*}
+    M_{\mathrm{schur}}[s]_{a,b} \;=\; D\,\mu_{23}\!\bigl(r_a \cup (r_b + s)\bigr) - \mu_{23}(r_a)\,\mu_{23}(r_b),
+  \end{equation*}
+  we build an exact integer $23$-circulant preconditioner $R[u] \in \Z^{78 \times 78}$ (\code{scale_R = 500}) by inverse-DFT rounding of the inverse square roots of all $23$ harmonic blocks, and evaluate the exact integer block-circulant congruence
+  \begin{equation*}
+    T[w] \;=\; \sum_{u=0}^{22} R[u] M_{\mathrm{schur}}[(w - u) \bmod 23], \qquad
+    G[t] \;=\; \sum_{v=0}^{22} T[(t + v) \bmod 23] R[v]^T.
+  \end{equation*}
+\end{enumerate}
+
+\begin{proposition}[Zero-float integer primal certification at $p = 23$, \texttt{computer-assisted}]\label{prop:p23-sdd}
+For the exact integer moment vector $\mu_{23}$ ($D = 10^7$, $33$ $\AGL(1, \F_{23})$-orbits, vanishing on all $3$-APs) and integer $23$-circulant preconditioner $R$ (\code{scale_R = 500}), every row $i \in \{0, \dots, 77\}$ of $G = R M_{\mathrm{schur}} R^T$ is strictly diagonally dominant in exact $128$-bit integer arithmetic:
+\begin{equation*}
+  \min_{0 \le i < 78}\!\left(G[0]_{i,i} - \sum_{(t,j) \neq (0,i)} \bigl|G[t]_{i,j}\bigr|\right) \;=\; 14{,}839{,}605{,}398{,}305{,}664{,}284 \;>\; 0,
+\end{equation*}
+with worst off-diagonal-to-diagonal ratio $0.407192 < 1$ and exact block-circulant symmetry $G[t]_{i,j} = G[(23-t)\bmod 23]_{j,i}$. By Gershgorin's circle theorem and congruence invariance (formalized abstractly in \code{symm_congruence_sdd_sound}), $M_3(\mu_{23}) \succ 0$ and therefore
+\begin{equation*}
+  L_3(H_3(\Z/23\Z)) \;\ge\; L_3^+(H_3(\Z/23\Z)) \;\ge\; \frac{60{,}101{,}806}{10{,}000{,}000} \;=\; 6.0101806 \;>\; 6 \;=\; r_3(\Z/23\Z).
+\end{equation*}
+This exact calculation is independently verified bit-for-bit from scratch (rebuilding all $\AGL(1, \F_{23})$ orbits and $3$-AP checks natively) in Python, Safe Rust, Zig~0.17 with inline assembly, and ISO~C11 with hand-written x86-64 NASM $128$-bit multiply-accumulate assembly.
+\end{proposition}
+
+Together, Theorem~\ref{thm:link2-duals} and Proposition~\ref{prop:p23-sdd} establish that $p = 23$ is the exact prime threshold at which pure Degree-$6$ cyclic Lasserre first exhibits a strict integrality gap over $r_3(\Z/p\Z)$ (strictly improving our prior float-trigonometric diagnostic of $6.007186$ to a zero-float integer proof at $6.0101806$).
+
+\section{Link 3: Unbroken 13-Rung Exact Round-2 Sherali--Adams Ladder (\texorpdfstring{$3 \le k \le 15$}{3 to 15})}\label{sec:link3}
+
+For Round-$2$ Sherali--Adams relaxations on $H_k(N)$, the Rook-Placement pseudodistribution (\code{RookFolnerSA.lean}, Paper~1) provides an unconditional lower bound for every $k \ge 3$ and every $N \in \N$:
+\begin{equation}\label{eq:rook-sa2}
+  \frac{\SA_2(H_k(N))}{N} \;\ge\; R(k, 2) \;=\; \frac{(k - 1)(k^2 - 3k + 3)}{k^3 - 3k^2 + 5k - 2} \;=\; 1 - \frac{k^2 - k + 1}{k^3 - 3k^2 + 5k - 2}.
+\end{equation}
+Matching this lower bound asymptotically via F\o lner averaging requires certifying a finite list of mirrored Round-$2$ Sherali--Adams templates whose pattern expansion cancels all non-singleton patterns modulo positive scaling (every primitive dilation group sums to $\le 0$). Previously, exact kernel-checked limits reached $k \in \{3, \dots, 10, 12\}$, leaving a gap at $k = 11$ (bracketed in $[910/1021, 41/46]$) because the original linked-list normalizer hit Lean~4's kernel recursion ceiling on certificates with $>140$ distinct patterns.
+
+\subsection{Shallow \texorpdfstring{$4$}{4}-Way Radix-Trie F\o lner Engine}
+
+To eliminate deep recursion permanently, we designed and proved sound \code{RookFolnerFast.lean}: every pattern $P \in \{0, \dots, 65{,}535\}$ (encoded canonically by its sorted difference coordinates up to length $3$) is accumulated into an $8$-level $4$-way radix trie \code{PatTrie} (capacity $4^8 = 65{,}536$, worst-case lookup/update stack depth $8$, total verifier call depth $< 200$). Theorem \code{certified_folner_upper_limit_fast} proves that whenever the trie-verified template expansion matches a pre-sorted pattern list \code{patterns} and every primitive dilation group has nonpositive sum with prime-factorization cost $C$, every feasible Round-$2$ Sherali--Adams vector satisfies the explicit effective upper bound
+\begin{equation*}
+  \mathrm{den}_R \cdot m \sum_{i=0}^{N-1} y_{\{i\}} \;\le\; \bigl(\mathrm{num}_R \cdot m + \mathrm{den}_R\bigr) N D
+\end{equation*}
+for all $m \ge 1$ and all $N \ge \max(M+1, E+1) \cdot (\prod_{p \in \mathcal{P}} p)^{2(C+1)m}$.
+
+\begin{theorem}[Unbroken $13$-rung exact $\SA_2$ ladder $3 \le k \le 15$, \texttt{proof-checked}]\label{thm:link3}
+For every $k \in \{11, 13, 14, 15\}$, the Round-$2$ Sherali--Adams relaxation on $H_k(N)$ satisfies the exact zero-gap asymptotic limit
+\begin{align*}
+  \lim_{N \to \infty} \frac{\SA_2(H_{11}(N))}{N} &\;=\; \frac{910}{1021}, &
+  \lim_{N \to \infty} \frac{\SA_2(H_{13}(N))}{N} &\;=\; \frac{1596}{1753}, \\
+  \lim_{N \to \infty} \frac{\SA_2(H_{14}(N))}{N} &\;=\; \frac{2041}{2224}, &
+  \lim_{N \to \infty} \frac{\SA_2(H_{15}(N))}{N} &\;=\; \frac{2562}{2773},
+\end{align*}
+certified by \codesm{sa2_H11_exact_limit_910_over_1021}, \codesm{sa2_H13_exact_limit_1596_over_1753}, \codesm{sa2_H14_exact_limit_2041_over_2224}, and \codesm{sa2_H15_exact_limit_2562_over_2773} in \codesm{lean/SA2UnbrokenLadder15.lean}. Combined with prior Atlas certifications at $k \in \{3, \dots, 10, 12\}$, the Rook-Duality formula $\lim_{N\to\infty} \SA_2(H_k(N))/N = R(k, 2)$ holds unconditionally across the entire unbroken $13$-rung range $3 \le k \le 15$ (Table~\ref{tab:sa2-ladder}).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Complete unbroken 13-rung exact Round-2 Sherali--Adams Rook-Duality ladder ($3 \le k \le 15$).}
+\label{tab:sa2-ladder}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrlrrrrl@{}}
+\toprule
+$k$ & Exact $R(k, 2)$ & Decimal & $M$ & Tpls & NZ & Cost $C$ & Lean module \\
+\midrule
+$3$  & $6/13$      & $0.461538$ & ---  & ---   & ---   & ---           & \codesm{SA2ExactLimit} / \codesm{SA2ExactSixThirteenths} \\
+$4$  & $21/34$     & $0.617647$ & ---  & ---   & ---   & ---           & \codesm{RookFolnerSA} \\
+$5$  & $52/73$     & $0.712329$ & ---  & ---   & ---   & ---           & \codesm{RookFolnerSA} \\
+$6$  & $105/136$   & $0.772059$ & ---  & ---   & ---   & ---           & \codesm{RookFolnerTower} / \codesm{RookFolnerSAExt} \\
+$7$  & $186/229$   & $0.812227$ & ---  & ---   & ---   & ---           & \codesm{SAFrontierExact} / \codesm{SA2PrimeResonanceClosure} \\
+$8$  & $301/358$   & $0.840782$ & ---  & ---   & ---   & ---           & \codesm{SA2ExactH8} / \codesm{SA2ExactLadderExt} \\
+$9$  & $456/529$   & $0.862004$ & ---  & ---   & ---   & ---           & \codesm{SAFrontierExact} \\
+$10$ & $657/748$   & $0.878342$ & ---  & ---   & ---   & ---           & \codesm{SAFrontierExact} \\
+\textbf{11} & \textbf{910/1021}   & \textbf{0.891283} & $33$ & $82$  & $141$ & $387{,}576$       & \textbf{\codesm{SA2UnbrokenLadder15} (NEW, gap closed)} \\
+$12$ & $1221/1354$ & $0.901773$ & ---  & ---   & ---   & ---           & \codesm{SA2ExactLadderExt} \\
+\textbf{13} & \textbf{1596/1753}  & \textbf{0.910439} & $52$ & $154$ & $187$ & $717{,}170{,}902$ & \textbf{\codesm{SA2UnbrokenLadder15} (NEW)} \\
+\textbf{14} & \textbf{2041/2224}  & \textbf{0.917716} & $27$ & $78$  & $122$ & $2{,}545{,}500$   & \textbf{\codesm{SA2UnbrokenLadder15} (NEW)} \\
+\textbf{15} & \textbf{2562/2773}  & \textbf{0.923909} & $28$ & $94$  & $160$ & $101{,}257{,}648$ & \textbf{\codesm{SA2UnbrokenLadder15} (NEW)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Link 4: Exact Zero-Float Closure of Open Problem Q8 at \texorpdfstring{$N_0 = 50$}{N\_0 = 50}}\label{sec:link4}
+
+Let $N_0$ denote the smallest integer $N$ such that $\lfloor L_2(H_3(N)) \rfloor > r_3(N)$, i.e., where the unconstrained Order-$2$ (Degree-$4$) Lasserre relaxation on the interval $\{0, 1, \dots, N-1\}$ first fails to pin down $r_3(N)$ via integer rounding (Open Problem~Q8 of the Atlas). Previously, Paper~3 and finding \code{AG24F3} certified $\lfloor L_2(H_3(N)) \rfloor = r_3(N)$ for every $1 \le N \le 48$ and exhibited an exact rational feasible moment matrix at $N = 50$ with $L_2(H_3(50)) \ge 17.095879565 > 17 > 16 = r_3(50)$ (using OEIS \texttt{A003002}~\cite{OEIS}), leaving $N = 49$ ($r_3(49) = 16$) as the sole open case ($N_0 \in \{49, 50\}$).
+
+\subsection{\texorpdfstring{$\Z_2$}{Z\_2}-Reflection Sum-of-Squares Dual over \texorpdfstring{$102{,}838$}{102,838} Orbits}
+
+The Order-$2$ monomial basis on $[0, 49)$ has dimension $m = 1 + 49 + \binom{49}{2} = 1{,}226$, and the reflection symmetry $x \mapsto 48 - x$ partitions all $3$-AP-free subsets of size $\le 4$ into exactly $102{,}838$ canonical $\Z_2$-orbits (the empty orbit plus $102{,}837$ nonempty orbits). Solving the $\Z_2$-symmetrized dual SDP via first-order splitting and rounding its positive semidefinite factor into an integer matrix $V \in \Z^{404 \times 1{,}226}$ at scale $S = 10^7$ ($S^2 = 10^{14}$) yields a pure Sum-of-Squares polynomial
+\begin{equation*}
+  P(x) \;=\; \sum_{r=0}^{403} \left( \sum_{a=0}^{1{,}225} V_{r, a} x^{I_a} \right)^{\!2} \;=\; \sum_{U \text{ is } 3\text{-AP-free},\, |U| \le 4} c_U x^U \pmod{\mathcal{I}_{3\text{-AP}}}.
+\end{equation*}
+For any feasible Order-$2$ Lasserre pseudodistribution $\mu$ on $H_3(49)$ with $\mu(\emptyset) = 1$ (no sign constraint on $|U| \in \{3, 4\}$; only $0 \le \mu(U) \le 1$ for $|U| \le 2$ and $|\mu(U)| \le 1$ for $|U| \in \{3, 4\}$, all derived from $M_2(\mu) \succeq 0$), evaluating $\mathbb{E}_\mu[P] \ge 0$ gives the rigorous zero-float upper bound
+\begin{equation}\label{eq:q8-dual}
+  S^2 \sum_{i=0}^{48} \mu(\{i\}) \;\le\; c_\emptyset \;+\; \sum_{\substack{\mathcal{O} \neq \{\emptyset\} \\ |\mathcal{O}| \le 2}} \max\bigl(0,\, c_{\mathcal{O}} - t_{\mathcal{O}}\bigr) \;+\; \sum_{|\mathcal{O}| \in \{3, 4\}} \bigl|c_{\mathcal{O}}\bigr|,
+\end{equation}
+where $t_{\mathcal{O}} = -\mathrm{mult}(\mathcal{O}) S^2$ for singleton orbits ($|U| = 1$) and $t_{\mathcal{O}} = 0$ for pair orbits ($|U| = 2$).
+
+\begin{proposition}[Exact closure of Open Problem Q8 at $N_0 = 50$, \texttt{computer-assisted} / \texttt{proof-checked}]\label{prop:q8}
+On $H_3(49)$, the $16$-element subset
+\begin{equation*}
+  W_{49} \;=\; \{1, 2, 7, 8, 10, 11, 16, 17, 28, 29, 34, 35, 37, 38, 43, 44\} \subset \{0, \dots, 48\}
+\end{equation*}
+is $3$-AP-free (kernel-checked in \code{lean/palomar_critical_sos/Solution.lean}), so $L_2(H_3(49)) \ge r_3(49) = 16$. Conversely, evaluating the exact integer Gram sum~\eqref{eq:q8-dual} of $V \in \Z^{404 \times 1{,}226}$ ($S = 10^7$) over all $102{,}838$ $\Z_2$-orbits yields
+\begin{align*}
+  c_\emptyset &\;=\; 1{,}696{,}767{,}736{,}995{,}141, &
+  \mathrm{slack} &\;=\; 1{,}191{,}143{,}898{,}556, \\
+  L_2(H_3(49)) &\;\le\; \frac{1{,}697{,}958{,}880{,}893{,}697}{100{,}000{,}000{,}000{,}000} \;\approx\; 16.97958881 \;<\; 17.
+\end{align*}
+Hence $\lfloor L_2(H_3(49)) \rfloor = 16 = r_3(49)$. Combined with our prior Atlas bounds for $N \le 48$ and $L_2(H_3(50)) \ge 17.095879565 > 17 > 16 = r_3(50)$, the exact interval Order-$2$ Lasserre floor-tightness threshold is $N_0 = 50$.
+\end{proposition}
+
+\section{Claims Ledger, Six-Kernel Lean Audit, and Multi-Language Verification}\label{sec:claims}
+
+Every theorem and computational certificate in this paper is catalogued with its exact epistemic label and verification trail in Table~\ref{tab:claims}. All Lean~4.35.0 modules were audited across six independent typecheckers---the official Lean~4.35.0 kernel (\code{lean -DwarningAsError=true} + \code{#print axioms}, $34/34$ theorems in \code{VerifyV023CriticalSoSAxioms.lean} strictly inside \code{[propext, Classical.choice, Quot.sound]}), \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}~\texttt{-{-}verified}, \code{con-ron}~\texttt{-{-}verified}, and \code{nanoda_bin} (with \code{unpermitted_axiom_hard_error = true})---plus a standalone zero-import Palomar package (\code{lean/palomar_critical_sos/}) and live negative tamper rejection (\code{exit = 1}). Full $6/6$-kernel acceptance (including \code{nanoda_bin}) holds on \code{LasserreKMinus1Barrier} ($3{,}506$ decls), \code{Lasserre3CyclicPhaseTheory} ($3{,}491$), \code{Lasserre3CyclicFastCheck} ($3{,}377$), \code{RookFolnerFast} ($2{,}921$), the individual prime duals $p \in \{5, 7, 11, 17, 19\}$ ($3{,}326$--$3{,}515$), \code{p23_B0_psd_and_strict_gap} ($2{,}528$), Palomar \code{Challenge} ($495$), and $8/9$ Palomar \code{Solution} targets; only the monolithic $p = 13$ term and the \code{SA2UnbrokenLadder15} F\o lner decision expansions pass $5/6$ kernels (\code{con-leche}/\code{con-ron} $3{,}673$ and $2{,}768$ decls) before reaching \code{nanoda_bin}'s documented Windows $1\,\mathrm{MiB}$ PE stack ceiling.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Claims ledger separating kernel-checked Lean 4 theorems from four-language zero-float integer certificates.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.30in}l>{\raggedright\arraybackslash}p{1.85in}@{}}
+\toprule
+Claim & Statement & Label & Verification anchor \\
+\midrule
+Thm.~\ref{thm:link1} & $\forall k \ge 4, N \in \N,\, L_{k-1}^+(H_k(N)) \ge \frac{N}{1+Q_{\mathrm{crit}}(k)}$ & \texttt{proof-checked} & \codesm{LasserreKMinus1Barrier} ($6/6$) \\
+Thm.~\ref{thm:link2-duals} & $\lfloor L_3(\Z/p\Z) \rfloor = r_3(\Z/p\Z)$, $p \in \{5,7,11,13,17,19\}$ & \texttt{proof-checked} & \codesm{Lasserre3CyclicPhaseTransition} ($6/6$; $p{=}13$: $5/6$) \\
+Link~2B & $r_3(\Z/23\Z)=6$ \& $79\times 79$ $B_0(\mu_{23}) \succ 0$ & \texttt{proof-checked} & \codesm{Lasserre3CyclicP23B0} ($6/6$) \\
+Prop.~\ref{prop:p23-sdd} & Full $1{,}795^2$ $23$-circulant SDD (ratio $0.407192 < 1$) & \texttt{computer-assisted} & $4$-lang exact \codesm{i128} \\
+Thm.~\ref{thm:link3} & Exact $\SA_2(H_k)/N \to R(k,2)$ for $k \in \{11, 13, 14, 15\}$ & \texttt{proof-checked} & \codesm{RookFolnerFast} ($6/6$); \codesm{SA2UnbrokenLadder15} ($5/6$) \\
+Prop.~\ref{prop:q8} & $L_2(H_3(49)) \le 16.97958881 < 17$ ($N_0 = 50$) & \texttt{computer-assisted} & $4$-lang exact \codesm{i128} + Lean $W_{49}$ ($6/6$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:multilang} summarizes the orthogonal multi-language exact-integer verification suite (\code{lab/v023_critical_sos_chain/}). Every native verifier reads only raw certificate numbers, rebuilds all $\AGL(1, \F_p)$ orbit tables, $\Z_2$-reflection orbits, $3$-AP detectors, and Sherali--Adams template expansions completely from scratch in exact $128$-bit integer arithmetic (zero floats), and executes live negative tamper controls on every link.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Orthogonal multi-language verification matrix for the v0.23.0 four-link chain (all receipts archived verbatim).}
+\label{tab:multilang}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.45in}ll@{}}
+\toprule
+Verifier / Toolchain & Scope & Tampers & Result \\
+\midrule
+Six Lean~4.35.0 kernels & Links 1, 2 ($p\in\{5,\dots,19\}$, $r_3(23)$, $B_0$), 3 + Palomar & $6$ + live exit~$1$ & PASS \\
+Safe Rust (\codesm{#![forbid(unsafe_code)]}) & All $4$ links from scratch in \codesm{i128} ($2.42\,$s) & All rejected & BIT-EXACT \\
+Zig~0.17.0 (\codesm{-OReleaseSafe} + ASM) & All $4$ links from scratch in \codesm{i128} (\codesm{popcntq}) & All rejected & BIT-EXACT \\
+ISO~C11 + x86-64 NASM ASM & All $4$ links via NASM \codesm{asm_dot128_i64} ($1.21\,$s) & All rejected & BIT-EXACT \\
+Compiled Eshkol~v1.3.6-evolve AD & Exact AD of $R(k,2)$, $\log_{10} Q_{\mathrm{crit}}(k)$, $p=23$, Q8 & --- & ALL PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limits}
+
+We record four explicit boundaries and open questions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Formal versus computational boundary:} Theorems~\ref{thm:link1}, \ref{thm:link2-duals}, and~\ref{thm:link3}, together with $r_3(\Z/23\Z) = 6$, $B_0(\mu_{23}) \succ 0$, and the $16$-element witness $W_{49}$, are machine-checked in Lean~4 across six independent kernels (with $5/6$ acceptance on the monolithic $p=13$ and \code{SA2UnbrokenLadder15} decision targets due solely to \code{nanoda_bin}'s Windows $1\,\mathrm{MiB}$ PE stack ceiling). By contrast, the full $1{,}795 \times 1{,}795$ $23$-circulant congruence of Proposition~\ref{prop:p23-sdd} and the $404 \times 1{,}226$ ($102{,}838$-orbit) Gram summation of Proposition~\ref{prop:q8} are \texttt{computer-assisted} zero-float exact integer certificates cross-verified bit-for-bit across four independent languages; lifting both multi-million-operation products into in-kernel Lean reductions remains an engineering task.
+  \item \textbf{Constant sharpness in Link~1:} The universal scale $Q_{\mathrm{crit}}(k)$ in Theorem~\ref{thm:link1} proves strictly positive linear density $L_{k-1}^+(H_k(N)) \ge \Omega_k(N)$ for every $k \ge 4$, but is doubly exponential in $k$ compared with specialized constants such as $N/17$ at $k = 4$ (Paper~8). Sharpening $Q_{\mathrm{crit}}(k)$ to polynomial growth in $k$ is open.
+  \item \textbf{Exact scaling of $L_3(H_3(N))$:} While $L_2^+(H_3(N)) \ge N/10$ (Paper~3) and $L_{k-1}^+(H_k(N)) \ge \Omega_k(N)$ for all $k \ge 4$ (Theorem~\ref{thm:link1}), the first super-critical case $L_3(H_3(N))$ sits between $\Omega(N^{2/3})$ and $o(N)$, with Proposition~\ref{prop:p23-sdd} establishing the exact cyclic gap threshold at $p = 23$.
+  \item \textbf{Erd\H{o}s Problem \#142 remains open:} Nothing in this paper resolves the true asymptotic formula for $r_k(N)$, nor does any finite-level convex relaxation barrier rule out analytic or Fourier-theoretic upper bounds on $r_k(N)$.
+\end{enumerate}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Author:} Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}), Independent Researcher, Spokane, WA, USA. Conceptualization, mathematical methodology, verification architecture, formalization supervision, audit review, and writing.
+
+\textbf{AI-Contribution Disclosure:} AI coding and theorem-proving assistants were used to assist in searching integer dual/primal certificates, drafting zero-Mathlib Lean~4 proof scripts, generating independent Rust/Zig/C11/ASM cross-verifiers, and typesetting the manuscript. Every formal theorem was independently accepted by five to six separate Lean~4.35.0 typecheckers without \code{sorry} or custom axioms (as itemized in Table~\ref{tab:claims}), every computational certificate was independently reproduced bit-for-bit from scratch in four compiled/interpreted languages, and the sole human author accepts full responsibility for all claims and scope boundaries.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,70 @@
+{
+  "exact_integrality": {
+    "5": {
+      "p": 5,
+      "r3": 2,
+      "nR": 4,
+      "nO": 3,
+      "ub_num": "24067500000000",
+      "ub_den": "12033748732500",
+      "ub_float": 2.00000021,
+      "floor_certified": 2,
+      "active_terms": 2
+    },
+    "7": {
+      "p": 7,
+      "r3": 3,
+      "nR": 7,
+      "nO": 4,
+      "ub_num": "28000294737450",
+      "ub_den": "9333344330600",
+      "ub_float": 3.00002804,
+      "floor_certified": 3,
+      "active_terms": 3
+    },
+    "11": {
+      "p": 11,
+      "r3": 4,
+      "nR": 17,
+      "nO": 5,
+      "ub_num": "54870344986435",
+      "ub_den": "13716943120782",
+      "ub_float": 4.00018754,
+      "floor_certified": 4,
+      "active_terms": 4
+    },
+    "13": {
+      "p": 13,
+      "r3": 4,
+      "nR": 24,
+      "nO": 8,
+      "ub_num": "98396603121245",
+      "ub_den": "24594587103216",
+      "ub_float": 4.00074222,
+      "floor_certified": 4,
+      "active_terms": 5
+    },
+    "17": {
+      "p": 17,
+      "r3": 5,
+      "nR": 42,
+      "nO": 11,
+      "ub_num": "125870376221478",
+      "ub_den": "25156446354831",
+      "ub_float": 5.00350385,
+      "floor_certified": 5,
+      "active_terms": 10
+    },
+    "19": {
+      "p": 19,
+      "r3": 6,
+      "nR": 53,
+      "nO": 17,
+      "ub_num": "147854432566308",
+      "ub_den": "24591326182611",
+      "ub_float": 6.01246275,
+      "floor_certified": 6,
+      "active_terms": 16
+    }
+  }
+}

@@ -955,3 +955,36 @@ name = "SharpIntervalSaturation"
 
 [[lean_lib]]
 name = "VerifyCriticalDiagV23Axioms"
+
+[[lean_lib]]
+name = "LasserreKMinus1Barrier"
+
+[[lean_lib]]
+name = "Lasserre3CyclicPhaseTheory"
+
+[[lean_lib]]
+name = "Lasserre3CyclicFastCheck"
+
+[[lean_lib]]
+name = "Lasserre3CyclicDualSmall"
+
+[[lean_lib]]
+name = "Lasserre3CyclicDual17"
+
+[[lean_lib]]
+name = "Lasserre3CyclicDual19"
+
+[[lean_lib]]
+name = "Lasserre3CyclicP23B0"
+
+[[lean_lib]]
+name = "Lasserre3CyclicPhaseTransition"
+
+[[lean_lib]]
+name = "RookFolnerFast"
+
+[[lean_lib]]
+name = "SA2UnbrokenLadder15"
+
+[[lean_lib]]
+name = "VerifyV023CriticalSoSAxioms"

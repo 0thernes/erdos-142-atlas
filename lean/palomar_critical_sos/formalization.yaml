@@ -1,0 +1,38 @@
+schema_version: "1.0"
+package: palomar_critical_sos
+title: "Universal Critical-Diagonal Lasserre Barriers, Exact Degree-6 Cyclic Phase Transition at p=23, Unbroken SA_2 Ladder k=3..15, and Q8 Closure at N_0=50"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+license: Apache-2.0
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+zero_import_challenge: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+forbidden_axioms:
+  - sorryAx
+  - Lean.ofReduceBool
+  - Lean.trustCompiler
+targets:
+  - name: PalomarCriticalSoS.solve_critical_diagonal_all_k_ge_4
+    kind: universal_sos_barrier
+    claim: "For all k >= 4 and all N, L_{k-1}^+(H_k(N)) >= N / (1 + Q_crit(k))"
+  - name: PalomarCriticalSoS.solve_degree8_H5_and_degree10_H6
+    kind: flagship_sos_barrier
+    claim: "First unconditional Degree-8 SoS linear barrier on H_5(N) and Degree-10 SoS linear barrier on H_6(N) for all N"
+  - name: PalomarCriticalSoS.solve_exact_r3_Z23_eq_6
+    kind: exact_extremal_value
+    claim: "Exact r_3(Z/23Z) = 6 (witness 1563 + exhaustive upper bound)"
+  - name: PalomarCriticalSoS.solve_unconstrained_l3_soundness
+    kind: sdp_duality_soundness
+    claim: "Soundness of pure unconstrained Degree-6 cyclic Lasserre duals (zero sign assumption on |S| >= 4)"
+  - name: PalomarCriticalSoS.solve_sa2_exact_rungs_11_13_14_15
+    kind: exact_asymptotic_limit
+    claim: "Exact lim SA_2(H_k(N))/N = R(k,2) at k=11 (910/1021), k=13 (1596/1753), k=14 (2041/2224), k=15 (2562/2773)"
+  - name: PalomarCriticalSoS.solve_q8_closure_N49_threshold_50
+    kind: exact_threshold_closure
+    claim: "Open Problem Q8 exact closure at N=49 (16-element witness + 1697958880893697/10^14 < 17 => exact N_0 = 50)"

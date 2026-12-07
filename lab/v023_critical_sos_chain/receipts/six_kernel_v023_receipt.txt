@@ -1,0 +1,55 @@
+=== 6-INDEPENDENT-KERNEL LEAN 4.35.0 AUDIT RECEIPT (v0.23.0 CRITICAL SOS CHAIN) ===
+Kernels: (1) lean -DwarningAsError=true + #print axioms, (2) leanchecker, (3) leanchecker-paranoid,
+         (4) con-leche --verified, (5) con-ron --verified, (6) nanoda_bin (unpermitted_axiom_hard_error=true)
+
+[MAIN REPO MODULES (lean/)]
+  LasserreKMinus1Barrier (5 exported targets): leanchecker=14.08s(0), paranoid=16.48s(0), export=21,560,080B, con-leche=2.02s[con-leche: accepted 3184 declarations (--verified)], con-ron=1.48s[con-ron: accepted 3184 declarations (--verified)], nanoda=6.14s[Checked 3506 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Lasserre3CyclicPhaseTheory (4 exported targets): leanchecker=13.51s(0), paranoid=16.45s(0), export=19,424,683B, con-leche=5.34s[con-leche: accepted 3155 declarations (--verified)], con-ron=2.52s[con-ron: accepted 3155 declarations (--verified)], nanoda=4.94s[Checked 3491 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Lasserre3CyclicFastCheck (2 exported targets): leanchecker=7.24s(0), paranoid=7.44s(0), export=18,096,857B, con-leche=1.49s[con-leche: accepted 3041 declarations (--verified)], con-ron=1.15s[con-ron: accepted 3041 declarations (--verified)], nanoda=3.10s[Checked 3377 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Lasserre3CyclicPhaseTransition (12 exported targets): leanchecker=59.37s(0), paranoid=67.34s(0), export=25,432,743B, con-leche=269.67s[con-leche: accepted 3673 declarations (--verified)], con-ron=111.95s[con-ron: accepted 3673 declarations (--verified)], nanoda=15.75s[7/12 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+  RookFolnerFast (1 exported targets): leanchecker=4.35s(0), paranoid=5.62s(0), export=14,096,741B, con-leche=1.37s[con-leche: accepted 2619 declarations (--verified)], con-ron=0.87s[con-ron: accepted 2619 declarations (--verified)], nanoda=2.63s[Checked 2921 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  SA2UnbrokenLadder15 (7 exported targets): leanchecker=46.52s(0), paranoid=65.89s(0), export=16,699,373B, con-leche=36.07s[con-leche: accepted 2768 declarations (--verified)], con-ron=31.05s[con-ron: accepted 2768 declarations (--verified)], nanoda=4.76s[1/7 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+
+[STANDALONE ZERO-IMPORT PALOMAR PACKAGE (lean/palomar_critical_sos/)]
+  Challenge (4 exported targets): leanchecker=11.55s(0), paranoid=10.61s(0), export=867,788B, con-leche=0.92s[con-leche: accepted 405 declarations (--verified)], con-ron=0.60s[con-ron: accepted 405 declarations (--verified)], nanoda=0.28s[Checked 495 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Solution (9 exported targets): leanchecker=10.41s(0), paranoid=12.27s(0), export=39,980,738B, con-leche=40.30s[con-leche: accepted 4483 declarations (--verified)], con-ron=26.22s[con-ron: accepted 4483 declarations (--verified)], nanoda=13.96s[8/9 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+  NonVacuity (1 exported targets): leanchecker=9.77s(0), paranoid=9.23s(0), export=5,834,173B, con-leche=47.67s[con-leche: accepted 1818 declarations (--verified)], con-ron=29.83s[con-ron: accepted 1818 declarations (--verified)], nanoda=1.09s[0/1 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+  AdversarialTests (1 exported targets): leanchecker=7.80s(0), paranoid=6.64s(0), export=5,612,641B, con-leche=7.71s[con-leche: accepted 1806 declarations (--verified)], con-ron=4.19s[con-ron: accepted 1806 declarations (--verified)], nanoda=1.07s[0/1 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+
+[LIVE NEGATIVE TAMPER] palomar_live_false_q8: exit=1 (REJECTED=TRUE)
+[AXIOM AUDIT] VerifyV023CriticalSoSAxioms.lean: 34/34 theorems strictly in [propext, Classical.choice, Quot.sound]
+  'LasserreKMinus1Barrier.lasserre_k_minus_1_linear_blindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreKMinus1Barrier.lasserre4_H5_linear_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreKMinus1Barrier.lasserre5_H6_linear_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreKMinus1Barrier.lasserre3_H4_from_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LasserreKMinus1Barrier.lasserre_critical_diagonal_all_k_ge_4' depends on axioms: [propext,
+  'Lasserre3CyclicPhase.checkDualCertUnconstrained_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.checkDualCertUnconstrained_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_unconstrained_upper_Z5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_unconstrained_upper_Z7' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_unconstrained_upper_Z11' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_unconstrained_upper_Z13' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_unconstrained_upper_Z17' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_unconstrained_upper_Z19' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_exact_r3_Z5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_exact_r3_Z7' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_exact_r3_Z11' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_exact_r3_Z13' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_exact_r3_Z17' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_exact_r3_Z19' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.exact_r3_Z23_eq_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.p23_B0_psd_and_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.l3_exact_floor_all_six_primes_5_to_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.cyclic_l3_phase_transition_anchor_5_to_23' depends on axioms: [propext,
+  'Lasserre3CyclicPhase.tamper_Z13_below_r3_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.tamper_Z13_dropped_square_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Lasserre3CyclicPhase.tamper_p23_negated_B0_rejected' depends on axioms: [propext]
+  'RookFolnerFast.certified_folner_upper_limit_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2UnbrokenLadder15.sa2_H11_exact_limit_910_over_1021' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2UnbrokenLadder15.sa2_H13_exact_limit_1596_over_1753' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2UnbrokenLadder15.sa2_H14_exact_limit_2041_over_2224' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2UnbrokenLadder15.sa2_H15_exact_limit_2562_over_2773' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2UnbrokenLadder15.sa2_record_rungs_11_13_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2UnbrokenLadder15.tamper_H11_tighter_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2UnbrokenLadder15.tamper_H15_dropped_tpl_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+SIX_KERNEL_V023_CRITICAL_SOS_ALL_PASS

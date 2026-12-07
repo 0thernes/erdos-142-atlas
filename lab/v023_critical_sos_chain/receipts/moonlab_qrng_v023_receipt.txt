@@ -1,0 +1,11 @@
+=== PART 1: MOONLAB (libquantumsim.dll) + QGTL ON CYCLIC H_3(Z/pZ) (UP TO 17 QUBITS / 131,072 AMPS) ===
+system    ,N ,edges,r3,deg ,moonlab_trace,moonlab_purity,moonlab_S2_bits,max_diag_err,qgtl_peak_gbb,peak_beta
+H_3(Z/11Z),11, 55, 4,  55,1.000000000000,0.082314049587,3.60271749,1.388e-17,6.840294,0.05
+H_3(Z/13Z),13, 78, 4, 169,1.000000000000,0.079373971500,3.65519020,1.388e-17,10.364406,0.05
+H_3(Z/17Z),17,136, 5, 272,1.000000000000,0.025843425606,5.27405887,3.469e-18,19.741660,0.05
+
+=== PART 2: PRE-REGISTERED TSOTCHKE QUANTUM_RNG vs SPLITMIX64 HONEST NULL RCT (Z/23Z & [49]) ===
+Z/23Z (T=200): QRNG mean=6.000 best=6 | PRNG mean=6.000 best=6 | best_3ap_free=TRUE
+[49]  (T=200): QRNG mean=13.200 best=16 | PRNG mean=13.360 best=16 | best_3ap_free=TRUE
+HONEST_NULL_RCT: zero quantum-advantage claim; quarantined from pure-math Paper 13
+MOONLAB_QGTL_QRNG_V023_ALL_PASS
