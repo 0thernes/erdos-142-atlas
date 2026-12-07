@@ -251,22 +251,9 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
-      - name: Provision NVMe swap safety net for high-memory Lean proofs
-        run: |
-          df -h / /mnt || true
-          free -h || true
-          if [ -d /mnt ] && [ "$(df -BG --output=avail /mnt | tail -1 | tr -dc '0-9')" -ge 22 ]; then
-            SWAP_FILE=/mnt/swapfile
-          else
-            SWAP_FILE=/swapfile
-          fi
-          sudo fallocate -l 20G "$SWAP_FILE"
-          sudo chmod 600 "$SWAP_FILE"
-          sudo mkswap "$SWAP_FILE"
-          sudo swapon "$SWAP_FILE"
-          free -h
       - name: Install elan and Lean 4.35.0
         run: |
+          free -h || true
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
       - name: Check the finite cutoff-doubling theorems
@@ -279,44 +266,100 @@ jobs:
           key: lean435-lake-${{ hashFiles('lean/lakefile.toml', 'lean/**/*.lean', 'lab/cutoff*/**/*.lean', 'lab/atlas_review_20261130/CutoffDensity.lean', 'lab/witness211/Witness211.lean') }}
           restore-keys: |
             lean435-lake-
-      - name: Check positivity, finite witnesses and the one open formula assumption
+      - name: Build Lean 4.35.0 defaultTargets (Batch 1/2, topological 1-at-a-time)
         working-directory: lean
         run: |
-          # Stage heavy kernel modules one-by-one (leaves before parents) to prevent 16 GB GitHub runner OOM (exit 143)
-          for target in \
-            RothEscapeD12 PSDSeparation GrokMaxCardBitFast49 \
-            SA2CertsPart1 SA2CertsPart2 SA2CertsPart3 SA2Cert40 SA2CertsKernel \
-            SA2CertDataA SA2CertDataB SA2CertDataC SA2CertDataD SA2FullCerts \
-            MakerBreaker4AP MakerBreaker5APShard0 MakerBreaker5APShard1 \
-            MakerBreaker5APShard2 MakerBreaker5APShard3 MakerBreaker5APShard4 \
-            MakerBreaker5APShard5 MakerBreaker5APShard6 MakerBreaker5APShard7 \
-            MakerBreaker5APFinal \
-            Order64LRAT Order64N8Engine Staircase64SplitEngine Staircase64M255Split Staircase64Q8Z4Z2 \
-            Order64H4Def Order64Twist2Def Order64DataZ64 Order64DataZ8xZ8 Order64DataZ4xZ16 Order64AbelianComplete \
-            AvoiderEnforcerOscillation \
-            NonAbelianOrder32CertsA NonAbelianOrder32CertG19 NonAbelianOrder32CertG38 NonAbelianOrder32CertsC NonAbelianOrder32Splitting \
-            SaturationK4CertsB1 SaturationK4CertsB2 SaturationK4CertsB3 SaturationK4Exact \
-            AvoiderEnforcerK4N16Table0 AvoiderEnforcerK4N16Table1 \
-            AvoiderEnforcerK4N16Shard0 AvoiderEnforcerK4N16Shard1 \
-            AvoiderEnforcerK4N16Shard2 AvoiderEnforcerK4N16Shard3 \
-            AvoiderEnforcerK4N16Shard4 AvoiderEnforcerK4N16Shard5 \
-            AvoiderEnforcerK4N16Shard6 AvoiderEnforcerK4N16Shard7 \
-            AvoiderEnforcerK4N16Uncond \
-            SAFrontierExact Lasserre2LinearBarrier10 \
-            HigherOrderLasserreBarrier CriticalLasserreLinearBarrier \
-            Lasserre3H4Final Lasserre3H4LinearBarrier LasserreLocalizingExact \
-            TiltedTowerCertData ZeHuaLuCapSetCert \
-            Order64OrbitTables Order64Exponent4Classification RookFolnerExactExt \
-            FrontierV022Cert KrawtchoukLocalizingHypergraphs \
-            UniversalCriticalLasserre UniversalRookDuality SA2PrimeResonanceClosure \
-            VerifyV023CriticalDualityAxioms \
-            UniversalRookDualityAllR Lasserre2LocalizingCapSet Lasserre2LocalizingH3 \
-            Lasserre3LocalizingH4 Q8ExactThresholdCert VerifyHierarchyBoundariesAxioms \
-            Lasserre3CapSetPoly Lasserre3CapSetAff Lasserre3CapSetBarrier \
-            SA2UniversalAndK11Exact VerifyV023Axioms; do
-            lake build "$target"
-          done
+          python3 -u - 0 120 <<'PY'
+          import re, subprocess, sys, time, tomllib
+          from pathlib import Path
+          start, end = int(sys.argv[1]), int(sys.argv[2])
+          lean_dir = Path(".").resolve()
+          cfg = tomllib.loads((lean_dir / "lakefile.toml").read_text(encoding="utf-8"))
+          src_dirs = {lib["name"]: lib.get("srcDir", ".") for lib in cfg.get("lean_lib", [])}
+          def mod_path(m):
+              p = (lean_dir / src_dirs.get(m, ".") / f"{m}.lean").resolve()
+              return p if p.is_file() else None
+          visited, order = set(), []
+          def dfs(m):
+              if m in visited:
+                  return
+              visited.add(m)
+              p = mod_path(m)
+              if p is not None:
+                  for line in p.read_text(encoding="utf-8").splitlines():
+                      mm = re.match(r"^\s*import\s+([A-Za-z0-9_]+)", line)
+                      if mm and mod_path(mm.group(1)) is not None:
+                          dfs(mm.group(1))
+              order.append(m)
+          for t in cfg["defaultTargets"]:
+              dfs(t)
+          total = len(order)
+          batch = order[start:end] if end > 0 else order[start:]
+          print(f"Topological build slice [{start}:{start+len(batch)}] of {total} modules", flush=True)
+          for offset, mod in enumerate(batch, start + 1):
+              t0 = time.monotonic()
+              subprocess.run(["lake", "build", mod], check=True)
+              dt = time.monotonic() - t0
+              if dt >= 2.0 or offset % 20 == 0 or offset == start + len(batch):
+                  avail = "?"
+                  try:
+                      for l in Path("/proc/meminfo").read_text().splitlines():
+                          if l.startswith("MemAvailable:"):
+                              avail = f"{int(l.split()[1]) // 1024}MiB"
+                              break
+                  except Exception:
+                      pass
+                  print(f"[{offset:3d}/{total}] {mod} ({dt:.1f}s, MemAvail={avail})", flush=True)
+          PY
+      - name: Build Lean 4.35.0 defaultTargets (Batch 2/2, topological 1-at-a-time)
+        working-directory: lean
+        run: |
+          python3 -u - 120 0 <<'PY'
+          import re, subprocess, sys, time, tomllib
+          from pathlib import Path
+          start, end = int(sys.argv[1]), int(sys.argv[2])
+          lean_dir = Path(".").resolve()
+          cfg = tomllib.loads((lean_dir / "lakefile.toml").read_text(encoding="utf-8"))
+          src_dirs = {lib["name"]: lib.get("srcDir", ".") for lib in cfg.get("lean_lib", [])}
+          def mod_path(m):
+              p = (lean_dir / src_dirs.get(m, ".") / f"{m}.lean").resolve()
+              return p if p.is_file() else None
+          visited, order = set(), []
+          def dfs(m):
+              if m in visited:
+                  return
+              visited.add(m)
+              p = mod_path(m)
+              if p is not None:
+                  for line in p.read_text(encoding="utf-8").splitlines():
+                      mm = re.match(r"^\s*import\s+([A-Za-z0-9_]+)", line)
+                      if mm and mod_path(mm.group(1)) is not None:
+                          dfs(mm.group(1))
+              order.append(m)
+          for t in cfg["defaultTargets"]:
+              dfs(t)
+          total = len(order)
+          batch = order[start:end] if end > 0 else order[start:]
+          print(f"Topological build slice [{start}:{start+len(batch)}] of {total} modules", flush=True)
+          for offset, mod in enumerate(batch, start + 1):
+              t0 = time.monotonic()
+              subprocess.run(["lake", "build", mod], check=True)
+              dt = time.monotonic() - t0
+              if dt >= 2.0 or offset % 20 == 0 or offset == start + len(batch):
+                  avail = "?"
+                  try:
+                      for l in Path("/proc/meminfo").read_text().splitlines():
+                          if l.startswith("MemAvailable:"):
+                              avail = f"{int(l.split()[1]) // 1024}MiB"
+                              break
+                  except Exception:
+                      pass
+                  print(f"[{offset:3d}/{total}] {mod} ({dt:.1f}s, MemAvail={avail})", flush=True)
+          PY
           lake build
+      - name: Check positivity, finite witnesses, leanchecker and replay executables
+        working-directory: lean
+        run: |
           lake env leanchecker IntervalMaximum
           lake env leanchecker IntervalLaws
           lake env leanchecker BlockTransfer
