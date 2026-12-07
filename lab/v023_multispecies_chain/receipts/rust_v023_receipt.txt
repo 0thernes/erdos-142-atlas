@@ -1,0 +1,11 @@
+=== SAFE RUST (#![forbid(unsafe_code)]) FULL v0.23.0 CHAIN VERIFICATION ===
+[RUST LINK 1 PASS] 3-Species Tilted Tower ALL 2106 exact i128 subcells (748+704+654) verified: [0.559472, 0.559714], C_base2=2.588995<2.58900, C_nat=2.155480<2.15549, 2/2 sharp tampers rejected
+[RUST LINK 2 PASS] Sub-Krawtchouk localizing Cholesky PSD verified: Cap(F_3^2) 12/12 (10x10), H_3(10) 20/20 (11x11), H_4(10) 12/12 FULL Degree-6 Order-2 (56x56 at q=17) + q=1 tamper rejected
+[RUST WITNESS PASS] All 5/5 periodic witnesses (k=9 D=7..12, k=8 D=10 43/56) & 5/5 negative tampers verified!
+[RUST LINK 4 PASS] k=9 D= 1  8/ 9: BIT-EXACT states=13        max_surplus=8   verified_edges=13
+[RUST LINK 4 PASS] k=9 D= 2  8/ 9: BIT-EXACT states=19        max_surplus=8   verified_edges=19
+[RUST LINK 4 PASS] k=9 D= 3  6/ 7: BIT-EXACT states=146       max_surplus=10  verified_edges=152
+[RUST LINK 4 PASS] k=9 D= 7 22/27: BIT-EXACT states=335020    max_surplus=98  verified_edges=353059
+[RUST LINK 4 PASS] k=9 D= 8 22/27: BIT-EXACT states=353061    max_surplus=98  verified_edges=364327
+[RUST LINK 4 PASS] k=8 D=10 43/56: BIT-EXACT states=7630466   max_surplus=314 verified_edges=7649231
+RUST_V023_MULTISPECIES_ALL_PASS | total_bit_exact_edges=8366801 | 7.73s

@@ -919,3 +919,24 @@ name = "Q8ExactThresholdCert"
 
 [[lean_lib]]
 name = "VerifyHierarchyBoundariesAxioms"
+
+[[lean_lib]]
+name = "MultiSpeciesCertData"
+
+[[lean_lib]]
+name = "MultiSpeciesReducibleTower"
+
+[[lean_lib]]
+name = "SubKrawtchoukCapAndH3Loc"
+
+[[lean_lib]]
+name = "SubKrawtchoukUniversalLoc"
+
+[[lean_lib]]
+name = "SubKrawtchoukH4Loc"
+
+[[lean_lib]]
+name = "FrontierV023Cert"
+
+[[lean_lib]]
+name = "VerifyV023UnifiedAxioms"

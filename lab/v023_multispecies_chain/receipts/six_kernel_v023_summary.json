@@ -1,0 +1,254 @@
+{
+  "main_modules": {
+    "SubKrawtchoukCapAndH3Loc": {
+      "module": "SubKrawtchoukCapAndH3Loc",
+      "targets": 7,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.95
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 6.04
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 56900804,
+        "time_s": 3.83
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 7.53,
+        "detail": "con-leche: accepted 5302 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 5.46,
+        "detail": "con-ron: accepted 5302 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 48.29,
+        "detail": "Checked 5670 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "SubKrawtchoukUniversalLoc": {
+      "module": "SubKrawtchoukUniversalLoc",
+      "targets": 9,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.87
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 4.62
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 35367188,
+        "time_s": 3.06
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 15.05,
+        "detail": "con-leche: accepted 4330 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 10.13,
+        "detail": "con-ron: accepted 4330 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 21.65,
+        "detail": "Checked 4706 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "FrontierV023Cert": {
+      "module": "FrontierV023Cert",
+      "targets": 11,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 8.18
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 10.87
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 17980709,
+        "time_s": 2.2
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 4.34,
+        "detail": "con-leche: accepted 3054 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 4.09,
+        "detail": "con-ron: accepted 3054 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 17.18,
+        "detail": "Checked 3371 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "SubKrawtchoukH4Loc": {
+      "module": "SubKrawtchoukH4Loc",
+      "targets": 7,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 18.08
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 17.08
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 96430627,
+        "time_s": 11.21
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 10.56,
+        "detail": "con-leche: accepted 5304 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 7.74,
+        "detail": "con-ron: accepted 5304 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 49.32,
+        "detail": "Checked 5671 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "MultiSpeciesReducibleTower": {
+      "module": "MultiSpeciesReducibleTower",
+      "targets": 13,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 327.18
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 436.23
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 31015316,
+        "time_s": 3.42
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 120.83,
+        "detail": "con-leche: accepted 4992 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 58.52,
+        "detail": "con-ron: accepted 4992 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 237.39,
+        "detail": "Checked 5403 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar": {
+    "AdversarialTests": {
+      "module": "AdversarialTests",
+      "targets": 12,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 2.19
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 1.83
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 70860875,
+        "time_s": 8.36
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 10.51,
+        "detail": "con-leche: accepted 6923 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 5.99,
+        "detail": "con-ron: accepted 6923 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 42.77,
+        "detail": "Checked 7344 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "NonVacuity": {
+      "module": "NonVacuity",
+      "targets": 4,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 1.95
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 2.12
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 57323949,
+        "time_s": 6.99
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 6.63,
+        "detail": "con-leche: accepted 5472 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 4.56,
+        "detail": "con-ron: accepted 5472 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 36.29,
+        "detail": "Checked 5862 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar_checkers": {
+    "Challenge": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 1.78
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 1.63
+      }
+    },
+    "Solution": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 1.99
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 2.66
+      }
+    }
+  },
+  "verify_axioms_count": 53,
+  "live_negative_tamper_exit": 1
+}

@@ -29,6 +29,7 @@ JOURNAL_PAPERS = [
     ("papers/journal/paper12-tilted-towers-and-unified-frontiers", "Donahue_2026_tilted_towers_and_unified_frontiers.pdf", True),
     ("papers/journal/paper13-critical-lasserre-and-universal-rook-duality", "Donahue_2026_critical_lasserre_and_universal_rook_duality.pdf", True),
     ("papers/journal/paper14-exact-hierarchy-boundaries", "Donahue_2026_exact_hierarchy_boundaries.pdf", True),
+    ("papers/journal/paper15-multispecies-towers-and-subkrawtchouk-sos", "Donahue_2026_multispecies_towers_and_subkrawtchouk_sos.pdf", True),
 ]
 
 FORBIDDEN_BIB_PATTERNS = [
@@ -333,6 +334,38 @@ CITED_LEAN_SYMBOLS = [
     ("lean/Q8ExactThresholdCert.lean", "z2_involution_psd_of_blocks"),
     ("lean/Q8ExactThresholdCert.lean", "q8_certificate_margins_exact"),
     ("lean/Q8ExactThresholdCert.lean", "q8_exact_floor_threshold_50"),
+    # Paper 15 (3-Species Tilted Towers, Sub-Krawtchouk Full-Localizing Lasserre Chain, k=9 & beta_8(10))
+    ("lean/MultiSpeciesReducibleTower.lean", "msParams_valid"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_all_floors_are_blocks"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_potential_step"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_spectral_enclosure_continuous"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_strictly_beats_single_species_v022"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_behrend_nat_lt_2_15549"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_behrend_base2_lt_2_58900"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_sharpness_fails_559500"),
+    ("lean/MultiSpeciesReducibleTower.lean", "multispecies_sharpness_fails_560000"),
+    ("lean/SubKrawtchoukCapAndH3Loc.lean", "quadLoc1_muCap_eq_sos"),
+    ("lean/SubKrawtchoukCapAndH3Loc.lean", "lasserre2_capset_loc_barrier_all_n"),
+    ("lean/SubKrawtchoukCapAndH3Loc.lean", "quadLoc1_mu10_nonneg"),
+    ("lean/SubKrawtchoukCapAndH3Loc.lean", "lasserre2_H3_loc_barrier_tenth_all_N"),
+    ("lean/SubKrawtchoukUniversalLoc.lean", "krawtchouk_shift_localizing_slack"),
+    ("lean/SubKrawtchoukUniversalLoc.lean", "hypergraph_subkrawtchouk_loc_barrier"),
+    ("lean/SubKrawtchoukUniversalLoc.lean", "lasserre_loc_linear_blindness_all_k_ge_t_plus_2"),
+    ("lean/SubKrawtchoukUniversalLoc.lean", "lasserre3_H5_loc_barrier_all_N"),
+    ("lean/SubKrawtchoukUniversalLoc.lean", "lasserre4_H6_loc_barrier_all_N"),
+    ("lean/SubKrawtchoukUniversalLoc.lean", "lasserre5_H7_loc_barrier_all_N"),
+    ("lean/SubKrawtchoukH4Loc.lean", "indicator_feasibleL3LocH4"),
+    ("lean/SubKrawtchoukH4Loc.lean", "quadLoc2H4_muL3H4_nonneg"),
+    ("lean/SubKrawtchoukH4Loc.lean", "lasserre3_H4_loc_barrier_seventeenth_all_N"),
+    ("lean/SubKrawtchoukH4Loc.lean", "subkrawtchouk_h4_loc_nonvacuity"),
+    ("lean/FrontierV023Cert.lean", "prime_square_period_fails_at_p"),
+    ("lean/FrontierV023Cert.lean", "k9_D1_upper_unconditional"),
+    ("lean/FrontierV023Cert.lean", "k9_D3_upper_unconditional"),
+    ("lean/FrontierV023Cert.lean", "k9_D3_refutes_period8_7_8"),
+    ("lean/FrontierV023Cert.lean", "k9_D7_D8_witness_22_27"),
+    ("lean/FrontierV023Cert.lean", "k9_D9_to_D12_lower_witnesses"),
+    ("lean/FrontierV023Cert.lean", "k8_D10_witness_43_56"),
+    ("lean/FrontierV023Cert.lean", "v023_witness_tamper_controls"),
 ]
 
 

@@ -1,0 +1,29 @@
+
+================ TT26 CLOSURE k=5 N=34 BF mvs=['13'] ================
+DFPN_SELF_CHECK k=3 N= 4 MF => Breaker (expected Breaker) nodes=1 forks=0 es=1
+DFPN_SELF_CHECK k=3 N= 5 MF => Maker (expected Maker) nodes=2 forks=1 es=0
+DFPN_SELF_CHECK k=3 N= 9 BF => Breaker (expected Breaker) nodes=88 forks=5 es=20
+DFPN_SELF_CHECK k=3 N=10 BF => Maker (expected Maker) nodes=16 forks=5 es=0
+DFPN_SELF_CHECK k=4 N=12 MF => Breaker (expected Breaker) nodes=267 forks=0 es=31
+DFPN_SELF_CHECK k=4 N=13 MF => Maker (expected Maker) nodes=395 forks=14 es=10
+DFPN_SELF_CHECK k=4 N=16 BF => Breaker (expected Breaker) nodes=27809 forks=485 es=3111
+DFPN_SELF_CHECK k=4 N=17 BF => Maker (expected Maker) nodes=7022 forks=184 es=485
+ALL 8 EXACT k=3,4 DFPN SELF-CHECKS PASSED!
+=== DFPN Assault k=5 N=34 BF (nLines=128, 1 openings, tt=2^26, lim=300M, threads=1) ===
+  [DFPN k=5 N=34 BF] mv=13 => Maker | nodes=17434890 | forks=116077 | es=1760257 | 35.76s
+DFPN_SUMMARY k=5 N=34 BF: Maker=1/1 Breaker=0 Timeout=0 | 35.98s
+VERDICT: ALL_1_REQUESTED_OPENINGS_CLOSED (Maker) at N=34!
+
+================ TT26 CLOSURE k=5 N=33 BF mvs=['12', '13', '16'] ================
+DFPN_SELF_CHECK k=3 N= 4 MF => Breaker (expected Breaker) nodes=1 forks=0 es=1
+DFPN_SELF_CHECK k=3 N= 5 MF => Maker (expected Maker) nodes=2 forks=1 es=0
+DFPN_SELF_CHECK k=3 N= 9 BF => Breaker (expected Breaker) nodes=88 forks=5 es=20
+DFPN_SELF_CHECK k=3 N=10 BF => Maker (expected Maker) nodes=16 forks=5 es=0
+DFPN_SELF_CHECK k=4 N=12 MF => Breaker (expected Breaker) nodes=267 forks=0 es=31
+DFPN_SELF_CHECK k=4 N=13 MF => Maker (expected Maker) nodes=395 forks=14 es=10
+DFPN_SELF_CHECK k=4 N=16 BF => Breaker (expected Breaker) nodes=27809 forks=485 es=3111
+DFPN_SELF_CHECK k=4 N=17 BF => Maker (expected Maker) nodes=7022 forks=184 es=485
+ALL 8 EXACT k=3,4 DFPN SELF-CHECKS PASSED!
+=== DFPN Assault k=5 N=33 BF (nLines=120, 3 openings, tt=2^26, lim=300M, threads=1) ===
+  [DFPN k=5 N=33 BF] mv=12 => TIMEOUT | nodes=300000001 | forks=362791 | es=4982714 | 230.91s
+  [DFPN k=5 N=33 BF] mv=13 => TIMEOUT | nodes=300000001 | forks=311424 | es=4668122 | 209.00s

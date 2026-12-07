@@ -1,0 +1,44 @@
+schema_version: "1.0"
+package: palomar_multispecies_chain
+title: "3-Species Decoupled Tilted Tower (All-Time Record), Sub-Krawtchouk Full-Localizing Lasserre Chain, and Prime-Square k=9 / Composite beta_8(10) Cutoffs"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+license: Apache-2.0
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+zero_import_challenge: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+forbidden_axioms:
+  - sorryAx
+  - Lean.ofReduceBool
+  - Lean.trustCompiler
+targets:
+  - name: PalomarMultiSpeciesChain.solve_A1_beats_v022_and_er
+    kind: world_record_separation
+    claim: "3-species decoupled tilted tower r_inf >= 0.559472 beats BOTH v0.22.0 (<= 0.559431) and Elsholtz-Roth Nov 30, 2026 (<= 0.55515, > 1.00778x per dimension)"
+  - name: PalomarMultiSpeciesChain.solve_A2_behrend_nat
+    kind: behrend_exponent
+    claim: "Behrend natural-log constant C' < 2.15549 (first below 2.15550, beating v0.22.0 2.15598, Elsholtz-Roth 2.17035, 555tery 2.219010)"
+  - name: PalomarMultiSpeciesChain.solve_A3_behrend_base2
+    kind: behrend_exponent
+    claim: "Behrend base-2 constant C < 2.58900 (first below 2.58900, beating v0.22.0 2.58960 and Elsholtz-Roth 2.60685)"
+  - name: PalomarMultiSpeciesChain.solve_B1_prime_square_collapse
+    kind: universal_cutoff_law
+    claim: "Universal prime-square collapse: for every p >= 2, naive period-p^2 word fails at step d = p"
+  - name: PalomarMultiSpeciesChain.solve_B2_subkrawtchouk_cap_and_h3
+    kind: sub_krawtchouk_localizing_lasserre
+    claim: "L_2^{loc+}(Cap(F_3^n)) >= 3^{n-1} for all n and L_2^{loc+}(H_3(N)) >= N/10 for all N (crossing below k = 2t to k = 3)"
+  - name: PalomarMultiSpeciesChain.solve_C1_k9_D1_D2_exact
+    kind: cutoff_exact
+    claim: "beta_9(1..2) = 8/9 unconditional exact"
+  - name: PalomarMultiSpeciesChain.solve_C2_k9_D3_to_D6_exact
+    kind: cutoff_exact
+    claim: "beta_9(3..6) = 6/7 unconditional exact via 146-state Bellman-Ford potential (skipping 7/8)"
+  - name: PalomarMultiSpeciesChain.solve_C3_k9_and_k8_d10
+    kind: cutoff_lower
+    claim: "beta_9(7..8) >= 22/27 (P = 27) and beta_8(10) >= 43/56 (P = 56, first_ap = 11)"

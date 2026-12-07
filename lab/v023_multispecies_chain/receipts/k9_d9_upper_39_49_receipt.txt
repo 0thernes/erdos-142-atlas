@@ -1,0 +1,6 @@
+=== k=9 D=9 UPPER CLOSURE 39/49 (0.795918) ===
+RESULT k=9 D=9 frac=39/49 (0.795918) status=PROVED states=21670645 pops=21835196 max_surplus=227 verified_edges=21965928 secs=20.620
+EXIT=0
+=== NEGATIVE TAMPER k=9 D=8 4/5 (0.800000 < 22/27) MUST REJECT ===
+RESULT k=9 D=8 frac=4/5 (0.800000) status=STATE_CAP states=196608 pops=142558 max_surplus=17 verified_edges=0 secs=0.080
+EXIT=1

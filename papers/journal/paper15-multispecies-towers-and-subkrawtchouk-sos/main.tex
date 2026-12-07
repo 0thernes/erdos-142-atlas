@@ -1,0 +1,409 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Decoupled Multi-Species Slope-Tilted Reducible Towers, Sub-Krawtchouk Full-Localizing Lasserre Barriers, and Exact Progression-Free Frontiers}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\CapSet}{Cap}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Multi-Species Tilted Towers and Sub-Krawtchouk Lasserre Barriers]{Decoupled Multi-Species Slope-Tilted Reducible Towers, Sub-Krawtchouk Full-Localizing Lasserre Barriers, and Exact Progression-Free Frontiers}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0; referenced OEIS sequences remain CC BY-SA~4.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 90C22, 91A46, 68V15}
+\keywords{three-term arithmetic progressions, Behrend construction, multi-species reducible towers, Lasserre hierarchy, localizing sum-of-squares, cap sets, bounded differences, Maker--Breaker games, df-pn, Lean~4}
+
+\begin{abstract}
+We present a four-track chain of unconditional theorems and machine-checked frontier closures in progression-free combinatorics, formalized in zero-Mathlib Lean~4.35.0 ($53$ headline theorems, zero \code{sorry}, zero \code{native_decide}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}), audited across six independent Lean kernels, and cross-verified across five native compiled toolchains.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Decoupled $3$-Species Slope-Tilted Reducible Tower (\texttt{proof-checked}):} Decoupling the carrier species $B_d$, shaping species $G_d$, and free-volume species $F_d$ inside the affine slope-tilted reducible-tower architecture with slope-offset triples $(23/16, 1/8)$, $(7/5, 27/200)$, and $(6/5, 27/200)$, we prove unconditionally that all block invariants and bounded rational potentials propagate through every floor. A $2{,}106$-subcell quadratic Bernstein certificate ($748 + 704 + 654$ subcells on grid $K = 120$) proves the continuous spectral enclosure $0.559472 \le r_\infty \le 0.559714$ across all rationals $w \in [0, 3/4)$---strictly exceeding both Elsholtz--Roth's unit-slope ceiling $\le 0.55515$ (growth factor $> 1.00778^d$ per dimension) and our prior single-species tilted ceiling $\le 0.559431$. This improves the $(\Z/m\Z)^n$ base to $c = 0.559472$ and lowers Behrend's integer $r_3(N)$ constants to $C < 2.58900$ (base~$2$, exact $2.588995$) and $C' < 2.15549$ (natural logarithm, exact $2.155480$).
+  \item \textbf{Sub-Krawtchouk Full-Localizing Lasserre Chain Across $k < 2t$ (\texttt{proof-checked}):} Crossing below the Krawtchouk localizing boundary $k = 2t$ all the way to the critical diagonal $k = t + 1$, we prove unconditionally in Lean: (a) exact zero-residual $5$-term sum-of-squares $L_2^{\mathrm{loc}+}(\CapSet(\F_3^n)) \ge 3^{n-1}$ ($\forall n$) and $L_2^{\mathrm{loc}+}(H_3(N)) \ge N/10$ ($\forall N$); (b) a universal all-order sub-Krawtchouk localizing barrier $L_t^{\mathrm{loc}+}(E) \ge \Omega_{t,k,\Delta_2}(N)$ for every $t \ge 2$, every $k \ge t + 2$, and every bounded-pair-codegree hypergraph $E$ (specializing to $L_3^{\mathrm{loc}+}(H_5)$, $L_4^{\mathrm{loc}+}(H_6)$, and $L_5^{\mathrm{loc}+}(H_7)$); and (c) the critical-diagonal degree-$6$ barrier $L_3^{\mathrm{loc}+}(H_4(N)) \ge N/17$ for all $N \in \N$ with zero denominator loss.
+  \item \textbf{Tightened Breaker-First $5$-AP Threshold $31 \le M_{\mathrm{BF}}(5) \le 34$ (\texttt{computer-assisted}):} Replacing negamax alpha-beta with an exact Pawlewicz--Lew $(1+\varepsilon)$ depth-first proof-number (\code{df-pn}) solver passing all eight exact $k \in \{3, 4\}$ self-checks achieves $200\times$--$2{,}300\times$ node reductions and refutes all $17/17$ symmetry-inequivalent Breaker openings at $N = 34$ (hardest opening $13$ in $17{,}434{,}890$ nodes / $35.76\text{ s}$), closing $M_{\mathrm{BF}}(5) \le 34$ (with $14/17$ openings closed at $N = 33$ and $13/16$ at $N = 32$).
+  \item \textbf{Prime-Square $k = 9$ Ladder and $\beta_8(10) = 43/56$ (\texttt{proof-checked}, \texttt{computer-assisted}):} We prove universally that naive period-$p^2$ words collapse at step $p$, certify unconditionally in Lean that $\beta_9(1) = \beta_9(2) = 8/9$ and $\beta_9(3) = \dots = \beta_9(6) = 6/7$ via a $146$-state Bellman--Ford potential (skipping $7/8$ completely), close $\beta_9(7) = \beta_9(8) = 22/27$ and $\beta_8(10) = 43/56$ bit-exact across independent C++20, Safe Rust, Zig, and x86-64 NASM Assembly engines ($8{,}366{,}801$ verified edges), and establish $\beta_9(9) \in [29/37, 39/49]$ ($21{,}965{,}928$ edges), $\beta_9(10), \beta_9(11) \in [7/9, 39/49]$, and $\beta_9(12) \in [10/13, 39/49]$. Erd\H{o}s Problem \#142 remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Determining the true asymptotic behavior of $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{0, 1, \dots, N-1\}$---Erd\H{o}s Problem \#142---remains open despite major advances from Behrend~\cite{Behrend1946}, Roth~\cite{Roth1953}, Szemer\'{e}di~\cite{Szemeredi1975}, Kelley and Meka~\cite{KelleyMeka2023}, and Raghavan~\cite{Raghavan2026}. On the constructive lower-bound side for $k = 3$, Elsholtz, Hunter, Proske, and Sauermann~\cite{EHPS2024} lowered Behrend's classical constant $2\sqrt{2 \log_2 e} \approx 2.82843$ to $2\sqrt{\log_2(24/7)} \approx 2.66654$ ($C' \approx 2.22004$). On November~30, 2026, Elsholtz and Roth~\cite{ElsholtzRoth2026} introduced a unit-slope ($\alpha = 1$) tower of non-midpoint reducible sets raising the $(\Z/m\Z)^n$ base to $c = 0.554993$ (continuous spectral ceiling $\le 0.55515$) and lowering the Behrend constants to $C < 2.60685$ and $C' < 2.17035$. In our preceding manuscript (\code{TiltedReducibleTower.lean}), introducing a single affine slope $(\alpha, \beta) = (7/5, 23/180)$ improved the continuous spectral enclosure to $0.559323 \le r_\infty \le 0.559431$ ($C < 2.58960$, $C' < 2.15598$), leaving open whether floor-dependent or multi-species slopes could strictly beat $0.559431$.
+
+Four open questions stood at the frontier of our prior work:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Multi-species reducible towers (Section~\ref{sec:multispecies}):} Can decoupling the carrier block from the free-volume species push $r_\infty$ strictly above the single-species ceiling $0.559431$ and lower $C < 2.58900$ and $C' < 2.15550$?
+  \item \textbf{Sub-Krawtchouk localizing Lasserre barriers (Section~\ref{sec:subkrawtchouk}):} Full order-$t$ localizing Lasserre barriers~\cite{Lasserre2001} via pure Bernoulli--Krawtchouk telescoping halt at $k = 2t$, where hyperedge constraints begin intersecting the order-$(t-1)$ localizing matrices. Do linear full-localizing barriers persist across $k < 2t$, including the cap-set problem $\CapSet(\F_3^n)$ (vs.\ the Ellenberg--Gijswijt upper bound $2.756^n$~\cite{EllenbergGijswijt2017}) and the critical diagonal $k = t + 1$ ($H_3$ at $t=2$, $H_4$ at $t=3$)?
+  \item \textbf{Breaker-first $5$-AP Maker--Breaker threshold (Section~\ref{sec:dfpn}):} Can exact proof-number search~\cite{Nagai2002,PawlewiczLew2006} resolve the remaining $5/17$ openings at $N = 34$ for the Erd\H{o}s--Selfridge $5$-AP game~\cite{ErdosSelfridge1973}, where negamax alpha-beta timed out after $1.5 \times 10^9$ nodes per opening?
+  \item \textbf{Prime-square $k = 9$ cutoffs and exact $\beta_8(10)$ (Section~\ref{sec:cutoffs}):} How do Raff--Zeilberger bounded-difference densities $\beta_k(D)$~\cite{RaffZeilberger2009} behave for prime squares $k = p^2$ ($k = 9$), and what is the exact value of the open composite cutoff $\beta_8(10) \in [3/4, 43/56]$?
+\end{enumerate}
+
+We resolve all four questions in one interlocked, machine-checked chain formalized in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} and verified across six independent kernels and five native toolchains.
+
+\begin{remark}[Epistemic scope]
+Our $3$-species tower strictly improves the leading Behrend constants $c$, $C$, and $C'$ while keeping the classical $\sqrt{\log N}$ exponent unchanged; Erd\H{o}s Problem \#142 remains open. Every claim is classified in Section~\ref{sec:claims} as \texttt{proof-checked}, \texttt{computer-assisted}, or \texttt{reported}.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} maps each mathematical symbol used below to its verbatim declaration in zero-Mathlib Lean~4.35.0.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of notation and correspondence to zero-Mathlib Lean~4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.75in}>{\raggedright\arraybackslash}p{2.35in}@{}}
+\toprule
+Symbol & Mathematical meaning & Primary Lean symbol \\
+\midrule
+$(B_d, G_d, F_d)$ & Decoupled $3$-species slope-tilted reducible tower & \codesm{msTowerTriple} \\
+$\mathcal{M}_{\text{3-sp}}$ & Coupled $3$-species transfer operator on $w \in [0, 3/4)$ & \codesm{checkCoupledOp} \\
+$r_\infty$ & Spectral growth rate of the $3$-species tower & \codesm{multispecies_spectral_enclosure_continuous} \\
+$C, C'$ & Behrend constants $2\sqrt{\log_2(r_\infty^{-2})}$ and $2\sqrt{\ln(r_\infty^{-2})}$ & \codesm{multispecies_behrend_nat_lt_2_15549} \\
+$L_t^{\mathrm{loc}+}(E)$ & Order-$t$ Lasserre SDP with hyperedge localizing PSD & \codesm{FeasibleHyperLocLasserre} \\
+$\CapSet(\F_3^n)$ & $3$-uniform affine-line hypergraph on $\F_3^n$ & \codesm{FeasibleL2LocF3} \\
+$H_k(N)$ & $k$-AP hypergraph on $\{0, 1, \dots, N-1\}$ & \codesm{FeasibleL3LocH4} \\
+$q_{\mathrm{loc}}(t, k, \Delta_2)$ & Universal sub-Krawtchouk localizing denominator & \codesm{universalLocDenom} \\
+$M_{\mathrm{BF}}(k)$ & Minimum $N$ for Maker win in Breaker-first $k$-AP game & \codesm{mb_k5_dfpn_v023.cpp} \\
+$\beta_k(D)$ & Upper density avoiding $k$-APs with step $1 \le d \le D$ & \codesm{k9_D3_upper_unconditional} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Decoupled Three-Species Slope-Tilted Reducible Towers}\label{sec:multispecies}
+
+\subsection{Why Single-Species Slope Optimization Is Suboptimal}
+
+In the affine slope-tilted lift $\operatorname{tiltedLift}(B, F; \alpha, \beta)$ (\code{TiltedReducibleTower.lean}), a reducible block $B \subseteq [0,1)^{d+1}$ and a lower-dimensional free reducible set $F \subseteq [0,1)^d$ produce a $(d+2)$-dimensional block whose slice density at $w \in [0, 3/4)$ integrates $B$ over $[L_{\alpha,\beta}(w), U_{\alpha,\beta}(w)]$ on $[0, 1/4]$ and over $[C_{\alpha,\beta}(w), 3/4]$ on $[1/4, 3/4]$, while $F$ enters \emph{solely} through its scalar total volume $V(F) = \int_0^{3/4} f(w)\,dw$.
+
+Because $B$ and $F$ play asymmetric structural roles, forcing a single species $B_d = F_d$ with one slope $(\alpha, \beta)$ creates an inherent tension:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item A \emph{carrier species} $B$ benefits from a steeper slope $\alpha_B > 7/5$ that concentrates future slice mass where the integration windows are widest;
+  \item A \emph{free-volume species} $F$ never feeds its slice profile into future integrals---it maximizes total integral $V(F)$, favoring a flatter slope $\alpha_F < 7/5$;
+  \item A \emph{shaping bridge species} $G$ ($\alpha_G = 7/5$) mediates between $B$ and $F$, feeding an optimized intermediate slice distribution directly into $F_{d+1}$.
+\end{itemize}
+
+This motivates the coupled $3$-species recursion (\code{msTowerTriple}) initialized from $B_2 = G_2 = F_2 = E_{2/5}$ and $F_1$:
+\begin{equation}\label{eq:3species}
+  \begin{aligned}
+    B_{d+1} &= \operatorname{tiltedLift}\!\left(B_d,\, F_{d-1};\, \tfrac{23}{16},\, \tfrac{1}{8}\right), \\
+    G_{d+1} &= \operatorname{tiltedLift}\!\left(B_d,\, F_{d-1};\, \tfrac{7}{5},\, \tfrac{27}{200}\right), \\
+    F_{d+1} &= \operatorname{tiltedLift}\!\left(G_d,\, F_{d-1};\, \tfrac{6}{5},\, \tfrac{27}{200}\right).
+  \end{aligned}
+\end{equation}
+All three slope-offset triples satisfy the exact non-midpoint feasibility inequalities $\alpha \ge 0$, $\beta \ge 0$, and $\alpha/4 + \beta \le 1/2$ (\code{msParams_valid}: $23/64 + 1/8 = 31/64 < 1/2$, $7/20 + 27/200 = 97/200 < 1/2$, and $6/20 + 27/200 = 87/200 < 1/2$).
+
+\subsection{Block Invariants, Potential Preservation, and Continuous Bernstein Certification}
+
+\begin{theorem}[Multi-Species Block Induction and Behrend Record; \codesm{MultiSpeciesReducibleTower}]\label{thm:multispecies}
+For the $3$-species tower~\eqref{eq:3species}, formalized with grid $K = 120$ and $2{,}106$ exact quadratic Bernstein subcells ($748$ for $B$, $704$ for $G$, $654$ for $F$ in \code{MultiSpeciesCertData}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{All floors are reducible blocks (\codesm{multispecies_all_floors_are_blocks}):} For every $n \in \N$, all three sets $B_{n+2}, G_{n+2}, F_{n+2} \subseteq (\Q/\Z)^{n+2}$ satisfy every non-midpoint reducible-block axiom $(L)$, $(R)$, and $(B)$.
+  \item \textbf{Bounded rational potentials (\codesm{multispecies_potential_step}):} Bounded rational potentials propagate unconditionally across all three thinned lifts, transferring the spectral volume rate directly to $3$-AP-free subsets of $(\Z/m\Z)^n$ and of $\{0, \dots, N-1\}$ via Behrend's sphere method.
+  \item \textbf{Continuous spectral enclosure (\codesm{multispecies_spectral_enclosure_continuous}):} For every rational $w \in [0, 3/4)$ across all three species components $u = (b_B, b_G, b_F, V_F)$,
+  \[
+    0.559472\, u \;\le\; \mathcal{M}_{\text{3-sp}}(u) \;\le\; 0.559714\, u.
+  \]
+  \item \textbf{Strict exponential separation over all prior towers (\codesm{multispecies_strictly_beats_single_species_v022}):}
+  \[
+    0.55515 \;<\; 0.559431 \;<\; 0.559472, \qquad 0.559472 \;>\; 1.00778 \times 0.55515,
+  \]
+  strictly exceeding both Elsholtz--Roth's continuous ceiling $\le 0.55515$~\cite{ElsholtzRoth2026} (growth advantage $> 1.00778^d$ per dimension) and our single-species tilted ceiling $\le 0.559431$, improving the $(\Z/m\Z)^n$ base to $c = 0.559472$.
+  \item \textbf{Exact Behrend constants (\codesm{multispecies_behrend_nat_lt_2_15549}, \codesm{multispecies_behrend_base2_lt_2_58900}):} Via exact $14$-term and $12$-term rational Taylor bounds inside the Lean kernel,
+  \[
+    (10^6 / 559472)^2 < \sum_{j=0}^{14} \frac{(1.161525)^j}{j!} < e^{1.161525} \implies C' = 2\sqrt{\ln(r_\infty^{-2})} < 2.15549 \quad (\text{exact } 2.155480),
+  \]
+  \[
+    \sum_{j=0}^{12} \frac{(0.693147)^j}{j!} + \frac{2(0.693147)^{13}}{13!} < 2 \implies C = 2\sqrt{\log_2(r_\infty^{-2})} < 2.58900 \quad (\text{exact } 2.588995).
+  \]
+  \item \textbf{Zero-axiom sharpness controls (\codesm{multispecies_sharpness_fails_559500}, \codesm{multispecies_sharpness_fails_560000}):} \code{checkCoupledOp} returns \code{false} at $\lambda_- = 0.559500$ on species $B$ and at $\lambda_- = 0.560000$ on species $G$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:behrend} summarizes the progression of Behrend-type constants. Compiled Eshkol~v1.3.6-evolve higher-order automatic differentiation evaluates exact derivatives $dC'/dr = -3.316940$ and $d^2C'/dr^2 = 0.824455$ at $r = 0.559472$, locating the factor-$2$ crossover ahead of Elsholtz--Roth at $\log_{10} N^* \approx 943.67$ (down from $1009.67$) and ahead of 555tery at $\log_{10} N^* \approx 51.70$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Evolution of Behrend-type lower-bound constants for $r_3((\Z/m\Z)^n)$ and $r_3(N)$ (exponent $\sqrt{\log N}$ unchanged).}
+\label{tab:behrend}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Construction & $(\Z/m\Z)^n$ base $c$ & Base-$2$ $C$ & Natural $C'$ & Status \\
+\midrule
+Behrend (1946)~\cite{Behrend1946} & $0.500000$ & $2.828427$ & $2.354820$ & \texttt{verified} \\
+EHPS (2024)~\cite{EHPS2024} & $\sqrt{7/24} \approx 0.540062$ & $2.666539$ & $2.220039$ & \texttt{reported} \\
+555tery (2026 Lean replay) & $\sqrt{73/250} \approx 0.540370$ & $2.665303$ & $2.219010$ & \texttt{proof-checked} \\
+Elsholtz--Roth (Nov.~30, 2026)~\cite{ElsholtzRoth2026} & $0.554993$ & $< 2.60685$ & $< 2.17035$ & \texttt{reported} \\
+Single-species tilted tower ($7/5, 23/180$) & $0.559323$ & $< 2.58960$ & $< 2.15598$ & \texttt{proof-checked} \\
+\textbf{$3$-Species decoupled tower (this work)} & \textbf{$0.559472$} & \textbf{$< 2.58900$} & \textbf{$< 2.15549$} & \texttt{proof-checked} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Sub-Krawtchouk Full-Localizing Lasserre Barriers Across \texorpdfstring{$k < 2t$}{k less than 2t}}\label{sec:subkrawtchouk}
+
+For a $k$-uniform hypergraph $E$ on $[0, N)$, the full order-$t$ localizing Lasserre relaxation $L_t^{\mathrm{loc}+}(E)$ enforces non-negative moments $\mu \ge 0$ ($\mu(\emptyset) = D > 0$), exact edge vanishing $\mu(S) = 0$ for all $e \subseteq S$ ($e \in E$, $|S| \le 2t$), order-$t$ moment PSD $M_t(\mu) \succeq 0$, \emph{and} every order-$(t-1)$ hyperedge localizing matrix PSD:
+\begin{equation}\label{eq:loc-psd}
+  M_{t-1}\!\left(\Bigl(k - 1 - \sum_{u \in e} x_u\Bigr)\,\mu\right) \succeq 0 \qquad \forall e \in E.
+\end{equation}
+When $k \ge 2t$, every localizing query $I \cup J \cup \{u\}$ ($|I|, |J| \le t-1$) has cardinality at most $2t - 1 < k$, so forbidden hyperedges never enter~\eqref{eq:loc-psd} and pure Bernoulli--Krawtchouk telescoping suffices. Below $k = 2t$, hyperedges actively puncture the localizing matrices. We shatter this $k = 2t$ wall across the entire sub-Krawtchouk regime $t + 1 \le k < 2t$ via three complementary mechanisms.
+
+\subsection{Order-2 Sub-Krawtchouk Barriers for \texorpdfstring{$\CapSet(\F_3^n)$}{Cap(F\_3\^{}n)} and \texorpdfstring{$H_3(N)$}{H\_3(N)} (\texorpdfstring{$k = 3 < 2t = 4$}{k 3 below 2t})}
+
+\begin{theorem}[Order-2 Sub-Krawtchouk Localizing Barriers; \codesm{SubKrawtchoukCapAndH3Loc}]\label{thm:loc-k3}
+Both canonical $k = 3$ hypergraphs obey full localizing order-$2$ linear blindness with zero loss relative to their non-localizing moment barriers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Zero-residual cap-set localizing identity (\codesm{quadLoc1_muCap_eq_sos}, \codesm{lasserre2_capset_loc_barrier_all_n}):} For every $n \in \N$ and every affine line $e = \{a, b, c\} \subseteq \F_3^n$, the order-$1$ localizing quadratic form of \code{muCap n} ($D = 162$, density $1/3$) equals an exact zero-residual $5$-term sum of squares:
+  \begin{align*}
+    Q_{\mathrm{loc}}^{(e)}(v_0, v) &= 2\Bigl(9 v_0 + v_a + v_b + v_c + 3\sum_{x \notin e} v_x\Bigr)^{\!2}
+      + 12(v_a^2 + v_b^2 + v_c^2) \\
+      &\quad + 2\bigl((v_a - v_b)^2 + (v_a - v_c)^2 + (v_b - v_c)^2\bigr)
+      + 18\sum_{x \notin e} v_x^2 \\
+      &\quad + 3\sum_{u \in e} \sum_{x \notin e} \bigl(v_x + v_{-x-u}\bigr)^2 \;\ge\; 0,
+  \end{align*}
+  proving $L_2^{\mathrm{loc}+}(\CapSet(\F_3^n)) \ge 3^{n-1}$ for all $n \in \N$---an exponential gap against the Ellenberg--Gijswijt upper bound $2.756^n$~\cite{EllenbergGijswijt2017} even under full localizing constraints.
+  \item \textbf{Critical-diagonal $3$-AP localizing barrier (\codesm{quadLoc1_mu10_nonneg}, \codesm{lasserre2_H3_loc_barrier_tenth_all_N}):} For every $N \in \N$, the sharp moment vector \code{mu10} ($D = 60{,}000$, objective $N/10$) satisfies~\eqref{eq:loc-psd} for every $3$-AP $e = \{a, b, c\} \subseteq [0, N)$ via an exact rank-$1$ split plus $13.9\times$ diagonal dominance ($\ell_1$ off-diagonal row sums bounded by $77{,}760$ on $e$ and $156{,}060$ outside $e$), proving $L_2^{\mathrm{loc}+}(H_3(N)) \ge N/10$ for every $N \in \N$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal All-Order Sub-Krawtchouk Barrier Across Every \texorpdfstring{$t \ge 2, k \ge t + 2$}{t at least 2 and k at least t plus 2}}
+
+For general $t \ge 2$ and $k \ge t + 2$, the core obstacle is extracting an unattenuated order-$(t-1)$ Bernoulli diagonal inside~\eqref{eq:loc-psd} while controlling shifted hyperedge perturbations. We resolve this via the elementary \emph{Krawtchouk shift identity} (\code{krawtchouk_shift_localizing_slack}):
+\begin{equation}\label{eq:krawtchouk-shift}
+  (k - 1)\Bigl(k - 1 - \sum_{u \in P} x_u\Bigr) \;=\; \mathbf{1} \;+\; \sum_{w \in P} \Bigl(k - 2 - \sum_{u \in P \setminus \{w\}} x_u\Bigr).
+\end{equation}
+Because each deleted $(k-1)$-subset $P \setminus \{w\}$ satisfies $|P \setminus \{w\}| = k - 1 \ge t + 1 > t$, every term in the sum is PSD by the exact Krawtchouk localizing theorem for $q \ge k - 1$, leaving a full unattenuated Bernoulli diagonal $q^2 \sum_{|A| \le t-1} (q - 1)^{|A|} U_A^2$ in the order-$(t-1)$ M\"{o}bius basis $U_A$. Meanwhile, for any shifted hyperedge perturbation $\Delta_u(A, B)$ with $|A|, |B| \le t - 1$, every $y \in B \setminus (A \cup \{u\})$ must belong to a hyperedge $E \subseteq A \cup B \cup \{u\}$ with $|E \setminus B| \ge k - (t - 1) \ge 3 > 1$, pinning $B$ inside an $N$-independent pair-codegree neighborhood pool of bounded size (\code{deltaShiftInt_eq_zero_of_unhit}, \code{deltaShiftInt_row_support_le}).
+
+\begin{theorem}[Universal All-Order Sub-Krawtchouk Localizing Barrier; \codesm{SubKrawtchoukUniversalLoc}]\label{thm:loc-univ}
+For every Lasserre order $t \ge 2$, every uniformity $k \ge t + 2$, every pair-codegree bound $\Delta_2 \ge 1$, every $N \in \N$, and every $k$-uniform hypergraph $E$ on $[0, N)$ backed by a bounded pair-codegree structure (\codesm{hypergraph_subkrawtchouk_loc_barrier}),
+\[
+  L_t^{\mathrm{loc}+}(E) \;\ge\; \frac{N}{q_{\mathrm{loc}}(t, k, \Delta_2)},
+\]
+with explicit $N$-independent denominator $q_{\mathrm{loc}}(t, k, \Delta_2) = \text{\codesm{universalLocDenom}}$. Specializing to integer $k$-APs ($\Delta_2 = \binom{k}{2}$, \codesm{lasserre_loc_linear_blindness_all_k_ge_t_plus_2}) yields unconditional sub-Krawtchouk full-localizing linear blindness for every $k \ge t + 2$, including degree-$6$ $L_3^{\mathrm{loc}+}(H_5(N))$ (\codesm{lasserre3_H5_loc_barrier_all_N}), degree-$8$ $L_4^{\mathrm{loc}+}(H_6(N))$ (\codesm{lasserre4_H6_loc_barrier_all_N}), and degree-$10$ $L_5^{\mathrm{loc}+}(H_7(N))$ (\codesm{lasserre5_H7_loc_barrier_all_N}).
+\end{theorem}
+
+\subsection{Critical-Diagonal Degree-6 Localizing Barrier: \texorpdfstring{$L_3^{\mathrm{loc}+}(H_4(N)) \ge N/17$}{L\_3\^{}\{loc+\}(H\_4(N)) at least N/17}}
+
+At $t = 3, k = 4 = t + 1$, pure-Bernoulli shifted M\"{o}bius neighborhoods diverge as $\Theta(N)$ because $|E \setminus B|$ can equal $2$ on a single free vertex. Directly lifting the exact $Q_1$ vertex-completion and $C_6$ pair-completion witness \code{muL3H4 N} ($D_{17} = 193{,}100{,}552$, density $1/17$) from \code{Lasserre3H4Final.lean}, we prove that \emph{every} order-$2$ $4$-AP localizing matrix is PSD with zero denominator loss.
+
+\begin{theorem}[Critical-Diagonal Degree-$6$ Localizing Barrier on $H_4(N)$; \codesm{SubKrawtchoukH4Loc}]\label{thm:loc-h4}
+For every $N \in \N$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Soundness (\codesm{indicator_feasibleL3LocH4}):} Every genuine $4$-AP-free subset $A \subseteq [0, N)$ induces a feasible \code{FeasibleL3LocH4 N 1 (muIndicator A)} functional of objective $|A|$.
+  \item \textbf{Full order-$2$ localizing PSD (\codesm{quadLoc2H4_muL3H4_nonneg}):} For every $4$-AP $e = \{a, a+d, a+2d, a+3d\} \subseteq [0, N)$ and every order-$2$ vector $v$, $17$-scaled centered-basis reduction splits the localizing quadratic form into: (i) a positive block $g_{\mathrm{pos}}$ decomposing into a $10$-square $11 \times 11$ sum-of-squares form ($17 B_{11} \ge 0$), a $5$-square $5 \times 5$ arrowhead sum-of-squares form ($752 B_5 \ge 0$), and an exterior pair diagonal ($19{,}712$); plus (ii) a $4$-AP error term $2\,\chi(g_{\mathrm{err}})$ dominated strictly by the pure centered diagonal $17 \cdot 16^{|I|}$ ($12 \le 272$ on $|I|=1$, $64 + 2{,}244 = 2{,}308 \le 4{,}352$ on $|I|=2$).
+  \item \textbf{Zero-loss barrier (\codesm{lasserre3_H4_loc_barrier_seventeenth_all_N}):}
+  \[
+    L_3^{\mathrm{loc}+}(H_4(N)) \;\ge\; \frac{N}{17} \qquad (\forall N \in \N),
+  \]
+  verified non-vacuously at $N = 1{,}000$ in \codesm{subkrawtchouk_h4_loc_nonvacuity}, attaining numerator $11{,}358{,}856{,}000$ over denominator $193{,}100{,}552$ (exact ratio $1{,}000 / 17$).
+\end{enumerate}
+\end{theorem}
+
+\section{Exact \texorpdfstring{$(1+\varepsilon)$}{(1 plus epsilon)} df-pn Closure of \texorpdfstring{$M_{\mathrm{BF}}(5) \le 34$}{M\_BF(5) at most 34}}\label{sec:dfpn}
+
+In the unbiased Erd\H{o}s--Selfridge Maker--Breaker game on $k$-APs inside $\{0, \dots, N-1\}$~\cite{ErdosSelfridge1973}, $M_{\mathrm{BF}}(k)$ denotes the smallest $N$ at which Maker wins when Breaker moves first. Our prior alpha-beta solver narrowed $M_{\mathrm{BF}}(5)$ from $\le 36$ to $31 \le M_{\mathrm{BF}}(5) \le 35$, but at $N = 34$ negamax alpha-beta timed out after $1.5 \times 10^9$ nodes ($871$--$883\text{ s}$) on openings $9, 14, 15, 16$.
+
+Because Maker--Breaker games have highly imbalanced AND/OR proof trees (Maker seeks a narrow forcing attack while Breaker must defend every threat), we implemented an exact depth-first proof-number search~\cite{Nagai2002} with Pawlewicz--Lew $(1+\varepsilon)$ threshold scaling~\cite{PawlewiczLew2006} (setting $\Delta_{\mathrm{child}} = \min(\theta_\phi, \delta_2 + \max(1, \lfloor \delta_2 / 8 \rfloor))$, which remains exact while avoiding quadratic thrashing), reflection-canonical $64$-bit Zobrist hashing, sound two-ply Maker fork pruning, and Erd\H{o}s--Selfridge potential pruning in \codesm{mb_k5_dfpn_v023.cpp}. The engine passes all eight exact $k \in \{3, 4\}$ self-checks ($M_{\mathrm{MF}}(3)=5$, $M_{\mathrm{BF}}(3)=10$, $M_{\mathrm{MF}}(4)=13$, $M_{\mathrm{BF}}(4)=17$) before every run.
+
+\begin{proposition}[Tightened $5$-AP Breaker-First Threshold; \texttt{computer-assisted}]\label{prop:mbf5}
+At $N = 34$ ($128$ five-term progressions), Maker refutes all $17/17$ symmetry-inequivalent Breaker openings $m \in \{0, \dots, 16\}$ (\codesm{mbf5_exact_sweep_34_33_32_31_receipt.txt}, \codesm{mbf5_v023_tt26_closure_receipt.txt}), establishing
+\[
+  31 \;\le\; M_{\mathrm{BF}}(5) \;\le\; 34.
+\]
+\end{proposition}
+
+Table~\ref{tab:dfpn} compares node counts against alpha-beta on the hardest openings at $N = 34$ and records our partial closures at $N = 33$ ($14/17$ openings closed Maker; $m \in \{12, 13, 16\}$ remain open past $3 \times 10^8$ nodes) and $N = 32$ ($13/16$ openings closed Maker; $m \in \{10, 13, 15\}$ remain open).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact $(1+\varepsilon)$ df-pn node reductions over alpha-beta on $N = 34$ BF openings ($17/17$ closed Maker) and partial sweeps at $N \in \{33, 32\}$.}
+\label{tab:dfpn}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Board & Opening $m$ & Alpha-beta nodes & $(1+\varepsilon)$ df-pn & Time & Verdict / Speedup \\
+\midrule
+$N = 34$ BF & $9$ & $>1.5 \times 10^9$ (TO) & $650{,}827$ & $1.53\text{ s}$ & Maker ($>2{,}304\times$) \\
+$N = 34$ BF & $16$ & $>1.5 \times 10^9$ (TO) & $5{,}621{,}770$ & $8.60\text{ s}$ & Maker ($>266\times$) \\
+$N = 34$ BF & $15$ & $>1.5 \times 10^9$ (TO) & $6{,}036{,}051$ & $9.95\text{ s}$ & Maker ($>248\times$) \\
+$N = 34$ BF & $14$ & $>1.5 \times 10^9$ (TO) & $7{,}197{,}090$ & $8.49\text{ s}$ & Maker ($>208\times$) \\
+$N = 34$ BF & $13$ & --- & $17{,}434{,}890$ & $35.76\text{ s}$ & Maker (TT $2^{26}$, closes $17/17$) \\
+\midrule
+$N = 33$ BF & $0,\dots,16$ & --- & $14/17$ Maker & $200.99\text{ s}$ & Open: $m \in \{12, 13, 16\}$ \\
+$N = 32$ BF & $0,\dots,15$ & --- & $13/16$ Maker & $164.88\text{ s}$ & Open: $m \in \{10, 13, 15\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{World-First Prime-Square \texorpdfstring{$k = 9$}{k equals 9} Cutoff Ladder and Exact \texorpdfstring{$\beta_8(10) = 43/56$}{beta\_8(10) equals 43/56}}\label{sec:cutoffs}
+
+For Raff--Zeilberger bounded-difference densities $\beta_k(D) = \lim_{n \to \infty} f_{k,D}(n)/n$~\cite{RaffZeilberger2009,OEIS}, prime lengths $k = p$ hold their ceiling $(p-1)/p$ through $D = p - 1$, whereas composite lengths drop early. For prime squares $k = p^2$, a universal structural obstruction triggers at $D = p$.
+
+\begin{theorem}[Prime-Square Collapse, $k = 9$ Ladder, and $\beta_8(10)$ Witness; \codesm{FrontierV023Cert}]\label{thm:k9}
+In zero-Mathlib Lean~4.35.0:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Universal prime-square collapse (\codesm{prime_square_period_fails_at_p}):} For every integer $p \ge 2$, the naive period-$p^2$ word $W(i) = [i \bmod p^2 \neq 0]$ (density $(p^2-1)/p^2$) contains the step-$p$ $p^2$-AP $\{1 + j p : 0 \le j < p^2\}$, explaining simultaneously why $k = 4$ collapses at $D = 2$ and $k = 9$ collapses at $D = 3$.
+  \item \textbf{Unconditional $\beta_9(1) = \beta_9(2) = 8/9$ (\codesm{k9_D1_upper_unconditional}, \codesm{k9_D1_D2_lower_witness}):} Every step-$1$ $9$-AP-free set obeys $9\,|S \cap [0,n)| \le 8n + 8$, matched by period-$9$ word \codesm{011111111} (first $9$-AP at step~$3$).
+  \item \textbf{Unconditional $7/8$-skipping collapse $\beta_9(3) = \dots = \beta_9(6) = 6/7$:} A kernel-checked $146$-state Bellman--Ford potential \codesm{cert146K9D3} proves $7\,|S \cap [0,n)| \le 6n + 10$ for every step-$\{1,2,3\}$ $9$-AP-free set $S$ (\codesm{k9_D3_upper_unconditional}). Paired with the prime-$7$ witness \codesm{0111111} (\codesm{k9_D3_to_D6_lower_witness}, first $9$-AP at step~$7$), this closes all four cutoffs $D \in \{3, 4, 5, 6\}$ with zero gap, skipping $7/8$ completely (\codesm{k9_D3_refutes_period8_7_8} refutes period-$8$ at step~$2$).
+  \item \textbf{Period-$27$ ($3^3$) and higher $k = 9$ witnesses:} Via \codesm{k9_D7_D8_witness_22_27} and \codesm{k9_D9_to_D12_lower_witnesses}, the period-$27$ mask \codesm{0x7ef77eb} (weight $22$, first $9$-AP at step~$9$) certifies $\beta_9(7), \beta_9(8) \ge 22/27$; periodic witnesses of periods $74$ (weight $58$, density $29/37$, first AP step~$10$), $63$ (weight $49$, density $7/9$, step~$12$), and $13$ (mask \codesm{0x1fd9}, density $10/13$, step~$13$) give lower bounds for $D \in \{9, \dots, 12\}$.
+  \item \textbf{Closure of composite $\beta_8(10) \ge 43/56$ (\codesm{k8_D10_witness_43_56}):} Mask \codesm{0xf7eef7bd7cddf9} of period $56$ (weight $43$, first $8$-AP at step~$11$) lifts the lower bound from $3/4$ to $43/56$, closing the open v0.22.0 gap $\beta_8(10) = 43/56$ when paired with our independent upper-bound closure; five single-bit tamper controls are certified in \codesm{v023_witness_tamper_controls}.
+\end{enumerate}
+\end{theorem}
+
+Independent strict-prefix upper-bound solvers in C++20/BMI2, Safe Rust, Zig~0.17.1, and x86-64 NASM Assembly match bit-for-bit across all $8{,}366{,}801$ edges of $k = 9$ ($D \in \{1, 2, 3, 7, 8\}$) and $k = 8, D = 10$, while C++20/BMI2 additionally proves $\beta_9(9) \le 39/49$ over $21{,}965{,}928$ edges (Table~\ref{tab:cutoffs}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Prime-square $k = 9$ ladder ($D = 1,\dots,12$) and exact composite $\beta_8(10) = 43/56$ closure.}
+\label{tab:cutoffs}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Case & Value / Bracket & States & Verified edges & Max surp. & First AP / Status \\
+\midrule
+$k=9, D \in \{1, 2\}$ & $8/9$ (exact) & $13$ / $19$ & $13$ / $19$ & $8$ & step $3$ (\texttt{proof-checked}) \\
+$k=9, D \in \{3,\dots,6\}$ & $6/7$ (exact) & $146$ & $152$ & $10$ & step $7$ (\texttt{proof-checked}) \\
+$k=9, D = 7$ & $22/27$ (exact) & $335{,}020$ & $353{,}059$ & $98$ & step $9$ (\texttt{computer-assisted}) \\
+$k=9, D = 8$ & $22/27$ (exact) & $353{,}061$ & $364{,}327$ & $98$ & step $9$ (\texttt{computer-assisted}) \\
+$k=9, D = 9$ & $[29/37,\, 39/49]$ & $21{,}670{,}645$ & $21{,}965{,}928$ & $227$ & step $10$ (\texttt{computer-assisted}) \\
+$k=9, D \in \{10, 11\}$ & $[7/9,\, 39/49]$ & (monotone) & --- & --- & step $12$ (\texttt{computer-assisted}) \\
+$k=9, D = 12$ & $[10/13,\, 39/49]$ & (monotone) & --- & --- & step $13$ (\texttt{computer-assisted}) \\
+\midrule
+$k=8, D = 10$ & $43/56$ (exact) & $7{,}630{,}466$ & $7{,}649{,}231$ & $314$ & step $11$ (\texttt{computer-assisted}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Six-Kernel Lean~4.35.0 Audit and Multi-Language Cross-Verification}\label{sec:verify}
+
+Audited in \codesm{VerifyV023UnifiedAxioms.lean} under \codesm{lean} with \codesm{-DwarningAsError=true}, all $53$ headline theorems across our five Lean~4.35.0 modules depend strictly on \codesm{propext}, \codesm{Classical.choice}, and \codesm{Quot.sound}. They are mirrored through a standalone zero-import Palomar bundle (\codesm{lean/palomar_multispecies_chain/}) and verified by six independent kernels: \codesm{lean}, \codesm{leanchecker}, \codesm{leanchecker-paranoid}, \codesm{con-leche} and \codesm{con-ron} (both \codesm{--verified}), and \codesm{nanoda_bin} with unpermitted-axiom hard errors enabled, plus live rejection of a false period-$8$ $k=9, D=2$ claim (Table~\ref{tab:kernels}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Six-kernel Lean~4.35.0 certification summary for all five main modules and the zero-import Palomar package \texttt{palomar\_multispecies\_chain}.}
+\label{tab:kernels}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Lean module / package & Thms & \code{leanchk} & \code{paranoid} & \code{con-leche} & \code{con-ron} & \code{nanoda_bin} \\
+\midrule
+\codesm{MultiSpeciesReducibleTower} & $15$ & $327.18\text{ s}$ & $436.23\text{ s}$ & $4{,}992$ decls & $4{,}992$ decls & $5{,}403$ decls \\
+\codesm{SubKrawtchoukCapAndH3Loc} & $7$ & $3.95\text{ s}$ & $6.04\text{ s}$ & $5{,}302$ decls & $5{,}302$ decls & $5{,}670$ decls \\
+\codesm{SubKrawtchoukUniversalLoc} & $13$ & $3.87\text{ s}$ & $4.62\text{ s}$ & $4{,}330$ decls & $4{,}330$ decls & $4{,}706$ decls \\
+\codesm{SubKrawtchoukH4Loc} & $7$ & $18.08\text{ s}$ & $17.08\text{ s}$ & $5{,}304$ decls & $5{,}304$ decls & $5{,}671$ decls \\
+\codesm{FrontierV023Cert} & $11$ & $8.18\text{ s}$ & $10.87\text{ s}$ & $3{,}054$ decls & $3{,}054$ decls & $3{,}371$ decls \\
+\codesm{palomar_multispecies_chain} (Adv.) & $12$ & $2.19\text{ s}$ & $1.83\text{ s}$ & $6{,}923$ decls & $6{,}923$ decls & $7{,}344$ decls \\
+\codesm{palomar_multispecies_chain} (NonVac.) & $4$ & $1.95\text{ s}$ & $2.12\text{ s}$ & $5{,}472$ decls & $5{,}472$ decls & $5{,}862$ decls \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Independently of Lean, five native compiled toolchains cross-checked every computational witness, Bernstein subcell, localizing Cholesky factorization, and cutoff automaton bit-for-bit (\code{lab/v023_multispecies_chain/receipts/}):
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Safe Rust (\code{#![forbid(unsafe_code)]}, zero external crates):} Independently verified all $2{,}106$ exact \code{i128} $3$-species Bernstein subcells ($748 + 704 + 654$, $2/2$ tampers rejected), localizing Cholesky PSD on all $12/12$ lines of $\CapSet(\F_3^2)$ ($10 \times 10$), all $20/20$ $3$-APs of $H_3(10)$ ($11 \times 11$), and all $12/12$ $4$-APs of $H_4(10)$ ($56 \times 56$ order-$2$ matrices at $q = 17$, rejecting $q = 1$ tamper), all $5/5$ periodic witnesses and $5/5$ bit-flip tampers, and all $8{,}366{,}801$ compressed edges across $k = 9$ ($D \in \{1,2,3,7,8\}$) and $k = 8, D = 10$ ($7.73\text{ s}$).
+  \item \textbf{Zig~0.17.1 (\code{-OReleaseSafe}):} Independently verified all $2{,}106/2{,}106$ Bernstein subcells, $\CapSet(\F_3^2)$ and $H_4(10)$ $56 \times 56$ Cholesky PSD, and bit-exact $k = 9$ automata ($D \in \{1, 2, 3, 7, 8\}$).
+  \item \textbf{ISO C11 (\code{-Wall -Wextra -Werror}) + Hand-Written x86-64 Win64 NASM Assembly:} Linked \code{v023_asm_kernel.asm} (\code{asm_check_kap_modP}, \code{asm_k9_step_gap}) into C11, verifying Link~1 bounds, Link~2 $\CapSet(\F_3^2)$ and $H_3(10)$ Cholesky PSD, period-$27$/$56$ witnesses, all $717{,}570$ $k = 9$ edges bit-exact, and rejection of false $k = 9, D = 3$ density $17/20$.
+  \item \textbf{C++20 / OpenMP / BMI2:} Proved $M_{\mathrm{BF}}(5) \le 34$ via $(1+\varepsilon)$ df-pn (\code{mb_k5_dfpn_v023.cpp}), discovered periodic witnesses (\code{periodic_witness_finder.cpp}), and computed exact upper closures $\beta_8(10) = 43/56$, $\beta_9(7) = \beta_9(8) = 22/27$, and $\beta_9(9) \le 39/49$ (\code{k9_k8_cutoff_v023.cpp}).
+  \item \textbf{Compiled Eshkol~v1.3.6-evolve AOT Automatic Differentiation (numerical approximation):} Evaluated exact higher-order forward-mode derivatives of $C'(r)$ ($dC'/dr = -3.316940$, $d^2C'/dr^2 = 0.824455$), crossover scales $\log_{10} N^*$, the $H_4$ order-$2$ diagonal margin $M(17) = 2{,}044$ ($dM/dq = 800$, $d^2M/dq^2 = 98$), and $k = 9$ cutoff defect elasticity.
+\end{itemize}
+
+\section{Claims Ledger}\label{sec:claims}
+
+Every substantive claim in this manuscript is classified in Table~\ref{tab:claims} by epistemic status and exact formal or computational provenance.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Claims ledger with epistemic labels and formal or computational provenance.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75in}l>{\raggedright\arraybackslash}p{2.00in}l@{}}
+\toprule
+Claim & Label & Lean symbol / Artifact & Axioms / Scope \\
+\midrule
+$3$-species block induction & \texttt{proof-checked} & \codesm{multispecies_all_floors_are_blocks} & 3 std, 6 kernels \\
+$0.559472 \le r_\infty \le 0.559714$ & \texttt{proof-checked} & \codesm{multispecies_spectral_enclosure_continuous} & 3 std, 6 kernels \\
+Beats v0.22.0 and Elsholtz--Roth & \texttt{proof-checked} & \codesm{multispecies_strictly_beats_single_species_v022} & 3 std, 6 kernels \\
+$C < 2.58900$ and $C' < 2.15549$ & \texttt{proof-checked} & \codesm{multispecies_behrend_nat_lt_2_15549} & 3 std, 6 kernels \\
+$L_2^{\mathrm{loc}+}(\CapSet(\F_3^n)) \ge 3^{n-1}$ & \texttt{proof-checked} & \codesm{lasserre2_capset_loc_barrier_all_n} & 3 std, 6 kernels \\
+$L_2^{\mathrm{loc}+}(H_3(N)) \ge N/10$ & \texttt{proof-checked} & \codesm{lasserre2_H3_loc_barrier_tenth_all_N} & 3 std, 6 kernels \\
+Universal $L_t^{\mathrm{loc}+}(E)$ ($k \ge t+2$) & \texttt{proof-checked} & \codesm{hypergraph_subkrawtchouk_loc_barrier} & 3 std, 6 kernels \\
+Degree-$6$ $L_3^{\mathrm{loc}+}(H_4(N)) \ge N/17$ & \texttt{proof-checked} & \codesm{lasserre3_H4_loc_barrier_seventeenth_all_N} & 3 std, 6 kernels \\
+Prime-square collapse at $d = p$ & \texttt{proof-checked} & \codesm{prime_square_period_fails_at_p} & 3 std, 6 kernels \\
+$\beta_9(1,2) = 8/9$, $\beta_9(3,\dots,6) = 6/7$ & \texttt{proof-checked} & \codesm{k9_D3_upper_unconditional} & 3 std, 6 kernels \\
+Period-$27$/$56$ witnesses & \texttt{proof-checked} & \codesm{k9_D7_D8_witness_22_27}, \codesm{k8_D10_witness_43_56} & 3 std, 6 kernels \\
+$5$ witness tamper controls & \texttt{proof-checked} & \codesm{v023_witness_tamper_controls} & 0 axioms, 6 kernels \\
+$\beta_9(7,8)=\frac{22}{27}$, $\beta_8(10)=\frac{43}{56}$ & \texttt{computer-assisted} & \codesm{rust_v023_receipt.txt} ($8.37\text{M}$ edges) & 4 languages \\
+$\beta_9(9) \in [29/37, 39/49]$ & \texttt{computer-assisted} & \codesm{k9_d9_upper_39_49_receipt.txt} ($21.97\text{M}$ edges) & C++20/BMI2 \\
+$31 \le M_{\mathrm{BF}}(5) \le 34$ ($17/17$ moves) & \texttt{computer-assisted} & \codesm{mbf5_v023_tt26_closure_receipt.txt} & $(1+\varepsilon)$ df-pn \\
+External 2026 preprints & \texttt{reported} & \cite{Raghavan2026,ElsholtzRoth2026} & Paper-only \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Erd\H{o}s Problem \#142 remains open:} Our $3$-species tower improves the leading Behrend constants to $C < 2.58900$ and $C' < 2.15549$ while retaining the $\sqrt{\log N}$ exponent; closing the gap to Raghavan's upper bound~\cite{Raghavan2026} remains open.
+  \item \textbf{Higher-species and nonlinear boundary optimization:} Our three-species parameters $(23/16, 1/8)$, $(7/5, 27/200)$, and $(6/5, 27/200)$ achieve $r_\infty \in [0.559472, 0.559714]$; increasing to $4$--$6$ coupled species or piecewise-nonlinear boundary profiles may raise $r_\infty$ above $0.560$ and push $C'$ below $2.154$.
+  \item \textbf{Beyond the critical diagonal ($k \le t$) for localizing Lasserre:} Theorem~\ref{thm:loc-h4} reaches $k = t + 1 = 4$ at order $t = 3$; determining whether $L_3^{\mathrm{loc}+}(H_3(N))$ (where $k = t = 3$) decays sublinearly or retains linear density remains open.
+  \item \textbf{Exact $M_{\mathrm{BF}}(5)$ inside $[31, 34]$ and $\beta_9(9,\dots,12)$:} Resolving the remaining $3/17$ openings ($m \in \{12, 13, 16\}$) at $N = 33$ BF (and $3/16$ at $N = 32$) via distributed or larger-memory $(1+\varepsilon)$ df-pn, tightening $\beta_9(9) \in [29/37, 39/49]$, and compressing the $7.63\text{M}$-state $\beta_8(10) = 43/56$ certificate into Lean remain open.
+  \item \textbf{Floating-point scope:} The Eshkol automatic differentiation derivatives and crossover estimates are floating-point numerical approximations; all theorems labeled \texttt{proof-checked} rest strictly on exact integer, rational, and Boolean kernel verification in Lean~4.35.0.
+\end{enumerate}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Alexander Stephen Donahue} (Independent Researcher, ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}): Conceptualization, methodology, supervision, verification architecture, formal-audit governance, writing (review and editing), and final responsibility for all claims. AI coding and proof-assistant systems assisted in searching multi-species tilted-tower parameters, drafting Lean~4 proof scripts, implementing $(1+\varepsilon)$ df-pn and multi-language cross-verifiers, and formatting the manuscript; every theorem labeled \texttt{proof-checked} was mechanically verified by six independent Lean~4.35.0 kernels with zero \code{sorry} and zero unpermitted axioms.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
