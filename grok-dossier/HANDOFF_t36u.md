@@ -63,7 +63,7 @@ The box clone moved to `/tmp/t36u/atlas` because `/workspace` hit 100% full at a
   - frontier-dossier description: v2.1.0.
 - Still to fix in ten-frontiers (not done):
   - README says "five companion modules" but lists six;
-  - the `TenFrontiers/ExactR3Extension.lean` header (lines 11, 27) claims zero Classical.choice and r_3(52–54), but only exact_r3_50/51 exist and AXIOMS.txt shows Classical.choice.
+  - the ExactR3Extension.lean header (in the ten-frontiers repo) (lines 11, 27) claims zero Classical.choice and r_3(52–54), but only exact_r3_50/51 exist and AXIOMS.txt shows Classical.choice.
 - atlas `neon4-dossier/` has diverged from erdos-142-frontier-dossier v2.1.0 and needs a resync or a "snapshot" note.
 
 ## Left undone / risks
