@@ -1,0 +1,5 @@
+=== ISO C11 + x86-64 NASM ASSEMBLY 4-LINK CHAIN VERIFIER ===
+  ASM 128-bit dot-product verified 15/15 Cholesky-DD blocks (Links 1, 2, 3): PASS
+  ASM f3_third verified cap9_F33 (maximal, line-free) & cap20_F34 (line-free): PASS
+  ASM ymodk3_class sweep k=5..25: 38939 coprime lifts PASS, 131 non-coprime -(k-2) breaks PASS
+ALL_CAPSET_DEG6_C11_ASM_CHECKS_PASS

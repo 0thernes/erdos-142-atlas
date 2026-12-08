@@ -1,0 +1,19 @@
+name = "palomar-capset-deg6-sandwich"
+version = "0.24.0"
+defaultTargets = ["Challenge", "Solution", "NonVacuity", "AdversarialTests"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "AdversarialTests"

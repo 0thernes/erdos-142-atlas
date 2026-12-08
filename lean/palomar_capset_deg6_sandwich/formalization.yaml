@@ -1,0 +1,35 @@
+schema_version: 1
+package: palomar-capset-deg6-sandwich
+version: "0.24.0"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+imports: []
+zero_mathlib: true
+zero_sorry: true
+zero_native_decide: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+kernels_required:
+  - lean -DwarningAsError=true
+  - leanchecker
+  - leanchecker-paranoid
+  - con-leche --verified
+  - con-ron --verified
+  - nanoda_bin
+targets:
+  - name: solve_capset_deg6_exp_gap_and_sandwich_bounds
+    statement: Target_CapSet_Deg6_Exp_Gap_And_Sandwich
+    paper_ref: "Paper 21 Theorems 1 & 2"
+  - name: solve_f33_cap9_cap20_and_floor_separation
+    statement: Target_F33_Cap9_Cap20_And_Floor_Separation
+    paper_ref: "Paper 21 Theorem 3"
+  - name: solve_universal_coprime_sa2_nogo_all_k
+    statement: Target_Universal_Coprime_SA2_NoGo_All_K
+    paper_ref: "Paper 21 Theorem 4"
+  - name: solve_odd_unit_det_and_h17_law
+    statement: Target_Odd_Unit_Det_And_H17_Law
+    paper_ref: "Paper 21 Theorems 4 & 5"

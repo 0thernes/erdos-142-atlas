@@ -266,10 +266,10 @@ jobs:
           key: lean435-lake-${{ hashFiles('lean/lakefile.toml', 'lean/**/*.lean', 'lab/cutoff*/**/*.lean', 'lab/atlas_review_20261130/CutoffDensity.lean', 'lab/witness211/Witness211.lean') }}
           restore-keys: |
             lean435-lake-
-      - name: Build Lean 4.35.0 defaultTargets (Batch 1/2, topological 1-at-a-time)
+      - name: Build Lean 4.35.0 defaultTargets (Batch 1/3, topological 1-at-a-time)
         working-directory: lean
         run: |
-          python3 -u - 0 120 <<'PY'
+          python3 -u - 0 95 <<'PY'
           import re, subprocess, sys, time, tomllib
           from pathlib import Path
           start, end = int(sys.argv[1]), int(sys.argv[2])
@@ -311,10 +311,55 @@ jobs:
                       pass
                   print(f"[{offset:3d}/{total}] {mod} ({dt:.1f}s, MemAvail={avail})", flush=True)
           PY
-      - name: Build Lean 4.35.0 defaultTargets (Batch 2/2, topological 1-at-a-time)
+      - name: Build Lean 4.35.0 defaultTargets (Batch 2/3, topological 1-at-a-time)
         working-directory: lean
         run: |
-          python3 -u - 120 0 <<'PY'
+          python3 -u - 95 190 <<'PY'
+          import re, subprocess, sys, time, tomllib
+          from pathlib import Path
+          start, end = int(sys.argv[1]), int(sys.argv[2])
+          lean_dir = Path(".").resolve()
+          cfg = tomllib.loads((lean_dir / "lakefile.toml").read_text(encoding="utf-8"))
+          src_dirs = {lib["name"]: lib.get("srcDir", ".") for lib in cfg.get("lean_lib", [])}
+          def mod_path(m):
+              p = (lean_dir / src_dirs.get(m, ".") / f"{m}.lean").resolve()
+              return p if p.is_file() else None
+          visited, order = set(), []
+          def dfs(m):
+              if m in visited:
+                  return
+              visited.add(m)
+              p = mod_path(m)
+              if p is not None:
+                  for line in p.read_text(encoding="utf-8").splitlines():
+                      mm = re.match(r"^\s*import\s+([A-Za-z0-9_]+)", line)
+                      if mm and mod_path(mm.group(1)) is not None:
+                          dfs(mm.group(1))
+              order.append(m)
+          for t in cfg["defaultTargets"]:
+              dfs(t)
+          total = len(order)
+          batch = order[start:end] if end > 0 else order[start:]
+          print(f"Topological build slice [{start}:{start+len(batch)}] of {total} modules", flush=True)
+          for offset, mod in enumerate(batch, start + 1):
+              t0 = time.monotonic()
+              subprocess.run(["lake", "build", mod], check=True)
+              dt = time.monotonic() - t0
+              if dt >= 2.0 or offset % 20 == 0 or offset == start + len(batch):
+                  avail = "?"
+                  try:
+                      for l in Path("/proc/meminfo").read_text().splitlines():
+                          if l.startswith("MemAvailable:"):
+                              avail = f"{int(l.split()[1]) // 1024}MiB"
+                              break
+                  except Exception:
+                      pass
+                  print(f"[{offset:3d}/{total}] {mod} ({dt:.1f}s, MemAvail={avail})", flush=True)
+          PY
+      - name: Build Lean 4.35.0 defaultTargets (Batch 3/3, topological 1-at-a-time)
+        working-directory: lean
+        run: |
+          python3 -u - 190 0 <<'PY'
           import re, subprocess, sys, time, tomllib
           from pathlib import Path
           start, end = int(sys.argv[1]), int(sys.argv[2])
@@ -466,7 +511,21 @@ jobs:
           lake env leanchecker Lasserre3CapSetAff
           lake env leanchecker Lasserre3CapSetBarrier
           lake env leanchecker SA2UniversalAndK11Exact
+          lake env leanchecker TiltedReducibleTower
+          lake env leanchecker MultiSpeciesReducibleTower
+          lake env leanchecker Lasserre3CapSetLinearBarrier
+          lake env leanchecker Lasserre3CapSetUpper
+          lake env leanchecker Lasserre3CapSetF33Exact
+          lake env leanchecker SA2PrimeResonanceAllOddP
+          lake env leanchecker Lasserre3CapSetPG3
+          lake env leanchecker CapSetSATowerExact
+          lake env leanchecker Lasserre2AbelianMonoidal
           lake env lean -DwarningAsError=true VerifyV023Axioms.lean
+          lake env lean VerifyV022UnifiedAxioms.lean
+          lake env lean VerifyV023UnifiedAxioms.lean
+          lake env lean VerifyCapSetDeg6SandwichAxioms.lean
+          lake env lean VerifyV024RescuedAxioms.lean
+          if lake env lean NegativeTamperCapSetDeg6.lean; then echo "ERROR: DS21 tamper test unexpectedly passed"; exit 1; else echo "OK: NegativeTamperCapSetDeg6 rejected as required"; fi
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarCapSetDeg6Sandwich.solve_capset_deg6_exp_gap_and_sandwich_bounds",
+    "PalomarCapSetDeg6Sandwich.solve_f33_cap9_cap20_and_floor_separation",
+    "PalomarCapSetDeg6Sandwich.solve_universal_coprime_sa2_nogo_all_k",
+    "PalomarCapSetDeg6Sandwich.solve_odd_unit_det_and_h17_law",
+    "PalomarCapSetDeg6Sandwich.nonvacuity_checks",
+    "PalomarCapSetDeg6Sandwich.adversarial_checks"
+  ]
+}

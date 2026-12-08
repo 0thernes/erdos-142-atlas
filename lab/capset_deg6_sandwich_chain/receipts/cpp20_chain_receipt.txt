@@ -1,0 +1,5 @@
+=== C++20 / OPENMP CONCRETE ZERO-SYMMETRY SPECTRAL VERIFIER (threads=24) ===
+  All 15/15 Cholesky-DD factor blocks Jacobi PSD: PASS
+  Link 1 literal M_3(muCap3) on F_3^2 (118x118 valid rows, ZERO symm): obj=1.5000000000 lambda_min=0.0005727024
+  Link 3 literal M_2(muL2F33) on F_3^3 (379x379 ALL subsets, ZERO symm): obj=10.4000000000 lambda_min=0.0000094728
+ALL_CAPSET_DEG6_CPP20_CHECKS_PASS

@@ -1,0 +1,9 @@
+=== QUARANTINED PART 1: 9-QUBIT MOONLAB + QGTL ON AG(2,3) = F_3^2 ===
+system  ,N ,lines,alpha,deg,moonlab_trace,moonlab_purity,moonlab_S2_bits,max_diag_err,qgtl_peak_gbb,peak_beta
+AG(2,3) , 9, 12, 4, 54, 1.000000000000, 0.148148148148, 2.75488750, 0.000e+00, 0.644060, 0.05
+
+=== QUARANTINED PART 2: PRE-REGISTERED QRNG vs SPLITMIX64 HONEST-NULL RCT ON F_3^4 CAP SETS ===
+QRNG_TRIALS=200 mean=17.230 sd=0.581 best=20
+PRNG_TRIALS=200 mean=17.285 sd=0.635 best=18
+BEST_CAP_F34_CARD=20 EXHAUSTIVE_LINE_FREE=TRUE (honest null RCT: zero quantum-advantage claim)
+MOONLAB_QGTL_QRNG_CAPSET_DEG6_ALL_PASS

@@ -3,8 +3,8 @@
 # Playbook v1.3 §8 #9 / Gemini 6-Layer Verification Stack Layer 2
 schema: palomar-formalization-v1
 package: erdos-142-atlas
-version: "0.23.0"
-edition: "Edition 11.0"
+version: "0.24.0"
+edition: "Edition 12.0"
 date: "2026-12-07"
 repository: "https://github.com/0thernes/erdos-142-atlas"
 homepage: "https://0thernes.github.io/erdos-142-atlas/"
@@ -28,8 +28,8 @@ lean_projects:
   - path: "lean/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
-    default_targets: 197
-    lean_lib_targets: 358
+    default_targets: 257
+    lean_lib_targets: 409
     axiom_audit_files:
       - "lean/VerifyFiniteAxioms.lean"
       - "lean/VerifyStaircaseAxioms.lean"
@@ -49,8 +49,18 @@ lean_projects:
       - "lean/VerifyV023CriticalDualityAxioms.lean"
       - "lean/VerifyV023UnifiedAxioms.lean"
       - "lean/VerifyV023Axioms.lean"
+      - "lean/VerifyCapSetDeg6SandwichAxioms.lean"
+      - "lean/VerifyV024RescuedAxioms.lean"
     negative_tamper_files:
       - "lean/NegativeTamperTest.lean"
+      - "lean/NegativeTamperCapSetDeg6.lean"
+  - path: "lean/palomar_capset_deg6_sandwich/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    dependencies: []
+    challenge_file: "lean/palomar_capset_deg6_sandwich/Challenge.lean"
+    solution_file: "lean/palomar_capset_deg6_sandwich/Solution.lean"
+    comparator_config: "lean/palomar_capset_deg6_sandwich/comparator.json"
+    statement_fidelity_file: "lean/palomar_capset_deg6_sandwich/STATEMENT_FIDELITY.md"
   - path: "lean/palomar_capset_l3/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
