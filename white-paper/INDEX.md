@@ -1,25 +1,25 @@
 # Erdős #142 white-paper pack
 
-Version 0.24.2 · 2026-12-08 · 777 findings and 295 bounds.
+Version 0.24.3 · 2026-12-08 · 777 findings and 295 bounds.
 
-Research input revision `cc8b1f1fcb5f58cc01e0fd6a099fc964eac2b923`.
+Research input revision `7474f3988d6ea760ae04c0c0b42504aa2b6da8bd`.
 
-The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. Highlights include exact bounded-difference densities through **D = 84** (`118` additional entries beyond Raff–Zeilberger 2009), **dual zero-gap Q6 closures `lim UFull(N)/N = 6/13`** (`SA2ExactLimit.lean`, `SA2ExactSixThirteenths.lean`), exact all-$k$ `SA₁` and universal Rook-Placement SA limits (`RookFolnerSA.lean`), first pure-kernel `L₃⁺(ℤ₁₃) < L₂⁺(ℤ₁₃)` separation (`92×92` integer Cholesky in `Lasserre3CyclicSOS.lean`) and all-$N$ `L₂(H₃(N)) ≥ N^{2/3}/2` + cyclic `p = 5..37`/`p = 41` gap (`lab/neon_spectral_sos/`), complete **11/11 order-64 abelian optima in Lean** (`Order64AbelianComplete.lean` + 345/345 LRAT), **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32` + `Q₈ × Q₈ = 28`, 112,319-step Binary-Totalizer LRAT in `Order64CommutatorStaircase.lean`), infinite non-abelian `D_{2n}/Q_{4n}/E_d^±` and order-16/32 atlases, sub-$N^{4/5}$ prime-base saturation `s₅(43^t) ≤ 20^t` + exact `s₄(1..46)` (`SaturationK4Exact.lean` + 30/30 CaDiCaL LRAT), general $k$-AP Erdős–Selfridge + `M_MF(5) = 28` + 5-kernel Avoider–Enforcer $k$-AP parity oscillations (`AvoiderEnforcerOscillation.lean`), and quadruple-verified `N = 104` Q9 log-concavity failure (`325` Lean files, `313` proved-tier, `126` default targets, `5,619` proved-tier theorems, `411 + 39` audited axioms). [Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/cc8b1f1fcb5f58cc01e0fd6a099fc964eac2b923/papers/suite/FRONTIER-ADDENDUM.md) · [Four-Pillar Gold Standard Preprint](https://github.com/0thernes/erdos-142-atlas/blob/cc8b1f1fcb5f58cc01e0fd6a099fc964eac2b923/papers/four-pillar-frontier/four_pillar_frontier.pdf) · [Exact Q6 6/13 Lean](https://github.com/0thernes/erdos-142-atlas/blob/cc8b1f1fcb5f58cc01e0fd6a099fc964eac2b923/lean/SA2ExactSixThirteenths.lean) · [D=69..84 Lean](https://github.com/0thernes/erdos-142-atlas/blob/cc8b1f1fcb5f58cc01e0fd6a099fc964eac2b923/lean/Cutoff69Plateau.lean)
+The prose combines the current atlas and 21 source appendices. Historical records are retained verbatim in the data exports. Highlights include exact bounded-difference densities through **D = 84** (`118` additional entries beyond Raff–Zeilberger 2009), **dual zero-gap Q6 closures `lim UFull(N)/N = 6/13`** (`SA2ExactLimit.lean`, `SA2ExactSixThirteenths.lean`), exact all-$k$ `SA₁` and universal Rook-Placement SA limits (`RookFolnerSA.lean`), first pure-kernel `L₃⁺(ℤ₁₃) < L₂⁺(ℤ₁₃)` separation (`92×92` integer Cholesky in `Lasserre3CyclicSOS.lean`) and all-$N$ `L₂(H₃(N)) ≥ N^{2/3}/2` + cyclic `p = 5..37`/`p = 41` gap (`lab/neon_spectral_sos/`), complete **11/11 order-64 abelian optima in Lean** (`Order64AbelianComplete.lean` + 345/345 LRAT), **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32` + `Q₈ × Q₈ = 28`, 112,319-step Binary-Totalizer LRAT in `Order64CommutatorStaircase.lean`), infinite non-abelian `D_{2n}/Q_{4n}/E_d^±` and order-16/32 atlases, sub-$N^{4/5}$ prime-base saturation `s₅(43^t) ≤ 20^t` + exact `s₄(1..46)` (`SaturationK4Exact.lean` + 30/30 CaDiCaL LRAT), general $k$-AP Erdős–Selfridge + `M_MF(5) = 28` + 5-kernel Avoider–Enforcer $k$-AP parity oscillations (`AvoiderEnforcerOscillation.lean`), and quadruple-verified `N = 104` Q9 log-concavity failure (`325` Lean files, `313` proved-tier, `126` default targets, `5,619` proved-tier theorems, `411 + 39` audited axioms). [Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/7474f3988d6ea760ae04c0c0b42504aa2b6da8bd/papers/suite/FRONTIER-ADDENDUM.md) · [Four-Pillar Gold Standard Preprint](https://github.com/0thernes/erdos-142-atlas/blob/7474f3988d6ea760ae04c0c0b42504aa2b6da8bd/papers/four-pillar-frontier/four_pillar_frontier.pdf) · [Exact Q6 6/13 Lean](https://github.com/0thernes/erdos-142-atlas/blob/7474f3988d6ea760ae04c0c0b42504aa2b6da8bd/lean/SA2ExactSixThirteenths.lean) · [D=69..84 Lean](https://github.com/0thernes/erdos-142-atlas/blob/7474f3988d6ea760ae04c0c0b42504aa2b6da8bd/lean/Cutoff69Plateau.lean)
 
-Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/cc8b1f1fcb5f58cc01e0fd6a099fc964eac2b923/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/cc8b1f1fcb5f58cc01e0fd6a099fc964eac2b923/BOUND_ZOO.csv)
+Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/7474f3988d6ea760ae04c0c0b42504aa2b6da8bd/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/7474f3988d6ea760ae04c0c0b42504aa2b6da8bd/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 482,412 | `72940953f9b67937` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 743,525 | `5b5b5a34a224cb2d` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 1,300,373 | `cc0ac43d90e81b5f` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 411,106 | `91b4d613de3f3942` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 1,768,864 | `932e270e8c63a4f0` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 403,505 | `a0332ece8d9eaefe` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,733,817 | `905aec93834791fe` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 1,294,885 | `a62457119b5af792` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 483,393 | `b2100d8fde4e41d8` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 743,525 | `9c9f82be6d8a2150` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 1,302,123 | `f5d42c8a67b40fa7` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 411,106 | `903c894366f8218b` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 1,768,871 | `30c753ebc6175930` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 403,505 | `e5e6547d31d80568` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,735,570 | `21b37dca2ee19b5b` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 1,296,638 | `bce484112600f0f5` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 1,244,352 | `fac97f597081146c` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 1,246,156 | `fb246fa20ad88faa` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 
