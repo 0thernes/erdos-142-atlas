@@ -46,3 +46,5 @@ See `BEHREND_TRANSFER_STATEMENT_FIDELITY.md` for exact statements and the open h
 #print axioms RationalPotentialDiscretization.f1_floor_transfer
 #print axioms RationalPotentialDiscretization.f1_floor_transfer_nonvacuous
 #print axioms RationalPotentialDiscretization.discretize_nonvacuous
+#print axioms RationalPotentialDiscretization.prime_100003
+#print axioms RationalPotentialDiscretization.r3_100000_ge_7

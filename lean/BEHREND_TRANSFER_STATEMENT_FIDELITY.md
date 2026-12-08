@@ -50,6 +50,7 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
 | `RationalPotentialDiscretization.f1_floor_transfer` | Unconditional: `q` prime `> N`, `1 ≤ D`, `1 ≤ W`, `2W + k ≤ D²`, `N(2D−1)^k < q^k` ⇒ `N·(2⌊q/4⌋)^k ≤ (k⌊q²/8⌋/W + 1)·(q^k·r 3 N)` | Behrend-type (density 1/2) |
 | `RationalPotentialDiscretization.f1_floor_transfer_nonvacuous` | Instance `q=7,k=1,N=2,D=2,W=1` | NonVacuity |
 | `RationalPotentialDiscretization.discretize_nonvacuous` | `rational_potential_discretizes` applied to `F_1` at `q = 8`, `|S| = 4` | NonVacuity |
+| `RationalPotentialDiscretization.r3_100000_ge_7` | Unconditional: `7 ≤ r 3 100000` (`f1_floor_transfer` at `q = 100003` (prime by trial division, `prime_100003`), `k = 5`, `D = 5000`, `W = 12499997`). Far weaker than elementary bounds; a concrete instance only, not evidence for `C′ < 2.15549` | NonVacuity |
 
 ## Stated hypotheses (NOT proved; never assumed as axioms)
 

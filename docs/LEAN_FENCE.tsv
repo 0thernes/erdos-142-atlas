@@ -370,7 +370,7 @@ lean/PrimeBaseSaturation.lean	lean	leanprover/lean4:v4.35.0	no	46	0	0	no	yes
 lean/ProductPotentialTransfer.lean	lean	leanprover/lean4:v4.35.0	no	11	0	0	no	yes
 lean/ProgressionClauses.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
 lean/Q8ExactThresholdCert.lean	lean	leanprover/lean4:v4.35.0	no	27	0	0	no	yes
-lean/RationalPotentialDiscretization.lean	lean	leanprover/lean4:v4.35.0	no	30	0	0	no	yes
+lean/RationalPotentialDiscretization.lean	lean	leanprover/lean4:v4.35.0	no	33	0	0	no	yes
 lean/RookFolnerExactExt.lean	lean	leanprover/lean4:v4.35.0	no	65	0	0	no	yes
 lean/RookFolnerFast.lean	lean	leanprover/lean4:v4.35.0	no	61	0	0	no	yes
 lean/RookFolnerFastAnyR.lean	lean	leanprover/lean4:v4.35.0	no	72	0	0	no	yes

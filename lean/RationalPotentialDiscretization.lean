@@ -24,6 +24,7 @@ Zero-Mathlib Lean 4.35.0. No proof placeholders, no `native_decide`, no new axio
   `F_1 = {u : ⟨u⟩ < 1/4}` (dimension 1) has potential `2⟨u⟩²` with `M = 1/8`, explicit lattice
   count `2⌊q/4⌋ ≥ q/2 - 2` (`vol F_1 = 1/2`), and hence the unconditional inequality
   `N (2⌊q/4⌋)^k ≤ (k ⌊q²/8⌋/W + 1)(q^k r 3 N)`.
+* `r3_100000_ge_7`: the concrete instance `7 ≤ r 3 100000` (weak; a non-vacuity check).
 
 ## What is NOT proved here
 * Rational potentials on the tower floors of dimension `≥ 2`. `multispecies_potential_step`
@@ -459,6 +460,48 @@ theorem discretize_nonvacuous :
   ⟨rational_potential_discretizes f1_potential (by decide) (f1Grid 8) f1Grid_grid
     (f1Grid_in_F1 (by decide)), by decide⟩
 
+/-! ## Section 5. A concrete unconditional instance: `7 ≤ r 3 100000` -/
+
+/-- Trial division by every `m ∈ [2, s]`. -/
+def noSmallDiv (q s : Nat) : Bool := (List.range' 2 (s - 1)).all (fun m => q % m != 0)
+
+theorem isPrime_of_noSmallDiv {q s : Nat} (h2 : 2 ≤ q) (hs : q < (s + 1) * (s + 1))
+    (hc : noSmallDiv q s = true) : IsPrimeNat q := by
+  refine ⟨h2, fun d hd => Classical.byContradiction fun hne => ?_⟩
+  obtain ⟨e, he⟩ := hd
+  have hd0 : d ≠ 0 := by intro h0; subst h0; omega
+  have he0 : e ≠ 0 := by intro h0; subst h0; omega
+  have hd1 : d ≠ 1 := fun h => hne (Or.inl h)
+  have he1 : e ≠ 1 := fun h => hne (Or.inr (by subst h; omega))
+  have key : ∃ m, 2 ≤ m ∧ m ≤ s ∧ q % m = 0 := by
+    by_cases hds : d ≤ s
+    · exact ⟨d, by omega, hds, by rw [he]; exact Nat.mul_mod_right d e⟩
+    · by_cases hes : e ≤ s
+      · exact ⟨e, by omega, hes, by rw [he]; exact Nat.mul_mod_left d e⟩
+      · have := Nat.mul_le_mul (show s + 1 ≤ d by omega) (show s + 1 ≤ e by omega)
+        omega
+  obtain ⟨m, hm2, hms, hm0⟩ := key
+  have hall := List.all_eq_true.1 hc m (by rw [List.mem_range'_1]; omega)
+  simp [hm0] at hall
+
+set_option maxRecDepth 100000 in
+theorem prime_100003 : IsPrimeNat 100003 :=
+  isPrime_of_noSmallDiv (s := 316) (by decide) (by decide) (by decide)
+
+/-- **THEOREM (`r3_100000_ge_7`, unconditional, kernel-checked).** `f1_floor_transfer` at
+    `q = 100003`, `k = 5`, `N = 100000`, `D = 5000`, `W = 12499997` gives `7 ≤ r 3 100000`.
+    This is far weaker than elementary bounds (e.g. greedy/Stanley-sequence constructions give
+    thousands); it is a non-vacuity instance of the unconditional `F_1` chain, and says nothing
+    about `C' < 2.15549`. -/
+theorem r3_100000_ge_7 : 7 ≤ r 3 100000 := by
+  have h := f1_floor_transfer (q := 100003) (k := 5) (N := 100000) (D := 5000) (W := 12499997)
+    prime_100003 (by decide) (by decide) (by decide) (by decide) (by decide)
+  have h' : 100000 * (2 * (100003 / 4)) ^ 5 ≤
+      (5 * (100003 * 100003 / 8) / 12499997 + 1) * 100003 ^ 5 * r 3 100000 := by
+    rw [Nat.mul_assoc]; exact h
+  simp only [Nat.reduceMul, Nat.reduceDiv, Nat.reducePow, Nat.reduceAdd] at h'
+  omega
+
 end RationalPotentialDiscretization
 
 #print axioms RationalPotentialDiscretization.dsq_cast
@@ -471,3 +514,5 @@ end RationalPotentialDiscretization
 #print axioms RationalPotentialDiscretization.f1_floor_transfer
 #print axioms RationalPotentialDiscretization.f1_floor_transfer_nonvacuous
 #print axioms RationalPotentialDiscretization.discretize_nonvacuous
+#print axioms RationalPotentialDiscretization.prime_100003
+#print axioms RationalPotentialDiscretization.r3_100000_ge_7
