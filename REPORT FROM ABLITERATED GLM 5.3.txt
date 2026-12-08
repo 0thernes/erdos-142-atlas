@@ -426,7 +426,7 @@ INDEX.md  MANIFEST.sha256  RELEASE_MANIFEST.sha256  HARDENING_LOG.md  e2e-result
 4. **Central conjecture** — do we make the Digital Exponent Conjecture (O-C1) the headline original contribution, clearly labelled "our synthesis", or keep the dossier literature-first and put it in an appendix?
 5. **Belief market** — include the prediction market/VOI layer, or is it too meta?
 6. **Seats** — separate per-model files with a merge protocol, or one unified voice with provenance footnotes?
-7. **Plan file** — do you want a formal plan file at `C:\Users\Alexa\.opencode\plan`, or is the conversation the plan?
+7. **Plan file** — do you want a formal plan file at `%USERPROFILE%\.opencode\plan`, or is the conversation the plan?
 
 ---
 
@@ -444,7 +444,7 @@ INDEX.md  MANIFEST.sha256  RELEASE_MANIFEST.sha256  HARDENING_LOG.md  e2e-result
 
 The full dossier is written to the allowed staging path:
 
-**`C:\Users\Alexa\.opencode\plan\erdos-142-atlas.md`**
+**`%USERPROFILE%\.opencode\plan\erdos-142-atlas.md`**
 
 It is not a summary. It contains 18 sections: statement fidelity, 2026 state of the art, the central reframe, the 20-zone atlas, 80 lenses, 60 portal domains, the inference stack, the corecursive dedupe specification, the self-awareness model, the game-theoretic seat protocol, a **100+ row findings register**, 15 research programs, the computational lab, the repo/build plan, the source spine, and the open decisions.
 

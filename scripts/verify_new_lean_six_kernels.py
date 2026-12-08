@@ -23,8 +23,8 @@ LEAN_DIR = ROOT / "lean"
 OUT_DIR = ROOT / "lab" / "sa_hierarchy"
 STATE_PATH = OUT_DIR / "six_kernel_state.json"
 OUT_PATH = OUT_DIR / "six_kernel_audit_receipt.txt"
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
-ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
+ELAN_BIN = Path(Path.home() / '.elan' / 'bin')
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 
 MODULES: dict[str, list[str]] = {

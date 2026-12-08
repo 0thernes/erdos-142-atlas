@@ -53,7 +53,7 @@ Zig 0.17.1, Safe Rust 1.94.1, C++20/BMI2 (`zig c++`), Python 3.12, CaDiCaL `--lr
 ## 4. Exact Replication Commands
 
 ```powershell
-$py = 'C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe'
+$py = '%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe'
 
 # 1. Regenerate CNF/LRAT + Lean proofs (optional; committed Lean files are self-contained)
 & $py -B lab/order64_staircase/gen_n8_lrat_lean.py z4cube h4half
@@ -68,11 +68,11 @@ cd lean; & "$env:USERPROFILE\.elan\bin\lake.exe" env lean VerifyStaircaseAxioms.
 & $py -B lab/order64_staircase/verify_six_kernels_staircase.py
 
 # 4. Run Zig 0.17.1, Safe Rust 1.94.1, and C++20/BMI2 independent verifiers
-& 'C:\tools\zig\zig.exe' build-exe -O ReleaseFast 'lab/order64_staircase/verify_order64_staircase.zig' '-femit-bin=.tmp/verify_order64_staircase.exe'
+& 'C:/tools/zig/zig.exe' build-exe -O ReleaseFast 'lab/order64_staircase/verify_order64_staircase.zig' '-femit-bin=.tmp/verify_order64_staircase.exe'
 & '.tmp\verify_order64_staircase.exe'
 & "$env:USERPROFILE\.cargo\bin\rustc.exe" -O lab/order64_staircase/verify_order64_staircase.rs -o .tmp/verify_order64_staircase_rs.exe
 & '.tmp\verify_order64_staircase_rs.exe'
-& 'C:\tools\zig\zig.exe' c++ -O3 -std=c++20 -mbmi2 -mpopcnt lab/order64_staircase/verify_order64_staircase.cpp -o .tmp/verify_order64_staircase_cpp.exe
+& 'C:/tools/zig/zig.exe' c++ -O3 -std=c++20 -mbmi2 -mpopcnt lab/order64_staircase/verify_order64_staircase.cpp -o .tmp/verify_order64_staircase_cpp.exe
 & '.tmp\verify_order64_staircase_cpp.exe'
 ```
 

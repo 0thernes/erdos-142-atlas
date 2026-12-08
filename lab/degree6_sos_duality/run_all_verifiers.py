@@ -28,19 +28,19 @@ ROOT = HERE.parents[1]
 RECEIPTS = HERE / "receipts"
 RECEIPTS.mkdir(parents=True, exist_ok=True)
 
-MOONLAB_ROOT = Path(r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\moonlab")
+MOONLAB_ROOT = Path(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'moonlab')
 MOONLAB_DLL = MOONLAB_ROOT / "build_mingw" / "libquantumsim.dll"
 MOONLAB_LIB = MOONLAB_ROOT / "build_mingw" / "libquantumsim.dll.a"
-QRNG_DIR = Path(r"C:\Users\Alexa\black-hole-simulation-lab\external\quantum_rng")
-ESHKOL_RUN = Path(r"Z:\Tools\eshkol\current\bin\eshkol-run.exe")
+QRNG_DIR = Path(Path.home() / 'black-hole-simulation-lab' / 'external' / 'quantum_rng')
+ESHKOL_RUN = Path(Path('Z:/') / 'Tools' / 'eshkol' / 'current' / 'bin' / 'eshkol-run.exe')
 
 EXTRA_BINS = [
-    r"C:\Users\Alexa\AppData\Local\Microsoft\WinGet\Links",
-    r"C:\Users\Alexa\.cargo\bin",
-    r"C:\Users\Alexa\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin",
-    r"Z:\Tools\eshkol\current\bin",
-    r"Z:\Tools\cuda-12.9-redist\bin",
-    r"Z:\Tools\LLVM-21\bin",
+    str(Path.home() / 'AppData' / 'Local' / 'Microsoft' / 'WinGet' / 'Links'),
+    str(Path.home() / '.cargo' / 'bin'),
+    str(Path.home() / 'AppData' / 'Local' / 'Microsoft' / 'WinGet' / 'Packages' / 'BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe' / 'mingw64' / 'bin'),
+    str(Path('Z:/') / 'Tools' / 'eshkol' / 'current' / 'bin'),
+    str(Path('Z:/') / 'Tools' / 'cuda-12.9-redist' / 'bin'),
+    str(Path('Z:/') / 'Tools' / 'LLVM-21' / 'bin'),
     str(MOONLAB_ROOT / "build_mingw"),
 ]
 

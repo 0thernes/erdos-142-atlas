@@ -54,7 +54,7 @@ All compiled artifacts are built exclusively inside temporary directories (`temp
 ## 4. Exact Replay Commands
 
 ```powershell
-$py = 'C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe'
+$py = '%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe'
 
 # 1. Build all 6 Lean modules + axiom auditor (zero warnings)
 Push-Location lean

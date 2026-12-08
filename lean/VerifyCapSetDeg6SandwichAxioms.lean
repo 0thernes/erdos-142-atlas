@@ -16,15 +16,20 @@ Zero-Mathlib Lean 4.35.0; standard axioms only (`propext`, `Classical.choice`, `
 zero `sorryAx`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`, zero custom axioms.
 
 Synthesizes and audits every headline theorem across all 4 links:
-- **Link 1 (`Lasserre3CapSetCert`, `Lasserre3CapSetPairs`, `Lasserre3CapSetBarrier`):**
-  Unconditional all-dimension Degree-6 nonnegative Lasserre cap-set barrier
-  `L_3^+(H_3(F_3^n)) >= 3^n / 6` for every `n : Nat`, plus exponential Ellenberg–Gijswijt
-  gap `6 * 2756^n < 3000^n` for every `n >= 22`.
+- **Link 1 (`Lasserre3CapSetCert`, `Lasserre3CapSetPairs`, `Lasserre3CapSetLinearBarrier`;
+  namespace `Lasserre3CapSetBarrier`):**
+  All-dimension Degree-6 nonnegative Lasserre feasible point `muCap3` of `FeasibleL3PlusF3`
+  with singleton mass `3^n / 6` for every `n : Nat` (exhibits a feasible point; relaxation
+  validity standard, not formalized), plus the arithmetic crossover `6 * 2756^n < 3000^n`
+  for every `n >= 22`. The exponential gap against the cap number is conditional on
+  Ellenberg–Gijswijt (Annals 185, 2017) Theorem 4 and a numeric check not in Lean.
 - **Link 2 (`Lasserre3CapSetUpper`):**
   Unconditional all-dimension (`n >= 4`, choice-free) Shear-Fourier Degree-6 upper bound
   `L_3^{SF}(H_3(F_3^n)) <= (47/200 + 99/(200 * 3^(n-2))) * 3^n <= (29/100) * 3^n`,
-  compressing the two-sided Degree-6 cap-set sandwich to `[1/6, 47/200]` (`2.67x` tighter
-  than `[1/7, 13/40]`), strictly separating Degree-6 below Order-2 localizing Lasserre
+  giving the upper Degree-6 relaxation value `47/200 + 99/(200 * 3^(n-2))` for
+  `ShearFourierFeasible`; the lower point `muCap3` (`>= 3^n / 6`) is for `FeasibleL3PlusF3`,
+  and the two predicates are linked only at `n = 4` (nestedness for `n >= 5` not formalized);
+  strictly separating Degree-6 below Order-2 localizing Lasserre
   `L_2^{loc+}(H_3(F_3^n)) >= 3^n / 3` by at least `(13/300) * 3^n`, plus direct Link 1 × Link 2
   feasibility compatibility at `n = 4`.
 - **Link 3 (`Lasserre3CapSetF33Exact`):**
@@ -51,7 +56,9 @@ open Lasserre3CapSetCert Lasserre3CapSetBarrier Lasserre3CapSetUpper Lasserre2Lo
 
 /-- **MASTER SYNTHESIS THEOREM (`capset_deg6_sandwich_and_separation_all_n_ge_4`):**
     Simultaneously links Link 1, Link 2, and `Lasserre2LocalizingCapSet` for every `n >= 4`:
-    1. `L_3^+(H_3(F_3^n)) >= 3^n / 6` (full unconditional Degree-6 primal lower barrier);
+    1. `muCap3` is `FeasibleL3PlusF3` with singleton mass `3^n / 6` (exhibits a feasible point;
+       relaxation validity standard, not formalized). It is a different predicate from
+       `ShearFourierFeasible` in item 2; the two are linked only at `n = 4`;
     2. For every Shear-Fourier Degree-6 feasible moment vector `y` on `H_3(F_3^n)` (`n >= 4`),
        `y 1 / D <= 47/200 + 99/(200 * 3^(n-2))` and `y 1 / D <= 29/100`;
     3. `L_2^{loc+}(H_3(F_3^n)) >= 3^n / 3` (full hyperedge-localizing Order-2 lower barrier);
@@ -75,7 +82,7 @@ end VerifyCapSetDeg6SandwichAxioms
 -- Master Synthesis
 #print axioms VerifyCapSetDeg6SandwichAxioms.capset_deg6_sandwich_and_separation_all_n_ge_4
 
--- Link 1: Unconditional All-Dimension Degree-6 Cap-Set Lasserre Barrier (3^n / 6)
+-- Link 1: All-Dimension Degree-6 Lasserre Feasible Point (3^n / 6); EG gap conditional, see LinearBarrier header
 #print axioms Lasserre3CapSetBarrier.lasserre3_capset_feasible_all_n
 #print axioms Lasserre3CapSetBarrier.lasserre3_capset_barrier_all_n
 #print axioms Lasserre3CapSetBarrier.lasserre3_capset_exponential_gap

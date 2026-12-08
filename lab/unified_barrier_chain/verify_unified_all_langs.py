@@ -31,15 +31,15 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
 
-RUSTC = Path(r"C:\Users\Alexa\.cargo\bin\rustc.exe")
-ZIG = Path(r"C:\Users\Alexa\AppData\Local\Microsoft\WinGet\Packages\zig.zig_Microsoft.Winget.Source_8wekyb3d8bbwe\zig-x86_64-windows-0.17.0\zig.exe")
-MINGW_BIN = Path(r"C:\Users\Alexa\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin")
+RUSTC = Path(Path.home() / '.cargo' / 'bin' / 'rustc.exe')
+ZIG = Path(Path.home() / 'AppData' / 'Local' / 'Microsoft' / 'WinGet' / 'Packages' / 'zig.zig_Microsoft.Winget.Source_8wekyb3d8bbwe' / 'zig-x86_64-windows-0.17.0' / 'zig.exe')
+MINGW_BIN = Path(Path.home() / 'AppData' / 'Local' / 'Microsoft' / 'WinGet' / 'Packages' / 'BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe' / 'mingw64' / 'bin')
 GCC = MINGW_BIN / "gcc.exe"
 GXX = MINGW_BIN / "g++.exe"
-ESHKOL_RUN = Path(r"Z:\Tools\eshkol\current\bin\eshkol-run.exe")
-CUDA_BIN = Path(r"Z:\Tools\cuda-12.9-redist\bin")
-MOONLAB_ROOT = Path(r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\moonlab")
-QRNG_ROOT = Path(r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\quantum_rng")
+ESHKOL_RUN = Path(Path('Z:/') / 'Tools' / 'eshkol' / 'current' / 'bin' / 'eshkol-run.exe')
+CUDA_BIN = Path(Path('Z:/') / 'Tools' / 'cuda-12.9-redist' / 'bin')
+MOONLAB_ROOT = Path(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'moonlab')
+QRNG_ROOT = Path(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'quantum_rng')
 
 
 def run_cmd(cmd: list[str], cwd: Path, env: dict[str, str] | None = None, timeout: int = 180) -> tuple[int, str, str]:

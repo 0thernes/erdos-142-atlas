@@ -137,7 +137,7 @@ The Lean package under [`lean/`](lean/) has **zero external dependencies** (no M
 ## 5. Exact Reproduction Commands
 
 ```powershell
-$py = 'C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe'
+$py = '%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe'
 
 # 1. Full 6-stage / 5-kernel Lean 4.35.0 certification (includes tamper rejection)
 & $py lab\neon_spectral_sos\verify_six_kernels.py

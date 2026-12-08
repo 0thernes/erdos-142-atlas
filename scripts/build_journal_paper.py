@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tarfile
 
-TECTONIC = Path(r"C:\Users\Alexa\.local\bin\tectonic.exe")
+TECTONIC = Path(Path.home() / '.local' / 'bin' / 'tectonic.exe')
 
 
 def build_paper(paper_dir: Path, pdf_stem: str) -> int:

@@ -22,5 +22,5 @@ Independent exact-arithmetic verifier and negative tamper suite accompanying [`l
 ## Replay
 
 ```powershell
-& 'C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe' lab\prime_base_saturation\verify_prime_base_saturation.py
+& '%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe' lab\prime_base_saturation\verify_prime_base_saturation.py
 ```

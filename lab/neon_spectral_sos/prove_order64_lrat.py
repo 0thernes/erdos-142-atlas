@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent.parent
-CADICAL = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe")
+CADICAL = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin' / 'cadical.exe')
 LRAT_CHECKER = REPO / "neon4-dossier" / "sat" / "lrat_checker.py"
 LRAT_DIR = ROOT / "results" / "lrat"
 OUT_JSON = ROOT / "results" / "order64_lrat_results.json"

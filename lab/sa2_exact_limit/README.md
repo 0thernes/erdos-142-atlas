@@ -19,5 +19,5 @@ Independent exact-arithmetic (`fractions.Fraction`) verification and negative ta
 ## Replay
 
 ```powershell
-& 'C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe' lab\sa2_exact_limit\verify_sa2_exact_limit.py
+& '%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe' lab\sa2_exact_limit\verify_sa2_exact_limit.py
 ```

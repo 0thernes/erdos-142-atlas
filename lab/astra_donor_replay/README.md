@@ -32,7 +32,7 @@ The two native outputs have LF-normalized SHA-256 `c29925c4641eb16eece02f12fc7a3
 From the atlas root, `python -B lab/astra_donor_replay/verify.py` rechecks all matrix entries and deletion histograms. The two native donor builds were also replayed together using the local reviewed development launcher and exact source pins. The command requires Windows PowerShell Core, a working Eshkol CPU build, and a C++17 GCC compiler on an AVX2/FMA machine. It builds the tensorcore adapter in a temporary directory, checks the donor revisions and compares all three calculations.
 
 ~~~powershell
-& 'C:/Users/Alexa/AppData/Local/Programs/Python/Python312/python.exe' -B lab/astra_donor_replay/replay_native.py `
+& '%USERPROFILE%/AppData/Local/Programs/Python/Python312/python.exe' -B lab/astra_donor_replay/replay_native.py `
     --eshkol-source 'Z:/Tools/eshkol/upstream-source' `
     --eshkol-launcher 'Z:/Tools/eshkol/_review_20261126/upstream/run-development.ps1' `
     --tensorcore-source 'Z:/[Vibe Coded (AI)]/(Tsotchke)/mirrors/tensorcore'

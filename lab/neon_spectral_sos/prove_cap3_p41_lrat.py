@@ -21,7 +21,7 @@ from pysat.card import CardEnc, EncType
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
-CADICAL = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe")
+CADICAL = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin' / 'cadical.exe')
 LRAT_CHECKER = REPO / "neon4-dossier" / "sat" / "lrat_checker.py"
 OUT_DIR = ROOT / "results" / "lrat"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

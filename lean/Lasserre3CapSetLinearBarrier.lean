@@ -2,22 +2,34 @@ import Lasserre3CapSetCert
 import Lasserre3CapSetPairs
 
 /-!
-# All-`n` Degree-6 Sum-of-Squares Cap-Set Linear Barrier (`L_3^+(H_3(F_3^n)) >= 3^n / 6`)
+# All-`n` Degree-6 Sum-of-Squares Linear Barrier of the Lasserre Relaxation on the Cap-Set Hypergraph (`L_3^+(H_3(F_3^n)) >= 3^n / 6`)
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 SPDX-License-Identifier: Apache-2.0
 
 Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, strictly standard-axiom
-Lean 4.35.0 proof of the first all-dimension Degree-6 (`r = k = 3`) Sum-of-Squares /
-Lasserre linear barrier on the cap-set 3-uniform hypergraph `H_3(F_3^n)`:
+Lean 4.35.0 proof of, to our knowledge, the first all-dimension Degree-6 (`r = k = 3`)
+Sum-of-Squares / Lasserre linear barrier on the cap-set 3-uniform hypergraph `H_3(F_3^n)`
+(priority: unverified). Terminology: "Degree-6" means Lasserre level 3 (moments up to
+degree 2 * 3 = 6), written `L_3^+`.
 
   `∀ n : Nat, FeasibleL3PlusF3 n D_cap3 (muCap3 n) ∧`
   `  6 * sumRange (pow3 n) (fun x => muCap3 n [x]) = pow3 n * D_cap3`.
 
-Combined with the Ellenberg–Gijswijt cap-set upper bound `r_3(F_3^n) <= 2.756^n`, this
-establishes an unconditional exponential Degree-6 Lasserre integrality gap exceeding
-`(1/6) * (3000 / 2756)^n > (1/6) * 1.0885^n` (strictly `> 1` for all `n >= 22`, proved
-in `lasserre3_capset_exponential_gap`).
+What Lean proves here is that `muCap3` exhibits a feasible point of `FeasibleL3PlusF3`
+with singleton mass `3^n / 6` (relaxation validity -- that `FeasibleL3PlusF3` is an upper
+relaxation of cap sets -- is standard but not formalized).
+
+The exponential gap between this relaxation value and the cap number
+`r_3(F_3^n)` is CONDITIONAL, not unconditional. It relies on:
+(a) Ellenberg–Gijswijt (Annals of Mathematics 185 (2017), 339-343, doi:10.4007/annals.2017.185.1.8)
+    Theorem 4, `|A| <= 3 * m_{floor(2n/3)}`, which is not formalized in Lean (their Corollary 5
+    gives the asymptotic form `o(2.756^n)`); and
+(b) the numeric check `3 * m_{floor(2n/3)} <= 2.756^n` for `n = 10..499`, which is not in Lean
+    and fails at `n = 1, 2, 3, 6, 9`.
+Lean itself proves only the arithmetic crossover `6 * 2756^n < 3000^n` for `n >= 22`
+(`lasserre3_capset_exponential_gap`). Under (a) and (b), the gap exceeds
+`(1/6) * (3000 / 2756)^n > (1/6) * 1.0885^n` for `22 <= n <= 499`.
 
 Architecture (100% constructive, valid for every `n : Nat`):
 1. Exact base-3 `F_3^n` vector space & affine embedding algebra (`f3Add`, `f3Neg`, `f3Sub`,
@@ -5614,7 +5626,9 @@ theorem K_total_eq_432_muCap3 {n : Nat} {I J : List Nat} (hI : ValidRow3 n I) (h
   · rw [K_total_symm n I J, unionDedup_symm I J]
     exact K_total_eq_432_muCap3_le hJ hI (by omega)
 
-/-- **HEADLINE LINK 1A — UNCONDITIONAL ALL-`n` DEGREE-6 LASSERRE (`L_3^+`) CAP-SET FEASIBILITY:**
+/-- **HEADLINE LINK 1A — ALL-`n` DEGREE-6 LASSERRE (`L_3^+`) FEASIBLE POINT:**
+    `muCap3` exhibits a feasible point of `FeasibleL3PlusF3`; relaxation validity is standard,
+    not formalized.
     For **every** dimension `n : Nat`, `muCap3 n` is a valid, strictly nonnegative, line-vanishing,
     `M_3 ⪰ 0` Degree-6 Sum-of-Squares pseudo-distribution on `H_3(F_3^n)` at `D_cap3 = 1,399,680,000`. -/
 theorem lasserre3_capset_feasible_all_n (n : Nat) : FeasibleL3PlusF3 n D_cap3 (muCap3 n) where
@@ -5665,10 +5679,13 @@ theorem lasserre3_capset_barrier_all_n (n : Nat) :
   rw [hcongr, sumRange_const, ← Int.mul_assoc, Int.mul_comm 6 (pow3 n : Int), Int.mul_assoc]
   rfl
 
-/-- **HEADLINE LINK 1C — EXPONENTIAL DEGREE-6 CAP-SET INTEGRALITY GAP (ALL `n >= 22`):**
-    For every `n >= 22`, `(3^n / 6) > 2.756^n` (sharp crossover at `n = 22`, 1 dimension earlier than `3^n / 7`),
-    establishing an unconditional exponential gap `L_3^+(H_3(F_3^n)) / r_3(F_3^n) >= (1/6) * (3000/2756)^n`
-    against the Ellenberg–Gijswijt cap-set upper bound. -/
+/-- **HEADLINE LINK 1C — ARITHMETIC CROSSOVER `6 * 2756^n < 3000^n` (ALL `n >= 22`):**
+    For every `n >= 22`, `(3^n / 6) > 2.756^n` (sharp crossover at `n = 22`, 1 dimension earlier than `3^n / 7`).
+    This theorem is pure arithmetic. Reading it as an exponential integrality gap
+    `L_3^+(H_3(F_3^n)) / r_3(F_3^n) >= (1/6) * (3000/2756)^n` is CONDITIONAL on
+    Ellenberg–Gijswijt (Annals 185, 2017) Theorem 4, `|A| <= 3 * m_{floor(2n/3)}` (not formalized;
+    Corollary 5 gives `o(2.756^n)`), and on the numeric check `3 * m_{floor(2n/3)} <= 2.756^n` for
+    `n = 10..499` (not in Lean; fails at `n = 1, 2, 3, 6, 9`). -/
 theorem lasserre3_capset_exponential_gap (n : Nat) (hn : 22 ≤ n) :
     6 * (2756 : Nat) ^ n < (3000 : Nat) ^ n := by
   have hshift : ∀ d : Nat, 6 * (2756 : Nat) ^ (22 + d) < (3000 : Nat) ^ (22 + d) := by

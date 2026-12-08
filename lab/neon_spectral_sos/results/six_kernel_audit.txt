@@ -1,5 +1,5 @@
 === NEON SPECTRAL SOS — 6-RUN / 5-INDEPENDENT-KERNEL LEAN 4.35.0 AUDIT ===
-Toolchain: C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin
+Toolchain: %USERPROFILE%\.elan\toolchains\leanprover--lean4---v4.35.0\bin
 Lean dir:  Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\lab\neon_spectral_sos\lean
 
 [STAGE 1] lake build --wfail NeonSpectralSos Challenge Solution + warningAsError check

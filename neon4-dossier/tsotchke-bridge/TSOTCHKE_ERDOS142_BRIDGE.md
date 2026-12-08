@@ -39,7 +39,7 @@
 ---
 
 ### TS-3 & TS-10: Live Compiled `tsotchke/eshkol` v1.3.6-evolve Exact-AD 1D & 2D Variational Behrend–EHPS–555tery Audits (`GA07`/`GA08`)
-- **Tooling unlocked from `(Tsotchke)`:** Native LLVM-compiled `eshkol-run.exe` (`Z:\Tools\eshkol\current\bin`) with exact higher-order automatic differentiation `(derivative ...)`:
+- **Tooling unlocked from `(Tsotchke)`:** Native LLVM-compiled `eshkol-run.exe` (`Z:/Tools/eshkol/current/bin`) with exact higher-order automatic differentiation `(derivative ...)`:
   - 1D audit: [eshkol_behrend_variational.esk](eshkol_behrend_variational.esk) $\to$ [results/eshkol_behrend_variational.txt](results/eshkol_behrend_variational.txt).
   - 2D block/continuum/$L_p$ audit (`TS-10`): [eshkol_2d_ehps_block.esk](eshkol_2d_ehps_block.esk) $\to$ [results/eshkol_2d_ehps_block.txt](results/eshkol_2d_ehps_block.txt).
 - **Verified Exact-AD Results:**

@@ -28,19 +28,19 @@ LAB_DIR = Path(__file__).resolve().parent
 RECEIPT_DIR = LAB_DIR / "receipts"
 
 MINGW_BIN = Path(
-    r"C:\Users\Alexa\AppData\Local\Microsoft\WinGet\Packages"
-    r"\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin"
+    Path.home() / 'AppData' / 'Local' / 'Microsoft' / 'WinGet' / 'Packages'
+    / 'BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe' / 'mingw64' / 'bin'
 )
-CARGO_BIN = Path(r"C:\Users\Alexa\.cargo\bin")
-WINGET_LINKS = Path(r"C:\Users\Alexa\AppData\Local\Microsoft\WinGet\Links")
-ESHKOL_RUN = Path(r"Z:\Tools\eshkol\current\bin\eshkol-run.exe")
-CUDA_BIN = Path(r"Z:\Tools\cuda-12.9-redist\bin")
-LLVM_BIN = Path(r"Z:\Tools\LLVM-21\bin")
-MOONLAB_ROOT = Path(r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\moonlab")
+CARGO_BIN = Path(Path.home() / '.cargo' / 'bin')
+WINGET_LINKS = Path(Path.home() / 'AppData' / 'Local' / 'Microsoft' / 'WinGet' / 'Links')
+ESHKOL_RUN = Path(Path('Z:/') / 'Tools' / 'eshkol' / 'current' / 'bin' / 'eshkol-run.exe')
+CUDA_BIN = Path(Path('Z:/') / 'Tools' / 'cuda-12.9-redist' / 'bin')
+LLVM_BIN = Path(Path('Z:/') / 'Tools' / 'LLVM-21' / 'bin')
+MOONLAB_ROOT = Path(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'moonlab')
 MOONLAB_INC_Q = MOONLAB_ROOT / "src" / "quantum"
 MOONLAB_INC_SRC = MOONLAB_ROOT / "src"
 MOONLAB_BUILD = MOONLAB_ROOT / "build_mingw"
-QRNG_DIR = Path(r"C:\Users\Alexa\black-hole-simulation-lab\external\quantum_rng")
+QRNG_DIR = Path(Path.home() / 'black-hole-simulation-lab' / 'external' / 'quantum_rng')
 
 
 def make_env() -> dict[str, str]:

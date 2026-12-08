@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 LEAN_DIR = ROOT / "lean"
 OUT_PATH = Path(__file__).resolve().parent / "results" / "six_kernel_unified_receipt.txt"
 AXIOMS_PATH = Path(__file__).resolve().parent / "results" / "AXIOMS.txt"
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
-ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
+ELAN_BIN = Path(Path.home() / '.elan' / 'bin')
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 
 MODULES: dict[str, list[str]] = {

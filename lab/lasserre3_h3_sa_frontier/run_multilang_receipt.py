@@ -23,7 +23,7 @@ from pathlib import Path
 
 DIR = Path(__file__).resolve().parent
 RECEIPT = DIR / "multilang_verification_receipt.json"
-ESHKOL = Path(r"Z:\Tools\eshkol\current\bin\eshkol-run.exe")
+ESHKOL = Path(Path('Z:/') / 'Tools' / 'eshkol' / 'current' / 'bin' / 'eshkol-run.exe')
 
 
 def sha256_file(p: Path) -> str:

@@ -10,7 +10,7 @@ Independent multi-language, zero-float, and 6-kernel verification laboratory for
 ## Quick Reproducibility
 
 ```powershell
-$py = "C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe"
+$py = "%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe"
 & $py -B lab\hierarchy_boundaries\run_all_verifiers.py
 & $py -B lab\hierarchy_boundaries\run_6kernel_audit.py
 & $py -B -m unittest lab.tests.test_hierarchy_boundaries -v

@@ -77,7 +77,7 @@
 
 ### `blindspot` (Hidden Assumptions & Environment Traps)
 - **H-BLD-01 (Windows bracketed path & Tectonic/PowerShell trap, closed):** PowerShell wildcards break on `[Vibe Coded (AI)]` and XeTeX/xdvipdfmx chokes on brackets in working directories. **Fix:** `paper/build_paper.py` compiles in a bracket-free `tempfile.TemporaryDirectory`, and all PowerShell commands in `README.md` use `-LiteralPath`.
-- **H-BLD-02 (Eshkol CUDA runtime DLL dependency, closed):** `eshkol-run.exe` requires `Z:\Tools\cuda-12.9-redist\bin` on `PATH` for `cudart64_12.dll`; verified live execution and captured deterministic output in `results/eshkol_audit.txt`.
+- **H-BLD-02 (Eshkol CUDA runtime DLL dependency, closed):** `eshkol-run.exe` requires `Z:/Tools/cuda-12.9-redist/bin` on `PATH` for `cudart64_12.dll`; verified live execution and captured deterministic output in `results/eshkol_audit.txt`.
 
 ---
 

@@ -11,7 +11,7 @@ import time
 from fractions import Fraction
 from pathlib import Path
 
-CADICAL = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe")
+CADICAL = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin' / 'cadical.exe')
 
 
 def sinz_at_least(vs: list[int], k: int, next_var: int, clauses: list[list[int]]) -> int:

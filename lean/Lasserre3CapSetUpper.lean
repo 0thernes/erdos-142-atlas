@@ -3,7 +3,7 @@ import Lasserre3CapSetCert
 import Lasserre3CapSetLinearBarrier
 
 /-!
-# All-`n` Degree-6 Cap-Set Shear-Fourier Upper Bound (`L_3^{SF+}(H_3(F_3^n)) <= (47/200 + 99/(200*3^{n-2})) * 3^n`)
+# All-`n` Degree-6 Cap-Set Shear-Fourier Upper Bound (`L_3^{SF}(H_3(F_3^n)) <= (47/200 + 99/(200*3^{n-2})) * 3^n`)
 # and Direct Algebraic Cross-Link with the `3^n / 6` Lower Barrier (`Link 2`)
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
@@ -18,10 +18,13 @@ axioms (`[propext, Classical.choice, Quot.sound]`).
    ```
    and hence uniformly for every `n >= 4`:
    ```
-     100 * y 1 <= 29 * D       (i.e. L_3^{SF+}(H_3(F_3^n)) <= 0.29 * 3^n, asymptotically <= 0.235 * 3^n).
+     100 * y 1 <= 29 * D       (i.e. L_3^{SF}(H_3(F_3^n)) <= 0.29 * 3^n, asymptotically <= 0.235 * 3^n).
    ```
-   This cuts the `13/40 = 0.325` asymptotic ceiling by `-27.7%`, compressing the two-sided
-   Degree-6 cap-set sandwich by `2.67x` from `[1/7, 13/40]` down to `[1/6, 47/200]`.
+   This cuts the `13/40 = 0.325` asymptotic ceiling by `-27.7%`.
+   Degree-6 relaxation values: lower point `muCap3` (`>= 3^n / 6`) for `FeasibleL3PlusF3`;
+   upper `47/200 + 99/(200 * 3^(n-2))` for `ShearFourierFeasible` (`L_3^{SF}`, `n >= 4`);
+   the two predicates are linked only at `n = 4` (`link1_muCap3_shearFourier_feasible_n4`);
+   nestedness for `n >= 5` is not formalized. (Degree-6 = Lasserre level 3.)
 2. **`lasserre3_strict_separation_from_L2_all_n_ge_4`:** For EVERY `n >= 4`, the Shear-Fourier
    Degree-6 ceiling stays strictly below the Order-2 localizing Lasserre barrier `L_2^{loc+} >= 3^{n-1}`
    by an explicit linear margin `>= (13/300) * 3^n` (asymptotically `>= (59/600) * 3^n`).
@@ -708,7 +711,7 @@ theorem M2_int_sym (y : Nat → Int) (i j : Nat) (hi : i < 4) (hj : j < 4) :
   sumRange_congr (fun t ht => by
     rw [of_decide_eq_true (checkAll2_spec (checkAll1_spec M2_basis_sym_chk t ht) i j hi hj)])
 
-/-- Degree-6 Shear-Fourier nonnegative Lasserre (`L_3^{SF+}`) feasibility on `H_3(F_3^n)` (`n >= 4`):
+/-- Degree-6 Shear-Fourier nonnegative Lasserre (`L_3^{SF}`) feasibility on `H_3(F_3^n)` (`n >= 4`):
     exact `AGL(n, 3)` orbit moments `y : Fin 17 -> Int` with `y 0 = D`, `y t >= 0`, and
     the three exact realified moment blocks `S_3(q, y) >= 0`, `M_6(q, y) >= 0`, `M_2(y) >= 0`
     at `q = 3 ^ (n - 2)`. -/
@@ -1437,8 +1440,11 @@ private theorem chk_M2_mu :
 
 /-- **HEADLINE LINK 2C — DIRECT NON-VACUITY & LINK 1 x LINK 2 COMPATIBILITY:**
     Link 1's `p = 1/6` moment vector `muCap3` (`D_cap3 = 1,399,680,000`) is strictly interior
-    `ShearFourierFeasible 4 D_cap3`, confirming zero-gap compatibility of the two-sided
-    Degree-6 cap-set sandwich `[1/6, 47/200]`. -/
+    `ShearFourierFeasible 4 D_cap3`. This links the two predicates (`FeasibleL3PlusF3` and
+    `ShearFourierFeasible`) only at `n = 4`; nestedness for `n >= 5` is not formalized,
+    so the lower point `muCap3` (`>= 3^n / 6`, for `FeasibleL3PlusF3`) and the upper
+    `47/200 + 99/(200 * 3^(n-2))` (for `ShearFourierFeasible`, `n >= 4`) are values of
+    two different Degree-6 relaxations, not two sides of one sandwich. -/
 theorem link1_muCap3_shearFourier_feasible_n4 :
     ShearFourierFeasible 4 D_cap3 muCap3OrbitSF ∧
     6 * muCap3OrbitSF 1 = (D_cap3 : Int) := by

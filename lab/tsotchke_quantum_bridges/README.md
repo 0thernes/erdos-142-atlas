@@ -7,7 +7,7 @@ directly to our Erdős #142 chained breakthroughs (Links 1–3) with explicit, n
 
 | File | Native Toolchain / Library | Receipt |
 |---|---|---|
-| [`eshkol_chained_ad_audit.esk`](eshkol_chained_ad_audit.esk) | Compiled **Eshkol v1.3.6-evolve** (`Z:\Tools\eshkol\current\bin\eshkol-run.exe` → native LLVM `a.out.exe`) | [`eshkol_audit_receipt.txt`](eshkol_audit_receipt.txt) |
+| [`eshkol_chained_ad_audit.esk`](eshkol_chained_ad_audit.esk) | Compiled **Eshkol v1.3.6-evolve** (`Z:/Tools/eshkol/current/bin/eshkol-run.exe` → native LLVM `a.out.exe`) | [`eshkol_audit_receipt.txt`](eshkol_audit_receipt.txt) |
 | [`moonlab_group_qgt_qrng.c`](moonlab_group_qgt_qrng.c) | Native **C11** (`gcc -O3 -std=c11 -Wall -Wextra -Werror`) linked directly to **Moonlab** (`libquantumsim.dll`) AND **Tsotchke Quantum RNG** (`quantum_rng.o`) | [`moonlab_qgt_qrng_receipt.txt`](moonlab_qgt_qrng_receipt.txt) |
 
 ## Key Verified Results

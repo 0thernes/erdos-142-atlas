@@ -1,5 +1,5 @@
 === 6-KERNEL INDEPENDENT AUDIT: v0.21.0 INTERLOCKED FRONTIER CHAIN ===
-Toolchain: C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin
+Toolchain: %USERPROFILE%\.elan\toolchains\leanprover--lean4---v4.35.0\bin
 Modules: 6 | Headline theorems: 40
 [0. lake build (6 modules + VerifyV021Axioms)] rc=0 (1.41s)
 [1. VerifyV021Axioms.lean] audited=40/40 forbidden=0 zero_Classical_choice=7 (3.25s)

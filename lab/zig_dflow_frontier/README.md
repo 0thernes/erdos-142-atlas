@@ -40,7 +40,7 @@ paired directly with zero-Mathlib Lean 4.35.0 formalizations
 
 ```powershell
 # 1. Zig fast self-check (witnesses + k=6 D=7..9 exact + negative controls)
-C:\tools\zig\zig.exe build-exe dflow_packed16.zig -O ReleaseFast "-mcpu=native" "-femit-bin=dflow_packed16.exe"
+C:/tools/zig/zig.exe build-exe dflow_packed16.zig -O ReleaseFast "-mcpu=native" "-femit-bin=dflow_packed16.exe"
 .\dflow_packed16.exe --fast
 
 # 2. Safe Rust independent cross-verifier (0 warnings, #![forbid(unsafe_code)])

@@ -26,7 +26,7 @@ Together with the 8 previously closed order-64 abelian groups (`Z_2^6 = 64`, `Z_
 ## Reproduction
 
 ```powershell
-$py = "C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe"
+$py = "%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe"
 & $py -u lab\order64_lrat\verify_order64_suite.py
 ```
 

@@ -55,7 +55,7 @@ The box clone moved to `/tmp/t36u/atlas` because `/workspace` hit 100% full at a
   - 16a57077 holds LTS work (another lane).
 - **Not on origin.** 19 old worktree HEADs (Nov 30–Dec 1, 1–6 commits each, likely superseded): adebb933, 4948be5c, 25e13033, 62d97463, b0818660, c7da6aa6, 199f7fc0 (temp fixture), d0ad90f7, bf2aaa0a, 7731d1f4, 7da1571d, bcca393d, 2a54d463, 2abdb587, 4e39bff5, eb2d716b, 2caea93a, 2e7c3791. The 19th, 794b2f8c (DS21), was captured by AG.
 - **Z: atlas repo (HEAD 794b2f8c).** Untracked: lab/pg3_sos_rook_chain/ (landed in v0.24.2), _tmp_bench/_tmp_p2 (excluded), and a modified SOURCES.md (superseded by main).
-- **Z:\…\ANTIGRAVITY\erdos142-formal-r2** (not C:): BlockTransfer.lean (in history at f66eba82); BlockTransferWithBoundary.lean, Check.lean and IntervalBlocks.lean (1 Dec; handled in v0.24.2 as described below).
+- **Z:/…/ANTIGRAVITY\erdos142-formal-r2** (not C:): BlockTransfer.lean (in history at f66eba82); BlockTransferWithBoundary.lean, Check.lean and IntervalBlocks.lean (1 Dec; handled in v0.24.2 as described below).
 - **ANTIGRAVITY Erdős repos** (atlas, frontier-dossier, ten-frontiers, ed7-polish, frontier-breakthrough, v021-frontier-chain): clean, nothing unpushed.
 
 ## Other repos

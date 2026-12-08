@@ -13,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-CADICAL = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe")
+CADICAL = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin' / 'cadical.exe')
 ROOT = Path(__file__).resolve().parents[2]
 TMP = ROOT / ".tmp" / "o64_gen"
 TMP.mkdir(parents=True, exist_ok=True)

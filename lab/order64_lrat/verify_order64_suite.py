@@ -33,9 +33,9 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 LEAN_DIR = REPO / "lean"
 CADICAL = Path(
-    r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe"
+    str(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin' / 'cadical.exe')
 )
-RUSTC = Path(r"C:\Users\Alexa\.cargo\bin\rustc.exe")
+RUSTC = Path(Path.home() / '.cargo' / 'bin' / 'rustc.exe')
 LRAT_VERIFIER_SRC = HERE / "lrat_verify.rs"
 LRAT_VERIFIER_BIN: Path = HERE / "lrat_verify.exe"  # overridden to temp dir in main()
 

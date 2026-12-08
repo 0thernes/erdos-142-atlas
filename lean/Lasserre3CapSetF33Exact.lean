@@ -8,14 +8,17 @@
          L_3^{SF}(H_3(F_3^3)) <= 91/10 = 9.1 < 10
        (`lasserre3_F3_3_unconstrained_upper_91_10`) using ONLY the two PSD blocks
        S0_F33 (4x4) >= 0 and M6_F33 (12x12) >= 0 with ZERO nonnegativity assumptions on
-       any orbit moment y_t (t >= 2)! Thus floor(L_3^{SF}(H_3(F_3^3))) = 9 = alpha_3(F_3^3).
+       any orbit moment y_t (t >= 2)! Lean proves an explicit 9-cap in F_3^3 and L_3^{SF} <= 91/10;
+       alpha_3(F_3^3) = 9 is Pellegrino 1970 (not formalized). The comparison with the 9-cap is
+       conditional on the hypothesis `UnconstrainedF33SF D y`.
     3. Literal, unconditional, zero-symmetry-assumption Order-2 Lasserre/SoS lower bound:
          L_2^+(H_3(F_3^3)) >= 52/5 = 10.4 > 10
        (`lasserre2_F3_3_feasible_52_5`) over ALL 379 subsets of F_3^3 of size <= 2
        (1 + 27 + 351 = 379), proved via exact finite F_3^3 Fourier Parseval inversion
        and Sylvester 3-square decompositions of Q0 (3x3) and Qa (3x3).
     4. Full-integer floor separation (`f33_full_integer_floor_separation`):
-         alpha_3(F_3^3) = 9 <= L_3^{SF}(H_3(F_3^3)) <= 91/10 < 10 < 52/5 <= L_2^+(H_3(F_3^3)).
+         9-cap <= L_3^{SF}(H_3(F_3^3)) <= 91/10 < 10 < 52/5 <= L_2^+(H_3(F_3^3)),
+       under the hypothesis `UnconstrainedF33SF D y`; alpha_3(F_3^3) = 9 is Pellegrino 1970.
 
   Zero Mathlib, zero sorry, zero custom axioms, choice-free [propext, Quot.sound].
 -/
@@ -3223,11 +3226,15 @@ theorem lasserre2_F3_3_feasible_52_5 :
 -- SECTION 4: COMBINED FULL-INTEGER FLOOR SEPARATION ON F_3^3
 -- ============================================================================
 
-/-- HEADLINE LINK 3 THEOREM: Exact Full-Integer Floor Separation on F_3^3!
-      alpha_3(F_3^3) = 9 <= L_3^{SF}(H_3(F_3^3)) <= 91/10 < 10 < 52/5 <= L_2^+(H_3(F_3^3))
-    simultaneously certifying:
+/-- HEADLINE LINK 3 THEOREM: Full-Integer Floor Separation on F_3^3.
+    Lean proves: an explicit 9-cap in F_3^3, `27 * y 1 / D <= 91/10 < 10`, and `52/5 <= L_2^+`.
+      9-cap <= L_3^{SF}(H_3(F_3^3)) <= 91/10 < 10 < 52/5 <= L_2^+(H_3(F_3^3))
+    The step "9-cap = alpha_3(F_3^3)" is Pellegrino 1970 (G. Pellegrino, Le Matematiche 25 (1970),
+    149-157), not formalized here; and the whole statement is conditional on the hypothesis
+    `UnconstrainedF33SF D y`.
+    Simultaneously certifying:
       (1) explicit 9-cap in F_3^3 (and 20-cap in F_3^4),
-      (2) pure unconstrained Degree-6 upper bound 27*y_1 / D <= 91/10 < 10 (exact floor 9!),
+      (2) pure unconstrained Degree-6 upper bound 27*y_1 / D <= 91/10 < 10,
       (3) literal zero-symmetry Order-2 Lasserre lower bound 52/5 = 10.4 > 10 (floor >= 10!). -/
 theorem f33_full_integer_floor_separation {D : Int} {y : Nat → Int}
     (hf : UnconstrainedF33SF D y) :

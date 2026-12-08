@@ -1,6 +1,6 @@
 # justfile - one-word commands for the Erdos #142 atlas.
 # Local Python is not on PATH in this workspace; override with:
-#   just py="C:\\Users\\Alexa\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" lab
+#   just py="%USERPROFILE%\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" lab
 py := "python"
 
 default:

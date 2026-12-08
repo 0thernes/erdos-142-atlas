@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 LEAN_DIR = ROOT / "lean"
 OLEAN_DIR = LEAN_DIR / ".lake" / "build" / "lib" / "lean"
 RECEIPT_DIR = Path(__file__).resolve().parent / "receipts"
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
 
 ALL_MODULES = [
     "Lasserre3CapSetCert",

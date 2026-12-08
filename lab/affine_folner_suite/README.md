@@ -18,7 +18,7 @@ Independent multi-language verification suite accompanying the Lean 4.35.0 forma
 
 ```powershell
 # Python regression & SHA-256 manifest
-& "C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe" test_suite.py
+& "%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe" test_suite.py
 
 # Safe Rust verifier (using scratch target dir to keep repo clean)
 cd rust_verifier

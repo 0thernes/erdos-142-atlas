@@ -31,7 +31,7 @@ on the asymptotic formula for $r_k(N)$ remains **OPEN**).
 ## Reproducing From Scratch
 
 ```powershell
-$py = "C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe"
+$py = "%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe"
 & $py lab\unified_barrier_chain\verify_six_kernels_unified.py
 & $py lab\unified_barrier_chain\verify_unified_all_langs.py
 ```

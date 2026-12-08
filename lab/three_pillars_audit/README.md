@@ -21,6 +21,6 @@ All `#print axioms` outputs lie strictly within `[propext, Classical.choice, Quo
 ## Reproduction
 
 ```powershell
-$py = "C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe"
+$py = "%USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe"
 & $py -u lab\three_pillars_audit\verify_five_kernels.py --force
 ```

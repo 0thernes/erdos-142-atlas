@@ -49,7 +49,7 @@
   .\scripts\local-sync.ps1
 
 .EXAMPLE
-  .\scripts\local-sync.ps1 -RepoPath 'D:\src\erdos-142-atlas' -Lean -Certs -DryRun
+  .\scripts\local-sync.ps1 -RepoPath 'D:/src/erdos-142-atlas' -Lean -Certs -DryRun
 
 .EXAMPLE
   .\scripts\local-sync.ps1 -Release v0.8.0

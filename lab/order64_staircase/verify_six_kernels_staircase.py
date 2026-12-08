@@ -31,8 +31,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 LEAN_DIR = ROOT / "lean"
 OUT_DIR = Path(__file__).resolve().parent
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
-ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
+ELAN_BIN = Path(Path.home() / '.elan' / 'bin')
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 
 # Core algebraic/proof modules exported through all 5 kernels (including leanexport -> 3 Rust kernels!)

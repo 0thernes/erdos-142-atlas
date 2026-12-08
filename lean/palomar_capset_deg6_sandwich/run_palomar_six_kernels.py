@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 PAL_DIR = Path(__file__).resolve().parent
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
 OUT_LIB = PAL_DIR / ".lake" / "build" / "lib" / "lean"
 
 MODULES = ["Challenge", "Solution", "NonVacuity", "AdversarialTests"]

@@ -1,5 +1,5 @@
 # Five-Kernel / Six-Run Independent Verification Audit (Lean 4.35.0, Zero Mathlib)
-Toolchain: C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin
+Toolchain: %USERPROFILE%\.elan\toolchains\leanprover--lean4---v4.35.0\bin
 Modules (5): Cutoff27Plateau, Cutoff52Plateau, Cutoff5_25, HeisenbergH5, SheraliAdamsBarrier
 Audited theorems: 33
 

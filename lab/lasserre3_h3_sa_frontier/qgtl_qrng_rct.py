@@ -21,7 +21,7 @@ from pathlib import Path
 
 OUT_DIR = Path(__file__).resolve().parent
 OUT_JSON = OUT_DIR / "qgtl_qrng_rct_receipt.json"
-QGTL_MIRROR = Path(r"Z:\Tools\eshkol\ecosystem-mirrors")
+QGTL_MIRROR = Path(Path('Z:/') / 'Tools' / 'eshkol' / 'ecosystem-mirrors')
 
 
 def splitmix64_stream(seed: int):

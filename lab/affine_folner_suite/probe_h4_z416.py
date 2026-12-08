@@ -8,7 +8,7 @@ from itertools import combinations
 from pathlib import Path
 from pysat.solvers import Cadical195
 
-WORK = Path(r"C:\Users\Alexa\.gemini\antigravity\brain\2646deac-2557-4797-9909-77a8c58fc778\scratch\lrat_work")
+WORK = Path(Path.home() / '.gemini' / 'antigravity' / 'brain' / '2646deac-2557-4797-9909-77a8c58fc778' / 'scratch' / 'lrat_work')
 WORK.mkdir(parents=True, exist_ok=True)
 
 

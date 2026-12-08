@@ -11,7 +11,10 @@ Imports: NONE (100% zero-import Lean 4.35.0 Core prelude only)
 Contains literal self-contained definitions and 4 target theorem propositions for the
 Degree-6 Cap-Set Sandwich & Universal Prime-Resonance 4-Link Frontier Chain:
   1. `Target_CapSet_Deg6_Exp_Gap_And_Sandwich`:
-     Unconditional exponential gap `6 * 2756^n < 3000^n` (`∀ n >= 22`), exact Link 2
+     Arithmetic crossover `6·2756^n<3000^n` (`n≥22`) and numeric sandwich constants.
+     (Pure arithmetic; the Degree-6 relaxation itself is not formalized in this target.
+     The Lean identifier is kept unchanged because it is pinned in `formalization.yaml`.)
+     Includes exact Link 2
      Shear-Fourier basis check `1 + 2(q-1) + (q-1)(q-2) = q^2`, exact shifted-polynomial
      nonpositivity lemma (`∀ q >= 9`), exact `2.67x` sandwich compression & `13/300` separation
      below Order-2 localizing Lasserre (`1/6 < 47/200 < 29/100 < 1/3`).

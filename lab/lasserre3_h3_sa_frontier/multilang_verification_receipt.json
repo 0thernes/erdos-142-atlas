@@ -7,7 +7,7 @@
     "ap_popcnt_x64.asm": "d274cb37b57189fb57668a483b7d1ac1508729a073e10d857dd46282564ded51",
     "c_asm_kap_verifier.c": "d7b50ec9b114e92ac1edb8be2daf3985b5581f8bb198e79a608f5aa93436bdce",
     "eshkol_lasserre_curves.esk": "ea4112ac4f13413cdf65b00fcac425f0191493844b6fc61e655499c745648d4b",
-    "qgtl_qrng_rct.py": "f7daa94a873002370e15cefe8a0d19f27f5eb1985c176f0e7fd00226c61062a4"
+    "qgtl_qrng_rct.py": "3845dc432183c068185f725c3b51bbc16c4745d1a518f6e7116fae0f78402537"
   },
   "toolchains": {
     "safe_rust": {

@@ -17,7 +17,7 @@ This folder holds the code, certificates and raw outputs for [the Tsotchke exper
 From the checkout root, run `python grok-dossier/tsotchke-lab/eshkol/check_grok_cert.py 17`.
 Use an installed `eshkol-run` on `PATH` or set `ESHKOL_RUN` to its executable path.
 On the Windows research machine the release executable is
-`Z:\Tools\eshkol\current\bin\eshkol-run.exe`. The Python entry point requires
+`Z:/Tools/eshkol/current/bin/eshkol-run.exe`. The Python entry point requires
 only the standard library. The checker writes its S-expression to a temporary
 directory and reads the deposited JSON and historical output in place.
 

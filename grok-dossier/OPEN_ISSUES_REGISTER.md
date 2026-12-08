@@ -11,9 +11,9 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | Part | Source | Items | Closed | Handed off | Open | Unknown | Not closed at v0.3.7 |
 |---|---|---:|---:|---:|---:|---:|---:|
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
-| B. Consolidated errata | grok-dossier/errata_status.tsv | 34 | 29 | 5 | 0 | 0 | 16 |
+| B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 777 | 389 | — | 387 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 777 | 387 | — | 389 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,8 +22,8 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 387 | The recorded question or action is outstanding in its source row. |
-| fixed | 307 | The row records a repair or a resolved defect. |
+| open | 389 | The recorded question or action is outstanding in its source row. |
+| fixed | 305 | The row records a repair or a resolved defect. |
 | accepted | 69 | The observation or result is retained under its stated evidence label. |
 | refuted | 13 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 387 findings whose source row says open, the later review records the following outcomes.
+Of the 389 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 353 |
+| No later adjudication recorded | 355 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 387 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 7.
+Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 9.
 
 ## A. Sweep items
 
@@ -97,7 +97,7 @@ Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 1
 | OI09 | gap | verified | fixed | Alex-only | Five overlapping white papers can diverge (Astra white-paper/, Neon neon4-dossier/paper/, MCode mcode-lab/WHITE_PAPER_Erdos142.md, the Opus research packet, Grok grok-dossier/WHITE_PAPER.md). No canonical paper is declared. | GR192 | Alex names a canonical paper, or a single errata file that every paper cites (docs/ERRATA.md, added this round, is a candidate index). | Alex decided (t14u): a five-paper suite with one MAIN WHITE PAPER. papers/suite/ holds P1 (canonical flagship, edition 3.0 of the Grok paper), P2 methods/verification dossier, P3 navigator, P4 atlas, P5 open problems and risk register. Other seats' papers stay as seat papers; P1 is canonical and cites docs/ERRATA.md. |
 | OI10 | dilemma | verified | fixed | Owner lanes | The .gitignore negations added in v0.3.6 (!**/results/*.log, !**/logs/*.log, !lab/out/**) exposed untracked evidence logs from other lanes in the Z: working tree. Alex chose that Grok leaves them untracked. The owner lanes committed 33 .log files themselves in the 15:14-15:16 PST commits (a71ded0..9924ab3). | git diff --name-status b959f32 7a6707f (33 added .log files) | None for Grok. |  |
 | OI11 | dilemma | verified | handed off | Other seats (Opus/MSI) | The Z: working tree carries other lanes' uncommitted edits (including Opus dossier edits). Grok commits by pathspec and never stages them. | git status on the Z: repo | Owner lanes commit or discard their own edits. | Owner lanes commit or discard their own Z: edits. Grok never stages them. At v0.4.0 the Z: tree has 17 modified and 5 untracked files from other lanes, so Z: cannot fast-forward until they commit. |
-| OI12 | concern | verified | alex-only | Alex-only | I: is read-only reference by Alex's rule (t13u). No file on I: has a modification or creation time after 2026-11-30 09:49 PST. Writes between 06:16 and 09:48 PST match Astra's 0.3.5 release (d671df9, 09:47:43 PST): release-d671df9013bc.*, RELEASE_AUDIT*, .release-history (earliest I:\White Papers\.release-history\Erdos 142 White Paper\edition-1.0-COMB041 at 06:16), the Atlas mirror and Atlas editions, and the I:\All GH Repos\erdos-142-atlas clone (09:11-09:17). Grok's recorded actions on I: are reads and copies to C:\Users\Alexa\agent-tools only. Nothing was deleted. | file-time scan of I: on the MSI (round 2) | Alex decides whether to keep or remove those release copies and tells the Astra lane about the read-only rule. | Alex keeps or removes the release copies on I:. |
+| OI12 | concern | verified | alex-only | Alex-only | I: is read-only reference by Alex's rule (t13u). No file on I: has a modification or creation time after 2026-11-30 09:49 PST. Writes between 06:16 and 09:48 PST match Astra's 0.3.5 release (d671df9, 09:47:43 PST): release-d671df9013bc.*, RELEASE_AUDIT*, .release-history (earliest I:\White Papers\.release-history\Erdos 142 White Paper\edition-1.0-COMB041 at 06:16), the Atlas mirror and Atlas editions, and the I:\All GH Repos\erdos-142-atlas clone (09:11-09:17). Grok's recorded actions on I: are reads and copies to %USERPROFILE%\agent-tools only. Nothing was deleted. | file-time scan of I: on the MSI (round 2) | Alex decides whether to keep or remove those release copies and tells the Astra lane about the read-only rule. | Alex keeps or removes the release copies on I:. |
 | OI13 | blindspot | unverified | decided | Grok | Transcript search was unavailable during the I: check, so a Grok round before the current context cannot be ruled out as the author of an I: write from file metadata alone. The timestamps match Astra's release, which makes Grok authorship unlikely but not excluded. | OI12 scan; cursor transcript search unavailable | Re-run the check when transcripts are searchable. | Decision: accepted as a residual uncertainty. File times on I: match Astra's 0.3.5 release to the minute; no Grok write is known. Recorded, not deleted. |
 | OI14 | dilemma | verified | decided | Alex-only | The path 'I:\GH REPO CHECKLIST' named in the instructions does not exist; the checklist used is I:\All GH Repos\Repo Checklist (build-standard v1.2.0, repo-template). I:\WHITE PAPERS resolves to I:\White Papers. | directory listing of I: (round 2) | Alex confirms the intended folder. | Decision (round-3 brief): the checklist folder is I:\All GH Repos\Repo Checklist; I:\WHITE PAPERS is I:\White Papers. |
 | OI15 | blindspot | verified | decided | Grok | I:\White Papers\Erdos 142 White Paper\Atlas editions holds 5,759 files (release copies) and the _old* folders hold older versions. They were inventoried, not read file by file; the standards themselves (playbook md/json/yaml, INDEX, HARDENING_LOG, CHANGELOG, LINK_STATUS, build-standard, repo-template) were read. | /workspace/erdos142/std2 copy | Read the release copies only if Alex wants a diff of editions against the repo. | Decision: accepted. The release copies on I: are outputs of the Astra lane, not standards; the standards (playbook, INDEX, HARDENING_LOG, CHANGELOG, build-standard, repo-template) were read. A file-by-file diff is done only if Alex asks. |
@@ -160,6 +160,7 @@ Re-checked against the tree at the commit named in the table. Recorded = the rel
 | E32 | 0.3.7 | fixed | Neon lane | fixed at f7ae8aa: WAVE7 and neon4-dossier outputs aligned to exact gap-free N = 1..96 log-concavity census (70..92 + 93..96) (OI30) | v0.11.0 |
 | E33 | 0.9.0 | fixed | Opus/Antigravity lane; Grok | GrokU.lean:51 restricts ap2Val to intra-AP pairs {u,v} ⊆ {a,b,c}, so GrokU.U N ≥ 4N/7 for all N and GrokU.U 17 < 17/2 is false; kernel-proved and repaired via GrokU.UFull with strict separation UFull 10 ≤ 137/27 < 40/7 ≤ U 10 in GrokThm513.lean | v0.9.0 |
 | E34 | 0.15.0 | fixed | Antigravity/Neon lane | lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean | v0.15.0 |
+| E35 | 0.24.3 | fixed | HumanLean review (credited); atlas lane edit | DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. | v0.24.3 |
 
 ## C. Conflicts
 
@@ -615,12 +616,14 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 |---|---|---|---|---|---|---|
 | NOV01 | issue | verified | open | Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A2623… | docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01) | add the gate to CI; fix the GA16 allow-window false positive |
 
-### Unattributed (shared scripts/gen_tables.py) (7)
+### Unattributed (shared scripts/gen_tables.py) (9)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
 | AST365 | gap | computer-assisted | open | A second implementation checked the 365-site ternary deletion census. Every 65-site progression-free set on this interval would omit at least five of the 64 seed sites. The unrestricted SAT retry returned INDETERMINATE. | lab/szekeres365-neighborhood/README.md; crosscheck.py; results.json; minisat365.txt; d00127a | Find a 65-site witness on the full interval or certify its exclusion. |
 | AST365D7 | gap | computer-assisted | open | Every 65-site set in [365] avoiding three-term progressions would omit at least eight of the 64 ternary seed sites. Two independent searches agreed on all 704,494,193 deletion sets of size at most seven and all 4,893,284 candidate supports. | lab/szekeres365-neighborhood/README.md; deletions.cpp; outsider_census.cpp; outsider_census.tsv; AST365; OEIS A065825 | Find a 65-site witness with at most 56 seed sites or certify the unrestricted upper bound. |
+| DS21F1 | gap | proof-checked | open | Sharpened the all-dimension Degree-6 nonnegative Lasserre feasible-point lower value (muCap3 exhibits a feasible point of FeasibleL3PlusF3; relaxation validity standard, not formalized) from 3^n / 7 to L_3^+(H_3(F_3^n)) ≥ 3^n / 6 (+16.7%)… | lean/Lasserre3CapSetCert.lean; lean/Lasserre3CapSetPairs.lean; lean/Lasserre3CapSetLinearBarrier.lean; lean/VerifyCapSetDeg6SandwichAxioms.… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Determine whether L_3^+(H_3(F_3^n))/3^n can be pushed above 1/6 or whet… |
+| DS21F2 | gap | proof-checked | open | Narrowed the asymptotic window between earlier and current Degree-6 relaxation values by exact factor 765/287 ≈ 2.666× from [1/7, 13/40] (width 51/280) down to [1/6, 47/200] (width 41/600); Degree-6 relaxation values: lower point muCap3 (≥… | lean/Lasserre3CapSetUpper.lean; lean/VerifyCapSetDeg6SandwichAxioms.lean; lean/palomar_capset_deg6_sandwich/six_kernel_receipt.txt; lab/cap… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Pin down the exact asymptotic Degree-6 cap-set constant gamma_3 ∈ [1/6,… |
 | NW11F8 | gap | computer-assisted | open | Next open bounded-difference and SDP frontiers discovered after closing Triple52 (D=52..64) and Four27 (D=27..34): (1) k=3 period-85 lower witness of weight 17 (density 17/85 = 1/5) avoids 3-APs through D=84, giving beta_3(65..84) ≥ 1/5 (n… | lab/cutoff52-64/README.md; lab/cutoff27-34/README.md; lean/SheraliAdamsBarrier.lean; arXiv:0907.2831; priority: unverified | Target beta_3(65), beta_4(35), beta_5(25) exact closure in [5/9, 3/5], and Lasserre-2/3 PSD integrality gaps on larger-RAM runs. |
 | TSFIT1 | gap | computer-assisted | open | A 3-body simulated annealer plus greedy repair (an independent Python reimplementation of the Moonlab / quantum-quake annealing pattern, not the Moonlab binary) matches the exact r3(N) at 19 of 21 lengths N=20..40; it misses N=36 and N=37… | lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json; tsotchke/REPO_MAP.md | test N=41..60; quadratize for the literal Moonlab QUBO API |
 | TSFIT2 | gap | derived | open | Lee-Yang zero scaling: the closest zero distance to the positive real axis fits min_dist ~ 1.127 N^(-0.627), R^2=0.9988, over Neon's exact partition-function rows N=4..24. The zeros approach the positive real axis; this is a finite power-l… | neon4-dossier/lab/results/probe_spinglass_fourier_games.json (P2A rows); lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json | extend the coefficient vectors to N=40+; test the exponent against 1/2 and 1 |

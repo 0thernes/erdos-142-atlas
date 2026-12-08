@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LEAN_DIR = ROOT / "lean"
 OUT_DIR = Path(__file__).resolve().parent / "receipts"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
-ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
+ELAN_BIN = Path(Path.home() / '.elan' / 'bin')
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 
 MODULES: dict[str, list[str]] = {

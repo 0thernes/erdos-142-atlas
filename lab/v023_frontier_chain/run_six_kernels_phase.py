@@ -36,8 +36,8 @@ RECEIPT_DIR = ROOT / "lab" / "v023_frontier_chain" / "receipts"
 SUMMARY_PATH = RECEIPT_DIR / "six_kernel_phase_summary.json"
 RECEIPT_TXT = RECEIPT_DIR / "six_kernel_phase_receipt.txt"
 PALOMAR_RECEIPT_TXT = PALOMAR_DIR / "six_kernel_receipt.txt"
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
-ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
+ELAN_BIN = Path(Path.home() / '.elan' / 'bin')
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

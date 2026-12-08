@@ -33,8 +33,8 @@ LEAN_DIR = ROOT / "lean"
 PALOMAR_DIR = LEAN_DIR / "palomar_critical_diagonal_v23"
 RECEIPT_DIR = ROOT / "lab" / "critical_diagonal_chain" / "receipts"
 SUMMARY_PATH = RECEIPT_DIR / "six_kernel_cd26_summary.json"
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
-ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
+ELAN_BIN = Path(Path.home() / '.elan' / 'bin')
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -43,7 +43,7 @@ EXPECTED_AXIOM_THEOREMS = 48
 
 def make_env(work_dir: Path | None = None) -> dict[str, str]:
     env = os.environ.copy()
-    extra = f"{TOOLCHAIN_BIN};{ELAN_BIN};C:\\Users\\Alexa\\.cargo\\bin;C:\\Users\\Alexa\\.local\\bin"
+    extra = f"{TOOLCHAIN_BIN};{ELAN_BIN};{Path.home() / '.cargo' / 'bin'};{Path.home() / '.local' / 'bin'}"
     env["PATH"] = f"{extra};" + env.get("PATH", "")
     if work_dir is not None:
         build_lib = work_dir / ".lake" / "build" / "lib" / "lean"

@@ -15,7 +15,7 @@ from pysat.solvers import Cadical195
 
 ROOT = Path(__file__).resolve().parent
 CERT_DIR = ROOT / "certs" / "order64"
-WORK = Path(r"C:\Users\Alexa\.gemini\antigravity\brain\2646deac-2557-4797-9909-77a8c58fc778\scratch\lrat_work")
+WORK = Path(Path.home() / '.gemini' / 'antigravity' / 'brain' / '2646deac-2557-4797-9909-77a8c58fc778' / 'scratch' / 'lrat_work')
 
 
 def win_to_wsl(p: Path) -> str:

@@ -21,7 +21,7 @@ Dual-language independent verification suite for the previously unexplored $k = 
 
 ```powershell
 # 1. Zig 0.17.1 (x86_64 inline tzcntq, -OReleaseFast, output binary to temp dir)
-C:\tools\zig\zig.exe build-exe k7_ladder_zig.zig -O ReleaseFast "-mcpu=native" "-femit-bin=$env:TEMP\k7_ladder_zig.exe"
+C:/tools/zig/zig.exe build-exe k7_ladder_zig.zig -O ReleaseFast "-mcpu=native" "-femit-bin=$env:TEMP\k7_ladder_zig.exe"
 & "$env:TEMP\k7_ladder_zig.exe"
 
 # 2. Safe Rust 1.94.1 (#![forbid(unsafe_code)], zero crates, -O -D warnings)

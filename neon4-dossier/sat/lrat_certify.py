@@ -34,7 +34,7 @@ from lrat_checker import verify_lrat
 HERE = Path(__file__).resolve().parent
 CERT_DIR = HERE / "certificates"
 RESULTS_DIR = HERE / "results"
-DEFAULT_CADICAL = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe")
+DEFAULT_CADICAL = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin' / 'cadical.exe')
 
 
 def find_cadical() -> Path:

@@ -74,7 +74,7 @@ def run_cadical_lrat(num_vars: int, clauses: list[list[int]], label: str, timeou
     """Run pysat Cadical195 (Windows) + WSL drat-trim + WSL lrat-check."""
     from pysat.solvers import Cadical195
     t0 = time.time()
-    work = Path(r"C:\Users\Alexa\.gemini\antigravity\brain\2646deac-2557-4797-9909-77a8c58fc778\scratch\lrat_work")
+    work = Path(Path.home() / '.gemini' / 'antigravity' / 'brain' / '2646deac-2557-4797-9909-77a8c58fc778' / 'scratch' / 'lrat_work')
     work.mkdir(parents=True, exist_ok=True)
     cnf_p = work / "in.cnf"
     drat_p = work / "out.drat"

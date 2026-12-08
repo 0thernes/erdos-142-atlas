@@ -3,7 +3,7 @@ ERDŐS #142 — e2e results (2026-11-29)
 
 Environment
 -----------
-Python: C:\Users\Alexa\AppData\Local\Programs\Python\Python312\python.exe (3.12)
+Python: %USERPROFILE%\AppData\Local\Programs\Python\Python312\python.exe (3.12)
 OS: Windows (win32), PowerShell
 Repo: Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142
 

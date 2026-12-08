@@ -31,8 +31,8 @@ LEAN_DIR = ROOT / "lean"
 PALOMAR_DIR = LEAN_DIR / "palomar_ag27_spectral_sos"
 RECEIPT_DIR = ROOT / "lab" / "ag27_spectral_sos" / "receipts"
 SUMMARY_PATH = RECEIPT_DIR / "six_kernel_ag27_summary.json"
-TOOLCHAIN_BIN = Path(r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin")
-ELAN_BIN = Path(r"C:\Users\Alexa\.elan\bin")
+TOOLCHAIN_BIN = Path(Path.home() / '.elan' / 'toolchains' / 'leanprover--lean4---v4.35.0' / 'bin')
+ELAN_BIN = Path(Path.home() / '.elan' / 'bin')
 LAKE = str(TOOLCHAIN_BIN / "lake.exe")
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}

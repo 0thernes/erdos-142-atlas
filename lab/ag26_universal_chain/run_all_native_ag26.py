@@ -19,11 +19,11 @@ ROOT = LAB.parent.parent
 RECEIPTS = LAB / "receipts"
 RECEIPTS.mkdir(parents=True, exist_ok=True)
 
-ESHKOL_RUN = r"Z:\Tools\eshkol\current\bin\eshkol-run.exe"
-MOONLAB_INC = r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\moonlab\src\quantum"
-MOONLAB_DLL = r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\moonlab\build_mingw\libquantumsim.dll"
-QRNG_INC = r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\quantum_rng\src\quantum_rng"
-QRNG_OBJ = r"Z:\[Vibe Coded (AI)]\(Tsotchke)\mirrors\quantum_rng\build\quantum_rng.o"
+ESHKOL_RUN = str(Path('Z:/') / 'Tools' / 'eshkol' / 'current' / 'bin' / 'eshkol-run.exe')
+MOONLAB_INC = str(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'moonlab' / 'src' / 'quantum')
+MOONLAB_DLL = str(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'moonlab' / 'build_mingw' / 'libquantumsim.dll')
+QRNG_INC = str(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'quantum_rng' / 'src' / 'quantum_rng')
+QRNG_OBJ = str(Path('Z:/') / '[Vibe Coded (AI)]' / '(Tsotchke)' / 'mirrors' / 'quantum_rng' / 'build' / 'quantum_rng.o')
 
 
 def run_step(label: str, cmd: list[str], cwd: Path, env: dict | None = None) -> str:
