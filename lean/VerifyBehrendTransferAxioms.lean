@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: Apache-2.0
-import BehrendTransferHypotheses
+import ProductPotentialTransfer
 
 /-!
 # VerifyBehrendTransferAxioms.lean — axiom audit for the tower → `r_3(N)` transfer chain
@@ -30,3 +30,7 @@ See `BEHREND_TRANSFER_STATEMENT_FIDELITY.md` for exact statements and the open h
 #print axioms BehrendTransferHypotheses.tower_transfer_conditional
 #print axioms BehrendTransferHypotheses.behrend_grid_family
 #print axioms BehrendTransferHypotheses.behrend_green_wolf_route
+-- k-fold products and the block-dimension conditional
+#print axioms ProductPotentialTransfer.product_potential
+#print axioms ProductPotentialTransfer.block_transfer_conditional
+#print axioms ProductPotentialTransfer.behrend_block_family

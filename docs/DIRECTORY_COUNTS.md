@@ -9,7 +9,7 @@ the diagram shows the structure and this table shows the size.
 | Directory | Tracked files |
 |---|---:|
 | lab | 1180 |
-| lean | 555 |
+| lean | 556 |
 | research_notes | 343 |
 | papers | 325 |
 | erdos142-opus-computation | 304 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **3749** |
+| **total** | **3750** |

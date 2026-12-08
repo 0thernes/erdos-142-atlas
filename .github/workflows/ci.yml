@@ -471,6 +471,7 @@ jobs:
           lake env leanchecker GreenWolfFiniteTransfer
           lake env leanchecker PotentialWindowTransfer
           lake env leanchecker BehrendTransferHypotheses
+          lake env leanchecker ProductPotentialTransfer
           lake env lean -DwarningAsError=true VerifyBehrendTransferAxioms.lean
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean

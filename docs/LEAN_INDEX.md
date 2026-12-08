@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 568 |
+| `.lean` files indexed | 569 |
 | Lake projects | 21 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 12558 |
+| `theorem` + `lemma` declarations | 12569 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -44,7 +44,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 382 | 9869 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 383 | 9880 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
 | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
 | `lean/palomar_capset_degree6` | `leanprover/lean4:v4.35.0` | no | 5 | 36 | 0 |
@@ -419,6 +419,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/PSDSeparationTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib PSDSeparationTheory) |
 | `lean/PotentialWindowTransfer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib PotentialWindowTransfer) |
 | `lean/PrimeBaseSaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib PrimeBaseSaturation) |
+| `lean/ProductPotentialTransfer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib ProductPotentialTransfer) |
 | `lean/ProgressionClauses.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib ProgressionClauses) |
 | `lean/Q8ExactThresholdCert.lean` | `lean` | `leanprover/lean4:v4.35.0` | 27 | 0 | no | lake target (lean_lib Q8ExactThresholdCert) |
 | `lean/RookFolnerExactExt.lean` | `lean` | `leanprover/lean4:v4.35.0` | 65 | 0 | no | lake target (lean_lib RookFolnerExactExt) |
@@ -792,6 +793,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 568 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 569 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
