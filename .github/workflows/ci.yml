@@ -538,6 +538,8 @@ jobs:
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean
           if lake env lean NegativeTamperTest.lean; then echo "ERROR: root tamper test unexpectedly passed"; exit 1; else echo "OK: root NegativeTamperTest rejected as required"; fi
           if lake env lean NegativeTamperNeon4.lean; then echo "ERROR: Neon4 tamper test unexpectedly passed"; exit 1; else echo "OK: NegativeTamperNeon4 rejected as required"; fi
+          # Erdos142Patched (the open conjecture, one sorry) is not a defaultTarget; build it so the audit below can import it.
+          lake build Erdos142Patched
           lake env lean -DwarningAsError=true VerifyAxioms.lean > "$RUNNER_TEMP/formula-axioms.txt"
           diff -u ../lab/out/lean_axioms.log "$RUNNER_TEMP/formula-axioms.txt"
       - name: Check frontier theorems, axiom reports and a false walk claim
