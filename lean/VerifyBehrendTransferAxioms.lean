@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: Apache-2.0
 import ProductPotentialTransfer
 import RationalPotentialDiscretization
+import ThinnedTowerPotential
 
 /-!
 # VerifyBehrendTransferAxioms.lean — axiom audit for the tower → `r_3(N)` transfer chain
@@ -48,3 +49,14 @@ See `BEHREND_TRANSFER_STATEMENT_FIDELITY.md` for exact statements and the open h
 #print axioms RationalPotentialDiscretization.discretize_nonvacuous
 #print axioms RationalPotentialDiscretization.prime_100003
 #print axioms RationalPotentialDiscretization.r3_100000_ge_7
+#print axioms ThinnedTowerPotential.ethin_pot_ineq
+#print axioms ThinnedTowerPotential.ethin_potential
+#print axioms ThinnedTowerPotential.ethin_isBlock
+#print axioms ThinnedTowerPotential.thinGrid_in
+#print axioms ThinnedTowerPotential.ethin_block_family
+#print axioms ThinnedTowerPotential.discBound_five
+#print axioms ThinnedTowerPotential.ethin_floor_transfer
+#print axioms ThinnedTowerPotential.prime_10000000019
+#print axioms ThinnedTowerPotential.thinL_value
+#print axioms ThinnedTowerPotential.r3_ten_pow_ten_ge_20
+#print axioms ThinnedTowerPotential.ethin_nonvacuous

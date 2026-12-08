@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 639 |
+| `.lean` files indexed | 640 |
 | Lake projects | 22 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 14057 |
+| `theorem` + `lemma` declarations | 14094 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -44,7 +44,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 439 | 10847 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 440 | 10884 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
 | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
 | `lean/palomar_capset_deg6_sandwich` | `leanprover/lean4:v4.35.0` | no | 5 | 40 | 0 |
@@ -534,6 +534,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/SubKrawtchoukH4Loc.lean` | `lean` | `leanprover/lean4:v4.35.0` | 43 | 0 | no | lake target (lean_lib SubKrawtchoukH4Loc) |
 | `lean/SubKrawtchoukUniversalLoc.lean` | `lean` | `leanprover/lean4:v4.35.0` | 30 | 0 | no | lake target (lean_lib SubKrawtchoukUniversalLoc) |
 | `lean/Szekeres.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Szekeres) |
+| `lean/ThinnedTowerPotential.lean` | `lean` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib ThinnedTowerPotential) |
 | `lean/TiltedReducibleTower.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib TiltedReducibleTower) |
 | `lean/TiltedTowerCertData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib TiltedTowerCertData) |
 | `lean/TiltedTowerShardHi0.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib TiltedTowerShardHi0) |
@@ -865,6 +866,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 639 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 640 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

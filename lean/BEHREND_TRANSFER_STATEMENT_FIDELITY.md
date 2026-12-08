@@ -51,10 +51,19 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
 | `RationalPotentialDiscretization.f1_floor_transfer_nonvacuous` | Instance `q=7,k=1,N=2,D=2,W=1` | NonVacuity |
 | `RationalPotentialDiscretization.discretize_nonvacuous` | `rational_potential_discretizes` applied to `F_1` at `q = 8`, `|S| = 4` | NonVacuity |
 | `RationalPotentialDiscretization.r3_100000_ge_7` | Unconditional: `7 ≤ r 3 100000` (`f1_floor_transfer` at `q = 100003` (prime by trial division, `prime_100003`), `k = 5`, `D = 5000`, `W = 12499997`). Far weaker than elementary bounds; a concrete instance only, not evidence for `C′ < 2.15549` | NonVacuity |
+| `ThinnedTowerPotential.ethin_pot_ineq` | On `E_th = E(2/5) ∩ {s < 1/4 ⇒ ⟨u⟩ ≤ 1/5} ∩ {s ≥ 1/4 ⇒ s ≥ 3/10}`: `x, y, z ∈ E_th`, `Cong3AP x y z` ⇒ `2 f(y) + ‖x−z‖² ≤ f(x) + f(z)` for the explicit piecewise rational `f = ethinPot` (`s < 1/4`: `2⟨u⟩² + 2s² − ⟨u⟩/3 − 287s/20 + 321/80`; `s ≥ 1/4`: `2u² + 2s² − u − 101s/60 + 127/240`) | ER §6 (H-base, thinned 2-dim block) |
+| `ThinnedTowerPotential.ethin_potential` | **(H-base for the thinned base block, unconditional.)** `HasPotential 2 EThin 5 ethinPot` | ER §6 |
+| `ThinnedTowerPotential.ethin_isBlock` | `IsBlock 1 EThin` (sub-block of `EBlock_isBlock` at `γ = 2/5`) | ER Def. 3.1 |
+| `ThinnedTowerPotential.thinGrid_in` | Explicit lattice list `thinGrid q` (three rectangles, one per piece of `E_th`, empty for `q ≤ 40`): every `v ∈ thinGrid q` has `v/q ∈ E_th`; `thinGrid_nodup`, `thinGrid_grid`, `thinGrid_length : |thinGrid q| = thinL q = ⌊q/10⌋⌊q/4⌋ + ⌊q/20⌋⌊q/4⌋ + ⌊q/8⌋⌊q/3⌋` (`q > 40`) | H-count (weak) |
+| `ThinnedTowerPotential.ethin_block_family` | `BlockPotentialFamily 2 thinL (q ↦ ⌊5q²⌋) 1`, unconditional | — |
+| `ThinnedTowerPotential.ethin_floor_transfer` | Unconditional: `q` prime `> N`, `1 ≤ D`, `1 ≤ W`, `2W + k ≤ D²`, `N(2D−1)^{2k} < q^{2k}` ⇒ `N·(thinL q)^k ≤ (k(5q²)/W + 1)·(q^{2k}·r 3 N)` | ER Prop. 6.2, finite form |
+| `ThinnedTowerPotential.prime_10000000019` | `10000000019` is prime (binary-split kernel trial division up to `100000`, `decide`, no `native_decide`) | — |
+| `ThinnedTowerPotential.r3_ten_pow_ten_ge_20` | Unconditional: `20 ≤ r 3 (10^10)` (`q = 10000000019`, `k = 3`, `D = 107721735`, `W = 5801986095705111`). Far weaker than elementary bounds (base-3 digit sets give about `2·10^6`); a concrete instance of the `d = 2` chain only, not evidence for `C′ < 2.15549` and not a Behrend-type `2.355` bound | NonVacuity |
+| `ThinnedTowerPotential.ethin_nonvacuous` | At `q = 41`: `|thinGrid 41| = 125`, `[0,0]/41 ∈ E_th`, and the potential inequality is instantiated | NonVacuity |
 
 ## Stated hypotheses (NOT proved; never assumed as axioms)
 
-1. **(H-count / H-disc).** Status after `RationalPotentialDiscretization.lean`:
+1. **(H-count / H-disc / H-base).** Status after `RationalPotentialDiscretization.lean` and `ThinnedTowerPotential.lean`:
    - **H-disc is discharged in general** (`rational_potential_discretizes`): any set with a
      rational potential `HasPotential d R M f` yields an integer grid potential with slack
      `1` and bound `K q = ⌊q² M⌋`, for every `q`. No assumption on `d` or on the shape of `R`.
@@ -62,15 +71,29 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
      `BlockPotentialFamily 1 (q ↦ 2⌊q/4⌋) (q ↦ ⌊q²/8⌋) 1`. Its density is `1/2`, the
      Behrend density, so this recovers only a Behrend-type exponent (`2√(2 ln 2) ≈ 2.355`).
      It is not evidence for `C′ < 2.15549`.
-   - **Still open, CONDITIONAL (H-base):** rational potentials on the tower floors of
-     dimension `≥ 2`. `multispecies_potential_step` / `tilted_potential_preservation` take
-     `HasPotential` on the previous floors as premises, and they produce potentials only on
-     the *thinned* lifts `tiltedLiftThinned`, not on `msTowerB/G/F` themselves. The atlas
-     has no `HasPotential` for the 2-dimensional base block `EBlock (2/5)` or a thinned
-     version of it, so the potential chain has no proved base case above `d = 1`.
-   - **Still open, CONDITIONAL (H-count, d ≥ 2):** explicit lattice lists for a thinned floor
-     `T_d` with `L q ≥ q^d · vol(T_d) − O(q^{d−1})`, and `vol` of the thinned floors tending to
-     the unthinned volume as `g, η → 0`.
+   - **H-base for the thinned 2-dimensional base block is discharged**
+     (`ThinnedTowerPotential.ethin_potential`): `HasPotential 2 EThin 5 ethinPot` with thinning
+     `g = 1/20` (high zone `s ≥ 3/10`) and `η = 1/20` (low zone `⟨u⟩ ≤ 1/5`), and
+     `IsBlock 1 EThin`. The parameters came from a continuum cutting-plane LP
+     (scratch scripts outside the repo, not part of the proof); the inequality itself is kernel-checked over
+     all 27 zone triples × 9 wrap patterns.
+   - **Still open, CONDITIONAL (H-base, higher floors):** potentials on the thinned tower floors
+     of dimension `> 2` built on `E_th`. `multispecies_potential_step` /
+     `tilted_potential_preservation` take `HasPotential` on the previous floors as premises; no
+     thinned tower over `E_th` is defined or proved yet.
+   - **Numerical only (unthinned obstruction, not proved):** grid LPs for the unthinned
+     `E(2/5)` give an optimal `max h / q²` growing with `q` (≈ 2.7, 5.4, 7.5, 10.2 at
+     `q = 15, 31, 45, 61`), so no bounded potential is expected on the unthinned block. No Lean
+     obstruction proof exists.
+   - **H-count, d = 2, weak form proved:** `thinGrid` gives `thinL q ≈ 0.079 q²` points, while
+     `vol E_th = 203/800 = 0.25375`. **Still open, CONDITIONAL (H-count, sharp):** lattice lists
+     with `L q ≥ q^d · vol(T_d) − O(q^{d−1})`, and `vol` of the thinned floors tending to the
+     unthinned volume as `g, η → 0`.
+   - **Honest comparison.** The proved `d = 2` instance `20 ≤ r 3 (10^10)` is far below trivial
+     bounds. Even with sharp counts and H-asymp, the fixed block `E_th` alone would give
+     `C′ = 2√(ln(1/vol E_th)) = 2√(ln(800/203)) ≈ 2.342` (arithmetic, not kernel-checked): just
+     below Behrend's `2.355`, far from `2.15549`. The unthinned `E(2/5)` would give `≈ 2.221`.
+     Reaching `2.15549` needs the full tower (H-base on all floors, H-spec, H-asymp).
    Once some fixed `d` has both a `HasPotential` and such lists,
    `rational_potential_block_family` gives `BlockPotentialFamily d L (q ↦ ⌊q²M⌋) 1` and
    `rational_potential_transfer` gives the finite inequality, with no further rounding work.

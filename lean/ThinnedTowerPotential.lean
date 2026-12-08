@@ -387,6 +387,17 @@ theorem r3_ten_pow_ten_ge_20 : 20 ≤ r 3 10000000000 := by
   simp only [Nat.reduceMul, Nat.reduceDiv, Nat.reducePow, Nat.reduceAdd] at h'
   omega
 
+/-- Non-vacuity: at `q = 41` the explicit list is non-empty (125 grid points), its first point
+    lies in `E_th`, and the potential inequality is instantiated on a genuine triple. -/
+theorem ethin_nonvacuous :
+    (thinGrid 41).length = 125 ∧ EThin (gridPt 41 2 [0, 0]) ∧
+      2 * ethinPot (gridPt 41 2 [0, 0]) + normSq (gridPt 41 2 [0, 0]) (gridPt 41 2 [0, 0]) ≤
+        ethinPot (gridPt 41 2 [0, 0]) + ethinPot (gridPt 41 2 [0, 0]) := by
+  have hm : [0, 0] ∈ thinGrid 41 := by decide
+  have he := thinGrid_in [0, 0] hm
+  refine ⟨by rw [thinGrid_length]; decide, he, ethin_potential.pot_ineq _ _ _ he he he ?_⟩
+  intro i; unfold Cong3AP1; left; grind
+
 end ThinnedTowerPotential
 #print axioms ThinnedTowerPotential.ethin_pot_ineq
 #print axioms ThinnedTowerPotential.ethin_potential
@@ -397,3 +408,4 @@ end ThinnedTowerPotential
 #print axioms ThinnedTowerPotential.ethin_floor_transfer
 #print axioms ThinnedTowerPotential.prime_10000000019
 #print axioms ThinnedTowerPotential.r3_ten_pow_ten_ge_20
+#print axioms ThinnedTowerPotential.ethin_nonvacuous

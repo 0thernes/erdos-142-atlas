@@ -527,6 +527,7 @@ jobs:
           lake env leanchecker BehrendTransferHypotheses
           lake env leanchecker ProductPotentialTransfer
           lake env leanchecker RationalPotentialDiscretization
+          lake env leanchecker ThinnedTowerPotential
           lake env lean -DwarningAsError=true VerifyBehrendTransferAxioms.lean
           lake env lean VerifyV022UnifiedAxioms.lean
           lake env lean VerifyV023UnifiedAxioms.lean

@@ -441,6 +441,7 @@ lean/SubKrawtchoukCapAndH3Loc.lean	lean	leanprover/lean4:v4.35.0	no	30	0	0	no	ye
 lean/SubKrawtchoukH4Loc.lean	lean	leanprover/lean4:v4.35.0	no	43	0	0	no	yes
 lean/SubKrawtchoukUniversalLoc.lean	lean	leanprover/lean4:v4.35.0	no	30	0	0	no	yes
 lean/Szekeres.lean	lean	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
+lean/ThinnedTowerPotential.lean	lean	leanprover/lean4:v4.35.0	no	37	0	0	no	yes
 lean/TiltedReducibleTower.lean	lean	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
 lean/TiltedTowerCertData.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/TiltedTowerShardHi0.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
