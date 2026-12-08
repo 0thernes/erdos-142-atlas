@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: Apache-2.0
 import ProductPotentialTransfer
+import RationalPotentialDiscretization
 
 /-!
 # VerifyBehrendTransferAxioms.lean — axiom audit for the tower → `r_3(N)` transfer chain
@@ -34,3 +35,14 @@ See `BEHREND_TRANSFER_STATEMENT_FIDELITY.md` for exact statements and the open h
 #print axioms ProductPotentialTransfer.product_potential
 #print axioms ProductPotentialTransfer.block_transfer_conditional
 #print axioms ProductPotentialTransfer.behrend_block_family
+-- Rounding rational potentials to grid potentials (H-disc) and the base species F_1
+#print axioms RationalPotentialDiscretization.dsq_cast
+#print axioms RationalPotentialDiscretization.cong_gridPt
+#print axioms RationalPotentialDiscretization.rational_potential_discretizes
+#print axioms RationalPotentialDiscretization.rational_potential_block_family
+#print axioms RationalPotentialDiscretization.rational_potential_transfer
+#print axioms RationalPotentialDiscretization.f1_potential
+#print axioms RationalPotentialDiscretization.f1_block_family
+#print axioms RationalPotentialDiscretization.f1_floor_transfer
+#print axioms RationalPotentialDiscretization.f1_floor_transfer_nonvacuous
+#print axioms RationalPotentialDiscretization.discretize_nonvacuous

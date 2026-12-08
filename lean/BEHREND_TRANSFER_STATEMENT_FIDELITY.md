@@ -40,19 +40,39 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
 | `ProductPotentialTransfer.product_potential` | `S ⊆ (ℤ/qℤ)^d` duplicate-free with discrete potential (slack `s`, bound `K`) ⇒ `S^k ⊆ (ℤ/qℤ)^{kd}` duplicate-free, `|S^k| = |S|^k`, summed potential with slack `k s`, bound `k K` | ER Prop. 6.2 ¶1 (k-fold product) |
 | `ProductPotentialTransfer.block_transfer_conditional` | **Conditional on `BlockPotentialFamily d L K s`** (one fixed block dimension `d`): `2W + k s ≤ D²`, `N(2D−1)^{kd} < q^{kd}`, `q` prime `> N` ⇒ `N·(L q)^k ≤ (k K(q)/W + 1)·(q^{kd}·r 3 N)` | ER Prop. 6.2, finite form |
 | `ProductPotentialTransfer.behrend_block_family` | `BlockPotentialFamily 1` holds for the 1-dimensional Behrend digit block | NonVacuity |
+| `RationalPotentialDiscretization.cong_gridPt` | Grid vectors `x,y,z ∈ [0,q)^n` with `x + z ≡ 2y (mod q)` coordinatewise ⇒ `Cong3AP (x/q) (y/q) (z/q)` | discretization |
+| `RationalPotentialDiscretization.dsq_cast` | `dsq x z = q² · normSq (x/q) (z/q)` exactly (in `ℚ`) | discretization |
+| `RationalPotentialDiscretization.rational_potential_discretizes` | **(H-disc, general.)** `HasPotential d R M f`, `q ≥ 1`, `S` grid vectors with `v/q ∈ R` ⇒ `HasDiscretePotential q 1 ⌊q²M⌋ S (v ↦ ⌊q² f(v/q)⌋)` | ER Prop. 6.2 (rounding `h ≈ q² f(v/q)`) |
+| `RationalPotentialDiscretization.rational_potential_block_family` | `HasPotential d R M f` + explicit lattice lists with `L q ≤ |S|`, `v/q ∈ R` (every prime `q`) ⇒ `BlockPotentialFamily d L (q ↦ ⌊q²M⌋) 1` | — |
+| `RationalPotentialDiscretization.rational_potential_transfer` | Same hypotheses, `q` prime `> N`, `2W + k ≤ D²`, `N(2D−1)^{kd} < q^{kd}` ⇒ `N·(L q)^k ≤ (k⌊q²M⌋/W + 1)·(q^{kd}·r 3 N)` | ER Prop. 6.2, finite form |
+| `RationalPotentialDiscretization.f1_potential` | `HasPotential 1 F1Set (1/8) (u ↦ 2⟨u⟩²)` for the tower's base species `F_1 = {u ∈ [0,1) : ⟨u⟩ < 1/4}` | ER §6 base case |
+| `RationalPotentialDiscretization.f1_block_family` | `BlockPotentialFamily 1 (q ↦ 2⌊q/4⌋) (q ↦ ⌊q²/8⌋) 1`, unconditional (`vol F_1 = 1/2`, count error `≤ 2`) | — |
+| `RationalPotentialDiscretization.f1_floor_transfer` | Unconditional: `q` prime `> N`, `1 ≤ D`, `1 ≤ W`, `2W + k ≤ D²`, `N(2D−1)^k < q^k` ⇒ `N·(2⌊q/4⌋)^k ≤ (k⌊q²/8⌋/W + 1)·(q^k·r 3 N)` | Behrend-type (density 1/2) |
+| `RationalPotentialDiscretization.f1_floor_transfer_nonvacuous` | Instance `q=7,k=1,N=2,D=2,W=1` | NonVacuity |
+| `RationalPotentialDiscretization.discretize_nonvacuous` | `rational_potential_discretizes` applied to `F_1` at `q = 8`, `|S| = 4` | NonVacuity |
 
 ## Stated hypotheses (NOT proved; never assumed as axioms)
 
-1. **(H-count / H-disc).** The multi-species tower floors `msTowerB/G/F n`
-   (`MultiSpeciesReducibleTower.lean`) with their rational potentials
-   (`multispecies_potential_step`, `HasPotential`) give grid families satisfying
-   `GridPotentialFamily L K s` with `L q n ≥ q^n · ρ^(n − o(n))` for `ρ = 0.559472`,
-   `K q n = O(n q²)`, and bounded slack `s`. This needs (a) a lattice-point count of the
-   floors at resolution `q` (a volume lower bound) and (b) rounding the rational
-   potentials to integers `h ≈ q² f(v/q)`. Neither (a) nor (b) is formalized. The
-   k-fold product step *is* proved (`product_potential`), so it suffices to establish
-   `BlockPotentialFamily d L K s` for one fixed tower dimension `d`, with
-   `L q ≥ q^d · vol(T_d) − O(q^{d−1})`, `K q = O(q²)`, and bounded `s`.
+1. **(H-count / H-disc).** Status after `RationalPotentialDiscretization.lean`:
+   - **H-disc is discharged in general** (`rational_potential_discretizes`): any set with a
+     rational potential `HasPotential d R M f` yields an integer grid potential with slack
+     `1` and bound `K q = ⌊q² M⌋`, for every `q`. No assumption on `d` or on the shape of `R`.
+   - **d = 1 is fully unconditional** (`f1_block_family`): the base species `F_1` gives
+     `BlockPotentialFamily 1 (q ↦ 2⌊q/4⌋) (q ↦ ⌊q²/8⌋) 1`. Its density is `1/2`, the
+     Behrend density, so this recovers only a Behrend-type exponent (`2√(2 ln 2) ≈ 2.355`).
+     It is not evidence for `C′ < 2.15549`.
+   - **Still open, CONDITIONAL (H-base):** rational potentials on the tower floors of
+     dimension `≥ 2`. `multispecies_potential_step` / `tilted_potential_preservation` take
+     `HasPotential` on the previous floors as premises, and they produce potentials only on
+     the *thinned* lifts `tiltedLiftThinned`, not on `msTowerB/G/F` themselves. The atlas
+     has no `HasPotential` for the 2-dimensional base block `EBlock (2/5)` or a thinned
+     version of it, so the potential chain has no proved base case above `d = 1`.
+   - **Still open, CONDITIONAL (H-count, d ≥ 2):** explicit lattice lists for a thinned floor
+     `T_d` with `L q ≥ q^d · vol(T_d) − O(q^{d−1})`, and `vol` of the thinned floors tending to
+     the unthinned volume as `g, η → 0`.
+   Once some fixed `d` has both a `HasPotential` and such lists,
+   `rational_potential_block_family` gives `BlockPotentialFamily d L (q ↦ ⌊q²M⌋) 1` and
+   `rational_potential_transfer` gives the finite inequality, with no further rounding work.
 2. **(H-spec).** The spectral enclosure certified in `MultiSpeciesReducibleTower`
    implies `vol(T_d)^(1/d) → r_∞ ≥ 0.559472`. Not formalized.
 3. **(H-asymp).** Choosing `D ≈ q N^(−1/n)/2`, `W ≈ D²/2`, `K ≈ c n q²` gives
