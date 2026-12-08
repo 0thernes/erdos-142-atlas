@@ -11,7 +11,9 @@
 
 | File | What it does | Status |
 |---|---|---|
-| `Erdos142Patched.lean` | A proposed formula grammar for fixed `k ≥ 3`. Every equivalent candidate is eventually positive. | One `sorry` marks the general open formula conjecture. The three-term case specializes that same assumption. |
+| `Erdos142Core.lean` | The definitions of the patched statement (`APFreeList`, `r`, `RelOne`, `Formula`) and every proved lemma about them. | **proof-checked.** No `sorry`; modules that need `r` import this file, so their exports carry no `sorryAx`. |
+| `Erdos142Patched.lean` | The open formula conjecture for fixed `k ≥ 3`, stated over the grammar in `Erdos142Core.lean`. | One `sorry` marks the open conjecture; the three-term case specializes it. Only `VerifyAxioms.lean` imports this file. |
+| `Szekeres.lean` | The base-3 set with digits 0 and 1 is free of three-term progressions for every `n`, so $r_3((3^n+1)/2)\ge 2^n$. | **proof-checked**, general `n` (Erdős and Turán 1936, attributed to Szekeres). |
 | `IntervalMaximum.lean` | The recurrence computes exactly the largest size of a progression-free subset of $[0,N)$ for every $k\ge1$. | Lean proves attainment and the upper bound over all admissible subsets, independently of the formula conjecture. |
 | `IntervalLaws.lean` | Enlarging the interval can add at most its increase in length. The maximum is monotone in interval length and in the forbidden progression length for $k\ge1$, and equals $N$ when $N<k$. | **proof-checked.** All five statements have axiom reports in `VerifyFiniteAxioms.lean`. |
 | `G2SequentialCounter.lean` | The ordered G2 cardinality clauses project to at least $t$ selected sites for $1\le t\le n$. Paired with the AP clauses they characterize progression-free inputs meeting that threshold. | Kernel-checked. The finite replay compares the auxiliary numbering, signed rows and 312 archived CNF hashes. |
@@ -26,6 +28,6 @@ The finite checks are deliberately finite. `period52_free_51` says the *witness 
 
 ## Scope and labels
 
-- In `Erdos142Patched.lean`, the positivity and zero-candidate lemmas are proved independently of the open formula conjecture. Run `lake env lean VerifyAxioms.lean` to inspect each dependency.
+- In `Erdos142Core.lean`, the positivity and zero-candidate lemmas are proved independently of the open formula conjecture. Run `lake env lean VerifyAxioms.lean` to inspect each dependency.
 - `FiniteFrontier.lean`: **proof-checked finite facts**. `decide` proofs depend on `propext`; the two count theorems depend on no axiom.
 - The asymptotic formula, order of magnitude, exponent limit and D=52 exact value remain open.

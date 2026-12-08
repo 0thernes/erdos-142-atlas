@@ -1,4 +1,4 @@
-import Erdos142Patched
+import Erdos142Core
 
 /-! The interval extremum encoded by the patched Erdős #142 recurrence. -/
 

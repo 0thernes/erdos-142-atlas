@@ -13,7 +13,12 @@
 - **Rescued from Antigravity scratch** (read-only copy; nothing on the PC was changed):
   - `lean/BlockTransferFirstProgression.lean` (new default target): `r_k(k) = k - 1`. It comes from `erdos142-formal-r2/BlockTransferWithBoundary.lean`. That file repeated `lean/BlockTransfer.lean` (identical, unchanged) and added only this theorem. The original proof did not compile on Lean 4.35.0, so the proof is a minimal repair of the same argument. It uses standard axioms only. `IntervalBlocks.lean` (a copy of `CertificateGap.r_subadditive` and `BlockTransfer`) and `Check.lean` (scratch `#check`s) are not added. HumanLean's `*Transfer*.lean` files were not touched.
   - `lab/pg3_sos_rook_chain/mb_k5_n34_finish.cpp`: compiles with `-Wall -Wextra` and its 8 self-checks pass. Its N = 34 search is **unrun**, and no result is claimed. See its README.
-- Lean counts: 264 default targets, 416 `lean_lib`.
+- **Landed from PR #5 (branch `claude/lean-sat-coverage`, AI-assisted "Claude" lane), applied directly to main with no merge:**
+  - `lean/Erdos142Core.lean` holds the definitions (`APFreeList`, `r`, `RelOne`, `Formula`) and every proved lemma. `lean/Erdos142Patched.lean` now holds only the open conjecture (its one `sorry`) and is imported only by `VerifyAxioms.lean`. `IntervalMaximum` and `ProgressionClauses` import the core, so the proved modules that depend on them no longer export `sorryAx`. Declaration names are unchanged.
+  - `lean/Szekeres.lean`: `r_3((3^n+1)/2) >= 2^n` for every `n` (classical Erdős–Turán/Szekeres construction, not new mathematics; `propext, Classical.choice, Quot.sound`).
+  - `scripts/text_hygiene.py` and its test: a report-only text hygiene scan, not wired into CI.
+  - Left out: the PR's regenerated `docs/`, `site/`, `llms.txt` and the stale counts in its `lakefile.toml`, `README` and `llms.txt` (185/188 targets), all regenerated here. `Erdos142Patched` was not added to `defaultTargets`, because it holds the open conjecture. The PR's CI (all green on its head, including the full default build) is the evidence for the 16 GiB fit.
+- Lean counts: 266 default targets, 418 `lean_lib`.
 
 ## v0.24.1 (Edition 12.0, honesty relabel) — 2026-12-08
 
