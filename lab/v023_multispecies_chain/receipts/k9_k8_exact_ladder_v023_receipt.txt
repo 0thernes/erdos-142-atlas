@@ -1,0 +1,26 @@
+=== k=8 D=10 EXACT 43/56 ===
+RESULT k=8 D=10 frac=43/56 (0.767857) status=PROVED states=7630466 pops=7693216 max_surplus=314 verified_edges=7649231 secs=11.572
+=== k=9 D=1 EXACT 8/9 ===
+RESULT k=9 D=1 frac=8/9 (0.888889) status=PROVED states=13 pops=13 max_surplus=8 verified_edges=13 secs=0.004
+=== k=9 D=2 EXACT 8/9 ===
+RESULT k=9 D=2 frac=8/9 (0.888889) status=PROVED states=19 pops=19 max_surplus=8 verified_edges=19 secs=0.004
+=== k=9 D=3 EXACT 6/7 (dump phi146) ===
+RESULT k=9 D=3 frac=6/7 (0.857143) status=PROVED states=146 pops=154 max_surplus=10 verified_edges=152 secs=0.018
+=== k=9 D=7 EXACT 22/27 ===
+RESULT k=9 D=7 frac=22/27 (0.814815) status=PROVED states=335020 pops=360514 max_surplus=98 verified_edges=353059 secs=0.796
+=== k=9 D=8 EXACT 22/27 ===
+RESULT k=9 D=8 frac=22/27 (0.814815) status=PROVED states=353061 pops=355517 max_surplus=98 verified_edges=364327 secs=0.824
+=== k=9 D=9 upper 15/19 (0.789474) ===
+RESULT k=9 D=9 frac=15/19 (0.789474) status=STATE_CAP states=50331648 pops=46117473 max_surplus=95 verified_edges=0 secs=27.880
+=== k=9 D=9 upper 64/81 (0.790123) ===
+RESULT k=9 D=9 frac=64/81 (0.790123) status=STATE_CAP states=50331648 pops=46117473 max_surplus=402 verified_edges=0 secs=28.131
+=== k=9 D=10 upper 15/19 (0.789474) ===
+RESULT k=9 D=10 frac=15/19 (0.789474) status=STATE_CAP states=50331648 pops=46093636 max_surplus=95 verified_edges=0 secs=32.441
+=== k=9 D=11 upper 15/19 (0.789474) ===
+RESULT k=9 D=11 frac=15/19 (0.789474) status=STATE_CAP states=50331648 pops=46093636 max_surplus=95 verified_edges=0 secs=32.463
+=== k=9 D=12 upper 15/19 (0.789474) ===
+RESULT k=9 D=12 frac=15/19 (0.789474) status=STATE_CAP states=50331648 pops=46093636 max_surplus=95 verified_edges=0 secs=36.039
+=== k=9 D=13 upper 15/19 (0.789474) ===
+RESULT k=9 D=13 frac=15/19 (0.789474) status=STATE_CAP states=50331648 pops=46093636 max_surplus=95 verified_edges=0 secs=37.751
+=== k=9 D=14 upper 15/19 (0.789474) ===
+RESULT k=9 D=14 frac=15/19 (0.789474) status=STATE_CAP states=50331648 pops=46093636 max_surplus=95 verified_edges=0 secs=36.688

@@ -1,0 +1,10 @@
+=== PALOMAR-MULTISPECIES-CHAIN 6-KERNEL ZERO-IMPORT AUDIT ===
+  Challenge.lean zero-import check: PASS (0 imports)
+  [palomar/Challenge] leanchecker: exit=0 (1.78s)
+  [palomar/Challenge] leanchecker-paranoid: exit=0 (1.63s)
+  [palomar/Solution] leanchecker: exit=0 (1.99s)
+  [palomar/Solution] leanchecker-paranoid: exit=0 (2.66s)
+  AdversarialTests (12 exported targets): leanchecker=2.19s(0), paranoid=1.83s(0), export=70,860,875B, con-leche=10.51s[con-leche: accepted 6923 declarations (--verified)], con-ron=5.99s[con-ron: accepted 6923 declarations (--verified)], nanoda=42.77s[Checked 7344 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (4 exported targets): leanchecker=1.95s(0), paranoid=2.12s(0), export=57,323,949B, con-leche=6.63s[con-leche: accepted 5472 declarations (--verified)], con-ron=4.56s[con-ron: accepted 5472 declarations (--verified)], nanoda=36.29s[Checked 5862 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Live NegativeTamper (false_claim_k9_period8_7_8): REJECTED cleanly (exit=1)
+RESULT: PALOMAR-MULTISPECIES-CHAIN PASSED ALL 6 INDEPENDENT KERNELS + ZERO-IMPORT CHALLENGE + LIVE TAMPER TEST!

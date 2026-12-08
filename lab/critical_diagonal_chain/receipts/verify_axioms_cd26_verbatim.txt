@@ -1,0 +1,74 @@
+'LasserreCriticalDiagonalAllR.independent_set_feasible_all_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreCriticalDiagonalAllR.BoundedHypergraph.quadLr_eq_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.BoundedHypergraph.delta0_eq_zero_of_isolated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.BoundedHypergraph.R0_singleton_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.BoundedHypergraph.mem_candRows_of_R0_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.BoundedHypergraph.quadR0_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.BoundedHypergraph.lasserre_critical_diagonal_all_r' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.lasserre_steiner_critical_diagonal_all_r' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.lasserre_linesF4_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreCriticalDiagonalAllR.ag24_line_count_exact' depends on axioms: [propext]
+'LasserreCriticalDiagonalAllR.lasserre_Hkp1_critical_diagonal_all_r' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LasserreCriticalDiagonalAllR.lasserre_degree8_H5_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreCriticalDiagonalAllR.ap_edge_counts_H4_7_H5_9' depends on axioms: [propext]
+'Lasserre2AllPrimesCapSet.AbelianGroup6.integral_L2Group_feasible' depends on axioms: [propext, Quot.sound]
+'Lasserre2AllPrimesCapSet.AbelianGroup6.quadL2_muGrp_eq_sos_plus_res' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lasserre2AllPrimesCapSet.AbelianGroup6.rPair_off_diag_row_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lasserre2AllPrimesCapSet.AbelianGroup6.quadResidualGrp_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lasserre2AllPrimesCapSet.AbelianGroup6.muGrp_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasserre2AllPrimesCapSet.AbelianGroup6.lasserre2_all_abelian6_uniform5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lasserre2AllPrimesCapSet.lasserre2_capset_all_primes_ge_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasserre2AllPrimesCapSet.lasserre2_cyclic_all_coprime30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasserre2AllPrimesCapSet.exp_separation_39_8924_all_ge_33' depends on axioms: [propext, Quot.sound]
+'Lasserre2AllPrimesCapSet.capset_all_primes_ge_5_exponential_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lasserre2AllPrimesCapSet.lasserre2_F5_2_and_F7_2_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaerNilpotentAndArfProduct.baer_hasKAP_iff_all_k' does not depend on any axioms
+'BaerNilpotentAndArfProduct.baer_ap3_iff' does not depend on any axioms
+'BaerNilpotentAndArfProduct.baer_ap4_iff' does not depend on any axioms
+'BaerNilpotentAndArfProduct.oddHeis_isClass2' depends on axioms: [propext, Quot.sound]
+'BaerNilpotentAndArfProduct.oddHeis_exponent_p' depends on axioms: [propext, Quot.sound]
+'BaerNilpotentAndArfProduct.oddHeis_hasKAP_iff_vec' depends on axioms: [propext, Quot.sound]
+'BaerNilpotentAndArfProduct.extraspecial3Minus_nonabelian' depends on axioms: [propext, Quot.sound]
+'BaerNilpotentAndArfProduct.extraspecial3Minus_hasKAP_iff_Z9xZ3' depends on axioms: [propext, Quot.sound]
+'BaerNilpotentAndArfProduct.extraspecialPlus_z2r_ap4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaerNilpotentAndArfProduct.extraspecialMinus_z2r_ap4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaerNilpotentAndArfProduct.extraspecial_z2r_arf_witt_splitting' depends on axioms: [propext, Quot.sound]
+'BaerNilpotentAndArfProduct.extraspecial_z2Prod_cross_slice_singular' depends on axioms: [propext, Quot.sound]
+'SharpIntervalSaturation.interval_sat3_pow4_exact_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.cyclic_sat3_pow4_exact_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.rComplete_shift_product_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.genS5_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.genS6_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.genS7_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.interval_sat3_sharp_17_36_all_ge_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.interval_sat3_N6_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.interval_sat3_global_supremum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpIntervalSaturation.rComplete_end_rigidity' depends on axioms: [propext, Quot.sound]
+'SharpIntervalSaturation.rComplete_no_card_3_5_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'oddHeis_baer_lasserre2_crosslink' depends on axioms: [propext, Classical.choice, Quot.sound]

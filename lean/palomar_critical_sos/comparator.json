@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarCriticalSoS.solve_link1_constants",
+    "PalomarCriticalSoS.solve_critical_diagonal_all_k_ge_4",
+    "PalomarCriticalSoS.solve_degree8_H5_and_degree10_H6",
+    "PalomarCriticalSoS.solve_exact_r3_Z23_eq_6",
+    "PalomarCriticalSoS.solve_p23_strict_primal_gap",
+    "PalomarCriticalSoS.solve_unconstrained_l3_soundness",
+    "PalomarCriticalSoS.solve_rook_sa2_ladder_3_to_15",
+    "PalomarCriticalSoS.solve_sa2_exact_rungs_11_13_14_15",
+    "PalomarCriticalSoS.solve_q8_closure_N49_threshold_50",
+    "PalomarCriticalSoS.nonvacuity_checks",
+    "PalomarCriticalSoS.adversarial_checks"
+  ]
+}

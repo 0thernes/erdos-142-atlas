@@ -1,0 +1,255 @@
+{
+  "main_modules": {
+    "AllKReducibleTowers": {
+      "module": "AllKReducibleTowers",
+      "targets": 12,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 5.2
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 6.38
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 27816943,
+        "time_s": 1.96
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 1.51,
+        "detail": "con-leche: accepted 4758 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 1.03,
+        "detail": "con-ron: accepted 4758 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 4.36,
+        "detail": "Checked 5091 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "Lasserre2AllOddAbelian": {
+      "module": "Lasserre2AllOddAbelian",
+      "targets": 9,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 4.6
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 6.41
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 29221051,
+        "time_s": 2.23
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 2.77,
+        "detail": "con-leche: accepted 3318 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 1.64,
+        "detail": "con-ron: accepted 3318 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 6.16,
+        "detail": "Checked 3628 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "RookFolnerFastAnyR": {
+      "module": "RookFolnerFastAnyR",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.45
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.33
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 14911096,
+        "time_s": 1.33
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 0.94,
+        "detail": "con-leche: accepted 2743 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 0.58,
+        "detail": "con-ron: accepted 2743 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 2.24,
+        "detail": "Checked 3045 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "SAFrontierH16AndRound3": {
+      "module": "SAFrontierH16AndRound3",
+      "targets": 7,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 75.7
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 94.34
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 20840862,
+        "time_s": 1.33
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 52.98,
+        "detail": "con-leche: accepted 3235 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 31.84,
+        "detail": "con-ron: accepted 3235 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 3221225725,
+        "time_s": 2.82,
+        "detail": "thread 'main' (59060) has overflowed its stack",
+        "stack_limited": true
+      }
+    },
+    "CutoffUniversalCompositeLaws": {
+      "module": "CutoffUniversalCompositeLaws",
+      "targets": 12,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 19.16
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 29.89
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 13854400,
+        "time_s": 2.32
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 18.3,
+        "detail": "con-leche: accepted 2467 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 10.75,
+        "detail": "con-ron: accepted 2467 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 24.08,
+        "detail": "Checked 2725 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar": {
+    "AdversarialTests": {
+      "module": "AdversarialTests",
+      "targets": 14,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 0.85
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 0.82
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 51923648,
+        "time_s": 2.39
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 11.64,
+        "detail": "con-leche: accepted 6217 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 6.14,
+        "detail": "con-ron: accepted 6217 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 16.68,
+        "detail": "Checked 6649 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "NonVacuity": {
+      "module": "NonVacuity",
+      "targets": 4,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 0.84
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 0.83
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 22302991,
+        "time_s": 1.41
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 1.18,
+        "detail": "con-leche: accepted 2811 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 0.86,
+        "detail": "con-ron: accepted 2811 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 4.28,
+        "detail": "Checked 3110 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "palomar_checkers": {
+    "Challenge": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 0.83
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 0.78
+      }
+    },
+    "Solution": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 1.89
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 2.32
+      }
+    }
+  },
+  "verify_axioms_count": 40,
+  "live_negative_tamper_exit": 1
+}

@@ -1,0 +1,8 @@
+=== 6-INDEPENDENT-KERNEL RECEIPT: lean/palomar_critical_sos/ ===
+Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib, zero-import Challenge.lean)
+  Challenge (4 exported targets): leanchecker=11.55s(0), paranoid=10.61s(0), export=867,788B, con-leche=0.92s[con-leche: accepted 405 declarations (--verified)], con-ron=0.60s[con-ron: accepted 405 declarations (--verified)], nanoda=0.28s[Checked 495 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Solution (9 exported targets): leanchecker=10.41s(0), paranoid=12.27s(0), export=39,980,738B, con-leche=40.30s[con-leche: accepted 4483 declarations (--verified)], con-ron=26.22s[con-ron: accepted 4483 declarations (--verified)], nanoda=13.96s[8/9 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+  NonVacuity (1 exported targets): leanchecker=9.77s(0), paranoid=9.23s(0), export=5,834,173B, con-leche=47.67s[con-leche: accepted 1818 declarations (--verified)], con-ron=29.83s[con-ron: accepted 1818 declarations (--verified)], nanoda=1.09s[0/1 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+  AdversarialTests (1 exported targets): leanchecker=7.80s(0), paranoid=6.64s(0), export=5,612,641B, con-leche=7.71s[con-leche: accepted 1806 declarations (--verified)], con-ron=4.19s[con-ron: accepted 1806 declarations (--verified)], nanoda=1.07s[0/1 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)]
+Live Negative Tamper (false Q8 < 16): exit=1 (REJECTED=TRUE)
+PALOMAR_CRITICAL_SOS_6_OF_6_KERNELS_PASS

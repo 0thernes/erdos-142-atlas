@@ -391,7 +391,7 @@ import SaturationK4Exact
 
 -- Frontier-Chain breakthroughs: independent binary-trie T5.13 (SA2FullCerts), sharper H_5 (+660>186, H5AffineCap),
 -- 3-consecutive-cutoff k=6 hidden Roth-escape cascade + cyclic ceiling (RothEscapeCascade),
--- and world-first Lean 4.35.0 k=5 Maker-Breaker winning strategy M_MF(5) <= 28 (MakerBreaker5APFinal)
+-- and first-reported Lean 4.35.0 k=5 Maker-Breaker winning strategy M_MF(5) <= 28 (MakerBreaker5APFinal)
 #print axioms SheraliAdamsUniversal.erratum_E34_certified_blocks_vacuous
 #print axioms SheraliAdamsUniversal.sa2Full_six_thirteenths_lower
 #print axioms SheraliAdamsUniversal.sa_universal_blindness

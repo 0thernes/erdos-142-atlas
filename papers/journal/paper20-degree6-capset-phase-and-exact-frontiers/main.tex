@@ -1,0 +1,387 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Unconditional Degree-6 Sum-of-Squares Cap-Set Phase Transitions, Exact Maker-Breaker Threshold MBF(5)=32, and Exact Bounded-Difference Cutoff Closures}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\lpf}{lpf}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Degree-6 Cap-Set Phase Transition, Exact $M_{\mathrm{BF}}(5)=32$, and Cutoff Closures]{Unconditional Degree-6 Sum-of-Squares Cap-Set Phase Transitions, Exact Maker--Breaker Threshold \texorpdfstring{$M_{\mathrm{BF}}(5) = 32$}{MBF(5) = 32}, and Exact Bounded-Difference Cutoff Closures}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0; referenced OEIS sequences carry CC BY-SA 4.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 90C22, 91A46, 05B25, 68V15}
+\keywords{arithmetic progressions, cap sets, Lasserre hierarchy, sum-of-squares, Maker--Breaker games, bounded-difference progressions, Lean~4}
+
+\begin{abstract}
+We resolve four interconnected open questions at the boundary of semidefinite proof complexity, positional progression games, and bounded-difference progression-free densities, combining zero-Mathlib Lean~4.35.0 formalization ($47$ audited headline theorems across five proof modules, zero \code{sorry}, zero \code{native_decide}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}, audited across six independent Lean kernels and a zero-import Palomar package) with bit-exact multi-language solvers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt,topsep=2pt,parsep=0pt]
+  \item \textbf{Degree-$6$ Cap-Set Phase Transition on $\F_3^n$} (\texttt{proof-checked}): For every $n \ge 3$ and every unrestricted Order-$3$ (Degree-$6$) Lasserre pseudo-distribution $\mu$ on $H_3(\F_3^n)$---assuming no group symmetry, no moment nonnegativity, and no localizing matrices---we prove the exact integer dual inequality
+  \[
+    2{,}339{,}838{,}423 \sum_{x \in \F_3^n} \mu(\{x\})
+    \le \bigl(760{,}267{,}170\,(3^n - 1) + 2{,}339{,}838{,}423\bigr)\,D,
+  \]
+  giving $L_3(H_3(\F_3^n)) \le \frac{13 \cdot 3^n + 27}{40} < 3^{n-1}$ for every $n \ge 4$ (with exact $n = 4$ numerator margin $14{,}425{,}398$, i.e., $L_3(H_3(\F_3^4)) \le 26.993835 < 27$) and exact $L_3(H_3(\F_3^2)) = 4$. Paired with our zero-residual localizing Degree-$4$ barrier $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$ ($\forall n \in \N$) and Degree-$6$ localizing interval barrier $L_3^{\mathrm{loc}+}(H_4(N)) \ge N/17$ ($\forall N \in \N$), this establishes an unconditional Degree-$4$ versus Degree-$6$ sum-of-squares phase transition across every dimension $n \ge 4$ with exponential separation $\ge (3^n - 81)/120$ for all $n \ge 5$.
+  \item \textbf{Exact Threshold $M_{\mathrm{BF}}(5) = 32$} (\texttt{computer-assisted}): Closing $31 \le M_{\mathrm{BF}}(5) \le 34$, Breaker's center opening $b_1 = 15$ on $[31]$ refutes all $15/15$ symmetric Maker replies, while Maker defeats all $16/16$ symmetric openings on $[32]$; both sides are verified independently in C++20 and Safe Rust (\texttt{\#![forbid(unsafe\_code)]}) with zero dominated-move pruning, zero VCF search, zero dead-square masking, and self-asserted disjoint-pairing certificates.
+  \item \textbf{Exact Cutoffs $\beta_7(8) = 31/42$ and $\beta_9(9) = 50/63$} (\texttt{proof-checked} lower, \texttt{computer-assisted} upper): Period-$84$ ($62/84$) and period-$63$ ($50/63$) words are Lean-checked (choice-free), while matching upper bounds agree bit-for-bit across C++20, Safe Rust, and Zig~0.17.1 ($19{,}163{,}421$ states / $30{,}809{,}329$ edges for $\beta_7(8)$; $15{,}042{,}903$ states / $24{,}339{,}451$ edges for $\beta_9(9)$), completing all $48/48$ rungs of $k = 7$ via the staircase $6/7 \to 37/49 \to 31/42 \to 36/49$.
+  \item \textbf{Universal Composite and Even-$k$ Cutoff Laws} (\texttt{proof-checked}): Via an exact telescoping parity-block potential over zero positions (zero dynamic programming), we prove $(2m - 1)\,\mathrm{ones}(w) \le (2m - 2)|w| + 6m$ for every $m \ge 2$, $D \ge 2$, and $(2m, D)$-admissible word $w$, yielding exact $\beta_k(D) = (k-1)/k$ for all $1 \le D < \lpf(k)$, exact $\beta_{2m}(D) = (2m-2)/(2m-1)$ for all $2 \le D < \lpf(2m-1)$, and the infinite family $\beta_{p+1}(D) = (p-1)/p$ for every odd prime $p$ and $2 \le D < p$. Erd\H{o}s Problem \#142 on $r_k(N)$ remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Determining the exact asymptotic behavior of $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $[0, N) = \{0, 1, \dots, N-1\}$---Erd\H{o}s Problem \#142~\cite{ErdosTuran1936} (exact finite values archived in~\cite{OEIS})---remains open despite major advances from Behrend~\cite{Behrend1946}, Roth~\cite{Roth1953}, Szemer\'{e}di~\cite{Szemeredi1975}, Kelley and Meka~\cite{KelleyMeka2023}, Raghavan~\cite{Raghavan2026}, and Elsholtz and Roth~\cite{ElsholtzRoth2026}. In the affine vector-space model $H_3(\F_3^n)$ (cap sets), Croot, Lev, and Pach~\cite{CrootLevPach2017} and Ellenberg and Gijswijt~\cite{EllenbergGijswijt2017} proved the exponential upper bound $r_3(\F_3^n) \le 2.756^n$, while constructive lower bounds have recently reached $\Lambda > 2.22920646813$~\cite{Lu2026}.
+
+Across three concrete mathematical frontiers connected to Erd\H{o}s \#142, sharp phase boundaries have remained unresolved:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Where does the Lasserre hierarchy~\cite{Lasserre2001,Laurent2003} first detect cap-set collapse on $\F_3^n$?} Order-$2$ (Degree-$4$) Lasserre---even augmented with nonnegativity and \emph{every} Order-$1$ affine-line localizing matrix $M_1((2 - x_a - x_b - x_c)\mu) \succeq 0$---is completely blind to the Ellenberg--Gijswijt ceiling, satisfying $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$ for all $n$. Prior work left open whether unrestricted Order-$3$ (Degree-$6$) Lasserre $L_3(H_3(\F_3^n))$ breaks strictly below $3^{n-1}$ without artificial symmetry assumptions, and at which exact dimension $n$ the separation begins. Section~\ref{sec:capset} closes this unconditionally for every $n \ge 4$.
+  \item \textbf{What is the exact Breaker-first $5$-AP Maker--Breaker threshold $M_{\mathrm{BF}}(5)$?} In the Maker--Breaker game on $H_k([N])$ (studied via the Erd\H{o}s--Selfridge potential~\cite{ErdosSelfridge1973} and proof-number search~\cite{Nagai2002,PawlewiczLew2006}), exact Breaker-first thresholds are $M_{\mathrm{BF}}(3) = 10$ and $M_{\mathrm{BF}}(4) = 17$ (machine-checked in \code{lean/MakerBreaker3AP.lean} and \code{lean/MakerBreaker4AP.lean}), while $k = 5$ stood at the open bracket $31 \le M_{\mathrm{BF}}(5) \le 34$. Section~\ref{sec:mbf5} closes this bracket to the exact integer $M_{\mathrm{BF}}(5) = 32$ under dual-language zero-pruning strict audit.
+  \item \textbf{How do bounded-difference progression-free densities $\beta_k(D)$~\cite{RaffZeilberger2009} behave across prime-escape transitions and composite moduli?} Two conspicuous finite gaps remained open in the $k = 7$ and $k = 9$ ladders---$\beta_7(8) \in [36/49, 31/42]$ (the sole remaining entry in $D \in \{1,\dots,48\}$ for $k = 7$) and $\beta_9(9) \in [29/37, 39/49]$---alongside the lack of an analytic zero-DP proof for composite and even-$k$ plateaus. Section~\ref{sec:cutoffs} closes both gaps exactly ($\beta_7(8) = 31/42$, $\beta_9(9) = 50/63$) and proves universal composite and even-$k$ exact density laws.
+\end{itemize}
+
+\begin{remark}[Epistemic boundaries]
+Every theorem tagged \texttt{proof-checked} in Section~\ref{sec:claims} is verified by independent Lean~4.35.0 kernels~\cite{MouraUllrich2021} with zero \code{sorry} and strictly standard axioms (all $6/6$ kernels on four main modules and the standalone Palomar package; $5/6$ kernels on all $12/12$ targets of \code{Lasserre3CapSetPhase} plus \code{nanoda_bin} on its $7/12$ non-2{,}496-list targets, see Table~\ref{tab:sixkernel}). Results tagged \texttt{computer-assisted} are independently cross-verified bit-for-bit across multiple compiled languages (C++20, Safe Rust, Zig~0.17.1) under strict zero-heuristic auditing. Erd\H{o}s Problem \#142 on $r_k(N)$ remains open.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} summarizes all mathematical symbols and their exact zero-Mathlib Lean~4.35.0 counterparts.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to zero-Mathlib Lean~4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.15in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Primary Lean symbol \\
+\midrule
+$H_3(\F_3^n)$ & $3$-uniform affine-line hypergraph on $\F_3^n$ ($x+y+z=0$) & \codesm{FeasibleL3F3} \\
+$L_2^{\mathrm{loc}+}(H)$ & Nonnegative Order-$2$ Lasserre with all Order-$1$ edge localizers & \codesm{FeasibleL2LocF3} \\
+$L_3^{\mathrm{loc}+}(H_4(N))$ & Nonnegative Order-$3$ Lasserre with all Order-$2$ edge localizers & \codesm{FeasibleL3LocH4} \\
+$L_3(H_3(\F_3^n))$ & Unrestricted Order-$3$ (Degree-$6$) Lasserre relaxation & \codesm{FeasibleL3F3} \\
+$\bar{\mu}$ & $\AGL(n,3)$-averaged pullback pseudo-distribution on $\F_3^3$ & \codesm{Lasserre3CapSetPhase.}$\mu$\codesm{Bar} \\
+$(Y_7, Y_F)$ & Integer dual PSD matrices ($7 \times 7$ origin, $3 \times 3$ plane) & \codesm{Y7Val}, \codesm{YFVal} \\
+$(t_1, t_2)$ & Certified dual trace pair $(760{,}267{,}170,\, -2{,}339{,}838{,}423)$ & \codesm{t1Dual}, \codesm{t2Dual} \\
+$M_{\mathrm{BF}}(k)$ & Smallest $N$ where Maker wins $k$-AP game with Breaker first & C++20 \& Rust strict audit \\
+$\beta_k(D)$ & Maximum density of $\{0,1\}$-words avoiding $k$-APs of step $\le D$ & \codesm{CutoffDensity.IsDensity} \\
+$\lpf(m)$ & Least prime factor of integer $m \ge 2$ & \codesm{AllStepsCoprime} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sub-Boundary Localizing Lasserre Barriers and the Degree-6 Cap-Set Phase Transition}\label{sec:capset}
+
+\subsection{Sub-Boundary Full-Localizing Barriers Below \texorpdfstring{$k = 2t$}{k = 2t}}
+
+We first record the exact localizing lower-bound half of the phase transition, formalized in \code{lean/Lasserre2LocSubBoundary.lean} and \code{lean/Lasserre3LocH4.lean}. For an affine line $e = \{a, b, c\} \subset \F_3^n$, the Order-$1$ localizing matrix $M_1((2 - x_a - x_b - x_c)\mu)$ has $(u, w)$ entry $\nu_e(\{u, w\}) = 2\mu(\{u, w\}) - \mu(\{u, w, a\}) - \mu(\{u, w, b\}) - \mu(\{u, w, c\})$.
+
+\begin{theorem}[Sub-Boundary Localizing Order-$2$ and Order-$3$ Barriers; \texttt{proof-checked}]\label{thm:subboundary}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Zero-residual cap-set localizing barrier (\codesm{Lasserre2LocSubBoundary.lasserre2_loc_capset_all_n}):} For every $n \in \N$, there exists a nonnegative pseudo-distribution $\mu_{\mathrm{cap}}$ with denominator $D = 162$ satisfying $M_2(\mu_{\mathrm{cap}}) \succeq 0$, exact hyperedge annihilation on every affine line $e \subset \F_3^n$, and $M_1((2 - \sum_{v \in e} x_v)\mu_{\mathrm{cap}}) \succeq 0$ via the exact five-term algebraic identity (\codesm{quadLoc1F3_muCap_exact_sos})
+  \begin{align*}
+    2\,v^{\mathsf{T}} M_1\bigl((2 - x_a - x_b - x_c)\mu_{\mathrm{cap}}\bigr)v
+    &= 4\Bigl(9 v_\emptyset + v_a + v_b + v_c + 3\sum_{u \notin e} v_u\Bigr)^2
+     + 24(v_a^2 + v_b^2 + v_c^2) \\
+    &\quad + 4\bigl((v_a - v_b)^2 + (v_a - v_c)^2 + (v_b - v_c)^2\bigr)
+     + 36\sum_{u \notin e} v_u^2 \\
+    &\quad + 6\sum_{x \in e}\sum_{u \notin e} \bigl(v_u + v_{-(x+u)}\bigr)^2 \ge 0.
+  \end{align*}
+  Consequently $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$ for all $n \in \N$, yielding an exponential integrality gap exceeding $1$ against Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} for all $n \ge 14$ (\codesm{lasserre2_loc_capset_exp_gap_all_ge_14}).
+  \item \emph{Interval $3$-AP and $4$-AP localizing barriers:} For every $N \in \N$, $L_2^{\mathrm{loc}+}(H_3(N)) \ge N/10$ at $D = 60{,}000$ (\codesm{lasserre2_loc_interval_all_N}) and $L_3^{\mathrm{loc}+}(H_4(N)) \ge N/17$ at $D_{17} = 193{,}100{,}552$ (\codesm{Lasserre3LocH4.lasserre3_loc_H4_all_N}), crossing two steps below $k = 2t = 6$ with every Order-$2$ hyperedge localizing matrix $M_2((3 - \sum_{v \in e} x_v)\mu) \succeq 0$ simultaneously PSD.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unrestricted Non-Symmetric Degree-6 Cap-Set Collapse for All \texorpdfstring{$n \ge 4$}{n at least 4}}
+
+Theorem~\ref{thm:subboundary} proves that even full-localizing Degree-$4$ SoS cannot beat $3^{n-1}$ in any dimension $n$. We now prove that passing to unrestricted Order-$3$ (Degree-$6$) Lasserre $L_3(H_3(\F_3^n))$---with \emph{zero} symmetry assumptions, \emph{zero} moment nonnegativity constraints, and \emph{zero} localizing matrices---strictly breaks below $3^{n-1}$ at the exact first possible dimension $n = 4$ and in every dimension $n \ge 4$.
+
+\begin{definition}[Unrestricted Order-$3$ Lasserre Feasibility on $\F_3^n$]\label{def:l3f3}
+For $n \ge 2$ and $D > 0$, a map $\mu \colon \mathrm{List}\,\N \to \Z$ is \emph{feasible for $L_3(H_3(\F_3^n))$} (\codesm{Lasserre3CapSetPhase.FeasibleL3F3}) if: (i) $\mu(S) = \mu(\mathrm{sortDedup}(S))$ for every $S$ of size $\le 6$ (Boolean idempotence and permutation invariance); (ii) $\mu(\emptyset) = D$; (iii) $\mu(S) = 0$ whenever $S \subset \F_3^n$ ($|S| \le 6$) contains three distinct collinear points $x + y + z = 0$; and (iv) $c^{\mathsf{T}} M_3(\mu)\,c \ge 0$ for every integer vector $c$ supported on subsets $R \subset \F_3^n$ of size $\le 3$.
+\end{definition}
+
+\begin{theorem}[Exact Base $L_3(H_3(\F_3^2)) = 4$; \texttt{proof-checked}]\label{thm:f32}
+In $\F_3^2$, every $5$-element subset contains an affine line (\codesm{Lasserre3CapSetData.f3_2_every_5_has_line}). Consequently every unrestricted feasible $\mu$ for $L_3(H_3(\F_3^2))$ satisfies $\sum_{x < 9} \mu(\{x\}) \le 4D$ (\codesm{lasserre3_F3_2_upper_4}), attained by the indicator of the $4$-cap $\{0, 1, 3, 4\}$, so $L_3(H_3(\F_3^2)) = 4$ exact (\codesm{lasserre3_F3_2_exact_4}).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Let $E_k = \sum_{T \subseteq \F_3^2, |T| = k} \mu(T)$ (so $E_0 = D$ and $E_1 = \sum_{x < 9} \mu(\{x\})$), and for $c = (c_0, c_1, c_2, c_3) \in \Z^4$ let $Q(c_0, c_1, c_2, c_3) = v_c^{\mathsf{T}} M_3(\mu)\, v_c \ge 0$ denote the symmetric Order-$3$ quadratic form with vector $v_c = c_0 e_\emptyset + c_1 \sum_{|S|=1} e_S + c_2 \sum_{|S|=2} e_S + c_3 \sum_{|S|=3} e_S$. Because every $5$-subset of $\F_3^2$ contains a line, line annihilation forces $E_5 = E_6 = 0$. Expanding the explicit three-square degree-$6$ sum-of-squares combination yields the exact polynomial identity
+\[
+  3\,Q(8, -11, 14, -12) + Q(16, 5, -6, 0) + 44\,Q(4, -1, 0, 0)
+  \;=\; 288\,(4 D - E_1) + 2880\,E_5 + 8640\,E_6.
+\]
+Setting $E_5 = E_6 = 0$ leaves $288(4D - E_1) \ge 0$, hence $E_1 \le 4D$ (formalized verbatim in \codesm{Lasserre3CapSetPhase.lasserre3_F3_2_upper_4}).
+\end{proof}
+
+To lift from $\F_3^3$ to \emph{arbitrary} dimension $n \ge 3$ without assuming $\mu$ is $\AGL(n, 3)$-invariant, we average $\mu$ over all injective affine embeddings $\phi \colon \F_3^3 \hookrightarrow \F_3^n$:
+\[
+  \bar{\mu}(S) \;=\; \sum_{p_0 \in \F_3^n} \sum_{\substack{w_1, w_2, w_3 \in \F_3^n \\ \mathrm{lin.\,indep.}}} \mu\bigl(\phi_{p_0, w_1, w_2, w_3}(S)\bigr),
+  \qquad S \subseteq \F_3^3,\ |S| \le 6.
+\]
+Because the cone of PSD Order-$3$ moment matrices is convex and every affine embedding preserves collinearity, $\bar{\mu}$ inherits full Order-$3$ PSD ($\mu$\codesm{Bar_psd}), line annihilation ($\mu$\codesm{Bar_line_zero}), and exact $\AGL(3, 3)$ invariance ($\mu$\codesm{Bar_agl3_inv}). Evaluating the exact fiber counts of linearly independent triples over $\F_3^n$ (\codesm{count_w2_w3_valid}) yields two exact global identities ($\mu$\codesm{Bar_point_eq}, $\mu$\codesm{Bar_pair_eq}):
+\begin{equation}\label{eq:mubar-fibers}
+  \bar{\mu}(\{0\}) = (N - 1)(N - 3)(N - 9)\,S_1,
+  \qquad
+  \bar{\mu}(\{0, 1\}) = (N - 3)(N - 9)\,S_2,
+\end{equation}
+where $N = 3^n$, $S_1 = \sum_{x < N} \mu(\{x\})$, and $S_2 = \sum_{x \neq y} \mu(\{x, y\})$.
+
+Every nonempty cap $S \subseteq \F_3^3$ of size $1 \le |S| \le 6$ falls into exactly $10$ $\AGL(3, 3)$ orbits (\codesm{capOrb10}, $\mu$\codesm{Bar_eq_orbitVal}): singletons ($k = 0$), pairs ($k = 1$), triangles ($k = 2$), coplanar/non-coplanar $4$-caps ($k = 3, 4$), $5$-caps with $1$ or $0$ coplanar $4$-subsets ($k = 5, 6$), and $6$-caps with $2$ coplanar $4$-subsets ($k = 7$), $0$ coplanar $4$-subsets without triple-concurrent secants ($k = 8$), or $0$ coplanar $4$-subsets with a triple-concurrent secant ($k = 9$). Restricting $M_3(\bar{\mu})$ to two block-averaged principal minors---the $7 \times 7$ origin-stabilized $\GL(3, 3)$ block $M_7$ (row counts $1, 26, 26, 13, 312, 312, 2496$) and the $3 \times 3$ plane $\AGL(2, 3)$ block $M_F$ on $\F_3^2 \times \{0\}$ (row counts $9, 36, 72$)---expresses every entry as an exact integer linear combination of the $10$ orbit moments (\codesm{M7_eq_B7}, \codesm{MF_eq_BF3}).
+
+We then certify two integer dual PSD matrices $Y_7 \in \Z^{7 \times 7}$ and $Y_F \in \Z^{3 \times 3}$ via $44$ explicit nonnegative-weight rank-$1$ shifted-Cholesky squares ($35$ squares summing to $65{,}536\,Y_7$ and $9$ squares summing to $256\,Y_F$; \codesm{sq7_eq_Y7}, \codesm{sqF_eq_YF}). Taking the exact inner product $\langle Y_7, M_7 \rangle + \langle Y_F, M_F \rangle \ge 0$ achieves \emph{exact zero cancellation} on all eight higher orbits $k \in \{2, \dots, 9\}$ (\codesm{dualTrace_exact}, $\mu$\codesm{Bar_dual_ineq}):
+\[
+  0 \;\le\; 760{,}267{,}170\,\bar{\mu}(\{0\}) - 2{,}339{,}838{,}423\,\bar{\mu}(\{0, 1\}).
+\]
+Dividing out the strictly positive fiber factor $(N - 3)(N - 9) > 0$ (for $n \ge 3$) and combining the resulting pair upper bound $S_2 \le \frac{t_1}{-t_2}(N - 1) S_1$ with the unrestricted Order-$1$ Cauchy--Schwarz inequality $S_1^2 \le D(S_1 + S_2)$ (\codesm{feasibleL3F3_cauchy_schwarz}) proves our main theorem.
+
+\begin{theorem}[Unconditional Degree-$4$ vs.\ Degree-$6$ Cap-Set Phase Transition; \texttt{proof-checked}]\label{thm:capset-phase}
+Let $t_1 = 760{,}267{,}170$ and $-t_2 = 2{,}339{,}838{,}423$, satisfying $40\,t_1 = 30{,}410{,}686{,}800 \le 30{,}417{,}899{,}499 = 13(-t_2)$, so $t_1/(-t_2) \approx 0.32492294 < 13/40 < 1/3$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{All-$n$ unrestricted Degree-$6$ upper bound (\codesm{lasserre3_capset_exact_bound_all_n}, \codesm{lasserre3_capset_upper_all_n}):} For every $n \ge 3$, every $D > 0$, and every unrestricted $\mu$ feasible for $L_3(H_3(\F_3^n))$,
+  \[
+    (-t_2)\sum_{x < 3^n} \mu(\{x\}) \le \bigl(t_1(3^n - 1) + (-t_2)\bigr)\,D
+    \quad\Longrightarrow\quad
+    L_3(H_3(\F_3^n)) \le \frac{13 \cdot 3^n + 27}{40}.
+  \]
+  \item \emph{Sharp phase transition for all $n \ge 4$ (\codesm{capset_degree4_vs_degree6_phase_transition}):} For every $n \ge 4$,
+  \[
+    L_3\bigl(H_3(\F_3^n)\bigr)
+    \;\le\; \frac{t_1(3^n - 1) + (-t_2)}{-t_2}
+    \;<\; 3^{n-1}
+    \;\le\; L_2^{\mathrm{loc}+}\bigl(H_3(\F_3^n)\bigr).
+  \]
+  At the sharp threshold dimension $n = 4$, the exact integer numerator margin is $27(-t_2) - (80 t_1 + (-t_2)) = 14{,}425{,}398 > 0$, yielding $L_3(H_3(\F_3^4)) \le 26.99383487 < 27$. For every $n \ge 5$, the separation is exponentially large:
+  \[
+    L_2^{\mathrm{loc}+}\bigl(H_3(\F_3^n)\bigr) - L_3\bigl(H_3(\F_3^n)\bigr) \ge \frac{3^n - 81}{120}.
+  \]
+  \item \emph{Sharpness at $n = 3$ (\codesm{lasserre3_F3_3_paraboloid_9}):} At $n = 3$, the explicit $9$-cap paraboloid $\{(x, y, x^2 + y^2) : x, y \in \F_3\}$ witnesses $L_3(H_3(\F_3^3)) \ge 9 = 3^2$, showing that $n = 4$ is the exact first dimension where any cap-set relaxation separates strictly below $3^{n-1}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Closure of the Maker--Breaker 5-AP Threshold \texorpdfstring{$M_{\mathrm{BF}}(5) = 32$}{M\_BF(5) = 32}}\label{sec:mbf5}
+
+In the $k$-AP Maker--Breaker positional game on $[N] = \{0, \dots, N-1\}$, Maker and Breaker alternate claiming unclaimed elements; Maker wins if and only if Maker's claimed set contains a $k$-term arithmetic progression. Let $M_{\mathrm{BF}}(k)$ denote the smallest $N$ for which Maker has a winning strategy when \emph{Breaker moves first}. Prior exact values stood at $M_{\mathrm{BF}}(3) = 10$ and $M_{\mathrm{BF}}(4) = 17$ (machine-checked in \code{lean/MakerBreaker3AP.lean} and \code{lean/MakerBreaker4AP.lean}), while $k = 5$ was open in the bracket $31 \le M_{\mathrm{BF}}(5) \le 34$.
+
+We close this problem completely using a two-stage pipeline: first, a $(1 + 1/4)$-threshold depth-first proof-number search~\cite{Nagai2002,PawlewiczLew2006} (\code{mb_k5_nuclear_dfpn.cpp}, validated on $8/8$ exact $k \in \{3, 4\}$ games) discovered the exact winning openings; second, we stripped \emph{every} heuristic pruning rule (zero dominated-move pruning, zero threat-sequence/VCF search, zero dead-square canonicalization) and ran two completely independent strict auditors---one in C++20/OpenMP/BMI2 (\code{mb_k5_strict_audit.cpp}) and one in Safe Rust (\texttt{\#![forbid(unsafe\_code)]}, \code{verify_v023_phase_rust.rs})---retaining only exact board-reflection symmetry, immediate $r = 1$ threat/fork detection, the textbook Erd\H{o}s--Selfridge potential bound~\cite{ErdosSelfridge1973}, and a \emph{self-asserted} Hales--Jewett disjoint-pairing detector that explicitly checks pairwise disjointness and full live-line coverage before every Breaker-win prune.
+
+\begin{theorem}[Exact Breaker-First $5$-AP Threshold $M_{\mathrm{BF}}(5) = 32$; \texttt{computer-assisted}]\label{thm:mbf5}
+In the $5$-AP Maker--Breaker game with Breaker moving first,
+\[
+  M_{\mathrm{BF}}(5) = 32.
+\]
+Specifically:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Breaker wins on $[31]$ ($|E(H_5(31))| = 105$):} Breaker opens on the unique center square $b_1 = 15$. By reflection symmetry $x \mapsto 30 - x$, Maker's $30$ legal replies reduce to $m_1 \in \{0, \dots, 14\}$. All $15/15$ replies are refuted by Breaker under strict zero-pruning audit in both C++20 ($35.31\mathrm{s}$, $104{,}001{,}175$ total nodes) and Safe Rust ($55.93\mathrm{s}$, $103{,}573{,}889$ total nodes).
+  \item \emph{Maker wins on $[32]$ ($|E(H_5(32))| = 112$):} By reflection symmetry $x \mapsto 31 - x$, Breaker's $32$ legal openings reduce to $b_1 \in \{0, \dots, 15\}$. Maker defeats all $16/16$ openings under strict zero-pruning audit in both C++20 ($11.00\mathrm{s}$, $27{,}179{,}107$ total nodes) and Safe Rust ($19.26\mathrm{s}$, $27{,}881{,}247$ total nodes).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:mbf5} records the complete reflection-reduced witness schedule audited independently by both languages.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Complete dual-language strict zero-pruning audit of $M_{\mathrm{BF}}(5) = 32$ (zero dominated-move pruning, zero VCF, zero dead-square mask; C++20 and Safe Rust \texttt{\#![forbid(unsafe\_code)]}). Explicit winning second moves ($b_2$ for Breaker at $N=31$; $m_1$ for Maker at $N=32$) are shown where supplied; ``auto'' indicates root discovery by strict \texttt{df-pn}.}
+\label{tab:mbf5}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rrrrr@{\hspace{1.2em}}rrrrr@{}}
+\toprule
+\multicolumn{5}{c}{$N = 31$, Breaker $b_1 = 15$ ($15/15$ Breaker wins)} & \multicolumn{5}{c}{$N = 32$, Breaker $b_1 \in \{0,\dots,15\}$ ($16/16$ Maker wins)} \\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+$m_1$ & $b_2$ & C++20 nodes & Rust nodes & Verdict & $b_1$ & $m_1$ & C++20 nodes & Rust nodes & Verdict \\
+\midrule
+0  & 14   & 3{,}458{,}089  & 3{,}659{,}415  & Breaker & 0  & auto & 381{,}694   & 403{,}464   & Maker \\
+1  & 14   & 3{,}366{,}977  & 3{,}176{,}448  & Breaker & 1  & auto & 377{,}669   & 397{,}848   & Maker \\
+2  & 14   & 5{,}799{,}763  & 5{,}197{,}559  & Breaker & 2  & auto & 415{,}727   & 543{,}048   & Maker \\
+3  & 14   & 5{,}038{,}695  & 5{,}600{,}703  & Breaker & 3  & auto & 435{,}991   & 429{,}411   & Maker \\
+4  & 22   & 6{,}329{,}682  & 5{,}903{,}044  & Breaker & 4  & auto & 496{,}145   & 482{,}176   & Maker \\
+5  & 7    & 4{,}944{,}601  & 5{,}062{,}258  & Breaker & 5  & auto & 573{,}215   & 600{,}846   & Maker \\
+6  & 18   & 15{,}578{,}198 & 15{,}212{,}088 & Breaker & 6  & auto & 762{,}492   & 694{,}831   & Maker \\
+7  & 13   & 6{,}561{,}769  & 6{,}391{,}644  & Breaker & 7  & auto & 956{,}341   & 746{,}288   & Maker \\
+8  & auto & 9{,}957{,}026  & 9{,}843{,}521  & Breaker & 8  & auto & 3{,}321{,}982 & 5{,}021{,}626 & Maker \\
+9  & 14   & 7{,}220{,}764  & 6{,}837{,}245  & Breaker & 9  & auto & 3{,}200{,}081 & 3{,}663{,}547 & Maker \\
+10 & auto & 7{,}032{,}379  & 7{,}473{,}645  & Breaker & 10 & 18   & 999{,}404   & 993{,}397   & Maker \\
+11 & 14   & 3{,}932{,}396  & 4{,}279{,}266  & Breaker & 11 & auto & 586{,}892   & 854{,}521   & Maker \\
+12 & 14   & 6{,}000{,}246  & 5{,}524{,}441  & Breaker & 12 & 19   & 2{,}759{,}326 & 2{,}027{,}560 & Maker \\
+13 & 16   & 8{,}552{,}483  & 8{,}904{,}706  & Breaker & 13 & 20   & 4{,}910{,}116 & 4{,}916{,}195 & Maker \\
+14 & 10   & 10{,}224{,}226 & 10{,}508{,}380 & Breaker & 14 & 13   & 3{,}696{,}363 & 3{,}515{,}644 & Maker \\
+\multicolumn{5}{c}{---} & 15 & auto & 4{,}525{,}411 & 4{,}617{,}882 & Maker \\
+\midrule
+\multicolumn{5}{c}{Total: $35.31\mathrm{s}$ C++20 ($104.00\mathrm{M}$), $55.93\mathrm{s}$ Rust ($103.57\mathrm{M}$)} & \multicolumn{5}{c}{Total: $11.00\mathrm{s}$ C++20 ($27.18\mathrm{M}$), $19.26\mathrm{s}$ Rust ($27.88\mathrm{M}$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Composite Cutoff Laws and Exact Closures of \texorpdfstring{$\beta_7(8)$}{beta\_7(8)} and \texorpdfstring{$\beta_9(9)$}{beta\_9(9)}}\label{sec:cutoffs}
+
+For integers $k \ge 2$ and $D \ge 1$, a finite binary word $w \in \{0, 1\}^n$ is \emph{$(k, D)$-admissible} if it contains no $k$-term arithmetic progression of $1$s with common difference $1 \le d \le D$, and $\beta_k(D) = \lim_{n \to \infty} n^{-1} \max\{ \mathrm{ones}(w) : w \in \{0,1\}^n\ \text{$(k, D)$-admissible}\}$ denotes the Raff--Zeilberger bounded-difference density~\cite{RaffZeilberger2009}.
+
+\subsection{Zero-DP Universal Composite and Even-\texorpdfstring{$k$}{k} Cutoff Laws}
+
+\begin{theorem}[Universal Least-Prime-Factor and Even-$k$ Parity-Block Laws; \texttt{proof-checked}]\label{thm:composite-laws}
+Formalized in \code{lean/CompositeCutoffLaws.lean}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Universal least-prime-factor exact density (\codesm{beta_k_exact_below_lpf}):} For every integer $k \ge 2$ (prime or composite) and every $1 \le D < \lpf(k)$ (i.e., $\gcd(d, k) = 1$ for all $1 \le d \le D$), $\beta_k(D) = (k - 1)/k$.
+  \item \emph{Zero-DP telescoping parity-block upper bound (\codesm{even_step2_parity_block_upper}):} For every $m \ge 2$, every $D \ge 2$, and every $(2m, D)$-admissible word $w$,
+  \[
+    (2m - 1)\,\mathrm{ones}(w) \le (2m - 2)|w| + 6m.
+  \]
+  \item \emph{Universal even-$k$ half-split exact density (\codesm{beta_even_half_split_exact}, \codesm{beta_prime_plus_one_exact}):} Whenever $2 \le D < \lpf(2m - 1)$, $\beta_{2m}(D) = (2m - 2)/(2m - 1)$ exact. In particular, for every odd prime $p$ and every $2 \le D < p$, $\beta_{p+1}(D) = (p - 1)/p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea for Part~2]
+Let $z_0 < z_1 < \dots < z_{r-1}$ be the indices where $w[z_i] = 0$, partitioned into maximal contiguous blocks $B_0, B_1, \dots, B_t$ of constant parity mod~$2$. Between the last zero $u$ of block $B_{j-1}$ and the first zero $w_0$ of block $B_{j+1}$ (same parity as $u$), no zero of parity $u \bmod 2$ occurs, so step-$2$ admissibility forces $w_0 - u \le 4m$. Across each parity flip, step-$1$ admissibility forces $v - u \le 2m - 1$ (odd gap) and $w_0 - v_{\mathrm{last}} \le 2m - 1$. Charging each block $B_j$ by the telescoping weight $2(v_{\mathrm{last}} - v) + (v - u) + (w_0 - v_{\mathrm{last}}) \le 2(2m - 1)|B_j|$ (checked separately for $|B_j| = 1$, $|B_j| = 2$, and $|B_j| \ge 3$ where $2(w_0 - u) \le 8m < 6(2m - 1)$) sums cleanly to $|w| \le (2m - 1)\,r + 6m$ with zero dynamic programming.
+\end{proof}
+
+Theorem~\ref{thm:composite-laws} immediately yields $13$ concrete machine-checked composite/even-$k$ ladders in \code{CompositeCutoffLaws.lean}, including $\beta_8(2\text{--}6) = 6/7$, $\beta_{12}(2\text{--}10) = 10/11$, $\beta_{14}(2\text{--}12) = 12/13$, $\beta_{18}(2\text{--}16) = 16/17$, $\beta_{20}(2\text{--}18) = 18/19$, $\beta_{25}(1\text{--}4) = 24/25$, $\beta_{35}(1\text{--}4) = 34/35$, and $\beta_{49}(1\text{--}6) = 48/49$.
+
+\subsection{Exact Closures of \texorpdfstring{$\beta_7(8) = 31/42$}{beta\_7(8) = 31/42} and \texorpdfstring{$\beta_9(9) = 50/63$}{beta\_9(9) = 50/63}}
+
+To certify tight upper bounds on large suffix windows $W = (k - 1)D \in \{48, 72\}$, we introduce \emph{Myhill--Nerode dead-bit canonicalization} coupled with zero-surplus transition pruning. Along each stride $d \in \{1, \dots, D\}$, a bit at offset $j d + r$ ($0 \le r < d$) in the suffix window can participate in a future $k$-AP of step $d$ only if every nearer residue position $r, d+r, \dots, (j-1)d + r$ is also $1$; computing this prefix-AND along stride $d$ requires only $\lceil \log_2(k - 1) \rceil = 3$ parallel shift-AND instructions per $d$ and preserves admissibility identically. Moreover, because Bellman--Ford surplus potentials satisfy $\phi(v) \ge 0$, any $0$-transition with $\phi(u) - p \le 0$ is automatically satisfied and need not be expanded.
+
+\begin{theorem}[Exact Closures $\beta_7(8) = 31/42$ and $\beta_9(9) = 50/63$]\label{thm:k7k9-closures}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Machine-checked periodic lower bounds (\texttt{proof-checked}, choice-free \codesm{[propext, Quot.sound]}):}
+  \begin{itemize}[leftmargin=1.4em]
+    \item (\codesm{CompositeCutoffLaws.beta_7_lower_D8_31_42}) Repeating the length-$84$ word ($62$ ones)
+    \begin{center}\normalfont\ttfamily\scriptsize
+      101110011111011111001110111101111011010100111110111111011101101111100101111011110111
+    \end{center}
+    proves $31 n \le 42\,\mathrm{ones}(w) + 2604$ for every $n \in \N$, so $\beta_7(8) \ge 62/84 = 31/42$.
+    \item (\codesm{CompositeCutoffLaws.beta_9_lower_D9_50_63}) Repeating the length-$63$ word ($50$ ones)
+    \begin{center}\normalfont\ttfamily\scriptsize
+      111111110000011111111011011111101111110111111011111101111110110
+    \end{center}
+    proves $50 n \le 63\,\mathrm{ones}(w) + 3150$ for every $n \in \N$, so $\beta_9(9) \ge 50/63$.
+  \end{itemize}
+  \item \emph{Triple-language bit-exact upper bounds (\texttt{computer-assisted}):} Independent Myhill--Nerode dead-bit-pruned automaton solvers with full post-convergence edge audits in C++20 (\code{cutoff_myhill_nerode.cpp}), Safe Rust (\code{verify_v023_phase_rust.rs}), and Zig~0.17.1 (\code{verify_v023_phase_zig.zig}) agree bit-for-bit on every invariant:
+  \begin{itemize}[leftmargin=1.4em]
+    \item $\beta_7(8) \le 31/42$: $19{,}163{,}421$ reachable states, $30{,}809{,}329$ verified edges, $\max \phi = 241$ ($16.25\mathrm{s}$ C++20, $18.24\mathrm{s}$ Safe Rust). Combined with the lower bound, $\beta_7(8) = 31/42$ exact, closing all $48/48$ entries of the $k = 7$ ladder and exposing a two-step Roth-escape staircase:
+    \[
+      \beta_7(1\text{--}6) = \frac{6}{7},\qquad
+      \beta_7(7) = \frac{37}{49},\qquad
+      \beta_7(8) = \frac{31}{42},\qquad
+      \beta_7(9\text{--}48) = \frac{36}{49}.
+    \]
+    \item $\beta_9(9) \le 50/63$: $15{,}042{,}903$ reachable states, $24{,}339{,}451$ verified edges, $\max \phi = 300$ ($8.93\mathrm{s}$ C++20, $9.72\mathrm{s}$ Safe Rust). Combined with the lower bound, $\beta_9(9) = 50/63 \approx 0.79365079$ exact, shattering the open bracket $[29/37, 39/49]$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\section{Claims Ledger and Multi-Kernel Verification Matrix}\label{sec:claims}
+
+Every theorem and computational claim is recorded in Table~\ref{tab:claims} with its exact epistemic status, Lean~4.35.0 symbol or native verifier, and independent verification coverage. All $47$ headline Lean declarations in \code{lean/VerifyCapSetPhaseAxioms.lean} depend strictly on standard axioms \code{[propext, Classical.choice, Quot.sound]} (zero \code{sorryAx}, zero \code{Lean.ofReduceBool}, zero \code{Lean.trustCompiler}), verified across independent Lean~4.35.0 kernels (\code{lean -DwarningAsError=true}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin} with \code{unpermitted_axiom_hard_error=true}), alongside the zero-import standalone Palomar package \code{lean/palomar_capset_degree6/} and a live negative tamper test (\code{Falsify/NegativeTamper.lean}, rejected with exit~$1$). Table~\ref{tab:sixkernel} summarizes the exact per-module kernel timings and declaration counts.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Claims ledger with epistemic labels and independent multi-kernel / multi-language verification.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.3in}l>{\raggedright\arraybackslash}p{1.95in}@{}}
+\toprule
+ID & Claim & Epistemic status & Primary verification \\
+\midrule
+C1 & $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$ ($\forall n$), $L_2^{\mathrm{loc}+}(H_3(N)) \ge N/10$ & \texttt{proof-checked} & 6/6 Lean kernels (\codesm{Lasserre2LocSubBoundary}) \\
+C2 & $L_3^{\mathrm{loc}+}(H_4(N)) \ge N/17$ ($\forall N$, $D_{17} = 193{,}100{,}552$) & \texttt{proof-checked} & 6/6 Lean kernels + Rust/Eshkol \\
+C3 & $L_3(H_3(\F_3^2)) = 4$ exact (unrestricted) & \texttt{proof-checked} & 6/6 Lean kernels + Palomar \\
+C4 & $L_3(H_3(\F_3^n)) \le \frac{13 \cdot 3^n + 27}{40} < 3^{n-1}$ ($\forall n \ge 4$, unrestricted) & \texttt{proof-checked} & 5/6 Lean kernels + 6/6 data/subcone + 4 langs \\
+C5 & $M_{\mathrm{BF}}(5) = 32$ exact ($15/15$ Breaker $[31]$, $16/16$ Maker $[32]$) & \texttt{computer-assisted} & Dual C++20 \& Safe Rust strict zero-pruning \\
+C6 & $\beta_7(8) \ge 31/42$ (period $84$) \& $\beta_9(9) \ge 50/63$ (period $63$) & \texttt{proof-checked} & 6/6 Lean kernels (\codesm{[propext, Quot.sound]}) \\
+C7 & $\beta_7(8) \le 31/42$ ($30.81\mathrm{M}$ edges) \& $\beta_9(9) \le 50/63$ ($24.34\mathrm{M}$ edges) & \texttt{computer-assisted} & Triple C++20/Rust/Zig bit-exact MN + audit \\
+C8 & $\beta_k(< \lpf(k)) = \frac{k-1}{k}$, $\beta_{2m}(2\text{--}(\lpf(2m-1)-1)) = \frac{2m-2}{2m-1}$ & \texttt{proof-checked} & 6/6 Lean kernels (\codesm{CompositeCutoffLaws}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Independent Lean~4.35.0 multi-kernel audit matrix (sealed receipt \texttt{six\_kernel\_phase\_receipt.txt}). All $47/47$ audited declarations use strictly standard axioms; the live tamper control \texttt{NegativeTamper.lean} is rejected with exit~$1$. On \texttt{Lasserre3CapSetPhase}, \texttt{nanoda\_bin} certifies $7/12$ targets ($4{,}070$ decls, $8.48\mathrm{s}$) while the $5$ targets reducing the $2{,}496$-element list \texttt{rowsO 6} hit Windows' $1\,\mathrm{MiB}$ main-thread stack cap (\texttt{0xC00000FD}), with all $12/12$ targets certified by \texttt{lean}, \texttt{leanchecker}, \texttt{paranoid}, \texttt{con-leche}, and \texttt{con-ron}.}
+\label{tab:sixkernel}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Module (targets) & \texttt{leanchecker} & \texttt{paranoid} & \texttt{con-leche} & \texttt{con-ron} & \texttt{nanoda\_bin} & Decls (CL / nanoda) \\
+\midrule
+\codesm{Lasserre2LocSubBoundary} (8) & $2.56\mathrm{s}$ & $2.78\mathrm{s}$ & $3.01\mathrm{s}$ & $1.94\mathrm{s}$ & $14.24\mathrm{s}$ & $4{,}712 / 5{,}024$ \\
+\codesm{Lasserre3LocH4} (6) & $3.00\mathrm{s}$ & $3.71\mathrm{s}$ & $3.81\mathrm{s}$ & $3.11\mathrm{s}$ & $21.39\mathrm{s}$ & $4{,}335 / 4{,}629$ \\
+\codesm{Lasserre3CapSetData} (9) & $35.68\mathrm{s}$ & $49.26\mathrm{s}$ & $1.15\mathrm{s}$ & $0.59\mathrm{s}$ & $0.74\mathrm{s}$ & $636 / 757$ \\
+\codesm{Lasserre3CapSetPhase} (12) & $46.85\mathrm{s}$ & $60.69\mathrm{s}$ & $42.25\mathrm{s}$ & $23.17\mathrm{s}$ & $8.48\mathrm{s}$ (7/12) & $4{,}646 / 4{,}070^*$ \\
+\codesm{CompositeCutoffLaws} (12) & $3.76\mathrm{s}$ & $4.68\mathrm{s}$ & $1.50\mathrm{s}$ & $0.83\mathrm{s}$ & $2.53\mathrm{s}$ & $2{,}742 / 3{,}041$ \\
+\midrule
+Palomar \codesm{Solution} (4) & $3.56\mathrm{s}$ & $4.72\mathrm{s}$ & $1.92\mathrm{s}$ & $1.02\mathrm{s}$ & $2.58\mathrm{s}$ & $2{,}246 / 2{,}454$ \\
+Palomar \codesm{NonVacuity} (1) & $0.79\mathrm{s}$ & $0.82\mathrm{s}$ & $2.07\mathrm{s}$ & $1.13\mathrm{s}$ & $2.67\mathrm{s}$ & $2{,}251 / 2{,}459$ \\
+Palomar \codesm{AdversarialTests} (1) & $0.77\mathrm{s}$ & $0.74\mathrm{s}$ & $0.31\mathrm{s}$ & $0.17\mathrm{s}$ & $0.08\mathrm{s}$ & $737 / 871$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Asymptotic cap-set exponent of $L_3(H_3(\F_3^n))$:} Theorem~\ref{thm:capset-phase} certifies the linear constant $760{,}267{,}170/2{,}339{,}838{,}423 \approx 0.324923 < 1/3$ for all $n \ge 4$, proving an exponential gap below $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$ for all $n \ge 5$, but it does not settle whether $L_3(H_3(\F_3^n))$ decays exponentially ($O((3-\varepsilon)^n)$) or stays linear $\Theta(3^n)$ as $n \to \infty$.
+  \item \textbf{Computer-assisted trust boundary:} The upper bounds $\beta_7(8) \le 31/42$, $\beta_9(9) \le 50/63$, and the exact threshold $M_{\mathrm{BF}}(5) = 32$ are \texttt{computer-assisted} rather than Lean-kernel proof-checked. We mitigated implementation risk via independent multi-language re-implementations (C++20, Safe Rust \texttt{\#![forbid(unsafe\_code)]}, Zig~0.17.1), bit-exact state/edge/surplus agreement, explicit post-convergence edge auditing, and strict zero-heuristic game-tree auditing with self-asserted disjoint-pairing checks; exporting compressed proof-tree witnesses into Lean~4 remains an engineering target.
+  \item \textbf{Status of Erd\H{o}s Problem \#142:} None of the results in this paper resolves Erd\H{o}s Problem \#142 on the asymptotic order of $r_k(N)$, which remains open.
+\end{enumerate}
+
+\begin{problem}[Linear vs.\ Sub-Linear Decay of $L_3(H_3(\F_3^n))$]
+Does there exist a constant $c > 0$ such that $L_3(H_3(\F_3^n)) \ge c \cdot 3^n$ for all $n \ge 1$, or does unrestricted Order-$3$ Lasserre already achieve $L_3(H_3(\F_3^n)) = o(3^n)$?
+\end{problem}
+
+\begin{problem}[Next Bounded-Difference Frontier $\beta_9(10)$ and $M_{\mathrm{BF}}(6)$]
+Determine the exact value of $\beta_9(10)$ (our period-$63$ witness for $\beta_9(9) = 50/63$ contains a step-$10$ $9$-AP starting at index $6$, as verified in \codesm{PalomarCapSetDegree6.adversarial_checks}) and establish the first nontrivial finite upper bound on $M_{\mathrm{BF}}(6)$.
+\end{problem}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Alexander Stephen Donahue} (\href{https://orcid.org/0009-0006-8168-9648}{ORCID: 0009-0006-8168-9648}): Conceptualization, Methodology, Formal Analysis, Software, Validation, Investigation, Data Curation, Writing---Original Draft, Writing---Review \& Editing, Project Administration. AI coding and proof-engineering assistants were used as interactive tooling for Lean~4 tactic synthesis, semidefinite dual rounding, C++20/Rust/Zig/NASM verifier implementation, and manuscript formatting; every mathematical theorem claimed as \texttt{proof-checked} was verified mechanically by independent Lean~4.35.0 kernels (Table~\ref{tab:sixkernel}) with zero \code{sorry} and zero custom axioms, and every \texttt{computer-assisted} claim was reproduced independently across multiple compiled languages under strict zero-heuristic auditing. All code, proofs, and sealed verification receipts are released under Apache-2.0 (referenced OEIS sequences retain CC BY-SA 4.0).
+
+\FloatBarrier
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

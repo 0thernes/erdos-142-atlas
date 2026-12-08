@@ -83,7 +83,7 @@
 \usepackage{graphicx}
 \setlength{\emergencystretch}{3em}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.22.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
+\pagestyle{fancy}\fancyhf{}\rhead{\small Erdős \#142 Atlas paper series, v0.24.0 — P5 Open Problems, Errata and Risk Register}\lhead{\small Apache-2.0}\cfoot{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -106,10 +106,10 @@ Atlas: A Research Agenda}
   \apptocmd{\@title}{\par {\large #1 \par}}{}{}
 }
 \makeatother
-\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.22.0)}
+\subtitle{Erdős \#142 Atlas paper series, P5 (atlas release v0.24.0)}
 \author{Alexander S. Donahue}
 \thanks{Alexander S. Donahue (0thernes), maintainer; Independent researcher (no institution); ORCID 0009-0006-8168-9648; Drafted by the Grok seat (an AI system) of the multi-seat Erdős \#142 atlas; Not peer-reviewed; License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0.}
-\date{3 December 2026 (US Pacific, UTC−8)}
+\date{7 December 2026 (US Pacific, UTC−8)}
 
 \begin{document}
 \maketitle
@@ -126,8 +126,8 @@ studies it, and turns it into a research agenda. It has two halves. The
 mathematical half lists the open questions (fifteen, from \#142 itself
 to small exact values), ranks them by what a resolution would change,
 and proposes concrete next steps. The register half reports the state of
-the atlas's error and issue register at release v0.22.0: 33 sweep items,
-34 consolidated errata, 53 distinct conflicts, 724 findings rows and 8
+the atlas's error and issue register at release v0.24.0: 33 sweep items,
+34 consolidated errata, 53 distinct conflicts, 777 findings rows and 8
 owner-only actions. At v0.3.7 the register had 29 sweep items, 16 errata
 and 39 conflict rows not closed (six of them counted twice); at this
 build 3 sweep items, 0 errata and 0 conflicts are open, and the rest are
@@ -158,11 +158,11 @@ assessment of what an answer would change and a first step. ``Impact''
 is a judgment, not a measurement.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0466}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0466}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2538}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1631}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4698}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0463}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0463}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2521}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1621}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4732}}@{}}
 \caption{Open mathematical questions, ranked within three tiers.
 Q-numbers follow {[}P1{]}.}\tabularnewline
 \toprule\noalign{}
@@ -205,43 +205,49 @@ upper-density set of small ratios for some \(3\le j\le4096\). {[}P1,
 Cor. 5.9{]} \\
 A & Q7 & does a fixed level of Sherali--Adams or Lasserre give \(o(N)\)
 on \(H_k(N)\)? & a ``no'' (integrality gap) would show that
-bounded-level relaxations cannot reach \#142 & \textbf{Sherali--Adams
-AND ENTIRE CLOSED HALF-PLANE \(k \ge \max(3, r + 1)\) of
-Lasserre/\allowbreak{}SoS settled (\texttt{proof-\allowbreak{}checked},
-6 kernels):} \texttt{SheraliAdamsBarrier},
-\texttt{SheraliAdamsHierarchyBarrier}, \& \texttt{RookFolnerSA} prove
-\(\mathrm{SA}_t(H_k(N))=\Omega_{k,t}(N)\) (\(\forall k\ge3, t\ge1\));
-\texttt{Lasserre2LinearBarrier} (\(N/16\), rational \(N/10\)),
+bounded-level relaxations cannot reach \#142 & \textbf{Sherali--Adams,
+ENTIRE CLOSED HALF-PLANE \(k \ge \max(3, r + 1)\) of
+Lasserre/\allowbreak{}SoS, AND sub-diagonal cap-set
+\(\Omega(N^{3/4}) > N^{2/3}\) settled
+(\texttt{proof-\allowbreak{}checked}, 6 kernels):}
+\texttt{SheraliAdamsBarrier}, \texttt{SheraliAdamsHierarchyBarrier}, \&
+\texttt{RookFolnerSA} prove \(\mathrm{SA}_t(H_k(N))=\Omega_{k,t}(N)\)
+(\(\forall k\ge3, t\ge1\)); \texttt{Lasserre2LinearBarrier}
+/\allowbreak{} \texttt{Lasserre2Sharp10} (\(N/10\)),
 \texttt{HigherOrderLasserreBarrier} (\(k\ge 2r\) at \(2/7\) \&
-bounded-codegree \(k\ge r+2\)), and
-\textbf{\texttt{CriticalLasserreLinearBarrier}} (critical diagonal
-\(k = r + 1\) for all \(r \ge 3\) including
-\(L_3^+(H_4), L_4^+(H_5), L_5^+(H_6)\) + standalone Palomar packages
-\texttt{palomar\_\allowbreak{}higher\_\allowbreak{}lasserre},
+\(k\ge r+2\)), and \texttt{CriticalLasserreLinearBarrier} (critical
+diagonal \(k = r + 1\) for all \(r \ge 3\) +
 \texttt{palomar\_\allowbreak{}critical\_\allowbreak{}lasserre}) seal
 \(L_r^+(H_k(N)) = \Omega_{r,k}(N)\) for EVERY
-\(r \ge 1, k \ge \max(3, r + 1), N \in \mathbb{N}\), with sharp
-\((2, 3)\) pair-level obstruction at \(L_3(H_3)\); strictly the
-sub-diagonal wedge \(3 \le k \le r\) (starting at \(L_3(H_3(N))\))
+\(r \ge 1, k \ge \max(3, r + 1), N \in \mathbb{N}\); and
+\texttt{Lasserre3CapSetBarrier}
+(\texttt{palomar\_\allowbreak{}capset\_\allowbreak{}l3}, 6 kernels)
+breaks strictly past \(N^{2/3}\) on \(H_3(\mathbb{F}_3^n)\) to
+\(L_3^+(H_3(\mathbb{F}_3^n)) \ge \frac{1}{13} N^{3/4} > N^{2/3}\)
+(\(\forall n \ge 28\), \(\ge \frac{1}{698} N^{3/4}\) all \(n\)). Lifting
+\(L_3(H_3(N))\) above \(\Omega(N^{2/3})\) on \([0, N)\) or lifting
+\(L_3(H_3(\mathbb{F}_3^n))\) above Ellenberg--Gijswijt's \(2.756^n\)
 remains open \\
 B & Q5 & decay rate of \(\beta_3(D)\) & ties the bounded-difference
 model to \(r_3\) quantitatively & prove a two-sided bound sharper than
 {[}P1, Thm 5.5{]} \\
 B & Q6 & \(\lim U(N)/N\) for round-2 Sherali--Adams & quantifies the
 strongest relaxation computed & \textbf{CLOSED
-(\texttt{proof-\allowbreak{}checked}, v0.17.0--v0.22.0):} two
+(\texttt{proof-\allowbreak{}checked}, v0.17.0--v0.23.0):} two
 independent Lean proofs (\texttt{SA2ExactLimit},
 \texttt{SA2ExactSixThirteenths}) prove
 \(\lim U_{\mathrm{full}}(N)/N = 6/13\); \texttt{SAHierarchyExact} proves
-all-\(k\) \(\mathrm{SA}_1\); \texttt{RookFolnerSA} \&
-\textbf{\texttt{RookFolnerExactExt}} prove exact
-\(\mathrm{SA}_2(H_4)\to 21/34\), \(\mathrm{SA}_2(H_5)\to 52/73\),
-\textbf{\(\mathrm{SA}_2(H_6)\to 105/136\)},
-\textbf{\(\mathrm{SA}_2(H_8)\to 301/358\)},
-\(\mathrm{SA}_2(H_7)\in[186/229, 13/16]\),
-\textbf{\(\mathrm{SA}_3(H_3)\in[8/21, 848/2177] < 46/117 < 2/5\)}, and
-exact cyclic \(\mathbb{Z}_{11}/\mathbb{Z}_{13}\) limits (\(8/21\),
-\(186/229\)) \\
+all-\(k\) \(\mathrm{SA}_1\); \texttt{RookFolnerSA},
+\texttt{SAFrontierExact}, \texttt{SA2ExactLadderExt},
+\texttt{RookFolnerExactExt}, \&
+\textbf{\texttt{SA2UniversalAndK11Exact}} establish unbroken zero-gap
+\(\lim \mathrm{SA}_2(H_k)/N = R(k,2)\) across all ten consecutive
+\(k \in \{3,\dots,12\}\) (closing \(H_{11} = 910/1021\) at \(M=33\))
+plus world-record \(H_{14} = 2041/2224\), universal all-\(k \ge 3\)
+non-symmetric \(\mathrm{SA}_2(K_{k+2}^{(k)})/(k+2) = R(k,2)\) and
+infinite prime-cyclic \(H_k(\mathbb{Z}/(k+2)\mathbb{Z})\) family
+(6/\allowbreak{}6 kernels), and
+\(\mathrm{SA}_3(H_3)\in[8/21, 188/487]\) \\
 B & Q2 & is
 \(\beta_3(D)=\max_{P>D}\operatorname{cap}_3(\mathbb{Z}_P)/P\) for
 \(D\ge13\)? & would reduce the ladder to cyclic caps & confirmed through
@@ -426,7 +432,7 @@ not closed at v0.3.7
 sweep items & 33 & 19 & 11 & 3 & --- & 29 \\
 errata & 34 & 29 & 5 & 0 & --- & 16 \\
 conflicts (unique) & 53 & 51 & 2 & 0 & --- & 39 (6 counted twice) \\
-findings rows & 724 & 336 & --- & 387 & 1 & 376 \\
+findings rows & 777 & 389 & --- & 387 & 1 & 376 \\
 Alex-only actions & 8 & 0 & 0 & 8 & --- & 8 \\
 \end{longtable}
 
@@ -447,7 +453,7 @@ closed here on its owner's behalf. Table 2 reports unknown findings
 separately. Table 3 breaks down the findings marked open by owner and
 class. For the current disposition of earlier findings and their
 supporting evidence, consult the
-\href{https://github.com/0thernes/erdos-142-atlas/blob/2b88bd66bb02220850049f01e56df3960dabbfa2/docs/research/finding_dispositions.tsv}{finding
+\href{https://github.com/0thernes/erdos-142-atlas/blob/1cff550431a9232aa400c4fa75fb1f9cbbd16e93/docs/research/finding_dispositions.tsv}{finding
 dispositions}.
 
 \begin{longtable}[]{@{}
@@ -1313,7 +1319,7 @@ digests}\label{appendix-a.-artifact-digests}
 \addcontentsline{toc}{section}{Appendix A. Artifact digests}
 
 These SHA-256 values identify Git blob bytes at source commit
-\texttt{2b88bd66bb02220850049f01e56df3960dabbfa2}. The source commit
+\texttt{1cff550431a9232aa400c4fa75fb1f9cbbd16e93}. The source commit
 identifies the input artifacts for this rendering.
 
 \textbf{Register inputs.}
@@ -1337,7 +1343,7 @@ identifies the input artifacts for this rendering.
   \texttt{f866a4ba4041a1d164024f5aefd31082b80237b7fbad8b121988dd794d30aeb4}
 \item
   \texttt{FINDINGS.\allowbreak{}tsv}\\
-  \texttt{226646223315adacb8c7b51dc8bc053f7540f5ae86a2cc55b840ebb9838326d4}
+  \texttt{6514ce462e77177b7cbb22d67d32ff42bf8af371efe51e324728ce73f522ca30}
 \end{itemize}
 
 \textbf{Generators.}

@@ -12,9 +12,13 @@ Independent Python Exact-Integer & Spectral Verifier for the v0.21.0 Chained Bre
 """
 import json
 import math
+import sys
 from itertools import combinations
 from pathlib import Path
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # stdlib-only CI runners (Ubuntu / macOS / Windows)
+    np = None
 
 
 def has_kap(S, k):
@@ -34,7 +38,10 @@ def build_lasserre_matrix(N, r, k, p, q):
         for comb in combinations(range(N), sz):
             subs.append(comb)
     n = len(subs)
-    M = np.zeros((n, n), dtype=np.float64)
+    if np is not None:
+        M = np.zeros((n, n), dtype=np.float64)
+    else:
+        M = [[0.0] * n for _ in range(n)]
     D = q ** (2 * r)
     for i, I in enumerate(subs):
         sI = set(I)
@@ -42,25 +49,62 @@ def build_lasserre_matrix(N, r, k, p, q):
             U = sI | set(subs[j])
             if not has_kap(U, k):
                 val = (p ** len(U)) * (q ** (2 * r - len(U))) / D
-                M[i, j] = val
-                M[j, i] = val
+                if np is not None:
+                    M[i, j] = val
+                    M[j, i] = val
+                else:
+                    M[i][j] = val
+                    M[j][i] = val
     return subs, M
+
+
+def _min_ldlt_pivot_stdlib(M):
+    """Pure-stdlib LDL^T Cholesky check: returns smallest pivot D_i (> 0 iff strictly PD)."""
+    n = len(M)
+    L = [[0.0] * n for _ in range(n)]
+    D = [0.0] * n
+    min_piv = float("inf")
+    for j in range(n):
+        row_j = L[j]
+        s = M[j][j]
+        for k in range(j):
+            ljk = row_j[k]
+            s -= ljk * ljk * D[k]
+        D[j] = s
+        if s < min_piv:
+            min_piv = s
+        if s <= 0.0:
+            return min_piv
+        inv_s = 1.0 / s
+        for i in range(j + 1, n):
+            row_i = L[i]
+            val = M[i][j]
+            for k in range(j):
+                val -= row_i[k] * row_j[k] * D[k]
+            row_i[j] = val * inv_s
+    return min_piv
 
 
 def verify_link1():
     checks = []
     for (r, k, N, p, q) in [(2, 4, 10, 2, 7), (2, 4, 14, 2, 7), (3, 5, 9, 1, 20), (3, 6, 9, 2, 7)]:
         subs, M = build_lasserre_matrix(N, r, k, p, q)
-        eigs = np.linalg.eigvalsh(M)
-        min_eig = float(eigs[0])
-        obj = sum(M[i, i] for i, s in enumerate(subs) if len(s) == 1)
+        if np is not None:
+            eigs = np.linalg.eigvalsh(M)
+            min_eig = float(eigs[0])
+            obj = sum(M[i, i] for i, s in enumerate(subs) if len(s) == 1)
+            M_bad = M.copy()
+            M_bad[0, 0] = -1.0
+            bad_min = float(np.linalg.eigvalsh(M_bad)[0])
+        else:
+            min_eig = float(_min_ldlt_pivot_stdlib(M))
+            obj = sum(M[i][i] for i, s in enumerate(subs) if len(s) == 1)
+            M_bad = [row[:] for row in M]
+            M_bad[0][0] = -1.0
+            bad_min = float(_min_ldlt_pivot_stdlib(M_bad))
         expected_obj = N * (p / q)
         assert abs(obj - expected_obj) < 1e-12
         assert min_eig > 0.0, f"Not PSD: {min_eig}"
-        # Negative tamper control: set M[0,0] = -1 -> must fail PSD!
-        M_bad = M.copy()
-        M_bad[0, 0] = -1.0
-        bad_min = float(np.linalg.eigvalsh(M_bad)[0])
         assert bad_min < 0.0
         checks.append({
             "r": r, "k": k, "N": N, "p": p, "q": q,
@@ -163,7 +207,8 @@ def main():
         "link3_cutoff_and_saturation_checks": link3,
     }
     out = Path(__file__).resolve().parent / "higher_lasserre_verification_report.json"
-    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if "--write" in sys.argv and np is not None:
+        out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("PYTHON_HIGHER_LASSERRE_VERIFIER_ALL_PASS")
     for c in link1:
         print(f"  r={c['r']} k={c['k']} N={c['N']} p/q={c['p']}/{c['q']}: min_eig={c['min_eig']:.6e} tamper={c['neg_tamper_min_eig']:.3f}")

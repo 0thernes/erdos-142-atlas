@@ -1,0 +1,12 @@
+=== ISO C11 (-std=c11 -Wall -Wextra -Werror) + HAND-WRITTEN x86-64 NASM ASM AUDIT (v0.23.0) ===
+[C11 LINK 1 PASS] 3-Species Tilted Tower r=0.559472 > v0.22(0.559431) > ER(0.55515): C_base2=2.588995 < 2.58900, C_nat=2.155480 < 2.15549
+[C11 LINK 2 PASS] Sub-Krawtchouk localizing Cholesky PSD verified on ALL 12 lines of Cap(F_3^2) (L2_loc+ >= 3) & ALL 20 3-APs of H_3(10) (L2_loc+ >= 1)
+[C11+NASM WITNESS PASS] k=9 P=27 W=22 (0x7ef77eb): D=8 free, first_ap=9, tamper bit2 -> step=1
+[C11+NASM WITNESS PASS] k=8 P=56 W=43 (0xf7eef7bd7cddf9): D=10 free, first_ap=11, tamper bit1 -> step=4
+[C11+NASM LINK 4 PASS] k=9 D=1 8/9: BIT-EXACT states=13 max_surplus=8 verified_edges=13
+[C11+NASM LINK 4 PASS] k=9 D=2 8/9: BIT-EXACT states=19 max_surplus=8 verified_edges=19
+[C11+NASM LINK 4 PASS] k=9 D=3 6/7: BIT-EXACT states=146 max_surplus=10 verified_edges=152
+[C11+NASM LINK 4 PASS] k=9 D=7 22/27: BIT-EXACT states=335020 max_surplus=98 verified_edges=353059
+[C11+NASM LINK 4 PASS] k=9 D=8 22/27: BIT-EXACT states=353061 max_surplus=98 verified_edges=364327
+[C11+NASM TAMPER PASS] k=9 D=3 17/20 correctly rejected (status=-1, states=49152)
+C11_NASM_V023_ALL_PASS

@@ -1,0 +1,112 @@
+
+================ SWEEP k=5 N=34 BF ================
+DFPN_SELF_CHECK k=3 N= 4 MF => Breaker (expected Breaker) nodes=1 forks=0 es=1
+DFPN_SELF_CHECK k=3 N= 5 MF => Maker (expected Maker) nodes=2 forks=1 es=0
+DFPN_SELF_CHECK k=3 N= 9 BF => Breaker (expected Breaker) nodes=88 forks=5 es=20
+DFPN_SELF_CHECK k=3 N=10 BF => Maker (expected Maker) nodes=16 forks=5 es=0
+DFPN_SELF_CHECK k=4 N=12 MF => Breaker (expected Breaker) nodes=267 forks=0 es=31
+DFPN_SELF_CHECK k=4 N=13 MF => Maker (expected Maker) nodes=395 forks=14 es=10
+DFPN_SELF_CHECK k=4 N=16 BF => Breaker (expected Breaker) nodes=27809 forks=485 es=3111
+DFPN_SELF_CHECK k=4 N=17 BF => Maker (expected Maker) nodes=7022 forks=184 es=485
+ALL 8 EXACT k=3,4 DFPN SELF-CHECKS PASSED!
+=== DFPN Assault k=5 N=34 BF (nLines=128, 17 openings, tt=2^24, lim=150M, threads=4) ===
+  [DFPN k=5 N=34 BF] mv= 0 => Maker | nodes=516150 | forks=1672 | es=8476 | 1.53s
+  [DFPN k=5 N=34 BF] mv= 2 => Maker | nodes=1357274 | forks=10575 | es=147238 | 1.95s
+  [DFPN k=5 N=34 BF] mv= 3 => Maker | nodes=1683925 | forks=9941 | es=180144 | 2.51s
+  [DFPN k=5 N=34 BF] mv= 1 => Maker | nodes=848139 | forks=2086 | es=2171 | 2.61s
+  [DFPN k=5 N=34 BF] mv= 4 => Maker | nodes=472828 | forks=1890 | es=5736 | 1.30s
+  [DFPN k=5 N=34 BF] mv= 5 => Maker | nodes=776192 | forks=4233 | es=35716 | 1.69s
+  [DFPN k=5 N=34 BF] mv= 6 => Maker | nodes=454259 | forks=2047 | es=6052 | 1.38s
+  [DFPN k=5 N=34 BF] mv= 8 => Maker | nodes=1003223 | forks=6287 | es=67292 | 1.95s
+  [DFPN k=5 N=34 BF] mv= 7 => Maker | nodes=1362001 | forks=7485 | es=79738 | 2.52s
+  [DFPN k=5 N=34 BF] mv= 9 => Maker | nodes=650827 | forks=3653 | es=25027 | 1.53s
+  [DFPN k=5 N=34 BF] mv=10 => Maker | nodes=1312734 | forks=8415 | es=100106 | 2.17s
+  [DFPN k=5 N=34 BF] mv=11 => Maker | nodes=1915377 | forks=12694 | es=186824 | 2.76s
+  [DFPN k=5 N=34 BF] mv=12 => Maker | nodes=6206003 | forks=42603 | es=700679 | 7.09s
+  [DFPN k=5 N=34 BF] mv=14 => Maker | nodes=7197090 | forks=46889 | es=815595 | 8.49s
+  [DFPN k=5 N=34 BF] mv=15 => Maker | nodes=6036051 | forks=44694 | es=672203 | 8.10s
+  [DFPN k=5 N=34 BF] mv=16 => Maker | nodes=5621770 | forks=33188 | es=537654 | 8.60s
+  [DFPN k=5 N=34 BF] mv=13 => TIMEOUT | nodes=150000001 | forks=83399 | es=1262561 | 84.61s
+DFPN_SUMMARY k=5 N=34 BF: Maker=16/17 Breaker=0 Timeout=1 | 89.89s
+
+================ SWEEP k=5 N=33 BF ================
+DFPN_SELF_CHECK k=3 N= 4 MF => Breaker (expected Breaker) nodes=1 forks=0 es=1
+DFPN_SELF_CHECK k=3 N= 5 MF => Maker (expected Maker) nodes=2 forks=1 es=0
+DFPN_SELF_CHECK k=3 N= 9 BF => Breaker (expected Breaker) nodes=88 forks=5 es=20
+DFPN_SELF_CHECK k=3 N=10 BF => Maker (expected Maker) nodes=16 forks=5 es=0
+DFPN_SELF_CHECK k=4 N=12 MF => Breaker (expected Breaker) nodes=267 forks=0 es=31
+DFPN_SELF_CHECK k=4 N=13 MF => Maker (expected Maker) nodes=395 forks=14 es=10
+DFPN_SELF_CHECK k=4 N=16 BF => Breaker (expected Breaker) nodes=27809 forks=485 es=3111
+DFPN_SELF_CHECK k=4 N=17 BF => Maker (expected Maker) nodes=7022 forks=184 es=485
+ALL 8 EXACT k=3,4 DFPN SELF-CHECKS PASSED!
+=== DFPN Assault k=5 N=33 BF (nLines=120, 17 openings, tt=2^24, lim=250M, threads=4) ===
+  [DFPN k=5 N=33 BF] mv= 3 => Maker | nodes=551177 | forks=2853 | es=27946 | 1.39s
+  [DFPN k=5 N=33 BF] mv= 1 => Maker | nodes=460575 | forks=1831 | es=15633 | 1.42s
+  [DFPN k=5 N=33 BF] mv= 0 => Maker | nodes=481227 | forks=1867 | es=7288 | 1.70s
+  [DFPN k=5 N=33 BF] mv= 2 => Maker | nodes=1234024 | forks=7236 | es=110798 | 2.26s
+  [DFPN k=5 N=33 BF] mv= 4 => Maker | nodes=533723 | forks=2271 | es=10881 | 1.92s
+  [DFPN k=5 N=33 BF] mv= 5 => Maker | nodes=761331 | forks=4194 | es=47094 | 1.90s
+  [DFPN k=5 N=33 BF] mv= 7 => Maker | nodes=1141775 | forks=7913 | es=114364 | 1.87s
+  [DFPN k=5 N=33 BF] mv= 6 => Maker | nodes=3247691 | forks=22632 | es=335946 | 4.99s
+  [DFPN k=5 N=33 BF] mv= 9 => Maker | nodes=2278826 | forks=13676 | es=202049 | 3.67s
+  [DFPN k=5 N=33 BF] mv= 8 => Maker | nodes=2481442 | forks=15700 | es=191340 | 4.24s
+  [DFPN k=5 N=33 BF] mv=10 => Maker | nodes=5179514 | forks=36421 | es=526556 | 6.91s
+  [DFPN k=5 N=33 BF] mv=11 => Maker | nodes=3242623 | forks=21350 | es=326776 | 4.38s
+  [DFPN k=5 N=33 BF] mv=15 => Maker | nodes=8322488 | forks=54414 | es=922698 | 12.25s
+  [DFPN k=5 N=33 BF] mv=14 => Maker | nodes=13538743 | forks=98344 | es=1469725 | 21.41s
+  [DFPN k=5 N=33 BF] mv=13 => TIMEOUT | nodes=250000001 | forks=98651 | es=1461686 | 111.10s
+  [DFPN k=5 N=33 BF] mv=16 => TIMEOUT | nodes=250000001 | forks=98196 | es=1503347 | 171.06s
+  [DFPN k=5 N=33 BF] mv=12 => TIMEOUT | nodes=250000001 | forks=117202 | es=1600607 | 193.89s
+DFPN_SUMMARY k=5 N=33 BF: Maker=14/17 Breaker=0 Timeout=3 | 200.99s
+
+================ SWEEP k=5 N=32 BF ================
+DFPN_SELF_CHECK k=3 N= 4 MF => Breaker (expected Breaker) nodes=1 forks=0 es=1
+DFPN_SELF_CHECK k=3 N= 5 MF => Maker (expected Maker) nodes=2 forks=1 es=0
+DFPN_SELF_CHECK k=3 N= 9 BF => Breaker (expected Breaker) nodes=88 forks=5 es=20
+DFPN_SELF_CHECK k=3 N=10 BF => Maker (expected Maker) nodes=16 forks=5 es=0
+DFPN_SELF_CHECK k=4 N=12 MF => Breaker (expected Breaker) nodes=267 forks=0 es=31
+DFPN_SELF_CHECK k=4 N=13 MF => Maker (expected Maker) nodes=395 forks=14 es=10
+DFPN_SELF_CHECK k=4 N=16 BF => Breaker (expected Breaker) nodes=27809 forks=485 es=3111
+DFPN_SELF_CHECK k=4 N=17 BF => Maker (expected Maker) nodes=7022 forks=184 es=485
+ALL 8 EXACT k=3,4 DFPN SELF-CHECKS PASSED!
+=== DFPN Assault k=5 N=32 BF (nLines=112, 16 openings, tt=2^24, lim=250M, threads=4) ===
+  [DFPN k=5 N=32 BF] mv= 3 => Maker | nodes=535437 | forks=2546 | es=18538 | 1.56s
+  [DFPN k=5 N=32 BF] mv= 1 => Maker | nodes=506457 | forks=2192 | es=14470 | 1.60s
+  [DFPN k=5 N=32 BF] mv= 0 => Maker | nodes=577480 | forks=2126 | es=22124 | 1.68s
+  [DFPN k=5 N=32 BF] mv= 2 => Maker | nodes=671067 | forks=3180 | es=29396 | 1.72s
+  [DFPN k=5 N=32 BF] mv= 5 => Maker | nodes=992484 | forks=5433 | es=77604 | 2.11s
+  [DFPN k=5 N=32 BF] mv= 4 => Maker | nodes=1143310 | forks=6873 | es=94357 | 2.26s
+  [DFPN k=5 N=32 BF] mv= 8 => Maker | nodes=1688767 | forks=9872 | es=124524 | 2.78s
+  [DFPN k=5 N=32 BF] mv= 7 => Maker | nodes=3368175 | forks=22325 | es=304088 | 5.04s
+  [DFPN k=5 N=32 BF] mv= 6 => Maker | nodes=3371472 | forks=22036 | es=287992 | 5.19s
+  [DFPN k=5 N=32 BF] mv=11 => Maker | nodes=2565036 | forks=15955 | es=218718 | 4.15s
+  [DFPN k=5 N=32 BF] mv= 9 => Maker | nodes=8291423 | forks=59351 | es=802045 | 11.84s
+  [DFPN k=5 N=32 BF] mv=14 => Maker | nodes=6679750 | forks=47755 | es=668398 | 9.11s
+  [DFPN k=5 N=32 BF] mv=12 => Maker | nodes=15285292 | forks=101035 | es=1439971 | 26.67s
+  [DFPN k=5 N=32 BF] mv=15 => TIMEOUT | nodes=250000001 | forks=113922 | es=1616113 | 107.11s
+  [DFPN k=5 N=32 BF] mv=10 => TIMEOUT | nodes=250000001 | forks=106932 | es=1536839 | 128.91s
+  [DFPN k=5 N=32 BF] mv=13 => TIMEOUT | nodes=250000001 | forks=97776 | es=1379886 | 153.82s
+DFPN_SUMMARY k=5 N=32 BF: Maker=13/16 Breaker=0 Timeout=3 | 164.88s
+
+================ SWEEP k=5 N=31 BF ================
+DFPN_SELF_CHECK k=3 N= 4 MF => Breaker (expected Breaker) nodes=1 forks=0 es=1
+DFPN_SELF_CHECK k=3 N= 5 MF => Maker (expected Maker) nodes=2 forks=1 es=0
+DFPN_SELF_CHECK k=3 N= 9 BF => Breaker (expected Breaker) nodes=88 forks=5 es=20
+DFPN_SELF_CHECK k=3 N=10 BF => Maker (expected Maker) nodes=16 forks=5 es=0
+DFPN_SELF_CHECK k=4 N=12 MF => Breaker (expected Breaker) nodes=267 forks=0 es=31
+DFPN_SELF_CHECK k=4 N=13 MF => Maker (expected Maker) nodes=395 forks=14 es=10
+DFPN_SELF_CHECK k=4 N=16 BF => Breaker (expected Breaker) nodes=27809 forks=485 es=3111
+DFPN_SELF_CHECK k=4 N=17 BF => Maker (expected Maker) nodes=7022 forks=184 es=485
+ALL 8 EXACT k=3,4 DFPN SELF-CHECKS PASSED!
+=== DFPN Assault k=5 N=31 BF (nLines=105, 16 openings, tt=2^24, lim=250M, threads=4) ===
+  [DFPN k=5 N=31 BF] mv= 0 => Maker | nodes=710958 | forks=3353 | es=34484 | 2.56s
+  [DFPN k=5 N=31 BF] mv= 3 => Maker | nodes=1335742 | forks=7826 | es=109166 | 3.44s
+  [DFPN k=5 N=31 BF] mv= 2 => Maker | nodes=1301866 | forks=9182 | es=98484 | 3.45s
+  [DFPN k=5 N=31 BF] mv= 1 => Maker | nodes=2842548 | forks=20223 | es=265673 | 6.08s
+  [DFPN k=5 N=31 BF] mv= 4 => Maker | nodes=1527703 | forks=10980 | es=133476 | 3.57s
+  [DFPN k=5 N=31 BF] mv= 5 => Maker | nodes=2090794 | forks=14280 | es=156385 | 4.70s
+  [DFPN k=5 N=31 BF] mv= 6 => Maker | nodes=2409183 | forks=15955 | es=200161 | 4.99s
+  [DFPN k=5 N=31 BF] mv= 7 => TIMEOUT | nodes=250000001 | forks=104310 | es=1226201 | 157.55s
+  [DFPN k=5 N=31 BF] mv= 9 => TIMEOUT | nodes=250000001 | forks=118770 | es=1351406 | 168.12s
+  [DFPN k=5 N=31 BF] mv=10 => TIMEOUT | nodes=250000001 | forks=116458 | es=1384626 | 192.97s
+  [DFPN k=5 N=31 BF] mv= 8 => TIMEOUT | nodes=250000001 | forks=89976 | es=1074719 | 199.40s

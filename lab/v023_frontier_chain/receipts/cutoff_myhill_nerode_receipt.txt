@@ -1,0 +1,26 @@
+=== CMD: cutoff_myhill_nerode 7 8 31 42 25 2000 (rc=0) ===
+MN64_RESULT k=3 D=4 frac=4/9 (0.44444444) status=PROVED states=26 pops=28 max_surplus=16 verified_edges=36 secs=0.008
+MN64_RESULT k=3 D=9 frac=2/5 (0.40000000) status=PROVED states=163 pops=164 max_surplus=12 verified_edges=210 secs=0.008
+MN64_RESULT k=4 D=7 frac=6/11 (0.54545455) status=PROVED states=410 pops=410 max_surplus=28 verified_edges=575 secs=0.008
+MN64_RESULT k=5 D=6 frac=11/17 (0.64705882) status=PROVED states=5123 pops=7079 max_surplus=63 verified_edges=7713 secs=0.013
+MN64_RESULT k=7 D=7 frac=37/49 (0.75510204) status=PROVED states=177034 pops=234656 max_surplus=247 verified_edges=275700 secs=0.086
+MN64_RESULT k=7 D=7 frac=36/49 (0.73469388) status=STATE_CAP states=2936012 pops=4477179 max_surplus=288 verified_edges=0 secs=1.083
+MN128_RESULT k=8 D=7 frac=11/14 (0.78571429) status=PROVED states=278776 pops=382862 max_surplus=66 verified_edges=451219 secs=0.117
+MN128_RESULT k=9 D=7 frac=22/27 (0.81481481) status=PROVED states=146969 pops=193852 max_surplus=98 verified_edges=243392 secs=0.062
+ALL 8 MYHILL-NERODE AUTOMATON SELF-CHECKS PASSED!
+MN64_RESULT k=7 D=8 frac=31/42 (0.73809524) status=PROVED states=19163421 pops=42251083 max_surplus=241 verified_edges=30809329 secs=16.251
+  [k=7 D=8 31/42] states=9285928 pops=16777216 maxPhi=241 qSize=145320 4.2s
+  [k=7 D=8 31/42] states=16309431 pops=33554432 maxPhi=241 qSize=98091 8.8s
+
+=== CMD: cutoff_myhill_nerode 9 9 50 63 25 2000 (rc=0) ===
+MN64_RESULT k=3 D=4 frac=4/9 (0.44444444) status=PROVED states=26 pops=28 max_surplus=16 verified_edges=36 secs=0.008
+MN64_RESULT k=3 D=9 frac=2/5 (0.40000000) status=PROVED states=163 pops=164 max_surplus=12 verified_edges=210 secs=0.010
+MN64_RESULT k=4 D=7 frac=6/11 (0.54545455) status=PROVED states=410 pops=410 max_surplus=28 verified_edges=575 secs=0.010
+MN64_RESULT k=5 D=6 frac=11/17 (0.64705882) status=PROVED states=5123 pops=7079 max_surplus=63 verified_edges=7713 secs=0.010
+MN64_RESULT k=7 D=7 frac=37/49 (0.75510204) status=PROVED states=177034 pops=234656 max_surplus=247 verified_edges=275700 secs=0.077
+MN64_RESULT k=7 D=7 frac=36/49 (0.73469388) status=STATE_CAP states=2936012 pops=4477179 max_surplus=288 verified_edges=0 secs=1.074
+MN128_RESULT k=8 D=7 frac=11/14 (0.78571429) status=PROVED states=278776 pops=382862 max_surplus=66 verified_edges=451219 secs=0.122
+MN128_RESULT k=9 D=7 frac=22/27 (0.81481481) status=PROVED states=146969 pops=193852 max_surplus=98 verified_edges=243392 secs=0.072
+ALL 8 MYHILL-NERODE AUTOMATON SELF-CHECKS PASSED!
+MN128_RESULT k=9 D=9 frac=50/63 (0.79365079) status=PROVED states=15042903 pops=17622234 max_surplus=300 verified_edges=24339451 secs=8.932
+  [k=9 D=9 50/63] states=14471389 pops=16777216 maxPhi=300 qSize=124571 4.8s

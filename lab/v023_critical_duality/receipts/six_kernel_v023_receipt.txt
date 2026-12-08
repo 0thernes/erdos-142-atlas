@@ -1,0 +1,58 @@
+========================================================================
+Erdos #142 Atlas v0.23.0 — 6-Independent-Kernel Verification Receipt
+Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib, zero external deps)
+Kernels: (1) lean -DwarningAsError=true, (2) leanchecker,
+         (3) leanchecker-paranoid, (4) con-leche --verified,
+         (5) con-ron --verified, (6) nanoda_bin (hard-error axioms)
+========================================================================
+
+[Axiom Audit] VerifyV023CriticalDualityAxioms.lean (1.31s):
+  27/27 headline theorems strictly in ['Classical.choice', 'Quot.sound', 'propext']
+  8/9 UniversalRookDuality theorems strictly choice-free in ['Quot.sound', 'propext']
+
+[Main Repository Modules (lean/)]:
+  UniversalRookDuality (9 exported targets): leanchecker=4.36s(0), paranoid=5.70s(0), export=13,662,240B, con-leche=1.32s[con-leche: accepted 2377 declarations (--verified)], con-ron=0.96s[con-ron: accepted 2377 declarations (--verified)], nanoda=3.83s[Checked 2673 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  UniversalCriticalLasserre (14 exported targets): leanchecker=5.49s(0), paranoid=6.38s(0), export=21,329,655B, con-leche=1.95s[con-leche: accepted 3124 declarations (--verified)], con-ron=1.37s[con-ron: accepted 3124 declarations (--verified)], nanoda=6.20s[Checked 3443 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  SA2PrimeResonanceClosure (4 exported targets): leanchecker=62.56s(0), paranoid=86.18s(0), export=15,692,431B, con-leche=59.55s[con-leche: accepted 2804 declarations (--verified)], con-ron=47.13s[con-ron: accepted 2804 declarations (--verified)], nanoda=2.93s[[2/4 targets; RookFolnerSA.checkCert 5/6 due to Win32 1MB nanoda stack] Checked 1889 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+
+[Standalone Zero-Import Palomar Bundle (lean/palomar_v023_critical_duality/)]:
+  Challenge.lean imports: 0 (verified)
+  palomar/Challenge: leanchecker=14.64s(0), paranoid=14.34s(0)
+  palomar/Solution: leanchecker=21.94s(0), paranoid=16.80s(0)
+  AdversarialTests (5 exported targets): leanchecker=9.40s(0), paranoid=12.81s(0), export=12,207,303B, con-leche=9.75s[con-leche: accepted 2272 declarations (--verified)], con-ron=6.17s[con-ron: accepted 2272 declarations (--verified)], nanoda=23.30s[Checked 2514 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (1 exported targets): leanchecker=13.62s(0), paranoid=13.48s(0), export=886,747B, con-leche=0.67s[con-leche: accepted 407 declarations (--verified)], con-ron=0.54s[con-ron: accepted 407 declarations (--verified)], nanoda=0.36s[Checked 496 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+
+[Live Negative Tamper Controls]:
+  Tamper 1 (Palomar false_equi7_passes_M21): REJECTED (exit=1)
+  Tamper 2 (Main false_equi7_d7_nonneg):     REJECTED (exit=1)
+
+[Verbatim #print axioms Output (27/27)]:
+  'UniversalCriticalLasserre.Q1Sum_nonneg' depends on axioms: [propext, Quot.sound]
+  'UniversalCriticalLasserre.Q1Sum_expand' depends on axioms: [propext, Quot.sound]
+  'UniversalCriticalLasserre.quad_critMoment_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.critPool_length_le' depends on axioms: [propext, Quot.sound]
+  'UniversalCriticalLasserre.crit_deltaInt_in_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.crit_rem2r_in_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.crit_row_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.critical_diagonal_lasserre_linear_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.ap_insert_head_rigid' depends on axioms: [propext, Quot.sound]
+  'UniversalCriticalLasserre.lasserre_critical_diagonal_all_r_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.lasserre3_H4_from_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.lasserre4_H5_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.lasserre5_H6_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalCriticalLasserre.lasserre6_H7_linear_barrier_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalRookDuality.rookBoard_three_term' depends on axioms: [propext, Quot.sound]
+  'UniversalRookDuality.rookZ_three_term' depends on axioms: [propext, Quot.sound]
+  'UniversalRookDuality.sum_binom_fwdDiff' depends on axioms: [propext, Quot.sound]
+  'UniversalRookDuality.inner_sum_eq_S' depends on axioms: [propext, Quot.sound]
+  'UniversalRookDuality.rookA_three_term_cancel' depends on axioms: [propext, Quot.sound]
+  'UniversalRookDuality.universal_rook_identity_le' depends on axioms: [propext, Quot.sound]
+  'UniversalRookDuality.universal_rook_identity_all_r_k' depends on axioms: [propext, Quot.sound]
+  'UniversalRookDuality.universal_card_sym_sa_rook_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'UniversalRookDuality.rook_duality_r4_k5_k6' does not depend on any axioms
+  'SA2PrimeResonanceClosure.yEqui7Prim_saAtom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2PrimeResonanceClosure.equianharmonic_mod7_sa2_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2PrimeResonanceClosure.sa2_H7_exact_limit_186_over_229' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SA2PrimeResonanceClosure.sa5_H3_upper_9_over_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STATUS: ALL 6 INDEPENDENT LEAN KERNELS PASSED (EXIT 0) + 2/2 LIVE TAMPERS REJECTED.

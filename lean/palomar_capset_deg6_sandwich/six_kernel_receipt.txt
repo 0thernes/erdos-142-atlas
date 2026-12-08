@@ -1,0 +1,38 @@
+=== PALOMAR ZERO-IMPORT 6-KERNEL AUDIT: lean/palomar_capset_deg6_sandwich ===
+Toolchain: leanprover/lean4:v4.35.0 (zero external imports, zero Mathlib)
+
+[1/6] lean -DwarningAsError=true Challenge.lean: exit=0 (0.73s)
+[1/6] lean -DwarningAsError=true Solution.lean: exit=0 (3.72s)
+[1/6] lean -DwarningAsError=true NonVacuity.lean: exit=0 (1.49s)
+[1/6] lean -DwarningAsError=true AdversarialTests.lean: exit=0 (0.69s)
+[AXIOMS] 6/6 Palomar targets strictly standard axioms (0.55s):
+  'PalomarCapSetDeg6Sandwich.solve_capset_deg6_exp_gap_and_sandwich_bounds' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound]
+  'PalomarCapSetDeg6Sandwich.solve_f33_cap9_cap20_and_floor_separation' depends on axioms: [propext, Quot.sound]
+  'PalomarCapSetDeg6Sandwich.solve_universal_coprime_sa2_nogo_all_k' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound]
+  'PalomarCapSetDeg6Sandwich.solve_odd_unit_det_and_h17_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PalomarCapSetDeg6Sandwich.nonvacuity_checks' does not depend on any axioms
+  'PalomarCapSetDeg6Sandwich.adversarial_checks' depends on axioms: [propext, Quot.sound]
+
+[2/6] leanchecker Challenge: exit=0 (0.78s)
+[3/6] leanchecker-paranoid Challenge: exit=0 (0.77s)
+[2/6] leanchecker Solution: exit=0 (2.93s)
+[3/6] leanchecker-paranoid Solution: exit=0 (3.44s)
+[2/6] leanchecker NonVacuity: exit=0 (1.18s)
+[3/6] leanchecker-paranoid NonVacuity: exit=0 (1.39s)
+[2/6] leanchecker AdversarialTests: exit=0 (0.82s)
+[3/6] leanchecker-paranoid AdversarialTests: exit=0 (0.80s)
+  leanexport NonVacuity (5 targets): 18,237,691 B (1.30s)
+[4/6] con-leche --verified NonVacuity: exit=0 (1.55s) con-leche: accepted 3335 declarations (--verified)
+[5/6] con-ron --verified NonVacuity: exit=0 (0.89s) con-ron: accepted 3335 declarations (--verified)
+[6/6] nanoda_bin NonVacuity: exit=0 (2.78s) Checked 3705 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+  leanexport AdversarialTests (1 targets): 1,053,592 B (0.77s)
+[4/6] con-leche --verified AdversarialTests: exit=0 (0.31s) con-leche: accepted 485 declarations (--verified)
+[5/6] con-ron --verified AdversarialTests: exit=0 (0.18s) con-ron: accepted 485 declarations (--verified)
+[6/6] nanoda_bin AdversarialTests: exit=0 (0.09s) Checked 582 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+[TAMPER] NegativeTamperPalomar.lean: REJECTED cleanly (exit=1, 0.56s) Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142\lean\palomar_capset_deg6_sandwich\NegativeTamperPalomar.lean:12:2: error: Tactic `decide` proved that the proposition |   6 * 2756 ^ 21 < 3000 ^ 21 | is false
+
+RESULT: ZERO-IMPORT PALOMAR BUNDLE (6/6 TARGETS) PASSED ALL 6/6 INDEPENDENT LEAN KERNELS + LIVE TAMPER REJECTION!

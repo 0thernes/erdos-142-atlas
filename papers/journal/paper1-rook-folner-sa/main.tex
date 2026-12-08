@@ -49,7 +49,7 @@
 \email{0\_0@0thernes.art}
 \thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Machine-checkable Lean~4.35.0 proofs and reproducibility scripts are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
 
-\date{December 6, 2026}
+\date{December 7, 2026}
 
 \subjclass[2020]{Primary 90C05, 05D10; Secondary 11B25, 05A15, 68V15}
 \keywords{Sherali--Adams hierarchy, arithmetic-progression hypergraphs, multiplicative F\o lner averaging, rook polynomials, Erd\H{o}s Problem \#142, Lean~4}
@@ -66,11 +66,12 @@ Let $H_k(N)$ denote the $k$-uniform hypergraph on $\{0, 1, \dots, N-1\}$ whose h
     \frac{\SA_r(H_k(N))}{N} \;\ge\; R(k, r) \;\coloneqq\; \frac{(k-1)\,B(k-2, r)}{B(k-1, r+1)}.
   \]
   This family obeys \emph{Rook Transpose Duality} $B(k-1, r+1) = B(r+1, k-1)$, specializes at $k=3$ to $R(3, r) = 2(r+1)/(r^2 + 3r + 3)$, and strictly dominates the hypergeometric binomial barrier for every $k \ge 4$ and $r \ge 2$.
-  \item \textbf{Exact Zero-Gap Round-$2$ Limits for All Consecutive $3 \le k \le 10$ via Multi-Dimensional Multiplicative F\o lner Duality:} Telescoping symmetrized dual templates over prime-power multiplicative F\o lner boxes $\prod_{p \in S} p^{e_p}$ matches the closed-form cubic rook law $R(k, 2) = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)$ with zero asymptotic gap across all eight consecutive progression lengths $k \in \{3, 4, 5, 6, 7, 8, 9, 10\}$:
-  \[
-    \lim_{N\to\infty}\frac{\SA_2(H_k(N))}{N} \;\in\; \left\{\frac{6}{13},\,\frac{21}{34},\,\frac{52}{73},\,\frac{105}{136},\,\frac{186}{229},\,\frac{301}{358},\,\frac{456}{529},\,\frac{657}{748}\right\},
-  \]
-  including the multi-step prime-$5$ resonance closure for $k = 7$ ($186/229$, closing an intermediate $13/16$ gap) and the $6$- and $7$-prime F\o lner closures for $k = 8, 9, 10$.
+  \item \textbf{Exact Zero-Gap Round-$2$ Limits Across All Consecutive $3 \le k \le 12$ Plus $k = 14$, and Infinite Prime-Cyclic Non-Symmetric Family:} Telescoping symmetrized dual templates over prime-power multiplicative F\o lner boxes $\prod_{p \in S} p^{e_p}$ matches the closed-form cubic rook law $R(k, 2) = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)$ with zero asymptotic gap across all ten consecutive progression lengths $k \in \{3, 4, \dots, 12\}$ plus $k = 14$:
+  \begin{align*}
+    \lim_{N\to\infty}\frac{\SA_2(H_k(N))}{N} \;\in\; \Bigl\{&\frac{6}{13},\,\frac{21}{34},\,\frac{52}{73},\,\frac{105}{136},\,\frac{186}{229},\,\frac{301}{358},\,\frac{456}{529}, \\
+    &\frac{657}{748},\,\frac{910}{1021},\,\frac{1221}{1354}\Bigr\} \;\cup\; \left\{\frac{2041}{2224}\right\},
+  \end{align*}
+  including the prime-resonance closures at $k = 7$ ($186/229$), $k = 11$ ($910/1021$ via $74$ templates at resonance-breaking span $M = 33 = 3 \cdot 11$, closing the sole gap in $3 \le k \le 12$), and $k = 14$ ($2041/2224$ via $60$ templates at $M = 26$). Furthermore, without \emph{any} symmetry assumption on $y$, a closed-form three-weight symbolic dual proves $\SA_2(K_{k+2}^{(k)})/(k+2) = R(k, 2)$ for \emph{every} $k \ge 3$ simultaneously, specializing to the infinite prime-cyclic family $\SA_2(H_k(\Z/(k+2)\Z))/(k+2) = R(k, 2)$ for every $k \ge 3$ with $k + 2$ prime.
   \item \textbf{Strict Asymptotic Round-$3$ Separations on $H_3$, $H_4$, $H_5$, and $H_6$ and Finite Cutoff:} At Round~$3$, we establish unconditional strict separations from Round~$2$ across all four consecutive lengths $k \in \{3, 4, 5, 6\}$:
   \begin{align*}
     \frac{8}{21} \le \frac{\SA_3(H_3)}{N} \le \frac{192}{497} < \frac{6}{13},\qquad
@@ -92,7 +93,7 @@ Let $H_k(N)$ be the $k$-uniform hypergraph on vertex set $[N] = \{0, 1, \dots, N
 A fundamental question in polyhedral combinatorics and proof complexity asks how strongly standard lift-and-project hierarchies~\cite{SheraliAdams1990,Laurent2003,Lasserre2001} approximate $r_k(N)$ on $H_k(N)$. Because every edge of $H_k(N)$ has size $k$, the naive linear programming relaxation $\SA_0(H_k(N))$ assigns weight $(k-1)/k$ to every vertex, giving $\SA_0(H_k(N))/N \to (k-1)/k$. It is well known that local polyhedral hierarchies suffer linear integrality gaps on sparse or high-girth hypergraphs, yet $H_k(N)$ is \emph{dense} ($\Theta(N^2)$ hyperedges) and rigidly structured under affine scaling $x \mapsto px + b$. Determining the \emph{exact} limiting value of $\SA_r(H_k(N))/N$ therefore probes precisely how much of the additive geometry of $[N]$ is visible to bounded-round local probability distributions.
 
 \subsection{Explicit Epistemic Boundary}
-\emph{Nothing in this paper proves new asymptotic bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142.} Rather, this paper completely resolves the exact limiting density of $\SA_1(H_k(N))$ for all $k \ge 3$, establishes the exact zero-gap limiting density of $\SA_2(H_k(N))$ for all eight consecutive progression lengths $k \in \{3, 4, 5, 6, 7, 8, 9, 10\}$ (closing Erd\H{o}s~\#142 Atlas Open Problem~Q6 and matching the closed-form cubic rook law $R(k, 2)$ across eight consecutive values), introduces the universal Rook-Placement pseudo-distribution law for all $(k, r)$, and establishes unconditional strict asymptotic separations between $\SA_3(H_k)$ and $\SA_2(H_k)$ for all four consecutive lengths $k \in \{3, 4, 5, 6\}$. All theorems are purely mathematical and machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} without external solver trust, with independent exact-integer cross-verification in Safe Rust and Zig.
+\emph{Nothing in this paper proves new asymptotic bounds on $r_k(N)$ or solves Erd\H{o}s Problem~\#142.} Rather, this paper completely resolves the exact limiting density of $\SA_1(H_k(N))$ for all $k \ge 3$, establishes the exact zero-gap limiting density of $\SA_2(H_k(N))$ across all ten consecutive progression lengths $k \in \{3, 4, \dots, 12\}$ plus $k = 14$ ($2041/2224$, closing Erd\H{o}s~\#142 Atlas Open Problem~Q6 and matching the closed-form cubic rook law $R(k, 2)$ throughout), proves the universal all-$k$ non-symmetric exact theorem on $K_{k+2}^{(k)}$ and the resulting infinite prime-cyclic family $H_k(\Z/(k+2)\Z)$, introduces the universal Rook-Placement pseudo-distribution law for all $(k, r)$, and establishes unconditional strict asymptotic separations between $\SA_3(H_k)$ and $\SA_2(H_k)$ for all four consecutive lengths $k \in \{3, 4, 5, 6\}$. All theorems are purely mathematical and machine-checked in standalone zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} without external solver trust, with independent exact-integer cross-verification in Safe Rust, Zig, ISO~C11/NASM x86-64 assembly, and Eshkol AD.
 
 \section{Sherali--Adams Model and Universal Blindness}\label{sec:model}
 
@@ -205,7 +206,7 @@ Table~\ref{tab:rook} displays the exact rational grid $R(k, r)$ alongside the ma
 
 \begin{table}[ht]
 \centering
-\caption{Universal Rook-Placement lower-bound grid $R(k, r) = (k-1)B(k-2, r)/B(k-1, r+1)$ across $3 \le k \le 10$ and $0 \le r \le 4$. At $r = 2$, $R(k, 2) = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)$. Boldface entries are proven exact zero-gap limits $\lim_{N\to\infty}\SA_r(H_k(N))/N$ in Lean~4.35.0; parenthetical bounds at $r = 3$ denote unconditional strict separations $\limsup \SA_3(H_k)/N < R(k, 2)$.}
+\caption{Universal Rook-Placement lower-bound grid $R(k, r) = (k-1)B(k-2, r)/B(k-1, r+1)$ across $3 \le k \le 12$ and $k = 14$ for $0 \le r \le 4$. At $r = 2$, $R(k, 2) = (k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)$. Boldface entries are proven exact zero-gap limits $\lim_{N\to\infty}\SA_r(H_k(N))/N$ in Lean~4.35.0; parenthetical bounds at $r = 3$ denote unconditional strict separations $\limsup \SA_3(H_k)/N < R(k, 2)$.}
 \label{tab:rook}
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
@@ -222,6 +223,9 @@ $7$  & $\mathbf{6/7}$ & $\mathbf{36/43}$ & $\mathbf{186/229} \approx 0.8122$ & $
 $8$  & $\mathbf{7/8}$ & $\mathbf{49/57}$ & $\mathbf{301/358} \approx 0.8408$ & $1603/1961 \approx 0.8174$            & $7315/9276 \approx 0.7886$ \\
 $9$  & $\mathbf{8/9}$ & $\mathbf{64/73}$ & $\mathbf{456/529} \approx 0.8620$ & $2864/3393 \approx 0.8441$            & $15688/19081 \approx 0.8222$ \\
 $10$ & $\mathbf{9/10}$ & $\mathbf{81/91}$ & $\mathbf{657/748} \approx 0.8783$ & $4761/5509 \approx 0.8642$            & $30537/36046 \approx 0.8472$ \\
+$11$ & $\mathbf{10/11}$ & $\mathbf{100/111}$ & $\mathbf{910/1021} \approx 0.8913$ & $7480/8501 \approx 0.8799$          & $54850/63351 \approx 0.8658$ \\
+$12$ & $\mathbf{11/12}$ & $\mathbf{121/133}$ & $\mathbf{1221/1354} \approx 0.9018$ & $11231/12585 \approx 0.8924$       & $92455/105040 \approx 0.8802$ \\
+$14$ & $\mathbf{13/14}$ & $\mathbf{169/183}$ & $\mathbf{2041/2224} \approx 0.9177$ & $22529/24753 \approx 0.9102$       & $226889/251642 \approx 0.9016$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -348,6 +352,35 @@ Inside zero-Mathlib Lean~4.35.0 (\code{RookFolnerSA.lean}, \code{RookFolnerSAExt
 The standalone module \code{RookFolnerExactExt.lean} ($3{,}280$ declarations verified across five independent Lean kernels \code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, and \code{con-ron}, with \code{nanoda_bin} hitting a Windows stack limit on $M=10$ list reduction; cross-verified in \code{lab/v022_frontier_chain/}) supplies independent exact F\o lner proofs of $\lim \SA_2(H_6)/N = 105/136$ (\codesm{RookFolnerExactExt.sa2_H6_exact_limit_105_over_136}), $\lim \SA_2(H_8)/N = 301/358$ (\codesm{sa2_H8_exact_limit_301_over_358}), and $\limsup \SA_3(H_3)/N \le 848/2177 < 46/117 < 24/61 < 2/5$ (\codesm{sa3_H3_upper_848_over_2177}, complementary to the tighter $192/497$ bound above), together with exact zero-gap cyclic $\mathrm{AGL}(1, \mathbb{F}_p)$ closures $\SA_3(\Z_{11})/11 = \SA_3(\Z_{13})/13 = 8/21$ (\codesm{sa3_cyclic_Z11_exact_8_21}, \codesm{sa3_cyclic_Z13_exact_8_21}) and $\SA_2(\Z_{11}, k=7)/11 = 186/229$ (\codesm{sa2_cyclic_Z11_k7_exact_186_229}).
 \end{remark}
 
+\subsection{Closing \texorpdfstring{$\SA_2(H_{11}) = 910/1021$}{SA2(H11) = 910/1021}, Extending to \texorpdfstring{$\SA_2(H_{14}) = 2041/2224$}{SA2(H14) = 2041/2224}, and the Universal Infinite Prime-Cyclic Theorem}
+
+In companion Paper~8 (\code{SA2ExactLadderExt.lean}), $\SA_2(H_{12})$ was closed to $1221/1354$ while prime length $k = 11$ remained bracketed inside $[910/1021, 41/46]$, mirroring the prime-$7$ resonance obstruction at $M < 21 = 3 \cdot 7$. Inside \code{SA2UniversalAndK11Exact.lean}, solving sparse dual-simplex vertices at the exact resonance-breaking span $M = 33 = 3 \cdot 11$ ($d_0 \in \{1, 2\}$, $74$ templates, $\max w = 5{,}546$, $D = 164{,}710$, $y_1 = -184{,}801$, $g = 181$, $\mathrm{cost} = 1{,}091{,}953$, over the $11$-prime box $\{2, 3, \dots, 31\}$) closes $k = 11$ with zero gap---completing the unbroken exact ladder across all ten consecutive progression lengths $k \in \{3, 4, \dots, 12\}$---and an ultra-sparse $60$-template certificate at $M = 26$ ($d_0 \in \{1, 2\}$, $\max w = 16{,}408$, $D = 212{,}264$, $y_1 = -231{,}296$, $g = 104$, $\mathrm{cost} = 1{,}428{,}243$, over $\{2, 3, \dots, 19\}$) pushes the exact ladder further to $k = 14$.
+
+More fundamentally, we establish the first \emph{universal all-$k$} symbolic exact zero-gap Round-$2$ Sherali--Adams theorem without \emph{any} symmetry assumption on $y$. Let $K_{k+2}^{(k)}$ denote the complete $k$-uniform hypergraph on $k + 2$ vertices. Every $k$-subset of $k + 2$ vertices omits exactly two vertices; summing all $\binom{k+2}{k}$ Round-$2$ lifted edge constraints weighted by three closed-form symbolic integer weights
+\[
+  W_0(k) = k(k-1)(k^2 - 3k + 3),\qquad
+  W_1(k) = 2(k-1)^3,\qquad
+  W_2(k) = k^2 - k + 1
+\]
+(acting respectively on $(I, J) = (\emptyset, \{u, v\})$, $(\{a\}, \{u\})$, and $(\{a, b\}, \emptyset)$) cancels \emph{every} pair variable $y(\{u, v\})$ and \emph{every} triple variable $y(\{u, v, w\})$ identically across arbitrary non-symmetric feasible $y$, matching $R(k, 2)$ with zero gap for every $k \ge 3$ simultaneously! Whenever $p = k + 2$ is prime, every $k$-subset of $\Z/p\Z$ omits two distinct residues $\{u, v\}$ whose difference $d = v - u \not\equiv 0 \pmod{p}$ is invertible mod $p$, so the remaining $k$ vertices form the cyclic $k$-AP $\{v + d, v + 2d, \dots, v + kd\}$; hence $H_k(\Z/(k+2)\Z) = K_{k+2}^{(k)}$.
+
+\begin{theorem}[Exact $\SA_2(H_{11})$, $\SA_2(H_{14})$, Universal $K_{k+2}^{(k)}$, and Infinite Prime-Cyclic Family]\label{thm:sa2-univ-k11}
+In zero-Mathlib Lean~4.35.0 (\code{SA2UniversalAndK11Exact.lean}, with Section~3 audited across all six independent Lean kernels including \code{nanoda_bin} on $2{,}867$ declarations in $2.50\,\mathrm{s}$, full module verified across five kernels, and independently cross-verified in Safe Rust \texttt{i128}, Zig~0.17, ISO~C11/NASM x86-64, Eshkol AD, and Python):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textup{(Exact $\SA_2(H_{11})$ and $\SA_2(H_{14})$, \codesm{sa2_H11_exact_limit_910_over_1021}, \codesm{sa2_H14_exact_limit_2041_over_2224}):}
+  \[
+    \lim_{N\to\infty}\frac{\SA_2(H_{11}(N))}{N} \;=\; \frac{910}{1021},
+    \qquad
+    \lim_{N\to\infty}\frac{\SA_2(H_{14}(N))}{N} \;=\; \frac{2041}{2224}.
+  \]
+  \item \textup{(Universal all-$k$ non-symmetric exact theorem on $K_{k+2}^{(k)}$, \codesm{sa2_complete_hypergraph_exact_all_k}):} For \emph{every} integer $k \ge 3$ and \emph{every} (not necessarily symmetric) Round-$2$ Sherali--Adams feasible $y$ on $K_{k+2}^{(k)}$ (soundness via \codesm{indicator_SA2HyperFeasible}, matching primal via \codesm{rook_SA2HyperFeasible}),
+  \[
+    \frac{\SA_2\bigl(K_{k+2}^{(k)}\bigr)}{k + 2} \;=\; R(k, 2) \;=\; \frac{k^3 - 4k^2 + 6k - 3}{k^3 - 3k^2 + 5k - 2}.
+  \]
+  \item \textup{(Infinite prime-cyclic exact family, \codesm{complete_eq_cyclic_of_prime}, \codesm{sa2_cyclic_prime_k_plus_2_exact_all_k}, \codesm{sa2_cyclic_prime_infinite_family}):} For every $k \ge 3$ such that $p = k + 2$ is prime, $H_k(\Z/p\Z) = K_{k+2}^{(k)}$ and $\SA_2(H_k(\Z/(k+2)\Z))/(k+2) = R(k, 2)$ with zero gap; via a self-contained zero-Mathlib Euclid proof of the infinitude of primes, this holds for infinitely many $k \ge 3$.
+\end{enumerate}
+\end{theorem}
+
 \subsection{Unconditional Finite-Range Closure of \texorpdfstring{$\SA_2^{\mathrm{full}}(H_3(N)) < N/2$}{SA2(H3(N)) < N/2} for All \texorpdfstring{$N \ge 17$}{N at least 17}}
 
 Whereas Theorem~\ref{thm:sa2-h3} determines the exact asymptotic limit $6/13$, finite-size threshold behavior near $1/2$ requires exact rational duals at small $N$. In \code{lean/SA2FullCerts.lean} (backed by binary-trie exact dual engine \code{SA2FullCertEngine.lean} and certificate shards \code{SA2CertDataA}--\code{D.lean}), we machine-check all $12$ finite rational duals for $N \in \{10, 12, 17, 18, \dots, 26\}$ together with three live negative tamper controls (\code{tamper_cert10_tighter_rejected}, \code{tamper_cert17_tighter_rejected}, \code{tamper_cert26_tighter_rejected}).
@@ -385,6 +418,8 @@ Thm.~\ref{thm:higher-folner}(3) & $39/73 \le \SA_3(H_4)/N \le 2589/4642 < 21/34$
 Thm.~\ref{thm:higher-folner}(3) & $\SA_3(H_5)/N \le 7/10 < 52/73$; $\SA_3(H_6)/N \le 3/4 < 105/136$ & \texttt{proof-checked} & \codesm{SAFrontierExact.sa3_H5_strict_separation_from_sa2}, \codesm{sa3_H6_...} \\
 Thm.~\ref{thm:higher-folner}(4) & Five-tier tower $\SA_4 \le 3/8 < 8/21 \le \SA_3 \le 24/61 < 6/13 < 4/7 < 2/3$ & \texttt{proof-checked} & \codesm{RookFolnerTower.sa_five_tier_strict_tower_H3} \\
 Rem.~\ref{rem:rook-ext} & Cyclic $\SA_3(\Z_{11}), \SA_3(\Z_{13}) = 8/21$; $\SA_2(\Z_{11}, k=7) = 186/229$ & \texttt{proof-checked} & \codesm{RookFolnerExactExt.sa2_cyclic_Z11_k7_exact_186_229} \\
+Thm.~\ref{thm:sa2-univ-k11}(1) & $\lim \SA_2(H_{11})/N = 910/1021$; $\lim \SA_2(H_{14})/N = 2041/2224$ & \texttt{proof-checked} & \codesm{SA2UniversalAndK11Exact.sa2_H11_exact_limit_910_over_1021}, \codesm{sa2_H14_...} \\
+Thm.~\ref{thm:sa2-univ-k11}(2--3) & $\forall k \ge 3$, $\SA_2(K_{k+2}^{(k)})/(k+2) = R(k,2)$ \& infinite prime-cyclic family & \texttt{proof-checked} & \codesm{SA2UniversalAndK11Exact.sa2_complete_hypergraph_exact_all_k}, \codesm{sa2_cyclic_prime_infinite_family} \\
 Thm.~\ref{thm:finite-17} & $\SA_2^{\mathrm{full}}(H_3(N)) < N/2$ for all $N \ge 17$ & \texttt{proof-checked} & \codesm{SA2FullCerts.thm_5_13_unconditional} \\
 \bottomrule
 \end{tabular}}
@@ -420,7 +455,7 @@ $\mathcal{F}_d(L)$ & $d$-dimensional prime-power multiplicative F\o lner box $\p
 \end{enumerate}
 
 \begin{problem}[Exactness of the Rook-Placement Law]\label{prob:rook-exact}
-Does $\lim_{N\to\infty}\SA_r(H_k(N))/N = R(k, r)$ hold for \emph{all} $k \ge 3$ and $r \ge 1$? In particular, does exact equality hold for all $k \ge 11$ at Round~$2$, and at Round~$3$ for $k \in \{3, 4, 5, 6\}$ (values $8/21$, $39/73$, $136/209$, and $365/501$)?
+Does $\lim_{N\to\infty}\SA_r(H_k(N))/N = R(k, r)$ hold for \emph{all} $k \ge 3$ and $r \ge 1$? In particular, does exact equality on $[N]$ hold for $k = 13$ and all $k \ge 15$ at Round~$2$ (extending Theorem~\ref{thm:sa2-univ-k11}'s universal symbolic proof on $K_{k+2}^{(k)}$ and $H_k(\Z/(k+2)\Z)$), and at Round~$3$ for $k \in \{3, 4, 5, 6\}$ (values $8/21$, $39/73$, $136/209$, and $365/501$)?
 \end{problem}
 
 \section{CRediT, AI-Contribution Disclosure, Competing Interests, and Licensing}\label{sec:disclosure}
@@ -431,7 +466,7 @@ Does $\lim_{N\to\infty}\SA_r(H_k(N))/N = R(k, r)$ hold for \emph{all} $k \ge 3$ 
 \textbf{Reproducibility \& Licensing:} All Lean sources and verification scripts are publicly archived at \url{https://github.com/0thernes/erdos-142-atlas} under the Apache License~2.0. To replay all theorems from a clean clone:
 \begin{quote}\footnotesize\ttfamily\raggedright
 cd lean \&\& lake build SheraliAdamsUniversal SAHierarchyExact SA2ExactLimit \textbackslash\\
-\quad SA2ExactSixThirteenths RookFolnerSA RookFolnerSAExt RookFolnerSA4Tower SAFrontierExact SA2ExactH8 SA2FullCerts
+\quad SA2ExactSixThirteenths RookFolnerSA RookFolnerSAExt RookFolnerSA4Tower SAFrontierExact SA2ExactH8 SA2UniversalAndK11Exact SA2FullCerts
 \end{quote}
 
 \bibliographystyle{amsplain}

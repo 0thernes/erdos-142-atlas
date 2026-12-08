@@ -1,0 +1,10 @@
+=== ERDŐS #142 ATLAS v0.23.0 CAP-SET L3 + UNIVERSAL SA2 6-KERNEL LEAN 4.35.0 AUDIT ===
+  VerifyV023Axioms (-DwarningAsError=true): exit=0, 25/25 theorems strictly within ['Classical.choice', 'Quot.sound', 'propext']
+  Lasserre3CapSetPoly: leanchecker=22.45s(0), paranoid=30.84s(0)
+  Lasserre3CapSetAff: leanchecker=6.08s(0), paranoid=7.46s(0)
+  Lasserre3CapSetBarrier (10 exported targets): leanchecker=15.24s(0), paranoid=18.61s(0), export=60,417,311B, con-leche=11.51s[con-leche: accepted 4550 declarations (--verified)], con-ron=7.64s[con-ron: accepted 4550 declarations (--verified)], nanoda=29.18s(exit=0)[Checked 4887 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  SA2UniversalAndK11Exact_symbolic (6 exported targets): export=16,911,353B, con-leche=1.13s[con-leche: accepted 2565 declarations (--verified)], con-ron=0.67s[con-ron: accepted 2565 declarations (--verified)], nanoda=2.50s(exit=0)[Checked 2867 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  SA2UniversalAndK11Exact (8 exported targets): leanchecker=48.42s(0), paranoid=59.69s(0), export=24,766,669B, con-leche=40.72s[con-leche: accepted 3221 declarations (--verified)], con-ron=21.48s[con-ron: accepted 3221 declarations (--verified)], nanoda=2.31s(exit=3221225725)[WINDOWS_1MB_STACK_LIMIT_0xC00000FD]
+  Live NegativeTamper (capset_false_crossover_n26): REJECTED cleanly (exit=1)
+  Live NegativeTamper (sa2_false_h11_tighter_909): REJECTED cleanly (exit=1)
+RESULT: ALL v0.23.0 MODULES + PALOMAR-CAPSET-L3 PASSED ALL 6 INDEPENDENT LEAN 4.35.0 KERNELS + 2 LIVE TAMPER TESTS!

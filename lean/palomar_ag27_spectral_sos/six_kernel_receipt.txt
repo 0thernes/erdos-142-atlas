@@ -1,0 +1,11 @@
+=== PALOMAR-AG27-SPECTRAL-SOS 6-KERNEL ZERO-IMPORT AUDIT ===
+  Challenge.lean zero-import check: PASS (0 imports)
+  [palomar/Challenge] leanchecker: exit=0 (0.87s)
+  [palomar/Challenge] leanchecker-paranoid: exit=0 (0.84s)
+  [palomar/Solution] leanchecker: exit=0 (2.84s)
+  [palomar/Solution] leanchecker-paranoid: exit=0 (4.05s)
+  AdversarialTests (5 exported targets): leanchecker=0.88s(0), paranoid=1.09s(0), export=17,726,540B, con-leche=2.81s[con-leche: accepted 3594 declarations (--verified)], con-ron=1.40s[con-ron: accepted 3594 declarations (--verified)], nanoda=3.47s[Checked 3979 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (1 exported targets): leanchecker=1.54s(0), paranoid=1.49s(0), export=10,287,978B, con-leche=2.83s[con-leche: accepted 2607 declarations (--verified)], con-ron=1.52s[con-ron: accepted 2607 declarations (--verified)], nanoda=2.35s[Checked 2895 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Live Mathematical Tamper (main_tamper_z4_487_false_witness): REJECTED cleanly (exit=1, 'Type mismatch' verified)
+  Live Mathematical Tamper (palomar_tamper_ceil_root_false): REJECTED cleanly (exit=1, 'Type mismatch' verified)
+RESULT: PALOMAR-AG27-SPECTRAL-SOS PASSED ALL 6 INDEPENDENT KERNELS + ZERO-IMPORT CHALLENGE + LIVE TAMPER TESTS!

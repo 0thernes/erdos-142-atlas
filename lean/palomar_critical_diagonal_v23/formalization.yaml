@@ -1,0 +1,50 @@
+schema_version: "1.0"
+package: palomar_critical_diagonal_v23
+title: "Universal Critical-Diagonal All-Order Lasserre Linear Blindness, All-Primes Degree-4 SoS Cap-Set Exponential Separation, Odd Baer Hypergraph Isomorphism, and Exact Interval 3-AP Saturation Supremum"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+license: Apache-2.0
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+zero_import_challenge: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+forbidden_axioms:
+  - sorryAx
+  - Lean.ofReduceBool
+  - Lean.trustCompiler
+targets:
+  - name: PalomarCriticalDiagonalV23.solve_link1_master
+    kind: lasserre_critical_diagonal_all_r
+    claim: "L_r^+(H) >= N / m(r, Delta_2, Delta_pt) for ALL r >= 3, ALL N, and ALL bounded-(pair,twin)-codegree (r+1)-uniform hypergraphs"
+  - name: PalomarCriticalDiagonalV23.solve_link1_Hkp1_all_r
+    kind: lasserre_critical_diagonal_ap
+    claim: "L_r^+(H_{r+1}(N)) >= N / m(r, (r+1)^2, 1) for ALL r >= 3 and ALL N (including Degree-8 L_4^+(H_5(N)) and Degree-10 L_5^+(H_6(N)))"
+  - name: PalomarCriticalDiagonalV23.solve_link1_linesF4_all_n
+    kind: lasserre_steiner_lines_f4
+    claim: "Degree-6 L_3^+(Lines(F_4^n)) >= 4^n / m(3, 1, 0) for ALL n (including explicit 20-line AG(2,4))"
+  - name: PalomarCriticalDiagonalV23.solve_link2_capset_all_primes_ge_5
+    kind: lasserre_capset_all_primes
+    claim: "L_2^+(H_3(F_p^n)) >= p^n / 13 for every prime p >= 5 (and every AbelianGroup6 with HasUniformFive), exponentially beating Ellenberg-Gijswijt (c_p <= c_5 < 0.8924) for all n >= 33"
+  - name: PalomarCriticalDiagonalV23.solve_link2_exp_sep
+    kind: exponential_gap_arithmetic
+    claim: "39 * 8924^n < 10000^n for all n >= 33"
+  - name: PalomarCriticalDiagonalV23.solve_link3_oddHeis_baer
+    kind: baer_hypergraph_isomorphism
+    claim: "All-k hypergraph isomorphism H_k(p_+^{1+2d}) ~= H_k((Z/pZ)^{2d+1}) for ALL odd p >= 3, d, k"
+  - name: PalomarCriticalDiagonalV23.solve_link3_arf_witt_splitting
+    kind: arf_witt_product_splitting
+    claim: "Exact alpha_4(Z_2^r x E_d^+) = 2^r(2^{2d}+2^d), alpha_4(Z_2^r x E_d^-) = 2^r(2^{2d}+2^{d-1}), exact splitting 2^{r+d-1} for all d >= 1, r >= 0"
+  - name: PalomarCriticalDiagonalV23.solve_link4_pow4_exact
+    kind: exact_interval_saturation
+    claim: "s_3([0, 4^n)) <= 2^n = sqrt(4^n) for ALL n >= 0"
+  - name: PalomarCriticalDiagonalV23.solve_link4_sharp_17_36
+    kind: sharp_interval_saturation_all_ge_8
+    claim: "17 * s_3([0, N))^2 < 36 * N for EVERY N >= 8 (s_3 < (6/sqrt(17)) sqrt(N) ~= 1.45521 sqrt(N))"
+  - name: PalomarCriticalDiagonalV23.solve_link4_global_supremum
+    kind: exact_global_saturation_supremum
+    claim: "Exact global supremum 3 * s_3([0, N))^2 <= 8 * N for ALL N >= 1, strict < for ALL N != 6, exact equality s_3([0, 6)) = 4 attained uniquely at N = 6"

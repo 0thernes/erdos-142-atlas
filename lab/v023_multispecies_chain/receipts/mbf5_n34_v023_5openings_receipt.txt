@@ -1,0 +1,14 @@
+SELF_CHECK k=3 N= 4 MF => Breaker (expected Breaker) nodes=1 forks=0 fjumps=0 esskips=0
+SELF_CHECK k=3 N= 5 MF => Maker (expected Maker) nodes=2 forks=1 fjumps=0 esskips=4
+SELF_CHECK k=3 N= 9 BF => Breaker (expected Breaker) nodes=54 forks=1 fjumps=35 esskips=17
+SELF_CHECK k=3 N=10 BF => Maker (expected Maker) nodes=18 forks=5 fjumps=1 esskips=0
+SELF_CHECK k=4 N=12 MF => Breaker (expected Breaker) nodes=227 forks=5 fjumps=67 esskips=288
+SELF_CHECK k=4 N=13 MF => Maker (expected Maker) nodes=44 forks=10 fjumps=16 esskips=13
+SELF_CHECK k=4 N=16 BF => Breaker (expected Breaker) nodes=13474 forks=342 fjumps=7231 esskips=11837
+SELF_CHECK k=4 N=17 BF => Maker (expected Maker) nodes=28473 forks=992 fjumps=16870 esskips=17891
+ALL 8 EXACT k=3,4 SELF-CHECKS PASSED!
+=== Assaulting k=5 N=34 BF (nLines=128, 5 openings, tt=2^25, lim=1500M, threads=5) ===
+  [k=5 N=34 BF] mv=15 => TIMEOUT | nodes=1500000001 | forks=11877612 | fjumps=848419664 | esskips=2005566393 | 871.60s
+  [k=5 N=34 BF] mv=14 => TIMEOUT | nodes=1500000001 | forks=9885499 | fjumps=837369670 | esskips=1813757879 | 878.24s
+  [k=5 N=34 BF] mv= 9 => TIMEOUT | nodes=1500000001 | forks=11330277 | fjumps=851895163 | esskips=1855766749 | 881.47s
+  [k=5 N=34 BF] mv=16 => TIMEOUT | nodes=1500000001 | forks=11604802 | fjumps=850661339 | esskips=1833978947 | 883.04s

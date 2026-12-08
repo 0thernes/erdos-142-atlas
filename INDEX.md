@@ -6,21 +6,21 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Status | Role |
 |---|---|---|
-| `README.md` | v0.22.0 | one-line purpose, corrected frontier, quickstart, map |
-| `AGENTS.md` | v0.22.0 | canonical agent entry point; identity; rules; traps |
-| `ATLAS.md` | v0.22.0 | master synthesis (the long read) |
-| `INDEX.md` | v0.22.0 | this file |
-| `VERSION` | 0.22.0 | single version source |
-| `CHANGELOG.md` | v0.22.0 | history |
-| `HARDENING_LOG.md` | v0.22.0 | verification runs, issues |
+| `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
+| `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
+| `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
+| `INDEX.md` | v0.23.0 | this file |
+| `VERSION` | 0.23.0 | single version source |
+| `CHANGELOG.md` | v0.23.0 | history |
+| `HARDENING_LOG.md` | v0.23.0 | verification runs, issues |
 | `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
 | `NOTICE` | Apache-2.0 | copyright and third-party licenses |
-| `CITATION.cff` | v0.22.0 | citation metadata |
-| `SECURITY.md` | v0.22.0 | private reporting |
-| `CONTRIBUTING.md` | v0.22.0 | direct-to-main workflow |
-| `CODE_OF_CONDUCT.md` | v0.22.0 | Contributor Covenant |
-| `SUPPORT.md` | v0.22.0 | where to ask |
-| `ROADMAP.md` | v0.22.0 | now/next/later |
+| `CITATION.cff` | v0.23.0 | citation metadata |
+| `SECURITY.md` | v0.23.0 | private reporting |
+| `CONTRIBUTING.md` | v0.23.0 | direct-to-main workflow |
+| `CODE_OF_CONDUCT.md` | v0.23.0 | Contributor Covenant |
+| `SUPPORT.md` | v0.23.0 | where to ask |
+| `ROADMAP.md` | v0.23.0 | now/next/later |
 
 ## Research registers
 
@@ -46,7 +46,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `lab/analysis.py` | exact values, defect, D-flow, dedupe; writes `lab/out/` |
 | `lab/sat/` | zero-dependency SAT starter kit, CDCL+RUP solver, dual independent DRAT/RUP verifiers, LRAT bridge, and receipts |
 | `lab/z64_control/` | complete 11/11 order-64 abelian 4-AP-free census closing $\mathbb{Z}_{64} = 24$ (OI07) |
-| `lean/` | zero-Mathlib Lean 4.35.0 Lake project (`185` default targets, `302` `lean_lib` modules, `462` proved-tier files, `9,695` proved theorems, `411 + 39` core + `896` total audited axioms across 15 `Verify*Axioms.lean` files, `0` sorries), including `CriticalLasserreLinearBarrier`, `Order64Exponent4Classification`, `RookFolnerExactExt`, `AvoiderEnforcerK4Unconditional`, `VerifyV022Axioms`, `TiltedReducibleTower`, `LasserreLocalizingExact`, `KrawtchoukLocalizingHypergraphs`, `ZeHuaLuCapSetCert`, `FrontierV022Cert`, `VerifyV022UnifiedAxioms`, and standalone zero-import `lean/palomar_critical_lasserre/` + `lean/palomar_tilted_unified/` |
+| `lean/` | zero-Mathlib Lean 4.35.0 Lake project (`200` default targets, `325` `lean_lib` modules, `496` proved-tier files, `10,586` proved theorems, `1,041` total audited axioms across 19 `Verify*Axioms.lean` files, `0` sorries), including `Lasserre3CapSetPoly/Aff/Barrier`, `SA2UniversalAndK11Exact`, `VerifyV023Axioms`, `MultiSpeciesReducibleTower`, `SubKrawtchoukUniversalLoc`, `Q8ExactThresholdCert`, `UniversalCriticalLasserre`, `UniversalRookDuality`, `CriticalLasserreLinearBarrier`, `Order64Exponent4Classification`, `RookFolnerExactExt`, `AvoiderEnforcerK4Unconditional`, `TiltedReducibleTower`, `LasserreLocalizingExact`, `KrawtchoukLocalizingHypergraphs`, `ZeHuaLuCapSetCert`, `FrontierV022Cert`, `FrontierV023Cert`, and standalone zero-import `lean/palomar_capset_l3/` + `lean/palomar_multispecies_chain/` + `lean/palomar_v023_critical_duality/` + `lean/palomar_critical_lasserre/` + `lean/palomar_tilted_unified/` |
 | `papers/journal/` | 13 single-topic Playbook v1.3 Gold Standard AMS-LaTeX manuscripts (`papers/journal/INDEX.md`, including Paper 12 `paper12-tilted-towers-and-unified-frontiers/`), guarded by `lab/tests/test_journal_papers.py` |
 | `lab/neon_spectral_sos/` | standalone 18-module 5-kernel Lean 4.35.0 Spectral/SoS project (`46` theorems) & 4-figure AMS-LaTeX preprint (`Donahue_2026_erdos142_spectral_sos_frontier.pdf`): $L_2(H_3(N)) \ge N^{2/3}/2$, cyclic $5\le p\le 37$/$p=41$ gap, interval $L_2 < 0.400$, and 0-axiom 3-AP Avoider–Enforcer parity paradox |
 | `papers/four-pillar-frontier/` | standalone AMS-LaTeX flagship preprint (`four_pillar_frontier.pdf`): Four-Pillar unification (Lasserre/SoS, Avoider–Enforcer oscillations, order-16/32/64 groups, exact $s_4(1\text{--}46)$ & $s_5(43^t)$) |
@@ -107,7 +107,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.22.0 on 2026-12-06).
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.23.0 on 2026-12-07).
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` — the finding is not resolved; it stays in `FINDINGS.tsv`.
 

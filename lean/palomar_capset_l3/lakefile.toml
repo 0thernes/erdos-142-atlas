@@ -1,0 +1,40 @@
+name = "palomar_capset_l3"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "NonVacuity"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "HigherOrderLasserreBarrier"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre2Cert"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre2CapSetBarrier"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre3CapSetPoly"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre3CapSetAff"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre3CapSetBarrier"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"

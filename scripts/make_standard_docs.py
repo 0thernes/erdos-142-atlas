@@ -36,7 +36,7 @@ evidence path is a hypothesis, not a finding.
 
 **Tiers.** verified (primary source plus a recomputation), computer-assisted
 (machine-checked), proof-checked (kernel-checked), reported (single source, not
-digested), derived, conjecture, speculation, paper-only, unverified.
+digested), derived, conjecture, speculation, paper-only, unverified, retracted (withdrawn source).
 
 **The parent problem is OPEN.** No entry below improves a bound on r_k(N) or produces an
 asymptotic formula for it.

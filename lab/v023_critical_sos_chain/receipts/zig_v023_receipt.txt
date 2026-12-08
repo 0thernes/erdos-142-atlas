@@ -1,0 +1,17 @@
+=== Zig 0.17.0 (-OReleaseSafe + x86-64 inline ASM) v0.23.0 4-Link Exact Integer Verifier ===
+[ZIG+ASM LINK 1 PASS] L1Bound(4,3)=2256 L1Bound(5,4)=6920 k=4,N=10: 4AP-free_6=89 4AP_6=121 C6_lift_sum=16 tamper_ok=true
+  [ZIG+ASM LINK 2A p= 5] PURE L_3 <= 20001/10000 < 3 (r_3=2, terms=2, tamper_rejected=true)
+  [ZIG+ASM LINK 2A p= 7] PURE L_3 <= 30001/10000 < 4 (r_3=3, terms=3, tamper_rejected=true)
+  [ZIG+ASM LINK 2A p=11] PURE L_3 <= 40003/10000 < 5 (r_3=4, terms=5, tamper_rejected=true)
+  [ZIG+ASM LINK 2A p=13] PURE L_3 <= 40002/10000 < 5 (r_3=4, terms=9, tamper_rejected=true)
+  [ZIG+ASM LINK 2A p=17] PURE L_3 <= 50006/10000 < 6 (r_3=5, terms=15, tamper_rejected=true)
+  [ZIG+ASM LINK 2A p=19] PURE L_3 <= 60010/10000 < 7 (r_3=6, terms=18, tamper_rejected=true)
+[ZIG+ASM LINK 2A PASS] All 6 unconstrained L_3 duals verified from scratch
+[ZIG+ASM LINK 2B PASS] r_3(Z/23Z)=6 FULL 1,795x1,795 23-circulant SDD (scale_R=500): obj=60101806/10000000 > 6, min_sdd_margin=14839605398305664284, worst_off_over_diag=0.407192 < 1, tamper_ok=true
+  [ZIG+ASM LINK 3 k=11] EXACT SA_2 = 910/1021 (tpls=82, nz_pats=141, absSum=2058000, cost=387576, max_grp=0)
+  [ZIG+ASM LINK 3 k=13] EXACT SA_2 = 1596/1753 (tpls=154, nz_pats=187, absSum=3121893500, cost=717170902, max_grp=0)
+  [ZIG+ASM LINK 3 k=14] EXACT SA_2 = 2041/2224 (tpls=78, nz_pats=122, absSum=6985926, cost=2545500, max_grp=0)
+  [ZIG+ASM LINK 3 k=15] EXACT SA_2 = 2562/2773 (tpls=94, nz_pats=160, absSum=279162642, cost=101257648, max_grp=0)
+[ZIG+ASM LINK 3 PASS] All 4 new SA_2 rungs (k=11,13,14,15) bit-exact with Lean
+[ZIG+ASM LINK 4 PASS] Q8 N=49 CLOSED FROM SCRATCH: non3AP_orbs=102837 (+empty=102838), c0=1696767736995141, slack=1191143898556, exact_ub=1697958880893697/100000000000000 = 16.97958881 < 17 (EXACT N_0 = 50!), tamper_ok=true
+=== ALL 4 LINKS + ALL NEGATIVE TAMPER CONTROLS PASSED IN ZIG 0.17 + x86-64 ASM ===

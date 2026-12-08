@@ -1,0 +1,240 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "modules": [
+    "Lasserre3CapSetCert",
+    "Lasserre3CapSetPairs",
+    "Lasserre3CapSetBarrier",
+    "Lasserre3CapSetUpper",
+    "Lasserre3CapSetF33Exact",
+    "SA2PrimeResonanceAllOddP",
+    "VerifyCapSetDeg6SandwichAxioms"
+  ],
+  "headline_theorems_count": 26,
+  "axioms": [
+    "'VerifyCapSetDeg6SandwichAxioms.capset_deg6_sandwich_and_separation_all_n_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSetBarrier.lasserre3_capset_feasible_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSetBarrier.lasserre3_capset_barrier_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSetBarrier.lasserre3_capset_exponential_gap' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSetUpper.S3_basis_literal_check' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSetUpper.lasserre3_capset_upper_all_n_ge_4' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSetUpper.lasserre3_strict_separation_from_L2_all_n_ge_4' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSetUpper.link1_muCap3_shearFourier_feasible_n4' depends on axioms: [propext, Quot.sound]",
+    "'Lasserre3CapSetF33Exact.cap9_F33_valid' does not depend on any axioms",
+    "'Lasserre3CapSetF33Exact.cap20_F34_valid' does not depend on any axioms",
+    "'Lasserre3CapSetF33Exact.lasserre3_F3_3_unconstrained_upper_91_10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSetF33Exact.lasserre2_F3_3_feasible_52_5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Lasserre3CapSetF33Exact.f33_full_integer_floor_separation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.rook_sa2_exact_polys' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.rook_sa2_convergent_det_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.rook_sa2_odd_unit_det' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.yModK3_perm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.yModK3_density_strictly_above_rook' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.yModK3_saAtom_nonneg' depends on axioms: [propext, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.yModK3_coprime_step_ap_lift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.yModK3_noncoprime_step_sharp_break' depends on axioms: [propext, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.yModK3_prime_step_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.sa2_H17_exact_limit_3856_over_4129' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.tamper_H17_tighter_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.tamper_H17_dropped_tpl_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SA2PrimeResonanceAllOddP.tamper_H17_omit_prime17_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "leanchecker": {
+    "Lasserre3CapSetCert": {
+      "exit": 0,
+      "seconds": 4.425
+    },
+    "Lasserre3CapSetPairs": {
+      "exit": 0,
+      "seconds": 14.201
+    },
+    "Lasserre3CapSetBarrier": {
+      "exit": 0,
+      "seconds": 10.006
+    },
+    "Lasserre3CapSetUpper": {
+      "exit": 0,
+      "seconds": 10.951
+    },
+    "Lasserre3CapSetF33Exact": {
+      "exit": 0,
+      "seconds": 38.105
+    },
+    "SA2PrimeResonanceAllOddP": {
+      "exit": 0,
+      "seconds": 17.899
+    },
+    "VerifyCapSetDeg6SandwichAxioms": {
+      "exit": 0,
+      "seconds": 0.826
+    }
+  },
+  "leanchecker_paranoid": {
+    "Lasserre3CapSetCert": {
+      "exit": 0,
+      "seconds": 5.702
+    },
+    "Lasserre3CapSetPairs": {
+      "exit": 0,
+      "seconds": 18.906
+    },
+    "Lasserre3CapSetBarrier": {
+      "exit": 0,
+      "seconds": 13.002
+    },
+    "Lasserre3CapSetUpper": {
+      "exit": 0,
+      "seconds": 14.124
+    },
+    "Lasserre3CapSetF33Exact": {
+      "exit": 0,
+      "seconds": 51.194
+    },
+    "SA2PrimeResonanceAllOddP": {
+      "exit": 0,
+      "seconds": 25.272
+    },
+    "VerifyCapSetDeg6SandwichAxioms": {
+      "exit": 0,
+      "seconds": 0.819
+    }
+  },
+  "exports": {
+    "Lasserre3CapSetBarrier": {
+      "module": "Lasserre3CapSetBarrier",
+      "targets": 3,
+      "export_bytes": 38972212,
+      "export_seconds": 1.836,
+      "con_leche": {
+        "exit": 0,
+        "seconds": 11.07,
+        "output": "con-leche: accepted 3264 declarations (--verified)"
+      },
+      "con_ron": {
+        "exit": 0,
+        "seconds": 6.966,
+        "output": "con-ron: accepted 3264 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "seconds": 26.402,
+        "output": "Checked 3487 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]",
+        "status": "PASS"
+      }
+    },
+    "Lasserre3CapSetUpper": {
+      "module": "Lasserre3CapSetUpper",
+      "targets": 4,
+      "export_bytes": 8627084,
+      "export_seconds": 0.988,
+      "con_leche": {
+        "exit": 0,
+        "seconds": 5.341,
+        "output": "con-leche: accepted 1767 declarations (--verified)"
+      },
+      "con_ron": {
+        "exit": 0,
+        "seconds": 2.854,
+        "output": "con-ron: accepted 1767 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "seconds": 8.162,
+        "output": "Checked 1935 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]",
+        "status": "PASS"
+      }
+    },
+    "Lasserre3CapSetF33Exact": {
+      "module": "Lasserre3CapSetF33Exact",
+      "targets": 5,
+      "export_bytes": 23020862,
+      "export_seconds": 1.297,
+      "con_leche": {
+        "exit": 0,
+        "seconds": 6.95,
+        "output": "con-leche: accepted 3756 declarations (--verified)"
+      },
+      "con_ron": {
+        "exit": 0,
+        "seconds": 3.823,
+        "output": "con-ron: accepted 3756 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "seconds": 31.945,
+        "output": "Checked 4127 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]",
+        "status": "PASS"
+      }
+    },
+    "SA2PrimeResonanceAllOddP_Universal": {
+      "module": "SA2PrimeResonanceAllOddP",
+      "targets": 9,
+      "export_bytes": 19031960,
+      "export_seconds": 1.247,
+      "con_leche": {
+        "exit": 0,
+        "seconds": 0.824,
+        "output": "con-leche: accepted 3454 declarations (--verified)"
+      },
+      "con_ron": {
+        "exit": 0,
+        "seconds": 0.469,
+        "output": "con-ron: accepted 3454 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "seconds": 2.025,
+        "output": "Checked 3832 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]",
+        "status": "PASS"
+      }
+    },
+    "SA2PrimeResonanceAllOddP_H17": {
+      "module": "SA2PrimeResonanceAllOddP",
+      "targets": 4,
+      "export_bytes": 16413058,
+      "export_seconds": 1.069,
+      "con_leche": {
+        "exit": 0,
+        "seconds": 20.36,
+        "output": "con-leche: accepted 2759 declarations (--verified)"
+      },
+      "con_ron": {
+        "exit": 0,
+        "seconds": 12.363,
+        "output": "con-ron: accepted 2759 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 3221225725,
+        "seconds": 1.753,
+        "output": "thread 'main' (127548) has overflowed its stack",
+        "status": "WINDOWS_1MIB_STACK_LIMIT"
+      }
+    },
+    "VerifyCapSetDeg6SandwichAxioms": {
+      "module": "VerifyCapSetDeg6SandwichAxioms",
+      "targets": 1,
+      "export_bytes": 54582478,
+      "export_seconds": 2.22,
+      "con_leche": {
+        "exit": 0,
+        "seconds": 11.825,
+        "output": "con-leche: accepted 4472 declarations (--verified)"
+      },
+      "con_ron": {
+        "exit": 0,
+        "seconds": 7.537,
+        "output": "con-ron: accepted 4472 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "seconds": 31.918,
+        "output": "Checked 4808 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]",
+        "status": "PASS"
+      }
+    }
+  },
+  "tamper": {
+    "exit": 1,
+    "seconds": 0.567,
+    "output": "Z:\\[Vibe Coded (AI)]\\OpenCode & Abliterated Heretic Uncensored\\Erdos 142\\lean\\NegativeTamperCapSetDeg6.lean:15:2: error: Tactic `decide` proved that the proposition |   Lasserre3CapSetF33Exact.cap9_F33.length = 10 | is false"
+  }
+}

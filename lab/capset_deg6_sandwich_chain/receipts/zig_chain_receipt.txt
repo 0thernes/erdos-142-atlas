@@ -1,0 +1,6 @@
+=== ZIG 0.17.1 EXACT u256/i128 4-LINK CHAIN VERIFIER ===
+  Link 1 sharp crossover: n=21 FAILS (6*2756^21 >= 3000^21), n=22 PASSES (6*2756^22 < 3000^22)
+  Link 2 sandwich width ratio: (51/280) / (41/600) = 765/287 (~2.67x), L2_loc separation = 13/300
+  Link 3 F_3^3: cap9=MAXIMAL cap20=LINE_FREE Q0_m3=2865276047322 Qa_m3=1142881208064 (9 < 91/10 < 10 < 52/5)
+  Link 4: 98 odd unit-det rungs (k=5..199), 224622 coprime lifts PASS, 193 non-coprime -(k-2) breaks PASS
+ALL_CAPSET_DEG6_ZIG_CHECKS_PASS

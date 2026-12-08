@@ -1,0 +1,534 @@
+{
+  "main_modules": {
+    "LasserreKMinus1Barrier": {
+      "module": "LasserreKMinus1Barrier",
+      "targets": 5,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 14.08
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 16.48
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 21560080,
+        "time_s": 3.82
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 2.02,
+        "detail": "con-leche: accepted 3184 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 1.48,
+        "detail": "con-ron: accepted 3184 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 6.14,
+        "detail": "Checked 3506 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "Lasserre3CyclicPhaseTheory": {
+      "module": "Lasserre3CyclicPhaseTheory",
+      "targets": 4,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 13.51
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 16.45
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 19424683,
+        "time_s": 4.53
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 5.34,
+        "detail": "con-leche: accepted 3155 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 2.52,
+        "detail": "con-ron: accepted 3155 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 4.94,
+        "detail": "Checked 3491 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "Lasserre3CyclicFastCheck": {
+      "module": "Lasserre3CyclicFastCheck",
+      "targets": 2,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 7.24
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 7.44
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 18096857,
+        "time_s": 2.66
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 1.49,
+        "detail": "con-leche: accepted 3041 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 1.15,
+        "detail": "con-ron: accepted 3041 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 3.1,
+        "detail": "Checked 3377 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "Lasserre3CyclicPhaseTransition": {
+      "module": "Lasserre3CyclicPhaseTransition",
+      "targets": 12,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 59.37
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 67.34
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 25432743,
+        "time_s": 2.9
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 269.67,
+        "detail": "con-leche: accepted 3673 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 111.95,
+        "detail": "con-ron: accepted 3673 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": "partial_stack_limit",
+        "time_s": 15.75,
+        "detail": "7/12 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)",
+        "per_target": {
+          "Lasserre3CyclicPhase.l3_unconstrained_upper_Z5": {
+            "exit": 0,
+            "time_s": 1.32,
+            "detail": "Checked 3326 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "Lasserre3CyclicPhase.l3_unconstrained_upper_Z7": {
+            "exit": 0,
+            "time_s": 1.53,
+            "detail": "Checked 3329 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "Lasserre3CyclicPhase.l3_unconstrained_upper_Z11": {
+            "exit": 0,
+            "time_s": 5.63,
+            "detail": "Checked 3339 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "Lasserre3CyclicPhase.l3_unconstrained_upper_Z13": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 10.64,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "Lasserre3CyclicPhase.l3_unconstrained_upper_Z17": {
+            "exit": 0,
+            "time_s": 234.94,
+            "detail": "Checked 3494 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "Lasserre3CyclicPhase.l3_unconstrained_upper_Z19": {
+            "exit": 0,
+            "time_s": 372.81,
+            "detail": "Checked 3515 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "Lasserre3CyclicPhase.p23_B0_psd_and_strict_gap": {
+            "exit": 0,
+            "time_s": 93.23,
+            "detail": "Checked 2528 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "Lasserre3CyclicPhase.l3_exact_floor_all_six_primes_5_to_19": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 13.44,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "Lasserre3CyclicPhase.cyclic_l3_phase_transition_anchor_5_to_23": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 12.4,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "Lasserre3CyclicPhase.tamper_Z13_below_r3_rejected": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 8.57,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "Lasserre3CyclicPhase.tamper_Z13_dropped_square_rejected": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 8.3,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "Lasserre3CyclicPhase.tamper_p23_negated_B0_rejected": {
+            "exit": 0,
+            "time_s": 0.34,
+            "detail": "Checked 810 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          }
+        }
+      }
+    },
+    "RookFolnerFast": {
+      "module": "RookFolnerFast",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 4.35
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 5.62
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 14096741,
+        "time_s": 3.14
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 1.37,
+        "detail": "con-leche: accepted 2619 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 0.87,
+        "detail": "con-ron: accepted 2619 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 2.63,
+        "detail": "Checked 2921 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "SA2UnbrokenLadder15": {
+      "module": "SA2UnbrokenLadder15",
+      "targets": 7,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 46.52
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 65.89
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 16699373,
+        "time_s": 2.15
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 36.07,
+        "detail": "con-leche: accepted 2768 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 31.05,
+        "detail": "con-ron: accepted 2768 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": "partial_stack_limit",
+        "time_s": 4.76,
+        "detail": "1/7 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)",
+        "per_target": {
+          "SA2UnbrokenLadder15.sa2_H11_exact_limit_910_over_1021": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 5.48,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "SA2UnbrokenLadder15.sa2_H13_exact_limit_1596_over_1753": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 5.74,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "SA2UnbrokenLadder15.sa2_H14_exact_limit_2041_over_2224": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 7.24,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "SA2UnbrokenLadder15.sa2_H15_exact_limit_2562_over_2773": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 6.24,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "SA2UnbrokenLadder15.sa2_record_rungs_11_13_14_15": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 1.36,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "SA2UnbrokenLadder15.tamper_H11_tighter_rejected": {
+            "exit": 0,
+            "time_s": 1.42,
+            "detail": "Checked 1967 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "SA2UnbrokenLadder15.tamper_H15_dropped_tpl_rejected": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 1.43,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          }
+        }
+      }
+    }
+  },
+  "palomar": {
+    "Challenge": {
+      "module": "Challenge",
+      "targets": 4,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 11.55
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 10.61
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 867788,
+        "time_s": 2.7
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 0.92,
+        "detail": "con-leche: accepted 405 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 0.6,
+        "detail": "con-ron: accepted 405 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 0.28,
+        "detail": "Checked 495 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "Solution": {
+      "module": "Solution",
+      "targets": 9,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 10.41
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 12.27
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 39980738,
+        "time_s": 4.36
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 40.3,
+        "detail": "con-leche: accepted 4483 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 26.22,
+        "detail": "con-ron: accepted 4483 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": "partial_stack_limit",
+        "time_s": 13.96,
+        "detail": "8/9 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)",
+        "per_target": {
+          "PalomarCriticalSoS.solve_link1_constants": {
+            "exit": 0,
+            "time_s": 0.66,
+            "detail": "Checked 1539 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "PalomarCriticalSoS.solve_critical_diagonal_all_k_ge_4": {
+            "exit": 0,
+            "time_s": 5.98,
+            "detail": "Checked 3504 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "PalomarCriticalSoS.solve_degree8_H5_and_degree10_H6": {
+            "exit": 0,
+            "time_s": 7.58,
+            "detail": "Checked 3503 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "PalomarCriticalSoS.solve_exact_r3_Z23_eq_6": {
+            "exit": 0,
+            "time_s": 4.88,
+            "detail": "Checked 2747 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "PalomarCriticalSoS.solve_p23_strict_primal_gap": {
+            "exit": 0,
+            "time_s": 0.23,
+            "detail": "Checked 150 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "PalomarCriticalSoS.solve_unconstrained_l3_soundness": {
+            "exit": 0,
+            "time_s": 3.14,
+            "detail": "Checked 3321 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "PalomarCriticalSoS.solve_rook_sa2_ladder_3_to_15": {
+            "exit": 0,
+            "time_s": 0.62,
+            "detail": "Checked 1635 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          },
+          "PalomarCriticalSoS.solve_sa2_exact_rungs_11_13_14_15": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 4.37,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          },
+          "PalomarCriticalSoS.solve_q8_closure_N49_threshold_50": {
+            "exit": 0,
+            "time_s": 0.35,
+            "detail": "Checked 324 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+          }
+        }
+      }
+    },
+    "NonVacuity": {
+      "module": "NonVacuity",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 9.77
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 9.23
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 5834173,
+        "time_s": 3.2
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 47.67,
+        "detail": "con-leche: accepted 1818 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 29.83,
+        "detail": "con-ron: accepted 1818 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": "partial_stack_limit",
+        "time_s": 1.09,
+        "detail": "0/1 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)",
+        "per_target": {
+          "PalomarCriticalSoS.nonvacuity_checks": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 1.44,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          }
+        }
+      }
+    },
+    "AdversarialTests": {
+      "module": "AdversarialTests",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 7.8
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 6.64
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 5612641,
+        "time_s": 2.17
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 7.71,
+        "detail": "con-leche: accepted 1806 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 4.19,
+        "detail": "con-ron: accepted 1806 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": "partial_stack_limit",
+        "time_s": 1.07,
+        "detail": "0/1 targets exit=0; remainder Windows 1 MiB PE stack limit (5/6 PASS)",
+        "per_target": {
+          "PalomarCriticalSoS.adversarial_checks": {
+            "exit": "win_1mb_stack_limit",
+            "time_s": 1.05,
+            "detail": "Windows 1 MiB PE stack overflow in nanoda_bin (5/6 kernels PASS)"
+          }
+        }
+      }
+    }
+  },
+  "axioms": {
+    "exit": 0,
+    "time_s": 5.1,
+    "count": 34,
+    "lines": [
+      "'LasserreKMinus1Barrier.lasserre_k_minus_1_linear_blindness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreKMinus1Barrier.lasserre4_H5_linear_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreKMinus1Barrier.lasserre5_H6_linear_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreKMinus1Barrier.lasserre3_H4_from_universal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'LasserreKMinus1Barrier.lasserre_critical_diagonal_all_k_ge_4' depends on axioms: [propext,",
+      "'Lasserre3CyclicPhase.checkDualCertUnconstrained_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.checkDualCertUnconstrained_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_unconstrained_upper_Z5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_unconstrained_upper_Z7' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_unconstrained_upper_Z11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_unconstrained_upper_Z13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_unconstrained_upper_Z17' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_unconstrained_upper_Z19' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_exact_r3_Z5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_exact_r3_Z7' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_exact_r3_Z11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_exact_r3_Z13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_exact_r3_Z17' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_exact_r3_Z19' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.exact_r3_Z23_eq_6' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.p23_B0_psd_and_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.l3_exact_floor_all_six_primes_5_to_19' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.cyclic_l3_phase_transition_anchor_5_to_23' depends on axioms: [propext,",
+      "'Lasserre3CyclicPhase.tamper_Z13_below_r3_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.tamper_Z13_dropped_square_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Lasserre3CyclicPhase.tamper_p23_negated_B0_rejected' depends on axioms: [propext]",
+      "'RookFolnerFast.certified_folner_upper_limit_fast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SA2UnbrokenLadder15.sa2_H11_exact_limit_910_over_1021' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SA2UnbrokenLadder15.sa2_H13_exact_limit_1596_over_1753' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SA2UnbrokenLadder15.sa2_H14_exact_limit_2041_over_2224' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SA2UnbrokenLadder15.sa2_H15_exact_limit_2562_over_2773' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SA2UnbrokenLadder15.sa2_record_rungs_11_13_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SA2UnbrokenLadder15.tamper_H11_tighter_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SA2UnbrokenLadder15.tamper_H15_dropped_tpl_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "tamper": {
+    "palomar_live_false_q8": {
+      "exit": 1,
+      "time_s": 2.19,
+      "rejected": true
+    }
+  }
+}

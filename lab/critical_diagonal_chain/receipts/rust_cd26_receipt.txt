@@ -1,0 +1,10 @@
+=== SAFE RUST (#![forbid(unsafe_code)]) VERIFIER: CD26 4-LINK CHAIN ===
+LINK1 H_4(7)   N= 7 r=3 deg=6 edges= 5 rows= 64 q=8 m=65 nz01=0 max_nz=29 min_margin=0.895588 PASS
+LINK1 H_5(9)   N= 9 r=4 deg=8 edges= 6 rows=256 q=8 m=65 nz01=0 max_nz=73 min_margin=0.852941 PASS
+LINK1 AG(2,4)  N=16 r=3 deg=6 edges=20 rows=697 q=8 m=65 nz01=0 max_nz= 9 min_margin=0.948811 PASS
+LINK2 F_5^2        |G|= 25 ker(x5)= 25 det5_hits=  0 uniform5=YES
+LINK2 F_7^2        |G|= 49 ker(x5)=  1 det5_hits=  1 uniform5=YES
+LINK2 Z_7 x Z_5^2  |G|=175 ker(x5)= 25 det5_hits= 25 uniform5=NO_MIXED_RESONANCE
+LINK3 3_-^(1+2) nonabel_pairs=432 |H_3|=279 |H_4|=243 (exact Baer match) ArfWitt_diff=2^(r+d-1) PASS (ap3=702 ap4=486)
+LINK4 N=1..10000 constructive(1..128) exact s_3([0,6))=4 (unique 3*s^2=8*N), ALL N>=8 satisfy 17*s^2<36*N (max_ratio=1.455047 at N=4353) PASS
+SAFE_RUST_CD26_CHAIN_ALL_PASS

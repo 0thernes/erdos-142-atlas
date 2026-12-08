@@ -1,0 +1,10 @@
+=== PALOMAR-AG26-UNIVERSAL 6-KERNEL ZERO-IMPORT AUDIT ===
+  Challenge.lean zero-import check: PASS (0 imports)
+  [palomar/Challenge] leanchecker: exit=0 (0.83s)
+  [palomar/Challenge] leanchecker-paranoid: exit=0 (0.78s)
+  [palomar/Solution] leanchecker: exit=0 (1.89s)
+  [palomar/Solution] leanchecker-paranoid: exit=0 (2.32s)
+  AdversarialTests (14 exported targets): leanchecker=0.85s(0), paranoid=0.82s(0), export=51,923,648B, con-leche=11.64s[con-leche: accepted 6217 declarations (--verified)], con-ron=6.14s[con-ron: accepted 6217 declarations (--verified)], nanoda=16.68s[Checked 6649 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  NonVacuity (4 exported targets): leanchecker=0.84s(0), paranoid=0.83s(0), export=22,302,991B, con-leche=1.18s[con-leche: accepted 2811 declarations (--verified)], con-ron=0.86s[con-ron: accepted 2811 declarations (--verified)], nanoda=4.28s[Checked 3110 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]]
+  Live NegativeTamper (false_claim_k10_D3_7_8): REJECTED cleanly (exit=1)
+RESULT: PALOMAR-AG26-UNIVERSAL PASSED ALL 6 INDEPENDENT KERNELS + ZERO-IMPORT CHALLENGE + LIVE TAMPER TEST!

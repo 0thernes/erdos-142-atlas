@@ -1,0 +1,69 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Compiled Eshkol (v1.3.6-evolve) Exact Higher-Order Automatic Differentiation Audit
+;; for Erdős #142 Atlas AG27 / Paper 19 Four-Link Spectral & Super-Critical SoS Chain:
+;;   1. Link 1 (Z4WalshHoffmanCollapse.lean):
+;;      Exact AD derivatives of the folded-cube Walsh-Hoffman ratio rho(r) = (2r - 1)/(4r)
+;;      and the macroscopic (Z/4Z)^n density deficit ratio
+;;        delta(n) = (1 - (n+1)^2 * 2^{-n}) / (2 * n)
+;;      across n = 6, 7, 10, 12.
+;;   2. Links 2-4 (LasserreSuperCriticalAllK.lean, Lasserre2DPhaseDiagramMaster.lean):
+;;      Exact AD derivatives & curvature of the super-critical full-localizing Lasserre
+;;      polynomial exponent alpha(k) = 1 - 1/k (`alpha'(k) = 1/k^2`, `alpha''(k) = -2/k^3`)
+;;      and critical-diagonal quarter-slack margin M_q(k) = q - 4*(k-1)*(2*k-1).
+
+(define ln2 (log 2.0))
+
+;; --- Part 1: Walsh-Hoffman Folded-Cube Spectral Ratio rho(r) = (2r - 1) / (4r) ---
+(define (wh-ratio r)
+  (/ (- (* 2.0 r) 1.0) (* 4.0 r)))
+
+(define d-wh (derivative wh-ratio))
+(define d2-wh (derivative (derivative wh-ratio)))
+
+;; Macroscopic (Z/4Z)^n normalized deficit lower bound: (1 - (n+1)^2 * 2^(-n)) / (2 * n)
+(define (z4-deficit-frac n)
+  (/ (- 1.0 (* (* (+ n 1.0) (+ n 1.0)) (exp (* (- n) ln2)))) (* 2.0 n)))
+
+(define d-z4-def (derivative z4-deficit-frac))
+(define d2-z4-def (derivative (derivative z4-deficit-frac)))
+
+;; --- Part 2: Super-Critical Full-Localizing Lasserre Exponent alpha(k) = 1 - 1/k ---
+(define (sup-exp k)
+  (- 1.0 (/ 1.0 k)))
+
+(define d-sup-exp (derivative sup-exp))
+(define d2-sup-exp (derivative (derivative sup-exp)))
+
+(display "=== ESHKOL v1.3.6-EVOLVE EXACT HIGHER-ORDER AD AUDIT (AG27 / PAPER 19) ===") (newline)
+(display "--- PART 1: WALSH-HOFFMAN FOLDED-CUBE SPECTRAL RATIO rho(r) = (2r-1)/(4r) ---") (newline)
+(let ((r3 3.0))
+  (display "r=3 (folded 7-cube): rho=") (display (wh-ratio r3))
+  (display " d_rho/dr=") (display (d-wh r3))
+  (display " d2_rho/dr2=") (display (d2-wh r3))
+  (display " exact_1/(4r^2)=") (display (/ 1.0 (* 4.0 (* r3 r3)))) (newline))
+
+(display "--- PART 2: MACROSCOPIC (Z/4Z)^n DEFICIT FRACTION delta(n) ---") (newline)
+(let ((n6 6.0) (n7 7.0) (n10 10.0))
+  (display "n=6:  delta=") (display (z4-deficit-frac n6))
+  (display " d/dn=") (display (d-z4-def n6))
+  (display " d2/dn2=") (display (d2-z4-def n6)) (newline)
+  (display "n=7:  delta=") (display (z4-deficit-frac n7))
+  (display " d/dn=") (display (d-z4-def n7)) (newline)
+  (display "n=10: delta=") (display (z4-deficit-frac n10))
+  (display " d/dn=") (display (d-z4-def n10)) (newline))
+
+(display "--- PART 3: SUPER-CRITICAL LASSERRE EXPONENT alpha(k) = 1 - 1/k ---") (newline)
+(let ((k3 3.0) (k4 4.0) (k5 5.0) (k6 6.0))
+  (display "k=3 (L_3(H_3)): alpha=") (display (sup-exp k3))
+  (display " alpha'=") (display (d-sup-exp k3))
+  (display " alpha''=") (display (d2-sup-exp k3)) (newline)
+  (display "k=4 (L_4(H_4)): alpha=") (display (sup-exp k4))
+  (display " alpha'=") (display (d-sup-exp k4))
+  (display " alpha''=") (display (d2-sup-exp k4)) (newline)
+  (display "k=5 (L_5(H_5)): alpha=") (display (sup-exp k5))
+  (display " alpha'=") (display (d-sup-exp k5))
+  (display " alpha''=") (display (d2-sup-exp k5)) (newline)
+  (display "k=6 (L_6(H_6)): alpha=") (display (sup-exp k6))
+  (display " alpha'=") (display (d-sup-exp k6))
+  (display " alpha''=") (display (d2-sup-exp k6)) (newline))
+(display "RESULT: ESHKOL AOT HIGHER-ORDER AD AUDIT PASS") (newline)

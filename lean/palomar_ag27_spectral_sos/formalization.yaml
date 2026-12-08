@@ -1,0 +1,35 @@
+schema_version: 1
+package: palomar-ag27-spectral-sos
+version: "0.24.0"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+imports: []
+zero_mathlib: true
+zero_sorry: true
+zero_native_decide: true
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+kernels_required:
+  - lean -DwarningAsError=true
+  - leanchecker
+  - leanchecker-paranoid
+  - con-leche --verified
+  - con-ron --verified
+  - nanoda_bin
+targets:
+  - name: solve_Target_Walsh_Hoffman_Folded_Cube
+    statement: Target_Walsh_Hoffman_Folded_Cube
+    paper_ref: "Paper 19 Theorem 1"
+  - name: solve_Target_Z4Pow5_428_Witness_And_Projective
+    statement: Target_Z4Pow5_428_Witness_And_Projective
+    paper_ref: "Paper 19 Theorem 2"
+  - name: solve_Target_SuperCritical_CeilRoot_And_Twin3
+    statement: Target_SuperCritical_CeilRoot_And_Twin3
+    paper_ref: "Paper 19 Theorem 4"
+  - name: solve_Target_Localizing_ZeroRow_And_Phase_Regimes
+    statement: Target_Localizing_ZeroRow_And_Phase_Regimes
+    paper_ref: "Paper 19 Theorems 3 & 5"

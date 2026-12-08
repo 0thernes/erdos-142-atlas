@@ -1,0 +1,36 @@
+=== STRICT AUDIT (ZERO dom/VCF/effMask) k=5 N=31 BF mv=15 (all 15/15 replies) ===
+  [STRICT N=31 mv=15] m1= 1 b2=14 => BREAKER_OK | nodes=3366977 | pair=384306 | es=36030 | 3.93s
+  [STRICT N=31 mv=15] m1= 0 b2=14 => BREAKER_OK | nodes=3458089 | pair=344356 | es=36863 | 4.04s
+  [STRICT N=31 mv=15] m1= 3 b2=14 => BREAKER_OK | nodes=5038695 | pair=559913 | es=57379 | 5.73s
+  [STRICT N=31 mv=15] m1= 2 b2=14 => BREAKER_OK | nodes=5799763 | pair=687608 | es=69572 | 6.51s
+  [STRICT N=31 mv=15] m1= 5 b2= 7 => BREAKER_OK | nodes=4944601 | pair=698765 | es=64613 | 5.56s
+  [STRICT N=31 mv=15] m1= 4 b2=22 => BREAKER_OK | nodes=6329682 | pair=941713 | es=51378 | 7.45s
+  [STRICT N=31 mv=15] m1= 7 b2=13 => BREAKER_OK | nodes=6561769 | pair=993956 | es=92269 | 7.39s
+  [STRICT N=31 mv=15] m1= 9 b2=14 => BREAKER_OK | nodes=7220764 | pair=1098272 | es=109565 | 7.91s
+  [STRICT N=31 mv=15] m1= 8 b2=-1 => BREAKER_OK | nodes=9957026 | pair=1645885 | es=183836 | 11.00s
+  [STRICT N=31 mv=15] m1=10 b2=-1 => BREAKER_OK | nodes=7032379 | pair=1059860 | es=121460 | 7.86s
+  [STRICT N=31 mv=15] m1= 6 b2=18 => BREAKER_OK | nodes=15578198 | pair=2553428 | es=264129 | 17.88s
+  [STRICT N=31 mv=15] m1=11 b2=14 => BREAKER_OK | nodes=3932396 | pair=505109 | es=47075 | 4.65s
+  [STRICT N=31 mv=15] m1=12 b2=14 => BREAKER_OK | nodes=6000246 | pair=977899 | es=110076 | 6.50s
+  [STRICT N=31 mv=15] m1=13 b2=16 => BREAKER_OK | nodes=8552483 | pair=1381455 | es=152973 | 9.34s
+  [STRICT N=31 mv=15] m1=14 b2=10 => BREAKER_OK | nodes=10224226 | pair=1954172 | es=150413 | 11.62s
+STRICT_N31_SUMMARY: Breaker=15/15 | 35.31s
+=== STRICT AUDIT (ZERO dom/VCF/effMask) k=5 N=32 BF (all 16/16 openings) ===
+  [STRICT N=32] mv= 1 m1=-1 => MAKER_OK | nodes=377669 | pair=8607 | es=908 | 0.82s
+  [STRICT N=32] mv= 0 m1=-1 => MAKER_OK | nodes=381694 | pair=8413 | es=1181 | 0.84s
+  [STRICT N=32] mv= 2 m1=-1 => MAKER_OK | nodes=415727 | pair=11345 | es=1442 | 0.88s
+  [STRICT N=32] mv= 3 m1=-1 => MAKER_OK | nodes=435991 | pair=12501 | es=1380 | 0.91s
+  [STRICT N=32] mv= 4 m1=-1 => MAKER_OK | nodes=496145 | pair=47357 | es=4474 | 0.97s
+  [STRICT N=32] mv= 5 m1=-1 => MAKER_OK | nodes=573215 | pair=60748 | es=4087 | 1.08s
+  [STRICT N=32] mv= 6 m1=-1 => MAKER_OK | nodes=762492 | pair=108390 | es=8202 | 1.30s
+  [STRICT N=32] mv= 7 m1=-1 => MAKER_OK | nodes=956341 | pair=161199 | es=13807 | 1.44s
+  [STRICT N=32] mv=11 m1=-1 => MAKER_OK | nodes=586892 | pair=64959 | es=5711 | 0.96s
+  [STRICT N=32] mv=10 m1=18 => MAKER_OK | nodes=999404 | pair=178435 | es=12886 | 1.34s
+  [STRICT N=32] mv= 9 m1=-1 => MAKER_OK | nodes=3200081 | pair=638469 | es=52541 | 3.82s
+  [STRICT N=32] mv= 8 m1=-1 => MAKER_OK | nodes=3321982 | pair=588987 | es=45050 | 4.12s
+  [STRICT N=32] mv=12 m1=-1 => MAKER_OK | nodes=2759326 | pair=495294 | es=38301 | 3.35s
+  [STRICT N=32] mv=13 m1=20 => MAKER_OK | nodes=4910116 | pair=1002099 | es=95976 | 5.36s
+  [STRICT N=32] mv=14 m1=13 => MAKER_OK | nodes=3696363 | pair=680717 | es=57691 | 4.04s
+  [STRICT N=32] mv=15 m1=-1 => MAKER_OK | nodes=4525411 | pair=927347 | es=93416 | 4.98s
+STRICT_N32_SUMMARY: Maker=16/16 | 11.00s
+STRICT_ZERO_DOM_VERDICT: M_BF(5) = 32 EXACTLY VERIFIED (15/15 Breaker at N=31 + 16/16 Maker at N=32)!

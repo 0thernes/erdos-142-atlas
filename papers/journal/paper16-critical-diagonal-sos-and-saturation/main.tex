@@ -1,0 +1,334 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Universal Critical-Diagonal Sum-of-Squares Blindness, All-Primes Cap-Set Separations, Odd Baer Hypergraph Isomorphism, and Sharp Interval Saturation}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\Lines}{Lines}
+\DeclareMathOperator{\Heis}{Heis}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Critical-Diagonal SoS Blindness, Odd Baer Isomorphism, and Sharp Saturation]{Universal Critical-Diagonal Sum-of-Squares Blindness, All-Primes Cap-Set Separations, Odd Baer Hypergraph Isomorphism, and Sharp Interval Saturation}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 proofs (audited across six independent typecheckers) and independent multi-language verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 90C22, 05B07, 20D15, 68V15}
+\keywords{arithmetic progressions, Lasserre hierarchy, sum-of-squares, cap sets, Steiner systems, Baer correspondence, extraspecial groups, saturation numbers, Lean~4}
+
+\begin{abstract}
+We establish four interlocked, unconditional theorems in progression-free combinatorics and semidefinite proof complexity, formalized in zero-Mathlib Lean~4.35.0 ($48$ audited headline theorems, zero \code{sorry}, zero \code{native_decide}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]} with core algebraic theorems axiom-free), audited across six independent Lean kernels alongside a standalone zero-import Palomar bundle, and cross-verified by four independent native implementations:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Universal All-Order Critical-Diagonal Lasserre Linear Blindness (\texttt{proof-checked}):} Crossing the pure-Bernoulli $r = k - 2$ wall across \emph{every} relaxation order $r \ge 3$ simultaneously, we prove that every $(r+1)$-uniform hypergraph $H$ on $[0, N)$ with pair-codegree $\le \Delta_2$ and twin-pair codegree $\le \Delta_{\mathrm{pt}}$ satisfies $L_r(H) \ge L_r^+(H) \ge N / m(r, \Delta_2, \Delta_{\mathrm{pt}})$ for all $N \in \N$. This proves unconditionally for all $r \ge 3$ and all $N$ that $L_r^+(H_{r+1}(N)) = \Omega_r(N)$ (including Degree-$8$ $L_4^+(H_5(N))$ and Degree-$10$ $L_5^+(H_6(N))$), covers every $(r+1)$-uniform Steiner system ($\Delta_2 = 1 \implies \Delta_{\mathrm{pt}} = 0$), and yields $L_3^+(\Lines(\F_4^n)) = \Omega(4^n)$ for all $n$ (explicitly verified on the $20$-line plane $\AG(2,4)$).
+  \item \textbf{Universal All-Primes ($p \ge 5$) Degree-$4$ SoS Cap-Set Exponential Separation (\texttt{proof-checked}):} Via a five-family physical-space sum-of-squares identity at $D = 16 \cdot 13^4 = 456{,}976$, we prove $L_2^+(H_3(G)) \ge |G|/13$ for every finite abelian group $G$ with $\gcd(|G|, 6) = 1$ and uniform multiplication-by-$5$ action (\code{HasUniformFive}), isolating the sharp $\det = \pm 5$ mixed-$5$-torsion resonance on $\Z_5^k \times \Z_7$. Specializing to $\F_p^n$ gives an exponential integrality gap $L_2^+(H_3(\F_p^n)) / r_3(\F_p^n) \ge \frac{1}{39}(10000/8924)^n > 1$ against Ellenberg--Gijswijt across \emph{every} prime $p \ge 5$ and all $n \ge 33$, plus $L_2^+(H_3(\Z/M\Z)) \ge M/13$ for $M = 5$ and every $\gcd(M, 30) = 1$.
+  \item \textbf{Zero-Axiom Odd Baer Hypergraph Isomorphism, Cross-Link, and Sharp $p = 2$ Arf--Witt Splitting (\texttt{proof-checked}):} With zero Lean axioms, we prove that for every finite class-$2$ nilpotent group $G$ admitting central halving, the Baer circle operation $x \oplus y = xy[y, x]^{1/2}$ induces a literal all-$k$ hypergraph identity $H_k(G, \cdot) = H_k(G, \oplus)$. An explicit quadratic shear yields $H_k(p_+^{1+2d}) \cong H_k(\F_p^{2d+1})$ for all odd $p \ge 3, d, k$ and $H_k(3_-^{1+2}) \cong H_k(\Z_9 \times \Z_3)$, linking directly to Link~2 to establish simultaneous non-abelian Baer equivalence and Degree-$4$ SoS linear blindness for every odd prime $p \ge 5$. At $p = 2$, central halving fails and produces exact Arf--Witt product splitting $\alpha_4(\Z_2^r \times E_d^+) - \alpha_4(\Z_2^r \times E_d^-) = 2^{r+d-1}$ with cross-slice isotropic core rigidity.
+  \item \textbf{Exact Interval $3$-AP Saturation Supremum (\texttt{proof-checked}):} Shifting base-$4$ Cantor $R$-complete sets yields exact $s_3([0, 4^n)) \le 2^n$ and $s_3(\Z/4^n\Z) \le 2^n$ for all $n \ge 0$. A certified four-branch octave engine ($S_5, S_6, S_7, A_{m+3}$) proves $17\,s_3([0, N))^2 < 36 N$, i.e., $s_3([0, N)) < (6/\sqrt{17})\sqrt{N} \approx 1.45521\sqrt{N}$, for every $N \ge 8$. Combined with kernel-certified $s_3([0, 6)) = 4$, this gives the exact global supremum $\sup_{N \ge 1} s_3([0, N))/\sqrt{N} = \sqrt{8/3}$, attained uniquely at $N = 6$, and proves that $R$-complete sets forbid sizes $\{3, 5, 6, 7\}$. Erd\H{o}s Problem \#142 remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Determining the true asymptotic order of $r_k(N)$, the maximum size of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $[0, N) = \{0, 1, \dots, N-1\}$---Erd\H{o}s Problem \#142~\cite{ErdosTuran1936}---remains open despite deep advances from Behrend~\cite{Behrend1946}, Roth~\cite{Roth1953}, Szemer\'{e}di~\cite{Szemeredi1975}, Kelley and Meka~\cite{KelleyMeka2023}, Raghavan~\cite{Raghavan2026}, and Elsholtz and Roth~\cite{ElsholtzRoth2026}. Across four adjacent frontiers---semidefinite proof complexity~\cite{Lasserre2001,Laurent2003}, finite-field cap sets~\cite{CrootLevPach2017,EllenbergGijswijt2017,Lu2026}, non-abelian class-$2$ nilpotent group progressions~\cite{Baer1938,Arf1941,Gorenstein1980,Sabatini2026}, and $3$-AP saturation numbers~\cite{CsajbokNagy2024,CsajbokNagy2026}---sharp structural walls separate where algebraic, semidefinite, and constructive methods succeed from where they stall.
+
+This paper resolves four concrete open problems lying directly on these phase boundaries, linked by shared algebraic mechanisms and unified under zero-Mathlib Lean~4.35.0 formalization~\cite{MouraUllrich2021} and six-kernel verification:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Crossing the pure-Bernoulli $r = k - 2$ wall across all orders $r \ge 3$ (Section~\ref{sec:link1}):} Pure Bernoulli moment perturbations on $k$-uniform hypergraphs fail once $k = r + 1$ because $r$-subsets can complete hyperedges in $\Theta(N)$ ways, leaving Degree-$6$ $L_3^+(H_4)$ as a one-off case and Degree-$8$ $L_4^+(H_5)$ completely open. We introduce a general $Q_1$ vertex-completion square plus $C_{2r}$ shared-completion lifting and identify bounded twin-pair codegree $\Delta_{\mathrm{pt}}$ as the exact invariant closing weighted Gershgorin dominance for \emph{all} $r \ge 3$ simultaneously.
+  \item \textbf{Extending Degree-$4$ SoS cap-set blindness from $\F_3^n$ to every prime $p \ge 5$ (Section~\ref{sec:link2}):} On $\F_3^n$, zero-residual Degree-$4$ SoS gave $L_2^+(H_3(\F_3^n)) \ge 3^{n-1}$, exploiting characteristic-$3$ collinearity ($x + y + z = 0$). For every prime $p \ge 5$, affine $3$-APs satisfy $a + c = 2b$ with $2 \neq -1$, requiring a fundamentally different five-family physical-space SoS decomposition that uncovers an unexpected arithmetic obstruction: mixed $5$-torsion groups such as $\Z_5^k \times \Z_7$ suffer an unbounded $\det = \pm 5$ resonance, whereas uniform multiplication-by-$5$ (\code{HasUniformFive}) closes every prime $p \ge 5$ and every cyclic modulus coprime to $30$ at density $1/13$.
+  \item \textbf{Resolving the odd vs.\ $p = 2$ nilpotent class-$2$ dichotomy (Section~\ref{sec:link3}):} Sabatini~\cite{Sabatini2026} transferred progression-free density bounds to class-$2$ nilpotent groups via even-order Baer abelianization on $H_0 = G^2 Z(G)$, leaving open the exact boundary between lossless hypergraph equivalence and Arf--Witt splitting. We prove with \emph{zero Lean axioms} that central halving gives a literal all-$k$ hypergraph identity $H_k(G, \cdot) = H_k(G, \oplus)$, classify both $p_+^{1+2d}$ and exponent-$9$ $3_-^{1+2}$, link Link~3 directly into Link~2 (\codesm{oddHeis_baer_lasserre2_crosslink}), and prove exact all-$(d, r)$ Arf--Witt splitting $2^{r+d-1}$ at $p = 2$.
+  \item \textbf{Closing the exact global supremum of interval $3$-AP saturation (Section~\ref{sec:link4}):} Prior work proved $s_3(\Z/m\Z) < 2\sqrt{m}$~\cite{CsajbokNagy2026} and $s_3([0, N)) < \sqrt{6N}$ on intervals. By pairing zero-waste shifted base-$4$ Cantor projection with three certified shift generators $(S_5, S_6, S_7)$, we slash the universal interval ceiling below $\frac{6}{\sqrt{17}}\sqrt{N} \approx 1.45521\sqrt{N}$ for all $N \ge 8$ and determine the exact global supremum $\sqrt{8/3}$, attained uniquely at $N = 6$.
+\end{itemize}
+
+\begin{remark}[Epistemic scope]
+Every theorem labeled \texttt{proof-checked} in Section~\ref{sec:claims} is verified by six independent Lean~4.35.0 kernels with zero \code{sorry} and strictly standard axioms. Erd\H{o}s Problem \#142 on the asymptotic order of $r_k(N)$ remains open.
+\end{remark}
+
+\clearpage
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} records the mathematical symbols and primary Lean~4.35.0 declarations used across Links~1--4.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to zero-Mathlib Lean~4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.35in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Primary Lean symbol \\
+\midrule
+$L_r^+(H)$ & Nonnegative order-$r$ (degree-$2r$) Lasserre relaxation on $H$ & \codesm{FeasibleLr} \\
+$\Delta_2, \Delta_{\mathrm{pt}}$ & Maximum pair-codegree and twin-pair codegree of $(r+1)$-graph $H$ & \codesm{BoundedHypergraph} \\
+$m(r,\Delta_2,\Delta_{\mathrm{pt}})$ & Closed-form denominator $q^2 + 1$ in Link~1 ($D = (m-1)m^{2r}$) & \codesm{BoundedHypergraph.mParam} \\
+$\Lines(\F_4^n)$ & $4$-point affine line Steiner system on $\F_4^n$ ($\AG(2,4)$ at $n=2$) & \codesm{linesF4Hypergraph} \\
+$L_2^+(H_3(G))$ & Nonnegative order-$2$ (degree-$4$) Lasserre relaxation on $3$-APs of $G$ & \codesm{AbelianGroup6.FeasibleL2Group} \\
+\code{HasUniformFive} & Either $x \mapsto 5x$ is injective on $G$ or $5x = 0$ identically & \codesm{AbelianGroup6.HasUniformFive} \\
+$H_k(G, \cdot)$ & $k$-uniform hypergraph of distinct right $k$-APs $\{a, ag, \dots, ag^{k-1}\}$ & \codesm{HasKAP} \\
+$G_\oplus = (G, \oplus)$ & Baer abelianization $x \oplus y = x y [y, x]^{1/2}$ of class-$2$ group $G$ & \codesm{baerGroup} \\
+$p_+^{1+2d}, 3_-^{1+2}$ & Odd extraspecial groups of exponent $p$ ($p^{2d+1}$) and exponent $9$ ($27$) & \codesm{oddHeisGroup}, \codesm{extraspecial3Minus} \\
+$\Z_2^r \times E_d^\pm$ & Product of $\Z_2^r$ with extraspecial $2$-group $E_d^\pm$ of order $2^{2d+1}$ & \codesm{iterZ2Prod} \\
+$s_3([0, N))$ & Minimum size of an inclusion-maximal $3$-AP-free subset of $[0, N)$ & \codesm{IsMaximalAPFree} \\
+$A \subseteq [0, R]$ & $R$-complete $3$-AP-free set ($[-R, 2R] \subseteq 2A - A$) & \codesm{IsRComplete} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Link 1: Universal All-Order Critical-Diagonal Lasserre Blindness}\label{sec:link1}
+
+\subsection{Hypergraph Invariants and Centered \texorpdfstring{$Q_1 + C_{2r}$}{Q1 + C2r} Moment Lifting}
+
+Let $r \ge 3$ and let $H$ be an $(r+1)$-uniform hypergraph on $[0, N)$. An integer-scaled order-$r$ Lasserre moment functional $\mu \colon 2^{[0, N)} \to \Z$ with denominator $D > 0$ (\code{FeasibleLr}) satisfies $\mu(\emptyset) = D$, exact edge-vanishing $\mu(S) = 0$ whenever $S$ contains a hyperedge of $H$ ($|S| \le 2r$), and positive semidefiniteness of the order-$r$ moment matrix $M_r(\mu) \succeq 0$ indexed by all subsets $I \subseteq [0, N)$ with $|I| \le r$. Every independent set $A \subseteq [0, N)$ yields a rank-$1$ nonnegative feasible point at $D = 1$ (\code{independent_set_feasible_all_r}), so $L_r(H) \ge L_r^+(H) \ge \alpha(H)$.
+
+Pure Bernoulli moments $\mu(S) = (m-1) m^{2r - |S|} \mathbf{1}[H\text{-free}(S)]$ fail at the critical diagonal $k = r + 1$ because any $r$-subset $I$ extending to a hyperedge $I \cup \{z\} \in E(H)$ creates an $O(m^{r-1})$ off-diagonal coupling with singleton $\{z\}$, while $\Theta(N)$ distinct $r$-subsets can share the same vertex $z$. To cancel \emph{all} $\Theta(N)$ vertex couplings simultaneously across arbitrary $r \ge 3$, we introduce two hypergraph codegree invariants:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Pair-codegree $\Delta_2 \ge 1$:} every distinct pair $\{x, y\} \subseteq [0, N)$ belongs to at most $\Delta_2$ hyperedges of $H$.
+  \item \textbf{Twin-pair codegree $\Delta_{\mathrm{pt}} \ge 0$:} for every distinct pair $\{x, y\} \subseteq [0, N)$, at most $\Delta_{\mathrm{pt}}$ subsets $J \subseteq [0, N) \setminus \{x, y\}$ of size $r$ satisfy both $J \cup \{x\} \in E(H)$ and $J \cup \{y\} \in E(H)$.
+\end{itemize}
+Crucially, any two hyperedges sharing an $r$-subset $J$ ($r \ge 3$) share at least two vertices, so every Steiner system ($\Delta_2 = 1$) automatically satisfies $\Delta_{\mathrm{pt}} = 0$. For $(r+1)$-term integer arithmetic progressions $H_{r+1}(N)$, any $r$-subset $J$ obtained by deleting one endpoint from an $(r+1)$-AP determines the common difference $d$ uniquely from its first three elements (\code{ap_remove_one_step}), forcing both $x$ and $y$ to lie at opposite ends of a unique $(r+2)$-AP and hence $\Delta_{\mathrm{pt}} = 1$ (\code{ap_pair_twin_codeg_le_one}).
+
+At $m = q^2 + 1$ ($q \in \N$, $q \ge 2$) and $D = (m - 1) m^{2r}$, define the lifted moment functional \code{muCrit}:
+\begin{equation}\label{eq:mucrit}
+  \mu_{\mathrm{crit}}(S) = \begin{cases}
+    0 & \text{if } S \text{ contains a hyperedge of } H, \\
+    (m - 1)\, m^{2r - |S|} & \text{if } S \text{ is } H\text{-free and } |S| < 2r, \\
+    (m - 1) + C_{2r}(S) & \text{if } S \text{ is } H\text{-free and } |S| = 2r,
+  \end{cases}
+\end{equation}
+where $C_{2r}(S)$ (\code{sharedComp}) counts unordered partitions $S = J_1 \sqcup J_2$ ($|J_1| = |J_2| = r$) and external vertices $z \notin S$ such that both $J_1 \cup \{z\}$ and $J_2 \cup \{z\}$ belong to $E(H)$.
+
+Applying the exact integer centered change of basis $u_A = \sum_{I \supseteq A} m^{r - |I|} v_I$ (\code{quadLr_eq_centered}) factors $m^{2r}$ out of the entire order-$r$ quadratic form:
+\begin{equation}\label{eq:centered}
+  m^{2r} \cdot v^\top M_r(\mu_{\mathrm{crit}}) v \;=\; m^{2r} \cdot \Bigl( Q_1(u) + \sum_{|A|, |B| \le r} u_A u_B\, R_0(A, B) \Bigr),
+\end{equation}
+where $Q_1(u) = \sum_{z < N} \bigl( (m-1)\,u_{\{z\}} - \sum_{J \colon J \cup \{z\} \in E(H)} u_J \bigr)^2 \ge 0$ is a single vertex-completion sum of squares. Subtracting $Q_1$ annihilates $100\%$ of off-diagonal entries on rows $|A| \le 1$ (\code{R0_singleton_all}) and cancels the $\{I, J\}$ shared-completion block identically. Whenever $|S| < 2r$ contains an isolated vertex belonging to no hyperedge inside $S$, the M\"{o}bius cumulant vanishes identically ($\delta_0(S) = 0$, \code{delta0_eq_zero_of_isolated}), forcing every nonzero off-diagonal entry $R_0(A, B) \neq 0$ ($2 \le |A|, |B| \le r$) to lie inside an explicit $N$-independent candidate cover \code{candRows} of cardinality at most $\mathrm{candBound}(r, \Delta_2, \Delta_{\mathrm{pt}})$ (\code{mem_candRows_of_R0_ne_zero}). Setting $q(r, \Delta_2, \Delta_{\mathrm{pt}}) = \mathrm{candBound}(r, \Delta_2, \Delta_{\mathrm{pt}}) \cdot 2^{3r+1} + \Delta_2 + 2$ and $m = q^2 + 1$ closes integer-weighted Gershgorin dominance with weights $w_s = q^{r-s}, W_s = q^s$ ($w_s W_s = q^r$, zero square roots) and proves $u^\top R_0 u \ge 0$ (\code{quadR0_nonneg}).
+
+\begin{theorem}[Critical-Diagonal Lasserre Barrier]\label{thm:link1}
+In \code{LasserreCriticalDiagonalAllR}, let $r \ge 3$ and $N \in \N$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Master hypergraph theorem (\codesm{lasserre_critical_diagonal_all_r}):} Every $(r+1)$-uniform hypergraph $H$ on $[0, N)$ with pair-codegree $\le \Delta_2$ and twin-pair codegree $\le \Delta_{\mathrm{pt}}$ satisfies
+  \[
+    L_r(H) \;\ge\; L_r^+(H) \;\ge\; \frac{N}{m(r, \Delta_2, \Delta_{\mathrm{pt}})}, \qquad m = q(r, \Delta_2, \Delta_{\mathrm{pt}})^2 + 1.
+  \]
+  \item \textbf{Universal Steiner barrier (\codesm{lasserre_steiner_critical_diagonal_all_r}):} Every $(r+1)$-uniform Steiner hypergraph ($\Delta_2 = 1$) automatically has $\Delta_{\mathrm{pt}} = 0$ and satisfies $L_r^+(H) \ge N / m(r, 1, 0)$.
+  \item \textbf{Affine lines in $\F_4^n$ (\codesm{lasserre_linesF4_all_n}, \codesm{ag24_line_count_exact}):} For every $n \in \N$, the $4$-point affine line system $\Lines(\F_4^n)$ satisfies $L_3^+(\Lines(\F_4^n)) \ge 4^n / m(3, 1, 0)$. At $n = 2$, kernel verification certifies that $\AG(2,4)$ has literally $20$ lines.
+  \item \textbf{All-order critical arithmetic progressions (\codesm{lasserre_Hkp1_critical_diagonal_all_r}, \codesm{lasserre_degree8_H5_all_N}):} For \emph{every} $r \ge 3$ and \emph{every} $N \in \N$, $H_{r+1}(N)$ satisfies $\Delta_2 \le (r+1)^2$ and $\Delta_{\mathrm{pt}} \le 1$, giving
+  \[
+    L_r(H_{r+1}(N)) \;\ge\; L_r^+(H_{r+1}(N)) \;\ge\; \frac{N}{m\bigl(r, (r+1)^2, 1\bigr)}.
+  \]
+  In particular, Degree-$8$ SoS on $5$-APs satisfies $L_4^+(H_5(N)) \ge N / m(4, 25, 1)$ for all $N$, and \codesm{ap_edge_counts_H4_7_H5_9} verifies non-vacuity ($5$ four-APs in $H_4(7)$ and $6$ five-APs in $H_5(9)$).
+\end{enumerate}
+\end{theorem}
+
+\section{Link 2: All-Primes Degree-4 SoS Cap-Set Exponential Separation}\label{sec:link2}
+
+For $k = 3$ on $\F_3^n$, earlier work established a zero-residual Degree-$4$ SoS cap-set barrier $L_2^+(H_3(\F_3^n)) \ge 3^{n-1}$ by exploiting the characteristic-$3$ collinearity relation $a + b + c = 0$. On $\F_p^n$ for primes $p \ge 5$, $3$-APs satisfy $a + c = 2b$ with $2 \not\equiv -1 \pmod p$, breaking permutation symmetry among endpoints and midpoint.
+
+Let $G$ be any finite abelian group on $[0, N)$ of order coprime to $6$ (\code{AbelianGroup6}, providing exact division by $2$ and $3$). At $m = 13$ and $D = 16 \cdot 13^4 = 456{,}976$, we construct a nonnegative Degree-$4$ moment functional $\mu_G$ (\code{muGrp}) vanishing on every $3$-AP $\{a, b, c\}$ of $G$ and achieving exact objective $\sum_{x \in G} \mu_G(\{x\}) = (|G|/13) D$. In physical space, its order-$2$ quadratic form splits identically into five nonnegative sums of squares plus a pure pair-pair residual (\code{quadL2_muGrp_eq_sos_plus_res}):
+\begin{equation}\label{eq:sos5}
+\begin{aligned}
+  v^\top M_2(\mu_G) v &= 16\,\Bigl(169\,v_\emptyset + 13\sum_x v_x + \sum_e v_e\Bigr)^2
+    + 4\sum_{z \in G} \Bigl(52\,v_z + 4\sum_{e \ni z} v_e - \sum_{a+b = 2z} v_{\{a,b\}}\Bigr)^2 \\
+  &\quad + 2\sum_{z \in G} \Bigl(104\,v_z + 8\sum_{e \ni z} v_e - \sum_{2b-a=z \lor 2a-b=z} v_{\{a,b\}}\Bigr)^2 \\
+  &\quad + 2\sum_{z \in G} \Bigl(\sum_{2a+b = z} v_{\{a,b\}} + \sum_{a+2b = z} v_{\{a,b\}}\Bigr)^2
+    + \sum_{\delta \in G} \bigl(G_\delta(v) + G_{2\delta}(v)\bigr)^2 \\
+  &\quad + \sum_{e} 2288\,v_e^2 + \sum_{e \neq f} R_G(e, f)\, v_e v_f.
+\end{aligned}
+\end{equation}
+Every $(\emptyset, *)$, $(\text{singleton}, *)$, and disjoint $3$-AP-free pair-pair residual vanishes identically for every \code{AbelianGroup6}.
+
+Analyzing the remaining pair-pair couplings $R_G(e, f)$ uncovers a sharp arithmetic phase boundary: pairing the $2a + b = w$ equation from the fourth SoS block with an endpoint equation $2d - c = a$ yields the $2 \times 2$ system $(2c + d = w,\; 2d - c = a)$ of determinant $\det \bigl(\begin{smallmatrix} 2 & 1 \\ -1 & 2 \end{smallmatrix}\bigr) = 5$. In mixed $5$-torsion groups such as $\Z_5^k \times \Z_7$ (where $\ker(\times 5)$ is a proper nontrivial subgroup of size $5^k$), this $\det = \pm 5$ resonance generates $\Theta(5^k)$ nonzero off-diagonal entries per row, growing unboundedly with $k$ (verified explicitly for $k = 1, 2, 3$ in Section~\ref{sec:verify}). Conversely, whenever multiplication by $5$ is uniform (\code{HasUniformFive}: either $\times 5$ is injective, covering all $\gcd(|G|, 30) = 1$, or $5x = 0$ identically, covering $\F_5^n$), the off-diagonal $\ell_1$ row sum satisfies $\sum_{f \neq e} |R_G(e, f)| \le 2016 < 2288$ unconditionally (\code{rPair_off_diag_row_sum_le}), leaving a strict diagonal-dominance margin of $+272$ and proving $M_2(\mu_G) \succeq 0$ (\code{quadResidualGrp_nonneg}, \code{muGrp_feasible}).
+
+\begin{theorem}[All-Primes Cap-Set SoS Barrier]\label{thm:link2}
+In \code{Lasserre2AllPrimesCapSet}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Uniform-$5$ abelian groups (\codesm{lasserre2_all_abelian6_uniform5}):} For every finite \code{AbelianGroup6} $G$ satisfying \code{HasUniformFive}, $L_2(H_3(G)) \ge L_2^+(H_3(G)) \ge |G|/13$ at denominator $D = 456{,}976$.
+  \item \textbf{All primes $p \ge 5$ and cyclic $\gcd(M, 30) = 1$ (\codesm{lasserre2_capset_all_primes_ge_5}, \codesm{lasserre2_cyclic_all_coprime30}):} For every odd $p$ with $p \not\equiv 0 \pmod 3$ and ($p = 5$ or $p \not\equiv 0 \pmod 5$)---in particular every prime $p \ge 5$---and every $n \in \N$, $L_2^+(H_3(\F_p^n)) \ge p^n / 13$; similarly $L_2^+(H_3(\Z/M\Z)) \ge M/13$ for $M = 5$ and all $\gcd(M, 30) = 1$.
+  \item \textbf{Exponential Ellenberg--Gijswijt gap (\codesm{exp_separation_39_8924_all_ge_33}, \codesm{capset_all_primes_ge_5_exponential_gap}):} Since the Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} growth constants decrease monotonically with $p$ ($c_p \le c_5 < 0.8924$ for all primes $p \ge 5$), every cap-set size $\mathrm{cap}$ obeying $10000^n \cdot \mathrm{cap} \le 3 (8924 p)^n$ satisfies for every $n \ge 33$:
+  \[
+    \mathrm{cap} \;<\; L_2^+(H_3(\F_p^n)) \qquad \text{and} \qquad
+    \frac{L_2^+(H_3(\F_p^n))}{\mathrm{cap}} \;\ge\; \frac{1}{39}\left(\frac{10000}{8924}\right)^n \;>\; 1.
+  \]
+  Non-vacuity on $\F_5^2$ ($N = 25$, $\sum \mu = 878{,}800$) and $\F_7^2$ ($N = 49$, $\sum \mu = 1{,}722{,}448$) is certified by \codesm{lasserre2_F5_2_and_F7_2_nonvacuity}.
+\end{enumerate}
+\end{theorem}
+
+\section{Link 3: Zero-Axiom Odd Baer Isomorphism, Cross-Link, and Arf--Witt Splitting}\label{sec:link3}
+
+For any finite group $G$ (\code{FinGroup n}) and length $k \in \N$, a right $k$-AP is a sequence $(a, ag, \dots, ag^{k-1})$ of $k$ pairwise distinct elements (\code{HasKAP}). Following Baer~\cite{Baer1938} and Sabatini~\cite{Sabatini2026}, suppose $G$ has nilpotency class at most $2$ (\code{IsClass2}: all commutators $[x, y] = x^{-1} y^{-1} x y$ lie in $Z(G)$) and admits a central halving endomorphism $h \colon G \to G$ with $h(z)^2 = z$ for all $z \in Z(G)$ (\code{HasCentralHalving}, automatically satisfied whenever $Z(G)$ or $[G, G]$ has odd exponent $2m+1$ via $z \mapsto z^{m+1}$). Define the Baer circle operation $x \oplus y := x y \, h([y, x])$.
+
+\begin{theorem}[Odd Baer Isomorphism and Arf--Witt Dichotomy]\label{thm:link3}
+In \code{BaerNilpotentAndArfProduct}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Axiom-free all-$k$ Baer identity (\codesm{baer_hasKAP_iff_all_k}, \codesm{baer_ap3_iff}, \codesm{baer_ap4_iff}):} Under \code{IsClass2} and \code{HasCentralHalving}, $(G, \oplus)$ is an abelian group and the identity map on $G$ is a literal hypergraph isomorphism $H_k(G, \cdot) = H_k(G, \oplus)$ for every $k \in \N$. All three theorems depend on \emph{zero Lean axioms}.
+  \item \textbf{Odd extraspecial Heisenberg family (\codesm{oddHeis_isClass2}, \codesm{oddHeis_exponent_p}, \codesm{oddHeis_hasKAP_iff_vec}):} For every odd $p = 2h + 1 \ge 3$ and every $d \in \N$, the non-abelian Heisenberg group $p_+^{1+2d}$ of order $p^{2d+1}$ and exponent $p$ is mapped by the explicit quadratic shear $(x, y, z) \mapsto (x, y, z - (h+1)\langle x, y \rangle \bmod p)$ onto $(\Z/p\Z)^{2d+1}$, giving
+  \[
+    H_k\bigl(p_+^{1+2d}\bigr) \;\cong\; H_k\bigl((\Z/p\Z)^{2d+1}\bigr) \qquad (\forall k \in \N).
+  \]
+  \item \textbf{Exponent-$9$ extraspecial group (\codesm{extraspecial3Minus_nonabelian}, \codesm{extraspecial3Minus_hasKAP_iff_Z9xZ3}):} The non-abelian order-$27$ group $3_-^{1+2} = \langle a, b \mid a^9 = b^3 = 1,\, b a b^{-1} = a^4 \rangle$ satisfies $H_k(3_-^{1+2}) \cong H_k(\Z_9 \times \Z_3)$ for all $k \in \N$, explaining the exact $3$-AP coincidence $\alpha_3(3_-^{1+2}) = \alpha_3(\Z_9 \times \Z_3) = 8 < 9 = \alpha_3(3_+^{1+2})$.
+  \item \textbf{Sharp $p = 2$ Arf--Witt product splitting and cross-slice rigidity (\codesm{extraspecialPlus_z2r_ap4_exact}, \codesm{extraspecialMinus_z2r_ap4_exact}, \codesm{extraspecial_z2r_arf_witt_splitting}, \codesm{extraspecial_z2Prod_cross_slice_singular}):} At $p = 2$, central halving fails~\cite{Arf1941,Gorenstein1980}. For every $d \ge 1$ and $r \in \N$, the $4$-AP-free optima on $\Z_2^r \times E_d^\pm$ are exact:
+  \[
+    \alpha_4(\Z_2^r \times E_d^+) = 2^r(2^{2d} + 2^d), \qquad
+    \alpha_4(\Z_2^r \times E_d^-) = 2^r(2^{2d} + 2^{d-1}),
+  \]
+  with exact Arf--Witt splitting $\alpha_4(\Z_2^r \times E_d^+) - \alpha_4(\Z_2^r \times E_d^-) = 2^{r+d-1}$. Moreover, in any $4$-AP-free subset of $\Z_2 \times E_d^\pm$, doubled central cosets $u, w$ even in \emph{opposite} $\Z_2$-slices must be mutually singular ($Q^\pm(u \oplus w) = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Baer--Lasserre Cross-Link]\label{cor:crosslink}
+In \codesm{oddHeis_baer_lasserre2_crosslink}, for every odd $p = 2h + 1$ coprime to $3$ with ($p = 5$ or $p \not\equiv 0 \pmod 5$)---in particular every prime $p \ge 5$---and every $d \in \N$, the non-abelian extraspecial group $p_+^{1+2d}$ simultaneously satisfies $H_3(p_+^{1+2d}) \cong H_3(\F_p^{2d+1})$ and admits a nonnegative Degree-$4$ Lasserre moment functional on its Baer image achieving $L_2^+ \ge p^{2d+1}/13$ at $D = 456{,}976$, proving exponential Degree-$4$ SoS blindness on the non-abelian Heisenberg tower $p_+^{1+2d}$ for all $d \ge 16$ via \code{feasibleL2_of_ap3_equiv}.
+\end{corollary}
+
+\section{Link 4: Exact Interval 3-AP Saturation Supremum and Structural Rigidity}\label{sec:link4}
+
+Let $s_3([0, N))$ denote the minimum cardinality of an inclusion-maximal $3$-AP-free subset of $[0, N)$, and $s_3(\Z/m\Z)$ its cyclic analog~\cite{CsajbokNagy2024,CsajbokNagy2026}. A subset $A \subseteq [0, R]$ is \emph{$R$-complete} (\code{IsRComplete}) if $A$ is $3$-AP-free and $[-R, 2R] \subseteq 2A - A$. Earlier work showed $s_3(\Z/m\Z) < 2\sqrt{m}$ for all $m \ge 1$ and $s_3([0, N)) < \sqrt{6N}$ for all $N \ge 1$, with infinitely-often upper ratio $\sqrt{3/2}$.
+
+Two simple geometric sharpenings close the interval frontier cleanly. First, the base-$4$ Cantor $R$-complete sets $A_n = \{\sum_{j < n} d_j 4^j \colon d_j \in \{0, 1\}\}$ have $|A_n| = 2^n$ and span $R_n = (4^n - 1)/3$, so $3 R_n + 1 = 4^n$. Translating $A_n$ by $t = R_n$ embeds $A_n + R_n \subseteq [0, 4^n)$ with $2(A_n + R_n) - (A_n + R_n) \supseteq [0, 3R_n] = [0, 4^n - 1]$, eliminating all boundary waste and lowering the infinitely-often constant from $\sqrt{3/2}$ to exact $1$.
+
+Second, for a shift generator $S \subseteq [0, M]$ satisfying $[-w_-, w_+] \subseteq 2S - S$ (\code{IsShiftGen}), the Kronecker shift-product $P = \{s \cdot 4^m + a \colon s \in S,\, a \in A_m\}$ is $3$-AP-free of cardinality $|S|\cdot 2^m$ and covers every interval length $N \in [M \cdot 4^m + R_m + 1,\, (w_- + w_+ + 1) 4^m]$ after a single translation (\code{rComplete_shift_product_interval}). Certifying three explicit generators:
+\begin{align*}
+  S_5 &= \{0, 1, 4, 5, 11\} && (M=11,\; w_-=5,\; w_+=11,\; W=17), \\
+  S_6 &= \{0, 1, 3, 7, 8, 10\} && (M=10,\; w_-=8,\; w_+=17,\; W=26), \\
+  S_7 &= \{0, 4, 5, 7, 11, 12, 16\} && (M=16,\; w_-=8,\; w_+=22,\; W=31),
+\end{align*}
+tiles every octave $(16 \cdot 4^m, 64 \cdot 4^m]$ into four contiguous sub-intervals $(16, 17]$, $(17, 26]$, $(26, 31]$, and $(31, 64]$ (using $A_{m+3}$ of size $8 \cdot 2^m$ on the top block), where the tightest ratio $6/\sqrt{17} \approx 1.45521$ occurs at the lower edge of the $S_6$ block ($17 \cdot 6^2 = 612 = 36 \cdot 17 < 36 N$).
+
+\begin{theorem}[Interval Saturation Supremum and Rigidity]\label{thm:link4}
+In \code{SharpIntervalSaturation}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt]
+  \item \textbf{Exact $1.0\sqrt{N}$ saturation along powers of $4$ (\codesm{interval_sat3_pow4_exact_sqrt}, \codesm{cyclic_sat3_pow4_exact_sqrt}):} For every $n \in \N$, $s_3([0, 4^n)) \le 2^n = \sqrt{4^n}$ and $s_3(\Z/4^n\Z) \le 2^n = \sqrt{4^n}$.
+  \item \textbf{Sharp universal ceiling for $N \ge 8$ (\codesm{genS5_valid}, \codesm{genS6_valid}, \codesm{genS7_valid}, \codesm{interval_sat3_sharp_17_36_all_ge_8}):} For every integer $N \ge 8$,
+  \[
+    17\, s_3([0, N))^2 \;<\; 36 N \qquad \Longleftrightarrow \qquad s_3([0, N)) \;<\; \frac{6}{\sqrt{17}}\sqrt{N} \;\approx\; 1.45521\,\sqrt{N}.
+  \]
+  \item \textbf{Exact global supremum over all $N \ge 1$ (\codesm{interval_sat3_N6_exact}, \codesm{interval_sat3_global_supremum_exact}):} Exhaustive kernel verification of all $2^6 = 64$ subsets of $[0, 6)$ certifies $s_3([0, 6)) = 4$ (attained by $\{0, 1, 3, 4\}$). Combined with explicit witnesses for $1 \le N \le 16$ and part~(2),
+  \[
+    \sup_{N \ge 1} \frac{s_3([0, N))}{\sqrt{N}} \;=\; \frac{4}{\sqrt{6}} \;=\; \sqrt{\frac{8}{3}} \;\approx\; 1.632993,
+  \]
+  with strict inequality $3\, s_3([0, N))^2 < 8 N$ for \emph{every} $N \ge 1$ with $N \neq 6$.
+  \item \textbf{$R$-complete end rigidity and forbidden cardinalities (\codesm{rComplete_end_rigidity}, \codesm{rComplete_no_card_3_5_6_7}):} Every $R$-complete set $A$ with $R \ge 2$ satisfies $\{0, 1, R-1, R\} \subseteq A$ (forbidding $R \in \{2, 3\}$ and $\{2, R-2\} \subseteq A$ for $R \ge 4$), and no $R$-complete set of cardinality $k \in \{3, 5, 6, 7\}$ exists for any $R \in \N$.
+\end{enumerate}
+\end{theorem}
+
+\section{Six-Kernel Lean~4.35.0 Audit and Multi-Language Cross-Verification}\label{sec:verify}
+
+All $48$ headline theorems across the four zero-Mathlib Lean~4.35.0 modules and the cross-link theorem were audited via \codesm{VerifyCriticalDiagV23Axioms.lean} (\code{lean -DwarningAsError=true}, $48/48$ strictly within \code{[propext, Classical.choice, Quot.sound]}, with $3$ Baer theorems using zero axioms, $2$ finite counts using only \code{[propext]}, and $10$ algebraic theorems using only \code{[propext, Quot.sound]}), exported through a standalone zero-import Palomar contract (\code{lean/palomar_critical_diagonal_v23/}), and checked by six independent kernels (\code{lean}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin}) with live rejection of the false claim $|\AG(2,4)\text{ lines}| = 19$ in \codesm{NegativeTamperCD26.lean} (Table~\ref{tab:kernels}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Six-kernel Lean~4.35.0 certification summary for all four main \texttt{CD26} modules and the zero-import Palomar package \texttt{palomar\_critical\_diagonal\_v23}.}
+\label{tab:kernels}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Lean module / package & Thms & \code{leanchk} & \code{paranoid} & \code{con-leche} & \code{con-ron} & \code{nanoda_bin} \\
+\midrule
+\codesm{LasserreCriticalDiagonalAllR} & $13$ & $112.12\text{ s}$ & $149.60\text{ s}$ & $3{,}200$ decls & $3{,}200$ decls & $3{,}503$ decls \\
+\codesm{Lasserre2AllPrimesCapSet} & $11$ & $137.90\text{ s}$ & $180.15\text{ s}$ & $2{,}932$ decls & $2{,}932$ decls & $3{,}234$ decls \\
+\codesm{BaerNilpotentAndArfProduct} & $12$ & $208.31\text{ s}$ & $258.05\text{ s}$ & $3{,}100$ decls & $3{,}100$ decls & $3{,}383$ decls \\
+\codesm{SharpIntervalSaturation} & $11$ & $143.99\text{ s}$ & $211.54\text{ s}$ & $2{,}655$ decls & $2{,}655$ decls & $2{,}927$ decls \\
+\codesm{palomar_critical_diagonal_v23} (Adv.) & $11$ & $236.33\text{ s}$ & $418.33\text{ s}$ & $5{,}541$ decls & $5{,}541$ decls & $5{,}889$ decls \\
+\codesm{palomar_critical_diagonal_v23} (NonVac.) & $1$ & $167.44\text{ s}$ & $224.32\text{ s}$ & $3{,}637$ decls & $3{,}637$ decls & $3{,}967$ decls \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Independently of Lean, four non-Lean implementations cross-checked the concrete matrices, algebraic resonances, hypergraph isomorphisms, and constructive saturation witnesses (\code{lab/critical_diagonal_chain/receipts/}):
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Safe Rust (\code{#![forbid(unsafe_code)]}, zero crates, \code{-O -D warnings}, $0.072\text{ s}$):} Verified exact integer Link~1 matrices on $H_4(7)$ ($64$ rows, margin $0.895588$), Degree-$8$ $H_5(9)$ ($256$ rows, margin $0.852941$), and $\AG(2,4)$ ($697$ rows, $20$ lines, margin $0.948811$), all with zero $|A| \le 1$ off-diagonals; verified Link~2 $\det = \pm 5$ hit counts ($0$ on $\F_5^2$, $1$ on $\F_7^2$, $25$ on $\Z_7 \times \Z_5^2$); verified $3_-^{1+2}$ non-abelian hypergraph equality ($432$ non-commuting pairs, $|H_3| = 279$, $|H_4| = 243$) and Arf--Witt splitting $2^{r+d-1}$; and constructively verified maximal $3$-AP-free witnesses for $N = 1,\dots,128$ plus all $N \le 10{,}000$ (exact $s_3([0,6)) = 4$ over all $64$ subsets; worst $N \ge 8$ ratio $1.455047$ at $N = 4{,}353 = 17 \cdot 4^4 + 1$).
+  \item \textbf{Zig (\code{-OReleaseSafe}, $0.092\text{ s}$):} Reproduced all three Link~1 matrices ($H_4(7)$, $H_5(9)$, $\AG(2,4)$) bit-for-bit, verified Ellenberg--Gijswijt monotonicity $c_3 = 0.918368 > c_5 = 0.892316 > c_7 = 0.879458 > c_{11} = 0.866699 > c_{13} = 0.863070 > c_{17} = 0.858242 > c_{19} = 0.856555 < 0.8924$, and checked Link~4 octave breakpoints $(17, 26, 31, 64)$ through $N = 10{,}000$.
+  \item \textbf{C++20 / OpenMP / x86-64 inline ASM (\code{popcntq}/\code{tzcntq}, $0.090\text{ s}$):} Verified larger Link~1 matrices $H_4(10)$ ($176$ rows, margin $0.895324$) and Degree-$8$ $H_5(11)$ ($562$ rows, $q = 10$, margin $0.908524$); verified exact $5^k$ mixed-$5$-torsion resonance scaling on $\Z_5^k \times \Z_7$ ($5, 25, 125$ hits for $k = 1, 2, 3$); exhaustively checked all $125 \times 124 = 15{,}500$ progressions ($k \in \{3, 4, 5\}$) in order-$125$ $5_+^{1+2}$ under the quadratic shear into $\F_5^3$ ($0$ mismatches); and checked Link~4 through $N = 50{,}000$.
+  \item \textbf{Compiled Eshkol~v1.3.6-evolve AOT Automatic Differentiation ($0.081\text{ s}$, numerical approximation):} Computed exact forward-mode derivatives of the Link~1 Gershgorin margin curves ($dM/dq = 0.013051$ on $H_4$, $0.018383$ on $H_5$, $0.006399$ on $\AG(2,4)$ at $q = 8$), verified the sharp integer Ellenberg--Gijswijt gap crossing $G(32) = 0.979554 < 1 < 1.097662 = G(33)$ ($dG/dn = 0.124959$, $G(50) = 7.602482$), and evaluated the Link~4 constants $8/3$ and $\sqrt{36/17} \approx 1.455214$.
+\end{itemize}
+
+\clearpage
+\section{Claims Ledger}\label{sec:claims}
+
+Every substantive claim in this manuscript is classified in Table~\ref{tab:claims} by epistemic label and verification artifact.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Claims ledger with epistemic status and exact formal or computational provenance.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.05in}l>{\raggedright\arraybackslash}p{1.90in}l@{}}
+\toprule
+Claim & Label & Lean symbol / Artifact & Axioms / Scope \\
+\midrule
+All-$r \ge 3$ critical-diagonal $L_r^+(H) \ge N/m$ & \texttt{proof-checked} & \codesm{lasserre_critical_diagonal_all_r} & 3 std, 6 kernels \\
+Steiner ($\Delta_2=1$) and $\Lines(\F_4^n)$ barrier & \texttt{proof-checked} & \codesm{lasserre_linesF4_all_n} & 3 std, 6 kernels \\
+All-$r \ge 3$ $L_r^+(H_{r+1}(N))$ and Degree-$8$ $H_5$ & \texttt{proof-checked} & \codesm{lasserre_degree8_H5_all_N} & 3 std, 6 kernels \\
+$L_2^+(H_3(G)) \ge |G|/13$ under \codesm{HasUniformFive} & \texttt{proof-checked} & \codesm{lasserre2_all_abelian6_uniform5} & 3 std, 6 kernels \\
+All primes $p \ge 5$ cap-set exp.\ gap ($n \ge 33$) & \texttt{proof-checked} & \codesm{capset_all_primes_ge_5_exponential_gap} & 3 std, 6 kernels \\
+Cyclic $L_2^+(H_3(\Z/M\Z)) \ge M/13$ ($\gcd(M,30)=1$) & \texttt{proof-checked} & \codesm{lasserre2_cyclic_all_coprime30} & 3 std, 6 kernels \\
+Universal all-$k$ Baer identity $H_k(G,\cdot)=H_k(G,\oplus)$ & \texttt{proof-checked} & \codesm{baer_hasKAP_iff_all_k} & 0 axioms, 6 kernels \\
+$H_k(p_+^{1+2d}) \cong H_k(\F_p^{2d+1})$ and $3_-^{1+2}$ & \texttt{proof-checked} & \codesm{oddHeis_hasKAP_iff_vec} & 2 std, 6 kernels \\
+Link~2 $\times$ Link~3 Baer--Lasserre cross-link & \texttt{proof-checked} & \codesm{oddHeis_baer_lasserre2_crosslink} & 3 std, 6 kernels \\
+Exact Arf--Witt splitting $2^{r+d-1}$ and core rigidity & \texttt{proof-checked} & \codesm{extraspecial_z2r_arf_witt_splitting} & 2 std, 6 kernels \\
+Exact $s_3([0, 4^n)) \le 2^n$ and $s_3(\Z/4^n\Z) \le 2^n$ & \texttt{proof-checked} & \codesm{interval_sat3_pow4_exact_sqrt} & 3 std, 6 kernels \\
+Sharp $17\,s_3([0, N))^2 < 36 N$ ($\forall N \ge 8$) & \texttt{proof-checked} & \codesm{interval_sat3_sharp_17_36_all_ge_8} & 3 std, 6 kernels \\
+Global supremum $\sqrt{8/3}$ unique at $N = 6$ & \texttt{proof-checked} & \codesm{interval_sat3_global_supremum_exact} & 3 std, 6 kernels \\
+$R$-complete forbidden sizes $\{3, 5, 6, 7\}$ & \texttt{proof-checked} & \codesm{rComplete_no_card_3_5_6_7} & 3 std, 6 kernels \\
+External 2026 preprints & \texttt{reported} & \cite{Raghavan2026,CsajbokNagy2026,Sabatini2026,Lu2026,ElsholtzRoth2026} & Paper-only \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Erd\H{o}s Problem \#142 remains open:} Our semidefinite blindness, Baer transfer, and saturation theorems resolve structural barriers and extremal saturation constants without establishing an asymptotic formula for $r_k(N)$.
+  \item \textbf{The $r = k$ super-critical Lasserre frontier:} Link~1 crosses from $r = k - 2$ to the entire critical diagonal $r = k - 1$ for all $r \ge 3$, while the true $r = k$ regime---most notably whether Degree-$6$ SoS $L_3(H_3(N))$ scales linearly $\Omega(N)$ or sublinearly $o(N)$ on Roth's $3$-AP hypergraph---remains open. Likewise, optimizing the explicit constant $m(r, \Delta_2, \Delta_{\mathrm{pt}})$ toward the sharp constant at each order $r \ge 4$ remains open.
+  \item \textbf{Mixed $5$-torsion groups and higher-degree cap-set SoS:} Link~2 isolates the exact $\det = \pm 5$ resonance obstruction on mixed $5$-torsion groups such as $\Z_5^k \times \Z_7$ for our five-family SoS ansatz; designing a sixth SoS family that cancels the $\det = \pm 5$ channel (and extending exponential cap-set blindness from Degree-$4$ to Degree-$6$ SoS on $\F_p^n$) remains open. Note also that Theorem~\ref{thm:link2}(3) takes the Ellenberg--Gijswijt upper bound $10000^n \cdot \mathrm{cap} \le 3 (8924 p)^n$ as an explicit hypothesis rather than re-proving slice rank inside Lean.
+  \item \textbf{Asymptotic interval saturation constant:} Link~4 determines the exact global supremum $\sqrt{8/3}$ (unique at $N = 6$) and lowers the universal $N \ge 8$ upper constant to $6/\sqrt{17} \approx 1.45521$ with infinitely-often upper constant $1.0$; determining $\liminf_{N \to \infty} s_3([0, N))/\sqrt{N}$ and $\limsup_{N \to \infty} s_3([0, N))/\sqrt{N}$ inside $[\sqrt{2/3}, 1]$ and $[\sqrt{2/3}, 6/\sqrt{17}]$ remains open.
+  \item \textbf{Floating-point scope:} The Eshkol automatic differentiation derivatives and Zig Ellenberg--Gijswijt grid checks in Section~\ref{sec:verify} are floating-point diagnostics; every theorem labeled \texttt{proof-checked} relies exclusively on exact integer, rational, and Boolean kernel verification in Lean~4.35.0.
+\end{enumerate}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Alexander Stephen Donahue} (Independent Researcher, ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}): Conceptualization, methodology, supervision, verification architecture, formal-audit governance, writing (review and editing), and final responsibility for all claims. AI coding and proof-assistant systems were used to explore sum-of-squares decompositions and shift generators, draft Lean~4 proof scripts, implement independent Rust/Zig/C++20/Eshkol cross-verifiers, and prepare manuscript formatting; every mathematical theorem claimed as \texttt{proof-checked} was mechanically verified by six independent Lean~4.35.0 kernels with zero \code{sorry} and zero unpermitted axioms.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

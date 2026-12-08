@@ -11,9 +11,9 @@ import FrontierV022Cert
 Audits `#print axioms` on ALL 69 headline theorems across our 5 zero-Mathlib `v0.22.0` modules:
   1. `LasserreLocalizingExact` (12 theorems — Krawtchouk–Lasserre localizing SDP barrier)
   2. `KrawtchoukLocalizingHypergraphs` (8 theorems — universal hypergraph & Steiner `AG(2,4)` zero-gap `N/2`)
-  3. `TiltedReducibleTower` (15 theorems — WORLD-RECORD slope-tilted reducible tower beating Elsholtz–Roth Nov 30, 2026)
+  3. `TiltedReducibleTower` (15 theorems — slope-tilted reducible tower beating Elsholtz–Roth Nov 30, 2026)
   4. `ZeHuaLuCapSetCert` (22 theorems — ZeHua Lu Nov 23, 2026 ternary cap-set record `Λ > 2.229206468135675727981404`)
-  5. `FrontierV022Cert` (12 theorems — world-first composite `k = 8` ladder `β_8(1)=7/8`, `β_8(2..6)=6/7`, period-56 staircase & Q9 jump points)
+  5. `FrontierV022Cert` (12 theorems — first-reported composite `k = 8` ladder `β_8(1)=7/8`, `β_8(2..6)=6/7`, period-56 staircase & Q9 jump points)
 
 Every single audited theorem MUST depend exclusively on a subset of `[propext, Classical.choice, Quot.sound]`
 (ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO custom axioms!).
@@ -43,7 +43,7 @@ Every single audited theorem MUST depend exclusively on a subset of `[propext, C
 #print axioms KrawtchoukLocalizingHypergraphs.affine_lines_F4_exact_half_loc_barrier
 #print axioms KrawtchoukLocalizingHypergraphs.ag24_exact_half_loc_barrier
 
--- Link 2: TiltedReducibleTower (15 headline theorems — WORLD-RECORD BEATING ELSHOLTZ-ROTH 2026)
+-- Link 2: TiltedReducibleTower (15 headline theorems — BEATING ELSHOLTZ-ROTH 2026)
 #print axioms TiltedReducibleTower.lemma27_tilted
 #print axioms TiltedReducibleTower.tilted_block_induction
 #print axioms TiltedReducibleTower.tilted_tower_all_floors_are_blocks
@@ -84,7 +84,7 @@ Every single audited theorem MUST depend exclusively on a subset of `[propext, C
 #print axioms ZeHuaLuCapSetCert.sharpness_control_tail_dominance_fails_at_J2
 #print axioms ZeHuaLuCapSetCert.sharpness_control_U_contains_collinear_triple
 
--- Link 4: FrontierV022Cert (12 headline theorems — WORLD-FIRST COMPOSITE k=8 LADDER & Q9)
+-- Link 4: FrontierV022Cert (12 headline theorems — FIRST-REPORTED COMPOSITE k=8 LADDER & Q9)
 #print axioms FrontierV022Cert.k8_D1_upper_unconditional
 #print axioms FrontierV022Cert.k8_D1_lower_witness
 #print axioms FrontierV022Cert.cert25_closed

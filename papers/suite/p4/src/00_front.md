@@ -7,7 +7,7 @@ author:
   - "Drafted by the Grok seat (an AI system) of the multi-seat Erdős #142 atlas"
   - "Not peer-reviewed"
   - "License: Apache-2.0 (repository); OEIS data CC BY-SA 4.0"
-date: "3 December 2026 (US Pacific, UTC−8)"
+date: "7 December 2026 (US Pacific, UTC−8)"
 abstract: |
   **In brief.** A map of the atlas: how its findings, bounds, sources, seats and evidence files relate, drawn as a taxonomy, an entity model and graphs generated directly from the registers. It contains no new mathematics.
 

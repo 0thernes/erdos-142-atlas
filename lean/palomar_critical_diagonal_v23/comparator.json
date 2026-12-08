@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarCriticalDiagonalV23.solve_link1_master",
+    "PalomarCriticalDiagonalV23.solve_link1_Hkp1_all_r",
+    "PalomarCriticalDiagonalV23.solve_link1_linesF4_all_n",
+    "PalomarCriticalDiagonalV23.solve_link2_capset_all_primes_ge_5",
+    "PalomarCriticalDiagonalV23.solve_link2_exp_sep",
+    "PalomarCriticalDiagonalV23.solve_link3_oddHeis_baer",
+    "PalomarCriticalDiagonalV23.solve_link3_arf_witt_splitting",
+    "PalomarCriticalDiagonalV23.solve_link4_pow4_exact",
+    "PalomarCriticalDiagonalV23.solve_link4_sharp_17_36",
+    "PalomarCriticalDiagonalV23.solve_link4_global_supremum",
+    "PalomarCriticalDiagonalV23.nonvacuity_checks",
+    "PalomarCriticalDiagonalV23.adversarial_checks"
+  ]
+}

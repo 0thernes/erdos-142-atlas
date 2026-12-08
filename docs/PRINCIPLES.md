@@ -23,8 +23,9 @@ quotes.
 
 ## 2. Label every claim, and every finding
 
-A claim carries one of nine labels (verified, proof-checked, paper-only,
-computer-assisted, conjecture, speculation, reported, derived, unverified) and
+A claim carries one of ten labels (verified, proof-checked, paper-only,
+computer-assisted, conjecture, speculation, reported, derived, unverified,
+retracted) and
 a finding carries exactly one of ten classes (bug, error, issue, problem,
 concern, dilemma, conflict, gap, hole, blindspot).
 

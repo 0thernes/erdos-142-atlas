@@ -28,7 +28,7 @@ resolving two headline open relaxation questions from the Erdős #142 Atlas (`P5
    - **General Translation-Invariant Dual Soundness (`ufull_ti_dual_sound`)**:
      proves exact telescoping soundness of finite-width integer-weighted `ap2` dual certificates on
      `UFullFeasible N D` for every `N : Nat`.
-   - **Live Kernel-Checked World-Record Upper Bounds (`by decide`, zero external solver trust)**:
+   - **Live Kernel-Checked Upper Bounds (`by decide`, zero external solver trust)**:
      - `ufull_ti_upper_W8`:  `29 * sumY1 N y1 ≤ (14 * N + 752) * D` (`14/29 ≈ 0.482759 < 1/2`, 13 terms).
      - `ufull_ti_upper_W24`: `4027 * sumY1 N y1 ≤ (1892 * N + 344971) * D` (`1892/4027 ≈ 0.469829`, 44 terms).
      - `ufull_ti_upper_W36`: `2423 * sumY1 N y1 ≤ (1137 * N + 319036) * D` (`1137/2423 ≈ 0.469253`, 65 terms),
@@ -1197,7 +1197,7 @@ theorem ufull_ti_dual_sound {W P Q B : Nat} {cert : List TiTerm}
     rw [Int.add_mul]
     omega
 
-/-! ## Section 5. Live Kernel-Checked World-Record Upper Certificates (`W = 8`, `W = 24`, `W = 36`) -/
+/-! ## Section 5. Live Kernel-Checked Upper Certificates (`W = 8`, `W = 24`, `W = 36`) -/
 
 /-- 13-term exact translation-invariant certificate at `W = 8`: `14/29 ≈ 0.482759 < 1/2`. -/
 def certW8 : List TiTerm := [
@@ -1222,7 +1222,7 @@ def certW24 : List TiTerm := [
   ⟨115, 0, 12, 18, 24, 2⟩, ⟨214, 2, 3, 0, 6, 3⟩, ⟨123, 8, 2, 0, 9, 3⟩, ⟨123, 8, 2, 0, 18, 3⟩
 ]
 
-/-- 65-term exact translation-invariant certificate at `W = 36`: `1137/2423 ≈ 0.469253` (world record!). -/
+/-- 65-term exact translation-invariant certificate at `W = 36`: `1137/2423 ≈ 0.469253` (atlas record (unrefereed)!). -/
 def certW36 : List TiTerm := [
   ⟨480, 0, 1, 0, 4, 1⟩, ⟨384, 0, 1, 1, 3, 1⟩, ⟨790, 0, 1, 2, 3, 1⟩, ⟨70, 0, 2, 0, 8, 1⟩,
   ⟨229, 0, 2, 1, 10, 3⟩, ⟨744, 0, 2, 2, 6, 1⟩, ⟨384, 0, 2, 3, 4, 2⟩, ⟨96, 0, 2, 3, 12, 3⟩,
@@ -1269,7 +1269,7 @@ theorem ufull_ti_upper_W24 {N D : Nat} {y1 : Nat → Int} {y2 : Nat → Nat → 
   rw [hfac] at hraw
   omega
 
-/-- **Live Kernel-Checked 65-Term World-Record Upper Bound (`1137/2423 ≈ 0.469253`):**
+/-- **Live Kernel-Checked 65-Term Upper Bound (`1137/2423 ≈ 0.469253`):**
     For EVERY `N : Nat` and EVERY `UFullFeasible N D y1 y2 y3`:
     `2423 * sumY1 N y1 ≤ (1137 * N + 409567) * D`.
     Strictly beats the previous externally-verified `N = 26` record `123372457/260000000 = 0.47450945`

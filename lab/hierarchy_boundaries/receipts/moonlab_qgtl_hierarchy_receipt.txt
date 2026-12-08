@@ -1,0 +1,14 @@
+=== QUARANTINED PART 1: NATIVE MOONLAB (libquantumsim.dll) + QGTL ===
+hypergraph,N,mode,edges,alpha3,deg,purity,S2_bits,max_diag_err,qgtl_peak_gbb,peak_beta
+H3_F3_2_cap , 9,2, 12, 4,   54,0.1481481481,2.75488750,0.000e+00,2.654575,0.05
+H3_Z5_cyc   , 5,1, 10, 2,   10,0.4600000000,1.12029423,0.000e+00,3.567621,0.05
+H3_Z7_cyc   , 7,1, 21, 3,   14,0.1734693878,2.52724700,2.776e-17,8.408820,0.05
+H3_Z11_cyc  ,11,1, 55, 4,   55,0.0823140496,3.60271749,1.388e-17,23.836564,0.05
+H3_int_9    , 9,0, 16, 5,    4,0.5000000000,1.00000000,0.000e+00,5.248196,0.05
+H3_int_12   ,12,0, 30, 6,   25,0.2320000000,2.10780329,2.776e-17,11.207487,0.05
+H3_int_13   ,13,0, 36, 7,    6,0.3888888889,1.36257008,1.110e-16,13.954162,0.05
+
+=== QUARANTINED PART 2: PRE-REGISTERED 50v50 QUANTUM_RNG vs SPLITMIX64 RCT ===
+RCT_F3_3_cap   (n=50): QRNG mean=8.260 sd=0.443 best=9 | SplitMix64 mean=8.440 sd=0.501 best=9 | Welch_z=-1.902 (honest null expectation)
+RCT_H3_int_50  (n=50): QRNG mean=13.460 sd=1.232 best=16 | SplitMix64 mean=13.380 sd=1.193 best=16 | Welch_z=0.330 (honest null expectation)
+MOONLAB_QGTL_QRNG_HIERARCHY_ALL_PASS

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: Apache-2.0
 /-!
-# Exact Integer Piecewise-Linear Bernstein Eigenfunction Data for the World-Record
+# Exact Integer Piecewise-Linear Bernstein Eigenfunction Data for the 
   Slope-Tilted Reducible Tower (`α = 7/5, β = 23/180`, `K = 180`) and
   Elsholtz–Roth Baseline (`α = 1, β = 1/6`, `K = 30`)
 

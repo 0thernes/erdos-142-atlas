@@ -1,0 +1,10 @@
+=== PART 1: 14-QUBIT MOONLAB (libquantumsim.dll) + QGTL ON H_4(14) & H_5(14) ===
+system  ,N ,edges,alpha,deg ,moonlab_trace,moonlab_purity,moonlab_S2_bits,max_diag_err,qgtl_peak_gbb,peak_beta
+H_4(14) ,14, 26, 9,  30,1.000000000000,0.211111111111,2.24392558,2.776e-17,1.076180,0.05
+H_5(14) ,14, 18,12,   1,1.000000000000,1.000000000000,-0.00000000,0.000e+00,0.339202,0.05
+
+=== PART 2: PRE-REGISTERED TSOTCHKE QUANTUM_RNG vs SPLITMIX64 HONEST-NULL RCT ON [34] (5-AP-FREE) ===
+QRNG_TRIALS=100 mean=20.890 sd=0.979 best=23
+PRNG_TRIALS=100 mean=21.080 sd=1.129 best=23
+BEST_5AP_FREE_34_CARD=23 EXHAUSTIVE_5AP_FREE=TRUE (honest null RCT: zero quantum-advantage claim)
+MOONLAB_QGTL_QRNG_V023_ALL_PASS

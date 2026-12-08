@@ -205,6 +205,7 @@ def _bound_will(row: dict[str, str]) -> str:
         "reported": "locate the exact source statement and check the quantifiers, constants and range",
         "paper-only": "check the paper's argument and identify the first lemma still needing a formal proof",
         "unverified": "check the source argument or record a counterexample before upgrading the claim",
+        "retracted": "keep the row only as a withdrawn record; do not cite it as a bound",
         "derived": "re-derive the bound from its cited premises, including the direction of each inequality",
         "verified": "check the stated bound against its cited evidence when its source or scope changes",
     }

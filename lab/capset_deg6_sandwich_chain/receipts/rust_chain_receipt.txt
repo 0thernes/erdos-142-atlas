@@ -1,0 +1,24 @@
+=== SAFE RUST (#![forbid(unsafe_code)], i128) 4-LINK CHAIN VERIFIER ===
+--- LINK 1: 7 CHOLESKY-DD BLOCKS (p=1/6, D=1399680000) ---
+  L1_global (4x4, g=216, s=20): PASS min_Gershgorin_margin=340599
+  L1_point (6x6, g=216, s=20): PASS min_Gershgorin_margin=198556
+  L1_dir (3x3, g=7776, s=20): PASS min_Gershgorin_margin=130760
+  L1_ordpair (18x18, g=46656, s=1000): PASS min_Gershgorin_margin=1887493
+  L1_2sub_dir (2x2, g=279936, s=20): PASS min_Gershgorin_margin=24061
+  L1_R_L (3x3, g=6, s=20): PASS min_Gershgorin_margin=16556
+  L1_R_P (72x72, g=6, s=1000): PASS min_Gershgorin_margin=13315333
+--- LINK 2: 6 SHEAR-FOURIER CHOLESKY-DD BLOCKS ([1/6, 47/200], gap >= 13/300) ---
+  L2_W0_inf (3x3, g=1, s=50): PASS min_Gershgorin_margin=24180
+  L2_M6_inf (12x12, g=1, s=200): PASS min_Gershgorin_margin=177609
+  L2_M2_inf (4x4, g=1, s=20): PASS min_Gershgorin_margin=1729849
+  L2_W0_n4 (3x3, g=1, s=50): PASS min_Gershgorin_margin=4609
+  L2_M6_n4 (12x12, g=1, s=200): PASS min_Gershgorin_margin=97025
+  L2_M2_n4 (4x4, g=1, s=20): PASS min_Gershgorin_margin=1134984
+--- LINK 3: F_3^3 EXACT FULL-INTEGER FLOOR SEPARATION (9 <= 91/10 < 10 < 52/5) ---
+  cap9_F33=MAXIMAL_LINE_FREE cap20_F34=LINE_FREE L_den=4149409680000000 W0_margin=530482570596 W6_margin=8943444
+  Q0_minors=(47385000, 176177430000, 2865276047322) Qa_minors=(2389608, 999292464, 1142881208064)
+--- LINK 4: UNIVERSAL COPRIME-STEP NO-GO (k=5..23) & WORLD-RECORD SA_2(H_17)=3856/4129 ---
+  H_17 Følner (168 tpls, 2 nonzero pats, 3856/4129): PASS absS=22813073976 cost=13542856768
+  H_17 tamper (omit prime 17): REJECTED cleanly (non-smooth gcd factor g=17 for set [3, 20] under primes [2, 3, 5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 47])
+  yModK3 sweep k=5..23: 169800 coprime lifted constraints PASS, 200 non-coprime exact -(k-2) breaks PASS!
+ALL_CAPSET_DEG6_RUST_CHECKS_PASS

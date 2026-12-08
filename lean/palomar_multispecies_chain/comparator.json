@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "non_vacuity_module": "NonVacuity",
+  "adversarial_module": "AdversarialTests",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_lean_warning_as_error": true,
+  "enable_leanchecker": true,
+  "enable_leanchecker_paranoid": true,
+  "enable_con_leche": true,
+  "enable_con_ron": true,
+  "enable_nanoda": true,
+  "require_negative_tamper_failure": true,
+  "theorems": [
+    "PalomarMultiSpeciesChain.solve_A1_beats_v022_and_er",
+    "PalomarMultiSpeciesChain.solve_A2_behrend_nat",
+    "PalomarMultiSpeciesChain.solve_A3_behrend_base2",
+    "PalomarMultiSpeciesChain.solve_B1_prime_square_collapse",
+    "PalomarMultiSpeciesChain.solve_B2_subkrawtchouk_cap_and_h3",
+    "PalomarMultiSpeciesChain.solve_C1_k9_D1_D2_exact",
+    "PalomarMultiSpeciesChain.solve_C2_k9_D3_to_D6_exact",
+    "PalomarMultiSpeciesChain.solve_C3_k9_and_k8_d10",
+    "PalomarMultiSpeciesChain.nonvac_subkrawtchouk_cap_h3",
+    "PalomarMultiSpeciesChain.nonvac_k9_period27_density",
+    "PalomarMultiSpeciesChain.nonvac_k8_d10_density",
+    "PalomarMultiSpeciesChain.nonvac_cert146_active",
+    "PalomarMultiSpeciesChain.adv_refutes_k9_period8",
+    "PalomarMultiSpeciesChain.adv_five_witness_tampers_fail",
+    "PalomarMultiSpeciesChain.adv_all_ones_fails_k9_D1",
+    "PalomarMultiSpeciesChain.adv_prime_square_3_fails"
+  ]
+}

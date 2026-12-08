@@ -1,0 +1,4 @@
+=== C++20/OpenMP/BMI2 v0.23.0 INDEPENDENT VERIFIER (threads=24) ===
+[CPP20 LINK 4 PASS] M_BF(5) at N=34 (128 5-APs): live-verified 6/6 symmetric openings => Maker wins (nodes=31658806; full 17/17=34/34 receipt closes 31<=M_BF(5)<=34)
+[CPP20 F_3^4 WALL PASS] N=81 (m=1082 reps): exact cluster factor range=[0, 5], size-5 ov=1 trivial-char block lambda_max=9072.0000, lambda_min=-39.8593 (< 0, confirming r=k=3 p^5 spectral wall)
+ALL_V023_CPP20_CHECKS_PASS

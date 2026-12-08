@@ -14,6 +14,54 @@ name = "TiltedTowerCertData"
 srcDir = ".."
 
 [[lean_lib]]
+name = "TiltedTowerTheory"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardLo0"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardLo1"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardLo2"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardLo3"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardHi0"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardHi1"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardHi2"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardHi3"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardHi4"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardHi5"
+srcDir = ".."
+
+[[lean_lib]]
+name = "TiltedTowerShardHi6"
+srcDir = ".."
+
+[[lean_lib]]
 name = "TiltedReducibleTower"
 srcDir = ".."
 

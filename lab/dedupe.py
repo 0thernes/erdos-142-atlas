@@ -38,6 +38,7 @@ VALID_CLASSES: Set[str] = {
 VALID_LABELS: Set[str] = {
     "verified", "proof-checked", "paper-only", "computer-assisted",
     "conjecture", "speculation", "reported", "derived", "unverified",
+    "retracted",
 }
 
 VALID_STATUSES: Set[str] = {"open", "fixed", "accepted", "refuted", "unknown"}

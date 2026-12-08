@@ -1,0 +1,43 @@
+name = "palomar_multispecies_chain"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "NonVacuity", "AdversarialTests"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Lasserre2Cert"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre2LinearBarrier"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre2CapSetBarrier"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Lasserre2Sharp10"
+srcDir = ".."
+
+[[lean_lib]]
+name = "SubKrawtchoukCapAndH3Loc"
+srcDir = ".."
+
+[[lean_lib]]
+name = "FrontierV023Cert"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "AdversarialTests"

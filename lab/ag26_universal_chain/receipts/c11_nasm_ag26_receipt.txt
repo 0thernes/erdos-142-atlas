@@ -1,0 +1,11 @@
+=== ISO C11 (-Werror) + x86-64 WIN64 NASM ASSEMBLY AG26 VERIFIER ===
+  NASM_MOD23: weight=20/23 D3=0 first_ap=4 PASS
+  NASM_MOD30: weight=26/30 D4=0 first_ap=5 PASS
+  NASM_MOD7:  weight=6/7  D6=0 first_ap=7 PASS
+  NASM_MOD15_EXHAUSTIVE: max_weight=12/15 < 13/15 (forced double-period-30 confirmed)
+  NASM_BF k=10 D=3 20/23: VERIFIED states=481 max_phi=38
+  NASM_BF k=10 D=3 19/22 TAMPER: REJECTED cleanly (diverged)
+  NASM_BF k=10 D=4 13/15: VERIFIED states=668 max_phi=26
+  NASM_BF k=10 D=4 6/7 TAMPER: REJECTED cleanly (diverged)
+  NASM_BF k=10 D=5 6/7: VERIFIED states=1950 max_phi=14
+C11_NASM_AG26_ALL_PASS

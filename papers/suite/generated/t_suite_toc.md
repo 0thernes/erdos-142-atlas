@@ -55,7 +55,7 @@ Table: Every numbered section of the five papers, generated from their sources b
 | P1 | 8.24 | &nbsp;&nbsp;&nbsp;Updates in edition 7.10 (3 December 2026, atlas v0.19.10) |
 | P1 | 8.25 | &nbsp;&nbsp;&nbsp;Updates in edition 7.11 (3 December 2026, atlas v0.19.11) |
 | P1 | 8.26 | &nbsp;&nbsp;&nbsp;Updates in edition 8.0 (3 December 2026, atlas v0.20.0) |
-| P1 | 8.27 | &nbsp;&nbsp;&nbsp;Updates in editions 8.1–10.0 (6 December 2026, atlas v0.21.0–v0.22.0) |
+| P1 | 8.27 | &nbsp;&nbsp;&nbsp;Updates in editions 8.1–12.0 (6–7 December 2026, atlas v0.21.0–v0.24.0) |
 | P1 | 9 | Reproducibility |
 | P1 | 10 | Cross-seat attribution |
 | P1 | 11 | Open questions, problems, risks and gaps |

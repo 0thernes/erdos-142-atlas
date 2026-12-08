@@ -1,0 +1,16 @@
+{
+  "exact_ub_num": 1697958880893697,
+  "exact_ub_den": 100000000000000,
+  "exact_ub": 16.97958880893697,
+  "c0_over_scale2": 16.96767736995141,
+  "slack_over_scale2": 0.01191143898556,
+  "n_sos_vecs": 404,
+  "max_orbit_resid": 2.44764896e-06,
+  "scale": 10000000,
+  "N": 49,
+  "r3_49": 16,
+  "iters": 6000,
+  "rho_final": 2.68912,
+  "elapsed_s": 4892.2,
+  "proves_strict_lt_17": true
+}

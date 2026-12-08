@@ -1,19 +1,27 @@
 {
-  "title": "Erdős #142 — The Joint Fixed Point: Atlas, Findings Register, and Lab",
+  "title": "Erdős Problem #142 Atlas (v0.24.0, Edition 12.0): Machine-Checked Formal Proofs, Exact Combinatorial Frontiers, and Single-Topic Preprints",
+  "description": "Public archival snapshot of the Erdős Problem #142 Atlas (v0.24.0, Edition 12.0). Erdős Problem #142 ($10,000 prize, asymptotic formula for r_k(N)) remains open; this repository does not claim a solution. It provides a falsifiable, machine-checked research atlas comprising 626 Lean 4.35.0 source files (614 proved-tier files with 13,371 zero-sorry, zero-Mathlib theorems strictly within [propext, Classical.choice, Quot.sound], including sharded Behrend reducible-tower spectral certificates compiling live in 16 GiB CI), 16 standalone Palomar verification packages, 22 single-topic AMS-LaTeX preprints with clean-room arXiv source tarballs, and an integrated 5-paper monograph suite. Preprints are unrefereed and carry no externally minted DOI prior to formal deposit. AI-assisted proof engineering, numerical certificate discovery, and verification harness automation were used throughout under human direction and independent multi-kernel formal verification.",
   "upload_type": "software",
-  "description": "A working atlas of Erdős #142: the asymptotic formula for r_k(N), the largest k-AP-free subset of [N]. A research dossier, findings register and computational lab; not a claimed solution. Records every gap, conflict and erratum it finds. Contributions by AI agent seats are recorded per artifact (see docs/research/RESEARCH_PROVENANCE.md).",
+  "license": "Apache-2.0",
   "creators": [
     {
-      "name": "Donahue, Alexander S.",
-      "affiliation": "Independent researcher",
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
       "orcid": "0009-0006-8168-9648"
     }
   ],
-  "license": "Apache-2.0",
-  "keywords": ["Erdős problems", "arithmetic progressions", "additive combinatorics", "Roth's theorem", "Szemerédi's theorem", "bounded differences", "Sherali–Adams", "Lean 4"],
-  "related_identifiers": [
-    {"identifier": "https://github.com/0thernes/erdos-142-atlas", "relation": "isSupplementTo", "scheme": "url"},
-    {"identifier": "https://www.erdosproblems.com/142", "relation": "references", "scheme": "url"}
+  "keywords": [
+    "Erdos Problem 142",
+    "Szemeredi theorem",
+    "Behrend construction",
+    "cap set problem",
+    "Lasserre hierarchy",
+    "Sum-of-Squares",
+    "Sherali-Adams hierarchy",
+    "Lean 4",
+    "formal verification",
+    "additive combinatorics"
   ],
-  "notes": "Metadata only. No Zenodo deposit has been made; the owner decides whether to enable the GitHub integration (open issue AX01)."
+  "notes": "Epistemic status: unrefereed preprints and machine-checked formalization archive; Erdos Problem #142 remains open. AI-assisted tooling was used for search, certificate generation, and Lean proof drafting; all formal theorems are independently checked by the Lean 4.35.0 kernel and external typecheckers. Referenced OEIS sequences retain CC BY-SA 4.0.",
+  "access_right": "open"
 }

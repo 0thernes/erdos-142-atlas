@@ -1,0 +1,5 @@
+=== ISO C11 + x86-64 NASM ASSEMBLY v0.23.0 FRONTIER CHAIN VERIFIER ===
+[C11+ASM PASS] v023_third3_asm 729/729 exact; 44-sq PSD & NASM dual trace: t1=760267170, -t2=2339838423, n=4 margin=14425398
+[C11+ASM PASS] Periodic witnesses verified: beta_7(8) >= 62/84=31/42, beta_9(9) >= 50/63
+[C11+ASM PASS] 5-AP hypergraph hardware POPCNT census: |E(H_5(31))|=105, |E(H_5(32))|=112
+ALL_V023_PHASE_C11_ASM_CHECKS_PASS

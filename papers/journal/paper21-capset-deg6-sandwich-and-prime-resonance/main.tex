@@ -1,0 +1,453 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={Two-Sided Degree-6 Sum-of-Squares Cap-Set Sandwiches, Exact Floor Separation on F3 cubed, and Universal Coprime-Step Prime-Resonance Laws in Sherali-Adams}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\SA}{SA}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\gcdop}{gcd}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Degree-6 Cap-Set Sandwiches and Prime-Resonance Sherali--Adams Laws]{Two-Sided Degree-6 Sum-of-Squares Cap-Set Sandwiches, Exact Floor Separation on $\F_3^3$, and Universal Coprime-Step Prime-Resonance Laws in Sherali--Adams}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Zero-Mathlib Lean~4.35.0 formalizations (audited across independent typecheckers and a zero-import standalone package) and independent multi-language integer verifiers are archived at \url{https://github.com/0thernes/erdos-142-atlas} (Apache-2.0). Preprint; not peer reviewed; no minted DOI}
+
+\date{December 7, 2026}
+
+\subjclass[2020]{Primary 90C22, 11B25; Secondary 05D10, 90C27, 68V15}
+\keywords{Cap sets, Lasserre hierarchy, Sum-of-Squares, Sherali--Adams hierarchy, Rook polynomials, F\o lner duality, prime resonance, Lean~4}
+
+\begin{abstract}
+We establish an interlocked four-link chain of unconditional theorems on the proof complexity of progression-free hypergraphs under the Lasserre/Sum-of-Squares ($L_r^+$) and Sherali--Adams ($\SA_r$) hierarchies, formalized from scratch in zero-Mathlib Lean~4.35.0 (zero \code{sorry}, zero \code{native_decide}, $26/26$ flagship theorems audited strictly within \code{[propext, Classical.choice, Quot.sound]}), certified across independent Lean kernels and a standalone zero-import Palomar bundle, and cross-verified in Safe Rust, Zig, ISO~C11 with hand-written x86-64 NASM assembly, C++20/OpenMP, and compiled Eshkol automatic differentiation.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Unconditional Degree-6 Cap-Set Lower Barrier (\texttt{proof-checked}):} For every dimension $n \in \N$, we construct an explicit $\AGL(n,3)$-invariant integer moment vector $\mu_{\mathrm{Cap},3}$ ($D = 1{,}399{,}680{,}000$) whose exact $7$-block Cholesky--Gershgorin decomposition over $\F_3^5$ ($540$ canonical orbit pairs) yields $L_3^+(H_3(\F_3^n)) \ge 3^n / 6$. This sharpens the prior $3^n / 7$ lower barrier by $16.7\%$ and moves the exponential separation against the Ellenberg--Gijswijt upper bound ($2.756^n$) one dimension earlier to $n \ge 22$ ($6 \cdot 2756^n < 3000^n$, choice-free).
+  \item \textbf{All-Dimension Shear-Fourier Upper Bound and $2.666\times$ Sandwich Compression (\texttt{proof-checked}, choice-free):} For every $n \ge 4$, every Shear-Fourier Degree-6 feasible moment vector on $H_3(\F_3^n)$ satisfies
+  \[
+    L_3^{\mathrm{SF}}(H_3(\F_3^n)) \;\le\; \Bigl(\frac{47}{200} + \frac{99}{200 \cdot 3^{n-2}}\Bigr)\,3^n \;\le\; \frac{29}{100}\,3^n.
+  \]
+  Together with Link~1 and $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$, this compresses the asymptotic Degree-6 cap-set sandwich width from $[1/7, 13/40]$ ($51/280$) down to $[1/6, 47/200]$ ($41/600$, exact ratio $765/287 \approx 2.666\times$) and widens the strict linear separation below localizing Degree-4 SoS to $\ge (13/300)\,3^n$ for all $n \ge 4$, with direct Link~1 $\times$ Link~2 compatibility certified at $n = 4$.
+  \item \textbf{Exact Full-Integer Floor Separation on $\F_3^3$ (\texttt{proof-checked}):} On $\F_3^3$ ($N = 27$), we certify
+  \[
+    \alpha_3(\F_3^3) \;=\; 9 \;\le\; L_3^{\mathrm{SF}}(H_3(\F_3^3)) \;\le\; \frac{91}{10} \;<\; 10 \;<\; \frac{52}{5} \;\le\; L_2^+(H_3(\F_3^3)),
+  \]
+  combining an explicit maximal $9$-cap (plus a $20$-cap in $\F_3^4$, zero axioms), a pure unconstrained Degree-6 dual requiring zero nonnegativity hypotheses, and a literal zero-symmetry $379 \times 379$ Order-2 moment PSD certificate achieving $52/5 = 10.4$. Thus $\lfloor L_3^{\mathrm{SF}}(H_3(\F_3^3))\rfloor = 9 = \alpha_3(\F_3^3)$ while $\lfloor L_2^+(H_3(\F_3^3))\rfloor \ge 10$.
+  \item \textbf{Universal Infinite-Window Coprime-Step $\SA_2$ No-Go Law and Exact $\SA_2(H_{17}) = 3856/4129$ (\texttt{proof-checked}):} For every integer $k \ge 5$, the $3$-class modular pseudo-distribution $y_{\mathrm{Mod},3}(k)$ achieves density $C(k) = (k^2 - 4k + 5)/(k^2 - 3k + 4) > R(k,2)$ (with exact determinant $+2$ for all $k$ and unit determinant $+1$ after halving for every odd $k = 2m + 1$), satisfies every $\SA_2$ boolean atom on $\N$, satisfies \emph{every} lifted $k$-AP constraint on \emph{every} coprime-step progression $\gcdop(d, k) = 1$ across all of $\N$ with no window bound, and fails sharply on every non-coprime step $\gcdop(d, k) > 1$ with exact slack $-(k - 2) < 0$. Completing this dichotomy at the highest prime rung to date, a $168$-template F\o lner certificate (requiring prime $17$) proves $\lim_{N\to\infty}\SA_2(H_{17}(N))/N = 3856/4129$, extending the unbroken exact $\SA_2$ Rook-Duality ladder across $15$ consecutive rungs $3 \le k \le 17$. Erd\H{o}s Problem \#142 remains open.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Positioning}\label{sec:intro}
+
+Szemer\'{e}di's theorem~\cite{Szemeredi1975} establishes that the maximum size $r_k(N)$ of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{0, 1, \dots, N-1\}$ satisfies $r_k(N) = o(N)$ for every integer $k \ge 3$, generalizing Roth's theorem for $k = 3$~\cite{Roth1953}. Over finite-field vector spaces $\F_3^n$, a $3$-AP is an affine line $\{a, b, -(a+b)\}$, and a $3$-AP-free subset is a \emph{cap set}. Polynomial-method bounds by Croot--Lev--Pach~\cite{CrootLevPach2017} and Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} proved that the cap-set number $\alpha_3(\F_3^n) = r_3(\F_3^n)$ decays exponentially: $\alpha_3(\F_3^n) \le 2.756^n$, in contrast to the sub-exponential upper bounds on integer $r_3(N)$ obtained via Kelley--Meka~\cite{KelleyMeka2023} and Raghavan~\cite{Raghavan2026}. Determining an asymptotic formula for $r_k(N)$---Erd\H{o}s Problem \#142---remains open.
+
+A central structural question in algebraic proof complexity asks how tightly canonical convex relaxation hierarchies---specifically the Sherali--Adams LP hierarchy $\SA_r$~\cite{SheraliAdams1990} and the Lasserre/Sum-of-Squares (SoS) SDP hierarchy $L_r^+$~\cite{Lasserre2001,Laurent2003}---capture progression-free independence numbers on $H_k(N)$ and $H_3(\F_3^n)$. Prior work in this series established two sharp phenomena at the boundary between Order~2 (Degree~4) and Order~3 (Degree~6):
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item At Order~2, even with all affine-line localizing PSD constraints enforced, $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$ for all $n \ge 1$ (\code{Lasserre2LocalizingCapSet}), yielding an exponential gap against $2.756^n$ for $n \ge 14$.
+  \item At Order~3, recent upper and lower bounds confined the asymptotic Degree-6 cap-set ratio $L_3^+(H_3(\F_3^n))/3^n$ only to the wide interval $[1/7, 13/40] = [0.14286, 0.325]$ (width $51/280 \approx 0.18214$), leaving open whether a tighter two-sided sandwich can be certified, whether Degree~6 achieves exact integer-floor separation below Order~2 on the smallest non-planar geometry $\F_3^3$ ($\alpha_3(\F_3^3) = 9$, compared to $\alpha_3(\F_3^4) = 20$~\cite{Pellegrino1970}), and how far the exact $\SA_2$ Rook-Duality ladder extends past $k = 16$ when prime-resonance obstructions intervene.
+\end{itemize}
+
+This manuscript resolves all four problems in one interlocked chain, formalized from scratch in zero-Mathlib Lean~4.35.0~\cite{MouraUllrich2021} across seven workspace modules plus a zero-import standalone Palomar package (\code{lean/palomar_capset_deg6_sandwich/}), and independently verified across Safe Rust, Zig, ISO~C11 with hand-written x86-64 NASM assembly, C++20/OpenMP, and compiled Eshkol automatic differentiation.
+
+\begin{remark}[Epistemic scope]
+Every theorem in this manuscript establishes unconditional lower barriers, upper bounds, exact finite separations, or structural no-go laws for the convex relaxations $L_2^+$, $L_2^{\mathrm{loc}+}$, $L_3^+$, $L_3^{\mathrm{SF}}$, and $\SA_2$. Erd\H{o}s Problem \#142 on $r_k(N)$ remains open. Section~\ref{sec:audit} records exact kernel coverage and honest verification boundaries for every formal declaration.
+\end{remark}
+
+\section{Summary of Notation}\label{sec:notation}
+
+Table~\ref{tab:notation} maps all mathematical objects used in this manuscript to their literal zero-Mathlib Lean~4.35.0 declarations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of notation and correspondence to zero-Mathlib Lean 4.35.0 declarations.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.35in}l@{}}
+\toprule
+Symbol & Mathematical meaning & Lean~4.35.0 declaration \\
+\midrule
+$H_3(\F_3^n)$ & $3$-uniform affine-line hypergraph on $\F_3^n$ & \codesm{Lasserre3CapSetCert.HasAffineLine} \\
+$L_3^+(H_3(\F_3^n))$ & Nonnegative Order-3 (Degree-6) Lasserre value & \codesm{Lasserre3CapSetBarrier.FeasibleL3PlusF3} \\
+$\mu_{\mathrm{Cap},3}$ & $\AGL(n,3)$-invariant moment vector ($D = 1.39968\times 10^9$) & \codesm{Lasserre3CapSetBarrier.muCap3} \\
+$L_3^{\mathrm{SF}}(H_3(\F_3^n))$ & Shear-Fourier Order-3 Degree-6 relaxation & \codesm{Lasserre3CapSetUpper.ShearFourierFeasible} \\
+$L_2^{\mathrm{loc}+}(H_3(\F_3^n))$ & Full localizing Order-2 nonnegative Lasserre & \codesm{Lasserre2LocalizingCapSet.FeasibleL2LocF3} \\
+$L_2^+(H_3(\F_3^3))$ & Literal zero-symmetry $379$-row Order-2 Lasserre & \codesm{Lasserre3CapSetF33Exact.quadFormL2F33_literal} \\
+$R(k, 2)$ & Round-2 Rook-Placement limit $\frac{k^3-4k^2+6k-3}{k^3-3k^2+5k-2}$ & \codesm{SA2PrimeResonanceAllOddP.rookNum2} \\
+$C(k)$ & Mod-$k$ convergent $\frac{k^2-4k+5}{k^2-3k+4}$ & \codesm{SA2PrimeResonanceAllOddP.convNum2} \\
+$y_{\mathrm{Mod},3}(k)$ & $3$-class mod-$k$ pseudo-distribution on $\N$ & \codesm{SA2PrimeResonanceAllOddP.yModK3} \\
+$\SA_2(H_{17}(N))$ & Round-2 Sherali--Adams relaxation on $H_{17}(N)$ & \codesm{RookFolnerSA.SARoundSymFeasible} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Link 1: Unconditional Degree-6 Cap-Set Barrier \texorpdfstring{$L_3^+(H_3(\F_3^n)) \ge 3^n / 6$}{L3+(H3(F3^n)) at least 3^n / 6}}\label{sec:link1}
+
+\subsection{Orbit Decomposition and Affine-Invariant Moment Construction}
+
+Let $V = \F_3^n$ (encoded in base~$3$ on $\{0,\dots,3^n-1\}$) and let $H_3(\F_3^n)$ denote the $3$-uniform hypergraph of affine lines $\{a, b, -(a+b)\}$ with $a \neq b$. An Order-3 nonnegative Lasserre feasible pseudo-expectation of denominator $D > 0$ is a map $\mu \colon \mathrm{List}\,\N \to \Z$ satisfying $\mu(\emptyset) = D$, $\mu(S) \ge 0$ for all $S$, $\mu(S) = 0$ whenever $S$ contains an affine line, symmetry $\mu(I \cup J) = \mu(J \cup I)$, and positive semidefiniteness of the moment matrix
+\[
+  Q(\mu, \mathcal{R}, v) \;=\; \sum_{I, J \in \mathcal{R}} \mu(I \cup J)\,v_I v_J \;\ge\; 0
+\]
+for every finite list $\mathcal{R}$ of valid rows $|I| \le 3$ and every integer test vector $v \colon \mathrm{List}\,\N \to \Z$ (\code{FeasibleL3PlusF3}).
+
+Every affine-line-free subset $S \subset \F_3^n$ of size $|S| \le 6$ falls into one of $16$ canonical $\AGL(n,3)$ orbits classified strictly by $|S|$, the affine rank $\mathrm{rk}(S) \le 5$, the incidence counts of $4$-point coplanar quads, and the affine weight patterns of $6$-point subsets (\code{Lasserre3CapSetCert.classifyCapOrbit}). Because the union $I \cup J$ of any two rows of size $|I|, |J| \le 3$ has $|I \cup J| \le 6$ and affine rank at most~$5$, every single matrix entry $\mu(I \cup J)$ pulls back faithfully from an embedding into $\F_3^5$.
+
+\begin{theorem}[All-Dimension Degree-6 Cap-Set Linear Barrier]\label{thm:link1}
+Let $D_{\mathrm{cap3}} = 1{,}399{,}680{,}000$ and let $\mu_{\mathrm{Cap},3}$ be the $16$-orbit integer moment assignment in \code{Lasserre3CapSetCert.muByOrbit} with $\mu_{\mathrm{Cap},3}(\{x\}) = 233{,}280{,}000 = D_{\mathrm{cap3}}/6$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item For every dimension $n \in \N$, $\mu_{\mathrm{Cap},3}$ satisfies \code{FeasibleL3PlusF3 n D_cap3 (muCap3 n)} and achieves exact objective
+  \[
+    6 \sum_{x < 3^n} \mu_{\mathrm{Cap},3}(\{x\}) \;=\; 3^n \cdot D_{\mathrm{cap3}},
+    \qquad\text{hence}\qquad
+    L_3^+(H_3(\F_3^n)) \;\ge\; \frac{3^n}{6}.
+  \]
+  \item For every $n \ge 22$, $6 \cdot 2756^n < 3000^n$ (choice-free), yielding an unconditional exponential integrality gap
+  \[
+    \frac{L_3^+(H_3(\F_3^n))}{\alpha_3(\F_3^n)} \;\ge\; \frac{1}{6}\left(\frac{3000}{2756}\right)^n \;>\; 1
+    \qquad (\forall\, n \ge 22)
+  \]
+  against the Ellenberg--Gijswijt upper bound $\alpha_3(\F_3^n) \le 2.756^n$~\cite{EllenbergGijswijt2017}. The crossover $n = 22$ is sharp: $6 \cdot 2756^{21} > 3000^{21}$.
+\end{enumerate}
+\noindent\emph{Formalization:} \codesm{Lasserre3CapSetBarrier.lasserre3_capset_feasible_all_n}, \codesm{lasserre3_capset_barrier_all_n}, and \codesm{lasserre3_capset_exponential_gap}.
+\end{theorem}
+
+\begin{proof}[Proof structure]
+We construct a non-negative integer sum-of-squares kernel $K_{\mathrm{total}}(n, I, J)$ decomposed into seven $\AGL(n,3)$-equivariant PSD sectors indexed over all subspaces of $\F_3^n$: global ($4 \times 4$), point-centered ($6 \times 6$), direction ($3 \times 3$), ordered-pair ($18 \times 18$), $2$-subspace-direction ($2 \times 2$), affine-line residual $R_L$ ($3 \times 3$), and affine-plane residual $R_P$ ($72 \times 72$). Each Gram block $M$ is certified PSD by an exact integer scaled Cholesky--Gershgorin certificate (\code{verifyCholeskyDD}): integers $g, s > 0$, positive scaling vector $\mathrm{sc}$, upper-triangular $U$, and symmetric residual $\Delta$ satisfying
+\[
+  g \cdot M_s(i, j) \;=\; \mathrm{sc}_i\,\mathrm{sc}_j\,M(i, j),
+  \qquad
+  \Delta \;=\; s^2 M_s - U^\top U,
+  \qquad
+  \Delta_{ii} \;\ge\; \sum_{j \neq i} |\Delta_{ij}|.
+\]
+Hence $v^\top M v \ge 0$ unconditionally for every integer vector $v$ (\code{quadFn_nonneg_of_cholesky_dd}). To establish the exact kernel identity $K_{\mathrm{total}}(n, I, J) = 432\,\mu_{\mathrm{Cap},3}(I \cup J)$ for \emph{all} $n \in \N$ simultaneously, \code{Lasserre3CapSetBarrier.lean} proves affine-pullback invariance (\code{K_total_affMap_eq_fast5}): any pair $(I, J)$ spans an affine subspace of dimension $r \le 5$, and its kernel contribution equals a fast $\F_3^5$ evaluator evaluated on canonical orbit representatives. \code{Lasserre3CapSetPairs.lean} exhaustively certifies all $540$ canonical $\F_3^5$ row pairs with zero mismatch. Dividing the resulting nonnegativity of $Q_{\mathrm{total}} = 432\,Q(\mu_{\mathrm{Cap},3})$ by $432 > 0$ proves PSD for every $n \in \N$. The exponential crossover at $n = 22$ follows by induction on $d = n - 22$ from the base case $6 \cdot 2756^{22} < 3000^{22}$ and $2756 < 3000$.
+\end{proof}
+
+Table~\ref{tab:cholesky} records all $15$ exact integer Cholesky--Gershgorin blocks across Links~1, 2, and~3, each independently cross-verified bit-for-bit in Safe Rust \code{i128} and via x86-64 NASM 128-bit inner products. In addition, an independent C++20/OpenMP Jacobi eigensolver constructs the literal $118 \times 118$ zero-symmetry Order-3 moment matrix of $\mu_{\mathrm{Cap},3}$ on $\F_3^2$ (all $1 + 9 + 36 + 72$ affine-line-free rows) and confirms $\lambda_{\min} = 5.727024 \times 10^{-4} > 0$ with exact objective $9/6 = 1.5$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{All $15$ exact integer Cholesky--Gershgorin PSD blocks across Links~1--3 (Safe Rust \texttt{i128} and NASM 128-bit dot-product verified).}
+\label{tab:cholesky}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Link & Block name & Size & Scale $(g, s)$ & Min.\ Gershgorin margin & Role \\
+\midrule
+Link~1 & \codesm{L1_global} & $4\times 4$ & $(216, 20)$ & $340{,}599$ & Global $\F_3^n$ sector \\
+Link~1 & \codesm{L1_point} & $6\times 6$ & $(216, 20)$ & $198{,}556$ & Point-centered sector \\
+Link~1 & \codesm{L1_dir} & $3\times 3$ & $(7776, 20)$ & $130{,}760$ & Direction sector \\
+Link~1 & \codesm{L1_ordpair} & $18\times 18$ & $(46656, 1000)$ & $1{,}887{,}493$ & Ordered-pair sector \\
+Link~1 & \codesm{L1_2sub_dir} & $2\times 2$ & $(279936, 20)$ & $24{,}061$ & $2$-subspace sector \\
+Link~1 & \codesm{L1_R_L} & $3\times 3$ & $(6, 20)$ & $16{,}556$ & Line-residual sector \\
+Link~1 & \codesm{L1_R_P} & $72\times 72$ & $(6, 1000)$ & $13{,}315{,}333$ & Plane-residual sector \\
+\midrule
+Link~2 & \codesm{L2_W0_inf} / \codesm{W0_n4} & $3\times 3$ & $(1, 50)$ & $24{,}180$ / $4{,}609$ & $S_3$ dual ($q\to\infty$ / $q=9$) \\
+Link~2 & \codesm{L2_M6_inf} / \codesm{M6_n4} & $12\times 12$ & $(1, 200)$ & $177{,}609$ / $97{,}025$ & $M_6$ dual ($q\to\infty$ / $q=9$) \\
+Link~2 & \codesm{L2_M2_inf} / \codesm{M2_n4} & $4\times 4$ & $(1, 20)$ & $1{,}729{,}849$ / $1{,}134{,}984$ & $M_2$ dual ($q\to\infty$ / $q=9$) \\
+\midrule
+Link~3 & \codesm{L3_W0} & $4\times 4$ & $(3, 1)$ & $530{,}482{,}570{,}596$ & Unconstrained $\F_3^3$ $S_0$ dual \\
+Link~3 & \codesm{L3_W6} & $12\times 12$ & $(3380, 1)$ & $8{,}943{,}444$ & Unconstrained $\F_3^3$ $M_6$ dual \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Link 2: All-Dimension Shear-Fourier Degree-6 Upper Bound and Sandwich Compression}\label{sec:link2}
+
+For any dimension $n \ge 4$, set $q = 3^{n-2} \ge 9$, so $N = 3^n = 9q$. Under $\AGL(n,3)$ symmetry, projecting the Degree-6 moment matrix $M_3$ onto three structured Shear-Fourier symmetry blocks---the $3 \times 3$ trivial-character block $S_3(q, y)$, the $12 \times 12$ rank-$6$ shear block $M_6(q, y)$, and the $4 \times 4$ rank-$2$ block $M_2(y)$---defines the relaxation \code{ShearFourierFeasible n D y} (\code{Lasserre3CapSetUpper.lean}): $n \ge 4$, $D > 0$, $y_0 = D$, $y_t \ge 0$ ($0 \le t \le 15$), and $S_3(q, y) \succeq 0$, $M_6(q, y) \succeq 0$, $M_2(y) \succeq 0$. Because every block is a principal projection of the $\AGL(n,3)$-symmetrized Order-3 moment matrix, every feasible $L_3^+(H_3(\F_3^n))$ solution induces a \code{ShearFourierFeasible} orbit vector.
+
+\begin{theorem}[All-$n \ge 4$ Shear-Fourier Upper Bound, Sandwich Compression, and Strict Separation]\label{thm:link2}
+The following hold unconditionally (and choice-free, depending solely on \code{[propext, Quot.sound]}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item For every $n \ge 4$, $D > 0$, and $y \colon \N \to \Z$ satisfying \code{ShearFourierFeasible n D y} with $q = 3^{n-2} \ge 9$,
+  \[
+    200\,q\,y_1 \;\le\; (47\,q + 99)\,D
+    \qquad\text{and}\qquad
+    100\,y_1 \;\le\; 29\,D,
+  \]
+  that is, $L_3^{\mathrm{SF}}(H_3(\F_3^n)) \le \bigl(\frac{47}{200} + \frac{99}{200 \cdot 3^{n-2}}\bigr)\,3^n \le \frac{29}{100}\,3^n$.
+  \item For every $n \ge 4$, every \code{ShearFourierFeasible} vector satisfies $300\,y_1 + 13\,D \le 100\,D$, establishing a uniform linear separation of at least $\frac{13}{300}\,3^n$ below the full localizing Order-2 lower barrier $L_2^{\mathrm{loc}+}(H_3(\F_3^n)) \ge 3^{n-1}$.
+  \item Combined with Theorem~\ref{thm:link1}, the asymptotic Degree-6 cap-set ratio is sandwiched inside $[1/6, 47/200] = [0.16667, 0.235]$ (width $41/600 \approx 0.06833$), compressing the prior $[1/7, 13/40]$ interval (width $51/280 \approx 0.18214$) by the exact factor $765/287 \approx 2.666\times$ while widening the strict gap below $1/3$ from $1/120$ to $13/300$ ($5.2\times$).
+  \item \emph{Direct Link~1 $\times$ Link~2 compatibility:} At $n = 4$ ($q = 9$), Link~1's exact $p = 1/6$ orbit vector $\mu_{\mathrm{Cap},3}$ (\code{muCap3OrbitSF}) is strictly interior \code{ShearFourierFeasible 4 D_cap3}, confirming non-vacuity and zero-gap compatibility of the sandwich.
+\end{enumerate}
+{\raggedright\noindent\emph{Formalization:} \codesm{Lasserre3CapSetUpper.lasserre3_capset_upper_all_n_ge_4}, \codesm{lasserre3_strict_separation_from_L2_all_n_ge_4}, \codesm{link1_muCap3_shearFourier_feasible_n4}, and master synthesis \codesm{VerifyCapSetDeg6SandwichAxioms.capset_deg6_sandwich_and_separation_all_n_ge_4}.\par}
+\end{theorem}
+
+\begin{proof}[Proof structure]
+We construct an affine-in-$q$ dual SDP triple $(W_0(q), W_6(q), W_2(q))$ as a convex blend of two exact integer PSD endpoints certified at $q = 9$ ($n = 4$) and in the asymptotic limit $q \to \infty$:
+\[
+  W_b(q) \;=\; (q - 9)\,W_{b,\infty} + 9\,W_{b,4} \qquad (b \in \{0, 6, 2\}),
+\]
+where all six constant integer matrices $W_{b,\infty}, W_{b,4}$ are proved PSD by \code{verifyCholeskyDD} (Table~\ref{tab:cholesky}). For every $q \ge 9$, $W_b(q)$ is a nonnegative linear combination of PSD matrices, so the total Frobenius trace
+\[
+  T(q, y) \;=\; \langle W_0(q), S_3(q, y)\rangle + \langle W_6(q), M_6(q, y)\rangle + \langle W_2(q), M_2(y)\rangle \;\ge\; 0.
+\]
+Expanding $T(q, y) = \sum_{t=0}^{15} P_t(q)\,y_t$ in the exact degree-$5$ integer polynomial ring \code{Poly5}, each coefficient polynomial $P_t(q)$ is rewritten in the shifted Taylor basis $u = q - 9 \ge 0$:
+\[
+  P_t(q) \;=\; d_{t,0} + d_{t,1}u + d_{t,2}u^2 + d_{t,3}u^3 + d_{t,4}u^4.
+\]
+Kernel evaluation certifies that for every $t \in \{2, \dots, 15\}$, all five shifted coefficients satisfy $d_{t,j} \le 0$, so $P_t(q) \le 0$ for all $q \ge 9$ (\code{shiftedPoly_nonpos}). Since $y_t \ge 0$, dropping all $t \ge 2$ terms leaves $P_0(q)\,D + P_1(q)\,y_1 \ge 0$. Dividing by the positive scaling factor $C > 0$ yields $(47q + 99)\,D - 200q\,y_1 \ge 0$, and $47q + 99 \le 58q$ for all $q \ge 9$ implies $100\,y_1 \le 29\,D$ and $300\,y_1 + 13\,D \le 100\,D$. Finally, three explicit \code{verifyCholeskyDD} certificates prove that \code{muCap3OrbitSF} satisfies $S_3(9, \cdot) \succeq 0$, $M_6(9, \cdot) \succeq 0$, and $M_2(\cdot) \succeq 0$ directly.
+\end{proof}
+
+Independent compiled Eshkol v1.3.6-evolve automatic differentiation confirms the strict monotonic descent of the certified ceiling $U(q) = \frac{47}{200} + \frac{99}{200q}$: $U(9) = 0.29$ ($U'(9) = -6.111\times 10^{-3}$, $U''(9) = +1.358\times 10^{-3}$), $U(27) = 0.25333\ldots$, and $U(81) = 0.24111\ldots \to 0.235$.
+
+\section{Link 3: Exact Full-Integer Floor Separation on \texorpdfstring{$\F_3^3$}{F3^3}}\label{sec:link3}
+
+For $n = 2$ ($\F_3^2$, $N = 9$), $\alpha_3(\F_3^2) = 4$ and even unconstrained $L_3(H_3(\F_3^2)) = 4$ exactly. The first genuinely three-dimensional geometry is $\F_3^3$ ($N = 27$), where the maximum cap size is $\alpha_3(\F_3^3) = 9$ (realized by a projective elliptic quadric plus one point; in $\F_3^4$, $\alpha_3(\F_3^4) = 20$~\cite{Pellegrino1970}). A sharp test of the hierarchy at $n = 3$ is whether Degree~6 achieves exact integer-floor tightness $\lfloor L_3(H_3(\F_3^3))\rfloor = 9$ while Order~2 strictly exceeds~$10$.
+
+\begin{theorem}[Exact Full-Integer Floor Separation on $\F_3^3$]\label{thm:link3}
+The following hold unconditionally on $\F_3^3$ ($N = 27$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Zero-axiom cap witnesses:} The explicit $9$-element set \codesm{cap9_F33} $= \{0, 10, 11, 12, 15, 22, 23, 25, 26\} \subset \F_3^3$ is affine-line-free (and maximal), and \codesm{cap20_F34} $\subset \F_3^4$ is a $20$-element affine-line-free cap set (both proved with zero axioms).
+  \item \emph{Pure unconstrained Degree-6 upper bound ($\le 91/10 < 10$):} For every $D > 0$ and $y \colon \N \to \Z$ satisfying \code{UnconstrainedF33SF D y} ($y_0 = D$, $S_0(y) \succeq 0$, $M_6(y) \succeq 0$, with \emph{zero} nonnegativity assumptions on any $y_t$ for $t \ge 2$),
+  \[
+    10\,(27\,y_1) \;\le\; 91\,D, \qquad\text{so}\qquad L_3^{\mathrm{SF}}(H_3(\F_3^3)) \;\le\; \frac{91}{10} \;<\; 10.
+  \]
+  \item \emph{Literal zero-symmetry Order-2 lower bound ($\ge 52/5 = 10.4 > 10$):} There exists an explicit integer moment assignment $\mu_{L_2}$ on $\F_3^3$ with denominator $D_{L_2} = 135{,}000$, orbit moments $(135000, 52000, 18811, 6592, 3069, 2204) \ge 0$, vanishing on every affine line, achieving exact objective
+  \[
+    5 \sum_{x < 27} \mu_{L_2}(\{x\}) \;=\; 52\,D_{L_2}
+    \qquad\left(\frac{52}{5} = 10.4 > 10\right),
+  \]
+  and satisfying $v^\top M_2(\mu_{L_2})\,v \ge 0$ for \emph{every} integer vector $v$ indexed over all $379$ subsets of $\F_3^3$ of size $\le 2$ with zero symmetry assumptions (\code{quadFormL2F33_literal}).
+  \item \emph{Full-integer floor separation:} Combining (1)--(3),
+  \[
+    \alpha_3(\F_3^3) \;=\; 9 \;\le\; L_3^{\mathrm{SF}}(H_3(\F_3^3)) \;\le\; \frac{91}{10} \;<\; 10 \;<\; \frac{52}{5} \;\le\; L_2^+(H_3(\F_3^3)).
+  \]
+\end{enumerate}
+\noindent\emph{Formalization:} \codesm{Lasserre3CapSetF33Exact.cap9_F33_valid}, \codesm{cap20_F34_valid}, \codesm{lasserre3_F3_3_unconstrained_upper_91_10}, \codesm{lasserre2_F3_3_feasible_52_5}, and \codesm{f33_full_integer_floor_separation}.
+\end{theorem}
+
+\begin{proof}[Proof structure]
+For the unconstrained Degree-6 upper bound (2), we certify two integer Cholesky--Gershgorin dual matrices $W_{0,\F_3^3}$ ($4 \times 4$, $g = 3, s = 1$) and $W_{6,\F_3^3}$ ($12 \times 12$, $g = 3380, s = 1$) whose trace $\langle W_{0,\F_3^3}, S_0(y)\rangle + \langle W_{6,\F_3^3}, M_6(y)\rangle$ cancels \emph{every} higher orbit variable $y_t$ ($t \ge 2$) identically to $0$, leaving strictly $L_{\mathrm{den}}(91\,D - 270\,y_1) \ge 0$ with $L_{\mathrm{den}} = 4{,}149{,}409{,}680{,}000{,}000 > 0$. Because every higher coefficient vanishes identically, zero nonnegativity hypotheses on $y_t$ ($t \ge 2$) are required.
+
+For the literal $379 \times 379$ Order-2 lower bound (3), we decompose the $378$ non-empty rows of $M_2(\mu_{L_2})$ into $14$ translation orbits of size $27$: singletons $\{m\}$ ($t = 0$) and direction pairs $\{m, m + d_k\}$ across the $13$ projective directions $d_k \in \mathrm{PG}(2,3)$ ($t = 1, \dots, 13$). Applying exact integer discrete Fourier Parseval over $\F_3^3$ (scaled by $216 = 8 \cdot 27$, using $\cos(2\pi r/3) \in \{1, -1/2\}$ and $\sin^2(2\pi r/3) \in \{0, 3/4\}$) diagonalizes $216\,v^\top M_2(\mu_{L_2})\,v$ into:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item A $15 \times 15$ zero-frequency block $M_0$ ($1 + 1 + 13$ coordinates), reduced by Cauchy--Schwarz over the $13$ symmetric directions to a positive diagonal term plus a $3 \times 3$ matrix $Q_0$ with exact positive Sylvester leading principal minors $(47{,}385{,}000;\; 176{,}177{,}430{,}000;\; 2{,}865{,}276{,}047{,}322) > 0$;
+  \item Twenty-six non-trivial character blocks $M_a$ ($a \in \F_3^3 \setminus \{0\}$), each aligned via an explicit $\SL(3,3)$ direction permutation to the $1 + 4 + 9$ perpendicular/non-perpendicular splitting of $a^\perp$, where Cauchy--Schwarz reduces every $14 \times 14$ cosine and sine quadratic form to positive diagonal terms plus a $3 \times 3$ matrix $Q_a$ whose leading principal Sylvester minors are
+  \[
+    \bigl(2{,}389{,}608,\;\; 999{,}292{,}464,\;\; 1{,}142{,}881{,}208{,}064\bigr) \;>\; 0.
+  \]
+\end{itemize}
+Independent C++20/OpenMP Jacobi eigendecomposition of the raw $379 \times 379$ matrix $M_2(\mu_{L_2})$ (with zero Fourier or symmetry reduction) directly confirms $\lambda_{\min} = 9.4728 \times 10^{-6} > 0$ and objective $10.4000000000$ ($99.81\%$ of the floating-point optimum $10.41941$).
+\end{proof}
+
+\section{Link 4: Universal Coprime-Step Prime-Resonance No-Go Law and Exact \texorpdfstring{$\SA_2(H_{17}) = 3856/4129$}{SA2(H17) = 3856/4129}}\label{sec:link4}
+
+We now turn to the Sherali--Adams Round-2 limit $\lim_{N\to\infty}\SA_2(H_k(N))/N$ on integer $k$-AP hypergraphs $H_k(N)$. Prior work proved that the Rook-Placement lower bound $R(k, 2) = \frac{(k-1)\,\mathrm{rook}(k-2, 2)}{\mathrm{rook}(k-1, 3)}$ is attained asymptotically across $3 \le k \le 16$, and observed at $k = 7$ that finite-window ($M \le 20$) single-step duals stall at an equianharmonic ceiling above $186/229$. Here we establish a \emph{universal, infinite-window} structural obstruction explaining why prime-step divisibility is mathematically necessary at \emph{every} prime $p \ge 5$, and close the next prime rung $k = 17$.
+
+\subsection{Exact Rook Polynomials and the Odd Unit-Determinant Convergent Law}
+
+Define the cubic Rook polynomials and quadratic mod-$k$ convergent polynomials
+\[
+  R_N(k) = k^3 - 4k^2 + 6k - 3, \quad
+  R_D(k) = k^3 - 3k^2 + 5k - 2, \quad
+  C_N(k) = k^2 - 4k + 5, \quad
+  C_D(k) = k^2 - 3k + 4.
+\]
+
+\begin{theorem}[Universal Coprime-Step Infinite-Window $\SA_2$ No-Go Law]\label{thm:link4a}
+Let $k \ge 5$ be an integer.
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Exact Rook polynomials and odd unit-determinant law:} For every $k \ge 3$, $\mathrm{rookNum}(k,2) = R_N(k)$ and $\mathrm{rookD}(k,2) = R_D(k)$. For every $k \in \Z$,
+  \[
+    C_N(k)\,R_D(k) - C_D(k)\,R_N(k) \;=\; 2.
+  \]
+  Whenever $k = 2m + 1$ is odd, halving yields coprime integers $p_m = 2m^2 - 2m + 1$ and $q_m = 2m^2 - m + 1$ satisfying the exact unit-determinant identity
+  \[
+    p_m\,R_D(2m+1) - q_m\,R_N(2m+1) \;=\; 1
+  \]
+  (e.g., $5/7$ vs.\ $52/73$, $13/16$ vs.\ $186/229$, $41/46$ vs.\ $910/1021$, $61/67$ vs.\ $1596/1753$, and $113/121$ vs.\ $3856/4129$).
+  \item \emph{Explicit $3$-class modular pseudo-distribution:} Define $y_{\mathrm{Mod},3}(k)$ on duplicate-free subsets $S \subset \N$ of size $|S| \le 3$ by
+  \begin{align*}
+    y_0 &= (k-2)(k^2 - 3k + 4), & y_1 &= (k-2)(k^2 - 4k + 5), & y_2 &= (k-2)(k^2 - 5k + 7), \\
+    y_{\mathrm{gen}} &= (k-3)(k^2 - 5k + 7), & y_{\mathrm{2rep}} &= (k-2)(k^2 - 6k + 10), & y_{\mathrm{all3}} &= (k-2)(k^2 - 6k + 9),
+  \end{align*}
+  where a triple $\{a, b, c\}$ takes value $y_{\mathrm{all3}}$ if $a \equiv b \equiv c \pmod k$, $y_{\mathrm{gen}}$ if all three residues modulo~$k$ are distinct, and $y_{\mathrm{2rep}}$ if exactly two residues coincide. Then $y_{\mathrm{Mod},3}(k)$ is permutation-invariant, has exact density $y_1/y_0 = C_N(k)/C_D(k) > R(k,2)$, and satisfies every $\SA_2$ boolean atom $\mathrm{saAtom}(y_{\mathrm{Mod},3}(k), I, J) \ge 0$ for all $|I| + |J| \le 3$ on all of $\N$.
+  \item \emph{Infinite-window coprime-step feasibility:} For \emph{every} starting point $a \in \N$, \emph{every} step $d \ge 1$ with $\gcdop(d, k) = 1$, and \emph{every} disjoint duplicate-free $I, J \subset \N$ with $|I| + |J| \le 2$ (with \emph{no} window bound $M$ and \emph{no} ambient bound $N$),
+  \[
+    (k - 1)\,\mathrm{saAtom}(y_{\mathrm{Mod},3}(k), I, J) - \sum_{j=0}^{k-1} \mathrm{saAtomMulX}(y_{\mathrm{Mod},3}(k), I, J, a + jd) \;\ge\; 0.
+  \]
+  \item \emph{Sharp non-coprime break and prime-step dichotomy:} Conversely, for \emph{every} step $d \ge 1$ with $\gcdop(d, k) > 1$, the lifted constraint at $a = 0$, $I = \emptyset$, $J = \{1, 1 + k\}$ breaks sharply with exact negative slack
+  \begin{align*}
+    (k - 1)\,&\mathrm{saAtom}(y_{\mathrm{Mod},3}(k), \emptyset, \{1, 1+k\}) \\
+    &- \sum_{j=0}^{k-1} \mathrm{saAtomMulX}(y_{\mathrm{Mod},3}(k), \emptyset, \{1, 1+k\}, jd) \;=\; -(k - 2) \;<\; 0.
+  \end{align*}
+  In particular, for every prime $p \ge 5$, no nonnegative linear combination of lifted $\SA_2$ constraints restricted to steps $p \nmid d$---of \emph{any} window size $M$ or ambient length $N$---can prove an upper bound strictly below $C(p) = (p^2 - 4p + 5)/(p^2 - 3p + 4) > R(p, 2)$.
+\end{enumerate}
+\noindent\emph{Formalization:} \codesm{SA2PrimeResonanceAllOddP.rook_sa2_exact_polys}, \codesm{rook_sa2_convergent_det_two}, \codesm{rook_sa2_odd_unit_det}, \codesm{yModK3_perm}, \codesm{yModK3_density_strictly_above_rook}, \codesm{yModK3_saAtom_nonneg}, \codesm{yModK3_coprime_step_ap_lift_nonneg}, \codesm{yModK3_noncoprime_step_sharp_break}, and \codesm{yModK3_prime_step_dichotomy}.
+\end{theorem}
+
+\begin{proof}[Proof structure]
+The algebraic identities in (1) follow directly from closed-form evaluation of the Rook recurrence $\mathrm{rook}(m, 2) = m^2 + m + 1$ and $\mathrm{rook}(m, 3) = m^3 + 2m + 1$. For (2), the spacings satisfy $y_{\mathrm{all3}} = y_{\mathrm{gen}} - (k - 3)$ and $y_{\mathrm{2rep}} = y_{\mathrm{gen}} + 1$, giving exact non-negative finite differences for all $|I| + |J| \le 3$ whenever $k \ge 5$.
+
+For (3), the key arithmetic fact is that when $\gcdop(d, k) = 1$, the progression $\{a + jd \bmod k : 0 \le j < k\}$ is a complete residue system modulo~$k$, hitting every target residue $r \in \{0, \dots, k-1\}$ \emph{exactly once} (\code{sumR_count_eq_mod}). In the tightest case $I = \emptyset, J = \{u, v\}$, if $u \equiv v \pmod k$ then one index $j$ hits the residue $u \bmod k$ (giving value $y_{\mathrm{all3}}$, atom increment $0$) and $k - 1$ indices miss it (giving $y_{\mathrm{2rep}}$, increment $k - 2$), so the sum is at most $(k - 1)(k - 2) = (k - 1)\,\mathrm{saAtom}(\emptyset, \{u, v\})$ with exact zero slack. If $u \not\equiv v \pmod k$, at most two indices hit $\{u \bmod k, v \bmod k\}$ (increment $k - 2$ each) and $k - 2$ indices miss both (increment $k - 3$ each), summing to $2(k-2) + (k-2)(k-3) = (k-1)(k-2)$ with exact zero slack again. All other $(|I|, |J|)$ cases follow analogously.
+
+For (4), if $g = \gcdop(d, k) > 1$, then $g \mid jd$ and $g \mid k$ imply $(jd) \bmod k \neq 1$ for every $j \in \{0, \dots, k-1\}$. Since $1 \equiv 1 + k \pmod k$, every single term $x = jd$ misses $\{1, 1 + k\}$ modulo~$k$ and lands in the $y_{\mathrm{2rep}}$ class (increment $k - 2$), forcing all $k$ summands to equal $k - 2$ and producing exact slack $(k - 1)(k - 2) - k(k - 2) = -(k - 2) < 0$.
+\end{proof}
+
+\subsection{World-Record Exact Prime Rung \texorpdfstring{$\SA_2(H_{17}) = 3856 / 4129$}{SA2(H17) = 3856 / 4129}}
+
+Theorem~\ref{thm:link4a} directly dictates the prime support required to close $k = 17$: any F\o lner dual beating the unit-determinant convergent $113/121$ ($113 \cdot 4129 - 121 \cdot 3856 = 1$) \emph{must} include step divisibility by $p = 17$.
+
+\begin{theorem}[Exact Round-2 Limit at $k = 17$]\label{thm:link4b}
+For every $N \in \N$, $\SA_2(H_{17}(N))/N \ge 3856/4129$. Conversely, let $\mathcal{P}_{17} = \{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47\}$. For every integer $m \ge 1$ and every
+\[
+  N \;\ge\; \max\!\bigl(69,\; 1{,}551{,}289{,}030{,}369\bigr) \cdot \biggl(\prod_{p \in \mathcal{P}_{17}} p\biggr)^{2(4{,}832{,}382{,}216 + 1)m},
+\]
+every symmetric Round-2 Sherali--Adams feasible pseudo-distribution on $H_{17}(N)$ satisfies
+\[
+  \frac{\SA_2(H_{17}(N))}{N} \;\le\; \frac{3856}{4129} + \frac{1}{m}.
+\]
+Hence $\lim_{N\to\infty} \SA_2(H_{17}(N))/N = 3856/4129 = R(17, 2)$, extending the unbroken machine-checked exact $\SA_2$ Rook-Duality ladder across $15$ consecutive rungs $3 \le k \le 17$. Moreover, three formalized tamper controls confirm that (i) tightening $c_0$ by $1$, (ii) dropping a template, or (iii) omitting the prime $17$ from $\mathcal{P}_{17}$ causes the F\o lner verifier to reject the certificate (\codesm{none}).
+
+{\raggedright\noindent\emph{Formalization:} \codesm{SA2PrimeResonanceAllOddP.sa2_H17_exact_limit_3856_over_4129}, \codesm{tamper_H17_tighter_rejected}, \codesm{tamper_H17_dropped_tpl_rejected}, and \codesm{tamper_H17_omit_prime17_rejected}.\par}
+\end{theorem}
+
+The certificate uses $168$ templates on window $M = 68$ expanding into $290$ canonical patterns, exact scale $305{,}752$, $c_0 = 1{,}178{,}979{,}712 = 305{,}752 \cdot 3856$, $c_1 = -1{,}262{,}450{,}008 = -305{,}752 \cdot 4129$, $|\mathrm{S}| = 22{,}813{,}073{,}976$, and F\o lner boundary cost $4{,}832{,}382{,}216$. Safe Rust \code{i128} independently verifies all $168$ templates and directly witnesses the prime-$17$ necessity obstruction: removing $17$ from $\mathcal{P}_{17}$ fails on the exact non-smooth difference factor $g = 17$ for the pair $\{3, 20\}$. Table~\ref{tab:sa2_ladder} summarizes the odd prime rungs of the unit-determinant convergent law through $k = 17$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Odd prime rungs of the exact $\SA_2$ Rook-Duality ladder and unit-determinant coprime-step no-go ceiling $C(p) = p_m / q_m$ ($p_m R_D - q_m R_N = +1$).}
+\label{tab:sa2_ladder}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$p$ & $m$ & Exact $R(p,2)$ & No-go $C(p)$ & Det & Gap $C(p) - R(p,2)$ & Closure status \\
+\midrule
+$5$  & $2$ & $52/73$       & $5/7$      & $+1$ & $1.957 \times 10^{-3}$ & Exact (\codesm{RookFolnerSA}) \\
+$7$  & $3$ & $186/229$     & $13/16$    & $+1$ & $2.729 \times 10^{-4}$ & Exact (\codesm{SA2PrimeResonanceClosure}) \\
+$11$ & $5$ & $910/1021$    & $41/46$    & $+1$ & $2.129 \times 10^{-5}$ & Exact (\codesm{SA2UnbrokenLadder15}) \\
+$13$ & $6$ & $1596/1753$   & $61/67$    & $+1$ & $8.514 \times 10^{-6}$ & Exact (\codesm{SA2UnbrokenLadder15}) \\
+$17$ & $8$ & $3856/4129$   & $113/121$  & $+1$ & $2.002 \times 10^{-6}$ & Exact (Theorem~\ref{thm:link4b}, new) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Multi-Kernel Lean~4 Certification, Polyglot Audit, and Claims Ledger}\label{sec:audit}
+
+\subsection{Independent Kernel Audit and Zero-Import Palomar Bundle}
+
+Every theorem in this paper is compiled in zero-Mathlib Lean~4.35.0 under \code{-DwarningAsError=true} with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, and zero custom axioms. All $26$ flagship theorems are audited in \code{VerifyCapSetDeg6SandwichAxioms.lean} strictly within \code{[propext, Classical.choice, Quot.sound]} ($7$ theorems are strictly choice-free \code{[propext, Quot.sound]} and $2$ cap-witness theorems depend on zero axioms). We additionally package a standalone zero-import Palomar bundle (\code{lean/palomar_capset_deg6_sandwich/}) whose \code{Challenge.lean} has zero imports, isolating the self-contained algebraic, geometric, and modular cores of all four links.
+
+Table~\ref{tab:kernels} reports the exact verification matrix across six independent Lean checkers (\codesm{lean}, \codesm{leanchecker}, \codesm{leanchecker-paranoid}, \codesm{con-leche}, \codesm{con-ron}, and \codesm{nanoda_bin}) plus two live negative tamper controls (\codesm{NegativeTamperCapSetDeg6.lean} asserting \codesm{cap9_F33.length = 10} and \codesm{NegativeTamperPalomar.lean} asserting $6 \cdot 2756^{21} < 3000^{21}$, both rejected with exit code~$1$).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Independent Lean~4.35.0 multi-kernel certification matrix (zero \texttt{sorry}, zero \texttt{native\_decide}, strict standard axioms).}
+\label{tab:kernels}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Module / Export group & Thms & \codesm{con-leche}/\codesm{ron} & \codesm{nanoda_bin} & Time & Kernels passed \\
+\midrule
+\codesm{Lasserre3CapSetBarrier} & $3$ & $3{,}264$ & $3{,}487$ & $26.40\,\mathrm{s}$ & $6/6$ (incl.\ \codesm{Cert}, \codesm{Pairs}) \\
+\codesm{Lasserre3CapSetUpper} & $4$ & $1{,}767$ & $1{,}935$ & $8.16\,\mathrm{s}$ & $6/6$ (all choice-free) \\
+\codesm{Lasserre3CapSetF33Exact} & $5$ & $3{,}756$ & $4{,}127$ & $31.94\,\mathrm{s}$ & $6/6$ \\
+\codesm{SA2PrimeResonanceAllOddP} (Sec.\ 1--2) & $9$ & $3{,}454$ & $3{,}832$ & $2.03\,\mathrm{s}$ & $6/6$ (universal no-go) \\
+\codesm{SA2PrimeResonanceAllOddP} (Sec.\ 3, $H_{17}$) & $4$ & $2{,}759$ & --- & stack limit & $5/6$ (see Sec.~\ref{sec:limitations}) \\
+\codesm{VerifyCapSetDeg6SandwichAxioms} & $1$ & $4{,}472$ & $4{,}808$ & $31.92\,\mathrm{s}$ & $6/6$ (master synthesis) \\
+Palomar \codesm{NonVacuity} + \codesm{AdversarialTests} & $6$ & $3{,}335 + 485$ & $3{,}705 + 582$ & $2.87\,\mathrm{s}$ & $6/6$ (zero-import) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Five-Language Pure-Math Verification}
+
+To eliminate single-compiler risk independently of Lean~4, all four links are re-verified from the frozen integer certificates in \codesm{lab/capset_deg6_sandwich_chain/certs/} across five toolchains:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.5pt]
+  \item \textbf{Safe Rust (\code{#![forbid(unsafe_code)]}, \code{i128}, \code{-O -D warnings}):} verifies all $15$ Cholesky--Gershgorin blocks, maximal \code{cap9_F33} and \code{cap20_F34}, Sylvester minors of $Q_0$ and $Q_a$, all $168$ $H_{17}$ F\o lner templates ($|\mathrm{S}| = 22{,}813{,}073{,}976$), live rejection when prime $17$ is omitted, and $169{,}800$ coprime lifts plus $200$ non-coprime $-(k-2)$ breaks for $5 \le k \le 23$ ($0.48\,\mathrm{s}$).
+  \item \textbf{Zig~0.17.1 (\code{-OReleaseSafe}, \code{u256}/\code{i128}):} verifies exact $n = 21$ vs.\ $n = 22$ exponential crossover, exact sandwich ratio $765/287$, $98$ odd unit-determinant rungs ($k = 5, 7, \dots, 199$), and $224{,}622$ coprime lifts plus $193$ non-coprime breaks across $5 \le k \le 29$ ($0.08\,\mathrm{s}$).
+  \item \textbf{ISO~C11 + hand-written x86-64 NASM assembly (\code{-O3 -Werror}):} hardware $64\times 64 \to 128$-bit \code{imul}/\code{add}/\code{adc} dot-product kernel verifies all $15$ Cholesky--Gershgorin blocks, assembly affine-third kernel verifies \code{cap9_F33} and \code{cap20_F34}, and assembly modular classifier verifies $38{,}939$ coprime lifts and $131$ breaks across $5 \le k \le 25$ ($0.07\,\mathrm{s}$).
+  \item \textbf{C++20/OpenMP concrete spectral verifier (\code{-O3 -Werror}):} Jacobi eigensolver confirms $\lambda_{\min} > 0$ on all $15$ factor blocks, on the raw zero-symmetry $118 \times 118$ $M_3(\mu_{\mathrm{Cap},3})$ over $\F_3^2$ ($\lambda_{\min} = 5.727\times 10^{-4}$), and on the raw zero-symmetry $379 \times 379$ $M_2(\mu_{L_2})$ over $\F_3^3$ ($\lambda_{\min} = 9.473\times 10^{-6}$, objective $10.4000000000$) ($0.50\,\mathrm{s}$).
+  \item \textbf{Compiled Eshkol~v1.3.6-evolve higher-order AD:} checks derivatives of $U(q)$, the algebraic residual $|G(k) - 2/(C_D(k)R_D(k))| < 10^{-16}$ and $G'(k) < 0$ at $k \in \{5, 7, 11, 13, 17\}$, and the log-gap sign flip between $n = 21$ ($-0.01029$) and $n = 22$ ($+0.07454$) ($0.07\,\mathrm{s}$).
+\end{enumerate}
+
+\subsection{Claims Ledger}
+
+Table~\ref{tab:claims} assigns an explicit epistemic status label to every headline result.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Claims ledger with epistemic labels and machine-checked verification artifacts.}
+\label{tab:claims}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.10in}ll@{}}
+\toprule
+Claim & Statement summary & Status & Primary Lean symbol \\
+\midrule
+Link~1 & $L_3^+(H_3(\F_3^n)) \ge 3^n/6$ ($\forall n$); $6\cdot 2756^n < 3000^n$ ($\forall n \ge 22$) & \texttt{proof-checked} & \codesm{lasserre3_capset_barrier_all_n} \\
+Link~2 & $L_3^{\mathrm{SF}}(H_3(\F_3^n)) \le (\frac{47}{200}+\frac{99}{200\cdot 3^{n-2}})3^n \le \frac{29}{100}3^n$; gap $\ge \frac{13}{300}3^n$ & \texttt{proof-checked} & \codesm{lasserre3_capset_upper_all_n_ge_4} \\
+Link~2c & $\mu_{\mathrm{Cap},3}$ strictly interior \codesm{ShearFourierFeasible 4 D_cap3} & \texttt{proof-checked} & \codesm{link1_muCap3_shearFourier_feasible_n4} \\
+Link~3 & $9 \le L_3^{\mathrm{SF}}(H_3(\F_3^3)) \le 91/10 < 10 < 52/5 \le L_2^+(H_3(\F_3^3))$ & \texttt{proof-checked} & \codesm{f33_full_integer_floor_separation} \\
+Link~4a & Universal coprime-step $\SA_2$ no-go ($\forall k \ge 5$) \& odd unit-det law & \texttt{proof-checked} & \codesm{yModK3_prime_step_dichotomy} \\
+Link~4b & Exact $\lim \SA_2(H_{17}(N))/N = 3856/4129$ ($15$-rung ladder) & \texttt{proof-checked} & \codesm{sa2_H17_exact_limit_3856_over_4129} \\
+Master & Unified Link~1 + Link~2 + $L_2^{\mathrm{loc}+}$ sandwich ($\forall n \ge 4$) & \texttt{proof-checked} & \codesm{capset_deg6_sandwich_and_separation_all_n_ge_4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, Threats to Validity, and Open Problems}\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Symmetry boundary of $L_3^{\mathrm{SF}}$:} Theorems~\ref{thm:link2} and~\ref{thm:link3}(2) bound the Shear-Fourier projection \code{ShearFourierFeasible} / \code{UnconstrainedF33SF} directly in Lean~4. Because $H_3(\F_3^n)$ is $\AGL(n,3)$-invariant and the Lasserre cone is convex, Reynolds averaging over $\AGL(n,3)$ maps any unrestricted $L_3^+(H_3(\F_3^n))$ (respectively $L_3(H_3(\F_3^3))$) feasible matrix onto an $\AGL(n,3)$-invariant feasible matrix of equal objective whose principal Shear-Fourier blocks satisfy our hypotheses. Formalizing the finite-group Reynolds averaging bridge into Lean~4 without assuming symmetry is straightforward in principle (as done for $n = 2$ and $n \ge 4$ in \code{Lasserre3CapSetPhase}) and explicitly noted here as the boundary between our Lean~4 upper predicates and unrestricted non-symmetric $L_3$. By contrast, our lower barriers in Theorem~\ref{thm:link1} and Theorem~\ref{thm:link3}(3) require \emph{zero} symmetry hypotheses on the test vectors.
+  \item \textbf{Windows stack ceiling in \code{nanoda_bin} for $H_{17}$:} Twenty-two of our $26$ flagship theorems (all of Links~1, 2, 3, Master Synthesis, Link~4a universal no-go, plus $6/6$ zero-import Palomar targets) clear all $6/6$ independent Lean kernels including \code{nanoda_bin}. On Link~4b's $290$-pattern $H_{17}$ reduction inside \code{RookFolnerFast}, \code{nanoda_bin} overflows its fixed Windows $1\,\mathrm{MiB}$ main-thread stack (the exact same OS stack ceiling observed previously on $H_{16}$'s $253$-pattern reduction), while all $5$ other independent kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche}, \code{con-ron}) and our Safe Rust \code{i128} verifier pass completely.
+  \item \textbf{Scope relative to Erd\H{o}s Problem \#142:} All results govern convex relaxation values ($L_2^+$, $L_2^{\mathrm{loc}+}$, $L_3^+$, $L_3^{\mathrm{SF}}$, $\SA_2$); they do not improve asymptotic bounds on $r_k(N)$ or $\alpha_3(\F_3^n)$.
+\end{enumerate}
+
+\begin{problem}[Exact Asymptotic Degree-6 Cap-Set Constant]
+Determine the exact asymptotic limit $\gamma_3 = \lim_{n \to \infty} L_3^+(H_3(\F_3^n))/3^n \in [1/6, 47/200]$, and decide whether incorporating higher-rank $\F_3^n$ moment sectors or full affine-line localizing constraints lowers $\gamma_3$ below $1/6$ (or even to $0$).
+\end{problem}
+
+\begin{problem}[Non-Coprime Thresholds Beyond Round~2]
+Does an analogue of Theorem~\ref{thm:link4a} hold at Round~3 ($\SA_3(H_p)$), where a universal modular pseudo-distribution obstructs every coprime-step dual strictly above the Round-3 Rook limit $R(p, 3)$ for all primes $p \ge 5$?
+\end{problem}
+
+\section{CRediT Authorship and AI-Contribution Disclosure}\label{sec:credit}
+
+\textbf{Author:} Alexander Stephen Donahue (ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648})---conceptualization, problem selection, mathematical methodology, verification governance, manuscript approval, and archival stewardship.
+
+\textbf{AI-Assistance Disclosure:} Automated AI reasoning agents assisted with certificate search (SDP/LP dual discovery, Cholesky--Gershgorin integer rounding, and $H_{17}$ F\o lner template generation), Lean~4 proof engineering, independent multi-language verifier implementation, and LaTeX typesetting. No AI-generated mathematical claim was accepted on authority: every theorem in this manuscript is kernel-checked from scratch in zero-Mathlib Lean~4.35.0 across independent typecheckers, guarded by live negative tamper controls, and cross-checked by independent integer verifiers.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

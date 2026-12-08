@@ -1,0 +1,94 @@
+{
+  "package": "palomar_capset_l3",
+  "challenge_imports": 0,
+  "falsify_exit": 0,
+  "palomar_checkers": {
+    "Challenge": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.25
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.13
+      }
+    },
+    "Solution": {
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.17
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.16
+      }
+    }
+  },
+  "palomar": {
+    "Solution": {
+      "module": "Solution",
+      "targets": 3,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 3.27
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.13
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 60508389,
+        "time_s": 3.06
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 9.99,
+        "detail": "con-leche: accepted 4603 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 6.98,
+        "detail": "con-ron: accepted 4603 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 27.31,
+        "detail": "Checked 4942 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    },
+    "NonVacuity": {
+      "module": "NonVacuity",
+      "targets": 1,
+      "leanchecker": {
+        "exit": 0,
+        "time_s": 4.43
+      },
+      "leanchecker-paranoid": {
+        "exit": 0,
+        "time_s": 3.18
+      },
+      "leanexport": {
+        "exit": 0,
+        "bytes": 60178998,
+        "time_s": 2.76
+      },
+      "con-leche": {
+        "exit": 0,
+        "time_s": 12.31,
+        "detail": "con-leche: accepted 4578 declarations (--verified)"
+      },
+      "con-ron": {
+        "exit": 0,
+        "time_s": 7.43,
+        "detail": "con-ron: accepted 4578 declarations (--verified)"
+      },
+      "nanoda_bin": {
+        "exit": 0,
+        "time_s": 30.22,
+        "detail": "Checked 4917 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+      }
+    }
+  },
+  "live_negative_tamper_exit": 1
+}

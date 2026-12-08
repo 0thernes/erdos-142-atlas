@@ -1,0 +1,32 @@
+schema_version: "1.0"
+package_id: "0thernes-erdos142-capset-lasserre3-three-fourths"
+title: "Unconditional All-n Degree-6 Sum-of-Squares (Order-3 Lasserre) Cap-Set Barrier Breaking N^{2/3} to Omega(N^{3/4})"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+challenge_module: "Challenge"
+solution_module: "Solution"
+non_vacuity_module: "NonVacuity"
+axioms_allowed:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+verification_kernels:
+  - "lean 4.35.0 (-DwarningAsError=true)"
+  - "leanchecker"
+  - "leanchecker-paranoid"
+  - "con-leche --verified"
+  - "con-ron --verified"
+  - "nanoda_bin (unpermitted_axiom_hard_error=true)"
+epistemic_scope:
+  proves_erdos_142: false
+  status_of_erdos_142: "OPEN"
+  what_is_proved:
+    - "Literal integral soundness L_3^+(H_3(F_3^n)) >= r_3(F_3^n) for every cap set in F_3^n"
+    - "Unconditional all-n Degree-6 SoS barrier L_3^+(H_3(F_3^n)) >= (1/698) * 3^{3n/4} for all n >= 0 and >= (1/13) * 3^{3n/4} for all n >= 28"
+    - "Strict super-N^{2/3} separation L_3^+(H_3(F_3^n)) > (3^n)^{2/3} for every n >= 28 (beating N^{2/3} by Omega(3^{n/12}) and exceeding Lu's 2.2292^n constructive cap-set lower bound while remaining below Ellenberg-Gijswijt's 2.756^n)"

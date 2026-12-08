@@ -3,9 +3,9 @@
 # Playbook v1.3 §8 #9 / Gemini 6-Layer Verification Stack Layer 2
 schema: palomar-formalization-v1
 package: erdos-142-atlas
-version: "0.22.0"
-edition: "Edition 10.0"
-date: "2026-12-06"
+version: "0.24.0"
+edition: "Edition 12.0"
+date: "2026-12-07"
 repository: "https://github.com/0thernes/erdos-142-atlas"
 homepage: "https://0thernes.github.io/erdos-142-atlas/"
 problem_reference: "https://www.erdosproblems.com/142"
@@ -28,8 +28,8 @@ lean_projects:
   - path: "lean/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
-    default_targets: 185
-    lean_lib_targets: 302
+    default_targets: 263
+    lean_lib_targets: 415
     axiom_audit_files:
       - "lean/VerifyFiniteAxioms.lean"
       - "lean/VerifyStaircaseAxioms.lean"
@@ -44,9 +44,31 @@ lean_projects:
       - "lean/VerifyDegree6ChainAxioms.lean"
       - "lean/VerifyFrontierV21Axioms.lean"
       - "lean/VerifyV022UnifiedAxioms.lean"
+      - "lean/VerifyHierarchyBoundariesAxioms.lean"
       - "lean/VerifyV022Axioms.lean"
+      - "lean/VerifyV023CriticalDualityAxioms.lean"
+      - "lean/VerifyV023UnifiedAxioms.lean"
+      - "lean/VerifyV023Axioms.lean"
+      - "lean/VerifyCapSetDeg6SandwichAxioms.lean"
+      - "lean/VerifyV024RescuedAxioms.lean"
+      - "lean/VerifyBehrendTransferAxioms.lean"
     negative_tamper_files:
       - "lean/NegativeTamperTest.lean"
+      - "lean/NegativeTamperCapSetDeg6.lean"
+  - path: "lean/palomar_capset_deg6_sandwich/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    dependencies: []
+    challenge_file: "lean/palomar_capset_deg6_sandwich/Challenge.lean"
+    solution_file: "lean/palomar_capset_deg6_sandwich/Solution.lean"
+    comparator_config: "lean/palomar_capset_deg6_sandwich/comparator.json"
+    statement_fidelity_file: "lean/palomar_capset_deg6_sandwich/STATEMENT_FIDELITY.md"
+  - path: "lean/palomar_capset_l3/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    dependencies: []
+    challenge_file: "lean/palomar_capset_l3/Challenge.lean"
+    solution_file: "lean/palomar_capset_l3/Solution.lean"
+    comparator_config: "lean/palomar_capset_l3/comparator.json"
+    statement_fidelity_file: "lean/palomar_capset_l3/STATEMENT_FIDELITY.md"
   - path: "lean/palomar_tilted_unified/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
@@ -152,7 +174,7 @@ ai_provenance:
 
 limitations:
   - "Erdős Problem #142 remains open for every k >= 3."
-  - "Sub-boundary higher-order Lasserre/SDP linear scaling strictly in the sub-diagonal regime 3 <= k <= r (starting at L_3(H_3(N)), r = k = 3) remains open (while the entire closed half-plane r >= 1, k >= max(3, r + 1) is now unconditionally proved linearly blind across 6-of-6 Lean kernels in CriticalLasserreLinearBarrier.lean + lean/palomar_critical_lasserre/, alongside sharp constants L_2^+(H_3) >= N/10, L_3^+(H_4) >= N/17, L_3^+(H_6) >= 11N/31, and sub-diagonal L_3^+(H_3) = Omega(N^(2/3)))."
+  - "Sub-boundary higher-order Lasserre/SDP linear scaling strictly in the sub-diagonal regime 3 <= k <= r (starting at L_3(H_3(N)), r = k = 3) remains open (while the entire closed half-plane r >= 1, k >= max(3, r + 1) is unconditionally proved linearly blind across 6-of-6 Lean kernels in CriticalLasserreLinearBarrier.lean, UniversalCriticalLasserre.lean, and lean/palomar_critical_lasserre/, alongside full-localizing barriers L_t^{loc+}(H_k(N)) = Omega(N) for all t >= 2, k >= t + 2 in SubKrawtchoukUniversalLoc.lean, sharp constants L_2^{loc+}(H_3) >= N/10 and L_3^{loc+}(H_4) >= N/17, exact Q8 threshold N_0 = 50, F_3^4 size-5 ov=1 negative mode lambda_min = -39.8593, and sub-diagonal ternary cap-set L_3^+(H_3(F_3^n)) = Omega(N^(3/4)) > N^(2/3) for all n >= 28 in Lasserre3CapSetBarrier.lean + lean/palomar_capset_l3/, still below Ellenberg-Gijswijt's 2.756^n)."
   - "Exact r_3(212) in {43, 44}, exact cutoff values inside [17/91, 5/26] (k=3, D=85), [21/55, 5/13] (k=4, D=35), [5/9, 11/19] (k=5, D=25), [13/20, 15/23] (k=6, D=11), and asymptotic order of s_k(N) for k >= 4 remain open."
   - "Worldwide priority for finite cutoff, group, and game computations is unverified outside the logged English/arXiv/OEIS searches."
   - "No external human mathematician has yet completed an independent line-by-line review."

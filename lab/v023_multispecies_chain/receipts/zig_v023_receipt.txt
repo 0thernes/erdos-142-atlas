@@ -1,0 +1,5 @@
+=== ZIG 0.17.1 (-OReleaseSafe) v0.23.0 FIVE-LINK VERIFIER ===
+[ZIG LINK 1 PASS] 3-Species Tilted Tower ALL 2106/2106 cells (748+704+654) verified: [0.559472, 0.559714], 2/2 sharp tampers rejected
+[ZIG LINK 2 PASS] Sub-Krawtchouk localizing Cholesky PSD: Cap(F_3^2) 12/12 (10x10) & H_4(10) 12/12 Order-2 (56x56 at q=17)
+[ZIG LINK 4 PASS] World-First k=9 BIT-EXACT: D=1 (13 st), D=2 (19 st), D=3 (146 st, 152 ed), D=7 (335020 st, 353059 ed), D=8 (353061 st, 364327 ed)
+ZIG_V023_MULTISPECIES_ALL_PASS
