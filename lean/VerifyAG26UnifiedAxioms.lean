@@ -41,7 +41,7 @@ zero custom axioms, zero `Lean.ofReduceBool` / `Lean.trustCompiler`).
 #print axioms Lasserre2AllOddAbelian.nonvacuity_F5_sq
 #print axioms Lasserre2AllOddAbelian.nonvacuity_F7_sq
 
--- Link 3: World-Record SA_2(H_16) = 3165/3406, First Round-3 SA_3(H_7)/SA_3(H_8), Sub-7/20 SA_5(H_3)
+-- Link 3: SA_2(H_16) = 3165/3406, First Round-3 SA_3(H_7)/SA_3(H_8), Sub-7/20 SA_5(H_3)
 #print axioms SAFrontierH16AndRound3.sa2_H16_exact_limit_3165_over_3406
 #print axioms SAFrontierH16AndRound3.sa3_H7_strict_separation_from_sa2
 #print axioms SAFrontierH16AndRound3.sa3_H8_strict_separation_from_sa2

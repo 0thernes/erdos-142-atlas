@@ -5,7 +5,7 @@ import SA2CertsPart3
 import SA2Cert40
 
 /-!
-# Unconditional Zero-Mathlib Kernel Proof of P1 Theorem 5.13 (`T5.13`) & `N = 40` World Record
+# Unconditional Zero-Mathlib Kernel Proof of P1 Theorem 5.13 (`T5.13`) & `N = 40` 
 
 Aggregates the 12 independently kernel-checked block-cover certificates (`N ∈ {10, 12, 17..26}`)
 plus Neon 4's new `N = 40` record (`94,340,413 / 200,000,000 = 0.471702065`, beating `N = 26`
@@ -47,7 +47,7 @@ theorem sa2Full_limiting_density_26 (k : Nat) (hk : 1 ≤ k) (N : Nat) (hN : 26 
   sa2Full_limiting_density_of_block (B := 26) (denom := 10000000) (num := 123372457)
     (by decide) sa2Full_raw_26 k hk N hN h
 
-/-- **NEW WORLD RECORD Limiting Density Bound from `N = 40` (`94,340,413 / 200,000,000 = 0.471702065`)**.
+/-- **NEW Limiting Density Bound from `N = 40` (`94,340,413 / 200,000,000 = 0.471702065`)**.
     Strictly beats the `N = 26` bound `123,372,457 / 260,000,000 = 0.47450945` by `-0.002807`! -/
 theorem sa2Full_limiting_density_40 (k : Nat) (hk : 1 ≤ k) (N : Nat) (hN : 40 * k ≤ N)
     {D : Nat} {y1 : Nat → Int} {y2 : Nat → Nat → Int} {y3 : Nat → Nat → Nat → Int}

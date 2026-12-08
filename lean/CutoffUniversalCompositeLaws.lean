@@ -810,7 +810,7 @@ private theorem witness23_ok : avoidsKAPModP 10 23 7331775 3 = true := by decide
 private theorem witness23_cnt : countRange (periodicSet 23 7331775) 23 = 20 := by decide
 private theorem witness23_fails_D4 : avoidsKAPModP 10 23 7331775 4 = false := by decide
 
-/-- **THEOREM 3 (WORLD-FIRST ISOLATED PRIME-23 ROTH-ESCAPE SPIKE: `β_10(3) = 20 / 23`):**
+/-- **THEOREM 3 (FIRST-REPORTED ISOLATED PRIME-23 ROTH-ESCAPE SPIKE: `β_10(3) = 20 / 23`):**
     1. Unconditional upper bound: `23 * countRange S n ≤ 20 * n + 38` for EVERY `AvoidsKAP 10 3 S`
        (strictly refuting naive `7/8`, since `20/23 < 7/8`!).
     2. Exact period-23 lower witness (`holes = {6, 13, 20} mod 23`, `20/23` strictly above `13/15`
@@ -845,7 +845,7 @@ def noPeriod15Realizes13_15 : Bool :=
 
 private theorem k10_D4_no_period15_check : noPeriod15Realizes13_15 = true := by decide
 
-/-- **THEOREM 4 (WORLD-FIRST FORCED DOUBLE-PERIOD-30 REALIZATION: `β_10(4) = 13 / 15`):**
+/-- **THEOREM 4 (FIRST-REPORTED FORCED DOUBLE-PERIOD-30 REALIZATION: `β_10(4) = 13 / 15`):**
     1. Unconditional upper bound: `15 * countRange S n ≤ 13 * n + 26` for EVERY `AvoidsKAP 10 4 S`.
     2. Exact period-30 lower witness (`26/30 = 13/15`, adjacent-zero pair `holes = {9, 10, 20, 29} mod 30`,
        breaking sharply at `D = 5`).

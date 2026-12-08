@@ -32,7 +32,7 @@ Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, standard-axiom-o
    Proves `12/43 ≤ liminf SA_5(H_3(N))/N ≤ limsup SA_5(H_3(N))/N ≤ 426,956 / 1,221,073 ≈ 0.349656 < 7/20`,
    slashing `-0.01802` below Paper 8's Round-4 ceiling `220,840 / 600,631 ≈ 0.367680`!
 
-4. **New All-Time World-Record Highest Exact `SA_2` Limit `lim SA_2(H_16(N)) / N = 3165 / 3406`
+4. **New Highest Exact `SA_2` Limit `lim SA_2(H_16(N)) / N = 3165 / 3406`
    (`sa2_H16_exact_limit_3165_over_3406`):**
    Pushes the exact zero-gap Round-2 Sherali–Adams Rook-Duality ladder to `k = 16`!
 -/

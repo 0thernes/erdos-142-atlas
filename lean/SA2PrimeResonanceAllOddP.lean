@@ -2,7 +2,7 @@
 import RookFolnerFast
 
 /-!
-# Universal Coprime-Step Prime-Resonance No-Go Theorem (`∀ k ≥ 5`) and World-Record `SA_2(H_17) = 3856 / 4129`
+# Universal Coprime-Step Prime-Resonance No-Go Theorem (`∀ k ≥ 5`) and `SA_2(H_17) = 3856 / 4129`
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, standard-axiom-only Lean 4.35.0.
@@ -29,7 +29,7 @@ Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, standard-axiom-o
      Step divisibility by `p` (via Følner prime `p ∈ primes` or explicit `d₀ = p`) is mathematically
      necessary for every prime `p ≥ 5`!
 
-2. **World-Record Exact Prime Rung `lim SA_2(H_17(N)) / N = 3856 / 4129` (`sa2_H17_exact_limit_3856_over_4129`):**
+2. **Exact Prime Rung `lim SA_2(H_17(N)) / N = 3856 / 4129` (`sa2_H17_exact_limit_3856_over_4129`):**
    * Certifies the highest exact Round-2 Sherali–Adams limit to date via a 168-template, 290-pattern
      `RookFolnerFast` radix-trie Følner certificate (`M = 68`, `scale = 305752`, `15` primes `≤ 47`
      including the necessary resonance-breaking prime `17`), extending the unbroken machine-checked
@@ -846,7 +846,7 @@ theorem yModK3_prime_step_dichotomy (p : Nat) (hp : 5 ≤ p)
     have hgp : Nat.gcd d p = p := Nat.gcd_eq_right hdvd
     exact yModK3_noncoprime_step_sharp_break p d hp hd (by omega)
 
-/-! ## Section 3. World-Record Exact Prime Rung: `lim SA_2(H_17(N)) / N = 3856 / 4129` -/
+/-! ## Section 3. Exact Prime Rung: `lim SA_2(H_17(N)) / N = 3856 / 4129` -/
 
 def primes_H17 : List Nat := [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
 def primes_H17_no17 : List Nat := [2, 3, 5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 47]
@@ -1362,7 +1362,7 @@ private theorem cost_H17_ok :
 private theorem primes_H17_ge2 : ∀ p ∈ primes_H17, 2 ≤ p := by
   intro p hp; simp only [primes_H17, List.mem_cons, List.not_mem_nil, or_false] at hp; omega
 
-/-- **WORLD-RECORD EXACT ZERO-GAP ROUND-2 LIMIT FOR `k = 17`:**
+/-- **EXACT ZERO-GAP ROUND-2 LIMIT FOR `k = 17`:**
     (1) Lower bound for every `N`: `SA_2(H_17(N)) / N ≥ 3856 / 4129` (Rook-Placement law);
     (2) Upper bound for every `m ≥ 1` and explicit `N ≥ N_0(m)`:
         `SA_2(H_17(N)) / N ≤ 3856 / 4129 + 1 / m`.

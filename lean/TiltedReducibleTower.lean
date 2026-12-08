@@ -13,7 +13,7 @@ import TiltedTowerShardHi5
 import TiltedTowerShardHi6
 
 /-!
-# Slope-Tilted Reducible Towers: Sharded Assembly & World-Record Continuous Spectral Enclosure
+# Slope-Tilted Reducible Towers: Sharded Assembly & Continuous Spectral Enclosure
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide`, strictly standard Lean 4.35.0
@@ -33,7 +33,7 @@ namespace TiltedReducibleTower
 
 open TiltedTowerCertData
 
-/-! ### Kernel-Verified World-Record Spectral Enclosures & Exponential Separation! -/
+/-! ### Kernel-Verified Spectral Enclosures & Exponential Separation! -/
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2000000 in
@@ -64,7 +64,7 @@ theorem specTilt_cert_ok : checkFullSpec specTilt 559323 1000000 559431 1000000 
     certifying `[554827 / 1000000, 55515 / 100000]`! -/
 theorem specER_cert_ok : checkFullSpec specER 554827 1000000 55515 100000 = true := by decide
 
-/-- **THEOREM 5.2 (`tilted_spectral_enclosure_continuous` — WORLD RECORD CONTINUOUS SPECTRAL ENCLOSURE):**
+/-- **THEOREM 5.2 (`tilted_spectral_enclosure_continuous` — CONTINUOUS SPECTRAL ENCLOSURE):**
     For EVERY rational `w ∈ [0, 3/4)` (both low zone `[0, 1/4]` and high zone `[1/4, 3/4]`) AND
     the volume component `f`, our slope-tilted operator `L_{7/5, 23/180}` satisfies:
       `0.559323 * u ≤ L_{7/5, 23/180}(u) ≤ 0.559431 * u`! -/
@@ -93,7 +93,7 @@ theorem er_spectral_upper_continuous :
   let h := checkFullSpec_sound specER_cert_ok
   ⟨fun w h0 h1 => (h.1 w h0 h1).2, fun w h0 h1 => (h.2.1 w h0 h1).2, h.2.2.2⟩
 
-/-- **THEOREM 5.4 (`tilted_strictly_beats_elsholtz_roth_2026` — MACHINE-CHECKED WORLD-RECORD SEPARATION):**
+/-- **THEOREM 5.4 (`tilted_strictly_beats_elsholtz_roth_2026` — MACHINE-CHECKED SEPARATION):**
     The continuous lower spectral bound `0.559323` of our slope-tilted tower (`α = 7/5, β = 23/180`)
     STRICTLY EXCEEDS the continuous upper spectral bound `0.55515` of Elsholtz–Roth's Nov 30, 2026
     unit-slope tower (`α = 1, β = 1/6`), giving a strict exponential growth advantage `> (1.00751)^d`! -/
@@ -108,7 +108,7 @@ theorem tilted_strictly_beats_elsholtz_roth_2026 :
     Exact rational Taylor inequality proving:
       `(1000000 / 559323)^2 < ∑_{k=0}^{12} (116206/100000)^k / k! < e^(1.16206)`
       AND `4 * (116206 / 100000) < (215598 / 100000)^2`,
-    which certifies `C' = 2 √(ln(r_∞^{-2})) < 2.15598` (shattering Elsholtz–Roth `2.17035`
+    which certifies `C' = 2 √(ln(r_∞^{-2})) < 2.15598` (improving on Elsholtz–Roth `2.17035`
     and 555tery's Lean-checked `2.219010`)! -/
 theorem behrend_constant_nat_lt_2_15598 :
     ((1000000 / 559323 : Rat) * (1000000 / 559323 : Rat)) < expTaylor (116206 / 100000) 12 ∧

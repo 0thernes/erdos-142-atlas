@@ -34,7 +34,7 @@ axioms (`[propext, Classical.choice, Quot.sound]`).
 All 3-species definitions and soundness theorems live in `MultiSpeciesTheory.lean` (re-exported in
 `namespace MultiSpeciesReducibleTower`), while all `2,106` exact quadratic Bernstein subcells across
 operators `(B, G, F)` are verified across 23 low-RAM shards (`MultiSpeciesShard{B,G,F}{Lo,Hi}*`)
-and joined via zero-axiom `checkPairs_slice_join` so the world-record tower compiles live inside
+and joined via zero-axiom `checkPairs_slice_join` so the tower compiles live inside
 standard 16 GiB GitHub Actions CI runners with zero changes to any theorem statement.
 -/
 
@@ -110,7 +110,7 @@ theorem specMS_vol_ok :
     msLamQ * msFPref.getD (3 * msK) 0 ≤ msLamHiP * (msFi * ((8 * msK : Nat) : Int)) := by
   decide
 
-/-- **THEOREM 3.1 (`multispecies_spectral_enclosure_continuous` — ALL-TIME WORLD-RECORD SPECTRAL ENCLOSURE):**
+/-- **THEOREM 3.1 (`multispecies_spectral_enclosure_continuous` — SPECTRAL ENCLOSURE):**
     For EVERY rational `w ∈ [0, 3/4)` AND the free-volume scalar `msFi`, our 3-species coupled
     operator `(L_B(b, v_F), L_G(b, v_F), L_F(g, v_F), vol(f))` satisfies:
       `0.559472 * u ≤ M_{3-sp}(u) ≤ 0.559714 * u`! -/
@@ -183,13 +183,13 @@ theorem multispecies_strictly_beats_single_species_v022 :
     (100778 / 100000 : Rat) * (55515 / 100000 : Rat) < (559472 / 1000000 : Rat) := by
   grind
 
-/-! ## Section 4. All-Time World-Record Behrend Exponents (`C < 2.58900`, `C' < 2.15549`) -/
+/-! ## Section 4. Behrend Exponents (`C < 2.58900`, `C' < 2.15549`) -/
 
 /-- **THEOREM 4.1 (`multispecies_behrend_nat_lt_2_15549`):**
     Proves via exact rational Taylor partial sum `expTaylor (1161525/1000000) 14`:
       `(1000000 / 559472)^2 < expTaylor (1161525 / 1000000) 14 < e^{1.161525}`
       AND `4 * (1161525 / 1000000) < (215549 / 100000)^2`,
-    certifying **`C' = 2 √(ln(r_∞^{-2})) < 2.15549`** (first ever below `2.15550`, beating
+    certifying **`C' = 2 √(ln(r_∞^{-2})) < 2.15549`** (conditional on the unformalized tower-to-r_3 transfer, see BEHREND_TRANSFER_STATEMENT_FIDELITY.md; unrefereed; beating
     v0.22.0 `2.15598`, Elsholtz–Roth `2.17035`, and 555tery `2.219010`)! -/
 theorem multispecies_behrend_nat_lt_2_15549 :
     ((1000000 / 559472 : Rat) * (1000000 / 559472 : Rat)) < expTaylor (1161525 / 1000000) 14 ∧

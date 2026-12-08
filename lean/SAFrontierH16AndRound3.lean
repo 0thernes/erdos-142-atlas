@@ -3,7 +3,7 @@ import RookFolnerFast
 import RookFolnerFastAnyR
 
 /-!
-# World-Record Exact Round-2 Sherali–Adams Limit `SA_2(H_16) = 3165/3406`,
+# Exact Round-2 Sherali–Adams Limit `SA_2(H_16) = 3165/3406`,
   First Machine-Checked Round-3 Separations `SA_3(H_7) < SA_2(H_7)` and `SA_3(H_8) < SA_2(H_8)`,
   and Sub-`7/20` Round-5 `SA_5(H_3) ≤ 426956/1221073` (`SAFrontierH16AndRound3`)
 
@@ -564,7 +564,7 @@ private theorem cost_H16_ok :
 private theorem primes_H16_ge2 : ∀ p ∈ primes_H16, 2 ≤ p := by
   intro p hp; simp only [primes_H16, List.mem_cons, List.not_mem_nil, or_false] at hp; omega
 
-/-- **THEOREM 1 (WORLD-RECORD EXACT ZERO-GAP ROUND-2 LIMIT `lim SA_2(H_16(N)) / N = 3165 / 3406`):** -/
+/-- **THEOREM 1 (EXACT ZERO-GAP ROUND-2 LIMIT `lim SA_2(H_16(N)) / N = 3165 / 3406`):** -/
 theorem sa2_H16_exact_limit_3165_over_3406 :
     (∀ N : Nat, SARoundSymFeasible 16 2 N 3406 (rookY 16 2) ∧
       sumR N (fun i => rookY 16 2 [i]) = (3165 : Int) * (N : Int)) ∧

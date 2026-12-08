@@ -1,6 +1,6 @@
 """Permanent regression tests guarding the v0.23.0 Critical-Diagonal Lasserre,
 Universal 2D-Plane Rook-Duality, Mod-7 Equianharmonic SA_2 / Round-5 SA_5 Closure,
-and M_BF(5) <= 34 World-Record Chain:
+and M_BF(5) <= 34 Chain:
 - All 4 zero-Mathlib Lean 4.35.0 source files (0 sorry, 0 admit, 0 native_decide, 0 custom axioms, A24 < 5 MiB)
 - lakefile.toml registration of all 4 modules and 27 audited theorems in VerifyV023CriticalDualityAxioms.lean
 - Standalone zero-import Palomar package lean/palomar_v023_critical_duality/ (Challenge.lean has 0 imports)

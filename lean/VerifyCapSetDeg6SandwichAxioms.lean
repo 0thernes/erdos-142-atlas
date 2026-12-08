@@ -40,7 +40,7 @@ Synthesizes and audits every headline theorem across all 4 links:
   for every odd `k = 2m + 1`), satisfies every lifted `SA_2` `k`-AP constraint on every
   coprime-step progression `gcd(d, k) = 1` across all of `Nat` with no window bound `M`, and
   breaks sharply on every non-coprime step `gcd(d, k) > 1` with slack `-(k - 2) < 0`.
-  (4B) World-record exact prime rung `lim SA_2(H_17(N))/N = 3856/4129` extending the unbroken
+  (4B) exact prime rung `lim SA_2(H_17(N))/N = 3856/4129` extending the unbroken
   exact `SA_2` Rook-Duality ladder to 15 consecutive rungs `3 <= k <= 17`, with 3 live negative
   tamper controls (including omission of the necessary prime `17`).
 -/

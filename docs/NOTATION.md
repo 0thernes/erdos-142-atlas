@@ -26,7 +26,7 @@ paragraph. Same for `β_3` / `β₃`.
 - A row that says **first / new / novel / record / extends** must cite prior art
   (OEIS A-number, arXiv id, RZ 2009) or say **priority: unverified**. The novelty
   gate enforces this.
-- Prefer **“new as far as we can tell”** to **“world record”** unless a search log is
+- Prefer **“new as far as we can tell”** to **“atlas record (unrefereed)”** unless a search log is
   cited.
 - A finite computation is not an asymptotic. Say **“finite”**, **“for `D ≤ 84`”**,
   or **“at `N = 17`”**; never let a finite range imply a limit.

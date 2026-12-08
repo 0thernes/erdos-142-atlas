@@ -18,7 +18,7 @@ in `[propext, Quot.sound]`) Lean 4.35.0 formalization.
    `lim_{N -> inf} SA_2(H_11(N)) / N = 910 / 1021`.
 
 2. **`sa2_H14_exact_limit_2041_over_2224`**:
-   NEW WORLD-RECORD highest exact zero-gap `SA_2` asymptotic limit on `[N]`
+   NEW highest exact zero-gap `SA_2` asymptotic limit on `[N]`
    via an ultra-sparse `60`-template certificate at `M = 26`:
    `lim_{N -> inf} SA_2(H_14(N)) / N = 2041 / 2224`.
 
@@ -173,7 +173,7 @@ theorem sa2_H11_exact_limit_910_over_1021 :
       rw [← Int.mul_assoc, ← Int.mul_assoc, h1]
     rw [hL, hR]; exact hup
 
-/-! ## Section 2. New World-Record Exact Zero-Gap Limit `lim SA_2(H_14(N)) / N = 2041 / 2224` -/
+/-! ## Section 2. New Exact Zero-Gap Limit `lim SA_2(H_14(N)) / N = 2041 / 2224` -/
 
 def templates_SA2_H14_exact : List SATemplate := [
   { w := 288, a0 := 0, d0 := 1, I := [0, 7], J := [] },
@@ -244,7 +244,7 @@ private theorem hchk_SA2_H14 :
       (normalizeTerms false (expandTemplates 14 templates_SA2_H14_exact)) = some 1428243 := by decide
 private theorem hE_SA2_H14 : absSumCoeffs (expandTemplates 14 templates_SA2_H14_exact) * 26 = 108562896 := by decide
 
-/-- **THEOREM 2 (NEW WORLD-RECORD EXACT ZERO-GAP LIMIT `lim SA_2(H_14(N)) / N = 2041 / 2224`)**:
+/-- **THEOREM 2 (NEW EXACT ZERO-GAP LIMIT `lim SA_2(H_14(N)) / N = 2041 / 2224`)**:
     Strictly surpasses `H_12` (`1221/1354`) as the highest exact zero-gap `SA_2` asymptotic limit
     on `[N]` proved in any proof assistant! -/
 theorem sa2_H14_exact_limit_2041_over_2224 :

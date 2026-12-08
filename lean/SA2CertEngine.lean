@@ -13,7 +13,7 @@ kernel (`decide +kernel`, zero `sorry`, zero `native_decide`, zero `Classical.ch
 
 Used by `SA2CertsKernel.lean` to move **P1 Theorem 5.13 (`T5.13`)** from `partial` to
 unconditionally **`proved`** (all 12 block-cover certificates `N ∈ {10, 12, 17..26}`
-plus the new `N = 40` world-record limiting density `94,340,413 / 200,000,000 = 0.471702065`).
+plus the new `N = 40` limiting density `94,340,413 / 200,000,000 = 0.471702065`).
 -/
 
 namespace SA2CertEngine

@@ -17,7 +17,7 @@ Polyglot multi-kernel verification suite backing the 4-link frontier chain forma
    $$\alpha_3(\mathbb{F}_3^3) = 9 \le L_3^{\mathrm{SF}}(H_3(\mathbb{F}_3^3)) \le \frac{91}{10} < 10 < \frac{52}{5} \le L_2^+(H_3(\mathbb{F}_3^3))$$
    via an unconstrained Degree-6 dual (zero nonnegativity assumptions) and a literal zero-symmetry 379-row Order-2 PSD moment matrix.
 4. **Link 4 (`SA2PrimeResonanceAllOddP`):**
-   Universal infinite-window coprime-step Sherali–Adams Round-2 no-go theorem ($\forall k \ge 5$) with odd unit-determinant convergent law ($p_m R_D - q_m R_N = +1$) and sharp non-coprime break $-(k - 2) < 0$, paired with world-record exact prime rung $\lim \mathrm{SA}_2(H_{17}(N))/N = 3856 / 4129$ (extending the unbroken machine-checked exact $\mathrm{SA}_2$ Rook-Duality ladder across 15 consecutive rungs $3 \le k \le 17$).
+   Universal infinite-window coprime-step Sherali–Adams Round-2 no-go theorem ($\forall k \ge 5$) with odd unit-determinant convergent law ($p_m R_D - q_m R_N = +1$) and sharp non-coprime break $-(k - 2) < 0$, paired with exact prime rung $\lim \mathrm{SA}_2(H_{17}(N))/N = 3856 / 4129$ (extending the unbroken machine-checked exact $\mathrm{SA}_2$ Rook-Duality ladder across 15 consecutive rungs $3 \le k \le 17$).
 
 ## Verification Commands
 

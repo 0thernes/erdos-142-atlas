@@ -3,7 +3,7 @@ import TiltedTowerTheory
 import MultiSpeciesCertData
 
 /-!
-# Decoupled Multi-Species Slope-Tilted Reducible Towers: New All-Time World Record for
+# Decoupled Multi-Species Slope-Tilted Reducible Towers: New for
   `r_3((Z/mZ)^n)`, `r_3(F_p^n)`, and `r_3(N)` (`C < 2.58900`, `C' < 2.15549`)
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
@@ -39,8 +39,8 @@ axioms (`[propext, Classical.choice, Quot.sound]`).
    Certifies `0.55515 < 0.559431 < 0.559472` (strictly exceeding BOTH Elsholtz–Roth's continuous
    upper ceiling by `> 1.00778^d` AND v0.22.0's single-species continuous upper ceiling `0.559431`!).
 5. `multispecies_behrend_base2_lt_2_58900` & `multispecies_behrend_nat_lt_2_15549`:
-   Certifies the new all-time world-record Behrend exponents **`C < 2.58900`** (first ever below
-   `2.58900`) and **`C' < 2.15549`** (first ever below `2.15550`)!
+   Certifies the new Behrend exponents **`C < 2.58900`** (below
+   `2.58900`) and **`C' < 2.15549`** (conditional on the unformalized transfer; unrefereed)!
 6. Negative sharpness controls (`multispecies_sharpness_fails_559500`, `multispecies_sharpness_fails_560000`).
 -/
 
@@ -920,7 +920,7 @@ theorem checkCoupledOp_sound {sIn sOut : TowerCertSpec} {lamLoP lamLoQ lamHiP la
       rcases hcov with ⟨p0, p1, hchk, hp0, hp1⟩
       exact checkCoupledHiSubcell_sound hK hD haD hbD hKeq hDeq haDeq hbDiv hQ1 hQ2 hpref0 hpref_step hchk hp0 hp1
 
-/-! ## Section 3. Kernel-Checked 3-Species Spectral Enclosure (`[0.559472, 0.559714]`) & World-Record Separation -/
+/-! ## Section 3. Kernel-Checked 3-Species Spectral Enclosure (`[0.559472, 0.559714]`) & Separation -/
 
 /-- Operator B (`B_d ↦ B_{d+1}`, `α = 23/16, β = 1/8`). -/
 def specMS_B : TowerCertSpec :=

@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 290 rows
+## bound - 295 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -210,7 +210,11 @@ side by side instead of one being merged away.
 | FV22B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3H4LinearBarrier.lean; lean/VerifyFrontierV21Axioms.lean; lab/frontier_v21_chain/results/six_kernel_frontier_v21_receipt.json; lab/frontier_v21_chain/palomar/; papers/journal/paper9-capset-sos-and-h4-barrier/dist/Donahue_2026_capset_sos_and_h4_barrier.pdf; D6B1; priority: unverified |
 | HB14B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre2LocalizingCapSet.lean; lean/Lasserre2LocalizingH3.lean; lean/VerifyHierarchyBoundariesAxioms.lean; lab/hierarchy_boundaries/receipts/six_kernel_hierarchy_boundaries_receipt.json; lab/hierarchy_boundaries/receipts/cpp20_hierarchy_chain_receipt.txt; doi:10.1137/S1052623400366802; doi:10.4007/annals.2017.185.1.8; TL26B2; priority: unverified |
 | HB14B3 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3LocalizingH4.lean; lean/VerifyHierarchyBoundariesAxioms.lean; lab/hierarchy_boundaries/receipts/six_kernel_hierarchy_boundaries_receipt.json; lab/hierarchy_boundaries/receipts/cpp20_hierarchy_chain_receipt.txt; doi:10.1137/S1052623400366802; D6B1; TL26B2; priority: unverified |
-| MS23B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/MultiSpeciesReducibleTower.lean; lean/MultiSpeciesCertData.lean; lean/VerifyV023UnifiedAxioms.lean; lean/palomar_multispecies_chain/six_kernel_receipt.txt; lab/v023_multispecies_chain/receipts/six_kernel_v023_receipt.txt; papers/journal/paper15-multispecies-towers-and-subkrawtchouk-sos/dist/Donahue_2026_multispecies_towers_and_subkrawtchouk_sos.pdf; arXiv:2611.40206v1; TL26B1; priority: unverified |
+| LAV4A | lower |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: https://teorth.github.io/optimizationproblems/constants/4a.html; github.com/alexanderlvdi/capset-lower-bound- @ aa3817c; not replayed here |
+| LAV4C | lower |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: https://teorth.github.io/optimizationproblems/constants/4c.html; github.com/alexanderlvdi/baku-verified-results @ c46e51b (17-behrend-apex-notch-25857); not replayed here |
+| LIN4A | lower |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: https://teorth.github.io/optimizationproblems/constants/4a.html; teorth/optimizationproblems PR #525; github.com/Jacklinge12/capset-capacity-bound @ 9e6632a; not replayed here |
+| LU4A | lower |  | paper-only | paper-only | BOUND_ZOO.csv | check the paper's argument and identify the first lemma still needing a formal proof. Source: arXiv:2611.30110v1 abstract (read 2026-12-07) |
+| MS23B1 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: lean/MultiSpeciesReducibleTower.lean; lean/MultiSpeciesCertData.lean; lean/VerifyV023UnifiedAxioms.lean; lean/palomar_multispecies_chain/six_kernel_receipt.txt; lab/v023_multispecies_chain/receipts/six_kernel_v023_receipt.txt; papers/journal/paper15-multispecies-towers-and-subkrawtchouk-sos/dist/Donahue_2026_multispecies_towers_and_subkrawtchouk_sos.pdf; arXiv:2611.40206v1; TL26B1; priority: unverified |
 | MS23B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SubKrawtchoukUniversalLoc.lean; lean/SubKrawtchoukCapAndH3Loc.lean; lean/SubKrawtchoukH4Loc.lean; lean/VerifyV023UnifiedAxioms.lean; lab/v023_multispecies_chain/receipts/six_kernel_v023_receipt.txt; lab/v023_multispecies_chain/receipts/rust_v023_receipt.txt; doi:10.1137/S1052623400366802; TL26B2; priority: unverified |
 | NTB02 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
 | NTB04 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 and 2.2 |
@@ -221,7 +225,8 @@ side by side instead of one being merged away.
 | OC23B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SliceRankObstruction.lean; lean/palomar_obstruction_chain/; lab/obstruction_chain_engine/receipts/five_kernel_obstruction_chain_receipt.txt; lab/obstruction_chain_engine/verify_obstruction_chain.rs; arXiv:2609.27044v1 (S63); doi:10.4007/annals.2017.185.1.8; priority: unverified |
 | STR01 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0, record and title read 2026-12-01); github.com/dhrstrijker/erdos-142-d4-block |
 | STR02 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0); same volume as STR01 |
-| TL26B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/TiltedReducibleTower.lean; lean/TiltedTowerCertData.lean; lean/VerifyV022UnifiedAxioms.lean; lean/palomar_tilted_unified/six_kernel_receipt.txt; lab/v022_unified_chain/receipts/six_kernel_v022_receipt.txt; papers/journal/paper12-tilted-towers-and-unified-frontiers/dist/Donahue_2026_tilted_towers_and_unified_frontiers.pdf; arXiv:2611.40206v1; ERB01; priority: unverified |
+| TL26B1 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: lean/TiltedReducibleTower.lean; lean/TiltedTowerCertData.lean; lean/VerifyV022UnifiedAxioms.lean; lean/palomar_tilted_unified/six_kernel_receipt.txt; lab/v022_unified_chain/receipts/six_kernel_v022_receipt.txt; papers/journal/paper12-tilted-towers-and-unified-frontiers/dist/Donahue_2026_tilted_towers_and_unified_frontiers.pdf; arXiv:2611.40206v1; ERB01; priority: unverified |
+| VH4C | lower |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: https://teorth.github.io/optimizationproblems/constants/4c.html; github.com/mvanhorn/beat-alphaevolve; not replayed here |
 | AG26B1 | lower and exact-threshold |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/AllKReducibleTowers.lean; lean/VerifyAG26UnifiedAxioms.lean; lean/palomar_ag26_universal/six_kernel_receipt.txt; lab/ag26_universal_chain/receipts/six_kernel_ag26_receipt.txt; papers/journal/paper18-allk-towers-abelian-sos-sa-cutoffs/dist/Donahue_2026_allk_towers_abelian_sos_sa_cutoffs.pdf; arXiv:2611.40206v1; TL26B1; priority: unverified |
 | TL26B2 | lower and exact-threshold |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LasserreLocalizingExact.lean; lean/KrawtchoukLocalizingHypergraphs.lean; lean/VerifyV022UnifiedAxioms.lean; lab/v022_unified_chain/receipts/six_kernel_v022_receipt.txt; lab/v022_unified_chain/receipts/rust_v022_receipt.txt; doi:10.1137/S1052623400366802; priority: unverified |
 | AG22V2B3 | lower and separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LasserreSzemerediBarrier.lean; lean/Lasserre2SharpTenth.lean; lean/KaringulaLovettSliceRank.lean; lean/SabatiniBaerTransfer.lean; lean/CsajbokNagyCyclicSat.lean; lean/VerifyChainV22Axioms.lean; lab/out/v22_six_kernel_receipt.txt; arXiv:2609.27044v1; arXiv:2611.14464v1; arXiv:2606.30186v1; doi:10.1137/S1052623400366802; priority: unverified |
@@ -284,7 +289,7 @@ side by side instead of one being merged away.
 | AGRB1 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json; lab/atlas_review_20261130/SA_BLOCKS.md |
 | AML2B | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_multilag/local_result.json; lab/astra_multilag/README.md |
 | B001 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2603.27045v3 Thm 1.4 |
-| B002 | upper |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: Zenodo 24643030 |
+| B002 | upper |  | retracted | retracted | BOUND_ZOO.csv | keep the row only as a withdrawn record; do not cite it as a bound. Source: Zenodo 24643030 (tombstone) |
 | B003 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2309.02353 |
 | B004 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2302.05537 |
 | B005 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: arXiv 2007.03528 |
@@ -901,7 +906,7 @@ side by side instead of one being merged away.
 | CD22F3 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Determine whether lim SA_3(H_3(N))/N = 8/21 holds with zero gap on intervals as it does on Z_11 and Z_13. |
 | CD22F4 | gap | Games | fixed | proof-checked | FINDINGS.tsv | Extend unconditional kernel-verified Avoider–Enforcer thresholds to k = 5. |
 | CD23F1 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Determine whether L_3(H_3(F_3^n)) lifts past Ellenberg–Gijswijt's 2.756^n to Ω(3^n) or certifies an upper bound strictly below 3^n. |
-| CD23F2 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Close prime k = 13 (SA_2(H_13) = 1596/1751) at resonance-breaking span M = 39 = 3·13 and develop an all-k Følner dual on [N]. |
+| CD23F2 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Close prime k = 13 (SA_2(H_13) = 1596/1753) at resonance-breaking span M = 39 = 3·13 and develop an all-k Følner dual on [N]. |
 | CD23F3 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Extend symbolic all-k non-symmetric exact SA_r duals to K_{k+r}^(k) and cyclic prime moduli p = k + r for r ≥ 3. |
 | CD26F1 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Determine whether the sub-critical diagonal r = k (e.g. L_3(H_3(N)) or L_3(H_3(F_3^n))) decays sublinearly or retains linear density. |
 | CD26F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Resolve whether higher-degree SoS L_3(H_3(F_p^n)) captures polynomial-method exponential decay for primes p ≥ 5. |
@@ -4615,14 +4620,14 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 987 |
+| keep | 988 |
 | close | 744 |
-| replay | 373 |
+| replay | 371 |
 | other | 362 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
-| check | 195 |
+| check | 199 |
 | address | 152 |
 | prove | 92 |
 | reduce | 75 |
@@ -4636,8 +4641,8 @@ Colliding identifiers: **118**.
 | record | 22 |
 | review | 20 |
 | reconcile | 19 |
+| re-derive | 17 |
 | retain | 17 |
-| re-derive | 15 |
 | state | 15 |
 | use | 15 |
 | run | 13 |
@@ -4682,5 +4687,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4368**.
+Total rows with a stated lean will: **4373**.
 

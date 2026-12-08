@@ -7,7 +7,7 @@ Parameters: B=(23/16, 1/8), G=(7/5, 27/200), F=(6/5, 27/200), K=120,
 DB=11040, DG=16800, DF=14400, total subcells=2106.
 Certified continuous spectral enclosure: [559472/1000000, 559900/1000000]
 Strictly beats Elsholtz-Roth (<= 0.55515) AND v0.22.0 single-species (<= 0.559431),
-achieving Behrend exponents C < 2.58900 (2.588995) and C' < 2.15549 (2.155480).
+achieving Behrend exponents C < 2.58900 (2.588995) and C' < 2.15549 (2.155480), conditional on the unformalized tower-to-r_3 transfer.
 -/
 
 set_option autoImplicit false

@@ -14,7 +14,7 @@ python -B -m unittest lab/tests/test_journal_papers.py lab/tests/test_v023_multi
 
 ## Primary Lean 4.35.0 Artifacts (`53/53` Standard-Axiom Theorems, 6/6 Kernels)
 
-- `lean/MultiSpeciesCertData.lean`, `lean/MultiSpeciesReducibleTower.lean` — 3-species decoupled tilted tower `(B_d, G_d, F_d)` (`0.559472 <= r_inf <= 0.559714`, `c = 0.559472`, `C < 2.58900`, `C' < 2.15549`)
+- `lean/MultiSpeciesCertData.lean`, `lean/MultiSpeciesReducibleTower.lean` — 3-species decoupled tilted tower `(B_d, G_d, F_d)` (`0.559472 <= r_inf <= 0.559714`, `c = 0.559472`, `C < 2.58900`, `C' < 2.15549` conditional on the unformalized transfer, unrefereed)
 - `lean/SubKrawtchoukCapAndH3Loc.lean` — `L_2^{loc+}(Cap(F_3^n)) >= 3^{n-1}` and `L_2^{loc+}(H_3(N)) >= N/10`
 - `lean/SubKrawtchoukUniversalLoc.lean` — universal all-order `L_t^{loc+}(E)` for every `t >= 2`, `k >= t + 2` (`L_3^{loc+}(H_5)`, `L_4^{loc+}(H_6)`, `L_5^{loc+}(H_7)`)
 - `lean/SubKrawtchoukH4Loc.lean` — critical-diagonal degree-6 `L_3^{loc+}(H_4(N)) >= N/17`

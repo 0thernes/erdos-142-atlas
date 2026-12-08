@@ -22,7 +22,7 @@ Audits every headline theorem across all 5 modules of the 4-Link Chain:
 - **Link 2B (`Lasserre2LocalizingH3`):** full hyperedge-localizing Order-2 nonnegative
   Lasserre interval barrier `L_2^{loc+}(H_3(N)) ≥ N / 10` (`∀ N : Nat`, `k = 3 < 2t = 4`).
 - **Link 3 (`Lasserre3LocalizingH4`):** full hyperedge-localizing Order-3 (Degree-6 SoS)
-  interval barrier `L_3^{loc+}(H_4(N)) ≥ N / 17` (`∀ N : Nat`, shattering `k ≥ 2t = 6` by 2 steps!).
+  interval barrier `L_3^{loc+}(H_4(N)) ≥ N / 17` (`∀ N : Nat`, improving on `k ≥ 2t = 6` by 2 steps!).
 - **Link 4 (`Q8ExactThresholdCert`):** exact zero-float closure of Open Question Q8 on ALL
   intervals `1 ≤ N ≤ 50`, pinning down the exact first Order-2 floor-failure threshold `N_0 = 50`
   simultaneously for `L_2` and `L_2^+`, plus exact integer Gershgorin PD, congruence lifting,

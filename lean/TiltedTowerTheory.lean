@@ -610,7 +610,7 @@ theorem tilted_block_induction {d : Nat} {B : Torus (d + 1) → Prop} {F : Torus
     simp only [hw_lt, ↓reduceIte] at hzone
     exact hzone.1
 
-/-! ### Base Blocks `F_1`, `E(γ)` and the World-Record Tilted Tower `T_d` (`∀ d ≥ 2`) -/
+/-! ### Base Blocks `F_1`, `E(γ)` and the Tilted Tower `T_d` (`∀ d ≥ 2`) -/
 
 /-- `F_1 = { u ∈ [0, 1) : ⟨u⟩ < 1/4 }` in dimension 1. -/
 def F1Set : Torus 1 → Prop :=
@@ -702,7 +702,7 @@ theorem EBlock_isBlock {γ : Rat} (_hγ1 : 1 / 4 ≤ γ) (_hγ2 : γ ≤ 1 / 2) 
     rw [ite_eq_left hzs.2.2.2.2, ite_eq_left hys.2.2.2.2] at hzm
     apply hxz; funext i; have hi : i = 0 := Fin.ext (by omega); subst hi; grind
 
-/-- **THE WORLD-RECORD SLOPE-TILTED TOWER (`α = 7/5, β = 23/180`):**
+/-- **THE SLOPE-TILTED TOWER (`α = 7/5, β = 23/180`):**
     `T_2 = E(2/5)`, `T_3 = T_2^+(F_1, 7/5, 23/180)`, `T_4 = T_3^+(E(5/12), 7/5, 23/180)`,
     and `T_{d+1} = T_d^+(T_{d-1}, 7/5, 23/180)` for all `d ≥ 4`! -/
 def tiltedAlpha : Rat := 7 / 5
@@ -716,7 +716,7 @@ def tiltedTower : (n : Nat) → Torus (n + 2) → Prop
   | n + 3 => tiltedLift (tiltedTower (n + 2)) (tiltedTower (n + 1)) tiltedAlpha tiltedBeta
 
 /-- **THEOREM 2.2 (`tilted_tower_all_floors_are_blocks`):**
-    Every floor `T_{n+2}` (`n : Nat`, dimension `d = n + 2 ≥ 2`) of our world-record
+    Every floor `T_{n+2}` (`n : Nat`, dimension `d = n + 2 ≥ 2`) of our 
     slope-tilted tower (`α = 7/5, β = 23/180`) is a non-mid-point reducible block! -/
 theorem tilted_tower_all_floors_are_blocks : ∀ n : Nat, IsBlock (n + 1) (tiltedTower n)
   | 0 => EBlock_isBlock (by grind) (by grind)
@@ -1043,7 +1043,7 @@ def tiltedLiftThinned {d : Nat} (B : Torus (d + 1) → Prop) (F : Torus d → Pr
     then for EVERY slope `α ≥ 0, β ≥ 0` (`α / 4 + β ≤ 1 / 2`) and EVERY thinning `g > 0, η > 0`,
     `tiltedLiftThinned B F α β g η` carries an EXPLICIT bounded rational potential!
     Consequently, Behrend's integer construction (`r_3(N)`) transfers to EVERY floor of our
-    world-record slope-tilted tower with ZERO loss! -/
+     slope-tilted tower with ZERO loss! -/
 theorem tilted_potential_preservation {d : Nat} {B : Torus (d + 1) → Prop} {F : Torus d → Prop}
     {α β g η M_B M_F : Rat} {fB : Torus (d + 1) → Rat} {fF : Torus d → Rat}
     (hB : IsBlock d B) (hF : IsReducible F)
@@ -1669,7 +1669,7 @@ theorem tower_upper_ceiling_quad {a s : Nat → Rat} {D lam : Rat}
 theorem tower_ceiling_68302 : (68302 / 100000 : Rat) / 2 + 1 / 8 ≤ (68302 / 100000 : Rat) * (68302 / 100000) := by
   grind
 
-/-! ## Section 5. Continuous Piecewise-Linear Bernstein Spectral Certificate & World-Record Separation -/
+/-! ## Section 5. Continuous Piecewise-Linear Bernstein Spectral Certificate & Separation -/
 
 /-- **THEOREM 5.1 (`quad_nonneg_of_bernstein` — Exact Continuous Quadratic Bernstein Criterion):**
     For ANY quadratic polynomial `P(w) = c2 * w^2 + c1 * w + c0` on a rational interval `[w0, w1]`
@@ -3252,7 +3252,7 @@ theorem powSqFuel_eq : ∀ (fuel a n : Nat), n < 2 ^ fuel → powSqFuel fuel a n
 /-- **THEOREM 5.5 (`behrend_constant_base2_lt_2_58960`):**
     Exact integer power inequality proving:
       `(1000000 / 559323)^2 < 2^(3353 / 2000)` AND `4 * (3353 / 2000) < (258960 / 100000)^2`,
-    which certifies `C = 2 √(log_2(r_∞^{-2})) < 2.58960` (shattering Elsholtz–Roth `2.60685`)! -/
+    which certifies `C = 2 √(log_2(r_∞^{-2})) < 2.58960` (improving on Elsholtz–Roth `2.60685`)! -/
 theorem behrend_constant_base2_lt_2_58960 :
     ((1000000 : Nat) ^ 2) ^ 2000 < ((559323 : Nat) ^ 2) ^ 2000 * 2 ^ 3353 ∧
     (4 : Rat) * (3353 / 2000 : Rat) < (258960 / 100000 : Rat) * (258960 / 100000 : Rat) := by

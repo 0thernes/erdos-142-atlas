@@ -13,7 +13,7 @@
          `910 / 1021 <= liminf SA_2(H_11(N)) / N <= limsup SA_2(H_11(N)) / N <= 41 / 46`
        (window width `1 / 46966 ~ 0.0000213`, 99.98% tight!).
     3. `sa2_H12_exact_limit_1221_over_1354`:
-       NEW WORLD-RECORD highest exact zero-gap `SA_2` asymptotic limit:
+       NEW highest exact zero-gap `SA_2` asymptotic limit:
          `lim_{N -> inf} SA_2(H_12(N)) / N = 1221 / 1354` (matching `Rook(3, 11)`!).
     4. `sa3_H6_sharp_9061210_over_12349019`:
        NEW record Round-3 `H_6` upper bound `limsup SA_3(H_6(N)) / N <= 9061210 / 12349019` (`0.733759 < 3/4 < 105/136`),
@@ -222,7 +222,7 @@ theorem sa2_H11_tight_window_41_over_46 :
       rw [← Int.mul_assoc, ← Int.mul_assoc, h1]
     rw [hL, hR]; exact hup
 
-/-! ## Section 3. World-Record Exact Zero-Gap Limit `lim SA_2(H_12(N)) / N = 1221 / 1354` -/
+/-! ## Section 3. Exact Zero-Gap Limit `lim SA_2(H_12(N)) / N = 1221 / 1354` -/
 
 def templates_SA2_H12_exact : List SATemplate := [
   { w := 2233617, a0 := 0, d0 := 1, I := [0, 1], J := [] },
@@ -381,7 +381,7 @@ private theorem hchk_SA2_H12 :
       (normalizeTerms false (expandTemplates 12 templates_SA2_H12_exact)) = some 3522526532 := by decide
 private theorem hE_SA2_H12 : absSumCoeffs (expandTemplates 12 templates_SA2_H12_exact) * 22 = 453365083556 := by decide
 
-/-- **THEOREM 4.3 (NEW WORLD-RECORD EXACT ZERO-GAP LIMIT `lim SA_2(H_12(N)) / N = 1221 / 1354`)**:
+/-- **THEOREM 4.3 (NEW EXACT ZERO-GAP LIMIT `lim SA_2(H_12(N)) / N = 1221 / 1354`)**:
     Matches `Rook(3, 11) = 1221 / 1354` with ZERO gap! -/
 theorem sa2_H12_exact_limit_1221_over_1354 :
     (∀ N : Nat, ∃ y, SARoundSymFeasible 12 2 N 1354 y ∧

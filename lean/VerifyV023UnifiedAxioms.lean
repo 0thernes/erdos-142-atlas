@@ -8,7 +8,7 @@ import FrontierV023Cert
 # VerifyV023UnifiedAxioms.lean — Standard-Axiom Audit for Erdős #142 Atlas v0.23.0 Five-Link Unified Chain
 
 Audits ALL 53 headline theorems across the five brand-new `v0.23.0` formalization tracks:
-  - Link 1 (`MultiSpeciesReducibleTower`): 15 theorems (world-record 3-species decoupled tilted tower
+  - Link 1 (`MultiSpeciesReducibleTower`): 15 theorems (3-species decoupled tilted tower
     `0.559472 ≤ r_∞ ≤ 0.559714`, beating Elsholtz-Roth `≤ 0.55515` AND v0.22.0 `≤ 0.559431`,
     Behrend `C < 2.58900`, `C' < 2.15549`, plus sharpness negative controls `0.559500`, `0.560000`).
   - Link 2A (`SubKrawtchoukCapAndH3Loc`): 7 theorems (`L_2^{loc+}(Cap(F_3^n)) ≥ 3^{n-1}` and
@@ -30,7 +30,7 @@ Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 SPDX-License-Identifier: Apache-2.0
 -/
 
--- Link 1: World-Record 3-Species Decoupled Slope-Tilted Reducible Tower (15 theorems)
+-- Link 1: 3-Species Decoupled Slope-Tilted Reducible Tower (15 theorems)
 #print axioms MultiSpeciesReducibleTower.msParams_valid
 #print axioms MultiSpeciesReducibleTower.multispecies_all_floors_are_blocks
 #print axioms MultiSpeciesReducibleTower.multispecies_potential_step

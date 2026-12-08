@@ -865,7 +865,7 @@ theorem beta_7_lower_D8_31_42 (n : Nat) :
   rw [hlen, hcnt] at hwb
   exact ⟨w, hwl, hwa, by omega⟩
 
-/-- **Certified Periodic Lower Bound Closing `β_9(9) = 50/63` (shattering `[29/37, 39/49]`!):**
+/-- **Certified Periodic Lower Bound Closing `β_9(9) = 50/63` (improving on `[29/37, 39/49]`!):**
     For EVERY `n : Nat`, there exists a `(9, 9)`-admissible word `w` of length `n` with
     `50 * n ≤ 63 * w.count true + 3150` (matching the Myhill–Nerode upper bound `50/63`!). -/
 theorem beta_9_lower_D9_50_63 (n : Nat) :

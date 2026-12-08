@@ -14,7 +14,7 @@ Audits `#print axioms` on ALL 25 headline theorems across our two zero-Mathlib `
   2. **Exact Zero-Gap `SA_2` Ladder Closure (`k = 11`, `k = 14`) & Universal All-`k` / Infinite
      Prime-Cyclic Non-Symmetric Exact Family (`SA2UniversalAndK11Exact` — 8 theorems):**
      - `lim SA_2(H_11(N)) / N = 910 / 1021` (closes sole gap in `k = 3..12`, `M = 33`, `74` templates)
-     - `lim SA_2(H_14(N)) / N = 2041 / 2224` (world-record highest exact `SA_2` limit on `[N]`, `M = 26`, `60` templates)
+     - `lim SA_2(H_14(N)) / N = 2041 / 2224` (highest exact `SA_2` limit on `[N]`, `M = 26`, `60` templates)
      - Universal all-`k` (`forall k >= 3`) non-symmetric exact `SA_2(K_{k+2}^{(k)}) / (k+2)`
      - Infinite prime-cyclic exact non-symmetric `SA_2(H_k(Z/(k+2)Z)) / (k+2)` family (standard axioms)
 
@@ -41,7 +41,7 @@ Every single audited theorem MUST depend exclusively on a subset of `[propext, C
 #print axioms Lasserre3CapSet.muCap3_line_zero
 #print axioms Lasserre3CapSet.muCap3_single
 
--- Link 2: Exact SA_2(H_11), World-Record SA_2(H_14), Universal K_{k+2}^{(k)}, Infinite Prime-Cyclic Family (`SA2UniversalAndK11Exact` — 8 theorems)
+-- Link 2: Exact SA_2(H_11), SA_2(H_14), Universal K_{k+2}^{(k)}, Infinite Prime-Cyclic Family (`SA2UniversalAndK11Exact` — 8 theorems)
 #print axioms SA2UniversalAndK11Exact.sa2_H11_exact_limit_910_over_1021
 #print axioms SA2UniversalAndK11Exact.sa2_H14_exact_limit_2041_over_2224
 #print axioms SA2UniversalAndK11Exact.indicator_SA2HyperFeasible

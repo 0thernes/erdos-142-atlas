@@ -1,5 +1,5 @@
 """Permanent regression tests guarding the v0.22.0 Seven-Link Frontier Chain,
-world-first k = 7 bounded-difference ladder (beta_7(1..48)), standalone zero-import
+first-reported k = 7 bounded-difference ladder (beta_7(1..48)), standalone zero-import
 root palomar-package/, 6-kernel verification receipts, and quarantined native
 Tsotchke v0.22.0 bridges."""
 

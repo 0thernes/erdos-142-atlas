@@ -1628,7 +1628,7 @@ theorem upper_Z4Pow5_488 : (Z4Pow 5).UpperBound 488 := by
         (fun c _ => by apply Classical.byContradiction; intro hgt; exact hex11 ⟨c, by omega⟩)
       rw [sumN_const, List.length_finRange] at hle; omega
 
-/-! ## Section 5. World-Record 428-Element `(Z/4Z)^5` Witness & Folded 7-Cube `□_7` Bounds -/
+/-! ## Section 5. 428-Element `(Z/4Z)^5` Witness & Folded 7-Cube `□_7` Bounds -/
 
 /-- Exact affine-subspace fiber specification `(φ1, φ2, φ3, b1)` for our 428-element
     4-AP-free witness in `(Z/4Z)^5` (`23 × 16 + 6 × 8 + 3 × 4 = 428`). -/
