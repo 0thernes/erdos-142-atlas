@@ -94,4 +94,36 @@ theorem ethin_pot_ineq : ∀ x y z : Torus 2, EThin x → EThin y → EThin z �
     obtain ⟨w1, hw1, rfl⟩ := cong_param a1 b1 c1 k1 <;>
     rcases hw0 with rfl | rfl | rfl <;> rcases hw1 with rfl | rfl | rfl <;> grind
 
+theorem sq_nonneg' (t : Rat) : 0 ≤ t * t := by
+  by_cases h : 0 ≤ t
+  · exact Rat.mul_nonneg h h
+  · have h' : 0 ≤ -t := by grind
+    have := Rat.mul_nonneg h' h'
+    grind
+
+/-- **THEOREM (`ethin_potential`, H-base for the thinned `E(2/5)` floor, unconditional).**
+    The explicit piecewise rational `ethinPot` is a bounded potential on `E_th` with `M = 5`. -/
+theorem ethin_potential : HasPotential 2 EThin 5 ethinPot := by
+  refine ⟨fun p hp => ?_, fun p hp => ?_, ethin_pot_ineq⟩
+  · rcases ethin_cases p hp with ⟨a1, a2, a3, a4, a5, e⟩ | ⟨a1, a2, a3, a4, a5, e⟩ |
+        ⟨a1, a2, a3, a4, a5, e⟩ <;> rw [e]
+    · have := Rat.mul_nonneg a3 a3; have := Rat.mul_nonneg a1 a1; grind
+    · have := sq_nonneg' (p 0 - 1 / 2); have := Rat.mul_nonneg a1 a1; grind
+    · have := sq_nonneg' (p 0 - 1 / 4); have := sq_nonneg' (p 1 - 101 / 240); grind
+  · rcases ethin_cases p hp with ⟨a1, a2, a3, a4, a5, e⟩ | ⟨a1, a2, a3, a4, a5, e⟩ |
+        ⟨a1, a2, a3, a4, a5, e⟩ <;> rw [e]
+    · have := Rat.mul_nonneg a3 (show 0 ≤ 1 / 5 - p 0 by grind)
+      have := Rat.mul_nonneg a1 (show 0 ≤ 1 / 4 - p 1 by grind); grind
+    · have := Rat.mul_nonneg (show 0 ≤ p 0 - 1 / 2 by grind) (show 0 ≤ 7 / 10 - p 0 by grind)
+      have := Rat.mul_nonneg a1 (show 0 ≤ 1 / 4 - p 1 by grind); grind
+    · have := Rat.mul_nonneg a4 (show 0 ≤ 1 / 2 - p 0 by grind)
+      have := Rat.mul_nonneg (show 0 ≤ p 1 - 3 / 10 by grind) (show 0 ≤ 3 / 4 - p 1 by grind); grind
+
+/-- `E_th ⊆ E(2/5)` is a block (sub-block of `EBlock_isBlock`). -/
+theorem ethin_isBlock : IsBlock 1 EThin := by
+  have hB := TiltedReducibleTower.EBlock_isBlock (γ := 2 / 5) (by grind) (by grind)
+  exact ⟨fun x hx => hB.in_torus x hx.1, fun x hx => hB.propL x hx.1,
+    TiltedReducibleTower.reducible_subset hB.propR (fun x hx => hx.1),
+    fun x y z hx hy hz => hB.propB x y z hx.1 hy.1 hz.1⟩
+
 end ThinnedTowerPotential
