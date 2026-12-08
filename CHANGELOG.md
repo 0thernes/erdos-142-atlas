@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Tower → r₃(N) transfer, finite and kernel-checked (zero-Mathlib, standard axioms only).** New modules `lean/BehrendDigitTransfer.lean` (no-carry base-(2m−1) digit embedding; `behrend_explicit_N`: `(2m−1)^n ≤ N → m^n ≤ (n(m−1)²+1)·r 3 N`), `lean/GreenWolfFiniteTransfer.lean` (finite Green–Wolf dilation: `q` prime, `N < q`, `D`-robust `S ⊆ (ℤ/qℤ)^n`, `N(2D−1)^n < q^n` ⇒ `N·|S| ≤ q^n·r 3 N`), `lean/PotentialWindowTransfer.lean` (potential windows ⇒ `N·|S| ≤ (K/W+1)·q^n·r 3 N`), `lean/BehrendTransferHypotheses.lean` (hypothesis shape `GridPotentialFamily`, conditional `tower_transfer_conditional`, unconditional Behrend instance), audit `lean/VerifyBehrendTransferAxioms.lean`, and `lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md`. Still open and stated as hypotheses, not proved: the lattice count and potential discretization of the multi-species tower floors, spectral enclosure → volume growth, and the n ≈ √(log N) optimization. `multispecies_behrend_nat_lt_2_15549` remains constant arithmetic only. Refs: Behrend 1946; Elsholtz–Hunter–Proske–Sauermann arXiv:2406.12290; Elsholtz–Roth arXiv:2611.40206v1 Prop. 6.2.
+
 - Ongoing external venue submissions (Palomar Registry, Zenodo/OSF DOI, Software Heritage snapshot, independent human replication) and open mathematical fronts (Erdős #142, lifting $L_3(H_3(\mathbb{F}_3^n))$ above Ellenberg–Gijswijt's $2.756^n$ or certifying an upper bound, linear vs. sublinear scaling of $L_3(H_3(N))$, $r_3(212) \in \{43, 44\}$, exact $\mathrm{SA}_2(H_{13})$ and $k \ge 15$ on $[N]$, exact values inside $[17/91, 5/26]$, $[21/55, 5/13]$, $[5/9, 11/19]$, $[13/20, 15/23]$, and exact $\alpha_4((\mathbb{Z}/4\mathbb{Z})^n)$ for intermediate $n \in \{5, 6, 7\}$).
 
 ## v0.23.0 (Edition 11.0) — 2026-12-07

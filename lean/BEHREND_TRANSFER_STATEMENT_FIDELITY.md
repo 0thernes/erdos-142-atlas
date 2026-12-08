@@ -1,0 +1,66 @@
+# STATEMENT_FIDELITY: tower → r₃(N) transfer (Behrend / Green–Wolf / potential windows)
+
+Modules: `BehrendDigitTransfer.lean`, `GreenWolfFiniteTransfer.lean`,
+`PotentialWindowTransfer.lean`, `BehrendTransferHypotheses.lean`; audit:
+`VerifyBehrendTransferAxioms.lean`. Zero-Mathlib, Lean `leanprover/lean4:v4.35.0`.
+No `sorry`, `admit`, `native_decide`, or new axioms. Every headline theorem reports
+`[propext, Classical.choice, Quot.sound]`.
+
+`r 3 N` is the atlas's exact extremal function `Erdos142Patched.r 3 N`: the largest
+duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
+
+## References
+- F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
+  progression*, Proc. Nat. Acad. Sci. USA 32 (1946), 331–332.
+- C. Elsholtz, Z. Hunter, L. Proske, L. Sauermann, *Improving Behrend's construction:
+  sets without arithmetic progressions in integers and over finite fields*,
+  arXiv:2406.12290 (2024). See Prop. 2.1 and the end of Section 3.
+- C. Elsholtz, A. Roth, *A tower of reducible sets and new lower bounds for three-term
+  progression-free sets in F_p^n and in the integers*, arXiv:2611.40206v1 (2026).
+  See Prop. 6.2 (transfer) and Thm. 1.2 (C′ < 2.17035).
+
+## Proved statements (kernel-checked)
+
+| Lean name | Statement (informal, faithful to the Lean) | Source step |
+|---|---|---|
+| `BehrendDigitTransfer.enc_mid_of_eq` | Digits `< m`, equal lengths: `enc(x)+enc(z) = 2 enc(y)` in base `2m−1` ⇒ coordinatewise `x_i+z_i = 2y_i` (no carries) | Behrend 1946 |
+| `BehrendDigitTransfer.digit_transfer` | A duplicate-free, coordinatewise-3-AP-free family of length-`n` digit vectors `< m` maps by `enc` to an admissible 3-AP-free subset of `[0,(2m−1)^n)` | Behrend 1946 |
+| `BehrendDigitTransfer.potential_digit_transfer` | With an integer potential `h ≤ K` strictly convex along exact midpoints: `|S| ≤ (K+1) · r 3 ((2m−1)^n)` | EHPS Prop. 2.1 (exact, no wrap) |
+| `BehrendDigitTransfer.behrend_explicit_N` | `1 ≤ m`, `(2m−1)^n ≤ N` ⇒ `m^n ≤ (n(m−1)² + 1) · r 3 N` | Behrend 1946, exact finite form |
+| `GreenWolfFiniteTransfer.green_wolf_finite_transfer` | `q` prime, `N < q`, `S ⊆ (ℤ/qℤ)^n` duplicate-free and `D`-robust (every mod-`q` 3-AP in `S` has `z−x` in the centred box `(−D,D)^n`), `N · #box < q^n` ⇒ `N·|S| ≤ q^n · r 3 N` | Green–Wolf dilation, ER Prop. 6.2 ¶2 |
+| `GreenWolfFiniteTransfer.box_count_le` | `#{v ∈ (ℤ/qℤ)^n : v ∈ (−D,D)^n} ≤ (2D−1)^n` for `D ≥ 1` | counting |
+| `GreenWolfFiniteTransfer.green_wolf_finite_transfer_explicit` | Same, with hypothesis `N(2D−1)^n < q^n` | — |
+| `GreenWolfFiniteTransfer.green_wolf_nonvacuous` | Instance `q=5,n=1,N=2,D=1`: `2 ≤ 5 · r 3 2` | NonVacuity |
+| `PotentialWindowTransfer.potential_window_robust` | Integer potential `h ≤ K` with `2h(y) + dsq(x,z) ≤ h(x)+h(z)+s` along mod-`q` 3-APs, `2W+s ≤ D²` ⇒ some window `{h/W = j}` keeps `≥ |S|/(K/W+1)` points and is `D`-robust | ER Prop. 6.2 ¶1 (windows of width δ²/2) |
+| `PotentialWindowTransfer.potential_green_wolf_transfer` | ⇒ `N·|S| ≤ (K/W+1) · (q^n · r 3 N)` | ER Prop. 6.2, finite form |
+| `BehrendTransferHypotheses.tower_transfer_conditional` | **Conditional on `GridPotentialFamily L K s`**: `N · L q n ≤ (K q n / W + 1)·(q^n · r 3 N)` | ER Prop. 6.2, finite form |
+| `BehrendTransferHypotheses.behrend_grid_family` | `GridPotentialFamily` holds unconditionally for the Behrend box family: `m=(q+1)/2`, `L = m^n`, `K = 2n(m−1)²`, `s = 0` | NonVacuity |
+| `BehrendTransferHypotheses.behrend_green_wolf_route` | Unconditional instance of the chain for the Behrend family | NonVacuity |
+
+## Stated hypotheses (NOT proved; never assumed as axioms)
+
+1. **(H-count / H-disc).** The multi-species tower floors `msTowerB/G/F n`
+   (`MultiSpeciesReducibleTower.lean`) with their rational potentials
+   (`multispecies_potential_step`, `HasPotential`) give grid families satisfying
+   `GridPotentialFamily L K s` with `L q n ≥ q^n · ρ^(n − o(n))` for `ρ = 0.559472`,
+   `K q n = O(n q²)`, and bounded slack `s`. This needs (a) a lattice-point count of the
+   floors at resolution `q` (a volume lower bound) and (b) rounding the rational
+   potentials to integers `h ≈ q² f(v/q)`, together with the k-fold product step.
+   Neither (a) nor (b) is formalized.
+2. **(H-spec).** The spectral enclosure certified in `MultiSpeciesReducibleTower`
+   implies `vol(T_d)^(1/d) → r_∞ ≥ 0.559472`. Not formalized.
+3. **(H-asymp).** Choosing `D ≈ q N^(−1/n)/2`, `W ≈ D²/2`, `K ≈ c n q²` gives
+   `r 3 N ≳ N ρ^n N^(−2/n) / (c′ n)`, and `n ≈ √(2 ln N / ln(1/ρ))` gives
+   `r_3(N) ≥ N exp(−(2√(ln ρ^(−2)) + o(1)) √(ln N))`. This optimization is not
+   formalized.
+
+`multispecies_behrend_nat_lt_2_15549` is constant arithmetic only: it certifies
+`2√(ln r^(−2)) < 2.15549` at `r = 0.559472`. Combined with hypotheses 1–3 it would give
+`C′ < 2.15549`. Without them it is **not** a lower bound for `r_3(N)`.
+
+## Erratum check
+The formula `C′ = 2√(ln r^(−2))` matches Elsholtz–Roth Prop. 6.2
+(`C_R = 2√((2/d) log₂(1/vol R))` in base 2, times `√ln 2`): `r = 0.554993` gives
+2.170345 (their 2.17035), `r = 0.559323` gives 2.155974, `r = 0.559472` gives 2.155480.
+No erratum was found in the transfer arithmetic. The open part is hypotheses 1–3, not the
+constant.
