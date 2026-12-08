@@ -1,7 +1,8 @@
 # STATEMENT_FIDELITY: tower → r₃(N) transfer (Behrend / Green–Wolf / potential windows)
 
 Modules: `BehrendDigitTransfer.lean`, `GreenWolfFiniteTransfer.lean`,
-`PotentialWindowTransfer.lean`, `BehrendTransferHypotheses.lean`; audit:
+`PotentialWindowTransfer.lean`, `BehrendTransferHypotheses.lean`,
+`ProductPotentialTransfer.lean`; audit:
 `VerifyBehrendTransferAxioms.lean`. Zero-Mathlib, Lean `leanprover/lean4:v4.35.0`.
 No `sorry`, `admit`, `native_decide`, or new axioms. Every headline theorem reports
 `[propext, Classical.choice, Quot.sound]`.
@@ -36,6 +37,9 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
 | `BehrendTransferHypotheses.tower_transfer_conditional` | **Conditional on `GridPotentialFamily L K s`**: `N · L q n ≤ (K q n / W + 1)·(q^n · r 3 N)` | ER Prop. 6.2, finite form |
 | `BehrendTransferHypotheses.behrend_grid_family` | `GridPotentialFamily` holds unconditionally for the Behrend box family: `m=(q+1)/2`, `L = m^n`, `K = 2n(m−1)²`, `s = 0` | NonVacuity |
 | `BehrendTransferHypotheses.behrend_green_wolf_route` | Unconditional instance of the chain for the Behrend family | NonVacuity |
+| `ProductPotentialTransfer.product_potential` | `S ⊆ (ℤ/qℤ)^d` duplicate-free with discrete potential (slack `s`, bound `K`) ⇒ `S^k ⊆ (ℤ/qℤ)^{kd}` duplicate-free, `|S^k| = |S|^k`, summed potential with slack `k s`, bound `k K` | ER Prop. 6.2 ¶1 (k-fold product) |
+| `ProductPotentialTransfer.block_transfer_conditional` | **Conditional on `BlockPotentialFamily d L K s`** (one fixed block dimension `d`): `2W + k s ≤ D²`, `N(2D−1)^{kd} < q^{kd}`, `q` prime `> N` ⇒ `N·(L q)^k ≤ (k K(q)/W + 1)·(q^{kd}·r 3 N)` | ER Prop. 6.2, finite form |
+| `ProductPotentialTransfer.behrend_block_family` | `BlockPotentialFamily 1` holds for the 1-dimensional Behrend digit block | NonVacuity |
 
 ## Stated hypotheses (NOT proved; never assumed as axioms)
 
@@ -45,8 +49,10 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
    `GridPotentialFamily L K s` with `L q n ≥ q^n · ρ^(n − o(n))` for `ρ = 0.559472`,
    `K q n = O(n q²)`, and bounded slack `s`. This needs (a) a lattice-point count of the
    floors at resolution `q` (a volume lower bound) and (b) rounding the rational
-   potentials to integers `h ≈ q² f(v/q)`, together with the k-fold product step.
-   Neither (a) nor (b) is formalized.
+   potentials to integers `h ≈ q² f(v/q)`. Neither (a) nor (b) is formalized. The
+   k-fold product step *is* proved (`product_potential`), so it suffices to establish
+   `BlockPotentialFamily d L K s` for one fixed tower dimension `d`, with
+   `L q ≥ q^d · vol(T_d) − O(q^{d−1})`, `K q = O(q²)`, and bounded `s`.
 2. **(H-spec).** The spectral enclosure certified in `MultiSpeciesReducibleTower`
    implies `vol(T_d)^(1/d) → r_∞ ≥ 0.559472`. Not formalized.
 3. **(H-asymp).** Choosing `D ≈ q N^(−1/n)/2`, `W ≈ D²/2`, `K ≈ c n q²` gives
