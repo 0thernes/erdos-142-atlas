@@ -105,6 +105,8 @@ lean/AvoiderEnforcerK4Unconditional.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	
 lean/AvoiderEnforcerOscillation.lean	lean	leanprover/lean4:v4.35.0	no	7	0	0	no	yes
 lean/AvoiderEnforcerTheory.lean	lean	leanprover/lean4:v4.35.0	no	74	0	0	no	yes
 lean/BaerNilpotentAndArfProduct.lean	lean	leanprover/lean4:v4.35.0	no	78	0	0	no	yes
+lean/BehrendDigitTransfer.lean	lean	leanprover/lean4:v4.35.0	no	26	0	0	no	yes
+lean/BehrendTransferHypotheses.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lean/BlockTransfer.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
 lean/CertificateGap.lean	lean	leanprover/lean4:v4.35.0	no	23	0	0	no	yes
 lean/CompositeCutoffLaws.lean	lean	leanprover/lean4:v4.35.0	no	45	0	0	no	yes
@@ -143,6 +145,7 @@ lean/FrontierV023Cert.lean	lean	leanprover/lean4:v4.35.0	no	30	0	0	no	yes
 lean/G2SequentialCounter.lean	lean	leanprover/lean4:v4.35.0	no	15	0	0	no	yes
 lean/GapHistory.lean	lean	leanprover/lean4:v4.35.0	no	10	0	0	no	yes
 lean/GeneralCompression.lean	lean	leanprover/lean4:v4.35.0	no	10	0	0	no	yes
+lean/GreenWolfFiniteTransfer.lean	lean	leanprover/lean4:v4.35.0	no	31	0	0	no	yes
 lean/GrokMaxCardBitFast49.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lean/GrokMaxCardBitFast49Eq.lean	lean	leanprover/lean4:v4.35.0	no	3	0	0	no	yes
 lean/GrokMaxCardBitFast49Skip.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
@@ -323,6 +326,7 @@ lean/Order64_Z8xZ8_LRAT_Certs.lean	lean	leanprover/lean4:v4.35.0	no	12	0	0	no	ye
 lean/Order64_Z8xZ8_LRAT_Data.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/PSDSeparation.lean	lean	leanprover/lean4:v4.35.0	no	39	0	0	no	yes
 lean/PSDSeparationTheory.lean	lean	leanprover/lean4:v4.35.0	no	22	0	0	no	yes
+lean/PotentialWindowTransfer.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lean/PrimeBaseSaturation.lean	lean	leanprover/lean4:v4.35.0	no	46	0	0	no	yes
 lean/ProgressionClauses.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
 lean/Q8ExactThresholdCert.lean	lean	leanprover/lean4:v4.35.0	no	27	0	0	no	yes
@@ -402,6 +406,7 @@ lean/UniversalRookDualityAllR.lean	lean	leanprover/lean4:v4.35.0	no	46	0	0	no	ye
 lean/VerifyAG26UnifiedAxioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/VerifyAG27Axioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/VerifyAxioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lean/VerifyBehrendTransferAxioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/VerifyCapSetPhaseAxioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/VerifyChainV22Axioms.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lean/VerifyCriticalDiagV23Axioms.lean	lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
