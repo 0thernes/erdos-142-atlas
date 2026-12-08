@@ -28,8 +28,8 @@ lean_projects:
   - path: "lean/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
-    default_targets: 257
-    lean_lib_targets: 409
+    default_targets: 263
+    lean_lib_targets: 415
     axiom_audit_files:
       - "lean/VerifyFiniteAxioms.lean"
       - "lean/VerifyStaircaseAxioms.lean"
@@ -51,6 +51,7 @@ lean_projects:
       - "lean/VerifyV023Axioms.lean"
       - "lean/VerifyCapSetDeg6SandwichAxioms.lean"
       - "lean/VerifyV024RescuedAxioms.lean"
+      - "lean/VerifyBehrendTransferAxioms.lean"
     negative_tamper_files:
       - "lean/NegativeTamperTest.lean"
       - "lean/NegativeTamperCapSetDeg6.lean"

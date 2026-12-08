@@ -521,6 +521,12 @@ jobs:
           lake env leanchecker CapSetSATowerExact
           lake env leanchecker Lasserre2AbelianMonoidal
           lake env lean -DwarningAsError=true VerifyV023Axioms.lean
+          lake env leanchecker BehrendDigitTransfer
+          lake env leanchecker GreenWolfFiniteTransfer
+          lake env leanchecker PotentialWindowTransfer
+          lake env leanchecker BehrendTransferHypotheses
+          lake env leanchecker ProductPotentialTransfer
+          lake env lean -DwarningAsError=true VerifyBehrendTransferAxioms.lean
           lake env lean VerifyV022UnifiedAxioms.lean
           lake env lean VerifyV023UnifiedAxioms.lean
           lake env lean VerifyCapSetDeg6SandwichAxioms.lean
