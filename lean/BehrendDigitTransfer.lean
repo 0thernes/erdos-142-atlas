@@ -31,9 +31,11 @@ extremal function `Erdos142Patched.r 3 N` (largest 3-AP-free subset of `[0, N)`)
 
 ## What is NOT in this module
 The wrap-around (torus, `x + z ≡ 2y mod 1`) half of the transfer, i.e. the
-Green–Wolf random-dilation step of Elsholtz–Roth Prop. 6.2, and the lattice-point
-count of the reducible-tower floors are *not* proved here. They are stated as
-explicit hypotheses in `BehrendTransferHypotheses.lean`.
+Green–Wolf random-dilation step of Elsholtz–Roth Prop. 6.2, is proved separately in
+finite form in `GreenWolfFiniteTransfer.lean` (with potential windows in
+`PotentialWindowTransfer.lean`). The lattice-point count of the reducible-tower floors
+is *not* proved; it is the hypothesis shape `GridPotentialFamily` in
+`BehrendTransferHypotheses.lean`.
 -/
 
 set_option autoImplicit false

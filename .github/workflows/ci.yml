@@ -467,6 +467,11 @@ jobs:
           lake env leanchecker Lasserre3CapSetBarrier
           lake env leanchecker SA2UniversalAndK11Exact
           lake env lean -DwarningAsError=true VerifyV023Axioms.lean
+          lake env leanchecker BehrendDigitTransfer
+          lake env leanchecker GreenWolfFiniteTransfer
+          lake env leanchecker PotentialWindowTransfer
+          lake env leanchecker BehrendTransferHypotheses
+          lake env lean -DwarningAsError=true VerifyBehrendTransferAxioms.lean
           lake build replay_blocks_27
           lake env lean -DwarningAsError=true GapHistory.lean
           lake env lean -DwarningAsError=true VerifyFiniteAxioms.lean

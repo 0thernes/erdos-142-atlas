@@ -1,0 +1,32 @@
+-- SPDX-License-Identifier: Apache-2.0
+import BehrendTransferHypotheses
+
+/-!
+# VerifyBehrendTransferAxioms.lean — axiom audit for the tower → `r_3(N)` transfer chain
+
+Every headline theorem below must report exactly `[propext, Classical.choice, Quot.sound]`
+(or a subset). No `sorryAx`, no new axioms, no `native_decide` (`Lean.ofReduceBool`).
+See `BEHREND_TRANSFER_STATEMENT_FIDELITY.md` for exact statements and the open hypotheses.
+-/
+
+-- Behrend digit transfer (exact, unconditional)
+#print axioms BehrendDigitTransfer.enc_mid_of_eq
+#print axioms BehrendDigitTransfer.digit_transfer
+#print axioms BehrendDigitTransfer.digit_transfer_card
+#print axioms BehrendDigitTransfer.potential_digit_transfer
+#print axioms BehrendDigitTransfer.behrend_explicit
+#print axioms BehrendDigitTransfer.behrend_explicit_N
+#print axioms BehrendDigitTransfer.behrend_explicit_instance
+-- Finite Green–Wolf transfer (unconditional)
+#print axioms GreenWolfFiniteTransfer.green_wolf_finite_transfer
+#print axioms GreenWolfFiniteTransfer.box_count_le
+#print axioms GreenWolfFiniteTransfer.green_wolf_finite_transfer_explicit
+#print axioms GreenWolfFiniteTransfer.green_wolf_nonvacuous
+-- Potential windows (unconditional)
+#print axioms PotentialWindowTransfer.dsq_small_diff
+#print axioms PotentialWindowTransfer.potential_window_robust
+#print axioms PotentialWindowTransfer.potential_green_wolf_transfer
+-- Conditional chain and its unconditional Behrend instance
+#print axioms BehrendTransferHypotheses.tower_transfer_conditional
+#print axioms BehrendTransferHypotheses.behrend_grid_family
+#print axioms BehrendTransferHypotheses.behrend_green_wolf_route
