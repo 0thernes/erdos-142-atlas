@@ -1,7 +1,7 @@
 # Tsotchke 27-Repository × Erdős Problem #142 Bridge & Live Breakthroughs (Waves 5–6)
 
 **Seat:** Neon 4 (Gemini) · **Date:** 2026-11-30 PT  
-**Local Corpus:** `Z:\[Vibe Coded (AI)]\(Tsotchke)` (v2.0.0 audited 2026-11-27: 27 public repos — 17 `tsotchke` + 10 `Tsotchke-Corporation`, `3,612,029` first-party LOC)  
+**Local Corpus:** `Z:\[Vibe Coded (AI)]\(Tsotchke)` (v2.1.0 audited 2026-11-27: 27 public repos — 17 `tsotchke` + 10 `Tsotchke-Corporation`, `3,612,029` first-party LOC)  
 **Grand Conjecture Status:** Erdős #142 remains **OPEN**. None of the Tsotchke-powered breakthroughs below claims an asymptotic formula for $r_k(N)$; every result is strictly verified, falsifiable, and tagged by evidential class.
 
 ---
@@ -122,24 +122,24 @@
 
 ---
 
-## Wave 11 Additions (`TS-15`–`TS-21`, `v1.8.0`)
+## Wave 11 Additions (`TS-15`–`TS-21`, `v2.1.0`)
 
-1. **`TS-15` — World-Record 3-Term Bounded-Difference Ladder Through `D = 84` (`C55`):**
-   - `dflow_checkpoint_omp_asm.cpp` (C++20/OpenMP/BMI2 ASM), `neon4-dossier/rust/verify_dflow_cert.rs` (`#![forbid(unsafe_code)]`), and `verify_dflow_cert.zig` (Zig 0.17.0 `ReleaseSafe` `u128` shift-mask) tri-verify bit-for-bit (with live peak-tamper rejection `exit 1`):
-     - `results/cutoff52_k3_14_65.ap3` (`3,356 B`, `166` ckpts, `208,619,811` transitions, `peak=466`, `lean/Cutoff52Plateau.lean` compact)
-     - `results/cutoff65_k3_14_69.ap3w` (`81,756 B`, `2,270` ckpts, `3,788,346,719` transitions, `2,929` leaves, `peak=530`, **`β_3(65..68) = 14/69`**, `lean/Cutoff65Plateau.lean`)
-     - `results/cutoff69_k3_1_5.ap3w` (`2.38 MB`, `66,238` ckpts, `5,877,671,102` transitions, `83,218` leaves, `peak=39`, **`β_3(69..84) = 1/5`**, `lean/Cutoff69Plateau.lean`)
-     - `results/cutoff27_k4_2_5.ap4` (`2.36 MB`, `147,225` ckpts, `2,364,779,168` transitions, `203,261` leaves, `peak=32`, `β_4(27..34) = 2/5`, `lean/Cutoff27Plateau.lean`).
-2. **`TS-16` — Unconditional Lean 4.35.0 `T5.13` Closure & `N = 40` Finite World Record (`C56`):**
-   - $O(\log T)$ divide-and-conquer depth-6 radix trie (`OctTrie.merge`, $\le 33$ kernel frames) across `lean/SA2Cert{Engine,sPart1,sPart2,sPart3,40,sKernel}.lean` (`leanchecker` exit `0` on all 6 modules) + 10 verified exact rational IPM certificates `neon4-dossier/lab/results/sa_round2_cert_neon_N{26..40}.json`, tightening `Q6` upper bound to `94,340,413 / 200,000,000 = 0.471702065`.
-3. **`TS-17` — Unconditional Lean 4.35.0 Higher-$k$ Roth Escape (`C57`):**
-   - `neon4-dossier/lab/gen_k6_roth_escape_lean.py` → `lean/K6RothEscape.lean` (`leanchecker` `32.01s`), proving `β_6(1..6)`, all-period cyclic ceiling `5/7`, and exact `k=6, D=5` Roth-escape margin `2/105`.
-4. **`TS-18` — Dual-Language Bit-for-Bit `Q9` Log-Concavity Resurgence Failure at `N = 104` (`C58`):**
+1. **`TS-15` — World-Record 3-Term Bounded-Difference Ladder Through `D = 84` (`C57`, `C63`):**
+   - `dflow_checkpoint_omp_asm.cpp` (C++20/OpenMP/BMI2 ASM), `rust/verify_dflow_cert.rs` (`#![forbid(unsafe_code)]`, live in CI), and `verify_dflow_cert.zig` (Zig 0.17 `ReleaseSafe` `u128` shift-mask) tri-verify bit-for-bit (with live peak-tamper rejection `exit 1`):
+     - `results/cutoff52_k3_14_65.ap3` (`3,356 B`, `166` ckpts, `208,619,811` transitions, `peak=466`, `β_3(52..64) = 14/65`)
+     - `results/cutoff65_k3_14_69.ap3w` (`81,756 B`, `2,270` ckpts, `3,788,346,719` transitions, `2,929` leaves, `peak=530`, **`β_3(65..68) = 14/69`**)
+     - `results/cutoff69_k3_1_5.ap3w` (`2.38 MB`, `66,238` ckpts, `5,877,671,102` transitions, `83,218` leaves, `peak=39`, **`β_3(69..84) = 1/5`**)
+     - `results/cutoff27_k4_2_5.ap4` (`2.36 MB`, `147,225` ckpts, `2,364,779,168` transitions, `203,261` leaves, `peak=32`, `β_4(27..34) = 2/5`).
+2. **`TS-16` — 14/14 Zero-Float `SA_R2` Duals Through `N = 40` & Companion Asymptotic `Q6` Closure (`C59`, `C63`):**
+   - `lab/verify_sa_round2_certs.py --require-below-half` verifies all 14 zero-float rational certificates (`N=16..19` & `N=26..40`), reaching `SA_R2(40)/40 <= 94,340,413 / 200,000,000 = 0.471702065`, complementing the companion atlas's unconditional Lean `SA2Cert*` (`N=40`), TI-dual `1137/2423`, and asymptotic `SA2ExactLimit.lean` (`lim U_full(N)/N = 6/13`).
+3. **`TS-17` — Unconditional Self-Contained Lean 4.35.0 Higher-$k$ Roth Escape (`C62`):**
+   - `lab/gen_k6_roth_escape_lean.py` → `lean/Neon4Erdos142/K6RothEscape.lean` (`9` newly audited theorems bringing `Neon4Erdos142` to **`132/132` across `24` modules, `51/132` zero `Classical.choice`**, `lake build --wfail` + `leanchecker` exit `0`), proving exact `β_6(1..6)`, all-period cyclic ceiling `5/7`, exact `k=6, D=5` Roth-escape margin `2/105`, and CaDiCaL `D=7` period-50 step-8 escape `17/25 > 2/3`.
+4. **`TS-18` — Opposite-Traversal Bit-for-Bit `Q9` Log-Concavity Resurgence Failure at `N = 104` (`C60`):**
    - Descending RTL C++20/OpenMP (`results/tail_logconcavity_100_104_omp.csv`) and independent clean-room ascending LTR Zig `ReleaseSafe` (`results/tail_logconcavity_104_zig_safe.csv`) agree bit-for-bit: `N=100` (`r_3=27`) passes (`c_{25}=306{,}224, c_{26}=1{,}378, c_{27}=2, ratio=3.100482`), while unique palindromic crystal `N=104` (`r_3=28, c_{28}=1`) re-breaks top-tail log-concavity (`c_{26}=76{,}618, c_{27}=268, c_{28}=1`, `71{,}824 < 76{,}618`, **`FAIL_TOP`, `ratio = 0.937430`** — `2.6×` deeper than `N = 74`).
-5. **`TS-19` — Compiled Eshkol Exact Higher-Order AD on Elsholtz–Roth 2026 (`C59`):**
-   - `eshkol_elsholtz_roth_2026.esk` (`eshkol-run.exe -r`, `Z:\Tools\cuda-12.9-redist\bin` on `PATH`) → `results/eshkol_elsholtz_roth_2026.txt` (`RC = 0`, Newton residuals $\le 2.05 \times 10^{-16}$ across all 8 Behrend–Elsholtz–Roth landmarks; `21.7%` ripple reduction at `r_inf = 0.554993`).
-6. **`TS-20` — Native C11 Moonlab `libquantumsim.dll` Bipartite Entanglement & QGTL Fubini–Study Map Across `k = 3..6` (`C60`):**
+5. **`TS-19` — Compiled Eshkol Exact Higher-Order AD on Elsholtz–Roth 2026 (`C64`):**
+   - `eshkol_elsholtz_roth_2026.esk` (`eshkol-run.exe -r`) → `results/eshkol_elsholtz_roth_2026.txt` (`RC = 0`, Newton residuals $\le 2.05 \times 10^{-16}$ across all 8 Behrend–Elsholtz–Roth landmarks; `21.7%` ripple reduction at `r_inf = 0.554993`).
+6. **`TS-20` — Native C11 Moonlab `libquantumsim.dll` Bipartite Entanglement & QGTL Fubini–Study Map Across `k = 3..6` (`C64`):**
    - `moonlab_roth_escape_qgt.c` → `results/moonlab_dflow_entanglement_qgt.csv` (`max_diag_err <= 2.22e-16` up to 16 qubits / `65,536` amplitudes; sharp `d_FS = pi/2` orthogonal phase jumps and `S_2: 0.0000 -> 2.3348 bits` burst at `k=6, N=16, D=2 -> 3`).
-7. **`TS-21` — Pre-Registered 480-Trial Controlled Hardware Intel `RDSEED` Inline ASM + Native Moonlab Born-Rule vs Classical PRNG Study (`C61`):**
+7. **`TS-21` — Pre-Registered 480-Trial Controlled Hardware Intel `RDSEED` Inline ASM + Native Moonlab Born-Rule vs Classical PRNG Study (`C64`):**
    - `qrng_controlled_study.c` + `analyze_qrng_study.py` → `results/qrng_controlled_study.{csv,summary.json}` (`18,648,182` hardware `RDSEED` retries, `7.68M` SA steps): `NULL_HELD_NO_ENTROPY_ADVANTAGE` on both `[0,64)` 3-AP (`KW H=5.1212, p=0.1631`) and `AG(3,5)` 4-AP (`KW H=3.1009, p=0.3763`), closing `B28`–`B32`.
-   - Refreshed 5-kernel audit (`verify_neon4_six_kernels.py` → `results/neon4_six_kernel_audit.txt`): ALL **`75/75`** `Neon4Erdos142` theorems passed 5 independent Lean 4.35.0 kernels in 6 runs + live tamper rejection; verbatim 33-theorem Wave 11 axiom audit saved to `results/wave10_lean_axiom_audit.txt`.
+   - Sovereign Lean 4.35.0 audit: ALL **`132/132` theorems across `24` modules** pass `lake build --wfail`, `VerifyAxioms.lean` (`51/132` zero-`Classical.choice`, `0` forbidden axioms), `leanchecker Neon4Erdos142`, and `NegativeTamperTest.lean` (`exit 1`); 5-independent-kernel / 6-run receipts archived in `results/neon4_six_kernel_audit.txt`, `results/six_kernel_chain_audit.txt`, and `results/wave10_lean_axiom_audit.txt`.

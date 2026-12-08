@@ -1,0 +1,26 @@
+=== 1. SAFE-RUST WITNESS & ROTH-ESCAPE VERIFICATION ===
+  WITNESS k6_D7 PASS: 84/123 = 0.6829268, first_ap=8 (strictly > D=7)
+  WITNESS k6_D8 PASS: 277/412 = 0.6723301, first_ap=9 (strictly > D=8)
+  WITNESS k6_D9 PASS: 75/112 = 0.6696429, first_ap=10 (strictly > D=9)
+  WITNESS k6_D10 PASS: 17/26 = 0.6538462, first_ap=11 (strictly > D=10)
+  WITNESS k6_D11 PASS: 39/60 = 0.6500000, first_ap=12 (strictly > D=11)
+  WITNESS k5_D25 PASS: 15/27 = 0.5555556, first_ap=27 (strictly > D=25)
+  WITNESS k3_D52 PASS: 14/65 = 0.2153846, first_ap=65 (strictly > D=52)
+  TAMPER_WITNESS_REJECTED PASS: flipped bit 4 of k6_D7 gave first_ap=1
+
+=== 2. ADVERSARIAL NEGATIVE POTENTIAL CONTROLS ===
+RUST_VERIFIED k=6 D=7 27/40 (0.6750000): STATE_CAP states=754974 visits=1393751 max_surplus=178 verified_edges=0
+RUST_VERIFIED k=6 D=8 121/180 (0.6722222): VISIT_CAP states=1159300 visits=4000001 max_surplus=814 verified_edges=0
+RUST_VERIFIED k=6 D=9 2/3 (0.6666667): STATE_CAP states=754974 visits=814559 max_surplus=14 verified_edges=0
+
+=== 3. EXACT BIT-FOR-BIT CROSS-VERIFICATION OF k=6 D=7, 8, 9 ===
+RUST_VERIFIED k=6 D=7 28/41 (0.6829268): PROVED states=100139 visits=148555 max_surplus=174 verified_edges=110887
+RUST_VERIFIED k=6 D=8 277/412 (0.6723301): PROVED states=691626 visits=1068103 max_surplus=1862 verified_edges=785693
+RUST_VERIFIED k=6 D=9 75/112 (0.6696429): PROVED states=708137 visits=781084 max_surplus=514 verified_edges=774971
+
+=== 4. FULL BIT-FOR-BIT CROSS-VERIFICATION OF k=6 D=10..11, FIVE25, TRIPLE52 ===
+RUST_VERIFIED k=6 D=10 17/26 (0.6538462): PROVED states=25877634 visits=40691908 max_surplus=131 verified_edges=29620165
+RUST_VERIFIED k=6 D=11 15/23 (0.6521739): PROVED states=14417469 visits=17672675 max_surplus=119 verified_edges=15433246
+RUST_VERIFIED k=5 D=25 14/23 (0.6086957): PROVED states=36960473 visits=36988808 max_surplus=156 verified_edges=37293872
+RUST_VERIFIED k=3 D=52 2/9 (0.2222222): PROVED states=42843103 visits=43533358 max_surplus=62 verified_edges=43646342
+RUST_FULL_CROSS_VERIFY_ALL_PASS

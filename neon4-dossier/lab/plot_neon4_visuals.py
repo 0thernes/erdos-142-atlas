@@ -163,7 +163,7 @@ def make_fig2(p1, p2, p3):
     for n_val, g_val in zip(ns, gs):
         ax.text(n_val, g_val + 0.08, str(g_val), ha="center", va="bottom", fontsize=8.5,
                 fontweight="bold" if g_val > 0 else "normal", color="#145A32" if g_val > 0 else "#566573")
-    ax.annotate("Seven matching even–odd pairs\n$G(16)=0$, $G(17)=2$", xy=(17, 2.04), xytext=(12.4, 2.65),
+    ax.annotate("8-pair $(2m,2m+1)$ illusion\nSHATTERS at $N=17$ ($G=2$!)", xy=(17, 2.04), xytext=(12.4, 2.65),
                 arrowprops=dict(arrowstyle="->", color="#C0392B", lw=1.4), fontsize=8.4, color="#922B21", fontweight="bold")
     ax.set_ylim(0, 3.6)
     ax.set_xticks(ns)

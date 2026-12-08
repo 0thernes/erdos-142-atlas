@@ -156,9 +156,9 @@ Every finding below is assigned **exactly one** R7 class (`bug`, `error`, `issue
   - *Evidence:* Neither $\liminf = \limsup$ for the exponent, nor slow variation $\delta_k(2N)/\delta_k(N) \to 1$, nor monotonicity of $r_k(N)/r_{k+1}(N) \to 0$ for ANY specific adjacent pair $(k, k+1)$ is known.
 
 - **`F30` [`gap` — Exact Opposite Problem]: Asymptotic constant & monotonicity of saturation number $s_3(N)$ remain open.**
-  - *Evidence:* Our Lean theorem `saturation_quadratic_bound` proves $s_3(N) \ge \lceil(1+\sqrt{1+24N})/6\rceil \sim \sqrt{2N/3}$ (tight at $N=16$, $s_3(16)=4$), and `P1A` gives exact $s_3(1\text{--}36)$ and $s_4(1\text{--}22)$, but whether $s_3(N) = \Theta(\sqrt{N})$ or $s_3(N)$ is even monotone for all $N$ remains open.
+  - *Evidence:* Our Lean theorem `saturation_quadratic_bound` proves $s_3(N) \ge \lceil(1+\sqrt{1+24N})/6\rceil \sim \sqrt{2N/3}$ (tight at $N=16$, $s_3(16)=4$), and `P1A` gives exact $s_3(1..36)$ and $s_4(1..22)$, but whether $s_3(N) = \Theta(\sqrt{N})$ or $s_3(N)$ is even monotone for all $N$ remains open.
 
-- **`F31` [`gap` — Proof Complexity]: No known Sherali–Adams / Sum-of-Squares degree lower bound for certifying $r_3(N) = o(N)$.**
+- **`F31` [`gap` — Proof Complexity]: No known Sherali-Adams / Sum-of-Squares degree lower bound for certifying $r_3(N) = o(N)$.**
   - *Evidence:* `P1D` demonstrates the exact integrality gap (`1.51×–1.78×`) for affine-$L$-cut LPs at $N=40$, but the asymptotic degree $d(N)$ required by SoS or Cutting Planes to refute constant density $\delta > 0$ on $\mathcal{H}_3(N)$ is uncharacterized.
 
 ---
@@ -175,7 +175,7 @@ Every finding below is assigned **exactly one** R7 class (`bug`, `error`, `issue
   - *Evidence:* For every finite cutoff $D$, the Raff–Zeilberger SFT $\Sigma_{k,D}$ has positive topological entropy $h_{\text{top}}(\Sigma_{k,D}) \ge \beta_k(D) > 0$ and analytic pressure $P_D(\beta)$. At $D = \infty$, $h_{\text{top}}(\Sigma_{k,\infty}) = 0$ and $P_\infty(\beta) \equiv 0$ for all finite $\beta$. Bulk thermodynamic limits silently erase $r_k(N)$ completely.
 
 - **`F35` [`hole` — Local Reconfiguration & MCMC Sampling]: 2-swap Glauber dynamics is NOT ergodic on $\mathcal{E}_3(N)$.**
-  - *Evidence:* `P2B` proves $\mathcal{E}_3(N)$ fragments into up to **15 disconnected 2-swap components** (at $N=29$) and exhibits exact **Overlap Gaps** (`{9, 10}` at $N=31$; `{5, 6, 7}` at $N=37$). Any MCMC / simulated-annealing / local-search optimizer using 1-swaps or 2-swaps gets permanently trapped in isolated glassy valleys.
+  - *Evidence:* `P2B` proves $\mathcal{E}_3(N)$ shatters into up to **15 disconnected 2-swap components** (at $N=29$) and exhibits exact **Overlap Gaps** (`{9, 10}` at $N=31$; `{5, 6, 7}` at $N=37$). Any MCMC / simulated-annealing / local-search optimizer using 1-swaps or 2-swaps gets permanently trapped in isolated glassy valleys!
 
 ---
 
@@ -239,35 +239,3 @@ Across three full hardening cycles inspecting all repository folders, Lean modul
   - *Status:* **HONESTLY LABELED.** Our compiled Eshkol exact-AD audit (`C59`) explicitly tags Elsholtz–Roth Theorem 1.2 as `paper-only` while contrasting it cleanly against the locally Lean-replayed 555tery constant (`2.219010`).
 - **`F57` [`hole` — Multi-Agent Shared Working Tree Integrity (`R7`)]: Concurrent co-worker commits and untracked work directories in the same repository risk accidental overwrite or dirty staging.**
   - *Status:* **PROTECTED.** Every edit and commit strictly respects Hard Rule `R7` (zero deletion or overwriting of prior seats' protected evidence or co-worker work directories; explicit selective staging of verified files only).
-
----
-
-## 12. Wave 12 & `v2.0.0` Publication Hardening Pass (`F58`–`F62`, December 2, 2026)
-
-Auditing the standalone Wave 12 Spectral–SoS package (`lab/neon_spectral_sos/`, v2.0 preprint) and synchronizing `neon4-dossier/` against Build Standard v1.2.0 (`A01`–`A45`, `B01`–`B45`), Playbook v1.3, verified primary bibliography (`papers/suite/tools/refs_verified.json`), and Atlas `v0.19.0`:
-
-- **`F58` [`error` — Primary Bibliography Attribution in v1.0 `lab/neon_spectral_sos/paper/main.tex`]: Author initials/titles for `Raghavan2026` and `ElsholtzRoth2026` drifted from verified arXiv/Crossref metadata.**
-  - *Status:* **FIXED.** Quote-checked all `15` references against `papers/suite/tools/refs_verified.json` (`R. Raghavan`, *"Improved bounds for 3-progressions"*; `C. Elsholtz and A. Roth`, *"A tower of reducible sets and new lower bounds..."*) and locked citation integrity into `test_10_axioms_txt_and_paper_v2_citation_integrity`.
-- **`F59` [`error` — Axiom-Tier Overstatement in v1.0 `lab/neon_spectral_sos/` Documentation]: Prose labeled `PositionalGamesProofs` and Order-64 witness proofs as zero-axiom rather than standard 3-axiom `[propext, Classical.choice, Quot.sound]`.**
-  - *Status:* **FIXED.** Archived full verbatim output of `lake env lean VerifyAxioms.lean` in `lab/neon_spectral_sos/results/AXIOMS.txt` (`46/46` theorems: `8` `[]`, `1` `[propext]`, `3` `[propext, Quot.sound]`, `34` `[propext, Classical.choice, Quot.sound]`; `0` `sorryAx`/`_native`/custom axioms) and reconciled `main.tex`, `README.md`, `STATEMENT_FIDELITY.md`, and `CLAIMS.md` identically.
-- **`F60` [`issue` — Stale `v1.9.0 / Atlas v0.15.0` Open-Question Sync in `neon4-dossier/`]: Prior edition still listed `P5 Q6` (`[6/13, 1137/2423]`), $\alpha_4(\mathbb{Z}_8^2)$, $N_{\mathrm{MB2}}(4)$, all-$N$ $3$-AP AE, and Order-64 commutator deconfounding as open.**
-  - *Status:* **FIXED.** Upgraded `neon4-dossier/` (`README.md`, `NEON4_MASTER_DOSSIER.md`, `CLAIMS.md`, `NEON4_ERDOS142_WHITE_PAPER.{md,tex,html,pdf}`) to **`v2.0.0` (Atlas `v0.19.0`)**, preserving Waves 1–11 verbatim (`R7`), appending Wave 12 (`C62`–`C67`), and retiring every closed open-question entry.
-- **`F61` [`bug` — Chrome `StructTreeRoot` PDF Size Bloat Near `A24` (`5 MiB`) Ceiling]: `NEON4_ERDOS142_WHITE_PAPER.pdf` reached `4,889,168` bytes (`4.66 MiB`), leaving only `111 KB` headroom before violating Build Standard `A24`.**
-  - *Status:* **FIXED.** Integrated clean `pypdf.PdfWriter` page rewriting and content-stream compression inside `neon4-dossier/paper/render_paper.py`, stripping Chromium accessibility-tree bloat so the expanded `v2.0.0` PDF sits safely well below `5,000,000` bytes.
-- **`F62` [`gap` — Fixed-Level Order-2 Lasserre Linear-Density Barrier & Interval Gap Onset]: Wave 12 proves $L_2(H_3(N)) \ge \frac{1}{2} N^{2/3}$ ($\forall N \ge 1000$) and $\lfloor L_2(H_3(N)) \rfloor = r_3(N)$ for $14 \le N \le 29$; linear $\Omega(N)$ fixed-level SDP (`Q7`) and the smallest interval $N \ge 30$ with a floor-level gap remain genuinely open.**
-  - *Status:* **OPEN (HONESTLY PRESERVED).** Clearly delineated across both `lab/neon_spectral_sos/` (`v2.1`) and `neon4-dossier/` (`v2.1.0`) preprints.
-
----
-
-## 13. `v2.1.0` Playbook v1.3, `TERMINOLOGY.md` (`U-49`–`U-53`), & Atlas `v0.19.7` Synchronization Pass (`F63`–`F66`, December 3, 2026)
-
-Deep mathematical-English, AMS-LaTeX typography, Playbook v1.3 §5, and Build Standard v1.2.0 audit across `lab/neon_spectral_sos/` (`v2.1`) and `neon4-dossier/` (`v2.1.0`) synchronized onto Atlas `v0.19.7` (Edition 7.7):
-
-- **`F63` [`bug` — Raw `|` Pipes Inside Markdown Table Math Spans (`U-49`), Unescaped `$10,000` in `README.md`, & `render_paper.py` `\text{--}` / `\lvert` Mapping]:** Eight unescaped `|` cardinality delimiters inside `$...$` math spans in `CLAIMS.md` table rows risked splitting GFM/Pandoc table columns, `neon4-dossier/README.md:3` paired an unescaped `$10,000` with `$r_k(N)$`, and `render_paper.py` rendered `\text{--}` as ASCII `--` instead of an en-dash `–`.
-  - *Status:* **FIXED.** Converted every cardinality pipe inside Markdown table math across `CLAIMS.md` and `NEON4_ERDOS142_WHITE_PAPER.md` to `\lvert ... \rvert`, upgraded `render_paper.py` (`\text{--} → –`, `\lvert`/`\rvert`, `\lVert`/`\rVert`, `\varnothing`/`\emptyset`), and escaped `\$10,000` in `neon4-dossier/README.md:3`.
-- **`F64` [`issue` — Remaining Math-Mode `..`, UK Spellings, `iff`/`i.e.`/`e.g.` Punctuation, Spaced Em-Dashes, Playbook §5 Tone, & Local Paths (`U-49`–`U-53`)]:** Forensic audit detected 41 math-mode `..` spans in `CLAIMS.md` + 2 in `AUDIT_LEDGER_R7.md`, UK spellings (`Formalisation`, `Renormalisation`, `catalogued`, `analogues`/`Analogue`), prose `iff`, unpunctuated `i.e.`/`e.g.`, spaced em-dashes in `.tex`, remaining promotional terms (`World-Record`, `breakthroughs`, `shatters`, `bizarre`), and two local Windows absolute paths in `NEON4_ERDOS142_WHITE_PAPER.md`.
-  - *Status:* **FIXED.** Standardized all math ranges to AMS `\text{--}` or explicit inequalities, converted all prose to US academic English with `i.e.,`/`e.g.,` and full `"if and only if"`, tightened `.tex` em-dashes to unspaced AMS `---`, replaced promotional terms, and removed hardcoded local drive paths.
-- **`F65` [`issue` — Lean 4.35.0 `_native` Axiom Semantics & Playbook v1.3 §5 Licensing/Versioning/Withdrawal Disclosures]:** Earlier prose referenced legacy `Lean.ofReduceBool`/`Lean.trustCompiler` (removed in Lean 4.35.0 per Playbook v1.3 §1) and omitted explicit dual-license (`Apache-2.0` code/proofs, `CC-BY-4.0` prose) and withdrawal-policy clauses in standalone `.tex` preprints.
-  - *Status:* **FIXED.** Updated all axiom statements across both tracks to Lean 4.35.0 `_native` native-evaluation semantics, added explicit dual-license + Versioning/Errata/Withdrawal clauses to `lab/neon_spectral_sos/paper/main.tex` (`v2.1`) and `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.{md,tex}` (`v2.1.0`), and added automated regression guards in `test_neon_spectral_sos.py`.
-- **`F66` [`issue` — Atlas `v0.19.7` (`U-54` Edition 7.7), Szemerédi 1975 Bib Repair, CLI `--` Escapes, & Behrend Base-2 Constant (`U-48`, `U-51`–`U-54`)]:** Synchronized both tracks onto live Atlas `v0.19.7` (`U-54` Edition 7.7: `667` findings, `181` bounds, `37` verified cert rows including `Order64_Z8xZ8_LRAT`, `201` `lean_lib`, `282+` unit tests, `73/73` Build Standard, `128-subproblem` terminology, and exact base-2 Behrend constant $2^{-(2\sqrt{2}+o(1))\sqrt{\log_2 N}}$), restored missing `"no"` in `Szemeredi1975` inside `NEON4_ERDOS142_WHITE_PAPER.tex`, and escaped CLI flags `{-}{-}` inside `\texttt{...}`.
-  - *Status:* **FIXED.** Rebuilt both Tectonic PDFs (`0` warnings, `0` overfull boxes) and the 37-page HTML/PDF white paper (`A24 < 5 MiB`, `0` raw LaTeX leaks, `0/19` `lint_math_prose.py` hits, `U-54` monograph integrity PASS).

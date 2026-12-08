@@ -1,5 +1,10 @@
 lean/.lake/
 rust/*.exe
 rust/*.pdb
+rust/beta_exact
+rust/verify_beta_independent
+rust/entropy_sat
 **/__pycache__/
 *.pyc
+.venv/
+!.env.example

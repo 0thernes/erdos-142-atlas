@@ -8,7 +8,8 @@ Erdős #142 is **open**. Nothing here solves it. The papers are preprints and un
 | commit | author lane | content |
 |---|---|---|
 | 1cff5504 … 2011171b | Antigravity (AG) v0.24.0 | sharded Tilted/MultiSpecies towers (11 + 23 shards), DS21 / Paper 21, 7 rescued Lean modules (Lasserre3CapSetPG3 + PG3 Blocks/Data/Greedy/Pullback/Pairs/Upper, CapSetSATowerExact, Lasserre2AbelianMonoidal, Lasserre3CapSetF33Exact/LinearBarrier/Cert), SOURCES S13/S70/S71, Edition 12.0 paper suite, submission package. AG pushed it itself at about 23:06 PT. **0e7f072e is a merge commit**, which breaks the no-merge rule. It was not rewritten, because a rewrite would need a force-push. |
-| 43e100a7 (+ follow-up seal commit) | Grok t36u | honesty relabel and frontier sync (details below) |
+| 43e100a7, 7482ca24, a2106a95 | Grok t36u | honesty relabel and frontier sync (details below), released as v0.24.1 |
+| v0.24.2 commits (see the follow-up section) | Grok t36u | housekeeping: VERSION, neon4-dossier re-sync, rescued files |
 
 The box clone moved to `/tmp/t36u/atlas` because `/workspace` hit 100% full at about 23:10 PT. `/workspace/erdos142/atlas` is still at the clean `2011171b`.
 
@@ -44,7 +45,7 @@ The box clone moved to `/tmp/t36u/atlas` because `/workspace` hit 100% full at a
 | 6 | non-abelian r_k(G) | Sabatini | finite results + Lean lemmas | AG Lasserre2AbelianMonoidal (landed, in defaultTargets) | CI |
 | 7 | exact r_k(N) | OEIS (r3 to 211) | 49/211, 30/142, 28/115, 29/147 | r3(212) cube run 0/128 | n/a |
 | 8 | saturation | Csajbók–Nagy | all-m Lean formalization | ten-frontiers repo | yes (that repo's CI) |
-| 9 | positional games | KRSS; Cao–Clemen–English–Li | finite M_BF(5)=32 (computer-assisted) | lab/pg3_sos_rook_chain/mb_k5_n34_finish.cpp **only on Z:, not landed** | not built |
+| 9 | positional games | KRSS; Cao–Clemen–English–Li | finite M_BF(5)=32 (computer-assisted) | lab/pg3_sos_rook_chain/mb_k5_n34_finish.cpp (landed in v0.24.2, N = 34 run unrun) | compiles; self-checks pass |
 | 10 | Lean / Palomar / review | LeanAPAP, OpenAI #3, Palomar entrants | 0 Palomar, 0 arXiv, 0 refereed | AG submission package (docs/SUBMISSION_PACKAGE_V024.md), not submitted | n/a |
 
 ## Thread inventory (read-only scan of Alex's PC)
@@ -53,20 +54,24 @@ The box clone moved to `/tmp/t36u/atlas` because `/workspace` hit 100% full at a
   - Lasserre2SharpAllK is referenced but exists nowhere.
   - 16a57077 holds LTS work (another lane).
 - **Not on origin.** 19 old worktree HEADs (Nov 30–Dec 1, 1–6 commits each, likely superseded): adebb933, 4948be5c, 25e13033, 62d97463, b0818660, c7da6aa6, 199f7fc0 (temp fixture), d0ad90f7, bf2aaa0a, 7731d1f4, 7da1571d, bcca393d, 2a54d463, 2abdb587, 4e39bff5, eb2d716b, 2caea93a, 2e7c3791. The 19th, 794b2f8c (DS21), was captured by AG.
-- **Z: atlas repo (HEAD 794b2f8c).** Untracked: lab/pg3_sos_rook_chain/ (not landed, never built here), _tmp_bench/_tmp_p2 (excluded), and a modified SOURCES.md (superseded by main).
-- **Z:\…\ANTIGRAVITY\erdos142-formal-r2** (not C:): BlockTransfer.lean (in history at f66eba82); BlockTransferWithBoundary.lean, Check.lean and IntervalBlocks.lean (1 Dec, not in history, not built).
+- **Z: atlas repo (HEAD 794b2f8c).** Untracked: lab/pg3_sos_rook_chain/ (landed in v0.24.2), _tmp_bench/_tmp_p2 (excluded), and a modified SOURCES.md (superseded by main).
+- **Z:\…\ANTIGRAVITY\erdos142-formal-r2** (not C:): BlockTransfer.lean (in history at f66eba82); BlockTransferWithBoundary.lean, Check.lean and IntervalBlocks.lean (1 Dec; handled in v0.24.2 as described below).
 - **ANTIGRAVITY Erdős repos** (atlas, frontier-dossier, ten-frontiers, ed7-polish, frontier-breakthrough, v021-frontier-chain): clean, nothing unpushed.
 
 ## Other repos
-- `gh repo edit` done:
-  - ten-frontiers description: 6 Palomar-contract theorems from 4 preprints + 6 companion modules;
-  - frontier-dossier description: v2.1.0.
-- Still to fix in ten-frontiers (not done):
-  - README says "five companion modules" but lists six;
-  - the ExactR3Extension.lean header (in the ten-frontiers repo) (lines 11, 27) claims zero Classical.choice and r_3(52–54), but only exact_r3_50/51 exist and AXIOMS.txt shows Classical.choice.
-- atlas `neon4-dossier/` has diverged from erdos-142-frontier-dossier v2.1.0 and needs a resync or a "snapshot" note.
+- `gh repo edit` done: ten-frontiers description (6 Palomar-contract theorems from 4 preprints + 6 companion modules) and frontier-dossier description (v2.1.0).
+- **ten-frontiers fixed** (commit 52917ec, docs/comments only): the README now says six companion modules. The `ExactR3Extension.lean` header now states the `Classical.choice` usage per `AXIOMS.txt` and claims only `r_3(50) = 16` and `r_3(51) = 17`. The module was rebuilt locally on Lean 4.35.0.
+
+## Follow-up (owner approval pt46u, 8 December 2026 PT)
+- **neon4-dossier/ re-synced** to frontier-dossier v2.1.0 (`000051c`). `SYNC_NOTE.md` there says what was and wasn't copied. Atlas-side `lake build --wfail`, `leanchecker`, `VerifyAxioms` and the tamper test pass locally (peak about 2.2 GiB). No pinned hash covered the old snapshot except the generated manifests, which were re-sealed.
+- **Files from Alex's PC** (read via Shell only; nothing written there). The `mb_k5_n34_finish.cpp` file lives in `...\OpenCode & Abliterated Heretic Uncensored\Erdos 142\lab\pg3_sos_rook_chain\`, not under ANTIGRAVITY.
+  - `lab/pg3_sos_rook_chain/mb_k5_n34_finish.cpp` compiles clean and passes its 8 self-checks. Its N = 34 search is **unrun**, and no result is claimed. The README says so.
+  - erdos142-formal-r2: `BlockTransfer.lean` is byte-identical to main's. `BlockTransferWithBoundary.lean` = BlockTransfer plus one theorem, `interval_r_first_progression` (`r_k(k) = k-1`), whose original proof did not compile. It was added as `lean/BlockTransferFirstProgression.lean` with a minimal proof repair. It is a default target and uses standard axioms only. `IntervalBlocks.lean` duplicates `CertificateGap.r_subadditive` and `BlockTransfer`, and `Check.lean` is a scratch `#check` file. Neither was added. HumanLean's files were not touched.
+- **VERSION** is now 0.24.2, matching the release. The white-paper pack was rebuilt and the manifests re-sealed.
 
 ## Left undone / risks
-- Heavy assemblies (TiltedReducibleTower, MultiSpeciesReducibleTower) are in defaultTargets per AG; their 16 GiB CI peak is only known from CI (the lab job is continue-on-error, so check its own conclusion).
-- The merge commit 0e7f072e stays in history.
-- Box clone: /tmp/t36u/atlas (root fs). Scratch builds in /workspace/erdos142/atlas/lean/.lake are from this lane and can be cleaned.
+- Heavy assemblies (TiltedReducibleTower, MultiSpeciesReducibleTower) are in defaultTargets per AG. In the Antigravity CI run (2011171b) they took 83 s and 87 s, and free memory never fell below about 14.8 GiB.
+- The merge commit 0e7f072e stays in history (no force-push).
+- The v0.24.0 release notes (Antigravity lane) still say "World-Record"; v0.24.1 and v0.24.2 supersede them.
+- The Z: repos still hold about 18 old, probably superseded worktree commits (listed above); nothing from them was landed.
+- A PR from branch `claude/lean-sat-coverage` (another lane) is open and was left alone.
