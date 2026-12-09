@@ -486,7 +486,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 777 rows, 389 marked open
+## finding - 779 rows, 389 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -585,6 +585,7 @@ side by side instead of one being merged away.
 | GR75 | bug | Illogical | fixed | verified | FINDINGS.tsv | retain the complete authored register alongside inferred edges |
 | HB14F5 | bug | Meta | fixed | verified | FINDINGS.tsv | Maintain 73/73 Build Standard, 0 novelty-gate hits, 0 prose-lint regressions, 10/10 test_journal_papers.py, 6/6 test_hierarchy_boundaries.py, and clean SHA-256 seals. |
 | K5F7 | bug | D-flow | fixed | computer-assisted | FINDINGS.tsv | retain the invalid seed as a negative control; literature priority of the interval bound is unverified |
+| L436F1 | bug | Formalization | fixed | verified | FINDINGS.tsv | Keep the option; it is harmless on 4.35.0. |
 | MC14 | bug | Meta | fixed | verified | FINDINGS.tsv | add a uniqueness test for the source spine to lab/tests |
 | MC22 | bug | Distorted | open | verified | FINDINGS.tsv | recompute r_3^KB with the defined constant 2N+2 and require the midpoint to differ from both endpoints |
 | MC32 | bug | Meta | fixed | verified | FINDINGS.tsv | keep the call signature add(i, cls, zone, finding, evidence, nxt, status, label) and run python scripts/gen_tables.py before every commit that touches the registers |
@@ -633,6 +634,7 @@ side by side instead of one being merged away.
 | GR58 | concern | Psycho | open | speculation | FINDINGS.tsv | assign a rotating hostile seat (MERGE_PROTOCOL 6 suggests it but nobody holds it) |
 | GR63 | concern | Creepy | open | derived | FINDINGS.tsv | enforce lower-label-wins |
 | GR70 | concern | Uncanny Valley | open | derived | FINDINGS.tsv | prove correctness of first-use numbering and of DIMACS serialization and parsing |
+| L436F2 | concern | Formalization | accepted | verified | FINDINGS.tsv | Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then. |
 | M07 | concern | Unreasonable | open | derived | FINDINGS.tsv | numerics |
 | M19 | concern | Psycho | open | reported | FINDINGS.tsv | audit |
 | M30 | concern | Distorted | open | derived | FINDINGS.tsv | control |
@@ -4621,10 +4623,10 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 989 |
+| keep | 990 |
 | close | 744 |
 | replay | 371 |
-| other | 363 |
+| other | 364 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
@@ -4688,5 +4690,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4374**.
+Total rows with a stated lean will: **4376**.
 

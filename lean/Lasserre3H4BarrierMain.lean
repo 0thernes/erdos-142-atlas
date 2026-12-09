@@ -445,7 +445,9 @@ private theorem no_triangle_4aps {u0 u1 u2 u3 u4 u5 : Nat}
         [(0,1,5), (0,2,6), (0,3,7), (0,4,8), (1,2,9), (1,3,10), (1,4,11), (2,3,12), (2,4,13), (3,4,14),
          (5,6,9), (5,7,10), (5,8,11), (6,7,12), (6,8,13), (7,8,14),
          (9,10,12), (9,11,13), (10,11,14), (12,13,14)] := by
-    revert e1 e2 e3 h12e h23e htri; decide
+    -- Lean 4.36.0 needs a larger instance-size budget to synthesize `Decidable` for this goal
+    -- (three `Fin 15` quantifiers over membership in a 20-element `Nat × Nat × Nat` list).
+    revert e1 e2 e3 h12e h23e htri; set_option synthInstance.maxSize 1024 in decide
   intro ⟨g1, g2, g3⟩
   have hmk : ∀ a b c d : Nat, a < b → b < c → c < d → is4AP4 a b c d = true →
       is4APTripleWith b c d a = true ∧ is4APTripleWith a c d b = true ∧

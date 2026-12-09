@@ -2806,6 +2806,15 @@ add("V24F4", "issue", "Formalization",
     "lean/TiltedTowerTheory.lean; lean/TiltedReducibleTower.lean; lean/MultiSpeciesTheory.lean; lean/MultiSpeciesReducibleTower.lean; lean/VerifyV022UnifiedAxioms.lean; lean/VerifyV023UnifiedAxioms.lean; .github/workflows/ci.yml",
     "Explore genuinely non-affine or higher-dimensional reducible tower architectures beyond the 0.559475 multi-species linear-tilt ceiling.", "fixed", "proof-checked")
 
+add("L436F1", "bug", "Formalization",
+    "On Lean 4.36.0 the `revert e1 e2 e3 h12e h23e htri; decide` step in lean/Lasserre3H4BarrierMain.lean (no_triangle_4aps) fails: instance synthesis gives up on Decidable for three Fin 15 quantifiers over membership in a 20-element Nat x Nat x Nat list, blocking six dependent modules. Fixed by running that decide under `set_option synthInstance.maxSize 1024`. On the pinned 4.35.0 the #print axioms output of all 2,624 theorems in the six affected modules is identical before and after the fix.",
+    "lean/Lasserre3H4BarrierMain.lean; lake build on v4.35.0 and v4.36.0; axiom dump of Lasserre3H4BarrierMain, Lasserre3H4RowSums, Lasserre3H4Final, Lasserre3LocH4, Lasserre3LocalizingH4, SubKrawtchoukH4Loc (2026-12-09)",
+    "Keep the option; it is harmless on 4.35.0.", "fixed", "verified")
+add("L436F2", "concern", "Formalization",
+    "Lean 4.36.0 changes axiom reports, not only builds: on erdos-142-frontier-dossier (lean/, 132 audited theorems) 7 theorems newly depend on Classical.choice (cantorCrystal14_valid, cantorCrystal14_blocks_all_27, carryFree_cantor_squared, parity_split_perm_monotone_3ap_free, szekeres122_valid, erdos_selfridge_breaker_wins, resK6D7_has_step8_ap) and monotone_grid_squeeze drops Quot.sound, so the choice-free count falls from 51/132 to 44/132. The Classical use enters through a core simp lemma in Init.Data.Ord.Basic, not through any project proof. All 132 stay within propext, Classical.choice, Quot.sound. Owner decision (2026-12-09): the atlas and the dossier stay on 4.35.0. erdos-142-ten-frontiers moved to 4.36.0 (commit fd362e1) with a byte-identical axiom report.",
+    "VerifyAxioms.lean of erdos-142-frontier-dossier run on v4.35.0 and v4.36.0 (2026-12-09); dependency walk of two of the theorems",
+    "Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then.", "accepted", "verified")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
