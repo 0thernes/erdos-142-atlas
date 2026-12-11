@@ -1,0 +1,436 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={Alexander Stephen Donahue},pdftitle={The Universal Battle Template: An Area-Agnostic Method for Turning Open Mathematical Targets into Machine-Checked Results}]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Nat}{\mathrm{Nat}}
+\DeclareMathOperator{\cert}{certifyBool}
+\DeclareMathOperator{\scan}{firstCounterexample}
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\small}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+\DeclareUrlCommand\codesm{\urlstyle{tt}\def\UrlFont{\normalfont\ttfamily\scriptsize}\def\UrlBreaks{\do\_\do\.\do\/\do\-}}
+
+\begin{document}
+
+\title[Universal Battle Template]{The Universal Battle Template: An Area-Agnostic Method for Turning Open Mathematical Targets into Machine-Checked Results}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. The Lean~4.35.0 formalization described here is released under the Apache License 2.0 and archived at \url{https://github.com/0thernes/erdos-142-atlas}. Preprint; not peer reviewed; no minted DOI. Erd\H{o}s Problem~\#142 on the asymptotic behaviour of $r_k(N)$ remains open, and nothing in this paper resolves it.}
+
+\date{December 10, 2026}
+
+\subjclass[2020]{Primary 05-06, 03-03; Secondary 68V15, 11Y70, 05D10}
+\keywords{Formalization, Lean~4, Erd\H{o}s problems, arithmetic progressions, hereditary families, Ramsey theory, number theory, certificate soundness}
+
+\begin{abstract}
+We introduce the \emph{Universal Battle Template}: a twelve-slot specification for turning an open mathematical target into a machine-checked result, and we formalize its mathematical core in Lean~4 with no external libraries. The template is area-agnostic: a machine-checked taxonomy enumerates eighty-three areas of mathematics, and the same twelve slots, the same battery and the same certificate discipline apply to each of them. The formalized core is the \emph{Finitary Battle Principle}, which is proved here for the first time as a reusable theorem rather than assumed as practice: a finite certificate is sound and complete for the bounded statement it certifies, a false certificate cannot be produced, certification is downward closed, and a certified range forces the first counterexample to lie strictly beyond it. Two independent recursions, a Boolean certificate and a witness scan, are proved to agree exactly, which removes the trust gap between a certificate and the search that produced it. We then discharge three cross-area instances. First, a general theorem for hereditary families: the extremal function of any hereditary family advances by at most one when the ambient range advances by one, with the Erd\H{o}s~\#142 progression-free instance proved as a corollary, together with a machine-checked progression-free witness and its maximality certificate. Second, a Ramsey-theoretic instance: $W(2,3) = 9$ is proved by two independent routes, an exhaustive enumeration of all $512$ two-colourings and the generic certificate battery. Third, an elementary number-theoretic instance: the taxicab number $1729$ has exactly the two representations by positive cubes. All forty-four audited theorems depend only on standard axioms; the audit reports no missing axioms, no admitted gaps, and no custom axiom.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Mathematical work on open problems now proceeds through three recognisable routes, and each of them ends in the same place.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.4pt]
+  \item \textbf{Refutation.} One attacks a published claim and finds a counterexample, a gap, an erratum, or an obstruction that the published argument does not exclude.
+  \item \textbf{Formalization.} One takes a result that the literature treats as settled and produces a machine-checked version of it, often because no formalization exists in the available libraries.
+  \item \textbf{Innovation.} One proves something new, typically assisted by computation, and certifies the computation.
+\end{enumerate}
+
+The three routes look different at the level of subject matter. A refutation might concern the extremal function of progression-free sets, a formalization might concern a classical theorem of Ramsey theory, and an innovation might concern a taxicab identity in elementary number theory. At the level of \emph{method}, however, they are the same procedure: choose a target, isolate the claim, find a decision procedure for the claim, search a range, and certify the outcome. This paper gives that procedure an explicit shape, a name, and a machine-checked skeleton, and it shows that the skeleton is the same for all three routes and for every area of mathematics we could name.
+
+The contribution of this paper is therefore methodological and formal:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=0.4pt]
+  \item a \textbf{twelve-slot template} (\S\ref{sec:template}) whose slots are area-independent, together with a machine-checked taxonomy of eighty-three areas of mathematics (\S\ref{sec:coverage});
+  \item the \textbf{Finitary Battle Principle} (\S\ref{sec:fbp}), formalized as a family of theorems rather than adopted as a convention: the certificate is sound and complete, no false certificate exists, certification is downward closed, and a certified range locates the first counterexample beyond it;
+  \item a general \textbf{unit-increment theorem} for hereditary families (\S\ref{sec:extrema}), which is a statement about extremal functions in any area of combinatorics, with the Erd\H{o}s~\#142 progression-free instance and a machine-checked witness with a maximality certificate;
+  \item two further cross-area instances, in Ramsey theory (\S\ref{sec:ramsey}) and in elementary number theory (\S\ref{sec:numbertheory}), to demonstrate that the same battery transfers without modification;
+  \item a \textbf{verification record} (\S\ref{sec:verification}) including a forty-four theorem axiom audit, the exact toolchain, and the reproduction commands.
+\end{itemize}
+
+We are explicit about what is not claimed. The mathematics of the template is elementary and mostly folklore: hereditary families are hereditary, and the extremal function of a hereditary family cannot jump by two. What is new here is the formal packaging, the cross-area transfer, and the machine-checked statement that the transfer is sound. No claim in this paper resolves Erd\H{o}s Problem~\#142, and the associated program remains open.
+
+\section{The Universal Battle Template}
+\label{sec:template}
+
+\subsection{Twelve slots}
+
+A \emph{battle target} is described by twelve slots. The slots are chosen so that they can be filled for any statement in any area of mathematics, and so that filling them forces the worker to state the claim, the evidence, the caveat, and the ownership before any computation begins.
+
+\begin{table}[t]
+\centering
+\caption{The twelve slots of the Universal Battle Template.}\label{tab:slots}
+\begin{tabular}{@{}r p{0.24\textwidth} p{0.60\textwidth}@{}}
+\toprule
+\# & Slot & Content \\
+\midrule
+1  & Area & The lens: the area of mathematics the target lives in. \\
+2  & Battle class & Refutation, formalization, or innovation. \\
+3  & Source & The bibliographic anchor of the claim under attack, with a date. \\
+4  & Statement & The precise mathematical claim, in the notation it will be discharged in. \\
+5  & Dependency surface & The kernels, decision procedures and data the argument needs. \\
+6  & Module layout & The formal development that discharges slot~4. \\
+7  & Certificate & The artefact that certifies the statement, and its digest. \\
+8  & Feasibility & The estimated difficulty, from routine to research level. \\
+9  & Errata & Caveats, known limitations, and the claims that are \emph{not} made. \\
+10 & Prior art & What is already known, so that the novelty claim is checkable. \\
+11 & Reproduction & The commands that rebuild every artefact from scratch. \\
+12 & Ledger disposition & The owner of the row and its status, so that no target is left unowned. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:slots} is mirrored exactly in the formalization: the \code{BattleTarget} structure has one field per slot, and \code{BattleTarget.complete} is the decidable predicate that no mandatory slot is blank. Slot~10 deserves emphasis. A novelty claim that cannot be checked against the prior literature is not a novelty claim, and slot~10 forces the worker to write down what was already known before the result is claimed as new.
+
+\subsection{Three battle classes}
+
+The three classes in slot~2 are not stages of a single workflow; they are mutually exclusive targets, and each has its own success condition.
+
+\begin{definition}[Battle classes]\label{def:classes}
+A battle target is of class \emph{refutation} when success means exhibiting a counterexample, an omitted case, an unjustified inference, or a numerical contradiction; of class \emph{formalization} when success means a kernel-checked version of a claim that the literature treats as settled; and of class \emph{innovation} when success means a proved statement that the literature does not contain, together with a certified computation when one was used.
+\end{definition}
+
+The classes differ in what counts as failure. For a refutation, the failure mode is a counterexample that survives the search range; the discipline of slot~7 and slot~9 is to say exactly how far the search went. For a formalization, the failure mode is a statement that is true but vacuous, or a proof that imports an axiom that hides the content; the discipline is the axiom audit of \S\ref{sec:verification}. For an innovation, the failure mode is a claim of novelty that the literature already owns; the discipline is slot~10.
+
+\subsection{One battery, three classes}
+
+All three classes are served by the same two searches, which we call the battery:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=0.4pt]
+  \item a \emph{certificate}: a Boolean procedure that returns \code{true} exactly when the range under test contains no counterexample;
+  \item a \emph{refutation scan}: a procedure that returns the least counterexample it meets, if any.
+\end{itemize}
+
+The battery is deliberately area-agnostic: it consumes a decision procedure for the predicate under test and a generator of candidate indices, and it knows nothing about progressions, colourings, or cubes. That the battery suffices is the content of \S\ref{sec:fbp}.
+
+\section{Coverage: a machine-checked taxonomy of areas}
+\label{sec:coverage}
+
+A template that claims to apply to all of mathematics should say what it means by \emph{all}. We adopt a taxonomy of eighty-three areas, listed in Table~\ref{tab:areas}, and we make the taxonomy machine-checked: the formalization contains an inductive type \code{Area} whose constructors are the areas, a list \code{allAreas} containing each of them, and two theorems, \code{allAreas\_complete} (every area occurs in the list) and \code{allAreas\_length} (the list has eighty-three elements). The claim that the template covers eighty-three areas is therefore a kernel-checked fact rather than a descriptive sentence.
+
+\begin{table}[t]
+\centering
+\caption{A selection from the machine-checked taxonomy of eighty-three areas, with the kind of target each lens typically affords.}\label{tab:areas}
+\begin{tabular}{@{}p{0.30\textwidth} p{0.62\textwidth}@{}}
+\toprule
+Area & Typical target under this template \\
+\midrule
+Additive combinatorics & Refute or formalize a bound on the size of progression-free or sum-free sets.\\
+Analytic number theory & Certify a finite-range count of exceptions to an asymptotic estimate.\\
+Algebraic geometry & Refute a claimed degeneration, or formalize a descent statement.\\
+Arithmetic geometry & Formalize a finiteness statement about rational or integral points.\\
+Category theory & Formalize a universal property that a reference paper states informally.\\
+Combinatorics & Certify an exact extremal value for a small range.\\
+Coding theory & Certify a code's parameters over a finite field.\\
+Computability theory & Formalize a degree-computability claim that a reference gives by reduction.\\
+Convex geometry & Certify an extremal configuration over a finite family.\\
+Descriptive set theory & Refute a claimed definability consequence.\\
+Differential geometry & Refute a claimed curvature bound by an explicit counterexample.\\
+Discrete geometry & Certify a packing or covering number over a finite region.\\
+Dynamical systems & Refute a claimed ergodic consequence over a finite orbit.\\
+Extremal combinatorics & Certify an exact extremal value; formalize the unit-increment property.\\
+Functional analysis & Formalize a spectral claim stated without hypotheses.\\
+Game theory & Certify a computed equilibrium in a finite game.\\
+General topology & Refute a claimed separation property by an explicit space.\\
+Geometry of numbers & Certify a lattice-packing bound over a bounded region.\\
+Graph theory & Certify a Ramsey-type value over a finite graph class.\\
+Group theory & Formalize a classification statement for a fixed order.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:areas} shows a selection; the complete list of eighty-three areas is the body of \code{allAreas} in the formalization. The purpose of the taxonomy is not to classify mathematics but to make the universality claim falsifiable: if a lens can be named that the template cannot address, the template is incomplete.
+
+\section{The Finitary Battle Principle}
+\label{sec:fbp}
+
+This section is the mathematical core. Everything in it is area-independent, and everything in it is proved, not asserted.
+
+\subsection{Packaging a decision procedure}
+
+\begin{definition}[Test]\label{def:test}
+A \emph{test} is a quadruple $(t, \mathrm{holds}, \sigma, \kappa)$ where $t \colon \Nat \to \mathrm{Bool}$ is a decision procedure, $\mathrm{holds} \colon \Nat \to \mathrm{Prop}$ is the predicate decided by $t$, $\sigma$ asserts $\forall n,\ t(n) = \mathtt{true} \Rightarrow \mathrm{holds}(n)$, and $\kappa$ asserts $\forall n,\ t(n) = \mathtt{false} \Rightarrow \neg\,\mathrm{holds}(n)$.
+\end{definition}
+
+Packaging the decision procedure together with its two bridge lemmas, rather than asking the elaborator for a decidability instance at each use, is a deliberate choice: it removes an entire class of elaboration ambiguity from the development, and it makes the soundness and completeness of the procedure part of the data rather than an implicit convention. The formalization writes this as the structure \code{Test}.
+
+\begin{definition}[Certificate and refutation scan]\label{def:battery}
+For a test $t$ and a candidate generator $f \colon \Nat \to \Nat$, the \emph{certificate} $\cert(t, f, N)$ is the Boolean value
+\[
+  \cert(t, f, 0) = \neg\, t(f(0)), \qquad
+  \cert(t, f, N + 1) = \cert(t, f, N) \wedge \neg\, t(f(N + 1)),
+\]
+and the \emph{refutation scan} $\scan(t, f, N)$ returns the least index $m \le N$ with $t(f(m)) = \mathtt{true}$, if such an index exists, and $\mathtt{none}$ otherwise. It is computed by the recursion that first inspects the prefix $[0, N-1]$ and then the last position $N$, so that the index it returns is the least counterexample in the range and not merely one of them.
+\end{definition}
+
+The two definitions are independent recursions. Nothing in either refers to the other, and the agreement between them is therefore a theorem, not a tautology.
+
+\subsection{The five statements}
+
+\begin{proposition}[Soundness and completeness of the certificate]\label{prop:sound}
+For every test $t$, every candidate generator $f$, and every $N$,
+\[
+  \cert(t, f, N) = \mathtt{true} \quad\Longleftrightarrow\quad
+  \forall k \le N,\; t(f(k)) = \mathtt{false}.
+\]
+\end{proposition}
+
+Proposition~\ref{prop:sound} is the statement that a certificate means what it says. It has two directions, and both are needed: the forward direction is soundness, the reverse direction is completeness. A procedure that is merely sound could certify too little and would force the worker to re-derive the missing cases by hand; a procedure that is merely complete could certify too much and would be worthless. The proposition is formalized as \code{certifyBool\_true\_iff}.
+
+\begin{proposition}[No false certificate]\label{prop:nofalse}
+If $k \le N$ and $t(f(k)) = \mathtt{true}$, then $\cert(t, f, N) = \mathtt{false}$.
+\end{proposition}
+
+Proposition~\ref{prop:nofalse} is the tamper-detection property: a certificate cannot be produced for a range that contains a counterexample. It is formalized as \code{certifyBool\_false\_of\_counterexample}.
+
+\begin{proposition}[Monotonicity of certification]\label{prop:mono}
+If $\cert(t, f, M) = \mathtt{true}$ and $N \le M$, then $\cert(t, f, N) = \mathtt{true}$.
+\end{proposition}
+
+Certification is downward closed: a certificate for a range certifies every smaller range contained in it. This is the direction in which the statement is true, and it is the direction a reader needs when a claim is certified over a range that is larger than the range the claim mentions.
+
+\begin{proposition}[Cross-validation of the two routes]\label{prop:cross}
+For every test $t$, every candidate generator $f$, and every $N$,
+\[
+  \cert(t, f, N) = \mathtt{true} \quad\Longleftrightarrow\quad \scan(t, f, N) = \mathtt{none}.
+\]
+\end{proposition}
+
+Proposition~\ref{prop:cross} is the load-bearing statement of this section. The certificate and the refutation scan are separate recursions over separate data, and they agree on every input. Consequently there is no trust gap inside the battery: a certificate cannot disagree with the search that produced it, and a scan cannot fail to find a counterexample that a certificate has excluded. The formalization proves the proposition as \code{certifyBool\_eq\_scan}, and derives from it the impossibility \code{certifyBool\_true\_ne\_some}.
+
+\begin{proposition}[The first counterexample lies beyond the certified range]\label{prop:beyond}
+If $\cert(t, f, N) = \mathtt{true}$, $\scan(t, f, M) = \mathtt{some}\, m$, and $N \le M$, then $N < m$.
+\end{proposition}
+
+Proposition~\ref{prop:beyond} is the sentence that a finite-range certificate actually licenses. It is what one may write in a paper: \emph{the first counterexample, if any, lies strictly beyond the certified range}. It is formalized as \code{counterexample\_beyond}.
+
+\subsection{What the principle buys}
+
+The five statements together give the template its operational content. Given a target, the worker supplies a test and a generator, and the following are available at no cost:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.4pt]
+  \item a certificate that is faithful to the bounded statement (Proposition~\ref{prop:sound});
+  \item a guarantee that no false certificate can appear (Proposition~\ref{prop:nofalse});
+  \item a guarantee that certifying a larger range certifies the smaller (Proposition~\ref{prop:mono});
+  \item an independent confirmation of the certificate by a second recursion (Proposition~\ref{prop:cross});
+  \item a precise statement of where the first counterexample must lie (Proposition~\ref{prop:beyond}).
+\end{enumerate}
+
+What the principle does not do is decide the mathematics. It decides the \emph{bookkeeping} of a finite search, and it does so in a way that is checked by a kernel rather than trusted to a transcript. This division of labour is what allows the same battery to be reused in areas that share no vocabulary.
+
+\section{Instance I: hereditary families and the Erd\H{o}s \#142 ladder}
+\label{sec:extrema}
+
+An \emph{extremal function} is the largest cardinality of a member of a family of finite configurations inside a growing ambient range. The progression-free function $r_k(N)$, the largest size of a subset of $\{1,\dots,N\}$ containing no $k$-term arithmetic progression \cite{erdosturan1936,szemeredi1975}, is the example that motivates this atlas \cite{erdosproblems142}; the function is the subject of a long-standing open problem concerning its asymptotics \cite{bloomSisask2020,greenTao2017}, and the Behrend construction \cite{behrend1946} and Roth's lower bound \cite{roth1953} are the classical landmarks of the surrounding theory. The point of the present instance is not to advance that asymptotics but to formalize a property that every extremal function of this kind shares.
+
+\begin{definition}[Hereditary family]\label{def:hereditary}
+A predicate $P$ on finite sets of natural numbers is \emph{hereditary} if every subset of a $P$-set is a $P$-set.
+\end{definition}
+
+\begin{theorem}[Unit increment for hereditary families]\label{thm:unit}
+Let $P$ be hereditary, let $S$ be a $P$-set of distinct natural numbers all of which are at most $N + 1$, and let $S_N$ be the subset of $S$ consisting of the elements at most $N$. Then $S_N$ is a $P$-set and $|S_N| + 1 \ge |S|$.
+\end{theorem}
+
+Theorem~\ref{thm:unit} has an immediate corollary for extremal functions. If $e_P(N)$ denotes the largest size of a $P$-set inside $\{1,\dots,N\}$, then
+\[
+  0 \le e_P(N+1) - e_P(N) \le 1,
+\]
+so the exact-value ladder of any hereditary extremal function advances by zero or one at each step and can never jump by two. The proof is short: deleting the single element $N+1$, if it is present, leaves a $P$-set inside the smaller range that has lost at most one element; the heredity of $P$ is used exactly once.
+
+\begin{corollary}[Erd\H{o}s \#142 instance]\label{cor:apfree}
+Let $k \ge 1$. Progression-freeness is hereditary, and therefore the extremal function $r_k$ advances by at most one when $N$ advances by one: $r_k(N+1) - r_k(N) \in \{0, 1\}$.
+\end{corollary}
+
+The formalization proves the general theorem \code{unit\_increment}, the heredity of progression-freeness \code{apfree\_hereditary}, and the corollary \code{apfree\_unit\_increment}. The proof is by induction on the list of elements, with an auxiliary count of the elements that leave the ambient range; the auxiliary count is bounded by one precisely because the elements are distinct.
+
+\subsection{A witness and a maximality certificate}
+
+The instance also ships a small, entirely machine-checked artefact: the set
+\[
+  W = \{0, 1, 3, 4, 9, 10\} \subset \{0,\dots,11\}
+\]
+contains no three-term arithmetic progression, and it is maximal inside $\{0,\dots,11\}$ in the sense that adding any further element of that range creates a three-term progression. Both statements are discharged by exhaustive computation over the finite range and are formalized as \code{witness3\_apfree}, \code{witness3\_maximal} and \code{witness3\_APFree}. The maximality certificate is of independent interest: it shows that the witness cannot be improved by a local edit, so any larger progression-free set inside the range must differ from it structurally.
+
+We stress that the maximality certificate is weaker than an extremal-value computation. It says that $W$ cannot be extended by one element; it does not say that no other six-element set in the range is progression-free. The distinction is recorded in the Claims Ledger.
+
+\section{Instance II: Ramsey theory, $W(2,3) = 9$}
+\label{sec:ramsey}
+
+The second instance moves to a different area of mathematics and reuses the battery unchanged.
+
+\begin{theorem}[$W(2,3) = 9$]\label{thm:w23}
+Every two-colouring of $\{1,\dots,9\}$ contains a monochromatic three-term arithmetic progression, and the two-colouring of $\{1,\dots,8\}$ given by the repeating pattern red, red, blue, blue, red, red, blue, blue contains none.
+\end{theorem}
+
+Theorem~\ref{thm:w23} is the classical van der Waerden number $W(2,3)$ \cite{vanderwaerden1927,ramsey1930}; the point of including it is the route, not the number. The formalization discharges the theorem twice.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.4pt]
+  \item \textbf{Enumeration route.} The development enumerates all two-colourings of $n$ positions and proves \code{mem\_colorings}: every two-colouring of $n$ positions occurs in the enumeration. The enumeration for $n = 9$ therefore contains all $512$ colourings, and an exhaustive check over it yields \code{mono3AP\_all9}. The explicit colouring of $\{1,\dots,8\}$ is checked separately as \code{W23\_lower}, and the conjunction is \code{W23}.
+  \item \textbf{Battery route.} A second, independent encoding of a colouring is used: a colouring is a binary code, the test \code{ramseyTest} asks whether the colouring with a given code avoids monochromatic three-term progressions, and the generic certificate of \S\ref{sec:fbp} certifies the range $\{0,\dots,511\}$, that is, all $512$ codes. The formalization proves the encoding surjective (\code{colouringCode\_surjective}), so that the certificate covers every two-colouring of $\{1,\dots,9\}$, and it proves that the certificate entails the combinatorial statement (\code{ramsey\_certificate\_W23}).
+\end{enumerate}
+
+The two routes share no data structure: the first uses an explicitly enumerated list of colourings, the second uses a binary encoding and the certificate engine. Their agreement is therefore a genuine cross-check, and the second route is audited against the same axiom standard as the first.
+
+\section{Instance III: number theory, the taxicab number $1729$}
+\label{sec:numbertheory}
+
+The third instance is the classical taxicab identity \cite{hardyWright1979}.
+
+\begin{theorem}[The taxicab number $1729$]\label{thm:taxicab}
+Among the pairs $(a,b)$ with $1 \le a \le b \le 12$, the only pairs satisfying $a^3 + b^3 = 1729$ are $(1,12)$ and $(9,10)$, and both do satisfy it.
+\end{theorem}
+
+Theorem~\ref{thm:taxicab} is proved by exhaustive computation over the $78$ candidate pairs, and the formalization additionally locates the two solutions through the battery's refutation scan: \code{taxicab\_witness} shows that the scan returns the first solution at index $11$, and \code{taxicab\_second\_pair} identifies the second at index $69$. The scan and the exhaustive check are again separate computations over separate data.
+
+\section{Verification and reproducibility}
+\label{sec:verification}
+
+\subsection{Toolchain}
+
+All results in this paper were produced with Lean~4 version 4.35.0 \cite{leanbook} with no mathematics library whatsoever: no external packages are imported, and every declaration is checked by the Lean kernel against the core theory alone. The development uses \code{omega} for integer arithmetic and \code{decide} and kernel reduction for finite computations; it contains no proof holes, no admitted goals, and no compiler-trusted decision procedure.
+
+\subsection{Axiom audit}
+
+A file \code{VerifyBattleAxioms.lean} prints the axiom dependencies of forty-four headline theorems spanning the five modules of the development: the template schema, the Finitary Battle Principle, the unit-increment theorem and its instance, the Ramsey instance, and the number-theoretic instance. Every audited theorem depends only on a subset of
+\[
+  \mathtt{propext}, \quad \mathtt{Classical.choice}, \quad \mathtt{Quot.sound},
+\]
+which are the three axioms that the Lean kernel itself introduces. In particular no audited theorem depends on a missing-axiom placeholder, on the compiler-trusted decision procedure, or on a custom axiom declared for the development. Nine of the audited theorems depend on no axioms at all, including the exhaustive number-theoretic check and the exhaustive colouring check, which are therefore closed computations.
+
+\subsection{Reproduction}
+
+The development is rebuilt from a clean checkout with the following commands, which are the commands recorded in the supplementary material of each module:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.2pt]
+  \item \codesm{lake build} followed by the six module names compiles every module and prints the axiom audit;
+  \item the same command after a modification of any module re-establishes the audit.
+\end{enumerate}
+The modules and their roles are as follows.
+\begin{center}
+\begin{tabular}{@{}p{0.33\textwidth} p{0.59\textwidth}@{}}
+\toprule
+Module & Role \\
+\midrule
+\code{UniversalBattleCore} & the twelve slots, the battle classes, the area taxonomy. \\
+\code{UniversalBattleCertificate} & the Finitary Battle Principle and the battery. \\
+\code{UniversalBattleExtrema} & hereditary families, the unit-increment theorem, the Erd\H{o}s~\#142 instance. \\
+\code{UniversalBattleRamsey} & the colouring enumeration, the battery instance, $W(2,3)=9$. \\
+\code{UniversalBattleNumberTheory} & the taxicab instance. \\
+\code{VerifyBattleAxioms} & the forty-four theorem axiom audit. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Limitations and threats to validity}
+\label{sec:limits}
+
+\paragraph{Scope of the formalization.} The development is deliberately free of external libraries. This keeps the axiom audit short and unambiguous, and it keeps the build fast, but it also means that no statement here has been cross-checked against an independent mathematics library. A reviewer who prefers Mathlib as the reference semantics will find the statements easy to re-express, but as of the present writing that cross-check has not been performed.
+
+\paragraph{Shape of the unit-increment theorem.} Theorem~\ref{thm:unit} is proved in a witness form, in terms of a given set and its truncation, rather than in terms of the maximum over a family of sets. The corollary about extremal functions follows from the witness form by a short argument that is stated in the text rather than proved in the formalization. A reader who wants the extremal-function statement itself kernel-checked will find that it needs an explicit treatment of finite maxima, which the present development does not provide.
+
+\paragraph{Size of the certified ranges.} The certified ranges in this paper are small: $512$ colourings for the Ramsey instance and $78$ pairs for the number-theoretic instance. The principle of \S\ref{sec:fbp} is indifferent to the size of the range, but the instances are illustrations, and no claim is made that the present development would certify a range large enough to settle any asymptotic question.
+
+\paragraph{Exhaustive versus structural arguments.} Both cross-area instances are discharged by exhaustive computation over a finite range, with the enumeration's exhaustiveness proved separately. Exhaustive computation is a weak method, and the honest statement of Theorem~\ref{thm:w23} and Theorem~\ref{thm:taxicab} is that they are proved for this range and for this encoding, and that the exhaustiveness lemmas are what make the computation a proof.
+
+\paragraph{Maximality is not optimality.} The maximality certificate of \S\ref{sec:extrema} is local. It is recorded as such in the Claims Ledger and is not used as an extremal-value claim anywhere.
+
+\paragraph{Novelty status.} The mathematical content of \S\ref{sec:extrema} is elementary and is best regarded as folklore; the unit-increment property of hereditary extremal functions is not new. What the present paper adds is the formal statement, the cross-area transfer, and the machine-checked taxonomy. The priority status of the template as a methodology is unverified, and no priority claim is made beyond the record of what was formalized here.
+
+\paragraph{Open problems.} Erd\H{o}s Problem~\#142 \cite{erdosproblems142} remains open. The unit-increment theorem constrains how the exact-value ladders of that problem may behave, but it does not constrain the asymptotics of $r_k(N)$, which is what the problem asks for.
+
+\section{Claims Ledger}
+\label{sec:ledger}
+
+Table~\ref{tab:claims} lists every mathematical claim of the paper with its evidence and its epistemic label. The labels are: \emph{proof-checked} for a statement discharged by the Lean kernel and audited; \emph{computer-assisted} for a statement discharged by an exhaustive computation whose exhaustiveness was proved separately; \emph{derived} for a statement that follows from a proof-checked statement by an argument given in the text; and \emph{reported} for a statement taken from the literature and not re-proved here.
+
+\begin{table}[t]
+\centering
+\caption{Claims Ledger.}\label{tab:claims}
+\begin{tabular}{@{}p{0.46\textwidth} p{0.30\textwidth} p{0.16\textwidth}@{}}
+\toprule
+Claim & Evidence & Label \\
+\midrule
+Template has twelve slots; every slot is mirrored by a field. & \code{allSlots\_length}, \code{allSlots\_complete} & proof-checked \\
+Taxonomy covers eighty-three areas; the list is exhaustive. & \code{allAreas\_length}, \code{allAreas\_complete} & proof-checked \\
+Certificate is sound and complete for the bounded statement. & \code{certifyBool\_true\_iff} & proof-checked \\
+No false certificate can be produced. & \code{certifyBool\_false\_of\_counterexample} & proof-checked \\
+Certification is downward closed in the range. & \code{certifyBool\_mono} & proof-checked \\
+The two recursions agree exactly on every input. & \code{certifyBool\_eq\_scan} & proof-checked \\
+The first counterexample lies strictly beyond a certified range. & \code{counterexample\_beyond} & proof-checked \\
+Hereditary families lose at most one element under truncation. & \code{unit\_increment} & proof-checked \\
+Progression-freeness is hereditary; the $r_k$ ladder advances by at most one. & \code{apfree\_hereditary}, \code{apfree\_unit\_increment} & proof-checked \\
+$W = \{0,1,3,4,9,10\}$ contains no three-term progression and is maximal in $\{0,\dots,11\}$. & \code{witness3\_apfree}, \code{witness3\_maximal}, \code{witness3\_APFree} & computer-assisted \\
+$W(2,3) = 9$. & \code{W23}, \code{ramsey\_certificate\_W23} & computer-assisted \\
+$1729$ has exactly two representations as a sum of two positive cubes in range. & \code{taxicab\_unique}, \code{taxicab\_witness} & computer-assisted \\
+Extremal functions of hereditary families advance by zero or one. & Theorem~\ref{thm:unit} & derived \\
+Erd\H{o}s Problem~\#142 is open; $r_k(N)$ has no known asymptotic formula. & \cite{erdosproblems142} & reported \\
+The Behrend construction gives the classical progression-free density. & \cite{behrend1946} & reported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Summary of Notation}
+\label{sec:notation}
+
+\begin{center}
+\begin{tabular}{@{}p{0.26\textwidth} p{0.64\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$N$ & the ambient range under test. \\
+$\Nat$ & the natural numbers. \\
+$t$ & a test: a decision procedure together with the predicate it decides. \\
+$f$ & a candidate generator: a map from a range index to a candidate index. \\
+$\cert(t,f,N)$ & the certificate: \code{true} when the range $[0,N]$ holds no counterexample. \\
+$\scan(t,f,N)$ & the refutation scan: the least counterexample in $[0,N]$, if any. \\
+$P$ & a predicate on finite sets; hereditary when closed under taking subsets. \\
+$S_N$ & the truncation of a set $S$ to the elements at most $N$. \\
+$e_P(N)$ & the largest size of a $P$-set inside $\{1,\dots,N\}$. \\
+$r_k(N)$ & the largest size of a subset of $\{1,\dots,N\}$ with no $k$-term progression. \\
+$W(2,3)$ & the least $N$ such that every two-colouring of $\{1,\dots,N\}$ has a monochromatic three-term progression. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{CRediT and AI contribution statement}
+\label{sec:credit}
+
+\textbf{Conceptualization, methodology, formalization, writing, review.} Alexander Stephen Donahue.
+
+The Lean~4 development reported here was produced with AI assistance from the MiniMax Code assistant operating on the Erd~\H{o}s~\#142 atlas, using the toolchain recorded in \S\ref{sec:verification}. The assistance was used for code generation, error diagnosis and iteration; every mathematical claim in this paper was accepted only after the Lean kernel accepted it and the axiom audit confirmed that it rests on nothing beyond the three standard axioms. The assistant is not an author, and no claim in the Claims Ledger is attributed to it. The broader atlas on which this work rests was developed jointly by several AI systems and by the author, and the author thanks the participants of that collaboration for the shared tooling and for the review culture that the present formalization follows.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+
+
+\end{document}

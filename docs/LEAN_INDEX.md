@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 640 |
+| `.lean` files indexed | 646 |
 | Lake projects | 22 |
 | Files in no Lake project | 38 |
-| `theorem` + `lemma` declarations | 14094 |
+| `theorem` + `lemma` declarations | 14142 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 37 |
@@ -44,7 +44,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 440 | 10884 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 446 | 10932 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
 | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
 | `lean/palomar_capset_deg6_sandwich` | `leanprover/lean4:v4.35.0` | no | 5 | 40 | 0 |
@@ -549,12 +549,18 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/TiltedTowerShardLo2.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib TiltedTowerShardLo2) |
 | `lean/TiltedTowerShardLo3.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib TiltedTowerShardLo3) |
 | `lean/TiltedTowerTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 84 | 0 | no | lake target (lean_lib TiltedTowerTheory) |
+| `lean/UniversalBattleCertificate.lean` | `lean` | `leanprover/lean4:v4.35.0` | 13 | 0 | no | lake target (lean_lib UniversalBattleCertificate) |
+| `lean/UniversalBattleCore.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib UniversalBattleCore) |
+| `lean/UniversalBattleExtrema.lean` | `lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib UniversalBattleExtrema) |
+| `lean/UniversalBattleNumberTheory.lean` | `lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib UniversalBattleNumberTheory) |
+| `lean/UniversalBattleRamsey.lean` | `lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib UniversalBattleRamsey) |
 | `lean/UniversalCriticalLasserre.lean` | `lean` | `leanprover/lean4:v4.35.0` | 47 | 0 | no | lake target (lean_lib UniversalCriticalLasserre) |
 | `lean/UniversalRookDuality.lean` | `lean` | `leanprover/lean4:v4.35.0` | 49 | 0 | no | lake target (lean_lib UniversalRookDuality) |
 | `lean/UniversalRookDualityAllR.lean` | `lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib UniversalRookDualityAllR) |
 | `lean/VerifyAG26UnifiedAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAG26UnifiedAxioms) |
 | `lean/VerifyAG27Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAG27Axioms) |
 | `lean/VerifyAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lean/VerifyBattleAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyBattleAxioms) |
 | `lean/VerifyBehrendTransferAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyBehrendTransferAxioms) |
 | `lean/VerifyCapSetDeg6SandwichAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib VerifyCapSetDeg6SandwichAxioms) |
 | `lean/VerifyCapSetPhaseAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyCapSetPhaseAxioms) |
@@ -866,6 +872,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 640 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 646 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

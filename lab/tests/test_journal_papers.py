@@ -36,6 +36,7 @@ JOURNAL_PAPERS = [
     ("papers/journal/paper19-walsh-hoffman-and-supercritical-sos", "Donahue_2026_walsh_hoffman_and_supercritical_sos.pdf", True),
     ("papers/journal/paper20-degree6-capset-phase-and-exact-frontiers", "Donahue_2026_degree6_capset_phase_and_exact_frontiers.pdf", True),
     ("papers/journal/paper21-capset-deg6-sandwich-and-prime-resonance", "Donahue_2026_capset_deg6_sandwich_and_prime_resonance.pdf", True),
+    ("papers/journal/paper22-universal-battle-template", "Donahue_2026_universal_battle_template.pdf", True),
 ]
 
 FORBIDDEN_BIB_PATTERNS = [
@@ -624,6 +625,24 @@ CITED_LEAN_SYMBOLS = [
     ("lean/SA2PrimeResonanceAllOddP.lean", "tamper_H17_dropped_tpl_rejected"),
     ("lean/SA2PrimeResonanceAllOddP.lean", "tamper_H17_omit_prime17_rejected"),
     ("lean/VerifyCapSetDeg6SandwichAxioms.lean", "capset_deg6_sandwich_and_separation_all_n_ge_4"),
+    ("lean/UniversalBattleCore.lean", "allAreas_complete"),
+    ("lean/UniversalBattleCore.lean", "allAreas_length"),
+    ("lean/UniversalBattleCore.lean", "allSlots_length"),
+    ("lean/UniversalBattleCertificate.lean", "certifyBool_true_iff"),
+    ("lean/UniversalBattleCertificate.lean", "certifyBool_eq_scan"),
+    ("lean/UniversalBattleCertificate.lean", "certifyBool_mono"),
+    ("lean/UniversalBattleCertificate.lean", "counterexample_beyond"),
+    ("lean/UniversalBattleExtrema.lean", "unit_increment"),
+    ("lean/UniversalBattleExtrema.lean", "apfree_hereditary"),
+    ("lean/UniversalBattleExtrema.lean", "apfree_unit_increment"),
+    ("lean/UniversalBattleExtrema.lean", "witness3_APFree"),
+    ("lean/UniversalBattleExtrema.lean", "witness3_maximal"),
+    ("lean/UniversalBattleRamsey.lean", "mem_colorings"),
+    ("lean/UniversalBattleRamsey.lean", "W23"),
+    ("lean/UniversalBattleRamsey.lean", "ramsey_certificate"),
+    ("lean/UniversalBattleRamsey.lean", "ramsey_certificate_W23"),
+    ("lean/UniversalBattleNumberTheory.lean", "taxicab_unique"),
+    ("lean/UniversalBattleNumberTheory.lean", "taxicab_witness"),
 ]
 
 
