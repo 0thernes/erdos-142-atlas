@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COMPILER = ["lean", "+leanprover/lean4:v4.35.0", "-DwarningAsError=true"]
 SOURCES = (
+    "lab/adjacent_windows/Windows.lean",
+    "lab/adjacent_windows/Switch.lean",
     "lab/sparse_formal/LocalWindows.lean",
     "lab/sparse_formal/OneThreeDensity.lean",
     "lab/atlas_review_20261130/CutoffDensity.lean",

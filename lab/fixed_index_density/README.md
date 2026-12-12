@@ -1,5 +1,7 @@
 # A fixed adjacent ratio on a positive upper-density set of lengths
 
+> **11 December 2026 update.** [Roadmap 27](../adjacent_windows/README.md) gives a set of upper natural and upper logarithmic density one at the same exponent, with a possibly different fixed index and coefficient. The argument below records the earlier counting result. Its sharpness example concerns abstract factors. Interval extrema obey an additional block inequality.
+
 **P1 Corollary 5.9 · gap · derived.** Write $r_j(N)$ for the largest size of a subset of $\{1,\ldots,N\}$ avoiding nonconstant $j$-term arithmetic progressions. There is an index $j\in\{3,\ldots,4096\}$ and a constant $d>0$ for which the set
 
 $$

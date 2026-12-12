@@ -1,6 +1,6 @@
 # The r₃/r_j separation — a careful note (#4)
 
-**Status: derived; depends on the unrefereed Raghavan 2026 preprint. Liminf, unnamed j, not a limit.** This is the atlas's closest statement to Erdős's own ratio question.
+**Status · derived.** The 3–64 range depends on the Raghavan preprint. The [11 December 2026 extension](adjacent_windows/README.md) gives upper natural and upper logarithmic density one at a shrinking threshold. The fixed index remains unnamed. This page preserves the earlier product argument.
 
 ## Statement
 
@@ -38,7 +38,7 @@ So the separation is a genuine asymptotic statement, but it is **not numerically
 ## What would upgrade it
 
 1. A full limit for a fixed `j` (would answer Erdős's ratio question).
-2. A refereed Raghavan, or the same argument with a published exponent (costs: `m ≥ 513`).
+2. A published input reaching the smaller range. The published 1/12 exponent gives `m ≥ 4097`. The `m ≥ 513` route here uses the separate Bloom–Sisask 1/9 preprint.
 3. A constructive identification of the minimizing `j` along a subsequence (currently the pigeonhole gives no name).
 
 **Ask Bloom/Raghavan:** is the `m=65` (Raghavan) form written anywhere? The `m=513`/4097 forms may be folklore; the `m=65` version is new only in the constant, not the idea.

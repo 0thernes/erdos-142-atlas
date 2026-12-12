@@ -1,0 +1,335 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{173D59}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\textsc{Erd\H os 142 Atlas}\quad / \quad Adjacent ratios}
+\fancyhead[R]{\small Research note 27}
+\fancyfoot[L]{\footnotesize Working paper \quad 11 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\exp}
+\newcommand{\dd}{\overline d}
+\newcommand{\DL}{\overline d_{\log}}
+\newcommand{\N}{\mathbb N}
+\title{\color{navy}Long intervals of small adjacent ratios\\for progression-free sets}
+\author{Erd\H os \#142 Atlas collaboration\\
+\small Directed by Alexander Stephen Donahue, Independent Researcher\\
+\small Spokane, Washington \quad \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026 \quad $\cdot$ \quad AI-assisted working paper}
+\begin{document}
+\maketitle
+\begin{abstract}
+For some fixed $3\le j\le4096$ and $d>0$, the ratio $r_j(n)/r_{j+1}(n)$
+is at most $\exp(-d(\log n)^{1/12})$ on a single set of upper natural
+and upper logarithmic density one. More precisely, for each $H\ge2$ the
+set contains every integer in $[Y^{1/H},Y]$ for arbitrarily large $Y$.
+The proof uses published endpoint estimates and an elementary interval
+partition. Raghavan's preprint would reduce 4096 to 64. We give a
+two-index alternative and an integer model explaining why these
+estimates alone cannot force convergence along all lengths. The
+index is non-effective. The asymptotic formula in Erd\H os \#142 remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 11B05, 05D10.
+
+\section{Which ratio is small?}
+Let $r_k(n)$ be the largest size of a subset of $\{1,\ldots,n\}$ containing
+no $k$-term arithmetic progression of positive difference. For $k\ge3$
+and $n\ge1$, write
+\[
+ d_k(n)=r_k(n)/n,\qquad G_k(n)=-\log d_k(n),\qquad
+ q_k(n)=r_k(n)/r_{k+1}(n)=e^{G_{k+1}(n)-G_k(n)} .
+\]
+All logarithms are natural unless a base is displayed. Erd\H os
+\cite[p.~92]{E} credits Szemer\'edi with the observation that convergence
+of $q_k$ to zero was unknown even for $k=3$. The classical endpoint
+comparison in the Atlas \cite{A} bounds
+$\prod_{j=3}^{K-1}q_j(n)=d_3(n)/d_K(n)$ for every large $n$.
+Pigeonholing its small factors gives a fixed index on a set of upper
+density at least $1/(K-3)$. Here we instead locate the first place where
+a \emph{uniform lower bound on the defect} fails.
+
+For a set $E$ of positive integers use
+\[
+ \dd(E)=\limsup_{Y\to\infty}\frac{\#(E\cap[1,Y])}{Y},\qquad
+ \DL(E)=\limsup_{Y\to\infty}\frac{1}{\log Y}
+        \sum_{\substack{n\le Y\\n\in E}}\frac1n .
+\]
+Both quantities can be one while the corresponding lower densities are
+zero. The distinction matters for this problem.
+
+\section{A fixed index at the full scale}
+Put $\Phi(n)=(\log n)^a/(\log\log n)^u$ for sufficiently large $n$,
+where $a>0$, $u\ge0$. Only the tail matters. Assume for some integer
+$K>3$ and $c>0$ that
+\begin{equation}\label{eq:end}
+ G_3(n)\ge c\Phi(n)\ \text{eventually},\qquad
+ \liminf_{n\to\infty} G_K(n)/\Phi(n)=0.
+\end{equation}
+
+\begin{lemma}\label{lem:blocks}
+For $1\le x\le y$ we have
+$d_k(y)\le2d_k(x)$ and hence $G_k(x)\le G_k(y)+\log 2$.
+\end{lemma}
+\begin{proof}
+Partition $[1,y]$ into $\ceil{y/x}$ intervals of length at most $x$.
+Restriction and translation preserve avoidance. Thus
+$r_k(y)\le\ceil{y/x}r_k(x)$, and $\ceil{y/x}\le2y/x$.
+\end{proof}
+
+\begin{theorem}\label{th:power}
+Under \eqref{eq:end} there are a fixed $3\le j<K$ and $d>0$ such
+that for every integer $H\ge2$ and arbitrarily large integers $Y$,
+\[
+  q_j(n)\le\exp(-d\Phi(n)) \quad
+  \text{for every integer }Y^{1/H}\le n\le Y.
+\]
+The set defined by this inequality has $\dd=\DL=1$.
+\end{theorem}
+\begin{proof}
+Let $j+1$ be the least $k\in[3,K]$ with $\liminf G_k/\Phi=0$.
+The hypotheses and nonnegativity give $3\le j<K$ and some $\eta>0$
+with $G_j(n)\ge\eta\Phi(n)$ eventually, even if the preceding
+limit inferior is infinite. Fix $H$. There are arbitrarily large $Y$ with
+\[
+ G_{j+1}(Y)+\log 2\le \eta\Phi(Y)/(2H^a).
+\]
+For $Y^{1/H}\le n\le Y$, one has $\Phi(n)\ge H^{-a}\Phi(Y)$ once
+$Y$ is large. Lemma~\ref{lem:blocks} gives $G_{j+1}(n)\le\eta\Phi(n)/2$.
+Subtracting defects proves the assertion with $d=\eta/2$, independent of $H$.
+At these cutoffs the missed proportion is at most $Y^{1/H-1}$ and
+the included harmonic sum is at least $(1-1/H)\log Y-O(1)$.
+Take limit superiors for fixed $H$, then let $H$ increase.
+\end{proof}
+
+\noindent\textbf{Inputs.}
+O'Bryant's construction \cite[Cor.~1]{OB} gives
+$G_K(n)\le C_K(\log n)^{1/\ceil{\log_2 K}}$ eventually.
+The changes of logarithm base and prefactors are absorbed in $C_K$.
+In every row below the last exponent is strictly smaller than $a$,
+so in fact $G_K=o(\Phi)$. Each row has its own existential index and constant.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Input for $G_3$ & $(a,u)$ & $K$ & range of $j$ & exponent for $G_K$\\
+\midrule
+Kelley--Meka, published \cite{KM,BS} & $(1/12,0)$ & 4097 & $3$--$4096$ & $1/13$\\
+Bloom--Sisask, preprint \cite{BS9} & $(1/9,0)$ & 513 & $3$--$512$ & $1/10$\\
+Raghavan, preprint \cite[Thm.~1.4]{R} & $(1/6,1/6)$ & 65 & $3$--$64$ & $1/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses the theorem statement in version 3. Taking $u=1$
+also works with the weaker wording of its abstract. No new upper bound
+for $r_3$ is assumed beyond the source indicated in each row.
+
+\section{Prescribing the growth of the intervals}
+The preceding theorem does not control how quickly $H$ increases with $Y$.
+A different comparison supplies a specific growth law at a weaker rate.
+
+\begin{lemma}\label{lem:cells}
+For $s\ge3$, $m\ge1$, positive integers $x_0\le\cdots\le x_m$ and $D>0$,
+suppose
+\[
+ (4D)^m d_s(x_0)<d_{s+m}(x_m).
+\]
+Then some $0\le i<m$ satisfies $Dq_{s+i}(n)\le1$ for every
+integer $n\in[x_i,x_{i+1}]$.
+\end{lemma}
+\begin{proof}
+If a cell fails, choose a violating $n$. Twice applying
+Lemma~\ref{lem:blocks} gives
+$d_{s+i+1}(x_{i+1})\le2d_{s+i+1}(n)<2D d_{s+i}(n)
+\le4D d_{s+i}(x_i)$. Multiplying over all cells would contradict the
+strict endpoint inequality.
+\end{proof}
+
+\begin{proposition}\label{prop:grid}
+Suppose $G_3(n)\ge c\Phi(n)$ and $G_K(n)\le C(\log n)^b$
+eventually with $0<b<a$. Set $m=K-3$. Choose
+$1<p<(a/b)^{1/m}$ and $0<\gamma<a/p^m$.
+For one fixed $3\le j<K$ there are arbitrarily large integers $T$
+and a fixed $i=j-3$ such that
+\[
+  q_j(n)\le e^{-(\log n)^\gamma}\quad
+  \text{for all } n\in
+  \big[\ceil{\exp(T^{p^i})},\,\ceil{\exp(T^{p^{i+1}})}\big].
+\]
+\end{proposition}
+\begin{proof}
+Use the displayed endpoints $x_i$ in Lemma~\ref{lem:cells}.
+Since $bp^m<a$, the difference $G_3(x_0)-G_K(x_m)$ is eventually
+at least $c\Phi(x_0)/2$. Take $D=\ceil{\exp(c\Phi(x_0)/(4m))}$.
+Then $m\log(4D)<c\Phi(x_0)/2$ eventually. Also
+$(\log x_m)^\gamma=o(\Phi(x_0))$. Some cell recurs for unbounded $T$
+by finiteness. Its right endpoint eventually exceeds every fixed
+power of its left endpoint. The index may differ from that of
+Theorem~\ref{th:power}.
+\end{proof}
+
+\section{If the all-length limit fails}
+There is an additional restriction on any failure of convergence.
+We give the simultaneous version since two separate upper-density-one
+statements need not hold together.
+
+\begin{theorem}\label{th:two}
+Suppose $G_3\ge c\Phi$ eventually and $G_K=o(\Phi)$.
+For the index $j$ of Theorem~\ref{th:power}, either $q_j(n)\to0$,
+or there is a fixed $\ell$ with $j<\ell<K$ such that for every
+$0<\gamma<a$ the set
+\[
+ \{n:\max(q_j(n),q_\ell(n))\le\exp(-(\log n)^\gamma)\}
+\]
+has upper natural and upper logarithmic density one.
+\end{theorem}
+\begin{proof}
+Use $\eta$ from Theorem~\ref{th:power}. If $q_j$ fails to tend to zero,
+then $q_j(X)\ge\varepsilon$ for arbitrarily large $X$ and some
+$\varepsilon>0$. Thus $G_{j+1}(X)\ge\eta\Phi(X)/2$ along such a
+sequence after discarding a finite prefix. In particular $m=K-j-1\ge1$.
+
+Fix an integer $H\ge 2$, put $R=H^m$, and set $\delta=\eta/(8R^a)$.
+For each such $X$ take the first integer $Y>X$ with
+$G_{j+1}(Y)<\delta\Phi(Y)$. It exists by the choice of $j$.
+For sufficiently large $X$, Lemma~\ref{lem:blocks} implies
+$X<Y^{1/R}$, since otherwise
+\[
+ \tfrac12\eta\Phi(X)\le G_{j+1}(X)
+ \le \delta\Phi(Y)+\log 2\le \tfrac18\eta\Phi(X)+\log 2 .
+\]
+Consequently throughout $Y^{1/R}\le n<Y$ we have
+\[
+ \delta\Phi(n)\le G_{j+1}(n)\le\delta\Phi(Y)+\log 2
+ \le \eta\Phi(n)/4.
+\]
+The first inequality uses the choice of the first crossing. The last
+uses $\Phi(n)\ge R^{-a}\Phi(Y)$. This already bounds $q_j$.
+
+Now put $x_i=\ceil{Y^{1/H^{m-i}}}$ for $0\le i<m$ and $x_m=Y-1$.
+For each fixed $H$ and large $X$ we have
+$G_{j+1}(x_0)-G_K(x_m)\ge\delta R^{-a}\Phi(Y)/2$.
+Apply Lemma~\ref{lem:cells} with $s=j+1$ and
+$D=\exp(\delta R^{-a}\Phi(Y)/(4m))$.
+Some cell has a second small ratio. For fixed $H$ some cell works for
+arbitrarily large $Y$, and one cell index so obtained recurs for unbounded $H$.
+This fixes $\ell$. For each such fixed $H$, both bounds imply the displayed
+threshold for any fixed $\gamma<a$ once $Y$ is large, since
+$(\log Y)^\gamma=o(\Phi(Y))$. At the right endpoint the cell occupies
+a proportion tending to one and a harmonic proportion tending to $1-1/H$.
+Now let $H$ grow.
+\end{proof}
+
+There is also a simpler test for changes of the minimizing index. Any
+finite family of labels covering a tail either has a label covering a
+tail or admits distinct fixed labels at consecutive arguments arbitrarily
+far out. Otherwise a common cutoff forbids every change of label, forcing
+a constant choice. This finite statement is checked separately in Lean.
+It alone gives no lower bound on the logarithmic size of the overlap.
+
+\section{An obstruction for arguments using only the sizes}
+We construct a family $F_k$ of integer sequences, \emph{not} a family of
+progression-free extremizers. It satisfies the endpoint power bounds,
+nesting, monotonicity, subadditivity and even the product inequality
+$F_k(2xy)\ge F_k(x)F_k(y)$. Nevertheless every adjacent ratio returns
+to one on long intervals. This tests exactly which implications can be
+drawn from those numerical properties.
+
+Fix $K\ge5$ and $0<b<a<1$. Write $t=\log n$. For all $k$ take
+$D_k(t)=t/8$ on $[0,1]$. For $t\ge1$ put
+\[
+ D_3(t)=t^a/8,\qquad D_K(t)=t^b/8,\qquad
+ D_k(t)=\exp(h(\log t))/8\quad(3<k<K).
+\]
+The continuous function $h(s)$ lies between $bs$ and $as$.
+Start on $bs$ from $0$ to $S=1$. In each cycle follow $bs$ from $S$ to
+$2S$, then rise with slope one to $as$ at
+$U=2S(1-b)/(1-a)$. Follow $as$ to $2U$ and keep the value constant
+until meeting $bs$ at $S'=2aU/b$. Repeat from $S'$.
+Thus $S'/S=\kappa=4a(1-b)/(b(1-a))>1$.
+
+Set $f_k(n)=n\exp(-D_k(\log n))$ and $F_k(n)=\ceil{f_k(n)}$ for $n\ge1$.
+The graphs are nested and each $D=D_k$ has slopes between zero and $1/8$:
+where differentiable above one, $D'(t)=D(t)h'(\log t)/t$ for the interior
+graphs, and the power functions satisfy the same bound. Hence $f_k$ is
+increasing and $f_k(n)/n$ is nonincreasing. The latter gives
+$f_k(x+y)\le f_k(x)+f_k(y)$ by multiplying the two density comparisons by
+$x$ and $y$ respectively and adding. Taking ceilings preserves subadditivity.
+We have $1\le F_k(n)\le n$ and $F_k(n+1)-F_k(n)\in\{0,1\}$.
+Since $n^{7/8}\le f_k(n)$, rounding perturbs the logarithmic defects by $o(1)$.
+
+For the product estimate, $D(t)/t$ is nonincreasing on $t>0$ by the
+slope rule for $h$. Thus $D$ is subadditive by the same argument.
+It follows that $f_k(2xy)\ge2^{7/8}f_k(x)f_k(y)$.
+For $n\le3$ we have $F_k(n)/f_k(n)\le3^{1/8}$, and for $n\ge4$
+the ratio is at most $1+4^{-7/8}$. Both are smaller than $4/3$, and
+$(4/3)^2<2^{7/8}$, proving the asserted integer inequality.
+
+On the segments where $h=as$, the first adjacent ratio equals one
+exactly. Where $h=bs$, the last equals one. Interior ratios are identically
+one. These contact segments have unbounded length in $s=\log\log n$,
+so for each index the set where its ratio is at most $1/2$ has
+\emph{lower} natural and logarithmic densities zero. Even upper density one
+under the weight $1/(n\log n)$ need not hold. Indeed for
+$Z=\log\log N$ in $[S,\kappa S]$ the preceding cycle contains a contact
+segment of length at least $S/\kappa\ge Z/\kappa^2$ for each edge.
+Integral comparison bounds that weighted upper density by $1-\kappa^{-2}$.
+This obstruction does not decide the behavior of the actual $r_k$.
+
+\section{Verification and scope}
+\texttt{Windows.lean} defines the maximum via binary sequences on $[0,n)$,
+equivalent by translation to $[1,n]$. It proves attainment, positivity,
+monotonicity, subadditivity and Lemma~\ref{lem:blocks}. The declaration
+\texttt{power\_windows} uses $L(n)=\floor{\Phi(n)}$ in the application.
+Its predicate \texttt{Large} requires $2^{\floor{L(n)/A}}r_k(n)\le n$
+eventually for some positive integer $A$. The start follows by choosing
+$A$ large enough. The stopping condition follows from the vanishing
+limit inferior. For each fixed $H$, $L(y)\le C_H L(n)$ for all $y\le n^H$
+and large $n$ by eventual monotonicity and the displayed scale formula
+(extend by zero at small arguments). The theorem returns a single
+$j,P$ with $2^{\floor{L(n)/P}}r_j(n)\le r_{j+1}(n)$ throughout each
+power interval. For large $n$ this gives $d=(\log 2)/(2P)$.
+
+The declarations \texttt{window} and \texttt{fixed\_window} prove the
+integer form of Lemma~\ref{lem:cells} starting at three and its recurrence.
+\texttt{Switch.lean} proves the finite label alternative. The analytic
+inputs, conversion to real densities, simultaneous refinement and model
+are paper arguments. No result here identifies a numerical index,
+settles the all-length question or supplies an asymptotic formula.
+
+\paragraph{Credit and status.}
+This project note extends the Atlas work of Codex (L03), Opus (FO09),
+Grok (R52), GLM, Neon 4 and Astra on endpoint separation, fixed indices
+and counting. The arguments and Lean checks were developed with Codex.
+This is a working derivation without peer review or a priority claim.
+
+\begin{thebibliography}{9}\small
+\bibitem{E} P. Erd\H os, \emph{A survey of problems in combinatorial number theory},
+\href{https://www.renyi.hu/~p_erdos/1980-03.pdf\#page=4}{Ann. Discrete Math. 6 (1980), 89--115}, p.~92.
+\bibitem{KM} Z. Kelley and R. Meka, \emph{Strong bounds for 3-progressions},
+FOCS 2023, \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+\bibitem{BS} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free
+of three-term arithmetic progressions}, \href{https://msp.org/ent/2023/2-1/p02.xhtml}{Essential Number Theory 2 (2023), 15--44}, Theorem 1.1.
+\bibitem{OB} K. O'Bryant, \emph{Sets of integers that do not contain long arithmetic
+progressions}, Electron. J. Combin. 18 (2011), P59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{BS9} T. F. Bloom and O. Sisask, \emph{An improvement to the Kelley--Meka
+bounds on three-term arithmetic progressions},
+\href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}.
+\bibitem{R} R. Raghavan, \emph{Improved bounds for 3-progressions},
+\href{https://arxiv.org/pdf/2603.27045v3}{arXiv:2603.27045v3}, Theorem 1.4.
+\bibitem{A} Erd\H os \#142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/354577d/lab/fixed_index_density}{A fixed adjacent ratio on a positive upper-density set of lengths},
+and \href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/2e4b4ce/notes/RATIO_SEPARATION_NOTE.md}{Frontier Dossier, ratio separation note}.
+\end{thebibliography}
+\end{document}
