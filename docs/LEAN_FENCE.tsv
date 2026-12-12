@@ -678,6 +678,7 @@ lab/behrend_depth_limit/Rows.lean	-	-	no	7	0	0	no	no
 lab/behrend_depth_limit/Sharp.lean	-	-	no	4	0	0	no	no
 lab/behrend_depth_limit/Total.lean	-	-	no	5	0	0	no	no
 lab/behrend_depth_limit/Upper.lean	-	-	no	6	0	0	no	no
+lab/behrend_signed_radius/SignedRadius.lean	-	-	yes	54	0	0	no	no
 lab/comb042_replay/ReturnCone.lean	-	-	no	5	0	0	no	no
 lab/comb042_replay/WalkRankings.lean	-	-	no	7	0	0	no	no
 lab/dflow17/DFlow17.lean	-	-	no	13	0	0	no	no

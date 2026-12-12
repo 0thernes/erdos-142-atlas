@@ -1,0 +1,165 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Alexander Stephen Donahue},pdftitle={Signed affine Behrend kernels and their joint spectral radius}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lo}{[0,1]}
+\newcommand{\hi}{[-1,1]}
+\newcommand{\R}{\mathbb R}
+\newcommand{\half}{\tfrac12}
+\title{Signed affine Behrend kernels\\and their joint spectral radius}
+\author{Alexander Stephen Donahue\\
+  \small Independent Researcher, Spokane, Washington\\
+  \small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a Lean verification of the sharp common weight and joint spectral
+radius in Theorem 2.1 of \cite{D}. The weight inequality holds on the
+larger space $L^\infty[0,1]\oplus L^1[-1,1]$. Its threshold is $5/4$.
+For the product estimate we take the essential supremum on both branches.
+All schedules of length $n\ge1$ have operator norm at most
+$(7/2)2^{-n}$, and one fixed cut preserves the high indicator up to
+the factor $2^{-n}$. The formal proof treats signed representatives,
+builds the products from their integral rows, and takes the limit of
+the $n$th roots of their worst output.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 47A10, 47B65, 11B25, 11B30.
+
+\section{Introduction}
+In a Behrend tower, the effect of changing an initial profile propagates
+through a sequence of homogeneous integral operators. A single change
+can increase the supremum, even though long products decrease uniformly.
+The proof in \cite{D} uses a common norm to control this effect.
+The verification accompanying that preprint treats nonnegative continuous
+profiles and finite products. Here we verify the signed inequality and
+the actual limit. This isolates one analytic step in a construction
+related to three-term progression-free sets. The requested asymptotic
+formula for the integer extremal function in Erd\H{o}s problem
+\#142 \cite{E} remains open.
+
+\section{Preliminaries}
+Use branch coordinates $x=4w$ on the low interval and $x=4w-2$ on
+the high interval. They range over $\lo$ and $\hi$, respectively,
+with endpoints included for continuous outputs. Write a cut as
+$c=(d,t)$, where $d=1/4-\beta$, $0\le d\le 1/4$ and
+$0\le t\le d+1/4$. For signed data $f=(u,v)$ put
+\[
+ A=\int_0^1 |u|,\qquad G=\half\int_{-1}^1|v|,\qquad
+ L=\mathop{\rm ess\,sup}_{[0,1]}|u|,\qquad P_b=G+b(L+A).
+\]
+The common weight $b$ is positive. We use Lebesgue measure throughout.
+
+\newpage
+Set $r=d-tx$. In these coordinates the undoubled kernel $B_c$ is
+\begin{align*}
+ (B_cf)_{\rm lo}(x)&=\frac12
+       \int_{\max(0,-4r)}^{\min(1,1-4r)}u(y)\,dy,\\
+ (B_cf)_{\rm hi}(x)&=\frac14\left(
+       \int_{\min(1,\max(0,1-4r))}^1u(y)\,dy+
+       \int_{\max(-1,-1-4r)}^1v(y)\,dy\right).
+\end{align*}
+These factors follow by changing variables in the two rows of \cite{D}.
+The Jacobian is $1/4$, and the original low row has multiplicity two.
+The low row has $-1/4\le r\le1/4$ and the high row has $r\ge-1/4$.
+All integration intervals are ordered and stay in their physical
+branches, including at degenerate cuts.
+
+\begin{theorem}\label{thm}
+On $L^\infty\lo\oplus L^1\hi$, the inequality
+$P_b(2B_cf)\le P_b(f)$ holds for all $c,f$ exactly when $b\ge5/4$.
+On $L^\infty\lo\oplus L^\infty\hi$ with the maximum of the two
+essential suprema, put $M_n=\sup_{c_1,\dots,c_n}
+\|B_{c_n}\cdots B_{c_1}\|$. Then
+\[
+ 2^{-n}\le M_n\le (7/2)2^{-n}\quad(n\ge1),\qquad
+ \lim_{n\to\infty}M_n^{1/n}=\half .
+\]
+\end{theorem}
+
+\section{Formal proof}
+Write $R=2B_c$, and use primes for the quantities of $Rf$. Define
+\[
+ I=\int_0^1|d-tx|\,dx,\qquad J=\int_{-1}^1(d-tx)_+\,dx .
+\]
+Here $J$ is twice the quantity denoted by $J$ in \cite{D}.
+The low row integrates over a subset of $\lo$ of length $1-4|r|$.
+Comparison with total mass gives $L'\le A$. Comparison with the
+essential bound and integration give $A'\le L-4LI$.
+In the high row, the low input occupies an interval of length
+at most $4r_+$. The entire high input contributes at most $G$
+pointwise. Thus $G'\le G+LJ$. All comparisons apply to absolute values
+and allow an unbounded integrable high input.
+
+For $d\ge t$, direct integration gives $5I-J=3d-5t/2\ge0$.
+For $d<t$, splitting at $d/t$ gives
+$5I-J=(3d-2t)^2/(2t)\ge0$. Hence
+\[
+ G'-G\le \tfrac54(L-A'),\qquad L'+A'\le L+A.
+\]
+This proves sufficiency. For necessity choose $u=1$, $v=0$,
+$d=1/12$ and $t=1/8$. The low maximum occurs at $x=2/3$ and
+$(L',A',G')=(1,31/36,25/144)$. The excess in $P_b$ is
+$(5/36)(5/4-b)$, strictly positive below the threshold.
+
+\newpage
+For the product bound put $P=P_{5/4}$. Each doubled row satisfies
+\[
+ \|Rf\|_\infty\le\max(A,G+A/2)\le P(f).
+\]
+One applies this estimate at the final cut, contracts $P$ along
+the preceding cuts, and uses $P(f)\le7/2$ for unit inputs.
+The implementation propagates the continuous positive majorant
+$(1,1)$ through the doubled rows. After $n$ steps it bounds the
+absolute signed output multiplied by $2^n$. This gives the same
+upper bound without a continuity assumption on the initial data.
+For the reverse inequality choose $d=t=1/8$ and $(u,v)=(0,1)$.
+Then $r\ge0$ on $\hi$, so $B_c(0,1)=(0,1/2)$ on the physical
+intervals. Repetition attains $2^{-n}$ at the high coordinate zero.
+Taking $n$th roots and using $(7/2)^{1/n}\to1$ completes the proof.
+\hfill$\square$
+
+\section{Lean 4 verification architecture}
+The standalone source \texttt{SignedRadius.lean} uses Lean 4.35.0
+and Mathlib revision \texttt{56a00585}. The following details specify
+the connection between real functions and the usual spaces in
+Theorem~\ref{thm}.
+
+\paragraph{Representatives.}
+\texttt{Data.Regular} requires integrability on every compact
+interval of the real line. Extension by zero supplies such representatives.
+Physical outputs depend only on the input almost everywhere on each
+branch. Primitives are continuous, so after one application the
+pointwise supremum on each closed branch equals the essential supremum
+on its half-open version. These observations identify the explicit
+representative formulation with the quotient-space formulation.
+
+\paragraph{Statements checked.}
+\texttt{signedSharp} uses any nonnegative almost-everywhere low bound
+and tests every low output point. Taking the least such bound and
+maximizing the continuous output gives the stated inequality.
+\texttt{productNorm} takes the supremum over signed unit inputs,
+cut streams and physical output points. Every finite list extends to a
+stream. \texttt{productSandwich} proves both bounds with an explicit
+witness, and \texttt{jointRadius} proves convergence. The coordinate
+change and the identification with the abstract operator norm are
+explained here. Neither the integer transfer nor the depth optimization
+is part of this file.
+
+\paragraph{Provenance.}
+This AI-assisted verification companion awaits independent review.
+The DOI below identifies the original preprint and its earlier code.
+The new source has intrinsic identifier
+\par\noindent{\small\texttt{swh:1:cnt:ed15fb700243bfdd88990c049da16d97038a2a59}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{D} A. S. Donahue, \emph{Uniform contraction and the depth limit of
+affine Behrend towers}, v1.0.0, 2026.
+\href{https://doi.org/10.5281/zenodo.25120437}{doi:10.5281/zenodo.25120437}.
+\bibitem{E} T. F. Bloom, \emph{Erd\H{o}s problem \#142},
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems}.
+\end{thebibliography}
+\end{document}
