@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 989 |
+| `.lean` files indexed | 990 |
 | Lake projects | 22 |
-| Files in no Lake project | 381 |
-| `theorem` + `lemma` declarations | 17666 |
+| Files in no Lake project | 382 |
+| `theorem` + `lemma` declarations | 17683 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 143 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 381 | 3967 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 382 | 3984 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -1049,6 +1049,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/torus7/Quotient.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/torus7/Rigidity.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/torus7/Triangle.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/tower_envelope/Certificate.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Board.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Budget.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Count.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1159,7 +1160,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-381 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+382 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1512,6 +1513,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/torus7/Quotient.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/torus7/Rigidity.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Triangle.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/tower_envelope/Certificate.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Board.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Budget.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Count.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -1558,6 +1560,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 989 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 990 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
