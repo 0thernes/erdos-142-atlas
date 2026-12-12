@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 12 December 2026 · [Uniform dilation](lab/uniform_doubling/README.md) answers SP-34 at every positive scale. The comparison uses the contribution of the final partial block. For k ≥ 7 it gives a doubling factor of 18/11. Includes a [21-target evidence audit](lab/uniform_doubling/coverage8-28.md).
+
 - **Item 26 · 12 December 2026.** [Counting exchanges](lab/entropy_exchange/README.md) proves the degree-five and six-replacement thresholds and gives a one-point reversal for actual counts. Separated copies amplify the logarithmic loss to the extremal scale. The existing [21-item evidence audit](lab/partition_law/coverage.md) records the remaining gaps.
 
 - **SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
