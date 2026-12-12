@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - **12 December 2026.** Added [sharp localizing degrees](lab/edge_transfer/README.md), finite and limiting Lean results, signed measures and the [8–28 audit](lab/edge_transfer/Roadmap.md). See ET16F1 through ET16F3.
+- **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
 
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)
 

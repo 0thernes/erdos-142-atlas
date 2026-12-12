@@ -1,0 +1,8 @@
+k=3 r(1..16)=[1, 2, 2, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8] extremizers=[1, 1, 3, 2, 1, 4, 10, 25, 4, 24, 7, 25, 6, 1, 4, 14]
+g=[0, 1, 2, 0] B=[0, 0, 1, 3, 3] AP checks=168810 (extremizers and one below)
+k=4 r(1..16)=[1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10] extremizers=[1, 1, 1, 4, 3, 2, 9, 4, 2, 1, 6, 32, 3, 30, 2, 45]
+g=[0, 1, 0, 2] B=[0, 0, 1, 1, 3] AP checks=554740 (extremizers and one below)
+k=5 r(1..16)=[1, 2, 3, 4, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 12, 13] extremizers=[1, 1, 1, 1, 5, 4, 3, 2, 1, 9, 6, 4, 2, 1, 5, 4]
+g=[0, 0, 1, 1] B=[0, 0, 0, 1, 2] AP checks=105065 (extremizers and one below)
+Backward maximal recurrence passed for 45927 blocks
+Curvature passed for 81 profiles, 81 strict overshoots rejected

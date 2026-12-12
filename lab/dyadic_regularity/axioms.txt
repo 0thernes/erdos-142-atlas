@@ -1,0 +1,31 @@
+Lean leanprover/lean4:v4.35.0
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+d78aa4fad97ee5a5e5e46e67bc2375aabc80578edfff90e58ec52fe01a5db05c  Dyadic.lean
+97ad196db2f005d6f4d293465bc41ea5e56fc1a7599b5d3b2d524501ad83fd78  Budget.lean
+1a75fc1b2b13df60d7de1353bcd181f5d4a56bc913f49113011642df7bb087c4  Binary.lean
+5989b3ad60e0e9a850edda93f7a5fe44f90755705d988c1409b9159f38eb98f5  ShellSum.lean
+'Shell.oscillation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.ap_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+58d9ab28ef7ca4422af48b23a5b433246d790761e871719279469346ca50084f  Product.lean
+'Shell.r_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.r_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.F_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.budget_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+216e800b73375d08419c3ab2083f312ab5a20bb26ca6672aaeb449469672f28b  Maximal.lean
+'Backward.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+df9a58ac60f63aaa1c85c86f4a9e6d7ba691a15df43c05028c16df59c52ab7d1  Power.lean
+'Shell.power_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shell.power_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+60133161f2e4669437cabef92c1465d20a075f259bd584f33135926dffe4c389  Uniform.lean
+'Shell.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+2bb06e9100fe38c1cc069a8b11013fb09c634fc2ad99872938f4a7af7ae2b8cc  Entropy.lean
+'Shell.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+a90700f823842d28a7690426afe3c9ce529fb51e9353819de61abe45e923a852  Curvature.lean
+'Curvature.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.ramp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.sharp_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+b6502e1fe6240db754525980e332ec37951dba23b9c56702073f8d56dfcc5fa2  Cutoffs.lean
+'BoundedSteps.five_26' does not depend on any axioms

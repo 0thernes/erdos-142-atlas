@@ -1,0 +1,149 @@
+\section{Dyadic oscillation of progression-free maxima}
+
+\subsection{Preliminaries}
+Throughout, $k\ge3$ is fixed and $[0,n)$ denotes the integers from $0$
+through $n-1$. A set is free if it contains no $a,a+d,\ldots,a+(k-1)d$
+with $d$ a positive integer. Let $r_k(n)$ be the greatest size of a free
+subset of $[0,n)$, with $r_k(0)=0$. Equivalently, maximize
+$\sum_{u<n}f(u)$ over indicators of free subsets of the nonnegative
+integers. Indeed, extension by zero realizes each finite example and
+restriction preserves freeness. In particular the maximum is attained.
+For $n\ge1$ put $\delta(n)=r_k(n)/n$. All logarithms are natural.
+
+For nonnegative integers $j$ define
+\[
+ A_j=r_k(2^j),\qquad F(j)=\log(2^j/A_j),\qquad
+ \Omega(j)=\max_{2^j\le m,n\le 2^{j+1}}
+       \left|\frac{\delta(n)}{\delta(m)}-1\right|.
+\]
+The maximum is over ordered pairs of integers. Every denominator is
+positive since a singleton is free. Write
+\[
+ g_j=2A_j-A_{j+1},\qquad B_j=\sum_{i=0}^{j-1}g_i,\qquad
+ E(j)=B_j/A_j .
+\]
+The empty sum is zero.
+
+\begin{theorem}[First moment of shell oscillation]\label{thm:shell-oscillation}
+For all nonnegative integers $J,H$, write $\Delta=F(J+H)-F(J)$. Then
+\[
+ \Delta\ \le\ \sum_{i=0}^{H-1}\Omega(J+i)\
+ \le\ 8\sum_{i=0}^{H-1} E(J+i+1)\
+ \le\ 16+48\Delta .
+\]
+\end{theorem}
+
+\subsection{Growth and cumulative deficits}
+Restriction to two successive intervals, followed by translation,
+gives $r_k(a+b)\le r_k(a)+r_k(b)$. Monotonicity follows by inclusion.
+Hence $A_j\le A_{j+1}\le2A_j$, so $g_j\ge0$ and $F$ is nondecreasing.
+There is also a lower growth bound
+\[
+ 2r_k(n)\le r_k(3n)\le r_k(4n).
+\]
+Indeed, replace every element $x$ of an extremizer by $3x$ and $3x+1$.
+A progression of step indivisible by three would visit the missing
+residue $2$ in its first three terms. For a step divisible by three,
+taking integer quotients by three gives a forbidden progression in the
+original set. Thus $2A_j\le A_{j+2}$.
+
+We claim $0\le B_j\le2A_j$. The upper bound holds at $j=0,1$, since
+$B_0=0$ and $B_1=2A_0-A_1\le A_1$. The induction step is
+\[
+ B_{j+2}=B_j+2A_j+A_{j+1}-A_{j+2}
+ \le 6A_j-A_{j+2}\le 2A_{j+2}.
+\]
+In particular $0\le E(j)\le2$. Put $d_j=g_j/A_j$. From
+$B_{j+1}=B_j+g_j$ and $A_{j+1}=(2-d_j)A_j$ we obtain
+\[
+ 2E(j+1)=E(j)+d_j\bigl(1+E(j+1)\bigr).
+\]
+Also $d_j\le2(F(j+1)-F(j))$ by $1-u\le-\log u$ at
+$u=A_{j+1}/(2A_j)$. Consequently
+\[
+ 2E(j+1)-E(j)\le6\bigl(F(j+1)-F(j)\bigr).
+\]
+Summing and retaining the boundary terms yields both
+\begin{align*}
+ \sum_{i=0}^{H-1}E(J+i+1)&\le E(J)-E(J+H)+6\Delta,\\
+ \sum_{i=0}^{H-1}E(J+i)&\le 2E(J)-2E(J+H)+6\Delta.
+\end{align*}
+
+\subsection{Binary subdivision and comparison within a shell}
+For every $0\le n\le2^j$ we have
+\begin{equation}\label{eq:binary-error}
+ \left|r_k(n)-n\,A_j/2^j\right|\le B_j .
+\end{equation}
+For the upper estimate, the assertion at $j=0$ holds with equality.
+At the next level, for $n\le2^j$ apply the induction hypothesis
+directly. For $2^j<n\le2^{j+1}$ split off an interval of length
+$2^j$ and apply the hypothesis to the remainder. In both cases
+$r_k(n)\le nA_j/2^j+B_j$. Replacing $A_j/2^j$ by
+$A_{j+1}/2^{j+1}$ costs $ng_j/2^{j+1}\le g_j$, proving the step.
+For the lower estimate apply the upper one to $2^j-n$ in
+$A_j\le r_k(n)+r_k(2^j-n)$. This proves \eqref{eq:binary-error}.
+The upper estimate also holds for the number of points of any free
+set on a segment of $n$ terms in arithmetic progression with positive
+step. Taking term indices preserves freeness.
+
+\begin{proof}[Proof of Theorem~\ref{thm:shell-oscillation}]
+Set $\ell=j+1$ and let $2^{\ell-1}\le m,n\le2^\ell$.
+Equation \eqref{eq:binary-error} gives
+\[
+ |m r_k(n)-n r_k(m)|\le(m+n)B_\ell .
+\]
+Since $r_k(m)\ge A_\ell/2$ by $2m\ge2^\ell$ and subadditivity,
+division by $n r_k(m)$ gives $\Omega(j)\le8E(j+1)$.
+In the other direction the ordered pair $n=2^j$, $m=2^{j+1}$
+gives
+\[
+ \Omega(j)\ge \frac{2A_j}{A_{j+1}}-1
+ \ge \log\frac{2A_j}{A_{j+1}}=F(j+1)-F(j).
+\]
+Summing the two estimates and applying the shifted sum bound with
+$E(J)\le2$ and $E(J+H)\ge0$ proves the theorem.
+\end{proof}
+
+\subsection{Progression discrepancy of near extremizers}
+
+\begin{theorem}\label{thm:ap-discrepancy}
+Suppose $2^j\le N\le2^{j+1}$, $z\ge0$, and $X\subset[0,N)$ is free
+with $|X|\ge(1-z)r_k(N)$. For every progression segment
+$P=\{a+id:0\le i\le m\}\subset[0,N)$ with $d\ge1$ and $m\ge0$,
+\[
+ \left|\frac{|X\cap P|}{r_k(N)}-\frac{|P|}{N}\right|
+ \le z+2(d+2)E(j+1).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\ell=j+1$ and $R=r_k(N)$. Suppose $S$ is a disjoint union of
+at most $t$ progression segments in $[0,N)$. Put $x=|S|$ and
+$y=|X\cap S|$. Applying the upper estimate of \eqref{eq:binary-error}
+on each segment and the lower estimate on $[0,N)$ gives
+\[
+ y\le x A_\ell/2^\ell+tB_\ell,\qquad
+ NA_\ell/2^\ell\le R+B_\ell.
+\]
+As $x\le N$ and $R\ge A_\ell/2$, it follows that
+\[
+ \frac yR-\frac xN\le(t+x/N)\frac{B_\ell}{R}
+ \le 2(t+1)E(\ell).
+\]
+For $S=P$ this gives the upper deviation with $t=1$.
+The complement of $P$ consists of the two outer intervals
+$[0,a)$ and $[a+md+1,N)$ together with the $d-1$ segments
+$\{a+u+id:0\le i<m\}$ for $1\le u<d$, ignoring empty pieces.
+Taking $t=d+1$ and using $|X|/R\ge1-z$ yields the lower deviation.
+\end{proof}
+
+For instance, let $D_j(q,z)$ denote the supremum of the absolute
+discrepancy above over the entire shell, all such $X$, and all
+positive steps $d\le q$ for a fixed integer $q\ge1$. The shifted
+sum estimate gives
+\[
+ \sum_{i=0}^{H-1}D_{J+i}(q,z)
+ \le Hz+2(q+2)\bigl(2+6\Delta\bigr),
+ \qquad \Delta=F(J+H)-F(J).
+\]
+Here the normalization by $r_k(N)$ also works when $X$ is empty.
