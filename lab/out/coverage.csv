@@ -1,15 +1,15 @@
 zone,Astra,Codex,Fable/Opus,GLM,Grok,MCode,Neon,total
-All,4,0,0,4,0,0,0,8
+All,4,1,0,4,0,0,0,9
 Anything,0,3,0,8,2,0,0,13
 Bizarre,0,0,0,11,3,0,1,15
 Bounds,0,0,0,0,1,0,0,1
 Counting,0,0,0,3,0,0,0,3
 Creepy,2,0,0,28,3,1,1,35
 D-flow,0,1,0,24,0,0,0,25
-Distorted,6,0,0,27,25,12,4,74
-Everything,1,2,26,69,8,4,0,110
+Distorted,6,1,0,27,25,12,4,75
+Everything,1,4,26,69,8,4,0,112
 Formal,0,0,0,20,0,0,0,20
-Formalization,0,4,0,6,0,0,0,10
+Formalization,0,4,0,7,0,0,0,11
 Games,0,0,0,2,0,0,0,2
 Groups,0,0,0,9,0,0,0,9
 Illogical,2,0,0,32,5,9,2,50
@@ -20,13 +20,13 @@ Methods,0,0,0,3,0,0,0,3
 N-flow,0,0,0,5,2,0,0,7
 Nonsense,0,0,0,4,1,0,1,6
 Nothing,0,0,0,0,5,0,0,5
-Opposite,8,0,0,17,7,2,2,36
+Opposite,8,3,0,17,7,2,2,39
 Positional,0,0,0,2,0,0,0,2
 Psycho,0,0,0,20,5,0,0,25
 Relaxations,0,0,0,47,0,0,0,47
-Strange,4,0,0,9,4,5,1,23
+Strange,4,1,0,9,4,5,1,24
 Uncanny Valley,3,1,0,12,6,0,1,23
-Unknown,5,0,0,23,9,1,0,38
+Unknown,5,3,0,23,9,1,0,41
 Unreasonable,1,0,0,6,2,0,0,9
 Unusual,0,0,0,8,3,0,0,11
 Weird,5,0,0,31,9,2,1,48

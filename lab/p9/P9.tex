@@ -1,0 +1,519 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Spec}{\mathop{\rm Spec}}
+\title[An explicit coefficient in the three-term bound]{An explicit coefficient in the three-term progression bound via balanced almost-periods}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Erd\H{o}s \#142 collaborative Atlas, P9. Draft developed with OpenAI Codex.
+The analytic argument awaits independent review.}
+\date{11 December 2026}
+\subjclass[2020]{11B25, 11B30, 43A25}
+\keywords{Roth's theorem, almost-periodicity, Bohr sets, explicit constants}
+\begin{document}
+\begin{abstract}
+We give a proposed effective version of the three-term estimate in
+Raghavan's preprint. We track the density, rank and radius losses to give
+the coefficient $2^{-22}$ for $n\ge16$. We exhibit a three-point
+counterexample to the literal almost-periodicity statement in version 3,
+and use a balanced convolution supported on differences, as in
+Schoen--Sisask. We also give the length obstruction to transferring the
+same scale beyond 64. The exponent is inherited from Raghavan. No
+asymptotic equivalent or priority claim is made.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+Write $r_k(n)$ for the largest size of a subset of $[n]=\{1,\dots,n\}$
+without a $k$-term arithmetic progression of positive difference.
+All logarithms are natural unless a base is indicated.
+\begin{theorem}\label{thm:main}
+For every integer $n\ge16$,
+\[
+ r_3(n)\le n\exp\left[-2^{-22}
+       \left(\frac{\log n}{\log\log n}\right)^{1/6}\right].
+\]
+\end{theorem}
+The scale is that of Theorem 1.4 of \cite{R}, with the log-log loss
+inside the sixth root. The abstract of that preprint states a weaker
+version. The quantitative choices here are ours. We give details to
+allow a check without assigning numerical values to any unspecified
+absolute constants in the literature. The argument follows the
+Kelley--Meka, Bloom--Sisask and Raghavan strategy
+\cite{KM,BS,R}, particularly Raghavan's repeated sifting with a
+variable density gain. The numerical coefficient is small. For modest
+$n$ the elementary bound by disjoint triples is stronger.
+
+\subsection*{The literal obstruction}
+With the conventions of Definition 2.1 of \cite{R}, take
+$G=\mathbb Z/3$, $A=M=L_0=\{0\}$, $S=\{1\}$, $K=\eta=1$,
+$k=1$, $\epsilon=1/2$ in Theorem 4.9 on p.~19.
+Every positive size requirement forces $X=S$.
+The function $\mu_A*\mu_M*\one_{L_0}$ is $\one_{\{0\}}$.
+Averaging its translates by $\mu_X$ moves it off zero,
+giving error one. Thus the statement with $X\subseteq S$ and
+ordinary convolution powers fails. The cited Theorem 5.1 of
+\cite{SS} gives shifts in $qT-qT$ for $T\subseteq S$. We keep
+$T$ in its original Bohr set and average with a difference kernel.
+This issue alone does not refute Theorem 1.4.
+
+\section{Preliminaries}
+Work in the cyclic group $G$ of odd order $M$ with normalized counting
+measure. Write $\mu(U)=|U|/M$ and $\mu_U=\one_U/\mu(U)$ for
+nonempty $U$. Thus $f*g(x)=\E_y f(y)g(x-y)$,
+$\widetilde f(x)=f(-x)$, and $f\circ g=\widetilde f*g$ for real
+functions. In particular $\mu_U\circ\mu_V$ is the density of $v-u$.
+For probability density $\nu$ use $\|f\|_{p,\nu}^p=\E\nu|f|^p$.
+We use Fourier inversion and Parseval with
+$\widehat f(\chi)=\E_x f(x)\overline{\chi(x)}$.
+All probability convolutions below have mass one.
+
+For a list of $d\ge1$ characters and $0<\rho\le1$ write $B$ for
+the set on which each $|1-\chi(x)|\le\rho$, and $B_s$ for the
+dilate of radius $s\rho$. The list may include the trivial character.
+We use $B_s+B_t\subseteq B_{s+t}$. A set is regular when
+\[
+ 1-100d|u|\le |B_{1+u}|/|B|\le1+100d|u|
+       \qquad (|u|\le 1/(100d)).
+\]
+We record two elementary facts to fix the constants.
+First, $\mu(B)\ge(\rho/8)^d$. Partition each phase circle into
+$\lceil 2\pi/\rho\rceil\le8/\rho$ equal arcs and translate a
+largest cell by one of its elements. Second, some $s\in[1/2,1]$
+makes $B_s$ regular. Indeed $g(t)=\log|B_{\exp t}|$ has variation at
+most $d\log12$ on $[-\log2-.02,.02]$. The largest radius there is
+less than three times the smallest. Each principal phase in the larger
+set lies in an interval of length at most $\pi$ times the larger radius,
+by the chord bound. Partition into 12 intervals per coordinate and
+translate each occupied cell into the smaller set. If every
+$t\in[-\log2,0]$ had a nonzero $|h|\le .02$ with
+$|g(t+h)-g(t)|>50d|h|$, the centered open intervals of radii $|h|$
+would give a finite subcover. Greedily take disjoint intervals in
+decreasing length, discarding those meeting a chosen one. Their triple
+dilates cover, yet have total length at most $6\log(12)/50<\log2$
+by monotonicity. Here one may discard touching intervals too so that
+closed intervals are disjoint. At a remaining good $t$ use
+$h=\log(1+u)$ and $|h|\le1.02|u|$.
+The bounds $\exp(51d|u|)\le1+100d|u|$ and
+$\exp(-51d|u|)\ge1-100d|u|$ give regularity.
+
+Fix $c_0=2^{-24}$, $b=2^{26}d$. Write $V\prec U$ when $V$
+is a regular dilate of $U$ with factor between $c_0/(2d)$ and
+$c_0/d$. Such choices always exist. Each costs a factor at most
+$b$ in inverse radius, as does taking the same choice with $c_0/2$.
+
+\begin{lemma}[Moment transfer]\label{lem:moment}
+Let $U$ be regular and $W\prec V\prec U$.
+Put $\nu=(\mu_V\circ\mu_V)*(\mu_W\circ\mu_W)$, with the two
+correlations taken first. For real $f$, even $p\ge2$, and any $t$,
+\[
+ \max\{\|f*f\|_{p,\mu_{U+t}},\|f\circ f\|_{p,\mu_{U+t}}\}
+       \le 2^{1/p}\|f\circ f\|_{p,\nu}.
+\]
+\end{lemma}
+\begin{proof}
+The support of $\nu$ lies in $U_{4c_0/d}$. Regularity gives
+$\mu_U\le2\mu_{U_{1+4c_0/d}}*\nu$ pointwise.
+It suffices to bound either $p$th moment on a translate of $\nu$ by
+the right-hand moment without the factor two. In the Fourier expansion
+take absolute values. Translation contributes phases, $\widehat\nu$
+is nonnegative and $|\widehat{f*f}|=\widehat{f\circ f}=|\widehat f|^2$.
+The resulting sum is exactly the asserted unshifted moment.
+\end{proof}
+
+\section{Lifting a missing progression count}
+Let $B$ be regular of rank $d$ and $A\subseteq B$ be nonempty of relative density $\alpha$,
+$\beta=\mu(B)$, and $U\subseteq B_{c_0/d}$ regular of rank $d$.
+Take $C\subseteq U$ of relative density $\gamma>0$.
+If $\ip{\mu_A*\mu_A}{\mu_C}<1/(2\beta)$, we claim that for
+$W\prec V\prec U$ and $\nu$ as above,
+\begin{equation}\label{eq:lift}
+ \|\mu_A\circ\mu_A\|_{32p,\nu}\ge(1+2^{-5})/\beta,
+ \qquad p=\text{least even integer }\ge
+           \max(2,\log(1/\gamma)/\log(3/2)).
+\end{equation}
+To see this put $B^+=B_{1+6c_0/d}$, $a=\mu_A$,
+$w=\mu_{B^+}*\mu_U$, $h=a-w$, $s=1/\mu(B^+)$, $\delta=600c_0$.
+For $x\in B_{4c_0/d}$, both $a*w(x)$ and $a*w(-x)$ equal $s$ by
+containment. Also $\beta s^2\le w*w(x)\le s$, since for
+$y\in B$, $x-u-v-y\in B^+$ for $u,v\in U$. Thus $\beta s\ge
+(1+\delta)^{-1}$ and
+\[
+ |\ip{h*h}{\mu_C}|\ge s-1/(2\beta)\ge3/(8\beta).
+\]
+H\"older on $U$ and Lemma~\ref{lem:moment} give
+$\|\beta(h\circ h)\|_{p,\nu}\ge1/8$.
+Use $f=\beta(h\circ h)$ at this point. Its Fourier transform is
+nonnegative, whereas the transform of $\beta(h*h)$ need not be.
+Every $\E\nu f^j$ is nonnegative by Fourier expansion. Retaining
+the $4p$ term and using monotonicity of probability norms gives
+\[
+ \E\nu(1+f)^{32p}\ge {32p\choose4p}8^{-4p}
+ \ge\left({32\choose4}/8^4\right)^p>(17/16)^{32p}.
+\]
+The middle inequality selects four elements in each block of 32.
+Since $w$ is even, the mixed terms in $h\circ h$ are
+$-a*w(x)-a*w(-x)$. On the support of $\nu$ this gives
+$|1+f-\beta(a\circ a)|\le 2\delta<1/32$,
+proving \eqref{eq:lift}. This handles the change of convolution
+on p.~12 of \cite{R} without assuming $A$ symmetric.
+
+\section{Sifting with costs}
+Keep $\alpha,\beta,A$ and put $F=\beta(\mu_A\circ\mu_A)$, so
+$0\le F\le1/\alpha$. For nonempty $Y,Z$ write
+$J(Y,Z)=\E_{y\in Y,z\in Z}F(z-y)$. All such averages use
+independent uniform choices.
+
+\begin{lemma}[Weighted selection]\label{lem:sift}
+Suppose $P=(\E_{Y,Z}F(z-y)^p)^{1/p}\ge1$ for an integer $p\ge1$.
+For $0<e<1$ there are subsets of $Y,Z$ each of relative density
+at least $\alpha^p/4$ on whose product $F(z-y)\ge(1-e)P$
+with probability at least $1-4(1-e)^p$.
+\end{lemma}
+\begin{proof}
+Intersect both sets with the same $p$ independent uniform translates
+of $A$, leaving fractions $u,v$. For a fixed pair the retention
+probability is $(\alpha^2\beta F(z-y))^p$. Weight the experiment by
+$uv/\E uv$ and ignore zero products. Under this law the expected
+bad fraction is at most $(1-e)^p$. The expectation of $1/u$ is
+at most $\E v/\E uv=(\alpha\beta)^p/(\alpha^2\beta P)^p\le
+\alpha^{-p}$, and likewise for $1/v$. Three Markov bounds at factor
+four leave positive probability.
+\end{proof}
+
+\begin{lemma}[Narrowing]\label{lem:narrow}
+Let $Y\subseteq U$ have relative density $\gamma>0$, with $U$
+regular of rank $d$. Set $\ell=\log(2/\alpha)$,
+$h=\log(1/\gamma)$. If $J(Y,Y)\ge128s$ for $s\ge1$, one can find
+a pair of subsets in $U',V'+t$ with $V'\prec U'$, $U'$ a regular
+dilate of $U$ of factor at least $b^{-2}$, and pair average at least
+$s$. Each negative log relative density is at most
+\[
+ \max(h,\ell^2/\log2)+6\ell+\log4 .
+\]
+\end{lemma}
+\begin{proof}
+Take $V\prec U$ and the least even $p\ge\max(4,h/\ell,\ell/\log2)$.
+If every translate of $V$ has $L^p$ norm of $F$ at most $8s$,
+the same holds for $g=F*\mu_Y$ by Minkowski. For independent
+uniform $y\in Y,v\in V$ put $T=y-v$. Conditional on $T=t$, $y$
+is uniform in $Y_t=Y\cap(V+t)$ of density $\gamma_t$ in $V+t$.
+The probability of $t$ is $\gamma_t/(\gamma|U|)$ and there are at
+most $2|U|$ possible $t$ by regularity. H\"older gives
+$\E_{Y_t}g\le8s\gamma_t^{-1/p}$ on this support.
+Those $t$ with $\gamma_t\le\alpha\gamma$ contribute at most
+$16s\gamma^{-1/p}\alpha^{1-1/p}\le64s$, since
+$h/p\le\ell$ and $\log(1/\alpha)/p\le\log2$.
+But $\E g(y)=J(Y,Y)\ge128s$. Some remaining $t$ gives
+$J(Y,Y_t)\ge64s$. Take $U'=U,V'=V$.
+
+Otherwise choose $V'\prec U'\prec V$. Lemma~\ref{lem:moment}
+applied to $\sqrt\beta\,\mu_A$ gives norm at least $4s$ on the
+law of the sum of two independent differences $v'-u'$.
+Condition on one difference to find a translate with pair norm at
+least $4s$. Lemma~\ref{lem:sift} with $e=1/2$ yields average at
+least $2s(1-4\cdot2^{-p})\ge s$. The cost is at most
+$p\log(1/\alpha)+\log4$, giving the bound by the choice of $p$.
+\end{proof}
+
+\section{Explicit balanced smoothing}
+Here we prove the two estimates used in the Fourier step with numerical
+costs. The first is a sampling form of the Croot--Sisask argument
+\cite{CS,SS}. The second is a local Chang argument by a Riesz product.
+
+\begin{lemma}\label{lem:sample}
+For nonempty $U,V,W,S$, suppose $|U+S|\le K|U|$ and put
+$\eta=\min(1,|V|/|W|)$. For an integer $q\ge1$ and $0<e<1$ set
+\[
+ r=\lceil\log(4/\eta)\rceil,\qquad
+ m=\lceil (2q/e)^2\,2\exp(1)r\rceil .
+\]
+There is $X\subseteq S$ of relative density at least $(2K^m)^{-1}$
+such that, with $P=\mu_U*\mu_V*\one_W$ and
+$\kappa=(\mu_X*\mu_{-X})^{*q}$, one has
+$\|\kappa*P-P\|_\infty\le e$.
+\end{lemma}
+\begin{proof}
+Sample an independent uniform $m$-tuple $\mathbf a$ from $U$.
+Let $g=\mu_U*\one_W$ and
+$g_{\mathbf a}(x)=m^{-1}\sum_i\one_W(x-a_i)$.
+By Jensen, subtracting an independent copy bounds the expected
+$2r$th power of the error from above. At fixed $x$ the paired
+differences $d_i$ of indicators are independently symmetric.
+Inserting independent uniform signs, the signed sum has $2r$th moment
+at most $(2r-1)!!(\sum_i d_i^2)^r$ conditional on the differences.
+Indeed only even multiplicities survive and each such term is counted
+by at least one pairing. Now $(\sum_i d_i^2)^r\le m^{r-1}\sum_i d_i^2$
+and $\E d_i^2\le 2g(x)$. Integrating and dividing by $m^{2r}$ gives
+\[
+ \E\|g_{\mathbf a}-g\|_{2r}^{2r}
+       \le 2\mu(W)(2r-1)!!/m^r .
+\]
+By Markov and H\"older at least half the tuples satisfy
+\[
+ \|\mu_V*g_{\mathbf a}-P\|_\infty
+ \le m^{-1/2}\big(4(2r-1)!!/\eta\big)^{1/(2r)}\le e/(2q).
+\]
+For all good tuples and $s\in S$, count the diagonal translates
+$\mathbf a+s$ in $(U+S)^m$. Some tuple $\mathbf b$ occurs for at
+least $|S|/(2K^m)$ distinct $s$. Call this set $X$. The approximants
+for $\mathbf b-x$ and $\mathbf b-y$ are translates of one another.
+Thus every $x-y$ with $x,y\in X$ is a shift of $P$ with uniform error
+at most $e/q$. Telescope $q$ such shifts and average.
+\end{proof}
+
+\begin{lemma}\label{lem:chang}
+If $X$ has relative density $\xi>0$ in a regular Bohr set $U$ of
+rank $d$ and radius $\rho\le1$, set $D=\lceil16\log(4/\xi)\rceil$.
+For $0<\tau\le1$ there is a regular Bohr set $U_*$ of rank at most
+$d+D$, radius at least $\rho\tau/(320000d^2D)$, on which
+$|1-\chi(x)|\le\tau$ whenever $|\widehat{\mu_X}(\chi)|\ge1/2$.
+\end{lemma}
+\begin{proof}
+Write $\Spec(Y)=\{\chi:|\widehat{\mu_Y}(\chi)|\ge1/2\}$.
+Choose regular $V=U_\lambda$ for
+$1/(200dD)\le\lambda\le1/(100dD)$. Then
+$W=\mu_{U_{1+D\lambda}}*\mu_V^{*D}\ge\mu_U/2$ by containment
+and regularity. Choose a maximal subset $\Lambda$ of $\Spec(X)$
+for which no nonempty signed sum of distinct elements belongs to
+$\Spec(V)$, using additive notation in the dual.
+If there are $D$ such characters, choose unit phases $\omega_\chi$
+so $\E_X\Re(\omega_\chi\chi)\ge1/2$. For the product over these $D$,
+\[
+ R=\prod_\chi(1+\Re(\omega_\chi\chi)/4)
+\]
+we have $\E_X\log R\ge D/16$ by $\log(1+t)\ge t-t^2$ for
+$|t|\le1/4$. Hence $\E WR\ge(\xi/2)\exp(D/16)\ge2$.
+Every nonempty signed term instead pairs with a Fourier coefficient
+of $W$ of modulus at most $2^{-D}$.
+The sum of absolute coefficients before collecting is at most
+$(5/4)^D$, giving $\E WR\le1+(5/8)^D<2$.
+Thus $|\Lambda|<D$. By maximality every target character is a signed
+sum from $\Lambda$ plus an element of $\Spec(V)$.
+For $x\in V_{\tau/(800d)}$, regularity and the overlap containing
+$V_{1-\tau/(800d)}$ give $\|\mu_V(\cdot+x)-\mu_V\|_1\le\tau/4$.
+Taking Fourier coefficients gives error at most $\tau/2$ on $\Spec(V)$.
+Adjoin $\Lambda$ to the original list with common radius
+$\min(\lambda\rho\tau/(800d),\tau/(2D))$. The triangle inequality
+gives the remaining error at most $\tau/2$. Regularize at cost two.
+\end{proof}
+
+\section{One increment with a radius budget}
+Fix a nonempty initial set of density $\alpha_0$ and let
+$L=1+\log(1/\alpha_0)\ge1$. At a given step take a subset $A$
+of a regular Bohr set $B$ of rank $d$, radius $\rho\le1$ and
+relative density $a\ge\alpha_0$. It suffices that $A$ is contained
+in a translate of the initial set. Let $B^{(1)}\prec B$ and take
+$B^{(2)}$ a regular dilate of $B^{(1)}$ with factor in
+$[c_0/(4d),c_0/(2d)]$. We obtain either at least
+\begin{equation}\label{eq:many}
+ \tfrac14 a^3 M^2\mu(B^{(1)})\mu(B^{(2)})
+\end{equation}
+ordered triples $x+y=2z$ in $A$, including constant ones, or
+a translate of $A$ with relative density at least $\sigma a$ inside
+a regular Bohr set of rank at most $d+2^{76}L^4$. In the latter case
+$\sigma\ge1+2^{-12}$, and for an integer $0\le j\le8\log\sigma$
+the new radius is at least
+\begin{equation}\label{eq:radius}
+ \frac{\rho}{b^{8+3j}\,2^{36}d^2\,2^{76}L^4}.
+\end{equation}
+No nesting of the successive Bohr sets is needed.
+
+\subsection*{Locating two dense slices}
+For a common translate $A+y$ let the two relative densities inside
+$B^{(1)},B^{(2)}$ be $a_1,a_2$. Averaged over $-y\in B_{1+c_0/d}$ each
+is at least $a/(1+100c_0)$. If either ever reaches
+$(1+2^{-12})a$, use that slice for the increment with $j=0$.
+Otherwise some common translate gives both at least
+$(1-2^{-11})a$, since the sum would otherwise be bounded above by
+$(2-2^{-12})a$. Write $A'=(A+y)\cap B^{(1)}$ and $C=2\cdot((A+y)\cap B^{(2)})$.
+The map $x\mapsto2x$ is an automorphism, so $U=2\cdot B^{(2)}$
+is regular with the same rank and radius as $B^{(2)}$ (transport the
+characters), and $U\subseteq(B^{(1)})_{c_0/d}$. Put
+$\alpha=a_1$, $\gamma=a_2$, $\beta=\mu(B^{(1)})$.
+If $\ip{\mu_{A'}*\mu_{A'}}{\mu_C}\ge1/(2\beta)$,
+multiplication by $M^2(\alpha\beta)^2\gamma\mu(B^{(2)})$ proves
+\eqref{eq:many} since $(1-2^{-11})^3/2>1/4$.
+Otherwise apply \eqref{eq:lift} to $A'$ in $B^{(1)}$ with this $U$.
+We have $\ell=\log(2/\alpha)\le L$ and $\log(2/\gamma)\le L$.
+
+\subsection*{Repeated selection}
+Here $F=\beta(\mu_{A'}\circ\mu_{A'})$. Take $W\prec V\prec U$.
+The law $\nu$ in \eqref{eq:lift} is the sum of two independent
+differences $w-v$. Condition on one to get pair norm at least
+$33/32$ on $V,W+t$. Use Lemma~\ref{lem:sift} with
+$P_0=\max(32p,1024)\le2^{11}L$ as the integer power and $e=1/128$.
+It gives sets $Z_1,Z_2$ in these two containers with
+\[
+ s=J(Z_1,Z_2)\ge (127/128)^2(33/32)>129/128 ,
+ \qquad h_0\le P_0L+\log4 ,
+\]
+Here $h_j$ is the larger density cost after $j$ doublings. The cost is the negative logarithm of the relative density. We used $4(127/128)^{1024}<1/128$.
+
+At any stage sift the current $Z_1,Z_2$ at power $2^{14}$ and
+$e=2^{-10}$. The pair norm is at least its mean $s$.
+The outputs $A_1,A_2$ cost at most $h_j+2^{14}L+\log4$ in their
+containers and satisfy
+\begin{equation}\label{eq:heavy}
+  \Pr_{A_1,A_2}\{F(x_2-x_1)\ge(1-2^{-10})s\}\ge1-2^{-12},
+\end{equation}
+since $4(1-2^{-10})^{2^{14}}\le4\exp(-16)<2^{-12}$.
+Stop if $J(A_i,A_i)\le 2^8 s$ for both $i$. Otherwise center
+the offending set in its unshifted container and use
+Lemma~\ref{lem:narrow} with input $2s$. The resulting pair replaces
+$Z_1,Z_2$, the mean at least doubles, the first radius falls by
+a factor at most $b^3$ (including a possible move to the narrower
+container), and
+\[
+ h_{j+1}\le\max(h_j,L^2/\log2)+2^{15}L.
+\]
+Thus $j\le\log(s)/\log2\le2L$ at termination, as $s\le1/\alpha$.
+The final $A_i$ have negative log relative densities at most
+$2^{18}L^2$, by summing the displayed recurrence and including the last
+sift. Denote their containers by $B^{(5)},B^{(6)}+t$ with $B^{(6)}\prec B^{(5)}$.
+
+\subsection*{The Fourier step}
+Take $B^{(7)}\prec B^{(6)}$. Write $S_*$ for the subset of $t+B^{(6)}+B^{(5)}$
+where $F\ge(1-2^{-10})s$. Put $P=\mu_{-A_1}*\mu_{A_2}$.
+Then $P*\one_{-S_*}(0)\ge1-2^{-12}$ by \eqref{eq:heavy}.
+Use Lemma~\ref{lem:sample} with
+$(U,V,W,S)=(A_2,-A_1,-S_*,B^{(7)})$, $q=9$, $e=2^{-12}$.
+This orientation uses the actual difference $x_2-x_1$.
+Regularity gives $|A_2+B^{(7)}|\le2|B^{(6)}|$ and $|S_*|\le2|B^{(5)}|$,
+so $K,1/\eta\le2\exp(2^{18}L^2)$. Consequently
+\[
+ r\le(2^{18}+4)L^2,\quad m\le2^{53}L^2,\quad
+ \xi\ge(2K^m)^{-1},\quad
+ D=\lceil16\log(4/\xi)\rceil\le2^{76}L^4 .
+\]
+Here $\xi$ is the relative density of $X$ in $B^{(7)}$.
+For clarity, $6(18\cdot4096)^2(2^{18}+4)+1<2^{53}$, and
+$16(3+2^{53}(2^{18}+1))+1<2^{76}$.
+Evenness of $F$ and the smoothing estimate give
+\[
+ \kappa*P*F(0)\ge(1-2^{-10})(1-2^{-11})s
+             \ge(1-2^{-9})s .
+\]
+By Parseval and Cauchy--Schwarz,
+$\sum_\chi|\widehat{P*F}(\chi)|
+\le \sqrt{J(A_1,A_1)J(A_2,A_2)}\le 2^8s$.
+Apply Lemma~\ref{lem:chang} to $X\subseteq B^{(7)}$ with
+$\tau=2^{-17}$, obtaining $B^{(8)}$. Since
+$\widehat\kappa=|\widehat{\mu_X}|^{18}$,
+for $x\in B^{(8)}$ we have
+\[
+ \|\kappa*P*F(\cdot+x)-\kappa*P*F\|_\infty
+ \le 2^8s\max(2^{-17},2^{1-18})=2^{-9}s.
+\]
+The maximum comes from disjoint frequency sets. Averaging on $B^{(8)}$
+gives $\|\mu_{B^{(8)}}*\mu_{A'}\|_\infty\ge(1-2^{-8})s/\beta$,
+by factoring $F$ and discarding probability convolutions in the norm.
+Thus we may take
+$\sigma=(1-2^{-8})(1-2^{-11})s\ge1+2^{-10}$.
+Moreover $\sigma^4\ge s$ since
+$[(1-2^{-8})(1-2^{-11})]^4(129/128)^3>1$.
+Hence $j\le 8\log\sigma$.
+From $B$ to $B^{(1)},B^{(2)}$, then $U$ to $V$, through the doublings and
+on to $B^{(6)},B^{(7)}$ costs at most $b^{5+3j}$. The last regular set costs at
+most $320000\cdot2^{17}d^2D\le2^{36}d^2D$. This proves
+\eqref{eq:radius} with room to spare.
+
+\section{Terminal bound and inversion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Embed an extremal set in $\mathbb Z/M$ with $M=2n+1$. There is
+no wraparound in $x+y=2z$ for elements of $[n]$. Put
+$\alpha_0=r_3(n)/M$, $L=1+\log(1/\alpha_0)$, $H=\log(2L)$.
+Start with the trivial character, radius one, rank one.
+After each increment intersect the translated set with its new
+container. The product of gains is at most $1/\alpha_0$.
+Since $\log(1+2^{-12})\ge 1/4097$, there are at most $4097L$
+increments, and the sum of all $j$ is at most $8L$.
+Every rank satisfies $d\le1+4097L\cdot2^{76}L^4\le2^{89}L^5$.
+The logarithm of each inverse radius factor in \eqref{eq:radius}
+is at most $(1286+366j)H$, using $\log b\le122H$.
+Including the final two dilations for \eqref{eq:many}, the total
+is bounded by
+\[
+ (1286\cdot4097+366\cdot8+244)LH < 2^{23}LH .
+\]
+Only the constant triples occur, at most $\alpha_0M$ of them.
+By \eqref{eq:many} and $\mu(B_i)\ge(\rho_i/8)^d$,
+\[
+ \log M \le \log4+2L+2\cdot2^{89}L^5(2^{23}LH+\log8)
+        \le 2^{114} L^6 H .
+\]
+Finally, disjoint triples give $G_3=\log(n/r_3(n))\ge\log(17/12)$.
+Indeed $\lfloor n/3\rfloor\ge5n/17$ for $n\ge16$, since
+$n\le3\lfloor n/3\rfloor+2$ and $\lfloor n/3\rfloor\ge5$.
+We have $M/n\le33/16$ and
+$\exp(1)\cdot33/16<(11/4)(33/16)<(17/12)^5$.
+Hence $L=G_3+1+\log(M/n)\le6G_3$.
+Also $L\le1+\log(3n)\le2\log n$, so $H\le3\log\log n$.
+As $3\cdot6^6<2^{18}$, we obtain
+$\log n\le 2^{132}G_3^6\log\log n$.
+Taking sixth roots proves the claim.
+\end{proof}
+
+\section{How far can the exponent travel?}
+For fixed $k\ge3$ and $a=\lceil\log_2 k\rceil$, the Rankin construction
+in the form of O'Bryant \cite{OB} gives, for sufficiently large $n$,
+\[
+ \frac{r_k(n)}n\ge c_k(\log n)^{1/(2a)}
+    \exp[-a\,2^{(a-1)/2}(\log2)^{1-1/a}(\log n)^{1/a}]
+\]
+with $c_k>0$. Consequently for $k\ge65$ we have
+\[
+G_k=\log(n/r_k(n))=O_k((\log n)^{1/7}),\qquad
+\frac{G_k}{(\log n/\log\log n)^{1/6}}\to0.
+\]
+Even a fixed positive coefficient depending on $k$ is impossible.
+For $33\le k\le64$ a pure sixth-root bound without the log-log loss
+must have coefficient strictly less than
+$6\cdot2^{5/2}(\log2)^{5/6}$, since equality would contradict the
+positive logarithmic prefactor. This comparison supplies no transfer
+at lengths 4 through 64.
+
+\section{Verification scope}
+The accompanying Lean 4.35.0 files use the standard library.
+\texttt{AlmostPeriod.lean} proves the finite singleton calculation,
+its balanced version and the rational Fourier and density budgets.
+\texttt{Scale.lean} compares the sixth powers on
+$n=2^{2^{7m}}$ in base two after clearing denominators.
+The script \texttt{verify.py} checks additional numerical inequalities
+by integer arithmetic. The Fourier, sampling, regularity, sifting,
+iteration and analytic inversion proofs are human-readable arguments
+in this draft. Theorem~\ref{thm:main} has no end-to-end Lean certificate.
+Neither the original proof nor this derivation has been independently
+certified here. The asymptotic equivalent in Erd\H{o}s \#142 remains open.
+
+\begin{thebibliography}{9}
+\bibitem{BS} T. F. Bloom and O. Sisask, \emph{An improvement to the
+Kelley--Meka bounds on three-term arithmetic progressions},
+\href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}.
+\bibitem{CS} E. Croot and O. Sisask, \emph{A probabilistic technique
+for finding almost-periods of convolutions}, Geom. Funct. Anal. 20
+(2010), 1367--1396.
+\bibitem{KM} Z. Kelley and R. Meka, \emph{Strong bounds for
+3-progressions}, \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+\bibitem{OB} K. O'Bryant, \emph{Sets of integers that do not contain
+long arithmetic progressions}, Electron. J. Combin. 18 (2011), P59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{R} R. Raghavan, \emph{Improved bounds for 3-progressions},
+\href{https://arxiv.org/pdf/2603.27045v3}{arXiv:2603.27045v3}
+(15 May 2026), Theorem 1.4, Section 4 and Appendix A.
+\bibitem{SS} T. Schoen and O. Sisask, \emph{Roth's theorem for
+four variables and additive structures in sums of sparse sets},
+\href{https://arxiv.org/pdf/1408.2568}{arXiv:1408.2568}, Theorem 5.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,338 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exceptional cutoffs for progression-free sets},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\overline{\mathrm d}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\setlength{\emergencystretch}{2em}
+\title{Exceptional cutoffs for progression-free sets\\
+\large A sharp dilation bound, a density test and a weighted estimate}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026 \quad$\cdot$\quad Working paper}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\beta_k(D)$ be the limiting extremal density when the prohibited
+differences of a $k$-term arithmetic progression are $1,\ldots,D$.
+For triples we prove $\beta_3(3D+2)\ge (2/3)\beta_3(D)$, sharp in
+both the constant and the additive offset. If slow variation fails,
+the upper natural densities of exceptional doublings must approach at
+least one half as the loss threshold decreases. We also control all
+error sizes simultaneously in the comparison with unrestricted
+intervals. For every block of $H$ dyadic shells, the sum of the shell
+maxima $M$ of the logarithmic comparison error, weighted as
+$M/\log(2/M)$, is $O_k(H^{1/\lceil\log_2 k\rceil})$.
+Two real-valued models explain the limitations of the inequalities.
+The pointwise questions and the asymptotic formula in Erd\H{o}s
+problem 142 remain open.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 11B05.
+
+\section{Introduction and preliminaries}
+Fix $k\ge3$. Let $r(n)$ be the maximum size of a subset of
+$\{0,\ldots,n-1\}$ free of $k$-term arithmetic progressions of positive
+difference. Put $\delta(n)=r(n)/n$. If only differences up to $D$ are
+prohibited, write $f_D(n)$ for the maximum and
+$\beta(D)=\beta_k(D)=\lim_{n\to\infty} f_D(n)/n$.
+Partitioning proves subadditivity and hence existence of the limit.
+The density is positive and nonincreasing, with $\beta(0)=1$.
+Raff and Zeilberger studied these slopes \cite{RZ}. The Atlas
+\cite{SC,AD} established the comparison on a set of logarithmic density
+one and bounds on how often dyadic drops occur. We retain its names D2
+for slow variation and P3 for the question of exceptional cutoffs.
+
+Write $L_D=(k-1)D+1$ and $E(D)=\log(\delta(L_D)/\beta(D))$ for $D\ge1$.
+Logarithms are natural unless a base is shown. We use two inequalities
+from \cite{SC} throughout,
+\begin{equation}\label{eq:padding}
+ \beta(D)\le\delta(L_D),\qquad
+ \delta(n)\le (1+d/n)\beta(d) \quad(n\ge1,\ d\ge0).
+\end{equation}
+Every progression in a block of length $L_D$ has step at most $D$.
+For the second inequality repeat an unrestricted extremizer with $d$
+vacant sites between copies. No step at most $d$ crosses the gap.
+In particular $0\le E(D)<\log(k/(k-1))$.
+The same padding argument with a bounded-step extremizer proves that
+periodic words approximate $\beta(D)$ arbitrarily closely.
+
+\section{A sharp finite dilation inequality}
+Let $C_k(m)$ be the largest size of a subset of $\Z/m\Z$ with no
+$k$-term progression of \emph{nonzero modular step}. Repeated vertices
+count, including alternating pairs at step $m/2$ for even $m$.
+\begin{theorem}\label{th:lift}
+For $m\ge1$ and $D\ge0$,
+\[
+  \beta\big(m(D+1)-1\big)\ \ge\ \frac{C_k(m)}m\beta(D)
+    \ \ge\ \frac{r(\lceil m/2\rceil)}m\beta(D).
+\]
+For $k=3$, both $\inf_{D\ge1}\beta(2D)/\beta(D)$ and
+$\inf_{D\ge1}\beta(3D+2)/\beta(D)$ equal $2/3$.
+The latter inequality with the same constant fails at $3D+3$.
+\end{theorem}
+\begin{proof}
+Take a periodic $D$-admissible word $A$ of period $T$, and let $S$
+be an optimal set of residues represented in $[0,m)$. Occupy $ma+s$
+for $a$ occupied in $A$ and $s\in S$. In period $mT$ this multiplies
+the density by $|S|/m$. A progression must have step divisible by $m$
+after reduction modulo $m$. Hence all its low digits agree. Dividing
+out $m$ gives a progression in $A$ with positive step at most $D$.
+Taking a supremum proves the first inequality. Digits in
+$[0,\lceil m/2\rceil)$ have second differences of absolute value $<m$.
+Thus a modular progression there is an ordinary progression, possibly
+decreasing, and an interval extremizer works.
+
+In modulus three take $S=\{0,1\}$. Nonzero steps visit all residues.
+Monotonicity gives the bound for doubling as well. For sharpness use
+$D=2$ and the finite values \cite{RZ,AD}
+\[
+ \beta_3(2)=2/3,\qquad \beta_3(4)=\beta_3(8)=4/9,\qquad
+ \beta_3(9)=2/5 .
+\]
+The ratio at $3D+3=9$ is $3/5$. These equalities certify sharpness over
+all positive cutoffs, with no implication of asymptotic sharpness.
+\end{proof}
+For every prime $p\le k$ the same proof with one residue omitted gives
+$\beta(p(D+1)-1)\ge(1-1/p)\beta(D)$. At $m=2^H$ the interval
+bound improves the lower factor $(k-1)\delta(2^{H-1})/(2k)$
+in the earlier dyadic count \cite{AD} to $\delta(2^{H-1})/2$.
+Put $\alpha=1/\lceil\log_2 k\rceil$ and $B_i=-\log\beta(2^i)$.
+The construction bound of Rankin in O'Bryant's form \cite{OB} gives
+\begin{equation}\label{eq:variation}
+ 0\le B_{J+H}-B_J\le\log(2/\delta(2^{H-1}))\ll_k H^\alpha
+ \qquad(J\ge0,\ H\ge1).
+\end{equation}
+
+\section{When does a sparse set of losses suffice?}
+For $Q(D)=\beta(2D)/\beta(D)$ put $\E_q=\{D\ge1:Q(D)\le q\}$.
+Write $\dd(S)=\limsup_{X\to\infty}|S\cap[1,X]|/X$. The distinction
+between this density and logarithmic density is essential.
+\begin{theorem}\label{th:burst}
+If $Q(D)$ fails to tend to one, then
+$\lim_{q\uparrow1}\dd(\E_q)\ge1/2$. Otherwise this limit is zero.
+The threshold $1/2$ is optimal for positive nonincreasing sequences.
+\end{theorem}
+\begin{proof}
+Choose $0<\rho<1$ with $Q(D)\le\rho$ for arbitrarily large $D$.
+Fix $m\ge1$ and a rational $q\in(\rho^{1/m},1)$. Put
+$s=\lceil D/m\rceil$. At one of $x=D,D+s,\ldots,D+(m-1)s$ we have
+$\beta(x+s)\le q\beta(x)$, since otherwise multiplication gives
+$\beta(D+ms)>q^m\beta(D)$, impossible as $D+ms\ge2D$.
+For \emph{every} integer $\lceil(x+s)/2\rceil\le t\le x$,
+\[
+  \beta(2t)\le\beta(x+s)\le q\beta(x)\le q\beta(t).
+\]
+Up to $x$ this supplies at least $(x-s)/2$ bad starts. As $D\to\infty$
+on the chosen subsequence, $\dd(\E_q)\ge (1-1/m)/2$.
+Now let $m$ grow. Conversely convergence makes every fixed
+$\E_q$ finite for $q<1$. Section~\ref{sec:models} supplies equality.
+\end{proof}
+
+By the monotone squeeze in \cite{AD}, convergence of $Q$ is equivalent
+to $\beta(\floor{cD})/\beta(D)\to1$ at every fixed $c>0$. Indeed,
+iterate finitely many doublings to dominate $c>1$, or start at
+$\floor{cD}$ for $0<c<1$ and use $2^m c>1$.
+This would imply $E(D)\to0$ by \eqref{eq:padding} with
+$d=\floor{D/M}$ followed by $M\to\infty$.
+Thus it suffices for D2 to keep the upper natural densities uniformly
+below $1/2$ as $q\uparrow1$. The order of the limits matters.
+
+There is a separate natural-density test for P3. Write $R_D=e^{E(D)}$.
+If $R_D\ge1+\varepsilon$, then for every integer
+$D\le d\le (1+\varepsilon/2)D$ one has
+\[
+ R_d\ge R_D\frac{L_D}{L_d}\ge
+ \frac{1+\varepsilon}{1+\varepsilon/2}.
+\]
+This follows from monotonicity of $r$ and antitonicity of $\beta$.
+Infinitely many such $D$ give upper natural density at least
+$\varepsilon/(2+\varepsilon)$ at the displayed smaller threshold.
+Consequently $E(D)\to0$ is equivalent to zero upper natural density
+for every fixed positive error threshold. Neither test follows from
+zero logarithmic density alone.
+
+\section{An estimate simultaneous in the error size}
+For $i\ge0$ let $M_i=\max_{2^i\le D<2^{i+1}} E(D)$.
+Set $\Phi(0)=0$ and $\Phi(x)=x/\log(2/x)$ for $0<x\le1$.
+\begin{theorem}\label{th:packing}
+For every $J\ge0$ and $H\ge1$,
+\[
+ \sum_{i=J}^{J+H-1}\Phi(M_i)\ll 1+B_{J+H}-B_J\ll_k H^\alpha.
+\]
+In particular the harmonic weight of cutoffs in $[Y,2^H Y)$ with
+$E(D)\ge\eta$ is $O_k(H^\alpha\log(2/\eta)/\eta)$, uniformly in
+$Y\ge1$ and $0<\eta\le1$.
+\end{theorem}
+We give the finite argument behind the estimate.
+\begin{lemma}\label{lem:packing}
+On the integer interval $[a,b)$ let each endpoint $i$ carry a
+nonnegative weight $w_i$ and positive integer length $h_i$. A weight
+counts only if $I_i=[i+1-h_i,i+1)$ lies in $[a,b)$. Let $B$ be
+nondecreasing and $u_h\ge0$ satisfy $2u_{h+1}\le u_h$. Suppose for
+each counted positive weight
+\[
+  h_i w_i\le u_{h_i}\le B_{i+1}-B_{i+1-h_i}.
+\]
+Then the counted weights sum to at most $2(B_b-B_a)$.
+\end{lemma}
+\begin{proof}
+Induct on $b-a$. If there is a positive counted weight, choose a
+shortest such interval $[l,r)$ of length $t$. The intervals lying
+wholly in $[a,l)$ or $[r,b)$ are covered by induction. All remaining
+ones intersect $[l,r)$ and have weight at most $u_t/t$.
+Their endpoints $i$ in $[l,r+t-1)$ contribute at most
+$(2t-1)u_t/t$ altogether. For $i=r+t-1+j$ with $j\ge0$,
+intersection forces $h_i\ge t+j+1$. These endpoints contribute at most
+$\sum_{j\ge0}u_{t+j+1}/t\le u_t/t$. The resulting $2u_t$ is covered by
+$2(B_r-B_l)$, completing the induction.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:packing}]
+If $M_i>0$, take the smallest $h_i\ge1$ with
+$2^{1-h_i}\le M_i$. Then $2^{1-h_i}\le M_i<4\cdot2^{-h_i}$.
+For $i+1-h_i\ge J$, choose $d=2^{i+1-h_i}$ in \eqref{eq:padding}.
+Since $d/L_D\le2^{-h_i}$ and $D<2^{i+1}$,
+\[
+ M_i\le B_{i+1}-B_{i+1-h_i}+2^{-h_i}.
+\]
+The variation therefore covers $u_{h_i}=2^{-h_i}$.
+Apply Lemma~\ref{lem:packing} with $w_i=2^{-h_i}/h_i$ for such
+indices and weight zero elsewhere. This controls $\Phi(M_i)$ up to
+an absolute factor since $h_i\asymp\log(2/M_i)$.
+For intervals extending to the left of $J$, use
+$M_i<4\cdot2^{-(i+1-J)}$ and sum a geometric series.
+This proves the first estimate using \eqref{eq:variation}.
+The window intersects at most $H+1$ shells, each of harmonic weight
+at most one. Monotonicity of $\Phi$ proves the last assertion.
+\end{proof}
+For each $p>1$ this gives $\sum_i M_i^p\ll_{k,p}H^\alpha$ over
+the same window. Splitting at $M_i=1/H$ recovers the unweighted
+$O_k(H^\alpha\log(2H))$ bound of \cite{SC}. At a fixed threshold
+the count saves the factor $\log(2H)$ compared with applying Markov's
+inequality to that unweighted bound. A fixed-threshold estimate also
+follows directly by choosing a fixed padding length on the log scale.
+The simultaneous sum is the additional conclusion here.
+
+\section{What the scalar inequalities permit}\label{sec:models}
+The following examples are real sequences. No assertion is made that
+their interval sizes are integers or that any sets realize them.
+For $t\ge0$ take either $F(t)=t^\alpha$ or $F(t)=\lceil t^\alpha\rceil$.
+Put $\lambda=1/(100k)$ and
+\[
+ b_D=\exp(-\lambda F(\log_2(1+D))),\qquad
+ U(n)=\inf_{d\ge0}(n+d)b_d,\qquad v(n)=U(n)/n ,
+\]
+where $d$ is integral. Both choices give a nonincreasing $b$,
+a nondecreasing subadditive $U$ with increments in $[0,1]$,
+and a nonincreasing $v$. Indeed $U$ is an infimum of increasing affine
+functions with slopes at most one, and $U(0)=0$.
+Both satisfy the analogues of \eqref{eq:padding}, as well as
+\begin{equation}\label{eq:scalar}
+ U(2mn)\ge U(m)U(n),\qquad
+ b_{m(D+1)-1}\ge b_D\, U(\lceil m/2\rceil)/m .
+\end{equation}
+These assertions concern the interval lower bound in
+Theorem~\ref{th:lift}, without imposing exact cyclic capacities.
+
+Here are details. Both $F$ are subadditive and $F(t)\le 1+t$ for $t\ge0$
+(the latter follows from $\lceil t^\alpha\rceil\le t+1$ for $t\ge1$ and $F(t)\le1$ otherwise).
+For $d\ge D\ge1$, write $x=d/D\ge1$. Since $L_D\le kD$,
+\[
+ \lambda F(\log_2 x)\le \frac{\log(1+x)}{2k}
+ \le\tfrac12\log(1+d/L_D).
+\]
+The last inequality follows from $(1+x/k)^k\ge1+x$.
+Thus $(1+d/L_D)b_d/b_D\ge(1+d/L_D)^{1/2}$. For $d<D$
+the required lower bound follows from monotonicity. The reverse
+padding inequality holds by definition. Replacing $L_D$ by $D$
+also gives $v(D)\ge b_D$. Choosing $d=\floor{n/8}$ yields
+$v(n)\le A b_n$, where $A=(9/8)e^{2\lambda}$ since $F(3)\le2$.
+Subadditivity of $F$ implies
+$b_{2mn}\ge e^{-\lambda}b_m b_n$ and
+$b_{m(D+1)-1}\ge b_D b_{m-1}$.
+Now $2e^{-\lambda}\ge A^2$, and for $m\ge2$,
+$U(\lceil m/2\rceil)/m\le(2/3)A e^\lambda b_{m-1}\le b_{m-1}$.
+The case $m=1$ uses $U(1)\le1$. This proves \eqref{eq:scalar}.
+Even the prime bound survives, since $F(\log_2 p)\le2$ for $p\le k$
+and $e^{-2\lambda}\ge 1-1/p$.
+
+\paragraph{Persistent losses.}
+For the ceiling choice put $s=1/\alpha\in\N$. The jumps occur at
+$T_j=2^{j^s}$ for $j=0,1,\ldots$, with $b_{T_j}=e^{-\lambda}b_{T_j-1}$.
+At each jump $v(L_{T_j})/b_{T_j}\ge
+\min(e^\lambda,\sqrt{1+1/k})>1$, by separating $d<T_j$ from
+$d\ge T_j$ above. For $e^{-\lambda}\le q<1$ the exceptional
+doublings are exactly the union of integer intervals
+$[\lceil T_j/2\rceil,T_j-1]$. Since $T_{j+1}/T_j\to\infty$, all
+previous intervals together have length $o(T_j)$. The proportion
+increases within each interval and decreases between intervals.
+Its upper limit is $1/2$, proving sharpness in Theorem~\ref{th:burst}.
+The harmonic weight through $X$ is only $O(1+(\log X)^\alpha)$.
+
+\paragraph{The cost of small errors.}
+For the smooth choice let $z=\log_2(1+D)$ and $\theta=z^{\alpha-1}$.
+If $d\le D\sqrt\theta$, concavity gives, for all sufficiently large $D$,
+\[
+ \log(b_d/b_D)\ge \lambda\alpha\theta\log_2((1+D)/(1+d))
+ \gg_k \theta\log(1/\theta).
+\]
+For $D\sqrt\theta<d<D$ the padding factor alone gives logarithmic
+loss $\gg_k\sqrt\theta$. For $d\ge D$ the preceding square-root
+bound gives a positive constant. Taking the infimum proves
+$\log(v(L_D)/b_D)\gg_k\theta\log(1/\theta)$.
+On $H\le i<2H$ this gives a sum of maxima
+$\gg_k H^\alpha\log H$. It also rules out replacing $\log(2/M)$ by
+$\log(2/M)^\gamma$ for any $0\le\gamma<1$ in Theorem~\ref{th:packing}
+using just the displayed scalar properties. The logarithm could still
+be removable for actual progression-free sets.
+
+\section{Lean 4 verification and scope}
+The companion files use Lean 4.35.0 with implicit \texttt{Init}.
+\texttt{CyclicLift.lean} checks the finite periodic construction.
+\texttt{Burst.lean} proves the finite interval of bad starts after
+clearing rational denominators. The finite lemma in
+\texttt{Packing.lean} uses integer variation and charges. For its
+application, on any fixed finite window clear denominators of all
+$u_h,w_i$ with one multiplier $M$ and use $\floor{M B_i}$.
+An inequality $B_j-B_i\ge u_h$ survives since $M u_h$ is integral.
+One may set $u_h=0$ beyond the largest length used.
+\texttt{SparseDips.lean} treats the square-root staircase in integer
+logarithmic coordinates. The limit arguments, the passage to real
+inequalities, the construction bound and the scalar models as a whole
+are paper proofs. The companion table recomputes ratios from prior
+finite data. The script independently recovers the slopes through
+$D=11$ by repeating a normalized vector of finite path weights. The membership of the actual slopes in either pointwise
+regime remains unresolved.
+
+\paragraph{Acknowledgments.}
+This work builds on the collective Erd\H{o}s 142 Atlas and Frontier
+Dossier, the Astra doubling analysis and the computation teams credited
+in their registers. Codex agents assisted with derivations, checks,
+Lean code and drafting. Priority is unverified. This draft has not
+undergone peer review.
+
+\begin{thebibliography}{9}
+\bibitem{RZ} P. Raff and D. Zeilberger, \emph{Finite Analogs of Szemer\'edi's Theorem}, \href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831} (2009).
+\bibitem{OB} K. O'Bryant, \emph{Sets of integers that do not contain
+long arithmetic progressions}, Electron. J. Combin. 18 (2011), P59.
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{SC} Erd\H{o}s 142 Atlas contributors,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/354577d/SCALE_COMPARISON.md}
+{\emph{Comparing bounded differences with the unrestricted extremum}},
+Atlas research note, 2026.
+\bibitem{AD} Astra and Atlas contributors,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/354577d/seats/astra-cutoff-doubling.md}
+{\emph{What happens when the allowed difference doubles?}},
+with the \href{https://github.com/0thernes/erdos-142-atlas/blob/354577d/BOUND_ZOO.csv}
+{finite bound register}, 2026.
+\end{thebibliography}
+\end{document}

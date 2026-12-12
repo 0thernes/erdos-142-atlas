@@ -1044,6 +1044,13 @@ BOUNDS.extend([
      "proof-checked", "lean/Lasserre2AbelianMonoidal.lean; lean/VerifyV024RescuedAxioms.lean; HB14B2; doi:10.1137/S1052623400366802; priority: unverified"),
 ])
 
+BOUNDS.append((
+    "C32B1", "cap set F_3^n", "Lambda > 2.22965686417 conditional on Lu's alphabets and grouped filling",
+    "Donahue project, 11 December 2026, building on Lu, LaVerdi and Linge", "lower",
+    "32-step synchronization and five strict spectral rounds from 2. Finite field only.",
+    "computer-assisted", "lab/capacity32/README.md and verify_walk.py, arXiv:2611.30110v1, LIN4A, priority: unverified",
+))
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -2828,6 +2835,24 @@ add("L436F2", "concern", "Formalization",
     "Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then.", "accepted", "verified")
 
 # December 11, 2026. Codex research lane on the Opus dossier's SP-42.
+# Roadmap 24, 11 December 2026. Keep prior seat records as historical evidence.
+add("P9F1", "error", "Everything",
+    "S09 v3 Theorem 4.9 fails literally for the singleton shift on Z/3. Use the difference distribution in the proof.",
+    "Raghavan arXiv:2603.27045v3 pp. 3 and 19. Schoen-Sisask arXiv:1408.2568 Thm 5.1. lab/p9/AlmostPeriod.lean P9.literal_failure.",
+    "Review the balanced smoothing argument in lab/p9/P9.tex.", "refuted", "proof-checked")
+add("P9F2", "gap", "Everything",
+    "P9 proposes c=2^(-22) for n≥16 at the three-term scale (log n/log log n)^(1/6). Only selected budgets are formalized.",
+    "lab/p9/P9.tex Theorem 1 and lab/p9/checks.txt. S09. Priority unverified.",
+    "Obtain independent review and formalize the full analytic proof.", "open", "paper-only")
+add("P9F3", "conflict", "All",
+    "A sixth-root saving with the log-log loss is impossible for each fixed k≥65 by the Rankin lower bound.",
+    "O'Bryant arXiv:0811.3057 and lab/p9/HigherLengths.md. Dyadic comparison in lab/p9/Scale.lean.",
+    "Restrict this target to lengths 4 through 64.", "fixed", "derived")
+add("P9F4", "issue", "Strange",
+    "Correction to B27. Kıral S28 was withdrawn on 2026-12-02. Removing this log-log loss alone preserves the exponent.",
+    "S28, Zenodo 24643030, and B002. Corrects: B27.",
+    "Keep the historical entry and exclude it from active bounds.", "fixed", "verified")
+
 add("SP42F1", "problem", "Anything",
     "SP-42 predicts r_3([n]_p) ~ p r_3(n) for p ≥ n^(-1/2+epsilon). For each fixed 0<c<1/2 at p=n^(-c), the draft proves that this ratio exceeds every fixed threshold on sets of upper logarithmic density at least 2c almost surely.",
     "Opus dossier note 91, SP-42. lab/entropy_transfer/random-hosts.tex, theorem failure. S10 and Host.lean records.",
@@ -2870,6 +2895,43 @@ add("SA3A14U", "gap", "Formalization",
     "For the third-round interval relaxation the 35-row dual and its reflections give an eventual upper bound 7776/20165 + 1/m for each positive integer m. The exact limit is still open.",
     "lab/sa3-angle14/Angle14.lean theorem Angle14.interval_upper and lab/sa3-angle14/upper.json",
     "Close the residual width 9704/9981675 without a shape restriction.", "fixed", "proof-checked")
+
+add("C32F1", "gap", "Formalization",
+    "Two exact checkers support Lambda > 2.22965686417 given Lu's filling inputs. Lean proves synchronization and matrix inequalities. The cap-set transfer and the matrix computation remain outside Lean.",
+    "C32B1, lab/capacity32/README.md, Lu Lemma 5.1 and Proposition 5.2, Linge 9e6632a",
+    "Verify the grouped filling argument and connect the 32-step dynamic program to the spectral theorem.",
+    "open", "computer-assisted")
+
+# Attack 25. Keep the historic ADBL rows as the earlier snapshot.
+add("EC25F1", "gap", "Unknown",
+    "For every D ≥ 1, beta_3(3D+2) ≥ (2/3) beta_3(D). Both this ratio and the doubling ratio attain 2/3 at D=2. The bound fails at 3D+3 there.",
+    "lab/exceptional_cutoffs/cutoffs.tex, Theorem 1. CyclicLift.lean triple_lift and ratios.py. Raff and Zeilberger arXiv:0907.2831. Priority unverified.",
+    "Determine the limiting lower ratio. D05 remains open.", "accepted", "derived")
+add("EC25F2", "gap", "Unknown",
+    "Failure of D2 forces the upper natural densities of bad doublings to approach at least 1/2 as the loss threshold tends to zero.",
+    "lab/exceptional_cutoffs/cutoffs.tex, Theorem 2. Burst.lean burst and SparseDips.lean window. ADBL2 and ADBL3.",
+    "Rule out bad intervals near [x/2,x] for large x using progression structure.", "open", "derived")
+add("EC25F3", "gap", "Unknown",
+    "The sum of M/log(2/M) for dyadic shell maxima M of the logarithmic comparison error is O_k(H^(1/ceil(log2 k))) on any H consecutive shells.",
+    "lab/exceptional_cutoffs/cutoffs.tex, Theorem 3 and Lemma 4. Packing.lean packing. SCALE_COMPARISON.md and arXiv:0811.3057.",
+    "Control individual exceptional cutoffs. D08 remains open.", "accepted", "paper-only")
+add("EC25F4", "issue", "Distorted",
+    "Prior-art correction to the snapshot at ADBL1. The certified three-term ladder gives 42 exact doubling ratios, including Q(26)=189/260, plus [17/21,5/6] at D=43..45.",
+    "lab/exceptional_cutoffs/ratios.py --check and ratios.tsv. Cutoff52Plateau, Cutoff65Plateau, Cutoff69Plateau, AG21B8 and the v0.24.3 interactive lab. Corrects: ADBL1.",
+    "Retain the older table as historical evidence.", "fixed", "computer-assisted")
+
+add("SAT20F1", "gap", "Opposite",
+    "For k ≥ 4, every maximal k-AP-free set of m sites in an interval of length N satisfies N^12 ≤ 2^55 m^23. The lower exponent 12/23 improves on the intermediate 14/27.",
+    "lab/saturation_powers/Branch.lean, SlotBound.branching. Katz and Tao, arXiv:math/9906097 and Tao, arXiv:2511.15135.",
+    "Close the remaining gap to upper constructions. Priority unverified.", "accepted", "proof-checked")
+add("SAT20F2", "gap", "Opposite",
+    "For k = 5 the lower exponent for minimum saturation size is at least 10/19. For every k ≥ 6 it is at least 4/7.",
+    "lab/saturation_powers/Five.lean, SlotBound.five and Six.lean, SlotBound.sixSaturation.",
+    "Determine whether the limiting exponents exist.", "accepted", "proof-checked")
+add("SAT20F3", "problem", "Opposite",
+    "The entropy proof gives N+m ≤ 2 m^(23/12) for k ≥ 4, N+2m ≤ 2 m^(7/4)+m^(19/10) for k = 5 and N+2m ≤ 3 m^(7/4) for k ≥ 6.",
+    "lab/saturation_powers/Saturation.tex, Theorem 1.",
+    "Formalize the smaller constants.", "open", "paper-only")
 
 add("A16F1", "gap", "Formalization",
     "For the Boolean 3-AP interval ideal, length eight is minimal for strict separation. L3 = L3+ = 4 < 4.00304 ≤ L2+ ≤ L2. The formal statement clears denominators.",

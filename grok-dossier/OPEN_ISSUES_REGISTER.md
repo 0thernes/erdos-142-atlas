@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 795 | 397 | — | 397 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 807 | 405 | — | 401 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,24 +22,24 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 397 | The recorded question or action is outstanding in its source row. |
-| fixed | 310 | The row records a repair or a resolved defect. |
-| accepted | 72 | The observation or result is retained under its stated evidence label. |
-| refuted | 15 | Evidence contradicts the recorded claim. Its history is preserved. |
+| open | 401 | The recorded question or action is outstanding in its source row. |
+| fixed | 313 | The row records a repair or a resolved defect. |
+| accepted | 76 | The observation or result is retained under its stated evidence label. |
+| refuted | 16 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
 
 ### Rechecked historical actions
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 397 findings whose source row says open, the later review records the following outcomes.
+Of the 401 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 363 |
+| No later adjudication recorded | 367 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 397 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 16.
+Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 19.
 
 ## A. Sweep items
 
@@ -230,7 +230,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | AX17 | problem | computer-assisted | open | The cutoff-39 positive-prefix certificate closes the whole plateau: beta_3(D)=3/13 for every 39 <= D <= 51. The upper bound is 13 f_39(n) <= 3n + 85, verified on 11,481,450 histories and 11,503,082 transition inequalities with maximum labe… | lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/cutoff39.tsv; lab/astra_prefix_crosscheck/check.cpp | close D=52; push to D=53+; independent replay |
 | RV05 | gap | computer-assisted | open | The period-65 14-site witness survives through cutoff 64. The historical cutoff-39 upper of 3/13 was tightened at cutoff 52: 14/65 <= beta_3(52) <= 11/48 (NW6B1). | lab/atlas_review_20261130/verify_witnesses.py; lab/astra_prefix_crosscheck/cutoff52-lower.md | Determine the exact density at cutoff 52. |
 
-### Atlas owners (original register) (151)
+### Atlas owners (original register) (152)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -288,6 +288,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | C26 | concern | computer-assisted | open | Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j. | lab E6 | no-constant |
 | C27 | concern | computer-assisted | open | Behrend normalized constant 2.45-10.97; 22 local maxima. | lab E8 | fit |
 | C28 | gap | computer-assisted | open | r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870. | lab E7 | asymptotic? |
+| C32F1 | gap | computer-assisted | open | Two exact checkers support Lambda > 2.22965686417 given Lu's filling inputs. Lean proves synchronization and matrix inequalities. The cap-set transfer and the matrix computation remain outside Lean. | C32B1, lab/capacity32/README.md, Lu Lemma 5.1 and Proposition 5.2, Linge 9e6632a | Verify the grouped filling argument and connect the 32-step dynamic program to the spectral theorem. |
 | D02 | blindspot | verified | open | beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop. | finite_range | analyze |
 | D04 | blindspot | verified | open | 54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints. | constraint_cores | dedupe case |
 | D05 | gap | derived | open | Slow variation of beta or delta open; cleanest route. | SCALE_COMPARISON | prove/test |
@@ -617,7 +618,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 |---|---|---|---|---|---|---|
 | NOV01 | issue | verified | open | Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A2623… | docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01) | add the gate to CI; fix the GA16 allow-window false positive |
 
-### Unattributed (shared scripts/gen_tables.py) (16)
+### Unattributed (shared scripts/gen_tables.py) (19)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -628,9 +629,12 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | AST365D7 | gap | computer-assisted | open | Every 65-site set in [365] avoiding three-term progressions would omit at least eight of the 64 ternary seed sites. Two independent searches agreed on all 704,494,193 deletion sets of size at most seven and all 4,893,284 candidate supports. | lab/szekeres365-neighborhood/README.md; deletions.cpp; outsider_census.cpp; outsider_census.tsv; AST365; OEIS A065825 | Find a 65-site witness with at most 56 seed sites or certify the unrestricted upper bound. |
 | DS21F1 | gap | proof-checked | open | Sharpened the all-dimension Degree-6 nonnegative Lasserre feasible-point lower value (muCap3 exhibits a feasible point of FeasibleL3PlusF3; relaxation validity standard, not formalized) from 3^n / 7 to L_3^+(H_3(F_3^n)) ≥ 3^n / 6 (+16.7%)… | lean/Lasserre3CapSetCert.lean; lean/Lasserre3CapSetPairs.lean; lean/Lasserre3CapSetLinearBarrier.lean; lean/VerifyCapSetDeg6SandwichAxioms.… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Determine whether L_3^+(H_3(F_3^n))/3^n can be pushed above 1/6 or whet… |
 | DS21F2 | gap | proof-checked | open | Narrowed the asymptotic window between earlier and current Degree-6 relaxation values by exact factor 765/287 ≈ 2.666× from [1/7, 13/40] (width 51/280) down to [1/6, 47/200] (width 41/600); Degree-6 relaxation values: lower point muCap3 (≥… | lean/Lasserre3CapSetUpper.lean; lean/VerifyCapSetDeg6SandwichAxioms.lean; lean/palomar_capset_deg6_sandwich/six_kernel_receipt.txt; lab/cap… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Pin down the exact asymptotic Degree-6 cap-set constant gamma_3 ∈ [1/6,… |
+| EC25F2 | gap | derived | open | Failure of D2 forces the upper natural densities of bad doublings to approach at least 1/2 as the loss threshold tends to zero. | lab/exceptional_cutoffs/cutoffs.tex, Theorem 2. Burst.lean burst and SparseDips.lean window. ADBL2 and ADBL3. | Rule out bad intervals near [x/2,x] for large x using progression structure. |
 | NW11F8 | gap | computer-assisted | open | Next open bounded-difference and SDP frontiers discovered after closing Triple52 (D=52..64) and Four27 (D=27..34): (1) k=3 period-85 lower witness of weight 17 (density 17/85 = 1/5) avoids 3-APs through D=84, giving beta_3(65..84) ≥ 1/5 (n… | lab/cutoff52-64/README.md; lab/cutoff27-34/README.md; lean/SheraliAdamsBarrier.lean; arXiv:0907.2831; priority: unverified | Target beta_3(65), beta_4(35), beta_5(25) exact closure in [5/9, 3/5], and Lasserre-2/3 PSD integrality gaps on larger-RAM runs. |
+| P9F2 | gap | paper-only | open | P9 proposes c=2^(-22) for n≥16 at the three-term scale (log n/log log n)^(1/6). Only selected budgets are formalized. | lab/p9/P9.tex Theorem 1 and lab/p9/checks.txt. S09. Priority unverified. | Obtain independent review and formalize the full analytic proof. |
 | P11F1 | gap | derived | open | The two-band lift gives a five-term binary coefficient 5.517446 (rounded) versus the classical 6. Priority and asymptotic sharpness remain open. | lab/p11_staircase/paper.tex | Check the counting argument formally and compare other constructions. |
 | P11F3 | concern | computer-assisted | open | The P11 staircase fits constructed losses much better than finite extremal losses. Neither decides O-C1. | lab/p11_staircase/fits.csv; lab/p11_staircase/finite.csv | Seek asymptotic comparisons independent of the construction. |
+| SAT20F3 | problem | paper-only | open | The entropy proof gives N+m ≤ 2 m^(23/12) for k ≥ 4, N+2m ≤ 2 m^(7/4)+m^(19/10) for k = 5 and N+2m ≤ 3 m^(7/4) for k ≥ 6. | lab/saturation_powers/Saturation.tex, Theorem 1. | Formalize the smaller constants. |
 | SP42F2 | gap | derived | open | For fixed k≥3 and np tending to infinity, the maximum and log2 count in [n]_p have order pn r_k(m)/m with high probability, m=max(1,floor(np^(k-1))). Constants may depend on k. The effective density is still unknown. | lab/entropy_transfer/random-hosts.tex, theorem main. S17, S25, S26 and Campos-Samotij Theorem A, arXiv:2408.06617. | Find sharp constants at polynomial thinning and check prior art. Priority unverified. |
 | SP42F3 | blindspot | paper-only | open | Ratio-one transference holds for slower thinning on a logarithmic-density-one set in the draft. This leaves open deterministic sharp counting at all lengths (SP-43). | lab/entropy_transfer/random-hosts.tex, theorem typical. Pollard and OpenAI Codex S26. Yang S58 and companion paper. | Control the exceptional lengths or construct a deterministic obstruction. |
 | TSFIT1 | gap | computer-assisted | open | A 3-body simulated annealer plus greedy repair (an independent Python reimplementation of the Moonlab / quantum-quake annealing pattern, not the Moonlab binary) matches the exact r3(N) at 19 of 21 lengths N=20..40; it misses N=36 and N=37… | lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json; tsotchke/REPO_MAP.md | test N=41..60; quadratize for the literal Moonlab QUBO API |

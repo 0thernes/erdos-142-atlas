@@ -1,0 +1,10 @@
+'BreakerFirst.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BreakerFirst.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BreakerFirst.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BreakerFirst.boundary32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BreakerFirst.pairingLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BreakerFirst.threeNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BreakerFirst.twoNecessary' does not depend on any axioms
+'BreakerFirst.threeMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BreakerFirst.failsAdjacent' does not depend on any axioms
+'BreakerFirst.menuBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]

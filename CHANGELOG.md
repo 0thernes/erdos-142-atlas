@@ -4,6 +4,14 @@
 
 - **11 December 2026 · Angle 16.** Added the [minimal interval gap](lab/angle16/README.md), cyclic witnesses and executable Lean replay. Corrected the rounding and verification scope of the earlier order-23 summary. See A16F1 through A16F3.
 
+- **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.
+
+- **Item 20 · proof-checked.** For the minimum size $s_k(N)$ of a maximal progression-free set, the lower exponents are $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ for all $k\ge6$. Lean 4.35.0 checks all three exponents. The sharper constants in the entropy proof are paper-only. Matching upper bounds and the asymptotic formula for $r_k(N)$ remain open. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md)
+
+- 11 December 2026 · [Attack 25](lab/exceptional_cutoffs/README.md) gives a sharp finite dilation bound for triples, a natural-density test and a weighted comparison estimate. The [table](lab/exceptional_cutoffs/ratios.tsv) records 42 exact ratios and three enclosures from prior data.
+
+- **Cap-set growth, 4a (11 December 2026).** The [32-step construction](lab/capacity32/README.md) gives a computer-assisted candidate Λ > 2.22965686417 conditional on Lu’s filling result. C32B1 records the bound and C32F1 records the remaining proof gap. This concerns finite fields. The interval problem stays open.
+
 - **Problem 22, 11 December 2026.** [Coefficient shape](lab/interval_shape/README.md) gives complete rows through 80 from OEIS A334892, independent enumeration through 64, and paper arguments for initial log-concavity and upper-tail descent. Infinitude and universal unimodality remain open. The [companion register](lab/interval_shape/FINDINGS.tsv) records the scope separately from the numbered edition.
 
 - **Round-three interval relaxation (11 December 2026).** [Angle 14](lab/sa3-angle14/README.md) raises the lower bound to 952/2475 by two exact enumerations and lowers the upper bound to 7776/20165 by a Lean-checked interval certificate. The proposed 8/21 interval limit is refuted.

@@ -10,6 +10,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 **Behrend 4c · 11 December 2026** — Two exact checks separate our six-stage recurrence (λ ≥ 0.5603029834) from Kawane’s specific depth-four cuts (λ ≤ 0.560302961). The [manuscript and verification files](lab/behrend_4c/README.md) propose a base-two coefficient below 2.585685086003, pending external review. The Green–Wolf theorem is checked in Lean for a measurable block with a potential. The full numerical application remains outside Lean. The [five-stage certificate](lab/behrend_depth5/README.md) from the parallel investigation gives λ = 0.5603029833. These lower witnesses do not rank the schedules’ true growth rates. Erdős #142 remains open.
 
+**Attack 25 · Slow variation and exceptional cutoffs.** The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) proves `β₃(3D+2) ≥ (2/3)β₃(D)` for every positive cutoff, with equality at D = 2. A persistent doubling loss would require long intervals of exceptional cutoffs. [Lean checks and 45 comparisons](lab/exceptional_cutoffs/README.md) accompany the argument. Slow variation and pointwise comparison remain open.
+
 ## Start here
 
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
@@ -177,6 +179,8 @@ Every audited theorem depends strictly on a subset of `[propext, Classical.choic
 
 
 ## Round-two interval limits and sparse steps
+
+[Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 
 [Roadmap 15](lab/sa2_sparse_steps/README.md) gives the all-length round-two interval formula and an explicit estimate using only smooth steps. The interval value $186/229$ for $k=7$ was already proved in the Atlas. The new [paper](lab/sa2_sparse_steps/IntervalRate.pdf) separates the paper-only limit argument from the proof-checked Lean reductions and the verified finite replay.
 

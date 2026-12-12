@@ -1,0 +1,21 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+lean -DwarningAsError=true CyclicLift.lean
+'CyclicLift.lift_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicLift.triple_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -DwarningAsError=true Burst.lean
+'CutoffBurst.burst' depends on axioms: [propext, Quot.sound]
+
+lean -DwarningAsError=true Packing.lean
+'CutoffPacking.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -DwarningAsError=true SparseDips.lean
+'SparseDips.square_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDips.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDips.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python 3.9.13
+python -B ratios.py --check
+Checked ratios.tsv (42 exact, 3 enclosures)
+Recomputed beta_3(1..11) by automaton, checked 14176 finite cyclic lifts
