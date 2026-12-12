@@ -3027,6 +3027,19 @@ add("S1FIX12", "issue", "Opposite",
     "Keep minimum maximal size separate from maximum size.",
     "fixed", "verified")
 
+add("ET16F1", "gap", "Formalization",
+    "On sufficiently long intervals the sharp SOS row degree for a k-AP slack times a squared degree-t test is t + ⌈k/2⌉. Triple tests of degree r−1 need one extra level in general.",
+    "lab/edge_transfer/Threshold.lean, EdgeTransfer.interval_iff, transfer_upper and replay.txt. Equispaced upper ingredient from Fawzi, Saunderson and Parrilo, arXiv 1409.4379.",
+    "Separate universal slack certification from differences of optimal cardinality values.", "fixed", "proof-checked")
+add("ET16F2", "gap", "Formalization",
+    "For N ≥ k ≥ 3 and b = r_k(N), the largest test degree T requiring the full cost on a consecutive edge satisfies T + ⌈k/2⌉ ≤ b ≤ T + 3k + ⌊2kb²/(N−k+1)⌋. Lean derives the ratio limit from the density theorem as a hypothesis.",
+    "lab/edge_transfer/Frontier.lean and EdgeTransfer.lean. EdgeTransfer.sandwich, cutoff_ratio and replay.txt.",
+    "An independent asymptotic estimate of T is missing. Erdős #142 remains open.", "accepted", "proof-checked")
+add("ET16F3", "gap", "Formalization",
+    "Eleven finite signed measures have nonnegative monomial moments, pass the lower-order PSD test and give unnormalized localizer value −1.",
+    "lab/edge_transfer/verify.py, checks.txt, SHA256SUMS and EdgeTransfer.tex section 5.",
+    "The general signed measure argument is on paper. The Lean obstruction uses a different proof.", "fixed", "computer-assisted")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

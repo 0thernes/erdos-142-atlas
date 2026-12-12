@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 764 |
+| `.lean` files indexed | 779 |
 | Lake projects | 22 |
-| Files in no Lake project | 156 |
-| `theorem` + `lemma` declarations | 15243 |
+| Files in no Lake project | 171 |
+| `theorem` + `lemma` declarations | 15312 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
-| Files importing Mathlib | 71 |
+| Files importing Mathlib | 82 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 156 | 1544 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 171 | 1613 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -769,6 +769,21 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/dflow17/DFlow17.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
+| `lab/edge_transfer/Collision.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Compose.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Context.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Degree.lean` | _(none)_ | _(none)_ | 8 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/EdgeTransfer.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/edge_transfer/Frontier.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Interp.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Inverse.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/InverseCutoff.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/edge_transfer/Limit.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Obstruction.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/edge_transfer/RankBound.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Squared.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `lab/edge_transfer/Threshold.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/edge_transfer/TwoSquares.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
 | `lab/entropy_e1/Cover.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/entropy_e1/Crossing.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/entropy_e1/Scalar.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
@@ -934,7 +949,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-156 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+171 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1007,6 +1022,21 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/comb042_replay/ReturnCone.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/dflow17/DFlow17.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Collision.lean` | 12 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Compose.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Context.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Degree.lean` | 8 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/EdgeTransfer.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Frontier.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Interp.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Inverse.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/InverseCutoff.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Limit.lean` | 2 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Obstruction.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_transfer/RankBound.lean` | 2 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Squared.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_transfer/Threshold.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_transfer/TwoSquares.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_e1/Cover.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_e1/Crossing.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_e1/Scalar.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
@@ -1108,6 +1138,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 764 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 779 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

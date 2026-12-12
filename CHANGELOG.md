@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **12 December 2026.** Added [sharp localizing degrees](lab/edge_transfer/README.md), finite and limiting Lean results, signed measures and the [8–28 audit](lab/edge_transfer/Roadmap.md). See ET16F1 through ET16F3.
+
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)
 
 - **12 December 2026 · Strict growth and window deficits.** The [cube construction](lab/strict_cube/README.md) answers [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26) for odd primes. A reducible set of size m gives m³ + 1 points in three times the dimension. Lean verifies strict nonattainment of progression-free capacity. The [interval study](lab/period_transfer/README.md) proves that an exact match at cutoff D forces a plateau through 2D and excludes a second match in that range. [Review of all 21 angles](lab/roadmap_review/ROADMAP-08-28.md). Both papers await external review. Erdős #142 remains open.

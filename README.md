@@ -26,6 +26,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 ## Start here
 
+**Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md). The numerical asymptotic formula remains open.
+
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
 
 **Item 26 · Overlapping progressions, 11 December 2026.** For triples, each vertex-disjoint pair of overlapping progressions in a packing multiplies the cover bound by 46/49. The [paper](lab/entropy_e1/crossing.pdf) gives equality examples for every fixed k ≥ 3. [Lean and exact tests](lab/entropy_e1/README.md) check the finite counting argument. The all-length ratio and Erdős #142 remain open.
