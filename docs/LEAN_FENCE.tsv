@@ -727,6 +727,15 @@ lab/p11_staircase/lean/Lift.lean	-	-	no	3	0	0	no	no
 lab/p11_staircase/lean/Transfer.lean	-	-	no	5	0	0	no	no
 lab/p9/AlmostPeriod.lean	-	-	no	9	0	0	no	no
 lab/p9/Scale.lean	-	-	no	3	0	0	no	no
+lab/partition_law/Cell.lean	-	-	yes	9	0	0	no	no
+lab/partition_law/Endpoint.lean	-	-	yes	4	0	0	no	no
+lab/partition_law/Energy.lean	-	-	no	5	0	0	no	no
+lab/partition_law/Extrema.lean	-	-	yes	18	0	0	no	no
+lab/partition_law/Partition.lean	-	-	no	2	0	0	no	no
+lab/partition_law/Sharp.lean	-	-	no	5	0	0	no	no
+lab/partition_law/Smooth.lean	-	-	yes	7	0	0	no	no
+lab/partition_law/Trace.lean	-	-	no	3	0	0	no	no
+lab/partition_law/Windows.lean	-	-	yes	6	0	0	no	no
 lab/remark67/FourSite.lean	-	-	yes	9	0	0	no	no
 lab/remark67/Hinge.lean	-	-	yes	8	0	0	no	no
 lab/remark67/Seam.lean	-	-	yes	11	0	0	no	no
