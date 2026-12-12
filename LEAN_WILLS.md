@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 314 rows
+## bound - 321 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -219,6 +219,11 @@ side by side instead of one being merged away.
 | FV22B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3H4LinearBarrier.lean; lean/VerifyFrontierV21Axioms.lean; lab/frontier_v21_chain/results/six_kernel_frontier_v21_receipt.json; lab/frontier_v21_chain/palomar/; papers/journal/paper9-capset-sos-and-h4-barrier/dist/Donahue_2026_capset_sos_and_h4_barrier.pdf; D6B1; priority: unverified |
 | HB14B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre2LocalizingCapSet.lean; lean/Lasserre2LocalizingH3.lean; lean/VerifyHierarchyBoundariesAxioms.lean; lab/hierarchy_boundaries/receipts/six_kernel_hierarchy_boundaries_receipt.json; lab/hierarchy_boundaries/receipts/cpp20_hierarchy_chain_receipt.txt; doi:10.1137/S1052623400366802; doi:10.4007/annals.2017.185.1.8; TL26B2; priority: unverified |
 | HB14B3 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3LocalizingH4.lean; lean/VerifyHierarchyBoundariesAxioms.lean; lab/hierarchy_boundaries/receipts/six_kernel_hierarchy_boundaries_receipt.json; lab/hierarchy_boundaries/receipts/cpp20_hierarchy_chain_receipt.txt; doi:10.1137/S1052623400366802; D6B1; TL26B2; priority: unverified |
+| IS6B1 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/two_state_audit/comparison.md and roth-cone-tower-diamond 3eafa752, lean/Statements.lean lines 74-91 |
+| IS6B2 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/two_state_audit/comparison.md and roth-cone-tower-diamond 3eafa752, paper/main.tex |
+| IS6B3 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/two_state_audit/comparison.md and Deldor14/open-math-agents 901dc30a, Displacement.md |
+| IS6B4 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/two_state_audit/comparison.md and Atlas issue 6 |
+| IS6B6 | lower |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/two_state_audit/Enclosure.tex and checks.txt, TwoState.coefficient |
 | KAW4C | lower |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: S85, S86, doi:10.5281/zenodo.25081227 |
 | LAV4A | lower |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: https://teorth.github.io/optimizationproblems/constants/4a.html; github.com/alexanderlvdi/capset-lower-bound- @ aa3817c; not replayed here |
 | LAV4C | lower |  | unverified | unverified | BOUND_ZOO.csv | check the source argument or record a counterexample before upgrading the claim. Source: https://teorth.github.io/optimizationproblems/constants/4c.html; github.com/alexanderlvdi/baku-verified-results @ c46e51b (17-behrend-apex-notch-25857); not replayed here |
@@ -301,6 +306,7 @@ side by side instead of one being merged away.
 | UB25B3 | two-sided and separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/RookFolnerFourLevel.lean; lean/VerifyUniversalBarriersAxioms.lean; lab/v021_universal_barriers/six_kernel_v021_audit.txt; lab/v021_universal_barriers/rust_v021_receipt.txt; lab/v021_universal_barriers/eshkol_v021_receipt.txt; AG22B2; AG22V2B2; doi:10.1137/0403036; priority: unverified |
 | AG27B1 | two-sided and upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Z4WalshHoffmanCollapse.lean; lean/VerifyAG27Axioms.lean; lean/palomar_ag27_spectral_sos/six_kernel_receipt.txt; lab/ag27_spectral_sos/receipts/six_kernel_ag27_receipt.txt; papers/journal/paper19-walsh-hoffman-and-supercritical-sos/dist/Donahue_2026_walsh_hoffman_and_supercritical_sos.pdf; doi:10.1016/j.laa.2021.02.010; AG25B1; priority: unverified |
 | NW18B4 | two-sided separation |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3CyclicSOS.lean; lab/lasserre3_agl/verify_l3_sos.rs; lab/lasserre3_agl/README.md; priority: unverified |
+| ACAPB1 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/affine_ceiling/Ceiling.lean all_rates, feedback_bound and notch_ceiling |
 | AG21B2 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2606.30186v1 Thm 1.2, Lemmas 3.2-3.3, Cor 3.5 (S60); extends arXiv:2401.06283v4 (S61) |
 | AG21B4 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2605.19310v1 (S64) |
 | AG21B9 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/HigherKSaturation.lean; lab/higher_lasserre_chain/s5_s6_exact_censuses.json; lab/higher_lasserre_chain/six_kernel_audit_report.json; NW18B2; arXiv:2401.06283; priority: unverified |
@@ -321,6 +327,7 @@ side by side instead of one being merged away.
 | B051 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: J. London Math. Soc. 93(3) (2016) 643-663 Thm 1.1; doi 10.1112/jlms/jdw010 |
 | CD27B5 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/v023_critical_duality/verify_mbf5_34_and_f3_4.cpp; lab/v023_critical_duality/receipts/mbf5_n34_complete17_receipt.txt; lab/v023_critical_duality/receipts/cpp20_v023_receipt.txt; TL26B5; doi:10.1016/0097-3165(73)90005-8; priority: unverified |
 | DF17B2 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/dflow17/k6d12/verify12.mjs, lab/dflow17/k6d12/receipt12.json, DF17B1, priority: unverified |
+| IS6B7 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/two_state_audit/Enclosure.tex and checks.txt, TwoState.enclosure |
 | MCB17 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/astra_heisenberg/coset_relaxation.md; lab/astra_heisenberg/CosetCounterexample.lean; lab/astra_heisenberg/CosetRelaxation.lean |
 | MS23B3 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/v023_multispecies_chain/mb_k5_dfpn_v023.cpp; lab/v023_multispecies_chain/receipts/mbf5_v023_tt26_closure_receipt.txt; lab/v023_multispecies_chain/receipts/mbf5_exact_sweep_34_33_32_31_receipt.txt; CD27B5; TL26B5; doi:10.1016/0097-3165(73)90005-8; priority: unverified |
 | NTB07 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (omega_dual_fiber_3ap_free) |
@@ -505,7 +512,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 858 rows, 407 marked open
+## finding - 873 rows, 409 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -528,6 +535,8 @@ side by side instead of one being merged away.
 | C01 | blindspot | Creepy | open | verified | FINDINGS.tsv | analyze |
 | C08 | blindspot | Creepy | open | reported | FINDINGS.tsv | tiers |
 | C24 | blindspot | Weird | open | reported | FINDINGS.tsv | enumerate |
+| CURV22F3 | blindspot | Counting | accepted | paper-only | FINDINGS.tsv | Control larger ranks and test independent priority. |
+| CURV22F4 | blindspot | Counting | accepted | proof-checked | FINDINGS.tsv | Determine whether one fixed length has infinitely many such failures. |
 | D02 | blindspot | Weird | open | verified | FINDINGS.tsv | analyze |
 | D04 | blindspot | Weird | open | verified | FINDINGS.tsv | dedupe case |
 | D09 | blindspot | Weird | open | verified | FINDINGS.tsv | explain |
@@ -557,6 +566,7 @@ side by side instead of one being merged away.
 | NW11F7 | blindspot | Meta | accepted | verified | FINDINGS.tsv | Run ISO C++20 mirrors alongside Rust and Go verifiers on Linux CI runners. |
 | NW14F5 | blindspot | Bizarre | fixed | verified | FINDINGS.tsv | Maintain 0-leak white papers, dynamic 5-kernel audits, and strict statistical null controls (B28-B32). |
 | P11F2 | blindspot | Formalization | accepted | proof-checked | FINDINGS.tsv | Explore other four-term constructions. |
+| PG142F4 | blindspot | Counting | accepted | computer-assisted | FINDINGS.tsv | Check the counts with a second enumerator. |
 | S10 | blindspot | Illogical | open | reported | FINDINGS.tsv | formalise/test |
 | S20 | blindspot | Illogical | open | verified | FINDINGS.tsv | define |
 | SCSTF3 | blindspot | Formalization | accepted | proof-checked | FINDINGS.tsv | Prove or refute vanishing for actual extremizers. |
@@ -970,6 +980,9 @@ side by side instead of one being merged away.
 | CS26F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Lift the 1,795 × 1,795 integer block-circulant Schur congruence and monolithic Z13 split into 6/6 in-kernel Lean reductions and determine asymptotic L_3(H_3(Z/pZ)) scaling as p → ∞. |
 | CS26F3 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Extend radix-trie certified SA_2 exact limits to k ≥ 17 and investigate whether prime-resonant SA_2 duals exist constructively for all k. |
 | CS26F4 | gap | Relaxations | fixed | computer-assisted | FINDINGS.tsv | Determine the exact interval Order-3 Lasserre (Degree-6 SoS) floor-tightness threshold on H_3(N). |
+| CURV22F1 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Connect the incidence formulas to the scaled real variables. |
+| CURV22F2 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Formalize the coupling and combinatorial bounds. |
+| CURV22F5 | gap | Counting | open | paper-only | FINDINGS.tsv | Formalize the passage to offsets and the classification. |
 | D01 | gap | Distorted | fixed | verified | FINDINGS.tsv | retain historical coverage |
 | D03 | gap | Unknown | fixed | computer-assisted | FINDINGS.tsv | exact plateau through D=26 |
 | D05 | gap | Unknown | open | derived | FINDINGS.tsv | prove/test |
@@ -1000,6 +1013,7 @@ side by side instead of one being merged away.
 | ET16F3 | gap | Formalization | fixed | computer-assisted | FINDINGS.tsv | The separate Lean proof ET16F4 now covers the general construction. These eleven examples remain computational tests. |
 | ET16F4 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | This separates feasible regions. Whether the optimal cardinalities differ remains open. |
 | EX26F1 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | The comparison concerns induced hosts. SP-43 and the asymptotic formula in problem 142 remain open. Priority unverified. |
+| FG55 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test smaller dilations and sharpen the gain. |
 | FPF1 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Determine whether fixed-level Lasserre L_r^+(Z_p) maintains an asymptotic density gap as p grows (Q7 SDP). |
 | FPF2 | gap | Weird | fixed | proof-checked | FINDINGS.tsv | Classify Avoider-Enforcer parity oscillation length for k=5 and test whether k-AP oscillation depth grows with k. |
 | FPF3 | gap | Unusual | fixed | proof-checked | FINDINGS.tsv | Investigate whether the 2-qubit Pauli extraspecial drop persists across higher extraspecial families 2_-^{1+2d} for d ≥ 3. |
@@ -1134,6 +1148,9 @@ side by side instead of one being merged away.
 | P11F1 | gap | Everything | open | derived | FINDINGS.tsv | Check the counting argument formally and compare other constructions. |
 | P8R28 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test the local condition on actual extremizers. |
 | P9F2 | gap | Everything | open | paper-only | FINDINGS.tsv | Obtain independent review and formalize the full analytic proof. |
+| PG142F2 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Formalize extraction of the longest run. |
+| PG142F3 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Derive the distance bounds in Lean from the missing point. |
+| PG142F5 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Test alternative equality characterizations. |
 | PG35F1 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Decide which alternative holds for the three-term and four-term pair. |
 | PG35F2 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Find the optimal tradeoff between delay and the guaranteed gap. |
 | PG35F3 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Check the end-to-end supplement in Frontier Dossier issue 1 and seek a specified index. |
@@ -1158,6 +1175,7 @@ side by side instead of one being merged away.
 | SATWIN | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Determine the sharp exponents for fixed k. |
 | SCSTF1 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Investigate other alphabets and labels. |
 | SCSTF2 | gap | Everything | open | derived | FINDINGS.tsv | Compare other explicit constants and formalize the optimization. |
+| SGPNT | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Determine the doubling limit at fixed k. |
 | SP35F1 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Sharpen the cost of an occupied boundary interval. |
 | SP42F2 | gap | Anything | open | derived | FINDINGS.tsv | Find sharp constants at polynomial thinning and check prior art. Priority unverified. |
 | SP43F1 | gap | Anything | open | paper-only | FINDINGS.tsv | Bound the capped count at every fixed D. Priority unverified. |
@@ -1201,6 +1219,7 @@ side by side instead of one being merged away.
 | M08 | hole | Unknown | open | reported | FINDINGS.tsv | explicit |
 | M26 | hole | Unreasonable | open | derived | FINDINGS.tsv | no-go |
 | MC11 | hole | Meta | open | verified | FINDINGS.tsv | add the cross-implementation and tightness checks to lab/tests |
+| PG142F7 | hole | Counting | open | unverified | FINDINGS.tsv | Seek estimates uniform beyond the diagonal range. |
 | S02 | hole | Illogical | open | proof-checked | FINDINGS.tsv | formula-class constraint |
 | S03 | hole | Illogical | open | verified | FINDINGS.tsv | add forall^f N, answer k N != 0 |
 | S19 | hole | Illogical | open | reported | FINDINGS.tsv | audit |
@@ -1352,6 +1371,7 @@ side by side instead of one being merged away.
 | GR66 | problem | Meta | fixed | verified | FINDINGS.tsv | accept or rebuild with pandoc |
 | GR77 | problem | Creepy | open | verified | FINDINGS.tsv | replace with a stub saying 'run failed, see B052' or remove from the index (owner) |
 | GR90 | problem | Opposite | open | derived | FINDINGS.tsv | mcode lane: cite the bound and drop the tail caveat |
+| HG4 | problem | Unknown | fixed | proof-checked | FINDINGS.tsv | Decide the factor 5/4 for triples in Atlas issue 7. |
 | MC25 | problem | Strange | open | computer-assisted | FINDINGS.tsv | Determine the exact H_5 affine optimum within the published interval [42,44] (AHEIS4). |
 | MC27 | problem | Strange | open | computer-assisted | FINDINGS.tsv | Determine how the rankings change with observation time and with the transport observable. |
 | MC28 | problem | Strange | open | computer-assisted | FINDINGS.tsv | Determine which other even moduli and progression lengths give different maxima for these two coordinate laws. |
@@ -1360,6 +1380,8 @@ side by side instead of one being merged away.
 | MCGA09 | problem | Opposite | open | computer-assisted | FINDINGS.tsv | solve the level-2 and level-3 Lasserre relaxation for N <= 20 |
 | NW6F1 | problem | Unknown | accepted | computer-assisted | FINDINGS.tsv | compare the original certificate with NW11B1 |
 | NW6F2 | problem | Strange | accepted | computer-assisted | FINDINGS.tsv | global priority and all maximizing configurations remain undetermined |
+| PG142F1 | problem | Counting | accepted | computer-assisted | FINDINGS.tsv | Independently replay the finite cases and audit extension at the first missing point. |
+| PG142F6 | problem | Counting | accepted | paper-only | FINDINGS.tsv | Formalize the local obstruction and strict equality case. |
 | RV03 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Determine the finite status at 22 through 26 or improve the limiting upper bound. |
 | RV04 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Check direct degree-three certificates on the remaining five lengths. |
 | SAT20F3 | problem | Opposite | open | paper-only | FINDINGS.tsv | Formalize the smaller constants. |
@@ -4723,19 +4745,19 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 994 |
 | close | 743 |
-| other | 396 |
-| replay | 381 |
+| other | 400 |
+| replay | 384 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
-| check | 205 |
+| check | 206 |
 | address | 152 |
 | prove | 94 |
 | reduce | 74 |
 | merge | 73 |
-| determine | 49 |
-| locate | 41 |
-| decide | 37 |
+| determine | 51 |
+| locate | 45 |
+| decide | 38 |
 | add | 36 |
 | extend | 35 |
 | fix | 31 |
@@ -4744,13 +4766,14 @@ Colliding identifiers: **118**.
 | reconcile | 19 |
 | retain | 18 |
 | re-derive | 17 |
+| test | 16 |
 | use | 16 |
 | state | 15 |
-| test | 14 |
 | cite | 13 |
 | run | 13 |
 | search | 13 |
 | start | 11 |
+| formalize | 10 |
 | wait | 10 |
 | quote | 9 |
 | compare | 8 |
@@ -4759,7 +4782,6 @@ Colliding identifiers: **118**.
 | preserve | 7 |
 | verify | 7 |
 | define | 6 |
-| formalize | 6 |
 | replace | 6 |
 | audit | 5 |
 | build | 5 |
@@ -4783,10 +4805,11 @@ Colliding identifiers: **118**.
 | retire | 2 |
 | supply | 2 |
 | update | 2 |
+| derive | 1 |
 | document | 1 |
 | mark | 1 |
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4474**.
+Total rows with a stated lean will: **4496**.
 
