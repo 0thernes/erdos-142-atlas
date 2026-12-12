@@ -495,7 +495,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 824 rows, 405 marked open
+## finding - 825 rows, 405 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -1114,6 +1114,7 @@ side by side instead of one being merged away.
 | P8R28 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test the local condition on actual extremizers. |
 | P9F2 | gap | Everything | open | paper-only | FINDINGS.tsv | Obtain independent review and formalize the full analytic proof. |
 | RC74F1 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Seek independent review and determine the least dimension giving a strict gain for individual inputs. |
+| RS12F1 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Decide positivity for an actual repeated-squaring sequence. Sharpness for the actual maximum remains open. |
 | RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | NW11B1 resolves 52 at 14/65. Tighten the enclosure at 85. |
 | S05 | gap | Illogical | open | verified | FINDINGS.tsv | define class |
 | S09 | gap | Illogical | open | reported | FINDINGS.tsv | state DEC and log-power |
@@ -4691,9 +4692,9 @@ Colliding identifiers: **118**.
 | merge | 73 |
 | determine | 43 |
 | add | 36 |
+| decide | 35 |
 | extend | 35 |
 | locate | 35 |
-| decide | 34 |
 | fix | 31 |
 | record | 22 |
 | review | 22 |
@@ -4744,5 +4745,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4430**.
+Total rows with a stated lean will: **4431**.
 

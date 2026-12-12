@@ -3044,6 +3044,8 @@ add("SP46F3", "gap", "Anything",
     "lab/prefix_profiles/Uniform.lean, Uniform.four and Sharp.lean, Uniform.sharp.",
     "Determine the supremal liminf over all infinite 3-AP-free sets.", "accepted", "proof-checked")
 
+add('RS12F1', 'gap', 'Formalization', 'The limsup of the normalized three-term logarithmic deficit on each repeated-squaring sequence retains at least 0.7507322285142 of the full limsup. The exact factor is sharp for nonnegative nondecreasing subadditive sequences.', 'lab/dyadic_sampling/Sampling.lean, IntervalSampling.repeated_squaring and Sharp.localization. Priority unverified.', 'Decide positivity for an actual repeated-squaring sequence. Sharpness for the actual maximum remains open.', 'accepted', 'proof-checked')
+
 add("ET16F1", "gap", "Formalization",
     "On sufficiently long intervals the sharp SOS row degree for a k-AP slack times a squared degree-t test is t + ⌈k/2⌉. Triple tests of degree r−1 need one extra level in general.",
     "lab/edge_transfer/Threshold.lean, EdgeTransfer.interval_iff, transfer_upper and replay.txt. Equispaced upper ingredient from Fawzi, Saunderson and Parrilo, arXiv 1409.4379.",

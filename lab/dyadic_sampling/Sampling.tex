@@ -1,0 +1,509 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp dyadic sampling of logarithmic deficits for progression-free sets},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\coef}{\vartheta}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title[Dyadic sampling of logarithmic deficits]{Sharp dyadic sampling of logarithmic deficits\\ for progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05D10, 26D15}
+\keywords{Progression-free sets, Behrend constant, subadditivity, dyadic covering}
+\begin{document}
+\begin{abstract}
+Let $r_3(N)$ denote the largest size of a three-term progression-free subset of an interval of length $N$. We compare the limsup of $\ln(N/r_3(N))/\sqrt{\log_2 N}$ with its restriction to $N=2^{b2^j}$, for any fixed positive integer $b$. Each restriction retains at least $0.7507322285142$ of the global limsup. A binary expansion gives the optimal factor under monotonicity and subadditivity of the adjusted deficit. The factor remains optimal for integer models matching any finite initial segment of $r_3$ and satisfying the interval and padded product inequalities. Lean verifies the exact comparison for triples and optimality in the subadditive class. The argument reduces a vanishing question to one sparse sequence but leaves the sign of the Behrend constant open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $k\ge3$, write $r_k(N)$ for the maximum cardinality of a subset of
+$\{0,\ldots,N-1\}$ containing no arithmetic progression of length $k$ and
+positive common difference. Erd\H os problem 142 asks for an asymptotic
+formula for $r_k(N)$ \cite{EP}. For $r=r_3$ set
+\[
+ G(N)=\frac{\ln(N/r(N))}{\sqrt{\log_2 N}}\quad(N\ge2),\qquad
+ L=\limsup_{N\to\infty}G(N),\qquad
+ L_b=\limsup_{j\to\infty}G(2^{b2^j}).
+\]
+This gives $L=(\ln 2)C_{4c}$ in the notation of \cite{Tao}.
+Behrend's construction \cite{Beh} shows $L<\infty$. Elsholtz and Roth
+\cite{ER} give $C_{4c}<2.60685$. The register \cite{Tao} also lists smaller
+conditional figures. The upper estimate for $r_3$ in Raghavan's preprint
+\cite{Rag} forces a logarithmic deficit of at least a constant times
+$(\ln N)^{1/6}/\ln\ln N$, a scale below $\sqrt{\ln N}$. We use neither
+preprint as a proof input.
+
+\begin{theorem}\label{main}
+For each integer $b\ge1$ one has
+\[
+             \coef L\le L_b\le L,\qquad
+ 0.7507322285142 < \coef < 0.7507322285143.
+\]
+The same comparison holds for every fixed $k\ge3$ with $r_k$ in place
+of $r_3$. Section~\ref{greedy} specifies $\coef$.
+\end{theorem}
+
+In particular $G(N)\to0$ if and only if $G(2^{b2^j})\to0$ for a single
+fixed $b\ge1$. The interval lengths in the latter test grow by repeated
+squaring. Monotonicity of the dyadic deficit alone gives the weaker factor
+$1/\sqrt 2$. The improvement uses a cover by several smaller exponents.
+Section~\ref{model} gives a sharpness result for the structural inequalities.
+We have no example of sharpness for actual progression-free sets.
+
+\section{Preliminaries}
+Put $D_n=\ln(2^n/r_k(2^n))$ and $F(n)=D_n+\ln 2$ for $n\ge0$.
+\begin{lemma}\label{basic}
+$F$ is nonnegative, nondecreasing and subadditive. The global and sampled
+limsups of $F(n)/\sqrt n$ equal those of $G$ at the corresponding lengths,
+where $G$ uses $r=r_k$.
+\end{lemma}
+\begin{proof}
+Splitting a set across two subintervals gives
+$r_k(u+v)\le r_k(u)+r_k(v)$, hence $D_n\le D_{n+1}$. For $m,n\ge1$ set
+\[
+        M(m,n)=(2n-1)(m-1)+n=2mn-m-n+1 .
+\]
+If $A,B$ are extremizers at $m,n$, respectively, the integers
+$(2n-1)a+b$ with $a\in A$, $b\in B$ are distinct and lie in $[0,M(m,n))$.
+In any progression each consecutive second difference of the low digits is
+divisible by $2n-1$ and has absolute value at most $2n-2$. Thus the low
+digits form a progression and must all coincide. The high digits then
+coincide as well. This proves
+\begin{equation}\label{prod}
+       r_k(M(m,n))\ge r_k(m)r_k(n).
+\end{equation}
+Using $M(m,n)\le2mn$ gives $D_{u+v+1}\le D_u+D_v+\ln 2$.
+Monotonicity yields the asserted subadditivity of $F$.
+For $2^n\le N<2^{n+1}$, monotonicity of $r_k$ and the doubling bound give
+\[
+ D_n-\ln2\le\ln(N/r_k(N))\le D_n+\ln2 .
+\]
+Here $D_n=O(\sqrt n)$ follows from $r_k\ge r_3$ and \cite{Beh}.
+The denominators $\sqrt n$ and $\sqrt{\log_2 N}$ are asymptotic. The
+additive constants disappear on both the full and sampled sequences.
+\end{proof}
+
+\section{A dyadic covering problem}\label{greedy}
+A piece of length $2^z$, $z\in\Z$, costs $2^{z/2}$. A finite collection
+covers $x$ if its lengths sum to at least $x$. Write $q=1/\sqrt 2$.
+Scan $j=1,2,\ldots$, retaining $j$ precisely when adding $q^j$ to the
+current cost keeps it strictly below one. For the retained indices $j_i$ put
+\[
+ w_i=q^{j_i},\quad S_i=\sum_{a=1}^i w_a,\quad
+ V_i=\sum_{a=1}^i w_a^2,\quad T=\lim_{i\to\infty}V_i,\quad
+ \coef=\sqrt T .
+\]
+The empty prefix has zero cost and length. The scan starts with
+$1,4,10,13,22,27,32,36,40$. In particular $V_2=9/16$.
+
+\begin{lemma}\label{digits}
+$T$ is the supremum of the lengths obtainable at cost strictly below one.
+The retained indices form an infinite sequence with $j_{i+1}-j_i\ge3$,
+and $0<T-V_i\le w_i^2/7$.
+\end{lemma}
+\begin{proof}
+After scan step $j$ the unused budget is positive and at most $q^j$.
+This holds at step zero. A skip enforces the bound, and a retained term
+leaves at most $(\sqrt2-1)q^j<q^j/2$. This forces two skips after every
+retention. The unused budget tends to zero and stays positive, so there
+are infinitely many retentions. Summing a geometric series proves the
+tail estimate.
+
+In any finite collection of cost below one merge equal pieces until
+all lengths are distinct. Each merge preserves length and reduces cost.
+There can be no piece of length at least one. The resulting binary
+digits cannot exceed the greedy digits at their first disagreement,
+since a skipped term would violate the budget even before any smaller
+terms were added. This proves the upper bound by binary comparison.
+Every finite greedy prefix is feasible.
+\end{proof}
+
+
+\begin{lemma}\label{cover}
+Fix $i\ge2$ and $V_{i-1}<x\le V_i$. There is a cover of $x$ of cost at
+most $\sqrt{x/T}$ using the first $i-1$ retained pieces and either the
+$i$th piece or half its length.
+\end{lemma}
+\begin{proof}
+Write $w=w_i\le1/4$, $V=V_{i-1}$ and $s=S_{i-1}$. If $x\le V+w^2/2$,
+use the shorter piece. Its addition gives $A=s+qw\ge5/6$ (for $i=2$
+use $5q/4$, and thereafter $s\ge q+1/4$). Since $s+w<1$,
+\[
+ (1-A^2)T\ \ge\ \frac27 w\cdot\frac{11}6\cdot\frac9{16}
+ \ \ge\ \frac87 w^2\ \ge\ T-V .
+\]
+Thus $A^2T\le V<x$.
+
+For the remaining interval write $S=s+w=P+Q$ with $P$ the sum of all
+even-indexed powers of $q$ in this prefix and $Q$ the sum of the odd
+ones. Its conjugate is $C=P-Q$. We have $P\ge1/4$, $S<1$, and
+$0<1-C\le3/2$. The nonzero number
+$(\sqrt 2)^{j_i}(1-S)$ belongs to $\Z[\sqrt 2]$. Its norm is a nonzero
+integer. Taking absolute values gives
+\[
+        (1-S)(1-C)\ge 2^{-j_i}=w^2 .
+\]
+Consequently $1-S\ge2w^2/3$ and $S\ge q+1/4\ge19/20$. Now
+\[
+ (1-S^2)T\ \ge\ \frac{117}{160}w^2
+ \ >\ \frac9{14}w^2\ \ge\ T-(V+w^2/2).
+\]
+The full prefix therefore has $S^2T<x$.
+\end{proof}
+
+\section{Formal proof of the comparison}\label{transfer}
+\begin{proposition}\label{abstract}
+Let $F\colon\N\to[0,\infty)$ be nondecreasing and subadditive. Let
+$U$ denote the limsup of $F(n)/\sqrt n$ and $U_b$ its limsup on
+$n=b2^j$. Then $\coef U\le U_b\le U$.
+\end{proposition}
+\begin{proof}
+The upper bound is immediate. We may suppose $U_b<\infty$. Fix an
+integer $K\ge2$ and $\epsilon>0$. For large $n$ choose $B=b2^j$ with
+$1/2<x=n/B\le1$. For $x\le V_K$ apply Lemma~\ref{cover}, using
+$V_1=1/2$. For $x>V_K$ take a unit piece. In both cases the lengths
+$\lambda_a$ used satisfy
+\[
+ \sum_a\lambda_a\ge x,\qquad
+ \sum_a\sqrt{\lambda_a}\le\sqrt{x/V_K}.
+\]
+All the pieces belong to a fixed finite list with smallest length at
+least $2^{-j_K-1}$. Thus, uniformly for large $n$, each $B\lambda_a$
+is an integer of the form $b2^h$ with $h$ sufficiently large for the
+sampled estimate. Monotonicity and subadditivity yield
+\[
+ F(n)\le\sum_a F(B\lambda_a)
+      \le(U_b+\epsilon)\sqrt B\sum_a\sqrt{\lambda_a}
+      \le(U_b+\epsilon)\sqrt{n/V_K}.
+\]
+Take the limsup in $n$, then let $\epsilon$ decrease to zero and $K$
+increase to infinity. The order of limits avoids any uniformity
+assumption on small sampled indices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Proposition~\ref{abstract} to Lemma~\ref{basic}. To certify the
+decimal bounds, put $m=256$ and let $t$ be the integer with bits
+$m-j$ set at the retained indices $j\le m$. For each proposed value of
+$t$ the total cost in units of $2^{-m/2}$ is $a+b'\sqrt2$, obtained
+by summing $2^{\floor{u/2}}$ into $a$ or $b'$ for each set bit $u$
+according as $u$ is even or odd. Accept exactly when
+$d=2^{m/2}-a>0$ and $d^2>2(b')^2$. We have
+$t/2^m\le T\le(t+1)/2^m$. Integer squaring of the two rational
+endpoints in the theorem and comparison with this enclosure prove the
+stated bounds. The companion script prints a finer enclosure.
+\end{proof}
+
+\begin{corollary}\label{local}
+If $F(b2^j)\le A\sqrt{b2^j}$ for all $j\ge J$, where $A\ge0$, then
+\[
+                 c_0 F(n)\le A\sqrt n\quad(n\ge 2^{39+J}b),
+      \qquad c_0=\frac{7507322285142}{10^{13}} .
+\]
+\end{corollary}
+\begin{proof}
+Use the preceding argument with $b$ replaced by $2^J b$ and retain the
+nine indices through $40$. Here $V_9=619683520785/2^{40}>c_0^2$.
+The only half piece used is at index $5$ for the step from $1/2$ to
+$9/16$. For $i\ge3$ one may also check directly that $S_i^2c_0^2
+\le V_{i-1}$ for $3\le i\le9$ by the same quadratic arithmetic.
+Thus on $[1/2,1]$ the ten right endpoints in units of $2^{-40}$ are
+\[
+\begin{gathered}
+584115552256,\ 618475290624,\ 619549032448,\ 619683250176,\\
+619683512320,\ 619683520512,\ 619683520768,\ 619683520784,\\
+619683520785,\ 1099511627776 .
+\end{gathered}
+\]
+At the left endpoint $1/2$ the first cover still works. Choosing
+$B=2^j(2^J b)$ with $j\ge40$ makes every required piece integral
+after scaling. Such a $B$ exists already at the asserted threshold.
+\end{proof}
+
+
+\subsection{Where sharpness can occur}
+For $m\ge4$ let $P_m$ be the capacity after scanning all positions through
+$m$, including skipped positions. Thus $P_m$ is the last $V_i$ with
+$j_i\le m$. Set $A_m=T+2^{-m}/42$.
+
+\begin{proposition}\label{phase}
+Suppose $F$ is as in Proposition~\ref{abstract},
+$F(b2^i)\le K\sqrt{b2^i}$ for all $i\ge0$, and $K\ge0$.
+Let $B=b2^j$, $j\ge m+1$, and $B/2<n\le B$. Then
+\[
+ \sqrt{A_m}\,F(n)> K\sqrt n\quad\Longrightarrow\quad
+                 P_m<n/B<A_m .
+\]
+\end{proposition}
+\begin{proof}
+If $x=n/B\le P_m$, each crossing in Lemma~\ref{cover} has $w^2\ge2^{-m}$.
+Consequently $A_m-V\le (8/7+1/42)w^2=(7/6)w^2$. The same proof works
+with $A_m$ in place of $T$. In the first half its lower estimate is
+at least $(33/28)w^2>(7/6)w^2$. In the second half use
+$117/160>7/6-1/2$. The smallest possible piece has length
+$2^{-(m+1)}$. Scaling and summing therefore contradict the strict
+hypothesis. If $x\ge A_m$, the single piece of length one does the same.
+\end{proof}
+
+\begin{corollary}\label{rigidity}
+Suppose $0<U<\infty$ and $U_b=\coef U$. If $n\to\infty$ along any
+sequence with $F(n)/\sqrt n\to U$, and $B=b2^j$ is the least such
+sampled index at least $n$, then $n/B\to T$. For every fixed retained
+position $j_i$ one also has
+\[
+          \frac{F(B2^{-j_i})}{\sqrt{B2^{-j_i}}}\longrightarrow U_b .
+\]
+\end{corollary}
+\begin{proof}
+Fix $m$ and take $U_b<K<\sqrt{A_m}U$. The sampling bound holds from
+some $J$ onward. Apply Proposition~\ref{phase} with base $2^J b$.
+Both endpoints of the resulting interval tend to $T$ as $m\to\infty$.
+
+Now fix $i$. If the second assertion fails, there is a subsequence
+where that quotient is at most $U_b-\delta$ for some
+$\delta>0$, since its limsup is at most $U_b$. Fix $a\ge i$ and
+split $n$ into the first $a$ retained pieces scaled by $B$, and the
+integer remainder $n-BV_a$. This remainder is eventually positive
+and tends to infinity because $V_a<T$. Divide by $\sqrt B$ and take
+upper limits using subadditivity. This gives
+\[
+       U_b=U\sqrt T\le U_b S_a-\delta w_i+U\sqrt{T-V_a}.
+\]
+Letting $a$ tend to infinity gives a contradiction.
+\end{proof}
+
+For the actual deficit the corollary applies with $F$ from
+Lemma~\ref{basic}. Thus equality at a positive limsup would impose
+simultaneous near-maximal values at every fixed finite list of retained
+offsets along the same sequence of scales.
+
+\section{Sharpness and the limits of finite information}\label{model}
+
+For $x\ge0$ let $c(x)$ be the infimum of the costs of finite covers
+of $x$, with the empty cover allowed at zero. It is nondecreasing
+and subadditive by combining covers arbitrarily close to the two infima.
+Scaling and the cost of the next power of two give
+\[
+ c(2x)=\sqrt2\,c(x),\qquad \sqrt x\le c(x)\le\sqrt{2x}.
+\]
+The lower estimate follows by squaring the sum of costs.
+Lemma~\ref{digits} gives $c(x)=1$ for $T<x\le1$.
+Put $c_b(x)=\sqrt b\,c(x/b)$. Its restriction to the integers has
+$U_b=1$ and $U=1/\coef$. Indeed the exponents
+$n_j=\floor{Tb2^j}+1$ lie just to the right of the threshold, giving
+the required lower bound on $U$, and Proposition~\ref{abstract}
+supplies the upper bound.
+
+\begin{theorem}\label{integer}
+Fix $k\ge3$, $b\ge1$ and a finite prefix length $H_0$.
+There exists a nondecreasing integer function $R$ with $R(0)=0$ and
+increments in $\{0,1\}$, agreeing with $r_k$ through $H_0$, such that
+\[
+ R(m+n)\le R(m)+R(n),\qquad
+ R(M(m,n))\ge R(m)R(n)\quad(m,n\ge1).
+\]
+For this model $L_b=\ln2$ and $L=(\ln2)/\coef$.
+\end{theorem}
+\begin{proof}
+By Szemer\'edi's theorem \cite{Sz}, choose $H\ge\max(1,H_0)$ with
+$\delta=\min_{1\le t\le H} r_k(t)/t\le1/8$, and a minimizing $\ell$.
+For integer $N\ge0$ let $P(N)$ be the minimum sum of $r_k(t)$ over
+partitions of the interval into consecutive blocks of positive lengths
+$t\le H$. Set $P(0)=0$. Concatenating and trimming partitions gives
+subadditivity and monotonicity. Subadditivity of $r_k$ gives equality
+with $r_k$ up to $H$. Complete blocks of length $\ell$ and a last
+piece bounded by $r_k(\ell)$ give
+\begin{equation}\label{linear}
+ \delta N\le P(N)\le\delta(N+\ell),\qquad P(a\ell)=\delta a\ell .
+\end{equation}
+
+First $P$ satisfies the product inequality. By symmetry suppose $n\le m$.
+If $n\le H$, take $r_k(n)$ low digits witnessing the optimum in $[0,n)$.
+Each selected column of step $2n-1$ inside $[0,M(m,n))$ has $m$ sites.
+In each block of a minimizing partition for $P(M(m,n))$, each column
+meets a consecutive interval of quotient indices of length $t'\le H$,
+possibly zero. Choose an optimal set of $r_k(t')$ quotient indices
+independently in every such intersection. Within that block the union
+is progression-free by the low-digit argument of Lemma~\ref{basic}.
+Thus its block cost dominates the sum of all the column contributions.
+Across blocks each column contributes at least $P(m)$. This proves
+the claim, with no need to join the sets across blocks.
+If $m,n>H$, then $P(m)P(n)\le4\delta^2mn\le\delta M(m,n)$ by
+\eqref{linear} and $M(m,n)\ge mn$.
+
+Choose a multiple $B$ of $\ell$ so large that $B\ge200H^2$ and
+$\delta B\ge100$. Set $s=1/(64\log_2(2B))$ and, for real $t\ge0$, set
+\[
+ h(t)=\inf_{0\le y\le t}\{c_b(y)+s(t-y)\}.
+\]
+Truncating a candidate $y$ to the smaller argument proves monotonicity.
+Reusing the same $y$ at a larger argument proves the Lipschitz bound $s$.
+Adding two candidate decompositions proves subadditivity. Since
+$\sqrt{2z}-sz\le 1/(2s)$ for $z\ge0$, subadditivity of $c_b$ gives
+\[
+ c_b(t)-1/(2s)\le h(t)\le c_b(t).
+\]
+For $x\ge B$ define $f(x)=\delta x\,2^{-h(\log_2(x/B))}$. Take
+$R(N)=P(N)$ for $N\le B$ and $R(N)=\ceil{f(N)}$ for $N>B$.
+At $B$ these agree. The bound $s<1$ makes $f$ nondecreasing, and
+$f(x)/x$ is nonincreasing and at most $\delta$. For $u+v>B$,
+each nonzero summand $a=u,v$ has $R(a)/a\ge f(u+v)/(u+v)$.
+Summing and rounding proves subadditivity. Since $R(1)=1$, the increment
+bound follows.
+
+
+It remains to check the product when $M=M(m,n)>B$. If $n=1$ or $m=1$
+there is equality. Otherwise assume $m\ge n\ge2$, so that
+$5/4\le M/(mn)<2$. Put $\eta=2^{-1/64}>0.98$. We have
+$R(a)\le1.01 f(a)$ for $a\ge B$.
+\begin{itemize}
+\item If $m\le B$ then $M/B\le2B$, so $f(M)\ge\eta\delta M$.
+When $n\le H$ we have $m>B/(2H)\ge100H$, giving
+$P(m)\le1.01\delta m$ and $P(n)\le n$. When $n>H$, use
+$P(m)P(n)\le4\delta^2mn$. Both products are at most $f(M)$.
+\item If $m>B\ge n$, then $M/m\le2B$ gives
+$f(M)\ge\eta(M/m)f(m)\ge1.01\,n f(m)\ge R(n)R(m)$.
+\item If $n>B$, expand
+\[
+ \log_2(M/B)=\log_2(m/B)+\log_2(n/B)+\log_2(BM/(mn)).
+\]
+The last summand lies in $[0,\log_2(2B)]$. Subadditivity yields
+\[ f(M)\ge\eta\delta^{-1}(M/(mn))f(m)f(n)\ge R(m)R(n). \]
+\end{itemize}
+Finally the bounded change between $h(t)$ and $c_b(t)$, the fixed shift
+$\log_2 B$, and the rounding bound give
+\[
+       \log_2(2^n/R(2^n))=c_b(n)+O(1).
+\]
+Indeed $0\le c_b(n)-c_b(n-\log_2 B)\le c_b(\log_2 B)$ for $n\ge\log_2 B$.
+The asserted limsups follow from the example above and the same
+interval comparison as in Lemma~\ref{basic}.
+\end{proof}
+
+
+\subsection{The effect of requiring regular variation}
+
+For the doubling question in \cite{Dossier}, recall that regular variation
+of index one means $R(\floor{\lambda N})/R(N)\to\lambda$ for each fixed $\lambda>0$.
+
+\begin{proposition}\label{models}
+The model of Theorem~\ref{integer} can be chosen either with persistent
+doubling losses or with regular variation of index one, preserving the
+two limsups and the prescribed prefix in both cases. With regular
+variation and the same finite constraints there are also models with
+$G(N)\to0$ and with $G(N)\to\ln 2$, using $R$ in place of $r$.
+\end{proposition}
+\begin{proof}
+For the model already constructed, take $t=b2^j$ large. Then
+$c_b(t)=\sqrt t$ and $h(t)=\sqrt t$ since
+$c_b(y)\ge\sqrt y\ge y/\sqrt t$ for $0\le y\le t$ and $s\ge1/\sqrt t$.
+For $0<u\le1$ we have $c_b(t+u)\ge\sqrt t+\sqrt u$. Indeed after merging
+equal pieces, all distinct lengths smaller than $t$ together have sum
+strictly below $t$. A piece of length $t$ leaves at least $u$ to cover.
+Any larger piece costs at least $\sqrt{2t}\ge\sqrt t+1$.
+Thus $h(t+1)=\sqrt t+s$ by using $y=t$ in the infimum and
+$\sqrt u\ge su$ on the remaining segment. For $N=B2^t$ it follows that
+$\ln(2R(N)/R(2N))\to s\ln2>0$. The relative rounding error tends to
+zero since $f(N)\to\infty$.
+
+For the regular variant, replace $c_b$ in the definition of $h$ by
+\[
+             A(t)=\int_0^1 c_b(t+u t^{3/4})\,du .
+\]
+This is nondecreasing and subadditive, since each inner map has these
+properties. Monotonicity ensures integrability. Moreover
+$c_b(t)\le A(t)\le c_b(t)+\sqrt2\,t^{3/8}$. For $t>0$, $A(t)$ is the
+average of $c_b$ over $[t,t+t^{3/4}]$. For fixed $a>0$ the left endpoint
+moves right by $a$ and the right endpoint by $O_a(1)$, while the
+denominator increases. Bounding the new right portion by $O_a(\sqrt t)$
+before dividing by $t^{3/4}$ gives
+$0\le A(t+a)-A(t)=O_a(t^{-1/4})$. In the infimum defining the new $h$,
+one can restrict to $0\le t-y\le C$ for a fixed $C$, since $A(z)<sz$
+for all sufficiently large $z$ and $A(t)\le A(y)+A(t-y)$.
+Thus $A(t-C)\le h(t)\le A(t)$ for $t\ge C$, giving $h(t)=A(t)+o(1)$.
+All the finite and product estimates use only the monotonicity,
+subadditivity, initial value and Lipschitz bound of $h$.
+The normalized deficit has changed by $o(1)$.
+Since $h(t+a)-h(t)\to0$ for every bounded shift by monotonicity,
+rounding $f$ and its argument leaves the asserted regular variation.
+
+Finally use $t^{1/3}$ or $\sqrt t$ in place of $A$. Both have the
+same required properties and increments tending to zero, so the last
+argument gives the two stated limits.
+\end{proof}
+
+In particular even $R(N)R(4N)/R(2N)^2\to1$, which follows from regular
+variation, together with \eqref{prod} and any finite prefix cannot
+determine the sign of the limsup in this abstract class.
+
+\section{Lean 4 verification architecture}
+The single source \texttt{Sampling.lean} imports Mathlib at the version
+pinned in the accompanying replay script. Its main declaration is
+\texttt{repeated\_squaring} in the namespace \texttt{IntervalSampling}.
+\begin{itemize}
+\item The interval maximum equals Mathlib's \texttt{rothNumberNat}. The library's Behrend theorem
+supplies boundedness. Splitting and the product at length $2mn$ yield
+the monotone subadditive sequence.
+\item The greedy decision, carry, norm and covering arguments yield the
+exact supremum $T$. The formal decimal bounds use $P_{44}=9914936332560/2^{44}$
+and a geometric tail estimate. A separate finite argument verifies
+the ten rational inequalities at $c_0$.
+\item The proof passes from fixed prefixes to real limsups and states
+the vanishing criterion with ordinary limits. The optimality statement
+\texttt{exact\_factor} tests all nonnegative nondecreasing subadditive
+sequences satisfying $F(b2^j)\le\sqrt{b2^j}$. Every factor strictly
+below $\sqrt T$ then works eventually. Any factor strictly above
+$\sqrt T$ fails arbitrarily far out for one witness built from pieces
+of lengths $b2^j$, $j\ge0$.
+\item The finite localization in Proposition~\ref{phase} is checked as
+\texttt{Sharp.localization}. Corollary~\ref{rigidity}, the integer models,
+and the extension to $k>3$ are paper arguments. The companion Python
+program independently checks the constants and a dynamic program
+through capacity $4096$. No Python output is used as a Lean premise.
+\end{itemize}
+\section{What remains}
+A proof that along one fixed sequence of repeated squarings
+$r_3(N)\ge N\exp(-o(\sqrt{\ln N}))$ would force $C_{4c}=0$.
+A positive lower bound on the limsup would force a positive obstruction
+on every such sequence. Neither implication decides which alternative
+holds. The integer model shows why knowing more initial values and
+applying only the displayed interval inequalities cannot determine the
+precise asymptotic behavior. An asymptotic equivalent for $r_k$ requires
+finer information still.
+
+\begin{thebibliography}{9}
+\bibitem{Beh} F.~A. Behrend, \emph{On sets of integers which contain no
+three terms in arithmetical progression}, Proc. Natl. Acad. Sci. USA
+\textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\bibitem{Dossier} A.~S. Donahue and the Erd\H os 142 project team,
+\emph{Doubling losses in the Atlas countermodel}, research draft,
+11 December 2026, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/440b12c23cb8aeb93ee07ea99c29fa315d6edfac/lab/angle28}{Frontier Dossier, item 28}.
+\bibitem{EP} T.~F. Bloom, \emph{Erd\H os problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{ER} C. Elsholtz and A. Roth, \emph{A tower of reducible sets and
+new lower bounds for three-term progression-free sets in $\mathbb F_p^n$
+and in the integers}, preprint (2026),
+\href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206}.
+\bibitem{Rag} R. Raghavan, \emph{Improved bounds for 3-progressions},
+preprint (2026), \href{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3}.
+\bibitem{Sz} E. Szemer\'edi, \emph{On sets of integers containing no $k$
+elements in arithmetic progression}, Acta Arith. \textbf{27} (1975), 199--245.
+\bibitem{Tao} T. Tao and contributors, \emph{Behrend constant for three-term
+progression-free sets}, Optimization Problems, entry 4c,
+\url{https://teorth.github.io/optimizationproblems/constants/4c.html}.
+\end{thebibliography}
+\end{document}

@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 871,
-    "merged_claims": 871,
+    "input_claims": 872,
+    "merged_claims": 872,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 850,
+      "in": 851,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 286,
       "construction": 69,
       "asymptotic": 134,
-      "meta": 382
+      "meta": 383
     },
     "reflection_edges": []
   },
@@ -30493,6 +30493,40 @@
       "formula_class_guarded": true,
       "stratum": "asymptotic",
       "fingerprint_hash": "daee9b295d7421f85c75fec6a3485f553dc8c65a48eb4634cb2002ed71d316c2",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "RS12F1",
+      "seat": "GLM",
+      "zone": "Formalization",
+      "cls": "gap",
+      "statement": "The limsup of the normalized three-term logarithmic deficit on each repeated-squaring sequence retains at least 0.7507322285142 of the full limsup. The exact factor is sharp for nonnegative nondecreasing subadditive sequences.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/dyadic_sampling/Sampling.lean, IntervalSampling.repeated_squaring and Sharp.localization. Priority unverified."
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/dyadic_sampling/Sampling.lean, IntervalSampling.repeated_squaring and Sharp.localization. Priority unverified.\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "1a1f6d6d432ca7a980f51169c12aabc4f1bf076004dab76957fe62f42ed9fe41",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

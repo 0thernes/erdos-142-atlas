@@ -687,6 +687,7 @@ lab/dyadic_regularity/Power.lean	-	-	no	7	0	0	no	no
 lab/dyadic_regularity/Product.lean	-	-	no	8	0	0	no	no
 lab/dyadic_regularity/ShellSum.lean	-	-	no	13	0	0	no	no
 lab/dyadic_regularity/Uniform.lean	-	-	no	3	0	0	no	no
+lab/dyadic_sampling/Sampling.lean	-	-	yes	156	0	0	no	no
 lab/edge_transfer/Collision.lean	-	-	yes	12	0	0	no	no
 lab/edge_transfer/Compose.lean	-	-	yes	1	0	0	no	no
 lab/edge_transfer/Context.lean	-	-	yes	4	0	0	no	no
