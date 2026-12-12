@@ -11,6 +11,7 @@ on:
     paths:
       - 'site/**'
       - 'VERSION'
+      - 'docs/RELEASE_v*.md'
       - 'CROSS_MODEL.md'
       - 'CLAIMS.md'
       - 'LEAN_WILLS.md'
