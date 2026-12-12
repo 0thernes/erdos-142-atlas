@@ -81,10 +81,14 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
      of dimension `> 2` built on `E_th`. `multispecies_potential_step` /
      `tilted_potential_preservation` take `HasPotential` on the previous floors as premises; no
      thinned tower over `E_th` is defined or proved yet.
-   - **Numerical only (unthinned obstruction, not proved):** grid LPs for the unthinned
-     `E(2/5)` give an optimal `max h / q²` growing with `q` (≈ 2.7, 5.4, 7.5, 10.2 at
-     `q = 15, 31, 45, 61`), so no bounded potential is expected on the unthinned block. No Lean
-     obstruction proof exists.
+   - **Unthinned obstruction (FS67, proof-checked, standalone Mathlib).** The earlier grid LPs
+     for `E(2/5)` reported optimal `max h / q²` near 2.7, 5.4, 7.5, 10.2 for `q = 15, 31, 45, 61`.
+     [FourSite.noE](../lab/remark67/FourSite.lean) rules out every real-valued pointwise potential
+     on the exact `E(γ)` for `1/4 ≤ γ ≤ 1/2`. The same file treats both families in ER Remark 6.7.
+     [Seam.firstFloor](../lab/remark67/Seam.lean) forces loss at least `1/(2048(6M+1))` for
+     oscillation at most `M`, even using only distinct endpoints. For `M ≥ 9/4`,
+     [Hinge.achieves](../lab/remark67/Hinge.lean) gives loss at most `1/(8(M−5/4))` for the full law.
+     See the [quantitative proof](../lab/remark67/Seam.tex) for the precise scope.
    - **H-count, d = 2, weak form proved:** `thinGrid` gives `thinL q ≈ 0.079 q²` points, while
      `vol E_th = 203/800 = 0.25375`. **Still open, CONDITIONAL (H-count, sharp):** lattice lists
      with `L q ≥ q^d · vol(T_d) − O(q^{d−1})`, and `vol` of the thinned floors tending to the
@@ -92,7 +96,8 @@ duplicate-free list in `[0, N)` with no 3-term AP of positive common difference.
    - **Honest comparison.** The proved `d = 2` instance `20 ≤ r 3 (10^10)` is far below trivial
      bounds. Even with sharp counts and H-asymp, the fixed block `E_th` alone would give
      `C′ = 2√(ln(1/vol E_th)) = 2√(ln(800/203)) ≈ 2.342` (arithmetic, not kernel-checked): just
-     below Behrend's `2.355`, far from `2.15549`. The unthinned `E(2/5)` would give `≈ 2.221`.
+     below Behrend's `2.355`, far from `2.15549`. The volume-only figure `≈ 2.221` for unthinned `E(2/5)`
+     cannot be obtained by a pointwise potential on that exact block.
      Reaching `2.15549` needs the full tower (H-base on all floors, H-spec, H-asymp).
    Once some fixed `d` has both a `HasPotential` and such lists,
    `rational_potential_block_family` gives `BlockPotentialFamily d L (q ↦ ⌊q²M⌋) 1` and
