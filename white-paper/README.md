@@ -1,11 +1,6 @@
-# White paper pack — canonical location (Z: drive)
+# Erdős #142 Atlas white paper
 
-This is the **canonical** white-paper pack. The canonical repository is:
-
-`Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142`
-
-`I:\White Papers\Erdos 142 Atlas` is a read-only mirror, not a build location. Rebuild
-here, in Z:, and copy out only if an archive copy is wanted.
+Build from a checkout of [the Atlas](https://github.com/0thernes/erdos-142-atlas). The manifest pins the research inputs. The separate [triangular criterion](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/triangle_criterion) and [signed interpolation](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/one_sided) studies include their own paper and replay instructions.
 
 ## Contents
 
@@ -43,7 +38,7 @@ The repository's original work uses Apache-2.0 from v0.4.0. Sequence data taken 
 
 The paper records the Git commit of its research inputs in the Markdown, the index and the structured metadata. To cite the distributed files, also record the commit containing this directory and its `MANIFEST.sha256`. Different commits can share the version printed in `CITATION.cff`. The five-paper release has its own build revision and corrections. [Series erratum](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/ERRATA-v0.4.0.md)
 
-From the repository root on Z:, regenerate the tables and commit the research inputs before building. With the hash-locked publication dependencies and a Chromium-based browser installed, run
+From the repository root, regenerate the tables and commit the research inputs before building. With the hash-locked publication dependencies and a Chromium-based browser installed, run
 
 ```powershell
 python -B scripts/build_white_paper.py --source-ref HEAD

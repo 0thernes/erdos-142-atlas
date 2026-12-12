@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 895,
-    "merged_claims": 895,
+    "input_claims": 897,
+    "merged_claims": 897,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 874,
+      "in": 876,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -494,7 +494,7 @@
   ],
   "stratification": {
     "counts": {
-      "object": 297,
+      "object": 299,
       "construction": 71,
       "asymptotic": 138,
       "meta": 389
@@ -31415,6 +31415,74 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "575fdfb2f006712df295b6c25c11edaa4cac3f6156160dcf38ff1d6d38d8458c",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MARG6F1",
+      "seat": "Codex",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "On the pinned POK61 grid all 4227201 exact ratios (Tf-2)/f exceed 0.58050964981133. The minimum is at (17,104).",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "lab/one_sided/nodes.py, spot_check.py and replay.txt, priority: unverified"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/one_sided/nodes.py, spot_check.py and replay.txt, priority: unverified\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "bdba2decf8a9c1a04ac4a3dfcbf07aa9dc3f7df184adfc37b7ea696491721658",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "MARG6F2",
+      "seat": "Codex",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "The old allowance and a margin of four imply the stronger node rate 0.5805096304 from the two scalar hypotheses alone.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/one_sided/Margin.lean, raiseAll and tight, priority: unverified"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/one_sided/Margin.lean, raiseAll and tight, priority: unverified\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "e86aa7df8461e36954b6d3e5b4934e384c95f0d9e7f65e65449f41ef612fc5ab",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

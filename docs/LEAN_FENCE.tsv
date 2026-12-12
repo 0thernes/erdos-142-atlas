@@ -796,6 +796,7 @@ lab/mb5_boundary/BreakerFirst.lean	-	-	no	12	0	0	no	no
 lab/mb5_boundary/Menu.lean	-	-	no	8	0	0	no	no
 lab/mb5_boundary/Pairing.lean	-	-	no	3	0	0	no	no
 lab/nearest_dimension/NearestDimension.lean	-	-	no	14	0	0	no	no
+lab/one_sided/Margin.lean	-	-	no	8	0	0	no	no
 lab/p11_staircase/lean/Digits.lean	-	-	no	16	0	0	no	no
 lab/p11_staircase/lean/Energy.lean	-	-	no	6	0	0	no	no
 lab/p11_staircase/lean/Four.lean	-	-	no	8	0	0	no	no
@@ -932,6 +933,15 @@ lab/triangle_criterion/Nine.lean	-	-	no	8	0	0	no	no
 lab/triangle_criterion/Rectangle.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Triangle.lean	-	-	no	32	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
+lab/uniform_prefix/Attain.lean	-	-	no	1	0	0	no	no
+lab/uniform_prefix/Blocks.lean	-	-	no	3	0	0	no	no
+lab/uniform_prefix/Costs.lean	-	-	no	3	0	0	no	no
+lab/uniform_prefix/Growth.lean	-	-	no	40	0	0	no	no
+lab/uniform_prefix/Mesh.lean	-	-	no	11	0	0	no	no
+lab/uniform_prefix/Obstruction.lean	-	-	no	12	0	0	no	no
+lab/uniform_prefix/Sharp.lean	-	-	no	6	0	0	no	no
+lab/uniform_prefix/Tracking.lean	-	-	no	6	0	0	no	no
+lab/uniform_prefix/UniformPrefix.lean	-	-	no	3	0	0	no	no
 lab/uniform_variation/UniformVariation.lean	-	-	no	92	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no
 opus-dossier/lean/Opus142Bridge.lean	-	-	yes	16	0	0	no	no

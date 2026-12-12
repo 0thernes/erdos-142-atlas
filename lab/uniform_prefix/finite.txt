@@ -1,0 +1,23 @@
+All subsets for 6 <= k <= 16, 0 <= n <= 16.
+Exact cover search and every choice of dyadic block optima
+through n = 32 for k = 6..19 and n = 64 for k = 20..64.
+subsets 1441781
+exact extrema 3387
+split tests 1299045
+gap tests 39750
+block families 653
+cut-back tests 248769
+uniform prefix tests 171287
+positive prefix guarantees 138080
+positive with both losses 58272
+Positive means n > 0 and the guaranteed lower ratio exceeds zero.
+Both losses means prefix count < r_k(n) < n.
+Counts include separate prime tests and repeated cuts at dyadic endpoints.
+k short r_short long r_long long_optima best_with_short best_extensions
+9 17 16 26 23 22 22 9
+15 29 28 44 41 90 40 25
+21 41 40 62 59 228 58 49
+27 53 52 80 77 460 76 81
+33 65 64 98 95 810 94 121
+39 77 76 116 113 1302 112 169
+PASS
