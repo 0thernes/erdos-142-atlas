@@ -2,9 +2,18 @@
 
 ## [Unreleased]
 
-## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
+- [Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/). The ten-format publication in the study release is pinned to the 0.25.0 research inputs with 845 findings and 304 bounds. The live registers can advance independently.
 
-[Cost of a cut](lab/dyadic_splits/README.md) · [Finite witness](lab/dyadic_splits/replay.txt) · [Open limit question](https://github.com/0thernes/erdos-142-atlas/issues/9)
+- [Nine interval bounds](lab/SP34.md) now share a [Lean proof](lab/growth_bridge/README.md) that identifies the underlying extremal functions. CI verifies all three source modules and their combined theorem.
+
+- [Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · Nine Lean modules, an exact obstruction at two prefixes and a [separate arithmetic replay](lab/issue6_review/README.md) for issue 6. [Linux verification](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/48969863741).
+
+## v0.25.1 · 12 December 2026
+
+- **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+- [Triangular weights](lab/triangle_criterion/README.md) give a finite inverse for interval doubling, a summable excess bound and a joint counting criterion. Both studies now have a [continuous replay](.github/workflows/triangle-and-interpolation.yml).
+
+## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
 
 [Release notes and verification guide](docs/RELEASE_v0.25.0.md) · Erdős #142 remains open.
 

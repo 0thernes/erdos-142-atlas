@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={One interval extremum for nine growth comparisons},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb N}
+\setlength{\emergencystretch}{2em}
+\title{One interval extremum for nine growth comparisons}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad \href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three Lean developments bound the growth of progression-free sets on intervals. One counts a Boolean function on a prefix. Two maximize over predicates with bounded support. We prove that their extremal values coincide for every length, including zero, when the forbidden progression has at least three terms. A single Lean theorem then states nine comparisons on the same function. This note verifies the compatibility of earlier results. It gives no new asymptotic formula.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B75, 68V15.
+
+\section{Introduction}
+Write $r_k(n)$ for the largest cardinality of a subset of $[0,n)\cap\N$ containing no arithmetic progression of length $k$ with positive step. A residue argument~\cite{u}, an interpolation argument~\cite{r} and a weighted interval argument~\cite{i} use different formal definitions of this maximum. To compare their conclusions, one needs equality at both lengths of each comparison. This is a finite question even though the lengths are arbitrary.
+
+\section{Preliminaries}
+Put $I_n=\{j\in\N:j<n\}$. Let $B(k,n)$ maximize
+$\sum_{j<n} [A(j)=\mathrm{true}]$ over Boolean functions $A$ on $\N$ for which there are no $a,d\in\N$ with $d>0$ and
+\[
+  a+id<n,\qquad A(a+id)=\mathrm{true}\qquad(0\le i<k).
+\]
+The two predicate models $P(k,n)$ and $Q(k,n)$ maximize $\sum_{j<n}[S(j)]$ over predicates $S$ supported on $I_n$ that contain no such progression. Both use the same predicate condition, but each defines its own counting recursion. The restriction on $k$ below avoids the distinct conventions for singletons. All three maxima exist since there are only finitely many restrictions to $I_n$.
+
+\section{Formal proof}
+\begin{theorem}
+For $k\ge3$ and $n\ge0$, one has $B(k,n)=P(k,n)=Q(k,n)$.
+\end{theorem}
+\begin{proof}
+Whenever $A(j)=\mathrm{true}$ is equivalent to $S(j)$ for $j<n$, the two prefix counts agree. Induct on $n$. At zero both counts vanish. The successor step adds identical indicators at the new point.
+
+
+Take a maximizer $A$ for $B$ and put $S(j)\iff j<n\ \wedge\ A(j)=\mathrm{true}$. A progression in $S$ would contradict admissibility of $A$. The prefix counts agree, so $B\le P$. Conversely, take a maximizer $S$ for $P$ and its characteristic function $A$. Any forbidden prefix in $A$ would give the same progression in $S$. This proves $P\le B$. The predicate models have identical admissibility conditions and, by induction, identical prefix counts. Applying the upper bound in each model to a maximizer from the other gives $P=Q$.
+\end{proof}
+
+\begin{theorem}
+For integers $N,X\ge0$ the following implications hold simultaneously. Each row states $a\,r_k(N)\le b\,r_k(X)$ under the indicated hypotheses.
+\end{theorem}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Minimum $k$ & Length condition & $(a,b)$ & Source\\
+\midrule
+3 & $5N\le3X$ & $(133,132)$ & \cite{r}\\
+3 & $525N\le271X$ & $(42,41)$ & \cite{u}\\
+3 & $777N\le391X$ & $(15,14)$ & \cite{u}\\
+3 & $X=2N$ & $(160,137)$ & \cite{i}\\
+4 & $15N\le8X$ & $(6,5)$ & \cite{u}\\
+5 & $15N\le8X$ & $(4,3)$ & \cite{u}\\
+5 & $45N\le23X$ & $(10,7)$ & \cite{u}\\
+7 & $35N\le19X$ & $(3,2)$ & \cite{u}\\
+7 & $91N\le46X$ & $(18,11)$ & \cite{u}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Use $B$ throughout. The seven residue comparisons already have this form. Replace $B$ by $P$ at $N,X$ in the first row and by $Q$ at $N,2N$ in the fourth. Apply the corresponding comparisons from~\cite{r,i}. No division is needed.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The file \texttt{GrowthBridge.lean} imports the three unmodified modules under Lean 4.35.0. In namespace \texttt{GrowthBridge}, the lemmas \texttt{prefix\_count} and \texttt{predicate\_count} handle the recursions. The proof of \texttt{comparisons} rewrites only the two rows requiring a change of model. The four printed dependency reports use propositional extensionality, classical choice and quotient soundness. The finite tests in the source studies are independent of these proofs.
+
+\smallskip
+\noindent\textbf{Scope and disclosure.} This AI-assisted verification note has not been peer reviewed. The table records the inputs of the combined theorem. It makes no assertion of optimality. The limit question in \href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142} remains open.
+
+\begin{thebibliography}{9}
+\bibitem{u} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/57cd48908931c790f249cc534efabbd5a69147f1/lab/uniform_doubling}{Uniform dilation bounds for progression-free sets}, preprint and Lean source, 2026.
+\bibitem{r} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/b556348a0a748c3c798aaf62addc66d7e6200a02/lab/five_thirds}{A uniform gain at dilation five thirds for progression-free sets}, preprint and Lean source, 2026.
+\bibitem{i} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/1e074cc720567a8f6304b9e83bd6b4cb2272246d/lab/interval_growth}{Uniform growth for progression-free intervals below the golden ratio}, preprint and Lean source, 2026.
+\end{thebibliography}
+\end{document}
