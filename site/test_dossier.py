@@ -28,6 +28,23 @@ class DossierNumbers(unittest.TestCase):
         cls.page, cls.fragment, _ = build_site.build("dossier")
         cls.text = text_of(cls.page)
 
+    def test_counting_and_p9_evidence_is_in_the_right_section(self):
+        studies = {
+            'adjacent-coefficients': ('adjacent_coefficients', 'Bulk.pdf', 'README.md', 'verification.json'),
+            'p9': ('p9', 'P9.pdf', 'README.md', 'HigherLengths.md'),
+            'sharp-avoidance': ('entropy_stability', 'sharp-avoidance.pdf', 'SharpAvoidance.lean', 'checks.txt'),
+        }
+        for section, (folder, *names) in studies.items():
+            part = self.page.split('<h3 id="' + section + '">', 1)[1].split('<h3', 1)[0]
+            for name in names:
+                rel = 'lab/' + folder + '/' + name
+                self.assertIn(rel, part)
+                self.assertTrue((ROOT / rel).is_file())
+            if section == 'adjacent-coefficients':
+                self.assertIn('logarithmic density zero', part)
+                self.assertIn('universal unimodality remain unresolved', part)
+                self.assertIn('asymptotic argument is paper-only', part)
+
     def test_rounded_model_scope_and_evidence(self):
         self.assertIn("Doubling losses in the rounded model", self.text)
         self.assertIn("[0, log(2)/100]", self.text)

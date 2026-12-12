@@ -674,6 +674,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="sp43">What a degree cap costs</h3>
 <p><b>11 December 2026 · SP-43 · paper-only.</b> Restrict the host so each point lies in at most D progressions, then maximize the log count over such hosts. For triples the draft reduces the error relative to the extremal size from an inverse cube root to an inverse square root of D, up to subpolynomial factors. Lean verifies the finite bound on recorded choices.</p>
 <p>The missing estimate concerns sets just above the maximum progression-free size. If the number of progressions per point must grow without bound for every fixed fractional excess, sharp counting follows. The converse is unproved. The draft gives a separate necessary test for triples that uses only hosts of maximum degree five. SP-43 remains open. %s · %s.</p>
+<h3 id="adjacent-coefficients">How fast do counts change when one point is added?</h3>
+<p><b>Angle 22 · unrefereed.</b> Fix a progression length of at least three. Write r for the largest legal size and t<sub>k</sub> for the number of legal k-sets. The mean number of ways to add a point is (k + 1)t<sub>k+1</sub>/t<sub>k</sub>. In the interior of the row it is r − k up to a sublinear additive error, outside a set of lengths of logarithmic density zero.</p>
+<p>The paper localizes every mode near r/2 and proves strict log-concavity at sufficiently large strides. The signs at stride one and universal unimodality remain unresolved. Lean checks the finite lower bound for triples, two upper estimates and the implication from separated ratios. The asymptotic argument is paper-only. %s · %s · %s</p>
 <h3 id="p9">A numerical three-term upper bound</h3>
 <p>The P9 draft gives the coefficient 2<sup>−22</sup> for n ≥ 16 at Raghavan’s scale. The sixth-root exponent stays the same. The analytic argument is paper-only. Lean checks a counterexample to the literal smoothing statement in v3, Theorem 4.9, and selected arithmetic in the proposed repair. The Rankin construction excludes this scale for k ≥ 65. %s · %s · %s</p>
 <h3 id="sharp-avoidance">How much do intersecting progressions add?</h3>
@@ -690,12 +693,15 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("seats/codex-sp42.md", "Source audit and rounding certificate"),
        src("lab/entropy_transfer/degree-transfer.pdf", "Degree cap paper"),
        src("lab/entropy_transfer/degree-five.csv", "Exact triple witnesses"),
-       src("lab/entropy_stability/sharp-avoidance.pdf", "Sharp avoidance paper"),
-       src("lab/entropy_stability/SharpAvoidance.lean", "Standalone Lean proof"),
-       src("lab/entropy_stability/checks.txt", "Reproduction log"),
+       src("lab/adjacent_coefficients/Bulk.pdf", "Coefficient paper"),
+       src("lab/adjacent_coefficients/README.md", "Proof scope and replay"),
+       src("lab/adjacent_coefficients/verification.json", "Lean verification"),
        src("lab/p9/P9.pdf", "P9 paper"),
        src("lab/p9/README.md", "Proof scope and replay"),
        src("lab/p9/HigherLengths.md", "Higher lengths"),
+       src("lab/entropy_stability/sharp-avoidance.pdf", "Sharp avoidance paper"),
+       src("lab/entropy_stability/SharpAvoidance.lean", "Standalone Lean proof"),
+       src("lab/entropy_stability/checks.txt", "Reproduction log"),
        src("lab/p11_staircase/paper.pdf", "Digit lifts paper"),
        src("lab/p11_staircase/README.md", "Data, proof scope and reproduction"))))
 
