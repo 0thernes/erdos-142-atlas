@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **11 December 2026 · P11.** Added [digit lifts and a staircase test](lab/p11_staircase/README.md) for k = 3 through 16. The five-term proof gives a base-two coefficient of 5.517446 (rounded). The four-term obstruction applies to the specified method. O-C1 remains open.
+
 - **11 December 2026** · [Behrend 4c](lab/behrend_4c/README.md) adds a two-sided comparison of two fixed schedules, independent integer checks and continuous Green–Wolf Lean proofs. The integer coefficient is a proposal for outside review. S79 now points to Paper 15 and its transfer assumptions.
 
 - **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.

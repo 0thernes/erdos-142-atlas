@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\Z}
+\newcommand{\Lg}{\log_2}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Del}{\Delta}
+\setlength{\emergencystretch}{2em}
+\title{Digit lifts for long progression-free sets\\
+\large An explicit five-term bound and a four-term obstruction}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026 \quad$\cdot$\quad Research draft, P11}
+\begin{document}
+\maketitle
+\begin{abstract}
+A pair of intervals on the circle gives an alphabet with density tending
+to $7/12$. Every modular five-term progression on this alphabet lifts
+to an ordinary progression of digits. In the Rankin construction this
+gives the explicit binary coefficient $6(\Lg(12/7))^{1/3}=5.5174458\ldots$
+in place of the classical $6$. We give an obstruction to a four-term
+analogue and rational certificates for longer progressions. Lean checks
+the five-term exclusion and the outer encoding. The asymptotic argument
+is mathematical prose. The exponent of the extremal function remains open.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 05D05.
+
+\section{The target and the comparison}
+Write $r_k(N)$ for the maximum size of a subset of $[0,N)\cap\Z$
+containing no nonconstant arithmetic progression of length $k$.
+Translation gives the same number on $[1,N]$. Put $L=\Lg N$ and
+$n=\lceil\Lg k\rceil$. Rankin's iteration \cite{rankin}, refined by
+O'Bryant \cite{ob}, gives a lower bound with leading binary coefficient
+$n2^{(n-1)/2}$ at power $1/n$. We compare leading coefficients only.
+Hunter \cite[\S5.2]{hunter} already describes an improvement using a
+different final block, without specifying the saving there. Section 5.1
+of that paper also explains the role of doubling. Our comparison is with
+the explicit O'Bryant benchmark. Priority over all other constructions
+is unestablished.
+
+\begin{theorem}\label{main}
+As $N\to\infty$,
+\[
+ r_5(N)\ \ge\ N\,2^{-(6(\Lg(12/7))^{1/3}+o(1))L^{1/3}} .
+\]
+\end{theorem}
+The natural-log coefficient is $5.5174458\ldots\,(\ln2)^{2/3}
+=4.3213726\ldots$. The result bounds a defect from above.
+It does not assert an asymptotic equivalent or a matching upper bound
+for $r_5$.
+
+\section{An alphabet of density 7/12}
+Let $S=[0,1/3)\cup[1/2,3/4)\subset\T$, with representatives in $[0,1)$.
+Write $\{x\}$ for fractional part.
+\begin{lemma}\label{five}
+If $x_0,\ldots,x_4$ form an AP in $\T$ and all lie in $S$, then
+$y_i=\{2x_i\}$ form an ordinary real AP.
+\end{lemma}
+\begin{proof}
+The $y_i$ lie in $[0,2/3)$. Reverse the order if necessary so that
+the modular step of $y$ has representative $0\le d\le1/2$. The
+only possible differences are $d$ and $d-1$. An occurrence of the
+latter requires $d>1/3$. In that case neither difference can occur
+twice in succession, by the width of the interval. In the resulting
+alternation every interior peak exceeds the mean of its two neighbors
+by $1/2$. If indices $1,3$ are peaks, both are at least $1/2$.
+Otherwise index $2$ is a peak and at least one of $y_0,y_4$ is
+at least $y_2$, since the even subsequence is linear.
+Thus $y_i,y_{i+2}\ge1/2$ for some $i$. Both preimages in $S$ must
+lie in $[1/4,1/3)$. Their separation modulo one equals $d$, which
+is impossible. This proves the lemma.
+\end{proof}
+Take $q=12s+1$, $s\ge1$. Use the alphabet
+\[
+ Y_q=\{2x\bmod q: 0\le x<q,\ x\in\Z,\ x/q\in S\}.
+\]
+Doubling is a bijection modulo $q$. The two bands give $4s+1$ and
+$3s$ digits. Any modular five-term AP in $Y_q$ pulls back to a modular AP
+in the two bands. Lemma~\ref{five} makes the digits an ordinary AP.
+For an integer AP of base-$q$ words, reduce modulo $q$, subtract this
+ordinary AP of low digits, divide by $q$ and repeat. Every coordinate
+is therefore linear in the progression index. Doubling is applied
+\emph{before} the words are encoded.
+
+There is a sharp restriction for this map with doubled image in
+$[0,2/3)$. Let $m(y)$ count the two possible preimages retained by
+a measurable set. For $0\le y<1/6$ we must have
+$m(y)+m(y+1/2)\le3$. Otherwise a quarter-step orbit of four points,
+continued to five terms, has alternating doubled values. On
+$[1/6,1/2)$ use $m\le2$. The measure is at most
+$\frac12(3/6+2/3)=7/12$. This argument requires lifting on the whole
+circle.
+
+\section{From digits to a large set}
+For an integer vector $v$ let $\E(v)=\sum_i v_i^2$.
+A polynomial progression of degree at most $D$ means a sequence
+with $\Del^{D+1}=0$, where $\Del u_i=u_{i+1}-u_i$.
+It may repeat values. This degree is unrelated to a cutoff on allowed
+common differences.
+
+\begin{lemma}\label{inner}
+For large $M$ there is a subset $B\subset[0,M)\cap\Z$ with no
+nonconstant quadratic progression of length five and
+$|B|/M\ge 2^{-(4+o(1))\sqrt{\Lg M}}$.
+\end{lemma}
+\begin{proof}
+Put $t=\lceil\sqrt{\Lg M}\rceil$, $m=\lfloor M^{1/t}\rfloor$.
+Use $t$ base-$m$ digits $0\le u<m/4$. For each third difference
+the sums of positive and of absolute negative coefficients are both
+four. A zero third difference modulo $m$ must be zero in $\Z$.
+Stripping successive digits gives quadratic coordinate sequences.
+Take the most populous energy level. It has size at least
+$\lceil m/4\rceil^t/(1+t m^2)$. For a quadratic sequence $u$,
+$\Del^4(u^2)=6(\Del^2 u)^2$. Constant energy forces every second
+difference to vanish, after which $\Del^2(u^2)=2(\Del u)^2$ forces
+constancy. Finally $m^t/M=1-o(1)$ and the binary loss is at most
+$2t+2\Lg m+O(\log t)$. This proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $d$ outer digits, $q$ the largest integer $1\bmod 12$ with
+$q^d\le N$, and $M=1+d(q-1)^2$. Select the words whose energy lies
+in $B+z$. As $z$ ranges from $1-M$ to $M-1$, every word is counted
+$|B|$ times. Some choice keeps at least
+\[
+ \frac{(7s+1)^d|B|}{2M-1}.
+\]
+An AP of five selected words has linear digits. Their energies are
+quadratic, hence constant by Lemma~\ref{inner}. The second difference
+of the energy again forces all digits constant.
+
+Write $a=\Lg(12/7)$. For $d\asymp L^{1/3}$ we have $q^d/N=1-o(1)$
+and $\Lg M=2L/d+O(\log d)$. Thus the binary loss is at most
+\[
+ ad+4\sqrt{2L/d}+o(L^{1/3}).
+\]
+Choose the integer nearest $2L^{1/3}a^{-2/3}$. The two terms have
+leading coefficients $2a^{1/3}$ and $4a^{1/3}$.
+\end{proof}
+
+\paragraph{A limitation of the inner step.}
+Consider any multiplier $m$ and one half-open interval
+$J_j=[l_j,u_j)\subset[0,1)$ per nonempty chart $mx=j+y$.
+Suppose every modular quadratic progression of length five lifts
+under $y=\{mx\}$. For each occupied $j$ let $j+h$ be the next
+occupied chart cyclically, taking $h=m$ if necessary. Put
+$t=l_j$, $s=l_{j+h}$ and $v=(h+3t+s)/4>t$. If $v<u_j$, the
+chart indices $(j+h,j,j,j,j+h)$ with fractional parts
+$(s,v,t,v,s)$ give a modular quadratic progression after division
+by $m$. Indeed the two third differences of the fractional parts
+are $h,-h$, cancelling those of the indices. This contradicts lifting.
+Hence $4(u_j-l_j)\le h+l_{j+h}-l_j$. Summing proves that the total
+measure is at most $1/4$. This explains the choice of the ordinary
+quarter interval within this class.
+
+\section{What fails at four terms}
+Modulo seven the preimages $(5,0,2,4)$ lie in the bands, yet the
+doubled digits $(3,0,4,1)$ do not form an ordinary AP. An obstruction
+to replacing squared norm by another scalar score is stronger.
+\begin{proposition}\label{four}
+For every odd $q\ge35$, no real function on
+$X_q=\{x\in[0,q)\cap\Z:x/q\in S\}$ satisfies
+$f(a)+f(d)>f(b)+f(c)$ for every nonconstant modular four-term
+AP $(a,b,c,d)$ in $X_q$.
+\end{proposition}
+\begin{proof}
+Write $b=(q+1)/2$, $n=2\lfloor(q-3)/8\rfloor$ and
+$h=b-2n-1$. Then $1\le h\le4$, $b-n<q/3$ and $b+n<3q/4$.
+The AP $(1+h,1+h+n,b,b+n)$ forces
+$f(b+n)-f(b)>f(1+h+n)-f(1+h)$.
+The APs $(b+j,1+j,b+j+1,2+j)$, $0\le j<n$, have step $b$
+modulo $q$. Summing yields $f(b+n)-f(b)<f(1+n)-f(1)$.
+For each $i=0,\ldots,h-1$ sum the ordinary step-one inequalities
+with starts $1+i+2j$, $0\le j<n/2$. They give
+$f(2+i+n)-f(2+i)>f(1+i+n)-f(1+i)$. Summing over $i$ is a
+contradiction. All entries belong to the claimed bands.
+\end{proof}
+Pullback by doubling transfers this obstruction to $Y_q$. At $q=25$
+the APs $(3,8,13,18)$ and $(8,18,3,13)$ already give opposite
+inequalities. At $q=13$ one may use the scores
+$(1,-4,-4,0,1,0,0,3,1,2,0,0,0)$ indexed by the preimage residue.
+Thus the threshold on $q=12s+1$, $s\ge1$, is $s=2$.
+These are obstructions for a particular modular method.
+The inequality $r_4\ge r_3$ still imports all applicable three-term
+lower bounds, including the reported construction in \cite{er}.
+
+\section{Longer progressions and reproducible certificates}
+The following extension is computer-assisted. A window has multiplier
+$m$, denominator $M$, and bands $[l_j,u_j)$ in units of $1/M$.
+It keeps $x$ if $mx=j+y$ and $My\in[l_j,u_j)$.
+For $q\equiv1\bmod mM$ the digit alphabet is
+$\{mu\bmod q: u\in[0,q)\cap\Z,\ u/q\text{ lies in the window}\}$.
+Since $m$ is invertible modulo $q$, the resulting density tends to
+$\rho=\sum_j(u_j-l_j)/(mM)$.
+
+\paragraph{Linear lifts.}
+The exact endpoints are in \texttt{windows.py}. For a circle AP
+write its step after multiplication by $m$ as $B+\delta/M$,
+$0\le B<m$, $0\le\delta<M$. The lifted integer parts satisfy
+$h_{i+1}=h_i+B+\epsilon_i$, $\epsilon_i\in\{0,1\}$.
+Define $L_i=M(h_i-iB)+l_{h_i\bmod m}$, and $U_i$ similarly with $u$.
+The required real intercept $z$ satisfies $L_i\le z+i\delta<U_i$.
+Eliminating $z$ gives the exact feasibility test
+\[
+ \max\left(0,\max_{i<j}\frac{L_j-U_i}{j-i}\right) <
+ \min\left(M,\min_{i<j}\frac{U_j-L_i}{j-i}\right).
+\]
+An empty prefix stays empty. The checker excludes all feasible paths
+with mixed bits. Constant bits give an ordinary linear lift.
+
+\paragraph{Optimality for two intervals.}
+For $m=2$ with one interval in each cell, the largest possible
+measures at lengths four and five are respectively $1/2$ and $7/12$.
+Here the property is required for every circle progression.
+The exact finite certificate is \texttt{optimal.py}. Subtracting
+the smaller left offset from both bands and interchanging the cells
+if necessary leaves the lifting property invariant. In doubled units
+the bands become $[0,x)$ and $[2-y,1+z)$ with $x,y,z\in[0,1]$ and
+$y+z\ge1$. Empty bands need no search. Each mixed path must fail
+the preceding strict test, a disjunction of closed linear inequalities
+in these three variables. Maximize $x+y+z$ over the current polytope
+by intersecting triples of bounding planes. If its best vertex beats
+the proposed bound, branch on every alternative of one violated
+disjunction. The children cover all feasible improvements and each
+fixes at least one new disjunction. The integer determinant check
+closes 132 nodes for four terms and 489 for five. The witnesses in
+the checker attain both bounds. This certificate covers neither
+arbitrary measurable sets nor higher multipliers.
+
+\paragraph{Quadratic lifts.}
+Use $m=4$ or $16$ and bands $[0,1/3)$ on labels in $A$, $[0,1/4)$
+elsewhere. Let $p_i=\lfloor mx_i\rfloor$ and $y_i=\{mx_i\}$.
+For a modular quadratic progression, $\Del^3y_i$ are integers of
+absolute value at most one. Consecutive such integers sum to zero
+because the sum has coefficients $(-1,2,0,-2,1)$ and $0\le y_i<1/3$.
+If nonzero, reverse an even length $K$ if necessary to start with $+1$.
+Then $z_i=y_i-\mathbf1_{\{i\ {\rm odd}\}}/4$ is an ordinary quadratic.
+At most one odd value of $z$ is negative. Two negatives would have
+a nonnegative even entry between them, forcing strict concavity,
+inconsistent with the first negative lying between two nonnegative
+even entries (including index zero if needed). Thus at least $K/2-1$
+odd labels must be active. Yet
+\[
+ p_j\equiv p_{j-3}-3p_{j-2}+3p_{j-1}+(-1)^j\pmod m.
+\]
+Enumeration of all $m^3$ starts in \texttt{controls.py} gives the
+following maxima of active odd positions.
+\begin{center}
+\begin{tabular}{rrlrr}
+\toprule $K$ & $m$ & $A$ & maximum & density\\\midrule
+8&4&$\{0\}$&2&$13/48$\\
+12&16&$\{0,1,2,4,10\}$&4&$53/192$\\
+16&16&$\{0,1,2,3,4,5,9,10,13\}$&6&$19/64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This contradiction proves lifting. Overlapping $K$-term windows
+suffice for every longer length.
+
+\paragraph{Iteration and leading terms.}
+At degree $D=1,2,4$ use the available lift of density $\rho_D$
+or the ordinary digit interval of width $2^{-D}$, whose
+$(D+1)$st differences lift by the binomial coefficient bound.
+The energy has degree at most $2D$. If $k>2D$, constant energy
+forces constant coordinates, since the top even coefficient of the
+sum of squares of nonconstant real polynomials is positive.
+Apply the translation step until the last level, where one energy
+value suffices. Put $a_D=\Lg(1/\rho_D)$.
+The leading loss for dimensions $d_1,\ldots,d_{n-1}$ is
+\[
+ \sum_{i=1}^{n-1} a_{2^{i-1}}d_i+
+ \frac{2^{n-1}L}{d_1\cdots d_{n-1}}.
+\]
+Each successive log size is twice the previous one divided by its
+dimension, up to $O(\log L)$. For fixed $k$ each chosen dimension
+is of order $L^{1/n}$, so rounding and these errors are $o(L^{1/n})$.
+Equalizing the $n$ terms gives the binary coefficient
+$C=n(2^{n-1}\prod_D a_D)^{1/n}$. The following are construction
+bounds, with the decimal column rounded. For $9\le k\le16$ we
+use $\rho_4=1/16$.
+\begin{center}
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule $k$ & $\rho_1$ & $\rho_2$ & $C$ & $k$ & $\rho_1$ & $\rho_2$ & $C$\\\midrule
+5&$7/12$&$1/4$&5.517446&11&$163/240$&$13/48$&9.634695\\
+6&$3/5$&$1/4$&5.419597&12&$491/720$&$53/192$&9.573959\\
+7&$9/14$&$1/4$&5.163713&13&$199/288$&$53/192$&9.490649\\
+8&$31/48$&$13/48$&5.044652&14&$1001/1440$&$53/192$&9.451822\\
+9&$2/3$&$13/48$&9.748321&15&$67/96$&$53/192$&9.425801\\
+10&$107/160$&$13/48$&9.729513&16&$57/80$&$19/64$&9.153163\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Verification and scope}
+The Lean 4.35 files use the standard library.
+\texttt{Lift} proves Lemma~\ref{five} for integral residues,
+\texttt{Digits} proves the coordinate induction, range and injection,
+\texttt{Energy} proves the square identities, and
+\texttt{Transfer} proves \texttt{P11.noFive} for every radius and shift.
+\texttt{Four} treats the integer-score obstruction.
+The real-score proof, averaging, asymptotics and general window search
+are outside this Lean verification. The accompanying P11 lab reports
+finite data separately from constructed bounds. No fit decides the
+extremal exponent.
+
+\paragraph{Acknowledgments.}
+The collaborative Erd\H{o}s 142 Atlas and Frontier Dossier supplied
+the question and its audit history. This research draft was developed
+with OpenAI Codex agents for the digit constructions, proofs, computation,
+formalization and typesetting. Independent expert review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{rankin} R. A. Rankin, Sets of integers containing not more than
+a given number of terms in arithmetical progression, Proc. Roy. Soc.
+Edinburgh Sect. A \textbf{65} (1961), 332--344.
+\bibitem{ob} K. O'Bryant, Sets of integers that do not contain long
+arithmetic progressions, Electron. J. Combin. \textbf{18} (2011), P59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{hunter} Z. Hunter, New lower bounds for $r_3(N)$,
+\href{https://arxiv.org/abs/2401.16106v3}{arXiv:2401.16106v3} (2024).
+\bibitem{er} C. Elsholtz and A. Roth, A tower of reducible sets and new
+lower bounds for three-term progression-free sets in $\mathbb F_p^n$
+and in the integers, \href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206}
+(2026).
+\end{thebibliography}
+\end{document}

@@ -104,9 +104,10 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 ## P11 — O-C1 staircase (VOI H, cost M)
 
 **Question.** Do the construction constants follow the `1/⌈log₂ k⌉` staircase?
-**First experiment.** Compute the best known construction size for k=3..16; fit `−log(r/N)` versus `(log N)^{1/⌈log₂ k⌉}`; test data collapse.
-**Success.** A clean staircase; a candidate `c_k`.
-**Failure.** The exponent changes continuously; O-C1 is false.
+**Experiment.** [Executed for k=3..16](lab/p11_staircase/README.md) on explicit digit lower bounds with a separate finite control. Compare both per-k and common-per-step fits on held-out data. The construction inherits its staircase from the recursion.
+
+**Status.** The five-term constant improves on O’Bryant’s benchmark. The four-term method meets a restricted obstruction. The true exponent remains open. A finite fit cannot falsify O-C1.
+
 **Dependencies.** EHPS/Rankin/O'Bryant; large-N arithmetic.
 **Why.** It is the k-flow counterpart of D1; together they give the three-flow picture.
 

@@ -649,6 +649,11 @@ lab/lasserre_fourier/Frequency.lean	-	-	yes	12	0	0	no	no
 lab/lasserre_fourier/Overlap.lean	-	-	yes	3	0	0	no	no
 lab/lasserre_fourier/SliceParseval.lean	-	-	yes	4	0	0	no	no
 lab/nearest_dimension/NearestDimension.lean	-	-	no	14	0	0	no	no
+lab/p11_staircase/lean/Digits.lean	-	-	no	16	0	0	no	no
+lab/p11_staircase/lean/Energy.lean	-	-	no	6	0	0	no	no
+lab/p11_staircase/lean/Four.lean	-	-	no	8	0	0	no	no
+lab/p11_staircase/lean/Lift.lean	-	-	no	3	0	0	no	no
+lab/p11_staircase/lean/Transfer.lean	-	-	no	5	0	0	no	no
 lab/sa2_sparse_steps/Grid.lean	-	-	no	29	0	0	no	no
 lab/sa2_sparse_steps/Rate.lean	-	-	no	10	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no

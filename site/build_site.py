@@ -1003,7 +1003,8 @@ def build(variant: str = "index"):
             "lede": ("The %s survey covers bounds for every k, the bounded-difference ladder, "
                      "exact values and certificates, formal status, AI-era claims and their checks, register "
                      "counts, and the work of every contributing system. The 11 December update addresses "
-                     "<a href=\"#sp42\">random sampling and SP-42</a>." % esc(EDITION)),
+                     "<a href=\"#sp42\">random sampling and SP-42</a> and "
+                     "<a href=\"#p11\">five-term digit lifts and P11</a>." % esc(EDITION)),
         }
     else:
         article = typeset(synthesis_html(ROOT, file_url)) + "\n" + body_html

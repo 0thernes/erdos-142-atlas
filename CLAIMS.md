@@ -1119,6 +1119,9 @@ asymptotic formula for it.
 | ND69F1 | issue | Uncanny Valley | For the leading Behrend objective the nearest-dimension scaled loss over integers N≥2 is uniquely maximal at N=69, d=3. The estimate for the optimizing integer uses a different rule. | lab/nearest_dimension/NearestDimension.lean, nearestMax and uniqueDimension. The README derives the real SquareLog input. See also grok-dossier/lean-ci/proofs/BehrendRounding.lean. | accepted | derived |
 | AS4CF1 | gap | Formalization | The six-stage profile passes two exact enclosures and separates the specified Kawane v4 recurrence from below in growth rate. A proof of the full integer coefficient in Lean still needs the tower geometry, the continuum comparison and the link to its numerical certificate. Priority: unverified. | AS4CB1, AS4CB2, lab/behrend_4c/README.md, S79, S85 | open | computer-assisted |
 | AS4CF2 | blindspot | Everything | S79 compares with Paper 15. Its natural-log value < 2.15549 comes from lambda = 0.559472 in MS23B1. The proof checks coefficient arithmetic and uses separate transfer hypotheses. | lean/MultiSpeciesReducibleTower.lean, lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md, MS23B1 | fixed | derived |
+| P11F1 | gap | Everything | The two-band lift gives a five-term binary coefficient 5.517446 (rounded) versus the classical 6. Priority and asymptotic sharpness remain open. | lab/p11_staircase/paper.tex | open | derived |
+| P11F2 | blindspot | Formalization | The digit exclusion holds for five terms. Strict integer endpoint scores on the same bands at radix 12s+1 exist exactly for s<2. | lab/p11_staircase/lean/Transfer.lean P11.noFive; lab/p11_staircase/lean/Four.lean P11.Four.strict_iff | accepted | proof-checked |
+| P11F3 | concern | Everything | The P11 staircase fits constructed losses much better than finite extremal losses. Neither decides O-C1. | lab/p11_staircase/fits.csv; lab/p11_staircase/finite.csv | open | computer-assisted |
 
 ## House rules
 

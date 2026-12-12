@@ -134,6 +134,14 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("no evidence in the repository", self.text)
         self.assertIn("platform", self.text)
 
+    def test_p11_construction(self):
+        self.assertIn('id="p11"', self.page)
+        self.assertIn("5.517446", self.text)
+        for name in ("README.md", "paper.pdf"):
+            path = "lab/p11_staircase/" + name
+            self.assertIn("/main/" + path, self.page)
+            self.assertTrue((ROOT / path).is_file())
+
     def test_sampled_interval_update(self):
         self.assertIn('id="sp42"', self.page)
         self.assertIn("SP-43", self.text)
