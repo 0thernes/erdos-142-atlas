@@ -1,0 +1,2 @@
+id	class	zone	finding	evidence	next	status	label
+TS12A1	gap	Behrend	Signed curvature on 258 blocks bounds the fixed two-state growth rate in [0.580509649939320,0.580509661883028].	lab/two_sided_tower/README.md and run.txt, Pokulevskii 091d255, priority: unverified	Formalize the integral operator and signed curvature estimates.	open	computer-assisted

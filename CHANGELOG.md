@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison. Added [automated numerical replays](.github/workflows/size-and-tower.yml) for the tower and exact cardinality studies.
+
 ## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
 
 [Release notes and verification guide](docs/RELEASE_v0.25.0.md) · Erdős #142 remains open.
