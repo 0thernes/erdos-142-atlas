@@ -2870,6 +2870,20 @@ add("L436F2", "concern", "Formalization",
     "Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then.", "accepted", "verified")
 
 # December 11, 2026. Codex research lane on the Opus dossier's SP-42.
+# Three fibres in the 21-torsion grid, 12 December 2026.
+add("R7F1", "gap", "Everything",
+    "The maximum size of a reducible subset of the affine plane of order seven is 19. Lean uses compiled LRAT.",
+    "lab/torus7/Main.lean R7.maximumCardinality and lab/torus7/checks.txt. Elsholtz and Roth arXiv:2611.40206v1 §7. Priority unverified.",
+    "Audit the compiler dependency and compare the separate enumeration.", "fixed", "proof-checked")
+add("R7F2", "gap", "Everything",
+    "No reducible set on F7² × F3 has fibre sizes 18, 19, 19. A projection to the larger fibres fails within ten steps.",
+    "lab/torus7/Strong.md and lab/torus7/Projection.md. Two exhaustive C++ calculations, with a Lean proof of the pool invariant.",
+    "Test the profile 19, 18, 18 and formalize the concrete enumeration.", "fixed", "computer-assisted")
+add("R7F3", "gap", "Everything",
+    "The 21-grid admits at most 163 points and v₂ ≤ 163/441 by translation averaging. Only two fibre size profiles remain at 163.",
+    "R7F1 and R7F2. lab/torus7/Torus.tex and lab/torus7/Rigidity.lean. Elsholtz and Roth arXiv:2611.40206v1 Proposition 7.5(b).",
+    "Decide whether either profile can occur. The exact area remains open.", "fixed", "derived")
+
 # Roadmap 24, 11 December 2026. Keep prior seat records as historical evidence.
 add("P9F1", "error", "Everything",
     "S09 v3 Theorem 4.9 fails literally for the singleton shift on Z/3. Use the difference distribution in the proof.",

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
+
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
 
 - **SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)

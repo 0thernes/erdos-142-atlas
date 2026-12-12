@@ -1,0 +1,24 @@
+size 20 candidates 6473439 capped 476 normalized 0
+size 19 candidates 36640632 capped 148960 normalized 5460
+Representative count 89 expanded family 8742384
+10 representatives finished, CPU 20.6s
+20 representatives finished, CPU 38.177s
+30 representatives finished, CPU 53.416s
+40 representatives finished, CPU 65.269s
+50 representatives finished, CPU 79.678s
+60 representatives finished, CPU 94.552s
+70 representatives finished, CPU 110.471s
+80 representatives finished, CPU 122.844s
+Initial triples (B, first site, C) 952919856
+Pairs with a gap 2450, maximum gap size 1
+Depth 1, pools surviving 952852480
+Depth 2, pools surviving 561378987
+Depth 3, pools surviving 6003312
+Depth 4, pools surviving 94222
+Depth 5, pools surviving 4979
+Depth 6, pools surviving 885
+Depth 7, pools surviving 222
+Depth 8, pools surviving 78
+Depth 9, pools surviving 37
+Depth 10, pools surviving 0
+PASS: no projected removal order for layer sizes 18,19,19

@@ -1,0 +1,5 @@
+size 20 candidates 6473439 line caps 476 reducible 0
+size 19 candidates 36640632 line caps 148960 reducible 5460
+orbits 89 one free 69 two free 20 short orbits 1 total sets 8742384
+zero gaps 778069726 one gap 2450 probes 682795008 full peel tests 227
+PASS M(7,2)=19 and M(21,2)<=166

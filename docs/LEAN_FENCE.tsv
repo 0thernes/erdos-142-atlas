@@ -854,6 +854,16 @@ lab/stride_centers/Prefix.lean	-	-	no	5	0	0	no	no
 lab/stride_centers/Stride.lean	-	-	no	5	0	0	no	no
 lab/stride_centers/Variance.lean	-	-	no	19	0	0	no	no
 lab/stride_centers/Variation.lean	-	-	no	6	0	0	no	no
+lab/torus7/Collinear.lean	-	-	no	6	0	0	no	no
+lab/torus7/Constraints.lean	-	-	yes	7	0	0	no	no
+lab/torus7/Grid.lean	-	-	no	1	0	0	no	no
+lab/torus7/Lines.lean	-	-	yes	5	0	0	no	no
+lab/torus7/Main.lean	-	-	no	2	0	0	no	no
+lab/torus7/Plane.lean	-	-	yes	13	0	0	no	no
+lab/torus7/Projection.lean	-	-	no	4	0	0	no	no
+lab/torus7/Quotient.lean	-	-	yes	6	0	0	no	no
+lab/torus7/Rigidity.lean	-	-	no	7	0	0	no	no
+lab/torus7/Triangle.lean	-	-	no	1	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
 lab/uniform_variation/UniformVariation.lean	-	-	no	85	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no
