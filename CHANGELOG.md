@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added [a comparison of the five reported tower estimates](docs/TOWER_COMPARISON.md) and a second Python integration check with an exact minimum. Registered the finite [five-term inequality](lab/scale_stability/Bound.lean) as SCSTB1. [Atlas issue 11](https://github.com/0thernes/erdos-142-atlas/issues/11) and [Dossier issue 6](https://github.com/0thernes/erdos-142-frontier-dossier/issues/6) track the outstanding work.
+
 - [Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · Nine Lean modules, an exact obstruction at two prefixes and a [separate arithmetic replay](lab/issue6_review/README.md) for issue 6. [Linux verification](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/48969863741).
 
 ## v0.25.1 · 12 December 2026
