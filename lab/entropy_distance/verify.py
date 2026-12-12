@@ -37,8 +37,14 @@ def scalars(k):
     p, gamma, g = prices(k)
     x = p * g
     check(0 < gamma < g < 1 and x >= q(k - 1), ("prices", k))
+    # The exact slack difference equals a nonnegative endpoint gap
+    # plus the difference of slopes times p - x.
     for s in range(1, k):
         wings = Q(1, 2**s) * q(k - s)**2
+        delta = (x + q(k - 1)**2)/2 - (q(s)*x + wings)
+        endpoint = (1 - p)*q(s - 1)*q(k - s - 1)/2
+        check(delta == endpoint + (q(s) - Q(1, 2))*(p - x) >= 0,
+              ("bottleneck", k, s))
         gap = p**2 - q(s)*p - wings
         check(gap == (1 - p)*q(s)*q(k - s), ("identity", k, s))
         check(gap >= (1 - p)*q(k - 1)/2, ("slack", k, s))
@@ -157,6 +163,7 @@ def interval(n):
 
     # Compare integer counts to the exact floors of the proposed bounds.
     p, gamma, g = prices(3)
+    g = Q(47789, 50000)
     bounds = {}
     violations = 0
     first = smallest = None
@@ -177,7 +184,7 @@ def interval(n):
     witness = sum(1 << i for i in (0, 1, 2, 3, 7, 9, 11, 18))
     check((counts[witness], tau[witness], dist[witness]) == (152, 3, 2),
           "independent interval check")
-    print(f"3-AP hosts in [0,{n}): {size} checked, 0 violations at g = 239/250.")
+    print(f"3-AP hosts in [0,{n}): {size} checked, 0 violations at g = 47789/50000.")
     print(f"At gamma = 46/49 per deletion: {violations} violations, "
           f"first interval length {first}, minimum vertices in this scan {smallest}.")
 
@@ -186,6 +193,11 @@ def main():
     for k in range(3, 129):
         scalars(k)
     print("Scalar checks passed for 3 <= k <= 128 and every 1 <= s < k.")
+    def test(g):
+        x = q(3)*g
+        return 2*x*x - x - q(2)**2
+    check(test(Q(95577, 100000)) < 0 < test(Q(47789, 50000)), "bracket")
+    print("One-intersection test: 95577/100000 fails, 47789/50000 passes.")
     points = {0, 1, 2, 3, 7, 9, 11, 18}
     edges = aps(points, 3)
     check(cycle(3, points, edges) == 152, "eight-point witness")

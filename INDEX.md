@@ -6,6 +6,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Front door
 
+- [Counting and external tower checks](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) · [Proof, supplement and replay](lab/entropy_distance/README.md) · [Comparison for issue 6](docs/research/REFLECTION_DOUBLING.md)
+
 - [Atlas v0.25.0 release notes](docs/RELEASE_v0.25.0.md) · Research highlights, evidence and replay instructions.
 
 - [Affine tower ceiling](lab/affine_ceiling/README.md) · [Paper](lab/affine_ceiling/paper.pdf) · [45 axiom reports](lab/affine_ceiling/axioms.txt) · [21-topic audit](lab/partition_law/coverage.md)

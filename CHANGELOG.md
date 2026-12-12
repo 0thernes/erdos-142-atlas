@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- [Counting v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) includes two papers, reproducible proof files and a pinned ten-format edition. The [one-point test](lab/entropy_distance/Threshold.lean) improves the deletion factor for triples from 239/250 to 47789/50000. A [comparison of external witnesses](docs/research/REFLECTION_DOUBLING.md) records the scope of the numerical checks and the subsequent interpolation refinements.
+
 - [Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · Nine Lean modules, an exact obstruction at two prefixes and a [separate arithmetic replay](lab/issue6_review/README.md) for issue 6. [Linux verification](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/48969863741).
 
 ## v0.25.1 · 12 December 2026

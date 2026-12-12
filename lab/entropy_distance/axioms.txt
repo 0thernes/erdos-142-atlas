@@ -35,6 +35,11 @@ Compiling Main
 'E1.Deletion.factor_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E1.Deletion.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E1.Deletion.cycle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Threshold
+'E1.Deletion.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.valid_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.triple_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.triple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Replaying Cover
 Replaying Price
 Replaying Deletion
@@ -43,4 +48,5 @@ Replaying Triangle
 Replaying CycleCount
 Replaying CycleCover
 Replaying Main
+Replaying Threshold
 All proof modules compiled and replayed.
