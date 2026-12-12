@@ -1,5 +1,9 @@
 # Erdős #142 — The Joint Fixed Point
 
+**Research guide** · [Bounds](BOUND_ZOO.csv) · [Evidence register](FINDINGS.tsv) · [Roadmap 8–28](lab/torus7/Roadmap.md) · [Torus replay](docs/TORUS_REPLAY.md) · [Open questions](https://github.com/0thernes/erdos-142-atlas/issues)
+
+**Two-state towers · 12 December 2026.** The [exact integration note](lab/strip6/README.md) checks all 4,227,201 nodes of Pokulevskii’s public witness for Deldor14’s construction. The certified growth factor exceeds $0.580509644353653$. The comparison $C<2.505367133564$ in base two depends on the geometric and integer transfer. The [paper](lab/strip6/Strips.pdf) and [Lean lemmas](lab/strip6/Strips.lean) specify which steps are formalized.
+
 **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
 
 **[Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · [Paper](lab/uniform_prefix/Paper.pdf) · [Lean verification](lab/uniform_prefix/README.md) · [Issue 6 arithmetic](lab/issue6_review/README.md).** One infinite set simultaneously retains at least $1-(4+o(1))/k$ of every finite optimum as $k$ grows. At $k=9$, keeping 16 sites out of 17 limits the count at 26 to 22 although the optimum there is 23. The fixed-$k$ asymptotic remains open.
@@ -279,7 +283,7 @@ Every audited theorem depends strictly on a subset of `[propext, Classical.choic
 
 **Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [DOI](https://doi.org/10.5281/zenodo.25120443) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
 
-[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Zenodo](https://doi.org/10.5281/zenodo.25120734) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Replay guide](docs/TORUS_REPLAY.md) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 
 [Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 

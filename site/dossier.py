@@ -686,6 +686,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="adjacent-coefficients">How fast do counts change when one point is added?</h3>
 <p><b>Angle 22 · unrefereed.</b> Fix a progression length of at least three. Write r for the largest legal size and t<sub>k</sub> for the number of legal k-sets. The mean number of ways to add a point is (k + 1)t<sub>k+1</sub>/t<sub>k</sub>. In the interior of the row it is r − k up to a sublinear additive error, outside a set of lengths of logarithmic density zero.</p>
 <p>The paper localizes every mode near r/2 and proves strict log-concavity at sufficiently large strides. The signs at stride one and universal unimodality remain unresolved. Lean checks the finite lower bound for triples, two upper estimates and the implication from separated ratios. The asymptotic argument is paper-only. %s · %s · %s</p>
+<h3 id="strip6">Exact endpoint integration for two-state towers</h3>
+<p>All 4,227,201 nodes of the public witness pass the rational test. The base-two coefficient below 2.505367133564 depends on the geometric and integer transfer. %s · %s</p>
 <h3 id="torus7">A three-fibre obstruction on the two-torus</h3>
 <p>The maximum on the 7-grid is 19 by a compiler-backed Lean proof. Two exhaustive C++ searches exclude the sizes 18, 19, 19. The resulting area bound is 163/441 by translation averaging. The exact area remains open. %s · %s · %s</p>
 <h3 id="p9">A numerical three-term upper bound</h3>
@@ -713,6 +715,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lab/adjacent_coefficients/Bulk.pdf", "Coefficient paper"),
        src("lab/adjacent_coefficients/README.md", "Proof scope and replay"),
        src("lab/adjacent_coefficients/verification.json", "Lean verification"),
+       src("lab/strip6/Strips.pdf", "Exact integration note"),
+       src("lab/strip6/README.md", "Source comparison and replay"),
        src("lab/torus7/Torus.pdf", "Torus preprint"),
        src("lab/torus7/README.md", "Evidence and replay"),
        src("lab/torus7/Roadmap.md", "Roadmap audit"),

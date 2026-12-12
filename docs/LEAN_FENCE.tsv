@@ -910,6 +910,7 @@ lab/stride_centers/Prefix.lean	-	-	no	5	0	0	no	no
 lab/stride_centers/Stride.lean	-	-	no	5	0	0	no	no
 lab/stride_centers/Variance.lean	-	-	no	19	0	0	no	no
 lab/stride_centers/Variation.lean	-	-	no	6	0	0	no	no
+lab/strip6/Strips.lean	-	-	yes	3	0	0	no	no
 lab/torus7/Collinear.lean	-	-	no	6	0	0	no	no
 lab/torus7/Constraints.lean	-	-	yes	7	0	0	no	no
 lab/torus7/Grid.lean	-	-	no	1	0	0	no	no

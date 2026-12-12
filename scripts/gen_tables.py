@@ -1104,6 +1104,15 @@ BOUNDS.append((
     "proof-checked", "lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified.",
 ))
 
+# ST6B1 and related comparisons, Atlas issue 6.
+BOUNDS.extend([
+    ('ST6B5', 'k=3, two-state displacement', 'Spectral lower endpoint 679229575/1170057365 with allowance 18', 'Deldor14, comment 7586641111', 'lower', 'Reported refinement using the same witness.', 'reported', 'lab/strip6/README.md'),
+    ('ST6B6', 'k=3, exact integration', 'Certified nodal ratio > 0.580509644353653 for the fixed witness', 'A. S. Donahue, 12 Dec 2026', 'lower', 'Exact rational endpoints and five local interpolation budgets.', 'computer-assisted', 'lab/strip6/strip_nodes.py and lab/strip6/strips.log.txt'),
+    ('ST6B7', 'k=3, conditional integer comparison', 'Base-two coefficient C < 2.505367133564 under the two-state transfer hypotheses', 'A. S. Donahue, 12 Dec 2026', 'lower', 'Conditional on geometry, height and transfer to integer sets. No claim of optimality.', 'derived', 'lab/strip6/Strips.tex and lab/strip6/README.md'),
+    ('R7B01', 'reducible 7-grid', 'M(7,2) = 19', 'A. S. Donahue, 12 Dec 2026', 'exact', 'Lean with compiled LRAT.', 'proof-checked', 'lab/torus7/Main.lean and lab/torus7/checks.txt'),
+    ('R7B02', 'reducible two-torus', 'M(21,2) ≤ 163 and v_2 ≤ 163/441', 'A. S. Donahue, 12 Dec 2026', 'upper', 'Depends on two finite searches and translation averaging.', 'computer-assisted', 'lab/torus7/Torus.tex and docs/TORUS_REPLAY.md'),
+])
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -2892,6 +2901,10 @@ add("L436F2", "concern", "Formalization",
 
 # December 11, 2026. Codex research lane on the Opus dossier's SP-42.
 # Three fibres in the 21-torsion grid, 12 December 2026.
+add("ST6F1", "gap", "Everything",
+    "The exact node check for the fixed two-state witness gives a ratio above 0.580509644353653. The conditional base-two comparison is below 2.505367133564.",
+    "Atlas issue 6. Deldor14 and Pokulevskii. lab/strip6/Strips.tex and lab/strip6/strips.log.txt. Priority unverified.",
+    "Audit the geometric height argument and the passage to integers separately.", "fixed", "computer-assisted")
 add("R7F1", "gap", "Everything",
     "The maximum size of a reducible subset of the affine plane of order seven is 19. Lean uses compiled LRAT.",
     "lab/torus7/Main.lean R7.maximumCardinality and lab/torus7/checks.txt. Elsholtz and Roth arXiv:2611.40206v1 §7. Priority unverified.",

@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 896,
-    "merged_claims": 896,
+    "input_claims": 897,
+    "merged_claims": 897,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 875,
+      "in": 876,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -495,7 +495,7 @@
   "stratification": {
     "counts": {
       "object": 299,
-      "construction": 71,
+      "construction": 72,
       "asymptotic": 138,
       "meta": 388
     },
@@ -29061,6 +29061,40 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "3eedbf8f4e3f4a784971522900ca56f77359553be59a332b23b05169b523ae3c",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ST6F1",
+      "seat": "Codex",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "The exact node check for the fixed two-state witness gives a ratio above 0.580509644353653. The conditional base-two comparison is below 2.505367133564.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "Atlas issue 6. Deldor14 and Pokulevskii. lab/strip6/Strips.tex and lab/strip6/strips.log.txt. Priority unverified."
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"Atlas issue 6. Deldor14 and Pokulevskii. lab/strip6/Strips.tex and lab/strip6/strips.log.txt. Priority unverified.\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "9d589e039999d9c71d3aa0381c89b095f0d9131fa9ff64b59103a2f5f1627562",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

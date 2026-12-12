@@ -189,3 +189,9 @@ limitations:
   - "The six-term cutoff at D=11 is computer-assisted (58/89). See lab/dflow17/README.md for the finite certificates and Lean scope."
   - "Worldwide priority for finite cutoff, group, and game computations is unverified outside the logged English/arXiv/OEIS searches."
   - "No external human mathematician has yet completed an independent line-by-line review."
+
+supplementary_checks:
+  - path: "lab/torus7"
+    scope: "M(7,2) = 19 uses the Lean compiler for LRAT. C++ bound searches and Haar averaging are separate."
+  - path: "lab/strip6"
+    scope: "Lean checks weighted interpolation and rational comparisons. Python evaluates the exact nodal minimum."

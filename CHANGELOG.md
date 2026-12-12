@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **12 December 2026 · Reflection towers.** [Issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) now has a [comparison of the reported bounds](lab/strip6/README.md), an exact endpoint calculation and a separate [Lean interpolation proof](lab/strip6/Strips.lean). The concrete calculation and the proposed integer bound have different proof obligations. Added a [reproduction guide for the grid result](docs/TORUS_REPLAY.md).
+
 - [Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/). The ten-format publication in the study release is pinned to the 0.25.0 research inputs with 845 findings and 304 bounds. The live registers can advance independently.
 
 - [Nine interval bounds](lab/SP34.md) now share a [Lean proof](lab/growth_bridge/README.md) that identifies the underlying extremal functions. CI verifies all three source modules and their combined theorem.

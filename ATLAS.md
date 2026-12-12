@@ -174,9 +174,15 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 
 [Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 
+### Reflection-doubling bounds and their evidence
+
+The [source comparison](lab/strip6/README.md) follows [issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6). The base-two constant multiplies $\sqrt{\log_2 N}$ in the exponent of 2. Multiply it by $\sqrt{\ln 2}$ to compare it with the natural-log entries below. The older table records earlier stages of this problem.
+
+The 7-grid theorem concerns a two-dimensional area. A two-state tower instead needs volume growth with dimension. For the fixed witness of Pokulevskii, the [strip calculation](lab/strip6/Strips.pdf) gives growth greater than $0.580509644353653$. It uses Deldor14’s geometry. This gives a conditional comparison $C<2.505367133564$ in base two. The analytic passage to progression-free integer sets is outside the independent finite check.
+
 ### Reducible sets on the two-dimensional torus
 
-[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Zenodo](https://doi.org/10.5281/zenodo.25120734) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Replay guide](docs/TORUS_REPLAY.md) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 
 [Elsholtz and Roth, §7](https://arxiv.org/pdf/2611.40206v1#page=26) ask for the greatest possible area and give an upper bound of $2/5$. A translate of the 21-torsion grid has nine fibres indexed by the affine plane of order three. If a fibre has 19 points, the other eight form four pairs of total size at most 36 each. Without a full fibre the total is at most 162. Averaging the resulting bound over all translates gives the stated area estimate.
 

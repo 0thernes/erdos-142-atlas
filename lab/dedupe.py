@@ -659,7 +659,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                         "AS": "Astra", "ASPB": "Astra", "ADL": "Astra", "AML": "Astra",
                         "AAR": "Astra", "ASA": "Astra", "APS": "Astra", "GR": "Grok",
                         "MC": "MCode", "MCGA": "MCode", "CDXPL": "Codex",
-                        "SA3A14": "Codex", "UD34F": "Codex", "DSC": "Codex", "EC25F": "Codex", "SAT20F": "Codex", "R7F": "Codex", "P9F": "Codex", "ET16F": "Codex", "A16F": "Codex", "SP46F": "Codex", "SP35F": "Codex", "SP42F": "Codex", "SP43F": "Codex", "ES26F": "Codex", "EX26F": "Codex", "DF17F": "Codex", "TRI142F": "Codex", "MARG6F": "Codex", "ND69F": "Codex", "P11F": "Codex", "SCSTF": "Codex",
+                        "SA3A14": "Codex", "UD34F": "Codex", "DSC": "Codex", "EC25F": "Codex", "SAT20F": "Codex", "ST6F": "Codex", "R7F": "Codex", "P9F": "Codex", "ET16F": "Codex", "A16F": "Codex", "SP46F": "Codex", "SP35F": "Codex", "SP42F": "Codex", "SP43F": "Codex", "ES26F": "Codex", "EX26F": "Codex", "DF17F": "Codex", "TRI142F": "Codex", "MARG6F": "Codex", "ND69F": "Codex", "P11F": "Codex", "SCSTF": "Codex",
                     }.get(cid.rstrip("0123456789"), "GLM"),
                     zone=(row.get("zone") or "Meta").strip(),
                     cls=(row.get("class") or "").strip(),
