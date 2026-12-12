@@ -18,6 +18,10 @@
 
 ## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
 
+Added the [finite prefix criterion](lab/finite_windows/README.md), [projection gains](lab/fibre_growth/README.md), [strict capacity theorem](lab/strict_cube/README.md) and [window deficit estimates](lab/period_transfer/README.md). The release includes a [scope review of angles 8–28](lab/roadmap_review/ROADMAP-08-28.md). The [tower comparison](lab/tower_update/README.md) separates external evidence from the locally replayed arithmetic.
+
+- **Missing fibres and exact cutoffs · 12 December 2026.** [Supplement](lab/fibre_growth/Fibres.pdf) · [Proofs and tests](lab/fibre_growth/README.md). A reducible set of size $m<q^a$ in $d=a+b$ coordinates over an odd-order abelian group of size $q>1$ gives $m^3+2^b$ points in triple dimension for $a≥1$. Lean also verifies strict nonattainment for the enlarged cube and excludes two exact cutoffs in one doubling interval for arbitrary periods. Independent review is pending. Erdős #142 remains open.
+
 [Release notes and verification guide](docs/RELEASE_v0.25.0.md) · Erdős #142 remains open.
 
 - **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).

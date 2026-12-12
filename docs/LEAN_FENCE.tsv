@@ -767,6 +767,14 @@ lab/exceptional_cutoffs/Burst.lean	-	-	no	2	0	0	no	no
 lab/exceptional_cutoffs/CyclicLift.lean	-	-	no	7	0	0	no	no
 lab/exceptional_cutoffs/Packing.lean	-	-	no	8	0	0	no	no
 lab/exceptional_cutoffs/SparseDips.lean	-	-	no	9	0	0	no	no
+lab/fibre_growth/Amplify.lean	-	-	no	2	0	0	no	no
+lab/fibre_growth/Box.lean	-	-	yes	3	0	0	no	no
+lab/fibre_growth/CubeBounds.lean	-	-	no	2	0	0	no	no
+lab/fibre_growth/Exact.lean	-	-	no	7	0	0	no	no
+lab/fibre_growth/MissingFibre.lean	-	-	no	2	0	0	no	no
+lab/finite_windows/Density.lean	-	-	no	7	0	0	no	no
+lab/finite_windows/Finite.lean	-	-	no	6	0	0	no	no
+lab/finite_windows/Run.lean	-	-	no	3	0	0	no	no
 lab/five_thirds/Envelope.lean	-	-	no	21	0	0	no	no
 lab/growth_bridge/GrowthBridge.lean	-	-	no	6	0	0	no	no
 lab/h5_five/Chart5.lean	-	-	no	6	0	0	no	no

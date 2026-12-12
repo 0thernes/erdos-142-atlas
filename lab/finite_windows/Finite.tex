@@ -1,0 +1,125 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,xcolor}
+\definecolor{navy}{RGB}{22,51,79}
+\definecolor{teal}{RGB}{0,90,92}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Periodic witnesses from finite window counts},pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\M}{M_n}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\textsc{\color{teal}Additive combinatorics \quad / \quad Research supplement \quad / \quad 12 December 2026}}\par
+\vspace{.8em}
+{\LARGE\bfseries\color{navy}Periodic witnesses from finite window counts}\par
+\vspace{.7em}
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\end{center}
+\begin{abstract}
+A single sufficiently dense finite word avoiding arithmetic progressions
+of bounded difference forces a periodic witness attaining the window bound.
+Two elementary averaging estimates give an explicit threshold.
+This yields a direct proof of the plateau and spacing conclusions for
+limiting densities without assuming an optimal periodic input.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D05, 11B30.
+\quad\textbf{Keywords.} Arithmetic progressions, periodicity.
+
+\section{Introduction and preliminaries}
+Fix $k\ge3$ and an integer $D\ge1$. A binary word $B$ on
+$\N=\{0,1,\ldots\}$ is $D$-admissible if its support contains no
+$k$-term progression with step in $\{1,\ldots,D\}$. Finite words
+extend by zeros. Write $r_k(t)$ for the unrestricted maximum on
+$t$ consecutive integers. Earlier work \cite{window,fibre} studies
+when periodic words attain an interval bound. We allow the input to
+vary with the prefix length. Set
+\[
+ t=2D+1,\quad q=\lfloor k/2\rfloor,\quad L=qt+1,\quad
+ r\ge r_k(t),\quad C=Lt^2+L^2r
+\]
+with $r$ integral. Write $\M(X)=\sum_{i<n}X(i)$ and
+$W_h X(i)=\sum_{j<h}X(i+j)$.
+
+\begin{theorem}\label{thm:prefix}
+If a $D$-admissible word $B$ has a prefix satisfying
+\[
+               \boxed{\quad Lnr+C<Lt\M(B)+n,\quad}
+\]
+there exists a $t$-periodic $2D$-admissible word with $r$ ones per period.
+\end{theorem}
+\begin{proof}
+For $0\le X\le u$, a shift by $j$ loses at most $ju$ from the
+prefix sum. Summing over $0\le j<h$ gives
+\[
+             h\M(X)\le\M(W_hX)+h^2u.
+\]
+Put $W=W_tB$. Every progression in a $t$-window has step at most
+$D$, so $W\le r$. Apply the estimate first to $B$, then to $W$.
+We obtain $Lt\M(B)\le\M(W_LW)+C$. The hypothesis forces
+$\M(W_LW)>n(Lr-1)$. Some $s<n$ thus satisfies $W_LW(s)=Lr$
+by integrality. All $L$ windows starting at $s,\ldots,s+qt$ have sum $r$.
+
+Subtract adjacent sums to get $B(s+i+t)=B(s+i)$ for $0\le i<qt$.
+The block starting at $s$ of length $(q+1)t$ therefore agrees with
+the periodic repetition of its first $t$ sites.
+
+\newpage Suppose this repetition contains a progression of step $1\le d\le2D$.
+Working modulo $t$, reverse the progression if needed to obtain a step
+$1\le d'\le D$ and choose its initial residue $0\le a<t$. Since
+$(k-1)d'\le 2qD<qt$, all $a+jd'$ for $0\le j<k$ lie in
+$[0,(q+1)t)$. Their translates by $s$ form a forbidden progression
+in $B$. Thus the repetition has the asserted avoidance and mass.
+\end{proof}
+
+\section{The limiting statement}
+Set $f_D(n)=\max_B \M(B)$ over $D$-admissible
+words and $\beta(D)=\limsup_{n\to\infty} f_D(n)/n$.
+The first averaging estimate gives $tf_D(n)\le nr+t^2$.
+In particular $\beta(D)\le r/t$.
+\begin{corollary}\label{cor:lim}
+If $\beta(D)=r/t$, then every $D\le E\le2D$ has
+$\lim_{n\to\infty} f_E(n)/n=r/t$. If $D<E$ both attain their
+respective bounds $r_k(2D+1)/(2D+1)$ and $r_k(2E+1)/(2E+1)$,
+then $2D<E$.
+\end{corollary}
+\begin{proof}
+As $f_D(n)/n$ approaches $r/t$ along a subsequence, the quantity $n+L(tf_D(n)-nr)$
+tends to infinity. Theorem~\ref{thm:prefix} supplies a periodic word
+valid through $2D$. Its prefixes attain the lower limit $r/t$ at every
+intermediate cutoff, and $f_E\le f_D$ supplies the upper bound.
+For two equalities the theorem gives two exact periodic witnesses.
+The periodic spacing theorem \cite{fibre} gives $2D<E$.
+\end{proof}
+Conversely, if there is no such witness, the finite inequality
+$Lt f_D(n)+n\le Lnr+C$ holds for every $n$. Hence
+$r-t\beta(D)\ge1/L$.
+
+\section{Lean verification}
+In Lean 4.35.0, \texttt{Density.lean} proves the finite averaging and
+run bounds. \texttt{Run.lean} extracts the cyclic block using \cite{window}.
+In \texttt{Finite.lean}, \texttt{Approaches} requires, for every pair of
+positive integers $H,K$, some prefix with $Hnr+K<Ht\M(B)+n$.
+This is equivalent to $\beta(D)\ge r/t$. Indeed, the subsequence
+argument works for each $H$. In reverse, taking $K$ unbounded
+forces arbitrarily large $n$ with $tf_D(n)/n>r-1/H$.
+Lean verifies \texttt{prefix\_witness}, \texttt{limit\_plateau}
+and \texttt{limit\_spacing} in integer form. The real limit interpretation
+is given above. Erd\H{o}s problem 142 remains open.
+
+\smallskip
+\noindent{\small\textbf{Provenance.} OpenAI Codex agents derived and checked
+the arguments, implemented the proofs and drafted the text. Independent
+review and priority assessment remain pending.}
+\begin{thebibliography}{9}\small
+\bibitem{window} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/ded15bbce34d1e0fbb273ed422a9941f92d165c8/lab/period_transfer}{\emph{Window deficits and cyclic progression-free sets}} (2026).
+\bibitem{fibre} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/500ca1773ecdb52b4a9ce00c1a59f5ba814a84b5/lab/fibre_growth}{\emph{Missing fibres in products of reducible sets}}, \S4 (2026).
+\end{thebibliography}
+\end{document}

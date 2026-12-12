@@ -1,0 +1,224 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor}
+\definecolor{navy}{RGB}{22,51,79}
+\definecolor{teal}{RGB}{0,90,92}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Missing fibres in products of reducible sets},pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\textsc{\color{teal}Additive combinatorics \quad / \quad Research supplement \quad / \quad 12 December 2026}}\par
+\vspace{.85em}
+{\LARGE\bfseries\color{navy}Missing fibres in products of reducible sets}\par
+\vspace{.75em}
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\end{center}
+\begin{abstract}
+Let $M(d)$ denote the maximum size of a non-midpoint reducible set
+in the $d$th power of a finite abelian group of odd order $q>1$.
+Whenever $M(d)<q^a$ and $1\le a\le d$, we prove
+$M(d+2e)\ge M(d)M(e)^2+M(d-a)$ for every $e\ge1$.
+The gain comes from filling an entire missing fibre of a projection.
+For an individual set of size $m<q^a$ one can construct
+$m^3+2^{d-a}$ points in triple dimension without knowing any other
+extremum. We also give formal proofs of two consequences of earlier
+work on capacity and on bounded differences in intervals.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 05D05.
+\quad\textbf{Keywords.} Arithmetic progressions, product sets, projections.
+
+\section{Introduction and preliminaries}
+All groups below are finite abelian with injective doubling.
+Call $S$ \emph{reducible} if every nonempty $T\subseteq S$ has a
+point $y$ for which $x,z\in T$ and $x+z=2y$ force $x=z$. Such a
+point is \emph{removable}. A reducible set may contain progressions.
+For example, in $\Z/5\Z$ one can remove $0$ first from $\{0,1,2\}$.
+
+The strictness question in Elsholtz and Roth \cite[Remark 7.4]{er}
+concerns the exponential growth of such sets. Related product methods
+for progression-free inputs appear in Hametner and Tyrrell \cite{ht}.
+The cubic construction of \cite{cube} adds one removable point.
+Here we ask how many points can be added together when a coordinate
+projection leaves an entire fibre vacant.
+
+Fix a group $F$ of order $q>1$, and set
+\[
+ M(d)=\max\{|S|:S\subseteq F^d\text{ reducible}\},\qquad M(0)=1.
+\]
+If $S$ is reducible and each $A_x$ is reducible, then the union of
+$\{x\}\times A_x$ over $x\in S$ is reducible. Indeed in any nonempty
+subset choose a removable point in the projection, then one within
+its fibre. The endpoint projections must coincide and, by injective
+doubling, equal the chosen base. The fibre condition finishes the proof.
+
+\newpage
+\section{The projection theorem}
+\begin{lemma}\label{shear}
+If $A\subseteq H$ is reducible and $|H|>1$, there are reducible
+sets $P,Q\subseteq H^2$ of size $|A|^2$ such that $0\notin P+Q$.
+\end{lemma}
+\begin{proof}
+When $A$ is empty use two empty sets. Otherwise translate a removable
+point to zero to get $D$. Two elements of $D$ summing to zero must
+both vanish. A nonzero element and its negative are distinct, so some
+$u\notin D$ exists. Following \cite{cube} use the two shears
+\[
+ P=\{(b,c-\mathbf1_{b=0}u):b,c\in D\},\qquad
+ Q=\{(f-\mathbf1_{g\ne0}u,g):f,g\in D\}.
+\]
+These are unions of translated fibres over $b$ and $g$ respectively.
+Suppose two displayed points sum to zero. For $g=0$ one gets $b=0$
+and then $c=u$. For $g\ne0$, the case $b=0$ gives $f=u$, while
+$b\ne0$ gives $c+g=0$. Each alternative is impossible.
+\end{proof}
+
+\begin{theorem}\label{main}
+Let $S,W\subseteq G$ and $A\subseteq H$ be reducible, with $|H|>1$.
+Let $\pi:G\to K$ be additive and suppose $t\notin\pi(S)$ and
+$\pi(W)\subseteq\{t\}$. Then $G\times H^2$ contains a reducible
+set of size
+\[
+                         |S|\,|A|^2+|W|.
+\]
+\end{theorem}
+\begin{proof}
+Fix any total order on $K$ and take $P,Q$ from Lemma~\ref{shear}.
+For $x\in S$, choose $P$ if $\pi(x)<2t-\pi(x)$ and $Q$ otherwise.
+The chosen fibres form a reducible set $B$ of size $|S|\,|A|^2$.
+Adjoin $J=\{(w,0,0):w\in W\}$. The projections show $B\cap J=\varnothing$.
+
+We check all possible endpoints of a progression centred in $J$.
+\begin{enumerate}
+\item Two endpoints in $B$ have base projections summing to $2t$.
+They are distinct, since equality would force both to be $t$.
+Their tails lie one in $P$ and one in $Q$. They cannot sum to zero.
+\item One endpoint in $J$ forces the other to project to $t$.
+Thus a mixed pair is impossible.
+\item For two endpoints in $J$, the condition reduces to the
+midpoint condition in $W$.
+\end{enumerate}
+In any subset meeting $J$ choose a removable point of its intersection
+with $J$. The checks show that this point is still removable in the
+whole subset. The remaining subsets lie in $B$.
+\end{proof}
+
+\newpage
+\section{Exact gains and strict rates}
+\begin{corollary}\label{gain}
+Let $d=a+b$ with $a\ge1$, and let $S\subseteq F^d$ be reducible,
+of size $m<q^a$. For every $e\ge1$,
+\[
+ M(d+2e)\ge mM(e)^2+M(b),\qquad
+ M(3d)\ge m^3+2^b.
+\]
+In particular when $M(d)<q^a$ one may use $m=M(d)$ in both bounds.
+\end{corollary}
+\begin{proof}
+Project onto the first $a$ coordinates. By counting, some value $t$
+is absent. Choose $W=\{t\}\times R$ for any reducible $R\subseteq F^b$
+and use Theorem~\ref{main} with $H=F^e$ and a maximizing $A$ there.
+Taking a maximizing $R$ yields the first inequality. For the second
+take $H=F^d$, $A=S$ and $R=\{0,v\}^b$ for any nonzero $v\in F$.
+A midpoint equation in this box with unequal endpoints would have a
+coordinate satisfying $0+v=0$ or $0+v=2v$, both impossible.
+\end{proof}
+
+\paragraph{A numerical check.}
+For $S=\{0,1\}^3$ in $\F_3^3$ choose $a=2$, $b=1$.
+The construction yields $8^3+2=514$ points in dimension nine.
+The comparison here is with the cube of this input. Larger inputs in
+dimension three are known \cite[Proposition 7.2]{er}.
+
+Let $\rho(F)=\sup_{n\ge1}r_3(F^n)^{1/n}$, using actual
+progression-free sets. The strict nonattainment theorem of \cite{cube}
+applies to \emph{each} finite reducible set. In particular, applying it
+to the very set constructed in Corollary~\ref{gain} gives
+\[
+                  m^{1/d}<(m^3+2^b)^{1/(3d)}<\rho(F).
+\]
+Every reducible $S$ in positive dimension misses a point, since
+$F^d$ has no removable point. Taking $a=d$ thus gives
+$m^{1/d}<(m^3+1)^{1/(3d)}<\rho(F)$ unconditionally.
+This last step strengthens the weak upper comparison in \cite{cube}.
+The argument uses strict nonattainment already proved there by a finite
+progression-free witness. It involves no appeal to the strengthened
+comparison in its own proof.
+
+\paragraph{Scope.}
+The integer $2^b$ is an additive gain in cardinality. For $m>0$ the
+factor in rate is $(1+2^b/m^3)^{1/(3d)}$. These statements do not give
+a numerical record for cap sets or an asymptotic equivalent for
+Erd\H{o}s problem 142 \cite{problem}.
+
+\newpage
+\section{Lean verification and interval addendum}
+All ten modules use Lean 4.35.0. The finite group files use Mathlib
+at the matching release. The two interval files use Lean's initial
+environment. The companion replay script rebuilds the sources, checks
+the printed dependencies and runs \texttt{leanchecker}.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.56\linewidth}@{}}
+\toprule
+Declaration & Scope of verification\\
+\midrule
+\texttt{missing\_fibre} & Theorem~\ref{main}, including the disjoint
+union and the exclusion of mixed pairs.\\
+\texttt{projected\_fibre}, \texttt{binary\_box} & A missed coordinate
+value, and the $2^b$-point choice of $R$.\\
+\texttt{amplified\_cube} & The exact size $m^3+|R|$ in split coordinates.\\
+\texttt{amplified\_binary} & The exact size $m^3+2^b$.\\
+\texttt{strict\_cube\_bounds} & Both real strict comparisons for the
+unconditional $m^3+1$ result.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choosing finite maximizers for $M$, identifying split coordinates
+with ordinary powers in the amplified comparison, and passing to its
+rate are written deductions. The companion finite checker peels the
+actual output by computing all midpoint triples. Among 16,320 tested
+inputs, 16,040 were reducible and 6,300 of those contained progressions.
+One family in dimension three uses a deterministic sample.
+
+\paragraph{Exact interval cutoffs.}
+In the notation of \cite{window}, a periodic binary word avoiding
+$k$-term progressions with differences $1,\ldots,D$ is exact if its
+mean times $2D+1$ equals an interval upper bound at that length.
+For $k\ge3$, every window obeys that bound. Equality in mean forces
+equality in every window, hence period $2D+1$ by subtraction.
+Reversing cyclic steps if necessary now gives avoidance through $2D$.
+Every competitor at a cutoff between $D$ and $2D$ is already subject
+to the first bound, so the same word is optimal throughout.
+If $D<E\le2D$ were both exact, use the product of their periods in
+the two-scale inequality of \cite{window}. Its left side vanishes,
+while the word on multiples of $E+1$ forces a positive optimum.
+Theorems \texttt{exact\_plateau} and \texttt{exact\_spacing} in
+\texttt{Exact.lean} verify these deductions for arbitrary periods.
+The cycle-mean argument relating periodic and limiting densities remains
+in \cite{window}.
+
+\paragraph{Provenance.}
+OpenAI Codex agents derived the arguments, wrote and tested the code
+and drafted this unrefereed supplement. Independent review and priority
+assessment are pending.
+\begin{thebibliography}{9}\footnotesize
+\bibitem{er} C. Elsholtz and A. Roth, \emph{A tower of reducible sets},
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1}.
+\bibitem{ht} Hametner and Tyrrell, \emph{Beating product constructions for
+linear equations over finite fields}, \href{https://arxiv.org/abs/2606.12194}{arXiv:2606.12194}.
+\bibitem{cube} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/ded15bbce34d1e0fbb273ed422a9941f92d165c8/lab/strict_cube}{\emph{Strict growth for non-midpoint reducible sets}} (2026).
+\bibitem{window} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/ded15bbce34d1e0fbb273ed422a9941f92d165c8/lab/period_transfer}{\emph{Window deficits and cyclic progression-free sets}} (2026).
+\bibitem{problem} T. F. Bloom (ed.), \href{https://www.erdosproblems.com/142}{\emph{Erd\H{o}s problem 142}}.
+\end{thebibliography}
+\end{document}
