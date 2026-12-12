@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A uniform gain at dilation five thirds for progression-free sets},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{A uniform gain at dilation five thirds\\for progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad \href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the largest size $r_k(n)$ of a $k$-term progression-free subset of
+$n$ consecutive integers, we prove $133r_k(n)\le132r_k(m)$ whenever
+$k\ge3$ and $3m\ge5n$. The same comparison holds at small scales and
+when $m$ is not divisible by five. The key step is that the linear
+interpolation of the integer maximum preserves both subadditivity and a
+two-interval construction. The one site saved by the integer construction
+absorbs the rounding cost. A certificate of 29 weighted inequalities
+gives the quantitative estimate. A self-contained Lean~4 proof verifies
+the interpolation argument at every positive integer denominator and
+the final comparison.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 11B75.\\
+\textbf{Keywords.} Arithmetic progressions, subadditivity, linear interpolation.
+
+\section{Introduction}
+Fix $k\ge3$ and write $r(n)=r_k(n)$. The ambient interval will be
+the integers in $[0,n)$, with $r(0)=0$. A forbidden progression consists of
+$x,x+d,\ldots,x+(k-1)d$ with positive integer $d$.
+The question in Erd\H{o}s problem~142 is to give an asymptotic formula for
+$r(n)$ \cite{ep}. We consider how much growth is forced between two
+specified finite scales.
+
+\begin{theorem}\label{target}
+Let $n,m$ be nonnegative integers. For every $k\ge3$,
+\[
+  5n\le3m \quad\Longrightarrow\quad 133r_k(n)\le132r_k(m).
+\]
+\end{theorem}
+
+The general doubling bound $160/137$ of \cite{ig} is stronger when
+$m=2n$. That argument also reaches a dilation slightly below the golden
+ratio with a very small positive gain. Our aim is an explicit intermediate
+estimate at $5/3$. It applies below the two general dilations in the
+residue argument of \cite{ud}. It does not settle convergence of the
+doubling ratio or give an asymptotic equivalent for $r_k$.
+
+\section{Preliminaries}
+Cutting an interval and restricting an optimal set gives
+$r(a+b)\le r(a)+r(b)$. Inclusion and deletion of one point give
+$0\le r(a+1)-r(a)\le1$. We recall the other integer inequality used
+in \cite{ig}. For nonnegative integers $a,b,t$ one has
+\begin{equation}\label{gl}
+  a+b+\max(a,b)\le t+1 \quad\Longrightarrow\quad r(a)+r(b)\le r(t).
+\end{equation}
+Indeed, suppose $a\ge b$ and $a>0$. Put two optimal sets in
+$[0,a)$ and $[2a-1,2a-1+b)$. A progression crossing the gap has
+step at least $a$. At least two consecutive terms would lie in the same
+interval, which is impossible for that step. The case $a=b=0$ is immediate.
+
+\section{Exact interpolation}
+Let $R$ agree with $r$ at integers and be affine between adjacent integers.
+Then $R$ is nondecreasing and $1$-Lipschitz. It suffices throughout to
+use nonnegative rational arguments.
+
+\begin{lemma}\label{both}
+For $x,y\ge0$,
+\[
+ R(x+y)\le R(x)+R(y)\le R(x+y+\max(x,y)).
+\]
+\end{lemma}
+\begin{proof}
+For each $x$ put $i=\lfloor x\rfloor$. If $r(i+1)=r(i)$, choose
+$l_x=i+1$ and $u_x=i$. If $r(i+1)=r(i)+1$, choose $l_x=i$ and
+$u_x=i+1$. These choices give
+\begin{align}
+ r(l_x)&\le R(x), &r(l_x)+x&\le R(x)+l_x,\label{lo}\\
+ R(x)&\le r(u_x), &R(x)+u_x&\le r(u_x)+x,\qquad u_x\le x+1.\label{up}
+\end{align}
+For $L=l_x+l_y$, monotonicity and the Lipschitz bound give
+\[
+ R(x+y)\le r(L)+(x+y-L)_+
+ \le r(l_x)+r(l_y)+(x+y-L)_+,
+\]
+where $z_+=\max(z,0)$. Use the first inequalities of \eqref{lo} if
+$L\ge x+y$ and the second inequalities otherwise.
+
+For the other direction set $A=u_x$, $B=u_y$,
+$z=x+y+\max(x,y)$ and
+$t=\max(0,A+B+\max(A,B)-1)$. Equation \eqref{gl} gives
+$r(A)+r(B)\le r(t)$. Also $t\le A+B+\max(x,y)$, since the two
+upper choices each overshoot by at most one. If $t\le z$, the first
+inequalities of \eqref{up} suffice. If $t>z$, then
+\begin{align*}
+ R(x)+R(y)&\le r(A)+r(B)+x+y-A-B\\
+ &\le R(z)+(t-z)+x+y-A-B\le R(z).
+\end{align*}
+This is precisely where the saved integer site in \eqref{gl} is used.
+\end{proof}
+
+\clearpage
+\section{A certificate with integer weights}
+Set $F_i=R(im/300)$ for nonnegative integer $i$.
+The following three expressions are nonpositive by Lemma~\ref{both}
+and monotonicity:
+\[
+ G(a,b)=F_a+F_b-F_{2a+b}\quad(a\ge b),\qquad
+ S(a,b)=F_{a+b}-F_a-F_b,\qquad
+ I(a,b)=F_a-F_b\quad(a\le b).
+\]
+Only the indicated ordering restriction on each type is needed.
+
+\begin{proof}[Proof of Theorem~\ref{target}]
+For each row of the table, multiply the expression of the given type
+at each listed pair by the weight in that row. Sum all terms.
+\begin{center}
+\small
+\begin{tabular}{crl}
+\toprule
+Type & Weight & Pairs $(a,b)$\\
+\midrule
+$G$ &2&$(102,96),(108,84),(111,78),(114,72),(115,70)$\\
+    &4&$(14,14),(38,38),(42,32)$\\
+    &8&$(47,24),(119,62)$\\
+    &24&$(118,64)$\\
+    &30&$(105,90),(112,76),(116,68)$\\
+\midrule
+$S$ &2&$(32,32),(72,108),(78,102),(84,96),(70,111)$\\
+    &8&$(24,38),(47,119),(14,166)$\\
+    &15&$(90,90)$\\
+    &16&$(62,118)$\\
+    &26&$(64,116)$\\
+    &30&$(68,112),(76,105)$\\
+\midrule
+$I$ &2&$(114,115)$\\
+    &32&$(180,181)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the two cuts at $181$ supply $2+30$ copies of $F_{181}$,
+which cancel the last row's negative contribution. The two copies of
+$F_{14}$ in $G(14,14)$ cancel the cut at $(14,166)$ after weighting.
+Collecting all coefficients leaves exactly
+\[
+                  133F_{180}-132F_{300}\le0.
+\]
+Now $n\le3m/5$ implies $r(n)\le F_{180}$, and $F_{300}=r(m)$.
+\end{proof}
+
+\paragraph{Scope.}
+For $n>0$ the estimate forces a strict gain even at
+$m=\lceil5n/3\rceil$. The proof establishes a feasible comparison,
+without asserting that the certificate is optimal. A linear program
+suggested the weights. The certificate is a finite integer identity,
+independent of floating-point tolerances.
+
+\clearpage
+\section{Lean 4 verification architecture}
+The accompanying standalone \texttt{Envelope.lean} uses Lean 4.35.0
+and its standard library. The initial interval primitives are adapted
+from the proof in \cite{ig}. Definitions \texttt{Free}, \texttt{Inside}
+and \texttt{Attained} specify a subset of the interval and its cardinality.
+The bounded search \texttt{best} yields the exact maximum. No scale
+comparison is assumed.
+
+For denominator $D>0$, \texttt{grid k D p} is the integer $D R(p/D)$.
+Theorems \texttt{endpoints} and \texttt{rise} prove the two choices in
+\eqref{lo}--\eqref{up} and the exact one-sided Lipschitz controls.
+Theorems \texttt{grid\_sub} and \texttt{grid\_glue} give the two sides
+of Lemma~\ref{both} at arbitrary common denominator. The universal
+theorem \texttt{certificate} adds the weighted rows for any
+natural-valued function satisfying the indicated inequalities.
+Finally \texttt{RationalGrowth.five\_thirds} applies it at $D=300$
+and clears the common factor. The replay commands are
+
+\begin{verbatim}
+lean -j1 -DwarningAsError=true Envelope.lean
+python -B check_mesh.py
+\end{verbatim}
+The Python checker independently sums coefficients and performs finite
+checks for $k=3,\ldots,7$. Lean does not read its output.
+The intrinsic identifier of the LF-encoded Lean source is
+\begin{center}
+\small\texttt{swh:1:cnt:5bf234131270b1ebfe88ade4c792e4bb359d5c17}.
+\end{center}
+
+\paragraph{Disclosure.}
+AI assistance was used for the mathematical exploration, proof,
+formalization and drafting. This is an unrefereed companion note.
+No claim to external priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{ep} T. F. Bloom, \emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{ig} A. S. Donahue, \emph{Uniform growth for progression-free
+intervals below the golden ratio}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/1e074cc720567a8f6304b9e83bd6b4cb2272246d/lab/interval_growth}{Atlas revision 1e074cc}.
+\bibitem{ud} A. S. Donahue, \emph{Uniform dilation bounds for
+progression-free sets}, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a582a1f60e68e3a707a20347ad1dcc90c844e20e/lab/uniform_doubling}{Frontier Dossier revision a582a1f}.
+\end{thebibliography}
+\end{document}

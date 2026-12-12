@@ -14,6 +14,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 51 seed points for 65 in [365] |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
 | [Adjacent ratios, #27](lab/adjacent_windows/README.md) | derived, unrefereed | [Density-one power intervals](lab/adjacent_windows/paper.pdf), [Lean reduction](lab/adjacent_windows/Windows.lean) and size-model obstruction |
+| [Five thirds](lab/five_thirds/README.md) | proof-checked, unrefereed | [Rational interpolation and a 29-row proof](lab/five_thirds/Envelope.pdf) |
 | [SP-34](lab/uniform_doubling/README.md) | proof-checked, unrefereed | [Seven scale comparisons](lab/uniform_doubling/Doubling.pdf) and the [audit of targets 8–28](lab/uniform_doubling/coverage8-28.md) |
 | [Attack 25](lab/exceptional_cutoffs/README.md) | derived, unrefereed | [Cutoff comparison paper](lab/exceptional_cutoffs/cutoffs.pdf), four finite Lean modules and [45 ratios](lab/exceptional_cutoffs/ratios.tsv) |
 | [Item 26, deletion distance](lab/entropy_distance/README.md) | proof-checked finite bound and counterexample | [Paper](lab/entropy_distance/distance.pdf) and [items 8–28 review](lab/entropy_distance/ROADMAP.md) |
@@ -40,6 +41,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Window deficits](lab/period_transfer/README.md) | proof-checked | [Cyclic transfer and two-scale separation](lab/period_transfer/PeriodTransfer.pdf) for finite periodic words. |
 | [Roadmap review, 8–28](lab/roadmap_review/ROADMAP-08-28.md) | verified | 21 scope assessments with 46 pinned Git blobs. |
 | [Cap-set constant 4a, 32 steps](lab/capacity32/README.md) | computer-assisted | [Conditional Λ > 2.22965686417](lab/capacity32/paper.pdf) using Lu’s filling result. Two exact checks and Lean synchronization. |
+| [Signed Behrend kernels](lab/behrend_signed_radius/README.md) | proof-checked | [Signed weight and spectral radius](lab/behrend_signed_radius/SignedRadius.lean), [note](lab/behrend_signed_radius/radius.pdf), [proof log](lab/behrend_signed_radius/verification.txt) |
 | [Behrend depth limit](lab/behrend_depth_limit/README.md) | paper-only | [Sharp norm](lab/behrend_depth_limit/Sharp.lean), [finite search and scope](lab/behrend_depth_limit/joint.pdf), [roadmap items 8–28](lab/behrend_depth_limit/LANES.md) · [Zenodo 1.0.0](https://doi.org/10.5281/zenodo.25120437) · [All versions](https://doi.org/10.5281/zenodo.25120436) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:5101d9a75e8ce2205771a68d7677f40cbfd284d8/) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | [Fixed-cut enclosure](lab/behrend_depth5/COMPARISON.md) from 0.560302983300 to 0.560302983399, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |

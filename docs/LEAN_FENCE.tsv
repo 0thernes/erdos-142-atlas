@@ -678,6 +678,7 @@ lab/behrend_depth_limit/Rows.lean	-	-	no	7	0	0	no	no
 lab/behrend_depth_limit/Sharp.lean	-	-	no	4	0	0	no	no
 lab/behrend_depth_limit/Total.lean	-	-	no	5	0	0	no	no
 lab/behrend_depth_limit/Upper.lean	-	-	no	6	0	0	no	no
+lab/behrend_signed_radius/SignedRadius.lean	-	-	yes	54	0	0	no	no
 lab/comb042_replay/ReturnCone.lean	-	-	no	5	0	0	no	no
 lab/comb042_replay/WalkRankings.lean	-	-	no	7	0	0	no	no
 lab/dflow17/DFlow17.lean	-	-	no	13	0	0	no	no
@@ -742,6 +743,7 @@ lab/fibre_growth/Box.lean	-	-	yes	3	0	0	no	no
 lab/fibre_growth/CubeBounds.lean	-	-	no	2	0	0	no	no
 lab/fibre_growth/Exact.lean	-	-	no	7	0	0	no	no
 lab/fibre_growth/MissingFibre.lean	-	-	no	2	0	0	no	no
+lab/five_thirds/Envelope.lean	-	-	no	21	0	0	no	no
 lab/h5_five/Chart5.lean	-	-	no	6	0	0	no	no
 lab/h5_five/Pencil54.lean	-	-	no	11	0	0	no	no
 lab/h5_five/Witness70.lean	-	-	no	3	0	0	no	no
@@ -858,6 +860,7 @@ lab/stride_centers/Stride.lean	-	-	no	5	0	0	no	no
 lab/stride_centers/Variance.lean	-	-	no	19	0	0	no	no
 lab/stride_centers/Variation.lean	-	-	no	6	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
+lab/uniform_variation/UniformVariation.lean	-	-	no	85	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no
 opus-dossier/lean/Opus142Bridge.lean	-	-	yes	16	0	0	no	no
 opus-dossier/lean/Opus142Vacuity.lean	-	-	yes	12	0	0	no	no
