@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={One-sided interpolation for a two-state progression-free construction},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{One-sided interpolation for a two-state\\progression-free construction}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed positive witness of Pokulevskii in the two-state construction
+of Deldor14 we bound the excess of a bilinear interpolant over an integral
+operator. Keeping the signs of the endpoint slopes reduces a uniform
+allowance from twenty to two. Exact rational integration at all
+$4\,227\,201$ nodes gives a subeigenvalue of $0.58050964981133$.
+Under the geometric transfer this yields a base-two leading coefficient
+below $2.505367111909$ for the logarithmic deficit of progression-free
+sets. We separate the computer-assisted comparison, its analytic
+interpretation and the finite arithmetic checked in Lean.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 65D05, 68V15.
+
+\section{Introduction}
+Let $r_3(N)$ be the maximum cardinality of a subset of $\{1,\ldots,N\}$
+without a nonconstant three-term arithmetic progression. Write
+\[
+ C_{4c}=\limsup_{N\to\infty}
+ \frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}}.
+\]
+An upper bound on this number supplies a lower bound on $r_3$.
+We examine the fixed displacement and witness in \cite{P}, built on
+the reflected two-state construction of \cite{D}. The published checker
+rounds intervals inward, takes integer parts of two integrals and reserves
+twenty units for interpolation. Its minimum remaining margin is four
+for $\lambda_0=58050963/10^8$. As $f\le10^{10}$ this alone permits
+$\lambda_0+4/10^{10}$. We give a more precise calculation. The geometry,
+parameters and grid values are unchanged.
+
+\begin{theorem}\label{main}
+For the witness and operator below, $Tf\ge\lambda_* f$ on the full state
+rectangle, where $\lambda_*=58050964981133/10^{14}$.
+The finite part of this statement uses the exact computation described
+in Section~\ref{proof}.
+\end{theorem}
+Neither optimality for this witness nor a determination of the
+asymptotic equivalent asked for in Erd\H{o}s problem 142 follows.
+
+\section{Preliminaries}
+Use coordinates $(s,t)$ on $I\times J=[-3/8,5/8]\times[-5/4,3/4]$.
+Write $n=32768$, $m=128$. The grid points are $s_i=-3/8+i/n$,
+$t_j=-5/4+2j/m$ with both boundaries included. The function $f$ is the
+bilinear interpolant of the positive integers in \cite{P}, with $i$
+varying fastest. The digest and regeneration procedure are in the
+companion README. Set
+\[
+ a=\tfrac{336557}{500000},\quad k=\tfrac{4679}{16384},\quad
+ r=k+1/256,\quad g=a(1/(2k)-2).
+\]
+We also use
+\[
+ (e,h,c,d)=10^{-6}(-1711,1723,916,-26).
+\]
+Define the continuous piecewise bilinear function
+\[
+ v=\begin{cases}
+ gs+et&s\le1/4,\\
+ (g+2a)s-a/2+et&1/4\le s\le k,\\
+ et+256(s-k)(ht+cr+d)&k\le s\le r,\\
+ (e+h)t+cs+d&s\ge r.
+ \end{cases}
+\]
+Let $A=v-a/3$, $B=A+2a(1/2+\min(0,s))$, $D=-2A$ and
+$E=D-4a\max(0,\min(1/4,s))$. Thus
+\[
+ Tf(s,t)=\frac{1}{2a}\int_A^B f(z,s)\,dz+
+          \frac{1}{4a}\int_E^D f(z,-2s)\,dz .
+\]
+The endpoints lie in $I$ in their stated order, with $s,-2s\in J$.
+It suffices to check the corners of the five strips cut by
+$0,1/4,k,r$, as all the inequalities are multi-affine there.
+All cuts are grid lines. The child row indices $56+i/512$ and
+$128-2i/512$ cross integer knots only at integer $i$.
+
+\section{Formal proof of the operator inequality}\label{proof}
+Let $\mathcal I$ denote bilinear interpolation from grid values.
+We need only an upper bound on $\mathcal I Tf-Tf$.
+On a segment of length $\ell$, if $H'$ is absolutely continuous
+and $H''\le M$ almost everywhere, with $M\ge0$, the chord exceeds
+$H$ by at most $M\ell^2/8$. Indeed $H(x)-Mx^2/2$ is concave.
+Interpolating successively in the two coordinates and using positive
+weights of sum one bounds the excess by
+\begin{equation}\label{err}
+ M_s/(8n^2)+M_t/(2m^2).
+\end{equation}
+
+For a term $\int_X^Y f(z,u)\,dz$ and one coordinate $w$ restricted to
+a cell, $X,Y,u$ are affine in $w$ and $u$ stays in a single child
+strip. The second derivative within each smooth piece is
+\[
+ f_s(Y,u)Y_w^2-f_s(X,u)X_w^2+
+ 2u_w\{f_t(Y,u)Y_w-f_t(X,u)X_w\}.
+\]
+The primitive is continuously differentiable in each endpoint
+and affine in $u$ on that strip. Consequently the first derivative
+is continuous across interior endpoint crossings and piecewise
+Lipschitz. Terms with constant endpoints have zero corresponding
+velocity. These facts justify the chord bound at all grid cells,
+including those meeting a knot.
+
+\begin{lemma}
+The pinned grid satisfies $\mathcal I Tf-Tf\le2$.
+\end{lemma}
+\begin{proof}
+The scan in \texttt{curvature.py} gives
+$L_s=15832645632$, $L_t=15441088$ for the coordinate Lipschitz
+constants of $f$. Write $P=11\cdot10^9$, $Q=14\cdot10^9$,
+$R=13\cdot10^7$. The horizontal slopes are at least $-R$
+everywhere and at least $P$ on $z\le0$. They are nonpositive
+on $z\ge r$, and at least $Q$ over the range of $A$ for $s\le0$.
+The scan includes every intersected open horizontal cell at every
+row. Convex interpolation gives the same bounds between rows.
+
+For $s\le0$ the second integral vanishes identically. We may use
+\[
+ M_s=\frac{L_s(g+2a)^2-Qg^2}{2a}
+       +\frac{(|g|+|g+2a|)L_t}{a},\qquad
+ M_t=\frac{(L_s-Q)e^2}{2a}.
+\]
+Expression~\eqref{err} is less than $1.994$.
+For $0\le s\le1/4$ the corner checks give $A\le0$ and $B,D\ge r$.
+The only potentially positive endpoint square in the $s$ estimate
+comes from $E$. For $t$ the negative contribution at $A$ dominates
+the possible positive one at $E$ since $P>2R$. We may take
+\[
+ M_t=0,\qquad M_s=R(-2g-4a)^2/(4a)+\tfrac92 L_t.
+\]
+Here the cross coefficient is bounded by
+$(2|g|+|-2g-4a|+|-2g|)/a<9/2$.
+The resulting error is below $0.04$.
+
+For $s\ge1/4$ both lower endpoints are nonpositive and both upper
+endpoints are at least $r$. The four endpoint velocities in the order
+$A,B,E,D$ are $(x,x,-2x,-2x)$ with $x=v_w$. We can take $M_t=0$.
+For $s$ the signed estimate is at most
+\[
+ -\frac{3P}{2a}|x|^2+\frac{6L_t}{a}|x|
+ \le \frac{6L_t^2}{aP}.
+\]
+This gives an error below $0.000023$ throughout the last three strips.
+The estimate uses the maximum of a quadratic over all velocities,
+including interior velocities of the bilinear transition.
+\end{proof}
+
+\paragraph{Exact nodal integration.}
+The independent program \texttt{nodes.py} scales the four endpoints in
+grid coordinates by one common denominator, obtained from the rational
+corner values on each strip. For any child row let $F_i$ be its
+vertically interpolated samples and put $P_i=\sum_{h<i}(F_h+F_{h+1})$.
+The integral from the left edge to grid coordinate $i+u$,
+$0\le u<1$, is
+\[
+ \{P_i+2uF_i+u^2(F_{i+1}-F_i)\}/(2n).
+\]
+At the final boundary only $P_n$ is needed. This formula follows by
+integrating the linear segment. All comparisons use integer products.
+The minimum of $(Tf-2)/f$ over the entire grid occurs at $(i,j)=(17,104)$,
+where $f=1177566160$. Its value is
+\[
+ \frac{21126102518946441709969147735519403}
+      {36392336502610193142178119680000000}>\lambda_*.
+\]
+The scan provides the minimum comparison as a computational input.
+By positivity of interpolation and $\mathcal I f=f$, we obtain
+$Tf\ge\mathcal I Tf-2\ge\lambda_* f$. This proves Theorem~\ref{main}.
+
+\section{What the transfer requires}
+We give the implication explicitly to isolate the geometric premise
+from the new calculation.
+\begin{corollary}
+Assume the fixed-depth, trimmed blocks of \cite{D,P} of volume
+$\mu$ admit a bounded measurable potential $0\le H\le M$ and
+integer $q>0$ with
+\[
+ H(X)+H(Z)-2H(Y)\ \ge\ \sum_{i=1}^{d}\|q(X_i-Z_i)\|_{\mathbb T}^2
+\]
+on each modular progression in the block. Assume their volumes tend
+to $(T^{d-1}\mathbf{1})(0,0)/3$ as the trim tends to zero.
+Then $C_{4c}\le\sqrt{8\log_2(1/\lambda_*)}<2.505367111909$.
+\end{corollary}
+\begin{proof}
+Fix depth and trim, take $b$ independent copies of the block and
+write $D'=bd$. For independent Haar vectors $\theta,\alpha$ on
+$\mathbb T^{D'}$ map $j$ to $j\theta+\alpha$.
+Images of distinct endpoints are independent Haar since their
+integer linear map is surjective. Bin the summed potential in
+intervals of width $\eta=N^{-2/D'}/32$. A progression in a bin
+has all endpoint distances after multiplication by $q$ at most
+$\sqrt{2\eta}$. Conditional on the first endpoint, the multiplied
+difference is uniform. Thus the expected number of nonconstant integer progressions in bins
+is at most $N^2\mu^b(2\sqrt{2\eta})^{D'}=N\mu^b2^{-D'}$,
+while the expected population is $N\mu^b$. Delete one point per
+surviving progression and take a largest bin. This gives
+\[
+ r_3(N)\ge\frac{N\mu^b}{2(2+32bM N^{2/D'})}.
+\]
+Choosing $b\sim\sqrt{2\log_2 N/(d\log_2(1/\mu))}$ gives the
+coefficient $\sqrt{8\log_2(1/\mu)/d}$. First let $N$ tend to infinity,
+then remove the trim at fixed depth. By positivity the limiting
+volume is at least $\lambda_*^{d-1}f(0,0)/(3\max f)$.
+Now let $d$ tend to infinity. No uniformity of $M$ or $q$ in $d$
+is used.
+\end{proof}
+For the numerical bound take $z=(x-1)/(x+1)$, $x>1$. Integrating
+the geometric series for $2/(1-z^2)$ gives
+\[
+ S=2\sum_{j=0}^{13}\frac{z^{2j+1}}{2j+1}
+ <\log x\le S+\frac{2z^{29}}{29(1-z^2)}.
+\]
+Use the upper endpoint for $x=1/\lambda_*$ and the lower endpoint
+for $x=2$. The corresponding natural-log coefficient is below
+$2.085854941663$. No logarithmic prefactor is inferred.
+
+\section{Lean 4 verification architecture}
+The companion \texttt{Margin.lean} uses the standard library.
+\texttt{raiseAll} and \texttt{tight} check the four-unit
+improvement and its limitation given just the two scalar bounds.
+\texttt{signedNode} handles the reduced allowance with the old floors.
+\texttt{fromMinimum}, \texttt{exactNode} and \texttt{minimumAt}
+check the cross multiplications for the improved test and the
+reported extremal node. \texttt{decimal} verifies the explicit
+rational series comparisons by kernel reduction.
+The witness scan, calculus, logarithmic tail proof and geometric
+transfer lie outside the kernel proof. The accompanying audit
+records the geometry checks separately. This is a computer-assisted
+note prepared with AI assistance. External review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{D} Deldor14, \emph{Two-state window and displacement},
+\href{https://github.com/Deldor14/open-math-agents/tree/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window}{repository revision \texttt{901dc30a}}, 2026.
+\bibitem{P} D. Pokulevskii (555tery), \emph{Improved Behrend-type
+constant for three-term arithmetic progressions},
+\href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{proof and witness at revision \texttt{091d255a}}, 2026.
+\bibitem{E} T. F. Bloom, \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/142}{problem 142}.
+\end{thebibliography}
+\end{document}
