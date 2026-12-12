@@ -1,0 +1,9 @@
+Sharp induced hosts: k=3..64, three exact biases per k
+Mixed rank on four vertices: 16384
+k n r I best_matching_count witness_mask hosts_with_overlap
+3 16 8 4151 256 0x361b 55953
+4 16 10 22601 1920 0xd3b7 27950
+5 16 13 45132 8192 0xbdef 11554
+6 16 13 56163 16128 0xf7bf 4155
+Induced interval hosts: 524280 partition checks: 1048560
+Archived log2(I_3(60))/19: 1.77421706

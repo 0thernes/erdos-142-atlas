@@ -1,0 +1,326 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{r_k(N)}
+\newcommand{\B}{\overline r_{k,x}(N)}
+\newcommand{\lgc}{\log_2}
+\setlength{\emergencystretch}{2em}
+\title{A sharp overlap penalty for counting\\progression-free subsets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{Erd\H os \#142 Atlas collaboration, item 26 \(\cdot\) 11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A vertex-cover inequality of Yang bounds the number of independent sets in a
+hypergraph of rank at most \(k\). We refine it by charging for vertex-disjoint
+pairs of intersecting edges. The factor is sharp even for induced arithmetic
+progression hypergraphs, at every inclusion probability. At \(k=3\) each
+packed pair costs a further factor \(46/49\) in the uniform count.
+Consequently a host close to equality becomes a matching and isolated
+vertices after few deletions. We combine this estimate with Yang's prime
+average to isolate a degree-one alternative for the counting problem.
+A separate partition bound locates progression differences in bounded-degree
+hosts under a smoothness hypothesis. The all-length counting problem and the
+extremal asymptotic in Erd\H os \#142 remain open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 05C65, 11B25, 05A16, 05D40.\par
+\smallskip
+\noindent\textit{Status.} AI-assisted working paper. Independent mathematical
+review and priority verification are outstanding.
+
+\section{The counting question}
+Use \([N]=\{0,\ldots,N-1\}\). For fixed \(k\ge3\), let \(\HH(U)\)
+have vertex set \(U\subseteq[N]\) and all progressions of length \(k\)
+and positive difference in \(U\) as edges. Write \(I(U)\) for the number
+of its independent sets, including the empty set, and \(\alpha(U)\) for
+their maximum size. Put \(H(U)=\lgc I(U)\), \(H_N=H([N])\), and
+\(R=\R=\alpha([N])\). The Cameron--Erd\H os counting question asks if
+\(H_N=R+o(R)\) along all integers. The lower bound \(H_N\ge R\) comes
+from taking subsets of one extremal set.
+
+Morris, Ortega and Ru\'e \cite{MOR} obtain \(H_N=O_k(R)\) at every length
+and the sharp exponent on an infinite sequence for \(k\ge5\).
+Pollard and OpenAI Codex \cite{P} give a logarithmic mean bound and
+sharpness on a set of logarithmic density one. Yang states a common-set
+version in Theorem 5.2 of \cite{Y}, with a proof in the separate manuscript
+\cite{YA}, Theorem 1.1 and Corollary 1.2. In particular the common set can
+be chosen independently of fixed \(k\). Logarithmic density one still
+allows infinitely many exceptional lengths. Our starting point is
+Lemma 5.1 of \cite{YA}, followed by its Propositions 5.2 and 5.3.
+
+\section{A finite stability inequality}
+Let \(\HH\) be a finite hypergraph with nonempty edges of size at most
+\(k\), with \(k\ge2\). A vertex cover meets every edge. Its smallest
+possible size is \(\tau=|V|-\alpha\), by complementation. An admissible
+support is either a single edge of size less than \(k\), or the union of
+two distinct intersecting edges of size \(k\). Let \(\nu\) be the largest
+number of pairwise vertex-disjoint admissible supports. Edges between
+different supports are allowed. In a \(k\)-uniform hypergraph, \(\nu=0\)
+means that the edges are pairwise disjoint.
+
+\begin{theorem}\label{th:penalty}
+Include each vertex independently with probability \(0<z<1\) to form \(S\).
+Write
+\[
+ p=1-z^k,\qquad
+ \gamma=1-\frac{z^k(1-z)(1-z^{k-1})}{p^2}.
+\]
+Then
+\[
+ \PP(S\text{ is independent in }\HH)\ \le\ p^\tau\gamma^\nu .
+\]
+Here \(0<\gamma<1\). The coefficient \(\gamma\) cannot be decreased, even
+on induced \(k\)-term progression hypergraphs for \(k\ge3\).
+\end{theorem}
+
+\begin{proof}
+Fix a packing and induct on the number of vertices. With no edges the
+claim is immediate. In any branch of the argument, discard edges hit by
+an observed absent vertex and remove observed present vertices from the
+remaining edges. An empty residual edge gives conditional probability
+zero. Otherwise a residual cover, together with the \(j\) observed absent
+vertices, covers the original family. The residual cover number is at
+least \(\tau-j\). Even when this exponent is negative, \(p^{\tau-j}\)
+is a valid upper estimate for the cover factor. Uninspected vertices keep
+their product law. All supports disjoint from the probed vertices survive.
+Keep redundant residual edges so that no designated support is lost.
+
+With no packed supports, probe any edge until the first absence.
+The probability of reaching an absence is at most \(p\), and exactly
+one absence is then used. This gives the cover bound by induction.
+For a packed short edge the same argument gives a multiplier at most
+\((1-z^{k-1})/p\) in addition to \(p^\tau\gamma^{\nu-1}\).
+This multiplier is at most \(\gamma\), since
+\(z(1-z^{k-1})\le p\).
+
+For a packed pair \(e,f\), write \(s=|e\cap f|\), so \(1\le s<k\).
+Probe the shared vertices until the first absence. With probability
+\(1-z^s\) this uses one absence. If they are all present, probe each
+of the two disjoint differences until its first absence. Both must
+have an absence, with joint probability \(z^s(1-z^{k-s})^2\) including
+the shared observations. Apply induction separately to every stopping
+pattern. Dividing by \(p^\tau\gamma^{\nu-1}\), the contribution is at most
+\begin{align*}
+ \gamma_s
+ &=\frac{1-z^s}{p}+\frac{z^s(1-z^{k-s})^2}{p^2}\\
+ &=1-\frac{z^k(1-z^s)(1-z^{k-s})}{p^2}\ \le\ \gamma .
+\end{align*}
+Indeed the difference of the products
+\((1-z^s)(1-z^{k-s})-(1-z)(1-z^{k-1})\)
+equals \(z(1-z^{s-1})(1-z^{k-s-1})\ge0\).
+The expression for \(\gamma_1\) also proves positivity.
+The next construction proves sharpness.
+\end{proof}
+
+\begin{proposition}\label{prop:sharp}
+For \(k\ge3\), equality occurs with \(\tau=2,\nu=1\) on
+\[
+ U_k=\{0,1,\ldots,k\}\ \cup\ \{2k,3k,\ldots,(k-1)k\}.
+\]
+Disjoint copies can be realized as an induced progression host with any
+prescribed positive packing number.
+\end{proposition}
+\begin{proof}
+The only edges are the two unit-step edges and the edge with step \(k\).
+A larger step cannot fit. For \(2\le d<k\) at most one term exceeds \(k\),
+since two consecutive terms there would both be multiples of \(k\).
+Thus \((k-2)d\le k\), impossible for \(k\ge5\).
+At \(k=4\) the only candidate is \(0,2,4,6\), which fails.
+At \(k=3\) neither \(0,2,4\) nor \(1,3,5\) fits.
+The three edges intersect pairwise without a common vertex, and
+\(\{0,k\}\) is a cover. If the \(k-1\) points \(1,\ldots,k-1\)
+are all present, both endpoints must be absent. Otherwise only the
+step-\(k\) constraint matters. The resulting probability is
+\[
+ (1-z^{k-1})p+z^{k-1}(1-z)^2=p^2\gamma .
+\]
+To place \(m\) copies, take high digits \(1,2,4,\ldots,2^{m-1}\)
+in base \(B>2k(k-1)\), with low digits in \(U_k\).
+Each consecutive triple of a progression has low-digit second difference
+of absolute value less than \(B\), divisible by \(B\). Hence both digit
+sequences are progressions. The high digits contain no nonconstant
+three-term progression, since a sum of distinct powers of two cannot be
+a power of two. Thus every edge stays inside a copy. Counts multiply,
+and both parameters add.
+\end{proof}
+
+\section{An all-length comparison}
+From now on set \(z=1/2\), \(\kappa=-\lgc p\), \(\delta=-\lgc\gamma\),
+and \(L=\lgc(2^{2k-1}-2^k+1)\).
+For \(U\subseteq[N]\), abbreviate \(\nu(\HH(U))\) to \(\nu(U)\).
+Let \(H_D(N)\) be the maximum \(H(U)\) over hosts with maximum
+progression degree at most \(D\). In particular \(H_1(N)\) optimizes
+over matchings with possible isolated vertices. Define \(B(v)=(1-\kappa)v+\kappa R\).
+
+\begin{corollary}\label{cor:inter}
+For every \(U\subseteq[N]\) of size \(v\),
+\[
+ H(U)\le \min\{B(v)-\delta\nu(U),\ H_1(N)+L\nu(U)\}
+ \le \frac{L B(v)+\delta H_1(N)}{L+\delta}.
+\]
+In particular a deficit of at most \(a\) bits from \(B(v)\) permits
+deletion of at most \((2k-1)a/\delta\) vertices to obtain a matching
+and isolated vertices.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:penalty} gives \(H(U)\le v-\kappa(v-\alpha(U))-\delta\nu(U)\),
+and \(\alpha(U)\le R\). Remove all supports of a maximum packing.
+The remaining induced host has no intersecting pair. On a support
+of overlap \(s\), the two forbidden edges alone allow
+\(2^{2k-s}-2\cdot 2^{k-s}+1\le 2^L\) restrictions by inclusion-exclusion.
+Ignoring the other edges gives the second estimate. Take the convex
+combination cancelling \(\nu(U)\).
+\end{proof}
+
+For primes \(q\le x\), set \(\vartheta(x)=\sum_{q\le x}\ln q\) and
+\[
+ \B=\frac{\sum_{q\le x}(\ln q)\,q\, r_k(\lceil N/q\rceil)}{\vartheta(x)} .
+\]
+Every term being averaged is at least \(R\), by residue partitioning.
+
+\begin{theorem}\label{th:transfer}
+Using the container and prime estimates of \cite{YA}, for any
+\(x=x(N)\) with \(x/\ln N\to\infty\), one has
+\[
+ H_N-R\le
+ \frac{L}{L+\delta}(1-\kappa)(\B-R)
+ +\frac{\delta}{L+\delta}(H_1(N)-R)+o(R).
+\]
+The minimum with the original bound \((1-\kappa)(\B-R)+o(R)\)
+may be taken. Also \(H_1(N)-R\le (1-\kappa)R/(k-1)\).
+\end{theorem}
+\begin{proof}
+For clarity, the input is the cover of the independent sets of \([N]\)
+by containers \(C\) from Proposition 2.4 and Lemma 3.1 of \cite{YA}.
+In that notation, for large \(K\) the logarithm of the number of containers
+is \(O_k(R\log K/K^3)\), and each satisfies
+\[
+ |C|\le\B+O_k(R K^{a+1}\ln N/\vartheta(x)),
+\]
+where \(a\) denotes the fixed exponent called \(q\) in that proposition.
+By the Chebyshev estimate \(\vartheta(x)\asymp x\), choose
+\(K=(\vartheta(x)/\ln N)^{1/(2(a+1))}\). Both errors are \(o(R)\).
+Apply Corollary~\ref{cor:inter} to a container maximizing \(H(C)\)
+and add the logarithm of the number of containers. Dropping the penalty
+instead recovers Proposition 5.2 of \cite{YA}.
+Finally, for a matching with \(m\) edges and \(b\) isolates,
+\(\alpha=(k-1)m+b\le R\) and \(H=\alpha+(1-\kappa)m\).
+\end{proof}
+
+Thus if the prime-average excess has positive order \(R\) and Yang's
+bound is attained up to \(o(R)\), then \(H_1(N)\ge H_N-o(R)\).
+The maximizing container has \(\nu=o(R)\) and \(\alpha=R-o(R)\)
+by the two nonnegative deficits in the proof. This is a necessary
+condition for saturation of that bound. A smaller positive entropy gap
+would still disprove the all-length conjecture. The sharp examples in
+Proposition~\ref{prop:sharp} do not establish such a gap.
+
+\section{A second test via partitions}
+Here is a different restriction that uses actual progression differences.
+Let \(U\) have maximum degree at most \(D\ge1\). For any partition
+\(U=\bigsqcup_i U_i\), let \(c\) count the edges meeting several parts.
+Then
+\begin{equation}\label{eq:cut}
+ H(U)\le\sum_i H(U_i)-c\,b_{k,D},\qquad
+ b_{k,D}=-\lgc(1-2^{-kD})>0 .
+\end{equation}
+Start with only internal edges and impose the crossing edges in any order.
+When inserting \(e\), choose one point of \(f\setminus e\) for every
+earlier edge \(f\) meeting \(e\). Such a point exists by uniformity.
+Together with \(e\) the chosen points form \(W\) of size at most
+\(k+k(D-1)=kD\). From each currently independent set produce one
+containing \(e\) by clearing \(W\) and inserting \(e\).
+All earlier constraints are respected, and the original bits on \(W\)
+recover the input. At least a fraction \(2^{-kD}\) is therefore lost.
+Multiplying the costs proves \eqref{eq:cut}.
+
+\begin{proposition}\label{prop:loc}
+Fix \(D\). Set \(C_D=\limsup_N H_D(N)/r_k(N)\).
+Take \(N_j\to\infty\) attaining this limsup and maximizing hosts \(U_j\).
+Suppose along these lengths, for each fixed \(q\ge2\),
+\[
+ q\,r_k(\lceil N_j/q\rceil)/r_k(N_j)\ \longrightarrow\ 1 .
+\]
+After deleting \(o(r_k(N_j))\) vertices, there are integers \(Q_j\to\infty\)
+such that each remaining edge has difference divisible by
+\(\operatorname{lcm}(1,\ldots,Q_j)\) and span at most
+\(\lceil N_j/Q_j\rceil-1\). The normalized entropy still tends to \(C_D\).
+\end{proposition}
+\begin{proof}
+Finiteness follows from \cite{MOR}. For fixed \(q\), use either residue
+classes modulo \(q\) or \(q\) consecutive balanced intervals. Each induced
+part embeds affinely in \([\lceil N_j/q\rceil]\), with degree at most \(D\).
+The sum in \eqref{eq:cut} is at most
+\(q H_D(\lceil N_j/q\rceil)\le(C_D+o(1))r_k(N_j)\) by hypothesis and
+the definition of limsup. Hence each cut loses only \(o(r_k(N_j))\)
+edges. For any fixed \(Q\) take all residue cuts through \(Q\) and the
+balanced interval cut into \(Q\) parts. Delete one vertex from each
+crossing edge in their union. For each integer \(Q\ge2\), choose an
+increasing threshold \(j_Q\) after which the deletion count is at most
+\(r_k(N_j)/Q\). Use \(Q_j=Q\) from \(j_Q\) until \(j_{Q+1}-1\).
+The surviving edges satisfy both restrictions. Deleting \(t\) vertices
+costs at most \(t\) bits by restriction.
+\end{proof}
+
+By Proposition 5.3 of \cite{YA}, failure of all-length sharpness implies
+\(C_D>1\) for some fixed \(D\). Along a maximizing sequence either a
+fixed \(q\) has a positive limsup density jump or
+Proposition~\ref{prop:loc} applies. The elementary inequality
+\(q\,r_k(\lceil N/q\rceil)\ge R\) makes these alternatives exhaustive.
+Neither alternative has been excluded.
+
+\section{Verification architecture and scope}
+The accompanying Lean files use finite sets in Lean 4.35.0 and Mathlib.
+\texttt{Crossing.lean} proves the integer counting inequality for adding a
+family of constraints under explicit neighbourhood certificates.
+\texttt{Cover.lean} verifies the unweighted rank bound underlying
+Yang's Lemma 5.1. In \texttt{Stability.lean}, the theorem
+\texttt{packed\_independent\_bound} proves the uniform bound for a
+certificate of disjoint intersecting pairs. It uses the rational
+inequality in \texttt{Scalar.lean}. Short edges may occur as extra
+constraints, but the certificate counts only pairs of full-size edges.
+The biased-measure proof, the arithmetic
+construction for general \(k\), the analytic inputs and limiting arguments
+are mathematical arguments in this manuscript.
+
+The Python verifier uses integer and rational arithmetic for inequalities.
+It enumerates all 16,384 rank-at-most-three hypergraphs on four labelled
+vertices with no empty edge, and all 524,280 induced interval hosts for
+\(1\le N\le16\), \(3\le k\le6\). It tests two partitions per host,
+compares small counts with direct enumeration and checks the sharp example
+through \(k=64\) at three biases. At \(N=16,k=3\) the maximum induced
+matching-host count is 256 while the full count is 4,151. These finite
+computations test the formulas and their implementation.
+
+\paragraph{Contributions.}
+This working draft was produced in the collaborative Erd\H os \#142 Atlas
+project directed by Alexander Stephen Donahue. OpenAI Codex and collaborating
+agents developed, tested and wrote the arguments and the formal checks.
+The vertex-cover bound, container input, prime average and bounded-degree
+reduction are due to Yang. No priority or peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{MOR} P. Morris, M. Ortega and J. Ru\'e,
+\emph{Counting subsets of integers free of arithmetic configurations},
+2026, \href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746}.
+\bibitem{P} J. Pollard and OpenAI Codex,
+\emph{Counting progression-free subsets at almost every logarithmic scale},
+27 November 2026, \href{https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d}{Diderot manuscript}.
+\bibitem{Y} T. Yang, \emph{Hypergraph containers with deferred constraints},
+2026, \href{https://arxiv.org/abs/2611.39808v1}{arXiv:2611.39808v1}, Section 5.2.
+\bibitem{YA} T. Yang, \emph{Hypergraph containers with deferred constraints:
+counting sets without arithmetic progressions},
+\href{https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf}{author's separate manuscript}, Sections 1--5.
+\end{thebibliography}
+\end{document}

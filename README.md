@@ -20,6 +20,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
 
+**Item 26 · Overlapping progressions, 11 December 2026.** For triples, each vertex-disjoint pair of overlapping progressions in a packing multiplies the cover bound by 46/49. The [paper](lab/entropy_e1/crossing.pdf) gives equality examples for every fixed k ≥ 3. [Lean and exact tests](lab/entropy_e1/README.md) check the finite counting argument. The all-length ratio and Erdős #142 remain open.
+
 **Roadmap 28 · Doubling losses.** The [countermodel and three-scale test](lab/angle28/README.md) separate a leading constant from a relative formula. Lean verifies the full interval of limiting log losses for the rounded model and an exact local criterion under uniform growth. The [paper](lab/angle28/Doubling.pdf) gives a separate Fekete counterexample. The local inequality for `r_k` remains open.
 
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)

@@ -12,6 +12,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
 | [Adjacent ratios, #27](lab/adjacent_windows/README.md) | derived, unrefereed | [Density-one power intervals](lab/adjacent_windows/paper.pdf), [Lean reduction](lab/adjacent_windows/Windows.lean) and size-model obstruction |
 | [Attack 25](lab/exceptional_cutoffs/README.md) | derived, unrefereed | [Cutoff comparison paper](lab/exceptional_cutoffs/cutoffs.pdf), four finite Lean modules and [45 ratios](lab/exceptional_cutoffs/ratios.tsv) |
+| [Item 26, sharp overlap penalty](lab/entropy_e1/README.md) | finite Lean proof, paper-only transfer | [Manuscript](lab/entropy_e1/crossing.pdf), exact equality examples and the degree-one test for E1 |
 | [Random hosts and SP-42](lab/entropy_transfer/README.md) | derived, unrefereed | [Working paper](lab/entropy_transfer/random-hosts.pdf), finite Lean proofs and [nearest-dimension comparison](lab/nearest_dimension/README.md) |
 | [Item 12, Fourier mixtures](lab/lasserre_fourier/README.md) | paper-only | [All-order Lasserre lower bound draft](lab/lasserre_fourier/FourierLasserre.pdf), finite replay and partial Lean verification |
 | [Interval Lasserre at 17](lab/interval_l2_13/README.md) | computer-assisted | Exact value 8, optimal 42-simplex, and [limits on the interval density](lab/interval_l2_13/interval.pdf) from 384/2687 to below 0.27624251 |
@@ -20,7 +21,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [P11 staircase and digit lifts](lab/p11_staircase/README.md) | computer-assisted | [Five-term bound](lab/p11_staircase/paper.pdf), four-term obstruction, exact window certificates and 686 finite cases |
 | [Problem 22, coefficient shape](lab/interval_shape/README.md) | computer-assisted, paper-only | [Complete rows through 80](lab/interval_shape/summary.csv), [theory](lab/interval_shape/shape.pdf), four Lean files and [companion findings](lab/interval_shape/FINDINGS.tsv) |
 | [Cap-set constant 4a, 32 steps](lab/capacity32/README.md) | computer-assisted | [Conditional Λ > 2.22965686417](lab/capacity32/paper.pdf) using Lu’s filling result. Two exact checks and Lean synchronization. |
-| [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | Exact profile at λ = 0.5603029833, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
+| [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | [Fixed-cut enclosure](lab/behrend_depth5/COMPARISON.md) from 0.560302983300 to 0.560302983399, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
 | `VERSION` | 0.23.0 | single version source |
 | `CHANGELOG.md` | v0.23.0 | history |

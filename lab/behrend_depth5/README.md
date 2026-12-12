@@ -10,10 +10,10 @@ The [4c table](https://teorth.github.io/optimizationproblems/constants/4c.html) 
 | --- | ---: | ---: | --- |
 | [Alexander LaVerdi](https://github.com/alexanderlvdi/baku-verified-results/blob/c46e51b3626e2715a30a9e473239b3e1e921883b/17-behrend-apex-notch-25857/PROOF_COMPLETE.md), depth two | 0.56029258 | 2.5857265253 | reported, provisional |
 | [Reid Ryo Kawane v4](https://doi.org/10.5281/zenodo.25081227), depth four | 0.56030279 | 2.5856858564 | reported, provisional, [outside review](https://www.erdosproblemaday.com/submission/rcdd3p) |
-| Parallel 0thernes depth-six calculation, as observed on 11 December | 0.560302983 | 2.5856850876 | reported, separate certificate |
+| [Parallel 0thernes six-stage refinement](https://github.com/0thernes/erdos-142-atlas/tree/43d018d21d7704491c9089362ff3cfeacf595e7e/lab/behrend_4c) | 0.5603029834 | 2.585685086003 | computer-assisted for the operator, conditional for integers |
 | **This five-stage profile** | **0.5603029833** | **2.585685086402** | computer-assisted for the operator, conditional for integers |
 
-The exact gain over Kawane's published rate is 1933 units of 10⁻¹⁰. The gain over the parallel certificate is three of those units. No claim is made about priority or the true spectral radius of the other profiles.
+The exact gain over Kawane's published rate is 1933 units of 10⁻¹⁰. The [two-sided comparison](COMPARISON.md) places the growth rate of these particular five-stage cuts between 0.560302983300 and 0.560302983399. The team's refined six-stage lower witness exceeds the latter by at least 10⁻¹². This updates the earlier comparison to the coarser 0.560302983 witness. The best parameters at each depth remain unknown.
 
 ## Evidence and remaining gap
 
