@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 835 |
+| `.lean` files indexed | 836 |
 | Lake projects | 22 |
-| Files in no Lake project | 227 |
-| `theorem` + `lemma` declarations | 15950 |
+| Files in no Lake project | 228 |
+| `theorem` + `lemma` declarations | 15979 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 106 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 227 | 2251 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 228 | 2280 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -914,6 +914,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/strict_cube/Rate.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/strict_cube/SharpPlane.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/strict_cube/StrictProduct.lean` | _(none)_ | _(none)_ | 10 | 0 | yes | not in any Lake project |
+| `lab/uniform_doubling/Doubling.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1005,7 +1006,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-227 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+228 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1223,6 +1224,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/strict_cube/Rate.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/strict_cube/SharpPlane.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/strict_cube/StrictProduct.lean` | 10 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/uniform_doubling/Doubling.lean` | 29 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | 0 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | 12 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1250,6 +1252,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 835 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 836 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

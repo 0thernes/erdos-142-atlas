@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Uniform dilation bounds for progression-free sets},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\seg}[1]{[0,#1)}
+\setlength{\emergencystretch}{2em}
+\title{Uniform dilation bounds for progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad \href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(N)$ be the largest cardinality of a subset of $N$ consecutive
+integers containing no nonconstant arithmetic progression of length $k$.
+We prove $15r_k(N)\le 14r_k(X)$ whenever $k\ge3$ and $777N\le391X$.
+In particular the doubling ratio is uniformly separated from one for every
+positive $N$. For $k\ge4,5,7$ we obtain doubling factors $6/5,10/7,18/11$,
+respectively. The proof combines small cyclic sets with subadditivity.
+At a jump of the extremal function an optimal set must use its last point.
+This observation recovers the contribution of an incomplete residue block
+and eliminates all restrictions on the initial scale. Lean~4 checks the
+finite inequalities with their full quantifiers.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 11B75.\\
+\textbf{Keywords.} Arithmetic progressions, extremal sets, dilation, cyclic groups.
+
+\section{Introduction}
+
+Erd\H{o}s problem~142 asks for an asymptotic formula for $r_k(N)$
+\cite{bloom}. Classical constructions and their refinements give large
+admissible sets at individual scales, as in O'Bryant \cite{ob}.
+Even strong estimates for $r_k(N)$ in isolation can give
+little information when one divides a lower bound at $2N$ by an upper
+bound at $N$. Our aim is to compare the two actual extrema directly.
+The Atlas records as SP-34 the question whether
+$\liminf_{N\to\infty}r_3(2N)/r_3(N)>1$ \cite{atlas}.
+Appending $2N$ to an optimal subset of $\{1,\ldots,N\}$ gives an
+additive gain of one. The following bound gives a proportional gain.
+
+\begin{theorem}\label{main}
+For any integers $k\ge3$ and $N,X\ge0$,
+\[
+   777N\le391X \quad\Longrightarrow\quad 15r_k(N)\le14r_k(X).
+\]
+Consequently $\inf_{N\ge1}r_k(2N)/r_k(N)\ge15/14$.
+\end{theorem}
+
+The comparison applies at a dilation strictly smaller than two. In
+particular, a constant stretch starting at a positive $N$ cannot extend
+to $\lceil777N/391\rceil$. We also obtain a smaller gain at a still
+shorter dilation. Table~\ref{bounds} gives the full list.
+These estimates neither determine the optimal doubling factor nor give an
+asymptotic equivalent for $r_k(N)$. They leave open convergence of the
+doubling ratio to two.
+
+\section{Preliminaries}
+
+Write $\seg{n}$ for the integers $0,\ldots,n-1$, with $\seg{0}=\varnothing$.
+A forbidden progression is $a+id$ for $0\le i<k$ and $d$ a positive
+integer. In the proof put $r(n)=r_k(n)$ for a fixed $k\ge3$.
+Translation preserves admissibility. Restricting to the two parts of an
+interval and removing a final segment give
+\begin{equation}\label{basic}
+ r(u+v)\le r(u)+r(v),\qquad 0\le r(v)-r(u)\le v-u\quad(u\le v).
+\end{equation}
+In the first inequality $u,v$ can be in either order. The lower bound in
+the second follows by inclusion. In particular all increments are zero or
+one.
+
+Let $m\ge1$ and let $B\subseteq\seg{m}$ have size $b>0$. For some
+$s\le k$ impose the following conditions.
+\begin{align}
+ &\bigl((a+id)\bmod m\in B\text{ for every }0\le i<s\bigr)
+       \ \Longrightarrow\ m\mid d,\label{cyclic}\\
+ &m\,|B\cap\seg{j}|\ge bj\qquad(0\le j\le m).\label{prefix}
+\end{align}
+Condition \eqref{cyclic} tests even those nonzero residue steps of order
+smaller than $s$. There is no loss in arranging \eqref{prefix} by a
+translation. Start the cyclic word just after a minimum of the running
+sum of $m\,1_B-b$. The complete sum is zero, so all prefix sums of the
+rotated word are nonnegative. The explicit sets below already have this
+property, and the formal argument checks them directly.
+
+\section{Proof by exact interval comparison}
+
+\begin{lemma}\label{piece}
+Suppose \eqref{cyclic} and \eqref{prefix} hold. For each integer $X\ge0$
+there is an integer $\ell\ge0$ such that
+\begin{equation}\label{pay}
+  r(\ell)\le\frac{r(X)}b,\qquad
+  r(\ell)+\frac Xm-\ell\le\frac{r(X)}b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any admissible $A\subseteq\seg{t}$, form
+$C=\{ma+z:a\in A,\ z\in B\}\subseteq\seg{mt}$.
+A progression in $C$ would have step divisible by $m$ by applying
+\eqref{cyclic} to its first $s$ terms. All residues would then be equal,
+and taking the quotients would give a forbidden progression in $A$.
+The representation of an element of $C$ is unique.
+
+Write $X=mq+j$, $0\le j<m$. Using an extremal set at $q$ gives
+$r(X)\ge b r(q)$. If $r(q+1)=r(q)$ take $\ell=q+1$. Both inequalities
+follow since $X/m<q+1$.
+
+Otherwise $r(q+1)=r(q)+1$. Every optimizer at $q+1$ contains $q$, since
+omitting it would contradict maximality at $q$. Its first $q$ positions
+therefore contain exactly $r(q)$ points. Truncating its lift at $X$ gives
+\[
+ r(X)\ \ge\ b r(q)+|B\cap\seg{j}|\ \ge\ b\bigl(r(q)+j/m\bigr).
+\]
+Taking $\ell=q$ proves \eqref{pay} also in this case.
+\end{proof}
+
+\begin{lemma}\label{sum}
+Take a finite nonempty list of sets as in Lemma~\ref{piece},
+with moduli $m_i$ and sizes $b_i$. Repeated entries are allowed. Put
+$L=\sum_i 1/m_i$ and $C=\sum_i 1/b_i$. Then
+\[
+       N\le LX\quad\Longrightarrow\quad r(N)\le C r(X).
+\]
+\end{lemma}
+\begin{proof}
+Choose $\ell_i$ from Lemma~\ref{piece} and put $T=\sum_i\ell_i$.
+By \eqref{basic},
+$r(N)\le\sum_i r(\ell_i)+\max(0,N-T)$.
+If $N\le T$, sum the first inequalities in \eqref{pay}. If $N>T$,
+sum the second inequalities and use $N-T\le LX-T$.
+\end{proof}
+
+\clearpage
+\begin{table}[ht]
+\centering
+\caption{Exact comparisons. Each row asserts $r_k(X)\ge G r_k(N)$ whenever
+$N\le LX$ and $k$ meets the indicated threshold. The subscripts on
+$5$ and $7$ give $s$ when the modulus is ambiguous.}\label{bounds}
+\small
+\begin{tabular}{clcccl}
+\toprule
+$k$ at least & Moduli & $L$ & $C$ & $G=1/C$ & Lean theorem\\
+\midrule
+3 & $3,7_3,37$ & $391/777$ & $14/15$ & $15/14$ & \texttt{dilation}\\
+3 & $3,7_3,25$ & $271/525$ & $41/42$ & $42/41$ & \texttt{near}\\
+4 & $3,5_4$ & $8/15$ & $5/6$ & $6/5$ & \texttt{dilation4}\\
+5 & $3,5_5$ & $8/15$ & $3/4$ & $4/3$ & \texttt{dilation5}\\
+5 & $5_5,5_5,9$ & $23/45$ & $7/10$ & $10/7$ & \texttt{growth5}\\
+7 & $5_5,5_5,7_7$ & $19/35$ & $2/3$ & $3/2$ & \texttt{dilation7}\\
+7 & $7_7,7_7,7_7,13$ & $46/91$ & $11/18$ & $18/11$ & \texttt{growth7}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main} and Table~\ref{bounds}]
+The following table supplies all the sets used in Lemma~\ref{sum}.
+\begin{center}
+\small
+\begin{tabular}{rrrl}
+\toprule
+$s$ & $m$ & $b$ & $B$\\
+\midrule
+3&3&2&$0,1$\\
+3&7&3&$0,1,3$\\
+3&25&7&$0,1,3,4,9,10,12$\\
+3&37&10&$0,1,4,6,10,15,17,18,23,25$\\
+4&5&3&$0,1,2$\\
+5&5&4&$0,1,2,3$\\
+5&9&5&$0,1,2,3,5$\\
+7&7&6&$0,1,2,3,4,5$\\
+7&13&9&$0,1,2,3,4,5,7,9,10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, the finite tests for each row are given here in full.
+The first expression counts the offending pairs and the second tests the
+worst prefix. Both evaluate to zero in each of the nine rows.
+\[
+ \sum_{a=0}^{m-1}\sum_{d=1}^{m-1}
+   \prod_{i=0}^{s-1}1_B((a+id)\bmod m),\qquad
+ \min_{0\le j\le m}\left(m\sum_{z=0}^{j-1}1_B(z)-bj\right).
+\]
+For the first row of Table~\ref{bounds},
+\[
+  \frac13+\frac17+\frac1{37}=\frac{391}{777},\qquad
+  \frac12+\frac13+\frac1{10}=\frac{14}{15}.
+\]
+The remaining rows follow by adding the reciprocals as shown.
+Since $782\ge777$ and $r_k(N)\ge1$ for $N\ge1$, taking $X=2N$
+and dividing proves the asserted uniform separation.
+\end{proof}
+
+\clearpage
+\section{Lean 4 verification architecture}
+
+The file \texttt{Doubling.lean} uses Lean 4.35.0 core. A Boolean function
+encodes a subset, \texttt{count} counts its true values below the endpoint,
+and \texttt{FreeOn} excludes every positive-step progression in the interval.
+The maximum is constructed from a bounded nonempty set of attainable
+cardinalities. Theorems \texttt{attains} and \texttt{upper} expose both
+directions of the extremal specification. The definition does not assume
+any growth estimate.
+
+The proof of \texttt{checked} reduces arbitrary starts and steps to residues.
+The finite conditions are evaluated by \texttt{decide}. Theorems
+\texttt{lift\_free}, \texttt{count\_lift} and the last-block count justify the
+construction. Theorem \texttt{pay} clears the denominators in
+Lemma~\ref{piece}. The file specializes the summation argument to the
+lists in Table~\ref{bounds}, using \texttt{omega} for integer arithmetic.
+The real limit-inferior conclusion follows on paper by division from
+\texttt{positive} and \texttt{doubling}. The general rotation argument is
+unnecessary for the formal proofs.
+
+The command \texttt{lean -DwarningAsError=true Doubling.lean} checks the
+proof. An independent Python program, \texttt{verify.py}, exhausts the
+subsets of $\seg{20}$ separately for $k=3,4,5,7$ and tests the inequalities
+at all smaller endpoints. This finite calculation is a diagnostic.
+The proof has no computational input from Python.
+
+\paragraph{Provenance.}
+The Atlas project also developed a parallel full-block proof,
+\texttt{ScaleGrowth} in \texttt{Growth.lean}, obtaining the factor $15/14$
+for $N\ge221$. That calculation uses the same moduli $3,7,37$ and includes
+the alternatives $25$ and $9$ used here. The incomplete-block argument
+above removes the endpoint losses. No priority or optimality claim is made.
+AI systems assisted the research, drafting and verification. This is an
+unrefereed manuscript. The intrinsic content identifier of the Lean source
+with LF line endings is
+\begin{center}
+\small\texttt{swh:1:cnt:7d1896987919f9d46eb565a9c385e29677606b1e}.
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{atlas} A. S. Donahue, \emph{Erd\H{o}s \#142 Atlas},
+research notes, Opus research dossier, file 91, SP-34, revision
+\href{https://github.com/0thernes/erdos-142-atlas/tree/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c}{330c4ca}.
+\bibitem{ob} K. O'Bryant, \emph{Sets of integers that do not contain long
+arithmetic progressions}, Electron. J. Combin. \textbf{18} (2011), P59.
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\end{thebibliography}
+\end{document}

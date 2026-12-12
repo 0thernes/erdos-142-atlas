@@ -1,0 +1,27 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'UniformDoubling.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.dilation4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.dilation5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.dilation7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.growth5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDoubling.growth7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed cyclic, prefix and lift checks for 9 masks.
+k >= 3, length 391/777, cost 14/15, growth 15/14
+k >= 3, length 271/525, cost 41/42, growth 42/41
+k >= 4, length 8/15, cost 5/6, growth 6/5
+k >= 5, length 8/15, cost 3/4, growth 4/3
+k >= 5, length 23/45, cost 7/10, growth 10/7
+k >= 7, length 19/35, cost 2/3, growth 3/2
+k >= 7, length 46/91, cost 11/18, growth 18/11
+r_3(0..20) = [0, 1, 2, 2, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 8, 8, 8, 9]
+Minimum doubling ratio through N=10 is 5/4
+r_4(0..20) = [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12]
+Minimum doubling ratio through N=10 is 3/2
+r_5(0..20) = [0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 12, 13, 14, 15, 16, 16]
+Minimum doubling ratio through N=10 is 5/3
+r_7(0..20) = [0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12, 12, 13, 14, 15, 16, 17, 18]
+Minimum doubling ratio through N=10 is 7/4
+Passed 2076 finite dilation tests over 4,194,304 subsets.

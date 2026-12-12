@@ -1,0 +1,3 @@
+id	class	zone	finding	evidence	next	status	label
+UD34F1	problem	meaning-asymptotic	SP-34 (E142-G-0601) holds for all k >= 3 and positive N. The factor 15/14 holds already at 777 N <= 391 X.	Doubling.lean, UniformDoubling.positive, dilation and doubling. Doubling.tex Theorem 1.	Determine the infimum and the limiting lower ratio.	accepted	proof-checked
+UD34F2	gap	meaning-asymptotic	For k >= 3 the factor 42/41 holds at 525 N <= 271 X. For k >= 4, 5 and 7 the doubling factors include 6/5, 10/7 and 18/11.	Doubling.lean, UniformDoubling.near, dilation4, growth5 and growth7. Doubling.tex Table 1.	Find better bounds at shorter dilations or a sharp obstruction.	accepted	proof-checked
