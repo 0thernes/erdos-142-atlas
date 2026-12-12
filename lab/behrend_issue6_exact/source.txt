@@ -1,0 +1,42 @@
+Source https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] win32 little
+parameters.py f869d3da6a019595803e4dcc0c0bff880827b5d6 0ae0c49b287a18ccc5b737ac97afe9bcb964c8e61ccc73f8db121c2e45d699d6
+generate_exact.cpp 1a7dddfecf56c022dcef5a0180397766dfc22e27 2f86f93666a7842afdb2865c884b0d5efd4fb5788f8ce18a4168d2f87a56aaeb
+replay.cpp 8fb979370be336a4067befec7a0b1024fd74dff8 fe42ac07b50e0da39b8b74f5d0b42794bbd0ad4be50960f4b004c21338f6e56f
+log_bound.py 4786cffebe8e548b68bfbb846fb81b5e945fb294 077cec94c56a83dd5d9b052599eb748b19427b3f1d2afa13d4ebc13e69fc4168
+SHA256SUMS fae58bf5b80c761fc75581c9f98be6aaee35f3b4 46a19125d4b4fad18ef7604091f15acc807a35c5f2019d8db9c6c579b00d3d25
+reproduce.sh f1b80358b56a34409d37afe3053a88eb5cfa1953 53f08ef40df48517fec7f215c881a06747e6a38e7906e07186cc781351eb8f1e
+PROOF.md b0e000258627dadaf0374cd01d56a862d9bc2a95 134e607c8c79fb2a4bfcc6e47b32b25ecefc350ef098f3b4c4107ad6816c3f8b
+> g++ -dumpfullversion
+16.1.0
+> g++ -dumpmachine
+x86_64-w64-mingw32
+> py -3.12 -I -B log_bound.py
+PASS exact log comparison C < 2.5053671906
+> py -3.12 -I -B parameters.py
+PASS domain and derivative bounds: 6.1899006011767845 10.504808719811926 1.3047660574583205e-05
+rows.txt sha256 a9aa741c7395ef50e79a14827aef8d5eef7cd78cb30a3c8bb77c7762619d36cc
+> g++ -static -O3 -std=c++17 -fsanitize=undefined -fsanitize-undefined-trap-on-error generate_exact.cpp -o generate_exact.exe
+
+> .\generate_exact.exe
+ iteration 0 margin -4555096301
+
+iteration 1 margin -325929184
+
+iteration 2 margin -21119764
+
+iteration 3 margin -445042
+
+iteration 4 margin -29245
+
+iteration 5 margin -2835
+
+iteration 6 margin -301
+
+iteration 7 margin 4
+new_witness.bin 33817608 e71f02c4b5ca851cae7b874908db8380e8381edb8b72bf0f473b2bff0af0d6b2
+> g++ -static -O3 -std=c++17 -fsanitize=undefined -fsanitize-undefined-trap-on-error replay.cpp -o replay.exe
+
+> .\replay.exe
+nodes 4227201 min f 1169628590 max f 10000000000 Ls 15832645632 Lt 15441088 allowance 20 minimum margin 4 fails 0
+PASS pinned source replay

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **12 December 2026 · Behrend towers.** [Signed kernel proof](lab/behrend_signed_radius/README.md), [depth theorem](lab/behrend_depth_limit/README.md) and [fixed-cut comparison](lab/behrend_depth5/COMPARISON.md). The [issue 6 replay](lab/behrend_issue6_exact/README.md) checks a separate two-state certificate. The application to integer sets is under review.
+
 - Prove three families of [saturation bounds and a finite inverse test](lab/scale_windows/README.md). Distinguish the conditional counting application and audit the evidence for items 8–28.
 
 - **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
