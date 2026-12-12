@@ -1,3 +1,9 @@
+grid k=64, primes=3, bins=3, targets=485
+grid k=128, primes=7, bins=4, targets=485
+grid k=512, primes=21, bins=6, targets=485
+grid k=1024, primes=37, bins=7, targets=485
+grid k=4096, primes=125, bins=9, targets=485
+grid k=10000, primes=279, bins=11, targets=485
 n= 3  extremizers=   3  AP partitions=         5  peak TV for h<=p over all k,p,A = 1/3
 n= 4  extremizers=   6  AP partitions=        13  peak TV for h<=p over all k,p,A = 1/4
 n= 5  extremizers=   9  AP partitions=        37  peak TV for h<=p over all k,p,A = 1/5
