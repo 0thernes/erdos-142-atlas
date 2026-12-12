@@ -1,0 +1,525 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Alexander Stephen Donahue},
+ pdftitle={A uniform volume ceiling for affine Behrend towers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\lo}{\ell}
+\newcommand{\capscore}{\mathsf s_*}
+\title{A uniform volume ceiling for affine Behrend towers}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad\small\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How large can the exponential volume rate of a two-branch affine
+Behrend tower be if every stage chooses its own cut? We prove an upper
+bound of $1151/2000$ for the recurrence defined here, including a
+terminal apex notch. For a finite family of bounded seeds the estimate
+is uniform in dimension, depth and all real cut parameters. In the
+associated subsolution test we exclude even equality, with a uniform
+deficit in terminal score. The key estimate pairs opposite high slices
+with a low slice, then reduces the low profile to a probability law on
+thresholds. A scalar inequality with three affine upper bounds controls
+the average. Lean verifies the integral operators, the endpoint estimate
+and the dimension induction. The optimum within this family and the
+asymptotic formula for progression-free sets remain open.
+\end{abstract}
+
+\noindent\textbf{MSC 2020.} Primary 11B25, 11B30. Secondary 47B65, 26D15.
+
+\section{Introduction}
+Write $r_k(N)$ for the maximum size of a subset of $\{1,\ldots,N\}$
+containing no nonconstant arithmetic progression of length $k$.
+Erd\H{o}s problem \#142 asks for an asymptotic formula for fixed
+$k\ge3$ \cite{E}. For $k=3$, Elsholtz and Roth \cite{ER} built
+towers of reducible sets. The affine cuts, side schedules and terminal
+notch studied by LaVerdi and Kawane \cite{L,K} lead to a continuous
+optimization problem. We use the parameter convention of \cite{D}
+with an enlarged set of ordinary cuts.
+
+Increasing the depth gives more opportunities to replenish the low
+branch. A norm bound for products of homogeneous operators alone
+does not measure that gain. We bound the inhomogeneous process
+by tracking two monotonicity conditions, one pointwise cap and
+one mass constraint. The same constraints control arbitrary finite
+computations and the main-profile subsolution test. Our proof is
+independent of the depth reduction theorem of \cite{D}.
+
+Under the separate geometric and potential hypotheses used in a
+Behrend transfer, the rate $\rho$ enters the base-two construction
+coefficient $\sqrt{8\log_2(1/\rho)}$ \cite{T}. A ceiling of $0.5755$
+therefore limits the improvement obtainable from this recurrence
+through that expression to coefficients at least
+$\sqrt{8\log_2(2000/1151)}\approx2.52525$. No lower bound on the
+unrestricted Behrend constant or upper bound on $r_3(N)$ follows.
+
+\section{Preliminaries and main results}
+All integrals are Lebesgue integrals. A profile $x=(F,g)$ consists
+of bounded, nonnegative measurable functions on $[0,1]$ and $[-1,1]$,
+respectively. The two branch endpoints have independent values.
+Write $z_+=\max(z,0)$, $[z]=\min(z_+,1)$ and
+\[
+ L(u)=\int_0^{[u]}F(t)\,dt,\qquad
+ \mass(x)=\frac14\left(\int_0^1 F(t)\,dt+\int_{-1}^{1}g(t)\,dt\right).
+\]
+An ordinary cut $d=(b,s)$ has $b,s\ge0$ and $b+s\le2$.
+Given a scalar $f\ge0$, set
+\begin{align*}
+ \lo_f(u)&=\tfrac12\big[L(u)-L(u-1)+f(u-1)_+\big],\\
+ H(u)&=\tfrac14\left[L(1)-L(u)+
+                       \int_{-1+(u-1)_+}^1 g(v)\,dv\right],\\
+ \B_d(x,f)&=\big(t\mapsto\lo_f(b+st),\ t\mapsto H(b+st)\big).
+\end{align*}
+In original coordinates $F(t)=v(t/4)$ and $g(t)=v(1/2+t/4)$ for $t<1$ on the respective domains. Choose the two right endpoint values independently.
+The low output is twice the integral from $(U-1/4)_+$ to $U$
+of $v$ below $1/4$ and $f$ above it, where $U=\beta+sw$,
+$\beta=b/4$. The high output integrates $v$ from
+$(\beta+s(w-1/2))_+$ to $3/4$. The substitutions $t=4w$ and
+$t=4(w-1/2)$ give the two formulas above.
+
+Set
+\[
+ \lambda=\frac{1151}{2000},\qquad q=\frac{1}{2\lambda}=\frac{1000}{1151},
+ \qquad \mu=\frac{557}{1000},\qquad A=\frac{47}{3840}.
+\]
+A reward $z$ is allowed on $x$ if $0\le z\le A M$ for every
+$M\ge0$ bounding $F$ on $[0,1)$. The reward need not be linear.
+For $\rho>0$ write $T_d^\rho x=\rho^{-1}\B_d(x,1)$.
+
+\begin{theorem}[Uniform score deficit]\label{thm:score}
+Suppose $\rho\ge\lambda$ and $x_0\le T_{d_0}^\rho x_0$ pointwise
+for some main cut $d_0$. For any $K\ge1$ and ordinary cuts
+$d_1,\ldots,d_K$ let $x_j=T_{d_j}^\rho x_{j-1}$. Every allowed
+reward $z$ on $x_{K-1}$ satisfies
+\[
+ \mass(x_K)+\frac z\rho\ \le\ \capscore:=
+ \mu+\frac{q A}{\lambda}=\lambda-\frac{177911}{7948806000}<\rho .
+\]
+In particular the estimate holds from $x_0=0$.
+\end{theorem}
+
+\begin{theorem}[Mixed dimension bound]\label{thm:dim}
+Start with finitely many profiles and nonnegative scalars of prescribed
+nonnegative integer dimensions. From a profile $x$ of dimension $e+1$
+and a scalar $f$ of dimension $e$ one can form either
+$\B_d(x,f)$ or the scalar $\mass(\B_d(x,f))+z$ of dimension $e+2$,
+using any ordinary cut and any allowed reward on $x$. Only the first
+rule produces a reusable profile. There exists $C>0$, depending only
+on the seeds, such that every output of dimension $n$ has mass at most
+$C\lambda^n$, taking the mass of a scalar to be itself.
+Along any sequence of outputs with dimensions tending to infinity,
+the upper limit of the $n$th roots of their masses is at most $\lambda$.
+\end{theorem}
+
+\subsection{The terminal notch}
+For the terminal domain of \cite{D} put $\tau=s/4$. In addition to
+the ordinary cut conditions require $\beta\le1/4$,
+$\beta-\tau/2\ge0$ and $\beta+\tau/2\ge1/4$. For $0\le w\le1/8$
+set $a_0=\beta+\tau/2-1/4$ and
+\[
+ \phi=(\beta+4\tau w-1/4)_+,\qquad
+ p=a_0+\frac{1-8w}{1+8w}(\beta-a_0-4\tau w).
+\]
+The reward is $\N_d(x)=\int_0^{1/8}\int_\phi^p F(4y)\,dy\,dw$.
+
+\begin{lemma}\label{lem:notch}
+The terminal reward $\N_d(x)$ is allowed.
+\end{lemma}
+\begin{proof}
+The number $p$ is a convex combination of $a_0$ and $\beta-4\tau w$,
+both in $[0,1/4]$. Expanding gives $p=\beta+4\tau w-4w/(1+8w)$.
+If $\phi>0$ then $p-\phi=(1/4-2w)/(1+8w)$. If $\phi=0$ the same
+quantity bounds $p$ above. Thus $0\le p-\phi\le(1/4-2w)/(1+8w)$.
+For $z=8w$ the inequality
+$1/(1+z)\le1-z+z^2-z^3/2$ follows by multiplication, since
+$z^3(1-z)\ge0$. Integrating the width gives at most
+\[
+ \frac1{32}\int_0^1(1-z)(1-z+z^2-z^3/2)\,dz=\frac{47}{3840}.
+\]
+Multiplication by $M$ proves the claim. The extra region is counted once.
+\end{proof}
+
+\section{A mass constraint preserved by every cut}\label{sec:invariant}
+Let $\K$ be the class of profiles with $F$ nondecreasing, $g$
+nonincreasing, $F\le q$ and $\mass(x)\le\mu$. Both the zero profile
+and the constant profile $1/2$ belong to $\K$.
+
+\begin{lemma}\label{lem:closed}
+For every ordinary cut, $T_d^\lambda\K\subseteq\K$.
+\end{lemma}
+\begin{proof}
+Extend $F$ by zero to the left and by one to the right.
+For $0\le u\le2$ the integral of this extension over $[u-1,u]$
+equals $2\lo_1(u)$. It is nondecreasing and at most one. The high
+branch is a nonincreasing nonnegative tail. Normalization by
+$\lambda$ gives the required cap and both monotonicities.
+
+To estimate the mass, observe that a suffix of a nonincreasing
+function has average at most the full average. Put $z=(u-1)_+$.
+For $u\le2$, $0\le z\le1$ and
+\[
+ H(u)\le\frac{L(1)-L(u)}4+\frac{1-z/2}{4}\int_{-1}^1g
+ \le \mu-\frac{L(u)}4-\left(\mu-\frac{L(1)}4\right)\frac z2 .
+\]
+There exists a probability measure $\nu$ on $[0,1]$ such that for all
+real $u$,
+\[
+ L(u)=q\int\big((u-a)_+-(u-1)_+\big)\,d\nu(a).
+\]
+Indeed, for a uniform level $y\in(0,1]$ the superlevel set
+$\{t:F(t)/q\ge y\}$ is a suffix up to its endpoint. Take $a$
+to be the length of its complement. This is measurable as a monotone
+function of $y$. Integrating the lengths of the intersections with
+$[0,[u]]$ proves the identity, including empty and full suffixes.
+
+For $0\le t\le1$ write $u=b+st$, $v=b-st$ and put
+\[
+ r(a)=\frac{2\mu}{q}-\frac{1-a}{2},\qquad h(a)=\frac{2}{q}-1-r(a).
+\]
+Pair one low slice with both high slices. The sum
+$\lo_1(u)+H(u)+H(v)$ is bounded by
+\[
+ 2\mu+\frac{L(u)-L(v)-2L(u-1)}4+\frac{(u-1)_+}2
+ -\left(\mu-\frac{L(1)}4\right)\frac{(u-1)_++(v-1)_+}2 .
+\]
+Using the same measure in all four terms and $u\le2$, this becomes
+$2\mu+(q/4)\int S_a(t)\,d\nu(a)$, where
+\[
+ S_a(t)=(u-a)_+-(v-a)_+
+     +h(a)(u-1)_++(1-r(a))(v-1)_+-2(u-1-a)_+ .
+\]
+The integrand is continuous on a compact square. Interchange the
+integrals and write $G(b,s,a)=\int_0^1 S_a(t)\,dt$. By
+Lemma~\ref{lem:scalar} below,
+\begin{align*}
+ \mass(\B_d(x,1))
+ &\le\frac{\mu}{2}+\frac{q}{16}\int G(b,s,a)\,d\nu(a)\\
+ &\le\frac{\mu}{2}+\frac{q}{16}\frac{387}{500}
+   =\lambda\mu-\frac{57157}{2302000000}.
+\end{align*}
+Division by $\lambda$ proves the mass constraint.
+\end{proof}
+
+\section{A uniform bound for the scalar integral}\label{sec:scalar}
+
+We prove the bound for a single threshold before averaging. Throughout
+this section $\lambda=1151/2000$, $q=1000/1151$ and $\mu=557/1000$.
+All terminating decimals denote exact rational numbers. Write
+\[
+ C=\frac{387}{500}=0.774,\qquad R=0.737572,\qquad
+ z_+=\max(z,0),\qquad P(z)=(z_+)^2 .
+\]
+The coefficients $h=h(a)=0.519786-a/2$ and
+$r=r(a)=0.782214+a/2$ satisfy
+\[
+ h+r=1.302,\qquad 1+h-r=R-a .
+\]
+
+\begin{lemma}\label{lem:scalar}
+For $b,s\ge0$, $b+s\le2$ and $0\le a\le1$ one has
+\[
+ G(b,s,a)=\int_0^1 S_a(t)\,dt\ \le\ C .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $p=b-1$, $c=b-a=p+1-a$, $v=p+s$, $x=c+s$ and
+$d=x-1=v-a$. In particular $v\le1$. With this notation the integrand is
+\[
+ S_a(t)=(c+st)_+-(c-st)_+
+       +h(p+st)_++(1-r)(p-st)_+-2(p+st-a)_+ .
+\]
+If $s=0$ this is the constant
+$(R-a)p_+-2(p-a)_+\le R<C$, since $0\le p_+\le1$.
+We may therefore take $s>0$.
+
+\paragraph{Integration.}
+The function $P(z)/2$ is a primitive of $z_+$. Define
+\[
+ J=P(c+s)-2P(c)+P(c-s),\qquad D=P(p+s-a)-P(p-a).
+\]
+Integration gives
+\begin{equation}\label{eq:scalar-num}
+ 2sG=J+h\bigl(P(v)-P(p)\bigr)
+        +(1-r)\bigl(P(p)-P(p-s)\bigr)-2D .
+\end{equation}
+Two bounds hold without sign conditions on $p$ or $c$,
+\begin{equation}\label{eq:scalar-basic}
+ J\le2s^2,\qquad D\ge\max\{0,2s(p+s/2-a)\}.
+\end{equation}
+Indeed, $J/(2s)$ is the integral of the difference of the first two
+positive parts, at most $\int_0^1 2st\,dt=s$ by the Lipschitz inequality.
+For $D/(2s)$ integrate $(p+st-a)_+$, which dominates both zero and
+$p+st-a$.
+
+\paragraph{The region $s\le p$.}
+Here $0<s\le p\le1$ and $s\le1/2$. Expanding the squares in
+\eqref{eq:scalar-num} and using \eqref{eq:scalar-basic} gives
+\[
+ G\le (R-a)p+1.151s-D/s .
+\]
+We have $D/s\ge p(p-a)$. This follows from $D\ge0$ for $p\le a$,
+and from $D/s\ge2(p-a)+s$ and $p\le1$ otherwise. Hence
+\[
+ G\le(R-p)p+1.151s\le R^2/4+1.151/2<C .
+\]
+
+\paragraph{The region $a\le p\le s$.}
+Now $0\le p\le s$ and $P(p-s)=0$. Substitution of
+$D/s\ge2(p-a)+s$ in \eqref{eq:scalar-num} yields
+\begin{align*}
+ G&\le h(p+s/2)+(1-r)p^2/(2s)-2(p-a)\\
+  &=(R-p)p+0.651s-(2-p)(p-a)
+       -\frac{r(s-p)^2+p(2s-p)}{2s}.
+\end{align*}
+The two subtracted terms are nonnegative. Since $s\le1-p$,
+\[
+ G\le0.651+(R-0.651)p-p^2
+   \le0.651+(R-0.651)^2/4<C .
+\]
+
+\paragraph{The remaining region $p\le s$ and $p\le a$.}
+The terms $P(p-s)$ and $P(p-a)$ vanish. Thus
+\begin{equation}\label{eq:scalar-core}
+ 2sG=J+F-2P(d),\qquad F=hP(v)-0.302P(p).
+\end{equation}
+We first bound $F$ in terms of $s$. If $p\le0$ then $v_+\le s$, so
+$F\le0.52s^2$. For $0\le p\le s$,
+\[
+ F\le0.52(p+s)^2-0.302p^2\le1.778s^2 .
+\]
+The middle expression increases with $p$ on this interval. In both
+cases $F\le1.8s^2$. If $s\le0.4$, equations
+\eqref{eq:scalar-basic} and \eqref{eq:scalar-core} give
+$G\le1.9s\le0.76$. We henceforth assume $s\ge0.4$.
+
+\paragraph{An upper bound in terms of $d$.}
+We claim that $F\le H(d)$, where
+\[
+ H(d)=
+ \begin{cases}
+  0.09 & d\le0,\\
+  0.09+0.3d & 0\le d\le0.3,\\
+  0.04875+0.4375d & 0.3\le d\le0.46,\\
+  0.02+d/2 & 0.46\le d .
+ \end{cases}
+\]
+The formulas agree at their shared endpoints. For $v\le0$ the claim
+follows from $F\le0$ and $d\le0$. Otherwise $0<v\le1$ and
+\[
+ F\le f_d(v):=(0.52+d/2-v/2)v^2
+\]
+because $a=v-d$. For $z,v\ge0$ the identity
+\[
+ \frac{16z^3}{27}-(z-v/2)v^2
+   =(v-4z/3)^2(v/2+z/3)
+\]
+at $z=0.52,0.67,0.75$ gives
+$f_0(v)\le0.09$, $f_{0.3}(v)\le0.18$ and $f_{0.46}(v)\le0.25$.
+For fixed $v$ the function of $d$ is affine with slope $v^2/2$ in
+$[0,1/2]$. Interpolate between the three given points, use
+$f_d(v)\le f_0(v)$ to the left and
+$f_d(v)\le f_{0.46}(v)+(d-0.46)/2$ to the right. This proves the claim.
+
+\paragraph{Reduction to quadratics.}
+If $x\le0.4$ then $c=x-s\le0$ and $J=P(x)\le0.16$.
+In this case $F\le0.09$ and $2sG\le0.25<2Cs$. Suppose $x\ge0.4$.
+We will use
+\begin{equation}\label{eq:scalar-quad}
+ F-2P(d)\le -x^2+2Cx-C^2/2 .
+\end{equation}
+It suffices to bound below the residual
+$-2x^2+4Cx-C^2-2H(d)+4P(d)$. For $0.4\le x\le1$ this is concave
+and its values at the endpoints are $0.139324$ and $0.316924$.
+For $d=x-1\ge0$ substitution gives the following exact comparisons.
+\[
+ \begin{array}{c|c|c}
+  \text{Range of } d & \text{Residual} & \text{Lower bound}\\ \hline
+  {[0,0.3]}    &2d^2-1.504d+0.316924&0.045724\\
+  {[0.3,0.46]} &2d^2-1.779d+0.399424&0.003818875\\
+  {[0.46,1]}   &2d^2-1.904d+0.456924&0.003772
+ \end{array}
+\]
+The first quadratic decreases up to $0.3$. The other two attain their
+minima at $1.779/4$ and $1.904/4$, respectively. This proves
+\eqref{eq:scalar-quad} since $d\le1$.
+
+\paragraph{Finishing the comparison.}
+If $c\le0$, then $J=x^2$ and $x\le s$, so
+$2sG\le2Cx-C^2/2\le2Cs$. If $0\le c\le s$, then
+$J=x^2-2c^2$ and \eqref{eq:scalar-quad} gives
+\[
+ 2sG\le2Cs-2(c-C/2)^2 .
+\]
+Finally, if $c\ge s$, then $J=2s^2$, and the same bound on $F-2P(d)$
+gives
+\[
+ 2sG\le2Cs-2(s-C/2)^2-(c-s)(c+3s-2C).
+\]
+Here $c+3s\ge4s\ge1.6>2C$. Thus $2sG\le2Cs$ in every case,
+which proves the lemma.
+\end{proof}
+
+\section{Formal proof of the two uniform bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:score}]
+The only issue left is that the initial subsolution may have neither
+monotonicity property. Let $B$ be one on the low branch and four on
+the high branch. Then $\mass(B)=9/4$. By positivity,
+\[
+ \B_d(B,0)\le (9/16)B.
+\]
+Indeed its low values are at most $1/2$ and its high values at most
+$9/4$. Say $x$ has error at most $\delta\ge0$ if there is some
+$y\in\K$ with $x\le y+\delta B$. Positivity, linearity in the
+input pair and $\rho\ge\lambda$ imply
+\[
+ T_d^\rho x \le T_d^\lambda y+\kappa\delta B,\qquad
+ \kappa=\frac{9}{16\lambda}=\frac{1125}{1151}<1 .
+\]
+By Lemma~\ref{lem:closed} the first term belongs to $\K$.
+Since $x_0$ is bounded, it has some finite error $D$. Apply the
+last estimate repeatedly with $d=d_0$, using $x_0\le T_{d_0}^\rho x_0$.
+For each $n\ge0$, $x_0$ has error at most $\delta=\kappa^nD$.
+The dominating profiles can vary with $n$.
+
+Every side step preserves error at most $\delta$. Hence
+$\mass(x_K)\le\mu+9\delta/4$ and the low branch of $x_{K-1}$ is
+bounded by $q+\delta$. It follows that
+\[
+ \mass(x_K)+z/\rho\le
+ \mu+9\delta/4+(q+\delta)A/\lambda\le\capscore+3\delta .
+\]
+Let $n$ tend to infinity. The claimed gap follows by rational arithmetic.
+\end{proof}
+
+\paragraph{Almost-everywhere conventions.}
+For the actual integral notch the conclusion also holds if the
+main inequality only holds almost everywhere. Replace $x_0$ by
+$T_{d_0}^\rho x_0$. This gives a pointwise subsolution by positivity
+of integrals. All later profiles dominate the original ones, and
+the notch can only increase, including when $K=1$. This argument
+uses monotonicity of the integral reward. The general allowed-reward
+theorem above uses a pointwise subsolution.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim}]
+For every dimension $n$ require each profile to be dominated by
+$C\lambda^n y$ for some $y\in\K$ and every scalar by
+$C\lambda^{n+1}$. One $C>0$ works for all seeds since there are
+finitely many, each is bounded and the constant $1/2$ belongs to $\K$.
+Proceed by induction on the finite computation. At an ordinary step
+both inputs are bounded using the same multiplier $C\lambda^{e+1}$,
+with profile majorant $y$ and scalar majorant one. Thus
+\[
+ \B_d(x,f)\le C\lambda^{e+1}\B_d(y,1)
+              =C\lambda^{e+2}T_d^\lambda y.
+\]
+Lemma~\ref{lem:closed} proves the profile claim. For a scalar output,
+\[
+ \mass(\B_d(x,f))+z
+ \le C\lambda^{e+1}(\lambda\mu+qA)
+ = C\lambda^{e+2}\capscore
+ \le C\lambda^{e+3}.
+\]
+This proves both assertions of the induction. Use $\mu,\lambda\le1$
+to obtain the mass bound and take $n$th roots along the given sequence.
+\end{proof}
+
+\begin{corollary}
+The optimized rate $\Lambda_\infty$ of the continuous certificate
+problem of \cite{D} satisfies $\Lambda_\infty<1151/2000$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:score} with zero start and Lemma~\ref{lem:notch},
+every zero-start maximum $F_K(\lambda)$ there is at most $\capscore$.
+The limit therefore satisfies $F(\lambda)\le\capscore<\lambda$.
+Use the continuous nonincreasing crossing characterization in the
+depth reduction theorem of \cite{D}, whose floor $14/25$ is below
+$\lambda$. This last invocation of the crossing theorem is needed for
+strictness of the supremum. Exclusion of individual scores at the
+endpoint alone would only give a weak inequality for the supremum.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+We use Lean 4.35.0 with Mathlib revision
+\par\noindent\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.\par
+A profile is stored in one real function $x$ with traces
+$F(t)=x(t/4)$ and $g(t)=x(t+3)$. These disjoint copies preserve
+both endpoint values. Extend the inputs by zero elsewhere.
+The outputs also vanish outside these copies. The operator uses
+$b=4\beta$ in the field convention of \texttt{Iteration.Cut}.
+
+\begin{itemize}
+\item \texttt{Tight}, \texttt{IntegratedTight} and \texttt{MixtureTight}
+prove the positive-slope algebra, the integral identities, the
+zero-slope bound and averaging over probability laws.
+\texttt{Layers} and \texttt{Suffix} prove the two monotone reductions.
+\item \texttt{Setup}, \texttt{Shape}, \texttt{Budget} and \texttt{Mass}
+specify the operator and prove shape preservation, the paired estimate
+and the mass bound. \texttt{Operator} instantiates the positive
+system of \texttt{Iteration}. \texttt{Notch} verifies the moving
+endpoints, integrability and the allowed-reward inequality.
+\item \texttt{Feedback} also gives a scaling argument for $\rho>\lambda$.
+\texttt{Contraction} and \texttt{Ceiling} prove the one-sided comparison
+including equality. The final declarations in \texttt{AffineCap.Tight}
+are \texttt{feedback\_bound}, \texttt{notch\_ceiling},
+\texttt{all\_dimensions} and \texttt{all\_rates}.
+\end{itemize}
+The replay script builds in a fresh directory with warnings treated as
+errors and checks the reported dependencies against \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The coordinate
+translation, the almost-everywhere observation, the corollary using
+\cite{D}, and the interpretation for integer constructions are paper
+arguments. The formal statements contain no integer transfer premise.
+
+An independent rational calculation evaluates the piecewise linear
+integrand at its breakpoints for all $30\,625$ grid triples of
+denominator $24$. The largest sampled $G$ is $15068699/19500000$
+at $(11/12,13/12,13/24)$. This serves as a check on the constants.
+The proof of Lemma~\ref{lem:scalar} covers the full continuum.
+
+\paragraph{Availability and disclosure.}
+The \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/affine_ceiling}{Atlas package}
+and \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/affine_ceiling}{Frontier Dossier copy}
+contain the sources and replay instructions. OpenAI Codex agents assisted
+with derivation, formalization, testing and drafting. This preprint
+awaits independent mathematical review. Priority is unverified.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{E} T. F. Bloom, \emph{Erd\H{o}s problem \#142},
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems}.
+\bibitem{D} A. S. Donahue, \emph{Uniform contraction and the depth
+limit of affine Behrend towers}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/45a8987c0596feee4385531c4fed1047c25d05c6/lab/behrend_depth_limit/joint.tex}{Atlas revision 45a8987}.
+\bibitem{ER} C. Elsholtz and A. Roth, \emph{A tower of reducible sets
+and new lower bounds for three-term progression-free sets in
+$\mathbb F_p^n$ and in the integers}, 2026,
+\href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206}.
+\bibitem{K} R. R. Kawane, \emph{Variable-Slope Notched Towers,
+Higher-Order Reducibility Obstructions, and Certified Progression-Free
+Bounds for Erd\H{o}s Problem 142}, version 4.0, 2026,
+\href{https://doi.org/10.5281/zenodo.25081227}{archived preprint}.
+\bibitem{L} A. LaVerdi, \emph{Apex-shifted notch and depth-two side tower},
+2026, \href{https://github.com/alexanderlvdi/baku-verified-results/blob/c46e51b3626e2715a30a9e473239b3e1e921883b/17-behrend-apex-notch-25857/PROOF_COMPLETE.md}{revision c46e51b}.
+\bibitem{T} T. Tao and contributors, \emph{Behrend constant for
+three-term progression-free sets},
+\href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Optimization Constants in Mathematics, 4c}.
+\end{thebibliography}
+\end{document}
