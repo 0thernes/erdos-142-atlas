@@ -4,6 +4,8 @@
 
 - **11 December 2026 · Angle 16.** Added the [minimal interval gap](lab/angle16/README.md), cyclic witnesses and executable Lean replay. Corrected the rounding and verification scope of the earlier order-23 summary. See A16F1 through A16F3.
 
+- **Roadmap 27 · 11 December 2026.** The [adjacent-ratio proof](lab/adjacent_windows/README.md) raises the upper natural density guarantee to one and adds upper logarithmic density one. Lean checks the interval reduction with explicit hypotheses. External inputs and real-density deductions are documented in the [paper](lab/adjacent_windows/paper.pdf).
+
 - **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.
 
 - **Item 20 · proof-checked.** For the minimum size $s_k(N)$ of a maximal progression-free set, the lower exponents are $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ for all $k\ge6$. Lean 4.35.0 checks all three exponents. The sharper constants in the entropy proof are paper-only. Matching upper bounds and the asymptotic formula for $r_k(N)$ remain open. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md)

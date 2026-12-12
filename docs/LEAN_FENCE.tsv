@@ -619,6 +619,8 @@ grok-dossier/lean-core/GrokWitness.lean	-	-	no	6	0	0	no	no
 grok-dossier/lean-core/TamperMustFail.lean	-	-	no	1	0	0	no	no
 grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean	-	-	no	5	0	0	no	no
 lab/CutoffDoubling.lean	-	-	no	2	0	0	no	no
+lab/adjacent_windows/Switch.lean	-	-	no	2	0	0	no	no
+lab/adjacent_windows/Windows.lean	-	-	no	19	0	0	no	no
 lab/angle16/Angle16Cyclic.lean	-	-	no	5	0	0	no	no
 lab/angle16/Angle16Interval.lean	-	-	no	2	0	0	no	no
 lab/angle16/Angle16Primal.lean	-	-	no	4	0	0	no	no

@@ -889,7 +889,7 @@ side by side instead of one being merged away.
 | AX04 | gap | Unknown | open | computer-assisted | FINDINGS.tsv | tile the 19-site block into a global bound; test the 1/2 barrier |
 | AX06 | gap | Weird | fixed | computer-assisted | FINDINGS.tsv | historical priority of the cutoff value and the orbit classification is unverified |
 | AX08 | gap | Meta | fixed | verified | FINDINGS.tsv | keep the fence list in CI; finish or retire the 7 drafts |
-| AX09 | gap | Unknown | open | derived | FINDINGS.tsv | identify j along a subsequence; ask Bloom/Raghavan about priority |
+| AX09 | gap | Unknown | open | derived | FINDINGS.tsv | Identify an explicit index, prove the full limit or obtain the smaller range from published inputs. Worldwide priority remains unverified. |
 | AX14 | gap | Meta | fixed | proof-checked | FINDINGS.tsv | keep the six-run audit in CI; extend to the fenced drafts |
 | B02 | gap | Everything | open | reported | FINDINGS.tsv | extract |
 | B05 | gap | Everything | open | verified | FINDINGS.tsv | shapes |
