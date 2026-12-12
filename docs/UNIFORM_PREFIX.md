@@ -6,6 +6,8 @@ Erdős [problem 142](https://www.erdosproblems.com/142) asks for an asymptotic f
 
 | Question | Current evidence | Remaining work |
 |---|---|---|
+| Can one set retain a positive fraction even when the prime estimate is vacuous? | [Complete blocks](../lab/short_blocks/README.md) guarantee 1/3 for $k\ge5$, 2/5 for $k\ge6$, 1/2 for $k\ge7$ and 2/3 for $k\ge11$. | Improve the unrestricted fraction without imposing the same gaps. |
+| What would convergence at the ends of those gaps imply? | [Convergence criterion](../lab/short_blocks/ShortLimit.lean) identifies it with dyadic doubling for the chosen set and parameter. | Determine whether the doubling limit holds at every sufficiently large scale. |
 | Can one set approximate every prefix as the forbidden length grows? | [Uniform prefix theorem](../lab/uniform_prefix/UniformPrefix.lean) gives an explicit finite error for every prime below the forbidden length, starting at five. | Improve the leading constant four without the prescribed gaps. |
 | Can the loss always be smaller than order 1/k? | [Two-prefix obstruction](../lab/uniform_prefix/Obstruction.lean) and [matching witness](../lab/uniform_prefix/Attain.lean) give the exact minimum worst loss on that pair for k congruent to 3 modulo 6, starting at 9. | Find the optimal unrestricted coefficient or show how it varies with k. |
 | What changes if the first finitely many lengths are ignored? | [The paper](../lab/uniform_prefix/Paper.pdf) proves that the specified gaps force a late loss of at least 4/(k+1). | The two-prefix obstruction alone gives no conclusion for the unrestricted limiting problem. |
@@ -19,6 +21,12 @@ From the repository root, run the following command with Python and Lean 4.35.0 
 
 ~~~sh
 python -B lab/uniform_prefix/replay.py
+~~~
+
+The separate [complete-block study](../lab/short_blocks/ShortBlocks.pdf) has a seven-module replay. Its last two modules prove the finite bounds and the tail equivalence. The paper gives the separate lower-limit argument using Behrend’s theorem.
+
+~~~sh
+python -B lab/short_blocks/replay.py
 ~~~
 
 The [21-target audit](../lab/dyadic_regularity/ROADMAP.md) distinguishes the exact finite answers, refutations and conditional or open cases. The preprints are AI-assisted and unrefereed. The [Atlas](https://github.com/0thernes/erdos-142-atlas) and [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) share these study files.

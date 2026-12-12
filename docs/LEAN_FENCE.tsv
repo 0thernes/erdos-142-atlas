@@ -945,6 +945,13 @@ lab/scale_windows/Thin.lean	-	-	no	4	0	0	no	no
 lab/scale_windows/Twelve.lean	-	-	no	2	0	0	no	no
 lab/scale_windows/Two.lean	-	-	no	4	0	0	no	no
 lab/scale_windows/Weight.lean	-	-	no	5	0	0	no	no
+lab/short_blocks/Blocks.lean	-	-	no	3	0	0	no	no
+lab/short_blocks/Growth.lean	-	-	no	40	0	0	no	no
+lab/short_blocks/ShortBlocks.lean	-	-	no	4	0	0	no	no
+lab/short_blocks/ShortDefect.lean	-	-	no	4	0	0	no	no
+lab/short_blocks/ShortLimit.lean	-	-	no	2	0	0	no	no
+lab/short_blocks/ShortPrefix.lean	-	-	no	8	0	0	no	no
+lab/short_blocks/ShortSum.lean	-	-	no	8	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no
 lab/sparse_formal/LocalWindows.lean	-	-	no	4	0	0	no	no
 lab/sparse_formal/OneThreeDensity.lean	-	-	no	24	0	0	no	no

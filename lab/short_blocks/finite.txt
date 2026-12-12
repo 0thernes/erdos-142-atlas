@@ -1,0 +1,9 @@
+k=5 n=6 exact maxima 4,8,16,32=[4, 7, 13, 22] choices=[1, 2, 4, 745] families=5960 N=1..192 cuts=1144320 exact equalities through 32=[]
+k=6 n=5 exact maxima 4,8,16,32=[4, 7, 13, 24] choices=[1, 4, 26, 140] families=14560 N=1..160 cuts=2329600 exact equalities through 32=[]
+k=7 n=4 exact maxima 4,8,16,32=[4, 7, 14, 28] choices=[1, 6, 9, 3] families=162 N=1..128 cuts=20736 exact equalities through 32=[]
+k=11 n=3 exact maxima 4,8,16,32=[4, 8, 15, 30] choices=[1, 1, 6, 1] families=6 N=1..96 cuts=576 exact equalities through 32=[6]
+Independent subsets through 17 inclusive (including length zero): 1048572
+Exact maxima and complete optimizer lists through 32 inclusive: 132 length/parameter pairs including zero
+Four-shell free sets: 20688
+Prefix comparisons: 3495232 (exact through 32, subadditive upper bounds thereafter)
+Negative control k=11 n=3 N=6: 4/6 = 2/3, ruling out any larger uniform fraction for this construction, including 3/4.

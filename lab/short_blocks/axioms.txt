@@ -1,0 +1,33 @@
+Lean 4.35.0, warnings as errors, fresh build and leanchecker replay
+0063699b844754c7914c2e71b8f5f590d1aa0af66bdbc2f185d9e7da904a567c  Growth.lean
+'ScaleGrowth.unavoidable_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.prime_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.even_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.doubling_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.doubling_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+4d2f76c7985201db98550339458b9a1172e51ca3b20de50944d3d8e3ff21e00d  Blocks.lean
+'ScaleGrowth.T_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.T_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+719a3e005c94a1ca05367bce64dbc4d0b47135ff45896bb63905f0d5a80228cc  ShortBlocks.lean
+'ShortBlocks.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+5c414b7caf23e40952299dd1925459823f486cfad22545c5d30e734733b1f671  ShortSum.lean
+'ShortBlocks.two_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+062d7b253189103742aae139d5f5c078ad981a27d9c9d672440336b9e0ddd026  ShortPrefix.lean
+'ShortBlocks.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+88879663acc4aa9781800cb553bbcf0ee51783eda40cc742aff6af62b8435a9d  ShortDefect.lean
+'ShortBlocks.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+a7cc8fe593f545fd2210b56b8e09a1800a626c4d8697f2c8dcf68c4f818088ea  ShortLimit.lean
+'ShortBlocks.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBlocks.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,239 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,65,94}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Tracking finite progression-free maxima with complete dyadic blocks},pdfauthor={Alexander Stephen Donahue}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Tracking finite maxima with complete blocks]{Tracking finite progression-free maxima\\ with complete dyadic blocks}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{Independent Researcher, Spokane, Washington.
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}.
+\href{https://github.com/0thernes}{GitHub 0thernes}.}
+\subjclass[2020]{Primary 11B25. Secondary 05D05, 11B30, 68V15}
+\keywords{Arithmetic progressions, infinite sets, extremal functions, doubling, Lean 4}
+\date{December 12, 2026}
+\begin{document}
+\begin{abstract}
+For each $k\ge5$ we construct a single infinite set without a nonconstant
+$k$-term arithmetic progression that realizes at least a third of the
+finite maximum in every initial interval. The fraction improves to
+$2/5$, $1/2$ and $2/3$ for $k\ge6,7,11$, respectively.
+The construction uses complete optimizers and a comparison for two
+complementary intervals. We determine its exact lower limiting fraction
+and characterize convergence at the ends of the gaps by a doubling
+condition on the finite maximum. The uniform bounds, finite comparisons
+and convergence criterion have Lean 4 proofs.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $I_N=\{0,\ldots,N-1\}$. A set is $k$-free if it contains no
+$a,a+d,\ldots,a+(k-1)d$ with $d>0$. Write $r(N)=r_k(N)$ for the largest
+size of a $k$-free subset of $I_N$ and $A(N)=|A\cap I_N|$.
+Erd\H os problem 142 \cite{erdos} asks for an asymptotic formula
+for $r_k(N)$ at fixed $k$. Here the finite maxima serve as benchmarks.
+How much of each maximum can one keep if every choice is permanent?
+
+The ternary construction in \cite{triples} gives a quarter for $k=3$.
+The prime comparison in \cite{uniform} gives fractions tending to one
+as $k$ grows, but for $k=6,7$ its numerical estimate is vacuous.
+We give a complementary bound by retaining whole extremizers on
+shorter intervals. The usual problem with this approach is a cut
+through an extremizer whose points may lie mostly near its right end.
+
+\begin{theorem}\label{main}
+Let $k\ge5$ and $n\ge3$ be integers satisfying
+\begin{equation}\label{safe}
+  2(n+2)\le (k-1)(n-2).
+\end{equation}
+There exists an infinite $k$-free set $A$ such that
+$2r_k(N)\le n A(N)$ for every integer $N\ge1$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Minimum $k$ & 5 & 6 & 7 & 11\\
+Parameter $n$ & 6 & 5 & 4 & 3\\
+Guaranteed fraction $2/n$ & $1/3$ & $2/5$ & $1/2$ & $2/3$\\
+\hline
+\end{tabular}
+\end{center}
+For each $k$ one can take the strongest applicable column. A different
+choice of $n$ generally changes the set. For $k=11$ the construction
+with $n=3$ takes exactly four of the first six sites, where $r(6)=6$.
+
+\section{Preliminaries and construction}
+Monotonicity and subadditivity of $r$ follow by restriction and
+translation. Start with $I_4$ and no other points before $n+2$.
+For $j\ge0$ put $w=2^j$, $L_j=4w$, $B_j=(n+2)w$ and $M_j=2nw$.
+Leave $[B_j,M_j)$ empty. On $[M_j,2B_j)$ take $M_j+T_j$, where
+$T_j$ is any optimizer on $I_{L_j}$. The shells meet exactly
+since $2B_j=B_{j+1}$.
+A hypothetical progression ending in this shell would have
+$(k-1)d<2B_j$. By \eqref{safe}, $d\le M_j-B_j$. Thus a step from
+below $B_j$ cannot reach $M_j$. All terms must belong to the same
+translated optimizer, a contradiction. Each shell contributes at
+least one point, so the resulting set is infinite.
+
+Set $F_j=r(L_j)$ and $S_j=A(B_j)=A(M_j)$. Thus
+\begin{equation}\label{rec}
+ S_0=4,\qquad S_{j+1}=S_j+F_j .
+\end{equation}
+
+\begin{lemma}\label{pieces}
+For nonnegative integer lengths $a,b$ the following bounds hold.
+\begin{align}
+ a+b=L_j &\quad\Longrightarrow\quad r(a)+r(b)\le S_j,\label{pair}\\
+ a+b=M_j &\quad\Longrightarrow\quad 2(r(a)+r(b))\le n S_j.\label{big}
+\end{align}
+\end{lemma}
+\begin{proof}
+At $j=0$ use $r(t)\le t$. To prove \eqref{pair} at $j+1$, one
+of the lengths is at least $L_j$. Remove $L_j$ from that length,
+paying at most $F_j$ by subadditivity. The two remaining lengths
+sum to $L_j$. Apply induction and \eqref{rec}. In particular $F_j\le S_j$.
+
+For \eqref{big} at $j+1$ the two lengths sum to $nL_j$. Remove
+$n-1$ pieces of length $L_j$, each time from one of the two lengths.
+This works because while the remaining sum is at least $2L_j$, one
+of its terms is at least $L_j$. Use \eqref{pair} for the last pair.
+The cost is at most
+\[
+ (n-1)F_j+S_j\le \tfrac n2(F_j+S_j)=\tfrac n2 S_{j+1},
+\]
+since $(n-2)(S_j-F_j)\ge0$.
+\end{proof}
+
+\section{Proof of the uniform bound}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Before $B_0$, $A(N)=\min(N,4)$ suffices. Inside a shell abbreviate
+$L=L_j$ and $M=M_j$. For $0\le x\le L$ let $u=|T_j\cap I_x|$.
+The unseen portion has at most $r(L-x)$ points. Consequently
+\[
+ F_j\le u+r(L-x).
+\]
+The two lengths $M+x-L$ and $L-x$ sum to $M$. Lemma~\ref{pieces}
+and subadditivity now give
+\begin{align*}
+ 2r(M+x)&\le 2r(M+x-L)+2F_j\\
+ &\le 2r(M+x-L)+2r(L-x)+2u\\
+ &\le n S_j+2u\le n A(M+x).
+\end{align*}
+The case $x=0$ covers the preceding gap by monotonicity.
+\end{proof}
+
+\section{When the gap ends approach the lower bound}
+Fix one of the four columns of the table, allowing any larger $k$.
+Put $Q_j=r(M_j)$ and define the nonnegative integers
+\[
+ D_j=2F_j-F_{j+1},\qquad E_j=S_j-F_j,\qquad H_j=n S_j-2Q_j.
+\]
+Then $E_0=0$ and $E_{j+1}=E_j+D_j$.
+The excess $H_j$ measures the distance from equality at a gap end.
+
+\begin{theorem}\label{criterion}
+For $3\le n\le6$ satisfying \eqref{safe},
+\begin{equation}\label{sand}
+ (n-1)E_j\le H_j\le 8E_{j+2}.
+\end{equation}
+Furthermore,
+\[
+ \frac{A(M_j)}{r(M_j)}\longrightarrow\frac2n
+ \quad\Longleftrightarrow\quad
+ \frac{r(2L_j)}{r(L_j)}\longrightarrow2 .
+\]
+\end{theorem}
+\begin{proof}
+By \eqref{pair}, $2r(L_j/2)\le S_j$. Cover $M_j=nL_j/2$
+with whole blocks and at most one half block. For odd $n$ this gives
+$2Q_j\le(n-1)F_j+S_j$. For even $n$ it gives $2Q_j\le n F_j$,
+which is at least as strong. These inequalities give the lower bound.
+For the other direction, cover $4L_j-M_j$ with $8-n$ half blocks.
+Then $2F_{j+2}\le2Q_j+(8-n)S_j$, so
+\[
+ H_j\le 8S_j-2F_{j+2}
+      =6E_j+2D_j+2E_{j+2}\le 8E_{j+2}.
+\]
+Here we used \eqref{rec} twice and $E_{j+2}\ge E_j+D_j$.
+
+Since $F_j\le Q_j\le3F_j$ and $F_{j+1}\le2F_j$, the lower
+bound in \eqref{sand} shows $H_j/Q_j\to0$ implies $D_j/F_j\to0$.
+Conversely, fix a positive integer $t$. Eventually
+$(t+2)D_j\le F_j$. It follows that
+\[
+ (tE_{j+1}-F_{j+1})-(tE_j-F_j)=(t+1)D_j-F_j\le-1.
+\]
+For $D_j=0$ use $F_j\ge1$. Thus $tE_j\le F_j$ eventually.
+As $t$ is arbitrary, $E_j/F_j\to0$. The upper bound in \eqref{sand}
+and $F_{j+2}\le4F_j$ finish the proof.
+\end{proof}
+
+\begin{corollary}\label{liminf}
+The constructed set satisfies
+$\liminf_{N\to\infty}A(N)/r(N)=2/n$ for these four choices.
+No $k$-free set with these same empty gaps has a larger lower limit.
+\end{corollary}
+\begin{proof}
+If $H_j/Q_j$ were bounded below by $\eta>0$ eventually, then
+$E_{j+2}\ge\eta Q_j/8\ge\eta F_{j+2}/32$. Hence for all large $m$,
+\[
+ S_{m+1}\le \big(1+(1+\eta/32)^{-1}\big)S_m .
+\]
+The factor is strictly less than two. This contradicts $S_m\ge F_m$
+and $F_m=2^{m-o(m)}$ by the three-term lower bound of Behrend
+\cite{behrend,elkin}, since three-term-free sets are $k$-free.
+Therefore $H_j/Q_j$ has lower limit zero. Apply Theorem~\ref{main}
+and restrict to the gap ends for the opposite inequality.
+Any other $k$-free set with these gaps contributes at most $F_i$ in each
+occupied block. Its count at $M_j$ is at most $S_j+n-2$ by the initial
+interval bound, and $Q_j$ tends to infinity.
+\end{proof}
+
+\section{Formal proof and Lean 4 verification architecture}
+The study uses Lean 4.35.0 and the standard library.
+\texttt{Growth} and \texttt{Blocks} from \cite{uniform} supply the
+Boolean model of a free set, the finite maximum and optimizer selection.
+Each selected optimizer is used only on its finite interval.
+\texttt{ShortBlocks} proves separation. \texttt{ShortSum} proves
+Lemma~\ref{pieces}. The declaration \texttt{ShortBlocks.track} in \texttt{ShortPrefix.lean}
+provides one free indicator with unbounded counts and the bound
+at every prefix. \texttt{ShortDefect} and \texttt{ShortLimit} prove
+\eqref{sand} and the equivalence in Theorem~\ref{criterion}. For a
+nonnegative ratio with positive denominator the predicate
+\texttt{Small} means that, for every natural $t$, eventually $t$
+times the numerator is at most the denominator. Corollary~\ref{liminf}
+uses a separate written growth argument. Its appeal to Behrend's
+theorem and the limiting deduction are outside the Lean proof.
+
+The independent enumeration checks all choices of four optimizers at
+the four minimal parameters. It uses exact maxima up to length 32 and
+subadditive upper bounds thereafter. These tests supply no premises to
+Lean. The results leave unrestricted optimal fractions and the fixed-$k$
+asymptotic formula open. AI assistance included exploration, formalization,
+verification and drafting. This preprint is unrefereed.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom (ed.), \emph{Erd\H os Problems},
+\href{https://www.erdosproblems.com/142}{Problem 142}.
+\bibitem{triples} A. S. Donahue, \emph{Prescribed prefix counts in infinite
+sets without three-term progressions}, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/c3a1a45/lab/prefix_profiles}{research files}.
+\bibitem{uniform} A. S. Donahue, \emph{One infinite set for all finite
+progression-free optima}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/uniform-prefix-v1.0.0/lab/uniform_prefix}{version 1.0.0}.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three
+terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\bibitem{elkin} M. Elkin, An improved construction of progression-free sets,
+\emph{Israel J. Math.} \textbf{184} (2011), 93--128.
+\href{https://arxiv.org/abs/0801.4310}{arXiv:0801.4310}.
+\end{thebibliography}
+\end{document}

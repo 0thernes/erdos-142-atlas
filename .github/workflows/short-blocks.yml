@@ -1,0 +1,37 @@
+name: Complete dyadic blocks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/short_blocks/**'
+      - '.github/workflows/short-blocks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Check all prefixes, doubling criterion and finite controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+    defaults:
+      run:
+        working-directory: lab/short_blocks
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify the study inventory
+        run: sha256sum -c SHA256SUMS
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          dirname "$(elan which lean)" >> "$GITHUB_PATH"
+      - name: Compile and replay seven modules and compare finite checks
+        run: python3 -B replay.py

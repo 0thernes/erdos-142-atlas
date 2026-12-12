@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **[Complete dyadic blocks](lab/short_blocks/README.md) · proof-checked.** One infinite progression-free set retains at least a third of every finite maximum for $k\ge5$, two fifths for $k\ge6$, half for $k\ge7$ and two thirds for $k\ge11$. The [paper](lab/short_blocks/ShortBlocks.pdf) gives the construction. [Lean](lab/short_blocks/ShortLimit.lean) also relates convergence at the ends of its gaps to the open doubling question.
+
 - [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
 
 The new comparison uses a fixed displacement and witness. The [scalar affine bound](lab/affine_ceiling/README.md) covers arbitrary depths in another family. Neither result resolves Erdős #142. These versions identify source on main. Cite the exact commit when reproducing a calculation.
