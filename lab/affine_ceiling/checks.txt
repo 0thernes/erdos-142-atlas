@@ -1,0 +1,11 @@
+Grid denominator 24, triples 30625, zero slopes 1225
+Largest sampled G = 15068699/19500000 at (b,s,a) = (11/12,13/12,13/24)
+Gap to 387/500 on this grid = 24301/19500000
+High profile constant, cuts 153, paired knots 755, strict 0
+Largest sampled ordinary output mass = 17376491/55248000
+High profile decreasing, cuts 153, paired knots 755, strict 353
+Largest sampled ordinary output mass = 168801899/552480000
+Terminal cuts 217, width samples 5425, polynomial integral 47/3840
+Ordinary slack = 57157/2302000000 terminal slack = 177911/13812000000
+Negative control passed. Doubling the area allowance breaks the scalar budget.
+PASS exact finite checks. No inference of a grid optimum over real cuts.
