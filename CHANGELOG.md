@@ -3,6 +3,11 @@
 ## [Unreleased]
 
 - **12 December 2026.** Added [sharp localizing degrees](lab/edge_transfer/README.md), finite and limiting Lean results, signed measures and the [8–28 audit](lab/edge_transfer/Roadmap.md). See ET16F1 through ET16F3.
+
+- **Item 26 · 12 December 2026.** [Counting exchanges](lab/entropy_exchange/README.md) proves the degree-five and six-replacement thresholds and gives a one-point reversal for actual counts. Separated copies amplify the logarithmic loss to the extremal scale. The existing [21-item evidence audit](lab/partition_law/coverage.md) records the remaining gaps.
+
+- **SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
+
 - **Sharp density variation · 12 December 2026.** The [two-prime comparison](lab/scale_growth/README.md) gives the leading constant one for the worst relative doubling loss as the progression length grows. The [roadmap review](lab/scale_growth/ROADMAP_08_28.md) distinguishes exact results from partial and conditional answers.
 
 - **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.

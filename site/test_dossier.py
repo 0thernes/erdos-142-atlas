@@ -32,6 +32,7 @@ class DossierNumbers(unittest.TestCase):
         studies = {
             'adjacent-coefficients': ('adjacent_coefficients', 'Bulk.pdf', 'README.md', 'verification.json'),
             'p9': ('p9', 'P9.pdf', 'README.md', 'HigherLengths.md'),
+            'counting-exchanges': ('entropy_exchange', 'exchange.pdf', 'ExchangeBounds.lean', 'checks.txt'),
             'sharp-avoidance': ('entropy_stability', 'sharp-avoidance.pdf', 'SharpAvoidance.lean', 'checks.txt'),
         }
         for section, (folder, *names) in studies.items():
@@ -199,6 +200,14 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("conditional on Lu", self.text)
         for name in ("paper.pdf", "verify_walk.py"):
             self.assertIn("/main/lab/capacity32/" + name, self.page)
+
+    def test_exchange_counts_and_scope(self):
+        part = self.page.split('<h3 id="counting-exchanges">', 1)[1].split('<h3', 1)[0]
+        for phrase in ('125 to 124', 'at most six points', 'Seven is the first',
+                       'counting question remains open', 'lab/partition_law/coverage.md'):
+            self.assertIn(phrase, part)
+        rows = (ROOT / 'lab/partition_law/coverage.md').read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r'^\| (\d+) \|', rows, re.M), list(map(str, range(8, 29))))
 
     def test_avoidance_equality(self):
         self.assertIn('id="sharp-avoidance"', self.page)

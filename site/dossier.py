@@ -690,6 +690,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="sharp-avoidance">How much do intersecting progressions add?</h3>
 <p><b>11 December 2026 · item 26 · proof-checked.</b> Let t be the minimum number of points whose deletion leaves the surviving progressions pairwise disjoint. For triples the lower bound on the number of independent sets gains a factor of (50/49)<sup>t</sup> over the usual product estimate. On the five sites 0, 1, 2, 6 and 12 the bound is exactly 25.</p>
 <p>Lean verifies the sharp factor for every progression length k ≥ 3, the general finite hypergraph inequality at rational sampling probabilities, and all equality cases. Equality requires that each component with edges consist of one edge or a pair meeting in exactly one vertex. The all-length asymptotic questions remain open. %s · %s · %s</p>
+<h3 id="counting-exchanges">Can fewer progressions mean fewer independent sets?</h3>
+<p><b>12 December 2026 · item 26 · proof-checked.</b> In the set 1, 2, 3, 4, 6, 7, 8, 10 replace 10 by 9. The number of progressions drops from nine to eight. The number of independent subsets also drops, from 125 to 124. The largest independent subsets still have size five, but there are now four of them instead of seven.</p>
+<p>The corrected lower bound goes up. It always increases when an equal-size swap of at most six points saves a progression. Seven is the first possible failure. Repeating the one-point example across disjoint blocks gives a logarithmic loss proportional to the interval extremal number. The all-length counting question remains open. %s · %s · %s · %s</p>
 <h3 id="p11">Five-term digit lifts and the staircase test</h3>
 <p><b>11 December 2026 · P11 · unrefereed.</b> A digit alphabet of limiting density 7/12 gives a binary loss coefficient of 5.517446 for five-term progressions, compared with O’Bryant’s 6. The exponent stays at 1/3. Hunter previously announced a constant saving. Lean verifies the finite exclusion and a four-term obstruction. The averaging argument and the asymptotic bound remain paper-only.</p>
 <p>Across lengths 3 through 16 the proposed staircase fits the constructed bounds much better than the finite optima. Neither comparison decides the conjecture. %s · %s</p>
@@ -710,6 +713,10 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lab/entropy_stability/sharp-avoidance.pdf", "Sharp avoidance paper"),
        src("lab/entropy_stability/SharpAvoidance.lean", "Standalone Lean proof"),
        src("lab/entropy_stability/checks.txt", "Reproduction log"),
+       src("lab/entropy_exchange/exchange.pdf", "Exchange paper"),
+       src("lab/entropy_exchange/ExchangeBounds.lean", "Lean proof"),
+       src("lab/entropy_exchange/checks.txt", "Verification log"),
+       src("lab/partition_law/coverage.md", "Items 8–28"),
        src("lab/p11_staircase/paper.pdf", "Digit lifts paper"),
        src("lab/p11_staircase/README.md", "Data, proof scope and reproduction"))))
 

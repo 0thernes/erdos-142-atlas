@@ -2912,6 +2912,10 @@ add("ES26F1", "gap", "Anything",
     "A k-uniform host at vertex deletion distance t from maximum degree one gains a sharp factor per deletion in the Harris lower bound. For triples at probability one half it is 50/49. Equality components are single edges or loose pairs, with isolates allowed.",
     "lab/entropy_stability/SharpAvoidance.lean, Rigidity.classification, Rigidity.fair, HostPair.induced_edges and Stability.optimal_AP. lab/entropy_stability/checks.txt. Harris 1960.",
     "Test whether the correction forces excess at unbounded interval lengths. SP-43 remains open. Priority unverified.", "accepted", "proof-checked")
+add("EX26F1", "gap", "Anything",
+    "The corrected counting score for triples has a sharp six-point exchange rule. A single replacement can raise the score and lower the true count. Separated copies give a logarithmic loss proportional to the interval extremal number.",
+    "lab/entropy_exchange/ExchangeBounds.lean, PeelCap.capped_iff, SixExchange.exchange, SevenAP.reversal, SevenAP.one_reversal, Amplify.packed_iff, Amplify.interval_gap, Amplify.maximal_counts. lab/entropy_exchange/checks.txt.",
+    "The comparison concerns induced hosts. SP-43 and the asymptotic formula in problem 142 remain open. Priority unverified.", "accepted", "proof-checked")
 add("ND69F1", "issue", "Uncanny Valley",
     "For the leading Behrend objective the nearest-dimension scaled loss over integers N≥2 is uniquely maximal at N=69, d=3. The estimate for the optimizing integer uses a different rule.",
     "lab/nearest_dimension/NearestDimension.lean, nearestMax and uniqueDimension. The README derives the real SquareLog input. See also grok-dossier/lean-ci/proofs/BehrendRounding.lean.",
@@ -3026,6 +3030,19 @@ add("S1FIX12", "issue", "Opposite",
     "GR122, GR185, CD26B4, neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean. Corrects: M27.",
     "Keep minimum maximal size separate from maximum size.",
     "fixed", "verified")
+
+add("SP46F1", "gap", "Anything",
+    "For each fixed legal prefix the constrained maximum divided by r3(N) tends to 1. All target counts in the finite range admit vanishing relative error.",
+    "lab/prefix_profiles/Limit.lean, Peak.extension and Peak.scheduled.",
+    "Quantify the largest prefix lengths that admit uniform approximation.", "accepted", "proof-checked")
+add("SP46F2", "problem", "Anything",
+    "One infinite 3-AP-free set extending a prescribed pattern realizes every cluster value in [0,1] along each member of a prescribed countable family of unbounded length sets. The optimal limsup is 1.",
+    "lab/prefix_profiles/Cluster.lean, Peak.clusterFamily and Profile.lean, Peak.profile.",
+    "Bound the separation of successive near-optimal lengths.", "accepted", "proof-checked")
+add("SP46F3", "gap", "Anything",
+    "A ternary block construction has at least r3(N)/4 sites for every N. Its normalized liminf is exactly 1/4.",
+    "lab/prefix_profiles/Uniform.lean, Uniform.four and Sharp.lean, Uniform.sharp.",
+    "Determine the supremal liminf over all infinite 3-AP-free sets.", "accepted", "proof-checked")
 
 add("ET16F1", "gap", "Formalization",
     "On sufficiently long intervals the sharp SOS row degree for a k-AP slack times a squared degree-t test is t + ⌈k/2⌉. Triple tests of degree r−1 need one extra level in general.",

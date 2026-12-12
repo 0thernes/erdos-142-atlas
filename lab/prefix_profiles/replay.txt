@@ -1,0 +1,68 @@
+Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Forward enumeration found 293822 legal sets at N=27.
+r(0)..r(27) = 0 1 2 2 3 4 4 4 4 5 5 6 6 7 8 8 8 8 8 8 9 9 9 9 10 10 11 11
+Independent bit checks on 262143 binary strings agree in counts and optima through 17.
+Exact prefix optima for 0 <= M <= N <= 17: 49350 cases, 48099 below r(N) (including M=N).
+The optimal seed {0,2} at M=3 reaches only 3 at N=5, where r(5)=4.
+Corruption test passed. Adding site 4 creates the triple (0,2,4).
+Shift check for M=0..4, L=0..7, t=1..6: 25110 instances, 87885 translations, 4450 discarded sites across translations.
+Geometric family through 27: 12 distinct paths, 96 orientations including repeats, minimum count/r(N) = 1/2.
+All finite checks passed.
+6de3a92b0b5a3006069ca58544486a93009e201bc6706313a33c068326614f8c Uniform.lean 21
+52ed89d06a4a7f1f54f56fe600832e36839dcddfdbdde7a386efe693fbcb5c3a Shifts.lean 1
+988d96c44d558643dab610606a0d68973feffad37ba4a20f4387a612f35bdd3c Peak.lean 4
+959496886a529b9d1993bb9a943077fd93e4f65072405ef5017e300087a6daad Thin.lean 2
+339f8c0424ae8a34cedc31c5260b1610cdf28b8dbf63424629befe1c932a8f56 Schedule.lean 6
+a68d0d95d496120a499b18a99ee6ff184c0feb0964b289e458e299fda0bd8909 Roth.lean 1
+9ca2ae6ec6fd321f666231eaf7482cc837bf94249caadad584a748cecc275afe Limit.lean 4
+2faead434b3b79611d90edd9c36caadecbdc118c5335e39f914af4da6befd8ff Profile.lean 1
+cb692b55fd1c1621e661667c2e753f5e88e78abedb3d1cd030b62e1a41fcc692 Cluster.lean 2
+ee911cd31117fe0e917c40407cea11104c9cd8976caea931214f62f55a8c65ac Sharp.lean 5
+'Uniform.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.r_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.r_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.glue' depends on axioms: [propext, Quot.sound]
+'Uniform.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.extremal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.prefix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.large' depends on axioms: [propext, Quot.sound]
+'Uniform.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.targeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.inPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.clusterFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peak.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.stage_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.roth_le_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 47 public theorem declarations in 10 modules

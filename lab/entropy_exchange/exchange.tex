@@ -1,0 +1,190 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={When fewer arithmetic progressions give fewer independent sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ps}{\Psi}
+\title[Fewer progressions and fewer independent sets]{When fewer arithmetic progressions give fewer independent sets\\[4pt]
+\large Sharp exchange bounds for a corrected counting inequality}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://github.com/0thernes}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Computer-assisted research and Lean formalization with OpenAI Codex. Preprint DOI \href{https://doi.org/10.5281/zenodo.25120541}{10.5281/zenodo.25120541}.}
+\subjclass[2020]{Primary 11B25, 05D05. Secondary 05C65, 05A15, 68V15.}
+\keywords{Arithmetic progressions, independent sets, extremal functions, exchange, Lean 4}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+We study a product lower bound for the number of three-term-progression-free subsets of an integer set. The bound rewards intersections via the minimum number of vertex deletions needed to leave a matching. Its maximizers have maximum degree at most five. Saving a progression in an equal-size exchange of at most six points always increases the bound. Seven is the first possible failure, even on integer sets attaining equality. The actual count can fall already in a one-point exchange between sets of maximum degree five. We amplify that reversal on separated copies indexed by an extremal progression-free set. The logarithmic loss can be a fixed positive multiple of the interval extremal number. This obstructs a local optimization rule for the counting problem while leaving the asymptotic formula for the extremal function open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $r_3(N)$ be the largest size of a subset of $[N]=\{1,\ldots,N\}$ containing no nonconstant three-term arithmetic progression. Write $\I(B)$ for the number of such subsets of $B$, including the empty set. Erd\H os problem~142 asks for an asymptotic formula for $r_k(N)$ \cite{problem}. A related question of Cameron and Erd\H os asks whether
+\begin{equation}\label{eq:count}
+  \log_2\I([N])=(1+o(1))r_3(N).
+\end{equation}
+Balogh, Liu and Sharifzadeh \cite{bls} proved a constant-factor upper bound for the logarithm on a subsequence. Morris, Ortega and Ru\'e \cite{mor} proved a constant-factor upper bound at all lengths. The coefficient one in \eqref{eq:count} remains the issue for triples.
+
+One attack on \eqref{eq:count} maximizes a certified lower bound over subhosts of $[N]$. Any excess of a fixed positive proportion above $r_3(N)$ in its base-two logarithm at unbounded lengths would disprove \eqref{eq:count}. We determine which local comparisons preserve such a bound and where those comparisons misorder the true counts.
+
+\section{Preliminaries}
+A finite hypergraph has $s$ vertices and $m$ edges, each a three-element set. Deleting a vertex discards all incident edges. Let $t$ be the least number of vertices whose deletion leaves the surviving edges pairwise disjoint. The empty family qualifies. In an integer host $B$ the edges are precisely the triples $a<b<c$ with $a+c=2b$. Put
+\begin{equation}\label{eq:score}
+   \ps(B)=2^{|B|}(7/8)^{m(B)}(50/49)^{t(B)}.
+\end{equation}
+The earlier finite inequality \cite{prior} gives $2t\le m$ and $\I(B)\ge\ps(B)$. Equality holds for a disjoint union of single edges and pairs meeting at one vertex, together with isolated vertices. Only this direction of the equality theorem is needed here.
+
+For completeness, repeatedly choose two intersecting edges, record the pair, and delete one of their common vertices. If $p$ pairs are selected before reaching a matching, then $p\ge t$. Each original edge occurs in at most one selected pair. Treat all remaining original edges singly. Under independent fair bits a singleton edge is avoided with probability $7/8$, and a pair intersecting in at least one point is avoided with probability at least $1-2/8+1/32=25/32$. Harris's inequality \cite{harris} for the decreasing avoidance events gives the product bound with $p$ in place of $t$. Since $(25/32)/(7/8)^2=50/49$, this proves the inequality. For disjoint components of the stated types the avoidance events are independent and each pair costs exactly one deletion.
+
+\section{Formal proof of the exchange bounds}
+\begin{lemma}\label{lem:drop}
+For two induced hosts in the same hypergraph,
+\[
+ t(B)-t(C)\le |B\setminus C|.
+\]
+In particular deleting a vertex lowers $t$ by either zero or one.
+\end{lemma}
+\begin{proof}
+Delete $B\setminus C$ and then restrict a minimum deletion set for $C$ to the remaining vertices. The surviving family is a subfamily of a matching. Monotonicity under restriction gives the other assertion.
+\end{proof}
+
+\begin{theorem}\label{th:degree}
+Deleting a vertex strictly increases $\ps$ exactly when its current degree is at least six. A host uniquely maximizes $\ps$ over its own subsets exactly when its maximum degree is at most five. In an optimizer over a fixed ambient set every omitted point would complete at least six edges on insertion.
+\end{theorem}
+\begin{proof}
+For degree $q$ the ratio after deletion to before deletion is
+$\frac12(8/7)^q(49/50)^\delta$ with $\delta\in\{0,1\}$ by Lemma~\ref{lem:drop}. Its largest possible value for $q\le5$ is below one since $8^5<2\cdot7^5$. Its smallest value for $q\ge6$ is above one since $49\cdot8^6>100\cdot7^6$. Degrees can only decrease under further deletions. This gives uniqueness for the capped host and an improving move otherwise. Apply the same test to the newly inserted vertex to obtain the last assertion.
+\end{proof}
+
+\begin{theorem}\label{th:exchange}
+Suppose $|B|=|C|$, at most $d$ points of $B$ are lost, and $m(B)-m(C)\ge h\ge0$. Then
+\[
+ \frac{\ps(C)}{\ps(B)}\ \ge\ (8/7)^h (49/50)^d.
+\]
+For $d\le6$ a saving of even one edge guarantees strict improvement. If the numbers of edges agree, the larger deletion distance gives the larger score.
+\end{theorem}
+\begin{proof}
+Cancel the vertex factors in \eqref{eq:score} and use Lemma~\ref{lem:drop}. The integer differences
+\[
+  8\cdot49^6-7\cdot50^6=1\,355\,297\,608,\qquad
+  7\cdot50^7-8\cdot49^7=42\,965\,417\,208
+\]
+give the transition. A realization at seven is required to prove sharpness on arithmetic hosts.
+\end{proof}
+
+\begin{theorem}\label{th:seven}
+There are two 42-point subsets of $[362]$ differing by seven replacements on which saving one edge strictly decreases $\ps$. Both attain equality in the counting inequality.
+\end{theorem}
+\begin{proof}
+Use block labels $J=\{0,1,3,4,9,10,12\}$, each a ternary number with digits zero or one. Any equation $i+k=2j$ in $J$ holds digit by digit without carries, so $i=j=k$. Translate the offsets of block $j$ by $1+29j$. No progression crosses blocks because the offset discrepancy has absolute value at most 28.
+
+Keep $K=\{0,1,2,12,13\}$ in both hosts. In $B$ add $6$ in every block. In $C$ add $14$ in the first six blocks and $5$ in the last. Within every block the triple $(0,1,2)$ survives. The sole additional triple in $B$ is $(0,6,12)$, and that in each of the first six blocks of $C$ is $(12,13,14)$. The last block of $C$ has no other triple. These lists follow by testing each possible midpoint. Thus $B$ has seven loose pairs with one isolated point per block, and $C$ has thirteen single edges and three isolated points. Consequently
+\[
+\begin{array}{c|rr|r}
+ &m&t&\I=\ps\\\hline
+ B&14&7&50^7=781\,250\,000\,000\\
+ C&13&0&2^3\,7^{13}=775\,112\,083\,256
+\end{array}
+\]
+which proves the claim.
+\end{proof}
+
+\section{A reversal for actual counts at the extremal scale}
+
+\begin{theorem}\label{th:actual}
+Write $N=19n$ with $n\ge1$ and $d=r_3(n)$. In $[N]$ there are two sets $U,V$ of size $8d$ and maximum progression degree five, with $m(U)=9d$ and $m(V)=8d$. There is a path from $U$ to $V$ of $d$ one-point replacements. At every step the score strictly increases and the true count strictly decreases. Moreover
+\begin{align*}
+ \log_2\I(U)-\log_2\I(V)
+ &=d\log_2(125/124) \ge \tfrac1{19}\log_2(125/124)\,r_3(N),\\
+ \alpha(U)&=\alpha(V)=5d,\\
+ M(U)&=7^d,\qquad M(V)=4^d.
+\end{align*}
+Here $\alpha$ denotes the maximum size of a progression-free subset and $M$ the number of such subsets at that maximum.
+\end{theorem}
+
+\begin{proof}
+Start with two eight-point hosts
+\[
+ L=\{1,2,3,4,6,7,8,10\},\qquad R=\{1,2,3,4,6,7,8,9\}.
+\]
+Their common progressions are $(1,2,3)$, $(1,4,7)$, $(2,3,4)$, $(2,4,6)$, $(4,6,8)$ and $(6,7,8)$. The other triples in $L$ are $(2,6,10)$, $(4,7,10)$ and $(6,8,10)$. Those in $R$ are $(3,6,9)$ and $(7,8,9)$. The maximum degree is five in both. For a host $H$ set $P_H(z)=\sum_F z^{|F|}$ over progression-free $F\subseteq H$. The coefficients are
+\[
+\begin{array}{c|rrrrrr|r}
+ &1&z&z^2&z^3&z^4&z^5&P_H(1)\\\hline
+ L&1&8&28&47&34&7&125\\
+ R&1&8&28&48&35&4&124 .
+\end{array}
+\]
+All higher coefficients vanish. This finite computation recursively splits each list of sites at its first entry, taking both choices for that entry. Retain a sublist exactly when none of the listed triples is contained in it. This tests $2^8$ distinct subsets per row. The net decrease of one comes from losing three maximum sets while gaining two smaller sets.
+
+Choose a progression-free label set $S\subseteq\{0,\ldots,n-1\}$ of size $d$. For each $i\in S$, place one copy of $L$ or $R$ at shift $19i$. All points lie in $[19n]$. The progression equation for three points with labels $i,j,k$ and offsets $a,b,c$ reads
+\[
+ 19(i+k-2j)=2b-a-c .
+\]
+The right side has absolute value at most 18. Thus $i+k=2j$, hence $i=j=k$. In particular every choice of independent subsets in the individual blocks gives exactly one independent subset of the union. Conversely one recovers each local choice by intersecting the union with its disjoint block and subtracting its shift.
+
+Put $L$ in every block for $U$, and $R$ in every block for $V$. After $j$ replacements the independence polynomial is $P_L^{d-j}P_R^j$. Evaluating at one gives the count, and taking the degree and leading coefficient proves the assertions about the extremum. At each step Theorem~\ref{th:exchange} gives a score increase by a factor of at least $(8/7)(49/50)=28/25$ while the true count changes by the factor $124/125$. Finally partition $[19n]$ into 19 intervals of length $n$. Restriction and translation of a progression-free set show $r_3(19n)\le19r_3(n)$.
+\end{proof}
+
+\begin{corollary}
+Even on equal-size, degree-five hosts with the same independence number, following score-increasing one-point moves need not preserve the number of maximum independent sets up to a factor $2^{o(r_3(N))}$.
+\end{corollary}
+\begin{proof}
+The logarithm of the ratio in Theorem~\ref{th:actual} is at least $r_3(N)\log_2(7/4)/19$ along all multiples of 19.
+\end{proof}
+
+\paragraph{Limits of the construction.}
+The comparison concerns induced hosts. Neither endpoint is asserted to maximize the score among all subhosts of the interval. In particular the loss in this comparison gives no excess of $\log_2\I([N])$ over $r_3(N)$. The label set is extremal by choice, so the construction does not compute $r_3(n)$.
+
+\section{Computational checks}
+We used an exact integer search over intervals of lengths 1 through 34 as a stress test. At a search node let $A$ be the sites already retained and $C$ the sites still possible, including $A$. Count the pairs completing a triple with a site $x$ in each of $A$ and $C$. These counts bound its final degree on insertion. Theorem~\ref{th:degree} forces exclusion if the lower count is at least six, and inclusion if the upper count is at most five. A contradictory assignment prunes the branch.
+
+An upper estimate uses $t\le\lfloor m/2\rfloor$. The resulting score decreases with $m$. If every optional site has lower cost at most five, add the costs relative to $A$ and ignore edges with more than one optional point. Adding all optional sites at these prices upper-bounds every extension, since $2(7/8)^5>1$. At a leaf compute $t$ recursively by taking any two intersecting edges and minimizing over deletions from their union. A valid deletion set must meet that union. A separate search computes $r_3$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $r_3(N)$ & size & edges & $t$ & optimizers\\
+\midrule
+20 & 9 & 14 & 18 & 4 & 10\\
+24 & 10 & 16 & 20 & 4 & 1\\
+28 & 11 & 17 & 19 & 5 & 4\\
+32 & 13 & 18 & 18 & 6 & 8\\
+34 & 13 & 20 & 26 & 7 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are computer-assisted observations. Independent exhaustive enumeration checked every reported field through length 16. A separate check verified the reported witness and its minimum deletion distance at each length through 34. Global optimality beyond 16 relies on the search implementation.
+
+\section{Lean 4 verification architecture}
+The standalone source \texttt{ExchangeBounds.lean} imports only \texttt{Std}. It includes the earlier proof of the corrected counting inequality, then develops the present results. The replay script uses Lean 4.35.0 with warnings as errors, checks dependency reports, and invokes \texttt{leanchecker}. All rational comparisons use positive denominators and cross multiplication. Finite examples reduce in the kernel.
+
+\begin{itemize}
+\item \texttt{PeelCap} treats restriction, deletion and uniqueness up to permutation. In \texttt{SixExchange}, the lemma \texttt{exchange\_ratio} proves the strict comparison under the integer multiplier test and \texttt{tie} treats equal edge counts.
+\item \texttt{SevenAP} enumerates increasing progressions by first site and midpoint. It checks the seven-point realization and the two exact counts in a common 363-bit cube, where the 321 unused bits contribute a shared factor. \texttt{Pattern} proves completeness and uniqueness for the sublist enumeration.
+\item \texttt{APBlocks} proves separation and the slicing bound. \texttt{Amplify} proves the block membership criterion, exact numbers of distinct tuples, the extremal-scale power inequality, and the maximum-size row criterion. The interpretation of a tuple as the union of its shifted rows, polynomial notation and logarithmic reformulation are given in the proof above. The search program is separate from the formal proof.
+\end{itemize}
+\noindent The intrinsic content identifier of the Lean file is\\
+\texttt{\small swh:1:cnt:9da85c52d2c216eee82bd532caacae855ed2f9fd}.\\
+This identifies bytes independently of archival status. This manuscript is an unrefereed research preprint.
+
+\begin{thebibliography}{9}\raggedright\raggedright
+\bibitem{bls} J. Balogh, H. Liu and M. Sharifzadeh,
+\href{https://arxiv.org/abs/1605.03172}{The number of subsets of integers with no $k$-term arithmetic progression}, arXiv:1605.03172, 2016.
+\bibitem{problem} T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/142}{Erd\H os Problems, problem 142}.
+\bibitem{prior} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/8b8bfd2f174bcd5079b8c4972c037057c6007ffd/lab/entropy_stability}{Sharp avoidance and vertex deletion distance}, Erd\H os 142 Atlas, 2026, finite counting theorem and formalization.
+\bibitem{harris} T. E. Harris,
+\href{https://doi.org/10.1017/S0305004100034241}{A lower bound for the critical probability in a certain percolation process},
+Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20.
+\bibitem{mor} P. Morris, M. Ortega and J. Ru\'e,
+\href{https://doi.org/10.48550/arXiv.2607.17746}{Counting subsets of integers free of arithmetic configurations}, arXiv:2607.17746, 2026.
+\end{thebibliography}
+\end{document}

@@ -713,6 +713,7 @@ lab/entropy_e1/Cover.lean	-	-	yes	6	0	0	no	no
 lab/entropy_e1/Crossing.lean	-	-	yes	3	0	0	no	no
 lab/entropy_e1/Scalar.lean	-	-	yes	1	0	0	no	no
 lab/entropy_e1/Stability.lean	-	-	yes	9	0	0	no	no
+lab/entropy_exchange/ExchangeBounds.lean	-	-	no	212	0	0	no	no
 lab/entropy_stability/SharpAvoidance.lean	-	-	no	147	0	0	no	no
 lab/entropy_transfer/Host.lean	-	-	no	5	0	0	no	no
 lab/entropy_transfer/Peeling.lean	-	-	no	33	0	0	no	no
@@ -788,6 +789,16 @@ lab/power_residual/Oscillation.lean	-	-	no	4	0	0	no	no
 lab/power_residual/Rigidity.lean	-	-	yes	11	0	0	no	no
 lab/power_residual/Scaling.lean	-	-	no	5	0	0	no	no
 lab/power_residual/Weighted.lean	-	-	no	3	0	0	no	no
+lab/prefix_profiles/Cluster.lean	-	-	yes	3	0	0	no	no
+lab/prefix_profiles/Limit.lean	-	-	no	4	0	0	no	no
+lab/prefix_profiles/Peak.lean	-	-	no	4	0	0	no	no
+lab/prefix_profiles/Profile.lean	-	-	yes	2	0	0	no	no
+lab/prefix_profiles/Roth.lean	-	-	yes	2	0	0	no	no
+lab/prefix_profiles/Schedule.lean	-	-	no	6	0	0	no	no
+lab/prefix_profiles/Sharp.lean	-	-	yes	5	0	0	no	no
+lab/prefix_profiles/Shifts.lean	-	-	no	9	0	0	no	no
+lab/prefix_profiles/Thin.lean	-	-	no	3	0	0	no	no
+lab/prefix_profiles/Uniform.lean	-	-	no	24	0	0	no	no
 lab/remark67/FourSite.lean	-	-	yes	9	0	0	no	no
 lab/remark67/Hinge.lean	-	-	yes	8	0	0	no	no
 lab/remark67/Seam.lean	-	-	yes	11	0	0	no	no

@@ -333,6 +333,10 @@ Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOU
 
 ## 4. The N-flow: the frontier, corrected
 
+**SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
+
+For any target sequence in the unit interval one can select increasing permitted lengths at which the normalized counts follow those targets within $2/(i+1)$. The length sets are fixed before the infinite set. The proof charges each crossing triple to one translation. The uniform construction instead controls how much of an extremal block remains unseen. See the [companion dossier](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/prefix_profiles).
+
 ### 4.1 The sequence
 
 | Year | Bound | Method |
@@ -473,6 +477,16 @@ $$
 Equality holds exactly for vertex-disjoint components consisting of single edges or two edges meeting in one vertex, with isolated vertices allowed. The first $k$ nonnegative integers together with their multiples by $2k$ attain the correction for every $k\ge3$. For triples the factor over the product estimate is $(50/49)^t$. The five integers 0, 1, 2, 6 and 12 have exactly 25 independent subsets.
 
 The theorem sharpens a finite test in §7.5. It does not supply a sequence of hosts refuting sharp counting. [Paper](lab/entropy_stability/sharp-avoidance.pdf) · [Standalone Lean proof](lab/entropy_stability/SharpAvoidance.lean) · [Replay and scope](lab/entropy_stability/README.md)
+
+### 7.7 When saving a progression loses independent sets (12 December 2026)
+
+**Proof-checked · item 26, SP-43.** For a triple host $B$ the corrected lower bound is $\Psi(B)=2^{|B|}(7/8)^m(50/49)^t$ with $t$ as in §7.6. Its maximizers have maximum degree at most five. Replacing at most six points while preserving size and saving at least one edge always increases the score. Seven is sharp even on two hosts where the bound is exact.
+
+The true count can already fall after one replacement. Swap 10 for 9 in $\{1,2,3,4,6,7,8,10\}$. The progression count falls from nine to eight and the score rises, yet the number of independent subsets falls from 125 to 124. Both hosts have independence number five. The number of maximum sets falls from seven to four.
+
+Using $d=r_3(n)$ progression-free block labels and spacing 19 in $[19n]$ gives count ratio $(125/124)^d$ and maximum-set ratio $(7/4)^d$. The inequality $19d\ge r_3(19n)$ puts the logarithmic loss on the extremal scale. This disproves the proposed local comparison for actual counts. Both the sharp interval count and Erdős #142 remain open.
+
+[Paper](lab/entropy_exchange/exchange.pdf) · [Lean proof](lab/entropy_exchange/ExchangeBounds.lean) · [Proof scope and search](lab/entropy_exchange/README.md) · [Items 8–28 audit](lab/partition_law/coverage.md)
 
 ---
 

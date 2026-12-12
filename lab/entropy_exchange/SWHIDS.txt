@@ -1,0 +1,8 @@
+swh:1:cnt:9da85c52d2c216eee82bd532caacae855ed2f9fd  ExchangeBounds.lean
+swh:1:cnt:832cbcc7312cf25edd85933ca04e91243f17c852  exchange.tex
+swh:1:cnt:8dd7c1061214a21de542d61121b188ee765e844e  exchange.pdf
+swh:1:cnt:f2bb47e7056b45ff314a8c02c3071f378884251d  replay.py
+swh:1:cnt:ae1c55544077db80215a2ba841fad78cc8a69240  optimize.py
+swh:1:cnt:a55bf1671b4b4d57bfaac3a56fd31889c106c3c5  optimize.cpp
+swh:1:cnt:604847d47d3e3f69fa2fb3752cc3c5e0a5812f39  optima.txt
+swh:1:cnt:f3d0feb68a7e999a17a3c6f973df90996df04f25  checks.txt
