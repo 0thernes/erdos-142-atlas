@@ -1,0 +1,40 @@
+Collision energy = n/r^2 times the sum of x_i^2/m_i, weighted for covers.
+Cells are nonempty arithmetic progressions of arbitrary length and step.
+Scales 1, 3, 9 use relative drops 1 - b_(j+1)/b_j in the carry.
+k=3
+n  r  extremizers  partitions  pairs  maximum
+ 1  1           1           1      1  1
+ 2  2           1           2      2  1
+ 3  2           3           5     15  3/2
+ 4  3           2          12     24  4/3
+ 5  4           1          26     26  5/4
+ 6  4           4          44    176  3/2
+ 7  4          10          59    590  7/4
+ 8  4          25          69   1725  2
+ 9  5           4          84    336  153/100
+10  5          24          98   2352  17/10
+11  6           7         115    805  143/90
+12  6          25         131   3275  26/15
+peak=2 n=8 S=(0, 1, 6, 7) cells=((0, 1), (2, 3, 4, 5), (6, 7))
+negative control rejected: exact equal densities would give 2 <= 1
+overlapping fractional cover n=9 weights=1/2 Q=3 S=(0, 1, 5, 6, 8) energy=111/100
+PASS 9327 extremizer-partition pairs and a fractional cover
+k=4
+n  r  extremizers  partitions  pairs  maximum
+ 1  1           1           1      1  1
+ 2  2           1           2      2  1
+ 3  3           1           5      5  1
+ 4  3           4          12     48  4/3
+ 5  4           3          26     78  5/4
+ 6  5           2          44     88  6/5
+ 7  5           9          59    531  7/5
+ 8  6           4          69    276  4/3
+ 9  7           2          84    168  57/49
+10  8           1          98     98  215/192
+11  8           6         115    690  473/384
+12  8          32         131   4192  43/32
+peak=7/5 n=7 S=(0, 1, 2, 4, 5) cells=((0, 1, 2), (3, 6), (4, 5))
+negative control rejected: exact equal densities would give 7/5 <= 1
+overlapping fractional cover n=9 weights=1/2 Q=3 S=(0, 1, 2, 4, 5, 7, 8) energy=51/49
+PASS 6177 extremizer-partition pairs and a fractional cover
+PASS total pairs=15504
