@@ -8,14 +8,14 @@ the diagram shows the structure and this table shows the size.
 
 | Directory | Tracked files |
 |---|---:|
-| lab | 2079 |
+| lab | 2114 |
 | lean | 633 |
 | research_notes | 343 |
 | papers | 337 |
 | grok-dossier | 305 |
 | erdos142-opus-computation | 304 |
 | neon4-dossier | 269 |
-| docs | 89 |
+| docs | 90 |
 | (root files) | 78 |
 | scripts | 68 |
 | seats | 59 |
@@ -24,7 +24,7 @@ the diagram shows the structure and this table shows the size.
 | tsotchke | 33 |
 | site | 21 |
 | white-paper | 19 |
-| .github | 13 |
+| .github | 14 |
 | repo-checklist | 11 |
 | palomar-package | 10 |
 | google-ai-search | 9 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **4775** |
+| **total** | **4812** |

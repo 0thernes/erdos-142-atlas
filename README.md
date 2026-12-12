@@ -2,6 +2,10 @@
 
 **[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
 
+**One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+
+**[Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · [Paper](lab/uniform_prefix/Paper.pdf) · [Lean verification](lab/uniform_prefix/README.md) · [Issue 6 arithmetic](lab/issue6_review/README.md).** One infinite set simultaneously retains at least $1-(4+o(1))/k$ of every finite optimum as $k$ grows. At $k=9$, keeping 16 sites out of 17 limits the count at 26 to 22 although the optimum there is 23. The fixed-$k$ asymptotic remains open.
+
 **[Atlas v0.25.0](docs/RELEASE_v0.25.0.md) · 12 December 2026 · Erdős #142 remains open.** Explore the [saturation bounds and finite inverse test](lab/scale_windows/README.md), [interval growth theorem](lab/interval_growth/README.md) and [full changelog](CHANGELOG.md). The papers are unrefereed.
 
 **Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.
@@ -107,6 +111,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 | lower | C ≤ 2.5856858564 at λ = 0.56030279 | [Kawane v4](https://doi.org/10.5281/zenodo.25081227), 10 Dec 2026 (S85–86, KAW4C) | unverified |
 | lower | Proposed C < 2.585685086003 at λ = 0.5603029834 | [Six-stage comparison](lab/behrend_4c/README.md), 11 Dec 2026 (AS4CB1–2) | computer-assisted recurrence, unverified integer application |
 | lower | Proposed C < 2.5053671906 at λ = 0.58050963 | [555tery, two-state displacement](https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305) · [Exact replay](lab/behrend_issue6_exact/README.md) | computer-assisted rate check, reported integer application |
+| lower | Conditional C < 2.505367111909 at λ = 0.58050964981133 | [One-sided interpolation](lab/one_sided/README.md) · [Transfer review](lab/reflection_transfer/README.md) | exact node scan, conditional integer implication |
 
 With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\liminf\frac{\log G_3(N)}{\log\log N}\le\limsup\frac{\log G_3(N)}{\log\log N}\le\frac12$, which is open.
 
@@ -133,7 +138,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Playbook v1.3 43-item scorecard](docs/PLAYBOOK_V13_COMPLIANCE.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.25.0 · [Five-paper series](papers/suite/README.md) (Edition 12.0) · [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest) · [v0.24.0 submission guide](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.25.1 · [Five-paper series](papers/suite/README.md) (Edition 12.0) · [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest) · [v0.24.0 submission guide](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max

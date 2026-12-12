@@ -73,7 +73,7 @@ $$
 
 For $L=\log_2 N$ and $b=\log_2(1/\mu)$ the base-two defect is at most $kb+2L/(kd)+O_{d,\varepsilon}(\log L)$ with $k$ nearest to $\sqrt{2L/(db)}$. This yields a leading coefficient at most $2\sqrt{2b/d}$. First let $N\to\infty$, then decrease the trim to zero at fixed depth by monotone convergence, and finally send $d\to\infty$ using the volume estimate. The resulting conditional coefficient is $2\sqrt{2\log_2(1/\lambda)}$.
 
-For $\lambda=58050963/10^8$, rational logarithm bounds place that expression strictly between 2.5053671905 and 2.5053671906, or between 2.085855007107 and 2.085855007108 in natural logs. This reasoning gives no explicit threshold or logarithmic prefactor. The finite operator certificate is a separate verification task.
+For $\lambda=58050963/10^8$, rational logarithm bounds place that expression strictly between 2.5053671905 and 2.5053671906, or between 2.085855007107 and 2.085855007108 in natural logs. This reasoning gives no explicit threshold or logarithmic prefactor. The [exact two-state replay](../behrend_issue6_exact/README.md) checks the finite nodal inequalities independently. The interpolation argument remains a separate analytic step.
 
 ## Repeat the rational calculations
 

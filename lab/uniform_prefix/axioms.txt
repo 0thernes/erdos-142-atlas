@@ -1,0 +1,37 @@
+Lean 4.35.0, warnings as errors, fresh build and leanchecker replay
+0063699b844754c7914c2e71b8f5f590d1aa0af66bdbc2f185d9e7da904a567c  Growth.lean
+'ScaleGrowth.unavoidable_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.prime_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.even_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.doubling_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.doubling_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+da5d53476645c60936d3c2a5252d2cdedbf64eaee2ab93dbdf17c3e7ab80bd19  Mesh.lean
+'ScaleGrowth.witness_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.uniform_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+846544331df1e395c1d52b1fc3d548a4ab85fdc80d7e764847cd170fd0be5a5b  Costs.lean
+'ScaleGrowth.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.gap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+4d2f76c7985201db98550339458b9a1172e51ca3b20de50944d3d8e3ff21e00d  Blocks.lean
+'ScaleGrowth.T_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.T_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+6472b7a18cea8253b2516bb9e8f851f561156c99cab48fa9268301c3492d29b7  Tracking.lean
+99e5c5434257b470e7ca170917783cfdeeb42291679b596e1286a416f40d39e9  UniformPrefix.lean
+'ScaleGrowth.prefix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.cut_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.uniform_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+dabcefd227ad9d6a4f00eb0aaccd9ed8daf5533f95ad3eadebf0098519d0bb13  Obstruction.lean
+'ScaleGrowth.obstruction_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.obstruction_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+0d31987f94f69e3c13a89cdf51894cb13864236cdeef18223057c94632fce507  Attain.lean
+'ScaleGrowth.obstruction_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+0e67ee6fb2d6f4fbe5f21c58deeee12574f8d96b069e0a5a24722b216014dd4a  Sharp.lean
+'ScaleGrowth.shells_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.gap_empty' depends on axioms: [propext, Quot.sound]
+'ScaleGrowth.gap_end_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -23,6 +23,8 @@ The corresponding natural-log coefficient is strictly between 2.085854 and 2.085
 
 ## What the geometry still needs
 
+The [companion analytic review](../reflection_transfer/README.md) supplies separate row and height arguments and a transfer check.
+
 The [analytic argument](https://github.com/555tery/quandle-orbit-series/blob/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367/PROOF.md) treats the two child states $(z,s)$ and $(z,-2s)$. The shift depends on the second state variable. The high branch also changes the angular coordinate by reflection and doubling. Consequently the common weight and joint spectral radius in the [one-variable affine study](../behrend_signed_radius/README.md) do not apply directly. The [fixed affine schedules](../behrend_depth5/COMPARISON.md) still have a valid internal ordering. Comparing their rates to this one requires preserving the different geometric hypotheses.
 
 There are three points worth checking independently before promoting the integer claim.
