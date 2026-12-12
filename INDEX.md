@@ -4,6 +4,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Front door
 
+- [Affine tower ceiling](lab/affine_ceiling/README.md) · [Paper](lab/affine_ceiling/paper.pdf) · [45 axiom reports](lab/affine_ceiling/axioms.txt) · [21-topic audit](lab/partition_law/coverage.md)
+
 - [Dyadic sampling and interval splits](lab/dyadic_splits/README.md) · Sharp finite estimate, uniform block inequality and equivalent doubling criteria. [Proofs](lab/dyadic_splits/Energy.lean) · [Roadmap audit](lab/dyadic_splits/STATUS.md)
 
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md) · [Archived source](https://archive.softwareheritage.org/browse/directory/89ea1c9ef569423a1004ad287c924b82eae79126/) · [Least future gap and extended Lean verification](lab/profile_supplement/README.md)
@@ -42,6 +44,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Window deficits](lab/period_transfer/README.md) | proof-checked | [Cyclic transfer and two-scale separation](lab/period_transfer/PeriodTransfer.pdf) for finite periodic words. |
 | [Roadmap review, 8–28](lab/roadmap_review/ROADMAP-08-28.md) | verified | 21 scope assessments with 46 pinned Git blobs. |
 | [Cap-set constant 4a, 32 steps](lab/capacity32/README.md) | computer-assisted | [Conditional Λ > 2.22965686417](lab/capacity32/paper.pdf) using Lu’s filling result. Two exact checks and Lean synchronization. |
+| [Two-state displacement replay](lab/behrend_issue6_exact/README.md) | computer-assisted | [Independent code](lab/behrend_issue6_exact/independent.py), [exact results](lab/behrend_issue6_exact/exact.txt), [open review](https://github.com/0thernes/erdos-142-atlas/issues/6) |
 | [Signed Behrend kernels](lab/behrend_signed_radius/README.md) | proof-checked | [Signed weight and spectral radius](lab/behrend_signed_radius/SignedRadius.lean), [note](lab/behrend_signed_radius/radius.pdf), [proof log](lab/behrend_signed_radius/verification.txt) |
 | [Saturation and dyadic losses](lab/scale_windows/README.md) | proof-checked | [One-offset family](lab/scale_windows/One.lean), [finite inverse test](lab/scale_windows/Product.lean), [scope and audit](lab/scale_windows/AUDIT.md) |
 | [Behrend depth limit](lab/behrend_depth_limit/README.md) | paper-only | [Sharp norm](lab/behrend_depth_limit/Sharp.lean), [finite search and scope](lab/behrend_depth_limit/joint.pdf), [roadmap items 8–28](lab/behrend_depth_limit/LANES.md) · [Zenodo 1.0.0](https://doi.org/10.5281/zenodo.25120437) · [All versions](https://doi.org/10.5281/zenodo.25120436) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:5101d9a75e8ce2205771a68d7677f40cbfd284d8/) |

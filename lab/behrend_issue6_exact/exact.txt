@@ -1,0 +1,6 @@
+base two: 2.5053671905 < coefficient < 2.5053671906
+natural: 2.085854 < coefficient < 2.085856
+L_s 15832645632 L_t 15441088 allowance 20
+Exact corner coefficients 2117433556992/342078765625 49152/4679 8782563/673114000000
+Minimum exact slack after allowance 2422863091350692163427999/464313498377420800000000 at (4, 123)
+PASS exact unrounded node inequalities 4227201 failures 0

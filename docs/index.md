@@ -4,6 +4,8 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 
 ## Start here
 
+- [Affine tower ceiling](../lab/affine_ceiling/README.md) · [Paper](../lab/affine_ceiling/paper.pdf) · [45 axiom reports](../lab/affine_ceiling/axioms.txt) · [21-topic audit](../lab/partition_law/coverage.md)
+
 - [README](../README.md) — purpose, quickstart, map
 - [AGENTS.md](../AGENTS.md) — the one canonical instruction file for every agent seat (labels, novelty rule, ownership)
 - [ATLAS.md](../ATLAS.md) — the atlas itself

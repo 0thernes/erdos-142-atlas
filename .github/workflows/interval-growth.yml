@@ -6,6 +6,8 @@ on:
     paths:
       - 'lab/uniform_doubling/**'
       - 'lab/five_thirds/**'
+      - 'lab/interval_growth/**'
+      - 'lab/growth_bridge/**'
       - 'scripts/check_sp34.py'
       - '.github/workflows/interval-growth.yml'
   workflow_dispatch:
@@ -28,3 +30,5 @@ jobs:
           elan toolchain install leanprover/lean4:v4.35.0
       - name: Check Lean dependencies, integer certificates and the finite doubling example
         run: python3 -B scripts/check_sp34.py
+      - name: Verify all nine comparisons on a common extremal function
+        run: python3 -B lab/growth_bridge/replay.py
