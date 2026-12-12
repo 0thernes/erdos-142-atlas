@@ -2,9 +2,7 @@
 
 ## [Unreleased]
 
-## v0.25.0 — Interval growth and the cost of a cut · 2026-12-12
-
-[Reader’s guide](README.md) · [Roadmap items 8–28](lab/dyadic_splits/STATUS.md) · [Proof replay](lab/dyadic_splits/replay.txt). The program includes finite results, conditional criteria and open questions. Erdős #142 remains open.
+- **12 December 2026 · Behrend towers.** [Signed kernel proof](lab/behrend_signed_radius/README.md), [depth theorem](lab/behrend_depth_limit/README.md) and [fixed-cut comparison](lab/behrend_depth5/COMPARISON.md). The [issue 6 replay](lab/behrend_issue6_exact/README.md) checks a separate two-state certificate. The application to integer sets is under review.
 
 - Prove three families of [saturation bounds and a finite inverse test](lab/scale_windows/README.md). Distinguish the conditional counting application and audit the evidence for items 8–28.
 
