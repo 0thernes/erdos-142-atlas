@@ -1,0 +1,2 @@
+id	class	zone	finding	evidence	next	status	label
+FL12B1	gap	Relaxations	The Fourier mixture draft gives L_r^+(H_k(N)) >= N exp(-O(r log(2r))) for r>=1, k>=3, without a fixed-size equation. The uniform mask expansion still needs formal verification.	lab/lasserre_fourier/FourierLasserre.tex Theorem 1 and lab/lasserre_fourier/README.md, priority: unverified	Formalize extraction and cancellation and instantiate LasserreMask.Expansion. Seek independent review.	open	paper-only

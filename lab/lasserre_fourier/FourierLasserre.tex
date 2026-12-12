@@ -1,0 +1,448 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdftitle={Fourier mixtures for Lasserre relaxations of progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2.2em}
+\begin{document}
+\title[Fourier mixtures for progression-free sets]{Fourier mixtures for Lasserre relaxations\\ of progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research draft. The mathematical argument has not undergone external peer review.}
+\date{December 11, 2026}
+\subjclass[2020]{Primary 90C22, 11B25. Secondary 05D10, 68Q17}
+\keywords{Arithmetic progressions, sum of squares, pseudoexpectation, finite Fourier analysis}
+\begin{abstract}
+We construct nonnegative Boolean moments through degree $2r$ that vanish on
+sets containing a nontrivial three-term arithmetic progression and whose
+order-$r$ moment matrix is positive semidefinite. On $N$ consecutive integers
+the sum of singleton moments is bounded below by
+$N\exp(-O(r\log(2r)))$. This estimate also holds
+on any subset of an odd prime field vector space, with its own cardinality
+in place of $N$. We start with a mixture of product measures and delete
+forbidden moments. A crossing progression has a singleton on one side of
+the quadratic form. Character orthogonality converts that slot into an
+additional fixed coordinate, saving a square root of the density parameter.
+A finite mixture of frequencies controls the remaining shifts uniformly
+in the size of the ambient group.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statement}
+Let $H_k(N)$ have vertex set $[0,N)\cap\mathbb Z$ and edges the
+$k$-term arithmetic progressions with positive step. The independence number
+$r_k(N)$ is the subject of Erd\H{o}s problem 142 \cite{erdos}. Here we study
+a relaxation of this number. A large relaxation value provides no large
+progression-free set.
+
+For a hypergraph $H$ on $V$, define $L_r(H)$ to be the supremum of
+$\sum_{v\in V} y_{\{v\}}$ over real numbers $y_S$ for $|S|\le 2r$ with
+\begin{equation}\label{eq:relax}
+ y_\varnothing=1,\qquad y_S=0\ \text{if $S$ contains an edge},\qquad
+ (y_{I\cup J})_{|I|,|J|\le r}\succeq 0 .
+\end{equation}
+Write $L_r^+$ when all $y_S\ge0$ as well. This is the squarefree
+moment formulation of a Boolean Lasserre relaxation \cite{lasserre}.
+The union implements $X_v^2=X_v$. We impose no equation fixing the
+cardinality of a pseudo-sample. Such an equation would be an additional
+constraint. A localizing variant is discussed in Section~\ref{sec:conseq}.
+
+\begin{theorem}\label{thm:main}
+For every integer $r\ge1$ there is an explicit rational $c_r>0$, with
+$\log(1/c_r)=O(r\log(2r))$, such that for every $N\ge1$ and $k\ge3$,
+\[
+ c_r N\le L_r^+(H_k(N))\le L_r(H_k(N))\le N.
+\]
+For any subset $V$ of $\F_q^n$, $q$ an odd prime, the same constant
+works for its hypergraph of distinct triples $a+c=2b$, with $|V|$ in place
+of $N$. The witnesses have rational entries.
+\end{theorem}
+
+In particular the order-three value on $H_3(N)$ grows linearly.
+Roth's theorem \cite{roth} gives $r_3(N)=o(N)$, so at every fixed order
+the ratio to the integral optimum diverges for triples. The theorem concerns a
+deterministic family with substantial overlap among the constraints.
+Schoenebeck \cite{schoenebeck} and Tulsiani \cite{tulsiani} treat other
+families of constraint satisfaction problems. Sj\"oland \cite{sjoland}
+studies counting progressions with fixed density. In the collaborative
+Atlas \cite{atlas}, the files \texttt{Lasserre2LinearBarrier10.lean}
+and \texttt{Lasserre3BarrierH3.lean} address the interval at orders two
+and three. The latter gives an order $N^{2/3}$ witness. A separate order-three
+construction over $\F_3^n$ appears in the Atlas module
+\texttt{Lasserre3CapSet\allowbreak LinearBarrier.lean}.
+Our proof does not transfer a cap-set solution to the integers.
+
+\section{Preliminaries and explicit constants}
+Take $G=\F_q^n$ and identify its dual with $G$ using
+$\chi_\lambda(x)=\exp(2\pi i\pair{\lambda}{x}/q)$. Thus
+$\E_{\lambda\in G}\chi_\lambda(x)=\ind_{x=0}$ for uniform $\lambda$.
+On an interval choose a prime $q>2N$ and $n=1$. The integer
+$a+c-2b$ has absolute value at most $2(N-1)$, so no spurious
+progressions occur. Every $k$-edge contains a three-term progression.
+Consequently it suffices to construct the claimed triple witness on $V\subseteq G$.
+
+The following loose constants give explicit dependencies.
+\begin{align*}
+ B&=(2r)^3, & U&=(B+1)^{2r}, &
+ A&=(2r+1)^r U,\\
+ L&=(r+1)(4r)^r, & D&=r!\,4^r L^2(8r)^{2r},\\
+ C&=(r+1)^3 U\, 2^{3r}\,(2A)D, &
+ p&=(4C^2)^{-1}, & c_r&=3p/4 .
+\end{align*}
+Here $p\le1/8$ is a density parameter, independent of $q,n,V$.
+The elementary bound $r!\le r^r$ gives the asserted growth rate.
+For orientation, the above choice gives $2.53\cdot 10^{-109}<c_3<
+2.55\cdot 10^{-109}$. It is designed for uniformity in $N$ and
+does not compete with small-instance constructions.
+
+\section{A probability law stable under the required shifts}
+\begin{lemma}\label{lem:dom}
+Let $W$ be a nonempty finite set and $K_a$ a nonempty list of at most
+$A$ stochastic kernels on $W$. There exists a probability law $\mu$ on
+$W$ for which $\mu K_a\le 2A\mu$ pointwise for every $a$.
+\end{lemma}
+\begin{proof}
+Let $K$ be the uniform average of the kernels and $\pi$ uniform on $W$.
+For $M=|W|$, set $\nu=\sum_{j=0}^M2^{-j}\pi K^j$.
+Then $\nu K=2(\nu-\pi)+2^{-M}\pi K^{M+1}\le2\nu$,
+since $2^{-M}\le1/M$. Normalize $\nu$ and use $K_a\le AK$.
+\end{proof}
+
+Use $W=G^r$. A kernel first chooses, in each output coordinate, zero
+or a signed copy of any input coordinate. Repetitions are allowed.
+It then adds up to $2r$ columns times independent uniform elements
+of $G$. An allowed column is the restriction to one side of a
+three-slot equation with coefficients $1,1,-2$ on distinct slots.
+Equivalently, for each of the three coefficients choose a coordinate
+in $\{1,\ldots,r\}$ or omit it, with no repetition among retained
+coordinates. There are at most $(r+1)^3\le B$ choices. Padding with
+empty columns shows that the number of kernels is at most $A$.
+Fix the law of Lemma~\ref{lem:dom} and draw $\omega\sim\mu$.
+In particular for $g\ge0$ and any one of these random maps $F$,
+\begin{equation}\label{eq:dom}
+  \E_{\omega,\eta} g(F(\omega,\eta))\le 2A\,\E_\omega g(\omega).
+\end{equation}
+Here $\eta$ denotes the independent column multipliers. Unused output
+coordinates may be filled with zero. Starting from $\pi$, every fixed
+sequence of maps gives a uniform distribution on a linear subspace because
+the output is a linear image of independent uniforms. Thus $\mu$ is a
+rational mixture of such distributions. This also explains why neither
+independence of the $\omega_j$ nor distinctness of their values is required.
+
+\section{The witness and its unmasked energy}
+Independently of $\omega$, draw $t$ uniformly from
+$\{1/2+j/(2r):0\le j\le r\}$ and $\zeta_1,\ldots,\zeta_r$ independently
+uniform on the fourth roots of unity. Put $\epsilon=1/(8r)$ and
+\[
+ f_v=t\left(1+\epsilon\sum_{j=1}^r
+   (\zeta_j\chi_{\omega_j}(v)+\overline{\zeta_j\chi_{\omega_j}(v)})\right),
+ \qquad u_v=p f_v .
+\]
+Then $3/8\le f_v\le5/4$ and $\E f_v=3/4$. Call a set active if it
+contains no progression triple. For $|S|\le2r$ put
+\begin{equation}\label{eq:mask}
+ y_S=\ind_{\text{$S$ active}}\,\E\prod_{v\in S}u_v .
+\end{equation}
+These entries are nonnegative and normalized. Phase averaging kills
+monomials with any phase exponent nonzero modulo four. Each remaining
+character averages to zero or one on each subspace in the mixture.
+Hence all entries are rational, and one common denominator gives
+integer-scaled moments. Only positive semidefiniteness remains.
+
+Take arbitrary real coefficients $a_I$ indexed by $|I|\le r$, setting
+them to zero on inactive rows, which already vanish after masking.
+Write $b_I=p^{|I|}a_I$. The unmasked energy on these rows is
+\[
+ Q=\sum_{I,J}a_I a_J\,\E\prod_{v\in I\cup J}u_v .
+\]
+For $H\subseteq V$ write $f_H=\prod_{v\in H} f_v$ and
+$G_H=\sum_{I\supseteq H} b_I f_{I\setminus H}$. The exact identity
+\begin{equation}\label{eq:gram}
+ Q=\sum_{s=0}^r p^{-s}\sum_{|H|=s}
+     \E\left[\prod_{h\in H} f_h(1-p f_h)\,G_H^2\right]
+\end{equation}
+follows by multiplying $\prod_{i\in I}u_i\prod_{j\in J}u_j$ by
+$\prod_{v\in I\cap J}(1+(u_v^{-1}-1))$ and expanding.
+Here $H$ runs through \emph{all} subsets of the intersection.
+In particular, $Q\ge0$ and
+\begin{equation}\label{eq:fixed}
+ \sum_{|H|=s}\E G_H^2\le (4p)^s Q
+\end{equation}
+because $f_h(1-p f_h)\ge1/4$.
+
+\section{Recovering Fourier sums from the energy}
+For ordered tuples $h\in V^s$ and $x\in V^m$, let $b(h,x)$ be $b_I$
+on their underlying set if all $s+m$ coordinates are distinct and
+$s+m\le r$. Put it equal to zero otherwise. Define the unnormalized sum
+\[
+ T_{s,m}(h;\lambda)=
+   \sum_{x\in V^m} b(h,x)\prod_{j=1}^m\chi_{\lambda_j}(x_j).
+\]
+Only the first $m$ entries of $\lambda\in G^r$ are used.
+The empty tuple and empty product have their usual meanings.
+
+\begin{lemma}\label{lem:extract}
+For $s+m\le r$ we have
+$\E_\omega\sum_{h\in V^s}|T_{s,m}(h;\omega)|^2\le D p^s Q$.
+Replacing $\omega$ by any map from \eqref{eq:dom} multiplies the bound
+by at most $2A$.
+\end{lemma}
+\begin{proof}
+Fix an ordered distinct $h$ with set $H$, and fix $\omega$.
+View $G_H$ as a polynomial in $t$ of degree at most $r$. The coefficient
+of $t^m$ selects $|I\setminus H|=m$. Multiply it by
+$\prod_{j=1}^m\overline{\zeta_j}$ and average over the phases.
+Each of these $m$ phase exponents must have been $1$ modulo four.
+There are only $m$ factors. Each indicated phase must therefore occur
+exactly once with positive sign. Assigning the $m$ phases to the $m$
+points in all orders gives exactly $\epsilon^m T_{s,m}(h;\omega)$.
+The ordered sum includes every permutation, even when frequencies coincide.
+
+For each Lagrange basis polynomial on the $r+1$ grid points, the sum of
+absolute numerator coefficients is at most $2^r$ and the denominator
+has absolute value at least $(2r)^{-r}$. Each coefficient thus has
+absolute value at most $(4r)^r$. Cauchy--Schwarz on the uniform grid
+and on the phases gives
+\[
+ \epsilon^{2m}|T_{s,m}(h;\omega)|^2
+       \le L^2\,\E_{t,\zeta}|G_H|^2 .
+\]
+Sum over $h$ (each $H$ occurs $s!$ times), average over $\omega$ and
+apply \eqref{eq:fixed}. The last assertion follows from \eqref{eq:dom}.
+\end{proof}
+
+\begin{lemma}[One additional fixed coordinate]\label{lem:gain}
+Suppose an allowed map producing $\lambda$ includes an independent
+uniform multiplier $\tau\in G$ whose column in the first $m$ slots is
+supported at just one position, with coefficient $1$ or $-2$.
+For $m\ge1$ and $s+m\le r$,
+\[
+ \E\sum_h |T_{s,m}(h;\lambda)|^2\le 2AD p^{s+1}Q .
+\]
+\end{lemma}
+\begin{proof}
+Permute this position to the front. Conditional on all other variables
+write the first frequency as $\lambda_0+c\tau$ and the remaining
+frequencies as $\lambda'$. Orthogonality gives
+\[
+ \E_\tau\left|\sum_{v\in V}
+     \chi_{\lambda_0+c\tau}(v) T_{s+1,m-1}((h,v);\lambda')\right|^2
+   =\sum_{v\in V}|T_{s+1,m-1}((h,v);\lambda')|^2.
+\]
+Indeed $c$ is invertible in the odd prime field. The remaining map,
+reordered and padded with zeros, is still allowed. Sum over $h$ and
+apply Lemma~\ref{lem:extract} with $s+1$ fixed coordinates.
+\end{proof}
+
+\section{Crossing triples and the error estimate}
+For any two active sets $I,J$ and any $H\subseteq I\cap J$, write the
+slots of $H,I\setminus H,J\setminus H$ as $h,x,y$ of lengths $s,m,l$.
+Coordinates may agree \emph{between} $x$ and $y$. A forbidden triple
+in $I\cup J$ must use a point of $I\setminus J$ and one of $J\setminus I$.
+Thus its indicator is the union of the linear equations on three distinct
+slots meeting both $x$ and $y$, with one slot distinguished as midpoint.
+Conversely, any such equation gives a genuine triple. Two equal labels
+in a solution force all three equal, which is impossible since two slots
+lie together in one internally distinct row. Consequently there is no
+constraint excluding further matches between $x$ and $y$.
+
+\begin{lemma}\label{lem:short}
+The forbidden indicator on these rows is a signed sum of at most
+$U$ products of equation indicators. Every product uses between one
+and $2r$ crossing equations.
+\end{lemma}
+\begin{proof}
+Order the list of at most $B$ forms arbitrarily. In the inclusion--exclusion
+sum on nonempty sublists $S$, look for the earliest list index $i$
+whose form is in the $\F_q$-span of the forms of $S$ strictly before $i$.
+This test includes indices outside $S$. Toggle membership of $i$.
+The earliest index is unchanged and the solution set is unchanged.
+No form is zero, so the partner remains nonempty. The opposite signs cancel.
+Each surviving list is independent and hence has length at most
+$s+m+l\le2r$. Encoding the increasing indices with trailing zeros gives
+at most $(B+1)^{2r}$ possibilities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $Q_*$ be the masked quadratic form and let $E=Q-Q_*$. Apply the
+same intersection expansion as in \eqref{eq:gram} to each forbidden
+pair. For fixed lengths, the contribution to $E$ is
+\begin{equation}\label{eq:panel}
+ \frac{p^{-s}}{s!m!l!}\,
+ \E\sum_{h,x,y} b(h,x)b(h,y)
+   \prod_{i=1}^s f_{h_i}(1-p f_{h_i})
+   \prod_{j=1}^m f_{x_j}\prod_{k=1}^l f_{y_k}
+   \ind_{\AP(h,x,y)} .
+\end{equation}
+The factorials undo the independent orderings of the three sets.
+For example, a point outside $H$ common to both rows contributes twice
+to the profile products. Its other possible contribution occurs in the
+term with that point added to $H$. This is why the unrestricted sums
+in \eqref{eq:panel} are exact.
+
+For one surviving list of Lemma~\ref{lem:short}, express each equation
+indicator by an independent uniform character average. Also expand
+each of the $m+l$ profile factors outside $h$ into its constant term
+and signed characters. Conditional on $t,\zeta$, the sum of the absolute
+coefficients of the latter expansion is at most
+$(1+2r\epsilon)^{m+l}\le2^{2r}$. For a particular choice of those
+characters the sum over $x,y$ factors. Up to the scalar coefficients,
+the quantity inside the expectation, summed over $h$, becomes
+\[
+ \sum_h w(h)\,T_{s,m}(h;\lambda)\,T_{s,l}(h;\gamma),
+ \qquad |w(h)|\le2^s .
+\]
+Here $w$ consists of the fixed-slot factors and the characters on $h$.
+On each side the frequencies are signed copies or zeros plus the
+projected equation columns times their uniform multipliers.
+These maps are precisely of the kind covered by \eqref{eq:dom}.
+
+Choose any equation in the nonempty list. It meets both $x$ and $y$,
+and has only three slots. On at least one side it has exactly one
+slot. On that side apply Lemma~\ref{lem:gain}. On the other apply
+Lemma~\ref{lem:extract} with the map factor $2A$. The two maps can
+share all their randomness. Cauchy--Schwarz in the joint expectation
+and the counting sum over $h$ requires only their separate second moments.
+The absolute contribution before the scalar coefficients and the
+prefactor in \eqref{eq:panel} is bounded by
+\[
+  2^s (2AD)\,p^{s+1/2} Q .
+\]
+After multiplication by $p^{-s}$, the saving is $\sqrt p$ regardless
+of the number of fixed labels. Summing the bounds over at most $(r+1)^3$
+length choices, $U$ lists, and the profile expansion yields
+\[
+  |E|\le C\sqrt p\,Q=\tfrac12 Q,\qquad Q_*\ge Q/2\ge0 .
+\]
+This proves positive semidefiniteness for arbitrary real test vectors.
+In fact the active principal block is positive definite. For a nonzero
+active vector choose an inclusion-maximal $I$ with $a_I\ne0$. Then
+$G_I=b_I\ne0$, which gives $Q>0$ in \eqref{eq:gram}.
+The singleton sum is $3p|V|/4$. Finally the principal minor on
+$\varnothing,\{v\}$ gives $y_{\{v\}}^2\le y_{\{v\}}$, so the upper
+bound follows as well.
+\end{proof}
+
+\section{Consequences and scope}\label{sec:conseq}
+\begin{corollary}
+For the interval, the limit $L_r^+(H_k(N))/N$ exists as $N\to\infty$
+for each fixed $r,k$ as above, and lies in $[c_r,1]$. The same holds
+for the version without entrywise nonnegativity.
+\end{corollary}
+\begin{proof}
+Restriction to two adjacent blocks proves subadditivity. Dividing an
+interval into blocks of size $b$ and one remainder of size less than
+$b$ bounds the upper limit by $L_r^+(H_k(b))/b$ for every $b$.
+Take the infimum and use the theorem. The argument applies unchanged
+without entrywise nonnegativity.
+\end{proof}
+
+The localizing inequalities for edges can also be imposed at fixed order.
+Use the witness at order $r+2$ and restrict it to order $r$. For a triple
+$e$ and a multilinear polynomial $g$ of degree at most $r-1$, put
+$\delta_T=\prod_{i\in T} X_i\prod_{i\in e\setminus T}(1-X_i)$.
+In the Boolean quotient, writing $\mathcal L(X_S)=y_S$, one has
+\[
+ \mathcal L\left((2-\textstyle\sum_{i\in e} X_i)g^2\right)
+ =\sum_{T\subsetneq e}(2-|T|)\mathcal L((g\delta_T)^2)\ge0 .
+\]
+The full-set term vanishes by the forbidden moments, and
+$\deg(g\delta_T)\le r+2$. The same square argument gives
+$\mathcal L((1-X_i)g^2)\ge0$ and $\mathcal L(X_i g^2)\ge0$. For a
+longer edge add the missing $(1-X_i)$ terms to its triple inequality.
+This costs a constant shift in the order.
+
+For $G=\F_3^n$, if $r\log(2r)=o(n)$ the lower bound is
+$3^n\exp(-o(n))$. In particular, for any fixed $0<\rho<3$, a bound
+$L_r^+\le\rho^n$ requires $r=\Omega_\rho(n/\log(2n))$. Compare the
+exponential upper bound for actual cap sets \cite{eg}. Kleinberg and
+Hopkins \cite{kh} previously reported a superconstant refutation degree
+for systems derived from cap sets. We have not established how their
+systems compare with \eqref{eq:relax}. This observation
+does not address polynomial proof systems with a fixed-size equation or
+extra global inequalities, and it gives no asymptotic formula for $r_k(N)$.
+
+\section{Lean 4 verification architecture and reproducibility}
+The proof above is a mathematical argument. The companion Lean 4.35.0
+files verify parts of it. \texttt{Frequency.lean} treats the probability
+bound for randomized maps on finite sets. The file \texttt{Crossing.lean}
+checks the exclusive-label argument, the singleton case split, and
+absence of wraparound on intervals. The file \texttt{Overlap.lean} proves
+the subset expansion before the $p,f$ substitution.
+The file \texttt{SliceParseval.lean} proves the normalized character
+identity for injective labels, nonzero slopes and a character satisfying
+the stated hypotheses.
+\texttt{Absorption.lean} works with the Atlas integer-scaled predicate
+and proves conditional feasibility from quantitative bounds on a list
+of signed error terms. In particular it assumes the estimates it uses.
+The profile extraction, the list cancellation, and their assembly into
+the all-size estimate are outside the scope of these checks. No end-to-end
+kernel certification is claimed.
+
+The companion script \texttt{check\_fourier.py} exercises the algebra on
+six vertices at order three, using exact arithmetic. To keep this example
+small it uses an alternative frequency law, uniform over distinct subspaces
+spanned by vectors in $\{-2,-1,0,1,2\}^3$ modulo 13 and then uniform
+within each chosen subspace. Signed copies preserve this generator
+alphabet, and the shift columns belong to it. Each image is therefore
+uniform on another member of the family. This gives domination by the
+family size. The numerical density used for this test is independent
+of the conservative parameter in the theorem. At $p=1/16$, fraction-free
+elimination gives positive leading principal minors for both the masked
+block and twice that block minus the unmasked block on all 36 active
+indices. The analogous masked block fails at minor 13 for $p=1/2$.
+These tests are independent of the proof.
+
+\section*{Acknowledgments and provenance}
+The problem and its earlier witnesses come from the collaborative
+Erd\H{o}s 142 Atlas and Frontier Dossier. The project credits the
+Astra, Fable/Opus, Neon, OpenCode Go, MiniMax and Grok contributions.
+The supplied roadmap identifies this question as item 12. OpenAI Codex
+agents assisted with the Fourier construction, independent checks of the
+argument, formalizations, computations and drafting. Priority has not been
+established.
+
+\begin{thebibliography}{9}
+\bibitem{atlas} A.~S. Donahue and collaborators,
+\emph{Erd\H{o}s 142 Atlas}, source snapshot
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215cebcffe5a131b517e2074b07e4afdce244b9/lean}{\texttt{b215ceb}},
+2026. Companion \href{https://github.com/0thernes/erdos-142-frontier-dossier}{Frontier Dossier}.
+\bibitem{eg} J.~S. Ellenberg and D. Gijswijt,
+On large subsets of $\F_q^n$ with no three-term arithmetic progression,
+\emph{Ann. of Math.} (2) \textbf{185} (2017), 339--343.
+\href{https://doi.org/10.4007/annals.2017.185.1.8}{doi:10.4007/annals.2017.185.1.8}.
+\bibitem{erdos} T. Bloom (ed.), \emph{Erd\H{o}s Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{kh} R. Kleinberg, joint work with S. Hopkins,
+\href{https://cmsa.fas.harvard.edu/event/workshop-on-algebraic-methods-in-combinatorics/}{Explicit sum-of-squares lower bounds via the polynomial method},
+Workshop on Algebraic Methods in Combinatorics, Harvard CMSA, 2017.
+\bibitem{lasserre} J.~B. Lasserre, An explicit equivalent positive semidefinite
+program for nonlinear 0--1 programs, \emph{SIAM J. Optim.} \textbf{12}
+(2002), 756--769.
+\href{https://doi.org/10.1137/S1052623400380079}{doi:10.1137/S1052623400380079}.
+\bibitem{roth} K.~F. Roth, On certain sets of integers,
+\emph{J. London Math. Soc.} \textbf{28} (1953), 104--109.
+\bibitem{schoenebeck} G. Schoenebeck,
+\href{https://schoeneb.people.si.umich.edu/papers/Lasserre.pdf}{Linear
+level Lasserre lower bounds for certain $k$-CSPs}, FOCS, 2008.
+\bibitem{sjoland} E. Sj\"oland,
+Enumeration of three term arithmetic progressions in fixed density sets,
+\href{https://arxiv.org/abs/1408.1063}{arXiv:1408.1063}, 2014.
+\bibitem{tulsiani} M. Tulsiani, CSP gaps and reductions in the Lasserre hierarchy,
+\href{https://eccc.weizmann.ac.il/eccc-reports/2008/TR08-104/}{ECCC TR08-104}, 2008.
+\end{thebibliography}
+\end{document}

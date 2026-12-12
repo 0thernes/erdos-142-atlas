@@ -1,0 +1,10 @@
+span mixture 216 = 1 + 49 + 165 + 1; 16807 signed generator checks
+Lagrange and phase extraction: 185 row/anchor pairs
+Parseval: 312 exact one-coordinate shifts
+Unrestricted panels: 2555, repeated tails: 1259, earliest-toggle pairs: 660, loss parts: [-54467246323855787568, 981269428856346791424, 190081505251958392176, 0]
+N=6, r=3, modulus=13, p=1/16; scale=129243464436747803295744
+Q0=1295138594286446851738944/129243464436747803295744; anchored parts=[120346617178805673343152, 1029520576175224294181184, 138923970122603717907024, 6347430809813166307584]
+Qmasked=1294021710598662402342912/129243464436747803295744; extra overlaps=1259, multiple APs=348
+All 36 active leading minors positive; 6 inactive rows zero
+All 36 active leading minors of 2 M_mask - M_unmasked positive
+Negative control p=1/2: leading minor 13 is negative

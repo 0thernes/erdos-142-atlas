@@ -1,0 +1,13 @@
+'Crossing.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossing.singleton' does not depend on any axioms
+'Crossing.interval_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierAP.pair_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierAP.overlap_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.finite_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frequency.finite_test_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceParseval.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreMask.feasible_of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreMask.sum_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreMask.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreMask.half_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LasserreMask.order_three' depends on axioms: [propext, Classical.choice, Quot.sound]

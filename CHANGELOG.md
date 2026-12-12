@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.
+
 - **Random samples, SP-42 and SP-43 (11 December 2026).** The [working proof](lab/entropy_transfer/random-hosts.pdf) refutes SP-42's proposed normalization for polynomial sampling. It gives bounds up to constants at the scale `pn ρ_k(max(1, floor(np^(k−1))))` and treats slower thinning on a logarithmic-density-one set. SP-43 and #142 remain open. [Checks and limits](lab/entropy_transfer/README.md) · [Source audit](seats/codex-sp42.md) · [Sharp nearest-integer rounding](lab/nearest_dimension/README.md). No release or priority claim.
 
 - **Lean 4.36.0 forward-compatibility fix; toolchain stays on 4.35.0 (9 December 2026).** The `decide` step in `lean/Lasserre3H4BarrierMain.lean` (`no_triangle_4aps`) now runs under `set_option synthInstance.maxSize 1024`, because Lean 4.36.0 stops instance search for that goal at the default size (finding `L436F1`). On 4.35.0 the axiom report of all 2,624 theorems in the six affected modules is unchanged. The pins stay on 4.35.0: on 4.36.0, seven theorems of the Neon 4 dossier newly depend on `Classical.choice` through a core-library lemma, which would lower its published choice-free count from 51/132 to 44/132 (finding `L436F2`). The sister repository `erdos-142-ten-frontiers` is on 4.36.0, with an unchanged axiom report.
