@@ -925,7 +925,7 @@ lab/triangle_criterion/Nine.lean	-	-	no	8	0	0	no	no
 lab/triangle_criterion/Rectangle.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Triangle.lean	-	-	no	32	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
-lab/uniform_variation/UniformVariation.lean	-	-	no	85	0	0	no	no
+lab/uniform_variation/UniformVariation.lean	-	-	no	92	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no
 opus-dossier/lean/Opus142Bridge.lean	-	-	yes	16	0	0	no	no
 opus-dossier/lean/Opus142Vacuity.lean	-	-	yes	12	0	0	no	no
