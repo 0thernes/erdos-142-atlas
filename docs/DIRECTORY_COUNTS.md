@@ -8,7 +8,7 @@ the diagram shows the structure and this table shows the size.
 
 | Directory | Tracked files |
 |---|---:|
-| lab | 2016 |
+| lab | 2020 |
 | lean | 633 |
 | research_notes | 343 |
 | papers | 337 |
@@ -24,7 +24,7 @@ the diagram shows the structure and this table shows the size.
 | tsotchke | 33 |
 | site | 21 |
 | white-paper | 19 |
-| .github | 12 |
+| .github | 13 |
 | repo-checklist | 11 |
 | palomar-package | 10 |
 | google-ai-search | 9 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **4710** |
+| **total** | **4715** |
