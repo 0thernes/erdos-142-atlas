@@ -1,0 +1,479 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{18,66,80}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={A prime-length mixed van der Waerden number}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{A prime-length mixed van der Waerden number}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ap}{\mathrm{AP}}
+\newcommand{\rN}{p(p-1)}
+\newcommand{\LL}{\mathcal L}
+\title{\color{ink}\bfseries A prime-length mixed van der Waerden number\\[4pt]
+\large Rigidity of small transversals near \(p(p-1)\)}
+\author{Alexander Stephen Donahue\\[3pt]\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted proof of the formula
+\(w_2(p\mathbin{;}p+2)=p(p-1)+3\) for every prime \(p>3\),
+as proposed by Maran, Reddy, Sharma and Tripathi in Conjecture~4.2.
+For \(p\ge29\), every set of at most \(p+1\) points meeting all
+\(p\)-term progressions on \([1,p(p-1)+s]\), \(0\le s\le3\),
+contains an entire residue class modulo \(p\). We prove this by
+bounding the cost of a change of offset in singly occupied blocks,
+then using divisibility constraints at a first missing point.
+This also gives exact counts of maximum progression-free sets
+at three successive lengths. Exhaustive search treats the seven primes from 5
+through 23 for the threshold. We specify the scope of independent SAT checks
+and of the accompanying partial Lean~4 formalization.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 05D10, 11B25, 05C65, 68V15.\quad
+\textbf{Keywords.} Arithmetic progressions, transversals, Ramsey theory.\normalsize
+
+\section{Introduction}
+For \(n\ge1\) write \([n]=\{1,\ldots,n\}\).
+A progression of length \(k\) has terms \(a+id\), \(0\le i<k\), with
+positive integers \(a,d\). Write \(r_k(n)\) for the maximum cardinality of
+a subset of \([n]\) containing no such progression. Its complement is
+a \emph{transversal}, a set meeting every such progression.
+Thus the minimum size of a transversal is \(\tau_k(n)=n-r_k(n)\).
+The size of a largest progression-free set is the subject of
+Erd\H{o}s Problem~142 \cite{E}. We study the range in which the length
+grows with the interval, close to its square root. The asymptotic
+question for fixed length is left open.
+
+The mixed van der Waerden number \(w_2(k\mathbin{;}r)\) is the least \(n\)
+forcing either a pair of a common color among the first \(r-1\) colors
+or a progression of length \(k\) in the last color. In an avoiding
+coloring each of the first \(r-1\) colors occurs at most once.
+Conversely, one can assign distinct such colors to the sites of any
+transversal of size at most \(r-1\) and the last color elsewhere. Hence
+\[
+ w_2(k\mathbin{;}r)=\min\{n:\tau_k(n)\ge r\}.
+\]
+Restriction to a shorter initial interval preserves the transversal
+property there.
+
+\begin{theorem}\label{thm:main}
+For every prime \(p>3\), putting \(m=p(p-1)\), we have
+\[
+ \tau_p(m+2)=p+1,\qquad \tau_p(m+3)=p+2,\qquad
+ w_2(p\mathbin{;}p+2)=m+3.
+\]
+In particular \(r_p(m+2)=r_p(m+3)=(p-1)^2\).
+\end{theorem}
+
+Maran, Reddy, Sharma and Tripathi \cite[Theorem~2.11 and
+Conjecture~4.2]{MRST} bounded this threshold between \(m+3\) and \(m+5\)
+and proposed the lower endpoint. We give a proof with a finite
+search. A related method of analyzing long runs of singly occupied
+blocks occurs in Korsky \cite[Lemmas~2.1--2.2]{K}, in a study of
+transversals on square intervals. The estimates below exploit the budget
+of just two extra points and the three sites beyond \(m\). In particular,
+a first failure of a residue class would require a short list of positive
+integers whose divisors cover an entire initial interval.
+
+\section{Preliminaries and the rigidity statement}
+Throughout, \(p\) is prime, \(p\ge5\), \(N=m+s\), and \(0\le s\le3\).
+Write \(C_u=\{x\in[N]:x\equiv u\bmod p\}\) for \(1\le u\le p\).
+Every progression under consideration has step at most \(p\),
+since \(1+(p-1)(p+1)=p^2>N\). For \(d<p\) it visits each residue
+modulo \(p\) exactly once. For \(d=p\) the progressions are precisely
+\(C_1,\ldots,C_s\). The latter have size \(p\), and each other class has
+size \(p-1\). In particular, a transversal containing an entire
+class must have at least \(p-1+s\) sites. Equality is achieved by
+taking a short class together with one site in each long class, or
+a long class together with one site in each other long class.
+
+\begin{theorem}[Complete residue class]\label{thm:rigid}
+Suppose \(p\ge29\). If \(H\subseteq[N]\) is a transversal of size at most
+\(p+1\), then \(C_u\subseteq H\) for some \(u\).
+\end{theorem}
+
+\begin{corollary}\label{cor:count}
+For \(p\ge29\) the minimum transversal size is \(p-1+s\) for
+\(s=0,1,2,3\). For \(s=0,1,2\) the number of maximum progression-free
+subsets of \([m+s]\) is respectively
+\[
+ p,\qquad 1+p(p-1),\qquad 2p+(p-2)p^2.
+\]
+\end{corollary}
+\begin{proof}
+For \(s\le2\) the constructions above have at most \(p+1\) sites, so the
+theorem applies to every minimum transversal. For \(s=3\) the theorem
+would force at least \(p+2\) sites in any smaller example. The
+constructions attain the bound. For the counts, two entire classes
+would require at least \(2(p-1)>p+1\) points. A chosen short class
+therefore gives \(p^s\) possibilities with no duplication. A chosen
+long class gives \(p^{s-1}\) possibilities when \(s>0\).
+Taking complements proves the result.
+\end{proof}
+
+\section{A constant run}
+Partition the first \(m\) sites into \(p-1\) consecutive blocks of
+length \(p\), leaving a tail of length \(s\). Each full block is itself
+a progression and contains a hit, meaning a member of \(H\).
+With \(|H|\le p+1\), there are at most two extra hits, counting
+the tail. At most two blocks have multiple hits. A longest run of
+successive blocks with one hit each has length \(L\) satisfying
+\begin{equation}\label{eq:length}
+  3L\ge p-3,\qquad L\ge\ell=\lfloor(p-1)/3\rfloor .
+\end{equation}
+Indeed at least \(p-3\) singly occupied blocks lie in at most three runs.
+Let the hits in such a run be \(x_i=A+ip+f_i\) for \(0\le i<L\),
+where \(1\le f_i\le p\) and the first block begins at \(A+1\).
+
+\begin{lemma}\label{lem:local}
+The offsets \(f_i\) are nonincreasing. In every \(d\) consecutive blocks
+of the run, \(1\le d\le L\), the hits have distinct residues modulo \(d\).
+For \(0\le i<j<L\), the difference \(f_i-f_j\) is divisible by \(j-i\).
+\end{lemma}
+\begin{proof}
+An increase leaves at least \(p\) consecutive sites between consecutive
+hits. The union of \(d\) blocks partitions into \(d\) disjoint progressions
+of step \(d\) and length \(p\), one per residue. Each must receive
+one of the \(d\) hits. For \(d=j-i\), shift the window beginning at \(i\)
+one block to the right. The departing and entering residues coincide.
+Consequently \(d\mid x_j-x_i=dp+f_j-f_i\).
+\end{proof}
+
+\begin{lemma}\label{lem:constant}
+For \(p\ge29\) the offsets of a longest run are constant.
+\end{lemma}
+\begin{proof}
+Here \(L\ge9\). Suppose there is a change, and let \(T=f_0-f_{L-1}\).
+We show \(2T\ge L(L-2)\). First suppose \(f_i=f_{i+1}\).
+If this common value differs from both endpoint values, put
+\(a=i\) and \(b=L-2-i\). The positive drop from the first endpoint
+to the pair is divisible by both \(a\) and \(a+1\), hence is at least
+\(a(a+1)\). The analogous bound at the other end is \(b(b+1)\).
+As \(a+b=L-2\), their sum is at least \(L(L-2)/2\).
+If an endpoint has the common value, monotonicity gives an equal
+pair at that end. Comparing it with the opposite endpoint gives
+\(T\ge(L-1)(L-2)\).
+
+Now suppose all adjacent drops are positive. They are even, since
+adjacent hits have opposite parity and \(p\) is odd.
+For a given drop \(\delta>0\), the corresponding gap between hits is
+\(g=p-\delta\). A gap of one consumes the entire available drop
+\(p-1\). A gap \(2\le g\le L\) is impossible by taking \(g\)
+consecutive run blocks containing the pair and applying
+Lemma~\ref{lem:local}. If \(L<g\le p-1\), take any \(g\) consecutive
+full blocks containing the run. The \(g\) residues modulo \(g\) must all
+occur there, and there are at most \(g+2\) hits. In increasing order
+of hits, at most two can repeat a residue seen earlier. Every occurrence
+of the gap \(g\) gives a distinct such repetition. Thus no positive
+drop occurs more than twice. Sorted increasingly, the \(i\)-th drop
+is at least \(2\lceil i/2\rceil\), for \(1\le i<L\).
+This gives \(2T\ge L(L-1)\).
+In both cases \(L(L-2)\ge7L>6L+4\ge2(p-1)\) by
+\eqref{eq:length}, contrary to \(T\le p-1\).
+\end{proof}
+
+\section{The first missing point}
+We first isolate the arithmetic needed for the extension of a constant
+run. Set \(\LL(B)=\lcm(1,2,\ldots,B)\).
+
+\begin{lemma}\label{lem:lcm}
+For \(B\ge1\), any positive common multiple \(M\) of \(1,\ldots,B\)
+satisfies \(M\ge2^{B-1}\).
+\end{lemma}
+\begin{proof}
+For \(0\le i\le n<B\) we claim that \(D=(n+1)\binom ni\) divides \(M\).
+Induct on \(i\), allowing \(n\) to vary. The case \(i=0\) is immediate.
+For \(i\ge1\),
+\[
+ iD=(n+1)n\binom{n-1}{i-1}=(n+1-i)(n+1)\binom n{i-1}.
+\]
+By induction \(iD\) divides both \((n+1)M\) and \((n+1-i)M\).
+Subtract and cancel \(i\). Taking \(n=B-1\) and summing
+\(B\binom{B-1}{i}\le M\) over the \(B\) indices proves the bound.
+\end{proof}
+
+\begin{lemma}[Divisor obstruction]\label{lem:cover}
+Let \(p\ge29\) be prime, \(3L\ge p-3\), \(1\le j\le p-L\), and
+\(B=L+j-1\). Let \(a,b,c\) be positive integers with
+\[
+ a<p,\qquad b,c<jp,\qquad c=1\ \text{or}\ p-1\le2L+j.
+\]
+Some integer \(d\in[B]\) divides none of \(a,b,c\).
+\end{lemma}
+\begin{proof}
+If each \(d\) divided at least one distance, \(\LL(B)\) would divide
+\(abc<j^2p^3\). For \(c=1\) we have the stronger \(abc<jp^2\).
+If \(p\ge73\), then \(L\ge24\). For \(t\ge24\) and \(j\ge1\),
+\[
+ 4(3t+3)^3\le2^{t-1}, \qquad j^2\le4\cdot2^{j-1}.
+\]
+In the first inequality check \(t=24\) and use that the ratio of
+successive left sides is at most \((6/5)^3<2\). In the second check
+\(j=1,2,3\) and use \((j+1)^2\le2j^2\) thereafter.
+Consequently \(j^2p^3\le2^{L+j-2}=2^{B-1}\), contrary to
+Lemma~\ref{lem:lcm}.
+
+For \(29\le p<73\) the following finite check is included explicitly.
+The lower limit for \(L\) is \(\ell=\lfloor(p-1)/3\rfloor\).
+Set \(b_0=\ell+j-1\) and
+\(e=\max\{b_0,\lfloor(p+j)/2\rfloor-1\}\).
+We have \(B\ge b_0\), and \(B\ge e\) if \(p-1\le2L+j\).
+The loop gives no failure of the first inequality. The second fails
+only at \((p,j)=(29,4),(29,6)\).
+\begin{center}
+\begin{minipage}{.87\linewidth}
+\small
+\begin{verbatim}
+for p in [29,31,37,41,43,47,53,59,61,67,71]:
+    ell = (p-1)//3
+    for j in range(1,p-ell+1):
+        b0 = ell+j-1
+        e = max(b0,(p+j)//2-1)
+        assert lcm(1,...,b0) >= j*p**2
+        if lcm(1,...,e) < j**2*p**3:
+            assert p == 29 and j in [4,6] and e >= 15
+\end{verbatim}
+\end{minipage}
+\end{center}
+Here the least common multiples may be obtained recursively from
+\(\LL(0)=1\) and \(\LL(i)=i\LL(i-1)/\gcd(i,\LL(i-1))\).
+These bounds contradict the respective strict product bounds above,
+except possibly for the two indicated pairs with \(c\ne1\).
+There \(B\ge15\). The six pairwise coprime numbers \(5,7,8,9,11,13\)
+must all divide one or another of the three distances. The first
+distance is below 29 and can take at most one of them.
+Each other distance is below 174 and can take at most two, since
+\(5\cdot7\cdot8=280\). This accounts for at most five.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+By Lemma~\ref{lem:constant}, a longest run contains consecutive points
+of a single residue class, one in each of its \(L\) blocks.
+Suppose that some point of that class in \([N]\) is missing from \(H\).
+Orient the interval so that there is a missing point to the right
+of the run. If reflection is needed, reflect the blocks too, placing
+the short tail at the left. The run remains longest.
+
+Write \(x\) for its first hit and \(t=x+Bp\) for the first missing
+point on the right. Then \(B=L+j-1\) for some \(j\ge1\), and
+\(B\le p-1\) because \(N<p^2\).
+For every \(d\in[B]\), consider
+\[
+ t-(p-1)d,\ t-(p-2)d,\ \ldots,\ t-d,\ t.
+\]
+The first term is at least \(x+B>x\). Since \(1\le d<p\), the
+only term congruent to \(t\) modulo \(p\) is \(t\) itself.
+A hit \(y\) on this progression must therefore be outside the class
+and beyond the last block of the run. Its distance \(t-y\) is a
+positive multiple of \(d\), strictly less than \(jp\) because the last
+run hit is \(t-jp\). For \(d=1\) the distance is less than \(p\).
+
+All these candidate hits lie in the next \(j\) blocks, counting the block
+of \(t\) and allowing a final short tail. The first \(j-1\) have
+their prescribed class points, since \(t\) is the first omission.
+Any other hit there uses an extra point. In the block of \(t\) we
+can have one ordinary hit as well as extras if the block is full.
+The tail requires every hit there to be extra. Hence there are at
+most three candidates. If there are three, \(t\) lies in a full block,
+and both extras are in these \(j\) blocks. All full blocks before
+the run would then be singly occupied, so there are none by maximality.
+All full blocks after the block of \(t\) form a run of length at most
+\(L\). Thus \(p-1\le L+j+L\).
+
+List the candidate distances as \(a,b,c\), first choosing the short
+one for \(d=1\), and appending ones to reach three entries if needed.
+They satisfy Lemma~\ref{lem:cover}, yet every \(d\in[B]\) divides
+one of them. This contradiction proves the assertion.
+\end{proof}
+
+\section{Finite verification and proof of the threshold}
+\begin{lemma}\label{lem:small}
+For \(p\in\{5,7,11,13,17,19,23\}\), no \(p+1\) sites of
+\([p(p-1)+3]\) meet all its \(p\)-term progressions.
+\end{lemma}
+
+\begin{proof}[Proof by exhaustive search]
+For reproducibility, \texttt{SmallPrime.py} implements the following
+algorithm with arbitrary-precision integer bit sets. The search makes no
+assumption of a constant run. Form the edge list
+\[
+ \mathcal E=\{\{a+id:0\le i<p\}:1\le d\le p,\ 1\le a\le N-(p-1)d\}.
+\]
+Number the full blocks and tail \(0,\ldots,p-1\).
+For each unordered pair of these indices with repetition, place one
+hit in every full block and one additional hit at each of the two
+specified indices. This prescribes occupancies only. There are
+\(\binom{p+1}2\) choices, and each transversal of the desired size
+belongs to exactly one choice.
+
+Group maximal strings of singly occupied full blocks into parts.
+Keep each other occupied block as a separate part. For a string
+of length \(u\), list the nonincreasing words of offsets in \([p]^u\).
+For each pair of positions \(i<j\) require \(j-i\mid f_i-f_j\) and
+\[
+ d\nmid (j-i)p+f_j-f_i\qquad(j-i<d\le u).
+\]
+These are necessary by Lemma~\ref{lem:local}, since the pair fits in
+a window of \(d\) blocks. For any other part take all subsets of the
+specified size. For a local choice \(v\) let \(E(v)\) be the edges it hits.
+Order the parts in any fixed order, and let \(F_i\) be the union of
+\(E(v)\) over all choices in parts strictly after part \(i\).
+
+\begin{center}
+\begin{minipage}{.87\linewidth}
+\small
+\begin{verbatim}
+search(i, U):                           # U = edges still unhit
+    if i == number_of_parts:
+        report a solution exactly when U is empty
+        return
+    P = all choices in part i
+    while P is nonempty:
+        v = first element of P
+        if some e lies in U outside both F[i] and E(v):
+            retain in P only choices hitting e
+        else:
+            search(i+1, U minus E(v))
+            remove v from P
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+Start at part zero with \(U=\mathcal E\). Pruning removes only choices
+missing an edge that no later part can hit. The inverse index used
+for this operation is the union of the choice masks of the sites of
+the edge within the current part. If the final part passes this test
+then \(U\) becomes empty, so reaching a leaf would refute the lemma.
+Table~\ref{tab:search} records the exhaustive runs. The extra row at
+29 overlaps the general proof.
+\begin{table}[ht]
+\centering
+\caption{Exclusion of \(p+1\) hits at \(N=m+3\). Each row had zero
+solutions. Nodes count calls to \texttt{search}, including roots.}
+\label{tab:search}
+\begin{tabular}{rrrrr}
+\toprule
+\(p\)&\(N\)&Edges&Occupancies&Nodes\\
+\midrule
+5&23&55&15&854\\
+7&45&147&28&4,906\\
+11&113&583&66&47,029\\
+13&159&975&91&119,232\\
+17&275&2,227&153&497,442\\
+19&345&3,135&190&907,844\\
+23&509&5,635&276&2,474,409\\
+\midrule
+29&815&11,455&435&8,327,553\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(p\ge29\) apply Corollary~\ref{cor:count}. For the smaller primes
+Lemma~\ref{lem:small} also excludes any smaller transversal, since one
+could enlarge it to size \(p+1\). A transversal on \([m+s]\) can be
+extended by adding the \(3-s\) new points, since any new progression
+contains at least one new point. Thus \(\tau_p(m+s)\ge p-1+s\) for
+\(0\le s\le3\). The constructions in Section~2 attain equality.
+This proves the threshold and both extremal numbers.
+\end{proof}
+
+\begin{corollary}[Exceptional counts]\label{cor:exception}
+For all primes \(p>3\), the three counting formulas of
+Corollary~\ref{cor:count} hold except for the following entries.
+\[
+\begin{array}{c|rrr}
+(p,s)&\text{with a full class}&\text{without a full class}&\text{total}\\\hline
+(5,1)&21&3&24\\
+(5,2)&85&27&112\\
+(7,2)&259&8&267
+\end{array}
+\]
+Here the full class is a class of the complementary transversal.
+\end{corollary}
+\begin{proof}
+For the smaller primes rerun the enumeration at \(N=m+s\),
+\(s=0,1,2\), using multisets of \(s\) surplus positions and a tail
+of \(s\) sites. This is \texttt{Census.py}. The preceding proof fixes
+the size to be enumerated. Each leaf is counted once, and testing
+\(C_u\subseteq H\) for all \(u\) partitions these leaves into the two
+columns. Exactly the displayed rows have a nonzero second count.
+For example, \(\{7,14,21,28,35,36,37,38\}\subseteq[44]\) is a
+transversal without a full class.
+\end{proof}
+
+At \(s=1\), this also gives the description proposed in
+\cite[Remark~2.10]{MRST} for \(p>5\). There are \(p-1\) points of one
+residue and a remaining point congruent to 1. The case of all \(p\)
+points in class 1 is included.
+
+\section{Formal proof components and verification architecture}
+The primary argument uses the written reductions and the exact
+finite search. The Lean~4 project checks separate components.
+\begin{itemize}
+\item \texttt{GridLower.lean} constructs a transversal of size
+\(p-1+s\) for prime \(p\) and \(1\le s<p\). It includes the witnesses at
+both lengths in Theorem~\ref{thm:main}.
+\item \texttt{RunCost.lean} proves the quadratic bound on the drop of a
+nonconstant run. The theorem \texttt{SingletonRun.constant} in
+\texttt{Window.lean} derives constancy for a given long run from the
+transversal property, alignment, oddness, size and length conditions.
+This includes the congruences and multiplicity bound.
+\item \texttt{LowerLCM.lean} proves the common-multiple estimate.
+\texttt{Propagation.lean} checks growth and the finite table by kernel
+reduction. \texttt{NoCover.lean} combines the table, primality range,
+product bounds and exceptional packing argument in
+\texttt{FourTwo.no\_cover}, with precisely the distance assumptions
+of Lemma~\ref{lem:cover}.
+\end{itemize}
+The choice of a longest run, the full reduction at a missing point and
+the exhaustive Python searches are outside the scope of the Lean
+conclusions. There is no claim of an end-to-end Lean proof of
+Theorem~\ref{thm:main}. The distribution includes source hashes,
+the pinned toolchain, a clean-directory replay script and the reported
+dependencies of the checked declarations.
+
+\paragraph{Independent formulation.}
+For primes from 5 through 23, \texttt{SecondCheck.py} gives each site a
+Boolean variable and adds a positive clause per progression.
+There are two partitions of the first \(m\) sites into \(p-1\)
+progressions, of steps 1 and \(p-1\), respectively. In either partition
+at least one variable in each part must be true. Bound each part by
+three true variables. Use totalizer outputs for at least two and at
+least three, and require at most two true variables across these outputs
+and the last three sites. This counts all hits beyond the first in each
+part. Both encodings impose the same total bound \(p+1\).
+CaDiCaL returned unsatisfiable in all seven cases.
+\texttt{ClassCheck.py} uses the corresponding surplus bound \(s\)
+and one negative clause per residue class to check existence of
+the exceptions. This independent check tests existence, leaving
+multiplicities to the enumeration. The solver transcripts record
+outcomes and are not independently checkable resolution traces.
+
+\begin{thebibliography}{9}
+\bibitem{E}
+T.~F. Bloom, ed.,
+\emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{K}
+S.~Korsky,
+\emph{Hitting arithmetic progressions at the square-root scale},
+preprint, \href{https://arxiv.org/abs/2606.01780v2}{arXiv:2606.01780v2}.
+\bibitem{MRST}
+K.~Maran, S.~P. Reddy, D.~Sharma and A.~Tripathi,
+\emph{Some results on a class of mixed van der Waerden numbers},
+Rocky Mountain J. Math. \textbf{48} (2018), no.~3, 885--904.
+\href{https://doi.org/10.1216/RMJ-2018-48-3-885}{doi:10.1216/RMJ-2018-48-3-885}.
+\end{thebibliography}
+\end{document}

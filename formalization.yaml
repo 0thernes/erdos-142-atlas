@@ -13,10 +13,10 @@ problem_status: "OPEN — no asymptotic formula or order of magnitude for r_k(N)
 review_status: "Working research atlas; AI-assisted; not human peer-reviewed."
 
 author:
-  name: "Alexander S. Donahue"
+  name: "Alexander Stephen Donahue"
   alias: "0thernes"
   orcid: "0009-0006-8168-9648"
-  affiliation: "Independent researcher, Spokane, WA, USA"
+  affiliation: "Independent Researcher, Spokane, Washington"
   role: "Problem selection, direction, repository maintenance, release governance"
 
 license:

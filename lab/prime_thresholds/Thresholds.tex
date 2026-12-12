@@ -1,0 +1,358 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{18,66,80}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Local gap bounds for mixed van der Waerden numbers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{Local gap bounds for mixed van der Waerden numbers}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lp}{\operatorname{lpf}}
+\newcommand{\Nat}{\mathbb{N}}
+\title{\color{ink}\bfseries Local gap bounds for mixed van der Waerden numbers\\[4pt]
+\large An exact range for progression-free sets near prime lengths}
+\author{Alexander Stephen Donahue\\[3pt]\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m$ be the largest integer at most $h$ coprime to every positive
+integer at most $q$, and write $j=h-m$. When $j\ge2$, let $D$ be the
+largest least prime factor among $m+1,\ldots,h$.
+We show that $w_2(h,q+1)=2h+(q-1)m$ provided
+$h\ge j\min\{q-1,2D\}$. Strict inequality forces a unique extremal
+set of $q$ sites meeting every $h$-term progression. The proof bounds
+the total deficit of the gaps between these sites by locating short
+intervals in which two sites coincide modulo a small prime.
+For primes $p\ge19$ with $p\equiv1\pmod3$, the result determines
+$r_{p+3}(n)$ for every $n\le p^2+5$. We also characterize equality
+in the elementary bound $r_h(n)\le n-\lfloor n/h\rfloor$.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 05D10, 11B25, 05C65, 68V15.\\
+\textbf{Keywords.} Arithmetic progressions, transversals, mixed van der Waerden
+numbers, formal verification.
+
+\section{Introduction and preliminaries}
+Let $[n]=\{1,\ldots,n\}$, with $[0]=\varnothing$. For $h\ge2$,
+let $r_h(n)$ be the largest size of a subset of $[n]$ containing
+no progression $a,a+d,\ldots,a+(h-1)d$ with $d>0$. Call a subset
+meeting every such progression a \emph{transversal}. Complementation
+gives the minimum size $\tau_h(n)=n-r_h(n)$. Write
+\[
+ N_q(h)=\max\{n\ge0:\tau_h(n)\le q\}\qquad(q\ge0).
+\]
+The maximum exists since the first $\lfloor n/h\rfloor$ disjoint
+blocks of $h$ consecutive sites each need a point. Restriction to
+an initial interval preserves the transversal property.
+For $q\ge1$ the mixed van der Waerden number $w_2(h,q+1)$ is
+$N_q(h)+1$. Indeed, in a coloring avoiding the prescribed monochromatic
+progressions, each of the first $q$ colors occurs at most once and
+the last color avoids an $h$-term progression. Conversely, assign the
+sites of a transversal of size at most $q$ distinct colors from the
+first $q$, then give all other sites the last color.
+
+For $q\ge1$ define
+\[
+ m=m(h,q)=\max\{u\in[h]:\gcd(u,d)=1\text{ for all }d\in[q]\},
+ \qquad j=h-m.
+\]
+For $j>0$ put $D=\max_{m<u\le h}\lp(u)$, where $\lp(u)$ denotes
+the least prime divisor of $u$. Maximality gives $2\le D\le q$.
+
+\begin{theorem}\label{thm:main}
+Suppose $h\ge3$, $q\ge2$, $j\ge2$ and
+\begin{equation}\label{eq:local}
+ h\ge j\min\{q-1,2D\}.
+\end{equation}
+Then
+\[
+ N_q(h)=2h+(q-1)m-1,\qquad
+ w_2(h,q+1)=(q+1)h-(q-1)j.
+\]
+If \eqref{eq:local} is strict, the only transversal of size at most
+$q$ in $[N_q(h)]$ is $\{h+im:0\le i<q\}$.
+\end{theorem}
+
+
+Earlier work by Landman, Robertson and Culver \cite{LRC} gives formulas
+under arithmetic and size hypotheses on the length and number of colors.
+See also Maran, Reddy, Sharma and Tripathi \cite{MRST} and Sim, Tan and
+Wong \cite{STW}. Our sufficient condition uses the least prime factors in
+the particular interval $(m,h]$. It can remain bounded as the number
+of colors increases. We make no general priority claim. The regime here
+allows the length $h$ to grow. The fixed-length asymptotic question
+in Erd\H{o}s Problem~142 \cite{E} remains open.
+
+\section{Formal proof of Theorem~\ref{thm:main}}
+\begin{lemma}[Construction with two boundary gaps]\label{lem:build}
+Let $1\le m\le h$, $q\ge1$ and $\gcd(m,d)=1$ for each $1\le d\le q$.
+In $[2h+(q-1)m-1]$ every $h$-term progression of step at most $q$ meets
+\[
+ T=\{h+im:0\le i<q\}.
+\]
+\end{lemma}
+\begin{proof}
+Fix the step $d$. In every $m$ consecutive terms exactly one belongs
+to $h+m\mathbb Z$, by coprimality. The visit in the first $m$ terms is
+strictly below $h+qm$, since at least $h-m$ steps remain and the last
+term is at most $2h+(q-1)m-1$. The visit in the last $m$ terms is
+strictly above $h-m$, since at least $h-m$ positive steps precede it.
+Successive visits to this infinite lattice are $md$ apart. If neither
+these visits nor any intermediate visit hit $T$, some jump would have
+to go from at most $h-m$ to at least $h+qm$, impossible for $d\le q$.
+\end{proof}
+
+Set $N=2h+(q-1)m-1$. Under the hypotheses of the theorem the smallest
+possible last term at step $q+1$ exceeds $N$, since
+\[
+ 1+(h-1)(q+1)-N=(q-1)(j-1)>0.
+\]
+Thus Lemma~\ref{lem:build} proves $N_q(h)\ge N$.
+
+For the converse, let $n\ge N$ admit a transversal of size at most $q$.
+Pad it to size $q$, possible since $N\ge q$. Write its sites and the
+two surrounding delimiters as
+\[
+ 0=x_0<x_1<\cdots<x_q<x_{q+1}=n+1.
+\]
+Put $g_i=x_{i+1}-x_i$ and $w_i=h-g_i$ for $0\le i\le q$.
+All $w_i$ are nonnegative since an empty interval of $h$ consecutive
+sites is impossible. Call an interior index $b\in[1,q-1]$ deficient
+if $w_b<j$, equivalently $g_b>m$.
+
+\begin{lemma}[A local obstruction]\label{lem:local}
+For each deficient $b$ there exists $0\le a<b<a+D\le q$ with
+$\sum_{i=a}^{a+D} w_i\ge h$.
+\end{lemma}
+\begin{proof}
+Put $d=\lp(g_b)$, so $2\le d\le D\le q$. Choose a window of $d+1$
+consecutive gap indices $[u,u+d]$ containing $b$ strictly inside,
+for example $u=\min(b-1,q-d)$. If the sum in this window were less
+than $h$, then
+\[
+ x_{u+d+1}-x_u=(d+1)h-\sum_{i=u}^{u+d}w_i>dh .
+\]
+The open interval between these delimiters therefore contains $dh$
+consecutive sites and exactly $d$ transversal points. The consecutive
+sites split into $d$ disjoint $h$-term progressions of step $d$,
+one per residue. All $d$ points must have distinct residues, but
+$x_b$ and $x_{b+1}$ agree modulo $d$. This contradiction proves the
+bound for the shorter window. Enlarge it to $[a,a+D]$ with
+$a=\min(u,q-D)$ and use nonnegativity.
+\end{proof}
+
+\begin{lemma}[Total deficit]\label{lem:sum}
+Under \eqref{eq:local},
+$\sum_{i=0}^{q}w_i\ge(q-1)j$. If \eqref{eq:local} is strict and
+a deficient index exists, this bound is strict.
+\end{lemma}
+\begin{proof}
+If no interior index is deficient, sum the $q-1$ individual inequalities.
+Otherwise when $q-1\le2D$, a single window from Lemma~\ref{lem:local}
+already suffices. Suppose $q-1>2D$, so $h\ge2Dj$.
+Choose one witness window per deficient index. Repeatedly select
+a remaining window $[a,a+D]$ with least left endpoint and remove all
+remaining windows meeting it, including itself. The selected windows
+are disjoint. Every window removed at this step starts between $a$
+and $a+D$, so its designated deficient index lies between $a+1$
+and $a+2D-1$. If there are $k$ selections, let $U$ be the union
+of $[a,a+2D-1]$ over the selected left endpoints. This includes
+all selected windows and all deficient indices, and $|U|\le2Dk$.
+The sum over indices in $U\cap[0,q]$ is at least $kh$.
+Every interior index outside $U$ contributes at least $j$.
+Consequently the total is at least
+\[
+ kh+(q-1-2Dk)j\ge(q-1)j .
+\]
+In both cases with a deficient index the estimate is strict if the
+size hypothesis is strict.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Summing gaps and applying Lemma~\ref{lem:sum} gives
+\[
+ n+1=(q+1)h-\sum_{i=0}^{q}w_i\le(q+1)h-(q-1)j=N+1 .
+\]
+When $n=N$ and \eqref{eq:local} is strict, equality excludes any
+deficient index and forces $w_0=w_q=0$ and $w_i=j$ for $1\le i<q$.
+This gives $T$. If the original transversal had fewer than $q$ sites,
+there would be at least two ways to pad it since $N>q$. Hence the
+original was exactly $T$.
+\end{proof}
+
+\section{Lengths of the form p + 3}
+\begin{corollary}\label{cor:prime}
+Let $p\ge19$ be prime with $p\equiv1\pmod3$, and put $h=p+3$. Then
+\[
+ N_0(h)=h-1,\qquad N_1(h)=2h-2,\qquad N_2(h)=3h-2,
+\]
+\[
+ N_q(h)=(q+1)p+5 \qquad (3\le q\le p-1).
+\]
+For $0\le n\le p^2+5$ we have $r_h(n)=n-q$ where $q$ is the least
+index in this list with $n\le N_q(h)$.
+\end{corollary}
+\begin{proof}
+The first threshold is immediate. At $2h-2$ the point $h$ suffices.
+At $2h-1$ the unit-step progressions force any singleton to be $h$,
+which misses the odd progression of step two since $h$ is even.
+
+At $3h-2$ take $\{h,2h-1\}$. Lemma~\ref{lem:build} with $m=h-1$
+covers steps one and two. The only progression of step three starts at
+one and contains $h$ because $h\equiv1\pmod3$. No larger step occurs.
+At $3h-1$ the three gaps would all have to be $h$, making both hits
+even and missing the odd progression of step two.
+
+For $3\le q\le p-1$, the numbers $p+1,p+2,p+3$ have least prime
+divisors $2,3,2$ respectively, and $p$ is coprime to every $d\le q$.
+Thus $m=p$ and $D=j=3$. Since $h>18$, Theorem~\ref{thm:main} applies
+strictly throughout. The final assertion follows from the definition
+of the thresholds and restriction.
+\end{proof}
+
+For example $p=19$ gives $w_2(22,10)=196$ and $w_2(22,18)=348$.
+There are infinitely many eligible primes. Given any finite list of
+primes congruent to one modulo three, take $x$ to be three times their
+product. A prime divisor of $x^2+x+1$ divides neither $x$ nor $3$,
+and $x$ has order three modulo this divisor. This produces another
+prime congruent to one modulo three.
+
+\section{When the disjoint-block bound is exact}
+We record a complementary classification that also applies when the
+length hypothesis of Theorem~\ref{thm:main} fails. The number of hits in
+this section is fixed at the elementary lower bound.
+
+\begin{theorem}\label{thm:sat}
+Let $h\ge2$, $n\ge0$, $q=\lfloor n/h\rfloor$. Equality
+$r_h(n)=n-q$ holds when $n<h$. For $h=2$ it holds exactly for $n\le2$.
+For $n\ge h\ge3$, put $e=\lfloor(n-1)/(h-1)\rfloor$ and use $m,j$
+as before. Equality holds precisely in the following cases.
+\begin{enumerate}
+\item $m=h$ and $n\le(h-1)\lp(h)$.
+\item $m<h$, $n+1\le2h+(q-1)m$, and either $e\le q$ or both
+$j=1$ and $q+1\mid h-1$.
+\end{enumerate}
+At $n=(q+1)h-1$, for all $h\ge2$ and $q\ge0$, equality holds if and
+only if $n\le(h-1)\lp(h)$, and then the unique maximum set consists
+of the sites other than multiples of $h$.
+\end{theorem}
+
+\begin{proof}
+Lengths below $h$ are immediate and $r_2(n)=\min(n,1)$. Now assume
+$n\ge h\ge3$. Write $n=qh+r$ with $0\le r<h$. A transversal of
+size $q$ has one point in each consecutive full block of length $h$,
+hence points $x_i=(i-1)h+\lambda_i$, $1\le i\le q$. By the unit-step
+condition,
+\[
+ h\ge\lambda_1\ge\cdots\ge\lambda_q\ge r+1.
+\]
+In every $d$ consecutive full blocks, $1\le d\le q$, the $d$ hits
+occupy distinct residues modulo $d$, by partition into $d$ disjoint
+progressions. Each adjacent gap is thus coprime to every integer at
+most $q$. Indeed, a common prime divisor $u\le q$ would give repeated
+residues in a window of $u$ blocks containing the pair. The interior
+gaps are at most $m$, giving $n+1\le2h+(q-1)m$ after adding the two
+boundary gaps. If $e\le q$, this inequality suffices by restriction
+in Lemma~\ref{lem:build}. The restricted set has at most $q$ points
+and must have at least $q$ by the block bound.
+
+First take $m<h$ and $e>q$. Then $q\ge2$ and
+\[
+ (q+1)(h-1)+1\le n\le(q+1)h-1-(q-1)j .
+\]
+Hence $j=1$ and both inequalities are equalities. All interior gaps
+must be $h-1$ and both boundary gaps $h$, forcing $x_i=1+i(h-1)$.
+The only remaining progression has step $q+1$ and starts at one.
+It meets this set if and only if $q+1$ divides $i(h-1)$ for some
+$1\le i\le q$, equivalently $\gcd(q+1,h-1)>1$. As $m=h-1$ is
+coprime to every positive integer at most $q$, this is equivalent to
+$q+1\mid h-1$.
+
+Finally suppose $m=h$. Then $\lp(h)>q$ and $e\le q+1$ since $q<h$.
+For $n\le(h-1)\lp(h)$ every possible step is coprime to $h$, and
+multiples of $h$ meet every progression. Otherwise $e=q+1=\lp(h)$
+and $r\ge h-q$. We show the offsets are constant. This is immediate
+for $q=1$. For $q\ge2$, $q+1$ is an odd prime and $q$ is even.
+The first and last windows of $q-1$ blocks show by cancellation that
+$x_q\equiv x_1\pmod{q-1}$. Thus the offset span is divisible by $q-1$.
+It is also even since $h$ is odd and consecutive hits differ in parity.
+As the span is at most $h-r-1\le q-1$ and $q-1$ is odd, it vanishes.
+The common offset in $[h-q+1,h]$ cannot be one modulo $q+1$ because
+$q+1\mid h$. All hits miss the progression of step $q+1$ beginning at
+one, a contradiction.
+
+At the specified endpoint the $q+1$ gaps must all equal $h$ by their
+sum. This forces the multiples of $h$. These hit every progression
+exactly in the stated range, since beyond it the step $\lp(h)$ from
+one misses them. This endpoint argument includes $h=2$ and $q=0$.
+\end{proof}
+
+\section{Lean 4 verification architecture and finite checks}
+The accompanying files use Lean 4.35.0 with Mathlib. The formal
+statements in namespace \texttt{Grid142} use finite sets of natural
+numbers and the interval $[1,n]$. The predicate \texttt{Free} quantifies
+over all positive starts and steps satisfying the endpoint bound.
+The predicate \texttt{Exact} includes both attainment and a universal
+upper bound.
+\begin{itemize}
+\item \texttt{GridForced.lean} and \texttt{GridStep.lean} support
+\texttt{GridMain.lean}. Its \texttt{exact\_initial} proves equality for
+$n\le(h-1)\lp(h)$, and \texttt{exact\_prime} specializes this to
+$n\le(h-1)h$ for prime $h$. The theorems \texttt{endpoint\_iff} and
+\texttt{unique\_at\_end} establish the final assertion of
+Theorem~\ref{thm:sat}.
+\item In \texttt{Lattice.lean}, \texttt{lattice\_hits} checks the
+finite construction at each coprime step. The theorem
+\texttt{lattice\_bound} proves that the constructed set hits every
+progression at $N$ for $q\ge2$, $m+2\le h$, $m>0$ and the stated
+coprimality assumptions. It supplies a free set of size $N-q$.
+\item \texttt{GapBudget.lean} proves the numerical conclusion
+of Lemma~\ref{lem:sum} in \texttt{gap\_budget\_min}, given the
+window hypothesis of Lemma~\ref{lem:local} and the size condition.
+\end{itemize}
+The conversion from arbitrary transversals to this window hypothesis,
+the strict equality analysis, Corollary~\ref{cor:prime} and the full
+classification away from endpoints have written proofs here. The files
+do not establish the entire paper in Lean.
+
+The standard-library Python program \texttt{tests.py} cross-checks
+Theorem~\ref{thm:sat} for $2\le h\le16$ and $0\le n\le64$, a total
+of 975 pairs. It makes 210 comparisons with unpruned enumeration.
+The search selects increasing hits, keeping the unhit progressions.
+If $k$ hits remain and the next point is $y$, then
+$n+1-kh\le y\le n-k+1$ by the remaining gaps and the requirement of
+distinct sites. The least last term of an unhit progression is another
+upper bound on $y$. These necessary bounds justify the pruning.
+The program separately checks 572 constructions and searches at both
+$N$ and $N+1$ for 59 parameter pairs. The saved output is
+\texttt{tests.txt}. These tests check finite instances independently
+of the general proof.
+
+\begin{thebibliography}{9}
+\bibitem{E}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{LRC}
+B.~Landman, A.~Robertson and C.~Culver,
+\emph{Some new exact van der Waerden numbers},
+\href{https://arxiv.org/abs/math/0507019}{arXiv:math/0507019}.
+\bibitem{MRST}
+K.~Maran, S.~P.~Reddy, D.~Sharma and A.~Tripathi,
+\emph{Some results on a class of mixed van der Waerden numbers},
+Rocky Mountain J. Math. \textbf{48} (2018), 885--904,
+\href{https://web.iitd.ac.in/~atripath/publications/mixed_van_der_Waerden.pdf}{author's copy}.
+\bibitem{STW}
+K.~A.~Sim, T.~S.~Tan and K.~B.~Wong,
+\emph{A note on the mixed van der Waerden number},
+Bull. Korean Math. Soc. \textbf{58} (2021), no.~6, 1341--1354,
+\href{https://koreascience.or.kr/article/JAKO202104753747054.pdf}{article PDF}.
+\end{thebibliography}
+\end{document}

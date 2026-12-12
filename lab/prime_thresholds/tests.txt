@@ -1,0 +1,12 @@
+Direct saturation and grid checks h=2..16, n=0..64: 975 cases, 568 saturated, 14172 DFS nodes.
+Exact initial range 405, endpoints 149 (including h=2), independent unpruned comparisons 210.
+h=15, q=9, m=13, j=2, D=3: q hits suffice at 133, fail at 134. DFS nodes 1452+992.
+h=15, q=10, m=13, j=2, D=3: q hits suffice at 146, fail at 147. DFS nodes 3560+2387.
+h=15, q=11, m=13, j=2, D=3: q hits suffice at 159, fail at 160. DFS nodes 7411+5366.
+h=15, q=12, m=13, j=2, D=3: q hits suffice at 172, fail at 173. DFS nodes 13590+10377.
+h=22, q=9, m=19, j=3, D=3: q hits suffice at 195, fail at 196. DFS nodes 5328+3630.
+h=22, q=10, m=19, j=3, D=3: q hits suffice at 214, fail at 215. DFS nodes 14649+11059.
+Gap grid h=3..80, q=2..24: 572 constructions checked directly, 136 with h < j(q-1).
+Exhaustive upper tests at N+1 with positive searches at N: 59 pairs, 127614 DFS nodes.
+Seven negative controls rejected.
+PASS

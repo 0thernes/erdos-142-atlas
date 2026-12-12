@@ -1,0 +1,165 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": {
+    "GridStep": {
+      "sha256": "8b8fd74752f1983d83a0b0860afcbf116966ae333037686b5a0af091ad283cc7",
+      "axiom_reports": [
+        "'Grid142.step_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.step_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.prime_step' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "GridForced": {
+      "sha256": "75a94e8f7ce20183a0dfc055c942096f04b35c4be01faf0838ccc61672b2bfea",
+      "axiom_reports": [
+        "'Grid142.forced' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "GridMain": {
+      "sha256": "c0dcd51a53bf9ab6083b68f5472428c05b73d0cc0addebcd743e5cf480e6b1c9",
+      "axiom_reports": [
+        "'Grid142.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.exact_initial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.exact_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.unique_at_end' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Lattice": {
+      "sha256": "094982296d1f4dbb106a2633331527f1a6f4cf74e19ddd2ee63ebaef2399ce00",
+      "axiom_reports": [
+        "'Grid142.hit_complement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.lattice_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.advance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.lattice_hits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.lattice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "GridLower": {
+      "sha256": "0276a6a20c784c3e5b8146fe95cb56acd19d5073e7e64d5745c8c725d8f5da7f",
+      "axiom_reports": [
+        "'Grid142.classHits_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.classHits_hit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.prime_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.prime_at' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "GapBudget": {
+      "sha256": "05d813b33defd9c79f4c7770c76df4c63ea904e667b6efd9edcc3b9fbb9f4c43",
+      "axiom_reports": [
+        "'Grid142.gap_budget_min' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.gap_budget_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.gap_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "RunCost": {
+      "sha256": "a12492d77ea43964c0cb3fc22b24b5d8b4665b346ba38b8e8e0fb076422aabbc",
+      "axiom_reports": [
+        "'Grid142.even_drop_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.flat_run_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.run_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.startup_constant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Window": {
+      "sha256": "303870fd073200d20f79bd3b98b15097ae46d529c809d446d6c99ed7991232f8",
+      "axiom_reports": [
+        "'Grid142.window_hit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.permutation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.parity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.window_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.three_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.adjacent_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Grid142.SingletonRun.constant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "LowerLCM": {
+      "sha256": "0da93662817e47e1e9ce83442285daaad90835426f0bde41d1f9fd47b4e8e834",
+      "axiom_reports": [
+        "'Grid142.scaled_choose_dvd' depends on axioms: [propext, Quot.sound]",
+        "'Grid142.lower_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Propagation": {
+      "sha256": "3929f460d15b064169292490daeb2fcd5af1b3ef76410d7c6296cc0428845640",
+      "axiom_reports": [
+        "'FourTwo.run_growth' depends on axioms: [propext, Quot.sound]",
+        "'FourTwo.jump_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FourTwo.growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FourTwo.finite_table' depends on axioms: [propext]",
+        "'FourTwo.base_cases' depends on axioms: [propext, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "NoCover": {
+      "sha256": "242e938495178038c1730faca8df96cfc60ecf21600064fb63190e15809d5540",
+      "axiom_reports": [
+        "'FourTwo.lcm_le' depends on axioms: [propext, Quot.sound]",
+        "'FourTwo.packing' depends on axioms: [propext, Quot.sound]",
+        "'FourTwo.in_table' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FourTwo.no_cover' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    }
+  },
+  "computations": {
+    "tests": {
+      "source_sha256": "11218a3344fc24b2b985c0e07501f47c70e2a537cba1449aa0d6117329ba24c6",
+      "transcript_sha256": "3da6dff016b4962aab98e81c5f2a5db7b119e2a70c6e9dfdac5128dd13530246"
+    },
+    "SmallPrime": {
+      "source_sha256": "e85ded9e0a104e27ebc5e5833d56dd68ee8a5730b6e7fd6799285bddf745ab27",
+      "transcript_sha256": "84576417e8470916983f2269ab4564ad813201d17626f89c17273766d2c7c793"
+    },
+    "Census": {
+      "source_sha256": "a63d41a337be79bc182cf942d8aee9a1ea5fca0f9f8eab836bafa298319b60fc",
+      "transcript_sha256": "95b0549a75b31295241d75e97837fb5b10714e58d6546670cb5fd591ba94dbd7"
+    },
+    "SecondCheck": {
+      "source_sha256": "1f5073c165e58632bd4d2253a2098e329a7152bdf993d561f953ecdda3e30965",
+      "transcript_sha256": "91a4828c0bea54d2f8fdf2c6c6b00f4cbb72021bfd9a3aceb8eb2f64618e3592"
+    },
+    "ClassCheck": {
+      "source_sha256": "e5edf33f7cde225e4f655144b257fba3f3ac582c924a872492b488f809c56ab1",
+      "transcript_sha256": "0388c2be00d943b82886fdb1203f3b6aa45c430eafef7fc1678b20f73e92584a"
+    }
+  }
+}

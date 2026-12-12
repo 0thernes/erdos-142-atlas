@@ -6,6 +6,16 @@
 
 The new comparison uses a fixed displacement and witness. The [scalar affine bound](lab/affine_ceiling/README.md) covers arbitrary depths in another family. Neither result resolves Erdős #142. These versions identify source on main. Cite the exact commit when reproducing a calculation.
 
+## v0.26.0 (Prime-length thresholds) — 2026-12-12
+
+**Prime-length progressions · computer-assisted · unrefereed.** The [paper](lab/prime_thresholds/Grid.pdf) gives an argument for Maran, Reddy, Sharma and Tripathi’s Conjecture 4.2, $w_2(p;p+2)=p(p-1)+3$ for primes $p>3$. It combines a rigidity proof for $p\ge29$ with exhaustive checks through 23. [Lean components and independent SAT replay](lab/prime_thresholds/README.md) · [Exact thresholds near primes](lab/prime_thresholds/Thresholds.pdf) · [Local curvature and counterexamples](lab/local_curvature/README.md). The fixed-length asymptotic question in Erdős #142 remains open.
+
+- Added three papers and 18 Lean modules across two independent packages. Each package includes a replay script, transcripts, hashes and a statement of proof scope.
+
+- **[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
+
+- **[Adjacent ratios and infinite prefixes](lab/persistent_gap/README.md) · study version 1.0.0 · 12 December 2026.** The [Lean proof](lab/persistent_gap/PersistentGap.lean) connects SP-35 and SP-46. A bounded adjacent gap along a subsequence forces an infinite progression-free set whose prefix counts are at least half the next maximum minus a fixed constant. The [paper](lab/persistent_gap/PersistentGap.pdf) gives a sharp buffer for arbitrary blocks and an explicit lower estimate for all progression lengths above 4096. The three-versus-four gap and the asymptotic formula remain open.
+
 - **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison. Added [automated numerical replays](.github/workflows/size-and-tower.yml) for the tower and exact cardinality studies.
 
 - Added the [exact positivity order](lab/edge_moments/README.md). Seven Lean modules extend the original proof. The same normalized signed functional passes at every order below the threshold and fails from that order on. [Paper](lab/edge_moments/ExactOrder.pdf) · [Reproduction](lab/edge_moments/replay.txt).
@@ -18,6 +28,7 @@ The new comparison uses a fixed displacement and witness. The [scalar affine bou
 - [Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/). The ten-format publication in the study release is pinned to the 0.25.0 research inputs with 845 findings and 304 bounds. The live registers can advance independently.
 
 - [Nine interval bounds](lab/SP34.md) now share a [Lean proof](lab/growth_bridge/README.md) that identifies the underlying extremal functions. CI verifies all three source modules and their combined theorem.
+- Added [a comparison of the five reported tower estimates](docs/TOWER_COMPARISON.md) and a second Python integration check with an exact minimum. Registered the finite [five-term inequality](lab/scale_stability/Bound.lean) as SCSTB1. [Atlas issue 11](https://github.com/0thernes/erdos-142-atlas/issues/11) and [Dossier issue 6](https://github.com/0thernes/erdos-142-frontier-dossier/issues/6) track the outstanding work.
 
 - [Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · Nine Lean modules, an exact obstruction at two prefixes and a [separate arithmetic replay](lab/issue6_review/README.md) for issue 6. [Linux verification](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/48969863741).
 

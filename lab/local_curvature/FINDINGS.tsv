@@ -1,0 +1,6 @@
+id	class	zone	finding	evidence	next	status	label
+CURV22F1	gap	Counting	An ordered conflict decomposition gives the integer second moment on every downward-closed family and on the triple-free levels.	Pairs.lean StrideOne.second_moment and StrideOne.triples	Connect the incidence formulas to the scaled real variables.	accepted	proof-checked
+CURV22F2	gap	Counting	The finite covariance lemma and the conditional 7 beta estimate have separate Lean proofs.	Covariance.lean and Envelope.lean	Formalize the coupling and combinatorial bounds.	accepted	proof-checked
+CURV22F3	blindspot	Counting	Uniform sparse relative curvature and integrated avoidance bounds for simple h-uniform hypergraphs.	Curvature.tex Theorem 2.1 and Corollary 6.1	Control larger ranks and test independent priority.	accepted	paper-only
+CURV22F4	blindspot	Counting	An ordinary minor is negative at rank 39 for eleven-term progressions on 43 sites.	Census.lean APCount.ordinary_failure, tests.py and tests.txt	Determine whether one fixed length has infinitely many such failures.	accepted	proof-checked
+CURV22F5	gap	Counting	At n=p(p-1)-1 and prime p at least 7, the last two coefficients are 1 and p(p-1) in descending rank order.	Curvature.tex Theorem 7.1, BlockRigidity.lean, MixedRigidity.lean and diagonal.txt	Formalize the passage to offsets and the classification.	open	paper-only

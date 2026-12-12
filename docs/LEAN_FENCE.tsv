@@ -802,6 +802,13 @@ lab/lasserre_fourier/Crossing.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Frequency.lean	-	-	yes	12	0	0	no	no
 lab/lasserre_fourier/Overlap.lean	-	-	yes	3	0	0	no	no
 lab/lasserre_fourier/SliceParseval.lean	-	-	yes	4	0	0	no	no
+lab/local_curvature/BlockRigidity.lean	-	-	no	2	0	0	no	no
+lab/local_curvature/Census.lean	-	-	no	4	0	0	no	no
+lab/local_curvature/Covariance.lean	-	-	yes	5	0	0	no	no
+lab/local_curvature/Envelope.lean	-	-	yes	7	0	0	no	no
+lab/local_curvature/Extension.lean	-	-	yes	5	0	0	no	no
+lab/local_curvature/MixedRigidity.lean	-	-	no	3	0	0	no	no
+lab/local_curvature/Pairs.lean	-	-	yes	6	0	0	no	no
 lab/mb5_boundary/BreakerFirst.lean	-	-	no	12	0	0	no	no
 lab/mb5_boundary/Menu.lean	-	-	no	8	0	0	no	no
 lab/mb5_boundary/Pairing.lean	-	-	no	3	0	0	no	no
@@ -825,6 +832,7 @@ lab/partition_law/Smooth.lean	-	-	yes	7	0	0	no	no
 lab/partition_law/Trace.lean	-	-	no	3	0	0	no	no
 lab/partition_law/Windows.lean	-	-	yes	6	0	0	no	no
 lab/period_transfer/PeriodTransfer.lean	-	-	no	24	0	0	no	no
+lab/persistent_gap/PersistentGap.lean	-	-	yes	98	0	0	no	no
 lab/power_profiles/Drift.lean	-	-	no	6	0	0	no	no
 lab/power_profiles/Fusion.lean	-	-	no	7	0	0	no	no
 lab/power_profiles/Mass.lean	-	-	no	5	0	0	no	no
@@ -854,6 +862,17 @@ lab/prefix_profiles/Sharp.lean	-	-	yes	5	0	0	no	no
 lab/prefix_profiles/Shifts.lean	-	-	no	9	0	0	no	no
 lab/prefix_profiles/Thin.lean	-	-	no	3	0	0	no	no
 lab/prefix_profiles/Uniform.lean	-	-	no	24	0	0	no	no
+lab/prime_thresholds/GapBudget.lean	-	-	yes	4	0	0	no	no
+lab/prime_thresholds/GridForced.lean	-	-	yes	1	0	0	no	no
+lab/prime_thresholds/GridLower.lean	-	-	no	4	0	0	no	no
+lab/prime_thresholds/GridMain.lean	-	-	yes	12	0	0	no	no
+lab/prime_thresholds/GridStep.lean	-	-	yes	4	0	0	no	no
+lab/prime_thresholds/Lattice.lean	-	-	no	5	0	0	no	no
+lab/prime_thresholds/LowerLCM.lean	-	-	yes	2	0	0	no	no
+lab/prime_thresholds/NoCover.lean	-	-	yes	5	0	0	no	no
+lab/prime_thresholds/Propagation.lean	-	-	yes	5	0	0	no	no
+lab/prime_thresholds/RunCost.lean	-	-	yes	7	0	0	no	no
+lab/prime_thresholds/Window.lean	-	-	no	17	0	0	no	no
 lab/prime_windows/PrimeWindows.lean	-	-	no	53	0	0	no	no
 lab/profile_supplement/CommonGap.lean	-	-	no	2	0	0	no	no
 lab/profile_supplement/Frequency.lean	-	-	no	5	0	0	no	no
@@ -937,6 +956,7 @@ lab/torus7/Projection.lean	-	-	no	4	0	0	no	no
 lab/torus7/Quotient.lean	-	-	yes	6	0	0	no	no
 lab/torus7/Rigidity.lean	-	-	no	7	0	0	no	no
 lab/torus7/Triangle.lean	-	-	no	1	0	0	no	no
+lab/tower_envelope/Certificate.lean	-	-	no	17	0	0	no	no
 lab/triangle_criterion/Board.lean	-	-	no	6	0	0	no	no
 lab/triangle_criterion/Budget.lean	-	-	no	11	0	0	no	no
 lab/triangle_criterion/Count.lean	-	-	no	5	0	0	no	no

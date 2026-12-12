@@ -1,5 +1,9 @@
 # Index — Erdős #142 Atlas
 
+[Prime-length transversals](lab/prime_thresholds/Grid.pdf) · [Mixed thresholds](lab/prime_thresholds/Thresholds.pdf) · [Local curvature](lab/local_curvature/Curvature.pdf) · [Reproduction and proof boundaries](lab/prime_thresholds/README.md)
+
+[Five-term construction](lab/scale_stability/FiveTerms.pdf) · [Density stability](lab/scale_stability/Stability.pdf) · [Lean proofs and replay](lab/scale_stability/README.md) · [Roadmap audit](lab/scale_stability/audit.md) · [Tower comparison](docs/TOWER_COMPARISON.md)
+
 A map of every canonical file, its status, and its role. Prior work is listed separately; it is evidence, not canonical.
 
 **[Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · [Paper](lab/uniform_prefix/Paper.pdf) · [Lean verification](lab/uniform_prefix/README.md) · [Issue 6 arithmetic](lab/issue6_review/README.md).** One infinite set simultaneously retains at least $1-(4+o(1))/k$ of every finite optimum as $k$ grows. At $k=9$, keeping 16 sites out of 17 limits the count at 26 to 22 although the optimum there is 23. The fixed-$k$ asymptotic remains open.
@@ -22,6 +26,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 |---|---|---|
 | `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
 | `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
+| [Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) | proof-checked | Infinite prefix bound, sharp buffers, delayed comparison and a Rankin lower estimate |
 | [Repeated squaring](lab/dyadic_sampling/README.md) | proof-checked | Sharp subadditive sampling factor and a vanishing criterion for the three-term interval maximum |
 | [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 51 seed points for 65 in [365] |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |

@@ -1,0 +1,93 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": {
+    "Extension": {
+      "sha256": "408e106224935a5e2de4f80728bf3f84545a024ee681dbba8c69f6a819f5f5a1",
+      "axiom_reports": [
+        "'Bulk.extensions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.extensions3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.free3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.pair_witness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Pairs": {
+      "sha256": "22c8da71d40fc598dc65e388610db8a3d128ccffbdd5d5e683c607fe4af9712f",
+      "axiom_reports": [
+        "'StrideOne.split_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.triples' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Covariance": {
+      "sha256": "35d1c9fc61174c8618abfb5f02baa1e676c93de2c2534e9fadd72db71538bd39",
+      "axiom_reports": [
+        "'StrideOne.covariance_contract' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.reversible_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.reversible_lip_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.reversible_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Envelope": {
+      "sha256": "c02f966a8e775abdbb33ac1db115e3b2990edb24d0f201891ff75cd7447c12fa",
+      "axiom_reports": [
+        "'StrideOne.uniform_conflict_factor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.uniform_block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.uniform_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.normalized_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.curvature_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.curvature_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'StrideOne.curvature_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Census": {
+      "sha256": "d52e907397d82d37c2430caba4b800327ef5f01ff6dc0d7935e1d4904dbea6a2",
+      "axiom_reports": [
+        "'APCount.row26' depends on axioms: [propext]",
+        "'APCount.row43' depends on axioms: [propext]",
+        "'APCount.ordinary_failure' depends on axioms: [propext]",
+        "'APCount.normalized_failure' depends on axioms: [propext]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "BlockRigidity": {
+      "sha256": "40ab8502e1e9fda97f3e897f9784c090cd4d8a3400c09c96e59cc51bab42beac",
+      "axiom_reports": [
+        "'BlockRigidity.full_drop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BlockRigidity.prefix_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "MixedRigidity": {
+      "sha256": "3ea0c014d454f3c0b62d74efae9a67b95febbc066983c4a8b354a08f8372e938",
+      "axiom_reports": [
+        "'StrideOne.consecutive_product' depends on axioms: [propext]",
+        "'StrideOne.two_interior_impossible' depends on axioms: [propext, Quot.sound]",
+        "'StrideOne.mixed_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    }
+  },
+  "tests_sha256": "b605a082f06ee0e396e293dff082489eda80b1020cd33ad2894290041a3afa24",
+  "transcript_sha256": "1dcb2c018765264b0816359795fe42e060a2df4f4b0ab49875158fb6d6345a0c",
+  "diagonal_sha256": "0415c536dc555bf345fc6cbb500d53a242654eca9022cb8a11dd1dc67cc3b8c7",
+  "diagonal_transcript_sha256": "f8ee284fcb051907caaa3341f6a116d8e912aa93194cb6a7902b1ece5f5553e0"
+}

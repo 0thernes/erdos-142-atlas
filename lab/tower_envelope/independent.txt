@@ -1,0 +1,14 @@
+Grid 32769 129 max neighbor difference 241267
+column 0
+column 4096
+column 8192
+column 12288
+column 16384
+column 20480
+column 24576
+column 28672
+column 32768
+lower minimum scaled slack 516466427582 in band 1
+upper minimum scaled slack 1079020593111 in band 0
+V3 minimum slack in thousandths 29511704007
+PASS 514 bands 4227201 nodes

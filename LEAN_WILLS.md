@@ -504,7 +504,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 854 rows, 407 marked open
+## finding - 857 rows, 407 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -1133,6 +1133,9 @@ side by side instead of one being merged away.
 | P11F1 | gap | Everything | open | derived | FINDINGS.tsv | Check the counting argument formally and compare other constructions. |
 | P8R28 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test the local condition on actual extremizers. |
 | P9F2 | gap | Everything | open | paper-only | FINDINGS.tsv | Obtain independent review and formalize the full analytic proof. |
+| PG35F1 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Decide which alternative holds for the three-term and four-term pair. |
+| PG35F2 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Find the optimal tradeoff between delay and the guaranteed gap. |
+| PG35F3 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Check the end-to-end supplement in Frontier Dossier issue 1 and seek a specified index. |
 | R7F1 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Audit the compiler dependency and compare the separate enumeration. |
 | R7F2 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | Test the profile 19, 18, 18 and formalize the concrete enumeration. |
 | R7F3 | gap | Everything | fixed | derived | FINDINGS.tsv | Decide whether either profile can occur. The exact area remains open. |
@@ -3614,7 +3617,7 @@ side by side instead of one being merged away.
 | E142-G-1059 | gap | k3-lower | open | unverified | seats/opus/GAPS.tsv | close this row and apply the seat's step: Copy the scripts into the project computation folder if the user wants re-runs. |
 | E142-G-1060 | gap | pollard-codex | open | reported | seats/opus/GAPS.tsv | close this row and apply the seat's step: Read MOR §5 and Campos–Samotij arXiv:2408.06617 Theorem A side by side with Pollard–Codex §1 and the appendix. \|\| XOO-G-090: Read Campos-Samotij arXiv:2408.06617 Thm A and MOR Thm 5.4. |
 | E142-G-1061 | gap | pollard-codex | open | computer-assisted | seats/opus/GAPS.tsv | close this row and apply the seat's step: Wait for a review or Diderot certificates; recheck the record. |
-| E142-G-1062 | gap | novelty-lemmaG | open | reported | seats/opus/GAPS.tsv | close this row and apply the seat's step: A 'no-burst' lemma, or a model sequence obeying all known inequalities with a bounded gap infinitely often. |
+| E142-G-1062 | gap | novelty-lemmaG | open | reported | seats/opus/GAPS.tsv | cite SP35F2 for existential divergence and PG35F1 for the prefix alternative. Determine whether the gap diverges for k = 3. The original seat status is historical. |
 | E142-G-1063 | gap | novelty-diagonal | open | reported | seats/opus/GAPS.tsv | close this row and apply the seat's step: A one-page write-up (SP-08); study the joint (p, n) regime (SP-37). |
 | E142-G-1064 | gap | raghavan-errata | open | paper-only | seats/opus/GAPS.tsv | close this row and apply the seat's step: Read the published version (paywall-free on Cambridge Core). |
 | E142-G-1065 | gap | kiral | open | reported | seats/opus/GAPS.tsv | close this row and apply the seat's step: Ask the compiler which repository is meant (the user writes any outreach). |
@@ -4485,7 +4488,7 @@ side by side instead of one being merged away.
 | E142-G-0595 | problem | formal-variants | open | paper-only | seats/opus/GAPS.tsv | reduce this row and apply the seat's step: A human checks /142, /3, /history/3 and /latex/142 \|\| ML-G-028: A human browser read of the thread, Bloom's posts, the Definitions page, /139 and /140, logged with dates. |
 | E142-G-0596 | problem | meta | open | reported | seats/opus/GAPS.tsv | reduce this row and apply the seat's step: Retry zbMATH with the documented syntax; prefer live fetches for status claims. |
 | E142-G-0597 | problem | k4plus-ratio-sources | open | unverified | seats/opus/GAPS.tsv | reduce this row and apply the seat's step: Library or licensed copy of Rankin 1961. |
-| E142-G-0598 | problem | k4plus-ratio-sources | open | unverified | seats/opus/GAPS.tsv | reduce this row and apply the seat's step: A 'no-burst' lemma or a smarter buffer construction. |
+| E142-G-0598 | problem | k4plus-ratio-sources | open | unverified | seats/opus/GAPS.tsv | cite SP35F2 for existential divergence and PG35F1 for the prefix alternative. Determine whether the gap diverges for k = 3. The original seat status is historical. |
 | E142-G-0599 | problem | k4plus-ratio-sources | open | paper-only | seats/opus/GAPS.tsv | reduce this row and apply the seat's step: Licensed Springer copy or library. |
 | E142-G-0600 | problem | meaning-asymptotic | open | unverified | seats/opus/GAPS.tsv | reduce this row and apply the seat's step: State candidate inequalities formally and test them against exact data and against the D6 cliff model (a true inequality must be violated by the model). (the canonical register also carries this row as GR58) |
 | E142-G-0601 | problem | meaning-asymptotic | open | unverified | seats/opus/GAPS.tsv | reduce this row and apply the seat's step: Try multi-scale product constructions or prove r_3(3M) >= (2 + eps) r_3(M) for large M (SP-34 chain). |
@@ -4717,21 +4720,21 @@ Colliding identifiers: **118**.
 | leading verb | rows |
 |---|---:|
 | keep | 994 |
-| close | 744 |
-| other | 395 |
+| close | 743 |
+| other | 396 |
 | replay | 380 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
-| check | 204 |
+| check | 205 |
 | address | 152 |
 | prove | 94 |
-| reduce | 75 |
+| reduce | 74 |
 | merge | 73 |
 | determine | 48 |
 | locate | 41 |
+| decide | 37 |
 | add | 36 |
-| decide | 36 |
 | extend | 35 |
 | fix | 31 |
 | review | 24 |
@@ -4742,9 +4745,9 @@ Colliding identifiers: **118**.
 | use | 16 |
 | state | 15 |
 | test | 14 |
+| cite | 13 |
 | run | 13 |
 | search | 13 |
-| cite | 11 |
 | start | 11 |
 | wait | 10 |
 | quote | 9 |
@@ -4783,5 +4786,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4469**.
+Total rows with a stated lean will: **4472**.
 

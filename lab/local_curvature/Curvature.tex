@@ -1,0 +1,566 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{18,66,80}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Local curvature of progression-free rank sequences}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{Local curvature of progression-free rank sequences}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\title{\color{ink}\bfseries Local curvature of progression-free rank sequences\\[4pt]
+\large A relative estimate for three consecutive coefficients}
+\author{Alexander Stephen Donahue\\[3pt]\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $p_k$ be the probability that a uniformly chosen $k$-subset of an
+$n$-point set avoids all edges of a simple $h$-uniform hypergraph
+with $M>0$ edges and maximum pair codegree $\Delta$.
+We estimate $1-p_kp_{k+2}/p_{k+1}^2$ with main term
+$h(h-1)M\fall{k}{h-2}/n^h$ and relative error at most $7\Delta k^2/n$
+when $h\ge3$, $k\ge h-2$ and $16\Delta k^2\le n$.
+This error bound is uniform in $h$. The proof counts ordered conflicts
+and bounds the variance of the number of legal extensions by the
+expected number of sites released on deletion. Summing the estimates
+twice controls the logarithm of the avoidance probability.
+For three-term progressions the local main term is asymptotic to
+$3k/(2n)$. For primes $p\ge7$ on $p(p-1)-1$ sites we classify the complements
+at the last two ranks for progressions of length $p$.
+A separate finite computation exhibits a negative ordinary
+minor for eleven-term progressions on 43 sites.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05A20, 11B25. Secondary 05C65, 60J10, 68V15.
+
+\section{Introduction}
+Let $r_h(n)$ denote the largest size of a subset of $[n]=\{1,\ldots,n\}$
+containing no $h$-term arithmetic progression of positive step. The
+problem of giving an asymptotic formula for $r_h(n)$ is Erd\H{o}s
+problem \#142 \cite{problem}. Writing $t_j$ for the number of
+admissible $j$-sets, this is a question about the last positive
+index of a row. Here we study how fast the ratio of consecutive
+entries changes in the initial part of that row.
+
+The earlier interval study \cite{shape} proves strict log-concavity of
+$t_j/\binom nj$ for triples at indices $j\ge2$ with $n\ge8j^2$.
+The coefficient paper \cite{bulk} controls larger ranks at logarithmic
+density one, with a separation requirement for its minors.
+For triples the present estimate uses a more restrictive size range
+than the earlier sign theorem. It gives the size of an individual
+minor with a relative error even when the minor tends to zero.
+It applies also to higher progression lengths and arbitrary simple
+uniform hypergraphs of bounded pair codegree.
+
+\section{Preliminaries and main result}
+Let $\HH$ be a simple hypergraph on $n$ points, each of its $M\ge1$
+edges having size $h\ge3$. Let $\Delta\ge1$ bound the number of
+edges through two distinct points. Write $\I_j$ for the family of
+independent $j$-sets, meaning sets containing no edge, and put
+\[
+ t_j=|\I_j|,\qquad p_j=t_j/\binom nj,\qquad
+ \fall{x}{b}=\prod_{i=0}^{b-1}(x-i).
+\]
+The empty product is one. For $0\le k\le n-2$ with $t_{k+1}>0$ set
+$C_k=1-p_kp_{k+2}/p_{k+1}^2$, the normalized curvature at rank $k+1$.
+
+\begin{theorem}\label{main}
+Let $k\ge h-2$ and $\beta=\Delta k^2/n\le1/16$. All ranks through
+$k+2$ are nonempty, and
+\begin{equation}\label{mainbound}
+ \boxed{\displaystyle
+ \left|\frac{C_k}{h(h-1)M\fall{k}{h-2}/n^h}-1\right|
+ \le7\beta .}
+\end{equation}
+In particular $p_{k+1}^2>p_kp_{k+2}$ and $t_{k+1}^2>t_kt_{k+2}$.
+\end{theorem}
+The estimate applies even to one edge with arbitrarily many isolated
+vertices. At $k=h-2$ the exact curvature is $M/\binom nh$, since
+$p_{h-2}=p_{h-1}=1$. The main term there equals $h!M/n^h$.
+
+\begin{corollary}\label{ap}
+For $h$-term progressions of positive step one may take
+\[
+ \Delta=\binom h2,\qquad
+ q=\left\lfloor\frac{n-1}{h-1}\right\rfloor,\qquad
+ M=qn-(h-1)q(q+1)/2 .
+\]
+For each fixed $h$ and $h-2\le k=o(\sqrt n)$,
+\[
+ C_k=\frac h2\,\frac{\fall{k}{h-2}}{n^{h-2}}
+       \left(1+O_h(k^2/n)\right).
+\]
+\end{corollary}
+\begin{proof}
+Two specified points in increasing order determine the progression
+once their two positions are specified. Summing $n-(h-1)d$ over steps
+$1\le d\le q$ gives the asserted count, which equals
+$n^2/(2(h-1))+O_h(n)$. Apply Theorem~\ref{main}.
+\end{proof}
+
+\section{Two consecutive extensions}
+For an independent set $A$ write $U(A)$ for the set of points outside
+$A$ whose addition preserves independence and set $D(A)=|U(A)|$.
+At rank $j$ let $b(A)=n-j-D(A)$ count the blocked outside sites.
+Write $B(A)$ for the number of \emph{ordered} pairs of distinct points
+$x,y\in U(A)$ such that $A\cup\{x,y\}$ contains an edge.
+Let $A$ be uniform on $\I_k$ and put
+\[
+ R=n-k,\quad \mu=\E D(A),\quad V=\Var D(A),\quad B=\E B(A),
+ \quad a=\E_{A'\in\I_{k+1}}D(A').
+\]
+Throughout the proof write $s=h-2$ and set
+\[
+ N=n-k-\frac{\Delta k(k-1)}{(h-1)(h-2)},\qquad w=\frac nN,\qquad
+ Q=\frac{h(h-1)M\fall{k}{s}}{n^s}.
+\]
+Thus the proposed main term is $Q/n^2$.
+
+\begin{lemma}\label{pool}
+Every independent $j$-set for $j\le k$ has at least $N$ legal
+extensions. All levels through $k+2$ are nonempty. We have
+$N\ge(1-\beta)n$, $w\le16/15$, and $w^h\le(1-3\beta)^{-1}\le16/13$.
+For a prescribed $q$-set $F$ and a uniform independent $j$-set $T$,
+$0\le q\le j\le k$,
+\[
+ \Pr(F\subseteq T)\le\frac{t_{j-q}}{t_j}
+ \le\frac{\fall{j}{q}}{N^q},\qquad
+ \frac{t_{j-q}}{t_j}\ge\frac{\fall{j}{q}}{n^q}.
+\]
+For $q>j$ the probability is zero.
+\end{lemma}
+\begin{proof}
+Assign to each blocked point one edge completed by it. The chosen
+edges are distinct and each uses $\binom{h-1}2$ pairs of occupied
+points. Hence $b(A)\le\Delta j(j-1)/((h-1)(h-2))$.
+At $j=k+1$ use $k+1\le2k$ to obtain $D(A)\ge n(1-3\beta)>0$.
+Greedy extension from the empty set proves positivity.
+Writing $u=(h-1)(h-2)$ gives
+\[
+ (1-N/n)/\beta\le 1/k+(k-1)/(ku)\le1.
+\]
+The middle expression decreases in $k$. At $k=h-2$ it is at most
+$3/h$ (equality for $h=3$). Bernoulli's inequality gives
+$(N/n)^h\ge1-3\beta$. Finally $T\mapsto T\setminus F$ is injective
+on sets containing $F$. Counting extensions gives
+$(i+1)t_{i+1}=\sum_{S\in\I_i}D(S)$. Multiply the bounds on successive
+ratios using $N\le D(S)\le n$.
+\end{proof}
+
+\begin{lemma}\label{identity}
+With the above notation,
+\begin{align}
+ \mu&=(k+1)t_{k+1}/t_k,\qquad a=(k+2)t_{k+2}/t_{k+1},\label{means}\\
+ \mu(a-\mu+1)&=V-B,\label{moment}\\
+ n^2 C_k &= W(B-V+Z),\qquad
+ W=\frac{n^2R}{(R-1)\mu^2},\quad Z=\frac{\mu(R-\mu)}R .\label{scale}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first equalities count one addition. Of $D(A)^2$ ordered pairs,
+$D(A)$ are diagonal, $B(A)$ fail jointly, and the remainder give
+ordered legal additions. Each final set of size $k+2$ allows exactly
+$(k+2)(k+1)$ ordered deletions. Averaging gives
+$\mu^2+V-\mu-B=\mu a$. Since $p_{k+1}/p_k=\mu/R$ and
+$p_{k+2}/p_{k+1}=a/(R-1)$, substitution gives \eqref{scale}.
+All denominators are positive by Lemma~\ref{pool} and $R-1\ge n(1-2\beta)>0$.
+\end{proof}
+
+\section{Counting conflicts with relative precision}
+\begin{lemma}\label{conf}
+The ordered conflict count and the mean blocked count satisfy
+\[
+ (1-5\beta)Q\le B\le w^{h-2}Q,\qquad
+ \E b(A)\le Q\,\frac{k-s}{(h-1)n}\,w^{h-1}.
+\]
+\end{lemma}
+\begin{proof}
+Every conflict has a witnessing edge $E$ containing its two ordered
+endpoints $x,y$ with $E\setminus\{x,y\}\subseteq A$.
+Apply Lemma~\ref{pool} to these $s$ prescribed points and sum over all
+$h(h-1)M$ choices. This proves the upper bound on $B$. A blocked
+point has a witness with $h-1$ prescribed points. The same argument
+bounds $\E b$ by $hM\fall{k}{h-1}/N^{h-1}$, which gives the second
+inequality, including the case $k=s$.
+
+For the lower bound fix $E,x,y$, and choose $T$ uniformly in
+$\I_{k-s}$. Require that $T$ miss $E$ and that no other edge $F$
+be contained in $E\cup T$. Then
+$A=T\cup(E\setminus\{x,y\})$ is independent, and either endpoint
+can be added on its own. It follows that $(x,y)$ is a conflict.
+The map to $(A,x,y)$ is injective since $E$ is the unique edge in
+$A\cup\{x,y\}$ and $T=A\setminus E$.
+
+Write $z=k/N$. The cost of $T\cap E\ne\varnothing$ is at most $hz$.
+An edge disjoint from $E$ cannot occur inside $T$. For edges
+meeting $E$ once we use a vertex degree bound $\Delta(n-1)/(h-1)$,
+obtained by counting pairs through a vertex. Each such edge needs
+at least two specified points of $T$. Their combined cost is at most
+$h\Delta(n-1)z^2/(h-1)$. For the remaining edges, writing
+$t=|F\cap E|$, we have
+\[
+ \sum_{F\ne E}\binom{|F\cap E|}{2}\le(\Delta-1)\binom h2,\qquad
+ \max_{2\le t\le h-1}\frac{z^{h-t}}{\binom t2}
+ =\frac{z}{\binom{h-1}2}.
+\]
+Indeed $z\le\beta w\le1/15$, so the ratio of successive terms
+is $(t-1)/((t+1)z)\ge1$. Simplicity excludes $t=h$.
+The total failure probability is therefore at most
+\begin{align*}
+ hz+\frac{h(\Delta-1)}{h-2}z+
+       \frac{h\Delta(n-1)}{h-1}z^2
+ &\le (3w+\tfrac32w^2)\beta\\
+ &<5\beta .
+\end{align*}
+Here $h\le3k$ and $h/(h-2)\le3$ give the first two terms together.
+Summing the injective construction and using
+$t_{k-s}/t_k\ge\fall{k}{s}/n^s$ proves the lower bound.
+\end{proof}
+
+\section{A variance estimate from deletion}
+The following finite argument uses the contraction principle for
+Markov chains \cite{ollivier}. We give details to make the normalization
+of the one-step estimate explicit.
+
+\begin{lemma}\label{cov}
+Let $P$ be a reversible transition matrix with stationary probability
+$\pi$ on a finite metric space $(X,d)$. Let $(X_0,X_1)$ be a stationary
+step. If $\Lip(Pf)\le\rho\Lip(f)$ for all real $f$, with $0\le\rho<1$,
+then
+\[
+ |\cov_\pi(D,f)|\le
+ \frac{\Lip(f)}{2(1-\rho)}
+ \E\!\left[|D(X_0)-D(X_1)|\,d(X_0,X_1)\right].
+\]
+\end{lemma}
+\begin{proof}
+Write $J$ for half the displayed expectation. Reversibility gives
+\[
+ \cov_\pi(D,f)-\cov_\pi(D,Pf)=
+ \tfrac12\E[(D(X_0)-D(X_1))(f(X_0)-f(X_1))].
+\]
+Its absolute value is at most $J\Lip(f)$. The supremum $K$ of
+$|\cov_\pi(D,f)|$ over functions of Lipschitz constant at most one
+is finite, since one can subtract the value at a fixed point.
+The preceding bound yields $K\le J+\rho K$. Constants have zero
+covariance, which also handles a singleton state space and $\rho=0$.
+\end{proof}
+
+\begin{lemma}\label{var}
+For a uniform $A\in\I_k$, $V\le2\beta Q$.
+\end{lemma}
+\begin{proof}
+Use $d(A,A')=|A\setminus A'|$ at each common rank. Set $L_0=0$ and
+$L_j=1+\Delta(j-1)/(h-2)$ for $j\ge1$. At rank $j$,
+\[
+ |U(A)\setminus U(A')|\le L_jd(A,A').
+\]
+A lost site is either newly occupied or is blocked by an edge
+containing a new point $u\in A'\setminus A$. For a fixed $u$,
+each such witnessing edge uses $h-2$ pairs from $u$ to other points
+of $A'$, and distinct lost sites require distinct edges.
+Interchanging $A,A'$ shows $\Lip(D)\le L_k\le\Delta k$.
+
+Delete a uniform element of $A$, leaving $S$, and then add a uniform
+point of $U(S)$, possibly the point just deleted. Given $S$, the old
+and new points are independent uniform elements of the same pool,
+so the transition is reversible under the uniform law. Couple two
+deletions by matching the common points and pairing the remaining
+points bijectively. The expected distance after deletion equals
+$(1-1/k)d(A,A')$. Given distance $d'$ after deletion, couple the
+two uniform additions with common mass on the intersection of the
+pools. The mismatch probability is one minus the size of that
+intersection divided by the larger pool size. It is at most
+$L_{k-1}d'/N$. A mismatch increases the distance by at most one.
+Taking expectations yields the Lipschitz contraction factor
+\[
+ \rho=(1-1/k)(1+L_{k-1}/N),\qquad
+ k(1-\rho)=1-(k-1)L_{k-1}/N\ge1-\beta w>0.
+\]
+For $k=1$ both residual sets are empty and the same formula gives zero.
+
+The key estimate is on the mean change in $D$ during this step.
+The deleted point is legal at $S$, and a site blocked at $S$ stays
+blocked at $A$. For each site blocked at $A$ fix one witnessing edge.
+It stays blocked if the $h-1$ occupied points of this edge survive.
+Consequently
+\[
+ 0\le\E[b(A)-b(S)]\le (h-1)\E b(A)/k .
+\]
+In a stationary step from $A$ to $A'$ the distance is at most one.
+Both blocked counts dominate $b(S)$, so
+$\tfrac12\E|D(A)-D(A')|\le\E[b(A)-b(S)]$.
+Apply Lemma~\ref{cov} with $f=D$ and Lemma~\ref{conf} to get
+\[
+ \frac{V}{Q}\le
+ \frac{L_k(k-s)}{n}\,\frac{w^{h-1}}{1-\beta w}
+ \le\frac{\beta w^{h-1}}{1-\beta w}\le2\beta .
+\]
+The last step uses $w^h\le16/13$ and $\beta w\le1/15$.
+\end{proof}
+
+\section{Formal proof of the estimate and its counting consequence}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $N\le\mu\le R\le n$ and $k+1\le2\beta n$, we have
+\[
+ 1\le W\le w^2\frac{1-\beta}{1-2\beta},
+ \qquad 0\le Z\le R-\mu=\E b(A).
+\]
+Here $R/(R-1)=1+1/(R-1)\le (1-\beta)/(1-2\beta)$ uses
+$1/n\le\beta$. Lemmas~\ref{pool} and \ref{conf} give
+\[
+ \frac{WB}{Q}\le\frac{1-\beta}{(1-2\beta)(1-3\beta)}
+ \le 1+6\beta,\qquad
+ \frac{WZ}{Q}\le\frac{\beta}{2(1-2\beta)(1-3\beta)}\le\beta .
+\]
+Indeed $w^{h+1}\le1/((1-\beta)(1-3\beta))$,
+$(k-s)/n\le\beta$ and $h-1\ge2$. For the first scalar inequality
+subtract $1-\beta$ from $(1+6\beta)(1-2\beta)(1-3\beta)$
+to obtain $\beta(2-24\beta+36\beta^2)\ge0$.
+As $V\ge0$, the two upper estimates give
+$n^2 C_k/Q\le1+7\beta$ by \eqref{scale}.
+Conversely $B-V+Z\ge(1-7\beta)Q>0$ by Lemmas~\ref{conf}
+and \ref{var}. Since $W\ge1$, this proves the other direction.
+Strict normalized log-concavity follows, and multiplying by the
+strictly log-concave binomial row gives the ordinary inequality.
+\end{proof}
+
+\begin{corollary}\label{integrated}
+For $m\ge h$ and $b=\Delta(m-2)^2/n\le1/16$, put
+$\lambda=M\binom mh/\binom nh$. Then
+\begin{equation}\label{logbound}
+ \left|\frac{-\log p_m}{\lambda}-1\right|\le10b .
+\end{equation}
+For triples in $[n]$ and $3\le m=o(n^{2/5})$ this implies
+$t_m=(1+o(1))\binom nm e^{-\lambda}$, including sequences along
+which $\lambda$ diverges.
+\end{corollary}
+\begin{proof}
+Put $c_i=h(h-1)M\fall{i}{h-2}/n^h$ for $0\le i\le m-2$.
+Both $c_i$ and $C_i$ vanish at $i<h-2$. Counting pairs in edges
+gives $h(h-1)M\le\Delta n(n-1)$.
+For $i\ge h-2$, $c_i\le\Delta(i/n)^{h-2}\le b$.
+By Theorem~\ref{main} and $x\le-\log(1-x)\le x/(1-x)$ for $0\le x<1$,
+\[
+ (1-7b)c_i\le-\log(1-C_i)
+ \le\frac{1+7b}{1-(1+7b)b}c_i\le(1+10b)c_i .
+\]
+The last comparison follows from $2-17b-70b^2\ge0$.
+The expression $-\log(1-C_i)$ is the forward second
+difference of $-\log p_i$. The initial two values vanish.
+Multiplying by $m-1-i$ and summing therefore gives $-\log p_m$.
+The same weights on $c_i$ give $M\fall{m}{h}/n^h$ by the second
+difference of the falling factorial. Finally
+\[
+ 1\ge\fall{n}{h}/n^h\ge1-\binom h2/n\ge1-3b
+\]
+since $\binom h2\le3(h-2)^2$. This proves \eqref{logbound}.
+For triples $b\lambda=O(m^5/n^2)$ by Corollary~\ref{ap},
+so the error in the exponent tends to zero.
+\end{proof}
+
+\section{Two terminal coefficients on a prime diagonal}\label{diag}
+This section uses a different regime, with growing progression length.
+It is independent of the sparse estimate. The elementary prime-residue
+construction determines the extremal size here. Our focus is the
+classification one rank below it. For the related hitting problem
+at the larger length $p^2$, where step $p$ becomes available, see
+Korsky \cite{korsky}.
+\begin{theorem}\label{prime}
+Let $p\ge7$ be prime, $L=p-1$, $n=Lp-1$ and $h=p$.
+Then
+\[
+ r_p(n)=(p-1)^2=:r,\qquad t_r=1,\qquad t_{r-1}=p(p-1).
+\]
+More precisely, the complements at rank $r-1$ consist of the
+multiples of $p$ with one other point, or a whole nonzero residue
+class modulo $p$.
+\end{theorem}
+\begin{proof}
+Call a set meeting every progression a hitting set.
+The possible steps satisfy $1\le d\le p-1$, so every progression
+visits each residue modulo $p$ once. In particular the $L-1$
+multiples of $p$ form a hitting set. To hit every interval of $p$
+consecutive points, consecutive gaps between hits, with sentinels
+$0,Lp$ adjoined, must be at most $p$. Thus at least $L-1$ hits
+are necessary. At equality all gaps equal $p$, proving uniqueness
+and the formula for $r$.
+
+For a hitting set of size $L$, write the ordered hits as
+$x_i=(i-1)p+\lambda_i$ for $1\le i\le L$.
+The gap bound gives $p\ge\lambda_1\ge\cdots\ge\lambda_L\ge0$.
+Let $a$ count initial entries equal to $p$, $b$ final entries
+equal to zero and $c=L-a-b$. We have $c\ge1$, since a direct
+transition from $p$ to zero repeats a hit, and constant endpoint
+sequences meet a sentinel. Reflection $x\mapsto Lp-x$ interchanges
+$a,b$ and replaces each offset by its complement in reverse order.
+
+The first $B=L-b-1$ blocks $[(i-1)p+1,ip]$ contain exactly one
+hit each. Indeed the first zero offset, when present, contributes
+an additional hit to the block of index $B+1$.
+If $b=0$, the first $L-1$ blocks are complete.
+In any $d$ consecutive blocks among these $B$, the hits represent
+all residues modulo $d$, for every $1\le d\le B$.
+The union is an interval of length $dp$, partitioned into $d$
+progressions of length $p$ and step $d$.
+
+First suppose $b=0$. Every adjacent gap among the first $p-2$
+hits must be coprime to every integer from $2$ through $p-2$,
+by putting the two blocks inside a window of that many blocks.
+The gap is at most $p$, so it equals $1$ or $p$ (the value $p-1$
+is even). A gap of one forces a drop from $p$ to $1$ since the
+offsets are positive. Such a drop inside the first $p-2$ positions
+is impossible. Indeed let $m=(p-1)/2$ and let the drop occur from index $i$ to
+$i+1$. Choose $j=\max(1,i+1-m)$. Then
+$j\le i<j+m\le p-2$. The difference of these two hits equals
+$mp+1-p=m(p-2)$, contradicting the permutation condition modulo $p-2$. Thus the first $p-2$
+offsets are equal. When $a>0$ this gives the multiples with one
+additional hit. When $a=b=0$ reflection gives equality also for
+the last $p-2$ offsets, hence all are equal. Reflection handles
+$a=0$, $b>0$ as well.
+
+Now assume $a,b>0$. By the two-block condition all of the first
+$L-b-1$ offsets are odd, since the first equals $p$ and adjacent
+hits have opposite parities. By reflection all of the last $L-a-1$
+offsets are even. These ranges overlap if $c\ge3$.
+If $c=2$, reflect if necessary so $a\ge b$. Put $z=\lambda_{a+1}$.
+For $2\le d\le a+1$ use the $d$ blocks ending at index $a+1=B$.
+The first $d-1$ hits are successive multiples of $p$, so the last
+must agree with $(a+1)p$ modulo $d$. Therefore $p-z$ is divisible
+by both $a$ and $a+1$. The second interior offset is positive and even, so $z\ge2$.
+Since $a\ge(p-3)/2\ge2$, the coprime divisors $a,a+1$ have
+product $a(a+1)\ge2(a+1)\ge p-1>p-z>0$, a contradiction.
+For $c=1$ the endpoint offsets supply exactly the $L-1$ multiples,
+with one extra point.
+
+Conversely every listed set hits all progressions. The two classes
+are disjoint. There are $r$ choices of an extra point and $p-1$
+nonzero classes, giving $r+p-1=p(p-1)$.
+\end{proof}
+
+
+The independent program \texttt{diagonal.py} generates all weakly
+decreasing offset sequences, rejects repeated hits and sentinel
+collisions, and tests all steps greater than one. The interval
+condition already handles step one. The numbers of candidates at
+$p=7,11,13$ are respectively $1709$, $352705$ and $5200287$.
+The surviving families agree as sets with the classification,
+of sizes $42$, $110$ and $156$.
+
+\section{Finite checks and limitations}
+\subsection{A test with nonconstant extension counts}
+For triples at $n=576$, $k=2$, one has $M=82656$ and
+$(t_2,t_3,t_4)=(165600,31602144,4491623088)$.
+The program finds $\sum_A B(A)=282797568$ and
+$\Var D=302304/330625$. Replacing the variance by zero
+would corrupt the two-step identity. The signed relative error
+$n^2C_2/Q-1$ equals $123168740377/20697790964711$.
+A second test at $n=192$ has $16\beta=1$.
+
+\subsection{Two failures outside the range}
+A set is independent exactly when its complement meets every edge.
+Represent each site by the bit mask of progressions containing it.
+Iterate the complements of size zero through $n-r+2$ and count
+those whose mask union contains every progression.
+Here $r$ denotes the largest admissible size.
+The two ordinary minors in the table are centered at $r-1$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$h$&$n$&$r$&$t_{r-2}$&$t_{r-1}$&$t_r$&$t_{r-1}^2-t_{r-2}t_r$\\
+\midrule
+6&26&22&602&26&1&74\\
+11&43&40&3615&60&1&$-15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The integer expression
+$(r-1)(n-r+1)t_{r-1}^2-r(n-r+2)t_{r-2}t_r$
+has the sign of the normalized minor. It equals $-8484$ and
+$-161400$, respectively. These are finite computational results.
+A negative minor does not preclude unimodality. The examples give
+no infinitude conclusion for any fixed progression length.
+
+\subsection{Lean 4 verification architecture}
+\raggedright
+The accompanying files use Lean 4.35.0 and a pinned Mathlib checkout.
+\begin{itemize}
+\item \texttt{Extension.lean} reproduces the one-point incidence
+identity and the equivalence of two triple definitions from
+\cite{bulk}. In \texttt{Pairs.lean}, \texttt{StrideOne.second\_moment}
+counts ordered pairs for any decidable downward-closed family.
+The theorem \texttt{StrideOne.triples} specializes the integer
+identity to three-term progressions on finite sets of naturals.
+\item \texttt{BlockRigidity.lean} and \texttt{MixedRigidity.lean}
+prove the constant-prefix and mixed-endpoint arguments in
+Theorem~\ref{prime} from explicit hypotheses on offsets, parity and
+residue windows. The passage from progression hitting sets to these
+hypotheses and the final family count are written arguments.
+\item \texttt{Census.lean} generates each positive-step progression
+from its start and step. It visits the sites from right to left.
+An included complement site hits every progression containing it.
+If a site is skipped, every progression starting there must already
+be hit, since the remaining sites are strictly smaller.
+The two branches are disjoint and exhaustive. When no further sites
+can be taken, success means that all progressions have been hit.
+Thus the recursion counts hitting sets with the specified size.
+Lean evaluates it by kernel reduction for both rows and checks
+the signs without importing coefficient tables.
+\item \texttt{Covariance.lean} proves the reversible covariance
+bound for a finite transition matrix under a Lipschitz contraction
+hypothesis. The Lean argument uses the infimum of admissible bounds.
+\item \texttt{Envelope.lean} proves the conversion in \eqref{scale}
+and the final relative estimate and strict sign in
+\texttt{StrideOne.normalized\_curvature}, given the stated moment,
+positivity, conflict, scale and variance hypotheses.
+\end{itemize}
+The hypergraph estimates for those hypotheses, construction of the
+coupling, double summation and AP specialization are written proofs.
+Python independently enumerates the same complements. The project has no
+end-to-end Lean derivation of Theorem~\ref{main}.
+The verification script checks source dependencies and replays the
+compiled project modules with \texttt{leanchecker}.
+
+\paragraph{Open questions.}
+Estimate \eqref{mainbound} concerns the sparse part of the row.
+It leaves the central and terminal ranks outside its guaranteed range.
+Universal unimodality for triples, infinitely many negative minors
+there, and the requested asymptotic formula for $r_h(n)$ remain open
+in this work. The manuscript is unrefereed. OpenAI Codex assisted with
+mathematical exploration, formalization, testing and drafting.
+No independent priority determination is asserted.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\bibitem{problem} T.~F.~Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean}{Formal Conjectures entry}.
+\bibitem{shape} A.~S.~Donahue, The shape of the three-term-progression-free triangle,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/025b304a331b9536d5853cf80869acffe5d1a222/lab/interval_shape}{Erd\H{o}s 142 Atlas, revision 025b304a},
+2026, Theorem 2.1.
+\bibitem{bulk} A.~S.~Donahue, Adjacent coefficients of progression-free sets,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/31155407f811e31a2865bbcb1439e0d99ba55e93/lab/adjacent_coefficients}{Erd\H{o}s 142 Atlas, revision 31155407},
+2026.
+\bibitem{korsky} S.~Korsky,
+\href{https://arxiv.org/abs/2606.01780v2}{Hitting arithmetic progressions at the square-root scale},
+arXiv:2606.01780v2, 2026.
+\bibitem{ollivier} Y.~Ollivier,
+\href{https://arxiv.org/abs/math/0701886}{Ricci curvature of Markov chains on metric spaces},
+\emph{J. Funct. Anal.} \textbf{256} (2009), 810--864.
+\end{thebibliography}
+\end{document}

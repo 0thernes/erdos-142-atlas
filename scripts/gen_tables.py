@@ -1121,6 +1121,9 @@ BOUNDS.append((
     "proof-checked", "lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified.",
 ))
 
+# Finite five-term count.
+BOUNDS.append(("SCSTB1", "k=5", "For q=15s with s positive odd, m≥2, d,t≥0 and q^d≤N, (9s)^d ceil(m/4)^t ≤ (d+1)(tm²+1)(dq²+m^t+1) r_5(N)", "Alexander Stephen Donahue 2026", "lower", "Constant high-digit count and packing. The binary coefficient 5.419597 at exponent 1/3 follows separately in the paper.", "proof-checked", "lab/scale_stability/Bound.lean Five.five_bound, lab/scale_stability/FiveTerms.tex"))
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -3207,6 +3210,10 @@ add("MARG6F2", "gap", "Everything",
     "The old allowance and a margin of four imply the stronger node rate 0.5805096304 from the two scalar hypotheses alone.",
     "lab/one_sided/Margin.lean, raiseAll and tight, priority: unverified",
     "A larger gain uses more information from the witness.", "fixed", "proof-checked")
+
+add('PG35F1', 'gap', 'Formalization', 'For k ≥ 3 and s ≥ 1, bounded gaps between the k and k+s maxima along a subsequence force one infinite k-free set with every prefix count at least r_(k+s)(ceil(st/(s+1))) minus one fixed constant. The universal buffer floor((L−1)/s) is optimal for arbitrary blocks.', 'lab/persistent_gap/PersistentGap.lean, Splice.long_infinite, Splice.sharp_buffer. SP-35 and SP-46.', 'Decide which alternative holds for the three-term and four-term pair.', 'accepted', 'proof-checked')
+add('PG35F2', 'gap', 'Formalization', 'A chain across d forbidden lengths has a persistent gap at least the endpoint difference divided by d when the shorter endpoint uses interval length 2^d L. The selected index j works from length 2^(K−1−j) L onward.', 'lab/persistent_gap/PersistentGap.lean, Splice.telescope, Splice.fixed_scale_bound. Related findings SP35F1 and SP35F2.', 'Find the optimal tradeoff between delay and the guaranteed gap.', 'accepted', 'proof-checked')
+add('PG35F3', 'gap', 'Formalization', 'For all k > 4096 the Rankin construction gives an eventual interval lower bound with logarithmic exponent 1/13. The standalone SP-35 proof now requires only the published triple upper estimate.', 'lab/persistent_gap/PersistentGap.lean, Rankin.growth, Rankin.at_length, Rankin.lower and Rankin.sp35. Classical construction, arXiv 0811.3057, Corollary 1.', 'Check the end-to-end supplement in Frontier Dossier issue 1 and seek a specified index.', 'accepted', 'proof-checked')
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

@@ -1,0 +1,8 @@
+p=5, n=23, 55 APs, 147 variables, 317 clauses. Witness at n-1 checked. UNSAT at n.
+p=7, n=45, 147 APs, 301 variables, 705 clauses. Witness at n-1 checked. UNSAT at n.
+p=11, n=113, 583 APs, 777 variables, 2069 clauses. Witness at n-1 checked. UNSAT at n.
+p=13, n=159, 975 APs, 1099 variables, 3093 clauses. Witness at n-1 checked. UNSAT at n.
+p=17, n=275, 2227 APs, 1911 variables, 5945 clauses. Witness at n-1 checked. UNSAT at n.
+p=19, n=345, 3135 APs, 2401 variables, 7821 clauses. Witness at n-1 checked. UNSAT at n.
+p=23, n=509, 5635 APs, 3549 variables, 12593 clauses. Witness at n-1 checked. UNSAT at n.
+PASS
