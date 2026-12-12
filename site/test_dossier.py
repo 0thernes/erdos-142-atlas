@@ -28,6 +28,14 @@ class DossierNumbers(unittest.TestCase):
         cls.page, cls.fragment, _ = build_site.build("dossier")
         cls.text = text_of(cls.page)
 
+    def test_rounded_model_scope_and_evidence(self):
+        self.assertIn("Doubling losses in the rounded model", self.text)
+        self.assertIn("[0, log(2)/100]", self.text)
+        self.assertIn("local inequality remains open for the progression-free extremal function", self.text)
+        for name in ("Dips.lean", "RampCriterion.lean", "Doubling.pdf", "README.md"):
+            self.assertIn("lab/angle28/" + name, self.page)
+            self.assertTrue((ROOT / "lab/angle28" / name).is_file())
+
     def test_counts_are_recounted_independently(self):
         with (ROOT / "FINDINGS.tsv").open(encoding="utf-8", newline="") as fh:
             findings = list(csv.DictReader(fh, delimiter="\t"))

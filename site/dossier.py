@@ -761,6 +761,15 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     cov_rows = [[esc(k), "%d" % cov.get(k, 0)] for k in order if k in cov]
     cov_rows += [[esc(k), "%d" % v] for k, v in sorted(cov.items()) if k not in order]
     formal = [
+        ["P8 · Doubling losses in the rounded model",
+         "Lean proves that the log doubling losses have the full interval [0, log(2)/100] of subsequential limits. "
+         "A separate three-scale test characterizes vanishing losses under upper doubling and uniform block growth. "
+         "The local inequality remains open for the progression-free extremal function.",
+         "Alexander Stephen Donahue and the Atlas team with Codex",
+         src("lab/angle28/README.md", "Scope and replay") + " · "
+         + src("lab/angle28/Doubling.pdf", "Paper") + " · "
+         + src("lab/angle28/Dips.lean", "Cluster interval") + " · "
+         + src("lab/angle28/RampCriterion.lean", "Three-scale criterion")],
         ["Capped Windows Mathlib replay, Lean 4.33.1", "3 of 23 elaborated. Fifteen workers reported file-read errors. Five lacked compiled predecessor modules. The tamper control stopped during import.", "Claude replay tooling and Codex verification", src("erdos142-opus-computation/lean_ci_windows/windows_mathlib_replay_20261201.json", "Per-source diagnostics and memory measurements")],
         ["The literal formal-conjectures statement <code>erdos_142</code>", "closable by <code>answer := r</code>; vacuous until a formula class is fixed; also lacks 3 \u2264 k", "Opus (Claude) audit; formal witness", src("opus-dossier/lean/Opus142Vacuity.lean", "Opus142Vacuity.lean")],
         ["Bridge (a): <code>erdos_3</code> \u21d2 <code>variants.lower</code>", "The Opus bridge now includes Grok’s proof of the gluing lemma A3. Its conclusion assumes the reciprocal-sum statement of Erdős #3.", "Opus bridge, A3 by Grok, integrated by Codex", src("erdos142-opus-computation/lean_drafts/FV142BridgeA.lean", "Integrated bridge") + " · " + src("grok-dossier/lean-ci/bridge_a3_scout_axioms.txt", "Axiom audit") + ' · <a href="https://github.com/0thernes/erdos-142-atlas/actions/runs/46768671000/job/143076102641">Linux replay</a>'],
