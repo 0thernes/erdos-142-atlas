@@ -1,6 +1,6 @@
 # Erdős #142 — The Joint Fixed Point
 
-**Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
+**Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). [Dossier v2.2.0 DOI](https://doi.org/10.5281/zenodo.25120448) · [Verified archive identifiers](docs/DYADIC_REGULARITY_CITATION.md). An asymptotic formula for Erdős #142 remains open.
 
 **Interval growth · 12 December 2026 · proof-checked.** For every $k\ge3$, $137r_k(2N)\ge160r_k(N)$. A [second bound](lab/interval_growth/paper.pdf) gives uniform positive relative growth at an explicit dilation just below the golden ratio. [Standalone Lean proof](lab/interval_growth/IntervalGrowth.lean) · [Reproduction](lab/interval_growth/README.md) · [Evidence and remaining work for angles 8–28](lab/interval_growth/ROADMAP-08-28.md). The asymptotic formula remains open.
 
@@ -31,6 +31,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 ## Start here
 
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md). The numerical asymptotic formula remains open.
+**Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) give a factor of 239/250 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
 
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
 

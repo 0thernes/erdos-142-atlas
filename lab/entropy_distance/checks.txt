@@ -1,0 +1,11 @@
+Scalar checks passed for 3 <= k <= 128 and every 1 <= s < k.
+Eight-point witness: 152 independent sets, cover 3, deletion 2, packing 1.
+k = 3, triangle on 8 vertices: I = 152
+k = 4, triangle on 11 vertices: I = 1586
+k = 5, triangle on 14 vertices: I = 14438
+k = 8, triangle on 23 vertices: I = 8258366
+k = 16, triangle on 47 vertices: I = 140728898633726
+k = 32, triangle on 95 vertices: I = 39614081220238680663311515646
+Induced triangle families and exact gaps passed for 3 <= k <= 32.
+3-AP hosts in [0,19): 524288 checked, 0 violations at g = 239/250.
+At gamma = 46/49 per deletion: 6 violations, first interval length 19, minimum vertices in this scan 8.

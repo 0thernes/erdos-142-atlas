@@ -1,0 +1,3 @@
+id	class	zone	finding	evidence	next	status	label
+E126D1	gap	Entropy	The uniform upper bound has a strict explicit factor per vertex deletion to a matching for every k at least three.	lab/entropy_distance/Main.lean uniform_bound and factor_three	Determine the best universal factor. E1 remains open.	open	proof-checked
+E126D2	blindspot	Entropy	The proposal to use 46/49 per deletion for triples fails on eight integers.	lab/entropy_distance/CycleWitness.lean counterexample	Keep 46/49 with the original packing exponent.	refuted	proof-checked
