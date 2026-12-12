@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## v0.25.0 (Edition 13.0, interval growth and scale comparisons) — 2026-12-12
+
+- Added a [guide to nine growth bounds](lab/SP34.md), a [standalone replay](scripts/check_sp34.py) and an [open sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7). The finite check includes equality at length five for triples. The asymptotic formula remains open.
+
 - Prove three families of [saturation bounds and a finite inverse test](lab/scale_windows/README.md). Distinguish the conditional counting application and audit the evidence for items 8–28.
 
 - **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)

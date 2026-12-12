@@ -1,5 +1,18 @@
 # Erdős #142 — The Joint Fixed Point
 
+**[Erdős #142](https://www.erdosproblems.com/142) remains open.** How large can a subset of an interval of length $N$ be if it contains no nonconstant $k$-term arithmetic progression? These AI-assisted research notes and preprints are unrefereed.
+
+[Bounds](BOUND_ZOO.csv) · [Findings](FINDINGS.tsv) · [Evidence for targets 8–28](lab/uniform_doubling/coverage8-28.md) · [Companion Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) · [Releases](https://github.com/0thernes/erdos-142-atlas/releases) · [Citation](CITATION.cff)
+
+| Research question | Evidence | What remains |
+|---|---|---|
+| Does doubling force growth? | [Nine comparisons](lab/SP34.md) include a factor of $160/137$ for every $k\ge3$ and $N\ge1$. | [Is $5/4$ sharp?](https://github.com/0thernes/erdos-142-atlas/issues/7) |
+| Can we control individual scales? | [Dyadic estimates](lab/dyadic_regularity/README.md) and a [triangular weight criterion](lab/triangle_criterion/README.md) | Pointwise convergence of the normalized doubling ratio |
+| How can we test a proposed equivalent? | [Power residual](lab/power_residual/README.md) | Proving the required limit for the actual extremal function |
+
+<details>
+<summary>Research updates and individual papers, December 2026</summary>
+
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.
@@ -43,6 +56,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 **Attack 25 · Slow variation and exceptional cutoffs.** The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) proves `β₃(3D+2) ≥ (2/3)β₃(D)` for every positive cutoff, with equality at D = 2. A persistent doubling loss would require long intervals of exceptional cutoffs. [Lean checks and 45 comparisons](lab/exceptional_cutoffs/README.md) accompany the argument. Slow variation and pointwise comparison remain open.
 
 **Adjacent ratios · 11 December 2026.** For one fixed $3\le j\le4096$, the ratio $r_j(n)/r_{j+1}(n)$ tends to zero on a set of upper natural and upper logarithmic density one. The range $3\le j\le64$ uses Raghavan’s preprint. The numerical index and the all-length limit remain open. [Proof and scope](lab/adjacent_windows/README.md) · [Paper](lab/adjacent_windows/paper.pdf) · [Lean](lab/adjacent_windows/Windows.lean)
+
+</details>
 
 ## Start here
 
@@ -111,7 +126,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Playbook v1.3 43-item scorecard](docs/PLAYBOOK_V13_COMPLIANCE.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.24.3 (Edition 12.0; [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.25.0 (Edition 13.0; [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Historical v0.24 submission package](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
