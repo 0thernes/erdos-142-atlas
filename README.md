@@ -28,6 +28,7 @@
 | Start with | What you can check |
 |---|---|
 | [Nine interval bounds](lab/SP34.md) · [Joint Lean proof](lab/growth_bridge/README.md) · [Sharpness for triples](https://github.com/0thernes/erdos-142-atlas/issues/7) | Three formal definitions agree at every length. For $k\ge4$ a separate sharp bound gives a doubling factor of $3/2$. |
+| [Two power comparisons](lab/order_criterion/README.md) · [Paper](lab/order_criterion/Order.pdf) | A Lean criterion recovers the logarithmic exponent and leading coefficient. [Two signed limits](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) remain open for triples. |
 | [Research roadmap 8–28](lab/behrend_depth_limit/LANES.md) | Evidence for each of the 21 targets at the cited revision. Several asymptotic questions remain open. |
 | [Signed kernels](lab/behrend_signed_radius/README.md) · [Depth limit](lab/behrend_depth_limit/README.md) | The sharp common weight is 5/4. The joint spectral radius is 1/2. Lean checks these statements for explicit integral kernels. The depth theorem uses additional analytic estimates. |
 | [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) · [Independent replay](lab/behrend_issue6_exact/README.md) | A different construction passes all 4,227,201 nodal tests. The claimed integer bound needs separate analytic review. |
@@ -79,6 +80,10 @@ To reproduce the finite example and stress tests from the repository root, run `
 [Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/)
 
 ## Recent research
+
+**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). [Both limits](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+
+**[Two-state certificate](lab/behrend_issue6_exact/SHIFT.md) · computer-assisted.** Subtracting 28 from each entry of the published witness gives a certified operator rate above 0.58050965680760636. The geometric and probabilistic transfer requires a separate argument.
 
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 

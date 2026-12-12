@@ -1,5 +1,7 @@
 # Erdős #142 atlas — documentation index
 
+[Two power comparisons](../lab/order_criterion/README.md) · [Issue 6 operator check](../lab/behrend_issue6_exact/SHIFT.md)
+
 [Prime-length transversals](../lab/prime_thresholds/Grid.pdf) · [Mixed thresholds](../lab/prime_thresholds/Thresholds.pdf) · [Local curvature](../lab/local_curvature/Curvature.pdf) · [Reproduction and proof boundaries](../lab/prime_thresholds/README.md)
 
 A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`-AP-free subset of `[N]`). It is a research dossier, a findings register and a computational lab. It is not a claimed solution.

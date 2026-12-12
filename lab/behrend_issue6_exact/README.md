@@ -2,6 +2,8 @@
 
 **Follow-up.** The [two-sided enclosure](../two_state_audit/README.md) uses the same witness and evaluates the minimum and maximum corrected ratios. This page preserves the original target.
 
+**[Two-state certificate](SHIFT.md) · computer-assisted.** Subtracting 28 from each entry of the published witness gives a certified operator rate above 0.58050965680760636. The geometric and probabilistic transfer requires a separate argument.
+
 **Computer-assisted · gap · 12 December 2026** · Alexander Stephen Donahue and Codex agents
 
 [555tery’s update](https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305) · [Pinned source](https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367) · [Original replay log](source.txt) · [Independent implementation](independent.py) · [Exact replay log](exact.txt)

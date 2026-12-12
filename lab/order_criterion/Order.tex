@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recovering a logarithmic exponent from two power comparisons},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ord}{\mathcal E}
+\title{Recovering a logarithmic exponent\\from two power comparisons\\[4pt]
+\large A relative asymptotic criterion for progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad \href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ be the largest size of a subset of an interval of $n$
+integers containing no nonconstant arithmetic progression of length $k$.
+Fix $k\ge3$, $d\ge0$ and $B\in\R$. Put
+$f(n)=\log(n/r_k(n))+d\log\log n-B$.
+We characterize the existence of $C,t>0$ with
+$f(n)=C(\log n)^t+o(1)$ by two additive error limits, divergence of $f$
+and a fixed factor of growth from $n$ to $n^2$ at arbitrarily large $n$.
+The test does not require a proposed exponent. The proof shows that
+occasional growth becomes uniform, that each dilation has a single
+asymptotic multiplier, and that the two multipliers determine $t$.
+The additive error gives relative error tending to zero in $r_k(n)$.
+For this extremal sequence the two error limits can be replaced
+by convergence of their signed arithmetic means.
+We leave open whether the test holds for the extremal sequence.
+\end{abstract}
+\noindent\textbf{MSC 2020.} Primary 11B25. Secondary 05D05, 39B82.\\
+\textbf{Keywords.} Arithmetic progressions, asymptotic equivalence, stability, Lean 4.
+
+\section{Introduction}
+Erd\H{o}s problem 142 asks for an asymptotic formula for $r_k(n)$
+\cite{problem}. A previous criterion \cite{residual} cancels a
+square-root term using $n,n^4,n^9$. To recover an unknown exponent,
+we test whether three successive losses along each of two sequences
+of powers approximately form a geometric progression.
+
+Throughout, logarithms are natural. For $n\ge2$ define $f$ as in the
+abstract. On any tail where $f>0$, write
+\[
+ Q_p(n)=\frac{f(n^p)}{f(n)},\qquad
+ \ord_p(n)=f(n^{p^2})-\frac{f(n^p)^2}{f(n)}
+ \qquad(p=2,3).
+\]
+Here $n^{p^2}=(n^p)^p$, so the two comparisons use $n^4$ and $n^9$.
+For $f(n)=C(\log n)^t$ the ratios equal $p^t$ and the errors vanish.
+The converse must recover one pair $C,t$ for all starting points.
+
+Two classical results help place the argument. Once a multiplier is
+known, the passage to an exact dilation law is a contraction argument
+of the kind studied by Baker \cite{baker}. De Haan's two-scale theorem
+for monotone sequences \cite[Theorem 3.4]{scales} obtains regular
+variation from compatible ratio limits. Here we first have to recover
+the multipliers. We then use an additive error estimate to determine
+a constant coefficient with an $o(1)$ remainder in the log loss.
+
+\newpage
+\begin{theorem}\label{main}
+For each fixed integer $k\ge3$ and fixed reals $d\ge0$ and $B$, the
+following statements are equivalent.
+\begin{enumerate}
+\item There are constants $C,t>0$ such that
+\begin{equation}\label{formula}
+ r_k(n)\sim n\exp\bigl(d\log\log n-C(\log n)^t-B\bigr).
+\end{equation}
+\item All three conditions hold.
+\begin{enumerate}
+\item $f(n)\to+\infty$.
+\item There exists a real $c>1$ such that for every $N$ there is an
+integer $n\ge\max(2,N)$ with $f(n^2)\ge c f(n)$.
+\item $\ord_2(n)\to0$ and $\ord_3(n)\to0$.
+\end{enumerate}
+\end{enumerate}
+In this case the parameters are recovered from
+\[
+ A=\lim_{n\to\infty} Q_2(n),\qquad
+ t=\frac{\log A}{\log 2},\qquad C=\lim_{n\to\infty}\frac{f(n)}{(\log n)^t}.
+\]
+\end{theorem}
+
+Szemer\'edi's theorem \cite{sz} gives $r_k(n)=o(n)$ and therefore
+condition (2a) for these extremal functions. We keep divergence explicit
+so that the equivalence has a self-contained proof and a separate
+formal statement without that external input. The shift $B$ and the
+coefficient $d$ are fixed on both sides of the equivalence.
+
+For triples, the Kelley--Meka bound \cite{km} already implies both
+(2a) and (2b). Indeed it gives $f(n)\ge c_0(\log n)^a$ eventually
+for some $c_0,a>0$, after absorbing the fixed shift. For any sequence
+with this lower bound, choose $1<c<2^a$. If (2b) failed for this $c$,
+then for any sufficiently large fixed $m$ and every integer $j\ge1$,
+\[
+ c_0\,2^{aj}(\log m)^a\le f(m^{2^j})<c^j f(m),
+\]
+an impossibility. Thus for $k=3$ the two error limits alone are
+equivalent to \eqref{formula}, using the cited estimate.
+
+\section{Preliminaries}
+Use the interval $\{0,\ldots,n-1\}$. We exclude sets containing
+$a+i h$ for all $0\le i<k$, with $a\ge0$ and positive integer $h$.
+Translation by one gives the usual convention. For $n\ge1$ the
+singleton bound gives $r_k(n)\ge1$. Partitioning an interval into
+blocks of length $m$, with a possible shorter last block, yields
+$r_k(n)\le(n/m+1)r_k(m)$. Consequently
+\begin{equation}\label{almost}
+ f(m)\le f(n)+b\qquad(2\le m\le n),\qquad b=\log 2.
+\end{equation}
+Indeed $m/r_k(m)\le2n/r_k(n)$ and $d\log\log n$ is nondecreasing.
+
+We will use \eqref{almost} with any fixed $b\ge0$. For an integer
+$p\ge2$ and starting point $x\ge2$ write $x_j=x^{p^j}$ for $j\ge0$.
+Two trajectories $x_j,y_j$ admit a fixed shift $\ell\ge0$ such that
+$x_j\le y_{j+\ell}$ for every $j$. Choose $\ell$ with $x\le y_\ell$
+and raise this inequality to $p^j$. Thus if $f$ is positive along the
+two trajectories and
+\[
+ Q_p(x_j)\ge U>V>1,\qquad Q_p(y_j)\le V\qquad(j\ge0),
+\]
+we get $U^jf(x)\le V^{j+\ell}f(y)+b$ from \eqref{almost}, an
+impossibility as $j\to\infty$. The same argument applies to eventual
+bounds by restarting both trajectories.
+
+\newpage
+\section{Formal proof}
+\subsection{From occasional to uniform growth}
+The identity
+\begin{equation}\label{jump}
+ Q_p(n^p)-Q_p(n)=\frac{\ord_p(n)}{f(n^p)}
+\end{equation}
+relates the change in a ratio to the additive error.
+
+\begin{lemma}\label{growth}
+Assume \eqref{almost}, divergence to $+\infty$, and $\ord_2(n)\to0$.
+If condition (2b) holds then, for each $p=2,3$, there is a constant
+$c_p>1$ with $Q_p(n)\ge c_p$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Write $c=1+4\delta$ with $\delta>0$. Choose a tail on which
+$f\ge\max\{b,(1+\delta)/\delta\}$ and $|\ord_2|\le\delta$.
+For three successive values $x=f(n)$, $y=f(n^2)$, $z=f(n^4)$
+we have, for every real $r$,
+\[
+ z-ry=\frac{y}{x}(y-rx)+\ord_2(n).
+\]
+Two inequalities propagate along the trajectory.
+\begin{align*}
+ y&\ge(1+3\delta)x+1 &&\Longrightarrow &z&\ge(1+3\delta)y+1,\\
+ y&\le(1+2\delta)x-1 &&\Longrightarrow &z&\le(1+2\delta)y-1.
+\end{align*}
+For the first, use $r=1+3\delta$ and $y/x\ge1+\delta$.
+For the second, the same identity with $r=1+2\delta$ suffices
+when $y/x\ge1+\delta$. Otherwise
+$z\le(1+\delta)y+\delta\le(1+2\delta)y-1$
+because $\delta y\ge1+\delta$.
+
+Choose $m$ on this tail with $Q_2(m)\ge1+4\delta$ by (2b).
+Since $\delta f(m)\ge1$, the first inequality applies and
+$Q_2(m^{2^j})\ge1+3\delta$ for every $j\ge0$.
+If a later $n\ge m$ satisfied $Q_2(n)<1+\delta$, then
+$\delta f(n)\ge1$ would give the second inequality and hence
+$Q_2(n^{2^j})\le1+2\delta$ for every $j\ge0$.
+This contradicts the trajectory comparison in Section~2.
+Thus $Q_2(n)\ge1+\delta$ for every $n\ge m$.
+Finally, $f(n^3)\ge f(n^2)-b$ gives $Q_3(n)\ge1+\delta/2$
+once $f(n)\ge2b/\delta$.
+\end{proof}
+
+\subsection{Recovering the multipliers}
+\begin{lemma}\label{slopes}
+Assume \eqref{almost}, $f(n)\to+\infty$ and, for a fixed integer $p\ge2$,
+$Q_p(n)\ge c_p>1$ eventually and $\ord_p(n)\to0$. There is a number
+$A_p>1$ such that $f(n^p)-A_pf(n)\to0$.
+\end{lemma}
+\begin{proof}
+Take any sufficiently large starting point $x$ and put
+$e(x)=\sup_{m\ge x}|\ord_p(m)|$. Along $x_j=x^{p^j}$ we have
+$f(x_j)\ge c_p^j f(x)$. By \eqref{jump},
+\[
+ \sum_{j\ge0}|Q_p(x_{j+1})-Q_p(x_j)|
+ \le \frac{e(x)}{(c_p-1)f(x)}.
+\]
+The ratios have a limit at least $c_p$ along each such trajectory.
+If two limits differed, choose $U>V>1$ strictly between them and
+apply the trajectory comparison of Section~2 after discarding finitely
+many terms. The limits therefore have one value $A_p$, independent
+of $x$. Multiplying the displayed bound by $f(x)$ yields
+$|f(x^p)-A_p f(x)|\le e(x)/(c_p-1)\to0$.
+\end{proof}
+
+\subsection{Turning the approximate laws into exact ones}
+Suppose (2) holds. By Lemmas~\ref{growth} and~\ref{slopes} put
+$A=A_2>1$, $D=A_3>1$ and $g(n)=f(n^2)-Af(n)=o(1)$.
+For $n\ge2$ define
+\[
+ v(n)=\lim_{j\to\infty} A^{-j}f(n^{2^j}).
+\]
+The successive differences are $A^{-j-1}g(n^{2^j})$.
+Since $g$ is bounded, the limit exists, and
+\begin{equation}\label{error}
+ |v(n)-f(n)|\le \frac{\sup_{m\ge n}|g(m)|}{A-1}=o(1).
+\end{equation}
+Equation \eqref{almost} gives $v(m)\le v(n)$ for $2\le m\le n$
+by dividing the corresponding inequalities by $A^j$ and passing to
+the limit. Shifting $j$ gives $v(n^2)=Av(n)$. Monotonicity now
+implies $v(n)\ge0$. Moreover, $v(n)\to\infty$ by \eqref{error}.
+Let $w(n)=v(n^3)-Dv(n)$. Lemma~\ref{slopes} and \eqref{error}
+give $w(n)\to0$. Commutation gives $w(n^2)=Aw(n)$, so
+$w(n^{2^j})=A^j w(n)$ forces $w(n)=0$ at every $n\ge2$.
+
+\subsection{Determining the exponent and coefficient}
+Choose $n\ge2$ with $v(n)>0$. For positive integers $i,j$,
+$2^i\le3^j$ implies $A^iv(n)\le D^jv(n)$, and the reverse comparison
+holds when $2^i\ge3^j$. Thus the two numbers
+$\log 3/\log 2$ and $\log D/\log A$ give identical comparisons
+with every positive rational $i/j$. They coincide. Consequently
+$t=\log A/\log 2>0$ satisfies $A=2^t$ and $D=3^t$.
+
+For $s\in S=\{2^i3^j:i,j\ge0\text{ integers}\}$ we have
+$v(n^s)=s^t v(n)$. The ratios $s/u$ for $s,u\in S$ are dense in
+$(0,\infty)$. To see this, the subgroup
+$\mathbb Z\log 2+\mathbb Z\log 3$ contains arbitrarily small positive
+elements. Indeed, for any positive integer $M$, two of the $M+1$
+fractional parts of $j\log 3/\log 2$ for $0\le j\le M$ lie in the same
+one of $M$ equal subintervals. Their difference is nonzero by unique
+factorization. Multiplying its absolute value by $\log 2$ gives a
+positive group element below $(\log 2)/M$. Integer multiples of such
+elements meet every open interval, and exponentiation gives the claim.
+
+If $v(n)/(\log n)^t>v(m)/(\log m)^t$, then $v(n)>0$ and we can choose
+$s,u\in S$ with
+\[
+ \left(\frac{v(m)}{v(n)}\right)^{1/t}<\frac{s}{u}
+ <\frac{\log m}{\log n}.
+\]
+Then $n^s<m^u$ but $v(n^s)>v(m^u)$, contradicting monotonicity.
+It follows that $v(n)=C(\log n)^t$ for one $C>0$.
+Equation \eqref{error} yields $f(n)=C(\log n)^t+o(1)$.
+The ratio in \eqref{formula} is $\exp(-(f(n)-C(\log n)^t))$,
+proving (1) and the recovery formulas.
+
+\subsection{Converse}
+Suppose (1) holds. Taking logarithms gives
+$f(n)=C(\log n)^t+o(1)$, so $f(n)\to+\infty$.
+For $p=2,3$ put $a=p^t>1$ and $g_p(n)=f(n^p)-a f(n)$.
+Then $g_p(n)=o(1)$ and $Q_p(n)\to a$, proving (2b) for $p=2$.
+Finally
+\[
+ \ord_p(n)=g_p(n^p)-a g_p(n)-\frac{g_p(n)^2}{f(n)}\longrightarrow0.
+\]
+This proves Theorem~\ref{main}.
+
+\newpage
+\section{Signed averages of the two errors}
+\begin{theorem}\label{signed}
+In Theorem~\ref{main}, condition (2c) may be replaced by
+\begin{equation}\label{means}
+ M_p(N)=\frac{1}{N}\sum_{0\le i<N}\ord_p(i)\longrightarrow0
+ \qquad(p=2,3).
+\end{equation}
+Here (2a) and (2b) are retained. Assign arbitrary finite values to
+the errors at the finitely many initial indices where a formula
+is undefined.
+\end{theorem}
+The implication from averages to pointwise limits is a classical
+Tauberian principle for slowly oscillating sequences \cite{moricz}.
+For the nonlinear errors in this paper, it is essential to control
+the ratios in addition to the local variation of $f$.
+
+\begin{proof}
+First, for every $n\ge2$ and integer $p\ge1$,
+\begin{equation}\label{padded}
+ r_k(n^p)\ge 2^{1-p} r_k(n)^p\ge 2^{-p} r_k(n)^p.
+\end{equation}
+The case $p=1$ is immediate. For $p\ge2$ put $h=\lceil n/2\rceil$
+and take an extremal set
+$S\subset[0,h)$. By splitting $[0,n)$ into two blocks we have
+$|S|\ge r_k(n)/2$. Consider all integers
+$\sum_{j=0}^{p-1}a_jn^j$ with $a_j\in S$ for $j<p-1$ and $a_{p-1}$
+in an extremal set in $[0,n)$. In a progression of these integers
+the second difference of any three consecutive low digits
+is divisible by $n$ and has absolute value at most $2(h-1)<n$.
+It must vanish. Subtracting the low digits and dividing by $n$
+leaves a progression, possibly constant. After $p-1$ such steps
+the remaining progression consists of the top digits.
+Each digit sequence must be constant, since a decreasing progression can be
+reversed. The original progression is then constant. Distinct
+digit strings give distinct integers in $[0,n^p)$, proving
+\eqref{padded}.
+
+For each fixed $p=2,3$ and $n\ge3$, taking logarithms yields
+\[
+ f(n^p)\le p f(n)+p\log 2+d\log p+(p-1)|B|.
+\]
+We used $d\ge0$ and $\log\log n\ge0$. By (2a), the ratios
+$Q_p(n)$ are positive and bounded by a common constant $K$
+on a tail.
+
+Next we recall the local estimate from \cite{residual}.
+For $h\ge1$, two copies of an extremal subset of $[0,h)$
+separated by translation through $2h$ show that
+$r_k(3h)\ge2r_k(h)$. A progression crossing the gap would have
+step at least $h+1$ but also a pair of consecutive terms in one
+block, since $k\ge3$. That pair forces step at most $h-1$.
+For integers $j\ge0$, $n\ge2$ and $0\le h\le3^{-j}n$, iteration
+and the interval bound give
+\[
+ 1\le\frac{r_k(n+h)}{r_k(n)}
+ \le1+\frac{r_k(h)}{r_k(n)}\le1+2^{-j},
+\]
+where $r_k(0)=0$. In $f(n+h)-f(n)$, the nonnegative contribution
+from the two logarithms of the length is at most
+$(1+d/\log 2)3^{-j}$ by $\log(1+z)\le z$ for $z\ge0$.
+The subtracted logarithm of the cardinality ratio is in $[0,2^{-j}]$.
+It follows that $|f(n+h)-f(n)|\le(1+d/\log 2)2^{-j}$.
+
+Fix $\ep>0$. By taking $j$ large and then
+$\eta=(1+3^{-j})^{1/9}-1$, we may ensure
+\[
+ |f(m^a)-f(n^a)|\le\ep/(1+K)^2
+ \qquad (n\le m\le(1+\eta)n,\ a=1,p,p^2)
+\]
+on the tail. Write $x=f(m)$, $u=f(n)$, $y=f(m^p)$ and $v=f(n^p)$.
+In the identity
+\[
+ \frac{y^2}{x}-\frac{v^2}{u}
+ =\left(\frac{y}{x}+\frac{v}{u}\right)(y-v)
+   -\frac{y}{x}\frac{v}{u}(x-u)
+\]
+the coefficients have absolute values bounded by $2K$ and $K^2$.
+Including the term at $a=p^2$ gives
+$|\ord_p(m)-\ord_p(n)|\le\ep$.
+
+Finally take $H=\lfloor\eta n\rfloor+1$. Every index in $[n,n+H)$
+lies in the preceding window, so
+\[
+ \left|\ord_p(n)-
+ \frac{(n+H)M_p(n+H)-nM_p(n)}{H}\right|\le\ep .
+\]
+Under \eqref{means} the fraction tends to zero because
+$n/H\le1/\eta$. Taking the upper limit and then letting $\ep$
+decrease to zero gives (2c). The converse follows by splitting
+off a fixed initial segment of each average and bounding the
+remaining terms by an arbitrarily small constant.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The companion theorem is \texttt{Order142.order\_criterion} in
+\texttt{Order.lean}. The finite interval maximum and block estimate
+come from the earlier formalization \cite{residual}.
+\texttt{Sparse.lean} propagates the two inequalities of
+Lemma~\ref{growth}. \texttt{Slope.lean} compares trajectories to obtain an additive error
+bound for one multiplier. \texttt{Linear.lean} constructs the monotone
+limit and proves the exact second dilation law. \texttt{Calibrate.lean}
+aligns the two multipliers, and \texttt{GeneralRigid.lean} proves the
+power law. \texttt{Identify.lean} combines the two dilations.
+\texttt{Converse.lean} verifies the reverse implication.
+\texttt{Product.lean} gives the digit bound, \texttt{Smooth.lean}
+controls local oscillation and \texttt{Signed.lean} gives the
+signed-mean criterion \texttt{Order142.signed\_criterion}.
+The files \texttt{Lower.lean} and \texttt{Corollary.lean} reduce the
+test to two signed limits under an explicit power lower bound.
+All uses of ratios for the limiting argument are on a positive tail.
+The Szemer\'edi and Kelley--Meka bounds are external to the formal
+equivalence. The application to triples above uses the latter.
+No priority or resolution of problem 142 is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{baker} J.~A. Baker, \emph{The stability of certain functional
+equations}, Proc. Amer. Math. Soc. \textbf{112} (1991), 729--732.
+\href{https://doi.org/10.1090/S0002-9939-1991-1052568-7}{doi:10.1090/S0002-9939-1991-1052568-7}.
+\bibitem{problem} T.~F. Bloom, \emph{Erd\H{o}s Problems, problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{residual} A.~S. Donahue, \emph{A power residual for
+progression-free sets}, in \emph{Erd\H{o}s \#142 Frontier Dossier},
+software release v2.3.0 (2026), directory \texttt{lab/power\_residual}.
+\href{https://doi.org/10.5281/zenodo.25120975}{doi:10.5281/zenodo.25120975}.
+\bibitem{scales} J.~Jim\'enez-Garrido, J.~Sanz and G.~Schindl,
+\emph{Log-convex sequences and nonzero proximate orders},
+\href{https://arxiv.org/abs/1607.08027v2}{arXiv:1607.08027v2} (2018).
+\bibitem{km} Z.~Kelley and R.~Meka, \emph{Strong bounds for
+3-progressions}, \href{https://arxiv.org/abs/2302.05537v6}{arXiv:2302.05537v6}
+(2024).
+\bibitem{moricz} F.~M\'oricz, \emph{Ordinary convergence follows
+from statistical summability $(C,1)$ in the case of slowly decreasing
+or oscillating sequences}, Colloq. Math. \textbf{99} (2004),
+207--219. \href{https://doi.org/10.4064/cm99-2-6}{doi:10.4064/cm99-2-6}.
+\bibitem{sz} E.~Szemer\'edi, \emph{On sets of integers containing no $k$
+elements in arithmetic progression}, Acta Arith. \textbf{27} (1975),
+199--245. \href{https://doi.org/10.4064/aa-27-1-199-245}{doi:10.4064/aa-27-1-199-245}.
+\end{thebibliography}
+\end{document}
