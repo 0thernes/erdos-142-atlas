@@ -1,0 +1,9 @@
+Forward enumeration found 293822 legal sets at N=27.
+r(0)..r(27) = 0 1 2 2 3 4 4 4 4 5 5 6 6 7 8 8 8 8 8 8 9 9 9 9 10 10 11 11
+Independent bit checks on 262143 binary strings agree in counts and optima through 17.
+Exact prefix optima for 0 <= M <= N <= 17: 49350 cases, 48099 below r(N) (including M=N).
+The optimal seed {0,2} at M=3 reaches only 3 at N=5, where r(5)=4.
+Corruption test passed. Adding site 4 creates the triple (0,2,4).
+Shift check for M=0..4, L=0..7, t=1..6: 25110 instances, 87885 translations, 4450 discarded sites across translations.
+Geometric family through 27: 12 distinct paths, 96 orientations including repeats, minimum count/r(N) = 1/2.
+All finite checks passed.

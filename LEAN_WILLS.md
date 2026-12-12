@@ -495,7 +495,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 817 rows, 405 marked open
+## finding - 820 rows, 405 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -1124,6 +1124,8 @@ side by side instead of one being merged away.
 | SAT20F2 | gap | Opposite | accepted | proof-checked | FINDINGS.tsv | Determine whether the limiting exponents exist. |
 | SP42F2 | gap | Anything | open | derived | FINDINGS.tsv | Find sharp constants at polynomial thinning and check prior art. Priority unverified. |
 | SP43F1 | gap | Anything | open | paper-only | FINDINGS.tsv | Bound the capped count at every fixed D. Priority unverified. |
+| SP46F1 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Quantify the largest prefix lengths that admit uniform approximation. |
+| SP46F3 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Determine the supremal liminf over all infinite 3-AP-free sets. |
 | TL26F1 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Optimize floor-dependent slopes alpha_d or piecewise-nonlinear boundary profiles to push r_inf above 0.559431. |
 | TL26F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Investigate whether localizing hypergraph barriers extend below k = 2t via higher-degree affine-completion SoS. |
 | TL26F3 | gap | Anything | fixed | proof-checked | FINDINGS.tsv | Ingest and replay ZeHua Lu's external Appendix C raw-row DP archive if published separately. |
@@ -1316,6 +1318,7 @@ side by side instead of one being merged away.
 | RV04 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Check direct degree-three certificates on the remaining five lengths. |
 | SAT20F3 | problem | Opposite | open | paper-only | FINDINGS.tsv | Formalize the smaller constants. |
 | SP42F1 | problem | Anything | refuted | paper-only | FINDINGS.tsv | Review the residue and probability arguments independently. The all-length equivalent in #142 is open. |
+| SP46F2 | problem | Anything | accepted | proof-checked | FINDINGS.tsv | Bound the separation of successive near-optimal lengths. |
 
 ## finding-proposed - 71 rows
 
@@ -4672,7 +4675,7 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 994 |
 | close | 744 |
-| other | 379 |
+| other | 381 |
 | replay | 378 |
 | resolve | 299 |
 | correct | 282 |
@@ -4682,7 +4685,7 @@ Colliding identifiers: **118**.
 | prove | 92 |
 | reduce | 75 |
 | merge | 73 |
-| determine | 42 |
+| determine | 43 |
 | add | 36 |
 | extend | 35 |
 | locate | 35 |
@@ -4737,5 +4740,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4423**.
+Total rows with a stated lean will: **4426**.
 

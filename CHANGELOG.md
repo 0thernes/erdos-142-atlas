@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
+
 - **Sharp density variation · 12 December 2026.** The [two-prime comparison](lab/scale_growth/README.md) gives the leading constant one for the worst relative doubling loss as the progression length grows. The [roadmap review](lab/scale_growth/ROADMAP_08_28.md) distinguishes exact results from partial and conditional answers.
 
 - **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.

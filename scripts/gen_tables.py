@@ -3027,6 +3027,19 @@ add("S1FIX12", "issue", "Opposite",
     "Keep minimum maximal size separate from maximum size.",
     "fixed", "verified")
 
+add("SP46F1", "gap", "Anything",
+    "For each fixed legal prefix the constrained maximum divided by r3(N) tends to 1. All target counts in the finite range admit vanishing relative error.",
+    "lab/prefix_profiles/Limit.lean, Peak.extension and Peak.scheduled.",
+    "Quantify the largest prefix lengths that admit uniform approximation.", "accepted", "proof-checked")
+add("SP46F2", "problem", "Anything",
+    "One infinite 3-AP-free set extending a prescribed pattern realizes every cluster value in [0,1] along each member of a prescribed countable family of unbounded length sets. The optimal limsup is 1.",
+    "lab/prefix_profiles/Cluster.lean, Peak.clusterFamily and Profile.lean, Peak.profile.",
+    "Bound the separation of successive near-optimal lengths.", "accepted", "proof-checked")
+add("SP46F3", "gap", "Anything",
+    "A ternary block construction has at least r3(N)/4 sites for every N. Its normalized liminf is exactly 1/4.",
+    "lab/prefix_profiles/Uniform.lean, Uniform.four and Sharp.lean, Uniform.sharp.",
+    "Determine the supremal liminf over all infinite 3-AP-free sets.", "accepted", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

@@ -332,6 +332,10 @@ Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOU
 
 ## 4. The N-flow: the frontier, corrected
 
+**SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
+
+For any target sequence in the unit interval one can select increasing permitted lengths at which the normalized counts follow those targets within $2/(i+1)$. The length sets are fixed before the infinite set. The proof charges each crossing triple to one translation. The uniform construction instead controls how much of an extremal block remains unseen. See the [companion dossier](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/prefix_profiles).
+
 ### 4.1 The sequence
 
 | Year | Bound | Method |

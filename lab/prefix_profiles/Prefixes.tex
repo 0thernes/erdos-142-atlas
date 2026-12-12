@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{array,xcolor}
+\definecolor{ink}{RGB}{17,68,94}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Prescribed prefix counts in infinite sets without three-term progressions},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ap}{\textup{3-AP}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\kern0.15em #1}}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Prescribed prefix counts in infinite sets\\without three-term progressions}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}\quad
+\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r(N)$ be the largest size of a subset of $[0,N)$ containing no nonconstant three-term arithmetic progression. Fix every membership decision on a finite initial interval, subject only to progression avoidance. For each $i\ge0$, prescribe an unbounded set of allowed lengths $E_i$ and a number $\beta_i\in[0,1]$. We construct a single infinite progression-free set $A$ extending the given pattern and strictly increasing $H_i\in E_i$ with
+$\big||A\cap[0,H_i)|/r(H_i)-\beta_i\big|\le 2/(i+1)$.
+In particular the optimal limsup is one, even along any prescribed unbounded set. A separate construction by ternary blocks retains at least one quarter of the finite optimum at every length. Its liminf is exactly one quarter. The key finite estimate counts the translations for which two points of a large finite set complete a progression with one old point.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B25. Secondary 05D05, 11B05.\\
+\textbf{Keywords.} Arithmetic progressions, extremal functions, infinite sets, formal verification.
+
+\section{Introduction}
+Erd\H{o}s problem 142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a $k$-term-progression-free subset of an interval of length $N$ \cite{erdos}. Consider the additional requirement that the sets at all lengths arise by restricting just one infinite set. How much of the finite optimum can survive this requirement? The companion research programme poses both the liminf and limsup questions as SP-46 \cite{atlas}.
+
+The obstruction is visible already at length five. The pattern $\{0,2\}$ is optimal in $[0,3)$. Keeping the pattern rules out $4$, so it can attain only three points in $[0,5)$. The unrestricted optimum is four, witnessed by $\{0,1,3,4\}$. Our first result shows that the relative cost of \emph{any fixed} initial pattern tends to zero. It gives control at every sufficiently large length before the choice of an infinite continuation.
+
+Moser \cite{moser} constructed an infinite set attaining Behrend-type lower bounds on every long prefix. Shkredov \cite{shkredov} presents a construction with separated ternary blocks. We use that geometry in the uniform part of this paper. We take actual finite maxima within the blocks and bound the loss at every cut through a block. The comparison function throughout is $r(N)$ itself. None of the results determines an asymptotic equivalent for $r(N)$.
+
+\section{Preliminaries and results}
+Write $\N=\{0,1,\ldots\}$ and $I_N=[0,N)\cap\N$. A set is \emph{free} if it contains no $x<y<z$ with $x+z=2y$. Put
+\[
+ r(N)=\max\{\card{T}:T\subseteq I_N,\ T\text{ free}\},\qquad
+ A(N)=\card{A\cap I_N}.
+\]
+Thus $r(0)=0$ and $r(N)>0$ for $N>0$. Translation by one gives the usual convention on $[1,N]$. For a free $S\subseteq I_M$ let $r_S(N)$, for $N\ge M$, denote the analogous maximum with the constraint $T\cap I_M=S$. This fixes all empty sites as well as all occupied ones.
+
+\begin{theorem}[Extension at every large length]\label{thm:ext}
+For every such $S$, $r_S(N)/r(N)\to1$. More precisely, for positive integers $a,t$ the two inequalities
+\begin{equation}\label{eq:room}
+ 2a\card S\,r(N)\le t,\qquad 3^{2a}(2M+t)\le N
+\end{equation}
+suffice for $a(r(N)-r_S(N))\le r(N)$. Furthermore, for each $a\ge1$, for all sufficiently large $N$ and \emph{every} integer $0\le m\le r(N)$, an admissible $U$ exists with $a\,\big|\card U-m\big|\le r(N)$.
+\end{theorem}
+
+\begin{theorem}[Prescribed counts]\label{thm:profile}
+For each $i\ge0$ let $D_i,E_i\subseteq\N$ be unbounded, $a_i\ge1$ an integer, and $m_i(n)$ an integer in $[0,r(n)]$ for each $n$. There is an infinite free $A$ with $A\cap I_M=S$ and lengths
+\[
+ M<L_0<H_0<L_1<H_1<\cdots,\qquad L_i\in D_i,\quad H_i\in E_i,
+\]
+such that
+\[
+ a_i A(L_i)\le r(L_i),\qquad
+ a_i\,|A(H_i)-m_i(H_i)|\le r(H_i).
+\]
+In particular for arbitrary $\beta_i\in[0,1]$ we can arrange
+\begin{equation}\label{eq:real}
+ \left|\frac{A(H_i)}{r(H_i)}-\beta_i\right|\le\frac{2}{i+1}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:limsup}
+For every unbounded $E\subseteq\N$ and every seed, one infinite free continuation has limsup one and liminf zero for $A(N)/r(N)$ along $N\in E$. The supremum of the limsup is therefore attained. Given any countable family of unbounded length sets, a single continuation can realize the whole interval $[0,1]$ as the set of subsequential limits along each member of the family.
+\end{corollary}
+
+\begin{theorem}[A uniform construction]\label{thm:four}
+There is an infinite free $B$ with $4B(N)\ge r(N)$ for every $N$. For the ternary construction in Section~\ref{sec:four}, $\liminf_{N\to\infty}B(N)/r(N)=1/4$.
+\end{theorem}
+Consequently the supremal liminf over all infinite free sets lies in $[1/4,1]$. Sharpness in Theorem~\ref{thm:four} concerns the specified construction. The optimal liminf remains undetermined here.
+
+\section{Formal proof of the extension and scheduling results}
+Restriction to consecutive intervals and translation back to the origin give monotonicity and $r(m+n)\le r(m)+r(n)$. If $P,Q\subseteq I_w$ are free, so is $P\cup(2w+Q)$. Two old terms would put the third below $2w$, and two new terms would force the first above $w$. For the latter assertion use $2y-z\ge4w-(3w-1)=w+1$. In particular
+\begin{equation}\label{eq:amp}
+ 2^j r(w)\le r(3^jw),\qquad r(3^j)\ge 2^j.
+\end{equation}
+
+\begin{lemma}[Translation and deletion]\label{lem:shift}
+Given free $S\subseteq I_M$, $T\subseteq I_\ell$ and $t\ge1$, some free $U\subseteq I_{\ell+2M+t}$ satisfies
+\[
+ U\cap I_M=S,\qquad t\card T\le t\card U+\card S\,\card T^2.
+\]
+\end{lemma}
+\begin{proof}
+Consider shifts $2M\le d<2M+t$. A progression meeting both $S$ and $d+T$ must have exactly one old point, since the third point following two old ones would be below $2M$. The equation for a crossing triple $x,d+y,d+z$ is
+\[
+ d=x+z-2y.
+\]
+Thus each ordered triple in $S\times T\times T$ charges at most one shift. Some shift receives at most $\card S\,\card T^2/t$ charges. Remove from $T$ all middle entries $y$ charged at this shift. Their number is at most the number of charges. The union of the translated survivors with $S$ has the required properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}]
+Set $R=r(N)$, $w=2M+t$, $\ell=N-w$, and take a maximum $T$ in $I_\ell$. From \eqref{eq:room}, \eqref{eq:amp} and subadditivity,
+\[
+ 2a r(w)\le 2^{2a}r(w)\le R,\qquad R-\card T\le r(w).
+\]
+Lemma~\ref{lem:shift} costs at most $\card S R^2/t\le R/(2a)$ more points. The two losses sum to at most $R/a$.
+
+For fixed $a,M,S$ choose $t=2a\card S R+1$. Roth's theorem \cite{roth} gives $R=o(N)$, so \eqref{eq:room} holds eventually. The upper bound $r_S(N)\le R$ now gives the limit. For the final assertion also require $R\ge aM$, possible by \eqref{eq:amp}. Deleting only sites above the fixed prefix gives every cardinality from $\card S$ through $r_S(N)$. Project $m$ onto this integer interval. At the lower end the error is at most $M$ and at the upper end it is at most $R/a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Suppose the current prefix is $P\subseteq I_p$, initially $S\subseteq I_M$. Choose $L_i\in D_i$ larger than $p$ with $r(L_i)\ge a_i\card P$. Leave the intervening sites empty. In $I_{3L_i}$ prescribe the pattern
+\[
+ P\cup\{2L_i\}.
+\]
+The separation argument preceding Lemma~\ref{lem:shift} proves freeness. Use Theorem~\ref{thm:ext} for this pattern and $a_i$ to choose a sufficiently large $H_i\in E_i$ with $H_i>3L_i$ and approximate $m_i(H_i)$ as stated. Use the resulting set in $I_{H_i}$ as the next prefix.
+
+Every later step preserves all earlier membership decisions. The union is free since any three fixed points lie in a common finite prefix. The points $2L_i$ make the union infinite even if every target is zero. The counts at $L_i$ and $H_i$ never change. For \eqref{eq:real}, take $a_i=i+1$, choose $m_i(n)=\lfloor\beta_i r(n)\rfloor$, and restrict $E_i$ to $n\ge3^{i+1}$. The rounding error divided by $r(H_i)$ is at most $1/(i+1)$ by \eqref{eq:amp}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:limsup}]
+Take $D_i=E_i=E$, $a_i=i+2$ and $m_i=r$. The two subsequences tend to zero and one, respectively, and every normalized count lies in $[0,1]$. For the simultaneous assertion enumerate triples $(s,j,k)$ of nonnegative integers by indices $i$, using the bijection given by nested natural number pairing in Mathlib so that $i\ge j$. Assign index $i$ to the $s$th length set with $\beta_i=\min(1,k/(j+1))$. Given $u\in[0,1]$ and $s$, use $k=\lfloor u(j+1)\rfloor$ as $j$ grows. The error is at most $3/(j+1)$, and $H_i\ge i$ gives arbitrarily late hits. A subsequence tending to $u$ follows by successive choice.
+\end{proof}
+
+\section{The ternary construction and its exact liminf}\label{sec:four}
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+For each $j\ge0$ write $L=3^j$ and choose any free $T_j\subseteq I_L$ of size $R_j=r(L)$. Define
+\[
+ B_0=\{0\},\qquad B_{j+1}=B_j\cup(2L+T_j),\qquad
+ S_j=\card{B_j},\qquad B=\bigcup_{j\ge0}B_j.
+\]
+Separation shows inductively that $B_j\subseteq I_L$ is free. The union is infinite and free. We have $S_{j+1}=S_j+R_j$, $B(2L)=S_j$, and $R_j\le2S_j$. The last inequality follows by induction from $R_0=S_0=1$ and $R_{j+1}\le3R_j$.
+
+\medskip
+\noindent\textbf{The cost of cutting a block.}
+For each integer $0\le x\le L$ we claim
+\begin{equation}\label{eq:split}
+ r(x)+2r(L-x)\le4S_j.
+\end{equation}
+The case $L=1$ is immediate. In the induction step write the new length as $3p$, where $p=3^j$, and abbreviate $R=r(p)$, $S=S_j$. If $x\le p$, use
+$r(3p-x)\le 2R+r(p-x)$ and the old inequality. The new left side is at most $4R+4S$. When $p\le x\le 2p$, both arguments are at most $2p$, giving at most $6R$. For $2p\le x\le 3p$ the bound is $5R$. Both are at most $4(S+R)$ by $R\le2S$. This proves \eqref{eq:split}.
+
+Take $L\le N\le3L$. Before $2L$ we have $r(N)\le2R_j\le4S_j$. For $N=2L+x$, let $u$ be the number of new sites already seen. At most $r(L-x)$ sites can remain in the unseen tail, so $R_j\le u+r(L-x)$. Thus
+\[
+ r(N)\le 2R_j+r(x)\le 2u+4S_j\le 4B(N).
+\]
+The assertion for $N=0$ holds directly.
+
+\medskip
+\noindent\textbf{Sharpness along the gaps.}
+Suppose that $S_j\ge\alpha r(2\cdot3^j)$ for all $j\ge J$ and some $\alpha>1/4$. Define $P_j=R_j+2S_j\le4S_j$. Since $R_{j+1}\le R_j+r(2\cdot3^j)$, we get
+\[
+ P_{j+1}\le 3P_j-(4-1/\alpha)S_j
+ \le \left(2+\frac{1}{4\alpha}\right)P_j.
+\]
+This would give $r(3^j)\le Cq^j$ for some fixed $q<3$ and all $j\ge J$. Behrend's lower bound \cite{behrend}, in the explicit form
+$r(n)\ge n\exp(-4\sqrt{\log n})$ formalized in Mathlib \cite{mathlib}, rules this out. Indeed $j\log(3/q)-4\sqrt{j\log 3}$ tends to infinity. Hence for every $\alpha>1/4$ the ratios at $2\cdot3^j$ fall below $\alpha$ arbitrarily late. Together with the uniform bound this proves the claimed liminf.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The accompanying code fixes Lean 4.35.0 and a single Mathlib revision \cite{mathlib}. Finite sets are lists of distinct natural numbers. The predicate \code{Good} includes both endpoint bounds and the ordered three-variable test. The maximum \code{Uniform.r} is attained. The development proves its universal upper bound by comparing with the full list of sites. Infinite sets are predicates, and their counts filter the range $0,\ldots,n-1$. The two namespaces use definitionally equal predicates. Every denominator in the normalized conclusions is positive.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\toprule
+Module & Main verification task\\
+\midrule
+\code{Uniform} & Finite maxima, separation, subadditivity, the cut inequality and the all-length quarter bound.\\
+\code{Shifts}, \code{Peak} & Charged triples, the translation estimate and the explicit sufficient conditions in \eqref{eq:room}.\\
+\code{Roth}, \code{Thin} & Transfer of Mathlib's density theorem and selection of a prescribed integer count.\\
+\code{Schedule}, \code{Limit} & Exact agreement on old sites, the infinite union and unconditional reciprocal-tolerance statements.\\
+\code{Profile}, \code{Cluster} & Real-valued targets and approximation of every point of the unit interval arbitrarily late.\\
+\code{Sharp} & Comparison with Mathlib's Behrend lower bound and the potential estimate giving sharpness.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+The statements for limsup and liminf use arbitrarily late inequalities with explicit tolerances. For example, \code{Uniform.sharp} gives, for every $\varepsilon>0$ and every $J$, an index $j\ge J$ violating the proposed lower factor $1/4+\varepsilon$. The companion \code{Uniform.four} applies to the same set. The replay compiles fresh modules and inspects the dependencies of the public theorems. The only permitted foundational principles are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\paragraph{Finite checks.}
+Independent enumeration compared all $262{,}143$ binary strings of lengths zero through seventeen with an incremental construction. It evaluated $49{,}350$ constrained optima and checked $87{,}885$ translations. These computations test the conventions and small examples. The proofs above apply at arbitrary lengths.
+
+\paragraph{Provenance and scope.}
+The research question and earlier block strategy are credited in the introduction. Codex assisted substantially with the mathematical arguments, proof development, checks and manuscript. This working paper makes no assertion of priority or peer review.
+
+\small
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom (ed.), \emph{Erd\H{o}s Problems, problem 142}, \url{https://www.erdosproblems.com/142}.
+\bibitem{atlas} A. S. Donahue (ed.), \emph{Erd\H{o}s 142 Atlas}, Opus research dossier, note 91, SP-46, \href{https://github.com/0thernes/erdos-142-atlas/tree/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/research_notes}{source revision 330c4cae}.
+\bibitem{moser} L. Moser, On non-averaging sets of integers, \emph{Canad. J. Math.} \textbf{5} (1953), 245--252. \doi{10.4153/CJM-1953-027-0}.
+\bibitem{shkredov} I. D. Shkredov, Szemer\'edi's theorem and problems on arithmetic progressions, \emph{Russian Math. Surveys} \textbf{61} (2006), 1101--1166. \doi{10.1070/RM2006v061n06ABEH004370}.
+\bibitem{roth} K. F. Roth, On certain sets of integers, \emph{J. London Math. Soc.} \textbf{28} (1953), 104--109. \doi{10.1112/jlms/s1-28.1.104}.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA} \textbf{32} (1946), 331--332. \doi{10.1073/pnas.32.12.331}.
+\bibitem{mathlib} The Mathlib Community, \emph{Mathlib}, \href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive}{revision 56a00585}. See \code{roth\_3ap\_theorem\_nat} and \code{Behrend.roth\_lower\_bound}.
+\end{thebibliography}
+\end{document}
