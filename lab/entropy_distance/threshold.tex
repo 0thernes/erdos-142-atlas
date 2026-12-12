@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A single quadratic for the deletion bound},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A single quadratic for the deletion bound\\
+\large Counting independent sets in uniform hypergraphs}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a branching argument for independent sets, one pays a factor $g$ per
+vertex that must be removed to leave a matching. We prove that a single
+inequality for edges meeting in one point implies the short-edge
+condition and every other intersection test, in every rank $k\ge3$.
+For triples this gives the rational factor $47789/50000$ and locates
+the exact threshold of the argument between consecutive multiples of
+$10^{-5}$. The best possible factor for progression hypergraphs remains open.
+\end{abstract}
+
+\noindent\textbf{MSC 2020.} Primary 05C65, 05D05. Secondary 11B25, 05A16.
+
+\section{Introduction}
+Fix a finite $k$-uniform hypergraph $H$ on $v$ vertices, with $k\ge3$.
+Write $I$ for the number of subsets containing no edge, $\tau$ for
+the minimum size of a vertex cover, and $t$ for the least number of
+vertices whose removal leaves pairwise disjoint edges. Each removal
+discards all incident edges. In particular, the edges can be the
+nonconstant $k$-term arithmetic progressions within a finite integer set.
+The smaller $g$ is, the stronger the estimate
+\begin{equation}\label{eq:goal}
+I/2^v\le (1-2^{-k})^\tau g^t
+\end{equation}
+becomes when $t>0$. The previous proof \cite{base} gives $239/250$
+for triples. We optimize its scalar conditions.
+
+\section{Preliminaries}
+Set $u=2^{-k}$, $q_j=1-2^{-j}$, $p=q_k$ and $a=q_{k-1}=1-2u$.
+For $0<g\le1$ let $x=pg$ and define
+\[
+ F_s(x)=x^2-q_s x-2^{-s}q_{k-s}^2\qquad(1\le s<k).
+\]
+For rational $g$, the deletion lemma of \cite{base} gives
+\eqref{eq:goal} whenever $x\ge a$ and $F_s(x)\ge0$ for all $s$.
+The first test accounts for shortened edges. The others account for
+overlapping pairs whose intersection has $s$ vertices.
+
+\section{The criterion and its proof}
+\begin{theorem}\label{thm:criterion}
+For $0<x\le p$, the conjunction of $x\ge a$ and all the intersection
+tests is equivalent to
+\[
+ 2x^2\ge x+a^2.
+\]
+\end{theorem}
+\begin{proof}
+Necessity follows by taking $s=1$. For sufficiency first observe
+that $2x^2\ge x+a^2$ implies $x^2\ge a^2+x(1-x)>a^2$.
+Thus $x>a$. At the right endpoint, direct expansion gives
+$F_s(p)=u q_s q_{k-s}$. The difference of the two quadratics is
+affine, so
+\begin{align*}
+ F_s(x)-F_1(x)
+ &= u(q_s q_{k-s}-a/2)+(q_s-1/2)(p-x)\\
+ &= \tfrac{u}{2}q_{s-1}q_{k-s-1}+(q_s-1/2)(p-x)\ge0.
+\end{align*}
+Both indices in the product are nonnegative. This includes $s=k-1$,
+which ties $s=1$ at $p$. For $x<p$ every $s>1$ gives strict inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:rat}
+For every $3$-uniform hypergraph,
+\[
+ I\le 2^v(7/8)^\tau(47789/50000)^t.
+\]
+The smaller rational $95577/100000$ fails the criterion.
+\end{corollary}
+\begin{proof}
+Substituting $p=7/8$ and $a=3/4$ into Theorem~\ref{thm:criterion}
+gives $49g^2-28g-18\ge0$ after multiplication by $32$.
+At $g=m/100000$ the numerator over $10^{10}$ is
+$49m^2-2800000m-180000000000$. It is negative at $m=95577$
+and positive at $m=95578$. Apply the deletion lemma to the latter.
+\end{proof}
+
+\paragraph{Real endpoint.}
+The positive root of $2x^2-x-a^2=0$ lies in $(a,p)$ since the
+polynomial takes values $a(a-1)$ and $ua$ at these endpoints.
+Consequently the smallest real factor allowed by this test is
+\[
+ g_*=\frac{1+\sqrt{1+8a^2}}{4p}.
+\]
+For each fixed hypergraph take rational factors decreasing to $g_*$
+from above. The right side of \eqref{eq:goal} is continuous in $g$,
+so the estimate holds at the endpoint as well. For triples
+$g_*=(2+\sqrt{22})/7$. The eight-integer example of \cite{base} has
+$(v,I,\tau,t)=(8,152,3,2)$ and forces $g\ge\sqrt{304/343}$.
+Between these bounds, failure of the test alone supplies no
+counterexample to \eqref{eq:goal}. The general asymptotic question
+in Erd\H{o}s problem 142 \cite{problem} remains open.
+
+\section{Lean 4 verification architecture}
+The file \texttt{Threshold.lean} imports the rational endpoint estimate
+in \texttt{Price} and the inductive count in \texttt{Deletion}.
+Within \texttt{E1.Deletion}, \texttt{bottleneck} compares the two costs,
+\texttt{valid\_iff\_one} proves Theorem~\ref{thm:criterion} over the
+rationals with $x=q_k g$, and \texttt{triple\_bracket} and
+\texttt{triple\_bound} prove Corollary~\ref{cor:rat}. The count accepts
+any lower bounds on the two minima. Its hypotheses quantify over every
+cover and every deletion set leaving a matching. The real limiting
+argument above is separate from the rational kernel checks.
+Run \texttt{python -B replay.py} in the accompanying directory with
+Lean 4.35.0 and matching Mathlib. The finite scan in
+\texttt{verify.py} is an independent diagnostic.
+
+\paragraph{Disclosure.} AI tools assisted the mathematics, formalization,
+and preparation of this unrefereed manuscript. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{base} A. S. Donahue, \emph{Counting progression-free sets by
+deletion distance to a matching}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/cc37abda4aab7d39437b8d73b0d6e8f7d53f9c6f/lab/entropy_distance}{paper, code and verification record}.
+\bibitem{problem} T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\end{thebibliography}
+\end{document}

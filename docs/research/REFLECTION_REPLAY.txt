@@ -1,0 +1,22 @@
+RD6B5  |  2026-12-12  |  555tery/quandle-orbit-series
+091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367
+SHA-256  e71f02c4b5ca851cae7b874908db8380e8381edb8b72bf0f473b2bff0af0d6b2  new_witness.bin
+
+Ubuntu under WSL, g++ -dumpfullversion, python3 --version, sh reproduce.sh
+13.3.0
+Python 3.12.3
+PASS domain and derivative bounds: 6.1899006011767845 10.504808719811926 1.3047660574583205e-05
+iteration 0 margin -4555096301
+iteration 1 margin -325929184
+iteration 2 margin -21119764
+iteration 3 margin -445042
+iteration 4 margin -29245
+iteration 5 margin -2835
+iteration 6 margin -301
+iteration 7 margin 4
+new_witness.bin: OK
+nodes 4227201 min f 1169628590 max f 10000000000 Ls 15832645632 Lt 15441088 allowance 20 minimum margin 4 fails 0
+PASS exact log comparison C < 2.5053671906
+
+Windows, CPython 3.12, scripts/check_reflection_certificate.py new_witness.bin
+nodes=4227201 Ls=15832645632 Lt=15441088 allowance=20 minimum_margin=4 failures=0 stronger_test_failures=157017
