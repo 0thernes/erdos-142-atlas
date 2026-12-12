@@ -8,6 +8,8 @@
 
 - Added three papers and 18 Lean modules across two independent packages. Each package includes a replay script, transcripts, hashes and a statement of proof scope.
 
+- **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison. Added [automated numerical replays](.github/workflows/size-and-tower.yml) for the tower and exact cardinality studies.
+
 - Added the [exact positivity order](lab/edge_moments/README.md). Seven Lean modules extend the original proof. The same normalized signed functional passes at every order below the threshold and fails from that order on. [Paper](lab/edge_moments/ExactOrder.pdf) · [Reproduction](lab/edge_moments/replay.txt).
 
 - [Two-state review](lab/reflection_doubling/README.md) · A negative control at the original allowance and independent integration by 5,521 trapezoids at the minimum. The Dossier gives 2.354820 for the original natural-log Behrend coefficient.
