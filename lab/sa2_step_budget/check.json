@@ -1,0 +1,207 @@
+{
+  "cases": [
+    {
+      "N": 0,
+      "atoms": 3,
+      "edge_rows": 0,
+      "edges": 0,
+      "gap_denominator": 20800000,
+      "literal_words": 7,
+      "modulus": 51,
+      "multiplier": 1,
+      "shapes": {},
+      "signed_steps": [],
+      "steps": [],
+      "tight_edge_rows": 0,
+      "variable_bound_rows": 14
+    },
+    {
+      "N": 1,
+      "atoms": 9,
+      "edge_rows": 0,
+      "edges": 0,
+      "gap_denominator": 832000000000,
+      "literal_words": 21,
+      "modulus": 51,
+      "multiplier": 1,
+      "shapes": {},
+      "signed_steps": [
+        1
+      ],
+      "steps": [
+        1
+      ],
+      "tight_edge_rows": 0,
+      "variable_bound_rows": 84
+    },
+    {
+      "N": 8,
+      "atoms": 835,
+      "edge_rows": 5488,
+      "edges": 16,
+      "gap_denominator": 5200000000000000000000000,
+      "literal_words": 343,
+      "modulus": 201,
+      "multiplier": 1,
+      "shapes": {
+        "midpoint": 16,
+        "quarter": 12,
+        "regular": 56
+      },
+      "signed_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tight_edge_rows": 384,
+      "variable_bound_rows": 6174
+    },
+    {
+      "N": 11,
+      "atoms": 2049,
+      "edge_rows": 6010,
+      "edges": 10,
+      "gap_denominator": 332800000000000000000,
+      "literal_words": 601,
+      "modulus": 551,
+      "multiplier": 550,
+      "shapes": {
+        "midpoint": 30,
+        "quarter": 24,
+        "regular": 166
+      },
+      "signed_steps": [
+        -1,
+        -1,
+        -11
+      ],
+      "steps": [
+        1,
+        1,
+        11
+      ],
+      "tight_edge_rows": 300,
+      "variable_bound_rows": 14424
+    },
+    {
+      "N": 16,
+      "atoms": 6019,
+      "edge_rows": 26202,
+      "edges": 22,
+      "gap_denominator": 18720000000000000,
+      "literal_words": 1191,
+      "modulus": 101,
+      "multiplier": 50,
+      "shapes": {
+        "far": 540,
+        "midpoint": 28,
+        "quarter": 20,
+        "regular": 92
+      },
+      "signed_steps": [
+        -1,
+        -2
+      ],
+      "steps": [
+        2,
+        4
+      ],
+      "tight_edge_rows": 880,
+      "variable_bound_rows": 40494
+    },
+    {
+      "N": 54,
+      "atoms": 215931,
+      "edge_rows": 48844,
+      "edges": 4,
+      "gap_denominator": 18720000000000000,
+      "literal_words": 12211,
+      "modulus": 451,
+      "multiplier": 17,
+      "shapes": {
+        "far": 23521,
+        "midpoint": 120,
+        "quarter": 102,
+        "regular": 2492
+      },
+      "signed_steps": [
+        -9,
+        8
+      ],
+      "steps": [
+        26,
+        27
+      ],
+      "tight_edge_rows": 464,
+      "variable_bound_rows": 1343210
+    }
+  ],
+  "negative_controls": {
+    "negative atom": {
+      "rejected_by": "atom",
+      "witness": {
+        "numerator": -1,
+        "ones": [
+          0,
+          1,
+          2
+        ],
+        "zeros": []
+      }
+    },
+    "omit quarter correction": {
+      "rejected_by": "lift",
+      "witness": {
+        "edge": [
+          0,
+          2,
+          4
+        ],
+        "numerator": -1599999999999999959599,
+        "ones": [
+          0
+        ],
+        "zeros": [
+          1
+        ]
+      }
+    },
+    "positive edge triple": {
+      "rejected_by": "lift",
+      "witness": {
+        "edge": [
+          0,
+          1,
+          2
+        ],
+        "numerator": -1,
+        "ones": [
+          0,
+          1
+        ],
+        "zeros": []
+      }
+    },
+    "singleton error": {
+      "rejected_by": "density",
+      "witness": {
+        "site": [
+          0
+        ]
+      }
+    }
+  },
+  "totals": {
+    "atoms": 224846,
+    "edge_rows": 86544,
+    "edges": 52,
+    "variable_bound_rows": 1404400
+  }
+}

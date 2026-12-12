@@ -1,0 +1,832 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{14,65,82}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Exposed coefficients and local limits for progression-free sets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{Progression-free sets}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\elln}{n_\ell}
+\title{\color{ink}\bfseries Exposed coefficients and local limits\\for progression-free sets}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $h\ge3$. Let $t_j$ count the $j$-subsets of $[n]$ avoiding
+$h$-term arithmetic progressions and let $r$ be their maximum size.
+At logarithmic density one in $n$, all but
+$O_h(r(\log\log n)^2/\sqrt{\log n})$ interior points of
+$(j,\log t_j)$ lie strictly above every chord crossing them.
+The same conclusion holds at logarithmic density one in jump ranks.
+The exceptional centers are simultaneous for all endpoint pairs.
+For the law proportional to $t_j\lambda^j$, we give a sharp
+asymptotic upper bound on point masses and a variance lower bound,
+uniform on compact positive activity intervals. For almost every
+fixed activity we obtain a local Gaussian limit on a set of
+logarithmic density one. Our finite argument bounds variation of
+extension counts by charging blocked vertices in disjoint
+decision-tree leaves. Lean 4 verifies the finite certificate theorem.
+The asymptotic applications have written proofs.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05A20, 11B25. Secondary 05C65, 60F05, 68V15.
+
+\section{Introduction}
+How many sizes can be the most probable size of a random
+progression-free set? For a weight $\lambda>0$, give each allowed
+set $A$ probability proportional to $\lambda^{|A|}$. A size $k$ is
+the unique mode for some such weight precisely when its log count
+is an exposed upper vertex. The obstruction may involve endpoints
+at very different distances from $k$. A check of adjacent
+coefficients can miss it.
+
+Let $[n]=\{1,\ldots,n\}$. For fixed $h\ge3$ exclude the sets
+$\{a,a+d,\ldots,a+(h-1)d\}$ with $d>0$ as subsets.
+Write $t_j=t_j(n,h)$ for the number of allowed $j$-sets,
+$r=r_h(n)=\max\{j:t_j>0\}$ and $\elln=\min\{n:r_h(n)=\ell\}$.
+Unboundedness and unit increments ensure that every $\elln$ exists.
+All logarithms are natural. Erd\H{o}s problem \#142
+\cite{problem} asks for an asymptotic formula for $r_h(n)$.
+Here $r$ is an input scale. It remains to determine it as a
+function of $n$ alone.
+
+\subsection{Two results}
+Call an interior index $k$ \emph{exposed} if for every $0\le i<k<j\le r$,
+\begin{equation}\label{eq:chord}
+ t_k^{\,j-i}>t_i^{\,j-k}t_j^{\,k-i}.
+\end{equation}
+Indeed this asks that the minimum slope into $k$ from the left
+exceed the maximum slope out of $k$ to the right. Taking
+$-\log\lambda$ strictly between these numbers proves the mode
+interpretation and the converse follows by comparison.
+Write $F(n)$ for the number of interior indices that fail this test.
+Put $u=\log n$, $\eta_n=(\log u)^2/\sqrt u$ for sufficiently large $n$.
+
+\begin{theorem}[Simultaneous chords]\label{thm:main}
+For $V=\log X$ sufficiently large,
+\[
+ \sum_{n\le X}\frac{F(n)}{n r_h(n)}
+ +\sum_{\ell\le X}\frac{F(\elln)}{\ell^2}
+ \ll_h \sqrt V\log V .
+\]
+There is a set $E$ with
+$\sum_{n\le X,\,n\in E}1/n+\sum_{\ell\le X,\,\elln\in E}1/\ell=o(V)$
+such that $F(n)\ll_h\eta_n r$ for large $n\notin E$.
+In particular at every exposed center all admissible symmetric
+strides $d\ge1$ satisfy $t_k^2>t_{k-d}t_{k+d}$.
+\end{theorem}
+
+Let $K$ have probabilities $\Prob_s(K=j)=t_j e^{sj}/Z(s)$,
+where $Z(s)=\sum_j t_j e^{sj}$, $\lambda=e^s$,
+$p=p(s)=\lambda/(1+\lambda)$ and $v=p(1-p)$.
+Write $\phi(x)=e^{-x^2/2}/\sqrt{2\pi}$.
+\begin{theorem}[Size under a tilt]\label{thm:normal}
+For every compact interval $J\subset\RR$, uniformly in $s\in J$
+as $n\to\infty$ outside $E$,
+\begin{align}
+ \max_j\Prob_s(K=j)&\le \frac{1+o(1)}{\sqrt{2\pi rv}},
+ &\Var_s K&\ge rv-O_{h,J}(\eta_n r), \label{eq:all}\\
+ \int_J\left|\Var_s K/r-v\right|\,\dd s&\ll_{h,J}\eta_n. \label{eq:int}
+\end{align}
+For Lebesgue-almost every fixed $s$ there is a possibly larger
+exceptional set $E_s$ of logarithmic density zero in both lengths
+and jump ranks. Outside it, with $k$ any mode,
+\begin{equation}\label{eq:llt}
+ \sup_{j\in\mathbb Z}
+ \left|\sqrt{rv}\,\Prob_s(K=j)-
+ \phi\left(\frac{j-k}{\sqrt{rv}}\right)\right|\longrightarrow0.
+\end{equation}
+Moreover $(K-k)/\sqrt{rv}$ converges to a standard normal in
+distribution and in all fixed moments. One can replace $k$ by the
+mean in \eqref{eq:llt}. These conclusions for almost every $s$ also
+hold for almost every $\lambda>0$.
+\end{theorem}
+
+The uniform bounds include the uniform random set ($s=0$).
+The almost-everywhere statement leaves open that particular local
+limit. Nor does a mode estimate $k=pr+O_{h,J}(\eta_n r)$ justify
+centering the local limit at $pr$.
+
+\paragraph{Context.}
+Morris, Ortega and Ru\'e \cite{mor} bound $\log Z(0)$ by $O_h(r)$
+for every length. Pollard and OpenAI Codex \cite{pollard} and Yang
+\cite{yang} address the sharp logarithmic count on sets of
+logarithmic density one. The finite rows of \cite{shape} already
+preclude universal strict log-concavity. The adjacent-coefficient
+study \cite{bulk} controls all sufficiently large strides and the
+extension parameter $b_j$ below. Its maximum failing stride bound
+alone would permit a unit failure at every center. We use the
+decision tree behind that estimate to bound the number of centers.
+We include the scale argument to specify the inputs and their
+provenance. No claim of priority or peer review is made.
+
+\section{Preliminaries and finite theorem}
+Consider independent sets of a hypergraph of rank at most $h$
+on a finite ground set. Every forbidden edge is nonempty and has
+at most $h$ vertices. As above, $t_j$ are the counts by size,
+$t_{r+1}=0$ and $t_j\ge\binom rj$ up to $r$. Define
+\[
+ a_j=(j+1)t_{j+1}/t_j,\qquad b_j=j+a_j\quad(0\le j\le r),
+ \qquad q_j=t_{j+1}/t_j\quad(0\le j<r).
+\]
+Counting each extension by the vertex added shows that $a_j$ is
+the mean number of legal single additions to a uniform independent
+$j$-set. In a free ground set of size $r$ we have $b_j=r$.
+
+Assume there is a partition into at most $M$ families of the form
+\begin{equation}\label{eq:leaf}
+ \calF(S,C)=\{A\text{ independent}:S\subseteq A\subseteq C\},
+ \qquad |S|\le L,\quad |C|\le R .
+\end{equation}
+We call each family a leaf. Add dummy vertices forbidden by
+singleton edges to pad each $C$ to $R$. The sets $C$ can overlap.
+What matters is that the families of independent sets are disjoint.
+\begin{theorem}[Finite certificate]\label{thm:finite}
+Let $B$ be a positive integer with $4B\le r$ and assume
+\begin{gather}
+ r\le R\le r+B,\qquad 2L\le B,\qquad LR\le B^2,\qquad
+ MR^B\le 2^B(r-B)^B,\label{eq:budget}\\
+ |b_j-r|\le B\qquad(B\le j\le r).\label{eq:band}
+\end{gather}
+Under \eqref{eq:leaf} the number of centers violating
+\eqref{eq:chord} is at most $(64h+12)B$.
+\end{theorem}
+The proof uses only finite incidence data from each leaf,
+two comparisons with binomial rows, and the displayed hypotheses.
+Section~\ref{sec:lean} describes these data in Lean.
+
+\subsection{Counting in a leaf}
+Fix $B<k\le r$. In a leaf let $s=|S|$, $m=k-s$, and let $x,y,z$
+be its counts at levels $k-1,k,k+1$. For a set $Y$ in the leaf
+write $d(Y)$ for the number of additions staying in the leaf.
+At size $k$ there are $R-k-d(Y)$ blocked sites. Write $w$ for
+the sum of these numbers over its $y$ sets. Then
+\begin{equation}\label{eq:mass}
+ w+(m+1)z=(R-k)y .
+\end{equation}
+Indeed each $(k+1)$-set has $m+1$ free deletions.
+\begin{lemma}\label{lem:single}
+For every such leaf,
+\[
+ m^2 y^2\le x\{m[(m+1)z+y]+(h-1)w\}.
+\]
+\end{lemma}
+\begin{proof}
+For each blocked site at $Y$ choose a forbidden edge completed by
+that site. To release the site by deleting a single free vertex
+one must hit this edge, giving at most $h-1$ possibilities.
+Every existing legal addition stays legal and the deleted vertex
+can be reinserted. Hence
+\[
+ \sum_{v\in Y\setminus S}d(Y\setminus\{v\})
+ \le m(d(Y)+1)+(h-1)(R-k-d(Y)).
+\]
+Summing over $Y$ gives $\sum_X d(X)^2$ on the left, since each
+predecessor $X$ occurs $d(X)$ times. Also $\sum_X d(X)=my$.
+Apply Cauchy's inequality and \eqref{eq:mass}.
+\end{proof}
+
+\subsection{The cancellation across leaves}
+Write $X=t_{k-1}$, $Y=t_k$, $Z=t_{k+1}$ and $W=\sum w$.
+Since $m\ge k/2$ we have $k^2/m=k+ks/m\le k+2L$.
+Multiplying Lemma~\ref{lem:single} by $k^2/m^2$ gives
+\[
+ k^2 y^2\le x\{ky+k(k+1)z+2L(y+z)+4(h-1)w\}.
+\]
+Here the coefficient of $z$ before bounding is exactly
+$k^2+k^2/m$. Bounding the two occurrences of $m$ independently
+would lose this cancellation. Apply Cauchy's inequality to
+$\sum\sqrt{x}\sqrt{\{\cdots\}}$ and sum \eqref{eq:mass} to obtain
+\begin{align}
+ k^2Y^2&\le X\{kY+k(k+1)Z+2L(Y+Z)+4(h-1)W\},\label{eq:mix}\\
+ W+(k+1)Z&\le (R-k)Y+LZ .\label{eq:block}
+\end{align}
+No leaf denominator occurs, so empty levels are harmless.
+
+\begin{lemma}[One-sided variation]\label{lem:down}
+For every $B<k\le r$,
+\[
+ k(b_{k-1}-b_k)\le D,\qquad D=16hB.
+\]
+\end{lemma}
+\begin{proof}
+From \eqref{eq:block}, $kZ\le2RY$, whence $LZ\le2BY$ by
+$LR\le B^2$. Now $W\le(R-b_k)Y+LZ\le4BY$. Thus the last
+two terms inside braces in \eqref{eq:mix} total at most
+$(5+16(h-1))BY\le DY$. Divide by $XY$ and use
+$k(b_{k-1}-b_k)=k^2Y/X-k-k(k+1)Z/Y$.
+\end{proof}
+
+\section{Formal proof of the finite theorem}
+Set $w_j=2j(b_j-b_{j-1})_+$ for $B<j\le r$, zero elsewhere,
+where $x_+=\max(x,0)$. This weight is separate from the blocked
+counts in the previous section. The weighted signed change satisfies
+\[
+ \sum_{j=B+1}^r j(b_j-b_{j-1})
+ =r b_r-B b_B-\sum_{j=B}^{r-1} b_j\le 2Br .
+\]
+Adding back the negative part by Lemma~\ref{lem:down} gives
+\begin{equation}\label{eq:var}
+ \sum_j w_j\le2r(D+2B).
+\end{equation}
+
+\begin{lemma}[Finite maximal inequality]\label{lem:max}
+For nonnegative weights on an integer interval, the number of
+indices in some subinterval of average weight at least $T>0$
+is at most $2\sum w_j/T$.
+\end{lemma}
+\begin{proof}
+Split a witnessing interval immediately before the index. If the
+right part has average at least $T$, mark the index as a start.
+Otherwise the nonempty left part has average at least $T$, so mark
+the index immediately following that part as a successor.
+For starts take the first, choose its witnessing interval and
+skip to the next start beyond it. The selected intervals are
+disjoint and cover all starts. For successors apply the reflected
+argument to the endpoints one position earlier. Each count is
+at most $\sum w_j/T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Call a center heavy if it belongs to an interval of average at
+least $r$. By \eqref{eq:var} and Lemma~\ref{lem:max} at most
+$4(D+2B)$ centers are heavy. Take a remaining $4B\le k<r$.
+For $B\le i<k\le j<r$ one has $q_i>q_j$. Otherwise
+$(i+1)(b_j-b_i)\ge(j-i)b_i$, by cross multiplication. Then
+\[
+ \sum_{\nu=i+1}^j w_\nu\ge 2(i+1)(b_j-b_i)
+ \ge 2(j-i)(r-B)\ge (j-i)r ,
+\]
+contradicting the choice of $k$.
+
+For $i<B$ compare with the coefficient at $2B$.
+Since $\binom Ri/\binom ri\le(R/(r-B))^i$, \eqref{eq:budget}
+implies $t_i\le M\binom Ri\le2^B\binom ri$.
+Writing $m=2B-i$ and using the consecutive binomial ratios gives
+\[
+ t_i(r-2B)^m\le 2^B(2B)^m t_{2B}\le(4B)^m t_{2B}.
+\]
+For $k\le j<r$ we have $q_j\le(r+B-j)/(j+1)<(r-2B)/(4B)$.
+Thus $t_i q_j^{2B-i}<t_{2B}$. Multiplication by the remaining
+comparisons up to $k$ gives $t_i q_j^{k-i}<t_k$.
+This last inequality holds also for $B\le i<k$ by the first
+paragraph. Taking the product over $j$ from $k$ through any
+right endpoint minus one proves \eqref{eq:chord}. Adding the
+fewer than $4B$ small centers proves the bound.
+\end{proof}
+
+\section{The interval application}\label{sec:ap}
+We spell out how the machinery of \cite[Sections 3--7]{bulk}
+gives the stronger partition information needed here.
+For large $n$ let $\rho(n)=r_h(n)/n$, $c=8(h-1)$ and
+\[
+ \theta_n=\max\left\{u^{-1/2},
+ \min\left(1,\frac{\rho(\lfloor n/u^c\rfloor)}{\rho(n)}-1\right)\right\}.
+\]
+We may set $\theta_n=1$ at bounded lengths. We use the classical
+Behrend lower bound $\rho(n)\ge\exp(-C_0\sqrt{\log n})$
+\cite{behrend}, valid here because any progression of length
+at least three contains a triple.
+
+\begin{lemma}[Disjoint compression]\label{lem:ap}
+For $\theta=\theta_n\le1/10$ and large $n$ there is a partition
+\eqref{eq:leaf} with
+\[
+ R=\lceil(1+5\theta)r\rceil,\qquad
+ \log M\ll_h r/u^3,\qquad L\ll_h r/u^4.
+\]
+\end{lemma}
+\begin{proof}
+\emph{One round.} On $q$ current sites suppose that every subset
+of size at least $s$ has induced average degree at least $D_0\ge1$.
+Each pair occurs in at most $\Delta=\binom h2$ progression edges
+since its two positions determine the edge. Put $z=D_0^{1/(h-1)}$.
+Start with one record per induced edge. Each record forbids its
+entire support among live sites. While at least $s$ sites remain,
+choose the smallest rank $j\ge2$ with a vertex in at least
+$z^{j-1}$ records of that rank. Rank $h$ suffices because all
+original edges on live vertices are still present. Query a vertex
+of largest degree at the selected rank, breaking ties deterministically.
+
+Remove the queried vertex. A negative answer discards every incident
+record. A positive answer shortens incident records of rank $j$ by
+that vertex and discards the other incident records. When $j=2$,
+remove the forced absent neighbors at once, discarding all records
+through them. These operations retain valid constraints. A pair of
+live sites has multiplicity at most $\Delta$ across all ranks
+because each original edge produces at most one current record.
+
+A positive answer at rank two removes at least $z/\Delta$
+neighbors. For $j\ge3$ it inserts at least $z^{j-1}$ records of
+rank $j-1$. Just before insertion every degree at rank $j-1$
+is below $z^{j-2}$ by minimality, and the increase is at most
+$\Delta$ by the pair bound. Insertions at that rank come only from
+rank $j$. Charge each inserted record to the first removal of a
+vertex in it, clearing surviving vertices at the end for this count.
+At most $q(z^{j-2}+\Delta)$ records of rank $j-1$ can be inserted.
+Thus $O_h(q/z)$ positive answers suffice in all. Their set
+determines the query path by replay, at logarithmic cost
+$O_h(uq/z)$ by encoding an increasing list (zero cost if the
+bound permits no positives). Keep the positive sites and the
+fewer than $s$ live sites as the input to the next round.
+
+\emph{Degree supply.} Let $m=\lfloor n/H\rfloor\ge1$, $H>1$,
+$0<\beta<1$ and $\beta H$ large. Use all $m$-term windows of
+prime step $p\le\beta H$ starting between $1-(m-1)p$ and $n$,
+inclusive. Each site occurs $m$ times per prime. A window
+containing $a$ points of $A\subseteq[n]$ contains at least
+$a-r_h(m)$ forbidden progressions by deleting one point per edge.
+Their count with multiplicity for this prime is at least
+$m(|A|-(1+\beta)n\rho(m))$. An edge is counted in at most $m$
+windows for each prime dividing its step, and there are at most
+$\log_2 n$ such primes. Hence when
+$(1+\beta)n\rho(m)\le(1-\gamma)|A|$ with $\gamma>0$,
+the prime number theorem gives average degree
+\[
+ \gg_h\gamma\beta H/(u\log(\beta H)).
+\]
+
+\emph{Coarse rounds.} Run through powers of two $a$ in $[u,n/r]$
+in descending order. Use $s=ar$, $H=a^{6(h-1)}$, $\beta=1/4$.
+Here $H=\exp(O_h(\sqrt u))=o(n)$. For $l=\lfloor H/2\rfloor$
+we have $r\ge r_h(m)r_h(l)$ by taking $x+2my$ with low and
+high digits from shifted extremal sets in $[0,m-1]$ and
+$[0,l-1]$. The resulting set fits after translation. In a
+progression, consecutive low-digit differences agree modulo $2m$
+and hence as integers. Nonconstant low digits give a forbidden
+progression, and constant low digits force one upstairs.
+Consequently $\rho(m)/\rho(n)\le n/(ml\rho(l))=
+\exp(O_h(\sqrt{\log a}))=o(a)$ uniformly.
+The degree bound applies with $\gamma=1/2$ to every set of size
+at least $ar$. Thus $D_0\gg_h a^{6(h-1)}/u^2$ and $z\gg_h a^6/u$.
+Initially $q\le2ar$ and inductively $q\le3ar$, since the new
+container has size at most $ar+O_h(ru/a^5)$.
+Summing gives $O_h(r/u^4)$ positive answers and $O_h(r/u^3)$
+logarithmic cost. At most $O_h(ru)$ sites remain even if there
+was no coarse round.
+
+\emph{Final round and disjointness.} Take $s=(1+4\theta)r$,
+$H=u^c$ and $\beta=\theta$. Since
+$(1+\theta)^2\le(1-\theta)(1+4\theta)$, the scale test supplies
+$\gamma=\theta$. Then $D_0\gg_h u^{c-3}$ and $z\gg_h u^6$.
+This adds $O_h(r/u^5)$ positives and gives the claimed size bound.
+Restrict to feasible transcripts. Every earlier positive belongs
+to the actual input and hence survives in the final container $C$.
+Every explicit negative and every forced absence is excluded from
+$C$ permanently. Let $S$ be the union of all positives. Every
+independent set between $S$ and $C$ gives the same answers at
+each query by induction, hence exactly the same path. The converse
+holds by construction. Distinct transcripts therefore give disjoint
+leaves, even if later rounds re-query earlier positives.
+\end{proof}
+
+\begin{lemma}[Band]\label{lem:band}
+Under Lemma~\ref{lem:ap}, uniformly for $r/u\le k\le r$,
+$|b_k-r|\ll_h\theta r$.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:block}, obtained by summing \eqref{eq:mass}
+and valid for $k>L$, gives
+$b_k\le R+LR/(k+1-L)\le R+2LR/k$ since $k\ge r/u\ge2L$
+for large $n$. For the other direction put $D_1=R-r$.
+If $k\ge r-D_1$, use $b_k\ge k$. Otherwise take
+$m=\lfloor k/h\rfloor$, $j=k-m$,
+$\alpha=\sum_{i=j}^{k-1}1/(R-i)$. Choose a uniform independent
+$k$-set $A$ and a uniform $j$-subset $Y$ of $A$, retaining its
+original container $C$. Let $H_C(U)$ count blocked additions
+in $C$ at $U$ under the original independence law, with padding.
+A blocking witness uses at most $h-1$ points of $A$, so by the
+union bound $\E[H_C(Y)\mid A]\ge H_C(A)/h$.
+For fixed $C,Y$ at most
+\[
+ \binom{R-j-H_C(Y)}m\le \binom{R-j}m e^{-\alpha H_C(Y)}
+\]
+independent sets extend $Y$ in $C$, by multiplication of the
+$m$ factors. Thus
+$\E e^{\alpha H_C(Y)}\le M\binom Rk/t_k$ by counting pairs.
+Jensen's inequality and $a_k\ge R-k-\E H_C(A)$ give
+\[
+ R-b_k\le\frac h\alpha
+ \left(\log M+\log\frac{\binom Rk}{\binom rk}\right).
+\]
+The second logarithm is at most
+$D_1\sum_{i<k}1/(r-i)\le2D_1(k/m)\alpha$, using $r-k>D_1$
+and the increasing summands $1/(R-i)$. Also $\alpha\ge m/R$
+and $m\ge k/(2h)$. The claimed bound follows.
+\end{proof}
+
+\begin{lemma}[Two harmonic measures]\label{lem:mean}
+For large $V=\log X$,
+\[
+ \sum_{n\le X}\frac{\theta_n}{n}
+ +\sum_{\ell\le X}\frac{\theta_{\elln}}{\ell}
+ \ll_h\sqrt V\log V .
+\]
+\end{lemma}
+\begin{proof}
+We detail the shifted-cell argument of \cite{bulk}.
+Let $f(t)=t-\log r_h(\lfloor e^t\rfloor)$. On $T/2\le x\le y\le3T$
+we have $0\le f(x)\ll\sqrt T$ and
+$f(y)\ge f(x)-O(e^{x-y}+e^{-x})$ by partition into blocks of
+length $\lfloor e^x\rfloor$. For dyadic $T$ large partition
+$[T,2T)$ into unit cells and in each choose $t=\log n$ maximizing
+$\theta_n$ among lengths there. The difference
+$f(t)-f(t-c\log t)$ is the logarithm of the density quotient
+up to $O(e^{-t}t^c)$ from rounding.
+Shift each cell right by $3\log T$ and set
+$H=c\log(2T)+7\log T$. For every $y$ in the shifted cell,
+both $y-t$ and $t-c\log t-(y-H)$ exceed $2\log T$.
+Twice applying the block estimate and using
+$\log(1+x)\ge\frac12\min(1,x)$ for $x\ge0$ gives
+\[
+ \theta_n\ll_h T^{-1/2}+f(y)-f(y-H).
+\]
+For a nonpositive excess use the block estimate directly on
+$y-H,y$, so the right side still dominates the floor.
+Integrating over the shifted cells leaves $O(H\sqrt T)$ from
+the two ends of the translated integral and $O(\sqrt T)$
+from the floor. A unit cell has bounded harmonic mass in lengths.
+It also has bounded harmonic mass in jump ranks, since the ranks
+in $[i,i+1)$ on this scale lie between $r_h(\lfloor e^i\rfloor)$
+and four times that value by the same block partition.
+Behrend gives $\elln\le X^2$ for $\ell\le X$ and large $X$.
+Sum over dyadic $T$ up to $2V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose $B=\lceil C_h\theta_n r\rceil$ with $C_h$ sufficiently
+large. For $\theta_n$ sufficiently small and $n$ large we have
+$4B\le r$, the band by Lemma~\ref{lem:band} and the size and
+fingerprint inequalities by Lemma~\ref{lem:ap}. Also
+$R/(r-B)\le 5/3$ and $\log M=o(B)$, proving the remaining
+budget inequality. Thus $F(n)/r\ll_h\theta_n$ by
+Theorem~\ref{thm:finite}. For all other lengths the trivial
+bound $F(n)\le r$ suffices after increasing the constant.
+Lemma~\ref{lem:mean} gives the mean assertion.
+Exclude bounded lengths and those with $\theta_n>\eta_n$.
+On $T\le\log n<2T$ their two harmonic masses total
+$O_h(T/\log T)$ by the proof of Lemma~\ref{lem:mean}.
+Summing gives $o(V)$. This defines $E$.
+\end{proof}
+
+\section{Curvature and local limits}\label{sec:tilt}
+In this section take $n\notin E$ large, $B$ as just chosen,
+$e=B/r\ll_h\eta_n$ and $\tau=\sqrt e$. Constants may depend on
+$h$ and on a fixed interior margin. Write $l_j=\log q_j$ for
+$j<r$. For $x\in(0,1)$ let $g(x)=\log((1-x)/x)$.
+Use any fixed $0<a<1/2$ and the bulk $ar\le j\le(1-a)r$.
+
+\begin{lemma}[Local variation]\label{lem:local}
+There are $O_h(\tau r)$ exceptional indices. For every other
+bulk index $k$ and all bulk $j$,
+\begin{equation}\label{eq:linear}
+ l_j-l_k=g(j/r)-g(k/r)+O_{h,a}(\tau |j-k|/r).
+\end{equation}
+At every pair of consecutive bulk indices, including the exceptional
+ones,
+\begin{equation}\label{eq:onesided}
+ l_{j-1}-l_j\le
+ \frac1{r(j/r)(1-j/r)}+O_{h,a}(e/r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Declare $k$ exceptional if some interval containing it has average
+$w$ at least $\tau r$, for the weights in \eqref{eq:var}.
+The count follows from Lemma~\ref{lem:max}. For $i<k\le j$
+in the bulk, the positive variation on $[i+1,j]$ is
+$O_a(\tau(j-i))$, and the negative variation is
+$O_{h,a}(e(j-i))$ by Lemma~\ref{lem:down}.
+For $j>k$ one can use $[k,j]$ to control $[k+1,j]$ at a factor
+at most two. Thus $|b_j-b_k|\ll_{h,a}\tau|j-k|$.
+In
+\[
+ l_j-g(j/r)=\log\left(1+\frac{b_j-r}{r-j}\right)
+            -\log(1+1/j)
+\]
+the band bounds the change from the denominators by
+$O_a((e+1/r)|j-k|/r)$. This proves \eqref{eq:linear}.
+For \eqref{eq:onesided}, use $b_{j-1}-b_j\le D/j$ in
+\[
+ l_{j-1}-l_j=\log(1+1/j)+
+ \log\left(1+\frac{1+b_{j-1}-b_j}{b_j-j}\right)
+\]
+and the band in the denominator.
+\end{proof}
+
+\paragraph{A three-coefficient diagnostic.}
+Away from the exceptional indices and in any fixed interior
+range (use a slightly wider bulk), $\Delta b_k=b_k-b_{k-1}=O_{h,a}(\tau)$.
+Consequently
+\[
+ r\log\frac{t_k^2}{t_{k-1}t_{k+1}}
+ =\frac1{(k/r)(1-k/r)}+O_{h,a}(\tau),\qquad
+ \widehat r_k=k+\left(\frac{k t_k^2}{(k+1)t_{k-1}t_{k+1}}-1\right)^{-1}
+ =r+O_{h,a}(\tau r).
+\]
+The parenthesis equals $(1-\Delta b_k)/(b_k-k)$, so is positive
+here. This estimator is invariant under exponential tilting.
+Knowing a suitable triplet of counts still requires substantial
+information about the row.
+
+\subsection{Localization and variance}
+Fix a compact interval $J$ of log activities and choose $a>0$
+so small that $3a\le p(s)\le 1-3a$ there. All estimates below
+are uniform on $J$. The mass outside $[2ar,(1-2a)r]$ is at most
+$\exp(-c_Jr)$ for large $n$. Indeed
+$Z(s)\ge(1+e^s)^r$ and $t_j\le M\binom Rj$ give the binomial
+tail for $\operatorname{Bin}(R,p)$ multiplied by
+$M(1+e^s)^{R-r}=\exp(o(r))$. The tail is exponentially small by
+the Chernoff bound since $R/r\to1$. Every mode $k$ is therefore
+interior, since its probability is at least $1/(r+1)$. Also
+\begin{equation}\label{eq:mode}
+ l_k+s\le0\le l_{k-1}+s,\qquad
+ |l_k+s|\ll_J 1/r,\qquad k=pr+O_{h,J}(B),
+\end{equation}
+by \eqref{eq:onesided} and the band, comparing $q_j$ with $e^{-s}$.
+
+A shift in the finite sums gives
+$\E_s[a_K f(K)]=e^{-s}\E_s[K f(K-1)]$, with the zero term
+interpreted as zero. Using $f=1$ and $f(j)=j$ gives
+\begin{equation}\label{eq:stein}
+ \E_s K=p\,\E_s b_K,\qquad
+ \Var_s K=(1-p)\E_s K+p\Cov_s(K,b_K).
+\end{equation}
+Since $0\le b_j\le n$, $\log n=o(r)$ and the tails are
+exponentially small, $\E_s K=pr+O_{h,J}(B)$.
+For $ar\le i<j\le r$ we have
+$b_j-b_i\ge-O_{h,J}(e)(j-i)$ by telescoping
+Lemma~\ref{lem:down}. Take independent copies $K,K'$.
+The expectation of $(K-K')(b_K-b_{K'})$ is twice the covariance.
+Pairs with a coordinate below $ar$ cost at most
+$2rn\exp(-c_Jr)=o(1)$. The remaining pairs contribute at least
+$-O_{h,J}(e)\Var_s K$. Substituting into \eqref{eq:stein}
+proves the lower variance estimate. Now
+$\frac{\dd}{\dd s}\E_s K=\Var_s K$ and $p'=v$,
+so the signed integral of $\Var_s K/r-v$ is $O_{h,J}(e)$
+by the two endpoint means. Its negative part is bounded pointwise
+by $O_{h,J}(e)$. This gives \eqref{eq:int}.
+
+\subsection{Point masses and the local limit}
+For any fixed $A>0$, all $|m|\le A\sqrt r$ and any mode $k$,
+\begin{equation}\label{eq:lower}
+ \log\frac{\Prob_s(K=k+m)}{\Prob_s(K=k)}
+ \ge -\frac{m^2}{2rv}-o_{h,J,A}(1).
+\end{equation}
+Indeed \eqref{eq:onesided} bounds each downward step of $l_j$
+in this window by $(1/v+O_{h,J,A}(e+r^{-1/2}))/r$ by
+\eqref{eq:mode}. Start at $l_k+s$ on the right and $l_{k-1}+s$
+on the left, both $O_J(1/r)$ in absolute value, and sum the
+arithmetic progression of bounds. Summing \eqref{eq:lower}
+over the window as a Riemann sum, then letting $A\to\infty$,
+gives the upper point-mass bound in \eqref{eq:all}.
+
+If $k$ is nonexceptional in Lemma~\ref{lem:local}, the same
+calculation using \eqref{eq:linear} gives equality up to $o_{h,J,A}(1)$
+in \eqref{eq:lower}. Explicitly the linear term of $l_{k+d}+s$
+is $-d/(rv)$ with error
+$O_{h,J}(1/r+\tau|d|/r+d^2/r^2)$ by Taylor expansion.
+For all $k+m$ in the bulk the ratio in \eqref{eq:lower} is at
+most $C_J\exp(-c_J m^2/r)$, with adjusted positive constants.
+Indeed $g'(x)=-1/(x(1-x))\le-4$ on $(0,1)$, so for large $n$
+the error in \eqref{eq:linear} leaves a slope of magnitude at
+least $2/r$ toward the mode in the ratio comparisons.
+Outside the bulk the sum relative to the mode is at most
+$(r+1)\exp(-c_Jr)$ since the mode has probability at least $1/(r+1)$.
+Summing first over bounded multiples of $\sqrt r$ and then using
+these two tail bounds gives
+$\sqrt{rv}\,\Prob_s(K=k)\to1/\sqrt{2\pi}$,
+\eqref{eq:llt}, weak convergence and convergence of all fixed
+moments. In particular $\E_s K-k=o(\sqrt r)$, and uniform
+continuity of $\phi$ allows recentering.
+
+It remains to quantify the activities for which a mode is
+exceptional. Each bulk $k$ can be a mode only for
+$-l_{k-1}\le s\le-l_k$, an interval of length at most $O_J(1/r)$
+when nonempty, by \eqref{eq:onesided} on the wider bulk.
+Thus the set $A_n\subseteq J$ where some mode is exceptional
+has measure $O_{h,J}(\tau)=O_{h,J}(\sqrt{\eta_n})$ for $n\notin E$.
+Set $A_n=\varnothing$ on $E$. In a dyadic block
+$T\le\log n<2T$ the integral over $J$ of
+\[
+ \frac1T\left(\sum_{n\ \mathrm{in\ block}}\frac{\mathbf 1_{A_n}(s)}n+
+ \sum_{\ell:\,\elln\ \mathrm{in\ block}}
+        \frac{\mathbf 1_{A_{\elln}}(s)}{\ell}\right)
+\]
+is $O_{h,J}(T^{-1/4}\log T)$, since both harmonic masses are
+$O(T)$. This is summable over dyadic $T$. For almost every $s$
+the displayed quantities tend to zero by Tonelli's theorem.
+Summing over blocks gives harmonic mass $o(V)$ in both variables,
+using again $\elln\le X^2$ for $\ell\le X$. Add these exceptional
+lengths to $E$. Exhaust the real line by countably many intervals
+$J$. Outside the union of their null sets, use one interval
+containing the given $s$.
+The exponential map is Lipschitz on each such interval, proving
+the last assertion of Theorem~\ref{thm:normal}.\hfill$\square$
+
+\section{Finite tests and separations}
+\paragraph{Arithmetic on recorded rows.}
+For $h=3$, the 81 rows $0\le n\le80$ in \cite{shape} give
+1,023 interior centers. Exactly six fail some chord among 53,295
+tests. Of 4,507 symmetric tests, just the same six centers fail,
+each at stride one. All nine failed chord tests are below.
+The final column lists every left endpoint $i$ for each row.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$n$ & $r$ & $k$ & $j$ & $i$\\
+\midrule
+58 & 19 & 18 & 19 & 16, 17\\
+59 & 19 & 18 & 19 & 17\\
+63 & 20 & 19 & 20 & 17, 18\\
+64 & 20 & 19 & 20 & 17, 18\\
+65 & 20 & 19 & 20 & 18\\
+74 & 22 & 21 & 22 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+The diagnostic $\widehat r_k$ has positive denominator at all 579
+interior centers with $r/4\le k\le3r/4$ but its median relative
+error there is about $29.5\%$. These small lengths give no useful
+precision guarantee. The verifier checks integer and rational
+arithmetic on the recorded counts. Their independent enumeration
+is a separate question.
+
+\paragraph{Why all endpoints matter.}
+In the complete multipartite graph with one part of size 11 and
+$m$ parts of size two, every nonempty independent set lies in
+exactly one part. Thus $t_0=1$ and
+$t_j=\binom{11}j+m\binom2j$ for $j>0$. At $k=3$ the first
+failure occurs at
+\[
+ \begin{array}{c|ccc}
+ \text{test}&\text{arbitrary chord}&\text{symmetric stride}&
+      \text{unit stride}\\ \hline
+ \text{least }m&16&24&28.
+ \end{array}
+\]
+Indeed all right ratios are at most $2$. For $m\le15$ all three
+left geometric means exceed $2$. For $m\ge16$ use
+$165^3\le(11+2m)330^2$. The symmetric products to compare with
+$165^2$ are $(55+m)330$, $(11+2m)462$ and $462$, giving the other
+thresholds. The examples separate the tests even for graph
+independence numbers by size. They do not describe the progression
+hypergraph.
+
+\paragraph{Decision trees.}
+The accompanying verifier exhausts the $2^{14}$ families of distinct
+edges of sizes one through three on four vertices, allowing containments, and the $2^{10}$
+triple systems on five vertices. Query depths zero, one and two
+give 52,224 partitions. We check the incidence and blocked-site
+calculations and both mixture inequalities at eligible levels.
+These tests exercise the interpretation of the certificate.
+
+\section{Lean 4 verification architecture}\label{sec:lean}
+\raggedright
+\paragraph{Main statement.}
+The theorem \texttt{Center.exposed} in Lean 4.35.0 proves the
+integer certificate form of Theorem~\ref{thm:finite}. It counts
+$\{k:0\le k\le r,\ \exists i<k<j\le r\text{ violating }\eqref{eq:chord}\}$.
+A common positive denominator $P$ scales $b$ so that
+$b_j^{\rm Lean}t_j=P(jt_j+(j+1)t_{j+1})$. One may take
+$P=\prod_{j=0}^r t_j$. The certificate requires $t_j>0$ up to
+$r$, $t_{r+1}=0$, \eqref{eq:budget}, \eqref{eq:band},
+the two binomial recurrences with initial value one, the
+upper comparison below $B$ and the lower comparison at $2B$.
+Its remaining field supplies the leaf lists for $B<j\le r$.
+
+\paragraph{Incidences.}
+\texttt{Leaf.bound} takes a permutation certifying the repeated
+predecessor counts and the per-set deletion bound.
+\texttt{Mixture.Layers} adjoins disjoint leaf data by adding
+the four totals. \texttt{Mixture.bound} proves
+\eqref{eq:mix} and \eqref{eq:block} without division.
+\texttt{AllStrides.downStep} and \texttt{Center.variation}
+deduce the one-sided bound.
+
+\paragraph{Geometry.}
+\texttt{StrideMaximal.weakMaximalOf} proves the finite maximal
+inequality. \texttt{AllStrides.total} and \texttt{AllStrides.interval}
+control positive variation. \texttt{Exposed.prefixCover} and
+\texttt{Exposed.countAllPrefix} prove the early-index comparison
+and chord count. The separate \texttt{AllStrides.countAll}
+uses a long-stride hypothesis and gives $(64h+10)B$ for symmetric
+failures. The main theorem needs no long-stride hypothesis.
+
+\paragraph{Distribution.}
+\texttt{Center.typical} and \texttt{LocalVariation.lightControl}
+bound the exceptional count and the increments across light
+centers. \texttt{Tilt.moments} gives the cleared moment identities.
+For rational $\lambda=U/Q$ use weights $t_i U^i Q^{r-i}$.
+\texttt{Center.tilt} proves, for integers $B\le A\le r$,
+$16hPB\le AD'$ and $P b_i\le T$ below $A$,
+\[
+ (1+pD'/P)\Var_s K\ \ge\
+ (1-p)\E_s K-p r(T/P)\Prob_s(K<A).
+\]
+This is the finite version of the variance argument. Finally
+\texttt{Examples.lean} checks all three multipartite thresholds
+for the stated coefficient formula.
+
+\paragraph{Boundary of verification.}
+The translation of actual independent sets to incidence lists,
+compression, the analytic band, logarithmic density, and the
+limiting probability assertions are written mathematics.
+Lean does not assert the existence of these certificates for
+progression-free rows. The companion script \texttt{replay.py}
+compiles all modules and a single-file version in isolation and
+checks each printed dependency list. Only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} occur.
+OpenAI Codex assisted with derivation, adversarial checks,
+implementation and drafting.
+
+\clearpage
+\section{Scope and open questions}
+For each fixed $h$ the chord theorem counts centers simultaneously
+over the whole row. The limit theorem for a fixed
+activity has an exceptional set of lengths that can depend on that
+activity. The following quantitative refinement illustrates this
+dependence.
+
+\begin{corollary}
+For almost every fixed $s$, the local and moment limits in
+Theorem~\ref{thm:normal} hold outside a set $H_s$ with
+\[
+ \sum_{\substack{n\le X\\n\in H_s}}\frac1n+
+ \sum_{\substack{\ell\le X\\\elln\in H_s}}\frac1\ell
+ =o_s\big(\sqrt V(\log V)^4\big),\qquad V=\log X .
+\]
+Here $H_s$ need not contain $E$.
+\end{corollary}
+\begin{proof}
+On a block $T\le\log n<2T$ put $\delta=1/\log T$.
+Exclude $\theta_n>\delta$. By Lemma~\ref{lem:mean} this costs
+$O_h(\sqrt T(\log T)^2)$ in combined harmonic mass. Else use
+the same $B$ as in the chord proof and replace the threshold
+$\tau r$ by $\delta r$. There are $O_h(B/\delta)$ exceptional
+indices by \eqref{eq:var}. The local slope error in
+\eqref{eq:linear} is now $O_{h,a}((\delta+B/r)|j-k|/r)$,
+which suffices for the local limit since $B/r\ll_h\theta_n$.
+All intermediate localization and one-sided arguments require only
+$B/r=o(1)$ with the stated certificate. For each remaining length
+the exceptional log activities in $J$ have measure
+$O_{h,J}(\theta_n/\delta)$. Integrating the combined exceptional
+mass over $J$ thus costs $O_{h,J}(\sqrt T(\log T)^2)$ on this
+block. Divide by $\sqrt T(\log T)^4$ and sum over dyadic $T$.
+The integral of the series is finite. Its terms tend to zero almost
+everywhere, and geometric summation gives the claimed little-oh
+estimate, with the same exhaustion by compact intervals.
+\end{proof}
+
+The argument leaves three questions. Does the local limit hold for
+the uniform law? Can negative consecutive minors occur for infinitely
+many lengths for triples? Can one obtain the necessary partition
+at all lengths, or control the upper hull without the scale test?
+Even the all-length version of the present estimates would still
+use $r$ itself.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\bibitem{behrend} F.~A.~Behrend, On sets of integers which contain
+no three terms in arithmetical progression,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{32} (1946), 331--332.
+\bibitem{problem} T.~F.~Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+\bibitem{shape} A.~S.~Donahue, The shape of the three-term-progression-free triangle,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/025b304a331b9536d5853cf80869acffe5d1a222/lab/interval_shape}{Erd\H{o}s 142 Atlas, revision 025b304a},
+2026. Coefficients from \href{https://oeis.org/A334892}{OEIS A334892}
+with row lengths from \href{https://oeis.org/A003002}{A003002}.
+\bibitem{bulk} A.~S.~Donahue, Adjacent coefficients of progression-free sets,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/adjacent_coefficients}{Erd\H{o}s 142 Atlas, revision 330c4cae},
+2026, unrefereed research note.
+\bibitem{mor} P.~Morris, M.~Ortega and J.~Ru\'e,
+Counting subsets of integers free of arithmetic configurations,
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746}.
+\bibitem{pollard} J.~Pollard and OpenAI Codex,
+\href{https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d}{Counting progression-free subsets at almost every logarithmic scale},
+Diderot, 27 November 2026.
+\bibitem{yang} T.~Yang, Hypergraph containers with deferred constraints,
+\href{https://arxiv.org/abs/2611.39808}{arXiv:2611.39808}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PASS Lean 48 dependency reports 2b954d8ac280b2208049eb5e5ee674f26884024f1c5d87ff04abb6dff536a93c
+PASS independent integer replay including four negative controls

@@ -1,0 +1,409 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{142D48}
+\definecolor{teal}{HTML}{006861}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={How many common differences suffice at round two for three-term progressions?},
+ pdfauthor={Alexander Stephen Donahue}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A. S. Donahue}
+\fancyhead[R]{\small\color{navy}Step budgets for three-term progressions}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sa}{\mathrm{SA}_2}
+\newcommand{\name}[1]{\texttt{#1}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{teal}\textsc{Additive combinatorics \quad / \quad Linear programming}}\\[10pt]
+{\LARGE\bfseries\color{navy}How many common differences suffice at\\[3pt]
+round two for three-term progressions?}\\[12pt]
+{\large Alexander Stephen Donahue}\\[3pt]
+Independent Researcher, Spokane, Washington\\[2pt]
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad $\cdot$ \quad \href{https://github.com/0thernes}{GitHub 0thernes}\\[4pt]
+12 December 2026 \quad $\cdot$ \quad
+\href{https://doi.org/10.5281/zenodo.25120443}{doi:10.5281/zenodo.25120443}
+\end{center}
+\begin{abstract}
+For a set of positive steps, retain every translate of the corresponding
+three-term progressions in an interval. We prove that the normalized
+second Sherali--Adams optimum can approach the full-interval value
+$6/13$ under a prescribed step budget if and only if the budget tends
+to infinity. One fixed set works at every cutoff in the positive direction.
+In the other direction, even adaptive choices of $m$ steps leave a gap
+of at least $1/(1\,300\,000((4m+4)100^m)^2)$. The construction combines
+a simultaneous dilation on an odd circle with a quadratic perturbation
+of the pair moments. Triples with gaps in ratio $1:3$ require a separate
+correction. We also give a strictly positive inverse-square lower bound
+on the finite-size excess for the full interval. A standalone Lean~4
+proof checks the criterion and both finite bounds.
+\end{abstract}
+\noindent\textbf{MSC2020.} Primary 11B25, 90C10. Secondary 05D10, 90C05.\\
+\textbf{Keywords.} Arithmetic progression, Sherali--Adams relaxation,
+sparse differences, simultaneous approximation, verified proof.
+
+\section{Introduction}
+Write $I_N=\{0,\ldots,N\}$ and let $S$ be a subset of the positive
+integers. A step $d\in S$ specifies all triples $(x,x+d,x+2d)$ in $I_N$.
+Let $U_N(S)$ be the maximum sum of singleton occupancies in the pure
+linear round-two relaxation, divided by $N+1$. The full system has
+limiting value $6/13$ \cite{full}. The sparse-steps argument
+\cite{sparse} gives sufficiency for arbitrarily slow divergent budgets
+and leaves bounded budgets open. Our main result closes this question
+for triples, including nonmonotone budgets and changing step lists.
+
+\begin{theorem}[Budget criterion]\label{thm:budget}
+For $b\colon\N\to\N$, one has
+\[
+ \exists S\ \Bigl[\bigl(\forall N,\ \abs{S\cap[1,N]}\le b(N)\bigr)
+ \ \text{and}\ U_N(S)\longrightarrow 6/13\Bigr]
+ \qquad\Longleftrightarrow\qquad b(N)\longrightarrow\infty ,
+\]
+where the same $S$ is used in both clauses on the left. Necessity
+continues to hold with a separate $S_N$ at each cutoff.
+\end{theorem}
+
+\begin{theorem}[Finite bounds]\label{thm:finite}
+Put $C_m=(4m+4)100^m$ and $K=1\,300\,000$.
+For every $N\ge0$ and every $S$ with $\abs{S\cap[1,N]}\le m$,
+\[
+ U_N(S)\ \ge\ \frac6{13}+\frac1{K C_m^2}.
+\]
+For all $S$, including all positive steps, one also has
+\[
+ U_N(S)\ \ge\ \frac6{13}+\frac1{K(50N+51)^2}.
+\]
+\end{theorem}
+
+Since $C_m\le4\cdot200^m$, an additive error at most
+$\varepsilon$ requires $m\ge\log(1/(16K\varepsilon))/\log 40000$.
+The constants serve to make the separation uniform. We do not claim
+their optimality. The second bound excludes an $o(N^{-2})$ convergence
+rate for the full relaxation.
+
+Erd\H{o}s problem \#142 asks for an asymptotic formula for the integer
+extremum $r_k(N)$ \cite{erdos}. A feasible moment table need not arise
+from a probability distribution on admissible sets. The lower bounds
+here concern the relaxation alone. In particular they give no
+positive-density construction for the integer problem.
+
+\section{Preliminaries}
+Write $\E$ for a linear functional on square-free Boolean monomials
+of degree at most three. Repeated variables reduce by $X_i^2=X_i$.
+Normalize $\E 1=1$ and require nonnegativity on all products of at
+most three literals, where a literal is $X_i$ or $1-X_i$. For every
+retained edge $E$ and every product $L$ of at most two literals require
+\begin{equation}\label{eq:lift}
+ \sum_{i\in E}\E(LX_i)\le2\E L.
+\end{equation}
+This is the linear convention of \cite{sa,laurent}, counting extra
+literals. We impose no semidefinite constraint. For instance,
+$L=X_x X_y$ on an edge $\{x,y,z\}$ forces $\E X_x X_y X_z=0$.
+The objective is $\sum_i\E X_i/(N+1)$. The polytope is bounded by
+the literal inequalities and has rational defining data. A maximizing
+vertex therefore has a common positive integer denominator, by solving
+a nonsingular system of tight constraints. Integer-scaled tables
+suffice for both bounds.
+
+We use the full-interval estimate \cite{full} in the following precise
+form. On $L$ consecutive sites, for $q\ge1$ integral and
+$L\ge1060\cdot6^{3q}$, any feasible table for all differences has
+mean at most $6/13+1/q$. The included Lean file reproduces the proof
+of this input. Its use below requires only restrictions to arithmetic
+progressions with a common dilation.
+
+\section{Formal proof of the finite bounds}
+\subsection{Placing the steps on a circle}
+For odd $M$ write $[t]_M$ for the unique representative of $t\bmod M$
+in $(-M/2,M/2)$. All circle distances below are measured in integer units.
+
+\begin{lemma}\label{lem:dilate}
+For a list of $m$ positive steps at most $N$, there exist an odd
+$M>N+50$ and $0<a<M$ such that $x\mapsto ax\bmod M$ is injective
+on $I_N$ and every listed step satisfies
+\[
+ M/C_m\le\abs{[ad]_M}\le M/50.
+\]
+\end{lemma}
+\begin{proof}
+For the empty list use $a=1$ and any sufficiently large odd $M$.
+Otherwise take $T>N+50$ divisible by all integers from $1$ through
+$N+50$ and put $M=C_m T+1$. Every integer in this range is invertible
+modulo $M$. Give each $j$ from $0$ to $M-1$ the $m$ coordinates
+$jd\bmod M$ in $[0,M-1]$. In each coordinate partition into at most
+$100$ consecutive bins of width $\lfloor M/100\rfloor+1$.
+Some cell contains more than $m(2T+1)$ rows, since
+$100^m m(2T+1)<M$. Fix one row. For each coordinate at most $2T+1$
+rows differ from it by at most $T$ in ordinary absolute value, by
+invertibility. Choose a row outside all these exceptions.
+The positive difference $a$ of the row indices works. The coordinate
+differences have magnitude in $(T,M/100]$ and already represent the
+short residues up to sign. If two sites collide then their nonzero
+difference, being invertible, forces $a=0\bmod M$.
+\end{proof}
+
+Set $D=\lfloor M/50\rfloor$ and $r_{ij}=[a(j-i)]_M$.
+Suppose throughout that every retained step has signed representative
+of magnitude $d$ with $M/C\le d\le D$. We may take $C=C_m$ by
+Lemma~\ref{lem:dilate}. Alternatively $M=C=50N+51$ and $a=1$
+work for every possible step. In local computations orient an edge
+so that its signed step is positive.
+
+\subsection{The moment table}
+For distinct $i,j,k$ set
+$Q_{ijk}=r_{ij}^2+r_{ik}^2+r_{jk}^2$. Call a triple local if
+all three distances are at most $10D$. In this case it lifts to a
+line with its actual signed differences, since sums of two such
+differences have magnitude at most $20D<M/2$. Write $\ell$ for the
+span on that line. Use the symmetric increment
+\[
+ T_{ijk}=\begin{cases}
+ 0 &\text{local, with equal consecutive gaps},\\
+ 441\ell^2 &\text{local, with consecutive gaps in ratio $1:3$ or $3:1$},\\
+ 256 Q_{ijk} &\text{otherwise}.
+ \end{cases}
+\]
+Put $R=C^2$, $e=M^2$, $B=100000\,R M^2$. Our unnormalized moments
+of orders zero through three are
+\begin{equation}\label{eq:table}
+ n=13B,\quad A=6B+e,\quad B_{ij}=2B+336Rr_{ij}^2,\quad
+ T'_{ijk}=R T_{ijk}.
+\end{equation}
+Divide by $n$ to obtain $\E$. Then $A/n=6/13+1/(KC^2)$.
+
+Here is why only two difficult inequalities remain. Set $w=RM^2$.
+The deviations of singleton, pair and triple masses from $6B,2B,0$
+lie respectively in $[0,w],[0,336w],[0,1000w]$. For example
+$Q_{ijk}\le3M^2$ and $\ell\le M$. For three sites write $b,c,f$ for
+their pair masses in order $12,13,23$ and $t$ for the triple mass.
+Up to permutations the Boolean atoms are
+\[
+ t,\quad b-t,\quad A-b-c+t,\quad n-3A+b+c+f-t.
+\]
+All are nonnegative by the stated intervals and $B=100000w$.
+Lower-dimensional atoms follow directly or by summation.
+For pins $1,2$, an unpinned site contributes as follows to
+\eqref{eq:lift}, in unnormalized units.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Pins & Mass $p$ & Contribution & Upper bound\\
+\midrule
+$11$ & $b$ & $t$ & $p/2$\\
+$10$ & $A-b$ & $c-t$ & $2p/3$\\
+$01$ & $A-b$ & $f-t$ & $2p/3$\\
+$00$ & $n-2A+b$ & $A-c-f+t$ & $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds follow by substitution. Pinned sites contribute $p$ or
+zero according to their pin. For zero or one pin use $3A\le2n$,
+$2b\le A$ and $3(A-b)\le2(n-A)$. Two positive pins inside an edge
+use the vanishing edge triple. Thus it remains to treat a positive
+pin inside and a negative pin outside, and two negative pins outside.
+
+\subsection{One positive pin inside the edge}
+Let the edge be $\{x,y,z\}$ and the pins be $X_x=1$, $X_v=0$
+with $v$ outside. The required row is
+$B_{xv}+B_{xy}+B_{xz}\le A+T'_{xyv}+T'_{xzv}$.
+Since $e>0$, it suffices to show
+\begin{equation}\label{eq:G}
+ 336(r_{xv}^2+r_{xy}^2+r_{xz}^2)\le T_{xyv}+T_{xzv}.
+\end{equation}
+Translate $x$ to $0$ and reflect if needed. The other two edge sites
+are $(d,2d)$ or $(d,-d)$. Put $u=r_{xv}$. A quarter triple has
+$Q=13\ell^2/8$, hence $441\ell^2\ge256Q$. For $\abs u>4D$ neither
+triple can be a local progression. Their total contribution is at
+least $512u^2\ge336(u^2+5d^2)$.
+
+For $\abs u\le4D$ both triples lift to the line. First suppose neither
+is a progression. Replace each increment by $256Q$, and subtract the
+left side of \eqref{eq:G}. At an endpoint the result is
+\[
+ 16d^2+\frac{16}{43}\bigl((43u-48d)^2+18d^2\bigr).
+\]
+At the middle point it is $688u^2+352d^2$. When one triple is a
+progression, its contribution vanishes. The table lists all remaining
+possibilities, identifying reflected cases at the middle point. The
+last column gives a lower bound for the difference divided by $d^2$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Pin position & $u/d$ & Surplus divided by $d^2$\\
+\midrule
+Endpoint & $1/2,\ 4$ & $0$\\
+Endpoint & $-1$ & $1568$\\
+Endpoint & $-2$ & $560$\\
+Middle   & $\pm 2$ & $1568$\\
+Middle   & $\pm 1/2$ & $140$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the possible third points extending $\{0,p\}$ are
+$-p,p/2,2p$. Discard edge sites and substitute the others.
+In the first row the other triple has gap ratio $1:3$.
+Its increment is exactly $441\ell^2$. Using $256Q=416\ell^2$
+instead would leave a deficit of $25\ell^2$ in \eqref{eq:G}.
+
+\subsection{Two negative pins outside the edge}
+Let the pins be $u,v$, and define
+\[
+ H(w)=224r_{uv}^2+336(r_{uw}^2+r_{vw}^2)-T_{uvw}.
+\]
+The row with both pins vacant is
+\[
+ 7A+\sum_{w\in E}T'_{uvw}
+ \le 2n+2B_{uv}+\sum_{w\in E}(B_{uw}+B_{vw}).
+\]
+The constant terms cancel. It suffices that
+$\sum_{w\in E}H(w)\ge24d^2$, since $Rd^2\ge e$ and the required
+right side after division by $R$ is $7e/R$.
+
+If $\{u,v,w\}$ is nonlocal, put $s=r_{uv}$, $p=r_{uw}$,
+$q=r_{vw}$. The shortest-residue property gives
+$s^2\le(p-q)^2\le2(p^2+q^2)$. Thus
+$H(w)=80(p^2+q^2)-32s^2\ge16(p^2+q^2)\ge8D^2$, as at least one
+of the three distances exceeds $10D$. This proves the assertion
+if all three triples are nonlocal.
+
+Otherwise interchange the pins to make $s>0$. We have $s\le10D$
+and all three sites have coordinates $z=r_{uw}$ with $\abs z\le12D$.
+They are $b-d,b,b+d$ for some $b$. The differences $z-s$ have
+magnitude at most $22D<M/2$, so they are the actual signed residues.
+Write $h(z)=H(w)$ and $t=2z-s$. Direct substitution gives
+\[
+\begin{array}{ll}
+ h(z)=392s^2+168t^2 & \text{local progression},\\
+ 13h(z)=-196s^2+420t^2 & \text{local quarter triple},\\
+ h(z)=8s^2+40t^2 & \text{all other cases}.
+\end{array}
+\]
+The two inner quarters $z=s/4,3s/4$ give $h(z)=-7s^2$.
+For every other quarter triple $3\abs t\ge5s$.
+Consequently
+\begin{equation}\label{eq:H}
+ h(z)\ge-7s^2,\qquad
+ h(z)\ge8s^2+24t^2\quad(z\ne s/4,3s/4).
+\end{equation}
+Also $h(s/2)=392s^2$ because that triple is local.
+
+If two sites avoid the inner quarters, their $t$-coordinates differ
+by at least $2d$. One has magnitude at least $d$. Those sites together
+give at least $16s^2+24d^2$, and the third costs at most $7s^2$.
+If both inner quarters occur then $2d\le s$ and the third site
+lies outside $[0,s]$ or at $s/2$. Its contribution is at least
+$32s^2$, which covers $14s^2+24d^2$. This completes the verification
+of \eqref{eq:lift}. Formula \eqref{eq:table} and the two choices of
+$C$ prove Theorem~\ref{thm:finite}.
+
+\section{Formal proof of the budget criterion}
+If $b$ fails to tend to infinity, there is a fixed $m$ with
+$b(N)\le m$ for arbitrarily large $N$. The uniform gap from
+Theorem~\ref{thm:finite} applies on that subsequence even when
+$S_N$ changes with $N$. This proves necessity.
+
+Now assume $b(N)\to\infty$. For each $L\ge1$ choose $a_L>0$ so
+large that $b(N)\ge(L+1)^2$ whenever $N\ge a_L$. Set
+\[
+ S=\bigcup_{L\ge1}\{a_L,2a_L,\ldots,L a_L\}.
+\]
+If $a_L i\le N$ with $1\le i\le L$, then both $L$ and $i$ are
+strictly below $\lfloor\sqrt{b(N)}\rfloor$. Counting pairs gives
+$\abs{S\cap[1,N]}\le b(N)$ for every $N$. This construction also
+shows that $S$ is infinite.
+
+Fix $q\ge1$, set $L=1060\cdot6^{3q}$, $a=a_L$, $W=aL$ and
+$n_0=N+1$. Take $n_0\ge qW$. For any feasible table, each translate
+$t+a\{0,\ldots,L-1\}$, $0\le t<n_0-W$, carries all the full-interval
+constraints in its own coordinates. Indeed a step $i$ in these
+coordinates maps to $ai\in S$, and the restriction includes every
+choice of pins. Its singleton sum is at most $L(6/13+1/q)$ by
+\cite{full}. Write $Y$ for the sum on $I_N$. At a fixed offset $ai$,
+summing over these starts omits exactly $W$ sites, each with occupancy
+at most one. Summing in both orders yields
+\[
+ L(Y-W)\le (n_0-W)L(6/13+1/q).
+\]
+It follows that $U_N(S)\le6/13+2/q$ eventually. The uniform lower
+bound $6/13$ follows from Theorem~\ref{thm:finite}. This proves
+Theorem~\ref{thm:budget}.
+
+\section{Lean 4 verification architecture}
+The single source \name{StepBudget.lean} uses Lean 4.35.0 with its
+standard prelude. It includes the original full-interval proof
+\cite{full} with the required sum and feasibility definitions.
+The sparse predicate retains all its moment identities, repeated-site
+reductions, atom inequalities and one- and two-literal lifts, and
+restricts only the edge quantifiers. In namespace \name{BoundedStep},
+the main declarations have the following roles.
+\begin{center}
+\begin{tabular}{@{}lp{0.63\linewidth}@{}}
+\toprule
+Declaration & Statement checked\\
+\midrule
+\name{realize} & The symmetric integer moments satisfy the sparse constraints, including repeated indices.\\
+\name{adaptive\_gap} & A finite list covering all visible steps gives the first excess in Theorem~\ref{thm:finite}.\\
+\name{interval\_gap} & The identity dilation gives the second excess for every step predicate.\\
+\name{adaptive\_necessity} & An upper limit of at most $6/13$ even for changing predicates forces divergence.\\
+\name{budget\_iff} & Existence of one predicate meeting every cutoff and the limit is equivalent to divergence.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal limit uses an attainable lower bound at every cutoff and
+eventual upper bounds $6/13+2/q$ for all positive integers $q$.
+The integer formulation avoids division. Positivity of the denominator
+is part of feasibility. The rational-vertex observation in Section~2
+identifies these statements with the real linear programs.
+The final dependency reports use only propositional extensionality,
+classical choice and quotient soundness.
+
+For a separate check, \name{check.py} builds the table from unsigned
+circle distances and expands literal products by inclusion--exclusion.
+Six examples, including mixed signs and repeated steps, give
+$224\,846$ atom tests, $86\,544$ edge rows and $1\,404\,400$
+lifted variable bounds. Four deliberately altered tables are rejected.
+For example, removing the quarter correction fails at edge $(0,2,4)$
+with $X_0=1$ and $X_1=0$. These tests exercise the implementation.
+The general conclusion follows from the proof.
+
+\smallskip
+\noindent\textbf{Proof source.} The intrinsic Software Heritage content identifier is\\
+{\small\texttt{swh:1:cnt:c6c0d680e30e24655fde7722bda4ea3f9adc3b4f}}.
+It specifies the source bytes independently of archive ingestion.
+
+\smallskip
+\noindent\textbf{Research tools.} OpenAI Codex agents assisted with
+mathematical exploration, Lean development, testing and preparation
+of this manuscript. The pre-existing full-interval result is credited
+separately below.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T.~F. Bloom (ed.), \emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{full} A.~S. Donahue and the Erd\H{o}s \#142 project team,
+\emph{Exact asymptotic limit of full round-2 Sherali--Adams on 3-APs},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/45a8987c0596feee4385531c4fed1047c25d05c6/lean/SA2ExactLimit.lean}{\texttt{SA2ExactLimit.lean}},
+theorem \texttt{sa2Full\_exact\_limit\_6\_over\_13}, Atlas revision
+\texttt{45a8987}, 2026.
+\bibitem{sparse} A.~S. Donahue, \emph{Sparse steps suffice at round two},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4994e93e6159453e48b01e5086cbbbbb05148b1b/lab/sa2_sparse_steps/IntervalRate.pdf}{project manuscript},
+section on divergent budgets, 2026.
+\bibitem{laurent} M. Laurent, A comparison of the Sherali--Adams,
+Lov\'asz--Schrijver, and Lasserre relaxations for 0--1 programming,
+\emph{Math. Oper. Res.} \textbf{28} (2003), 470--496.
+\bibitem{sa} H.~D. Sherali and W.~P. Adams, A hierarchy of relaxations
+between the continuous and convex hull representations for zero-one
+programming problems, \emph{SIAM J. Discrete Math.} \textbf{3} (1990), 411--430.
+\end{thebibliography}
+\end{document}
