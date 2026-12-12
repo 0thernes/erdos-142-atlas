@@ -1,0 +1,24 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Peeling.uniformCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peeling.Example.trace' depends on axioms: [propext, Quot.sound]
+'Peeling.Example.exampleCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cases 72
+Independent inputs, distinct branches per case summed, positive and forced pivots
+27252 400 20360 3569
+Degree caps and penalty/expectation/pressure comparisons
+234 144
+Three-stage inputs and paths per case summed
+13626 354
+PASS
+Exact degree-five test, n=1..20
+Subsets 2097150
+Lengths with strict excess 18
+Length-20 witness independent sets 4225
+PASS
+cbec75e92860a7a0293add71bb6417b033d845793fbd8cd436e792d415cd9cda Peeling.lean
+41d3667fcfd10e6a1658c7c9537848332e7e2259b3c0a59049e5d2c9cb71a2b5 degree_five.py
+b0d3913c6940ce7ea5fd38ae48a1700a089c2bc905e9a5ee55c3473044446287 degree-five.csv
+dbbde67d41a858c15db4db5ab63d3f236d2b5d8ef434cc666a44dfbadccdca28 verify_degree.py
+0436de9d13c1fc765d3489a604354af01ee6a4abd288e961fc0ccacd4b3ce042 degree-transfer.tex
+38405f92cd7f0ebedfc9a6ff5abc1585bc50436ce1b9c79be23b7c52c0c0d64f degree-transfer.pdf

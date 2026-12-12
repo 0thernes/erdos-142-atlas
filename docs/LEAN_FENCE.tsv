@@ -663,6 +663,7 @@ lab/entropy_e1/Crossing.lean	-	-	yes	3	0	0	no	no
 lab/entropy_e1/Scalar.lean	-	-	yes	1	0	0	no	no
 lab/entropy_e1/Stability.lean	-	-	yes	9	0	0	no	no
 lab/entropy_transfer/Host.lean	-	-	no	5	0	0	no	no
+lab/entropy_transfer/Peeling.lean	-	-	no	33	0	0	no	no
 lab/entropy_transfer/SamplingDeletion.lean	-	-	no	11	0	0	no	no
 lab/exceptional_cutoffs/Burst.lean	-	-	no	2	0	0	no	no
 lab/exceptional_cutoffs/CyclicLift.lean	-	-	no	7	0	0	no	no

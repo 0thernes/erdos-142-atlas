@@ -435,6 +435,18 @@ Let `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset of an e
 
 **SP-43 and E1 remain open.** The draft also proves a ratio-one result on typical lengths under slower thinning, building on Pollard and OpenAI Codex (S26), and quantifies [Yang’s bounded-degree reduction, Proposition 5.3](https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf). The unrestricted equivalent for $r_k(n)$ is still unknown. [Working paper](lab/entropy_transfer/random-hosts.pdf) · [Theorems, tests and Lean scope](lab/entropy_transfer/README.md) · [Source audit and related rounding result](seats/codex-sp42.md)
 
+### 7.5 How much does a degree cap cost? (11 December 2026)
+
+**SP-43 · paper-only.** Let $M_n(D)$ be the largest base-two log count of progression-free subsets in any induced host inside $[n]$ where each point lies in at most $D$ progressions. The [companion paper, Theorem 1](lab/entropy_transfer/degree-transfer.pdf) sharpens the power in §7.4’s working paper from $-1/k+\varepsilon$ to $-1/(k-1)+\varepsilon$ in the error relative to $r_k(n)$. It builds on the qualitative reduction in Yang’s Proposition 5.3 (S58).
+
+$$
+0\le\log_2 I_k([n])-M_n(D)\ll_{k,\varepsilon} r_k(n)D^{-1/(k-1)+\varepsilon}.
+$$
+
+**Remaining question.** Must every set of size at least $(1+\eta)r_k(n)$ span a diverging number of progressions per point for each fixed $\eta>0$? Theorem 2 and Corollary 3 identify this condition with sharp random maxima and sharp random log counts at every fixed retention probability. It would imply sharp deterministic counting. The converse from deterministic counting alone is unproved.
+
+A separate necessary test for triples optimizes $|B|-\log_2(8/7)e(B)$ over hosts of maximum degree at most five. A positive fractional excess over $r_3(n)$ along unbounded lengths would refute SP-43. No such sequence is established. [Finite proof and checks](lab/entropy_transfer/README.md#sp-43-and-degree-caps) · [Lean charge lemma](lab/entropy_transfer/Peeling.lean)
+
 ---
 
 ### Cap-set capacity, frontier 4a (11 December 2026)

@@ -1,0 +1,484 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rk}{r_k}
+\newcommand{\rh}{\rho_k}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Counting progression-free sets under a degree cap\\[3pt]
+\large A quantitative reduction and a test for sharp random restriction}
+\author{Erd\H os \#142 Atlas collaboration\\
+\small Directed by Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{Erd\H os \#142 Atlas working draft \(\cdot\) 11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $k\ge3$. We bound the cost of restricting the count of progression-free
+sets to the best induced subhypergraph with maximum degree at most $D$.
+In bits the error is at most $O_{k,\varepsilon}(r_k(n)D^{-1/(k-1)+\varepsilon})$.
+A weighted version identifies the same limiting factor in four quantities,
+including the expected maximum size and the expected logarithm of the count
+in a random subset. The test is whether sets just above the extremal size
+must span sufficiently many progressions per point. Two examples limit what
+this reduction alone can prove.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D40, 05C65, 05A16.\par
+\smallskip
+\noindent\emph{Status.} Unrefereed AI-assisted Atlas research draft.
+Both the all-length sharp counting question and Erd\H os \#142 remain open.
+
+\section{A degree profile for counting and random restriction}
+
+Fix integers $k\ge3$ and $n\ge1$. Write $[n]=\{0,\ldots,n-1\}$ and let $H[B]$ have as edges all
+nonconstant $k$-term arithmetic progressions contained in $B\subseteq[n]$,
+each counted once. Denote its maximum vertex degree and edge count by
+$\Delta(B)$ and $e(B)$, taking $\Delta(\varnothing)=0$. Put
+\[
+ r(B)=\alpha(H[B]),\quad r=r_k(n)=r([n]),\quad \rho(m)=r_k(m)/m.
+\]
+For the weighted and unweighted counts put
+\[
+ Z_B(z)=\sum_{I\subseteq B\ {\rm independent}}z^{|I|},\qquad I(B)=Z_B(1).
+\]
+We write $Z_n=Z_{[n]}$, use natural logs except at base $2$ when indicated,
+and allow implicit constants to depend on $k$ only unless specified.
+For real $D\ge1$, define
+\[
+ V_n(D)=\max_{\Delta(B)\le D}|B|,\qquad
+ M_n(D,z)=\max_{\Delta(B)\le D}\log Z_B(z),\qquad d=D^{1/(k-1)}.
+\]
+All maxima here range over subsets of $[n]$. In particular $V_n(D)\ge r$.
+The cap controls how many progressions can pass through one point, irrespective
+of their common differences.
+
+\begin{theorem}[Weighted reduction]\label{thm:reduction}
+For $m=\lceil n/D\rceil$ we have
+$\tfrac14 n\rho(m)\le V_n(D)\le 5 n\rho(m)$.
+If $0<z\le1$ and $zd\ge1$, then
+\begin{equation}\label{eq:loss}
+ 0\le\log Z_n(z)-M_n(D,z)\ll_k V_n(D)\,\frac{\log(ezd)}d.
+\end{equation}
+In particular, for $\beta=1/\lceil\log_2 k\rceil$,
+\begin{equation}\label{eq:one}
+0\le \log_2 I([n])-\max_{\Delta(B)\le D}\log_2 I(B)
+ \le C_k r D^{-1/(k-1)}\exp\!\big(C_k(\log(eD))^\beta\big).
+\end{equation}
+\end{theorem}
+
+The loss in \eqref{eq:one} is $O_{k,\varepsilon}(rD^{-1/(k-1)+\varepsilon})$
+for every $\varepsilon>0$. Theorem 6 of the companion note \cite{hosts}
+gave the power $-1/k+\varepsilon$. Yang's Proposition 5.3 \cite{yang}
+gives the qualitative bounded-degree reduction. In particular the all-$n$
+counting question SP-43, $\log_2 I([n])\sim r$, still requires control
+of the bounded-degree term. We do not assert priority for the method or
+the results. The algorithm below uses restricted links and deterministic
+fingerprints in the tradition of \cite{BMS,ST}.
+
+\smallskip
+Let $X_q$ include each point of $[n]$ independently with probability $q$.
+For $0<q\le1$ set
+\[
+ \sigma_n(q)=\max_B\big\{|B|-q^{k-1}e(B)\big\}.
+\]
+This objective penalizes each progression by the expected cost of deleting
+one of its points after sampling, divided by $q$.
+
+\begin{theorem}[One profile, four measurements]\label{thm:profile}
+Take any sequence $n\to\infty$, $0<p=p_n\le1$. Define
+\[
+ \Gamma=\sup_{A\ge1}\limsup_n\frac{V_n((A/p)^{k-1})}{r}.
+\]
+For each of the four functions
+\[
+ T_n(q)\ \in\
+ \left\{\sigma_n(q),\quad\frac{\log Z_n(q)}{\log(1+q)},\quad
+ \frac{\mathbb E r(X_q)}q,\quad\frac{\mathbb E\log_2 I(X_q)}q\right\}
+\]
+we have the identity in the extended reals
+\begin{equation}\label{eq:identity}
+ \lim_{c\downarrow0}\limsup_n\frac{T_n(cp)}r
+ =\sup_{0<c\le1}\limsup_n\frac{T_n(cp)}r=\Gamma .
+\end{equation}
+The outer limit is over fixed constants $c$, after the limit superior in $n$.
+\end{theorem}
+
+\begin{corollary}[Sharpness test]\label{cor:sharp}
+The following statements are equivalent when $pr\to\infty$ in Theorem~\ref{thm:profile}.
+\begin{enumerate}
+\item $\Gamma=1$.
+\item For every fixed $\eta>0$, uniformly over $|B|\ge(1+\eta)r$,
+$p^{k-1}e(B)/|B|\to\infty$, with empty families allowed.
+\item For any one choice of $T$ above, $T_n(cp)/r\to1$ for every fixed
+$0<c\le1$.
+\item For every fixed $0<c\le1$, $r(X_{cp})/(cpr)\to1$ in probability.
+\item For every fixed $0<c\le1$, $\log_2 I(X_{cp})/(cpr)\to1$ in probability.
+\end{enumerate}
+Each universal test in items 3--5 can be replaced by testing along any
+fixed sequence of constants $c_j\downarrow0$, one constant at a time.
+\end{corollary}
+
+For $p=1$, the criterion implies sharp counting by setting $q=1$ in the
+pressure $\log Z_n(q)$. A reverse implication from this one value is
+not proved here. For example, failure for polynomial thinning by itself
+does not disprove sharp counting on the full interval. The criterion,
+when true for $p_n$, persists for $p'_n\ge a p_n$ with fixed $a>0$ and
+$p'_n\le1$, by comparison of the caps.
+
+\section{Controlling the number of available vertices}
+
+For the lower bound on $V_n(D)$ choose an extremal progression-free $A\subseteq[m]$
+and take all integers of $[n]$ with residue in $A$ modulo $2m$.
+There are at least $n|A|/(4m)$ such points. Indeed if $n<2m$ there is one
+full copy of $A$, and otherwise count the full periods. The consecutive second
+differences of the residues of any progression are multiples of $2m$ with
+absolute value less than $2m$. Thus all its terms have the same residue,
+since $A$ is independent. Within a fiber of length $\ell$, a point can have
+at most $k\lfloor(\ell-1)/(k-1)\rfloor$ incident progressions by choosing
+its position and the step. Since $\ell-1\le n/(2m)\le D/2$, the cap holds.
+
+For the upper bound choose a prime $2n<P<4n$ by Bertrand's postulate.
+Use the random grid $a+b[m]\subseteq\mathbb F_P$, with uniform $a$ and
+independent uniform $b\ne0$. Each point lies on the grid with probability
+$m/P$. Given inclusion of one point, the probability that a second specified
+point also lies on it is $(m-1)/(P-1)\le1/(2D)$ by double transitivity.
+For $\Delta(B)\le D$, delete one point per surviving progression in the
+grid intersection with $B$. The expected remainder has size at least
+\[
+ \frac mP \left(|B|-\frac{e(B)}{2D}\right)
+ \ge \frac mP |B|\left(1-\frac1{2k}\right).
+\]
+The preimage of the remainder in $[m]$ is progression-free. Indeed an
+index progression maps to distinct points in $[n]$ whose consecutive
+second differences vanish modulo $P$, hence vanish over the integers.
+A reversed progression is also forbidden. The remainder therefore has
+size at most $r_k(m)$, giving the claimed upper bound. This argument
+also works under the average degree bound $ke(B)\le D|B|$.
+
+For $D'\ge D$ we will use the uniform estimate
+\begin{equation}\label{eq:ratio}
+ V_n(D')\le C_k\exp\!\big(C_k(\log(eD'/D))^\beta\big)V_n(D).
+\end{equation}
+Write $m'=\lceil n/D'\rceil$. If $m<2m'$, use monotonicity of $r_k$ to
+get $\rho(m')\le2\rho(m)$. Otherwise put $h=\lfloor m/(2m')\rfloor$.
+The digit set $A+2m' C$, with extremal independent sets in $[m']$ and
+$[h]$ respectively, is independent in $[m]$ by the residue argument.
+Hence $\rho(m)\ge\rho(m')\rho(h)/4$. Apply the Behrend--Rankin bound
+$\rho(h)\ge\exp(-C_k(\log(eh))^\beta)$ \cite{obryant}, enlarging $C_k$
+for small $h$. Now $m/m'\le1+D'/D$, proving \eqref{eq:ratio}.
+
+\section{Encoding down to a degree cap}
+
+Here is the single-stage construction for a $k$-uniform hypergraph on $N$
+vertices with at most $b$ edges through each pair of distinct vertices.
+We can take $b=\binom{k}{2}$ for progressions, since two specified positions
+determine a progression. Keep a fixed order on vertices. Start with all
+vertices active and each original edge tagged by its identity. The rank of
+a tag is the size of its current edge. Different tags can occupy the same edge.
+Given an independent set $I$, initialize $S=\varnothing$ and repeat.
+\begin{enumerate}
+\item If a singleton is present, remove its vertex and all incident tags.
+This vertex is forced outside $I$.
+\item Otherwise take the smallest rank $i\ge2$ at which some vertex has
+rank-$i$ degree greater than $d^{i-1}$. If no such rank exists, stop.
+Choose a vertex $v$ of maximum degree at this rank, breaking ties by the fixed order.
+\item If $v\in I$, put it in $S$ and replace each incident rank-$i$ tag
+by its restriction with $v$ removed. Discard all other incident tags.
+If $v\notin I$, discard all incident tags. In both cases remove $v$.
+\end{enumerate}
+In the first rule take a vertex with the most singleton tags and break ties by the fixed order. Every remaining tag is
+an original edge with only accepted vertices removed. Thus it cannot be
+contained in the remaining part of $I$, justifying the forced step.
+Every original edge inside the final active set $U$ is untouched, so
+$\Delta(H[U])\le D$. We have $S\subseteq I$, $S\cap U=\varnothing$ and
+$I\setminus S\subseteq U$. Replaying the rules with membership in $S$
+as the answers recovers $U$, by induction over the queries.
+
+\begin{lemma}[Charge]\label{lem:charge}
+The number of accepted vertices satisfies
+$d|S|\le(k-1)(1+b)N$.
+\end{lemma}
+\begin{proof}
+For $1\le j<k$, the rank-$j$ degree at any active vertex is at most
+$d^{j-1}+b$. It starts at zero and can increase only when rank $j+1$
+is selected. Just before such a step the lower ranks are within their
+thresholds, with no singletons. A second vertex gains at most $b$ new
+incidences, since each contributing original tag contained it and the pivot.
+
+Charge every insertion of a rank-$j$ tag when that tag next leaves rank $j$,
+to the vertex just removed. At termination remove all residual vertices
+fictitiously, discarding incident tags, to pay for the rest. The bound on
+degree shows there were at most $N(d^{j-1}+b)$ insertions. Every accepted
+pivot of rank $j+1$ created more than $d^j$ such insertions. Its rank
+therefore accounts for at most $(1+b)N/d$ accepted pivots. Sum over $j$.
+\end{proof}
+
+\begin{proof}[Proof of the weighted estimate in Theorem~\ref{thm:reduction}]
+At one stage put $K=(k-1)(1+b)$, $u=1/(zd)\le1$. The total weight of
+distinct possible fingerprints obeys
+\[
+ \sum_{S} z^{|S|}\le\sum_{s\le KN/d}\binom Ns z^s
+ \le u^{-KN/d}(1+zu)^N
+ \le \exp\!\left(C_k N\frac{\log(ezd)}d\right).
+\]
+Set $d_j=2^jd$, $D_j=d_j^{k-1}$. Choose finite $J$ so
+$\Delta([n])\le D_{J+1}$. For $j=J,J-1,\ldots,0$, start afresh on the
+original hypergraph induced on the current residual set, using parameter
+$d_j$. Encode only the remaining part of the independent set.
+At a node of stage $j$ there are at most $V_n(D_{j+1})$ available points.
+A path ends with the union $F$ of its disjoint fingerprints and a residual
+set $U$ disjoint from $F$, with $\Delta(U)\le D$. Each path is counted once,
+even if two paths were to give identical terminal data. Multiplying the
+stage bounds and using \eqref{eq:ratio} gives
+\begin{align}
+ \log\sum_{\rm paths}z^{|F|}
+ &\le C_k\sum_{j=0}^J V_n(D_{j+1})\frac{\log(ezd_j)}{d_j}\nonumber\\
+ &\ll_k V_n(D)\frac{\log(ezd)}{d}
+ \sum_{j\ge0}2^{-j}(1+j)\exp(C_k(j+1)^\beta)
+ \ll_k V_n(D)\frac{\log(ezd)}{d}. \label{eq:paths}
+\end{align}
+The series converges because $\beta<1$. Now
+$Z_n(z)\le\sum_{\rm paths}z^{|F|}Z_U(z)$, since for a given path
+the independent input is recovered from $F$ and its residual subset.
+This proves \eqref{eq:loss}. Use $V_n(1)\le5r$ and \eqref{eq:ratio}
+to deduce \eqref{eq:one}, absorbing the logarithm into the exponential.
+\end{proof}
+
+A useful uniform form follows by comparing $D=(A/p)^{k-1}$ to $p^{1-k}$.
+For $R=n\rho(\lceil np^{k-1}\rceil)$ and $A\ge1$,
+\[
+ 0\le\log Z_n(p)-M_n((A/p)^{k-1},p)
+ \ll_{k,\varepsilon}pR\,A^{-1+\varepsilon}.
+\]
+Taking $A=1$ and using $\log Z_B(p)\le p|B|$ recovers
+$\log Z_n(p)\ll_k pR$ directly.
+
+\section{Recovering the common factor}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+First, each quantity $T_n(q)$ is at least $\sigma_n(q)\ge r$.
+For rank, sample a maximizing $B$ and delete a point from each surviving
+progression, taking expectations. For the count, every subset of a maximum
+independent set is independent. For the pressure put $t=q/(1+q)$.
+Positive association of decreasing events in a product measure gives
+\[
+ Z_n(q)\ge Z_B(q)=(1+q)^{|B|}\Pr(X_t\cap B\text{ is independent})
+ \ge (1+q)^{|B|}(1-t^k)^{e(B)}.
+\]
+For completeness, the association inequality follows by induction on the
+number of bits. Condition on one bit and apply the induction hypothesis
+to two decreasing indicators. Their conditional means are both decreasing
+functions of the bit, so their covariance is nonnegative. Iterate over
+events. Finally
+\[
+ -\log(1-t^k)\le\frac{t^k}{1-t^k}
+ \le\frac{t^k}{1-t}\le q^{k-1}t\le q^{k-1}\log(1+q).
+\]
+For fixed $A\ge1$ abbreviate $V=V_n((A/p)^{k-1})$. Taking a maximizing
+set for $V$ gives
+\begin{equation}\label{eq:lower}
+ T_n(cp)\ge\sigma_n(cp)\ge V\big(1-(cA)^{k-1}/k\big).
+\end{equation}
+For each $A$ first take $\limsup_n$ with $c$ small enough for the factor
+to be positive, then $\liminf_{c\downarrow0}$, then the supremum over $A$.
+This gives the lower bound in \eqref{eq:identity}, including $\Gamma=\infty$.
+
+For the upper bound assume $\Gamma<\infty$, fix $c>0$ with $c\le1$, put
+$q=cp$ and choose $A\ge1/c$. A maximizer for $\sigma_n(q)$ has maximum
+degree at most $q^{1-k}$, since deleting a vertex of higher degree strictly
+improves the objective. Thus $\sigma_n(q)\le V$. By \eqref{eq:loss} and
+$\log(1+q)\ge q/2$,
+\[
+ \frac{\log Z_n(q)}{\log(1+q)}
+ \le V\left(1+C_k\frac{\log(ecA)}{cA}\right).
+\]
+For the two random variables let $X=X_q$, $Y=\log_2 I(X)$ and take
+$0<\theta\le\log 2$. Use the paths from \eqref{eq:paths} with $d=A/p$.
+For each path with $F\subseteq X$, the residual contribution is at most
+$2^{|U\cap X|}$. Subadditivity of the power $\theta/\log2$ yields
+\[
+ \exp(\theta Y)\le\sum_{\rm paths}{\bf1}_{F\subseteq X}
+ \exp(\theta|U\cap X|).
+\]
+The two factors per path are independent because $F\cap U=\varnothing$.
+Taking expectations, using $\theta\mathbb EY\le\log\mathbb E e^{\theta Y}$
+and \eqref{eq:paths}, we get
+\[
+ \frac{\mathbb E r(X)}q\le\frac{\mathbb EY}q
+ \le V\left(\frac{e^\theta-1}{\theta}
+ +C_k\frac{\log(ecA)}{\theta cA}\right).
+\]
+Divide the upper bounds by $r$, take $\limsup_n$, then $A\to\infty$
+and finally $\theta\downarrow0$. Each fixed $c$ gives at most $\Gamma$.
+Together with \eqref{eq:lower} this proves the identity. No growth
+assumption on $pr$ was used for these expectation and pressure identities.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp}]
+A cap witness of size at least $(1+\eta)r$ at a fixed $A$ violates item 2.
+Conversely, if $p^{k-1}e(B)\le C|B|$ for such sets along a subsequence,
+delete all vertices of degree greater than $(A/p)^{k-1}$ in $B$.
+Their fraction is at most $kC/A^{k-1}$. Choosing a sufficiently large
+fixed $A$ leaves at least $(1+\eta/2)r$ vertices and violates item 1.
+Theorem~\ref{thm:profile} gives the equivalence with item 3.
+
+Fix $q=cp$. For a maximum independent set $R\subseteq[n]$ we have
+$|R\cap X_q|\le r(X_q)\le\log_2 I(X_q)$. The lower variable divided by
+$qr$ converges in probability to one by the binomial variance bound, since
+$qr\to\infty$. Under item 1, the expected difference between the upper
+and lower variables is $o(qr)$, so Markov's inequality gives items 4 and 5.
+
+If item 1 fails, some fixed $A,\eta>0$ give $B$ of size at least
+$(1+\eta)r$ under the cap along a subsequence. Choose small $\delta>0$
+with $(1-2\delta)(1+\eta)>1+\eta/2$. Fix $c$ so small that
+$(cA)^{k-1}/k\le\delta/4$. Then $|B\cap X_q|\ge(1-\delta)q|B|$ with
+probability tending to one. The expected number of surviving progressions
+is at most $\delta q|B|/4$. With probability at least $3/4-o(1)$ deletion
+therefore leaves more than $(1+\eta/2)qr$ points. This contradicts either
+convergence in probability even on any fixed list $c_j\downarrow0$.
+\end{proof}
+
+\section{Two tests at the unweighted point}
+
+The profile condition is sufficient for SP-43. There are also direct
+one-sided tests that do not require estimating the whole profile.
+
+\paragraph{A finite certificate of excess.}
+Let $\lambda_k=-\log_2(1-2^{-k})$. The same association inequality at
+$t=1/2$ gives
+\[
+ r\le\max_B\{|B|-\lambda_k e(B)\}\le\log_2 I([n]).
+\]
+Every maximizer in the middle has $\Delta(B)\le\lfloor1/\lambda_k\rfloor$,
+by single-vertex deletion. In particular, if SP-43 holds, then for every
+fixed $\eta>0$ and all $|B|\ge(1+\eta)r$ one must have
+\[
+ \frac{e(B)}{|B|-r}\ge\frac1{\lambda_k}-o(1)
+\]
+uniformly as $n\to\infty$. For triples a search for violations of the
+penalized inequality can restrict to maximum degree five, since
+$(8/7)^5<2<(8/7)^6$. To disprove SP-43 by this test one needs a positive
+fractional excess above $r$ along unbounded lengths. One finite excess
+does not suffice. Nor does passing this test imply the profile criterion.
+
+At $n=20$ the two residue classes $0,1\bmod 3$ give a host of size
+$14$ with $18$ triples and maximum degree five. Its score is
+$14-18\log_2(8/7)>9=r_3(20)$. In the accompanying exhaustive finite
+check, this host maximizes the score. The script \texttt{degree\_five.py}
+compares $2^{|B|}(7/8)^{e(B)}$ by clearing denominators for every subset
+through length 20. There is a strict excess at every length from 3 through
+20. These finite results leave the asymptotic test undecided.
+
+\paragraph{One random upper bound can suffice.}
+For any $0<q\le1$ one has
+\[
+ q\log_2 I([n])\le \mathbb E\log_2 I(X_q).
+\]
+Indeed let $Y$ be the indicator vector of a uniformly chosen independent
+set, independent of $X_q$. For fixed $X_q=S$ the entropy in bits of
+$Y_S$ is at most $\log_2 I(S)$. Expand it by the chain rule in the natural
+order. Conditioning on all earlier coordinates instead of just those in
+$S$ can only decrease each summand. On averaging, each full-chain term
+is included with probability $q$, which proves the inequality.
+Thus even one sequence $q=q_n>0$ with expected log count at most
+$(1+o(1))qr$ proves SP-43 along the corresponding lengths. With $qr\to\infty$ it even suffices that
+$\log_2 I(X_q)/(qr)\to1$ in probability. Here are details to control the
+expectation. Write $f(S)=\log_2 I(S)$ and
+$g_i(S)=f(S)-f(S\setminus\{i\})$. Then $0\le g_i\le1$ by deleting the
+$i$th coordinate. The same chain argument on $S$, summing over all
+single-coordinate deletions, gives $\sum_i g_i(S)\le f(S)$. Thus
+\[
+ \operatorname{Var} f(X_q)\le\sum_i\mathbb E g_i(X_q)^2
+ \le\mathbb E f(X_q).
+\]
+For the first inequality reveal the independent bits in order and sum
+the second moments of the martingale differences. In the $i$th difference
+one can subtract $f(X_q\setminus\{i\})$ from $f(X_q)$, since its conditional
+expectation does not change on revealing bit $i$. The resulting difference
+of conditional means of $g_i$ has second moment at most $\mathbb E g_i^2$
+by orthogonality. Since $\mathbb E f(X_q)\ge qr\to\infty$, Chebyshev gives
+$f(X_q)/\mathbb E f(X_q)\to1$ in probability. This proves the assertion.
+
+\section{Two limitations of the reduction}
+
+\paragraph{How many patterns must a cover use?}
+Take integer $D\ge1$ and $n=16kD$. Consider any cover of all independent
+sets by branches that fix every bit outside some $U$ with $\Delta(U)\le D$.
+Different branches may have different $U$. We claim that the number of
+branches is at least $\exp(\Omega_k(n/d))$.
+
+Indeed, writing $h=k-1$, we have
+$e([n])=\sum_{i\ge1}\max(n-ih,0)\ge n^2/(2h)-n\ge n^2/(4h)$
+by integration, whereas $e(U)\le Dn/k$ and
+$\Delta([n])\le kn/h$. Thus at least $\delta n$ points lie outside
+$U$, with $\delta=1/(8k)$ sufficient. Under independent sampling with
+$q=a/d$ and $0<a\le1/2$, a branch has probability at most
+$(1-q)^{\delta n}$. By positive association the independent sets together
+have probability at least $(1-q^k)^{e([n])}\ge\exp(-2n^2q^k)$.
+Choose $32ka^{k-1}\le\delta/2$. A union bound then requires at least
+$\exp(\delta nq/2)$ branches. This matches the exponent of the elementary
+upper bound up to a logarithm when measured against $n$. It gives no
+lower bound on the entropy difference in \eqref{eq:one}.
+
+\paragraph{Why one fixed cap can fail on subhosts.}
+For each fixed integer $D\ge1$ put $\ell=(k-1)(D+1)+1$ and
+$m=\lfloor n/(2\ell)\rfloor$. For sufficiently large $n$, let $A$ be
+extremal in $[m]$ and set $T=A+2m[\ell]$. All progressions in $T$ stay in
+one fiber, so its hypergraph is the disjoint union of $r_k(m)$ copies of
+$H[\,[\ell]\,]$. Both $\log_2 I$ and the maximum capped log count add over
+these copies. In $[\ell]$ the vertex $0$ belongs to $D+1$ progressions.
+Every capped subset is proper and loses at least one singleton, hence
+there is a strictly positive gap per copy. Partitioning $[n]$ into
+intervals of length at most $m$ gives $r\le(4\ell+1)r_k(m)$ for large $n$.
+Consequently
+\[
+ \log_2 I(T)-\max_{B\subseteq T,\ \Delta(B)\le D}\log_2 I(B)
+ \gg_{k,D} r.
+\]
+The ambient interval itself need not have this gap. This example rules
+out a uniform $o(r)$ bound for arbitrary induced subhosts at one fixed cap.
+
+\paragraph{Verification boundary.}
+The accompanying \texttt{Peeling.lean} proves the charge inequality for
+integer $d$ and legal finite traces of the stated maximum-degree rule,
+including unfinished traces. The paper treats real $d$ directly.
+\texttt{verify\_degree.py} tests the finite encoder and inequalities on
+small instances. Neither check certifies the asymptotic arguments. The
+remaining target for the sharpness test is the uniform progression count
+in item 2 of Corollary~\ref{cor:sharp}.
+
+\paragraph{Credits.}
+Alexander Stephen Donahue directed the Atlas collaboration. Codex and
+collaborating AI agents developed the arguments and checked the finite
+model. The Opus dossier supplied SP-42 and SP-43. The modular sampling
+arguments build on the work cited in \cite{hosts}, especially
+Morris--Ortega--Ru\'e and Pollard--OpenAI Codex.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{BMS} J. Balogh, R. Morris and W. Samotij,
+\href{https://arxiv.org/abs/1204.6530}{Independent sets in hypergraphs}, Section 3.
+\bibitem{hosts} Erd\H os \#142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/354577de2f897d8926cf5a4d076ccf0d3fff10a7/lab/entropy_transfer/random-hosts.pdf}{Progression-free sets in a random interval at the scale $np^{k-1}$}, Theorem 6.
+\bibitem{obryant} K. O'Bryant,
+\href{https://arxiv.org/abs/0811.3057}{Sets of integers that do not contain long arithmetic progressions}.
+\bibitem{ST} D. Saxton and A. Thomason,
+\href{https://arxiv.org/abs/1204.6595}{Hypergraph containers}, Section 4.
+\bibitem{yang} T. Yang,
+\href{https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf}{Counting sets without arithmetic progressions}, Proposition 5.3,
+companion to \href{https://arxiv.org/abs/2611.39808}{Hypergraph containers with deferred constraints}.
+\end{thebibliography}
+\end{document}

@@ -24,6 +24,17 @@ The numbering of these roadmap tasks is separate from the twenty thematic zones 
 | Twenty-eight attack angles | Item 26 is the all-length entropy target. The negative result is for a related random-host prediction. The same section of the dossier contains both questions. |
 | Gemini research brief | A statement of research ambitions. No mathematical assertion is accepted on its authority. |
 
+## Follow-up on SP-43 · 11 December 2026
+
+The [companion draft](../lab/entropy_transfer/degree-transfer.pdf) improves the power in the counting reduction. The ledger entries SP43F1 and SP43F2 track the residual counting problem and the direction of the sharpness implication. The earlier SP-42 paper is preserved.
+
+- **Paper-only.** Weighted loss, four limiting measurements of the same degree profile, and two obstructions to stronger versions of the reduction. [Proof and replay instructions](../lab/entropy_transfer/README.md#sp-43-and-degree-caps)
+- **Proof-checked.** The finite charge for legal integer-threshold traces, including unfinished traces. [Peeling.uniformCharge](../lab/entropy_transfer/Peeling.lean)
+- **Computer-assisted.** Exact masks and progression counts for the degree-five test through length 20. [Results](../lab/entropy_transfer/degree-five.csv)
+- **Open.** At fixed positive fractional excess in size, prove that the number of progressions per point diverges or find a sparse family. A sparse family by itself would refute this sufficient condition. To refute SP-43 by Section 5, it has to win the penalized comparison by a fixed fraction of the extremal size along unbounded lengths.
+
+The finite proof, independent mathematical checks and prior-work search were shared among Codex agents. Historical priority and independent external review remain unverified.
+
 ## Provenance and review
 
 Alexander Stephen Donahue directs the collective Atlas. The Opus dossier supplied SP-42. The proof depends on published and preprint work credited in the bibliography, especially Campos–Samotij, Morris–Ortega–Rué, Pollard and OpenAI Codex, O’Bryant, Bloom–Sisask and Yang. The separate [Grok rounding module](../grok-dossier/lean-ci/proofs/BehrendRounding.lean) already proves the real loss identity and asymptotic estimates. The new ordered-ring comparison uses a stated logarithm-order hypothesis.

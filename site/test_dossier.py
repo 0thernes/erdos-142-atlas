@@ -175,6 +175,15 @@ class DossierNumbers(unittest.TestCase):
         for name in ("paper.pdf", "verify_walk.py"):
             self.assertIn("/main/lab/capacity32/" + name, self.page)
 
+    def test_degree_cap_update(self):
+        self.assertIn('id="sp43"', self.page)
+        self.assertIn("SP-43 remains open", self.text)
+        self.assertIn("maximum degree five", self.text)
+        for name in ("degree-transfer.pdf", "degree-five.csv"):
+            path = "lab/entropy_transfer/" + name
+            self.assertIn("/main/" + path, self.page)
+            self.assertTrue((ROOT / path).is_file())
+
     def test_sampled_interval_update(self):
         self.assertIn('id="sp42"', self.page)
         self.assertIn("SP-43", self.text)

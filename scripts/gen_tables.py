@@ -2885,6 +2885,14 @@ add("SP42F3", "blindspot", "Anything",
     "Ratio-one transference holds for slower thinning on a logarithmic-density-one set in the draft. This leaves open deterministic sharp counting at all lengths (SP-43).",
     "lab/entropy_transfer/random-hosts.tex, theorem typical. Pollard and OpenAI Codex S26. Yang S58 and companion paper.",
     "Control the exceptional lengths or construct a deterministic obstruction.", "open", "paper-only")
+add("SP43F1", "gap", "Anything",
+    "Restricting to the best induced host of maximum progression degree D costs at most O_{k,epsilon}(r_k(n) D^(-1/(k-1)+epsilon)) bits. Sharp counting inside the cap remains open.",
+    "lab/entropy_transfer/degree-transfer.tex, Theorem 1. Yang S58 companion Proposition 5.3. Peeling.uniformCharge covers the finite charge for integer thresholds.",
+    "Bound the capped count at every fixed D. Priority unverified.", "open", "paper-only")
+add("SP43F2", "blindspot", "Anything",
+    "The limiting degree profile equals four successive limits, including expected random maximum and expected log count after additional thinning. At p=1 a profile of one implies SP-43. The reverse implication from the unweighted count alone is unknown.",
+    "lab/entropy_transfer/degree-transfer.tex, Theorem 2, Corollary 3 and Section 5. lab/entropy_transfer/verify_degree.py checks finite implications.",
+    "Test the degree-five necessary condition for triples or prove uniform supersaturation. Priority unverified.", "open", "paper-only")
 add("ND69F1", "issue", "Uncanny Valley",
     "For the leading Behrend objective the nearest-dimension scaled loss over integers N≥2 is uniquely maximal at N=69, d=3. The estimate for the optimizing integer uses a different rule.",
     "lab/nearest_dimension/NearestDimension.lean, nearestMax and uniqueDimension. The README derives the real SquareLog input. See also grok-dossier/lean-ci/proofs/BehrendRounding.lean.",
