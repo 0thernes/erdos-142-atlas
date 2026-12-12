@@ -1,0 +1,6 @@
+'MeshBarrier.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshBarrier.sub' depends on axioms: [propext, Quot.sound]
+'MeshBarrier.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshBarrier.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshBarrier.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshBarrier.liftThree' depends on axioms: [propext, Classical.choice, Quot.sound]
