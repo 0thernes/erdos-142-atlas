@@ -1,0 +1,254 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Adjacent ratios, persistent gaps and infinite progression-free prefixes},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{1.5em}
+\title[Adjacent ratios and infinite prefixes]{Adjacent ratios, persistent gaps and\\ infinite progression-free prefixes}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05D10, 11B05}
+\keywords{Arithmetic progressions, extremal functions, interval maxima, compactness}
+\begin{document}
+\begin{abstract}
+Write $r_k(N)$ for the maximum size of a $k$-term progression-free subset of an interval of length $N$. An unbounded adjacent ratio is equivalent to the existence of arbitrarily large $L$ for which the additive gap at \emph{every} later length is nearly $r_{k+1}(L)$. We also prove an additive comparison across $d$ adjacent lengths with denominator $d$ and an explicit delay. In the opposite direction, bounded gaps along a subsequence force a single infinite $k$-free set whose prefix counts dominate half the $(k+1)$-free maximum up to a constant. The latter result links two questions in the Erd\H{o}s 142 Atlas. The finite and compactness arguments are verified in Lean. An application to the range $3\le k\le4096$ uses the published upper bound for triples and a formally verified lower construction for long progressions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $I_N=\{0,\ldots,N-1\}$ with $I_0=\varnothing$. For integers $k\ge3$ let $r_k(N)$ be the largest size of a subset of $I_N$ containing no arithmetic progression of length $k$ and positive difference. Put
+\[
+ \Delta_k(N)=r_{k+1}(N)-r_k(N),\qquad
+ A(N)=|A\cap I_N|,\qquad
+ D_k(L)=\inf_{N\ge L}\Delta_k(N).
+\]
+Erd\H{o}s problem 142 asks for an asymptotic formula for $r_k$ \cite{erdos}. We study the relation between changes in the forbidden length and the prefix counts of a \emph{single} infinite set. In particular, the gap at one length need not control the gap at the next. For example $r_3(3)=2$, $r_4(3)=3$ and $r_3(4)=r_4(4)=3$.
+
+\begin{theorem}\label{main}
+For each $k\ge3$ the following assertions are equivalent.
+\begin{enumerate}
+\item[(i)] The ratio $r_{k+1}(L)/r_k(L)$ is unbounded over $L\ge1$.
+\item[(ii)] $\displaystyle\limsup_{L\to\infty}D_k(L)/r_{k+1}(L)=1$.
+\end{enumerate}
+Either assertion implies $\Delta_k(N)\to+\infty$. For at least one fixed $k$ with $3\le k\le4096$ both hold.
+\end{theorem}
+
+\begin{theorem}\label{compact}
+Suppose $\Delta_k(N)\le C$ at arbitrarily large $N$, with $k\ge3$ fixed. There is an infinite $k$-free $A\subseteq\N$ satisfying, simultaneously for all $L,m\ge0$,
+\begin{align}
+ r_{k+1}(L)&\le A(2L)+C,\label{even}\\
+ r_{k+1}(\ceil{m/2})&\le A(m)+C,\qquad
+ r_{k+1}(m)\le 2(A(m)+C).\label{half}
+\end{align}
+In particular $\liminf_{m\to\infty} A(m)/r_k(m)\ge1/2$.
+\end{theorem}
+
+The existential divergence statement is also proved in the contemporary Atlas note \cite{parallel}. Both arguments use a separated pair of intervals from the Opus notes \cite{opus}. We give the ratio equivalence, a comparison with a linear denominator at delayed scales, and the converse implication from small gaps to infinite sets. We make no priority claim. Theorem~\ref{main} does not determine an index or a limit for the adjacent ratio. Theorem~\ref{compact} gives an alternative at \emph{each} index. Neither theorem supplies an asymptotic equivalent for $r_k$.
+
+\section{Preliminaries}
+We take $\N=\{0,1,\ldots\}$ and use natural logarithms unless a base is indicated. An extremizer exists by finiteness. Inclusion of intervals and restriction to the first $k$ terms of a progression give monotonicity of $r_k(N)$ in both arguments. By cutting at $u$ and translating the second piece,
+\begin{equation}\label{add}
+ r_k(u+v)\le r_k(u)+r_k(v),\qquad r_k(bu)\le b r_k(u)\quad(b\in\N).
+\end{equation}
+For positive $N$ we have $1\le r_k(N)\le N$. The set of powers of two is infinite and three-free, since the sum of two distinct powers of two is never a power of two. Thus $r_k(N)\to\infty$ for every $k\ge3$.
+
+\begin{lemma}[Separated intervals]\label{splice}
+For all $M,L\ge0$ and $k\ge3$,
+\[
+ r_{k+1}(M+2L)\ge r_k(M)+r_{k+1}(L).
+\]
+Consequently, for every $N\ge L$,
+\begin{equation}\label{persist}
+ \Delta_k(N)\ge r_{k+1}(L)-r_k(2L)
+             \ge r_{k+1}(L)-2r_k(L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use a $(k+1)$-free extremizer in $I_L$ and a $k$-free one translated to $2L+I_M$. In an increasing $(k+1)$-term progression in their union the second point cannot belong to the right block, since then the last $k$ points would lie there. Thus the first two points lie on the left and their difference is less than $L$. They cannot be followed, even after further steps inside the left block, by a jump across the vacant interval. This leaves an excluded progression on the left.
+
+If $N\ge2L$, put $M=N-2L$ and subtract the upper bound $r_k(N)\le r_k(M)+r_k(2L)$. For $L\le N<2L$, use $r_{k+1}(N)\ge r_{k+1}(L)$ and $r_k(N)\le r_k(2L)$. Apply \eqref{add} once more.
+\end{proof}
+
+The proof also works with $2L-1$ in place of $2L$ when $L\ge1$, as in \cite{parallel}. We keep the even length because it makes the successive dilations exact.
+
+\section{Formal proof of the ratio criterion}
+For $L\ge1$ the choice $N=L$ and Lemma~\ref{splice} give the sandwich
+\begin{equation}\label{sandwich}
+ 1-\frac{2r_k(L)}{r_{k+1}(L)}
+ \ \le\ \frac{D_k(L)}{r_{k+1}(L)}
+ \ \le\ 1-\frac{r_k(L)}{r_{k+1}(L)} .
+\end{equation}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The denominators are positive. Taking a subsequence along which the ratio in (i) tends to infinity proves (ii). Conversely, the upper bound in \eqref{sandwich} forces $r_k(L)/r_{k+1}(L)$ to tend to zero along any sequence attaining (ii). In integer form, (ii) says that for all $t,M\in\N$ there is $L>M$ with
+\begin{equation}\label{t}
+ t\,r_{k+1}(L)\le(t+1)\Delta_k(N)\qquad\text{for every }N\ge L.
+\end{equation}
+For divergence, given $b$ choose $L$ with $r_{k+1}(L)>(2+b)r_k(L)$. Then \eqref{persist} gives $\Delta_k(N)>b$ at every $N\ge L$.
+
+For the existence assertion, suppose $3\le a<K$. An unbounded ratio $r_K/r_a$ forces an unbounded adjacent ratio at one fixed index $a\le k<K$, since
+\[
+ \frac{r_K(N)}{r_a(N)}=\prod_{j=a}^{K-1}\frac{r_{j+1}(N)}{r_j(N)}\qquad(N\ge1).
+\]
+Otherwise a finite product of uniform bounds would bound the left side. To apply this with $a=3$, $K=4097$, use the Kelley--Meka upper estimate \cite{km,bs} and O'Bryant's Corollary 1 \cite{ob}. For some constants $c,C>0$ and all sufficiently large $N$, they give
+\begin{equation}\label{external}
+ r_3(N)\le N e^{-c(\log N)^{1/12}},\qquad
+ r_{4097}(N)\ge N e^{-C(\log N)^{1/13}}.
+\end{equation}
+Indeed $\ceil{\log_2 4097}=13$. Changing the base of the logarithm and absorbing the prefactor into the constant weakens the cited lower estimate. With $x=\log N$ the logarithm of the endpoint ratio is bounded below by
+$x^{1/13}(c x^{1/156}-C)\to+\infty$. The product argument now applies.
+\end{proof}
+
+The explicit range uses a conservative published estimate. Taking Theorem 1.4 of Raghavan's preprint \cite{rag} as an input instead, one may use any fixed exponent strictly between $1/7$ and $1/6$ in the upper estimate for large $N$. The choice $K=65$ then gives an index at most $64$. More generally, if every starting length $a\ge3$ admits a positive exponent in such an upper estimate, choosing $K$ with $1/\ceil{\log_2 K}$ smaller than that exponent gives arbitrarily large indices. These extensions are separate from the application of \eqref{external}.
+
+\section{A comparison across several progression lengths}
+The finite argument admits an additive variant. It requires a longer delay in return for a smaller denominator in the guaranteed gap.
+
+\begin{theorem}\label{chain}
+Let $K=a+d$, $a\ge3$ and $d\ge1$. For every $L\ge1$ there is an index $a\le j<K$ such that
+\begin{equation}\label{chainineq}
+ d\,\Delta_j(N)\ge r_K(L)-r_a(2^d L)
+ \qquad\text{for all }N\ge 2^{K-1-j}L .
+\end{equation}
+If the right side is unbounded above as $L$ varies, some fixed index in this range has $\Delta_j(N)\to+\infty$.
+\end{theorem}
+\begin{proof}
+Set $H_i=2^{K-1-i}L$ for $a\le i<K$. The sum
+\[
+ \sum_{i=a}^{K-1}\bigl(r_{i+1}(H_i)-r_i(2H_i)\bigr)
+ =r_K(L)-r_a(2^d L)
+\]
+telescopes. Choose an index whose summand is at least the mean. By \eqref{persist} that single summand bounds $\Delta_j(N)$ from below throughout the indicated tail. When the right side is unbounded, take witnesses with right side tending to infinity. A single index recurs infinitely often, and each of its bounds holds at all sufficiently large lengths.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+If $r_K(L)/r_a(L)\to\infty$, then for one fixed $a\le j<K$ and every integer $M\ge1$ there is $L\ge M$ such that
+\[
+ M r_K(L)\le (M+1)d\,\Delta_j(N)
+ \qquad (N\ge 2^{K-1-j} L).
+\]
+\end{corollary}
+\begin{proof}
+For each $t\ge1$ choose $L\ge t$ sufficiently large that
+$(t+1)2^d r_a(L)<r_K(L)$. Use \eqref{add} and \eqref{chainineq}, then choose a recurrent index. For any $M$ use an occurrence with $t\ge M$ and $t/(t+1)\ge M/(M+1)$.
+\end{proof}
+
+For $a=3$, $K=4097$, the fraction approaches $1/4094$ of $r_{4097}(L)$. The common-scale argument of \cite{parallel} gives a fraction $2^{-4095}$ starting at $2L$, up to rounding. Our starting length can be as late as $2^{4093}L$. The two bounds answer different questions about the delay. The fixed index in Corollary~\ref{fixed} need not coincide with the one selected in Theorem~\ref{main}.
+
+\section{From small gaps to infinite sets}
+We give a version with an arbitrary step in the forbidden length.
+\begin{theorem}\label{long}
+Fix $k\ge3$, $s\ge1$ and $C\ge0$. If $r_{k+s}(N)\le r_k(N)+C$ at arbitrarily large $N$, then some infinite $k$-free set $A\subseteq\N$ satisfies
+\begin{equation}\label{profile}
+ r_{k+s}\bigl(\ceil{st/(s+1)}\bigr)\le A(t)+C
+ \qquad(t\in\N).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $L>0$ put $h(L)=L+\lfloor (L-1)/s\rfloor$, and put $h(0)=0$. Consider a $(k+s)$-free subset of $I_L$ followed by a $k$-free set starting at $h(L)$. A crossing progression of length $k+s$ needs at least $s+1$ points on the left, since its last $k$ points cannot all be on the right. Its difference is therefore at most $\lfloor (L-1)/s\rfloor$. To cross requires a larger step. Either block alone also excludes this progression.
+
+For each indicated $N$ fix a $k$-free extremizer $B_N$. For $h(L)\le N$ retain all points of $B_N$ at or above $h(L)$ and replace the prefix by an optimal $(k+s)$-free set in $I_L$. The preceding observation gives
+\[
+ r_k(N)-B_N(h(L))+r_{k+s}(L)\le r_{k+s}(N)\le r_k(N)+C .
+\]
+Thus \emph{every} choice of these extremizers satisfies $B_N(h(L))\ge r_{k+s}(L)-C$.
+
+Take a sequence of such $N$ tending to infinity. By successively stabilizing the finitely many bits in each prefix and taking a diagonal subsequence, obtain a set $A$ each of whose finite prefixes agrees with those of arbitrarily late extremizers. A forbidden progression would already occur in one finite prefix. The bound passes to every $h(L)$, and implies infinitude since $r_{k+s}(L)\to\infty$. For $L\ge1$ the condition $h(L)\le t$ is equivalent to $(s+1)L\le st+s$. Its largest nonnegative solution, allowing zero, is $\ceil{st/(s+1)}$. Monotonicity of $A(t)$ finishes the proof.
+\end{proof}
+
+\begin{proposition}[Optimal universal buffer]
+For $L>0$ the buffer $\lfloor(L-1)/s\rfloor$ cannot be decreased if the two admissible blocks are arbitrary.
+\end{proposition}
+\begin{proof}
+Let $0\le b<\lfloor(L-1)/s\rfloor$. Choose $d=b+1$ and $a=L-1-sd\ge0$. Split the progression $a+id$ for $0\le i<k+s$ after its first $s+1$ terms. The first block ends at $L-1$ and the next begins at $L+b$. The blocks have sizes $s+1<k+s$ and $k-1<k$, so both are admissible while their union contains the entire progression. This says nothing about the minimum buffer for specially chosen extremizers.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{compact}]
+Set $s=1$ in \eqref{profile}. This gives \eqref{even} and the first part of \eqref{half}. Apply \eqref{add} to two intervals of length $\ceil{m/2}$ and use $r_k(m)\le r_{k+1}(m)$. Divide by $r_k(m)$ and let $m$ tend to infinity.
+\end{proof}
+
+For $k=3$ this links SP-35 to SP-46 of \cite{opus}. Either the gap between lengths three and four diverges, or an infinite three-free set achieves a lower limit of at least $1/2$ relative to the running maximum. The uniform construction of \cite{prefix} obtains $1/4$ without an assumption. The alternative here leaves the optimal lower limit open. For $s>1$, replacing the cut in \eqref{profile} by a fraction of the value at $t$ requires control of variation in the interval length.
+
+\section{An internal lower estimate}
+For completeness we give a Rankin-type construction sufficient for \eqref{external}. Its loose constants allow the entire lower estimate to be checked independently of the cited construction \cite{ob}. For an integer sequence $f(0),\ldots,f(k-1)$, write $\partial f(i)=f(i+1)-f(i)$ and say that it has degree at most $d$ if $\partial^{d+1}f$ is zero wherever defined. A set is $(k,d)$-free if every such sequence taking its values there is constant.
+
+\begin{lemma}\label{lift}
+Let $2d<k$, $m,M\ge1$, $mM^2\le Q$, and let $E\subseteq I_Q$ be $(k,2d)$-free. Put $B=2^{d+1}M$. There is a $(k,d)$-free $S\subseteq I_{B^m}$ with $2Q|S|\ge M^m|E|$.
+\end{lemma}
+\begin{proof}
+Partition pairs $(v,e)\in I_M^m\times E$ by
+$b=\sum_j v_j^2+Q-e$. There are at most $2Q$ values of $b$, and within a fiber the vector determines $e$. Encode the vectors of a largest fiber as $\sum_{j=0}^{m-1}v_jB^j$. This is injective and gives the size bound.
+
+For a sequence of codes of degree at most $d$, the $(d+1)$st difference of the lowest digit is divisible by $B$. Its absolute value is at most $2^{d+1}(M-1)<B$, by repeated differencing. Subtract that digit and divide by $B$ to continue. Thus every coordinate sequence has degree at most $d$. The sum of their squares has degree at most $2d$ by the difference product rule. After adding $Q-b$ it lies in $E$, hence is constant. If the largest coordinate degree is $u>0$, then $2u<k$ and
+\[
+ \partial^{2u}\Bigl(\sum_j v_j^2\Bigr)(0)
+ =\binom{2u}{u}\sum_j\bigl(\partial^u v_j(0)\bigr)^2>0.
+\]
+Indeed, repeated application of $\partial(fg)(i)=\partial f(i)g(i+1)+f(i)\partial g(i)$ leaves only terms with $u$ differences on each factor, whose top differences are constant. This contradiction proves constancy of the codes.
+\end{proof}
+
+\begin{proposition}\label{rankin}
+For $k>4096$ and $m\ge6$ there is $q$ with
+\[
+ m^{13}\le 3^{12}q,\qquad 2^q\le 2^{50000m}\,r_k(2^q).
+\]
+For each $n\ge1$ with $3^{12}\log n\le m^{13}\log 2$ we also have
+\begin{equation}\label{all}
+ n\le 2^{50000m+1}r_k(n).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Start with $E=\{0\}$ in $I_{2^{3m}}$ and degree $4096$. Given exponent $q\ge3m$ and degree $2d$, set $Q=2^q$ and $M=2^{\lfloor q/3\rfloor}$. Since $m\le2^m$, the box satisfies $mM^2\le Q$. Lemma~\ref{lift} halves the degree and changes the exponent to $q'=m(d+1+\lfloor q/3\rfloor)$, with $q'\ge3m$ and $3q'\ge mq$. The reciprocal density grows by a factor at most $2^{1+(d+1)m}\le2^{4100m}$. After twelve steps the degree is one and the loss in bits is at most $(3+12\cdot4100)m=49203m$. A positive-difference progression is a nonconstant degree-one sequence.
+
+For $N=2^q\ge n$ use $b=\lfloor N/n\rfloor+1$, so $N\le bn\le 2N$. Then $r_k(N)\le b r_k(n)$ and \eqref{all} follows by cancellation. Finally let $x=(\log n)^{1/13}\ge1$, $D=(3^{12}/\log2)^{1/13}$ and $m=\ceil{Dx}+6\le(D+7)x$. This yields the lower estimate in \eqref{external} with $C=(50000(D+7)+1)\log 2$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The accompanying \code{PersistentGap.lean} imports Mathlib at revision \code{56a00585} using Lean 4.35.0. It defines \code{Splice.r} by an attained maximum over finite subsets, and proves its agreement with Mathlib's \code{rothNumberNat} at $k=3$. We list the exact scope of the principal declarations.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\linewidth}p{0.51\linewidth}@{}}
+\toprule
+Declaration & Content\\
+\midrule
+\code{Splice.tail\_iff} & Integer formulation \eqref{t} equivalent to unbounded ratio.\\
+\code{Splice.telescope} & All starting scales and the full delayed tail in \eqref{chainineq}.\\
+\code{Splice.fixed\_scale\_bound} & Corollary~\ref{fixed} assuming endpoint separation.\\
+\code{Splice.sharp\_buffer} & Counterexamples to every shorter universal buffer.\\
+\code{Splice.long\_infinite} & The simultaneous prefix bounds in \eqref{profile}.\\
+\code{Rankin.lift}, \code{Rankin.growth} & Degree reduction, counting and iteration.\\
+\code{Rankin.at\_length}, \code{Rankin.lower} & Finite bound \eqref{all} and eventual real estimate.\\
+\code{Rankin.sp35} & Application with only the upper bound of \eqref{external} as an explicit hypothesis.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The compactness proof uses the hyperfilter on $\N$ to select membership bits. Every finite collection of these bits agrees simultaneously with some arbitrarily late extremizer. The formal statements use integer comparisons to avoid division at zero. The real limsup and liminf reformulations follow on paper. The standalone proof checks the long-progression estimate internally. It treats the Kelley--Meka upper estimate as an input. The axiom audit of a theorem with a hypothesis does not verify that hypothesis.
+
+A separate Python calculation enumerates all $2^{16}$ subsets for each forbidden length from 3 to 9 and recovers every smaller interval maximum by restriction of the search domain. It tests all optimal prefixes in the stated range. The short-buffer cases include actual failures. None of the small telescoping examples has a positive right side, so those finite examples alone provide no evidence for divergence. The universal proofs are independent of the enumeration.
+
+\paragraph{Provenance.}
+The related Atlas and Dossier arguments \cite{parallel,future} overlap with the persistence inequality and \eqref{sandwich}. We include the details so that the delayed comparison and prefix theorem can be read and checked independently. Codex assisted in the derivations, formal proofs, computations and preparation of the text. No independent refereeing or priority determination is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{bs} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, Essential Number Theory \textbf{2} (2023), 15--44. \href{https://arxiv.org/pdf/2302.07211}{Theorem 1}.
+\bibitem{opus} A. S. Donahue, \emph{Erd\H{o}s 142 Atlas}, Opus research dossier, note 91, SP-06, SP-35 and SP-46. \href{https://github.com/0thernes/erdos-142-atlas/tree/e125261626455c624dd54e1fdab3437572468870/research_notes}{Research notes at e1252616}.
+\bibitem{parallel} A. S. Donahue, \emph{Persistent additive gaps between adjacent progression-free maxima}, \href{https://github.com/0thernes/erdos-142-atlas/tree/0193512c37fcec488dbc039f4a2a2f20c35797b9/lab/adjacent_persistence}{Atlas, revision 0193512c} (2026).
+\bibitem{prefix} A. S. Donahue, \emph{Prescribed prefix counts in infinite sets without three-term progressions}, \href{https://github.com/0thernes/erdos-142-atlas/tree/e125261626455c624dd54e1fdab3437572468870/lab/prefix_profiles}{Atlas, revision e1252616} (2026).
+\bibitem{future} A. S. Donahue, \emph{The least future gap between adjacent progression-free maxima}, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/4f970d437f958778b02d3eefa665bd441f723370/lab/profile_supplement}{Frontier Dossier, revision 4f970d43} (2026).
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H{o}s Problems}, \href{https://www.erdosproblems.com/142}{Problem 142}.
+\bibitem{km} Z. Kelley and R. Meka, \emph{Strong bounds for 3-progressions}, \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537} (2023).
+\bibitem{ob} K. O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions}, Electron. J. Combin. \textbf{18} (2011), P59. \href{https://arxiv.org/pdf/0811.3057}{Corollary 1}.
+\bibitem{rag} R. Raghavan, \emph{Improved bounds for 3-progressions}, \href{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3} (2026), Theorem 1.4.
+\end{thebibliography}
+\end{document}

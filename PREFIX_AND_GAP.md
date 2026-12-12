@@ -1,5 +1,7 @@
 # Two questions about progression-free sets
 
+**SP-35 verification update.** The [two analytic inputs and final Lean wrappers](https://github.com/0thernes/erdos-142-frontier-dossier/tree/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km) are now checked. The [prefix alternative and sharp buffer](lab/persistent_gap/README.md) give a conditional half bound for SP-46. The original five-module study below retains its explicit hypotheses.
+
 [Atlas](https://github.com/0thernes/erdos-142-atlas) · [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) · [Roadmap audit, topics 8–28](lab/prefix_profiles/campaign.md) · [Source history](CHANGELOG.md)
 
 Write $r_k(N)$ for the largest size of a subset of $\{0,\ldots,N-1\}$ containing no nonconstant arithmetic progression of length $k$. [Erdős #142](https://www.erdosproblems.com/142) asks for an asymptotic formula. **That problem remains open.** These two studies address different choices of what to hold fixed.
