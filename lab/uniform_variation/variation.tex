@@ -1,5 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage[margin=1.08in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -24,12 +24,13 @@ Partition an interval of $n$ integers into $h$ arithmetic progressions and
 take any maximum subset avoiding nonconstant $k$-term progressions.
 For a prime $p\le k$ and $h\le p^s$, the total variation between the
 cell distributions of the extremizer and the interval is at most $(s+2)/p$.
-There are no exceptional values of $n$. For $2\le H=o(\sqrt{k})$
+There are no exceptional values of $n$. For $2\le H=o(k/\log k)$
 the largest possible distance over partitions into at most $H$ cells
-is asymptotic to $1/k$.
+is asymptotic to $1/k$. We obtain the upper bound by combining
+several reciprocal prime spacings.
 The underlying density comparison also shows that a fixed relative density
 loss requires separation exponential in $k\log k$ between the two lengths,
-uniformly in the starting length. We prove the finite inequalities and a
+uniformly in the starting length. We prove the finite comparison inequalities and a
 two-cell lower example in Lean 4.
 \end{abstract}
 \maketitle
@@ -249,6 +250,125 @@ Now let $\epsilon$ decrease to zero. The two-cell example in
 Theorem~\ref{tv} gives $kV_k(H)\ge1$.
 \end{proof}
 
+\section{A finer comparison from several primes}
+
+The two-prime argument pays for a single spacing of reciprocal primes.
+By reserving room for exchanges at several spacings we can cover a larger
+range of cell counts.
+
+\begin{theorem}\label{strong}
+For every integer-valued function $H=H(k)\ge2$ with $H=o(k/\log k)$,
+\[
+ \lim_{k\to\infty} k V_k(H)=1.
+\]
+\end{theorem}
+
+Let $q\le k$ be prime and $P$ a positive integer. Call a sum of integers
+$P/p$ a coin sum if each $p$ is a prime divisor of $P$ in $[q,k]$.
+Repetition and the empty sum are allowed. For nonnegative integers
+$A,B$ write $G(A,B)$ if, for all integers $n\ge1$ and $T\ge An$,
+some coin sum $L$ satisfies
+\[
+ Ln\le T\le Ln+Bn.
+\]
+In units of the interval length, $A/P$ is the threshold above which
+we can approximate from below with error at most $B/P$.
+
+\begin{lemma}\label{refine}
+If $c>0$ is a coin, then $G(0,c)$ holds. If $G(A,B)$ holds and
+$c,c+E$ are coins with $E>0$, then $G(A+Jc,E)$ holds for any
+nonnegative integer $J$ with $JE\ge B$.
+\end{lemma}
+\begin{proof}
+For the first assertion take $L=c\floor{T/(cn)}$.
+For the second, approximate $T-Jcn$ using the old grid and let $R$
+be the remainder, so $0\le R\le Bn$. Put $j=\floor{R/(En)}\le J$.
+Add $J-j$ copies of $c$ and $j$ copies of $c+E$ to the old sum.
+The final remainder is $R-jEn<En$.
+\end{proof}
+
+\begin{lemma}\label{multiple}
+Suppose $G(A,E)$ holds and $F$ is a nonnegative integer with
+$qE\le F$ and $qA+P\le(q-1)F$. For all $m\ge0$, $n\ge1$ integral,
+\begin{equation}\label{mc}
+ (q-1) P n f(m)\le (q P m+F n) f(n).
+\end{equation}
+In particular any partition into $h$ progressions satisfies
+\begin{equation}\label{mtv}
+ \TV(w,u)\le\frac{P+hF}{(q-1)P}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $Pm\ge An$, use $T=Pm+En$ to obtain $Pm\le Ln\le Pm+En$.
+For each prime used, the interpolated bound in Lemma~\ref{mesh}
+gives $f(n/p)\le f(n)/(p-1)\le q f(n)/((q-1)p)$.
+Sum over the coins. Monotonicity and subadditivity of the interpolant give
+\[
+ (q-1)P n f(m)\le(q-1)P n f(Ln/P)\le qLn f(n).
+\]
+Now use $qE\le F$. If $Pm<An$, apply \eqref{basic} with $p=q$, $d=2$
+and multiply through by $P$. The needed comparison follows from
+\[
+ q^2 Pm+P(n-1)
+ \le (q-1)qPm+(qA+P)n
+ \le (q-1)(qPm+Fn).
+\]
+Finally \eqref{mc} gives $(q-1)P(w_i-u_i)_+\le P u_i+F$.
+Summing proves \eqref{mtv}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{strong}]
+Fix $0<\epsilon<1/2$ and put $a=1-\epsilon$. The set $S$ of primes
+in $[ak,k]$ has $s\sim\epsilon k/\log k$ elements by the prime number
+theorem \cite{PNT}. Take $k$ large enough that $s\ge2$, $q=\min S$ and
+$P=k\prod_{p\in S}p$. We will show that $G(A,E)$ holds for some
+\[
+ A/P=O_\epsilon(\log k/k),\qquad E/P=O_\epsilon(\log k/k^2).
+\]
+
+Put $M=\floor{\log_2 k}$. List in decreasing order the indices
+$b_1>\cdots>b_r$ in $\{0,\ldots,M\}$ for which some positive
+difference of elements of $S$ belongs to $[2^{b_i},2^{b_i+1})$.
+Set $b_0=M+1$ and $u=M+1-r$. Then
+\begin{equation}\label{missing}
+ s\le 2^r,\qquad 2^u\le 2k/s=O_\epsilon(\log k).
+\end{equation}
+Indeed, for any finite nonempty set of integers with $r$ occupied
+difference ranges its size is at most $2^r$. For $r=0$ it is a singleton.
+Otherwise split at the midpoint of its extreme elements. Each part has
+diameter at most half the original diameter, hence loses the highest
+occupied range and gains none. Induction proves the assertion.
+
+Start with the coin $P/p_0$ for any $p_0\in S$, and put $\delta_0=1/p_0$.
+For each $i\ge1$ choose primes $p_i>p'_i$ realizing range $b_i$ and put
+$\delta_i=1/p'_i-1/p_i$. Then
+\[
+ \frac{2^{b_i}}{k^2}\le\delta_i<\frac{2^{b_i+1}}{a^2 k^2}.
+\]
+The upper bound also holds for $i=0$. Apply Lemma~\ref{refine}
+successively with $c=P/p_i$, $E_i=P\delta_i$ and
+$J_i=\ceil{\delta_{i-1}/\delta_i}$. For $g_i=b_{i-1}-b_i-1$,
+we have $\sum_i g_i=u-b_r\le u$. By expanding the product of
+$1+(2^{g_i}-1)$ we obtain $\sum_i(2^{g_i}-1)\le 2^u-1$. Thus
+\[
+ \sum_{i=1}^r J_i \le r+\frac{4}{a^2}\sum_{i=1}^r 2^{g_i}
+ \le r+\frac{4}{a^2}(r+2^u-1)=O_\epsilon(\log k).
+\]
+The resulting threshold is $A/P=\sum_i J_i/p_i$.
+The final error is $E/P=\delta_r$ with $b_r\le u$.
+These give both claimed estimates by \eqref{missing}.
+
+Choose $F=\max\{qE,\ceil{(qA+P)/(q-1)}\}$. Since $P\ge k$,
+$F/P=O_\epsilon(\log k/k)$, so $HF/P=o(1)$.
+Equation~\eqref{mtv} now gives $\limsup k V_k(H)\le 1/a$.
+Let $\epsilon$ decrease to zero and apply the lower example in
+Theorem~\ref{tv}.
+\end{proof}
+
+This proof uses only the prime number theorem for the supply of primes.
+The two-prime estimate \eqref{sharptv} remains useful when one wants a
+bound stated in terms of just one explicit pair.
+
 \section{Consequences as the forbidden length grows}
 In this section $p=p(k)$ is the largest prime at most $k$. The prime
 number theorem \cite{PNT} gives $p/k\to1$. All logarithms are natural.
@@ -312,6 +432,9 @@ Declaration in \texttt{IntervalGrowth} & Verified statement\\
 \texttt{massCap}, \texttt{cellsCap} & Progression restriction and the sum in \eqref{cells}\\
 \texttt{variation} & Positive excess in \eqref{main}, scaled by $n f(n)$\\
 \texttt{pairControl}, \texttt{sharpVariation} & All-length bounds \eqref{pair} and \eqref{sharptv}\\
+\texttt{gridStart}, \texttt{gridStep} & The exchanges in Lemma~\ref{refine}\\
+\texttt{coinCost}, \texttt{meshControl} & The multi-prime bound \eqref{mc}\\
+\texttt{meshVariation} & The excess bound underlying \eqref{mtv}\\
 \texttt{diagonalSize}, \texttt{variationWitness} & The two-cell example\\
 \bottomrule
 \end{tabular}
@@ -321,9 +444,9 @@ The file includes the needed portions of the parallel proof in \cite{Mesh}.
 The lemmas \texttt{capBridge} and \texttt{primeBridge} connect its
 Boolean sets and prime convention to the predicates used here.
 The formal cell theorem accepts any list of progressions whose lengths sum
-to $n$ and whose counts sum to $f(n)$ for a free predicate. Disjoint
-partitions with an extremizer give these totals by counting. The last
-normalization, the deduction of \eqref{fine}, the prime selection argument
+to $n$. For the distance interpretation we use a disjoint partition
+and an extremizer, so the counts sum to $f(n)$. The last
+normalization, the deduction of \eqref{fine}, the dyadic counting and prime selection arguments
 and the real limiting statements are written arguments. The kernel uses propositional
 extensionality, classical choice and quotient soundness. No empirical
 test is a proof premise.
@@ -336,13 +459,14 @@ $h$-cell partition precisely when $c(U)+c(U^c)\le h\le n$, since
 one can split off endpoints. Maximizing the mass difference over these
 unions checks all cell counts. This method covers 606,126,433
 extremizer--partition pairs. Direct enumeration through $n=8$ checks
-the reduction on 73,747 pairs.
+the reduction on 73,747 pairs. Six explicit grids give an additional
+2,910 exact integer tests of the exchange procedure.
 
 \paragraph{Reproduction.}
 Run \texttt{lean -j1 UniformVariation.lean}. The intrinsic Software
 Heritage content identifier for the source is
 \begin{center}
-\small\texttt{swh:1:cnt:88504b47ac79ec5b8a20f33a36d729613ad1f600}.
+\small\texttt{swh:1:cnt:a13cc59c1b5841a72d8459571085923972907238}.
 \end{center}
 It identifies the file independently of archive availability. AI agents
 developed the argument, formalization and manuscript under the author's

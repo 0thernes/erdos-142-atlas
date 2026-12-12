@@ -934,7 +934,7 @@ lab/uniform_prefix/Obstruction.lean	-	-	no	12	0	0	no	no
 lab/uniform_prefix/Sharp.lean	-	-	no	6	0	0	no	no
 lab/uniform_prefix/Tracking.lean	-	-	no	6	0	0	no	no
 lab/uniform_prefix/UniformPrefix.lean	-	-	no	3	0	0	no	no
-lab/uniform_variation/UniformVariation.lean	-	-	no	85	0	0	no	no
+lab/uniform_variation/UniformVariation.lean	-	-	no	92	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no
 opus-dossier/lean/Opus142Bridge.lean	-	-	yes	16	0	0	no	no
 opus-dossier/lean/Opus142Vacuity.lean	-	-	yes	12	0	0	no	no

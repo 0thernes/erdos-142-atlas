@@ -16,3 +16,8 @@
 'IntervalGrowth.primeBridge' depends on axioms: [propext]
 'IntervalGrowth.sharpVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalGrowth.pairControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalGrowth.gridStart' depends on axioms: [propext, Quot.sound]
+'IntervalGrowth.gridStep' depends on axioms: [propext, Quot.sound]
+'IntervalGrowth.coinCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalGrowth.meshControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalGrowth.meshVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
