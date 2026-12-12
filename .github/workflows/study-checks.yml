@@ -1,0 +1,27 @@
+name: Prefix and gap evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'lab/prefix_profiles/**'
+      - 'lab/adjacent_persistence/**'
+      - 'PREFIX_AND_GAP.md'
+      - 'scripts/check_prefix_and_gap.py'
+      - '.github/workflows/study-checks.yml'
+permissions:
+  contents: read
+jobs:
+  finite:
+    name: Finite enumeration, source hashes and guide links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/check_prefix_and_gap.py
