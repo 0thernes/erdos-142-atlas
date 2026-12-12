@@ -820,6 +820,10 @@ lab/prefix_profiles/Sharp.lean	-	-	yes	5	0	0	no	no
 lab/prefix_profiles/Shifts.lean	-	-	no	9	0	0	no	no
 lab/prefix_profiles/Thin.lean	-	-	no	3	0	0	no	no
 lab/prefix_profiles/Uniform.lean	-	-	no	24	0	0	no	no
+lab/profile_supplement/CommonGap.lean	-	-	no	2	0	0	no	no
+lab/profile_supplement/Frequency.lean	-	-	no	5	0	0	no	no
+lab/profile_supplement/Future.lean	-	-	no	10	0	0	no	no
+lab/profile_supplement/Representation.lean	-	-	no	5	0	0	no	no
 lab/remark67/FourSite.lean	-	-	yes	9	0	0	no	no
 lab/remark67/Hinge.lean	-	-	yes	8	0	0	no	no
 lab/remark67/Seam.lean	-	-	yes	11	0	0	no	no

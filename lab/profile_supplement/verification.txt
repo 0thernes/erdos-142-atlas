@@ -1,0 +1,32 @@
+Passed 855 future transfers through 18 sites for five adjacent pairs.
+Passed 21044 schedule and terminal-interval checks.
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Pass Windows.lean f11427172291642258c5d22904217d4396ee8a2dd8b335a0aec8f804704b3deb
+Pass Gap.lean 7959596fff6760a2b265482c6967f138a6e00a7bbb78d36aa6997c6bf8e9fbf4
+Pass Fusion.lean bf7032850f7a37bb5a18c27e77aa93718f047ffb8ebbe7abc70b058364bcc61f
+Pass Profile.lean 39c659e5da7f198cc3379c12c0b74fb92836ad03c556796b70bd7154222c08cd
+Pass Transition.lean 4fb216ffcf99ead56f6d445d7c63e5a29b19d51f8a4d8854e1d386100a87afa2
+Pass Drift.lean d4dcfb9f54567f861f0586e3311d0b59b5519f2e3b78dc47d9f05260044072f6
+Pass Mass.lean 7e8040bd7e2d8dfc0f1a01b4717e40cb588bad96aece0bd6f6fb889d29bcea32
+Pass Representation.lean 7a3c49b162e346b752ca5488905d4f57aa760fb6b19f93a1ef2733e6bb544e50
+Pass Future.lean d32085a0dbc42b8bf842ba8749c4f269bf173f77df17283ec26d2020a3c2b8ae
+Pass CommonGap.lean ad38e7c27ccc4a75a30865a66d5a15e8da279db556ed684892e49d5412209c5d
+Pass Frequency.lean 5be785cab07e89db1ba491d9864525f3f37e3a5c8dce55d88a193545d6f795a2
+'Adjacent.transfer_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.common_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileBridge.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.all_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureGap.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileFrequency.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileFrequency.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileFrequency.normalized' depends on axioms: [propext, Quot.sound]
+'ProfileFrequency.rational_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed all 11 modules.
