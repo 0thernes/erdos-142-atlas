@@ -1,0 +1,4 @@
+id	class	zone	finding	evidence	next	status	label
+IL13A	gap	Relaxations	L₂(H₃(17)) = 8. The optimal moment face is the simplex on 43 Boolean eight-sets. Maximal primal and dual ranks are 43 and 109 in dimension 154.	lab/interval_l2_13/interval.tex §2 and lab/interval_l2_13/replay.py	Check analogous faces at larger sizes.	fixed	computer-assisted
+IL13B	gap	Relaxations	For every positive N, L₂^{loc+}(H₃(N)) ≥ 384N/2687. A translated-square decomposition proves positivity at 1/7, then a rational perturbation improves the density.	lab/interval_l2_13/interval.tex §3 and lab/interval_l2_13/verify_perturbation.py	Formalize the all-N affine reduction.	fixed	computer-assisted
+IL13C	problem	Relaxations	The limiting ordinary order-two density lies between 384/2687 and 0.27624251, with strict upper bound. Its exact value is open.	lab/interval_l2_13/interval.tex §4 and lab/interval_l2_13/upper.json	Close the gap and formalize affine averaging.	open	computer-assisted

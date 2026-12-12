@@ -26946,6 +26946,7 @@
       "conditions": "unspecified",
       "proof_status": "computer-assisted",
       "evidence": [
+        "Angle 13 (computer-assisted), equality and optimal face at 17: lab/interval_l2_13/verify_faces.py",
         "HB14B4",
         "OEIS A003002",
         "lab/hierarchy_boundaries/receipts/c11_asm_hierarchy_receipt.txt",
@@ -28339,6 +28340,7 @@
       "proof_status": "proof-checked",
       "evidence": [
         "AG27B4",
+        "Angle 13 (computer-assisted), improved interval bounds: lab/interval_l2_13/interval.tex",
         "HB14B2",
         "MS23B2",
         "lab/ag27_spectral_sos/receipts/six_kernel_ag27_receipt.txt",
