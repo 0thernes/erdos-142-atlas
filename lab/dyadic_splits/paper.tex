@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{19,51,73}
+\definecolor{accent}{RGB}{1,98,99}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Dyadic sampling and sharp bounds for interval splits in progression-free sets},
+pdfauthor={Alexander Stephen Donahue},pdfsubject={Additive combinatorics, Erd\H{o}s problem 142}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\gap}{\mathcal L}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\rv}{r_k}
+\newcommand{\src}[1]{\texttt{#1}}
+\newcommand{\atlas}{\url{https://github.com/0thernes/erdos-142-atlas}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks
+\title{\vspace{-1cm}\color{ink}\bfseries Dyadic sampling and sharp bounds for\\ interval splits in progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad$\cdot$\quad\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{\small 12 December 2026\quad$\cdot$\quad Version 1.0.0\quad$\cdot$\quad
+\href{https://doi.org/10.5281/zenodo.25120419}{doi:10.5281/zenodo.25120419}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ be the largest size of a $k$-term progression-free subset of
+an interval of length $n$, with $k\ge3$. We compare the sum of the two
+separate maxima at a cut with the maximum on the entire interval.
+On each dyadic scale take the largest relative excess over all lengths
+and all cuts. Over any consecutive block of scales the sum of these
+maxima lies between the logarithmic density drop $\Delta$ and
+$8+14\Delta$. The finite estimate underlying this comparison has two
+independently optimal coefficients for monotone subadditive functions.
+We also prove that one-sided control of three consecutive values at
+powers of two is equivalent to uniform asymptotic additivity at every
+cut. A mixed version detects simultaneous regularity and accuracy of
+lower and upper certificates. Lean verifies the results for the actual
+extremal function. The pointwise test and the asymptotic formula in
+Erd\H{o}s problem 142 remain open.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11B25, 11B30. Secondary 05D05, 03B35.\\
+\textbf{Keywords.} Arithmetic progression, extremal set, subadditivity,
+dyadic sampling, formal proof.
+
+\section{Introduction}
+Fix an integer $k\ge3$. We use the integer interval $[0,n)$, and
+exclude progressions $a,a+d,\ldots,a+(k-1)d$ with $d>0$.
+Translation gives the usual convention on $[1,n]$. Write $r=\rv$ and
+$r(0)=0$. Erd\H{o}s problem 142 asks for an asymptotic formula for
+$r(n)$ \cite{ep}. Even the question of whether $r(2n)/r(n)$ tends to
+two is a useful test of what is known about local variation.
+
+An interval cut lets one optimize the pieces separately. The excess
+$r(x)+r(y)-r(x+y)$ measures the price of imposing the cross-cut
+constraints again. This statistic can be positive even when one dyadic
+doubling is exact. For example $r_3(8)=4$ and $r_3(16)=8$, whereas
+$r_3(5)+r_3(5)-r_3(10)=3$. A bound based on the current doubling
+alone would miss this loss.
+
+For $j\ge0$ put $F_j=r(2^j)$, and define
+\begin{equation}\label{eq:notation}
+ D_j=2F_j-F_{j+1},\qquad E_j=\sum_{i<j}D_i,\qquad
+ d_j=D_j/F_j,\qquad e_j=E_j/F_j .
+\end{equation}
+All logarithms are natural. Define the maximum relative excess
+\[
+ \gap_j=\max_{\substack{x,y\in\N_0\\2^j\le x+y\le 2^{j+1}}}
+ \left(\frac{r(x)+r(y)}{r(x+y)}-1\right),
+ \qquad
+ \Delta(a,H)=\log\frac{2^H F_a}{F_{a+H}}.
+\]
+The endpoints of two consecutive shells overlap. Each maximum is
+attained, and each summand is nonnegative.
+
+\begin{theorem}[Total loss over all cuts]\label{th:moment}
+For every $a,H\ge0$ and $\Delta=\Delta(a,H)$,
+\begin{equation}\label{eq:sum}
+ \Delta\le\sum_{j=a}^{a+H-1}\gap_j
+ \le 4(e_a-e_{a+H})+14\Delta\le 8+14\Delta.
+\end{equation}
+If $H\ge1$ and $\varepsilon>0$, the number of indices in this block
+with even one cut of relative excess at least $\varepsilon$ is at most
+\begin{equation}\label{eq:bad}
+ \frac{8+14\bigl(\log 2+4\sqrt{(H-1)\log 2}\bigr)}{\varepsilon}.
+\end{equation}
+\end{theorem}
+
+The bound is uniform in the initial scale. Thus for fixed tolerance
+the proportion of exceptional scales tends to zero even in translated
+blocks. This does not exclude arbitrarily late individual exceptions.
+
+\begin{theorem}[Sampling at powers of two]\label{th:ray}
+The following conditions are equivalent for each fixed $k\ge3$.
+\begin{enumerate}
+\item[(i)] $\displaystyle\limsup_{j\to\infty}F_j F_{j+2}/F_{j+1}^2\le1$.
+\item[(ii)] $F_{j+1}/F_j\to2$.
+\item[(iii)] $\gap_j\to0$, equivalently
+$\displaystyle\max_{0\le x\le n}(r(x)+r(n-x))/r(n)\to1$.
+\item[(iv)] $r(2n)/r(n)\to2$ as $n$ runs through all positive integers.
+\item[(v)] $\displaystyle\limsup_{n\to\infty}r(n)r(4n)/r(2n)^2\le1$.
+\end{enumerate}
+For any specified integer $m\ge2$ these are also equivalent to
+$r(mn)/r(n)\to m$.
+\end{theorem}
+
+\begin{theorem}[Lower and upper certificates]\label{th:mixed}
+Let $w_j,U_j$ be any integers with $0<w_j\le F_j\le U_j$. Then
+\[
+ \limsup_{j\to\infty}\frac{U_jU_{j+2}}{w_{j+1}^2}\le1
+ \quad\Longleftrightarrow\quad
+ \gap_j\longrightarrow0\quad\text{and}\quad U_j/w_j\longrightarrow1.
+\]
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+The Angle 28 study \cite{ramp} treats the three-scale test at every
+starting length. The companion manuscript \cite{osc} studies
+oscillation of density within a shell. It develops the accumulated
+deficits, their recurrence and a comparison with linear interpolation.
+We use its recurrence explicitly. Another contemporaneous study
+\cite{dist} tests the discrepancy of near extremizers on arithmetic
+segments. Here the maximum concerns the cost
+of a cut, with no lower bound on either part. We prove a sharp finite
+comparison for this statistic and a criterion using only one sequence
+of starting lengths. The latter corrects an overly restrictive
+recommendation in the Angle 28 handoff for interval maxima. No claim of
+priority is made.
+
+\section{Preliminaries and a sharp finite comparison}
+In this section let $f\colon\N_0\to\N_0$ satisfy $f(0)=0$ and
+$f(x+y)\le f(x)+f(y)$. Define $F,D,E$ by \eqref{eq:notation} using $f$.
+Then $D_j\ge0$. No division is needed in the following argument.
+
+\begin{lemma}[Complementary pieces]\label{lem:comp}
+Suppose $M=2^j$. For nonnegative integers $u,v,w$ one has
+\begin{align*}
+ u+v=M&\ \Longrightarrow\ f(u)+f(v)\le F_j+E_j,\\
+ u+v+w=M&\ \Longrightarrow\ f(u)+f(v)+f(w)\le F_j+2E_j .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Both statements are equalities at $M=1$. For a pair summing to $2M$,
+assume $u\le M$. Write the other part as $M+(M-u)$, use
+subadditivity and apply the first induction hypothesis. This gives
+$2F_j+E_j=F_{j+1}+E_{j+1}$.
+
+For three pieces summing to $2M$, if a piece has length at least $M$,
+split off $M$ and apply the second induction hypothesis to the three
+remaining lengths. Otherwise the first and last pieces have length
+less than $M$. The middle piece is $(M-u)+(M-w)$, so two applications
+of the pair estimate suffice. Both arguments give at most $2F_j+2E_j$,
+which is at most $F_{j+1}+2E_{j+1}$.
+\end{proof}
+
+\begin{theorem}[Sharp finite bound]\label{th:triangle}
+Whenever $x+y\le2^{j+1}$,
+\begin{equation}\label{eq:triangle}
+ 0\le f(x)+f(y)-f(x+y)\le 2E_j+D_j.
+\end{equation}
+Neither coefficient on the right can be reduced, even for
+nondecreasing $f$ with $f(1)=1$.
+\end{theorem}
+\begin{proof}
+Let $M=2^j$. When $x,y\le M$, apply Lemma~\ref{lem:comp} to
+$(x,M-x)$ and $(y,M-y)$. Subadditivity gives
+\[
+ F_{j+1}\le f(x+y)+f(M-x)+f(M-y).
+\]
+Combining the three inequalities gives \eqref{eq:triangle}.
+If $x\ge M$, write $x=M+u$ and $z=2M-x-y$. Then $u+y+z=M$.
+The triple estimate gives
+\[
+ f(x)+f(y)+f(z)\le 2F_j+2E_j,
+ \qquad F_{j+1}\le f(x+y)+f(z).
+\]
+Subtract and use symmetry for $y\ge M$.
+
+For sharpness take
+\[
+ f(n)=n-\left\lfloor n/6\right\rfloor
+          -\left\lfloor(n+2)/6\right\rfloor.
+\]
+The two floors jump at distinct residues, so $f$ is nondecreasing.
+Their sum is superadditive. Indeed it equals
+$2\lfloor n/6\rfloor+\mathbf 1_{\{n\bmod6\ge4\}}$.
+Without a carry at most one indicator can be one, and with a carry
+the extra two units cover both indicators. Thus $f$ is subadditive.
+Its first four dyadic values are $1,2,3,6$. At $j=2$ the pair $(3,3)$
+has excess $2$ with $(E_j,D_j)=(1,0)$. At $j=1$ the pair $(2,2)$
+has excess $1$ with $(E_j,D_j)=(0,1)$.
+\end{proof}
+
+These witnesses concern the general class of functions. They do not
+prove optimality for the progression-free maxima, or optimality of
+$8$ and $14$ in Theorem~\ref{th:moment}.
+
+\section{Proof of the block estimate}
+We return to $r=\rv$. Inclusion and restriction to the two parts prove
+monotonicity and subadditivity. Singletons give positivity on positive
+lengths. We record a product estimate to make the uniformity in $a$
+explicit.
+
+\begin{lemma}[Separated digits]\label{lem:prod}
+For $m,n\ge1$ and $b\ge2m-1$ one has $r(m)r(n)\le r(bn)$.
+In particular $2r(n)\le r(4n)$.
+\end{lemma}
+\begin{proof}
+Take extremizers $A\subset[0,m)$ and $B\subset[0,n)$ and form
+$A+bB$. Digit representations are unique. Each second difference of
+three consecutive low digits along a progression is divisible by $b$,
+and its absolute value is at most $2m-2<b$. Thus it vanishes.
+Both coordinate sequences are progressions, possibly decreasing.
+Reversing a decreasing sequence shows that both are constant by
+freeness, a contradiction for a nonconstant progression.
+Take $m=2$, $b=4$ for the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:moment}]
+By Theorem~\ref{th:triangle} and monotonicity, and by taking the
+midpoint split at total length $2^{j+1}$ for the lower bound,
+\begin{equation}\label{eq:sandwich}
+ \log\frac{2F_j}{F_{j+1}}\le
+ \frac{2F_j}{F_{j+1}}-1\le\gap_j\le 2e_j+d_j .
+\end{equation}
+We give the recurrence argument from \cite{osc} to fix its normalization.
+First $0\le E_j\le2F_j$. The cases $j=0,1$ follow from monotonicity.
+For the step by two, Lemma~\ref{lem:prod} gives
+\[
+ E_{j+2}=E_j+2F_j+F_{j+1}-F_{j+2}
+ \le6F_j-F_{j+2}\le2F_{j+2}.
+\]
+Since $F_{j+1}=(2-d_j)F_j$, it follows that
+\[
+ 2e_{j+1}=e_j+d_j(1+e_{j+1})\le e_j+3d_j .
+\]
+Rearranging yields $2e_j+d_j\le4(e_j-e_{j+1})+7d_j$.
+Use $d_j\le2\log(2F_j/F_{j+1})$, which follows from
+$1-u\le-\log u$. Summation in \eqref{eq:sandwich} proves
+\eqref{eq:sum} with the stated endpoint correction.
+
+For $H\ge1$ take $m=2^{H-1}$, $b=2^H$, $n=2^a$ in
+Lemma~\ref{lem:prod}. The three-term construction \cite{behrend}
+applies for every $k\ge3$, and Mathlib's explicit form \cite{mathlib}
+gives $r(m)\ge m\exp(-4\sqrt{\log m})$. Hence
+\[
+ \Delta(a,H)\le\log\frac{2^H}{r(2^{H-1})}
+ \le\log 2+4\sqrt{(H-1)\log 2}.
+\]
+Each exceptional index contributes at least $\varepsilon$ to the
+sum in \eqref{eq:sum}. This proves \eqref{eq:bad}.
+\end{proof}
+
+\section{Proofs of the sampling criteria}
+\begin{proof}[Proof of Theorem~\ref{th:ray}]
+Write $s_j=F_{j+1}/F_j$. Condition (i) says that for every $\eta>0$,
+$s_{i+1}\le(1+\eta)s_i$ eventually. Fix any $0<c<2$.
+The product bound and the Behrend estimate imply that for some
+fixed $h\ge1$,
+\[
+ F_{j+h}/F_j\ge r(2^{h-1})>c^h\qquad(j\ge0).
+\]
+Indeed the logarithm of the lower estimate minus $h\log c$ tends
+to infinity. Choose $\eta>0$ small enough that
+$c^h(1+\eta)^{h(h-1)/2}<r(2^{h-1})$.
+For all sufficiently large $j$,
+\[
+ r(2^{h-1})\le\prod_{i=0}^{h-1}s_{j+i}
+ \le s_j^h(1+\eta)^{h(h-1)/2}.
+\]
+This proves $s_j>c$ eventually. Subadditivity gives $s_j\le2$, proving
+(ii). This step uses the finite telescoping method of \cite{ramp}.
+
+Assume (ii), so $d_j\to0$. For any positive integer $q$, eventually
+$2qD_j+F_j<F_{j+1}$, since $(4q+1)/(2q+1)<2$.
+Summing from such an index $J$ gives
+$2q E_j\le2q E_J+F_j$ for $j\ge J$.
+As $F_j\to\infty$, this gives $q E_j\le F_j$ eventually.
+Thus $e_j\to0$. Equation \eqref{eq:sandwich} proves (iii).
+The shell maximum tends to zero exactly when the maxima for all
+individual totals tend to zero, because each shell is finite and
+its left endpoint tends to infinity.
+
+Take the equal cut in (iii) to obtain (iv). Under (iv), the quotient in
+(v) tends to one by division of two consecutive doubling ratios.
+Restriction to $n=2^j$ gives (i). Finally, (iv) gives
+$r(2^t n)/r(n)\to2^t$ for fixed $t$ by multiplication. Choose
+$2^t\ge m$. Subadditivity gives
+$r(2^t n)\le r(mn)+(2^t-m)r(n)$ and $r(mn)\le m r(n)$.
+The converse follows in the same way from
+$r(mn)\le r(2n)+(m-2)r(n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mixed}]
+Put $Q_j=F_jF_{j+2}/F_{j+1}^2$ and $T_j=U_jU_{j+2}/w_{j+1}^2$.
+Since $Q_j\le T_j$, the mixed condition gives (i) of
+Theorem~\ref{th:ray}. In particular $\gap_j\to0$ and $Q_j\to1$.
+But
+\[
+ 1\le\frac{T_j}{Q_j}
+ =\frac{U_j}{F_j}\frac{U_{j+2}}{F_{j+2}}
+  \left(\frac{F_{j+1}}{w_{j+1}}\right)^2 .
+\]
+Every factor on the right is at least one. The product has limsup at
+most one, so each factor tends to one. This implies $U_j/w_j\to1$.
+Conversely, the certificate ratio tending to one forces each factor
+to tend to one by the sandwich assumptions. Condition (iii) gives
+$Q_j\to1$, completing the proof.
+\end{proof}
+
+The test uses only $O(\log X)$ distinct input lengths up to $X$.
+This counts sample points. Finding tight certificates at those lengths
+may still be difficult. A finite run cannot certify the required tail.
+
+\section{Formal proof and Lean 4 verification architecture}
+The source bundle uses Lean 4.35.0 and Mathlib revision
+\src{56a0058}. The finite cut arguments and the abstract comparison
+of rational ratios require only Lean's standard libraries.
+The application uses Mathlib for finite sets, the sphere bound,
+real logarithms and limits. The end statements quantify over every
+integer $k\ge3$.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean declaration & Mathematical content\\
+\midrule
+\src{Extremal.free\_iff}, \src{roth\_eq} & Positive steps and the three-term maximum\\
+\src{Extremal.product\_tight} & Radix $2m-1$\\
+\src{Cuts.triangle}, \src{Sharp.sharp} & All cuts and the accumulated coefficient\\
+\src{Sharp.sharp\_loss} & Current coefficient\\
+\src{Energy.attains}, \src{Energy.bound} & Maximum and two-sided block bound\\
+\src{EverySplit.exceptional\_count} & Uniform count of exceptional scales\\
+\src{Interval142.all\_starts} & Equivalence of the two three-scale tests\\
+\src{Interval142.all\_cuts}, \src{single\_ray} & Uniform additivity and doubling\\
+\src{Interval142.integer\_scale}, \src{mixed} & Fixed dilation and certificates\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The extremal function is a greatest feasible cardinality in a finite
+range. The specification produces a maximizing set. The proof of
+\src{free\_iff} handles both orientations of progressions by showing
+that zero second differences force a common step.
+The code encodes (i) by the eventual inequalities
+$qF_j F_{j+2}\le p F_{j+1}^2$ for all integers $p>q>0$.
+It encodes (iii) by $q(r(x)+r(y))\le(q+1)r(x+y)$ for every $q>0$
+and all sufficiently large totals. Positivity and subadditivity
+supply the denominator conditions and the other side of each limit.
+
+For the qualitative growth argument, \src{SphereBlocks.growth} uses
+the finite bound $r((2d-1)^n)\ge d^n/(nd^2)$ directly. Given
+$a/b<2$ with $a\ge0$, $b>0$, choose $t$ with $a^t<2^{t-1}b^t$
+and put $d=2^{t-1}$. For any fixed $C>0$, eventually
+$Cd^2n(a^t)^n<(db^t)^n$. Monotonicity then gives
+$Ca^{tn}<r(2^{tn})b^{tn}$. This supplies the uniform block
+hypothesis in the earlier telescoping lemma.
+
+The replay script compiles all thirteen modules in a clean directory with warnings treated
+as errors and checks the reported axiom dependencies against
+\src{propext}, \src{Classical.choice} and \src{Quot.sound}.
+\paragraph{Independent finite checks.}
+A separate exact Python check considers all $7{,}567$ monotone
+subadditive integer functions on $[0,16]$ normalized by $f(0)=0$,
+$f(1)=1$. It tests $1{,}657{,}173$ ordered splits. Exhaustive subset
+enumeration for $k=3,4,5$ through length 16 gives the following
+controls for the closed shell $8\le x+y\le16$.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$k$ & $(F_0,F_1,F_2,F_3,F_4)$ & Maximizing split & $1+\gap_3$ & $1+2e_3+d_3$\\
+\midrule
+3 & $(1,2,3,4,8)$ & $5+5$ & $8/5$ & $5/2$\\
+4 & $(1,2,3,6,10)$ & $6+10$ & $13/10$ & $5/3$\\
+5 & $(1,2,4,7,13)$ & $4+4$ & $8/7$ & $10/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reproducibility.}
+The companion archive includes the source, the 44 dependency reports,
+and the replay command. These intrinsic Software Heritage identifiers
+refer to the exact source files with LF line endings.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\src{Energy.lean}&\src{swh:1:cnt:a6286b9458123a7b2368d612c68c39be79a03c25}\\
+\src{Interval.lean}&\src{swh:1:cnt:ddcd0d30cf293799e444099545f3a056f77196ca}
+\end{tabular}
+\end{center}
+
+\paragraph{Scope and acknowledgments.}
+This unrefereed study belongs to the collaborative Erd\H{o}s 142
+Atlas and Frontier Dossier. Codex agents assisted with mathematical
+exploration, formalization, finite checks and manuscript preparation.
+The finite inequality, the block estimate and the equivalences leave
+open how to rule out sporadic losses for the actual maxima. Even a
+proof of doubling would still leave the task of finding an explicit
+asymptotic equivalent.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{behrend}
+F. A. Behrend, On sets of integers which contain no three terms in
+arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\bibitem{ep}
+T. F. Bloom, ed., \emph{Erd\H{o}s Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{ramp}
+A. S. Donahue, \emph{Sporadic doubling losses and a sharp one-sided
+test for regular variation}, Erd\H{o}s 142 Atlas, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/31255e55b8643bb95f752d41b3891c642b5f2fd1/lab/angle28}{Manuscript and formal sources}.
+\bibitem{osc}
+A. S. Donahue, \emph{Dyadic oscillation and simultaneous regularity
+of progression-free sets}, companion manuscript, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/765b2ecfdb27d0e1ab3d16424b42b190cacf1747/lab/dyadic_regularity}{Section on cumulative deficits and Lean sources}.
+\bibitem{dist}
+A. S. Donahue, \emph{Density loss and the distribution of nearly
+largest progression-free sets}, Frontier Dossier, 2026.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/bbc0ed9e483b65fde54a268891169dd6c1433316/lab/scale_stability}{Stability criterion and proof sources}.
+\bibitem{mathlib}
+The Mathlib Community, \emph{Behrend's construction},
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean}{Mathlib 4, revision 56a0058},
+\src{Behrend.bound\_aux'} and \src{Behrend.roth\_lower\_bound}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+id	class	zone	finding	evidence	next	status	label
+DSC1	gap	Asymptotics	Separate maxima exceed the whole maximum by at most twice the accumulated dyadic loss plus the current loss. Both coefficients are sharp for monotone subadditive functions.	lab/dyadic_splits/Cuts.lean and lab/dyadic_splits/Sharp.lean	Test sharpness for the actual interval maxima.	fixed	proof-checked
+DSC2	gap	Asymptotics	The sum of the largest relative cut losses over a block of scales lies between the endpoint log density drop and eight plus fourteen times the drop.	lab/dyadic_splits/Energy.lean	Optimize the block constants.	fixed	proof-checked
+DSC3	gap	Asymptotics	For every k at least three the one-sided three-scale test at powers of two is equivalent to uniform asymptotic additivity and full doubling.	lab/dyadic_splits/Interval.lean	Prove or refute the pointwise test for progression-free maxima.	fixed	proof-checked

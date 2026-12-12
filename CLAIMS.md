@@ -1183,6 +1183,9 @@ asymptotic formula for it.
 | TRI142F2 | gap | Everything | Triangular excess is bounded by the sum of the subadditivity gaps over interval splits. Its weighted partial sums have an explicit remainder. | lab/triangle_criterion/Budget.lean, exactBudget, budget and meanCriterion. Scalar background in Karamata's theorem, priority: unverified | fixed | proof-checked |
 | TRI142F3 | gap | Everything | The independent-row rectangle test is equivalent to the conjunction of interval doubling and sharp all-length counting. | lab/triangle_criterion/Board.lean, boardCriterion and Count.lean, pow_rank, priority: unverified | fixed | proof-checked |
 | TRI142F4 | blindspot | Everything | At k=3 and n=9 every triangular maximizer has four points and score 52. Five-point maximizers attain at most 47. | lab/triangle_criterion/Nine.lean, Nine.separation, priority: unverified | fixed | proof-checked |
+| DSC1 | gap | Asymptotics | Separate maxima exceed the whole maximum by at most twice the accumulated dyadic loss plus the current loss. Both coefficients are sharp for monotone subadditive functions. | lab/dyadic_splits/Cuts.lean and lab/dyadic_splits/Sharp.lean | fixed | proof-checked |
+| DSC2 | gap | Asymptotics | The sum of the largest relative cut losses over a block of scales lies between the endpoint log density drop and eight plus fourteen times the drop. | lab/dyadic_splits/Energy.lean | fixed | proof-checked |
+| DSC3 | gap | Asymptotics | For every k at least three the one-sided three-scale test at powers of two is equivalent to uniform asymptotic additivity and full doubling. | lab/dyadic_splits/Interval.lean | fixed | proof-checked |
 
 ## House rules
 

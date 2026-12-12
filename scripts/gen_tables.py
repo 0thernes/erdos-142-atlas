@@ -3132,6 +3132,11 @@ add("TRI142F4", "blindspot", "Everything",
     "lab/triangle_criterion/Nine.lean, Nine.separation, priority: unverified",
     "Determine whether restricting to largest sets changes the asymptotic criterion.", "fixed", "proof-checked")
 
+# Sharp cut bounds and sampling at powers of two.
+with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline="") as split_file:
+    for split_row in csv.DictReader(split_file, delimiter="\t"):
+        add(*(split_row[field] for field in ("id", "class", "zone", "finding", "evidence", "next", "status", "label")))
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
