@@ -1,6 +1,8 @@
 # ERDŐS #142 — THE JOINT FIXED POINT
 ### Atlas v2: three renormalization flows, the defect exponent, and the 2026 correction
 
+**Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.
+
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.
@@ -8,7 +10,11 @@
 **Repeated squaring · 12 December 2026 · proof-checked.** Sampling the normalized three-term logarithmic deficit at $N=2^{b2^j}$ retains at least 0.7507322285142 of its global limsup for each positive integer $b$. The exact factor is sharp for nonnegative nondecreasing subadditive sequences. The sign of the limsup and the asymptotic formula remain open. [Paper](lab/dyadic_sampling/Sampling.pdf) · [Standalone Lean proof](lab/dyadic_sampling/Sampling.lean) · [Replay](lab/dyadic_sampling/README.md) · [Roadmap update](lab/dyadic_sampling/roadmap-update.md)
 
 **Arithmetic partitions · 12 December 2026.** A [Lean-checked theorem](lab/partition_law/README.md) bounds how often extremal sets can concentrate on short arithmetic progressions. Each scale can use a different set and partition. The [paper](lab/partition_law/paper.pdf) derives the average bound and explains why individual exceptional lengths remain possible. Erdős #142 remains open.
-**Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
+**Distribution for sublinear partitions · 12 December 2026 · derived.** For every $2\le H=o(k)$, the worst total variation and Pearson divergence of an extremizer across at most $H$ arithmetic progressions are each asymptotic to $1/k$. The [one-prime proof](lab/prime_windows/README.md) extends the [earlier total variation range](lab/uniform_variation/README.md) and controls very short cells. [Paper](lab/prime_windows/PrimeWindows.pdf) · [Lean 4](lab/prime_windows/PrimeWindows.lean) · [Exact checks](lab/prime_windows/check.json)
+
+**Proof-checked · gap.** For any prime $3\le p\le k$, the two distances are at most $1/(p-1)+H/(p-1)^2$ and $1/(p-1)+6H/(p-1)^2$, respectively. At interval length $k$, isolating the omitted point gives $1/k$ and $1/(k-1)$. The limits use the prime number theorem on paper. The fixed-length asymptotic problem remains open.
+
+**Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
 
 
 **Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -36,7 +42,9 @@ For the maximum, [the inverse test](lab/scale_windows/Inverse.lean) starts with 
 
 **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). [Dossier v2.2.0 DOI](https://doi.org/10.5281/zenodo.25120448) · [Verified archive identifiers](docs/DYADIC_REGULARITY_CITATION.md). An asymptotic formula for Erdős #142 remains open.
 
-## Behrend 4c update · 11 December 2026
+## Behrend 4c update · 12 December 2026
+
+**External two-state construction · reported.** [555tery’s updated package](https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305) proposes a base-two coefficient below 2.5053671906. Our [independent check](lab/behrend_issue6_exact/README.md) evaluates all 4,227,201 inequalities at the exact endpoints. The geometry and integer application remain under review. The one-variable product estimate below applies to a different family.
 
 [Six-stage comparison and replay](lab/behrend_4c/README.md) · [Manuscript](lab/behrend_4c/paper.pdf) · [Transfer assumptions for Paper 15](lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md)
 
@@ -152,7 +160,7 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 ### 1.2 The unconditional window (k=3)
 
 - **Lower bound on the deficit (upper bound on r):** Raghavan, Theorem 1.4: `G_3(N) ≥ c (log N/log log N)^{1/6}`. Hence `log G_3/log log N ≥ 1/6 − o(1)`. The abstract gives the weaker factor $(\log N)^{1/6}/\log\log N$. [Theorem 1.4 and abstract, version 3](https://arxiv.org/html/2603.27045v3)
-- **Upper bound on the deficit (lower bound on r):** Behrend-type constructions (Behrend 1946; EHPS 2024; 555tery 2026; Elsholtz–Roth 2026, reported): `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`. The best reported coefficient is `C < 2.17035` in natural logs (arXiv:2611.40206v1, unrefereed; BOUND_ZOO ERB01).
+- **Upper bound on the deficit (lower bound on r):** Behrend-type constructions (Behrend 1946; EHPS 2024; 555tery 2026; Elsholtz–Roth 2026, reported): `G_3(N) ≤ C (log N)^{1/2}`. Hence `log G_3/log log N ≤ 1/2 + o(1)`. The Elsholtz–Roth coefficient is `C < 2.17035` in natural logs (arXiv:2611.40206v1, unrefereed; BOUND_ZOO ERB01).
 - **Therefore:** `1/6 ≤ liminf log G_3/log log N ≤ limsup log G_3/log log N ≤ 1/2`.
 - The interval is genuine: even the exponent limit is open. The 1/9 figure was the exponent in `exp(−c(log N)^{1/9})`; Raghavan's `(log N/log log N)^{1/6}` has exponent 1/6 (the log log factor is lower order). The prior dossier's 1/9 is a dated snapshot.
 
@@ -735,12 +743,12 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 | P9 | [Three-term audit](lab/p9/README.md) | review the explicit constant and formalize the analytic steps | partial | M | H |
 | P10 | Formal fix | patch `3≤k`, nonzero, formula class; submit | accepted fix | L | H |
 | P11 | O-C1 staircase | constants k=3..16; data collapse | support/refute | M | H |
-| P12 | Constant search | optimize EHPS/digit systems | c<2.17035 (c<2.220 met by 555tery and Elsholtz–Roth) | M | M |
+| P12 | Constant search | optimize EHPS/digit systems | audit the two-state integer transfer in [issue 6](lab/behrend_issue6_exact/README.md) | M | M |
 | P13 | Belief market | 2009 poll replication; seats; Brier | calibration | L | M |
 | P14 | Dedupe | finite-range lattice + the findings register (live count printed by `scripts/gen_tables.py`) | stable graph | M | H |
 | P15 | Source spine | 100 sources; dates; tiers | living survey | L | H |
 
-**Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220 (met: 555tery 2.219010, kernel-checked; Elsholtz–Roth <2.17035, reported); a construction with natural-log constant below 2.17035; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; removal of the log-log loss by a verified proof; a new k=3 lower bound.
+**Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220 (met: 555tery 2.219010, kernel-checked; Elsholtz–Roth <2.17035, reported); independent review of the two-state natural-log claim below 2.085856; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; removal of the log-log loss by a verified proof; a new k=3 lower bound.
 
 ---
 
@@ -800,7 +808,7 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 - A nonconvergence theorem rules out only those formula classes that require the missing limit. See T5.
 - A formal proof of the 1/2 exponent → the truth is Behrend-optimal; the method's 1/6 is not the truth.
 - A proof removing only the log-log loss would strengthen the estimate while leaving the defect-exponent window unchanged.
-- A construction with coefficient below `2√ln(250/73)` would improve the documented constant further. *Met 2026-12-01 by the Elsholtz–Roth preprint (reported); the next signpost is a coefficient below 2.17035, or a refereed or replayed version of theirs.*
+- A construction with coefficient below `2√ln(250/73)` would improve the documented constant further. *Met 2026-12-01 by the Elsholtz–Roth preprint (reported); see the [two-state replay](lab/behrend_issue6_exact/README.md) for a later claim and the remaining proof obligations.*
 - A `3≤k` fix accepted in Formal Conjectures → the formal statement becomes meaningful.
 - A human-readable proof of the OpenAI paper → the k≥4 upper bound becomes trusted.
 

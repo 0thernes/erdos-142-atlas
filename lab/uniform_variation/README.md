@@ -6,7 +6,7 @@
 
 Choose any largest subset $A$ of $[0,n)$ avoiding a nonconstant progression of length $k$. Partition the interval into at most $H$ arithmetic progressions. Each cell has a share of the interval and a share of the points of $A$. The total variation distance between the two distributions equals the largest discrepancy on a union of cells.
 
-**The sharp limit · derived.** Let $V_k(H)$ be the supremum of this distance over all interval lengths, all such partitions and all extremizers. For every integer budget $2\le H(k)=o(\sqrt{k})$,
+**The sharp limit · derived.** Let $V_k(H)$ be the supremum of this distance over all interval lengths, all such partitions and all extremizers. For every integer budget $2\le H(k)=o(k/\log k)$,
 
 $$
 k V_k(H(k))\longrightarrow 1.
@@ -22,8 +22,11 @@ The lower example takes $n=k$ and omits the last point. The partition into the f
 | UV2 · gap · proof-checked | For primes $q<p\le k$, $D=p-q\ge2$, $p\le D^2$, the variation is at most $(p+H(D+1))/(p(q-1))$. | `pairControl`, `sharpVariation` |
 | UV3 · gap · proof-checked | The two-cell witness has positive excess $k-1$ before dividing by $k(k-1)$. | `diagonalSize`, `variationWitness` |
 | UV4 · gap · proof-checked | For $F_k(n)=r_k(n)/n$ and $m\le p^s n$, the density ratio $F_k(m)/F_k(n)$ is at least $(1-1/p)^{s+1}/(1+1/p)$. | `densityControl`, `window`, `separatedScales` |
+| UV5 · gap · proof-checked | Given the grid below and $F\ge qE$, $(q-1)F\ge qA+P$, variation is at most $(P+HF)/((q-1)P)$. | `gridStart`, `gridStep`, `coinCost`, `meshControl`, `meshVariation` |
 
-The proof works in integers and clears denominators. A cell is represented by its start, positive step and length. Counting a partition supplies the length and mass totals. The prime number theorem and the Brun–Titchmarsh inequality enter the written proof of the limiting constant. Another written consequence of UV4 is that a fixed fractional density loss $F_k(m)\le\rho F_k(n)$ with $0<\rho<1$ forces $\liminf \log(m/n)/(k\log k)\ge\log(1/\rho)$ as $k$ grows.
+The multi-prime construction uses the integer denominations $P/p$ for primes $q\le p\le k$ dividing $P$. Suppose every rational target at least $A/P$ admits a sum of reciprocal primes below or at the target with error at most $E/P$. This is the grid hypothesis in UV5. Each new pair offers a different spacing in exchange for a higher threshold.
+
+The proof works in integers and clears denominators. A cell is represented by its start, positive step and length. Counting a partition supplies the length and mass totals. The written argument groups prime differences by powers of two. The prime number theorem supplies enough primes to give $F/P=O_\epsilon(\log k/k)$ for $q\ge (1-\epsilon)k$. This extends the former $o(\sqrt{k})$ range. Only the alternative two-prime argument uses the Brun–Titchmarsh inequality. Another written consequence of UV4 is that a fixed fractional density loss $F_k(m)\le\rho F_k(n)$ with $0<\rho<1$ forces $\liminf \log(m/n)/(k\log k)\ge\log(1/\rho)$ as $k$ grows.
 
 ## Dependencies and reproduction
 
@@ -37,7 +40,7 @@ python -B test_variation.py
 tectonic variation.tex
 ```
 
-The test uses dynamic programming to cover 606,126,433 extremizer–partition pairs for $3\le k\le n\le14$. It directly traverses 73,747 pairs through $n=8$. These computations play no role in the kernel proof.
+The test uses dynamic programming to cover 606,126,433 extremizer–partition pairs for $3\le k\le n\le14$. It directly traverses 73,747 pairs through $n=8$. Six grids with $64\le k\le 10000$ test 2,910 rational targets using integer arithmetic. These computations play no role in the kernel proof.
 
 AI agents developed the arguments, wrote the code and drafted the paper under the author's project direction. External review and priority assessment remain open.
 

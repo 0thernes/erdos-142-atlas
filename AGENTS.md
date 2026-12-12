@@ -26,7 +26,9 @@ Maintain the most complete, falsifiable, deduplicated map of the possibility spa
 7. **Do not overwrite prior work.** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt` are evidence. Cite them; do not silently rewrite them.
 8. **Precedence.** Owner's explicit instruction > these rules > the build-standard > ecosystem conventions.
 
-## Current frontier (2026-12-03, v0.20.0) — do not use the stale 1/9
+## Frontier snapshot of 3 December 2026
+
+For later work consult [the live synthesis](ATLAS.md), the [signed affine proof](lab/behrend_signed_radius/README.md), the [two-state review](lab/behrend_issue6_exact/README.md) and the [release history](CHANGELOG.md). Keep the three-term exponent, construction coefficients and the fixed-length asymptotic formula distinct.
 
 - **Defect:** `G_k(N) = log(N/r_k(N))`. For k=3, `1/6 ≤ liminf log G_3/loglog N ≤ limsup ≤ 1/2`.
 - **Upper bound (r):** Raghavan 2026, `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. Kıral 2026 claims removal of the log log loss (AI-generated, unverified).

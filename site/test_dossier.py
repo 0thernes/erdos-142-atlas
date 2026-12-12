@@ -28,6 +28,11 @@ class DossierNumbers(unittest.TestCase):
         cls.page, cls.fragment, _ = build_site.build("dossier")
         cls.text = text_of(cls.page)
 
+    def test_companion_repository_links(self):
+        base = 'https://github.com/0thernes/erdos-142-frontier-dossier'
+        for path in ('', '/blob/main/docs/RESEARCH_GUIDE.md', '/blob/main/REPLICATION.md'):
+            self.assertIn('href="' + base + path + '"', self.page)
+
     def test_scale_windows_scope(self):
         self.assertIn("Maximal sets and dyadic density losses", self.text)
         self.assertIn("N^(7/12)", self.text)

@@ -1362,3 +1362,198 @@ theorem sharpVariation {p q k n : Nat} {A : Nat → Prop}
 end IntervalGrowth
 
 #print axioms IntervalGrowth.pairControl
+
+namespace IntervalGrowth
+
+/-- Additive combinations of reciprocal primes, in units of 1/P. -/
+inductive Coin (k q P : Nat) : Nat → Prop where
+  | zero : Coin k q P 0
+  | unit {p a : Nat} : IsPrime p → q ≤ p → p ≤ k → p*a = P → Coin k q P a
+  | add {a b : Nat} : Coin k q P a → Coin k q P b → Coin k q P (a+b)
+
+/-- At and above the reserve A, approximate any target from below with error B. -/
+def Grid (k q P A B : Nat) : Prop :=
+  ∀ n T : Nat, 0 < n → A*n ≤ T → ∃ L, Coin k q P L ∧ L*n ≤ T ∧ T ≤ L*n + B*n
+
+theorem Coin.copies {k q P a : Nat} (ha : Coin k q P a) (j : Nat) : Coin k q P (j*a) := by
+  induction j with
+  | zero => rw [Nat.zero_mul]; exact Coin.zero
+  | succ j ih => rw [Nat.succ_mul]; exact Coin.add ih ha
+
+theorem gridStart {k q P a : Nat} (ha : Coin k q P a) (hpos : 0 < a) :
+    Grid k q P 0 a := by
+  intro n T hn _
+  have h := Nat.div_add_mod T (a*n)
+  have hm := Nat.mod_lt T (Nat.mul_pos hpos hn)
+  refine ⟨T/(a*n)*a, ha.copies _, ?_, ?_⟩
+  · rw [Nat.mul_assoc]
+    exact Nat.div_mul_le_self _ _
+  · rw [Nat.mul_assoc, Nat.mul_comm (T/(a*n))]
+    omega
+
+theorem gridStep {k q P A B a E J : Nat} (grid : Grid k q P A B)
+    (ha : Coin k q P a) (hb : Coin k q P (a+E)) (he : 0 < E) (budget : B ≤ J*E) :
+    Grid k q P (A+J*a) E := by
+  intro n T hn ht
+  rw [Nat.add_mul] at ht
+  obtain ⟨L, hL, lo, hi⟩ := grid n (T-J*a*n) hn (by omega)
+  let r := T-J*a*n-L*n
+  let j := r/(E*n)
+  have hstep := Nat.mul_pos he hn
+  have hbudget := Nat.mul_le_mul_right n budget
+  rw [Nat.mul_assoc J E n] at hbudget
+  have hleft : j*(E*n) ≤ r := Nat.div_mul_le_self _ _
+  have hj : j ≤ J := by
+    apply Nat.le_of_mul_le_mul_right _ hstep
+    unfold r at *
+    omega
+  have hright : r ≤ j*(E*n) + E*n := by
+    have hrem := Nat.mod_lt r hstep
+    have h := Nat.div_add_mod r (E*n)
+    rw [Nat.mul_comm (E*n)] at h
+    unfold j
+    omega
+  have hc := Coin.add (Coin.add hL (ha.copies (J-j))) (hb.copies j)
+  have eq : (L+(J-j)*a+j*(a+E))*n = L*n + J*a*n + j*(E*n) := by
+    rw [Nat.mul_add j a E, ← Nat.add_assoc, Nat.add_assoc L, ← Nat.add_mul (J-j) j,
+      Nat.sub_add_cancel hj, Nat.add_mul, Nat.add_mul, Nat.mul_assoc j]
+  refine ⟨_, hc, ?_, ?_⟩ <;> rw [eq] <;> unfold r at hleft hright <;> omega
+
+#print axioms gridStart
+#print axioms gridStep
+
+end IntervalGrowth
+
+namespace IntervalGrowth
+
+/-- A list of prime reciprocals pays for some integer interval. Both estimates
+    are needed because the lifted blocks can end inside a partial block. -/
+private theorem coinBudget {k q P L : Nat} (hk : 3 ≤ k) (hq : 2 ≤ q)
+    (coin : Coin k q P L) (n : Nat) :
+    ∃ a, (q-1)*P*r k a ≤ q*L*r k n ∧
+      (q-1)*(P*r k a + L*n) ≤ q*L*r k n + (q-1)*P*a := by
+  induction coin with
+  | zero =>
+    refine ⟨0, ?_⟩
+    simp [show r k 0 = 0 by rfl]
+  | @unit p u hp hqp hpk he =>
+    obtain ⟨a,h₁,h₂⟩ := ScaleGrowth.budget (primeBridge hp) hq hqp hpk n
+    rw [← capBridge hk a, ← capBridge hk n] at h₁ h₂
+    have c₁ := Nat.mul_le_mul_left u h₁
+    have c₂ := Nat.mul_le_mul_left u h₂
+    subst P
+    refine ⟨a, ?_, ?_⟩
+    · grind only
+    · grind only
+  | @add x y _ _ hx hy =>
+    obtain ⟨a,ha₁,ha₂⟩ := hx
+    obtain ⟨b,hb₁,hb₂⟩ := hy
+    have hc := Nat.mul_le_mul_left ((q-1)*P) (sub k a b)
+    refine ⟨a+b, ?_, ?_⟩
+    · grind only
+    · grind only
+
+/-- Any sum L/P of allowed reciprocal primes covering m/n yields this
+    comparison, irrespective of the number of summands. -/
+theorem coinCost {k q P n L m : Nat} (hk : 3 ≤ k) (hq : 2 ≤ q) (_hn : 0 < n)
+    (coin : Coin k q P L) (hcover : P*m ≤ L*n) :
+    (q-1)*P*(n*r k m) ≤ q*(L*n)*r k n := by
+  obtain ⟨a,ha,hb⟩ := coinBudget hk hq coin n
+  suffices h : (q-1)*P*r k m ≤ q*L*r k n by
+    have mul := Nat.mul_le_mul_left n h
+    exact (by simpa only [Nat.mul_left_comm n ((q-1)*P),
+      ← Nat.mul_assoc n (q*L), Nat.mul_comm n (q*L), Nat.mul_assoc q L n] using mul)
+  by_cases h : m ≤ a
+  · exact Nat.le_trans (Nat.mul_le_mul_left _ (mono h)) ha
+  · have hsp := ScaleGrowth.spare (k := k) (by omega) (show a ≤ m by omega)
+    rw [← capBridge hk m, ← capBridge hk a] at hsp
+    have hc := Nat.mul_le_mul_left ((q-1)*P) hsp
+    have hd := Nat.mul_le_mul_left (q-1) hcover
+    grind only
+
+#print axioms coinCost
+
+end IntervalGrowth
+
+namespace IntervalGrowth
+
+/-- All cell lengths, with reserve and mesh errors separated. -/
+theorem meshControl {k q P A E F n : Nat}
+    (hk : 3 ≤ k) (hq : IsPrime q) (hle : q ≤ k)
+    (grid : Grid k q P A E) (wide : q*E ≤ F) (short : q*A+P ≤ (q-1)*F)
+    (hn : 0 < n) (m : Nat) :
+    (q-1)*P*(n*r k m) ≤ (q*P*m + F*n)*r k n := by
+  have hq2 := hq.1
+  by_cases span : A*n ≤ P*m
+  · obtain ⟨L,hL,h1,h2⟩ := grid n (P*m+E*n) hn (by omega)
+    have hc := coinCost hk hq2 hn hL (show P*m ≤ L*n by omega)
+    apply Nat.le_trans hc
+    apply Nat.mul_le_mul_right
+    calc
+      _ ≤ q*(P*m+E*n) := Nat.mul_le_mul_left _ h1
+      _ = q*P*m+q*E*n := by rw [Nat.mul_add, Nat.mul_assoc q P, Nat.mul_assoc q E]
+      _ ≤ _ := Nat.add_le_add_left (Nat.mul_le_mul_right _ wide) _
+  have hdelta : P*(q^2*m+(n-1)) ≤ (q-1)*(q*P*m + F*n) := by
+    have hu := Nat.mul_le_mul_right n short
+    have hv := Nat.mul_le_mul_left q (show P*m ≤ A*n by omega)
+    have hi : q*(P*m)+P*(n-1) ≤ (q-1)*F*n := by
+      rw [Nat.add_mul, Nat.mul_assoc q A] at hu
+      exact Nat.le_trans (Nat.add_le_add hv (Nat.mul_le_mul_left P (Nat.sub_le n 1))) hu
+    calc
+      _ = (q-1)*(q*P*m) + (q*(P*m)+P*(n-1)) := by
+        rw [Nat.mul_add, ← Nat.add_assoc, show q*(P*m) = q*P*m by ac_rfl,
+          ← Nat.succ_mul (q-1), show (q-1).succ = q by omega, Nat.pow_two]
+        ac_rfl
+      _ ≤ (q-1)*(q*P*m) + (q-1)*F*n := Nat.add_le_add_left hi _
+      _ = _ := by rw [Nat.mul_assoc (q-1) F, ← Nat.mul_add]
+  apply Nat.le_of_mul_le_mul_left _ (show 0 < q-1 by omega)
+  calc
+    _ = P*((q-1)^2*(n*r k m)) := by rw [Nat.pow_two]; ac_rfl
+    _ ≤ P*((q^2*m+(n-1))*r k n) := Nat.mul_le_mul_left _ (densityControl hq hle hn 2 m)
+    _ = P*(q^2*m+(n-1))*r k n := by ac_rfl
+    _ ≤ (q-1)*(q*P*m + F*n)*r k n := Nat.mul_le_mul_right _ hdelta
+    _ = _ := by ac_rfl
+
+theorem meshVariation {k q P A E F n : Nat} {S : Nat → Prop}
+    (hk : 3 ≤ k) (hq : IsPrime q) (hle : q ≤ k)
+    (grid : Grid k q P A E) (wide : q*E ≤ F) (short : q*A+P ≤ (q-1)*F)
+    (hn : 0 < n) (ha : Free k S) (cs : List APCell)
+    (ht : (cs.map APCell.len).sum = n) :
+    (q-1)*P * (cs.map (fun c => n*APCell.mass S c - c.len*r k n)).sum ≤
+      (P + cs.length*F)*(n*r k n) := by
+  let excess := fun c : APCell => n*APCell.mass S c - c.len*r k n
+  have step : ∀ c, (q-1)*P*excess c ≤ (P*c.len + F*n)*r k n := by
+    intro c
+    have he := Nat.le_trans
+      (Nat.mul_le_mul_left ((q-1)*P) (Nat.mul_le_mul_left n (massCap ha c)))
+      (meshControl hk hq hle grid wide short hn c.len)
+    unfold excess
+    rw [Nat.mul_sub]
+    apply Nat.sub_le_of_le_add
+    have hpos := hq.1
+    calc
+      _ ≤ (q*P*c.len + F*n)*r k n := he
+      _ = _ := by
+        rw [show q*P = P+(q-1)*P by
+          rw [Nat.add_comm, ← Nat.succ_mul, show (q-1).succ = q by omega]]
+        simp only [Nat.add_mul]
+        ac_rfl
+  have acc : ∀ xs : List APCell, (q-1)*P*(xs.map excess).sum ≤
+      (P*(xs.map APCell.len).sum + xs.length*(F*n))*r k n := by
+    intro xs
+    induction xs with
+    | nil => simp
+    | cons c xs ih =>
+      have ht' := Nat.add_le_add (step c) ih
+      rw [← Nat.add_mul, ← Nat.mul_add] at ht'
+      simp only [List.map_cons, List.sum_cons, List.length_cons]
+      rw [Nat.succ_mul xs.length, Nat.mul_add P c.len]
+      exact Nat.le_trans ht' (Nat.le_of_eq (by ac_rfl))
+  have final := acc cs
+  rw [ht, ← Nat.mul_assoc cs.length, ← Nat.add_mul, Nat.mul_assoc (P+cs.length*F)] at final
+  exact final
+
+#print axioms meshControl
+#print axioms meshVariation
+
+end IntervalGrowth

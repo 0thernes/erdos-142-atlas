@@ -1162,7 +1162,7 @@ side by side instead of one being merged away.
 | TSFIT1 | gap | Weird | open | computer-assisted | FINDINGS.tsv | test N=41..60; quadratize for the literal Moonlab QUBO API |
 | TSFIT2 | gap | Creepy | open | derived | FINDINGS.tsv | extend the coefficient vectors to N=40+; test the exponent against 1/2 and 1 |
 | TSFIT3 | gap | Meta | open | verified | FINDINGS.tsv | run the Eshkol/QGTL variational experiment; test Moonlab at N=41..60 |
-| TWR6F1 | gap | Formalization | open | derived | FINDINGS.tsv | Replay the nodal witness and audit the finite-depth lattice argument. |
+| TWR6F1 | gap | Formalization | open | derived | FINDINGS.tsv | Verify the continuous interpolation error and the conditional finite-depth lattice argument. |
 | UB25F1 | gap | Groups | fixed | proof-checked | FINDINGS.tsv | Determine exact alpha_4((Z/4Z)^n) for the three remaining intermediate dimensions n in {5, 6, 7} and whether alpha_4((Z/4Z)^n)/4^n → 0. |
 | UB25F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Close the remaining 52/10,227 gap inside SA_3(H_3) in [8/21, 188/487]. |
 | UB25F3 | gap | Weird | fixed | proof-checked | FINDINGS.tsv | Apply pure-GMP Kummer-carry static-table DAG compilation to strict 5-AP Avoider-Enforcer games. |
@@ -4711,7 +4711,7 @@ Colliding identifiers: **118**.
 | keep | 994 |
 | close | 744 |
 | other | 393 |
-| replay | 380 |
+| replay | 379 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
@@ -4747,11 +4747,11 @@ Colliding identifiers: **118**.
 | define | 6 |
 | formalize | 6 |
 | replace | 6 |
+| verify | 6 |
 | audit | 5 |
 | build | 5 |
 | finish | 5 |
 | relabel | 5 |
-| verify | 5 |
 | write | 5 |
 | discharge | 4 |
 | program | 4 |

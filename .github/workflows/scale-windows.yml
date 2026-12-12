@@ -1,0 +1,42 @@
+name: Progression saturation and dyadic losses
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'lab/scale_windows/**'
+      - '.github/workflows/scale-windows.yml'
+      - 'lab/verify_scale_package.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Check source identifiers, core Lean proofs and four finite tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify every recorded SHA-256 and intrinsic SWHID
+        run: python -B lab/verify_scale_package.py
+      - name: Install the Lean version pinned by the package
+        working-directory: lab/scale_windows
+        run: |
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Rebuild the 16 Lean core modules and compare axiom reports
+        working-directory: lab/scale_windows
+        run: python -B replay.py --core
+      - name: Check the finite inequalities, offsets and reconstructed witnesses
+        working-directory: lab/scale_windows
+        run: |
+          python -B stress.py
+          python -B saturation_test.py
+          python -B flexible_test.py
+          python -B one_test.py
