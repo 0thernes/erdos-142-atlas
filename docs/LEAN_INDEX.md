@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 684 |
+| `.lean` files indexed | 690 |
 | Lake projects | 22 |
-| Files in no Lake project | 76 |
-| `theorem` + `lemma` declarations | 14402 |
+| Files in no Lake project | 82 |
+| `theorem` + `lemma` declarations | 14445 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 45 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 76 | 703 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 82 | 746 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -737,6 +737,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/entropy_transfer/Host.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/entropy_transfer/SamplingDeletion.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/h5_five/Chart5.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/h5_five/Pencil54.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/h5_five/Witness70.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/interval_l2_13/AffineInterval.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/interval_l2_13/AffineSeventh.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/interval_l2_13/Check17.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
@@ -751,6 +754,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/lasserre_fourier/Frequency.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project |
 | `lab/lasserre_fourier/Overlap.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/lasserre_fourier/SliceParseval.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
+| `lab/mb5_boundary/BreakerFirst.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `lab/mb5_boundary/Menu.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/mb5_boundary/Pairing.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/nearest_dimension/NearestDimension.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
 | `lab/p11_staircase/lean/Digits.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
 | `lab/p11_staircase/lean/Energy.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
@@ -854,7 +860,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-76 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+82 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -895,6 +901,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/comb042_replay/WalkRankings.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/entropy_transfer/Host.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_transfer/SamplingDeletion.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Chart5.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Pencil54.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Witness70.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_l2_13/AffineInterval.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_l2_13/AffineSeventh.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_l2_13/Check17.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
@@ -909,6 +918,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/lasserre_fourier/Frequency.lean` | 12 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/lasserre_fourier/Overlap.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/lasserre_fourier/SliceParseval.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/mb5_boundary/BreakerFirst.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `lab/mb5_boundary/Menu.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/mb5_boundary/Pairing.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/nearest_dimension/NearestDimension.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p11_staircase/lean/Digits.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p11_staircase/lean/Energy.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
@@ -948,6 +960,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 684 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 690 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

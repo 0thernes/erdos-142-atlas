@@ -20,6 +20,8 @@ Two integer checks give a growth rate of at least 0.5603029834 for the six-stage
 
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)
 
+**[Roadmap 19 · Breaker-first five-term progressions](lab/mb5_boundary/README.md).** The Atlas CP20F2 computation already gives the threshold **32**. On 31 cells, once Breaker opens at 16, the smallest set of possible second moves that preserves a win has size **three**. The set {13, 15, 17} works. The [strategy checker](lab/mb5_boundary/check32.cpp) replays the 32-cell win and 31 counterstrategies ruling out all two-cell sets. The [defense search](lab/mb5_boundary/check31.cpp) checks the three-cell rule. Lean checks the reductions conditional on the finite game outcomes. This computer-assisted result leaves the asymptotic problem open.
+
 ## 0. What changed on 2026-11-29
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.
