@@ -36,6 +36,8 @@ The dependency reports contain only `propext`, `Classical.choice` and `Quot.soun
 
 ## Provenance
 
+[Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25116121) · [All versions](https://doi.org/10.5281/zenodo.25116120)
+
 [Source revision](https://github.com/0thernes/erdos-142-atlas/tree/e9980cffe3a20f61b65b420c5f532d7771f943a4/lab/remark67) · `swh:1:rev:e9980cffe3a20f61b65b420c5f532d7771f943a4`
 
 The [Dossier v2.1.2 DOI](https://doi.org/10.5281/zenodo.24851292) identifies the earlier Dossier release. The five files below are a separate work. Intrinsic [SWHIDs](https://www.swhid.org/) identify the exact Git objects. An archive visit and date require separate evidence.
