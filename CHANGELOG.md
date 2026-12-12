@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Interval Lasserre · 11 December 2026.** The [angle 13 certificates](lab/interval_l2_13/README.md) give L₂(H₃(17)) = 8 and identify the optimal face as the simplex on 43 eight-sets. The [paper](lab/interval_l2_13/interval.pdf) proves 384/2687 ≤ lim L₂(H₃(N))/N < 0.27624251. These computer-assisted results leave the exact limit and Erdős #142 open.
+
 - **11 December 2026 · P11.** Added [digit lifts and a staircase test](lab/p11_staircase/README.md) for k = 3 through 16. The five-term proof gives a base-two coefficient of 5.517446 (rounded). The four-term obstruction applies to the specified method. O-C1 remains open.
 
 - **11 December 2026** · [Behrend 4c](lab/behrend_4c/README.md) adds a two-sided comparison of two fixed schedules, independent integer checks and continuous Green–Wolf Lean proofs. The integer coefficient is a proposal for outside review. S79 now points to Paper 15 and its transfer assumptions.

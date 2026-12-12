@@ -1,0 +1,25 @@
+PASS: 109 positive leading principal minors, det bit length 4916, D=64000000000000000, exact L2(H3(17))=8
+PASS 17-site congruence margin 999999999999993089016470617454957531487696956893 clean evaluation counts [1, 17, 136, 616, 1580]
+PASS: 43 independent evaluations, rank R = 109, rank(y -> R M(y)) = 2307
+PASS: z annihilates the objective and K M(z) K^T is PSD of rank 2
+PASS 53 candidates, 53 nonzero shifts, 16 orbits, 13 squares
+PASS residual diagonal 136, off-diagonal absolute sum 212, SOS coefficient error 0
+PASS omitted square rejected, all 23716 moment entries checked at N=17
+PASS density 384/2687, difference row sum 28302337/84934656 < 1/3
+PASS 1 diagonal, 6 AP overlaps, 18 double triples
+window 59 rows 1771 columns 162 scale 1000000000000
+nonempty orbits 13038 mass 145550976911949532917940705 constant 275742449958682440084083 residual 4258359624406013443553 denominator 1000000000000000000000000
+density <= 70000202395772113381909/250000000000000000000000 <= 28000081/100000000
+singleton -2366365270702230988 pair -105040200077761138035 higher absolute sum 4150953059057550074530
+refined density <= 362819013103529526426425/1313407628163747048404524 <= 55248501/200000000
+PASS exact upper certificates agree
+PASS rejected changed finite scale
+PASS rejected changed scale by evaluation
+PASS rejected asymmetric dual
+PASS: 43 independent evaluations, rank R = 109, rank(y -> R M(y)) = 2307
+PASS rejected empty exposing functional
+PASS rejected too few sites for pair projection
+PASS rejected too few sites in second checker
+PASS rejected truncated Gram factor
+PASS rejected truncated factor in second checker
+PASS interval L2 angle 13

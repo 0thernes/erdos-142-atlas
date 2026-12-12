@@ -643,6 +643,11 @@ lab/comb042_replay/ReturnCone.lean	-	-	no	5	0	0	no	no
 lab/comb042_replay/WalkRankings.lean	-	-	no	7	0	0	no	no
 lab/entropy_transfer/Host.lean	-	-	no	5	0	0	no	no
 lab/entropy_transfer/SamplingDeletion.lean	-	-	no	11	0	0	no	no
+lab/interval_l2_13/AffineInterval.lean	-	-	no	6	0	0	no	no
+lab/interval_l2_13/AffineSeventh.lean	-	-	no	7	0	0	no	no
+lab/interval_l2_13/Check17.lean	-	-	no	1	0	0	no	no
+lab/interval_l2_13/Numerics.lean	-	-	no	3	0	0	no	no
+lab/interval_l2_13/Projection8.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Absorption.lean	-	-	no	12	0	0	no	no
 lab/lasserre_fourier/Crossing.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Frequency.lean	-	-	yes	12	0	0	no	no

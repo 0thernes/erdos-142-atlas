@@ -4,6 +4,8 @@
 
 For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. Erdős #142 asks for an explicit function $g_k$ for which $r_k(N)/g_k(N)\to1$. The problem remains open.
 
+**Interval Lasserre · 11 December 2026.** The [angle 13 certificates](lab/interval_l2_13/README.md) give L₂(H₃(17)) = 8 and identify the optimal face as the simplex on 43 eight-sets. The [paper](lab/interval_l2_13/interval.pdf) proves 384/2687 ≤ lim L₂(H₃(N))/N < 0.27624251. These computer-assisted results leave the exact limit and Erdős #142 open.
+
 **What this repository is.** An atlas of the possibility space around #142: the live bound register, the bounded-difference variant $\beta_k(D)$, finite exact values, the formal statements, and the arguments that do and do not extend to every interval length. Every entry names its mathematical object, its evidence and its scope.
 
 **Behrend 4c · 11 December 2026** — Two exact checks separate our six-stage recurrence (λ ≥ 0.5603029834) from Kawane’s specific depth-four cuts (λ ≤ 0.560302961). The [manuscript and verification files](lab/behrend_4c/README.md) propose a base-two coefficient below 2.585685086003, pending external review. The Green–Wolf theorem is checked in Lean for a measurable block with a potential. The full numerical application remains outside Lean. The [five-stage certificate](lab/behrend_depth5/README.md) from the parallel investigation gives λ = 0.5603029833. These lower witnesses do not rank the schedules’ true growth rates. Erdős #142 remains open.
