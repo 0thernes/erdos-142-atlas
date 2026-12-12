@@ -2,6 +2,8 @@
 
 **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
 
+**[Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · [Paper](lab/uniform_prefix/Paper.pdf) · [Lean verification](lab/uniform_prefix/README.md) · [Issue 6 arithmetic](lab/issue6_review/README.md).** One infinite set simultaneously retains at least $1-(4+o(1))/k$ of every finite optimum as $k$ grows. At $k=9$, keeping 16 sites out of 17 limits the count at 26 to 22 although the optimum there is 23. The fixed-$k$ asymptotic remains open.
+
 **[Atlas v0.25.0](docs/RELEASE_v0.25.0.md) · 12 December 2026 · Erdős #142 remains open.** Explore the [saturation bounds and finite inverse test](lab/scale_windows/README.md), [interval growth theorem](lab/interval_growth/README.md) and [full changelog](CHANGELOG.md). The papers are unrefereed.
 
 **Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.
@@ -12,6 +14,7 @@
 
 | Start with | What you can check |
 |---|---|
+| [Nine interval bounds](lab/SP34.md) · [Joint Lean proof](lab/growth_bridge/README.md) · [Sharpness for triples](https://github.com/0thernes/erdos-142-atlas/issues/7) | Three formal definitions agree at every length. For $k\ge4$ a separate sharp bound gives a doubling factor of $3/2$. |
 | [Research roadmap 8–28](lab/behrend_depth_limit/LANES.md) | Evidence for each of the 21 targets at the cited revision. Several asymptotic questions remain open. |
 | [Signed kernels](lab/behrend_signed_radius/README.md) · [Depth limit](lab/behrend_depth_limit/README.md) | The sharp common weight is 5/4. The joint spectral radius is 1/2. Lean checks these statements for explicit integral kernels. The depth theorem uses additional analytic estimates. |
 | [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) · [Independent replay](lab/behrend_issue6_exact/README.md) | A different construction passes all 4,227,201 nodal tests. The claimed integer bound needs separate analytic review. |

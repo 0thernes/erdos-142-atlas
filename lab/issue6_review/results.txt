@@ -1,0 +1,5 @@
+PASS 2.5053671905 < coefficient < 2.5053671906
+witness SHA-256 e71f02c4b5ca851cae7b874908db8380e8381edb8b72bf0f473b2bff0af0d6b2
+min max Ls Lt allowance 1169628590 10000000000 15832645632 15441088 20
+nodes 4227201 minimum margin and first (i,j) (4, 0, 128)
+PASS
