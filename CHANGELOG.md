@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
+
 - **Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) give a factor of 239/250 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
 
 - **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.

@@ -1,0 +1,5 @@
+r=1 m=2 powers=0..2 denominator=3544718814 active_top=15/15 full_rows=16 lift_entries=16 overlap_counts=[(0, 210), (1, 15)]
+r=2 m=4 powers=0..4 denominator=188046730872 active_top=104/105 full_rows=121 lift_entries=1936 overlap_counts=[(0, 8190), (1, 2730), (2, 105)]
+r=2 m=5 powers=0..4 denominator=188046730872 active_top=104/105 full_rows=121 lift_entries=1936 overlap_counts=[(0, 8190), (1, 2730), (2, 105)]
+Signed input, normalization, zeros, size, overlap, PSD and lift checks passed.
+Rejected excessive negative weight, changed singleton, dropped term, bad off-diagonal.

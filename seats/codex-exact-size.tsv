@@ -1,0 +1,2 @@
+id	class	zone	finding	evidence	next	status	label
+EX12A1	gap	Relaxations	A signed size localizer at order 2r gives nonnegative exact-size moments of order r. The same-domain Fourier application is conditional.	lab/exact_cardinality/Transfer.lean ExactLayer.transfer and lab/exact_cardinality/ExactSize.tex Theorem 7	Formalize the copy construction, frequency extraction and rejection estimate.	open	proof-checked
