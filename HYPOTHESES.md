@@ -85,12 +85,16 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ## D2 — Slow variation
 
+**Equivalent tests · proof-checked.** The [triangular weight criterion](lab/triangle_criterion/README.md) reduces the interval version to one weighted extremum at each length. The finite inverse detects a doubling loss on an explicit grid. The scalar summatory condition has a classical Karamata interpretation.
+
 **Statement.** `β_k(⌊cD⌋)/β_k(D) → 1` for every fixed c>0 (or the same for `δ`).
 **Evidence.** The scale comparison theorem; the sandwich; the log-density-one result; the finite-range table is too short to test.
 **Falsification.** A persistent dip: `β(2D)/β(D) ≤ 1−ε` along an infinite sequence.
 **Status.** Open. **Label.** Conjecture (ours). If D1+D2 hold, the scale comparison gives O-C1.
 
 ## E1 — Entropy bridge
+
+**Equivalent tests · proof-checked.** The [independent-row board estimate](lab/triangle_criterion/Board.lean) is equivalent to E1 together with interval doubling. The estimate remains open.
 
 **Statement.** `log_2 I_k(N) = (1+o(1)) r_k(N)` for all N (or all large N).
 **Evidence.** Morris–Ortega–Rué: Θ all N; ratio 1+o(1) on an infinite sequence for k≥5; Pollard–Codex: ratio 1 on a log-density-one set. Tianchi Yang, arXiv 2611.39808v1 Thm 5.2 (reported; an outlined application, not a full proof): `a_k(n) = 2^{(1+o(1)) r_k(n)}` for every fixed k≥3 along a set of logarithmic density one chosen independently of k (BOUND_ZOO YAB01). The finite ratio `log₂ I_3/r_3 ∈ [1.60,1.78]` at N=20..32 (B045) is far from 1; the asymptotic statements do not predict the finite range.

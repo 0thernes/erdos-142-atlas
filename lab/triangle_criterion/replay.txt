@@ -1,0 +1,32 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Triangle
+'Triangle.finiteRectConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.reflectLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.finiteConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget
+'Triangle.meanCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.denominator' depends on axioms: [propext]
+'Triangle.exactBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rectangle
+'Triangle.rectCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.nearRectCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Count
+
+Board
+'Triangle.pow_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.boardCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.weightedBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine
+'Triangle.Nine.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 14 declaration audits passed.
+Verified 66 rows, full-mask reference through n=12.
+First strict example per k, or 'none' within the table.
+3 peak > best rank weight (3, 9, 5, 169, 52, '0x1b', 4, 47, '0x18b', 52, 5, 8, 179084769654285362176)
+3 peak > rectangle capacity (3, 4, 3, 13, 13, '0xb', 3, 13, '0xb', 12, 2, 4, 28561)
+4 peak > best rank weight (4, 13, 9, 3987, 128, '0x3b7', 8, 121, '0x16e7', 128, 10, 12, 76637640088983107489102677353723907167761822929)
+4 peak > rectangle capacity (4, 5, 4, 29, 22, '0x17', 4, 22, '0x17', 21, 3, 5, 20511149)
+5 peak > best rank weight none
+5 peak > rectangle capacity (5, 6, 5, 61, 33, '0x2f', 5, 33, '0x2f', 32, 4, 6, 51520374361)
+PASS
