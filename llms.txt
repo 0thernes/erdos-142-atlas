@@ -1,5 +1,7 @@
 # Erdős #142 — The Joint Fixed Point
 
+[Prefix and gap guide](PREFIX_AND_GAP.md) · [SP-46 question](https://github.com/0thernes/erdos-142-atlas/issues/8) · [SP-35 formalization](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1)
+
 > The problem is open for fixed k ≥ 3. Start with [the current version](VERSION), [the latest release](https://github.com/0thernes/erdos-142-atlas/releases/latest) and [changes on main](CHANGELOG.md). Check numerical claims against the [bound register](BOUND_ZOO.csv), [proof inventory](docs/LEAN_INDEX.md) and the cited research revision. Evidence labels apply to individual statements.
 
 - [Signed affine kernels](lab/behrend_signed_radius/README.md) for the sharp weight and spectral radius.

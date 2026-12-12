@@ -1,0 +1,5 @@
+{"modulus":3,"head":1,"tail":1,"max_input":2,"sampled":false,"tested":46,"reducible":46,"with_progression":0,"largest_output":10}
+{"modulus":5,"head":1,"tail":1,"max_input":4,"sampled":false,"tested":15276,"reducible":15126,"with_progression":6300,"largest_output":66}
+{"modulus":3,"head":2,"tail":1,"max_input":8,"sampled":true,"tested":619,"reducible":489,"with_progression":0,"largest_output":514}
+{"modulus":3,"head":1,"tail":2,"max_input":2,"sampled":false,"tested":379,"reducible":379,"with_progression":0,"largest_output":12}
+{"tested":16320,"reducible":16040,"with_progression":6300}

@@ -8,6 +8,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 - [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
 
+- [Counting and external tower checks](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) · [Proof, supplement and replay](lab/entropy_distance/README.md) · [Comparison for issue 6](docs/research/REFLECTION_DOUBLING.md)
+
 - [Atlas v0.25.0 release notes](docs/RELEASE_v0.25.0.md) · Research highlights, evidence and replay instructions.
 
 - [Affine tower ceiling](lab/affine_ceiling/README.md) · [Paper](lab/affine_ceiling/paper.pdf) · [45 axiom reports](lab/affine_ceiling/axioms.txt) · [21-topic audit](lab/partition_law/coverage.md)
@@ -46,6 +48,9 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Angle 22, exposed coefficients](lab/stride_centers/README.md) | proof-checked finite theorem, paper-only asymptotics | [All chords and tilted size limits](lab/stride_centers/Exposed.pdf), [Lean](lab/stride_centers/Center.lean), [exact tests](lab/stride_centers/evidence.json) and [audit of items 8–28](lab/stride_centers/CAMPAIGN.md) |
 | [Angle 22, adjacent coefficients](lab/adjacent_coefficients/README.md) | proof-checked finite results, paper-only asymptotics | [Two-sided estimates and large strides](lab/adjacent_coefficients/Bulk.pdf), [verification](lab/adjacent_coefficients/verification.json) and [findings](lab/adjacent_coefficients/FINDINGS.tsv) |
 | [Problem 22, coefficient shape](lab/interval_shape/README.md) | computer-assisted, paper-only | [Complete rows through 80](lab/interval_shape/summary.csv), [theory](lab/interval_shape/shape.pdf), four Lean files and [companion findings](lab/interval_shape/FINDINGS.tsv) |
+| [Finite witnesses](lab/finite_windows/README.md) | proof-checked | [Finite prefix criterion and limiting equality](lab/finite_windows/Finite.pdf). |
+| [Behrend tower comparisons](lab/tower_update/README.md) | reported | [Exact coefficient brackets](lab/tower_update/results.txt) and external transfer obligations for issue 6. |
+| [Missing fibres and exact cutoffs](lab/fibre_growth/README.md) | proof-checked | [Projection theorem](lab/fibre_growth/Fibres.pdf) and the formal plateau, strict rate and spacing corollaries. |
 | [Strict growth for reducible sets](lab/strict_cube/README.md) | proof-checked | [Cube theorem and strict rate](lab/strict_cube/Cube.pdf) answering Remark 7.4 for odd primes. |
 | [Window deficits](lab/period_transfer/README.md) | proof-checked | [Cyclic transfer and two-scale separation](lab/period_transfer/PeriodTransfer.pdf) for finite periodic words. |
 | [Roadmap review, 8–28](lab/roadmap_review/ROADMAP-08-28.md) | verified | 21 scope assessments with 46 pinned Git blobs. |

@@ -1,6 +1,8 @@
 # Erdős #142 — The Joint Fixed Point
 
-**Two-sided comparison · computer-assisted.** For the same fixed operator, the [independent symmetric-error calculation](lab/two_state_audit/README.md) gives an upper rate of **0.580509669844**. Combining it with the [stronger one-sided lower comparison](lab/one_sided/README.md) places the rate in **[0.58050964981133, 0.580509669844]** under the written interpolation estimates. [Proof scope](lab/two_state_audit/Enclosure.pdf) · [Issue 6 sources](lab/two_state_audit/comparison.md). Neither endpoint optimizes over displacements.
+**Two-sided comparison · computer-assisted.** For the fixed 555tery operator, the [independent symmetric-error calculation](lab/two_state_audit/README.md) gives an upper rate of **0.580509669844**. Combining it with the [stronger one-sided lower comparison](lab/one_sided/README.md) places the rate in **[0.58050964981133, 0.580509669844]** under the written interpolation estimates. [Proof scope](lab/two_state_audit/Enclosure.pdf) · [Issue 6 sources](lab/two_state_audit/comparison.md). Neither endpoint optimizes over displacements.
+
+[Prefix and gap guide](PREFIX_AND_GAP.md) · [SP-46 question](https://github.com/0thernes/erdos-142-atlas/issues/8) · [SP-35 formalization](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1)
 
 **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
 
@@ -21,6 +23,21 @@
 | [Signed kernels](lab/behrend_signed_radius/README.md) · [Depth limit](lab/behrend_depth_limit/README.md) | The sharp common weight is 5/4. The joint spectral radius is 1/2. Lean checks these statements for explicit integral kernels. The depth theorem uses additional analytic estimates. |
 | [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) · [Independent replay](lab/behrend_issue6_exact/README.md) | A different construction passes all 4,227,201 nodal tests. The claimed integer bound needs separate analytic review. |
 | [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) | Companion proofs, SAT records and instructions for checking the core. |
+
+## Strict growth and interval cutoffs
+
+[Roadmap evidence for items 8–28](lab/roadmap_review/ROADMAP-08-28.md)
+
+| Research question | Result | Evidence |
+|---|---|---|
+| Can a finite reducible set attain progression-free capacity? | No, for nontrivial finite abelian groups of odd order. The proof addresses [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). | [Paper](lab/strict_cube/Cube.pdf) · [Lean](lab/strict_cube/Rate.lean) |
+| How large a gain can a missing projection give? | In $d=a+b$ coordinates over an odd-order group of size $q>1$, $a≥1$ and $m<q^a$ give $m^3+2^b$ points in triple dimension. | [Supplement](lab/fibre_growth/Fibres.pdf) · [Proof replay](lab/fibre_growth/README.md) |
+| Can nearby cutoffs both be exact? | If $D<E$ are exact at their respective window lengths $2D+1$ and $2E+1$, then $2D<E$. | [Window proof](lab/period_transfer/PeriodTransfer.pdf) · [Lean](lab/fibre_growth/Exact.lean) |
+| Does the conclusion require a periodic input? | One sufficiently dense finite prefix forces an exact periodic witness. The argument applies to a sequence of different finite optimizers. | [Finite proof](lab/finite_windows/Finite.pdf) · [Kernel replay](lab/finite_windows/README.md) |
+
+The papers disclose AI assistance. The formal proofs check the stated mathematical claims. Independent review and priority assessment remain pending.
+
+[Behrend tower comparisons](lab/tower_update/README.md) explain the coefficient conversions, attribution and verification limits in [issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6).
 
 ## What a cut can cost
 
@@ -76,6 +93,8 @@ To reproduce the finite example and stress tests from the repository root, run `
 
 [![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdős #142](https://img.shields.io/badge/Erd%C5%91s%20%23142-%2410%2C000%20open-7057ff)](https://www.erdosproblems.com/142) [![grok-lean-core](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml) [![grok-papers-check](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml) [![grok-novelty-gate](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml)
 
+**Missing fibres and exact cutoffs · 12 December 2026.** [Supplement](lab/fibre_growth/Fibres.pdf) · [Proofs and tests](lab/fibre_growth/README.md). A reducible set of size $m<q^a$ in $d=a+b$ coordinates over an odd-order abelian group of size $q>1$ gives $m^3+2^b$ points in triple dimension for $a≥1$. Lean also verifies strict nonattainment for the enlarged cube and excludes two exact cutoffs in one doubling interval for arbitrary periods. Independent review is pending. Erdős #142 remains open.
+
 **12 December 2026 · Strict growth and window deficits.** The [cube construction](lab/strict_cube/README.md) answers [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26) for odd primes. A reducible set of size m gives m³ + 1 points in three times the dimension. Lean verifies strict nonattainment of progression-free capacity. The [interval study](lab/period_transfer/README.md) proves that an exact match at cutoff D forces a plateau through 2D and excludes a second match in that range. [Review of all 21 angles](lab/roadmap_review/ROADMAP-08-28.md). Both papers await external review. Erdős #142 remains open.
 
 **Angle 23 · 11 December 2026.** The [finite verification](lab/angle23/README.md) gives all 42 exact cutoff-doubling ratios and bounds the next drop between 1/30 and 2/35. A self-contained Lean proof checks the known interval maxima through N = 59. [Research note](lab/angle23/angle23.pdf) · [Exact data](lab/angle23/doubling.csv). Erdős #142 remains open.
@@ -100,12 +119,14 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 ## Start here
 
+[Counting release](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) · [Sharper deletion bound](lab/entropy_distance/README.md) · [Five-way comparison of the external tower results](docs/research/REFLECTION_DOUBLING.md)
+
 **12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal k-AP-free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md)
 
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md) · [Verified Dossier DOI and study SWHID](docs/EDGE_TRANSFER_CITATION.md). The numerical asymptotic formula remains open.
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 
-**Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) give a factor of 239/250 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
+**Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) and [supplement](lab/entropy_distance/threshold.pdf) give a factor of 47789/50000 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
 
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
 
