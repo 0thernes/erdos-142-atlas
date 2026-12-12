@@ -1,0 +1,36 @@
+Exact subset checks passed for 96 interval optima and 4034 backward transfers.
+Synthetic checks passed for 32341 admissible triples, 1872 unique endpoint pairs and 398 bridge instances.
+Both endpoint exponents and rational weight calculations passed.
+Integer score checks passed for 27225 paths, 18150 with unordered scores and 147 forced labels. Geometric cells passed.
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+compiled Windows.lean sha256(LF) f11427172291642258c5d22904217d4396ee8a2dd8b335a0aec8f804704b3deb
+compiled Fusion.lean sha256(LF) bf7032850f7a37bb5a18c27e77aa93718f047ffb8ebbe7abc70b058364bcc61f
+compiled Profile.lean sha256(LF) 39c659e5da7f198cc3379c12c0b74fb92836ad03c556796b70bd7154222c08cd
+compiled Transition.lean sha256(LF) 4fb216ffcf99ead56f6d445d7c63e5a29b19d51f8a4d8854e1d386100a87afa2
+compiled Drift.lean sha256(LF) d4dcfb9f54567f861f0586e3311d0b59b5519f2e3b78dc47d9f05260044072f6
+compiled Mass.lean sha256(LF) 7e8040bd7e2d8dfc0f1a01b4717e40cb588bad96aece0bd6f6fb889d29bcea32
+'AdjacentWindows.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindows.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindows.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindows.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindows.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindows.bad_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentWindows.power_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.low_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.low_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.settled_refinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.joint_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFusion.common_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentTransition.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentTransition.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentTransition.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.bridge' depends on axioms: [propext, Quot.sound]
+'Drift.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileMass.finite_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed for Windows Fusion Profile Transition Drift Mass
+Negative control passed. Lean rejected the strict inequality at equality.
