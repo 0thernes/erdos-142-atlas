@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- **[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). [Both limits](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+- **[Two-state certificate](lab/behrend_issue6_exact/SHIFT.md) · computer-assisted.** Subtracting 28 from each entry of the published witness gives a certified operator rate above 0.58050965680760636. The geometric and probabilistic transfer requires a separate argument.
+
 - [Three-part interval bounds](lab/three_part_splits/README.md) reduce the upper estimate for the sum of split losses from 8 + 14Δ to 9/5 + 7Δ. The optimal constant in [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open.
 
 ## v0.26.0 (Prime-length thresholds) — 2026-12-12

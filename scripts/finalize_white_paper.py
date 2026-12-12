@@ -94,7 +94,7 @@ HARDENING = """# Hardening log — Erdős #142 atlas white paper {version}
 - The Lee–Yang fit describes a finite power law for N ≤ 24. A phase-transition interpretation remains unproved.
 - The annealer baseline is a heuristic and misses N=36,37.
 
-**AI disclosure:** Alexander S. Donahue directed the collaboration. The cited contributions include
+**AI disclosure:** Alexander Stephen Donahue directed the collaboration. The cited contributions include
 exposition, formal proofs, computations, certificates and independent reviews.
 """
 

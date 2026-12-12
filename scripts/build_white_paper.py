@@ -48,7 +48,7 @@ OUT = ROOT / "white-paper"
 
 TITLE = "Erdős #142 — The Joint Fixed Point"
 SUBTITLE = "Progression-free sets in intervals: asymptotic bounds, exact finite results and machine-checked proofs"
-AUTHOR = "Alexander S. Donahue (0thernes)"
+AUTHOR = "Alexander Stephen Donahue (0thernes) · Independent Researcher, Spokane, Washington · ORCID 0009-0006-8168-9648"
 
 
 def strip_first_heading(text: str) -> str:

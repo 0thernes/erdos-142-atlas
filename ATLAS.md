@@ -75,6 +75,10 @@ Two integer checks give a growth rate of at least 0.5603029834 for the six-stage
 
 [Reflection-doubling comparison](docs/research/REFLECTION_COEFFICIENTS.md) · Strijker, Deldor14 and Pokulevskii report stronger base-two coefficients, including C < 2.5053671906. The rational conversion is checked independently. The external geometric and spectral claims retain reported status.
 
+**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). [Both limits](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+
+**[Two-state certificate](lab/behrend_issue6_exact/SHIFT.md) · computer-assisted.** Subtracting 28 from each entry of the published witness gives a certified operator rate above 0.58050965680760636. The geometric and probabilistic transfer requires a separate argument.
+
 ## 0. What changed on 2026-11-29
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.
