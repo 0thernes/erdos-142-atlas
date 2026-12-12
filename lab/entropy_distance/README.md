@@ -1,0 +1,53 @@
+# Counting progression-free sets by deletion distance to a matching
+
+[Paper](distance.pdf) · [LaTeX](distance.tex) · [Lean theorem](Main.lean) · [Eight-point certificate](CycleWitness.lean) · [Independent checks](checks.txt) · [Roadmap review, items 8–28](ROADMAP.md)
+
+**12 December 2026 · item 26 · SP-43 / E1.** Alexander Stephen Donahue, Independent Researcher, Spokane, Washington. [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648). Unrefereed. Historical priority is unverified.
+
+## What changes when we count deletions
+
+Let $I$ count independent subsets of a finite $k$-uniform hypergraph on $v$ vertices. Let $\tau$ be its minimum vertex cover size. Deleting a vertex discards all its incident edges. Let $t$ be the minimum number of deletions leaving pairwise disjoint edges. Write $u=2^{-k}$ and $p=1-u$.
+
+**Proof-checked.** For $k\ge3$,
+
+$$
+\frac{I}{2^v}\le p^\tau g_k^t,\qquad
+g_3=\frac{239}{250},\qquad
+g_k=1-\frac{u(1-2u)}{3p^2}\quad(k\ge4).
+$$
+
+The [packing upper bound](../entropy_e1/README.md) uses a smaller factor per pair of overlapping edges whose unions are disjoint across pairs. Both estimates apply, so take their minimum. The [deletion lower bound](../entropy_stability/README.md) uses $t$ with a baseline depending on the edge count. The [degree-cap estimate](../entropy_transfer/README.md) concerns a different asymptotic comparison.
+
+**Refuted strengthening.** For triples, applying the packing factor $46/49$ per deletion fails on $U=\{0,1,2,3,7,9,11,18\}$. Its five progressions have $\tau=3$ and $t=2$.
+
+$$
+I/2^8=152/256=532/896>529/896=(7/8)^3(46/49)^2.
+$$
+
+The witness refutes a proposed substitution in this work. The published packing estimate remains valid. For every $k\ge3$ a sampled triangle encodes a five-cycle with the same obstruction. The manuscript proves that separated copies amplify the failure exponentially.
+
+**Open.** For induced triple hosts the optimal universal deletion factor lies in $[\sqrt{304/343},239/250]$. The finite bound sharpens the comparison with induced hosts of maximum degree one in the regime specified in the paper. The all-length counting question E1 and the asymptotic formula in Erdős #142 remain open.
+
+## What Lean checks
+
+| Source | Scope |
+|---|---|
+| [Cover](../entropy_e1/Cover.lean), [Deletion](Deletion.lean) | Rank bound and branching with two lower bounds on the original constraints. Every shortened trace must be hit before a residual matching is accepted. |
+| [Price](Price.lean), [Main](Main.lean) | Explicit rational factors, uniform independent-set inequality, strict five-cycle inequality for the block count |
+| [CycleWitness](CycleWitness.lean) | Complete enumeration and both minima for eight actual integers, using Lean's standard library |
+| [Triangle](Triangle.lean) | The exact five positive-step progressions on the encoded triangle in every rank $k\ge3$ |
+| [CycleCover](CycleCover.lean), [CycleCount](CycleCount.lean) | Minima and packing for six nonempty blocks, exact count of independent configurations in the prescribed block sizes |
+
+The paper identifies the geometric points with the abstract blocks. The all-length transfer uses [Yang's manuscript](https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf) and is paper-only. The finite Python tests do not certify any limiting statement.
+
+## Replay
+
+Use Lean 4.35.0 and the matching Mathlib checkout, with both Lean executables on PATH and Mathlib and its dependencies on LEAN_PATH. Keep the sibling file [Cover.lean](../entropy_e1/Cover.lean). Run from this directory with Python 3.10 or later.
+
+~~~text
+python -B replay.py
+python -B verify.py
+tectonic distance.tex
+~~~
+
+[Replay](replay.py) builds all eight modules in a fresh directory with warnings treated as errors, checks dependency reports and invokes leanchecker for each module. See the [recorded transcript](axioms.txt). The [independent program](verify.py) uses exact integer and rational arithmetic. It checks the scalar inequalities through 128, regenerates the triangles through 32 and scans all 524,288 hosts in the zero-based interval of length 19. Six violate the proposed substitution and none violate the proved bound.
