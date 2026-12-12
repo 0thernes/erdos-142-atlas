@@ -1,0 +1,46 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling Cover
+'E1.Cover.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Cover.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Price
+'E1.Price.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Price.general_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Price.x_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Price.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Deletion
+'E1.Deletion.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling CycleWitness
+'E1.CycleWitness.progression_iff' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_complete' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_sound' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_unique' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_length' depends on axioms: [propext]
+'E1.CycleWitness.counterexample' depends on axioms: [propext, Quot.sound]
+Compiling Triangle
+'E1.Triangle.no_carry' depends on axioms: [propext, Quot.sound]
+'E1.Triangle.one_side' depends on axioms: [propext, Quot.sound]
+'E1.Triangle.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling CycleCount
+'E1.CycleCount.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.CycleCount.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling CycleCover
+'E1.CycleCover.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.CycleCover.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.CycleCover.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.CycleCover.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.CycleCover.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Main
+'E1.Deletion.strict_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.factor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.factor_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.cycle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Cover
+Replaying Price
+Replaying Deletion
+Replaying CycleWitness
+Replaying Triangle
+Replaying CycleCount
+Replaying CycleCover
+Replaying Main
+All proof modules compiled and replayed.

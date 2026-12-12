@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) give a factor of 239/250 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
+
 - **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
 
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)

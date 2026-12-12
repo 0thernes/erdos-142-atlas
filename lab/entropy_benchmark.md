@@ -2,6 +2,8 @@
 
 The [item 26 analysis](entropy_e1/README.md) compares these counts with the largest count on an induced host where every point lies in at most one progression. Its [checker](entropy_e1/verify.py) covers lengths through 16 for k = 3 through 6. The all-length ratio remains open.
 
+The [deletion estimate](entropy_distance/README.md) bounds independent-set counts using the minimum number of vertices to remove to leave disjoint progressions. For triples 239/250 works per deletion. The proposed 46/49 per deletion fails on six hosts in the [length-19 scan](entropy_distance/checks.txt).
+
 ## Scope and invariant
 
 For nonnegative N, the counter enumerates subsets of the zero-based interval [0, N) that contain no triple a, a+d, a+2d with d>0. Relative to the paper's [1, N] convention this is just translation. A branch appends only elements greater than the current maximum. When it appends y, each already chosen a<y marks c=2y-a as forbidden. A future element blocked this way would be the largest of a completed triple; every completed triple would be caught by precisely this rule for its first two terms. Thus the search visits each legal subset once. Count by largest element and prefix-sum those buckets, including the empty set in every prefix.

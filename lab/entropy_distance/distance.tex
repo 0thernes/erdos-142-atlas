@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Counting progression-free sets by deletion distance to a matching},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\overline R_x}
+\newcommand{\lgc}{\log_2}
+\newcommand{\src}[2]{\href{https://github.com/0thernes/erdos-142-atlas/tree/21262915c3bfa4e6278ef7f062b492974b9cb7b8/lab/#1}{#2}}
+\title{Counting progression-free sets by deletion\\distance to a matching}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\tau$ be the minimum size of a transversal of a finite $k$-uniform
+hypergraph and let $t$ be the fewest vertices one must delete to leave
+pairwise disjoint edges. For $k\ge3$ we bound the proportion of independent
+sets by $(1-2^{-k})^\tau g_k^t$ with explicit $g_k<1$. For triples one may
+take $g_3=239/250$. The sharp factor for a packing of overlapping edge
+pairs fails when charged per deletion. A family of five progressions on
+$3k-1$ integers exhibits this failure for every $k$. For triples the best
+universal deletion factor on induced progression hosts is therefore
+between $\sqrt{304/343}$ and $239/250$. We give a quantitative application
+to the comparison with hosts of maximum progression degree one.
+\end{abstract}
+\noindent\textbf{MSC 2020.} Primary 05D05, 11B25. Secondary 05C65, 05A16.
+
+\section{Introduction}
+Write $r_k(N)$ for the largest size of a subset of $[N]=\{1,\ldots,N\}$
+containing no nonconstant arithmetic progression of length $k$.
+Erd\H os problem \#142 asks for its asymptotic behaviour.
+A related enumeration question asks whether the base-two logarithm of the
+number of such subsets is $(1+o(1))r_k(N)$ along all integers $N$.
+Every subset of an extremal set contributes to the lower bound.
+An upper bound must also control hosts with many overlapping progressions.
+
+Yang's cover estimate \cite[Lemma 5.1]{yang} bounds the fraction of
+independent sets by $(1-2^{-k})^\tau$. It is exact for a matching.
+The packing refinement \cite{pack} quantifies the loss for disjoint
+supports of overlapping pairs. Deleting vertices to reach a matching
+measures a different obstruction. For example, if the edge intersection
+graph is a five-cycle, every two overlapping pairs have intersecting
+supports, but no one vertex deletion suffices. We ask how much one can
+deduct per necessary deletion. An independent lower estimate in
+\cite{lower} uses this same distance. We prove an upper estimate and
+exhibit a limit on its constant. Neither asymptotic question is resolved.
+
+\section{Preliminaries}
+Let $\HH=(U,F)$ be a simple finite hypergraph, $v=|U|$, and let
+$I(\HH)$ count subsets containing no edge. Put $P=I(\HH)/2^v$.
+Write $\alpha$ for the maximum independent size and $\tau=v-\alpha$
+for the minimum number of vertices meeting every edge. Unless otherwise
+specified, all edges have size $k\ge3$. Define
+\[
+ t=\min\{|D|:D\subseteq U,\quad
+       \{e\in F:e\cap D=\varnothing\}\text{ is a matching}\}.
+\]
+A matching consists of pairwise disjoint edges and may be empty.
+Let $\nu$ be the maximum number of intersecting pairs of distinct edges
+whose unions are pairwise disjoint. Then $\nu\le t\le\tau$. Indeed,
+$D$ must meet every such union, and every transversal is admissible.
+
+Throughout put
+\[
+ q_j=1-2^{-j},\qquad u=2^{-k},\qquad p=q_k,\qquad
+ \gamma=1-\frac{u(1-2u)}{2p^2}.
+\]
+The earlier upper estimate is $P\le p^\tau\gamma^\nu$ \cite{pack}.
+The complementary lower estimate of \cite{lower} at fair sampling is
+$P\ge p^{|F|}(1+u^2/p^2)^t$. Thus the upper and lower comparisons
+use different baseline exponents.
+
+\begin{theorem}\label{thm:main}
+For every finite $k$-uniform hypergraph with $k\ge3$,
+\[
+ P\le p^\tau g_k^t,\qquad
+ g_k=\begin{cases}239/250&k=3,\\
+ 1-u(1-2u)/(3p^2)&k\ge4.
+ \end{cases}
+\]
+More generally any $0<g\le1$ works in place of $g_k$ if $x=pg$ satisfies
+\begin{equation}\label{eq:criterion}
+ x\ge q_{k-1},\qquad
+ x^2\ge q_s x+2^{-s}q_{k-s}^2\quad(1\le s<k).
+\end{equation}
+\end{theorem}
+
+\section{Formal proof of the deletion estimate}
+We sample each vertex independently with probability $1/2$.
+A queried absent vertex hits all incident constraints, so these constraints
+are discarded. A queried present vertex is removed from each remaining
+constraint. In particular a surviving constraint can become shorter.
+An empty constraint makes success impossible.
+
+\begin{lemma}\label{lem:lift}
+For families of rank at most $k$, extend $t$ by requiring every surviving
+edge after deletion to have size $k$ as well as requiring a matching.
+After any sequence of queries with $j$ absent vertices, a feasible
+residual instance has parameters $\tau'\ge\tau-j$ and $t'\ge t-j$.
+\end{lemma}
+\begin{proof}
+Adjoin the $j$ absent vertices to a residual transversal.
+It meets every original edge. Similarly extend a residual deletion set.
+Any original constraint surviving this deletion has a residual trace of
+size $k$. Its original size was at most $k$, so the constraint is
+unchanged. Consequently distinct surviving edges remain disjoint and of
+size $k$. This also explains why short constraints must be hit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First prove the assertion with a coefficient satisfying
+\eqref{eq:criterion}, using the extended distance of Lemma~\ref{lem:lift}.
+Induct on the number of unqueried vertices. An empty constraint gives
+probability zero. If $t=0$, the family is a matching of full edges,
+$\tau=|F|$, and the probability is exactly $p^\tau$. This covers the
+empty family. Otherwise, by the lemma and induction, a successful query
+branch with $j$ absences contributes at most its probability times
+\[
+ p^\tau g^t x^{-j}.
+\]
+If a lower bound on a residual exponent is negative, replacing it by
+zero only decreases this upper estimate.
+
+If an edge has size $\ell<k$, query it until its first absence.
+The branches permitting success have total mass $q_\ell$ and one
+absence. Their common normalized bound is $q_\ell/x\le1$.
+Otherwise two full edges intersect. Write them as $S\cup A,S\cup B$
+with $S,A,B$ pairwise disjoint and $|S|=s$, $1\le s<k$.
+Query $S$ up to its first absence. This accounts for mass $q_s$
+with one absence. If all of $S$ is present, query each of $A,B$ up to
+its first absence. Both are required, giving mass $2^{-s}q_{k-s}^2$
+with two absences. No other branch can succeed. The normalized estimate
+is therefore
+\[
+ \frac{q_s}{x}+\frac{2^{-s}q_{k-s}^2}{x^2}\le1.
+\]
+This proves the criterion.
+
+To verify the constants, put $a=2^{-s}$, $b=2^{-(k-s)}$, so $ab=u$.
+Expansion gives
+\[
+ p^2-q_sp-aq_{k-s}^2=u(1-a)(1-b)
+ =\frac u2\big((1-2u)+(1-2a)(1-2b)\big).
+\]
+Both factors in the final product are nonnegative. Put
+$d=u(1-2u)/(3p)$. Then $0<d\le u$, so $p-d\ge q_{k-1}$.
+Replacing $p$ by $p-d$ on the left costs
+$(2p-q_s)d-d^2\le 3pd/2=u(1-2u)/2$, since $q_s\ge p/2$.
+This proves the stated formula for $k\ge4$. For triples take
+$x=1673/2000\ge3/4$. The two slacks
+$x^2-q_sx-2^{-s}q_{3-s}^2$ are respectively
+$929/4000000$ and $39429/4000000$.
+\end{proof}
+
+\section{Why the packing constant cannot be charged per deletion}
+\begin{proposition}\label{prop:cycle}
+For each $k\ge3$ there is a set of $3k-1$ nonnegative integers whose
+induced $k$-progression hypergraph satisfies
+\[
+ \tau=3,\quad t=2,\quad \nu=1,\qquad
+ P-p^3\gamma^2=\frac{u^2(1-2u)}{4p}>0.
+\]
+\end{proposition}
+\begin{proof}
+Let $L=k(k-1)$. Use the following points on the boundary of the triangle
+$0\le y\le x\le L$:
+\begin{align*}
+ &(i(k-1),0),\quad (L,i(k-1))&& (0\le i\le k),\\
+ &(ik,ik)&& (0\le i\le k-1).
+\end{align*}
+The three shared corners give $3k-1$ distinct points. Encode $(x,y)$ as
+$x+(2L+1)y$. For three consecutive terms of an arithmetic progression,
+the second difference of the first coordinate is divisible by $2L+1$
+and has absolute value at most $2L$. Hence both coordinate sequences are
+arithmetic. The second point lies on a side. One of the nonnegative
+affine functions $y,L-x,x-y$ vanishes there. Its values at the two
+neighbours must both vanish, and by linearity the entire progression
+lies on this side. On a side with $k$ or $k+1$ equally spaced points,
+a step of two or more spacings would require $2(k-1)>k$ spacings.
+Thus the horizontal and vertical sides each give two consecutive windows
+and the diagonal gives one.
+
+These five edges meet cyclically. Two of the five intersections have size
+$k-1$ on their respective long sides and the other three intersections
+are the corners. No point belongs to three edges. The three corners form
+a minimum transversal. A single deletion removes at most two adjacent
+edges, leaving an intersecting pair. Deleting $(0,0)$ and $(L,0)$
+leaves just the top vertical window. Two disjoint pairs of adjacent
+vertices in a five-cycle always have an edge between them, so $\nu=1$.
+
+Condition on the presence of the corner $(L,0)$. If absent, one window
+remains on each long side, giving probability $p^2$ before the diagonal
+constraint. A full diagonal has probability $u$ and then these windows
+both survive the avoidance test with probability $(1-2u)^2$.
+If the corner is present, each long side must miss an interior point,
+and the diagonal condition is independent of the interiors. Consequently
+\[
+ P=\tfrac12\big(p^2-u(1-2u)^2+p(1-2u)^2\big)
+  =\tfrac12\big(p^2+(1-2u)^3\big).
+\]
+Subtracting $p^3\gamma^2$ gives the claimed gap.
+\end{proof}
+
+For triples a smaller-diameter realization is
+\[
+ U=\{0,1,2,3,7,9,11,18\}.
+\]
+Its only progressions are $(0,1,2),(1,2,3),(3,7,11),(7,9,11)$
+and $(0,9,18)$. The same incidence pattern gives
+\[
+ \frac{152}{256}=\frac{532}{896}>\frac{529}{896}
+  =\left(\frac78\right)^3\left(\frac{46}{49}\right)^2.
+\]
+Thus a universal factor $g$ must satisfy $g^2\ge304/343$.
+The gap can be amplified. In a base larger than twice the largest element,
+place copies at high digits $1,2,4,\ldots,2^{m-1}$. The second-difference
+argument separates digits. Distinct powers of two cannot sum to a power of
+two, so every progression stays inside a copy. The two minima add and
+probabilities multiply. The ratio to $p^\tau\gamma^t$ grows exponentially
+in $m$. The earlier bound with exponent $\nu$ is unaffected.
+
+\section{A comparison at every length}
+Write $H(U)=\lgc I(\HH(U))$ for the progression hypergraph on
+$U\subseteq[N]$. Let $H_1(N)$ be the maximum of $H(U)$ over hosts
+of maximum progression degree at most one. Set
+\[
+ R=r_k(N),\qquad \kappa=-\lgc p,\qquad
+ \delta=-\lgc g_k,\qquad B(v)=\kappa R+(1-\kappa)v.
+\]
+\begin{corollary}\label{cor:host}
+Every $v$-point host satisfies
+\[
+ H(U)\le\min\{B(v)-\delta t,\ H_1(N)+t\}
+ \le \frac{B(v)+\delta H_1(N)}{1+\delta}.
+\]
+\end{corollary}
+\begin{proof}
+Use $\tau=v-\alpha\ge v-R$ in Theorem~\ref{thm:main}.
+Restriction to a matching host obtained by deleting $t$ points has
+fibres of size at most $2^t$. Average the bounds with weights
+$1/(1+\delta)$ and $\delta/(1+\delta)$.
+\end{proof}
+For triples the weight on $H_1(N)$ is about $0.061$.
+The packing argument in \cite{pack} gives the smaller weight
+$(-\lgc\gamma)/(\lgc 25-\lgc\gamma)$, about $0.019$.
+This improves that interpolation when $H_1(N)<B(v)$. One can always
+take the minimum with the original packing estimate.
+
+For completeness we spell out the analytic input needed for an
+asymptotic application. For primes $\ell\le x$ put
+\[
+ \vartheta(x)=\sum_{\ell\le x}\ln\ell,\qquad
+ \bb=\frac{\sum_{\ell\le x}(\ln\ell)\ell r_k(\lceil N/\ell\rceil)}
+                 {\vartheta(x)} .
+\]
+The container and prime estimates of \cite[Proposition 2.4 and Lemma 3.1]{yang}
+give a covering of all independent sets by $2^{o(R)}$ containers of size
+at most $\bb+o(R)$ when $x/\ln N\to\infty$. In detail, the two errors
+in the logarithm of the count and the size bound are respectively
+$O_k(R\log K/K^3)$ and $O_k(RK^{a+1}\ln N/\vartheta(x))$ for a fixed
+exponent $a>0$ in that input. Take
+$K=(\vartheta(x)/\ln N)^{1/(2(a+1))}$ and use
+$\vartheta(x)\asymp x$. Apply Corollary~\ref{cor:host} to a container
+maximizing $H$ and sum over the covering. This gives
+\[
+ H([N])-R\ \le\
+ \frac{(1-\kappa)(\bb-R)+\delta(H_1(N)-R)}{1+\delta}+o(R).
+\]
+Neither excess on the right has been proved negligible for every
+length here. In particular, a gain in the interpolation coefficient
+alone gives no asymptotic equivalent for $r_k(N)$.
+
+\section{Lean 4 verification architecture}
+The formalization uses Lean 4.35.0 and Mathlib.
+The earlier \texttt{Cover.lean} supplies the rank bound for the
+zero-penalty base case. In \texttt{Deletion.lean}, \texttt{Far} keeps
+the original edge labels and records the unqueried vertex set.
+The lemma \texttt{branch} lifts both certificates. The lemmas
+\texttt{short} and \texttt{two} assemble the stopping rules, and
+\texttt{independent} counts actual subsets by taking complements.
+\texttt{Price.lean} checks the rational inequalities. The theorem
+\texttt{uniform\_bound} in \texttt{Main.lean} combines them for arbitrary
+certified lower bounds on $\tau,t$. The exact gap identity is
+\texttt{cycle\_gap}. The standard-library file \texttt{CycleWitness.lean}
+checks all triples, all subsets, both minima and the strict inequality
+for the eight-point integer example by kernel reduction.
+In \texttt{Triangle.lean}, \texttt{induced} establishes both directions
+of the five-window classification on the digit-encoded host for every
+$k\ge3$.
+
+An independent integer verifier checks all $524\,288$ induced hosts in
+$\{0,\ldots,18\}$ for triples. There are six violations of the proposed
+$\gamma^t$ substitution and none of the proved $g_3^t$ bound.
+It also regenerates the triangle family through $k=32$ and checks
+\eqref{eq:criterion} through $k=128$. For the five-window pattern, \texttt{CycleCover.lean} verifies the
+minima and packing number on arbitrary nonempty blocks and
+\texttt{CycleCount.lean} enumerates choices of the three corners and
+three interiors. The theorem \texttt{strict\_cycle} gives strict failure
+for these block counts for every $k\ge3$. Identifying the three corners
+and interiors of the geometric realization with these abstract blocks,
+the amplification and the asymptotic application are arguments in
+this paper.
+
+\paragraph{Acknowledgements.}
+OpenAI Codex and collaborating AI agents assisted with conjecture testing,
+proof development, formalization and preparation of this manuscript.
+The results are unrefereed. No claim of historical priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{pack} A. S. Donahue, \emph{A sharp overlap penalty for counting
+progression-free subsets}, \src{entropy_e1}{Erd\H os \#142 Atlas, item 26},
+11 December 2026.
+\bibitem{lower} A. S. Donahue, \emph{A sharp avoidance bound from vertex deletion
+distance}, \src{entropy_stability}{Erd\H os \#142 Atlas, item 26},
+11 December 2026.
+\bibitem{yang} T. Yang, \emph{Hypergraph containers with deferred constraints:
+counting sets without arithmetic progressions},
+\href{https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf}{author's manuscript},
+Sections 2, 3 and 5.
+\end{thebibliography}
+\end{document}
