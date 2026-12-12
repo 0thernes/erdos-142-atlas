@@ -3201,6 +3201,10 @@ add("MARG6F2", "gap", "Everything",
     "lab/one_sided/Margin.lean, raiseAll and tight, priority: unverified",
     "A larger gain uses more information from the witness.", "fixed", "proof-checked")
 
+add('PG35F1', 'gap', 'Formalization', 'For k ≥ 3 and s ≥ 1, bounded gaps between the k and k+s maxima along a subsequence force one infinite k-free set with every prefix count at least r_(k+s)(ceil(st/(s+1))) minus one fixed constant. The universal buffer floor((L−1)/s) is optimal for arbitrary blocks.', 'lab/persistent_gap/PersistentGap.lean, Splice.long_infinite, Splice.sharp_buffer. SP-35 and SP-46.', 'Decide which alternative holds for the three-term and four-term pair.', 'accepted', 'proof-checked')
+add('PG35F2', 'gap', 'Formalization', 'A chain across d forbidden lengths has a persistent gap at least the endpoint difference divided by d when the shorter endpoint uses interval length 2^d L. The selected index j works from length 2^(K−1−j) L onward.', 'lab/persistent_gap/PersistentGap.lean, Splice.telescope, Splice.fixed_scale_bound. Related findings SP35F1 and SP35F2.', 'Find the optimal tradeoff between delay and the guaranteed gap.', 'accepted', 'proof-checked')
+add('PG35F3', 'gap', 'Formalization', 'For all k > 4096 the Rankin construction gives an eventual interval lower bound with logarithmic exponent 1/13. The standalone SP-35 proof now requires only the published triple upper estimate.', 'lab/persistent_gap/PersistentGap.lean, Rankin.growth, Rankin.at_length, Rankin.lower and Rankin.sp35. Classical construction, arXiv 0811.3057, Corollary 1.', 'Check the end-to-end supplement in Frontier Dossier issue 1 and seek a specified index.', 'accepted', 'proof-checked')
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

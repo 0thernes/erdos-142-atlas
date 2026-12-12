@@ -1,0 +1,247 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\low}{\lambda_-}
+\newcommand{\high}{\lambda_+}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Two-sided test for a reflection tower]{A two-sided growth test for a fixed\\ reflection-doubling tower}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research note. Independent review is pending.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 47B65. Secondary 11B25, 65G20}
+\keywords{Positive operator, Behrend construction, interpolation error, arithmetic progression}
+\begin{abstract}
+We reuse the positive array published by Danil Pokulevskii for a
+displacement refinement of Deldor14's two-state construction. Exact endpoint integrals and separate bounds on the two signs
+of the interpolation error give a growth test on the same array. Subject to the reported finite computation, the
+spectral radius of this particular operator lies in
+$[0.580509649939320,0.580509661883028]$. We also bound the change in the
+growth test under a uniform perturbation of the displacement. The
+integer application requires a separate geometric transfer.
+\end{abstract}
+\maketitle
+
+\section{Introduction and preliminaries}
+Write $r_3(N)$ for the largest size of a subset of $\{1,\ldots,N\}$
+without a nonconstant three-term progression. In a class of geometric
+lower bounds the volume rate $\lambda$ leads to the base-two coefficient
+\[
+ c(\lambda)=2\sqrt{2\log_2(1/\lambda)}
+ \quad\text{in}\quad
+ r_3(N)\ge N2^{-(c(\lambda)+o(1))\sqrt{\log_2 N}}.
+\]
+This implication depends on the geometry of the construction.
+The coefficient decreases as the rate increases.
+The problem considered here is to bound how much a better certificate
+for a \emph{fixed} volume operator could improve the rate.
+
+We use the operator and witness in Pokulevskii's public package
+\cite{pk}, a refinement of the two-state construction of Deldor14
+\cite{dd}. The original lower rate is $58050963/10^8$.
+We keep both the parameters and the entire witness unchanged.
+Let $K=[-3/8,5/8]\times[-5/4,3/4]$. Put
+\[
+ a=\tfrac{336557}{500000},\quad k=\tfrac{4679}{16384},\quad
+ g=a(1/(2k)-2),\quad r=k+1/256,\quad b=cr+d,
+\]
+where $(e,h,c,d)=10^{-6}(-1711,1723,916,-26)$. Define
+\[
+ v(s,t)=\begin{cases}
+ gs+et &s\le1/4,\\
+ (g+2a)s-a/2+et &1/4\le s\le k,\\
+ et+256(s-k)(ht+b)& k\le s\le r,\\
+ (e+h)t+cs+d&s\ge r .
+ \end{cases}
+\]
+Set $A=v-a/3$, $B=A+2a(1/2+\min(0,s))$,
+$D=2a/3-2v$, $E=D-4a\max(0,\min(1/4,s))$.
+On real continuous functions on $K$ with the supremum norm put
+\[
+ (T_v f)(s,t)=\frac1{2a}\int_A^B f(z,s)\,dz+
+               \frac1{4a}\int_E^D f(z,-2s)\,dz .
+\]
+The formulas for $v$ agree at shared boundaries. Endpoints and child
+coordinates lie in the stated domain, as can be checked at the twelve
+corners obtained by cutting the first axis at $0,1/4,k,r$.
+Each endpoint is affine in either coordinate separately on each strip.
+In particular $T_v$ is positive and bounded.
+Write $\rho(T)=\lim_{n\to\infty}\norm{T^n}^{1/n}$, using the induced
+operator norm. Submultiplicativity gives the limit.
+
+\section{Formal proof and finite calculation}
+\begin{lemma}\label{l:order}
+If $0<m_0\le f\le M_0$ and $0\le L\le U$ satisfy $Lf\le Tf\le Uf$
+for a positive linear operator on $C(K)$, then $L\le\rho(T)\le U$.
+Moreover, any continuous displacement $w$ with the same interval
+widths, valid endpoints, and $\norm{w-v}\le\eta$ satisfies
+\[
+ \max(0,L-\eta H)\le \rho(T_w)\le U+\eta H,\qquad
+ H=(M_0-m_0)/(a m_0)
+\]
+when $T=T_v$.
+\end{lemma}
+\begin{proof}
+Order preservation and homogeneity give $L^nf\le T^nf\le U^nf$.
+Thus $\norm{T^n}\ge L^n$. For $\norm{u}\le1$, use
+$|T^nu|\le T^n1\le T^nf/m_0\le U^nM_0/m_0$ and take roots.
+Translation of an integration interval by $z$ changes its integral by
+at most $|z|(M_0-m_0)$, by integrating the difference of the two
+translated endpoint values. The two shifts are $w-v$ and $-2(w-v)$.
+Their weighted errors sum to at most $\eta(M_0-m_0)/a\le\eta H f$.
+Apply the first assertion to the perturbed comparison, using positivity
+if the lower coefficient becomes negative.
+\end{proof}
+
+\begin{theorem}[Computer-assisted]\label{t:result}
+For the stated $v$, with the finite inputs and checks below,
+\[
+ \low=\frac{580509649939320}{10^{15}}
+ \ \le\ \rho(T_v)\ \le\
+ \high=\frac{580509661883028}{10^{15}} .
+\]
+For these inputs the constant $H$ in Lemma~\ref{l:order} is less than $12$.
+\end{theorem}
+\begin{proof}
+Let $n=32768$, $m=128$, $Q=3\cdot4679\cdot10^6\cdot128$. The array in
+\cite{pk} on $s_i=-3/8+i/n$, $t_j=-5/4+2j/m$ defines $f$ by bilinear
+interpolation. The minimum and maximum entries are $1169628590$
+and $10^{10}$. Thus $H<12$ by division.
+
+\subsection*{Signed error bounds}
+A single absolute second derivative bound would discard the direction
+of the interpolation error. We instead compute two local allowances.
+Cut the column indices at every multiple of 128 and at $21646,21774$.
+The resulting 258 closed blocks include the displacement breakpoints
+$0,1/4,k,r$ in their boundaries. The child coordinates $s$ and $-2s$
+have vertical grid indices $56+i/512$ and $128-2i/512$ at column $i$.
+Each therefore stays in a single closed vertical strip on a block.
+
+Fix a block and let $F=T_v f$. For each endpoint $x$ in the order
+$A,B,E,D$ use the respective weight
+$w=-1/(2a),1/(2a),-1/(4a),1/(4a)$, and write $u=s$ or $-2s$ for the
+associated child coordinate. For $s\le0$ the second integral is
+identically zero and its two endpoint terms can be omitted.
+The contributions to the pure second derivatives of $F$ are
+\[
+ w\big(f_z(x,u)x_s^2+2f_u(x,u)x_s u_s\big),\qquad
+ w f_z(x,u)x_t^2 .
+\]
+Indeed, along either coordinate the moving endpoint is affine. In
+the chosen child strip $f(z,u)$ is affine in $u$. Differentiating the
+primitive $\int_{-3/8}^{x}f(z,u)\,dz$ gives these formulas almost
+everywhere. The first derivative remains continuous at crossings of
+horizontal interpolation knots. If an endpoint stays on a knot the
+terms involving its slope vanish. The first derivative on each
+segment is thus Lipschitz, by the bounds on its finitely many pieces.
+
+Here is the interval calculation in detail. Take the smallest and
+largest corner values of $x$ on the block times the full $t$ interval.
+Include every closed horizontal grid cell meeting that range.
+For $f_z$ use the range of all horizontal first differences times
+$n$ along both edges of the chosen child strip over these cells.
+For $f_u$ use all vertical differences times $m/2$ at their vertices.
+These ranges enclose the corresponding partials by linearity on
+each cell. For $x_s$ take the range of the two horizontal secant slopes
+at the extremes of $t$. For $x_t$ take the two vertical slopes at the
+extremes of $s$. Bilinearity justifies both ranges. Evaluate each
+displayed contribution by interval addition, multiplication and
+squaring, including zero when the squared interval crosses zero.
+Sum the four contributions to obtain intervals $[p_s,q_s]$ and
+$[p_t,q_t]$.
+
+Writing $z_+=\max(z,0)$, round each of the following numbers upward
+to a multiple of $10^{-6}$ in witness units:
+\[
+ e_-=\frac{(q_s)_+}{8n^2}+\frac{(q_t)_+}{2m^2},\qquad
+ e_+=\frac{(-p_s)_+}{8n^2}+\frac{(-p_t)_+}{2m^2}.
+\]
+If $I$ denotes cellwise bilinear interpolation, then
+$IF-e_-\le F\le IF+e_+$. For a segment of length $h_0$ with second
+derivative between $p$ and $q$, the chord minus the function at
+distance $y$ from the left endpoint lies between $py(h_0-y)/2$ and
+$qy(h_0-y)/2$. This follows by subtracting the corresponding
+parabolas. Apply the estimate in each coordinate and use positivity
+of chord interpolation. At column $i$ take the componentwise maximum
+of the allowances from all incident blocks, denoted $e_{i,-},e_{i,+}$.
+The respective global maxima are $1.849286$ and $8.573742$.
+
+\subsection*{Exact nodal integration}
+At each $s_i$ the endpoints are affine in $t$. For each endpoint
+the program checks that its position measured from $-3/8$ and its
+increment per vertical step are both integral multiples of $1/(nQ)$.
+This permits exact integration. For one horizontal row write $y_i$
+for its nodal values and $P_i=\sum_{j<i}(y_j+y_{j+1})$. At offset
+$x/Q$ of cell $i$ the primitive multiplied by $2nQ^2$ is
+\[
+ P_i Q^2+x(2Q-x)y_i+x^2y_{i+1}.
+\]
+At the rightmost node only the prefix is used. Take differences,
+interpolate in the child coordinate with denominator 512 and combine
+both branches with their weights. This gives $F_{ij}=F(s_i,t_j)$
+without rounding its endpoints or its integrals.
+
+For $S=10^{15}$ the integer calculation in \texttt{enclose.py}
+over all $(n+1)(m+1)=4227201$ pairs gives
+\begin{align*}
+ \min_{i,j}\left\lfloor S(F_{ij}-e_{i,-})/f_{ij}\right\rfloor
+ &=580509649939320 &&(17,104),\\
+ \max_{i,j}\left\lceil S(F_{ij}+e_{i,+})/f_{ij}\right\rceil
+ &=580509661883028 &&(6915,4).
+\end{align*}
+Within any cell the four nodal tests hold with the common allowances
+of its block, since these never exceed the nodal allowances.
+Bilinear interpolation now gives $\low f+e_-\le IF\le\high f-e_+$.
+The signed error estimate yields $\low f\le F\le\high f$ everywhere.
+Apply Lemma~\ref{l:order}.
+\end{proof}
+
+\section{Interpretation and verification}
+For $\eta\le10^{-9}$ the same argument gives
+$\rho(T_w)\le0.580509673883028$ for any admissible perturbation above.
+This upper bound applies only to the specified operator family.
+It gives no upper bound on $r_3(N)$. If the geometric height and
+fixed-depth integer transfer of \cite{pk} hold, then the lower side
+gives $c(\low)<2.505367111401$. The script encloses the logarithms by
+summing $2z^j/j$ over odd $j\le119$, where $z=(x-1)/(x+1)$,
+and bounding the tail by $2z^{121}/(121(1-z^2))$.
+The improvement concerns a numerical constant. The square-root exponent
+is unchanged and Erd\H{o}s problem~142 remains open.
+
+\subsection*{Lean 4 verification architecture}
+In \texttt{Comparison.lean}, \texttt{TwoSided.interpolate} proves
+the passage from bounded node values to the two-sided test for arbitrary
+finite nonnegative weights summing to one. The theorem
+\texttt{TwoSided.growth} checks the induction for order-preserving
+positively homogeneous maps. On the space of continuous real functions
+over a nonempty compact space, \texttt{NormGrowth.lean} proves the
+norm comparison at each power, existence and enclosure of the growth
+limit (\texttt{TwoSided.rate\_bounds}), and the consequence of a
+uniform error bound on the witness (\texttt{TwoSided.perturbed\_rate}).
+The realization of the integral operator, derivative and translation
+estimates, numerical tests and application to integer sets remain
+outside these Lean statements.
+
+\subsection*{Provenance}
+The displacement parameters, witness array and chord estimates are due
+to the authors cited below. The new calculation brackets both sides
+on that same array. OpenAI Codex agents assisted with the derivation,
+implementation and text. No claim of priority or external review is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{dd} Deldor14, \emph{Two-state window and displacement},
+\href{https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md}{research record, commit 901dc30}.
+\bibitem{pk} D. Pokulevskii (555tery), \emph{Behrend constant 2.505367},
+\href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{proof and computational package, commit 091d255}.
+See also \href{https://github.com/0thernes/erdos-142-atlas/issues/6}{Atlas issue 6}.
+\end{thebibliography}
+\end{document}

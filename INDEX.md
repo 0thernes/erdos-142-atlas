@@ -22,6 +22,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 |---|---|---|
 | `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
 | `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
+| [Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) | proof-checked | Infinite prefix bound, sharp buffers, delayed comparison and a Rankin lower estimate |
 | [Repeated squaring](lab/dyadic_sampling/README.md) | proof-checked | Sharp subadditive sampling factor and a vanishing criterion for the three-term interval maximum |
 | [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 51 seed points for 65 in [365] |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
@@ -36,6 +37,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Sharp avoidance and equality](lab/entropy_stability/README.md) | proof-checked | [Finite deletion theorem](lab/entropy_stability/sharp-avoidance.pdf), [standalone Lean 4](lab/entropy_stability/SharpAvoidance.lean) and [independent enumeration](lab/entropy_stability/verify_stability.py) |
 | [SP-43 under a degree cap](lab/entropy_transfer/degree-transfer.pdf) | paper-only | [Finite charge proof](lab/entropy_transfer/Peeling.lean) and [exact triple search](lab/entropy_transfer/degree-five.csv) through length 20 |
 | [Random hosts and SP-42](lab/entropy_transfer/README.md) | derived, unrefereed | [Working paper](lab/entropy_transfer/random-hosts.pdf), finite Lean proofs and [nearest-dimension comparison](lab/nearest_dimension/README.md) |
+| [Fixed two-state tower](lab/two_sided_tower/README.md) | computer-assisted | Two-sided growth test for [issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6). [Paper](lab/two_sided_tower/Enclosure.pdf) and [operator norm proof](lab/two_sided_tower/NormGrowth.lean). |
 | [Exact cardinality](lab/exact_cardinality/README.md) | proof-checked | Finite transfer to exact size. The [paper](lab/exact_cardinality/ExactSize.pdf) includes separate written and conditional results. [Roadmap review](lab/exact_cardinality/CAMPAIGN.md) covers items 8–28. |
 | [Item 12, Fourier mixtures](lab/lasserre_fourier/README.md) | paper-only | [All-order Lasserre lower bound draft](lab/lasserre_fourier/FourierLasserre.pdf), finite replay and partial Lean verification |
 | [Dyadic regularity](lab/dyadic_regularity/README.md) | proof-checked | Relative oscillation, all shorter intervals on good shells and a sharp scalar modulus. [Evidence review for 8–28](lab/dyadic_regularity/ROADMAP.md) |

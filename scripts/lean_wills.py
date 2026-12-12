@@ -686,6 +686,10 @@ def collect() -> tuple[list[dict[str, str]], list[str]]:
         if not ident:
             continue
         nxt = _seat_gap_will(row)
+        if ident in {"E142-G-0598", "E142-G-1062"}:
+            # Preserve the recorded seat status. Point readers to the later resolution.
+            nxt = ("cite SP35F2 for existential divergence and PG35F1 for the prefix alternative. "
+                   "Determine whether the gap diverges for k = 3. The original seat status is historical.")
         rows.append({"id": ident, "kind": "seat-gap",
                      "cls": row.get("class") or "",
                      "zone": row.get("zone") or "",

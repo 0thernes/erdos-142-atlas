@@ -341,7 +341,6 @@ def main(argv=None):
                         help="verify the committed map is a fixed point and nothing is unclassified")
     args = parser.parse_args(argv)
     root = ROOT
-    text = render(root)
     target = root / OUTPUT
     if args.check:
         # The classification is the invariant, not the byte counts.  The tree
@@ -367,6 +366,7 @@ def main(argv=None):
         print("repo_map: every top-level path is classified and the committed map agrees "
               "with the rule table (%d paths)" % len(rows))
         return 0
+    text = render(root)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8", newline="\n")
     rows = entries(root)
