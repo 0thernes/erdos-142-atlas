@@ -10,6 +10,23 @@ import live_status
 
 
 class PagesTests(unittest.TestCase):
+    def test_release_navigation_works_before_the_next_tag(self):
+        import build_site
+
+        # The working version can change before a release is published.
+        with patch.object(build_site, "atlas_version", return_value="77.88.99"):
+            main, _, _ = build_site.build()
+            pages = {"index.html": main, **build_site.companion_pages()}
+        repo = build_site.REPO_URL
+        for name, html in pages.items():
+            with self.subTest(page=name):
+                self.assertIn(f'<a href="{repo}/releases/latest">Latest release</a>', html)
+                self.assertIn("v77.88.99", html)
+                self.assertNotIn("docs/RELEASE_v77.88.99.md", html)
+                self.assertNotIn(f"{repo}/releases/tag/v77.88.99", html)
+                self.assertNotIn(">v77.88.99 release</a>", html)
+                self.assertNotIn("current tagged edition", html.lower())
+
     def test_all_pages_have_a_keyboard_shortcut_past_navigation(self):
         import build_site
 

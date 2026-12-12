@@ -6,6 +6,8 @@
 
 The new comparison uses a fixed displacement and witness. The [scalar affine bound](lab/affine_ceiling/README.md) covers arbitrary depths in another family. Neither result resolves Erdős #142. These versions identify source on main. Cite the exact commit when reproducing a calculation.
 
+- [Three-part interval bounds](lab/three_part_splits/README.md) reduce the upper estimate for the sum of split losses from 8 + 14Δ to 9/5 + 7Δ. The optimal constant in [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open.
+
 ## v0.26.0 (Prime-length thresholds) — 2026-12-12
 
 **Prime-length progressions · computer-assisted · unrefereed.** The [paper](lab/prime_thresholds/Grid.pdf) gives an argument for Maran, Reddy, Sharma and Tripathi’s Conjecture 4.2, $w_2(p;p+2)=p(p-1)+3$ for primes $p>3$. It combines a rigidity proof for $p\ge29$ with exhaustive checks through 23. [Lean components and independent SAT replay](lab/prime_thresholds/README.md) · [Exact thresholds near primes](lab/prime_thresholds/Thresholds.pdf) · [Local curvature and counterexamples](lab/local_curvature/README.md). The fixed-length asymptotic question in Erdős #142 remains open.

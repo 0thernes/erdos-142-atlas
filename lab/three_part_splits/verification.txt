@@ -1,0 +1,134 @@
+Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Extremal.lean 3640077fe7f42216443dbf378804cbcb54440a9416b1aa88451b2334607f17b3
+'Extremal.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremal.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremal.roth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremal.roth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremal.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extremal.product_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+RampCriterion.lean 7a085a674e864f508a23f8c8f27a1bb93aaf5dd5be80d355a917b63f1e3c20cd
+'RampCriterion.tri_twice' depends on axioms: [propext, Quot.sound]
+'RampCriterion.telescope' depends on axioms: [propext, Quot.sound]
+'RampCriterion.product_bound' depends on axioms: [propext, Quot.sound]
+'RampCriterion.additive_bound' depends on axioms: [propext, Quot.sound]
+'RampCriterion.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampCriterion.criterion_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampCriterion.scaling_upper' depends on axioms: [propext, Quot.sound]
+'RampCriterion.scaling_iff' depends on axioms: [propext, Quot.sound]
+'RampCriterion.scaling_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cuts.lean d22c7320ee05124d201f7d994874658380796cc0c7aa0a9b61b0d4b3a332a5ef
+'Cuts.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.small_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.allCuts_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Curvature.lean bbd2cc8992f52a86787166f74e18548f5be0792819c1132188f27512270c95cf
+'DyadicCurvature.fullGrowth_of_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCurvature.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Envelopes.lean bc252293fe3b35d428050570f5529ae3c8b47ea76556846d295273db56d30223
+'Envelopes.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelopes.mixed_iff_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sampling.lean c377e3f59d07e22355acd4eaff0c9313003ccdf56b84d07d13329208f8131071
+'Sampling.dyadic_iff_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.curvature_iff_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.curvature_iff_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.mixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks.lean e86068954dfc395c6c31b220a255135c242a8e399e570e43feb06c3d3ddd7ce5
+'SphereBlocks.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interval.lean 60dfd880f6bed8c36dd0473f4504cbc8dd67acdcd953801986230d3e42aeaaff
+'Interval142.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval142.single_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval142.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval142.all_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval142.integer_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval142.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogBudget.lean aaa16a41001feb6448a56cb5f388b9ff51401c8a73cfc022d128818bb14a22bd
+'LogBudget.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moment.lean f9216d0b4a5081d28c242ce64e399f05a6190fa4ecdfd99b9df3c2647fc50997
+'Moment.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EverySplit.lean f09b13e4143681d0da996d4fe706cb663dd5c7cf0521ef3e62958a281fa8e96e
+'EverySplit.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EverySplit.exceptional_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Energy.lean 93967e226f5e12a4db0bf2476b3f2fdc1c59041d93eabdceadf1669c530fd9ca
+'Energy.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gluing.lean 636243e435635020d471ca8d710204f0e197812ccd006e20a4a87067780b3cfb
+'Triple.glue_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.lean 4104437df8d2d073cac3792c832f47b02584be301c2647cc02b832ebe8d4a16d
+'Triple.cap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogStep.lean 517c67514ed6f529a80d3d47bbe03aba7cee1519d36280ec248bc2e11aacafdf
+'Triple.log_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Charge.lean ed28e66f8605bed1f10745a2fde62bd7292beb7bd5a891029d67c0e6666e7448
+'Triple.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratios.lean e01ad4b9ee5501b779af722a3c5f7a9ec4f2038e27309e483f9b1e1506dbf75c
+'Triple.b_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockSeven.lean 5d071ba268cf1b79473a69ea7d5ccc3126b1650957c68e8b84503dbbc7a8f0eb
+'Triple.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.sharp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallSide.lean 3ba5201586c50bdb646ffd5a757fc1dda835994bb2921e9ab3828c8a3b360912
+'Triple.doubling_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.ordered_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.small_side_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.small_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pair.lean b385e5a9e15f90ce3f7dd5a5656280862582eca355f762bc523a5596d85e7579
+'Triple.cut_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.small_side_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.lean 734d865123687df5be2e9feda0f22f2d801da349be5de21771640228b14906f3
+'Triple.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.issue_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=16, j=0..3 | 7567 admissible functions | 1657173 ordered triangle checks
+Sharp.witness (j,x,y,E,D,gap) = (2,3,3,1,0,2), (1,2,2,0,1)
+k=3 | r(0..16)=0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8
+  j=0 growth=2 E=0 D=0 gap<=0 worst=1 at 0+1 ratio<=1
+  j=1 growth=3/2 E=0 D=1 gap<=1 worst=3/2 at 1+2 ratio<=3/2
+  j=2 growth=4/3 E=1 D=2 gap<=4 worst=3/2 at 2+5 ratio<=7/3
+  j=3 growth=2 E=3 D=0 gap<=6 worst=8/5 at 5+5 ratio<=5/2
+  w=1,2,3,4,8 F=1,2,3,4,8 U=1,2,3,5,8 curvature=3/4,8/9,3/2 mixed=3/4,10/9,3/2
+k=4 | r(0..16)=0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10
+  j=0 growth=2 E=0 D=0 gap<=0 worst=1 at 0+1 ratio<=1
+  j=1 growth=3/2 E=0 D=1 gap<=1 worst=4/3 at 1+3 ratio<=3/2
+  j=2 growth=2 E=1 D=0 gap<=2 worst=4/3 at 1+3 ratio<=5/3
+  j=3 growth=5/3 E=1 D=2 gap<=4 worst=13/10 at 6+10 ratio<=5/3
+  w=1,2,3,6,10 F=1,2,3,6,10 U=1,2,4,6,11 curvature=3/4,4/3,5/6 mixed=1,4/3,11/9
+k=5 | r(0..16)=0,1,2,3,4,4,5,6,7,8,8,9,10,11,12,12,13
+  j=0 growth=2 E=0 D=0 gap<=0 worst=1 at 0+1 ratio<=1
+  j=1 growth=2 E=0 D=0 gap<=0 worst=1 at 0+2 ratio<=1
+  j=2 growth=7/4 E=0 D=1 gap<=1 worst=5/4 at 1+4 ratio<=5/4
+  j=3 growth=13/7 E=1 D=1 gap<=3 worst=8/7 at 4+4 ratio<=10/7
+  w=1,2,4,7,13 F=1,2,4,7,13 U=1,2,4,7,13 curvature=1,7/8,52/49 mixed=1,7/8,52/49
+PASS | 393213 subsets | finite checks only
+k=3 r(0..32)=0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,9,9,9,9,10,10,11,11,11,11,12,12,13
+k=3 j=0 F=1 F_next=2 B=0 B_next=0 D=0 L=0 cut=0+1
+k=3 j=1 F=2 F_next=3 B=0 B_next=1 D=1 L=1/2 cut=1+2
+k=3 j=2 F=3 F_next=4 B=1 B_next=4 D=2 L=1/2 cut=2+5
+k=3 j=3 F=4 F_next=8 B=4 B_next=4 D=0 L=3/5 cut=5+5
+k=3 j=4 F=8 F_next=13 B=4 B_next=6 D=3 L=1/2 cut=5+14
+k=4 r(0..32)=0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,17,17,18,18,18
+k=4 j=0 F=1 F_next=2 B=0 B_next=0 D=0 L=0 cut=0+1
+k=4 j=1 F=2 F_next=3 B=0 B_next=2 D=1 L=1/3 cut=1+3
+k=4 j=2 F=3 F_next=6 B=2 B_next=2 D=0 L=1/3 cut=1+3
+k=4 j=3 F=6 F_next=10 B=2 B_next=4 D=2 L=3/10 cut=6+10
+k=4 j=4 F=10 F_next=18 B=4 B_next=6 D=2 L=1/3 cut=10+10
+k=5 r(0..32)=0,1,2,3,4,4,5,6,7,8,8,9,10,11,12,12,13,14,15,16,16,16,16,16,17,18,18,19,20,21,21,22,22
+k=5 j=0 F=1 F_next=2 B=0 B_next=0 D=0 L=0 cut=0+1
+k=5 j=1 F=2 F_next=4 B=0 B_next=0 D=0 L=0 cut=0+2
+k=5 j=2 F=4 F_next=7 B=0 B_next=1 D=1 L=1/4 cut=1+4
+k=5 j=3 F=7 F_next=13 B=1 B_next=2 D=1 L=1/7 cut=4+4
+k=5 j=4 F=13 F_next=22 B=2 B_next=6 D=4 L=1/4 cut=4+19
+Checked 196608 masks independently through 16 sites.
+Checked 651 blocks through 32 sites for k=3..33.
+Cost 14, finite maximum 3/5 at k=3, a=3, H=1, log lower bound 0.
+Cost 7, finite maximum 3/5 at k=3, a=3, H=1, log lower bound 0.
+Scalar step passed for d=2^-t, t=1..100. Both coefficient bounds tend to 7.
+PASS | 12 prerequisite modules | 9 new modules | 67 distinct dependency reports

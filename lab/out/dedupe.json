@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 904,
-    "merged_claims": 904,
+    "input_claims": 905,
+    "merged_claims": 905,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 883,
+      "in": 884,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -496,7 +496,7 @@
     "counts": {
       "object": 299,
       "construction": 71,
-      "asymptotic": 138,
+      "asymptotic": 139,
       "meta": 396
     },
     "reflection_edges": []
@@ -31411,6 +31411,40 @@
       "formula_class_guarded": true,
       "stratum": "asymptotic",
       "fingerprint_hash": "512b44a66eddec995a1cac39b4e77fc3b327efe7efeb7e95365a513e55346511",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "TSPLIT",
+      "seat": "GLM",
+      "zone": "Asymptotics",
+      "cls": "gap",
+      "statement": "For every k at least three the relative loss of any interval cut is at most four fifths. Its shell maxima sum to at most 9/5 plus seven times the logarithmic density drop over each block. This improves DSC2.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/three_part_splits/Pair.lean and lab/three_part_splits/Endpoint.lean"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/three_part_splits/Pair.lean and lab/three_part_splits/Endpoint.lean\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "asymptotic",
+      "fingerprint_hash": "1d513878639ecccfd1899a70601001cfd456955dcbf38c23d926905f64ef2d21",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
