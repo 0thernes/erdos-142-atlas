@@ -3061,13 +3061,19 @@ add("ET16F3", "gap", "Formalization",
 
 # Current disposition of the historical SP-34 question in E142-G-0601.
 add("UD34F1", "problem", "Anything",
-    "SP-34 holds at every scale. For k >= 3 and 777 N <= 391 X, 15 r_k(N) <= 14 r_k(X). At X = 2N the parallel interval proof improves the factor to 160/137.",
+    "SP-34 holds at every scale. For k ≥ 3 and 777 N ≤ 391 X, 15 r_k(N) ≤ 14 r_k(X). At X = 2N the parallel interval proof improves the factor to 160/137.",
     "lab/uniform_doubling/Doubling.lean, UniformDoubling.positive, dilation and doubling. lab/interval_growth/IntervalGrowth.lean, IntervalGrowth.doubling. Resolves E142-G-0601. Priority unverified.",
     "Determine the best uniform factor and the lower limit. The index terminology in E142-G-0030 is a separate issue.", "accepted", "proof-checked")
 add("UD34F2", "gap", "Anything",
-    "Incomplete blocks give the factor 42/41 at 525 N <= 271 X. Doubling gives factors 6/5, 10/7 and 18/11 for k >= 4, 5 and 7 respectively.",
+    "Incomplete blocks give the factor 42/41 at 525 N ≤ 271 X. Doubling gives factors 6/5, 10/7 and 18/11 for k ≥ 4, 5 and 7 respectively.",
     "lab/uniform_doubling/Doubling.lean, UniformDoubling.near, dilation4, growth5 and growth7. Doubling.tex Table 1.",
     "Find better lower bounds at smaller dilations.", "accepted", "proof-checked")
+
+# Five-term count and slow variation.
+add("SCSTF1", "gap", "Formalization", "Five-term constant-weight digit families yield the full finite lower bound including the counting step for every admissible choice of parameters.", "lab/scale_stability/Bound.lean Five.five_bound", "Investigate other alphabets and labels.", "accepted", "proof-checked")
+add("SCSTF2", "gap", "Everything", "The five-term digit construction gives binary coefficient 5.419597 (rounded) at power 1/3, compared with P11 at 5.517446 and O’Bryant at 6.", "lab/scale_stability/FiveTerms.tex, arXiv:0811.3057v3, arXiv:2401.16106v3 section 5.2", "Compare other explicit constants and formalize the optimization.", "open", "derived")
+add("SCSTF3", "blindspot", "Formalization", "For every k ≥ 3, slow variation of the extremal density is equivalent to vanishing excess cell discrepancy at each fixed tested population threshold and complexity.", "lab/scale_stability/Equivalence.lean Stability.slow_iff_stable and Stability.reverse_budget, lab/scale_stability/Bridge.lean Stability.budget", "Prove or refute vanishing for actual extremizers.", "accepted", "proof-checked")
+add("SCSTF4", "concern", "Everything", "For doubling and two half-open chart intervals, the independent-row constant-count test has sharp maximal measure 3/5. Correlated prefix tests alone are outside this upper bound.", "lab/scale_stability/optimal_five.py, lab/scale_stability/checks.txt", "Check necessity for correlated prefixes.", "accepted", "computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

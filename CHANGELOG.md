@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **12 December 2026.** Added [the five-term count and density stability criterion](lab/scale_stability/README.md), 12 standalone Lean modules, 35 dependency checks and the [8–28 evidence audit](lab/scale_stability/audit.md). The five-term coefficient 5.419597 follows by a separate optimization. Pointwise slow variation and the original formula remain open.
+
 - **Angle 22 · 12 December 2026.** [Exposed coefficients](lab/stride_centers/README.md) adds a finite Lean certificate theorem for all endpoint pairs, exact checks of 53,295 chords and a written local limit for almost every fixed activity at typical lengths. [Review of 21 topics](lab/stride_centers/CAMPAIGN.md). Erdős #142 remains open.
 
 - **12 December 2026.** Added [sharp localizing degrees](lab/edge_transfer/README.md), finite and limiting Lean results, signed measures and the [8–28 audit](lab/edge_transfer/Roadmap.md). See ET16F1 through ET16F3.

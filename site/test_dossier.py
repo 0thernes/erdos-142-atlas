@@ -179,6 +179,9 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("platform", self.text)
 
     def test_p11_construction(self):
+        self.assertIn('id="scale-stability"', self.page)
+        self.assertIn('5.419597', self.page)
+        self.assertIn('lab/scale_stability/Stability.pdf', self.page)
         self.assertIn('id="p11"', self.page)
         self.assertIn("5.517446", self.text)
         for name in ("README.md", "paper.pdf"):

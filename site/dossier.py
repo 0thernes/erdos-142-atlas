@@ -693,6 +693,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="counting-exchanges">Can fewer progressions mean fewer independent sets?</h3>
 <p><b>12 December 2026 · item 26 · proof-checked.</b> In the set 1, 2, 3, 4, 6, 7, 8, 10 replace 10 by 9. The number of progressions drops from nine to eight. The number of independent subsets also drops, from 125 to 124. The largest independent subsets still have size five, but there are now four of them instead of seven.</p>
 <p>The corrected lower bound goes up. It always increases when an equal-size swap of at most six points saves a progression. Seven is the first possible failure. Repeating the one-point example across disjoint blocks gives a logarithmic loss proportional to the interval extremal number. The all-length counting question remains open. %s · %s · %s · %s</p>
+<h3 id="scale-stability">Five-term sets and the distribution of nearly largest sets</h3>
+<p><b>12 December 2026 · unrefereed.</b> A common label count rules out both types of wraparound after doubling. Lean checks the resulting five-term cardinality bound. The paper derives a binary coefficient of 5.419597 at exponent 1/3, down from 5.517446 in P11. %s</p>
+<p>For every fixed k ≥ 3, slow variation of the density is equivalent to a discrepancy test on arithmetic progressions. The test subtracts the relative shortfall from the maximum size. Lean verifies the equivalence. Whether the discrepancy vanishes is open. %s · %s · %s</p>
 <h3 id="p11">Five-term digit lifts and the staircase test</h3>
 <p><b>11 December 2026 · P11 · unrefereed.</b> A digit alphabet of limiting density 7/12 gives a binary loss coefficient of 5.517446 for five-term progressions, compared with O’Bryant’s 6. The exponent stays at 1/3. Hunter previously announced a constant saving. Lean verifies the finite exclusion and a four-term obstruction. The averaging argument and the asymptotic bound remain paper-only.</p>
 <p>Across lengths 3 through 16 the proposed staircase fits the constructed bounds much better than the finite optima. Neither comparison decides the conjecture. %s · %s</p>
@@ -717,6 +720,10 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lab/entropy_exchange/ExchangeBounds.lean", "Lean proof"),
        src("lab/entropy_exchange/checks.txt", "Verification log"),
        src("lab/partition_law/coverage.md", "Items 8–28"),
+       src("lab/scale_stability/FiveTerms.pdf", "Five-term paper"),
+       src("lab/scale_stability/Stability.pdf", "Stability paper"),
+       src("lab/scale_stability/README.md", "Proofs and replay"),
+       src("lab/scale_stability/audit.md", "Roadmap 8–28"),
        src("lab/p11_staircase/paper.pdf", "Digit lifts paper"),
        src("lab/p11_staircase/README.md", "Data, proof scope and reproduction"))))
 

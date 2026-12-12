@@ -407,6 +407,8 @@ The constant is not known to be optimal. The EHPS torus building block has area 
 
 ### 5.3 The staircase tests
 
+[12 December 2026 · Five terms and density stability](lab/scale_stability/README.md). Fixing a common label count lets us retain three fifths of the digit alphabet. [Five.five_bound](lab/scale_stability/Bound.lean) proves the finite inequality including the count. The [optimization](lab/scale_stability/FiveTerms.pdf) reduces the leading binary coefficient to 5.419597 with the exponent still 1/3. [Stability.slow_iff_stable](lab/scale_stability/Equivalence.lean) gives an equivalent distribution test for slow variation and a quantitative converse via initial intervals. Pointwise decay remains open. [Roadmap 8–28 review](lab/scale_stability/audit.md).
+
 [Roadmap 11 · 11 December 2026](lab/p11_staircase/README.md) compares 182 explicit construction bounds with 686 finite optima computed using two SAT solvers. With one coefficient per k, held-out relative RMS error is 1.19% on the constructed bounds and 17.58% on finite optima. A linear function of log N scores 12.41% on the latter. Pooling a single coefficient per step is a stronger hypothesis than O-C1. Neither fit decides the extremal asymptotic.
 
 The [digit-lift paper](lab/p11_staircase/paper.pdf) obtains a five-term binary loss coefficient of 6(log₂(12/7))^(1/3) ≈ 5.517446 against O’Bryant’s 6. Hunter previously announced a constant saving. The new comparison claims no priority. Lean checks the finite five-term exclusion and a four-term obstruction. The counts and limits are derived in prose.

@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdftitle={Density loss and the distribution of nearly largest progression-free sets},
+pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\title{Density loss and the distribution of nearly largest\\progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the discrepancy of a progression-free set on unions of arithmetic
+progressions after subtracting its relative shortfall from maximum size.
+Over consecutive dyadic scales the sum of the worst discrepancies is
+comparable, up to an additive constant and for fixed complexity, to the
+logarithmic density loss. The reverse inequality needs only a fixed mesh
+of prefix tests per scale, even for sets required to have at least
+$128/129$ of the maximum size. Vanishing excess discrepancy is equivalent
+to slow variation of the extremal density. The comparison and the
+equivalence are verified in Lean. The resulting uniform mean estimate
+uses the Behrend--Rankin bound. Pointwise decay and the asymptotic formula
+in Erd\H{o}s problem 142 remain open.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 05D05.
+
+\section{Introduction}
+For fixed $k\ge3$, let $r(N)=r_k(N)$ denote the largest size of a
+subset of $[N]=\{0,\ldots,N-1\}$ containing no arithmetic progression
+of length $k$ with positive step. The problem of finding a useful
+asymptotic equivalent for $r(N)$ remains open \cite{ep}. Even the
+regularity of $\delta(N)=r(N)/N$ across fixed dilations is an important
+test of proposed formulae. Our question is what that regularity would
+mean for the sets themselves.
+
+An earlier project note \cite{atlas} uses dyadic density differences
+to control typical scales. The method below keeps the error from a short
+terminal piece in a subadditive decomposition. Its contribution contracts
+by a factor of two per scale, up to a multiple of the current density
+loss. This gives a sum estimate over \emph{all} interval lengths in each
+scale, without a logarithmic factor from truncating the history.
+A converse shows why including nearly largest sets matters.
+The argument does not establish the same converse for exact maximizers.
+We make no assertion of priority.
+
+\section{Preliminaries and results}
+An arithmetic cell is a progression of any finite length and positive
+integer step in $[N]$. A test consists of a disjoint union $P$ of at
+most $2^h$ such cells, with unrelated steps allowed. For a nonempty
+$k$-progression-free $A\subseteq[N]$, put
+\[
+  \zeta(A)=1-|A|/r(N),\qquad
+  D(A,P)= |A\cap P|/|A|-|P|/N-\zeta(A).
+\]
+Fix integers $b,h\ge0$ and put $B=2^b$. Write $\D_j$ for the maximum
+of $0$ and all $D(A,P)$ with $2^j\le N\le2^{j+1}$ and
+$|A|\ge B r(N)/(B+1)$. Both endpoints belong to the scale.
+For any partition into at most $2^h$ arithmetic cells, taking the union
+of the cells with positive mass difference gives
+\[
+  \TV\big((|A\cap P_i|/|A|)_i,(|P_i|/N)_i\big)\le\zeta(A)+\D_j.
+\]
+This follows by summing the positive differences, which is half the
+sum of absolute differences. The estimate also applies when the partition
+depends on $A$.
+
+Set $d_j=\delta(2^j)$ and $\theta_j=1-d_{j+1}/d_j$.
+Monotonicity and subadditivity give $0\le\theta_j\le1/2$. Define
+\[
+ u_0=0,\qquad u_{j+1}=\min(1,u_j/2+2\theta_j),\qquad
+ S(J,H)=\sum_{i=J}^{J+H-1}\theta_i.
+\]
+
+\begin{theorem}\label{main}
+For $j\ge h$ the upper bound below holds. For $j\ge b$ the lower bound
+holds, already for the $B$ prefix tests described in the proof.
+\[
+ \frac{\theta_j}{2B}\ \le\ \D_j\
+ \le\ 2 S(j-h,h+1)+2u_{j-h}.
+\]
+Consequently, for $J\ge\max(b,h)$ and $H\ge1$,
+\begin{equation}\label{window}
+ \frac{S(J,H)}{2B}\le\sum_{j=J}^{J+H-1}\D_j
+ \le 4+(2h+10)S(J-h,H+h).
+\end{equation}
+\end{theorem}
+In particular, with natural logarithms and
+$\LL(J,H)=\log(d_J/d_{J+H})$, the same sum lies between
+$\LL(J,H)/(4B)$ and $4+(2h+10)(\LL(J,H)+h/2)$.
+Indeed $x\le-\log(1-x)\le2x$ for $0\le x\le1/2$, and the
+earlier $h$ terms each contribute at most $1/2$ to $S$.
+
+\begin{theorem}\label{criterion}
+For each fixed $b,h$, the following assertions are equivalent.
+\begin{enumerate}
+\item $\D_j\to0$.
+\item $\theta_j\to0$.
+\item For every fixed $C\ge1$, $\delta(y)/\delta(x)\to1$
+uniformly for integers $x\le y\le Cx$ as $x\to\infty$.
+\end{enumerate}
+\end{theorem}
+For instance, taking $b=7$ and $h=0$ tests only sets of size at least
+$128r(N)/129$ on single cells. The converse will use just initial
+intervals at 128 predetermined lengths per scale.
+
+\section{Proof of the finite bounds}
+The upper estimate requires only that $r(0)=0$, that $r$ is positive
+on positive arguments, monotone and subadditive, and that the
+population on each cell of length $m$ is at most $r(m)$.
+For the present extremal problem, restriction to the two sides of a cut
+proves subadditivity, and adding empty sites proves monotonicity.
+The inverse affine map from a cell to $[m]$ preserves the forbidden
+configuration. Positivity follows from a singleton.
+
+\begin{lemma}\label{block}
+For every $j,m\ge0$,
+\[
+ r(m)\le m d_j+u_j r(2^j).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to treat $m\le2^j$, since full blocks of length $2^j$
+have no excess. The base case $j=0$ is immediate. Suppose the estimate
+holds at $j$. For $m\le 2^{j+1}$ and
+$z=(r(m)-m d_{j+1})/r(2^{j+1})$ the induction hypothesis gives
+\[
+  (1-\theta_j) z \le u_j/2+\theta_j.
+\]
+Monotonicity gives $z\le1$, so adding $\theta_j z\le\theta_j$ yields
+$z\le u_j/2+2\theta_j$. Taking the better of these two bounds proves
+the recurrence.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+Write $\ell=j-h$, $T=2^{j+1}$, $L=N d_\ell$ and
+$S=S(\ell,h+1)$. Let $M=|A|$, $X=|A\cap P|$, and $p=|P|/N$.
+Summing Lemma~\ref{block} across the cells, using
+$2^h2^\ell\le N$, gives
+\[
+ X\le(p+u_\ell)L .
+\]
+Applying the lemma to $T-N$ and using $r(T)\le r(N)+r(T-N)$ gives
+\[
+ r(N)\ge L-T(d_\ell-d_{j+1})-u_\ell r(2^\ell)
+       \ge(1-2S-u_\ell)L .
+\]
+Here $T\le2N$ and
+$d_\ell-d_{j+1}=\sum_{i=\ell}^j\theta_i d_i\le S d_\ell$.
+Thus $M/L\ge1-2S-u_\ell-\zeta(A)$. The exact identity
+\[
+ \frac XM=\frac XL+\frac XM(1-M/L)
+\]
+and $0\le X/M\le1$ imply $X/M\le p+2u_\ell+2S+\zeta(A)$.
+No lower threshold on $M$ beyond positivity is needed here.
+
+For the sum, $2u_{i+1}\le u_i+4\theta_i$ gives
+$\sum_{i=a}^{a+H-1}u_i\le 2+4 S(a,H)$.
+In the sliding windows of length $h+1$, each drop occurs at most $h+1$
+times. Taking $a=J-h$ gives the claimed upper estimate.
+\end{proof}
+
+\begin{proof}[Converse in Theorem~\ref{main}]
+Let $T=2^j$, $q=T/B$, and $m_i=T+iq$ for $0\le i\le B$.
+For consecutive $m=m_i$, $n=m_{i+1}$, we have $m/n\ge B/(B+1)$.
+If $r(m)/r(n)\ge B/(B+1)$, pad a largest set on $[m]$ by zeros up
+to length $n$ and test $P=[m]$. All its mass is in $P$, so
+\[
+ r(m)/r(n)-m/n\le\D_j.
+\]
+If the size condition fails, the left side is already negative.
+After multiplying by $r(n)/m$ we obtain
+\[
+ \delta(m)-\delta(n)\le\D_j r(n)/m\le2\D_j d_j .
+\]
+Sum the $B$ inequalities and divide by $d_j>0$. This proves the
+pointwise lower bound and hence its sum. In particular the lower bound
+requires only these $B$ choices of $(n,P)$.
+\end{proof}
+
+\section{Slow variation and uniform averages}
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+The converse in Theorem~\ref{main} gives the implication from (1) to
+(2). If the drops vanish, iterating the recurrence from any fixed $J$
+gives $u_{J+s}\le2^{-s}+4\sup_{i\ge J}\theta_i$. Thus $u_j\to0$ and
+the pointwise upper estimate gives (1).
+For (3), fix $h$ and $2^j\le n\le2^{j+h+1}$.
+The block estimate and the same complement argument at $2^{j+h+1}$
+give
+\[
+ 1-2^{h+1} S(j,h+1)-u_j\le\delta(n)/d_j\le1+u_j.
+\]
+Taking $2^h\ge C$ and $2^j\le x<2^{j+1}$ proves (3) from (2).
+Conversely, apply (3) to consecutive powers of two.
+\end{proof}
+
+\begin{corollary}\label{mean}
+Let $\alpha=1/\lceil\log_2 k\rceil$. For $J\ge h$, uniformly in $J,b$,
+\[
+ \frac1H\sum_{j=J}^{J+H-1}\D_j
+ \ll_k \frac{1+(1+h)(H+h)^\alpha}{H}.
+\]
+In particular the mean tends to zero if $h=o(H^{1-\alpha})$.
+\end{corollary}
+\begin{proof}
+For positive $m,v$ we have $r(2mv)\ge r(m)r(v)$. Use integers $x+2my$
+with $x,y$ in extremizers of lengths $m,v$. A progression among them
+has second differences of the $x$ coordinates divisible by $2m$ and
+of magnitude at most $2(m-1)$. Thus $x$ is linear and hence constant,
+including for negative step by reversal. The same conclusion follows
+for $y$. This construction is injective. With $m=2^a,v=2^{s-1}$,
+\[
+ S(a,s)\le\log(d_a/d_{a+s})\le\log 2+\log(1/d_{s-1})
+       \ll_k (1+s)^\alpha
+\]
+by the Behrend--Rankin lower bound in O'Bryant's formulation \cite{ob}.
+Use the upper half of \eqref{window}, independent of $b$.
+\end{proof}
+The estimate permits rare bad scales. A bound on their mean does not
+exclude an unbounded sparse sequence of them. Another issue is that a
+slowly varying density alone still need not identify an explicit
+asymptotic equivalent. For the link between slow variation and
+bounded-difference densities see \cite{atlas,rz}.
+
+\section{Lean 4 verification architecture}
+The files use Lean 4.35.0 and its standard library. \texttt{Extremal}
+defines $r$ by a bounded maximum over Boolean words and proves attainment,
+padding, and the cell bound. \texttt{Dyadic} proves the residual and
+sum estimates for a general profile. \texttt{Bridge} proves the
+simultaneous upper and prefix lower estimates using the actual $r_k$.
+\texttt{Controls} tests lists whose summed population is at most $M$,
+using the sum of the lengths for volume. This stronger convention
+includes disjoint unions. Its least nonnegative tolerance is the
+maximum under that convention. The upper bound works for the larger
+class and the lower argument uses one cell, so the paper's disjoint
+version has the same bounds.
+\texttt{Decay}, \texttt{Variation} and \texttt{Equivalence} prove
+the rational tolerance criterion, including
+\texttt{Stability.slow\_iff\_stable}. The maximum notation, total
+variation interpretation, real logarithmic reformulation and
+Corollary~\ref{mean} are mathematical deductions outside the Lean files.
+The companion replay runs the kernel and checks the printed dependencies.
+
+\paragraph{Acknowledgments.}
+The Erd\H{o}s 142 Atlas and Frontier Dossier supplied the project
+context. OpenAI Codex agents assisted with proof development, Lean
+verification, finite experiments and typesetting. This manuscript
+is unrefereed.
+
+\begin{thebibliography}{9}
+\bibitem{ep} T. F. Bloom, \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problem 142}.
+\bibitem{atlas} A. S. Donahue and collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/SCALE_COMPARISON.md}
+{Comparing bounded differences with the unrestricted extremum},
+Erd\H{o}s 142 Atlas, research note (2026).
+\bibitem{ob} K. O'Bryant, Sets of integers that do not contain long
+arithmetic progressions, Electron. J. Combin. \textbf{18} (2011), P59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{rz} P. Raff and D. Zeilberger,
+\href{https://arxiv.org/abs/0907.2831}{Finite Analogs of
+Szemer\'edi's Theorem}, arXiv:0907.2831.
+\end{thebibliography}
+\end{document}
