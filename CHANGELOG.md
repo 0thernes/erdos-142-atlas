@@ -8,6 +8,9 @@
 
 - Added three papers and 18 Lean modules across two independent packages. Each package includes a replay script, transcripts, hashes and a statement of proof scope.
 
+- [Two-state review](lab/reflection_doubling/README.md) · A negative control at the original allowance and independent integration by 5,521 trapezoids at the minimum. The Dossier gives 2.354820 for the original natural-log Behrend coefficient.
+- [Mesh comparison limit](lab/mesh_barrier/README.md) · A Lean-checked example with doubling ratio 6/5 shows that subadditivity, gluing and these cyclic lifts alone cannot prove the proposed 5/4 bound for triples. The interval question remains open.
+
 - [Counting v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) includes two papers, reproducible proof files and a pinned ten-format edition. The [one-point test](lab/entropy_distance/Threshold.lean) improves the deletion factor for triples from 239/250 to 47789/50000. A [comparison of external witnesses](docs/research/REFLECTION_DOUBLING.md) records the scope of the numerical checks and the subsequent interpolation refinements.
 
 - [Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/). The ten-format publication in the study release is pinned to the 0.25.0 research inputs with 845 findings and 304 bounds. The live registers can advance independently.
@@ -22,6 +25,10 @@
 - [Triangular weights](lab/triangle_criterion/README.md) give a finite inverse for interval doubling, a summable excess bound and a joint counting criterion. Both studies now have a [continuous replay](.github/workflows/triangle-and-interpolation.yml).
 
 ## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
+
+Added the [finite prefix criterion](lab/finite_windows/README.md), [projection gains](lab/fibre_growth/README.md), [strict capacity theorem](lab/strict_cube/README.md) and [window deficit estimates](lab/period_transfer/README.md). The release includes a [scope review of angles 8–28](lab/roadmap_review/ROADMAP-08-28.md). The [tower comparison](lab/tower_update/README.md) separates external evidence from the locally replayed arithmetic.
+
+- **Missing fibres and exact cutoffs · 12 December 2026.** [Supplement](lab/fibre_growth/Fibres.pdf) · [Proofs and tests](lab/fibre_growth/README.md). A reducible set of size $m<q^a$ in $d=a+b$ coordinates over an odd-order abelian group of size $q>1$ gives $m^3+2^b$ points in triple dimension for $a≥1$. Lean also verifies strict nonattainment for the enlarged cube and excludes two exact cutoffs in one doubling interval for arbitrary periods. Independent review is pending. Erdős #142 remains open.
 
 [Release notes and verification guide](docs/RELEASE_v0.25.0.md) · Erdős #142 remains open.
 

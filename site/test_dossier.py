@@ -33,6 +33,21 @@ class DossierNumbers(unittest.TestCase):
         for path in ('', '/blob/main/docs/RESEARCH_GUIDE.md', '/blob/main/REPLICATION.md'):
             self.assertIn('href="' + base + path + '"', self.page)
 
+    def test_coefficient_units_and_two_state_evidence(self):
+        import math
+        self.assertIn(f"{2*math.sqrt(2*math.log(2)):.6f}", self.text)
+        self.assertNotIn("2.474820", self.text)
+        part = self.page.split('<h3 id="reflection-doubling">', 1)[1].split('<h3', 1)[0]
+        for path in ("lab/reflection_doubling/README.md", "lab/reflection_doubling/audit6.py",
+                     "lab/reflection_transfer/README.md"):
+            self.assertIn(path, part)
+            self.assertTrue((ROOT / path).is_file())
+        for code in ("CONE6A", "CONE6B", "DELD6", "POK61"):
+            self.assertIn(code, self.text)
+        self.assertIn("4,227,201", part)
+        self.assertIn("145,134", part)
+        self.assertIn("remains reported", part)
+
     def test_scale_windows_scope(self):
         self.assertIn("Maximal sets and dyadic density losses", self.text)
         self.assertIn("N^(7/12)", self.text)
@@ -203,7 +218,7 @@ class DossierNumbers(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file())
 
     def test_cube_and_interval_scope(self):
-        for anchor in ("cube74", "window12"):
+        for anchor in ("cube74", "window12", "fibres74"):
             self.assertIn('id="' + anchor + '"', self.page)
         for name in ("strict_cube/Cube.pdf", "period_transfer/PeriodTransfer.pdf"):
             self.assertIn("/main/lab/" + name, self.page)
