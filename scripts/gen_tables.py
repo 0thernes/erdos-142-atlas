@@ -3098,6 +3098,23 @@ add("SP35F2", "problem", "Anything",
     "lab/adjacent_persistence/Consequence.lean, Adjacent.sp35. Kelley and Meka, arXiv 2302.05537. O’Bryant, arXiv 0811.3057, Corollary 1.",
     "Identify an explicit adjacent pair with full divergence.", "accepted", "derived")
 
+add("TRI142F1", "gap", "Everything",
+    "Vanishing doubling loss is equivalent to asymptotic optimality of the triangular baseline. The finite inverse tests m consecutive pairs in [n,2n].",
+    "lab/triangle_criterion/Triangle.lean, finiteRectConverse and criterion, Rectangle.lean, nearRectCriterion, priority: unverified",
+    "Control the triangular excess at every sufficiently large length.", "fixed", "proof-checked")
+add("TRI142F2", "gap", "Everything",
+    "Triangular excess is bounded by the sum of the subadditivity gaps over interval splits. Its weighted partial sums have an explicit remainder.",
+    "lab/triangle_criterion/Budget.lean, exactBudget, budget and meanCriterion. Scalar background in Karamata's theorem, priority: unverified",
+    "Investigate whether additional arithmetic constraints exclude isolated losses.", "fixed", "proof-checked")
+add("TRI142F3", "gap", "Everything",
+    "The independent-row rectangle test is equivalent to the conjunction of interval doubling and sharp all-length counting.",
+    "lab/triangle_criterion/Board.lean, boardCriterion and Count.lean, pow_rank, priority: unverified",
+    "The joint asymptotic test itself is open.", "fixed", "proof-checked")
+add("TRI142F4", "blindspot", "Everything",
+    "At k=3 and n=9 every triangular maximizer has four points and score 52. Five-point maximizers attain at most 47.",
+    "lab/triangle_criterion/Nine.lean, Nine.separation, priority: unverified",
+    "Determine whether restricting to largest sets changes the asymptotic criterion.", "fixed", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

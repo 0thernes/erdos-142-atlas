@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hypertexnames=false,breaklinks=true,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A triangular weight test for doubling of progression-free sets},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\logt}{\log_2}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\title{A triangular weight test for doubling\\of progression-free sets}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $k\ge3$ and let $r(n)$ be the maximum size of a $k$-term
+progression-free subset of $[0,n)$. We prove that $r(2n)\sim 2r(n)$
+if and only if the maximum of $\sum_{x\in A}(2n-1-2x)$ over the same
+family is asymptotic to $nr(n)$. A finite inverse detects a loss on
+doubling using only $m$ shorter intervals and their extensions.
+The sum of the excesses of the weighted optima with weights
+$1/(n^3-n)$ admits an absolute bound of $1/2$, with an explicit
+remainder. A second equivalence joins the doubling question to the
+sharp counting problem of Cameron and Erd\H{o}s by counting boards
+with independent progression-free rows. We also give a verified
+finite example in which every weighted optimizer has fewer points
+than a largest set. The equivalences leave the all-length limits and
+Erd\H{o}s problem \#142 open.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11B25, secondary 05D05, 05A16.\\
+\textbf{Keywords.} Arithmetic progressions, extremal sets, slow variation,
+weighted optimization, formal verification.
+
+\section{Introduction}
+Erd\H{o}s problem \#142 asks for an asymptotic equivalent for $r(n)$
+at fixed $k$ \cite{bloom}. Even the relation
+\begin{equation}\tag{D}\label{eq:D}
+r(2n)\sim 2r(n)
+\end{equation}
+would provide useful information on how maxima can change across
+scales. The Atlas calls the slow variation question D2. Its treatment
+of bounded differences builds on Raff and Zeilberger \cite{rz,atlas}.
+Here we work throughout with the unrestricted interval function.
+A different question, attributed to Cameron and Erd\H{o}s in
+\cite{mor}, asks whether the number $I(n)$ of admissible subsets satisfies
+\begin{equation}\tag{C}\label{eq:C}
+\logt I(n)\sim r(n).
+\end{equation}
+Morris, Ortega and Ru\'e give an all-length estimate of order $r(n)$
+for the logarithm \cite{mor}. Yang states a sharp estimate on a set
+of logarithmic density one in Theorem 5.2 of \cite{yang}.
+The quantifier over all sufficiently large integers matters in both
+questions.
+
+The scalar comparison $\sum_{i\le n}r(i)\sim nr(n)/2$ has a
+classical interpretation. Once expressed in terms of regular
+variation of index one it is the integral criterion of Karamata
+\cite[Theorems 1.5.11 and 1.6.1]{bgt}, applied to
+$f(x)=r(\floor{x})$. Indeed $\int_1^n f(x)\,dx=M_n-r(n)$,
+and moving the upper endpoint by less than one changes the integral
+by at most $r(n+1)$. We include a discrete proof to obtain a finite
+test on actual supports and a quantitative inverse. Prior project
+work on typical scales treats spatial distribution in extremizers
+\cite{atlas}. Our weighted maximum ranges over every admissible set.
+
+Our starting observation is that reflection centers the average
+weight of an occupied site exactly at $n$. An optimizer on a
+shorter interval can thus be placed, in one of two orientations, so
+that its advantage on the longer interval can be computed using its
+cardinality alone. Chaining these placements reverses the usual
+argument from rank regularity to a weighted estimate. The approach
+uses neither a structure theorem for optimizers nor a counting
+estimate as an input. We give explicit finite inequalities so that the
+information still missing for an all-length theorem is visible.
+
+\section{Preliminaries and results}
+Put $[n]=\{0,\ldots,n-1\}$. Let $\F_n$ consist of the subsets of
+$[n]$ containing no $\{x,x+d,\ldots,x+(k-1)d\}$ with $d>0$.
+Write $r(n)=\max_{A\in\F_n}|A|$ and $I(n)=|\F_n|$, including the
+empty set. Thus $r(0)=0$, $I(0)=1$ and $r(n)\ge1$ for $n\ge1$.
+Translation identifies these conventions with the interval starting at one.
+Restriction to adjacent intervals gives subadditivity of $r$.
+Extension by empty sites gives monotonicity. Define
+\[
+ w_n(A)=\sum_{x\in A}(2n-1-2x),\quad
+ W(n)=\max_{A\in\F_n}w_n(A),\quad E(n)=W(n)-nr(n).
+\]
+For $n\ge1$ write
+\[
+ M_n=\sum_{i=1}^n r(i),\qquad
+ S_n=\sum_{i=1}^{n-1}\big(r(i)+r(n-i)-r(n)\big)
+     =2M_n-(n+1)r(n).
+\]
+Finally put $J_n=\{a\in\mathbb Z: n/2\le a\le n\}$.
+A rectangle of width $a$ and height $2n-a$ has perimeter $4n$.
+Each row can be chosen independently from $\F_a$.
+Its maximum occupation and its number of configurations are respectively
+\[
+ (2n-a)r(a),\qquad I(a)^{2n-a}.
+\]
+Only horizontal progressions are forbidden.
+
+\begin{theorem}\label{th:main}
+The following statements are equivalent as $n\to\infty$.
+\begin{enumerate}
+\item[\rm(i)] Equation \eqref{eq:D} holds.
+\item[\rm(ii)] $W(n)\sim nr(n)$.
+\item[\rm(iii)] $\max_{a\in J_n}(2n-a)r(a)\sim nr(n)$.
+\item[\rm(iv)] $S_n=o(nr(n))$.
+\end{enumerate}
+In (iii) the range may equally well be $0\le a\le n$.
+\end{theorem}
+
+\begin{theorem}\label{th:budget}
+For every $N\ge1$,
+\[
+ 0\le \sum_{n=2}^{N}\frac{E(n)}{n^3-n}
+ \le \sum_{n=2}^{N}\frac{S_n}{n^3-n}
+ = \frac{r(1)}2-\frac{M_N}{N(N+1)} .
+\]
+\end{theorem}
+The estimate has no regularity hypothesis. In particular, even an
+infinite series with this weight is bounded by $1/2$. It controls an
+aggregate with an absolute normalization, while (ii) compares the
+excess with the actual rank at each length.
+
+\begin{theorem}\label{th:joint}
+Equations \eqref{eq:D} and \eqref{eq:C} hold together if and only if
+\[
+ \logt\!\left(\max_{a\in J_n} I(a)^{2n-a}\right)\sim nr(n).
+\]
+\end{theorem}
+
+\section{Formal proof of the weight criterion}
+\begin{lemma}\label{lem:sandwich}
+For $0\le a\le n$ one has
+\[
+ (2n-a)r(a)\le W(n)\le U(n):=2M_n-r(n).
+\]
+In particular $0\le E(n)\le S_n$.
+\end{lemma}
+\begin{proof}
+Reflect an extremizer $A$ on $[a]$ by $x\mapsto a-1-x$.
+Both orientations are admissible and the sum of their weights
+in $[a]$ is $2a|A|$. Extending each to $[n]$ increases each weight
+by $2(n-a)|A|$. The larger is at least their average.
+Taking $a=n$ gives the left inequality for $E(n)$.
+For the other direction, set $c_i=|A\cap[i]|$ for $A\in\F_n$.
+Counting each position in successive prefixes gives
+\[
+ w_n(A)=2\sum_{i=1}^{n-1} c_i+c_n
+ \le 2\sum_{i=1}^{n-1}r(i)+r(n)=U(n).
+\]
+Subtracting $nr(n)$ gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:budget}]
+For $n\ge2$, expand $M_n=M_{n-1}+r(n)$ to obtain
+\[
+ S_n+(n-1)M_n=(n+1)M_{n-1}.
+\]
+Division by $(n-1)n(n+1)$ exhibits the difference of two consecutive
+terms. Sum and apply Lemma \ref{lem:sandwich}.
+\end{proof}
+
+\subsection{From doubling to all prefix splits}
+Suppose \eqref{eq:D} holds. For any fixed power of two $m$,
+iteration gives $m r(q)/r(mq)\to1$ as $q\to\infty$.
+Write $n=mq+d$ with $0\le d<m$. Set $U(0)=0$. Since
+$U(i+1)-U(i)=r(i)+r(i+1)$, the $j$th block of $q$ increments
+contributes at most $2q r(jq)\le2qj r(q)$. The last $d$ increments
+contribute at most $2d r(n)$. Hence
+\[
+ U(n)\le m(m+1)q r(q)+2d r(n),\qquad
+ \frac{U(n)}{nr(n)}\le
+ (1+1/m)\frac{m r(q)}{r(mq)}+\frac{2d}{n}
+\]
+when $q>0$. Take the upper limit first in $n$, then let $m$ grow.
+The lower bound in Lemma \ref{lem:sandwich} gives (iv).
+That lemma also gives (iv)$\Rightarrow$(ii)$\Rightarrow$(iii),
+including the enlarged range of widths.
+
+\subsection{A finite inverse}
+\begin{proposition}\label{prop:grid}
+Let $m\ge2$, $n\ge m^2$, $q=\floor{n/m}$, $c=m^2-1$,
+$a_i=n+iq$, and $b_i=a_i+q$ for $0\le i<m$.
+If for every such $i$
+\begin{equation}\label{eq:grid}
+ m^2(2b_i-a_i)r(a_i)\le(m^2+1)b_i r(b_i),
+\end{equation}
+then
+\[
+ c\big(2r(n)-r(2n)\big)\le5m r(n).
+\]
+\end{proposition}
+\begin{proof}
+For a step $(a,b)=(a_i,b_i)$, the identities $b=a+q$ and
+$a(2b-a)=b^2-q^2$ give $m^2a(2b-a)\ge c b^2$ since $mq\le b$.
+Multiply \eqref{eq:grid} by $a$ and cancel $b>0$ to get
+$c b r(a)\le(c+2)a r(b)$. Put $\rho(t)=r(t)/t$.
+If $\rho(b)\le\rho(n)$ then
+$c(\rho(a)-\rho(b))\le2\rho(n)$. If $\rho(b)>\rho(n)$ the
+cumulative loss from $n$ to $b$ is already negative. In both cases
+induction from $i=0$ gives
+\[
+ c(\rho(n)-\rho(a_i))\le 2i\rho(n)\qquad(0\le i\le m).
+\]
+With $d=n-mq<m$, we have $a_m=2n-d$. Multiplication by $a_m$,
+monotonicity and $c\le n$ now yield
+\[
+ c(2r(n)-r(2n))
+ \le 2m\,\frac{a_m}{n}r(n)+\frac{cd}{n}r(n)\le5m r(n).
+\]
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{th:main}]
+For fixed $m$, all pairs in Proposition \ref{prop:grid} satisfy
+$a_i\in J_{b_i}$ and $n\le b_i\le2n$. Thus (iii) supplies
+\eqref{eq:grid} for all sufficiently large $n$.
+The upper limit of $(2r(n)-r(2n))/r(n)$ is at most $5m/(m^2-1)$.
+Let $m\to\infty$ and use subadditivity.
+\end{proof}
+
+The contrapositive gives a specific kind of witness. A loss larger
+than $5m/(m^2-1)$ forces at some $b_i$ a triangular advantage larger
+than $b_i r(b_i)/m^2$, attained or exceeded by orienting a largest
+set on $[a_i]$. This finite test uses only $m$ pairs for a chosen
+tolerance. It gives no bound on the last exceptional length.
+
+\subsection{Relation to slow variation}
+For clarity, the passage to arbitrary real dilation factors is given
+here in ordinary limit notation. For any fixed integer $u\ge1$ choose
+a power of two $v\ge u$. Subadditivity gives
+\[
+ r(vq)-(v-u)r(q)\le r(uq)\le u r(q).
+\]
+Consequently \eqref{eq:D} implies $r(uq)/r(q)\to u$.
+For fixed real $\lambda>0$, choose an integer $h>1/\lambda$ and
+put $q=\floor{n/h}$. For large $q$ we have
+$hq\le n\le(h+1)q$ and
+$\floor{\lambda h}q\le\floor{\lambda n}\le(\floor{\lambda h}+2)q$.
+The limiting lower and upper ratios for $r(\floor{\lambda n})/r(n)$
+are bounded by $\floor{\lambda h}/(h+1)$ from below and
+$(\floor{\lambda h}+2)/h$ from above. Let $h$ increase. This proves
+slow variation of $\rho$ at all fixed factors. The converse takes
+$\lambda=2$. The companion Lean development uses the dyadic statement.
+
+\section{Counting with independent rows}
+\begin{proof}[Proof of Theorem \ref{th:joint}]
+Each subset of a largest admissible set is admissible, so
+$I(a)\ge2^{r(a)}$. The square $a=n$ contributes $I(n)^n$.
+These two lower bounds force (iii) and \eqref{eq:C} if the
+displayed estimate of Theorem \ref{th:joint} holds.
+Conversely \eqref{eq:C} holds uniformly at the widths $a\in J_n$,
+since the smallest width tends to infinity. Thus
+\[
+ (2n-a)\logt I(a)\le(1+o(1))(2n-a)r(a)
+ \le(1+o(1))nr(n)
+\]
+by Theorem \ref{th:main}. The square gives the matching lower bound.
+\end{proof}
+
+This question concerns a product family. Allowing vertical or diagonal
+constraints changes the count. In particular, a proof for boards
+whose rows interact would need a separate comparison with the
+independent count.
+
+\section{A finite obstruction to restricting the optimizers}
+\begin{proposition}\label{prop:nine}
+For triples at $n=9$, $r(9)=5$ and $W(9)=52$.
+The greatest triangular weight among five-point sets is $47$.
+Every set attaining $52$ has four points.
+\end{proposition}
+\begin{proof}
+The sets $\{0,1,3,7,8\}$ and $\{0,1,3,4\}$ give the two lower
+bounds respectively. The first has coordinate sum $19$ and the second
+has sum $8$. For the upper bounds the following finite enumeration is
+proved by kernel reduction in \code{Nine.lean}. Branch on each of the
+nine bits. Reject a word if it contains any triple $x,x+d,x+2d$
+with $d>0$ and $x+2d<9$. For every surviving word let $s$ be its
+popcount and $w$ its score. The conjunction checked is
+\[
+ s\le5,\quad w\le52,\quad
+ (s=5\Rightarrow w\le47),\quad(w=52\Rightarrow s=4).
+\]
+The proof that the test covers every admissible support precedes the
+deduction of the two maxima. This finite example rules out an exact
+replacement of the optimizer by a largest set in general. Whether
+that replacement preserves the asymptotic test is a separate question.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\hline
+$k$ & $n$ & $r(n)$ & $I(n)$ & $W(n)$ & $W_{\rm full}(n)$ & $R(n)$\\
+\hline
+3 & 4  & 3  & 13 & 13 & 13 & 12\\
+3 & 9  & 5  & 169 & 52 & 47 & 52\\
+3 & 20 & 9  & 20944 & 208 & 185 & 208\\
+4 & 13 & 9  & 3987 & 128 & 121 & 128\\
+4 & 22 & 13 & 670989 & 318 & 313 & 300\\
+5 & 22 & 16 & 2075120 & 400 & 400 & 400\\
+\hline
+\end{tabular}
+\end{center}
+Here $W_{\rm full}$ restricts to largest sets and $R$ is the maximum
+in (iii). The table is a computational diagnostic. The accompanying
+Python traversal extends only legal prefixes and tests each possible
+new last term. A separate exhaustive mask traversal checks the results
+through length twelve. Only Proposition \ref{prop:nine} uses a formal
+finite enumeration. The other rows play no role in the proofs.
+
+\section{Lean 4 verification architecture}
+The development uses Lean 4.35.0 and its standard library.
+Indicators are functions $\mathbb N\to\{\mathrm{false},\mathrm{true}\}$.
+The predicate \code{Good} excludes every positive-step progression.
+Taking prefixes gives exactly the interval family since any legal
+finite word extends by zeros. The maxima are defined by bounded
+search over attainable scores, with existence supplied by the empty
+set and boundedness by $n$ and $2n^2$. The unrestricted tail of an
+indicator cannot affect its score. The recurrence for \code{wordSum}
+takes two branches at each step and uses the zero tail at depth zero.
+It counts each finite binary word once.
+
+For nonnegative quantities $X_n,Y_n$ with $Y_n>0$ eventually and a
+known lower bound $X_n\ge Y_n$, an upper ratio tending to one is
+written as
+\[
+ \forall p\in\mathbb N\ \exists B\ \forall n\ge B,\qquad
+ p X_n\le(p+1)Y_n .
+\]
+For \eqref{eq:D} the pair is $(2r(n),r(2n))$. For counts we
+exponentiate, for example $I(n)^p\le2^{(p+1)r(n)}$.
+Two errors are combined with $t=3p+1$ using
+$(p+1)t^2-p(t+1)^2=3p^2+3p+1$.
+The square implication cancels a positive exponent only after imposing
+$n\ge1$.
+
+\begin{description}
+\item[\code{Triangle.lean}] Reflection, tiling, the finite inverse
+(\code{finiteRectConverse}) and the weighted equivalence
+(\code{criterion}).
+\item[\code{Budget.lean}] The prefix envelope, \code{meanCriterion},
+\code{exactBudget} and \code{budget}. At index $t=N-1$ the quantity
+\code{factor} is $(N-1)!$ and $2\,\code{scale}=(N+1)!$.
+The recurrence for \code{bill} starts at zero. In passing from $N-1$
+to $N$ it multiplies the previous numerator by $N+1$ and adds
+$(N-2)!$ times the new summand's numerator. Hence division by
+$(N+1)!$ yields precisely the weighted sum in Theorem \ref{th:budget}.
+\item[\code{Rectangle.lean}] Both ranges of widths in Theorem
+\ref{th:main}.
+\item[\code{Count.lean} and \code{Board.lean}] The subword lower
+bound \code{pow\_rank} and the integer powers in
+\code{boardCriterion}. The interpretation as a product of rows and
+the change of variables via logarithms are elementary translations.
+\item[\code{Nine.lean}] The exhaustive implication and the two witnesses
+in \code{Nine.separation}.
+\end{description}
+Run \code{python verify.py} in the supplied directory.
+The script compiles fresh modules with warnings as errors, inspects
+the dependencies of fourteen declarations, and recomputes the table.
+The only foundational dependencies reported are propositional
+extensionality, classical choice and quotient soundness.
+No external numerical table or analytic input is needed by the
+formal implications. The real-variable slow variation argument,
+context from the literature, and interpretation of the limits
+are given in the text.
+
+\section{What remains}
+A direct route to \eqref{eq:D} is to bound $E(n)$ by $o(nr(n))$
+uniformly over lengths. Theorem \ref{th:budget} permits isolated
+exceptional scales, and Proposition \ref{prop:nine} shows why
+testing largest sets alone can miss the weighted optimum. Neither
+the existence of such scales nor their exclusion follows from the
+finite computations. Even slow variation by itself does not specify
+an explicit equivalent for $r(n)$.
+
+\paragraph{Provenance.}
+This manuscript is part of the 0thernes Erd\H{o}s \#142 project.
+Earlier project notes on scale comparison, exceptional cutoffs,
+counting and three-scale tests are collected in \cite{atlas}.
+OpenAI Codex assisted with derivations, drafting, implementation
+and verification. The results are presented for independent review.
+No claim of priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{bgt}
+N. H. Bingham, C. M. Goldie and J. L. Teugels,
+\emph{Regular Variation}, Encyclopedia of Mathematics and its
+Applications, vol.~27, Cambridge University Press, 1987.
+
+\bibitem{bloom}
+T. F. Bloom, \emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{rz}
+P. Raff and D. Zeilberger, \emph{Finite Analogs of Szemer\'edi's Theorem},
+\href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831} (2009).
+
+\bibitem{mor}
+P. Morris, M. Ortega and J. Ru\'e, \emph{Counting subsets of integers
+free of arithmetic configurations},
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746} (2026).
+
+\bibitem{yang}
+T. Yang, \emph{Hypergraph containers with deferred constraints},
+\href{https://arxiv.org/abs/2611.39808}{arXiv:2611.39808} (2026),
+Section 5.
+
+\bibitem{atlas}
+\raggedright A. S. Donahue and project contributors,
+\emph{Erd\H{o}s \#142 Atlas}, revision
+\href{https://github.com/0thernes/erdos-142-atlas/tree/45a8987c0596feee4385531c4fed1047c25d05c6}{45a8987}.
+See \code{SCALE\_COMPARISON.md} and the notes under
+\code{lab/exceptional\_cutoffs}, \code{lab/entropy\_e1} and
+\code{lab/angle28}.
+\end{thebibliography}
+\end{document}
