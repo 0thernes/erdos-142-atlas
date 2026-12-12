@@ -190,7 +190,7 @@ class DossierNumbers(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file())
 
     def test_cube_and_interval_scope(self):
-        for anchor in ("cube74", "window12"):
+        for anchor in ("cube74", "window12", "fibres74"):
             self.assertIn('id="' + anchor + '"', self.page)
         for name in ("strict_cube/Cube.pdf", "period_transfer/PeriodTransfer.pdf"):
             self.assertIn("/main/lab/" + name, self.page)

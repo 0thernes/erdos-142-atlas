@@ -1069,6 +1069,13 @@ BOUNDS.append((
 ))
 
 BOUNDS.append((
+    "RC74B2", "Reducible sets in powers of a finite abelian group of odd order q>1",
+    "For d=a+b, a≥1, b≥0, any reducible input of size m<q^a gives a reducible set of size m^3+2^b in dimension 3d",
+    "Donahue project, 12 December 2026", "lower",
+    "Choose a missing coordinate fibre and a binary box. The extra points form a removable subset.",
+    "proof-checked", "lab/fibre_growth/Amplify.lean amplified_binary, MissingFibre.lean missing_fibre and verification.txt, priority: unverified",
+))
+BOUNDS.append((
     "RC74B1", "Non-midpoint reducible sets in finite odd-order abelian groups",
     "M(H,3d) ≥ M(H,d)^3+1 and |S|^(1/d) < rho(H) for each reducible S in H^d, |H|>1, d≥1",
     "Donahue project, 12 December 2026", "lower",
@@ -3015,6 +3022,16 @@ add("A16F3", "error", "Formalization",
     "lab/lasserre3_agl/l3_exact_certs.json and verify_l3_sos.rs. Exact recomputation in lab/angle16/verify.py and receipt.json.",
     "Use the rational primal lower bound 6.9208495 and retain the distinction between a feasible value and an optimum.", "fixed", "verified")
 
+add("RC74F2", "gap", "Formalization",
+    "A missing projection fibre allows a reducible set of size |S||A|²+|W|. The real rate of the augmented cube is itself strictly below capacity.",
+    "RC74B2, lab/fibre_growth/MissingFibre.lean missing_fibre, CubeBounds.lean strict_cube_bounds and verification.txt. Prior art arXiv:2611.40206v1 and arXiv:2606.12194, priority unverified.",
+    "Determine when several missing fibres can be combined.",
+    "accepted", "proof-checked")
+add("WD12F2", "gap", "Formalization",
+    "For k≥3 the same periodic witness of an exact cutoff D remains optimal through 2D. Two distinct exact periodic cutoffs D<E satisfy 2D<E without a common period assumption.",
+    "WD12F1, lab/fibre_growth/Exact.lean exact_plateau and exact_spacing, verification.txt. Priority unverified.",
+    "Determine whether exact matches recur infinitely often.",
+    "accepted", "proof-checked")
 add("RC74F1", "gap", "Formalization",
     "Strict nonattainment for every finite reducible alphabet in positive dimension over an odd prime field answers the question in Elsholtz and Roth, Remark 7.4. The proof covers nontrivial finite abelian groups with injective doubling.",
     "RC74B1, lab/strict_cube/verification.txt, Rate.lean strict_rate and arXiv:2611.40206v1. Related work arXiv:2606.12194. Priority unverified.",
