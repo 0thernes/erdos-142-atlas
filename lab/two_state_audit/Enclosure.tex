@@ -1,0 +1,235 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Alexander Stephen Donahue},
+ pdftitle={A two-sided growth enclosure for a fixed two-state Behrend operator}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lo}{\lambda_-}
+\newcommand{\hi}{\lambda_+}
+\title{A two-sided growth enclosure for a fixed\\two-state Behrend operator}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad\small\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit the fixed displacement operator and witness in 555tery's
+step 61 package, based on Deldor14's two-state construction.
+Recomputing the integrals at all $4\,227\,201$ nodes with exact
+rational endpoints gives the growth enclosure
+$[0.580509634454,0.580509669844]$. We keep the original interpolation
+allowance of 20 in witness units. The lower endpoint improves the
+reported certificate by $4.454\cdot10^{-9}$ without changing any
+geometric parameter. The upper endpoint limits this particular operator.
+Lean checks the comparison from nodal and interpolation hypotheses,
+its iteration and the strict logarithmic conversion. The nodal check
+uses separate arbitrary-precision software. The application to integers
+depends on the geometry and transfer in the source package.
+\end{abstract}
+\noindent\textbf{MSC 2020.} Primary 11B25, 11B30. Secondary 47B65, 65D05.
+
+\section{Introduction}
+For $r_3(N)$ the largest cardinality of a subset of $[N]$ avoiding
+nonconstant three-term arithmetic progressions, define
+\[
+ C_{4c}=\limsup_{N\to\infty}
+ \frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}}.
+\]
+An optimized volume growth rate gives a construction coefficient under
+a separate transfer argument \cite{T}. Deldor14 introduced the
+two-state displacement geometry \cite{D}. In response to an Atlas
+discussion \cite{I}, 555tery supplied a proof and a reproducible
+certificate for the rate $0.58050963$ \cite{W}. We ask what the same
+witness certifies if the linear integrals are evaluated without inward
+endpoint rounding or separate integer floors. All terminating decimals
+below are exact.
+
+\section{Preliminaries}
+Let $I=[-3/8,5/8]$, $J=[-5/4,3/4]$, $K=I\times J$. In the notation
+of \cite{W}, take
+\[
+ a=336557/500000,\quad k=4679/16384,\quad r=k+1/256,\quad
+ g=a(1/(2k)-2),
+\]
+and $(e,h,c,d)=10^{-6}(-1711,1723,916,-26)$. Write
+\[
+ v(s,t)=
+ \begin{cases}
+ gs+et & s\le 1/4,\\
+ et-a(k-s)/(2k) & 1/4\le s\le k,\\
+ et+(s-k)(ht+cr+d)/(r-k) & k\le s\le r,\\
+ (e+h)t+cs+d & s\ge r.
+ \end{cases}
+\]
+With $A=v-a/3$, $B=A+a(1+2\min(s,0))$, $D=-2A$ and
+$E=D-a\min(\max(4s,0),1)$, put
+\[
+ Tf(s,t)=\frac1{2a}\int_A^B f(z,s)\,dz+
+          \frac1{4a}\int_E^D f(z,-2s)\,dz .
+\]
+The endpoints agree at the seams. The grid checks below include
+$A,B,E,D\in I$, $A\le B$, $E\le D$ at the twelve corners of the
+five strips cut by $0,1/4,k,r$. The same inequalities follow throughout
+each strip by bilinear interpolation. Both successor coordinates lie
+in $J$. Thus $T$ is a positive bounded linear operator on $C(K)$.
+
+\begin{theorem}[Computer-assisted enclosure]\label{thm:main}
+Let $f$ be the positive bilinear interpolant of the pinned witness
+defined below. With $\lo=0.580509634454$ and $\hi=0.580509669844$,
+\[
+ \lo f\le Tf\le\hi f .
+\]
+For any positive continuous seed with positive minimum the lower and
+upper exponential growth rates, pointwise or in supremum norm, lie
+between these numbers. The same bounds hold for the spectral radius.
+\end{theorem}
+
+\section{Exact finite certificate}
+The grid has $n=32768$ horizontal and $m=128$ vertical intervals.
+The witness in \cite{W} is reconstructed by seven updates of the
+constant initial vector before the first successful test. The binary
+file has $33\,817\,608$ bytes. Its SHA-256 is
+\par\noindent{\small\texttt{e71f02c4b5ca851cae7b874908db8380e8381edb8b72bf0f473b2bff0af0d6b2}}.
+\par\noindent
+Read it as little-endian signed 64-bit words in order $j(n+1)+i$,
+where $0\le i\le n$ and $0\le j\le m$. The minimum and maximum
+are $1169628590$ and $10^{10}$. The maximum absolute grid differences
+divided by the corresponding mesh widths are
+$L_s=15832645632$ and $L_t=15441088$.
+
+\subsection{Computing a node}
+We use a different arithmetic path from the inward rounding of \cite{W}.
+For each fixed $i$, all four endpoint grid coordinates
+$n(z+3/8)$ are affine functions of $j$. Determine their common
+denominator $Q$ from the initial values and the increments using the
+least common multiple. Write the coordinate as $l+u/Q$,
+$0\le u<Q$. On a fixed row let $P_l$ be the sum of the two endpoint
+values of every full cell before cell $l$. The primitive from the left
+edge through this position is
+\[
+ \frac{Q^2P_l+u((2Q-u)f_l+u f_{l+1})}{2nQ^2}.
+\]
+The partial term vanishes at $u=0$, including the final grid point.
+This follows by integrating a linear function over a fraction of
+a grid cell. Interpolate between the two adjacent rows at the exact
+successor indices $56+i/512$ and $128-2i/512$. Subtract the two
+primitives for each interval and combine using the weights of $T$.
+The resulting denominator before reduction is
+$8nQ^2\cdot512\cdot336557$. The numerator includes the factor
+$500000$. All comparisons use arbitrary-precision integer cross products.
+
+\subsection{The interpolation penalty}
+On each cell $v$ is affine in each variable separately. All strip
+boundaries and all crossings of integer successor indices are grid
+lines. For a moving interval $[U,V]$ and successor $w(s)$,
+differentiating twice in $s$ gives the bound
+\[
+ L_s(U_s^2+V_s^2)+2L_t|w'|(|U_s|+|V_s|).
+\]
+Indeed the primitive is affine in the successor coordinate within
+one strip. Each moving endpoint contributes a derivative of $f$ in
+its first argument and two mixed terms. For the pure $t$ derivative
+the successor is constant so only the first term remains, with $t$
+in place of $s$. The first derivatives along the cell are Lipschitz
+up to the one-sided boundaries. This also follows by splitting the
+primitive at its finitely many knots.
+
+Sum with the two operator weights. Maximizing convex functions of the
+other variable at its endpoints gives bounds $7L_s+11L_t$ and
+$14\cdot10^{-6}L_s$, respectively. The exact corner maxima for the
+three coefficients are
+\[
+ \frac{2117433556992}{342078765625},\qquad
+ \frac{49152}{4679},\qquad \frac{8782563}{673114000000}.
+\]
+A function with derivative Lipschitz constant $M$ on an interval of
+width $b$ differs from its chord by at most $Mb^2/8$. This follows by
+comparison with the two parabolas of second derivative $\pm M$
+through the endpoints. Applying the chord operators successively
+and using their norm one gives the allowance
+\[
+ \left\lceil\frac{7L_s+11L_t}{8n^2}\right\rceil+
+ \left\lceil\frac{14L_s\cdot4}{10^6\cdot8m^2}\right\rceil=20.
+\]
+
+\section{Formal proof of the enclosure}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The independent checker computes the extrema over all grid points.
+Its exact outputs are
+\begin{align*}
+ \min\frac{Tf-20}{f}
+ &=\frac{12629872412302809613842830084983}
+          {21756525064688911293022208000000}\ge\lo ,
+    &&(i,j)=(4,123),\\
+ \max\frac{Tf+20}{f}
+ &=\frac{25314777824632523173656208882883263}
+          {43607848653864993185482565222400000}\le\hi ,
+    &&(i,j)=(5,78).
+\end{align*}
+Use the four nonnegative bilinear weights, of sum one, to combine
+the inequalities $\lo f+20\le Tf\le\hi f-20$ at the corners.
+Their interpolant of $f$ equals $f$ exactly. The interpolant of
+$Tf$ differs from $Tf$ by at most 20, proving both comparisons.
+
+Positivity and homogeneity imply
+$\lo^j f\le T^j f\le\hi^j f$ for every $j\ge0$. Any continuous
+seed with positive minimum lies between positive constant multiples
+of $f$ by compactness. Taking $j$th roots proves the growth assertion.
+For the spectral radius, positivity gives
+$\|T^j\|=\|T^j\mathbf1\|_\infty$ by comparison with the constant
+one function. Apply the spectral radius formula.
+\end{proof}
+
+\paragraph{Conditional integer consequence.}
+Using the fixed-depth geometry and probabilistic transfer in
+\cite{W} with the improved lower comparison gives
+\[
+ C_{4c}\le\sqrt{8\log_2(1/\lo)}<2.505367173 .
+\]
+The last strict inequality is checked in Lean. This is a small
+certificate refinement for unchanged geometry. The upper comparison
+bounds this fixed operator alone. It does not establish a lower bound
+on $C_{4c}$ or optimize the displacement. The asymptotic formula
+in Erd\H{o}s problem \#142 remains open.
+
+\section{Lean 4 verification architecture}
+In \texttt{TwoState.lean}, \texttt{interpolate} handles arbitrary
+finite convex weights and a two-sided allowance. The theorem
+\texttt{enclosure} combines this with \texttt{powers} under explicit
+order and homogeneity assumptions on an invariant class. For the intended application take the class of continuous functions. The theorem
+\texttt{coefficient} proves the stated radical comparison without
+numerical hypotheses, using rational bounds for the logarithms.
+The formalization uses Lean 4.35.0 and Mathlib. The actual grid
+and corner computations are in \texttt{independent.py}. The analytic
+derivative bounds, operator realization, spectral interpretation,
+geometry and integer transfer are outside the kernel checks.
+The \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/two_state_audit}{Atlas package}
+contains the source, outputs and reproduction instructions.
+
+\paragraph{Attribution and disclosure.}
+Deldor14 supplied the two-state method and 555tery the displacement
+refinement, witness, interpolation method and written transfer.
+The earlier \href{https://github.com/0thernes/erdos-142-atlas/tree/9a46faa15031c4353f145ef0baf716ea701be582/lab/behrend_issue6_exact}{Atlas replay} checked the original lower target with rational endpoints. Here we optimize both corrected nodal ratios for the same witness. Codex agents assisted with the
+review, programs, formalization and writing. Independent review of this
+note is pending. No priority or record claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{D} Deldor14, \emph{The second state also improves the choice of displacement},
+\href{https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md}{revision 901dc30}, 2026.
+\bibitem{I} 555tery, \emph{Reflection-doubling bounds and a rational two-state tower refinement},
+\href{https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305}{Atlas issue 6, follow-up of 10 December 2026}.
+\bibitem{W} 555tery, \emph{Proof of the Behrend-type bound},
+\href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{proof and computational package, revision 091d255}, 2026.
+\bibitem{T} T. Tao and contributors, \emph{Behrend constant for
+three-term progression-free sets},
+\href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Optimization Constants in Mathematics, 4c}.
+\end{thebibliography}
+\end{document}

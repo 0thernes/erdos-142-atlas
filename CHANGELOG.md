@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.25.0] · GitHub working version · 12 December 2026
+
+- [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
+
+The new comparison uses a fixed displacement and witness. The [scalar affine bound](lab/affine_ceiling/README.md) covers arbitrary depths in another family. Neither result resolves Erdős #142. These versions identify source on main. Cite the exact commit when reproducing a calculation.
+
 - **Study v1.0.0 · 12 December 2026.** Added [sharp total variation and Pearson bounds](lab/prime_windows/README.md) with a standalone proof, LaTeX, PDF and exact tests. The sharp total variation range now includes every sublinear cell budget. The [round-two step criterion](lab/sa2_step_budget/README.md) and its [21-target audit](lab/sa2_step_budget/Roadmap.md) address a separate relaxation.
 
 - Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.

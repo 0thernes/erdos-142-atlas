@@ -1083,6 +1083,18 @@ BOUNDS.append((
     "proof-checked", "lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified",
 ))
 
+# Issue 6 and the separate scalar affine family.
+BOUNDS.extend([
+    ('IS6B1', 'k=3', 'Base-two C = 2.50735 eventually', 'dhrstrijker 2026', 'lower', 'Cone tower, Lean statement read, external proof not rebuilt', 'reported', 'lab/two_state_audit/comparison.md and roth-cone-tower-diamond 3eafa752, lean/Statements.lean lines 74-91'),
+    ('IS6B2', 'k=3 and k=4', 'Base-two C < 2.50725', 'dhrstrijker 2026', 'lower', 'Shared operator, exact Python certificate reported separately from the Lean constant', 'reported', 'lab/two_state_audit/comparison.md and roth-cone-tower-diamond 3eafa752, paper/main.tex'),
+    ('IS6B3', 'Fixed two-state displacement', '0.580509532383 <= growth <= 0.580509588166', 'Deldor14 2026', 'lower', 'Lower and upper enclosure of one parameter choice', 'reported', 'lab/two_state_audit/comparison.md and Deldor14/open-math-agents 901dc30a, Displacement.md'),
+    ('IS6B4', 'Two-state step 57', 'growth >= 0.58050957', '555tery 2026', 'lower', 'Superseded by the published step 61 package, conditional comparison', 'reported', 'lab/two_state_audit/comparison.md and Atlas issue 6'),
+    ('IS6B5', 'Two-state step 61', 'growth >= 0.58050963', '555tery 2026 using Deldor14 geometry', 'lower', '4227201 checks replayed, integer application subject to geometry and transfer', 'computer-assisted', 'lab/behrend_issue6_exact/README.md and 555tery/quandle-orbit-series 091d255a'),
+    ('IS6B6', 'Fixed step 61 operator', 'growth >= 0.580509634454', 'Donahue project 2026 using the 555tery witness', 'lower', 'Exact corrected nodal ratios and written interpolation, conditional base-two C < 2.505367173', 'computer-assisted', 'lab/two_state_audit/Enclosure.tex and checks.txt, TwoState.coefficient'),
+    ('IS6B7', 'Fixed step 61 operator', 'growth <= 0.580509669844', 'Donahue project 2026 using the 555tery witness', 'upper', 'Same parameters and witness, no upper bound on the integer extremum', 'computer-assisted', 'lab/two_state_audit/Enclosure.tex and checks.txt, TwoState.enclosure'),
+    ('ACAP1', 'Affine two-branch recurrence', 'volume rate <= 1151/2000', 'Donahue project 2026', 'upper', 'All finite depths, variable ordinary cuts and admissible terminal reward. Excludes the two-state model.', 'proof-checked', 'lab/affine_ceiling/Ceiling.lean all_rates, feedback_bound and notch_ceiling'),
+])
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])

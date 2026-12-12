@@ -1,5 +1,7 @@
 # Erdős #142 — The Joint Fixed Point
 
+**Two-state Behrend comparison · 12 December 2026 · computer-assisted.** For the fixed 555tery operator based on Deldor14’s geometry, [all 4,227,201 nodes](lab/two_state_audit/checks.txt) give a growth enclosure of **[0.580509634454, 0.580509669844]** using the written interpolation estimate. [Paper](lab/two_state_audit/Enclosure.pdf) · [Proof scope](lab/two_state_audit/README.md) · [Issue 6 comparison](lab/two_state_audit/comparison.md). The integer coefficient below 2.505367173 remains conditional on the geometric transfer. The [affine ceiling](lab/affine_ceiling/README.md) concerns a separate recurrence. Erdős #142 remains open.
+
 **Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.
 
 **[Erdős #142](https://www.erdosproblems.com/142) remains open.** For a fixed progression length $k\ge3$, how large can a subset of $1,\ldots,N$ be if it contains no nonconstant $k$-term arithmetic progression? We seek an asymptotic formula with relative error tending to zero.
@@ -103,6 +105,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 | lower | C ≤ 2.5856858564 at λ = 0.56030279 | [Kawane v4](https://doi.org/10.5281/zenodo.25081227), 10 Dec 2026 (S85–86, KAW4C) | unverified |
 | lower | Proposed C < 2.585685086003 at λ = 0.5603029834 | [Six-stage comparison](lab/behrend_4c/README.md), 11 Dec 2026 (AS4CB1–2) | computer-assisted recurrence, unverified integer application |
 | lower | Proposed C < 2.5053671906 at λ = 0.58050963 | [555tery, two-state displacement](https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305) · [Exact replay](lab/behrend_issue6_exact/README.md) | computer-assisted rate check, reported integer application |
+| lower | Conditional C < 2.505367173 at λ = 0.580509634454 | [Fixed step 61 enclosure](lab/two_state_audit/Enclosure.pdf) · [Checks and hypotheses](lab/two_state_audit/README.md) | computer-assisted nodes, written interpolation, conditional integer application |
 
 With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\liminf\frac{\log G_3(N)}{\log\log N}\le\limsup\frac{\log G_3(N)}{\log\log N}\le\frac12$, which is open.
 
@@ -129,7 +132,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Playbook v1.3 43-item scorecard](docs/PLAYBOOK_V13_COMPLIANCE.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.24.3 (Edition 12.0; [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.25.0 (Edition 12.0; [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max

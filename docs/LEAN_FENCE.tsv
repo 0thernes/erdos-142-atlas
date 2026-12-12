@@ -924,6 +924,7 @@ lab/triangle_criterion/Count.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Nine.lean	-	-	no	8	0	0	no	no
 lab/triangle_criterion/Rectangle.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Triangle.lean	-	-	no	32	0	0	no	no
+lab/two_state_audit/TwoState.lean	-	-	yes	4	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
 lab/uniform_variation/UniformVariation.lean	-	-	no	85	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no

@@ -4,6 +4,8 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 
 ## Start here
 
+- [Two-state growth enclosure](../lab/two_state_audit/README.md) · [Claim comparison](../lab/two_state_audit/comparison.md) · [Paper](../lab/two_state_audit/Enclosure.pdf) · [Lean statement](../lab/two_state_audit/TwoState.lean)
+
 - [Affine tower ceiling](../lab/affine_ceiling/README.md) · [Paper](../lab/affine_ceiling/paper.pdf) · [45 axiom reports](../lab/affine_ceiling/axioms.txt) · [21-topic audit](../lab/partition_law/coverage.md)
 
 - [README](../README.md) — purpose, quickstart, map

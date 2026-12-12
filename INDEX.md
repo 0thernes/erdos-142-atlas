@@ -4,6 +4,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Front door
 
+- [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
+
 - [Affine tower ceiling](lab/affine_ceiling/README.md) · [Paper](lab/affine_ceiling/paper.pdf) · [45 axiom reports](lab/affine_ceiling/axioms.txt) · [21-topic audit](lab/partition_law/coverage.md)
 
 - [Dyadic sampling and interval splits](lab/dyadic_splits/README.md) · Sharp finite estimate, uniform block inequality and equivalent doubling criteria. [Proofs](lab/dyadic_splits/Energy.lean) · [Roadmap audit](lab/dyadic_splits/STATUS.md)
