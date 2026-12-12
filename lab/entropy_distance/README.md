@@ -12,9 +12,17 @@ Let $I$ count independent subsets of a finite $k$-uniform hypergraph on $v$ vert
 
 $$
 \frac{I}{2^v}\le p^\tau g_k^t,\qquad
-g_3=\frac{239}{250},\qquad
+g_3=\frac{47789}{50000},\qquad
 g_k=1-\frac{u(1-2u)}{3p^2}\quad(k\ge4).
 $$
+
+**Which intersection controls the estimate?** The [supplement](threshold.pdf) ([source](threshold.tex)) improves the original $239/250$ for triples. Let $x=pg$ with $0<g\le1$. For every $k\ge3$, the short-edge test and all intersection tests together reduce to
+
+$$
+2x^2\ge x+(1-2u)^2.
+$$
+
+The intersection of size one gives this exact condition. For triples the threshold of this proof is $(2+\sqrt{22})/7$. Lean checks the rational criterion and brackets the threshold between $95577/100000$ and $47789/50000$. The paper takes the real limit. A factor below the threshold can still be valid by another argument.
 
 The [packing upper bound](../entropy_e1/README.md) uses a smaller factor per pair of overlapping edges whose unions are disjoint across pairs. Both estimates apply, so take their minimum. The [deletion lower bound](../entropy_stability/README.md) uses $t$ with a baseline depending on the edge count. The [degree-cap estimate](../entropy_transfer/README.md) concerns a different asymptotic comparison.
 
@@ -26,7 +34,7 @@ $$
 
 The witness refutes a proposed substitution in this work. The published packing estimate remains valid. For every $k\ge3$ a sampled triangle encodes a five-cycle with the same obstruction. The manuscript proves that separated copies amplify the failure exponentially.
 
-**Open.** For induced triple hosts the optimal universal deletion factor lies in $[\sqrt{304/343},239/250]$. The finite bound sharpens the comparison with induced hosts of maximum degree one in the regime specified in the paper. The all-length counting question E1 and the asymptotic formula in Erdős #142 remain open.
+**Open.** For induced triple hosts the optimal universal deletion factor lies in $[\sqrt{304/343},(2+\sqrt{22})/7]$. The finite bound sharpens the comparison with induced hosts of maximum degree one in the regime specified in the paper. The all-length counting question E1 and the asymptotic formula in Erdős #142 remain open.
 
 ## What Lean checks
 
@@ -34,6 +42,7 @@ The witness refutes a proposed substitution in this work. The published packing 
 |---|---|
 | [Cover](../entropy_e1/Cover.lean), [Deletion](Deletion.lean) | Rank bound and branching with two lower bounds on the original constraints. Every shortened trace must be hit before a residual matching is accepted. |
 | [Price](Price.lean), [Main](Main.lean) | Explicit rational factors, uniform independent-set inequality, strict five-cycle inequality for the block count |
+| [Threshold](Threshold.lean) | `valid_iff_one` reduces the rational test to one quadratic. `triple_bound` proves the improved count. |
 | [CycleWitness](CycleWitness.lean) | Complete enumeration and both minima for eight actual integers, using Lean's standard library |
 | [Triangle](Triangle.lean) | The exact five positive-step progressions on the encoded triangle in every rank $k\ge3$ |
 | [CycleCover](CycleCover.lean), [CycleCount](CycleCount.lean) | Minima and packing for six nonempty blocks, exact count of independent configurations in the prescribed block sizes |
@@ -48,6 +57,7 @@ Use Lean 4.35.0 and the matching Mathlib checkout, with both Lean executables on
 python -B replay.py
 python -B verify.py
 tectonic distance.tex
+tectonic threshold.tex
 ~~~
 
-[Replay](replay.py) builds all eight modules in a fresh directory with warnings treated as errors, checks dependency reports and invokes leanchecker for each module. See the [recorded transcript](axioms.txt). The [independent program](verify.py) uses exact integer and rational arithmetic. It checks the scalar inequalities through 128, regenerates the triangles through 32 and scans all 524,288 hosts in the zero-based interval of length 19. Six violate the proposed substitution and none violate the proved bound.
+[Replay](replay.py) builds all nine modules in a fresh directory with warnings treated as errors, checks dependency reports and invokes leanchecker for each module. See the [recorded transcript](axioms.txt). The [independent program](verify.py) uses exact integer and rational arithmetic. It checks the scalar inequalities through 128, regenerates the triangles through 32 and scans all 524,288 hosts in the zero-based interval of length 19. Six violate the proposed substitution and none violate the improved bound.
