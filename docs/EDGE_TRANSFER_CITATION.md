@@ -27,4 +27,4 @@ The DOI identifies the full [Dossier v2.3.0 archive](https://zenodo.org/records/
 
 ## Scope
 
-The finite cutoff bounds are proved in Lean 4.35.0. The two limiting statements import Szemerédi’s density conclusion as an explicit hypothesis. The signed-measure argument is on paper and eleven instances passed exact computation. This AI-assisted preprint leaves the task of estimating the cutoff independently open. No priority, peer review or solution of [Erdős #142](https://www.erdosproblems.com/142) is claimed.
+The finite cutoff bounds are proved in Lean 4.35.0. The two limiting statements import Szemerédi’s density conclusion as an explicit hypothesis. The archived study includes a written signed-measure proof and eleven exact instances. A [later formal supplement](../lab/edge_moments/README.md) proves the general construction and exact positivity threshold. It is separate from the archived objects above. This AI-assisted preprint leaves the task of estimating the cutoff independently open. No priority, peer review or solution of [Erdős #142](https://www.erdosproblems.com/142) is claimed.

@@ -22,6 +22,8 @@
 | [Research roadmap 8–28](lab/behrend_depth_limit/LANES.md) | Evidence for each of the 21 targets at the cited revision. Several asymptotic questions remain open. |
 | [Signed kernels](lab/behrend_signed_radius/README.md) · [Depth limit](lab/behrend_depth_limit/README.md) | The sharp common weight is 5/4. The joint spectral radius is 1/2. Lean checks these statements for explicit integral kernels. The depth theorem uses additional analytic estimates. |
 | [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) · [Independent replay](lab/behrend_issue6_exact/README.md) | A different construction passes all 4,227,201 nodal tests. The claimed integer bound needs separate analytic review. |
+| [Counting exchanges](lab/entropy_exchange/README.md) · [Mesh comparisons](lab/mesh_barrier/README.md) | Removing one progression can lower the count of independent sets. A separate comparison example limits the 5/4 doubling method. |
+| [Two-state stress test](lab/reflection_doubling/README.md) | Independent integration, a negative control and an explanation of the stronger one-sided estimate. |
 | [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) | Companion proofs, SAT records and instructions for checking the core. |
 
 ## Strict growth and interval cutoffs
@@ -122,6 +124,10 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 [Counting release](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) · [Sharper deletion bound](lab/entropy_distance/README.md) · [Five-way comparison of the external tower results](docs/research/REFLECTION_DOUBLING.md)
 
 **12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal k-AP-free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md)
+
+[Reflection bounds and independent conversions](docs/research/REFLECTION_COEFFICIENTS.md) · [Inverse-density question](https://github.com/0thernes/erdos-142-atlas/issues/10)
+
+**Exact positivity order · proof-checked.** One signed functional respects every monomial bound and every identity of progression-free sets. It violates a localizing inequality and passes the square test exactly at orders below t + ⌈k/2⌉. The general construction now has a [Lean proof and replay](lab/edge_moments/README.md) and a [three-page supplement](lab/edge_moments/ExactOrder.pdf). The optimal cardinality comparison remains open.
 
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md) · [Verified Dossier DOI and study SWHID](docs/EDGE_TRANSFER_CITATION.md). The numerical asymptotic formula remains open.
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
