@@ -490,7 +490,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 797 rows, 398 marked open
+## finding - 804 rows, 400 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -693,6 +693,7 @@ side by side instead of one being merged away.
 | MC40 | conflict | Everything | fixed | verified | FINDINGS.tsv | re-check the two rows that were not opened in this pass, and keep this row as the record of what was checked against what |
 | MCGA05 | conflict | Illogical | open | derived | FINDINGS.tsv | state the coarse and fine split wherever the dump is quoted |
 | NT10 | conflict | Illogical | open | verified | FINDINGS.tsv | keep the speculation labelled; the arithmetical form is already noted in the transcript |
+| P9F3 | conflict | All | fixed | derived | FINDINGS.tsv | Restrict this target to lengths 4 through 64. |
 | S08 | conflict | Illogical | open | verified | FINDINGS.tsv | tier T1-T4 |
 | X02 | conflict | Psycho | open | verified | FINDINGS.tsv | split |
 | X14 | conflict | Psycho | open | derived | FINDINGS.tsv | rules |
@@ -809,6 +810,7 @@ side by side instead of one being merged away.
 | NT09 | error | Illogical | open | verified | FINDINGS.tsv | describe the file as it is |
 | NT11 | error | Illogical | open | verified | FINDINGS.tsv | correct the circuit description |
 | NW10F6 | error | Meta | fixed | verified | FINDINGS.tsv | Keep errata_status.tsv, open_issues_sweep.tsv, and contributors.json synchronized on every release. |
+| P9F1 | error | Everything | refuted | proof-checked | FINDINGS.tsv | Review the balanced smoothing argument in lab/p9/P9.tex. |
 | S07 | error | Illogical | open | verified | FINDINGS.tsv | cite $10000 + note |
 | X31 | error | Strange | fixed | verified | FINDINGS.tsv | correct |
 | X32 | error | Nonsense | fixed | verified | FINDINGS.tsv | correct |
@@ -1093,6 +1095,7 @@ side by side instead of one being merged away.
 | OP40 | gap | Meta | fixed | verified | FINDINGS.tsv | Run unittest discover -s lab/sat in CI to exercise all four SAT test suites (test_sat_kit, test_rup_verifier, test_lrat_bridge, test_cross_verifier). |
 | OP42 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep StrictPrefixCertEngine, RothEscapeD13, RothEscapeD12, and Order64AbelianExt under lake build, leanchecker, and VerifyFiniteAxioms in CI. |
 | P11F1 | gap | Everything | open | derived | FINDINGS.tsv | Check the counting argument formally and compare other constructions. |
+| P9F2 | gap | Everything | open | paper-only | FINDINGS.tsv | Obtain independent review and formalize the full analytic proof. |
 | RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | Determine the exact density at cutoff 52. |
 | S05 | gap | Illogical | open | verified | FINDINGS.tsv | define class |
 | S09 | gap | Illogical | open | reported | FINDINGS.tsv | state DEC and log-power |
@@ -1103,6 +1106,8 @@ side by side instead of one being merged away.
 | S18 | gap | Illogical | open | verified | FINDINGS.tsv | tier |
 | SA3A14L | gap | Anything | refuted | computer-assisted | FINDINGS.tsv | Seek a construction outside the residual equalities in the 19-row dual. |
 | SA3A14U | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Close the residual width 9704/9981675 without a shape restriction. |
+| SAT20F1 | gap | Opposite | accepted | proof-checked | FINDINGS.tsv | Close the remaining gap to upper constructions. Priority unverified. |
+| SAT20F2 | gap | Opposite | accepted | proof-checked | FINDINGS.tsv | Determine whether the limiting exponents exist. |
 | SP42F2 | gap | Anything | open | derived | FINDINGS.tsv | Find sharp constants at polynomial thinning and check prior art. Priority unverified. |
 | TL26F1 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Optimize floor-dependent slopes alpha_d or piecewise-nonlinear boundary profiles to push r_inf above 0.559431. |
 | TL26F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Investigate whether localizing hypergraph barriers extend below k = 2t via higher-degree affine-completion SoS. |
@@ -1225,6 +1230,7 @@ side by side instead of one being merged away.
 | NOV01 | issue | Meta | open | verified | FINDINGS.tsv | add the gate to CI; fix the GA16 allow-window false positive |
 | NW12F6 | issue | Meta | fixed | verified | FINDINGS.tsv | Keep all 5 chained frontier Lean modules under lake build, leanchecker, and VerifyFiniteAxioms in CI. |
 | NW13F5 | issue | Meta | fixed | verified | FINDINGS.tsv | Maintain 100% pass across lab/tests, all grok-papers-check gates, and 6-kernel Lean audits. |
+| P9F4 | issue | Strange | fixed | verified | FINDINGS.tsv | Keep the historical entry and exclude it from active bounds. |
 | RV01 | issue | N-flow | accepted | computer-assisted | FINDINGS.tsv | Compare submaximal counts against additional independent enumerators. |
 | S04 | issue | Illogical | open | verified | FINDINGS.tsv | document schema |
 | S06 | issue | Illogical | open | verified | FINDINGS.tsv | state convention |
@@ -1290,6 +1296,7 @@ side by side instead of one being merged away.
 | NW6F2 | problem | Strange | accepted | computer-assisted | FINDINGS.tsv | global priority and all maximizing configurations remain undetermined |
 | RV03 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Determine the finite status at 22 through 26 or improve the limiting upper bound. |
 | RV04 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Check direct degree-three certificates on the remaining five lengths. |
+| SAT20F3 | problem | Opposite | open | paper-only | FINDINGS.tsv | Formalize the smaller constants. |
 | SP42F1 | problem | Anything | refuted | paper-only | FINDINGS.tsv | Review the residue and probability arguments independently. The all-length equivalent in #142 is open. |
 
 ## finding-proposed - 71 rows
@@ -4645,10 +4652,10 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 992 |
-| close | 745 |
+| keep | 993 |
+| close | 746 |
+| other | 373 |
 | replay | 373 |
-| other | 371 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
@@ -4657,14 +4664,14 @@ Colliding identifiers: **118**.
 | prove | 92 |
 | reduce | 75 |
 | merge | 73 |
-| determine | 40 |
+| determine | 41 |
 | add | 36 |
 | extend | 35 |
 | locate | 35 |
 | decide | 34 |
 | fix | 31 |
 | record | 22 |
-| review | 21 |
+| review | 22 |
 | reconcile | 19 |
 | retain | 18 |
 | re-derive | 17 |
@@ -4681,11 +4688,11 @@ Colliding identifiers: **118**.
 | test | 7 |
 | compare | 6 |
 | define | 6 |
+| formalize | 6 |
 | preserve | 6 |
 | replace | 6 |
 | build | 5 |
 | finish | 5 |
-| formalize | 5 |
 | relabel | 5 |
 | verify | 5 |
 | write | 5 |
@@ -4712,5 +4719,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4398**.
+Total rows with a stated lean will: **4405**.
 

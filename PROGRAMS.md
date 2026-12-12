@@ -83,14 +83,11 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 **Dependencies.** `RESEARCH_ROUTES.md`.
 **Why.** It explains why the elementary properties are insufficient and what the missing ingredient is.
 
-## P9 — Raghavan/Kıral audit (VOI H, cost M)
+## P9 — Three-term upper bounds and higher lengths
 
-**Question.** What exactly does Raghavan prove, with what constants, and is the Kıral claim correct?
-**First experiment.** Statement-fidelity audit of arXiv 2603.27045v3; extract the constant; check the iteration; compare to Kıral's Zenodo manuscript; label the AI-generated portions.
-**Success.** A verified frontier with constants; or a found gap.
-**Failure.** The proof is too technical; the audit is partial.
-**Dependencies.** The papers; a Lean/LaTeX reader.
-**Why.** The frontier is the input to every other program; an error here propagates.
+**Status on 11 December 2026.** [Roadmap 24](lab/p9/README.md) records a finite counterexample to the unbalanced convolution in Raghavan v3, Theorem 4.9, and a paper-only repair using differences. The [draft](lab/p9/P9.pdf) tracks a candidate coefficient of $2^{-22}$ for $n\ge16$. S28 is retracted.
+
+**Next checks.** Review the sampling, spectrum and variable-gain iteration independently. Formalize the passage from the numerical budgets to an actual progression count. For higher lengths, [test the width costs](lab/p9/HigherLengths.md) before drawing conclusions about exponents. Rankin rules out a blanket sixth-root saving for lengths at least 65.
 
 ## P10 — Formal fix (VOI H, cost L)
 

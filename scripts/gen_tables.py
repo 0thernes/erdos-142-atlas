@@ -2835,6 +2835,24 @@ add("L436F2", "concern", "Formalization",
     "Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then.", "accepted", "verified")
 
 # December 11, 2026. Codex research lane on the Opus dossier's SP-42.
+# Roadmap 24, 11 December 2026. Keep prior seat records as historical evidence.
+add("P9F1", "error", "Everything",
+    "S09 v3 Theorem 4.9 fails literally for the singleton shift on Z/3. Use the difference distribution in the proof.",
+    "Raghavan arXiv:2603.27045v3 pp. 3 and 19. Schoen-Sisask arXiv:1408.2568 Thm 5.1. lab/p9/AlmostPeriod.lean P9.literal_failure.",
+    "Review the balanced smoothing argument in lab/p9/P9.tex.", "refuted", "proof-checked")
+add("P9F2", "gap", "Everything",
+    "P9 proposes c=2^(-22) for n≥16 at the three-term scale (log n/log log n)^(1/6). Only selected budgets are formalized.",
+    "lab/p9/P9.tex Theorem 1 and lab/p9/checks.txt. S09. Priority unverified.",
+    "Obtain independent review and formalize the full analytic proof.", "open", "paper-only")
+add("P9F3", "conflict", "All",
+    "A sixth-root saving with the log-log loss is impossible for each fixed k≥65 by the Rankin lower bound.",
+    "O'Bryant arXiv:0811.3057 and lab/p9/HigherLengths.md. Dyadic comparison in lab/p9/Scale.lean.",
+    "Restrict this target to lengths 4 through 64.", "fixed", "derived")
+add("P9F4", "issue", "Strange",
+    "Correction to B27. Kıral S28 was withdrawn on 2026-12-02. Removing this log-log loss alone preserves the exponent.",
+    "S28, Zenodo 24643030, and B002. Corrects: B27.",
+    "Keep the historical entry and exclude it from active bounds.", "fixed", "verified")
+
 add("SP42F1", "problem", "Anything",
     "SP-42 predicts r_3([n]_p) ~ p r_3(n) for p ≥ n^(-1/2+epsilon). For each fixed 0<c<1/2 at p=n^(-c), the draft proves that this ratio exceeds every fixed threshold on sets of upper logarithmic density at least 2c almost surely.",
     "Opus dossier note 91, SP-42. lab/entropy_transfer/random-hosts.tex, theorem failure. S10 and Host.lean records.",

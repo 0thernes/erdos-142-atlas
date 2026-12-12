@@ -178,6 +178,8 @@ Every audited theorem depends strictly on a subset of `[propext, Classical.choic
 
 ## Round-two interval limits and sparse steps
 
+[Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
+
 [Roadmap 15](lab/sa2_sparse_steps/README.md) gives the all-length round-two interval formula and an explicit estimate using only smooth steps. The interval value $186/229$ for $k=7$ was already proved in the Atlas. The new [paper](lab/sa2_sparse_steps/IntervalRate.pdf) separates the paper-only limit argument from the proof-checked Lean reductions and the verified finite replay.
 
 ## Usage

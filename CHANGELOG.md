@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.
+
 - **Item 20 · proof-checked.** For the minimum size $s_k(N)$ of a maximal progression-free set, the lower exponents are $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ for all $k\ge6$. Lean 4.35.0 checks all three exponents. The sharper constants in the entropy proof are paper-only. Matching upper bounds and the asymptotic formula for $r_k(N)$ remain open. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md)
 
 - 11 December 2026 · [Attack 25](lab/exceptional_cutoffs/README.md) gives a sharp finite dilation bound for triples, a natural-density test and a weighted comparison estimate. The [table](lab/exceptional_cutoffs/ratios.tsv) records 42 exact ratios and three enclosures from prior data.

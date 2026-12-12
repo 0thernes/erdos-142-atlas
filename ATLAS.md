@@ -26,7 +26,7 @@ Two integer checks give a growth rate of at least 0.5603029834 for the six-stage
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.
 
-1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 (an arXiv note, arXiv 2309.02353, with no journal record found; GR187) is superseded. A Zenodo manuscript by Berke Can Kıral (2026-11-29, AI-generated, unverified) claims to remove the remaining `log log` loss; if true it sharpens the constant/lower-order term, not the exponent 1/6.
+1. **The frontier moved from 1/9 to 1/6.** Raghavan (arXiv 2603.27045v3, Theorem 1.4): `r_3(N) ≤ N exp(−c (log N/log log N)^{1/6})`. The 1/9 of Bloom–Sisask 2023 (an arXiv note, arXiv 2309.02353, with no journal record found; GR187) is superseded. Kıral’s S28 was withdrawn on 2 December 2026. Removing the log-log loss alone would preserve the exponent 1/6.
 2. **The defect exponent is the right coordinate.** Write `G_k(N) = log(N/r_k(N))`. The four different targets — exponent limit, leading constant, bounded multiplicative estimate, relative asymptotic — are now separated. For k=3 the unconditional window is `1/6 ≤ liminf log G_3/log log N ≤ limsup ≤ 1/2`.
 3. **The third scale.** The problem has three scale parameters: `N` (ambient), `D` (forbidden-difference cutoff), `k` (progression length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions are the k-flow. Their interaction motivates experiments. The question fixes k, and the ordinary density limits in k and N disagree. [Quantifiers and diagonal examples](seats/astra-diagonal-limits.md) The bounded-difference scale comparison (prior work, `SCALE_COMPARISON.md`) is a partial commutation theorem: `δ(L_D)/β_k(D) → 1` outside a set of cutoffs of logarithmic density zero.
 4. **The local-maximum game.** A new finite obstruction: committing to a locally maximum half can permanently exclude the global optimum; 9 of 50 exhaustive cases rule out every optimal left half. The ternary Cantor set explains one case and shows why the classical construction is asymptotically too sparse.
@@ -115,7 +115,9 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 
 - k=4: upper `N/(log N)^c` (Green–Tao 2017), lower at least the k=3 construction. The exponent window is wide.
 - k≥5: upper `N/exp((log log N)^{c_k})` (LSS 2024); OpenAI 2026 claims `N exp(−c_k(log N)^{ε_k})` for all k≥3, paper-only; the Lean proves the weaker `exp(−c(log log N)^{1+η})`. Lower `N exp(−C_k(log N)^{1/⌈log₂ k⌉})` (Rankin/O'Bryant/Hunter).
-- The k=3 1/6 improvement does **not** automatically transfer to k≥4; moving to longer progressions needs a separate argument.
+- The sixth-root scale is unresolved here for 4 ≤ k ≤ 64. It is impossible for k ≥ 65 by the Rankin construction, even allowing the log-log loss. See [P9](lab/p9/HigherLengths.md).
+
+[Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 
 ---
 
@@ -321,7 +323,7 @@ Seat: MCode (MiniMax Code). Claims `MC01-MC13` in FINDINGS, `MCB01-MCB07` in BOU
 | 2023 | `N exp(−c(log N)^{1/12})` | Kelley–Meka sifting |
 | 2023 | `N exp(−c(log N)^{1/9})` | Bloom–Sisask modification (arXiv note; no journal record found, GR187) |
 | 2026 | `N exp(−c(log N/log log N)^{1/6})` | Raghavan |
-| 2026 | `N exp(−c(log N)^{1/6})` (claimed) | Kıral (AI-generated, unverified) |
+| 2026 | `N exp(−c(log N)^{1/6})` (claimed) | Kıral, S28, retracted 2026-12-02. Excluded from the bounds. |
 
 The exponent window for `G_3` is `[1/6, 1/2]`. The N-flow has improved the upper bound by a factor in the exponent of `log N` from `1/12` to `1/6` in three years; the lower bound has stayed at `1/2` for 80 years. The gap is the method-vs-truth gap.
 
@@ -536,9 +538,9 @@ The teorth database records #3 as `open (Lean)` with the note: "Linked as the fo
 | 5 | Opposite | Saturation; hitting set; `S_k` adjoint; `β_k(D)` dual. |
 | 6 | Distorted | Bounded differences; short APs; finite-range; period jumps. |
 | 7 | Weird | 56/177; 177-cycle; 96,847 states; period 19; ternary Cantor; half-extension game. |
-| 8 | Unknown | Slow variation; large-D β; exceptional cutoffs; Kıral claim; counting asymptotics. |
+| 8 | Unknown | Slow variation; large-D β; exceptional cutoffs and counting asymptotics. |
 | 9 | Bizarre | RG in three scales; entropy/stat-mech; the 177-cycle as a "crystal". |
-| 10 | Strange | The 2026 AI race: Raghavan, Kıral, Pollard–Codex, Morris–Ortega–Rué, OpenAI. |
+| 10 | Strange | 2026 sources include Raghavan, Pollard–Codex, Morris–Ortega–Rué and OpenAI. S28 was withdrawn. |
 | 11 | Insane | No-limit; new mathematics; the problem retires; the AI solves it. |
 | 12 | Psycho | AI-generated manuscripts; verification crisis; formal/informal split. |
 | 13 | Creepy | Exact values; plateaus; ratios; hard pocket; tiny drops 2/3363. |
@@ -559,7 +561,7 @@ The full 80-lens index is in `ZONES.csv`; the 88 portals in `PORTALS.csv`; the f
 The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings of this turn:
 
 - **B26 [error]** The prior dossier's 1/9 frontier is outdated; Raghavan's 1/6 is the unconditional exponent.
-- **B27 [gap]** No explicit constant in Raghavan's theorem; the Kıral claim is unverified.
+- **B27 [gap]** [P9](lab/p9/README.md) proposes an explicit constant at Raghavan’s scale. The analytic argument needs review. S28 was withdrawn.
 - **B28 [conflict]** OpenAI paper's all-k claim vs Lean's weaker bound; the k=3 exponent is not improved by the paper.
 - **D01 [gap]** `β_k(D)` is computed only for D≤13 (k=3), D≤6 (k=4), D≤5 (k=5); the large-D decay is unknown.
 - **D02 [weird]** `β_3(12)=56/177`; the 177-cycle is unique; the period-19 reoptimisation; the 2/3363 drop.
@@ -594,7 +596,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 | P6 | Saturation dual | compute the smallest saturated set for N≤100; compare to r_k | a new lower/upper bound | L | M |
 | P7 | LP/hierarchy | Lasserre level 1–3 for N≤30; integrality gap | a new upper bound | M | M |
 | P8 | Countermodel | formalize the Φ/U construction; test which proof strategies it kills | a no-go theorem | L | M |
-| P9 | Raghavan/Kıral audit | statement fidelity; constant extraction; formalization | verified frontier | M | H |
+| P9 | [Three-term audit](lab/p9/README.md) | review the explicit constant and formalize the analytic steps | partial | M | H |
 | P10 | Formal fix | patch `3≤k`, nonzero, formula class; submit | accepted fix | L | H |
 | P11 | O-C1 staircase | constants k=3..16; data collapse | support/refute | M | H |
 | P12 | Constant search | optimize EHPS/digit systems | c<2.17035 (c<2.220 met by 555tery and Elsholtz–Roth) | M | M |
@@ -602,7 +604,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 | P14 | Dedupe | finite-range lattice + the findings register (live count printed by `scripts/gen_tables.py`) | stable graph | M | H |
 | P15 | Source spine | 100 sources; dates; tiers | living survey | L | H |
 
-**Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220 (met: 555tery 2.219010, kernel-checked; Elsholtz–Roth <2.17035, reported); a construction with natural-log constant below 2.17035; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; a verified Kıral claim; a new k=3 lower bound.
+**Signposts.** A new upper bound with exponent >1/6; a construction with constant <2.220 (met: 555tery 2.219010, kernel-checked; Elsholtz–Roth <2.17035, reported); a construction with natural-log constant below 2.17035; a proof of slow variation; a persistent dip in β; an all-N entropy ratio; a no-limit theorem; a formal fix accepted; removal of the log-log loss by a verified proof; a new k=3 lower bound.
 
 ---
 
@@ -628,7 +630,7 @@ This is the concrete implementation of the "keep all gaps" rule: same value, dif
 
 ### 14.3 The self-audit
 
-The coverage matrix (zones × sources) is the self-portrait. The empty cells are the unknown unknowns. The meta-claim "this atlas is complete relative to the source set" is itself a claim; its falsification is a missing zone/source. The current empty cells: large-D β beyond the certified plateau; the all-N entropy ratio; the Kıral verification; the Raghavan constant; the k≥4 1/6 transfer; the no-limit theorem.
+The coverage matrix (zones × sources) is the self-portrait. The empty cells are the unknown unknowns. The meta-claim "this atlas is complete relative to the source set" is itself a claim; its falsification is a missing zone/source. The current empty cells: large-D β beyond the certified plateau; the all-N entropy ratio; independent review of the P9 constant and a sixth-root bound for lengths 4 through 64; the no-limit theorem.
 
 ---
 
@@ -646,7 +648,7 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 - Hunter, arXiv 2401.16106; O'Bryant, arXiv 0811.3057.
 - Raff–Zeilberger, arXiv 0907.2831; addendum 2024; `finite_range.py`; `constraint_cores.py`; the 56/177 witness.
 - Morris–Ortega–Rué, arXiv 2607.17746; Pollard–Codex, projectdiderot 4d2b4f71; Balogh–Liu–Sharifzadeh, arXiv 1605.03172.
-- Kıral, Zenodo 24643030 (2026-11-29, AI-generated, unverified).
+- Kıral, Zenodo 24643030, withdrawn 2026-12-02. See [S28](SOURCES.md) for the tombstone.
 - OpenAI, Quasipolynomial Bounds (2026-09-23); Lean docs 159; erdosproblemaday/day/3.
 - Elsholtz–Ruzsa–Wurzinger, Acta Arith. 2025; J. M. Pollard 1974; Dahia arXiv 2610.18859; Korsky arXiv 2606.01780.
 - `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `FRONTIER.md`, `ERDOS_142.md`, `opus-dossier/lean/Opus142Vacuity.lean`, `opus-dossier/lab/lab_results.json`.
@@ -661,7 +663,7 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 - An all-N entropy ratio → the counting bridge gives a new route.
 - A no-limit theorem → #142 is ill-posed in its current form; T5.
 - A formal proof of the 1/2 exponent → the truth is Behrend-optimal; the method's 1/6 is not the truth.
-- A verified Kıral claim → the 1/6 exponent is sharpened; the window tightens.
+- A proof removing only the log-log loss would strengthen the estimate while leaving the defect-exponent window unchanged.
 - A construction with coefficient below `2√ln(250/73)` would improve the documented constant further. *Met 2026-12-01 by the Elsholtz–Roth preprint (reported); the next signpost is a coefficient below 2.17035, or a refereed or replayed version of theirs.*
 - A `3≤k` fix accepted in Formal Conjectures → the formal statement becomes meaningful.
 - A human-readable proof of the OpenAI paper → the k≥4 upper bound becomes trusted.

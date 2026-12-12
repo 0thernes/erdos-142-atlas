@@ -674,6 +674,8 @@ lab/p11_staircase/lean/Energy.lean	-	-	no	6	0	0	no	no
 lab/p11_staircase/lean/Four.lean	-	-	no	8	0	0	no	no
 lab/p11_staircase/lean/Lift.lean	-	-	no	3	0	0	no	no
 lab/p11_staircase/lean/Transfer.lean	-	-	no	5	0	0	no	no
+lab/p9/AlmostPeriod.lean	-	-	no	9	0	0	no	no
+lab/p9/Scale.lean	-	-	no	3	0	0	no	no
 lab/sa2_sparse_steps/Grid.lean	-	-	no	29	0	0	no	no
 lab/sa2_sparse_steps/Rate.lean	-	-	no	10	0	0	no	no
 lab/sa3-angle14/Angle14.lean	-	-	no	5	0	0	no	no

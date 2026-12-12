@@ -1,0 +1,37 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+AlmostPeriod.lean
+'P9.sampling_budget' does not depend on any axioms
+'P9.final_budget' does not depend on any axioms
+'P9.triple_blocks' depends on axioms: [propext, Quot.sound]
+'P9.sumset' depends on axioms: [propext, Quot.sound]
+'P9.literal_failure' depends on axioms: [propext, Quot.sound]
+'P9.balanced_exact' depends on axioms: [propext, Quot.sound]
+'P9.spectral_budget' does not depend on any axioms
+'P9.density_budget' does not depend on any axioms
+
+Scale.lean
+'P9Scale.dyadicGap' depends on axioms: [propext, Quot.sound]
+'P9Scale.separateScales' depends on axioms: [propext, Quot.sound]
+'P9Scale.separateDefects' depends on axioms: [propext, Quot.sound]
+
+verify.py
+PASS order 3, power 1, ordinary error 1 and balanced error 0
+PASS order 5, power 2, ordinary error 1 and balanced error 0
+PASS order 19, power 9, ordinary error 1 and balanced error 0
+PASS order 37, power 18, ordinary error 1 and balanced error 0
+PASS regularity and lift
+PASS even moment
+PASS common dense slices
+PASS first sift
+PASS terminal sift
+PASS sifting cost
+PASS sample and spectrum
+PASS Fourier budget with failing q=8 control
+PASS increment
+PASS rank and radius
+PASS terminal majorants and coefficient
+PASS dyadic boundary including a failing m=5 control
+PASS Rankin length classes
+PASS scalar degree at D=3, C=0
+Scope: finite arithmetic and witness checks only.
