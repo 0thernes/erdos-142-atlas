@@ -3044,6 +3044,8 @@ add("SP46F3", "gap", "Anything",
     "lab/prefix_profiles/Uniform.lean, Uniform.four and Sharp.lean, Uniform.sharp.",
     "Determine the supremal liminf over all infinite 3-AP-free sets.", "accepted", "proof-checked")
 
+add('RS12F1', 'gap', 'Formalization', 'The limsup of the normalized three-term logarithmic deficit on each repeated-squaring sequence retains at least 0.7507322285142 of the full limsup. The exact factor is sharp for nonnegative nondecreasing subadditive sequences.', 'lab/dyadic_sampling/Sampling.lean, IntervalSampling.repeated_squaring and Sharp.localization. Priority unverified.', 'Decide positivity for an actual repeated-squaring sequence. Sharpness for the actual maximum remains open.', 'accepted', 'proof-checked')
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

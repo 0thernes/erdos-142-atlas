@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Repeated squaring · 12 December 2026 · proof-checked.** Sampling the normalized three-term logarithmic deficit at $N=2^{b2^j}$ retains at least 0.7507322285142 of its global limsup for each positive integer $b$. The exact factor is sharp for nonnegative nondecreasing subadditive sequences. The sign of the limsup and the asymptotic formula remain open. [Paper](lab/dyadic_sampling/Sampling.pdf) · [Standalone Lean proof](lab/dyadic_sampling/Sampling.lean) · [Replay](lab/dyadic_sampling/README.md) · [Roadmap update](lab/dyadic_sampling/roadmap-update.md)
+
 - 12 December 2026 · [Uniform dilation](lab/uniform_doubling/README.md) answers SP-34 at every positive scale. The comparison uses the contribution of the final partial block. For k ≥ 7 it gives a doubling factor of 18/11. Includes a [21-target evidence audit](lab/uniform_doubling/coverage8-28.md).
 
 - **Item 26 · 12 December 2026.** [Counting exchanges](lab/entropy_exchange/README.md) proves the degree-five and six-replacement thresholds and gives a one-point reversal for actual counts. Separated copies amplify the logarithmic loss to the extremal scale. The existing [21-item evidence audit](lab/partition_law/coverage.md) records the remaining gaps.

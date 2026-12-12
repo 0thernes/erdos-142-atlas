@@ -1,0 +1,10 @@
+swh:1:cnt:4e0d1f52ef81cff85a48ab4c7efdeabed91e2492  README.md
+swh:1:cnt:d3f5d138f0410042452fd72ccda6c91e91948d45  Sampling.lean
+swh:1:cnt:fc5af5a25aa9b8d542cdab3ee12d89e758ee64b7  Sampling.pdf
+swh:1:cnt:f9af966574a361bfda74c0b7f852e2e97f35a7a3  Sampling.tex
+swh:1:cnt:c7711d88453722edecf90687ea428437e220f0f5  axioms.txt
+swh:1:cnt:ac296b53c698412c649d34e83b0a91c320142e4c  certificate.json
+swh:1:cnt:ae6e76dc5b56256bc2d7c59f34a62a1217cec0d9  certificate.py
+swh:1:cnt:a6aff065db2882c535684f8c5bcd4f16e9a23915  lean-toolchain
+swh:1:cnt:f2f022f78104eec86ade153e07c787ba4c1c4e8f  replay.py
+swh:1:cnt:4ed803fc4146ea5440cf3db1cd0a468dba6da2ac  roadmap-update.md
