@@ -1,0 +1,42 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+'StrictProduct.strict_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed StrictProduct
+'StrictProduct.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.beats_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.strict_free_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed Capacity
+'StrictProduct.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.rates_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.strict_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed Rate
+'StrictProduct.plane_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.square_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed SharpPlane
+'StrictProduct.missing_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed MissingFibre
+'StrictProduct.binary_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.projected_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.binary_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed Box
+'StrictProduct.amplified_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.amplified_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed Amplify
+'StrictProduct.flatten_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.strict_cube_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed CubeBounds
+'PeriodTransfer.core_cyclic' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.transfer' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.rigid' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.separation' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.promote' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.two_scale' depends on axioms: [propext, Quot.sound]
+leanchecker passed PeriodTransfer
+'PeriodTransfer.exact_max' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.maximum_positive' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.exact_plateau' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.exact_spacing' depends on axioms: [propext, Quot.sound]
+leanchecker passed Exact
+{"tested":16320,"reducible":16040,"with_progression":6300}
