@@ -344,6 +344,7 @@ asymptotic formula for it.
 | WD12B1 | Cyclic and interval k-AP avoidance, k≥3 | C_k(t)/t ≥ rho-floor(k/2)(r_k(t)-t rho) for periodic D-admissible words of density rho and 1≤t≤2D+1 | Donahue project, 12 December 2026 | proof-checked | lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified |
 | TSD4C | k=3, two-state displacement construction | Reported C_4c < 2.5053671906 at lambda = 58050963/100000000 in base two | 555tery, 10 December 2026, refining Deldor14 | reported | Atlas issue 6, comment 7586066305. Pinned source 555tery/quandle-orbit-series 091d255a21a654eb91e83e3b72af43c7ea3cafca. See lab/behrend_issue6_exact/README.md and lab/reflection_transfer/README.md |
 | BDL4 | Homogeneous affine Behrend slice kernels on signed data | Sharp common weight 5/4 in the equal-low-weight family and joint spectral radius 1/2 | Donahue project, 12 December 2026 | proof-checked | lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified. |
+| SCSTB1 | k=5 | For q=15s with s positive odd, m≥2, d,t≥0 and q^d≤N, (9s)^d ceil(m/4)^t ≤ (d+1)(tm²+1)(dq²+m^t+1) r_5(N) | Alexander Stephen Donahue 2026 | proof-checked | lab/scale_stability/Bound.lean Five.five_bound, lab/scale_stability/FiveTerms.tex |
 
 ## Finding register (what is claimed about the problem's shape)
 

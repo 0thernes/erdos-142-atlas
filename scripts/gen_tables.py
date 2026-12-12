@@ -1111,6 +1111,9 @@ BOUNDS.append((
     "proof-checked", "lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified.",
 ))
 
+# Finite five-term count.
+BOUNDS.append(("SCSTB1", "k=5", "For q=15s with s positive odd, m≥2, d,t≥0 and q^d≤N, (9s)^d ceil(m/4)^t ≤ (d+1)(tm²+1)(dq²+m^t+1) r_5(N)", "Alexander Stephen Donahue 2026", "lower", "Constant high-digit count and packing. The binary coefficient 5.419597 at exponent 1/3 follows separately in the paper.", "proof-checked", "lab/scale_stability/Bound.lean Five.five_bound, lab/scale_stability/FiveTerms.tex"))
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
