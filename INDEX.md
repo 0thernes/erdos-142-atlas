@@ -24,6 +24,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Angle 22, adjacent coefficients](lab/adjacent_coefficients/README.md) | proof-checked finite results, paper-only asymptotics | [Two-sided estimates and large strides](lab/adjacent_coefficients/Bulk.pdf), [verification](lab/adjacent_coefficients/verification.json) and [findings](lab/adjacent_coefficients/FINDINGS.tsv) |
 | [Problem 22, coefficient shape](lab/interval_shape/README.md) | computer-assisted, paper-only | [Complete rows through 80](lab/interval_shape/summary.csv), [theory](lab/interval_shape/shape.pdf), four Lean files and [companion findings](lab/interval_shape/FINDINGS.tsv) |
 | [Cap-set constant 4a, 32 steps](lab/capacity32/README.md) | computer-assisted | [Conditional Λ > 2.22965686417](lab/capacity32/paper.pdf) using Lu’s filling result. Two exact checks and Lean synchronization. |
+| [Behrend depth limit](lab/behrend_depth_limit/README.md) | paper-only | [Sharp norm](lab/behrend_depth_limit/Sharp.lean), [finite search and scope](lab/behrend_depth_limit/joint.pdf), [roadmap items 8–28](lab/behrend_depth_limit/LANES.md) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | [Fixed-cut enclosure](lab/behrend_depth5/COMPARISON.md) from 0.560302983300 to 0.560302983399, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
 | `VERSION` | 0.23.0 | single version source |

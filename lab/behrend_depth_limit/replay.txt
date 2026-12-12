@@ -1,0 +1,66 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PASS low witness excess = 5/36 * (5/4 - c), high indicator fixed
+PASS 3577 rational cuts, 2352 with strict high-row clipping
+PASS 10^-6 first K for E_K = 132, E_K/2 = 126
+PASS 10^-8 first K for E_K = 173, E_K/2 = 167
+PASS 10^-12 first K for E_K = 254, E_K/2 = 248
+PASS 10^-15 first K for E_K = 315, E_K/2 = 309
+PASS 10^-30 first K for E_K = 620, E_K/2 = 614
+cc9661d577ec4371e1c7eab2fe4723749c9e0628ebe9ed1ec1a6887bfc212404 Area.lean 4
+6e9dd54baff5e2192db6e6883312ee4568b24132eaf7e2a7518bab7b5a83266e Rows.lean 7
+b1e3395de66d216d7dfd4d7c5bb16206095e4ba5078556b85b21b2556f3e628c Contraction.lean 8
+0cd36fa8a4765792dbae1b1cf791589ba1a034cd8c07364186e402e79b74e27f Sharp.lean 4
+ebbd05e6422fed945b8fd41f8997abff5346f1735560ac1d97888e986068cf2f Upper.lean 6
+0b3e5a9ff6a54ca7405841036fa0cbbb428e3cbc8716a865a323d85f12bd581f Total.lean 5
+240364007ebf62acb302455fbc3fb13a06bba8baeead164f9ddedf0cc3a5500c Limit.lean 11
+91674a287472a19c83918c436791b519109e8dc3c7d84231edecf3002d928fb7 Mesh.lean 3
+Standalone Lean source SHA-256 14e02053926f5637e9cb542d5e549fa62b819a31057eb1b22b4ccc11491f7cbf
+'Tower.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.apos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.lpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.restrictRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.lowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.highBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Cut.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Step.lowCaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Step.highCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Step.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Step.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Step.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Word.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.crossingError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.witnessStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.witnessAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.unitBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Step.supBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Word.supBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.fixedHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.fixedWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.productLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.movingIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.lowPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.highPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.stepExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.tail_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.boundRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.depthError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.eightDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Depth.Estimates.twelveDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.roundBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.meshError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.gridBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 48 theorem declarations, 8 modules compiled together

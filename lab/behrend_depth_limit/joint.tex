@@ -1,0 +1,545 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Uniform contraction and the depth limit of affine Behrend towers},
+  pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Lw}{I_{\rm lo}}
+\newcommand{\Hi}{I_{\rm hi}}
+\newcommand{\cuts}{\mathcal D}
+\newcommand{\last}{\mathcal D_*}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\lam}{\lambda}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\half}{\tfrac12}
+\newcommand{\quart}{\tfrac14}
+\newcommand{\eps}{\varepsilon}
+\title{Uniform contraction and the depth limit\\of affine Behrend towers}
+\author{Alexander Stephen Donahue\\
+  \small Independent Researcher, Spokane, Washington\\
+  \small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the affine two-branch slice operators in a family of Behrend
+constructions, we compute the joint spectral radius of their homogeneous
+parts as $1/2$. A common norm uses the low supremum and the two branch
+averages. Its coefficient $5/4$ is best possible when the low terms
+receive equal weights. We use this estimate to replace optimization over
+arbitrary side depths and main profiles by a limit of compact problems
+started from the zero profile. For trial rates at least $14/25$, the
+error in the optimized rate at depth $K$ is at most
+$(125/84)(25/28)^K$, uniformly over all the cuts. The limit has a
+scalar crossing characterization. A uniform bound on the effect of
+rounding the cuts gives a finite algorithm with a certified error. These results concern a specified
+continuous recurrence for three-term progression-free sets. The
+asymptotic problem for the integer extremal function remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 47A10, 47B65.
+
+\section{Introduction}
+Let $r_3(N)$ denote the largest size of a subset of $\{1,\ldots,N\}$
+with no nonconstant three-term arithmetic progression. One approach to
+lower bounds constructs sets in tori one dimension at a time.
+Elsholtz and Roth developed a tower of reducible sets \cite{ER}.
+LaVerdi studied affine cuts and an apex-shifted notch \cite{L}.
+Kawane used several side stages with separately chosen cuts \cite{K}.
+For related background see the earlier Dossier \cite{A}. The numerical objective in this line of work is to increase a volume
+rate $\lam$ that enters the Behrend coefficient
+$\sqrt{8\log_2(1/\lam)}$ under the geometric and potential hypotheses of
+the construction \cite{T}.
+
+Comparisons between fixed schedules \cite{D} leave a question open.
+How much can one gain by allowing an arbitrarily long side schedule and
+optimizing every cut again? We give a uniform truncation bound for the
+continuous certificate problem. In particular, one may discard the
+entire initial part of a long schedule and initialize the retained part
+at zero, with an explicit error. This reduction requires no assumption
+about a stationary optimal schedule, uniqueness of maximizers, or
+convergence of the original normalized tower volumes.
+
+\section{Preliminaries and main statements}
+Write $\Lw=[0,1/4)$ and $\Hi=[1/4,3/4)$. A profile is a bounded
+measurable real function on their union, modulo equality almost
+everywhere. Inequalities of profiles have the same convention.
+Integrals use Lebesgue measure. With $x_+=\max(x,0)$, set
+\[
+ \cuts=\{(\beta,t):0\le\beta\le1/4,\quad t\ge0,\quad
+               \beta+t\le1/2\}.
+\]
+The slope is $s=4t$ and the intercept in the convention of \cite{D}
+is $c=\beta-t$. For $d=(\beta,t)$ put
+\[
+ U(w)=\beta+4tw,\qquad V(w)=\beta+4t(w-1/2),\qquad
+ \phi(w)=(U(w)-1/4)_+ .
+\]
+Given a profile $v$ and scalar $f$, use the density $\rho=v$ on
+$\Lw$ and $\rho=f$ on $[1/4,1/2)$. Define
+\[
+ \B_d(v,f)(w)=
+ \begin{cases}
+  2\int_{\phi(w)}^{U(w)}\rho(y)\,dy,& w\in\Lw,\\[2pt]
+  \int_{V(w)_+}^{3/4}v(y)\,dy,& w\in\Hi .
+ \end{cases}
+\]
+The homogeneous part is $B_d v=\B_d(v,0)$ and its doubled version is
+$R_d=2B_d$. The distinction is essential because the scalar input
+replenishes the low branch.
+
+For the terminal cut put $a=\beta+t/2-1/4$ and use
+\[
+ \last=\{(\beta,t)\in\cuts:\ \beta-t/2\ge0,\quad
+               \beta+t/2\ge1/4\}.
+\]
+The apex notch is the positive linear functional
+\[
+ \N_d(v)=\int_0^{1/8}\int_{\phi(w)}^{g(w)}v(y)\,dy\,dw,\qquad
+ g(w)=a+\frac{1-8w}{1+8w}(\beta-a-4tw).
+\]
+Indeed, $g$ is a convex combination of $a$ and $\beta-4tw$,
+both in $[0,1/4]$ on this interval. When $\phi>0$,
+$(1+8w)(g-\phi)=(1-8w)/4$. Hence
+\begin{equation}\label{eq:notch}
+ |\N_d(v)|\le \tfrac18\int_{\Lw}|v|.
+\end{equation}
+The closed domains allow compact optimization. Strictly positive slopes
+and strict terminal inequalities give the same suprema for continuous
+functions of finitely many cuts, by approximation from the interior.
+
+Define the low supremum and the two averages by
+\[
+ L(v)=\norm{v}_{L^\infty(\Lw)},\qquad
+ A(v)=4\int_{\Lw}|v|,\qquad G(v)=2\int_{\Hi}|v|.
+\]
+\begin{theorem}[Common norm]\label{thm:norm}
+For every $d\in\cuts$ the norm $P=G+\tfrac54(L+A)$ satisfies
+$P(R_d v)\le P(v)$. For $P_c=G+c(L+A)$ with $c>0$, this
+inequality holds for every cut and profile if and only if $c\ge5/4$.
+In the ordinary supremum operator norm, for every $n\ge1$,
+\begin{equation}\label{eq:jsr}
+ 2^{-n}\ \le\
+ \sup_{d_1,\ldots,d_n\in\cuts}
+ \norm{B_{d_n}\cdots B_{d_1}}_{\infty\to\infty}
+ \ \le\ \tfrac72\,2^{-n}.
+\end{equation}
+Thus the joint spectral radius, defined as the limit of the $n$th
+roots of the middle expression, is $1/2$.
+\end{theorem}
+
+For $\lam>1/2$ put $T_d v=\B_d(v,1)/\lam$, suppressing $\lam$ in
+the notation. For $K\ge1$, a side schedule consists of
+$d_1,\ldots,d_{K-1}\in\cuts$ and $d_K\in\last$. Given $x_0=b$,
+define $x_j=T_{d_j}x_{j-1}$. Its score is
+\begin{equation}\label{eq:score}
+ S_K(\lam,b)=\int_{\Lw\cup\Hi}x_K+
+                      \lam^{-1}\N_{d_K}(x_{K-1}).
+\end{equation}
+The schedule is implicit in $S_K$. For example, writing $z_j=\lam^j x_j$
+recovers $z_j=\B_{d_j}(z_{j-1},\lam^{j-1})$ and the side test
+$\int z_K+\N_{d_K}(z_{K-1})\ge\lam^{K+1}$ of \cite{D}.
+
+\begin{definition}
+A rate is feasible at depth $K$ if there are a main cut $d_0\in\cuts$,
+a profile $b$ with positive essential infimum and a side schedule with
+$b\le T_{d_0}b$ and $S_K(\lam,b)\ge\lam$.
+Set $\lam_0=14/25$. Define $\Lambda_K$ as the supremum of
+$\{\lam_0\}$ together with all feasible rates at depth $K$, and
+$\Lambda_\infty=\sup_{K\ge1}\Lambda_K$.
+\end{definition}
+The floor $\lam_0$ makes our estimate independent of external numerical
+certificates. It is inactive as soon as one has any feasible rate above
+it at the depth in question.
+
+\begin{theorem}[Depth reduction]\label{thm:depth}
+The optimal rates $\Lambda_K$ are nondecreasing with the number of
+side stages. With $E_K=(125/42)(25/28)^K$, they satisfy
+\[
+ 0\le\Lambda_\infty-\Lambda_K\le E_K/2 .
+\]
+More precisely, let $F_K(\lam)$ be the maximum of $S_K(\lam,0)$ over
+side schedules. On $[\lam_0,7/10]$ these continuous functions converge
+monotonically from below to a continuous $F$ with $0\le F-F_K\le E_K$.
+If $F(\lam_0)>\lam_0$, the unique solution of $F(\lam)=\lam$ in this
+interval is $\Lambda_\infty$. Otherwise $\Lambda_\infty=\lam_0$.
+Let $\rho_K$ be the analogous crossing for $F_K$, using the same floor.
+Then
+\begin{equation}\label{eq:strong}
+ \rho_K\le\Lambda_K\le\Lambda_\infty\le\rho_K+\tfrac12 E_K .
+\end{equation}
+\end{theorem}
+Here the maximization for $F_K$ uses only $2K$ real parameters.
+Numerical maximization at a few selected cuts would yield lower
+bounds for $F_K$. An upper bound requires control of the full parameter
+domain.
+
+\section{Proof of the common norm theorem}
+Fix $d$ and abbreviate the three input quantities by $L,A,G$.
+Primes denote the corresponding quantities of $R_dv$. Put
+$\delta=1/4-\beta$ and
+\[
+ I=\int_0^1|\delta-tu|\,du,\qquad
+ J=\tfrac12\int_{-1}^1(\delta-tu)_+\,du .
+\]
+\begin{lemma}[Branch estimates]\label{lem:branch}
+One has
+\[
+ L'\le A,\qquad A'\le L(1-4I),\qquad G'\le G+2LJ,\qquad 2J\le5I .
+\]
+\end{lemma}
+\begin{proof}
+On the low branch $R_d$ integrates $4v$ over part of $\Lw$.
+The length is $1/4-|1/4-U(w)|$. Bounding first by the full integral
+of $4|v|$ gives the supremum estimate. Bounding by four times $L$
+times the length and averaging with $u=4w$ gives the second estimate.
+On the high branch the contribution from $\Hi$ is at most $G$.
+The length drawn from $\Lw$ is at most $(1/4-V(w))_+$.
+Averaging with $u=4w-2$ gives the third estimate.
+
+For $\delta\ge t$, including $t=0$, we have $I=\delta-t/2$ and
+$J=\delta$, so $5I-2J=3\delta-5t/2\ge0$. For $0\le\delta<t$,
+integration on either side of $\delta/t$ gives
+\[
+ I=\frac{\delta^2+(t-\delta)^2}{2t},\qquad
+ J=\frac{(\delta+t)^2}{4t},\qquad
+ 5I-2J=\frac{(3\delta-2t)^2}{2t}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:norm}]
+The estimates imply
+\begin{equation}\label{eq:budget}
+ G'-G\le \tfrac54(L-A').
+\end{equation}
+Since $L-A'\ge0$ and $L'\le A$, adding $c(L'+A')$ proves the
+claim for all $c\ge5/4$.
+
+For necessity take $v=\mathbf1_{\Lw}$ and
+$0<t\le3/20$, $\delta=2t/3$. Then $\beta-t\ge0$, so the
+high-branch length bound incurs no loss from clipping at zero. The
+low interval fills the entire low branch at $w=1/6$, with continuous
+dependence on $w$. Thus $L'=A=L=1$, $G=0$, $G'=2J$ and
+$A'=1-4I<1$. Equality holds in \eqref{eq:budget}, which forces
+$c\ge5/4$.
+
+The high average in $P$ need not control the high supremum of an
+arbitrary profile. After one application, however,
+\[
+ \norm{R_d v}_\infty\le\max\{A,G+A/2\}\le P(v),
+ \qquad P(v)\le\tfrac72\norm{v}_\infty.
+\]
+Apply the first estimate at the last cut and contract $P$ at all
+earlier cuts to obtain the upper bound in \eqref{eq:jsr}.
+For $\beta=t=1/8$, $V\le1/4$ everywhere on $\Hi$ and
+$R_d\mathbf1_{\Hi}=\mathbf1_{\Hi}$. This proves the lower bound
+using a strictly positive slope. Even if one imposes $\beta+t>1/4$,
+taking $\beta=1/4$ and $t\downarrow0$ gives
+$R_d\mathbf1_{\Lw}\ge(1-4t)\mathbf1_{\Lw}$. Iterating and then
+taking $t\downarrow0$ at each fixed $n$ proves the same lower bound.
+\end{proof}
+
+\section{Proof of the depth reduction}
+Write $q=1/(2\lam)$ and $h=q^2/(2(1-q))$.
+\begin{lemma}[Invariant bounds]\label{lem:invariant}
+Every nonnegative bounded subsolution $b\le T_{d_0} b$ satisfies
+$L(b)\le q$ and $\norm{b}_{L^\infty(\Hi)}\le h$. These two bounds
+persist under every $T_d$.
+\end{lemma}
+\begin{proof}
+If the input has branch suprema $L,H$, then the two output suprema
+are at most $q\max(L,1)$ and $qH+qL/2$. This follows from the
+integration lengths $1/4$ and $1/2$ and the low-branch factor two.
+For a subsolution $L>1$ would imply $L\le qL<L$. Hence $L\le q$,
+and solving the high inequality gives $H\le h$. Substitution proves
+invariance.
+\end{proof}
+
+In particular every admissible score from such a start is at most
+$q/4+h/2+q^2/16$ by \eqref{eq:notch}. At $\lam=7/10$ this is
+$515/784<7/10$, and the bound decreases thereafter. Consequently no
+rate at or above $7/10$ is feasible.
+
+\begin{lemma}[Discarding the prefix]\label{lem:suffix}
+For two nonnegative starts $b,\tilde b$ within the invariant bounds,
+and any common schedule of length $K\ge1$,
+\[
+ |S_K(\lam,b)-S_K(\lam,\tilde b)|
+ \le \tfrac12 q^K P(b-\tilde b)
+ \le q^K(h/2+5q/4).
+\]
+\end{lemma}
+\begin{proof}
+Each difference transforms as $T_d v-T_d u=qR_d(v-u)$.
+For any signed difference $v$ at the penultimate stage, the terminal
+functional before the factor $q$ satisfies
+\begin{align*}
+ \left|\int R_d v+2\N_d(v)\right|
+ &\le A'/4+G'/2+A/16\\
+ &\le G/2+5L/8-3A'/8+A/16
+ \le P(v)/2.
+\end{align*}
+The first line uses \eqref{eq:notch} and the second uses
+\eqref{eq:budget}. Contract $P$ across the preceding $K-1$ steps.
+The difference of two nonnegative profiles within the bounds has
+absolute low and high suprema at most $q$ and $h$, respectively.
+\end{proof}
+
+At $\lam\ge\lam_0$ one has $q\le25/28$ and $h\le625/168$,
+so the last bound in Lemma~\ref{lem:suffix} is at most $E_K$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:depth}]
+Prepending the main cut to a feasible schedule increases the start
+presented to its original cuts, since $T_{d_0}b\ge b$. Positivity
+preserves the side condition, proving monotonicity of $\Lambda_K$.
+There is also a direct truncation argument. In any longer feasible
+schedule at rate $\lam>\lam_0$, retain only its last $K$ cuts and
+restart at $b$. The prefix produced a profile within the invariant
+bounds. Hence the shortened score is at least $\lam-E_K$.
+If $\lam-E_K>\lam_0$, reducing the trial rate to $\lam-E_K$ increases
+the normalized operators and the notch multiplier, and preserves the
+main inequality. Otherwise the floor suffices. Taking suprema proves
+the preliminary bound $\Lambda_\infty-\Lambda_K\le E_K$.
+
+We now eliminate the choice of main cut and profile in the limit.
+For every $\lam$ in the stated interval there exists a strictly
+positive bounded main subsolution. Take $\beta=1/4$, $t=1/8$ and
+$b=T_{d_0}^3 0$. The iterates from zero increase by positivity.
+The first has low branch $w/\lam$. The second has low values bounded
+away from zero since all low intervals contain $[1/8,1/4)$.
+Its high branch is positive for $1/4\le w<1/2$, because $V(w)<1/4$
+there. Every high interval in the third step contains $[3/8,7/16]$,
+on which the second high branch has positive integral. Thus $b$ has
+positive essential infimum and $T_{d_0}b\ge b$.
+
+For fixed $K$, starting at zero, both branch functions extend
+continuously to their separate closed intervals, jointly with the
+parameters and $\lam$. This follows inductively by splitting the
+integrals at $1/4$ and using continuous moving endpoints on compact
+sets. The same holds for the terminal score. Compactness gives a
+maximum $F_K(\lam)$, continuous in $\lam$ by uniform continuity.
+Prepending any cut to a zero start can only increase the score.
+For $m>K$, truncating an arbitrary length-$m$ schedule to its last
+$K$ cuts and restarting at zero gives
+\[
+ F_K(\lam)\le F_m(\lam)\le F_K(\lam)+E_K.
+\]
+Hence $F_K$ converges uniformly to a continuous $F$. This argument
+also proves independence of the limiting maximum from the particular
+choice of main subsolution within the bounds.
+
+If $\lam\ge\lam_0$ is feasible at any depth, extend the schedule by prepending
+main cuts to arbitrary length $m$. Replacing the start by zero loses
+at most $E_m$. Sending $m$ to infinity gives $F(\lam)\ge\lam$.
+Conversely, if $F(\lam)>\lam$, some $F_K(\lam)>\lam$. The positive
+main subsolution just constructed dominates zero, so this rate is
+feasible. All $F_K$, and hence $F$, are nonincreasing in $\lam$ by
+positivity. The strict upper bound at $7/10$ and continuity now give
+the claimed crossing rule, including the floor case. This identifies
+a supremum without requiring feasibility at the limiting rate.
+
+Finally $\rho_K\le\Lambda_K$ by the same positive start. For
+$\lam\ge r\ge\lam_0$, each zero-start stage at $r$ dominates the
+corresponding stage at $\lam$ by at least the factor $\lam/r$.
+Indeed the inputs dominate pointwise and the outside factor changes
+from $1/\lam$ to $1/r$. The score has the same property, so
+$\lam F_K(\lam)\le r F_K(r)$. Passing to the limit gives the same
+inequality for $F$. If $\Lambda_\infty>\lam_0$, put
+$\lam=\Lambda_\infty$ and $r=\rho_K$. By definition $F_K(r)\le r$,
+including the floor case $F_K(\lam_0)\le\lam_0$. Hence
+\[
+ \lam^2=\lam F(\lam)\le r F(r)\le r(F_K(r)+E_K)\le r(r+E_K).
+\]
+It follows that $\lam-r\le r E_K/(\lam+r)\le E_K/2$,
+since $\lam\ge r>0$. When the limiting rate equals
+the floor, \eqref{eq:strong} is immediate.
+\end{proof}
+
+\section{From a depth bound to a finite search}\label{sec:grid}
+For a finite list of trial cuts to give an upper bound, it must also
+control the schedules between the trials. We give an explicit estimate
+independent of depth. Equip the two cut domains with the distance
+$|\Delta\beta|+|\Delta t|$.
+
+\begin{theorem}[Finite search with an error bound]\label{thm:grid}
+Take a finite $D$-net in each cut domain, with points in that domain.
+Let $M_K$ be the maximum score from zero at depth $K$ over these two
+nets, with the terminal net used at the last stage. For
+$\lam\in[\lam_0,7/10]$ one has
+\[
+ 0\le F_K(\lam)-M_K(\lam)\le58D .
+\]
+Let $r$ be the crossing of $M_K$ with the same floor convention as
+before. Then
+\[
+ 0\le\Lambda_\infty-r\le \frac{125}{84}(25/28)^K+29D.
+\]
+\end{theorem}
+\begin{proof}
+Write $Q=25/28$ and $H=625/168$. Hold the nonnegative input fixed
+within the invariant bounds and change one cut by at most $D$.
+Both $U$ and $V$ move by at most $D$ on their respective branches.
+Extend the low density by zero to the left. The moving interval of
+length $1/4$ loses and gains pieces of length at most $D$ each.
+Their masses lie in $[0,D]$, so their difference in absolute value is
+at most $D$. The change in the normalized low output is at most $4QD$.
+For $w\le 1/2$ on the high branch, both lower endpoints
+are at most $1/4$. Here the absolute change is at most $2Q^2D$.
+On the remaining half it is at most $2QHD$. The high average of the
+absolute change is therefore at most $Q(H+Q)D$.
+
+For schedules paired within $D$ at each stage, let $e_i$ be $P$ of
+the difference after $i$ steps. Separate each change into a change
+of input and a change of cut. The common norm theorem gives
+\[
+ e_0=0,\qquad e_{i+1}\le Qe_i+Q(H+Q+10)D,\qquad e_i\le122D,
+\]
+since $Q(H+Q+10)\le122(1-Q)$. At the terminal step, write
+\[
+ g(w)=U(w)-1/2+\frac{1}{2(1+8w)}.
+\]
+Both $g$ and $\phi$ move in the same weak direction by at most $D$.
+The added and removed pieces each have mass in $[0,QD]$.
+The absolute change of the notch integral at fixed input is at most
+$QD/8$ before division by $\lam$. Integrating the changes on the
+other two branches and using the terminal estimate in
+Lemma~\ref{lem:suffix} for the change of input yields
+\[
+ \frac{Q}{2}e_{K-1}+
+ \bigl(Q(1+(H+Q)/2)+Q^2/4\bigr)D\le58D .
+\]
+Apply this to a maximizing schedule and its nearest sampled choices.
+
+As before $r\le\Lambda_K$ by the positive start or the floor.
+If $\Lambda_\infty$ exceeds the floor, put $y=\Lambda_\infty$.
+The decreasing rescaled score gives
+$y^2\le rF(r)\le r(r+58D+E_K)$.
+Subtract $r^2$ and divide by $y+r\ge2r$. If the floor is active
+at the limit, both crossings equal it.
+\end{proof}
+
+\paragraph{Effective evaluation.}
+Both domains are polygons with rational vertices inside a rectangle
+of diameter $3/4$ in this metric. Triangulate and subdivide each
+triangle into $m^2$ congruent copies scaled by $1/m$ using lines
+parallel to its edges. Some barycentric coordinate in the
+small triangle is at least $1/3$, so its corresponding vertex has
+distance at most $(2/3)(3/4)/m=1/(2m)$ from the point.
+For rational $\lam$ and these vertices, starting from zero, each
+branch is piecewise polynomial with rational coefficients and
+rational breakpoints. Indeed, primitives are piecewise polynomial
+and the moving endpoints are piecewise affine. Constant endpoints
+need no division by the slope. Only the last notch still needs an
+integration estimate. On $[0,1/8]$ the identity for $g$ gives
+$g'=4t-4/(1+8w)^2$, so $|g'|\le 4$. The terminal conditions
+$t/2\le\beta\le1/2-t$ give $t\le1/3$ and thus $\phi$ is
+$4/3$-Lipschitz. The inner integral is therefore $16Q/3$-Lipschitz.
+With $n$ equal panels, rational midpoint evaluation costs at most
+$Q^2/(24n)$ in normalized score, by integrating the distance to
+each midpoint. The same error holds for the finite maximum.
+
+The function $M_K(\lam)-\lam$ decreases by at least the increase in
+$\lam$. This permits bisection with certified errors. If an interval
+of radius $\eta$ about an evaluated difference contains zero, the
+clipped crossing is within $2\eta$ of the evaluation point. Otherwise
+the sign selects a half interval, retaining the floor whenever the
+crossing could be clipped there. Thus the limiting rate is computable
+to any prescribed absolute accuracy. The number of schedules in this
+direct search can grow exponentially with $K$. The theorem supplies
+a stopping criterion without asserting that exhaustive high-precision
+optimization is practical.
+
+
+\section{Consequences and limits}
+For example $E_{167}/2<10^{-8}$ and $E_{248}/2<10^{-12}$,
+as is seen by comparing $125\cdot25^K\cdot10^p$ with
+$84\cdot28^K$ for $(K,p)=(167,8),(248,12)$.
+These bounds measure the possible gain over the \emph{best} schedule
+at that depth. The rate of a particular computed schedule can lie
+farther below the optimum. The sharp constants in
+Theorem~\ref{thm:norm} concern the homogeneous operators and the
+specified norm family. Whether the depth error itself decays at the
+worst-case homogeneous rate is a separate question.
+
+Theorems~\ref{thm:norm} and \ref{thm:depth} use the displayed integral
+recurrence alone. Applying a feasible rate to integers requires the
+geometric construction, potential estimates, thinning and transfer
+arguments for the chosen cuts. An upper bound on the feasible rates
+of this recurrence gives no upper bound on $r_3(N)$ and leaves
+Erd\H{o}s problem \#142 \cite{E} open.
+
+\section{Lean 4 verification architecture}
+\paragraph{Continuous kernels.}
+The accompanying Lean 4.35.0 files use Mathlib at revision
+\texttt{56a00585}. The two branch coordinates are $4w$ and $4w-2$.
+\texttt{Area.lean} evaluates the two integrals $I$ and $2J$.
+\texttt{Rows.lean} defines the doubled homogeneous kernel on
+nonnegative continuous branch profiles with a witnessed low maximum.
+\texttt{Total.lean} constructs a trajectory for every sequence of
+cuts. \texttt{Contraction.lean} proves the common norm estimate, its
+iteration and a terminal bound given the notch mass inequality.
+\texttt{Sharp.lean} proves the exact threshold for the weight using
+$\delta=1/12$ and $t=1/8$. The image of the low indicator has
+$(L',A',G')=(1,31/36,25/144)$, giving excess
+$5(5/4-c)/36$. \texttt{Upper.lean} proves the product bounds for the
+doubled kernels including the invariant high indicator.
+
+\paragraph{Scalar reduction.}
+\texttt{Limit.lean} defines the finite and all-depth suprema.
+Its eight hypotheses describe the ceiling, padding, continuity, upper
+endpoint, positive start, restart, truncation and rescaling of finite
+scores. It derives the bracket, convergence and the two numerical
+depth estimates from them. \texttt{Mesh.lean} checks error propagation
+from the moving-endpoint inequalities and the crossing estimate.
+The passage to signed measurable profiles, the spectral-radius limit,
+the verification of the score hypotheses for the full affine model,
+the notch geometry, and the construction of the finite nets use the
+mathematical proofs above. The formal files do not certify an integer
+bound. Run \texttt{replay.py} for the proof and dependency checks.
+
+\clearpage
+\paragraph{Source identification.}
+The \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/behrend_depth_limit}{Atlas}
+and \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/behrend_depth_limit}{Dossier}
+contain the verification files. The intrinsic content identifier of
+\texttt{Sharp.lean} is
+\par\noindent{\small\texttt{swh:1:cnt:ceb89437d10c4eff5f5705ece67101b3cca84dc0}}.
+This identifies the source bytes independently of archival status.
+
+\paragraph{Research disclosure.}
+OpenAI Codex agents assisted with the derivation, checking and
+presentation in the collaborative Erd\H{o}s \#142 project.
+This manuscript awaits independent review. No claim of priority is
+made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{E} T. F. Bloom, \emph{Erd\H{o}s problem \#142},
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems}.
+\bibitem{A} A. S. Donahue, \emph{Erd\H{o}s \#142 Frontier Dossier},
+version 2.1.2, 5 December 2026,
+\href{https://doi.org/10.5281/zenodo.24851292}{doi:10.5281/zenodo.24851292}.
+\bibitem{D} A. S. Donahue,
+\emph{A five-stage lower certificate for a notched Behrend tower}
+and \emph{A strict comparison of three fixed Behrend schedules},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b1cc50086c6cea587d440b60b73226170f0e7d9e/lab/behrend_depth5}{Erd\H{o}s \#142 Atlas, revision b1cc500}, 2026.
+\bibitem{ER} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in $\mathbb F_p^n$ and in the integers},
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1}, 2026.
+\bibitem{K} R. R. Kawane,
+\emph{Erd\H{o}s 142, depth-four DP1 certificates and Lean}, version 4,
+\href{https://doi.org/10.5281/zenodo.25081227}{doi:10.5281/zenodo.25081227}, 2026.
+\bibitem{L} A. LaVerdi, \emph{Apex-shifted notch and depth-two side tower},
+\href{https://github.com/alexanderlvdi/baku-verified-results/blob/c46e51b3626e2715a30a9e473239b3e1e921883b/17-behrend-apex-notch-25857/PROOF_COMPLETE.md}{construction and proofs, revision c46e51b}, 2026.
+\bibitem{T} T. Tao and contributors, \emph{Behrend constant for
+three-term progression-free sets},
+\href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Optimization Constants in Mathematics, 4c}.
+\end{thebibliography}
+\end{document}
