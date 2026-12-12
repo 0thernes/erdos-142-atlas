@@ -3059,6 +3059,16 @@ add("ET16F3", "gap", "Formalization",
     "lab/edge_transfer/verify.py, checks.txt, SHA256SUMS and EdgeTransfer.tex section 5.",
     "The general signed measure argument is on paper. The Lean obstruction uses a different proof.", "fixed", "computer-assisted")
 
+# Current disposition of the historical SP-34 question in E142-G-0601.
+add("UD34F1", "problem", "Anything",
+    "SP-34 holds at every scale. For k >= 3 and 777 N <= 391 X, 15 r_k(N) <= 14 r_k(X). At X = 2N the parallel interval proof improves the factor to 160/137.",
+    "lab/uniform_doubling/Doubling.lean, UniformDoubling.positive, dilation and doubling. lab/interval_growth/IntervalGrowth.lean, IntervalGrowth.doubling. Resolves E142-G-0601. Priority unverified.",
+    "Determine the best uniform factor and the lower limit. The index terminology in E142-G-0030 is a separate issue.", "accepted", "proof-checked")
+add("UD34F2", "gap", "Anything",
+    "Incomplete blocks give the factor 42/41 at 525 N <= 271 X. Doubling gives factors 6/5, 10/7 and 18/11 for k >= 4, 5 and 7 respectively.",
+    "lab/uniform_doubling/Doubling.lean, UniformDoubling.near, dilation4, growth5 and growth7. Doubling.tex Table 1.",
+    "Find better lower bounds at smaller dilations.", "accepted", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
