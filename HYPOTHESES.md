@@ -99,24 +99,11 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ## S1 — Saturation scale
 
-**Statement.** The smallest saturated `k`-AP-free subset of `[N]` has size `N^{1/2+o(1)}` for k=3.
-**Evidence.** The lower bound `s ≥ c√N`; the ternary construction `N^{log_3 2}≈N^{0.631}`; the greedy output.
-**Falsification.** A saturated set of size `N^{1/2−ε}`; a proof of a larger lower bound.
-**Status.** Open. **Label.** Conjecture (ours).
+**Statement.** For triples the minimum cardinality of an inclusion-maximal progression-free subset of an N-site interval is $s_3(N)=N^{1/2+o(1)}$.
 
-## N1 — No-limit model
+**Status.** Resolved at the level of the exponent. The earlier open label was stale. The all-length bounds $2N\le 3s_3(N)^2$ and $s_3(N)^2\le 4N$ already give $s_3(N)=\Theta(\sqrt N)$. The sharp asymptotic constant remains a separate question.
 
-**Statement.** There is an adjacent self-similar counting function with limit-point set the interval [1, 1.5486] and no constant; this is a model for the failure of an asymptotic formula.
-**Evidence.** Salem–Spencer: `count(N)/N^α` has limit-point set the interval `[1, 2^{log₃2}] = [1, 1.5486]`; the values `1` (at `N=3^t`) and `1.2915` (at `N=2·3^t`) are two of its points; `α=log_3 2`.
-**Falsification.** A proof that the AP extremal function is slowly varying despite the model.
-**Status.** Verified model; not a theorem about `r_k`. **Label.** Computer-assisted.
-
-## N2 — Countermodel (no-go)
-
-**Statement.** The Atlas laws for a single sequence permit persistent doubling losses with an accurate square-root leading deficit. This rules out an inference to relative formulas with vanishing doubling loss.
-**Evidence.** [P8.cluster_iff and P8.no_relative](lab/angle28/Dips.lean) at a = b = 1/100, γ = 1/2. Intermediate overlaps with a ramp yield intermediate losses.
-**Open transfer.** [A one-sided condition on three scales](lab/angle28/RampCriterion.lean) characterizes full doubling under uniform block growth. Proving it for actual extremizers would bypass this example.
-**Status.** Abstract sequence only. **Label.** proof-checked.
+**Evidence.** [SaturationAsymptotics.lean](neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean), [sharper upper estimates](lean/SharpIntervalSaturation.lean), GR122, GR185 and CD26B4. These bounds concern minimum maximal sets. Erdős #142 concerns maximum sets.
 
 ---
 

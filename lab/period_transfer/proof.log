@@ -1,0 +1,6 @@
+'PeriodTransfer.core_cyclic' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.transfer' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.rigid' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.separation' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.promote' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.two_scale' depends on axioms: [propext, Quot.sound]

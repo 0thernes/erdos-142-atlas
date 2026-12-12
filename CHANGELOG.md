@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- **12 December 2026 · Strict growth and window deficits.** The [cube construction](lab/strict_cube/README.md) answers [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26) for odd primes. A reducible set of size m gives m³ + 1 points in three times the dimension. Lean verifies strict nonattainment of progression-free capacity. The [interval study](lab/period_transfer/README.md) proves that an exact match at cutoff D forces a plateau through 2D and excludes a second match in that range. [Review of all 21 angles](lab/roadmap_review/ROADMAP-08-28.md). Both papers await external review. Erdős #142 remains open.
+
+
 - **Angle 22 · Adjacent coefficients (December 2026).** The [paper](lab/adjacent_coefficients/Bulk.pdf) gives a two-sided estimate for consecutive sizes and strict log-concavity at large strides for every fixed progression length on a set of logarithmic density one. [Lean checks](lab/adjacent_coefficients/README.md) cover the finite lower bound for triples, two upper estimates and the separated-stride implication. General asymptotic statements are paper-only. Universal unimodality, infinitely many unit-stride failures and Erdős #142 remain open.
 
 - **Item 26 · sharp avoidance (11 December 2026, proof-checked).** The [finite theorem](lab/entropy_stability/sharp-avoidance.pdf) gives an optimal correction per vertex deletion and all equality cases. [Lean 4](lab/entropy_stability/SharpAvoidance.lean) proves the result at every rational sampling probability strictly between zero and one, including the progression family attaining equality for all lengths k ≥ 3.

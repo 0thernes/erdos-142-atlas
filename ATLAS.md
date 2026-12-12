@@ -467,6 +467,20 @@ The theorem sharpens a finite test in §7.5. It does not supply a sequence of ho
 
 **Computer-assisted, conditional on Lu’s filling inputs.** The [32-step construction](lab/capacity32/README.md) gives a candidate $\Lambda > 2.22965686417$ for the exponential growth of caps in $\mathbb F_3^n$. The two score tests force incompatible totals of 64 against 63 and 98 against 99. The [paper](lab/capacity32/paper.pdf) derives the spectral transfer and the [integer verifier](lab/capacity32/verify_walk.py) starts at 2. The improvement over the decimal in S81 is 0.00000725827. The result depends on S62, especially Lemma 5.1 and Proposition 5.2. See C32B1 and C32F1. Priority is unverified and the interval problem remains open.
 
+### Strict capacity for reducible sets
+
+**Proof-checked, 12 December 2026.** For a nontrivial finite abelian group $H$ with injective doubling, let $\rho(H)$ be the supremum of the progression-free rates on its powers. Any non-midpoint reducible set of size $m$ in $H^d$, $d>0$, has $m^{1/d}<\rho(H)$. The reflection construction gives a reducible set of size $m^3+1$ in $H^{3d}$. Some actual progression-free power beats the original rate. The example over $\mathbb F_3$ rules out a universal square improvement. [Paper](lab/strict_cube/Cube.pdf) · [Lean proof and checks](lab/strict_cube/README.md) · [Question, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). No new numerical cap-set record is inferred.
+
+### Two-scale restriction on exact interval matches
+
+**Proof-checked finite inequalities, 12 December 2026.** Write $s_D=r_k(2D+1)-(2D+1)\beta_k(D)$ and $q=\lfloor k/2\rfloor$. For $1\le D<E\le2D$,
+
+$$
+ (1+q(2D+1))s_D+s_E\ge\frac{\beta_k(E)}{k-1}.
+$$
+
+If $s_D=0$ then $\beta_k(E)=\beta_k(D)$ and $s_E>0$. The [paper](lab/period_transfer/PeriodTransfer.pdf) passes from the [finite periodic inequalities](lab/period_transfer/README.md) to the optimal density. For triples this window is the full comparison length. Slow variation and Erdős #142 remain open.
+
 ## 8. The saturation dual and the hitting set
 
 ### 8.1 Saturation

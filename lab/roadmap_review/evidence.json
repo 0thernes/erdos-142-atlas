@@ -1,0 +1,307 @@
+{
+  "roadmap": "erd_s_142_28_frontier_attack_angles_4_day_sprint_roadmap.md",
+  "sha256": "58e66740d8a26d5bb99404deae58be856c553ef19e88255cf7ec3816e3f4aec2",
+  "lines": {
+    "8": 57,
+    "9": 61,
+    "10": 65,
+    "11": 69,
+    "12": 81,
+    "13": 85,
+    "14": 89,
+    "15": 93,
+    "16": 97,
+    "17": 109,
+    "18": 113,
+    "19": 117,
+    "20": 121,
+    "21": 125,
+    "22": 129,
+    "23": 133,
+    "24": 145,
+    "25": 149,
+    "26": 153,
+    "27": 157,
+    "28": 161
+  },
+  "A": "330c4caeb50f80bd4de83d88c0cdbae0157d4e8c",
+  "G": "5ef928d03102b32ad7afb5081fbebd8106317ca0",
+  "links": [
+    {
+      "repo": "A",
+      "path": "lab/behrend_4c/README.md",
+      "blob": "eeadf73682121f8f7475d954131932d3ea6b0740",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/behrend_4c/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "notes/BEHREND_4C.md",
+      "blob": "9a0ca25af4bb85255145df29c5f4b5f965fbe31c",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/notes/BEHREND_4C.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/behrend_depth5/README.md",
+      "blob": "0465482ac6329768e1c7327f0158b182118bc2ad",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/behrend_depth5/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/behrend_depth5/README.md",
+      "blob": "0465482ac6329768e1c7327f0158b182118bc2ad",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/behrend_depth5/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/capacity32/README.md",
+      "blob": "afa10dcb58329eb587fb58d0a2c605d0108498ec",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/capacity32/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/capacity32/README.md",
+      "blob": "afa10dcb58329eb587fb58d0a2c605d0108498ec",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/capacity32/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/p11_staircase/README.md",
+      "blob": "a0582818e011c52eba95e33623ed36c474c97a65",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/p11_staircase/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/p11_staircase/README.md",
+      "blob": "a0582818e011c52eba95e33623ed36c474c97a65",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/p11_staircase/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/lasserre_fourier/README.md",
+      "blob": "0475d77ddfe6d5d2b170c63afcf6e2e3124f6028",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/lasserre_fourier/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/lasserre_fourier/README.md",
+      "blob": "0475d77ddfe6d5d2b170c63afcf6e2e3124f6028",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/lasserre_fourier/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/interval_l2_13/README.md",
+      "blob": "808add0cc15ce2b96f1b429b0e0137f8a6d07dc9",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/interval_l2_13/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/interval_l2_13/README.md",
+      "blob": "808add0cc15ce2b96f1b429b0e0137f8a6d07dc9",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/interval_l2_13/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/sa3-angle14/paper.tex",
+      "blob": "5a69a15fb57bce82b331f494dd5f989874cb7e4b",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/sa3-angle14/paper.tex"
+    },
+    {
+      "repo": "G",
+      "path": "lab/sa3-angle14/paper.tex",
+      "blob": "5a69a15fb57bce82b331f494dd5f989874cb7e4b",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/sa3-angle14/paper.tex"
+    },
+    {
+      "repo": "A",
+      "path": "lab/sa2_sparse_steps/README.md",
+      "blob": "e369d42771bc8a7913e606149c48fd8db57d7b94",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/sa2_sparse_steps/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/sa2_sparse_steps/README.md",
+      "blob": "e369d42771bc8a7913e606149c48fd8db57d7b94",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/sa2_sparse_steps/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lean/SA2PrimeResonanceClosure.lean",
+      "blob": "93415515fd165c26f0f08897c48baa85935a1ddb",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lean/SA2PrimeResonanceClosure.lean"
+    },
+    {
+      "repo": "A",
+      "path": "lab/angle16/angle16.tex",
+      "blob": "f1db23804b65c1c1702e36836b2818c64ab12a2e",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/angle16/angle16.tex"
+    },
+    {
+      "repo": "G",
+      "path": "lab/angle16/angle16.tex",
+      "blob": "f1db23804b65c1c1702e36836b2818c64ab12a2e",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/angle16/angle16.tex"
+    },
+    {
+      "repo": "A",
+      "path": "lab/dflow17/README.md",
+      "blob": "d188b398640c153538987c804942964adf0f2019",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/dflow17/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/dflow17/README.md",
+      "blob": "d188b398640c153538987c804942964adf0f2019",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/dflow17/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/attack18/README.md",
+      "blob": "a1ee257373beed4f9dd6a8b279955e512e3cc072",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/attack18/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/attack18/README.md",
+      "blob": "a1ee257373beed4f9dd6a8b279955e512e3cc072",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/attack18/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/mb5_boundary/README.md",
+      "blob": "4234e872568e3137f3a9b5d445c9c0842ca38563",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/mb5_boundary/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/mb5_boundary/README.md",
+      "blob": "a7679a42a43b791e742d56ab424af85c683ab479",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/mb5_boundary/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "BOUND_ZOO.csv",
+      "blob": "33d922e79176ddee9fe6e8fdf395d8eb32ee8d77",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/BOUND_ZOO.csv"
+    },
+    {
+      "repo": "A",
+      "path": "lab/saturation_powers/Saturation.tex",
+      "blob": "759ecca393ebba5ea8dbbfcfbcb6787fef8988a1",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/saturation_powers/Saturation.tex"
+    },
+    {
+      "repo": "G",
+      "path": "lab/saturation_powers/Saturation.tex",
+      "blob": "759ecca393ebba5ea8dbbfcfbcb6787fef8988a1",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/saturation_powers/Saturation.tex"
+    },
+    {
+      "repo": "A",
+      "path": "lab/h5_five/README.md",
+      "blob": "73652dabd4b3419932d85954cfcc48617300fe97",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/h5_five/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/h5_five/README.md",
+      "blob": "73652dabd4b3419932d85954cfcc48617300fe97",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/h5_five/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/adjacent_coefficients/README.md",
+      "blob": "21a6089924d5830ff587c12475d4c9ebde29ce7e",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/adjacent_coefficients/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/adjacent_coefficients/README.md",
+      "blob": "21a6089924d5830ff587c12475d4c9ebde29ce7e",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/adjacent_coefficients/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/angle23/README.md",
+      "blob": "e25ffdf0bb22201bf7f68111bf8e219371e863f1",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/angle23/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/angle23/README.md",
+      "blob": "e25ffdf0bb22201bf7f68111bf8e219371e863f1",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/angle23/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/p9/P9.tex",
+      "blob": "c412e82e867eac3bbd2bae10bff04c80f7ba03bc",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/p9/P9.tex"
+    },
+    {
+      "repo": "G",
+      "path": "lab/p9/P9.tex",
+      "blob": "c412e82e867eac3bbd2bae10bff04c80f7ba03bc",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/p9/P9.tex"
+    },
+    {
+      "repo": "A",
+      "path": "lab/exceptional_cutoffs/cutoffs.tex",
+      "blob": "d0136d5f8a46a3703fd4220bfcdf2bb566a80825",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/exceptional_cutoffs/cutoffs.tex"
+    },
+    {
+      "repo": "G",
+      "path": "lab/exceptional_cutoffs/cutoffs.tex",
+      "blob": "d0136d5f8a46a3703fd4220bfcdf2bb566a80825",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/exceptional_cutoffs/cutoffs.tex"
+    },
+    {
+      "repo": "A",
+      "path": "lab/entropy_e1/README.md",
+      "blob": "1aa2f272a1fe4afe90e455e627a78f09f6e6d5bf",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/entropy_e1/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "notes/ENTROPY_TRANSFER.md",
+      "blob": "049c4fd3b493d59e048f7c116e45228a043f2ae6",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/notes/ENTROPY_TRANSFER.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/entropy_stability/SharpAvoidance.lean",
+      "blob": "4d885a31858f9a7935f9ef7a45457f9d9dfcfe4d",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/entropy_stability/SharpAvoidance.lean"
+    },
+    {
+      "repo": "A",
+      "path": "lab/entropy_transfer/degree-transfer.tex",
+      "blob": "ab3c561e4b66ed1f5c37b0a8ccbac60331d0fdc9",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/entropy_transfer/degree-transfer.tex"
+    },
+    {
+      "repo": "A",
+      "path": "lab/adjacent_windows/README.md",
+      "blob": "ccc8556d1713ad383063428f942c44b00ed52ccc",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/adjacent_windows/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/adjacent_windows/README.md",
+      "blob": "ccc8556d1713ad383063428f942c44b00ed52ccc",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/adjacent_windows/README.md"
+    },
+    {
+      "repo": "A",
+      "path": "lab/angle28/README.md",
+      "blob": "541b480185925104d3598acc66dc3ce525a298c5",
+      "url": "https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/angle28/README.md"
+    },
+    {
+      "repo": "G",
+      "path": "lab/angle28/README.md",
+      "blob": "541b480185925104d3598acc66dc3ce525a298c5",
+      "url": "https://github.com/0thernes/erdos-142-frontier-dossier/blob/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/angle28/README.md"
+    }
+  ]
+}
