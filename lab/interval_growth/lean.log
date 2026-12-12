@@ -1,0 +1,8 @@
+'IntervalGrowth.mono' depends on axioms: [propext, choice, Quot.sound]
+'IntervalGrowth.sub' depends on axioms: [propext, choice, Quot.sound]
+'IntervalGrowth.glue' depends on axioms: [propext, choice, Quot.sound]
+'IntervalGrowth.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalGrowth.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalGrowth.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalGrowth.belowGolden' does not depend on any axioms
+'IntervalGrowth.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]

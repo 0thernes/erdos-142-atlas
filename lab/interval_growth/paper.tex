@@ -1,0 +1,320 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title[Uniform growth for progression-free intervals]{Uniform growth for progression-free intervals\\below the golden ratio}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://github.com/0thernes}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Independent Researcher, Spokane, Washington. GitHub \href{https://github.com/0thernes}{0thernes}.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25. Secondary 11B75, 05D05, 68V15}
+\keywords{arithmetic progressions, extremal sets, uniform growth, Lean 4}
+\begin{document}
+\begin{abstract}
+Let $r_k(n)$ be the largest size of a subset of an interval of $n$ integers
+with no nonconstant arithmetic progression of length $k$.
+We give explicit absolute constants $1<\lambda<(1+\sqrt5)/2$ and
+$\eta>0$ such that $r_k(m)-r_k(n)\ge\eta r_k(m)$ whenever
+$m\ge\lambda n$ and $k\ge3$. The proof transfers a small increment to a
+shorter interval 158 times, then compares the resulting bound with
+a fixed digit-sphere construction. At dilation two a separate integer
+certificate gives $137r_k(2n)\ge160r_k(n)$ without a rounding loss.
+Both inequalities are verified from the extremal definition in Lean 4.
+They leave the asymptotic formula in Erd\H{o}s problem 142 open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Erd\H{o}s and Tur\'an \cite{ET} investigated how large a set of integers
+can be if it avoids arithmetic progressions. A central question
+\cite{EP} asks for an asymptotic formula for $r_k(n)$ at a fixed length
+$k\ge3$. We study the variation of this same maximum between intervals
+whose lengths have bounded ratio. An estimate of the form $r_k(n)=
+n^{1-o(1)}$ alone would allow occasional intervals of constancy across
+any fixed dilation. We use the mutual restrictions between different
+interval lengths to rule out some such behavior.
+
+Write $f(n)=r_k(n)$ throughout, with $k\ge3$ arbitrary. Put
+$\varphi=(1+\sqrt5)/2$ and define integers
+\begin{align}
+ Q&=10^{200},\quad b_0=5Q/8,\quad C_0=2,\nonumber\\
+ b_{i+1}&=\fl{\frac{(Q-1)(Q+b_i)}{2Q+b_i}},
+ &C_{i+1}&=1+4QC_i. \label{eq:rec}
+\end{align}
+The precision is chosen to make a finite comparison strict. No
+limiting assertion about these recurrences is required.
+
+\begin{theorem}\label{th:main}
+Let $\lambda=Q/b_{158}$ and $\eta=1/(2C_{158})$. Then $1<\lambda<\varphi$.
+For every pair $m,n\in\N$ with $Qn\le b_{158}m$,
+\begin{equation}\label{eq:main}
+ f(m)-f(n)\ \ge\ \eta f(m).
+\end{equation}
+For every $n\in\N$ we also have
+\begin{equation}\label{eq:dyad}
+ 160f(n)\le137 f(2n).
+\end{equation}
+\end{theorem}
+
+The gain at $\lambda$ is tiny. The point of \eqref{eq:main} is uniformity
+in both $k$ and the scale, including the integer endpoints. The
+second estimate gives a useful constant at a larger dilation. We
+make no claim that either constant is optimal.
+For fixed $k$ and $t\ge\lambda$, we obtain
+$\liminf_{n\to\infty}f(\fl{tn})/f(n)\ge 1/(1-\eta)$.
+Apply the bound at $\cl{tn}$ and use $f(\cl{tn})\le f(\fl{tn})+1$
+and $f(n)\to\infty$, the latter by iterating \eqref{eq:dyad} from $f(1)=1$.
+These consequences do not give a limit for $f(2n)/f(n)$.
+
+The fixed-dilation question SP-34 in the project Atlas asks whether
+$\liminf f(2n)/f(n)>1$ for triples. A parallel manuscript \cite{UD}
+answers it by lifting residue sets and gives $15/14$ already at
+dilation $777/391$. Our argument gives the larger factor $160/137$
+at dilation two and treats smaller dilations by a different method.
+
+\section{Preliminaries}
+Use $[0,n)=\{0,\ldots,n-1\}$, allowing $n=0$. We exclude progressions
+$x,x+d,\ldots,x+(k-1)d$ with $d>0$. Reflection of the order of
+a progression handles negative differences. Thus $f(0)=0$,
+$f$ is nondecreasing, and cutting an extremizer into adjacent
+intervals gives $f(a+b)\le f(a)+f(b)$.
+
+\begin{lemma}[Separation]\label{lem:glue}
+If $b\le a$ and $2a+b\le m+1$, then $f(a)+f(b)\le f(m)$.
+Consequently $f(x)+f(z)\le f(m)$ whenever both
+$2x+z$ and $x+2z$ are at most $m+1$.
+\end{lemma}
+\begin{proof}
+For $a=0$ the claim is immediate. Otherwise put extremizers in $[0,a)$
+and $[2a-1,2a-1+b)$. An increasing progression meeting both has
+a step of at least $a$ when it crosses. At least two consecutive terms
+must lie in one of the two blocks, where the distance is at most
+$a-1$. The last assertion orders the lengths first.
+\end{proof}
+
+\section{Formal proof of the doubling bound}
+Fix $n$ and put $m_i=\fl{(in+27)/54}$, $u_i=f(m_i)$.
+The rounding errors lie in $(-1/2,1/2]$. Consequently
+$m_i+m_{54-i}\ge n$ and $2m_a+m_b-m_{2a+b}<2$.
+Integrality and Lemma~\ref{lem:glue} give the nonpositive expressions
+\[
+ S_i=u_{54}-u_i-u_{54-i},\qquad
+ G_{a,b}=u_a+u_b-u_{2a+b}\quad(a\ge b).
+\]
+The two applications $G_{12,12}$ and $G_{36,36}$ also give
+$H=4u_{12}-u_{108}\le0$. The following table specifies a
+nonnegative combination. The weight in each row applies to each
+listed expression.
+\begin{center}
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+Weight & Expression & Indices\\
+\midrule
+8  &$S$& $32,36,45,44,43,34$\\
+20 &$S$& $42,30$\\
+24 &$S$& $41,28,40$\\
+8  &$G$& $(14,11),(14,9),(14,10),(37,34)$\\
+8  &$G$& $(43,22),(45,18),(44,20),(38,32)$\\
+20 &$G$& $(42,24),(39,30)$\\
+24 &$G$& $(40,28),(41,26)$\\
+4  &$G$& $(36,36)$\\
+12 &$G$& $(13,13)$\\
+5  &$H$& ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Collecting terms leaves $160u_{54}-137u_{108}\le0$. Since
+$m_{54}=n$ and $m_{108}=2n$, this proves \eqref{eq:dyad}.
+The half-up rule and the one-place saving in the separation lemma
+are what allow this calculation for every residue of $n$.
+
+\section{Formal proof of the shorter dilation}
+\subsection{Transferring a small increment}
+We use $v_+=\max(v,0)$ for truncated subtraction.
+Let $p+s\le m\le 2p+1$ with $s\ge0$, and write
+\[
+ u=m-p-s,\quad v=(p-u)_+,\quad d=\fl{(s+2)/2},\quad
+ D=f(m)-f(p).
+\]
+\begin{lemma}\label{lem:transfer}
+For $x\le u$ and $x\le v+jd$ one has $f(x)\le f(v)+jD$.
+\end{lemma}
+\begin{proof}
+Induct on the nonnegative integer $j$. The case $x\le v$ is immediate
+and includes $j=0$. Otherwise set $y=\max(v,x-d)$.
+Then $y\le x\le u$ and $y\le v+(j-1)d$. Set $z=(p-y)_+$.
+We check the two inequalities in Lemma~\ref{lem:glue}.
+If $y>p$, we have $z=0$ and $2x\le 2(m-p)\le m+1$.
+Otherwise $x-y\le d$, so
+\[
+ 2x+z\le u+d+p=m-s+d\le m+1.
+\]
+Also $y\ge p-u$ gives
+$x+2z\le d+2p-y\le d+p+u\le m+1$.
+Now $p\le y+z$ and subadditivity imply
+$f(x)-f(y)\le f(m)-f(p)$. Apply the induction hypothesis at $y$.
+\end{proof}
+
+To see why the golden ratio appears, ignore rounding and take $s/m$
+small. An interval with endpoint ratio $t=p/m$ transfers to a shorter
+one with ratio approximately $(2t-1)/(1-t)$. The positive fixed
+point is $1/\varphi$. The inverse map is $(1+t)/(2+t)$, which
+explains the direction of the recurrence \eqref{eq:rec}. The proof
+below keeps all rounding terms.
+
+\subsection{Finite iteration}
+For all $i$ we have
+\begin{equation}\label{eq:range}
+ 61Q\le 100b_i\le 63Q.
+\end{equation}
+Indeed the defining quotient is increasing in $b_i$. The lower
+endpoint gives at least $(Q-1)161/261\ge0.61Q+1$ and the upper
+endpoint at most $(Q-1)163/263<0.63Q$.
+
+\begin{lemma}\label{lem:iter}
+If $Qn\le b_i m$, there is an integer $z$, either zero or at least
+three, such that
+\begin{align}
+ 100^i\pos{z-2}&\le 39^i\pos{m-2},\label{eq:shrink}\\
+ f(m)&\le 2^i f(z)+C_i\bigl(f(m)-f(n)\bigr).\label{eq:price}
+\end{align}
+\end{lemma}
+\begin{proof}
+Induct on $i$. For $m\le2$, \eqref{eq:range} implies $3n\le m+1$.
+Thus $2f(n)\le f(m)$ by separation. We can take $z=0$ since $C_i\ge2$.
+For $i=0$ and $m\ge3$ take $z=m$.
+
+Suppose now that $Qn\le b_{i+1}m$ and $m\ge3$. Choose
+\[
+ p=\max(n,\fl{61m/100}),\qquad s=\fl{m/Q},\qquad
+ u=m-p-s,\quad v=(p-u)_+.
+\]
+By \eqref{eq:range}, $Qp\le b_{i+1}m$ and $100p\le63m$.
+We have $p+s\le m\le 2p+1$, $n\le2u$, and
+$100\pos{u-2}\le39(m-2)$. For the last inequality use
+$100p>61m-100$ if $u>2$. Multiplying the inequality for $p$
+by $2Q+b_i$ and using $Qs\le m$ yields
+\[
+ (2Q+b_i)p+(Q+b_i)s\le (Q+b_i)m.
+\]
+Equivalently, $Qp\le(Q+b_i)u$, so $Qv\le b_i u$.
+Since $2Q\fl{(s+2)/2}\ge Q(s+1)>m$,
+Lemma~\ref{lem:transfer} gives
+\[
+ f(u)-f(v)\le 2Q\bigl(f(m)-f(p)\bigr)\le 2Q\bigl(f(m)-f(n)\bigr).
+\]
+Apply the induction hypothesis to $(u,v)$. The length bound composes
+to give \eqref{eq:shrink} at $i+1$. Put $\Delta=f(m)-f(n)$.
+Since $f(n)\le 2f(u)$ we get
+\[
+ f(m)\le 2f(u)+\Delta
+ \le 2^{i+1} f(z)+(1+4QC_i)\Delta,
+\]
+which proves the required estimate.
+\end{proof}
+
+\subsection{A fixed expansion from a sphere}
+We use Behrend's
+construction \cite{Behrend}.
+\begin{lemma}\label{lem:sphere}
+For every $z\ge0$ one has $2^{159}f(z)\le f(2^{211}z)$.
+\end{lemma}
+\begin{proof}
+Use 30 base-128 digits from $\{0,\ldots,63\}$. Of the $64^{30}$
+words, at least $64^{30}/(1+30\cdot63^2)>2^{159}$ share the same
+sum of squared digits. A relation $a+c=2b$ has no carries on either
+side, so it holds digitwise. Equal squared norms and the midpoint
+identity force the three digit vectors to agree. Hence
+$r_3(2^{210})\ge 2^{159}$.
+
+More generally $r_3(a) f(z)\le f(2az)$. For $z>0$ take points
+$2zx+y$ with $x$ in a three-term extremizer on $[0,a)$ and $y$
+in a $k$-term extremizer on $[0,z)$. Each consecutive triple
+of a putative progression has zero second difference. Its
+$y$-part has absolute second difference less than $2z$, so the
+$x$-part has zero second difference. The block indices therefore
+form a progression and must all coincide. This forces the forbidden
+progression in the $y$-set. The case $z=0$ is immediate.
+\end{proof}
+
+\subsection{Conclusion of the proof}
+The proof uses two exact integer comparisons.
+\[
+ 3\cdot 39^{158}2^{211}\le100^{158},\qquad
+ b_{158}^2+Qb_{158}>Q^2.
+\]
+For the second comparison one starts at $5Q/8$ and takes the
+integer quotient in \eqref{eq:rec} 158 times. Both comparisons
+are checked by the Lean kernel. The second gives $\lambda<\varphi$.
+By Lemma~\ref{lem:iter} with $i=158$, either $z=0$ or $z\le3(z-2)$.
+In both cases \eqref{eq:shrink} gives $2^{211}z\le m$. Thus
+$2^{158} f(z)\le f(m)/2$ by Lemma~\ref{lem:sphere}.
+Substitution into \eqref{eq:price} proves \eqref{eq:main} and finishes
+Theorem~\ref{th:main}.
+
+\section{Lean 4 verification architecture}
+The accompanying file \lean{IntervalGrowth.lean} imports only
+\lean{Std} in Lean 4.35.0. The maximum is defined by bounded
+search over attainable counts of predicates supported in $[0,n)$.
+The formalization proves existence of a maximizer and bounds arbitrary
+free predicates by restricting them to the interval.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration in \lean{IntervalGrowth} & Role\\
+\midrule
+\lean{mono}, \lean{sub}, \lean{glue} & Basic interval inequalities\\
+\lean{doubling} & Weighted integer certificate\\
+\lean{product}, \lean{sphere} & Separated copies and digit construction\\
+\lean{descend}, \lean{iterate} & Private finite induction lemmas\\
+\lean{belowGolden} & Exact comparison at depth 158\\
+\lean{proportional} & Inequality \eqref{eq:main} after clearing denominators\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dependency reports for the main inequalities use propositional
+extensionality, classical choice and quotient soundness. The comparison
+\lean{belowGolden} uses no axioms. The Python arithmetic and small-set
+tests are independent diagnostics. The Lean proofs require no external
+enumeration, solver, or numerical approximation.
+
+\paragraph{Reproducibility.}
+Run \lean{lean -j1 IntervalGrowth.lean} with the stated toolchain.
+The intrinsic Software Heritage content identifier for that exact source is
+\begin{center}
+\small\texttt{swh:1:cnt:89f983a8c5e49d2cadcb3b3b923f2d8dc2cc70df}.
+\end{center}
+It identifies the bytes irrespective of archival availability.
+The \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/interval_growth}{public research repository}
+contains the source and checks. AI agents developed the arguments,
+formalized the proofs and drafted this preprint.
+Neither the kernel check nor the literature search establishes
+priority or peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend} F.~A. Behrend, On sets of integers which contain no
+three terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\bibitem{UD} A.~S. Donahue, Uniform dilation bounds for progression-free
+sets, parallel project preprint (2026).
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a582a1f60e68e3a707a20347ad1dcc90c844e20e/lab/uniform_doubling}{Frontier Dossier, revision a582a1f}.
+\bibitem{ET} P. Erd\H{o}s and P. Tur\'an, On some sequences of integers,
+\emph{J. London Math. Soc.} \textbf{11} (1936), 261--264.
+\href{https://doi.org/10.1112/jlms/s1-11.4.261}{doi:10.1112/jlms/s1-11.4.261}.
+\bibitem{EP} T. Bloom (ed.), Erd\H{o}s Problems, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}

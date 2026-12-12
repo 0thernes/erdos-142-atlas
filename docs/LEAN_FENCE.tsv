@@ -717,6 +717,7 @@ lab/exceptional_cutoffs/SparseDips.lean	-	-	no	9	0	0	no	no
 lab/h5_five/Chart5.lean	-	-	no	6	0	0	no	no
 lab/h5_five/Pencil54.lean	-	-	no	11	0	0	no	no
 lab/h5_five/Witness70.lean	-	-	no	3	0	0	no	no
+lab/interval_growth/IntervalGrowth.lean	-	-	no	42	0	0	no	no
 lab/interval_l2_13/AffineInterval.lean	-	-	no	6	0	0	no	no
 lab/interval_l2_13/AffineSeventh.lean	-	-	no	7	0	0	no	no
 lab/interval_l2_13/Check17.lean	-	-	no	1	0	0	no	no
