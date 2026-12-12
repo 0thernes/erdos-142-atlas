@@ -1,0 +1,35 @@
+Dyadic.compare_box  Classical.choice, Quot.sound, propext
+Dyadic.discrepancy  Classical.choice, Quot.sound, propext
+Dyadic.error_vanishes  Classical.choice, Quot.sound, propext
+Dyadic.master  Classical.choice, Quot.sound, propext
+Dyadic.slow_iff_vanishes  Classical.choice, Quot.sound, propext
+Dyadic.slow_of_vanishes  Classical.choice, Quot.sound, propext
+Dyadic.u_vanishes  Classical.choice, Quot.sound, propext
+Dyadic.vanishes_of_slow  Classical.choice, Quot.sound, propext
+Dyadic.win_vanishes  Classical.choice, Quot.sound, propext
+Five.constantWeight  Classical.choice, Quot.sound, propext
+Five.digitAP  Classical.choice, Quot.sound, propext
+Five.energyBound  Classical.choice, Quot.sound, propext
+Five.five_bound  Classical.choice, Quot.sound, propext
+Five.free_slice  Classical.choice, Quot.sound, propext
+Five.injective  Classical.choice, Quot.sound, propext
+Five.inner  Classical.choice, Quot.sound, propext
+Five.innerLift  Classical.choice, Quot.sound, propext
+Five.lineEnergy  Classical.choice, Quot.sound, propext
+Five.localLift  Classical.choice, Quot.sound, propext
+Five.noFive  Classical.choice, Quot.sound, propext
+Five.outer  Classical.choice, Quot.sound, propext
+Five.prefixAP  Classical.choice, Quot.sound, propext
+Five.quadConstant  Classical.choice, Quot.sound, propext
+Five.symbolBand  Classical.choice, Quot.sound, propext
+Five.symbolInj  Quot.sound, propext
+Five.symbolPrefix  Classical.choice, Quot.sound, propext
+Packing.rank_inj  Quot.sound, propext
+Packing.ranked  Classical.choice, Quot.sound, propext
+Packing.rectangle  Quot.sound, propext
+Stability.budget  Classical.choice, Quot.sound, propext
+Stability.converse  Classical.choice, Quot.sound, propext
+Stability.criterion  Classical.choice, Quot.sound, propext
+Stability.prefix_bound  Classical.choice, Quot.sound, propext
+Stability.reverse_budget  Classical.choice, Quot.sound, propext
+Stability.slow_iff_stable  Classical.choice, Quot.sound, propext

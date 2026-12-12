@@ -4,6 +4,14 @@
 
 - **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
+- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
+
+- 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
+
+- **SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)
+
+- **12 December 2026.** Added [the five-term count and density stability criterion](lab/scale_stability/README.md), 12 standalone Lean modules, 35 dependency checks and the [8–28 evidence audit](lab/scale_stability/audit.md). The five-term coefficient 5.419597 follows by a separate optimization. Pointwise slow variation and the original formula remain open.
+
 - **Angle 22 · 12 December 2026.** [Exposed coefficients](lab/stride_centers/README.md) adds a finite Lean certificate theorem for all endpoint pairs, exact checks of 53,295 chords and a written local limit for almost every fixed activity at typical lengths. [Review of 21 topics](lab/stride_centers/CAMPAIGN.md). Erdős #142 remains open.
 
 - **12 December 2026.** Added [sharp localizing degrees](lab/edge_transfer/README.md), finite and limiting Lean results, signed measures and the [8–28 audit](lab/edge_transfer/Roadmap.md). See ET16F1 through ET16F3.

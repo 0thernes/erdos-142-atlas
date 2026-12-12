@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 863 |
+| `.lean` files indexed | 880 |
 | Lake projects | 22 |
-| Files in no Lake project | 255 |
-| `theorem` + `lemma` declarations | 16530 |
+| Files in no Lake project | 272 |
+| `theorem` + `lemma` declarations | 16768 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
-| Files importing Mathlib | 110 |
+| Files importing Mathlib | 113 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 255 | 2831 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 272 | 3069 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -721,6 +721,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/adjacent_coefficients/Stride.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/adjacent_coefficients/Survival.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/adjacent_coefficients/Upper.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `lab/adjacent_persistence/Consequence.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/adjacent_persistence/Endpoint.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
+| `lab/adjacent_persistence/Gap.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `lab/adjacent_persistence/Persistence.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/adjacent_persistence/Selection.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/adjacent_windows/Switch.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/adjacent_windows/Windows.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/angle16/Angle16Cyclic.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -766,6 +771,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_depth_limit/Sharp.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/behrend_depth_limit/Total.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/behrend_depth_limit/Upper.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/behrend_signed_radius/SignedRadius.lean` | _(none)_ | _(none)_ | 54 | 0 | yes | not in any Lake project |
 | `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/dflow17/DFlow17.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
@@ -838,6 +844,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/exceptional_cutoffs/CyclicLift.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/exceptional_cutoffs/Packing.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/exceptional_cutoffs/SparseDips.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
+| `lab/five_thirds/Envelope.lean` | _(none)_ | _(none)_ | 21 | 0 | no | not in any Lake project |
 | `lab/h5_five/Chart5.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/h5_five/Pencil54.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/h5_five/Witness70.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
@@ -922,6 +929,18 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_growth/Adjacent.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/scale_growth/Growth.lean` | _(none)_ | _(none)_ | 40 | 0 | no | not in any Lake project |
 | `lab/scale_growth/Mesh.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Bound.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Bridge.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/scale_stability/Decay.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Dyadic.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Equivalence.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Extremal.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Five.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `lab/scale_stability/FiveTransfer.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Inner.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Outer.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Packing.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/scale_stability/Variation.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
@@ -941,7 +960,18 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/stride_centers/Stride.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/stride_centers/Variance.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `lab/stride_centers/Variation.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/torus7/Collinear.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/torus7/Constraints.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
+| `lab/torus7/Grid.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/torus7/Lines.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `lab/torus7/Main.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/torus7/Plane.lean` | _(none)_ | _(none)_ | 13 | 0 | yes | not in any Lake project |
+| `lab/torus7/Projection.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/torus7/Quotient.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
+| `lab/torus7/Rigidity.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/torus7/Triangle.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
 | `lab/uniform_doubling/Doubling.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/uniform_variation/UniformVariation.lean` | _(none)_ | _(none)_ | 85 | 0 | no | not in any Lake project |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1033,7 +1063,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-255 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+272 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1058,6 +1088,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/adjacent_coefficients/Stride.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/adjacent_coefficients/Survival.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/adjacent_coefficients/Upper.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/adjacent_persistence/Consequence.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/adjacent_persistence/Endpoint.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/adjacent_persistence/Gap.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `lab/adjacent_persistence/Persistence.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/adjacent_persistence/Selection.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/adjacent_windows/Switch.lean` | 2 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/adjacent_windows/Windows.lean` | 19 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/angle16/Angle16Cyclic.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -1103,6 +1138,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_depth_limit/Sharp.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/behrend_depth_limit/Total.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/behrend_depth_limit/Upper.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/behrend_signed_radius/SignedRadius.lean` | 54 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/comb042_replay/ReturnCone.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/dflow17/DFlow17.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
@@ -1175,6 +1211,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/exceptional_cutoffs/CyclicLift.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/exceptional_cutoffs/Packing.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/exceptional_cutoffs/SparseDips.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_thirds/Envelope.lean` | 21 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Chart5.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Pencil54.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Witness70.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
@@ -1259,6 +1296,18 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_growth/Adjacent.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_growth/Growth.lean` | 40 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_growth/Mesh.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Bound.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Bridge.lean` | 8 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/scale_stability/Decay.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Dyadic.lean` | 25 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Equivalence.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Extremal.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Five.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/FiveTransfer.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Inner.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Outer.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Packing.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/Variation.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sparse_formal/FormulaAudit.lean` | 9 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | 4 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | 24 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
@@ -1278,7 +1327,18 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/stride_centers/Stride.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/stride_centers/Variance.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
 | `lab/stride_centers/Variation.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/torus7/Collinear.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/torus7/Constraints.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/torus7/Grid.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/torus7/Lines.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/torus7/Main.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/torus7/Plane.lean` | 13 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/torus7/Projection.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/torus7/Quotient.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/torus7/Rigidity.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/torus7/Triangle.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
 | `lab/uniform_doubling/Doubling.lean` | 29 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/uniform_variation/UniformVariation.lean` | 85 | 0 | no | _not referenced by a CI driver_ |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | 0 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | 12 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1306,6 +1366,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 863 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 880 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

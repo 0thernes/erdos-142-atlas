@@ -1,0 +1,34 @@
+checked Extremal.lean
+checked Dyadic.lean
+checked Decay.lean
+checked Variation.lean
+checked Bridge.lean
+checked Equivalence.lean
+checked Packing.lean
+checked Five.lean
+checked Outer.lean
+checked FiveTransfer.lean
+checked Inner.lean
+checked Bound.lean
+leanchecker passed for 12 files with 35 dependency reports.
+00000 00000 0 5/2 0
+00000 01234 55/2 30 0
+00011 01223 25 26 1
+01010 00112 38/3 52/3 0
+10101 01122 13 17 0
+11000 00111 4 5 1
+11111 00000 0 2 0
+11111 01234 28 30 0
+512 cases, 8 feasible, 6 ordinary lifts, 2 positive costs
+q=45 d=2 words=729 constant-weight positive-step APs=3960
+q=15 d=3 words=729 constant-weight positive-step APs=501
+weight slice=300 sphere=3 shift=233 retained=12
+sign=+1 optimal density=3/5 nodes=205 obstructions=7
+sign=-1 optimal density=3/5 nodes=410 obstructions=9
+524280 words checked, 271647 nonempty admissible words
+76933427 single-AP and 14115047 selected multi-AP word/list pairs
+k=3: r(1,2,4,8,16)=[1, 2, 3, 4, 8], 60 common-error tests, 30 reverse bounds
+k=4: r(1,2,4,8,16)=[1, 2, 3, 6, 10], 60 common-error tests, 30 reverse bounds
+k=5: r(1,2,4,8,16)=[1, 2, 4, 7, 13], 60 common-error tests, 30 reverse bounds
+k=6: r(1,2,4,8,16)=[1, 2, 4, 7, 13], 60 common-error tests, 30 reverse bounds
+Negative controls passed: prefix excess 1/6, residual needed at 3/20, deficit tight at 1/4.

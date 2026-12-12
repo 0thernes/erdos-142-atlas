@@ -6,6 +6,8 @@
 **Repeated squaring · 12 December 2026 · proof-checked.** Sampling the normalized three-term logarithmic deficit at $N=2^{b2^j}$ retains at least 0.7507322285142 of its global limsup for each positive integer $b$. The exact factor is sharp for nonnegative nondecreasing subadditive sequences. The sign of the limsup and the asymptotic formula remain open. [Paper](lab/dyadic_sampling/Sampling.pdf) · [Standalone Lean proof](lab/dyadic_sampling/Sampling.lean) · [Replay](lab/dyadic_sampling/README.md) · [Roadmap update](lab/dyadic_sampling/roadmap-update.md)
 
 **Arithmetic partitions · 12 December 2026.** A [Lean-checked theorem](lab/partition_law/README.md) bounds how often extremal sets can concentrate on short arithmetic progressions. Each scale can use a different set and partition. The [paper](lab/partition_law/paper.pdf) derives the average bound and explains why individual exceptional lengths remain possible. Erdős #142 remains open.
+**Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
+
 
 **Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
 **Interval growth · 12 December 2026 · proof-checked.** For every $k\ge3$, $137r_k(2N)\ge160r_k(N)$. A [second bound](lab/interval_growth/paper.pdf) gives uniform positive relative growth at an explicit dilation just below the golden ratio. [Standalone Lean proof](lab/interval_growth/IntervalGrowth.lean) · [Reproduction](lab/interval_growth/README.md) · [Evidence and remaining work for angles 8–28](lab/interval_growth/ROADMAP-08-28.md). The asymptotic formula remains open.
@@ -27,6 +29,8 @@ The modulus-five Heisenberg example leads to a problem about affine lines. A 201
 ## Behrend 4c update · 11 December 2026
 
 [Six-stage comparison and replay](lab/behrend_4c/README.md) · [Manuscript](lab/behrend_4c/paper.pdf) · [Transfer assumptions for Paper 15](lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md)
+
+**Signed Behrend kernels · proof-checked.** The [Lean companion](lab/behrend_signed_radius/README.md) proves the sharp common weight 5/4 and the joint spectral radius 1/2 for the signed integral kernels. The [three-page note](lab/behrend_signed_radius/radius.pdf) explains the operator norm and scope. Integer transfer remains open.
 
 **Behrend depth limit · 12 December 2026.** The [common norm and finite search](lab/behrend_depth_limit/README.md) bound the gain over the best depth-K rate by (125/84)(25/28)ᴷ in the specified continuous model. At K = 248 the loss is below 10⁻¹². The [proof and formal scope](lab/behrend_depth_limit/joint.pdf) leave the optimized value and Erdős #142 open. [Roadmap evidence, items 8–28](lab/behrend_depth_limit/LANES.md). [Zenodo 1.0.0](https://doi.org/10.5281/zenodo.25120437) · [All versions](https://doi.org/10.5281/zenodo.25120436) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:5101d9a75e8ce2205771a68d7677f40cbfd284d8/).
 
@@ -150,6 +154,15 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 
 [Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 
+### Reducible sets on the two-dimensional torus
+
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Zenodo](https://doi.org/10.5281/zenodo.25120734) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+
+[Elsholtz and Roth, §7](https://arxiv.org/pdf/2611.40206v1#page=26) ask for the greatest possible area and give an upper bound of $2/5$. A translate of the 21-torsion grid has nine fibres indexed by the affine plane of order three. If a fibre has 19 points, the other eight form four pairs of total size at most 36 each. Without a full fibre the total is at most 162. Averaging the resulting bound over all translates gives the stated area estimate.
+
+The [rigidity proof](lab/torus7/Rigidity.lean) assumes the finite size restrictions. At 163 there is either one full fibre with eight of size 18, or two full fibres and a collinear fibre of size 17 with the other six of size 18. Both patterns require a line of sizes $(19,18,18)$. Ruling out that line would imply $v_2\le162/441$. The exact area and the asymptotic equivalent of $r_3(N)$ remain open here.
+
+
 ---
 
 ## 2. Three renormalization flows
@@ -191,6 +204,8 @@ or the same for `β_k`. If either holds, the sandwich transfers a pointwise asym
 **Program D (the D-flow program).** Prove slow variation of `β_k` (or `δ`), or find a persistent dip that violates it. The finite-range model is computable; the finite-range lattice is a dedupe case study; the `56/177` example shows the density can drop by `2/3363` when the period reorganises.
 
 [Archived proof package](https://archive.softwareheritage.org/api/1/directory/7f31ba1bf464906db645d9d2b4eb22360e73abcd/) · The two SP-34 entries UD34F1 and UD34F2 give the current status of the earlier open question E142-G-0601.
+
+**SP-34 · A numerical gain at five thirds (proof-checked).** If k ≥ 3 and 5 N ≤ 3 X, then 133 rₖ(N) ≤ 132 rₖ(X). The [paper](lab/five_thirds/Envelope.pdf) proves that linear interpolation preserves subadditivity and the two-block inequality. The [Lean proof](lab/five_thirds/Envelope.lean) verifies the comparison at every scale using [29 weighted inequalities](lab/five_thirds/README.md).
 
 **SP-34 · Uniform doubling at every scale (12 December 2026, proof-checked).** The [paper](lab/uniform_doubling/Doubling.pdf) answers the fixed dilation question E142-G-0601. For k ≥ 3 and 777 N ≤ 391 X, the exact inequality is 15 rₖ(N) ≤ 14 rₖ(X). At X = 2N the factors for k ≥ 4, 5 and 7 improve to 6/5, 10/7 and 18/11 respectively. An optimizer at a jump must use the final position. Counting its lifted digits in the last incomplete block removes the rounding loss. [Lean proof](lab/uniform_doubling/Doubling.lean) · [Checks and provenance](lab/uniform_doubling/README.md). The [parallel interval argument](lab/interval_growth/README.md) gives a stronger general factor of 160/137 at doubling. The optimal factor, ratio convergence and the unrestricted asymptotic formula remain open here.
 
@@ -385,6 +400,10 @@ Every claimed "solution" must state which target it reaches. A proof of `T-expon
 
 ## 5. The k-flow: the digital staircase
 
+**SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)
+
+**Correction to IU-G-017 in Opus note 26b.** For $N\ge 2L-1$ the buffered construction of SP-06 and subadditivity give $r_{k+1}(N)-r_k(N)\ge r_{k+1}(L)-r_k(2L-1)$. The cost controls every burst of increments over that terminal interval. A finite chain forces an unbounded surplus at a recurrent index. This answers the existential question in note 91, SP-35. See [the earlier ratio windows](lab/adjacent_windows/README.md) and [the Dossier](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/adjacent_persistence).
+
 ### 5.1 O-C1
 
 For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.
@@ -408,6 +427,8 @@ For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with
 The constant is not known to be optimal. The EHPS torus building block has area approaching 7/24; the finite search is not the asymptotic. The "constant problem" is a separate, tractable research lane. *Update 2026-12-01:* Elsholtz and Roth (arXiv:2611.40206v1, submitted 30 November 2026, unrefereed, not replayed here) build a tower of reducible sets with $(\operatorname{vol}T_d)^{1/d}\to r_\infty\in[0.55499308,0.55499309]$. This gives the base-2 constant $C=2\sqrt{\log_2 r_\infty^{-2}}<2.60685$ and the natural-log constant $C\sqrt{\ln 2}<2.17035$. Their two-dimensional set of area about $0.294313>7/24$ already gives $C\sqrt{\ln2}<2.21189$, below 555tery's $2.219010$. The Elsholtz–Roth values are labeled `reported`; 2.219010 remains the best kernel-checked coefficient.
 
 ### 5.3 The staircase tests
+
+[12 December 2026 · Five terms and density stability](lab/scale_stability/README.md). Fixing a common label count lets us retain three fifths of the digit alphabet. [Five.five_bound](lab/scale_stability/Bound.lean) proves the finite inequality including the count. The [optimization](lab/scale_stability/FiveTerms.pdf) reduces the leading binary coefficient to 5.419597 with the exponent still 1/3. [Stability.slow_iff_stable](lab/scale_stability/Equivalence.lean) gives an equivalent distribution test for slow variation and a quantitative converse via initial intervals. Pointwise decay remains open. [Roadmap 8–28 review](lab/scale_stability/audit.md).
 
 [Roadmap 11 · 11 December 2026](lab/p11_staircase/README.md) compares 182 explicit construction bounds with 686 finite optima computed using two SAT solvers. With one coefficient per k, held-out relative RMS error is 1.19% on the constructed bounds and 17.58% on finite optima. A linear function of log N scores 12.41% on the latter. Pooling a single coefficient per step is a stronger hypothesis than O-C1. Neither fit decides the extremal asymptotic.
 

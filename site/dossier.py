@@ -685,6 +685,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="adjacent-coefficients">How fast do counts change when one point is added?</h3>
 <p><b>Angle 22 · unrefereed.</b> Fix a progression length of at least three. Write r for the largest legal size and t<sub>k</sub> for the number of legal k-sets. The mean number of ways to add a point is (k + 1)t<sub>k+1</sub>/t<sub>k</sub>. In the interior of the row it is r − k up to a sublinear additive error, outside a set of lengths of logarithmic density zero.</p>
 <p>The paper localizes every mode near r/2 and proves strict log-concavity at sufficiently large strides. The signs at stride one and universal unimodality remain unresolved. Lean checks the finite lower bound for triples, two upper estimates and the implication from separated ratios. The asymptotic argument is paper-only. %s · %s · %s</p>
+<h3 id="torus7">A three-fibre obstruction on the two-torus</h3>
+<p>The maximum on the 7-grid is 19 by a compiler-backed Lean proof. Two exhaustive C++ searches exclude the sizes 18, 19, 19. The resulting area bound is 163/441 by translation averaging. The exact area remains open. %s · %s · %s</p>
 <h3 id="p9">A numerical three-term upper bound</h3>
 <p>The P9 draft gives the coefficient 2<sup>−22</sup> for n ≥ 16 at Raghavan’s scale. The sixth-root exponent stays the same. The analytic argument is paper-only. Lean checks a counterexample to the literal smoothing statement in v3, Theorem 4.9, and selected arithmetic in the proposed repair. The Rankin construction excludes this scale for k ≥ 65. %s · %s · %s</p>
 <h3 id="sharp-avoidance">How much do intersecting progressions add?</h3>
@@ -693,6 +695,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="counting-exchanges">Can fewer progressions mean fewer independent sets?</h3>
 <p><b>12 December 2026 · item 26 · proof-checked.</b> In the set 1, 2, 3, 4, 6, 7, 8, 10 replace 10 by 9. The number of progressions drops from nine to eight. The number of independent subsets also drops, from 125 to 124. The largest independent subsets still have size five, but there are now four of them instead of seven.</p>
 <p>The corrected lower bound goes up. It always increases when an equal-size swap of at most six points saves a progression. Seven is the first possible failure. Repeating the one-point example across disjoint blocks gives a logarithmic loss proportional to the interval extremal number. The all-length counting question remains open. %s · %s · %s · %s</p>
+<h3 id="scale-stability">Five-term sets and the distribution of nearly largest sets</h3>
+<p><b>12 December 2026 · unrefereed.</b> A common label count rules out both types of wraparound after doubling. Lean checks the resulting five-term cardinality bound. The paper derives a binary coefficient of 5.419597 at exponent 1/3, down from 5.517446 in P11. %s</p>
+<p>For every fixed k ≥ 3, slow variation of the density is equivalent to a discrepancy test on arithmetic progressions. The test subtracts the relative shortfall from the maximum size. Lean verifies the equivalence. Whether the discrepancy vanishes is open. %s · %s · %s</p>
 <h3 id="p11">Five-term digit lifts and the staircase test</h3>
 <p><b>11 December 2026 · P11 · unrefereed.</b> A digit alphabet of limiting density 7/12 gives a binary loss coefficient of 5.517446 for five-term progressions, compared with O’Bryant’s 6. The exponent stays at 1/3. Hunter previously announced a constant saving. Lean verifies the finite exclusion and a four-term obstruction. The averaging argument and the asymptotic bound remain paper-only.</p>
 <p>Across lengths 3 through 16 the proposed staircase fits the constructed bounds much better than the finite optima. Neither comparison decides the conjecture. %s · %s</p>
@@ -707,6 +712,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lab/adjacent_coefficients/Bulk.pdf", "Coefficient paper"),
        src("lab/adjacent_coefficients/README.md", "Proof scope and replay"),
        src("lab/adjacent_coefficients/verification.json", "Lean verification"),
+       src("lab/torus7/Torus.pdf", "Torus preprint"),
+       src("lab/torus7/README.md", "Evidence and replay"),
+       src("lab/torus7/Roadmap.md", "Roadmap audit"),
        src("lab/p9/P9.pdf", "P9 paper"),
        src("lab/p9/README.md", "Proof scope and replay"),
        src("lab/p9/HigherLengths.md", "Higher lengths"),
@@ -717,6 +725,10 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lab/entropy_exchange/ExchangeBounds.lean", "Lean proof"),
        src("lab/entropy_exchange/checks.txt", "Verification log"),
        src("lab/partition_law/coverage.md", "Items 8–28"),
+       src("lab/scale_stability/FiveTerms.pdf", "Five-term paper"),
+       src("lab/scale_stability/Stability.pdf", "Stability paper"),
+       src("lab/scale_stability/README.md", "Proofs and replay"),
+       src("lab/scale_stability/audit.md", "Roadmap 8–28"),
        src("lab/p11_staircase/paper.pdf", "Digit lifts paper"),
        src("lab/p11_staircase/README.md", "Data, proof scope and reproduction"))))
 

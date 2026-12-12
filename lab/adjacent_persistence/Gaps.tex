@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,68,94}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Persistent additive gaps between adjacent progression-free maxima},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Persistent additive gaps between adjacent\\progression-free maxima}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}\quad
+\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(N)$ be the maximum cardinality of a subset of $[0,N)$ avoiding nonconstant $k$-term arithmetic progressions. For some fixed $3\le k\le4096$ we have $r_{k+1}(N)-r_k(N)\to\infty$. We deduce this from the published bounds of Kelley and Meka and of O'Bryant. The finite observation is that the surplus $r_{k+1}(L)-r_k(2L-1)$ bounds the gap from below at every $N\ge2L-1$. For any prescribed unbounded set of witness lengths, a single index gives a persistent lower bound of order $r_{4097}(L)$ at arbitrarily large witnesses. We give a Lean verification of the finite argument, the index selection and the deduction from the two explicit analytic hypotheses.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B25. Secondary 05D05, 11B05.\\
+\textbf{Keywords.} Arithmetic progressions, additive gaps, extremal functions.
+
+\section{Introduction}
+The asymptotic equivalent of $r_k(N)$ is the subject of Erd\H{o}s problem 142 \cite{erdos}. A related question asks how the maximum changes when the forbidden length increases by one. The Opus research dossier \cite{opus} distinguishes divergence of the additive gap on a set of natural density one (SP-06) from divergence at all sufficiently large lengths for some fixed index (SP-35). Even an exceptional set of density zero could in principle contain arbitrarily late small gaps.
+
+\begin{theorem}\label{thm:main}
+There is an integer $k$ with $3\le k\le4096$ such that
+\[
+ \forall b\in\N\ \exists n_0\ \forall N\ge n_0,\qquad r_{k+1}(N)\ge r_k(N)+b.
+\]
+\end{theorem}
+
+This answers SP-35 in the stated existential form. It does not specify the index, establish $r_k(N)=o(r_{k+1}(N))$ for that index, or give the asymptotic equivalent in problem 142. The proof uses the separated intervals of SP-06 and the same endpoint comparison as the Atlas work on adjacent ratios \cite{windows}. Its key step bounds the cost of removing an entire terminal interval by the extremal function of its length. This avoids any estimate for the frequency of large local increments.
+
+\section{Preliminaries}
+Write $\N=\{0,1,\ldots\}$ and $I_n=[0,n)\cap\N$. Call a set $k$-free if it contains no terms $a+id$ for all $0\le i<k$ with integer $d>0$. For $k\ge1$ put
+\[
+ r_k(n)=\max\{|A|: A\subseteq I_n,\ A\text{ is }k\text{-free}\},\qquad
+ g_k(n)=r_{k+1}(n)-r_k(n).
+\]
+All maxima are attained by finiteness. The functions $r_k$ are nondecreasing in both arguments. Splitting an interval and translating the second part gives
+$r_k(u+v)\le r_k(u)+r_k(v)$.
+
+\section{Formal proof}
+\begin{lemma}[Persistence]\label{lem:buffer}
+For $k\ge3$, $L\ge1$ and $N\ge2L-1$,
+\begin{equation}\label{eq:persist}
+ g_k(N)\ge r_{k+1}(L)-r_k(2L-1)\ge r_{k+1}(L)-2r_k(L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $m=N-(2L-1)$. Take an optimal $k$-free set in $I_m$ and an optimal $(k+1)$-free set translated to the last $L$ sites of $I_N$. Between them lie $L-1$ empty sites. If a $(k+1)$-term progression uses at most one site of the last block, its first $k$ terms lie in the first block. If it uses at least two sites of the last block, its common difference is at most $L-1$. Crossing would require a step at least $L$. A progression entirely in the last block is excluded by construction. Hence
+\[
+ r_{k+1}(N)\ge r_k(m)+r_{k+1}(L),\qquad
+ r_k(N)\le r_k(m)+r_k(2L-1).
+\]
+Subtract and use subadditivity. The construction permits $m=0$ or $L=1$.
+\end{proof}
+
+For example, taking the maximum of the first lower bound in \eqref{eq:persist} over all admissible $L$ gives a nondecreasing lower bound on the whole sequence of gaps. The original spacing in SP-06 used $L$ empty sites. That spacing also suffices for Theorem~\ref{thm:main}. The improvement by one site is useful in finite tests.
+
+\begin{lemma}[Finite certificate]\label{lem:finite}
+Let $K\ge4$, $W=2^{K-3}$, and $L\ge1$. If $b\in\N$ satisfies
+\begin{equation}\label{eq:cert}
+ W\bigl(r_3(L)+b\bigr)\le r_K(L)+b,
+\end{equation}
+there is a $k\in\{3,\ldots,K-1\}$ with $g_k(N)\ge b$ for every $N\ge2L$.
+\end{lemma}
+\begin{proof}
+Otherwise, by Lemma~\ref{lem:buffer}, every index $j$ in this range has
+$r_{j+1}(L)<2r_j(L)+b$. Adding $b$ to both sides and iterating yields
+$r_K(L)+b<2^{K-3}(r_3(L)+b)$, contradicting \eqref{eq:cert}.
+\end{proof}
+
+\begin{theorem}[One index for arbitrarily late witnesses]\label{thm:strong}
+Fix $K\ge4$ with $r_K(n)/r_3(n)\to\infty$. Let $P\subseteq\N$ be unbounded. There is a fixed $3\le k<K$ such that for arbitrarily large $L\in P$ we have
+\begin{equation}\label{eq:floor}
+ \forall N\ge2L,\qquad g_k(N)\ge
+ \left\lfloor\frac{r_K(L)}{2\cdot 2^{K-3}}\right\rfloor.
+\end{equation}
+For this same $k$, $g_k(N)\to\infty$.
+\end{theorem}
+\begin{proof}
+For every sufficiently large $L$, we have $2Wr_3(L)\le r_K(L)$. Taking $b=\lfloor r_K(L)/(2W)\rfloor$ gives $W(r_3(L)+b)\le r_K(L)$, which implies \eqref{eq:cert}. Choose an index given by Lemma~\ref{lem:finite} at each such $L\in P$. Finitely many indices cover an unbounded set, so one occurs arbitrarily late. As $r_3(L)\ge1$ for positive $L$, the threshold in \eqref{eq:floor} tends to infinity. For any desired bound select just one witness whose threshold is large enough. Its single inequality then applies forever. The index may depend on $P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $K=4097$. The Kelley--Meka upper bound \cite{km,bs} and O'Bryant's lower bound \cite[Corollary 1]{ob} give positive constants $c,C$ such that, eventually,
+\begin{equation}\label{eq:ext}
+ r_3(n)\le n\exp\bigl(-c(\log n)^{1/12}\bigr),\qquad
+ r_K(n)\ge n\exp\bigl(-C(\log n)^{1/13}\bigr).
+\end{equation}
+Here $\lceil\log_2 4097\rceil=13$. The displayed lower bound weakens O'Bryant's estimate by absorbing constants and the logarithmic prefactor. We use natural logarithms in \eqref{eq:ext}. With $x=\log n$, the difference of the two losses is
+\[
+ c x^{1/12}-C x^{1/13}=x^{1/13}(c x^{1/156}-C)\longrightarrow+\infty .
+\]
+Thus the ratio in Theorem~\ref{thm:strong} tends to infinity. Apply that theorem with $P=\N$.
+\end{proof}
+
+\paragraph{Correction to the programme notes.}
+Item IU-G-017 of note 26b \cite{opus} identifies possible bursts of $r_k$ as an obstacle to the use of Lemma G. For an arbitrary specified $k$ the local surplus in \eqref{eq:persist} might indeed be too small. For the existential question the finite chain forces a sufficiently large surplus at a recurrent index. This is the distinction that makes the correction possible.
+
+\section{Lean 4 verification architecture}
+The five modules use Lean 4.35.0. The first three require only the standard library. The last two use Mathlib at the revision in \cite{mathlib}. The public declarations distinguish the integer inequalities from the external literature.
+
+\begin{itemize}
+\item \code{Gap.lean} defines the genuine maxima using duplicate-free lists in $I_n$ and positive integer steps. Theorems \code{transfer\_short} and \code{transfer} prove the two interval bounds by placing the smaller sets explicitly.
+\item \code{Selection.lean} proves the affine chain and recurrent index selection for any family satisfying the transfer law. \code{Persistence.lean} instantiates these lemmas at the actual maxima. The proof of \code{persistent} checks the floor and every quantifier in \eqref{eq:floor}.
+\item \code{Endpoint.lean} compares the logarithmic powers. \code{Consequence.lean} combines this with the finite argument. The theorem \code{Adjacent.sp35} has the two eventual estimates in \eqref{eq:ext} as explicit hypotheses. The underlying published estimates have not been reproved in these files.
+\end{itemize}
+
+\newpage
+\paragraph{Verification and negative controls.}
+The replay compiles all five modules from source and examines the axiom dependencies of all 24 public theorems. The only foundational dependencies are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. An independent program checks $2{,}097{,}152$ bit masks, $763$ short transfers and $349{,}853$ block joins. The positive certificate \eqref{eq:cert} did not trigger in the small actual cases tested. Synthetic vectors test its arithmetic separately. As a negative control, with $k=3$, $m=L=2$ and both sets equal to $\{0,1\}$, the union $\{0,1,3,4\}$ is free of four-term progressions. Removing the one empty site gives $\{0,1,2,3\}$.
+
+\paragraph{Provenance.}
+This is a working deduction from the cited results and the earlier programme notes. Codex contributed substantially to the argument, verification and manuscript. Priority and peer review are unconfirmed.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom (ed.), \emph{Erd\H{o}s Problems, problem 142}, \url{https://www.erdosproblems.com/142}.
+\bibitem{opus} Erd\H{o}s 142 Atlas collaboration, \emph{Opus research dossier}, notes 91 (SP-06, SP-35) and 26b (IU-G-017), \href{https://github.com/0thernes/erdos-142-atlas/tree/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/research_notes}{source revision 330c4cae}.
+\bibitem{windows} Erd\H{o}s 142 Atlas collaboration, \emph{Long intervals of small adjacent ratios for progression-free sets}, \href{https://github.com/0thernes/erdos-142-atlas/tree/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/adjacent_windows}{Atlas, roadmap 27}, 2026.
+\bibitem{km} Z. Kelley and R. Meka, Strong bounds for 3-progressions, FOCS 2023. \href{https://arxiv.org/abs/2302.05537}{arXiv 2302.05537}.
+\bibitem{bs} T. F. Bloom and O. Sisask, The Kelley--Meka bounds for sets free of three-term arithmetic progressions, \emph{Essential Number Theory} \textbf{2} (2023), 15--44. \href{https://doi.org/10.2140/ent.2023.2.15}{doi 10.2140/ent.2023.2.15}.
+\bibitem{ob} K. O'Bryant, Sets of integers that do not contain long arithmetic progressions, \emph{Electron. J. Combin.} \textbf{18} (2011), P59. \href{https://arxiv.org/abs/0811.3057}{arXiv 0811.3057}.
+\bibitem{mathlib} The Mathlib Community, \emph{Mathlib}, \href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{revision 56a00585}.
+\end{thebibliography}
+\end{document}

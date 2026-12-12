@@ -179,6 +179,9 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("platform", self.text)
 
     def test_p11_construction(self):
+        self.assertIn('id="scale-stability"', self.page)
+        self.assertIn('5.419597', self.page)
+        self.assertIn('lab/scale_stability/Stability.pdf', self.page)
         self.assertIn('id="p11"', self.page)
         self.assertIn("5.517446", self.text)
         for name in ("README.md", "paper.pdf"):
@@ -224,6 +227,14 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("maximum degree five", self.text)
         for name in ("degree-transfer.pdf", "degree-five.csv"):
             path = "lab/entropy_transfer/" + name
+            self.assertIn("/main/" + path, self.page)
+            self.assertTrue((ROOT / path).is_file())
+
+    def test_torus7_scope(self):
+        self.assertIn('id="torus7"', self.page)
+        self.assertIn("The resulting area bound is 163/441", self.text)
+        for filename in ("Torus.pdf", "README.md", "Roadmap.md"):
+            path = "lab/torus7/" + filename
             self.assertIn("/main/" + path, self.page)
             self.assertTrue((ROOT / path).is_file())
 

@@ -2870,6 +2870,20 @@ add("L436F2", "concern", "Formalization",
     "Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then.", "accepted", "verified")
 
 # December 11, 2026. Codex research lane on the Opus dossier's SP-42.
+# Three fibres in the 21-torsion grid, 12 December 2026.
+add("R7F1", "gap", "Everything",
+    "The maximum size of a reducible subset of the affine plane of order seven is 19. Lean uses compiled LRAT.",
+    "lab/torus7/Main.lean R7.maximumCardinality and lab/torus7/checks.txt. Elsholtz and Roth arXiv:2611.40206v1 §7. Priority unverified.",
+    "Audit the compiler dependency and compare the separate enumeration.", "fixed", "proof-checked")
+add("R7F2", "gap", "Everything",
+    "No reducible set on F7² × F3 has fibre sizes 18, 19, 19. A projection to the larger fibres fails within ten steps.",
+    "lab/torus7/Strong.md and lab/torus7/Projection.md. Two exhaustive C++ calculations, with a Lean proof of the pool invariant.",
+    "Test the profile 19, 18, 18 and formalize the concrete enumeration.", "fixed", "computer-assisted")
+add("R7F3", "gap", "Everything",
+    "The 21-grid admits at most 163 points and v₂ ≤ 163/441 by translation averaging. Only two fibre size profiles remain at 163.",
+    "R7F1 and R7F2. lab/torus7/Torus.tex and lab/torus7/Rigidity.lean. Elsholtz and Roth arXiv:2611.40206v1 Proposition 7.5(b).",
+    "Decide whether either profile can occur. The exact area remains open.", "fixed", "derived")
+
 # Roadmap 24, 11 December 2026. Keep prior seat records as historical evidence.
 add("P9F1", "error", "Everything",
     "S09 v3 Theorem 4.9 fails literally for the singleton shift on Z/3. Use the difference distribution in the proof.",
@@ -3068,6 +3082,21 @@ add("UD34F2", "gap", "Anything",
     "Incomplete blocks give the factor 42/41 at 525 N ≤ 271 X. Doubling gives factors 6/5, 10/7 and 18/11 for k ≥ 4, 5 and 7 respectively.",
     "lab/uniform_doubling/Doubling.lean, UniformDoubling.near, dilation4, growth5 and growth7. Doubling.tex Table 1.",
     "Find better lower bounds at smaller dilations.", "accepted", "proof-checked")
+
+# Five-term count and slow variation.
+add("SCSTF1", "gap", "Formalization", "Five-term constant-weight digit families yield the full finite lower bound including the counting step for every admissible choice of parameters.", "lab/scale_stability/Bound.lean Five.five_bound", "Investigate other alphabets and labels.", "accepted", "proof-checked")
+add("SCSTF2", "gap", "Everything", "The five-term digit construction gives binary coefficient 5.419597 (rounded) at power 1/3, compared with P11 at 5.517446 and O’Bryant at 6.", "lab/scale_stability/FiveTerms.tex, arXiv:0811.3057v3, arXiv:2401.16106v3 section 5.2", "Compare other explicit constants and formalize the optimization.", "open", "derived")
+add("SCSTF3", "blindspot", "Formalization", "For every k ≥ 3, slow variation of the extremal density is equivalent to vanishing excess cell discrepancy at each fixed tested population threshold and complexity.", "lab/scale_stability/Equivalence.lean Stability.slow_iff_stable and Stability.reverse_budget, lab/scale_stability/Bridge.lean Stability.budget", "Prove or refute vanishing for actual extremizers.", "accepted", "proof-checked")
+add("SCSTF4", "concern", "Everything", "For doubling and two half-open chart intervals, the independent-row constant-count test has sharp maximal measure 3/5. Correlated prefix tests alone are outside this upper bound.", "lab/scale_stability/optimal_five.py, lab/scale_stability/checks.txt", "Check necessity for correlated prefixes.", "accepted", "computer-assisted")
+
+add("SP35F1", "gap", "Anything",
+    "At every N ≥ 2L−1 the adjacent additive gap is at least the next maximum at L minus the current maximum at 2L−1. This controls the burst cost in IU-G-017.",
+    "lab/adjacent_persistence/Gap.lean, Adjacent.transfer_short. Opus notes 91 and 26b.",
+    "Sharpen the cost of an occupied boundary interval.", "accepted", "proof-checked")
+add("SP35F2", "problem", "Anything",
+    "For one fixed k from 3 through 4096 the gap between the adjacent maxima diverges through all lengths. Lean checks the deduction with both external estimates explicit.",
+    "lab/adjacent_persistence/Consequence.lean, Adjacent.sp35. Kelley and Meka, arXiv 2302.05537. O’Bryant, arXiv 0811.3057, Corollary 1.",
+    "Identify an explicit adjacent pair with full divergence.", "accepted", "derived")
 
 # Sharp cut bounds and sampling at powers of two.
 with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline="") as split_file:

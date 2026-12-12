@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={A constant-weight construction for five-term progression-free sets},
+  pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\Z}
+\newcommand{\lgTwo}{\log_2}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\Delta}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\title{A constant-weight construction for\\five-term progression-free sets}
+\author{Alexander Stephen Donahue\\
+  \small Independent Researcher, Spokane, Washington\\
+  \small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct subsets of the integers avoiding nonconstant five-term
+arithmetic progressions. Two intervals of total length $3/5$ on the
+circle admit exactly two patterns in which doubling fails to lift a
+progression to the real line. A binary label detects both failures
+with the same sign. Fixing the sum of the labels over all base-$q$
+prefixes eliminates both patterns at a polynomial cost in the dimension.
+Combining this observation with a quadratic progression construction
+gives the binary coefficient $6(\lgTwo(5/3))^{1/3}=5.4195969\ldots$
+at the power $(\lgTwo N)^{1/3}$. Lean verifies the finite cardinality
+inequality for the interval extremum. We give the asymptotic
+optimization separately.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 05D05.
+
+\section{Introduction}
+Let $r_5(N)$ be the largest size of a subset of $[0,N)\cap\Z$
+that contains no five-term arithmetic progression of positive step.
+The same value is obtained on $\{1,\ldots,N\}$ by translation.
+Throughout the paper $\lgTwo$ denotes the base-two logarithm.
+
+\begin{theorem}\label{thm:asymptotic}
+Put $L=\lgTwo N$ and $C=6(\lgTwo(5/3))^{1/3}$. There is an absolute
+constant $c>0$ such that, for all sufficiently large $N$,
+\[
+  r_5(N)\ \ge\ c\,N L^{-2/3}\,2^{-C L^{1/3}} .
+\]
+\end{theorem}
+
+Rankin's iteration \cite{rankin} leads to the power $1/3$ for five
+terms. O'Bryant \cite{ob} gives the explicit binary coefficient
+$n2^{(n-1)/2}$, where $n=\lceil\lgTwo k\rceil$. For $k=5$ this is $6$.
+The comparison here concerns the leading coefficient.
+Hunter \cite[\S5.2]{hunter} has already described a saving for all
+$k\ge3$, with no numerical value for the saving in that section.
+The earlier P11 construction \cite{p11} gives
+$6(\lgTwo(12/7))^{1/3}\approx5.517446$ for $k=5$.
+We make no claim of priority over all other constructions.
+
+The distinction between the two constructions lies in the treatment of
+carries. P11 requires every admissible five-term progression to lift in
+each coordinate independently. We allow failures in a single
+coordinate, then rule out both failure patterns in progressions of
+words of a common weight. Theorem~\ref{thm:asymptotic} improves an explicit lower
+bound. The asymptotic equivalent sought in Erd\H{o}s problem~142
+\cite{erdos} remains open.
+
+\section{Preliminaries and the finite bound}
+For a sequence $(u_i)_{i=0}^4$ write $\dd u_i=u_{i+1}-u_i$.
+A sequence is linear if $\dd^2u_i=0$ wherever defined and quadratic
+if $\dd^3u_i=0$ wherever defined. Both conventions permit constant
+sequences. For an integer vector $v$ set $\E(v)=\sum_j v_j^2$.
+All residues are least nonnegative representatives.
+
+\begin{theorem}[Finite bound]\label{thm:finite}
+Let $s$ be a positive odd integer, put $q=15s$, and take integers
+$m\ge2$ and $d,t\ge0$. For every integer $N\ge q^d$,
+\begin{equation}\label{eq:finite}
+ (9s)^d \left\lceil\frac{m}{4}\right\rceil^t
+ \ \le\ (d+1)(tm^2+1)(dq^2+m^t+1)\,r_5(N).
+\end{equation}
+\end{theorem}
+
+Here $d$ counts the digits of the integers being selected, and $t$
+counts the digits in an auxiliary family of quadratic-progression-free
+sets. The factor $d+1$ accounts for the extra restriction on the outer
+words. The other two factors count a squared norm and a translation.
+
+\section{A signed obstruction on the circle}
+Represent $\T$ by $[0,1)$ and set
+\[
+ X=[4/30,14/30)\ \cup\ [22/30,1),\qquad
+ p(x)=\lfloor 2x\rfloor,\qquad y(x)=2x-p(x).
+\]
+\begin{lemma}\label{lem:local}
+If $x_0,\ldots,x_4$ is an arithmetic progression in $\T$ with all
+terms in $X$, then
+\[
+ D=p(x_0)+p(x_4)-2p(x_2)\ \ge\ 0 .
+\]
+If $D=0$, then $y(x_0),\ldots,y(x_4)$ is linear over the reals.
+\end{lemma}
+
+\begin{proof}
+Use units of $1/30$. Write $30x_i=a+ib-30w_i$ with $0\le a,b<30$,
+$w_0=0$ and $w_{i+1}-w_i\in\{0,1\}$. Put $p_i=p(x_i)$ and
+\[
+  (l_0,u_0)=(4,14),\qquad (l_1,u_1)=(22,30),\qquad
+  A_i=30w_i+l_{p_i},\quad B_i=30w_i+u_{p_i}.
+\]
+For fixed labels and windings an intercept $a$ exists exactly when
+$\max_i(A_i-ib)<\min_i(B_i-ib)$. The term $i=0$ already ensures
+$0\le a<30$. For each $i>j$ one must therefore have
+\[
+  \frac{A_i-B_j}{i-j}<b<\frac{B_i-A_j}{i-j}.
+\]
+Intersecting these ten intervals with $[0,30)$ gives the following
+complete list of nonempty cases. The two digit strings are read from
+index zero to index four.
+\begin{center}
+\begin{tabular}{ccrc}
+\toprule
+Labels $p$ & Windings $w$ & Admissible $b$ & $D$\\
+\midrule
+\texttt{00000} & \texttt{00000} & $[0,5/2)$ & 0\\
+\texttt{00000} & \texttt{01234} & $(55/2,30)$ & 0\\
+\texttt{00011} & \texttt{01223} & $(25,26)$ & 1\\
+\texttt{01010} & \texttt{00112} & $(38/3,52/3)$ & 0\\
+\texttt{10101} & \texttt{01122} & $(13,17)$ & 0\\
+\texttt{11000} & \texttt{00111} & $(4,5)$ & 1\\
+\texttt{11111} & \texttt{00000} & $[0,2)$ & 0\\
+\texttt{11111} & \texttt{01234} & $(28,30)$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \code{check\_five.py} reproduces the table using
+rational endpoints. It loops over all $2^5$ label strings and $2^4$
+increment strings. For each pair it initializes the bounds to $0,30$,
+raises the lower bound and lowers the upper bound using the ten
+inequalities, and keeps the row precisely when the resulting lower
+bound is strictly smaller. A zero step is possible in the two constant
+rows shown with a closed left endpoint.
+Finally
+\[
+ 30y(x_i)=2a+2ib-30(2w_i+p_i).
+\]
+The sequence $2w_i+p_i$ is linear in all six rows with $D=0$.
+In the two remaining rows linearity fails and $D=1$.
+\end{proof}
+
+\section{From prefixes to ordinary progressions}
+For $q=15s$ let $\mathcal A$ consist of the integers $0\le x<q^d$
+whose $d$ base-$q$ digits belong to
+\[
+ \mathcal D=[2s,7s)\cap\Z\ \cup\ [11s,15s)\cap\Z .
+\]
+Thus $|\mathcal A|=(9s)^d$. For $0\le j<d$ define
+\[
+ P_j(x)=\frac{x\bmod q^{j+1}}{q^{j+1}},\qquad
+ W(x)=\sum_{j=0}^{d-1}p(P_j(x)),\qquad
+ V_j(x)=\left\lfloor\frac{2x}{q^j}\right\rfloor\bmod q .
+\]
+Let $V(x)$ be the vector of these $d$ digits. If the $j$-th digit
+of $x$ is $a_j$, then $P_j(x)\in[a_j/q,(a_j+1)/q)$. Every such
+cell with $a_j\in\mathcal D$ lies in $X$. In particular the weight
+$W$ is the number of digits in the high band.
+
+\begin{lemma}\label{lem:prefix}
+The map $V$ is injective on $\mathcal A$. If $x_0,\ldots,x_4$ is an
+integer arithmetic progression in $\mathcal A$ with common weight,
+then $V_j(x_i)$ is linear in $i$ for every $j$.
+\end{lemma}
+\begin{proof}
+The vector $V(x)$ determines $2x\bmod q^d$. Since $q$ is odd, it also
+determines $x$ in $[0,q^d)$. For each fixed $j$ the sequence
+$P_j(x_i)$ is a progression on the circle. By Lemma~\ref{lem:local}
+the excess $D_j$ of its labels is nonnegative, and
+\[
+ \sum_{j=0}^{d-1}D_j=W(x_0)+W(x_4)-2W(x_2)=0 .
+\]
+Hence each $D_j=0$. It follows that
+\[
+ R_{j+1}(x_i)=2x_i\bmod q^{j+1}=q^{j+1}y(P_j(x_i))
+\]
+is linear in $i$. Setting $R_0=0$ we have the integer identity
+\[
+  R_{j+1}(x)-R_j(x)=q^j V_j(x).
+\]
+Subtracting consecutive linear sequences proves the assertion.
+\end{proof}
+
+Testing the entire low prefix is essential to this proof. An individual
+higher digit of an integer progression can receive a carry from lower
+digits. Reduction modulo a power of $q$ always preserves the progression
+in the residue group, so the sign test is available at every level
+before one subtracts any prefixes.
+
+\section{The auxiliary family and the counting argument}
+Write $\mathcal U$ for the set of $t$-tuples $u$ of integers with
+$0\le u_j<m/4$ and $Y(u)=\sum_{j=0}^{t-1}u_jm^j$. There are
+$\lceil m/4\rceil^t$ such tuples. Base-$m$ expansion makes $Y$
+injective with image in $[0,m^t)$.
+
+\begin{lemma}\label{lem:quad}
+Suppose $u^{(0)},\ldots,u^{(4)}$ belong to $\mathcal U$ and have
+equal energy. If $Y(u^{(i)})$ is quadratic in $i$, all five vectors
+are equal.
+\end{lemma}
+\begin{proof}
+Each third difference of the lowest digits is zero modulo $m$.
+The coefficients $-1,3,-3,1$ have positive and absolute negative
+sums both equal to four. Since each digit lies in $[0,m/4)$, the
+third difference has absolute value less than $m$ and must vanish.
+Subtract the lowest digit from each numeral and divide by $m$.
+Repeating the argument shows that every coordinate sequence is
+quadratic over the integers.
+
+For a quadratic sequence $v_i$, direct expansion gives
+$\dd^4(v^2)_0=6(\dd^2v_0)^2$.
+Summing over the coordinates and using constant energy forces
+all second differences to vanish. For a linear sequence $v_i$ we
+similarly have $\dd^2(v^2)_0=2(\dd v_0)^2$.
+A second application of constant energy proves constancy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Give every pair $(x,u)\in\mathcal A\times\mathcal U$ the triple
+\[
+  \bigl(W(x),\ \E(u),\ \E(V(x))-Y(u)+m^t\bigr).
+\]
+The entries are nonnegative integers bounded above by $d$, $tm^2$
+and $dq^2+m^t$, respectively. Within a fixed triple, $x$ determines
+$Y(u)$ and hence $u$.
+
+Suppose five first coordinates of pairs with the same triple form
+a progression. By Lemma~\ref{lem:prefix} the digit vectors $V(x_i)$
+are linear in $i$. Thus their energies are quadratic. The common
+third entry makes $Y(u^{(i)})$ quadratic as well. The common second
+entry and Lemma~\ref{lem:quad} now force all the $u^{(i)}$ to coincide.
+It follows that the energies of $V(x_i)$ are constant. The linear
+square identity in the proof of Lemma~\ref{lem:quad} gives constant
+vectors $V(x_i)$, and injectivity gives constant integers $x_i$.
+
+The first coordinates belonging to a fixed triple therefore form
+a progression-free subset of $[0,N)$, since $q^d\le N$.
+Each triple accounts for at most $r_5(N)$ pairs. Multiplying by
+the number of possible triples proves~\eqref{eq:finite}.
+\end{proof}
+
+\section{Optimization}
+\begin{proof}[Proof of Theorem~\ref{thm:asymptotic}]
+Let $a=\lgTwo(5/3)$ and choose $d$ to be the nearest integer to
+$d_*=2a^{-2/3}L^{1/3}$. Let $q$ be the largest integer congruent to
+$15$ modulo $30$ with $q\le N^{1/d}$. These parameters exist for all
+sufficiently large $N$. In particular, $s=q/15$ is odd. Since the
+rounding error in $q$ is less than $30$ and $N^{1/d}$ grows faster
+than $d$, one has $q^d/N=1-o(1)$.
+
+Set $M=dq^2$, $H=\lgTwo M$ and take $t$ to be the nearest integer
+to $\sqrt H$. Let $m=\lfloor M^{1/t}\rfloor$. Again
+$m^t/M=1-o(1)$, since $t/M^{1/t}\to0$. In particular $m\ge2$
+eventually. Equation~\eqref{eq:finite} and $\lceil m/4\rceil\ge m/4$
+give, with an absolute implied constant,
+\[
+ \frac{r_5(N)}{N}\ \gg\
+ \frac{2^{-ad-2t-2\lgTwo m}}{(d+1)(t+1)} .
+\]
+Indeed $dq^2+m^t+1\le 3M$ and $tm^2+1\le(t+1)m^2$.
+The exponent satisfies
+\[
+  2t+2\lgTwo m\le 2t+\frac{2H}{t}
+    =4\sqrt H + \frac{2(t-\sqrt H)^2}{t}.
+\]
+Since $H=2L/d+\lgTwo d+o(1)$ and $d\asymp L^{1/3}$, we have
+$\sqrt H=\sqrt{2L/d}+o(1)$ and $t\asymp L^{1/3}$.
+The function $f(v)=av+4\sqrt{2L/v}$ has its minimum at $d_*$,
+where $f(d_*)=6a^{1/3}L^{1/3}$. Its derivative is bounded for
+$|v-d_*|\le1$, so $f(d)=f(d_*)+O(1)$. The remaining denominator
+is $O(L^{2/3})$, as required.
+\end{proof}
+\paragraph{A concentration refinement.}
+In the counting proof, choose an outer and inner word independently
+and uniformly. The outer weight is a sum of $d$ independent zero-one
+variables, with variance at most $d$. The inner energy is a sum of $t$
+independent variables in $[0,m^2]$, with variance at most $tm^4$.
+Chebyshev's inequality retains at least three quarters of each family
+within $2\sqrt d$ and $2m^2\sqrt t$ of the respective means.
+These restrictions leave at least $9/16$ of all pairs and at most
+$(4\sqrt d+1)(4m^2\sqrt t+1)$ possible first two entries.
+The third entry has the same range as before. Consequently the
+factor $L^{-2/3}$ in Theorem~\ref{thm:asymptotic} can be replaced by
+$L^{-1/3}$ with a possibly different absolute constant. This refinement
+is a separate paper argument.
+
+\section{Scope of the two-interval method}
+Here is a computer-assisted check on the choice of bands. Consider
+the stronger abstract requirement that for any finite matrix of
+independent circle progressions, one progression per row, equal label
+sums in the five columns force every doubled row to lift. Allow one
+half-open interval per half-circle and the labels $p$ above.
+In this model the maximum measure is $3/5$.
+
+To see the criterion for the upper bound, assume measure above $1/2$.
+The two images under doubling overlap, so both alternating label rows
+occur at step $1/2$. Every row that lifts has cost zero, since the
+integer parts of an unwrapped doubled progression are then affine,
+giving labels of period dividing two. If a nonlifting row has zero cost,
+or two nonlifting rows have opposite costs, form a nonempty collection
+of nonlifting rows of total cost zero by integral repetitions.
+Adjoin the reversal of every row. The even columns now have equal sums
+and so do the odd columns. Repeating the appropriate alternating row
+equalizes all five columns, a contradiction. Thus every nonlifting row
+must have the same strict cost sign. This also suffices.
+
+In coordinates $2x$ modulo two, subtract the smaller left offset in
+the two unit cells, then interchange the cells if needed. The bands
+take the form $[0,x)$ and $[2-y,1+z)$ with $0\le x,y,z\le1$ and
+$y+z\ge1$. The measure is $(x+y+z-1)/2$. For each sign, enumerate
+the mixed zero-one increment paths of the unwrapped integer parts
+$h_i$ starting at $0$ or $1$. Reversal allows steps in $[0,1]$.
+For each path with the wrong sign or zero cost use the interval test of
+Lemma~\ref{lem:local} with
+$A_i=h_i+(h_i\bmod2)(1-y)$ and
+$B_i=h_i+(1-h_i\bmod2)x+(h_i\bmod2)z$, where the latter coefficient
+of $x$ means $1-(h_i\bmod2)$.
+Infeasibility is a disjunction of closed linear inequalities obtained
+by comparing every lower endpoint with every upper endpoint.
+The exact checker \code{optimal\_five.py} maximizes $x+y+z$ over the
+current polytope by enumerating triples of bounding planes. If the
+maximum exceeds $11/5$, a failed disjunction at that vertex supplies
+the branches, one for each alternative. Each child enforces that
+disjunction throughout. All branches close in 205 and 410 nodes for
+the two signs. Lemma~\ref{lem:local} gives attainment. This calculation
+does not bound arbitrary alphabets or tests restricted to correlated
+prefixes of integers.
+
+\section{Formal verification in Lean 4}
+The file \code{Bound.lean} proves \code{Five.five\_bound}, the exact
+inequality~\eqref{eq:finite}. Its division $(m+3)/4$ is division
+of natural numbers, hence equals $\lceil m/4\rceil$. The target
+\code{Interval.r 5 N} from \code{Extremal.lean} is the maximum
+population of a Boolean word on $[0,N)$ with no progression of
+length five and positive step. The proof has no extremal or
+asymptotic assumption.
+
+\begin{itemize}
+\item \code{Five.localLift} proves the signed inequality and
+the implication at equality for integer residues of any positive
+modulus. The proof bounds the three modular second differences and
+uses integer linear arithmetic. It is independent of the table.
+\code{Five.prefixAP} and \code{Five.digitAP} implement the common
+weight argument and the subtraction of consecutive prefixes.
+\item \code{Five.outer} in \code{Outer.lean} injects $(9s)^d$ indices
+into the union of the permitted weight classes.
+\code{Five.inner} in \code{Inner.lean} supplies the auxiliary numerals.
+\code{Five.noFive} in \code{FiveTransfer.lean} verifies exclusion
+for every fixed weight, energy and translation.
+\item \code{Packing.lean} provides the counting lemmas.
+\code{Bound.lean} assigns to each pair its three entries together
+with the rank of its first coordinate within the associated set.
+The rank is strictly less than \code{Interval.r 5 N}.
+This injective encoding implements the counting step.
+\end{itemize}
+
+The development uses the Lean 4.35.0 standard library.
+The axiom report for \code{Five.five\_bound} lists
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The projection table, optimization, concentration refinement and
+restricted optimality computation lie outside that formal statement.
+As a separate check, \code{check\_five.py} found 501 positive-step
+progressions of common weight for $(q,d)=(15,3)$ and 3960 for
+$(45,2)$. Each of these progressions satisfied the digit conclusion
+of Lemma~\ref{lem:prefix}.
+
+\paragraph{Acknowledgments.}
+This research draft was developed with OpenAI Codex agents assisting
+in the search, mathematical arguments, formalization, independent
+checks and preparation of the manuscript. Independent expert review
+is pending.
+
+\begin{thebibliography}{9}
+\bibitem{rankin} R. A. Rankin,
+Sets of integers containing not more than a given number of terms
+in arithmetical progression,
+\emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{65} (1961), 332--344.
+\bibitem{ob} K. O'Bryant,
+Sets of integers that do not contain long arithmetic progressions,
+\emph{Electron. J. Combin.} \textbf{18} (2011), P59,
+\href{https://arxiv.org/abs/0811.3057v3}{arXiv:0811.3057v3}.
+\bibitem{hunter} Z. Hunter, New lower bounds for $r_3(N)$,
+\href{https://arxiv.org/abs/2401.16106v3}{arXiv:2401.16106v3}
+(2024), \S5.2.
+\bibitem{p11} A. S. Donahue,
+Digit lifts for long progression-free sets,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/67c2af88159e6f832abea4c5171dfdab79c2d6e4/lab/p11_staircase/paper.pdf}{Erd\H{o}s 142 Atlas, P11 research draft}
+(11 December 2026).
+\bibitem{erdos} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\end{thebibliography}
+\end{document}
