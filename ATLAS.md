@@ -1,6 +1,8 @@
 # ERDŐS #142 — THE JOINT FIXED POINT
 ### Atlas v2: three renormalization flows, the defect exponent, and the 2026 correction
 
+**12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.
+
 **Repeated squaring · 12 December 2026 · proof-checked.** Sampling the normalized three-term logarithmic deficit at $N=2^{b2^j}$ retains at least 0.7507322285142 of its global limsup for each positive integer $b$. The exact factor is sharp for nonnegative nondecreasing subadditive sequences. The sign of the limsup and the asymptotic formula remain open. [Paper](lab/dyadic_sampling/Sampling.pdf) · [Standalone Lean proof](lab/dyadic_sampling/Sampling.lean) · [Replay](lab/dyadic_sampling/README.md) · [Roadmap update](lab/dyadic_sampling/roadmap-update.md)
 
 **Arithmetic partitions · 12 December 2026.** A [Lean-checked theorem](lab/partition_law/README.md) bounds how often extremal sets can concentrate on short arithmetic progressions. Each scale can use a different set and partition. The [paper](lab/partition_law/paper.pdf) derives the average bound and explains why individual exceptional lengths remain possible. Erdős #142 remains open.
@@ -151,6 +153,15 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 - The sixth-root scale is unresolved here for 4 ≤ k ≤ 64. It is impossible for k ≥ 65 by the Rankin construction, even allowing the log-log loss. See [P9](lab/p9/HigherLengths.md).
 
 [Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
+
+### Reducible sets on the two-dimensional torus
+
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Zenodo](https://doi.org/10.5281/zenodo.25120734) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+
+[Elsholtz and Roth, §7](https://arxiv.org/pdf/2611.40206v1#page=26) ask for the greatest possible area and give an upper bound of $2/5$. A translate of the 21-torsion grid has nine fibres indexed by the affine plane of order three. If a fibre has 19 points, the other eight form four pairs of total size at most 36 each. Without a full fibre the total is at most 162. Averaging the resulting bound over all translates gives the stated area estimate.
+
+The [rigidity proof](lab/torus7/Rigidity.lean) assumes the finite size restrictions. At 163 there is either one full fibre with eight of size 18, or two full fibres and a collinear fibre of size 17 with the other six of size 18. Both patterns require a line of sizes $(19,18,18)$. Ruling out that line would imply $v_2\le162/441$. The exact area and the asymptotic equivalent of $r_3(N)$ remain open here.
+
 
 ---
 

@@ -2877,6 +2877,20 @@ add("L436F2", "concern", "Formalization",
     "Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then.", "accepted", "verified")
 
 # December 11, 2026. Codex research lane on the Opus dossier's SP-42.
+# Three fibres in the 21-torsion grid, 12 December 2026.
+add("R7F1", "gap", "Everything",
+    "The maximum size of a reducible subset of the affine plane of order seven is 19. Lean uses compiled LRAT.",
+    "lab/torus7/Main.lean R7.maximumCardinality and lab/torus7/checks.txt. Elsholtz and Roth arXiv:2611.40206v1 §7. Priority unverified.",
+    "Audit the compiler dependency and compare the separate enumeration.", "fixed", "proof-checked")
+add("R7F2", "gap", "Everything",
+    "No reducible set on F7² × F3 has fibre sizes 18, 19, 19. A projection to the larger fibres fails within ten steps.",
+    "lab/torus7/Strong.md and lab/torus7/Projection.md. Two exhaustive C++ calculations, with a Lean proof of the pool invariant.",
+    "Test the profile 19, 18, 18 and formalize the concrete enumeration.", "fixed", "computer-assisted")
+add("R7F3", "gap", "Everything",
+    "The 21-grid admits at most 163 points and v₂ ≤ 163/441 by translation averaging. Only two fibre size profiles remain at 163.",
+    "R7F1 and R7F2. lab/torus7/Torus.tex and lab/torus7/Rigidity.lean. Elsholtz and Roth arXiv:2611.40206v1 Proposition 7.5(b).",
+    "Decide whether either profile can occur. The exact area remains open.", "fixed", "derived")
+
 # Roadmap 24, 11 December 2026. Keep prior seat records as historical evidence.
 add("P9F1", "error", "Everything",
     "S09 v3 Theorem 4.9 fails literally for the singleton shift on Z/3. Use the difference distribution in the proof.",
@@ -3100,6 +3114,23 @@ add("SP35F2", "problem", "Anything",
     "For one fixed k from 3 through 4096 the gap between the adjacent maxima diverges through all lengths. Lean checks the deduction with both external estimates explicit.",
     "lab/adjacent_persistence/Consequence.lean, Adjacent.sp35. Kelley and Meka, arXiv 2302.05537. O’Bryant, arXiv 0811.3057, Corollary 1.",
     "Identify an explicit adjacent pair with full divergence.", "accepted", "derived")
+
+add("TRI142F1", "gap", "Everything",
+    "Vanishing doubling loss is equivalent to asymptotic optimality of the triangular baseline. The finite inverse tests m consecutive pairs in [n,2n].",
+    "lab/triangle_criterion/Triangle.lean, finiteRectConverse and criterion, Rectangle.lean, nearRectCriterion, priority: unverified",
+    "Control the triangular excess at every sufficiently large length.", "fixed", "proof-checked")
+add("TRI142F2", "gap", "Everything",
+    "Triangular excess is bounded by the sum of the subadditivity gaps over interval splits. Its weighted partial sums have an explicit remainder.",
+    "lab/triangle_criterion/Budget.lean, exactBudget, budget and meanCriterion. Scalar background in Karamata's theorem, priority: unverified",
+    "Investigate whether additional arithmetic constraints exclude isolated losses.", "fixed", "proof-checked")
+add("TRI142F3", "gap", "Everything",
+    "The independent-row rectangle test is equivalent to the conjunction of interval doubling and sharp all-length counting.",
+    "lab/triangle_criterion/Board.lean, boardCriterion and Count.lean, pow_rank, priority: unverified",
+    "The joint asymptotic test itself is open.", "fixed", "proof-checked")
+add("TRI142F4", "blindspot", "Everything",
+    "At k=3 and n=9 every triangular maximizer has four points and score 52. Five-point maximizers attain at most 47.",
+    "lab/triangle_criterion/Nine.lean, Nine.separation, priority: unverified",
+    "Determine whether restricting to largest sets changes the asymptotic criterion.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

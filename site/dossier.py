@@ -688,6 +688,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="adjacent-coefficients">How fast do counts change when one point is added?</h3>
 <p><b>Angle 22 · unrefereed.</b> Fix a progression length of at least three. Write r for the largest legal size and t<sub>k</sub> for the number of legal k-sets. The mean number of ways to add a point is (k + 1)t<sub>k+1</sub>/t<sub>k</sub>. In the interior of the row it is r − k up to a sublinear additive error, outside a set of lengths of logarithmic density zero.</p>
 <p>The paper localizes every mode near r/2 and proves strict log-concavity at sufficiently large strides. The signs at stride one and universal unimodality remain unresolved. Lean checks the finite lower bound for triples, two upper estimates and the implication from separated ratios. The asymptotic argument is paper-only. %s · %s · %s</p>
+<h3 id="torus7">A three-fibre obstruction on the two-torus</h3>
+<p>The maximum on the 7-grid is 19 by a compiler-backed Lean proof. Two exhaustive C++ searches exclude the sizes 18, 19, 19. The resulting area bound is 163/441 by translation averaging. The exact area remains open. %s · %s · %s</p>
 <h3 id="p9">A numerical three-term upper bound</h3>
 <p>The P9 draft gives the coefficient 2<sup>−22</sup> for n ≥ 16 at Raghavan’s scale. The sixth-root exponent stays the same. The analytic argument is paper-only. Lean checks a counterexample to the literal smoothing statement in v3, Theorem 4.9, and selected arithmetic in the proposed repair. The Rankin construction excludes this scale for k ≥ 65. %s · %s · %s</p>
 <h3 id="sharp-avoidance">How much do intersecting progressions add?</h3>
@@ -713,6 +715,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lab/adjacent_coefficients/Bulk.pdf", "Coefficient paper"),
        src("lab/adjacent_coefficients/README.md", "Proof scope and replay"),
        src("lab/adjacent_coefficients/verification.json", "Lean verification"),
+       src("lab/torus7/Torus.pdf", "Torus preprint"),
+       src("lab/torus7/README.md", "Evidence and replay"),
+       src("lab/torus7/Roadmap.md", "Roadmap audit"),
        src("lab/p9/P9.pdf", "P9 paper"),
        src("lab/p9/README.md", "Proof scope and replay"),
        src("lab/p9/HigherLengths.md", "Higher lengths"),

@@ -1,0 +1,425 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\setlength{\emergencystretch}{3em}
+\title[Reducible sets on the two-torus]{A three-fibre obstruction for reducible sets on the two-dimensional torus}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Research for the Erd\H{o}s \#142 Atlas with OpenAI Codex assistance in
+proof search, programming, formalization and manuscript preparation.
+Unrefereed research manuscript.
+\href{https://doi.org/10.5281/zenodo.25120734}{doi:10.5281/zenodo.25120734}.}
+\date{12 December 2026}
+\subjclass[2020]{11B25, 11B30, 05D05, 05B25}
+\keywords{Three-term arithmetic progressions, reducible sets, finite affine planes, computer-assisted proof}
+\begin{document}
+\begin{abstract}
+Elsholtz and Roth asked for the greatest possible area of a measurable
+non-mid-point reducible subset of the two-dimensional torus, with
+upper bound $2/5$. We obtain $163/441$ by a finite computation.
+First, a reducible subset of $\F_7^2$ has size at most $19$, with equality
+in $89$ affine orbits. The critical restriction is that three fibres over
+an affine line in $\F_3^2$ cannot have sizes $18,19,19$ or larger. A full fibre in a
+$21$-torsion grid therefore bounds its eight companions in pairs. We give
+replayable evidence for the finite exclusions and distinguish the Lean
+calculation from the larger orbit search.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A construction of large subsets of integers with no three-term
+arithmetic progression can start with a region of a torus
+\cite{EHPS,ER}. Its volume and the additional hypotheses for passing
+to the integers play different roles. We study a restriction on volume
+itself. In the notation of \cite[Section 7]{ER}, let $v_2$ be the
+supremum of the normalized areas of measurable reducible subsets of
+$\T^2=(\mathbb R/\Z)^2$. Write $M(m,d)$ for the maximum size of a
+reducible subset of $(\Z/m\Z)^d$.
+
+\begin{theorem}\label{main}
+The following bounds hold, with the finite exclusions established by computation.
+\[
+ M(7,2)=19,\qquad M(21,2)\le163,\qquad
+ v_2\le\frac{163}{441}=0.3696145124\ldots .
+\]
+\end{theorem}
+
+For comparison, Elsholtz and Roth \cite[Propositions 7.2, 7.5 and
+open question (4)]{ER} obtain $2/5$ from $M(5,2)=10$ and report a
+lower bound above $0.2943$. The $7$-grid alone yields $19/49$.
+The extra gain of $8/441$ comes from interactions among its translates.
+The theorem also bounds regions carrying the potentials of \cite{ER},
+by their implication of reducibility. It leaves open the optimal area,
+the growth in high dimension and the asymptotic equivalent for
+$r_k(N)$ asked for in Erd\H{o}s problem \#142 \cite{E142}.
+
+\section{Preliminaries and the seven-point lines}
+A point $p$ of a subset $S$ of an abelian group is \emph{free} in $S$
+if $x,y\in S$ and $x+y=2p$ imply $x=y$. A set is \emph{reducible}
+when every nonempty finite subset has a free point. On finite sets
+this is equivalent to an ordering in which each point is free in
+its remaining suffix. In one direction choose free points successively.
+Conversely, the first point of any nonempty subset in such an ordering
+is free there. This also proves that removing the entire current set
+of free points at once is a valid test. A nonempty fixed point of this
+deletion process is an obstruction.
+
+Throughout let $H=\F_7^2$, with points $(x,y)$ indexed by $x+7y$
+using least nonnegative representatives. Every line in $H$ contains
+at most four members of a reducible set. Indeed, reflect the trace
+in one of its free points. The remaining six sites form three pairs,
+each contributing at most one member. This is the line case of
+\cite[Proposition 7.1]{ER}. Affine bijections preserve the midpoint
+equation, so the first two deletions can be fixed at $(0,0)$ and
+$(1,0)$ in this order.
+
+\begin{lemma}\label{collinear}
+If the first three deletions are collinear, the set has size at most $19$.
+\end{lemma}
+\begin{proof}
+Write $(c,0)$ for the third point, $c\ne0,1$. For $j=1,2,3$ let
+$X,Y$ be the sets of first coordinates in rows $j,-j$. The three
+deletions imply $(X+Y)\cap\{0,2,2c\}=\varnothing$, since neither
+of these rows has yet lost a point. If both are nonempty,
+Cauchy--Davenport gives $\min(7,|X|+|Y|-1)\le4$. If either is empty
+the line bound suffices. Thus each pair contributes at most five
+points. Adding the first row gives $4+3\cdot5=19$.
+The finite inequality also has a direct Lean check on seven-bit rows.
+\end{proof}
+
+\section{Formal proof of the seven-grid maximum}
+In the other case we may take the first three points to be
+$p_0=(0,0),p_1=(1,0),p_2=(0,1)$ by using the two differences from
+$p_0$ as a basis. Introduce a Boolean variable $b_u$ for each point.
+Impose the following necessary conditions.
+\begin{enumerate}
+\item Each anchor is selected. For $i=0,1,2$, forbid every pair of
+distinct selected endpoints summing to $2p_i$ unless an endpoint
+is among $p_0,\ldots,p_{i-1}$. This gives $24+23+22=69$ pairs.
+\item Each of the seven horizontal lines and the $49$ lines $x+ky=c$
+has at most four selected sites.
+\item The total selected is at least $20$.
+\end{enumerate}
+Two obstructions suffice to close the calculation. The following
+table gives the indices of their points. Each row represents a
+separate set of $17$ indices.
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrrr}
+ C_1&2&3&9&11&13&14&16&21&23&25&27&36&38&39&41&46&48\\
+ C_2&2&3&12&14&15&16&17&21&26&29&31&33&34&43&45&47&48
+\end{array}
+\]
+Each member is a midpoint of two distinct members in its own row.
+The accompanying proof supplies the endpoint witnesses. Therefore
+add the two clauses $\neg\bigwedge_{u\in C_i} b_u$.
+The resulting conjunction is unsatisfiable. The Boolean calculation
+works directly with the threshold $20$ and six-bit sums, whose
+largest possible value is $49$. An independent enumeration using
+only the first two anchors to start is described below.
+
+For the converse bound, a deletion order is given here in coordinates.
+\begin{align*}
+ &(0,0),(1,0),(4,3),(0,6),(1,6),(2,6),(3,5),\\
+ &(3,2),(5,5),(3,6),(2,3),(0,5),(2,5),\\
+ &(3,0),(1,4),(2,4),(1,2),(4,4),(6,4).
+\end{align*}
+Checking every pair in every suffix proves the lower bound.
+
+\section{The extremal family}
+Let $\mathcal F$ be the family of all reducible $19$-subsets of $H$.
+We need the entire family, since a single representative cannot
+account for the relative position of two fibres.
+
+\begin{proposition}[Computer-assisted]\label{orbit}
+There are $8\,742\,384$ members of $\mathcal F$, comprising $89$
+affine orbits. Exactly $88$ orbits have size $98\,784$ and one
+has size $49\,392$.
+\end{proposition}
+\begin{proof}
+For the first row enumerate masks containing both normalized anchors.
+Check that the first anchor is free in that row and the second is
+free in the row \emph{after} removing the first. For each opposing
+row pair enumerate masks $X,Y$ of size at most four subject to
+$Y\cap((-X)\cup(2-X))=\varnothing$. The numbers of ordered pairs
+by combined size from zero to six are
+\[
+ 1,\ 14,\ 77,\ 210,\ 294,\ 154,\ 21.
+\]
+Larger sizes do not occur. Combine the three pairs and the first
+row subject to the target size. Check the $49$ remaining line bounds
+then peel after removing the two anchors. These steps give the counts
+in Table~\ref{tab:seven}. Any larger reducible set would have a
+reducible $20$-subset.
+\begin{table}[ht]
+\centering
+\caption{Two prescribed deletions in $H$. Counts are of sets.}
+\label{tab:seven}
+\begin{tabular}{rrrr}
+\toprule
+Size & Row candidates & All line bounds & Reducible\\
+\midrule
+20 & $6\,473\,439$ & 476 & 0\\
+19 & $36\,640\,632$ & $148\,960$ & $5\,460$\\
+\bottomrule
+\end{tabular}
+\end{table}
+For each remaining normalized set, apply all $49\cdot48\cdot42$
+affine bijections and remove already covered normalized sets.
+Sort and deduplicate each orbit, then check pairwise disjointness
+by sorting the combined list. The orbit sizes are as stated.
+Of the $89$ representatives, $69$ have one free point and $20$
+have two. Each site is free in exactly $217\,728$ members of
+$\mathcal F$. The program checks these incidences as well.
+\end{proof}
+
+\section{The three-fibre obstruction}
+\begin{lemma}[Computer-assisted]\label{three}
+A reducible subset of $H\times\F_3$ cannot have three fibres of
+cardinality $19$.
+\end{lemma}
+\begin{proof}
+Name the three fibres $A,B,C$ in order of first deletion. Every
+permutation of $\F_3$ is affine. A common affine change in $H$
+takes $B$ to one of the representatives from Proposition~\ref{orbit}.
+For each such $B$ and each $C\in\mathcal F$ form
+\[
+  G(B,C)=H\setminus\{(b+c)/2:b\in B,\ c\in C\}.
+\]
+A site $u$ is in $G(B,C)$ exactly when $(2u-B)\cap C$ is empty.
+Among $89\cdot8\,742\,384$ pairs the computation finds $778\,069\,726$
+empty gap sets and $2\,450$ singletons. These counts exhaust the pairs.
+
+While $B,C$ are intact, every point removed from $A$ belongs to this
+gap set, since the other two labels have midpoint the remaining label.
+Thus $G=\{g\}$ and exactly $g$ is removed from $A$ before the first
+deletion $b$ in $B$. The point $g$ must be free in $A$, and $b$
+must be free in $B$. Also
+\[
+ A\cap B\cap C=\varnothing,\qquad
+ (A\setminus\{g\})\cap(2b-C)=\varnothing.
+\]
+A common point would give a vertical three-element obstruction.
+The second condition excludes a cross-fibre pair with midpoint $b$.
+
+Loop over free choices of $b$, reject $g\in B\cap C$, and use the
+incidence lists to visit each $A$ having free $g$. Of $682\,795\,008$
+visits with multiplicity, only $227$ pass both intersection tests.
+To test any remaining triple replace $A$ by
+\[
+ A\cap\big(\{(a+a')/2:a,a'\in A,\ a\ne a'\}\ \cup\ (B+C)/2\big)
+\]
+and simultaneously replace $B,C$ by the cyclic formulas. These are
+exactly the sites with a midpoint witness. In all $227$ cases a
+nonempty fixed point is reached. This proves the exclusion.
+\end{proof}
+
+\section{Allowing one smaller fibre}
+\begin{lemma}[Computer-assisted]\label{strong}
+Every reducible subset of $H\times\F_3$ has at most $55$ points.
+\end{lemma}
+\begin{proof}
+A total of at least $56$ would contain a reducible subset of profile
+$(18,19,19)$ by the single-fibre bound. Let $A$ denote the fibre of
+size $18$. Of the two larger fibres let $B$ be the first to lose a
+point and let $C$ be the other. We search over every representative
+$B$, every $C\in\mathcal F$ and every internally free first point
+$i\in B$. The argument of Lemma~\ref{three} still gives
+$|G(B,C)|\le1$. Hence at most one point of $A$ precedes $i$.
+
+Write $R_p(X)=2p-X$,
+$U=H\setminus(B\cap C)$ and $V=U\setminus R_i(C)$.
+No point of $A$ can be outside $U$ by the vertical obstruction.
+If $i$ is first overall, all $18$ sites of $A$ belong to $V$.
+Otherwise a single $g\in G(B,C)\cap U$ goes first. The other $17$
+sites must lie in $V\setminus\{g\}$, choosing at most one from each
+pair reflected in $g$.
+
+The program maintains a tuple $(a,b,c,u,n)$. Here $a$ is the set
+already deleted from $A$, $b,c$ are the surviving parts of the
+large fibres, and the unknown $n=18-|a|$ remaining sites from $A$
+must lie in the pool $u$. The two initial cases above have
+$b=B\setminus\{i\}$ and $c=C$. We branch on the next deletion.
+\begin{enumerate}
+\item For each internally free $x\in b$, remove $x$ from $b$ and
+$R_x(c)$ from the pool. If fewer than $n$ sites remain, discard the
+branch. Repeat with $b,c$ interchanged as separate alternatives.
+\item A deletion from the unknown fibre must be some
+$g\in u\cap G(b,c)$. Put
+\[
+ w=u\setminus\big(\{g\}\cup\{2p-g:p\in a\}\big).
+\]
+When the earlier $p$ was deleted, both $g$ and any remaining
+site were present, which explains the second exclusion. The
+reflection in $g$ has no fixed point in $w$. Discard the branch if
+\[
+ |w|-\tfrac12|w\cap R_g(w)|<n-1.
+\]
+Otherwise continue with $(a\cup\{g\},b,c,w,n-1)$.
+\end{enumerate}
+At depth at least six with $|u|\le n+3$, or at depth eighteen,
+replace branching by exhaustive testing of all $n$-subsets $T$
+of $u$. Recompute simultaneous peeling from the original triple
+$(a\cup T,B,C)$. Any feasible order has a branch at every step
+until this final test. The pruning uses only necessary conditions,
+so admitting spurious prefixes cannot remove a solution.
+The run reaches depth seven and performs $153\,963$ full tests,
+including multiplicities. None empties.
+\end{proof}
+
+\section{A second exclusion using only two deletion orders}
+Here is a shorter verification of Lemma~\ref{strong}. It does not
+require the gap bound, and never enumerates the smaller fibre.
+Project a putative deletion order onto its $38$ deletions in the
+two large fibres $B,C$, exchanging the labels to begin in $B$.
+Write $b,c$ for their residual sets just before a projected deletion.
+Initialize a pool $P=H\setminus(B\cap C)$, this time for the
+\emph{entire original} set $A$. For a deletion $x$ from $b$,
+require internal freedom of $x$ there and update
+\[
+ P\gets P\cap\big(G(b,c)\cup(H\setminus R_x(c))\big)
+\]
+before deleting $x$. Use the symmetric update for $c$.
+
+Indeed, let $a\in A$. If $a$ was deleted earlier, then at its
+deletion the two opposite fibres contained $b,c$. Its freedom then
+forces $a\in G(b,c)$. If it is still present, it cannot lie in
+$R_x(c)$, by the freedom of $x$. This proves $A\subseteq P$
+inductively. A path can be discarded as soon as $|P|<18$.
+
+The standalone program \texttt{Projection.cpp} reconstructs both
+censuses without reading the output of either earlier search. It
+computes midpoints by parity after reduction and tests internal
+freedom by intersecting with a reflection. There are
+$(69+2\cdot20)\cdot8\,742\,384=952\,919\,856$ initial choices of
+representative, first site and opposite fibre. Table~\ref{tab:project}
+records the number of surviving paths, with multiplicities. No path
+reaches ten deletions, whereas a valid order requires $38$.
+\begin{table}[ht]
+\centering
+\caption{Surviving prefixes of the projected order.}
+\label{tab:project}
+\begin{tabular}{rrrr}
+\toprule
+Depth & Paths & Depth & Paths\\
+\midrule
+1 & $952\,852\,480$ & 6 & 885\\
+2 & $561\,378\,987$ & 7 & 222\\
+3 & $6\,003\,312$ & 8 & 78\\
+4 & $94\,222$ & 9 & 37\\
+5 & $4\,979$ & 10 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{From fibres to area}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The seven-grid assertion was established above. By the Chinese
+remainder theorem $(\Z/21\Z)^2\simeq H\times\F_3^2$. Each of its
+nine fibres has size at most $19$. The labels of those attaining
+$19$ form a cap by Lemma~\ref{three} applied to each affine line
+in the quotient. Five points with no three collinear would determine
+ten pairs, whereas each of the four directions admits at most two
+disjoint pairs among them. Thus at most four fibres attain $19$,
+giving the preliminary upper bound $9\cdot18+4=166$.
+
+For the stronger conclusion, if no fibre is full the total is at
+most $162$. Otherwise fix a full fibre. The four affine lines through
+its label partition the remaining eight labels into pairs. Each pair
+contributes at most $55-19=36$ by Lemma~\ref{strong}. Thus
+\[
+ M(21,2)\le 19+4\cdot36=163 .
+\]
+
+Finally intersect a measurable reducible region with a Haar-uniform
+translate of the $21$-torsion grid of $\T^2$. Every intersection has
+size at most $163$, and its expectation is $441$ times the area by
+translation invariance. This proves the assertion, in the manner of
+\cite[Proposition 7.5(b)]{ER}.
+\end{proof}
+
+\begin{corollary}[Rigidity at the proposed ceiling]
+If a reducible $21$-grid trace has size $163$, the nine fibre
+sizes, up to relabeling, must be
+\[
+ (19,18,18,18,18,18,18,18,18)
+ \quad\text{or}\quad
+ (19,19,17,18,18,18,18,18,18).
+\]
+In the second case the two full labels and the size-$17$ label
+are collinear. Both cases contain a line of profile $(19,18,18)$.
+\end{corollary}
+\begin{proof}
+Write $n(x)$ for the weight at $x$. At least one label $a$ is full.
+Equality forces $n(x)+n(-a-x)=36$ whenever $x\ne a$.
+If $a$ is the only full label the first profile follows.
+Otherwise take another full label $b$. The third label on their
+line has weight $17$. On the two parallel lines off that line
+the reflections in $a$ and $b$ each replace $n$ by $36-n$.
+Composing them translates by a nonzero vector parallel to $b-a$
+and preserves $n$. Both parallel lines are therefore constant.
+Neither can have weight $19$ throughout by Lemma~\ref{strong}.
+Reflection interchanges the lines, so both weights are $18$.
+A line through $a$ in any other direction now suffices.
+\end{proof}
+
+The first profile meets all the numerical constraints. Its geometric
+realizability is open here. Excluding $(19,18,18)$ would give
+$v_2\le162/441$. Moreover, if the area is within $\epsilon$ of
+$163/441$, at least a fraction $1-441\epsilon$ of translated
+grids attain $163$, by applying Markov's inequality to the
+nonnegative integer deficit. Thus almost every grid would have one
+of these two profiles at equality.
+
+\section{Lean 4 verification architecture and reproducibility}
+The formalization uses Lean 4.35.0 and Mathlib. The files
+\texttt{Plane.lean}, \texttt{Lines.lean} and \texttt{Collinear.lean}
+cover normalization, the line lemma, the explicit witness and the
+collinear case. The noncollinear case combines a Boolean exclusion
+with explicit proofs that every geometric hypothesis implies the
+corresponding constraint. The standard \texttt{bv\_decide} tactic
+uses a compiled LRAT checker and therefore trusts the Lean compiler.
+The axiom report records its generated dependency. The C++20 program
+\texttt{fibres.cpp} instead starts with only two normalized anchors
+and uses no SAT solver or input files. The program
+\texttt{stronger.cpp} includes that census and checks
+Lemma~\ref{strong}. The Lean file \texttt{Quotient.lean} verifies
+the final counting implications with the fibre exclusions as named
+inputs. The files \texttt{Rigidity.lean} and \texttt{Projection.lean}
+verify the profile classification under the same inputs and the
+order projection invariant, respectively. The orbit and three-fibre
+searches are computer-assisted. The grid averaging argument is given
+on paper. No part of this evidence establishes an asymptotic formula
+for $r_k(N)$.
+
+The archived sources include the transcripts and \texttt{replay.py}.
+Run it with \texttt{--cpp} for the three C++ programs and with
+\texttt{--mathlib DIR} for the Lean build against the pinned Mathlib
+checkout. The two three-fibre verifiers differ both in the state
+they maintain and in the tests needed at a terminal node. They
+share the mathematical reduction to affine orbits.
+
+\begin{thebibliography}{9}
+\bibitem{ER} C. Elsholtz and A. Roth, \emph{A tower of reducible sets
+and new lower bounds for three-term progression-free sets in
+$\F_p^n$ and in the integers},
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1} (2026),
+Section 7.
+\bibitem{EHPS} C. Elsholtz, Z. Hunter, L. Proske and L. Sauermann,
+\emph{Improving Behrend's construction: sets without arithmetic
+progressions in integers and over finite fields},
+\href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290}.
+\bibitem{E142} T. F. Bloom and contributors, \emph{Erd\H{o}s Problem
+\#142}, \url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}

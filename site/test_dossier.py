@@ -230,6 +230,14 @@ class DossierNumbers(unittest.TestCase):
             self.assertIn("/main/" + path, self.page)
             self.assertTrue((ROOT / path).is_file())
 
+    def test_torus7_scope(self):
+        self.assertIn('id="torus7"', self.page)
+        self.assertIn("The resulting area bound is 163/441", self.text)
+        for filename in ("Torus.pdf", "README.md", "Roadmap.md"):
+            path = "lab/torus7/" + filename
+            self.assertIn("/main/" + path, self.page)
+            self.assertTrue((ROOT / path).is_file())
+
     def test_p9_upper_bound_scope(self):
         self.assertIn('id="p9"', self.page)
         self.assertIn("The analytic argument is paper-only", self.text)

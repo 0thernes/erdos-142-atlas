@@ -1,0 +1,36 @@
+R7.affine_bijective Classical.choice, Quot.sound, propext
+R7.affine_midpoint Quot.sound, propext
+R7.frame Classical.choice, Quot.sound, propext
+R7.normalize Classical.choice, Quot.sound, propext
+PASS Plane
+R7.line_bound Classical.choice, Quot.sound, propext
+R7.horizontal_bound Classical.choice, Quot.sound, propext
+R7.sloped_bound Classical.choice, Quot.sound, propext
+R7.peel_sound Classical.choice, Quot.sound, propext
+R7.witness Classical.choice, Quot.sound, propext
+PASS Lines
+R7.collinear Classical.choice, Quot.sound, propext
+PASS Collinear
+R7.grid_unsat Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
+PASS Grid
+PASS Constraints
+R7.triangle Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
+PASS Triangle
+R7.upper Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
+R7.maximumCardinality Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
+PASS Main
+R7.fibre163 Classical.choice, Quot.sound, propext
+R7.fibre166 Classical.choice, Quot.sound, propext
+R7.sharp163 Classical.choice, Quot.sound, propext
+R7.sharp166 Classical.choice, Quot.sound, propext
+PASS Quotient
+R7.profile163 Classical.choice, Quot.sound, propext
+R7.line163 Classical.choice, Quot.sound, propext
+R7.fibre162 Classical.choice, Quot.sound, propext
+PASS Rigidity
+ThreeFibre.initial_preserves Classical.choice, Quot.sound, propext
+ThreeFibre.internally_free
+ThreeFibre.update_preserves propext
+ThreeFibre.pool_preserves Classical.choice, Quot.sound, propext
+PASS Projection
+Lean 10 modules, 25 axiom reports. Grid uses compiled LRAT.
