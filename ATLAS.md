@@ -1,6 +1,8 @@
 # ERDŐS #142 — THE JOINT FIXED POINT
 ### Atlas v2: three renormalization flows, the defect exponent, and the 2026 correction
 
+**One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+
 **Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.
 
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
@@ -440,9 +442,11 @@ For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with
 | 555tery 2026 | 2√(log₂(250/73)) ≈ 2.665 | 2.219010… |
 | Elsholtz–Roth 2026, dimension 2 (reported) | < 2.65675 | < 2.21189 |
 | Elsholtz–Roth 2026, tower limit (reported) | 2√(log₂ r_∞^{−2}) < 2.60685 | < 2.17035 |
+| [555tery on Deldor14’s two-state construction](lab/behrend_issue6_exact/README.md), reported | < 2.5053671906 | < 2.085855008 |
+| [Same witness with signed curvature](lab/one_sided/README.md), conditional | < 2.505367111909 | < 2.085854941663 |
 | Lower bound on c_3 | — | ≥ ? |
 
-The constant is not known to be optimal. The EHPS torus building block has area approaching 7/24; the finite search is not the asymptotic. The "constant problem" is a separate, tractable research lane. *Update 2026-12-01:* Elsholtz and Roth (arXiv:2611.40206v1, submitted 30 November 2026, unrefereed, not replayed here) build a tower of reducible sets with $(\operatorname{vol}T_d)^{1/d}\to r_\infty\in[0.55499308,0.55499309]$. This gives the base-2 constant $C=2\sqrt{\log_2 r_\infty^{-2}}<2.60685$ and the natural-log constant $C\sqrt{\ln 2}<2.17035$. Their two-dimensional set of area about $0.294313>7/24$ already gives $C\sqrt{\ln2}<2.21189$, below 555tery's $2.219010$. The Elsholtz–Roth values are labeled `reported`; 2.219010 remains the best kernel-checked coefficient.
+The constant is not known to be optimal. The EHPS torus building block has area approaching 7/24; the finite search is not the asymptotic. The "constant problem" is a separate, tractable research lane. *Update 2026-12-01:* Elsholtz and Roth (arXiv:2611.40206v1, submitted 30 November 2026, unrefereed, not replayed here) build a tower of reducible sets with $(\operatorname{vol}T_d)^{1/d}\to r_\infty\in[0.55499308,0.55499309]$. This gives the base-2 constant $C=2\sqrt{\log_2 r_\infty^{-2}}<2.60685$ and the natural-log constant $C\sqrt{\ln 2}<2.17035$. Their two-dimensional set of area about $0.294313>7/24$ already gives $C\sqrt{\ln2}<2.21189$, below 555tery's $2.219010$. The Elsholtz–Roth values are labeled `reported`; See the issue 6 comparison for later constructions and their verification scopes.
 
 ### 5.3 The staircase tests
 

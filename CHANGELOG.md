@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## v0.25.1 · 12 December 2026
+
+- **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+- [Triangular weights](lab/triangle_criterion/README.md) give a finite inverse for interval doubling, a summable excess bound and a joint counting criterion. Both studies now have a [continuous replay](.github/workflows/triangle-and-interpolation.yml).
+
 ## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
 
 Added the [finite prefix criterion](lab/finite_windows/README.md), [projection gains](lab/fibre_growth/README.md), [strict capacity theorem](lab/strict_cube/README.md) and [window deficit estimates](lab/period_transfer/README.md). The release includes a [scope review of angles 8–28](lab/roadmap_review/ROADMAP-08-28.md). The [tower comparison](lab/tower_update/README.md) separates external evidence from the locally replayed arithmetic.

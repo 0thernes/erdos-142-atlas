@@ -4,6 +4,8 @@
 
 The latest parameter refinement by Danil Pokulevskii (555tery) reports growth at least $0.58050963$. If the spectral certificate and transfer both hold, this gives a base-two coefficient below $2.5053671906$. This claim is unreviewed. The arithmetic conversion is reproducible here. The full underlying theorem has not been independently checked here.
 
+The five external inputs are listed under CONE6A, CONE6B, DELD6, POK57 and POK61 in the [Atlas](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv). POK61 and TSD4C describe the same reported rate. The [one-sided study](https://github.com/0thernes/erdos-142-atlas/tree/a4f29df99679680709e3c37f0574bd0bee39430c/lab/one_sided) (OS6B) is a separate refinement. The six-row comparison below tracks the external updates and the earlier MS23B1 baseline.
+
 ## Common scale
 
 Write $r_3(N)\ge N\,2^{-(C_2+o(1))\sqrt{\log_2 N}}$. For the growth input $\lambda$ in this normalization the corresponding coefficients are

@@ -228,6 +228,12 @@ BOUNDS.extend([
 
 # t36u (2026-12-07 PT): unverified constants-page claims that lead the atlas (teorth/optimizationproblems 4a, 4c).
 BOUNDS.extend([
+    ('CONE6A', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.50735', 'dhrstrijker', 'lower', 'lambda = 0.58002. Reported Lean threshold. No local build of the external development.', 'reported', 'https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/lean/Statements.lean'),
+    ('CONE6B', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.50725', 'dhrstrijker', 'lower', 'lambda = 0.580036. Separate manuscript threshold with a numerical certificate.', 'reported', 'https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/paper/main.tex'),
+    ('DELD6', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.505367578', 'Deldor14', 'lower', 'lambda = 0.580509532383. Two-state reflected successor and displacement. This row records the leading term only.', 'reported', 'https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md'),
+    ('POK57', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.505367429', 'Danil Pokulevskii (555tery)', 'lower', 'lambda = 0.58050957. Historical step 57, superseded by POK61. Input conversion only.', 'reported', 'https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7558369402'),
+    ('POK61', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.5053671906', 'Danil Pokulevskii (555tery) on Deldor14', 'lower', 'lambda = 0.58050963. Fixed displacement and witness replayed. Geometry under review.', 'reported', 'https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367'),
+    ('OS6B', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.505367111909', 'Alexander Stephen Donahue on POK61', 'lower', 'lambda = 0.58050964981133. Conditional on geometric transfer. Exact node ratios and signed interpolation. Scalar Lean checks only. Priority: unverified.', 'unverified', 'lab/one_sided/README.md'),
     ("KAW4C", "k=3", "r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C ≤ 2.5856858564",
      "Reid Ryo Kawane 2026-12-10 (v4)", "lower",
      "Depth-four affine side tower at lambda = 56030279/100000000. Catalogue marked with an asterisk. The outside replay explicitly limits the scope of its review.",
@@ -1069,56 +1075,6 @@ BOUNDS.append((
 ))
 
 BOUNDS.append((
-    "TWR6B1",
-    "k=3, Behrend reflection-doubling comparison (base 2)",
-    "C = 2.50735 for growth input 0.58002 under the cited hypotheses",
-    "dhrstrijker (2026)",
-    "lower",
-    "External Lean statement for the eventual interval bound. No local dependency replay. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
-    "reported",
-    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
-))
-BOUNDS.append((
-    "TWR6B2",
-    "k=3, Behrend reflection-doubling comparison (base 2)",
-    "C < 2.50725 for growth input 0.580036 under the cited hypotheses",
-    "dhrstrijker (2026)",
-    "lower",
-    "Separate Python certificate in the manuscript. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
-    "reported",
-    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
-))
-BOUNDS.append((
-    "TWR6B3",
-    "k=3, Behrend reflection-doubling comparison (base 2)",
-    "C < 2.50536759 for growth input 0.580509532383 under the cited hypotheses",
-    "Deldor14 (2026)",
-    "lower",
-    "Reported fixed two-state operator. Credits include geometry, reflected successor and height argument. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
-    "reported",
-    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
-))
-BOUNDS.append((
-    "TWR6B4",
-    "k=3, Behrend reflection-doubling comparison (base 2)",
-    "C < 2.50536743 for growth input 0.58050957 under the cited hypotheses",
-    "Danil Pokulevskii (555tery), step 57 (2026)",
-    "lower",
-    "Earlier conditional lower endpoint inside the previous enclosure. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
-    "reported",
-    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
-))
-BOUNDS.append((
-    "TWR6B5",
-    "k=3, Behrend reflection-doubling comparison (base 2)",
-    "C < 2.5053671906 for growth input 0.58050963 under the cited hypotheses",
-    "Danil Pokulevskii (555tery), step 61 (2026)",
-    "lower",
-    "Independent replays pass all 4,227,201 nodes. The continuous interpolation and transfer still require review. See lab/behrend_issue6_exact and lab/reflection_transfer.",
-    "reported",
-    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
-))
-BOUNDS.append((
     "RC74B2", "Reducible sets in powers of a finite abelian group of odd order q>1",
     "For d=a+b, a≥1, b≥0, any reducible input of size m<q^a gives a reducible set of size m^3+2^b in dimension 3d",
     "Donahue project, 12 December 2026", "lower",
@@ -1138,6 +1094,21 @@ BOUNDS.append((
     "Donahue project, 12 December 2026", "lower",
     "The cyclic convention excludes all nonzero steps, including those with repeated vertices.",
     "proof-checked", "lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified",
+))
+
+BOUNDS.append((
+    "TSD4C", "k=3, two-state displacement construction",
+    "Reported C_4c < 2.5053671906 at lambda = 58050963/100000000 in base two",
+    "555tery, 10 December 2026, refining Deldor14", "lower",
+    "Lower construction for r_3(N). Independent exact replay of all 4227201 nodes. The continuous interpolation and integer transfer require separate review.",
+    "reported", "Atlas issue 6, comment 7586066305. Pinned source 555tery/quandle-orbit-series 091d255a21a654eb91e83e3b72af43c7ea3cafca. See lab/behrend_issue6_exact/README.md and lab/reflection_transfer/README.md",
+))
+BOUNDS.append((
+    "BDL4", "Homogeneous affine Behrend slice kernels on signed data",
+    "Sharp common weight 5/4 in the equal-low-weight family and joint spectral radius 1/2",
+    "Donahue project, 12 December 2026", "exact",
+    "For n >= 1 the supremum of product norms lies between 2^(-n) and (7/2)*2^(-n). Applies to the specified affine kernels.",
+    "proof-checked", "lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified.",
 ))
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
@@ -3088,7 +3059,7 @@ add("A16F3", "error", "Formalization",
 
 add("TWR6F1", "gap", "Formalization",
     "The base-2 coefficient from growth 0.58050963 is below 2.5053671906. Full geometric and spectral verification remains separate.",
-    "TWR6B1 through TWR6B5, issue 6, lab/tower_update/README.md and verify.py. Priority unverified.",
+    "CONE6A, CONE6B, DELD6, POK57 and POK61, issue 6, lab/tower_update/README.md and verify.py. Priority unverified.",
     "Verify the continuous interpolation error and the conditional finite-depth lattice argument.", "open", "derived")
 add("WD12F3", "gap", "Formalization",
     "One sufficiently dense finite prefix forces an exact periodic witness. No periodic input or cycle mean theorem is needed.",
@@ -3204,6 +3175,24 @@ add("DWIN", "gap", "Unknown",
     "The finite prime scarcity inequality for an actual subset forces a local positive bend under the explicit product threshold.",
     "lab/scale_windows/Prime.lean; lab/scale_windows/Product.lean; lab/scale_windows/Windows.tex",
     "Test the required curvature decay for the actual extremal function.", "fixed", "proof-checked")
+
+add("TSD4CF", "gap", "Everything",
+    "The two-state witness of 555tery passes all 4227201 exact nodal inequalities without rounding the integration limits. The claimed integer application is reported separately.",
+    "TSD4C, lab/behrend_issue6_exact/independent.py, lab/behrend_issue6_exact/exact.txt, lab/reflection_transfer/README.md",
+    "Review the full continuous inequality and transfer independently.", "fixed", "computer-assisted")
+add("BDL4F", "gap", "Formalization",
+    "The signed integral kernels in the affine slice model have sharp common weight 5/4 and worst product growth rate 1/2.",
+    "BDL4, lab/behrend_signed_radius/SignedRadius.lean, lab/behrend_signed_radius/verification.txt",
+    "Verify the eight model assumptions of the separate depth theorem in Lean.", "fixed", "proof-checked")
+
+add("MARG6F1", "gap", "Everything",
+    "On the pinned POK61 grid all 4227201 exact ratios (Tf-2)/f exceed 0.58050964981133. The minimum is at (17,104).",
+    "lab/one_sided/nodes.py, spot_check.py and replay.txt, priority: unverified",
+    "Review the signed curvature and the transfer separately.", "fixed", "computer-assisted")
+add("MARG6F2", "gap", "Everything",
+    "The old allowance and a margin of four imply the stronger node rate 0.5805096304 from the two scalar hypotheses alone.",
+    "lab/one_sided/Margin.lean, raiseAll and tight, priority: unverified",
+    "A larger gain uses more information from the witness.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

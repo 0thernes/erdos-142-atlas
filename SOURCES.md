@@ -1,5 +1,16 @@
 # Sources — Erdős #142
 
+## Two-state comparison · Atlas issue 6
+
+[Coefficient arithmetic and replay scope](lab/one_sided/README.md)
+
+- [CONE6A · dhrstrijker](https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/lean/Statements.lean) — Reported Lean threshold. No local build of the external development.
+- [CONE6B · dhrstrijker](https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/paper/main.tex) — Separate manuscript threshold with a numerical certificate.
+- [DELD6 · Deldor14](https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md) — Two-state reflected successor and displacement. This row records the leading term only.
+- [POK57 · Danil Pokulevskii (555tery)](https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7558369402) — Historical step 57, superseded by POK61. Input conversion only.
+- [POK61 · Danil Pokulevskii (555tery) on Deldor14](https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367) — Fixed displacement and witness replayed. Geometry under review.
+- [OS6B · Alexander Stephen Donahue on POK61](lab/one_sided/README.md) — Conditional on geometric transfer. Exact node ratios and signed interpolation. Scalar Lean checks only. Priority: unverified.
+
 The source spine. Tiers: **P** primary (the actor's own record / the paper / the data), **S** reputable secondary (edited/expert), **W** weak (self-published, aggregator, AI-generated, unreviewed). Dates are fetch/publication dates; all fetched 2026-11-29 unless noted.
 
 | ID | Source | Date | Tier | URL | Supports |
