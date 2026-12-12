@@ -20,6 +20,8 @@
 | [Research roadmap 8–28](lab/behrend_depth_limit/LANES.md) | Evidence for each of the 21 targets at the cited revision. Several asymptotic questions remain open. |
 | [Signed kernels](lab/behrend_signed_radius/README.md) · [Depth limit](lab/behrend_depth_limit/README.md) | The sharp common weight is 5/4. The joint spectral radius is 1/2. Lean checks these statements for explicit integral kernels. The depth theorem uses additional analytic estimates. |
 | [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) · [Independent replay](lab/behrend_issue6_exact/README.md) | A different construction passes all 4,227,201 nodal tests. The claimed integer bound needs separate analytic review. |
+| [Counting exchanges](lab/entropy_exchange/README.md) · [Mesh comparisons](lab/mesh_barrier/README.md) | Removing one progression can lower the count of independent sets. A separate comparison example limits the 5/4 doubling method. |
+| [Two-state stress test](lab/reflection_doubling/README.md) | Independent integration, a negative control and an explanation of the stronger one-sided estimate. |
 | [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) | Companion proofs, SAT records and instructions for checking the core. |
 
 ## Strict growth and interval cutoffs

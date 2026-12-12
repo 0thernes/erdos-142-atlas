@@ -1,0 +1,67 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A limitation of mesh comparisons for progression-free intervals}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID 0009-0006-8168-9648. GitHub \href{https://github.com/0thernes}{0thernes}. AI-assisted research note.}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+Let $r_3(n)$ be the largest cardinality of a subset of $[0,n)\cap\mathbb Z$
+with no nonconstant three-term arithmetic progression. The question in
+\href{https://github.com/0thernes/erdos-142-atlas/issues/7}{Atlas issue 7}
+is whether $4r_3(2n)\ge5r_3(n)$ for every $n\ge1$. We isolate a limitation
+of a class of methods for proving this inequality.
+
+\begin{theorem}
+There is an increasing continuous $P\colon[0,\infty)\to[0,\infty)$ with
+$P(0)=0$, $P(1)=1$, $P(2)=6/5$, satisfying, whenever $x\ge y\ge0$,
+\[
+ P(x+y)\le P(x)+P(y)\le P(2x+y).
+\]
+Also $P(qx)\ge bP(x)$ whenever $b$ is the size of a subset of
+$\mathbb Z/q\mathbb Z$, $q\ge1$, containing no triple $a,a+s,a+2s$
+with $s\ne0$ modulo $q$. This condition includes steps of order two.
+\end{theorem}
+\begin{proof}
+Write $5P(x)=3x+g(x)$, with $g$ periodic of period two. On $[0,2]$ put
+\[
+ g(t)=
+ \begin{cases}
+ 3t&0\le t\le1/3,\\
+ 1&1/3\le t\le2/3,\\
+ 3t-1&2/3\le t\le1,\\
+ 4-2t&1\le t\le2.
+ \end{cases}
+\]
+The slopes of $5P$ lie between $1$ and $6$, and $0\le g\le2$.
+Subadditivity reduces by periodicity to
+$g((u+v)\bmod 2)\le g(u)+g(v)$ for $0\le u,v<2$.
+For the other inequality it suffices that
+$g(x)+g(y)\le3x+g(2x+y)$, automatic for $3x\ge4$.
+Otherwise $2x+y<4$. In each comparison split the sum argument at
+$2$, subtracting $2$ above that cut, and split each of the three
+arguments at $1/3,2/3,1$. The resulting linear inequalities are checked
+in the accompanying Lean file for every rational pair with arbitrary
+common denominator. Continuity gives the real case.
+
+For $q=1$ the claim is immediate. For $q=3$, $b\le2$ and we can use
+$x=y$ in the second comparison. For $q=2,4$, antipodal pairs give
+$2b\le q$. For $q\ge5$ lift the indicator periodically to the integers.
+Each ten consecutive positions hold at most five ones, since every
+three-term progression there has step at most four and $r_3(10)=5$
+(as one can check on all $\binom{10}{6}=210$ six-subsets).
+Summing over $q$ successive starting points gives $10b\le5q$.
+Hence in all the half-density cases $bP(x)\le6bx/5\le3qx/5\le P(qx)$.
+\end{proof}
+
+The companion \texttt{MeshBarrier.lean} uses $F(d,x)=5dP(x/d)$ for $d>0$.
+It checks the rational comparisons, the half-density lift and the
+modulus-three estimate. The counting reduction and continuity argument
+are given above. These homogeneous inequalities alone cannot imply
+the proposed factor, even on arbitrarily fine rational meshes.
+The profile does not model integer increments, saved endpoints or
+additional structure of extremal sets. The triple case remains open.
+\end{document}
