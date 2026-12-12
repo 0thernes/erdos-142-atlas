@@ -1,6 +1,8 @@
 # ERDŐS #142 — THE JOINT FIXED POINT
 ### Atlas v2: three renormalization flows, the defect exponent, and the 2026 correction
 
+**Arithmetic partitions · 12 December 2026.** A [Lean-checked theorem](lab/partition_law/README.md) bounds how often extremal sets can concentrate on short arithmetic progressions. Each scale can use a different set and partition. The [paper](lab/partition_law/paper.pdf) derives the average bound and explains why individual exceptional lengths remain possible. Erdős #142 remains open.
+
 **Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
 **Date:** 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
 

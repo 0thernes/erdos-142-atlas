@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{r_k}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\ee}{\mathcal E}
+\title{Quadratic concentration of progression-free sets\\across translated ranges of scales}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad \href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ denote the maximum size of a subset of $[0,n)$ avoiding nonconstant
+$k$-term arithmetic progressions. Pick one length from each of $H$ consecutive
+ternary scales, starting at any scale at least $L$. At each length one may choose
+a different extremizer and a different partition into at most $3^L$ arithmetic
+progressions. We bound the sum of the order-two R\'enyi divergences of the
+induced distributions from those of the uniform interval by
+$(2L+48)\log(2\cdot3^H/r_k(3^H))$. The estimate extends to weighted, overlapping
+families and arbitrary progression-free subsets. Its proof uses a decreasing
+average of the interval maxima and a geometric recurrence for the cost of
+short cells. We give a Lean 4 proof of the finite inequality.
+\end{abstract}
+\noindent\textbf{MSC2020.} 11B25, 11B30, 05D05, 94A17.
+
+\section{Introduction}
+Erd\H os problem \#142 asks for an asymptotic formula for $\rk(n)$ at fixed
+$k\ge3$ \cite{E}. Here we investigate what an extremal set can look like
+on many scales without assuming such a formula. A partition can depend on
+the extremizer. Even a cell of very small length must be accounted for,
+because its contribution to a quadratic discrepancy is inversely proportional
+to its length.
+
+Write $[n]=\{0,\dots,n-1\}$ and take natural logarithms. Suppose $S$ is
+extremal in $[n]$ and $\{P_i\}$ partitions $[n]$ into nonempty arithmetic
+progressions. Define $p_i=|P_i\cap S|/\rk(n)$ and $u_i=|P_i|/n$. The
+quantity in the abstract is
+\[
+ D_2(p\Vert u)=\log\sum_i p_i^2/u_i
+ =\log\left(1+\sum_i (p_i-u_i)^2/u_i\right).
+\]
+Small absolute discrepancy by itself permits large $D_2$. For example,
+probabilities $\varepsilon$ and $\varepsilon^3$ on the first of two cells
+give vanishing total variation but a contribution $1/\varepsilon$ to
+the sum inside the logarithm. This example concerns distributions only.
+
+\section{Preliminaries and main theorem}
+Fix $k\ge3$ and abbreviate $r=\rk$. A sample at scale $j+L$ consists of
+an integer $3^{j+L}\le n\le3^{j+L+1}$, any $k$-term progression-free
+$S\subseteq[n]$, and a finite family of progressions
+$P_i=\{a_i+td_i:0\le t<m_i\}$ with $a_i\ge0$ and positive integer
+$d_i,m_i$. Put $x_i=|S\cap P_i|$. Allow nonnegative real weights satisfying
+\[
+ \sum_i w_i\le3^L,\qquad
+ \sum_{i:\,s\in P_i} w_i\le1\quad(s\in S).
+\]
+No disjointness assumption is made. Set
+\[
+ Y=\sum_i w_i x_i^2/m_i,\qquad
+ \cost=\log\max\{1,nY/r(n)^2\}.
+\]
+For an ordinary partition of $[n]$ and an extremizer, taking all weights
+one gives exactly $D_2$.
+
+\begin{theorem}\label{main}
+Let $J,H,L$ be nonnegative integers. Choose a sample independently at
+each scale $j+L$, $J\le j<J+H$. Then
+\begin{equation}\label{eq:budget}
+ \sum_{j=J}^{J+H-1}\cost_j
+ \le (2L+48)\log\left(\frac{2\cdot 3^H}{r(3^H)}\right).
+\end{equation}
+\end{theorem}
+
+The right-hand side is independent of the starting scale $J$. For example,
+a threshold $\eta>0$ can be exceeded by some sample in at most the
+right-hand side divided by $\eta$ scales. Choose one offending sample
+in each such scale and use empty families elsewhere.
+
+\section{Proof of Theorem~\ref{main}}
+\subsection{A decreasing average}
+Restrictions to intervals and affine pullback give monotonicity,
+$r(m+n)\le r(m)+r(n)$ and $x_i\le r(m_i)$. Summing incidences gives
+$\sum_i w_i x_i\le |S|\le r(n)$. If $a,b\ge1$ and $D\ge2b-1$, then
+\begin{equation}\label{digit}
+ r(a)r(b)\le r(aD).
+\end{equation}
+Indeed, use $Du+v$ with $u,v$ in extremizers of lengths $a,b$.
+Every second difference of the low digits along a progression is
+divisible by $D$ and has absolute value at most $2b-2$. It is zero.
+A decreasing nonconstant progression can be reversed, so all low digits
+are equal. The high digits then also form a constant progression.
+In particular $r(3m)\ge2r(m)$.
+
+For $n\ge1$ put $T(n)=\sum_{i=1}^n r(i)$ and
+$B(n)=2T(n)/(n(n+1))$. Summing $r(n)\le r(i)+r(n-i)$ for $0\le i\le n$
+and using monotonicity gives
+\[
+ r(n)\le nB(n)\le2r(n).
+\]
+Since $B(n+1)$ averages $B(n)$ with $r(n+1)/(n+1)\le B(n+1)$,
+$B$ is nonincreasing. Summing $r(n+i)\le r(n)+r(i)$ gives
+$T(2n)\le2T(n)+nr(n)$, whence
+\[
+ nB(n)-r(n)\le(2n+1)(B(n)-B(2n)).
+\]
+Using $\log z\le z-1$, $nB(n)/r(n)\le2$ and $1-1/z\le\log z$ yields
+\begin{equation}\label{smooth}
+ \log\frac{nB(n)}{r(n)}\le6\log\frac{B(n)}{B(2n)}.
+\end{equation}
+
+\subsection{Reflection at the endpoints}
+Pair the $n$ lengths $(i-1)n+1,\ldots,in$ with their reflections
+within that block. Each pair has sum $(2i-1)n+1$.
+By subadditivity, monotonicity and \eqref{digit}, the sum of its two
+maxima is at least $r(n)r(i)$. Counting ordered pairs over $1\le i\le m$
+gives $2T(mn)\ge n r(n)T(m)$. Consequently
+\begin{equation}\label{endpoint}
+ \frac{B(m)}{B(mn)}\le\frac{2(mn+1)}{(m+1)r(n)}
+ \le\frac{2n}{r(n)}.
+\end{equation}
+
+\subsection{The short cells}
+Write $M_j=3^j$, $b_j=B(M_j)$, $\ell_j=\log(b_j/b_{j+1})$ and
+$c_j=r(M_j)^2/M_j$. Set $F_0=0$ and
+\[
+ F_{j+1}=\tfrac34 F_j+6\ell_j.
+\]
+All these quantities are nonnegative. The factor $3/4$ comes from
+$c_j\le(3/4)c_{j+1}$ by the ternary construction.
+
+\begin{lemma}\label{cell}
+For all $m\ge1$, $0\le x\le r(m)$ and $j\ge0$,
+\[
+ x^2/m\le x b_j+F_j c_j.
+\]
+\end{lemma}
+\begin{proof}
+For $m\ge M_j$, $x/m\le B(m)\le b_j$. This proves the base case
+and deals with long cells at every step. For $m<M_{j+1}$ apply the
+induction hypothesis at $j$. Changing the linear term costs at most
+\[
+ x(b_j-b_{j+1})\le r(M_{j+1}) b_j\ell_j\le6 c_{j+1}\ell_j
+\]
+since $M_{j+1} b_j\le6r(M_j)\le6r(M_{j+1})$. The old error is at most
+$(3/4)F_jc_{j+1}$, which gives the recurrence.
+\end{proof}
+
+\subsection{Summing the losses}
+For a sample at scale $j+L$, Lemma~\ref{cell} and the mass constraints imply
+\[
+ Y\le r(n)b_j+3^L F_jc_j\le (1+F_j)n b_j^2.
+\]
+Here $r(n)\le nb_j$ and $3^L c_j\le3^{j+L}b_j^2\le n b_j^2$.
+Thus $\cost_j\le F_j+2\log(nb_j/r(n))$. Put $u=j+L$.
+Since $3^u\le n$ and $2n\le 3^{u+2}$, \eqref{smooth} gives
+\[
+ \log\frac{nb_u}{r(n)}
+  \le\log\frac{b_u}{B(n)}+6\log\frac{B(n)}{B(2n)}
+  \le6\log\frac{b_u}{b_{u+2}}.
+\]
+We conclude that
+\begin{equation}\label{sum}
+ \cost_j\le F_j+2\log(b_j/b_{j+L})+12\log(b_{j+L}/b_{j+L+2}).
+\end{equation}
+
+Put $A=\log(2\cdot3^H/r(3^H))$. By \eqref{endpoint}, every $H$ consecutive
+$\ell_j$ sum to at most $A$. Iterating the recurrence for $F$ gives
+a weighted sum of past losses with weights $6(3/4)^t$, $t\ge0$.
+With negative indices interpreted as zero, each translated window still
+costs at most $A$. The weights sum to $24$, so the sum of $F$ over
+the window is at most $24A$. The second term of \eqref{sum} costs
+at most $2LA$, and the last costs at most $24A$. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\section{What the estimate implies}
+For a partition and an extremizer the sum inside $D_2$ is the second
+moment of the relative cell densities with weights $u_i$. Thus for
+any union of cells of relative length $u$, its relative share $p$
+of the extremizer satisfies
+\[
+ |p-u|\le \sqrt{u(1-u)(\exp(\cost)-1)}.
+\]
+This is Cauchy--Schwarz applied to the centred indicator and the centred
+density. In particular it gives a small-cell estimate at every good scale.
+For $S$ of size at least $(1-\delta)r(n)$, $0\le\delta<1$, the same
+statement holds with $\cost$ replaced by $\cost-2\log(1-\delta)$.
+
+O'Bryant's construction \cite{OB} gives, for fixed $k$, the upper estimate
+$A=O_k(H^{1/\lceil\log_2 k\rceil})$ for $H\ge1$. Hence if
+$L=o(H^{1-1/\lceil\log_2 k\rceil})$, the average worst divergence tends
+to zero uniformly in the starting scale. This last deduction uses the
+published lower bound. The finite theorem does not require it.
+A sparse sequence of large losses is compatible with the estimate.
+Neither an asymptotic equivalent for $r_k(n)$ nor slow variation at every
+length follows.
+
+\section{Lean 4 verification architecture}
+The formal proof uses Lean 4.35.0 and Mathlib. The files
+\texttt{Extrema} and \texttt{Trace} define $r_k$ by finite maximization
+and count weighted incidences. \texttt{Smooth} and \texttt{Windows}
+prove the averaging and translated sum bounds. \texttt{Endpoint} and
+\texttt{Sharp} instantiate the profile and prove the reflection estimate.
+\texttt{Cell} and \texttt{Energy} establish the quadratic estimate.
+The theorem \texttt{APBudget.partition\_law} in \texttt{Partition.lean}
+takes one sample for every nonnegative integer index and sums over
+the first $H$. Empty families extend any finite selection.
+The interpretation via probability distributions and the asymptotic
+deduction using \cite{OB} are given here as mathematical arguments.
+The supplementary Python enumeration checks examples independently.
+
+\paragraph{Provenance.}
+This working paper is part of the collaborative Erd\H os \#142 Atlas.
+OpenAI Codex agents assisted with the proof, formalization, computation
+and writing. The related dyadic investigation in the same project
+motivated comparison with absolute discrepancy. Priority and external
+review remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{E} T. F. Bloom, ed., \emph{Erd\H os Problems},
+\href{https://www.erdosproblems.com/142}{Problem 142}.
+\bibitem{OB} K. O'Bryant, \emph{Sets of integers that do not contain
+long arithmetic progressions}, Electron. J. Combin. 18 (2011), P59,
+Corollary 1. \href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{A} A. S. Donahue and collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas}{Erd\H os \#142 Atlas},
+working research repository, 2026.
+\end{thebibliography}
+\end{document}
