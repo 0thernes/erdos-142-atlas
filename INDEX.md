@@ -4,6 +4,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Front door
 
+- [Dyadic sampling and interval splits](lab/dyadic_splits/README.md) · Sharp finite estimate, uniform block inequality and equivalent doubling criteria. [Proofs](lab/dyadic_splits/Energy.lean) · [Roadmap audit](lab/dyadic_splits/STATUS.md)
+
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)
 
 | File | Status | Role |

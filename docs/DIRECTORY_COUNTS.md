@@ -8,7 +8,7 @@ the diagram shows the structure and this table shows the size.
 
 | Directory | Tracked files |
 |---|---:|
-| lab | 1784 |
+| lab | 1806 |
 | lean | 633 |
 | research_notes | 343 |
 | papers | 337 |
@@ -18,7 +18,7 @@ the diagram shows the structure and this table shows the size.
 | docs | 87 |
 | (root files) | 78 |
 | scripts | 68 |
-| seats | 58 |
+| seats | 59 |
 | mcode-lab | 48 |
 | opus-dossier | 35 |
 | tsotchke | 33 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **4476** |
+| **total** | **4499** |
