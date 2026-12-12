@@ -1,0 +1,290 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\foldcoord}[1]{\langle #1\rangle}
+\newcommand{\midlaw}{\mathcal P}
+\newcommand{\shiftedA}{\widehat A_-}
+\setlength{\emergencystretch}{1.5em}
+\title[An obstruction to midpoint potentials]{A four-site obstruction to potentials on the\\
+unthinned sets of Elsholtz and Roth}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.}
+\date{December 11, 2026}
+\subjclass[2020]{Primary 11B25, 11B30. Secondary 26B25, 03B35}
+\keywords{Arithmetic progressions, midpoint inequalities, reducible sets,
+Behrend construction, formal verification}
+\begin{document}
+\begin{abstract}
+Elsholtz and Roth ask whether their unthinned sets $R_\beta$ and
+$T(\beta,\gamma)\cup M^*$ carry potentials for the three-term
+progression problem. We give a negative answer for both families and
+for the first floor $E(\gamma)$. In fact no finite real-valued
+function satisfies the required pointwise inequality, even without
+measurability, boundedness or a sign condition. Four sites at level
+$1/4$ suffice. Two congruences across that level force a positive
+gap independent of scale. Ordinary midpoint inequalities then force
+the gap at a fixed scale to be arbitrarily large. The argument and
+its applications to the defining regions are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Behrend's construction \cite{Behrend} finds large sets of integers
+without three-term arithmetic progressions by exploiting strict
+convexity. Recent developments use related inequalities on subsets of
+a torus \cite{EHPS,ER}. In this setting two geometries enter the same
+inequality. The midpoint condition is taken modulo one, whereas the
+cost measures the distance of the representatives in a fixed cube.
+
+Elsholtz and Roth construct potentials after removing small portions
+of their sets. In Remark~6.7 of \cite{ER} they leave open whether the
+original sets themselves have potentials. We settle this specific
+question. The obstruction is already present in the two main zones
+of the planar example and in a single slice of the high zone of the
+three-dimensional example. In particular it survives deletion of the
+entire notch in either example.
+
+\begin{definition}\label{def:law}
+For $U\subseteq [0,1)^d$, write $\midlaw(U,f)$ if $f:U\to\R$ satisfies
+\begin{equation}\label{eq:law}
+ f(x)+f(z)-2f(y)\ \ge\ \|x-z\|_2^2
+ \qquad (x,y,z\in U,\ x+z-2y\in\Z^d).
+\end{equation}
+The norm uses the representatives in $[0,1)^d$. The quantifier
+includes $x=z$. A potential in the sense of Definition~6.1
+of \cite{ER} also has to be nonnegative, bounded and measurable.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Let $1/4\le\gamma\le1/2$ and $0\le\beta\le1/4$.
+There is no $f$ satisfying \eqref{eq:law} on any of the following
+regions, defined in Section~\ref{sec:sets}.
+\begin{enumerate}
+\item The first floor $E(\gamma)$.
+\item The union $L_\beta\cup H_\beta$ of the low and high zones.
+\item The high zone $V_{\beta,\gamma}$ of $T(\beta,\gamma)$.
+\end{enumerate}
+Consequently the same conclusion holds for $R_\beta$ and
+$T(\beta,\gamma)\cup M^*$ throughout their parameter ranges.
+\end{theorem}
+
+The last implication uses restriction. The theorem concerns exact
+domains and the pointwise quantifier in Definition~\ref{def:law}.
+It is compatible with the approximation results of \cite{ER}.
+It leaves open the general approximation question in item~(6)
+of the open problems in that paper, and the asymptotic formula for $r_k(N)$
+in Erd\H os problem~\#142 \cite{EP}.
+
+\section{Preliminaries and the regions}\label{sec:sets}
+
+For $0\le u<1$ write $\foldcoord u=u$ for $u<1/2$ and
+$\foldcoord u=u-1/2$ otherwise. All variables below are cube coordinates.
+We use Definitions~4.1, 4.4 and 5.1 of \cite{ER} with the
+two planar coordinates denoted by $(u,s)$ in both examples.
+The first floor $E(\gamma)$ is the union of
+\begin{align*}
+ 0\le s<1/4,\quad &\foldcoord u<\min(1/4,s+1/2-\gamma),\\
+ 1/4\le s<3/4,\quad &\max(0,s-\gamma)\le u<1/2 .
+\end{align*}
+For the second planar example the two zones are
+\begin{align*}
+ L_\beta&=\{(u,s):0\le s<1/4,\
+      \max(0,s-1/4+\beta)\le\foldcoord u<s+\beta\},\\
+ H_\beta&=\{(u,s):1/4\le s<3/4,\
+      \max(0,s-1/2+\beta)\le u<1/2\}.
+\end{align*}
+The set $R_\beta$ contains their union. The three-dimensional
+high zone is
+\[
+ V_{\beta,\gamma}=\{(u,s,t):1/4\le t<3/4,\ (u,s)\in E(\gamma),\
+                      s\ge t-1/2+\beta\}.
+\]
+It is contained in $T(\beta,\gamma)$, hence also in
+$T(\beta,\gamma)\cup M^*$. These inclusions are the only facts
+we use about the extra regions.
+
+One consequence of the repeated-endpoint case of \eqref{eq:law}
+is useful throughout. If $p,p'$ differ by a half-integer vector,
+so $2(p-p')\in\Z^d$, and both lie in the domain, then
+\begin{equation}\label{eq:half}
+ f(p)=f(p').
+\end{equation}
+Indeed, set $x=z=p$ and $y=p'$ and then interchange $p,p'$.
+The proof below needs only the inequality $f(p')\le f(p)$.
+
+\section{The four-site argument}\label{sec:proof}
+
+Fix a height $h$ and put
+$A=(a,h)$, $B=(b,h)$, $C=(c,h)$ and $D=(d,h)$.
+We will use either row of Table~\ref{tab:points}. The entries in its
+first four numerical columns are numerators over $32$.
+
+\begin{table}[ht]
+\centering
+\caption{The two horizontal orientations. The last two columns
+record integer carries in \eqref{eq:carry}.}\label{tab:points}
+\begin{tabular}{lrrrrrr}
+\toprule
+Orientation & $32c$ & $32a$ & $32d$ & $32b$ & $i$ & $j$\\
+\midrule
+Forward &1&5&9&13&0&1\\
+Reflected &15&11&7&3&1&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $0<r\le 1/64$, put
+\[
+ A_-=(a,h-r),\qquad \shiftedA=(a+1/2,h-r),\qquad
+ A_+=(a,h+r),\qquad B_+=(b,h+r).
+\]
+The points depend on $r$, though the four sites at height $h$ do not.
+In both orientations,
+\begin{align}
+ c+d=2a,\qquad a+b=2d,\qquad
+ (c-d)^2=(a-b)^2=1/16, \label{eq:chain}\\
+ (a+1/2)+a=2b+i,\qquad (a+1/2)+b=2c+j. \label{eq:carry}
+\end{align}
+In particular $(a+1/2-b)^2$ equals $1/16$ in the first row
+and $9/16$ in the second. This check matters because reflection
+followed by reduction modulo one can change the cost in \eqref{eq:law}.
+
+\begin{lemma}\label{lem:jump}
+Suppose all eight indicated points at a given scale $r$ lie in $U$
+and $\midlaw(U,f)$ holds. Then
+\begin{equation}\label{eq:jump}
+ S(r):=2f(A_-)+f(A_+)+f(B_+)-3f(A)-f(B)
+       \ \ge\ 1/2+8r^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:law} twice to $(C,A,D)$ and once to $(A,D,B)$.
+By \eqref{eq:chain}, addition cancels $f(D)$ and gives
+\[
+ 2f(C)+f(B)-3f(A)\ge3/16.
+\]
+By \eqref{eq:carry}, the triples $(\shiftedA,B,A_+)$ and
+$(\shiftedA,C,B_+)$ are admissible. Their horizontal costs are $1/4$
+and at least $1/16$, respectively. Each vertical cost is $4r^2$.
+Use \eqref{eq:half} to replace $f(\shiftedA)$ by $f(A_-)$.
+Adding the resulting two inequalities gives
+\[
+ 2f(A_-)+f(A_+)+f(B_+)-2f(B)-2f(C)\ge5/16+8r^2.
+\]
+Addition proves \eqref{eq:jump}.
+\end{proof}
+
+\begin{lemma}\label{lem:amp}
+If these configurations lie in $U$ at all scales $r=2^{-n}/64$,
+$n\ge0$, then $\midlaw(U,f)$ is impossible.
+\end{lemma}
+\begin{proof}
+Along each of the three vertical segments from $A$ to $A_-$,
+from $A$ to $A_+$ and from $B$ to $B_+$, use the ordinary
+midpoint at half the displacement. Give the first inequality
+weight two and each of the others weight one. Dropping the
+nonnegative costs gives
+\begin{equation}\label{eq:amplify}
+ 2S(r/2)\le S(r).
+\end{equation}
+Consequently $S(1/64)\ge 2^n S(2^{-n}/64)\ge 2^{n-1}$
+for every $n$. The left side is one fixed finite real number.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Set $h=1/4$. For $E(\gamma)$ use the forward orientation.
+At height $s=h-r$ the two low points have
+$\foldcoord u=5/32<15/64\le s$. Since $\gamma\le1/2$, they lie
+in the doubled part. At heights $h$ and $h+r$ one has
+$s-\gamma\le r\le 1/64$ and the horizontal coordinates lie
+between $1/32$ and $13/32$. This verifies the first case.
+
+For $L_\beta\cup H_\beta$ with $\beta\le1/8$ use the same
+orientation. At the lower height,
+\[
+ \max(0,\beta-r)\le 1/8<5/32<15/64\le h-r+\beta .
+\]
+For $1/8\le\beta\le1/4$ use the reflected orientation. Now
+\[
+ \max(0,\beta-r)\le1/4<11/32<23/64\le h-r+\beta .
+\]
+In both cases, $s-1/2+\beta\le r$ on the upper two levels
+and all required horizontal coordinates are in $[1/32,15/32]$.
+Lemma~\ref{lem:amp} proves the planar assertions.
+
+Finally the slice $t=1/4$ of $V_{\beta,\gamma}$ contains all of
+$E(\gamma)$ because $t-1/2+\beta\le0$. Restriction to this slice
+preserves the squared distance and uses zero carry in the third
+coordinate. The first assertion gives the third. \hfill$\square$
+
+\section{Lean 4 verification architecture}
+
+The companion file \texttt{FourSite.lean} imports Mathlib.
+The checked environment was Lean~4.37.0-rc2 with Mathlib.
+The file uses functions on the ambient real space. An arbitrary
+function on a subset extends by zero outside that subset, and
+every evaluation in the hypothesis is guarded by membership.
+The integer carries in \texttt{Law} and \texttt{Law3} express
+the congruence coordinate by coordinate.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Declaration in \texttt{FourSite} & Mathematical content\\
+\midrule
+\texttt{Frame} & Coordinates, carries, costs and membership\\
+\texttt{jump} & Lemma~\ref{lem:jump}\\
+\texttt{doubleGap} & Inequality \eqref{eq:amplify}\\
+\texttt{impossible} & Contradiction at a fixed outer scale\\
+\texttt{noE} & First floor, including both endpoint parameters\\
+\texttt{noR} & Every superset of the two planar zones\\
+\texttt{noTower} & Every superset of the high zone\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof assumes availability at all $0<r\le1/64$,
+as established for the three regions. It uses induction to show
+$S(r)\ge n/2$ for each natural $n$ at every such scale.
+This weaker growth estimate also contradicts the Archimedean
+property. The three final dependency reports contain only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Identification of the named sets with their definitions in \cite{ER}
+is a mathematical reading of the source.
+
+\section*{Acknowledgment}
+OpenAI Codex agents assisted with the construction, adversarial
+checks, formalization and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend}
+F.~A. Behrend, On sets of integers which contain no three terms in
+arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\bibitem{EHPS}
+C.~Elsholtz, Z.~Hunter, L.~Proske and L.~Sauermann,
+Improving Behrend's construction: sets without arithmetic progressions
+in integers and over finite fields,
+\href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290}.
+\bibitem{ER}
+C.~Elsholtz and A.~Roth, A tower of reducible sets and new lower bounds
+for three-term progression-free sets in $\mathbb F_p^n$ and in the integers,
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1},
+30 November 2026. Definitions 4.1, 4.4, 5.1 and 6.1, Remark 6.7.
+\bibitem{EP}
+T.~F. Bloom (ed.), \emph{Erd\H os Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}
