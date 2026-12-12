@@ -649,6 +649,10 @@ lab/interval_l2_13/AffineSeventh.lean	-	-	no	7	0	0	no	no
 lab/interval_l2_13/Check17.lean	-	-	no	1	0	0	no	no
 lab/interval_l2_13/Numerics.lean	-	-	no	3	0	0	no	no
 lab/interval_l2_13/Projection8.lean	-	-	no	3	0	0	no	no
+lab/interval_shape/Moment.lean	-	-	no	2	0	0	no	no
+lab/interval_shape/Rows.lean	-	-	no	2	0	0	no	no
+lab/interval_shape/Shadow.lean	-	-	no	6	0	0	no	no
+lab/interval_shape/Singleton.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Absorption.lean	-	-	no	12	0	0	no	no
 lab/lasserre_fourier/Crossing.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Frequency.lean	-	-	yes	12	0	0	no	no

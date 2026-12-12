@@ -15,6 +15,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Interval Lasserre at 17](lab/interval_l2_13/README.md) | computer-assisted | Exact value 8, optimal 42-simplex, and [limits on the interval density](lab/interval_l2_13/interval.pdf) from 384/2687 to below 0.27624251 |
 | [Behrend 4c, six side stages](lab/behrend_4c/README.md) | computer-assisted | Exact lower witness at λ = 0.5603029834, fixed-cut upper witness at 0.560302961, [paper](lab/behrend_4c/paper.pdf) and continuous Green–Wolf transfer in Lean |
 | [P11 staircase and digit lifts](lab/p11_staircase/README.md) | computer-assisted | [Five-term bound](lab/p11_staircase/paper.pdf), four-term obstruction, exact window certificates and 686 finite cases |
+| [Problem 22, coefficient shape](lab/interval_shape/README.md) | computer-assisted, paper-only | [Complete rows through 80](lab/interval_shape/summary.csv), [theory](lab/interval_shape/shape.pdf), four Lean files and [companion findings](lab/interval_shape/FINDINGS.tsv) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | Exact profile at λ = 0.5603029833, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
 | `VERSION` | 0.23.0 | single version source |

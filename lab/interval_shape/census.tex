@@ -1,0 +1,142 @@
+\section{What a unique maximum would have to force}
+Suppose there is a unique maximum set $F$ and $r\ge2$. Its span
+is $n-1$, since otherwise a translate inside $[n]$ gives another
+maximum. Thus $n$ is a jump length. Reflection about $(n+1)/2$
+preserves $F$. The center cannot belong to $F$, since it would
+complete a triple with the endpoints. In particular $r$ is even.
+More generally for odd $r>1$ reflection pairs the maxima without
+fixed points, since any reflection-invariant odd set of size at
+least three contains a triple.
+
+\begin{proposition}\label{prop:singleton}
+Let $m$ and $z$ count inclusion-maximal progression-free sets
+of sizes $r-1$ and $r-2$ respectively. Form a multiset of
+$(r-2)$-sets by listing all such subsets of $F$ once, then listing
+the immediate lower shadow of each of the $m$ sets, with repetitions.
+Let $w$ be the number of entries minus the number of distinct entries.
+Then
+\[
+ \Delta_{r-1}<0\quad\Longleftrightarrow\quad
+ z>\tfrac12r(r+1)+(r+1)m+m^2+w .
+\]
+\end{proposition}
+\begin{proof}
+The nonmaximal $(r-1)$-sets are exactly the $r$ immediate subsets
+of $F$, so $t_{r-1}=r+m$. The distinct entries of the list are
+exactly the extendible $(r-2)$-sets. Indeed, any extension by one
+point is either maximal or lies inside $F$. Thus
+$t_{r-2}=z+\binom r2+(r-1)m-w$. Substitution into
+$\Delta_{r-1}=(r+m)^2-t_{r-2}$ proves the equivalence.
+\end{proof}
+
+For example, using $w\ge0$ the archived triples imply
+$z\ge73559$ at $n=74$ and $z\ge69760$ at $n=104$.
+These are lower bounds from the counts, not independent enumerations
+of the maximal sets. Uniqueness alone cannot determine the sign.
+To get infinitely many failures along this route one still needs
+infinitely many unique maxima and a lower bound on $z-w$ above the
+displayed threshold. Neither follows from the upper-tail estimate.
+
+\section{Finite census and verification}
+The OEIS table A334892 counts the sets containing the final point
+for positive $n$. Adding this row to the preceding complete row,
+with zero extension and initial row $(1)$, recovers all coefficients
+through $n=80$ \cite{oeis}. We checked all 957 entries through
+$n=70$ against A334187. The independent bit-mask search
+\texttt{rows.cpp} also reproduces all 831 positive entries through
+$n=64$. It fixes the minimum at zero, appends larger points in order,
+and forbids the reflections of earlier points about each appended point.
+These are precisely the new forbidden larger points. A nonempty set
+of span $d$ has $n-d$ translates for $d<n$. This proves the counting
+rule, subject to correct implementation.
+
+For $0\le n\le80$, every row is unimodal. Adjacent ties occur only
+at $(n,k)=(1,0),(3,1)$, denoting equality between $k$ and $k+1$.
+Among 1023 tests at $1\le k<r$, six are negative and none vanish.
+All 944 tests with $1\le k\le r-2$ are positive. The smallest
+interior ratio $t_k^2/(t_{k-1}t_{k+1})$ exceeds $13/10$, attained
+at $(80,6)$. Binomial normalization gives the same six failures,
+with equalities precisely at $k=1$. The smallest normalized ratio
+over the 867 interior tests with $k\ge2$ is $158/155$ at $(80,2)$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $r$ & $t_{r-2}$ & $t_{r-1}$ & $t_r$ & $\Delta_{r-1}$\\
+\midrule
+58 &19&34226&187&2&$-33483$\\
+59 &19&85112&500&4&$-90448$\\
+63 &20&33485&162&2&$-40726$\\
+64 &20&86719&408&4&$-180412$\\
+65 &20&205033&1096&8&$-439048$\\
+74 &22&79166&278&1&$-1882$\\
+\midrule
+84 &24&110811&416&1&62245\\
+104&28&76618&268&1&$-4794$\\
+114&30&112848&360&1&16752\\
+122&32&43999&320&1&58401\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first block contains all failures in the complete reconstruction.
+The second block gives selected archived tails \cite{atlas}. No
+full-row claim is made there. Prior Atlas and Dossier work by the
+Grok, Neon and Astra teams supplies the tail evidence. The $n=74$
+triple can also be read from the reconstructed OEIS data.
+
+\paragraph{Lean 4 verification architecture.}
+The accompanying standalone sources target Lean 4.35.0.
+\texttt{Rows.lean} uses kernel reduction to check signs and unimodality
+on the specified rows. \texttt{Moment.lean} proves the integer
+implications in Theorem~\ref{thm:initial} given the indicated bounds
+on the extension moments. In its notation $x=t_{k-1}$, $y=t_k$,
+$z=t_{k+1}$, $S=x\mu$, $Q=x\E M^2$, $B=xb$ and $u=n-k+1$.
+\texttt{Shadow.lean} checks the incidence comparison and descent
+given the finite shadow hypotheses. \texttt{Singleton.lean} checks
+the algebra in Proposition~\ref{prop:singleton} and the two numerical
+lower bounds. The enumeration, interpretation of the counts, coupling,
+container argument, Kruskal--Katona step and exceptional-set estimates
+remain outside the Lean proofs.
+
+\paragraph{Scope and credit.}
+The project was directed by Alexander Stephen Donahue, with
+AI-assisted derivation, coding and review using OpenAI Codex.
+Prior authors retain credit for their results and tables. This is an
+unrefereed analysis with no claim of priority. The middle degrees for
+general $n$, universal unimodality, and infinitely many negative
+minors remain unresolved here.
+
+\clearpage
+\input{figure}
+\smallskip
+\noindent\textbf{Reading the figure.}
+At each length the plotted ratio is $t_k^2/(t_{k-1}t_{k+1})$,
+once at $k=r-1$ and once minimized over $1\le k\le r-2$.
+Only the former falls below one. The near miss at $n=74$ is a
+strict failure since $278^2/79166<1$. Exact integer comparisons
+determine the signs before plotting. Data adapted from \cite{oeis}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+A.~P.~Heinz and F.~A.~C.~Cariboni, entries and extended tables
+\href{https://oeis.org/A334187}{A334187} and
+\href{https://oeis.org/A334892}{A334892},
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+See also A003002, A051013 and A262347. OEIS Foundation, CC BY-SA 4.0.
+\bibitem{atlas}
+A.~S.~Donahue and collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215cebcffe5a131b517e2074b07e4afdce244b9}{Erd\H{o}s 142 Atlas},
+claims ACOEF1, NW13F2 and TL26F4, and
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/000051c7c03c74712412f69bf9639939962a1747}{Frontier Dossier},
+archived enumeration receipts, 2026.
+\bibitem{wu}
+L.~Wu, \emph{Poincar\'e and transportation inequalities for Gibbs
+measures under the Dobrushin uniqueness condition},
+Ann. Probab. \textbf{34} (2006), 1960--1989.
+\href{https://arxiv.org/abs/math/0611635}{arXiv:math/0611635}.
+\bibitem{kk}
+J.~B.~Kruskal, \emph{The number of simplices in a complex},
+Mathematical Optimization Techniques (1963), 251--278.
+G.~O.~H.~Katona, \emph{A theorem of finite sets},
+Theory of Graphs, Proc. Colloq. Tihany (1968), 187--207.
+\end{thebibliography}
