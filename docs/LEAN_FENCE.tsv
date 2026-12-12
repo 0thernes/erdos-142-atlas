@@ -632,6 +632,9 @@ lab/behrend_depth5/Secant.lean	-	-	no	5	0	0	no	no
 lab/behrend_depth5/Seeds.lean	-	-	no	8	0	0	no	no
 lab/comb042_replay/ReturnCone.lean	-	-	no	5	0	0	no	no
 lab/comb042_replay/WalkRankings.lean	-	-	no	7	0	0	no	no
+lab/entropy_transfer/Host.lean	-	-	no	5	0	0	no	no
+lab/entropy_transfer/SamplingDeletion.lean	-	-	no	11	0	0	no	no
+lab/nearest_dimension/NearestDimension.lean	-	-	no	14	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no
 lab/sparse_formal/LocalWindows.lean	-	-	no	4	0	0	no	no
 lab/sparse_formal/OneThreeDensity.lean	-	-	no	24	0	0	no	no

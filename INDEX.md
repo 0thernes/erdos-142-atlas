@@ -9,6 +9,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
 | `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
+| [Random hosts and SP-42](lab/entropy_transfer/README.md) | derived, unrefereed | [Working paper](lab/entropy_transfer/random-hosts.pdf), finite Lean proofs and [nearest-dimension comparison](lab/nearest_dimension/README.md) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | Exact profile at λ = 0.5603029833, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
 | `VERSION` | 0.23.0 | single version source |

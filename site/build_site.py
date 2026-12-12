@@ -1000,9 +1000,10 @@ def build(variant: str = "index"):
 </header>""" % {
             "banner": esc(banner), "title": esc(PUBLIC_TITLE), "credit": esc(CREDIT),
             "version": esc(atlas_version()), "asof_lc": esc("30 November 2026 historical narrative"),
-            "lede": ("The state of the problem as of %s: bounds for every k, the bounded-difference ladder, "
+            "lede": ("The %s survey covers bounds for every k, the bounded-difference ladder, "
                      "exact values and certificates, formal status, AI-era claims and their checks, register "
-                     "counts, and the work of every contributing system." % esc(EDITION)),
+                     "counts, and the work of every contributing system. The 11 December update addresses "
+                     "<a href=\"#sp42\">random sampling and SP-42</a>." % esc(EDITION)),
         }
     else:
         article = typeset(synthesis_html(ROOT, file_url)) + "\n" + body_html

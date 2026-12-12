@@ -1,0 +1,476 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rk}{r_k}
+\newcommand{\rh}{\rho_k}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Progression-free sets in a random interval\\ at the scale \(np^{k-1}\)}
+\author{Erd\H os \#142 Atlas collaboration\\
+\small Directed by Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{Erd\H os \#142 Atlas working draft \(\cdot\) 11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(X\) be formed by retaining each point of an interval of length \(n\)
+independently with probability \(p\). Write \(\rh(m)=\rk(m)/m\) for the largest
+density avoiding a nonconstant \(k\)-term arithmetic progression. We give
+matching bounds up to constants depending only on \(k\) for the maximum
+size and the base-two logarithm of the number of progression-free subsets
+of \(X\). The scale of both is \(pn\rh(\max(1,\floor{np^{k-1}}))\).
+The proof combines a residue construction with weighted iteration of the
+Campos--Samotij container theorem. For \(k=3\) and \(p=n^{-c}\), \(0<c<1/2\),
+the ratio of the maximum to \(p r_3(n)\) becomes arbitrarily large on long
+intervals of lengths. This answers the Atlas question SP-42 in the negative.
+We also obtain a ratio-one result under slower thinning on a set of logarithmic
+density one, and a quantitative version of Yang's bounded-degree reduction.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D40, 05C65, 05A16.\par
+\smallskip
+\noindent\textit{Status.} AI-assisted research draft, unrefereed. The arguments
+below leave the unrestricted asymptotic equivalent in Erd\H os problem 142
+open. The constants implicit in the estimates may depend on the fixed
+integer \(k\ge3\).
+
+\section{Statement and context}
+Use \([n]=\{0,\ldots,n-1\}\), which is a translate of the usual interval.
+For a finite set \(X\) of integers let \(\rk(X)\) be the maximum size of a
+subset containing no \(k\)-term arithmetic progression of positive step.
+Write \(I_k(X)\) for the number of these subsets, including the empty set,
+and abbreviate \(\rk([n])=\rk(n)\). Define
+\[
+ Z_n(z)=\sum_{A\subseteq[n]\ \AP\text{-free}}z^{|A|}.
+\]
+All unmarked logarithms are natural. Put \(X=[n]_p\) for the independent
+sample and write
+\[
+ m=\max(1,\floor{np^{k-1}}),\qquad R=n\rh(m),\qquad W=pR .
+\]
+The identity \(\E I_k(X)=Z_n(p)\) follows by summing inclusion probabilities.
+
+\begin{theorem}\label{main}
+Uniformly for \(n\ge1\) and \(0<p\le1\), there is a constant \(C_k\ge1\) with
+\[
+ \tfrac{3\log 2}{16} W \le \log Z_n(p) \le C_k W .
+\]
+With probability at least \(1-\exp(-W/128)-\exp(-W)\),
+\[
+ \tfrac18 W \le \rk(X) \le \logtwo I_k(X)
+ \le \tfrac{C_k+1}{\log 2} W .
+\]
+In particular the estimates hold with high probability whenever \(np\to\infty\).
+\end{theorem}
+Indeed \(m\le np\) once \(np\ge1\). When \(m\) is large, \(W\ge\rk(m)\)
+tends to infinity, and for bounded \(m\) the conclusion is immediate.
+At \(p=1\) the order bound for the count is due to Morris, Ortega and
+Ru\'e \cite{mor}. At \(np^{k-1}\le1\) the expression \(W\) is simply \(np\).
+The intervening scale records the expected order of the number of
+progressions per sampled vertex.
+
+The question in the Atlas \cite{atlas} asks whether for \(k=3\) the random
+maximum is asymptotic to \(p r_3(n)\) when \(p\ge n^{-1/2+\varepsilon}\).
+Section~\ref{negative} shows why even a constant multiple of that prediction
+can be insufficient. This concerns a finer normalization than the relative
+density in random Szemer\'edi theorems. Balogh, Liu and Sharifzadeh
+\cite{bls} study sparse random hosts using bounds on extremal density.
+The connection between the number of progressions in a ground set and
+the size of a progression-free subset also occurs in O'Bryant \cite{ob}.
+Our upper bound uses the modular grids and iteration in \cite{mor,pc}.
+The key change is to charge a fingerprint of size \(s\) the weight \(p^s\)
+and compare every intermediate set with \(n\rh(m)\).
+
+\section{A lower bound from residue classes}\label{lower}
+Choose an extremal \(A\subseteq[m]\) and put
+\(U=\{x\in[n]:x\bmod 2m\in A\}\), \(T=|U|\).
+Each chosen class occurs at least \(n/(4m)\) times. For \(n\ge2m\) use
+\(\floor{n/(2m)}\ge n/(4m)\), and otherwise use its first occurrence.
+Thus \(T\ge R/4\). On an arithmetic progression in \(U\), every consecutive
+second difference of the residues is divisible by \(2m\) and has absolute
+value at most \(2(m-1)\). It vanishes. Reversing a decreasing progression if
+necessary shows that all residues coincide. Hence we need only handle
+progressions within individual residue classes.
+
+In a class of length \(\ell\) the count is
+\(\sum_{d\ge1}(\ell-(k-1)d)_+\le \ell(\ell-1)/(2(k-1))\).
+To see this, count by the first site and sum
+\(\floor{j/(k-1)}\) over \(0\le j<\ell\).
+Since \(\ell-1\le n/(2m)\), the expected number surviving in this class
+is at most
+\[
+ p\ell\,\frac{np^{k-1}}{4m(k-1)}\le p\ell/4 .
+\]
+Deleting one point from each surviving progression gives
+\(\E Y\ge 3pT/4\) for \(Y=\rk(X\cap U)\). Jensen's inequality and
+\(I_k(X)\ge 2^Y\) give the first lower bound.
+
+Expose the \(T\) bits in \(U\). Adding a single point increases the maximum
+by zero or one. The \(i\)-th Doob increment is \((\xi_i-p)d_i\), with
+\(\xi_i\) the next bit and \(0\le d_i\le1\) the conditional difference of
+the two future means. For \(s\ge0\) the conditional log moment generating
+function of the negative increment at \(s\) is at most
+\(p(e^{-s d_i}-1+s d_i)\le ps^2/2\). Iterating and taking \(s=1/4\)
+yields \(\Prob(Y<pT/2)\le e^{-pT/32}\), as required.
+In particular this half of Theorem~\ref{main} is independent of containers.
+
+\section{Weighted iteration}\label{upper}
+We spell out the input used from Campos and Samotij \cite[Theorem A]{cs}.
+On a finite vertex set \(V\) with the \(k\)-uniform progression hypergraph,
+take \(0<q\le1/(8k^2)\). Each independent set \(I\) is assigned a
+fingerprint \(S\subseteq I\) of size at most \(8k^2q|V|\) and a set
+\(B=B(S)\supseteq I\). On \(B\) there is a family \(\mathcal D\) covering
+the induced edges, in the sense that each edge contains a member of
+\(\mathcal D\), with
+\[
+ 2\le |D|\le k,\qquad \sum_{D\in\mathcal D}q^{|D|}\le q|B| .
+\]
+Members larger than \(k\) may be discarded. Thus
+\(|\mathcal D|\le q^{1-k}|B|\).
+We also use the Behrend--Rankin estimate in the form \cite{rankin}
+\[
+ \rho_k(v)\ge\exp(-C(\log(ev))^\alpha),\qquad
+ \alpha=1/\ceil{\logtwo k}<1,\quad v\ge1.
+\]
+It holds after enlarging \(C=C(k)\) for small \(v\).
+
+\begin{lemma}\label{cap}
+There is a fixed \(L_0=L_0(k)\) such that if
+\(L_0\le\lambda\le1/\rh(m)\), then every such \(B\subseteq[n]\) at
+\(q=p\lambda^{-3}\) has size at most \(\lambda R\).
+\end{lemma}
+\begin{proof}
+Take \(L_0\) sufficiently large in terms of \(k\). Since
+\(L_0\le\lambda\le\exp(C(\log(em))^\alpha)\), the integer \(m\) must be large,
+and uniformly over the allowed range we have
+\[
+ v=\floor{m\lambda^{-4k}}\ge m\lambda^{-4k}/2\ge 1 .
+\]
+Take a prime \(2n<P<4n\) and a uniform affine image \(J=a[v]+b\)
+in \(\Z/P\Z\), \(a\ne0\). A point belongs with probability \(v/P\),
+and conditional on that, any different point belongs with probability
+\((v-1)/(P-1)\) by double transitivity. Remove one point of each fully
+present cover member. The expected remainder is at least
+\[
+ |B|\frac vP\left(1-q^{1-k}\frac{v-1}{P-1}\right)
+ \ \ge\ |B|\frac v{2P}.
+\]
+Indeed \(m\le np^{k-1}\) in this range, and the subtracted term is
+at most \(\lambda^{3(k-1)-4k}\). A progression in the remaining
+indices would induce a modular progression in \([n]\). Its consecutive
+second differences have absolute value below \(P\), so this is an integer
+progression, impossible after deletion. The affine map is injective on
+\([v]\). Thus \(|B|\le2P\rh(v)\).
+
+Put \(s=\floor{m/(2v)}\). Combining extremal digits as \(x+2vy\)
+gives \(\rk(m)\ge\rk(v)\rk(s)\). The residue argument in
+Section~\ref{lower} makes the low digit constant along any progression,
+and then the high digit is constant too. As \(vs\ge m/4\) and
+\(s\le\lambda^{4k}\), this gives
+\[
+ |B|\le32 R/\rh(s)\le 32 R\exp(O_k((\log\lambda)^\alpha))
+ \le\lambda R .
+\]
+\end{proof}
+
+At a node with residual ground set \(V\) of size at most \(2\lambda R\)
+apply the lemma and recurse on \(B(S)\setminus S\). Removing the
+fingerprint keeps the following accounting exact. Along each path the fingerprints are disjoint
+and the leaf is disjoint from their union. For \(u=\lambda^{-3}\) the sum of
+the weights of the branches is bounded by
+\begin{align*}
+ \sum_{s\le8k^2q|V|}\binom{|V|}{s}p^s
+ &\le u^{-8k^2 q|V|}(1+pu)^{|V|}\\
+ &\le\exp\{O_k(pR\lambda^{-2}\log\lambda)\}.
+\end{align*}
+Here \(s\) is integral and the inequality includes the empty fingerprint.
+Every independent set is represented on a path as the union of the recorded
+fingerprints and an independent subset of the final residual set.
+
+Start at \(\lambda=n/(2R)\), halving while \(\lambda\ge L\ge L_0\).
+If the initial scale is smaller than \(L\), use the root as the only leaf.
+Terminal sets have size at most \(2LR\). Summing the geometric costs bounds
+the sum of \(p^{|F|}\) over paths with total fingerprint \(F\) by
+\begin{equation}\label{paths}
+ \exp\{O_k(W L^{-2}\log L)\}.
+\end{equation}
+Paths are counted with multiplicity. For \(L=L_0\) each leaf contributes
+at most \((1+p)^{2L_0R}\) after its fingerprint weight. This proves the
+upper bound on \(Z_n(p)\). Markov's inequality now bounds the probability
+of \(I_k(X)>\exp((C_k+1)W)\) by \(e^{-W}\), completing Theorem~\ref{main}.
+
+\begin{corollary}\label{coeff}
+Let \(I_{k,j}(n)\) count the \(j\)-element progression-free subsets of
+\([n]\), \(1\le j\le\rk(n)\). For fixed \(n\) write \(W(p)=W\) as above
+and let \(p_j\) be the smallest element of \(\{1,1/2,1/4,\ldots\}\)
+with \(W(p_j)\ge j\). Uniformly in \(n,j\),
+\[
+ \log I_{k,j}(n)=j\log(1/p_j)+O_k(j).
+\]
+\end{corollary}
+\begin{proof}
+Existence follows from \(W(1)=\rk(n)\) and \(W(p)\le np\).
+For \(v\le w\), tiling gives \(\rh(w)\le2\rh(v)\), hence
+\(W(p_j)\le 4 W(p_j/2)<4j\). The upper bound follows by retaining
+the \(j\)-th term of \(Z_n(p_j)\).
+
+Choose a sufficiently large constant \(A=A(k)\).
+If \(Ap_j\le1\), the effective lengths \(m,m'\) at \(p_j,Ap_j\)
+satisfy \(1\le m'/m\le 2A^{k-1}\). For \(m'<2m\) monotonicity gives
+\(\rh(m')\ge\rh(m)/2\). Otherwise the digit product with
+\(s=\floor{m'/(2m)}\) gives \(\rh(m')\ge\rh(m)\rh(s)/4\).
+Consequently \(W(Ap_j)\gg_k A\exp(-O_k((\log A)^\alpha))j\).
+Take \(A\) large enough that this is at least \(128j\). The lower
+tail in Section~\ref{lower} shows that a sample at \(Ap_j\) contains
+an independent \(j\)-set with probability at least \(1/2\).
+The union bound gives \(I_{k,j}(n)(Ap_j)^j\ge1/2\). If \(Ap_j>1\),
+use \(I_{k,j}(n)\ge1\). This proves both cases.
+\end{proof}
+This estimate retains the unknown extremal function at a shorter length.
+Compare the estimate in \cite[appendix, equation (6)]{pc}, expressed
+instead through \(\rk(n)/j\).
+
+\section{A negative answer to SP-42}\label{negative}
+For \(k=3\), let \(f(j)=\log(1/\rho_3(2^j))\) for integers \(j\ge0\).
+Partitioning into halves makes \(f\) nondecreasing. The Bloom--Sisask
+estimate \cite{bs} gives \(f(j)\ge 2b j^{1/9}\) for some \(b>0\)
+and all sufficiently large \(j\). This input suffices independently of the
+stronger preprint estimate in \cite{rag}.
+
+\begin{theorem}\label{failure}
+Fix \(0<c<1/2\), \(p=n^{-c}\), \(\gamma=1-2c\). Take any coupling
+of the random intervals over \(n\) with the required marginal laws.
+For each fixed \(a\in(\gamma,1)\) there is a deterministic sequence
+of integers \(t\to\infty\) such that almost surely, eventually throughout
+each entire window \(2^t\le n\le2^{at/\gamma}\),
+\[
+ \frac{\logtwo I_3([n]_p)}{p r_3(n)}
+ \ \ge\ \frac{r_3([n]_p)}{p r_3(n)}
+ \ \ge\ \exp\!\big(\Omega_{a,c}((\log n)^{1/9})\big).
+\]
+For every fixed \(M>0\) the set on which the second ratio exceeds \(M\)
+has upper logarithmic density at least \(2c\), almost surely.
+\end{theorem}
+\begin{proof}
+Take strict record times \(t\) of
+\(\floor{f(t)}-\floor{bt^{1/9}}\), which is unbounded above. Then
+\[
+ f(t)-f(\floor{at})\ge b(1-a^{1/9})t^{1/9}-2 .
+\]
+On the indicated window \(m=\floor{n^\gamma}\le2^{at}\).
+For \(v\le w\), tiling gives
+\(\rh(w)\le(1+v/w)\rh(v)\).
+Consequently \(\rho_3(n)\le2\rho_3(2^t)\) and
+\(\rho_3(m)\ge\rho_3(2^{\floor{at}})/2\).
+For the latter inequality, tile when \(m\le 2^{\floor{at}}\) and use
+monotonicity of \(r_3\) and \(m<2^{\floor{at}+1}\) otherwise.
+The lower tail from Section~\ref{lower} is summable over \(n\), since
+\(W=n^{1-c-o(1)}\). Borel--Cantelli gives the window assertion.
+
+At \(x=\floor{2^{at/\gamma}}\), the window contributes
+\((1-\gamma/a+o(1))\log x\) to the harmonic sum up to \(x\).
+Intersect probability-one events for a countable sequence \(a\uparrow1\)
+and all positive integer thresholds. Taking the limsup of the sum divided
+by \(\log x\) proves the claim.
+\end{proof}
+
+In particular for each \(0<\varepsilon<1/2\) one can take
+\(c=1/2-\varepsilon\) at the lower endpoint in SP-42. Even restricting to
+an arbitrary set of logarithmic density one cannot restore that assertion.
+The proof gives upper logarithmic density, without a lower-density claim.
+If one takes Raghavan's Theorem 1.4 \cite{rag} as input, replace the record
+weight for large \(t\) by \(b(t/\log t)^{1/6}\). Its ratio at \(\floor{at}\)
+and \(t\) tends to \(a^{1/6}\). This upgrades the exponent inside the
+exponential to \(\Omega_{a,c}((\log n/\log\log n)^{1/6})\), conditional
+on that preprint.
+
+There is also an obstruction before polynomial thinning. At the same
+record times, take \(n=2^t\) and \(p=2^{-t^\eta}\), \(8/9<\eta<1\).
+Now \(m\le2^{\floor{t-t^\eta}}\) eventually. Concavity gives
+\(t^{1/9}-(t-t^\eta)^{1/9}\ge t^{\eta-8/9}/9\). The proof yields a
+ratio at least \(\exp(\Omega(t^{\eta-8/9}))\) along this subsequence.
+
+\section{Sharp transfer on typical lengths}\label{positive}
+The obstruction leaves room for slower thinning. Pollard and OpenAI Codex
+\cite{pc} obtained sharp deterministic counting on a set of logarithmic
+density one. See also Yang \cite[Theorem 5.2]{yang}. We adapt the
+two-stage argument of \cite{pc} with a variable width and apply it to
+the random host itself.
+
+\begin{theorem}\label{typical}
+Fix \(k\ge3\), \(\alpha=1/\ceil{\logtwo k}\) and a nonnegative function
+\(h(t)=o(t^{1-\alpha})\) on the positive integers.
+For independent uniform \([0,1]\) labels \(U_x\) let
+\(X_p=\{x\in[n]:U_x\le p\}\). There is a deterministic set \(G\) with
+\(\sum_{n\le x,\,n\in G}1/n\sim\log x\) such that almost surely
+\[
+ \rk(X_p)\sim\logtwo I_k(X_p)\sim p\rk(n)
+\]
+as \(n\to\infty\) in \(G\), uniformly for
+\(2^{-h(\floor{\logtwo n})}\le p\le1\).
+\end{theorem}
+\begin{proof}
+Write \(t=\floor{\logtwo n}\), \(u=\ceil{h(t)}+\ceil{\logtwo(t+2)}\),
+\(H=20ku\), \(v=2^{t-H}\), \(K=2^{t+H}\), and \(r=\rk(n)\).
+All arguments below are for sufficiently large \(t\).
+
+First cover the deterministic independent sets by sets of size at most
+\(2Lr\) using the construction of \eqref{paths} with sampling weight one,
+\(L=2^{2u}\). For this use retain the entire child \(B\), including its
+fingerprint, as the next parent. The unweighted branching bound is
+unchanged, since it depends only on the current size. Thus its size is at most
+\(\exp(O_k(rL^{-2}\log L))\). On each member use the container
+theorem one more time at \(q=2^{-5u}\), again retaining the whole child.
+The resulting family \(\mathcal B\) covers all independent sets and
+\[
+ \log|\mathcal B|\ll_k r L^{-2}\log L + Lr q\log(e/q)
+ \ll_k r\,2^{-2u}.
+\]
+
+Here we need near-unit constants. For \(B\in\mathcal B\) use the prime-step
+grid of \cite[Section 2]{pc}. Take \(d=2^{H/2}\), a uniform prime
+\(\ell\le d\), and independently a uniform start in
+\(\{-dv,\ldots,n-1\}\). In the grid \(\mathrm{start}+\ell[v]\),
+each site of \([n]\) occurs with probability \(v/(n+dv)\).
+For a pair of distinct sites the probability is at most this times
+\((\logtwo n)/\pi(d)\), since \(\ell\) must divide their difference,
+where \(\pi(d)\) counts primes up to \(d\).
+Delete one site per fully present cover member. As the remaining indices
+are progression-free,
+\[
+ \rk(v)\ge |B|\frac{v}{n+dv}
+ \left(1-q^{1-k}\frac{\logtwo n}{\pi(d)}\right).
+\]
+Using \(\pi(d)\gg d/\log d\), the loss in parentheses is
+\(O_k((t+1)u\,2^{-(5k+5)u})\), and \(dv/n\le2^{-H/2}\).
+Thus \(|B|\le(1+o(1))n\rh(v)\).
+
+Set \(f_k(s)=\log(1/\rh(2^s))\), a nondecreasing function bounded by
+\(O_k((s+1)^\alpha)\). On each dyadic block \(T\le t<2T\), take
+\(H_*=\max H(t)=o(T^{1-\alpha})\) over the block. Counting each increment
+of \(f_k\) at most \(2H_*\) times gives
+\[
+ \sum_{t=T}^{2T-1}(f_k(t+H)-f_k(t-H))
+ \le 2H_* f_k(2T+H_*)\ll_k H_* T^\alpha=o(T).
+\]
+Omit shells with difference above \((H_* T^{\alpha-1})^{1/2}\).
+Only \(o(T)\) shells are lost per block, each of bounded harmonic mass.
+Summing blocks (bounding a partial block by a whole one) gives the required
+set \(G\). Along \(G\), tiling \([K]\) by intervals of length at most
+\(n\) gives \(\rh(v)=(1+o(1))\rh(K)\le(1+o(1))(1+n/K)\rh(n)\).
+Thus all final containers have size at most \((1+o(1))r\).
+
+From now on restrict to \(n\in G\). Put \(p_0=2^{-h(t)}\) and \(\epsilon=t^{-1/2}\). Use a geometric mesh of
+ratio \(1+\epsilon\) from \(p_0\) to \(1\), including both endpoints.
+There are \(O((1+h(t))\sqrt t)\) values. At each value a fixed maximum
+independent set retains at least \((1-\epsilon)pr\) points, and every
+container retains at most \(p\max_{B\in\mathcal B}|B|+\epsilon pr\),
+except with probability at most
+\((1+|\mathcal B|)\exp(-\Omega(pr/t))\) by binomial tail bounds.
+This is summable over all lengths and mesh points since
+\(\log|\mathcal B|\ll_k p_0r/t^2\) and \(p_0r=n^{1-o(1)}\).
+Apply Borel--Cantelli. The log count is bounded above by the largest
+retained container size plus \(\logtwo|\mathcal B|\), and below by the
+retained maximum-set size. Monotonicity interpolates both bounds between
+mesh points with relative loss \(1+o(1)\).
+\end{proof}
+
+\section{A reduction at every length}\label{reduction}
+Yang \cite[Proposition 5.3]{yc} gives the bounded-degree equivalence
+below. We give a quantitative variant by varying the power in the
+container iteration. This concerns the all-lengths question
+of Cameron and Erd\H os as formulated in \cite[Question 7.1]{mor}.
+Let \(\Delta(B)\) be the largest number of \(k\)-term progressions in
+\(B\) through one site, zero for the empty set. Write
+\[
+ M_D(n)=\max_{B\subseteq[n],\,\Delta(B)\le D}\logtwo I_k(B).
+\]
+\begin{theorem}\label{local}
+For integer \(D\ge1\) and every \(\varepsilon>0\), uniformly in \(n\),
+\[
+ 0\le\logtwo I_k([n])-M_D(n)\ll_{k,\varepsilon} \rk(n)D^{-1/k+\varepsilon}.
+\]
+Thus sharp counting along any prescribed sequence is equivalent to
+\(M_D(n)/\rk(n)\to1\) along that sequence for every fixed \(D\).
+\end{theorem}
+\begin{proof}
+Fix an integer \(b\ge3\) with \(1/(bk)<\varepsilon\). Use
+Lemma~\ref{cap} and the iteration at \(p=1\) with \(q=\lambda^{-b}\)
+and \(v=\floor{n\lambda^{-(b+1)k}}\). For clarity, the pair loss is
+at most \(\lambda^{b(k-1)-(b+1)k}\), the high digit satisfies
+\(s\le\lambda^{(b+1)k}\), and the cap follows with a threshold
+depending on \(k,b\). The branching calculation with \(u=\lambda^{-b}\)
+costs \(O_{k,b}(r\lambda^{1-b}\log\lambda)\) bits at each scale,
+where \(r=\rk(n)\).
+
+For large \(D\) stop at \(L=D^{1/(bk)}\) and apply one more step
+at \(q=L^{-b}\). As in Theorem~\ref{typical}, retain entire children.
+The total cost including that last step is
+\(O_{k,b}(rL^{1-b}\log L)\) bits.
+Every final \(B\) has size at most \(2Lr\). Each member of its cover
+contains a pair, and a pair lies in at most \(\binom{k}{2}\)
+progressions, by specifying its two positions. Hence the number of
+progressions in \(B\) is at most \(\binom{k}{2}q^{1-k}|B|\).
+Delete the vertices of degree greater than \(D\), at most
+\(2k\binom{k}{2}r L^{1+b(k-1)}/D = 2k\binom{k}{2}rL^{1-b}\) sites. Each costs at most one bit, and
+the rest has maximum degree at most \(D\). Sum the resulting bounds
+over all containers and use
+\(L^{1-b}\log L\ll_{k,\varepsilon} D^{-1/k+\varepsilon}\).
+For bounded \(D\) use Theorem~\ref{main} at \(p=1\).
+The equivalence follows since \(r\le M_D(n)\le\logtwo I_k([n])\), by
+taking a maximum independent set, and we may let \(D\) grow after the
+limsup over lengths.
+\end{proof}
+The fixed-degree estimates in this equivalence remain to be proved.
+Theorem~\ref{failure} addresses random hosts and does not disprove
+deterministic sharp counting.
+
+\section{Verification and provenance}
+The accompanying Lean 4.35.0 files use the standard library.
+\texttt{Host.lean} proves that progression residues are constant in the
+construction, that independent choices within the classes combine, and
+that unbounded integer differences have arbitrarily late strict records.
+\texttt{SamplingDeletion.lean} proves the deletion inequality and its
+double-counted finite-sample version. These certificates do not check
+the container theorem, the imported analytic estimates, the asymptotic
+arguments or the probability bounds. A separate exact enumeration checks
+small instances of the identities. Neither the enumeration nor the
+formal lemmas constitute an end-to-end formalization.
+
+Alexander Stephen Donahue directed the Atlas project. Codex and collaborating
+AI agents developed and checked this draft using the earlier Atlas teams'
+dossier and the sources below. The use of modular grids and the two-stage
+prime-grid argument owes particularly to Morris--Ortega--Ru\'e and
+Pollard--OpenAI Codex. No claim of historical priority is made.
+
+\begin{thebibliography}{10}
+\bibitem{atlas} A. S. Donahue and collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215cebcffe5a131b517e2074b07e4afdce244b9/research_notes}{Erd\H os 142 Atlas}, Opus research dossier, note 91, SP-42 and SP-43.
+\bibitem{bls} J. Balogh, H. Liu and M. Sharifzadeh,
+\href{https://arxiv.org/abs/1605.03172}{The number of subsets of integers with no \(k\)-term arithmetic progression}, Corollary 1.5.
+\bibitem{bs} T. F. Bloom and O. Sisask,
+\href{https://arxiv.org/abs/2309.02353}{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, Theorem 1.
+\bibitem{cs} M. Campos and W. Samotij,
+\href{https://doi.org/10.1007/s00493-026-00214-1}{Towards an optimal hypergraph container lemma}, Theorem A.
+\bibitem{mor} P. Morris, M. Ortega and J. Ru\'e,
+\href{https://arxiv.org/abs/2607.17746}{Counting subsets of integers free of arithmetic configurations}, Section 5 and Question 7.1.
+\bibitem{rankin} K. O'Bryant, \href{https://arxiv.org/abs/0811.3057}{Sets of integers that do not contain long arithmetic progressions}.
+\bibitem{ob} K. O'Bryant, \href{https://math.colgate.edu/~integers/n18/n18.pdf}{Thick subsets that do not contain arithmetic progressions}, Integers 13 (2013), A18.
+\bibitem{pc} J. Pollard and OpenAI Codex, \href{https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d}{Counting progression-free subsets at almost every logarithmic scale}, 27 November 2026, Sections 1--4 and appendix.
+\bibitem{rag} R. Raghavan, \href{https://arxiv.org/abs/2603.27045}{Improved bounds for 3-progressions}, preprint, Theorem 1.4.
+\bibitem{yang} T. Yang, \href{https://arxiv.org/abs/2611.39808}{Hypergraph containers with deferred constraints}, Section 5.2.
+\bibitem{yc} T. Yang, \href{https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf}{Counting sets without arithmetic progressions}, companion manuscript, Proposition 5.3.
+\end{thebibliography}
+\end{document}

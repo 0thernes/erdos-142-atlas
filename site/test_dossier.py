@@ -134,6 +134,15 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("no evidence in the repository", self.text)
         self.assertIn("platform", self.text)
 
+    def test_sampled_interval_update(self):
+        self.assertIn('id="sp42"', self.page)
+        self.assertIn("SP-43", self.text)
+        self.assertIn("paper-only", self.text)
+        for path in ("lab/entropy_transfer/random-hosts.pdf", "lab/entropy_transfer/README.md",
+                     "seats/codex-sp42.md"):
+            self.assertIn("/main/" + path, self.page)
+            self.assertTrue((ROOT / path).is_file())
+
     def test_status_and_new_preprints(self):
         self.assertIn("AI-assisted working document, not peer-reviewed", self.text)
         self.assertIn("is open", self.text)

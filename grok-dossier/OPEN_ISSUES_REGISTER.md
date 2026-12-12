@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 779 | 389 | — | 389 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 783 | 391 | — | 391 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,24 +22,24 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 389 | The recorded question or action is outstanding in its source row. |
+| open | 391 | The recorded question or action is outstanding in its source row. |
 | fixed | 306 | The row records a repair or a resolved defect. |
-| accepted | 70 | The observation or result is retained under its stated evidence label. |
-| refuted | 13 | Evidence contradicts the recorded claim. Its history is preserved. |
+| accepted | 71 | The observation or result is retained under its stated evidence label. |
+| refuted | 14 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
 
 ### Rechecked historical actions
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 389 findings whose source row says open, the later review records the following outcomes.
+Of the 391 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 355 |
+| No later adjudication recorded | 357 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 389 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 9.
+Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 11.
 
 ## A. Sweep items
 
@@ -616,7 +616,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 |---|---|---|---|---|---|---|
 | NOV01 | issue | verified | open | Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A2623… | docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01) | add the gate to CI; fix the GA16 allow-window false positive |
 
-### Unattributed (shared scripts/gen_tables.py) (9)
+### Unattributed (shared scripts/gen_tables.py) (11)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -625,6 +625,8 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | DS21F1 | gap | proof-checked | open | Sharpened the all-dimension Degree-6 nonnegative Lasserre feasible-point lower value (muCap3 exhibits a feasible point of FeasibleL3PlusF3; relaxation validity standard, not formalized) from 3^n / 7 to L_3^+(H_3(F_3^n)) ≥ 3^n / 6 (+16.7%)… | lean/Lasserre3CapSetCert.lean; lean/Lasserre3CapSetPairs.lean; lean/Lasserre3CapSetLinearBarrier.lean; lean/VerifyCapSetDeg6SandwichAxioms.… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Determine whether L_3^+(H_3(F_3^n))/3^n can be pushed above 1/6 or whet… |
 | DS21F2 | gap | proof-checked | open | Narrowed the asymptotic window between earlier and current Degree-6 relaxation values by exact factor 765/287 ≈ 2.666× from [1/7, 13/40] (width 51/280) down to [1/6, 47/200] (width 41/600); Degree-6 relaxation values: lower point muCap3 (≥… | lean/Lasserre3CapSetUpper.lean; lean/VerifyCapSetDeg6SandwichAxioms.lean; lean/palomar_capset_deg6_sandwich/six_kernel_receipt.txt; lab/cap… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Pin down the exact asymptotic Degree-6 cap-set constant gamma_3 ∈ [1/6,… |
 | NW11F8 | gap | computer-assisted | open | Next open bounded-difference and SDP frontiers discovered after closing Triple52 (D=52..64) and Four27 (D=27..34): (1) k=3 period-85 lower witness of weight 17 (density 17/85 = 1/5) avoids 3-APs through D=84, giving beta_3(65..84) ≥ 1/5 (n… | lab/cutoff52-64/README.md; lab/cutoff27-34/README.md; lean/SheraliAdamsBarrier.lean; arXiv:0907.2831; priority: unverified | Target beta_3(65), beta_4(35), beta_5(25) exact closure in [5/9, 3/5], and Lasserre-2/3 PSD integrality gaps on larger-RAM runs. |
+| SP42F2 | gap | derived | open | For fixed k≥3 and np tending to infinity, the maximum and log2 count in [n]_p have order pn r_k(m)/m with high probability, m=max(1,floor(np^(k-1))). Constants may depend on k. The effective density is still unknown. | lab/entropy_transfer/random-hosts.tex, theorem main. S17, S25, S26 and Campos-Samotij Theorem A, arXiv:2408.06617. | Find sharp constants at polynomial thinning and check prior art. Priority unverified. |
+| SP42F3 | blindspot | paper-only | open | Ratio-one transference holds for slower thinning on a logarithmic-density-one set in the draft. This leaves open deterministic sharp counting at all lengths (SP-43). | lab/entropy_transfer/random-hosts.tex, theorem typical. Pollard and OpenAI Codex S26. Yang S58 and companion paper. | Control the exceptional lengths or construct a deterministic obstruction. |
 | TSFIT1 | gap | computer-assisted | open | A 3-body simulated annealer plus greedy repair (an independent Python reimplementation of the Moonlab / quantum-quake annealing pattern, not the Moonlab binary) matches the exact r3(N) at 19 of 21 lengths N=20..40; it misses N=36 and N=37… | lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json; tsotchke/REPO_MAP.md | test N=41..60; quadratize for the literal Moonlab QUBO API |
 | TSFIT2 | gap | derived | open | Lee-Yang zero scaling: the closest zero distance to the positive real axis fits min_dist ~ 1.127 N^(-0.627), R^2=0.9988, over Neon's exact partition-function rows N=4..24. The zeros approach the positive real axis; this is a finite power-l… | neon4-dossier/lab/results/probe_spinglass_fourier_games.json (P2A rows); lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json | extend the coefficient vectors to N=40+; test the exponent against 1/2 and 1 |
 | TSFIT3 | gap | verified | open | The Tsotchke stack has 27 public repos (17 personal, 10 corporate), 492 KB of READMEs, mapped in tsotchke/FIT_MATRIX.tsv. The high-fit instruments are Eshkol (AD/optimization), Moonlab (annealing), QGTL (natural gradient), spin_based_neura… | tsotchke/REPO_MAP.md; tsotchke/FIT_MATRIX.tsv; GitHub API audit 2026-12-01 | run the Eshkol/QGTL variational experiment; test Moonlab at N=41..60 |

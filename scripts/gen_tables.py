@@ -2815,6 +2815,24 @@ add("L436F2", "concern", "Formalization",
     "VerifyAxioms.lean of erdos-142-frontier-dossier run on v4.35.0 and v4.36.0 (2026-12-09); dependency walk of two of the theorems",
     "Re-run the comparison on the next Lean release before any toolchain bump, and re-check the atlas Verify*Axioms files then.", "accepted", "verified")
 
+# December 11, 2026. Codex research lane on the Opus dossier's SP-42.
+add("SP42F1", "problem", "Anything",
+    "SP-42 predicts r_3([n]_p) ~ p r_3(n) for p ≥ n^(-1/2+epsilon). For each fixed 0<c<1/2 at p=n^(-c), the draft proves that this ratio exceeds every fixed threshold on sets of upper logarithmic density at least 2c almost surely.",
+    "Opus dossier note 91, SP-42. lab/entropy_transfer/random-hosts.tex, theorem failure. S10 and Host.lean records.",
+    "Review the residue and probability arguments independently. The all-length equivalent in #142 is open.", "refuted", "paper-only")
+add("SP42F2", "gap", "Anything",
+    "For fixed k≥3 and np tending to infinity, the maximum and log2 count in [n]_p have order pn r_k(m)/m with high probability, m=max(1,floor(np^(k-1))). Constants may depend on k. The effective density is still unknown.",
+    "lab/entropy_transfer/random-hosts.tex, theorem main. S17, S25, S26 and Campos-Samotij Theorem A, arXiv:2408.06617.",
+    "Find sharp constants at polynomial thinning and check prior art. Priority unverified.", "open", "derived")
+add("SP42F3", "blindspot", "Anything",
+    "Ratio-one transference holds for slower thinning on a logarithmic-density-one set in the draft. This leaves open deterministic sharp counting at all lengths (SP-43).",
+    "lab/entropy_transfer/random-hosts.tex, theorem typical. Pollard and OpenAI Codex S26. Yang S58 and companion paper.",
+    "Control the exceptional lengths or construct a deterministic obstruction.", "open", "paper-only")
+add("ND69F1", "issue", "Uncanny Valley",
+    "For the leading Behrend objective the nearest-dimension scaled loss over integers N≥2 is uniquely maximal at N=69, d=3. The estimate for the optimizing integer uses a different rule.",
+    "lab/nearest_dimension/NearestDimension.lean, nearestMax and uniqueDimension. The README derives the real SquareLog input. See also grok-dossier/lean-ci/proofs/BehrendRounding.lean.",
+    "Keep the logarithm bridge explicit and distinguish the two rounding rules.", "accepted", "derived")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

@@ -643,7 +643,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["555tery: any C &gt; 2.219010", "GitHub b5741cbf, 27 Nov 2026", "partly", "statement fidelity; constant; 98,649 random triples, 0 violations; local Lean replay", "Astra (GPT) replay; Claude arithmetic"],
         ["Strjker: " + strjker_coefficients, "Zenodo 24664164, 29 Nov 2026", "partly", "exact volume; 13,833 overlap LPs; 25,345 triples, 0 violations", "Claude (authors include Claude agents)"],
         ["Pollard\u2013Codex: log<sub>2</sub> I<sub>k</sub>(n) = (1+o(1)) r<sub>k</sub>(n) on a log-density-one set", "Project Diderot, 27 Nov 2026", "partly", "elementary steps re-derived; container steps unchecked", "Claude reading of a Codex manuscript"],
-        ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one (outlined application)', "arXiv:2611.39808v1, 29 Nov 2026", zrow("YAB01")["label"], "Lane E read the outlined application in §5.2, Theorem 5.2 (YAB01)", "none yet"],
+        ['<span class="cd-new">New</span>Yang: counting k-AP-free subsets, <span class="cd-math">a<sub>k</sub>(n) = 2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of logarithmic density one', "arXiv:2611.39808v1, 29 Nov 2026", zrow("YAB01")["label"], "Theorem 5.2 states the result. Yang supplies a proof in the companion paper, Theorem 1.1 (YAB01).", "none yet"],
         ['<span class="cd-new">New</span>Elsholtz\u2013Roth: natural-log constant &lt; 2.17035', "arXiv:2611.40206v1, 30 Nov 2026", zrow("ERB01")["label"], "Lane E checked the theorem statement and base conversion (ERB01, ERB02)", "none yet"],
         ["Cap sets: capacity &gt; 2.22920646813 (Lu) and &gt; 2.2296357841 (LaVerdi)", "arXiv:2611.30110; GitHub aa3817c", "unverified", "listings only; certificates not replayed", "none"],
     ]
@@ -655,9 +655,15 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <p>From October to November 2026 most new claims about r<sub>k</sub>(N) appeared outside refereed print: on GitHub, Zenodo, Cairn and Project Diderot, often written or assisted by AI systems. Grades follow the 30 November report (<em>Verified</em>, <em>Partly</em>, <em>Unverified</em>, <em>False</em>); two arXiv items of 29\u201330 November are added here with the label <em>reported</em>. The last column states whether a model family other than the claim\u2019s author checked it, because a same-family check is weaker evidence.</p>
 %s
 <p>Pollard\u2013Codex and Yang state the same kind of counting result (the number of progression-free subsets is <span class="cd-math">2<sup>(1+o(1))r<sub>k</sub>(n)</sup></span> on a set of n of logarithmic density one). The dossier records both and makes no priority judgment. Neither changes a bound on r<sub>k</sub>(N). Sources: %s, %s.</p>
+<h3 id="sp42">Random samples and the counting problem</h3>
+<p><b>11 December 2026 · SP-42 · derived, unrefereed.</b> Retain each integer independently with probability p. For three-term progressions the relevant comparison uses the extremal density near <span class="cd-math">np<sup>2</sup></span>. For example, if p = n<sup>−1/4</sup>, the comparison length is about √n. For this example, the draft proves that the ratio of the random maximum to <span class="cd-math">p r<sub>3</sub>(n)</span> exceeds every fixed threshold on long windows. This refutes the prediction in note 91, SP-42, within the written argument.</p>
+<p>For fixed k ≥ 3 with np tending to infinity, the draft gives matching bounds with high probability up to factors depending on k for both the random maximum and the logarithm of the count. Lean checks selected finite lemmas. The analytic and probabilistic arguments remain paper-only. Sharp deterministic counting at every length (SP-43) and the original Erdős problem remain open. %s · %s · %s.</p>
 """ % (table(["Claim", "Where and when", "Grade", "What was checked", "Different-family check?"], ai_rows,
               "AI-era claims about r_k(N), with verification status"),
-       src(REPORT, "report section 4"), src(NOTES + "/26a_imported_lower_bound_claims_novelty.md", "note 26a"))))
+       src(REPORT, "report section 4"), src(NOTES + "/26a_imported_lower_bound_claims_novelty.md", "note 26a"),
+       src("lab/entropy_transfer/random-hosts.pdf", "Working paper"),
+       src("lab/entropy_transfer/README.md", "Proof scope and checks"),
+       src("seats/codex-sp42.md", "Source audit and rounding certificate"))))
 
     # ---------------------------------------------------------------- 5 ladder
     def ladder_rows(k):
@@ -820,7 +826,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["Q14 k = 5 Breaker-first &amp; Q9 N &gt; 104", "exact M<sub>MF</sub>(5) = 28 closed, 31 \u2264 M<sub>BF</sub>(5) \u2264 37; Q9 N = 104 FAIL_TOP (\u03c1 = 0.937430), OI24 closed", "close M<sub>BF</sub>(5) in [31, 37], formalize N = 27 Breaker DAG, and test jump points N \u2265 111", src("lab/neon_frontier_chain/README.md", "frontier-chain lab")],
         ["Order-256 (\u2124/4\u2124)<sup>4</sup> &amp; sub-diagonal Lasserre/SoS Q7", "120 \u2264 \u03b1<sub>4</sub>((\u2124/4\u2124)<sup>4</sup>) \u2264 135; entire closed half-plane k \u2265 max(3, r+1) of Lasserre/SoS proved linearly blind in 6-kernel Lean; strictly sub-diagonal k \u2264 r (starting at L<sub>3</sub>(H<sub>3</sub>(N))) remains open", "tighten order-256 (\u2124/4\u2124)<sup>4</sup> and decide whether sub-diagonal L<sub>3</sub>(H<sub>3</sub>(N)) is \u03a9(N) or o(N)", src("lean/Z4RankObstruction.lean", "Z4RankObstruction") + " \u00b7 " + src("lean/CriticalLasserreLinearBarrier.lean", "CriticalLasserreLinearBarrier")],
         ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; both the earlier run and the Dec 2 128-subproblem C&amp;C run (0/128 cubes) remain undecided on 44", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
-        ["Elsholtz\u2013Roth and Yang", "The register records ERB01\u2013ERB04 and YAB01", "Review the Elsholtz\u2013Roth proof and the outlined application in Yang \u00a75.2 independently", src("BOUND_ZOO.csv", "bound register")],
+        ["Elsholtz\u2013Roth and Yang", "The register records ERB01\u2013ERB04 and YAB01", "Review the Elsholtz\u2013Roth proof and Yang’s companion paper independently", src("BOUND_ZOO.csv", "bound register")],
         ["OpenAI L1\u2013L3", "the atlas records neither a complete review of the manuscript nor a local replay of L2 and L3", "a strict replay with Comparator and a second kernel, with the director\u2019s approval", src("FORMALIZATION.md", "formalization guide")],
         ["Raghavan and K\u0131ral", "slips confirmed; sifting lemmas unread; K\u0131ral checked in-family only", "a non-Claude line-by-line reading, then a human specialist", src(NOTES + "/26b_imported_upper_structural_claims_novelty.md", "note 26b")],
         ["A formula class", "the formal target is vacuous without one", "the director chooses a class; then membership tests", src("seats/astra-formula-audit.md", "formula audit")],
@@ -889,7 +895,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <li><b>Classes.</b> bug, error, issue, problem, concern, dilemma, conflict, gap, hole, blindspot. Every finding has exactly one.</li>
 <li><b>Correlated checks.</b> Many checks were run by the producer\u2019s own model family, and most literature readings were done in Claude workflows. Agreement between correlated checks counts as one check, not several.</li>
 <li><b>Finite data.</b> Exact values for N \u2264 211 and finite-cutoff densities do not determine the asymptotic. Do not fit the asymptotic to small N.</li>
-<li><b>Unread proofs.</b> The atlas has no full independent proof review for the OpenAI manuscript, Elsholtz–Roth’s construction or Yang’s outlined application.</li>
+<li><b>Unread proofs.</b> The atlas has no full independent proof review for the OpenAI manuscript, Elsholtz–Roth’s construction or Yang’s companion paper.</li>
 <li><b>Tools.</b> erdosproblems.com disallows AI crawlers, so statements about it rest on recorded fetches; MathSciNet was not searched.</li>
 <li><b>Stale figures.</b> The 1/9 exponent is not the k = 3 frontier. The 30 November narrative (%s) is kept as written, with dated updates; Part I is the current summary.</li>
 </ul>

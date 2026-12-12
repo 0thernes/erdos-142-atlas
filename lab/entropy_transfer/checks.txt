@@ -1,0 +1,31 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+Host.lean
+SHA256 3b21ea5af61935003c9062566a4d4ad4f6da6115a0363ca66ec16061972bef24
+'Host.noWrap' depends on axioms: [propext, Quot.sound]
+'Host.projection' depends on axioms: [propext, Quot.sound]
+'Host.sameFiber' depends on axioms: [propext, Quot.sound]
+'Host.fiberUnion' depends on axioms: [propext, Quot.sound]
+'Host.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SamplingDeletion.lean
+SHA256 782e6dc751c98c374f426795933714b8967be7a369a46a41fba1381726cfa39a
+'SamplingDeletion.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SamplingDeletion.alphaSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SamplingDeletion.empirical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SamplingDeletion.empiricalSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+../nearest_dimension/NearestDimension.lean
+SHA256 9bb846eeb0c959d548ef30ee14268ae02920908e2f96dbff979f57be4f27720e
+'NearestDimension.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearestDimension.uniqueDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearestDimension.offPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearestDimension.nearestMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+verify.py
+SHA256 bd732afaa533afcc3fe85bed46c5a6966acceceeb4ab260cbd480c7d4d08ffaa
+k=3, n=16, r=8, I=4151
+k=4, n=16, r=10, I=22601
+k=5, n=16, r=13, I=45132
+k=6, n=16, r=13, I=56163
+PASS intervals=64 host/k/n triples=524280 extremizer/p/k/n checks=1082

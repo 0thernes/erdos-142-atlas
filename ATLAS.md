@@ -388,6 +388,14 @@ Let `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset of an e
 
 `log I_k(N) = (1+o(1)) r_k(N)` at almost every log scale does not give an all-N formula; the exceptional lengths can be infinite. The Pollard–Codex log-density-one result and the Morris–Ortega–Rué all-N Θ result are different strengths. The #142 formula needs the all-N (or all-large-N) relative error.
 
+### 7.4 Random samples and the effective interval length (11 December 2026)
+
+**SP-42, status refuted in the working proof.** For $k=3$, set $p=n^{-c}$ with $0<c<1/2$. The prediction $r_3([n]_p)\sim p r_3(n)$ fails along deterministic windows of lengths. For every fixed threshold, the ratio exceeds it on a set of upper logarithmic density at least $2c$ almost surely. This uses the Bloom–Sisask estimate (S10). The stronger rate using Raghavan (S09) is separate and conditional.
+
+**Derived, unrefereed.** Let $\rho_k(v)=r_k(v)/v$ and $m=\max(1,\lfloor np^{k-1}\rfloor)$. For fixed $k\ge3$ and $np\to\infty$, the maximum and the base-two logarithm of the count of progression-free subsets of the random sample are both of order $pn\rho_k(m)$ with high probability. Residues modulo $2m$ give the lower estimate. A weighted iteration of Campos–Samotij gives the upper estimate. At $p=1$ the order estimate recovers Morris–Ortega–Rué (S25).
+
+**SP-43 and E1 remain open.** The draft also proves a ratio-one result on typical lengths under slower thinning, building on Pollard and OpenAI Codex (S26), and quantifies [Yang’s bounded-degree reduction, Proposition 5.3](https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf). The unrestricted equivalent for $r_k(n)$ is still unknown. [Working paper](lab/entropy_transfer/random-hosts.pdf) · [Theorems, tests and Lean scope](lab/entropy_transfer/README.md) · [Source audit and related rounding result](seats/codex-sp42.md)
+
 ---
 
 ## 8. The saturation dual and the hitting set
