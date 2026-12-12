@@ -122,8 +122,8 @@ lean_projects:
 corpus_metrics:
   source_inventory: "docs/LEAN_INDEX.md"
   inventory_scope: "Counts from the source lexer at release. See the linked index for the live tree. Declarations include drafts and are not a count of proofs replayed."
-  tracked_lean_files: 925
-  source_declarations: 17112
+  tracked_lean_files: 941
+  source_declarations: 17291
   deletion_distance_replay: "lab/entropy_distance/axioms.txt"
   deletion_distance_kernel_modules: 9
   fence_audit_script: "scripts/lean_sorry_fence_audit.py"

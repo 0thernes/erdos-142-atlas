@@ -41,6 +41,10 @@ The generator writes a 33,817,608-byte witness whose SHA-256 is `e71f02c4b5ca851
 
 The Atlas negative control raises the rate to 0.58050964 with the same allowance. The sufficient node test then fails at 157,017 nodes. This tests sensitivity of this certificate only. Both checks use rational log enclosures to test the strict decimal bound. See the [replay output](REFLECTION_REPLAY.txt).
 
+## How the independent reviews fit together
+
+The [parallel Atlas calculation](../../lab/behrend_issue6_exact/README.md) and [Dossier replay](https://github.com/0thernes/erdos-142-frontier-dossier/tree/1ea3a5135bbe864f0689603f14ccd437d51b00de/lab/issue6_review) give additional implementations. The [geometric review](../../lab/reflection_transfer/README.md) derives the height and the passage to integers conditional on the continuous subeigenfunction inequality. Its [strip calculations](../../lab/reflection_transfer/check_reflection_geometry.py) and [coefficient enclosures](../../lab/reflection_transfer/check_reflection_constants.py) use exact rationals. The nodal checks alone do not establish the full continuous argument.
+
 ## What still needs mathematical review
 
 The [proof text](https://github.com/555tery/quandle-orbit-series/blob/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367/PROOF.md) supplies the following steps beyond the checker.

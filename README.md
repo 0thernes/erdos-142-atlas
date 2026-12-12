@@ -1,19 +1,32 @@
 # Erdős #142 — The Joint Fixed Point
 
-**Erdős #142 is open.** This Atlas studies the largest subsets of an interval with no nonconstant arithmetic progression of a prescribed length. The bounds register distinguishes reported results from finite computations and checked proofs.
+**[Erdős #142](https://www.erdosproblems.com/142) remains open.** For a fixed progression length $k\ge3$, how large can a subset of $1,\ldots,N$ be if it contains no nonconstant $k$-term arithmetic progression? We seek an asymptotic formula with relative error tending to zero.
 
-[Research guide](INDEX.md) · [Bounds](BOUND_ZOO.csv) · [Studies 8–28](lab/entropy_distance/ROADMAP.md) · [Open questions](https://github.com/0thernes/erdos-142-atlas/issues?q=is%3Aissue%20is%3Aopen) · [Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) · [Download the research edition](white-paper/ERDOS_142_ATLAS.zip)
+[Browse the Atlas](https://0thernes.github.io/erdos-142-atlas/) · [Research index](INDEX.md) · [Bound register](BOUND_ZOO.csv) · [Proof inventory](docs/LEAN_INDEX.md) · [Latest release](https://github.com/0thernes/erdos-142-atlas/releases/latest) · [Changelog](CHANGELOG.md) · [Open questions](https://github.com/0thernes/erdos-142-atlas/issues) · [Research edition](white-paper/ERDOS_142_ATLAS.zip)
 
-**12 December · Counting and constructions.** The [deletion bound](lab/entropy_distance/README.md) now uses 47789/50000 for triples. The [reflection-doubling comparison](docs/research/REFLECTION_DOUBLING.md) records the independent numerical replay and the remaining geometric questions.
+| Start with | What you can check |
+|---|---|
+| [Research roadmap 8–28](lab/behrend_depth_limit/LANES.md) | Evidence for each of the 21 targets at the cited revision. Several asymptotic questions remain open. |
+| [Signed kernels](lab/behrend_signed_radius/README.md) · [Depth limit](lab/behrend_depth_limit/README.md) | The sharp common weight is 5/4. The joint spectral radius is 1/2. Lean checks these statements for explicit integral kernels. The depth theorem uses additional analytic estimates. |
+| [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) · [Independent replay](lab/behrend_issue6_exact/README.md) | A different construction passes all 4,227,201 nodal tests. The claimed integer bound needs separate analytic review. |
+| [Counting by deletion](lab/entropy_distance/README.md) · [Paper](lab/entropy_distance/threshold.pdf) | A single overlap test gives a factor of 47789/50000 per deletion for triples. The [eight-integer example](lab/entropy_distance/CycleWitness.lean) rules out 46/49 per deletion. [Items 8–28 review](lab/entropy_distance/ROADMAP.md). |
+| [Reflection-doubling bounds](docs/research/REFLECTION_DOUBLING.md) | Five entries distinguish the finite certificate from the reported integer bounds. The [conditional analytic argument](lab/reflection_transfer/README.md) explains the remaining hypotheses. |
+| [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) | Companion proofs, SAT records and instructions for checking the core. |
+
+## Recent research
 
 <details>
 <summary>Research updates by topic and date</summary>
+
+**Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.
 
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.
 
 **Repeated squaring · 12 December 2026 · proof-checked.** Sampling the normalized three-term logarithmic deficit at $N=2^{b2^j}$ retains at least 0.7507322285142 of its global limsup for each positive integer $b$. The exact factor is sharp for nonnegative nondecreasing subadditive sequences. The sign of the limsup and the asymptotic formula remain open. [Paper](lab/dyadic_sampling/Sampling.pdf) · [Standalone Lean proof](lab/dyadic_sampling/Sampling.lean) · [Replay](lab/dyadic_sampling/README.md) · [Roadmap update](lab/dyadic_sampling/roadmap-update.md)
+
+**Distribution for sublinear partitions · 12 December 2026 · derived.** For every $2\le H=o(k)$, the worst total variation and Pearson divergence of an extremizer across at most $H$ arithmetic progressions are each asymptotic to $1/k$. The [one-prime proof](lab/prime_windows/README.md) extends the [earlier total variation range](lab/uniform_variation/README.md) and controls very short cells. [Paper](lab/prime_windows/PrimeWindows.pdf) · [Lean 4](lab/prime_windows/PrimeWindows.lean) · [Exact checks](lab/prime_windows/check.json)
 
 **Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
 
@@ -41,7 +54,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 **What this repository is.** An atlas of the possibility space around #142: the live bound register, the bounded-difference variant $\beta_k(D)$, finite exact values, the formal statements, and the arguments that do and do not extend to every interval length. Every entry names its mathematical object, its evidence and its scope.
 
-**Behrend 4c · 11 December 2026** — Two exact checks separate our six-stage recurrence (λ ≥ 0.5603029834) from Kawane’s specific depth-four cuts (λ ≤ 0.560302961). The [manuscript and verification files](lab/behrend_4c/README.md) propose a base-two coefficient below 2.585685086003, pending external review. The Green–Wolf theorem is checked in Lean for a measurable block with a potential. The full numerical application remains outside Lean. The [five-stage certificate](lab/behrend_depth5/README.md) from the parallel investigation gives λ = 0.5603029833. These lower witnesses do not rank the schedules’ true growth rates. Erdős #142 remains open.
+**Behrend 4c · 11 December 2026** — Two exact checks separate our six-stage recurrence (λ ≥ 0.5603029834) from Kawane’s specific depth-four cuts (λ ≤ 0.560302961). The [manuscript and verification files](lab/behrend_4c/README.md) propose a base-two coefficient below 2.585685086003, pending external review. The Green–Wolf theorem is checked in Lean for a measurable block with a potential. The full numerical application remains outside Lean. The [five-stage certificate](lab/behrend_depth5/README.md) from the parallel investigation gives λ = 0.5603029833. The [two-sided comparison](lab/behrend_depth5/COMPARISON.md) ranks the three fixed schedules, with strictly increasing rates from four to five to six stages. It leaves optimization over other cuts open. Erdős #142 remains open.
 
 **11 December 2026.** [Angle 17](lab/dflow17/README.md) closes the six-term cutoff at $D=11$ with density $58/89$. A single period-89 orbit attains it. At $D=12$ the upper bound is $154/237$. For three, four and five terms the original intervals remain open, with improving periods excluded through 105, 73 and 55 respectively. The finite searches are computer-assisted. Lean verifies the construction and the reduction to the explicit finite check. [Paper](lab/dflow17/cutoff89.pdf) · [Code and transcripts](lab/dflow17/README.md)
 
@@ -96,6 +109,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 | lower | $r_3(N)\ge N\,2^{-(C+o(1))\sqrt{\log_2 N}}$, $C\le2.5857265253$ ($C'\approx2.152759$) | LaVerdi, 6 Dec 2026, [Tao's constants page 4c](https://teorth.github.io/optimizationproblems/constants/4c.html) (25 Lean core theorems; measure-theoretic steps prose-only, conditional on Elsholtz–Roth); see S79 and Paper 15 for the historical comparison | unverified |
 | lower | C ≤ 2.5856858564 at λ = 0.56030279 | [Kawane v4](https://doi.org/10.5281/zenodo.25081227), 10 Dec 2026 (S85–86, KAW4C) | unverified |
 | lower | Proposed C < 2.585685086003 at λ = 0.5603029834 | [Six-stage comparison](lab/behrend_4c/README.md), 11 Dec 2026 (AS4CB1–2) | computer-assisted recurrence, unverified integer application |
+| lower | Proposed C < 2.5053671906 at λ = 0.58050963 | [555tery, two-state displacement](https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305) · [Exact replay](lab/behrend_issue6_exact/README.md) | computer-assisted rate check, reported integer application |
 
 With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\liminf\frac{\log G_3(N)}{\log\log N}\le\limsup\frac{\log G_3(N)}{\log\log N}\le\frac12$, which is open.
 
