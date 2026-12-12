@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Angle 22 · 12 December 2026.** [Exposed coefficients](lab/stride_centers/README.md) adds a finite Lean certificate theorem for all endpoint pairs, exact checks of 53,295 chords and a written local limit for almost every fixed activity at typical lengths. [Review of 21 topics](lab/stride_centers/CAMPAIGN.md). Erdős #142 remains open.
+
 - **12 December 2026.** Added [sharp localizing degrees](lab/edge_transfer/README.md), finite and limiting Lean results, signed measures and the [8–28 audit](lab/edge_transfer/Roadmap.md). See ET16F1 through ET16F3.
 
 - **Repeated squaring · 12 December 2026 · proof-checked.** Sampling the normalized three-term logarithmic deficit at $N=2^{b2^j}$ retains at least 0.7507322285142 of its global limsup for each positive integer $b$. The exact factor is sharp for nonnegative nondecreasing subadditive sequences. The sign of the limsup and the asymptotic formula remain open. [Paper](lab/dyadic_sampling/Sampling.pdf) · [Standalone Lean proof](lab/dyadic_sampling/Sampling.lean) · [Replay](lab/dyadic_sampling/README.md) · [Roadmap update](lab/dyadic_sampling/roadmap-update.md)

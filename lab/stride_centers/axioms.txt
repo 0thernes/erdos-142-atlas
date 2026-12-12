@@ -1,0 +1,48 @@
+leanprover/lean4:v4.35.0
+Modular and single-file checks
+Leaf.cauchy    Classical.choice, Quot.sound, propext
+Leaf.bound    Classical.choice, Quot.sound, propext
+Mixture.bound    Classical.choice, Quot.sound, propext
+AllStrides.downStep    Classical.choice, Quot.sound, propext
+Exposed.prefixBound    Quot.sound, propext
+Exposed.smallUpper    Classical.choice, Quot.sound, propext
+Exposed.prefixCover    Classical.choice, Quot.sound, propext
+StrideMaximal.weakMaximalOf    Classical.choice, Quot.sound, propext
+StrideMaximal.weakMaximal    Classical.choice, Quot.sound, propext
+Stride.witness    Classical.choice, Quot.sound, propext
+Stride.jumpMargin    Classical.choice, Quot.sound, propext
+Stride.jump    Classical.choice, Quot.sound, propext
+Stride.witnessJump    Classical.choice, Quot.sound, propext
+AllStrides.total    Quot.sound, propext
+AllStrides.interval    Quot.sound, propext
+AllStrides.countBad    Classical.choice, Quot.sound, propext
+AllStrides.countAll    Classical.choice, Quot.sound, propext
+Exposed.chord    Quot.sound, propext
+Exposed.separated    Classical.choice, Quot.sound, propext
+Exposed.cover    Classical.choice, Quot.sound, propext
+Exposed.countAll    Classical.choice, Quot.sound, propext
+Exposed.prefixRatio    Classical.choice, Quot.sound, propext
+Exposed.countAllPrefix    Classical.choice, Quot.sound, propext
+LocalVariation.descending    Quot.sound, propext
+LocalVariation.ascending    Quot.sound, propext
+LocalVariation.lightControl    Quot.sound, propext
+LocalVariation.countHeavy    Classical.choice, Quot.sound, propext
+LocalVariation.countViolations    Classical.choice, Quot.sound, propext
+Tilt.covariance    Classical.choice, Quot.sound, propext
+Tilt.second_ge_square    Classical.choice, Quot.sound, propext
+Tilt.moments    Classical.choice, Quot.sound, propext
+Tilt.lower    Classical.choice, Quot.sound, propext
+Tilt.weightedStep    Classical.choice, Quot.sound, propext
+Tilt.lowerRow    Classical.choice, Quot.sound, propext
+Tilt.lowerTail    Classical.choice, Quot.sound, propext
+Center.variation    Classical.choice, Quot.sound, propext
+Center.exposed    Classical.choice, Quot.sound, propext
+Center.typical    Classical.choice, Quot.sound, propext
+Center.tilt    Classical.choice, Quot.sound, propext
+Multipartite.table    propext
+Multipartite.positive    Quot.sound, propext
+Multipartite.chordThreshold    Quot.sound, propext
+Multipartite.strideThreshold    Quot.sound, propext
+Multipartite.unitThreshold    Classical.choice, Quot.sound, propext
+Multipartite.pairs21    Quot.sound, propext
+Multipartite.pairs24    Quot.sound, propext

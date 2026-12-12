@@ -1,0 +1,7 @@
+id	class	zone	finding	evidence	next	status	label
+CHORD22F1	gap	Counting	At most (64h+12)B failed centers over all endpoint pairs under the stated integer certificate.	Center.exposed and axioms.txt	Derive the input incidence lists from a raw hypergraph in Lean.	accepted	proof-checked
+CHORD22F2	gap	Counting	Simultaneous exposed centers at logarithmic density one in interval lengths and jump ranks for each fixed progression length.	Exposed.tex Theorem 1.1	Remove the scale test or control its exceptional lengths.	proposed	paper-only
+CHORD22F3	gap	Counting	Rational-activity variance lower bound from the finite certificate with explicit small-index penalty.	Center.tilt and Tilt.lowerTail	Formalize the exponential tail estimate.	accepted	proof-checked
+CHORD22F4	problem	Counting	Sharp upper bound on the maximum point mass, lower variance bound and almost-everywhere local Gaussian limit on typical lengths.	Exposed.tex Theorem 1.2 and Corollary 8.1	Decide the local limit at unit activity.	proposed	paper-only
+CHORD22F5	blindspot	Counting	Nine strict chord failures at six centers among 53295 comparisons through length 80 on the supplied triple rows.	verify.py and evidence.json	Verify further complete rows.	accepted	computer-assisted
+CHORD22F6	blindspot	Counting	Chord, symmetric stride and unit failure thresholds at center three of the multipartite formula are 16, 24 and 28 pairs.	Examples.lean Multipartite.chordThreshold strideThreshold unitThreshold	Determine whether analogous separations occur on interval rows.	accepted	proof-checked
