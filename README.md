@@ -1,5 +1,11 @@
 # Erdős #142 — The Joint Fixed Point
 
+**Version 0.25.0 · [Research guide](docs/UNIFORM_PREFIX.md) · [Paper and Lean sources](lab/uniform_prefix/README.md) · [Roadmap 8–28](lab/dyadic_regularity/ROADMAP.md)**
+
+**One infinite set for all prefixes · 12 December 2026.** For long progressions, one infinite set attains at least $1-(4+o(1))/k$ of the finite optimum at every prefix length. When $k=6t+3$ and $t\ge1$, the best worst relative loss at the two lengths $2k-1$ and $3k-1$ is exactly $1/(3k-4)$. The [finite theorems](lab/uniform_prefix/README.md) are proof-checked. The [paper](lab/uniform_prefix/Paper.pdf) derives the limit bounds. The fixed-$k$ formula in Erdős #142 remains open.
+
+**Behrend comparison · computer-assisted.** The [independent check of Atlas issue 6](lab/issue6_review/README.md) reconstructs the witness reported by 555tery, checks all 4,227,201 node inequalities and brackets the base-two coefficient. The geometric and asymptotic transfer remains a separate review task.
+
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.
@@ -111,7 +117,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Playbook v1.3 43-item scorecard](docs/PLAYBOOK_V13_COMPLIANCE.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.24.3 (Edition 12.0; [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.25.0 ( [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max

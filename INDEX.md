@@ -2,6 +2,12 @@
 
 A map of every canonical file, its status, and its role. Prior work is listed separately; it is evidence, not canonical.
 
+## Uniform prefixes and external checks
+
+- [Proof map and open questions](docs/UNIFORM_PREFIX.md)
+- [One infinite set for every prefix](lab/uniform_prefix/README.md) · proof-checked finite inequalities and derived asymptotics
+- [Independent replay of issue 6](lab/issue6_review/README.md) · computer-assisted finite verification
+
 ## Front door
 
 - [Dyadic sampling and interval splits](lab/dyadic_splits/README.md) · Sharp finite estimate, uniform block inequality and equivalent doubling criteria. [Proofs](lab/dyadic_splits/Energy.lean) · [Roadmap audit](lab/dyadic_splits/STATUS.md)
@@ -10,7 +16,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Status | Role |
 |---|---|---|
-| `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
+| `README.md` | v0.25.0 | one-line purpose, corrected frontier, quickstart, map |
 | `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
 | [Repeated squaring](lab/dyadic_sampling/README.md) | proof-checked | Sharp subadditive sampling factor and a vanishing criterion for the three-term interval maximum |
 | [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 51 seed points for 65 in [365] |
