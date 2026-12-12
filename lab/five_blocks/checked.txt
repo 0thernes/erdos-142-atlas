@@ -1,0 +1,10 @@
+Four gap and ten triple signs checked, 698,180 pairs in 420 packings.
+Rounding, packing and descent checked in 76,940 parameter cases.
+All 30,816 feasible (m,n,s) through m=75 at minimum j checked.
+k = 3, exact maxima through 18: [0, 1, 2, 2, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 8, 8]
+k = 4, exact maxima through 18: [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11]
+k = 5, exact maxima through 18: [0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 12, 13, 14, 15]
+k = 6, exact maxima through 18: [0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 9, 10, 11, 12, 13, 13, 14, 15]
+k = 7, exact maxima through 18: [0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12, 12, 13, 14, 15, 16]
+k = 8, exact maxima through 18: [0, 1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11, 12, 13, 13, 14, 15, 16]
+Checked 6 x 2^18 masks and the finite inequalities at those lengths.

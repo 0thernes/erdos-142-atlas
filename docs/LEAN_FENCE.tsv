@@ -782,6 +782,7 @@ lab/fibre_growth/MissingFibre.lean	-	-	no	2	0	0	no	no
 lab/finite_windows/Density.lean	-	-	no	7	0	0	no	no
 lab/finite_windows/Finite.lean	-	-	no	6	0	0	no	no
 lab/finite_windows/Run.lean	-	-	no	3	0	0	no	no
+lab/five_blocks/Lower.lean	-	-	no	35	0	0	no	no
 lab/five_thirds/Envelope.lean	-	-	no	21	0	0	no	no
 lab/growth_bridge/GrowthBridge.lean	-	-	no	6	0	0	no	no
 lab/h5_five/Chart5.lean	-	-	no	6	0	0	no	no
@@ -907,6 +908,10 @@ lab/saturation_powers/Six.lean	-	-	no	5	0	0	no	no
 lab/scale_growth/Adjacent.lean	-	-	no	3	0	0	no	no
 lab/scale_growth/Growth.lean	-	-	no	40	0	0	no	no
 lab/scale_growth/Mesh.lean	-	-	no	11	0	0	no	no
+lab/scale_limits/Deliver.lean	-	-	yes	4	0	0	no	no
+lab/scale_limits/Intervals.lean	-	-	no	1	0	0	no	no
+lab/scale_limits/Limits.lean	-	-	yes	16	0	0	no	no
+lab/scale_limits/Sharp.lean	-	-	no	3	0	0	no	no
 lab/scale_stability/Bound.lean	-	-	no	4	0	0	no	no
 lab/scale_stability/Bridge.lean	-	-	no	8	0	0	no	no
 lab/scale_stability/Decay.lean	-	-	no	5	0	0	no	no

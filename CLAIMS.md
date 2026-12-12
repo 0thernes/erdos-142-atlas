@@ -1227,6 +1227,9 @@ asymptotic formula for it.
 | CURV22F3 | blindspot | Counting | Uniform sparse relative curvature and integrated avoidance bounds for simple h-uniform hypergraphs. | lab/local_curvature/Curvature.tex Theorem 2.1 and Corollary 6.1 | accepted | paper-only |
 | CURV22F4 | blindspot | Counting | An ordinary minor is negative at rank 39 for eleven-term progressions on 43 sites. | lab/local_curvature/Census.lean APCount.ordinary_failure, tests.py and tests.txt | accepted | proof-checked |
 | CURV22F5 | gap | Counting | At n=p(p-1)-1 and prime p at least 7, the last two coefficients are 1 and p(p-1) in descending rank order. | lab/local_curvature/Curvature.tex Theorem 7.1, BlockRigidity.lean, MixedRigidity.lean and diagonal.txt | open | paper-only |
+| HG4 | problem | Unknown | The sharp uniform lower factor at doubling is 3/2 for k ≥ 4. Equality holds at k = 4 and n = 2. | lab/five_blocks/Lower.lean, halfBlock, doubleFour and sharpFour | fixed | proof-checked |
+| FG55 | gap | Unknown | For k ≥ 3 every fixed dilation above 55/34 gives uniform positive growth. At 809/500 the gain is at least 1/11296768 of the larger maximum. | lab/five_blocks/Lower.lean, fiveGrowth and at809. Real dilation corollary in lab/five_blocks/Five.tex | fixed | proof-checked |
+| SGPNT | gap | Unknown | The worst relative doubling loss over all positive interval lengths is asymptotic to 1/k as k tends to infinity. The same leading term holds for the excess density ratio in every fixed window of factor greater than one. | lab/scale_limits/Sharp.lean, sharp_windows, sharp_doubling and sharp_infimum | fixed | proof-checked |
 
 ## House rules
 
