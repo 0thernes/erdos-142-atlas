@@ -165,5 +165,52 @@ def main():
     print("PASS")
 
 
+def check_grids():
+    from math import isqrt, prod
+    for k in (64, 128, 512, 1024, 4096, 10000):
+        primes = [p for p in range((3*k+3)//4,k+1)
+                  if all(p%d for d in range(2,isqrt(p)+1))]
+        bins = {}
+        for i, p in enumerate(primes):
+            for t in primes[:i]:
+                bins.setdefault((p-t).bit_length()-1, (p,t))
+        assert 2**len(bins) >= len(primes) >= 2
+        P = k*prod(primes)
+        q = min(primes)
+        B = P//max(primes)
+        A = 0
+        layers = []
+        errors = [B]
+        for b in sorted(bins, reverse=True):
+            p,t = bins[b]
+            c = P//p
+            E = P//t-c
+            J = (B+E-1)//E
+            A += J*c
+            layers.append((J,c,E))
+            errors.append(E)
+            B = E
+        F = max(q*B, (q*A+P+q-2)//(q-1))
+        assert q*B <= F and q*A+P <= (q-1)*F
+        u = k.bit_length()-len(bins)
+        assert 2**u*len(primes) <= 2*k
+        assert 9*sum(j for j,c,e in layers) <= 9*len(bins)+64*(len(bins)+2**u-1)
+        assert B*k*k*9 < P*16*2**(u+1)
+        tests = 0
+        for n in (1, 17, k, k**2+1, 10**24+7):
+            for i in range(97):
+                T = A*n+(P*n*i//67)+(i*i)
+                L = ((T-A*n)//(n*errors[0]))*errors[0]
+                R = T-A*n-L*n
+                for J,c,E in layers:
+                    j, R = divmod(R,E*n)
+                    assert 0 <= j <= J
+                    L += (J-j)*c+j*(c+E)
+                assert L*n <= T <= L*n+B*n and T-L*n == R
+                tests += 1
+        print(f"grid k={k}, primes={len(primes)}, bins={len(bins)}, targets={tests}")
+
+
 if __name__ == "__main__":
+    check_grids()
     main()

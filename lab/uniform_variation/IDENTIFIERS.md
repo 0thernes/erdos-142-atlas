@@ -4,10 +4,10 @@ These [intrinsic identifiers](https://www.swhid.org/specification/v1.1/5.Core_id
 
 | File | SWHID | SHA-256 |
 |---|---|---|
-| [UniformVariation.lean](UniformVariation.lean) | `swh:1:cnt:88504b47ac79ec5b8a20f33a36d729613ad1f600` | `a6c7ca6f8f700d7e94461deadd2066e64ec2a443771332fdf16714b7a66610c3` |
-| [variation.tex](variation.tex) | `swh:1:cnt:d3c4eaff201ec434062d5b643a447887a494826a` | `04b038c18a410120f5e5c7808f8d99dd3ecafae1c4d1199b345501eb8cc59aba` |
-| [variation.pdf](variation.pdf) | `swh:1:cnt:633aa6d4c662428be377ab37a9297ec4470696b4` | `86612665b8cd495dfb8f56f0321f3b74cf83ea16f128a43e6a49f29c4b0934ec` |
-| [test_variation.py](test_variation.py) | `swh:1:cnt:5a4cc6a85de674e589c18dc5454486ba43f4822d` | `72dd9934a6b7ad7707056aba5d555a9098232c1d39f6f4a25cfe2f75523566b3` |
-| [tv-kernel.txt](tv-kernel.txt) | `swh:1:cnt:03d372421e71747583c1dd71aa935d5ba5fac081` | `4adf00260105062427723a27f6c31392e05e6dc52e4fc0c003ea3a41e43c772c` |
-| [checks.txt](checks.txt) | `swh:1:cnt:c42226233cc2a4e74b6ba5c81c46d995c7e4661d` | `2d0203b3c7712c370f09d1767467105a049d69b59e0d4e5e5ea74d1a1727734a` |
-| [README.md](README.md) | `swh:1:cnt:788f3146042ec45335767892fe812eab8feca358` | `e7ecfa91d79f955ce00095ebffef0909fecd53b0710e8e2f17f47cd7af438802` |
+| [UniformVariation.lean](UniformVariation.lean) | `swh:1:cnt:a13cc59c1b5841a72d8459571085923972907238` | `b6507b7c141dbbf2664223c30369e2c9c57bb032890fc2819d57eeb40b472b89` |
+| [variation.tex](variation.tex) | `swh:1:cnt:910ea5a59a9af7adcef634f37fe622bae68ef84f` | `5654e2ce2ba499f0ddec83d6b08f1cf81430de6a902546496da72000b7cd3f12` |
+| [variation.pdf](variation.pdf) | `swh:1:cnt:c6096bcbc476af2df00b9bd572c4aac6d25f86bb` | `ba24164423e8158ff84a7e60c3d665b0cb3431f7f1a208b1b68947d1b3e01897` |
+| [test_variation.py](test_variation.py) | `swh:1:cnt:729dd7af3f004ad0631d9f56603f9585ee5b741b` | `d2c6b8cf6000c0d0022ac03c80b207c21ae134de99ea5d257af41a350cf661d2` |
+| [tv-kernel.txt](tv-kernel.txt) | `swh:1:cnt:27c0c86f24293eb7bc3dbcedad17ee942e576a7a` | `1a70d2865ed5a52a69d73e5997d18b699ac37938ce4cc8535a562f3424784d65` |
+| [checks.txt](checks.txt) | `swh:1:cnt:5085c29832900f78fd6144b5d9a885f3945d8e69` | `7b976d049f4acdeaf7862a4f4b3b4458eb5afd917798148e1d1f5a734689cf3b` |
+| [README.md](README.md) | `swh:1:cnt:f415b0d4c19ec1fb0e5ac9f63b99dac5d8895009` | `67ae4bedb2ea8dd042bb534eb1aeb0edf25f307b3cf3e7007366484d17c7f2c5` |
