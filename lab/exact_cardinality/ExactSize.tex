@@ -1,0 +1,546 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact cardinality in Boolean moment relaxations for progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Exact cardinality in Boolean moment relaxations]{Exact cardinality in Boolean moment\\ relaxations for progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Preprint DOI \href{https://doi.org/10.5281/zenodo.25120511}{10.5281/zenodo.25120511}.
+AI-assisted manuscript. External review and priority assessment are pending.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 90C22, 11B25. Secondary 05D10, 68Q17}
+\keywords{Arithmetic progressions, Boolean moment matrix, exact size, sum of squares}
+\begin{abstract}
+We give a finite transfer from a lower bound on size in the localizing
+matrix sense to an exact cardinality equation. The input may be a signed
+weight on the Boolean cube. A falling-factorial transform turns the weighted
+overlaps of two rows into a sum of squares. We formalize the transfer,
+including the interval specialization, in Lean~4. A separate tensor argument
+shows how a lower bound on the objective alone supplies the required
+localizing inequality on disjoint copies. For arithmetic progressions these
+copies fit inside a longer interval. Consequently positive density at every
+fixed order of the optimization hierarchy is equivalent to positive density
+at every fixed order with the cardinality equation imposed. The equivalence
+does not assume that either assertion holds. Under two explicit Fourier
+estimates, we also prove an exact-size lower bound on the original
+vertex set, including subsets of vector spaces over odd prime fields.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The maximum size $r_k(N)$ of a subset of $[0,N)\cap\mathbb Z$ with no
+nonconstant $k$-term arithmetic progression is the subject of Erd\H{o}s
+problem~142 \cite{problem}. An optimization relaxation of the independent-set
+problem can give a large expected size while failing to say whether a given
+size is feasible. Even a genuine distribution on the empty set and a
+two-point independent set can have mean one and variance one. The equation
+of size one would force the variance to vanish.
+
+This distinction matters for lower bounds on proof complexity.
+Kothari, O'Donnell and Schramm \cite{kos} study hard constraints in sum-of-squares
+lower bounds. Pang \cite{pang} treats exact planted clique. Our setting is a
+deterministic family of arithmetic hypergraphs. We use the Boolean moment
+formulation of the Lasserre hierarchy \cite{las}. An earlier project
+manuscript \cite{fourier} proposed an optimization lower bound by a Fourier
+mixture and explicitly excluded the exact-size equation. The transfer
+theorems below are independent of that proposal. Only the final application
+uses it as a hypothesis. We give two routes. The first applies to any
+input witness but changes the interval. The second estimates how much
+energy is lost by forbidding the addition of a point to a monomial.
+It keeps the original vertex set and applies even to arbitrary subsets
+of odd-prime vector spaces.
+
+\section{Preliminaries}
+Let $V$ be finite and let $\B$ be an upward-closed family of forbidden
+subsets. Write $x_i(A)=\ind_{i\in A}$, $x_S=\prod_{i\in S}x_i$ and
+$X=\sum_i x_i$. Work on the Boolean cube, so $x_I x_J=x_{I\cup J}$.
+The degree of a function is bounded by $d$ if it has a multilinear
+representation of degree at most $d$. A signed weight $w$ defines
+$\E f=\sum_{A\subseteq V} w(A)f(A)$. We call it supported on admissible
+sets if $w(A)=0$ whenever $A\in\B$.
+
+An order-$s$ witness consists of real moments $z_S$ for $|S|\le2s$
+with $z_\varnothing=1$, $z_S=0$ for forbidden supports and
+$(z_{I\cup J})_{|I|,|J|\le s}\succeq0$. Thus $\E(g^2)\ge0$ for $\deg g\le s$,
+where $\E x_S=z_S$. We write $L_s$ for the supremum of $\sum_i z_{\{i\}}$
+and $L_s^+$ when entrywise nonnegativity is also required. The
+\emph{exact-size} condition at the integer $m$ is
+\begin{equation}\label{eq:size}
+ \sum_{i\in V}z_{S\cup\{i\}}=m z_S \qquad (|S|<2s).
+\end{equation}
+This is precisely $\E((X-m)f)=0$ for every $\deg f\le2s-1$.
+It includes the variance test at $s=1$.
+
+There is no loss in using signed weights. Set the unspecified higher
+moments to zero and let $w(A)=\sum_{T\supseteq A}(-1)^{|T\setminus A|}z_T$.
+Boolean inversion gives $\sum_{A\supseteq S}w(A)=z_S$. Upward closure
+ensures vanishing on all forbidden sets. This extension asserts no
+positivity above the input order. For real $u$ write
+$(u)_j=\prod_{a=0}^{j-1}(u-a)$, with $(u)_0=1$.
+
+\section{Formal proof of the finite transfer}
+\begin{theorem}[Exact-size transfer]\label{thm:transfer}
+Let $1\le r$ and $2r\le m$ be integers. Suppose a signed weight, supported
+on admissible sets, satisfies $\E 1=1$ and
+\begin{equation}\label{eq:input}
+  \E g^2\ge0\quad(\deg g\le 2r),\qquad
+  \E((X-m-2r)g^2)\ge0\quad(\deg g\le 2r-1).
+\end{equation}
+For $K=2r$, define
+\begin{equation}\label{eq:raw}
+ U_S=(m)_{|S|}\E\!\left[x_S (X-|S|)_{K-|S|}\right],
+ \qquad y_S=U_S/U_\varnothing,\quad |S|\le K .
+\end{equation}
+Then $U_\varnothing\ge1$, and $y$ is a nonnegative order-$r$ witness
+satisfying \eqref{eq:size} at $m$. All output entries depend only on
+input moments through degree $2r$.
+\end{theorem}
+
+\begin{proof}
+Put $Z=X-m-2r$. If $2\deg g+k\le4r$, write $k=2a+b$ with $b=0$ or $1$.
+Apply \eqref{eq:input} to $Z^ag$ with multiplier $Z^b$. This yields
+$\E[Z^kg^2]\ge0$. In particular, for $\deg g\le r$ and $j\le2r$,
+\begin{equation}\label{eq:shift}
+  \E[(X-m)_j g^2]\ge0 .
+\end{equation}
+Indeed $(X-m)_j=\prod_{a<j}(Z+2r-a)$ has nonnegative coefficients
+in $Z$. Similarly $(X)_K=\prod_{a<K}(Z+m+2r-a)$ has constant term
+at least one and all other coefficients nonnegative. This proves the
+normalization bound without division by a random quantity.
+
+If $S$ is forbidden, admissibility gives $U_S=0$. For $s=|S|<K$, summing
+the numerators for $S\cup\{i\}$ over $i\notin S$ gives $(m-s)U_S$.
+Pointwise on $A\supseteq S$ this follows from
+$(X-s)(X-s-1)_{K-s-1}=(X-s)_{K-s}$. The $s$ remaining indices contribute
+$sU_S$, giving \eqref{eq:size}. At $s=K$, $U_S=(m)_K\E[x_S^2]\ge0$.
+Descending induction gives $U_S\ge0$ because $m-s>0$.
+
+For the positive semidefinite condition, start with rows of cardinality $r$.
+If $h=|I\cap J|$, then $|I\cup J|=K-h$. Vandermonde's identity gives
+the following polynomial equality even at values $X<m$.
+\begin{equation}\label{eq:kernel}
+ (m)_{K-h}(X-K+h)_h
+ =\sum_{j=0}^{h}\binom hj (m)_{K-j}(X-m)_j .
+\end{equation}
+Indeed, expand the falling factorial of $(m-K+h)+(X-m)$.
+Its first factor combines with $(m)_{K-h}$ to give $(m)_{K-j}$.
+
+Each binomial coefficient counts subsets $H\subseteq I\cap J$.
+Consequently the quadratic form for arbitrary real $a_I$ is
+\begin{align}
+ \sum_{|I|=|J|=r}a_I a_J U_{I\cup J}
+ &=\sum_{|H|\le r}(m)_{K-|H|}\E\!\left[(X-m)_{|H|}g_H^2\right],\label{eq:gram}\\
+ g_H&=\sum_{\substack{|I|=r\\H\subseteq I}} a_I x_I .\notag
+\end{align}
+Every summand is nonnegative by \eqref{eq:shift}. In particular the
+argument does not require the integrand in \eqref{eq:gram} to be
+nonnegative at each signed atom.
+
+It remains to include smaller rows. For $|I|<r$ and $|J|\le r$,
+\[
+ (m-|I|)\,U_{I\cup J}=\sum_{i\notin I} U_{I\cup\{i\}\cup J}.
+\]
+This follows from the size equation on $I\cup J$ after subtracting
+exactly the $|I|$ terms with $i\in I$. The coefficients are independent
+of $J$. Recursion writes each row as a linear combination of top rows.
+Applying the same change to both indices realizes the full matrix by
+congruence from its top block. Finally divide by $U_\varnothing>0$.
+Formula~\eqref{eq:raw} involves only polynomials of degree at most $K$.
+\end{proof}
+
+\begin{corollary}\label{cor:interval}
+On $V=[0,N)\cap\mathbb Z$, take the forbidden sets to be those containing a
+positive-step three-term progression. Under \eqref{eq:input} the same
+normalized moments satisfy \eqref{eq:size} and all vanishing conditions
+for every progression length $k\ge3$.
+\end{corollary}
+\begin{proof}
+Every such progression contains its first three terms.
+\end{proof}
+
+\section{From an objective to a size inequality}
+The following argument uses independent copies of the signed input.
+The input order $2r$ suffices for the pointwise coordinate
+estimates. We make no claim of optimal constants.
+
+\begin{theorem}[Disjoint copies]\label{thm:copy}
+Fix an integer $r\ge1$. Suppose a hypergraph on $n\ge1$ vertices has an order-$(2r)$ witness
+of objective $\delta n$, where $0<\delta\le1$. Take $B$ disjoint copies
+with $B\delta\ge100r$. For every integer $2r\le m\le\delta Bn/4$ the union
+has a nonnegative order-$r$ witness of exact size $m$.
+\end{theorem}
+\begin{proof}
+Extend the witness by Boolean inversion and use the product signed
+weight. Write $X_i$ for the cardinality of block $i$. On a block let
+$\mathcal H$ be the space of polynomials of degree at most $2r$
+modulo the null space of the input moment form. It is a real Hilbert
+space. The vector of the constant polynomial has norm one. On products
+of polynomials the inner product is the product of the individual
+inner products, hence agrees with the signed expectation in
+$\mathcal H^{\otimes B}$. In particular the product form is positive
+on squares of total degree at most $2r$.
+
+For the localizing inequality we need one degree less. Let $g$ have total degree at most $2r-1$ and put $Q=\E g^2$.
+Let $P_i$ be projection onto the constant in block $i$, with the
+identity on all other blocks. In polynomial representatives this is
+integration over that block. Put $u_i=P_i g$, $v_i=g-u_i$ and
+$e_i=\norm{v_i}^2$. Decompose each block into the constant line and
+its orthogonal complement. In the resulting orthogonal direct sum,
+let $q_S$ be the squared norm of the component with nonconstant
+blocks exactly $S$. Each monomial of $g$ involves at most $2r$ blocks,
+so $q_S=0$ for $|S|>2r$. It follows that
+\[
+  \sum_i e_i=\sum_S |S|q_S\le 2r Q .
+\]
+
+On polynomials of degree at most $2r-1$ the form
+$(f,h)\mapsto \E[X_i f h]$ lies between zero and $n$ times the
+original form. Indeed $x_j f^2=(x_j f)^2$ and
+$(1-x_j)f^2=((1-x_j)f)^2$ on the Boolean cube. Both squares are
+available at the input order. In particular the form respects null
+vectors, and Cauchy--Schwarz holds even when $Q=0$.
+Write $A_i=\E[X_i u_i^2]$, $C_i=\E[X_i v_i^2]$ and
+$T_i=\E[X_i u_i v_i]$. By factorization and the form bounds,
+\[
+ A_i=\delta n(Q-e_i),\qquad 0\le C_i\le n e_i,\qquad T_i^2\le A_i C_i.
+\]
+Since $A_i+2T_i+C_i\ge A_i/2-C_i$, summing gives
+\[
+ \E[Xg^2]\ge \big(\delta n(B-2r)/2-2rn\big)Q\ge(m+2r)Q .
+\]
+For the last inequality use $\delta Bn/4\ge25rn$ and $\delta\le1$.
+Thus the product signed weight satisfies \eqref{eq:input}. Its support
+avoids all edges in the disjoint union, so Theorem~\ref{thm:transfer}
+applies.
+\end{proof}
+
+\section{Arithmetic intervals}
+For fixed $k\ge3$ let $M_r(N)$ denote the largest integer $m$ for which
+the $k$-progression hypergraph on $[0,N)$ has a nonnegative order-$r$
+witness satisfying \eqref{eq:size}. The empty set provides $m=0$.
+The two-by-two principal minors on $\varnothing,\{i\}$ imply
+$M_r(N)\le L_r^+(N)\le L_r(N)\le N$. The index $k$ is suppressed.
+
+\begin{theorem}[Fixed-order equivalence]\label{thm:interval}
+The following assertions are equivalent for each fixed $k\ge3$.
+\begin{enumerate}
+\item For every fixed $s\ge1$, $\liminf_{N\to\infty}L_s(N)/N>0$.
+\item For every fixed $r\ge1$, $\liminf_{N\to\infty}M_r(N)/N>0$.
+\end{enumerate}
+More explicitly, fix an integer $r\ge1$ and assume a witness of order $2r$ and objective at least
+$\delta n$ exists on every interval of length $n\ge n_0$, where
+$0<\delta\le1$. Set $B=\lceil100r/\delta\rceil$, $t=\lceil\log_2 B\rceil$
+and $L=3^t$. For every $N\ge2Ln_0$ and $n=\lfloor N/(2L)\rfloor$,
+\[
+ M_r(N)\ \ge\ \lfloor\delta Bn/4\rfloor\ \ge\ \delta BN/(32L).
+\]
+\end{theorem}
+\begin{proof}
+Choose $B$ distinct numbers $b<L$ with only digits zero and one in
+base three. They contain no nonconstant three-term progression, since
+the equality $b_1+b_3=2b_2$ has no carries and forces equality digitwise.
+Use the intervals $2nb+[0,n)$ as blocks. In any consecutive three terms
+of a progression the residual coordinates satisfy
+$|u_1+u_3-2u_2|\le 2(n-1)<2n$. The block labels therefore satisfy a
+three-term equation and must all be equal. Overlapping triples place
+an entire $k$-term progression in one block. Every block lies in $[0,N)$.
+
+Apply Theorem~\ref{thm:copy} at the actual input density, which is at
+least $\delta$, and set all coordinates outside the blocks to zero.
+The integer chosen for $m$ is at least $2r$ since $\delta B\ge100r$.
+Since $n\ge N/(4L)$ and rounding loses at most half, the stated
+bound follows. The reverse implication follows from $M_r\le L_r$.
+\end{proof}
+
+\begin{corollary}[Conditional application]\label{cor:application}
+If the proposed Fourier bound in \cite{fourier} holds uniformly for
+all interval lengths and all orders $s$ with density at least
+$\exp(-O(s\log(2s)))$, the exact-size model admits
+$M_r(N)\ge N\exp(-O(r\log(2r)))$ for every $N\ge1$.
+\end{corollary}
+\begin{proof}
+Use $s=2r$ in the hypothesis. Both $B$ and $L$ then have logarithms
+of order $O(r\log(2r))$. Theorem~\ref{thm:interval} applies for $N\ge2L$.
+For $1\le N<2L$ use a genuine singleton.
+\end{proof}
+
+\section{A direct localizing estimate for the Fourier construction}
+\label{sec:direct}
+We now give a stronger conditional statement. Disjoint copies are no
+longer necessary. We specify the analytic inputs from \cite{fourier}
+so that their role can be checked separately. The optimization value
+by itself is insufficient for this particular argument.
+
+Let $R=2r$, $r\ge1$, and $V\subseteq G=\mathbb F_q^a$ for an odd prime
+$q$, with $|V|=N\ge1$. Call a set active if it contains no distinct
+$x,y,z$ with $x+z=2y$. We use the constants of \cite{fourier} at order $R$,
+\begin{align*}
+ U&=((2R)^3+1)^{2R}, & A&=(2R+1)^R U,\\
+ D&=R!\,4^R ((R+1)(4R)^R)^2(8R)^{2R},
+ & C&=(R+1)^3 U\,2^{3R}(2AD),\\
+ p&=1/(4C^2), & K&=UC .
+\end{align*}
+Here $K$ is an energy bound local to this section. In particular
+$R,K\le 1/(4p)$ and $0<p\le1/8$.
+
+Write $\chi_\lambda(v)=\exp(2\pi i\langle\lambda,v\rangle/q)$.
+Start with conditionally independent bits of means $p f_v$, where
+\[
+ f_v=t\left(1+\frac1{8R}\sum_{j=1}^R
+  (\zeta_j\chi_{\omega_j}(v)+\overline{\zeta_j\chi_{\omega_j}(v)})\right).
+\]
+Here $t\in[1/2,1]$, the phases have modulus one, and their joint law
+with $t$ is independent of $\omega\in G^R$. In particular
+$3/8\le f_v\le5/4$. Write $\E$ for the resulting expectation, and
+$\E_*$ for the functional obtained by setting inactive moments to zero.
+Let $Q(g)=\E g^2$ and $Q_*(g)=\E_*g^2$.
+
+\subsection*{Two inputs from the earlier manuscript}
+The following are hypotheses for the rest of this section, for real
+$g=\sum_I a_I x_I$ of degree at most $R$ supported on active monomials.
+First, the comparison of the two forms is
+\begin{equation}\label{eq:compare}
+ \tfrac12 Q(g)\le Q_*(g)\le\tfrac32 Q(g).
+\end{equation}
+Second, put $b_I=p^{|I|}a_I$. Write $b(h,x)$ for $b_I$ on the set
+of entries of two ordered tuples of lengths $s,l$ if all the entries are
+distinct, and zero otherwise. For $s+l\le R$ the extraction bound is
+\begin{equation}\label{eq:extract}
+ \mathbb E_{\omega,\tau}\sum_{h\in V^s}
+ \left|\underbrace{\sum_{x\in V^l} b(h,x)
+    \prod_{j=1}^l\chi_{\lambda_j}(x_j)}_{T_{s,l}(h;\lambda)}\right|^2
+ \le 2AD\,p^s Q(g).
+\end{equation}
+Each $\lambda_j$ starts as zero or a signed copy of an $\omega$ coordinate.
+Add at most $2R$ columns multiplied by independent uniforms $\tau_j\in G$,
+independent of the profile. Each column is the restriction of the three
+coefficients $1,1,-2$ to any subset of the three positions, injected into
+the $l$ slots. This is the family of maps used in \cite{fourier}.
+There is no independence assumption on the coordinates of $\omega$.
+
+\begin{lemma}[Cost of rejecting a point]\label{lem:reject}
+For active $g$ of degree at most $R-1$, let
+$h_i=\sum_{I:\,I\cup\{i\}\ {\rm inactive}}a_I x_I$.
+Under \eqref{eq:extract},
+\[
+ \sum_{i\in V} Q(h_i)\le K Q(g).
+\]
+\end{lemma}
+\begin{proof}
+Write $f_S=\prod_{v\in S}f_v$. For $H\subseteq V$ put
+$G_H(i)=\sum_{I\supseteq H:\, I\cup\{i\}\ {\rm inactive}}b_I f_{I\setminus H}$.
+Condition first on the profile. Expanding each Boolean variable around
+its conditional mean gives an orthogonal basis of centered products.
+The coefficient on $H$ is $p^{-|H|}G_H(i)$ and its squared basis norm is
+$p^{|H|}\prod_{v\in H} f_v(1-pf_v)$. Thus
+\[
+ Q(h_i)=\sum_s p^{-s}\sum_{|H|=s}
+ \mathbb E\left[\prod_{v\in H} f_v(1-pf_v)\,|G_H(i)|^2\right].
+\]
+Fix an ordering $h$ of $H$. For each length $l\le R-1-s$, write the
+corresponding part of $G_H(i)$ as $1/l!$ times the sum over $x\in V^l$
+of $b(h,x)\prod_j f_{x_j}$ times the rejection indicator.
+On nonzero summands this indicator is the union of equations on the
+external slot $i$ and two distinct slots of $(h,x)$, with each choice of
+midpoint. Two distinct internal labels force the third label to be
+different from both. An active row already containing $i$ contributes
+zero to this indicator, as required.
+
+The union has at most $(2R)^3$ forms. In inclusion--exclusion, toggle the
+earliest index whose form lies in the span of the selected preceding forms,
+testing even indices outside the selected list. This preserves the earliest
+index and solution set and reverses the sign. No form is zero. Hence only
+nonempty independent lists survive, each of length at most $s+l+1\le R$.
+There are at most $U$ such lists, by padding increasing lists with zeros.
+
+Expand each equation by character orthogonality with its own uniform
+multiplier. Also expand the profile factors on $x$, whose total absolute
+coefficient sum is at most $2^R$. Up to these coefficients each term is
+\[
+ F_i(h)=\mathbb E_{\tau}\,
+ \chi_{\xi}(i)\,\psi_\tau(h)\,T_{s,l}(h;\lambda(\omega,\tau)),
+ \qquad |\psi_\tau(h)|=1 .
+\]
+Here $\xi$ is a linear combination of the multipliers with at least one
+nonzero coefficient, since every equation involves $i$ and the list is
+nonempty. Thus $\xi$ is uniform on $G$. For fixed $h,\omega$ extend this
+formula to all $i\in G$. Parseval on the external slot and conditional
+Cauchy--Schwarz give
+\begin{align*}
+ \sum_{i\in V}|F_i(h)|^2
+ &\le\sum_{i\in G}|F_i(h)|^2
+ =\mathbb E_\xi\left|\mathbb E_\tau[\psi_\tau(h)T_{s,l}(h;\lambda)\mid\xi]\right|^2\\
+ &\le\mathbb E_\tau |T_{s,l}(h;\lambda)|^2 .
+\end{align*}
+The sum on the left uses counting measure. The expectation in the
+definition of $F_i$ supplies the factor $1/|G|$ in Fourier inversion.
+The columns on the free $x$ slots are permitted in \eqref{eq:extract}.
+In the squared norm summed over $i,h$ and averaged over $\omega$, each
+term therefore costs at most $2AD p^s Q(g)$. Conditional on $t,\zeta$,
+apply the triangle inequality in this norm before squaring. Dropping the
+factorial denominators and allowing all orderings of $H$ gives
+\[
+ \mathbb E\sum_{i\in V}\sum_{|H|=s}|G_H(i)|^2
+ \le ((R+1)U\,2^R)^2\,2AD p^s Q(g).
+\]
+Multiply by $p^{-s}2^s$ and sum over at most $R+1$ values of $s$.
+The resulting constant is $(R+1)^3 U^2 2^{3R}(2AD)=K$.
+\end{proof}
+
+\begin{theorem}[Same vertex set, conditional]\label{thm:direct}
+Under \eqref{eq:compare} and \eqref{eq:extract}, every integer
+$0\le m\le\max(1,\lfloor pN/64\rfloor)$ is feasible for nonnegative
+exact-size moments at order $r$ on $V$. In particular the largest feasible
+size is at least $pN/128$.
+\end{theorem}
+\begin{proof}
+First suppose $N\ge64/p^2$ and $2r\le m\le pN/64$.
+For $g$ of degree at most $R-1$ we can discard inactive monomials
+when testing either masked form. On the remaining rows,
+\begin{align*}
+ \E_*[Xg^2]&=\sum_i Q_*(x_i(g-h_i))
+ \ge \tfrac12\sum_i Q(x_i(g-h_i))\\
+ &\ge\tfrac14\E[Xg^2]-\tfrac12\sum_i Q(h_i).
+\end{align*}
+Indeed each retained product is active of degree at most $R$.
+The last line uses $(a-b)^2\ge a^2/2-b^2$ and $x_i^2=x_i\le1$.
+
+Condition on the profile and use the constant projections from
+Theorem~\ref{thm:copy}, now with individual bits as blocks. Their
+nonconstant energies sum to at most $R$ times the conditional energy.
+The constant part in each singleton block has mean multiplier at least
+$3p/8$ and the other part has multiplier at most one. The same
+$A_i/2-C_i$ estimate followed by averaging gives
+\[
+ \E[Xg^2]\ge ((3p/16)(N-R)-R)Q(g).
+\]
+By Lemma~\ref{lem:reject},
+\[
+ \E_*[Xg^2]\ge (3pN/64-R/2-K/2)Q(g)
+ \ge (m+R)Q_*(g).
+\]
+For the last step use \eqref{eq:compare} and
+$3pN/128\ge3/(2p)\ge 2R+K/2$.
+Extend the masked moments by Boolean inversion. Theorem~\ref{thm:transfer}
+now applies on the original vertex set.
+
+A singleton is always available. If $N<64/p^2$ and $m\le pN/64$,
+then $2m^2<N$. The same inequality holds for $m<R$ when $N\ge64/p^2$.
+Each $j<m$ chosen points exclude at most $j+3\binom j2\le2j^2$
+points, including themselves. Greedy extension therefore suffices in
+the remaining cases. The bound on the largest size follows by rounding.
+\end{proof}
+
+\subsection*{Consequences for triples}
+Embed $[0,N)$ into a prime field of characteristic greater than $2N$.
+There are no new triples. Since $\log(1/p)=O(r\log(2r))$, the direct
+bound has the same scale as Corollary~\ref{cor:application}.
+To quantify what this means, also assume the upper bound in Raghavan's
+preprint \cite{rag}. Put $F(N)=(\log N)^{1/6}/\log\log N$.
+For suitable absolute constants $c,C'>0$ the two bounds imply
+\[
+ M_r(N)/r_3(N)\ge\exp(c F(N)-C'r\log(2r)).
+\]
+In particular this ratio is at least $\exp(cF(N)/2)$ uniformly for
+$1\le r\le c'(\log N)^{1/6}/(\log\log N)^2$ with $c'>0$ sufficiently
+small and $N$ large. This is a conditional separation for the relaxation.
+
+A proof of sublinear exact-size feasibility at even one
+fixed order would contradict the uniform optimization proposal.
+For triples, Roth's theorem \cite{roth} gives $r_3(N)=o(N)$ for
+actual subsets. A large feasible moment matrix supplies no such subset.
+The asymptotic formula of Erd\H{o}s problem~142 remains open.
+
+\section{Lean 4 verification architecture}
+Theorem~\ref{thm:transfer} is formalized by
+\texttt{ExactLayer.transfer} in \texttt{Transfer.lean}.
+The predicate \texttt{Deg} is generated by squarefree monomials,
+degree weakening, addition, scaling and multiplication by a coordinate.
+The input \texttt{Localized} contains precisely normalization, positivity
+and the linear localizing inequality. The output \texttt{Layer} contains
+normalization, vanishing, entrywise nonnegativity, exact size and full
+matrix positivity. The interval theorem \texttt{interval\_transfer}
+uses positive integer steps and \texttt{Fin N}.
+
+\texttt{Kernel.lean} proves \eqref{eq:kernel} over the reals.
+\texttt{Shift.lean} proves the shifted factorial estimates.
+\texttt{Weights.lean} proves the recurrence and downward nonnegativity.
+\texttt{Gram.lean} proves positivity of the top block, and
+\texttt{Homogeneous.lean} lifts it to the full matrix.
+\texttt{BlockBound.lean} and \texttt{Budget.lean} check the scalar
+inequalities and the counting of component energies in the copy argument.
+The construction of those components from the tensor product, the
+interval packing argument and the asymptotic consequences are written
+proofs. In Section~\ref{sec:direct}, \texttt{FourierBound.lean} verifies the
+scalar deletion and threshold estimates including
+\texttt{FourierBound.localized}. Neither the character sum analysis
+nor the Fourier proposal itself is certified by these files.
+
+The exact regression suite uses signed weights on two overlapping
+fourteen-point progression-free supports. It tests $(r,m)=(1,2),(2,4)$
+and $(2,5)$, including a negative atom at the full support. Weighted
+interpolation gives an input positivity certificate. The suite checks
+matrix positivity, row lifting, normalization, vanishing and size and
+rejects four deliberately altered conditions. These are finite tests.
+
+\clearpage
+\section*{A check by hand}
+Take $r=1$, $m=2$, and let $V=\{0,1,3,4,9\}$. Its base-three digits
+are all zero or one, so it is active. Assign weight $1/2$ to $V$ and
+$1/2$ to $V\setminus\{9\}$. This small example uses ordinary weights
+to isolate the effect of the normalization. Both input sizes are at
+least four, which makes \eqref{eq:input} immediate.
+Here $U_\varnothing=(20+12)/2=16$. For each of the four shared vertices,
+$U_{\{i\}}=2(4+3)/2=7$. For the remaining vertex $U_{\{9\}}=4$.
+A pair of shared vertices has numerator two and a pair containing
+$9$ has numerator one. The singleton sum is $(4\cdot7+4)/16=2$.
+For a shared vertex the row sum in \eqref{eq:size} is
+$(7+3\cdot2+1)/16=2\cdot7/16$. For $9$ it is
+$(4+4\cdot1)/16=2\cdot4/16$. In this example the output is a genuine
+law on pairs, with mass $2/16$ per shared pair and $1/16$ per other
+pair. That interpretation need not be available for signed inputs.
+
+\section*{Acknowledgments}
+The collaborative Erd\H{o}s 142 Atlas and Frontier Dossier supplied the
+underlying research question and earlier computational evidence. OpenAI
+Codex agents assisted with the mathematical construction, review, Lean
+development, exact arithmetic verification and manuscript preparation.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{problem} T. Bloom (ed.), \emph{Erd\H{o}s Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{fourier} A. S. Donahue, \emph{Fourier mixtures for Lasserre
+relaxations of progression-free sets}, unrefereed manuscript,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/8f017d2334694a1db7367acab202fb4730a49977/lab/lasserre_fourier}{Erd\H{o}s 142 Atlas, revision \texttt{8f017d2}}, 2026.
+\bibitem{kos} P. K. Kothari, R. O'Donnell and T. Schramm,
+SOS lower bounds with hard constraints: Think global, act local,
+\emph{ITCS 2019}, LIPIcs \textbf{124}, article 49.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2019.49}{doi:10.4230/LIPIcs.ITCS.2019.49}.
+\bibitem{las} J. B. Lasserre, An explicit equivalent positive semidefinite
+program for nonlinear 0--1 programs, \emph{SIAM J. Optim.} \textbf{12}
+(2002), 756--769. \href{https://doi.org/10.1137/S1052623400380079}{doi:10.1137/S1052623400380079}.
+\bibitem{pang} S. Pang, SOS lower bound for exact planted clique,
+\emph{CCC 2021}, LIPIcs \textbf{200}, article 26.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2021.26}{doi:10.4230/LIPIcs.CCC.2021.26}.
+\bibitem{rag} R. Raghavan, \emph{Improved bounds for 3-progressions},
+preprint, \href{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3}, 2026.
+\bibitem{roth} K. F. Roth, On certain sets of integers,
+\emph{J. London Math. Soc.} \textbf{28} (1953), 104--109.
+\end{thebibliography}
+\end{document}
