@@ -157,6 +157,10 @@ or the same for `β_k`. If either holds, the sandwich transfers a pointwise asym
 
 **Program D (the D-flow program).** Prove slow variation of `β_k` (or `δ`), or find a persistent dip that violates it. The finite-range model is computable; the finite-range lattice is a dedupe case study; the `56/177` example shows the density can drop by `2/3363` when the period reorganises.
 
+**Attack 25 · D2 and P3 (11 December 2026, derived).** For triples the ratio `β₃(2D)/β₃(D)` has minimum 2/3 over all positive cutoffs. The same minimum holds at `3D+2`. Equality at D = 2 establishes finite sharpness. The [updated table](lab/exceptional_cutoffs/ratios.tsv) supersedes the older enclosures at D = 26–32 and uses the collective plateau certificates through 84.
+
+For fixed k, let `M` be the largest `log(δ(L_D)/βₖ(D))` per dyadic shell. Across any H consecutive shells the [paper](lab/exceptional_cutoffs/cutoffs.pdf) bounds the sum of `M/log(2/M)` by `Oₖ(H^α)`, with the zero term interpreted by continuity. If D2 fails, the upper natural density of starts with doubling ratio at most q must tend to at least 1/2 as q approaches one from below. Scalar examples explain why the existing logarithmic bounds still permit persistent dips. [Formal scope and reproduction](lab/exceptional_cutoffs/README.md) · D05 and D08 remain open.
+
 ### 2.3 Why the D-flow is promising
 
 - `β_k(D)` is **rational** and **periodic** at fixed `D`; it can be computed by a finite graph / max-plus cycle mean.

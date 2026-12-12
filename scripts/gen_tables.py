@@ -2884,6 +2884,24 @@ add("C32F1", "gap", "Formalization",
     "Verify the grouped filling argument and connect the 32-step dynamic program to the spectral theorem.",
     "open", "computer-assisted")
 
+# Attack 25. Keep the historic ADBL rows as the earlier snapshot.
+add("EC25F1", "gap", "Unknown",
+    "For every D ≥ 1, beta_3(3D+2) ≥ (2/3) beta_3(D). Both this ratio and the doubling ratio attain 2/3 at D=2. The bound fails at 3D+3 there.",
+    "lab/exceptional_cutoffs/cutoffs.tex, Theorem 1. CyclicLift.lean triple_lift and ratios.py. Raff and Zeilberger arXiv:0907.2831. Priority unverified.",
+    "Determine the limiting lower ratio. D05 remains open.", "accepted", "derived")
+add("EC25F2", "gap", "Unknown",
+    "Failure of D2 forces the upper natural densities of bad doublings to approach at least 1/2 as the loss threshold tends to zero.",
+    "lab/exceptional_cutoffs/cutoffs.tex, Theorem 2. Burst.lean burst and SparseDips.lean window. ADBL2 and ADBL3.",
+    "Rule out bad intervals near [x/2,x] for large x using progression structure.", "open", "derived")
+add("EC25F3", "gap", "Unknown",
+    "The sum of M/log(2/M) for dyadic shell maxima M of the logarithmic comparison error is O_k(H^(1/ceil(log2 k))) on any H consecutive shells.",
+    "lab/exceptional_cutoffs/cutoffs.tex, Theorem 3 and Lemma 4. Packing.lean packing. SCALE_COMPARISON.md and arXiv:0811.3057.",
+    "Control individual exceptional cutoffs. D08 remains open.", "accepted", "paper-only")
+add("EC25F4", "issue", "Distorted",
+    "Prior-art correction to the snapshot at ADBL1. The certified three-term ladder gives 42 exact doubling ratios, including Q(26)=189/260, plus [17/21,5/6] at D=43..45.",
+    "lab/exceptional_cutoffs/ratios.py --check and ratios.tsv. Cutoff52Plateau, Cutoff65Plateau, Cutoff69Plateau, AG21B8 and the v0.24.3 interactive lab. Corrects: ADBL1.",
+    "Retain the older table as historical evidence.", "fixed", "computer-assisted")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

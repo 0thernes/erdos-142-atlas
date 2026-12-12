@@ -10,6 +10,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 **Behrend 4c · 11 December 2026** — Two exact checks separate our six-stage recurrence (λ ≥ 0.5603029834) from Kawane’s specific depth-four cuts (λ ≤ 0.560302961). The [manuscript and verification files](lab/behrend_4c/README.md) propose a base-two coefficient below 2.585685086003, pending external review. The Green–Wolf theorem is checked in Lean for a measurable block with a potential. The full numerical application remains outside Lean. The [five-stage certificate](lab/behrend_depth5/README.md) from the parallel investigation gives λ = 0.5603029833. These lower witnesses do not rank the schedules’ true growth rates. Erdős #142 remains open.
 
+**Attack 25 · Slow variation and exceptional cutoffs.** The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) proves `β₃(3D+2) ≥ (2/3)β₃(D)` for every positive cutoff, with equality at D = 2. A persistent doubling loss would require long intervals of exceptional cutoffs. [Lean checks and 45 comparisons](lab/exceptional_cutoffs/README.md) accompany the argument. Slow variation and pointwise comparison remain open.
+
 ## Start here
 
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)

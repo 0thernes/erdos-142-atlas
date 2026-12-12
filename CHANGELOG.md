@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 11 December 2026 · [Attack 25](lab/exceptional_cutoffs/README.md) gives a sharp finite dilation bound for triples, a natural-density test and a weighted comparison estimate. The [table](lab/exceptional_cutoffs/ratios.tsv) records 42 exact ratios and three enclosures from prior data.
+
 - **Cap-set growth, 4a (11 December 2026).** The [32-step construction](lab/capacity32/README.md) gives a computer-assisted candidate Λ > 2.22965686417 conditional on Lu’s filling result. C32B1 records the bound and C32F1 records the remaining proof gap. This concerns finite fields. The interval problem stays open.
 
 - **Problem 22, 11 December 2026.** [Coefficient shape](lab/interval_shape/README.md) gives complete rows through 80 from OEIS A334892, independent enumeration through 64, and paper arguments for initial log-concavity and upper-tail descent. Infinitude and universal unimodality remain open. The [companion register](lab/interval_shape/FINDINGS.tsv) records the scope separately from the numbered edition.
