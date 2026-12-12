@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ap}{\mathcal P}
+\newcommand{\E}{\mathcal E}
+\newcommand{\authorline}{Alexander Stephen Donahue}
+\hypersetup{pdftitle={Progression counts and the curvature of dyadic extremal densities},pdfauthor={Alexander Stephen Donahue}}
+\title{\bfseries Progression counts and the curvature\\of dyadic extremal densities}
+\author{\authorline\\[3pt]\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad \href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the progression-free extremal function we give a finite inverse
+test. Few progressions in a set sufficiently above the extremal size force a large
+block loss or a large one-step decrease in the logarithmic density loss.
+The test handles arbitrary interval lengths. We prove it in Lean 4,
+including the exact residue-class budgets and the product construction.
+We then derive a local necessary condition for an excess in the
+Cameron--Erd\H os count. With $\alpha=1/\ceil{\log_2 k}$ and
+$u=1/(1-\alpha)$, fixed relative excess at length $N$ forces a positive second
+difference of $\log r_k(2^i)$ of order at least
+$(\log\log N)^{-1-u}$ near $\log_2 N$.
+A scalar construction explains the exponent in the regularity test.
+The asymptotic applications use external theorems and are given as
+paper arguments. The asymptotic formula in Erd\H os problem 142 remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D05, 05C65, 03B35.
+
+\section{Introduction}
+Fix $k\ge3$. Let $r(n)=r_k(n)$ be the largest size of a subset
+of $[n]=\{0,\ldots,n-1\}$ containing no arithmetic progression of
+length $k$ and positive difference. Put $r(0)=0$. Write $I(n)$ for
+the number of such sets. Problem 142 asks for an asymptotic formula
+for $r(n)$ \cite{ep}. The related counting question asks whether
+$\log_2 I(n)\sim r(n)$ at all lengths. A lower bound follows by
+taking all subsets of an extremizer.
+
+The starting points here are the modular sampling and counting
+arguments in \cite{mor,pollard,yang}, and the separate three-scale
+test in \cite{atlas}. In particular, Pollard and OpenAI Codex
+\cite[Eq.\ (5)]{pollard} obtain a pointwise estimate using a
+two-sided window and deduce sharp counting on a set of logarithmic
+density one. We use a window ending at the upper dyadic endpoint,
+allow an arbitrary inverse power of the logarithm in the error, and
+isolate a single signed second difference. We ask where a failure of sharp counting would
+be visible in the sequence of extremal sizes. We give explicit finite
+inequalities first. The last sections derive consequences using the
+construction bound of O'Bryant \cite{ob} and the container theorem of
+Saxton and Thomason \cite{st}. In particular the counting argument
+below does not need a sharp counting estimate as an input.
+
+\section{Preliminaries}
+Use natural logarithms unless the base is indicated. Define
+\[
+ G_j=\log\frac{2^j}{r(2^j)},\quad d_j=G_{j+1}-G_j,\quad
+ W(j,m)=G_{j+m}-G_j,\quad
+ c_j=d_j-d_{j+1}=\log\frac{r(2^j)r(2^{j+2})}{r(2^{j+1})^2}.
+\]
+The $d_j$ are nonnegative by splitting an interval in half.
+We retain the sign of $c_j$. Only large \emph{positive} values enter
+the inverse test. For $A\subseteq[n]$ let $e(A)$ count pairs $(a,d)$
+with $d>0$ and $a+id\in A$ for $0\le i<k$.
+
+Take a nonempty finite set $P$ of primes at most $q$. Use any
+nonnegative integer $b$ such that
+\begin{equation}\label{prod}
+ (k-1)\prod_{p\in Q}p\ge n
+ \quad(Q\subseteq P,\ |Q|=b+1).
+\end{equation}
+For a nonnegative integer $g$ put $s=2^j$ and $t=2^{j+m}\ge n$.
+The test for scarcity of progressions is
+\begin{equation}\label{scarce}
+ |P|\big(s r(n)+(2q+1)s r(s)+g\big)+s b e(A)
+ \ \le\ |P|s|A|.
+\end{equation}
+The choice of $g$ specifies how much excess remains after both the
+boundary and the progression terms have been paid.
+
+\begin{theorem}[Finite inverse test]\label{finite}
+Let $\varepsilon>0$, $g\ge(e^\varepsilon-1)s r(t)$ and assume
+\eqref{prod} and \eqref{scarce}. Then $W(j,m)\ge\varepsilon$.
+For every integer $h\ge1$ and real $L,\eta$ satisfying
+\[
+ m\left(L+\binom h2\eta\right)<h\varepsilon
+\]
+at least one of the following statements holds.
+\begin{enumerate}
+\item $W(j+i,h)>L$ for some $0\le i<m$.
+\item $c_\ell>\eta$ for some $j\le\ell$ with $\ell+1<j+m+h$.
+\end{enumerate}
+\end{theorem}
+
+\section{Formal proof of the finite test}
+\begin{lemma}[Exact residue budgets]\label{residue}
+For $p\ge1$ set
+$B_p=\sum_{i=0}^{p-1}r(\ceil{(n-i)_+/p})$. Under \eqref{prod},
+\[
+ \sum_{p\in P}(|A|-B_p)_+\le b e(A).
+\]
+\end{lemma}
+\begin{proof}
+For a fixed modulus remove all starting points of progressions
+with step divisible by $p$. Dividing each remaining residue class
+by $p$ after subtracting its representative produces a free set.
+Indeed any progression there would lift to one whose starting point
+was removed. The total surviving size is at most $B_p$.
+A progression charged by $b+1$ primes has difference divisible by
+their product. Its span would be at least $n$, which is impossible.
+Summing gives the assertion. In particular we may replace $B_p$
+by $p\,r(\ceil{n/p})$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{finite}]
+For every $v\ge0$, tiling gives $s r(v)\le(v+s)r(s)$.
+Apply this with $v=\ceil{n/p}$ and $v=t-n$ and use
+$r(t)\le r(n)+r(t-n)$. Since $p\ceil{n/p}\le n+p$,
+\[
+ s\big(p\,r(\ceil{n/p})+r(t)\big)
+ \le s r(n)+(t+(2q+1)s)r(s).
+\]
+Sum over $P$ and use Lemma \ref{residue} to obtain
+\[
+ |P|s(|A|+r(t))\le
+ |P|\big(s r(n)+(t+(2q+1)s)r(s)\big)+sb e(A).
+\]
+Subtract \eqref{scarce} in the form of a lower bound on $|P|s|A|$.
+This gives $s r(t)+g\le t r(s)$ and hence $W(j,m)\ge\varepsilon$.
+If all indicated decreases are at most $\eta$, then
+$d_a\le d_{a+i}+i\eta$ for $a=j,\ldots,j+m-1$ and $0\le i<h$.
+Thus
+\begin{equation}\label{tri}
+ h d_a\le W(a,h)+\binom h2\eta .
+\end{equation}
+Summing over $a$ contradicts the strict inequality unless some
+$W(a,h)>L$. The triangular constant in \eqref{tri} is attained by
+affine runs of losses. This observation concerns unrestricted sequences.
+\end{proof}
+
+\begin{lemma}[Block budget]\label{block}
+For $j,h\ge0$ we have $W(j,h+1)\le\log 2+G_h$. Consequently
+\begin{equation}\label{budget}
+ 0\le W(j,H)\le C H^\alpha,\qquad
+ \alpha=1/\ceil{\log_2 k},\quad H\ge1,
+\end{equation}
+with $C$ depending only on $k$.
+\end{lemma}
+\begin{proof}
+For free sets of lengths $s,v$, form the integers $a+2s b$ from
+their digits. On any three consecutive terms of a progression the
+low-digit second difference is zero modulo $2s$ and has magnitude
+strictly less than $2s$. The high digits thus also have vanishing
+second differences. They are nondecreasing, so either they contain a
+positive-step progression or they are constant and the low digits
+contain one. The digits are unique, giving $r(2sv)\ge r(s)r(v)$.
+Use $s=2^j,v=2^h$ and take logarithms. The last assertion follows
+from $G_h=O_k((h+1)^\alpha)$ by \cite{ob}.
+\end{proof}
+
+\begin{theorem}[Localization]\label{loc}
+Suppose $W(j,H)\le C H^\alpha$ for all $j,H$ with $H\ge1$,
+$0<\alpha<1$, and put $u=1/(1-\alpha)$. For fixed $B,\varepsilon>0$
+there are $a\ge1$ and $\xi>0$ such that, for all $X\ge1$ and
+$m\le BX$, the inequality $W(j,m)\ge\varepsilon$ implies
+\begin{equation}\label{locate}
+ c_\ell>\xi X^{-(1+u)}
+ \quad\text{for some }\quad j\le\ell<j+m+\ceil{(aX)^u}-1.
+\end{equation}
+This applies in particular under the hypotheses of Theorem \ref{finite}.
+\end{theorem}
+\begin{proof}
+Choose $a$ large and then $\xi$ small so that
+$B(C/a+a^u\xi)<\varepsilon$. Use $h=\ceil{(aX)^u}\le 2(aX)^u$.
+In the absence of \eqref{locate}, \eqref{tri} gives
+$W(j,m)\le m(C/h^{1-\alpha}+h\xi/(2X^{1+u}))
+\le B(C/a+a^u\xi)$, a contradiction.
+\end{proof}
+\section{A test for sharp counting at every length}
+The results from here through the scalar example are paper arguments.
+All constants may depend on $k$. Set $R=r(N)$, $J=\ceil{\log_2 N}$,
+$Z=\log J$ and retain $\alpha,u$ from Lemma \ref{block} and
+Theorem \ref{loc}. The following statement is local in $J$.
+
+\begin{theorem}\label{entropy}
+For fixed $a,D>0$ there is a constant $B$ such that, putting
+$z=\log N$, $w_0=W(J-\ceil{BZ},\ceil{BZ})$ and
+$V=1+2((1+3z^{-a})e^{w_0}-1)+z^{-a}$, we have
+\begin{equation}\label{quant}
+ \frac{\log_2 I(N)}R\le V+O_{k,a,D}(z^{-a}),\qquad
+ e(A)>|A|z^D\quad\text{whenever } |A|\ge VR
+\end{equation}
+for all sufficiently large $N$. Consequently the following test holds.
+Fix $\varepsilon>0$ and $D>0$. If either
+\begin{enumerate}
+\item $\log_2 I(N)\ge(1+\varepsilon)R$, or
+\item some $A\subseteq[N]$ has $|A|\ge(1+\varepsilon)R$ and
+$e(A)\le |A|(\log N)^D$,
+\end{enumerate}
+then for all sufficiently large $N$,
+\begin{equation}\label{forced}
+ W(J-\ceil{B Z},\ceil{B Z})\ge\delta
+\end{equation}
+for constants $B,\delta>0$ depending only on $k,\varepsilon,D$.
+In particular, for some $C_1,C_2,\xi>0$ there is an integer $\ell$ with
+\[
+ J-C_1 Z\le\ell\le J+C_2 Z^u,\qquad
+ c_\ell>\xi Z^{-1-u}.
+\]
+\end{theorem}
+
+\begin{proof}
+We supply the counting reduction to exhibit the uniformity needed for
+large hosts. Consider \emph{all}
+$A\subseteq[N]$ of size $vR$ with $v\ge V$.
+Choose a fixed $F>a+2+\max(D,(a+2)(k-1))$ and set
+$x=(v\log N)^F$. By \cite{ob}, $\log v=O(J^\alpha)$, so
+$x=N^{o(1)}$ uniformly. Put $T=2^J$,
+$M=\ceil{\log_2(x z^a)}$ and $s=T2^{-M}$.
+For every prime $p\in[x/2,x]$ the comparison in the proof of
+Theorem \ref{finite} yields, with $w=W(J-M,M)$,
+\begin{equation}\label{host}
+ p\,r(\ceil{N/p})\le R+r(T)\big((1+(2x+1)2^{-M})e^w-1\big).
+\end{equation}
+Here $r(T)\le2R$, $M\le C_{F,a}(Z+\log v)$ and $(2x+1)2^{-M}\le3z^{-a}$.
+If $v\ge z$, Lemma \ref{block} gives $w=O((\log v)^\alpha)$,
+so the right side is $o(vR)$ uniformly in this case. Otherwise
+$M\le 2C_{F,a}Z$ since $z\le J$, so $w\le w_0$ on choosing
+$B\ge2C_{F,a}$. The right side is then at most $(V-z^{-a})R$.
+In both cases $|A|-p\,r(\ceil{N/p})\ge z^{-a-1}|A|$ for large $N$.
+
+Use all primes in $[x/2,x]$. There are $\gg x/\log x$ by the prime
+number theorem. Their overlap on any positive step less than $N$
+is at most $\ceil{\log N/\log(x/2)}$. Lemma \ref{residue} now gives
+\begin{equation}\label{sup}
+ e(A)/|A|\gg x/z^{a+2}.
+\end{equation}
+This proves the progression assertion of \eqref{quant}. The factor $v^F$
+in \eqref{sup} also pays for the first applications of containers.
+
+For clarity, use the $k$-uniform hypergraph of progressions induced
+on $A$. Every pair has codegree at most $\binom{k}{2}$, since
+choosing its two positions fixes a progression. All higher codegrees
+obey the same bound. At $\tau=1/(v z^{a+2})$ the codegree function
+of \cite[Definition 3.2]{st} is consequently
+$O_k(1/(\bar d\tau^{k-1}))=o(1)$ uniformly, where
+$\bar d=k e(A)/|A|$. By \cite[Corollary 3.6]{st} with edge fraction
+$1/4$, the independent sets are covered by at most
+$\exp(O_k(|A|\tau\log(1/\tau)))$ subhosts, each with at most a
+quarter of the edges. This costs $O_{k,a}(R/z^{a+1})$ in log count
+per step because $\log v=O(\log N)$.
+Start with $[N]$ and stop a branch as soon as its size is less than
+$VR$. There are initially at most $N^2$ edges and a host
+above the stopping threshold has at least one by \eqref{sup}.
+Hence every branch stops in $O(\log N)$ steps. The total log count
+is at most $VR\log 2+O_{k,a}(R/z^a)$.
+For \eqref{forced} take $a=1$ and choose $\delta>0$ so small that
+$2(e^\delta-1)<\varepsilon/2$. Then $w_0<\delta$ excludes both
+alternatives for large $N$. Apply Theorem \ref{loc}
+with $X=Z$, $B$ enlarged by one for rounding and tolerance $\delta$.
+\end{proof}
+
+\begin{corollary}\label{count}
+If $(c_j)_+=o((\log j)^{-1-u})$, then $\log_2 I(N)\sim r(N)$ and,
+for every fixed $\varepsilon,D>0$, all $A$ of size at least
+$(1+\varepsilon)r(N)$ eventually satisfy $e(A)>|A|(\log N)^D$.
+Unconditionally the number of indices $J$ in $[Y,Y+H)$ at which
+either alternative in Theorem \ref{entropy} occurs for \emph{some}
+$N$ with $\ceil{\log_2 N}=J$ is at most
+\[
+ O_{k,\varepsilon,D}\!\left(
+ \log(Y+H)\big(H+\log(Y+H)\big)^\alpha\right)
+ \qquad (Y\ge 3,\ H\ge1).
+\]
+\end{corollary}
+\begin{proof}
+The first assertion follows since $\ell/J\to1$ in Theorem \ref{entropy}
+and $I(N)\ge2^{r(N)}$. For the second, every exceptional index above
+a fixed threshold spends at least $\delta$ of the nonnegative losses
+in the preceding $O(\log(Y+H))$ indices. Each loss is counted at
+most that many times. Apply \eqref{budget} to the union's enclosing
+interval, truncating at zero if necessary. The bounded initial indices
+are absorbed by the constant.
+\end{proof}
+
+\section{What scalar regularity can establish}
+We explain why the little-oh in Corollary \ref{count} matters for
+the intermediate assertion $W(j,O(\log j))=o(1)$. This is a
+test of the method only. A scalar sequence has no associated
+progression hypergraph in this argument.
+
+\begin{theorem}\label{sharp}
+For $0<\alpha\le1/2$ put $u=1/(1-\alpha)$. There is a nondecreasing
+integer sequence $f$ with $f(0)=0$, increments at most one,
+subadditivity, and $f(m)f(n)\le4e^{1/100}f(mn)$ for $m,n\ge1$.
+Its deficit is $(\log n)^\alpha/100+O(\log(2+\log n))$.
+With $f$ in place of $r$, it satisfies \eqref{budget} and
+$(c_j)_+=O((\log j)^{-1-u})$, but the losses on some windows
+of length $O(\log j)$ stay bounded away from zero.
+\end{theorem}
+\begin{proof}
+Let $H(x)=\int_{-\infty}^x(1-|y-1|)_+\,dy$.
+For $i\ge6$ put $T_i=\exp(2^i)$ and $w_i=(\log T_i)^u$. Define
+\[
+ \Phi(t)=\frac{(1+t)^\alpha-1}{100}
+   +\frac{1}{1000}\sum_{i\ge6} w_i^\alpha
+      H\left(\frac{t-T_i}{w_i}\right),\qquad
+ f(n)=\ceil{n e^{-\Phi(\log n)}}\quad (n\ge1).
+\]
+The sum is locally finite. The intervals $[T_i,T_i+2w_i]$ are
+disjoint, with consecutive intervals separated by factors exceeding
+two. Since $\Phi(0)=0$ and $0\le\Phi'<1$, the unrounded function
+starts at one and has derivative in $[0,1]$. Its density decreases,
+giving subadditivity, which survives taking ceilings. The sum through
+$t$ is $O_\alpha((\log t)^{u\alpha})=O_\alpha(\log t)$ by geometric
+summation for large $t$, and rounding changes the log by
+$O(e^{-t+\Phi(t)})$ at $t=\log n$.
+
+For $0\le s\le t$ at most one ramp moves on $[t,t+s]$. Its unscaled
+increment is at most $\min(w_i^\alpha,s w_i^{\alpha-1})\le s^\alpha$.
+The base increment is at most $(2^\alpha-1)s^\alpha/100$ by
+concavity. As $(2^\alpha-1)/100+1/1000<1/100$, we have
+$\Phi(t+s)\le\Phi(t)+\Phi(s)+1/100$.
+This proves the product inequality since rounding at most doubles
+each factor. For arbitrary $s,t\ge0$ this same inequality and the
+growth estimate give \eqref{budget} for integer dyadic windows.
+Nonnegative losses follow from subadditivity.
+
+On each ramp the derivative of its contribution is Lipschitz with
+constant $w_i^{\alpha-2}/1000$, also across its endpoints.
+At dyadic indices meeting that ramp, $\log j\sim\log T_i$, and
+$u(2-\alpha)=1+u$. The base contributes $O(j^{\alpha-2})$ to the
+second difference, and rounding contributes exponentially little.
+This proves the stated big-oh. Finally choose
+$J_i=\lfloor(T_i+w_i)/\log 2\rfloor$ and
+$m_i=\lfloor\log T_i/\log 2\rfloor$. On the interval of log lengths
+from $(J_i-m_i)\log 2$ to $J_i\log 2$, the tent height tends to one
+uniformly since $w_i/\log T_i\to\infty$. The base increment vanishes,
+while $w_i^{\alpha-1}\log T_i=1$.
+Thus $W(J_i-m_i,m_i)\to1/1000$.
+\end{proof}
+\section{Lean 4 verification architecture}
+The formal results are the finite inverse theorem, the padded product
+and its exact logarithmic consequence, and the localization theorem
+with an explicit block-budget input. The development uses Lean 4.35.0
+and Mathlib. Its five modules form the following chain.
+\begin{itemize}
+\item \texttt{Prime.lean} defines the supremum over the actual finite
+powerset. It proves attainment, Lemma \ref{residue}, and the ceiling
+variant with explicit product and positivity hypotheses.
+\item \texttt{Curvature.lean} proves \eqref{tri}, the rounded choice of
+$h$, Theorem \ref{loc} for real sequences, and a uniform tail
+statement for every $m\le B\log j$.
+\item \texttt{Bridge.lean} proves the two-interval split, the tiling
+bound and the scarcity-to-deficit inequality using natural numbers.
+\item \texttt{Inverse.lean} proves positivity of $r$ on positive
+arguments, deals with logarithms and proves \texttt{finite\_inverse}
+and \texttt{inverse} for actual subsets of intervals.
+\item \texttt{Product.lean} proves the digit product. It recovers
+the high step directly as $\lfloor(d+s)/(2s)\rfloor$. Its theorem
+\texttt{product\_inverse} specializes Theorem \ref{finite} to block
+length $h+1$ and $L=\log 2+G_h$, removing the first alternative.
+\end{itemize}
+The external construction estimate, prime number theorem, container
+argument, counting consequences and scalar example lie outside the
+kernel proof. No local regularity hypothesis is asserted for $r_k$.
+The independent integer test enumerates every subset for
+$2\le k\le6$, $0\le n\le14$, including the empty interval.
+It checks 6,717,235 prime-family instances. Of these, 1,159,826 have
+positive left side in Lemma \ref{residue}. None of those are equalities.
+No general strictness conclusion is drawn.
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/scale_windows}{source package}
+includes the replay script and axiom reports. The intrinsic content
+identifier of \texttt{Inverse.lean} is
+\texttt{\small swh:1:cnt:f756584031d791f5a22a40d6d944a553f8c17ccf}.
+Archival status is separate from this hash. Codex agents assisted
+with mathematical exploration, implementation and drafting.
+This preprint has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ep} T. F. Bloom, ed., \emph{Erd\H os Problems},
+\href{https://www.erdosproblems.com/latex/142}{problem 142}.
+\bibitem{ob} K. O'Bryant, Sets of integers that do not contain long
+arithmetic progressions, \emph{Electron. J. Combin.} \textbf{18}
+(2011), P59. \href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{st} D. Saxton and A. Thomason, Hypergraph containers,
+\emph{Invent. Math.} \textbf{201} (2015), 925--992.
+\href{https://arxiv.org/abs/1204.6595}{arXiv:1204.6595}.
+\bibitem{mor} P. Morris, M. Ortega and J. Ru\'e,
+\emph{Counting subsets of integers free of arithmetic configurations},
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746}.
+\bibitem{pollard} J. Pollard and OpenAI Codex,
+\emph{Counting progression-free subsets at almost every logarithmic scale},
+\href{https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d}{Project Diderot manuscript}.
+\bibitem{yang} T. Yang, \emph{Hypergraph containers with deferred constraints},
+\href{https://arxiv.org/abs/2611.39808}{arXiv:2611.39808}, and
+\href{https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf}{the accompanying counting manuscript}.
+\bibitem{atlas} A. S. Donahue and collaborators, \emph{Erd\H os 142 Atlas},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/ab59e43cc38cdfc2b77c0c1dcc4d87bd945ab9bd/lab/angle28}{doubling test}
+and \href{https://github.com/0thernes/erdos-142-atlas/tree/ab59e43cc38cdfc2b77c0c1dcc4d87bd945ab9bd/lab/entropy_e1}{entropy comparison}.
+\end{thebibliography}
+\end{document}

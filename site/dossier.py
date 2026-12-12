@@ -810,6 +810,15 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     cov_rows = [[esc(k), "%d" % cov.get(k, 0)] for k in order if k in cov]
     cov_rows += [[esc(k), "%d" % v] for k, v in sorted(cov.items()) if k not in order]
     formal = [
+        ["Maximal sets and dyadic density losses",
+         "Every inclusion-maximal progression-free set has size at least N^(7/12) for k ≥ 20. "
+         "The next two thresholds give 24/41 and 41/70. Lean also checks the finite inverse test. "
+         "The sharp counting application is conditional. The maximum-size asymptotic remains open.",
+         "Alexander Stephen Donahue with Codex assistance",
+         src("lab/scale_windows/README.md", "Replay") + " · "
+         + src("lab/scale_windows/Slots.pdf", "Saturation paper") + " · "
+         + src("lab/scale_windows/Windows.pdf", "Inverse paper") + " · "
+         + src("lab/scale_windows/AUDIT.md", "Items 8–28")],
         ["P8 · Doubling losses in the rounded model",
          "Lean proves that the log doubling losses have the full interval [0, log(2)/100] of subsequential limits. "
          "A separate three-scale test characterizes vanishing losses under upper doubling and uniform block growth. "
