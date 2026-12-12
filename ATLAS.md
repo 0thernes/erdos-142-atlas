@@ -38,6 +38,7 @@ Two integer checks give a growth rate of at least 0.5603029834 for the six-stage
 
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
 
+**Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md). The numerical asymptotic formula remains open.
 **[A power residual for progression-free sets](lab/power_residual/README.md) · proof-checked.** For fixed k ≥ 3 and d ≥ 0, put F(n) = log(n/rₖ(n)) + d log log n. The limit 12F(n) − 3F(n⁴) − 2F(n⁹) → L is equivalent to rₖ(n) ∼ n (log n)ᵈ exp(−C√(log n) − L/7) for some C ≥ 0. Convergence of the signed averages also suffices. A tail error of e in the first statement costs at most e/7 in log scale. The [Lean proof](lab/power_residual/MeanCriterion.lean) starts with the finite interval definition. The [paper](lab/power_residual/Residual.pdf) uses published estimates to exclude this shape for k ≥ 5. Convergence for k = 3, 4 and Erdős #142 remain open.
 
 ## 0. What changed on 2026-11-29
@@ -178,6 +179,8 @@ For each fixed positive ε, the comparison leaves open whether `δ(L_D)/β_k(D) 
 or the same for `β_k`. If either holds, the sandwich transfers a pointwise asymptotic for one to the other. This is now the most concrete route to #142:
 
 **Program D (the D-flow program).** Prove slow variation of `β_k` (or `δ`), or find a persistent dip that violates it. The finite-range model is computable; the finite-range lattice is a dedupe case study; the `56/177` example shows the density can drop by `2/3363` when the period reorganises.
+
+[Archived proof package](https://archive.softwareheritage.org/api/1/directory/7f31ba1bf464906db645d9d2b4eb22360e73abcd/) · The two SP-34 entries UD34F1 and UD34F2 give the current status of the earlier open question E142-G-0601.
 
 **SP-34 · Uniform doubling at every scale (12 December 2026, proof-checked).** The [paper](lab/uniform_doubling/Doubling.pdf) answers the fixed dilation question E142-G-0601. For k ≥ 3 and 777 N ≤ 391 X, the exact inequality is 15 rₖ(N) ≤ 14 rₖ(X). At X = 2N the factors for k ≥ 4, 5 and 7 improve to 6/5, 10/7 and 18/11 respectively. An optimizer at a jump must use the final position. Counting its lifted digits in the last incomplete block removes the rounding loss. [Lean proof](lab/uniform_doubling/Doubling.lean) · [Checks and provenance](lab/uniform_doubling/README.md). The [parallel interval argument](lab/interval_growth/README.md) gives a stronger general factor of 160/137 at doubling. The optimal factor, ratio convergence and the unrestricted asymptotic formula remain open here.
 

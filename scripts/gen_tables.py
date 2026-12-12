@@ -3046,6 +3046,29 @@ add("SP46F3", "gap", "Anything",
 
 add('RS12F1', 'gap', 'Formalization', 'The limsup of the normalized three-term logarithmic deficit on each repeated-squaring sequence retains at least 0.7507322285142 of the full limsup. The exact factor is sharp for nonnegative nondecreasing subadditive sequences.', 'lab/dyadic_sampling/Sampling.lean, IntervalSampling.repeated_squaring and Sharp.localization. Priority unverified.', 'Decide positivity for an actual repeated-squaring sequence. Sharpness for the actual maximum remains open.', 'accepted', 'proof-checked')
 
+add("ET16F1", "gap", "Formalization",
+    "On sufficiently long intervals the sharp SOS row degree for a k-AP slack times a squared degree-t test is t + ⌈k/2⌉. Triple tests of degree r−1 need one extra level in general.",
+    "lab/edge_transfer/Threshold.lean, EdgeTransfer.interval_iff, transfer_upper and replay.txt. Equispaced upper ingredient from Fawzi, Saunderson and Parrilo, arXiv 1409.4379.",
+    "Separate universal slack certification from differences of optimal cardinality values.", "fixed", "proof-checked")
+add("ET16F2", "gap", "Formalization",
+    "For N ≥ k ≥ 3 and b = r_k(N), the largest test degree T requiring the full cost on a consecutive edge satisfies T + ⌈k/2⌉ ≤ b ≤ T + 3k + ⌊2kb²/(N−k+1)⌋. Lean derives the ratio limit from the density theorem as a hypothesis.",
+    "lab/edge_transfer/Frontier.lean and EdgeTransfer.lean. EdgeTransfer.sandwich, cutoff_ratio and replay.txt.",
+    "An independent asymptotic estimate of T is missing. Erdős #142 remains open.", "accepted", "proof-checked")
+add("ET16F3", "gap", "Formalization",
+    "Eleven finite signed measures have nonnegative monomial moments, pass the lower-order PSD test and give unnormalized localizer value −1.",
+    "lab/edge_transfer/verify.py, checks.txt, SHA256SUMS and EdgeTransfer.tex section 5.",
+    "The general signed measure argument is on paper. The Lean obstruction uses a different proof.", "fixed", "computer-assisted")
+
+# Current disposition of the historical SP-34 question in E142-G-0601.
+add("UD34F1", "problem", "Anything",
+    "SP-34 holds at every scale. For k >= 3 and 777 N <= 391 X, 15 r_k(N) <= 14 r_k(X). At X = 2N the parallel interval proof improves the factor to 160/137.",
+    "lab/uniform_doubling/Doubling.lean, UniformDoubling.positive, dilation and doubling. lab/interval_growth/IntervalGrowth.lean, IntervalGrowth.doubling. Resolves E142-G-0601. Priority unverified.",
+    "Determine the best uniform factor and the lower limit. The index terminology in E142-G-0030 is a separate issue.", "accepted", "proof-checked")
+add("UD34F2", "gap", "Anything",
+    "Incomplete blocks give the factor 42/41 at 525 N <= 271 X. Doubling gives factors 6/5, 10/7 and 18/11 for k >= 4, 5 and 7 respectively.",
+    "lab/uniform_doubling/Doubling.lean, UniformDoubling.near, dilation4, growth5 and growth7. Doubling.tex Table 1.",
+    "Find better lower bounds at smaller dilations.", "accepted", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

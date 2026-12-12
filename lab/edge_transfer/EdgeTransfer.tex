@@ -1,0 +1,399 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{13536A}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Sharp localizing degrees for progression-free sets},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{r_k(N)}
+\newcommand{\dd}{d_k}
+\newcommand{\sos}{\operatorname{SOS}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\range}{[N]_0}
+\newcommand{\lean}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+
+\title[Sharp localizing degrees]{Sharp localizing degrees for progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Code and verification materials at
+\href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/edge_transfer}{\texttt{0thernes/erdos-142-atlas}}.
+AI-assisted research preprint. No peer review or claim of priority.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25, 90C22. Secondary 05D10, 13P25}
+\keywords{Arithmetic progressions, sum of squares, Boolean moment matrix, localizing inequality, Lean 4}
+
+\begin{document}
+\begin{abstract}
+For a forbidden $k$-term arithmetic progression $E$, how much degree does
+it cost to certify its linear slack times the square of a polynomial of
+degree $t$? We show that the sharp row degree on sufficiently long
+intervals is $t+\lceil k/2\rceil$. We give explicit separating signed
+measures with nonnegative moments. On a fixed interval of length $N$,
+one consecutive progression attains the full degree cost simultaneously
+for all $t$ up to
+$r_k(N)-3k-2kr_k(N)^2/(N-k+1)$.
+Consequently the largest test degree requiring the full cost is
+asymptotic to $r_k(N)$ for each fixed $k\ge3$. The two inverse
+densities differ by at most $2k+o(1)$. The proof uses a
+collision count, a finite-difference obstruction and equispaced
+interpolation. The equivalence leaves the numerical asymptotic formula
+in Erd\H{o}s problem 142 open.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+Write $\range=\{0,\ldots,N-1\}$ and let $\F$ be the family of its
+subsets containing no nonconstant arithmetic progression of length
+$k$. Throughout $N\ge k\ge3$. The maximum cardinality in $\F$ is
+$\rk$. Erd\H{o}s problem 142 asks for an asymptotic formula for this
+quantity \cite{ep}. We study how its scale appears in the degrees of
+certificates for the very constraints defining $\F$.
+
+For $S\in\F$ set $x_i(S)=\ind_{\{i\in S\}}$. For each $k$-term
+progression $E$ in $\range$ write
+\[
+  \ell_E=k-1-\sum_{i\in E}x_i,\qquad \dd=\lceil k/2\rceil .
+\]
+Say that $\mathcal T(E,t,r)$ holds if every real polynomial $f$ of
+degree at most $t$ admits an identity on $\F$
+\begin{equation}\label{eq:cert}
+  \ell_E f^2=\sum_j g_j^2,\qquad \deg g_j\le r .
+\end{equation}
+We call $r$ the row degree. The squares in this convention have degree
+at most $2r$. All sums are finite. Our main result identifies the
+range of $t$ on which the full extra degree is necessary.
+
+\begin{theorem}\label{th:main}
+For every $E$ and integer $t\ge0$, $\mathcal T(E,t,t+\dd)$ holds.
+Put $b=\rk$ and $L=N-k+1$. There is a single interval $E$ of $k$
+consecutive sites for which, simultaneously for all integers
+\[
+ 0\le t\le b-3k-\frac{2kb^2}{L},
+\]
+one has $\mathcal T(E,t,r)$ if and only if $r\ge t+\dd$.
+For every $E,t$ one also has $\mathcal T(E,t,b)$.
+\end{theorem}
+
+Define $T_k(N)$ to be the largest $t\ge0$ for which some consecutive
+$E$ fails $\mathcal T(E,t,t+\dd-1)$. Even $t=0$ works, by restriction
+to the proper subsets of $E$. The last assertion of
+Theorem~\ref{th:main} makes this maximum finite.
+\begin{corollary}\label{cor:equiv}
+For fixed $k\ge3$,
+\[
+ \left\lceil b-3k-\frac{2kb^2}{L}\right\rceil
+ \le T_k(N) \le b-\dd,\qquad
+ \frac{T_k(N)}{r_k(N)}\longrightarrow 1.
+\]
+\end{corollary}
+\begin{proof}
+The construction below produces an integer context size at least
+the real lower bound, which gives the ceiling. The upper bound follows
+from the row degree $b$ certificate. Divide by $b$, use
+$b/N\to0$ by Szemer\'edi's theorem \cite{sz} and $b\to\infty$,
+for instance by taking powers of three.
+\end{proof}
+
+\begin{corollary}[Inverse density]\label{cor:inverse}
+For fixed $k\ge3$ and $T=T_k(N)$, eventually
+\[
+  0\le \frac{N}{T}-\frac{N}{b}
+  \le \frac{b}{T}\left(\frac{2kN}{N-k+1}+\frac{3kN}{b^2}\right)
+  =2k+o(1).
+\]
+\end{corollary}
+\begin{proof}
+The first corollary gives $T>0$ eventually. Multiply its bound on
+$b-T$ by $N/(bT)$. To show $N/b^2\to0$, let $h$ be the largest
+nonnegative integer with $3^h\le N-2k$. The ternary construction
+in Section~4 gives $b\ge 2^h$. Consequently
+$N/b^2\le (2k+3)(3/4)^h\to0$.
+\end{proof}
+
+The equivalence transfers the asymptotic question to another finite
+extremum. We do not have an independent asymptotic estimate for
+$T_k(N)$. In particular the result gives no improved numerical
+upper bound on $\rk$. The degree being measured is also distinct
+from the order needed to obtain the correct \emph{objective value}
+of a Lasserre relaxation.
+
+\section{Preliminaries and prior work}
+For any downward closed family, the monomials $x_A=\prod_{i\in A}x_i$
+indexed by its members form a basis of functions on that family.
+Indeed their evaluation matrix in an inclusion-compatible order is
+triangular with unit diagonal. A Boolean reduction $x_i^2=x_i$
+followed by deletion of forbidden supports never increases degree.
+This justifies manipulating identities on $\F$ directly.
+
+A normalized order-$r$ moment functional assigns $1$ to the constant
+and is nonnegative on squares of row degree at most $r$. We impose
+zero moments on \emph{all} forbidden supports of size at most $2r$.
+The preceding basis argument shows that any identity within this
+degree can be applied to the functional. Thus \eqref{eq:cert} implies
+the corresponding localizing inequality whenever
+$2t+1\le 2r$. The additional entrywise condition $0\le y_A\le1$
+will also hold for our separating examples.
+
+The upper-bound ingredient is the equispaced interpolation of
+Fawzi, Saunderson and Parrilo \cite[Propositions 2--4]{fsp}. We
+include its elementary specialization for clarity. The lower bound
+will use the missing top vertex of a cube together with a product
+of extra coordinates. In the Atlas Fourier draft \cite{atlas}, an
+order-$r$ edge test of degree at most $r-1$ is obtained from a
+triple-free witness of order $r+2$ using complete three-bit indicators.
+Our upper bound needs only $r+1$ for that step. For longer progressions
+one may still use a triple-free witness and add $1-x_i$ slacks, since
+$(1-x_i)^2=1-x_i$ on the cube. In contrast, a general functional
+subject only to $k$-term zeros incurs the shift $\dd-1$.
+These statements do not require the Fourier construction itself.
+
+For example, write $w=x_1+x_2+x_3$ on a forbidden triple. Then
+\[
+  2(2-w)=(2-w)^2+\bigl(w(2-w)\bigr)^2
+\]
+at $w=0,1,2$. Multiplication by $f^2$ gives the order-$r+1$ argument
+for $\deg f\le r-1$ directly. The right side would give zero or a
+positive value at $w=3$, where the left side is negative. The next
+section makes this obstruction sharp even when $f$ involves many
+extra coordinates.
+
+\section{Formal proof of the degree threshold}
+\begin{lemma}\label{lem:interp}
+There is a real polynomial $p$ of degree at most $2\dd$, nonnegative
+on the real line, with $p(j)=j$ for $0\le j< k$.
+\end{lemma}
+\begin{proof}
+Let $m=2\dd-1$, which is odd, and take
+\[
+ p(x)=x\left(1-\prod_{j=1}^{m}(1-x/j)\right).
+\]
+The interpolation follows from $m\ge k-1$. For $x\le0$ the product
+is at least one. For $x\ge m$ it is nonpositive. Otherwise let
+$h=\lfloor x\rfloor$. For $1\le j\le h$ use
+$|j-x|\le h+1-j$, and for $j>h$ use $|j-x|\le j$.
+The absolute product is at most one after division by $m!$.
+\end{proof}
+
+A globally nonnegative real polynomial of degree at most $2d$ is a
+sum of two real polynomial squares of degree at most $d$ in each
+factor. To see this, take half the multiplicity at every real root,
+one root from each conjugate pair with its multiplicity, and the
+positive square root of the leading coefficient. The real and imaginary
+parts of the resulting complex polynomial suffice. The zero polynomial
+is immediate. Applying the lemma to $\ell_E$ and multiplying both
+factors by $f$ proves the first assertion of Theorem~\ref{th:main}.
+At the other extreme, interpolate the pointwise square root of
+$\ell_E f^2$ in the monomial basis of $\F$. The resulting single square
+has row degree at most $b$, which proves the last assertion.
+
+\begin{lemma}[Isolated edge]\label{lem:iso}
+Suppose that $Y$ is disjoint from $E$ and every subset of $E\cup Y$
+missing at least one site of $E$ lies in $\F$. For $0\le t\le |Y|$,
+$\mathcal T(E,t,r)$ holds exactly for $r\ge t+\dd$.
+\end{lemma}
+\begin{proof}
+Choose $Z\subseteq Y$ of size $t$, take $f=x_Z$ and suppose there
+is a certificate at $r=t+\dd-1$. Set all other coordinates outside
+$E\cup Z$ to zero. For $S\subsetneq E$ and $U\subsetneq Z$, the
+left side vanishes at $S\cup U$. Each $g_j$ therefore vanishes there.
+Take the alternating difference
+\[
+ h_j(S)=\sum_{U\subseteq Z}(-1)^{t-|U|}g_j(S\cup U).
+\]
+On multilinear monomials this operation removes all terms missing a
+coordinate of $Z$ and strips the $t$ coordinates from the remaining
+terms. Thus $\deg h_j\le\dd-1$, and on proper $S$ one has
+$h_j(S)=g_j(S\cup Z)$. It follows that
+$\sum h_j^2-\ell_E$ vanishes off the top vertex of the $E$-cube
+and has degree at most $2(\dd-1)< k$. The only functions supported
+at that vertex are multiples of $x_E$. The difference must therefore
+vanish everywhere. At $E$ this gives $\sum_j h_j(E)^2=-1$,
+a contradiction. Monotonicity rules out all smaller degrees as well.
+\end{proof}
+
+\section{Keeping nearly all of a maximum set}
+\begin{lemma}\label{lem:keep}
+For any $B\in\F$ of size $b'$ there is a consecutive $k$-set $E$
+and $Y\subseteq B$ satisfying Lemma~\ref{lem:iso} with
+\[
+ L|Y|+3kL+2k(b')^2\ge Lb'.
+\]
+\end{lemma}
+\begin{proof}
+For a start $0\le a<L$ put $E_a=[a,a+k)\cap\mathbb Z$ and
+discard from $B$ the at most $3k$ sites in $[a-k,a+2k)$.
+Also discard $x\in B$ if for some $y\in B$ either
+$2x-y\in E_a$ or $(x+y)/2\in E_a$. The latter test requires
+an integer midpoint. Each ordered pair gives at most two sites,
+each in at most $k$ blocks. Summing the number of these additional
+discards over $a$ gives at most $2k(b')^2$. Choose a start with
+at most its average, and let $Y$ consist of the survivors.
+
+No nonconstant three-term progression in $E_a\cup Y$ can mix the two
+parts. Two sites in the block force the third into the discarded
+neighborhood. Two sites in $Y$ and one in the block trigger one
+of the pair tests, with the order of the pair chosen appropriately.
+Overlapping consecutive triples force any $k$-term progression
+to stay entirely on one side. There are none inside $Y$, and
+the only one inside $E_a$ uses every site of $E_a$.
+\end{proof}
+Apply the lemma to a maximum $B$ and then use Lemma~\ref{lem:iso}
+to finish the proof of Theorem~\ref{th:main}.
+
+There is also a completely explicit interval for each $t$. Take
+$h\ge0$ with $2^h\ge t$, $m=(3^h-1)/2$, and
+\[
+ u=\begin{cases}
+   \max(2k-1,k+m)& k=3,\\
+   2k-1 & k\ge4 .
+ \end{cases}
+\]
+Take $E=[0,k)$ and select $t$ sites of $u+C_h$ where $C_h$ consists
+of the numbers with $h$ ternary digits in $\{0,1\}$. Reduction
+modulo three followed by division by three proves that $C_h$ contains
+no nonconstant triple. Two initial block sites would force a step
+smaller than the gap. A single initial block site would leave at
+least three sites in the translate when $k\ge4$. For $k=3$ the
+first site of such a triple would be at least $u-m\ge k$.
+Thus $N\ge u+m+1$ suffices even with the edge fixed in advance.
+
+\section{Explicit moment separation}
+We give an independent finite-dimensional witness for the converse
+in Lemma~\ref{lem:iso}. This shows that adding nonnegative moment
+entries does not repair the one-level shortfall.
+For proper $S\subsetneq E$ put $\sigma_S=(-1)^{k-1-|S|}$, and set
+\[
+ A=2+(k-2)2^{k-1},\qquad M=A(A+1)(2^t-1).
+\]
+On the allowed configurations $S\cup U$, $U\subseteq Z$, use weights
+$1+A\sigma_S$ when $U=Z$ and $M$ otherwise. Give all other
+configurations weight zero. Denote the unnormalized functional by $W$.
+For every polynomial $q$ on the edge of degree less than $k$,
+\begin{equation}\label{eq:sign}
+ \sum_{S\subsetneq E}\sigma_S q(S)=q(E).
+\end{equation}
+This follows by extracting the coefficient of $x_E$. Applying it to
+monomials shows that each moment is nonnegative and at most the total
+mass. Indeed the signed part alone contributes $A$ for any support
+inside $E\cup Z$ missing an edge site and zero otherwise.
+The unsigned part is a positive measure and the total mass is positive.
+Every forbidden moment vanishes.
+
+For a polynomial $g$ of degree at most $t+\dd-1$, put
+$z_S=g(S\cup Z)$ and let $z_S-u_S$ be its alternating difference in
+the $Z$ coordinates. Then $u_S$ is a signed sum over the $2^t-1$
+proper slices. As a function of $S$, $(z_S-u_S)^2$ has degree
+at most $2(\dd-1)<k$, so its signed sum in \eqref{eq:sign} is
+nonnegative. For each $S$,
+\begin{align*}
+ (1+A\sigma_S)z_S^2-A\sigma_S(z_S-u_S)^2
+ &= (z_S+A\sigma_S u_S)^2-(A^2+A\sigma_S)u_S^2\\
+ &\ge -M\sum_{U\subsetneq Z}g(S\cup U)^2
+\end{align*}
+by Cauchy--Schwarz. Summing proves $W(g^2)\ge0$, including $t=0$
+where the lower slices are absent. Finally,
+\[
+ W(\ell_E x_Z^2)=1+(k-2)2^{k-1}-A=-1 .
+\]
+Here the unsigned sum of $\ell_E$ over the entire edge cube is
+$(k-2)2^{k-1}$ and removal of the top adds one.
+Normalization divides the violation by $W(1)$. This functional
+separates two feasible regions. It need not separate the optima of
+their cardinality objectives.
+
+\section{Lean 4 verification architecture}
+The formal development uses Lean 4.35.0 and Mathlib. A point is a
+finite set of natural numbers. The predicate \lean{Allowed} restricts
+the point to the interval and excludes exactly the progressions with
+positive common difference. Unused coordinates evaluate to zero.
+The inductive predicate \lean{Deg} generates polynomials by constants,
+addition and multiplication by a coordinate. These rules generate
+all finite linear combinations of multilinear monomials. The theorem
+\lean{Deg.mul} verifies the product rule. The predicate \lean{SOS}
+requires a finite list of real squares and an equality at every
+admissible point.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.32\linewidth}p{.61\linewidth}@{}}
+\hline
+Source modules & Checked content\\
+\hline
+\lean{Interp}, \lean{TwoSquares}, \lean{Compose} &
+Real nonnegative interpolation, degree-controlled factorization
+and substitution into the slack.\\
+\lean{Degree}, \lean{Obstruction} &
+Coordinate differences, the top-vertex lemma and degree loss
+under removal of a context.\\
+\lean{Context}, \lean{Collision} &
+Explicit ternary construction and simultaneous isolation after
+at most $3k+\lfloor 2kb^2/L\rfloor$ deletions.\\
+\lean{RankBound}, \lean{Threshold} &
+Interpolation by layers, sufficiency at rank, sharp threshold and
+explicit interval length.\\
+\lean{Frontier} &
+The actual finite extrema, existence of a maximizing start and
+the sandwich of Corollary~\ref{cor:equiv}.\\
+\lean{Limit}, \lean{EdgeTransfer} &
+Divergence, the ratio estimate and its specialization with the
+density theorem as an explicit hypothesis.\\
+\raggedright\lean{Squared}, \lean{Inverse}, \lean{InverseCutoff} &
+Ternary growth and the inverse density estimate of
+Corollary~\ref{cor:inverse}.\\
+\hline
+\end{tabular}
+\end{center}
+
+The executable verifier uses exact integer arithmetic and tests
+all eleven pairs $3\le k\le6$, $0\le t\le2$, $k+t\le7$ in the
+explicit intervals. These tests check the signed measures, including
+their moment matrices. The general formula for the signed measure and
+its interpretation in moment language are proved here on paper.
+The Lean proof of necessity proceeds directly by differences, so it
+has no dependency on a matrix calculation. The density theorem
+itself is external. The accompanying \lean{replay.py} lists all
+modules in dependency order and checks the reported axioms.
+
+\paragraph{Reproducible source identities.}
+The following intrinsic Software Heritage identifiers specify the
+exact contents of the finite and limiting statements, respectively.
+They carry no assertion about the date of an archive visit.
+\begin{center}\footnotesize
+\texttt{swh:1:cnt:7626c1162c1e25c5302c3a380b1b2a229e6c05e7}\\
+\texttt{swh:1:cnt:d1bb3497ff00ea3888c5b6dc5e3f1b43a48cdd98}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{atlas}
+A. S. Donahue,
+\emph{Fourier mixtures for Lasserre relaxations of progression-free sets},
+Erd\H{o}s 142 Atlas, research draft, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/lasserre_fourier/FourierLasserre.tex}{source at revision \texttt{330c4caeb}}.
+
+\bibitem{ep}
+T. F. Bloom (ed.), \emph{Erd\H{o}s Problems, Problem 142},
+\url{https://www.erdosproblems.com/142}, accessed December 12, 2026.
+
+\bibitem{fsp}
+H. Fawzi, J. Saunderson and P. A. Parrilo,
+\emph{Equivariant semidefinite lifts of regular polygons},
+Math. Oper. Res., \href{https://doi.org/10.1287/moor.2016.0813}{doi:10.1287/moor.2016.0813}.
+Proposition numbering follows \href{https://arxiv.org/abs/1409.4379}{arXiv:1409.4379}.
+
+\bibitem{sz}
+E. Szemer\'edi, \emph{On sets of integers containing no $k$ elements
+in arithmetic progression}, Acta Arith. \textbf{27} (1975), 199--245,
+\href{https://doi.org/10.4064/aa-27-1-199-245}{doi:10.4064/aa-27-1-199-245}.
+\end{thebibliography}
+\end{document}
