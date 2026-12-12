@@ -1,0 +1,334 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A sharp avoidance bound from vertex deletion distance},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ind}{\mathcal I}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\class}{\mathcal C}
+\newcommand{\dist}{\tau_1}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\title{A sharp avoidance bound from vertex deletion distance\\[3pt]
+\large Equality cases and an extremal family of arithmetic progressions}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a finite $k$-uniform hypergraph with $m$ edges. Let $t$ be the
+least number of vertices whose deletion leaves maximum degree at most one.
+If vertices are retained independently with probability $q$, the probability
+that no edge survives is at least
+\[
+ (1-q^k)^{m-2t}\big((1-q^k)^2+q^{2k-1}(1-q)\big)^t.
+\]
+We characterize equality and show that the correction per deletion is best
+possible even for hypergraphs induced by arithmetic progressions of every
+length $k\ge3$. The proof groups intersecting edges before applying Harris's
+inequality. A standalone Lean 4 development verifies the finite theorem,
+including equality, for all positive rational biases strictly below one.
+\end{abstract}
+\noindent\textbf{MSC 2020.} Primary 05C65, 05D40. Secondary 11B25, 03B35.\\
+\textbf{Keywords.} Independent sets, arithmetic progressions, positive association,
+vertex deletion, formal verification.
+
+\section{Introduction}
+Write $[n]=\{0,\ldots,n-1\}$. A set of integers is $k$-free if it contains
+no arithmetic progression of length $k$ with positive common difference.
+Let $r_k(n)$ be the maximum size of a $k$-free subset of $[n]$ and $I_k(B)$
+the number of $k$-free subsets of a finite set $B$, including the empty set.
+Erd\H os problem 142 asks for an asymptotic equivalent for $r_k(n)$
+\cite{erdos}. The related sharp counting question asks whether
+$\log_2 I_k([n])\sim r_k(n)$. For background see
+Morris, Ortega and Ru\'e \cite{mor} and Yang \cite{yang}.
+These questions motivate a finite problem. How much does the probability
+of avoiding every edge exceed the product of the separate probabilities
+if many vertices must be removed to eliminate all overlaps?
+
+The usual product lower bound follows from Harris's inequality
+\cite{harris,zhao}. The Atlas working notes \cite{atlas} record a gain for
+chosen intersecting pairs at $q=1/2$. A separate study \cite{upper} uses
+pairs with disjoint vertex supports in an upper bound. Here we obtain a
+lower bound in terms of an intrinsic vertex deletion minimum. The paired
+groups may share vertices. We also determine exactly when the lower bound
+is attained. Both asymptotic questions remain open.
+
+\section{Preliminaries and statement}
+Let $H=(V,E)$ be $k$-uniform with $k\ge2$, $|V|=n$ and $|E|=m$. All vertices
+of an edge are distinct. Write $H[V\setminus D]$ for the hypergraph on the
+remaining vertices whose edges are precisely the original edges disjoint
+from $D$. In particular touching an edge discards that edge in full. Define
+\[
+ \dist(H)=\min\{|D|:\Delta(H[V\setminus D])\le1\}.
+\]
+Thus the surviving edges are pairwise disjoint. For graphs, $n-\dist(H)$
+is the dissociation number \cite{dissociation}. For comparison, a vertex
+cover leaves no edges.
+
+Let $0<q<1$ be rational. Form $X$ by retaining each vertex independently
+with probability $q$. Let $P_q(H)=\Prb(E(H[X])=\varnothing)$, and put
+\[
+ A=1-q^k,\qquad C=A^2+q^{2k-1}(1-q),\qquad
+ G=C/A^2>1.
+\]
+Call two edges meeting in just one vertex a \emph{loose pair}. A hypergraph
+belongs to $\class_k$ if its edge set partitions into single edges and loose
+pairs such that different parts have disjoint vertex supports. Isolated
+vertices are allowed.
+
+\begin{theorem}[Sharp avoidance and equality]\label{main}
+With $t=\dist(H)$ one has $2t\le m$ and
+\begin{equation}\label{bound}
+ P_q(H)\ \ge\ A^{m-2t}C^t=A^m G^t .
+\end{equation}
+Equality holds if and only if $H\in\class_k$. In that case the number of
+loose pairs in such a partition is $t$. For each $k\ge3$ the factor $G$
+cannot be increased even when the edges must be all the increasing
+$k$-term progressions in a finite subset of the integers.
+\end{theorem}
+
+In particular, at $q=1/2$ every required deletion improves the product
+lower bound by a factor of $1+(2^k-1)^{-2}$. For $k=3$ the factor is
+$50/49$. A gain of this size becomes exponential if the required deletion
+count is linear.
+
+\section{Formal proof of the finite theorem}\label{proof}
+\begin{lemma}[Extracting intersecting pairs]\label{extract}
+If at least $s$ vertices must be deleted to leave maximum degree at most
+one, there are $s$ pairs of intersecting edges with no edge used twice.
+\end{lemma}
+\begin{proof}
+Take a maximal matching in the graph whose vertices are the edges of $H$
+and whose adjacencies record nonempty intersection. The unmatched edges
+of $H$ are pairwise disjoint. For each matched pair delete one common
+vertex. This kills both edges in every pair, leaving at most a subfamily
+of the unmatched edges. The number of deletions is at most the matching
+size. Thus the matching contains at least $s$ pairs. In particular
+$2\dist(H)\le m$.
+\end{proof}
+
+\begin{lemma}[Strictness in positive association]\label{strict}
+For two decreasing events $F_1,F_2$ on the finite product cube,
+$\Prb(F_1\cap F_2)\ge\Prb(F_1)\Prb(F_2)$. Equality holds precisely when
+the events have disjoint sets of essential coordinates. A coordinate
+is essential if flipping it changes membership at some input.
+\end{lemma}
+\begin{proof}
+The inequality is Harris's theorem. For completeness, condition on one
+bit $i$ and let $p_{jb}$ be the probability of $F_j$ given that bit $i$
+equals $b$. The covariance of the indicators is the average of the two
+conditional covariances plus
+\[
+ q(1-q)(p_{10}-p_{11})(p_{20}-p_{21}).
+\]
+The conditional covariances are nonnegative by induction starting with
+the zero-dimensional cube. The last term is nonnegative by monotonicity.
+If bit $i$ is essential to both, both differences are strictly positive,
+since every assignment of the other bits has positive probability. The
+two pivotal assignments may be different. Conversely, disjoint essential
+coordinate sets give independence. This characterization is a standard
+part of the theory of correlation inequalities \cite{dns}.
+\end{proof}
+
+For a nonempty family of uniform edges, the essential coordinates of the
+event of avoiding all its edges are exactly the vertices of their union.
+Indeed if $i\in e$, retaining exactly $e\setminus\{i\}$ contains no complete
+edge since all edges have size $k$. Adding $i$ completes $e$. A coordinate
+outside the union does not affect the event.
+
+\begin{proof}[Proof of Theorem~\ref{main}, inequality and rigidity]
+Use Lemma~\ref{extract} with $s=t$. Keep its $t$ pairs as parts and the
+remaining $m-2t$ edges as singleton parts. For each part require that none
+of its edges survive. Each event is decreasing, so their joint probability
+is at least the product of their probabilities. A singleton contributes $A$.
+A pair with intersection size $j\ge1$ contributes
+\begin{equation}\label{pair}
+ 1-2q^k+q^{2k-j}
+ = A^2+q^{2k-j}(1-q^j)\ge C
+\end{equation}
+by inclusion--exclusion. Equality in \eqref{pair} holds exactly at $j=1$,
+as $q^{2k-j}$ increases strictly with $j$. Multiplication gives \eqref{bound}.
+
+If two parts share a vertex, their avoidance events have a common essential
+coordinate. First apply Lemma~\ref{strict} to these two parts. Then multiply
+in the remaining events by Harris's inequality. Every factor is positive,
+so the product bound is strict. Thus equality requires disjoint supports
+across parts and intersection size one inside every pair.
+
+Conversely, in any partition defining $\class_k$ the parts are independent
+under sampling. Each loose pair requires at least one vertex deletion, since
+otherwise two intersecting edges remain. The parts are vertex-disjoint,
+so the costs add. Removing the shared vertex of each pair suffices. Hence
+the number of pairs equals $\dist(H)$ and multiplication gives equality.
+\end{proof}
+
+\section{Arithmetic sharpness and a threshold test}\label{arithmetic}
+\begin{proof}[Proof of Theorem~\ref{main}, arithmetic sharpness]
+For $k\ge3$ put $L=2k$ and take
+\[
+ U_k=[k]\ \cup\ L[k],\qquad L[k]=\{0,L,2L,\ldots,(k-1)L\}.
+\]
+We show that the only increasing $k$-term progressions in $U_k$ are the
+two displayed lists. Consider $a+id$ for $0\le i<k$, with $d>0$.
+If $a<k$ and $d<k$, then every term is less than $k$ by induction. Indeed
+the next term after a small one is at most $2k-2<L$, and every element of
+$U_k$ below $L$ is less than $k$. Fitting $k$ increasing terms into $[k]$
+forces $a=0$ and $d=1$.
+
+In the other case $a+d$ and $a+2d$ are at least $k$, so both are
+multiples of $L$. Thus $d\ge L$. Since $a+(k-1)d\le(k-1)L$, it follows
+that $d=L$ and $a=0$. Both possibilities do occur. The two edges meet
+only at zero, giving $m=2$, $t=1$ and $P_q=C$. Hence any universal factor
+in place of $G$ in \eqref{bound} is at most $C/A^2$.
+\end{proof}
+
+\begin{corollary}[Inverse test]\label{inv}
+Let $s$ be a nonnegative integer with $2s\le m$. If
+$P_q(H)<A^{m-2s}C^s$, fewer than $s$ vertex deletions suffice to leave
+maximum degree at most one.
+\end{corollary}
+\begin{proof}
+Otherwise Lemma~\ref{extract} gives $s$ pairs, and the proof of
+\eqref{bound} with those pairs contradicts the strict inequality.
+\end{proof}
+
+For a triple host $B$ of size $n$ with $m$ progressions and $t=\dist(H[B])$,
+the unweighted instance has the particularly simple integer form
+\begin{equation}\label{triple}
+ 8^m I_3(B)\ \ge\ 2^n 7^{m-2t}50^t.
+\end{equation}
+Here $H[B]$ consists of all triples in arithmetic progression in $B$.
+For example $U_3=\{0,1,2,6,12\}$ has exactly $25$ independent subsets.
+The classical product lower bound is $32(7/8)^2=24.5$. Equation~\eqref{triple}
+returns $25$ before any rounding.
+
+For a fixed integer $R\ge0$, the comparison
+\[
+ 2^n 7^{m-2s}50^s>2^R 8^m
+\]
+certifies $I_3(B)>2^R$ whenever $s$ is a certified lower bound on $t$.
+In bits the improvement over the product estimate is at least
+$t\log_2(50/49)$. This identifies a finite test for excess in a host
+$B\subseteq[N]$. To refute sharp counting by this route one would need
+$R\ge(1+\varepsilon)r_3(N)$ for a fixed $\varepsilon>0$ along unbounded
+lengths. The sharpness example establishes no such sequence.
+
+\section{Lean 4 verification architecture}\label{lean}
+The accompanying \code{SharpAvoidance.lean} imports only \code{Std} in
+Lean 4.35.0. It encodes the entire finite argument, including the equality
+criterion. There is no input oracle for a matching or for a minimum deletion.
+Edges are lists of distinct valid vertex indices. The proofs respect arbitrary
+edge order. Deletion lists may repeat a vertex, which never reduces their
+minimum length. The surviving edge condition is proved equivalent to pairwise
+disjointness of the filtered list.
+
+The rational parameter is represented as $q=u/(u+v)$ with $u,v$ positive
+integers. Write $W=u+v$, $S=W^k-u^k$, $T=S^2+u^{2k-1}v$ and
+\[
+ Z=\sum_{X\in\Ind(H)}u^{|X|}v^{n-|X|},
+\]
+where $\Ind(H)$ is the family of independent sets. The checked comparison is
+\[
+ W^n S^{m-2t}T^t\ \le\ Z(W^k)^m,\qquad 2t\le m.
+\]
+It is exactly \eqref{bound} with denominators cleared. Both bit weights
+are strictly positive in the classification theorem. At $u=v=1$ the
+weighted count reduces to the direct Boolean count. This representation
+keeps the exponent $m-2t$ meaningful in natural-number arithmetic.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.43\linewidth}p{0.51\linewidth}@{}}
+\hline
+Lean declaration & Mathematical role\\
+\hline
+\code{Bias.count\_eq\_weight\_sum} & Exact product weights on the enumerated cube.\\
+\code{Strict.equality\_iff} & Two decreasing events attain equality exactly for disjoint essential coordinates.\\
+\code{Support.essential\_iff} & Each incidence gives a pivotal input.\\
+\code{Distance.clean\_iff} & Induced deletion leaves pairwise disjoint edges.\\
+\code{Distance.extract} & A deletion lower bound supplies a list of intersecting pairs.\\
+\code{Penalty.sharp} & The two-edge correction is smallest exactly at intersection size one.\\
+\code{Rigidity.shape\_distance} & Exact deletion cost in the equality family.\\
+\code{Rigidity.classification} & Weighted inequality and both directions of equality.\\
+\code{Rigidity.fair} & Independent-set counts at probability one half.\\
+\code{HostPair.induced\_edges} & Complete list of increasing progressions in $U_k$.\\
+\code{Stability.optimal\_AP} & A proposed rational improvement fails on the arithmetic example.\\
+\code{Stability.weighted\_inverse} & Witness of a short deletion list below the threshold.\\
+\code{Rigidity.triples\_test} & Exact threshold comparison for triples.\\
+\hline
+\end{tabular}
+\end{center}
+
+The arithmetic example uses the $2k^2$ positions in an ambient interval,
+with constraints only on $U_k$. Bits outside $U_k$ are free and contribute
+the same factor to the numerator and denominator of its avoidance
+probability. The five-site count is independently checked on compressed
+indices by \code{Rigidity.five\_sites}.
+
+\paragraph{Independent finite check.}
+A separate integer enumeration tests all simple labelled $k$-uniform
+hypergraphs on six vertices for $2\le k\le6$. A subset transform computes
+the avoidance count, and a recurrence over first vertex deletions computes
+the exact distance. The checker also recognizes the equality components
+directly. Each hypergraph is tested at $q=1/5,1/2,4/5,9/10$.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\hline
+$k$ & Hypergraphs & Equality cases per bias\\
+\hline
+2&32,768&406\\
+3&1,048,576&121\\
+4&32,768&16\\
+5&64&7\\
+6&2&2\\
+\hline
+Total&1,114,178&552\\
+\hline
+\end{tabular}
+\end{center}
+All $4,456,712$ comparisons agreed. The enumeration is a regression test.
+The general theorem is verified by the Lean development.
+
+\paragraph{Research status and attribution.}
+This is an unrefereed research manuscript from the Erd\H os 142 Atlas
+collaboration. The author directed the project. Codex and collaborating AI
+agents assisted with the arguments, formalization, computation, and drafting.
+The elementary positive association argument and the disjoint-coordinate
+criterion have prior literature. No claim of historical priority is made.
+The formal results concern finite hypergraphs, with no assertion of a new
+asymptotic bound on $r_k(n)$.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{dissociation} F. Bock, J. Pardey, L. D. Penso and D. Rautenbach,
+\href{https://arxiv.org/abs/2202.01004}{Relating dissociation, independence, and matchings}.
+\bibitem{dns} A. De, S. Nadimpalli and R. A. Servedio,
+\href{https://arxiv.org/abs/2012.12216}{Quantitative correlation inequalities via semigroup interpolation}, ITCS 2021.
+\bibitem{atlas} A. S. Donahue and collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/9616abf7acf72b5e4c375ecd53216afef3b3d9cb/lab/entropy_transfer/README.md}{Counting under a degree cap}, Atlas research note, section on intersecting pairs.
+\bibitem{upper} A. S. Donahue and collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/528c19d9c92109b9fe07ab48221ec4ff85b29e1f/lab/entropy_e1}{A sharp overlap penalty for counting progression-free subsets}, Atlas working paper.
+\bibitem{erdos} T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/142}{Erd\H os Problems, problem 142}.
+\bibitem{harris} T. E. Harris,
+\href{https://doi.org/10.1017/S0305004100034241}{A lower bound for the critical probability in a certain percolation process},
+Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20.
+\bibitem{mor} P. Morris, M. Ortega and J. Ru\'e,
+\href{https://arxiv.org/abs/2607.17746}{Counting subsets of integers free of arithmetic configurations}.
+\bibitem{yang} T. Yang,
+\href{https://arxiv.org/abs/2611.39808}{Hypergraph containers with deferred constraints}, Section 5.2.
+\bibitem{zhao} Y. Zhao,
+\href{https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec15.pdf}{Probabilistic Methods in Combinatorics}, MIT 18.226, Fall 2022, Corollary 7.1.6.
+\end{thebibliography}
+\end{document}

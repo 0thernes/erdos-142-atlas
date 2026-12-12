@@ -1,0 +1,82 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Association.harris_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Association.product_bound_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Association.harris' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Association.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Association.count_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Association.count_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Association.cube_nodup' depends on axioms: [propext, Quot.sound]
+'Association.count_eq_filter' depends on axioms: [propext]
+'Association.avoidance_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bias.count_eq_weight_sum' depends on axioms: [propext]
+'Bias.fair_count' depends on axioms: [propext]
+'Bias.harris' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bias.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bias.count_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bias.count_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bias.inclusion_exclusion' depends on axioms: [propext, Quot.sound]
+'PairBound.paired_flattened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.paired_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiasPair.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiasPair.pair_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiasPair.paired_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiasPair.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strict.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strict.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support.essential_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support.disjoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HostPair.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HostPair.induced_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HostPair.first_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HostPair.second_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HostPair.overlap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.sharpAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.sharpPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.at_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.weighted_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.exact_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stability.optimal_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.shape_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.triples_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.five_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Distance.clean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Distance.distance_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Distance.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Penalty.sharp' depends on axioms: [propext, Quot.sound]
+Dependency reports 52
+leanchecker PASS SharpAvoidance
+k=2 q=1/5 checked=32768 equalities=406
+k=2 q=1/2 checked=32768 equalities=406
+k=2 q=4/5 checked=32768 equalities=406
+k=2 q=9/10 checked=32768 equalities=406
+k=3 q=1/5 checked=1048576 equalities=121
+k=3 q=1/2 checked=1048576 equalities=121
+k=3 q=4/5 checked=1048576 equalities=121
+k=3 q=9/10 checked=1048576 equalities=121
+k=4 q=1/5 checked=32768 equalities=16
+k=4 q=1/2 checked=32768 equalities=16
+k=4 q=4/5 checked=32768 equalities=16
+k=4 q=9/10 checked=32768 equalities=16
+k=5 q=1/5 checked=64 equalities=7
+k=5 q=1/2 checked=64 equalities=7
+k=5 q=4/5 checked=64 equalities=7
+k=5 q=9/10 checked=64 equalities=7
+k=6 q=1/5 checked=2 equalities=2
+k=6 q=1/2 checked=2 equalities=2
+k=6 q=4/5 checked=2 equalities=2
+k=6 q=9/10 checked=2 equalities=2
+PASS n=6 hosts=1114178 checks=4456712 equalities=2208
+The equality pattern matched in every finite case. This is not a proof.
+3ecc6dbe41e99b6c21d97c6aa9bdb7f509ddb1c8bb7e5332da50b7d63e91f000 SharpAvoidance.lean
+f4b465bc0f7677f635b91c23afe4f4b65bbd2dc7649ae767a4b33e6c31586314 verify_stability.py
+0562d64ae65b5850556057c3bb26f7049a94f05096aa56b18277f4bf64f31687 replay.py
+a8d05e19aafa74a45647a870f608bb42f508d07ec2a3fc9094466f4b0e919bc5 sharp-avoidance.tex
+5109b75fe7da0c537dd0bf9b3c7c7f07badc27f1d2be73e63cb631ca7a6fdd6e sharp-avoidance.pdf

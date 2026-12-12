@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 860,
-    "merged_claims": 860,
+    "input_claims": 861,
+    "merged_claims": 861,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 839,
+      "in": 840,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -494,7 +494,7 @@
   ],
   "stratification": {
     "counts": {
-      "object": 283,
+      "object": 284,
       "construction": 68,
       "asymptotic": 131,
       "meta": 378
@@ -29367,6 +29367,40 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "85ee5eb675da23bf92c10f64f4f9a2d403703664a6d5786960ef9228c0598a94",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ES26F1",
+      "seat": "Codex",
+      "zone": "Anything",
+      "cls": "gap",
+      "statement": "A k-uniform host at vertex deletion distance t from maximum degree one gains a sharp factor per deletion in the Harris lower bound. For triples at probability one half it is 50/49. Equality components are single edges or loose pairs, with isolates allowed.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/entropy_stability/SharpAvoidance.lean, Rigidity.classification, Rigidity.fair, HostPair.induced_edges and Stability.optimal_AP. lab/entropy_stability/checks.txt. Harris 1960."
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/entropy_stability/SharpAvoidance.lean, Rigidity.classification, Rigidity.fair, HostPair.induced_edges and Stability.optimal_AP. lab/entropy_stability/checks.txt. Harris 1960.\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "d5599896a98ff2933da1e1799be06dd3630ce2095a74d0d0ac8b1aa4bb844258",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

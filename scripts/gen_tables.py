@@ -2893,6 +2893,10 @@ add("SP43F2", "blindspot", "Anything",
     "The limiting degree profile equals four successive limits, including expected random maximum and expected log count after additional thinning. At p=1 a profile of one implies SP-43. The reverse implication from the unweighted count alone is unknown.",
     "lab/entropy_transfer/degree-transfer.tex, Theorem 2, Corollary 3 and Section 5. lab/entropy_transfer/verify_degree.py checks finite implications.",
     "Test the degree-five necessary condition for triples or prove uniform supersaturation. Priority unverified.", "open", "paper-only")
+add("ES26F1", "gap", "Anything",
+    "A k-uniform host at vertex deletion distance t from maximum degree one gains a sharp factor per deletion in the Harris lower bound. For triples at probability one half it is 50/49. Equality components are single edges or loose pairs, with isolates allowed.",
+    "lab/entropy_stability/SharpAvoidance.lean, Rigidity.classification, Rigidity.fair, HostPair.induced_edges and Stability.optimal_AP. lab/entropy_stability/checks.txt. Harris 1960.",
+    "Test whether the correction forces excess at unbounded interval lengths. SP-43 remains open. Priority unverified.", "accepted", "proof-checked")
 add("ND69F1", "issue", "Uncanny Valley",
     "For the leading Behrend objective the nearest-dimension scaled loss over integers N≥2 is uniquely maximal at N=69, d=3. The estimate for the optimizing integer uses a different rule.",
     "lab/nearest_dimension/NearestDimension.lean, nearestMax and uniqueDimension. The README derives the real SquareLog input. See also grok-dossier/lean-ci/proofs/BehrendRounding.lean.",

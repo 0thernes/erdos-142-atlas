@@ -447,6 +447,18 @@ $$
 
 A separate necessary test for triples optimizes $|B|-\log_2(8/7)e(B)$ over hosts of maximum degree at most five. A positive fractional excess over $r_3(n)$ along unbounded lengths would refute SP-43. No such sequence is established. [Finite proof and checks](lab/entropy_transfer/README.md#sp-43-and-degree-caps) · [Lean charge lemma](lab/entropy_transfer/Peeling.lean)
 
+### 7.6 Sharp counting correction from vertex deletions (11 December 2026)
+
+**Proof-checked · item 26, SP-43.** Let $m$ be the number of edges in a $k$-uniform hypergraph and $t$ the fewest vertices whose deletion leaves the surviving edges pairwise disjoint. Deleting a vertex discards all incident edges. For independent sampling at rational probability $0<q<1$, write $A=1-q^k$. Then $2t\le m$ and
+
+$$
+\Pr(\text{no edge survives})\ge A^{m-2t}\big(A^2+q^{2k-1}(1-q)\big)^t.
+$$
+
+Equality holds exactly for vertex-disjoint components consisting of single edges or two edges meeting in one vertex, with isolated vertices allowed. The first $k$ nonnegative integers together with their multiples by $2k$ attain the correction for every $k\ge3$. For triples the factor over the product estimate is $(50/49)^t$. The five integers 0, 1, 2, 6 and 12 have exactly 25 independent subsets.
+
+The theorem sharpens a finite test in §7.5. It does not supply a sequence of hosts refuting sharp counting. [Paper](lab/entropy_stability/sharp-avoidance.pdf) · [Standalone Lean proof](lab/entropy_stability/SharpAvoidance.lean) · [Replay and scope](lab/entropy_stability/README.md)
+
 ---
 
 ### Cap-set capacity, frontier 4a (11 December 2026)

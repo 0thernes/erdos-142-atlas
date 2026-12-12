@@ -32,6 +32,8 @@ At $n=20$ take the integers congruent to 0 or 1 modulo 3 in $[0,19]$. This gives
 
 ### Combining the two item 26 tests
 
+**Follow-up · proof-checked.** The [sharp avoidance theorem](../entropy_stability/README.md) now gives a gain of 50/49 per required vertex deletion for triples and proves the equality classification at arbitrary rational sampling probabilities. [Standalone Lean development](../entropy_stability/SharpAvoidance.lean)
+
 The parallel [overlap paper](../entropy_e1/README.md) obtains an upper bound from pairs of intersecting progressions with disjoint supports. The following lower bound uses the same overlaps in a different way. This is a paper-only consequence of positive association.
 
 Partition the progressions of a host $B$ into singles and pairs. No edge is used twice, but different pairs can share vertices. Put $u=2^{-k}$ and $\lambda_k=-\log_2(1-u)$. For a pair sharing $s$ vertices, the probability that a uniformly chosen subset contains neither edge in full is $1-2u+2^s u^2$. These avoidance events are decreasing, so their joint probability is at least the product of the group probabilities. Thus

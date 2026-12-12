@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Item 26 · sharp avoidance (11 December 2026, proof-checked).** The [finite theorem](lab/entropy_stability/sharp-avoidance.pdf) gives an optimal correction per vertex deletion and all equality cases. [Lean 4](lab/entropy_stability/SharpAvoidance.lean) proves the result at every rational sampling probability strictly between zero and one, including the progression family attaining equality for all lengths k ≥ 3.
+
 - **Degree caps and SP-43 · 11 December 2026 (paper-only).** The [companion draft](lab/entropy_transfer/degree-transfer.pdf) improves the error power from $-1/k+\varepsilon$ to $-1/(k-1)+\varepsilon$ and gives a sharpness criterion for random restriction. [Lean](lab/entropy_transfer/Peeling.lean) checks the finite charge. The [triple test](lab/entropy_transfer/degree-five.csv) has strict excess at every length from 3 to 20. The asymptotic question remains open.
 
 - **Angle 23 · 11 December 2026.** The [finite verification](lab/angle23/README.md) gives all 42 exact cutoff-doubling ratios and bounds the next drop between 1/30 and 2/35. A self-contained Lean proof checks the known interval maxima through N = 59. [Research note](lab/angle23/angle23.pdf) · [Exact data](lab/angle23/doubling.csv). Erdős #142 remains open.

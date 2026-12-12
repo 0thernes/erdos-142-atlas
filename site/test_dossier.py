@@ -175,6 +175,15 @@ class DossierNumbers(unittest.TestCase):
         for name in ("paper.pdf", "verify_walk.py"):
             self.assertIn("/main/lab/capacity32/" + name, self.page)
 
+    def test_avoidance_equality(self):
+        self.assertIn('id="sharp-avoidance"', self.page)
+        self.assertIn("50/49", self.text)
+        self.assertIn("all equality cases", self.text)
+        for name in ("sharp-avoidance.pdf", "SharpAvoidance.lean", "checks.txt"):
+            path = "lab/entropy_stability/" + name
+            self.assertIn("/main/" + path, self.page)
+            self.assertTrue((ROOT / path).is_file())
+
     def test_degree_cap_update(self):
         self.assertIn('id="sp43"', self.page)
         self.assertIn("SP-43 remains open", self.text)

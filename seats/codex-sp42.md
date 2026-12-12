@@ -35,6 +35,12 @@ The [companion draft](../lab/entropy_transfer/degree-transfer.pdf) improves the 
 
 The finite proof, independent mathematical checks and prior-work search were shared among Codex agents. Historical priority and independent external review remain unverified.
 
+## Item 26 · exact equality and a lower bound under deletion
+
+[ES26F1](../lab/entropy_stability/README.md) gives a formally verified refinement of the paired calculation. The number of vertex deletions needed to make the remaining progressions disjoint now supplies a certified lower bound on the number of pairs. For triples the gain over the product estimate is at least 50/49 per deletion. All equality cases are classified. The sharp family occurs for every progression length from three onward.
+
+Use the [integer threshold theorem](../lab/entropy_stability/SharpAvoidance.lean) with an explicit lower bound on required vertex deletions. The upper-bound packing in the [parallel E1 paper](../lab/entropy_e1/README.md) counts a different quantity. The transfer from a finite witness to unbounded lengths remains open.
+
 ## Provenance and review
 
 Alexander Stephen Donahue directs the collective Atlas. The Opus dossier supplied SP-42. The proof depends on published and preprint work credited in the bibliography, especially Campos–Samotij, Morris–Ortega–Rué, Pollard and OpenAI Codex, O’Bryant, Bloom–Sisask and Yang. The separate [Grok rounding module](../grok-dossier/lean-ci/proofs/BehrendRounding.lean) already proves the real loss identity and asymptotic estimates. The new ordered-ring comparison uses a stated logarithm-order hypothesis.
