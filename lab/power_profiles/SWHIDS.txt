@@ -1,0 +1,19 @@
+Intrinsic content identifiers for exact file bytes, including the dependency.
+Archive visits and dates require independent records.
+
+swh:1:cnt:39414f214e7ac885a950ee9a63e9d08cd12204f4  CITATION.cff
+swh:1:cnt:01a576d723689b1a7902699651c3ee3909ce3b47  Drift.lean
+swh:1:cnt:3e41ba323a2f158db33541ccbf3d48d8010a3052  FINDINGS.tsv
+swh:1:cnt:a719b0b0cc1f637b88f33078ea1b7bf34616a746  Fusion.lean
+swh:1:cnt:a6aff065db2882c535684f8c5bcd4f16e9a23915  lean-toolchain
+swh:1:cnt:f0bd50c4fc7e8a1b5cddbebdd5970ad27b7fa91a  Mass.lean
+swh:1:cnt:6b7831d10b7e73706b1c9b721cf7338ebbd483d2  Profile.lean
+swh:1:cnt:824b1987f48056a5306333fc5ca8d97f7333b859  Profiles.pdf
+swh:1:cnt:6c2692e655ddcce23127299b487fc1377d39fe68  Profiles.tex
+swh:1:cnt:b7e50401affa485d6de20eaea89a128634c4bf87  README.md
+swh:1:cnt:561004eab42085db540b2eb2501d0161d5e58734  replay.py
+swh:1:cnt:bc8c0c567c28d45e0e4308ab9c0d75d92fbc0b56  ROADMAP.md
+swh:1:cnt:4a606c55323fd88a1da0a0c987a41bfef15ae882  tests.py
+swh:1:cnt:536467847068375f5f11b9ea7f87590627944e5b  Transition.lean
+swh:1:cnt:8b70823468b1ef3151cc6b08fdd61cfb01867900  verification.txt
+swh:1:cnt:71cd37d691e79c144cea2b3ff94ea465ee3dad0a  ../adjacent_windows/Windows.lean

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the revision of the verification files you used."
+type: software
+title: "Joint defect profiles and persistent adjacent ratios for progression-free sets"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington"
+version: "1.0.0"
+date-released: 2026-12-12
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-atlas"
+url: "https://github.com/0thernes/erdos-142-atlas/tree/main/lab/power_profiles"
+preferred-citation:
+  type: unpublished
+  title: "Joint defect profiles and persistent adjacent ratios for progression-free sets"
+  authors:
+    - family-names: "Donahue"
+      given-names: "Alexander Stephen"
+      orcid: "https://orcid.org/0009-0006-8168-9648"
+      affiliation: "Independent Researcher, Spokane, Washington"
+  year: 2026
+  url: "https://github.com/0thernes/erdos-142-atlas/blob/main/lab/power_profiles/Profiles.pdf"

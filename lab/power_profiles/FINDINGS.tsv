@@ -1,0 +1,6 @@
+id	class	zone	finding	evidence	next	status	label
+PP142F1	gap	Ratios	Countably many scale dichotomies on a single wide subset for actual progression extrema.	Profile.lean joint_profile and common_windows, Fusion.lean fusion, verification.txt	Formalize analytic endpoint specializations.	accepted	proof-checked
+PP142F2	gap	Ratios	One eventual mark or long intervals with two at every length under cross-scale separation.	Transition.lean dichotomy, verification.txt	Determine whether repeated transitions occur for actual extrema.	accepted	proof-checked
+PP142F3	gap	Ratios	Ordered singleton principle for staggered integer scores and finite averaging of double coverage.	Drift.lean dichotomy and Mass.lean finite_mass, verification.txt	Formalize the weighted change of variables.	accepted	proof-checked
+PP142F4	gap	Ratios	One index through 4096 gives upper double logarithmic density at least 7/26611 for every sublinear radius in log log coordinates.	Profiles.tex Theorem 2 with Kelley–Meka and O’Bryant, tests.py	Determine an explicit label or a lower density bound.	unrefereed	derived
+PP142F5	gap	Ratios	On one wide set all fixed defect exponents converge and each strict drop forces ratio decay.	Profiles.tex Theorem 1 and Profile.lean joint_profile	Bound the oscillation on unrestricted lengths.	unrefereed	derived

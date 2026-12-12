@@ -1,0 +1,539 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123D56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+pdftitle={Joint defect profiles and persistent adjacent ratios for progression-free sets},
+pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Joint defect profiles and adjacent ratios}}
+\fancyhead[R]{\footnotesize A. S. Donahue}
+\fancyfoot[L]{\footnotesize\textcolor{ink}{Erd\H os \#142}\quad Working paper\quad 12 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\llog}{\log\log}
+\newcommand{\dd}{\overline d}
+\newcommand{\defect}{\mathcal G}
+\newcommand{\all}{\mathbb N_{\ge 1}}
+\title{\color{ink}Joint defect profiles and persistent adjacent ratios\\for progression-free sets}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $r_k(n)$ for the largest size of a $k$-term progression-free subset of
+$[1,n]$. On one set of lengths containing arbitrarily late intervals
+$[Y^{1/H},Y]$ for each $H\ge2$, the exponents of the logarithmic defects
+converge simultaneously for every $k\ge3$. The limiting sequence decreases
+weakly to zero. Each strict decrease forces decay of a fixed adjacent ratio.
+A second argument gives some $3\le j\le4096$ for which
+$r_j(n)/r_{j+1}(n)\le\exp(-(\log n)^{1/13})$ throughout expanding
+neighborhoods in the coordinate $t=\log\log n$. One index works for every
+nonnegative radius function $w(t)=o(t)$. For each such function the centers have upper
+double logarithmic density at least $7/26611$. We also give an alternative
+between eventual decay and two simultaneous small ratios on long intervals.
+The numerical conclusions use published endpoint bounds. A separate
+infinite family is conditional on a quantitative all-length preprint.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 11B05, 05D10.
+\quad\textbf{Keywords}\quad arithmetic progressions, extremal sets, density.
+
+\section{Introduction}
+Erd\H os \cite[p.~92]{E} asks for an asymptotic formula for $r_k(n)$
+and attributes the question about consecutive progression lengths to
+Szemer\'edi. Here an arithmetic progression has positive common difference.
+For $n\ge1$ and $k\ge3$ put
+\[
+ \rho_k(n)=\frac{r_k(n)}n,\qquad G_k(n)=-\log\rho_k(n),\qquad
+ q_k(n)=\frac{r_k(n)}{r_{k+1}(n)}=\exp(G_{k+1}(n)-G_k(n)).
+\]
+All logarithms are natural unless otherwise indicated. We use $k$ for
+progression length and $n$ for interval length. The product of $q_j(n)$
+over $3\le j<K$ compares the two endpoints directly. The difficulty
+is that the smallest factor can change with $n$.
+
+The earlier Atlas note \cite{W} finds one fixed index on arbitrarily long
+power intervals. We address two further questions. Can the \emph{same}
+intervals support all the defect exponents and countably many comparisons?
+How frequently can a fixed index work on a whole neighborhood when
+frequency is measured in $\llog n$? Upper natural and logarithmic density
+one alone give no positive bound for that frequency. Our results leave
+both a relative asymptotic formula and the individual all-length ratio
+problem open.
+
+\section{Preliminaries and statements}
+Write $s(n)=\llog n$ for $n\ge3$. A set $S\subseteq\all$ is called
+\emph{wide} here if, for every integer $H\ge2$, it contains
+\[
+ W_H(Y)=\{n\in\all:n\le Y\le n^H\}
+\]
+for arbitrarily large integers $Y$. Then $\dd(S)=\dd_{\log}(S)=1$,
+where the two upper densities use the weights $1$ and $1/n$, respectively,
+normalized by their partial sums. Indeed, at such a $Y$ the omitted
+fractions are at most $Y^{1/H-1}$ and $1/H+o(1)$, respectively.
+We also use
+\[
+ \dd_2(S)=\limsup_{Y\to\infty}\frac{1}{s(Y)}
+       \sum_{\substack{3\le n\le Y\\n\in S}}\frac1{n\log n}.
+\]
+For example, the union of $W_i(Y_i)$, $i\ge2$, with
+$Y_i=\ce{\exp(\exp(i^3))}$ is wide and has $\dd_2=0$.
+The total weight up to the end of the $i$th interval is $O(i\log i)$
+and its starting coordinate is $i^3-\log i+o(1)$.
+
+\begin{thm}[Common profile]\label{profile}
+Every wide set $S$ contains a wide $E$ on which all the limits
+\[
+ \theta_k=\lim_{\substack{n\to\infty\\n\in E}}
+       \frac{\log(1+G_k(n))}{s(n)}\qquad(k\ge3)
+\]
+exist. We have $\theta_3\ge1/12$, $\theta_k\ge\theta_{k+1}\ge0$
+and $\theta_k\le1/\ce{\log_2 k}$. At each strict decrease
+$\theta_j>\theta_{j+1}$, every $0<\beta<\theta_j$ satisfies
+\[
+ q_j(n)\le \exp(-(\log n)^\beta)\qquad(n\in E\ \text{large}).
+\]
+On this same $E$, some fixed $3\le j_0\le4096$ satisfies
+$q_{j_0}(n)\le\exp(-c_0(\log n)^{1/12})$ eventually for a $c_0>0$.
+\end{thm}
+
+For $\beta>0$ and any $w:[0,\infty)\to[0,\infty)$ define the set of centers
+\[
+ C_j(\beta,w)=\left\{n\ge3:
+ \begin{array}{l}
+ q_j(v)\le\exp(-(\log v)^\beta)\ \text{for every integer }v\ge3\\
+ \text{such that }|s(v)-s(n)|\le w(s(n))
+ \end{array}\right\}.
+\]
+Thus two-sided control is required even when $v$ is much larger than $n$.
+
+\begin{thm}[Frequency of persistent decay]\label{freq}
+Suppose $K>3$ is an integer, $m=K-3$, $0<b<a$, $u\ge0$, and for large $n$
+\begin{equation}\label{end}
+ G_3(n)\ge c(\log n)^a/s(n)^u,\qquad G_K(n)\le C(\log n)^b
+ \qquad(c,C>0).
+\end{equation}
+Fix $b\le\beta<a$ and $0\le\delta<1$ with
+\[
+ \Gamma_\delta=\frac{\beta}{a}\left(\frac{1+\delta}{1-\delta}\right)^m<1.
+\]
+Some fixed $3\le j<K$ works for every radius function with
+$\limsup_{t\to\infty}w(t)/t\le\delta$. For each such $w$ the center set
+is wide and
+\[
+ \dd_2(C_j(\beta,w))\ \ge\ \min\left\{1,\frac{2-\Gamma_\delta}{m}\right\}.
+\]
+In particular, for $a=1/12$, $b=\beta=1/13$, $K=4097$ and $\delta=0$
+the lower bound is $7/26611$ for every $w(t)=o(t)$, including $\sqrt t$.
+\end{thm}
+
+\begin{thm}[Two ratios or an eventual bound]\label{two}
+Under \eqref{end}, take $b\le\beta<a$ and $\beta/a<\gamma<1$.
+Set $R(x)=\fl{\exp((\log x)^{1/\gamma})}$ for large $x$.
+Either some $3\le j<K$ has $q_j(n)\le\exp(-(\log n)^\beta)$ for all
+large $n$, or for arbitrarily large $x$ every integer $n\in[x,R(x)]$
+has at least two distinct indices in $[3,K)$ satisfying that inequality.
+The pair can vary with $n$.
+\end{thm}
+
+\paragraph{Numerical inputs.}
+The Kelley--Meka estimate \cite{KM,BS} gives the left side of
+\eqref{end} with $(a,u)=(1/12,0)$.
+O'Bryant \cite[Corollary~1]{OB} gives the right side with
+$b=1/\ce{\log_2 K}$, since the polynomial factors in $\log n$ contribute
+only $O_K(s(n))$ to the defect. For $K=4097$ we have $m=4094$ and
+$(2-12/13)/4094=7/26611$. If one uses Raghavan's preprint
+\cite[Theorem~1.4]{R}, $(a,u)=(1/6,1/6)$, $K=65$ and $\beta=b=1/7$
+give $4/217$ at $\delta=0$ for a fixed $3\le j\le64$. This last application depends
+on the preprint. The assertions need not select the same index.
+
+\section{Formal proof of the common profile}
+For $1\le x\le y$, partitioning $[1,y]$ into intervals of length at
+most $x$ gives $r_k(y)\le\ce{y/x}r_k(x)$. Consequently
+\begin{equation}\label{block}
+ \rho_k(y)\le2\rho_k(x),\qquad G_k(x)\le G_k(y)+\log 2.
+\end{equation}
+All densities are positive since a singleton is admissible.
+
+\begin{lem}[Countable refinement]\label{fusion}
+Suppose each of countably many properties of wide sets can be obtained
+by passing to a wide subset and is inherited by wide subsets modulo
+finitely many points. Every wide set has a wide subset with all these
+properties.
+\end{lem}
+\begin{proof}
+Starting at $S_0=S$, impose property $i$ on $S_{i+1}\subseteq S_i$.
+Choose $Y_i\ge i+1$ with $W_{i+2}(Y_i)\subseteq S_i$.
+The union $E$ of the chosen windows is wide, since increasing the
+exponent enlarges a window. For fixed $i$, all but finitely many
+points of $E$ lie in $S_{i+1}$. Apply inheritance.
+\end{proof}
+
+A scale is a nonnegative integer-valued function $L(n)\to\infty$ with, for every $H\ge2$,
+a positive integer $C_H$ such that $L(y)\le C_H L(n)$ for all large
+$n$ and $1\le y\le n^H$. For instance the integer part of
+$(\log n)^t/s(n)^u$, $t>0$, $u\ge0$, extended by zero initially, works
+by eventual monotonicity and evaluation at $n^H$.
+For $A\in\all$ let $P_A(n)$ mean $2^{\fl{L(n)/A}}r_k(n)\le n$.
+
+\begin{lem}[One scale]\label{scale}
+For fixed $k,L$, one can refine any wide set to a wide $E$ satisfying
+exactly one of
+\[
+  \liminf_E G_k/L>0,\qquad \lim_E G_k/L=0.
+\]
+Both alternatives are inherited on passing to a wide subset modulo
+finitely many points.
+\end{lem}
+\begin{proof}
+The first alternative means that some $P_A$ holds eventually on $E$.
+The second means that for each $D\ge1$, $\neg P_D$ holds eventually.
+These equivalences follow by taking logarithms and using $L\to\infty$.
+
+If some $S\cap P_A$ is wide, take it. Otherwise we show that
+$S\cap\neg P_D$ is wide for each $D$. Fix $H$, take $A=2DC_H$, and
+choose $J\ge2$ so no sufficiently late $W_J(z)$ lies in $S\cap P_A$.
+For arbitrarily large $z$ we have $W_{HJ}(z)\subseteq S$.
+Choose $y\in W_J(z)$ failing $P_A$. Every $n\in W_H(y)$ belongs to
+$W_{HJ}(z)$ and goes to infinity uniformly with $z$. By \eqref{block},
+\[
+  1<2^{\fl{L(y)/A}}\rho_k(y)
+   \le 2^{\fl{L(y)/A}+1}\rho_k(n)
+   \le 2^{\fl{L(n)/D}}\rho_k(n).
+\]
+Indeed $\fl{L(y)/A}\le\fl{L(n)/(2D)}$ and $L(n)\ge D$ eventually.
+The sets $S\cap\neg P_D$ decrease with $D$. Taking one window from
+each as in Lemma~\ref{fusion} proves the second alternative.
+\end{proof}
+
+\begin{prop}[Countably many bands]\label{bands}
+Prescribe countably many scales $L_i$ and integers $3\le l_i<u_i$.
+If $\liminf G_{l_i}/L_i>0$ and $G_{u_i}/L_i\to0$ for every $i$, then
+on one wide subset $E$ of any prescribed wide $S$, there are fixed
+$j_i\in[l_i,u_i)$ and positive integers $D_i$ with
+\[
+ 2^{\fl{L_i(n)/D_i}}r_{j_i}(n)\le r_{j_i+1}(n)
+ \qquad(n\in E\ \text{sufficiently large for }i).
+\]
+\end{prop}
+\begin{proof}
+Use Lemmas~\ref{fusion} and \ref{scale} for every pair $(i,k)$. In each
+band take the last index $j$ having positive lower limit. At $j+1$
+the normalized defect vanishes, so $G_j-G_{j+1}\ge c_i L_i$ eventually
+on $E$ for some $c_i>0$. Choose $D_i$ with $(\log 2)/D_i\le c_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+Use all positive rational powers $L_t=\fl{(\log n)^t}$ in the
+simultaneous refinement. If two subsequential limits at $k$ differed,
+a rational $t$ between them would make $G_k/L_t$ tend to zero on one
+subsequence and to infinity on another, contradicting Lemma~\ref{scale}.
+The quotients are bounded since $0\le G_k\le\log n$. Nesting of the
+admissible families and the numerical inputs give the claimed ordering
+and bounds. At a strict drop choose
+$\max(\beta,\theta_{j+1})<t<\theta_j$. Then $G_j/(\log n)^t\to\infty$
+and $G_{j+1}/(\log n)^t\to0$ on $E$. Subtraction proves decay.
+The $t=1/12$ cut in Proposition~\ref{bands} gives $j_0$ on the same $E$.
+\end{proof}
+
+In particular $\sum_{j\ge3}(\theta_j-\theta_{j+1})=\theta_3$.
+The profile may depend on the starting set and the refinement.
+If the all-$k$ estimate $G_k\gg_k(\log n)^{\epsilon_k}$ for some
+$\epsilon_k>0$ at every fixed $k$ in \cite{AI} holds, all the $\theta_k$
+are positive, so there are infinitely many strict drops. More directly,
+start at $l_1=3$, use the published band ending at $4097$, then
+take $l_{i+1}=u_i$ and choose $u_{i+1}$ so that
+$1/\ce{\log_2 u_{i+1}}<\epsilon_{l_{i+1}}$. Proposition~\ref{bands}
+gives distinct indices with positive-power decay on one $E$. Each
+index has its own onset. The infinite conclusion uses the quantitative
+paper bound, beyond the qualitative reciprocal-sum assertion.
+
+\section{Formal proof of the transition principle}
+We isolate the combinatorial argument. At each integer time $n\ge B$
+mark some of the labels $3,\ldots,K-1$. A singleton time has exactly
+one marked label. Suppose $R(x)\ge x$ for $x\ge B$. Assume the
+following implication for $B\le x\le y\le R(x+1)$ and $3\le j<K$:
+\begin{equation}\label{bridge}
+ \left.
+ \begin{array}{l}
+ \text{no label below }j\text{ is marked at }x\\
+ \text{no label above }j\text{ is marked at }y
+ \end{array}
+ \right\}
+ \Longrightarrow\quad j\text{ is marked throughout }[x,y].
+\end{equation}
+
+\begin{lem}[Ordered singletons]\label{order}
+Under \eqref{bridge}, either a fixed label is marked at all sufficiently
+large times, or there are arbitrarily late intervals $[x,R(x)]$ on which
+at least two labels are marked at every time.
+\end{lem}
+\begin{proof}
+Taking $x=y$ shows that every time has at least one mark. At two
+singleton times $x\le y\le R(x+1)$, let the marks be $i,j$ respectively.
+If $i\ge j$, \eqref{bridge} forces $j$ throughout, whence $i=j$.
+If the second alternative fails, every sufficiently late interval
+$[x,R(x)]$ contains a singleton. Consecutive late singletons $x<y$
+then satisfy $y\le R(x+1)$. Their labels form a nondecreasing sequence
+in a finite set. Once constant, they mark every intervening time
+by \eqref{bridge}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+Put $D(n)=\ce{\exp((\log n)^\beta)}$ for $n\ge3$, extending by $1$
+below $3$. Mark $j$ at $n$ when $D(n)r_j(n)\le r_{j+1}(n)$.
+Uniformly for $x\le y\le R(x+1)$ and large $x$ we have
+\begin{equation}\label{sep}
+ 4 D(y)^m\rho_3(x)<\rho_K(y).
+\end{equation}
+Indeed $G_K(y)+m\log D(y)+\log4=O((\log(x+1))^{\beta/\gamma})$
+and $\beta/\gamma<a$. To check \eqref{bridge}, the missing marks imply
+$\rho_j(x)\le D(y)^{j-3}\rho_3(x)$ and
+$\rho_K(y)\le D(y)^{K-j-1}\rho_{j+1}(y)$.
+A missing $j$ at $n\in[x,y]$ would yield
+\[
+ \rho_{j+1}(y)\le 2\rho_{j+1}(n)
+ \le 2D(y)\rho_j(n)\le 4D(y)\rho_j(x)
+\]
+by \eqref{block}, contradicting \eqref{sep}. Lemma~\ref{order} gives
+the result since $1/D(n)\le\exp(-(\log n)^\beta)$.
+\end{proof}
+
+\section{Counting centers on the double logarithmic scale}
+The argument just given counts small ratios at individual lengths.
+To control \emph{neighborhoods} we shift the time assigned to each
+progression length before comparing successive defects.
+
+\begin{lem}[Integer scores]\label{scores}
+Let $F_i(t)$, $3\le i\le K$, and $T(t)>0$ be nonnegative integer sequences,
+each nondecreasing in $t$. Mark $j$ at $t$ if
+\[
+                     F_j(t)\ge F_{j+1}(t)+T(t).
+\]
+If $F_3(x)\ge F_K(y)+mT(y)$ whenever $B\le x\le y\le R(x+1)$,
+then \eqref{bridge} holds. No monotonicity in $i$ is required.
+\end{lem}
+\begin{proof}
+The missing marks give
+$F_3(x)\le F_j(x)+(j-3)T(y)$ and
+$F_{j+1}(y)\le F_K(y)+(K-j-1)T(y)$ by summation.
+Subtracting gives $F_j(x)\ge F_{j+1}(y)+T(y)$, which implies the mark
+at each intermediate time by monotonicity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{freq}]
+Choose $\eta>\delta$ so close that $\Gamma_\eta<1$, and fix
+$\Gamma_\eta<\gamma<1$. Put $p=(1-\eta)/(1+\eta)$, taking $\eta<1$.
+At large integer times $t$ set
+\[
+ h_i(t)=p^{K-i}t,\quad
+ F_i(t)=\left\lfloor\max_{3\le v\le\exp(\exp h_i(t))}G_i(v)\right\rfloor,
+ \qquad T(t)=\ce{2e^{\beta t}} .
+\]
+The maximum ranges over integers. These sequences are nondecreasing
+on a common tail, since each $h_i$ is eventually increasing. They may
+be extended constantly to the left. By \eqref{end} and rounding the
+upper endpoint down to an integer,
+\[
+ F_3(x)\ \ge\ \exp(ap^m x-O_{K,\eta}(\log x)),\qquad
+ F_K(y)=O_K(e^{by}).
+\]
+For the first inequality use
+$s(\fl{\exp(\exp h)})=h+o(1)$ as $h\to\infty$.
+The finitely many small arguments in the maximum for $F_K$ contribute
+a bounded term. With $R(x)=\fl{x/\gamma}$, we have
+$F_K(y)+mT(y)=O_K(e^{\beta(x+1)/\gamma})$ for $y\le R(x+1)$. The exponents satisfy $\beta/\gamma<ap^m$.
+Thus Lemmas~\ref{scores} and \ref{order} apply.
+
+Let $A_j$ denote the integer times at which $j$ is marked. If one
+label eventually always occurs, $\dd(A_j)=1$ for that label.
+Otherwise, for arbitrarily large $x$, put $Y=\fl{x/\gamma}$.
+Counting marks first over $[B,Y]$ and then counting one additional
+mark over $[x,Y]$ gives
+\[
+ \sum_{j=3}^{K-1}|A_j\cap[B,Y]|
+ \ \ge\ (Y+1-B)+(Y+1-x).
+\]
+Some fixed $j$ therefore has $\dd(A_j)\ge(2-\gamma)/m$ by taking a
+recurrent maximizing label. For $m=1$ the first case is compulsory.
+
+Suppose $t\in A_j$ and $h_j(t)\le s(v)\le h_{j+1}(t)$. The maximum
+in $F_j(t)$ is attained at an integer no larger than $v$. Hence
+\eqref{block} and the floor at $j+1$ give
+\[
+ G_j(v)-G_{j+1}(v)\ge F_j(t)-\log 2-F_{j+1}(t)-1
+             \ge 2e^{\beta t}-1-\log 2\ge e^{\beta s(v)}
+\]
+for large $t$. Put $\lambda=(p^{K-j}+p^{K-j-1})/2$, so
+\[
+        [h_j(t),h_{j+1}(t)]=[(1-\eta)\lambda t,(1+\eta)\lambda t].
+\]
+For every permitted $w$ there is a tail where $w(z)\le\delta' z$
+with $\delta'=(\delta+\eta)/2<\eta$. Choose $0<\xi<1$ so small that
+$(1-\delta')(1-\xi)>1-\eta$ and
+$(1+\delta')(1+\xi)<1+\eta$. At a sufficiently large marked $t$,
+\[
+ |s(n)-\lambda t|\le\xi\lambda t
+             \quad\Longrightarrow\quad n\in C_j(\beta,w).
+\]
+Indeed, the whole required neighborhood lies in
+$[h_j(t),h_{j+1}(t)]$. In particular this holds on the disjoint cells
+$\lambda t\le s(n)<\lambda(t+1)$.
+
+For clarity, if $z\to\infty$ and $0<w\le1$, integral comparison for
+the decreasing function $1/(v\log v)$ gives
+\[
+ \sum_{z\le s(n)<z+w}\frac1{n\log n}
+  =w+O\big(\exp(-\exp z-z)\big).
+\]
+The disjoint cells of marked times thus contribute $\lambda+o(1)$ each.
+Summing through time $Y$ with cutoff
+$\ce{\exp(\exp(\lambda(Y+1)))}$, whose coordinate is $\lambda Y+O(1)$,
+gives $\dd_2(C_j(\beta,w))\ge\dd(A_j)$ since the factor $\lambda$ cancels.
+Moreover, each marked time provides a whole interval of centers
+of width $2\xi\lambda t\to\infty$ in the $s$ coordinate. Since
+$s(Y)-s(Y^{1/H})=\log H$, these intervals contain arbitrarily late
+$W_H(Y)$ for each fixed $H$.
+
+Take $\eta\downarrow\delta$ and $\gamma\to\Gamma_\delta$ from above
+with $\gamma>\Gamma_\eta$. A single label recurs along a subsequence.
+Its choice depends only on the marks and is independent of $w$.
+For each admissible $w$ the resulting density bounds hold along that
+subsequence, although the starting times can depend on $w$.
+Passing to the limit proves the claim.
+\end{proof}
+
+\section{Consequences and the remaining obstruction}
+\begin{cor}[Two other extremal quantities]
+Let $I_k(n)$ count all admissible subsets of $[1,n]$. Let
+$\beta_k(D)$ be the supremum of upper natural densities of sets of
+positive integers avoiding all $k$-term progressions of differences
+$1,\ldots,D$. Along the $E$ of Theorem~\ref{profile}, replacing $G_k(n)$
+by either of
+\[
+ \max\{0,\log(n/\log_2 I_k(n))\},\qquad -\log\beta_k(n)
+\]
+leaves every $\theta_k$ unchanged. At each strict drop both
+$\log I_j(n)/\log I_{j+1}(n)$ and $\beta_j(n)/\beta_{j+1}(n)$ are
+at most $\exp(-(\log n)^\beta)$ on the same tail for each
+$0<\beta<\theta_j$.
+\end{cor}
+\begin{proof}
+Subsets of an extremizer and encoding a sorted list with zero padding
+give $2^{r_k(n)}\le I_k(n)\le(n+1)^{r_k(n)}$. Partitioning into
+$D$-blocks gives $\beta_k(D)\le\rho_k(D)$. Repeating an extremizer
+with gaps of $D$ unused sites gives $\beta_k(D)\ge\rho_k(D)/2$ since
+no allowed step crosses a gap. The defects change by at most
+$\log\log_2(n+1)$ and $\log 2$, respectively. For nonnegative $x,y$,
+$|\log(1+x)-\log(1+y)|\le\log(1+|x-y|)$, so the normalized changes
+vanish. The ratios are bounded by $q_j(n)\log_2(n+1)$ and $2q_j(n)$.
+Apply Theorem~\ref{profile} with a slightly larger exponent.
+\end{proof}
+
+\begin{prop}[Necessary oscillation]\label{osc}
+Under \eqref{end}, write $d_i,D_i$ for the full lower and upper limits
+of $\log(1+G_i(n))/s(n)$. If no $q_j$, $3\le j<K$, tends to zero on
+all lengths, then
+\[
+ [b,a]\ \subseteq\ \bigcup_{i=4}^{K-1}[d_i,D_i].
+\]
+In particular if $m>1$ some intermediate exponent oscillates by at
+least $(a-b)/(m-1)$.
+\end{prop}
+\begin{proof}
+A strict gap $d_j>D_{j+1}$ forces $q_j\to0$ by comparison with a power
+between the exponents. Thus $d_j\le D_{j+1}$ for every $j$. Nesting
+gives $d_{j+1}\le d_j$ and $D_{j+1}\le D_j$. The intermediate intervals
+overlap consecutively, $D_4\ge d_3\ge a$ and $d_{K-1}\le D_K\le b$.
+If $m=1$ the hypothesis already contradicts $a>b$. For $m>1$ sum
+the interval lengths.
+\end{proof}
+
+For the published parameters this forces an oscillation of at least
+$1/(156\cdot4093)$ at a fixed $4\le i\le4096$ if all the limits of
+ratios fail to be zero. Proving smaller oscillations at all intermediate
+indices would settle the existence of one vanishing ratio. Even that
+would leave the identification of an asymptotic equivalent unresolved.
+
+\section{Lean 4 verification architecture}
+The accompanying source uses Lean 4.35.0 with its standard library.
+The previously released \texttt{Windows.lean} defines the maximum over
+progression-free subsets of $[0,n)$, equivalent to our interval by
+translation. It proves the block estimate and the two-sided transfer
+used by the transition proof. The new modules have the following scope.
+
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.73\linewidth}@{}}
+\toprule
+Module & Kernel-checked statement\\
+\midrule
+\texttt{Fusion} & Nested diagonal selection and preservation of
+refinability under a countable conjunction.\\[3pt]
+\texttt{Profile} & Integer-scale alternatives for the actual maxima,
+their exclusivity, \texttt{joint\_profile} and
+\texttt{common\_windows} with explicit endpoint hypotheses.\\[3pt]
+\texttt{Transition} & Ordered singleton alternatives for the actual
+maxima under the integer form of \eqref{sep}.\\[3pt]
+\texttt{Drift} & The analogous ordered alternative for nonnegative
+integer scores under the hypothesis of Lemma~\ref{scores}.\\[3pt]
+\texttt{Mass} & The finite counting inequality, including both
+endpoints and the label range, in \texttt{finite\_mass}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof of \texttt{common\_windows} takes an integer scale with growth
+and control fields. Its two endpoint assumptions are the eventual
+$P_A$ and eventual $\neg P_D$ conditions of Lemma~\ref{scale}. This
+prevents a vanishing lower limit from being substituted for the required
+vanishing limit. For the integer alternative in \texttt{Transition}
+the strict separation hypothesis uses $4D(y)^m r_3(x)y<r_K(y)x$.
+
+The real-variable specializations, published estimates, density limits,
+the $s$-coordinate change, the applications to counts and cutoffs, and
+Proposition~\ref{osc} are paper arguments. The replay script rebuilds
+the dependency and all five modules from source and runs
+\texttt{leanchecker}. The audit of named declarations allows only
+propositional extensionality, classical choice and quotient soundness.
+The finite tests serve as checks on definitions and endpoint conventions.
+
+\paragraph{Attribution and status.}
+This work builds on the Erd\H os \#142 Atlas and Frontier Dossier,
+including work recorded under Codex (L03), Opus (FO09), Grok (R52),
+GLM, Neon 4 and Astra. Codex assisted with discovery, drafting, Lean
+formalization and testing. This manuscript is an unrefereed preprint.
+The author makes no claim of priority or resolution of Erd\H os \#142.
+
+\begin{thebibliography}{9}\small
+\bibitem{E} P. Erd\H os, \emph{A survey of problems in combinatorial
+number theory}, \href{https://www.renyi.hu/~p_erdos/1980-03.pdf\#page=4}
+{Ann. Discrete Math. 6 (1980), 89--115}, p.~92.
+\bibitem{KM} Z. Kelley and R. Meka, \emph{Strong bounds for 3-progressions},
+FOCS 2023, \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+\bibitem{BS} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds
+for sets free of three-term arithmetic progressions},
+\href{https://msp.org/ent/2023/2-1/p02.xhtml}{Essential Number Theory 2
+(2023), 15--44}, Theorem 1.1.
+\bibitem{OB} K. O'Bryant, \emph{Sets of integers that do not contain
+long arithmetic progressions}, Electron. J. Combin. 18 (2011), P59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}, Corollary 1.
+\bibitem{R} R. Raghavan, \emph{Improved bounds for 3-progressions},
+\href{https://arxiv.org/pdf/2603.27045v3}{arXiv:2603.27045v3}, Theorem 1.4.
+\bibitem{AI} OpenAI, \emph{Quasipolynomial bounds for arithmetic progressions},
+\href{https://github.com/openai/math/tree/main/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026}
+{preprint, 23 September 2026}, Theorem 1.1.
+\bibitem{W} Erd\H os \#142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/92e70f8f105c26e57f79adee521f7b745484581a/lab/adjacent_windows}
+{\emph{Long intervals of small adjacent ratios for progression-free sets}},
+Atlas research note 27, 11 December 2026.
+\end{thebibliography}
+\end{document}
