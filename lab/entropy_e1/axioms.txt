@@ -1,0 +1,17 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling Cover
+'E1.Cover.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Cover.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Scalar
+'E1.Scalar.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Stability
+'E1.Stability.packed_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Stability.packed_independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Crossing
+'E1.one_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Cover
+Replaying Scalar
+Replaying Stability
+Replaying Crossing
+All four modules compiled and replayed.

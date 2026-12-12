@@ -1,0 +1,2 @@
+id	class	zone	finding	evidence	next	status	label
+E126P1	gap	Entropy	Packing disjoint supports of intersecting k-edges sharpens Yang’s cover bound by gamma(k) per support. For k=3 the factor is 46/49. The prime-average transfer is paper-only.	lab/entropy_e1/Stability.lean packed_independent_bound and lab/entropy_e1/crossing.tex, priority unverified	Bound the best induced degree-one host and the remaining overlap case separately. E1 remains open.	open	derived
