@@ -3,9 +3,9 @@
 # Playbook v1.3 §8 #9 / Gemini 6-Layer Verification Stack Layer 2
 schema: palomar-formalization-v1
 package: erdos-142-atlas
-version: "0.24.3"
+version: "0.25.0"
 edition: "Edition 12.0"
-date: "2026-12-08"
+date: "2026-12-12"
 repository: "https://github.com/0thernes/erdos-142-atlas"
 homepage: "https://0thernes.github.io/erdos-142-atlas/"
 problem_reference: "https://www.erdosproblems.com/142"
@@ -28,30 +28,37 @@ lean_projects:
   - path: "lean/"
     toolchain: "leanprover/lean4:v4.35.0"
     dependencies: []
-    default_targets: 263
-    lean_lib_targets: 415
+    default_targets: 274
+    lean_lib_targets: 426
     axiom_audit_files:
-      - "lean/VerifyFiniteAxioms.lean"
-      - "lean/VerifyStaircaseAxioms.lean"
-      - "lean/VerifyLinearL2Axioms.lean"
-      - "lean/VerifyHigherLasserreAxioms.lean"
-      - "lean/VerifyV021Axioms.lean"
-      - "lean/VerifyObstructionChainAxioms.lean"
-      - "lean/VerifyChainV22Axioms.lean"
-      - "lean/VerifyL3H3SAFrontierAxioms.lean"
-      - "lean/VerifyUniversalBarriersAxioms.lean"
-      - "lean/VerifyUnifiedBarrierAxioms.lean"
-      - "lean/VerifyDegree6ChainAxioms.lean"
-      - "lean/VerifyFrontierV21Axioms.lean"
-      - "lean/VerifyV022UnifiedAxioms.lean"
-      - "lean/VerifyHierarchyBoundariesAxioms.lean"
-      - "lean/VerifyV022Axioms.lean"
-      - "lean/VerifyV023CriticalDualityAxioms.lean"
-      - "lean/VerifyV023UnifiedAxioms.lean"
-      - "lean/VerifyV023Axioms.lean"
-      - "lean/VerifyCapSetDeg6SandwichAxioms.lean"
-      - "lean/VerifyV024RescuedAxioms.lean"
+      - "lean/VerifyAG26UnifiedAxioms.lean"
+      - "lean/VerifyAG27Axioms.lean"
+      - "lean/VerifyAxioms.lean"
+      - "lean/VerifyBattleAxioms.lean"
       - "lean/VerifyBehrendTransferAxioms.lean"
+      - "lean/VerifyCapSetDeg6SandwichAxioms.lean"
+      - "lean/VerifyCapSetPhaseAxioms.lean"
+      - "lean/VerifyChainV22Axioms.lean"
+      - "lean/VerifyCriticalDiagV23Axioms.lean"
+      - "lean/VerifyDegree6ChainAxioms.lean"
+      - "lean/VerifyFiniteAxioms.lean"
+      - "lean/VerifyFrontierV21Axioms.lean"
+      - "lean/VerifyHierarchyBoundariesAxioms.lean"
+      - "lean/VerifyHigherLasserreAxioms.lean"
+      - "lean/VerifyL3H3SAFrontierAxioms.lean"
+      - "lean/VerifyLinearL2Axioms.lean"
+      - "lean/VerifyObstructionChainAxioms.lean"
+      - "lean/VerifyStaircaseAxioms.lean"
+      - "lean/VerifyUnifiedBarrierAxioms.lean"
+      - "lean/VerifyUniversalBarriersAxioms.lean"
+      - "lean/VerifyV021Axioms.lean"
+      - "lean/VerifyV022Axioms.lean"
+      - "lean/VerifyV022UnifiedAxioms.lean"
+      - "lean/VerifyV023Axioms.lean"
+      - "lean/VerifyV023CriticalDualityAxioms.lean"
+      - "lean/VerifyV023CriticalSoSAxioms.lean"
+      - "lean/VerifyV023UnifiedAxioms.lean"
+      - "lean/VerifyV024RescuedAxioms.lean"
     negative_tamper_files:
       - "lean/NegativeTamperTest.lean"
       - "lean/NegativeTamperCapSetDeg6.lean"
@@ -119,16 +126,19 @@ lean_projects:
     negative_tamper_files:
       - "grok-dossier/lean-ci/proofs/TamperMustFail.lean"
 
+# Static source counts from docs/LEAN_FENCE.tsv and the fence audit below.
+# The proved tier is an audit category. A clean scan does not establish kernel replay.
+# audited_axioms_root counts #print axioms directives in the listed root audit files.
 corpus_metrics:
-  tracked_lean_files: 474
-  proved_tier_files: 462
-  proved_tier_theorems: 9695
+  tracked_lean_files: 940
+  proved_tier_files: 928
+  proved_tier_theorems: 17126
   fenced_open_draft_files: 8
   proved_tier_sorries: 0
   proved_tier_custom_axioms: 0
   proved_tier_admits: 0
   proved_tier_native_decide: 0
-  audited_axioms_root: 896
+  audited_axioms_root: 1383
   fence_audit_script: "scripts/lean_sorry_fence_audit.py"
   statement_fidelity_table: "docs/STATEMENT_FIDELITY.md"
   algorithms_reference: "docs/ALGORITHMS_AND_COMPLEXITY.md"
@@ -176,5 +186,6 @@ limitations:
   - "Erdős Problem #142 remains open for every k >= 3."
   - "Sub-boundary higher-order Lasserre/SDP linear scaling strictly in the sub-diagonal regime 3 <= k <= r (starting at L_3(H_3(N)), r = k = 3) remains open (while the entire closed half-plane r >= 1, k >= max(3, r + 1) is unconditionally proved linearly blind across 6-of-6 Lean kernels in CriticalLasserreLinearBarrier.lean, UniversalCriticalLasserre.lean, and lean/palomar_critical_lasserre/, alongside full-localizing barriers L_t^{loc+}(H_k(N)) = Omega(N) for all t >= 2, k >= t + 2 in SubKrawtchoukUniversalLoc.lean, sharp constants L_2^{loc+}(H_3) >= N/10 and L_3^{loc+}(H_4) >= N/17, exact Q8 threshold N_0 = 50, F_3^4 size-5 ov=1 negative mode lambda_min = -39.8593, and sub-diagonal ternary cap-set L_3^+(H_3(F_3^n)) = Omega(N^(3/4)) > N^(2/3) for all n >= 28 in Lasserre3CapSetBarrier.lean + lean/palomar_capset_l3/, still below Ellenberg-Gijswijt's 2.756^n)."
   - "Exact r_3(212) in {43, 44}, exact cutoff values inside [17/91, 5/26] (k=3, D=85), [21/55, 5/13] (k=4, D=35), [5/9, 11/19] (k=5, D=25), [13/20, 15/23] (k=6, D=11), and asymptotic order of s_k(N) for k >= 4 remain open."
+  - "The six-term cutoff at D=11 is computer-assisted (58/89). See lab/dflow17/README.md for the finite certificates and Lean scope."
   - "Worldwide priority for finite cutoff, group, and game computations is unverified outside the logged English/arXiv/OEIS searches."
   - "No external human mathematician has yet completed an independent line-by-line review."

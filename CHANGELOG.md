@@ -2,9 +2,15 @@
 
 ## [Unreleased]
 
-## v0.25.0 — Interval growth and the cost of a cut · 2026-12-12
+## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
 
-[Reader’s guide](README.md) · [Roadmap items 8–28](lab/dyadic_splits/STATUS.md) · [Proof replay](lab/dyadic_splits/replay.txt). The program includes finite results, conditional criteria and open questions. Erdős #142 remains open.
+[Cost of a cut](lab/dyadic_splits/README.md) · [Finite witness](lab/dyadic_splits/replay.txt) · [Open limit question](https://github.com/0thernes/erdos-142-atlas/issues/9)
+
+[Release notes and verification guide](docs/RELEASE_v0.25.0.md) · Erdős #142 remains open.
+
+- **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
+
+- **Study v1.0.0 · 12 December 2026.** Added [sharp total variation and Pearson bounds](lab/prime_windows/README.md) with a standalone proof, LaTeX, PDF and exact tests. The sharp total variation range now includes every sublinear cell budget. The [round-two step criterion](lab/sa2_step_budget/README.md) and its [21-target audit](lab/sa2_step_budget/Roadmap.md) address a separate relaxation.
 
 - Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.
 
@@ -98,6 +104,10 @@
 - **Tower → r₃(N) transfer: rounding step (H-disc) proved in general; base species F₁ unconditional.** New module `lean/RationalPotentialDiscretization.lean` (zero-Mathlib, no `sorry`, no `native_decide`, standard axioms only, registered in `VerifyBehrendTransferAxioms.lean` and the CI leanchecker list). `rational_potential_discretizes`: any `R ⊆ [0,1)^d` with a rational potential `HasPotential d R M f` gives, at every `q ≥ 1`, the integer grid potential `⌊q² f(v/q)⌋` with slack 1 and bound `⌊q²M⌋`; `rational_potential_block_family` / `rational_potential_transfer` then give `BlockPotentialFamily d L (q ↦ ⌊q²M⌋) 1` and the finite `r 3 N` inequality from any explicit lattice lists. `f1_potential` / `f1_block_family` / `f1_floor_transfer`: the base species `F₁` (d = 1) has potential `2⟨u⟩²`, `M = 1/8`, explicit count `2⌊q/4⌋`, so `N·(2⌊q/4⌋)^k ≤ (k⌊q²/8⌋/W + 1)·(q^k·r 3 N)` holds unconditionally; concrete instance `r3_100000_ge_7 : 7 ≤ r 3 100000` (weak, far below elementary bounds). This is a Behrend-type bound (density 1/2), not evidence for `C′ < 2.15549`. Still open and CONDITIONAL: rational potentials on floors of dimension ≥ 2 (no `HasPotential` for `EBlock (2/5)` exists, and `multispecies_potential_step` only covers thinned lifts), their lattice counts, H-spec and H-asymp. See `lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md`.
 
 - **Tower → r₃(N) transfer: H-base for a thinned 2-dimensional block; first unconditional d = 2 floor.** New module `lean/ThinnedTowerPotential.lean` (zero-Mathlib, no `sorry`, no `native_decide`, standard axioms only). `ethin_potential : HasPotential 2 EThin 5 ethinPot` for the thinned block `E_th ⊆ E(2/5)` (`g = η = 1/20`) with an explicit piecewise rational potential; `ethin_isBlock`; explicit lattice lists `thinGrid` (`ethin_block_family`); `ethin_floor_transfer`; concrete instance `r3_ten_pow_ten_ge_20 : 20 ≤ r 3 (10^10)` with `prime_10000000019` by kernel trial division. The instance is far weaker than elementary bounds and says nothing about `C′ < 2.15549`, which stays CONDITIONAL (H-base on higher floors, sharp H-count, H-spec, H-asymp). Unthinned `E(2/5)`: grid LPs suggest no bounded potential (numerical only). Registered in `VerifyBehrendTransferAxioms`, lakefile, CI leanchecker list; LEAN_INDEX/LEAN_FENCE regenerated; site lean_lib count 419 → 420.
+
+### Historical planning note from v0.24.3
+
+The following list records earlier plans. Some bounds have since changed. See [the findings register](FINDINGS.tsv) for current evidence. This list does not establish a submission or publication.
 
 - Ongoing external venue submissions (Palomar Registry, Zenodo/OSF DOI, Software Heritage snapshot, independent human replication) and open mathematical fronts (Erdős #142, lifting $L_3(H_3(\mathbb{F}_3^n))$ above Ellenberg–Gijswijt's $2.756^n$ or certifying an upper bound, linear vs. sublinear scaling of $L_3(H_3(N))$, $r_3(212) \in \{43, 44\}$, exact $\mathrm{SA}_2(H_{13})$ and $k \ge 15$ on $[N]$, exact values inside $[17/91, 5/26]$, $[21/55, 5/13]$, $[5/9, 11/19]$, $[13/20, 15/23]$, and exact $\alpha_4((\mathbb{Z}/4\mathbb{Z})^n)$ for intermediate $n \in \{5, 6, 7\}$).
 

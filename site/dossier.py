@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTES = "research_notes/Erd\u0151s 142 Opus research dossier"
 REPORT = "reports/Erd\u0151s 142 Opus research dossier.md"
 TITLE = "Erd\u0151s #142 Research Dossier"
-EDITION = "3 December 2026 (Pacific Time)"
+EDITION = "12 December 2026 (Pacific Time)"
 
 # The systems the director credits, in his words.  Each must resolve to a lane, a platform
 # or an explicit "no evidence" entry in grok-dossier/pages/contributors.json.
@@ -550,6 +550,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
                         % (esc(v), esc(k)) for v, k in tiles)
     sections.append(("c-glance", "At a glance", """
 <p>Erd\u0151s Problem #142 asks for an asymptotic formula for <span class="cd-math">r<sub>k</sub>(N)</span>, the size of the largest subset of {1,\u2026,N} with no k-term arithmetic progression. No such formula is known for any fixed k \u2265 3, nor even the order of magnitude. This dossier records what is known, what each contributing system added, how each claim was checked, and what remains open. Every count below is generated from the registers when the site is built.</p>
+<p><a href="https://github.com/0thernes/erdos-142-frontier-dossier">Frontier Dossier on GitHub</a> · <a href="https://github.com/0thernes/erdos-142-frontier-dossier/blob/main/docs/RESEARCH_GUIDE.md">Research guide</a> · <a href="https://github.com/0thernes/erdos-142-frontier-dossier/blob/main/REPLICATION.md">Replication instructions</a> · <a href="https://github.com/0thernes/erdos-142-atlas/issues">Open research questions</a></p>
 <div class="cd-tiles">%s</div>
 <p class="meta">Tiles: the cutoffs come from the ladder in <a href="#c-ladder">C5</a> and are checked against the frontier addendum; the SAT count is the number of archived receipts that pass every field check in <code>site/live_status.py</code>; the Lean count adds the <em>proved</em> and <em>decide</em> rows of the coverage table; the register counts are explained in <a href="#c-registers">C9</a>.</p>
 """ % tile_html))
