@@ -1,0 +1,16 @@
+'Behrend.Secant.defect_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Secant.chord_sub_quarter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Secant.interval_chord_sub_quarter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Secant.residual_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Secant.quarter_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.no_positive_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.ordinary_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.negative_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.free_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Seeds.main_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Behrend.Five.cut_test' does not depend on any axioms
+'Behrend.Five.rate_differences' does not depend on any axioms
+'Behrend.Five.margin' does not depend on any axioms

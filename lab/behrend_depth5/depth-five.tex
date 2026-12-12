@@ -1,0 +1,310 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lam}{\lambda}
+\newcommand{\op}{\mathcal B}
+\newcommand{\quart}{\tfrac14}
+\newcommand{\half}{\tfrac12}
+\title{A five-stage lower certificate for a notched\\ Behrend tower}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026 \quad\textbullet\quad AI-assisted research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We supply a rational subsolution at $\lambda=0.5603029833$ for an explicit
+positive integral recurrence with five side stages. The witness has two
+traces at $1/4$. A total variation bound certifies its behavior between
+vertices. We split the final notch integral at its unique lower-boundary
+corner and bound the midpoint error on each side. Subject to the geometric
+lifting results of Elsholtz--Roth and LaVerdi, the recurrence gives a
+base-two Behrend coefficient below $2.585685086402$. This is a small
+numerical refinement of Kawane's method. The exponent remains $1/2$.
+No optimality, priority or asymptotic equivalent for Erd\H{o}s \#142 is claimed.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 65G20.
+
+\section{Problem and comparison}
+Let $r_3(N)$ be the largest cardinality of a subset of $\{1,\ldots,N\}$
+without a nonconstant three-term arithmetic progression. Write
+\[
+ C_{4c}=\limsup_{N\to\infty}
+ \frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}},\qquad
+ C(u)=\sqrt{8\log_2(1/u)}.
+\]
+Elsholtz and Roth introduced the underlying reducible tower \cite{ER}.
+LaVerdi's affine lift and apex-shifted notch \cite{L} gave a depth-two
+certificate at $0.56029258$. Kawane's depth-four certificate \cite{K}
+raised this to $0.56030279$. Both entries were marked provisional in
+the 4c table \cite{T}. Our six cuts were obtained by numerical optimization
+of the side residual, followed by rational rounding and a separate
+verification. The improvement over the latter certified rate is exactly
+$1933/10^{10}$. An increase over a published subsolution can come from
+tighter evaluation as well as improved cuts. It does not by itself
+separate the optima of two families.
+
+\section{The continuous test}
+A cut $(c,s)$ defines $U(w)=c+s(w+1/4)$, $V(w)=c+s(w-1/4)$ and
+$\phi(w)=\max(0,U(w)-1/4)$. All six cuts below have $s>0$,
+$0\le U(0)\le1/4$ and $U(1/4)\le1/2$.
+For a nonnegative profile $b$ on $[0,3/4)$ and a scalar $f\ge0$,
+put $\rho(t)=b(t)$ on $[0,1/4)$ and $\rho(t)=f$ on $[1/4,1/2)$.
+The operator of the cut is
+\[
+ \op(b,f)(w)=\begin{cases}
+  2\int_{\phi(w)}^{U(w)}\rho(t)\,dt & 0\le w<1/4,\\
+  \int_{\max(0,V(w))}^{3/4} b(t)\,dt & 1/4\le w<3/4.
+ \end{cases}
+\]
+The factor two on the low branch corresponds to the two half-period
+copies. At a jump the value on the right is used. Each branch extends
+separately to its closed interval.
+\begin{center}
+\begin{tabular}{crr@{\qquad}crr}
+\toprule
+$j$ & $10^6 c_j$ & $10^6 s_j$ & $j$ & $10^6 c_j$ & $10^6 s_j$\\
+\midrule
+0 & $-238015$ & 1446816 & 3 & $-237238$ & 1451892\\
+1 & $-238297$ & 1447348 & 4 & $-206626$ & 1369039\\
+2 & $-239234$ & 1450021 & 5 & $-125007$ & 1165520\\
+\bottomrule
+\end{tabular}
+\end{center}
+For cut 5 only, write $\beta=U(0)$, $a=\beta+s/8-1/4>0$ and
+\[
+ g(w)=a+\frac{1-8w}{1+8w}(\beta-a-sw),\qquad
+ \mathcal N(v)=\int_0^{1/8}\int_{\phi(w)}^{g(w)} v(t)\,dt\,dw.
+\]
+Here $0\le\beta-s/8\le\beta\le1/4$, so $g$ stays in $[0,1/4]$ by
+convex combination. Wherever $\phi>0$,
+$(g-\phi)(1+8w)=(1-8w)/4$. These checks justify both integration limits.
+
+\begin{theorem}[Computer-assisted operator certificate]\label{th:cert}
+For $\lambda=5603029833/10^{10}$ there is a bounded strictly positive
+piecewise affine $b$ such that, writing $z_0=b$ and
+$z_j=\op_j(z_{j-1},\lambda^{j-1})$ for $1\le j\le5$,
+\begin{align}
+ \op_0(b,1)&\ge\lambda b\quad\text{pointwise},\tag{M}\\
+ \int_0^{3/4}z_5(w)\,dw+\mathcal N(z_4)&\ge\lambda^6.\tag{S}
+\end{align}
+\end{theorem}
+\begin{proof}
+Use $n=98304$, $H=4n$, $h=1/H$ and $A=10^{15}$. The supplied
+\texttt{profile.txt.xz} decodes to $3n+2$ positive integers. Divide by
+$A$ and linearly interpolate the first $n+1$ and last $2n+1$ entries
+on the two closed branches at spacing $h$. The duplicate abscissa $1/4$
+does not join the branches.
+
+\paragraph{Integrals and pointwise error.}
+For scaled vertex values $l,r$, integration from the left endpoint
+to the fraction $u$ of one cell contributes
+$u((2-u)l+ur)/(2HA)$. Prefix sums of $l+r$ give the earlier cells.
+Extend both input densities by zero on the negative axis. The derivatives
+of the two output branches exist almost everywhere and equal
+\[
+  2s\{\rho(U)-\rho(U-1/4)\},\qquad -s b(V)
+\]
+respectively. An upper bound $D$ on their oscillation over one output
+cell follows by summing total variations on the indicated argument
+ranges, with factors $2s$ or $s$. The computation includes whole input
+cells meeting each range and any jumps between them, including the jump
+at zero when crossed.
+
+For an absolutely continuous function $Y$ the chord minus its value at
+relative position $t$ is $ht(1-t)(q-p)$, where $p,q$ are the left
+and right average slopes. Thus the chord lowered by $hD/4$ lies below
+$Y$ throughout the cell. At each vertex subtract the larger adjacent
+loss within its branch, then round down to a multiple of $1/A$.
+Call the resulting lower interpolation $L_j$. In (M) the comparison of
+$L_0(b,1)$ with $\lambda b$ now needs only vertex tests. In (S) use
+$\tilde z_0=b$ and
+$\tilde z_j=L_j(\tilde z_{j-1},\lfloor A\lambda^{j-1}\rfloor/A)$.
+Positivity of the exact integral operators gives
+$0<\tilde z_j\le z_j$ inductively. No monotonicity of the rounding
+algorithm is needed.
+
+\paragraph{Notch error.}
+Put $v=\tilde z_4$ on its closed low branch, $M=\max v$,
+$L=\max|\Delta v|/h$, $d=\max(|\beta-a|,|\beta-a-s/8|)$.
+Direct differentiation gives $|g'|\le16d+s$ and $|g''|\le256d+32s$.
+Split the outer interval at $(1/4-\beta)/s$. On either piece the derivative
+of the inner integral is $v(g)g'-v(\phi)\phi'$ and has Lipschitz constant
+at most
+\[
+ B=L((16d+s)^2+s^2)+M(256d+32s).
+\]
+Integrating the quadratic Taylor error about a midpoint costs at most
+$B\Delta^3/24$ on a panel of width $\Delta$. Use 65536 equal panels
+on each piece. The primitive values at both sample limits are floored
+in units $1/(2HA)$ and one extra unit is subtracted from their
+difference. This covers both rounding directions.
+
+\paragraph{Exact replay.}
+Running \texttt{python -I verify.py} gives the following lower bounds.
+The last line uses the full fractions before decimal truncation.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Lower bound\\
+\midrule
+Minimum vertex residual for (M) & $4292896555057/10^{25}$\\
+$\int\tilde z_5$ & $30546067946546/10^{15}$\\
+$\mathcal N(\tilde z_4)$ & $395164570463/10^{15}$\\
+Residual in (S) & $25377/10^{15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All comparisons in this replay are integer or rational.
+\end{proof}
+
+\section{The conditional transfer to integers}
+\begin{corollary}
+Assume the block and potential lifts B, P, N2 and NP2 of \cite{L}
+in the Elsholtz--Roth framework. Then
+\[
+ C_{4c}\le C(\lambda)<2.585685086402,\qquad
+ C(\lambda)\sqrt{\ln 2}<2.152724041685 .
+\]
+\end{corollary}
+\begin{proof}
+A block is a reducible set with last coordinate (level) $t<3/4$ which
+forbids a torus midpoint with $t_x+t_z=2t_y+1$. Reducible means that
+every nonempty finite subset has a member which is not a midpoint of
+two distinct members modulo one. A potential is a bounded nonnegative
+measurable function $f$ satisfying
+\[
+ f(x)+f(z)-2f(y)\ge\|x-z\|_2^2
+ \quad\text{if }x+z\equiv2y\pmod1
+\]
+for representatives in the unit cube. Such a set is reducible by taking
+a maximizer of $f$ on any finite subset.
+
+\paragraph{Imported geometric input.}
+Given a block of dimension $e$ and a reducible free set of dimension
+$e-1$, the affine lift produces a block of dimension $e+1$ with
+slice profile $\op(b,f)$, where $b$ is the input slice profile and $f$
+the free volume. At the last side stage one may adjoin the disjoint
+apex notch of volume $\mathcal N(b)$ and retain reducibility.
+In both constructions, inputs admitting potentials after arbitrarily
+small volume loss give outputs with the same approximation property.
+These statements, including the case of equal endpoints, are the
+geometric hypotheses used here. In NP2 case 2 the displayed comparison
+$E_0=2M_B+13/4+d=2(M_B+9/8)+(d+1)$ is equality. The next inequality
+is strict since the level is below $3/4$ and the squared distance
+is less than $d+1$.
+
+\paragraph{Positive seeds.}
+Write $I=[0,1/2)$ and take
+\[
+ D=\big([0,1/4)\times[0,1/4)\big)
+   \cup\big([1/4,1/2)\times[1/4,3/4)\big).
+\]
+Use $T_e=I^{e-2}\times D$ for $2\le e\le8$ and $F_e=I^e$ for
+$2\le e<8$. Every slice of $T_e$ below $3/4$ has measure $2^{-e}$.
+In any torus midpoint the nonlevel coordinates have ordinary midpoints.
+A positive level wrap would force two high endpoints and a low middle,
+contradicting the penultimate coordinate. For a negative wrap the
+potential $2(3/4-t)^2$ has surplus $4(3/4-t_y)+1$ beyond
+$(t_x-t_z)^2$. With twice the sum of squares of the other coordinates
+this gives a potential. On $F_e$ use twice the sum of squares.
+
+\paragraph{Bookkeeping.}
+For $d\ge8$ form $T_{d+1}$ from $(T_d,F_{d-1})$ with cut zero.
+Start $S_0=T_{d-5}$. Lift $(S_{j-1},F_{d-5+j-2})$ with cut $j$
+for $1\le j\le5$ to obtain $S_j$. Set $F_d$ equal to $S_5$ with
+the last notch adjoined, using $S_4$. The smallest free index is 2.
+There is a common $\epsilon>0$ such that the seed slice profiles
+satisfy $b_{T_e}\ge\epsilon\lambda^e b$ and the seed volumes satisfy
+$\vol F_e\ge\epsilon\lambda^{e+1}$. Condition (M) propagates the
+first inequality. Factoring $\epsilon\lambda^{d-5}$ out of all the
+side inputs leaves the free factors $\lambda^{j-1}$. Thus (S)
+gives $\vol F_d\ge\epsilon\lambda^{d-5}\lambda^6$ as required.
+In particular $\vol T_d\ge\epsilon\lambda^d\int b$. Thinning is
+performed separately at each fixed final dimension.
+
+\paragraph{Passage to an interval.}
+Take a positive-volume thinned block $R$ of dimension $d$ with
+potential bounded by $M$. Use $k$ copies, $m=kd$ and
+$\delta=N^{-1/m}/4$. A uniform $\theta$ on the $m$-torus avoids
+$\|q\theta\|_{\mathbb T,\infty}\le\delta$ for every $1\le q\le N$
+with positive probability, since $N(2\delta)^m<1$. Partition $R^k$
+by the sum potential into at most $1+2kM/\delta^2$ shells of width
+$\delta^2/2$. Translate the sequence $j\theta$, $1\le j\le N$,
+uniformly. Its expected count in the largest shell is at least
+$N(\vol R)^k/(1+2kM/\delta^2)$. Three indices in progression in that
+shell would give endpoints at distance at most $\delta$, impossible.
+Choosing $k$ nearest to $\sqrt{2\log_2 N/(d\log_2(1/\vol R))}$ balances
+the terms $k\log_2(1/\vol R)$ and $2\log_2 N/(kd)$.
+Letting $N\to\infty$, then the volume loss tend to zero, then
+$d\to\infty$ gives $C_{4c}\le C(\lambda)$.
+
+For $a>b>0$ and $t=(a-b)/(a+b)$, sum $2t^i/i$ over odd $i\le47$.
+The remainder for $\ln(a/b)$ is at most
+$2t^{49}/(49(1-t^2))$. Applying this to $1/\lambda$ and $2$
+and comparing squares gives the stated strict upper bounds.
+\end{proof}
+
+\clearpage
+\section{Verification and credit}
+\paragraph{Discovery.}
+Initialize the search at Kawane's four side cuts and duplicate the
+main cut as an extra first side cut. At fixed trial $\lambda$ solve
+$b\leftarrow\op_0(b,1)/\lambda$ numerically. Apply successive
+two-variable Newton updates in each intercept and slope to increase
+the side residual. Refine the mesh, round the coordinates to
+millionths, then freeze all cuts. This search gives no guarantee of a
+global optimum. The distributed \texttt{generate.py} starts from these
+frozen cuts and uses NumPy to find a feasible profile. Its floating-point
+arithmetic has no role in acceptance.
+
+\paragraph{Reproduction.}
+In the certificate directory run the following with Python 3.9 or later
+and Lean 4.35.0. The first command alone verifies the numerical theorem,
+including all real points via the estimates in Section 2.
+\begin{verbatim}
+python -I verify.py
+python -B test_certificate.py
+lean -DwarningAsError=true Secant.lean
+lean -DwarningAsError=true Seeds.lean
+lean -DwarningAsError=true Arithmetic.lean
+\end{verbatim}
+The seven tests cover invalid inputs, a damaged vertex, changes to
+the rate and rounding, the loss of the notch, and exact integration
+on a small mesh. The compressed witness has SHA-256 digest
+\begin{center}
+\small\texttt{c58016f098854532875a69b6c96ed15a686ec40261afae516698646e57bfd089}.
+\end{center}
+Lean checks rational chord and seed identities under explicit hypotheses,
+the cut tests, the two rate differences and the side margin given the
+two integral floors. The real-variable estimates, integrals, geometric
+lifts, computational replay and limiting argument are outside these
+Lean files. See \texttt{axioms.txt} for the dependency reports.
+
+\paragraph{Attribution.}
+This draft was prepared with OpenAI Codex agents in the collaborative
+Erd\H{o}s 142 project. It awaits independent review. We credit the
+underlying construction to \cite{ER,L,K} and the independent numerical
+comparison of the earlier cuts to \cite{R}.
+
+\begin{thebibliography}{9}
+\bibitem{ER} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in $\mathbb F_p^n$ and in the integers},
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1}, 2026.
+\bibitem{L} A. LaVerdi, \emph{Apex-shifted notch and depth-two side tower},
+\href{https://github.com/alexanderlvdi/baku-verified-results/blob/c46e51b3626e2715a30a9e473239b3e1e921883b/17-behrend-apex-notch-25857/PROOF_COMPLETE.md}{construction and proofs, revision c46e51b}, 2026.
+\bibitem{K} R. R. Kawane, \emph{Erd\H{o}s 142, depth-four DP1 certificates
+and Lean}, version 4, \href{https://doi.org/10.5281/zenodo.25081227}{Zenodo 25081227}, 2026.
+\bibitem{T} T. Tao and contributors, \href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Optimization Constants in Mathematics, 4c},
+consulted 11 December 2026.
+\bibitem{R} Erd\H{o}s Problem a Day,
+\href{https://www.erdosproblemaday.com/submission/rcdd3p}{automated referee report on submission rcdd3p}, 11 December 2026.
+\end{thebibliography}
+\end{document}
