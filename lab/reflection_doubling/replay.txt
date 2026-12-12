@@ -1,0 +1,42 @@
+Atlas issue 6, 12 December 2026
+555tery/quandle-orbit-series 091d255a21a654eb91e83e3b72af43c7ea3cafca
+behrend-constant-2505367
+Python 3.12 and MinGW GCC 16.1.0 x86-64
+g++ -O3 -std=c++17 -static -fsanitize=undefined -fsanitize-undefined-trap-on-error
+Source SHA-256
+134e607c8c79fb2a4bfcc6e47b32b25ecefc350ef098f3b4c4107ad6816c3f8b  PROOF.md
+0ae0c49b287a18ccc5b737ac97afe9bcb964c8e61ccc73f8db121c2e45d699d6  parameters.py
+2f86f93666a7842afdb2865c884b0d5efd4fb5788f8ce18a4168d2f87a56aaeb  generate_exact.cpp
+fe42ac07b50e0da39b8b74f5d0b42794bbd0ad4be50960f4b004c21338f6e56f  replay.cpp
+077cec94c56a83dd5d9b052599eb748b19427b3f1d2afa13d4ebc13e69fc4168  log_bound.py
+
+Supplied code
+PASS domain and derivative bounds: 6.1899006011767845 10.504808719811926 1.3047660574583205e-05
+iteration 0 margin -4555096301
+iteration 1 margin -325929184
+iteration 2 margin -21119764
+iteration 3 margin -445042
+iteration 4 margin -29245
+iteration 5 margin -2835
+iteration 6 margin -301
+iteration 7 margin 4
+nodes 4227201 min f 1169628590 max f 10000000000 Ls 15832645632 Lt 15441088 allowance 20 minimum margin 4 fails 0
+PASS exact log comparison C < 2.5053671906
+
+Exact rational endpoint audit
+SHA-256 e71f02c4b5ca851cae7b874908db8380e8381edb8b72bf0f473b2bff0af0d6b2
+Ls 15832645632 Lt 15441088 chord allowance 20 den 17688857065684992000000
+528384 nodes checked
+1056768 nodes checked
+1585152 nodes checked
+2113536 nodes checked
+2641920 nodes checked
+3170304 nodes checked
+3698688 nodes checked
+4227072 nodes checked
+nodes 4227201 failed 0 minimum at (i,j) (4, 123)
+minimum Tf - allowance - lambda*f = 2422863091350692163427999/464313498377420800000000
+negative control with lambda = 58050964/10^8, failed 145134
+
+Independent trapezoids at minimum
+direct trapezoids 5521 gap 2422863091350692163427999/464313498377420800000000

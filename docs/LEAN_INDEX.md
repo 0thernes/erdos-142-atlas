@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 961 |
+| `.lean` files indexed | 962 |
 | Lake projects | 22 |
-| Files in no Lake project | 353 |
-| `theorem` + `lemma` declarations | 17433 |
+| Files in no Lake project | 354 |
+| `theorem` + `lemma` declarations | 17444 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 126 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 353 | 3734 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 354 | 3745 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -891,6 +891,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/mb5_boundary/BreakerFirst.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
 | `lab/mb5_boundary/Menu.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/mb5_boundary/Pairing.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/mesh_barrier/MeshBarrier.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/nearest_dimension/NearestDimension.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
 | `lab/one_sided/Margin.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/p11_staircase/lean/Digits.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
@@ -1131,7 +1132,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-353 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+354 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1326,6 +1327,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/mb5_boundary/BreakerFirst.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
 | `lab/mb5_boundary/Menu.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/mb5_boundary/Pairing.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/mesh_barrier/MeshBarrier.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/nearest_dimension/NearestDimension.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
 | `lab/one_sided/Margin.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p11_staircase/lean/Digits.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
@@ -1502,6 +1504,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 961 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 962 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
