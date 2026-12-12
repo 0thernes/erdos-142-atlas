@@ -5,9 +5,11 @@ Tightens the open five-term cutoff target `CutoffDensity.Five25` (`P5 Q4b`) from
 
 $$5\,f_{5,D}(n) \le 3n + 38 \qquad (\forall n \ge 0,\ \forall D \ge 25),$$
 
-$$\frac{5}{9} \le \beta_5(25) \le \beta_5(26) \le \frac{3}{5},$$
+$$\frac{5}{9} \le \beta_5(26) \le \beta_5(25) \le \frac{3}{5},$$
 
 improving the previous $5/8$ upper bound by $5/8 - 3/5 = 1/40$, with sharp additive intercept `38` attained on the existing 94-site 5-AP-free witness ($r_5(94) = 64$, $5 \cdot 64 - 3 \cdot 94 = 38$).
+
+**Correction · 12 December 2026.** The original display reversed the cutoffs. Adding step 26 can only shrink the feasible set, as verified in [Cutoffs.lean](../dyadic_regularity/Cutoffs.lean). The individual endpoint proofs are unchanged. The [later bracket](../dflow17/k5/README.md) improves the upper bound to 11/19.
 
 ## Dual Independent Verification (Zero Checkpoints!)
 

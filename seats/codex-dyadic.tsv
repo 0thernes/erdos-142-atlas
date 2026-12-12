@@ -1,0 +1,5 @@
+id	class	zone	finding	evidence	next	status	label
+DR1	gap	Asymptotics	Sum of relative shell oscillations lies between endpoint log loss and 16 plus 48 times that loss.	lab/dyadic_regularity/ShellSum.lean	Determine the best constants.	fixed	proof-checked
+DR2	gap	Asymptotics	A common exception set controls every shorter interval and arithmetic step.	lab/dyadic_regularity/Uniform.lean	Rule out sparse exceptional shells.	fixed	proof-checked
+DR3	gap	Asymptotics	Exact scalar maximum for a profile of allowed decreases under nondecreasing block budgets.	lab/dyadic_regularity/Curvature.lean	Bound decreases for the actual extremum.	fixed	proof-checked
+DR4	error	Cutoffs	Step cutoff 26 is at least as restrictive as 25. The earlier display was reversed.	lab/dyadic_regularity/Cutoffs.lean	Retain both historical proofs.	fixed	proof-checked

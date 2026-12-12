@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
+
 - **Angle 22 · Adjacent coefficients (December 2026).** The [paper](lab/adjacent_coefficients/Bulk.pdf) gives a two-sided estimate for consecutive sizes and strict log-concavity at large strides for every fixed progression length on a set of logarithmic density one. [Lean checks](lab/adjacent_coefficients/README.md) cover the finite lower bound for triples, two upper estimates and the separated-stride implication. General asymptotic statements are paper-only. Universal unimodality, infinitely many unit-stride failures and Erdős #142 remain open.
 
 - **Item 26 · sharp avoidance (11 December 2026, proof-checked).** The [finite theorem](lab/entropy_stability/sharp-avoidance.pdf) gives an optimal correction per vertex deletion and all equality cases. [Lean 4](lab/entropy_stability/SharpAvoidance.lean) proves the result at every rational sampling probability strictly between zero and one, including the progression family attaining equality for all lengths k ≥ 3.

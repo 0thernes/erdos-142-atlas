@@ -12,6 +12,10 @@ The modulus-five Heisenberg example leads to a problem about affine lines. A 201
 
 **Angle 21 · Five-term progressions in the Heisenberg group · 11 December 2026.** The maximum is **70** in both H₅ and affine three-space over 𝔽₅. The [paper](lab/h5_five/paper.pdf) rules out 54-point line blockers by a plane count and two exhaustive searches. [Code, Lean checks and results](lab/h5_five/README.md) distinguish the computer-assisted upper bound from the kernel-checked witness and incidence arithmetic. This finite result leaves Erdős #142 open.
 
+## Density across scales · 12 December 2026
+
+**Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
+
 ## Behrend 4c update · 11 December 2026
 
 [Six-stage comparison and replay](lab/behrend_4c/README.md) · [Manuscript](lab/behrend_4c/paper.pdf) · [Transfer assumptions for Paper 15](lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md)

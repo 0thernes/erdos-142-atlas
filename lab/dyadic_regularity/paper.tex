@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,65,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Dyadic oscillation and simultaneous regularity of progression-free sets},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title[Oscillation of progression-free densities]{Dyadic oscillation and simultaneous regularity\\ of progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{Independent Researcher, Spokane, Washington.
+ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+\href{https://github.com/0thernes}{GitHub 0thernes}.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25, 11B30. Secondary 05D05, 68V15}
+\keywords{Arithmetic progressions, extremal sets, maximal inequality, Lean~4}
+\begin{document}
+\begin{abstract}
+For fixed $k\ge3$ let $\delta(n)=r_k(n)/n$ be the maximum density
+of a subset of an interval of length $n$ with no nonconstant
+$k$-term arithmetic progression. We compare the sum of the relative
+oscillations over consecutive dyadic shells with the loss $\Delta$
+in log density between their outer endpoints. The sum lies between
+$\Delta$ and $16+48\Delta$. A one-sided maximal inequality gives
+simultaneous bounds on $\delta(t)/\delta(n)$ for every $t\le n$
+outside one exceptional set of shells. This controls the total
+variation of the masses of arithmetic segments in partitions of
+growing size. We also determine the exact scalar extremum for
+sequences of losses subject to block bounds and varying bounds
+on their decreases. Lean 4 proofs accompany the finite estimates
+and the scalar extremum. The asymptotic formula for $r_k(n)$
+remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Erd\H{o}s problem \#142 asks for an asymptotic formula for $r_k(n)$
+\cite{bloom}. One obstacle is that the easy comparison of an interval
+with its two halves says little about arbitrary intermediate lengths.
+Equal pieces can leave a remainder.
+Here we account for that remainder at successively smaller scales.
+The cost at each scale is a nonnegative integer, the number of points
+lost when two optimal halves are replaced by an optimal whole.
+
+Theorem~\ref{thm:shell-oscillation} bounds the resulting oscillation.
+Theorem~\ref{thm:ap-discrepancy} gives a first moment bound on the
+discrepancy of near extremizers for every fixed bound on the step.
+On $H$ consecutive shells the contribution beyond the size deficit
+is $O_{k,q}(H^{1/\lceil\log_2 k\rceil})$. This removes the logarithmic
+factor in the single-scale discrepancy estimate of \cite{atlas}
+and permits every interval length in the shell. The separate
+padding estimate for bounded differences in that work still has
+its original loss.
+
+The no-carry product and the averaging of density changes over moving
+windows appear in Pollard and OpenAI Codex \cite{pollard}.
+Morris, Ortega and Ru\'e \cite[Lemma~4.2]{mor} use a comparison
+on a subsequence in a more general counting problem.
+Here, Theorem~\ref{thm:power} controls all shorter lengths with
+the same exceptional set and quantifies the dependence on their
+ratio to the original length. For example, suppose $k\ge5$,
+$H\le j<2H$ and $2^j\le n\le 2^{j+1}$. Except on $o(H)$ shells,
+the density ratio is $1+o(1)$ uniformly for integers
+$n\exp(-\sqrt{\log n})\le t\le n$. Indeed the power in the
+construction bound is then at most $1/3$, so one may take
+$s=H^{-7/12}$ in Theorem~\ref{thm:power}. This comparison alone
+does not establish an enumeration theorem.
+
+\input{dyadic}
+\input{Product}
+\input{scale}
+\input{curvature}
+
+\section{A correction on forbidden differences}
+For completeness, the earlier five-term bracket in the Atlas
+\cite{cutoff} should read
+\[
+ 5/9\le\beta_5(26)\le\beta_5(25)\le3/5.
+\]
+Every set avoiding steps through $26$ avoids steps through $25$,
+so the maxima are ordered in this direction at every finite length.
+Taking limiting densities preserves that order.
+The end bounds come from the cited computation and construction.
+The historical display reversed the two middle entries.
+The later upper bound $11/19$ in the companion study \cite{dflow}
+is stronger. Neither numerical computation enters our proofs.
+
+\section{Formal proof and Lean 4 verification architecture}
+All formal modules use Lean 4.35.0 with a pinned Mathlib revision.
+The formal maximum in \texttt{Dyadic.lean} is taken over indicators
+on the natural numbers. An initial segment of any such indicator
+is a finite free set. Conversely every finite free set extends by
+zero, so this convention gives the usual maximum.
+
+\begin{itemize}
+\item \texttt{Budget} and \texttt{Binary} prove the recurrence,
+two-sided additive estimate and relative bound using natural
+counts coerced to real numbers. \texttt{ShellSum} proves
+\texttt{oscillation\_sum} and \texttt{ap\_discrepancy}.
+\item \texttt{Product} verifies the no-carry construction and its
+logarithmic consequence. \texttt{Maximal} proves
+Lemma~\ref{lem:queue} including the initial balance.
+\texttt{Power} proves the comparison on good shells.
+In \texttt{Uniform}, the joint statement \texttt{Shell.all\_lengths}
+gives exceptional offsets in each block. They are obtained by
+restricting the same recursively defined set to that block.
+The log formulation avoids taking real powers at zero.
+\item \texttt{Entropy} proves \eqref{eq:entropy} for finite families
+of segments. The interpretation as total variation, the entropy
+estimate by concavity and the asymptotic corollaries use written
+arguments. O'Bryant's estimate is external.
+\item \texttt{Curvature} establishes the sharp scalar result for real sequences
+and the finite implication for increments of a given function.
+The limiting density construction, optimization over real lengths
+and transfer to bounded differences are written arguments.
+\texttt{Cutoffs} checks the direction of the finite inclusion
+in the correction above.
+\end{itemize}
+The replay script checks the dependency lists against
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Independent finite tests enumerate subsets through length $16$ for
+$k=3,4,5$ and include synthetic tests of the maximal and curvature
+estimates. The tests do not enter the universal proofs.
+
+\section*{Acknowledgments and status}
+This work builds on the collaborative Erd\H{o}s \#142 Atlas and
+Frontier Dossier. ChatGPT and Codex agents assisted with research,
+proof development, checking, software and drafting. The project archive is indexed by the
+\href{https://doi.org/10.5281/zenodo.24851291}{Dossier concept DOI}.
+The exact theorem source \texttt{Uniform.lean} has intrinsic identifier
+\texttt{swh:1:cnt:2dab4efeda4e96af9b5737889c14805c3106c86b}. This content
+identifier is independent of archive ingestion. This is an
+AI-assisted research preprint. Independent review and questions of
+priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom (ed.), \emph{Erd\H{o}s Problems, problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{atlas} Erd\H{o}s \#142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/330c4ca/SCALE_COMPARISON.md}{\emph{Comparing bounded differences with the unrestricted extremum}},
+research note, 2026.
+\bibitem{mor} P. Morris, M. Ortega and J. Ru\'e,
+\emph{Counting subsets of integers free of arithmetic configurations},
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746}, 2026.
+\bibitem{obryant} K. O'Bryant, \emph{Sets of integers that do not contain
+long arithmetic progressions}, Electron. J. Combin. \textbf{18}
+(2011), no. 1, Paper 59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}, Corollary 1.
+\bibitem{pollard} Pollard and OpenAI Codex,
+\href{https://open-author-production.up.railway.app/files/a4fba6ae-5124-488d-923f-8a196f86215b.pdf}{\emph{Manuscript on counting progression-free sets}},
+November 27, 2026, pp. 2--3.
+\bibitem{raff} P. Raff and D. Zeilberger,
+\emph{Finite analogs of Szemer\'edi's theorem},
+\href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831}, 2009.
+\bibitem{cutoff} Erd\H{o}s \#142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/330c4ca/lab/cutoff5-25/README.md}{\emph{Tightened five-term cutoff bracket at $D=25,26$}},
+historical version, 2026.
+\bibitem{dflow} Erd\H{o}s \#142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/330c4ca/lab/dflow17/k5}{\emph{Five-term difference bounds}},
+computation and proof notes, 2026.
+\end{thebibliography}
+\end{document}

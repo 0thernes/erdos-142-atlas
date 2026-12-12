@@ -1,0 +1,135 @@
+\section{Simultaneous comparison with all shorter lengths}
+Let $H\ge1$ and set
+\[
+ C_H=16+48\bigl(\log 2+F(H-1)\bigr).
+\]
+This quantity uses one finite extremal number, regardless of where we
+start. We use the following maximal inequality to make a single
+selection of scales. Its proof includes the part of a backward window
+that precedes the block being counted.
+
+\begin{lemma}\label{lem:queue}
+Let $x_j\ge0$ for $j\ge0$, with $\sum_{i=0}^{H-1}x_{a+i}\le C$
+for every $a\ge0$. For $\lambda>0$ put
+$D_0=0$ and $D_{j+1}=\max(0,D_j+x_j-\lambda)$.
+Every block of $H$ successive indices contains at most $2C/\lambda$
+indices $j$ with $D_{j+1}>0$. At every other index,
+\[
+ \sum_{\ell=i}^{j}x_\ell\le (j+1-i)\lambda
+ \qquad(0\le i\le j).
+\]
+\end{lemma}
+\begin{proof}
+Iteration gives $D_{j+1}\ge D_i+\sum_{\ell=i}^j(x_\ell-\lambda)$,
+which proves the last assertion. If $C>H\lambda$ the count is
+immediate. Otherwise $D_a\le C$ for all $a$. For $a<H$ use the total
+of the first $H$ terms. Thereafter use induction with the bound
+\[
+ D_{a+H}\le \sum_{i=0}^{H-1}x_{a+i}+(D_a-H\lambda)_+.
+\]
+Indeed, if the recursion reaches zero during that block the remaining
+terms contribute at most their sum, and otherwise the increments add
+exactly. Finally
+$\lambda\mathbf 1_{\{D_{j+1}>0\}}+D_{j+1}\le D_j+x_j$.
+Summing over the block starting at $a$ bounds the count times
+$\lambda$ by $D_a+C\le2C$.
+\end{proof}
+
+\begin{theorem}[All shorter intervals and all arithmetic segments]\label{thm:power}
+For every $s>0$ there is a single set of exceptional indices
+$\mathcal B_s\subseteq\mathbb N_0$ satisfying
+\[
+ \#\bigl(\mathcal B_s\cap[J,J+H)\bigr)
+ \le \frac{2C_H}{s\log 2}
+ \qquad(J\ge0,\ H\ge1).
+\]
+Whenever $j\notin\mathcal B_s$, $2^j\le n\le 2^{j+1}$ and
+$1\le t\le n$, we have
+\begin{equation}\label{eq:power}
+ \left(\frac{t}{4n}\right)^s
+ \le \frac{\delta(t)}{\delta(n)}
+ \le \left(\frac{4n}{t}\right)^s.
+\end{equation}
+In particular, for any free set $X$ of nonnegative integers
+and any arithmetic segment $P$ of $t$ terms with positive step,
+\[
+ \frac{|X\cap P|}{r_k(n)}
+ \le 4^s\left(\frac{t}{n}\right)^{1-s}.
+\]
+\end{theorem}
+\begin{proof}
+Use $x_j=8E(j+1)$, $\lambda=s\log 2$ and
+$\mathcal B_s=\{j:D_{j+1}>0\}$ in Lemma~\ref{lem:queue}.
+Theorem~\ref{thm:shell-oscillation} and the product inequality
+give the budget $C_H$ for every starting index. On the $j$th shell
+the absolute difference of any two log densities is at most $x_j$,
+by applying $\log v\le v-1$ to the larger ratio.
+Choose $i\le j$ with $2^i\le t\le 2^{i+1}$.
+The endpoints of consecutive shells coincide. Chaining at those
+endpoints on the way from $t$ to $n$ yields
+\[
+ \left|\log\delta(t)-\log\delta(n)\right|
+ \le \sum_{\ell=i}^j x_\ell\le (j+1-i)s\log 2
+ \le s\log(4n/t).
+\]
+This proves \eqref{eq:power}. The indices of the occupied terms of
+$P$ form a free subset of $[0,t)$, giving the second assertion.
+\end{proof}
+
+\subsection{Partitions and entropy}
+Fix a good shell, $0<s<1$, and an integer $n$ in that shell.
+Take any finite family of nonempty arithmetic segments $P_i$ of
+lengths $t_i\le n$ and a free set $X$. Define
+$p_i=|X\cap P_i|/r_k(n)$ and $u_i=t_i/n$.
+The following inequality holds even for overlapping segments.
+We use the convention $0\log 0=0$.
+\begin{equation}\label{eq:entropy}
+ (1-s)\sum_i(p_i-u_i)_+
+ \le s\sum_i p_i\log(4/p_i).
+\end{equation}
+Indeed $0\le p_i\le1$. For $p_i>u_i$,
+Theorem~\ref{thm:power} gives
+$(1-s)\log(p_i/u_i)\le s\log(4/p_i)$, while
+$p_i-u_i\le p_i\log(p_i/u_i)$. Multiply and sum, using
+nonnegativity on the right for all other indices.
+
+For an extremizer in $[0,n)$ and a partition of that interval
+into $q$ arithmetic segments, $p$ and $u$ are probability vectors.
+Their total variation distance therefore satisfies
+\[
+ \|p-u\|_{\rm TV}\le\frac{s}{1-s}
+ \bigl(\log 4+\mathcal H(p)\bigr)
+ \le\frac{s}{1-s}\log(4q),
+ \qquad \mathcal H(p)=-\sum_i p_i\log p_i.
+\]
+The last inequality follows from concavity of the logarithm applied
+to $1/p_i$ with weights $p_i$ on the positive entries.
+For $X$ of size at least $(1-\zeta)r_k(n)$, $0\le\zeta<1$,
+normalize $p$ by $w=\sum_i p_i$. This changes the sum of the
+positive excesses by at most $1-w\le\zeta$.
+Also $\sum_i p_i\log(4/p_i)\le w\log(4q/w)\le\log(4q)$
+since the latter function of $w$ is increasing on $(0,1]$.
+Thus one can add $\zeta$ to the displayed bound for this normalization.
+
+\subsection{Growing families of tests}
+Write $\alpha=1/\lceil\log_2 k\rceil$. The Behrend--Rankin
+lower bound in the form of O'Bryant \cite{obryant} implies
+$F(h)\ll_k (1+h)^\alpha$. Hence $C_H\ll_k H^\alpha$.
+In particular, if $\log(4q_H)=o(H^{1-\alpha})$, put
+\[
+ s_H=\bigl(H^{1-\alpha}\log(4q_H)\bigr)^{-1/2}.
+\]
+In every block of $H$ shells, the proportion of exceptional shells
+and the total variation bound on all other shells are both
+$O_k((H^{\alpha-1}\log(4q_H))^{1/2})$ as $H$ tends to infinity.
+This conclusion holds simultaneously for every partition into at most
+$q_H$ arithmetic segments, including every residue partition up to that
+modulus. There is no union bound over partitions.
+It also holds for near extremizers with the extra $\zeta$ in the
+total variation estimate.
+
+To see the logical limit of a counting estimate, observe that
+$\{2^m:m\ge0\}$ meets every block of $H$ indices in $O(\log(2H))$
+places, since the gaps double. Even this smaller allowance would be
+consistent with infinitely many exceptional shells. Pointwise slow
+variation at every length remains open.

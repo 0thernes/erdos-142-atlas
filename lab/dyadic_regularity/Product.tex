@@ -1,0 +1,29 @@
+\subsection{Uniform control over the starting scale}
+For every pair of positive integers $n,m$,
+\[
+ r_k(2mn)\ \ge\ r_k(n)r_k(m).
+\]
+To see this, choose extremizers $X\subset[0,n)$ and $Y\subset[0,m)$ and
+take all integers $2mx+y$ with $x\in X$ and $y\in Y$. The representation
+is unique by division with remainder. If $z_j=2mx_j+y_j$ for $0\le j<k$
+formed an increasing arithmetic progression, then
+$z_{j+1}+z_0=z_j+z_1$ for every $j<k-1$. Both sums of low digits are
+less than $2m$. Taking quotients by $2m$ gives
+$x_{j+1}+x_0=x_j+x_1$. Thus $x_j=x_0+j(x_1-x_0)$, with $x_1\ge x_0$
+by monotonicity of the quotient. A positive difference contradicts
+the choice of $X$. A zero difference leaves an increasing progression
+in $Y$, also impossible.
+
+With $n=2^J$ and $m=2^{H-1}$, for $J\ge0$ and $H\ge1$ this gives
+\[
+ A_{J+H}\ge A_J A_{H-1},
+ \qquad
+ F(J+H)-F(J)\le \log 2+F(H-1).
+\]
+Indeed, the logarithm of the product contributes
+$\log A_J+\log A_{H-1}$, leaving one extra factor of two in the
+interval length. Consequently the bound
+\[
+ \sum_{i=0}^{H-1} E(J+i)\le 4+6\bigl(\log 2+F(H-1)\bigr)
+\]
+depends only on the number of scales in the window.

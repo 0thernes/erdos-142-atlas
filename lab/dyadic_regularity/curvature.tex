@@ -1,0 +1,97 @@
+\section{The sharp scalar bound from three successive scales}
+
+A large loss at one scale need not persist. The issue is how quickly it
+can decrease if every block has a limited total loss. We determine the
+strongest possible conclusion of these constraints, including when the
+permitted decrease varies with the scale. This extends the finite
+triangular estimate in the
+\href{https://github.com/0thernes/erdos-142-atlas/blob/330c4ca/lab/angle28/Doubling.tex}{Atlas study of doubling}.
+
+\begin{theorem}[Exact scalar envelope]
+Let $U(0),U(1),\ldots$ be nonnegative and nondecreasing, and let
+$e_i\ge 0$ for all $i\ge0$. Consider all sequences $d_i\ge0$ satisfying
+\[
+ d_i-d_{i+1}\le e_i,\qquad
+ \sum_{i=0}^{h-1} d_{j+i}\le U(h)\quad(j,h\ge0).
+\]
+Put $P_i=\sum_{\ell<i}e_\ell$ and
+\[
+ M=\inf_{h\ge1}\frac{U(h)+\sum_{i<h}P_i}{h}.
+\]
+The set of possible $d_0$ is exactly $[0,M]$. For any such $x$,
+the pointwise smallest sequence with $d_0=x$ is $d_i=(x-P_i)_+$.
+For constant $e_i=\varepsilon$ the maximum is
+\[
+ M=\inf_{h\ge1}\left(\frac{U(h)}h+\frac{h-1}{2}\varepsilon\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Iteration gives $d_i\ge d_0-P_i$. Summing for $0\le i<h$ yields
+$h d_0\le U(h)+\sum_{i<h}P_i$. This single inequality requires only the
+budget at $j=0$ and the first $h-1$ bounds on the decreases.
+Conversely fix $0\le x\le M$. The sequence $(x-P_i)_+$ starts at $x$,
+is nonincreasing and loses at most $e_i$ from $i$ to $i+1$.
+No block of length $h$ has a larger sum than the initial block.
+If precisely $t>0$ terms in that block are positive, they form a prefix
+and the sum is
+\[
+ t x-\sum_{i<t}P_i\le U(t)\le U(h).
+\]
+The case $t=0$ follows from nonnegativity of $U$. The iterated lower
+bound proves pointwise minimality. For constant caps,
+$\sum_{i<h}P_i=\varepsilon h(h-1)/2$.
+\end{proof}
+
+\subsection{Application to interval and bounded-difference densities}
+For a starting index $J\ge0$ take $G_i=F(J+i)$. Alternatively, take
+$G_i=-\log\beta_k(2^iD)$ for any integer $D\ge1$, where $\beta_k(D)$
+is the limiting maximum density when only differences $1,\ldots,D$ are
+forbidden \cite{raff}. The latter limit exists by subadditivity of the finite
+maxima and is positive by selecting multiples of $D+1$. In both cases
+$d_i=G_{i+1}-G_i$ is nonnegative and the admissible budget is
+\[
+ U(0)=0,\qquad U(h)=\log 2+F(h-1)\quad(h\ge1).
+\]
+For the interval case this follows from the product bound. For the
+second case we recall the
+\href{https://github.com/0thernes/erdos-142-atlas/blob/330c4ca/lab/exceptional_cutoffs/cutoffs.tex}{cyclic lift}.
+Write $m=2^h$ and choose an unrestricted extremizer
+$Y\subset[0,m/2)$. Given a set $X\subset[0,n)$ avoiding differences
+through $T$, the set $mX+Y$ avoids differences through $mT$. Indeed,
+successive second differences of the low digits of any progression
+would be multiples of $m$ of magnitude strictly less than $m$.
+The digits would therefore form an integer progression, constant by
+the choice of $Y$ (reverse the order if needed). The high digits would
+then give a forbidden progression in $X$. Taking maxima and passing
+to the limit yields
+\[
+ \beta_k(mT)\ge \frac{r_k(m/2)}{m}\,\beta_k(T).
+\]
+Taking $T=2^jD$ gives the required budget at every starting position.
+
+With $e_i$ bounding $2G_{i+1}-G_i-G_{i+2}$, the theorem bounds the
+first loss from any such profile. For example, if $e_i\le\varepsilon$
+and $U(h)\le A h^\alpha$ with $A>0$ and $0<\alpha<1$, set
+\[
+ y=\left(\frac{2A(1-\alpha)}{\varepsilon}\right)^{1/(2-\alpha)}
+ \quad(\varepsilon>0).
+\]
+Taking $h=\lceil y\rceil$ gives
+\[
+ d_0\le A y^{\alpha-1}+\tfrac12\varepsilon y
+      =(2-\alpha)A y^{\alpha-1}.
+\]
+Thus the exponent of $\varepsilon$ is $(1-\alpha)/(2-\alpha)$.
+The Rankin estimate permits $\alpha=1/\lceil\log_2 k\rceil$ here.
+For $\varepsilon=0$, sending $h$ to infinity forces $d_0=0$.
+
+For the scalar budget $U(h)=Ah^\alpha$ itself, the derivative of
+$A u^{\alpha-1}+\varepsilon u/2$ vanishes at its global minimum $y$ on
+$u>0$. Restricting $u$ to positive integers and subtracting
+$\varepsilon/2$ shows that the exact maximum lies within
+$\varepsilon/2$ of the displayed upper bound. Hence even its leading
+constant as $\varepsilon\downarrow0$ is sharp for that scalar model.
+The extremizing sequence is an abstract sequence of losses. Realizing
+it by progression-free sets, or proving sufficiently small curvature
+at every large scale, remains a separate question.
