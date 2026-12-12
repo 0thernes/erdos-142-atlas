@@ -1666,7 +1666,10 @@ add("AX07", "problem", "Uncanny Valley", "Round-2 Sherali-Adams (all rows of deg
 add("AX08", "gap", "Meta", "Lean fence audit (scripts/lean_sorry_fence_audit.py): 33 Lean files; 22 in the proved tier with 193 theorems and 0 sorries; 7 fenced open/draft files with 22 sorries; 0 axioms, 0 admits, 0 native_decide; 0 violations. Every sorry is now inside a named fence, and the proved tier is sorry-free.", "scripts/lean_sorry_fence_audit.py (runtime output 2026-12-01); lean/ tree", "keep the fence list in CI; finish or retire the 7 drafts", "fixed", "verified")
 add("NOV01", "issue", "Meta", "Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A262347 while A262347 reaches 140); fixed in the generator. Neon C17/C18 are priority-language flags against RZ 2009 and Csajbok-Nagy (E01/E05), left visible in the seat file. The gate exits 1 under --strict, as intended.", "docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01)", "add the gate to CI; fix the GA16 allow-window false positive", "open", "verified")
 
-add("AX09", "gap", "Unknown", "Conditional on Raghavan's 1/6 upper bound, the ratio separation has positive upper density: for every epsilon>0 there is a fixed j in {3..64} with upper density of {N: r_j(N)/r_{j+1}(N) <= epsilon} at least 1/62. With Kelley-Meka 1/12 the bound is 1/4094 and j<=4096; with Bloom-Sisask 1/9 it is 1/510 and j<=512. The argument is pigeonhole on the product r3/r_m; it gives neither a full limit nor a named j.", "neon4-dossier/notes/RATIO_SEPARATION_NOTE.md; lab/RATIO_NOTE.md; Raghavan arXiv 2603.27045", "identify j along a subsequence; ask Bloom/Raghavan about priority", "open", "derived")
+add("AX09", "gap", "Unknown",
+    "Conditional on Raghavan's preprint (v3, Theorem 1.4), one fixed j in 3..64 and d>0 give r_j(N)/r_{j+1}(N) <= exp(-d (log N / log log N)^(1/6)) on a set of upper natural and upper logarithmic density one. With the Bloom-Sisask 1/9 preprint the analogous rate is exp(-d (log N)^(1/9)) for some j in 3..512. These strengthen the respective pigeonhole bounds 1/62 and 1/510. ASTRATIO gives the published-input range.",
+    "lab/adjacent_windows/README.md; lab/adjacent_windows/paper.tex; neon4-dossier/notes/RATIO_SEPARATION_NOTE.md; lab/RATIO_NOTE.md; Raghavan arXiv:2603.27045v3; Bloom-Sisask arXiv:2309.02353",
+    "Identify an explicit index, prove the full limit or obtain the smaller range from published inputs. Worldwide priority remains unverified.", "open", "derived")
 add("AX10", "issue", "Unknown", "Raw De Bruijn memory wall at D=27: |V|=I3(54)=2,353,123,228 and |E|=I3(55)=3,183,508,708, so a dense CSR plus Bellman-Ford needs about 50.38 GB (46.92 GiB) and a hash-indexed Rust solver about 88 GB, not the 16-30 GB originally estimated. The 8 GB and 4 GB allocation failures are expected. Exact beta_3(27)=2/7 was then proved by the strict-prefix theorem, not by the memory-heavy solver.", "neon4-dossier/notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md; lab/out/beta3_D27_attempts.md; lab/astra_cyclic27/README.md", "use the estimate for a raw D=28+ run; the strict-prefix method bypasses it and reaches D=51 (AX11)", "fixed", "derived")
 
 add("AX11", "problem", "Weird", "The strict-prefix method extends the exact cutoff ladder: beta_3(28)=8/29; beta_3(29..36)=10/37; beta_3(37)=beta_3(38)=10/39; and beta_3(39..51)=3/13 exactly. The cutoff-39 certificate gives 13 f_39(n) <= 3n + 85 (11,481,450 histories; 11,503,082 verified inequalities), and the period-52 word attains 3/13. D=52 is the first unresolved cutoff. The method bypasses the raw De Bruijn memory wall (AX10). Priority is unverified.", "lab/astra_prefix_density/check.py --verify (Python); lab/astra_prefix_crosscheck/check.cpp (C++); lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/cutoff39.tsv", "close D=52; push to D=53+; independent replay", "open", "computer-assisted")
@@ -1891,8 +1894,8 @@ add("AST422R", "gap", "Meta",
     "lab/cutoff22-23-55/lean-replay.json; lab/cutoff22-23-55/Cutoff22Replay.lean; lean/Cutoff22Induction.lean",
     "A kernel evaluation of the complete external blob, or a refinement proof for the binary reader, remains open.", "fixed", "computer-assisted")
 add("ASTRATIO", "problem", "N-flow",
-    "The published Kelley-Meka and O'Bryant estimates imply that one fixed j between 3 and 4096 has r_j(N)/r_{j+1}(N) <= exp(-d (log N)^(1/12)) on a set of upper asymptotic density at least 1/4094, for some d>0.",
-    "lab/fixed_index_density/README.md; grok-dossier/lean-ci/proofs/GrokFixedIndex.lean; arXiv:2302.05537; O'Bryant 2011",
+    "Published Kelley-Meka and O'Bryant estimates imply that one fixed j in 3..4096 and d>0 give r_j(N)/r_{j+1}(N) <= exp(-d (log N)^(1/12)) on a set of upper natural and upper logarithmic density one. The defect argument strengthens the earlier upper asymptotic density bound 1/4094. The analytic deduction is on paper. The machine-checked result is a separate integer window transfer under endpoint hypotheses.",
+    "lab/adjacent_windows/README.md; lab/adjacent_windows/paper.tex; lab/adjacent_windows/Windows.lean (AdjacentWindows.power_windows, AdjacentWindows.fixed_window); lab/fixed_index_density/README.md; grok-dossier/lean-ci/proofs/GrokFixedIndex.lean; arXiv:2302.05537; O'Bryant 2011",
     "The fixed-index full limit and identification of the index remain open. Worldwide priority: unverified.", "accepted", "derived")
 
 add("ASTPAPER", "bug", "Meta",
@@ -2932,6 +2935,11 @@ add("SAT20F3", "problem", "Opposite",
     "The entropy proof gives N+m ≤ 2 m^(23/12) for k ≥ 4, N+2m ≤ 2 m^(7/4)+m^(19/10) for k = 5 and N+2m ≤ 3 m^(7/4) for k ≥ 6.",
     "lab/saturation_powers/Saturation.tex, Theorem 1.",
     "Formalize the smaller constants.", "open", "paper-only")
+
+add("P8R28", "gap", "Unknown",
+    "The rounded square-root ramp model has the full interval of log doubling losses from zero to log(2)/100. Vanishing loss is equivalent to a one-sided three-scale condition under upper doubling and uniform block growth.",
+    "lab/angle28/Dips.lean; lab/angle28/RampCriterion.lean; lab/angle28/axioms.txt",
+    "Test the local condition on actual extremizers.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

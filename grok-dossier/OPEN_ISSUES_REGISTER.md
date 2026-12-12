@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 804 | 403 | — | 400 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 805 | 404 | — | 400 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -23,7 +23,7 @@ The research register counts historical observations about mathematics, software
 | Finding status | Rows | Interpretation |
 |---|---:|---|
 | open | 400 | The recorded question or action is outstanding in its source row. |
-| fixed | 311 | The row records a repair or a resolved defect. |
+| fixed | 312 | The row records a repair or a resolved defect. |
 | accepted | 76 | The observation or result is retained under its stated evidence label. |
 | refuted | 16 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
@@ -221,7 +221,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | AX04 | gap | computer-assisted | open | Degree-four (order-two) Boolean moment upper bounds (Astra astra_lasserre2): N=17 upper 40007124496144471/5000000000000000 = 8.0014249 (per site 0.470672) against exact r3(17)=8; N=19 upper 41311698349313621/5000000000000000 = 8.2623397 (p… | lab/astra_lasserre2/block.json and block19.json; lab/astra_lasserre2/check.py (runtime replay 2026-12-01) | tile the 19-site block into a global bound; test the 1/2 barrier |
 | AX05 | conflict | computer-assisted | open | The two golden-ratio predicates in the dump (object 19) define distinct hypergraphs: the floor-offset model forbids (1,3,4) and allows (1,3,6), while the tolerance-one model does the opposite; they first differ at N=4 (floor-offset optimum… | lab/astra_transcript_models/README.md; golden_ratio.tsv; check.py (runtime replay 2026-12-01) | state which predicate the dump intends; study both asymptotics |
 | AX07 | problem | computer-assisted | open | Round-2 Sherali-Adams (all rows of degree <=2 on the 3-AP hypergraph) is the first linear relaxation to break the 1/2 density barrier: at N=16 the exact integer certificate gives SA_R2(16) <= 8000009/1000000 = 8.000009 (per site 0.50000056… | neon4-dossier/lab/results/sa_round2_cert_N16.json; N17.json; N18.json; N19.json; neon4-dossier/lab/verify_sa_round2_certs.py --require-belo… | compute SA_R2 for N=20..30; the limit and the 5-tier hierarchy are AX12 |
-| AX09 | gap | derived | open | Conditional on Raghavan's 1/6 upper bound, the ratio separation has positive upper density: for every epsilon>0 there is a fixed j in {3..64} with upper density of {N: r_j(N)/r_{j+1}(N) <= epsilon} at least 1/62. With Kelley-Meka 1/12 the… | neon4-dossier/notes/RATIO_SEPARATION_NOTE.md; lab/RATIO_NOTE.md; Raghavan arXiv 2603.27045 | identify j along a subsequence; ask Bloom/Raghavan about priority |
+| AX09 | gap | derived | open | Conditional on Raghavan's preprint (v3, Theorem 1.4), one fixed j in 3..64 and d>0 give r_j(N)/r_{j+1}(N) <= exp(-d (log N / log log N)^(1/6)) on a set of upper natural and upper logarithmic density one. With the Bloom-Sisask 1/9 preprint… | lab/adjacent_windows/README.md; lab/adjacent_windows/paper.tex; neon4-dossier/notes/RATIO_SEPARATION_NOTE.md; lab/RATIO_NOTE.md; Raghavan a… | Identify an explicit index, prove the full limit or obtain the smaller range from published inputs. Worldwide priority remains unverified. |
 | AX11 | problem | computer-assisted | open | The strict-prefix method extends the exact cutoff ladder: beta_3(28)=8/29; beta_3(29..36)=10/37; beta_3(37)=beta_3(38)=10/39; and beta_3(39..51)=3/13 exactly. The cutoff-39 certificate gives 13 f_39(n) <= 3n + 85 (11,481,450 histories; 11,… | lab/astra_prefix_density/check.py --verify (Python); lab/astra_prefix_crosscheck/check.cpp (C++); lab/astra_prefix_crosscheck/cutoff39.md;… | close D=52; push to D=53+; independent replay |
 | AX12 | problem | derived | open | The round-2 Sherali-Adams bound transfers to the limit: subadditivity plus Fekete gives lim SA_R2(N)/N = inf_n SA_R2(n)/n <= 22829073/47500000 = 0.4806121 < 1/2, and the 19-block saving makes SA_R2(N) < N/2 for every N>=57. The distinct Bo… | neon4-dossier/notes/SA_ROUND2_HALF_BARRIER_BREAK.md; neon4-dossier/lab/verify_sa_round2_certs.py; lab/astra_lasserre2 | locate the exact all-N SA_R2 threshold; compare with SoS4 at N=20+ |
 | AX13 | blindspot | computer-assisted | open | The log-concavity failure of the 3-AP-free independence polynomial recurs at the next crystalline jump: at N=63 (r3 jumps 19->20), c_{r-2}=33,485, c_{r-1}=162, c_r=2, ratio 0.3919; N=64 ratio 0.4799; N=65 ratio 0.7323; N=66 passes. The fai… | neon4-dossier/tsotchke-bridge/tail_logconcavity_probe.cpp; neon4-dossier/tsotchke-bridge/results/tail_logconcavity_58_66.csv; neon4-dossier… | independent replay of N=61..65; test unimodality |
