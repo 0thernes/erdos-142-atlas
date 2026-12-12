@@ -1,0 +1,374 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\den}{F_k}
+\newcommand{\R}{r_k}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title[Uniformity for growing progression length]{Uniform distribution of extremal sets across\\arithmetic progressions as the forbidden length grows}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://github.com/0thernes}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Independent Researcher, Spokane, Washington. GitHub \href{https://github.com/0thernes}{0thernes}.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25. Secondary 11B75, 05D05, 68V15}
+\keywords{Szemer\'edi's theorem, extremal sets, arithmetic progressions, total variation, Lean 4}
+\begin{document}
+\begin{abstract}
+Partition an interval of $n$ integers into $h$ arithmetic progressions and
+take any maximum subset avoiding nonconstant $k$-term progressions.
+For a prime $p\le k$ and $h\le p^s$, the total variation between the
+cell distributions of the extremizer and the interval is at most $(s+2)/p$.
+There are no exceptional values of $n$. For $2\le H=o(\sqrt{k})$
+the largest possible distance over partitions into at most $H$ cells
+is asymptotic to $1/k$.
+The underlying density comparison also shows that a fixed relative density
+loss requires separation exponential in $k\log k$ between the two lengths,
+uniformly in the starting length. We prove the finite inequalities and a
+two-cell lower example in Lean 4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $\R(n)$ for the largest size of a subset of $[0,n)$ with no
+nonconstant $k$-term arithmetic progression and $\den(n)=\R(n)/n$ for
+$n>0$. Erd\H{o}s problem 142 \cite{EP} asks for an asymptotic formula
+for $\R(n)$ with $k\ge3$ fixed. Here we vary $k$. Our bounds on relative
+changes remain uniform even when the initial density is very small
+and the initial length is arbitrarily large.
+
+For each partition $\mathcal P=(P_1,\ldots,P_h)$ into nonempty arithmetic
+progressions, define the two probability vectors
+\[
+ u_i=\frac{|P_i|}{n},\qquad w_i=\frac{|A\cap P_i|}{\R(n)},
+\]
+where $A$ is any extremizer. A singleton is permitted as a cell.
+We allow different positive steps for different cells.
+
+\begin{theorem}\label{tv}
+For all $k\ge3$, all $n\ge1$, all primes $p\le k$ and all integers
+$s\ge0$ with $h\le p^s$,
+\begin{equation}\label{main}
+ \TV(w,u)=\frac12\sum_{i=1}^h|w_i-u_i|\le\frac{s+2}{p}.
+\end{equation}
+For every $k\ge3$ there is a two-cell example with $\TV(w,u)=1/k$.
+\end{theorem}
+
+The conclusion concerns the worst partition of each extremizer at each
+length. A related project paper \cite{P} controls a quadratic
+concentration statistic averaged over translated ranges of scales for fixed
+$k$. Total variation and the quadratic statistic weigh small cells
+differently. Our proof uses a prime digit construction as in the
+parallel work on uniform dilation \cite{D}. Its main use here is to
+compare a cell and the ambient interval without an assumption on their
+relative lengths.
+
+\begin{theorem}\label{scale}
+Let $p\le k$ be prime. For $m,n\ge1$ and $s\ge0$ integral, if
+$m\le p^s n$, then
+\begin{equation}\label{window}
+ \frac{\den(m)}{\den(n)}
+ \ \ge\ \frac{(1-1/p)^{s+1}}{1+1/p}.
+\end{equation}
+In particular if $a,b$ are positive integers with
+$b p^s(p+1)<a(p-1)^{s+1}$, then
+$\den(m)\le(b/a)\den(n)$ implies $m>p^s n$.
+\end{theorem}
+
+\section{Preliminaries and the finite comparison}
+In what follows $f=\R$. By restriction and translation, $f$ is
+nondecreasing and subadditive. Set $f(0)=0$. If $P$ is an arithmetic
+progression of length $\ell$, then a $k$-term progression of indices
+would map to a $k$-term progression inside $P$. Thus $|A\cap P|\le f(\ell)$
+for any admissible $A$.
+
+\begin{lemma}[Prime digit construction]\label{digit}
+For all $p,k$ as above and $t\ge0$ one has
+$(p-1) f(t)\le f(pt)$.
+\end{lemma}
+\begin{proof}
+For an extremizer $B$ in $[0,t)$ use all the points $px+j$ with
+$x\in B$ and $0\le j\le p-2$. A progression of step prime to $p$
+visits all residues in its first $p$ terms. A step divisible by $p$
+would give a nonconstant progression in $B$ by taking quotients.
+The two cases exclude every positive step.
+\end{proof}
+
+\begin{lemma}\label{compare}
+For $n>0$, $m,d\ge0$ integral,
+\begin{equation}\label{basic}
+ (p-1)^d n f(m)\le \bigl(p^d m+n-1\bigr) f(n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Iterate Lemma~\ref{digit} to see that $(p-1)^df(m)\le f(p^dm)$.
+Cover the longer construction by $\ceil{p^dm/n}$ intervals of length
+at most $n$. The result follows from
+$n\ceil{p^dm/n}\le p^dm+n-1$.
+\end{proof}
+
+\section{Formal proof of the main bounds}
+\begin{proof}[Proof of Theorem~\ref{scale}]
+Apply \eqref{basic} with the two interval lengths interchanged and $d=s+1$.
+Since $m\le p^s n$, this yields
+\[
+ (p-1)^{s+1} m f(n)\le (p^{s+1}n+m-1)f(m)
+ \le p^s(p+1)n f(m).
+\]
+Division gives \eqref{window}. Its contrapositive gives the stated
+separation for rational losses.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tv}]
+For a set $I$ of cell indices put $u(I)=\sum_{i\in I}u_i$ and
+$w(I)=\sum_{i\in I}w_i$. Apply \eqref{basic} separately to the lengths
+of these cells and sum, using the progression restriction bound:
+\begin{equation}\label{cells}
+ (p-1)^d w(I)\le p^d u(I)+ |I|(1-1/n).
+\end{equation}
+Take $d=s+1$. Since $p^d\le(p-1)^d+d p^{d-1}$, $w(I)\le1$ and
+$|I|\le p^s$, we obtain
+\[
+ p^d\bigl(w(I)-u(I)\bigr)\le (d+1)p^{d-1}.
+\]
+Choose precisely the indices with $w_i>u_i$. The left difference is
+then $\TV(w,u)$ because both vectors sum to one. This proves
+\eqref{main}. For the lower example take $n=k$ and $A=[0,k-1)$.
+It has size $k-1$ and the entire interval is forbidden. Partition into
+$A$ and the last singleton. The vectors $(1,0)$ and
+$((k-1)/k,1/k)$ have the claimed distance.
+\end{proof}
+
+Keeping the rounding term in \eqref{cells} gives another useful bound
+for each integer $d\ge0$:
+\begin{equation}\label{fine}
+ \TV(w,u)\le
+ \frac{p^d-(p-1)^d+h(1-1/n)}{(p-1)^d}.
+\end{equation}
+For instance for fixed $h$ the choice $d=2$ gives a leading upper
+constant of two in units of $1/p$. The lower example gives one in
+units of $1/k$. A second comparison closes this gap.
+
+\section{A sharp constant for fewer cells}
+For $H\ge2$ write $V_k(H)$ for the supremum of $\TV(w,u)$ over
+all $n\ge1$, all extremizers, and all partitions into at most $H$ cells.
+
+\begin{theorem}\label{sharp}
+For every integer-valued function $H=H(k)\ge2$ with $H=o(\sqrt{k})$,
+\[
+ \lim_{k\to\infty} k V_k(H)=1.
+\]
+\end{theorem}
+
+The main difficulty is that some cells can be arbitrarily short. To
+handle them we combine two estimates with different rounding behavior.
+Let $q<p\le k$ be primes, put $D=p-q$, and assume $D\ge2$.
+
+\begin{lemma}[Two-prime comparison, cf.\ \cite{Mesh}]\label{mesh}
+For $n\ge1$ and $n\le Dm$ one has
+\[
+ (q-1)p n f(m)\le (pq m+D n)f(n).
+\]
+\end{lemma}
+\begin{proof}
+We give a real interpolation proof of the finite comparison from
+\cite{Mesh}. Extend $f$ linearly between consecutive integers. This
+preserves subadditivity. Indeed write $x=a+u$ and $y=b+v$ with integer
+parts $a,b$ and $u,v\in[0,1)$. For a uniform $t\in[0,1)$, round $x$ up
+when $t<u$ and $y$ up when $t\ge1-v$, rounding down otherwise.
+The sum of the rounded values is a rounding of $x+y$ to its two
+neighboring integers with the right mean. Take expectations of integer
+subadditivity.
+
+For $l\in\{p,q\}$ write $n=la+j$ with $0\le j<l$.
+Then $(l-1)f(n/l)\le f(n)$. This follows from Lemma~\ref{digit}
+if $f(a+1)=f(a)$. Otherwise the increment is one and every
+extremizer on $[0,a+1)$ contains $a$. The digit construction,
+truncated after $n$ points of the ambient interval, retains
+$(l-1)f(a)+j$ selected points. This suffices.
+
+Put $b=\floor{pm/n}$. We have $bn/p\le m\le bn/q$, since
+$Dm\ge n$. In a sum of $b$ copies of $n/p$, replace terms one
+at a time by $n/q$ until the sum $L$ first reaches $m$.
+Each replacement adds $Dn/(pq)$, so $L\le m+Dn/(pq)$.
+Each term $z=n/l$ satisfies $f(z)\le qz f(n)/((q-1)n)$.
+Monotonicity and subadditivity now give
+$f(m)\le qL f(n)/((q-1)n)$, as required.
+\end{proof}
+
+\begin{lemma}\label{allpair}
+If also $p\le D^2$, then for \emph{all} $m\ge0$ and $n\ge1$,
+\begin{equation}\label{pair}
+ (q-1)p n f(m)\le \bigl(pq m+(D+1)n\bigr)f(n).
+\end{equation}
+Consequently every partition into $h$ cells satisfies
+\begin{equation}\label{sharptv}
+ \TV(w,u)\le \frac{p+h(D+1)}{p(q-1)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n\le Dm$ use Lemma~\ref{mesh}. Otherwise $pm\le D^2m<Dn$.
+The inequalities
+\[
+ (q-1)p\le(p-1)^2,\qquad
+ (q-1)p^2\le(q+1)(p-1)^2
+\]
+follow from $q+2\le p$. In the second the difference of right
+and left sides is $2p(p-q-1)+q+1$.
+Applying \eqref{basic} with $d=2$ and using these two comparisons gives
+\[
+ (q-1)p n f(m)
+ \le \bigl((pq+p)m+n\bigr)f(n)
+ \le \bigl(pq m+(D+1)n\bigr) f(n).
+\]
+For each cell substitute $m=|P_i|$ and bound its count by $f(m)$.
+Thus $(q-1)p(w_i-u_i)_+\le p u_i+(D+1)$.
+Sum over all cells to obtain \eqref{sharptv}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Fix $0<\epsilon<1/2$. For all sufficiently large $k$ we can choose
+primes $(1-\epsilon)k\le q<p\le k$ with
+$\sqrt{k}\le p-q\le 32\sqrt{k}$.
+Indeed divide the interval into half-open pieces of length $32\sqrt{k}$,
+allowing a shorter last piece. If no such pair exists, all primes
+in any one piece lie in an interval of length at most $2\sqrt{k}$.
+By the Brun--Titchmarsh inequality \cite{MV} with modulus one, this
+gives at most $4\sqrt{k}/\log(2\sqrt{k})$ primes per piece. The total
+is then at most $(1/4+o(1))\epsilon k/\log k$, contradicting
+the prime number theorem \cite{PNT}.
+
+For these primes $p\le D^2$ and $H(D+1)/p=o(1)$.
+Equation \eqref{sharptv} gives $\limsup kV_k(H)\le1/(1-\epsilon)$.
+Now let $\epsilon$ decrease to zero. The two-cell example in
+Theorem~\ref{tv} gives $kV_k(H)\ge1$.
+\end{proof}
+
+\section{Consequences as the forbidden length grows}
+In this section $p=p(k)$ is the largest prime at most $k$. The prime
+number theorem \cite{PNT} gives $p/k\to1$. All logarithms are natural.
+
+\begin{corollary}
+Let $H(k)\ge2$ be integer valued. If $\log H(k)=o(k\log k)$, then
+$V_k(H)\to0$. For $H(k)\le k^C$ with $C$ fixed, $V_k(H)$ is of order
+$1/k$.
+\end{corollary}
+\begin{proof}
+Use $s=\ceil{\log H(k)/\log p}$ in Theorem~\ref{tv}. In the first
+case $s=o(k)$, and in the second it stays bounded. The lower
+example is available for every $H(k)\ge2$.
+\end{proof}
+
+\begin{corollary}\label{drop}
+Uniformly in $m,n\ge1$ with $|\log(m/n)|=o(k\log k)$ we have
+$\den(m)/\den(n)\to1$. More precisely, if
+$0<\rho<1$ is fixed and $\den(m)\le\rho\den(n)$, then along any
+such sequence with $k\to\infty$,
+\begin{equation}\label{separate}
+ \liminf_{k\to\infty}\frac{\log(m/n)}{k\log k}\ge \log(1/\rho).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For the first assertion, apply Theorem~\ref{scale} in both directions with
+$s=\ceil{|\log(m/n)|/\log p}=o(p)$. For the second, fix any
+$0<c<\log(1/\rho)$ and set $s=\floor{cp}$. The right side
+of \eqref{window} tends to $e^{-c}>\rho$, so eventually $m>p^s n$.
+Divide logarithms by $k\log k$ and let $c$ increase to $\log(1/\rho)$.
+\end{proof}
+
+In particular let $T_k(\alpha)$ be the first positive integer $n$ with
+$\den(n)<\alpha$, for $0<\alpha<1$. Existence follows from
+Szemer\'edi's theorem \cite{Sz}. For $0<\beta<\alpha<1$,
+\[
+ \liminf_{k\to\infty}
+ \frac{\log(T_k(\beta)/T_k(\alpha))}{k\log k}
+ \ge \log(\alpha/\beta).
+\]
+Indeed take $n=T_k(\alpha)-1$ and $m=T_k(\beta)$ in
+Corollary~\ref{drop}. Since $T_k(\alpha)\ge k$, shifting the
+denominator by one has negligible logarithmic cost. This argument
+uses first crossings and requires no monotonicity of $\den$.
+
+\section{Lean 4 verification architecture}
+The self-contained source \texttt{UniformVariation.lean} imports
+\texttt{Std} in Lean 4.35.0. It maximizes counts of predicates on
+a bounded interval and proves the comparison lemmas from that definition.
+Primality is expressed by the prime divisor property and the lower bound
+$p\ge2$.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration in \texttt{IntervalGrowth} & Verified statement\\
+\midrule
+\texttt{fullCycle}, \texttt{primeLift} & Residue coverage and the digit construction\\
+\texttt{densityControl}, \texttt{window} & Equations \eqref{basic} and \eqref{window} after clearing denominators\\
+\texttt{separatedScales} & Finite inverse comparison\\
+\texttt{massCap}, \texttt{cellsCap} & Progression restriction and the sum in \eqref{cells}\\
+\texttt{variation} & Positive excess in \eqref{main}, scaled by $n f(n)$\\
+\texttt{pairControl}, \texttt{sharpVariation} & All-length bounds \eqref{pair} and \eqref{sharptv}\\
+\texttt{diagonalSize}, \texttt{variationWitness} & The two-cell example\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file includes the needed portions of the parallel proof in \cite{Mesh}.
+The lemmas \texttt{capBridge} and \texttt{primeBridge} connect its
+Boolean sets and prime convention to the predicates used here.
+The formal cell theorem accepts any list of progressions whose lengths sum
+to $n$ and whose counts sum to $f(n)$ for a free predicate. Disjoint
+partitions with an extremizer give these totals by counting. The last
+normalization, the deduction of \eqref{fine}, the prime selection argument
+and the real limiting statements are written arguments. The kernel uses propositional
+extensionality, classical choice and quotient soundness. No empirical
+test is a proof premise.
+
+An independent Python calculation checks all 570 extremizers for
+$3\le k\le n\le14$. For each subset $U$ compute the minimum number
+$c(U)$ of disjoint progressions partitioning it by removing the cell
+containing its smallest point. A set is a union of cells of some
+$h$-cell partition precisely when $c(U)+c(U^c)\le h\le n$, since
+one can split off endpoints. Maximizing the mass difference over these
+unions checks all cell counts. This method covers 606,126,433
+extremizer--partition pairs. Direct enumeration through $n=8$ checks
+the reduction on 73,747 pairs.
+
+\paragraph{Reproduction.}
+Run \texttt{lean -j1 UniformVariation.lean}. The intrinsic Software
+Heritage content identifier for the source is
+\begin{center}
+\small\texttt{swh:1:cnt:88504b47ac79ec5b8a20f33a36d729613ad1f600}.
+\end{center}
+It identifies the file independently of archive availability. AI agents
+developed the argument, formalization and manuscript under the author's
+project direction. External review and priority assessment remain open.
+The varying-$k$ conclusions leave the fixed-$k$ asymptotic formula unresolved.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{D} A.~S. Donahue, Uniform dilation bounds for progression-free
+sets, parallel project preprint (2026).
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a582a1f60e68e3a707a20347ad1dcc90c844e20e/lab/uniform_doubling}{Frontier Dossier, revision a582a1f}.
+\bibitem{P} A.~S. Donahue, Quadratic concentration of progression-free
+sets across translated ranges of scales, related project work (2026).
+\href{https://github.com/0thernes/erdos-142-atlas/tree/9395e172dc2280b81da4332e000e996445c720a5/lab/partition_law}{Atlas, revision 9395e17}.
+\bibitem{PNT} NIST Digital Library of Mathematical Functions, \S27.12,
+Asymptotic formulas for primes, \url{https://dlmf.nist.gov/27.12}.
+\bibitem{Mesh} A.~S. Donahue, Sharp density variation for progression-free
+sets as the progression length grows, parallel project preprint (2026).
+\href{https://github.com/0thernes/erdos-142-atlas/tree/559bcc42355159553513ba6ca8ac08e59f19b948/lab/scale_growth}{Atlas, revision 559bcc4}.
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan, The large sieve,
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+\bibitem{EP} T. Bloom (ed.), Erd\H{o}s Problems, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{Sz} E. Szemer\'edi, On sets of integers containing no $k$ elements
+in arithmetic progression, \emph{Acta Arith.} \textbf{27} (1975), 199--245.
+\href{https://doi.org/10.4064/aa-27-1-199-245}{doi:10.4064/aa-27-1-199-245}.
+\end{thebibliography}
+\end{document}

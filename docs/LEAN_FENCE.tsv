@@ -854,6 +854,7 @@ lab/stride_centers/Stride.lean	-	-	no	5	0	0	no	no
 lab/stride_centers/Variance.lean	-	-	no	19	0	0	no	no
 lab/stride_centers/Variation.lean	-	-	no	6	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
+lab/uniform_variation/UniformVariation.lean	-	-	no	85	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no
 opus-dossier/lean/Opus142Bridge.lean	-	-	yes	16	0	0	no	no
 opus-dossier/lean/Opus142Vacuity.lean	-	-	yes	12	0	0	no	no
