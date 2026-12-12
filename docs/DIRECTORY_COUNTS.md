@@ -15,7 +15,7 @@ the diagram shows the structure and this table shows the size.
 | grok-dossier | 305 |
 | erdos142-opus-computation | 304 |
 | neon4-dossier | 269 |
-| docs | 94 |
+| docs | 95 |
 | (root files) | 79 |
 | scripts | 71 |
 | seats | 59 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **4862** |
+| **total** | **4863** |
