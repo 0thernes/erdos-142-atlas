@@ -1,0 +1,459 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue,breaklinks=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\hf}{\operatorname{hf}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cfour}{C_{4c}}
+\title[Two affine towers for three-term progressions]{Separating two affine towers for sets without three-term progressions}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research manuscript. Computer-assisted result awaiting outside review.}
+\date{11 December 2026}
+\subjclass[2020]{Primary 11B25, Secondary 11B30, 65G20}
+\keywords{Behrend construction, progression-free sets, torus, positive operators, rational certificates}
+\begin{document}
+\begin{abstract}
+For an affine tower with six side stages we give a positive subsolution at
+$0.5603029834$. For the specific five cuts of Kawane's depth-four tower we
+give a supersolution at $0.560302961$. Thus even an exact evaluation of those
+five cuts cannot account for the separation. Two algorithms enclose the
+continuous inequalities using integers. We give a direct argument for the
+active-apex potential, following LaVerdi, and spell out the transfer to
+integers. Subject to the computer-assisted checks and the geometric argument,
+the resulting base-two Behrend coefficient is less than $2.585685086003$.
+The formalization covers parts of the proof. The asymptotic formula requested
+in Erd\H{o}s problem 142 remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $r_3(N)$ for the maximum size of a subset of $\{0,\dots,N-1\}$ with no
+nonconstant three-term arithmetic progression. Following the optimization
+catalogue \cite{catalog} set
+\[
+ \Cfour=\limsup_{N\to\infty}\frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}},
+ \qquad C(\lambda)=\sqrt{8\log_2(1/\lambda)}.
+\]
+A smaller upper bound for $\Cfour$ improves a lower bound for $r_3$.
+Behrend's construction \cite{behrend} and the torus approach of Green and
+Wolf \cite{gw} led to a method using high-volume blocks with a potential
+\cite{ehps,er}. We use the affine cuts and apex notch of LaVerdi \cite{lav}
+and the side recursion and discontinuous affine approximation of
+Kawane \cite{kaw}. Their posted parameters are respectively $0.56029258$
+and $0.56030279$. The catalogue marks both for further verification.
+Its precision makes it important to compare actual operators.
+
+\begin{theorem}[Computer-assisted separation]\label{th:main}
+For the two recursions of Section~\ref{sec:op} with the initial data specified
+there, the exponential rates of the main volumes satisfy
+\[
+ \liminf_{d\to\infty}\left(\int a^{(6)}_d\right)^{1/d}
+ \ \ge\ \frac{5603029834}{10^{10}}
+ \ >\ \frac{560302961}{10^9}
+ \ \ge\ \limsup_{d\to\infty}\left(\int a^{(4)}_d\right)^{1/d}.
+\]
+The last inequality holds for arbitrary bounded nonnegative initial data
+for those fixed depth-four cuts. The comparison leaves open optimization
+over other cuts, even at depth four.
+\end{theorem}
+
+\begin{proposition}[Application to integers]\label{prop:int}
+Given the lower certificate of Theorem~\ref{th:main}, the potential construction
+and transfer below imply
+\[
+ \Cfour\le C(5603029834/10^{10})<2.585685086003 .
+\]
+With natural logarithms the coefficient satisfies
+\[
+ 2.152724041353<C(5603029834/10^{10})\sqrt{\ln 2}<2.152724041354 .
+\]
+\end{proposition}
+
+\section{Preliminaries and comparison}\label{sec:op}
+Use Lebesgue volume on $[0,1)^d$, identified with $\T^d$.
+For a cut $(c,s)$ put $\beta=c+s/4$, $U(w)=\beta+sw$,
+$p(w)=U(w)-1/4$, $\phi(w)=\max(0,p(w))$ and $D_c(w)=U(w-1/2)$.
+Each cut has $s>0$, $U(0)>0$ and $U(1/4)<1/2$.
+Extend $b$ on $[0,1/4)$ to $\rho_F$ on $[0,1/2)$ by the constant $F$
+on the second quarter. For $b$ defined on $[0,3/4)$ set
+\[
+ B(b,F)(w)=
+ \begin{cases}
+ 2\int_{\phi(w)}^{U(w)}\rho_F(t)\,dt & 0\le w<1/4,\\
+ \int_{\max(0,D_c(w))}^{3/4} b(t)\,dt & 1/4\le w<3/4.
+ \end{cases}
+\]
+The last cut in each column has $p(1/8)>0$. Here LaVerdi's upper boundary
+of the notch reduces to
+\[
+ g(w)=p(w)+\frac{1/4-2w}{1+8w}=U(w)-\frac{4w}{1+8w},\qquad
+ A(b)=\int_0^{1/8}\left[J_b(g(w))-J_b(p(w))\right]\,dw ,
+\]
+where $J_b(t)=\int_0^{\max(0,t)}b$. Indeed $g\ge p$ and $g\le 1/4$
+by convexity and the endpoint values. The operators are positive and linear.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+ &\multicolumn{2}{c}{Six stages}&\multicolumn{2}{c}{Kawane v4 \cite{kaw}}\\
+$j$ & $10^6 c_j$ & $10^6 s_j$ & $10^6 c_j$ & $10^6 s_j$\\
+\midrule
+0 & $-238013$ & 1446816 & $-238300$ & 1447500\\
+1 & $-238010$ & 1446754 & $-239800$ & 1451300\\
+2 & $-238301$ & 1447350 & $-237100$ & 1451500\\
+3 & $-239257$ & 1450093 & $-207200$ & 1370800\\
+4 & $-237231$ & 1451875 & $-124900$ & 1164700\\
+5 & $-206637$ & 1369053 &&\\
+6 & $-125008$ & 1165542 &&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $B_j$ for the operator in row $j$. For $K=4,6$ and $d\ge K+3$,
+define the main profile $a_{d+1}$, auxiliary profiles $S_j$ at dimension
+$d-K+j$, and free volume $f_d$ by
+\begin{align}
+ a_{d+1}&=B_0(a_d,f_{d-1}),\qquad S_0=a_{d-K},\nonumber\\
+ S_j&=B_j(S_{j-1},f_{d-K+j-2})\quad(1\le j\le K),\qquad
+ f_d=\int_0^{3/4}S_K+A(S_{K-1}). \label{eq:side}
+\end{align}
+This indexing agrees with the independent recurrence in \cite{replay}.
+Initialize $f_j=2^{-j}$ for $1\le j\le K+2$, $a_2(t)=
+\frac12\ind_{[0,1/2)}(t)$ and apply the main recurrence from $d=2$.
+The strict bounds on $U$ imply that $a_3$ is uniformly positive. On the
+low interval the integration length is at least $\min(\beta,1/4)$ and
+on the high one the part below $1/2$ has length at least $1/2-U(1/4)$.
+The same argument propagates positivity.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} given the certificate checks]
+For each column take its stated $\lambda$ and the corresponding piecewise
+affine $b$ from Section~\ref{sec:cert}. Its finitely many traces are strictly
+positive. Put $x_0=b$ and $x_j=B_j(x_{j-1},\lambda^{j-1})$. The two
+checks for the six-stage column are
+\begin{equation}\label{eq:test}
+ B_0(b,1)\ge\lambda b,\qquad
+ \int x_K+A(x_{K-1})\ge\lambda^{K+1}.
+\end{equation}
+For the other column both signs reverse. In the lower case choose $m>0$
+small enough that $a_e\ge m\lambda^e b$ for $3\le e\le K+3$ and
+$f_i\ge m\lambda^{i+1}$ for $2\le i\le K+2$. In \eqref{eq:side}, the
+free input at stage $j$ is then at least $m\lambda^{d-K}\lambda^{j-1}$.
+Thus $S_j\ge m\lambda^{d-K}x_j$ by induction, giving
+$f_d\ge m\lambda^{d+1}$. The first check propagates the main inequality.
+For the upper case take $m$ sufficiently large and reverse the inequalities.
+Integration and $d$th roots finish the comparison. No eigenvector
+convergence or spectral simplicity is required.
+\end{proof}
+
+\section{Geometric realization and a height coordinate}\label{sec:geo}
+We give the details because a positive recurrence alone says nothing about
+progressions. We follow the affine and notch arguments of \cite{lav},
+specialized to the active apex. The change of variable $v=\tau-p(\omega)$
+lets us handle the two heights in the mixed case with one inequality.
+We only require approximating sets with potentials. We do not need a
+removal ordering on a full unthinned floor.
+
+A potential on $E\subset[0,1)^d$ is a bounded nonnegative measurable $P$
+such that for all $x,y,z\in E$, including $x=z$,
+\begin{equation}\label{eq:pot}
+ x+z\equiv2y\pmod1\quad\Longrightarrow\quad
+ P(x)+P(z)-2P(y)\ge |x-z|^2
+\end{equation}
+with ordinary Euclidean representatives. Call $E$ approximable if measurable
+subsets carrying potentials have volumes arbitrarily close to $\vol E$.
+We work with Borel sets throughout. A main block $B$ with last coordinate
+$t$ has $0\le t<3/4$ and excludes modular triples with $t_x+t_z=2t_y+1$.
+These two conditions pass to subsets.
+
+Let $B$ have dimension $d$, let $F$ have dimension $d-1$, and write
+$(u,t,w)$ for the enlarged coordinates. Put $\hf(t)=t\bmod(1/2)$ in
+$[0,1/2)$, and $I_w=[\phi(w),U(w))$. Form the disjoint union
+\begin{align*}
+ H&=\{(u,t,w): 1/4\le w<3/4,\ (u,t)\in B,\ t\ge D_c(w)\},\\
+ L&=\{(u,t,w): 0\le w<1/4,\ \tau=\hf(t)\in I_w,\ u\in P_\tau\},
+\end{align*}
+where $P_\tau=B_\tau$ for $\tau<1/4$ and $P_\tau=F$ otherwise.
+For a final side cut only, adjoin the disjoint piece
+\[
+ V=\{(u,t,1/2+\omega):0\le\omega<1/8,\ (u,t)\in B,\
+                             \phi(\omega)\le t<g(\omega)\}.
+\]
+Indeed $g\le U$ and $g\le1/4$. Fubini's theorem gives the operator $B_j$
+for $H\cup L$, since the low region has two copies in $t$. The extra
+volume of $V$ is $A(b)$ for $b(t)=\vol B_t$.
+
+\begin{lemma}\label{lem:closure}
+The ordinary output $H\cup L$ is a main block. If the two inputs are
+approximable, both the ordinary and the enlarged output are approximable.
+\end{lemma}
+\begin{proof}
+Call $L\cup V$ the chart, with $\omega=\hf(w)$ and $\tau=\hf(t)$.
+The chart has $\omega<1/4$ and $\tau\in I_\omega$.
+Two high endpoints cannot have a chart midpoint. Otherwise
+$w_x+w_z=2\omega_y+1$, so
+\[
+ 2\tau_y<2U(\omega_y)=D_c(w_x)+D_c(w_z)\le t_x+t_z<3/2 .
+\]
+Congruence forces $t_x+t_z=2\tau_y+1$, hence $\tau_y<1/4$ and
+$(u_y,\tau_y)\in B$, contradicting the block exclusion. In the ordinary
+output a positive wrap in $w$ would force exactly these zones, proving the
+block assertion.
+
+First choose subsets of the inputs with potentials $P_B,P_F$ bounded by
+$M$. Form the output using these subsets. Delete from $H$ the points
+$w<1/4+\gamma$ and from the chart the band $|\tau-1/4|<\eta$.
+Write $\nu=1-8\omega$ and $v=\tau-p(\omega)\ge0$. On $V$ the upper
+boundary has the equivalent forms
+\[
+ v<\frac{\nu}{4(2-\nu)}
+ \quad\Longleftrightarrow\quad
+ \frac v\nu<\frac{v+1/4}{2}.
+\]
+Keep only $\nu\ge\epsilon$ and $v/\nu+\rho\le(v+1/4)/2$ there.
+All four margins are positive. The cost of changing the inputs tends to
+zero by the slice formulas, whose kernels are bounded. For fixed inputs
+the trimmed sets increase to the desired union up to null boundary
+hyperplanes as the margins decrease to zero. This proves the required
+volume assertion by continuity from below.
+
+On the high piece take the potential $P_B(u,t)+2w^2$. On the chart set
+\[
+ W=R(u,\tau)+a\tau^2+2\omega^2,\qquad
+ \Psi(v,\nu)=
+ \begin{cases}\nu e^{-qv/\nu}&\nu>0,\\0&\nu\le0,\end{cases}
+\]
+where $R=P_B(u,\tau)$ below the quarter and $R=P_F(u)$ above it.
+Choose $a\ge2+(2M+d)/(2\eta^2)$. Use on the chart
+\[
+ P=W+C_0+C_1e^{-b\omega}+C_2\Psi(v,\nu)
+\]
+with finite positive constants chosen below. All terms are bounded and
+measurable. Here $0\le\Psi\le1$.
+
+For three high points the level midpoint is ordinary since the interval
+has length $1/2$. The quadratic contribution gives exactly the squared
+level difference. For three chart points the $\omega$ midpoint is ordinary
+because both folded endpoint and midpoint sums lie in $[0,1/2)$ and
+are congruent modulo $1/2$. Since the bottom is convex and the top
+affine, $(\tau_x+\tau_z)/2$ and $\tau_y$ belong to the same half-open
+interval $I_{\omega_y}$ of length at most $1/4$. They agree modulo $1/4$,
+hence agree. In each coordinate the endpoint half shifts must therefore
+coincide by the original congruence. Thus the folded and actual endpoint
+differences agree.
+If both $\tau$ endpoints are on the same side of $1/4$, apply the
+corresponding input potential and the midpoint identity for squares.
+Otherwise $|\tau_x-\tau_z|\ge2\eta$, and
+$(a/2-1)(2\eta)^2\ge2M+d$ covers the loss in $R$ and the squared
+$u$ distance. In all cases $W$ suffices.
+The exponential in $\omega$ is convex. For $\Psi$ the midpoint inequality
+follows from perspective convexity when both $\nu$ are positive
+(apply convexity of the exponential with weights proportional to $\nu$).
+If $\nu_x>0\ge\nu_z$ and $\nu_y>0$, then
+$v_y/\nu_y\ge v_x/\nu_x$ and $2\nu_y\le\nu_x$, giving the same inequality.
+For $\nu_y\le0$ it follows from nonnegativity.
+
+It remains to choose the constants for mixed triples. Put $D=d+1$,
+an upper bound on squared distances. Choose $C_0>2(M+2)+D$,
+which handles a high midpoint with at least one chart endpoint.
+For a chart midpoint only one high endpoint $z$ is possible in a mixed
+triple. If $x\in L$, congruence gives $w_z=2\omega_y-\omega_x$,
+so $\omega_y\ge1/8$ and $\omega_y-\omega_x\ge\gamma/2$.
+Then $\Psi_y=0$. Take $e^{b\gamma/2}\ge3$ and
+$C_1e^{-b/4}>2(\sup W+C_0)+D$. The exponential at $x$ pays for twice
+the one at $y$ with at least $C_1e^{-b/4}$ left over.
+
+If $x\in V$, then $w_z=2\omega_y-\omega_x+1/2$ and
+$t_z=2\tau_y-\tau_x$. For the latter identity the right side lies in
+$(-1/4,1)$ and $t_z<3/4$, excluding a wrap. The high cut gives
+\[
+  v_y\ge (v_x+1/4)/2\ge v_x/\nu_x+\rho.
+\]
+For $\nu_y>0$ this also holds with $v_y/\nu_y$ in place of $v_y$.
+Choosing $\epsilon e^{q\rho}\ge3$ gives $\Psi_x\ge3\Psi_y$,
+also valid for $\nu_y\le0$. On $V$ we have $v_x\le1/4$ since
+$\tau_x<U(\omega_x)$. Thus $\Psi_x\ge\epsilon e^{-q/(4\epsilon)}$.
+Finally take
+$C_2\epsilon e^{-q/(4\epsilon)}/3>2(\sup W+C_0+C_1)+D$.
+This proves \eqref{eq:pot} in every case. Omitting $V$ allows $C_2=0$.
+\end{proof}
+
+Take as seeds the half cubes $[0,1/2)^j$ for free floors and the
+two-dimensional half cube for the first main floor. Their potential is
+$2|x|^2$ since no midpoint can wrap, and the latter is a main block.
+Apply Lemma~\ref{lem:closure} in the order of \eqref{eq:side}, adjoining
+$V$ only at the last side stage. Each fixed dimension involves finitely
+many operations, so each main floor is approximable.
+
+\section{From the torus to the interval}\label{sec:lift}
+\begin{proof}[Proof of Proposition~\ref{prop:int}]
+For a fixed $d$ let a set of volume $0<v<1$ carry a potential in $[0,M]$.
+Take $k$ copies, $n=kd$, $\delta=N^{-1/n}/4$. Partition the sum of
+potentials into half-open bins of width $\delta^2/2$. Some bin $E$
+has volume at least $v^k\delta^2/(2kM+1)$. For every modular progression
+in $E$, summing \eqref{eq:pot} bounds the squared endpoint distance by
+$\delta^2$. In particular the torus sup distance is at most $\delta$.
+For any positive $j$, multiplication by $2j$ on $\T^n$ is surjective
+and preserves normalized Haar measure. A union bound over
+$j\le\lfloor(N-1)/2\rfloor$ gives a bad set of slopes of volume at most
+$\lfloor(N-1)/2\rfloor(2\delta)^n<1$. Fix a slope outside it.
+The indices $0\le i<N$ whose image under the affine map with that slope
+lies in $E$ contain no positive-step progression, since the two endpoints
+would be too close. Averaging the translate gives
+\[
+ r_3(N)\ge\frac{N v^k e^{-2\ln N/(kd)}}{16(2kM+1)}.
+\]
+Choose $k=\lceil\sqrt{2\ln N/(d\ln(1/v))}\rceil$.
+The two exponential losses sum in logarithms to at most
+$2\sqrt{2\ln(1/v)\ln N/d}+\ln(1/v)$. The denominator costs
+$O_{d,M,v}(\ln\ln N)$ in logarithms. First send $N$ to infinity at
+fixed block and potential, then approximate the full floor volume,
+then let $d$ grow using Theorem~\ref{th:main}. No uniform control on
+the size of the trimmed potentials is required.
+\end{proof}
+
+\section{Exact computation}\label{sec:cert}
+Use $Q=131072$ for the six-stage lower check and $Q=32768$ for the
+four-stage upper check. Set $H=4Q$, $h=1/H$, $D=10^6$, $Z=10^{12}$.
+There are $3Q$ cells on $[0,3/4)$, with two integer traces
+$u_{2i},u_{2i+1}$ in units $1/Z$ per cell. Interpolate affinely inside
+each cell and allow jumps. The witness generator uses floating point
+only to suggest these integers. The rational parameters in the table
+are fixed. The search began with cuts close to the main cut and varied
+the side parameters in pairs, starting at the final stage.
+
+\subsection{Primitive and first verification}
+Let $E=2HD^2$. For $0\le r<D$ and $y=iD+r$ the scaled primitive is
+\[
+ P(y)=EZJ_b(y/(HD))=
+ D^2\sum_{\ell<i}(u_{2\ell}+u_{2\ell+1})+
+ 2Dru_{2i}+r^2(u_{2i+1}-u_{2i}).
+\]
+Use the zero extension below zero and the prescribed constant density
+beyond $1/4$ for low rows. For any integrated density with values in
+$[m,M]$ on $[l,r]$, the difference from the secant at fraction $t$
+has absolute value at most $t(1-t)(r-l)(M-m)$. Subtracting the averages
+on the two sides proves this bound. In \texttt{certify.cjs} the range
+includes both traces of each cell met in positive length. Sum the
+errors for both moving limits in the low row and multiply by two.
+Use one error for the high row. The resulting affine bounds can be
+compared at the two endpoints. Apply this to the main row and propagate
+one-sided envelopes through the side recursion, rounding free inputs
+and output traces outwards. Only the actual positive operator, not the
+error formula, needs to be monotone.
+
+\subsection{Second verification}
+The program \texttt{independent.py} reads only the proposed main traces.
+It splits a row whenever a primitive argument crosses a cell boundary.
+The low limits move by the same distance and differ by $Q$ cells.
+On each subinterval a signed residual after clearing denominators is
+$at^2+bt+c$. Its minimum is at an endpoint or at $-b/(2a)$ if $a>0$
+and this point is interior. The minimum there is $c-b^2/(4a)$.
+Testing the floor of the minimum against zero is exact. On side rows
+we compute the worst signed residual relative to the endpoint chord,
+shift that chord to give a one-sided enclosure and round outwards.
+The intermediate traces need not agree between programs.
+
+\subsection{Notch and logarithms}
+Since $0\le g''(w)=64/(1+8w)^3\le64$, its chord exceeds $g$
+by at most $8h^2$ on each cell. Round its endpoint arguments down
+for the lower check and up for the upper check in units $1/(HD)$.
+For the lower check subtract $8h^2\sup b$ from the resulting primitive
+bound by Lipschitz continuity. Use nonnegativity of the true integral
+to clip negative lower estimates to zero.
+The first program integrates secant envelopes. The second integrates
+the primitive along the chord exactly before directed rounding, by
+taking differences of a cubic primitive and dividing by the change
+of argument. For a constant argument it uses the primitive value directly.
+
+Both checks pass \eqref{eq:test} and its reversed version. The first gives
+relative side margins exceeding $1.66\cdot10^{-11}$ and $1.31\cdot10^{-8}$
+respectively. A second six-stage check at $Q=32768$ gives $0.560302983$.
+The parallel Atlas depth-five certificate \cite{five} gives $0.5603029833$.
+The finer-grid witness exceeds that lower rate by $10^{-10}$. This
+comparison does not rank the true growth rates of the two schedules.
+A proposed higher lower rate and a lower upper rate fail
+the first program's side test. The second program rejects a corrupted
+trace in each direction. These negative controls test the implementations,
+without bounding what other witnesses might achieve.
+
+For $x>1$ put $z=(x-1)/(x+1)$. Integrating the finite geometric expansion
+of $2/(1-t^2)$ from zero to $z$ gives
+\[
+ 0\le\ln x-2\sum_{j=0}^{m-1}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{2m+1}}{(2m+1)(1-z^2)}.
+\]
+Using $m=21$ for $1/\lambda$ and $2$ and comparing squares gives
+\[
+  2.585685086002783<C(5603029834/10^{10})<2.585685086002784 .
+\]
+The separate integer script uses 30 terms and checks both bases.
+
+\section{Lean verification and limitations}
+The companion directory \cite{artifact} uses Lean 4.35.0.
+\texttt{LogSeries} certifies finite rational comparisons without axioms.
+The integral argument above supplies their logarithmic interpretation.
+\texttt{NotchHeight} proves the notch gate, the mixed height inequality
+and the exponential comparison. The Green--Wolf modules derive invariance,
+the volume of the exceptional box, potential slicing and product amplification.
+\texttt{Asymptotic} formalizes the optimization for all sufficiently large
+integers at every strictly larger coefficient. The final theorem
+\texttt{asymptotic\_interval} returns an actual finite set under the
+measurability, volume and potential hypotheses. The half-circle example
+recovers the classical coefficient. The module \texttt{TowerLimit} allows
+arbitrarily large block dimensions and rates approaching the target from below. The formal proofs use at
+most propositional extensionality, classical choice and quotient soundness.
+
+The code that checks the traces is external to Lean. The full geometric
+induction, the volume comparison and their connection to the numerical
+data in this manuscript are mathematical arguments subject to review.
+There is no claim of an end-to-end formal proof of the decimal bound,
+optimality or priority. The finite and asymptotic arguments address only
+one direction of the three-term problem.
+
+\paragraph{Acknowledgments.}
+This work builds on the collaborative Erd\H{o}s 142 Atlas and Frontier
+Dossier. Codex agents assisted with the search, implementations, mathematical
+derivation, Lean proofs and typesetting. The second program uses the same
+two witnesses. It is a separate computational method within this project,
+not an outside replication.
+
+\begin{thebibliography}{99}
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no
+three terms in arithmetical progression, Proc. Natl. Acad. Sci. USA
+\textbf{32} (1946), 331--332.
+\bibitem{gw} B. Green and J. Wolf, A note on Elkin's improvement of
+Behrend's construction, Additive Number Theory (2010), 141--144.
+\href{https://arxiv.org/abs/0810.0732}{arXiv:0810.0732}.
+\bibitem{ehps} C. Elsholtz, Z. Hunter, L. Proske and L. Sauermann,
+Improving Behrend's construction: sets without arithmetic progressions in integers and over finite fields, 2024.
+\href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290}.
+\bibitem{er} C. Elsholtz and A. Roth, A tower of reducible sets and new
+lower bounds for three-term progression-free sets in $\mathbb F_p^n$
+and in the integers, 2026.
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1}, section 6.
+\bibitem{lav} A. LaVerdi, Behrend 3-AP constant, apex-shifted notch and
+depth-2 side-tower, 6 December 2026.
+\href{https://github.com/alexanderlvdi/baku-verified-results/blob/c46e51b3626e2715a30a9e473239b3e1e921883b/17-behrend-apex-notch-25857/PROOF_COMPLETE.md}{Proof, Theorems B, P, N2 and NP2, revision c46e51b}.
+\bibitem{kaw} R. R. Kawane, Variable-Slope Notched Towers, Higher-Order
+Reducibility Obstructions, and Certified Progression-Free Bounds for
+Erd\H{o}s Problem 142, version 4, 10 December 2026.
+\href{https://doi.org/10.5281/zenodo.25081227}{doi:10.5281/zenodo.25081227}.
+\bibitem{replay} P. White and Claude, \href{https://www.erdosproblemaday.com/submission/rcdd3p}{Partial review of Kawane v4},
+11 December 2026, with
+\href{https://github.com/pw/erdosproblemaday-verification/blob/main/142/kawane-v4-depth-four-tower/scripts/k142.py}{numerical recurrence}.
+\bibitem{catalog} T. Tao et al., \href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Optimization constants in mathematics, entry 4c}, accessed 11 December 2026.
+\bibitem{five} Parallel Erd\H{o}s 142 Atlas contributors,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/24d39d78f0ae24427d066ef05ffd7a51745c7f1c/lab/behrend_depth5}{Five side stages for the Behrend constant}, 11 December 2026.
+\bibitem{artifact} A. S. Donahue and Atlas contributors,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/behrend_4c}{Behrend 4c verification files}, 2026.
+\end{thebibliography}
+\end{document}

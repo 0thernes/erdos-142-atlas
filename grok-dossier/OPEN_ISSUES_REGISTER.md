@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 783 | 391 | — | 391 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 785 | 392 | — | 392 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,8 +22,8 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 391 | The recorded question or action is outstanding in its source row. |
-| fixed | 306 | The row records a repair or a resolved defect. |
+| open | 392 | The recorded question or action is outstanding in its source row. |
+| fixed | 307 | The row records a repair or a resolved defect. |
 | accepted | 71 | The observation or result is retained under its stated evidence label. |
 | refuted | 14 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 391 findings whose source row says open, the later review records the following outcomes.
+Of the 392 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 357 |
+| No later adjudication recorded | 358 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 391 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 19, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 11.
+Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 11.
 
 ## A. Sweep items
 
@@ -205,12 +205,13 @@ Every conflict whose source row is not closed, with the v0.4.0 decision. The sou
 
 Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the row's own `next` field.
 
-### Astra lane (19)
+### Astra lane (20)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
 | ACMP1 | problem | computer-assisted | open | The complement of a maximum 3-AP-free set can contain different numbers of ordinary triples at the same N: at N=7, the maximizer {1,2,4,5} has 0 complement triples and {1,2,6,7} has 1; at N=39 the range is 102..118 over 307 maximizers, and… | lab/astra_complement/README.md; lab/astra_complement/census.tsv; lab/astra_complement/count.py --verify | extend the census; study the asymptotic variation |
 | AHEIS3 | gap | computer-assisted | open | The elementary local computation places the modulus-five group optimum between 42 and 49. The witness passes every directed four-term test. A 50-set violates a double count over the 155 planes, using the certified plane maximum 11 and the… | lab/astra_heisenberg/five.py; lab/astra_heisenberg/five.md | AHB03 and AHEIS4 give the sharper literature interval. Exact value remains unresolved here. |
+| AS4CF1 | gap | computer-assisted | open | The six-stage profile passes two exact enclosures and separates the specified Kawane v4 recurrence from below in growth rate. A proof of the full integer coefficient in Lean still needs the tower geometry, the continuum comparison and the… | AS4CB1, AS4CB2, lab/behrend_4c/README.md, S79, S85 | Audit the geometric realization and formalize the remaining steps. |
 | AS07 | blindspot | derived | open | Five-step global minimax remains between 1/3 and 16/37. | seats/astra-sparse-differences.md A6 | unbounded step lists |
 | AS15 | hole | unverified | unknown | The literature search did not establish historical priority for the exact pair and minimax formulations. | seats/astra-sparse-differences.md; Landman 1999 | credit proved inputs and existing finite computations |
 | ASPB3 | gap | computer-assisted | open | Two unconditioned run counts gave beta_3([27]) <= 25/86 and interval width 3/602. AML2 improves the upper bound using adjacent-site information. | lab/astra_phase_breaks/README.md; seats/astra-sparse-differences.md A9 | exact value open |

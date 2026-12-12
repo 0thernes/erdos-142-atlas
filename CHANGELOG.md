@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **11 December 2026** · [Behrend 4c](lab/behrend_4c/README.md) adds a two-sided comparison of two fixed schedules, independent integer checks and continuous Green–Wolf Lean proofs. The integer coefficient is a proposal for outside review. S79 now points to Paper 15 and its transfer assumptions.
+
 - **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.
 
 - **Random samples, SP-42 and SP-43 (11 December 2026).** The [working proof](lab/entropy_transfer/random-hosts.pdf) refutes SP-42's proposed normalization for polynomial sampling. It gives bounds up to constants at the scale `pn ρ_k(max(1, floor(np^(k−1))))` and treats slower thinning on a logarithmic-density-one set. SP-43 and #142 remain open. [Checks and limits](lab/entropy_transfer/README.md) · [Source audit](seats/codex-sp42.md) · [Sharp nearest-integer rounding](lab/nearest_dimension/README.md). No release or priority claim.

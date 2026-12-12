@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 830,
-    "merged_claims": 830,
+    "input_claims": 832,
+    "merged_claims": 832,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 811,
+      "in": 813,
       "out": 17,
       "unknown": 0,
       "conflict": 2
@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 270,
+      "object": 271,
       "construction": 64,
       "asymptotic": 126,
-      "meta": 370
+      "meta": 371
     },
     "reflection_edges": []
   },
@@ -29185,6 +29185,74 @@
       "formula_class_guarded": true,
       "stratum": "asymptotic",
       "fingerprint_hash": "7725c63371eede4e9f0c82631f22a3b2d058d2c8225b159bdd46e4f94b5d9c81",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS4CF1",
+      "seat": "GLM",
+      "zone": "Formalization",
+      "cls": "gap",
+      "statement": "The six-stage profile passes two exact enclosures and separates the specified Kawane v4 recurrence from below in growth rate. A proof of the full integer coefficient in Lean still needs the tower geometry, the continuum comparison and the link to its numerical certificate. Priority: unverified.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "AS4CB1, AS4CB2, lab/behrend_4c/README.md, S79, S85"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"AS4CB1, AS4CB2, lab/behrend_4c/README.md, S79, S85\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "38ceff094a1a6de783da50fd4efe2f15a77764444261cbb054f845d4783f8696",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "AS4CF2",
+      "seat": "GLM",
+      "zone": "Everything",
+      "cls": "blindspot",
+      "statement": "S79 compares with Paper 15. Its natural-log value < 2.15549 comes from lambda = 0.559472 in MS23B1. The proof checks coefficient arithmetic and uses separate transfer hypotheses.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "derived",
+      "evidence": [
+        "lean/MultiSpeciesReducibleTower.lean, lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md, MS23B1"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lean/MultiSpeciesReducibleTower.lean, lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md, MS23B1\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "a1f98bea357f2554074a5a9ff92ced407b12fd6e0215fb793d1f2ed234803b43",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

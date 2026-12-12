@@ -228,6 +228,18 @@ BOUNDS.extend([
 
 # t36u (2026-12-07 PT): unverified constants-page claims that lead the atlas (teorth/optimizationproblems 4a, 4c).
 BOUNDS.extend([
+    ("KAW4C", "k=3", "r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C ≤ 2.5856858564",
+     "Reid Ryo Kawane 2026-12-10 (v4)", "lower",
+     "Depth-four affine side tower at lambda = 56030279/100000000. Catalogue marked with an asterisk. The outside replay explicitly limits the scope of its review.",
+     "unverified", "S85, S86, doi:10.5281/zenodo.25081227"),
+    ("AS4CB1", "two fixed Behrend volume recurrences", "liminf (integral a_d)^(1/d) ≥ 0.5603029834 at depth six and limsup ≤ 0.560302961 for the specific Kawane v4 cuts",
+     "Donahue and Atlas collaborators 2026-12-11", "comparison",
+     "Both signs use exact continuous profile enclosures. The upper comparison applies only to the specified recurrence. Priority: unverified.",
+     "computer-assisted", "lab/behrend_4c/README.md, certify.cjs, independent.py, paper.tex Theorem 1.1"),
+    ("AS4CB2", "k=3", "Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.585685086003",
+     "Donahue and Atlas collaborators 2026-12-11", "lower",
+     "Six-stage application of AS4CB1 under the geometric realization and transfer argument. The exact checks and partial Lean proofs do not give an end-to-end formal certificate. External review pending. Priority: unverified.",
+     "unverified", "lab/behrend_4c/paper.tex Proposition 1.2, S57, S77, S79, S85"),
     ("LAV4C", "k=3", "r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C ≤ 2.5857265253 (natural-log C' ≈ 2.152759)",
      "Alexander LaVerdi 2026-12-06 (constants-page claim, AI-assisted)", "lower",
      "apex-shifted notch + depth-2 side-tower refinement of Elsholtz-Roth; exact rational 96,000-bin schedule at lambda = 28014629/50000000 = 0.56029258; 25 Lean 4 core theorems (0 sorry, 0 native_decide); measure-theoretic and Green-Wolf steps prose-checked and conditional on Elsholtz-Roth; beats the atlas's conditional C' < 2.15549 (MS23B1); asterisked on Tao's page pending independent replay",
@@ -2832,6 +2844,15 @@ add("ND69F1", "issue", "Uncanny Valley",
     "For the leading Behrend objective the nearest-dimension scaled loss over integers N≥2 is uniquely maximal at N=69, d=3. The estimate for the optimizing integer uses a different rule.",
     "lab/nearest_dimension/NearestDimension.lean, nearestMax and uniqueDimension. The README derives the real SquareLog input. See also grok-dossier/lean-ci/proofs/BehrendRounding.lean.",
     "Keep the logarithm bridge explicit and distinguish the two rounding rules.", "accepted", "derived")
+
+add("AS4CF1", "gap", "Formalization",
+    "The six-stage profile passes two exact enclosures and separates the specified Kawane v4 recurrence from below in growth rate. A proof of the full integer coefficient in Lean still needs the tower geometry, the continuum comparison and the link to its numerical certificate. Priority: unverified.",
+    "AS4CB1, AS4CB2, lab/behrend_4c/README.md, S79, S85",
+    "Audit the geometric realization and formalize the remaining steps.", "open", "computer-assisted")
+add("AS4CF2", "blindspot", "Everything",
+    "S79 compares with Paper 15. Its natural-log value < 2.15549 comes from lambda = 0.559472 in MS23B1. The proof checks coefficient arithmetic and uses separate transfer hypotheses.",
+    "lean/MultiSpeciesReducibleTower.lean, lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md, MS23B1",
+    "Keep the Paper 15 parameter distinct from the external and six-stage parameters.", "fixed", "derived")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

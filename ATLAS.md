@@ -10,6 +10,12 @@
 
 The modulus-five Heisenberg example leads to a problem about affine lines. A 2010 projective-cap theorem gave the interval 42–44; this atlas closes the exact value self-contained at **$\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$** (`lean/HeisenbergH5.lean` $+606>0$ and independent sharper `lean/H5AffineCap.lean` $+660>186$ 155-plane double counting + dual C++20/Rust/Go exhaustive pencil refutations). [Self-contained $H_5$ closure](lab/heisenberg_h5/README.md) · [Independent $H_5$ verification](lab/neon_frontier_chain/README.md) · [Prior projective analysis](lab/astra_heisenberg/five.md)
 
+## Behrend 4c update · 11 December 2026
+
+[Six-stage comparison and replay](lab/behrend_4c/README.md) · [Manuscript](lab/behrend_4c/paper.pdf) · [Transfer assumptions for Paper 15](lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md)
+
+Two integer checks give a growth rate of at least 0.5603029834 for the six-stage volume recurrence and at most 0.560302961 for Kawane’s specific v4 cuts (AS4CB1). The proposed application gives a base-two coefficient below 2.585685086003 (AS4CB2), pending review. The proof in Lean covers the continuous Green–Wolf transfer and selected arithmetic and geometric steps. An end-to-end coefficient theorem remains open. See S79 and S85–S86 for the related work by LaVerdi, Kawane and the outside replay team. The [five-stage certificate](lab/behrend_depth5/README.md) from the parallel investigation gives λ = 0.5603029833. These lower witnesses do not rank the schedules’ true growth rates. The earlier conditional natural-log coefficient below 2.15549 belongs to Paper 15 (MS23B1). Erdős #142 remains open.
+
 ## 0. What changed on 2026-11-29
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.
