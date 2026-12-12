@@ -1,0 +1,215 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{finding}{Computational result}
+\title[Two finite restrictions]{Reflection pairs and ternary overlap in two finite problems on progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\subjclass[2020]{Primary 11B25, Secondary 05D10, 68W30}
+\keywords{Arithmetic progressions, extremal sets, finite enumeration, Lean}
+\date{December 11, 2026}
+\begin{document}
+\begin{abstract}
+We give two computer-assisted restrictions on sets avoiding three-term
+arithmetic progressions. In an interval of length 212, every free set of 44 points would have at most 19 unordered pairs of distinct points at any fixed sum.
+In an interval of length 365 a 65-point set can retain at most 51
+points of the standard ternary construction. The latter search uses a
+half-interval argument to avoid listing all deletion patterns.
+We separate the Lean-verified reductions from the finite enumerations.
+Both unrestricted existence questions remain unresolved here.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $I_N=\{0,\ldots,N-1\}$. A set is \emph{free} if it contains no
+$x<y<z$ with $x+z=2y$. Its maximum size in $I_N$ is $r_3(N)$.
+Translation by one recovers the conventional interval $[N]$.
+These finite questions do not determine the asymptotic formula
+sought in Erd\H{o}s problem 142 \cite{bloom}.
+
+Ergezer's campaign \cite{ergezer,data} gives a 43-point witness for
+$I_{212}$ and reports the bracket $43\le r_3(212)\le44$.
+The upper endpoint follows by deleting the last site and using the
+reported $r_3(211)=43$. Neither search requires this upper bound.
+For $I_{365}$ the baseline is the 64-point ternary construction.
+Earlier work in the collaborative Atlas \cite{atlas} excluded up to
+seven deletions from that construction. We examine the next layers.
+
+\section{Reflection pairs on 212 sites}
+For a sum $s$ let $p_s(A)$ count unordered pairs of distinct points of
+$A$ with sum $s$. Pairs at a fixed sum are disjoint. A free set containing
+such a pair cannot contain its midpoint.
+
+\begin{lemma}
+To test whether a free 44-point subset of $I_{212}$ has $p_s(A)\ge q$
+for some $s$, it suffices to enumerate free unions of $q$ pairs of
+sum $c=210$ or $211$. For each such union $B$, test all extensions
+of $B-t$ in $I_{212}$, where $0\le t\le\min B$.
+\end{lemma}
+\begin{proof}
+Reflect the entire set by $x\mapsto211-x$ if necessary, so the sum
+becomes $s'\le211$. Choose any $q$ pairs and put
+$t=\lfloor(211-s')/2\rfloor$. Translating these pairs by $t$ gives
+sum $c=s'+2t$. As the translated entries are nonnegative, each is at
+most $c$. Their minimum is at least $t$. Conversely, subtracting any
+listed $t$ gives legitimate pairs in $I_{212}$. The other points of
+the original set need not fit after translation. We therefore extend
+only after undoing the translation.
+\end{proof}
+
+\begin{finding}
+If $A\subseteq I_{212}$ is free and $|A|\ge 43$, then $p_s(A)\le 19$ for every sum $s$. In particular at least 6 of the points of a free 44-point set must be unpaired at each sum.
+\end{finding}
+\begin{proof}[Enumeration]
+Represent each orbit $\{i,c-i\}$ with $2i<c$ by its smaller member.
+Omit the fixed point when $c$ is even. Map every progression of $I_{c+1}$
+avoiding this fixed point to the two or three orbits it meets. Selecting
+all orbits in any such image is forbidden. This is an equivalence since
+the selected union includes both points of every chosen orbit.
+
+Initially the conflict graph contains the forbidden pairs. Selecting an
+orbit removes its neighbours and adds an edge for each remaining pair
+that completes a forbidden triple with that orbit. At a search node,
+partition the remaining vertices greedily into cliques. At most one
+member of each clique can be used. Order the cliques consecutively and
+branch on the last vertex used in this order, retaining only the earlier
+vertices. A prefix meeting fewer cliques than the number of pairs still
+needed can be discarded. This enumerates each valid union once.
+
+For each translated placement, discard every additional site forming a
+progression with two fixed sites. Search the surviving sites in increasing
+order, removing all new conflicts after each choice. The extension is
+unrestricted by symmetry. The two rows use zero-based sums. The program's
+argument for a sum is two larger because it labels sums in $[212]$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$c$ & Search nodes & Unions & Placements & Largest extension\\
+\midrule
+210 & 715,958,634 & 15,038 & 30,846 & 42 \\
+211 & 696,418,606 & 34,527 & 61,101 & 42 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Placements are counted with their chosen unions. The last column
+includes the union itself. Neither row reached 44.
+In fact both saved 42-point examples are unions of 21 pairs, one
+example for each parity of the sum. Thus for $q=20$ and $q=21$ the
+largest free subset of $I_{212}$ containing at least $q$ pairs of
+some fixed sum has size exactly 42, separately for each parity.
+\end{proof}
+
+\section{A half-interval obstruction on 365 sites}
+Put
+\[
+ S=\left\{\sum_{i=0}^{4}\epsilon_i3^i:\epsilon_i\in\{0,1\}\right\},
+ \qquad T=S\cup(243+S).
+\]
+At the lowest ternary digit the equation $x+z\equiv2y\pmod3$ for digits
+in $\{0,1\}$ forces all three digits equal. Iteration gives freeness.
+Also $121-S=S$.
+
+\begin{lemma}\label{heavy}
+Let $A\subseteq I_{365}$ be free with $|A|=65$ and $|T\setminus A|<32$.
+After reflection if needed, $|A\cap I_{182}|\ge33$.
+\end{lemma}
+\begin{proof}
+The 32 disjoint pairs $\{u,364-u\}$, $u\in S$, partition $T$. At least
+one survives. Therefore $182\notin A$. Reflection $x\mapsto364-x$
+exchanges the two remaining blocks of length 182 and preserves $T$.
+One block must have at least 33 points.
+\end{proof}
+
+\begin{finding}
+A free 65-point set in $I_{365}$ satisfies $|A\cap T|\le 51$.
+\end{finding}
+\begin{proof}[Enumeration]
+Fix a budget $D=12$. Let $K=S\setminus A$, $k=|K|$, $B=S\setminus K$,
+and $R=243+S$. The right side may lose at most $b=D-k$ seed points.
+By Lemma~\ref{heavy} we can select $k+1$ points $U$ outside $S$ in
+$I_{182}$ with $B\cup U\subseteq A$. This is a subset of size 33.
+The full left occupancy may be larger.
+
+Enumerate $K$ by keeping or deleting each element of $S$. Remove every
+left candidate completing a progression with two kept points. For each
+candidate $x$, form a graph on $R$ whose edges are the pairs completing
+a progression with $x$. A matching of size greater than $b$ excludes $x$,
+since each edge needs a distinct deletion. A greedy matching suffices.
+
+Choose $U$ in increasing order and reject progressions as soon as all
+three sites have been selected. Every right seed point completing a
+progression with two members of $B\cup U$ is forced out.
+Two members of $B$ cannot force a right deletion since $2\max S=242$.
+For the union of the graphs for $x\in U$, branch on any uncovered edge
+$\{u,v\}$. Either delete $u$, or keep $u$ and delete $v$. Respect all
+previous decisions and the budget, then enumerate every allowed
+additional deletion once the edges are covered. This includes nonminimal
+covers. Two points of $R$ and one of $S$ cannot form a progression by
+freeness of $T$.
+
+With right deletion set $F$ fixed, the base has size $65-|F|$.
+Search all remaining nonseed sites, including unused left sites, for
+$|F|$ more points. Discard a site when it completes a progression with
+two selected points. Recurse on the remaining sites in order. A branch
+with fewer sites than needed cannot succeed. Every putative $A$ supplies
+the selections on at least one branch, proving coverage.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Viable masks & Forced bound & Right completions & Tail nodes\\
+\midrule
+0 & 0 & 0 & 0 & 0 \\
+1 & 8 & 0 & 0 & 0 \\
+2 & 120 & 8 & 143,216 & 0 \\
+3 & 1,528 & 161 & 216,718 & 14 \\
+4 & 15,115 & 913 & 42,591 & 4 \\
+5 & 108,718 & 1,398 & 21,524 & 0 \\
+6 & 615,924 & 742 & 2,513 & 0 \\
+7 & 2,742,498 & 181 & 43 & 0 \\
+8 & 9,667,899 & 10 & 32 & 0 \\
+9 & 27,391,936 & 0 & 0 & 0 \\
+10 & 64,177,824 & 0 & 0 & 0 \\
+11 & 128,174,369 & 0 & 0 & 0 \\
+12 & 85,826,293 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns count masks surviving the individual tests, 33-point selections
+within the forced deletion budget, completed right masks with their
+selections, and final recursive calls. One set may admit many choices
+of $U$. These are search counts. No branch reached size 65.
+Thus at least $D+1$ seed sites must be absent.
+\end{proof}
+
+\section{Verification and limits}
+The file \texttt{Attack18.lean} uses Lean 4.35.0 and its standard library.
+It verifies the central-pair obstruction, the heavy-half implication,
+pair accounting, indexing of the low ternary digits, and the arithmetic
+of reflection and translation. The C++ and JavaScript enumerations are
+outside the Lean kernel. No SAT refutation of either full instance is claimed.
+The folded search passed 381 comparisons and 98 extension checks on small or boundary cases. A second implementation of the half-interval search confirmed the right-completion counts at budgets eight, nine and ten. It visits all left deletion masks, indexes candidates by a necessary pair, and uses the smallest selected newcomers as a canonical prefix. The final two deletion levels use the C++ program alone.
+The unrestricted status of both questions remains unchanged by these
+exclusions. No priority claim is made.
+
+\paragraph{Acknowledgments}
+The computations build on the collaborative Erd\H{o}s 142 Atlas and
+Frontier Dossier. We credit Mehmet Ergezer for the 43-point witness
+and his computational campaign. Codex agents assisted with implementation,
+proof preparation and replay.
+
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom, \emph{Erd\H{o}s problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{ergezer} M. Ergezer, Computational study of $r_3(212)$,
+\href{https://arxiv.org/abs/2606.04016}{arXiv:2606.04016} (2026).
+\bibitem{data} M. Ergezer, \emph{Artifacts for the $r_3(212)$ computational campaign},
+\href{https://zenodo.org/records/21413746}{Zenodo 21413746} (2026).
+\bibitem{atlas} A. S. Donahue and collaborators, \emph{Erd\H{o}s 142 Atlas},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215cebcffe5a131b517e2074b07e4afdce244b9/lab/szekeres365-neighborhood}{seven-deletion search, revision b215ceb}.
+\end{thebibliography}
+\end{document}

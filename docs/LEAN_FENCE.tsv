@@ -627,6 +627,7 @@ lab/astra_heisenberg/OddCoordinates.lean	-	-	yes	7	0	0	no	no
 lab/atlas_review_20261130/CyclicDensity.lean	-	-	no	8	0	0	no	no
 lab/atlas_review_20261130/FiveTermCutoffs.lean	-	-	no	14	0	0	no	no
 lab/atlas_review_20261130/StrictPrefix28.lean	-	-	no	9	0	0	no	no
+lab/attack18/Attack18.lean	-	-	no	12	0	0	no	no
 lab/behrend_4c/Asymptotic.lean	-	-	yes	3	0	0	no	no
 lab/behrend_4c/GreenWolfAsymptotic.lean	-	-	no	2	0	0	no	no
 lab/behrend_4c/GreenWolfHalfCircle.lean	-	-	yes	5	0	0	no	no

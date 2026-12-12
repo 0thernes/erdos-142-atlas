@@ -8,6 +8,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 |---|---|---|
 | `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
 | `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
+| [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 51 seed points for 65 in [365] |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
 | [Random hosts and SP-42](lab/entropy_transfer/README.md) | derived, unrefereed | [Working paper](lab/entropy_transfer/random-hosts.pdf), finite Lean proofs and [nearest-dimension comparison](lab/nearest_dimension/README.md) |
 | [Item 12, Fourier mixtures](lab/lasserre_fourier/README.md) | paper-only | [All-order Lasserre lower bound draft](lab/lasserre_fourier/FourierLasserre.pdf), finite replay and partial Lean verification |

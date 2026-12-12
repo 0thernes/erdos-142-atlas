@@ -2859,6 +2859,9 @@ add("P11F1", "gap", "Everything", "The two-band lift gives a five-term binary co
 add("P11F2", "blindspot", "Formalization", "The digit exclusion holds for five terms. Strict integer endpoint scores on the same bands at radix 12s+1 exist exactly for s<2.", "lab/p11_staircase/lean/Transfer.lean P11.noFive; lab/p11_staircase/lean/Four.lean P11.Four.strict_iff", "Explore other four-term constructions.", "accepted", "proof-checked")
 add("P11F3", "concern", "Everything", "The P11 staircase fits constructed losses much better than finite extremal losses. Neither decides O-C1.", "lab/p11_staircase/fits.csv; lab/p11_staircase/finite.csv", "Seek asymptotic comparisons independent of the construction.", "open", "computer-assisted")
 
+add('A18PAIR', 'gap', 'Everything', 'Any 44-site 3-free subset of [212] has at most 19 unordered pairs at any fixed sum. Both parities and all placements were searched.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search the residual case with at most 19 pairs at every sum.', 'open', 'computer-assisted')
+add('A18D12', 'gap', 'Everything', 'Any 65-site 3-free subset of [365] has overlap at most 51 with the ternary seed. The C++ search reached twelve deletions. A second implementation agrees at nine and ten.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search candidates omitting at least thirteen seed sites.', 'open', 'computer-assisted')
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

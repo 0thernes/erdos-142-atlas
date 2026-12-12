@@ -1,0 +1,76 @@
+{
+  "budget": 9,
+  "table": [
+    {
+      "k": 0,
+      "masks": 1,
+      "leftPrefixes": 0,
+      "rightMasks": 0,
+      "maxPool": 0
+    },
+    {
+      "k": 1,
+      "masks": 32,
+      "leftPrefixes": 0,
+      "rightMasks": 0,
+      "maxPool": 2
+    },
+    {
+      "k": 2,
+      "masks": 496,
+      "leftPrefixes": 8,
+      "rightMasks": 216,
+      "maxPool": 6
+    },
+    {
+      "k": 3,
+      "masks": 4960,
+      "leftPrefixes": 16,
+      "rightMasks": 232,
+      "maxPool": 11
+    },
+    {
+      "k": 4,
+      "masks": 35960,
+      "leftPrefixes": 2,
+      "rightMasks": 2,
+      "maxPool": 18
+    },
+    {
+      "k": 5,
+      "masks": 201376,
+      "leftPrefixes": 4,
+      "rightMasks": 4,
+      "maxPool": 23
+    },
+    {
+      "k": 6,
+      "masks": 906192,
+      "leftPrefixes": 0,
+      "rightMasks": 0,
+      "maxPool": 26
+    },
+    {
+      "k": 7,
+      "masks": 3365856,
+      "leftPrefixes": 0,
+      "rightMasks": 0,
+      "maxPool": 26
+    },
+    {
+      "k": 8,
+      "masks": 10518300,
+      "leftPrefixes": 0,
+      "rightMasks": 0,
+      "maxPool": 27
+    },
+    {
+      "k": 9,
+      "masks": 28048800,
+      "leftPrefixes": 0,
+      "rightMasks": 0,
+      "maxPool": 23
+    }
+  ],
+  "witnesses": 0
+}
