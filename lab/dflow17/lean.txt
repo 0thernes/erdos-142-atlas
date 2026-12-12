@@ -1,0 +1,5 @@
+'DFlow17.lowerAt' depends on axioms: [propext, Quot.sound]
+'DFlow17.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlow17.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlow17.lower' depends on axioms: [propext, Quot.sound]
+'DFlow17.sharpness' depends on axioms: [propext, Quot.sound]

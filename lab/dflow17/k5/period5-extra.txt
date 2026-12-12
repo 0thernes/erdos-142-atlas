@@ -1,0 +1,3 @@
+D=25 period=53 threshold=30 nodes 33197621 49918044 38103029 excluded
+D=25 period=54 threshold=31 nodes 22150150 29818558 22626582 excluded
+D=25 period=55 threshold=31 nodes 82927718 117347760 93546709 excluded

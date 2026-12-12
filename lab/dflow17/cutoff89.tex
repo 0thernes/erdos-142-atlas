@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\scor}{\sigma}
+\setlength{\emergencystretch}{2em}
+\title{A unique period of length 89 for six-term progressions\\with differences at most eleven}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington, USA\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{December 11, 2026 \quad $\cdot$ \quad Working paper}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among binary words avoiding six occupied sites in arithmetic progression
+with common difference from 1 to 11, the limiting maximal density is $58/89$.
+We prove a sharp affine bound for every length, classify the periodic maximizers,
+and give an explicit threshold for the eventual recurrence of the extremal
+function. The main computation visits $144{,}923{,}597$ prefixes. Only eight
+branches end by deletion of a repeated block. A second computation verifies
+the bound through a finite graph. We distinguish the computer-assisted
+enumeration from the parts checked in the Lean kernel.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} 11B25, 05D05, 68R15.
+
+\section{The finite cutoff problem}
+In the bounded-difference problem of Raff and Zeilberger~\cite{RZ}, write
+$f_D(n)$ for the maximum weight of a binary word on $[0,n)$ containing no
+six ones at positions $i,i+d,\ldots,i+5d$ for $1\le d\le D$. We call such
+a word legal at cutoff $D$. Let $\beta_6(D)=\lim_n f_D(n)/n$. The limit
+exists by subadditivity, since a legal word splits into legal pieces.
+A periodic word must satisfy the constraint across every seam, even when
+progression sites coincide modulo its period.
+
+The Atlas entry NW12B3~\cite{Atlas} placed $\beta_6(11)$ between $13/20$
+and $15/23$. The method below uses the prefix-surplus principle of the
+Atlas and an equality test on the same path. We need no assumption about
+the period of a hypothetical better word. The asymptotic formula sought
+in Erd\H{o}s problem 142, where differences are unrestricted, remains open.
+
+\begin{theorem}\label{main}
+With $f=f_{11}$, for every $n\ge0$,
+\[
+ \left\lceil\frac{58n}{89}\right\rceil\le f(n)
+ \le\left\lfloor\frac{58n+464}{89}\right\rfloor.
+\]
+There is exactly one finite legal word with $89\wt(w)-58|w|=464$.
+It has length 81 and weight 58. The only periodic maximizers of
+$\beta_6(11)=58/89$ are translates of the repetition of the word $W$
+below. Moreover $f(n+89)=f(n)+58$ for $n\ge237{,}186$.
+\end{theorem}
+
+\noindent The two words, read left to right with positions starting at zero, are
+\begin{center}
+\scriptsize\ttfamily
+W = 01110111101111011100000111110111101011011110111000101111010001110111101101011110111110000\\
+A = 111110111101111011110111100000011110111101111011110000001111011110111101111011111
+\end{center}
+Checking $89\cdot11$ pairs of starts and steps verifies $W$ cyclically.
+A uniformly chosen starting phase has expected weight $58n/89$ in a window
+of length $n$. The heaviest phase proves the lower bound. Direct checking
+gives legality of $A$. Both checks are included in the verifier.
+
+\section{Removing exactly one period}
+Put $\scor(w)=89\wt(w)-58|w|$. A one adds 31 and a zero subtracts 58.
+Call a word nonnegative if every prefix has nonnegative score.
+A shortest counterexample to the score bound must be nonnegative,
+since deleting a negative prefix leaves a higher score.
+A context is the last 55 letters. They suffice to test each appended bit,
+as the largest forbidden span is $5\cdot11$.
+
+Inspect positions $t=55+89j$, where $t$ counts letters already read.
+If the contexts and scores at $t$ and $t+89$ coincide, erase the intervening
+89 letters. The remainder has the same score, is legal, and retains
+nonnegative prefixes if the original word had them. Indeed the context
+seen by each continuation is unchanged. The same block can be repeated
+any number of times at that position.
+
+\begin{lemma}[Finite enumeration]\label{tree}
+Explore legal nonnegative words from the empty word, stopping on the
+first context and score match described above. Every visited score is
+at most 464. Exactly one visited word attains 464, namely $A$.
+All paths before a match have length at most 593. Each match removes a
+rotation of $W$.
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+The complete verifier is \texttt{erase89.cpp}. At depth $n$, it appends
+a zero exactly when the current score is at least 58. It appends a one
+unless some $d\le11$, $5d\le n$, has all five letters at
+$n-d,\ldots,n-5d$ (in steps of $d$) equal to one. These are precisely
+the two possible children. The program fails on reaching an unresolved
+word of length 594. It compares letters directly. A visit includes the
+root or a stopped leaf. The complete counts are
+\[
+ 144{,}923{,}597\text{ visits},\qquad 8\text{ matches},\qquad
+ 1\text{ word at the peak}.
+\]
+The matches grouped by starting length, score, and zero-based rotation
+of $W$ are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Start & Score & Rotation & Multiplicity\\ \midrule
+55 & 192 & 78 & 1\\
+144 & 192 & 32 & 1\\
+144 & 103 & 0 & 6\\ \bottomrule
+\end{tabular}
+\end{center}
+No approximate comparison or hash-based identification enters this search.
+\end{proof}
+
+Deleting matches until none remain proves the upper bound in
+Theorem~\ref{main}. A word of score 464 cannot have a negative prefix
+and must reduce to $A$. None of the length-55 factors of $A$ is the
+final context of a rotation of $W$, as the verifier checks. Thus even
+the last deletion could not have produced $A$. This proves finite uniqueness.
+
+\section{Structure and stability}
+At a checkpoint mark an insertion site if its context equals the last
+55 letters of a rotation $R$ of $W$ and its score is at least
+$-\min_{u\text{ prefix of }R}\scor(u)$. Exactly then that rotation
+can be inserted with unchanged context, unchanged final score and
+no negative prefix. The 89 rotation contexts are pairwise different.
+
+\begin{lemma}\label{normal}
+Every nonnegative word is either of length at most 593 or has the form
+$uR^jv$, with $j\ge1$, $R$ a rotation of $W$, $55\le |u|\le144$ and
+$|v|\le190$. On deleting the copies of $R$ the resulting word is a
+visited word with no stopped match.
+\end{lemma}
+\begin{proof}
+The same traversal checks that each path before a match has at most one
+marked site. There are eight marked prefixes in the entire search.
+Over all marked paths the maximum site position is 144 and the maximum
+remaining length after the site is 190. These checks include paths
+terminated voluntarily before their next child.
+
+Erase the first match. Its starting position is marked and the prefix up
+to that position is unchanged. No earlier match can appear. The next match,
+if any, must start at or after that site since consecutive checkpoints are
+89 letters apart. A strictly later start would give two marked sites on the
+prefix preceding that match. Thus every deletion is at the same position.
+The context there determines the same rotation each time. This proves
+the description and the bounds.
+\end{proof}
+
+Rotate any optimal periodic word just after a minimum of its partial scores
+on a period. Its period score is zero, so all prefixes of its infinite
+repetition are nonnegative. By Lemma~\ref{normal} arbitrarily long segments
+agree with the 89-periodic sequence. A segment of length the least common
+multiple of the two periods already forces agreement everywhere up to phase.
+Coprimality of 58 and 89 forces primitive period 89.
+
+\begin{corollary}\label{stability}
+A legal cyclic word of positive deficit $\Delta=58n-89\wt(w)$ consists,
+after rotation and removal of at most $511\Delta$ letters, of at most
+$\Delta$ runs of rotations of $W$. Each run is a consecutive subword of
+the original cyclic word. Also $\beta_6(12)\le101/155<58/89$.
+\end{corollary}
+\begin{proof}
+Cut immediately after the first minimum of the score on a period,
+including its endpoint. In this rotation the final score is strictly
+smaller than at any preceding position. Split at successive strict record
+lows. Each piece consists of a nonnegative word followed by a zero
+causing a drop $\delta\ge1$ below the previous record. The drops sum
+to $\Delta$.
+
+Reduce the nonnegative part as above. Its length plus the last zero is
+$\ell\le594$ and $31\ell\equiv-\delta\pmod{89}$. For $\delta=1$ this
+gives $\ell\equiv66\pmod{89}$, hence $\ell\le511$. Otherwise
+$\ell\le594\le511\delta$. The removed copies of $W$ in each piece
+form a single run. Keeping those runs proves the stated estimate.
+
+At cutoff 12 each full rotation of $W$ contains a step-12 progression
+without wrapping, verified at all phases. Thus a nonnegative piece can
+never encounter a match. At every visited prefix of score $h<58$ the
+verifier records the ratio $(n+1)/(58-h)$, using integer cross-products.
+Among prefixes avoiding step 12 this ratio is at most 155. A legal finite
+word at cutoff 12 therefore has complete record-drop pieces of total
+length at most 155 times their total drop and a final nonnegative part
+of length at most 593 and score at most 464. Its score is at most
+$464-(n-593)/155$. Division and passage to the limit give
+$(58-1/155)/89=101/155$.
+\end{proof}
+
+\section{Eventual recurrence}
+An optimal word has nonnegative final score by phase averaging.
+Split it at strict record drops as before, leaving a final nonnegative
+part of score $h$. The total drop is at most $h\le464$. If no piece
+admits a detected deletion then its length in total is at most
+$511h$ plus the length of the last part. For $h\le462$ this is at most
+$511\cdot462+593$. For $h=463$ the last length is $58$ modulo 89,
+hence at most 592. For $h=464$ it is 81 by finite uniqueness.
+The largest of these bounds is $237{,}185$.
+
+Thus for every $n\ge237{,}186$ an optimizer contains an erasable block
+of weight 58. Its 55 preceding letters lie within the same piece, so
+erasure and repetition preserve both external joins of the whole word.
+Inserting into an optimizer of length $n$ and deleting from one of
+length $n+89$ give the two inequalities of Theorem~\ref{main}.
+The threshold is sufficient and need not be minimal.
+
+\section{A stronger bound at cutoff twelve}
+A second finite test improves the preceding estimate.
+\begin{theorem}
+For every $n$, $237 f_{12}(n)\le154n+1272$, with equality at
+$n=81$. In particular $\beta_6(12)\le154/237<13/20$.
+\end{theorem}
+\begin{proof}
+Use the auxiliary score $s=20\wt(w)-13|w|$ and target
+$x=237\wt(w)-154|w|=(237s+|w|)/20$.
+The traversal in \texttt{k6d12/verify12.mjs} follows legal prefixes
+while $s\ge0$. At a first exit, it checks $x\le0$. At multiples of 20
+from 60 onward, it compares the last 60 letters with earlier such
+checkpoints. The two stopped returns have lengths 60 and 100, both
+with change $-20$ in $s$, so both have negative change in $x$.
+The 60-letter context covers every allowed progression.
+
+The computation visits $133{,}043{,}444$ nonnegative prefixes, checks
+$60{,}970{,}602$ exits, and verifies $x\le1272$ throughout the visited
+tree. In a shortest violation, an exit prefix can be discarded, or a
+stopped return can be erased. Either operation leaves a shorter violation.
+Thus there is none. Direct testing at cutoff 12 gives legality of $A$,
+and $237\cdot58-154\cdot81=1272$.
+\end{proof}
+
+\section{Verification and attribution}
+The independent verifier \texttt{verify\_stability.cpp} uses raw 55-bit
+suffixes at positive multiples of 89. For each suffix it stores the
+largest nonnegative height reached. A greater height permits every
+continuation possible from a smaller one. A fresh traversal from the
+root and every stored maximum checks all 89-step transitions and their
+intermediate heights. It verifies $1{,}589{,}903$ states and
+$125{,}647{,}691$ replay visits. After removal of three self-loops the
+transition graph is acyclic, and no path meets two loop-bearing vertices.
+The two traversals use different checkpoint phases.
+
+In \texttt{DFlow17.lean}, Lean 4.35.0 checks the periodic construction,
+the sharpness example and the splice lemma. Its upper and density
+theorems assume \texttt{TreeCheck}, the finite assertion of
+Lemma~\ref{tree} needed for the reduction. The external enumeration
+discharges that mathematical premise. The full computation and the
+classification arguments have not been replayed in the Lean kernel.
+
+This working paper was prepared with Codex assistance in the collaborative
+Atlas project. The Antigravity and Neon work on the earlier six-term
+bracket and the Atlas strict-prefix reductions are prior contributions.
+No publication priority or peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{RZ} P. Raff and D. Zeilberger,
+\href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html}
+{Finite analogs of Szemer\'edi's theorem}, in \emph{Gems in Experimental
+Mathematics}, Contemporary Mathematics \textbf{517} (2010), 313--319.
+\bibitem{Atlas} A. S. Donahue and collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215cebcffe5a131b517e2074b07e4afdce244b9}
+{Erd\H{o}s 142 Atlas}, entry NW12B3, \texttt{lab/zig\_dflow\_frontier}
+and \texttt{lean/StrictPrefixReduction.lean}, revision \texttt{b215ceb}.
+\end{thebibliography}
+\end{document}

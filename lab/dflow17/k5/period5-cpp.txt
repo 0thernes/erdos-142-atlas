@@ -1,0 +1,16 @@
+D=25 period=27 threshold=16 nodes 1767 419 68 excluded
+D=25 period=29 threshold=17 nodes 6464 631 28 excluded
+D=25 period=31 threshold=18 nodes 13351 1071 36 excluded
+D=25 period=33 threshold=19 nodes 14897 2738 348 excluded
+D=25 period=35 threshold=20 nodes 73775 7391 140 excluded
+D=25 period=37 threshold=21 nodes 127872 5221 79 excluded
+D=25 period=39 threshold=22 nodes 125939 14314 1111 excluded
+D=25 period=41 threshold=23 nodes 547645 14364 128 excluded
+D=25 period=43 threshold=24 nodes 1107176 24143 165 excluded
+D=25 period=45 threshold=26 nodes 718045 70274 2028 excluded
+D=25 period=47 threshold=27 nodes 2935068 46294 205 excluded
+D=25 period=49 threshold=28 nodes 6163061 115925 396 excluded
+D=25 period=51 threshold=29 nodes 5925508 251806 5180 excluded
+D=25 period=52 threshold=29 nodes 29623735 1552710 5016 excluded
+D=26 period=53 threshold=30 nodes 25786970 202713 411 excluded
+D=26 period=54 threshold=31 nodes 19025218 2204808 18439 excluded

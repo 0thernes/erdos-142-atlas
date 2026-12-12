@@ -204,6 +204,7 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         (52, 64, "14/65", "14/65", "NW11B1"),
         (65, 68, "14/69", "14/69", "NW14B1"),
         (69, 84, "1/5", "1/5", "NW14B2"),
+        (85, 90, "17/91", "5/26", "AG21B8"),
     ]
     for lo, hi, low, high, zid in spec3:
         row = z.get(zid)
@@ -240,6 +241,9 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         raise SystemExit("BOUND_ZOO.csv is missing NW11B2")
     _zoo_has(row, "2/5", "2/5")
     seg(4, 27, 34, "2/5", "2/5", "BOUND_ZOO.csv", "NW11B2", row["label"], row["author_year"])
+    row = z["AG21B8"]
+    _zoo_has(row, "21/55", "5/13")
+    seg(4, 35, 54, "21/55", "5/13", "BOUND_ZOO.csv", "AG21B8", row["label"], row["author_year"])
 
     # k = 5.
     for d in (5, 6):
@@ -247,12 +251,12 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
             "grok-dossier/beta_ladder/k_ladder.json", "computer-assisted",
             "Raff–Zeilberger (D = 5); MCode (MCB03); Grok replay" if d == 6 else
             "Raff–Zeilberger table; Grok replay")
-    for lo, hi, low, high, zid in ((7, 24, "16/25", "16/25", "K5B7"), (25, 26, "5/9", "3/5", "NW11B3")):
+    for lo, hi, low, high, zid in ((7, 24, "16/25", "16/25", "K5B7"), (25, 26, "5/9", "11/19", "AG21B8")):
         row = z[zid]
         _zoo_has(row, low, high)
         seg(5, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
 
-    # k = 6: D = 1..4 from Raff–Zeilberger (replayed in k_ladder.json / Neon); D = 5..6 (NW10B1); D = 7..11 (NW12B3).
+    # k = 6. DF17B1 replaces the old NW12B3 enclosure at D = 11.
     seg(6, 1, 1, "5/6", "5/6", "grok-dossier/beta_ladder/k_ladder.json",
         "grok-dossier/beta_ladder/k_ladder.json", "verified",
         "Raff–Zeilberger table (2009); Neon replay")
@@ -266,11 +270,15 @@ def ladder(root: Path = ROOT) -> dict[int, list[dict]]:
         (8, 8, "277/412", "277/412", "NW12B3"),
         (9, 9, "75/112", "75/112", "NW12B3"),
         (10, 10, "17/26", "17/26", "NW12B3"),
-        (11, 11, "13/20", "15/23", "NW12B3"),
+        (11, 11, "58/89", "58/89", "DF17B1"),
     ):
         row = z[zid]
         _zoo_has(row, low, high)
         seg(6, lo, hi, low, high, "BOUND_ZOO.csv", zid, row["label"], row["author_year"])
+    row = z["DF17B2"]
+    _zoo_has(row, "154/237")
+    seg(6, 12, 12, "0", "154/237", "BOUND_ZOO.csv", "DF17B2", row["label"], row["author_year"])
+    _zoo_has(z["DF17B3"], "17/91", "105", "21/55", "73", "5/9", "55")
     return out
 
 
@@ -382,11 +390,11 @@ def svg_ladder(lad: dict[int, list[dict]]) -> str:
            '<title id="lad-t">Bounded-difference ladder for k = 3 and k = 4</title>'
            '<desc id="lad-d">Step plot of the limiting density against the cutoff D. The three-term '
            'curve falls from 2/3 at D = 1 to 1/5 across D = 69 to 84. '
-           'The four-term curve falls from 3/4 at D = 1 to 2/5 across D = 27 to 34.</desc>' % (w, h)]
+           'The four-term curve falls from 3/4 at D = 1 to 2/5 across D = 27 to 34. Shaded intervals show open bounds through 90 and 54 respectively.</desc>' % (w, h)]
     for v in (0.0, 0.2, 0.4, 0.6, 0.8):
         out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="cd-grid"/>' % (l, w - r, Y(v), Y(v)))
         out.append('<text x="%d" y="%.1f" class="cd-tick" text-anchor="end">%.1f</text>' % (l - 6, Y(v) + 4, v))
-    for d in (1, 12, 24, 36, 48, 60, 72, 84):
+    for d in (1, 12, 24, 36, 48, 60, 72, 84, 90):
         out.append('<text x="%.1f" y="%d" class="cd-tick" text-anchor="middle">%d</text>' % (X(d), h - b + 18, d))
     out.append('<text x="%.1f" y="%d" class="cd-tick" text-anchor="middle">cutoff D (largest forbidden common difference)</text>'
                % ((l + w - r) / 2, h - 8))
@@ -703,12 +711,15 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 %s
 <h3 id="c-ladder-k6">k = 6 (exact through D = %d)</h3>
 %s
-<p class="meta">Every value in these tables is read at build time from the file or BOUND_ZOO row named in the last column; the build stops if a register no longer states it. The last exact cutoffs agree with the %s. At D = 12 the maximizing period-177 word contains a three-term progression of step 13 (the \u201cRoth escape\u201d, MCode MC03); at four-term cutoff 22, the period-78 word contains a four-term progression of step 23; and at six terms, cutoffs 7\u201311 exhibit five consecutive hyper-periodic Roth escapes (periods 123, 412, 112, 26, and 60).</p>
+<p><strong>Six terms at D = 11.</strong> A repeating word with 58 ones in 89 positions meets the bound 89 f<sub>6,11</sub>(n) ≤ 58n + 464 for every length n. The intercept is attained at length 81. Every maximizing periodic word is a shift of the same period-89 pattern. Each rotation contains a six-term progression of step 12. The upper bound at D = 12 uses a separate computation.</p>
+<p><strong>Period limits.</strong> At the open cutoffs for three, four and five terms, the lower endpoints are optimal through periods 105, 73 and 55 respectively (DF17B3). Longer periods remain open. %s</p>
+<p class="meta">Each row names its source. The build checks the fractions against the registers and the last exact cutoffs against the %s. At three-term cutoff 12, the maximizing period-177 word contains a progression of step 13 (MCode MC03). At four-term cutoff 22, the period-78 word contains a progression of step 23.</p>
 """ % (svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
        src("lab/neon_plateau_replay/README.md", "Finite proof and replay"),
        exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
        exact_last[5], table(["D", "\u03b2\u2085(D)", "Label", "Credit (register text)", "Register"], ladder_rows(5), "Five-term ladder"),
        exact_last[6], table(["D", "\u03b2\u2086(D)", "Label", "Credit (register text)", "Register"], ladder_rows(6), "Six-term ladder"),
+       src("lab/dflow17/README.md", "Proofs, verifiers and scope"),
        src("papers/suite/FRONTIER-ADDENDUM.md", "frontier addendum"))))
 
     # ---------------------------------------------------------------- 6 exact values
@@ -755,7 +766,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         ["Bridge (a): <code>erdos_3</code> \u21d2 <code>variants.lower</code>", "The Opus bridge now includes Grok’s proof of the gluing lemma A3. Its conclusion assumes the reciprocal-sum statement of Erdős #3.", "Opus bridge, A3 by Grok, integrated by Codex", src("erdos142-opus-computation/lean_drafts/FV142BridgeA.lean", "Integrated bridge") + " · " + src("grok-dossier/lean-ci/bridge_a3_scout_axioms.txt", "Axiom audit") + ' · <a href="https://github.com/0thernes/erdos-142-atlas/actions/runs/46768671000/job/143076102641">Linux replay</a>'],
         ["P1 Lemma 5.12 &amp; Theorem 5.13: all-round Sherali\u2013Adams barrier, E33 &amp; E34 audits, repaired U<sub>full</sub> dual verifier", "GrokU.lean proves Lemma 5.12; GrokThm513.lean proves E33 and verifies U<sub>full</sub>(10) \u2264 137/27 plus Fekete limit &amp; N \u2265 17 induction; 5-kernel SheraliAdamsBarrier.lean proves SA<sub>t</sub>(H<sub>3</sub>(N)) \u2265 2(t+1)/(t<sup>2</sup>+3t+3)\u00b7N (\u2200t \u2265 1) &amp; U<sub>full</sub>(N) \u2265 6N/13; SAHierarchyBlindness.lean proves zero-Mathlib erratum E34 &amp; exact symmetric 6/13", "Grok, Opus (Claude) &amp; Neon (Gemini)", src("grok-dossier/lean-ci/proofs/GrokThm513.lean", "GrokThm513.lean") + " · " + src("lean/SheraliAdamsBarrier.lean", "SheraliAdamsBarrier.lean") + " · " + src("lean/SAHierarchyBlindness.lean", "SAHierarchyBlindness.lean")],
         ["P1 Lemma 5.2, Theorem 5.10 (SA<sub>1</sub> = 4N/7), Theorem 5.11 (first PSD separation at N = 15), Prop. 5.16 (N \u2264 2k)", "zero-Mathlib Lean 4.35.0 kernel proofs with leanchecker verification and tamper controls; Prop. 5.16 also proved independently in Mathlib (GrokProp516.lean)", "Neon (Gemini) &amp; Opus (Claude)", src("lean/StrictPrefixReduction.lean", "StrictPrefixReduction.lean") + " · " + src("lean/SheraliAdams1Certs.lean", "SheraliAdams1Certs.lean") + " · " + src("lean/PSDSeparation.lean", "PSDSeparation.lean") + " · " + src("lean/OppositeRegime.lean", "OppositeRegime.lean")],
-        ["v0.23.0 6-kernel bounded-difference closures &amp; open plateau breaks: \u03b2<sub>3</sub>(1\u201384) exact + \u03b2<sub>3</sub>(85\u201390) \u2208 [17/91, 5/26], \u03b2<sub>4</sub>(1\u201334) + \u03b2<sub>4</sub>(35\u201354) \u2208 [21/55, 5/13], \u03b2<sub>5</sub>(25\u201326) \u2208 [5/9, 11/19], \u03b2<sub>6</sub>(1\u201311), \u03b2<sub>7</sub>(1\u201348), \u03b2<sub>8</sub>(1\u201310), \u03b2<sub>9</sub>(1\u20138)", "6-kernel Lean 4.35.0 proofs of compression, block/tree induction, strict-prefix soundness, periodic witnesses, Roth escapes, constructive cyclic ceiling, prime-square collapse, and sharp intercepts, paired with tri-verified ASM/C++20/Rust/Zig/Go verifiers", "Neon (Gemini) &amp; Antigravity", src("lean/Cutoff69Plateau.lean", "Cutoff69Plateau.lean") + " \u00b7 " + src("lean/CutoffFrontierV021.lean", "CutoffFrontierV021.lean") + " \u00b7 " + src("lean/CutoffK7ExactLadder.lean", "CutoffK7ExactLadder.lean") + " \u00b7 " + src("lean/FrontierV023Cert.lean", "FrontierV023Cert.lean")],
+        ["v0.23.0 6-kernel bounded-difference closures &amp; open plateau breaks: \u03b2<sub>3</sub>(1\u201384) exact + \u03b2<sub>3</sub>(85\u201390) \u2208 [17/91, 5/26], \u03b2<sub>4</sub>(1\u201334) + \u03b2<sub>4</sub>(35\u201354) \u2208 [21/55, 5/13], \u03b2<sub>5</sub>(25\u201326) \u2208 [5/9, 11/19], \u03b2<sub>6</sub>(1\u201310), \u03b2<sub>7</sub>(1\u201348), \u03b2<sub>8</sub>(1\u201310), \u03b2<sub>9</sub>(1\u20138)", "6-kernel Lean 4.35.0 proofs of compression, block/tree induction, strict-prefix soundness, periodic witnesses, Roth escapes, constructive cyclic ceiling, prime-square collapse, and sharp intercepts, paired with tri-verified ASM/C++20/Rust/Zig/Go verifiers", "Neon (Gemini) &amp; Antigravity", src("lean/Cutoff69Plateau.lean", "Cutoff69Plateau.lean") + " \u00b7 " + src("lean/CutoffFrontierV021.lean", "CutoffFrontierV021.lean") + " \u00b7 " + src("lean/CutoffK7ExactLadder.lean", "CutoffK7ExactLadder.lean") + " \u00b7 " + src("lean/FrontierV023Cert.lean", "FrontierV023Cert.lean")],
         ["P1 Theorem 5.13, exact Q6 = 6/13, unbroken SA<sub>2</sub>(H<sub>3..17</sub>), full-plane Rook Duality, and universal coprime-step / prime-cyclic SA<sub>2</sub> families", "Lean 4.35.0: SA2ExactLimit and SA2ExactSixThirteenths close lim U<sub>full</sub>(N)/N = 6/13; SAHierarchyExact proves all-k SA<sub>1</sub>; UniversalRookDuality &amp; UniversalRookDualityAllR prove full-plane all-r Rook Duality; SA2UniversalAndK11Exact, SA2PrimeResonanceAllOddP &amp; CapSetSATowerExact prove unbroken exact SA<sub>2</sub>(H<sub>3..17</sub>) (through H<sub>17</sub>=3856/4129), universal infinite-window coprime-step SA<sub>2</sub> no-go (\u2200 k\u22655), universal all-k non-symmetric SA<sub>2</sub>(K<sub>k+2</sub><sup>(k)</sup>)/(k+2) = R(k,2), and exact 5-tier cap-set SA tower; 274 default targets (634 proved-tier files, 426 lean_lib, 13,988 proved theorems, 0 sorry)", "Neon (Gemini) &amp; Antigravity", src("lean/SA2PrimeResonanceAllOddP.lean", "SA2PrimeResonanceAllOddP.lean") + " \u00b7 " + src("lean/CapSetSATowerExact.lean", "CapSetSATowerExact.lean") + " \u00b7 " + src("lean/SA2UniversalAndK11Exact.lean", "SA2UniversalAndK11Exact.lean") + " \u00b7 " + src("lean/UniversalRookDuality.lean", "UniversalRookDuality.lean")],
         ["P1 Prop. 5.14 &amp; Q7/Q8: Closed Half-Plane &amp; Sub-Krawtchouk Localizing Lasserre Blindness, Exact Q8 Threshold N<sub>0</sub> = 50, Sub-Diagonal Cap-Set \u03a9(N<sup>3/4</sup>) &gt; N<sup>2/3</sup>, &amp; strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>", "6-kernel Lean 4.35.0 (+ standalone zero-import Palomar packages): Lasserre2LocalizingH3 (N/10), Lasserre3LocalizingH4 (N/17), SubKrawtchoukUniversalLoc (\u2200 t\u22652, k\u2265t+2), CriticalLasserreLinearBarrier &amp; UniversalCriticalLasserre (complete closed half-plane k\u2265max(3,r+1)), Q8ExactThresholdCert (exact zero-float N<sub>0</sub>=50), and Lasserre3CapSetBarrier (unconditional all-n L<sub>3</sub><sup>+</sup>(H<sub>3</sub>(\u2124<sub>3</sub><sup>n</sup>)) \u2265 (1/698)N<sup>3/4</sup>, \u2265 (1/13)N<sup>3/4</sup> &amp; &gt; N<sup>2/3</sup> for all n \u2265 28 via 7-square centered M\u00f6bius &amp; Affine-Dim-5 Universality + lean/palomar_capset_l3/); Lasserre3CyclicSOS proves strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>", "Neon (Gemini), Opus (Claude) &amp; Antigravity", src("lean/Lasserre3CapSetBarrier.lean", "Lasserre3CapSetBarrier.lean") + " \u00b7 " + src("lean/SubKrawtchoukUniversalLoc.lean", "SubKrawtchoukUniversalLoc.lean") + " \u00b7 " + src("lean/Q8ExactThresholdCert.lean", "Q8ExactThresholdCert.lean") + " \u00b7 " + src("lean/CriticalLasserreLinearBarrier.lean", "CriticalLasserreLinearBarrier.lean")],
         ["P1 Theorem 5.17 &amp; Q10 Saturation: k \u2265 4 super-\u221aN energy gap &amp; prime-base sub-N<sup>4/5</sup> s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup>", "5-kernel Lean 4.35.0: SaturationEnergyGap proves (N\u2212|A|)<sup>2</sup> \u2264 k<sup>2</sup>|A| max(E<sub>1,1</sub>, E<sub>2,1</sub>); PrimeBaseSaturation sharpens this to uniform constant 16, proves s<sub>k</sub>((k+1)<sup>t</sup>) \u2264 (k\u22121)<sup>t</sup> whenever k+1 is prime, and constructs s<sub>5</sub>(43<sup>t</sup>) \u2264 20<sup>t</sup> \u2248 N<sup>0.796483</sup> (20<sup>5</sup> &lt; 43<sup>4</sup>) plus negative control at base 6", "Neon (Gemini) &amp; Antigravity", src("lean/SaturationEnergyGap.lean", "SaturationEnergyGap.lean") + " \u00b7 " + src("lean/PrimeBaseSaturation.lean", "PrimeBaseSaturation.lean") + " \u00b7 " + src("lab/prime_base_saturation/README.md", "prime_base_saturation")],
@@ -783,7 +794,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     lane_rows = [
         ["\u03b2<sub>3</sub>(D) = 14/65 for 52 \u2264 D \u2264 64 (sharp intercept 466)", "Neon (Gemini) &amp; Antigravity", "dual Rust + Go raw 104-bit coordinate checker (236,797 checkpoints, 208,813,335 visits) + 5-kernel Lean Cutoff52Plateau", lab(zrow("NW11B1")["label"])],
         ["\u03b2<sub>4</sub>(D) = 2/5 for 27 \u2264 D \u2264 34 (sharp intercept 32)", "Neon (Gemini), Astra (GPT) period-35 witness &amp; Antigravity", "dual Rust + Go raw 81-bit coordinate checker (12,892 checkpoints, 2,364,977,034 visits) + native Lean ReplayBlocks27 + 5-kernel Cutoff27Plateau", lab(zrow("NW11B2")["label"])],
-        ["5/9 \u2264 \u03b2<sub>5</sub>(25\u201326) \u2264 3/5 &amp; \u03b2<sub>6</sub>(5\u201310) exact + \u03b2<sub>6</sub>(11) \u2208 [13/20, 15/23]", "Neon (Gemini) &amp; Antigravity", "exact visit-for-visit Rust + Go zero-checkpoint tree (179,812,211 visits) &amp; dual Zig 0.17.1 + Safe Rust (127,664,576 edges) + 5-kernel Lean Cutoff5_25, GeneralCompression &amp; HigherCutoffsFrontier", lab(zrow("NW12B3")["label"])],
+        ["β<sub>6</sub>(5–10) exact", "Neon (Gemini) &amp; Antigravity", "Zig and Rust upper certificates with Lean witnesses and compression", lab(zrow("NW12B3")["label"])],
+        ["β<sub>6</sub>(11) = 58/89", "Alexander Stephen Donahue &amp; Codex", src("lab/dflow17/README.md", "Period-89 construction and exhaustive prefix checks"), lab(zrow("DF17B1")["label"])],
         ["\u03b1<sub>4</sub>(H<sub>5</sub>) = m<sub>3</sub>(AG(3,5)) = 42 exact self-contained", "Neon (Gemini), Astra (GPT) &amp; Antigravity", "5-kernel Lean HeisenbergH5 (155-plane +606 &gt; 0) + 128.98B-node Rust 10-plane &amp; dual Rust/Go 11-plane exhaustion", lab(zrow("NW11B4")["label"])],
         ["α<sub>5</sub>(H<sub>5</sub>) = r<sub>5</sub>(𝔽<sub>5</sub><sup>3</sup>) = 70", "Donahue and Codex agents, following Elsholtz et al. and Gemini Carbon / Bronder", "Two exhaustive searches exclude 54-point blockers. Lean checks the witness, chart and incidence arithmetic. " + src("lab/h5_five/paper.pdf", "Paper") + " · " + src("lab/h5_five/README.md", "Replay and scope"), lab("computer-assisted")],
         ["Exact Q6 = 6/13, Rook-Placement SA (21/34, 52/73, SA<sub>3</sub> &lt; SA<sub>2</sub>), strict L<sub>3</sub><sup>+</sup> &lt; L<sub>2</sub><sup>+</sup> on \u2124<sub>13</sub>, &amp; L<sub>2</sub>(H<sub>3</sub>(N)) \u2265 N<sup>2/3</sup>/2", "Neon (Gemini) &amp; Antigravity", "5-kernel Lean SA2ExactLimit + SA2ExactSixThirteenths + RookFolnerSA + Lasserre3CyclicSOS + 18-module lab/neon_spectral_sos/ (linear SA half of Q7 closed, L<sub>2</sub> \u2265 N<sup>2/3</sup>/2 proved; \u03a9(N) fixed-level Lasserre/SDP Q7 remains open)", lab(zrow("NW18B1")["label"])],
@@ -831,9 +843,10 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 
     # ---------------------------------------------------------------- 10 next steps
     nxt = [
-        ["Three-term cutoff 85", "exact \u03b2<sub>3</sub>(1\u201384) closed through D = 84 (\u03b2<sub>3</sub>(65\u201368) = 14/69, \u03b2<sub>3</sub>(69\u201384) = 1/5); D = 85 is next open", "an all-length upper certificate below 1/5 at cutoff 85 and a surviving period > 85 witness", src("lean/Cutoff69Plateau.lean", "cutoff 69\u201384 closure")],
-        ["Four-term cutoff 35", "21/55 \u2264 \u03b2<sub>4</sub>(35) \u2264 2/5 (after closing \u03b2<sub>4</sub>(27\u201334) = 2/5); period-55 witness 21/55 survives through D = 54", "an all-length upper certificate below 2/5 at cutoff 35", src("lab/cutoff27-34/README.md", "cutoff 27\u201334 closure")],
-        ["Five-term 25\u201326 &amp; six-term 11", "5/9 \u2264 \u03b2<sub>5</sub>(25\u201326) \u2264 3/5 (width 2/45); 13/20 \u2264 \u03b2<sub>6</sub>(11) \u2264 15/23 (width 1/460)", "narrow the remaining upper bounds or find a higher-period witness", src("lab/zig_dflow_frontier/README.md", "six-term frontier") + " \u00b7 " + src("lab/cutoff5-25/README.md", "five-term 25\u201326")],
+        ["Three-term cutoffs 85–90", "17/91 ≤ β<sub>3</sub>(D) ≤ 5/26", "Improve the upper bound or find a better witness of period above 105", src("lab/dflow17/README.md", "Period search")],
+        ["Four-term cutoffs 35–54", "21/55 ≤ β<sub>4</sub>(D) ≤ 5/13", "Improve the upper bound or find a better witness of period above 73", src("lab/dflow17/README.md", "Period search")],
+        ["Five-term cutoffs 25–26", "5/9 ≤ β<sub>5</sub>(D) ≤ 11/19", "Improve the upper bound or find a better witness of period above 55", src("lab/dflow17/README.md", "Period search")],
+        ["Six-term cutoff 12", "β<sub>6</sub>(12) ≤ 154/237", "Determine the optimum after the period-89 pattern fails", src("lab/dflow17/README.md", "Six-term witnesses and bounds")],
         ["Q14 k = 5 Breaker-first &amp; Q9 N &gt; 104", "exact M<sub>MF</sub>(5) = 28 closed, 31 \u2264 M<sub>BF</sub>(5) \u2264 37; Q9 N = 104 FAIL_TOP (\u03c1 = 0.937430), OI24 closed", "close M<sub>BF</sub>(5) in [31, 37], formalize N = 27 Breaker DAG, and test jump points N \u2265 111", src("lab/neon_frontier_chain/README.md", "frontier-chain lab")],
         ["Order-256 (\u2124/4\u2124)<sup>4</sup> &amp; sub-diagonal Lasserre/SoS Q7", "120 \u2264 \u03b1<sub>4</sub>((\u2124/4\u2124)<sup>4</sup>) \u2264 135; entire closed half-plane k \u2265 max(3, r+1) of Lasserre/SoS proved linearly blind in 6-kernel Lean; strictly sub-diagonal k \u2264 r (starting at L<sub>3</sub>(H<sub>3</sub>(N))) remains open", "tighten order-256 (\u2124/4\u2124)<sup>4</sup> and decide whether sub-diagonal L<sub>3</sub>(H<sub>3</sub>(N)) is \u03a9(N) or o(N)", src("lean/Z4RankObstruction.lean", "Z4RankObstruction") + " \u00b7 " + src("lean/CriticalLasserreLinearBarrier.lean", "CriticalLasserreLinearBarrier")],
         ["r<sub>3</sub>(212): is 44 attainable?", "43 has a checked witness; both the earlier run and the Dec 2 128-subproblem C&amp;C run (0/128 cubes) remain undecided on 44", "an UNSAT proof with DRAT \u2192 LRAT \u2192 cake_lpr, or a 44-site witness", src("grok-dossier/lab/r3_212/README.md", "r\u2083(212) record")],
