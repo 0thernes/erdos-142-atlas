@@ -728,6 +728,7 @@ lab/entropy_distance/CycleWitness.lean	-	-	no	10	0	0	no	no
 lab/entropy_distance/Deletion.lean	-	-	yes	10	0	0	no	no
 lab/entropy_distance/Main.lean	-	-	no	5	0	0	no	no
 lab/entropy_distance/Price.lean	-	-	yes	6	0	0	no	no
+lab/entropy_distance/Threshold.lean	-	-	no	6	0	0	no	no
 lab/entropy_distance/Triangle.lean	-	-	yes	11	0	0	no	no
 lab/entropy_e1/Cover.lean	-	-	yes	6	0	0	no	no
 lab/entropy_e1/Crossing.lean	-	-	yes	3	0	0	no	no

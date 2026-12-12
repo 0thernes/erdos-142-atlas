@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## v0.25.0 — 2026-12-12
+
+- [Counting](lab/entropy_distance/README.md). A single common vertex determines the threshold of the deletion argument for all ranks at least three. The new [Lean theorem](lab/entropy_distance/Threshold.lean) improves the triple factor from 239/250 to 47789/50000. The finite scan still rules out 46/49 per deletion.
+- [Behrend constructions](docs/research/REFLECTION_DOUBLING.md). Five register entries distinguish the reported asymptotic bounds from replayed numerical evidence. The independent checker reproduces the positive integer margin and detects a failed stronger test.
+- [Research guide](INDEX.md). The links separate proofs, replay evidence, open questions and the ten-format edition. The five-paper suite retains its historical edition number.
+
+### Research since 0.24.3
+
 - Prove three families of [saturation bounds and a finite inverse test](lab/scale_windows/README.md). Distinguish the conditional counting application and audit the evidence for items 8–28.
 
 - **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)

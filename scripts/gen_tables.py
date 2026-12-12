@@ -1083,6 +1083,30 @@ BOUNDS.append((
     "proof-checked", "lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified",
 ))
 
+# Reflection-doubling reports and finite checks, Atlas issue #6.
+BOUNDS.extend([
+    ("RD6B1", "k=3, reflection-doubling cone tower", "r_3(N) >= N * 2^(-2.50735 sqrt(log_2 N)) eventually",
+     "Dylan Strijker 2026", "lower",
+     "Explicit eventual Lean statement inspected. No local rebuild for this entry.",
+     "reported", "https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/lean/Statements.lean#L74-L92, docs/research/REFLECTION_DOUBLING.md"),
+    ("RD6B2", "k=3, refined cone tower", "C_4c < 2.50725 (base 2) via growth 0.580036",
+     "Dylan Strijker 2026", "lower",
+     "Manuscript attributes this refinement to the Python certificate, separate from RD6B1.",
+     "reported", "https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/paper/main.tex#L46-L58, docs/research/REFLECTION_DOUBLING.md"),
+    ("RD6B3", "k=3, two-state displacement", "Growth in [0.580509532383, 0.580509588166] for this choice, natural-log coefficient 2.08585534",
+     "Deldor14 2026", "lower",
+     "Two-state geometry, reflected successor and height argument. Base-2 coefficient about 2.50536759.",
+     "reported", "https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md, docs/research/REFLECTION_DOUBLING.md"),
+    ("RD6B4", "k=3, step 57 rational refinement", "Candidate C_4c <= 2 sqrt(2 log_2(100000000/58050957))",
+     "Danil Pokulevskii (555tery) 2026-12-09", "lower",
+     "Conditional on inherited geometry and transfer. Separate historical 2129985-node artifact described in log, no replay here.",
+     "unverified", "https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7558369402, docs/research/REFLECTION_DOUBLING.md"),
+    ("RD6B5", "k=3, two-state rational displacement", "Reported C_4c <= 2 sqrt(2 log_2(100000000/58050963)) < 2.5053671906",
+     "Danil Pokulevskii (555tery) 2026-12-10, building on Deldor14", "lower",
+     "Original and independent finite checks pass all 4227201 nodes. Continuous interpolation, height and probabilistic integer transfer need independent mathematical review.",
+     "reported", "https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367, docs/research/REFLECTION_DOUBLING.md"),
+])
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -3116,6 +3140,12 @@ add("TRI142F4", "blindspot", "Everything",
     "Determine whether restricting to largest sets changes the asymptotic criterion.", "fixed", "proof-checked")
 
 # Sharp cut bounds and sampling at powers of two.
+with (ROOT / "seats" / "codex-e126-distance.tsv").open(encoding="utf-8", newline="") as distance_file:
+    distance_rows = csv.reader(distance_file, delimiter="\t")
+    next(distance_rows)
+    for distance_row in distance_rows:
+        add(*distance_row)
+
 with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline="") as split_file:
     for split_row in csv.DictReader(split_file, delimiter="\t"):
         add(*(split_row[field] for field in ("id", "class", "zone", "finding", "evidence", "next", "status", "label")))

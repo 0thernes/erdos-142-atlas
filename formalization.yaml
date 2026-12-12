@@ -3,9 +3,9 @@
 # Playbook v1.3 §8 #9 / Gemini 6-Layer Verification Stack Layer 2
 schema: palomar-formalization-v1
 package: erdos-142-atlas
-version: "0.24.3"
-edition: "Edition 12.0"
-date: "2026-12-08"
+version: "0.25.0"
+edition: "Atlas 0.25.0 (five-paper suite 12.0)"
+date: "2026-12-12"
 repository: "https://github.com/0thernes/erdos-142-atlas"
 homepage: "https://0thernes.github.io/erdos-142-atlas/"
 problem_reference: "https://www.erdosproblems.com/142"
@@ -13,10 +13,10 @@ problem_status: "OPEN — no asymptotic formula or order of magnitude for r_k(N)
 review_status: "Working research atlas; AI-assisted; not human peer-reviewed."
 
 author:
-  name: "Alexander S. Donahue"
+  name: "Alexander Stephen Donahue"
   alias: "0thernes"
   orcid: "0009-0006-8168-9648"
-  affiliation: "Independent researcher, Spokane, WA, USA"
+  affiliation: "Independent Researcher, Spokane, Washington"
   role: "Problem selection, direction, repository maintenance, release governance"
 
 license:
@@ -120,15 +120,12 @@ lean_projects:
       - "grok-dossier/lean-ci/proofs/TamperMustFail.lean"
 
 corpus_metrics:
-  tracked_lean_files: 474
-  proved_tier_files: 462
-  proved_tier_theorems: 9695
-  fenced_open_draft_files: 8
-  proved_tier_sorries: 0
-  proved_tier_custom_axioms: 0
-  proved_tier_admits: 0
-  proved_tier_native_decide: 0
-  audited_axioms_root: 896
+  source_inventory: "docs/LEAN_INDEX.md"
+  inventory_scope: "Counts from the source lexer at release. See the linked index for the live tree. Declarations include drafts and are not a count of proofs replayed."
+  tracked_lean_files: 925
+  source_declarations: 17112
+  deletion_distance_replay: "lab/entropy_distance/axioms.txt"
+  deletion_distance_kernel_modules: 9
   fence_audit_script: "scripts/lean_sorry_fence_audit.py"
   statement_fidelity_table: "docs/STATEMENT_FIDELITY.md"
   algorithms_reference: "docs/ALGORITHMS_AND_COMPLEXITY.md"

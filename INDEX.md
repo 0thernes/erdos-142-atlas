@@ -19,7 +19,8 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Five thirds](lab/five_thirds/README.md) | proof-checked, unrefereed | [Rational interpolation and a 29-row proof](lab/five_thirds/Envelope.pdf) |
 | [SP-34](lab/uniform_doubling/README.md) | proof-checked, unrefereed | [Seven scale comparisons](lab/uniform_doubling/Doubling.pdf) and the [audit of targets 8–28](lab/uniform_doubling/coverage8-28.md) |
 | [Attack 25](lab/exceptional_cutoffs/README.md) | derived, unrefereed | [Cutoff comparison paper](lab/exceptional_cutoffs/cutoffs.pdf), four finite Lean modules and [45 ratios](lab/exceptional_cutoffs/ratios.tsv) |
-| [Item 26, deletion distance](lab/entropy_distance/README.md) | proof-checked finite bound and counterexample | [Paper](lab/entropy_distance/distance.pdf) and [items 8–28 review](lab/entropy_distance/ROADMAP.md) |
+| [Reflection-doubling towers](docs/research/REFLECTION_DOUBLING.md) | bounds RD6B1–RD6B5 and the transfer question | [Replays](docs/research/REFLECTION_REPLAY.txt) |
+| [Item 26, deletion distance](lab/entropy_distance/README.md) | proof-checked finite bound and counterexample | [Paper](lab/entropy_distance/distance.pdf), [sharper criterion](lab/entropy_distance/threshold.pdf) and [items 8–28 review](lab/entropy_distance/ROADMAP.md) |
 | [Item 26, sharp overlap penalty](lab/entropy_e1/README.md) | finite Lean proof, paper-only transfer | [Manuscript](lab/entropy_e1/crossing.pdf), exact equality examples and the degree-one test for E1 |
 | [Counting exchanges](lab/entropy_exchange/README.md) | proof-checked | [Paper](lab/entropy_exchange/exchange.pdf), [Lean](lab/entropy_exchange/ExchangeBounds.lean) and [interval search](lab/entropy_exchange/optima.txt) |
 | [Roadmap items 8–28](lab/partition_law/coverage.md) | derived | Crosswalk of the 21 targets, their evidence and unresolved claims |

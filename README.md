@@ -1,5 +1,14 @@
 # Erdős #142 — The Joint Fixed Point
 
+**Erdős #142 is open.** This Atlas studies the largest subsets of an interval with no nonconstant arithmetic progression of a prescribed length. The bounds register distinguishes reported results from finite computations and checked proofs.
+
+[Research guide](INDEX.md) · [Bounds](BOUND_ZOO.csv) · [Studies 8–28](lab/entropy_distance/ROADMAP.md) · [Open questions](https://github.com/0thernes/erdos-142-atlas/issues?q=is%3Aissue%20is%3Aopen) · [Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) · [Download the research edition](white-paper/ERDOS_142_ATLAS.zip)
+
+**12 December · Counting and constructions.** The [deletion bound](lab/entropy_distance/README.md) now uses 47789/50000 for triples. The [reflection-doubling comparison](docs/research/REFLECTION_DOUBLING.md) records the independent numerical replay and the remaining geometric questions.
+
+<details>
+<summary>Research updates by topic and date</summary>
+
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.
@@ -44,6 +53,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 **Adjacent ratios · 11 December 2026.** For one fixed $3\le j\le4096$, the ratio $r_j(n)/r_{j+1}(n)$ tends to zero on a set of upper natural and upper logarithmic density one. The range $3\le j\le64$ uses Raghavan’s preprint. The numerical index and the all-length limit remain open. [Proof and scope](lab/adjacent_windows/README.md) · [Paper](lab/adjacent_windows/paper.pdf) · [Lean](lab/adjacent_windows/Windows.lean)
 
+</details>
+
 ## Start here
 
 **12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal k-AP-free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md)
@@ -51,7 +62,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md) · [Verified Dossier DOI and study SWHID](docs/EDGE_TRANSFER_CITATION.md). The numerical asymptotic formula remains open.
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 
-**Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) give a factor of 239/250 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
+**Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) and [sharper criterion](lab/entropy_distance/threshold.pdf) give a factor of 47789/50000 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
 
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
 
@@ -106,12 +117,12 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Verify in one command.** With [`just`](https://github.com/casey/just), Python 3.12 and [elan](https://github.com/leanprover/elan) installed, run `just ci-local` from the repository root. It runs the text, number and novelty checks, the regression tests and the kernel checks of the finite Lean facts, which are what the required Grok workflows run. `just papers` rebuilds and verifies the five PDFs, and `just --list` shows every recipe.
 
-**Sync a Windows workstation with GitHub.** From PowerShell 7 or Windows PowerShell 5.1, run [`scripts/local-sync.ps1`](scripts/local-sync.ps1). The default `-RepoPath` is `Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142`. The script checks tools and free RAM, stashes local changes, fetches, fast-forwards `main` (`git pull --ff-only`; it never rebases or force-pushes), pushes any local commits, and runs `just ci-local` (or the same Python checks if `just` is missing). Optional `-Lean` compiles the Mathlib Lean files and, when at least 14 GiB of RAM is free, the 12 GiB `GrokMaxCardEnumTable` theorem that default CI cannot run; `-Certs` runs the certificate inventory. It then prints recent Actions runs on `main`, the latest release and the repository About. `-Release vX.Y.Z` creates that GitHub release only after the local checks pass, attaching the five paper PDFs and `SHA256SUMS` (the tag must already exist on origin). `-DryRun` plans the same steps without changing anything. A matching Bash script is [`scripts/local-sync.sh`](scripts/local-sync.sh). Timestamped logs go to `.tmp/local-sync/`.
+- **Local synchronization.** From the repository root, preview the changes with `.\scripts\local-sync.ps1 -RepoPath (Get-Location).Path -DryRun`. Read [the script](scripts/local-sync.ps1) before enabling writes.
 
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Playbook v1.3 43-item scorecard](docs/PLAYBOOK_V13_COMPLIANCE.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.24.3 (Edition 12.0; [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.25.0 ([latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
@@ -133,7 +144,11 @@ The [local-density specialist paper](papers/local-density/INDEX.md) includes the
 
 For every $k\ge4$, an inclusion-maximal progression-free set of odd size $s$ in an $N$-site interval satisfies $N\le s(s-1)+1$. The proof explains why a missing midpoint prevents the same argument at $k=3$. The graph-solver audit includes two rejected false certificates and a before-and-after timing comparison on identical inputs. [Parity theorem and finite replay](lab/saturation_endpoints/README.md) · [Solver counterexamples and measurements](lab/mcode_graph_replay.md) · [Repository source inventory](AUDIT_REVIEW.md)
 
-## Where others lead (honest frontier, checked 7 Dec 2026 PT)
+## Frontier comparison
+
+[Reflection-doubling update, 12 December](docs/research/REFLECTION_DOUBLING.md) compares the Strijker, Deldor14 and Pokulevskii claims with the multi-species tower. The finite witness at 0.58050963 passed independent replays. The reported asymptotic constant still depends on the analytic argument.
+
+### Historical comparison checked 7 December 2026
 
 Strict reading: **the atlas does not lead any track of Erdős #142 outright.** Erdős #142 is open. The table lists, for each of ten tracks, who is ahead and where the atlas stands. Labels: *refereed*, *preprint*, *unverified* (self-posted or asterisked on [Tao's constants page](https://teorth.github.io/optimizationproblems/)), *retracted*. Sources are in [SOURCES.md](SOURCES.md) and [BOUND_ZOO.csv](BOUND_ZOO.csv).
 
