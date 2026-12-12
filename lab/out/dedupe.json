@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 839,
-    "merged_claims": 839,
+    "input_claims": 840,
+    "merged_claims": 840,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 819,
+      "in": 820,
       "out": 18,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 274,
       "construction": 64,
       "asymptotic": 128,
-      "meta": 373
+      "meta": 374
     },
     "reflection_edges": []
   },
@@ -29495,6 +29495,40 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "a0c959a6025cefaccdee3d123adf349571f577a3a6947e9d8da75563f7910fbb",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "C32F1",
+      "seat": "GLM",
+      "zone": "Formalization",
+      "cls": "gap",
+      "statement": "Two exact checkers support Lambda > 2.22965686417 given Lu's filling inputs. Lean proves synchronization and matrix inequalities. The cap-set transfer and the matrix computation remain outside Lean.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "C32B1, lab/capacity32/README.md, Lu Lemma 5.1 and Proposition 5.2, Linge 9e6632a"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"C32B1, lab/capacity32/README.md, Lu Lemma 5.1 and Proposition 5.2, Linge 9e6632a\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "cb8bc2fb414c8dd636c2cfb472ae1d72def090eee572324bf8efc19bd4957285",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

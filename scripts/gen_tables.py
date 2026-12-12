@@ -1044,6 +1044,13 @@ BOUNDS.extend([
      "proof-checked", "lean/Lasserre2AbelianMonoidal.lean; lean/VerifyV024RescuedAxioms.lean; HB14B2; doi:10.1137/S1052623400366802; priority: unverified"),
 ])
 
+BOUNDS.append((
+    "C32B1", "cap set F_3^n", "Lambda > 2.22965686417 conditional on Lu's alphabets and grouped filling",
+    "Donahue project, 11 December 2026, building on Lu, LaVerdi and Linge", "lower",
+    "32-step synchronization and five strict spectral rounds from 2. Finite field only.",
+    "computer-assisted", "lab/capacity32/README.md and verify_walk.py, arXiv:2611.30110v1, LIN4A, priority: unverified",
+))
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -2870,6 +2877,12 @@ add("SA3A14U", "gap", "Formalization",
     "For the third-round interval relaxation the 35-row dual and its reflections give an eventual upper bound 7776/20165 + 1/m for each positive integer m. The exact limit is still open.",
     "lab/sa3-angle14/Angle14.lean theorem Angle14.interval_upper and lab/sa3-angle14/upper.json",
     "Close the residual width 9704/9981675 without a shape restriction.", "fixed", "proof-checked")
+
+add("C32F1", "gap", "Formalization",
+    "Two exact checkers support Lambda > 2.22965686417 given Lu's filling inputs. Lean proves synchronization and matrix inequalities. The cap-set transfer and the matrix computation remain outside Lean.",
+    "C32B1, lab/capacity32/README.md, Lu Lemma 5.1 and Proposition 5.2, Linge 9e6632a",
+    "Verify the grouped filling argument and connect the 32-step dynamic program to the spectral theorem.",
+    "open", "computer-assisted")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

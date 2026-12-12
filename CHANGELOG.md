@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Cap-set growth, 4a (11 December 2026).** The [32-step construction](lab/capacity32/README.md) gives a computer-assisted candidate Λ > 2.22965686417 conditional on Lu’s filling result. C32B1 records the bound and C32F1 records the remaining proof gap. This concerns finite fields. The interval problem stays open.
+
 - **Problem 22, 11 December 2026.** [Coefficient shape](lab/interval_shape/README.md) gives complete rows through 80 from OEIS A334892, independent enumeration through 64, and paper arguments for initial log-concavity and upper-tail descent. Infinitude and universal unimodality remain open. The [companion register](lab/interval_shape/FINDINGS.tsv) records the scope separately from the numbered edition.
 
 - **Round-three interval relaxation (11 December 2026).** [Angle 14](lab/sa3-angle14/README.md) raises the lower bound to 952/2475 by two exact enumerations and lowers the upper bound to 7776/20165 by a Lean-checked interval certificate. The proposed 8/21 interval limit is refuted.

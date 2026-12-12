@@ -1,0 +1,308 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[breaklinks=true,colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rad}{\rho}
+\newcommand{\ord}{\mathrm O}
+\newcommand{\mrk}{\mathrm T}
+\title[Two scores for ternary caps]{Two scores for synchronizing 32-step walks\\in the ternary cap-set construction}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Computer-assisted research draft, 11 December 2026.}
+\date{11 December 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05D05, 11B75}
+\keywords{cap set, synchronization, transfer matrix, arithmetic progression}
+\begin{document}
+\begin{abstract}
+We give a two-score selection rule on the 27-row gadget used by
+Linge. One test counts source ports. The other separates the second
+port state by an inequality that need not be an equality on every
+compatible triple. With 32 steps the two exclusions reduce to
+$64>63$ and $98<99$. Using Lu's seven-dimensional filling result,
+five rational certificates from a nine-point cap give the proposed
+lower bound $\Lambda>2.22965686417$. We isolate the inputs taken
+from Lu and the parts checked in Lean and by integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $r(d)$ for the maximum size of a subset of $\F_3^d$ in which
+$x+y+z=0$ forces $x=y=z$. Cartesian products give
+$r(d+e)\ge r(d)r(e)$, so $\Lambda=\lim_{d\to\infty}r(d)^{1/d}$
+exists and equals the supremum. Lu \cite{lu} uses a two-colour recursion
+and a grouped filling of the open coordinates. LaVerdi \cite{lav}
+varies walk length and score windows. Linge \cite{ling} uses
+an eight-bit gadget and 33 steps, reporting $2.2296496059$.
+Here we keep the gadget and vary the separation of the two bad states.
+The argument below uses no previously claimed decimal as a seed.
+
+\begin{theorem}\label{thm}
+Assume the seven-dimensional two-colour alphabets and grouped-node
+bounds in \cite[Section 5, including Lemma 5.1 and Table 2]{lu},
+with the filling guarantee of Proposition 5.2. Then
+\[
+                 \Lambda>2.22965686417.
+\]
+\end{theorem}
+The improvement over the decimal reported in \cite{ling} is
+$0.00000725827$. The result concerns vector spaces over $\F_3$.
+It gives no asymptotic formula for the interval problem Erd\H{o}s~142.
+
+\section{Preliminaries and the two scores}
+Use the following masks from \cite{ling}, in increasing order:
+\[
+\begin{gathered}
+18,29,39,46,57,75,78,85,99,109,116,120,135,139,\\
+156,170,173,177,180,198,205,209,216,226,229,233,236.
+\end{gathered}
+\]
+Write $r_j$ for bit $j$ of a mask $r$, counting from the least significant
+bit. The ports are $i=r_0$ and $j=1-r_1$. The five seven-dimensional
+slots have indices $2,3,5,6,7$. Their number of ones is $m$.
+The scalar at bit 4 has activity flag $a=1-r_4$.
+A one on a real bit means marked. A walk is an ordered list of 32 masks
+in which each target equals the next source, including across the seam.
+Three rows are compatible when none of bits $2$ through $7$ has
+exactly two ones. Compatibility of walks means compatibility at every step.
+
+A compatible triple of rows has state $s$ if the three sources and
+the three targets both sum to $s\in\{1,2\}$. The live rows are
+those occurring in such triples. The sole remaining row is 236.
+Use the scores in Table~\ref{tab}. A walk is retained if it contains
+236, or if both of the following tests hold:
+\[
+ Z=\sum_{t=0}^{31}(1-i_t)\le21,\qquad
+ H=h_0(r^{(0)})+\sum_{t=1}^{31}h(r^{(t)})\ge33.
+\]
+\begin{table}[ht]
+\caption{Scores indexed by the four entries $(i,j,m,a)$.}\label{tab}
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Type & A & B & C & D & E & F\\
+$(i,j,m,a)$ & 0000 & 0031 & 0130 & 1021 & 1120 & 1141\\
+\midrule
+$h_0$ &1&3&5&0&2&0\\
+$h$   &1&2&3&0&1&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{sync}
+Any three compatible retained walks coincide, with the time origin fixed.
+\end{lemma}
+\begin{proof}
+For clarity we spell out the finite enumeration. For each of the
+$\binom{29}{3}-27=3627$ nonconstant unordered triples $u,v,w$ with
+repetition, form the mask
+\[
+ (u\mathbin{\&}v\mathbin{\&}\neg w)
+ \mathbin{|}(u\mathbin{\&}w\mathbin{\&}\neg v)
+ \mathbin{|}(v\mathbin{\&}w\mathbin{\&}\neg u).
+\]
+Here the operations are bitwise. The mask is always nonzero. Keep
+only masks with no bit above bit 1. For these compatible rows either
+the source sum is 2 or the target sum is 1. Restricting to equal sums
+gives 30 triples in each state, with combined support all rows except
+236. The state-2 type multisets are exactly
+$\mathrm{AEE},\mathrm{BEF},\mathrm{BFF},\mathrm{CDF}$.
+This is the loop in \texttt{audit} of \texttt{verify.py}.
+
+Give port sums $0,1,2,3$ respective ranks $1,0,2,1$.
+A constant row triple preserves rank. A nonconstant compatible
+triple cannot increase rank, with equality only in state 1 or 2.
+On a cycle every rank is therefore constant. If any row triple is
+nonconstant the entire cycle has one common state, since the ranks
+of the two mixed sums are unique. No walk then contains 236.
+
+In state 1 the three zero counts sum to $2\cdot32=64$,
+whereas the tests allow at most $3\cdot21=63$.
+In state 2 the four multisets above contribute respectively
+$5,5,3,5$ at step zero and $3,3,2,3$ at every other step.
+Thus the three $H$ scores sum to at most $5+31\cdot3=98$,
+whereas the tests require $3\cdot33=99$.
+\end{proof}
+
+The slack on $\mathrm{BFF}$ explains the choice of scores.
+On the six types let $q=(-2,-1,0,0,1,0)$. Its sum on each state-2
+triple is nonpositive. We take $h=3(1-i)+q$ and
+$h_0=5(1-i)+2q$. The distinguished step is also where a scalar
+is removed. The two tests need no table of admissible prefixes.
+
+\section{Filling and transfer}
+Here we specify the precise input to the argument from
+\cite[Sections 2, 4 and 5]{lu}. A marked scalar is zero and an ordinary
+scalar is a freely signed unit. At a seven-dimensional position use
+Lu's marked alphabet $M$ or ordinary alphabet $U$ according to the bit.
+An ordinary isolated letter is recorded (64 choices), leaving a formal
+weight $Y$ for the active alternative. A marked position has weight $X$.
+The key two-colour facts are that a zero sum cannot have exactly two
+marked letters, and a monochromatic zero sum recovers the same local
+record with zero sum on its open coordinates.
+
+At step 16 reserve bit 5 for the previous level. Read this bit as
+its output colour $b$, where $\ord=0,\mrk=1$. At step 0 remove
+the scalar, keeping only the positive sign if active, and take its
+flag as output colour $a$. This is the deletion in \cite[Proposition
+2.3]{lu}. Indeed, in a putative triple with two active flags one can
+restore $+1,-1,0$. For three equal flags one can restore three equal
+scalars. In either case the restored triple has zero sum, so its
+walks are compatible. Lemma~\ref{sync} forces them to coincide,
+contradicting unequal flags in the first case and recovering the
+record in the second. Recursing from an ordinary point in dimension
+zero gives the same two-colour properties at each level. Equal
+physical vectors cannot belong to different final records, since
+three copies sum to zero. Each level adds
+$D=32(5\cdot7+1)-7-1=1144$ dimensions.
+
+For completeness we give the numerical hypotheses of the imported
+filling argument. Given $0<z<\Lambda$, set $\beta=z/3$,
+$\eta=313436531305/10^{12}$, and take
+\[
+\begin{array}{c|rrrrr}
+b&144&182&183&252&641\\ \hline
+10^{12}B_b&328092514121&328035264355&328032524173&327984670844&327904358794 .
+\end{array}
+\]
+These are the printed lower endpoints of \cite[Table 2]{lu}. Use
+$H_b(t)$ for the positive root of
+$h^2-\beta\eta t h-\beta^2\eta B_b=0$. For positive $s,v,p,q'$ put
+\[
+\begin{aligned}
+ d&=12+44s,& N&=48+2dv,& x&=(4+4z)/N,& y&=1/16,\\
+ U_0&=\beta\eta(3x+180y),& R&=\beta B_{183}/U_0,&
+ X&=Np,&Y&=128q'.
+\end{aligned}
+\]
+We check the following four strict inequalities with rational arithmetic:
+\[
+\begin{aligned}
+s^{251}&<H_{252}(251/22),&
+ v^{640}&<H_{641}(640/d),\\
+p^{137}(q')^6&<H_{144}(137x+6y),&
+p^9(q')^{718}&<U_0^3 H_{182}(3R+178y).
+\end{aligned}
+\]
+The grouped construction can retain the lower weights at each
+node, discarding any surplus in the estimate before passing to the
+next node. This is why it suffices to use the common printed floors
+for both outputs. By \cite[Proposition 5.2]{lu}, a record with $A$
+marked and $B$ active ordinary positions satisfying
+\[
+              9B\le718A,\qquad 6A\le137B
+\]
+admits a filling of size at least $cX^AY^B$ for a positive constant
+independent of the record length. Positions are pooled across levels
+before filling. This uniformity prevents an exponential loss.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Form a two-by-two matrix $K(X,Y)$, indexed by $(a,b)$.
+Sum over retained walks of that colour pair, multiplying $X$ or
+$64+Y$ for each nonreserved seven-dimensional position, and $1$ or
+$2$ for each remaining marked or ordinary scalar. For $t=1+10^{-6}$ let
+\[
+ K_0=K(X,Y),\quad K_-=K(Xt^{-718},Yt^9),\quad
+ K_+=K(Xt^6,Yt^{-137}).
+\]
+In particular the constant 64 is never tilted.
+Expansion of the ordinary factors shows that
+$(K_0^n)_{00}$ counts the weighted depth-$n$ records with both exterior
+colours ordinary. The two tilted sums overcount the two tails outside
+the filling cone because their respective exponents are positive
+there. By record recovery and the cap property within each filling,
+\[
+ r(Dn)\ge c\big((K_0^n)_{00}-(K_-^n)_{00}-(K_+^n)_{00}\big).
+\]
+All entries are positive, as witnessed by the positive main lower
+enclosure and identical walk supports for positive prices.
+Thus if $\rad(K_0)>w^D>\max(\rad(K_-),\rad(K_+))$,
+Perron--Frobenius gives $\Lambda\ge\rad(K_0)^{1/D}>w$.
+
+Start at $z=2$. The nine points $(i,j,i^2+j^2)$ over $\F_3$
+form a cap, since a zero sum along a progression would force the
+sum of the squared increments to vanish, and $9>2^3$.
+Table~\ref{chain} supplies the successive targets $w$. The exact
+verifiers below establish the displayed spectral inequalities in
+each row. Each target becomes the next strict seed.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Lower witnesses. Divide the last four columns by $10^{14}$.}
+\label{chain}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$w$ & $s$ & $v$ & $p$ & $q'$\\
+\midrule
+2.229315 & 100349905862158 & 100136922663505 & 100569128039270 & 100481409256864\\
+2.22965637 & 100393312456745 & 100153855445246 & 100697369698293 & 100541204015176\\
+2.2296568634 & 100393373699097 & 100153879332550 & 100697552143828 & 100541288416084\\
+2.22965686416 & 100393373787607 & 100153879367073 & 100697552407509 & 100541288538064\\
+2.22965686417 & 100393373787743 & 100153879367126 & 100697552407915 & 100541288538252\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact computation and Lean verification}
+The dynamic program starts with unit weight at each possible initial
+port. At step $t$ append every row whose source matches the current
+port. Save the initial and current ports, the two colours when
+encountered, and $Z,H$. A blocker makes both tests unnecessary.
+Otherwise cap $Z$ at 22 and $H$ at 33. Both statistics are
+nondecreasing, so capping preserves acceptance. Even a path with
+$Z>21$ can later acquire a blocker. At the end sum only closed
+accepted paths. Induction on the number of appended rows counts each
+rooted word exactly once.
+
+The main verifier \texttt{verify.py} divides each row weight by
+$w^{D_t}$ with $D_t=36-{\bf1}_{t=0}-7{\bf1}_{t=16}$.
+It rounds both transition weights and accumulated state weights
+to multiples of $1/S$ for $S=10^{20}$, downward for $K_0$ and
+upward for each tail. All factors are nonnegative, so these are
+entrywise enclosures of $K_\bullet/w^D$. For an integer matrix
+$P=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+of scaled bounds and $J>\max(a,d)$ test
+\[
+                   \Delta(J)=(J-a)(J-d)-bc.
+\]
+The main matrix has $\Delta(S+1)<0$ and each tail has
+$\Delta(S)>0$. On the last row the respective values of
+$\lfloor 10^{18}|\Delta|/S^2\rfloor$ are
+$175908281$, $62568349746471275$ and $5698031321488886$.
+A second implementation, \texttt{verify\_walk.py}, rounds only
+the seven-dimensional prices before summing integer products and
+uses the quadratic formula with integer square roots. It checks its
+own rational witnesses for the same five targets.
+
+\texttt{Synchronization.lean} verifies the row and walk argument.
+\texttt{Spectral.lean} instantiates the project's two-by-two
+matrix lemmas on five triples of matrices, proving inequalities on
+positive vectors for every power. The Python verifier checks that
+the 15 printed matrices agree with the recomputation. The interval
+arithmetic, the correspondence of the program with the walk sum,
+the alphabet and grouped-node inputs, and the asymptotic passage
+are outside this Lean proof. Independent mathematical review of
+these steps and of priority remains open.
+
+\section*{Acknowledgements}
+The construction uses Lu's recursion, LaVerdi's variable-length
+approach and Linge's gadget. The search, implementations, proof
+development and drafting used OpenAI Codex agents in the
+collaborative Erd\H{o}s~142 project. The two computational checks
+share those mathematical inputs and do not constitute external review.
+
+\begin{thebibliography}{9}
+\bibitem{lu} Z. Lu, \emph{A Constructive Lower Bound for the Growth
+Constant of Ternary Cap Sets}, 2026,
+\href{https://arxiv.org/abs/2611.30110v1}{arXiv:2611.30110v1}.
+\bibitem{lav} A. LaVerdi, \emph{Cap-set lower bound}, 2026,
+\href{https://github.com/alexanderlvdi/capset-lower-bound-/tree/aa3817c}{repository, revision aa3817c}.
+\bibitem{ling} J. Linge, \emph{Cap set capacity}, 2026,
+\href{https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c}{G33 certificate, revision 9e6632a},
+\href{https://github.com/teorth/optimizationproblems/pull/525}{optimizationproblems 525}.
+\end{thebibliography}
+\end{document}

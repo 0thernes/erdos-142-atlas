@@ -142,6 +142,13 @@ class DossierNumbers(unittest.TestCase):
             self.assertIn("/main/" + path, self.page)
             self.assertTrue((ROOT / path).is_file())
 
+    def test_cap_set_candidate(self):
+        self.assertIn('id="cap32"', self.page)
+        self.assertIn("2.22965686417", self.text)
+        self.assertIn("conditional on Lu", self.text)
+        for name in ("paper.pdf", "verify_walk.py"):
+            self.assertIn("/main/lab/capacity32/" + name, self.page)
+
     def test_sampled_interval_update(self):
         self.assertIn('id="sp42"', self.page)
         self.assertIn("SP-43", self.text)

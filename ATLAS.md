@@ -425,6 +425,10 @@ Let `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset of an e
 
 ---
 
+### Cap-set capacity, frontier 4a (11 December 2026)
+
+**Computer-assisted, conditional on Lu’s filling inputs.** The [32-step construction](lab/capacity32/README.md) gives a candidate $\Lambda > 2.22965686417$ for the exponential growth of caps in $\mathbb F_3^n$. The two score tests force incompatible totals of 64 against 63 and 98 against 99. The [paper](lab/capacity32/paper.pdf) derives the spectral transfer and the [integer verifier](lab/capacity32/verify_walk.py) starts at 2. The improvement over the decimal in S81 is 0.00000725827. The result depends on S62, especially Lemma 5.1 and Proposition 5.2. See C32B1 and C32F1. Priority is unverified and the interval problem remains open.
+
 ## 8. The saturation dual and the hitting set
 
 ### 8.1 Saturation

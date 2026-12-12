@@ -16,6 +16,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Behrend 4c, six side stages](lab/behrend_4c/README.md) | computer-assisted | Exact lower witness at λ = 0.5603029834, fixed-cut upper witness at 0.560302961, [paper](lab/behrend_4c/paper.pdf) and continuous Green–Wolf transfer in Lean |
 | [P11 staircase and digit lifts](lab/p11_staircase/README.md) | computer-assisted | [Five-term bound](lab/p11_staircase/paper.pdf), four-term obstruction, exact window certificates and 686 finite cases |
 | [Problem 22, coefficient shape](lab/interval_shape/README.md) | computer-assisted, paper-only | [Complete rows through 80](lab/interval_shape/summary.csv), [theory](lab/interval_shape/shape.pdf), four Lean files and [companion findings](lab/interval_shape/FINDINGS.tsv) |
+| [Cap-set constant 4a, 32 steps](lab/capacity32/README.md) | computer-assisted | [Conditional Λ > 2.22965686417](lab/capacity32/paper.pdf) using Lu’s filling result. Two exact checks and Lean synchronization. |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | Exact profile at λ = 0.5603029833, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
 | `VERSION` | 0.23.0 | single version source |

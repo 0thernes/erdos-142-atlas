@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 792 | 395 | — | 396 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 793 | 395 | — | 397 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,7 +22,7 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 396 | The recorded question or action is outstanding in its source row. |
+| open | 397 | The recorded question or action is outstanding in its source row. |
 | fixed | 308 | The row records a repair or a resolved defect. |
 | accepted | 72 | The observation or result is retained under its stated evidence label. |
 | refuted | 15 | Evidence contradicts the recorded claim. Its history is preserved. |
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 396 findings whose source row says open, the later review records the following outcomes.
+Of the 397 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 362 |
+| No later adjudication recorded | 363 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 396 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 151, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 15.
+Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 15.
 
 ## A. Sweep items
 
@@ -230,7 +230,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | AX17 | problem | computer-assisted | open | The cutoff-39 positive-prefix certificate closes the whole plateau: beta_3(D)=3/13 for every 39 <= D <= 51. The upper bound is 13 f_39(n) <= 3n + 85, verified on 11,481,450 histories and 11,503,082 transition inequalities with maximum labe… | lab/astra_prefix_crosscheck/cutoff39.md; lab/astra_prefix_crosscheck/cutoff39.tsv; lab/astra_prefix_crosscheck/check.cpp | close D=52; push to D=53+; independent replay |
 | RV05 | gap | computer-assisted | open | The period-65 14-site witness survives through cutoff 64. The historical cutoff-39 upper of 3/13 was tightened at cutoff 52: 14/65 <= beta_3(52) <= 11/48 (NW6B1). | lab/atlas_review_20261130/verify_witnesses.py; lab/astra_prefix_crosscheck/cutoff52-lower.md | Determine the exact density at cutoff 52. |
 
-### Atlas owners (original register) (151)
+### Atlas owners (original register) (152)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -288,6 +288,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | C26 | concern | computer-assisted | open | Two-limit Salem-Spencer count: 1 vs 1.2915 at 3^j and 2*3^j. | lab E6 | no-constant |
 | C27 | concern | computer-assisted | open | Behrend normalized constant 2.45-10.97; 22 local maxima. | lab E8 | fit |
 | C28 | gap | computer-assisted | open | r3/r4 0.569 at 142; r4/r5 0.746; r5/r6 0.870. | lab E7 | asymptotic? |
+| C32F1 | gap | computer-assisted | open | Two exact checkers support Lambda > 2.22965686417 given Lu's filling inputs. Lean proves synchronization and matrix inequalities. The cap-set transfer and the matrix computation remain outside Lean. | C32B1, lab/capacity32/README.md, Lu Lemma 5.1 and Proposition 5.2, Linge 9e6632a | Verify the grouped filling argument and connect the 32-step dynamic program to the spectral theorem. |
 | D02 | blindspot | verified | open | beta_3(12)=56/177; 177-cycle unique; period 19 reoptimization; 2/3363 drop. | finite_range | analyze |
 | D04 | blindspot | verified | open | 54/202 lattice; 13 minimal sufficient; 19 maximal insufficient; same density, different constraints. | constraint_cores | dedupe case |
 | D05 | gap | derived | open | Slow variation of beta or delta open; cleanest route. | SCALE_COMPARISON | prove/test |
