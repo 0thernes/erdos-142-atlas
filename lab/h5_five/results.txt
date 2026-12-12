@@ -1,0 +1,66 @@
+g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.1.0
+
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+Python 3.12.10
+
+verify.py
+
+plane minima {9: -1650, 10: -705, 11: 261, 12: 1233, 13: 2121, 14: 2835, 15: 3770} class minimum 5
+remaining parallel classes [(9, 9, 9, 9, 18), (9, 9, 9, 10, 17), (9, 9, 9, 11, 16), (9, 9, 10, 10, 16)]
+right progressions 15500 distinct supports 775
+witness occupancy [(0, 35), (1, 40), (2, 225), (3, 220), (4, 255)]
+
+Witness70.lean
+
+'FivePointWitness.lower_bound' depends on axioms: [propext, Quot.sound]
+
+Chart5.lean
+
+'FivePointChart.right_iff_line' depends on axioms: [propext, Quot.sound]
+
+Pencil54.lean
+
+'Pencil54.excludeEight' depends on axioms: [propext, Quot.sound]
+'Pencil54.largePlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pencil54.fromFlags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pencil54.fourCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+positive.cpp (the same valid geometry can occur at multiple leaves)
+
+sizes 28375 252600 1135 2759
+possible 2 4 3 9 1344605 16868391 1344605 21103911 29138687
+possible 2 4 3 9 1344605 16868391 1344605 21103911 29138687
+positive control: 2 surviving leaves
+
+search.cpp (cumulative counts)
+
+sizes 28375 252600 1135 2759
+job 3 2 4 11 2759/2759 checked 78286625 candidates 0
+job 3 2 4 10 2759/2759 checked 156573250 candidates 0
+job 3 2 4 9 2759/2759 checked 234859875 candidates 0
+job 2 3 4 10 2759/2759 checked 931783275 candidates 0
+job 2 4 3 10 2759/2759 checked 1628706675 candidates 0
+complete 1628706675 0
+
+cross.cpp 0 (progress lines omitted)
+
+planar 28375 252600 translation reps 1135 ordered 2759 unordered 1425 covered 1288225
+done 1 4 3 K=9 D=11 cases 78286625 relaxed hits 0
+done 1 4 3 K=8 D=10 cases 78286625 relaxed hits 0
+done 1 4 3 K=7 D=9 cases 78286625 relaxed hits 0
+full task 0 relaxed hits 0
+
+cross.cpp 1 (progress lines omitted)
+
+planar 28375 252600 translation reps 1135 ordered 2759 unordered 1425 covered 1288225
+done 1 4 3 K=9 D=10 cases 696923400 relaxed hits 0
+done 3 1 4 K=9 D=10 cases 359955000 relaxed hits 0
+full task 1 relaxed hits 0
+
+cross_control.cpp
+
+controls K=9 D=11 feasible 16 infeasible 16
+controls K=8 D=10 feasible 16 infeasible 16
+controls K=7 D=9 feasible 16 infeasible 16
+controls K=9 D=10 feasible 15 infeasible 17

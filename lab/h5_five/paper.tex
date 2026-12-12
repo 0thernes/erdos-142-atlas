@@ -1,0 +1,307 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\AG}{\mathrm{AG}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Line-free sets in affine three-space over five elements]{The maximum size of a line-free set in affine\\ three-space over five elements}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Computational research note. Independent review and priority assessment remain open.}
+\date{December 11, 2026}
+\subjclass[2020]{Primary 51E21, 05D05. Secondary 11B25, 05B25}
+\keywords{Affine blocking sets, finite geometry, arithmetic progressions, Heisenberg group}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{abstract}
+We give a computer-assisted proof that the minimum size of a set meeting every
+line of $\AG(3,5)$ is $55$. A signed count of incident line--plane pairs
+forces a hypothetical $54$-point blocking set to meet some plane in at
+least $16$ points. Only four parallel-section profiles remain. Three
+specified sections reduce completion to a bipartite neighbourhood problem
+on two sets of $25$ vertices. Exhaustion rules out all four profiles.
+The known $70$-point construction is therefore optimal, also for
+five-term right progressions in the Heisenberg group over $\F$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $r_5(\F^3)$ be the maximum cardinality of a subset containing no full
+affine line. Elsholtz et al.~\cite{elsholtz} gave a $70$-point example
+in Figure~4 and the upper bound $73$ in Theorem~1.5. A December 2026
+preprint by Gemini Carbon, directed by Justin Bronder~\cite{carbon},
+reports $72$ by a parity and flag-counting argument. We use that approach
+as a starting point for a different certificate at size $71$. We do
+not assume the preprint's conclusion.
+
+\begin{theorem}\label{main}
+One has $r_5(\F^3)=70$. The same maximum holds for subsets of
+$H_5$ avoiding distinct five-term right progressions.
+\end{theorem}
+The upper bound uses exhaustive search. This concerns a finite group.
+The asymptotic problem for subsets of the integers in Erd\H os
+problem \#142 remains separate.
+
+\section{Preliminaries and lower bound}
+Write $H_5$ as triples with product
+\[
+ (x,y,z)(u,v,w)=(x+u,y+v,z+w+xv).
+\]
+The change of coordinates $T(x,y,z)=(x,y,z-3xy)$ used in the Atlas
+four-term calculation~\cite{atlas} is a bijection. For $a=(x,y,z)$
+and $g=(u,v,w)$, the third coordinate of $ag^t$ is
+$z+tw+txv+\binom t2uv$. Since $3=1/2$ in $\F$,
+\[
+ T(ag^t)=T(a)+t(u,v,w+xv-3(xv+yu+uv)).
+\]
+At fixed $a$ the direction map is triangular and bijective, taking
+the identity to zero. Thus $T$ carries the supports of the distinct
+right progressions onto precisely the affine lines.
+
+The five horizontal masks of \cite[Fig.~4]{elsholtz} in reading order,
+with bit $x+5y$ counted from the least significant bit and $y$ increasing
+upwards, are
+\[
+ (4415744,\ 32209826,\ 16686040,\ 12450520,\ 32209826).
+\]
+Their weights are $6,16,16,16,16$. Of the $775$ lines, the numbers
+meeting this set in $0,1,\ldots,5$ points are respectively
+$35,40,225,220,255,0$. The check in \texttt{verify.py} constructs both
+families of supports directly. This supplies the lower bound.
+
+\section{A forced large section}
+A blocker meets every affine line. It suffices to exclude a blocker $B$
+of size $54$, since any smaller blocker could be enlarged. In a plane
+$P$ write $s=|P\cap B|$ and let $h_i$ count the lines of $P$ containing
+$i$ points of $B$. We have $h_0=0$ and
+\begin{equation}\label{mom}
+ \sum_{i=1}^5 h_i=30,\qquad \sum i h_i=6s,\qquad
+ \sum i(i-1)h_i=s(s-1).
+\end{equation}
+These count lines, point--line incidences and ordered pairs of distinct
+points, respectively.
+
+\begin{lemma}\label{par}
+Put $q=h_2+h_4$. If $s$ is odd, then $q\le24$ and $3h_2+h_4\ge25-s$.
+If $s$ is even, then
+\[
+ q\ge6,\qquad 9h_2+13h_4-3s\le q(q-1).
+\]
+In particular every planar blocker has size at least nine.
+\end{lemma}
+\begin{proof}
+In each of the six parallel classes in the plane, five occupancies
+sum to $s$, so at least one has the parity of $s$. Let $t_x$ count
+even lines through $x$. The six occupancies there sum to
+$s+5\,\mathbf{1}_{B}(x)$. Thus $t_x$ has this same parity. If $s$ is
+odd, every outside point lies on an even line, proving the first claim
+by counting outside incidences. For even $s$, points in $B$ have odd
+$t_x$ and hence $t_x(t_x-1)\ge3(t_x-1)$. At the other points $t_x$ is
+even and $t_x(t_x-1)\ge t_x$. Two different lines meet at most once, so
+\[
+ q(q-1)\ \ge\ \sum_x t_x(t_x-1)
+ \ \ge\ 3(2h_2+4h_4-s)+(3h_2+h_4).
+\]
+If there were a blocker of size at most eight, enlarge it to eight.
+A full line would require four additional points for its parallels.
+Three lines of occupancy four would cover at least $12-3=9$ points.
+Thus $h_5=0$ and $h_4\le2$. Now \eqref{mom} gives $h_2=3h_4-2$,
+so $q\ge6$ forces $h_4=2$ and $h_2=4$. The even inequality gives
+$38\le30$, a contradiction.
+\end{proof}
+
+There are $31$ plane directions and five planes in each direction.
+A line with $i$ points of $B$ belongs to six planes whose
+sizes sum to $54+5i$, because every point off the line occurs once.
+In particular, if $s\ge15$ then $h_1=0$, since $15+5\cdot9>54+5$.
+
+\begin{proposition}\label{force}
+Some plane contains at least $16$ points of $B$.
+\end{proposition}
+\begin{proof}
+Choose $k=(6,9,7,0,-7)$ indexed by $i=1,\ldots,5$ and put
+\[
+ W(P)=\sum_{i=1}^5 k_i h_i(6s-54-5i).
+\]
+Summing first over the six planes through each line gives
+$\sum_P W(P)=0$. Suppose all sizes are at most $15$.
+Minimizing over nonnegative integer histograms satisfying
+\eqref{mom}, Lemma~\ref{par} and the singleton restriction gives
+\[
+\begin{array}{c|rrrrrrr}
+s&9&10&11&12&13&14&15\\\hline
+\min W&-1650&-705&261&1233&2121&2835&3770
+\end{array}
+\]
+The table needs only two loops. For $0\le h_4,h_5\le30$, set
+\begin{align*}
+ h_3&=(s^2-13s+60)/2-3h_4-6h_5,\\
+ h_2&=-s^2+19s-90+3h_4+8h_5,\qquad
+ h_1=30-h_2-h_3-h_4-h_5.
+\end{align*}
+Discard inadmissible rows and evaluate $W$ on the rest.
+The minimum sum of the displayed bounds for five sizes of total $54$
+is $5$, attained at $(9,10,10,10,15)$. Indeed, the linear estimate
+$945(s-9)-1650$ sums to $255$ and is valid up to size $12$.
+Sizes $13$, $14$ and $15$ cost $9$, $240$ and $250$ respectively from this estimate.
+With just nine units of excess above five nines, the worst possible
+loss is $\max(2\cdot9,240+9,250)=250$. Every parallel class
+has strictly positive weight, contradicting balance.
+\end{proof}
+
+\section{Exhaustive completion}
+Choose the direction of Proposition~\ref{force} as horizontal and
+label the planes by $z\in\F$. The other four planes have size at least
+nine, so the largest has size $M\in\{16,17,18\}$. Distributing the
+remaining $18-M$ excess units gives exactly
+\[
+ (9,9,9,9,18),\quad (9,9,9,10,17),\quad
+ (9,9,9,11,16),\quad (9,9,10,10,16).
+\]
+
+\subsection{Normal forms}
+Label two nine-point sections by $0,1$ and call them $A,B'$.
+If there are at least three nine-point sections, choose three of them.
+Every triple of distinct elements of $\F$ has a unique midpoint among
+its members. Indeed there are ten unordered endpoint pairs and their
+midpoints give distinct triples since two possible midpoints would
+satisfy $3(a-b)=0$. Map the endpoints to $0,1$, so the midpoint goes
+to $3$. Swapping the endpoints exchanges $2$ and $4$. Thus we may put
+the largest plane at $4$. If there are just two nines, use this same
+swap to place a ten at $2$. The largest plane can then be at $3$ or $4$.
+In both situations the ordered pair of sections at $0,1$ is unrestricted.
+
+Represent a planar set by its $25$-bit mask. Enumerating the masks that
+meet all $30$ lines gives $28\,375$ blockers of size nine and $252\,600$
+of size ten. The affine maps
+\[
+ (p,z)\longmapsto (Lp+(1-z)u+zv,z),
+ \qquad L\in\mathrm{GL}(2,5),\quad u,v\in\F^2,
+\]
+translate the first two sections independently. Both can therefore be
+replaced by their least translates, among $1\,135$ choices each.
+Choose the least translate of the least linear image of $A$, then
+minimize the translated $B'$ under the linear stabilizer of the
+translation class of $A$. The $480$ invertible matrices leave $2\,759$
+ordered pair representatives. The third section $C$ runs over
+\emph{all} planar blockers of the required size. In particular it is
+never translated independently after fixing the first two.
+
+\subsection{Neighbourhood test}
+Let $z,x,y$ be the levels of $C$, the remaining smaller section of size
+$D$, and the largest section of size $M$, respectively. A row $p$ at
+level $y$ and a column $q$ at level $x$ determine a unique transversal,
+whose planar coordinate at level $t$ is
+\[
+ p+(q-p)(t-y)/(x-y).
+\]
+Join $p$ to $q$ if the transversal misses the prescribed blockers at
+levels $0,1,z$. Every nonhorizontal line is tested this way. If $U$
+is the set of $K=25-M$ points outside the blocker at level $y$, then
+every neighbour of $U$ must belong to the blocker at level $x$. Thus
+\begin{equation}\label{test}
+ |U|=K,\qquad \left|\bigcup_{p\in U}N(p)\right|\le D.
+\end{equation}
+The program \texttt{search.cpp} numbers the rows $0,\ldots,24$.
+Some two of any $K$ selected rows coincide modulo $K-1$. It visits
+all such pairs. For a fixed pair one can omit any further row
+forming an earlier visited pair with either endpoint, since a solution
+is still visited at its earliest pair. Starting at the pair, recursively
+include additional rows in increasing order, retaining only those whose
+individual addition keeps the neighbourhood within budget. Stop when
+fewer than the required number remain. Both tests are necessary by
+monotonicity of union. At size $K$, reject any four collinear holes
+by the singleton restriction on the largest section. If exactly $D$
+columns are forced, they must themselves meet every planar line.
+A leaf that survives would need further investigation.
+
+\begin{proposition}\label{comp}
+No parallel class of a $54$-point blocker has any of the four profiles above.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The exhaustive loops over the two normalized sections and the unrestricted
+third section give the following counts. Each row is one placement of
+the levels. The last column counts surviving leaves after the preceding
+necessary tests.
+\[
+\begin{array}{cccc|r|r}
+ (z,x,y)& |C|&D&M&\text{triples tested}&\text{survivors}\\\hline
+ (3,2,4)&9 &11&16&78\,286\,625&0\\
+ (3,2,4)&9 &10&17&78\,286\,625&0\\
+ (3,2,4)&9 &9&18&78\,286\,625&0\\
+ (2,3,4)&10&10&16&696\,923\,400&0\\
+ (2,4,3)&10&10&16&696\,923\,400&0
+\end{array}
+\]
+Each count is $2\,759$ times the number of planar blockers of size
+$|C|$. The labels and pair representatives cover every possible
+placement by the normal forms above. A blocker would survive all
+the tests, whereas the search finds none.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Propositions~\ref{force} and \ref{comp} exclude a blocker of size $54$.
+A line-free set therefore has at most $125-55=70$ points. The masks
+attain the bound, and $T$ transports it to right progressions.
+\end{proof}
+
+\section{Verification architecture}
+The second implementation, \texttt{cross.cpp}, uses levels $0,2$
+for the two endpoint sections. It acts directly on all $1\,135^2$
+pairs of translation representatives and constructs transversals
+by forward stepping. When the largest layer is at their midpoint,
+reversing the endpoints exchanges the two ten-point levels, so only
+$1\,425$ unordered orbits are necessary for that placement.
+For the other placements it uses all $2\,759$ ordered orbits.
+
+This implementation tests \eqref{test} alone. It places the $25$
+row indices on a cycle. The $K$ positive gaps between successive
+chosen rows sum to $25$. Some two adjacent gaps sum to at most
+$\lfloor 50/K\rfloor$, so enumerating all triples within that forward
+span covers every choice. Recursion extends a triple while the
+union fits, always accepting an available row that adds no column.
+The second enumeration tests $1\,291\,738\,275$ triples and finds
+no feasible neighbourhood. These counts cover overlapping mathematical
+cases and should not be added. The positive control in \texttt{positive.cpp}
+uses the complement of the published witness shifted by $z\mapsto z-1$.
+
+\subsection{Lean 4 verification}
+We used Lean 4.35 with its standard library.
+\texttt{Witness70.lean} verifies the witness size and tests all nonzero
+directions at every origin. \texttt{Chart5.lean} proves the correspondence
+of the two avoidance predicates. \texttt{Pencil54.lean} proves the
+integer reduction given the incidence and parity data, including
+cancellation for line pencils and the four sorted profiles. The passage
+from affine geometry to those data is the argument in Section~3.
+The C++ exhaustions are separate computations. Neither the entire
+upper bound nor Theorem~\ref{main} is asserted to have a Lean proof.
+The accompanying files record the commands, outputs and source hashes.
+
+\section*{Acknowledgements}
+The $70$-point construction is due to the authors of \cite{elsholtz}.
+The earlier parity and flag argument \cite{carbon} and the collaborative
+Atlas work \cite{atlas} informed this investigation. OpenAI Codex
+agents developed the reduction, implemented the searches, prepared
+the formal checks and assisted with drafting. Both implementations
+share the geometric argument. External review is invited.
+
+\begin{thebibliography}{9}
+\bibitem{elsholtz}
+C.~Elsholtz, J.~F\"uhrer, E.~F\"uredi, B.~Kov\'acs, P.~P.~Pach,
+D.~G.~Simon and N.~Velich,
+\emph{Maximal line-free sets in $\mathbb{F}_p^n$},
+Period. Math. Hungar. \textbf{90} (2025), 7--21.
+\href{https://arxiv.org/abs/2310.03382}{arXiv:2310.03382}.
+\bibitem{carbon}
+Gemini Carbon, directed by J.~Bronder,
+\emph{An elementary proof of $r_5(\mathbb F_5^3)\le72$},
+\href{https://proofxiv.org/papers/b4736eac-1de6-4c3c-b3b6-1dc089ad0edd}{ProofXiv preprint}, 7 December 2026.
+\bibitem{atlas}
+A.~S.~Donahue and the Erd\H os \#142 Atlas contributors,
+\emph{Exact four-term maximum in $H_5$ and $\AG(3,5)$},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/heisenberg_h5}{Atlas computation and coordinate change}, 2026.
+\end{thebibliography}
+\end{document}

@@ -10,6 +10,8 @@
 
 The modulus-five Heisenberg example leads to a problem about affine lines. A 2010 projective-cap theorem gave the interval 42–44; this atlas closes the exact value self-contained at **$\alpha_4(H_5)=m_3(\mathrm{AG}(3,5))=42$** (`lean/HeisenbergH5.lean` $+606>0$ and independent sharper `lean/H5AffineCap.lean` $+660>186$ 155-plane double counting + dual C++20/Rust/Go exhaustive pencil refutations). [Self-contained $H_5$ closure](lab/heisenberg_h5/README.md) · [Independent $H_5$ verification](lab/neon_frontier_chain/README.md) · [Prior projective analysis](lab/astra_heisenberg/five.md)
 
+**Angle 21 · Five-term progressions in the Heisenberg group · 11 December 2026.** The maximum is **70** in both H₅ and affine three-space over 𝔽₅. The [paper](lab/h5_five/paper.pdf) rules out 54-point line blockers by a plane count and two exhaustive searches. [Code, Lean checks and results](lab/h5_five/README.md) distinguish the computer-assisted upper bound from the kernel-checked witness and incidence arithmetic. This finite result leaves Erdős #142 open.
+
 ## Behrend 4c update · 11 December 2026
 
 [Six-stage comparison and replay](lab/behrend_4c/README.md) · [Manuscript](lab/behrend_4c/paper.pdf) · [Transfer assumptions for Paper 15](lean/BEHREND_TRANSFER_STATEMENT_FIDELITY.md)
