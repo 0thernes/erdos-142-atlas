@@ -2912,6 +2912,10 @@ add("ES26F1", "gap", "Anything",
     "A k-uniform host at vertex deletion distance t from maximum degree one gains a sharp factor per deletion in the Harris lower bound. For triples at probability one half it is 50/49. Equality components are single edges or loose pairs, with isolates allowed.",
     "lab/entropy_stability/SharpAvoidance.lean, Rigidity.classification, Rigidity.fair, HostPair.induced_edges and Stability.optimal_AP. lab/entropy_stability/checks.txt. Harris 1960.",
     "Test whether the correction forces excess at unbounded interval lengths. SP-43 remains open. Priority unverified.", "accepted", "proof-checked")
+add("EX26F1", "gap", "Anything",
+    "The corrected counting score for triples has a sharp six-point exchange rule. A single replacement can raise the score and lower the true count. Separated copies give a logarithmic loss proportional to the interval extremal number.",
+    "lab/entropy_exchange/ExchangeBounds.lean, PeelCap.capped_iff, SixExchange.exchange, SevenAP.reversal, SevenAP.one_reversal, Amplify.packed_iff, Amplify.interval_gap, Amplify.maximal_counts. lab/entropy_exchange/checks.txt.",
+    "The comparison concerns induced hosts. SP-43 and the asymptotic formula in problem 142 remain open. Priority unverified.", "accepted", "proof-checked")
 add("ND69F1", "issue", "Uncanny Valley",
     "For the leading Behrend objective the nearest-dimension scaled loss over integers N≥2 is uniquely maximal at N=69, d=3. The estimate for the optimizing integer uses a different rule.",
     "lab/nearest_dimension/NearestDimension.lean, nearestMax and uniqueDimension. The README derives the real SquareLog input. See also grok-dossier/lean-ci/proofs/BehrendRounding.lean.",

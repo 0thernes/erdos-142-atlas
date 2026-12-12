@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 867,
-    "merged_claims": 867,
+    "input_claims": 868,
+    "merged_claims": 868,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 846,
+      "in": 847,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -494,7 +494,7 @@
   ],
   "stratification": {
     "counts": {
-      "object": 285,
+      "object": 286,
       "construction": 69,
       "asymptotic": 134,
       "meta": 379
@@ -29401,6 +29401,40 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "d5599896a98ff2933da1e1799be06dd3630ce2095a74d0d0ac8b1aa4bb844258",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "EX26F1",
+      "seat": "Codex",
+      "zone": "Anything",
+      "cls": "gap",
+      "statement": "The corrected counting score for triples has a sharp six-point exchange rule. A single replacement can raise the score and lower the true count. Separated copies give a logarithmic loss proportional to the interval extremal number.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/entropy_exchange/ExchangeBounds.lean, PeelCap.capped_iff, SixExchange.exchange, SevenAP.reversal, SevenAP.one_reversal, Amplify.packed_iff, Amplify.interval_gap, Amplify.maximal_counts. lab/entropy_exchange/checks.txt."
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/entropy_exchange/ExchangeBounds.lean, PeelCap.capped_iff, SixExchange.exchange, SevenAP.reversal, SevenAP.one_reversal, Amplify.packed_iff, Amplify.interval_gap, Amplify.maximal_counts. lab/entropy_exchange/checks.txt.\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "cde43295e9fd2ac71d88fbafc2359267fe82aa6a238df8a5f3af6865c8710f5a",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

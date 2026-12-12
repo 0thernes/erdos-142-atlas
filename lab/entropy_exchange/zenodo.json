@@ -1,0 +1,26 @@
+{
+  "title": "When fewer arithmetic progressions give fewer independent sets",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "arithmetic progressions",
+    "independent sets",
+    "additive combinatorics",
+    "Lean 4",
+    "Erdős 142"
+  ],
+  "description": "We give a sharp six-point exchange test for a corrected product lower bound on the number of progression-free subsets. For the actual count we construct a reversal at one point. Both hosts have maximum degree five and the same independence number. Separated copies indexed by an extremal set amplify the logarithmic loss to a positive multiple of the interval extremal number. Erdős problem 142 and the all-length sharp counting question remain open. The accompanying standalone Lean 4 development uses only the standard library.",
+  "language": "eng",
+  "notes": "Unrefereed. Computer-assisted research and Lean formalization with OpenAI Codex. Proof content identifier swh:1:cnt:9da85c52d2c216eee82bd532caacae855ed2f9fd",
+  "doi": "10.5281/zenodo.25120541",
+  "license": "Apache-2.0",
+  "publication_date": "2026-12-12"
+}

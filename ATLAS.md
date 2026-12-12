@@ -477,6 +477,16 @@ Equality holds exactly for vertex-disjoint components consisting of single edges
 
 The theorem sharpens a finite test in §7.5. It does not supply a sequence of hosts refuting sharp counting. [Paper](lab/entropy_stability/sharp-avoidance.pdf) · [Standalone Lean proof](lab/entropy_stability/SharpAvoidance.lean) · [Replay and scope](lab/entropy_stability/README.md)
 
+### 7.7 When saving a progression loses independent sets (12 December 2026)
+
+**Proof-checked · item 26, SP-43.** For a triple host $B$ the corrected lower bound is $\Psi(B)=2^{|B|}(7/8)^m(50/49)^t$ with $t$ as in §7.6. Its maximizers have maximum degree at most five. Replacing at most six points while preserving size and saving at least one edge always increases the score. Seven is sharp even on two hosts where the bound is exact.
+
+The true count can already fall after one replacement. Swap 10 for 9 in $\{1,2,3,4,6,7,8,10\}$. The progression count falls from nine to eight and the score rises, yet the number of independent subsets falls from 125 to 124. Both hosts have independence number five. The number of maximum sets falls from seven to four.
+
+Using $d=r_3(n)$ progression-free block labels and spacing 19 in $[19n]$ gives count ratio $(125/124)^d$ and maximum-set ratio $(7/4)^d$. The inequality $19d\ge r_3(19n)$ puts the logarithmic loss on the extremal scale. This disproves the proposed local comparison for actual counts. Both the sharp interval count and Erdős #142 remain open.
+
+[Paper](lab/entropy_exchange/exchange.pdf) · [Lean proof](lab/entropy_exchange/ExchangeBounds.lean) · [Proof scope and search](lab/entropy_exchange/README.md) · [Items 8–28 audit](lab/partition_law/coverage.md)
+
 ---
 
 ### Cap-set capacity, frontier 4a (11 December 2026)
