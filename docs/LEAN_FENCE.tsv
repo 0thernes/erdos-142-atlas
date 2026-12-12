@@ -943,6 +943,8 @@ lab/triangle_criterion/Count.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Nine.lean	-	-	no	8	0	0	no	no
 lab/triangle_criterion/Rectangle.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Triangle.lean	-	-	no	32	0	0	no	no
+lab/two_sided_tower/Comparison.lean	-	-	yes	2	0	0	no	no
+lab/two_sided_tower/NormGrowth.lean	-	-	yes	5	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
 lab/uniform_prefix/Attain.lean	-	-	no	1	0	0	no	no
 lab/uniform_prefix/Blocks.lean	-	-	no	3	0	0	no	no
