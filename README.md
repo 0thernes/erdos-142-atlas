@@ -166,6 +166,10 @@ Every audited theorem depends strictly on a subset of `[propext, Classical.choic
 </details>
 
 
+## Round-two interval limits and sparse steps
+
+[Roadmap 15](lab/sa2_sparse_steps/README.md) gives the all-length round-two interval formula and an explicit estimate using only smooth steps. The interval value $186/229$ for $k=7$ was already proved in the Atlas. The new [paper](lab/sa2_sparse_steps/IntervalRate.pdf) separates the paper-only limit argument from the proof-checked Lean reductions and the verified finite replay.
+
 ## Usage
 
 The two first relaxations agree on exactly the first 14 positive interval lengths. From 15 sites onward the semidefinite constraint strictly lowers the linear optimum. The public corpus audit gives exact certificates and records the scope of the accompanying file and proof checks. [Finite separation](lab/astra_psd_onset/README.md) · [Audit findings](seats/astra-closure.md) · [White paper](white-paper/ERDOS_142_ATLAS.pdf)

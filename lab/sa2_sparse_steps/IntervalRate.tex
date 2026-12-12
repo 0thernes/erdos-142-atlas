@@ -1,0 +1,415 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20,54,84}
+\definecolor{teal}{RGB}{0,93,94}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sparse steps suffice at round two},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SA}{\operatorname{SA}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_1}
+\newcommand{\Ap}{\mathcal A}
+\newcommand{\calR}{\mathcal R}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\small\color{teal}\textsc{Additive combinatorics \quad / \quad Linear programming}}\\[1em]
+{\LARGE\bfseries\color{navy} Sparse steps suffice at round two\\[3pt]
+for progression-free sets}\\[1em]
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}\\[3pt]
+{\small 11 December 2026 \quad $\cdot$ \quad Research preprint, unrefereed}
+\end{center}
+
+\begin{abstract}
+For each $k\ge3$, keep only arithmetic progressions whose step has
+no prime divisor larger than $4k^4$. Even on this sparse hypergraph the
+normalized second Sherali--Adams optimum tends to
+$(k-1)(k^2-3k+3)/(k^3-3k^2+5k-2)$. We give an explicit finite inequality,
+uniform in both parameters. The argument combines earlier affine grids with
+zero padding, an estimate for the absolute deviation of pair moments, and
+a comparison of two adjacent progressions in vacancy coordinates.
+For fixed $k$ one infinite set of steps can even have counting
+function below any prescribed divergent budget eventually.
+The constants are deliberately conservative. This concerns a linear
+relaxation of the extremal problem.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 05D05, 11B25, 90C05, 90C10.
+
+\section{Statement and scope}
+Let $H_k(N)$ consist of all positive-step $k$-term progressions in
+$\{0,\ldots,N-1\}$. Let $H_k^{[J]}(N)$ keep only steps with all prime
+divisors at most $J$, including step one. Write
+\[
+ D=k^2-k+1,\qquad C=k^2-3k+3,\qquad Q=k^3-3k^2+5k-2,
+ \qquad R=\frac{(k-1)C}{Q}=1-\frac DQ .
+\]
+Round zero is the independent-set linear program with edge inequalities
+$\sum_{i\in P}x_i\le k-1$. We use its pure linear Sherali--Adams lifts
+\cite{sa,laurent}. The index counts the number of extra literals.
+
+\begin{theorem}\label{main}
+For integers $k\ge3$, set
+\[
+ J=4k^4,\qquad P=J!,\qquad \lambda=1+\frac1{10^8 k^{10}} .
+\]
+For any integer $h\ge8k$ and $N\ge JP^{3h+1}$,
+\[
+ R\ \le\ \frac{\SA_2(H_k(N))}{N}
+ \le\ \frac{\SA_2(H_k^{[J]}(N))}{N}
+ \le\ R+2048 k^7\lambda^{-h}.
+\]
+In particular, both limits equal $R$. The error for fixed $k$ is
+$O_k(N^{-\rho_k})$, where $\rho_k=\log\lambda/(3\log P)>0$.
+\end{theorem}
+
+The proof gives the same upper bound when one keeps all translates
+of just the steps used below. There are at most
+$(1+\lfloor\log_2 N\rfloor)^{\pi(J)}$ smooth steps up to $N$,
+where $\pi(J)$ counts the primes through $J$. Thus for fixed $k$,
+$O_k(N(1+\log N)^{\pi(J)})$ edges suffice. This number counts base
+edges before lifting. The exponent in Theorem~\ref{main} follows by
+taking $h=\lfloor(\log_P(N/J)-1)/3\rfloor$. Since $\log P\le J\log J$
+and $\log\lambda\ge(\lambda-1)/2$, the error tends to zero even after
+multiplication by $k^a$ for any fixed $a>0$ along sequences with
+$k^{14}(\log k)^2=o(\log N)$.
+
+\paragraph{Relation to earlier work.}
+The Atlas \cite{atlas} contains the symmetric lower construction and
+individual interval proofs, including $k=7$ in
+\texttt{SA2PrimeResonanceClosure.lean}. In particular, the interval
+value $186/229$ already has a proof separate from the cyclic calculation
+on eleven points. We use the project team's all-length grid argument
+\cite{grid} and its follow-up on tilted averaging \cite{power}.
+Our purpose here is to make the loss explicit, control the primes
+used, and supply a single proof with finite parameters. No priority or
+independent peer review is claimed. The asymptotic formula for
+$r_k(N)$ requested in Erd\H{o}s Problem~\#142 \cite{erdos} remains open.
+
+\section{Local distributions and the grid inequality}
+A feasible vector gives consistent distributions on every set of
+at most three sites. The expectation of a square-free monomial is
+its all-one probability. Repeated factors are reduced by $x_i^2=x_i$.
+The edge slack multiplied by any product of at most two literals
+$x_i,1-x_i$ must have nonnegative expectation. Individual terms are
+defined by these small distributions, even when an edge is large.
+
+On every triple give each particular assignment with $i$ ones mass
+$(k-1)_{\underline i}/Q$, with the falling factorial starting at one.
+The eight masses sum to one. Marginalization is consistent and a
+singleton has mean $R$. Given two pinned bits with $i$ ones, each free
+site has mean $(k-1-i)/(k-i)$. If $j\le i$ pinned ones occur on an
+edge, its conditional sum is at most
+$j+(k-j)(k-1-i)/(k-i)\le k-1$. Isolated dummy sites can supply
+missing pins. This proves the lower bound. Dropping edges gives the
+middle inequality of Theorem~\ref{main}.
+
+For the upper bound put $X_i=1-x_i$ and call its mean $p$.
+In an affine model let $b$ be the common distinct-pair vacancy moment,
+$c(u,v,w)$ the triple vacancy moment, and set
+\begin{align*}
+ z(u,v,w)&=kb-p-(k-1)c(u,v,w),\\
+ U&=(k-1)\big(1-kp+(2k-3)b\big)-(k-2)(kb-p),\\
+ L&=Db-kp .
+\end{align*}
+Here $z$ depends only on the unordered triple up to invertible rational
+affine maps. For a progression $A$ and distinct pins $u,v$, write
+$S=\sum_{w\in A\setminus\{u,v\}}z(u,v,w)$. The following table expands
+the slack $\sum_{i\in A}X_i-1$ against the indicated multiplier.
+In row G the pin $u$ belongs to $A$.
+\[
+\begin{array}{ccccc}
+\toprule
+ &\#\text{ pins in }A&\text{multiplier}&\text{bound on }\sum c&\text{bound on }S\\
+\midrule
+ F&2&(1-X_u)(1-X_v)&\ge 1-kp+(2k-3)b&S\le-U\\
+ G&1&(1-X_u)X_v&\le kb-p&S\ge0\\
+ H&0&X_uX_v&\ge b&S\le L\\
+\bottomrule
+\end{array}
+\]
+Only a finite list of these rows will be needed. We first treat
+$U,L$ as independent scalars.
+
+\begin{lemma}[Grid margin \cite{grid}]\label{grid}
+Suppose $L\ge0$ and the rows used in the following proof hold.
+Then $CL-DU\ge L/4$. Every row has integer coordinates of diameter
+at most $3k^2$.
+\end{lemma}
+\begin{proof}
+For $1\le j<k$, subtract F on $0,\ldots,k-1$ from G on
+$1,\ldots,k$ with the same pins $0,j$. This gives $z(0,j,k)\ge U$.
+For even $k$, separate $1-k,\ldots,k$ by parity with pins $0,k$.
+One progression obeys F and the other H. The sites from $1-k$ to
+zero obey G and the remaining unpinned sites contribute at least
+$(k-1)U$. Hence $kU\le L$.
+
+For odd $k=2m+1\ge9$, set $T_j=z(0,k,-j)=z(0,k,k+j)$.
+Let $A,B$ sum $T_j$ over odd and even $1\le j\le 2m$, respectively.
+G gives $A+B\ge0$. Form the arrays of entries $z(0,ik,2j)$
+\[
+\begin{array}{ccc}
+& i & j\\
+\mathrm{I}&1,\ldots,k & 1,\ldots,2m\\
+\mathrm{II}&2-k,4-k,\ldots,k&-m,\ldots,-1,1,\ldots,m .
+\end{array}
+\]
+Columns have sum at most $L$ by H since $k\nmid2j$.
+Rows have nonnegative sum by G after inserting $j=0$ in the edge.
+In I, row $2$ contributes at least $2mU$ by halving, and row $1$
+at least $mU+A$. In II, each of rows $\pm1$ contributes at least
+$mU+B$ by reflection. Thus $3mU+A\le2mL$ and $2(mU+B)\le2mL$.
+Take twice the first plus the second to obtain $4U\le3L$.
+
+For $k=3,5,7$ the following tuples $(w,d,u,v)$ give positive weights,
+steps and unordered pins on edges starting at zero. In G always use
+the internal pin as $u$, swapping the listed pins if needed.
+Add F and H with positive
+sign and G with negative sign, omitting pinned sites.
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+$k$&$(w,d,u,v)$\\\midrule
+3&$(2,4,6,8),(1,4,4,6),(3,5,5,10),(1,5,6,9)$\\
+5&$(1,2,6,10),(1,2,2,8),(3,2,5,10),(2,2,3,6)$\\
+ &$(10,2,6,8),(3,1,0,6),(3,2,2,10),(3,2,5,8)$\\
+7&$(15,3,15,18),(1,3,3,21),(3,2,8,9),(6,2,7,8),(2,3,18,21)$\\
+ &$(3,3,9,21),(3,1,12,13),(3,2,12,16),(3,2,7,14),(2,3,4,18)$\\
+ &$(2,3,7,21),(3,1,2,12),(4,3,6,15),(1,3,3,18),(3,1,1,13)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For sorted sites $a<b'<c'$ collect coefficients by the reduced
+fraction $\min(b'-a,c'-b')/(c'-a)$. The respective lists give
+$3,7,21$ keys, all with zero total coefficient, and
+$3U\le L$, $11U\le3L$, $20U\le8L$. The explicit additions are
+also in the accompanying source. For even $k\ge4$ use
+$2C-D=k^2-5k+5\ge1$, and for odd $k\ge9$ use
+$4C-3D=k^2-9k+9\ge1$. Substitution in the small cases completes the proof.
+\end{proof}
+
+\section{A finite probability distribution on scales}
+Fix $h,N$ as in Theorem~\ref{main} and put $W=JP^{2h+1}$.
+Extend any feasible interval vector by $W$ consecutive deterministic
+zeros in the occupied variables $x$ to a circle of length $N+W$.
+We use only translated or reflected progressions of smooth integer
+step at most $W$ and span at most $W$. If such a progression meets
+the padding, the other at most $k-1$ terms each contribute at most
+the probability of the conditioning event. Otherwise it cannot cross
+the padding and is an interval edge. Thus we can average over the
+dihedral group exactly. Write $p$ for the resulting vacancy mean,
+$b(s)$ for the vacancy pair at distance $s$, and $c$ for the
+translation- and reflection-invariant triple moment. The occupied mean
+$1-p$ is the original objective divided by $N+W$.
+
+For each prime $\ell\le J$ choose independently an integer $e_\ell$
+in $[-h,h]$ with probabilities proportional to $\lambda^{-|e_\ell|}$.
+Set
+\[
+ d=P^{h+1}\prod_{\ell\le J,\ \ell\ \mathrm{prime}}\ell^{e_\ell},
+ \quad \epsilon=(10^6k^9)^{-1},\quad T_0=32k\lambda^{-h}.
+\]
+Then $P\mid d$ and $d\le P^{2h+1}$. All configurations below, before
+scaling by $d$, have span at most $J$ and denominators dividing $k$.
+Every edge step used is an integer or a rational with denominator
+dividing $k$ and numerator in absolute value at most $J$. Thus the
+actual steps and spans obey the restrictions above.
+
+\begin{lemma}[Shift estimate]\label{shift}
+Let $\gamma$ be an integer in $[1,J]$ or such an integer divided by $k$.
+For any scale function $g$ bounded by one in absolute value,
+\[
+ |\E g(\gamma d)-\E g(d)|\le\epsilon\,\E|g(d)|+T_0 .
+\]
+\end{lemma}
+\begin{proof}
+The shift of the prime exponents has total absolute length
+$t\le\log_2(Jk)\le8k$. On the common support the density ratio lies
+between $\lambda^{-t}$ and $\lambda^t$. Here
+$\lambda^t-1\le 2t(\lambda-1)\le\epsilon$, by the geometric series
+bound for the binomial expansion. Each of the two nonoverlapping parts
+has mass at most $t\lambda^{t-h}$ by a union bound over the coordinate
+boundary strips. Both together cost at most $T_0$. Values of $g$
+off the tested scales can be extended by zero.
+\end{proof}
+
+\section{Pair control without an invariance assumption}
+Put
+\[
+ \alpha=kp/D,\quad \beta=p/D,\quad f(s)=b(sd)-\alpha,\quad
+ B=\E|f(1)|,\quad M=\E f(1),\quad w=\epsilon B+T_0 .
+\]
+The norm $\norm{\cdot}$ is expectation of absolute value over $d$.
+For every factor in Lemma~\ref{shift},
+$|\E f(s)-M|\le w$ and $\norm{f(s)}\le B+w$.
+
+For disjoint $k$-term progressions $A,E$ and $u\in A$ let
+\[
+ T_A(u)=\sum_{v\in A\setminus\{u\}}f(|u-v|),\qquad
+ S_A(y)=\sum_{v\in A}f(|v-y|).
+\]
+Use H on $E$ with pins $u,v$ for each $v\in A\setminus\{u\}$ and
+G on $A$ with pins $u,y$ for each $y\in E$, all scaled by $d$.
+The cross triples cancel exactly. In vacancy variables H contributes
+$\sum_y c(du,dv,dy)-b(d|u-v|)$, and G contributes
+$\sum_{v\in A} b(d|v-y|)-p-\sum_{v\ne u} c(du,dv,dy)$.
+Since $D\alpha=kp$, their sum obeys
+\[
+ 0\le\calR(A,E,u)=\sum_{y\in E}S_A(y)-T_A(u),
+ \qquad \norm{\calR(A,E,u)}\le V:=DM+2k^2w .
+\]
+The last bound counts $k^2+k-1$ pair terms. In particular $V\ge0$.
+Here and below bounds on general configurations refer only to the
+coordinates and factors specified in the proof.
+
+\begin{lemma}\label{pairs}
+$B\le10V+w$.
+\end{lemma}
+\begin{proof}
+Let $A_0=\{0,-1,\ldots,1-k\}$, $T=T_{A_0}(0)$.
+Also allow $A$ to be either length-$k$ window of the $k+1$ equally
+spaced points from $0$ to $-i$, $1\le i<k$. Take any $u\in A$.
+Exchanging $A$ and $F=\{k,\ldots,2k-1\}$ leaves the cross sum unchanged,
+so $\norm{T_A(u)-T_F(k)}\le2V$. Doing this for $A_0$ gives
+$\norm{T_A(u)-T}\le4V$.
+For $1\le j<k$ take as $E$ the two windows on the $k+1$ points
+from 1 to $1+j$. Subtracting gives
+$\norm{S_A(1)-S_A(1+j)}\le2V$. Now take $E=\{1,\ldots,k\}$.
+It follows that
+\[
+ \norm{kS_A(1)-T}\le(2(k-1)+1+4)V\le3kV .
+\]
+Compare the two windows from 0 to $-i$ to obtain
+$\norm{f(1)-f(1+i)}\le6V$. Summing for $A_0$ gives
+$\norm{k^2 f(1)-T}\le(6k(k-1)+3k)V$. Since
+$\norm{T}\le(k-1)(B+w)$ and $D\ge 2k^2/3$, the claim follows.
+All scaled distances in this argument have numerator at most $3k^2$
+over the common denominator $k$ before multiplication by $d$.
+\end{proof}
+
+\section{Triple control and elimination}
+Write $r_t=c(-dt,0,dy)$ for all positive integer offsets $t$ used
+below, with $y$ understood. Fix $x,y>0$ integral with $x+y\le3k^2$.
+Use pins $0,y$ at scale $d$ and compare H on
+$-x/k,\ldots,-kx/k$ to G on $0,-x/k,\ldots,-(k-1)x/k$.
+Use G again on $0,-x,\ldots,-(k-1)x$. Since
+$\alpha=k\beta$ and $D\beta=p$, this gives
+\[
+ r_x-\beta\ \ge-\sum_{j=1}^{k-1} f(y+jx/k),
+ \qquad
+ \sum_{i=1}^{k-1}(r_{ix}-\beta)\le\sum_{i=0}^{k-1}f(y+ix).
+\]
+Apply the first inequality also with $ix$ in place of $x$,
+$2\le i\le k-1$, in the second. The sum of the bounds on the
+negative and positive parts yields
+\[
+ \norm{r_x-\beta}\le
+ \big((k-1)+k+(k-2)(k-1)\big)(B+w)\le k^2(B+w).
+\]
+The largest numerator needed for $y+jix/k$ is bounded by
+$ky+(k-1)^2x\le3k^4$. All triple comparisons therefore fit the
+declared step and span budgets.
+
+Now put $b=\alpha+M$. For each affine shape in Lemma~\ref{grid}
+choose the primitive integer representative $(-x,0,y)$ by ordering,
+dividing adjacent gaps by their gcd and reflecting if necessary.
+Assign the shape the value $\E r_x$. Each actual grid triple uses
+this representative at a scale multiplied by the gcd, at most $3k^2$.
+Applying Lemma~\ref{shift} to its deviation from $\beta$ costs at most
+$\epsilon k^2(B+w)+T_0\le3k^2w$. Each pair replacement costs at most
+$w$. The rows before centering contain at most $k$ triples and at most
+$2k$ pair terms. After multiplication by $k-1$ the error in any
+centered row is at most $\eta=4k^4 w$.
+
+Add $\eta/(k-1)$ to every centered entry $z$. Rows F, G, H have
+$k-2,k-1,k$ terms respectively, so all the exact grid inequalities
+hold with $U'=U-2\eta$, $L'=L+3\eta$. Here $L=DM$ and
+$L'\ge V\ge0$. Apply Lemma~\ref{grid} and the identity
+\[
+ CL-DU=(k-1)(Qp-D).
+\]
+If $g=D-Qp\ge0$, we get
+\[
+ (k-1)g+V/4\le(3C+2D)\eta\le 21 k^6 w .
+\]
+Consequently $B\le10V+w\le841k^6 w$ and
+$w=\epsilon B+T_0\le w/2+T_0$. Thus $g\le42k^6T_0$.
+When $g<0$ the upper bound is automatic. In either case the padded
+excess $(1-p)-R=g/Q$ is at most $1344k^7\lambda^{-h}$.
+Removing the padding increases the density by at most $W/N\le
+P^{-h}\le\lambda^{-h}$. This proves Theorem~\ref{main}.
+
+\section{A single set of steps below any divergent budget}
+\begin{corollary}\label{budget}
+Fix $k\ge3$ and any function $b:\mathbb N\to\mathbb R$ tending to
+infinity. There is an infinite set $S$ of positive $J$-smooth steps
+with $\#(S\cap[1,N])\le b(N)$ for every sufficiently large $N$.
+Keeping all translates of the steps in $S$ gives normalized round-two
+limit $R$. In particular, at most $Nb(N)$ base edges suffice eventually.
+\end{corollary}
+\begin{proof}
+For each $h\ge8k$ let $F_h$ be the finite nonempty set of integer
+steps used by the proof for all scales in its support. These steps
+depend on $k,h$ alone. Choose powers of two $s_h$ recursively so that
+$s_h$ exceeds the largest step in all previous scaled sets and
+\[
+ b(n)\ge\sum_{i=8k}^{h}|F_i|\qquad(n\ge s_h).
+\]
+This uses convergence to infinity, with no monotonicity assumption.
+Put $S=\bigcup_h s_hF_h$. For $s_h\le N<s_{h+1}$ the counting
+bound follows because later blocks start above $N$.
+For each fixed $h$, repeat the proof with scale $s_hd$ and padding
+$s_h W$. All ratio comparisons are unchanged. For every
+$N\ge s_h JP^{3h+1}$ the block $s_hF_h$ alone bounds the excess by
+$2048 k^7\lambda^{-h}$. First take the upper limit in $N$ and then let
+$h$ tend to infinity. The symmetric lower bound still applies.
+\end{proof}
+For example, the budget can grow as slowly as $\log\log\log N$
+for large $N$. This conclusion allows the rate to depend on the
+chosen budget. It leaves the bounded-step-count case open here.
+
+\section{Verification architecture and limits}
+The accompanying \texttt{Grid.lean} treats integer-scaled projected
+inequalities and the small odd certificates. \texttt{Rate.lean}
+checks the scalar transformations used to pass from the estimates to
+a finite bound. The exact Python replay checks the lifted rows,
+finite shape cancellations, and arithmetic regression cases.
+The averaging, interpretation of the grids as progressions, and uniform
+analytic bounds are mathematical arguments in this paper. The Lean files
+do not formalize the complete interval theorem. In particular, a finite
+range of regression cases cannot establish a universal quantifier.
+The rate gives a sufficient threshold and makes no assertion of sharpness.
+
+\paragraph{Research statement.}
+Alexander Stephen Donahue directed the project. The shared Codex and
+ChatGPT Workspace contributions include the earlier certificates,
+proof drafts, exploration, verification and typesetting. This note
+isolates the round-two argument from the separate round-three project.
+
+\begin{thebibliography}{9}
+\bibitem{atlas} A.~S. Donahue and collaborators, \emph{Erd\H{o}s \#142 Atlas},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/b215cebcffe5a131b517e2074b07e4afdce244b9/lean/SA2PrimeResonanceClosure.lean}{interval $k=7$ certificate},
+revision \texttt{b215ceb}, 2026.
+\bibitem{grid} A.~S. Donahue, \emph{Two rounds of Sherali--Adams for
+arithmetic progressions and a third-round obstruction}, project manuscript
+\texttt{Interval142.tex}, 11 December 2026, Sections 2--4.
+\bibitem{power} A.~S. Donahue and the Erd\H{o}s \#142 project team,
+\emph{A power saving on finite intervals}, working addendum
+\texttt{PowerSaving.tex}, 2026.
+\bibitem{erdos} T.~F. Bloom (ed.), \emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{laurent} M. Laurent, A comparison of the Sherali--Adams,
+Lov\'asz--Schrijver, and Lasserre relaxations for 0--1 programming,
+\emph{Math. Oper. Res.} \textbf{28} (2003), 470--496.
+\bibitem{sa} H.~D. Sherali and W.~P. Adams, A hierarchy of relaxations
+between the continuous and convex hull representations for zero-one
+programming problems, \emph{SIAM J. Discrete Math.} \textbf{3} (1990), 411--430.
+\end{thebibliography}
+\end{document}

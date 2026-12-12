@@ -1,0 +1,11 @@
+k=  3   R=          6/13   rows=   4   shapes=3
+k=  4   R=         21/34   rows=   9   shapes=5
+k=  5   R=         52/73   rows=   8   shapes=7
+k=  7   R=       186/229   rows=  15   shapes=21
+k=  8   R=       301/358   rows=  17   shapes=15
+k=  9   R=       456/529   rows=  47   shapes=70
+k= 17   R=     3856/4129   rows=  95   shapes=270
+k= 18   R=     4641/4948   rows=  37   shapes=57
+k=101   R=990100/1000201   rows= 599   shapes=9749
+PASS 99 lengths, 20353 lifted rows, 83 rejected weight mutations
+Scope: finite arithmetic, shape and padding tests. Universal estimates are in the paper.

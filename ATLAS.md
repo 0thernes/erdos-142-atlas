@@ -64,6 +64,19 @@ For the pure linear second-round Sherali–Adams model, write its optimum as U(N
 
 **Adjacent ratios (derived).** The published Kelley–Meka and O’Bryant estimates yield one fixed $3\le j\le4096$ for which $r_j(N)/r_{j+1}(N)$ is at most $\exp(-d(\log N)^{1/12})$ on a set of upper asymptotic density at least $1/4094$, for some $d>0$. Lean proves the deduction from the two estimates. The full-sequence limit at a fixed index is open. [Quantifiers, sources and axiom audit](lab/fixed_index_density/README.md)
 
+### The second Sherali–Adams relaxation
+
+For fixed $k\ge3$, the [round-two argument](lab/sa2_sparse_steps/README.md) gives
+
+$$
+\lim_{N\to\infty}\frac{\mathrm{SA}_2(H_k(N))}{N}
+=\frac{(k-1)(k^2-3k+3)}{k^3-3k^2+5k-2}.
+$$
+
+The earlier [interval theorem for seven](https://github.com/0thernes/erdos-142-atlas/blob/b215cebcffe5a131b517e2074b07e4afdce244b9/lean/SA2PrimeResonanceClosure.lean) establishes $186/229$ independently of the cyclic computation. The [paper](lab/sa2_sparse_steps/IntervalRate.pdf) shows that steps with prime factors at most $4k^4$ suffice. For any prescribed budget tending to infinity, a single suitable infinite step set eventually stays under that budget while preserving the limit. All translates of each selected step are retained.
+
+**Evidence.** The general interval and sparsity arguments are paper-only. The [grid reduction](lab/sa2_sparse_steps/Grid.lean) and [rate arithmetic](lab/sa2_sparse_steps/Rate.lean) are proof-checked under their stated hypotheses. The [finite replay](lab/sa2_sparse_steps/verify.py) verified 99 lengths and rejected 83 altered weights. The true asymptotic for $r_k(N)$ remains open.
+
 ### 1.1 Four targets, not one
 
 Write `G_k(N) = log(N/r_k(N))`, so `r_k(N) = N e^{-G_k(N)}`. For fixed `k≥3`, `r_k(N) ≤ N` gives `G_k(N) ≥ 0`, and Szemerédi’s theorem `r_k(N)/N → 0` gives `G_k(N) → ∞`; the constructions give `G_k(N) = o(log N)`. Thus `r_k(N) = N^{1-o(1)}` and `r_k(N)/N → 0` simultaneously.
