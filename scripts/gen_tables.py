@@ -3152,7 +3152,7 @@ with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline
         add(*(split_row[field] for field in ("id", "class", "zone", "finding", "evidence", "next", "status", "label")))
 
 add("SATWIN", "gap", "Unknown",
-    "All maximal k-AP-free sets in length N have size at least N^(7/12) for k >= 20, N^(24/41) for k >= 44 and N^(41/70) for k >= 92. A recurrence proves the entire family.",
+    "All maximal k-AP-free sets in length N have size at least N^(7/12) for k ≥ 20, N^(24/41) for k ≥ 44 and N^(41/70) for k ≥ 92. A recurrence proves the entire family.",
     "lab/scale_windows/One.lean; lab/scale_windows/Thin.lean; lab/scale_windows/Slots.tex",
     "Determine the sharp exponents for fixed k.", "fixed", "proof-checked")
 

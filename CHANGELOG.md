@@ -6,6 +6,10 @@
 
 The new comparison uses a fixed displacement and witness. The [scalar affine bound](lab/affine_ceiling/README.md) covers arbitrary depths in another family. Neither result resolves Erdős #142. These versions identify source on main. Cite the exact commit when reproducing a calculation.
 
+- [Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/). The ten-format publication in the study release is pinned to the 0.25.0 research inputs with 845 findings and 304 bounds. The live registers can advance independently.
+
+- [Nine interval bounds](lab/SP34.md) now share a [Lean proof](lab/growth_bridge/README.md) that identifies the underlying extremal functions. CI verifies all three source modules and their combined theorem.
+
 - [Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · Nine Lean modules, an exact obstruction at two prefixes and a [separate arithmetic replay](lab/issue6_review/README.md) for issue 6. [Linux verification](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/48969863741).
 
 ## v0.25.1 · 12 December 2026
