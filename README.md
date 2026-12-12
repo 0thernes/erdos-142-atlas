@@ -35,6 +35,34 @@ The papers disclose AI assistance. The formal proofs check the stated mathematic
 
 [Behrend tower comparisons](lab/tower_update/README.md) explain the coefficient conversions, attribution and verification limits in [issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6).
 
+## What a cut can cost
+
+For triples, each half of a ten-point interval can hold four points. The full interval holds only five. Optimizing the halves separately overestimates the answer by **three points**, or **60%**. Yet the maximum doubles exactly from length 8 to 16. The [finite replay](lab/dyadic_splits/replay.txt) shows both effects in the same range.
+
+**Proof-checked.** Let $L_j$ be the worst relative overestimate across all cuts of intervals with length between $2^j$ and $2^{j+1}$. For $F_j=r_k(2^j)$, any starting scale $a$ and any block of $H$ scales,
+
+$$
+\Delta \le \sum_{j=a}^{a+H-1} L_j \le 8+14\Delta,
+\qquad \Delta=\log\frac{2^H F_a}{F_{a+H}}.
+$$
+
+For each fixed positive tolerance, the proportion of scales exceeding it tends to zero uniformly in the starting scale. Infinitely many isolated exceptions could survive. [Atlas issue #9](https://github.com/0thernes/erdos-142-atlas/issues/9) asks whether they occur. [Dossier issue #2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) asks how far the constant 8 can fall.
+
+| Question | Evidence | Scope |
+|---|---|---|
+| How large can a single cut loss be? | [Finite inequality](lab/dyadic_splits/Cuts.lean) · [Equality cases](lab/dyadic_splits/Sharp.lean) | Sharp coefficients for monotone subadditive functions. Sharpness for the actual maxima remains open. |
+| How many scales can have a large loss? | [Block bound](lab/dyadic_splits/Energy.lean) · [Exception count](lab/dyadic_splits/EverySplit.lean) | Every block, every cut and every fixed $k\ge3$. |
+| Does doubling approach a factor of two? | [Dyadic criterion](lab/dyadic_splits/Interval.lean) · [Triangular weights](lab/triangle_criterion/README.md) | Equivalent tests. The pointwise limit remains open. |
+| Which other targets have evidence? | [Roadmap items 8–28](lab/dyadic_splits/STATUS.md) · [Shell oscillation](lab/dyadic_regularity/README.md) · [Power residual](lab/power_residual/README.md) | The roadmap is a dated audit. Each study states its own assumptions and verification status. |
+
+[Read the six-page paper](lab/dyadic_splits/paper.pdf) · [LaTeX](lab/dyadic_splits/paper.tex) · [Rebuild all 13 Lean modules](lab/dyadic_splits/README.md#replay) · [44 dependency reports](lab/dyadic_splits/replay.txt)
+
+To reproduce the finite example and stress tests from the repository root, run `python -B lab/dyadic_splits/Finite.py` with Python 3.10 or newer. The [full replay](lab/dyadic_splits/verify.py) also needs Lean 4.35.0 and the pinned Mathlib revision. The preprint is AI-assisted and unrefereed.
+
+[![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdős #142](https://img.shields.io/badge/Erd%C5%91s%20%23142-%2410%2C000%20open-7057ff)](https://www.erdosproblems.com/142) [![grok-lean-core](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml) [![grok-papers-check](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml) [![grok-novelty-gate](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml)
+
+[Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/)
+
 ## Recent research
 
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
