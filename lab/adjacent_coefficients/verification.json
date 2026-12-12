@@ -1,0 +1,107 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": {
+    "Extension": {
+      "sha256": "408e106224935a5e2de4f80728bf3f84545a024ee681dbba8c69f6a819f5f5a1",
+      "axiom_reports": [
+        "'Bulk.extensions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.extensions3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.free3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.pair_witness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Survival": {
+      "sha256": "d446c8e19161528ce4ce39c804207e86e6b2909f579b6654e39055c0998fe29a",
+      "axiom_reports": [
+        "'Bulk.survivePair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.manyMarks' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Steps": {
+      "sha256": "ef394e5044c56332efa0b5d62b93925a53610fe516eefb1a7faf7f2984e93cf6",
+      "axiom_reports": [
+        "'Bulk.completions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.oneContainer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.stepBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.tripleStep' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Cancel": {
+      "sha256": "46f0b892de062177fe3879344d7f4bfaa9f40bc3b7f3aa5789c3c409eea017a4",
+      "axiom_reports": [
+        "'Bulk.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.harmonicCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Moment": {
+      "sha256": "7389cebca38611f104fd9352d6b8dfdb198b0630c5bcbf50faeb92083449f07b",
+      "axiom_reports": [
+        "'Bulk.expMean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.meanBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.scoreBound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Averaged": {
+      "sha256": "4ee4044e67a19f45236da1a090b32e61a7a976064d10abd26bbd142a1e2b5825",
+      "axiom_reports": [
+        "'Bulk.scoreContainer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.scoreCover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.tripleMoment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.tripleLower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Stride": {
+      "sha256": "b1a5987a5488de2debce4ade30d01ef58bb9ff88f28f0b67e77eda7c48e1ecb3",
+      "axiom_reports": [
+        "'Stride.separated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Stride.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Stride.strict_stride' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "ShadowBound": {
+      "sha256": "b66b4614417ebeae9ddf8716b3c3da02dc4a0608c121e2ab5a0eaead10d00d6d",
+      "axiom_reports": [
+        "'Bulk.link_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Bulk.productUpper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    },
+    "Upper": {
+      "sha256": "6512fc22a5c2eabef029c32f421bd99a36abf47ac75eae3ff14b220bec228976",
+      "axiom_reports": [
+        "'Bulk.upperStep' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "compile_exit": 0,
+      "leanchecker_exit": 0,
+      "checker": ""
+    }
+  },
+  "tests_sha256": "a4445f8ff83c04e42e01dd84b14c679a1d1afd0d5c88dde5c20baeb764aaa8ef",
+  "transcript_sha256": "954e07c602b3a6cc44484521bb6ff8f1aa11a75c1b7a8144a589f77dfc31addb"
+}

@@ -619,6 +619,15 @@ grok-dossier/lean-core/GrokWitness.lean	-	-	no	6	0	0	no	no
 grok-dossier/lean-core/TamperMustFail.lean	-	-	no	1	0	0	no	no
 grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean	-	-	no	5	0	0	no	no
 lab/CutoffDoubling.lean	-	-	no	2	0	0	no	no
+lab/adjacent_coefficients/Averaged.lean	-	-	no	6	0	0	no	no
+lab/adjacent_coefficients/Cancel.lean	-	-	yes	3	0	0	no	no
+lab/adjacent_coefficients/Extension.lean	-	-	yes	5	0	0	no	no
+lab/adjacent_coefficients/Moment.lean	-	-	yes	3	0	0	no	no
+lab/adjacent_coefficients/ShadowBound.lean	-	-	yes	6	0	0	no	no
+lab/adjacent_coefficients/Steps.lean	-	-	no	5	0	0	no	no
+lab/adjacent_coefficients/Stride.lean	-	-	no	3	0	0	no	no
+lab/adjacent_coefficients/Survival.lean	-	-	yes	3	0	0	no	no
+lab/adjacent_coefficients/Upper.lean	-	-	yes	3	0	0	no	no
 lab/adjacent_windows/Switch.lean	-	-	no	2	0	0	no	no
 lab/adjacent_windows/Windows.lean	-	-	no	19	0	0	no	no
 lab/angle16/Angle16Cyclic.lean	-	-	no	5	0	0	no	no

@@ -1,0 +1,719 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{16,64,75}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Adjacent coefficients of progression-free sets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{Adjacent coefficients of progression-free sets}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\I}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\title{\color{ink}\bfseries Adjacent coefficients of progression-free sets\\
+\large A two-sided estimate and strict log-concavity at large strides}
+\author{Alexander Stephen Donahue\\[2pt]\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $h\ge3$, let $t_k$ count the $k$-subsets of $[n]$ avoiding
+nonconstant $h$-term arithmetic progressions, and put $r=\max\{k:t_k>0\}$.
+At logarithmic density one in $n$, we obtain a uniform estimate
+$(k+1)t_{k+1}/t_k=r-k+O_h(\eta r)$ throughout the range
+$r/(\log n)\le k\le r$, where
+$\eta=(\log n)^{-1/4}\sqrt{\log\log n}$.
+Every mode lies within $O_h(\eta r)$ of $r/2$.
+Across the entire row, every admissible stride above $C_h\eta r$
+gives a strictly positive log-concavity minor. A logarithmic mean bound narrows the window further on a second
+set of logarithmic density one. The key lower bound
+measures how many forbidden one-point extensions survive random deletion
+inside a container. The finite argument applies to all bounded-rank
+hypergraphs.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05A20, 11B25. Secondary 05C65, 05D05, 68V15.
+
+\section{Introduction}
+A large progression-free set generates a binomial family of subsets.
+Bounds on the total number of sets suggest a comparison with this
+model, but passing from a total to two consecutive coefficients
+requires more information. Even a multiplicative error $\exp(o(r))$
+on each coefficient can mask a large error in their ratio.
+
+For a fixed integer $h\ge3$, write $[n]=\{1,\ldots,n\}$ and
+$r=r_h(n)$ for the largest size of a subset with no progression
+$a,a+d,\ldots,a+(h-1)d$ of positive step $d$.
+Write $t_k=t_k(n,h)$ for the number of such subsets of size $k$.
+In particular $t_{r+1}=0$ and $t_k\ge\binom rk$ for $0\le k\le r$.
+All logarithms are natural. Erd\H{o}s problem \#142 asks for
+an asymptotic formula for $r_h(n)$ \cite{problem}. We study the
+shape of the row with $r$ itself as the scale.
+
+\newpage
+\subsection{Results and context}
+Put $u=\log n$ and $\eta=u^{-1/4}\sqrt{\log u}$ for large $n$.
+Let $n_\ell$ be the first $n$ with $r_h(n)=\ell$.
+Such lengths exist by unboundedness and unit increments.
+\begin{theorem}\label{main}
+For fixed $h\ge3$ there are $C_h>0$ and an exceptional set $E_h$ with
+\[
+ \sum_{\substack{n\le X\\ n\in E_h}}\frac1n+
+ \sum_{\substack{\ell\le X\\ n_\ell\in E_h}}\frac1\ell
+ \ll_h (\log X)^{3/4}\sqrt{\log\log X}.
+\]
+For all sufficiently large $n\notin E_h$ the following conclusions hold.
+\begin{enumerate}
+\item Uniformly over integers $r/u\le k\le r$,
+\[
+ \left|(k+1)\frac{t_{k+1}}{t_k}-(r-k)\right|\le C_h\eta r.
+\]
+In particular, on each fixed interior range
+$\eps r\le k\le(1-\eps)r$ the ratio is
+$(1+O_{h,\eps}(\eta))(r-k)/(k+1)$.
+\item We have $t_{k+1}>t_k$ for $C_h r/u^2\le k\le r/2-C_h\eta r$
+and $t_{k+1}<t_k$ for $r/2+C_h\eta r\le k\le r$.
+Every mode lies in $r/2+O_h(\eta r)$.
+\item For every integer $d>C_h\eta r$ and every $d\le k\le r-d$,
+\[
+ \boxed{\quad t_k^2>t_{k-d}t_{k+d}.\quad}
+\]
+\end{enumerate}
+\end{theorem}
+For example, for every fixed $\delta>0$ all admissible strides
+$d\ge\delta r$ work simultaneously for large lengths outside $E_h$.
+The stride conclusion includes $k-d=0$. Theorem~\ref{mean} gives
+a narrower window with a different exceptional-set estimate. The unresolved questions
+at $h=3$ include universal unimodality and whether negative
+unit-stride minors occur for infinitely many lengths.
+
+\paragraph{Prior work.}
+Morris, Ortega and Ru\'e \cite{mor} bound the logarithm of the total
+count by $O_h(r)$ for every length. Pollard and OpenAI Codex
+\cite{pollard} and Yang \cite[\S5.2]{yang} address the sharp total
+at logarithmic density one. The three-term study \cite{shape}
+gives one-sided upper-tail descent and a mode window of order
+$r\sqrt\eta$ under a related scale test. We give a lower bound
+on adjacent ratios, reduce that width to order $r\eta$, and treat
+all fixed lengths $h$. The argument below includes the needed
+cover and exceptional-set estimates. The upper comparison uses the
+classical shadow inequality in its link form \cite{kee}.
+
+\newpage
+\section{Preliminaries and finite extension estimates}
+A hypergraph $\HH$ on a finite vertex set has rank at most $h$
+if each edge has at most $h$ vertices. Assume $h\ge2$ and no empty
+edges. Write $\I_k$ for the family of $k$-sets containing no edge,
+$t_k=|\I_k|$, and $r$ for the maximum size. For $A\in\I_k$ let $D(A)$
+count outside vertices $x$ such that $A\cup\{x\}\in\I_{k+1}$.
+Counting by the last added vertex gives
+\begin{equation}\label{eq:extensions}
+ \E D(A)=\frac{(k+1)t_{k+1}}{t_k}=:a_k
+ \qquad(A\text{ uniform on }\I_k,\ 0\le k\le r).
+\end{equation}
+Suppose $M\ge1$ containers cover $\I_k$, meaning each member is
+contained in at least one of the $M$ vertex sets, each of size
+at most $R$, where $R\ge r$. Pad short containers to size $R$
+using new vertices forbidden by singleton edges. Assign each $A$
+to one containing set $C(A)$, with ties settled arbitrarily.
+For $Y\subseteq A$ let $B_C(Y)$ count the vertices in $C\setminus Y$
+whose addition would create an edge. We have
+\[
+ D(A)\ge R-k-B_{C(A)}(A).
+\]
+
+\begin{lemma}[Survival of blocked extensions]\label{survive}
+If $0\le j\le k$, $k\ge1$, and $h(k-j)\le k$, then for a uniform
+$j$-subset $Y$ of $A$,
+\[
+ \E[B_C(Y)\mid A]\ge B_C(A)/h,\qquad C=C(A).
+\]
+\end{lemma}
+\begin{proof}
+For each blocked $x$ choose one edge in $A\cup\{x\}$.
+It contains $x$ since $A$ is independent. Its remaining at most
+$h-1$ vertices each have deletion probability $(k-j)/k$.
+By the union bound the entire witness survives with probability
+at least $1-(h-1)(k-j)/k\ge1/h$. Sum over $x$.
+\end{proof}
+
+\begin{proposition}[Integer threshold for triples]\label{threshold}
+Suppose $h=3$, $1\le k\le r$, $0\le j\le k$, $3(k-j)\le k$,
+$b\ge1$ integral and $6b\le R-k$. Write
+$Q=\{A\in\I_k:D(A)<R-k-6b\}$. Then
+\begin{align*}
+ |Q|\binom kj&\le 5M\binom Rj\binom{R-j-b}{k-j},\\
+ (R-k-6b)(t_k-|Q|)&\le(k+1)t_{k+1}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+For $A\in Q$, put $B=B_C(A)>6b$. Of these $B$ sites let $Z$ count
+the ones still blocked at $Y$. The proof of Lemma~\ref{survive}
+gives $\E Z\ge B/3$. If $p=\Pr(Z\ge b)$, then
+$B/3\le\E Z\le pB+(1-p)B/6$, so $p\ge1/5$.
+For each $C,Y$ with $B_C(Y)\ge b$, at most $\binom{R-j-b}{k-j}$
+independent $k$-sets in $C$ extend $Y$. Counting these incidences
+gives the first claim. Sum $D(A)$ over the complement of $Q$
+for the second.
+\end{proof}
+
+
+\newpage
+\section{Two-sided comparison and formal proof of the finite bound}
+\begin{theorem}\label{ratio}
+Assume the preceding container hypotheses. Let
+$h\le k\le r$, $m=\lfloor k/h\rfloor$, $j=k-m$, and
+$\lambda=\sum_{i=j}^{k-1}1/(R-i)$. Then
+\begin{equation}\label{eq:sharp}
+ R-k-\frac h\lambda\log\left(\frac{M\binom Rk}{t_k}\right)
+ \ \le\ a_k\ \le\ R M^{1/k}-k.
+\end{equation}
+In particular, if $\log M\le k$ and $D=R-r$, then
+\begin{equation}\label{eq:band}
+ |a_k-(r-k)|\ \le\ 4h^2D + \frac{2h^2 R}k\log M.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower comparison.}
+Choose $A$ uniformly, put $C=C(A)$, and draw $Y$ as in
+Lemma~\ref{survive}. The bound on surviving witnesses can be used
+without a threshold. Indeed, for fixed $C,Y$ with $B=B_C(Y)$, the
+number of possible $A$ is at most
+\[
+ \binom{R-j-B}{m}\le
+ \binom{R-j}{m}\exp(-\lambda B).
+\]
+For a nonzero left side, divide by the binomial on the right and
+use $1-B/(R-i)\le\exp(-B/(R-i))$ in each factor. Consequently
+\[
+ \E\exp(\lambda B_C(Y))
+ \le\frac{M\binom Rj\binom{R-j}{m}}{t_k\binom kj}
+ =\frac{M\binom Rk}{t_k}.
+\]
+The expectation is over pairs, each of mass $1/(t_k\binom kj)$.
+The assigned container remains fixed during deletion. Jensen's
+inequality and Lemma~\ref{survive} now give
+\begin{equation}\label{eq:mgf}
+ \E\exp\big(\lambda B_C(A)/h\big)
+ \le \E\exp(\lambda B_C(Y))\le M\binom Rk/t_k.
+\end{equation}
+Take logarithms and use Jensen again to bound $\E B_C(A)$.
+Equation~\eqref{eq:extensions} proves the lower inequality.
+
+\emph{Upper comparison.}
+Use the Lov\'asz form of Kruskal--Katona. We give its short link
+argument in terms of coefficients, following the method of
+Keevash \cite{kee}. See also \cite{cy} for the entropy approach.
+For any nonempty family closed under taking subsets and
+any $k\ge0$ with $t_k>0$, one has
+\begin{equation}\label{eq:prod}
+ k!\,t_k\ \ge\ \prod_{i=1}^k (a_k+i).
+\end{equation}
+For $k=0$ this is $t_0=1$. For $k\ge1$, let $L_j(v)$ count
+$j$-sets in the link of $v$, namely the sets $S$ omitting $v$
+with $S\cup\{v\}$ in the family. Then
+\[
+ \sum_v L_k(v)=(k+1)t_{k+1},\qquad
+ \sum_v L_{k-1}(v)=k t_k.
+\]
+\newpage
+If $L_{k-1}(v)=0$ then $L_k(v)=0$. Thus some $v$ with
+$L_{k-1}(v)>0$ satisfies $kL_k(v)/L_{k-1}(v)\ge a_k$.
+The link is itself closed under taking subsets. By induction,
+$(k-1)!\,L_{k-1}(v)\ge\prod_{i=1}^{k-1}(a_k+i)$.
+The $k$-sets containing $v$ contribute $L_{k-1}(v)$ and those
+omitting it include all $L_k(v)$ members of the link.
+Hence $t_k\ge(1+a_k/k)L_{k-1}(v)$, giving \eqref{eq:prod}.
+
+If $a_k>R M^{1/k}-k$, every factor $a_k+k-i$ for $0\le i<k$
+would exceed $M^{1/k}(R-i)$, contradicting
+$k!\,t_k\le M\prod_{i=0}^{k-1}(R-i)$ in \eqref{eq:prod}.
+In particular a bound $t_{k+1}\le\binom{U}{k+1}$ for an integer
+$U>k$ implies $(k+1)t_{k+1}\le(U-k)t_k$. Indeed, otherwise
+$a_k>U-k$ would imply $t_k>\binom Uk$ by \eqref{eq:prod}, and
+then $t_{k+1}>\binom U{k+1}$. If $0\le U\le k$, the premise
+forces $t_{k+1}=0$, giving the same conclusion with truncated subtraction.
+
+\emph{The explicit error.}
+The upper bound in \eqref{eq:band} follows from $e^x\le1+2x$
+for $0\le x\le1$. For the lower bound we can assume $r-k\ge D$,
+since otherwise $a_k\ge0$ suffices. Now $D\le r-i$ for $i<k$, so
+\[
+ \log\frac{\binom Rk}{\binom rk}
+ =\sum_{i=0}^{k-1}\log\left(1+\frac{D}{r-i}\right)
+ \le 2D\sum_{i=0}^{k-1}\frac1{R-i}
+ \le 2D\frac{k}{m}\lambda.
+\]
+The last $m$ summands have at least the overall average.
+Use $t_k\ge\binom rk$, $m\ge k/(2h)$ and
+$\lambda\ge m/R$ in \eqref{eq:sharp}.
+\end{proof}
+
+\begin{corollary}\label{stride}
+For a positive sequence $t_0,\ldots,t_r$, suppose
+$|a_i-(r-i)|\le E$ for $s\le i<r$.
+Then $t_k^2>t_{k-d}t_{k+d}$ whenever $d>2E$,
+$k-d\ge s$ and $k+d\le r$.
+\end{corollary}
+\begin{proof}
+If $i+d<r$ and $i\ge s$, then
+$a_i\ge r-i-E>r-i-d+E\ge a_{i+d}$.
+Dividing by the respective denominators $i+1$ and $i+d+1$
+preserves strict inequality. Multiply these ratio comparisons
+for $k-d\le i<k$ and cancel.
+\end{proof}
+
+\paragraph{Typical individual sets.}
+With $D=R-r$ as above, the negative part of $D(A)-(r-k)$
+is bounded by $B_C(A)$. If $r-k<D$, this negative part is already at most $D$.
+Otherwise the expectation estimate from
+\eqref{eq:mgf} and the upper bound on $a_k$ therefore also give
+$\E|D(A)-(r-k)|\ll_h D+(R/k)\log M$ when $\log M\le k$.
+
+
+
+\newpage
+\subsection{A stronger estimate from all deletion levels}
+There is a useful analogy with the satisfiability coding lemma of
+Paturi, Pudl\'ak and Zane \cite[Lemma 2]{ppz}. For each prohibited
+edge, take a clause saying that at least one of its vertices is
+absent. A blocked addition has a critical clause. Their argument
+reveals variables in random order and saves a bit when the last
+variable in such a clause is forced. Here the number of ones is
+fixed, and we order just those ones. The resulting probability
+bound uses every intermediate level.
+
+\begin{proposition}\label{coding}
+Under the hypotheses of Theorem~\ref{ratio}, put
+\[
+ \Lambda=\sum_{i=0}^{k-1}\frac{\binom i{h-1}}{\binom k{h-1}}
+                         \frac1{R-i}.
+\]
+Then
+\[
+ \E e^{\Lambda B_C(A)}\le M\binom Rk/t_k,\qquad
+ a_k\ge R-k-\Lambda^{-1}\log\left(\frac{M\binom Rk}{t_k}\right).
+\]
+Here $\Lambda\ge\lambda/h$. If $k\ge2(h-1)$ and $\log M\le k$,
+the right side of \eqref{eq:band} can be replaced by
+$4hD+2h(R/k)\log M$.
+\end{proposition}
+\begin{proof}
+Select a uniform container and successively choose $k$ legal
+additions within it, each uniformly among the available choices.
+Abort if no choice remains before the $k$th addition. Fix $A$
+and its assigned container $C$. Every ordering of $A$ gives a
+successful path. For its prefix $Y_i$ of size $i$, the number of
+choices for the next point is $R-i-B_C(Y_i)>0$.
+Summing the path probabilities and averaging over the $k!$ orders
+shows that the probability of outputting $A$ via $C$ is
+\[
+ \frac1{M\binom Rk}\,
+ \E_{\rm order}\prod_{i=0}^{k-1}
+ \left(1-\frac{B_C(Y_i)}{R-i}\right)^{-1}
+ \ \ge\ \frac{\exp(\Lambda B_C(A))}{M\binom Rk}.
+\]
+Indeed $-\log(1-x)\ge x$, Jensen applies to the exponential,
+and each witness survives with probability at least
+$\binom i{h-1}/\binom k{h-1}$, by extending the witness in $A$
+to size $h-1$. The output events are disjoint over $A$.
+Sum and apply Jensen again to obtain both bounds.
+
+For $i\ge j$, Lemma~\ref{survive}'s union bound on $h-1$ specified
+sites gives the factor $1/h$. Also both sequences of summands'
+factors are increasing, so the mean of their products is at least
+the product of their means. The hockey-stick identity gives
+\[
+ \Lambda\ge\frac{k-h+1}{hk}\sum_{i=0}^{k-1}\frac1{R-i}.
+\]
+For $k\ge2(h-1)$ the prefactor is at least $1/(2h)$.
+Use the binomial comparison in the proof of Theorem~\ref{ratio}
+before its truncation to the last $m$ summands.
+\end{proof}
+
+\newpage
+\section{Containers at a variable scale}
+We give the details needed for the interval application. The
+strategy uses supersaturation on short prime-step windows and
+compression, as in \cite{mor,pollard,shape}. In this section $h\ge3$
+is fixed, $r=r_h(n)$, $\rho(n)=r/n$ and $u=\log n$.
+The classical Behrend construction \cite{behrend} gives
+$\rho(n)\ge\exp(-C_0\sqrt u)$ after increasing $C_0$, since a
+three-term-progression-free set works for every $h\ge3$.
+
+\begin{lemma}\label{cover}
+Suppose $\log u\le w\le \sqrt u$, $u^{-1/2}\le\theta\le 1/10$ and
+\begin{equation}\label{eq:test}
+ L_*=\exp(8(h-1)w),\qquad
+ \rho(\lfloor n/L_*\rfloor)\le (1+\theta)\rho(n).
+\end{equation}
+For all sufficiently large $n$, the progression-free sets are
+covered by $M$ containers of size at most $R$ with
+\[
+ R=\lceil(1+5\theta)r\rceil,\qquad \log M\ll_h r e^{-2w}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Compression with bounded pair degrees.}
+On $q$ live sites suppose every subset of size at least $s$
+has average degree at least $D\ge1$ in the $h$-term progression
+hypergraph. Each pair lies in at most $\Delta=\binom h2$ edges,
+since its two positions determine the progression. Put
+$z=D^{1/(h-1)}$. Given an independent set $I$, maintain the original
+edges as records. Discard a record on removal of a vertex known
+absent from $I$. On a positive query at a chosen rank $j$, shorten
+only the containing records of that rank by the queried vertex
+and discard all other records containing that vertex.
+Discarding constraints is allowed since we only need a cover. Each record is supported
+on live sites and forbids selecting its whole support.
+
+While at least $s$ sites remain, take the smallest $j\in[2,h]$
+for which the size-$j$ records have a vertex of degree at least
+$z^{j-1}$, counting multiplicities. Such a $j$ exists since
+size-$h$ records on the live sites still form the full induced
+hypergraph. Query a vertex of maximum such degree, resolving
+all ties deterministically. Remove it and update records as above.
+Only a positive answer at rank two triggers the forced removal
+rule. Such an answer forces every neighbor in a size-two
+record to be absent. Immediately remove these neighbors and discard
+their records. No singleton survives the update.
+
+Each live pair occurs together in at most $\Delta$ records across
+all ranks, since every record comes from one original edge.
+A positive query at rank two removes at least $z/\Delta$
+neighbors. For $j\ge3$, a positive query at rank $j$ produces at
+least $z^{j-1}$ records of size $j-1$. The records are counted with multiplicity.
+
+\newpage
+Immediately before those insertions every size-$(j-1)$ degree
+is below $z^{j-2}$ by minimality of $j$. Each increases by at most
+$\Delta$ by the pair bound with the queried vertex. Insertions at
+that size occur only from positive rank-$j$ queries by the discard
+rule. Thus the degree at size $j-1$ never exceeds $z^{j-2}+\Delta$.
+Charge each inserted record to the first removal of one of its
+vertices, clearing all live sites at the end for this count.
+At most $q(z^{j-2}+\Delta)$ records of size $j-1$ are inserted in
+total. This bounds the number of positive rank-$j$ answers by
+$O_h(q/z)$. Summing over ranks gives the same order.
+
+The set of positive answers determines the run by replay. Its union
+with the fewer than $s$ live sites at the stopping time contains
+$I$. Encoding the positives in increasing order produces containers
+of size at most $s+O_h(q/z)$ at a cost of $O_h(uq/z)$ in the logarithm
+of their number. If no positives are possible the cost is zero.
+
+\emph{Supersaturation.}
+For parameters $L>1$, $m=\lfloor n/L\rfloor\ge1$, $0<b<1$ and
+$bL$ large, take all $m$-term windows of prime step $p\le bL$
+starting at integers $1-(m-1)p$ through $n$. For fixed $p$,
+each site of $A\subseteq[n]$ occurs $m$ times. A window with
+$a$ occupied sites contains at least $a-r_h(m)$ forbidden
+progressions, since deleting one site per progression suffices.
+The number with multiplicity for this prime is therefore at least
+\[
+ m|A|-(n+(m-1)p)r_h(m)\ge m(|A|-(1+b)n\rho(m)).
+\]
+A fixed progression lies in at most $m$ windows per prime and
+only for primes dividing its step, at most $\log_2 n$ of them.
+By the classical prime number theorem, if
+$(1+b)n\rho(m)\le(1-\gamma)|A|$ for some $\gamma>0$, the induced
+average degree is
+\begin{equation}\label{eq:degree}
+ \gg_h \frac{\gamma bL}{u\log(bL)} .
+\end{equation}
+
+\emph{Coarse stages.}
+Process the powers of two $a$ in $[e^w,n/r]$ in descending order.
+Take $s=ar$, $L=a^{6(h-1)}$ and $b=1/4$.
+By Behrend $L\le\exp(O_h(\sqrt u))=o(n)$.
+For $\ell=\lfloor L/2\rfloor$ the digit product gives
+$r\ge r_h(m)r_h(\ell)$. Indeed form $x+2my$ with $x,y$ in
+progression-free sets on $[0,m-1]$ and $[0,\ell-1]$, respectively.
+The product fits after translation. In an $h$-term progression
+the consecutive low-digit differences are equal modulo $2m$, hence
+equal as integers because their absolute values are below $m$.
+A nonzero low-digit difference is forbidden, including a negative
+one by reversal. Constant low digits would force a progression in the
+high digits.
+
+\newpage
+It follows that
+\[
+ \frac{\rho(m)}{\rho(n)}
+ \le\frac{n}{m\ell\rho(\ell)}
+ \ll_h\exp(O_h(\sqrt{\log a}))=o(a)
+\]
+uniformly over these stages. Hence \eqref{eq:degree} applies with
+$\gamma=1/2$ above size $ar$, giving $D\gg_h a^{6(h-1)}/u^2$.
+In particular $z\gg_h a^6/u$. Initially $q\le 2ar$, and
+inductively $q\le3ar$ since each stage leaves at most
+$ar+O_h(ru/a^5)$ sites. The logarithmic cost summed over
+these powers of two is
+$O_h(ru^2e^{-5w})=O_h(r e^{-3w})$.
+The resulting sizes are $O_h(re^w)$, also when there were no stages.
+
+\emph{Final stage.}
+Use $s=(1+4\theta)r$, $L=L_*$ and $b=\theta$.
+Since $(1+\theta)^2\le(1-\theta)(1+4\theta)$, the test
+\eqref{eq:test} gives \eqref{eq:degree} with $\gamma=\theta$.
+It yields $D\gg_h L_*/u^3$ since $\theta^2\ge1/u$ and
+$\log(bL_*)\le u$ for large $n$.
+Thus $z\gg_h e^{8w}/u^{3/(h-1)}\ge e^{6w}$ up to a constant.
+The final size is at most $(1+4\theta)r+O_h(r e^{-5w})$.
+The additional logarithmic cost is $O_h(ur e^{-5w})$.
+Both estimates suffice.
+\end{proof}
+
+\section{Exceptional lengths and jump ranks}
+Let $w=w(u)$ be nondecreasing with $\log u\le w(u)=o(\sqrt u)$
+and $w(2u)\ll w(u)$. Set $\theta(u)=u^{-1/4}\sqrt{w(u)}$.
+Let $E$ consist of the failures of \eqref{eq:test} and finitely
+many small lengths. We claim that, writing $V=\log X$,
+\begin{equation}\label{eq:mass}
+ \sum_{\substack{n\le X\\n\in E}}n^{-1}
+ +\sum_{\substack{\ell\le X\\n_\ell\in E}}\ell^{-1}
+ \ll_{h,w} V^{3/4}\sqrt{w(V)}.
+\end{equation}
+
+\begin{proof}
+Adapt the scale argument from \cite[\S3]{shape}.
+For real $t$ set $f(t)=t-\log r_h(\lfloor e^t\rfloor)$.
+On $T/2\le x\le y\le3T$ for large dyadic $T$,
+$0\le f(x)\ll\sqrt T$ by Behrend, and partition into consecutive
+blocks of length $\lfloor e^x\rfloor$ gives
+\[
+ f(y)\ge f(x)-O(e^{x-y}+e^{-x}).
+\]
+A bad $t=\log n\in[T,2T)$ satisfies, with $c=8(h-1)$,
+\[
+ f(t)-f(t-cw(t))\gg T^{-1/4}\sqrt{w(T)}.
+\]
+Indeed the rounding cost in the density comparison is
+$O(\exp(-t+cw(t)))$.
+
+\newpage
+For each unit cell $[i,i+1)$ meeting such a $t$ take the cell shifted
+right by $3\log T$. For $y$ in the shifted cell and
+$H=cw(2T)+7\log T$, both $y-t$ and $t-cw(t)-(y-H)$ are at least
+$2\log T$. Thus two uses of the block inequality yield
+$f(y)-f(y-H)\gg T^{-1/4}\sqrt{w(T)}$ throughout the shifted cell.
+These cells are disjoint. On $[T,3T]$ the difference is bounded
+below by $-O(T^{-7})$, and its integral is $O(H\sqrt T)$ by
+cancellation away from the endpoints. This gives
+$O_{h,w}(T^{3/4}\sqrt{w(T)})$ original cells.
+
+Each original cell has bounded harmonic mass of lengths. For jumps,
+the smallest rank there is at least $r_h(\lfloor e^i\rfloor)$,
+and the largest at most four times that number by partition into
+blocks. Thus the same cell bound works for the sum over ranks.
+Behrend gives $n_\ell\le X^2$ for $\ell\le X$ and large $X$.
+Sum over dyadic $T\le2V$ using monotonicity and doubling of $w$.
+\end{proof}
+
+\section{Proof of the row estimates}
+\begin{proof}[Proof of Theorem~\ref{main} and its variable-scale version]
+Outside $E$, Lemma~\ref{cover} gives
+$D=R-r=O_h(\theta r)$ and $\log M\ll_h re^{-2w}$.
+Behrend ensures $r e^{-2w}\to\infty$.
+For a sufficiently large fixed $K_h$, at every
+$K_h r e^{-2w}\le k\le r$, Theorem~\ref{ratio} yields
+\begin{equation}\label{eq:apband}
+ |a_k-(r-k)|\ll_h \theta r + (r^2/k)e^{-2w}.
+\end{equation}
+In particular the right side is $O_h(\theta r)$ for
+$k\ge s=\lceil r e^{-w}\rceil$, since $e^{-w}\le1/u\le\theta$.
+Comparing $a_k$ with $k+1$ gives strict ascent and descent on
+the indicated sides of $r/2$, outside a window of radius
+$O_h(\theta r)$. Between $K_h r e^{-2w}$ and $s$, increasing $K_h$
+if necessary makes the error in \eqref{eq:apband} at most $r/4$,
+so $a_k>k+1$ there as well.
+
+For $k<s$, the bound $t_k\le M\binom Rk=\exp(o(r))$ in the sense
+of an upper estimate follows from $\binom Rk\le(eR/k)^k$ for $k>0$.
+But $t_{\lfloor r/2\rfloor}\ge2^r/(r+1)$, so a mode cannot occur
+at those small indices. Together the comparisons locate every mode.
+
+\newpage
+\emph{Strides over the whole row.}
+By Corollary~\ref{stride}, for $d>C_h\theta r$ with a sufficiently
+large constant, the stride inequality holds if $k-d\ge s$.
+Suppose $k-d<s$. Since $s=o(\theta r)$, we have $k\le2d$.
+The gain from the reference binomial row satisfies
+\[
+ \frac{\binom rk^2}{\binom r{k-d}\binom r{k+d}}
+ =\prod_{i=k-d}^{k-1}\frac{(r-i)(i+d+1)}{(r-i-d)(i+1)}
+ \ \ge\ (1+d/k)^d\ \ge\ (3/2)^d.
+\]
+For each endpoint $q=k\pm d$ the comparison
+$t_q\le M\binom Rq$ costs at most
+$\log M+\log(\binom Rq/\binom rq)$ in the logarithm.
+Here $\log M=o(d)$. If $d<r/6$, then $q\le3d<r/2$,
+and the second term is at most $2qD/r=O_h(\theta d)=o(d)$.
+If $d\ge r/6$, the quotient increases with $q\le r$,
+so its logarithm is at most $\log\binom RD=o(r)=o(d)$ because
+$D=o(r)$. The gain dominates both costs. Use $t_k\ge\binom rk$
+to finish the proof. Taking $w=\log u$ gives the stated theorem.
+\end{proof}
+
+\paragraph{Scale choices.}
+For any fixed $B>0$, taking $w=(B+1)\log u$ preserves the
+orders of the exceptional mass and the mode window, with constants
+depending on $h,B$. It gives the $O_{h,B}(\eta r)$ ratio error
+down to $k\ge r/u^{B+1}$, and ascent starting at $K_h r/u^{2B+2}$.
+Choosing $w=\sqrt u/\log u$ gives $\theta=1/\sqrt{\log u}$
+and ascent from $K_h r\exp(-2\sqrt u/\log u)$.
+The exceptional set can depend on the chosen scale.
+
+\paragraph{A fixed loss in logarithmic density.}
+For a sufficiently small constant $c>0$ take $w=c\sqrt u$,
+$\theta=\sqrt c$. The proof of \eqref{eq:mass} still applies and
+bounds the upper logarithmic density of the exceptional lengths
+and ranks by $O_h(\sqrt c)$, uniformly in $c$ as $X\to\infty$ for
+each fixed $c$. Indeed $w(2T)/w(T)=\sqrt2$ and $\log T\le w(T)$
+eventually. For the remaining large lengths, \eqref{eq:apband}
+gives ascent on $K_h r\exp(-2c\sqrt u)\le k\le r/4$ by first
+choosing $c$ small and then $K_h$ large. This last choice alone
+does not give logarithmic density one.
+
+
+
+\newpage
+\section{Mean displacement and a narrower window}
+The exceptional-set argument also bounds the average size of the
+errors. For large $n$ let $F(n)$ be the largest integer stride $d\ge1$
+for which some admissible $k$ has $t_k^2\le t_{k-d}t_{k+d}$, or
+zero if there is none. Let $\mathcal M(n)$ denote the set of modes.
+Define the dimensionless quantity
+\[
+ Z(n)=\frac{F(n)}{r}
+ +\max_{k\in\mathcal M(n)}\frac{|k-r/2|}{r}
+ +\min\left\{1,\max_{r/u\le k\le r}\frac{|a_k-(r-k)|}{r}\right\}.
+\]
+Set $Z(n)=0$ at the finitely many small lengths for which we do not
+use this definition. The truncation affects only the ratio term.
+
+\begin{theorem}\label{mean}
+For fixed $h\ge3$ and $V=\log X$ sufficiently large,
+\[
+ \sum_{n\le X}\frac{Z(n)}n
+ +\sum_{\ell\le X}\frac{Z(n_\ell)}\ell
+ \ll_h \sqrt V\log V .
+\]
+In particular Theorem~\ref{main}'s three row estimates hold with
+$\eta$ replaced by $(\log u)^2/\sqrt u$ outside a possibly different
+exceptional set of logarithmic density zero in both lengths and
+jump ranks.
+\end{theorem}
+\begin{proof}
+Take $w=\log u$, $c=8(h-1)$ and
+\[
+ \theta_n=\max\left\{u^{-1/2},\
+ \min\left\{1,\frac{\rho(\lfloor n/u^c\rfloor)}{\rho(n)}-1\right\}\right\}.
+\]
+Then $Z(n)\ll_h\theta_n$. In fact $Z(n)\le2$, so if the quotient
+were unbounded there would be a sequence with $\theta_n\to0$.
+On that sequence the scale test holds with $\theta=\theta_n$,
+and the entire row proof in Section~6 applies pointwise, including
+$s=o(\theta_n r)$. This contradicts unboundedness along the sequence.
+
+Use the shifted cells of Section~5 with $H=(c+7)\log T$ increased
+by $c\log 2$. In each original cell choose a length maximizing
+$\theta_n$ there. For every $y$ in its shifted cell the block
+inequality and the rounding estimate give
+\[
+ \theta_n\ll_h T^{-1/2} + f(y)-f(y-H)
+\]
+for large $T$. Indeed a positive excess $x$ of the density ratio
+over one gives a logarithmic difference at least
+$\tfrac12\min(1,x)$ before the $O_h(T^{-2})$ shift error.
+Integrating and using the same bounded harmonic masses yields
+$O_h(\sqrt T\log T)$ per dyadic block. Summation proves the claim.
+
+On $[T,2T)$ the lengths where $\theta_n>(\log u)^2/\sqrt u$
+and their jump ranks consequently have harmonic mass $O_h(T/\log T)$.
+Summing these bounds gives $o(V)$. Apply the row proof with
+$\theta=(\log u)^2/\sqrt u$ on the remaining large lengths.
+\end{proof}
+
+
+\newpage
+\section{Lean 4 verification architecture and limitations}
+\raggedright
+\paragraph{One-point extensions.}
+In Lean 4.35.0, \texttt{Bulk.extensions} gives \eqref{eq:extensions}
+after clearing the denominator. The lemma \texttt{pair\_witness}
+extracts a pair blocking an addition. Using \texttt{manyMarks}
+in \texttt{Survival.lean}, \texttt{Bulk.tripleStep} proves
+Proposition~\ref{threshold} for triples on $\{0,\ldots,n-1\}$ with
+equal container sizes.
+
+\paragraph{Lower comparison.}
+\texttt{Moment.lean} bounds the exponential score. In
+\texttt{Cancel.lean}, \texttt{harmonicCancellation} uses the full
+rate $\lambda$. The results \texttt{Bulk.tripleMoment} and
+\texttt{Bulk.tripleLower} in \texttt{Averaged.lean} give the
+exponential and logarithmic bounds for triples under the cover
+hypotheses with $j<k\le R$, $3(k-j)\le k$, and $t_k>0$.
+
+\paragraph{Upper comparison.}
+\texttt{Bulk.productUpper} in \texttt{ShadowBound.lean} gives
+the link bound \eqref{eq:prod}. Separately \texttt{Bulk.upperStep}
+in \texttt{Upper.lean} proves $(k+1)t_{k+1}\le(U-k)t_k$ from
+$t_{k+1}\le\binom{U}{k+1}$ and $U\le n$ for downward-closed
+families on $n$ sites, with truncated subtraction.
+
+\paragraph{Separated comparisons.}
+\texttt{Stride.strict\_stride} proves Corollary~\ref{stride} for
+integer errors from a cross-multiplied band on a positive sequence.
+It uses \texttt{Stride.separated} and \texttt{Stride.telescope}.
+
+\paragraph{Scope.}
+The general-rank estimates, coding, compression, exceptional sets
+and sparse endpoints have written proofs. The band is an explicit
+hypothesis in Lean. Unit-stride log-concavity and all-length
+asymptotics remain unresolved. OpenAI Codex assisted the author
+with derivation, formalization, checks and drafting. This work is
+unrefereed and makes no priority claim.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{problem} T.~F.~Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean}{Formal Conjectures statement}.
+\bibitem{behrend} F.~A.~Behrend, On sets of integers which contain
+no three terms in arithmetical progression,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{32} (1946), 331--332.
+\bibitem{mor} P.~Morris, M.~Ortega and J.~Ru\'e,
+Counting subsets of integers free of arithmetic configurations,
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746}.
+\bibitem{pollard} J.~Pollard and OpenAI Codex,
+\href{https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d}{Counting progression-free subsets at almost every logarithmic scale},
+working paper, 2026.
+\bibitem{yang} T.~Yang, Hypergraph containers with deferred constraints,
+\href{https://arxiv.org/abs/2611.39808}{arXiv:2611.39808}.
+\bibitem{shape} A.~S.~Donahue, The shape of the three-term-progression-free triangle,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/025b304a331b9536d5853cf80869acffe5d1a222/lab/interval_shape}{Erd\H{o}s 142 Atlas, revision 025b304a},
+2026, especially \texttt{tail.tex}.
+\bibitem{cy} T.-W.~Chao and H.-H.~H.~Yu,
+Kruskal--Katona-type problems via the entropy method,
+\href{https://arxiv.org/abs/2307.15379}{arXiv:2307.15379}.
+\bibitem{ppz} R.~Paturi, P.~Pudl\'ak and F.~Zane,
+\href{https://cjtcs.cs.uchicago.edu/articles/1999/11/contents.html}{Satisfiability coding lemma},
+\emph{Chicago J. Theoret. Comput. Sci.} (1999), Article 11.
+\bibitem{kee} P.~Keevash, Shadows and intersections: stability and new proofs,
+\href{https://arxiv.org/abs/0806.2023}{arXiv:0806.2023}.
+\end{thebibliography}
+\end{document}

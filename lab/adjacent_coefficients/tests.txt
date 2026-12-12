@@ -1,0 +1,20 @@
+AP3          n= 8 r= 4 legal=  106 steps=  3 Q_nonempty=  0 mixed_j_lt_k=  0 averages= 4
+AP3          n= 9 r= 5 legal=  169 steps=  6 Q_nonempty=  0 mixed_j_lt_k=  0 averages= 6
+AP3          n=10 r= 5 legal=  278 steps= 10 Q_nonempty=  0 mixed_j_lt_k=  0 averages= 6
+AP3          n=11 r= 6 legal=  443 steps= 14 Q_nonempty=  2 mixed_j_lt_k=  1 averages= 8
+AP3          n=12 r= 6 legal=  705 steps= 19 Q_nonempty=  6 mixed_j_lt_k=  3 averages= 8
+AP3          n=13 r= 7 legal= 1117 steps= 26 Q_nonempty= 11 mixed_j_lt_k=  6 averages=10
+AP3          n=14 r= 8 legal= 1760 steps= 34 Q_nonempty= 17 mixed_j_lt_k= 10 averages=12
+AP3          n=15 r= 8 legal= 2692 steps= 40 Q_nonempty= 23 mixed_j_lt_k= 10 averages=12
+AP3          n=16 r= 8 legal= 4151 steps= 44 Q_nonempty= 28 mixed_j_lt_k= 11 averages=12
+AP3          n=17 r= 8 legal= 6314 steps= 48 Q_nonempty= 28 mixed_j_lt_k=  9 averages=12
+AP3          n=18 r= 8 legal= 9526 steps= 53 Q_nonempty= 28 mixed_j_lt_k=  9 averages=12
+sunflower    n=15 r=14 legal=24584 steps= 44 Q_nonempty= 14 mixed_j_lt_k=  6 averages=24
+pair         n=14 r=13 legal=12288 steps= 34 Q_nonempty=  0 mixed_j_lt_k=  0 averages=22
+simplex      n=12 r=12 legal= 4096 steps= 11 Q_nonempty=  0 mixed_j_lt_k=  0 averages=10
+Symmetry count n=330 k=300 j=200 b=4 poor= 20588621235 total= 604611842844923469859476165119192220522723
+Rejected mutation: poor count
+Rejected mutation: adjacent count
+Rejected mutation: missing container
+Rejected mutation: averaged bound
+All exact checks passed.
