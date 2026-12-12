@@ -2,7 +2,7 @@
 
 ## 0.24.3 - 2026-12-08
 
-- This edition draws on 813 findings and 302 bounds from the canonical registers. [Atlas release history](https://github.com/0thernes/erdos-142-atlas/blob/main/CHANGELOG.md).
+- This edition draws on 814 findings and 302 bounds from the canonical registers. [Atlas release history](https://github.com/0thernes/erdos-142-atlas/blob/main/CHANGELOG.md).
 
 ## Archived research editions, 2026-12-01
 
