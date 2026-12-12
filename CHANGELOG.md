@@ -4,6 +4,8 @@
 
 - Added the [exact positivity order](lab/edge_moments/README.md). Seven Lean modules extend the original proof. The same normalized signed functional passes at every order below the threshold and fails from that order on. [Paper](lab/edge_moments/ExactOrder.pdf) · [Reproduction](lab/edge_moments/replay.txt).
 
+- [Nine interval bounds](lab/SP34.md) now share a [Lean proof](lab/growth_bridge/README.md) that identifies the underlying extremal functions. CI verifies all three source modules and their combined theorem.
+
 - [Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · Nine Lean modules, an exact obstruction at two prefixes and a [separate arithmetic replay](lab/issue6_review/README.md) for issue 6. [Linux verification](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/48969863741).
 
 ## v0.25.1 · 12 December 2026
