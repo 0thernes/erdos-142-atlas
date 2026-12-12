@@ -1,5 +1,7 @@
 # Erdős #142 Atlas v0.25.0 · Saturation, interval growth and dyadic density losses
 
+**Four companion papers.** See the [strictness theorem](../lab/strict_cube/README.md), [missing fibres](../lab/fibre_growth/README.md), [window deficits](../lab/period_transfer/README.md) and [finite witnesses](../lab/finite_windows/README.md). The [comparison for issue 6](../lab/tower_update/README.md) traces five reported bounds and distinguishes finite checks from the remaining analytic questions.
+
 12 December 2026 · AI-assisted research · Unrefereed working papers
 
 **Erdős #142 remains open.** The problem asks for an asymptotic formula for the maximum size of a subset of an interval of length N containing no k-term arithmetic progression. This release studies both that maximum and the smaller sets that cannot accept another point.

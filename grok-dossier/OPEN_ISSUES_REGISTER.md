@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 849 | 442 | — | 406 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 853 | 445 | — | 407 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,9 +22,9 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 406 | The recorded question or action is outstanding in its source row. |
+| open | 407 | The recorded question or action is outstanding in its source row. |
 | fixed | 335 | The row records a repair or a resolved defect. |
-| accepted | 91 | The observation or result is retained under its stated evidence label. |
+| accepted | 94 | The observation or result is retained under its stated evidence label. |
 | refuted | 16 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
 
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 406 findings whose source row says open, the later review records the following outcomes.
+Of the 407 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 372 |
+| No later adjudication recorded | 373 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 406 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 24.
+Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 25.
 
 ## A. Sweep items
 
@@ -618,7 +618,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 |---|---|---|---|---|---|---|
 | NOV01 | issue | verified | open | Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A2623… | docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01) | add the gate to CI; fix the GA16 allow-window false positive |
 
-### Unattributed (shared scripts/gen_tables.py) (24)
+### Unattributed (shared scripts/gen_tables.py) (25)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -645,6 +645,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | TSFIT1 | gap | computer-assisted | open | A 3-body simulated annealer plus greedy repair (an independent Python reimplementation of the Moonlab / quantum-quake annealing pattern, not the Moonlab binary) matches the exact r3(N) at 19 of 21 lengths N=20..40; it misses N=36 and N=37… | lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json; tsotchke/REPO_MAP.md | test N=41..60; quadratize for the literal Moonlab QUBO API |
 | TSFIT2 | gap | derived | open | Lee-Yang zero scaling: the closest zero distance to the positive real axis fits min_dist ~ 1.127 N^(-0.627), R^2=0.9988, over Neon's exact partition-function rows N=4..24. The zeros approach the positive real axis; this is a finite power-l… | neon4-dossier/lab/results/probe_spinglass_fourier_games.json (P2A rows); lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json | extend the coefficient vectors to N=40+; test the exponent against 1/2 and 1 |
 | TSFIT3 | gap | verified | open | The Tsotchke stack has 27 public repos (17 personal, 10 corporate), 492 KB of READMEs, mapped in tsotchke/FIT_MATRIX.tsv. The high-fit instruments are Eshkol (AD/optimization), Moonlab (annealing), QGTL (natural gradient), spin_based_neura… | tsotchke/REPO_MAP.md; tsotchke/FIT_MATRIX.tsv; GitHub API audit 2026-12-01 | run the Eshkol/QGTL variational experiment; test Moonlab at N=41..60 |
+| TWR6F1 | gap | derived | open | The base-2 coefficient from growth 0.58050963 is below 2.5053671906. Full geometric and spectral verification remains separate. | CONE6A, CONE6B, DELD6, POK57 and POK61, issue 6, lab/tower_update/README.md and verify.py. Priority unverified. | Verify the continuous interpolation error and the conditional finite-depth lattice argument. |
 | WAVE7 | gap | computer-assisted | open | The tsotchke-bridge tail run extends the log-concavity check to N=70..92: N=74 is a FAIL_TOP (c_{r-1}^2/(c_{r-2}c_r)=0.976227), all other tested N pass. The historical k=5 receipt reaches D=7 and gives upper 9/14. Its period-two lower seed… | neon4-dossier/tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv; neon4-dossier/tsotchke-bridge/results/beta5_D7_10_and_k4d22.txt; neo… | tighten k=4 D=22; register the Wave7 tables; N=74 replayed in lab/atlas_review_20261130 |
 
 ## E. Alex-only actions

@@ -1,5 +1,7 @@
 # Erdős #142 — The Joint Fixed Point
 
+[Prefix and gap guide](PREFIX_AND_GAP.md) · [SP-46 question](https://github.com/0thernes/erdos-142-atlas/issues/8) · [SP-35 formalization](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1)
+
 **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
 
 **[Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · [Paper](lab/uniform_prefix/Paper.pdf) · [Lean verification](lab/uniform_prefix/README.md) · [Issue 6 arithmetic](lab/issue6_review/README.md).** One infinite set simultaneously retains at least $1-(4+o(1))/k$ of every finite optimum as $k$ grows. At $k=9$, keeping 16 sites out of 17 limits the count at 26 to 22 although the optimum there is 23. The fixed-$k$ asymptotic remains open.
@@ -19,6 +21,21 @@
 | [Signed kernels](lab/behrend_signed_radius/README.md) · [Depth limit](lab/behrend_depth_limit/README.md) | The sharp common weight is 5/4. The joint spectral radius is 1/2. Lean checks these statements for explicit integral kernels. The depth theorem uses additional analytic estimates. |
 | [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) · [Independent replay](lab/behrend_issue6_exact/README.md) | A different construction passes all 4,227,201 nodal tests. The claimed integer bound needs separate analytic review. |
 | [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) | Companion proofs, SAT records and instructions for checking the core. |
+
+## Strict growth and interval cutoffs
+
+[Roadmap evidence for items 8–28](lab/roadmap_review/ROADMAP-08-28.md)
+
+| Research question | Result | Evidence |
+|---|---|---|
+| Can a finite reducible set attain progression-free capacity? | No, for nontrivial finite abelian groups of odd order. The proof addresses [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). | [Paper](lab/strict_cube/Cube.pdf) · [Lean](lab/strict_cube/Rate.lean) |
+| How large a gain can a missing projection give? | In $d=a+b$ coordinates over an odd-order group of size $q>1$, $a≥1$ and $m<q^a$ give $m^3+2^b$ points in triple dimension. | [Supplement](lab/fibre_growth/Fibres.pdf) · [Proof replay](lab/fibre_growth/README.md) |
+| Can nearby cutoffs both be exact? | If $D<E$ are exact at their respective window lengths $2D+1$ and $2E+1$, then $2D<E$. | [Window proof](lab/period_transfer/PeriodTransfer.pdf) · [Lean](lab/fibre_growth/Exact.lean) |
+| Does the conclusion require a periodic input? | One sufficiently dense finite prefix forces an exact periodic witness. The argument applies to a sequence of different finite optimizers. | [Finite proof](lab/finite_windows/Finite.pdf) · [Kernel replay](lab/finite_windows/README.md) |
+
+The papers disclose AI assistance. The formal proofs check the stated mathematical claims. Independent review and priority assessment remain pending.
+
+[Behrend tower comparisons](lab/tower_update/README.md) explain the coefficient conversions, attribution and verification limits in [issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6).
 
 ## What a cut can cost
 
@@ -73,6 +90,8 @@ To reproduce the finite example and stress tests from the repository root, run `
 **Arithmetic partitions · 12 December 2026.** A [Lean-checked theorem](lab/partition_law/README.md) bounds how often extremal sets can concentrate on short arithmetic progressions. Each scale can use a different set and partition. The [paper](lab/partition_law/paper.pdf) derives the average bound and explains why individual exceptional lengths remain possible. Erdős #142 remains open.
 
 [![CI](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/ci.yml) [![Build Standard audit](https://img.shields.io/badge/build%20standard-v1.2.0-0075ca)](docs/BUILD_STANDARD_COMPLIANCE.md) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Erdős #142](https://img.shields.io/badge/Erd%C5%91s%20%23142-%2410%2C000%20open-7057ff)](https://www.erdosproblems.com/142) [![grok-lean-core](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-lean-core.yml) [![grok-papers-check](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-papers-check.yml) [![grok-novelty-gate](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml/badge.svg)](https://github.com/0thernes/erdos-142-atlas/actions/workflows/grok-novelty-gate.yml)
+
+**Missing fibres and exact cutoffs · 12 December 2026.** [Supplement](lab/fibre_growth/Fibres.pdf) · [Proofs and tests](lab/fibre_growth/README.md). A reducible set of size $m<q^a$ in $d=a+b$ coordinates over an odd-order abelian group of size $q>1$ gives $m^3+2^b$ points in triple dimension for $a≥1$. Lean also verifies strict nonattainment for the enlarged cube and excludes two exact cutoffs in one doubling interval for arbitrary periods. Independent review is pending. Erdős #142 remains open.
 
 **12 December 2026 · Strict growth and window deficits.** The [cube construction](lab/strict_cube/README.md) answers [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26) for odd primes. A reducible set of size m gives m³ + 1 points in three times the dimension. Lean verifies strict nonattainment of progression-free capacity. The [interval study](lab/period_transfer/README.md) proves that an exact match at cutoff D forces a plateau through 2D and excludes a second match in that range. [Review of all 21 angles](lab/roadmap_review/ROADMAP-08-28.md). Both papers await external review. Erdős #142 remains open.
 

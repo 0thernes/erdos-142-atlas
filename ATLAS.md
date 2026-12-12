@@ -559,6 +559,18 @@ Using $d=r_3(n)$ progression-free block labels and spacing 19 in $[19n]$ gives c
 
 **Proof-checked, 12 December 2026.** For a nontrivial finite abelian group $H$ with injective doubling, let $\rho(H)$ be the supremum of the progression-free rates on its powers. Any non-midpoint reducible set of size $m$ in $H^d$, $d>0$, has $m^{1/d}<\rho(H)$. The reflection construction gives a reducible set of size $m^3+1$ in $H^{3d}$. Some actual progression-free power beats the original rate. The example over $\mathbb F_3$ rules out a universal square improvement. [Paper](lab/strict_cube/Cube.pdf) · [Lean proof and checks](lab/strict_cube/README.md) · [Question, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). No new numerical cap-set record is inferred.
 
+### Where the Behrend comparisons stand
+
+See the [source-by-source comparison for issue 6](lab/tower_update/README.md) and entries TWR6B1 through TWR6B5. Deldor14 supplies the two-state displacement geometry. Danil Pokulevskii reports a parameter refinement with growth at least 0.58050963. The [rational checks](lab/tower_update/results.txt) verify the coefficient conversion to a base-two upper bound of 2.5053671906 for that input. The interval conclusion remains conditional on the spectral and geometric steps.
+
+### Filling a missing fibre
+
+For an abelian group of odd order $q>1$ let $M(d)$ be the largest size of a reducible set in its $d$th power. When $M(d)<q^a$ and $1≤a≤d$, the [projection theorem](lab/fibre_growth/Fibres.pdf) gives $M(d+2e)≥M(d)M(e)^2+M(d-a)$ for any $e≥1$. In particular, for any reducible input of size $m<q^a$ the [formal construction](lab/fibre_growth/Amplify.lean) gives $m^3+2^{d-a}$ points in triple dimension. The [same supplement](lab/fibre_growth/README.md) proves the strict upper comparison for the augmented cube and verifies the interval plateau and spacing for words of unrelated periods.
+
+### Finite witnesses for exact cutoffs
+
+A [finite proof](lab/finite_windows/Finite.pdf) now passes directly from near-saturation on sufficiently long prefixes to an exact periodic witness. The Lean theorems [limit_plateau and limit_spacing](lab/finite_windows/Finite.lean) allow different words at different lengths.
+
 ### Two-scale restriction on exact interval matches
 
 **Proof-checked finite inequalities, 12 December 2026.** Write $s_D=r_k(2D+1)-(2D+1)\beta_k(D)$ and $q=\lfloor k/2\rfloor$. For $1\le D<E\le2D$,
