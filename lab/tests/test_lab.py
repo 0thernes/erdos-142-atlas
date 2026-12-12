@@ -108,16 +108,21 @@ class AtlasOutputs(unittest.TestCase):
         report = json.loads((OUT / "beta_decay.json").read_text(encoding="utf-8"))
         ladder = {row["D"]: Fraction(row["beta"]) for row in report["ladder"]}
         ratios = report["doubling"]
-        self.assertEqual([row["D"] for row in ratios], list(range(1, 33)))
+        self.assertEqual([row["D"] for row in ratios], list(range(1, 46)))
+        self.assertEqual(sorted(ladder), list(range(1, 85)))
         for row in ratios:
             d = row["D"]
-            if d <= 25:
+            if d <= 42:
                 expected = (ladder[2 * d], ladder[2 * d])
             else:
-                expected = (Fraction(14, 65), Fraction(11, 48))
-            self.assertEqual(row["exact"], d <= 25)
+                expected = (Fraction(17, 91), Fraction(5, 26))
+            self.assertEqual(row["exact"], d <= 42)
             bounds = (row["ratio_lower"], row["ratio_upper"])
             self.assertEqual(tuple(Fraction(value) * ladder[d] for value in bounds), expected)
+        self.assertEqual(ratios[25]["ratio_lower"], "189/260")
+        self.assertEqual(ratios[41]["ratio_upper"], "13/15")
+        self.assertEqual(ratios[42]["ratio_upper"], "5/6")
+        self.assertEqual(ratios[44]["ratio_lower"], "17/21")
         self.assertLess(Fraction(ratios[25]["ratio_upper"]), Fraction(ratios[24]["ratio_lower"]))
 
     def test_state_identity_all_match(self) -> None:

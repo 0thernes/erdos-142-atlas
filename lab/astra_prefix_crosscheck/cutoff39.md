@@ -1,6 +1,6 @@
 # The exact density at cutoffs 39 through 51
 
-**APFX2 · problem · computer-assisted · fixed.** For every integer 39 ≤  D ≤ 51, the largest limiting density avoiding all arithmetic triples with differences in [1,D] equals 3/13. At D=39 the finite certificate gives 13 f₃₉(n) ≤ 3n+85 for every interval length. The proof also bounds f_D(n) throughout the plateau. The first unresolved cutoff in this calculation is 52. The result concerns fixed common differences. Priority beyond the checked literature is unverified. [Published finite model](https://arxiv.org/abs/0907.2831)
+**APFX2 · problem · computer-assisted · fixed.** For every integer 39 ≤  D ≤ 51, the largest limiting density avoiding all arithmetic triples with differences in [1,D] equals 3/13. At D=39 the finite certificate gives 13 f₃₉(n) ≤ 3n+85 for every interval length. The proof also bounds f_D(n) throughout the plateau. The original calculation stopped at 51. The later [cutoff-52 proof](../cutoff52-64/README.md) gives 14/65 through 64. The result concerns fixed common differences. Priority beyond the checked literature is unverified. [Published finite model](https://arxiv.org/abs/0907.2831)
 
 ## Upper certificate
 
@@ -17,7 +17,7 @@ g++ -O3 -std=c++17 layers39.cpp -o layers39
 
 ## Periodic construction
 
-Repeat the 12 residues 0,1,3,7,8,10,18,32,37,38,41,43 modulo 52. Checking every cyclic start and every step from 1 through 51 gives zero forbidden triples in all 2,652 comparisons. At step 52 every occupied start completes a triple. For 39 ≤  D ≤ 51 monotonicity now gives 3/13 ≤ β₃(D) ≤ β₃(39) ≤ 3/13. Failure of this particular word at 52 leaves open what another word can attain there.
+Repeat the 12 residues 0,1,3,7,8,10,18,32,37,38,41,43 modulo 52. Checking every cyclic start and every step from 1 through 51 gives zero forbidden triples in all 2,652 comparisons. At step 52 every occupied start completes a triple. For 39 ≤  D ≤ 51 monotonicity now gives 3/13 ≤ β₃(D) ≤ β₃(39) ≤ 3/13. A different period-65 word attains the next plateau.
 
 ## Reproduction
 

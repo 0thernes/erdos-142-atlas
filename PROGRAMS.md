@@ -15,7 +15,7 @@ Fifteen programs. Each has a question, a first experiment, a success criterion, 
 
 ## P2 — Slow variation (VOI H, cost L)
 
-**Experiment completed for triples.** The cutoff-doubling table has 25 exact ratios and seven certified intervals. At 26 the ratio falls strictly below its six preceding values. The dilation criterion and uniform bound on the number of large drops leave the possibility of isolated drops at unbounded cutoffs open. [Rational data](lab/BETA_DECAY.md) · [Proofs](seats/astra-cutoff-doubling.md)
+**Experiment completed for triples.** The cutoff-doubling table has 42 exact ratios and three certified intervals. At 26 the ratio falls to 189/260. At 43 it drops by between 1/30 and 2/35. The dilation criterion and uniform bound on the number of large drops leave the possibility of isolated drops at unbounded cutoffs open. [Rational data](lab/BETA_DECAY.md) · [Proofs](seats/astra-cutoff-doubling.md)
 
 **Question.** Is `β_k(⌊cD⌋)/β_k(D) → 1`?
 **Test.** Compare the ratios at exact cutoffs and bound the remaining ratios with certified endpoints. An isolated dip can refute monotonicity of this ratio sequence. To refute convergence to 1 requires dips bounded away from 1 along an unbounded subsequence.

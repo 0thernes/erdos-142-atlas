@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bb}{\beta_3}
+\newcommand{\rthree}{r_3}
+\title{Doubling the allowed difference and verifying\\short intervals without three-term progressions}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We correct a table of bounded-difference density ratios in the Erd\H{o}s
+\#142 Atlas. Published finite certificates give 17 additional exact
+quotients and imply a drop of at least $1/30$ at the next step.
+For the separate unrestricted interval problem we give a Lean~4
+formalization of the known values of $\rthree(N)$ from $N=51$ through
+$N=59$. A reflected search proves lower bounds on the diameter
+of ordered sets, and explicit witnesses give equality. Neither calculation
+determines an asymptotic equivalent.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D10, 68V15.
+
+\section{Introduction and preliminaries}
+Let $[N]=\{1,\ldots,N\}$. A three-free set contains no $a,a+d,a+2d$
+with $d>0$. Write $\rthree(N)$ for the largest size of such a subset
+of $[N]$. If only $1\le d\le D$ are forbidden, let $f_D(N)$ denote the
+maximum and put $\bb(D)=\lim_{N\to\infty} f_D(N)/N$.
+Subadditivity gives existence, and the residue class $0\bmod (D+1)$
+gives positivity. The local constraints have a finite-state
+description \cite{rz}. Increasing $D$ cannot increase the density.
+
+Two questions motivate this note. How much density is lost on doubling
+$D$? Can a small trusted kernel certify the finite interval maxima that
+are already known computationally \cite{ggk}? These are distinct questions.
+A finite table cannot establish slow variation, and the interval
+calculations leave Erd\H{o}s problem \#142 open.
+
+\section{The corrected doubling table}
+\begin{theorem}
+On the density inputs of the Atlas \cite{atlas}, the values of
+$Q(D)=\bb(2D)/\bb(D)$ are as follows. The last row gives bounds.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$D$ & $\bb(D)$ & $\bb(2D)$ & $Q(D)$\\
+\midrule
+$26$ & $8/27$ & $14/65$ & $189/260$\\
+$27$ & $2/7$ & $14/65$ & $49/65$\\
+$28$ & $8/29$ & $14/65$ & $203/260$\\
+$29$--$32$ & $10/37$ & $14/65$ & $259/325$\\
+$33$--$34$ & $10/37$ & $14/69$ & $259/345$\\
+$35$--$36$ & $10/37$ & $1/5$ & $37/50$\\
+$37$--$38$ & $10/39$ & $1/5$ & $39/50$\\
+$39$--$42$ & $3/13$ & $1/5$ & $13/15$\\
+$43$--$45$ & $3/13$ & $[17/91,5/26]$ & $[17/21,5/6]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+For each density plateau $[u,v]$ use the upper bound at $u$ and
+repeat the supplied period of length $v+1$. Testing its occupied
+residues modulo $v+1$ for all steps $1,\ldots,v$ proves the lower
+bound throughout that plateau. The two bounds coincide through $84$.
+For example, $(14/65)/(8/27)=189/260$. For $43\le D\le45$, doubling
+lands in $[86,90]$ where the bounds differ. Division by $3/13$ preserves
+both inequalities. In particular,
+\[
+  \frac{259}{325}<\frac{17}{21}\le Q(43)\le\frac56<\frac{13}{15},
+  \qquad \frac1{30}\le Q(42)-Q(43)\le\frac2{35}.
+\]
+The first strict inequality separates the three enclosed values from
+every entry at $26\le D\le38$.
+\end{proof}
+
+\noindent
+The pre-existing certificates supply the upper bounds. The Lean file
+\texttt{P23Doubling.lean} checks the modular witnesses and arithmetic
+and takes the relevant upper bounds as explicit hypotheses. For a periodic
+formulation, equality with the limiting density follows by repeating any
+admissible length-$n$ word with $D$ blank sites between copies. A progression
+of step at most $D$ cannot cross the gap, and the padding cost vanishes
+as $n$ grows.
+
+\section{A formal proof by minimum diameter}
+\begin{theorem}
+The unrestricted interval maxima are
+\[
+ \rthree(N)=\begin{cases}
+ 17 & 51\le N\le53,\\
+ 18 & 54\le N\le57,\\
+ 19 & 58\le N\le59.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+For strictly increasing three-free tuples $x_1<\cdots<x_t$ we prove
+bounds $x_t-x_1\ge g_t$ in order of increasing $t$. They also hold
+for each consecutive segment of a longer tuple. We use $g_1=0$.
+To certify a proposed lower bound $g_t=n$,
+suppose a tuple fits in $n$ consecutive sites. Translate its minimum to
+zero. Put $q=\lceil t/2\rceil$ and let $\ell=\lceil n/2\rceil$ for
+odd $t$, $\ell=\lfloor n/2\rfloor$ for even $t$. In one of the two
+orientations the first $\ell$ sites contain at least $q$ entries.
+Indeed, otherwise at most $2(q-1)$ entries lie in the two end blocks,
+and the uncovered middle contains at most one entry for even $t$ and
+none for odd $t$. This is insufficient.
+
+Scan from the left, branching on omission or inclusion of each site $x$.
+After including $x$, ban $2x-y$ for each earlier chosen $y$.
+Every forbidden triple is detected when its middle term is chosen.
+If $k$ further entries are needed, the last available site must be at
+least $g_k$ past the current position. If $k>t-q$, the analogous
+test for $k-(t-q)$ entries must fit before the end of the first
+$\ell$ sites. Both tests use only earlier bounds because the minimum
+has already been selected. Any actual tuple would survive one branch
+at every step. The kernel checks that no branch completes, for the
+successive bounds encoded in the accompanying Lean file.
+
+In particular $g_{18}=53$ excludes 18 entries through $N=53$.
+The following sets of sizes 17 and 18 supply the matching lower bounds
+at the first two jumps.
+\begin{align*}
+ &\{1,2,5,6,12,14,15,17,21,35,38,39,42,47,48,50,51\},\\
+ &\{1,3,4,6,12,13,16,17,24,34,38,40,41,43,49,50,53,54\}.
+\end{align*}
+The checks also give $g_{19}=57$ and $g_{20}=59$ as valid lower
+bounds. The last jump is witnessed by
+\[
+ \{1,5,7,8,10,16,17,20,21,28,38,42,44,45,47,53,54,57,58\}.
+\]
+The theorem \texttt{exact\_interval} combines each verified witness
+with the next diameter obstruction. A longer tuple would violate
+the obstruction already on an initial segment.
+\end{proof}
+
+\section{Lean verification and independent checks}
+The file \texttt{RothInterval59.lean} represents a set by a strictly increasing
+finite sequence in $[N]$. Its specification quantifies over all candidate
+lengths and includes an existence clause. Each six-bit table entry is
+checked against previously proved bounds. The proof of the search invariant
+allows extra candidates, so pruning can never discard a feasible completion.
+The closed search calls use kernel reduction. The companion repository's
+earlier work on reflection and the Atlas bitmask searches provide context
+\cite{ten,atlas}.
+
+A separate Python enumeration fixes both endpoints of each possible
+span and translates the anchored sets. It finds $14,50,156,2$ maximizing
+subsets at $N=51,52,53,54$, respectively, counting reflections separately.
+These are computational checks. The formal interval theorem concerns
+the maximum size only.
+
+\paragraph{Provenance.}
+This note is part of the collective Erd\H{o}s \#142 Atlas and Frontier
+Dossier project. The supplied forensic audit and verification lab
+identified the missing quotients. The density inputs credit the Astra,
+Neon~4 and Antigravity contributions in the Atlas register.
+OpenAI Codex agents assisted with formalization, verification and drafting.
+We claim no priority for the numerical maxima or the underlying densities.
+
+\begin{thebibliography}{9}
+\bibitem{rz} P. Raff and D. Zeilberger, \emph{Finite Analogs of Szemer\'edi's Theorem},
+\href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831}.
+\bibitem{ggk} W. Gasarch, J. Glenn and C. P. Kruskal,
+\emph{Finding large 3-free sets I: The small $n$ case},
+\href{https://www.cs.umd.edu/~gasarch/papers/3apI.pdf}{author's copy}.
+\bibitem{atlas} A. S. Donahue and contributors,
+\href{https://github.com/0thernes/erdos-142-atlas}{Erd\H{o}s \#142 Atlas},
+\texttt{BOUND\_ZOO.csv}, entries B052, ASB10--14, NW11B1,
+NW14B1--2 and AG21B8.
+\bibitem{ten} A. S. Donahue and contributors,
+\href{https://github.com/0thernes/erdos-142-ten-frontiers}{Ten Frontiers},
+\texttt{ExactR3Extension.lean}.
+\end{thebibliography}
+\end{document}

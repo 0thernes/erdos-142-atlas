@@ -4,15 +4,27 @@ For fixed \(k\ge3\), write \(\beta(D)=\beta_k(D)\) for the limiting density of a
 
 ## The finite calculation for triples
 
-**ADBL1 · gap · computer-assisted.** There are 25 exact ratios and seven enclosures. At \(D=20,\ldots,25\) each ratio is \(81/104\), since the denominator is \(8/27\) and the numerator is \(3/13\). At 26 the denominator still equals \(8/27\), but the numerator is between \(14/65\) and \(11/48\). Thus
+**ADBL1 · gap · computer-assisted.** The exact density ladder through cutoff 84 determines all 42 ratios through \(D=42\). At \(D=20,\dots,25\) both inputs stay on plateaus, so each ratio is \(81/104\). At \(D=26\) only the numerator changes. The new value is
 
 \[
-189/260\le Q(26)\le99/128<81/104.
+Q(26)=\frac{14/65}{8/27}=\frac{189}{260}<\frac{81}{104}.
 \]
 
-This certifies a downturn at 26 even though the exact value is unresolved. From 29 through 32 the same enclosure \(259/325\le Q(D)\le407/480\) applies. Common enclosures permit different actual values. The six identical observations at 20–25 arise from two plateaus and give one comparison of densities. [Full rational table](../lab/BETA_DECAY.md) · [Integer upper certificate and lower construction](../lab/astra_prefix_crosscheck/cutoff52-lower.md)
+| \(D\) | \(\beta_3(D)\) | \(\beta_3(2D)\) | \(Q(D)\) |
+|---:|---:|---:|---:|
+| 26 | 8/27 | 14/65 | 189/260 |
+| 27 | 2/7 | 14/65 | 49/65 |
+| 28 | 8/29 | 14/65 | 203/260 |
+| 29–32 | 10/37 | 14/65 | 259/325 |
+| 33–34 | 10/37 | 14/69 | 259/345 |
+| 35–36 | 10/37 | 1/5 | 37/50 |
+| 37–38 | 10/39 | 1/5 | 39/50 |
+| 39–42 | 3/13 | 1/5 | 13/15 |
+| 43–45 | 3/13 | [17/91, 5/26] | [17/21, 5/6] |
 
-Run `python -B lab/beta_decay.py` from the project root. The script rechecks every start and nonzero step of the period-65 word, reads the proved status of the upper certificate, and divides rational endpoints by the exact denominator. The separate upper-certificate replay appears in the cutoff-52 proof. The table ends at 32 because its last numerator uses cutoff 64. [Generator](../lab/beta_decay.py) · [Machine-readable results](../lab/out/beta_decay.json)
+The final row uses the bounds AG21B8. Consequently \(1/30\le Q(42)-Q(43)\le 2/35\). The common interval for the three ratios leaves their equality open. Repetition within a pair of plateaus gives a single density comparison.
+
+Run `python -B lab/beta_decay.py` from the repository root to regenerate [the table](../lab/BETA_DECAY.md) and [the JSON data](../lab/out/beta_decay.json). The [independent checker and Lean files](../lab/angle23/README.md) verify the arithmetic and periodic constructions. The upper bounds come from [the certificate register](../BOUND_ZOO.csv) (B052, ASB10–14, NW11B1, NW14B1–2, AG21B8). The [original cutoff-52 enclosure](../lab/astra_prefix_crosscheck/cutoff52-lower.md) is retained for provenance.
 
 ## One dilation suffices
 

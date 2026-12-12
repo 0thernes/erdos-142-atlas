@@ -627,6 +627,8 @@ lab/angle16/Angle16Primal.lean	-	-	no	4	0	0	no	no
 lab/angle16/IntervalEightLower.lean	-	-	no	7	0	0	no	no
 lab/angle16/IntervalEightUpper.lean	-	-	no	13	0	0	no	no
 lab/angle16/RunCyclic.lean	-	-	no	0	0	0	no	no
+lab/angle23/P23Doubling.lean	-	-	no	8	0	0	no	no
+lab/angle23/RothInterval59.lean	-	-	no	82	0	0	no	no
 lab/angle28/Ceiling.lean	-	-	yes	11	0	0	no	no
 lab/angle28/Dips.lean	-	-	no	11	0	0	no	no
 lab/angle28/Profile.lean	-	-	no	13	0	0	no	no

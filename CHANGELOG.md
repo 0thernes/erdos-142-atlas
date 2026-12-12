@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Angle 23 · 11 December 2026.** The [finite verification](lab/angle23/README.md) gives all 42 exact cutoff-doubling ratios and bounds the next drop between 1/30 and 2/35. A self-contained Lean proof checks the known interval maxima through N = 59. [Research note](lab/angle23/angle23.pdf) · [Exact data](lab/angle23/doubling.csv). Erdős #142 remains open.
+
 - **11 December 2026 · Angle 16.** Added the [minimal interval gap](lab/angle16/README.md), cyclic witnesses and executable Lean replay. Corrected the rounding and verification scope of the earlier order-23 summary. See A16F1 through A16F3.
 
 - **Item 26 · Overlapping progressions, 11 December 2026.** For triples, each vertex-disjoint pair of overlapping progressions in a packing multiplies the cover bound by 46/49. The [paper](lab/entropy_e1/crossing.pdf) gives equality examples for every fixed k ≥ 3. [Lean and exact tests](lab/entropy_e1/README.md) check the finite counting argument. The all-length ratio and Erdős #142 remain open.
