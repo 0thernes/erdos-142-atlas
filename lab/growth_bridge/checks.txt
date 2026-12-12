@@ -1,0 +1,9 @@
+Compiled Doubling.lean
+Compiled Envelope.lean
+Compiled IntervalGrowth.lean
+Compiled GrowthBridge.lean
+'GrowthBridge.boolean_eq_predicate' depends on axioms: [propext, choice, Quot.sound]
+'GrowthBridge.predicate_eq_interval' depends on axioms: [propext, choice, Quot.sound]
+'GrowthBridge.boolean_eq_interval' depends on axioms: [propext, choice, Quot.sound]
+'GrowthBridge.comparisons' depends on axioms: [propext, choice, Quot.sound]
+leanchecker accepted GrowthBridge.
