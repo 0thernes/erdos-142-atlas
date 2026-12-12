@@ -2,9 +2,9 @@
 
 Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Independent Researcher, Spokane, Washington · [0thernes](https://github.com/0thernes)
 
-[Three-page paper](ShortBlocks.pdf) · [TeX source](ShortBlocks.tex) · [Uniform bounds](ShortPrefix.lean) · [Doubling criterion](ShortLimit.lean) · [Finite checks](finite.txt) · [Kernel replay](axioms.txt) · [Identifiers](IDENTIFIERS.md)
+[Three-page paper](ShortBlocks.pdf) · [TeX source](ShortBlocks.tex) · [Uniform bounds](ShortPrefix.lean) · [Doubling criterion](ShortLimit.lean) · [Finite checks](finite.txt) · [Core replay](axioms.txt) · [Full replay](limit-axioms.txt) · [Identifiers](IDENTIFIERS.md)
 
-**Study v1.0.0 · 12 December 2026 · AI-assisted preprint, unrefereed.** [Erdős #142](https://www.erdosproblems.com/142) asks for an asymptotic formula for the finite maximum. That question remains open. The results here concern the cost of keeping the same set as the interval grows. Priority is unverified.
+**Study v1.1.0 · 12 December 2026 · AI-assisted preprint, unrefereed.** [Erdős #142](https://www.erdosproblems.com/142) asks for an asymptotic formula for the finite maximum. That question remains open. The results here concern the cost of keeping the same set as the interval grows. Priority is unverified.
 
 ## One choice for all lengths
 
@@ -29,7 +29,7 @@ Take the first four integers starting at zero. For $w=1,2,4,\ldots$ add a transl
 
 **SB2 · gap · proof-checked.** Take a row of the table and set $L_j=4\cdot 2^j$ and $M_j=2n\cdot 2^j$. For this set the fraction at $M_j$ converges to $2/n$ if and only if $r_k(2L_j)/r_k(L_j)$ converges to 2. The [two-sided estimate](ShortDefect.lean) and [integer formulation of convergence](ShortLimit.lean) prove the equivalence. Neither convergence is assumed to hold.
 
-**SB3 · gap · paper-only.** The lower limit over all prefix lengths is exactly $2/n$. Every set with the same prescribed empty gaps has lower limit at most $2/n$. Corollary 4 uses Behrend's lower bound and a written growth argument outside the Lean replay. The best unrestricted fraction remains unknown here. The case $k=3$ in [Atlas issue 8](https://github.com/0thernes/erdos-142-atlas/issues/8) is outside these parameters.
+**SB3 · gap · proof-checked.** The lower limit over all prefix lengths is exactly $2/n$. Every set with the same prescribed empty gaps has lower limit at most $2/n$. [Corollary 4 in Lean](ExactLimit.lean) now uses Mathlib's sphere bound and the real lower limit. The common estimate is stronger than a separate upper bound for each set. For each integer $t\ge1$, there are arbitrarily large indices $j$ for which **all** $k$-free competitors $B$ respecting these gaps satisfy $tnB(M_j)\le (2t+1)r_k(M_j)$. The same index works for the whole family. The best unrestricted fraction remains unknown here. The case $k=3$ in [Atlas issue 8](https://github.com/0thernes/erdos-142-atlas/issues/8) is outside these parameters.
 
 ## Reproduction
 
@@ -38,9 +38,18 @@ Run in this directory with Python 3.10 or later and Lean 4.35.0 with leanchecker
 ~~~sh
 sha256sum -c SHA256SUMS
 python -B replay.py
+~~~
+
+This command checks the seven core modules, including the uniform bounds and convergence criterion. To include the exact lower limit, use [Mathlib revision 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) with its pinned dependencies. Run the cache command in that Mathlib checkout and the remaining commands in this directory.
+
+~~~sh
+lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed Mathlib.Tactic.Linarith
+python -B replay.py --mathlib /path/to/mathlib4
 tectonic ShortBlocks.tex
 ~~~
 
-The replay compares a fresh enumeration to [the recorded output](finite.txt), compiles all seven modules in a temporary directory with warnings as errors, rechecks the modules with leanchecker and compares all printed axiom reports. [Growth](Growth.lean) and [Blocks](Blocks.lean) are reused from [the tagged uniform prefix study](https://github.com/0thernes/erdos-142-atlas/tree/uniform-prefix-v1.0.0/lab/uniform_prefix). [ShortBlocks](ShortBlocks.lean) separates the shells, [ShortSum](ShortSum.lean) proves the complementary split inequality, and [ShortPrefix](ShortPrefix.lean) proves freeness, unbounded counts and the simultaneous guarantee using a selected optimizer at each scale.
+The full run adds four modules. [GapFamily](GapFamily.lean) bounds every competitor by the selected count plus the fixed initial allowance. [TailNat](TailNat.lean) turns growth into an integer inequality at common lengths. [ShortSphere](ShortSphere.lean) adapts the [dyadic split study's sphere proof](https://github.com/0thernes/erdos-142-atlas/blob/4d222118a84de7e2393943112eda7f5bb1ea26d1/lab/dyadic_splits/Blocks.lean) and connects the three-term maximum to the Boolean model. [ExactLimit](ExactLimit.lean) discharges the growth hypothesis and proves both real lower-limit statements. The original [v1.0.0 snapshot](https://github.com/0thernes/erdos-142-atlas/tree/short-blocks-v1.0.0/lab/short_blocks) has the written argument and the seven core modules.
+
+The replay compares a fresh enumeration to [the recorded output](finite.txt), compiles the selected modules in a temporary directory with warnings as errors, rechecks the modules with leanchecker and compares all printed axiom reports. [Growth](Growth.lean) and [Blocks](Blocks.lean) are reused from [the tagged uniform prefix study](https://github.com/0thernes/erdos-142-atlas/tree/uniform-prefix-v1.0.0/lab/uniform_prefix). [ShortBlocks](ShortBlocks.lean) separates the shells, [ShortSum](ShortSum.lean) proves the complementary split inequality, and [ShortPrefix](ShortPrefix.lean) proves freeness, unbounded counts and the simultaneous guarantee using a selected optimizer at each scale.
 
 [Independent finite controls](check.py) enumerate all subsets up to length 17 and find every optimum up to length 32 by pruning. Across all four minimal parameter pairs they check 20,688 choices of four successive optimizers and 3,495,232 prefix comparisons. Above length 32 the comparison uses subadditive upper bounds. At $k=11$ and $N=6$ the ratio is exactly $4/6$, so a proposed guarantee of $3/4$ fails for this construction.

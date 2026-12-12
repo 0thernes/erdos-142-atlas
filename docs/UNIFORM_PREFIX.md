@@ -23,10 +23,11 @@ From the repository root, run the following command with Python and Lean 4.35.0 
 python -B lab/uniform_prefix/replay.py
 ~~~
 
-The separate [complete-block study](../lab/short_blocks/ShortBlocks.pdf) has a seven-module replay. Its last two modules prove the finite bounds and the tail equivalence. The paper gives the separate lower-limit argument using Behrend’s theorem.
+The separate [complete-block study](../lab/short_blocks/ShortBlocks.pdf) has a seven-module core. Four further modules use the [Mathlib sphere bound and real lower limit](../lab/short_blocks/ExactLimit.lean) to prove the exact fraction for the prescribed gaps. For any requested accuracy, one can choose arbitrarily large common lengths where no competitor respecting the gaps exceeds the target by more than that accuracy. See the [setup and pinned dependency](../lab/short_blocks/README.md) before running the second command.
 
 ~~~sh
 python -B lab/short_blocks/replay.py
+python -B lab/short_blocks/replay.py --mathlib /path/to/mathlib4
 ~~~
 
 The [21-target audit](../lab/dyadic_regularity/ROADMAP.md) distinguishes the exact finite answers, refutations and conditional or open cases. The preprints are AI-assisted and unrefereed. The [Atlas](https://github.com/0thernes/erdos-142-atlas) and [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) share these study files.

@@ -28,8 +28,8 @@ $2/5$, $1/2$ and $2/3$ for $k\ge6,7,11$, respectively.
 The construction uses complete optimizers and a comparison for two
 complementary intervals. We determine its exact lower limiting fraction
 and characterize convergence at the ends of the gaps by a doubling
-condition on the finite maximum. The uniform bounds, finite comparisons
-and convergence criterion have Lean 4 proofs.
+condition on the finite maximum. The uniform bounds, finite comparisons,
+convergence criterion and exact lower limit have Lean 4 proofs.
 \end{abstract}
 \maketitle
 
@@ -180,6 +180,11 @@ and $F_{j+2}\le4F_j$ finish the proof.
 The constructed set satisfies
 $\liminf_{N\to\infty}A(N)/r(N)=2/n$ for these four choices.
 No $k$-free set with these same empty gaps has a larger lower limit.
+In fact, for each integer $t\ge1$, there are arbitrarily large $j$
+such that every such set $B$ simultaneously satisfies
+\[
+  t n B(M_j)\le(2t+1)r(M_j).
+\]
 \end{corollary}
 \begin{proof}
 If $H_j/Q_j$ were bounded below by $\eta>0$ eventually, then
@@ -194,11 +199,14 @@ Therefore $H_j/Q_j$ has lower limit zero. Apply Theorem~\ref{main}
 and restrict to the gap ends for the opposite inequality.
 Any other $k$-free set with these gaps contributes at most $F_i$ in each
 occupied block. Its count at $M_j$ is at most $S_j+n-2$ by the initial
-interval bound, and $Q_j$ tends to infinity.
+interval bound. For fixed $t$, take arbitrarily late $j$ with
+$t H_j\le Q_j/2$ and $tn(n-2)\le Q_j/2$. This is possible since
+$Q_j\to\infty$. Then $tn B(M_j)\le 2tQ_j+tH_j+tn(n-2)$,
+uniformly over the entire family.
 \end{proof}
 
 \section{Formal proof and Lean 4 verification architecture}
-The study uses Lean 4.35.0 and the standard library.
+The core uses Lean 4.35.0 and its standard library.
 \texttt{Growth} and \texttt{Blocks} from \cite{uniform} supply the
 Boolean model of a free set, the finite maximum and optimizer selection.
 Each selected optimizer is used only on its finite interval.
@@ -209,9 +217,14 @@ at every prefix. \texttt{ShortDefect} and \texttt{ShortLimit} prove
 \eqref{sand} and the equivalence in Theorem~\ref{criterion}. For a
 nonnegative ratio with positive denominator the predicate
 \texttt{Small} means that, for every natural $t$, eventually $t$
-times the numerator is at most the denominator. Corollary~\ref{liminf}
-uses a separate written growth argument. Its appeal to Behrend's
-theorem and the limiting deduction are outside the Lean proof.
+times the numerator is at most the denominator. The Mathlib extension
+proves Corollary~\ref{liminf}. \texttt{GapFamily} compares competitors,
+\texttt{TailNat} bounds their counts at common late lengths, and
+\texttt{ShortSphere} transfers Mathlib's sphere bound to the Boolean
+model. In \texttt{ExactLimit}, the declarations \texttt{shared},
+\texttt{upper\_liminf} and \texttt{sharp\_liminf} conclude the common
+estimate, the upper bound for competitors and equality for the
+construction, using the real lower limit along the natural numbers.
 
 The independent enumeration checks all choices of four optimizers at
 the four minimal parameters. It uses exact maxima up to length 32 and

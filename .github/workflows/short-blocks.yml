@@ -15,7 +15,7 @@ jobs:
   verify:
     name: Check all prefixes, doubling criterion and finite controls
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
     defaults:
@@ -33,5 +33,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends elan
           elan toolchain install "$ELAN_TOOLCHAIN"
           dirname "$(elan which lean)" >> "$GITHUB_PATH"
-      - name: Compile and replay seven modules and compare finite checks
-        run: python3 -B replay.py
+      - name: Fetch the pinned sphere bound and limit modules
+        working-directory: ${{ runner.temp }}
+        run: |
+          git init -q mathlib
+          git -C mathlib fetch -q --depth=1 https://github.com/leanprover-community/mathlib4.git 56a005855ea17e0b0958f73ec801ae140b0a1679
+          git -C mathlib checkout -q --detach FETCH_HEAD
+          cd mathlib
+          lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed Mathlib.Tactic.Linarith
+      - name: Check all eleven modules, the real lower limit and the finite controls
+        run: python3 -B replay.py --mathlib "$RUNNER_TEMP/mathlib"
