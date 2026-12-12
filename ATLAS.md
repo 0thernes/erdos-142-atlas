@@ -34,6 +34,8 @@ Two integer checks give a growth rate of at least 0.5603029834 for the six-stage
 
 **Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
 
+**[A power residual for progression-free sets](lab/power_residual/README.md) · proof-checked.** For fixed k ≥ 3 and d ≥ 0, put F(n) = log(n/rₖ(n)) + d log log n. The limit 12F(n) − 3F(n⁴) − 2F(n⁹) → L is equivalent to rₖ(n) ∼ n (log n)ᵈ exp(−C√(log n) − L/7) for some C ≥ 0. Convergence of the signed averages also suffices. A tail error of e in the first statement costs at most e/7 in log scale. The [Lean proof](lab/power_residual/MeanCriterion.lean) starts with the finite interval definition. The [paper](lab/power_residual/Residual.pdf) uses published estimates to exclude this shape for k ≥ 5. Convergence for k = 3, 4 and Erdős #142 remain open.
+
 ## 0. What changed on 2026-11-29
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.

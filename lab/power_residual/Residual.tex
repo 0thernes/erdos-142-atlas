@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A power residual for progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Orb}{\mathcal O}
+\title{A power residual for progression-free sets\\[3pt]
+\large A square-root asymptotic criterion for Erd\H{o}s problem 142}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad \href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ be the largest cardinality of a subset of an interval of
+$n$ integers containing no nonconstant arithmetic progression of length $k$.
+For fixed $k\ge3$ and $d\ge0$, put
+$F(n)=\log(n/r_k(n))+d\log\log n$.
+We prove that $12F(n)-3F(n^4)-2F(n^9)$ converges to $L\in\R$ precisely
+when $F(n)=C\sqrt{\log n}+L/7+o(1)$ for some $C\ge0$. A uniform bound on
+the residual error gives a bound one seventh as large on the logarithmic
+error over the same tail. The proof uses interval subadditivity, a
+monotone fixed point and two commuting powers. We also prove that
+convergence of the signed arithmetic means of the residual suffices.
+For $d=0$ this gives an equivalent geometric mean test using integer
+ratios.
+For $k\ge5$, known density and construction theorems force unbounded
+positive excursions of the residual on every forward orbit.
+The criterion leaves the asymptotic growth problem open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} Primary 11B25. Secondary 05D05, 39B82.\\
+\textbf{Keywords.} Arithmetic progressions, stability, harmonic functions, Lean 4.
+
+\section{Introduction}
+Erd\H{o}s problem 142 asks for the growth of $r_k(n)$ \cite{problem}.
+A basic difficulty with a proposed leading term $C\sqrt{\log n}$ in
+the logarithmic density loss is that estimating its coefficient alone
+does not control relative error in $r_k(n)$. We eliminate that term
+by comparing three interval lengths. The converse, which restores
+a \emph{single} coefficient for all lengths, is the main point.
+
+All logarithms are natural unless a base is indicated. For $n\ge2$ let
+\[
+ s(n)=\sqrt{\log n},\qquad G_k(n)=\log\frac{n}{r_k(n)},\qquad
+ F(n)=G_k(n)+d\log\log n.
+\]
+For a real sequence $f$ define its power residual by
+\[
+ (\D f)(n)=12 f(n)-3f(n^4)-2f(n^9).
+\]
+The identities $s(n^4)=2s(n)$ and $s(n^9)=3s(n)$ imply $\D s=0$.
+A constant sequence $b$ satisfies $\D b=7b$.
+
+\begin{theorem}\label{t:criterion}
+Fix an integer $k\ge3$, a real $d\ge0$ and $L\in\R$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\D F(n)\to L$ as $n\to\infty$.
+\item There exists $C\ge0$ such that
+\begin{equation}\label{eq:asymp}
+ r_k(n)\sim n(\log n)^d\exp\bigl(-C\sqrt{\log n}-L/7\bigr).
+\end{equation}
+\end{enumerate}
+In this case $C$ is unique. For every $N\ge2$ and $e\ge0$,
+\begin{equation}\label{eq:tail}
+ \sup_{n\ge N}|(\D F)(n)-L|\le e
+ \quad\Longrightarrow\quad
+ \sup_{n\ge N}|F(n)-Cs(n)-L/7|\le e/7 .
+\end{equation}
+\end{theorem}
+
+For $d=0$, exponentiation gives the exact identity
+\begin{equation}\label{eq:integer}
+ \exp((\D G_k)(n))=
+ \frac{r_k(n^4)^3r_k(n^9)^2}{n^{18}r_k(n)^{12}}.
+\end{equation}
+Thus a finite positive limit $A$ of this rational expression gives
+the prefactor $A^{-1/7}$ in \eqref{eq:asymp}. The criterion requires
+control over all sufficiently large $n$. Finite data do not supply this
+hypothesis. We do not establish convergence for $k=3$ or $4$.
+
+\section{Preliminaries}
+Use the interval $\{0,\ldots,n-1\}$. We exclude sets containing
+$a+i b$ for all $0\le i<k$, with $a\ge0$ and $b$ a positive integer.
+Translation gives the usual convention starting at one.
+A singleton is admissible, so $1\le r_k(n)\le n$ for $n\ge1$.
+Splitting any admissible set at $m$ and translating the right block
+gives $r_k(m+n)\le r_k(m)+r_k(n)$. Inclusion gives monotonicity.
+Covering an interval by $\lfloor n/m\rfloor+1$ blocks of size $m$
+therefore yields
+\[
+ m r_k(n)\le(n+m)r_k(m).
+\]
+For $2\le m\le n$ this implies $m/r_k(m)\le2n/r_k(n)$. Since
+$d\log\log n$ is nondecreasing,
+\begin{equation}\label{eq:almost}
+ F(m)\le F(n)+\log 2\qquad(2\le m\le n).
+\end{equation}
+This is the only extremal input needed for the forward direction.
+
+\section{Formal proof of the criterion}
+Define $(Pf)(n)=f(n^4)/4+f(n^9)/6$. Then $\D=12(I-P)$.
+On bounded functions the supremum norm of $P$ is $q=5/12$.
+We will apply this bound only to bounded differences.
+
+\begin{lemma}\label{l:envelope}
+Suppose $u(m)\le u(n)+b$ whenever $2\le m\le n$, for some fixed
+$b\ge0$, and $\D u(n)\to0$. Then $P^ju$ converges uniformly in
+difference to a nondecreasing function $v$ satisfying $Pv=v$.
+If $|\D u|\le e$ on $[N,\infty)$, $N\ge2$, then
+$|u-v|\le e/7$ there.
+\end{lemma}
+\begin{proof}
+The difference $u-Pu=\D u/12$ is bounded. Each index in $Pf(n)$
+is at least $n$, so on each such tail
+\[
+ |P^{j+1}u(n)-P^j u(n)|\le q^j e/12 .
+\]
+Summing first on the whole domain gives a limit $v$. Summing on the
+specified tail costs $e/(12(1-q))=e/7$. Passing to the limit at the
+two arguments of $P$ gives $Pv=v$. Both power maps preserve order,
+so induction gives $P^ju(m)-P^ju(n)\le q^jb$ for $2\le m\le n$.
+Taking limits gives monotonicity.
+\end{proof}
+
+\begin{lemma}\label{l:rigidity}
+Every nondecreasing fixed point $v$ of $P$ on the integers $n\ge2$
+has the form $v(n)=Cs(n)$ for a constant $C\ge0$.
+\end{lemma}
+\begin{proof}
+Monotonicity gives $v(n)=Pv(n)\ge qv(n)$, hence $v(n)\ge0$.
+Set $h(n)=v(n)/s(n)$. Normalization gives the averaging identity
+\begin{equation}\label{eq:average}
+ h(n)=\tfrac12\bigl(h(n^4)+h(n^9)\bigr).
+\end{equation}
+Starting at $2$, choose at each step a child with $h$ no larger
+than at its parent. For a target $n\ge2$, the first index $m\ge n$
+in this increasing sequence satisfies $m\le n^9$. Consequently
+\[
+ 0\le v(n)\le v(m)=h(m)s(m)\le 3h(2)s(n).
+\]
+Write $B=3h(2)$. To see why averaging becomes exact invariance,
+write $\Delta(n)=h(n^4)-h(n^9)$ and let $T$ be the averaging operator
+in \eqref{eq:average}. Commutation of the two power maps gives
+$T\Delta=\Delta$. Therefore
+\[
+ 4T(h^2)=4h^2+\Delta^2,\qquad T(\Delta^2)\ge\Delta^2.
+\]
+By induction, $4h^2+j\Delta^2\le4B^2$ for every integer $j\ge0$.
+Indeed, the case $j=0$ follows from boundedness and applying $T$ gives
+the next case. It follows that $\Delta=0$. Equation \eqref{eq:average}
+now yields $v(n^4)=2v(n)$ and $v(n^9)=3v(n)$.
+
+Let $S=\{2^a3^b:a,b\in\N\}$, with $0\in\N$.
+For $p\in S$ the pair $(s(n^{p^2}),v(n^{p^2}))$ equals
+$p(s(n),v(n))$. The ratios $p/q'$ with $p,q'\in S$ are dense in
+$(0,\infty)$. Indeed, $\mathbb Z\log 2+\mathbb Z\log 3$ is dense
+in $\R$, since a least positive generator would imply equality between
+positive powers of $2$ and $3$. Here we use the elementary fact that
+an additive subgroup with arbitrarily small positive elements meets
+every open interval, while a positive infimum of its positive elements
+must be attained by taking differences.
+If $h(n)>h(m)$ then $v(n)>0$ and we can choose
+\[
+ \frac{v(m)}{v(n)}<\frac{p}{q'}<\frac{s(m)}{s(n)}.
+\]
+This gives $n^{p^2}<m^{(q')^2}$ but $v(n^{p^2})>v(m^{(q')^2})$,
+contradicting monotonicity. Hence $h$ is constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:criterion}]
+Take $u=F-L/7$. By \eqref{eq:almost}, Lemma~\ref{l:envelope}
+applies if $\D F\to L$. Lemma~\ref{l:rigidity} identifies its limit
+as $Cs$. The tail estimate gives \eqref{eq:tail} and
+$F-Cs-L/7\to0$. Exponentiating the negative of this difference
+gives the ratio in \eqref{eq:asymp}. Conversely, taking the logarithm
+of that ratio yields $F=Cs+L/7+o(1)$. The operator $\D$ sends
+$o(1)$ to $o(1)$, which proves convergence. Dividing by $s(n)$ and
+taking limits gives $C=\lim F(n)/s(n)$, proving uniqueness.
+\end{proof}
+
+\section{A criterion using signed averages}\label{sec:cesaro}
+Write $R=\D F$, assigning arbitrary finite values to $F(0)$ and
+$F(1)$. Denote the signed mean by
+\[
+ A_N=\frac1N\sum_{0\le i<N}R(i)\qquad(N\ge1).
+\]
+\begin{theorem}\label{t:cesaro}
+Under the hypotheses on $k,d,L$ in Theorem~\ref{t:criterion}, its two
+conditions are each equivalent to $A_N\to L$. When $d=0$ the same
+conditions are equivalent to
+\[
+ \lim_{N\to\infty}
+ \left(\prod_{i=2}^{N-1}
+ \frac{r_k(i^4)^3r_k(i^9)^2}{i^{18}r_k(i)^{12}}\right)^{1/(N-2)}
+ =\exp L .
+\]
+\end{theorem}
+
+The passage from signed means to pointwise convergence is a case of
+Schmidt's Tauberian theorem for slowly decreasing sequences
+(see \href{https://doi.org/10.4064/cm99-2-6}{F.~M\'oricz, Colloq. Math.
+\textbf{99} (2004), 207--219}). We give the short argument, including
+an explicit bound for the oscillation of this particular residual.
+
+\begin{proof}
+For every positive integer $h$, an extremal set in $[0,h)$ and its
+translate by $2h$ have an admissible union in $[0,3h)$. A progression
+meeting both blocks would have a step at least $h+1$ at the crossing.
+Since $k\ge3$, two consecutive terms would also belong to one block,
+forcing that same step to be at most $h-1$. Thus
+$r_k(3h)\ge2r_k(h)$. For integers $j\ge0$, $n\ge2$ and $0\le h\le n/3^j$,
+iteration, monotonicity and subadditivity give
+\[
+ 2^j r_k(h)\le r_k(n),\qquad
+ 1\le\frac{r_k(n+h)}{r_k(n)}
+ \le 1+\frac{r_k(h)}{r_k(n)}\le 1+2^{-j}.
+\]
+For $h=0$ the inequalities follow from $r_k(0)=0$.
+Put $K=1+d/\log 2$. The difference $F(n+h)-F(n)$ is
+\[
+ \log(1+h/n)+d\log\left(1+\frac{\log(1+h/n)}{\log n}\right)
+ -\log\frac{r_k(n+h)}{r_k(n)}.
+\]
+The sum of the first two terms belongs to $[0,K3^{-j}]$ and the
+logarithm subtracted belongs to $[0,2^{-j}]$. Hence
+$|F(n+h)-F(n)|\le K2^{-j}$.
+
+Set $\eta_j=(1+3^{-j})^{1/9}-1>0$. For $n\le m\le(1+\eta_j)n$
+and $p\in\{1,4,9\}$ we have $0\le m^p-n^p\le n^p/3^j$. Thus
+\[
+ |R(m)-R(n)|\le17K2^{-j}.
+\]
+Take $H=\lfloor\eta_j n\rfloor+1$. The average on $[n,n+H)$
+equals $((n+H)A_{n+H}-nA_n)/H$. Comparing it to $R(n)$ gives
+\begin{equation}\label{eq:cesaro-bound}
+ |R(n)-L|\le17K2^{-j}
+ +\left(1+\frac{2}{\eta_j}\right)
+ \max\{|A_n-L|,|A_{n+H}-L|\}.
+\end{equation}
+Indeed $n/H\le1/\eta_j$, and every index in the average lies in
+the indicated window. If $A_N\to L$, take the upper limit as
+$n\to\infty$ with $j$ fixed, then let $j\to\infty$. This proves
+$R(n)\to L$. Conversely, ordinary convergence implies convergence
+of the means, since the contribution of a fixed initial segment
+vanishes and the remaining errors are uniformly small.
+Theorem~\ref{t:criterion} gives the equivalence. For $d=0$ the
+logarithm of the geometric mean equals
+$(NA_N-R(0)-R(1))/(N-2)$ by \eqref{eq:integer}. Continuity of
+the exponential and of the logarithm at positive arguments finishes
+the proof.
+\end{proof}
+
+\section{Obstruction for longer progressions}
+For $n\ge2$ let $\Orb(n)=\{n^{4^a9^b}:a,b\in\N\}$. The following
+argument uses no monotonicity.
+\begin{lemma}\label{l:orbit}
+If $f(n)=o(s(n))$, then every $\Orb(n)$ contains an $m$ with
+$(\D f)(m)\ge 7 f(n)$. If also $f(n)\to+\infty$, then $\D f$
+is unbounded above on every tail of every such orbit.
+\end{lemma}
+\begin{proof}
+If the first conclusion fails, set $w(m)=(f(m)-f(n))/s(m)$ for
+$m\in\Orb(n)$. The strict inequality $\D(f-f(n))(m)<0$ gives
+$w(m)<(w(m^4)+w(m^9))/2$. Starting from $w(n)=0$, repeatedly
+choose a child of strictly larger value. Its indices tend to infinity,
+and after the first step the values are bounded below by a fixed
+positive number, contrary to $w(m)\to0$. For the second conclusion
+apply the first one at arbitrarily large starting points in the same
+orbit.
+\end{proof}
+
+\begin{corollary}\label{c:large}
+For each fixed $k\ge5$, $d\ge0$, and $n\ge2$,
+$\limsup_{m\to\infty,\,m\in\Orb(n)}(\D F)(m)=+\infty$.
+In particular \eqref{eq:asymp} fails for these lengths.
+\end{corollary}
+\begin{proof}
+Two external results enter here. Szemer\'edi's theorem \cite{sz}
+gives $r_k(m)=o(m)$, so $F(m)\to+\infty$.
+For $a=1/\lceil\log_2 k\rceil$, the Rankin construction in the form
+given by O'Bryant \cite{ob} implies $G_k(m)=O_k((\log m)^a)$.
+Since $a\le1/3$ and $\log\log m=o((\log m)^a)$, we obtain
+$F(m)=o(s(m))$. Apply Lemma~\ref{l:orbit} and Theorem~\ref{t:criterion}.
+\end{proof}
+
+In fact the same external estimates give a relative lower bound
+\[
+ \limsup_{\substack{m\to\infty\\m\in\Orb(n)}}
+ \frac{(\D F)(m)}{F(m)}\ \ge\ 12-3\cdot4^a-2\cdot9^a>0.
+\]
+To see this, set $Q(m)=F(m)/(\log m)^a$ and $D=3\cdot4^a+2\cdot9^a$.
+Choose any sufficiently large point $u$ on the orbit so that $Q(u)>0$
+and $Q$ is bounded above on $[u,\infty)$. Fix $\varepsilon>0$.
+If the ratio were less than $12-D-\varepsilon$ at every descendant
+with $F(m)>0$, including $u$, then
+\[
+  3\cdot4^a Q(m^4)+2\cdot9^a Q(m^9)>(D+\varepsilon)Q(m).
+\]
+At least one child would have value greater than
+$(1+\varepsilon/D)Q(m)$. Iteration from $u$ contradicts boundedness.
+The claim follows since $u$ can be arbitrarily large and $\varepsilon$
+arbitrarily small. Positivity follows by comparison with $a=1/2$.
+
+\section{Lean 4 verification architecture}
+The companion source uses the namespace \texttt{Defect142}.
+\texttt{Interval.lean} defines $r_k$ by maximizing cardinality over a
+filtered finite powerset, proves positivity and derives \eqref{eq:almost}.
+\texttt{Envelope.lean} constructs the fixed point.
+\texttt{Harmonic.lean}, \texttt{Scaling.lean} and \texttt{Rigidity.lean}
+handle the squared difference, boundedness and density arguments.
+\texttt{Criterion.lean} converts the logarithmic limit to relative error.
+In \texttt{Main.lean}, \texttt{power\_criterion} and
+\texttt{power\_stability} specialize the argument to the interval
+extremum. In \texttt{Forward.lean}, \texttt{forward\_defect} gives the
+orbit witness of Lemma~\ref{l:orbit} and \texttt{unbounded\_defect}
+gives unboundedness on unrestricted tails. \texttt{Weighted.lean}
+proves the orbit estimate under a power majorant.
+\texttt{Exact.lean} proves \eqref{eq:integer} and uniqueness of $C$.
+\texttt{Oscillation.lean} proves the separated-copy inequality and
+local continuity. \texttt{Cesaro.lean} proves the general averaging
+theorem. \texttt{MeanCriterion.lean} and \texttt{Geometric.lean}
+give the two equivalences in Theorem~\ref{t:cesaro}.
+The explicit finite estimate \eqref{eq:cesaro-bound} is given here
+in the paper. Index values $0,1$ have no effect on limits.
+All divisions used to interpret relative errors take place on a
+positive tail. The two cited density results are external mathematical
+inputs to Corollary~\ref{c:large} and the relative bound.
+The formal criterion itself requires
+neither external estimate.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{problem} T.~F. Bloom, \emph{Erd\H{o}s Problems, problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{ob} K.~O'Bryant, \emph{Sets of integers that do not contain long
+arithmetic progressions}, \href{https://arxiv.org/abs/0811.3057v3}{arXiv:0811.3057v3} (2010).
+\bibitem{sz} E.~Szemer\'edi, \emph{On sets of integers containing no $k$
+elements in arithmetic progression}, Acta Arith. \textbf{27} (1975),
+199--245. \href{https://doi.org/10.4064/aa-27-1-199-245}{doi:10.4064/aa-27-1-199-245}.
+\end{thebibliography}
+\end{document}
