@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Study v1.0.0 · 12 December 2026.** Added [sharp total variation and Pearson bounds](lab/prime_windows/README.md) with a standalone proof, LaTeX, PDF and exact tests. The sharp total variation range now includes every sublinear cell budget. The [round-two step criterion](lab/sa2_step_budget/README.md) and its [21-target audit](lab/sa2_step_budget/Roadmap.md) address a separate relaxation.
+
 - Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.
 
 - **12 December 2026 · Behrend towers.** [Signed kernel proof](lab/behrend_signed_radius/README.md), [depth theorem](lab/behrend_depth_limit/README.md) and [fixed-cut comparison](lab/behrend_depth5/COMPARISON.md). The [issue 6 replay](lab/behrend_issue6_exact/README.md) checks a separate two-state certificate. The application to integer sets is under review.
