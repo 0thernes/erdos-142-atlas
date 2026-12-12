@@ -22,3 +22,7 @@ python -B lab/uniform_prefix/replay.py
 ~~~
 
 The [21-target audit](../lab/dyadic_regularity/ROADMAP.md) distinguishes the exact finite answers, refutations and conditional or open cases. The preprints are AI-assisted and unrefereed. The [Atlas](https://github.com/0thernes/erdos-142-atlas) and [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) share these study files.
+
+## Comparing the checks of issue 6
+
+The [inward rounding replay](../lab/issue6_review/README.md) regenerates the published witness and verifies the integer margins after rounding. The [exact endpoint replay](../lab/behrend_issue6_exact/README.md) integrates without this rounding. The minima occur at different nodes because the margins differ. The [analytic review](../lab/reflection_transfer/README.md) describes the height and transfer arguments. These studies concern the same construction by 555tery drawing on Deldor14’s geometry.

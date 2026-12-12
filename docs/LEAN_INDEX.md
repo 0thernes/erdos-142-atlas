@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 929 |
+| `.lean` files indexed | 933 |
 | Lake projects | 22 |
-| Files in no Lake project | 321 |
-| `theorem` + `lemma` declarations | 17169 |
+| Files in no Lake project | 325 |
+| `theorem` + `lemma` declarations | 17191 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
 | Files importing Mathlib | 118 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 321 | 3470 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 325 | 3492 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -913,6 +913,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Thin.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Uniform.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/CommonGap.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/Frequency.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/Future.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/Representation.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/remark67/FourSite.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
 | `lab/remark67/Hinge.lean` | _(none)_ | _(none)_ | 8 | 0 | yes | not in any Lake project |
 | `lab/remark67/Seam.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
@@ -1099,7 +1103,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-321 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+325 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1316,6 +1320,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Thin.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Uniform.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/CommonGap.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/Frequency.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/Future.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/Representation.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/remark67/FourSite.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/remark67/Hinge.lean` | 8 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/remark67/Seam.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
@@ -1438,6 +1446,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 929 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 933 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

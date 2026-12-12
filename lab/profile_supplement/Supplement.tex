@@ -1,0 +1,171 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{123D56}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={The least future gap between adjacent progression-free maxima},
+pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}The least future gap between adjacent\\progression-free maxima}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026 \quad $\cdot$ \quad Verification supplement}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the interval maximum $r_k(n)$, define
+$M_k(n)=\min_{N\ge n}(r_{k+1}(N)-r_k(N))$.
+We bound $r_{k+1}(n)-M_k(n)$ between $r_k(n)$ and $r_k(2n-1)$.
+Consequently a small adjacent ratio controls the least gap at every
+later length, with a converse up to a factor of two. We combine the
+recent SP-35 transfer with the simultaneous selection theorem of
+\cite{profiles}. A separate Lean verification gives the rational
+frequency estimate for the integer marks in that paper.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 11B05, 05D10.
+
+\section{Introduction and preliminaries}
+For integers $k\ge3$ and $n\ge1$, let $r_k(n)$ be the largest size of
+a subset of $[0,n)$ without a $k$-term arithmetic progression of positive
+integer difference. Put $q_k(n)=r_k(n)/r_{k+1}(n)$. The joint profile
+paper \cite{profiles} controls these ratios on selected sets of lengths.
+The SP-35 argument \cite{gap} gives a fixed index with a divergent
+additive gap on all lengths. Here we relate these conclusions at the
+\emph{same} index and compare the two normalized errors pointwise.
+
+The maxima are nondecreasing in $n$ by inclusion and in $k$ by taking
+a prefix of a progression. Restriction to two adjacent intervals gives
+$r_k(x+y)\le r_k(x)+r_k(y)$. Since gaps are nonnegative integers the
+minimum defining $M_k(n)$ exists. It is nondecreasing in $n$.
+Write $D_k(n)=r_{k+1}(n)-M_k(n)$.
+
+\begin{theorem}\label{main}
+For every $k\ge3$ and $n\ge1$,
+\[
+ r_k(n)\le D_k(n)\le r_k(2n-1)\le 2r_k(n).
+\]
+In particular, on any unbounded set of lengths,
+\[
+ q_k(n)\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ M_k(n)/r_{k+1}(n)\longrightarrow1.
+\]
+\end{theorem}
+
+\section{Formal proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The first inequality uses the competitor $N=n$, and the last uses
+monotonicity and subadditivity. For the middle inequality we show
+\begin{equation}\label{transfer}
+ r_k(N)+r_{k+1}(n)\le r_{k+1}(N)+r_k(2n-1)
+ \quad\text{for all }N\ge n.
+\end{equation}
+For $n\le N<2n-1$ this follows by monotonicity twice. Otherwise let
+$m=N-(2n-1)$ and place an optimal $k$-free set on $[0,m)$ followed by
+$n-1$ empty sites and a translated optimal $(k+1)$-free set on the
+last $n$ sites. A crossing progression with only its last term on the
+right would have $k$ terms on the left. With at least two terms on
+the right its step would be at most $n-1$, too small to cross the gap.
+Thus $r_{k+1}(N)\ge r_k(m)+r_{k+1}(n)$.
+Subtract the bound $r_k(N)\le r_k(m)+r_k(2n-1)$, as in \cite{gap}.
+Taking the least future gap proves the middle inequality. Finally
+\[
+ q_k(n)\le 1-\frac{M_k(n)}{r_{k+1}(n)}\le 2q_k(n).
+\]
+The denominator is positive because a singleton is admissible.
+\end{proof}
+
+\begin{corollary}[One index, two quantifiers]\label{permanent}
+There are $3\le j\le4096$, $c>0$ and a set $E$ containing all integers
+in $[Y^{1/H},Y]$ for each fixed integer $H\ge2$ at arbitrarily large $Y$
+such that for every sufficiently large $n\in E$ and \emph{all} $N\ge n$,
+\[
+ r_{j+1}(N)-r_j(N)\ge
+ \big(1-2\exp(-c(\log n)^{1/12})\big)r_{j+1}(n).
+\]
+For this same index the gap diverges through all lengths. We can require
+$E$ to be contained in any prescribed set with the stated interval property.
+\end{corollary}
+\begin{proof}
+Use Theorem~1 of \cite{profiles} with its full-scale index, then
+Theorem~\ref{main}. Along $E$ the relation
+$r_{j+1}(n)\ge\exp(c(\log n)^{1/12})r_j(n)$ and $r_j(n)\ge1$ force
+the right side to infinity. One sufficiently large witness $n$ works
+for every later $N$.
+\end{proof}
+
+The comparison also applies to the index from Theorem~2 of
+\cite{profiles}. At the centers defined there, every length $v$ in the
+prescribed neighborhood satisfies
+$M_j(v)\ge(1-2e^{-(\log v)^{1/13}})r_{j+1}(v)$.
+This gives the same upper double logarithmic density bound $7/26611$
+for centers satisfying the latter inequalities. The two corollaries
+may use different labels. In all such estimates the right-hand scale
+is the witness length $v$ or $n$. Replacing it by the future length $N$
+would require a further argument.
+
+\section{Integer frequencies and Lean 4 verification}
+For completeness we give the precise counting result added to the
+formalization of \cite{profiles}. Let $m=K-3>0$, $B\ge1$ and
+$0<p<q$ be integers. For each $3\le i\le K$ let $F_i$ be a nondecreasing
+sequence of nonnegative integers. Let $T$ be a nondecreasing sequence of
+positive integers. Mark $j\in[3,K)$ at time $t$ if
+$F_j(t)\ge F_{j+1}(t)+T(t)$. Write $C_j(Y)$ for its count in $[B,Y]$.
+
+\begin{theorem}
+Suppose $F_3(x)\ge F_K(y)+mT(y)$ for $B\le x\le y\le\floor{q(x+1)/p}$.
+There exist a fixed $j\in[3,K)$ and a fixed $A\ge0$ such that for
+arbitrarily large $Y$
+\[
+       \min(2q-p,qm)(Y+1)\le qmC_j(Y)+A.
+\]
+\end{theorem}
+\begin{proof}
+When lower labels are missing at $x$ and higher labels are missing
+at $y$, telescoping yields $F_j(x)\ge F_{j+1}(y)+T(y)$. Thus $j$ is
+marked throughout $[x,y]$. Every time has a mark by setting $x=y$.
+If every sufficiently late interval $[x,\floor{qx/p}]$ contains a
+singleton time, successive singleton labels cannot decrease and
+eventually agree. The intervening times also have that label, giving
+the bound for some constant $A$.
+
+Otherwise arbitrarily late intervals $[x,Y]$ with $Y=\floor{qx/p}$
+have two or more marks everywhere. Summing the counts and taking
+a recurrent maximizing label gives $mC_j(Y)\ge2(Y+1)-B-x$ at
+arbitrarily large cutoffs. Multiply by $q$ and use $qx\le p(Y+1)$.
+Here $A=qB$ suffices.
+\end{proof}
+
+\paragraph{Verification architecture.}
+In Lean 4.35.0, \texttt{Representation.lean} identifies the Boolean
+prefix and duplicate-free list definitions by filtering an interval.
+\texttt{Future.lean} constructs the attained minimum and proves the
+finite inequalities. \texttt{CommonGap.lean} derives the simultaneous
+selection and permanent divergence for every prescribed band with the
+integer endpoint hypotheses of \cite{profiles}.
+\texttt{Frequency.lean} proves the last theorem, including the choice
+of a recurrent label. Real limits, the external endpoint estimates and
+the double logarithmic change of variables remain paper arguments.
+
+\paragraph{Status.}
+This AI-assisted supplement postdates the archived preprint. The
+original DOI identifies that version. Neither the additive conclusion
+nor the selection argument establishes the asymptotic equivalent in
+Erd\H os \#142. No priority or external review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{profiles} A. S. Donahue,
+\emph{Joint defect profiles and persistent adjacent ratios for progression-free sets},
+\href{https://doi.org/10.5281/zenodo.25120777}{Zenodo, version 1.0.0 (2026)}.
+\bibitem{gap} A. S. Donahue, \emph{Persistent additive gaps between
+adjacent progression-free maxima}, \href{https://github.com/0thernes/erdos-142-atlas/tree/0193512c37fcec488dbc039f4a2a2f20c35797b9/lab/adjacent_persistence}{Erd\H os \#142 Atlas, SP-35 (2026)},
+especially \texttt{Adjacent.transfer\_short}.
+\end{thebibliography}
+\end{document}

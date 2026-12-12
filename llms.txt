@@ -1,6 +1,10 @@
-# Erdős #142 — The Joint Fixed Point (v0.22.0 / Edition 10.0)
+# Erdős #142 — The Joint Fixed Point
 
-> A working research atlas of the open Erdős Problem #142: proving an asymptotic formula for $r_k(N)$, the largest $k$-AP-free subset of $\{1,\dots,N\}$. Erdős #142 remains open for every $k \ge 3$. This repository consolidates the 2026 frontier (Raghavan's $1/6$ upper exponent, 555tery's Lean-checked $2.219010$ and Elsholtz–Roth's reported $< 2.17035$ natural-log lower constants), records **724 findings** across ten classes and **238 bounds** across 80 zones and 88 portals, ships **185 default Lean 4.35.0 targets** (**474** `.lean` files across 13 Lake projects including standalone Palomar packages `lean/palomar_higher_lasserre/` and `lean/palomar_critical_lasserre/`, **462** proved-tier files, **218** `lean_lib` targets, **9,695** proved theorems, `524` audited root axioms = `411 + 39 + 10 + 34 + 30`, 0 sorry / 0 custom axioms / 0 `native_decide`), **42 certificate inventory rows** (312 `cake_lpr` + 110 Verified-LRAT + 345 pure-RUP LRAT + `Order64_Z8xZ8_LRAT` + 30 `s_4` LRAT + v0.21–v0.22 frontier closures), a five-volume AMS-LaTeX paper series (Edition 10.0), thirteen single-topic submission papers (`papers/journal/`), seven standalone AMS-LaTeX monographs, a 10-format A24 academic pack, and a live static site (**73/73 = 100.0%** Build Standard v1.2.0).
+> The problem is open for fixed k ≥ 3. Start with [the current version](VERSION), [the latest release](https://github.com/0thernes/erdos-142-atlas/releases/latest) and [changes on main](CHANGELOG.md). Check numerical claims against the [bound register](BOUND_ZOO.csv), [proof inventory](docs/LEAN_INDEX.md) and the cited research revision. Evidence labels apply to individual statements.
+
+- [Signed affine kernels](lab/behrend_signed_radius/README.md) for the sharp weight and spectral radius.
+- [Depth optimization](lab/behrend_depth_limit/README.md) for the paper proof and eight finite-score hypotheses.
+- [Independent two-state check](lab/behrend_issue6_exact/README.md) for the external claim and limits of the arithmetic replay.
 
 ## Canonical Entry Points
 
