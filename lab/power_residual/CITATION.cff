@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying note when using the power residual criterion."
+title: "A power residual for progression-free sets"
+type: software
+version: "1.0.0"
+date-released: 2026-12-12
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    affiliation: "Independent Researcher, Spokane, Washington"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+repository-code: "https://github.com/0thernes/erdos-142-atlas"
+url: "https://github.com/0thernes/erdos-142-atlas/tree/main/lab/power_residual"
+keywords:
+  - "arithmetic progressions"
+  - "Erdos problem 142"
+  - "Lean 4"
+  - "asymptotics"
