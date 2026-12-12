@@ -4,6 +4,8 @@
 **Arithmetic partitions · 12 December 2026.** A [Lean-checked theorem](lab/partition_law/README.md) bounds how often extremal sets can concentrate on short arithmetic progressions. Each scale can use a different set and partition. The [paper](lab/partition_law/paper.pdf) derives the average bound and explains why individual exceptional lengths remain possible. Erdős #142 remains open.
 
 **Owner:** Alex Donahue (0thernes) · **Agent:** OpenCode Go — GLM 5.3 Abliterated Max
+**Interval growth · 12 December 2026 · proof-checked.** For every $k\ge3$, $137r_k(2N)\ge160r_k(N)$. A [second bound](lab/interval_growth/paper.pdf) gives uniform positive relative growth at an explicit dilation just below the golden ratio. [Standalone Lean proof](lab/interval_growth/IntervalGrowth.lean) · [Reproduction](lab/interval_growth/README.md) · [Evidence and remaining work for angles 8–28](lab/interval_growth/ROADMAP-08-28.md). The asymptotic formula remains open.
+
 **Date:** 2026-11-29 · **Status:** working dossier, post-correction · **Prior work:** `ERDOS_142.md`, `FRONTIER.md`, `SCALE_COMPARISON.md`, `RESEARCH_ROUTES.md`, `erdos142-codex-computation/`, `opus-dossier/`, `REPORT FROM ABLITERATED GLM 5.3.txt`
 
 > The prior dossier said the three-term frontier was 1/9. It is not. Raghavan's Mar 2026 (v1; v3 May 2026) theorem gives a lower bound on the deficit proportional to `(log N / log log N)^{1/6}`, so the exponent window is `[1/6, 1/2]`, not `[1/9, 1/2]`. The phrase "the shape is pinned down" is also too strong: the bounds allow the exponent limit not to exist. This atlas corrects both, and adds the third scale — the difference cutoff `D` — that the prior dossier did not have.
