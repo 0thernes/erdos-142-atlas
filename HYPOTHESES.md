@@ -29,12 +29,12 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 **Statement.** There is no function `F` in the formula class with `r_k(N)/F(N)→1`; the ratio oscillates; at most a subsequence formula holds.
 **Evidence.** jleng01's question; the Salem–Spencer counting model has limit-point set the interval `[1, 2^{log₃ 2}] = [1, 1.5486]` (liminf 1, limsup 1.5486; the values 1 and 1.2915 are two points, not the whole set; Grok G5); the countermodel has sporadic losses; the bounds allow it.
-**Falsification.** A proof of any T1–T3 relative formula; a proof that the dyadic defect `F(j)` is slowly varying.
+**Falsification.** A proof of a relative formula in the agreed class. Even vanishing doubling loss alone would leave the formula unspecified.
 **Status.** Open. **Label.** Hypothesis (underrated).
 
-## T5 — Ill-posed
+## T5 — Which formula class?
 
-**Statement.** The problem is not a proposition until the formula class is fixed; the current formal statement is a template with a `sorry` answer.
+**Statement.** Any formal search for an explicit equivalent needs a noncircular convention. [Roadmap 28, §5](lab/angle28/Doubling.pdf) proposes a restricted benchmark for the log deficit using finite rational combinations of sublinear powers of log length and the iterated logarithm.
 **Evidence.** `erdos_142.answer := sorry`; `answer := r` makes the theorem `IsEquivalent.refl`; no published formula class; "explicit" undefined.
 **Falsification.** A published formula class with a non-trivial theorem.
 **Status.** Open (partially fixed by `Opus142Vacuity.lean`). **Label.** Verified formal fact + conceptual claim.
@@ -54,7 +54,7 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 **Statement.** Fekete's subadditivity lemma gives the limit of `r_k(N)/N` when the sequence is subadditive, but it cannot guarantee the existence of the constant in `exp(−c√log N)` at the scale where the Behrend constant lives. The existence of the constant a formula would have to name is itself unproven.
 **Evidence.** `erdosproblemaday.com/day/142-white-whale` (26 Jul 2026), independent Opus 5 derivation reported there; the near-subadditivity argument from Fable 5.
-**Status.** Reported/derived; not independently checked here. **Label.** Reported.
+**Independent check.** [Roadmap 28, §4](lab/angle28/Doubling.pdf) gives a separate concave profile with full doubling and density tending to zero. Its normalized deficit has subsequential limits 5/600 and 7/600. The original P8 model already has a leading constant. **Label.** paper-only.
 
 ## Q3 — The opposite regime (`N` bounded in terms of `k`)
 
@@ -113,10 +113,10 @@ Every hypothesis has: statement, evidence, falsification, status, label. Status 
 
 ## N2 — Countermodel (no-go)
 
-**Statement.** Monotonicity, subadditivity, almost multiplicativity, and an accurate leading deficit do not force an asymptotic; sporadic losses are compatible.
-**Evidence.** The `Φ/U` construction in `RESEARCH_ROUTES.md`: ramps at `exp(2^i)`; `U(2n)/(2U(n))→2^{−b}+o(1)` on the ramps, →1 off them.
-**Falsification.** An additional elementary property that rules out the ramps and is known for `r_k`.
-**Status.** Verified construction; not realized as `r_k`. **Label.** Derived.
+**Statement.** The Atlas laws for a single sequence permit persistent doubling losses with an accurate square-root leading deficit. This rules out an inference to relative formulas with vanishing doubling loss.
+**Evidence.** [P8.cluster_iff and P8.no_relative](lab/angle28/Dips.lean) at a = b = 1/100, γ = 1/2. Intermediate overlaps with a ramp yield intermediate losses.
+**Open transfer.** [A one-sided condition on three scales](lab/angle28/RampCriterion.lean) characterizes full doubling under uniform block growth. Proving it for actual extremizers would bypass this example.
+**Status.** Abstract sequence only. **Label.** proof-checked.
 
 ---
 

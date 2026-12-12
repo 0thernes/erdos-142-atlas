@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- [Roadmap 28](lab/angle28/README.md) formalizes the rounded P8 instance and the three-scale criterion, distinguishes the Q2 example and states a restricted T5 grammar.
+
 - **Roadmap 27 · 11 December 2026.** The [adjacent-ratio proof](lab/adjacent_windows/README.md) raises the upper natural density guarantee to one and adds upper logarithmic density one. Lean checks the interval reduction with explicit hypotheses. External inputs and real-density deductions are documented in the [paper](lab/adjacent_windows/paper.pdf).
 
 - **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.

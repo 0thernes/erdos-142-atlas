@@ -621,6 +621,11 @@ grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean	-	-	no	5	0	0	no	no
 lab/CutoffDoubling.lean	-	-	no	2	0	0	no	no
 lab/adjacent_windows/Switch.lean	-	-	no	2	0	0	no	no
 lab/adjacent_windows/Windows.lean	-	-	no	19	0	0	no	no
+lab/angle28/Ceiling.lean	-	-	yes	11	0	0	no	no
+lab/angle28/Dips.lean	-	-	no	11	0	0	no	no
+lab/angle28/Profile.lean	-	-	no	13	0	0	no	no
+lab/angle28/RampCriterion.lean	-	-	no	19	0	0	no	no
+lab/angle28/Train.lean	-	-	yes	17	0	0	no	no
 lab/astra_heisenberg/CosetCounterexample.lean	-	-	no	11	0	0	no	no
 lab/astra_heisenberg/CosetRelaxation.lean	-	-	no	8	0	0	no	no
 lab/astra_heisenberg/FiveTerm.lean	-	-	no	12	0	0	no	no

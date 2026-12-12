@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{deep}{RGB}{21,58,81}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\cl}{\operatorname{Cl}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\title{\vspace{-1.2cm}\color{deep}\bfseries Sporadic doubling losses and a sharp\\ one-sided test for regular variation}
+\author{Alexander Stephen Donahue\\[-1pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{\small Erd\H{o}s \#142 collaborative research draft \quad$\cdot$\quad 11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Atlas ramp model has an accurate leading logarithmic deficit, but it loses
+a nonvanishing fraction of its normalized density under some doublings.
+We compute the entire cluster set at integer arguments after ceiling rounding.
+We then characterize the absence of such losses among sequences with uniform
+block growth by one asymptotic inequality on three scales. The constant in
+this inequality is sharp. A separate concave profile has full growth at every
+fixed scale and still has no square-root logarithmic constant. These examples
+separate three inference problems concerning progression-free sets. They give
+no asymptotic formula for the extremal function.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 26A12, 03B35.
+\quad\textbf{Status}\quad Unrefereed. Formal scope in Section~\ref{sec:lean}.
+
+\section{The inference under test}
+For fixed $k\ge3$, let $r_k(n)$ be the largest size of a subset of
+$\{1,\ldots,n\}$ avoiding nonconstant $k$-term arithmetic progressions.
+Erd\H{o}s problem \#142 asks for an asymptotic formula \cite{ep}.
+Partitioning an interval gives subadditivity. A construction in widely
+spaced blocks gives a lower product bound. What do these facts and an
+accurate leading deficit really buy?
+
+All logarithms are natural. For a positive sequence $f$ write
+\[
+ G_f(n)=\log n-\log f(n),\qquad
+ D_f(n)=G_f(2n)-G_f(n),\qquad
+ Q_f(n)=\frac{f(n)f(4n)}{f(2n)^2}.
+\]
+Subadditivity implies $D_f\ge0$. The identity
+$\log Q_f(n)=D_f(n)-D_f(2n)$ measures how quickly a loss disappears.
+Denote by $\cl$ the finite subsequential limits along integer indices tending
+to infinity. We separate three questions.
+\begin{enumerate}
+\item Does $G_f(n)\sim a\sqrt{\log n}$ force $D_f(n)\to0$?
+\item What local condition does force this under a product hypothesis?
+\item Conversely, does $D_f(n)\to0$ force a leading constant?
+\end{enumerate}
+The two implications fail. The middle question admits an equivalence.
+
+\section{The rounded Atlas model}
+We use the construction of the collaborative Atlas research notes
+\cite{atlas}. Put $a,b>0$, $a+b<1$, and for $t\ge0$ set
+\[
+ T(t)=\sum_{i\ge1}\min(1,\max(0,t-2^i)),\qquad
+ \Phi(t)=a(\sqrt{1+t}-1)+bT(t).
+\]
+Let $F(x)=x\exp(-\Phi(\log x))$ for $x\ge1$, $U(n)=\ceil{F(n)}$ for
+$n\ge1$ and $U(0)=0$. The formal instance uses $a=b=1/100$.
+
+\begin{theorem}\label{thm:ramps}
+The increments of $U$ lie in $\{0,1\}$ and $U$ is subadditive. For $m,n\ge1$,
+\[
+ U(m)U(n)\le4e^{2b}U(mn),\qquad
+ G_U(n)=a\sqrt{\log n}+O(\log(2+\log n)).
+\]
+Nevertheless,
+\[
+ \cl D_U=[0,b\log 2],\qquad
+ \cl\frac{U(2n)}{2U(n)}=[2^{-b},1].
+\]
+\end{theorem}
+\begin{proof}
+Only finitely many ramps start before $t$. Their open interiors are disjoint.
+Thus $0\le T(t)-T(s)\le t-s$ when $0\le s\le t$, and
+$0\le\Phi(t)-\Phi(s)\le(a+b)(t-s)$. Therefore $F$ increases while
+$F(x)/x$ decreases. Multiplying the latter comparison at $m+n$ by $m$
+and $n$ separately gives $F(m+n)\le F(m)+F(n)$. Taking ceilings preserves
+this inequality and monotonicity. Now use $U(1)=1$.
+
+For $s\le t$, any ramp adding mass between $t$ and $s+t$ has its start in
+$(t-1,2t]$. There are at most two such powers of two. Indeed if the smallest
+is $p\ge2$ and the third is at least $4p$, then $t<p+1$ and $2t\ge4p$,
+an impossibility. The square-root term is concave and vanishes at zero,
+so $\Phi(s+t)\le\Phi(s)+\Phi(t)+2b$. Exponentiate and use $1\le F\le U< F+1$.
+The bounds $T(t)=O(\log(2+t))$ and
+\[
+ 0\le\Phi(\log n)-G_U(n)=\log(U(n)/F(n))\le 1/F(n)
+\]
+give the deficit estimate. In particular $F(n)\ge n^{1-a-b}$, so the
+rounding error tends to zero.
+
+Write $L=\log 2$ and $s=\log n$. Uniformly as $n\to\infty$,
+\[
+ D_U(n)=b\{T(s+L)-T(s)\}+o(1).
+\]
+The increment belongs to $[0,L]$. For any $w$ in that interval take
+$z_i=2^i+1-w$ and $n_i=\ceil{e^{z_i}}$. Then
+$0\le\log n_i-z_i\le e^{-z_i}$. The interval $[z_i,z_i+L]$ includes
+exactly $w$ units of the $i$th ramp and no other ramp for large $i$.
+The Lipschitz bound absorbs the endpoint perturbation. This realizes every
+$b w$. The ratio statement follows by the continuous map $x\mapsto e^{-x}$
+and boundedness of the losses.
+\end{proof}
+
+\paragraph{An exact padded product.}
+Even the following stronger inequality holds for $a=b=1/100$.
+If $P=(2m-1)(n-1)+m$, then $U(P)\ge U(m)U(n)$.
+Indeed $F(x)\ge x^{49/50}$ and $U(j)/F(j)\le16/15$. For $j\le16$ use
+$U(j)\le j$ and $16^{1/50}<16/15$ (expand $(1+1/15)^{50}$).
+For $j\ge16$ use $F(j)\ge16^{49/50}>15$.
+If $m,n\ge2$ then $P/(mn)=1+(1-1/m)(1-1/n)\ge5/4$, whence
+\[
+ \frac{F(P)}{F(m)F(n)}
+ \ge(5/4)^{49/50}e^{-1/50}
+ \ge(5/4)(1-1/40)>(16/15)^2.
+\]
+Here $\log(5/4)\le1/4$. A unit factor gives equality.
+This strengthening is proved on paper.
+
+\section{A sharp three-scale criterion}
+Assume $f(n)>0$ for $n\ge1$, $f(2n)\le2f(n)$, and the following uniform
+growth condition. For every $0<r<2$ there is an integer $h\ge1$ with
+\begin{equation}\label{block}
+ \inf_{n\ge1}\frac{f(2^h n)}{f(n)}>r^h .
+\end{equation}
+For example, if $f(m)f(n)\le C f(2mn)$ with fixed $C\ge1$ and
+$f(2^j)=2^{j-o(j)}$, take $h=j+1$ for a sufficiently large $j$.
+Only a subsequence of suitable $j$ is needed.
+
+\begin{theorem}\label{thm:test}
+Under these hypotheses,
+\[
+ D_f(n)\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \limsup_{n\to\infty}Q_f(n)\le1 .
+\]
+No fixed larger right-hand side suffices. For monotone subadditive $f$,
+either condition implies $f(\lfloor\lambda n\rfloor)/f(n)\to\lambda$
+for every fixed $\lambda>0$.
+\end{theorem}
+\begin{proof}
+Set $R_i=f(2^i n)$. If $Q_f(2^i n)\le q$ for $0\le i<h-1$ then
+$R_{i+1}/R_i\le q^i R_1/R_0$. Multiplication gives the finite estimate
+\[
+ \frac{R_h}{R_0}\le
+ \left(\frac{R_1}{R_0}\right)^h q^{h(h-1)/2}.
+\]
+For $r<2$ positive, fix $h$ from \eqref{block}. Choose $q>1$ so close to
+one that the right side at $R_1/R_0=r$ is strictly below the infimum in
+\eqref{block}. The local hypothesis supplies this $q$ for all sufficiently
+large $n$. Thus $R_1/R_0>r$ eventually. The converse follows from
+$\log Q_f(n)=D_f(n)-D_f(2n)$.
+
+For sharpness, take $a=1/100$ and $0<b\le1/100$ small enough that $2^b$
+is below the proposed larger threshold. Theorem~\ref{thm:ramps} supplies
+\eqref{block}, and $\log Q_U(n)\le D_U(n)$ gives the required upper bound.
+There are still nonzero losses. In fact $\limsup Q_U=2^b$, by taking the
+last $L$ units of a ramp so that the following window is flat.
+
+For integer $m\ge1$ write $E_m(n)=mf(n)-f(mn)\ge0$. If $a\le b$ are
+positive integers, then $E_a(n)\le E_b(n)$ by subadditivity. Full doubling
+iterates to all powers of two. Bracketing $m$ by $2$ and a power of two
+shows that $E_m(n)=o(f(n))$ for one $m\ge2$ is equivalent to this property
+for every such $m$. For $j/n\to\lambda>0$, compare $cn$ with $dj$ for
+fixed positive integers $c,d$. If $c/d<\lambda$, then
+$f(cn)\le f(dj)\le d f(j)$ eventually. For $c/d>\lambda$ use
+$f(dj)\le f(cn)\le c f(n)$. Apply integer scaling at $n$ and at $j$,
+then squeeze by rationals. This is regular variation of index one
+\cite{regular}.
+\end{proof}
+
+\paragraph{Why a uniform condition matters.}
+Replace $T(t)$ by $\sum_{j\ge1}j H((t-2^{j^2})/j)$, where $H$ is the
+integral from $-\infty$ of $\max(0,1-|u-1|)$. The derivatives of the
+ramp summands have disjoint supports.
+Their total contribution is still $O(\log(2+t))$, since the completed heights
+sum to at most $\sum_{j\le\sqrt{\log_2 t}}j$. The derivative is bounded
+by one and has Lipschitz constant tending to zero on tails. The ceiling
+argument still gives monotonicity and subadditivity. The second difference
+over two consecutive windows of width $L$ tends to zero, so $Q_f\to1$.
+At $t=2^{j^2}+j$ the modified $\Phi(t+L)-\Phi(t)$ tends to $bL$.
+Taking $n=\ceil{e^t}$ preserves this limit for $D_f(n)$.
+Consequently \eqref{block} cannot be omitted without replacement.
+
+\paragraph{Application boundary.}
+For $r_k$, a product of two progression-free sets placed in blocks of width
+$m$ and spacing $2m-1$ is progression-free. Every second difference of the
+low digits is a multiple of $2m-1$ with absolute value at most $2m-2$.
+Thus both digit sequences must be arithmetic and hence constant.
+This gives $r_k(m)r_k(n)\le r_k(P)\le r_k(2mn)$.
+The classical Behrend construction \cite{behrend} supplies the dyadic growth
+for all $k\ge3$. The missing input is the local bound on $Q_{r_k}$.
+Even that bound would establish regular variation, not a relative formula.
+
+\section{A different obstruction at the square-root scale}
+Fekete's lemma \cite{fekete} gives $\lim f(n)/n=\inf f(n)/n$ for
+subadditive $f$. It does not determine the value of the infimum from
+subadditivity alone. Theorem~\ref{thm:ramps} already has a leading constant,
+so a separate example is needed.
+\begin{proposition}
+There is an integer-valued monotone subadditive sequence with unit-bounded
+increments, the exact padded product above, $f(n)/n\to0$, and $D_f(n)\to0$,
+for which $G_f(n)/\sqrt{\log n}$ does not converge.
+\end{proposition}
+\begin{proof}
+Use the same ceiling with $\Phi$ replaced by
+\[
+ h(t)=\frac{\sqrt{u}(1+\sin(\log u)/6)-1}{100},\qquad u=1+t.
+\]
+Here $h(0)=0$ and
+\[
+ h'(t)=\frac{1/2+\sin(\log u)/12+\cos(\log u)/6}{100\sqrt{u}},
+ \qquad h''(t)=-\frac{1+5\sin(\log u)/6}{400u^{3/2}} .
+\]
+Thus $0<h'\le1/50$, $h$ is concave and subadditive, and the ceiling
+and exact padding estimates apply with zero product defect before rounding.
+Since $h\to\infty$ and $h'\to0$, the density vanishes and $D_f\to0$.
+At $n_j^\pm=\ceil{\exp(\exp(2\pi j\pm\pi/2)-1)}$ the leading constants
+are $7/600$ and $5/600$, respectively. Rounding shifts $\log n$ by $o(1)$
+and the added logarithmic deficit error is also $o(1)$.
+\end{proof}
+
+\section{A reproducible convention for an explicit formula}
+For a restricted benchmark fix a finite list of pairs
+$(c_i,\alpha_i)\in\mathbb Q\times(\mathbb Q\cap(0,1))$, with
+$c_0,d\in\mathbb Q$, independently of $n$. For $t=\log n>0$ admit
+\[
+ g(t)=c_0+d\log t+\sum_i c_i t^{\alpha_i},\qquad A(n)=n\exp(-g(\log n)).
+\]
+An empty list is allowed. No calls to extremal data or unbounded searches
+are part of this grammar. Success means $G_f(n)-g(\log n)\to0$, equivalently
+$f(n)/A(n)\to1$. Since $g'(t)\to0$, all candidates have $D_A(n)\to0$.
+A relative approximation transfers that limit to $f$. Hence none works
+for $U$. This exclusion holds for the entire class with $D_A\to0$.
+In a wider language the unrounded $F$ itself is a relative approximation
+to $U$. The grammar is a proposed test, with no claim of canonical status
+or exclusion for $r_k$.
+
+\section{Formal verification and attribution}\label{sec:lean}
+The Lean sources accompany this draft. The following coverage distinctions
+are part of the statement of results.
+\begin{itemize}
+\item \texttt{Train.lean} and \texttt{Ceiling.lean} establish the locally
+finite ramp estimates, the transfer to integer counts and the product bound.
+\texttt{Profile.lean} proves the concrete leading-error inequalities
+\[
+ -101/100 \le G_U(n)-\sqrt{1+\log n}/100
+ \le \log(1+\log n)/50\quad(n\ge1).
+\]
+\item \texttt{Dips.lean} proves the full log-loss cluster interval
+(\texttt{P8.cluster\_iff}), nonconvergence and the relative exclusion
+(\texttt{P8.no\_relative}) at $a=b=1/100$.
+\item \texttt{RampCriterion.lean} uses integer inequalities with rational
+thresholds. It proves the finite test, both directions of the criterion,
+the padded-product implication and fixed integer scaling. It requires no
+Mathlib imports.
+\item The varying-parameter argument, exact padding refinement, real-scale
+squeeze, two ancillary counterexamples, grammar analysis and application to
+progression-free sets are paper arguments. No priority claim is made.
+\end{itemize}
+The original ramp construction and the P8, Q2 and T5 questions come from
+the collaborative Atlas. The supplied audit highlighted the floor pitfall.
+The present work adds a formal instance, the full interval argument and
+the three-scale analysis. Development and checking were assisted by Codex
+agents. The draft has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ep} T. F. Bloom, ed., \emph{Erd\H{o}s Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{atlas} A. S. Donahue and collaborators,
+\emph{Erd\H{o}s \#142 Atlas}, Research Routes, Section 2,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/b215cebcffe5a131b517e2074b07e4afdce244b9/RESEARCH_ROUTES.md}{version b215ceb}.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three terms
+in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA} \textbf{32}
+(1946), 331--332. \href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\bibitem{fekete} Z. F\"uredi and I. Z. Ruzsa, Nearly subadditive sequences,
+\href{https://arxiv.org/abs/1810.11723}{arXiv:1810.11723}, Section 1.
+\bibitem{regular} N. H. Bingham and A. J. Ostaszewski, Sequential regular variation:
+Extensions of Kendall's theorem,
+\emph{Q. J. Math.} \textbf{71} (2020), 1171--1200.
+\href{https://doi.org/10.1093/qjmath/haaa019}{doi:10.1093/qjmath/haaa019}.
+\end{thebibliography}
+\end{document}

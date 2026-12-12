@@ -2936,6 +2936,11 @@ add("SAT20F3", "problem", "Opposite",
     "lab/saturation_powers/Saturation.tex, Theorem 1.",
     "Formalize the smaller constants.", "open", "paper-only")
 
+add("P8R28", "gap", "Unknown",
+    "The rounded square-root ramp model has the full interval of log doubling losses from zero to log(2)/100. Vanishing loss is equivalent to a one-sided three-scale condition under upper doubling and uniform block growth.",
+    "lab/angle28/Dips.lean; lab/angle28/RampCriterion.lean; lab/angle28/axioms.txt",
+    "Test the local condition on actual extremizers.", "fixed", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

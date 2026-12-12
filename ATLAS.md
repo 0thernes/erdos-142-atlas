@@ -31,7 +31,7 @@ The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a
 3. **The third scale.** The problem has three scale parameters: `N` (ambient), `D` (forbidden-difference cutoff), `k` (progression length). The density increment is the N-flow; Raff–Zeilberger's bounded-difference model is the D-flow; the Rankin/Behrend/EHPS constructions are the k-flow. Their interaction motivates experiments. The question fixes k, and the ordinary density limits in k and N disagree. [Quantifiers and diagonal examples](seats/astra-diagonal-limits.md) The bounded-difference scale comparison (prior work, `SCALE_COMPARISON.md`) is a partial commutation theorem: `δ(L_D)/β_k(D) → 1` outside a set of cutoffs of logarithmic density zero.
 4. **The local-maximum game.** A new finite obstruction: committing to a locally maximum half can permanently exclude the global optimum; 9 of 50 exhaustive cases rule out every optimal left half. The ternary Cantor set explains one case and shows why the classical construction is asymptotically too sparse.
 5. **The entropy bridge.** `log_2 I_k(N) = Θ_k(r_k(N))` (Morris–Ortega–Rué, July 2026) and `log_2 I_k(N)/r_k(N) → 1` on a log-density-one set (Pollard–Codex, Nov 2026). The counting function is now an alternative order parameter, with its own quantifier gap.
-6. **The no-go countermodel.** A sequence can satisfy monotonicity, subadditivity, almost multiplicative products, and an accurate leading deficit, and still have sporadic losses at `exp(2^i)`. Elementary properties alone cannot prove an asymptotic.
+6. **The no-go countermodel.** An accurate leading deficit can coexist with a full interval of doubling losses. [Section 9 and the Lean proofs](lab/angle28/README.md) give the precise exclusion for formulas with vanishing doubling loss.
 7. **The formal vacuity proof.** `Opus142Vacuity.lean` formalizes that the upstream `erdos_142` becomes `IsEquivalent.refl` when `answer := r`. The problem's mathematical content lives in an informal "formula must be explicit" convention that Lean does not encode.
 
 ---
@@ -189,7 +189,7 @@ Source: `seats/astra-diagonal-limits.md` (ADL1–ADL3; finite check `lab/astra_a
 
 The white-whale page (`erdosproblemaday.com/day/142-white-whale`, 26 Jul 2026) reports four items worth keeping:
 
-- **Fekete obstruction (reported/derived).** The standard tool for guaranteeing a limit constant — Fekete's subadditivity lemma — is *provably useless at the `√log N` scale* at which the Behrend constant lives. Subadditivity gives the limit of `r_k(N)/N`, not the constant in `exp(−c√log N)`; the existence of the constant a formula would have to name is itself unproven. This is a statement about the tool, not about `r_k`; it sharpens T5/Q1. See `HYPOTHESES.md` Q2.
+- **Fekete obstruction (paper-only).** Fekete gives the limit of `r_k(n)/n` as its infimum. A [separate concave example](lab/angle28/Doubling.pdf) has density tending to zero and full doubling, but the logarithmic deficit divided by `√log n` has two different subsequential limits. See Q2 in [HYPOTHESES.md](HYPOTHESES.md).
 - **Opposite regime (reported/derived).** If `N` is bounded in terms of `k`, `r_k(N)` is exactly computable, but the formula fractures into arithmetic casework (mod 2, mod 6, …) rather than staying smooth. Both independent models on that page found this. It is not progress on #142, but the one regime with an exact answer is arithmetically messy — a cautionary data point. See Q3.
 - **Szekeres 1936 (reported).** A conjectured formula for this problem was disproven six years later; nobody has proposed a candidate formula in print since. This is the historical warning behind T5.
 - **5/41 (reported, GR188).** In their September 5, 2023 preprint, Bloom and Sisask prove exponent $1/9$ in Theorem 1. On the same page they report that a more elaborate argument gives $5/41$ and refer to their discussion after Lemma 6. The note presents the proof of the $1/9$ estimate. [Bloom and Sisask, version 1, p. 1](https://arxiv.org/pdf/2309.02353v1#page=1)
@@ -481,12 +481,14 @@ The elementary properties of `r_k` are:
 - the Behrend/Rankin upper bound `F(j) ≪ j^α`;
 - almost multiplicativity from the padded product.
 
-A sequence satisfying all of these can still have **sporadic losses**. The `RESEARCH_ROUTES.md` countermodel:
+For the one-variable properties at fixed k, the [earlier construction](RESEARCH_ROUTES.md) uses
 ```
 Φ(t) = a((1+t)^γ − 1) + b ∑_{i≥1} min(1, max(0, t − 2^i)),   0<γ<1, a,b>0, aγ+b<1,
 U(n) = ⌈ n e^{−Φ(log n)} ⌉.
 ```
-`U` is monotone, subadditive, has increments ≤1, is almost multiplicative, and has the leading deficit `Φ(t)=a t^γ+O(log(2+t))`; yet at `n≈exp(2^i)` the new ramp lowers `U(2n)/(2U(n))` to `2^{−b}+o(1)`, while away from the ramps the ratio has subsequences tending to 1. The countermodel is not realized as an extremal AP function; it is a **test of the inference**. It shows that a proof relying only on the elementary properties cannot establish an asymptotic; it must use pointwise information about extremizers or their certificates.
+**P8 · proof-checked for a = b = 1/100 and γ = 1/2.** The [rounded sequence](lab/angle28/Profile.lean) has unit-bounded increments, subadditivity, `U(m)U(n) ≤ 4 exp(1/50) U(mn)` and logarithmic deficit `√(1+log n)/100 + O(log(2+log n))`. The [cluster theorem](lab/angle28/Dips.lean) proves that the log doubling loss has every subsequential limit in `[0, log(2)/100]` and no others. Equivalently the cluster set of `U(2n)/(2U(n))` is `[2^(−1/100), 1]`. It excludes all eventually positive relative formulas with vanishing log doubling loss. The unrounded expression itself is a relative formula in a language allowing the ramp sum.
+
+**A local test · proof-checked.** Suppose f is positive on positive integers, `f(2n) ≤ 2f(n)`, and every rational growth rate below 2 is uniformly exceeded on some fixed dyadic block. Then `f(2n)/(2f(n)) → 1` if and only if `limsup f(n)f(4n)/f(2n)² ≤ 1`. The [integer proof](lab/angle28/RampCriterion.lean) also derives the block assumption from a fixed-loss padded product and dyadic growth. The [paper](lab/angle28/Doubling.pdf) proves sharpness within this family of tests. Whether the local inequality holds for the actual extremal function remains open here. [Checks and scope](lab/angle28/README.md)
 
 This is a first-class "illogical" finding: the problem's apparent elementary constraints are insufficient; the missing ingredient is **regularity of the extremal sequence across scales** (slow variation), not more inequalities.
 
@@ -575,7 +577,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 - **E02 [weird]** The Salem–Spencer counting model has limit-point set the interval `[1, 1.5486]`; 1 and 1.2915 are two of its points; no constant C.
 - **H01 [gap]** The naive LP relaxation is linear; strong upper certificates need interaction constraints.
 - **H02 [insight]** `τ=N−r`; the additive error in τ must be `o(r)`, not `o(N)`.
-- **N01 [no-go]** The elementary properties (monotone, subadditive, almost multiplicative, accurate deficit) do not force an asymptotic; the ramp countermodel.
+- **N01 [no-go]** The elementary properties listed in §9 allow persistent doubling losses even with an accurate leading deficit. They cannot force a relative formula with vanishing doubling loss.
 - **F01 [bug]** The Lean `erdos_142` lacks `3≤k`; `answer := r` makes it `IsEquivalent.refl` (formalized in `Opus142Vacuity.lean`).
 - **F02 [hole, historical]** The denominator condition belongs to the ratio formulation. See [the formal audit](seats/astra-formula-audit.md).
 - **F03 [issue]** The teorth `formal_status` vs `formalized` schema is ambiguous; #3 is `open (Lean)` with a human-digestion caveat.
@@ -595,7 +597,7 @@ The full register is `FINDINGS.tsv` (100+ rows, all classes). The new findings o
 | P5 | Entropy bridge | compute I_3(N) for N≤30; fit log I/r; test the ratio | all-N ratio or a gap | M | H |
 | P6 | Saturation dual | compute the smallest saturated set for N≤100; compare to r_k | a new lower/upper bound | L | M |
 | P7 | LP/hierarchy | Lasserre level 1–3 for N≤30; integrality gap | a new upper bound | M | M |
-| P8 | Countermodel | formalize the Φ/U construction; test which proof strategies it kills | a no-go theorem | L | M |
+| P8 | Countermodel | [Square-root instance and three-scale criterion](lab/angle28/README.md) proof-checked | test the local inequality for actual extremizers | L | M |
 | P9 | [Three-term audit](lab/p9/README.md) | review the explicit constant and formalize the analytic steps | partial | M | H |
 | P10 | Formal fix | patch `3≤k`, nonzero, formula class; submit | accepted fix | L | H |
 | P11 | O-C1 staircase | constants k=3..16; data collapse | support/refute | M | H |
@@ -661,7 +663,7 @@ The coverage matrix (zones × sources) is the self-portrait. The empty cells are
 - A cutoff exponent in `[1/6,1/2)` would rule out the exponent in T1. The log-power T2 for triples has already been refuted.
 - A persistent dip in `β(2D)/β(D)` → slow variation fails; T4 gains.
 - An all-N entropy ratio → the counting bridge gives a new route.
-- A no-limit theorem → #142 is ill-posed in its current form; T5.
+- A nonconvergence theorem rules out only those formula classes that require the missing limit. See T5.
 - A formal proof of the 1/2 exponent → the truth is Behrend-optimal; the method's 1/6 is not the truth.
 - A proof removing only the log-log loss would strengthen the estimate while leaving the defect-exponent window unchanged.
 - A construction with coefficient below `2√ln(250/73)` would improve the documented constant further. *Met 2026-12-01 by the Elsholtz–Roth preprint (reported); the next signpost is a coefficient below 2.17035, or a refereed or replayed version of theirs.*
