@@ -14,6 +14,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 51 seed points for 65 in [365] |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
 | [Adjacent ratios, #27](lab/adjacent_windows/README.md) | derived, unrefereed | [Density-one power intervals](lab/adjacent_windows/paper.pdf), [Lean reduction](lab/adjacent_windows/Windows.lean) and size-model obstruction |
+| [Five thirds](lab/five_thirds/README.md) | proof-checked, unrefereed | [Rational interpolation and a 29-row proof](lab/five_thirds/Envelope.pdf) |
 | [SP-34](lab/uniform_doubling/README.md) | proof-checked, unrefereed | [Seven scale comparisons](lab/uniform_doubling/Doubling.pdf) and the [audit of targets 8–28](lab/uniform_doubling/coverage8-28.md) |
 | [Attack 25](lab/exceptional_cutoffs/README.md) | derived, unrefereed | [Cutoff comparison paper](lab/exceptional_cutoffs/cutoffs.pdf), four finite Lean modules and [45 ratios](lab/exceptional_cutoffs/ratios.tsv) |
 | [Item 26, deletion distance](lab/entropy_distance/README.md) | proof-checked finite bound and counterexample | [Paper](lab/entropy_distance/distance.pdf) and [items 8–28 review](lab/entropy_distance/ROADMAP.md) |

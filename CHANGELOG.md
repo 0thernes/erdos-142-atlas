@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
+
 - **SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)
 
 - **12 December 2026.** Added [the five-term count and density stability criterion](lab/scale_stability/README.md), 12 standalone Lean modules, 35 dependency checks and the [8–28 evidence audit](lab/scale_stability/audit.md). The five-term coefficient 5.419597 follows by a separate optimization. Pointwise slow variation and the original formula remain open.

@@ -1,0 +1,7 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'RationalGrowth.grid_sub' depends on axioms: [propext, choice, Quot.sound]
+'RationalGrowth.grid_glue' depends on axioms: [propext, choice, Quot.sound]
+'RationalGrowth.certificate' depends on axioms: [propext, Quot.sound]
+'RationalGrowth.five_thirds' depends on axioms: [propext, choice, Quot.sound]
+14 glue + 13 split + 2 monotone rows give 133 F_180 - 132 F_300 <= 0.
+Checked 327,680 subsets for k=3..7, all p/300 in [0,16], and 460 integer comparisons.
