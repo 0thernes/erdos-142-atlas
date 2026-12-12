@@ -121,6 +121,24 @@ class DossierNumbers(unittest.TestCase):
         self.assertEqual({k: dossier.last_consecutive_exact(v) for k, v in lad.items()},
                          dossier.addendum_last_exact())
 
+    def test_dflow17_exact_cutoff_and_remaining_bounds(self):
+        lad = dossier.ladder()
+        for k, lo, hi, lower, upper in (
+            (3, 85, 90, "17/91", "5/26"),
+            (4, 35, 54, "21/55", "5/13"),
+            (5, 25, 26, "5/9", "11/19"),
+            (6, 12, 12, "0", "154/237"),
+        ):
+            last = lad[k][-1]
+            self.assertFalse(last["exact"])
+            self.assertEqual((last["lo"], last["hi"]), (lo, hi))
+            self.assertEqual((last["low"], last["high"]), (Fraction(lower), Fraction(upper)))
+        self.assertEqual(dossier.last_consecutive_exact(lad[6]), 11)
+        self.assertEqual(lad[6][-2]["low"], Fraction(58, 89))
+        self.assertEqual(lad[6][-2]["ref"], "DF17B1")
+        self.assertIn("lab/dflow17/README.md", self.page)
+        self.assertIn("periods 105, 73 and 55", self.text)
+
     def test_a_changed_register_stops_the_build(self):
         changed = copy.deepcopy(dossier.zoo())
         changed["AST422"]["bound"] = "15/39"

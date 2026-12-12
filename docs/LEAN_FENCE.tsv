@@ -627,6 +627,11 @@ lab/angle16/Angle16Primal.lean	-	-	no	4	0	0	no	no
 lab/angle16/IntervalEightLower.lean	-	-	no	7	0	0	no	no
 lab/angle16/IntervalEightUpper.lean	-	-	no	13	0	0	no	no
 lab/angle16/RunCyclic.lean	-	-	no	0	0	0	no	no
+lab/angle28/Ceiling.lean	-	-	yes	11	0	0	no	no
+lab/angle28/Dips.lean	-	-	no	11	0	0	no	no
+lab/angle28/Profile.lean	-	-	no	13	0	0	no	no
+lab/angle28/RampCriterion.lean	-	-	no	19	0	0	no	no
+lab/angle28/Train.lean	-	-	yes	17	0	0	no	no
 lab/astra_heisenberg/CosetCounterexample.lean	-	-	no	11	0	0	no	no
 lab/astra_heisenberg/CosetRelaxation.lean	-	-	no	8	0	0	no	no
 lab/astra_heisenberg/FiveTerm.lean	-	-	no	12	0	0	no	no
@@ -650,6 +655,7 @@ lab/behrend_depth5/Secant.lean	-	-	no	5	0	0	no	no
 lab/behrend_depth5/Seeds.lean	-	-	no	8	0	0	no	no
 lab/comb042_replay/ReturnCone.lean	-	-	no	5	0	0	no	no
 lab/comb042_replay/WalkRankings.lean	-	-	no	7	0	0	no	no
+lab/dflow17/DFlow17.lean	-	-	no	13	0	0	no	no
 lab/entropy_transfer/Host.lean	-	-	no	5	0	0	no	no
 lab/entropy_transfer/SamplingDeletion.lean	-	-	no	11	0	0	no	no
 lab/exceptional_cutoffs/Burst.lean	-	-	no	2	0	0	no	no

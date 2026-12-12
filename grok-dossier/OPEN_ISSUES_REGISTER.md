@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 807 | 405 | — | 401 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 811 | 407 | — | 403 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,8 +22,8 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 401 | The recorded question or action is outstanding in its source row. |
-| fixed | 313 | The row records a repair or a resolved defect. |
+| open | 403 | The recorded question or action is outstanding in its source row. |
+| fixed | 315 | The row records a repair or a resolved defect. |
 | accepted | 76 | The observation or result is retained under its stated evidence label. |
 | refuted | 16 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 401 findings whose source row says open, the later review records the following outcomes.
+Of the 403 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 367 |
+| No later adjudication recorded | 369 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 401 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 19.
+Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 21.
 
 ## A. Sweep items
 
@@ -618,7 +618,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 |---|---|---|---|---|---|---|
 | NOV01 | issue | verified | open | Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A2623… | docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01) | add the gate to CI; fix the GA16 allow-window false positive |
 
-### Unattributed (shared scripts/gen_tables.py) (19)
+### Unattributed (shared scripts/gen_tables.py) (21)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -627,6 +627,8 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | A18PAIR | gap | computer-assisted | open | Any 44-site 3-free subset of [212] has at most 19 unordered pairs at any fixed sum. Both parities and all placements were searched. | lab/attack18/README.md, lab/attack18/verify.py | Search the residual case with at most 19 pairs at every sum. |
 | AST365 | gap | computer-assisted | open | A second implementation checked the 365-site ternary deletion census. Every 65-site progression-free set on this interval would omit at least five of the 64 seed sites. The unrestricted SAT retry returned INDETERMINATE. | lab/szekeres365-neighborhood/README.md; crosscheck.py; results.json; minisat365.txt; d00127a | Find a 65-site witness on the full interval or certify its exclusion. |
 | AST365D7 | gap | computer-assisted | open | Every 65-site set in [365] avoiding three-term progressions would omit at least eight of the 64 ternary seed sites. Two independent searches agreed on all 704,494,193 deletion sets of size at most seven and all 4,893,284 candidate supports. | lab/szekeres365-neighborhood/README.md; deletions.cpp; outsider_census.cpp; outsider_census.tsv; AST365; OEIS A065825 | Find a 65-site witness with at most 56 seed sites or certify the unrestricted upper bound. |
+| DF17F2 | problem | computer-assisted | open | A negative excursion estimate gives beta_6(12) <= 154/237, strictly below 58/89. | DF17B2, lab/dflow17/k6d12/README.md, priority: unverified | Determine the six-term density at cutoff 12. |
+| DF17F3 | gap | computer-assisted | open | Any periodic improvement on the AG21B8 lower bounds needs a period at least 106, 74 or 56 for k=3,4,5 respectively. The three unrestricted ranges stay open. | DF17B3, lab/dflow17/k34/receipt.json, lab/dflow17/k5/period5-cpp.txt, lab/dflow17/k5/period5-extra.txt, priority: unverified | Seek a longer improving period or an all-length upper certificate. |
 | DS21F1 | gap | proof-checked | open | Sharpened the all-dimension Degree-6 nonnegative Lasserre feasible-point lower value (muCap3 exhibits a feasible point of FeasibleL3PlusF3; relaxation validity standard, not formalized) from 3^n / 7 to L_3^+(H_3(F_3^n)) ≥ 3^n / 6 (+16.7%)… | lean/Lasserre3CapSetCert.lean; lean/Lasserre3CapSetPairs.lean; lean/Lasserre3CapSetLinearBarrier.lean; lean/VerifyCapSetDeg6SandwichAxioms.… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Determine whether L_3^+(H_3(F_3^n))/3^n can be pushed above 1/6 or whet… |
 | DS21F2 | gap | proof-checked | open | Narrowed the asymptotic window between earlier and current Degree-6 relaxation values by exact factor 765/287 ≈ 2.666× from [1/7, 13/40] (width 51/280) down to [1/6, 47/200] (width 41/600); Degree-6 relaxation values: lower point muCap3 (≥… | lean/Lasserre3CapSetUpper.lean; lean/VerifyCapSetDeg6SandwichAxioms.lean; lean/palomar_capset_deg6_sandwich/six_kernel_receipt.txt; lab/cap… | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Pin down the exact asymptotic Degree-6 cap-set constant gamma_3 ∈ [1/6,… |
 | EC25F2 | gap | derived | open | Failure of D2 forces the upper natural densities of bad doublings to approach at least 1/2 as the loss threshold tends to zero. | lab/exceptional_cutoffs/cutoffs.tex, Theorem 2. Burst.lean burst and SparseDips.lean window. ADBL2 and ADBL3. | Rule out bad intervals near [x/2,x] for large x using progression structure. |

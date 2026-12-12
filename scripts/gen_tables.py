@@ -1044,6 +1044,23 @@ BOUNDS.extend([
      "proof-checked", "lean/Lasserre2AbelianMonoidal.lean; lean/VerifyV024RescuedAxioms.lean; HB14B2; doi:10.1137/S1052623400366802; priority: unverified"),
 ])
 
+BOUNDS.extend([
+    ("DF17B1", "beta_6(11), positive differences through 11",
+     "58/89 exact. For every n, 89 f(n) <= 58n + 464. The unique equality word has length 81.",
+     "Alexander Stephen Donahue and Codex, 2026-12-11", "exact",
+     "Period 89, unique maximizing orbit up to rotation. Eventual f(n+89)=f(n)+58 for n>=237186.",
+     "computer-assisted", "lab/dflow17/README.md, erase89.cpp, verify_stability.cpp, DFlow17.lean (finite premise external), NW12B3, arXiv:0907.2831, priority: unverified"),
+    ("DF17B2", "beta_6(12), positive differences through 12",
+     "beta_6(12) <= 154/237 < 58/89", "Alexander Stephen Donahue and Codex, 2026-12-11",
+     "upper", "For every n, 237 f_12(n) <= 154n + 1272. The intercept is sharp at n=81.",
+     "computer-assisted", "lab/dflow17/k6d12/verify12.mjs, lab/dflow17/k6d12/receipt12.json, DF17B1, priority: unverified"),
+    ("DF17B3", "Period-restricted beta for k=3,4,5 at the AG21B8 cutoffs",
+     "17/91 through period 105 at k=3 D=85..90, 21/55 through 73 at k=4 D=35..54, 5/9 through 55 at k=5 D=25..26",
+     "Alexander Stephen Donahue and Codex, 2026-12-11", "exact",
+     "Period-limited maxima. The unrestricted upper bounds remain 5/26, 5/13, 11/19.",
+     "computer-assisted", "lab/dflow17/k34/README.md, lab/dflow17/k5/README.md, AG21B8, priority: unverified"),
+])
+
 BOUNDS.append((
     "C32B1", "cap set F_3^n", "Lambda > 2.22965686417 conditional on Lu's alphabets and grouped filling",
     "Donahue project, 11 December 2026, building on Lu, LaVerdi and Linge", "lower",
@@ -2935,6 +2952,24 @@ add("SAT20F3", "problem", "Opposite",
     "The entropy proof gives N+m ≤ 2 m^(23/12) for k ≥ 4, N+2m ≤ 2 m^(7/4)+m^(19/10) for k = 5 and N+2m ≤ 3 m^(7/4) for k ≥ 6.",
     "lab/saturation_powers/Saturation.tex, Theorem 1.",
     "Formalize the smaller constants.", "open", "paper-only")
+
+add("P8R28", "gap", "Unknown",
+    "The rounded square-root ramp model has the full interval of log doubling losses from zero to log(2)/100. Vanishing loss is equivalent to a one-sided three-scale condition under upper doubling and uniform block growth.",
+    "lab/angle28/Dips.lean; lab/angle28/RampCriterion.lean; lab/angle28/axioms.txt",
+    "Test the local condition on actual extremizers.", "fixed", "proof-checked")
+
+add("DF17F1", "gap", "Everything",
+    "The six-term cutoff 11 bracket in NW12B3 closes at 58/89. The only periodic maximizers are translates of W. The sharp finite intercept is 464.",
+    "DF17B1, lab/dflow17/README.md, lab/dflow17/erase89.txt, lab/dflow17/verify_stability.txt, arXiv:0907.2831, priority: unverified",
+    "Move the finite TreeCheck premise into the Lean kernel.", "fixed", "computer-assisted")
+add("DF17F2", "problem", "Everything",
+    "A negative excursion estimate gives beta_6(12) <= 154/237, strictly below 58/89.",
+    "DF17B2, lab/dflow17/k6d12/README.md, priority: unverified",
+    "Determine the six-term density at cutoff 12.", "open", "computer-assisted")
+add("DF17F3", "gap", "Everything",
+    "Any periodic improvement on the AG21B8 lower bounds needs a period at least 106, 74 or 56 for k=3,4,5 respectively. The three unrestricted ranges stay open.",
+    "DF17B3, lab/dflow17/k34/receipt.json, lab/dflow17/k5/period5-cpp.txt, lab/dflow17/k5/period5-extra.txt, priority: unverified",
+    "Seek a longer improving period or an all-length upper certificate.", "open", "computer-assisted")
 
 add("A16F1", "gap", "Formalization",
     "For the Boolean 3-AP interval ideal, length eight is minimal for strict separation. L3 = L3+ = 4 < 4.00304 ≤ L2+ ≤ L2. The formal statement clears denominators.",

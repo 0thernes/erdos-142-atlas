@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 299 rows
+## bound - 302 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -86,6 +86,8 @@ side by side instead of one being merged away.
 | CP20B3 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lean/CompositeCutoffLaws.lean; lean/palomar_capset_degree6/six_kernel_receipt.txt; lab/v023_frontier_chain/cutoff_myhill_nerode.cpp; lab/v023_frontier_chain/receipts/cutoff_myhill_nerode_receipt.txt; lab/v023_frontier_chain/receipts/rust_all4_verified_receipt.txt; lab/v023_frontier_chain/receipts/zig_v023_phase_receipt.txt; arXiv:0907.2831; MS23B4; priority: unverified |
 | CP20B4 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/CompositeCutoffLaws.lean; lean/VerifyCapSetPhaseAxioms.lean; lean/palomar_capset_degree6/six_kernel_receipt.txt; lab/v023_frontier_chain/receipts/six_kernel_phase_receipt.txt; arXiv:0907.2831; AG26B4; priority: unverified |
 | CS26B3 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/RookFolnerFast.lean; lean/SA2UnbrokenLadder15.lean; lean/VerifyV023CriticalSoSAxioms.lean; lab/v023_critical_sos_chain/sa2_unbroken_ladder_11_13_14_15.json; lab/v023_critical_sos_chain/receipts/six_kernel_v023_receipt.txt; lab/v023_critical_sos_chain/receipts/rust_v023_receipt.txt; doi:10.1137/0403036; D6B4; priority: unverified |
+| DF17B1 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/dflow17/README.md, erase89.cpp, verify_stability.cpp, DFlow17.lean (finite premise external), NW12B3, arXiv:0907.2831, priority: unverified |
+| DF17B3 | exact |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/dflow17/k34/README.md, lab/dflow17/k5/README.md, AG21B8, priority: unverified |
 | FPB2 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/AvoiderEnforcerOscillation.lean; lean/AvoiderEnforcerTheory.lean; lean/AvoiderEnforcerK3AllN.lean; lean/AvoiderEnforcerK4Base.lean; lab/maker_breaker_k4/verify_mb4.zig; lab/maker_breaker_k4/ae16_min_dag.json; lab/out/four_pillar_six_kernel_receipt.txt; priority: unverified |
 | FPB3 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/NonAbelianOrder16Atlas.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_nonabelian.rs; lab/nonabelian_atlas/asm_verify_order16.c; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/order32_results.json; lab/out/four_pillar_six_kernel_receipt.txt; NW15B3; doi:10.1007/s10623-020-00769-0; priority: unverified |
 | FV22B3 | exact |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/ExtraspecialExactArfWitt.lean; lean/VerifyFrontierV21Axioms.lean; lab/frontier_v21_chain/results/six_kernel_frontier_v21_receipt.json; lab/frontier_v21_chain/palomar/; papers/journal/paper10-arf-witt-sabatini-saturation/dist/Donahue_2026_arf_witt_sabatini_saturation.pdf; priority: unverified |
@@ -306,6 +308,7 @@ side by side instead of one being merged away.
 | B014 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/OAI/.../Model.lean |
 | B051 | upper |  | verified | verified | BOUND_ZOO.csv | check the stated bound against its cited evidence when its source or scope changes. Source: J. London Math. Soc. 93(3) (2016) 643-663 Thm 1.1; doi 10.1112/jlms/jdw010 |
 | CD27B5 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/v023_critical_duality/verify_mbf5_34_and_f3_4.cpp; lab/v023_critical_duality/receipts/mbf5_n34_complete17_receipt.txt; lab/v023_critical_duality/receipts/cpp20_v023_receipt.txt; TL26B5; doi:10.1016/0097-3165(73)90005-8; priority: unverified |
+| DF17B2 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/dflow17/k6d12/verify12.mjs, lab/dflow17/k6d12/receipt12.json, DF17B1, priority: unverified |
 | MCB17 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: lab/astra_heisenberg/coset_relaxation.md; lab/astra_heisenberg/CosetCounterexample.lean; lab/astra_heisenberg/CosetRelaxation.lean |
 | MS23B3 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/v023_multispecies_chain/mb_k5_dfpn_v023.cpp; lab/v023_multispecies_chain/receipts/mbf5_v023_tt26_closure_receipt.txt; lab/v023_multispecies_chain/receipts/mbf5_exact_sweep_34_33_32_31_receipt.txt; CD27B5; TL26B5; doi:10.1016/0097-3165(73)90005-8; priority: unverified |
 | NTB07 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: neon4-dossier/WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md sec 2.1 (omega_dual_fiber_3ap_free) |
@@ -490,7 +493,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 807 rows, 401 marked open
+## finding - 811 rows, 403 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -961,6 +964,8 @@ side by side instead of one being merged away.
 | D6F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Extend universal algebraic Rook-Duality symbolically to r = 4 (all k ≥ 6) and all general r. |
 | D6F3 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Verify whether non-symmetric SA_3(H_4(Z/pZ))/p stays locked at 39/73 for all primes p ≥ 13. |
 | D6F4 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Close the remaining 1/46,966 gap in SA_2(H_11) and tighten interval SA_3(H_4..H_6) toward their Rook floors. |
+| DF17F1 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | Move the finite TreeCheck premise into the Lean kernel. |
+| DF17F3 | gap | Everything | open | computer-assisted | FINDINGS.tsv | Seek a longer improving period or an all-length upper certificate. |
 | DS21F1 | gap | Relaxations | open | proof-checked | FINDINGS.tsv | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Determine whether L_3^+(H_3(F_3^n))/3^n can be pushed above 1/6 or whether full localizing Order-2 hyperedge constraints survive at Degree 6. |
 | DS21F2 | gap | Relaxations | open | proof-checked | FINDINGS.tsv | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Pin down the exact asymptotic Degree-6 cap-set constant gamma_3 ∈ [1/6, 47/200] and formalize finite-group AGL(n,3) Reynolds averaging directly onto ShearFourierFeasible. |
 | DS21F3 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Certify exact floor tightness for Degree-6 SoS on F_3^4 (alpha_3(F_3^4) = 20). |
@@ -1098,6 +1103,7 @@ side by side instead of one being merged away.
 | OP40 | gap | Meta | fixed | verified | FINDINGS.tsv | Run unittest discover -s lab/sat in CI to exercise all four SAT test suites (test_sat_kit, test_rup_verifier, test_lrat_bridge, test_cross_verifier). |
 | OP42 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Keep StrictPrefixCertEngine, RothEscapeD13, RothEscapeD12, and Order64AbelianExt under lake build, leanchecker, and VerifyFiniteAxioms in CI. |
 | P11F1 | gap | Everything | open | derived | FINDINGS.tsv | Check the counting argument formally and compare other constructions. |
+| P8R28 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test the local condition on actual extremizers. |
 | P9F2 | gap | Everything | open | paper-only | FINDINGS.tsv | Obtain independent review and formalize the full analytic proof. |
 | RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | Determine the exact density at cutoff 52. |
 | S05 | gap | Illogical | open | verified | FINDINGS.tsv | define class |
@@ -1271,6 +1277,7 @@ side by side instead of one being merged away.
 | AX15 | problem | Uncanny Valley | open | computer-assisted | FINDINGS.tsv | extend the exact-AD audit to 2D/4D blocks |
 | AX17 | problem | Weird | open | computer-assisted | FINDINGS.tsv | close D=52; push to D=53+; independent replay |
 | D10 | problem | All | open | conjecture | FINDINGS.tsv | test |
+| DF17F2 | problem | Everything | open | computer-assisted | FINDINGS.tsv | Determine the six-term density at cutoff 12. |
 | GA10 | problem | Unknown | open | reported | FINDINGS.tsv | add Q2/Q3; test the opposite regime exactly |
 | GA12 | problem | All | fixed | derived | FINDINGS.tsv | add to HYPOTHESES Q3 / the white paper |
 | GA15 | problem | Unknown | open | computer-assisted | FINDINGS.tsv | compiled solver with >=16-30 GB or a quiet box |
@@ -4657,8 +4664,8 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 993 |
 | close | 746 |
-| other | 373 |
-| replay | 373 |
+| replay | 376 |
+| other | 375 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
@@ -4667,7 +4674,7 @@ Colliding identifiers: **118**.
 | prove | 92 |
 | reduce | 75 |
 | merge | 73 |
-| determine | 41 |
+| determine | 42 |
 | add | 36 |
 | extend | 35 |
 | locate | 35 |
@@ -4687,9 +4694,9 @@ Colliding identifiers: **118**.
 | wait | 10 |
 | quote | 9 |
 | compute | 8 |
+| test | 8 |
 | label | 7 |
 | preserve | 7 |
-| test | 7 |
 | compare | 6 |
 | define | 6 |
 | formalize | 6 |
@@ -4722,5 +4729,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4408**.
+Total rows with a stated lean will: **4415**.
 
