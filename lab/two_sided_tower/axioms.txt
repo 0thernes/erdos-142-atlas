@@ -1,0 +1,7 @@
+'TwoSided.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSided.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSided.preservesOrder_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSided.witness_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSided.norm_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSided.rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSided.perturbed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
