@@ -1,5 +1,7 @@
 # Erdős #142 — The Joint Fixed Point
 
+**[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
+
 **[Atlas v0.25.0](docs/RELEASE_v0.25.0.md) · 12 December 2026 · Erdős #142 remains open.** Explore the [saturation bounds and finite inverse test](lab/scale_windows/README.md), [interval growth theorem](lab/interval_growth/README.md) and [full changelog](CHANGELOG.md). The papers are unrefereed.
 
 **Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.

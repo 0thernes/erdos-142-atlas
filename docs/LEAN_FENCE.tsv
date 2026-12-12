@@ -918,6 +918,7 @@ lab/torus7/Projection.lean	-	-	no	4	0	0	no	no
 lab/torus7/Quotient.lean	-	-	yes	6	0	0	no	no
 lab/torus7/Rigidity.lean	-	-	no	7	0	0	no	no
 lab/torus7/Triangle.lean	-	-	no	1	0	0	no	no
+lab/tower_envelope/Certificate.lean	-	-	no	17	0	0	no	no
 lab/triangle_criterion/Board.lean	-	-	no	6	0	0	no	no
 lab/triangle_criterion/Budget.lean	-	-	no	11	0	0	no	no
 lab/triangle_criterion/Count.lean	-	-	no	5	0	0	no	no
