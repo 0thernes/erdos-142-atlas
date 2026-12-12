@@ -1,0 +1,148 @@
+\section{Simultaneous separation of two adjacent ratios}
+\label{sec:adjacent-passage}
+
+For \(3\le i\le K\) put \(G_i(n)=\log(n/r_i(n))\), and for \(i<K\)
+write \(q_i(n)=r_i(n)/r_{i+1}(n)\). Thus
+\(-\log q_i(n)=G_i(n)-G_{i+1}(n)\).
+For \(S\subseteq\mathbb N\) define
+\[
+ \overline d_2(S)=\limsup_{N\to\infty}
+ \frac{1}{\log\log N}\sum_{\substack{3\le n\le N\\ n\in S}}
+ \frac{1}{n\log n}.
+\]
+A window \([Y^{1/H},Y]\) for fixed \(H>1\) has weight
+\(\log H+o(1)\) in the numerator. Consequently even the simultaneous
+power windows in \cite{adjacent}, with \(H\) arbitrarily large but fixed
+before choosing \(Y\), do not by themselves give positive
+\(\overline d_2\). We obtain intervals occupying a positive fraction
+of this slower scale.
+
+\begin{theorem}\label{thm:adjacent-passage}
+Let \(K>3\) be an integer. Assume that for fixed \(0<b<a\),
+\[
+ G_3(n)\ge(\log n)^{a-o(1)},\qquad
+ G_K(n)\le(\log n)^{b+o(1)}
+ \qquad (n\to\infty).
+\]
+There is a fixed \(3\le j<K\) with \(G_j(n)\ge(\log n)^{a-o(1)}\)
+for which one of the following holds.
+\begin{enumerate}
+\item Eventually \(G_{j+1}(n)\le G_j(n)/2\). In particular
+\(q_j(n)\le\exp(-G_j(n)/2)\to0\).
+\item There are a fixed \(j<\ell<K\), a real \(u>1\) and sequences
+of integers \(X\to\infty\) and \(L=L(X)>X\) with
+\(\log\log L/\log\log X\to1\), such that for every fixed
+\(1<p<u\) and \(0<\gamma<a/p\), for all sufficiently large terms
+of those sequences,
+\[
+ \max(q_j(n),q_\ell(n))\le\exp\big(-(\log n)^\gamma\big)
+ \qquad
+ \big(L\le n\le\lfloor\exp((\log X)^p)\rfloor\big).
+\]
+In particular, if \(S_\gamma\) is the set of integers \(n\ge3\)
+satisfying the displayed ratio bound, then
+\[
+ \overline d_2(S_\gamma)\ \ge\
+ 1-\max\{1/u,\gamma/a\}>0\qquad(0<\gamma<a).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Partitioning \([1,t]\) into at most \(\lceil t/s\rceil\) intervals
+of length at most \(s\) gives, for \(1\le s\le t\),
+\[
+ r_i(t)\le\lceil t/s\rceil r_i(s),\qquad
+ G_i(s)\le G_i(t)+\log 2.
+\]
+Set \(F_i(n)=\lfloor G_i(n)\rfloor\), so \(F_i(s)\le F_i(t)+1\).
+Define
+\[
+ e_i=\liminf_{n\to\infty}\frac{\log(1+G_i(n))}{\log\log n}.
+\]
+Take the least \(j\ge3\) with \(e_{j+1}<a\). The hypotheses ensure
+existence and \(e_j\ge a\), which gives the claimed lower bound
+for \(G_j\).
+
+Suppose the first alternative fails. Choose \(h\) strictly between
+\(\max(b,e_{j+1})\) and \(a\), and fix \(1<p_0<a/h\).
+Take \(Y\to\infty\) with \(G_{j+1}(Y)\le(\log Y)^h\).
+Let \(X\) be the last integer at most \(Y\) with
+\(G_{j+1}(X)>G_j(X)/2\). Such \(X\) exist eventually and tend to
+infinity by failure of the first alternative. With \(B=G_{j+1}(X)\)
+we have
+\[
+ \tfrac12 G_j(X)< B \le G_{j+1}(Y)+\log 2
+ \le(\log Y)^h+\log 2.
+\]
+Since \(hp_0<a\), for large \(X\) this implies
+\(Z=\lfloor\exp((\log X)^{p_0})\rfloor\le Y\).
+On the whole interval \([X+1,Z]\) the first gap satisfies
+\[
+ G_j(n)-G_{j+1}(n)\ge G_j(n)/2\ge(\log n)^{a-o(1)} .
+\]
+
+For \(j+1\le i\le K\) put \(T_i=\lfloor 2^{j-i}B\rfloor\).
+Let \(A_i\) be the first integer in \([X+1,Z]\) with
+\(F_i(A_i)\ge T_i\), or \(Z+1\) if no such integer exists.
+Since \(G_{j+1}(X+1)\ge B-\log 2\), we have \(A_{j+1}=X+1\)
+eventually. On the other hand, uniformly for \(X<n\le Z\),
+\[
+ G_K(n)\le G_K(Z)+\log 2
+ \le(\log X)^{p_0b+o(1)}=o(B).
+\]
+Hence \(A_K=Z+1\), in particular \(j+1<K\).
+Passing to a common subsequence for the finitely many indices gives
+\[
+ \frac{\log\log A_i}{\log\log X}\longrightarrow u_i\in[1,p_0],
+ \qquad u_{j+1}=1,\quad u_K=p_0.
+\]
+Choose the first \(\ell\ge j+1\) with \(u_{\ell+1}>1\). Then
+\(u_\ell=1\). This step requires no ordering of the passage times.
+
+Put \(u=u_{\ell+1}\) and \(L=A_\ell\). Fix \(1<p<u\). For all
+sufficiently large terms, \(L\le R=\lfloor\exp((\log X)^p)\rfloor
+<A_{\ell+1}\). For \(L\le n\le R\), the drift bound and the definition
+of first passage give
+\[
+ F_\ell(n)\ge T_\ell-1,\qquad F_{\ell+1}(n)< T_{\ell+1}.
+\]
+Thus
+\[
+ G_\ell(n)-G_{\ell+1}(n)
+ \ge T_\ell-1-T_{\ell+1}
+ \ge 2^{j-\ell-1}B-2.
+\]
+For \(p\gamma<a\), we have
+\((\log n)^\gamma\le(\log X)^{p\gamma}=o(B)\). Together with the
+first gap this gives the required simultaneous estimate. The indices,
+the subsequence and \(u\) were all fixed before \(p,\gamma\).
+
+Finally the sum of \(1/(n\log n)\) from \(L\) to \(R\) is
+\(\log\log R-\log\log L+o(1)\) by integration. Dividing by
+\(\log\log R\) gives a limit of \(1-1/p\). Taking the supremum over
+\(1<p<\min(u,a/\gamma)\) proves the density bound.
+\end{proof}
+
+\paragraph{Scope.}
+The endpoint inputs tabulated in \cite{adjacent} give
+\((a,b,K)=(1/12,1/13,4097)\) using the published Kelley--Meka and
+O'Bryant bounds \cite{km,ob}. The stronger inputs \cite{bs,rag} give
+\((1/9,1/10,513)\) or \((1/6,1/7,65)\), respectively. Factors that
+are fixed powers of \(\log\log n\) are absorbed by \(o(1)\) in the
+exponent. The theorem neither identifies the indices numerically nor
+decides which alternative holds. It supplies no all-length equivalent
+for \(r_k(n)\).
+
+\paragraph{Formal scope.}
+The companion file \texttt{Adjacent.lean} checks a finite first-passage
+argument for integer defects. The theorem \texttt{passageGap} proves
+the gap on a full interval from early passage and a missed next
+threshold. The theorem \texttt{simultaneous} also selects a second
+index when every threshold reached by the right endpoint was already
+reached by the left endpoint. For that finite formulation one can
+replace \(L\) above by the maximum of the \(A_i\) with \(u_i=1\)
+and take \(p\) below every \(u_i>1\). The direct proof above uses
+\texttt{passageGap} only at the first transition and allows all
+\(p<u_{\ell+1}\). The analytic input, integer rounding from the real
+defects, subsequence and density arguments are on paper.

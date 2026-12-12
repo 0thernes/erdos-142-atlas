@@ -785,6 +785,9 @@ lab/saturation_powers/Compress.lean	-	-	no	2	0	0	no	no
 lab/saturation_powers/Five.lean	-	-	no	4	0	0	no	no
 lab/saturation_powers/PathBound.lean	-	-	no	19	0	0	no	no
 lab/saturation_powers/Six.lean	-	-	no	5	0	0	no	no
+lab/scale_growth/Adjacent.lean	-	-	no	3	0	0	no	no
+lab/scale_growth/Growth.lean	-	-	no	40	0	0	no	no
+lab/scale_growth/Mesh.lean	-	-	no	11	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no
 lab/sparse_formal/LocalWindows.lean	-	-	no	4	0	0	no	no
 lab/sparse_formal/OneThreeDensity.lean	-	-	no	24	0	0	no	no
