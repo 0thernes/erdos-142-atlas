@@ -10,6 +10,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 ## Start here
 
+**Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
+
 **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.
 
 **Status labels.** A *proof* is a published argument or a Lean-checked one. *Lean* means checked by the Lean kernel. *Computer-assisted* means a finite certificate accepted by independent programs that are not formally verified. *Reported* means the bound is attributed to a source this repository has not itself verified. *Open* means unresolved. Nothing below solves Erdős #142.

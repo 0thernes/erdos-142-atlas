@@ -1122,6 +1122,9 @@ asymptotic formula for it.
 | P11F1 | gap | Everything | The two-band lift gives a five-term binary coefficient 5.517446 (rounded) versus the classical 6. Priority and asymptotic sharpness remain open. | lab/p11_staircase/paper.tex | open | derived |
 | P11F2 | blindspot | Formalization | The digit exclusion holds for five terms. Strict integer endpoint scores on the same bands at radix 12s+1 exist exactly for s<2. | lab/p11_staircase/lean/Transfer.lean P11.noFive; lab/p11_staircase/lean/Four.lean P11.Four.strict_iff | accepted | proof-checked |
 | P11F3 | concern | Everything | The P11 staircase fits constructed losses much better than finite extremal losses. Neither decides O-C1. | lab/p11_staircase/fits.csv; lab/p11_staircase/finite.csv | open | computer-assisted |
+| A16F1 | gap | Formalization | For the Boolean 3-AP interval ideal, length eight is minimal for strict separation. L3 = L3+ = 4 < 4.00304 ≤ L2+ ≤ L2. The formal statement clears denominators. | lab/angle16/Angle16Interval.lean, Angle16.strict_interval_eight and Angle16.minimal_interval. Axioms and replay in lab/angle16/replay.txt. | fixed | proof-checked |
+| A16F2 | gap | Formalization | Cyclic L3+ < L2+ holds at 23 and 29 by exact integer checks. Lean proves soundness, with both large certificate evaluations still outside the kernel. | lab/angle16/receipt.json, Angle16Cyclic.lean and replay.txt. Additional two-square bounds in ANCHORS.md. | open | computer-assisted |
+| A16F3 | error | Formalization | The archived order-23 cyclic dual rounds upwards to 6.025724 at six decimals. The older summary used 6.025723 and treated the numerical 6.9218 as an exact level-two optimum. | lab/lasserre3_agl/l3_exact_certs.json and verify_l3_sos.rs. Exact recomputation in lab/angle16/verify.py and receipt.json. | fixed | verified |
 
 ## House rules
 

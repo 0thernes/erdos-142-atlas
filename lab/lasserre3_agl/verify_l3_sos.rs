@@ -1,16 +1,16 @@
 // Clean-room independent Rust 1.94.1 (zero external crates) verifier for Pillar A:
 // AGL(1, F_p)-Invariant Lasserre Level-3 (Degree-6 SOS) Exact Integer Duals
-// AND Rational Primal PSD Separation Witnesses on Z_p!
+// and floating-point diagnostics for proposed primal witnesses.
 //
 // Independently verifies (from first principles, ZERO shared Python code):
 //   1. Exact AGL(1, F_p) basis & orbit enumeration for level=2 (p=13) and level=3 (p=11,13,23,29).
 //   2. Zero-float i128 exact integer expansion of EVERY degree-6 SOS dual certificate
 //      (both B0 translation-invariant squares and B1 integer-cosine/sine squares) for p=11,13,23,29.
 //      Verifies bit-for-bit equality of tot[0], -tot[1] (B_exact), pos_slack, A_exact, and UB.
-//   3. Independent Cholesky + Gershgorin certified PSD verification of:
-//        - p=13 L_2^+ rational primal witness (D=100000): L_2^+(Z_13) >= 4.277000 > 4.000088 >= L_3^+(Z_13)
-//        - p=23 L_3^+ rational primal witness (D=1000000): L_3^+(Z_23) >= 6.007186 > 6 = alpha_3(Z_23)
-//          AND L_3^+(Z_23) <= 6.025723 < 6.921800 = L_2^+(Z_23) (FIRST-EVER THREE-WAY SEPARATION!)
+//   3. Floating-point Cholesky diagnostics for the order-13 level-two
+//      and order-23 level-three candidates. These tests do not certify
+//      optimality or an exact eigenvalue bound. See lab/angle16 for the
+//      separate exact level-two witnesses at orders 23 and 29.
 //   4. Negative tamper checks (rejecting dropped square or tightened numerator).
 
 use std::collections::{BTreeMap, HashMap};
@@ -496,8 +496,8 @@ fn main() {
         let ub = ((p as i128) * a_exact) as f64 / (b_exact as f64);
         ub_map.insert(p, ub);
         println!(
-            "  [OK] p={:2} ZERO-FLOAT i128 DEGREE-6 SOS ({:2} squares): L_3^+(Z_{:2}) <= {:.6}  (proves alpha_3 <= {})",
-            p, terms.len(), p, ub, cap3
+            "  [OK] p={:2} ZERO-FLOAT i128 DEGREE-6 SOS ({:2} squares): L_3^+(Z_{:2}) <= {}/{}  (proves alpha_3 <= {})",
+            p, terms.len(), p, (p as i128) * a_exact, b_exact, cap3
         );
     }
 
@@ -508,7 +508,7 @@ fn main() {
     let obj13_l2 = verify_primal_strict_pd(13, 2, d13, &y13, 1.0e-5);
     assert!(obj13_l2 > ub_map[&13] + 0.27, "p=13 strict L_3 < L_2 separation failed!");
     println!(
-        "  [OK] p=13 STRICT HIERARCHY SEPARATION: alpha_3 = 4 <= L_3^+ <= {:.6} < {:.6} <= L_2^+ (min_eig > 1e-5)",
+        "  [OK] p=13 numerical comparison, dual {:.9}, level-two candidate {:.9} (f64 Cholesky)",
         ub_map[&13], obj13_l2
     );
 
@@ -519,7 +519,7 @@ fn main() {
     assert!(obj23_l3 > 6.007, "p=23 strict alpha_3 < L_3 integrality gap failed!");
     assert!(obj23_l3 < ub_map[&23], "p=23 primal > dual inconsistency!");
     println!(
-        "  [OK] p=23 FIRST-EVER THREE-WAY STRICT SEPARATION: alpha_3(Z_23) = 6 < {:.6} <= L_3^+(Z_23) <= {:.6} < 6.9218 = L_2^+(Z_23) (min_eig > 4e-7)",
+        "  [OK] p=23 numerical comparison, level-three candidate {:.9}, dual {:.9} (f64 Cholesky)",
         obj23_l3, ub_map[&23]
     );
 

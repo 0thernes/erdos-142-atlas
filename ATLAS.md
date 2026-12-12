@@ -16,6 +16,8 @@ The modulus-five Heisenberg example leads to a problem about affine lines. A 201
 
 Two integer checks give a growth rate of at least 0.5603029834 for the six-stage volume recurrence and at most 0.560302961 for Kawane’s specific v4 cuts (AS4CB1). The proposed application gives a base-two coefficient below 2.585685086003 (AS4CB2), pending review. The proof in Lean covers the continuous Green–Wolf transfer and selected arithmetic and geometric steps. An end-to-end coefficient theorem remains open. See S79 and S85–S86 for the related work by LaVerdi, Kawane and the outside replay team. The [five-stage certificate](lab/behrend_depth5/README.md) from the parallel investigation gives λ = 0.5603029833. These lower witnesses do not rank the schedules’ true growth rates. The earlier conditional natural-log coefficient below 2.15549 belongs to Paper 15 (MS23B1). Erdős #142 remains open.
 
+**Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
+
 ## 0. What changed on 2026-11-29
 
 The [sparse-difference investigation](seats/astra-sparse-differences.md) gives a constant-factor equivalence with the unrestricted interval density and exact low-cardinality cases. The [two-step formulas](seats/astra-pair-formulas.md) cover every prime progression length. The [555tery replay](seats/astra-constant-replay.md) sharpens the recorded three-term construction coefficient to `2√ln(250/73)`. EHPS values below identify their historical construction.

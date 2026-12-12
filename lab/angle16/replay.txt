@@ -1,0 +1,20 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Angle16.strict_interval_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Angle16.minimal_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Angle16.I8.bad_normalization_rejected' depends on axioms: [propext]
+'Angle16.replay23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Angle16.replay29' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel proof complete for the interval and its minimality.
+p=23   L3+ <= 7361095984135545018888/1221612038034493144412 < 69208495/10000000 <= L2+   DD margin 166330204544
+p=29   L3+ <= 1231453289423412791996140/153733136852193075569324 < 84286180/10000000 <= L2+   DD margin 70181066604
+Both strict separations certified. Six negative controls rejected.
+Results SHA-256 eda62c2b47244f1c51ecf76d66bfe34721f6ef0fe70d704e9c1b177395c58198
+p=23  basis=21  expanded=221  orbits={1: 1, 2: 1, 3: 3, 4: 11, 5: 11}  max residual=-329890  L3+ <= 94875586135/13750022385 = 1725010657/250000407
+p=23  rejected 4/4 tamper tests
+p=29  basis=53  expanded=365  orbits={1: 1, 2: 1, 3: 4, 4: 21, 5: 39}  max residual=-965062  L3+ <= 146822797541/17499266953 = 20974685363/2499895279
+p=29  rejected 4/4 tamper tests
+Cyclic checks below are executable evaluations of the proved checker.
+p=23 accepted: 6025724/1000000 < 69208495/10000000
+Incorrect objective and empty dual rejected.
+p=29 accepted: 8010331/1000000 < 84286180/10000000
+Incorrect objective and empty dual rejected.

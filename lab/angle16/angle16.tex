@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ap}{\mathrm{AP}}
+\title{The shortest interval separating two moment relaxations\\
+for three-term progression avoidance}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Boolean moment hierarchy with the progression ideal, the first
+interval on which levels two and three differ has eight sites.
+The level-three value is exactly four, while a nonnegative level-two
+moment sequence attains $4.00304$. This comparison crosses the two
+conventions that allow signed moments or require nonnegative moments.
+We give a short sum-of-squares identity, optimality certificates for
+all shorter intervals and a rational certificate for the lower bound.
+Separately we verify positive-moment separations on the cyclic groups
+of orders 23 and 29. We distinguish kernel proofs from executable
+certificate checks throughout.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 90C22, 05D10.\quad
+\textbf{Status.} Research note, unrefereed.
+
+\section{Setting and results}
+For $V=I_n=\{0,\ldots,n-1\}$, let the edges of $H_3(V)$ be
+$\{a,a+d,a+2d\}\subseteq V$ for integers $d>0$.
+For $V=\Z/p\Z$, take distinct residues in arithmetic progression
+modulo $p$. Work in the Boolean algebra of multilinear real
+polynomials with $x_i^2=x_i$, writing $x_T=\prod_{i\in T}x_i$,
+$S=\sum_{i\in V}x_i$. The hierarchy follows the moment method
+of Lasserre~\cite{lasserre}. At level $r$ maximize $\E(S)$ over
+linear functionals on monomials of size at most $2r$ such that
+\[
+ \E(1)=1,\qquad \E(x_T)=0\quad\text{if $T$ contains an edge},\qquad
+ \E(f^2)\ge0\quad(\deg f\le r).
+\]
+Write $L_r$ for the supremum and $L_r^+$ for the version imposing
+$0\le\E(x_T)\le1$ as well. We do not add other localizing constraints.
+Arguments with $V$ abbreviate $H_3(V)$.
+
+\begin{theorem}\label{main}
+For $0\le n\le7$, all four values $L_2,L_2^+,L_3,L_3^+$ coincide.
+In order of increasing $n$ they are $0,1,2,2,3,4,4,4$.
+On eight sites,
+\[
+ 4=L_3^+(I_8)=L_3(I_8)
+ <\frac{200152}{50000}\le L_2^+(I_8)\le L_2(I_8).
+\]
+\end{theorem}
+The distinction is visible even when the upper side allows signed
+moments and the lower side satisfies positivity. The interval part of
+this note gives an elementary reduction to a $37\times37$ matrix.
+The cyclic results use separate certificates. The asymptotic question
+in Erd\H{o}s problem \#142~\cite{erdos} remains open.
+
+\section{The interval argument}
+\begin{lemma}\label{cube}
+An identity of multilinear polynomials on all progression-free
+Boolean assignments holds modulo the span of monomials containing an
+edge. In particular, for expressions of reduced degree at most $2r$,
+every level-$r$ functional respects that identity.
+\end{lemma}
+\begin{proof}
+If the difference is $\sum_T c_Tx_T$, evaluation at the indicator of
+a free set $A$ gives $\sum_{T\subseteq A}c_T=0$. Starting with the
+empty set, induction on $|A|$ gives $c_A=0$, since every subset of a
+free set is free. All remaining coefficients multiply forbidden
+monomials, proving the assertion.
+\end{proof}
+
+\subsection{All shorter intervals}
+On any edge with variables $x,y,z$ the following identity holds on
+free assignments:
+\[
+ 2-x-y-z=(-1+x+yz)^2+(-1+y+z-yz)^2.
+\]
+In fact the right side exceeds the left by $2xyz$. Also $1-x=(1-x)^2$.
+Through length six, packing consecutive triples and taking the
+remaining sites as singletons proves the bounds in Theorem~\ref{main}
+at level two. Equality holds at every level by restricting
+$A=\{0,1,3,4\}$ to the interval.
+
+For length seven put $t=x_3$. On the left use the ordered triple
+$(x,y,z)=(x_0,x_1,x_2)$ and on the right use $(x_6,x_5,x_4)$.
+For each triple include the squares of
+\[
+ (1-t)(x-1)+yz,\qquad (1-t)(y+z-1)-yz.
+\]
+Also include $[t(1-x_i-x_j)]^2$ for
+$(i,j)=(1,2),(4,5),(0,6)$. When $t=0$ the sum of the seven squares
+is $4-S$ by the two triple identities. When $t=1$, every paired
+product vanishes because the pair together with site 3 is an edge.
+The first four squares then vanish and the last three sum to $4-S$.
+Lemma~\ref{cube} applies to these squares of quadratics. The same set
+$A$ attains four.
+
+\subsection{Eight sites}
+Every free assignment on eight sites has $S\le4$. For completeness,
+both consecutive blocks of length four have at most three ones.
+A block with three ones has pattern $1101$ or $1011$. If the first
+block is $1101$, sites $5,6$ are excluded by $(1,3,5),(0,3,6)$,
+and $(1,4,7)$ precludes selecting both remaining sites.
+If it is $1011$, sites $4,6$ are excluded by $(0,2,4),(0,3,6)$,
+and $(3,5,7)$ precludes selecting both remaining sites.
+Reflection covers the other block. Now for $s\in\{0,1,2,3,4\}$,
+\begin{equation}\label{identity}
+96(4-s)=(4-s)^2\big((2s^2-5s)^2+(2s-3)^2+7s^2+15\big).
+\end{equation}
+Substitute $S$ for $s$. The right side is a positive combination of
+squares of polynomials of degree at most three. Lemma~\ref{cube}
+therefore gives $\E(S)\le4$ at level three, and $A$ attains four.
+The same upper-bound argument works for any forbidden-set system
+whose largest free set has at most four elements.
+
+\subsection{The strict lower witness}
+Number sites from zero and encode a support $T$ by
+$\sum_{i\in T}2^i$. The file \texttt{IntervalEightLower.lean}
+contains the integer table $y$ (unlisted entries are zero) and a
+triangular integer matrix $Q$. The normalization is $y_\varnothing=50000$.
+The singletons sum to $200152$. All entries lie in $[0,50000]$ and
+every entry on a forbidden support is zero. Let $B$ consist of the
+empty set, eight singletons and 28 pairs in increasing mask order.
+For $M_{UV}=y_{U\cup V}$, integer arithmetic verifies that
+\[
+ R=10^{12}M-QQ^\top,\qquad
+ \min_i\left(R_{ii}-\sum_{j\ne i}|R_{ij}|\right)=27788768512.
+\]
+In particular $R$ is positive semidefinite by
+$2|u_i u_j|\le u_i^2+u_j^2$. Thus $M$ is positive semidefinite,
+and $\E(x_T)=y_T/50000$ is feasible at level two. This proves
+Theorem~\ref{main}. The proof in Lean checks the required weak
+inequality in each row. The numerical margin above is an additional
+integer calculation, not needed for strictness.
+
+\section{Cyclic certificates}
+Symmetry reductions in semidefinite questions about progressions
+also occur in Sj\"oland's work on two-colourings~\cite{sjoland}.
+We use the Atlas cyclic moment model and its existing degree-six
+dual data~\cite{atlas}. The new rational level-two witnesses give
+the following computer-assisted inequalities. Upper bounds in the
+middle column are rounded outwards.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $L_3^+$ at most & $L_2^+$ at least & dimension & minimum margin\\
+\midrule
+23 & 6.025724 & 6.9208495 & 277 & 166330204544\\
+29 & 8.010331 & 8.4286180 & 436 & 70181066604\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $y_\varnothing=10^7$ and $R=10^{10}M-QQ^\top$.
+The check is the same as for the interval. These bounds do not give
+the exact level-two optima.
+
+There is also a short alternative dual. Let $m_T$ be the average
+of $\E(x_{gT})$ over invertible affine maps $g$. The singleton and
+pair values $u,v$ satisfy $pu=\E(S)$ and
+$p(p-1)v=\E(S^2)-\E(S)$. For each prime, two polynomials
+$f_1,f_2$ are specified by the coefficient rows in
+\texttt{anchor23.json} or \texttt{anchor29.json}. Each basis column
+sums the monomials in a multiplier orbit, without multiplicities.
+Every monomial contains site zero, so products have reduced degree
+at most five. Expanding, collecting affine orbits and removing
+forbidden products gives
+\[
+ 0\le \operatorname{avg}_g\E\big((g f_1)^2+(g f_2)^2\big)
+    = C u-D v+\sum_{|T|\ge3}c_T m_T\le C u-D v.
+\]
+All remaining orbit coefficients are negative. In order of primes
+23 and 29 the pairs $(C,D)$ are
+$(3687525625,13750022385)$ and $(4618697521,17499266953)$.
+Writing $N=D+(p-1)C$, we obtain $D\E(S^2)\le N\E(S)$.
+Then $0\le\E((DS-N)^2)\le N^2-DN\E(S)$ gives
+$\E(S)\le N/D$. The resulting upper bounds are below $6.901$ and
+$8.391$ respectively. Both suffice for strict separation, without
+assuming invariance of the input moments.
+
+\section{Formal verification and scope}
+Lean 4.35.0 checks the interval comparison after clearing denominators
+in the Atlas integer model. The theorems
+\texttt{Angle16.strict\_interval\_eight} and
+\texttt{Angle16.minimal\_interval} use only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Lemma~\ref{cube} and the matrix argument above establish the real
+formulation directly. No density assertion for rational feasible
+points is needed.
+
+For the two cyclic groups Lean checks the implication from successful
+certificate tests to the stated inequalities. The successful tests on
+the large input files are executable computations. They remain outside
+the kernel proof. The independent Python check uses arbitrary-precision
+integers, and a separate script expands the two anchored squares.
+Run \texttt{python -B lab/angle16/replay.py} in the Atlas checkout for
+all replays. The archived cyclic upper certificates and the
+\(\Z/13\Z\) implementation are prior work of the Atlas contributors.
+This note arose from the collaborative angle 16 investigation with
+OpenAI Codex. Priority has not been established.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{lasserre} J. B. Lasserre, Global optimization with polynomials and
+the problem of moments, SIAM J. Optim. \textbf{11} (2001), 796--817.
+\href{https://doi.org/10.1137/S1052623400366802}{doi:10.1137/S1052623400366802}.
+\bibitem{sjoland} E. Sj\"oland, Enumeration of monochromatic three term
+arithmetic progressions in two-colorings of cyclic groups,
+\href{https://arxiv.org/abs/1408.1058}{arXiv:1408.1058}.
+\bibitem{atlas} A. S. Donahue and contributors, Erd\H{o}s \#142 Atlas,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215ceb/lab/lasserre3_agl}{cyclic SOS laboratory}
+and \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/angle16}{angle 16 verification files}.
+\end{thebibliography}
+\end{document}

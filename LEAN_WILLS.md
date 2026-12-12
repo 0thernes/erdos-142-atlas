@@ -489,7 +489,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 788 rows, 394 marked open
+## finding - 791 rows, 395 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -704,6 +704,7 @@ side by side instead of one being merged away.
 | X10 | dilemma | Meta | open | derived | FINDINGS.tsv | seats |
 | X15 | dilemma | Meta | open | derived | FINDINGS.tsv | mechanism |
 | X26 | dilemma | Unreasonable | open | derived | FINDINGS.tsv | phases |
+| A16F3 | error | Formalization | fixed | verified | FINDINGS.tsv | Use the rational primal lower bound 6.9208495 and retain the distinction between a feasible value and an optimum. |
 | AAR1 | error | Distorted | refuted | derived | FINDINGS.tsv | preserve original claim with explicit counterexample |
 | AAR2 | error | Unreasonable | accepted | derived | FINDINGS.tsv | retain exact five-inequality certificate |
 | AAR8 | error | Distorted | fixed | verified | FINDINGS.tsv | preserve original data and publish the attributed redraws |
@@ -811,6 +812,8 @@ side by side instead of one being merged away.
 | S07 | error | Illogical | open | verified | FINDINGS.tsv | cite $10000 + note |
 | X31 | error | Strange | fixed | verified | FINDINGS.tsv | correct |
 | X32 | error | Nonsense | fixed | verified | FINDINGS.tsv | correct |
+| A16F1 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Preserve the signed upper and nonnegative lower conventions when comparing other models. |
+| A16F2 | gap | Formalization | open | computer-assisted | FINDINGS.tsv | Discharge the accepts hypotheses of Angle16.replay23 and Angle16.replay29 by closed Lean kernel proofs. |
 | AAR11 | gap | Uncanny Valley | fixed | computer-assisted | FINDINGS.tsv | retain each result's finite validity range |
 | AC422L | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Encode or independently check the external graph-certificate hypothesis in Lean. |
 | AC422SH | gap | D-flow | fixed | proof-checked | FINDINGS.tsv | The upper certificates remain computational premises. The exact limiting density is open. |
@@ -4658,8 +4661,8 @@ Colliding identifiers: **118**.
 | reconcile | 19 |
 | re-derive | 17 |
 | retain | 17 |
+| use | 16 |
 | state | 15 |
-| use | 15 |
 | run | 13 |
 | cite | 11 |
 | search | 11 |
@@ -4668,10 +4671,10 @@ Colliding identifiers: **118**.
 | quote | 9 |
 | compute | 8 |
 | label | 7 |
+| preserve | 7 |
 | test | 7 |
 | compare | 6 |
 | define | 6 |
-| preserve | 6 |
 | replace | 6 |
 | build | 5 |
 | finish | 5 |
@@ -4679,11 +4682,11 @@ Colliding identifiers: **118**.
 | relabel | 5 |
 | write | 5 |
 | audit | 4 |
+| discharge | 4 |
 | program | 4 |
 | split | 4 |
 | verify | 4 |
 | attribute | 3 |
-| discharge | 3 |
 | fit | 3 |
 | map | 3 |
 | rename | 3 |
@@ -4702,5 +4705,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4388**.
+Total rows with a stated lean will: **4391**.
 

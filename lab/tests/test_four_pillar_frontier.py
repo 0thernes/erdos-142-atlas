@@ -109,7 +109,14 @@ class TestFourPillarFrontier(unittest.TestCase):
         # Strict separation on Z_13: 4 <= L_3^+(Z_13) <= 4.0001 < 4.0859 <= L_2^+(Z_13)
         self.assertLessEqual(duals["13"]["ub_exact"], 4.0001)
         self.assertGreater(certs["p13_l2_primal"]["obj"], duals["13"]["ub_exact"])
-        # Three-way separation on Z_23: 6 < 6.007186 <= L_3^+(Z_23) <= 6.025723 < 6.9218
+        # The numerical level-three primal is a consistency check only.
+        # The integer dual rounds up to 6.025724, not 6.025723.
+        for p, rounded in ((23, 6025724), (29, 8010331)):
+            c = duals[str(p)]
+            num, den = p * c["A_exact"], c["B_exact"]
+            self.assertGreater(den, 0)
+            self.assertLess((rounded - 1) * den, num * 10**6)
+            self.assertLessEqual(num * 10**6, rounded * den)
         self.assertLess(certs["p23_l3_primal"]["obj"], duals["23"]["ub_exact"])
         self.assertLess(duals["23"]["ub_exact"], 6.03)
 
