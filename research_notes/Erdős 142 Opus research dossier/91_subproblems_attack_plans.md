@@ -974,6 +974,8 @@ Impact:
 
 #### E142-SP-34 · Uniform doubling: is liminf_N r₃(2N)/r₃(N) > 1?
 
+> **12 December 2026 · proof-checked.** The [uniform doubling proof](../../lab/interval_growth/README.md) gives the factor 160/137 for every positive length. The [two-prime comparison](../../lab/scale_growth/README.md) treats the sharp loss as the progression length grows. The historical discussion below predates these results. The lower Matuszewska index refers to growth over varying dilations and does not by itself decide the factor at two. The stronger limit in SP-48 remains open.
+
 - **Statement.** Prove liminf_N r₃(2N)/r₃(N) > 1, a positive lower Matuszewska index for r₃. Each single ratio already exceeds 1, because r₃(2N) ≥ r₃(N) + 1.
 - **Status.**
   - The elementary facts give only ratio ≥ 1: r₃(2N) ≥ r₃(N) + 1 and r₃(3m−1) ≥ 2r₃(m) (C1 §5.3).

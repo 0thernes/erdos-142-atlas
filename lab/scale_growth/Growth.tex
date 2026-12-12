@@ -1,0 +1,424 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163F55}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Sharp density variation for progression-free sets as the progression length grows},
+ pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\textsc{Uniform growth of progression-free sets}}
+\fancyhead[R]{\small A.\ S.\ Donahue}
+\fancyfoot[L]{\small\color{ink}Additive combinatorics \quad / \quad Working paper}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\title{\vspace{-2em}\color{ink}\bfseries Sharp density variation for progression-free sets\\as the progression length grows}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ be the largest size of a subset of an interval of $n$
+integers containing no nonconstant $k$-term arithmetic progression.
+Put $\delta_k(n)=r_k(n)/n$. For every fixed $C>1$ we prove
+that the supremum of $\delta_k(N)/\delta_k(X)-1$ over positive
+integers $X\le CN$ is asymptotic to $1/k$ as $k\to\infty$.
+The worst relative loss at doubling has the same equivalent.
+We combine two prime moduli near $k$ to approximate the required
+length without paying for a whole extra block. Lean 4 verifies
+the finite comparison and its uniform consequence under an explicit
+prime hypothesis. The prime number theorem supplies that hypothesis
+on paper. We also give a separate first-passage argument for adjacent
+progression lengths. The fixed-$k$ equivalent in Erd\H{o}s problem
+142 remains open.
+\end{abstract}
+
+\noindent\textbf{MSC2020.} Primary 11B25. Secondary 11B75, 05D10, 68V15.\\
+\textbf{Keywords.} Arithmetic progression, extremal function, cyclic construction,
+regular variation, formal verification.
+
+\section{Introduction}
+Write $[n]=\{0,\ldots,n-1\}$. Erd\H{o}s problem 142 asks for an
+asymptotic formula for $r_k(n)$ at each fixed $k\ge3$ \cite{erdos}.
+If the density $r_k(n)/n$ varies slowly, then
+$r_k(2n)/r_k(n)\to2$. Even the weaker question whether the ratio
+can approach one along a subsequence is worth separating from this
+limit. For triples the project register \cite{atlas} poses this
+weaker question as SP-34. It concerns one fixed dilation.
+Growth estimates with an unspecified multiplicative constant at
+large dilations need not decide it.
+
+Our main result is Theorem~\ref{thm:sharp}. It gives the leading
+constant for the worst loss as $k$ grows. As a starting point we
+give a direct full-block proof of the following fixed-$k$ bounds.
+\begin{theorem}\label{thm:main}
+For all integers $k\ge3$ and $n\ge221$,
+\[
+             \frac{15}{14}\le\frac{r_k(2n)}{r_k(n)}\le 2.
+\]
+For $k\ge4$ the lower bound $6/5$ holds for $n\ge8$.
+For $k\ge5$ the lower bound $10/7$ holds for $n\ge68$.
+\end{theorem}
+
+The point is the uniform gain, including exceptional scales. An
+additive gain of one would disappear on division by $r_k(n)$.
+We use a digit construction with three different moduli.
+Each construction separately gives a lower bound for the same
+long interval. We then bound the size of a short extremizer by
+charging its pieces to those three bounds. No compatibility of the
+three constructed sets is needed. A companion paper \cite{partial}
+removes all three lower thresholds by using partial blocks, a device
+we use in Section~\ref{sec:mesh}. The stronger uniform factor
+$160/137$ for all $k\ge3$ and $n\ge1$ is proved separately in
+\cite{strong}. Our fixed-$k$ calculation illustrates the method.
+
+\section{Preliminaries}
+All common differences in the integers are positive. Reversing the
+order handles negative differences. By restriction and translation,
+\begin{equation}\label{eq:sub}
+ r_k(u)\le r_k(v)\quad(0\le u\le v),\qquad
+ r_k(u+v)\le r_k(u)+r_k(v).
+\end{equation}
+A singleton gives $r_k(n)>0$ for $n\ge1$. For a modulus $p\ge2$,
+say $S\subseteq[p]$ is admissible at length $l$ if every
+sequence $a,a+d,\ldots,a+(l-1)d$ modulo $p$, $d\not\equiv0$,
+misses $S$ at least once. The test includes steps of small additive
+order. The terms may repeat.
+
+\begin{lemma}[Digit construction]\label{lem:digit}
+If $S$ is admissible at length $l\le k$, then for every $m\ge0$
+\[
+       |S|\,r_k(\fl{m/p})\le r_k(m).
+\]
+\end{lemma}
+\begin{proof}
+Take an extremizer $A\subseteq[\fl{m/p}]$. Division with remainder
+shows that $B=\{px+s:x\in A,\ s\in S\}$ lies in $[m]$ and has
+size $|S||A|$. If a $k$-term progression lies in $B$, reduce its
+first $l$ terms modulo $p$. Admissibility forces its step to be
+$p d'$ for some positive integer $d'$. All its terms have the
+same remainder. Taking integer quotients gives a $k$-term
+progression of step $d'$ in $A$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Cover by several lengths]\label{lem:cover}
+Choose any finite list of admissible nonempty sets $S_i$ at lengths
+$l_i\le k$ and moduli $p_i$, allowing repetitions. Then
+\[
+ n\le \sum_i\fl{m/p_i}\quad\Longrightarrow\quad
+ r_k(n)\le r_k(m)\sum_i\frac{1}{|S_i|}.
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:sub} to the sum of the block lengths, then apply
+Lemma~\ref{lem:digit} to each term separately.
+\end{proof}
+
+\section{Formal proof of the growth inequalities}
+Here are all the digit sets used in the proof. Each row can be
+checked by forming the intersection of $S-id$ over $0\le i<l$
+for every $1\le d<p$. Each such intersection in $\mathbb Z/p\mathbb Z$
+is empty. The largest test has $37\cdot36$ start and step pairs.
+\begin{center}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+$l$ & $p$ & $S$ & $|S|$\\\midrule
+3&3&$0,1$&2\\
+3&7&$0,1,3$&3\\
+3&25&$0,1,3,4,9,10,12$&7\\
+3&37&$0,1,3,7,17,24,25,28,29,35$&10\\
+4&5&$0,1,2$&3\\
+5&5&$0,1,2,3$&4\\
+5&9&$0,1,2,3,5$&5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $k\ge3$ take the rows with moduli $3,7,37$. Their sums satisfy
+\[
+ \frac13+\frac17+\frac1{37}=\frac{391}{777}>\frac12,
+ \qquad
+ \frac12+\frac13+\frac1{10}=\frac{14}{15}<1 .
+\]
+For an integer $n$, the sum of the three floors at $m=2n$ is at least
+\[
+ \frac{782n}{777}-\frac23-\frac67-\frac{36}{37}
+ = n+\frac{5n-1940}{777}.
+\]
+For $n\ge240$ this is greater than $n-1$. For $221\le n<240$
+the differences between the floor sum and $n$, in order, are
+\[
+ 0,1,0,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0 .
+\]
+Thus Lemma~\ref{lem:cover} applies. At $n=220$ the floor sum is
+$219$. This establishes the last failure of this particular cover,
+without asserting failure of the growth bound. The upper bound
+follows by splitting into halves.
+
+For $k\ge4$ take the length-three row at $3$ and the length-four
+row at $5$. The cost is $1/2+1/3=5/6$. The floor sum is at least
+$n+(n-22)/15$, which exceeds $n-1$ from $n=8$ on.
+For $k\ge5$ use the row at $5$ of size four twice and the row at
+$9$ of size five once. The cost is $2/4+1/5=7/10$. The floor
+sum is at least $n+(n-112)/45$, which exceeds $n-1$ from $n=68$ on.
+\end{proof}
+
+\begin{corollary}\label{cor:short}
+If $525(n+2)\le271m$ and $k\ge3$, then $42r_k(n)\le41r_k(m)$.
+Consequently for fixed $c>525/271$,
+\[
+ \liminf_{n\to\infty} \frac{r_k(\fl{cn})}{r_k(n)}\ge\frac{42}{41}.
+\]
+\end{corollary}
+\begin{proof}
+Use the moduli $3,7,25$. The reciprocal moduli sum to $271/525$
+and the reciprocal sizes to $41/42$. The sum of floors exceeds
+$271m/525-3\ge n-1$. For the last assertion, $\fl{cn}\ge cn-1$
+suffices for all sufficiently large $n$.
+\end{proof}
+
+\paragraph{A limitation of this method.}
+For a fixed list of length-three digit sets, the step-one test gives
+$3|S_i|\le 2p_i$ by summing over cyclic starts. Thus a cost strictly
+below one implies $\sum 1/p_i<2/3$. Even before rounding, a dilation
+of at most $3/2$ cannot work by this particular cover. This obstruction
+is to the proof method. No optimality of the displayed constants is claimed.
+
+\section{Uniformity when the progression length grows}
+For fixed $k\ge3$ define the worst relative loss
+\[
+ D_k=\sup_{n\ge1}\left(1-\frac{r_k(2n)}{2r_k(n)}\right).
+\]
+The supremum includes the short lengths where the first forbidden
+progression appears. These lengths determine the order of the answer
+as $k$ grows.
+
+\begin{theorem}\label{thm:growing}
+Let $p\le k$ be any odd prime. For every $n\ge1$,
+\[
+ (p+1)r_k(2n)\ge2(p-1)r_k(n).
+\]
+Consequently $1/(k+1)\le D_k\le 2/(p+1)$ and $D_k=\Theta(1/k)$.
+\end{theorem}
+\begin{proof}
+Put $2n=pq+s$ with $0\le s<p$. Take the digit set
+$S=\{0,\ldots,p-2\}$. Any nonzero step modulo $p$ runs through
+all residues in $p$ terms, so this set is admissible at length $p$.
+
+If $q\ge p-1$ then $s\le q$, so $n\le ((p+1)/2)q$.
+By \eqref{eq:sub} and Lemma~\ref{lem:digit},
+\[
+ 2r_k(n)\le(p+1)r_k(q),\qquad
+ (p-1)r_k(q)\le r_k(2n).
+\]
+Combining gives the claim. If $q<p-1$, remove the numbers
+congruent to $p-1$ in $[2n]$. Exactly $q$ are removed.
+Any remaining progression must have step divisible by $p$, but
+all available quotients lie in $\{0,\ldots,q\}$, of size less than
+$p\le k$. Hence
+\[
+ r_k(2n)\ge 2n-q\ge 2n(1-1/p)\ge
+ 2r_k(n)\frac{p-1}{p+1}.
+\]
+For the converse take $n=\lceil k/2\rceil$. The short interval has
+size $n<k$ and the long one contains $[k]$, so at least one of
+its $2n$ sites must be omitted. This proves $D_k\ge1/(k+1)$.
+For even $k$, the loss in this example is precisely $1/k$.
+For $k\ge4$ apply Bertrand's postulate \cite{bertrand} to
+$\lfloor k/2\rfloor$ to get $k/2<p\le k$, and take $p=3$
+when $k=3$. Thus $D_k\le4/(k+2)$.
+\end{proof}
+
+This uniform limit concerns the ratio at a common progression
+length on the two intervals. It permits $n$ to vary arbitrarily
+with $k$. It does not give a limiting ratio for any fixed $k$.
+
+\section{Two prime moduli and the sharp loss}\label{sec:mesh}
+Write $\delta_k(n)=r_k(n)/n$ for $n\ge1$ and put
+\[
+ W_k(C)=\sup_{\substack{N,X\ge1\\X\le CN}}
+ \left(\frac{\delta_k(N)}{\delta_k(X)}-1\right).
+\]
+Both variables are integers. There is no upper bound on $N/X$.
+
+\begin{theorem}\label{thm:sharp}
+For every fixed real $C>1$, as $k\to\infty$,
+\[
+             W_k(C)\sim\frac1k,\qquad D_k\sim\frac1k .
+\]
+In particular, $\inf_{n\ge1}r_k(2n)/r_k(n)=2-2/k+o(1/k)$.
+\end{theorem}
+
+We first state a finite comparison that involves just two primes.
+It is useful even without estimates for the distribution of primes.
+
+\begin{lemma}\label{lem:comparison}
+Let $q<p\le k$ be primes. For positive $N,X$ with $X\le(p-q)N$,
+\[
+ \frac{\delta_k(N)}{\delta_k(X)}
+ \le 1+\frac{1+(p-q)X/(pN)}{q-1}.
+\]
+\end{lemma}
+\begin{proof}
+Abbreviate $r=r_k$ and $R=r(X)$. For $s=p$ or $q$, set
+$a=\lfloor X/s\rfloor$, $j=X-sa$. The digit set
+$\{0,\ldots,s-2\}$ satisfies Lemma~\ref{lem:digit}. The partial
+block argument of \cite{partial} gives an integer $b_s$ with
+\begin{equation}\label{eq:paid}
+ r(b_s)\le\frac{R}{s-1},\qquad
+ r(b_s)+X/s-b_s\le\frac{R}{s-1}.
+\end{equation}
+Indeed, if $r(a+1)=r(a)$ take $b_s=a+1$. Otherwise every optimizer
+at $a+1$ contains $a$ and has $r(a)$ points below $a$, by
+\eqref{eq:sub}. Lift this optimizer and truncate at $X$. Its last
+block contributes exactly $j$ points. Thus $R\ge(s-1)r(a)+j$,
+which proves both inequalities with $b_s=a$.
+
+Both right sides in \eqref{eq:paid} can be enlarged to
+$qR/((q-1)s)$. For any nonnegative integers $i,j$ with
+$N\le(i/p+j/q)X$, put $T=i b_p+j b_q$. By \eqref{eq:sub},
+\[
+ r(N)\le i r(b_p)+j r(b_q)+\max(0,N-T).
+\]
+Use the first inequalities of \eqref{eq:paid} when $N\le T$ and
+the second when $N>T$. This gives
+\begin{equation}\label{eq:rate}
+ r(N)\le\frac q{q-1}\left(\frac i p+\frac j q\right)R .
+\end{equation}
+
+The choice of multiplicities is the essential step. Put
+$u=\lfloor pN/X\rfloor$. We have $u/p\le N/X\le u/q$ since
+$(p-q)N\ge X$. Start with $u$ copies of $1/p$ and replace them
+one by one by $1/q$. Stop at the first sum at least $N/X$.
+Its excess is at most $1/q-1/p$. Hence there are $i+j=u$ with
+\[
+       \frac NX\le\frac i p+\frac j q
+       \le\frac NX+\frac{p-q}{pq}.
+\]
+Insert this into \eqref{eq:rate} and multiply by $X/(NR)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+It suffices for the upper bound to use an integer $B\ge\max(C,2)$.
+Fix any positive integer $t$. For all sufficiently large $k$ we
+may choose primes $q<p\le k$ satisfying
+\begin{equation}\label{eq:primes}
+ p-q\ge B,\quad
+ (2t+1)k\le(2t+2)(q-1),\quad
+ (2t+2)B(p-q)\le p .
+\end{equation}
+For clarity, put $\eta=1/(16(B+1)(t+1))$. Choose $q$ in
+$((1-3\eta)k,(1-2\eta)k)$ and $p$ in $((1-\eta)k,k)$.
+The prime number theorem \cite{pnt} gives such primes for all large
+$k$ since each interval has fixed positive relative length.
+Then $\eta k<p-q<3\eta k$ and $q-1>(1-3\eta)k-1$,
+which give \eqref{eq:primes}.
+
+Uniformly for $X\le BN$, Lemma~\ref{lem:comparison} yields
+\[
+ k\left(\frac{\delta_k(N)}{\delta_k(X)}-1\right)
+ \le\frac{2t+2}{2t+1}\left(1+\frac1{2t+2}\right)
+ =1+\frac2{2t+1}\le1+\frac1t .
+\]
+Taking the supremum and then letting $t$ grow proves the upper
+bound. The pair $N=k-1$, $X=k$ is allowed eventually for every
+$C>1$. It has $\delta_k(N)=1$ and $\delta_k(X)=(k-1)/k$.
+Thus $W_k(C)\ge1/(k-1)$ eventually. Finally,
+$D_k\le W_k(2)$ since $1-1/y\le y-1$ for $y>0$.
+The lower bound $D_k\ge1/(k+1)$ from Theorem~\ref{thm:growing}
+completes the proof.
+\end{proof}
+
+\paragraph{What the supremum measures.}
+The sharp lower examples have interval lengths comparable to $k$.
+This theorem gives an upper bound at all larger lengths as well,
+but does not show that those lengths attain it. In particular it
+does not exchange the limits in $n$ and $k$.
+
+\input{Adjacent}
+
+\section{Lean 4 verification architecture}
+The file \texttt{Growth.lean} uses only Lean's initialization library.
+The predicate \texttt{Free} excludes positive integer steps on a Boolean
+sequence. A finite subset extends by zero and restriction preserves
+avoidance. The count on the first $n$ positions has an attained maximum
+by \texttt{boundedMax} and \texttt{existsMax}. The function \texttt{r}
+selects this maximum. The theorem \texttt{positive} rules out zero
+denominators. The digit proof separates \texttt{lift\_free} from
+\texttt{lift\_count}. Each finite cyclic test uses kernel reduction.
+The declarations \texttt{doubling}, \texttt{doubling\_four},
+\texttt{doubling\_five} and \texttt{dilation} prove the integer
+inequalities with the stated thresholds. For Theorem~\ref{thm:growing},
+\texttt{prime\_row} derives admissibility directly from primality by a
+pigeonhole argument. The declarations \texttt{prime\_double},
+\texttt{unavoidable\_loss} and \texttt{even\_loss} verify the
+prime-dependent inequality and the short witnesses. The liminf and
+supremum arguments and invocation of Bertrand's postulate are on paper.
+
+\texttt{Mesh.lean} imports \texttt{Growth}. The declarations
+\texttt{truncated}, \texttt{budget}, \texttt{two\_costs} and
+\texttt{mesh} give the partial block count, the two inequalities
+per piece, the sum bound and the choice of multiplicities.
+\texttt{ScaleGrowth.compare} proves Lemma~\ref{lem:comparison}
+with denominators cleared. The theorem \texttt{uniform\_windows}
+derives the simultaneous estimate from the explicit hypothesis
+\texttt{Supply}, namely \eqref{eq:primes} for every sufficiently
+large $k$. The proof of that hypothesis from the prime number
+theorem and passage to real limits are on paper.
+
+The supplied \texttt{verify.py} independently enumerates the modular
+tests and the last failures of the floor covers. It also compiles all three
+files with warnings treated as errors and invokes \texttt{leanchecker}
+on each module. The reported dependencies are contained in
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The reference toolchain is Lean 4.35.0.
+
+\paragraph{Provenance.}
+The question, digit-product background and earlier adjacent-ratio
+arguments come from the collaborative Atlas \cite{atlas,adjacent}.
+Codex assisted with proof development, searches, verification and
+drafting. This working paper has not undergone peer review. It makes
+no claim of priority for the digit construction or the constants.
+The question whether $r_k(2n)/r_k(n)$ tends to two remains open here.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos} T. F. Bloom, ed., \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/142}{Problem 142}.
+\bibitem{atlas} Erd\H{o}s 142 Atlas collaborators,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/ab59e43cc38cdfc2b77c0c1dcc4d87bd945ab9bd/research_notes/Erd\%C5\%91s\%20142\%20Opus\%20research\%20dossier/91_subproblems_attack_plans.md\#L975}{Subproblems and attack plans, SP-34}, revision ab59e43.
+\bibitem{adjacent} Erd\H{o}s 142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c/lab/adjacent_windows/paper.pdf}{Long intervals of small adjacent ratios for progression-free sets},
+11 December 2026.
+\bibitem{km} Z. Kelley and R. Meka, \emph{Strong bounds for 3-progressions},
+FOCS 2023, \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+\bibitem{ob} K. O'Bryant, \emph{Sets of integers that do not contain long
+arithmetic progressions}, Electron. J. Combin. 18 (2011), P59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{bs} T. F. Bloom and O. Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions},
+\href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}.
+\bibitem{rag} R. Raghavan, \emph{Improved bounds for 3-progressions},
+\href{https://arxiv.org/abs/2603.27045}{arXiv:2603.27045}.
+\bibitem{bertrand} \emph{Bertrand's postulate},
+\href{https://math.stanford.edu/~ksound/Math155W10/Bertrand.pdf}{Stanford Math 155 lecture notes},
+proof after P. Erd\H{o}s.
+\bibitem{pnt} K. S. Kedlaya, \emph{Notes on analytic number theory},
+\href{https://kskedlaya.org/ant/chapter-8.html}{Error bounds in the prime number theorem}.
+\bibitem{partial} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/a582a1f60e68e3a707a20347ad1dcc90c844e20e/lab/uniform_doubling/Doubling.pdf}{Uniform dilation bounds for progression-free sets},
+companion working paper, 12 December 2026.
+\bibitem{strong} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/1e074cc720567a8f6304b9e83bd6b4cb2272246d/lab/interval_growth/paper.pdf}{Uniform growth for progression-free intervals below the golden ratio},
+companion working paper, 12 December 2026.
+\end{thebibliography}
+\end{document}
