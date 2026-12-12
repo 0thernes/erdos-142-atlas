@@ -677,6 +677,12 @@ lab/p11_staircase/lean/Transfer.lean	-	-	no	5	0	0	no	no
 lab/sa2_sparse_steps/Grid.lean	-	-	no	29	0	0	no	no
 lab/sa2_sparse_steps/Rate.lean	-	-	no	10	0	0	no	no
 lab/sa3-angle14/Angle14.lean	-	-	no	5	0	0	no	no
+lab/saturation_powers/Branch.lean	-	-	no	4	0	0	no	no
+lab/saturation_powers/Center.lean	-	-	no	1	0	0	no	no
+lab/saturation_powers/Compress.lean	-	-	no	2	0	0	no	no
+lab/saturation_powers/Five.lean	-	-	no	4	0	0	no	no
+lab/saturation_powers/PathBound.lean	-	-	no	19	0	0	no	no
+lab/saturation_powers/Six.lean	-	-	no	5	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no
 lab/sparse_formal/LocalWindows.lean	-	-	no	4	0	0	no	no
 lab/sparse_formal/OneThreeDensity.lean	-	-	no	24	0	0	no	no

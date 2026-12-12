@@ -2902,6 +2902,19 @@ add("EC25F4", "issue", "Distorted",
     "lab/exceptional_cutoffs/ratios.py --check and ratios.tsv. Cutoff52Plateau, Cutoff65Plateau, Cutoff69Plateau, AG21B8 and the v0.24.3 interactive lab. Corrects: ADBL1.",
     "Retain the older table as historical evidence.", "fixed", "computer-assisted")
 
+add("SAT20F1", "gap", "Opposite",
+    "For k ≥ 4, every maximal k-AP-free set of m sites in an interval of length N satisfies N^12 ≤ 2^55 m^23. The lower exponent 12/23 improves on the intermediate 14/27.",
+    "lab/saturation_powers/Branch.lean, SlotBound.branching. Katz and Tao, arXiv:math/9906097 and Tao, arXiv:2511.15135.",
+    "Close the remaining gap to upper constructions. Priority unverified.", "accepted", "proof-checked")
+add("SAT20F2", "gap", "Opposite",
+    "For k = 5 the lower exponent for minimum saturation size is at least 10/19. For every k ≥ 6 it is at least 4/7.",
+    "lab/saturation_powers/Five.lean, SlotBound.five and Six.lean, SlotBound.sixSaturation.",
+    "Determine whether the limiting exponents exist.", "accepted", "proof-checked")
+add("SAT20F3", "problem", "Opposite",
+    "The entropy proof gives N+m ≤ 2 m^(23/12) for k ≥ 4, N+2m ≤ 2 m^(7/4)+m^(19/10) for k = 5 and N+2m ≤ 3 m^(7/4) for k ≥ 6.",
+    "lab/saturation_powers/Saturation.tex, Theorem 1.",
+    "Formalize the smaller constants.", "open", "paper-only")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

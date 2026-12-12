@@ -1132,6 +1132,9 @@ asymptotic formula for it.
 | EC25F2 | gap | Unknown | Failure of D2 forces the upper natural densities of bad doublings to approach at least 1/2 as the loss threshold tends to zero. | lab/exceptional_cutoffs/cutoffs.tex, Theorem 2. Burst.lean burst and SparseDips.lean window. ADBL2 and ADBL3. | open | derived |
 | EC25F3 | gap | Unknown | The sum of M/log(2/M) for dyadic shell maxima M of the logarithmic comparison error is O_k(H^(1/ceil(log2 k))) on any H consecutive shells. | lab/exceptional_cutoffs/cutoffs.tex, Theorem 3 and Lemma 4. Packing.lean packing. SCALE_COMPARISON.md and arXiv:0811.3057. | accepted | paper-only |
 | EC25F4 | issue | Distorted | Prior-art correction to the snapshot at ADBL1. The certified three-term ladder gives 42 exact doubling ratios, including Q(26)=189/260, plus [17/21,5/6] at D=43..45. | lab/exceptional_cutoffs/ratios.py --check and ratios.tsv. Cutoff52Plateau, Cutoff65Plateau, Cutoff69Plateau, AG21B8 and the v0.24.3 interactive lab. Corrects: ADBL1. | fixed | computer-assisted |
+| SAT20F1 | gap | Opposite | For k ≥ 4, every maximal k-AP-free set of m sites in an interval of length N satisfies N^12 ≤ 2^55 m^23. The lower exponent 12/23 improves on the intermediate 14/27. | lab/saturation_powers/Branch.lean, SlotBound.branching. Katz and Tao, arXiv:math/9906097 and Tao, arXiv:2511.15135. | accepted | proof-checked |
+| SAT20F2 | gap | Opposite | For k = 5 the lower exponent for minimum saturation size is at least 10/19. For every k ≥ 6 it is at least 4/7. | lab/saturation_powers/Five.lean, SlotBound.five and Six.lean, SlotBound.sixSaturation. | accepted | proof-checked |
+| SAT20F3 | problem | Opposite | The entropy proof gives N+m ≤ 2 m^(23/12) for k ≥ 4, N+2m ≤ 2 m^(7/4)+m^(19/10) for k = 5 and N+2m ≤ 3 m^(7/4) for k ≥ 6. | lab/saturation_powers/Saturation.tex, Theorem 1. | open | paper-only |
 
 ## House rules
 

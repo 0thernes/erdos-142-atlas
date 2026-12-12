@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 797 | 398 | — | 398 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 800 | 400 | — | 399 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -22,9 +22,9 @@ The research register counts historical observations about mathematics, software
 
 | Finding status | Rows | Interpretation |
 |---|---:|---|
-| open | 398 | The recorded question or action is outstanding in its source row. |
+| open | 399 | The recorded question or action is outstanding in its source row. |
 | fixed | 309 | The row records a repair or a resolved defect. |
-| accepted | 74 | The observation or result is retained under its stated evidence label. |
+| accepted | 76 | The observation or result is retained under its stated evidence label. |
 | refuted | 15 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
 
@@ -32,14 +32,14 @@ The research register counts historical observations about mathematics, software
 
 These dispositions concern the action requested in each cited row. The source counts above retain the original seat's status. Here, partial means that a specified part of the request still has work outstanding.
 
-Of the 398 findings whose source row says open, the later review records the following outcomes.
+Of the 399 findings whose source row says open, the later review records the following outcomes.
 
 | Later review of a source-open finding | Rows |
 |---|---:|
 | Fixed | 34 |
 | Partially resolved | 0 |
 | Still open after review | 0 |
-| No later adjudication recorded | 364 |
+| No later adjudication recorded | 365 |
 
 | Finding | Source status | Review | Evidence and remaining work |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Of the 398 findings whose source row says open, the later review records the fol
 
 Sweep status counts: alex-only 2, decided 7, fixed 12, handed off 11, partly fixed 1.
 
-Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 16.
+Findings not closed, by owner: Astra lane 20, Atlas owners (original register) 152, Grok 157, MCode lane 34, Neon lane 19, Shared (novelty gate) 1, Unattributed (shared scripts/gen_tables.py) 17.
 
 ## A. Sweep items
 
@@ -618,7 +618,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 |---|---|---|---|---|---|---|
 | NOV01 | issue | verified | open | Novelty gate (scripts/novelty_check.py, 9 prior-art rules; 5 files scanned): 4 flagged lines. GA16 is a false positive (the line says 555tery's 2.219010, but the rule's allow-window misses it). B047 is a real E04 error (counts extend A2623… | docs/NOVELTY_CHECKLIST.md; scripts/novelty_check.py (runtime 2026-12-01) | add the gate to CI; fix the GA16 allow-window false positive |
 
-### Unattributed (shared scripts/gen_tables.py) (16)
+### Unattributed (shared scripts/gen_tables.py) (17)
 
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
@@ -632,6 +632,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | NW11F8 | gap | computer-assisted | open | Next open bounded-difference and SDP frontiers discovered after closing Triple52 (D=52..64) and Four27 (D=27..34): (1) k=3 period-85 lower witness of weight 17 (density 17/85 = 1/5) avoids 3-APs through D=84, giving beta_3(65..84) ≥ 1/5 (n… | lab/cutoff52-64/README.md; lab/cutoff27-34/README.md; lean/SheraliAdamsBarrier.lean; arXiv:0907.2831; priority: unverified | Target beta_3(65), beta_4(35), beta_5(25) exact closure in [5/9, 3/5], and Lasserre-2/3 PSD integrality gaps on larger-RAM runs. |
 | P11F1 | gap | derived | open | The two-band lift gives a five-term binary coefficient 5.517446 (rounded) versus the classical 6. Priority and asymptotic sharpness remain open. | lab/p11_staircase/paper.tex | Check the counting argument formally and compare other constructions. |
 | P11F3 | concern | computer-assisted | open | The P11 staircase fits constructed losses much better than finite extremal losses. Neither decides O-C1. | lab/p11_staircase/fits.csv; lab/p11_staircase/finite.csv | Seek asymptotic comparisons independent of the construction. |
+| SAT20F3 | problem | paper-only | open | The entropy proof gives N+m ≤ 2 m^(23/12) for k ≥ 4, N+2m ≤ 2 m^(7/4)+m^(19/10) for k = 5 and N+2m ≤ 3 m^(7/4) for k ≥ 6. | lab/saturation_powers/Saturation.tex, Theorem 1. | Formalize the smaller constants. |
 | SP42F2 | gap | derived | open | For fixed k≥3 and np tending to infinity, the maximum and log2 count in [n]_p have order pn r_k(m)/m with high probability, m=max(1,floor(np^(k-1))). Constants may depend on k. The effective density is still unknown. | lab/entropy_transfer/random-hosts.tex, theorem main. S17, S25, S26 and Campos-Samotij Theorem A, arXiv:2408.06617. | Find sharp constants at polynomial thinning and check prior art. Priority unverified. |
 | SP42F3 | blindspot | paper-only | open | Ratio-one transference holds for slower thinning on a logarithmic-density-one set in the draft. This leaves open deterministic sharp counting at all lengths (SP-43). | lab/entropy_transfer/random-hosts.tex, theorem typical. Pollard and OpenAI Codex S26. Yang S58 and companion paper. | Control the exceptional lengths or construct a deterministic obstruction. |
 | TSFIT1 | gap | computer-assisted | open | A 3-body simulated annealer plus greedy repair (an independent Python reimplementation of the Moonlab / quantum-quake annealing pattern, not the Moonlab binary) matches the exact r3(N) at 19 of 21 lengths N=20..40; it misses N=36 and N=37… | lab/tsotchke_fit/run_fit.py; lab/out/tsotchke_fit.json; tsotchke/REPO_MAP.md | test N=41..60; quadratize for the literal Moonlab QUBO API |

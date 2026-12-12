@@ -1,0 +1,290 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=1.05in,letterpaper]{geometry}
+\definecolor{ink}{RGB}{21,52,82}
+\definecolor{sea}{RGB}{0,94,96}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+  pdftitle={Power lower bounds for arithmetic progression saturation},
+  pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\myeq}[1]{\textup{(\ref{#1})}}
+\setlength{\parskip}{.28em}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\textsc{\color{sea}Additive combinatorics \quad / \quad Working paper \quad / \quad 11 December 2026}}\par
+\vspace{.85em}
+{\LARGE\bfseries\color{ink}Power lower bounds for arithmetic\\[.18em]progression saturation\par}
+\vspace{.75em}
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\end{center}
+\begin{abstract}
+Let $s_k(N)$ denote the minimum cardinality of an inclusion-maximal
+$k$-term progression-free subset of an interval of length $N$. We obtain
+lower exponents $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ uniformly
+for $k\ge6$. For four terms we reduce both possible types of missing
+position to the projection $3a-b$ with $a,b,a+b$ restricted. Two
+intermediate pairs of linear forms bound the entropy of this projection.
+For five and six terms the extra occupied positions allow shorter
+arguments. A separate finite counting proof in Lean verifies the
+exponents with larger constants.
+\end{abstract}
+\noindent{\small\textbf{MSC 2020.} 11B25, 11B30, 94A17.
+\quad\textbf{Keywords.} Saturation, arithmetic progressions, entropy.}
+
+\section{Introduction}
+Write $I_N=\{0,\ldots,N-1\}$, and require positive common difference
+when excluding a progression. An inclusion-maximal free set $A$ has
+a witness for every $x\in I_N\setminus A$: some $k$-term progression in
+$A\cup\{x\}$ contains $x$. We ask how small $m=|A|$ can be.
+The extremal function $r_k(N)$ in Erd\H os problem \#142 instead
+maximizes size \cite{erdos}. Its asymptotic formula remains open.
+
+\begin{theorem}\label{thm:main}
+For every such $A$ and $N\ge1$ the following inequalities hold.
+\[
+\begin{array}{lll}
+ k\ge4 & N+m\le 2m^{23/12}, &s_k(N)\ge(N/2)^{12/23},\\
+ k=5   & N+2m\le 2m^{7/4}+m^{19/10}, &s_5(N)\ge(N/3)^{10/19},\\
+ k\ge6 & N+2m\le3m^{7/4}, &s_k(N)\ge(N/3)^{4/7}.
+\end{array}
+\]
+\end{theorem}
+Each bound gains a fixed power over the square-root estimate. The
+gains in the three rows are $1/46$, $1/38$, and $1/14$, respectively.
+We make no claim of optimality or priority. The constants in this
+theorem use an entropy argument. Section~\ref{sec:lean} states the exact
+integer inequalities verified separately.
+
+\newpage
+\section{Preliminaries and the four-term projection}
+Our method starts with the pairs of edges sharing a coordinate in
+Katz and Tao \cite[Lemma 2.1 and \S3]{kt}. Their difference projection
+has output slope $-1$. Our four-term application requires $-1/3$
+after scaling. Tao's rational-complexity theorem already implies a
+strict saving over $2$ for this fixed slope \cite[Theorem 1.3(i)]{tao}.
+We give an explicit estimate. Saengrungkongka \cite{saen} studies a
+related infinite covering problem with the target at an endpoint.
+A finite maximal free set can also have internal missing positions.
+
+Let $g$ distinct targets each have one chosen representation by a
+pair $(a,b)$, and sample a pair uniformly. Assume $a$ and all the
+specified input projections have at most $m$ values each.
+Let $b'$ be an independent copy of $b$ conditional on $a$.
+For $V=(a,b,b')$, $L=\log m$, and $v=\HH(V)$, the chain rule gives
+\begin{equation}\label{eq:row}
+ v=2\log g-\HH(a)\ \ge\ 2\log g-L .
+\end{equation}
+Entropy uses natural logarithms throughout. Every statement involving
+a random target assumes $g>0$. The bounds for empty classes are immediate.
+
+\begin{lemma}\label{lem:share}
+Suppose $P,Q$ are functions of $V$ which jointly determine $V$, and
+the scalar $Z$ is determined separately by $P$ and by $Q$. Then
+$\HH(Z)\le\HH(P)+\HH(Q)-v$.
+\end{lemma}
+\begin{proof}
+Conditional subadditivity gives
+$v=\HH(Z)+\HH(P,Q\mid Z)\le\HH(P)+\HH(Q)-\HH(Z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:branch}
+If $a,b,c=a+b$ each take at most $m$ values and $3a-b$ is injective
+on the chosen pairs, then $g^{12}\le m^{23}$.
+\end{lemma}
+\begin{proof}
+Put $c'=a+b'$ and $\delta=3L-v$. The following table gives two
+descriptions per scalar. The last column bounds its entropy, by applying
+Lemma~\ref{lem:share} from the top down.
+\[
+\begin{array}{ccll}
+\toprule
+ &\text{First form}&\text{Second form}&\text{Bound}\\
+\midrule
+ D& b'-b & c'-c & L+\delta\\
+ E& b+c' & b'+c & L+\delta\\
+ U& a+D & c'-b & L+2\delta\\
+ W& E-a & b+b' & L+2\delta\\
+ F& c+2U & 3c'-W & L+5\delta\\
+\bottomrule
+\end{array}
+\]
+Use the two arguments in each expression as its label. For $D,E$ the
+combined labels give $b,b',c,c'$. For $U$ they give $a,b,c'$,
+and for $W$ they give $a,b,b'$. For $F$ use $2a=c+c'-W$.
+Thus the joint recovery condition holds throughout.
+Now $F-2b'=3a-b$ recovers the chosen pair. Hence
+$v\le\HH(F)+L\le2L+5\delta$, or $6v\le17L$. Apply \myeq{eq:row}.
+\end{proof}
+
+\newpage
+\section{Proof for intervals}
+For a window of length $\ell\le k$ take any contiguous $\ell$ terms of the
+witness containing the missing site, reversing the order if needed.
+Other positions are occupied. Assign each outsider to one such type.
+Include every member of $A$ in every type via the constant representation.
+Thus the total number of targets across $q$ types is $N+(q-1)m$.
+These constant representations only encode members. They do not count as
+forbidden progressions.
+
+For $\ell=4$ use the following choices, where $y,z,t$ are occupied.
+\[
+\begin{array}{c|ccc|c}
+\text{Window}&a&b&a+b&3a-b\\ \hline
+(x,y,z,t)& y&t&2z&2x\\
+(y,x,z,t)& y&-3z&-2t&6x
+\end{array}
+\]
+The input ranges have size at most $m$, even for negative dilates.
+The target determines the chosen representation. Applying
+Lemma~\ref{lem:branch} to both types proves the first row of
+Theorem~\ref{thm:main}.
+
+\subsection{Two rows for the noncentral positions}
+For a window indexed from zero let $j$ denote the missing index after
+reversal. Choose a pivot index $p$, put $h=j-p$, and write
+$X_i=a+ib$, $Y_i=a+ib'$. Here $a$ is the pivot value and $b$ the signed
+step, so the target is $X_h$. The following parameters use only occupied
+positions for inputs. The first two rows also fit a five-term window.
+\[
+\begin{array}{cc|r|rrrr|r}
+ j&p&h&t&s&u&w&z/r\\\hline
+ 0&1&-1&1&3&2&1&-1/3\\
+ 1&0& 1&2&3&4&2& 1/3\\
+ 2&0& 2&1&3&5&4& 8/3
+\end{array}
+\]
+Draw a second row $\widetilde V$ independently conditional on sharing
+$K=(X_u,Y_u)$ with $V$. The pair has entropy $2v-\HH(K)\ge 2v-2L$.
+We claim the three values $X_t,Y_s,\widetilde Y_w$ recover both rows.
+
+Compare two possibilities with identical values. Write $r,z$ for the
+changes in $a,\widetilde a$ respectively. Then the changes in $b,b'$
+are $-r/t,-r/s$, and the change in $\widetilde b'$ is $-z/w$.
+Matching both components of $K$ yields
+\[
+ (1-u/w)z=(1-u/s)r,\qquad
+ \Delta\widetilde X_h=(1-h/u)z+(h/u)(1-u/t)r .
+\]
+The final column gives the multiplier of $r$ in $z$, including when
+$r=0$. Substitution makes the last expression zero in all three rows.
+Thus the second chosen pair is fixed, and $\widetilde Y_w$ fixes its
+remaining step. Then $X_t,X_u$ recover $a,b$ as $t\ne u$, and $Y_s$
+recovers $b'$. Consequently $2v-2L\le3L$, giving $g^4\le m^7$
+by \myeq{eq:row}. The three rows cover every position when $\ell=6$.
+
+\newpage
+\subsection{The middle of a five-term window}
+Set $p=0$, $h=2$. Available indices are $0,1,3,4$.
+Use five rows $V_0,\ldots,V_4$ with successive shared pairs
+$S,T,S,T$, where
+\[
+ S=(X_4,Y_4),\qquad T=(X_3,Y_4).
+\]
+At each step resample independently conditional on the shared pair of the
+preceding row. Each row retains its original distribution. The joint
+entropy is therefore at least $5v-8L$ by the chain rule.
+Use the six recorded values
+\[
+ X_1(V_0),\quad Y_1(V_0),\quad a(V_1),\quad
+ Y_3(V_2),\quad a(V_3),\quad Y_3(V_4).
+\]
+Define $F_i=X_4-iY_4$ and $G_i=4X_3-3iY_4$. The first two values
+give $F_1=4(X_1-Y_1)$. This passes across $S$.
+Use $G_i=3F_i+a$ at rows 1 and 3. Each $G_i$ passes across $T$.
+At rows 2 and 4, respectively, use
+\[
+ 3F_2=G_1-4Y_3,\qquad 6X_2=G_2+8Y_3 .
+\]
+The last target thus determines the final chosen pair, and $Y_3$
+determines the other step. Recover earlier rows in reverse order from
+the transmitted pair and the recorded values. In particular $T$ and
+$a$ determine a row, as do $S$ and $Y_3$, or $S$ and $(X_1,Y_1)$.
+It follows that $5v-8L\le6L$ and $g^{10}\le m^{19}$.
+Combining this with the first two noncentral estimates proves the
+remaining assertion of Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Lean verification}\label{sec:lean}
+The accompanying Lean 4.35.0 files use the standard library. They
+formalize separate integer inequalities by discarding sparse fibres.
+The following table lists the statements for $m=|A|$. All theorem
+names lie in the namespace \texttt{SlotBound}.
+\[
+\begin{array}{lll}
+\toprule
+\text{Range}&\text{Theorem}&\text{Kernel-checked inequality}\\
+\midrule
+ k\ge4&\texttt{saturation}&N^{14}\le 2^{48}m^{27}\\
+ k\ge4&\texttt{branching}&N^{12}\le 2^{55}m^{23}\\
+ k=5&\texttt{five}&N^{10}\le 3^{10}2^{24}m^{19}\\
+ k\ge6&\texttt{sixSaturation}&N^4\le3^4 2^9m^7\\
+\bottomrule
+\end{array}
+\]
+The formal statements include $N=0$. The entropy constants and the
+extra copies of the members on the left of Theorem~\ref{thm:main}
+belong to the written proof.
+
+\newpage
+\subsection{How the finite proof counts}
+The definition \texttt{Maximal} uses a duplicate-free list of natural
+numbers, each less than $N$. It excludes progressions with positive
+step and requires a progression after inserting each absent point.
+The covering lemmas derive the signed representations from this
+hypothesis. No monotonicity of $s_k$ is used.
+
+The lemma \texttt{heavy} trims a bipartite graph of $p$ edges with
+at most $M$ possible labels per side. Removing vertices of degree
+below $p/(4M)$ leaves at least half the edges. Applied first to the
+common pivot, it gives a row set of size at least $g^2/(8m)$.
+For the five-row argument take $M=m^2$ and trim the two keys.
+Each retained row has at least $p/(4m^2)$ choices for its neighbour
+at each step. The six recorded values bound the total number of paths
+by $m^6$. The two-row argument is similar.
+
+In the branching proof \texttt{compress} replaces Lemma~\ref{lem:share}.
+For labels of ranges $l,r$ which jointly recover a row, suppose a
+scalar is given separately by each label. Retain at least half the
+rows by trimming on the left. For each surviving scalar, take one
+representative left label. Its at least $p/(4l)$ neighbours have distinct
+right labels. Different scalars use disjoint right labels, giving at most
+$4lr/p$ surviving scalar values. Apply this in order to $D,E,U,W,F$.
+The final scalar and $b'$ determine a row. The factors of two from these
+successive restrictions explain the larger formal constants.
+
+The earlier seven-row proof remains available for comparison. With
+$S=(c,c')$ and $T=(b,c')$, start with $b,b'$ and alternate $S,T$ three
+times, recording $a,b'$ at each pair of transitions. The transferable
+values are $ic'-c$ and $ic'-b$ for $i=1,2,3$.
+At the final row subtract $3b'$ from $3c'-b$ to recover the target.
+Its exponent $14/27$ is superseded by $12/23$.
+
+\paragraph{Provenance.}
+This work grew out of the collaborative Erd\H os \#142 Atlas and Frontier
+Dossier, item 20. OpenAI Codex agents assisted with mathematical
+discovery, verification and drafting. Neither external peer review nor
+priority is asserted. The optimal saturation exponents remain unknown.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H os Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{kt} N. H. Katz and T. Tao, \emph{Bounds on arithmetic projections,
+and applications to the Kakeya conjecture}, Math. Res. Lett. 6 (1999),
+625--630. \href{https://arxiv.org/abs/math/9906097}{arXiv:math/9906097}.
+\bibitem{saen} P. Saengrungkongka, \emph{Sparse $k$-AP covering sets and
+the arithmetic Kakeya conjecture}, preprint (2026).
+\href{https://arxiv.org/abs/2609.02041}{arXiv:2609.02041}.
+\bibitem{tao} T. Tao, \emph{Sum-difference exponents for boundedly
+many slopes, and rational complexity}, preprint (2025).
+\href{https://arxiv.org/abs/2511.15135}{arXiv:2511.15135}.
+\end{thebibliography}
+\end{document}

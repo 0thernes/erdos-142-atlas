@@ -437,6 +437,16 @@ Let `I_k(N)` be the number of `k`-AP-free subsets of `[N]`. Every subset of an e
 
 ### 8.1 Saturation
 
+**Power lower bounds for every interval (item 20, proof-checked).** Let $m$ be the size of a maximal $k$-term progression-free subset of an interval of length $N$. A missing point completes a progression. Keeping track of its position gives the following integer inequalities.
+
+| Range | Lean 4.35.0 theorem | Lower exponent for $s_k(N)$ |
+| --- | --- | --- |
+| $k\ge4$ | $N^{12}\le2^{55}m^{23}$ | $12/23$ |
+| $k=5$ | $N^{10}\le3^{10}2^{24}m^{19}$ | $10/19$ |
+| $k\ge6$ | $N^4\le3^4 2^9 m^7$ | $4/7$ |
+
+The written entropy proof gives smaller constants (paper-only). These exponents leave gaps to the constructions. The exact finite tables and the question about the maximum $r_k(N)$ are unchanged. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md) · [Companion dossier](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/saturation_powers)
+
 **Lemma (proof-checked).** Let $A\subseteq[1,N]$ contain no $k$-term arithmetic progression with positive common difference, where $k\ge3$. Suppose $A$ is **saturated**, meaning that adjoining any missing site creates such a progression. Write $s=|A|$. Then
 $$
  (k-2)(N-s)\le k\binom{s}{2}.
