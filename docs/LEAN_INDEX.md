@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 940 |
+| `.lean` files indexed | 958 |
 | Lake projects | 22 |
-| Files in no Lake project | 332 |
-| `theorem` + `lemma` declarations | 17285 |
+| Files in no Lake project | 350 |
+| `theorem` + `lemma` declarations | 17383 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
-| Files importing Mathlib | 124 |
+| Files importing Mathlib | 136 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 332 | 3586 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 350 | 3684 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -878,6 +878,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/lasserre_fourier/Frequency.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project |
 | `lab/lasserre_fourier/Overlap.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/lasserre_fourier/SliceParseval.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
+| `lab/local_curvature/BlockRigidity.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/local_curvature/Census.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/local_curvature/Covariance.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `lab/local_curvature/Envelope.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
+| `lab/local_curvature/Extension.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `lab/local_curvature/MixedRigidity.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/local_curvature/Pairs.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/mb5_boundary/BreakerFirst.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
 | `lab/mb5_boundary/Menu.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/mb5_boundary/Pairing.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
@@ -928,6 +935,17 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Thin.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Uniform.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/GapBudget.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/GridForced.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/GridLower.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/GridMain.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/GridStep.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/Lattice.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/LowerLCM.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/NoCover.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/Propagation.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/RunCost.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
+| `lab/prime_thresholds/Window.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
 | `lab/prime_windows/PrimeWindows.lean` | _(none)_ | _(none)_ | 53 | 0 | no | not in any Lake project |
 | `lab/profile_supplement/CommonGap.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/profile_supplement/Frequency.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1110,7 +1128,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-332 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+350 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1292,6 +1310,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/lasserre_fourier/Frequency.lean` | 12 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/lasserre_fourier/Overlap.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/lasserre_fourier/SliceParseval.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/local_curvature/BlockRigidity.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/local_curvature/Census.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/local_curvature/Covariance.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/local_curvature/Envelope.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/local_curvature/Extension.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/local_curvature/MixedRigidity.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/local_curvature/Pairs.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/mb5_boundary/BreakerFirst.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
 | `lab/mb5_boundary/Menu.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/mb5_boundary/Pairing.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
@@ -1342,6 +1367,17 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Thin.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Uniform.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/GapBudget.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/GridForced.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/GridLower.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/GridMain.lean` | 12 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/GridStep.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/Lattice.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/LowerLCM.lean` | 2 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/NoCover.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/Propagation.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/RunCost.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/Window.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prime_windows/PrimeWindows.lean` | 53 | 0 | no | _not referenced by a CI driver_ |
 | `lab/profile_supplement/CommonGap.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
 | `lab/profile_supplement/Frequency.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -1460,6 +1496,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 940 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 958 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

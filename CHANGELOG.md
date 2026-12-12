@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## v0.25.0 (Prime-length thresholds) — 2026-12-12
+
+**Prime-length progressions · computer-assisted · unrefereed.** The [paper](lab/prime_thresholds/Grid.pdf) gives an argument for Maran, Reddy, Sharma and Tripathi’s Conjecture 4.2, $w_2(p;p+2)=p(p-1)+3$ for primes $p>3$. It combines a rigidity proof for $p\ge29$ with exhaustive checks through 23. [Lean components and independent SAT replay](lab/prime_thresholds/README.md) · [Exact thresholds near primes](lab/prime_thresholds/Thresholds.pdf) · [Local curvature and counterexamples](lab/local_curvature/README.md). The fixed-length asymptotic question in Erdős #142 remains open.
+
+- Added three papers and 18 Lean modules across two independent packages. Each package includes a replay script, transcripts, hashes and a statement of proof scope.
+
 - **Study v1.0.0 · 12 December 2026.** Added [sharp total variation and Pearson bounds](lab/prime_windows/README.md) with a standalone proof, LaTeX, PDF and exact tests. The sharp total variation range now includes every sublinear cell budget. The [round-two step criterion](lab/sa2_step_budget/README.md) and its [21-target audit](lab/sa2_step_budget/Roadmap.md) address a separate relaxation.
 
 - Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.

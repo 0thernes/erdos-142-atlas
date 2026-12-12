@@ -1,0 +1,23 @@
+{
+  "title": "Local curvature of progression-free rank sequences",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "keywords": [
+    "arithmetic progressions",
+    "log-concavity",
+    "independent sets",
+    "Lean 4",
+    "Erdős problem 142"
+  ],
+  "description": "<p>Unrefereed research manuscript on sparse normalized rank minors in simple uniform hypergraphs. The relative error is at most seven times the pair-codegree bound times the square of the lower rank divided by the number of sites. A double summation gives an estimate of the avoidance probability. The paper includes two finite computations for arithmetic progressions. The full asymptotic formula in Erdős problem 142 remains open. OpenAI Codex assisted with discovery, formalization, checking and drafting.</p><p>Manuscript under CC BY 4.0. Companion Lean and Python code is separately available under MIT or Apache-2.0. The finite computations and several general components have Lean proofs. The full hypergraph bound has a written proof.</p>"
+}

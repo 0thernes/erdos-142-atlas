@@ -1,0 +1,13 @@
+Direct AP enumeration through n=14, 3<=h<=min(n,7): 50 families, 412 moment checks, 362 transfers.
+Isolated-vertex examples: 420 exact curvature checks, maximum absolute relative error 23/105.
+AP boundary k=h-2: 7 exact curvature checks, h=3 through 9.
+Growing edge size h=3 through 256, shared-core families: 81 checks.
+AP triples n=192, k=2: |H|=9120, t2,t3,t4=18336,1152160,53161872.
+Sum D=3456480, sum D^2=651590304, ordered conflicts=10191360, variance=33184/36481, signed relative error=489133747/27223560525.
+AP triples n=576, k=2: |H|=82656, t2,t3,t4=165600,31602144,4491623088.
+Sum D=94806432, sum D^2=54277081056, ordered conflicts=282797568, variance=302304/330625, signed relative error=123168740377/20697790964711.
+Mutations rejected for the expected reason: 8 of 8.
+Nonempty systems: 426 curvature and rational log checks, 140 at beta=1/16. Error factors 7 and 10 respectively.
+Outside sparse range, h=6, n=26, r=22: t_(r-2),t_(r-1),t_r=[602, 26, 1], minor=74, cleared normalized minor=-8484.
+Outside sparse range, h=11, n=43, r=40: t_(r-2),t_(r-1),t_r=[3615, 60, 1], minor=-15, cleared normalized minor=-161400.
+PASS

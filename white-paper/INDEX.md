@@ -1,5 +1,7 @@
 # Erdős #142 white-paper pack
 
+[Prime-length transversals](../lab/prime_thresholds/Grid.pdf) · [Mixed thresholds](../lab/prime_thresholds/Thresholds.pdf) · [Local curvature](../lab/local_curvature/Curvature.pdf) · [Reproduction and proof boundaries](../lab/prime_thresholds/README.md)
+
 Version 0.24.3 · 2026-12-08 · 827 findings and 304 bounds.
 
 Research input revision `95c7c79049743ec0ca669cae8f7397a64e44e56b`.

@@ -1,0 +1,9 @@
+p=5, n=23, q=6, 55 edges, 15 surplus patterns, 854 DFS nodes, no transversal. Witness at n-1 checked.
+p=7, n=45, q=8, 147 edges, 28 surplus patterns, 4906 DFS nodes, no transversal. Witness at n-1 checked.
+p=11, n=113, q=12, 583 edges, 66 surplus patterns, 47029 DFS nodes, no transversal. Witness at n-1 checked.
+p=13, n=159, q=14, 975 edges, 91 surplus patterns, 119232 DFS nodes, no transversal. Witness at n-1 checked.
+p=17, n=275, q=18, 2227 edges, 153 surplus patterns, 497442 DFS nodes, no transversal. Witness at n-1 checked.
+p=19, n=345, q=20, 3135 edges, 190 surplus patterns, 907844 DFS nodes, no transversal. Witness at n-1 checked.
+p=23, n=509, q=24, 5635 edges, 276 surplus patterns, 2474409 DFS nodes, no transversal. Witness at n-1 checked.
+p=29, n=815, q=30, 11455 edges, 435 surplus patterns, 8327553 DFS nodes, no transversal. Witness at n-1 checked.
+PASS

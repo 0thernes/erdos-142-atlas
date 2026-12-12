@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this preprint and identify the exact code revision used."
+title: "Prime-length progressions and exact mixed thresholds"
+type: software
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington"
+version: 1.0.0
+license:
+  - Apache-2.0
+  - MIT
+keywords:
+  - additive combinatorics
+  - mixed van der Waerden numbers
+  - Lean 4
+  - arithmetic progressions

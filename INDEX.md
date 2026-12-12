@@ -1,5 +1,7 @@
 # Index — Erdős #142 Atlas
 
+[Prime-length transversals](lab/prime_thresholds/Grid.pdf) · [Mixed thresholds](lab/prime_thresholds/Thresholds.pdf) · [Local curvature](lab/local_curvature/Curvature.pdf) · [Reproduction and proof boundaries](lab/prime_thresholds/README.md)
+
 A map of every canonical file, its status, and its role. Prior work is listed separately; it is evidence, not canonical.
 
 ## Front door
