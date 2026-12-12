@@ -3075,6 +3075,15 @@ add("SCSTF2", "gap", "Everything", "The five-term digit construction gives binar
 add("SCSTF3", "blindspot", "Formalization", "For every k ≥ 3, slow variation of the extremal density is equivalent to vanishing excess cell discrepancy at each fixed tested population threshold and complexity.", "lab/scale_stability/Equivalence.lean Stability.slow_iff_stable and Stability.reverse_budget, lab/scale_stability/Bridge.lean Stability.budget", "Prove or refute vanishing for actual extremizers.", "accepted", "proof-checked")
 add("SCSTF4", "concern", "Everything", "For doubling and two half-open chart intervals, the independent-row constant-count test has sharp maximal measure 3/5. Correlated prefix tests alone are outside this upper bound.", "lab/scale_stability/optimal_five.py, lab/scale_stability/checks.txt", "Check necessity for correlated prefixes.", "accepted", "computer-assisted")
 
+add("SP35F1", "gap", "Anything",
+    "At every N ≥ 2L−1 the adjacent additive gap is at least the next maximum at L minus the current maximum at 2L−1. This controls the burst cost in IU-G-017.",
+    "lab/adjacent_persistence/Gap.lean, Adjacent.transfer_short. Opus notes 91 and 26b.",
+    "Sharpen the cost of an occupied boundary interval.", "accepted", "proof-checked")
+add("SP35F2", "problem", "Anything",
+    "For one fixed k from 3 through 4096 the gap between the adjacent maxima diverges through all lengths. Lean checks the deduction with both external estimates explicit.",
+    "lab/adjacent_persistence/Consequence.lean, Adjacent.sp35. Kelley and Meka, arXiv 2302.05537. O’Bryant, arXiv 0811.3057, Corollary 1.",
+    "Identify an explicit adjacent pair with full divergence.", "accepted", "derived")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

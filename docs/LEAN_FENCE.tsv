@@ -628,6 +628,11 @@ lab/adjacent_coefficients/Steps.lean	-	-	no	5	0	0	no	no
 lab/adjacent_coefficients/Stride.lean	-	-	no	3	0	0	no	no
 lab/adjacent_coefficients/Survival.lean	-	-	yes	3	0	0	no	no
 lab/adjacent_coefficients/Upper.lean	-	-	yes	3	0	0	no	no
+lab/adjacent_persistence/Consequence.lean	-	-	no	2	0	0	no	no
+lab/adjacent_persistence/Endpoint.lean	-	-	yes	1	0	0	no	no
+lab/adjacent_persistence/Gap.lean	-	-	no	12	0	0	no	no
+lab/adjacent_persistence/Persistence.lean	-	-	no	5	0	0	no	no
+lab/adjacent_persistence/Selection.lean	-	-	no	9	0	0	no	no
 lab/adjacent_windows/Switch.lean	-	-	no	2	0	0	no	no
 lab/adjacent_windows/Windows.lean	-	-	no	19	0	0	no	no
 lab/angle16/Angle16Cyclic.lean	-	-	no	5	0	0	no	no

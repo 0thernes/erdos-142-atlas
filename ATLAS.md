@@ -383,6 +383,10 @@ Every claimed "solution" must state which target it reaches. A proof of `T-expon
 
 ## 5. The k-flow: the digital staircase
 
+**SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)
+
+**Correction to IU-G-017 in Opus note 26b.** For $N\ge 2L-1$ the buffered construction of SP-06 and subadditivity give $r_{k+1}(N)-r_k(N)\ge r_{k+1}(L)-r_k(2L-1)$. The cost controls every burst of increments over that terminal interval. A finite chain forces an unbounded surplus at a recurrent index. This answers the existential question in note 91, SP-35. See [the earlier ratio windows](lab/adjacent_windows/README.md) and [the Dossier](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/adjacent_persistence).
+
 ### 5.1 O-C1
 
 For every k≥3, `r_k(N) = N exp(−(c_k+o(1))(log N)^{1/⌈log₂ k⌉})`, with `c_k>0`.

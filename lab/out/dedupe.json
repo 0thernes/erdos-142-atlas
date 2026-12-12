@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 878,
-    "merged_claims": 878,
+    "input_claims": 880,
+    "merged_claims": 880,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 857,
+      "in": 859,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 290,
+      "object": 291,
       "construction": 69,
       "asymptotic": 134,
-      "meta": 385
+      "meta": 386
     },
     "reflection_edges": []
   },
@@ -30833,6 +30833,74 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "b3e946e2ad411537b724d6af9c77a3e7c3174a3d7e881d0f32407539c9c26eb8",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "SP35F1",
+      "seat": "Codex",
+      "zone": "Anything",
+      "cls": "gap",
+      "statement": "At every N >= 2L-1 the adjacent additive gap is at least the next maximum at L minus the current maximum at 2L-1. This controls the burst cost in IU-G-017.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/adjacent_persistence/Gap.lean, Adjacent.transfer_short. Opus notes 91 and 26b."
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/adjacent_persistence/Gap.lean, Adjacent.transfer_short. Opus notes 91 and 26b.\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "08adef019cd37675d492db156f0024339d33d6b2af845beed107a2709c0d69b0",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "SP35F2",
+      "seat": "Codex",
+      "zone": "Anything",
+      "cls": "problem",
+      "statement": "For one fixed k from 3 through 4096 the gap between the adjacent maxima diverges through all lengths. Lean checks the deduction with both external estimates explicit.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "derived",
+      "evidence": [
+        "lab/adjacent_persistence/Consequence.lean, Adjacent.sp35. Kelley and Meka, arXiv 2302.05537. O\u2019Bryant, arXiv 0811.3057, Corollary 1."
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/adjacent_persistence/Consequence.lean, Adjacent.sp35. Kelley and Meka, arXiv 2302.05537. O\u2019Bryant, arXiv 0811.3057, Corollary 1.\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "1cd87b5add964886d8e82d379b9cea9894f5e0f5f2e98de55157b79bb8302352",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

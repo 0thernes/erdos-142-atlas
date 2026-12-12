@@ -1,0 +1,48 @@
+Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Exhaustive bit masks at N=18, k=1..8: 2097152 tests.
+r_3(0..18): 0 1 2 2 3 4 4 4 4 5 5 6 6 7 8 8 8 8 8
+r_4(0..18): 0 1 2 3 3 4 5 5 6 7 8 8 8 9 9 10 10 11 11
+r_5(0..18): 0 1 2 3 4 4 5 6 7 8 8 9 10 11 12 12 13 14 15
+r_6(0..18): 0 1 2 3 4 5 5 6 7 8 9 9 10 11 12 13 13 14 15
+r_7(0..18): 0 1 2 3 4 5 6 6 7 8 9 10 11 12 12 13 14 15 16
+r_8(0..18): 0 1 2 3 4 5 6 7 7 8 9 10 11 12 13 13 14 15 16
+Short transfer: 763 triples, 162 positive surpluses, 0 positive for k >= 3.
+Ordinary transfer: 500 triples with k >= 3 and 2L <= N.
+Actual positive-gap selector hypotheses met: 0/900.
+All legal block pairs with total length at most 14: 349853 joins.
+Negative controls: reducing L-1 to L-2 breaks 40 constructed joins.
+Example k=3, L=2, m=2, S=T={0,1}: {0,1,3,4} becomes {0,1,2,3}.
+Synthetic monotone vectors, K=4..8, entries and b in 0..16: 1715793 tests.
+Selector triggered 33065 times, 4698 positive, 4254 positive multistep.
+Synthetic tests concern only the finite affine inequality.
+All finite checks passed. No asymptotic inference from enumeration.
+7959596fff6760a2b265482c6967f138a6e00a7bbb78d36aa6997c6bf8e9fbf4 Gap.lean 9
+7b62836472f61a478177711831ebf1171f9c97448232490cb90d15c497c48c3d Selection.lean 7
+09eee363bfb8c348963b286b229b63470dcc0aca0eb0c3da08253c223044fe45 Persistence.lean 5
+f6edba807310b43de07346e7a917a36283dbe28840ae0878693d312482054ed6 Endpoint.lean 1
+1036a0a183a6f1b668bd5ce337f8e836f6e8c52f051ae0c7f44383b728dd0592 Consequence.lean 2
+'Adjacent.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.length_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.buffered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.transfer_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.recurrent_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.recurrent_gap_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.recurrent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.select_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.surplus_gap' depends on axioms: [propext, Quot.sound]
+'Adjacent.select_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.intervalLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.published_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.sp35' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 24 public theorem declarations in 5 modules
