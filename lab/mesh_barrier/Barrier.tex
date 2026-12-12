@@ -1,32 +1,76 @@
 \documentclass[11pt]{amsart}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,hyperref}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
-\title{A limitation of mesh comparisons for progression-free intervals}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Mesh comparisons for progression-free intervals]{A limitation of mesh comparisons for progression-free intervals}
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington}
-\thanks{ORCID 0009-0006-8168-9648. GitHub \href{https://github.com/0thernes}{0thernes}. AI-assisted research note.}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub \href{https://github.com/0thernes}{0thernes}. AI-assisted research note, unrefereed.}
+\subjclass[2020]{Primary 11B25, 05D05. Secondary 68V15.}
+\keywords{Arithmetic progressions, extremal functions, dilation, formal verification}
 \date{December 12, 2026}
 \begin{document}
+\begin{abstract}
+We ask how far a family of inequalities for the maximal size of a
+three-term-progression-free set can force growth under doubling.
+An increasing continuous profile satisfies subadditivity, ordered
+gluing and a family of cyclic digit lifts, yet its ratio at doubling
+is $6/5$. These comparisons alone therefore cannot establish the
+proposed factor $5/4$, even if imposed at every rational scale.
+We give an elementary proof and describe a Lean verification of the
+rational inequalities. The question for the actual interval maximum
+remains open.
+\end{abstract}
 \maketitle
-Let $r_3(n)$ be the largest cardinality of a subset of $[0,n)\cap\mathbb Z$
-with no nonconstant three-term arithmetic progression. The question in
-\href{https://github.com/0thernes/erdos-142-atlas/issues/7}{Atlas issue 7}
-is whether $4r_3(2n)\ge5r_3(n)$ for every $n\ge1$. We isolate a limitation
-of a class of methods for proving this inequality.
 
+\section{Introduction}
+Let $r_3(n)$ be the largest size of a subset of the integers in $[0,n)$
+containing no triple $a,a+s,a+2s$ with $s>0$. A related question
+to the asymptotic problem of Erd\H os~\cite{erdos} asks whether
+\begin{equation}\label{question}
+4r_3(2n)\ge 5r_3(n)\qquad(n\ge1).
+\end{equation}
+The finite pair $r_3(5)=4$, $r_3(10)=5$ would make this sharp
+\cite{issue}. The set $\{0,1,3,4\}$ gives the first lower bound,
+and the full five-point interval contains a triple. We verify the
+ten-point value below.
+
+One approach is to combine inequalities comparing the extremal
+function at several lengths \cite{growth}. We isolate the information
+retained after dropping endpoint corrections and the requirement
+that the values come from actual extremal sets.
+
+\section{Preliminaries}
+Call a subset $B$ of $\mathbb Z/q\mathbb Z$ admissible if it contains
+no $a,a+s,a+2s$ with $s\ne0$ in that group. A step of order two is
+forbidden even though the endpoints coincide. In particular an
+admissible set avoids antipodal pairs when $q$ is even.
+
+The comparisons we consider are monotonicity and
+\begin{align}
+ P(x+y)&\le P(x)+P(y)\le P(2x+y) && (x\ge y\ge0),\label{glue}\\
+ |B|P(x)&\le P(qx) && (x\ge0,\ q\in\mathbb N,\ q\ge1).\label{lift}
+\end{align}
+In \eqref{lift}, $B$ ranges over the admissible sets modulo $q$.
+For integer lengths the first inequality in \eqref{glue} comes from
+splitting an interval. The second places sets of lengths $x$ and $y$
+on either side of a gap of length $x$. A crossing progression would
+have step at least $x+1$ and would require two points in one block.
+For \eqref{lift} put a copy of a free set in each chosen residue class,
+using points $qa+b$. Reduction modulo $q$ forces the step to be a
+multiple of $q$, reducing the triple to one in a single copy.
+
+\section{Formal proof of the comparison obstruction}
 \begin{theorem}
-There is an increasing continuous $P\colon[0,\infty)\to[0,\infty)$ with
-$P(0)=0$, $P(1)=1$, $P(2)=6/5$, satisfying, whenever $x\ge y\ge0$,
-\[
- P(x+y)\le P(x)+P(y)\le P(2x+y).
-\]
-Also $P(qx)\ge bP(x)$ whenever $b$ is the size of a subset of
-$\mathbb Z/q\mathbb Z$, $q\ge1$, containing no triple $a,a+s,a+2s$
-with $s\ne0$ modulo $q$. This condition includes steps of order two.
+There is a strictly increasing continuous $P\colon[0,\infty)\to[0,\infty)$
+with $P(0)=0$, $P(1)=1$ and $P(2)=6/5$ satisfying
+\eqref{glue} and \eqref{lift}.
 \end{theorem}
-\begin{proof}
-Write $5P(x)=3x+g(x)$, with $g$ periodic of period two. On $[0,2]$ put
+Define the continuous periodic function $g$ of period two on the real line
+by the following rule on $[0,2]$.
 \[
  g(t)=
  \begin{cases}
@@ -35,33 +79,101 @@ Write $5P(x)=3x+g(x)$, with $g$ periodic of period two. On $[0,2]$ put
  3t-1&2/3\le t\le1,\\
  4-2t&1\le t\le2.
  \end{cases}
+ \qquad P(t)=\frac{3t+g(t)}5\quad(t\ge0).
 \]
-The slopes of $5P$ lie between $1$ and $6$, and $0\le g\le2$.
-Subadditivity reduces by periodicity to
-$g((u+v)\bmod 2)\le g(u)+g(v)$ for $0\le u,v<2$.
-For the other inequality it suffices that
-$g(x)+g(y)\le3x+g(2x+y)$, automatic for $3x\ge4$.
-Otherwise $2x+y<4$. In each comparison split the sum argument at
-$2$, subtracting $2$ above that cut, and split each of the three
-arguments at $1/3,2/3,1$. The resulting linear inequalities are checked
-in the accompanying Lean file for every rational pair with arbitrary
-common denominator. Continuity gives the real case.
+The endpoint values agree at every join. We have $0\le g\le2$,
+and its slopes lie between $-2$ and $3$. Thus $5P$ has slopes between
+$1$ and $6$, and $3t/5\le P(t)\le6t/5$ for $t\ge0$.
+The claimed values at $0,1,2$ follow by substitution.
 
-For $q=1$ the claim is immediate. For $q=3$, $b\le2$ and we can use
-$x=y$ in the second comparison. For $q=2,4$, antipodal pairs give
-$2b\le q$. For $q\ge5$ lift the indicator periodically to the integers.
-Each ten consecutive positions hold at most five ones, since every
-three-term progression there has step at most four and $r_3(10)=5$
-(as one can check on all $\binom{10}{6}=210$ six-subsets).
-Summing over $q$ successive starting points gives $10b\le5q$.
-Hence in all the half-density cases $bP(x)\le6bx/5\le3qx/5\le P(qx)$.
+\begin{lemma}
+The function $P$ satisfies \eqref{glue}.
+\end{lemma}
+\begin{proof}
+For subadditivity it suffices by periodicity and symmetry to show
+$g(u+v)\le g(u)+g(v)$ for $0\le v\le u<2$. If $v\le1/3$, the upper
+slope bound gives $g(u+v)-g(u)\le3v=g(v)$. If $u\ge1$, shift $v$
+to the left by $2-u$ and use the lower slope bound. This gives
+$g(u+v)-g(v)\le2(2-u)=g(u)$. In the remaining region both summands
+are at least one.
+
+For the second inequality write $s=2x+y$. We need
+\[
+ g(x)+g(y)\le3x+g(s).
+\]
+For $x\ge4/3$ the left side is at most four. Suppose first that
+$x\le1$. If $s\le1$, use $g(x)\le3x$ and monotonicity of $g$ on
+$[0,1]$ to bound $g(y)$ by $g(s)$. If $1\le s\le2$, the right
+side equals $4-x-2y$. When $x\le2/3$ this is at least two, and both
+summands on the left are at most one. When $x\ge2/3$ we have
+$y\le2-2x\le2/3$. Thus $g(x)+g(y)\le(3x-1)+1=3x$.
+
+If $s\ge2$ and $x\le1$, then $x\ge2/3$. Put $z=s-2\in[0,1]$.
+Since $g(x)=3x-1$, it suffices to check $g(y)-1\le g(z)$.
+For $y\le2/3$ the left side is nonpositive. Otherwise
+$g(y)-1=3y-2\le z\le g(z)$, using $y\le x$.
+
+Finally let $1\le x\le4/3$. For $y\le2/3$ the left side is at most
+three. Otherwise $z=s-2$ lies between $2/3$ and $3x-2\le2$.
+For $z\le1$ we have $g(z)\ge1$. For $z\ge1$ we have
+$g(z)=4-2z\ge8-6x\ge4-3x$. Both bounds give $3x+g(s)\ge4$.
 \end{proof}
 
-The companion \texttt{MeshBarrier.lean} uses $F(d,x)=5dP(x/d)$ for $d>0$.
-It checks the rational comparisons, the half-density lift and the
-modulus-three estimate. The counting reduction and continuity argument
-are given above. These homogeneous inequalities alone cannot imply
-the proposed factor, even on arbitrarily fine rational meshes.
-The profile does not model integer increments, saved endpoints or
-additional structure of extremal sets. The triple case remains open.
+\begin{lemma}
+Every admissible digit set modulo $q\ge2$ other than the case $q=3$
+has $2|B|\le q$.
+\end{lemma}
+\begin{proof}
+Antipodal pairs suffice for even $q$. For $q\ge5$, extend the indicator
+of $B$ periodically to the integers. A three-term progression in any
+ten consecutive positions has step at most four. Its step stays nonzero
+modulo $q$, so every such window contains at most $r_3(10)=5$ ones.
+The accompanying finite enumeration checks the ten-site value directly.
+Its full rule is to examine every
+five- and six-subset of $\{0,\ldots,9\}$, retaining a subset exactly
+when $a+c\ne2b$ for all $a<b<c$ in it. It retains 24 of 252 five-subsets
+and zero of 210 six-subsets. Every larger free set would contain a free
+six-subset. Summing the window bound over $q$ successive starts now
+gives $10|B|\le5q$, since each residue occurs ten times with multiplicity.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Only \eqref{lift} remains. For $q=1$ it is immediate. For $q=3$ an
+admissible set has size at most two, and \eqref{glue} at $x=y$ gives
+$2P(x)\le P(3x)$. In the remaining cases the preceding lemma yields
+$|B|P(x)\le6|B|x/5\le3qx/5\le P(qx)$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The standalone file \texttt{MeshBarrier.lean} imports \texttt{Std}.
+Its namespace \texttt{MeshBarrier} represents a mesh point $x/d$ by
+the natural numbers $x,d$ with $d>0$. The integer expression
+$F(d,x)=5dP(x/d)$ removes denominators. The proof reduces the
+periodic term modulo $2d$, splits at the three internal breakpoints
+and discharges linear arithmetic with \texttt{omega}.
+
+The declarations \texttt{mono}, \texttt{sub} and \texttt{glue}
+give the rational comparisons. The declaration \texttt{misses}
+computes the ratio at one and two and the strict failure of $5/4$.
+The declarations \texttt{lift} and \texttt{liftThree} treat the
+half-density implication and modulus three. The dependency reports
+use only standard logical principles. The cyclic counting lemma
+and the real-variable argument are given here. The standard-library
+Python script \texttt{finite.py} reproduces the ten-site computation.
+All three components are available with the research files \cite{code}.
+
+The comparison example permits nonintegral values and omits saved
+endpoints. Either feature, or further information about genuine
+extremizers, can distinguish $r_3$ from this profile. Equation
+\eqref{question} remains open.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} Erd\H os Problems, \href{https://www.erdosproblems.com/142}{Problem 142}.
+\bibitem{issue} Erd\H os 142 Atlas,
+\href{https://github.com/0thernes/erdos-142-atlas/issues/7}{SP-34, the sharp uniform doubling question}, issue 7, 2026.
+\bibitem{growth} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/1e074cc720567a8f6304b9e83bd6b4cb2272246d/lab/interval_growth}{Uniform growth for progression-free intervals below the golden ratio}, research note, 2026.
+\bibitem{code} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/8ff1ea232a881ef7023f2521a611f3beab8f4993/lab/mesh_barrier}{Mesh comparisons, formal source and verification files}, 2026.
+\end{thebibliography}
 \end{document}
