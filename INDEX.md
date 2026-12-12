@@ -32,7 +32,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Window deficits](lab/period_transfer/README.md) | proof-checked | [Cyclic transfer and two-scale separation](lab/period_transfer/PeriodTransfer.pdf) for finite periodic words. |
 | [Roadmap review, 8–28](lab/roadmap_review/ROADMAP-08-28.md) | verified | 21 scope assessments with 46 pinned Git blobs. |
 | [Cap-set constant 4a, 32 steps](lab/capacity32/README.md) | computer-assisted | [Conditional Λ > 2.22965686417](lab/capacity32/paper.pdf) using Lu’s filling result. Two exact checks and Lean synchronization. |
-| [Behrend depth limit](lab/behrend_depth_limit/README.md) | paper-only | [Sharp norm](lab/behrend_depth_limit/Sharp.lean), [finite search and scope](lab/behrend_depth_limit/joint.pdf), [roadmap items 8–28](lab/behrend_depth_limit/LANES.md) |
+| [Behrend depth limit](lab/behrend_depth_limit/README.md) | paper-only | [Sharp norm](lab/behrend_depth_limit/Sharp.lean), [finite search and scope](lab/behrend_depth_limit/joint.pdf), [roadmap items 8–28](lab/behrend_depth_limit/LANES.md) · [Zenodo 1.0.0](https://doi.org/10.5281/zenodo.25120437) · [All versions](https://doi.org/10.5281/zenodo.25120436) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:5101d9a75e8ce2205771a68d7677f40cbfd284d8/) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | [Fixed-cut enclosure](lab/behrend_depth5/COMPARISON.md) from 0.560302983300 to 0.560302983399, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
 | `VERSION` | 0.23.0 | single version source |
