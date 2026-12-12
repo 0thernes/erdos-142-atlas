@@ -659,7 +659,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
                         "AS": "Astra", "ASPB": "Astra", "ADL": "Astra", "AML": "Astra",
                         "AAR": "Astra", "ASA": "Astra", "APS": "Astra", "GR": "Grok",
                         "MC": "MCode", "MCGA": "MCode", "CDXPL": "Codex",
-                        "SP42F": "Codex", "ND69F": "Codex", "P11F": "Codex",
+                        "SA3A14": "Codex", "SP42F": "Codex", "ND69F": "Codex", "P11F": "Codex",
                     }.get(cid.rstrip("0123456789"), "GLM"),
                     zone=(row.get("zone") or "Meta").strip(),
                     cls=(row.get("class") or "").strip(),

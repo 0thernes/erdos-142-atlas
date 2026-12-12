@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Round-three interval relaxation (11 December 2026).** [Angle 14](lab/sa3-angle14/README.md) raises the lower bound to 952/2475 by two exact enumerations and lowers the upper bound to 7776/20165 by a Lean-checked interval certificate. The proposed 8/21 interval limit is refuted.
+
 - **Attack 18 · Finite exclusions (computer-assisted).** Any progression-free 44-set in [212] must have at most 19 unordered pairs of distinct points at each sum. Any progression-free 65-set in [365] must meet the 64-point ternary seed in at most 51 points. Both existence questions remain open here. [Searches and replay](lab/attack18/README.md) · [Paper](lab/attack18/Attack18.pdf)
 
 - **Interval Lasserre · 11 December 2026.** The [angle 13 certificates](lab/interval_l2_13/README.md) give L₂(H₃(17)) = 8 and identify the optimal face as the simplex on 43 eight-sets. The [paper](lab/interval_l2_13/interval.pdf) proves 384/2687 ≤ lim L₂(H₃(N))/N < 0.27624251. These computer-assisted results leave the exact limit and Erdős #142 open.
