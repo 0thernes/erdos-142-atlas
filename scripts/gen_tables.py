@@ -1089,11 +1089,24 @@ BOUNDS.extend([
     ('IS6B2', 'k=3 and k=4', 'Base-two C < 2.50725', 'dhrstrijker 2026', 'lower', 'Shared operator, exact Python certificate reported separately from the Lean constant', 'reported', 'lab/two_state_audit/comparison.md and roth-cone-tower-diamond 3eafa752, paper/main.tex'),
     ('IS6B3', 'Fixed two-state displacement', '0.580509532383 <= growth <= 0.580509588166', 'Deldor14 2026', 'lower', 'Lower and upper enclosure of one parameter choice', 'reported', 'lab/two_state_audit/comparison.md and Deldor14/open-math-agents 901dc30a, Displacement.md'),
     ('IS6B4', 'Two-state step 57', 'growth >= 0.58050957', '555tery 2026', 'lower', 'Superseded by the published step 61 package, conditional comparison', 'reported', 'lab/two_state_audit/comparison.md and Atlas issue 6'),
-    ('IS6B5', 'Two-state step 61', 'growth >= 0.58050963', '555tery 2026 using Deldor14 geometry', 'lower', '4227201 checks replayed, integer application subject to geometry and transfer', 'computer-assisted', 'lab/behrend_issue6_exact/README.md and 555tery/quandle-orbit-series 091d255a'),
     ('IS6B6', 'Fixed step 61 operator', 'growth >= 0.580509634454', 'Donahue project 2026 using the 555tery witness', 'lower', 'Exact corrected nodal ratios and written interpolation, conditional base-two C < 2.505367173', 'computer-assisted', 'lab/two_state_audit/Enclosure.tex and checks.txt, TwoState.coefficient'),
     ('IS6B7', 'Fixed step 61 operator', 'growth <= 0.580509669844', 'Donahue project 2026 using the 555tery witness', 'upper', 'Same parameters and witness, no upper bound on the integer extremum', 'computer-assisted', 'lab/two_state_audit/Enclosure.tex and checks.txt, TwoState.enclosure'),
     ('ACAP1', 'Affine two-branch recurrence', 'volume rate <= 1151/2000', 'Donahue project 2026', 'upper', 'All finite depths, variable ordinary cuts and admissible terminal reward. Excludes the two-state model.', 'proof-checked', 'lab/affine_ceiling/Ceiling.lean all_rates, feedback_bound and notch_ceiling'),
 ])
+BOUNDS.append((
+    "TSD4C", "k=3, two-state displacement construction",
+    "Reported C_4c < 2.5053671906 at lambda = 58050963/100000000 in base two",
+    "555tery, 10 December 2026, refining Deldor14", "lower",
+    "Lower construction for r_3(N). Independent exact replay of all 4227201 nodes. The continuous interpolation and integer transfer require separate review.",
+    "reported", "Atlas issue 6, comment 7586066305. Pinned source 555tery/quandle-orbit-series 091d255a21a654eb91e83e3b72af43c7ea3cafca. See lab/behrend_issue6_exact/README.md and lab/reflection_transfer/README.md",
+))
+BOUNDS.append((
+    "BDL4", "Homogeneous affine Behrend slice kernels on signed data",
+    "Sharp common weight 5/4 in the equal-low-weight family and joint spectral radius 1/2",
+    "Donahue project, 12 December 2026", "exact",
+    "For n >= 1 the supremum of product norms lies between 2^(-n) and (7/2)*2^(-n). Applies to the specified affine kernels.",
+    "proof-checked", "lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified.",
+))
 
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
@@ -3141,6 +3154,15 @@ add("DWIN", "gap", "Unknown",
     "The finite prime scarcity inequality for an actual subset forces a local positive bend under the explicit product threshold.",
     "lab/scale_windows/Prime.lean; lab/scale_windows/Product.lean; lab/scale_windows/Windows.tex",
     "Test the required curvature decay for the actual extremal function.", "fixed", "proof-checked")
+
+add("TSD4CF", "gap", "Everything",
+    "The two-state witness of 555tery passes all 4227201 exact nodal inequalities without rounding the integration limits. The claimed integer application is reported separately.",
+    "TSD4C, lab/behrend_issue6_exact/independent.py, lab/behrend_issue6_exact/exact.txt, lab/reflection_transfer/README.md",
+    "Review the full continuous inequality and transfer independently.", "fixed", "computer-assisted")
+add("BDL4F", "gap", "Formalization",
+    "The signed integral kernels in the affine slice model have sharp common weight 5/4 and worst product growth rate 1/2.",
+    "BDL4, lab/behrend_signed_radius/SignedRadius.lean, lab/behrend_signed_radius/verification.txt",
+    "Verify the eight model assumptions of the separate depth theorem in Lean.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

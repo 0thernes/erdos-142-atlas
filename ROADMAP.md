@@ -1,6 +1,6 @@
 # Roadmap
 
-*Status refreshed 2026-12-07 (**v0.23.0**). The original v0.1 checklist is kept below as history; each item now carries its live outcome. Live state is in `FINDINGS.tsv` (743 rows), `BOUND_ZOO.csv` (257 rows), `CHANGELOG.md`, and `papers/suite/` (Edition 11.0).*
+**[Atlas v0.25.0](docs/RELEASE_v0.25.0.md) · 12 December 2026.** See the [review of items 8–28](lab/scale_windows/AUDIT.md), [findings](FINDINGS.tsv), [bounds](BOUND_ZOO.csv) and [changelog](CHANGELOG.md) for current evidence. The checklist below records the 7 December 2026 snapshot.
 
 ## Now
 
