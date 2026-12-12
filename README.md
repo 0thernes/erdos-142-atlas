@@ -1,5 +1,24 @@
 # Erdős #142 — The Joint Fixed Point
 
+## Proofs in this release
+
+**[v0.25.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.25.0) · 12 December 2026** · [Atlas](https://0thernes.github.io/erdos-142-atlas/) · [Review of 21 research questions](lab/roadmap_review/ROADMAP-08-28.md)
+
+Erdős #142 asks for the asymptotic size of a largest progression-free set in an interval. It remains open. These unrefereed studies separate an affirmative answer to a finite-group question from the restrictions proved for intervals.
+
+| Research question | Result | Evidence |
+|---|---|---|
+| Can a finite reducible set attain progression-free capacity? | No, for nontrivial finite abelian groups of odd order. The proof addresses [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). | [Paper](lab/strict_cube/Cube.pdf) · [Lean](lab/strict_cube/Rate.lean) |
+| How large a gain can a missing projection give? | In $d=a+b$ coordinates over an odd-order group of size $q>1$, $a≥1$ and $m<q^a$ give $m^3+2^b$ points in triple dimension. | [Supplement](lab/fibre_growth/Fibres.pdf) · [Proof replay](lab/fibre_growth/README.md) |
+| Can nearby cutoffs both be exact? | If $D<E$ are exact at their respective window lengths $2D+1$ and $2E+1$, then $2D<E$. | [Window proof](lab/period_transfer/PeriodTransfer.pdf) · [Lean](lab/fibre_growth/Exact.lean) |
+| Does the conclusion require a periodic input? | One sufficiently dense finite prefix forces an exact periodic witness. The argument applies to a sequence of different finite optimizers. | [Finite proof](lab/finite_windows/Finite.pdf) · [Kernel replay](lab/finite_windows/README.md) |
+
+The papers disclose AI assistance. The formal proofs check the stated mathematical claims. Independent review and priority assessment remain pending.
+
+[Behrend tower comparisons](lab/tower_update/README.md) explain the coefficient conversions, attribution and verification limits in [issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6).
+
+## Research updates
+
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.
@@ -16,7 +35,7 @@
 
 **Interval growth · 12 December 2026 · proof-checked.** For every $k\ge3$, $137r_k(2N)\ge160r_k(N)$. A [second bound](lab/interval_growth/paper.pdf) gives uniform positive relative growth at an explicit dilation just below the golden ratio. [Standalone Lean proof](lab/interval_growth/IntervalGrowth.lean) · [Reproduction](lab/interval_growth/README.md) · [Evidence and remaining work for angles 8–28](lab/interval_growth/ROADMAP-08-28.md). The asymptotic formula remains open.
 
-**Joint defect profiles · 12 December 2026.** On one set containing arbitrarily late power intervals the defect exponents converge for all fixed progression lengths. A separate argument gives one index from 3 to 4096 with persistent ratio decay on neighborhoods whose centers have upper double logarithmic density at least 7/26611. Lean checks the integer reductions. The density conclusion is derived and unrefereed. Erdős #142 remains open. [Paper](lab/power_profiles/Profiles.pdf) · [Proofs and checks](lab/power_profiles/README.md) · [Evidence audit for items 8–28](lab/power_profiles/ROADMAP.md)
+**Joint defect profiles · 12 December 2026.** On one set containing arbitrarily late power intervals the defect exponents converge for all fixed progression lengths. A separate argument gives one index from 3 to 4096 with persistent ratio decay on neighborhoods whose centers have upper double logarithmic density at least 7/26611. Lean checks the integer reductions. The density conclusion is derived and unrefereed. Erdős #142 remains open. [Paper](lab/power_profiles/Profiles.pdf) · [Proofs and checks](lab/power_profiles/README.md) · [Evidence audit for items 8–28](lab/power_profiles/ROADMAP.md) · [Archived source](https://archive.softwareheritage.org/browse/directory/89ea1c9ef569423a1004ad287c924b82eae79126/) · [Least future gap and extended Lean verification](lab/profile_supplement/README.md)
 
 **Arithmetic partitions · 12 December 2026.** A [Lean-checked theorem](lab/partition_law/README.md) bounds how often extremal sets can concentrate on short arithmetic progressions. Each scale can use a different set and partition. The [paper](lab/partition_law/paper.pdf) derives the average bound and explains why individual exceptional lengths remain possible. Erdős #142 remains open.
 
@@ -47,6 +66,8 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 **Adjacent ratios · 11 December 2026.** For one fixed $3\le j\le4096$, the ratio $r_j(n)/r_{j+1}(n)$ tends to zero on a set of upper natural and upper logarithmic density one. The range $3\le j\le64$ uses Raghavan’s preprint. The numerical index and the all-length limit remain open. [Proof and scope](lab/adjacent_windows/README.md) · [Paper](lab/adjacent_windows/paper.pdf) · [Lean](lab/adjacent_windows/Windows.lean)
 
 ## Start here
+
+**12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal k-AP-free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md)
 
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md) · [Verified Dossier DOI and study SWHID](docs/EDGE_TRANSFER_CITATION.md). The numerical asymptotic formula remains open.
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
@@ -111,7 +132,7 @@ With $G_3(N)=\log(N/r_3(N))$, these give the defect-exponent window $1/6\le\limi
 
 **Repository map.** [System design diagrams](docs/SYSTEM_DESIGN.md) (layout, pipeline, claims to evidence, entity model, CI) · [Terminology, notation and LaTeX style](docs/TERMINOLOGY.md) · [Dual checklist audit (Build Standard + Playbook)](docs/CHECKLIST_AUDIT.md) · [Playbook v1.3 43-item scorecard](docs/PLAYBOOK_V13_COMPLIANCE.md) · [Architecture](docs/architecture.md) · [Principles](docs/PRINCIPLES.md) · [Ergonomics](docs/ERGONOMICS.md) · [Lean source index](docs/LEAN_INDEX.md) · [Repository map](docs/REPO_MAP.md) · [Lean coverage of P1](grok-dossier/lean-coverage/COVERAGE.md) · [Claim register](CLAIMS.md) · [Limitations](LIMITATIONS.md)
 
-- **Status:** working atlas, v0.24.3 (Edition 12.0; [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
+- **Status:** working atlas, v0.25.0 (paper series Edition 12.0, [latest tagged release](https://github.com/0thernes/erdos-142-atlas/releases/latest)) · [Submission package (arXiv, Zenodo, Palomar)](docs/SUBMISSION_PACKAGE_V024.md). Erdős #142 remains open. The publications are unrefereed.
 - **Repo:** https://github.com/0thernes/erdos-142-atlas
 - **Owner:** Alex Donahue (0thernes)
 - **Agent:** OpenCode Go — GLM 5.3 Abliterated Max

@@ -2,8 +2,14 @@
 
 ## [Unreleased]
 
+## [0.25.0] — 2026-12-12
+
+Added the [finite prefix criterion](lab/finite_windows/README.md), [projection gains](lab/fibre_growth/README.md), [strict capacity theorem](lab/strict_cube/README.md) and [window deficit estimates](lab/period_transfer/README.md). The release includes a [scope review of angles 8–28](lab/roadmap_review/ROADMAP-08-28.md). The [tower comparison](lab/tower_update/README.md) separates external evidence from the locally replayed arithmetic.
+
 - **Missing fibres and exact cutoffs · 12 December 2026.** [Supplement](lab/fibre_growth/Fibres.pdf) · [Proofs and tests](lab/fibre_growth/README.md). A reducible set of size $m<q^a$ in $d=a+b$ coordinates over an odd-order abelian group of size $q>1$ gives $m^3+2^b$ points in triple dimension for $a≥1$. Lean also verifies strict nonattainment for the enlarged cube and excludes two exact cutoffs in one doubling interval for arbitrary periods. Independent review is pending. Erdős #142 remains open.
 
+
+- Prove three families of [saturation bounds and a finite inverse test](lab/scale_windows/README.md). Distinguish the conditional counting application and audit the evidence for items 8–28.
 
 - **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 

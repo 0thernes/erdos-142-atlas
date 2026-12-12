@@ -1069,6 +1069,56 @@ BOUNDS.append((
 ))
 
 BOUNDS.append((
+    "TWR6B1",
+    "k=3, Behrend reflection-doubling comparison (base 2)",
+    "C = 2.50735 for growth input 0.58002 under the cited hypotheses",
+    "dhrstrijker (2026)",
+    "lower",
+    "External Lean statement for the eventual interval bound. No local dependency replay. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
+    "reported",
+    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
+))
+BOUNDS.append((
+    "TWR6B2",
+    "k=3, Behrend reflection-doubling comparison (base 2)",
+    "C < 2.50725 for growth input 0.580036 under the cited hypotheses",
+    "dhrstrijker (2026)",
+    "lower",
+    "Separate Python certificate in the manuscript. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
+    "reported",
+    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
+))
+BOUNDS.append((
+    "TWR6B3",
+    "k=3, Behrend reflection-doubling comparison (base 2)",
+    "C < 2.50536759 for growth input 0.580509532383 under the cited hypotheses",
+    "Deldor14 (2026)",
+    "lower",
+    "Reported fixed two-state operator. Credits include geometry, reflected successor and height argument. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
+    "reported",
+    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
+))
+BOUNDS.append((
+    "TWR6B4",
+    "k=3, Behrend reflection-doubling comparison (base 2)",
+    "C < 2.50536743 for growth input 0.58050957 under the cited hypotheses",
+    "Danil Pokulevskii (555tery), step 57 (2026)",
+    "lower",
+    "Earlier conditional lower endpoint inside the previous enclosure. The register records a reported source. Local arithmetic covers only coefficient conversion and selected geometry.",
+    "reported",
+    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
+))
+BOUNDS.append((
+    "TWR6B5",
+    "k=3, Behrend reflection-doubling comparison (base 2)",
+    "C < 2.5053671906 for growth input 0.58050963 under the cited hypotheses",
+    "Danil Pokulevskii (555tery), step 61 (2026)",
+    "lower",
+    "Independent replays pass all 4,227,201 nodes. The continuous interpolation and transfer still require review. See lab/behrend_issue6_exact and lab/reflection_transfer.",
+    "reported",
+    "lab/tower_update/README.md, verify.py and results.txt. Atlas issue 6. Priority unverified.",
+))
+BOUNDS.append((
     "RC74B2", "Reducible sets in powers of a finite abelian group of odd order q>1",
     "For d=a+b, a≥1, b≥0, any reducible input of size m<q^a gives a reducible set of size m^3+2^b in dimension 3d",
     "Donahue project, 12 December 2026", "lower",
@@ -3036,6 +3086,14 @@ add("A16F3", "error", "Formalization",
     "lab/lasserre3_agl/l3_exact_certs.json and verify_l3_sos.rs. Exact recomputation in lab/angle16/verify.py and receipt.json.",
     "Use the rational primal lower bound 6.9208495 and retain the distinction between a feasible value and an optimum.", "fixed", "verified")
 
+add("TWR6F1", "gap", "Formalization",
+    "The base-2 coefficient from growth 0.58050963 is below 2.5053671906. Full geometric and spectral verification remains separate.",
+    "TWR6B1 through TWR6B5, issue 6, lab/tower_update/README.md and verify.py. Priority unverified.",
+    "Verify the continuous interpolation error and the conditional finite-depth lattice argument.", "open", "derived")
+add("WD12F3", "gap", "Formalization",
+    "One sufficiently dense finite prefix forces an exact periodic witness. No periodic input or cycle mean theorem is needed.",
+    "WD12F2, lab/finite_windows/Finite.lean prefix_witness, limit_plateau and limit_spacing. Priority unverified.",
+    "Test the sharp size of the boundary loss.", "accepted", "proof-checked")
 add("RC74F2", "gap", "Formalization",
     "A missing projection fibre allows a reducible set of size |S||A|²+|W|. The real rate of the augmented cube is itself strictly below capacity.",
     "RC74B2, lab/fibre_growth/MissingFibre.lean missing_fibre, CubeBounds.lean strict_cube_bounds and verification.txt. Prior art arXiv:2611.40206v1 and arXiv:2606.12194, priority unverified.",
@@ -3136,6 +3194,16 @@ add("TRI142F4", "blindspot", "Everything",
 with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline="") as split_file:
     for split_row in csv.DictReader(split_file, delimiter="\t"):
         add(*(split_row[field] for field in ("id", "class", "zone", "finding", "evidence", "next", "status", "label")))
+
+add("SATWIN", "gap", "Unknown",
+    "All maximal k-AP-free sets in length N have size at least N^(7/12) for k ≥ 20, N^(24/41) for k ≥ 44 and N^(41/70) for k ≥ 92. A recurrence proves the entire family.",
+    "lab/scale_windows/One.lean; lab/scale_windows/Thin.lean; lab/scale_windows/Slots.tex",
+    "Determine the sharp exponents for fixed k.", "fixed", "proof-checked")
+
+add("DWIN", "gap", "Unknown",
+    "The finite prime scarcity inequality for an actual subset forces a local positive bend under the explicit product threshold.",
+    "lab/scale_windows/Prime.lean; lab/scale_windows/Product.lean; lab/scale_windows/Windows.tex",
+    "Test the required curvature decay for the actual extremal function.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

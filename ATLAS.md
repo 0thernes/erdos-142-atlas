@@ -24,6 +24,14 @@ The modulus-five Heisenberg example leads to a problem about affine lines. A 201
 
 **Angle 21 · Five-term progressions in the Heisenberg group · 11 December 2026.** The maximum is **70** in both H₅ and affine three-space over 𝔽₅. The [paper](lab/h5_five/paper.pdf) rules out 54-point line blockers by a plane count and two exhaustive searches. [Code, Lean checks and results](lab/h5_five/README.md) distinguish the computer-assisted upper bound from the kernel-checked witness and incidence arithmetic. This finite result leaves Erdős #142 open.
 
+## Progression saturation and dyadic losses
+
+**12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal k-AP-free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md)
+
+The minimum size under inclusion-maximality and the maximum size answer different questions. At lengths k ≥ 12, 24 and 48 the minimum satisfies N + (q − 1)m ≤ q m^(1/p) with (q,p) equal to (4,7/12), (8,24/41) and (16,41/70), respectively. The [fixed-position proof](lab/scale_windows/Thin.lean) excludes multiples of three during recursion. At k ≥ 14, 30 and 62, [two offsets](lab/scale_windows/Two.lean) suffice at the corresponding exponent. At k ≥ 20, 44 and 92, [one offset](lab/scale_windows/One.lean) removes the constant. These are the first three stages of infinite families.
+
+For the maximum, [the inverse test](lab/scale_windows/Inverse.lean) starts with a subset of an interval and an explicit upper bound on its number of progressions. The [scalar estimates](lab/scale_windows/Curvature.lean) locate a large downward step of the dyadic log loss when a short block loses substantial density. The rate hypothesis for sharp counting is open. The [Lean reports](lab/scale_windows/axioms.txt) cover this separate package.
+
 ## Density across scales · 12 December 2026
 
 **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). [Dossier v2.2.0 DOI](https://doi.org/10.5281/zenodo.25120448) · [Verified archive identifiers](docs/DYADIC_REGULARITY_CITATION.md). An asymptotic formula for Erdős #142 remains open.
@@ -539,9 +547,17 @@ Using $d=r_3(n)$ progression-free block labels and spacing 19 in $[19n]$ gives c
 
 **Proof-checked, 12 December 2026.** For a nontrivial finite abelian group $H$ with injective doubling, let $\rho(H)$ be the supremum of the progression-free rates on its powers. Any non-midpoint reducible set of size $m$ in $H^d$, $d>0$, has $m^{1/d}<\rho(H)$. The reflection construction gives a reducible set of size $m^3+1$ in $H^{3d}$. Some actual progression-free power beats the original rate. The example over $\mathbb F_3$ rules out a universal square improvement. [Paper](lab/strict_cube/Cube.pdf) · [Lean proof and checks](lab/strict_cube/README.md) · [Question, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). No new numerical cap-set record is inferred.
 
+### Where the Behrend comparisons stand
+
+See the [source-by-source comparison for issue 6](lab/tower_update/README.md) and entries TWR6B1 through TWR6B5. Deldor14 supplies the two-state displacement geometry. Danil Pokulevskii reports a parameter refinement with growth at least 0.58050963. The [rational checks](lab/tower_update/results.txt) verify the coefficient conversion to a base-two upper bound of 2.5053671906 for that input. The interval conclusion remains conditional on the spectral and geometric steps.
+
 ### Filling a missing fibre
 
 For an abelian group of odd order $q>1$ let $M(d)$ be the largest size of a reducible set in its $d$th power. When $M(d)<q^a$ and $1≤a≤d$, the [projection theorem](lab/fibre_growth/Fibres.pdf) gives $M(d+2e)≥M(d)M(e)^2+M(d-a)$ for any $e≥1$. In particular, for any reducible input of size $m<q^a$ the [formal construction](lab/fibre_growth/Amplify.lean) gives $m^3+2^{d-a}$ points in triple dimension. The [same supplement](lab/fibre_growth/README.md) proves the strict upper comparison for the augmented cube and verifies the interval plateau and spacing for words of unrelated periods.
+
+### Finite witnesses for exact cutoffs
+
+A [finite proof](lab/finite_windows/Finite.pdf) now passes directly from near-saturation on sufficiently long prefixes to an exact periodic witness. The Lean theorems [limit_plateau and limit_spacing](lab/finite_windows/Finite.lean) allow different words at different lengths.
 
 ### Two-scale restriction on exact interval matches
 

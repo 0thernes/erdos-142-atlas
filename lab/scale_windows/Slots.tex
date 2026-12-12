@@ -1,0 +1,514 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,microtype}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Iterating projection bounds for maximal progression-free sets},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Str}{\mathcal S}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\src}[1]{\texttt{#1}}
+\newcommand{\NN}{\mathbb N_0}
+\title[Projection bounds for progression saturation]{Iterating projection bounds for maximal progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://github.com/0thernes}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub \href{https://github.com/0thernes}{0thernes}. \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/scale_windows}{Proofs and checks}.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 11B30, 05D05}
+\keywords{Arithmetic progression, saturation, sum-difference inequality, Lean 4}
+
+\begin{document}
+\begin{abstract}
+Let $A$ be any inclusion-maximal $k$-term-progression-free subset of
+an interval of $N$ integers, with $m=\abs A$. We prove
+$N+3m\le4m^{12/7}$ for $k\ge12$ and
+$N+7m\le8m^{41/24}$ for $k\ge24$.
+An explicit sequence of lower exponents for $m$ increases from $4/7$
+towards $2-\sqrt2$. Restricting the intermediate positions modulo three
+leads to thresholds $12\cdot 2^n$. For $k\ge14$ we obtain $N+m\le2m^{12/7}$, and for $k\ge20$ we obtain $m\ge N^{7/12}$. The argument realizes a Katz--Tao projection iteration
+using consecutive integer sites, uniformly in the location of the
+missing term. Slicing at a fixed sum of signed steps produces a smaller
+instance with one common missing position. A Cartesian power argument
+eliminates the intermediate constants.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $I_N=\{0,\ldots,N-1\}$. A set is $k$-free if it contains no
+progression $a,a+d,\ldots,a+(k-1)d$ with $d>0$. Let $s_k(N)$ be
+the minimum size of an inclusion-maximal $k$-free subset of $I_N$.
+Every point outside such a set completes a progression on insertion.
+This gives a covering problem with any of $k$ possible missing positions.
+The maximum $r_k(N)$ occurs in Erd\H os problem \#142 \cite{EP}.
+The estimates here concern $s_k(N)$ and leave the asymptotic formula
+for $r_k(N)$ open.
+
+The six-site argument in \cite{P20} gives $s_k(N)\gg N^{4/7}$ for
+$k\ge6$. We give explicit thresholds where the exponent improves.
+Theorem~\ref{thm:main} treats all intermediate positions. Theorem~\ref{thm:thin}
+improves both the thresholds and the constants by restricting positions.
+Define integer sequences by
+\[
+ (L_0,e_0,f_0)=(6,4,7),\qquad
+ (L_{n+1},e_{n+1},f_{n+1})=(2L_n+2,2f_n,4f_n-e_n).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $n,N\ge0$ be integers and $k\ge L_{n+1}$. Every inclusion-maximal
+$k$-free subset $A\subseteq I_N$ with $m=\abs A$ satisfies
+\begin{equation}\label{eq:main}
+  \big(N+(L_n-1)m\big)^{e_{n+1}}\le L_n^{e_{n+1}}m^{f_{n+1}} .
+\end{equation}
+In particular $s_k(N)\ge (N/L_n)^{e_{n+1}/f_{n+1}}$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+Minimum $k$ & $L_n$ & $(e_{n+1},f_{n+1})$ & Lower exponent & Finite inequality \\
+\midrule
+14 & 6 & $(14,24)$ & $7/12$ & $N+5m\le 6m^{12/7}$\\
+30 & 14 & $(48,82)$ & $24/41$ & $N+13m\le 14m^{41/24}$\\
+62 & 30 & $(164,280)$ & $41/70$ & $N+29m\le30m^{70/41}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exponent transformation $\beta\mapsto (4\beta-1)/(2\beta)$,
+for $\beta=f/e$, is that of Katz and Tao \cite[Lemma 3.4 and
+Corollary 3.5]{KT}. Their proof uses generic slopes and their later
+iteration gives stronger general sum-difference estimates. See also
+Tao \cite{Tao} on rational slopes. Our problem prescribes the
+available sites for each missing index. We exhibit a concrete
+realization at consecutive sites with an explicit length cost.
+Saengrungkongka \cite{Saen} treats a related covering problem in which
+the target is an endpoint and coverage is required eventually on the
+half-line. Our finite argument also treats inner positions.
+
+\section{Preliminaries}
+For integers $r\ge1$ put $[r]=\{1,\dots,r\}$. All targets and occupied
+sites are nonnegative integers. The coefficients $a,b$ below may be
+arbitrary integers. For a fixed finite nonempty set $A$ we say that
+$x$ has a \emph{row} of length $K$ at position $h\in[K]$ if
+\[
+ x=a+hb,\qquad a+ib\in A\quad(i\in[K]\setminus\{h\}).
+\]
+A \emph{strip} of radius $L$ at offset $h\in[L]$ instead requires
+\[
+ x=a+hb,\qquad a\in A,\qquad
+ a-ib\in A\ (i\in[L]),\qquad a+ib\in A\ (i\in[L]\setminus\{h\}).
+\]
+Here $b=0$ is permitted. It covers members of $A$ in every class.
+The forbidden progressions in the definition of $k$-freeness have
+positive step throughout.
+
+Let $\R(K,e,f,C)$ mean that, for every $A$, every fixed $h\in[K]$
+and every finite set $X$ of targets with such rows,
+$\abs X^e\le C\abs A^f$. Write $\Str(L,e,f,C)$ for the same assertion
+using strips. All exponents and constants below are positive integers.
+One may use lists with repetitions for $A$, taking list length on the
+right. Replacing the list by its support can only improve the bound.
+
+\begin{lemma}\label{lem:center}
+If $K\ge2L+2$ and $L\ge1$, every position $j\in[K]$ determines a
+single $h\in[L]$ such that all rows at $j$ give strips at $h$.
+Thus $\Str(L,e,f,C)$ implies $\R(K,e,f,C)$.
+\end{lemma}
+\begin{proof}
+Choose the centre $p=L+1$ if $j\le2L+1$ and $j\ne L+1$. Use $p=L+2$
+if $j=L+1$, and $p=j-L$ otherwise. Then $[p-L,p+L]\subseteq[1,K]$
+and $1\le\abs{j-p}\le L$. Take the value at $p$ as pivot and orient
+the strip so that $j$ has positive offset $h=\abs{j-p}$.
+\end{proof}
+
+\section{Formal proof of the projection estimates}
+
+\begin{lemma}[Six sites, after \cite{P20}]\label{lem:base}
+The assertion $\R(6,4,7,2^9)$ holds.
+\end{lemma}
+\begin{proof}
+We give the counting argument with a slightly better constant.
+Reflect so that the missing position is $j=1,2$ or $3$.
+Select one row per target. Relative to the pivot at $p$, write
+$X_i=a+ib$. The table gives the target offset $h$ and the occupied
+offsets $t,s,u,w$ used in the proof.
+\[
+\begin{array}{cc|r|rrrr|r}
+ j&p&h&t&s&u&w&\lambda\\\hline
+ 1&2&-1&1&3&2&1&-1/3\\
+ 2&1& 1&2&3&4&2& 1/3\\
+ 3&1& 2&1&3&5&4& 8/3
+\end{array}
+\]
+Put $m=\abs A$, $g=\abs X$. The set $V$ of ordered pairs of selected
+rows sharing a pivot has size $v\ge g^2/m$ by Cauchy--Schwarz.
+Write the second row of a pair as $Y_i=a+ic$. Now take two elements
+of $V$, the second denoted by tildes, with shared key
+$(X_u,Y_u)=(\widetilde X_u,\widetilde Y_u)$.
+There are at least $v^2/m^2$ choices, again by Cauchy--Schwarz.
+
+We show that $X_t,Y_s,\widetilde Y_w$ determine all four rows.
+Compare two choices with equal data. Denote changes of $a,\widetilde a$
+by $r,z$. Changes of $b,c,\widetilde c$ equal $-r/t,-r/s,-z/w$.
+The two key equations give
+\[
+ (1-u/w)z=(1-u/s)r,\qquad
+ \Delta\widetilde X_h=(1-h/u)z+(h/u)(1-u/t)r.
+\]
+The table gives $z=\lambda r$ and the last expression vanishes in
+every case. Thus the target $\widetilde X_h$ fixes its selected row.
+The datum $\widetilde Y_w$ now fixes the other tilded row.
+Then $X_t,X_u$ recover $a,b$ as $t\ne u$, and $Y_s$ recovers $c$.
+Consequently $v^2/m^2\le m^3$ and $g^4\le m^7$.
+The formal counting proof trims low-degree fibres twice, losing a
+factor of eight at each step and giving $g^4\le8^3m^7$.
+\end{proof}
+
+\begin{proposition}\label{prop:lift}
+For $L\ge2$ and $1\le e\le f$ the following implication holds.
+\[
+ \R(L,e,f,C)\quad\Longrightarrow\quad
+ \Str(L,2f,4f-e,8^f L^f C).
+\]
+\end{proposition}
+\begin{proof}
+Fix $h\in[L]$ and choose a strip $(a_x,b_x)$ for each of $g>0$
+distinct targets $x$. Write $m=\abs A$. Let $V$ consist of ordered
+pairs $(x,y)$ with the same pivot $a_x=a_y=a$. Write $v=\abs V$.
+Cauchy--Schwarz gives $v\ge g^2/m$, and we need only
+$g^2\le 8mv$. The weaker version follows by retaining pivots
+with at least $g/(4m)$ occurrences, which keeps at least $g/2$ rows.
+The formal proof uses such a restriction. The rest works for any
+subfamily of pairs meeting this lower bound.
+
+Partition $V$ by $d=b_x+b_y$. Partition the $Lm^2$ triples
+$(i,u,v')\in[L]\times A\times A$ by the integer
+$\lfloor(u-v')/i\rfloor$. For each $d$, let $w_d$ be the number
+of pairs and $t_d$ the number of triples in the corresponding parts.
+Some $d$ has $w=w_d>0$, $t=t_d$ and
+\begin{equation}\label{eq:average}
+ vt\le Lm^2w .
+\end{equation}
+Indeed, summing strict reverse inequalities over the occupied parts
+would require more than $Lm^2$ triples. Retain this part only.
+
+In this part $x$ determines $y$. The chosen strip of $x$ fixes $a,b_x$,
+so $b_y=d-b_x$ and $y=a+hb_y$. Furthermore
+\[
+ x-hd=a-hb_y\in A .
+\]
+Translation is injective, giving $w\le m$. Write $B$ for the list of
+all first data values $u$ in the retained triples. For each retained
+pair and every $i\in[L]\setminus\{h\}$ the triple
+\[
+ (i,a+ib_x,a-ib_y)
+\]
+has quotient exactly $d$. Hence $B$ supplies a row of length $L$
+at the common position $h$ for each of the $w$ distinct targets $x$.
+At least one such $i$ exists, so $B$ is nonempty. The row hypothesis
+gives $w^e\le C t^f$ even when some entries of $B$ coincide.
+Multiplying by $v^f$ and applying \eqref{eq:average} yields
+\[
+ v^f w^e\le C (vt)^f\le C L^f m^{2f} w^f.
+\]
+Since $w>0$, $w\le m$ and $e\le f$, this gives
+$v^f\le C L^f m^{3f-e}$. Finally
+$g^{2f}\le(8m)^f v^f\le 8^f L^f C m^{4f-e}$.
+\end{proof}
+
+\begin{lemma}[Cartesian powers]\label{lem:tensor}
+The assertion $\Str(L,e,f,C)$ implies $\Str(L,e,f,1)$.
+\end{lemma}
+\begin{proof}
+Fix $A,X,h$ and an integer $M\ge2$ larger than every element of
+$A\cup X$. Encode $d$-tuples by the integer
+$\sum_{i=0}^{d-1} M^i z_i$. This is injective on both $A^d$ and $X^d$.
+Encode pivots and signed steps using the same sum. By linearity, the
+encoded targets have strips at the same $h$ over the encoded occupied
+set. No digit argument for the signed steps is required. It follows
+that $(\abs X^e)^d\le C(\abs A^f)^d$ for every $d\ge1$.
+Taking $d$-th roots and letting $d$ grow proves the claim. Equivalently,
+if $q=\abs A^f\ge1$ then $(q+1)^d\ge q^d+dq^{d-1}$, so taking
+$d>Cq$ precludes $\abs X^e\ge q+1$.
+\end{proof}
+
+\section{From rows to saturation}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $C_0=2^9$ and $C_{n+1}=8^{f_n}L_n^{f_n}C_n$.
+Lemma~\ref{lem:base}, Proposition~\ref{prop:lift} and
+Lemma~\ref{lem:center} recursively give $\R(L_n,e_n,f_n,C_n)$
+for every $n$. The inequalities $1\le e_n\le f_n$ follow by induction.
+The same lift and Lemma~\ref{lem:tensor} give
+$\Str(L_n,e_{n+1},f_{n+1},1)$.
+
+If $N=0$ the claim is immediate. Otherwise $m>0$ by maximality.
+For each $x\in I_N\setminus A$, choose a progression created by
+inserting $x$. It has $x$ at exactly one position since the step
+is positive and $A$ is $k$-free. By Lemma~\ref{lem:center} this
+supplies a strip at one of $L_n$ offsets. Assign each such $x$ to
+one offset. Some offset has at least $(N-m)/L_n$ assigned targets.
+Include all $m$ members using constant strips at this same offset.
+The strip estimate gives
+\[
+ \big(m+(N-m)/L_n\big)^{e_{n+1}}\le m^{f_{n+1}},
+\]
+which proves \eqref{eq:main}.
+\end{proof}
+
+\begin{corollary}\label{cor:lim}
+The thresholds equal $L_n=8\cdot2^n-2$, and the exponents
+$\rho_n=e_n/f_n$ increase strictly to $2-\sqrt2$.
+For each $\varepsilon>0$ some $K_\varepsilon$ and $c_\varepsilon>0$
+satisfy $s_k(N)\ge c_\varepsilon N^{2-\sqrt2-\varepsilon}$ for all
+$k\ge K_\varepsilon$ and $N\ge1$.
+\end{corollary}
+\begin{proof}
+The length recurrence gives the first assertion. The determinant
+$e_{n+1}f_n-e_nf_{n+1}$ doubles from $2$, by the recurrence on the
+exponents. Therefore $\rho_n$ is increasing and bounded by $1$.
+Its limit solves $\rho=2/(4-\rho)$ and must be the smaller root.
+Choose one fixed stage with $\rho_{n+1}>2-\sqrt2-\varepsilon$ and
+apply Theorem~\ref{thm:main} with $c_\varepsilon=L_n^{-\rho_{n+1}}$.
+\end{proof}
+The limit describes this family of lower bounds. It does not identify
+the optimal growth of $s_k$ or give the endpoint exponent at one fixed
+threshold.
+
+\section{A residue restriction for progression saturation}
+We can reduce the required length by using only a subset of the
+intermediate positions. The pairs $(e_n,f_n)$ stay unchanged.
+
+\begin{theorem}\label{thm:thin}
+Let $n\ge0$, $k\ge 12\cdot 2^n$ and $q=4\cdot 2^n$.
+For every $N\ge0$ and every such maximal set $A$ of size $m$,
+\[
+  (N+(q-1)m)^{e_{n+1}}\le q^{e_{n+1}}m^{f_{n+1}}.
+\]
+In particular $s_k(N)\ge(N/q)^{e_{n+1}/f_{n+1}}$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rcrcl@{}}
+\toprule
+Minimum $k$ & Theorem~\ref{thm:main} threshold & $q$ & Exponent & Inequality \\
+\midrule
+12 & 14 & 4 & $7/12$ & $N+3m\le4m^{12/7}$\\
+24 & 30 & 8 & $24/41$ & $N+7m\le8m^{41/24}$\\
+48 & 62 & 16 & $41/70$ & $N+15m\le16m^{70/41}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\subsection{Rows at a single position}
+For this section use $\mathcal R_h(R,e,f)$ to mean that there is a uniform $C\ge1$ such
+that any set of $g$ distinct targets with rows at this same $h$
+satisfies $g^e\le C\abs A^f$. All targets are nonnegative.
+
+\begin{lemma}[Projection at a fixed offset]\label{lem:fixed}
+Assume $R\ge2$, $1\le e\le f$, and $\mathcal R_h(R,e,f)$.
+For $g$ distinct targets with strips of radius $R$ at that offset,
+\[
+ g^{2f}\le \abs A^{4f-e}.
+\]
+\end{lemma}
+\begin{proof}
+The argument of Proposition~\ref{prop:lift} uses the row hypothesis only at $h$.
+For completeness, fix a strip $(a_x,b_x)$ per target, and put
+$m=\abs A$. If $g>0$, the $v$ ordered pairs $(x,y)$ sharing
+$a_x=a_y$ satisfy $g^2\le mv$. Partition them by $d=b_x+b_y$.
+Partition $[R]\times A\times A$ by
+$\lfloor(u-u')/i\rfloor$ for $(i,u,u')$.
+By summing over occupied parts there is some $d$ with $w>0$ pairs
+and $t$ triples such that $vt\le Rm^2w$.
+The first target $x$ determines the second target in that part, and
+$x-hd=a_x-hb_y\in A$, so $w\le m$.
+For every $i\ne h$ in $[R]$, the triple
+$(i,a_x+ib_x,a_x-ib_y)$ belongs to that part.
+Thus the $u$ coordinates supply rows at $h$ for $w$ targets.
+The hypothesis gives $w^e\le Ct^f$ and consequently
+$v^f w^e\le C R^f m^{2f} w^f$. This proves
+$g^{2f}\le C R^f m^{4f-e}$.
+
+Apply this inequality to $D$-fold Cartesian powers of $A$ and of the
+target set, encoded by reading tuples in a base larger than every
+entry in either set. The linear encoding preserves all strip relations
+since the offset is common. Taking $D$-th roots and letting $D$ grow
+removes the constant. For $g=0$ the claim is immediate.
+\end{proof}
+
+\subsection{Formal proof of the residue restriction}
+Let $R_n=6\cdot2^n-1$. We first establish
+\begin{equation}\label{eq:row}
+ \mathcal R_j(R_n,e_n,f_n)\qquad(j\in[R_n],\ 3\nmid j).
+\end{equation}
+At $n=0$ the positions are $1,2,4,5$. Reflection about position
+three reduces them to $1,2$. The first two cases of the six-site
+count in Lemma~\ref{lem:base} only use positions one through five.
+Indeed their pivot positions and occupied relative offsets
+$(p,t,s,u,w)$ are $(2,1,3,2,1)$ and $(1,2,3,4,2)$ respectively.
+This gives $e_0=4$, $f_0=7$. No assertion about the middle
+position on five sites is needed.
+
+For the induction, $R_{n+1}=2R_n+1$. Use the pivot $p=R_n+1$,
+which is a multiple of three. For each fixed $j$ with $3\nmid j$,
+the distance $h=\abs{j-p}$ lies in $[R_n]$ and satisfies $3\nmid h$.
+Orienting each progression towards $j$ therefore supplies strips of
+radius $R_n$ at that same $h$. Apply \eqref{eq:row} at level $n$
+and Lemma~\ref{lem:fixed} to obtain \eqref{eq:row} at $n+1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:thin}]
+Write $R=R_n$, so $k\ge2R+2$. Every absent point creates a positive-step
+progression on insertion and hence a row at some $j\in[k]$.
+For $j\le 2R+2$, take $p=R+1$ if $3\nmid j$ and $p=R+2$ otherwise.
+In the former case $j\le 2R+1$. In the latter $j\ge3$.
+Thus the indices from $p-R$ to $p+R$ lie in $[k]$ and contain $j$.
+For $j>2R+2$, take $p=j-R$. In every case
+$h=\abs{j-p}\in[R]$ and $3\nmid h$.
+
+There are exactly $q=4\cdot 2^n$ available offsets.
+Assign each absent point to one such offset. The largest class
+contains at least $(N-m)/q$ points and can include all $m$ members
+through constant witnesses. For $N>0$ maximality ensures $m>0$.
+Applying \eqref{eq:row} and Lemma~\ref{lem:fixed} to that class gives
+$(m+(N-m)/q)^{e_{n+1}}\le m^{f_{n+1}}$. The empty interval also
+satisfies the stated bound.
+\end{proof}
+
+
+\subsection{Two offsets at the original thresholds}
+
+The residue restriction also improves the multiplicative constant
+for the lengths in the original iteration.
+
+\begin{theorem}\label{thm:two-offsets}
+For $n\ge0$ and $k\ge 8\cdot2^{n+1}-2$, every inclusion-maximal
+$k$-free subset of $I_N$ of size $m$ satisfies
+\[
+ (N+m)^{e_{n+1}}\le 2^{e_{n+1}}m^{f_{n+1}}.
+\]
+In particular $N+m\le 2m^{12/7}$ for $k\ge14$,
+$N+m\le 2m^{41/24}$ for $k\ge30$, and
+$N+m\le 2m^{70/41}$ for $k\ge62$.
+\end{theorem}
+\begin{proof}
+Put $r=2^{n+1}$ and $R=3r-1$. The possible pivots for strips
+of radius $R$ form the integer interval $P=[R+1,k-R]$.
+It contains $k-2R\ge2r$ consecutive indices. The four translates
+\[
+ P-R,\qquad P-r,\qquad P+r,\qquad P+R
+\]
+cover every position in $[1,k]$. Indeed the leftmost interval begins
+at $1$, the rightmost ends at $k$, and the successive translation
+gaps are $2r-1,2r,2r-1$. Both $R$ and $r$ avoid multiples of three,
+since $R\equiv-1\pmod 3$ and $r\equiv(-1)^{n+1}\pmod 3$.
+Hence the fixed-offset strip bound applies to either distance.
+
+For $N>0$, assign each absent point to one of the two distances
+by choosing a containing translate for its position in a blocking
+progression. Reflect whenever the target is left of the pivot.
+The larger class has at least $(N-m)/2$ targets. Adjoin the $m$
+constant witnesses and apply the bound at the common offset to get
+$((N+m)/2)^{e_{n+1}}\le m^{f_{n+1}}$. The case $N=0$ is immediate.
+\end{proof}
+
+
+\subsection{One offset and leading constant one}
+\begin{theorem}\label{thm:one}
+For $n\ge0$ and $k\ge 24\cdot 2^n-4$, every inclusion-maximal
+$k$-free set of size $m$ in $I_N$ satisfies
+\[
+ N^{e_{n+1}}\le m^{f_{n+1}} .
+\]
+The first three bounds are $m\ge N^{7/12}$ at $k\ge20$,
+$m\ge N^{24/41}$ at $k\ge44$ and $m\ge N^{41/70}$ at $k\ge92$.
+\end{theorem}
+\begin{proof}
+Put $R=6\cdot 2^n-1$, so $k\ge4R$. With $P=[R+1,k-R]$ as above,
+the two translates $P-R=[1,k-2R]$ and $P+R=[2R+1,k]$ cover $[1,k]$.
+Consequently every target lies at the same absolute offset $R$
+from an available pivot. Reverse the step when needed.
+Since $3\nmid R$, the fixed-offset bound from Lemma~\ref{lem:fixed}
+and \eqref{eq:row} applies to the entire interval of targets,
+including the constant witnesses in $A$. The empty interval is immediate.
+\end{proof}
+\section{Lean 4 verification architecture}
+The modules use Lean 4.35.0 and the standard library. The inherited
+\src{PathBound.lean} defines \src{SlotBound.Maximal} using a list of
+distinct naturals less than $N$. It encodes exclusion and the insertion
+property separately. The inherited \src{Six.lean} proves
+\src{windowBound} via two degree restrictions. In the namespace
+\src{SlotBound.Lift}, \src{Interface.lean} fixes the common position
+before the quantifier over targets. This order matters in the Cartesian
+construction. The lemma \src{goodSlice} in \src{Slices.lean} proves
+\eqref{eq:average}. The proof \src{stripLift} in \src{Iteration.lean}
+uses natural powers and cancellation by $w^e$ with $w>0$.
+\src{GeneralCover.lean} supplies the six-site reduction, the centre
+choice and the conversion from maximality to strips.
+\src{Recurrence.lean} verifies the integer recurrence, the determinant
+identity and the preliminary inequality
+$N^{e_{n+1}}\le L_n^{e_{n+1}} C_{n+1}m^{f_{n+1}}$.
+\src{Tensor.lean} removes the uniform constant by integer powers,
+using injectivity only on targets. Finally \src{Weight.lean} counts
+the members of $A$ alongside the largest class of outsiders.
+Its theorem \src{weightedTower} verifies \eqref{eq:main} for all $n$,
+including $N=0$. The three examples also have separate Lean statements.
+The real limit argument in Corollary~\ref{cor:lim} is a written deduction.
+
+\par For the residue restriction,
+\src{Fixed.lean} proves the fixed-offset version of the projection
+and Cartesian power arguments using integer inequalities.
+\src{Offset.lean} checks the four base positions and the choice of
+pivot at twelve sites. \src{Twelve.lean} counts targets for a given
+list of admissible offsets and derives the first inequality at length twelve.
+\src{Flexible.lean} supplies the two general pivot rules.
+In \src{Thin.lean}, \src{SlotBound.Lift.thinRows} verifies
+\eqref{eq:row}. The theorem \src{SlotBound.Lift.thinTower} proves
+Theorem~\ref{thm:thin} for every stage, with the equivalent integer
+expressions $6\cdot2^{n+1}$ and $2\cdot2^{n+1}$ for the threshold
+and class count. The offset enumeration is $i+\lfloor(i-1)/2\rfloor$.
+The proof of the displayed integer inequality uses no real limits.
+
+\par In \src{Two.lean}, \src{doubleCover} proves coverage by four
+translates and \src{twoTower} proves Theorem~\ref{thm:two-offsets}.
+\par The final common offset is checked by \src{singleCover} in
+\src{One.lean}. Its \src{oneTower} gives Theorem~\ref{thm:one} at every stage.
+
+\paragraph{Archive.}
+The intrinsic content identifier for \src{Thin.lean} is
+\begin{center}\src{\small swh:1:cnt:ad9f3a5347756f11398f8ebe0b484a7ecf9be7ed}\end{center}
+This identifies source bytes independently of archive availability.
+
+\paragraph{Provenance.}
+OpenAI Codex agents assisted with the search, formalization, checks
+and drafting. This manuscript is unrefereed. No claim of priority
+for the exponent iteration is intended. The accompanying repository
+records source revisions and archival status.
+
+\begin{thebibliography}{9}\small
+\bibitem{EP} T. F. Bloom, \emph{Erd\H os problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{P20} A. S. Donahue, \emph{Power lower bounds for arithmetic progression
+saturation}, Erd\H os \#142 Atlas, item 20 (2026).
+\href{https://github.com/0thernes/erdos-142-atlas/tree/ab59e43cc38cdfc2b77c0c1dcc4d87bd945ab9bd/lab/saturation_powers}{Manuscript and Lean sources}.
+\bibitem{KT} N. H. Katz and T. Tao, \emph{New bounds on Kakeya problems},
+J. Anal. Math. \textbf{87} (2002), 231--263.
+\href{https://arxiv.org/abs/math/0102135}{arXiv:math/0102135}.
+\bibitem{Saen} P. Saengrungkongka, \emph{Sparse $k$-AP covering sets and the
+arithmetic Kakeya conjecture}, preprint (2026).
+\href{https://arxiv.org/abs/2609.02041}{arXiv:2609.02041}.
+\bibitem{Tao} T. Tao, \emph{Sum-difference exponents for boundedly many
+slopes, and rational complexity}, preprint (2025).
+\href{https://arxiv.org/abs/2511.15135}{arXiv:2511.15135}.
+\end{thebibliography}
+\end{document}

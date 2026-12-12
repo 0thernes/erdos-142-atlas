@@ -1,0 +1,10 @@
+Dyadic density losses and maximal progression-free sets in intervals
+Copyright 2026 Alexander Stephen Donahue (0thernes)
+
+Derived in part from the Erdős #142 Atlas.
+Copyright 2026 Alexander S. Donahue (0thernes)
+
+PathBound.lean and Six.lean are from the Atlas saturation_powers
+library. The replay utility adapts the Atlas angle28 workflow. The
+proof files retain their original notices. Lean and Mathlib are
+external build dependencies and are not included.

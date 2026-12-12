@@ -28,6 +28,14 @@ class DossierNumbers(unittest.TestCase):
         cls.page, cls.fragment, _ = build_site.build("dossier")
         cls.text = text_of(cls.page)
 
+    def test_scale_windows_scope(self):
+        self.assertIn("Maximal sets and dyadic density losses", self.text)
+        self.assertIn("N^(7/12)", self.text)
+        self.assertIn("The sharp counting application is conditional", self.text)
+        for item in ("Slots.pdf", "Windows.pdf", "README.md", "AUDIT.md"):
+            self.assertIn("lab/scale_windows/" + item, self.page)
+            self.assertTrue((ROOT / "lab/scale_windows" / item).is_file())
+
     def test_counting_and_p9_evidence_is_in_the_right_section(self):
         studies = {
             'adjacent-coefficients': ('adjacent_coefficients', 'Bulk.pdf', 'README.md', 'verification.json'),

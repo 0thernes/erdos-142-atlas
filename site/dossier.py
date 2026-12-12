@@ -666,6 +666,10 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="cube74">Strict growth for reducible sets</h3>
 <p><b>12 December 2026 · Lean proof.</b> One extra point in three times the dimension suffices. A reducible set of size m yields a reducible set of size m³ + 1. A constant-cost layer then gives a progression-free power of strictly larger rate. This answers the strictness question in <a href="https://arxiv.org/pdf/2611.40206v1#page=26">Elsholtz and Roth, Remark 7.4</a> for odd primes. The interval problem remains open.</p>
 <p><a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/strict_cube/Cube.pdf">Read the proof</a> · <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/lab/strict_cube">Lean and checks</a></p>
+<h3 id="finite12">From finite intervals to a periodic witness</h3>
+<p>One sufficiently dense prefix gives an exact periodic witness. This also proves the plateau and spacing implications for arbitrary sequences of finite optimizers. <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/lab/finite_windows">Proof and kernel replay</a>.</p>
+<h3 id="tower6">Comparing Behrend constants</h3>
+<p>The reported growth 0.58050963 gives a base-two coefficient below 2.5053671906 if the spectral and geometric arguments hold. <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/lab/tower_update">Sources, coefficient checks and limits</a>.</p>
 <h3 id="fibres74">Filling an entire missing fibre</h3>
 <p>If a projection of a reducible set misses a value, a whole reducible set can be inserted above it. For an input of size m in a+b coordinates over a group of odd order q&gt;1, with a positive and m&lt;q<sup>a</sup>, this gives m³+2<sup>b</sup> points in triple dimension. The supplement also verifies both strict rate comparisons and the exact cutoff consequences for unrelated periods in Lean.</p>
 <p><a href="https://github.com/0thernes/erdos-142-atlas/blob/main/lab/fibre_growth/Fibres.pdf">Projection theorem</a> · <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/lab/fibre_growth">Combined proof replay</a></p>
@@ -813,6 +817,15 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     cov_rows = [[esc(k), "%d" % cov.get(k, 0)] for k in order if k in cov]
     cov_rows += [[esc(k), "%d" % v] for k, v in sorted(cov.items()) if k not in order]
     formal = [
+        ["Maximal sets and dyadic density losses",
+         "Every inclusion-maximal progression-free set has size at least N^(7/12) for k ≥ 20. "
+         "The next two thresholds give 24/41 and 41/70. Lean also checks the finite inverse test. "
+         "The sharp counting application is conditional. The maximum-size asymptotic remains open.",
+         "Alexander Stephen Donahue with Codex assistance",
+         src("lab/scale_windows/README.md", "Replay") + " · "
+         + src("lab/scale_windows/Slots.pdf", "Saturation paper") + " · "
+         + src("lab/scale_windows/Windows.pdf", "Inverse paper") + " · "
+         + src("lab/scale_windows/AUDIT.md", "Items 8–28")],
         ["P8 · Doubling losses in the rounded model",
          "Lean proves that the log doubling losses have the full interval [0, log(2)/100] of subsequential limits. "
          "A separate three-scale test characterizes vanishing losses under upper doubling and uniform block growth. "

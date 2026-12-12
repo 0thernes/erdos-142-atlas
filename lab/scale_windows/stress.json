@@ -1,0 +1,11 @@
+{
+  "comparisons": 142800,
+  "overlap": 6717235,
+  "positive": 1159826,
+  "products": 80,
+  "strict_improvements": 286,
+  "subsets": 163835,
+  "tight": 0,
+  "tilings": 1050,
+  "triangular": 990
+}
