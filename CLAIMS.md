@@ -335,6 +335,8 @@ asymptotic formula for it.
 | C32B1 | cap set F_3^n | Lambda > 2.22965686417 conditional on Lu's alphabets and grouped filling | Donahue project, 11 December 2026, building on Lu, LaVerdi and Linge | computer-assisted | lab/capacity32/README.md and verify_walk.py, arXiv:2611.30110v1, LIN4A, priority: unverified |
 | RC74B1 | Non-midpoint reducible sets in finite odd-order abelian groups | M(H,3d) ≥ M(H,d)^3+1 and \|S\|^(1/d) < rho(H) for each reducible S in H^d, \|H\|>1, d≥1 | Donahue project, 12 December 2026 | proof-checked | lab/strict_cube/Rate.lean strict_rate, StrictProduct.lean strict_cube, SharpPlane.lean square_obstruction, arXiv:2611.40206v1 Remark 7.4, priority: unverified |
 | WD12B1 | Cyclic and interval k-AP avoidance, k≥3 | C_k(t)/t ≥ rho-floor(k/2)(r_k(t)-t rho) for periodic D-admissible words of density rho and 1≤t≤2D+1 | Donahue project, 12 December 2026 | proof-checked | lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified |
+| TSD4C | k=3, two-state displacement construction | Reported C_4c < 2.5053671906 at lambda = 58050963/100000000 in base two | 555tery, 10 December 2026, refining Deldor14 | reported | Atlas issue 6, comment 7586066305. Pinned source 555tery/quandle-orbit-series 091d255a21a654eb91e83e3b72af43c7ea3cafca. See lab/behrend_issue6_exact/README.md and lab/reflection_transfer/README.md |
+| BDL4 | Homogeneous affine Behrend slice kernels on signed data | Sharp common weight 5/4 in the equal-low-weight family and joint spectral radius 1/2 | Donahue project, 12 December 2026 | proof-checked | lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified. |
 
 ## Finding register (what is claimed about the problem's shape)
 
@@ -1185,6 +1187,8 @@ asymptotic formula for it.
 | DSC3 | gap | Asymptotics | For every k at least three the one-sided three-scale test at powers of two is equivalent to uniform asymptotic additivity and full doubling. | lab/dyadic_splits/Interval.lean | fixed | proof-checked |
 | SATWIN | gap | Unknown | All maximal k-AP-free sets in length N have size at least N^(7/12) for k >= 20, N^(24/41) for k >= 44 and N^(41/70) for k >= 92. A recurrence proves the entire family. | lab/scale_windows/One.lean; lab/scale_windows/Thin.lean; lab/scale_windows/Slots.tex | fixed | proof-checked |
 | DWIN | gap | Unknown | The finite prime scarcity inequality for an actual subset forces a local positive bend under the explicit product threshold. | lab/scale_windows/Prime.lean; lab/scale_windows/Product.lean; lab/scale_windows/Windows.tex | fixed | proof-checked |
+| TSD4CF | gap | Everything | The two-state witness of 555tery passes all 4227201 exact nodal inequalities without rounding the integration limits. The claimed integer application is reported separately. | TSD4C, lab/behrend_issue6_exact/independent.py, lab/behrend_issue6_exact/exact.txt, lab/reflection_transfer/README.md | fixed | computer-assisted |
+| BDL4F | gap | Formalization | The signed integral kernels in the affine slice model have sharp common weight 5/4 and worst product growth rate 1/2. | BDL4, lab/behrend_signed_radius/SignedRadius.lean, lab/behrend_signed_radius/verification.txt | fixed | proof-checked |
 
 ## House rules
 

@@ -1083,6 +1083,21 @@ BOUNDS.append((
     "proof-checked", "lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified",
 ))
 
+BOUNDS.append((
+    "TSD4C", "k=3, two-state displacement construction",
+    "Reported C_4c < 2.5053671906 at lambda = 58050963/100000000 in base two",
+    "555tery, 10 December 2026, refining Deldor14", "lower",
+    "Lower construction for r_3(N). Independent exact replay of all 4227201 nodes. The continuous interpolation and integer transfer require separate review.",
+    "reported", "Atlas issue 6, comment 7586066305. Pinned source 555tery/quandle-orbit-series 091d255a21a654eb91e83e3b72af43c7ea3cafca. See lab/behrend_issue6_exact/README.md and lab/reflection_transfer/README.md",
+))
+BOUNDS.append((
+    "BDL4", "Homogeneous affine Behrend slice kernels on signed data",
+    "Sharp common weight 5/4 in the equal-low-weight family and joint spectral radius 1/2",
+    "Donahue project, 12 December 2026", "exact",
+    "For n >= 1 the supremum of product norms lies between 2^(-n) and (7/2)*2^(-n). Applies to the specified affine kernels.",
+    "proof-checked", "lab/behrend_signed_radius/SignedRadius.lean signedSharp, productSandwich, jointRadius. See lab/behrend_signed_radius/radius.pdf for the coordinate identification. Priority unverified.",
+))
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -3129,6 +3144,15 @@ add("DWIN", "gap", "Unknown",
     "The finite prime scarcity inequality for an actual subset forces a local positive bend under the explicit product threshold.",
     "lab/scale_windows/Prime.lean; lab/scale_windows/Product.lean; lab/scale_windows/Windows.tex",
     "Test the required curvature decay for the actual extremal function.", "fixed", "proof-checked")
+
+add("TSD4CF", "gap", "Everything",
+    "The two-state witness of 555tery passes all 4227201 exact nodal inequalities without rounding the integration limits. The claimed integer application is reported separately.",
+    "TSD4C, lab/behrend_issue6_exact/independent.py, lab/behrend_issue6_exact/exact.txt, lab/reflection_transfer/README.md",
+    "Review the full continuous inequality and transfer independently.", "fixed", "computer-assisted")
+add("BDL4F", "gap", "Formalization",
+    "The signed integral kernels in the affine slice model have sharp common weight 5/4 and worst product growth rate 1/2.",
+    "BDL4, lab/behrend_signed_radius/SignedRadius.lean, lab/behrend_signed_radius/verification.txt",
+    "Verify the eight model assumptions of the separate depth theorem in Lean.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
