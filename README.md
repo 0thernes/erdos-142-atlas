@@ -1,5 +1,7 @@
 # Erdős #142 — The Joint Fixed Point
 
+**[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
+
 **[Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) · study 1.0.0 · proof-checked.** If the gap between the three-term and four-term maxima stays bounded along a subsequence, one infinite three-free set achieves a lower limit of at least half the running maximum. The [paper](lab/persistent_gap/PersistentGap.pdf) and [Lean proof](lab/persistent_gap/PersistentGap.lean) connect SP-35 and SP-46, prove the shortest universal buffer and give an all-length lower estimate for every $k>4096$. The [combined verification](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) discharges both analytic inputs for the existential result. The triple-versus-four gap and Erdős #142 remain open.
 
 [Prefix and gap guide](PREFIX_AND_GAP.md) · [SP-46 question](https://github.com/0thernes/erdos-142-atlas/issues/8) · [SP-35 formalization](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1)

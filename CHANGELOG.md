@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
+
 - **[Adjacent ratios and infinite prefixes](lab/persistent_gap/README.md) · study version 1.0.0 · 12 December 2026.** The [Lean proof](lab/persistent_gap/PersistentGap.lean) connects SP-35 and SP-46. A bounded adjacent gap along a subsequence forces an infinite progression-free set whose prefix counts are at least half the next maximum minus a fixed constant. The [paper](lab/persistent_gap/PersistentGap.pdf) gives a sharp buffer for arbitrary blocks and an explicit lower estimate for all progression lengths above 4096. The three-versus-four gap and the asymptotic formula remain open.
 
 - **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison. Added [automated numerical replays](.github/workflows/size-and-tower.yml) for the tower and exact cardinality studies.

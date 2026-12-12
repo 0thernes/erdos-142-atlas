@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{15,68,80}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={A two-sided certificate for a reflection-doubling tower}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{A two-state tower}}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\lo}{\lambda_-}
+\newcommand{\hi}{\lambda_+}
+\newcommand{\eps}{\varepsilon}
+\title{\color{ink}\bfseries A two-sided certificate for a\\reflection-doubling tower}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the attainable per-coordinate volume of the specific two-state
+tower of Pokulevskii, based on Deldor14's construction. Two discontinuous
+corrections to a single published grid witness give a bracket of width
+$7.9\cdot10^{-10}$. A separate third-depth comparison makes the upper
+bound uniform in depth. The associated integer construction gives a
+base-two leading coefficient below $2.50536707966$, subject to the
+computer-assisted calculation and the analytic proof below. The upper
+volume estimate applies only to this operator. The asymptotic formula
+in Erd\H{o}s problem 142 remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 47B65, 65G20.
+
+\section{Introduction}
+Write $r_3(N)$ for the maximum size of a subset of $[N]$ containing
+no nonconstant three-term progression. Set
+\[
+ C_{4c}=\limsup_{N\to\infty}\frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}},
+ \qquad B(x)=\sqrt{8\log_2(1/x)}.
+\]
+The coefficient concerns the Behrend lower bound on $r_3$, a subsidiary
+question to \cite{problem}. We use the geometry of \cite{deldor} and
+the parameters, table and transfer of \cite{source}. Their public test
+gives $B(0.58050963)<2.5053671906$. A subsequent refinement
+\cite{reply} reduces the global rounding allowance from 20 to 18.
+Our approach corrects the function itself in both directions.
+
+\begin{theorem}\label{main}
+For the operator below, let $V_1=1/3$ and $V_{d+1}=TV_d$.
+Put $\lo=0.58050965794$ and $\hi=0.58050965873$.
+With an absolute $c_*>0$, for all states $q$ and $d\ge1$,
+\[
+ c_*\lo^{d-1}\le V_d(q)<\hi^d .
+\]
+In particular $\lo\le\sup_{d\ge1}V_d(0)^{1/d}\le\hi$.
+The integer transfer gives $C_{4c}\le B(\lo)<2.50536707966$.
+\end{theorem}
+The corresponding natural-log expression is less than $2.08585491482$.
+No positive lower bound on $C_{4c}$ follows. Changing the displacement
+changes the operator and can invalidate the volume ceiling.
+
+\section{Preliminaries}
+Use $I=[-3/8,5/8]$, $J=[-5/4,3/4]$, $q=(s,t)\in K=I\times J$.
+In the notation of \cite{source} set
+\[
+ a=\tfrac{336557}{500000},\quad k=\tfrac{4679}{16384},\quad
+ r=k+\tfrac1{256},\quad g=a(1/(2k)-2),
+\]
+\[
+ (e,h,c,d_0)=10^{-6}(-1711,1723,916,-26).
+\]
+Define the continuous displacement
+\[
+ v=et+\begin{cases}
+ gs&s\le1/4,\\
+ (g+2a)s-a/2&1/4<s\le k,\\
+ 256(s-k)(ht+cr+d_0)&k<s\le r,\\
+ ht+cs+d_0&s>r .
+ \end{cases}
+\]
+Write $p=(v-gs-et)/(2a)$, $A=v-a/3$, $B_0=A+2a(1/2+\min(0,s))$,
+$D=-2A$ and $E=D-4a\min(1/4,\max(0,s))$. Then
+\[
+ (Tf)(s,t)=\frac1{2a}\int_A^{B_0}f(z,s)\,dz+
+            \frac1{4a}\int_E^D f(z,-2s)\,dz .
+\]
+All five strips cut by $0,1/4,k,r$ have separately affine endpoints.
+Direct substitution at their twelve distinct corners verifies
+$0\le p\le(s-1/4)_+$, $p<1/4$, ordered endpoints in $I$ and child
+coordinates in $J$. The inequalities extend by bilinear interpolation.
+The map on bounded Borel functions preserves order and positive scaling.
+
+\section{Two corrected tests}
+Let $n=32768$, $m=128$. Use the positive integer array of
+\cite{source} on $s_i=-3/8+i/n$ and $t_j=-5/4+2j/m$, interpolated
+bilinearly to give $f$. Take $b=0.58050965$ and $R=Tf-bf$.
+Split the $s$ axis every 64 cells and at the four internal strip cuts.
+This gives 514 bands. Use half-open bands, assigning the rightmost
+endpoint to the last band. Bounds below hold on the closed bands for
+the continuous quantities.
+
+\paragraph{Exact integration.}
+At a node the second coordinates in grid units are $56+i/512$ and
+$128-i/256$. For a row $w$, the primitive at grid position $i+r'/q'$
+multiplied by $2n(q')^2$ equals
+\[
+ (q')^2\sum_{j<i}(w_j+w_{j+1})+2q'r'w_i+(r')^2(w_{i+1}-w_i).
+\]
+Omit the last two terms at a knot. Interpolate between the child rows
+and use a common rational denominator for all four endpoints. Compute
+the minimum and maximum of $R$ in each column, rounding outwards to
+$10^{-5}$. No endpoint is rounded. Nodal extrema suffice for $f$ itself.
+
+\paragraph{From nodes to the whole band.}
+For an endpoint $X$ with weight $w/(4a)$, take $w=-2,2,-1,1$ for
+$A,B_0,E,D$ respectively. Write $u=s$ or $-2s$ as appropriate.
+On a cell, the pure second derivatives of the primitive up to $X$ are
+\[
+ f_s(X,u)X_s^2+2f_t(X,u)X_su',\qquad f_s(X,u)X_t^2.
+\]
+Indeed each child coordinate stays within one interpolation strip,
+since its knot crossings are at integral $i$. The primitive is affine
+in $u$ there. Partitioning at endpoint crossings makes the derivative
+calculation valid piecewise with continuous first derivatives along
+each cell line. A constant endpoint contributes zero in that direction.
+
+Bound $f_s$ by the extrema of adjacent differences times $n$ on every
+cell crossed by the endpoint range, over all child rows. Let these
+extrema be $l_X,H_X$, let $L$ bound $|f_t|$ by adjacent differences
+times $m/2$, and bound $|X_s|,|X_t|$ by $d_X,t_X$ from the corners.
+For $\sigma=\pm1$ let
+\[
+ e_\sigma=\sum_X\frac1{4a}\left[
+ \max(0,\sigma w l_X,\sigma w H_X)
+ \left(\frac{d_X^2}{8n^2}+\frac{t_X^2}{2m^2}\right)
+ +\frac{2|w|L|u'|d_X}{8n^2}\right].
+\]
+Omit the canceling pair $E,D$ on $s\le0$.
+If $F''\le M$, subtracting $Mx^2/2$ proves that its chord exceeds
+$F$ by at most $M$ times the squared interval length divided by eight.
+Applying this successively to both coordinates and both signs yields
+\[
+ \min_{\rm nodes}R-e_+\le R\le\max_{\rm nodes}R+e_-,
+\]
+because bilinear interpolation reproduces $f$. The signs here matter
+when the slope at one endpoint has a fixed sign.
+
+\paragraph{Step functions.}
+Let $u_-,u_+$ be the two columns of signed thousandths in the accompanying
+table. For either function $u$, its primitive $P$ is continuous and
+piecewise linear. To bound $Tu$ it suffices to take extrema of $P$
+at both ends of each endpoint range and all intervening band edges,
+using the sign of the endpoint weight. These bounds remain valid at
+band edges regardless of the values assigned to finitely many jumps.
+The shifts were found by twelve normalized residual updates in
+\texttt{dual.py}. Only their final values enter the proof.
+
+\section{Formal proof of the comparison}
+Each row supplies $m_f\le f\le M_f$, residual bounds $r_-\le R\le r_+$
+and image bounds $t_-\le Tu_-$, $Tu_+\le t_+$, all four latter bounds
+rounded outwards to millionths. The two inequalities checked are
+\begin{align*}
+ (\lo-b)M_f+\lo u_- &\le r_-+t_-,\\
+ r_++t_+ &\le (\hi-b)m_f+\hi u_+ .
+\end{align*}
+Both differences from $b$ are positive. Thus $G=f+u_-$ and $H=f+u_+$
+obey $\lo G\le TG$ and $TH\le\hi H$. Both are bounded above and
+bounded away from zero by the finite table. Induction gives the lower
+bound in Theorem~\ref{main} with $c_*=\inf G/(3\sup G)$.
+
+For the upper bound put $W(z)=1/2+\min(z,1/4)$ and
+$P(z)=(z+z^2-(z-1/4)_+^2)/2$. Then $T1=W$, $P'=W>0$, and $V_3=TW/3$.
+Consequently throughout a band
+\[
+ V_3\le\frac{2(P(\max B_0)-P(\min A))+P(\max D)-P(\min E)}{12a}.
+\]
+The final column rounds this bound up to billionths. All rows give
+$60\cdot10^9 V_3\le H\le11\cdot10^9$. By positivity,
+\[
+ V_{3+j}\le (11/60)\hi^j<\hi^{3+j}\qquad(j\ge0),
+\]
+since $11/60<(58/100)^3$. Also $V_1=1/3$ and $V_2\le1/4$.
+This proves the volume claims, including short depths.
+
+\section{The integer implication}
+We give the details of the transfer from \cite{source} for clarity.
+Use $\T=\rr/\mathbb Z$. The last row is in $(1/6,1/2)$. In each earlier
+row take
+$p<y<\min(3/4+p,1/2+s)$ excluding the seam $1/2+p$.
+Write $M(s,t)=(gs+et,s)$ and $b_0=(a,0)$. Below the seam the remaining
+angular vector $x$ stays unchanged and the next state is
+$Mq+b_0(2y-1/3)$. Above the seam take $\tau-2x$ and
+$-2Mq+b_0(8/3-4y)$, with $\tau$ the half-vector. The angular maps
+preserve Haar measure. Substitution in $y$ gives precisely $T$.
+
+For three states summing to zero the three angular points cannot sum
+to $\tau$. Indeed the first rows have positive sum less than $3/2$,
+hence would sum to $1/2$. All three would take the lower branch and
+pass the obstruction to three states again summing to zero. Three last
+rows have sum strictly between $1/2$ and $3/2$.
+
+Fix depth $d$. Trim the open edges and seam by $\eps>0$ at every
+nonterminal step. The volumes increase to $V_d(0)$ as $\eps\downarrow0$.
+Follow a modular progression $X,Y,Z$ from the common root while the
+rows are real midpoints on common branches. The states are also
+midpoints. By the affine recursion the endpoint state separation is
+at most $C_d$ times the largest preceding row separation.
+At the first exception a negative carry $y_X+y_Z=2y_Y-1$ with
+lower, upper, lower branches gives children summing to $\tau$ and
+states summing to zero, already excluded. In every other negative
+carry either the middle row is lower or an endpoint is upper. Substitution
+of the trimmed bounds gives $2p_Y-p_X-p_Z\ge4\eps$. Lipschitz continuity
+of $p$ forces a separated earlier row. An ordinary midpoint on mixed
+branches has two adjusted rows $y-p$ at least $2\eps$ apart, again
+forcing separation at or before that row. A positive carry gives
+squared-row defect at least $1/2$. Terminal midpoints are ordinary.
+
+Thus some squared-row defect is bounded below by a fixed positive
+constant with earlier defects nonnegative, unless the path is entirely
+ordinary. Weight the squares by $\rho^i$ for sufficiently small
+$\rho>0$ so the later tail cannot cancel this gain. In the ordinary
+case each defect equals half the squared row separation. The preceding
+common multiplier is a signed power of two dividing $K_0=2^d$.
+Hence after multiplying by a finite constant the resulting bounded
+height has defect at least $\sum_i\|K_0(X_i-Z_i)\|_\T^2$ in both cases,
+using the trivial upper bound $d/4$ in exceptional cases.
+
+For a trimmed block of measure $\mu>0$ and height bounded by $H_0$ take
+$j$ copies, $D'=jd$, and a random affine map $n\mapsto n\theta+\alpha$
+into $\T^{D'}$ with independent Haar inputs. Distinct endpoint images
+are independent by surjectivity, since the determinant per coordinate
+is their nonzero index difference. Partition the sum of heights into
+bins of width $\eta=N^{-2/D'}/32$. A monochromatic progression forces
+all endpoint distances at modulus $K_0$ to be at most $\sqrt{2\eta}$.
+Its probability is at most $\mu^j(2\sqrt{2\eta})^{D'}=\mu^j2^{-D'}/N$.
+There are at most $N^2$ progressions. By expectation, deleting a point
+from each and choosing the largest bin yields
+\[
+ r_3(N)\ge\frac{N\mu^j}{2(2+jH_0/\eta)}.
+\]
+Taking $j\sim\sqrt{2\log_2 N/(d\log_2(1/\mu))}$ gives
+$C_{4c}\le B(\mu^{1/d})$. First let $N$ grow, then remove the trim at
+fixed depth, then let $d$ grow. This proves the remaining claim.
+For the strict decimal bounds use $z=(x-1)/(x+1)$ at $x=1/\lo,2$.
+The first 40 terms of $2\sum_{j\ge0}z^{2j+1}/(2j+1)$ miss $\ln x$
+by at most $2z^{81}/(81(1-z^2))$. Rational comparison suffices.
+
+\section{Lean 4 verification architecture}
+\texttt{Certificate.lean} uses Lean 4.35.0 with \texttt{Init}.
+The kernel checks adjacency, coverage and the scaled integer tests
+for all 514 rows. Theorems \texttt{volume} and \texttt{allDepths}
+deduce the iterative bounds from the pointwise enclosures and operator
+laws over an ordered commutative ring. The node integration, derivative
+enclosures, arithmetic logarithm bounds, geometry and probabilistic
+transfer lie outside Lean. Two integer implementations check the
+numerical input. This computer-assisted preprint was developed with
+AI assistance and has not undergone peer review.
+
+\begin{thebibliography}{9}\raggedright\small
+\bibitem{problem} T.~F.~Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+\bibitem{deldor} Deldor14,
+\href{https://github.com/Deldor14/open-math-agents/tree/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window}{Two-state window},
+research notes, revision 901dc30a.
+\bibitem{source} D.~Pokulevskii (555tery),
+\href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{Behrend constant, proof and certificate},
+revision 091d255a, 10 December 2026.
+\bibitem{reply} Deldor14, AI-assisted
+\href{https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7586641111}{comment on the interpolation allowance}, 2026.
+\bibitem{cat} T.~Tao, ed.,
+\href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Optimization constants, 4c}.
+\end{thebibliography}
+\end{document}
