@@ -47,6 +47,12 @@ def atlas_version() -> str:
     return (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
 
+def release_notes_path() -> str:
+    """A working version may precede its dedicated release notes."""
+    notes = f"docs/RELEASE_v{atlas_version()}.md"
+    return notes if (ROOT / notes).is_file() else "CHANGELOG.md"
+
+
 def release_url() -> str:
     return REPO_URL + "/blob/main/VERSION"
 
@@ -1031,7 +1037,7 @@ def build(variant: str = "index"):
                 "current": current_status_html(), "asof": esc(asof),
                 "release": esc(release_url()), "version": esc(atlas_version()),
                 "proofs": esc(file_url("lab/scale_windows/README.md")),
-                "notes": esc(file_url("docs/RELEASE_v%s.md" % atlas_version()))}
+                "notes": esc(file_url(release_notes_path()))}
 
     body = """<div class="page" id="top" lang="en">
 <div class="inner">
