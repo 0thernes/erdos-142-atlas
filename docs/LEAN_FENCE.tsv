@@ -722,6 +722,13 @@ lab/dyadic_splits/Moment.lean	-	-	no	12	0	0	no	no
 lab/dyadic_splits/RampCriterion.lean	-	-	no	19	0	0	no	no
 lab/dyadic_splits/Sampling.lean	-	-	no	6	0	0	no	no
 lab/dyadic_splits/Sharp.lean	-	-	no	5	0	0	no	no
+lab/edge_moments/Alternating.lean	-	-	no	5	0	0	no	no
+lab/edge_moments/ExactOrder.lean	-	-	no	2	0	0	no	no
+lab/edge_moments/MomentBounds.lean	-	-	yes	6	0	0	no	no
+lab/edge_moments/Separation.lean	-	-	no	5	0	0	no	no
+lab/edge_moments/SlackSum.lean	-	-	no	2	0	0	no	no
+lab/edge_moments/SquareRow.lean	-	-	yes	1	0	0	no	no
+lab/edge_moments/Weights.lean	-	-	yes	2	0	0	no	no
 lab/edge_transfer/Collision.lean	-	-	yes	12	0	0	no	no
 lab/edge_transfer/Compose.lean	-	-	yes	1	0	0	no	no
 lab/edge_transfer/Context.lean	-	-	yes	4	0	0	no	no
@@ -936,6 +943,8 @@ lab/triangle_criterion/Count.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Nine.lean	-	-	no	8	0	0	no	no
 lab/triangle_criterion/Rectangle.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Triangle.lean	-	-	no	32	0	0	no	no
+lab/two_sided_tower/Comparison.lean	-	-	yes	2	0	0	no	no
+lab/two_sided_tower/NormGrowth.lean	-	-	yes	5	0	0	no	no
 lab/two_state_audit/TwoState.lean	-	-	yes	4	0	0	no	no
 lab/uniform_doubling/Doubling.lean	-	-	no	29	0	0	no	no
 lab/uniform_prefix/Attain.lean	-	-	no	1	0	0	no	no

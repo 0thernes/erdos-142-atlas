@@ -1,0 +1,34 @@
+name: Exact size and two-state comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/exact_cardinality/**'
+      - 'lab/two_sided_tower/**'
+      - '.github/workflows/size-and-tower.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check both studies and run the signed-moment regression tests
+        run: |
+          (cd lab/exact_cardinality && sha256sum -c SHA256SUMS)
+          (cd lab/two_sided_tower && sha256sum -c SHA256SUMS)
+          python -I -B lab/exact_cardinality/replay.py --python-only
+      - name: Rebuild the witness and verify both sides at all 4227201 nodes
+        working-directory: lab/two_sided_tower
+        run: |
+          g++ -O3 -std=c++17 witness.cpp -o witness
+          ./witness
+          python -I -B enclose.py witness.bin > actual.txt
+          diff -u run.txt actual.txt

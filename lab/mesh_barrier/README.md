@@ -6,7 +6,7 @@ Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORC
 
 A positive increasing comparison profile has P(1) = 1 and P(2) = 6/5. It satisfies subadditivity, ordered gluing P(x)+P(y) ≤ P(2x+y) when x ≥ y and every cyclic lift from digit sets which forbid all nonzero steps, including those of order two. The proposed ratio 5/4 therefore requires more information. The actual integer extremum for triples remains open.
 
-Run the following with Lean 4.35.0 and Python 3.10 or later from this folder. On Windows PowerShell set $env:LEAN_PATH to the current directory before running leanchecker.
+Run the following with Lean 4.35.0 and Python 3.10 or later from this folder. On Windows PowerShell set the LEAN_PATH environment variable to the current directory before running leanchecker.
 
 ~~~sh
 lean -j1 -DwarningAsError=true -o MeshBarrier.olean MeshBarrier.lean

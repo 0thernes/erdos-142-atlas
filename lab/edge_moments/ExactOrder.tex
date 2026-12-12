@@ -1,0 +1,196 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{13536A}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={The exact positivity order of an isolated progression witness},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\lceil k/2\rceil}
+\newcommand{\pp}{\mathcal P^-}
+\setlength{\emergencystretch}{2em}
+
+\title[Exact positivity order]{The exact positivity order of an isolated progression witness}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research. This supplement gives a formal proof of the signed construction
+in \cite[Section 5]{base} and determines exactly when its positivity fails.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 90C22, 11B25. Secondary 13P25, 05D10}
+\keywords{Boolean moment functional, arithmetic progression, sum of squares, Lean 4}
+
+\begin{document}
+\begin{abstract}
+We give a single normalized signed functional on sets avoiding
+$k$-term arithmetic progressions. Every monomial moment belongs to $[0,1]$.
+A localizing inequality for the first $k$ sites fails, although the
+functional is nonnegative on all squares of polynomials of degree
+at most $t+\dd-1$. Raising this degree by one always destroys
+positivity for the same functional. We prove both directions in Lean 4
+for every $k\ge3$ and $t\ge0$ on an explicit range of interval lengths.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+If a Boolean set misses a site of $E=\{0,\ldots,k-1\}$, the linear
+polynomial $\ell_E=k-1-\sum_{i\in E}x_i$ is nonnegative there.
+It remains nonnegative after multiplication by a square. The moment
+relaxation tests squares only up to a chosen order. At what order
+can those tests detect the failure of this localizing inequality?
+A signed measure from \cite{base} permits an exact answer. Its
+positive lower slices offset a negative contribution at the top slice.
+The second half of the argument uses an upper certificate for the
+localizer to obtain the first order where a negative square must occur.
+
+\section{Preliminaries}
+Let $\mathcal F$ consist of the subsets of $[0,N)\cap\mathbb Z$
+containing no $k$-term progression of positive step. On a finite
+set $X$, write $x_i(X)=\mathbf 1_{i\in X}$,
+$x_T=\prod_{i\in T}x_i$, and $\pp(T)=\{U:U\subsetneq T\}$.
+A linear functional supported on $\mathcal F$ annihilates every
+function vanishing there. Write $P_r(L)$ for
+$L(g^2)\ge0$ for every real multilinear polynomial $g$ of degree at
+most $r$. Expanding in the monomials $x_T$ of degree at most $r$
+identifies this condition with positive semidefiniteness of the
+matrix with entries $L(x_{T\cup U})$. Orders are measured before
+squaring.
+
+\begin{theorem}\label{main}
+Let $k\ge3$ and $t,h\ge0$ be integers, $t\le2^h$, and put
+\[
+ m=(3^h-1)/2,\quad
+ u=\begin{cases}\max(2k-1,k+m)& k=3,\\2k-1& k\ge4.\end{cases}
+\]
+For $N\ge u+m+1$ there are $t$ sites $Y$ outside $E$ in the interval
+and a normalized functional $L$ supported on $\mathcal F$ such that
+\[
+ 0\le L(x_T)\le1\quad\text{for all }T,\qquad L(\ell_E x_Y^2)<0,\qquad
+ P_r(L)\ \Longleftrightarrow\ r<t+\dd .
+\]
+The same $Y$ and $L$ work for all nonnegative integers $r$.
+\end{theorem}
+
+\section{Formal proof}
+\begin{proof}
+Choose $Y$ from the translate by $u$ of the integers with $h$
+ternary digits in $\{0,1\}$. This family has size $2^h$.
+A three-term progression within it would have all three last digits
+equal by reduction modulo three. Removing the last digit and iterating
+forces a constant progression. A progression meeting $E$ at least twice
+has step at most $k-1$, too small to cross the gap to $Y$.
+If it meets $E$ once, it leaves at least three terms in $Y$ when
+$k\ge4$. For triples its initial term would be at least $u-m\ge k$.
+Thus the configurations $S\cup U$ for $S\in\pp(E)$ and $U\subseteq Y$
+are admissible.
+
+For a proper subset $V$ of $B$ write $\sigma_B(V)=-(-1)^{|B|-|V|}$.
+Put
+\[
+ A=2+(k-2)2^{k-1},\qquad M=A(A+1)(2^t-1).
+\]
+Define the unnormalized functional by
+\[
+ W(f)=\sum_{S\in\pp(E)}
+ \left[(1+A\sigma_E(S)) f(S\cup Y)
+          + M\sum_{U\in\pp(Y)}f(S\cup U)\right].
+\]
+For every $q$ of degree less than $k$, the alternating difference in
+the $k$ edge coordinates vanishes. Isolating the top term gives
+\begin{equation}\label{eval}
+  \sum_{S\in\pp(E)}\sigma_E(S)q(S)=q(E).
+\end{equation}
+For a monomial $x_T$ on the top slice put $B=T\setminus Y$.
+If $B\subsetneq E$, its alternating contribution in $W$ is $A$
+by \eqref{eval}. Otherwise it vanishes on every proper edge slice.
+The unsigned contribution is between zero and its value at the
+constant one. Hence $W(1)>0$ and all the moments of $L=W/W(1)$
+belong to $[0,1]$. Support gives zero on forbidden monomials.
+
+Only $U=Y$ contributes to $W(\ell_E x_Y^2)$. Each edge bit is one
+on $2^{k-1}$ points of the full cube. Removing the full set deletes
+slack $-1$, leaving total slack $(k-2)2^{k-1}+1$. The signed part
+equals $A\ell_E(E)=-A$ by \eqref{eval}. Consequently
+\[
+ W(\ell_E x_Y^2)=-1 .
+\]
+
+Take $\deg g\le t+\dd-1$ and put
+\[
+ z_S=g(S\cup Y),\qquad v_S=\sum_{U\in\pp(Y)}\sigma_Y(U)g(S\cup U).
+\]
+The alternating difference $p(S)=z_S-v_S$ has degree at most
+$\dd-1$ in $S$. Indeed, taking the difference in a single coordinate
+deletes monomials missing it and removes it from every other monomial.
+The $t$ differences therefore leave $\deg p^2<k$.
+For $s=\sigma_E(S)$, completing the square gives
+\begin{align*}
+ (1+As)z_S^2-As p(S)^2
+ &= (z_S+Asv_S)^2-(A^2+As)v_S^2\\
+ &\ge -M\sum_{U\in\pp(Y)}g(S\cup U)^2 ,
+\end{align*}
+where Cauchy--Schwarz bounds $v_S^2$ by $2^t-1$ times the sum.
+When $t=0$ the empty sum contributes zero. Summing over $S$ and
+applying \eqref{eval} to $p^2$ yields $W(g^2)\ge A p(E)^2\ge0$.
+
+For the converse, the upper certificate of \cite{base} writes
+$\ell_E x_Y^2$ on $\mathcal F$ as a sum of squares of degree at most
+$t+\dd$ before squaring. It uses nonnegative interpolation on
+the consecutive slack values and polynomial factorization.
+If $P_{t+\dd}(L)$ held, linearity and support would give
+$L(\ell_E x_Y^2)\ge0$, contrary to the exact value $-1/W(1)$.
+The same contradiction applies at every larger order.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The proof imports the interval construction and the sharp upper
+certificate from \cite{base}. The following seven modules extend
+that code. All finite sums use real coefficients. The proof takes
+no density theorem as a hypothesis.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.27\linewidth}p{.67\linewidth}@{}}
+\hline
+\texttt{Weights} & Proper subsets, signs, amplitude and $W$.\\
+\texttt{Alternating} & Iterated differences and equation \eqref{eval}.\\
+\texttt{SquareRow} & Completed square and Cauchy--Schwarz estimate.\\
+\texttt{SlackSum} & Exact total of the unsigned slack by a bijection.\\
+\texttt{MomentBounds} & Monomial bounds, support and positive mass.\\
+\texttt{Separation} & Linearity, normalization, positivity and violation.\\
+\texttt{ExactOrder} & Rejection of the upper certificate and Theorem~\ref{main}.\\
+\hline
+\end{tabular}
+\end{center}
+
+The statement \texttt{EdgeTransfer.interval\_exact\_order} uses
+\texttt{Deg} for multilinear degree, \texttt{Allowed} for the actual
+interval family and \texttt{Separator} for the moment conditions.
+The formal positivity predicate quantifies over polynomial squares.
+The matrix interpretation follows by expansion on paper.
+The replay script rebuilds dependencies with Lean 4.35.0 and Mathlib
+and runs the eleven exact examples in \cite{base}. The entry point
+has the following intrinsic source identifier.
+\begin{center}\footnotesize
+\texttt{swh:1:cnt:ae30192a0fc329753373585d660519b2b218d127}
+\end{center}
+
+\paragraph{Scope.}
+The separating inequality distinguishes feasible regions.
+It leaves open whether their optimal cardinality values differ.
+In particular, it does not determine an asymptotic equivalent for
+the size of a largest progression-free set in Erd\H{o}s problem
+142~\cite{ep}.
+
+\begin{thebibliography}{9}
+\bibitem{base} A. S. Donahue,
+\emph{Sharp localizing degrees for progression-free sets},
+Erd\H{o}s 142 Frontier Dossier, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/3ad9c08d2a6f3676fc8ebf000c9dddb6457f17b9/lab/edge_transfer}
+{paper and Lean sources, revision \texttt{3ad9c08}}.
+\bibitem{ep} T. F. Bloom (ed.), \emph{Erd\H{o}s Problems, Problem 142},
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}
