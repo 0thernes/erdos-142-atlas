@@ -4,6 +4,8 @@
 
 - **[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
 
+- [Counting v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) includes two papers, reproducible proof files and a pinned ten-format edition. The [one-point test](lab/entropy_distance/Threshold.lean) improves the deletion factor for triples from 239/250 to 47789/50000. A [comparison of external witnesses](docs/research/REFLECTION_DOUBLING.md) records the scope of the numerical checks and the subsequent interpolation refinements.
+
 - [Dyadic splits v1.0.0](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) · [Dossier v2.5.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.5.0) · [Archived source](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/). The ten-format publication in the study release is pinned to the 0.25.0 research inputs with 845 findings and 304 bounds. The live registers can advance independently.
 
 - [Nine interval bounds](lab/SP34.md) now share a [Lean proof](lab/growth_bridge/README.md) that identifies the underlying extremal functions. CI verifies all three source modules and their combined theorem.
@@ -16,6 +18,10 @@
 - [Triangular weights](lab/triangle_criterion/README.md) give a finite inverse for interval doubling, a summable excess bound and a joint counting criterion. Both studies now have a [continuous replay](.github/workflows/triangle-and-interpolation.yml).
 
 ## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
+
+Added the [finite prefix criterion](lab/finite_windows/README.md), [projection gains](lab/fibre_growth/README.md), [strict capacity theorem](lab/strict_cube/README.md) and [window deficit estimates](lab/period_transfer/README.md). The release includes a [scope review of angles 8–28](lab/roadmap_review/ROADMAP-08-28.md). The [tower comparison](lab/tower_update/README.md) separates external evidence from the locally replayed arithmetic.
+
+- **Missing fibres and exact cutoffs · 12 December 2026.** [Supplement](lab/fibre_growth/Fibres.pdf) · [Proofs and tests](lab/fibre_growth/README.md). A reducible set of size $m<q^a$ in $d=a+b$ coordinates over an odd-order abelian group of size $q>1$ gives $m^3+2^b$ points in triple dimension for $a≥1$. Lean also verifies strict nonattainment for the enlarged cube and excludes two exact cutoffs in one doubling interval for arbitrary periods. Independent review is pending. Erdős #142 remains open.
 
 [Release notes and verification guide](docs/RELEASE_v0.25.0.md) · Erdős #142 remains open.
 
@@ -57,7 +63,7 @@
 
 - **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 
-- **Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) give a factor of 239/250 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
+- **Item 26 · Deleting to a matching, 12 December 2026.** The [paper and Lean proof](lab/entropy_distance/README.md) and [supplement](lab/entropy_distance/threshold.pdf) give a factor of 47789/50000 per necessary deletion for triples. An eight-point example rules out 46/49 per deletion. The earlier packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
 
 - **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
 

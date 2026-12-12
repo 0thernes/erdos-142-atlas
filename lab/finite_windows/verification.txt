@@ -1,0 +1,28 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'PeriodTransfer.core_cyclic' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.transfer' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.rigid' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.separation' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.promote' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.two_scale' depends on axioms: [propext, Quot.sound]
+leanchecker passed PeriodTransfer
+'PeriodTransfer.exact_max' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.maximum_positive' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.exact_plateau' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.exact_spacing' depends on axioms: [propext, Quot.sound]
+leanchecker passed Exact
+'PeriodTransfer.no_run_bound' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.density_run_before' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.density_run' depends on axioms: [propext, Quot.sound]
+leanchecker passed Density
+'PeriodTransfer.saturated_block' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.run_witness' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.saturated_run' depends on axioms: [propext, Quot.sound]
+leanchecker passed Run
+'PeriodTransfer.prefix_witness' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.limit_witness' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.limit_exact' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.periodic_approaches' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.limit_plateau' depends on axioms: [propext, Quot.sound]
+'PeriodTransfer.limit_spacing' depends on axioms: [propext, Quot.sound]
+leanchecker passed Finite
