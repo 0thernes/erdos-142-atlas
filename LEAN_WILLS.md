@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 304 rows
+## bound - 308 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -230,6 +230,10 @@ side by side instead of one being merged away.
 | OC23B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre2SharpN10.lean; lean/LasserreHigherKBarrier.lean; lean/VerifyObstructionChainAxioms.lean; lab/obstruction_chain_engine/receipts/five_kernel_obstruction_chain_receipt.txt; lab/obstruction_chain_engine/verify_obstruction_chain.zig; lab/obstruction_chain_engine/verify_obstruction_chain.rs; doi:10.1137/S1052623400366802; priority: unverified |
 | OC23B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/SliceRankObstruction.lean; lean/palomar_obstruction_chain/; lab/obstruction_chain_engine/receipts/five_kernel_obstruction_chain_receipt.txt; lab/obstruction_chain_engine/verify_obstruction_chain.rs; arXiv:2609.27044v1 (S63); doi:10.4007/annals.2017.185.1.8; priority: unverified |
 | RC74B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/strict_cube/Rate.lean strict_rate, StrictProduct.lean strict_cube, SharpPlane.lean square_obstruction, arXiv:2611.40206v1 Remark 7.4, priority: unverified |
+| RD4C1 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: dhrstrijker/roth-cone-tower-diamond 3eafa75, lean/Statements.lean. docs/research/REFLECTION_COEFFICIENTS.md |
+| RD4C2 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: dhrstrijker/roth-cone-tower-diamond 3eafa75, paper/main.tex. docs/research/REFLECTION_COEFFICIENTS.md |
+| RD4C3 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: Deldor14/open-math-agents 901dc30, two-state-window/Displacement.md. docs/research/REFLECTION_COEFFICIENTS.md |
+| RD4C4 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: 555tery/quandle-orbit-series 091d255, behrend-constant-2505367. docs/research/REFLECTION_COEFFICIENTS.md |
 | STR01 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0, record and title read 2026-12-01); github.com/dhrstrijker/erdos-142-d4-block |
 | STR02 | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: doi:10.5281/zenodo.24664164 (v1.0.0); same volume as STR01 |
 | TL26B1 | lower |  | derived | derived | BOUND_ZOO.csv | re-derive the bound from its cited premises, including the direction of each inequality. Source: lean/TiltedReducibleTower.lean; lean/TiltedTowerCertData.lean; lean/VerifyV022UnifiedAxioms.lean; lean/palomar_tilted_unified/six_kernel_receipt.txt; lab/v022_unified_chain/receipts/six_kernel_v022_receipt.txt; papers/journal/paper12-tilted-towers-and-unified-frontiers/dist/Donahue_2026_tilted_towers_and_unified_frontiers.pdf; arXiv:2611.40206v1; ERB01; priority: unverified |
@@ -495,7 +499,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 843 rows, 406 marked open
+## finding - 846 rows, 406 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -979,13 +983,15 @@ side by side instead of one being merged away.
 | DSC1 | gap | Asymptotics | fixed | proof-checked | FINDINGS.tsv | Test sharpness for the actual interval maxima. |
 | DSC2 | gap | Asymptotics | fixed | proof-checked | FINDINGS.tsv | Optimize the block constants. |
 | DSC3 | gap | Asymptotics | fixed | proof-checked | FINDINGS.tsv | Prove or refute the pointwise test for progression-free maxima. |
+| DWIN | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test the required curvature decay for the actual extremal function. |
 | EC25F1 | gap | Unknown | accepted | derived | FINDINGS.tsv | Determine the limiting lower ratio. D05 remains open. |
 | EC25F2 | gap | Unknown | open | derived | FINDINGS.tsv | Rule out bad intervals near [x/2,x] for large x using progression structure. |
 | EC25F3 | gap | Unknown | accepted | paper-only | FINDINGS.tsv | Control individual exceptional cutoffs. D08 remains open. |
 | ES26F1 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Test whether the correction forces excess at unbounded interval lengths. SP-43 remains open. Priority unverified. |
 | ET16F1 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Separate universal slack certification from differences of optimal cardinality values. |
 | ET16F2 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | An independent asymptotic estimate of T is missing. Erdős #142 remains open. |
-| ET16F3 | gap | Formalization | fixed | computer-assisted | FINDINGS.tsv | The general signed measure argument is on paper. The Lean obstruction uses a different proof. |
+| ET16F3 | gap | Formalization | fixed | computer-assisted | FINDINGS.tsv | The separate Lean proof ET16F4 now covers the general construction. These eleven examples remain computational tests. |
+| ET16F4 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | This separates feasible regions. Whether the optimal cardinalities differ remains open. |
 | EX26F1 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | The comparison concerns induced hosts. SP-43 and the asymptotic formula in problem 142 remain open. Priority unverified. |
 | FPF1 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Determine whether fixed-level Lasserre L_r^+(Z_p) maintains an asymptotic density gap as p grows (Q7 SDP). |
 | FPF2 | gap | Weird | fixed | proof-checked | FINDINGS.tsv | Classify Avoider-Enforcer parity oscillation length for k=5 and test whether k-AP oscillation depth grows with k. |
@@ -1136,6 +1142,7 @@ side by side instead of one being merged away.
 | SA3A14U | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Close the residual width 9704/9981675 without a shape restriction. |
 | SAT20F1 | gap | Opposite | accepted | proof-checked | FINDINGS.tsv | Close the remaining gap to upper constructions. Priority unverified. |
 | SAT20F2 | gap | Opposite | accepted | proof-checked | FINDINGS.tsv | Determine whether the limiting exponents exist. |
+| SATWIN | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Determine the sharp exponents for fixed k. |
 | SCSTF1 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Investigate other alphabets and labels. |
 | SCSTF2 | gap | Everything | open | derived | FINDINGS.tsv | Compare other explicit constants and formalize the optimization. |
 | SP35F1 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Sharpen the cost of an occupied boundary interval. |
@@ -4698,7 +4705,7 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 994 |
 | close | 744 |
-| other | 393 |
+| other | 394 |
 | replay | 378 |
 | resolve | 299 |
 | correct | 282 |
@@ -4708,11 +4715,11 @@ Colliding identifiers: **118**.
 | prove | 94 |
 | reduce | 75 |
 | merge | 73 |
-| determine | 45 |
+| determine | 46 |
+| locate | 39 |
 | add | 36 |
 | decide | 36 |
 | extend | 35 |
-| locate | 35 |
 | fix | 31 |
 | record | 22 |
 | review | 22 |
@@ -4723,7 +4730,7 @@ Colliding identifiers: **118**.
 | state | 15 |
 | run | 13 |
 | search | 13 |
-| test | 12 |
+| test | 13 |
 | cite | 11 |
 | start | 11 |
 | wait | 10 |
@@ -4763,5 +4770,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4449**.
+Total rows with a stated lean will: **4456**.
 

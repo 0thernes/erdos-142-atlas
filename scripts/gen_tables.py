@@ -1083,6 +1083,21 @@ BOUNDS.append((
     "proof-checked", "lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified",
 ))
 
+BOUNDS.extend([
+    ("RD4C1", "k=3", "Behrend base-two coefficient C ≤ 2.50735", "Dylan Strijker 2026", "lower",
+     "Reported Lean statement for sufficiently large N. Distinct from the Python refinement.", "reported",
+     "dhrstrijker/roth-cone-tower-diamond 3eafa75, lean/Statements.lean. docs/research/REFLECTION_COEFFICIENTS.md"),
+    ("RD4C2", "k=3", "Behrend base-two coefficient C < 2.50725", "Dylan Strijker 2026", "lower",
+     "Separate computational refinement in the manuscript.", "reported",
+     "dhrstrijker/roth-cone-tower-diamond 3eafa75, paper/main.tex. docs/research/REFLECTION_COEFFICIENTS.md"),
+    ("RD4C3", "k=3", "Two-state growth λ ≥ 0.580509532383", "Deldor14 2026", "lower",
+     "Reflected successor and two-state height. Log test uses 0.580509532000.", "reported",
+     "Deldor14/open-math-agents 901dc30, two-state-window/Displacement.md. docs/research/REFLECTION_COEFFICIENTS.md"),
+    ("RD4C4", "k=3", "Behrend base-two coefficient C < 2.5053671906 from λ ≥ 0.58050963", "Danil Pokulevskii (555tery) 2026", "lower",
+     "Parameter refinement of Deldor14. Coefficient conversion checked independently. External geometry and spectral proof reported.", "reported",
+     "555tery/quandle-orbit-series 091d255, behrend-constant-2505367. docs/research/REFLECTION_COEFFICIENTS.md"),
+])
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -3068,10 +3083,14 @@ add("ET16F2", "gap", "Formalization",
     "For N ≥ k ≥ 3 and b = r_k(N), the largest test degree T requiring the full cost on a consecutive edge satisfies T + ⌈k/2⌉ ≤ b ≤ T + 3k + ⌊2kb²/(N−k+1)⌋. Lean derives the ratio limit from the density theorem as a hypothesis.",
     "lab/edge_transfer/Frontier.lean and EdgeTransfer.lean. EdgeTransfer.sandwich, cutoff_ratio and replay.txt.",
     "An independent asymptotic estimate of T is missing. Erdős #142 remains open.", "accepted", "proof-checked")
+add("ET16F4", "gap", "Formalization",
+    "On sufficiently long intervals the same normalized signed functional passes every monomial bound and has negative localizer value. Positivity on all degree-r squares holds exactly when r < t + ⌈k/2⌉.",
+    "lab/edge_moments/ExactOrder.lean, EdgeTransfer.interval_exact_order, and lab/edge_moments/replay.txt. The unnormalized violation is −1.",
+    "This separates feasible regions. Whether the optimal cardinalities differ remains open.", "fixed", "proof-checked")
 add("ET16F3", "gap", "Formalization",
     "Eleven finite signed measures have nonnegative monomial moments, pass the lower-order PSD test and give unnormalized localizer value −1.",
     "lab/edge_transfer/verify.py, checks.txt, SHA256SUMS and EdgeTransfer.tex section 5.",
-    "The general signed measure argument is on paper. The Lean obstruction uses a different proof.", "fixed", "computer-assisted")
+    "The separate Lean proof ET16F4 now covers the general construction. These eleven examples remain computational tests.", "fixed", "computer-assisted")
 
 # Current disposition of the historical SP-34 question in E142-G-0601.
 add("UD34F1", "problem", "Anything",
@@ -3121,7 +3140,7 @@ with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline
         add(*(split_row[field] for field in ("id", "class", "zone", "finding", "evidence", "next", "status", "label")))
 
 add("SATWIN", "gap", "Unknown",
-    "All maximal k-AP-free sets in length N have size at least N^(7/12) for k >= 20, N^(24/41) for k >= 44 and N^(41/70) for k >= 92. A recurrence proves the entire family.",
+    "All maximal k-AP-free sets in length N have size at least N^(7/12) for k ≥ 20, N^(24/41) for k ≥ 44 and N^(41/70) for k ≥ 92. A recurrence proves the entire family.",
     "lab/scale_windows/One.lean; lab/scale_windows/Thin.lean; lab/scale_windows/Slots.tex",
     "Determine the sharp exponents for fixed k.", "fixed", "proof-checked")
 

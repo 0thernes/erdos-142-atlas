@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 892,
-    "merged_claims": 892,
+    "input_claims": 893,
+    "merged_claims": 893,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 871,
+      "in": 872,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 297,
       "construction": 70,
       "asymptotic": 138,
-      "meta": 387
+      "meta": 388
     },
     "reflection_edges": []
   },
@@ -30697,6 +30697,40 @@
       "formula_class_guarded": true,
       "stratum": "meta",
       "fingerprint_hash": "32a00cc1994d613b212ad5b782bce9df5964d6239aabeda38403b2a9db7ce43e",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "ET16F4",
+      "seat": "Codex",
+      "zone": "Formalization",
+      "cls": "gap",
+      "statement": "On sufficiently long intervals the same normalized signed functional passes every monomial bound and has negative localizer value. Positivity on all degree-r squares holds exactly when r < t + \u2308k/2\u2309.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/edge_moments/ExactOrder.lean, EdgeTransfer.interval_exact_order, and lab/edge_moments/replay.txt. The unnormalized violation is \u22121."
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/edge_moments/ExactOrder.lean, EdgeTransfer.interval_exact_order, and lab/edge_moments/replay.txt. The unnormalized violation is \u22121.\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "ad28bffa05f92a430b5c377f83a77551903abdd5fc7520ebfff93b373d46820c",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

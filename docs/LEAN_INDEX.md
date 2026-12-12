@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 939 |
+| `.lean` files indexed | 946 |
 | Lake projects | 22 |
-| Files in no Lake project | 331 |
-| `theorem` + `lemma` declarations | 17232 |
+| Files in no Lake project | 338 |
+| `theorem` + `lemma` declarations | 17255 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
-| Files importing Mathlib | 124 |
+| Files importing Mathlib | 127 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 331 | 3533 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 338 | 3556 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -815,6 +815,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/dyadic_splits/RampCriterion.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `lab/dyadic_splits/Sampling.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/dyadic_splits/Sharp.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/edge_moments/Alternating.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/edge_moments/ExactOrder.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/edge_moments/MomentBounds.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
+| `lab/edge_moments/Separation.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/edge_moments/SlackSum.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/edge_moments/SquareRow.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
+| `lab/edge_moments/Weights.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project |
 | `lab/edge_transfer/Collision.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project |
 | `lab/edge_transfer/Compose.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
 | `lab/edge_transfer/Context.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
@@ -1109,7 +1116,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-331 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+338 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1228,6 +1235,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/dyadic_splits/RampCriterion.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
 | `lab/dyadic_splits/Sampling.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/dyadic_splits/Sharp.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_moments/Alternating.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_moments/ExactOrder.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_moments/MomentBounds.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_moments/Separation.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_moments/SlackSum.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/edge_moments/SquareRow.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/edge_moments/Weights.lean` | 2 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/edge_transfer/Collision.lean` | 12 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/edge_transfer/Compose.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/edge_transfer/Context.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
@@ -1458,6 +1472,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 939 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 946 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
