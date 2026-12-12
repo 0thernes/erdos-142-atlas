@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{The shape of the three-term-progression-free triangle\\
+\large Initial log-concavity, upper-tail descent and a finite census}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026 \quad Research note, unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $T(n,k)$ count the $k$-subsets of $[n]$ avoiding nonconstant
+three-term arithmetic progressions. We prove strict log-concavity at
+$k$ when $4n\ge21k^2$ and, for $k\ge2$, strict log-concavity after
+binomial normalization when $n\ge8k^2$. The proof bounds the variance
+of the number of one-point extensions by coupling two resampling chains.
+A separate shadow argument gives a decreasing upper tail and locates
+all modes near half the maximum size outside exceptional sets of
+logarithmic density zero in both lengths and jump ranks. A reconstruction
+from published tables gives unimodality through $n=80$, with precisely
+six negative adjacent minors, each at the penultimate degree.
+Infinitely many failures and all-length unimodality remain open here.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 05A20, 11B25, 05C65, 60J10.
+
+\section{Introduction}
+Write $[n]=\{1,\ldots,n\}$ and let $\mathcal I_j$ consist of those
+$j$-subsets of $[n]$ containing no $a,a+d,a+2d$ with $d>0$.
+Write $t_j=T(n,j)=|\mathcal I_j|$ and $r=r_3(n)=\max\{j:t_j>0\}$.
+Deletion shows that the support is the full interval $0,\ldots,r$.
+The polynomial $\sum_jt_jz^j$ is the independence polynomial of a
+triple system. Its total at $z=1$, its mode and the signs of
+$\Delta_j=t_j^2-t_{j-1}t_{j+1}$ pose different questions.
+This note studies the last two. Erd\H{o}s problem 142 asks for an
+asymptotic formula for the maximum size and remains open.
+
+Negative minors are known from the OEIS triangle and the collaborative
+Atlas computations \cite{oeis,atlas}. A negative minor means the
+successive ratios increase locally. Both ratios may still be below one.
+In particular, even descent at every sufficiently high degree would not
+resolve the infinitude question. We seek regions in which the signs or
+the direction of change can be proved uniformly.
+
+\section{Extension counts and initial log-concavity}
+\begin{theorem}\label{thm:initial}
+For $k\ge1$ with $4n\ge21k^2$ one has $t_k^2>t_{k-1}t_{k+1}$.
+For $k\ge2$ with $n\ge8k^2$ one has
+\[
+ k(n-k)t_k^2>(k+1)(n-k+1)t_{k-1}t_{k+1}.
+\]
+The latter is strict log-concavity of $t_j/\binom nj$ at $j=k$.
+At $k=1$ the normalized entries are equal for $n\ge2$.
+\end{theorem}
+
+\paragraph{Preliminaries.}
+For $A\in\mathcal I_j$ let $P(A)$ be the points outside $A$ that
+may be added while remaining progression-free. Put $M(A)=|P(A)|$.
+An occupied pair forbids at most its two exterior completions and
+its midpoint. Thus
+\[
+ m_j:=n-j-3\binom j2\ \le M(A)\le n-j.
+\]
+In the range of Theorem~\ref{thm:initial} this greedy bound ensures
+existence at every level up to $k+1$. It also gives strict increase
+$t_{j+1}>t_j$ whenever $m_j>j+1$, since
+$(j+1)t_{j+1}=\sum_{A\in\mathcal I_j}M(A)$ and the preceding levels
+are nonempty.
+
+Take $s=k-1$ and a uniform $A\in\mathcal I_s$. Let $B(A)$ count
+ordered pairs of distinct points of $P(A)$ that cannot be added
+together. Put $\mu=\E M$, $V=\Var M$ and $b=\E B$.
+Counting one and two ordered extensions gives
+\begin{equation}\label{eq:mom}
+ \mu=\frac{kt_k}{t_{k-1}},\qquad
+ \frac{k(k+1)t_{k+1}}{t_{k-1}}=\mu^2+V-\mu-b .
+\end{equation}
+Indeed each final set of size $k+1$ allows $k(k+1)$ ordered deletions.
+Consequently ordinary strict log-concavity is equivalent to
+$V<\mu+\mu^2/k+b$, and the normalized version is equivalent to
+$V<\mu-\mu^2/(n-k+1)+b$. For the second inequality it suffices
+that $V<b$.
+
+\begin{lemma}\label{lem:gap}
+For $s\ge1$ put $D_j=1+3(j-1)$ for $j\ge1$, $D_0=0$ and
+$c=(s-1)D_{s-1}/m_{s-1}$. If $m_{s-1}>0$ and $c<1$, then
+\[
+ V\le \frac{sD_s^2}{4(1-c)}.
+\]
+\end{lemma}
+\begin{proof}
+For two sets of size $j$ use the distance $d(A,A')=|A\setminus A'|$.
+The number of points in either pool missing from the other is at
+most $D_jd(A,A')$. Indeed a newly excluded point is newly occupied
+or is forbidden by a pair containing at least one changed element.
+There are at most $(j-1)d(A,A')$ such pairs. This also bounds
+$|M(A)-M(A')|$ without requiring a path of legal exchanges.
+
+From a uniform member of $\mathcal I_s$ delete a uniformly chosen element and then
+choose uniformly from the new pool, allowing the deleted element.
+Conditionally on the retained $(s-1)$-set the old and new completions
+are independent and uniform on that pool. Thus the transition $K$
+is reversible with uniform stationary law. Couple two deletions using
+a bijection fixing the intersection. The expected distance $d'$ after
+deletion equals $(1-1/s)d$. For the additions use a maximal coupling.
+For two uniform pools the mismatch probability is one minus the size
+of their intersection divided by the larger pool size. This is at most
+$D_{s-1}d'/m_{s-1}$ conditional on the deletions. Adding identical
+points preserves the distance, and a mismatch increases it by at most
+one. The expected final distance is therefore at most
+\[
+ (1-1/s)(1+D_{s-1}/m_{s-1})d=(1-(1-c)/s)d.
+\]
+For any function $f$ on this finite space the maximum absolute
+difference quotient of $Kf$ is thus at most $1-(1-c)/s$ times that
+of $f$. Applying this to each nonconstant eigenfunction and expanding
+in an orthonormal eigenbasis gives
+$(1-c)V/s\le\langle M,(1-K)M\rangle$.
+For a one-state space the claim is immediate. The right hand side is
+the expected conditional variance given the retained set, since the
+two completions are conditionally independent. The values on each
+such fiber have range at most $D_s$, so this variance is at most
+$D_s^2/4$ by centering at the midpoint. This is the finite contraction
+argument behind the spectral gap estimate, cf.~\cite{wu}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:initial}]
+At $k=1$ use $1,n,\binom n2$. Otherwise $s\ge1$.
+For $4n\ge21k^2$ we have $m_{s-1}\ge m_s\ge15k^2/4$ and $c\le4/5$.
+Lemma~\ref{lem:gap} gives
+$V\le45k^3/4<225k^3/16\le\mu^2/k$. This proves the first claim.
+
+Now assume $n\ge8k^2$. Then $m_{s-1}\ge13n/16$, $c\le6/13$
+and $V\le(117/28)sk^2$. We first show
+\begin{equation}\label{eq:average}
+ \E[n-M(A)]\le s+\tfrac{15}{8}\binom s2 .
+\end{equation}
+For $s=1$ this is immediate. Otherwise let $\lambda(x,y)$ count
+progressions containing distinct $x,y$, and put $\lambda(x,x)=0$.
+Delete two uniformly sampled distinct elements in order, leaving a
+set $S$ of size $s-2$. Conditionally on $S$, the deleted pair is
+uniform among all ordered valid completions. Put $h=n-|P(S)|$,
+so $0\le h\le3n/16$. There are at least $(n-h)13n/16$ completions
+by choosing the first point then using the greedy bound.
+
+The sum of $\lambda$ over all ordered pairs is
+$6\lfloor(n-1)^2/4\rfloor$, by summing triples over their positive
+differences. Each row sum is at least $n-3$ by counting triples
+having its index as an endpoint. Deleting $h$ rows and the same
+columns leaves total at most
+\[
+ 3(n-1)^2/2-2h(n-3)+3h(h-1)
+ \le 3n^2/2-2nh+3h^2
+ \le \tfrac{15}{8}(n-h)13n/16.
+\]
+The correction for double subtraction uses $\lambda\le3$.
+The last inequality follows by convexity in $h/n$ and evaluation at
+$0$ and $3/16$. Valid completions use only the remaining square, so
+the expected codegree of the sampled pair is at most $15/8$.
+Every missing point is occupied or forbidden by a pair of $A$.
+Summing the codegrees in expectation proves \eqref{eq:average}.
+
+For each $a\in A$ there are at least
+$\lfloor(a-1)/2\rfloor+\lfloor(n-a)/2\rfloor\ge(n-3)/2$
+triples having $a$ as an endpoint. Order the other two points in both
+ways. For fixed endpoint $a$ any other excluded point can only be
+the middle or the opposite endpoint, losing at most four ordered
+pairs. There are $n-M(A)$ excluded points. A surviving
+ordered pair $(x,y)$ is counted twice only if the two distinct points
+$2x-y$ and $2y-x$ are both in $A$. The map $(x,y)\mapsto(2x-y,2y-x)$
+is injective (its determinant is three), so at most $s(s-1)$ such
+duplicates must be subtracted. Hence
+\[
+ b\ge s\big(n-3-4\E[n-M(A)]\big)-s(s-1)
+ >\tfrac{17}{4}sk^2,
+\]
+using \eqref{eq:average}, $s=k-1$ and $k\ge2$. Thus $V<b$. Equation~\eqref{eq:mom} proves
+the strict normalized inequality.
+\end{proof}
+
+\input{tail}
+\input{census}
+\end{document}

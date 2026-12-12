@@ -1,0 +1,322 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathcal E}
+\setlength{\emergencystretch}{2em}
+\title{The third Sherali--Adams round for three-term progressions on intervals}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{11 December 2026 \quad$\cdot$\quad Research note, unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the linear relaxation obtained by multiplying each three-term
+progression inequality by at most three literals. A rational moment
+construction gives a lower bound of $952/2475$ for its normalized
+value on every interval. In particular the proposed limit $8/21$,
+motivated by small cyclic examples, is false. A local dual gives an
+asymptotic upper bound of $7776/20165$. We give the finite reduction
+for the computer-assisted lower certificate and a Lean proof of the
+upper estimate using the Atlas interval theorem. The exact relaxation
+limit and the asymptotic formula for the integer extremal function in
+Erd\H{o}s Problem~\#142 both remain open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 90C10, 90C05, 11B25, 05D05.
+
+\section{Introduction and conventions}
+Let $H_3(N)$ have vertices $[N]=\{0,\dots,N-1\}$ and edges
+$E=\{u,u+d,u+2d\}$ with $d>0$. Work in the Boolean polynomial
+ring $x_i^2=x_i$. A linear functional $\E$ on squarefree monomials
+of degree at most four is specified by $y(S)=\E\prod_{i\in S}x_i$.
+Write $P_{I,J}=\prod_{i\in I}x_i\prod_{j\in J}(1-x_j)$ for disjoint
+sets $I,J$. Our round convention follows the Atlas~\cite{atlas} in the
+Sherali--Adams hierarchy~\cite{sa}. Require $y(\varnothing)=1$ and
+\begin{align}
+ \E P_{I,J}&\ge0 &&(|I|+|J|\le4),\label{atom}\\
+ \E\big[P_{I,J}(2-\textstyle\sum_{e\in E}x_e)\big]&\ge0
+ &&(|I|+|J|\le3).\label{lift}
+\end{align}
+The edge may meet either conditioning set. Maximize $\sum_i y(\{i\})$
+and denote the optimum by $A_N$. Local atom inequalities alone
+would miss some of the constraints in \eqref{lift}.
+
+\begin{theorem}\label{main}
+For every $N\ge1$ one has $A_N/N\ge952/2475$, and
+\[
+ \frac8{21}<\frac{53}{138}<\frac5{13}<\frac{952}{2475}
+ \ \le\ \lim_{N\to\infty}\frac{A_N}{N}\
+ \le\ \frac{7776}{20165}<\frac{188}{487}.
+\]
+\end{theorem}
+Restricting an array to two consecutive blocks gives feasible arrays
+on the blocks, hence $A_{m+n}\le A_m+A_n$. The feasible set is compact
+since each moment is a sum of nonnegative atoms of total mass one.
+The empty-set assignment proves nonemptiness. Dividing into blocks of
+fixed size and a remainder proves that the limit equals $\inf_N A_N/N$.
+
+The earlier Atlas module \texttt{RookFolnerFourLevel.lean} proves the
+upper endpoint $188/487$~\cite{atlas}. The project manuscript
+\cite{interval} already exceeds $8/21$ using ratios $2,3,7$. Extra
+wraparound edges in cyclic groups can invalidate an interval witness.
+No transfer of cyclic upper bounds is used here.
+
+\section{Construction}
+For increasing distinct sites let the primitive gap tuple be the
+successive differences divided by their common divisor, identified
+with its reversal. On rational sites clear denominators first.
+Use numerators over $49500$. The empty, one-site and two-site
+numerators are $49500,19040,5948$. A triple with primitive gaps
+$(p,q)$, $p\le q$, receives the entry
+\[
+\begin{array}{c|rrrrrrrr}
+(p,q)&(1,1)&(1,2)&(1,3)&(1,7)&(1,6)&(3,4)&(2,7)&\text{other}\\ \hline
+ &0&2376&1408&1936&1172&1172&1140&1236
+\end{array}
+\]
+Remove repeated sites before classification. A quadruple with
+a progression among its four triples receives zero. For the others
+write $i,j,k$ for the numbers of faces of types $(1,2),(1,3),(1,7)$
+respectively. Count all six listed nonprogression types as special.
+\begin{enumerate}
+\item The following exceptional primitive tuples take precedence:
+\[
+\begin{array}{c|rrrrrrr}
+\text{gaps}&132&215&216&124&126&243&318\\ \hline
+\text{numerator}&88&88&568&808&1024&572&212
+\end{array}
+\]
+Here $132$ abbreviates $(1,3,2)$, and likewise for the other tuples.
+\item If the only special face is one of type $(1,2)$, use $212$.
+\item Otherwise use the following table, with default $88$:
+\[
+\begin{array}{c|rrrrrrrr}
+ijk&100&101&200&110&210&220&120&002\\ \hline
+\text{numerator}&364&672&872&364&968&1320&364&968
+\end{array}
+\]
+\end{enumerate}
+
+\section{Finite verification of the lower bound}
+The exceptional quadruples need no additional tests. Each of the
+seven has at least two special faces, as one checks on the four
+partial sums starting at zero. Two such faces share a pair. Each
+specifies an affine equation with a nonzero coefficient at its remaining
+point. Fixing the two shared coordinates therefore fixes the entire
+shape. The labelled equations distinguish the exceptions even when
+face counts agree.
+
+\begin{lemma}
+The independent systems below represent every pattern of moment types
+needed for a lifted row on three distinct conditioning sites.
+\end{lemma}
+\begin{proof}
+Normalize the edge to $0,1,2$ by an affine change of variables and
+write $U=(u_1,u_2,u_3)$ for the conditioning sites. The only triples
+needed are $U$ and each pair in $U$ together with one edge site.
+For each of these ten triples test $qx+pz=(p+q)y$ on all orderings
+$(x,y,z)$ and the seven gap pairs (including $(1,1)$). There are
+three midpoint tests and six for each unequal pair. Add the nine
+equations $u_i=e$ for edge sites $e$. This gives $399$ planes.
+Also require $u_i\ne u_j$ for $i\ne j$.
+
+Given an actual configuration, select a basis of the normals of
+the equations that hold. Consistency implies that the basis cuts
+out their common affine flat. Complete it to rank three with coordinate
+rows, assigning an independent indeterminate to each new right hand side.
+This parameterizes the flat bijectively. A test which failed at the
+original configuration cannot vanish identically on that flat.
+In particular the three sites remain distinct in the symbolic solution.
+Testing equality coefficient by coefficient therefore recovers the
+original pattern. The three optional coordinate rows give a catalogue of
+$402$ rows. All triples of rows with nonzero determinant are considered.
+\end{proof}
+
+A second implementation sets auxiliary coordinates to $B^i$ with
+$B=524288$ and $1\le i\le3$. After clearing the determinant, each
+additional test is a polynomial in $B$. Its coefficients have absolute
+value at most $4!\cdot9^3\cdot18=314928$ by the permutation expansion
+of the augmented determinant. A nonzero polynomial with these bounds
+cannot vanish at $B$. Remove the lowest power and reduce modulo $B$.
+
+For $S\subseteq U$ put $F(S)=2y(S)-\sum_{e\in E}y(S\cup\{e\})$.
+For each $I\subseteq U$ the lifted slack is
+$\sum_{I\subseteq S\subseteq U}(-1)^{|S|-|I|}F(S)$.
+For each edge site outside $U$, inclusion--exclusion on the four
+sites gives all atom masses. Any four rational sites arise this way
+by extending the fourth site to an edge. Smaller supports follow by
+adding fresh sites over $\Q$ and summing complementary literals.
+Restriction back to $[N]$ thus also covers $N<4$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$|U\cap E|$&0&1&2&3\\ \midrule
+Independent systems, distinct $U$&5,965,672&539,523&23,214&174\\
+Least lifted numerator&0&0&0&0\\ \bottomrule
+\end{tabular}
+\end{center}
+Both exact checks give $240098$ ordered moment profiles and minimum
+atom numerator zero. Each profile gives eight lifted inequalities,
+for $1920784$ checks. These count tests, not inequivalent affine
+configurations. The computer-assisted enumeration proves feasibility.
+The objective is $19040N/49500$.
+
+\section{A dual for unrestricted intervals}
+A progression-containing moment of degree at most four is zero.
+Indeed, lift the progression on the other two points of the progression
+and any fourth point. By idempotence this gives the negative of the
+moment, while \eqref{atom} gives its nonnegativity.
+
+The 35 rows in the appendix are indexed by $(w,u,d,x,y,z,m)$.
+Use edge $(u,u+d,u+2d)$ and condition on $(x,y,z)$. Bit $i$ of $m$
+is one for a positive literal at site $i$ in this ordered triple,
+starting with bit zero at $x$. Expand the left side of \eqref{lift}
+by inclusion--exclusion and multiply by $w$. If moments are grouped
+by primitive gaps up to reversal and progression terms are deleted,
+the sum reduces to
+\begin{equation}\label{dual}
+  7776-20165a-54y(\{0,2,11,23\}),
+\end{equation}
+where $a$ denotes the common singleton. This identity can be checked
+directly from the table or by \texttt{check\_upper.py}. For example,
+the second row contributes $486$ times
+\[
+2y(\{2,3,9\})-\sum_{e\in\{0,5,10\}}y(\{2,3,9,e\}).
+\]
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Grouping by shape requires justification for general arrays.
+Reflect the templates about $15$ and add them to the originals.
+For a fixed positive integer $L$, use scales $s=\prod_{p}p^{e_p}$
+where $p$ runs over $2,3,5,7,11,23$ and $0\le e_p<L$.
+Average the row sums over this box and over translations fitting the
+scaled window $[0,30s]$ into $[N]$. With $L$ fixed and $N$ tending
+to infinity, replacing the translation range for a pattern by all
+translations of that pattern incurs $o(1)$ in the normalized average.
+Indeed only $O(30s)$ boundary positions change, and each moment is
+between zero and one. Thus every singleton contributes the normalized
+objective up to $o(1)$.
+
+For each translated pattern left after collecting equal terms, its
+gap gcd factors over the displayed primes, as checked in the Lean
+certificate. Replacing the pattern by its primitive form translates
+the exponent box by the fixed vector of factor multiplicities.
+The relative symmetric difference is $O(1/L)$, with a uniform
+constant for this finite list. Reflection has paired every pattern
+with its reverse, so the cancellation in \eqref{dual} now applies to
+the sums of the two orientations. The two remaining four-point
+coefficients are negative and the corresponding moments are nonnegative.
+Consequently $20165 A_N/N\le7776+O(1/L)+o(1)$.
+First send $N$ to infinity and then $L$ to infinity. Together with
+the construction and subadditivity this proves the theorem.
+\end{proof}
+
+\section{What prevents a further improvement?}
+There is a separate obstruction for the lower construction. Restrict to
+arrays constant on each primitive gap tuple up to reversal, with constant
+singletons and pairs. Write $t_{p,q}$ and $q_{p,q,r}$ for the triple and
+quadruple moments. Assume the triples listed below have a common value
+and $q_{5,4,6}+q_{5,4,18}=2q_{1,5,3}$:
+\[
+\begin{gathered}
+(5,7),(2,3),(2,9),(5,22),(4,5),(2,5),\\
+(1,5),(1,8),(3,11),(3,5),(5,9),(7,11).
+\end{gathered}
+\]
+The 19 rows in \texttt{refined.mjs} fit in $[0,27]$. Their weighted
+sum is $952-2475a$ plus $8(q_{5,4,6}+q_{5,4,18}-2q_{1,5,3})$
+and the scalar product of the listed triples with
+\[
+ (112,-24,-8,-8,-16,-120,-252,-10,112,-122,168,168).
+\]
+These coefficients sum to zero. Our array assigns the twelve triples
+numerator $1236$ and the three quadruples numerator $212$.
+Hence the restricted optimum is exactly $952/2475$ for $N\ge28$.
+A construction improving on it must escape at least one restriction.
+This calculation does not establish the unrestricted upper endpoint.
+
+\section{Lean verification and provenance}
+The file \texttt{Angle14.lean} imports \texttt{RookFolnerSA} from
+the Atlas. Its 70 templates check validity, normalization and the
+total telescoping cost by kernel reduction. Applying the existing
+theorem \texttt{certified\_folner\_upper\_limit} gives
+\[
+ 20165m\sum_i y(\{i\})\le(7776m+20165)ND
+ \quad\text{if }m\ge1,\quad N\ge29464801\cdot53130^{399338m}.
+\]
+Here $D$ is the positive normalization of the integer moments.
+The symmetry predicate only requires independence of the ordering of
+a set's elements. The finite rational linear program has a rational
+optimizer by the vertex theorem, so denominators can be cleared.
+The limit passage and the lower construction above are mathematical
+arguments outside Lean. The lower enumeration uses two implementations,
+one extending the project's \texttt{SA3Ratio7.mjs} and one using
+symbolic coordinates. No public priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{sa} H. D. Sherali and W. P. Adams,
+A hierarchy of relaxations between the continuous and convex hull
+representations for zero-one programming problems,
+\emph{SIAM J. Discrete Math.} \textbf{3} (1990), 411--430.
+\bibitem{atlas} A. S. Donahue and collaborators,
+\emph{Erd\H{o}s \#142 Atlas}, \texttt{SAHierarchyExact.lean},
+\texttt{RookFolnerSA.lean}, \texttt{RookFolnerFourLevel.lean}.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/92b18b0/lean}{Source snapshot}.
+\bibitem{interval} A. S. Donahue, \emph{Two rounds of Sherali--Adams
+for arithmetic progressions and a third-round obstruction},
+project manuscript, 11 December 2026, with companion ratio certificates.
+\end{thebibliography}
+\appendix
+\section{Complete upper certificate}
+All coordinates are zero based. The last column is the positive-literal
+mask defined in the dual argument. The first column is the weight.
+\begin{center}
+\small\begin{tabular}{rrrrrrr}
+\toprule
+$w$&$u$&$d$&$x$&$y$&$z$&$m$\\ \midrule
+574 & 1 & 4 & 0 & 6 & 8 & 0 \\
+486 & 0 & 5 & 2 & 3 & 9 & 7 \\
+250 & 6 & 3 & 0 & 8 & 12 & 6 \\
+108 & 0 & 11 & 6 & 10 & 18 & 0 \\
+108 & 12 & 2 & 0 & 11 & 14 & 7 \\
+108 & 6 & 5 & 0 & 8 & 16 & 4 \\
+54 & 22 & 1 & 0 & 12 & 24 & 4 \\
+108 & 4 & 7 & 0 & 12 & 14 & 0 \\
+108 & 8 & 3 & 0 & 7 & 14 & 4 \\
+34 & 0 & 6 & 3 & 7 & 9 & 0 \\
+658 & 14 & 2 & 0 & 9 & 18 & 4 \\
+250 & 3 & 3 & 0 & 4 & 9 & 7 \\
+1478 & 2 & 5 & 0 & 3 & 9 & 0 \\
+486 & 0 & 5 & 2 & 3 & 9 & 0 \\
+54 & 0 & 12 & 1 & 3 & 24 & 7 \\
+908 & 6 & 3 & 0 & 8 & 9 & 7 \\
+438 & 0 & 3 & 2 & 5 & 6 & 7 \\
+341 & 5 & 2 & 0 & 7 & 14 & 2 \\
+280 & 0 & 15 & 12 & 16 & 18 & 0 \\
+1095 & 5 & 1 & 0 & 6 & 12 & 2 \\
+9523 & 2 & 1 & 0 & 1 & 2 & 4 \\
+108 & 0 & 10 & 11 & 14 & 16 & 0 \\
+179 & 2 & 3 & 0 & 5 & 10 & 2 \\
+1816 & 6 & 1 & 0 & 4 & 8 & 4 \\
+1920 & 3 & 3 & 0 & 2 & 9 & 7 \\
+108 & 0 & 7 & 7 & 8 & 12 & 7 \\
+658 & 6 & 3 & 0 & 3 & 4 & 0 \\
+330 & 2 & 2 & 0 & 1 & 6 & 5 \\
+54 & 0 & 15 & 21 & 23 & 24 & 0 \\
+408 & 0 & 9 & 10 & 12 & 18 & 7 \\
+574 & 6 & 1 & 0 & 2 & 8 & 7 \\
+108 & 2 & 6 & 0 & 7 & 14 & 4 \\
+408 & 0 & 9 & 12 & 16 & 18 & 5 \\
+837 & 1 & 3 & 0 & 4 & 8 & 2 \\
+574 & 2 & 3 & 0 & 6 & 8 & 7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

@@ -1,0 +1,14 @@
+max_deletions 10
+left_del viable_masks forced_fit_33 right_completions tail_nodes
+0 0 0 0 0
+1 8 0 0 0
+2 120 8 2816 0
+3 1528 96 3324 0
+4 15115 137 142 0
+5 108718 45 123 0
+6 615813 6 2 0
+7 2738529 0 0 0
+8 9548440 0 0 0
+9 25546008 0 0 0
+10 6898606 0 0 0
+EXHAUSTED

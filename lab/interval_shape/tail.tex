@@ -1,0 +1,226 @@
+\section{Upper-tail descent at almost every logarithmic scale}
+\label{sec:tail}
+Write $r(n)=r_3(n)$, $r=r(n)$, $\rho(n)=r(n)/n$, and
+$n_j=\min\{n:r(n)=j\}$. These jump lengths exist because $r$ grows
+without bound in increments of at most one. All unmarked logarithms in
+this section are natural.
+
+\paragraph{Attribution and scope.}
+The total-count asymptotic $\log_2\sum_k T(n,k)\sim r(n)$ at logarithmic
+density one is prior work. See Jordan Pollard and OpenAI Codex,
+\href{https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d}
+{Counting progression-free subsets at almost every logarithmic scale},
+and Tianchi Yang,
+\href{https://arxiv.org/abs/2611.39808}{arXiv:2611.39808}, Theorem~5.2.
+For earlier bounds see J.~Balogh, H.~Liu and M.~Sharifzadeh,
+\href{https://arxiv.org/abs/1605.03172}{arXiv:1605.03172}, and
+P.~Morris, M.~Ortega and J.~Ru\'e,
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746}.
+We give an argument for triples that keeps the individual coefficients
+and controls exceptional \emph{jump ranks} as well as lengths. A set of
+exceptional lengths of logarithmic density zero could in principle
+contain every jump. We make no priority claim for the container method
+or the counting estimates.
+
+\begin{theorem}\label{thm:tail}
+Put $u=\log n$, $\eta=u^{-1/4}\sqrt{\log u}$ for large $n$, and
+$U=\lceil(1+6\eta)r\rceil$. There is an exceptional set $E$ satisfying
+\[
+ \sum_{\substack{n\le X\\ n\in E}}\frac1n
+ +\sum_{\substack{j\le X\\n_j\in E}}\frac1j
+ =O\big((\log X)^{3/4}\sqrt{\log\log X}\big).
+\]
+For $n\notin E$ and every integer $r/4\le k\le r$,
+\[
+  (U-k+1)T(n,k-1)\ \ge\ kT(n,k).
+\]
+Thus successive coefficients strictly decrease when $2k>U+1$ and $k\le r$,
+and $T(n,k-1)/T(n,k)\to\infty$ whenever $1\le k\le r$ and $k/r\to1$ off $E$.
+Every mode lies in $r/2+O(r\sqrt{\eta})$.
+On sufficiently large strict record highs of
+$\rho(n)\exp(C\sqrt{\log n})$, for a sufficiently large fixed $C$,
+the same conclusions hold with $\eta=O_C(\log u/\sqrt u)$.
+These records give infinitely many jump lengths.
+\end{theorem}
+
+\paragraph{A finite shadow estimate.}
+Whenever $1\le k\le r$, $U\ge k$ is integral and
+$T(n,k)\le\binom Uk$, the displayed coefficient inequality follows
+from the classical Kruskal--Katona theorem \cite{kk}. Indeed, the initial
+colexicographic segment of that size lies on $[U]$ and minimizes
+the lower shadow among families of $k$-sets of that size.
+Each set contributes $k$ incidences to its shadow, and each shadow
+member receives at most $U-k+1$. The original lower shadow is
+contained in the progression-free $(k-1)$-sets.
+
+\begin{lemma}\label{lem:tailcover}
+Suppose $u^{-1/2}\le\eta\le 1/10$ and
+\begin{equation}\label{eq:tailtest}
+ \rho(\lfloor n/u^{12}\rfloor)\le(1+\eta)\rho(n).
+\end{equation}
+For all sufficiently large $n$ the progression-free sets in $[n]$
+are covered by the power sets of at most $\exp(O(r/u^2))$ containers,
+each of size at most $R=\lceil(1+5\eta)r\rceil$.
+\end{lemma}
+
+\begin{proof}
+We use the classical Behrend lower bound
+$\rho(x)\ge\exp(-C_0\sqrt{\log x})$ for all integers $x\ge2$
+after enlarging $C_0$ (F.~A.~Behrend, \emph{On sets of integers
+which contain no three terms in arithmetical progression}, 1946).
+
+\emph{Compression.}
+Let $Q\subseteq[n]$, $|Q|=q$. Suppose every subset of $Q$ of
+size at least $s$ induces average degree at least $d\ge1$ in the
+hypergraph of three-term progressions. Given an independent set
+$I\subseteq Q$, start with all of $Q$ live, an empty multigraph on
+the live vertices and $D=\lceil\sqrt d\rceil$.
+While at least $s$ vertices are live, perform one of the following
+steps, breaking ties by least integer.
+\begin{itemize}
+\item If the multigraph has maximum degree at least $D$, query a
+vertex of maximum multigraph degree for membership in $I$. Delete it,
+and on a positive answer also delete all its live neighbors.
+\item Otherwise query a vertex of maximum degree in the live
+progression hypergraph. Delete it, and on a positive answer insert
+every pair of other live vertices completing a progression with it
+as an edge of the multigraph.
+\end{itemize}
+Delete incident edges whenever vertices leave. Every multigraph edge
+is incompatible with selecting both endpoints in $I$. Any two
+vertices lie together in at most three progressions. Hence edge
+multiplicity is at most three and maximum multigraph degree stays at
+most $D+3$. Positive answers of the first type remove at least $D/3$
+neighbors each. Those of the second type each insert at least $d$
+edges. The total inserted is at most $q(D+3)$ by charging each edge
+to the first endpoint deleted, continuing deletions after stopping
+for this accounting. Thus the set of positive answers has size
+$O(q/\sqrt d)$ and determines the run by replay. Together with the
+surviving vertices it gives a container for $I$ of size at most
+$s+O(q/\sqrt d)$. There are at most $\exp(O(uq/\sqrt d))$ choices,
+by encoding the selected vertices in increasing order.
+
+\emph{Progressions in large subsets.}
+Let $L>1$, $m=\lfloor n/L\rfloor\ge1$, $0<b<1$ and $bL$ large.
+For each prime $p\le bL$ take the $m$-term progressions of step $p$
+with all integer starts from $1-(m-1)p$ through $n$, allowing terms
+outside $[n]$. Each element of $A\subseteq[n]$ occurs $m$ times.
+A window meeting $A$ in $a$ elements contains at least $a-r(m)$
+triples in $A$, since one deletion per triple suffices. Summing for
+this prime gives at least
+\[
+ m|A|-(n+(m-1)p)r(m)\ \ge\
+ m\big(|A|-(1+b)n\rho(m)\big)
+\]
+triples with multiplicity. A fixed triple occurs for at most
+$\log_2 n$ primes dividing its difference and in at most $m$
+windows per prime. Thus, by the classical Chebyshev bound for primes,
+if $(1+b)n\rho(m)\le(1-\gamma)|A|$, $\gamma>0$, the average
+hypergraph degree on $A$ is
+\begin{equation}\label{eq:taildegree}
+ \gg \frac{\gamma bL}{u\log(bL)}.
+\end{equation}
+
+\emph{Coarse reduction.}
+Process in descending order all powers of two $a$ satisfying
+$u\le a\le n/r$. At each stage take $s=ar$, $L=a^{10}$ and $b=1/4$.
+Behrend gives $L\le \exp(10C_0\sqrt u)=o(n)$.
+With $\ell=\lfloor L/2\rfloor$ one has $r(n)\ge r(m)r(\ell)$.
+Indeed, take digits in progression-free subsets of $[0,m-1]$ and
+$[0,\ell-1]$ and form $x+2my$. A progression forces the low digits
+to form a progression by reduction modulo $2m$, then the high digits
+also do so. Translate into $[n]$. Therefore
+\[
+ \frac{\rho(m)}{\rho(n)}\le\frac{n}{m\ell\rho(\ell)}
+ \ll\exp(C_0\sqrt{10\log a})=o(a)
+\]
+uniformly in these stages. For large $u$ the ratio is at most $a/4$, so we may take
+$\gamma=1/2$ in \eqref{eq:taildegree} for $|A|\ge ar$, and
+$d\gg a^{10}/u^2$. The initial stage has $q\le 2ar$, and inductively
+$q\le 3ar$ since the output has size at most $ar+O(ru/a^4)$.
+The sum of the logarithms of the branching bounds is
+$O(\sum_a ru^2/a^4)=O(r/u^2)$. The remaining containers have size
+$O(ru)$, also true if there were no stages.
+
+\emph{Final reduction.}
+Use $s=(1+4\eta)r$, $L=u^{12}$ and $b=\eta$.
+By \eqref{eq:tailtest} and $(1+\eta)^2\le(1-\eta)(1+4\eta)$,
+we can take $\gamma=\eta$ in \eqref{eq:taildegree}.
+The degree is $\gg u^{10}/\log u$, so $d=u^9$ suffices.
+Compression adds at most $O(r/u^{7/2})$ vertices above $s$ and
+$O(r/u^{5/2})$ to the logarithm of the number of choices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+\emph{From the cover to the shape.}
+For the moment assume \eqref{eq:tailtest} holds, with the range of
+$\eta$ in Lemma~\ref{lem:tailcover}. We have
+$T(n,k)\le \exp(O(r/u^2))\binom Rk$. For $k\ge r/4$ the ratio
+$\binom Uk/\binom Rk$ is at least $(U/R)^k=\exp(\Omega(\eta r))$
+by taking the product of the $k$ falling-factor ratios. This absorbs
+the cost of the cover. The shadow estimate gives the asserted inequality.
+All levels up to $r$ are positive, so the strict descent and ratio
+statements follow.
+
+Every subset of a maximum set contributes, so the largest coefficient
+is at least $2^r/(r+1)$. For all $k$, the elementary binomial tail bound
+\[
+ \binom Rk\le 2^R\exp\big(-2(k-R/2)^2/R\big)
+\]
+follows by applying the exponential moment inequality to the sum of $R$
+fair bits, using $\cosh x\le e^{x^2/2}$ and optimizing the parameter.
+At a mode, comparison with the cover bound gives
+$(k-R/2)^2/R=O(\eta r+\log(r+1)+r/u^2)=O(\eta r)$.
+Since $R-r=O(\eta r)$, the claim about every mode follows.
+
+\emph{The exceptional lengths and ranks.}
+Let $E$ contain the finitely many small lengths and precisely those
+remaining $n$ failing \eqref{eq:tailtest} for the stated $\eta$.
+Define $f(t)=t-\log r(\lfloor e^t\rfloor)$. For $T$ large and
+$T/2\le x\le y\le3T$, the Behrend bound gives $0\le f(x)=O(\sqrt T)$,
+and partition into blocks of length $\lfloor e^x\rfloor$ gives
+\[
+ f(y)\ge f(x)-O(e^{x-y}+e^{-x}).
+\]
+Indeed $r(\lfloor e^y\rfloor)\le
+ (e^y/\lfloor e^x\rfloor+1)r(\lfloor e^x\rfloor)$.
+If $t=\log n\in[T,2T]$ is exceptional then
+\[
+ f(t)-f(t-12\log t)\ \gg\ T^{-1/4}\sqrt{\log T}.
+\]
+Here replacing $e^t/t^{12}$ by its floor in the density costs
+only $O(T^{12}e^{-T})$ in the logarithm.
+
+Partition $[T,2T]$ into unit cells with integer left endpoints $i$,
+using dyadic integer $T$ and half-open cells. For each cell meeting
+the exceptional logarithms, take the shifted cell
+$[i+3\log T,i+3\log T+1)$. For every $y$ in it and $H=19\log T$,
+one has $y-t\ge2\log T$ and $t-12\log t-(y-H)\ge2\log T$ for large $T$.
+Applying the block inequality twice shows
+$f(y)-f(y-H)\gg T^{-1/4}\sqrt{\log T}$ throughout the shifted cell.
+The shifted cells are disjoint. On $[T,3T]$ this difference is
+everywhere at least $-O(T^{-19})$. Its integral is $O(H\sqrt T)$
+by cancellation apart from the end intervals. There are therefore
+$O(T^{3/4}\sqrt{\log T})$ occupied exceptional cells.
+
+Each original cell contains bounded total harmonic mass in $n$.
+It also contains bounded harmonic mass in the jump ranks $j$,
+since $r(\lfloor e^{i+1}\rfloor)\le4r(\lfloor e^i\rfloor)$ by
+partition, and every such $j$ is at least $r(\lfloor e^i\rfloor)$.
+For $j\le X$ the Behrend bound implies $n_j\le X^2$ for all
+sufficiently large $X$. Summing the cell bound over dyadic $T$ up to
+$2\log X$ proves both asserted estimates.
+
+\emph{Records.}
+For $C>C_0$ the weighted density in the statement is unbounded by
+Behrend. Its strict records are eventually jumps because
+$\exp(C\sqrt{\log n})/n$ is eventually decreasing. At such a record,
+for $m=\lfloor n/u^{12}\rfloor$,
+\[
+ \rho(m)/\rho(n)\le
+ \exp\!\left(C(\sqrt u-\sqrt{\log m})\right)
+ =1+O_C(\log u/\sqrt u).
+\]
+Choosing a sufficiently large fixed multiple of $\log u/\sqrt u$
+as $\eta$ in the cover lemma proves the last assertion.
+\end{proof}

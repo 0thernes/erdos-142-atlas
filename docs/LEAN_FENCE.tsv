@@ -633,6 +633,7 @@ lab/astra_heisenberg/OddCoordinates.lean	-	-	yes	7	0	0	no	no
 lab/atlas_review_20261130/CyclicDensity.lean	-	-	no	8	0	0	no	no
 lab/atlas_review_20261130/FiveTermCutoffs.lean	-	-	no	14	0	0	no	no
 lab/atlas_review_20261130/StrictPrefix28.lean	-	-	no	9	0	0	no	no
+lab/attack18/Attack18.lean	-	-	no	12	0	0	no	no
 lab/behrend_4c/Asymptotic.lean	-	-	yes	3	0	0	no	no
 lab/behrend_4c/GreenWolfAsymptotic.lean	-	-	no	2	0	0	no	no
 lab/behrend_4c/GreenWolfHalfCircle.lean	-	-	yes	5	0	0	no	no
@@ -649,11 +650,18 @@ lab/comb042_replay/ReturnCone.lean	-	-	no	5	0	0	no	no
 lab/comb042_replay/WalkRankings.lean	-	-	no	7	0	0	no	no
 lab/entropy_transfer/Host.lean	-	-	no	5	0	0	no	no
 lab/entropy_transfer/SamplingDeletion.lean	-	-	no	11	0	0	no	no
+lab/h5_five/Chart5.lean	-	-	no	6	0	0	no	no
+lab/h5_five/Pencil54.lean	-	-	no	11	0	0	no	no
+lab/h5_five/Witness70.lean	-	-	no	3	0	0	no	no
 lab/interval_l2_13/AffineInterval.lean	-	-	no	6	0	0	no	no
 lab/interval_l2_13/AffineSeventh.lean	-	-	no	7	0	0	no	no
 lab/interval_l2_13/Check17.lean	-	-	no	1	0	0	no	no
 lab/interval_l2_13/Numerics.lean	-	-	no	3	0	0	no	no
 lab/interval_l2_13/Projection8.lean	-	-	no	3	0	0	no	no
+lab/interval_shape/Moment.lean	-	-	no	2	0	0	no	no
+lab/interval_shape/Rows.lean	-	-	no	2	0	0	no	no
+lab/interval_shape/Shadow.lean	-	-	no	6	0	0	no	no
+lab/interval_shape/Singleton.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Absorption.lean	-	-	no	12	0	0	no	no
 lab/lasserre_fourier/Crossing.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Frequency.lean	-	-	yes	12	0	0	no	no
@@ -667,6 +675,7 @@ lab/p11_staircase/lean/Lift.lean	-	-	no	3	0	0	no	no
 lab/p11_staircase/lean/Transfer.lean	-	-	no	5	0	0	no	no
 lab/sa2_sparse_steps/Grid.lean	-	-	no	29	0	0	no	no
 lab/sa2_sparse_steps/Rate.lean	-	-	no	10	0	0	no	no
+lab/sa3-angle14/Angle14.lean	-	-	no	5	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no
 lab/sparse_formal/LocalWindows.lean	-	-	no	4	0	0	no	no
 lab/sparse_formal/OneThreeDensity.lean	-	-	no	24	0	0	no	no

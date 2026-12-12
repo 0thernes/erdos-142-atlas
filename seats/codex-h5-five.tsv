@@ -1,0 +1,2 @@
+id	class	zone	finding	evidence	next	status	label
+H5F21	gap	Finite groups	The maximum for five-term right progressions in H5 equals the line-free maximum in AG(3,5), namely 70.	lab/h5_five/paper.tex, lab/h5_five/results.txt, lab/h5_five/SHA256SUMS, arXiv:2310.03382, priority: unverified	Independently review the four-case exhaustion and formalize its completeness.	fixed	computer-assisted

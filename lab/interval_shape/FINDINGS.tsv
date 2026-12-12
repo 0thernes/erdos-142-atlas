@@ -1,0 +1,6 @@
+id	class	zone	finding	evidence	next	status	label
+P22F1	blindspot	Counting	All 81 rows through 80 are unimodal. All 944 interior minors are positive. The same six top minors fail before and after binomial normalization.	OEIS A334892 and A334187, check_rows.py, summary.csv, rows.cpp, Rows.lean	Independently enumerate the remaining rows 65 through 80.	accepted	computer-assisted
+P22F2	gap	Counting	Strict initial log-concavity for 4n >= 21k^2 and strict normalized log-concavity for k >= 2 and n >= 8k^2.	shape.tex Theorem 2.1, Moment.lean under moment hypotheses	Check the middle degrees.	accepted	paper-only
+P22F3	gap	Counting	Upper-tail descent and mode localization off sets of logarithmic density zero in both length and jump rank.	tail.tex Theorem 3.1, Shadow.lean under finite hypotheses	Remove the exceptional set or control the missing middle degrees.	accepted	paper-only
+P22F4	gap	Counting	Unique maxima have both signs. The exact failure threshold subtracts overlap of deletion shadows from the number of maximal sets two levels down.	census.tex Proposition 4.1, Singleton.lean under Count, verify.py	Control the difference on an infinite sequence.	open	derived
+P22F5	problem	Counting	Infinitely many negative minors and all-length unimodality are unresolved here.	shape.pdf Sections 2 through 5	Find a proof or counterexample.	open	conjecture

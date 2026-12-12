@@ -1,0 +1,7 @@
+'Attack18.central' depends on axioms: [propext, Quot.sound]
+'Attack18.heavy' depends on axioms: [propext, Quot.sound]
+'Attack18.pair_account' depends on axioms: [propext, Quot.sound]
+'Attack18.unpaired' depends on axioms: [propext, Quot.sound]
+'Attack18.digit_distinct' does not depend on any axioms
+'Attack18.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attack18.ap_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

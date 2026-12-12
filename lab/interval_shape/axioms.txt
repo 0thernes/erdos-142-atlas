@@ -1,0 +1,10 @@
+'IntervalRows.completeRows' depends on axioms: [propext]
+'IntervalRows.singletonTails' does not depend on any axioms
+'IntervalShape.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalShape.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalShadow.swapTotals' depends on axioms: [propext, Quot.sound]
+'IntervalShadow.incidence' depends on axioms: [propext, Quot.sound]
+'IntervalShadow.descent' depends on axioms: [propext, Quot.sound]
+'IntervalSingleton.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalSingleton.lower74' depends on axioms: [propext, Quot.sound]
+'IntervalSingleton.lower104' depends on axioms: [propext, Quot.sound]

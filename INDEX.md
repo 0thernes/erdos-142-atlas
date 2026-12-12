@@ -8,6 +8,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 |---|---|---|
 | `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
 | `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
+| [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 51 seed points for 65 in [365] |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
 | [Random hosts and SP-42](lab/entropy_transfer/README.md) | derived, unrefereed | [Working paper](lab/entropy_transfer/random-hosts.pdf), finite Lean proofs and [nearest-dimension comparison](lab/nearest_dimension/README.md) |
 | [Item 12, Fourier mixtures](lab/lasserre_fourier/README.md) | paper-only | [All-order Lasserre lower bound draft](lab/lasserre_fourier/FourierLasserre.pdf), finite replay and partial Lean verification |
@@ -15,6 +16,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Shortest Lasserre interval](lab/angle16/README.md) | proof-checked interval, computer-assisted cyclic | At eight sites level three is 4 while positive level two reaches 4.00304. Cyclic checks at 23 and 29. |
 | [Behrend 4c, six side stages](lab/behrend_4c/README.md) | computer-assisted | Exact lower witness at λ = 0.5603029834, fixed-cut upper witness at 0.560302961, [paper](lab/behrend_4c/paper.pdf) and continuous Green–Wolf transfer in Lean |
 | [P11 staircase and digit lifts](lab/p11_staircase/README.md) | computer-assisted | [Five-term bound](lab/p11_staircase/paper.pdf), four-term obstruction, exact window certificates and 686 finite cases |
+| [Problem 22, coefficient shape](lab/interval_shape/README.md) | computer-assisted, paper-only | [Complete rows through 80](lab/interval_shape/summary.csv), [theory](lab/interval_shape/shape.pdf), four Lean files and [companion findings](lab/interval_shape/FINDINGS.tsv) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | Exact profile at λ = 0.5603029833, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
 | `VERSION` | 0.23.0 | single version source |
