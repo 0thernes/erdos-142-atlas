@@ -2,7 +2,7 @@
 
 The [item 26 analysis](entropy_e1/README.md) compares these counts with the largest count on an induced host where every point lies in at most one progression. Its [checker](entropy_e1/verify.py) covers lengths through 16 for k = 3 through 6. The all-length ratio remains open.
 
-The [deletion estimate](entropy_distance/README.md) bounds independent-set counts using the minimum number of vertices to remove to leave disjoint progressions. For triples 239/250 works per deletion. The proposed 46/49 per deletion fails on six hosts in the [length-19 scan](entropy_distance/checks.txt).
+The [deletion estimate](entropy_distance/README.md) bounds independent-set counts using the minimum number of vertices to remove to leave disjoint progressions. For triples [47789/50000](entropy_distance/threshold.pdf) works per deletion, improving the original 239/250. The proposed 46/49 per deletion fails on six hosts in the [length-19 scan](entropy_distance/checks.txt).
 
 ## Scope and invariant
 
