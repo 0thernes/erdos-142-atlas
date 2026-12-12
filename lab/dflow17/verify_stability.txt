@@ -1,0 +1,10 @@
+loop rotation 23 height 0
+loop rotation 34 height 178
+loop rotation 66 height 89
+beta_6(11) = 58/89, sharp intercept 464
+period 01110111101111011100000111110111101011011110111000101111010001110111101101011110111110000
+finite witness 111110111101111011110111100000011110111101111011110000001111011110111101111011111
+states 1589903 updates 1589980 visits 124059243 pruned 948893 deepest 593 replay 125647691
+loose 25 self-loops 3 nonloops 276027 sorted 1589903
+longest 5 maxLoops 1 maxBefore 1 maxAfter 2
+PASS unique maximizing periodic orbit up to translation

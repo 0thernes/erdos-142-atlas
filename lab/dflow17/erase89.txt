@@ -1,0 +1,10 @@
+loop start=55 score=192 phase=78
+loop start=144 score=192 phase=32
+loop start=144 score=103 phase=0
+loop start=144 score=103 phase=0
+loop start=144 score=103 phase=0
+loop start=144 score=103 phase=0
+loop start=144 score=103 phase=0
+loop start=144 score=103 phase=0
+visits=144923597 loops=8 depth=593 peak=464 peaks=1 sites=8 front=144 back=190 plain=593
+max length/loss=511/1 step12=155/1

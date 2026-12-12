@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Cutoff 11 and period 89 (11 December 2026).** [Angle 17](lab/dflow17/README.md) closes the six-term cutoff at $D=11$ with density $58/89$. A single period-89 orbit attains it. At $D=12$ the upper bound is $154/237$. For three, four and five terms the original intervals remain open, with improving periods excluded through 105, 73 and 55 respectively. The finite searches are computer-assisted. Lean verifies the construction and the reduction to the explicit finite check. [Paper](lab/dflow17/cutoff89.pdf) · [Code and transcripts](lab/dflow17/README.md)
+
 - [Roadmap 28](lab/angle28/README.md) formalizes the rounded P8 instance and the three-scale criterion, distinguishes the Q2 example and states a restricted T5 grammar.
 
 - **Roadmap 27 · 11 December 2026.** The [adjacent-ratio proof](lab/adjacent_windows/README.md) raises the upper natural density guarantee to one and adds upper logarithmic density one. Lean checks the interval reduction with explicit hypotheses. External inputs and real-density deductions are documented in the [paper](lab/adjacent_windows/paper.pdf).
