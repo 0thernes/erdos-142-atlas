@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added the [exact positivity order](lab/edge_moments/README.md). Seven Lean modules extend the original proof. The same normalized signed functional passes at every order below the threshold and fails from that order on. [Paper](lab/edge_moments/ExactOrder.pdf) · [Reproduction](lab/edge_moments/replay.txt).
+
 - [Two-state review](lab/reflection_doubling/README.md) · A negative control at the original allowance and independent integration by 5,521 trapezoids at the minimum. The Dossier gives 2.354820 for the original natural-log Behrend coefficient.
 - [Mesh comparison limit](lab/mesh_barrier/README.md) · A Lean-checked example with doubling ratio 6/5 shows that subadditivity, gluing and these cyclic lifts alone cannot prove the proposed 5/4 bound for triples. The interval question remains open.
 

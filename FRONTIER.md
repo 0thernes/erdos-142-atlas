@@ -1,3 +1,5 @@
+> **12 December 2026.** [Reflection-doubling comparison](docs/research/REFLECTION_COEFFICIENTS.md) · Strijker, Deldor14 and Pokulevskii report stronger base-two coefficients, including C < 2.5053671906. The rational conversion is checked independently. The external geometric and spectral claims retain reported status.
+>
 > **Current status / errata (added 2026-12-01, Lane E audit; the text below is dated evidence from 2026-11-29 and is not rewritten).**
 > The live registers are `BOUND_ZOO.csv`, `FINDINGS.tsv` and `CLAIMS.md`. Since this note was written:
 > - *Lower bound for three terms.* The table's EHPS constant $2\sqrt{\log(24/7)}\approx2.220039$ (natural logs) was improved to $2\sqrt{\log(250/73)}\approx2.219010$ by 555tery (kernel-checked, BOUND_ZOO B050) and to $C\sqrt{\ln 2}<2.17035$, equivalently $C<2.60685$ in $2^{-(C+o(1))\sqrt{\log_2N}}$, by Elsholtz and Roth, arXiv:2611.40206v1 (submitted 30 November 2026; `reported`, unrefereed, not replayed; BOUND_ZOO ERB01–ERB04). The exponent $1/2$ is unchanged and #142 remains open.

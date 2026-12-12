@@ -3114,10 +3114,14 @@ add("ET16F2", "gap", "Formalization",
     "For N ≥ k ≥ 3 and b = r_k(N), the largest test degree T requiring the full cost on a consecutive edge satisfies T + ⌈k/2⌉ ≤ b ≤ T + 3k + ⌊2kb²/(N−k+1)⌋. Lean derives the ratio limit from the density theorem as a hypothesis.",
     "lab/edge_transfer/Frontier.lean and EdgeTransfer.lean. EdgeTransfer.sandwich, cutoff_ratio and replay.txt.",
     "An independent asymptotic estimate of T is missing. Erdős #142 remains open.", "accepted", "proof-checked")
+add("ET16F4", "gap", "Formalization",
+    "On sufficiently long intervals the same normalized signed functional passes every monomial bound and has negative localizer value. Positivity on all degree-r squares holds exactly when r < t + ⌈k/2⌉.",
+    "lab/edge_moments/ExactOrder.lean, EdgeTransfer.interval_exact_order, and lab/edge_moments/replay.txt. The unnormalized violation is −1.",
+    "This separates feasible regions. Whether the optimal cardinalities differ remains open.", "fixed", "proof-checked")
 add("ET16F3", "gap", "Formalization",
     "Eleven finite signed measures have nonnegative monomial moments, pass the lower-order PSD test and give unnormalized localizer value −1.",
     "lab/edge_transfer/verify.py, checks.txt, SHA256SUMS and EdgeTransfer.tex section 5.",
-    "The general signed measure argument is on paper. The Lean obstruction uses a different proof.", "fixed", "computer-assisted")
+    "The separate Lean proof ET16F4 now covers the general construction. These eleven examples remain computational tests.", "fixed", "computer-assisted")
 
 # Current disposition of the historical SP-34 question in E142-G-0601.
 add("UD34F1", "problem", "Anything",
