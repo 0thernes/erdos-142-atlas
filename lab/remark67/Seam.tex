@@ -1,0 +1,338 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\foldcoord}[1]{\langle #1\rangle}
+\newcommand{\loss}{\mathcal D}
+\newcommand{\vol}{\lambda}
+\setlength{\emergencystretch}{1.5em}
+\title[The cost of thinning a Behrend block]{The cost of thinning an Elsholtz--Roth block}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.}
+\date{December 11, 2026}
+\thanks{\emph{2020 Mathematics Subject Classification.} Primary 11B25, 11B30. Secondary 26B25, 03B35.}
+\keywords{Arithmetic progressions, midpoint inequalities, reducible sets,
+Behrend construction, formal verification}
+\begin{document}
+\begin{abstract}
+For the first floor of the Elsholtz--Roth construction we determine,
+up to absolute constants, the least area that must be removed to
+admit a midpoint potential of oscillation at most $M$. It is of
+order $M^{-1}$, uniformly in the floor parameter. A finite system
+of midpoint inequalities forces a large first difference along one
+of three vertical progressions. Translating this system over a
+rectangle gives the lower bound even for arbitrary deletions, with
+distinct endpoints and a weaker horizontal cost. A piecewise linear
+correction to a quadratic potential gives the upper bound for the
+full Euclidean cost. We also obtain quantitative obstructions on
+the two larger examples in Remark~6.7 of Elsholtz and Roth.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Behrend's construction \cite{Behrend} and its extensions
+\cite{EHPS,ER} use convexity to produce sets of integers with no
+nonconstant three-term arithmetic progression. In the approach of
+Elsholtz and Roth, a set in the unit cube supports a potential if
+a real function on it pays a quadratic cost for every midpoint
+taken modulo one. The volume of the set and the bound on the
+potential both enter the construction.
+
+The models in \cite{ER} admit potentials after a small loss of
+volume. Remark~6.7 asks about the exact sets, and question~(6)
+in Section~8 asks about the growth of the bounds as the loss tends
+to zero. The exact-domain obstruction in \cite{FS} uses repeated
+endpoints and allows unbounded functions. We consider the
+quantitative problem with a prescribed oscillation bound.
+In particular, we allow the removed set to have arbitrary shape.
+On the first floor we find the optimal power of the loss. This
+answers a restricted version of the growth question. The dependence
+on the number of floors and the asymptotic formula in Erd\H os
+problem~142 \cite{EP} remain open.
+
+\section{Preliminaries and results}
+Write $\vol_d$ for Lebesgue measure and $\vol_d^*$ for outer
+measure. For $U\subset[0,1)^d$ measurable and $M\ge0$, put
+\[
+ \loss_U(M)=\inf_{V,f}\vol_d(U\setminus V).
+\]
+Here $V\subseteq U$ is measurable and $f:V\to[0,M]$ is measurable,
+with
+\begin{equation}\label{strong}
+ f(X)+f(Z)-2f(Y)\ge \|X-Z\|_2^2
+ \quad(X,Y,Z\in V,\ X+Z-2Y\in\Z^d).
+\end{equation}
+The endpoints may coincide. The norm uses the displayed cube
+representatives, as in \cite[Definition~6.1]{ER}. A function with
+$f(X)-f(Y)\le M$ for all ordered pairs in a nonempty domain can be
+put in this range by subtracting its infimum.
+
+For $x\in[0,1)$ put $\foldcoord x=x$ if $x<1/2$ and $x-1/2$
+otherwise. Let $1/4\le\gamma\le1/2$ and $0\le\beta\le1/4$.
+The first floor $E_\gamma$ consists of the rows
+\begin{align*}
+ 0\le s<1/4 &: \quad 0\le\foldcoord x<\min(1/4,s+1/2-\gamma),\\
+ 1/4\le s<3/4 &: \quad \max(0,s-\gamma)\le x<1/2.
+\end{align*}
+Let $Z_\beta$ denote the two main zones of $R_\beta$ in \cite{ER},
+given by
+\begin{align*}
+ 0\le s<1/4 &: \quad \max(0,s-1/4+\beta)\le\foldcoord x<s+\beta,\\
+ 1/4\le s<3/4 &: \quad \max(0,s-1/2+\beta)\le x<1/2.
+\end{align*}
+Finally, the high zone of the three-dimensional example is
+\[
+ W_{\beta,\gamma}=\{(t,x,s):1/4\le t<3/4,\ (x,s)\in E_\gamma,\
+                       s\ge t-1/2+\beta\}.
+\]
+We have permuted coordinates in the last display. See
+\cite[Definitions~4.1, 4.4 and 5.1]{ER}.
+
+\begin{theorem}\label{main}
+For $M\ge0$, let $b(M)=1/(2048(6M+1))$. Then
+\begin{align*}
+ \loss_{E_\gamma}(M)&\ge b(M),&
+ \loss_{Z_\beta}(M)&\ge b(M),&
+ \loss_{W_{\beta,\gamma}}(M)&\ge \tfrac7{32}b(M).
+\end{align*}
+Each lower bound persists on a measurable superset in the same cube.
+For $M\ge9/4$,
+\[
+ \loss_{E_\gamma}(M)\le\frac{1}{8(M-5/4)}.
+\]
+In particular $\loss_{E_\gamma}(M)=\Theta(M^{-1})$ as $M\to\infty$,
+uniformly in $\gamma$.
+\end{theorem}
+
+The planar and spatial lower bounds apply to $R_\beta$ and
+$T(\beta,\gamma)\cup M^*$ respectively by restriction. We do not
+assert matching upper bounds there. On $E_\gamma$, Lemma~6.3(b)
+of \cite{ER} uses the coefficient
+$\max(8,2+1/(2\varepsilon^2))$ on a vertical square for a gap
+of width $\varepsilon$. Section~\ref{upper} obtains a bound linear
+in $1/\varepsilon$ for the same gap.
+
+\section{Formal proof of the lower bounds}
+In two coordinates we use only the following weakening of
+\eqref{strong}. Put $c(w)=\min\{w^2,(w-1)^2,(w+1)^2\}$.
+For $X=(x,s),Y=(y,t),Z=(z,v)$ in $V$ require
+\begin{equation}\label{weak}
+ f(X)+f(Z)-2f(Y)\ge c(x-z)
+ \quad\text{if }X\ne Z,\ x+z-2y\in\Z,\ s+v=2t .
+\end{equation}
+Thus there is no vertical carry and no vertical cost. In this
+section $V$ and $f$ need not be measurable. Write $[X]=f(X)$.
+
+\begin{lemma}\label{finite}
+Let $m$ be a positive integer with $m>6M$, and let $\delta>0$.
+For $\sigma\in\{1,-1\}$ set
+\[
+ c_0=a-\sigma/8,\qquad d=a+\sigma/8,\qquad b=a+\sigma/4 .
+\]
+Use $A_j=(a,h+j\delta)$, $B_j=(b,h+j\delta)$, $A=A_0$, $B=B_0$,
+$C=(c_0,h)$, $D=(d,h)$ and $P=(a+1/2,h-\delta)$.
+If $f$ obeys \eqref{weak} with oscillation at most $M$, then
+$V$ cannot contain all the points
+\[
+ C,D,P,\qquad A_{-2j}, A_j, B_j\quad (0\le j\le m).
+\]
+\end{lemma}
+
+\begin{proof}
+Assume all the points are present. Apply \eqref{weak} twice to
+$(C,A,D)$ and once to $(A,D,B)$. Each cost is $1/16$, so
+\[
+ 2[C]+[B]-3[A]\ge3/16.
+\]
+In $(P,B,A_1)$ and $(P,C,B_1)$ the horizontal carries are
+$(0,1)$ for $\sigma=1$ and $(1,0)$ for $\sigma=-1$.
+The costs are $1/4$ and $1/16$, respectively. Hence
+\[
+ 2[P]+[A_1]+[B_1]-2[B]-2[C]\ge5/16 .
+\]
+The triple $(A,P,A_{-2})$ has horizontal carry $-1$ and distinct
+endpoints. It gives $2[P]\le[A]+[A_{-2}]$. Adding yields
+\begin{equation}\label{jump}
+ ([A_{-2}]-[A])+([A_1]-[A])+([B_1]-[B])\ge1/2 .
+\end{equation}
+Along each of the three vertical progressions the successive
+differences are nondecreasing by \eqref{weak} with cost zero.
+Multiplying \eqref{jump} by $m$ and bounding each term by the
+total change on its progression gives $m/2\le3M$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{packing}
+Assume $U$ contains the region
+\[
+ 1/4\le s\le9/32,\qquad s-1/4\le x<1/2
+\]
+and, for at least one $\ell\in\{5,10\}$, both points
+$(u,s),(u+1/2,s)$ whenever
+\[
+ \ell/32\le u<(\ell+1)/32,\qquad 7/32\le s<1/4 .
+\]
+If $f$ satisfies \eqref{weak} on $V$ with oscillation at most $M$,
+then $\vol_2^*(U\setminus V)\ge b(M)$.
+\end{lemma}
+
+\begin{proof}
+Take $m=\lfloor6M\rfloor+1$, $\delta=1/(64m)$ and let
+$(w,y)$ run over $Q=[0,1/32)\times[0,\delta)$. Set $h=1/4+y$.
+For $\ell=5$ or $10$, respectively, choose the four horizontal
+coordinates of Lemma~\ref{finite} by
+\[
+ (c_0,a,d,b)=(w,w,w,w)+\tfrac1{32}
+ \begin{cases}
+ (1,5,9,13),&\ell=5,\\
+ (14,10,6,2),&\ell=10.
+ \end{cases}
+\]
+The upper heights are at most $1/4+2m\delta=9/32$ and the upper
+horizontal coordinates lie in $[1/32,1/2)$. The points strictly
+below $1/4$ have heights at least $1/4-2m\delta=7/32$ and lie in
+the indicated pair of strips. Thus every point of the configuration
+belongs to $U$, and at least one belongs to $U\setminus V$.
+
+Each displacement from $(w,y)$ is of the form
+$v_{ij}=(i/32,1/4+j\delta)$ for integers $i,j$. Let $G$ be a
+measurable envelope of $U\setminus V$ of measure
+$\vol_2^*(U\setminus V)$. The sets $Q\cap(G-v_{ij})$ cover $Q$.
+The half-open rectangles $Q+v_{ij}$ are pairwise disjoint, giving
+\[
+ \frac1{2048m}=\vol_2(Q)
+ \le\sum_{i,j\in\Z}\vol_2\big((Q+v_{ij})\cap G\big)
+ \le\vol_2(G).
+\]
+Since $m\le6M+1$, this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{main}]
+The upper region in Lemma~\ref{packing} lies in both planar sets.
+For $E_\gamma$ take $\ell=5$, since $s+1/2-\gamma\ge7/32$
+on the lower strip. For $Z_\beta$ take $\ell=5$ if $\beta\le1/8$
+and $\ell=10$ otherwise. Indeed the lower endpoint of the folded
+row is at most $\beta$, and the upper endpoint is at least
+$7/32+\beta$.
+
+For $1/4\le t<15/32$ the additional constraint in
+$W_{\beta,\gamma}$ has threshold $t-1/2+\beta\le7/32$.
+Thus every such slice contains the configuration for $\ell=5$.
+Restriction of \eqref{strong} to a slice implies \eqref{weak}.
+Apply Lemma~\ref{packing} on each slice and integrate the sections
+of a measurable envelope of the deleted set. The interval has
+length $7/32$, proving the asserted bound even if the deleted set
+is nonmeasurable. Restriction to a subset can only decrease the
+measure lost, proving the assertion about supersets.
+\end{proof}
+
+\section{A matching construction on the first floor}\label{upper}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Set $K=4(M-5/4)\ge4$ and $\varepsilon=1/K$.
+Remove the rows $1/4-\varepsilon\le s<1/4$ of $E_\gamma$.
+Call the remaining set $V$. Each removed row has length at most
+$1/2$, so the area lost is at most $\varepsilon/2$. Use
+\[
+ f(x,s)=2(3/4-s)^2+2\foldcoord x^2+R(s),
+ \qquad R(s)=K\max(0,1/4-s).
+\]
+Both $V$ and the function are Borel measurable. On the low part
+the two squares contribute at most $9/8+1/8=5/4$, and on the
+high part at most $1/2+1/2=1$. Hence $0\le f\le5/4+K/4=M$.
+
+For a triple in \eqref{strong} write $p=\foldcoord x$,
+$q=\foldcoord z$, $r=\foldcoord y$ and $s+v=2t+j$.
+The horizontal surplus is
+\[
+ H=2p^2+2q^2-4r^2-(x-z)^2 .
+\]
+If the two endpoints lie in the same horizontal half, then
+$p+q=2r$ by congruence and range, and $H=0$. Otherwise interchange
+endpoints if necessary so that $x=p+1/2$, $z=q$. Then $p<1/4$,
+$s<1/4-\varepsilon$ and $p+1/2+q=2r+n$ with $n=0$ or $1$.
+Expansion gives
+\[
+ H=\begin{cases}
+ -1/2-2p>-1,&n=0,\\
+ 2q-1/2\ge0,&n=1.
+ \end{cases}
+\]
+Indeed $n=1$ forces $q\ge1/2-p$. When $n=0$ we have $r\ge1/4$,
+so the middle point must be high, with $t\ge1/4$.
+
+The surplus from the vertical squares after subtracting $(s-v)^2$
+is $j^2-4j(3/4-t)$. Since $s,t,v\in[0,3/4)$ there are three cases.
+\begin{itemize}
+\item If $j=0$, the vertical surplus is zero and $R$ is convex.
+When $H<0$ we also have $R(t)=0$ and $R(s)>K\varepsilon=1$,
+which covers the entire deficit.
+\item If $j=-1$, then $t\ge1/2$, so $R(t)=0$. The vertical
+surplus is at least one, which suffices.
+\item If $j=1$, then $s,v>1/4$ and $t<1/4$. Thus
+$x+z\ge2t+1-2\gamma>2r$, by the low row condition at $t$.
+Both $x+z$ and $2r$ lie in $[0,1)$, contradicting congruence.
+\end{itemize}
+This proves \eqref{strong}, including coincident endpoints.
+The area estimate is $\varepsilon/2=1/(8(M-5/4))$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The two independent sources import Mathlib. In \texttt{Seam.lean},
+\texttt{grow} proves discrete convex growth and \texttt{obstruction}
+combines the five midpoint constraints. The lemmas \texttt{hit}
+and \texttt{packing} separate geometry from outer measure.
+The declarations \texttt{firstFloor}, \texttt{planar} and
+\texttt{tower} give the three explicit lower bounds.
+The last uses a measurable envelope before applying the product
+measure formula.
+
+In \texttt{Hinge.lean}, \texttt{full} proves the full law,
+\texttt{range\_bound} controls the explicit function,
+\texttt{area} bounds the deleted measure and \texttt{achieves}
+packages existence, both laws, oscillation and measurability.
+The two files define their regions and weak laws independently
+with identical formulas. They were checked with Lean~4.37.0-rc2
+and Mathlib. The reported dependencies of the seven checked
+declarations are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Taking the infimum, the asymptotic notation
+and identifying the source regions with the definitions of
+\cite{ER} are mathematical deductions in this paper.
+The estimates leave a gap between the constants and give no
+improvement to the leading constant for integer progression-free sets.
+
+\section*{Acknowledgment}
+OpenAI Codex agents assisted with the construction, adversarial
+checks, formalization and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend}
+F.~A. Behrend, On sets of integers which contain no three terms in
+arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\bibitem{EHPS}
+C.~Elsholtz, Z.~Hunter, L.~Proske and L.~Sauermann,
+Improving Behrend's construction: sets without arithmetic progressions
+in integers and over finite fields,
+\href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290}.
+\bibitem{ER}
+C.~Elsholtz and A.~Roth, A tower of reducible sets and new lower bounds
+for three-term progression-free sets in $\mathbb F_p^n$ and in the integers,
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1},
+30 November 2026. Definitions 4.1, 4.4, 5.1 and 6.1, Remark 6.7.
+\bibitem{FS}
+A.~S. Donahue, A four-site obstruction to potentials on the
+unthinned sets of Elsholtz and Roth,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/34e5cd67b3111cc209b99e3878e56b365c3f0412/lab/remark67}{manuscript and Lean source}, 2026.
+\bibitem{EP}
+T.~F. Bloom (ed.), \emph{Erd\H os Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}
