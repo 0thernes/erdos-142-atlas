@@ -6,6 +6,8 @@
 
 [Reader’s guide](README.md) · [Roadmap items 8–28](lab/dyadic_splits/STATUS.md) · [Proof replay](lab/dyadic_splits/replay.txt). The program includes finite results, conditional criteria and open questions. Erdős #142 remains open.
 
+- Prove three families of [saturation bounds and a finite inverse test](lab/scale_windows/README.md). Distinguish the conditional counting application and audit the evidence for items 8–28.
+
 - **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 - **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open.

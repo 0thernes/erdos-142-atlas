@@ -3120,6 +3120,16 @@ with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline
     for split_row in csv.DictReader(split_file, delimiter="\t"):
         add(*(split_row[field] for field in ("id", "class", "zone", "finding", "evidence", "next", "status", "label")))
 
+add("SATWIN", "gap", "Unknown",
+    "All maximal k-AP-free sets in length N have size at least N^(7/12) for k >= 20, N^(24/41) for k >= 44 and N^(41/70) for k >= 92. A recurrence proves the entire family.",
+    "lab/scale_windows/One.lean; lab/scale_windows/Thin.lean; lab/scale_windows/Slots.tex",
+    "Determine the sharp exponents for fixed k.", "fixed", "proof-checked")
+
+add("DWIN", "gap", "Unknown",
+    "The finite prime scarcity inequality for an actual subset forces a local positive bend under the explicit product threshold.",
+    "lab/scale_windows/Prime.lean; lab/scale_windows/Product.lean; lab/scale_windows/Windows.tex",
+    "Test the required curvature decay for the actual extremal function.", "fixed", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
