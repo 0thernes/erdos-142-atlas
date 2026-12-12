@@ -71,6 +71,7 @@ EXPLICIT = {
     "CLAUDE.md": ("front-door", "agent entry point for Claude-family tools"),
     "GEMINI.md": ("front-door", "agent entry point for Gemini-family tools"),
     "ATLAS.md": ("front-door", "the master synthesis: the long read"),
+    "PREFIX_AND_GAP.md": ("front-door", "prefix profiles and persistent gaps with proof scope, replays and open questions"),
     "INDEX.md": ("front-door", "index of canonical files and their roles"),
     "ERDOS_142.md": ("evidence", "the prior long-form report, kept as evidence"),
     "FRONTIER.md": ("evidence", "the prior frontier note"),
