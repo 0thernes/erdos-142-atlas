@@ -12,6 +12,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
 | [Adjacent ratios, #27](lab/adjacent_windows/README.md) | derived, unrefereed | [Density-one power intervals](lab/adjacent_windows/paper.pdf), [Lean reduction](lab/adjacent_windows/Windows.lean) and size-model obstruction |
 | [Attack 25](lab/exceptional_cutoffs/README.md) | derived, unrefereed | [Cutoff comparison paper](lab/exceptional_cutoffs/cutoffs.pdf), four finite Lean modules and [45 ratios](lab/exceptional_cutoffs/ratios.tsv) |
+| [Item 26, sharp overlap penalty](lab/entropy_e1/README.md) | finite Lean proof, paper-only transfer | [Manuscript](lab/entropy_e1/crossing.pdf), exact equality examples and the degree-one test for E1 |
 | [Random hosts and SP-42](lab/entropy_transfer/README.md) | derived, unrefereed | [Working paper](lab/entropy_transfer/random-hosts.pdf), finite Lean proofs and [nearest-dimension comparison](lab/nearest_dimension/README.md) |
 | [Item 12, Fourier mixtures](lab/lasserre_fourier/README.md) | paper-only | [All-order Lasserre lower bound draft](lab/lasserre_fourier/FourierLasserre.pdf), finite replay and partial Lean verification |
 | [Interval Lasserre at 17](lab/interval_l2_13/README.md) | computer-assisted | Exact value 8, optimal 42-simplex, and [limits on the interval density](lab/interval_l2_13/interval.pdf) from 384/2687 to below 0.27624251 |
