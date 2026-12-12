@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 35 | 30 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 846 | 439 | — | 406 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 848 | 441 | — | 406 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -23,7 +23,7 @@ The research register counts historical observations about mathematics, software
 | Finding status | Rows | Interpretation |
 |---|---:|---|
 | open | 406 | The recorded question or action is outstanding in its source row. |
-| fixed | 332 | The row records a repair or a resolved defect. |
+| fixed | 334 | The row records a repair or a resolved defect. |
 | accepted | 91 | The observation or result is retained under its stated evidence label. |
 | refuted | 16 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |

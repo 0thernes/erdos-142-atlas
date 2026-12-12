@@ -1,0 +1,275 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp distribution bounds for progression-free sets as the forbidden length grows},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\rk}{r_k}
+\newcommand{\repo}[2]{\href{https://github.com/0thernes/erdos-142-atlas/tree/#1/lab/#2}{\texttt{\detokenize{#2}}}}
+\title[Distribution of extremal progression-free sets]{Sharp distribution bounds for progression-free sets as the forbidden length grows}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub \href{https://github.com/0thernes}{0thernes}.}
+\subjclass[2020]{Primary 11B25, Secondary 11B30, 05D05, 68V15}
+\keywords{Arithmetic progression, extremal set, discrepancy, Pearson divergence}
+\date{December 12, 2026}
+\begin{document}
+\begin{abstract}
+Partition an integer interval into at most $H$ arithmetic progressions and take
+a largest subset avoiding nonconstant $k$-term progressions. Compare the
+distribution of its points across the cells with that of the whole interval.
+For $2\le H=o(k)$ the worst total variation distance and the worst Pearson
+divergence are each asymptotic to $1/k$, uniformly over all interval lengths.
+Both vanish for $\log H=o(k\log k)$. The proof maximizes a signed defect of
+the extremal counting function and controls the contributions of very short
+cells by induction. One prime suffices. We also give finite relative density
+bounds and a Lean~4 formalization of the integer estimates.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $[n]=\{0,\ldots,n-1\}$ and let $\rk(n)$ be the largest cardinality
+of a subset containing no arithmetic progression of length $k$ with positive
+integer step. We ask how unevenly a maximizing set can meet a partition of
+$[n]$. A single cell of tiny relative length can carry a large density ratio.
+A squared discrepancy divided by the cell length is sensitive to this effect.
+
+Throughout $k\ge3$, $n\ge1$. Let $A$ attain $\rk(n)$ and let
+$B_1,\ldots,B_h$ partition $[n]$ into nonempty arithmetic progressions.
+Their steps may differ. Singletons are allowed. Put
+\[
+ R=\rk(n),\qquad u_i=|B_i|/n,\qquad v_i=|A\cap B_i|/R.
+\]
+The quantities of interest are
+\[
+ \TV(v,u)=\max_{J\subseteq\{1,\ldots,h\}}\left|\sum_{i\in J}(v_i-u_i)\right|,
+ \qquad
+ \chi^2(v\Vert u)=\sum_i\frac{(v_i-u_i)^2}{u_i}
+                 =\sum_i\frac{v_i^2}{u_i}-1,
+\]
+where in the maximum we index the cells by $1,\ldots,h$.
+Let $V_k(H)$ and $X_k(H)$ denote their respective suprema over all $n$,
+maximizers and partitions with $h\le H$.
+
+\begin{theorem}\label{main}
+For each integer budget $H=H(k)$ with $2\le H=o(k)$,
+\[
+       kV_k(H)\longrightarrow1,\qquad kX_k(H)\longrightarrow1 .
+\]
+For every $H\ge1$ satisfying $\log H=o(k\log k)$, both suprema tend to zero.
+\end{theorem}
+
+The earlier Atlas study \cite{uv} obtains the first total variation limit
+for $H=o(\sqrt{k})$ using two primes. It also shows vanishing total variation
+in the wider logarithmic range. Here a one-prime argument enlarges the
+sharp range and controls Pearson divergence. The inequality
+$\TV\le\frac12\sqrt{\chi^2}$ alone would lose the sharp order of total variation.
+The fixed-dilation density result in \cite{sg} and the relative window in
+\cite{uv} are related predecessors. We specify the finite improvements below.
+Erd\H{o}s problem \#142 \cite{ep} asks for an asymptotic formula for
+$\rk(n)$. These comparisons leave the fixed-$k$ formula open.
+
+\section{Preliminaries}
+Fix a prime $p\le k$ and abbreviate $b=p-1$, $\gamma=p/b$, $f(t)=\rk(t)$.
+We put $f(0)=0$. The function is increasing in the weak sense. Restriction
+to adjacent intervals gives $f(x+y)\le f(x)+f(y)$.
+Restriction to a progression of length $x$ gives at most $f(x)$ hits, by
+pulling back along its affine parametrization.
+
+\begin{lemma}[Prime digit construction]\label{lift}
+For every nonnegative integer $x$, $f(px)\ge b f(x)$.
+\end{lemma}
+\begin{proof}
+For a maximizing set $C$ in $[x]$, take the integers $pc+j$ with $c\in C$
+and $1\le j<p$. If the step of a forbidden progression is prime to $p$,
+its first $p$ terms visit every residue, contradicting the missing zero.
+Otherwise divide the step by $p$ and take integer quotients of the terms
+to find a forbidden progression in $C$.
+\end{proof}
+For $p=k$ this construction appears in Taranchuk \cite[Corollary 2.1]{tar}.
+The first $p$ terms suffice in the residue argument for every $k\ge p$.
+The formalization reuses the general digit and interval setup of \cite{ud}.
+
+\section{Formal proof of the finite comparisons}
+\begin{theorem}\label{comp}
+For every integer $x\ge0$ and integer $q\ge0$,
+\begin{equation}\label{line}
+ \frac{f(x)}{R}\le\gamma^q\frac{x}{n}+\frac1{b^{q+1}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Define $D(t)=nf(t)-tR$. Subadditivity gives $D(t+n)\le D(t)$,
+so the global maximum $M$ occurs at some $t\le n$.
+Lemma~\ref{lift} and monotonicity give
+\[
+ M\ge D(pt)\ge pD(t)-nf(t)\ge pM-nR .
+\]
+Hence $bM\le nR$, proving \eqref{line} for $q=0$. Apply this case to
+$p^q x$, use $f(p^qx)\ge b^q f(x)$, and divide by $b^q$.
+\end{proof}
+
+\begin{corollary}\label{den}
+Let $\delta(t)=f(t)/t$ for $t\ge1$. For $1\le n\le m\le p^q n$,
+\[
+ \gamma^{-(q+1)}\le\frac{\delta(m)}{\delta(n)}
+                 \le\gamma^{q+1}.
+\]
+In particular $\rk(m)\sim(m/n)\rk(n)$ as $k\to\infty$ whenever
+$1\le n\le m$ and $\log(m/n)=o(k\log k)$, with no restriction on how
+quickly $n$ grows. For integer $2\le T=T(k)=o(k)$,
+\[
+ \sup_{1\le n\le m\le Tn}
+ \left(\max\left\{\frac{\delta(m)}{\delta(n)},\frac{\delta(n)}{\delta(m)}\right\}-1\right)
+ \sim \frac1k .
+\]
+\end{corollary}
+\begin{proof}
+After dividing \eqref{line} by $x/n$ the error is at most $p^q/b^{q+1}$
+whenever $n\le p^qx$ and $x>0$. The two orders of the lengths give the
+bounds. This removes the extra denominator $1+1/p$ in the lower estimate
+of \cite{uv}. Choose the largest prime $p\le k$. The prime number theorem
+\cite{pnt} gives $p\sim k$, since every interval $((1-\epsilon)k,k]$
+contains primes for large $k$ and fixed $0<\epsilon<1$.
+Thus $q=\lceil\log_p(m/n)\rceil=o(p)$, so $\gamma^{q+1}\to1$.
+For the final assertion, use $q=1$ in \eqref{line} in both orders.
+The larger density ratio is at most $1+1/b+T/b^2$.
+At $n=k-1,m=k$ both counts equal $k-1$ and the excess is $1/(k-1)$.
+\end{proof}
+
+\begin{theorem}\label{tv}
+Every partition as above satisfies, for $q\ge0$ integral,
+\[
+       \TV(v,u)\le\gamma^q-1+h/b^{q+1}.
+\]
+\end{theorem}
+\begin{proof}
+Apply \eqref{line} to every cell of a subfamily $J$. Its excess mass is
+at most $(\gamma^q-1)\sum_{i\in J}u_i+|J|/b^{q+1}$.
+Apply the same bound to the complementary subfamily to control the deficit.
+\end{proof}
+
+\section{A second moment for cells of every size}
+The additive term in \eqref{line} becomes large after division by a tiny
+cell share. We use the prime lift a second time to eliminate this obstruction.
+
+\begin{lemma}\label{cell}
+Suppose $p\ge3$. For any integer $x\ge1$ and integer $0\le y\le f(x)$
+put $u=x/n$ and $v=y/R$. Then
+\begin{equation}\label{point}
+               v^2/u\le\gamma v+6/b^2 .
+\end{equation}
+Here $x$ may exceed $n$.
+\end{lemma}
+\begin{proof}
+Use induction on $\max(n-x,0)$. If $u\ge p^{-2}$, \eqref{line} at $q=1$
+gives $v/u\le\gamma+\gamma^2\le 15/4$. Multiplying $v\le\gamma u+1/b^2$
+by $v/u$ proves the claim with room to spare.
+
+If $u<p^{-2}$ then $v\le\gamma/p^2+1/b^2\le2/b^2$. By Lemma~\ref{lift},
+$by\le f(px)$. The induction parameter is smaller at $px$, so
+\[
+  \frac{v^2}{u}
+  =\frac p{b^2}\frac{(bv)^2}{pu}
+  \le\gamma^2v+\frac{6p}{b^4}.
+\]
+Since $\gamma^2-\gamma=p/b^2$, the excess over $\gamma v$ is at most
+$8p/b^4\le6/b^2$. The last inequality holds for $p\ge3$.
+\end{proof}
+
+\begin{theorem}\label{pearson}
+For $p\ge3$ and every integer $q\ge0$,
+\begin{equation}\label{xx}
+ \chi^2(v\Vert u)\le
+    \gamma^{q+1}-1+\frac{6h\,p^q}{b^{2q+2}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{cell} at $(p^q |B_i|, b^q |A\cap B_i|)$, admissible by
+iteration of Lemma~\ref{lift}. Multiplying the result by $p^q/b^{2q}$ gives
+\[
+ \frac{v_i^2}{u_i}\le\gamma^{q+1}v_i+\frac{6p^q}{b^{2q+2}} .
+\]
+Sum and use $\sum_i v_i=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+With $p$ the largest prime up to $k$, Theorem~\ref{tv} at $q=1$ and
+Theorem~\ref{pearson} at $q=0$ give
+\[
+ V_k(H)\le\frac1b+\frac H{b^2},\qquad
+ X_k(H)\le\frac1b+\frac{6H}{b^2}.
+\]
+For $n=k$ the only forbidden progression is the full interval.
+Take $A=[k-1]$ and the cells $A$ and $\{k-1\}$. Their shares are
+$u=((k-1)/k,1/k)$ and $v=(1,0)$, giving $\TV=1/k$ and $\chi^2=1/(k-1)$.
+This proves both sharp limits. For the logarithmic range take
+$q=\lceil\log_p H\rceil=o(p)$. The two additive terms are bounded by
+$\gamma^q/b$ and $6\gamma^{2q}/b^2$, respectively. Both tend to zero.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The standalone file \texttt{PrimeWindows.lean} uses Lean 4.35.0 core.
+It defines the maximum via existence and attainment over Boolean indicators.
+Primality is expressed by Euclid's divisibility criterion together with $p\ge2$.
+The signed defect uses integers. The other bounds clear positive denominators.
+A partition is a list whose flattened sites permute the interval.
+
+\smallskip
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declaration in \texttt{UniformDoubling}\\
+\midrule
+Digit lift and proportional error & \texttt{prime\_lift}, \texttt{discrepancy}\\
+All lengths and scale powers & \texttt{comparison}, \texttt{relative}\\
+Relative limit and bounded ratios & \texttt{relative\_asymptotic}, \texttt{relative\_one}\\
+Events and endpoint example & \texttt{event\_bound}, \texttt{sharp\_event}\\
+Second moment and summation & \texttt{cell\_energy}, \texttt{pearson}\\
+Exact common denominator & \texttt{mass2\_exact}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \texttt{pearson} choose $d$ equal to the product of the positive cell
+lengths. Then each integer division $dn|A\cap B_i|^2/|B_i|$ is exact.
+Division of the formal conclusion by $b^{2q+2}dR^2$ gives \eqref{xx}
+after subtracting one. The formal relative limit uses integer tolerances
+$L\ge2$ with $L(q+1)\le p$ eventually for each $L$. The prime number
+theorem, the logarithmic parametrization, division into real ratios and the
+supremum limits are deductions in this paper. No formalization of the
+prime number theorem is assumed in the Lean file.
+
+The separate Python enumeration tests 1,310,710 subsets for
+$3\le k\le12$ and $0\le n\le16$. It checks interval cuts and residue
+partitions through $n=12$, including 16,913 Pearson tests. The computation
+is independent of the proofs. The content identifier of the Lean file is
+\begin{center}\small\texttt{swh:1:cnt:387ad263bb3c20662e80549dd1a1dc5fb3e55b0d}.\end{center}
+It identifies the source bytes independently of archive ingestion.
+
+\paragraph{Scope and provenance.}
+The author directed the project. Codex agents assisted with the arguments,
+formalization, computations and writing. This preprint makes no claim of
+priority or independent peer review. Whether the sharp range extends to
+linear budgets remains a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{pnt} T. M. Apostol, Prime numbers, in \emph{NIST Digital Library of
+Mathematical Functions}, \href{https://dlmf.nist.gov/27.2.E3}{Eq.~27.2.3}.
+\bibitem{sg} A. S. Donahue, Sharp density variation for progression-free sets
+as the progression length grows, Atlas study
+\repo{559bcc42355159553513ba6ca8ac08e59f19b948}{scale_growth}, 2026.
+\bibitem{ud} A. S. Donahue, Uniform dilation bounds for progression-free sets,
+Atlas study \repo{57cd48908931c790f249cc534efabbd5a69147f1}{uniform_doubling}, 2026.
+\bibitem{uv} A. S. Donahue, How evenly do extremizers meet arithmetic
+progressions?, Atlas study
+\repo{28040387b9a49e62464276173259324fc770fcfd}{uniform_variation}, 2026.
+\bibitem{ep} T. F. Bloom, \href{https://www.erdosproblems.com/142}{Erd\H{o}s
+problem \#142}, Erd\H{o}s Problems.
+\bibitem{tar} V. Taranchuk, A constructive lower bound on Szemer\'edi's theorem,
+\href{https://arxiv.org/abs/1711.04183v2}{arXiv:1711.04183v2}, 2017.
+\end{thebibliography}
+\end{document}

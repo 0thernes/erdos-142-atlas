@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 893,
-    "merged_claims": 893,
+    "input_claims": 895,
+    "merged_claims": 895,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 872,
+      "in": 874,
       "out": 19,
       "unknown": 0,
       "conflict": 2
@@ -495,9 +495,9 @@
   "stratification": {
     "counts": {
       "object": 297,
-      "construction": 70,
+      "construction": 71,
       "asymptotic": 138,
-      "meta": 388
+      "meta": 389
     },
     "reflection_edges": []
   },
@@ -31347,6 +31347,74 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "d4fb36734262af557bf1937e61ac3211148940235d2144293c7fcd537533636b",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "TSD4CF",
+      "seat": "GLM",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "The two-state witness of 555tery passes all 4227201 exact nodal inequalities without rounding the integration limits. The claimed integer application is reported separately.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "TSD4C, lab/behrend_issue6_exact/independent.py, lab/behrend_issue6_exact/exact.txt, lab/reflection_transfer/README.md"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"TSD4C, lab/behrend_issue6_exact/independent.py, lab/behrend_issue6_exact/exact.txt, lab/reflection_transfer/README.md\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "construction",
+      "fingerprint_hash": "d9235d9bb7cbf65c0ee973b9b7280274e79c285aa639379ce8060439fbc239c7",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "BDL4F",
+      "seat": "GLM",
+      "zone": "Formalization",
+      "cls": "gap",
+      "statement": "The signed integral kernels in the affine slice model have sharp common weight 5/4 and worst product growth rate 1/2.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "BDL4, lab/behrend_signed_radius/SignedRadius.lean, lab/behrend_signed_radius/verification.txt"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "fixed",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"BDL4, lab/behrend_signed_radius/SignedRadius.lean, lab/behrend_signed_radius/verification.txt\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "575fdfb2f006712df295b6c25c11edaa4cac3f6156160dcf38ff1d6d38d8458c",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

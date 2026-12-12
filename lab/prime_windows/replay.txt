@@ -1,0 +1,3 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PASS Lean 22 dependency reports 83d7b6ac7c255b1507bf89c7ac64165a171be978e442b43ed94f2672270bb0e4
+PASS independent integer replay including Pearson and endpoint controls
