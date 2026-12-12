@@ -184,6 +184,14 @@ class DossierNumbers(unittest.TestCase):
             self.assertIn("/main/" + path, self.page)
             self.assertTrue((ROOT / path).is_file())
 
+    def test_p9_upper_bound_scope(self):
+        self.assertIn('id="p9"', self.page)
+        self.assertIn("The analytic argument is paper-only", self.text)
+        for filename in ("P9.pdf", "README.md", "HigherLengths.md"):
+            path = "lab/p9/" + filename
+            self.assertIn("/main/" + path, self.page)
+            self.assertTrue((ROOT / path).is_file())
+
     def test_sampled_interval_update(self):
         self.assertIn('id="sp42"', self.page)
         self.assertIn("SP-43", self.text)

@@ -674,6 +674,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="sp43">What a degree cap costs</h3>
 <p><b>11 December 2026 · SP-43 · paper-only.</b> Restrict the host so each point lies in at most D progressions, then maximize the log count over such hosts. For triples the draft reduces the error relative to the extremal size from an inverse cube root to an inverse square root of D, up to subpolynomial factors. Lean verifies the finite bound on recorded choices.</p>
 <p>The missing estimate concerns sets just above the maximum progression-free size. If the number of progressions per point must grow without bound for every fixed fractional excess, sharp counting follows. The converse is unproved. The draft gives a separate necessary test for triples that uses only hosts of maximum degree five. SP-43 remains open. %s · %s.</p>
+<h3 id="p9">A numerical three-term upper bound</h3>
+<p>The P9 draft gives the coefficient 2<sup>−22</sup> for n ≥ 16 at Raghavan’s scale. The sixth-root exponent stays the same. The analytic argument is paper-only. Lean checks a counterexample to the literal smoothing statement in v3, Theorem 4.9, and selected arithmetic in the proposed repair. The Rankin construction excludes this scale for k ≥ 65. %s · %s · %s</p>
 <h3 id="p11">Five-term digit lifts and the staircase test</h3>
 <p><b>11 December 2026 · P11 · unrefereed.</b> A digit alphabet of limiting density 7/12 gives a binary loss coefficient of 5.517446 for five-term progressions, compared with O’Bryant’s 6. The exponent stays at 1/3. Hunter previously announced a constant saving. Lean verifies the finite exclusion and a four-term obstruction. The averaging argument and the asymptotic bound remain paper-only.</p>
 <p>Across lengths 3 through 16 the proposed staircase fits the constructed bounds much better than the finite optima. Neither comparison decides the conjecture. %s · %s</p>
@@ -685,6 +687,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("seats/codex-sp42.md", "Source audit and rounding certificate"),
        src("lab/entropy_transfer/degree-transfer.pdf", "Degree cap paper"),
        src("lab/entropy_transfer/degree-five.csv", "Exact triple witnesses"),
+       src("lab/p9/P9.pdf", "P9 paper"),
+       src("lab/p9/README.md", "Proof scope and replay"),
+       src("lab/p9/HigherLengths.md", "Higher lengths"),
        src("lab/p11_staircase/paper.pdf", "Digit lifts paper"),
        src("lab/p11_staircase/README.md", "Data, proof scope and reproduction"))))
 
