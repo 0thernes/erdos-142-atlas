@@ -805,6 +805,7 @@ lab/lasserre_fourier/SliceParseval.lean	-	-	yes	4	0	0	no	no
 lab/mb5_boundary/BreakerFirst.lean	-	-	no	12	0	0	no	no
 lab/mb5_boundary/Menu.lean	-	-	no	8	0	0	no	no
 lab/mb5_boundary/Pairing.lean	-	-	no	3	0	0	no	no
+lab/mesh_barrier/MeshBarrier.lean	-	-	no	11	0	0	no	no
 lab/nearest_dimension/NearestDimension.lean	-	-	no	14	0	0	no	no
 lab/one_sided/Margin.lean	-	-	no	8	0	0	no	no
 lab/p11_staircase/lean/Digits.lean	-	-	no	16	0	0	no	no
