@@ -8,6 +8,13 @@
 
 - Added three papers and 18 Lean modules across two independent packages. Each package includes a replay script, transcripts, hashes and a statement of proof scope.
 
+- [Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · Nine Lean modules, an exact obstruction at two prefixes and a [separate arithmetic replay](lab/issue6_review/README.md) for issue 6. [Linux verification](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/48969863741).
+
+## v0.25.1 · 12 December 2026
+
+- **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+- [Triangular weights](lab/triangle_criterion/README.md) give a finite inverse for interval doubling, a summable excess bound and a joint counting criterion. Both studies now have a [continuous replay](.github/workflows/triangle-and-interpolation.yml).
+
 ## v0.25.0 (Saturation, interval growth and dyadic density losses) — 2026-12-12
 
 [Release notes and verification guide](docs/RELEASE_v0.25.0.md) · Erdős #142 remains open.

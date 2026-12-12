@@ -228,6 +228,12 @@ BOUNDS.extend([
 
 # t36u (2026-12-07 PT): unverified constants-page claims that lead the atlas (teorth/optimizationproblems 4a, 4c).
 BOUNDS.extend([
+    ('CONE6A', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.50735', 'dhrstrijker', 'lower', 'lambda = 0.58002. Reported Lean threshold. No local build of the external development.', 'reported', 'https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/lean/Statements.lean'),
+    ('CONE6B', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.50725', 'dhrstrijker', 'lower', 'lambda = 0.580036. Separate manuscript threshold with a numerical certificate.', 'reported', 'https://github.com/dhrstrijker/roth-cone-tower-diamond/blob/3eafa7520bcba2c56e42603ef81edb311c1f1283/paper/main.tex'),
+    ('DELD6', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.505367578', 'Deldor14', 'lower', 'lambda = 0.580509532383. Two-state reflected successor and displacement. This row records the leading term only.', 'reported', 'https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md'),
+    ('POK57', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.505367429', 'Danil Pokulevskii (555tery)', 'lower', 'lambda = 0.58050957. Historical step 57, superseded by POK61. Input conversion only.', 'reported', 'https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-7558369402'),
+    ('POK61', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.5053671906', 'Danil Pokulevskii (555tery) on Deldor14', 'lower', 'lambda = 0.58050963. Fixed displacement and witness replayed. Geometry under review.', 'reported', 'https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367'),
+    ('OS6B', 'k=3', 'Proposed r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C < 2.505367111909', 'Alexander Stephen Donahue on POK61', 'lower', 'lambda = 0.58050964981133. Conditional on geometric transfer. Exact node ratios and signed interpolation. Scalar Lean checks only. Priority: unverified.', 'unverified', 'lab/one_sided/README.md'),
     ("KAW4C", "k=3", "r_3(N) ≥ N 2^(-(C+o(1)) sqrt(log_2 N)) with C ≤ 2.5856858564",
      "Reid Ryo Kawane 2026-12-10 (v4)", "lower",
      "Depth-four affine side tower at lambda = 56030279/100000000. Catalogue marked with an asterisk. The outside replay explicitly limits the scope of its review.",
@@ -3153,6 +3159,15 @@ add("BDL4F", "gap", "Formalization",
     "The signed integral kernels in the affine slice model have sharp common weight 5/4 and worst product growth rate 1/2.",
     "BDL4, lab/behrend_signed_radius/SignedRadius.lean, lab/behrend_signed_radius/verification.txt",
     "Verify the eight model assumptions of the separate depth theorem in Lean.", "fixed", "proof-checked")
+
+add("MARG6F1", "gap", "Everything",
+    "On the pinned POK61 grid all 4227201 exact ratios (Tf-2)/f exceed 0.58050964981133. The minimum is at (17,104).",
+    "lab/one_sided/nodes.py, spot_check.py and replay.txt, priority: unverified",
+    "Review the signed curvature and the transfer separately.", "fixed", "computer-assisted")
+add("MARG6F2", "gap", "Everything",
+    "The old allowance and a margin of four imply the stronger node rate 0.5805096304 from the two scalar hypotheses alone.",
+    "lab/one_sided/Margin.lean, raiseAll and tight, priority: unverified",
+    "A larger gain uses more information from the witness.", "fixed", "proof-checked")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

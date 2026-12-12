@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,68,94}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={One infinite set for all finite progression-free optima},pdfauthor={Alexander Stephen Donahue}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title[One infinite set for all finite optima]{One infinite set for all finite\\ progression-free optima}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{Independent Researcher, Spokane, Washington.
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}.
+\href{https://github.com/0thernes}{GitHub 0thernes}.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25. Secondary 11B30, 05D05, 68V15}
+\keywords{Arithmetic progressions, infinite sets, extremal functions, simultaneous approximation, Lean 4}
+\begin{document}
+\begin{abstract}
+Let $r_k(N)$ be the largest size of a subset of $[0,N)$ containing
+no nonconstant $k$-term arithmetic progression.
+As $k$ grows, a single infinite set without such progressions
+can attain at least $1-(4+o(1))/k$ of the maximum
+simultaneously at every positive prefix length.
+For $k\equiv3\pmod 6$, $k\ge9$, the exact minimum worst relative loss
+on the two prefixes of lengths $2k-1$ and $3k-1$ is $1/(3k-4)$.
+Thus no uniform error $o(1/k)$ is possible.
+The leading constant four is optimal for the specified dyadic
+construction with prescribed gaps. The unrestricted best constant
+and the fixed-$k$ asymptotic formula remain open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+How many points can be kept if all later choices must extend the same
+prefix? For nine-term progressions there is already a precise conflict at
+seventeen sites. The optimum is $16$, but keeping all sixteen points
+limits the count through site $26$ to $22$. Optimizing directly at
+length $26$ gives $23$.
+
+Erd\H{o}s problem 142 asks for an asymptotic formula for the finite
+extremum at fixed progression length \cite{erdos}. We study the cost of
+requiring a single witness across the entire sequence of finite problems.
+The infinite constructions of Moser \cite{moser} and Shkredov
+\cite{shkredov} give background for using separated blocks.
+The companion study \cite{prefix} treats infinite sets avoiding triples,
+including an all-prefix factor of one quarter. We let the forbidden
+length grow and compare directly with the true finite maximum at each
+length. The order of the quantifiers is important. The infinite set may
+depend on $k$, and the bound is uniform over $N$, including small values
+and lengths inside a partially seen block.
+
+\subsection*{Preliminaries}
+Write $I_N=[0,N)\cap\NN$. A set is $k$-free if it contains no
+$a,a+d,\ldots,a+(k-1)d$ with $d$ a positive integer.
+Put $A(N)=\card{A\cap I_N}$ and denote the maximum over $k$-free
+subsets of $I_N$ by $r(N)=r_k(N)$. For $k\ge3$ and $N\ge1$ this
+number is positive. Also $r(0)=0$. Restricting to consecutive pieces
+gives monotonicity and $r(m+n)\le r(m)+r(n)$. Our parameter is
+\[
+ D_k=\inf_{\substack{A\subseteq\NN\ \mathrm{infinite}\\A\ \mathrm{is}\ k\mathrm{-free}}}
+       \ \sup_{N\ge1}\left(1-\frac{A(N)}{r_k(N)}\right).
+\]
+A lower bound on this quantity may come entirely from early prefixes.
+Such a bound need not hold if the supremum is replaced by a limit superior
+as $N\to\infty$.
+
+\begin{theorem}\label{upper}
+For each $k\ge6$ there is an infinite $k$-free set $A$ such that
+for every prime $5\le p<k$, writing $P=p-1$,
+\[
+ 1-\frac{A(N)}{r(N)}\le \frac4P+\frac8{P^2}
+ \qquad(N\ge1).
+\]
+For the same set the loss at every power of two is at most $2/P$.
+In particular $\limsup_{k\to\infty} kD_k\le4$.
+\end{theorem}
+
+\begin{theorem}\label{lower}
+For $k=6t+3$, $t\ge1$ an integer,
+\[
+ r_k(2k-1)=2k-2,\qquad r_k(3k-1)=3k-4.
+\]
+Among all $k$-free sets, even requiring infinitude, the least possible
+maximum of the relative losses at these two lengths is exactly
+$1/(3k-4)$. Consequently
+\[
+ \tfrac13\le\limsup_{k\to\infty} kD_k\le4.
+\]
+\end{theorem}
+
+\begin{theorem}\label{sharp}
+For $k\ge6$, suppose a $k$-free set is empty on
+$[L,L+g(L))$ for every $L=2^j$, where
+$g(L)=\lfloor(2L-1)/(k-1)\rfloor$. Then
+\[
+ \limsup_{j\to\infty}
+ \left(1-\frac{A(2^j+g(2^j))}{r(2^j+g(2^j))}\right)
+ \ge \frac4{k+1}.
+\]
+The set in Theorem~\ref{upper} has these gaps.
+Hence for this construction the first-order worst loss is exactly $4/k$,
+even if one ignores an arbitrary finite initial segment.
+\end{theorem}
+
+\section{A prime comparison}
+We give the details of the rounding argument from the partial-block
+method in \cite{scale}. Throughout this section $p$ is a prime with
+$5\le p<k$.
+
+\begin{lemma}\label{prime}
+If $pz\le iB$ for nonnegative integers $z,i,B$, then
+$P r(z)\le i r(B)$. Consequently for $0\le x\le L$,
+\begin{align}
+ P r(g(L))&\le 2r(L),\label{gap}\\
+ P(r(x)+r(L-x))&\le(P+2)r(L).\label{split}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $B=ap+b$, $0\le b<p$. From a $k$-free set $T$ form
+$\{pu+v:u\in T,\,0\le v<p-1\}$. Any forbidden progression must
+have step divisible by $p$, since otherwise its first $p$ residues
+include the missing residue. Division in a single residue class would
+give a forbidden progression in $T$. Thus $r(B)\ge P r(a)$.
+
+If $r(a+1)=r(a)$, then $z\le i(a+1)$ and the assertion follows by
+subadditivity. Otherwise $r(a+1)=r(a)+1$ and every optimizer at
+$a+1$ includes the last site. Lifting it and cutting at $B$ gives
+$r(B)\ge P r(a)+b$. Since $z\le ia+ib/p$,
+\[
+ P r(z)\le iP r(a)+P( z-ia)_+\le iP r(a)+ib.
+\]
+This proves the first claim. Now $pg(L)\le 2L$ gives \eqref{gap}.
+For $L>0$ apply the first claim to the two pieces using
+$\lceil px/L\rceil$ and $\lceil p(L-x)/L\rceil$, whose sum is
+at most $p+1$. The case $L=0$ is immediate.
+\end{proof}
+
+\section{Proof of the simultaneous upper bound}
+Choose $0\in A$. For every power $L=2^j$, $j\ge0$, select any
+$k$-free optimizer $T_L\subset I_L$. In $[L,2L)$ take exactly
+\[
+ L+\bigl(T_L\cap[g(L),L)\bigr).
+\]
+Consider the block containing the last term of a proposed progression.
+Its step is at most $g(L)$, too small to enter the occupied part of
+that block from below $L$. A progression entirely within the block is
+excluded by the choice of $T_L$. The construction therefore works
+without any compatibility conditions between the optimizers.
+
+Write $S(L)=A(L)$ and $a=P-2$. Deleting the initial gap costs at
+most $r(g(L))$ points. Cutting the block at $L+x$ leaves at most
+$r(L-x)$ points unseen. By \eqref{gap},
+\begin{equation}\label{through}
+ P\bigl(S(L)+r(L)\bigr)\le
+ P\bigl(A(L+x)+r(L-x)\bigr)+2r(L),\qquad 0\le x\le L.
+\end{equation}
+In particular $P S(2L)\ge P S(L)+a r(L)$. Every block contributes
+at least one point. Induction using $r(2L)\le 2r(L)$ gives
+\begin{equation}\label{end}
+ a r(L)\le P S(L).
+\end{equation}
+
+\begin{lemma}\label{back}
+For every power of two $L$ and every $0\le x\le L$,
+\[
+ a\bigl(r(x)+r(L-x)\bigr)\le P S(L)+4r(x).
+\]
+\end{lemma}
+\begin{proof}
+For $x=0$ use \eqref{end}. If $L\le2x$, \eqref{split} and
+$r(L)\le r(x)+r(L-x)$ give
+\[
+ a(r(x)+r(L-x))\le P r(L)\le P S(L)+2r(L)\le P S(L)+4r(x).
+\]
+Otherwise reduce from $L$ to $L/2$. The increase on the left costs
+at most $a r(L/2)$ by subadditivity, and $P S(L)$ increases by at
+least that much. This proves the claim by induction. In particular the
+split error is charged at a scale at most twice the cut length.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{upper}]
+Put $N=L+x$ with $L\le N\le2L$, and write
+$R=r(N)$, $B=r(L)$, $X=r(x)$ and $Y=r(L-x)$.
+Combining $R\le B+X$, Lemma~\ref{back} and \eqref{through} gives
+\[
+ aR\le P A(N)+4X+2Y.
+\]
+Indeed, replace $aX$ by $P S(L)+4X-aY$ and then apply
+\eqref{through}. The two applications of \eqref{split} give
+\[
+ 4X+2Y\le 2(X+B)+4B/P\le (2+8/P)R.
+\]
+Rearranging proves the asserted bound at every prefix.
+The endpoint estimate is \eqref{end}. By the prime number theorem
+\cite{pnt}, the largest prime strictly below $k$ satisfies $p/k\to1$.
+This gives the stated limiting upper bound.
+\end{proof}
+
+\section{Two incompatible optima}
+\begin{proof}[Proof of Theorem~\ref{lower}]
+Use one-based sites in this proof. At length $2k-1$ a set missing
+just one site must miss $k$, since the two end windows of length $k$
+intersect there alone. This deletion works, since the only possible
+step-two progression uses all odd sites, including $k$, and no larger
+step fits.
+
+If the first optimum is attained, the window $[k+1,2k]$ forces the
+omission of $2k$. Two disjoint step-three progressions starting at
+$1$ and $2$ fit in $[1,3k-1]$. Both avoid the multiples of three
+$k$ and $2k$, so two more omissions are necessary. At most $3k-5$
+points can remain. If the first optimum is missed, the last $k$ sites
+still require a hole, giving at most $(2k-3)+(k-1)=3k-4$ points.
+
+The latter bound is attained by omitting $k,2k-2,3k-4$. There is
+no run of $k$ sites. Every odd step-two progression (one starting at
+an odd site) contains $k$, and every even one contains $2k-2$.
+For the latter assertion its initial site is at most $k+1$ and its
+last site is at least $2k$. The only step-three starts are $1$ and $2$.
+Their progressions meet $2k-2$ and $3k-4$, respectively, because
+$3\mid k$. Larger steps cannot fit.
+
+At least one point is lost on one of the two prefixes, and the larger
+denominator is $3k-4$. Conversely, omit $k,2k,2k+1,2k+2$ from
+$[1,3k-1]$. The first two holes meet every step-one or step-two
+progression, and the other two meet the step-three progressions.
+This gives the exact smaller optimum and loses just one point on
+the larger prefix. An infinite extension is obtained by repeatedly
+adjoining a point more than twice the previous maximum. A new last
+term of a progression would be at most twice its penultimate term.
+\end{proof}
+
+\section{A limitation of the prescribed gaps}
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Write $\alpha=2/(k-1)$. Fix $d\ge1$, let $m=2^d$, and set
+$B=2^b$, $L=mB$, $N=L+g(L)$. The usable length in any block
+$[U,2U)$ is at most $(1-\alpha)U+1$. For $U=2^iB$ it can be
+covered by at most $(1-\alpha)2^i+1$ intervals of length at most
+$B$, since $\lceil v/B\rceil\le(v+B-1)/B$ for integer $v$.
+Set $C=(1-\alpha)m+d+1$. Counting the portion before $B$ and
+the $d$ subsequent blocks gives
+\[
+ A(N)\le \left[1+(1-\alpha)(m-1)+d\right]r(B)\le C r(B).
+\]
+Tiling the remaining interval $[N,2L)$ in the same way gives
+$r(2L)\le r(N)+C r(B)$.
+
+For every fixed $d$ and $0<\epsilon<1$ there are arbitrarily large
+$b$ with $r(2L)\ge 2m(1-\epsilon)r(B)$. Otherwise the density would
+decay geometrically on iterating the map $b\mapsto b+d+1$ beyond
+some starting index. This contradicts the lower bound
+$r_k(n)\ge r_3(n)\ge n\exp(-O(\sqrt{\log n}))$ of Behrend
+\cite{behrend}. On these indices
+\[
+ \frac{A(N)}{r(N)}\le\frac{C}{2m(1-\epsilon)-C}
+\]
+when the denominator is positive. Take $d$ large enough that $C<2m$,
+let $\epsilon$ decrease to zero, and finally let $d$ tend to infinity.
+The right side tends to $(1-\alpha)/(1+\alpha)$. Subtracting from
+one gives $4/(k+1)$.
+\end{proof}
+
+\section{Formal proof and Lean 4 verification architecture}
+The finite arguments use Lean 4.35.0 with its standard library.
+The files \texttt{Growth} and \texttt{Mesh} reproduce the prime
+construction of \cite{scale}. The maximum is taken over Boolean
+indicators on the nonnegative integers. Restriction to a finite
+interval and extension by zeros identify it with $r_k(N)$.
+The definition of primality is divisibility by positive units and the
+number itself, with $p\ge2$. No numerical search provides proof inputs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.68\linewidth}@{}}
+\textbf{Module}&\textbf{Proof scope}\\[3pt]
+\texttt{Costs}&Integer prime comparison and both consequences in Lemma~\ref{prime}.\\
+\texttt{Blocks}&One free indicator containing $0$ and satisfying the exact block rule.\\
+\texttt{Tracking}&Endpoint and cut inequalities, including zero-length parts.\\
+\texttt{UniformPrefix}&Simultaneous finite error bound for all lengths, with unbounded counts for a single indicator.\\
+\texttt{Obstruction}&Both maxima, incompatibility and the relative lower bound.\\
+\texttt{Attain}&A single free witness realizing the two finite counts giving equality.\\
+\texttt{Sharp}&Finite covering estimates used for the gap obstruction.\\
+\end{tabular}
+\end{center}
+The extension of the two-prefix witness to infinity, prime asymptotics,
+Behrend input and limiting deductions are written arguments.
+The finite checks in the accompanying script are independent of
+the Lean proofs. A worst loss over all $N$ is a stronger requirement
+than a bound restricted to sufficiently large $N$. Determining the
+best unrestricted coefficient and the fixed-$k$ asymptotic equivalent
+in Erd\H{o}s problem 142 remain open here.
+
+\section*{Acknowledgments and status}
+This study builds on the Erd\H{o}s 142 Atlas and Frontier Dossier.
+Codex and ChatGPT agents assisted with discovery, proof checking,
+testing and drafting. This research preprint has not been independently
+refereed. Priority has not been established.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom (ed.), \emph{Erd\H{o}s Problems, problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{moser} L. Moser, On non-averaging sets of integers,
+\emph{Canad. J. Math.} \textbf{5} (1953), 245--252.
+\bibitem{shkredov} I. D. Shkredov, Szemer\'edi's theorem and problems on
+arithmetic progressions, \emph{Russian Math. Surveys}
+\textbf{61} (2006), 1101--1166.
+\bibitem{prefix} A. S. Donahue, \emph{Prescribed prefix counts in infinite sets
+without three-term progressions}, Frontier Dossier, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/c3a1a45/lab/prefix_profiles}{research files}.
+\bibitem{scale} A. S. Donahue, \emph{Sharp density variation for progression-free sets
+as the progression length grows}, Frontier Dossier, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/903a284/lab/scale_growth}{research files}.
+\bibitem{pnt} H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53}, 2004.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three terms in
+arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\end{thebibliography}
+\end{document}
