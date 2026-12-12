@@ -1,5 +1,7 @@
 # Index — Erdős #142 Atlas
 
+[Three-part interval bounds](lab/three_part_splits/README.md) · The least additive constant at coefficient 14 lies in [3/5, 9/5]. The upper bound also holds at coefficient 7. [Proof](lab/three_part_splits/Endpoint.lean) · [Finite search](lab/three_part_splits/check.py)
+
 [Prime-length transversals](lab/prime_thresholds/Grid.pdf) · [Mixed thresholds](lab/prime_thresholds/Thresholds.pdf) · [Local curvature](lab/local_curvature/Curvature.pdf) · [Reproduction and proof boundaries](lab/prime_thresholds/README.md)
 
 [Five-term construction](lab/scale_stability/FiveTerms.pdf) · [Density stability](lab/scale_stability/Stability.pdf) · [Lean proofs and replay](lab/scale_stability/README.md) · [Roadmap audit](lab/scale_stability/audit.md) · [Tower comparison](docs/TOWER_COMPARISON.md)

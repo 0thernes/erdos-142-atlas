@@ -3173,6 +3173,11 @@ with (ROOT / "seats" / "codex-dyadic-splits.tsv").open(encoding="utf-8", newline
     for split_row in csv.DictReader(split_file, delimiter="\t"):
         add(*(split_row[field] for field in ("id", "class", "zone", "finding", "evidence", "next", "status", "label")))
 
+add("TSPLIT", "gap", "Asymptotics",
+    "For every k at least three the relative loss of any interval cut is at most four fifths. Its shell maxima sum to at most 9/5 plus seven times the logarithmic density drop over each block. This improves DSC2.",
+    "lab/three_part_splits/Pair.lean and lab/three_part_splits/Endpoint.lean",
+    "Determine the sharp additive constant at coefficient 14, now between 3/5 and 9/5.", "fixed", "proof-checked")
+
 add("SATWIN", "gap", "Unknown",
     "All maximal k-AP-free sets in length N have size at least N^(7/12) for k ≥ 20, N^(24/41) for k ≥ 44 and N^(41/70) for k ≥ 92. A recurrence proves the entire family.",
     "lab/scale_windows/One.lean; lab/scale_windows/Thin.lean; lab/scale_windows/Slots.tex",

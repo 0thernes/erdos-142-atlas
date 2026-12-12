@@ -545,6 +545,10 @@ jobs:
           diff -u ../lab/out/lean_axioms.log "$RUNNER_TEMP/formula-axioms.txt"
       - name: Check frontier theorems, axiom reports and a false walk claim
         run: python3 -B scripts/verify_frontier_lean.py
+      - name: Check joint defect profiles, transition lemmas and the strict endpoint control
+        run: python3 -B lab/power_profiles/replay.py
+      - name: Check least future gaps and fixed-index frequency
+        run: python3 -B lab/profile_supplement/replay.py
       - name: Check both five-term certificate implications and periodic words
         working-directory: lab/atlas_review_20261130
         run: |

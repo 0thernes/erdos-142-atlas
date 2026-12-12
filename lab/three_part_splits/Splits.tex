@@ -1,0 +1,274 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{123D56}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Three-part bounds for interval splits in progression-free sets},
+pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}Three-part bounds for interval splits\\in progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ be the largest size of a subset of an interval of length $n$
+without a nonconstant $k$-term arithmetic progression. Separately optimizing
+the two sides of a cut can overestimate this maximum. We bound the relative
+excess by $4/5$ at every cut. On any consecutive block of dyadic shells,
+the sum of the worst relative excesses is at most $9/5+7\Delta$, where
+$\Delta$ is the logarithmic density drop across the block.
+The proof uses a three-part maximum and a family of cuts near the midpoint.
+The upper bounds are formalized in Lean 4.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D10, 68V15.
+
+\section{Introduction and preliminaries}
+Fix $k\ge3$ and write $r(n)=r_k(n)$ on $\{0,\ldots,n-1\}$, with
+$r(0)=0$. Restriction and translation give monotonicity and
+$r(x+y)\le r(x)+r(y)$. For nonnegative integers $j,a,H$, put
+\[
+ F_j=r(2^j),\qquad
+ L_j=\max_{2^j\le x+y\le 2^{j+1}}\left(\frac{r(x)+r(y)}{r(x+y)}-1\right),
+ \qquad \Delta=\log\frac{2^H F_a}{F_{a+H}} .
+\]
+We use natural logarithms. Adjacent shells share an endpoint.
+The previous upper bound for the sum was $8+14\Delta$ \cite{dyadic}.
+The question in \cite{issue} fixes the coefficient at 14 and asks for
+the least possible additive term.
+
+\begin{theorem}\label{main}
+For all $k\ge3$ and $a,H\ge0$ we have
+\[
+  \Delta\le\sum_{j=a}^{a+H-1}L_j\le\frac95+7\Delta .
+\]
+In addition, $5(r(x)+r(y))\le9r(x+y)$ for all $x,y\ge0$.
+\end{theorem}
+
+Since $\Delta\ge0$, the least additive term at coefficient 14 is now
+in $[3/5,9/5]$. The lower endpoint follows from the finite example in
+Section~\ref{checks}. The same interval applies separately at coefficient 7.
+Neither optimality nor pointwise convergence of $L_j$ follows. The asymptotic
+formula requested in Erd\H os problem 142 remains open in this study.
+
+\section{A three-part allowance}
+
+\begin{lemma}[Gluing]\label{glue}
+If $p\ge q\ge0$ and $2p+q\le n+1$, then $r(p)+r(q)\le r(n)$.
+\end{lemma}
+\begin{proof}
+Put optimal sets at the ends of the interval, leaving $g=n-p-q\ge p-1$
+unoccupied sites. The case $p=0$ is immediate. A progression crossing
+the gap has step at least $g+1$. Among its first three terms, two belong
+to the same block and are at distance at most $p-1\le g$. This is impossible.
+\end{proof}
+
+For $m\ge1$ introduce the integer
+\[
+ B(m)=\max_{\substack{s\in\{1,2\}\\ x+y+z=sm}}
+ \bigl(r(x)+r(y)+r(z)-s\,r(m)\bigr).
+\]
+All parts in this paper are nonnegative integers. A zero third part
+is allowed, so $B(m)\ge0$. The two totals make it possible to use
+the same allowance after doubling the scale.
+
+\begin{lemma}\label{budget}
+Let $F=r(m)$ and $D=2F-r(2m)$. Then
+\[
+ B(m)\le F,\qquad B(2m)\le B(m)+2D .
+\]
+For any $m\le x+y\le2m$ one has
+$r(x)+r(y)-r(x+y)\le B(m)+D$.
+\end{lemma}
+\begin{proof}
+For a partition of $m$, put an optimal set for each of the two
+smaller parts at the ends of the interval. The largest part can serve
+as the gap by Lemma~\ref{glue}. Thus the three values sum to at most $2F$.
+For a partition of $2m$, if each part is at most $m$, the sum is at most
+$3F$. Otherwise remove $m$ from the largest part. By subadditivity this
+costs at most $F$, and the previous bound applies.
+
+At the next scale the allowed totals are $2m$ and $4m$. For $2m$
+the cost above $r(2m)$ is at most $B(m)+D$. From a partition of $4m$
+remove $m$ twice, each time from a part of size at least $m$.
+This is possible since the totals before removal are $4m$ and $3m$.
+The three values thus sum to at most $4F+B(m)$. Subtracting $2r(2m)$
+gives the asserted recurrence.
+
+Finally put $z=2m-x-y$. We have $r(2m)\le r(x+y)+r(z)$.
+Subtract this lower estimate on $r(z)$ from the bound for the triple.
+\end{proof}
+
+\section{Summation with a boundary term}
+
+Write $b_j=B(2^j)/F_j$ and $d_j=2-F_{j+1}/F_j$.
+Monotonicity and subadditivity give $0\le d_j\le1$. For a fixed $j$ put
+$b=b_j$, $c=b_{j+1}$, $d=d_j$, and $l=L_j$. By Lemma~\ref{budget},
+the bound $r(x+y)\ge F_j$ on the shell, and monotonicity,
+\begin{equation}\label{scalar}
+0\le b,c\le1,\qquad (2-d)c\le b+2d,\qquad 0\le l\le\min(1,b+d).
+\end{equation}
+
+\begin{lemma}\label{charge}
+Under \eqref{scalar} and $0\le d\le1$,
+\[
+ l\le 2(b-c)+7\,\frac{2d}{4-d}.
+\]
+Neither coefficient can be reduced in a linear estimate of this form
+valid on the entire scalar domain.
+\end{lemma}
+\begin{proof}
+Set $R=l-2(b-c)$. For $d\le1/2$, add $d$ times $l\le1$ and
+$2(1-d)$ times $l\le b+d$, then use $(2-d)c\le b+2d$.
+This gives $(2-d)R\le(7-2d)d$. The difference
+$14(2-d)-(7-2d)(4-d)=d(1-2d)$ is nonnegative.
+For $d\ge1/2$ we have
+$R\le d+2c-b\le(3+c)d\le4d\le14d/(4-d)$.
+
+If $l\le P(b-c)+Q\,2d/(4-d)$, the admissible tuple
+$(b,c,d,l)=(1,1/2,0,1)$ forces $P\ge2$. The tuple
+$(1/2,1,1/2,1)$ forces $Q\ge(7/2)(1+P/2)\ge7$.
+These tests concern the scalar relaxation only.
+\end{proof}
+
+For $t\ge1$, $\log t\ge2(t-1)/(t+1)$ follows by differentiating the
+difference. For $t=2/(2-d)$ this lower bound is $2d/(4-d)$.
+Putting $\ell_j=\log(2F_j/F_{j+1})$, we obtain
+\begin{equation}\label{tel}
+ \sum_{j=a}^{a+H-1} L_j
+ \le 2(b_a-b_{a+H})+7\Delta .
+\end{equation}
+At the first shell use $2c\le b+(2+c)d\le1+3d\le1+7\ell_j$.
+For $H\ge1$, apply \eqref{tel} to the remaining $H-1$ shells. This gives
+\begin{equation}\label{first}
+ \sum_{j=a}^{a+H-1} L_j \le 1+L_a-2b_{a+H}+7\Delta .
+\end{equation}
+For the other direction take $x=y=2^j$ in the definition of $L_j$.
+Then $L_j\ge2F_j/F_{j+1}-1\ge\ell_j$. Summing proves the lower bound.
+
+\section{The cost of a single cut}
+
+We use the uniform doubling estimate
+\begin{equation}\label{mesh}
+ r(v)\le\lambda r(2v),\qquad \lambda=137/160 ,
+\end{equation}
+from \cite{growth}. The formalization repeats its finite proof on the
+present definition of $r$. For a short arithmetic certificate put
+$f_i=r(\floor{(iv+27)/54})$. Combine the following inequalities, multiplying
+each by the weight shown. In the first group a pair $(i,j)$ denotes
+$f_{54}\le f_i+f_j$, and in the second it denotes $f_i+f_j\le f_{2i+j}$.
+The first follows by rounding and subadditivity, the second by
+Lemma~\ref{glue}, since $2\floor{(iv+27)/54}+\floor{(jv+27)/54}$
+is at most $\floor{((2i+j)v+27)/54}+1$ for the indicated indices.
+\begin{center}\small
+\begin{tabular}{crl}
+\toprule Group & Weight & Pairs\\\midrule
+1&8&$(32,22),(36,18),(45,9),(44,10),(43,11),(34,20)$\\
+1&20&$(42,12),(30,24)$\\
+1&24&$(41,13),(28,26),(40,14)$\\\midrule
+2&8&$(14,11),(14,9),(14,10),(37,34),(43,22)$\\
+2&8&$(45,18),(44,20),(38,32)$\\
+2&20&$(42,24),(39,30)$\\
+2&24&$(40,28),(41,26)$\\
+2&4&$(36,36)$\\
+2&12&$(13,13)$\\\bottomrule
+\end{tabular}
+\end{center}
+Add five times $4f_{12}\le f_{108}$, obtained by doubling the
+count at indices 12 and 36 with Lemma~\ref{glue}. Cancellation gives
+$160f_{54}\le137f_{108}$.
+
+\begin{lemma}\label{aux}
+If $5p\le2n+2$, then $3r(p)\le2r(n)$.
+If $19p\le7n+9$, then $8r(p)\le5r(n)$.
+\end{lemma}
+\begin{proof}
+In the first case put $q=\ceil{p/2}$. Then $2p+q\le n+1$, so
+$r(p)+r(q)\le r(n)$ and $r(p)\le2r(q)$. For the second inequality
+we can assume $3p>n+1$, since otherwise two copies of $p$ fit.
+Now $q=n+1-2p$ satisfies $0\le q<p$ and $5(p-q)\le2q+2$.
+Apply the first inequality to obtain $3r(p-q)\le2r(q)$.
+Thus $3r(p)\le5r(q)$ and $r(p)+r(q)\le r(n)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $x\le y$, and set $n=x+y$, $X=r(x)$, $Y=r(y)$, $N=r(n)$.
+Define
+\[
+ m=\floor{n/2},\qquad z=y-m,\qquad u=\floor{(n+1-m)/3}.
+\]
+We have $X\le\lambda N$ by \eqref{mesh}. If $z=0$ then $x=y$ and
+the result follows. If $x<2z$ then $3x\le n+1$ and hence $2X\le N$.
+Otherwise $X+r(2z)\le N$ by Lemma~\ref{glue}, since $2x+2z\le n+1$.
+When $x\le8z$ this gives $X\le4r(2z)\le4(N-X)$, which suffices.
+
+It remains to consider $x>8z$ and $z\ge1$. Here $3z\le u$,
+$y\le4u$ and $Y\le2r(2u)$. For $0\le t\le u$,
+\begin{equation}\label{off}
+ Y+r(2t)\le N+r(t+z).
+\end{equation}
+Indeed, cut $y=(m-t)+(t+z)$ and glue the lengths $m-t$ and $2t$
+in the full interval. The two required inequalities are $2m\le n+1$
+and $m+3t\le n+1$.
+
+If $x\le10z$, we have $X\le5r(2z)$, hence $X\le5N/6$.
+Add \eqref{off} at $u$ and $u-z$, using $u+z\le2(u-z)$, to get
+$2Y+r(2u)\le2N+r(u)$. By \eqref{mesh} this gives
+$Y\le640N/663$. The sum of these two fractions is less than $9/5$.
+
+Finally suppose $x>10z$. Set $v=\ceil{(u+z)/2}$ and
+$w=\ceil{(v+z)/2}$. Adding \eqref{off} at $u,v,w$ gives
+$3Y+r(2u)\le3N+r(w+z)$. Here $11z\le3u$ and
+$19(w+z)\le14u+9$. For the rounding check use $w=\ceil{(u+3z)/4}$.
+For $z\ge8$, $37u\ge133z+21$ suffices. For each $1\le z\le7$
+substitute the first four integers $u\ge\ceil{11z/3}$.
+Increasing $u$ by four adds 19 on the left and 56 on the right.
+By Lemma~\ref{aux}, $r(w+z)\le5r(2u)/8$. It follows that
+$3Y+3Y/16\le3N$, giving $Y\le16N/17$.
+Since $\lambda+16/17<9/5$, this completes all cases.
+
+Consequently $L_j\le4/5$ at every shell. Substitution into
+\eqref{first} proves the theorem for $H\ge1$. Both the sum and
+$\Delta$ vanish for $H=0$.
+\end{proof}
+
+\section{Finite evidence and Lean 4 verification}\label{checks}
+
+At $k=3$, $a=3$, $H=1$ the values $r(8)=4$ and $r(16)=8$
+give $\Delta=0$. The split $10=5+5$ gives $2r(5)/r(10)-1=3/5$.
+An exhaustive search through length 32 covers all $3\le k\le33$,
+with larger $k$ identical to 33 there. Across 651 blocks, the largest
+value of $\sum L_j-C\Delta$ is $3/5$ for each of $C=7,14$.
+The upper check replaces each logarithm by its rational lower bound
+from Lemma~\ref{charge} and the following paragraph.
+The example has zero drop, so the comparison is exact.
+
+\paragraph{Formal proof architecture.}
+The nine new modules import the definitions and results of \cite{dyadic}.
+\texttt{Gluing} and \texttt{Three} give the integer inequalities.
+\texttt{Ratios}, \texttt{Charge}, \texttt{LogStep} and \texttt{BlockSeven}
+prove the normalized and summed estimates, including the scope of scalar
+sharpness. \texttt{SmallSide} reconstructs \eqref{mesh}, and
+\texttt{Pair} performs the offset argument. The declarations
+\texttt{Triple.improved} and \texttt{Triple.issue\_two} in
+\texttt{Endpoint} quantify over the actual interval maxima for all $k,a,H$
+with $k\ge3$. The finite search is separate from these proofs.
+This AI-assisted manuscript is unrefereed. Priority is unverified.
+
+\begin{thebibliography}{9}\small
+\bibitem{dyadic} A. S. Donahue, \emph{Dyadic sampling and sharp bounds for
+interval splits in progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/580160be51f26b1fd21235e259e9a6e15d4459c9/lab/dyadic_splits}{Erd\H os \#142 Atlas, 2026}, especially \texttt{Energy.bound}.
+\bibitem{growth} A. S. Donahue, \emph{Uniform growth for progression-free intervals below the golden ratio},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/1e074cc720567a8f6304b9e83bd6b4cb2272246d/lab/interval_growth}{Erd\H os \#142 Atlas, 2026}, \texttt{IntervalGrowth.doubling}.
+\bibitem{issue} Erd\H os \#142 Frontier Dossier,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/issues/2}{Issue 2, interval splits and the additive constant} (2026).
+\end{thebibliography}
+\end{document}
