@@ -1,0 +1,71 @@
+name: Progression-free interval growth
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'lab/five_blocks/**'
+      - 'lab/scale_growth/**'
+      - 'lab/scale_limits/**'
+      - '.github/workflows/sharp-growth.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  interval:
+    name: Check interval constructions, witnesses and doubling
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.35.0
+        run: |
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the five-block and half-interval proofs
+        working-directory: lab/five_blocks
+        run: |
+          lean -j1 -DwarningAsError=true -o Lower.olean Lower.lean > actual.txt
+          diff -u axioms.txt actual.txt
+          LEAN_PATH=. leanchecker Lower
+          python -B check_five.py > recomputed.txt
+          diff -u checked.txt recomputed.txt
+      - name: Replay the finite comparison and witnesses
+        run: python -B lab/scale_growth/verify.py
+  limits:
+    name: Prove real limits from the pinned prime number theorem
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean and fetch the three pinned upstream revisions
+        run: |
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd "$RUNNER_TEMP"
+          checkout_pin() {
+            git init -q "$1"
+            git -C "$1" fetch -q --depth=1 "https://github.com/$2.git" "$3"
+            git -C "$1" checkout -q --detach FETCH_HEAD
+          }
+          checkout_pin mathlib leanprover-community/mathlib4 56a005855ea17e0b0958f73ec801ae140b0a1679
+          checkout_pin PNT AlexKontorovich/PrimeNumberTheoremAnd a4fb6989b07e9c76b511807ae93e33e25b820e9b
+          checkout_pin arch hanwenzhu/LeanArchitect 9f3bb53916b9d6fa05b7777389e1844f82b1c9a6
+      - name: Fetch the Mathlib modules and check the six local sources
+        run: |
+          deps=(--mathlib "$RUNNER_TEMP/mathlib" --pnt "$RUNNER_TEMP/PNT" --arch "$RUNNER_TEMP/arch")
+          targets=$(python -B lab/scale_limits/replay.py "${deps[@]}" --cache-targets)
+          (cd "$RUNNER_TEMP/mathlib" && lake exe cache get $targets)
+          python -B lab/scale_limits/replay.py "${deps[@]}"

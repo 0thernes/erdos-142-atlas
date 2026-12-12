@@ -1,0 +1,350 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{deep}{HTML}{124E60}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,
+pdftitle={Five blocks and uniform growth for progression-free intervals},
+pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title[Uniform growth for progression-free intervals]{Five blocks and uniform growth for\\progression-free intervals}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://github.com/0thernes}
+\thanks{Independent Researcher, Spokane, Washington.
+ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub \href{https://github.com/0thernes}{0thernes}.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25. Secondary 11B75, 05D05, 68V15}
+\keywords{Arithmetic progression, extremal set, dilation, Lean 4}
+\begin{document}
+\begin{abstract}
+For every real $\lambda>55/34$ we give an explicit $\eta>0$ such that
+$r_k(m)-r_k(n)\ge\eta\,r_k(m)$ whenever $m\ge\lambda n$ and $k\ge3$.
+Here $r_k(n)$ is the largest size of a subset of an interval of $n$
+integers avoiding nonconstant arithmetic progressions of length $k$.
+At dilation $809/500$ we can take $\eta=1/11\,296\,768$.
+At dilation two we prove the sharp uniform factor $3/2$ for $k\ge4$.
+Two applications of an interval comparison reduce the proof to placing
+four copies of a shorter extremal set around a fifth set.
+An integer calculation keeps track of the spare length for that fifth block.
+The finite inequalities are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Erd\H{o}s and Tur\'an \cite{ET} studied the maximum size of a subset of
+consecutive integers that avoids long arithmetic progressions.
+Erd\H{o}s problem~142 \cite{EP} asks for an asymptotic formula for
+this maximum at a fixed progression length $k$. One way to study the
+maximum is to compare it on intervals of different lengths.
+How far must the length increase before the size of the largest
+admissible set is guaranteed to increase by a fixed fraction?
+
+Throughout, let $f(n)=r_k(n)$ for any fixed integer $k\ge3$.
+The first two results hold simultaneously for all such $k$.
+We first state the bound in integer form.
+
+\begin{theorem}\label{main}
+For integers $j\ge0$ put $Q=2^j$ and $C_j=Q(1+2j+8j^2)$.
+Let $m,n,s$ be nonnegative integers with $m<Q(s+1)$.
+Then
+\begin{equation}\label{criterion}
+55n+52s+1\le34m
+\quad\Longrightarrow\quad
+f(m)\le C_j\big(f(m)-f(n)\big).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{ratio}
+Let $\lambda>55/34$. Choose any integer $j\ge0$ with
+$2^j>52\lambda/(34\lambda-55)$. For all integers $m,n\ge0$ with
+$m\ge\lambda n$,
+\begin{equation}\label{fraction}
+ f(m)-f(n)\ge C_j^{-1}f(m).
+\end{equation}
+In particular, $500m\ge809n$ implies
+$11\,296\,768\big(f(m)-f(n)\big)\ge f(m)$.
+\end{corollary}
+\begin{proof}
+If $m=0$, both sides vanish. Otherwise take $s=\fl{m/Q}$. The
+choice of $Q$ gives $55Qn\le 55Qm/\lambda<(34Q-52)m$, hence
+$55n+52s<34m$, so integrality supplies the unit in \eqref{criterion}.
+For the example take $j=13$. Then $Q=8192$ and
+$500\cdot450560<809\cdot278476$.
+\end{proof}
+
+The example lies strictly below the golden ratio
+$\varphi=(1+\sqrt5)/2$, since $809^2<500\cdot809+500^2$.
+The earlier paper \cite{IG} uses 158 transfers of a small increment
+and a digit construction to reach a dilation just below $\varphi$.
+Here two transfers suffice. The second one only needs to reach
+the midpoint of an interval. The number $55/34$ arises when
+four equal blocks in a five-block construction fill the available
+length budget. We make no assertion at the endpoint $55/34$ or
+about optimality. At doubling the separate bound
+$137f(2n)\ge160f(n)$ in \cite{IG} gives a much larger gain.
+
+\section{Preliminaries}
+
+Write $[n]=\{0,\ldots,n-1\}$. A subset is admissible if it contains
+no $x,x+d,\ldots,x+(k-1)d$ with $d>0$. Reversing the order of the
+terms covers negative steps as well. A maximizer exists because
+$[n]$ is finite. We have $f(0)=0$, $f(1)=1$, and $f$ is nondecreasing.
+Cutting a maximizer into adjacent pieces gives
+$f(a+b)\le f(a)+f(b)$. Write $\pos{x}=\max(x,0)$.
+
+\begin{lemma}[Two blocks, cf.~\cite{IG}]\label{glue}
+If $2x+z\le m+1$ and $x+2z\le m+1$, then $f(x)+f(z)\le f(m)$.
+\end{lemma}
+\begin{proof}
+Let $a=\max(x,z)$ and $b=\min(x,z)$. If $a=0$ the claim follows at once.
+Place maximizers in $[a]$ and $2a-1+[b]$. A progression crossing
+between the two blocks has step at least $a$. Since it has at least
+three terms, two consecutive terms must lie in a common block, where
+the largest possible distance is $a-1$.
+\end{proof}
+
+\section{A sharp bound at doubling for lengths at least four}
+
+\begin{theorem}\label{four}
+For every integer $k\ge4$ and $n\ge0$,
+\[
+ r_k(2n)\ge r_k(n)+r_k(\cl{n/2})\ge\tfrac32 r_k(n).
+\]
+The constant $3/2$ cannot be increased uniformly over these parameters.
+\end{theorem}
+\begin{proof}
+Write $b=\cl{n/2}$. Place one maximizer in $[n]$ and another in
+$(2n-b)+[b]$. If an increasing progression crosses from the first
+interval to the second, its step is at least
+$2n-b-(n-1)=n-b+1\ge b$. Its third term is therefore at least
+$2b\ge n$. Its third and fourth terms must both lie in the second
+interval, yet that interval has diameter $b-1$. This is impossible.
+The union gives the first inequality, and $f(n)\le2f(b)$ gives the
+second. At $k=4,n=2$ we have $f(2)=2$ and $f(4)=3$ because the
+whole four-point interval is a progression. This gives equality.
+\end{proof}
+
+Consequently the proposed simultaneous bound $4r_k(2n)\ge5r_k(n)$
+in \href{https://github.com/0thernes/erdos-142-atlas/issues/7}{Atlas
+issue 7} reduces to $k=3$. The proof above needs a fourth term, so it
+leaves that case open.
+
+\section{A five-block packing}
+
+\begin{lemma}\label{five}
+For integers $a\ge1$, $s\ge0$ and $m\ge11a+8s+1$,
+\begin{equation}\label{pack}
+4f(a)+f(s+1)\le f(m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use four translates of a maximizer in $[a]$ and one translate of a
+maximizer in $[s+1]$. The following table specifies the five supporting
+intervals in increasing order. Both endpoints are included.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$i$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$L_i$ & $0$ & $3a+2s$ & $5a+3s$ & $8a+6s+1$ & $10a+8s+1$\\
+$R_i$ & $a-1$ & $4a+2s-1$ & $5a+4s$ & $9a+6s$ & $11a+8s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each distance $L_{i+1}-R_i$ exceeds $\max(a-1,s)$.
+A progression meeting two or more intervals would therefore have
+step larger than every interval diameter. Its first three terms
+would lie in distinct intervals $i<h<\ell$.
+
+For $x,y,z$ from those intervals, put $D=x+z-2y$.
+The next table gives a positive lower bound for either $D$ or $-D$
+by substituting the relevant endpoints. For example, in row $135$
+we have $D\ge L_1+L_5-2R_3=1$.
+\begin{center}
+\begin{tabular}{@{}ccc@{\qquad\qquad}ccc@{}}
+\toprule
+$i h\ell$ & Sign & Lower bound & $i h\ell$ & Sign & Lower bound\\
+\midrule
+123 & $-D$ & $1$ & 145 & $-D$ & $4a+4s+3$\\
+124 & $D$ & $2s+3$ & 234 & $D$ & $a+1$\\
+125 & $D$ & $2a+4s+3$ & 235 & $D$ & $3a+2s+1$\\
+134 & $-D$ & $1$ & 245 & $-D$ & $a+2s+3$\\
+135 & $D$ & $1$ & 345 & $-D$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus a progression cannot cross between blocks. Each individual block
+is admissible, so their disjoint union gives \eqref{pack}.
+\end{proof}
+
+\section{Moving a small increment to a shorter interval}
+
+Suppose $n+s\le m$, and put $\Delta=f(m)-f(n)$. For nonnegative
+integers $x,y$ with $x\le m$, we have the implication
+\begin{equation}\label{step}
+ 2x+n-y\le m+1,\quad x+2n-2y\le m+1
+ \quad\Longrightarrow\quad f(x)\le f(y)+\Delta.
+\end{equation}
+For $y\le n$ use Lemma~\ref{glue} with $z=n-y$ and then use
+$f(n)\le f(y)+f(z)$. For $y\ge n$ monotonicity suffices.
+The two sides of the midpoint allow different choices of $y$,
+giving a geometric increase in the distance covered at each step.
+
+\begin{lemma}\label{transfer}
+Suppose $n+s\le m<2^j(s+1)$ with $m,n,s,j$ nonnegative integers.
+Set
+\[
+ h=\cl{n/2},\qquad u=m-n-s,\qquad v=\pos{n-u}.
+\]
+Then
+\begin{equation}\label{mid}
+ f(h)\le f(v)+j\Delta,\qquad f(u)\le f(v)+2j\Delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first assertion we show by induction on $i\ge0$ that
+\begin{equation}\label{left}
+ 0\le x\le h,\quad x\le v+(2^i-1)(s+1)
+ \quad\Longrightarrow\quad f(x)\le f(v)+i\Delta.
+\end{equation}
+The case $i=0$ follows by monotonicity. For $i>0$ set
+$y=\min(x,v+(2^{i-1}-1)(s+1))$.
+The induction hypothesis applies to $y$. When $y=x$ this suffices.
+Otherwise $x+y\le2h-1\le n$, and $x-2y\le s+1-v$.
+As $v\ge2n+s-m$, these inequalities give
+\[
+ 2x+n-y\le x+2n-2y\le m+1.
+\]
+Apply \eqref{step} to finish the induction.
+Since $h\le n\le m-s\le(2^j-1)(s+1)$, we may set
+$x=h$ and $i=j$ in \eqref{left}.
+
+For the second assertion, let $b=m+1-n$. Again induct on $i$,
+this time to show
+\begin{equation}\label{right}
+ 0\le x\le u,\quad 2^i(b-x)>m
+ \quad\Longrightarrow\quad f(x)\le f(v)+(j+i)\Delta.
+\end{equation}
+At $i=0$ the strict inequality forces $n=x=0$. For any $i$,
+the case $x\le h$ follows from the first assertion. If $x>h$
+and $i>0$, set $y=\max(h,2x-b)$. Then $y<x$ since $x<b$.
+Now $x+y\ge n$, so
+\[
+ x+2n-2y\le2x+n-y\le m+1.
+\]
+We may use \eqref{step}. If $y=h$, use the first assertion.
+Otherwise $b-y=2(b-x)$, and the induction hypothesis applies to
+$y$ at $i-1$. This proves \eqref{right}. Finally $b-u=s+1$,
+so taking $x=u$ and $i=j$ gives the desired bound.
+\end{proof}
+
+\section{Formal proof of the growth bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume $55n+52s+1\le34m$. In particular $n+s<2m/3$, so
+Lemma~\ref{transfer} applies. Keep $u,v,\Delta$ as there. Since
+$n\le u+v$, we obtain
+\begin{equation}\label{first}
+ f(m)\le f(u)+f(v)+\Delta\le2f(v)+(1+2j)\Delta.
+\end{equation}
+If $v=0$, set $a=0$. Otherwise $v=n-u>0$, and $3(n+s)\le2m$
+implies $v+s\le u$. Set
+\[
+ a=\pos{2v+s-u}=\pos{5n+4s-3m}.
+\]
+We have $u\le m<2^j(s+1)$, so applying just the midpoint
+inequality in Lemma~\ref{transfer} to $(u,v)$ yields
+\begin{equation}\label{second}
+ f(v)\le2f(\cl{v/2})\le2f(a)+2j\big(f(u)-f(v)\big)
+ \le2f(a)+4j^2\Delta.
+\end{equation}
+This last bound also holds when $v=0$, because $f(0)=0$.
+Combining \eqref{first} and \eqref{second} gives
+\begin{equation}\label{almost}
+ f(m)\le4f(a)+(1+2j+8j^2)\Delta.
+\end{equation}
+If $a>0$, the cost of the five blocks is
+\[
+ 11a+8s+1=55n+52s+1-33m\le m.
+\]
+Thus Lemma~\ref{five} gives $4f(a)+f(s+1)\le f(m)$.
+For $a=0$ this follows from $s+1\le m$ directly.
+Subtracting $4f(a)$ from \eqref{almost} now yields
+$f(s+1)\le(1+2j+8j^2)\Delta$. Finally $m<Q(s+1)$, so cutting
+into at most $Q$ pieces gives $f(m)\le Qf(s+1)$ as required.
+\end{proof}
+
+For a fixed $\lambda>55/34$ and the choice of $j$ in
+Corollary~\ref{ratio}, the same gain holds asymptotically with
+rounding down. Indeed,
+\[
+ \liminf_{n\to\infty}\frac{f(\fl{\lambda n})}{f(n)}
+ \ \ge\ \frac{C_j}{C_j-1}>1.
+\]
+The corollary at $\cl{\lambda n}$ gives the ratio on the right.
+Rounding down costs at most $f(1)=1$ by subadditivity, and
+$f(n)\to\infty$ by iterating Lemma~\ref{glue} at $x=z$
+and $m=3x$, starting with $x=1$.
+This lower bound leaves the existence and value of the limiting
+ratio open. It does not give an asymptotic equivalent for $f(n)$.
+
+\section{Lean 4 verification architecture}
+
+The file \lean{Lower.lean} imports only \lean{Std} in Lean 4.35.0.
+The definitions and two-block argument are adapted from the formal
+development in \cite{IG}. In the namespace \lean{IntervalGrowth},
+\lean{r} is the maximum cardinality attained by an admissible
+subset of the actual integer interval. The key declarations are
+as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Mathematical content\\
+\midrule
+\lean{fivePack} & The placement and inequality in Lemma~\ref{five}\\
+\lean{stepBound} & The comparison \eqref{step}\\
+\lean{climb}, \lean{midway}, \lean{reach} & Both inductions in Lemma~\ref{transfer}\\
+\lean{fiveBound} & Theorem~\ref{main} with integer slack $s$\\
+\lean{fiveGrowth} & The same bound for $55Qn+52m+1\le34Qm$\\
+\lean{at809} & The $809/500$ specialization, including $m=0$\\
+\lean{halfBlock}, \lean{doubleFour} & The two inequalities in Theorem~\ref{four}\\
+\lean{sharpFour} & The equality example $k=4$, $n=2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \lean{lean -j1 -DwarningAsError=true Lower.lean}.
+The printed dependencies of the main results use propositional
+extensionality, classical choice and quotient soundness. The choice
+of $j$ from a real $\lambda$ and the limiting corollary are arguments
+on paper. The script \lean{check\_five.py} independently checks
+the table entries and integer recurrences, including all feasible
+triples $(m,n,s)$ with $1\le m\le75$ at the least admissible $j$.
+It also computes the exact maxima through $18$ by enumerating all
+subsets for $3\le k\le8$. The Lean proof uses no external computation.
+
+\paragraph{Disclosure.}
+AI agents assisted with the constructions, formal proofs, tests
+and writing of this preprint. Priority and external review have
+not been established.
+
+\begin{thebibliography}{9}
+\bibitem{ET} P. Erd\H{o}s and P. Tur\'an, On some sequences of integers,
+\emph{J. London Math. Soc.} \textbf{11} (1936), 261--264.
+\bibitem{EP} T. Bloom (ed.), Erd\H{o}s Problems, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{IG} A. S. Donahue, Uniform growth for progression-free intervals
+below the golden ratio, preprint (2026).
+\href{https://github.com/0thernes/erdos-142-atlas/tree/1e074cc720567a8f6304b9e83bd6b4cb2272246d/lab/interval_growth}{Erd\H{o}s 142 Atlas, revision 1e074cc}.
+\end{thebibliography}
+\end{document}

@@ -3220,6 +3220,21 @@ for package in ("prime_thresholds", "local_curvature"):
                 "lab/" + package + "/" + row["evidence"], row["next"],
                 row["status"], row["label"])
 
+add("HG4", "problem", "Unknown",
+    "The sharp uniform lower factor at doubling is 3/2 for k ≥ 4. Equality holds at k = 4 and n = 2.",
+    "lab/five_blocks/Lower.lean, halfBlock, doubleFour and sharpFour",
+    "Decide the factor 5/4 for triples in Atlas issue 7.", "fixed", "proof-checked")
+
+add("FG55", "gap", "Unknown",
+    "For k ≥ 3 every fixed dilation above 55/34 gives uniform positive growth. At 809/500 the gain is at least 1/11296768 of the larger maximum.",
+    "lab/five_blocks/Lower.lean, fiveGrowth and at809. Real dilation corollary in lab/five_blocks/Five.tex",
+    "Test smaller dilations and sharpen the gain.", "fixed", "proof-checked")
+
+add("SGPNT", "gap", "Unknown",
+    "The worst relative doubling loss over all positive interval lengths is asymptotic to 1/k as k tends to infinity. The same leading term holds for the excess density ratio in every fixed window of factor greater than one.",
+    "lab/scale_limits/Sharp.lean, sharp_windows, sharp_doubling and sharp_infimum",
+    "Determine the doubling limit at fixed k.", "fixed", "proof-checked")
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])
