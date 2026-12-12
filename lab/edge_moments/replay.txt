@@ -1,0 +1,42 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+43cec1d2a3b74da174c8405fabaca396a9d5c74af3e69fb7566d890a7de21d82 Context.lean
+'EdgeTransfer.context_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.context' depends on axioms: [propext, Classical.choice, Quot.sound]
+454f41d5da18802a580ffbe3f1e3411e05ece6b13a489bbcb8f2453f4cbe92d8 Degree.lean
+13c15bfdf2f4133d3d8eae0437b1fea42966d78854732843585d8c8ba16411f8 Obstruction.lean
+9158b8d1d30be4aad2a9bc1d4acfce7d113029da16dd1f8153a96f4455e0f83e RankBound.lean
+'EdgeTransfer.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+4f004f425c4f5eafef1e615189011ea27259a9bdde2f109ce46da5727045af8f Interp.lean
+'EdgeTransfer.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+964a8ed57127e5320cec7819246b045915828c9eb7622032aa9a29a1903f7a70 TwoSquares.lean
+'EdgeTransfer.two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+15bfb629a2e56815ee02bbf209e4ec26e662a5998b20bd711c75b9fb4e5cdca3 Compose.lean
+'EdgeTransfer.eval_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+4087381db92acd99945c8818928d1d0612a34dfce22b4e600fc43371022cb45e Threshold.lean
+'EdgeTransfer.transfer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.transfer_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.isolated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.interval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+df1ce3d3f448e11bcb33d20cb6413479bf2b8dba24cd12b95fef3f148baf12e2 Weights.lean
+24b5290fc2a84ef68278ceac80aa155d9e969bffc15ca5ef2b03841fdd553509 Alternating.lean
+'EdgeTransfer.difference_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.signed_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+bcfbb6cb3bdd665c8f14e61121bccae735be1fd207c2454e264e7d2a19d99606 SquareRow.lean
+'EdgeTransfer.square_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+d64be9981ea528124fd4793134076a01f5a0e1a04982f099a28d99fa8c1b0bc6 SlackSum.lean
+'EdgeTransfer.slack_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba277c5d252a8fa5f0ce7bb628dec2512b8e0d34d8c30b177b114e713c737323 MomentBounds.lean
+fa7da7521a099c9a525e8b4af60ff1aebc85db0204dd96b751e5931d57f5863d Separation.lean
+'EdgeTransfer.signed_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.mass_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.witness_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.interval_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+d16e80df54fcd1cc82ba136f75f73565b0124d25b10011c02dedd830ec789acf ExactOrder.lean
+'EdgeTransfer.Separator.rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeTransfer.interval_exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS false order-one transfer at k=3, t=0 rejected
+PASS assertion of positivity at the first excluded order rejected
+PASS 15 modules, 23 dependency reports, exact moment replay
