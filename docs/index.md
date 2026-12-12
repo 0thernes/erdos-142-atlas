@@ -6,6 +6,8 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 
 ## Start here
 
+- [Atlas v0.25.0 release notes](RELEASE_v0.25.0.md) · [Saturation and density losses](../lab/scale_windows/README.md) · [Review of items 8–28](../lab/scale_windows/AUDIT.md)
+
 - [Affine tower ceiling](../lab/affine_ceiling/README.md) · [Paper](../lab/affine_ceiling/paper.pdf) · [45 axiom reports](../lab/affine_ceiling/axioms.txt) · [21-topic audit](../lab/partition_law/coverage.md)
 
 - [README](../README.md) — purpose, quickstart, map
@@ -29,7 +31,7 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md) — every tracked table, its columns and its generator
 - [TERMINOLOGY.md](TERMINOLOGY.md) — canonical objects, logarithm bases, sharp constants, algorithms, proof kernels, colliding terms, diacritics and LaTeX rules
-- [CHECKLIST_AUDIT.md](CHECKLIST_AUDIT.md) — live dual audit against Build Standard v1.2.0 (73/73) and Defensible Independent AI Research Playbook v1.3 (43 items)
+- [CHECKLIST_AUDIT.md](CHECKLIST_AUDIT.md) — dated audit of the v0.23.0 snapshot against Build Standard v1.2.0 and Defensible Independent AI Research Playbook v1.3 (43 items)
 - [PLAYBOOK_V13_COMPLIANCE.md](PLAYBOOK_V13_COMPLIANCE.md) — full item-by-item 43-row Playbook v1.3 Gold Standard Release Checklist and 10-pass review scorecard (`v0.23.0`, Edition 11.0)
 - [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md) — theorem-by-theorem Lean 4 statement fidelity, tamper controls, axiom classes, and explicit non-claims across all 13 Lake projects (paired with [formalization.yaml](../formalization.yaml))
 - [ALGORITHMS_AND_COMPLEXITY.md](ALGORITHMS_AND_COMPLEXITY.md) — algorithms, data structures, proof encodings, and complexity bounds across 7 implementation languages
@@ -48,8 +50,8 @@ A working atlas of Erdős #142 (the asymptotic size of `r_k(N)`, the largest `k`
 
 ## Papers
 
-- **Canonical five-paper series (v0.23.0, Edition 11.0):** [papers/suite/](../papers/suite/README.md): P1 main white paper (flagship, decided under OI09), P2 methods, verification and audit, P3 navigator, P4 atlas maps, P5 open problems, errata and risks (Markdown and PDF)
-- **Single-topic journal submission suite (`papers/journal/`):** [papers/journal/INDEX.md](../papers/journal/INDEX.md) (16 focused AMS-LaTeX manuscripts with clean-room arXiv bundles, `0` overfulls, `10/10` `test_journal_papers.py`)
+- **Canonical five-paper series (Edition 12.0):** [papers/suite/](../papers/suite/README.md): P1 main white paper (flagship, decided under OI09), P2 methods, verification and audit, P3 navigator, P4 atlas maps, P5 open problems, errata and risks (Markdown and PDF)
+- **Single-topic journal submission suite (`papers/journal/`):** [papers/journal/INDEX.md](../papers/journal/INDEX.md) · AMS-LaTeX manuscripts and source bundles
 - Standalone AMS-LaTeX frontier monographs: [Spectral/SoS & Lasserre-2 frontier preprint](../lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf) · [Q14 / Q9 / k=6 ceiling monograph](../papers/frontier_chain/erdos142_q14_q9_k6_frontier.pdf) · [Chained frontier technical monograph](../papers/chained_frontier/erdos142_chained_breakthroughs.pdf) · [Four-Pillar Frontier](../papers/four-pillar-frontier/four_pillar_frontier.pdf) · [Order-64 Commutator Rigidity Staircase](../papers/nonabelian_staircase/erdos142_commutator_staircase.pdf) · [Affine Følner Chain](../papers/affine-folner-chain/dist/Donahue_2026_erdos142_affine_folner_chain.pdf) · [Exact Barriers, Order-64 & Saturation](../papers/exact-barriers-order64-saturation/erdos142_barriers_sat_order64.pdf)
 - Astra 10-format academic edition: [white-paper/INDEX.md](../white-paper/INDEX.md)
 - Earlier Grok white-paper editions: [grok-dossier/WHITE_PAPER.md](../grok-dossier/WHITE_PAPER.md) (pointer; editions 1, 2.0, 2.1 kept)
