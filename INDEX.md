@@ -2,7 +2,11 @@
 
 A map of every canonical file, its status, and its role. Prior work is listed separately; it is evidence, not canonical.
 
+**[Uniform prefix approximation](docs/UNIFORM_PREFIX.md) · [Paper](lab/uniform_prefix/Paper.pdf) · [Lean verification](lab/uniform_prefix/README.md) · [Issue 6 arithmetic](lab/issue6_review/README.md).** One infinite set simultaneously retains at least $1-(4+o(1))/k$ of every finite optimum as $k$ grows. At $k=9$, keeping 16 sites out of 17 limits the count at 26 to 22 although the optimum there is 23. The fixed-$k$ asymptotic remains open.
+
 ## Front door
+
+- [Atlas v0.25.0 release notes](docs/RELEASE_v0.25.0.md) · Research highlights, evidence and replay instructions.
 
 - [Affine tower ceiling](lab/affine_ceiling/README.md) · [Paper](lab/affine_ceiling/paper.pdf) · [45 axiom reports](lab/affine_ceiling/axioms.txt) · [21-topic audit](lab/partition_law/coverage.md)
 
@@ -50,7 +54,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Behrend depth limit](lab/behrend_depth_limit/README.md) | paper-only | [Sharp norm](lab/behrend_depth_limit/Sharp.lean), [finite search and scope](lab/behrend_depth_limit/joint.pdf), [roadmap items 8–28](lab/behrend_depth_limit/LANES.md) · [Zenodo 1.0.0](https://doi.org/10.5281/zenodo.25120437) · [All versions](https://doi.org/10.5281/zenodo.25120436) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:5101d9a75e8ce2205771a68d7677f40cbfd284d8/) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | [Fixed-cut enclosure](lab/behrend_depth5/COMPARISON.md) from 0.560302983300 to 0.560302983399, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
 | `INDEX.md` | v0.23.0 | this file |
-| `VERSION` | 0.23.0 | single version source |
+| `VERSION` | 0.25.0 | single version source |
 | `CHANGELOG.md` | v0.23.0 | history |
 | `HARDENING_LOG.md` | v0.23.0 | verification runs, issues |
 | `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
@@ -147,7 +151,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 ## Status legend
 
-- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds that (0.23.0 on 2026-12-07).
+- `v0.1.0` — the version in which the file became canonical. It is not the current edition; `VERSION` holds the current release number.
 - `verified` / `proof-checked` / `computer-assisted` — see `AGENTS.md`.
 - `open` — the finding is not resolved; it stays in `FINDINGS.tsv`.
 
