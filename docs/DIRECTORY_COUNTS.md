@@ -16,15 +16,15 @@ the diagram shows the structure and this table shows the size.
 | erdos142-opus-computation | 304 |
 | neon4-dossier | 269 |
 | docs | 92 |
-| (root files) | 78 |
-| scripts | 70 |
+| (root files) | 79 |
+| scripts | 71 |
 | seats | 59 |
 | mcode-lab | 48 |
 | opus-dossier | 35 |
 | tsotchke | 33 |
 | site | 21 |
 | white-paper | 19 |
-| .github | 15 |
+| .github | 16 |
 | repo-checklist | 11 |
 | palomar-package | 10 |
 | google-ai-search | 9 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **4830** |
+| **total** | **4833** |
