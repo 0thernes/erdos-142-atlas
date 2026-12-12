@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 914 |
+| `.lean` files indexed | 939 |
 | Lake projects | 22 |
-| Files in no Lake project | 306 |
-| `theorem` + `lemma` declarations | 17074 |
+| Files in no Lake project | 331 |
+| `theorem` + `lemma` declarations | 17232 |
 | Files with at least one real `sorry` | 7 |
 | Real `sorry` occurrences | 62 |
-| Files importing Mathlib | 122 |
+| Files importing Mathlib | 124 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -63,7 +63,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 306 | 3375 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 331 | 3533 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
@@ -928,6 +928,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Thin.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Uniform.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/CommonGap.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/Frequency.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/Future.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `lab/profile_supplement/Representation.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/remark67/FourSite.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
 | `lab/remark67/Hinge.lean` | _(none)_ | _(none)_ | 8 | 0 | yes | not in any Lake project |
 | `lab/remark67/Seam.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
@@ -945,7 +949,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_growth/Growth.lean` | _(none)_ | _(none)_ | 40 | 0 | no | not in any Lake project |
 | `lab/scale_growth/Mesh.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Bound.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
-| `lab/scale_stability/Bridge.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/scale_stability/Bridge.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Decay.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Dyadic.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Equivalence.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
@@ -956,6 +960,27 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_stability/Outer.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Packing.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Variation.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Bridge.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Curvature.lean` | _(none)_ | _(none)_ | 10 | 0 | yes | not in any Lake project |
+| `lab/scale_windows/Fixed.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Flexible.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/scale_windows/GeneralCover.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Interface.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Inverse.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Iteration.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Offset.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/scale_windows/One.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/scale_windows/PathBound.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Prime.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project |
+| `lab/scale_windows/Product.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Recurrence.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Six.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Slices.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Tensor.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Thin.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Twelve.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Two.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/scale_windows/Weight.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
@@ -1084,7 +1109,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-306 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+331 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1316,6 +1341,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Thin.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Uniform.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/CommonGap.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/Frequency.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/Future.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `lab/profile_supplement/Representation.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/remark67/FourSite.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/remark67/Hinge.lean` | 8 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/remark67/Seam.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
@@ -1333,7 +1362,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_growth/Growth.lean` | 40 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_growth/Mesh.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Bound.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
-| `lab/scale_stability/Bridge.lean` | 8 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/scale_stability/Bridge.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Decay.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Dyadic.lean` | 25 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Equivalence.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
@@ -1344,6 +1373,27 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_stability/Outer.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Packing.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Variation.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Bridge.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Curvature.lean` | 10 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/scale_windows/Fixed.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Flexible.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/GeneralCover.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Interface.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Inverse.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Iteration.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Offset.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/One.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/PathBound.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Prime.lean` | 14 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/scale_windows/Product.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Recurrence.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Six.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Slices.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Tensor.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Thin.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Twelve.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Two.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_windows/Weight.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sparse_formal/FormulaAudit.lean` | 9 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | 4 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | 24 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
@@ -1408,6 +1458,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 914 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 939 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
