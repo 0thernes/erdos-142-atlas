@@ -1,6 +1,6 @@
-# Hardening log — Erdős #142 atlas white paper 0.24.3
+# Hardening log — Erdős #142 atlas white paper 0.25.0
 
-**Edition date:** 2026-12-08, from the release citation. The paper uses the canonical atlas, appendices, findings register and bounds register.
+**Edition date:** 2026-12-12, from the release citation. The paper uses the canonical atlas, appendices, findings register and bounds register.
 
 **Outputs:** 10 formats (`.md .html .pdf .txt .csv .json .xml .xsd .yaml .xlsx`),
 `INDEX.md`, `MANIFEST.sha256`, `CHANGELOG.md`, `HARDENING_LOG.md`,
@@ -21,5 +21,5 @@
 - The Lee–Yang fit describes a finite power law for N ≤ 24. A phase-transition interpretation remains unproved.
 - The annealer baseline is a heuristic and misses N=36,37.
 
-**AI disclosure:** Alexander S. Donahue directed the collaboration. The cited contributions include
+**AI disclosure:** Alexander Stephen Donahue directed the collaboration. The cited contributions include
 exposition, formal proofs, computations, certificates and independent reviews.
