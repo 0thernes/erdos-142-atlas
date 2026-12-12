@@ -1105,7 +1105,7 @@ side by side instead of one being merged away.
 | P11F1 | gap | Everything | open | derived | FINDINGS.tsv | Check the counting argument formally and compare other constructions. |
 | P8R28 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test the local condition on actual extremizers. |
 | P9F2 | gap | Everything | open | paper-only | FINDINGS.tsv | Obtain independent review and formalize the full analytic proof. |
-| RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | Determine the exact density at cutoff 52. |
+| RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | NW11B1 resolves 52 at 14/65. Tighten the enclosure at 85. |
 | S05 | gap | Illogical | open | verified | FINDINGS.tsv | define class |
 | S09 | gap | Illogical | open | reported | FINDINGS.tsv | state DEC and log-power |
 | S11 | gap | Illogical | open | verified | FINDINGS.tsv | patch |
@@ -1272,10 +1272,10 @@ side by side instead of one being merged away.
 | AST427P | problem | D-flow | accepted | computer-assisted | FINDINGS.tsv | Search larger periods for a better lower bound or supply an all-period upper certificate. |
 | ASTRATIO | problem | N-flow | accepted | derived | FINDINGS.tsv | The fixed-index full limit and identification of the index remain open. Worldwide priority: unverified. |
 | AX07 | problem | Uncanny Valley | open | computer-assisted | FINDINGS.tsv | compute SA_R2 for N=20..30; the limit and the 5-tier hierarchy are AX12 |
-| AX11 | problem | Weird | open | computer-assisted | FINDINGS.tsv | close D=52; push to D=53+; independent replay |
+| AX11 | problem | Weird | open | computer-assisted | FINDINGS.tsv | independent replay of the upper bounds through 84; tighten AG21B8 at 85 |
 | AX12 | problem | Uncanny Valley | open | derived | FINDINGS.tsv | locate the exact all-N SA_R2 threshold; compare with SoS4 at N=20+ |
 | AX15 | problem | Uncanny Valley | open | computer-assisted | FINDINGS.tsv | extend the exact-AD audit to 2D/4D blocks |
-| AX17 | problem | Weird | open | computer-assisted | FINDINGS.tsv | close D=52; push to D=53+; independent replay |
+| AX17 | problem | Weird | open | computer-assisted | FINDINGS.tsv | independent replay of the upper bounds through 84; tighten AG21B8 at 85 |
 | D10 | problem | All | open | conjecture | FINDINGS.tsv | test |
 | DF17F2 | problem | Everything | open | computer-assisted | FINDINGS.tsv | Determine the six-term density at cutoff 12. |
 | GA10 | problem | Unknown | open | reported | FINDINGS.tsv | add Q2/Q3; test the opposite regime exactly |
@@ -1302,7 +1302,7 @@ side by side instead of one being merged away.
 | MC29 | problem | Strange | refuted | computer-assisted | FINDINGS.tsv | Retain the cyclic positions or verify proposed witnesses directly. For m=5 compare against the published geometric bounds. |
 | MC35 | problem | Meta | accepted | computer-assisted | FINDINGS.tsv | cite the replay archive beside the original receipts wherever the 312 upper bounds are claimed, and keep the certificates page counting all three archives |
 | MCGA09 | problem | Opposite | open | computer-assisted | FINDINGS.tsv | solve the level-2 and level-3 Lasserre relaxation for N <= 20 |
-| NW6F1 | problem | Unknown | accepted | computer-assisted | FINDINGS.tsv | exact value at 52 remains open |
+| NW6F1 | problem | Unknown | accepted | computer-assisted | FINDINGS.tsv | compare the original certificate with NW11B1 |
 | NW6F2 | problem | Strange | accepted | computer-assisted | FINDINGS.tsv | global priority and all maximizing configurations remain undetermined |
 | RV03 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Determine the finite status at 22 through 26 or improve the limiting upper bound. |
 | RV04 | problem | N-flow | accepted | computer-assisted | FINDINGS.tsv | Check direct degree-three certificates on the remaining five lengths. |
@@ -4663,9 +4663,9 @@ Colliding identifiers: **118**.
 | leading verb | rows |
 |---|---:|
 | keep | 993 |
-| close | 746 |
+| close | 744 |
+| other | 377 |
 | replay | 376 |
-| other | 375 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
@@ -4674,7 +4674,7 @@ Colliding identifiers: **118**.
 | prove | 92 |
 | reduce | 75 |
 | merge | 73 |
-| determine | 42 |
+| determine | 41 |
 | add | 36 |
 | extend | 35 |
 | locate | 35 |
@@ -4695,9 +4695,9 @@ Colliding identifiers: **118**.
 | quote | 9 |
 | compute | 8 |
 | test | 8 |
+| compare | 7 |
 | label | 7 |
 | preserve | 7 |
-| compare | 6 |
 | define | 6 |
 | formalize | 6 |
 | replace | 6 |
