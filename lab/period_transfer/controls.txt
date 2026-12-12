@@ -1,0 +1,3 @@
+Window lengths 75072, pairs 261134, equalities 96, scale pairs 12
+Exhausted all binary words of periods 1..10 for k=3,4,5 and D=1..4.
+Scale-pair checks use finite-period maxima only.

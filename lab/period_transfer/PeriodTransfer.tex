@@ -1,0 +1,238 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Window deficits and cyclic progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\m}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Window deficits and cyclic progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A word avoiding progressions up to difference $D$ has at most $r_k(t)$
+occupied sites per window of length $t\le (k-1)D+1$. We convert the
+mean deficit in this inequality to a lower bound on the cyclic capacity
+at every $t\le2D+1$. Two nearby lengths cannot both have arbitrarily
+small deficits. In particular, equality in the bound at $t=2D+1$ forces
+an entire plateau of cutoff densities and cannot recur at any cutoff
+from $D+1$ through $2D$. A standalone Lean file verifies the finite
+arguments for all $k\ge3$.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 11B30.
+
+\section{Introduction and preliminaries}
+Erd\H{o}s problem 142 asks for an asymptotic formula for the largest
+size $r_k(t)$ of a subset of $\{0,\ldots,t-1\}$ avoiding $k$-term
+arithmetic progressions with positive step \cite{erdos}. We fix $k\ge3$
+and write $r(t)=r_k(t)$. A binary word $A$ indexed by nonnegative
+integers is $D$-admissible if its occupied sites avoid all such
+progressions with steps in $\{1,\ldots,D\}$. Denote the maximum
+periodic density by $\beta(D)=\beta_k(D)$. For a periodic word,
+$\m_i$ denotes the average over one period, and $\rho=\m_i A(i)$.
+
+The cutoff model occurs in the work of Raff and Zeilberger \cite{rz}.
+The maximum above agrees with the limiting finite-interval density.
+Indeed use a directed graph on admissible words of length $(k-1)D$,
+with a transition for each admissible one-site extension, weighted
+by the appended bit. Every closed walk gives a periodic word. Removing
+cycles from a path leaves a path of bounded length, so the limiting
+density equals the maximum cycle mean, attained by a cycle. The
+all-zero word supplies a cycle, and occupying multiples of $D+1$
+shows $\beta(D)>0$.
+
+Let $C(t)=C_k(t)$ denote the largest size of a subset of $\Z/t\Z$
+avoiding progressions of \emph{every nonzero residue step}. Repeated
+vertices count. In particular a pair of antipodal sites in even order
+is forbidden. Repetition of a cyclic support gives $\beta(t-1)\ge
+C(t)/t$. For a periodic $D$-admissible word put
+\[
+ s_t(\rho)=r(t)-t\rho,\qquad q=\lfloor k/2\rfloor.
+\]
+This is a deficit in the number of occupied sites, before division by $t$.
+The choice $t=2D+1$ is the full window length $(k-1)D+1$ for triples.
+For larger $k$ we use the shorter length to control all cyclic steps.
+
+\newpage
+\section{The finite transfer}
+\begin{theorem}\label{thm:transfer}
+Let $A$ be a periodic $D$-admissible word of density $\rho$.
+For every $1\le t\le2D+1$,
+\[
+ \boxed{\displaystyle \frac{C(t)}t\ \ge\ \rho-q\,s_t(\rho).}
+\]
+If $s_t(\rho)=0$, then $A(i+t)=A(i)$ for all $i$.
+\end{theorem}
+\begin{proof}
+Write $W_t(i)=\sum_{j=0}^{t-1} A(i+j)$.
+Every progression in a window of length at most $(k-1)D+1$
+has step at most $D$. Hence $W_t(i)\le r(t)$. The moving sum satisfies
+\begin{equation}\label{eq:slide}
+ W_t(i+1)+A(i)=W_t(i)+A(i+t).
+\end{equation}
+Its average is $t\rho$. If the deficit vanishes, all the inequalities
+are equalities and \eqref{eq:slide} proves the periodicity assertion.
+
+For $j\ge0$ put $P_j(i)=\min_{0\le h\le j}A(i+ht)$.
+We have the pointwise bound
+\[
+ W_t(i)+P_j(i+t)\le r(t)+P_{j+1}(i).
+\]
+In fact the left side is at most $r(t)+P_j(i+t)$ and, by
+\eqref{eq:slide}, at most $r(t)+A(i)$. Averaging over $i$ gives
+$\m P_{j+1}\ge\m P_j-s_t(\rho)$. Iterating gives
+\begin{equation}\label{eq:core}
+ \m P_q\ge\rho-q\,s_t(\rho).
+\end{equation}
+
+Every window of $P_q$ of length $t$ defines a cyclic support.
+To see this, take a window starting at $b$ and suppose a forbidden
+progression exists modulo $t$. Reverse its order if necessary to
+write the start as $0\le a<t$ and the step as $1\le d\le t/2$.
+For $0\le i<k$ we have
+\[
+ a+id < (q+1)t.
+\]
+Thus the quotient in the division of $a+id$ by $t$ is at most $q$.
+Occupancy of the residue in the window of $P_q$ implies occupancy of
+$b+a+id$ in $A$. This gives a forbidden progression in $A$, since
+$d\le D$. The mean size of these cyclic supports is $t\,\m P_q$.
+Now apply \eqref{eq:core}.
+\end{proof}
+
+\paragraph{An integral alternative.}
+At $t=2D+1$, $D\ge1$, write $s_D^*=s_t(\beta(D))$.
+Theorem~\ref{thm:transfer} yields $r(t)-C(t)\le(1+qt)s_D^*$.
+If $C(t)=r(t)$, repeating the cyclic set forces
+$\beta(D)=\beta(t-1)=r(t)/t$. Otherwise $r(t)-C(t)\ge1$.
+Consequently
+\[
+ s_D^*=0\quad\text{or}\quad s_D^*\ge\frac1{1+q(2D+1)} .
+\]
+The gap uses the integrality of the two finite capacities.
+\newpage
+
+\section{Separation of two lengths and two cutoffs}
+\begin{theorem}\label{thm:pair}
+For a periodic $D$-admissible word of density $\rho$, if
+$1\le t<u\le(k-1)D+1$ and $d=u-t\le D$, then
+\[
+ \boxed{\displaystyle s_t(\rho)+s_u(\rho)\ge\frac{\rho}{k-1}.}
+\]
+\end{theorem}
+\begin{proof}
+Put $Q_j(i)=\min_{0\le h\le j}A(i+hd)$.
+The key point is to move the two windows in opposite directions.
+Applying \eqref{eq:slide} at each length gives
+\[
+ W_t(i+1)+W_u(i)+A(i+u)=W_t(i)+W_u(i+1)+A(i+t).
+\]
+Set $V=W_t(i+1)+W_u(i)+Q_j(i+u)$. The displayed equality gives
+$V\le r(t)+r(u)+A(i+t)$. Directly $V\le r(t)+r(u)+Q_j(i+u)$.
+Taking the smaller upper bound gives
+\[
+ V\le r(t)+r(u)+Q_{j+1}(i+t).
+\]
+Thus $\m Q_{j+1}\ge\m Q_j-s_t(\rho)-s_u(\rho)$.
+Since $Q_{k-1}=0$ by admissibility at step $d$ and
+$\m Q_0=\rho$, summing the $k-1$ inequalities proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:scales}
+For $1\le D<E\le2D$,
+\[
+ \boxed{\displaystyle (1+q(2D+1))s_D^*+s_E^*
+                         \ \ge\ \frac{\beta(E)}{k-1}.}
+\]
+Consequently the positive cutoffs for which $s_D^*=0$ grow by
+a factor strictly greater than two between successive occurrences.
+\end{theorem}
+\begin{proof}
+Let $t=2D+1$ and $u=2E+1$. Since $E<t$, a cyclic support
+modulo $t$ repeats to an $E$-admissible word. Theorem~\ref{thm:transfer}
+therefore gives
+$\beta(E)\ge C(t)/t\ge\beta(D)-q s_D^*$.
+In particular
+\[
+ s_t(\beta(E))=s_D^*+t(\beta(D)-\beta(E))\le(1+qt)s_D^* .
+\]
+Since $u-t=2(E-D)\le E$ and $u\le(k-1)E+1$,
+Theorem~\ref{thm:pair} for an optimal $E$-word completes the proof.
+The last assertion follows from $\beta(E)>0$.
+\end{proof}
+
+\paragraph{Example.}
+For triples the word $110$ repeated has density $2/3$ and avoids
+steps 1 and 2. Since $r_3(3)=2$, we have $s_1^*=0$.
+At the next cutoff, $r_3(5)=4$ gives $s_2^*=2/3$.
+The plateau of the density is compatible with a positive window deficit.
+
+\newpage
+\section{Lean verification and scope}
+The companion \texttt{PeriodTransfer.lean} uses Lean 4.35.0
+with the initial environment only. Its words are natural-valued
+functions with a binary range condition. The period need not be
+minimal. The predicates \texttt{Free}, \texttt{Avoid} and
+\texttt{Cyclic} distinguish the three progression conventions.
+In particular \texttt{Cyclic} tests all integer steps from 1
+through $t-1$. The proof of \texttt{reflect\_step} justifies reversing
+their order.
+
+\begin{itemize}
+\item \texttt{core\_cyclic} verifies that every extracted block is
+cyclically admissible. \texttt{transfer} checks Theorem~\ref{thm:transfer}
+after clearing the denominators. If the period is $T$, the number
+of occupied sites is $M$ and the two capacities have upper bounds
+$r,c$, the formal conclusion is
+\[
+ t(M+qtM)\le tqTr+Tc.
+\]
+\item \texttt{rigid} proves that equality in the mean window bound
+forces period $t$, and \texttt{promote} verifies the repeated cyclic
+construction.
+\item \texttt{separation} proves Theorem~\ref{thm:pair} for every
+periodic word satisfying the hypotheses.
+\item \texttt{two\_scale} proves Theorem~\ref{thm:scales} in finite form.
+Use a common period $T$ for the words at $D$ and $E$, for example the
+product of their periods. Only the second word must dominate all
+periodic competitors. With $a,b$ the two deficits multiplied by $T$,
+and $M_E$ the mass of the second word, the conclusion reads
+\[
+ M_E\le(k-1)((1+q(2D+1))a+b).
+\]
+\end{itemize}
+
+The six printed dependency reports contain only \texttt{propext}
+and \texttt{Quot.sound}. The selection of extrema, the cycle-mean
+argument, the integral alternative, and the interpretation of the
+integer inequalities for the limiting densities are given in the
+mathematical proof. The small example is illustrative. Neither the
+convergence of $\beta(2D)/\beta(D)$ nor an asymptotic formula for
+$r_k$ follows from these finite results.
+
+\paragraph{Provenance.}
+This paper grew out of the collaborative Erd\H{o}s 142 project
+\cite{atlas}. OpenAI Codex agents assisted in deriving and checking
+the arguments and drafting the paper. Independent review and priority
+assessment remain open.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos} T. F. Bloom (ed.), \emph{Erd\H{o}s Problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{rz} P. Raff and D. Zeilberger, \emph{Finite Analogs of
+Szemer\'edi's Theorem}, \href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831} (2009).
+\bibitem{atlas} A. S. Donahue and collaborators, \emph{Erd\H{o}s 142 Atlas},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/f98236e350718cff00b2bec4a57876bb8aaa877a/lab/exceptional_cutoffs}
+{Exceptional cutoffs for progression-free sets}, working paper (2026).
+\end{thebibliography}
+\end{document}

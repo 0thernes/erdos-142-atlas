@@ -736,6 +736,7 @@ lab/partition_law/Sharp.lean	-	-	no	5	0	0	no	no
 lab/partition_law/Smooth.lean	-	-	yes	7	0	0	no	no
 lab/partition_law/Trace.lean	-	-	no	3	0	0	no	no
 lab/partition_law/Windows.lean	-	-	yes	6	0	0	no	no
+lab/period_transfer/PeriodTransfer.lean	-	-	no	24	0	0	no	no
 lab/remark67/FourSite.lean	-	-	yes	9	0	0	no	no
 lab/remark67/Hinge.lean	-	-	yes	8	0	0	no	no
 lab/remark67/Seam.lean	-	-	yes	11	0	0	no	no
@@ -751,6 +752,10 @@ lab/saturation_powers/Six.lean	-	-	no	5	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no
 lab/sparse_formal/LocalWindows.lean	-	-	no	4	0	0	no	no
 lab/sparse_formal/OneThreeDensity.lean	-	-	no	24	0	0	no	no
+lab/strict_cube/Capacity.lean	-	-	yes	6	0	0	no	no
+lab/strict_cube/Rate.lean	-	-	yes	3	0	0	no	no
+lab/strict_cube/SharpPlane.lean	-	-	yes	5	0	0	no	no
+lab/strict_cube/StrictProduct.lean	-	-	yes	10	0	0	no	no
 neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean	-	-	no	0	0	0	no	no
 opus-dossier/lean/Opus142Bridge.lean	-	-	yes	16	0	0	no	no
 opus-dossier/lean/Opus142Vacuity.lean	-	-	yes	12	0	0	no	no

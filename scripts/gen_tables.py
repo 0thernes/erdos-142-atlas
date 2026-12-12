@@ -1068,6 +1068,21 @@ BOUNDS.append((
     "computer-assisted", "lab/capacity32/README.md and verify_walk.py, arXiv:2611.30110v1, LIN4A, priority: unverified",
 ))
 
+BOUNDS.append((
+    "RC74B1", "Non-midpoint reducible sets in finite odd-order abelian groups",
+    "M(H,3d) ≥ M(H,d)^3+1 and |S|^(1/d) < rho(H) for each reducible S in H^d, |H|>1, d≥1",
+    "Donahue project, 12 December 2026", "lower",
+    "Two sheared squares, reflection, a removable centre and a constant-cost layer. Multiplier two fails over F_3.",
+    "proof-checked", "lab/strict_cube/Rate.lean strict_rate, StrictProduct.lean strict_cube, SharpPlane.lean square_obstruction, arXiv:2611.40206v1 Remark 7.4, priority: unverified",
+))
+BOUNDS.append((
+    "WD12B1", "Cyclic and interval k-AP avoidance, k≥3",
+    "C_k(t)/t ≥ rho-floor(k/2)(r_k(t)-t rho) for periodic D-admissible words of density rho and 1≤t≤2D+1",
+    "Donahue project, 12 December 2026", "lower",
+    "The cyclic convention excludes all nonzero steps, including those with repeated vertices.",
+    "proof-checked", "lab/period_transfer/PeriodTransfer.lean transfer and core_cyclic, priority: unverified",
+))
+
 with (ROOT / "BOUND_ZOO.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["id", "object", "bound", "author_year", "type", "shape", "label", "source"])
@@ -2995,6 +3010,22 @@ add("A16F3", "error", "Formalization",
     "The archived order-23 cyclic dual rounds upwards to 6.025724 at six decimals. The older summary used 6.025723 and treated the numerical 6.9218 as an exact level-two optimum.",
     "lab/lasserre3_agl/l3_exact_certs.json and verify_l3_sos.rs. Exact recomputation in lab/angle16/verify.py and receipt.json.",
     "Use the rational primal lower bound 6.9208495 and retain the distinction between a feasible value and an optimum.", "fixed", "verified")
+
+add("RC74F1", "gap", "Formalization",
+    "Strict nonattainment for every finite reducible alphabet in positive dimension over an odd prime field answers the question in Elsholtz and Roth, Remark 7.4. The proof covers nontrivial finite abelian groups with injective doubling.",
+    "RC74B1, lab/strict_cube/verification.txt, Rate.lean strict_rate and arXiv:2611.40206v1. Related work arXiv:2606.12194. Priority unverified.",
+    "Seek independent review and determine the least dimension giving a strict gain for individual inputs.",
+    "fixed", "proof-checked")
+add("WD12F1", "gap", "Unknown",
+    "Equality r_k(2D+1)=(2D+1) beta_k(D) forces a plateau through 2D and cannot recur for D<E≤2D. The period argument in the paper passes from finite words to limiting densities.",
+    "WD12B1, lab/period_transfer/PeriodTransfer.tex Theorems 1-3 and PeriodTransfer.lean two_scale, priority unverified.",
+    "Determine whether infinitely many exact matches are possible. Pointwise slow variation stays open.",
+    "accepted", "derived")
+add("S1FIX12", "issue", "Opposite",
+    "The open label for S1 in HYPOTHESES.md was stale. Existing all-length square-root bounds settle the exponent of the minimum maximal triple-free size.",
+    "GR122, GR185, CD26B4, neon4-dossier/lean/Neon4Erdos142/SaturationAsymptotics.lean. Corrects: M27.",
+    "Keep minimum maximal size separate from maximum size.",
+    "fixed", "verified")
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

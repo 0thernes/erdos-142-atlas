@@ -185,6 +185,14 @@ class DossierNumbers(unittest.TestCase):
             self.assertIn("/main/" + path, self.page)
             self.assertTrue((ROOT / path).is_file())
 
+    def test_cube_and_interval_scope(self):
+        for anchor in ("cube74", "window12"):
+            self.assertIn('id="' + anchor + '"', self.page)
+        for name in ("strict_cube/Cube.pdf", "period_transfer/PeriodTransfer.pdf"):
+            self.assertIn("/main/lab/" + name, self.page)
+        self.assertIn("Remark 7.4", self.text)
+        self.assertIn("Slow variation remains open", self.text)
+
     def test_cap_set_candidate(self):
         self.assertIn('id="cap32"', self.page)
         self.assertIn("2.22965686417", self.text)

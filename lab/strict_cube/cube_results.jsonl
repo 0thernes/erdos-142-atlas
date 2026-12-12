@@ -1,0 +1,7 @@
+{"group":"(Z/3Z)^1","subsets":7,"reducible":6,"by_size_from_1":[3,3,0],"with_progression":0,"largest_cube":9,"irreducible_controls":2}
+{"group":"(Z/5Z)^1","subsets":31,"reducible":25,"by_size_from_1":[5,10,10,0,0],"with_progression":10,"largest_cube":28,"irreducible_controls":2}
+{"group":"(Z/7Z)^1","subsets":127,"reducible":98,"by_size_from_1":[7,21,35,35,0,0,0],"with_progression":56,"largest_cube":65,"irreducible_controls":2}
+{"group":"(Z/9Z)^1","subsets":511,"reducible":315,"by_size_from_1":[9,36,81,108,81,0,0,0,0],"with_progression":189,"largest_cube":126,"irreducible_controls":2}
+{"group":"(Z/11Z)^1","subsets":2047,"reducible":1276,"by_size_from_1":[11,55,165,330,440,275,0,0,0,0,0],"with_progression":1045,"largest_cube":217,"irreducible_controls":2}
+{"group":"(Z/3Z)^2","subsets":511,"reducible":171,"by_size_from_1":[9,36,72,54,0,0,0,0,0],"with_progression":0,"largest_cube":65,"irreducible_controls":2}
+{"subsets":3234,"reducible":1891,"with_progression":1300,"irreducible_controls":12}

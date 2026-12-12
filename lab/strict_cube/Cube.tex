@@ -1,0 +1,246 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{22,51,79}
+\definecolor{teal}{RGB}{0,90,92}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Strict growth for non-midpoint reducible sets},
+pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\textsc{\color{teal}Additive combinatorics \quad / \quad Research preprint \quad / \quad 12 December 2026}}\par
+\vspace{.85em}
+{\LARGE\bfseries\color{navy}Strict growth for non-midpoint reducible sets}\par
+\vspace{.75em}
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\end{center}
+
+\begin{abstract}
+If $S$ is non-midpoint reducible in a nontrivial finite abelian group
+of odd order, we construct a reducible subset of its third power with
+exactly $|S|^3+1$ elements. We choose between two sheared squares of
+$S$ along pairs of reflected base points. This leaves a point that
+can be removed first. Taking a constant-cost layer in a power then
+gives an actual progression-free set of strictly larger exponential
+rate. This answers the strictness question in Elsholtz and Roth,
+Remark~7.4, for odd primes. The dimension multiplier three is optimal
+as a universal integer multiplier.
+\end{abstract}
+\noindent{\small\textbf{MSC 2020.} 11B25, 11B30, 05D05.
+\quad\textbf{Keywords.} Arithmetic progressions, reducible sets, capacity.}
+
+\section{Introduction}
+Let $H$ be a nontrivial finite abelian group with injective doubling.
+For $n\ge1$ let $r_3(H^n)$ be the largest size of a set in $H^n$ for
+which $x+z=2y$ implies $x=y=z$. Put
+\[
+ \rho(H)=\sup_{n\ge1}r_3(H^n)^{1/n}.
+\]
+Products make the logarithms superadditive, so this supremum equals
+the limit by Fekete's lemma. A set is \emph{reducible} if every
+nonempty subset contains a point which is no midpoint of two distinct
+points of that subset. Call such a point \emph{removable}.
+
+Hametner and Tyrrell \cite{ht} established strict nonattainment for
+progression-free sets over odd prime fields. Elsholtz and Roth
+\cite[Remark~7.4]{er} ask whether strictness holds for reducible sets.
+For example, $\{0,1,2\}$ in $\Z/5\Z$ contains a progression and is
+reducible. The following result covers that distinction.
+\begin{theorem}\label{main}
+Let $d\ge1$ and let $S\subseteq H^d$ be reducible with $m=|S|$. Then
+there is a reducible set of size $m^3+1$ in $H^{3d}$, and
+\[
+ \boxed{\displaystyle m^{1/d}<(m^3+1)^{1/(3d)}\le\rho(H).}
+\]
+Moreover, some positive integer $n$ satisfies $r_3(H^{3dn})>m^{3n}$.
+\end{theorem}
+For $H=\F_p$ this settles the stated question for every odd prime $p$.
+The theorem does not give an asymptotic formula for the interval
+extremum in Erd\H{o}s problem~142 \cite{problem}.
+
+\newpage
+\section{Preliminaries and the cubic construction}
+Write $G=H^d$. Translation and coordinate permutation preserve
+reducibility. We first give the observation that lets the choice
+of a fibre depend on the base point.
+\begin{lemma}\label{fibres}
+Let $D$ be a reducible subset of $G$ and let $F_b$ be a reducible set
+in a second abelian group for each $b\in D$. Then
+$\{(b,u):b\in D,\ u\in F_b\}$ is reducible.
+\end{lemma}
+\begin{proof}
+In any nonempty subset choose a removable point $b$ of its projection
+onto $G$. In the remaining fibre over $b$ choose a removable point $u$.
+If $(b,u)$ is a midpoint, the endpoint bases coincide by the choice of
+$b$. They both equal $b$ by injective doubling. The choice of $u$ makes
+the two endpoints identical.
+\end{proof}
+
+Assume $m>0$ and translate a removable point of $S$ to zero.
+The resulting set $D$ satisfies
+\[
+        b,c\in D,\quad b+c=0\quad\Longrightarrow\quad b=c=0.
+\]
+Indeed $b=c$ by removability, then $2b=0$. As $G$ contains a nonzero
+element and its distinct negative, $D\ne G$. Choose $t\in G\setminus D$.
+
+\begin{lemma}\label{sq}
+There are reducible subsets $P,Q$ of $G^2$, both of cardinality $m^2$,
+such that $0\notin P+Q$.
+\end{lemma}
+\begin{proof}
+With $\mathbf1$ denoting an indicator, set
+\[
+\begin{aligned}
+ P&=\{(b,a-\mathbf1_{b=0}t):a,b\in D\},\\
+ Q&=\{(c-\mathbf1_{e\ne0}t,e):c,e\in D\}.
+\end{aligned}
+\]
+Both have the stated size and are reducible by Lemma~\ref{fibres},
+using the second coordinate as the base for $Q$. Suppose that the two
+displayed points sum to zero. If $e=0$, the first coordinates give
+$b+c=0$, forcing $b=0$. The second coordinates now give $a=t$,
+impossible. If $e\ne0$, then $b=0$ would force $c=t$. Thus $b\ne0$,
+and the second coordinates give $a+e=0$, again impossible.
+\end{proof}
+
+\begin{proof}[Proof of the construction in Theorem~\ref{main}]
+Fix any total order on $G$. For each $b\in D$ take the fibre $P$
+if $b<2t-b$, and $Q$ otherwise. The resulting subset $B$ of $G^3$
+is reducible by Lemma~\ref{fibres} and has $m^3$ elements.
+Adjoin $w=(t,0,0)$. Were $w$ a midpoint of points in $B$, the bases
+would be paired by $b\mapsto2t-b$. They are distinct since $t\notin D$.
+One fibre is $P$, the other $Q$, and the tails sum to zero,
+contradicting Lemma~\ref{sq}. An endpoint equal to $w$ forces both
+endpoints to equal $w$. Thus $w$ is removable in every subset
+containing it. For $m=0$ take a singleton.
+\end{proof}
+
+\newpage
+\section{From removable points to a strict capacity gain}
+We give the layer argument explicitly to specify the finite inequalities
+used in the formal proof. Compare \cite[Proposition~2.2 and Appendix~A]{er}.
+
+\begin{lemma}\label{cost}
+Let $T$ be reducible in a finite abelian group with injective doubling.
+There is an integer $C\ge0$ such that every $n\ge1$ admits a
+progression-free set $A_n\subseteq T^n$ satisfying
+\[
+                   (nC+1)|A_n|\ge |T|^n.
+\]
+\end{lemma}
+\begin{proof}
+Assign nonnegative integer costs $f$ to the letters. Begin with
+the empty set and bound zero. In reverse order of removal, insert
+each next letter with cost $2C'+1$ when all current costs are at most
+$C'$. If the new letter participates in a nonconstant progression
+at that stage, it must occur at an endpoint. Therefore, on $T$,
+\[
+         x+z=2y,\quad x\ne z
+         \quad\Longrightarrow\quad f(x)+f(z)>2f(y).
+\]
+One may take $C=2^{|T|}-1$. Partition the words in $T^n$ according to
+total cost. In a progression lying in one class, every coordinate gives
+a weak inequality, strict for differing endpoints. The totals agree,
+so the endpoints agree in every position. Injective doubling identifies
+the middle word as well. The largest of at most $nC+1$ classes suffices.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Apply Lemma~\ref{cost} to the augmented cube and set $M=m^3$. We get
+\[
+             r_3(H^{3dn})\ge \frac{(M+1)^n}{nC+1}.
+\]
+Taking $3dn$-th roots and sending $n$ to infinity gives the claimed
+lower bound for $\rho(H)$. For an entirely finite strict comparison,
+if $M>0$ put $L=2MC+2$ and $n=2ML$. Bernoulli's inequality gives
+$(M+1)^M\ge2M^M$. Hence
+\[
+   (M+1)^n\ge 2^{2L}M^n>(nC+1)M^n
+\]
+since $2^{2L}\ge L^2>2MLC+1$. If $M=0$ take $n=1$.
+\end{proof}
+
+\subsection*{Sharpness of the universal dimension multiplier}
+In $\F_3^d$ every point of a nonconstant progression is also a
+midpoint of the other two. Reducibility thus coincides with being a cap.
+Take $S=\{0,1\}\subset\F_3$. Any five points in $\F_3^2$ determine
+ten pairs. Each of the four directions partitions the plane into
+three parallel lines. If no three chosen points are collinear, at
+most two pairs can occur in each direction, giving at most eight pairs.
+This is impossible. The same example rules out a strict gain in
+dimension one. The cubic construction attains nine points in
+dimension three, the known maximum \cite[Proposition~7.2]{er}.
+
+\newpage
+\section{Lean verification and independent checks}
+The formalization uses Lean 4.35.0 and the matching Mathlib release.
+The input to each theorem is an arbitrary set with a proof of the
+stated hypotheses. It does not require a database of small extremal
+examples. The definitions of \texttt{Reducible} and \texttt{Free}
+quantify over points in the ambient group.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.59\linewidth}@{}}
+\toprule
+Declaration & Mathematical content\\
+\midrule
+\texttt{opposite\_squares} & Two injective shears of $D^2$ with no opposite pair.\\
+\texttt{strict\_cube} & A reducible set of cardinality exactly $m^3+1$.\\
+\texttt{cost}, \texttt{layers} & Strict cost inequality and an actual free set in each power.\\
+\texttt{quantitative} & The finite estimate with factor $nC+1$ for the augmented cube.\\
+\texttt{strict\_free\_power} & A finite block with more than $m^{3n}$ elements.\\
+\texttt{flatten}, \texttt{strict\_rate} & Reindexing as $3dn$ coordinates and the strict real inequality $m^{1/d}<\rho(H)$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{SharpPlane.lean} checks the plane obstruction in $\Z/3\Z$.
+The namespace is \texttt{StrictProduct}. The real-valued definition
+uses the supremum over \emph{all} positive dimensions and all free sets.
+The standard identification with the limit and the limiting lower
+bound $(m^3+1)^{1/(3d)}$ are given above. The formal strict inequality
+uses the finite witness directly. It requires no asymptotic estimate.
+
+The accompanying program enumerates all nonempty subsets of the cyclic
+groups of orders $3,5,7,9,11$ and of $\F_3^2$. It counts distinct
+endpoint pairs for each midpoint and updates these counts on removal.
+Of 3,234 inputs, 1,891 were reducible, including 1,300 containing a
+progression. For every reducible input the constructed set had exactly
+$m^3+1$ elements and was fully removable. The enumeration exercises the
+construction separately from the general proof.
+
+\paragraph{Provenance.}
+This is an unrefereed research manuscript in the collaborative Erd\H{o}s
+142 project. OpenAI Codex agents assisted with discovery, formalization,
+testing and drafting. External review and priority assessment are pending.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/strict_cube}
+{Proof sources, replay instructions and test data}.
+
+\begin{thebibliography}{9}\small
+\bibitem{er} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in $\F_p^n$ and in the integers},
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1} (2026).
+\bibitem{ht} Hametner and Tyrrell,
+\emph{Beating product constructions for linear equations over finite fields},
+\href{https://arxiv.org/abs/2606.12194}{arXiv:2606.12194} (2026).
+\bibitem{problem} T. F. Bloom (ed.), \emph{Erd\H{o}s Problem 142},
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}

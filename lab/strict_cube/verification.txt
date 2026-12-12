@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+'StrictProduct.strict_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed StrictProduct
+'StrictProduct.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.beats_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.strict_free_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed Capacity
+'StrictProduct.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.rates_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.strict_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed Rate
+'StrictProduct.plane_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictProduct.square_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker passed SharpPlane
+{"subsets":3234,"reducible":1891,"with_progression":1300,"irreducible_controls":12}
