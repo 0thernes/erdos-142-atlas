@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "Zero unauthorized sorry/admit across all proved Lean modules in erdos-142-atlas. Only explicitly open-conjecture stubs, Palomar challenge specifications, upstream comparator challenge files, and clearly marked historical draft/sketch notebooks are allowlisted.",
+  "audited_date": "2026-12-15",
+  "allowlist": {
+    "lean/Erdos142Patched.lean": {
+      "max_count": 1,
+      "reason": "Open conjecture statement for Erdős Problem #142 (unimported by any proved module; documented as open)."
+    },
+    "lab/planar_notch_obstruction/PalomarChallenge.lean": {
+      "max_count": 4,
+      "reason": "Palomar formal challenge specification file (open challenge template; proved modules are in sibling files)."
+    },
+    "lab/uniform_doubling_k/PalomarChallenge.lean": {
+      "max_count": 6,
+      "reason": "Palomar formal challenge specification file (open challenge template; proved modules are in sibling files)."
+    },
+    "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean": {
+      "max_count": 1,
+      "reason": "External OpenAI comparator challenge stub archived for comparison."
+    },
+    "erdos142-opus-computation/lean_drafts/FV142Variants.lean": {
+      "max_count": 7,
+      "reason": "Historical scratch formal-verification variant specification drafts (unimported)."
+    },
+    "erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean": {
+      "max_count": 1,
+      "reason": "Historical scratch elaboration draft (unimported)."
+    },
+    "erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean": {
+      "max_count": 7,
+      "reason": "Historical scratch elaboration draft (unimported)."
+    },
+    "research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean": {
+      "max_count": 40,
+      "reason": "Archived research-note theorem sketch catalog (unimported)."
+    },
+    "research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean": {
+      "max_count": 5,
+      "reason": "Archived research-note theorem sketch catalog (unimported)."
+    }
+  }
+}

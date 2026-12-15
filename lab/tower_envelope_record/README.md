@@ -3,7 +3,7 @@
 **15 December 2026 · computer-assisted · Erdős #142 remains open.**
 
 - **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, Washington`, [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648))
-- **Artifacts:** [Paper (`paper.pdf`)](paper.pdf) · [TeX (`paper.tex`)](paper.tex) · [Standalone Lean 4.35.0 (`Certificate.lean`)](Certificate.lean) · [Axiom audit (`axioms.txt`)](axioms.txt) · [Primary replay (`verified.txt`)](verified.txt) · [Independent replay (`independent.txt`)](independent.txt)
+- **Artifacts:** [Paper (`paper.pdf`)](paper.pdf) · [TeX (`paper.tex`)](paper.tex) · [Standalone Lean 4.35.0 (`Certificate.lean`)](Certificate.lean) · [Integer Transfer & 45-Step Log Cert (`IntegerTransfer.lean`)](IntegerTransfer.lean) · [Axiom audit (`axioms.txt`)](axioms.txt) · [Primary replay (`verified.txt`)](verified.txt) · [Independent replay (`independent.txt`)](independent.txt)
 
 ## Main Result
 

@@ -27,3 +27,22 @@
 'CapSetWorldRecord.BootstrapRecord.round2_perron' depends on axioms: [propext, Quot.sound]
 'CapSetWorldRecord.BootstrapRecord.round2_exact2d_perron' depends on axioms: [propext, Quot.sound]
 'CapSetWorldRecord.BootstrapRecord.record_margin_vs_prior' does not depend on any axioms
+'CapSetWorldRecord.CapSetTransfer.addF3_seven_third' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.cap3_product_lifting' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.cap3_supermult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.cap3_ge_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.cap_growth_seed_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.powUp_sound' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.powDown_sound' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.rateTest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.checkRoundRates_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.round0_exact_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.round1_exact_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.round2_exact_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.perron_matrix_growth_exact' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.round0_walk_growth' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.round1_walk_growth' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.round2_walk_growth' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.CapSetTransfer.capset_world_record_1d_end_to_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

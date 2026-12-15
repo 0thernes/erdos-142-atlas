@@ -1,0 +1,118 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\us}{\_\allowbreak}
+\newcommand{\leanid}[1]{{\ttfamily\small #1}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Machine-Checked Behrend, Torus-Potential, and Removal-Order Transfers]{Machine-Checked End-to-End Integer Transfers for Three-Term Progression-Free Sets: Behrend Sphere Shells, Discrete Green--Wolf Torus Slicing, Removal-Order Histograms, and Exact Kernel Exponentials}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{11B25, 11B30, 68V20}
+\keywords{Erd\H{o}s Problem~\#142, Behrend construction, Green--Wolf torus transfer, removal-order histograms, Lean~4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We present a standalone, zero-Mathlib Lean~4.36.0 formalization (\leanid{Behrend\allowbreak Integer\allowbreak Transfer.lean}, 1{,}601 lines, zero \leanid{sorry}, zero \leanid{native\us decide}, strictly standard axioms) closing the external analytic-transfer gap between finite combinatorial certificates and the extremal three-term progression function $r_3(N)$. Four end-to-end theorems are proved inside the Lean~4 kernel: (1)~the classical Behrend $\ell^2$ sphere-shell and carry-free base-$(2m-1)$ embedding yielding $m^d \le (d(m-1)^2+1)\,r_3((2m-1)^d)$ for all $d,m\ge 1$; (2)~the discrete Green--Wolf product potential-slicing and line-averaging transfer yielding $N|A|^t \le (t(K-1)+1)P^{Dt}\,r_3(N)$ for all $D,K,t\ge 1$ and $N\le P$; (3)~the Elsholtz--Roth and Hunter--Pohoata removal-order histogram-slicing pigeonhole theorem; and (4)~an exact 12-digit integer binary-exponentiation bridge certifying $\log_2(1/\lambda_-) < 0.784608022421$ and $C_{4c} = \sqrt{8\log_2(1/\lambda_-)} < 2.50536707478$ for the certified $4c$ envelope rate $\lambda_- = 58{,}050{,}965{,}917 / 10^{11}$ with zero floating-point arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Motivation}
+In Erd\H{o}s Problem~\#142, one seeks the asymptotic behavior of the maximum size $r_k(N)$ of a subset of $\{0,1,\dots,N-1\}$ avoiding nontrivial $k$-term arithmetic progressions. For $k=3$, every modern Behrend-type lower bound follows a two-stage pipeline: first, construct a high-density local structure (a sphere shell, a discrete torus set with a strictly convex potential, or a removal-ordered alphabet); second, lift that local structure into $\{0,1,\dots,N-1\}$ via base encoding, product-potential slicing, line averaging, or histogram slicing, and convert the resulting geometric rate $\lambda$ into the Behrend exponent $C = \sqrt{8\log_2(1/\lambda)}$.
+
+Prior formalization packages in this repository verified the local certificates while explicitly separating the integer transfer steps as cited literature. The present note closes that boundary completely inside standalone Lean~4.36.0 (zero Mathlib imports, zero \texttt{sorry}, zero \texttt{native\_decide}).
+
+\section{The Four Machine-Checked End-to-End Theorems}
+
+For $N \in \mathbb{N}$, define a list $S \subset \mathbb{N}$ to be \texttt{Good3 S N} if $S$ is duplicate-free, every $x \in S$ satisfies $x < N$, and no $a \in \mathbb{N}$ and $d > 0$ satisfy $a, a+d, a+2d \in S$. The extremal size $r_3(N)$ is defined canonically as the maximum length over all \texttt{Good3} lists in $\{0,\dots,N-1\}$ (proved well-defined via explicit cardinality upper bound $|S| \le N$).
+
+\begin{theorem}[Classical Behrend Sphere-Shell Transfer]
+\label{thm:behrend}
+Formalized as \leanid{behrend\us exact\us finite\us lower\us bound}. For every $d \ge 1$ and $m \ge 1$,
+\[
+m^d \;\le\; \bigl(d(m-1)^2 + 1\bigr)\, r_3\!\bigl((2m-1)^d\bigr).
+\]
+\end{theorem}
+
+\begin{proof}[Formalization outline]
+The Cartesian box $\{0,\dots,m-1\}^d$ is enumerated duplicate-free with exact cardinality $m^d$. Each vector $v$ has squared $\ell^2$ norm $\sum_i v_i^2 \in [0, d(m-1)^2]$. Finite fiber pigeonhole (\leanid{pigeonhole\us fiber}) extracts a shell $V_R$ of cardinality at least $m^d / (d(m-1)^2+1)$. The base-$(2m-1)$ encoding $\mathrm{enc}(v) = \sum_i v_i (2m-1)^i$ maps $\{0,\dots,m-1\}^d$ injectively into $[0, (2m-1)^d)$ with zero digit carries in $x_i + z_i = 2y_i$ since $x_i+z_i \le 2m-2 < 2m-1$. Strict convexity of $u \mapsto u^2$ on $\mathbb{N}$ forces $x_i = y_i = z_i$ at every coordinate, so $\mathrm{enc}(V_R)$ is \leanid{Good3} in $(2m-1)^d$.
+\end{proof}
+
+\begin{theorem}[Discrete Green--Wolf Torus-Potential and Line-Averaging Transfer]
+\label{thm:gw}
+Formalized as \leanid{green\us wolf\us discrete\us torus\us transfer}. Let $P, D, K, t \ge 1$ and $N \le P$, with $P$ odd (so $\gcd(2,P)=1$). Suppose $A \subseteq (\mathbb{Z}/P\mathbb{Z})^D$ admits a potential $\varphi : (\mathbb{Z}/P\mathbb{Z})^D \to \{0,\dots,K-1\}$ such that every $3$-term progression $x+z \equiv 2y \pmod P$ in $A$ satisfies $2\varphi(y) \le \varphi(x)+\varphi(z)$ with equality only if $x=y=z$. Then
+\[
+N \cdot |A|^t \;\le\; \bigl(t(K-1) + 1\bigr)\, P^{Dt}\, r_3(N).
+\]
+\end{theorem}
+
+\begin{proof}[Formalization outline]
+The product potential $\Phi(w) = \sum_{j=0}^{t-1} \varphi(w_j)$ takes values in $[0, t(K-1)]$ on $A^t \subseteq (\mathbb{Z}/P\mathbb{Z})^{Dt}$ and inherits the exact strict-convexity property coordinatewise (\leanid{torus\us product\us potential}). Fiber pigeonhole selects a constant-potential slice $H \subseteq A^t$ that is strictly $3$-AP-free in $(\mathbb{Z}/P\mathbb{Z})^{Dt}$ (\leanid{torus\us potential\us slice\us 3ap\us free}). Averaging the shifted line $n \mapsto u + n\cdot \mathbf{1} \pmod P$ over all $u \in (\mathbb{Z}/P\mathbb{Z})^{Dt}$ yields an exact double-counting identity $\sum_u |\{n < N : u + n\mathbf{1} \in H\}| = N|H|$ (\leanid{torus\us line\us averaging\us to\us r3}), producing a \leanid{Good3} subset of $[0,N)$ of size at least $N|H|/P^{Dt}$.
+\end{proof}
+
+\begin{theorem}[Removal-Order Histogram Pigeonhole]
+\label{thm:nmr}
+Formalized as \leanid{nmr\us histogram\us pigeonhole}. Let $(\alpha, +)$ be a cancellative commutative addition with $u+u = v+v \implies u=v$, and let $L = [a_1,\dots,a_r]$ be a duplicate-free removal-ordered list: for every index $i$ and distinct $u, v \in \{a_{i+1},\dots,a_r\}$, $u + v \neq a_i + a_i$. Then for every word length $t \ge 1$, there exists a fixed-histogram slice $H \subseteq L^t$ that is strictly $3$-AP-free coordinatewise (\leanid{removal\us order\us histogram\us 3ap\us free}) and satisfies
+\[
+|L|^t \;\le\; (t+1)^{|L|} \cdot |H|.
+\]
+\end{theorem}
+
+\begin{proof}[Formalization outline]
+Structural induction on $L = a :: \mathrm{rest}$ uses a single-pass core lemma (\leanid{removal\us step\us core}): any coordinatewise $3$-AP $(x,y,z)$ over $a :: \mathrm{rest}$ satisfies $2\,\mathrm{cnt}_a(y) \le \mathrm{cnt}_a(x)+\mathrm{cnt}_a(z)$, with equality forcing $x,y,z$ to place $a$ at identical coordinates and preserving both the $3$-AP relation and all remaining letter counts after deleting those coordinates. Dropping $a$ inductively forces $x=y=z$.
+\end{proof}
+
+\begin{theorem}[Exact 12-Digit Kernel Exponential Certificate for $C_{4c}$]
+\label{thm:exp}
+Formalized as \leanid{behrend\us 4c\us record\us exact\us exponential}. Let $q = 10^{12}$ and $p = 784{,}608{,}022{,}421$. For the certified $4c$ envelope rate $\lambda_- = 58{,}050{,}965{,}917 / 10^{11}$, the following three strict inequalities hold unconditionally over $\mathbb{N}$:
+\begin{align*}
+58{,}050{,}965{,}873 &< 58{,}050{,}965{,}917, \\
+(10^{11})^q &< 2^p \cdot (58{,}050{,}965{,}917)^q, \\
+8 \cdot p \cdot 10^{10} &< 250{,}536{,}707{,}478^2.
+\end{align*}
+Equivalently, $\log_2(1/\lambda_-) < 0.784608022421$ and $C_{4c} = \sqrt{8\log_2(1/\lambda_-)} < 2.50536707478$.
+\end{theorem}
+
+\begin{proof}[Formalization outline]
+We implement an outward-rounded fixed-point binary-exponentiation engine \leanid{pow2UpBits} at precision $S = 10^{25}$ and prove its exact invariant \leanid{pow2UpBits\us sound} ($S\cdot\mathrm{num}^n \le \mathrm{val}\cdot 2^{\mathrm{exp}}\cdot\mathrm{den}^n$) using only \leanid{[propext, Quot.sound]}. A polymorphic lift (\leanid{pow2UpBits\us strict\us eq}) establishes the strict $10^{12}$-th power inequality inside the Lean~4 kernel in milliseconds without ever evaluating $2^{784608022421}$ or $(10^{11})^{10^{12}}$ in raw binary.
+\end{proof}
+
+\section{Lean~4 Verification Architecture and Independent Checks}
+Compiling \leanid{BehrendIntegerTransfer.lean} under Lean~4.36.0 with \leanid{-DwarningAsError=true} exits with code~$0$ and zero warnings. Every theorem passes \leanid{\#print axioms} strictly within the standard Lean~4 kernel axioms:
+\begin{itemize}\raggedright
+\item Strictly $[\text{\leanid{propext}}, \text{\leanid{Quot.sound}}]$: \leanid{removal\us order\us histogram\us 3ap\us free} and \leanid{pow2UpBits\us sound}.
+\item Strictly $[\text{\leanid{propext}}, \text{\leanid{Classical.choice}}, \text{\leanid{Quot.sound}}]$: \leanid{behrend\us exact\us finite\us lower\us bound}, \leanid{torus\us potential\us slice\us 3ap\us free}, \leanid{torus\us product\us potential}, \leanid{torus\us line\us averaging\us to\us r3}, \leanid{green\us wolf\us discrete\us torus\us transfer}, \leanid{nmr\us histogram\us pigeonhole}, and \leanid{behrend\us 4c\us record\us exact\us exponential}.
+\end{itemize}
+An independent Python script (\texttt{verify.py}) constructs explicit Behrend sphere shells for $(d,m) \in \{(2,3),(2,4),(2,5),(2,6),(3,2),(3,3)\}$, verifies discrete Green--Wolf product slicing and line averaging on $(\mathbb{Z}/7\mathbb{Z})^3$, verifies removal-order histogram slicing on $(\mathbb{Z}/5\mathbb{Z})^4$, and cross-checks the 12-digit binary exponentiation against exact arbitrary-precision arithmetic.
+
+\section*{Honest Verification Boundaries and AI Disclosure}
+This preprint has not undergone external peer review. AI tooling assisted with Lean~4 proof engineering, independent Python verification scripting, and manuscript typesetting under human mathematical oversight; every theorem statement and proof was checked directly by the Lean~4.36.0 kernel with zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly standard axioms. Theorem~\ref{thm:exp} proves the exact exponential rate conversion for the certified rational lower bound $\lambda_- = 58050965917/10^{11}$ proved in \texttt{lab/tower\_envelope\_record/}; the unrestricted asymptotic formula sought in Erd\H{o}s Problem~\#142 remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{GreenWolf2010}
+B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, in \emph{Additive Number Theory: Festschrift in Honor of the Sixtieth Birthday of Melvyn B.~Nathanson}, Springer (2010), 141--144.
+
+\bibitem{Hunter2026}
+Z.~Hunter and C.~Pohoata, \emph{On Behrend's construction and removal-ordered progression-free sets}, preprint (2026).
+\end{thebibliography}
+
+\end{document}

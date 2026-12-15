@@ -80,6 +80,18 @@ theorem bound {k n : Nat} {w : Word} (hw : Free k n w) : count w n ≤ r k n := 
   simp only [r, hk, ↓reduceDIte]
   exact (Classical.choose_spec (maximal k n hk)).2.2 _ ⟨w, hw, rfl⟩ (count_le w n)
 
+theorem free_mono_k {k1 k2 n : Nat} {w : Word} (hk : k1 ≤ k2) (hw : Free k1 n w) :
+    Free k2 n w := by
+  intro a d hd hp
+  exact hw a d hd (fun i hi => hp i (Nat.lt_of_lt_of_le hi hk))
+
+theorem r_mono_k {k1 k2 n : Nat} (hk1 : 0 < k1) (hk : k1 ≤ k2) : r k1 n ≤ r k2 n := by
+  have h1 : r k1 n = Classical.choose (maximal k1 n hk1) := by simp only [r, hk1, ↓reduceDIte]
+  rw [h1]
+  obtain ⟨⟨w, hw, hcnt⟩, _, _⟩ := Classical.choose_spec (maximal k1 n hk1)
+  rw [← hcnt]
+  exact bound (free_mono_k hk hw)
+
 private theorem rank_strict {w : Word} {i n : Nat} (hi : i < n) (hw : w i = true) :
     count w i < count w n := by
   obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le (show i + 1 ≤ n from hi)

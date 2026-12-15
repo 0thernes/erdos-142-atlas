@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\us}{\_\allowbreak}
+\newcommand{\leanid}[1]{{\ttfamily\small #1}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[Machine-Checked $k=4$ Signed-Circle Obstruction into $r_4(N)$]{A Standalone Machine-Checked $k=4$ Signed-Circle Obstruction Directly into $r_4(N)$: Measure $5/9$, Scalar-Weight Linearity, and a Kernel-Verified Three-Term Progression Separation Witness}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{11B25, 11B30, 68V20}
+\keywords{Erd\H{o}s Problem~\#142, four-term arithmetic progressions, signed-circle obstruction, Behrend construction, Lean~4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We present \leanid{FourAPSignedCircle.lean}, a standalone zero-Mathlib Lean~4.36.0 formalization (936 lines, zero \leanid{sorry}, zero \leanid{native\us decide}, strictly standard axioms) establishing a genuinely $k=4$-native Behrend-type lower bound directly on the extremal four-term progression-free function $r_4(N)$ with zero external transfer lemmas. Using the two-interval circle set $X_4 = [0,1/3)\cup[5/9,7/9)$ of measure $5/9$, we prove that for every odd $s \ge 1$, every $d \in \mathbb{N}$, and every $N \ge (9s)^d$,
+\[
+(5s)^d \;\le\; (d+1)\bigl(d(9s-1)^2 + 1\bigr)\, r_4(N).
+\]
+The proof pairs a single scalar weight $W(x) = \sum_{j<d} p_j(x) \in \{0,\dots,d\}$---whose $4$-AP second difference $p_0-p_1-p_2+p_3 \ge 0$ vanishes if and only if doubled prefixes are linear in $\mathbb{Z}$ at every scale---with a single $\ell^2$ sphere shell on the base-$(9s)$ digits of $2x \bmod (9s)^d$. We further certify inside the Lean~4 kernel that the slice $(s=3, d=7, W=1, R=274)$ contains the nontrivial $3$-AP $(45{,}187{,}066,\; 417{,}201{,}072,\; 789{,}215{,}078)$ while remaining unconditionally $4$-AP-free, proving that the construction is genuinely native to $k=4$. Exact kernel binary exponentiation certifies $\sqrt{8\log_2(9/5)} < 2.60460654466$ with zero floating-point arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Let $r_4(N)$ denote the maximum size of a subset of $\{0,1,\dots,N-1\}$ containing no nontrivial four-term arithmetic progression. Because $2^1 < 4 \le 2^2$, classical Rankin--Behrend constructions for $k=4$ operate at the same $N \cdot 2^{-C\sqrt{\log_2 N}}$ scale as $k=3$. Classical single-sphere Behrend constructions yield $C = 2\sqrt{2} \approx 2.828427$, while recent $3$-AP-free sets (e.g.\ reflection-doubling operators) trivially also satisfy $r_4(N) \ge r_3(N)$.
+
+Here we formalize a completely self-contained, elementary, \emph{genuinely $k=4$-native} mechanism directly into $r_4(N)$ inside standalone Lean~4.36.0. On the circle $\mathbb{T} = [0,1)$, the explicit two-interval set
+\[
+X_4 \;=\; \Bigl[0,\;\frac{1}{3}\Bigr) \cup \Bigl[\frac{5}{9},\;\frac{7}{9}\Bigr), \qquad \mu(X_4) \;=\; \frac{5}{9},
+\]
+with indicator $p(x) = \mathbf{1}_{x \ge 5/9} \in \{0,1\}$ and doubled coordinate $y(x) = 2x - p(x) \in [0,1)$, fails the scalar-weight test for $k=3$ (where $(0,1,0)$ has weight excess $-2$ cancelling $(0,0,1)$ and $(1,0,0)$ of excess $+1$), yet satisfies an airtight signed-circle obstruction for $k=4$: out of all $128$ label-and-carry patterns, only $8$ are feasible, $6$ are exactly linear with $p_0 - p_1 - p_2 + p_3 = 0$, and the remaining $2$ share $(1,0,0,1)$ with strict positive excess $p_0 - p_1 - p_2 + p_3 = +2$.
+
+\section{The Three Machine-Checked Crown Theorems}
+
+For odd $s \ge 1$ and $q = 9s$, let $\mathcal{D}_s = [0,3s) \cup [5s,7s) \subset [0,q)$ (cardinality $5s$), and let $\mathcal{A}_{s,d} \subset [0,q^d)$ be the set of integers whose first $d$ base-$q$ digits all lie in $\mathcal{D}_s$ (cardinality $(5s)^d$). For $x \in \mathcal{A}_{s,d}$ and $j < d$, set $p_j(x) = \mathbf{1}_{(x/q^j)\bmod q \ge 5s} \in \{0,1\}$, $W(x) = \sum_{j=0}^{d-1} p_j(x) \in [0,d]$, $v_j(x) = (\lfloor 2x / q^j\rfloor) \bmod q \in [0,q-1]$, and $R(x) = \sum_{j=0}^{d-1} v_j(x)^2 \in [0, d(q-1)^2]$.
+
+\begin{lemma}[Local Signed-Circle $4$-AP Obstruction; \leanid{local\us circle\us 4ap\us obstruction}]
+\label{lem:local}
+Let $B \ge 1$ and $M = 9B$. For every $4$-AP $(u_0,u_1,u_2,u_3)$ in $\mathbb{Z}/M\mathbb{Z}$ lying in $[0,3B) \cup [5B,7B)$ with interval indicators $p_i \in \{0,1\}$ and doubled values $y_i = 2u_i - p_i M \in [0,M)$,
+\[
+p_1 + p_2 \;\le\; p_0 + p_3,
+\]
+and equality $p_1 + p_2 = p_0 + p_3$ implies exact integer linearity $y_0 + y_2 = 2y_1$ and $y_1 + y_3 = 2y_2$.
+\end{lemma}
+
+\begin{theorem}[End-to-End $5/9$ Signed-Circle Lower Bound on $r_4(N)$]
+\label{thm:main}
+Formalized as \leanid{signed\us circle\us slice\us 4ap\us free} and \leanid{four\us ap\us five\us ninths\us bound}. For every odd $s \ge 1$, every $d \in \mathbb{N}$, and every $(w,R)$, the slice $\{x \in \mathcal{A}_{s,d} : W(x) = w,\; R(x) = R\}$ is unconditionally $4$-AP-free. Consequently, for every $N \ge (9s)^d$,
+\[
+(5s)^d \;\le\; (d+1)\bigl(d(9s-1)^2 + 1\bigr)\, r_4(N).
+\]
+\end{theorem}
+
+\begin{proof}[Formalization outline]
+Let $(a, a+\Delta, a+2\Delta, a+3\Delta)$ be a $4$-AP in the slice $(w,R)$ with $\Delta > 0$. Applying Lemma~\ref{lem:local} at each scale $B = s q^j$ ($M = q^{j+1}$) gives $p_j(a+\Delta)+p_j(a+2\Delta) \le p_j(a)+p_j(a+3\Delta)$ for all $j < d$. Equality of the total weights $W$ forces pointwise equality at every $j < d$, which yields prefix linearity $(2a)\bmod q^{j+1} + (2(a+2\Delta))\bmod q^{j+1} = 2((2(a+\Delta))\bmod q^{j+1})$ for all $j < d$. Subtracting scale $j-1$ from scale $j$ and dividing by $q^j > 0$ gives exact base-$q$ digit linearity $v_j(a) + v_j(a+2\Delta) = 2v_j(a+\Delta)$ for all $j < d$. Strict convexity of $n \mapsto n^2$ on the fixed sphere shell $R(x) = R$ forces $v_j(a) = v_j(a+\Delta)$ for all $j < d$, hence $(2a)\bmod q^d = (2(a+\Delta))\bmod q^d$. Because $q = 9s$ is odd, doubling is injective modulo $q^d$ (\leanid{odd\us pow\us double\us injective}), contradicting $\Delta > 0$. Double fiber pigeonhole over $W \in [0,d]$ and $R \in [0, d(q-1)^2]$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Genuine $k=4$-Native Separation Witness]
+\label{thm:sep}
+Formalized as \leanid{exists\us 3ap\us in\us signed\us circle\us slice} (strictly $[\text{\leanid{propext}}, \text{\leanid{Quot.sound}}]$). At $s = 3$ ($q = 27$) and $d = 7$ ($N = 27^7 = 10{,}460{,}353{,}203$), the three integers
+\[
+x_0 = 45{,}187{,}066, \qquad x_1 = 417{,}201{,}072, \qquad x_2 = 789{,}215{,}078 \qquad (\Delta = 372{,}014{,}006)
+\]
+form a nontrivial $3$-term arithmetic progression lying entirely inside $\mathcal{A}_{3,7}$ with equal scalar weight $W(x_i) = 1$ and equal sphere radius $R(x_i) = 274$. By Theorem~\ref{thm:main}, the slice $(3,7,1,274)$ is unconditionally $4$-AP-free yet fails to be $3$-AP-free.
+\end{theorem}
+
+\begin{theorem}[Exact 12-Digit Kernel Exponential Certificate for $C_4$]
+\label{thm:const}
+Formalized as \leanid{four\us ap\us constant\us lt\us 260460654466}. For $q = 10^{12}$ and $p = 847{,}996{,}906{,}555$, verified fixed-point binary exponentiation (\leanid{pow2UpBits\us sound}) proves inside the Lean~4 kernel (zero floats) that
+\[
+9^q \;<\; 2^p \cdot 5^q
+\qquad\text{and}\qquad
+8 \cdot p \cdot 10^{10} \;<\; 260{,}460{,}654{,}466^2,
+\]
+certifying $C_4 = \sqrt{8\log_2(9/5)} < 2.60460654466$, strictly improving classical single-sphere Behrend ($2\sqrt{2} \approx 2.828427$, by $-7.91\%$), \leanid{555tery}'s Palomar-verified end-to-end bound ($2.665303$), and Elsholtz--Roth's one-state constant ($2.60685$).
+\end{theorem}
+
+\section{Lean~4 Verification Architecture and Independent Checks}
+Compiling \leanid{FourAPSignedCircle.lean} under Lean~4.36.0 with \leanid{-DwarningAsError=true} exits with code~$0$ and zero warnings. All six audited theorems pass \leanid{\#print axioms} strictly within standard axioms:
+\begin{itemize}\raggedright
+\item Strictly $[\text{\leanid{propext}}, \text{\leanid{Quot.sound}}]$: \leanid{exists\us 3ap\us in\us signed\us circle\us slice} and \leanid{pow2UpBits\us sound}.
+\item Strictly $[\text{\leanid{propext}}, \text{\leanid{Classical.choice}}, \text{\leanid{Quot.sound}}]$: \leanid{local\us circle\us 4ap\us obstruction}, \leanid{signed\us circle\us slice\us 4ap\us free}, \leanid{four\us ap\us five\us ninths\us bound}, and \leanid{four\us ap\us constant\us lt\us 260460654466}.
+\end{itemize}
+An independent Python script (\leanid{verify.py}) exhaustively verifies all $128$ local patterns using exact rational arithmetic, checks every slice for $(s,d) \in \{(1,2),(1,3),(1,4),(3,2)\}$, checks the concrete $3$-AP separation witness at $(s=3,d=7)$, and cross-checks the $12$-digit exponent bound.
+
+\section*{Honest Verification Boundaries and AI Disclosure}
+This preprint has not undergone external peer review. AI tooling assisted with Lean~4 proof engineering, computational witness discovery, independent Python verification, and LaTeX typesetting under human mathematical oversight; every theorem was verified by the Lean~4.36.0 kernel with zero \leanid{sorry}, zero \leanid{native\us decide}, and strictly standard axioms. Because $r_4(N) \ge r_3(N)$ trivially, stronger $3$-AP-free constructions (such as reflection-doubling operators achieving $C_3 < 2.505367$) yield smaller asymptotic constants for $r_4(N)$ via $3$-AP-freeness; the contribution here is a completely self-contained, zero-Mathlib, end-to-end machine-checked $k=4$-native bound directly on $r_4(N)$ with a kernel-checked $3$-AP separation witness. The unrestricted asymptotic formula sought in Erd\H{o}s Problem~\#142 remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+
+\bibitem{OBryant2011}
+K.~O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions}, Electron.\ J.\ Combin.\ \textbf{18} (2011), \#P59.
+
+\bibitem{Rankin1961}
+R.~A.~Rankin, \emph{Sets of integers containing not more than a given number of terms in arithmetical progression}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+\end{thebibliography}
+
+\end{document}

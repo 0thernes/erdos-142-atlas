@@ -13,10 +13,10 @@ $$r_q(\mathrm{AG}(3, q)) \le q^3 - 2q^2 - (\alpha^* - o(1))\,q,$$
 
 where $\alpha^* = 0.595901014827307\dots$ is the unique root in $(0, 1)$ of the quartic $\alpha^4 - 8\alpha^3 + 2\alpha^2 + 35\alpha - 20 = 0$.
 
-Three explicit all-$q$ theorems are kernel-verified in Lean 4.35.0 (`AsymptoticBound.lean`, zero Mathlib) via reflected trivariate Bernstein homogenization:
-- `AG3Q.no_blocker_7_12`: for all $q \ge 300$, $|B| \ge 2q^2 + \lfloor \frac{7}{12} q \rfloor + 1$ ($0.58333\,q$).
-- `AG3Q.no_blocker_059`: for all $q \ge 600$, $|B| \ge 2q^2 + \lfloor \frac{59}{100} q \rfloor + 1$ ($0.59000\,q$).
-- `AG3Q.no_blocker_0595`: for all $q \ge 15000$, $|B| \ge 2q^2 + \lfloor \frac{119}{200} q \rfloor + 1$ (**$0.59500\,q$**, **`+43.65%`** over Elsholtz et al. 2025).
+Three explicit all-$q$ theorems are kernel-verified **unconditionally** in Lean 4.35.0 directly on concrete line-free subsets `A : F × F × F → Bool` over ANY finite field `F` (`FiniteFieldBridge.lean`, zero Mathlib, with Jamison–Brouwer–Schrijver proved from first principles in `JamisonBrouwerSchrijver.lean`):
+- `AG3Q.r_ag3_le_7_12` (via `no_blocker_7_12`): for all $q \ge 300$, $|A| \le q^3 - 2q^2 - \lfloor \frac{7}{12} q \rfloor - 1$ ($0.58333\,q$).
+- `AG3Q.r_ag3_le_059` (via `no_blocker_059`): for all $q \ge 600$, $|A| \le q^3 - 2q^2 - \lfloor \frac{59}{100} q \rfloor - 1$ ($0.59000\,q$).
+- `AG3Q.r_ag3_le_0595` (via `no_blocker_0595`): for all $q \ge 15000$, $|A| \le q^3 - 2q^2 - \lfloor \frac{119}{200} q \rfloor - 1$ (**$0.59500\,q$**, **`+43.65%`** over Elsholtz et al. 2025).
 
 ### 2. Nine Kernel-Verified Finite World Records + Tenth Exact-DP Record ($q = 5, \dots, 25$)
 Pairing a first-principles proof of the Odd/Even-Plane Parity Lemma (`Affine3DGeom.lean`) with exact integer Farkas certificates (`ParityFarkasCerts.lean`) yields:
@@ -42,7 +42,9 @@ Pairing a first-principles proof of the Odd/Even-Plane Parity Lemma (`Affine3DGe
 - `Affine3DGeom.lean`: Abstract incidence structures, first-principles parity lemmas, and reflected trivariate Bernstein engine (`Poly3`).
 - `AsymptoticBound.lean`: Master cubic flag-weight contradiction + three all-$q$ Bernstein theorems.
 - `ParityFarkasCerts.lean`: Zero-DP Parity-Affine (`PACert`) and `Option Int` DP (`DPCert`) verifiers + 9 finite theorems.
-- `VerifyAxioms.lean` / `AXIOMS.txt`: Axiom audit confirming all 24 exported theorems strictly within `[propext, Classical.choice, Quot.sound]`.
+- `JamisonBrouwerSchrijver.lean`: Zero-Mathlib first-principles proof of Fermat's Little Theorem, univariate/bivariate polynomial vanishing, and the Jamison–Brouwer–Schrijver theorem (`AG3Q.jbs_2d_blocking : 2 * fOrder F - 1 ≤ countBool2 F B`) over any finite field `F`, plus concrete prime-field instances `ff5`–`ff23`.
+- `FiniteFieldBridge.lean`: Complete concrete 2D/3D affine geometry bridge over `F × F × F`, proving `toAffine3DBlocker`, `toOddAffine3DBlocker`, and all 12 unconditional crown theorems directly on concrete line-free sets `IsLineFree3 F A` (plus concrete `Fin 7`, `Fin 19`, `Fin 23` corollaries).
+- `VerifyAxioms.lean` / `AXIOMS.txt`: Axiom audit confirming all 47 exported theorems strictly within `[propext, Classical.choice, Quot.sound]`.
 - `dp_cert_q19_b733.json`: Exact integer DP certificate for $r_{19}(\mathrm{AG}(3,19)) \le 6125$.
 - `verify_ag3q_records.py`: Zero-dependency Python stdlib exact-integer verification oracle (plus real geometric sanity checks on $\mathrm{AG}(3,3)$, $\mathrm{AG}(3,5)$ and 3 negative tamper controls).
 - `AG3QFarkasRecords.tex` / `AG3QFarkasRecords.pdf`: Publication-ready AMS-LaTeX white paper (compiled via Tectonic, 0 warnings/overfull hboxes).
@@ -54,15 +56,19 @@ $env:LEAN_PATH = "."
 lean +leanprover/lean4:v4.35.0 -DwarningAsError=true -o Affine3DGeom.olean Affine3DGeom.lean
 lean +leanprover/lean4:v4.35.0 -DwarningAsError=true -o AsymptoticBound.olean AsymptoticBound.lean
 lean +leanprover/lean4:v4.35.0 -DwarningAsError=true -o ParityFarkasCerts.olean ParityFarkasCerts.lean
+lean +leanprover/lean4:v4.35.0 -DwarningAsError=true -o JamisonBrouwerSchrijver.olean JamisonBrouwerSchrijver.lean
+lean +leanprover/lean4:v4.35.0 -DwarningAsError=true -o FiniteFieldBridge.olean FiniteFieldBridge.lean
 lean +leanprover/lean4:v4.35.0 VerifyAxioms.lean
 leanchecker +leanprover/lean4:v4.35.0 --fresh Affine3DGeom
 leanchecker +leanprover/lean4:v4.35.0 --fresh AsymptoticBound
 leanchecker +leanprover/lean4:v4.35.0 --fresh ParityFarkasCerts
+leanchecker +leanprover/lean4:v4.35.0 --fresh JamisonBrouwerSchrijver
+leanchecker +leanprover/lean4:v4.35.0 --fresh FiniteFieldBridge
 python3 verify_ag3q_records.py
 tectonic AG3QFarkasRecords.tex
 ```
 
 ## Verification Boundaries
-- `Affine3DBlocker` takes the Jamison–Brouwer–Schrijver bound $|P \cap B| \ge 2q - 1$ and the standard 3D affine incidence identities as explicit hypotheses, consistent with the literature; `verify_ag3q_records.py` independently validates every field on concrete blocking sets in $\mathbb{F}_3^3$ ($b = 18$) and $\mathbb{F}_5^3$ ($b = 61$).
-- `no_blocker_7_12`, `no_blocker_059`, `no_blocker_0595`, and all 9 finite theorems in `ParityFarkasCerts.lean` are kernel-checked by Lean 4.35.0 and `leanchecker --fresh` (zero `sorry`, zero custom axioms, zero `native_decide`).
-- The sharpened DP bound $r_{19} \le 6125$ ($b = 733$) is verified in exact arbitrary-precision integer arithmetic by `verify_ag3q_records.py` (`dp_cert_q19_b733.json`), while $r_{19} \le 6126$ ($b = 732$) is verified in Lean 4.
+- **Zero unformalized finite-geometry hypotheses for all 12 Lean bounds:** Both the Jamison–Brouwer–Schrijver theorem (`|P ∩ B| ≥ 2q - 1`) and every 2D/3D affine incidence axiom of `AG(3, F)` are proved from first principles in `JamisonBrouwerSchrijver.lean` and `FiniteFieldBridge.lean`. Every one of the 12 crown theorems (`r_ag3_le_7_12`, `r_ag3_le_059`, `r_ag3_le_0595`, `r_ag3_5_le_72` through `r_ag3_25_le_14361`) holds unconditionally on concrete line-free subsets `A : F × F × F → Bool` and passes `leanchecker --fresh` (zero `sorry`, zero custom axioms, zero `native_decide`).
+- The exact asymptotic quartic limit $\alpha^* = 0.595901\ldots$ is proved analytically in `AG3QFarkasRecords.tex`, while Lean certifies the three explicit rational all-$q$ milestones $7/12$, $59/100$, and $119/200 = 0.595$.
+- The sharpened DP bound $r_{19} \le 6125$ ($b = 733$) is verified in exact arbitrary-precision integer arithmetic by `verify_ag3q_records.py` (`dp_cert_q19_b733.json`), while $r_{19} \le 6126$ ($b = 732$) is verified unconditionally in Lean 4.

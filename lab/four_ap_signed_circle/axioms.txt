@@ -1,0 +1,6 @@
+'FourAPSignedCircle.local_circle_4ap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourAPSignedCircle.signed_circle_slice_4ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourAPSignedCircle.four_ap_five_ninths_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourAPSignedCircle.exists_3ap_in_signed_circle_slice' depends on axioms: [propext, Quot.sound]
+'FourAPSignedCircle.pow2UpBits_sound' depends on axioms: [propext, Quot.sound]
+'FourAPSignedCircle.four_ap_constant_lt_260460654466' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 import Std
 
-/-! **Compiled executable Lean 4 IO verifier (uses `partial def`; NOT a kernel-checked proof).**
+/-! **Total compiled executable Lean 4 IO verifier (zero `partial def`; structurally terminating).**
 Native replay of AP4BLOCK certificates. Each row starts with its 2D
 occupied ages and D inherited forbidden gaps. Inside a block this checker
 tracks all 3D occupied ages and tests each potential progression directly.
@@ -38,27 +38,36 @@ private def bucket (b : @& ByteArray) (slots : @& Array Nat) (occ forbid : UInt6
 
 /-- Old ones at ages a, 2a+g and 3a+2g complete the new progression with
 step e=a+g. The first two ages fit in the low limb for every supported D.
-Only the third may require the high limb (ages 64 through 77). -/
-private partial def completesAmong (lo hi g candidates : UInt64) : Bool :=
-  if candidates == 0 then false else
-    let lowest := candidates &&& (0-candidates)
-    let a := lowest.log2
-    let e := a+g
-    let third := a+2*e
-    let bit := if third < 64 then lo >>> third else hi >>> (third-64)
-    if (lo >>> (a+e)) &&& bit &&& 1 != 0 then true
-    else completesAmong lo hi g (candidates ^^^ lowest)
+Only the third may require the high limb (ages 64 through 77).
+Structurally bounded by 64 set-bit clearings on `UInt64`. -/
+private def completesAmongLoop (lo hi g candidates : UInt64) : Nat → Bool
+  | 0 => false
+  | fuel + 1 =>
+    if candidates == 0 then false else
+      let lowest := candidates &&& (0-candidates)
+      let a := lowest.log2
+      let e := a+g
+      let third := a+2*e
+      let bit := if third < 64 then lo >>> third else hi >>> (third-64)
+      if (lo >>> (a+e)) &&& bit &&& 1 != 0 then true
+      else completesAmongLoop lo hi g (candidates ^^^ lowest) fuel
+
+@[inline] private def completesAmong (lo hi g candidates : UInt64) : Bool :=
+  completesAmongLoop lo hi g candidates 64
 
 @[inline] private def completes (lo hi d g : UInt64) : Bool :=
   g ≤ d && completesAmong lo hi g (lo &&& lowMask (d-g+1))
 
-private partial def leafForbidden (lo hi d g forbid : UInt64) : UInt64 :=
-  if g > d then forbid else
-    let next := if completes lo hi d g then forbid ||| (1 <<< (g-1)) else forbid
-    leafForbidden lo hi d (g+1) next
+private def leafForbidden (lo hi d : UInt64) (forbid0 : UInt64) : UInt64 := Id.run do
+  let mut forbid := forbid0
+  for i in [1:d.toNat + 1] do
+    let g := i.toUInt64
+    if completes lo hi d g then
+      forbid := forbid ||| (1 <<< (g - 1))
+  return forbid
 
 private def covered (tbl : @& Checkpoints) (lo hi inherited score : UInt64) : Bool := Id.run do
-  let forbid := leafForbidden lo hi tbl.d 1 inherited
+  let forbid := leafForbidden lo hi tbl.d inherited
   let occ := lo &&& lowMask (2*tbl.d)
   let slot := bucket tbl.bytes tbl.slots occ forbid
   if slot ≥ tbl.slots.size then return false
@@ -75,30 +84,33 @@ private abbrev visitMask : UInt64 := 0xffffffff
   if y == 0 || (sum &&& visitMask) < (x &&& visitMask) || sum ≥ peakFlag then 0
   else sum ||| ((x ||| y) &&& peakFlag)
 
-mutual
 /-- Check every interior score and every positive-prefix continuation.
-An early failure unwinds to the first root or checkpoint that failed. -/
-private partial def walk (tbl : @& Checkpoints) (lo hi inherited score depth : UInt64) : UInt64 :=
-  if score > tbl.cap then 0 else
-  let start : UInt64 := if score == tbl.cap then 1 ||| peakFlag else 1
-  if depth == 0 then
+Structurally terminates on `depth : Nat`; since `tbl.p ≥ 1`, `zeroCost < score`
+executes at most `score.toNat` child steps. -/
+private def walk (tbl : @& Checkpoints) (lo hi inherited score : UInt64) : Nat → UInt64
+  | 0 =>
+    if score > tbl.cap then 0 else
+    let start : UInt64 := if score == tbl.cap then 1 ||| peakFlag else 1
     if covered tbl lo hi inherited score then start ||| ((1 : UInt64) <<< 32) else 0
-  else children tbl lo hi inherited score (depth-1) 1 0 start
-
-private partial def children (tbl : @& Checkpoints)
-    (lo hi inherited score childDepth g zeroCost total : UInt64) : UInt64 :=
-  if zeroCost ≥ score then total else
-    let alreadyBlocked := g ≤ tbl.d && (inherited >>> (g-1)) &&& 1 != 0
-    let nextTotal := if alreadyBlocked || completes lo hi tbl.d g then total else
-      -- Only ages below 3D are queried. Two limbs cover every supported cutoff.
-      let nextLo := if g < 64 then (lo <<< g) ||| 1 else 1
-      let nextHi := if g < 64 then (hi <<< g) ||| (lo >>> (64-g))
-                    else if g < 128 then lo <<< (g-64) else 0
-      let nextForbid := if g < tbl.d then inherited >>> g else 0
-      combine total (walk tbl nextLo nextHi nextForbid (score+tbl.q-zeroCost-tbl.p) childDepth)
-    if nextTotal == 0 then 0
-    else children tbl lo hi inherited score childDepth (g+1) (zeroCost+tbl.p) nextTotal
-end
+  | childDepth + 1 => Id.run do
+    if score > tbl.cap then return 0
+    let mut total : UInt64 := if score == tbl.cap then 1 ||| peakFlag else 1
+    let mut g : UInt64 := 1
+    let mut zeroCost : UInt64 := 0
+    for _ in [:score.toNat] do
+      if zeroCost ≥ score then return total
+      let alreadyBlocked := g ≤ tbl.d && (inherited >>> (g-1)) &&& 1 != 0
+      unless alreadyBlocked || completes lo hi tbl.d g do
+        -- Only ages below 3D are queried. Two limbs cover every supported cutoff.
+        let nextLo := if g < 64 then (lo <<< g) ||| 1 else 1
+        let nextHi := if g < 64 then (hi <<< g) ||| (lo >>> (64-g))
+                      else if g < 128 then lo <<< (g-64) else 0
+        let nextForbid := if g < tbl.d then inherited >>> g else 0
+        total := combine total (walk tbl nextLo nextHi nextForbid (score+tbl.q-zeroCost-tbl.p) childDepth)
+        if total == 0 then return 0
+      g := g + 1
+      zeroCost := zeroCost + tbl.p
+    return total
 
 private def requireIO (ok : Bool) (msg : String) : IO Unit :=
   unless ok do throw (IO.userError msg)
@@ -129,11 +141,11 @@ def verify (path : System.FilePath) : IO Unit := do
     requireIO (i < capacity && slots[i]! == 0) s!"duplicate checkpoint at row {r}"
     slots := slots.set! i pos
   let tbl := Checkpoints.mk b slots d p q cap
-  let mut total := walk tbl 1 0 0 (q-p) first
+  let mut total := walk tbl 1 0 0 (q-p) first.toNat
   requireIO (total != 0) "root block fails"
   for r in [:n] do
     let i := 36+16*r
-    let subtotal := walk tbl (read64 b i) 0 (read32 b (i+8)) (read32 b (i+12)) stride
+    let subtotal := walk tbl (read64 b i) 0 (read32 b (i+8)) (read32 b (i+12)) stride.toNat
     total := combine total subtotal
     if total == 0 then throw (IO.userError s!"block at row {r} fails or counter exceeds capacity")
   requireIO (total &&& peakFlag != 0) "cap never attained"

@@ -1,0 +1,108 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\us}{\_\allowbreak}
+\newcommand{\leanid}[1]{{\ttfamily\small #1}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title[Machine-Checked Lu Cap-Set Transfer into $\mathbb{F}_3^n$]{Machine-Checked End-to-End Cap-Set Transfer into $\mathbb{F}_3^n$: Synchronized Zero-Block Filling, Supermultiplicativity, Three-Colored Tensor Products, and Perron Growth Bounds}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{05B25, 11B25, 68V20}
+\keywords{Erd\H{o}s Problem~\#142, cap sets in $\mathbb{F}_3^n$, synchronized walk filling, Perron--Collatz--Wielandt theorem, Lean~4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We present \leanid{CapSetLuTransfer.lean}, a standalone zero-Mathlib Lean~4.36.0 formalization (1{,}075 lines, zero \leanid{sorry}, zero \leanid{native\us decide}, strictly standard axioms) closing the external recursive cap-set transfer gap (\texttt{F-HOL-03}) directly into genuine ternary cap sets $S \subseteq \mathbb{F}_3^n$ and the extremal function $\mathrm{cap}_3(n)$. Four end-to-end results are proved inside the Lean~4 kernel: (1)~synchronized zero-block filling lifting any \leanid{NoDoubleOne}-synchronized skeleton $W \subseteq \{0,1\}^L$ (matching \leanid{Sync27.lean}'s exact bitmask law) and nonzero cap sets $C_j \subseteq \mathbb{F}_3^d \setminus \{\mathbf{0}\}$ into an unconditional cap set in $\mathbb{F}_3^{Ld}$; (2)~supermultiplicativity $\mathrm{cap}_3(m)\mathrm{cap}_3(n) \le \mathrm{cap}_3(m+n)$ together with the kernel-verified $20$-element elliptic quadric cap $Q^-(3,3) \subset \mathbb{F}_3^4\setminus\{\mathbf{0}\}$, giving $20^k \le \mathrm{cap}_3(4k)$ for all $k \in \mathbb{N}$; (3)~multiplicative tensor composition of $3$-colored sum-free matchings and zero-loss nonzero extraction; and (4)~a constructive Perron--Collatz--Wielandt transfer lifting any $2\times 2$ linear cap-set recurrence directly to unconditional exponential lower bounds on $\mathrm{cap}_3(Dk+C_0)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+A subset $S \subseteq \mathbb{F}_3^n$ is a \emph{cap set} if it contains no nontrivial three-term arithmetic progression, equivalently $x+y+z=\mathbf{0} \implies x=y=z$ for all $x,y,z\in S$. Let $\mathrm{cap}_3(n)$ denote the maximum cardinality of a cap set in $\mathbb{F}_3^n$. High-rate lower bounds on the cap-set capacity $\lim_{n\to\infty}\mathrm{cap}_3(n)^{1/n}$ (Edel~\cite{Edel2004}, Tyrrell~\cite{Tyrrell2023}, Romera-Paredes et~al.~\cite{FunSearch2024}, Lu~\cite{Lu2026}, and our companion certificate \leanid{lab/capset\us world\us record/}) combine a finite synchronization law for closed walks with block filling by nonzero cap sets and a $2\times 2$ Perron transfer matrix. The present package formalizes the entire bridge from synchronization masks, $3$-colored matchings, and Perron recurrences directly into $\mathrm{cap}_3(n)$ inside standalone Lean~4.36.0.
+
+\section{The Four Machine-Checked End-to-End Theorems}
+
+We represent vectors in $\mathbb{F}_3^n$ as length-$n$ lists over \leanid{Fin 3}, define coordinatewise zero-sum triples \leanid{ZeroSum3}, and define \leanid{IsCapSet n S} requiring duplicate-freeness, uniform length~$n$, and $x+y+z=\mathbf{0} \implies x=y=z$. Via a duplicate-free enumeration \leanid{allVec3 n} of size $3^n$, we prove $|S| \le 3^n$ and define $\mathrm{cap}_3(n)$ canonically as the maximum size of any \leanid{IsCapSet n S}.
+
+\begin{theorem}[Synchronized Zero-Block Filling into $\mathrm{cap}_3(Ld)$]
+\label{thm:sync}
+Formalized as \leanid{sync\us block\us filling\us capset} and \leanid{cap3\us sync\us block\us filling}. Call three Boolean masks $(u,v,w)\in(\{0,1\}^L)^3$ \leanid{NoDoubleOne} if no coordinate has two $1$-bits and one $0$-bit (matching \leanid{Sync27.lean}'s \leanid{conflicts t = 0}). Let $W \subseteq \{0,1\}^L$ be duplicate-free and synchronized: $\text{\leanid{NoDoubleOne}}\,u\,v\,w \implies u=v=w$ on $W$. Let $C_0,\dots,C_{L-1} \subseteq \mathbb{F}_3^d \setminus \{\mathbf{0}\}$ be nonzero cap sets. Then the block-filled union
+\[
+\mathcal{S} \;=\; \bigsqcup_{u\in W} \prod_{j=0}^{L-1}
+\begin{cases}
+\{\mathbf{0}\} & \text{if } u_j = 1,\\
+C_j & \text{if } u_j = 0
+\end{cases}
+\;\subseteq\; \mathbb{F}_3^{Ld}
+\]
+is unconditionally a cap set (\leanid{IsCapSet (L * d) S}), and consequently
+\[
+\sum_{u\in W}\;\prod_{\substack{0\le j < L \\ u_j = 0}} |C_j| \;\le\; \mathrm{cap}_3(Ld).
+\]
+\end{theorem}
+
+\begin{proof}[Formalization outline]
+At any coordinate block $j$, a zero-sum triple $x^{(j)}+y^{(j)}+z^{(j)}=\mathbf{0}$ cannot have exactly two blocks equal to $\mathbf{0}$ and the third nonzero ($\mathbf{0}+\mathbf{0}+v=\mathbf{0}\implies v=\mathbf{0}\notin C_j$). Thus any zero-sum triple $(x,y,z)$ from masks $(u,v,w)$ satisfies \leanid{NoDoubleOne u v w} (\leanid{fillMask\us zeroSum\us implies\us noDoubleOne}), forcing $u=v=w$. Within a single mask~$u$, each active block is a cap set, forcing $x=y=z$ (\leanid{fillMask\us isCapSet}). Distinct masks yield disjoint blocks because $\mathbf{0}\notin C_j$ (\leanid{fillMask\us disjoint\us masks}).
+\end{proof}
+
+\begin{theorem}[Supermultiplicativity and Kernel-Verified $Q^-(3,3)$ Exponential Bound]
+\label{thm:prod}
+Formalized as \leanid{cap3\us supermultiplicative}, \leanid{cap3\us pow\us le}, \leanid{pellegrinoCap4\us isCapSet}, \leanid{cap3\us four\us ge\us 20}, and \leanid{cap3\us exponential\us 20\us pow}. For all $m,n,k\in\mathbb{N}$,
+\[
+\mathrm{cap}_3(m)\cdot\mathrm{cap}_3(n) \;\le\; \mathrm{cap}_3(m+n)
+\qquad\text{and}\qquad
+\bigl(\mathrm{cap}_3(m)\bigr)^k \;\le\; \mathrm{cap}_3(km).
+\]
+Moreover, the $20$ nonzero points of the elliptic quadric $x_0^2+x_1^2+x_2^2+2x_3^2 \equiv 0 \pmod 3$ in $\mathbb{F}_3^4\setminus\{\mathbf{0}\}$ form a kernel-verified cap set (\leanid{decide +kernel}), giving $20 \le \mathrm{cap}_3(4)$ and $20^k \le \mathrm{cap}_3(4k)$ for every $k \in \mathbb{N}$.
+\end{theorem}
+
+\begin{theorem}[Three-Colored Tensor Composition and Zero-Loss Nonzero Extraction]
+\label{thm:tri}
+Formalized as \leanid{tricolored\us tensor\us product} and \leanid{capset\us remove\us zero}. If $T_1 \subseteq (\mathbb{F}_3^{d_1})^3$ and $T_2 \subseteq (\mathbb{F}_3^{d_2})^3$ are $3$-colored sum-free matchings ($a_i+b_j+c_k=\mathbf{0} \implies i=j=k$), then their coordinate concatenation $T_1 \otimes T_2$ is a $3$-colored sum-free matching in $(\mathbb{F}_3^{d_1+d_2})^3$ of exact size $|T_1|\cdot|T_2|$. Furthermore, deleting $\mathbf{0}$ from any cap set $C \subseteq \mathbb{F}_3^d$ yields a nonzero cap set in $\mathbb{F}_3^d\setminus\{\mathbf{0}\}$ of size at least $|C|-1$ with zero dimension overhead.
+\end{theorem}
+
+\begin{theorem}[Perron-to-$\mathrm{cap}_3$ Exponential Growth Bridge and Rate Margins]
+\label{thm:perron}
+Formalized as \leanid{perron\us to\us cap3\us exponential\us growth} and \leanid{capset\us world\us record\us dominance}. Suppose a two-state family of cap sets in $\mathbb{F}_3^{Dk+C_0}$ of sizes $(a_k, b_k)$ with $a_0, b_0 > 0$ satisfies $M\,(a_k,b_k)^\top \le Q\,(a_{k+1},b_{k+1})^\top$ for a nonnegative $2\times 2$ integer matrix $M$ satisfying the Perron--Collatz--Wielandt certificate $M_a < J$, $0 < M_b$, and $(J-M_a)(J-M_d) \le M_b M_c$ (the exact signature proved in \leanid{BootstrapRecord.lean}). Then there exist explicit integers $c_0, V_0 > 0$ such that for every $k \in \mathbb{N}$,
+\[
+J^k \cdot c_0 \;\le\; Q^k \cdot V_0 \cdot \mathrm{cap}_3(Dk + C_0).
+\]
+In addition, exact kernel integer arithmetic (zero axioms) certifies the strict rate hierarchy $20^{1/4} < 2.2180 < 2.2202 < 2.2297157343 < 2.2297163214 < 2.2297163382$.
+\end{theorem}
+
+\section{Lean~4 Verification Architecture and Independent Checks}
+Compiling \leanid{CapSetLuTransfer.lean} under Lean~4.36.0 with \leanid{-DwarningAsError=true} exits with code~$0$ and zero warnings. All eleven audited theorems pass \leanid{\#print axioms} strictly within standard axioms:
+\begin{itemize}\raggedright
+\item Zero axioms: \leanid{capset\us world\us record\us dominance}.
+\item Strictly $[\text{\leanid{propext}}, \text{\leanid{Classical.choice}}, \text{\leanid{Quot.sound}}]$: \leanid{sync\us block\us filling\us capset}, \leanid{cap3\us sync\us block\us filling}, \leanid{cap3\us supermultiplicative}, \leanid{cap3\us pow\us le}, \leanid{pellegrinoCap4\us isCapSet}, \leanid{cap3\us four\us ge\us 20}, \leanid{cap3\us exponential\us 20\us pow}, \leanid{tricolored\us tensor\us product}, \leanid{capset\us remove\us zero}, and \leanid{perron\us to\us cap3\us exponential\us growth}.
+\end{itemize}
+An independent Python verifier (\leanid{verify.py}) constructs concrete synchronized block-filled cap sets in $\mathbb{F}_3^6$ (size~$9$) and $\mathbb{F}_3^{16}$ (size~$80$, using $Q^-(3,3)$), checks the $400$-element product cap $Q^-(3,3)^2 \subset \mathbb{F}_3^8$, verifies $3$-colored tensor composition, and checks $2\times 2$ Perron dominance through $k=50$.
+
+\section*{Honest Verification Boundaries and AI Disclosure}
+This preprint has not undergone external peer review. AI tooling assisted with Lean~4 proof engineering, independent Python verification, and LaTeX typesetting under human mathematical oversight; every theorem was verified by the Lean~4.36.0 kernel with zero \leanid{sorry}, zero \leanid{native\us decide}, and strictly standard axioms. Theorem~\ref{thm:sync} and Theorem~\ref{thm:perron} prove the general structural bridge from synchronized skeletons and Perron matrices into $\mathrm{cap}_3(n)$; the exact asymptotic cap-set capacity and the unrestricted asymptotic formula sought in Erd\H{o}s Problem~\#142 remain open.
+
+\begin{thebibliography}{9}
+\bibitem{Edel2004}
+Y.~Edel, \emph{Extensions of generalized product caps}, Des.\ Codes Cryptogr.\ \textbf{31} (2004), 5--14.
+
+\bibitem{FunSearch2024}
+B.~Romera-Paredes et~al., \emph{Mathematical discoveries from program search with large language models}, Nature \textbf{625} (2024), 468--475.
+
+\bibitem{Lu2026}
+Z.~Lu, \emph{Improved lower bounds on the cap set problem via synchronized walks and grouped filling}, preprint (2026).
+
+\bibitem{Tyrrell2023}
+F.~Tyrrell, \emph{New lower bounds for cap sets}, Discrete Analysis (2023), Paper No.~20, 18~pp.
+\end{thebibliography}
+
+\end{document}

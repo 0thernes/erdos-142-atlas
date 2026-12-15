@@ -197,16 +197,28 @@ $V_{3+j}\le (11/60)\hi^j<\hi^{3+j}$ for all $j\ge 0$ (while $V_1=1/3<\hi$ and
 $V_2\le 1/4<\hi^2$).
 
 \section{Lean~4 Verification Architecture and Independent Oracles}
-\texttt{Certificate.lean} compiles cleanly under standalone Lean~4.35.0
+\texttt{Certificate.lean} and \texttt{IntegerTransfer.lean} compile cleanly under standalone Lean~4.35.0
 (importing only \texttt{Init}, with warnings treated as errors, zero Mathlib,
-zero \texttt{sorry}, and zero custom axioms). The kernel checks contiguous
+zero \texttt{sorry}, and zero custom axioms, and both pass \texttt{leanchecker --fresh} with exit~0). In \texttt{Certificate.lean}, the kernel checks contiguous
 coverage of $[0,32768)$ and all scaled integer inequalities across all 514
 bands via \texttt{decide +kernel} (\texttt{BandComparison.checked}, zero
 axioms). The abstract ordered-ring theorems \texttt{volume}, \texttt{allDepths},
 and \texttt{strictly\_beats\_pokulevskii\_rate} in namespace
 \texttt{BandComparison} deduce Theorem~\ref{thm:main} and strict separation
 above $0.58050965873$ from pointwise enclosures and operator monotonicity and
-homogeneity. All 17 audited theorems depend solely on standard Lean axioms
+homogeneity. In \texttt{IntegerTransfer.lean}, a 45-step exact normalized
+binary-squaring logarithm verifier (\texttt{log2Upper\_sound}) certifies
+$(10^{11})^{2^{45}} \le 58050965917^{2^{45}}\cdot 2^{27605940604729}$
+(\texttt{tower\_log2\_witness}, strictly \texttt{[propext, Quot.sound]}),
+certifies both constant conversions $B(\lo) < 2.50536707478$
+(\texttt{behrend\_4c\_base2\_cert}, zero axioms) and
+$\sqrt{8\ln(1/\lo)} < 2.08585491075$ (\texttt{behrend\_4c\_natlog\_cert},
+zero axioms), proves the unconditional concrete Behrend base-$(2M-1)$
+sphere-shell embedding directly on $r_3(N)$ over $\mathbb{N}$
+(\texttt{behrend\_base2M\_lower}), and proves the full AM--GM parameter
+optimization \texttt{tower\_4c\_asymptotic\_250536707478} directly on $r_3(N)$
+from the single named discretization interface \texttt{DiscreteTowerRealization}.
+All 27 audited theorems across both files depend solely on standard Lean axioms
 (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, or none).
 
 Two completely separate Python standard-library scripts independently
@@ -223,11 +235,7 @@ equality against all 514 Lean table rows:
       and \texttt{Certificate.lean}; matches every table entry identically.
 \end{itemize}
 \begin{remark}[Verification boundary]
-As in~\cite{envelope}, the exact rational quadrature, signed derivative
-enclosures, logarithm series arithmetic, geometric incidence reduction, and
-probabilistic integer transfer are verified outside the Lean kernel by the
-two independent exact-arithmetic Python oracles and the analytic arguments
-of~\cite{source,envelope}.
+With \texttt{IntegerTransfer.lean}, the 14-digit binary-logarithm conversion ($B(\lo) < 2.50536707478$ and $\sqrt{8\ln(1/\lo)} < 2.08585491075$), the unconditional discrete Behrend sphere-shell embedding into $r_3(N)$, and the full AM--GM asymptotic parameter optimization on $r_3(N)$ are now kernel-checked inside Lean~4.35.0. As in~\cite{envelope}, the exact rational nodal quadrature, signed derivative enclosures, and the continuous-to-discrete grid realization of the reflection-doubling tower (\texttt{DiscreteTowerRealization}) remain verified outside the Lean kernel by the two independent exact-arithmetic Python oracles and the analytic arguments of~\cite{source,envelope}.
 \end{remark}
 
 \section{Global Two-State Frontier via GPU Howard Policy Iteration}

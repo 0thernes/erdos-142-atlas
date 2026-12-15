@@ -1,0 +1,11 @@
+'CapSetLuTransfer.sync_block_filling_capset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.cap3_sync_block_filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.cap3_supermultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.cap3_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.pellegrinoCap4_isCapSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.cap3_four_ge_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.cap3_exponential_20_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.tricolored_tensor_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.capset_remove_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.perron_to_cap3_exponential_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetLuTransfer.capset_world_record_dominance' does not depend on any axioms

@@ -5,6 +5,7 @@ import PivotCodeS28
 import Alphabets7D
 import Sync27
 import BootstrapRecord
+import CapSetTransfer
 
 #print axioms CapSetWorldRecord.FlagTable22222.forward_valid
 #print axioms CapSetWorldRecord.FlagTable22222.reverse_valid
@@ -39,3 +40,22 @@ import BootstrapRecord
 #print axioms CapSetWorldRecord.BootstrapRecord.round2_perron
 #print axioms CapSetWorldRecord.BootstrapRecord.round2_exact2d_perron
 #print axioms CapSetWorldRecord.BootstrapRecord.record_margin_vs_prior
+
+-- Concrete cap sets, product lifting, exact rate/pow soundness, and end-to-end 3-round bootstrap
+#print axioms CapSetWorldRecord.CapSetTransfer.addF3_seven_third
+#print axioms CapSetWorldRecord.CapSetTransfer.cap3_product_lifting
+#print axioms CapSetWorldRecord.CapSetTransfer.cap3_supermult
+#print axioms CapSetWorldRecord.CapSetTransfer.cap3_ge_two_pow
+#print axioms CapSetWorldRecord.CapSetTransfer.cap_growth_seed_two
+#print axioms CapSetWorldRecord.CapSetTransfer.powUp_sound
+#print axioms CapSetWorldRecord.CapSetTransfer.powDown_sound
+#print axioms CapSetWorldRecord.CapSetTransfer.rateTest_sound
+#print axioms CapSetWorldRecord.CapSetTransfer.checkRoundRates_sound
+#print axioms CapSetWorldRecord.CapSetTransfer.round0_exact_rates
+#print axioms CapSetWorldRecord.CapSetTransfer.round1_exact_rates
+#print axioms CapSetWorldRecord.CapSetTransfer.round2_exact_rates
+#print axioms CapSetWorldRecord.CapSetTransfer.perron_matrix_growth_exact
+#print axioms CapSetWorldRecord.CapSetTransfer.round0_walk_growth
+#print axioms CapSetWorldRecord.CapSetTransfer.round1_walk_growth
+#print axioms CapSetWorldRecord.CapSetTransfer.round2_walk_growth
+#print axioms CapSetWorldRecord.CapSetTransfer.capset_world_record_1d_end_to_end

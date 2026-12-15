@@ -15,3 +15,13 @@
 'BandComparison.allDepths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BandComparison.strictly_beats_pokulevskii_ceiling' does not depend on any axioms
 'BandComparison.strictly_beats_pokulevskii_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerIntegerTransfer.log2Upper_sound' depends on axioms: [propext, Quot.sound]
+'TowerIntegerTransfer.tower_log2_witness' depends on axioms: [propext, Quot.sound]
+'TowerIntegerTransfer.behrend_4c_base2_cert' does not depend on any axioms
+'TowerIntegerTransfer.behrend_4c_natlog_cert' does not depend on any axioms
+'TowerIntegerTransfer.tower_ratio_pow_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerIntegerTransfer.behrend_base2M_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerIntegerTransfer.classic_behrend_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerIntegerTransfer.tower_asymptotic_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerIntegerTransfer.tower_4c_asymptotic_250536707478' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandComparison.strictly_beats_pokulevskii_ceiling' does not depend on any axioms

@@ -1,0 +1,7 @@
+'MultibandAsymptotic.three_band_five_asymptotic_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.three_band_five_asymptotic_537744' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.three_band_six_asymptotic_537744' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.two_band_seven_asymptotic_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.two_band_seven_asymptotic_5145666' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.two_band_eight_asymptotic_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.two_band_eight_asymptotic_5145666' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 import Std
 
-/-! **Compiled executable Lean 4 IO verifier (uses `partial def`; NOT a kernel-checked proof).**
+/-! **Total compiled executable Lean 4 IO verifier (zero `partial def`; structurally terminating).**
 Native Lean 4.35 replay of `AP4BLOCK` certificates up to `D ≤ 31`.
 Checks every row directly using two 64-bit limbs (128-bit full `3D` age history),
 testing each 4-AP directly without shared code with the Rust generator or C++20 checker. -/
@@ -33,27 +33,36 @@ private def bucket (b : @& ByteArray) (slots : @& Array Nat) (occ forbid : UInt6
 
 @[inline] private def lowMask (width : UInt64) : UInt64 := (1 <<< width) - 1
 
-/-- For `D ≤ 31`, `a + e ≤ 2D - 1 ≤ 61 < 64` (fits in `lo`) and `a + 2e ≤ 3D - 1 ≤ 92 < 128`. -/
-private partial def completesAmong (lo hi g candidates : UInt64) : Bool :=
-  if candidates == 0 then false else
-    let lowest := candidates &&& (0-candidates)
-    let a := lowest.log2
-    let e := a+g
-    let third := a+2*e
-    let bit := if third < 64 then lo >>> third else hi >>> (third-64)
-    if (lo >>> (a+e)) &&& bit &&& 1 != 0 then true
-    else completesAmong lo hi g (candidates ^^^ lowest)
+/-- For `D ≤ 31`, `a + e ≤ 2D - 1 ≤ 61 < 64` (fits in `lo`) and `a + 2e ≤ 3D - 1 ≤ 92 < 128`.
+Structurally bounded by 64 set-bit clearings on `UInt64`. -/
+private def completesAmongLoop (lo hi g candidates : UInt64) : Nat → Bool
+  | 0 => false
+  | fuel + 1 =>
+    if candidates == 0 then false else
+      let lowest := candidates &&& (0-candidates)
+      let a := lowest.log2
+      let e := a+g
+      let third := a+2*e
+      let bit := if third < 64 then lo >>> third else hi >>> (third-64)
+      if (lo >>> (a+e)) &&& bit &&& 1 != 0 then true
+      else completesAmongLoop lo hi g (candidates ^^^ lowest) fuel
+
+@[inline] private def completesAmong (lo hi g candidates : UInt64) : Bool :=
+  completesAmongLoop lo hi g candidates 64
 
 @[inline] private def completes (lo hi d g : UInt64) : Bool :=
   g ≤ d && completesAmong lo hi g (lo &&& lowMask (d-g+1))
 
-private partial def leafForbidden (lo hi d g forbid : UInt64) : UInt64 :=
-  if g > d then forbid else
-    let next := if completes lo hi d g then forbid ||| (1 <<< (g-1)) else forbid
-    leafForbidden lo hi d (g+1) next
+private def leafForbidden (lo hi d : UInt64) (forbid0 : UInt64) : UInt64 := Id.run do
+  let mut forbid := forbid0
+  for i in [1:d.toNat + 1] do
+    let g := i.toUInt64
+    if completes lo hi d g then
+      forbid := forbid ||| (1 <<< (g - 1))
+  return forbid
 
 private def covered (tbl : @& Checkpoints) (lo hi inherited score : UInt64) : Bool := Id.run do
-  let forbid := leafForbidden lo hi tbl.d 1 inherited
+  let forbid := leafForbidden lo hi tbl.d inherited
   let occ := lo &&& lowMask (2*tbl.d)
   let slot := bucket tbl.bytes tbl.slots occ forbid
   if slot ≥ tbl.slots.size then return false
@@ -80,7 +89,8 @@ private def walkLoop (tbl : @& Checkpoints) (lo0 hi0 inh0 score0 : UInt64) (dept
       if score == tbl.cap then peakHit.set true
       let mut g : UInt64 := 1
       let mut zeroCost : UInt64 := 0
-      while zeroCost < score do
+      for _ in [:score.toNat] do
+        if zeroCost ≥ score then return true
         let alreadyBlocked := g ≤ tbl.d && (inherited >>> (g-1)) &&& 1 != 0
         unless alreadyBlocked || completes lo hi tbl.d g do
           let nextLo := if g < 64 then (lo <<< g) ||| 1 else 1
