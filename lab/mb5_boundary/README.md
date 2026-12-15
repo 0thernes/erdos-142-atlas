@@ -50,6 +50,8 @@ All coordinates below are **one-based**. The Lean definitions and original CP20F
 
 [BreakerFirst.lean](BreakerFirst.lean) proves the strategy transfer, reflection and threshold implications. Its `boundary32` has two **hypotheses** about the games above. [Pairing.lean](Pairing.lean) proves the soundness of a disjoint-pairing loss criterion. The computational premises have no Lean proof in this package. [The earlier Maker-first Lean result](../../lean/MakerBreaker5APFinal.lean) proves the win for boards of size at least 28 when Maker starts.
 
+> **Pure-Kernel Zero-Mathlib Lean 4.35.0 Proof of $M_{\mathrm{BF}}(5) \le 32$ (2026-12-15):** The full `N = 32` Maker winning strategy (`moves32.txt`: all 16 symmetry-reduced openings, `79,394` DAG nodes, `1,640,486` Breaker replies, plus board-reversal symmetry `x ↦ 31 - x`) has now been formally verified end-to-end inside Lean 4.35.0 with zero C++ TCB, zero `sorry`, zero `native_decide`, strictly `[propext, Classical.choice, Quot.sound]`, and `lake env leanchecker --fresh MB5MinimaxCert` EXIT 0 in the standalone repository [`0thernes/erdos-142-mb5-minimax-lean4`](https://github.com/0thernes/erdos-142-mb5-minimax-lean4) (`MB5MinimaxCert.mb5_32_maker_wins` / `MB5MinimaxCert.Palomar.target_mb5_32_maker_wins`). The $N = 31$ Breaker-defense lower bound remains certified by the independent C++20/Rust checkers below.
+
 ### Evidence and reproduction
 
 Use this directory as the working directory. C++20, Python 3.10 or later, and Lean 4.35.0 suffice for the main replay.

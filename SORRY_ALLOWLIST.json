@@ -15,6 +15,10 @@
       "max_count": 6,
       "reason": "Palomar formal challenge specification file (open challenge template; proved modules are in sibling files)."
     },
+    "lab/uniform_prefix_k3_wall/Challenge.lean": {
+      "max_count": 7,
+      "reason": "Palomar formal challenge specification file (7 open challenge stubs; proved modules are in sibling Solution.lean and UniformPrefixK3Wall.lean)."
+    },
     "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean": {
       "max_count": 1,
       "reason": "External OpenAI comparator challenge stub archived for comparison."

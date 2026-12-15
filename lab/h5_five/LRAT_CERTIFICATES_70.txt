@@ -1,0 +1,23 @@
+# Complete Independent C++20 LRAT UNSAT Certification of r_5(AG(3,5)) = 70 (F-HOL-01 Final Closure)
+# Date: 2026-12-15
+# Author: Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA; ORCID 0009-0006-8168-9648)
+# Solver (untrusted producer): CaDiCaL --lrat=true --binary=false
+# Independent verifier: standalone zero-dependency C++20 RUP+RAT LRAT checker (lrat_check.cpp)
+# Canonical 2,759 pairs (matching pure-kernel Lean 4 OrbitCover5Data.reps6): pairs_count=2759 pairs_sha256=716636292231266d2c179469f8229fe60ca77caf50e70480b61cd5cc218d5175
+# Controls: PASS (php32_ok=0; truncated proof rejected !=0; bogus clause rejected !=0; SAT control rc=10)
+# Full per-instance receipt table: ag35_lrat_13795.tsv.gz (gz_sha256=8ce4c2d49d6e6e9d7f7b0e04ae508e5b4b9144e83eece93e249eae3eb6e416ed, uncompressed_tsv_sha256=ef092a94ae7b77ce872a41096d5a28cae9cb1d728ee33fa7e95ae28e79e0cb9a, rows=13795)
+
+PLACEMENT  PROFILE           INSTANCES  LRAT_MB     LRAT_BYTES       PURE_RUP_STEPS  RAT_STEPS  DELETIONS      CPU_SOLVE_S  CPU_CHECK_S  STATUS
+p9_18      (9,9,9,9,18)     2759/2759    42007.32      42007318828       257484681          0      241072367      8848.89       767.95  LRAT_VERIFIED_UNSAT
+p10_17     (9,9,9,10,17)    2759/2759    52158.95      52158952584       322235520          0      305409591     10523.45       908.10  LRAT_VERIFIED_UNSAT
+p11_16     (9,9,9,11,16)    2759/2759    62803.69      62803687983       385044096          0      364766931     14905.87      1275.35  LRAT_VERIFIED_UNSAT
+two9_a     (9,9,10,10,16)A  2759/2759    65584.25      65584245498       400825454          0      379484704     17901.19      1540.89  LRAT_VERIFIED_UNSAT
+two9_b     (9,9,10,10,16)B  2759/2759    66078.83      66078830558       402391279          0      381302908     13335.35      1048.55  LRAT_VERIFIED_UNSAT
+--------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL      ALL 4 PROFILES    13795/13795 288633.04     288633035451      1767981030          0     1672036501     65514.76      5540.85  ALL_13795_VERIFIED_UNSAT
+
+CONCLUSION: Every one of the 13,795 canonical SAT instances covering all 5 placements of the 4 surviving
+|B| = 54 profiles has an independently RUP-verified CaDiCaL LRAT UNSAT refutation (1,767,981,030 pure-RUP
+steps, 0 RAT steps, 288.63 GB / 268.81 GiB of LRAT streams verified with 0 failures). Combined with Witness70.lean,
+Chart5.lean, Pencil54.lean, AffineRealization.lean, and OrbitCover5.lean (leanchecker --fresh EXIT 0),
+this certifies r_5(AG(3,5)) = 70 end-to-end with zero search-solver trusted computing base.

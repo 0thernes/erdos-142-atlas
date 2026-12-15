@@ -1,0 +1,30 @@
+# Independent C++20 LRAT UNSAT Proof Verification Receipts (MRST Conjecture 4.2, p <= 31)
+# Primes: [5, 7, 11, 13, 17, 19, 23, 29, 31]; n = p(p-1) + 3
+# Solver: CaDiCaL --lrat=true --binary=false (untrusted proof producer)
+# Verifier: standalone zero-dependency C++20 RUP+RAT LRAT checker (lrat_check.cpp)
+
+s UNSATISFIABLE
+s SATISFIABLE
+v 1 2 0
+NEGATIVE_CONTROLS: PASS (php32_ok=0; bogus_clause exit=1; truncated_proof exit=1; sat_control rc=10)
+
+s UNSATISFIABLE
+p= 5 n= 23 APs=   55 vars= 163 clauses=  339 lrat_lines=    685 solve=0.01s check=0.00s cnf_sha256=ca4ff6e47a0ecf1d lrat_sha256=86283034b94fb488 | LRAT_VERIFIED_UNSAT orig=339 rup=513 rat=0 del=412
+s UNSATISFIABLE
+p= 7 n= 45 APs=  147 vars= 319 clauses=  729 lrat_lines=   2297 solve=0.05s check=0.01s cnf_sha256=edc7b9c345978bde lrat_sha256=ee7da438a13d2b46 | LRAT_VERIFIED_UNSAT orig=729 rup=1856 rat=0 del=838
+s UNSATISFIABLE
+p=11 n=113 APs=  583 vars= 809 clauses= 2107 lrat_lines=  15554 solve=0.34s check=0.07s cnf_sha256=84b4a5fada03fa9f lrat_sha256=e4723c3ae003203f | LRAT_VERIFIED_UNSAT orig=2107 rup=12098 rat=0 del=11346
+s UNSATISFIABLE
+p=13 n=159 APs=  975 vars=1133 clauses= 3133 lrat_lines=  19567 solve=0.55s check=0.12s cnf_sha256=6be4a1d039deac7a lrat_sha256=6620f8304c6ad65d | LRAT_VERIFIED_UNSAT orig=3133 rup=15675 rat=0 del=14777
+s UNSATISFIABLE
+p=17 n=275 APs= 2227 vars=1951 clauses= 5991 lrat_lines=  66973 solve=5.68s check=0.68s cnf_sha256=b1aa794fe1e56526 lrat_sha256=463a93e889ddc8d6 | LRAT_VERIFIED_UNSAT orig=5991 rup=55342 rat=0 del=48435
+s UNSATISFIABLE
+p=19 n=345 APs= 3135 vars=2449 clauses= 7875 lrat_lines= 110382 solve=8.83s check=0.37s cnf_sha256=29ddf3cddb2e6ca5 lrat_sha256=2cdf23f1138233c1 | LRAT_VERIFIED_UNSAT orig=7875 rup=84846 rat=0 del=80889
+s UNSATISFIABLE
+p=23 n=509 APs= 5635 vars=3613 clauses=12663 lrat_lines= 221436 solve=14.98s check=1.31s cnf_sha256=0f1ce8d9a5510636 lrat_sha256=fbfed8b55f0531a3 | LRAT_VERIFIED_UNSAT orig=12663 rup=181987 rat=0 del=157702
+s UNSATISFIABLE
+p=29 n=815 APs=11455 vars=5757 clauses=22733 lrat_lines= 267893 solve=27.96s check=1.37s cnf_sha256=1041e49872681d00 lrat_sha256=000b840073b14b96 | LRAT_VERIFIED_UNSAT orig=22733 rup=217028 rat=0 del=214938
+s UNSATISFIABLE
+p=31 n=933 APs=14043 vars=6583 clauses=26961 lrat_lines= 703242 solve=66.39s check=3.94s cnf_sha256=ec03bc20da27c49e lrat_sha256=2f63b402f8d78009 | LRAT_VERIFIED_UNSAT orig=26961 rup=526210 rat=0 del=520952
+
+ALL 9 PRIMES (5,7,11,13,17,19,23,29,31) INDEPENDENTLY LRAT-VERIFIED UNSAT.
