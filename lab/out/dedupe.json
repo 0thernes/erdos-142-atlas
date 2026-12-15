@@ -32563,7 +32563,8 @@
       "conditions": "unspecified",
       "proof_status": "proof-checked",
       "evidence": [
-        "lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_4c_world_record/verify.py, lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, teorth/optimizationproblems#840"
+        "lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_4c_world_record/verify.py, lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, teorth/optimizationproblems#840",
+        "prior-art arXiv:2611.40206"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -32578,11 +32579,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_4c_world_record/verify.py, lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, teorth/optimizationproblems#840\"]",
+      "witness_dep": "sources:[\"lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_4c_world_record/verify.py, lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, teorth/optimizationproblems#840\",\"prior-art arXiv:2611.40206\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "0da02d3462466018016dea81622cc824e35af833bc7c108fbfb635b4a4022728",
+      "fingerprint_hash": "47a7ed48ddcad3011891fbe2863d58c76fe25ff841b7b4f9cb8c58f4fcbf2c13",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -32631,7 +32632,8 @@
       "conditions": "unspecified",
       "proof_status": "proof-checked",
       "evidence": [
-        "lab/behrend_4c_world_record/verify.py, lab/behrend_4c_world_record/lean/Solution.lean, lab/behrend_4c_world_record/dist/Donahue_2026_behrend_4c_world_record.pdf"
+        "lab/behrend_4c_world_record/verify.py, lab/behrend_4c_world_record/lean/Solution.lean, lab/behrend_4c_world_record/dist/Donahue_2026_behrend_4c_world_record.pdf",
+        "prior-art arXiv:2611.40206"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -32646,11 +32648,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/behrend_4c_world_record/verify.py, lab/behrend_4c_world_record/lean/Solution.lean, lab/behrend_4c_world_record/dist/Donahue_2026_behrend_4c_world_record.pdf\"]",
+      "witness_dep": "sources:[\"lab/behrend_4c_world_record/verify.py, lab/behrend_4c_world_record/lean/Solution.lean, lab/behrend_4c_world_record/dist/Donahue_2026_behrend_4c_world_record.pdf\",\"prior-art arXiv:2611.40206\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "26a1d5027df495a1167a6d98c00c1387b081cedce4389668a95e1be864c5eeeb",
+      "fingerprint_hash": "d7b003c7cfeb9f11beecb90ce10a81e7b33145bf1ba6dc7b0d58cb154b5f9cf3",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -32665,7 +32667,8 @@
       "conditions": "unspecified",
       "proof_status": "proof-checked",
       "evidence": [
-        "lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, lab/omni_end_to_end_behrend_25053376/AXIOMS.txt, lab/omni_end_to_end_behrend_25053376/oracle_receipt.json, lab/omni_end_to_end_behrend_25053376/paper/main.pdf"
+        "lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, lab/omni_end_to_end_behrend_25053376/AXIOMS.txt, lab/omni_end_to_end_behrend_25053376/oracle_receipt.json, lab/omni_end_to_end_behrend_25053376/paper/main.pdf",
+        "prior-art arXiv:2611.40206"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -32680,11 +32683,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, lab/omni_end_to_end_behrend_25053376/AXIOMS.txt, lab/omni_end_to_end_behrend_25053376/oracle_receipt.json, lab/omni_end_to_end_behrend_25053376/paper/main.pdf\"]",
+      "witness_dep": "sources:[\"lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, lab/omni_end_to_end_behrend_25053376/AXIOMS.txt, lab/omni_end_to_end_behrend_25053376/oracle_receipt.json, lab/omni_end_to_end_behrend_25053376/paper/main.pdf\",\"prior-art arXiv:2611.40206\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "b4bb905cca6783cc21ff85548c7d90997c689b35a0ce79d19677e1ba25743384",
+      "fingerprint_hash": "275deff61d51b2f3ce33bfa904014a93f57525397a2d9c02c0355c6abf72634c",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
