@@ -1,0 +1,12 @@
+name = "TorusCapBridge"
+version = "1.0.0"
+defaultTargets = ["TorusCapBridge", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "TorusCapBridge"
+
+[[lean_lib]]
+name = "VerifyAxioms"

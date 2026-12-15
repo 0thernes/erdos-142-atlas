@@ -75,6 +75,16 @@ lab/planar_notch_obstruction/PlanarNotch/FiniteGrid.lean	lab/planar_notch_obstru
 lab/planar_notch_obstruction/PlanarNotch/MeasureBridge.lean	lab/planar_notch_obstruction	leanprover/lean4:v4.37.0-rc1	yes	3	0	0	no	yes
 lab/planar_notch_obstruction/PlanarNotch/UniformGap.lean	lab/planar_notch_obstruction	leanprover/lean4:v4.37.0-rc1	no	14	0	0	no	yes
 lab/planar_notch_obstruction/VerifyAxioms.lean	lab/planar_notch_obstruction	leanprover/lean4:v4.37.0-rc1	no	0	0	0	no	yes
+lab/post_szekeres_echo/PostSzekeresEcho.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	47	0	0	no	yes
+lab/post_szekeres_echo/VerifyAxioms.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/slice_rank_torus_decay/SliceRankTorusDecay.lean	lab/slice_rank_torus_decay	leanprover/lean4:v4.35.0	no	84	0	0	no	yes
+lab/slice_rank_torus_decay/VerifyAxioms.lean	lab/slice_rank_torus_decay	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/torus_cap_bridge/lean/TorusCapBridge.lean	lab/torus_cap_bridge/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/torus_cap_bridge/lean/TorusCapBridge/Cap3Unique.lean	lab/torus_cap_bridge/lean	leanprover/lean4:v4.35.0	no	17	0	0	no	yes
+lab/torus_cap_bridge/lean/TorusCapBridge/Core.lean	lab/torus_cap_bridge/lean	leanprover/lean4:v4.35.0	no	37	0	0	no	yes
+lab/torus_cap_bridge/lean/TorusCapBridge/Pellegrino20.lean	lab/torus_cap_bridge/lean	leanprover/lean4:v4.35.0	no	51	0	0	no	yes
+lab/torus_cap_bridge/lean/TorusCapBridge/TorusVolume.lean	lab/torus_cap_bridge/lean	leanprover/lean4:v4.35.0	no	12	0	0	no	yes
+lab/torus_cap_bridge/lean/VerifyAxioms.lean	lab/torus_cap_bridge/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/uniform_doubling_k/Falsify/BadCeiling.lean	lab/uniform_doubling_k	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
 lab/uniform_doubling_k/Falsify/BadGap.lean	lab/uniform_doubling_k	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
 lab/uniform_doubling_k/Falsify/BadMonotonicity.lean	lab/uniform_doubling_k	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
@@ -678,6 +688,10 @@ lab/affine_ceiling/Setup.lean	-	-	no	0	0	0	no	no
 lab/affine_ceiling/Shape.lean	-	-	no	4	0	0	no	no
 lab/affine_ceiling/Suffix.lean	-	-	yes	1	0	0	no	no
 lab/affine_ceiling/Tight.lean	-	-	yes	18	0	0	no	no
+lab/ag3q_farkas_records/Affine3DGeom.lean	-	-	no	46	0	0	no	no
+lab/ag3q_farkas_records/AsymptoticBound.lean	-	-	no	24	0	0	no	no
+lab/ag3q_farkas_records/ParityFarkasCerts.lean	-	-	no	23	0	0	no	no
+lab/ag3q_farkas_records/VerifyAxioms.lean	-	-	no	0	0	0	no	no
 lab/angle16/Angle16Cyclic.lean	-	-	no	5	0	0	no	no
 lab/angle16/Angle16Interval.lean	-	-	no	2	0	0	no	no
 lab/angle16/Angle16Primal.lean	-	-	no	4	0	0	no	no
@@ -898,6 +912,7 @@ lab/partition_law/Trace.lean	-	-	no	3	0	0	no	no
 lab/partition_law/Windows.lean	-	-	yes	6	0	0	no	no
 lab/period_transfer/PeriodTransfer.lean	-	-	no	24	0	0	no	no
 lab/persistent_gap/PersistentGap.lean	-	-	yes	98	0	0	no	no
+lab/persistent_rank/PersistentRank.lean	-	-	no	7	0	0	no	no
 lab/planar_notch_blowup/NotchBlowup.lean	-	-	no	15	0	0	no	no
 lab/planar_notch_blowup/NotchGeometry.lean	-	-	no	15	0	0	no	no
 lab/planar_notch_blowup/OrderedField.lean	-	-	no	48	0	0	no	no

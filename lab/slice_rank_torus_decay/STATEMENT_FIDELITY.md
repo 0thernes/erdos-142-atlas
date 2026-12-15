@@ -1,0 +1,8 @@
+# Statement Fidelity Audit (`slice_rank_torus_decay`)
+
+**Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA; ORCID `0009-0006-8168-9648`)
+
+1. **`slice_rank_diag`:** Quantifies over any type `α` with `DecidableEq α`, any duplicate-free finite list `xs : List α`, and arbitrary slice lists `s1, s2, s3` over `F3 := Fin 3` summing to `δ_{x=y=z}` on `xs^3`, concluding `xs.length ≤ s1.length + s2.length + s3.length` with zero external axioms or Mathlib imports.
+2. **`ellenberg_gijswijt_exact` & `ellenberg_gijswijt_exp`:** Quantify over **every** dimension `d : Nat` and **every** duplicate-free cap set `A : List (Vec d)` (where `CapSet` literally encodes `x + y = 2p → x = y` in `F_3^d`), proving both `|A| ≤ 3 * capBoundM d` and the exact integer exponential bound `1000000^(3*d) * |A|^3 ≤ 27 * 2755105^(3*d)`.
+3. **`torus_reducible_exp_decay_all_d`:** Quantifies over **every** `d : Nat`, **every** `m > 0`, and **every** midpoint-reducible `E : TorusVec d m → Bool` on `(Z/(3*m)Z)^d`, proving `1000000^(3*d) * ((allFinVecs (3*m) d).countP E)^3 ≤ 27 * 918369^(3*d) * (3*m)^(3*d)`. Exact discrete cardinality equality across the `m^d` cosets is proved in `torusCard_eq_countP_allTorus`.
+4. **Trust base & scope:** Zero Mathlib, zero `sorry`, zero `admit`, zero `native_decide`, zero `bv_decide`, `-DwarningAsError=true`; `VerifyAxioms.lean` confirms all 13 declarations strictly within `[propext, Classical.choice, Quot.sound]`, and `lake env leanchecker --fresh SliceRankTorusDecay` exits 0. Passing from all discrete resolutions `m >= 1` to continuous Lebesgue measure on `(R/Z)^d` is outside the zero-Mathlib Lean file. Erdős Problem #142 remains open.

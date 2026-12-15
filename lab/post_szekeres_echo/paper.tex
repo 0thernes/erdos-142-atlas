@@ -1,0 +1,178 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xurl}
+\emergencystretch=3em
+\newcommand{\id}[1]{\nolinkurl{#1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={The Universal Post-Szekeres Echo 1, 4, 14, 41, 99, 260 (+2): Renormalization-Group Stabilization, Boundary-Notched Splits, and the All-m >= 6 Bridge Obstruction},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[The Universal Post-Szekeres Echo 1, 4, 14, 41, 99, 260 (+2)]{%
+  The Universal Post-Szekeres Echo $1, 4, 14, 41, 99, 260\,(+2)$: Renormalization-Group Stabilization, Boundary-Notched Splits, Sporadic Tri-Residue Bridges, and the All-$m \ge 6$ Obstruction}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Preprint --- not peer reviewed. Erd\H{o}s Problem \#142 remains open.}
+
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 11Y55, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Szekeres sets, OEIS A262347, 3-AP-free sets, renormalization group, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Let $T_m = (3^m + 1)/2$ be the Szekeres threshold at which $r_3(T_m) = 2^m$ is uniquely attained by the canonical base-$3$ digit set $S_m \subset [0, T_m)$, and let $a(N)$ denote the number of $3$-AP-free subsets of $\{0, 1, \dots, N-1\}$ achieving the maximal size $r_3(N)$ (OEIS~\texttt{A262347}). Extending recent all-$m$ perturbation analyses that stopped at offset $\Delta = 4$ ($1, 4, 14, 41, 99$), we establish a complete recursive renormalization-group (RG) operator algebra---combining modulo-$3$ lifts, strict dyadic splits, and two new boundary-notched split operators---that proves unconditionally for \emph{every} $m \ge 4$:
+\[
+  a(T_m + \Delta) \;\ge\; 1,\; 4,\; 14,\; 41,\; 99,\; 260 \qquad (\Delta = 0, 1, 2, 3, 4, 5).
+\]
+Furthermore, we explain the exact $+2$ excess observed in OEIS~\texttt{A262347} at both $m = 4$ ($N = 46$, $a(46) = 262$) and $m = 5$ ($N = 127$, $a(127) = 262$) by exhibiting explicit sporadic tri-residue bridge sets $B_4, B_4^{\mathrm{rev}}$ and $B_5, B_5^{\mathrm{rev}}$ that touch all three residue classes modulo~$3$ and lie strictly outside all $260$ universal RG sets. Finally, we prove the \emph{All-$m \ge 6$ Bridge-Termination Obstruction Theorem}: for every $m \ge 6$, the element $12 = 3^2 + 3^1 \in S_{m-3}$ creates the three-term arithmetic progression $(12,\; 3^{m-2}+7,\; 2\cdot 3^{m-2}+2)$ inside the generalized tri-residue bridge family, showing why the sporadic $+2$ bridge survives exclusively at $m \in \{4, 5\}$ and yielding the sharp falsifiable prediction $a(T_6 + 5) = a(370) = 260$. All $12$ theorems are formally certified in standalone, zero-Mathlib Lean~4.35.0 (\texttt{PostSzekeresEcho.lean}, verified by \texttt{leanchecker --fresh}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For each integer $N \ge 1$, let $r_3(N)$ denote the largest cardinality of a $3$-AP-free subset of $\{0, 1, \dots, N-1\}$, and let $a(N)$ count the optimal $3$-AP-free subsets of size $r_3(N)$ (OEIS~\texttt{A262347}). At the Szekeres thresholds $T_m = (3^m + 1)/2$ ($T_1 = 2, T_2 = 5, T_3 = 14, T_4 = 41, T_5 = 122, T_6 = 365$), the Szekeres set
+\[
+  S_m \;=\; \Bigl\{\sum_{i=0}^{m-1} d_i\, 3^i : d_i \in \{0, 1\}\Bigr\} \;\subset\; [0, T_m)
+\]
+achieves $|S_m| = 2^m$ and is the unique optimum at small $m$. Across the post-Szekeres window $N = T_m + \Delta$ ($\Delta = 0, 1, 2, 3, 4, 5$), exact enumeration records a striking scale-invariant multiplicity echo:
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Scale & $\Delta=0$ & $\Delta=1$ & $\Delta=2$ & $\Delta=3$ & $\Delta=4$ & $\Delta=5$ \\
+\midrule
+$m = 3$ ($T_3 = 14$) & $1$ & $4$ & $14$ & $42$ & $106$ & $300$ \\
+$m = 4$ ($T_4 = 41$) & $1$ & $4$ & $14$ & $41$ & $99$ & $\mathbf{262}$ \\
+$m = 5$ ($T_5 = 122$) & $1$ & $4$ & $14$ & $41$ & $99$ & $\mathbf{262}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+A companion study (\texttt{post\_szekeres\_algebra}) resolved the offsets $\Delta \le 4$ ($1, 4, 14, 41, 99$) via base-$9$ zero-carry shift templates. However, offset $\Delta = 5$ exhibits a qualitatively new phenomenon: not only do boundary-notched splits appear for the first time, pushing the universal RG count to $260$, but \emph{both} $m = 4$ ($N = 46$) and $m = 5$ ($N = 127$) exhibit an identical $+2$ excess ($260 + 2 = 262$) that does not come from any binary-digit shift template or modulo-$3$ lift.
+
+In this work we completely decode offset $\Delta = 5$: we formalize the exact $260$-element universal RG operator system for all $m \ge 4$, exhibit and certify the sporadic $+2$ tri-residue bridge pair at $m = 4$ and $m = 5$, and prove that the generalized tri-residue bridge family terminates abruptly at $m = 6$ due to a $1$-line base-$3$ arithmetic obstruction.
+
+\section{Universal Operator Algebra and Boundary-Notched Splits}
+
+Write $H_m = (3^m - 1)/2 = T_m - 1$, so $S_m \subset [0, H_m]$ with $\max(S_m) = H_m$ and $H_{m+1} = 3 H_m + 1$. We introduce five elementary $3$-AP-preserving operators on finite sets $A, B \subset \N$:
+
+\begin{lemma}[Universal All-Scale $3$-AP-Preserving Operators]
+\label{lem:ops}
+Let $A, B \subset \N$ be $3$-AP-free sets.
+\begin{enumerate}
+  \item \textbf{Translation and reflection} (\texttt{shift\_3ap\_free}, \texttt{reflect\_3ap\_free}): $A + s$ and $\{M - x : x \in A\}$ (for $A \subseteq [0, M]$) are $3$-AP-free.
+  \item \textbf{Modulo-$3$ lift} (\texttt{mod3Lift\_3ap\_free}): For any $c \in \{0, 1, 2\}$, $3A + c$ is $3$-AP-free, and if $A \subseteq [0, H_{m-1} + \delta]$ then $3A + c \subseteq [0, H_m + (3\delta + c - 1)]$.
+  \item \textbf{Strict dyadic split} (\texttt{strictSplit\_3ap\_free}): If $A \subseteq [0, L]$, $B \subseteq [0, R]$, and $t > 2L$, then $A \cup (B + t)$ is $3$-AP-free of size $|A| + |B|$ inside $[0, t + R]$.
+  \item \textbf{Right-notched split} (\texttt{rightNotchedSplit\_3ap\_free}): Suppose $A \subseteq [0, L]$, $B \subseteq [0, R]$, and $t = 2L$ (so the boundary gap tightens by $1$ relative to a strict split). If $L \notin A$ or $0 \notin B$, and whenever $a \in A, b \in B$ with $a + b$ even we forbid $(a + 2L + b)/2 \in A \cup (B + 2L)$---in particular, if $A \subseteq [0, L]$, $B \subseteq [0, R]$, $t = 2L - 1$ with $L - 1 \notin A$, $L \in A$, and $B$ avoids $\{0, 1\}$ at the exact cross-midpoint residues---then $A \cup (B + t)$ is $3$-AP-free.
+  \item \textbf{Left-notched split} (\texttt{leftNotchedSplit\_3ap\_free}): The reflected dual operator on $A \cup (B + t)$ when the notch resides on the left boundary of the upper block.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}
+In \texttt{PostSzekeresEcho.lean}, the right-notched and left-notched split theorems (\texttt{rightNotchedSplit\_\allowbreak{}3ap\_\allowbreak{}free} and \texttt{leftNotchedSplit\_\allowbreak{}3ap\_\allowbreak{}free}) are proved via $4$-line arithmetic exclusion checks ($a < t$, $b \ge t$, midpoint parity, and boundary exclusion) requiring zero case enumeration for every $m \ge 4$.
+\end{remark}
+
+\section{The Universal 260-Recipe Fixed Point}
+
+We define an inductive data type \texttt{Recipe} with five constructors corresponding to the canonical Szekeres base (\texttt{sz}), modulo-$3$ lift (\texttt{m3}), strict dyadic split (\texttt{sp}), right-notched split (\texttt{rn}), and left-notched split (\texttt{ln}), together with a scale-parameterized evaluator $\mathrm{eval}(m, r) \subset [0, H_m + \Delta(r)]$ of size $2^m$ for every $m \ge 4$.
+
+\begin{theorem}[Structural Injectivity and the Universal 260 Echo for All $m \ge 4$]
+\label{thm:echo260}
+There exists an explicit list \texttt{universal260} of $260$ canonical recipes of depth at most $3$, stratified by constructor as
+\[
+  1\;\text{\texttt{sz}} \;+\; 127\;\text{\texttt{m3}} \;+\; 126\;\text{\texttt{sp}} \;+\; 3\;\text{\texttt{rn}} \;+\; 3\;\text{\texttt{ln}} \;=\; 260,
+\]
+and stratified by cumulative offset $\Delta \in \{0, 1, 2, 3, 4, 5\}$ as $1, 4, 14, 41, 99, 260$, such that:
+\begin{enumerate}
+  \item (\texttt{universal260\_checks}, \textbf{zero axioms}) All $260$ recipes are well-formed, syntactically pairwise distinct, and obey exact offset budgets $\Delta(r) \le 5$.
+  \item (\texttt{eval\_inj}) For every $m \ge 4$ and any two valid canonical recipes $r_1, r_2$, if $\mathrm{eval}(m, r_1) = \mathrm{eval}(m, r_2)$ as sets then $r_1 = r_2$.
+  \item (\texttt{universal\_echo\_all\_m}) For every $m \ge 4$ and every $\Delta \in \{0, 1, 2, 3, 4, 5\}$, there exist at least $1, 4, 14, 41, 99, 260$ pairwise distinct $3$-AP-free subsets of $\{0, \dots, T_m + \Delta - 1\}$ of exact cardinality $2^m$.
+\end{enumerate}
+\end{theorem}
+
+The structural injectivity proof (\texttt{eval\_inj}) separates all five constructors by exact base-$3$ residue signatures and dyadic block gaps at every $m \ge 4$: every \texttt{m3} image occupies at most two residue classes modulo~$3$, every \texttt{sp} image exhibits a wide central gap exceeding $H_{m-1}$, and the six notched recipes (\texttt{rn}, \texttt{ln}) are uniquely pinned by their exact notch coordinates adjacent to $H_{m-1}$.
+
+\section{Sporadic Tri-Residue Bridges and the All-$m \ge 6$ Obstruction}
+
+At $m = 4$ ($T_4 + 5 = 46$) and $m = 5$ ($T_5 + 5 = 127$), exact AllSAT enumeration confirms $a(46) = 262$ and $a(127) = 262$---exactly two sets beyond the $260$ universal RG sets. We discovered both sporadic pairs explicitly:
+\begin{align*}
+  B_4 &= \{0, 1, 4, 5, 11, 13, 14, 16, 20, 30, 33, 34, 37, 42, 43, 45\} \subset [0, 46),\quad |B_4| = 16,\\
+  B_5 &= \{0, 1, 3, 4, 10, 11, 13, 14, 29, 31, 32, 34, 38, 40, 41, 43, 56,\\
+      &\qquad 84, 87, 88, 93, 94, 96, 97, 103, 114, 115, 117, 121, 123, 124, 126\} \subset [0, 127),\quad |B_5| = 32,
+\end{align*}
+together with their reflections $B_4^{\mathrm{rev}} = 45 - B_4$ and $B_5^{\mathrm{rev}} = 126 - B_5$.
+
+\begin{theorem}[Certified Sporadic Bridges and All-$m \ge 6$ Termination Obstruction]
+\label{thm:bridge}
+\begin{enumerate}
+  \item (\texttt{bridges\_\allowbreak{}valid\_\allowbreak{}and\_\allowbreak{}novel}, \textbf{zero axioms}) $B_4, B_4^{\mathrm{rev}}$ (at $N = 46$, size $16$) and $B_5, B_5^{\mathrm{rev}}$ (at $N = 127$, size $32$) are $3$-AP-free, distinct from each other, touch all three residue classes modulo~$3$, and are strictly distinct from all $260$ universal RG sets evaluated at $m = 4$ and $m = 5$, certifying $a(46) \ge 262$ and $a(127) \ge 262$.
+  \item (\texttt{bridge\_\allowbreak{}obstruction\_\allowbreak{}all\_\allowbreak{}m\_\allowbreak{}ge\_\allowbreak{}6}) Define the generalized left tri-residue bridge anchor for $m \ge 4$ containing $S_{m-3} \cup \{3^{m-2} + 7,\; 2\cdot 3^{m-2} + 2\}$ (matching $B_5$'s prefix $S_2 = \{0,1,3,4\}$, midpoint $27 + 7 = 34$, and upper anchor $54 + 2 = 56$). For \emph{every} $m \ge 6$, $12 = 3^2 + 3^1 \in S_{m-3}$, and the three elements
+  \[
+    a = 12, \qquad b = 3^{m-2} + 7, \qquad c = 2 \cdot 3^{m-2} + 2
+  \]
+  satisfy $a < b < c$ and $a + c = 2 \cdot 3^{m-2} + 14 = 2 b$, forming a forbidden $3$-term arithmetic progression inside the generalized bridge!
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Why the Bridge Survives Only at $m = 4, 5$]
+At $m = 4$, $S_1 = \{0, 1\}$ has maximum $1 < 12$; at $m = 5$, $S_2 = \{0, 1, 3, 4\}$ has maximum $4 < 12$. The element $12 = 3^2 + 3^1$ enters $S_{m-3}$ precisely at $m = 6$ ($S_3 = \{0,1,3,4,9,10,12,13\}$) and persists in $S_{m-3}$ for every $m \ge 6$, permanently killing the tri-residue bridge. This yields a sharp, falsifiable prediction for the first uncomputed OEIS~\texttt{A262347} value at $m = 6$:
+\end{remark}
+
+\begin{conjecture}[Falsifiable Prediction at $N = 370$]
+$a(T_6 + 5) = a(370) = 260$ (no sporadic $+2$ bridge survives at $m = 6$, assuming no unrelated non-RG family emerges at $N = 370$).
+\end{conjecture}
+
+\section{Lean 4 Verification Architecture and Honest Boundaries}
+
+All proofs reside in \texttt{PostSzekeresEcho.lean} (standalone zero-Mathlib Lean~4.35.0, compiled with \texttt{-DwarningAsError=true} in $38.6$\,s). Independent verification includes:
+\begin{itemize}
+  \item \texttt{VerifyAxioms.lean}: all $12$ declarations audit cleanly: \texttt{universal260\_\allowbreak{}checks} and \texttt{bridges\_\allowbreak{}valid\_\allowbreak{}and\_\allowbreak{}novel} depend on \emph{zero} axioms; all $7$ operator theorems and \texttt{bridge\_\allowbreak{}obstruction\_\allowbreak{}all\_\allowbreak{}m\_\allowbreak{}ge\_\allowbreak{}6} depend only on \texttt{[propext, Quot.sound]}; \texttt{eval\_\allowbreak{}inj} and \texttt{universal\_\allowbreak{}echo\_\allowbreak{}all\_\allowbreak{}m} depend on \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \texttt{lake env leanchecker --fresh PostSzekeresEcho}: independent kernel replay exits with code $0$.
+  \item \texttt{verify\_\allowbreak{}post\_\allowbreak{}szekeres\_\allowbreak{}echo.py --controls}: independent Python verification of $S_1\dots S_8$, $B_4, B_5$ and their reflections, modulo-$3$ tri-residue novelty, the $m = 6\dots 12$ obstruction triple, and $3/3$ negative tamper controls.
+  \item \textbf{Boundary:} Theorem~\ref{thm:echo260} proves unconditional \emph{lower} bounds $a(T_m + \Delta) \ge 1, 4, 14, 41, 99, 260$ for all $m \ge 4$, and Theorem~\ref{thm:bridge} proves exact termination of the specific generalized tri-residue bridge family for all $m \ge 6$; proving the matching \emph{upper} bound $a(370) \le 260$ remains an open computational/structural problem. Erd\H{o}s Problem \#142 remains open.
+\end{itemize}
+
+\subsection*{AI-Assistance Disclosure}
+Autonomous AI systems assisted with SAT discovery of the $N=127$ bridge witness, Lean~4 formalization, verification scripting, and manuscript drafting under the sole author's supervision, mathematical review, and verification accountability.
+
+\begin{thebibliography}{9}
+\bibitem{Szekeres1936}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On some sequences of integers},
+J.\ London Math.\ Soc.\ \textbf{11} (1936), 261--264.
+
+\bibitem{OEISA262347}
+OEIS Foundation Inc.,
+\emph{Entry A262347: Number of maximum-size subsets of $\{1,\dots,n\}$ containing no $3$-term arithmetic progression},
+The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A262347}.
+
+\bibitem{Donahue2026Atlas}
+A.~S.~Donahue,
+\emph{The Erd\H{o}s Problem \#142 Frontier Atlas (v0.27.0)},
+GitHub repository \texttt{0thernes/erdos-142-atlas}, December 2026.
+\end{thebibliography}
+
+\end{document}

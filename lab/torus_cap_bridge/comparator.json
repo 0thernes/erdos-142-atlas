@@ -1,0 +1,23 @@
+{
+  "root_module": "TorusCapBridge",
+  "theorems": [
+    "TorusCapBridge.reducible_iff_capSet",
+    "TorusCapBridge.reducible_coset_pullback",
+    "TorusCapBridge.cap1_le_2",
+    "TorusCapBridge.cap3_plane_le_4",
+    "TorusCapBridge.cap3_le_9",
+    "TorusCapBridge.cap3_unique_Q9",
+    "TorusCapBridge.pellegrino_cap4_le_20",
+    "TorusCapBridge.pel20_is_reducible",
+    "TorusCapBridge.reducible4_le_20",
+    "TorusCapBridge.torus4_reducible_density",
+    "TorusCapBridge.ratio_d4_bounds",
+    "TorusCapBridge.ratio_d5_exact",
+    "TorusCapBridge.ratio_d6_bounds",
+    "TorusCapBridge.eg_decay_strict"
+  ],
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_bv_decide": true
+}

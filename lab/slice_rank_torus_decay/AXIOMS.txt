@@ -1,0 +1,13 @@
+'SliceRankTorusDecay.exists_orth_with_support_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.support_diag_le_outer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.slice_rank_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.ellenberg_gijswijt_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.capBoundM_cube_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.eg_cap_base_cert' does not depend on any axioms
+'SliceRankTorusDecay.eg_torus_base_cert' does not depend on any axioms
+'SliceRankTorusDecay.ellenberg_gijswijt_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.reducible_iff_capSet' depends on axioms: [Quot.sound]
+'SliceRankTorusDecay.torus_coset_capSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.torusCard_eq_countP_allTorus' depends on axioms: [propext, Quot.sound]
+'SliceRankTorusDecay.torus_reducible_exp_decay_all_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankTorusDecay.capBoundM_small' depends on axioms: [propext]

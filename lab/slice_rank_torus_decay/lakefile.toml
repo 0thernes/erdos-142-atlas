@@ -1,0 +1,8 @@
+name = "SliceRankTorusDecay"
+defaultTargets = ["SliceRankTorusDecay"]
+
+[[lean_lib]]
+name = "SliceRankTorusDecay"
+
+[[lean_lib]]
+name = "VerifyAxioms"

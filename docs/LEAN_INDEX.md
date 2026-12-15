@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1094 |
-| Lake projects | 25 |
-| Files in no Lake project | 458 |
-| `theorem` + `lemma` declarations | 19570 |
+| `.lean` files indexed | 1109 |
+| Lake projects | 28 |
+| Files in no Lake project | 463 |
+| `theorem` + `lemma` declarations | 19918 |
 | Files with at least one real `sorry` | 9 |
 | Real `sorry` occurrences | 72 |
 | Files importing Mathlib | 162 |
@@ -46,6 +46,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | no | 4 | 185 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
 | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | yes | 13 | 66 | 4 |
+| `lab/post_szekeres_echo` | `leanprover/lean4:v4.35.0` | no | 2 | 47 | 0 |
+| `lab/slice_rank_torus_decay` | `leanprover/lean4:v4.35.0` | no | 2 | 84 | 0 |
+| `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | no | 6 | 117 | 0 |
 | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | no | 11 | 83 | 6 |
 | `lean` | `leanprover/lean4:v4.35.0` | no | 446 | 10932 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
@@ -66,13 +69,16 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 458 | 5537 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 463 | 5637 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
 - `lab/joint_frontier_v3` requires: none
 - `lab/neon_spectral_sos/lean` requires: none
 - `lab/planar_notch_obstruction` requires: mathlib
+- `lab/post_szekeres_echo` requires: none
+- `lab/slice_rank_torus_decay` requires: none
+- `lab/torus_cap_bridge/lean` requires: none
 - `lab/uniform_doubling_k` requires: none
 - `lean` requires: none
 - `lean/palomar_ag26_universal` requires: none
@@ -174,6 +180,16 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/planar_notch_obstruction/PlanarNotch/MeasureBridge.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 3 | 0 | yes | lake target (lean_lib PlanarNotch) |
 | `lab/planar_notch_obstruction/PlanarNotch/UniformGap.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 14 | 0 | no | lake target (lean_lib PlanarNotch) |
 | `lab/planar_notch_obstruction/VerifyAxioms.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
+| `lab/post_szekeres_echo/PostSzekeresEcho.lean` | `lab/post_szekeres_echo` | `leanprover/lean4:v4.35.0` | 47 | 0 | no | lake target (lean_lib PostSzekeresEcho) |
+| `lab/post_szekeres_echo/VerifyAxioms.lean` | `lab/post_szekeres_echo` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
+| `lab/slice_rank_torus_decay/SliceRankTorusDecay.lean` | `lab/slice_rank_torus_decay` | `leanprover/lean4:v4.35.0` | 84 | 0 | no | lake target (lean_lib SliceRankTorusDecay) |
+| `lab/slice_rank_torus_decay/VerifyAxioms.lean` | `lab/slice_rank_torus_decay` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
+| `lab/torus_cap_bridge/lean/TorusCapBridge.lean` | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib TorusCapBridge) |
+| `lab/torus_cap_bridge/lean/TorusCapBridge/Cap3Unique.lean` | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | 17 | 0 | no | lake target (lean_lib TorusCapBridge) |
+| `lab/torus_cap_bridge/lean/TorusCapBridge/Core.lean` | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib TorusCapBridge) |
+| `lab/torus_cap_bridge/lean/TorusCapBridge/Pellegrino20.lean` | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | 51 | 0 | no | lake target (lean_lib TorusCapBridge) |
+| `lab/torus_cap_bridge/lean/TorusCapBridge/TorusVolume.lean` | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib TorusCapBridge) |
+| `lab/torus_cap_bridge/lean/VerifyAxioms.lean` | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
 | `lab/uniform_doubling_k/Falsify/BadCeiling.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lab/uniform_doubling_k/Falsify/BadGap.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lab/uniform_doubling_k/Falsify/BadMonotonicity.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
@@ -777,6 +793,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/affine_ceiling/Shape.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/affine_ceiling/Suffix.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
 | `lab/affine_ceiling/Tight.lean` | _(none)_ | _(none)_ | 18 | 0 | yes | not in any Lake project |
+| `lab/ag3q_farkas_records/Affine3DGeom.lean` | _(none)_ | _(none)_ | 46 | 0 | no | not in any Lake project |
+| `lab/ag3q_farkas_records/AsymptoticBound.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
+| `lab/ag3q_farkas_records/ParityFarkasCerts.lean` | _(none)_ | _(none)_ | 23 | 0 | no | not in any Lake project |
+| `lab/ag3q_farkas_records/VerifyAxioms.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/angle16/Angle16Cyclic.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/angle16/Angle16Interval.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/angle16/Angle16Primal.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
@@ -997,6 +1017,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/partition_law/Windows.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/period_transfer/PeriodTransfer.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
 | `lab/persistent_gap/PersistentGap.lean` | _(none)_ | _(none)_ | 98 | 0 | yes | not in any Lake project |
+| `lab/persistent_rank/PersistentRank.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/planar_notch_blowup/NotchBlowup.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
 | `lab/planar_notch_blowup/NotchGeometry.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
 | `lab/planar_notch_blowup/OrderedField.lean` | _(none)_ | _(none)_ | 48 | 0 | no | not in any Lake project |
@@ -1282,7 +1303,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-458 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+463 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1329,6 +1350,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/affine_ceiling/Shape.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/affine_ceiling/Suffix.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/affine_ceiling/Tight.lean` | 18 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/ag3q_farkas_records/Affine3DGeom.lean` | 46 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_farkas_records/AsymptoticBound.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_farkas_records/ParityFarkasCerts.lean` | 23 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_farkas_records/VerifyAxioms.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/Angle16Cyclic.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/Angle16Interval.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/Angle16Primal.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
@@ -1549,6 +1574,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/partition_law/Windows.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/period_transfer/PeriodTransfer.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
 | `lab/persistent_gap/PersistentGap.lean` | 98 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/persistent_rank/PersistentRank.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/planar_notch_blowup/NotchBlowup.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
 | `lab/planar_notch_blowup/NotchGeometry.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
 | `lab/planar_notch_blowup/OrderedField.lean` | 48 | 0 | no | _not referenced by a CI driver_ |
@@ -1758,6 +1784,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1094 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1109 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

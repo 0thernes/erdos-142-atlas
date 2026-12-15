@@ -1,0 +1,12 @@
+'PostSzekeresEcho.shift_3ap_free' depends on axioms: [propext, Quot.sound]
+'PostSzekeresEcho.reflect_3ap_free' depends on axioms: [propext, Quot.sound]
+'PostSzekeresEcho.mod3Lift_3ap_free' depends on axioms: [propext, Quot.sound]
+'PostSzekeresEcho.strictSplit_3ap_free' depends on axioms: [propext, Quot.sound]
+'PostSzekeresEcho.rightNotchedSplit_3ap_free' depends on axioms: [propext, Quot.sound]
+'PostSzekeresEcho.leftNotchedSplit_3ap_free' depends on axioms: [propext, Quot.sound]
+'PostSzekeresEcho.szekeres_3ap_free' depends on axioms: [propext, Quot.sound]
+'PostSzekeresEcho.eval_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostSzekeresEcho.universal260_checks' does not depend on any axioms
+'PostSzekeresEcho.universal_echo_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PostSzekeresEcho.bridges_valid_and_novel' does not depend on any axioms
+'PostSzekeresEcho.bridge_obstruction_all_m_ge_6' depends on axioms: [propext, Quot.sound]

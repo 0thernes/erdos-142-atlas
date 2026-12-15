@@ -1,0 +1,8 @@
+name = "PostSzekeresEcho"
+defaultTargets = ["PostSzekeresEcho"]
+
+[[lean_lib]]
+name = "PostSzekeresEcho"
+
+[[lean_lib]]
+name = "VerifyAxioms"

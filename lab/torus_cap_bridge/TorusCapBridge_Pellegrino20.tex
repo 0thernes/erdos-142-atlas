@@ -1,0 +1,174 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=RoyalBlue]{hyperref}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Midpoint-Reducible Sets, Pellegrino's Theorem, and 4D Torus Density]{Universal Midpoint-Reducibility on $(\Z/3\Z)^d$, a Pure-Kernel Lean~4 Proof of Pellegrino's Theorem $r_3(\F_3^4) = 20$, and Higher-Dimensional Torus Volume Ceilings}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 14, 2026}
+
+\subjclass[2020]{Primary 05B25, 11B25; Secondary 51E20, 68V20}
+\keywords{Cap sets, Pellegrino's theorem, midpoint-reducible sets, discrete torus, elliptic quadric, Erd\H{o}s Problem \#142, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+A subset $A$ of an abelian group $G$ is \emph{midpoint-reducible} if every nonempty subset $B \subseteq A$ contains a \emph{free} point $p \in B$ that is not the midpoint of any two distinct points $x, y \in B$ (i.e., $x + y = 2p$ implies $x = y$). Midpoint-reducibility arises naturally in the analysis of $3$-term arithmetic progression avoidance and zero-error discrete torus geometry on $(\Z/m\Z)^d$ and $\T^d = (\R/\Z)^d$. We establish three results, all machine-checked end-to-end inside a zero-Mathlib, pure-kernel Lean~4.35.0 development (\texttt{TorusCapBridge}) with zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{bv\_decide}, and zero custom axioms:
+\begin{enumerate}
+  \item \textbf{Universal Equivalence (Theorem~\ref{thm:equiv}).} For every dimension $d \in \mathbb{N}$ and every subset $A \subseteq (\Z/3\Z)^d$, $A$ is midpoint-reducible if and only if $A$ is a cap set ($3$-AP-free). The proof is completely constructive (zero \texttt{Classical.choice}).
+  \item \textbf{Pure-Kernel Proof of Pellegrino's Theorem (Theorem~\ref{thm:pellegrino}).} We formalize the $3$-dimensional cap-set classification $r_3(\F_3^3) = 9$ and $\mathrm{AGL}(3,3)$-uniqueness of the elliptic quadric $Q_9$, together with the $40$-hyperplane variance double-counting and paraboloid exclusion argument, proving $M(3, 4) = r_3(\F_3^4) = 20$ with an explicit $20$-point witness.
+  \item \textbf{Higher-Dimensional Torus Density Ceiling (Theorem~\ref{thm:torus4}).} Combining coset pullback $r + m(\Z/3\Z)^d \hookrightarrow (\Z/(3m)\Z)^d$ with Theorem~\ref{thm:equiv} and Theorem~\ref{thm:pellegrino}, we prove that for \emph{every} integer $m \ge 1$ and every midpoint-reducible subset $E \subseteq (\Z/(3m)\Z)^4$,
+  \[
+  81\,|E| \;\le\; 20\,(3m)^4, \qquad\text{i.e.,}\qquad \frac{|E|}{(3m)^4} \;\le\; \frac{20}{81} \approx 0.246914.
+  \]
+  More generally, the continuous $d$-torus midpoint-reducible volume ceiling satisfies $v_d \le r_3(\F_3^d)/3^d$, giving $v_4 \le 20/81$, $v_5 \le 5/27$, $v_6 \le 112/729$, and exponential decay $v_d \le (2.7552/3)^d = 0.9184^d$ via Ellenberg--Gijswijt.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Status and Epistemic Scope.} \emph{Preprint; not peer reviewed.} Erd\H{o}s Problem \#142 remains open. Transparent AI-assistance disclosure: formal proof engineering in Lean~4.35.0 and manuscript preparation were conducted with autonomous AI assistance under full human supervision and mathematical accountability of the sole author.
+
+\section{Introduction}
+
+Let $G$ be an abelian group. A point $p \in B \subseteq G$ is \emph{midpoint-free} in $B$ if no two distinct elements $x, y \in B$ satisfy $x + y = 2p$. A subset $A \subseteq G$ is \emph{midpoint-reducible} if every nonempty subset $B \subseteq A$ admits a midpoint-free point $p \in B$. For finite $G$, midpoint-reducibility is equivalent to the existence of a sequential peeling order removing elements one by one without ever encountering a midpoint of two remaining elements---a natural combinatorial relaxation of $3$-AP-freeness that strictly differs from $3$-AP-freeness on general groups (for instance, in $\Z/5\Z$ or $\Z/7\Z$, a $3$-AP can be peeled from its endpoints, allowing reducible sets strictly larger than $3$-AP-free sets, such as $M((\Z/5\Z)^2) = 9$ and $M((\Z/7\Z)^2) = 19$ in the $2$-dimensional torus program of the Erd\H{o}s \#142 Atlas).
+
+In characteristic $3$, however, the distinction vanishes completely: every point of a $3$-term arithmetic progression in $(\Z/3\Z)^d$ is the midpoint of the other two! This observation yields an exact structural bridge connecting midpoint-reducible subsets of higher-dimensional tori $(\Z/(3m)\Z)^d$ and $\T^d$ directly to ternary cap sets in $\F_3^d$.
+
+\section{Universal Reducible--Cap-Set Equivalence on \texorpdfstring{$(\Z/3\Z)^d$}{(Z/3Z)^d}}
+
+\begin{theorem}[Universal Equivalence, \texttt{TorusCapBridge.reducible\_iff\_capSet}]\label{thm:equiv}
+For every $d \in \mathbb{N}$ and every subset $A \subseteq (\Z/3\Z)^d$, $A$ is midpoint-reducible if and only if $A$ is a cap set (contains no three distinct points $x, y, p$ with $x + y = 2p$).
+\end{theorem}
+
+\begin{proof}
+If $A$ is a cap set and $\emptyset \neq B \subseteq A$, pick any $p \in B$; since $B \subseteq A$ contains no nontrivial triple $x + y = 2p$, $p$ is automatically midpoint-free in $B$. Conversely, suppose $A$ is midpoint-reducible and $x, y, p \in A$ satisfy $x + y = 2p$ with $x \neq y$. Consider $B = \{x, y, p\} \subseteq A$. In $\F_3^d$, the relation $x + y = 2p$ is symmetric under all permutations of $(x, y, p)$: since $2 \equiv -1 \pmod 3$, we have $x + y + p = 0$, hence $x + p = 2y$ and $y + p = 2x$ as well. Since $x \neq y$, all three elements $x, y, p$ are distinct, so none of them is midpoint-free in $B$, contradicting midpoint-reducibility of $A$.
+\end{proof}
+
+\begin{remark}
+Because equality on $\mathrm{Vec}\ d = \mathrm{Fin}\ d \to \mathrm{Fin}\ 3$ is decidable (\texttt{vecEqBool}), our Lean~4 proof of Theorem~\ref{thm:equiv} is completely constructive and avoids \texttt{Classical.choice}.
+\end{remark}
+
+\section{Pure-Kernel Proof of Pellegrino's Theorem \texorpdfstring{$r_3(\F_3^4) = 20$}{r\_3(F\_3\textasciicircum 4) = 20}}
+
+Pellegrino~\cite{Pellegrino1970} proved in 1970 that the largest cap set in $\F_3^4$ (equivalently in $\mathrm{AG}(4,3)$) has cardinality $20$; a streamlined modern exposition appears in Edel, Ferret, Landjev, and Storme~\cite{EFLS2002} and Tao's blog notes. To our knowledge, our module \texttt{TorusCapBridge.Pellegrino20} is the first completely self-contained, zero-Mathlib, pure-kernel Lean~4 proof of Pellegrino's Theorem using neither SAT-solver reflection (\texttt{bv\_decide}) nor \texttt{native\_decide}.
+
+\subsection{Step 1: \texorpdfstring{$r_3(\F_3^3) = 9$}{r\_3(F\_3\textasciicircum 3) = 9} and \texorpdfstring{$\mathrm{AGL}(3,3)$}{AGL(3,3)}-Uniqueness of \texorpdfstring{$Q_9$}{Q\_9}}
+
+\begin{theorem}[\texttt{cap3\_le\_9} and \texttt{cap3\_unique\_Q9}]\label{thm:cap3}
+Every cap set $K \subseteq \F_3^3$ satisfies $|K| \le 9$. Moreover, if $|K| = 9$, then $K$ is $\mathrm{AGL}(3,3)$-equivalent to the canonical elliptic quadric
+\[
+Q_9 \;=\; \{0, 10, 11, 12, 15, 22, 23, 25, 26\} \;\subseteq\; \mathrm{Fin}\ 27 \cong \F_3^3.
+\]
+\end{theorem}
+
+\begin{proof}
+We first certify the $2$-dimensional cap bound $r_3(\F_3^2) = 4$ (\texttt{cap3\_plane\_le\_4}) by checking all $2^9 = 512$ bitmasks of $\F_3^2$. Consequently, any cap $K \subseteq \F_3^3$ with $|K| \ge 5$ cannot lie in a single affine $2$-plane, so we constructively extract an affine frame $(p_0, p_1, p_2, p_3) \in K^4$ and normalize via $\mathrm{AGL}(3,3)$ to $\{0, 1, 3, 9\} \subseteq K'$ (\texttt{cap3\_exists\_frame}). The $6$ collinear thirds $\{2, 6, 8, 18, 20, 24\}$ are immediately forbidden, leaving $17$ candidate vertices. A pure-kernel branch-and-bound checker (\texttt{dfs3Check\_ok}, formally proved sound by structural induction in \texttt{dfs3Check\_sound}) proves that no cap extending $\{0,1,3,9\}$ has size $10$, and that every $9$-cap extending $\{0,1,3,9\}$ belongs to an explicit list of $18$ bitmasks. Finally, \texttt{checkCap9Iso\_ok} verifies explicit invertible linear maps in $\mathrm{GL}(3,3)$ sending all $18$ bitmasks onto $Q_9$.
+\end{proof}
+
+\subsection{Step 2: $40$-Hyperplane Double-Counting and Paraboloid Exclusion}
+
+\begin{theorem}[Pellegrino's Theorem, \texttt{pellegrino\_cap4\_le\_20} and \texttt{pel20\_is\_reducible}]\label{thm:pellegrino}
+Every cap set (equivalently, every midpoint-reducible subset) $K \subseteq \F_3^4$ satisfies $|K| \le 20$, and the explicit $20$-point set
+\[
+P_{20} \;=\; \{1, 5, 7, 8, 13, 22, 23, 24, 26, 27, 29, 30, 31, 40, 45, 46, 48, 52, 60, 74\} \;\subseteq\; \mathrm{Fin}\ 81
+\]
+attains $|P_{20}| = 20$. Thus $M(3, 4) = r_3(\F_3^4) = 20$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that a cap set of size $\ge 21$ exists in $\F_3^4$. Removing arbitrary points (\texttt{shrink\_cap4\_to\_21}) yields a cap $K \subseteq \F_3^4$ with $|K| = 21$. Let $\mathcal{D}$ be the $40$ projective hyperplane normal directions in $\mathrm{PG}(3,3)$ (\texttt{dirs40List}). Each direction $d \in \mathcal{D}$ partitions $\F_3^4$ into three parallel affine $3$-spaces $H_{d,0}, H_{d,1}, H_{d,2}$ with slice counts $n_{d,t} = |K \cap H_{d,t}| \le 9$ (by Theorem~\ref{thm:cap3}) and $n_{d,0} + n_{d,1} + n_{d,2} = 21$. Every nonzero vector in $\F_3^4$ is orthogonal to exactly $13$ directions in $\mathcal{D}$ (\texttt{dirs40\_double\_count}), so double-counting ordered pairs $(x, y) \in K^2$ lying in a common parallel hyperplane gives (\texttt{hyperplane\_double\_count\_sum})
+\[
+\sum_{d \in \mathcal{D}} \bigl(n_{d,0}^2 + n_{d,1}^2 + n_{d,2}^2\bigr) \;=\; 40 \cdot 21 + 13 \cdot 21 \cdot 20 \;=\; 6300 \;>\; 40 \cdot 155.
+\]
+Hence some direction $d \in \mathcal{D}$ satisfies $n_{d,0}^2 + n_{d,1}^2 + n_{d,2}^2 > 155$. By finite check on $\mathrm{Fin}\ 10$ (\texttt{variance\_forces\_993\_or\_984}), the unordered multiset $\{n_{d,0}, n_{d,1}, n_{d,2}\}$ must be either $\{9, 9, 3\}$ or $\{9, 8, 4\}$.
+
+Permuting the three parallel slices so that $|S_0| = 9$ and $(|S_1|, |S_2|) \in \{(9,3), (8,4)\}$, we apply Theorem~\ref{thm:cap3} to normalize $S_0 = Q_9$ and apply a shear $(t, u) \mapsto (t, u - t q_0)$ to place $0 \in S_2$ while keeping $S_0 = Q_9$ fixed. Every point $q \in S_2$ forbids the $9$-point shadow $\mathrm{forb}(q) = \{-q - p : p \in Q_9\}$ inside $S_1$.
+\begin{itemize}
+  \item In case $(9, 9, 3)$, $S_2$ contains $\{0, q_2, q_3\}$ with $0 < q_2 < q_3$ and $-q_2 \neq q_3$. Exhaustive kernel check over all $312$ valid pairs (\texttt{check993\_ok}) shows that the complement $U = \F_3^3 \setminus (\mathrm{forb}(0) \cup \mathrm{forb}(q_2) \cup \mathrm{forb}(q_3))$ either has $|U| < 9$ (contradicting $|S_1| = 9$) or satisfies $|U| = 9$ and contains an affine line (forcing $S_1 = U$ to contain a line, contradicting that $S_1$ is a cap).
+  \item In case $(9, 8, 4)$, $S_2$ contains $\{0, q_2, q_3, q_4\}$ with $0 < q_2 < q_3 < q_4$ forming a cap. Exhaustive kernel check over all $2{,}184$ valid triples (\texttt{check984\_ok}) shows $|U| < 8$, contradicting $|S_1| = 8$.
+\end{itemize}
+Both cases yield a contradiction via \texttt{no\_993\_or\_984\_slices}, proving $|K| \le 20$. The explicit $20$-point witness $P_{20}$ is verified in \texttt{pel20\_is\_reducible}, completing the proof.
+\end{proof}
+
+\section{Higher-Dimensional Discrete and Continuous Torus Density Ceilings}
+
+\begin{theorem}[All-$m$ 4D Torus Density Ceiling, \texttt{torus4\_reducible\_density}]\label{thm:torus4}
+For every integer $m \ge 1$ and every midpoint-reducible subset $E \subseteq (\Z/(3m)\Z)^4$,
+\[
+81\,|E| \;\le\; 20\,(3m)^4, \qquad\text{i.e.,}\qquad \frac{|E|}{(3m)^4} \;\le\; \frac{20}{81} \approx 0.24691358.
+\]
+\end{theorem}
+
+\begin{proof}
+For every coset representative $r \in (\Z/m\Z)^4$, the map $\iota_r : (\Z/3\Z)^4 \to (\Z/(3m)\Z)^4$, $\iota_r(v) = r + m v$, is injective and preserves midpoint equations $x + y = 2p$ (\texttt{cosetEmb\_mid}). Therefore, the pullback $\iota_r^{-1}(E) \subseteq (\Z/3\Z)^4$ is midpoint-reducible (\texttt{reducible\_coset\_pullback}), hence a cap set by Theorem~\ref{thm:equiv}, hence $|\iota_r^{-1}(E)| \le 20$ by Theorem~\ref{thm:pellegrino}. Partitioning $(\Z/(3m)\Z)^4$ into its $m^4$ disjoint cosets (\texttt{cardTorus4\_coset\_sum}) gives $|E| = \sum_{r} |\iota_r^{-1}(E)| \le 20 m^4$, so $81 |E| \le 20 (3m)^4$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact cap-set numbers $r_3(\F_3^d) = M(3,d)$ and induced midpoint-reducible density ceilings $v_d \le M(3,d)/3^d$ on $(\Z/(3m)\Z)^d$ and $\T^d$.}
+\label{tab:dims}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Dimension $d$ & $M(3,d) = r_3(\F_3^d)$ & Exact Density Ceiling & Decimal Ceiling & Proof Source \\
+\midrule
+$1$ & $2$ & $2/3$ & $0.666667$ & Lean 4 (\texttt{cap1\_le\_2}) \\
+$2$ & $4$ & $4/9$ & $0.444444$ & Lean 4 (\texttt{cap3\_plane\_le\_4}) \\
+$3$ & $9$ & $9/27 = 1/3$ & $0.333333$ & Lean 4 (\texttt{cap3\_le\_9}) \\
+$4$ & $20$ & $20/81$ & $0.246914$ & Lean 4 (\texttt{torus4\_reducible\_density}) \\
+$5$ & $45$ & $45/243 = 5/27$ & $0.185185$ & Edel--Ferret--Landjev--Storme~\cite{EFLS2002} \\
+$6$ & $112$ & $112/729$ & $0.153635$ & Potechin~\cite{Potechin2008} \\
+$d \to \infty$ & $O(2.7552^d)$ & $\le (2.7552/3)^d$ & $\le 0.9184^d \to 0$ & Ellenberg--Gijswijt~\cite{EG2017} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Lean 4 Verification Architecture}
+
+The Lean~4.35.0 package \texttt{TorusCapBridge} consists of four modules (\texttt{Core}, \texttt{Cap3Unique}, \texttt{Pellegrino20}, and \texttt{TorusVolume}) with \texttt{autoImplicit = false}, zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{bv\_decide}, and zero custom axioms. All core theorems---\texttt{reducible\_iff\_capSet}, \texttt{cap3\_le\_9}, \texttt{cap3\_unique\_Q9}, \texttt{pellegrino\_cap4\_le\_20}, \texttt{pel20\_is\_reducible}, and \texttt{torus4\_reducible\_density}---are audited via \texttt{VerifyAxioms.lean} and independently re-verified by \texttt{leanchecker -{}-fresh TorusCapBridge}.
+
+\begin{thebibliography}{9}
+\bibitem{EFLS2002}
+Y.~Edel, S.~Ferret, I.~Landjev, and L.~Storme, \emph{The classification of the largest caps in $\mathrm{AG}(5,3)$}, J.\ Combin.\ Theory Ser.\ A \textbf{99} (2002), 95--110.
+
+\bibitem{EG2017}
+J.~S.~Ellenberg and D.~Gijswijt, \emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression}, Ann.\ of Math.\ (2) \textbf{185} (2017), 339--343.
+
+\bibitem{Pellegrino1970}
+G.~Pellegrino, \emph{Sul massimo ordine delle calotte in $S_{4,3}$}, Matematiche (Catania) \textbf{25} (1970), 149--157.
+
+\bibitem{Potechin2008}
+A.~Potechin, \emph{Maximal caps in $\mathrm{AG}(6,3)$}, Des.\ Codes Cryptogr.\ \textbf{46} (2008), 243--259.
+\end{thebibliography}
+
+\end{document}

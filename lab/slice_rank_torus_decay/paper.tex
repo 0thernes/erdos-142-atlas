@@ -1,0 +1,193 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xurl}
+\emergencystretch=3em
+\newcommand{\id}[1]{\nolinkurl{#1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Zero-Mathlib Pure-Kernel Formalization of the Ellenberg--Gijswijt Slice-Rank Theorem and Universal Exponential Decay of Midpoint-Reducible Torus Volume},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title[Pure-Kernel Slice-Rank Cap-Set Theorem \& Torus Decay]{%
+  Zero-Mathlib Pure-Kernel Formalization of the Ellenberg--Gijswijt Slice-Rank Theorem and Universal Exponential Decay of Midpoint-Reducible $d$-Torus Volume}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Preprint --- not peer reviewed. Erd\H{o}s Problem \#142 remains open.}
+
+\subjclass[2020]{Primary 11B25, 05D40; Secondary 05B25, 68V20}
+\keywords{Erd\H{o}s Problem \#142, cap sets, slice rank, Ellenberg--Gijswijt theorem, midpoint-reducible torus sets, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Motivated by the midpoint-reducible torus obstruction programme for Erd\H{o}s Problem \#142, we present a complete, standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{SliceRankTorusDecay.lean}) establishing: (i) a constructive pivoted-basis linear-algebra engine over $\F_3$ proving Tao's diagonal-tensor slice-rank theorem without external library dependencies; (ii) the full Ellenberg--Gijswijt cap-set theorem $|A| \le 3 M(d)$ for every dimension $d \in \N$ together with the exact cleared-denominator all-$d$ exponential bound $10^{18d} |A|^3 \le 27 \cdot 2755105^{3d}$ (i.e.\ $|A| \le 3 \cdot 2.755105^d$); (iii) the constructive all-dimension equivalence between midpoint-reducible subsets and cap sets in $(\Z/3\Z)^d$; and (iv) the universal all-dimension, all-resolution discrete $d$-torus midpoint-reducible volume decay theorem: for every $d \in \N$, every $m \ge 1$, and every midpoint-reducible subset $E \subseteq (\Z/3m\Z)^d$,
+\[
+  10^{18d}\, |E|^3 \;\le\; 27 \cdot 918369^{3d}\, (3m)^{3d}
+  \qquad\Longleftrightarrow\qquad
+  \frac{|E|}{(3m)^d} \;\le\; 3 \cdot (0.918369)^d.
+\]
+The entire Lean~4.35.0 formalization compiles in under three seconds with \id{-DwarningAsError=true}, zero \texttt{sorry}, zero \id{native_decide}/\id{bv_decide}, zero custom axioms, and passes independent kernel replay via \texttt{leanchecker --fresh}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In the Behrend--Elkin--Green--Wolf--Lewis line of lower-bound constructions for Erd\H{o}s Problem \#142 (specifically the $k=3$ asymptotic density $r_3(N)$), one seeks high-density subsets of continuous or discrete $d$-dimensional tori $(\Z/M\Z)^d$ admitting a midpoint-avoiding elimination ordering (equivalently, \emph{midpoint-reducible} subsets $E$, in which every nonempty $B \subseteq E$ contains a point $p \in B$ that is not the midpoint of two distinct points of $B$). In a companion formalization (\texttt{TorusCapBridge}), the author established that on $(\Z/3\Z)^d$ midpoint-reducibility coincides identically with being a $3$-AP-free cap set, and gave a pure-kernel proof of Pellegrino's $1970$ theorem $r_3(\F_3^4) = 20$, yielding the sharp $4$-dimensional torus ceiling $v_4 \le 20/81 \approx 0.246914$.
+
+A central structural question is whether midpoint-reducible subsets of discrete $d$-tori $(\Z/3m\Z)^d$ can sustain a positive limiting density as $d \to \infty$, or whether their volume decays exponentially with dimension uniformly across all grid resolutions $m \ge 1$. Combining the all-dimension reducible--cap-set equivalence with the Croot--Lev--Pach~\cite{CLP2017} and Ellenberg--Gijswijt~\cite{EG2017} polynomial method (in Tao's slice-rank formulation~\cite{Tao2016}) resolves this question decisively: the volume fraction decays at least as fast as $3 \cdot (2.755105/3)^d < 3 \cdot (0.918369)^d$ for \emph{every} $d \in \N$ and \emph{every} $m \ge 1$.
+
+Previous formalizations of the Ellenberg--Gijswijt theorem in Lean (notably Dahmen--H\"olzl--Lewis~\cite{DHL2019} in Lean~3/Mathlib) relied on heavy Mathlib algebraic infrastructure (multivariate polynomial rings, linear maps, ranks, and real logarithms). Here we construct a completely self-contained, zero-Mathlib Lean~4.35.0 formalization (\texttt{SliceRankTorusDecay.lean}) that proves the entire chain from first principles---linear algebra over $\F_3$, Tao's slice-rank lemma, polynomial expansion, weighted trinomial Chernoff bounds, coset decomposition on $(\Z/3m\Z)^d$, and exact rational exponential decay---compiling in under $3$ seconds and independently verified by \texttt{leanchecker --fresh}.
+
+\section{Main Machine-Checked Theorems}
+
+\begin{definition}[Midpoint-Reducible Sets and Cap Sets]
+Let $G$ be an abelian group written additively. A subset $E \subseteq G$ is \emph{midpoint-reducible} if every nonempty $B \subseteq E$ contains an element $p \in B$ such that whenever $x, y \in B$ satisfy $x + y = p + p$, we have $x = y$. When $G = \F_3^d$, a subset $A \subseteq \F_3^d$ is a \emph{cap set} if whenever $x, y, p \in A$ satisfy $x + y = p + p$ (equivalently $x + y + p = 0$ in characteristic $3$), we have $x = y$ (hence $x = y = p$).
+\end{definition}
+
+\begin{theorem}[Constructive Pivoted-Basis Orthogonality and Slice-Rank Lemma]
+\label{thm:slicerank}
+Let $\alpha$ be a type with decidable equality and let $xs$ be a duplicate-free finite list of elements of $\alpha$.
+\begin{enumerate}
+  \item (\id{exists_orth_with_support_ge}) For any list of $R$ functionals $f_1,\dots,f_R : \alpha \to \F_3$, there exists $c : \alpha \to \F_3$ orthogonal to every $f_r$ on $xs$ such that $|xs| \le R + |\{x \in xs : c(x) \neq 0\}|$.
+  \item (\id{slice_rank_diag}) If the diagonal $3$-tensor $\delta_{x=y=z}$ on $xs^3$ admits a representation over $\F_3$ as a sum of $R_1$ slices $f_r(x) g_r(y,z)$, $R_2$ slices $h_r(y) p_r(x,z)$, and $R_3$ slices $q_r(z) w_r(x,y)$, then $|xs| \le R_1 + R_2 + R_3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Architecture]
+We bypass matrices, index renumbering, and rank theory entirely via a \emph{pivoted orthogonal basis} invariant (\texttt{PivotedBasis}): a list $S$ of pairs $(p_i, b_i) \in xs \times (\alpha \to \F_3)$ with distinct pivots $p_i \in xs$, orthogonal to the processed functionals, and satisfying the Kronecker-delta condition $b_i(p_j) = \delta_{ij}$. Starting from the standard basis of length $|xs|$, processing a new functional $f$ either leaves $S$ unchanged (if all $b_i$ are already orthogonal to $f$) or selects the first pair $(p_0, b_0)$ with $v_0 = \sum_{x \in xs} b_0(x) f(x) \neq 0$, deletes $(p_0, b_0)$, and updates every remaining vector by $b_i' = b_i - \langle b_i, f \rangle v_0^{-1} b_0$. Because $b_0(p_j) = 0$ for all remaining pivots $p_j \neq p_0$, the Kronecker-delta invariant is preserved verbatim while $|S|$ drops by at most $1$. Summing $c(x) = \sum_{(p,b) \in S} b(x)$ yields $c(p_j) = 1 \neq 0$ at every pivot, proving $|\mathrm{supp}(c)| \ge |S| \ge |xs| - R$.
+
+Contracting the first coordinate of $\delta_{x=y=z}$ against $c$ annihilates all $R_1$ slices and leaves the diagonal matrix $c(y)\delta_{y=z}$ expressed as a sum of $R_2 + R_3$ rank-$1$ outer products. Applying the exact same orthogonality lemma a second time on $\mathrm{supp}(c)$ against the left factors of those $R_2 + R_3$ outer products yields $|\mathrm{supp}(c)| \le R_2 + R_3$ (\texttt{support\_diag\_le\_outer\_sum}), whence $|xs| \le R_1 + R_2 + R_3$.
+\end{proof}
+
+\begin{theorem}[Ellenberg--Gijswijt Cap-Set Theorem, All $d \in \N$]
+\label{thm:eg}
+Let $M(d) := \bigl|\{e \in \{0,1,2\}^d : \sum_{i=0}^{d-1} e_i \le \lfloor 2d/3 \rfloor\}\bigr|$ (\texttt{capBoundM d}). For every $d \in \N$ and every duplicate-free cap set $A \subseteq \F_3^d$:
+\begin{enumerate}
+  \item (\texttt{ellenberg\_gijswijt\_exact}) $|A| \le 3\, M(d)$.
+  \item (\texttt{capBoundM\_cube\_le}) For every integers $0 < p \le q$,
+  \[
+    M(d)^3 \cdot (p^2 q^4)^d \;\le\; (q^2 + p q + p^2)^{3d}.
+  \]
+  \item (\texttt{ellenberg\_gijswijt\_exp}) Specializing at $(p, q) = (593, 1000)$,
+  \[
+    1000000^{3d}\, |A|^3 \;\le\; 27 \cdot 2755105^{3d}
+    \qquad\text{(i.e.\ } |A| \le 3 \cdot 2.755105^d\text{)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Summary]
+In $\F_3$, the $1$-coordinate indicator satisfies $1 - (x + y + z)^2 = 1 + 2x^2 + 2y^2 + 2z^2 + xy + xz + yz$, verified over all $27$ triples by \texttt{decide} (\texttt{f3\_indicator\_expand}). Taking the product over $i = 0, \dots, d-1$ expands $\prod_{i=0}^{d-1}(1 - (x_i+y_i+z_i)^2)$ into a $3$-fold sum over $\alpha, \beta, \gamma \in \{0,1,2\}^d$ whose nonzero terms all satisfy $|\alpha| + |\beta| + |\gamma| \le 2d$ (\texttt{polyCoeff\_support}). Hence at least one of $|\alpha|, |\beta|, |\gamma|$ is at most $\lfloor 2d/3 \rfloor$. Partitioning the triple sum disjointly into three families indexed by \texttt{lowExps d} gives a slice-rank decomposition with $R_1 = R_2 = R_3 = M(d)$. On a cap set $A$, $x + y + z = 0 \iff x = y = z$, so Theorem~\ref{thm:slicerank} yields $|A| \le 3 M(d)$.
+
+For the exponential bound, exact trinomial induction (\id{sum_trinomial_weights}) gives $\sum_{e \in \{0,1,2\}^d} p^{\mathrm{wt}(e)} q^{2d-\mathrm{wt}(e)} = (q^2 + pq + p^2)^d$. Since $p \le q$, every $e$ with $\mathrm{wt}(e) \le D = \lfloor 2d/3 \rfloor$ satisfies $p^D q^{2d-D} \le p^{\mathrm{wt}(e)} q^{2d-\mathrm{wt}(e)}$, giving $M(d)\, p^D q^{2d-D} \le (q^2 + pq + p^2)^d$. Cubing and using $3D \le 2d$ yields $M(d)^3 (p^2 q^4)^d \le (q^2 + pq + p^2)^{3d}$. At $p = 593, q = 1000$ ($x = 0.593 \approx (\sqrt{33}-1)/8 = 0.593070\dots$), $S = 1944649$ satisfies the zero-axiom kernel check $10^{18} S^3 \le 2755105^3 \cdot 593^2 \cdot 10^{12}$ (\id{eg_cap_base_cert}), since $(S^3 / (593^2 \cdot 10^{12}))^{1/3} = 2.75510462\dots < 2.755105$.
+\end{proof}
+
+\begin{theorem}[Universal All-$d$, All-$m$ Midpoint-Reducible $d$-Torus Volume Decay]
+\label{thm:torus}
+Let $d \in \N$ and $m \ge 1$.
+\begin{enumerate}
+  \item (\id{reducible_iff_capSet}) A subset $E \subseteq \F_3^d$ is midpoint-reducible if and only if $E$ is a cap set (constructively, depending only on \id{Quot.sound}).
+  \item (\id{torusCard_eq_countP_allTorus}) For every $E : (\Z/3m\Z)^d \to \mathrm{Bool}$, partitioning $(\Z/3m\Z)^d$ into the $m^d$ disjoint cosets $r + m(\Z/3\Z)^d$ ($r \in \{0,\dots,m-1\}^d$) preserves exact total cardinality.
+  \item (\id{torus_reducible_exp_decay_all_d}) For every midpoint-reducible $E \subseteq (\Z/3m\Z)^d$,
+  \[
+    1000000^{3d}\, |E|^3 \;\le\; 27 \cdot 918369^{3d}\, (3m)^{3d}
+    \qquad\text{(i.e.\ } \frac{|E|}{(3m)^d} \le 3 \cdot (0.918369)^d\text{)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Summary]
+For each shift $r \in \{0,\dots,m-1\}^d$, the affine embedding $v \mapsto r + m v \pmod{3m}$ is injective (\id{cosetEmb_inj}) and maps midpoints in $\F_3^d$ to midpoints in $(\Z/3m\Z)^d$ (\id{cosetEmb_mid}). Pulling back midpoint-reducibility of $E$ along $r + m \cdot$ produces a midpoint-reducible subset---hence a cap set---in $\F_3^d$ (\id{torus_coset_capSet}), whose size is at most $3 M(d)$ by Theorem~\ref{thm:eg}. Summing over all $m^d$ shifts yields $|E| \le 3 m^d M(d)$, whence $|E|^3 \le 27 m^{3d} M(d)^3$. Combining \id{capBoundM_cube_le} with the zero-axiom kernel check $10^{18} S^3 \le 918369^3 \cdot 27 \cdot 593^2 \cdot 10^{12}$ (\id{eg_torus_base_cert}) and $(3m)^{3d} = 27^d m^{3d}$ gives the claimed inequality for all $d \in \N$ and $m \ge 1$.
+\end{proof}
+
+\section{Numerical Comparison and Verification Architecture}
+
+Table~\ref{tab:comparison} compares exact known cap-set sizes $r_3(\F_3^d)$, the exact slice-rank bound $3 M(d)$, and the cleared-denominator exponential envelope certified in Lean~4.35.0.
+
+\begin{table}[ht]
+\centering
+\caption{Exact low-dimension values of $M(d)$, slice-rank bound $3 M(d)$, known maximal cap-set sizes $r_3(\F_3^d)$, and implied discrete torus density ceiling $3 M(d)/3^d$.}
+\label{tab:comparison}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & $M(d)$ & $3 M(d)$ & $r_3(\F_3^d)$ & $3 M(d)/3^d$ & $3 \cdot 0.918369^d$ \\
+\midrule
+$0$ & $1$   & $3$   & $1$   & $3.000000$ & $3.000000$ \\
+$1$ & $1$   & $3$   & $2$   & $1.000000$ & $2.755107$ \\
+$2$ & $3$   & $9$   & $4$   & $1.000000$ & $2.530205$ \\
+$3$ & $10$  & $30$  & $9$   & $1.111111$ & $2.323662$ \\
+$4$ & $15$  & $45$  & $20$  & $0.555556$ & $2.133979$ \\
+$5$ & $51$  & $153$ & $45$  & $0.629630$ & $1.959780$ \\
+$6$ & $168$ & $504$ & $112$ & $0.691358$ & $1.799801$ \\
+$12$ & $57720$ & $173160$ & --- & $0.325831$ & $1.079762$ \\
+$20$ & $128979945$ & $386939835$ & --- & $0.110973$ & $0.546343$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification Boundaries and Integrity Audit}
+The Lean~4 formalization (\texttt{SliceRankTorusDecay.lean}) targets Lean~4.35.0 with zero Mathlib dependencies, \texttt{autoImplicit = false}, and compiles cleanly in $2.1$\,s under the strict flag \texttt{-DwarningAsError=true}. Independent verification comprises:
+\begin{itemize}
+  \item \texttt{VerifyAxioms.lean}: audits all $13$ main declarations strictly within \texttt{[propext, Classical.choice, Quot.sound]}; specifically, \texttt{eg\_\allowbreak{}cap\_\allowbreak{}base\_\allowbreak{}cert} and \texttt{eg\_\allowbreak{}torus\_\allowbreak{}base\_\allowbreak{}cert} depend on \emph{zero} axioms, \texttt{reducible\_\allowbreak{}iff\_\allowbreak{}capSet} depends only on \texttt{[Quot.sound]}, and \texttt{torusCard\_\allowbreak{}eq\_\allowbreak{}countP\_\allowbreak{}allTorus} depends only on \texttt{[propext, Quot.sound]}.
+  \item \texttt{lake env leanchecker --fresh SliceRankTorusDecay}: independent kernel replay exits with code $0$.
+  \item \texttt{verify\_\allowbreak{}slice\_\allowbreak{}rank\_\allowbreak{}torus.py --controls}: exact Python integer verifier replaying $M(0\dots 20)$, the Chernoff certificates, the $27$-case $\F_3$ indicator identity, a concrete $(\Z/6\Z)^2$ coset lift, and $3/3$ negative controls (over-tight base $2.755104$, over-tight torus base $0.918368$, and a collinear triple destroying both cap-set and reducibility).
+  \item \textbf{Boundary:} Theorem~\ref{thm:torus} applies to discrete tori $(\Z/3m\Z)^d$ for all $d \in \N, m \ge 1$; passing from all discrete grid resolutions to Lebesgue measure on the continuous torus $(\mathbb{R}/\Z)^d$ is a standard outer-regularity limit not formalized in this zero-Mathlib file. Erd\H{o}s Problem \#142 remains open.
+\end{itemize}
+
+\subsection*{AI-Assistance Disclosure}
+Autonomous AI systems assisted with Lean~4 proof engineering, verification scripting, and manuscript drafting under the sole author's supervision, mathematical review, and verification accountability.
+
+\begin{thebibliography}{9}
+\bibitem{CLP2017}
+E.~Croot, V.~F.~Lev, and P.~P.~Pach,
+\emph{Progression-free sets in $\Z_4^n$ are exponentially small},
+Ann.\ of Math.\ (2) \textbf{185} (2017), no.~1, 331--337.
+
+\bibitem{EG2017}
+J.~S.~Ellenberg and D.~Gijswijt,
+\emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression},
+Ann.\ of Math.\ (2) \textbf{185} (2017), no.~1, 339--343.
+
+\bibitem{Tao2016}
+T.~Tao,
+\emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound},
+blog post, May 18, 2016.
+
+\bibitem{DHL2019}
+S.~R.~Dahmen, J.~H\"olzl, and R.~Y.~Lewis,
+\emph{Formalizing the solution to the cap set problem},
+in \emph{10th International Conference on Interactive Theorem Proving (ITP 2019)}, LIPIcs \textbf{141}, 15:1--15:19.
+
+\bibitem{Pellegrino1970}
+G.~Pellegrino,
+\emph{Sul massimo ordine delle calotte in $S_{4,3}$},
+Matematiche (Catania) \textbf{25} (1970), 149--157.
+\end{thebibliography}
+
+\end{document}
