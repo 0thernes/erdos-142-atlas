@@ -39,6 +39,11 @@ lab/joint_frontier_v3/Higher.lean	lab/joint_frontier_v3	leanprover/lean4:v4.35.0
 lab/joint_frontier_v3/LogTransfer.lean	lab/joint_frontier_v3	leanprover/lean4:v4.35.0	no	42	0	0	no	yes
 lab/joint_frontier_v3/Radix.lean	lab/joint_frontier_v3	leanprover/lean4:v4.35.0	no	52	0	0	no	yes
 lab/joint_frontier_v3/Twelve.lean	lab/joint_frontier_v3	leanprover/lean4:v4.35.0	no	16	0	0	no	yes
+lab/mor_q71_counting_bridge/Challenge.lean	lab/mor_q71_counting_bridge	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/mor_q71_counting_bridge/MORQ71CountingBridge.lean	lab/mor_q71_counting_bridge	leanprover/lean4:v4.35.0	no	45	0	0	no	yes
+lab/mor_q71_counting_bridge/NonVacuity.lean	lab/mor_q71_counting_bridge	leanprover/lean4:v4.35.0	no	3	0	0	no	yes
+lab/mor_q71_counting_bridge/Solution.lean	lab/mor_q71_counting_bridge	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lab/mor_q71_counting_bridge/VerifyAxioms.lean	lab/mor_q71_counting_bridge	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/neon_spectral_sos/lean/Challenge.lean	lab/neon_spectral_sos/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/neon_spectral_sos/lean/NegativeTamperTest.lean	lab/neon_spectral_sos/lean	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
 lab/neon_spectral_sos/lean/NeonSpectralSos.lean	lab/neon_spectral_sos/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
@@ -103,6 +108,11 @@ lab/planar_notch_obstruction/PlanarNotch/UniformGap.lean	lab/planar_notch_obstru
 lab/planar_notch_obstruction/VerifyAxioms.lean	lab/planar_notch_obstruction	leanprover/lean4:v4.37.0-rc1	no	0	0	0	no	yes
 lab/post_szekeres_echo/PostSzekeresEcho.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	47	0	0	no	yes
 lab/post_szekeres_echo/VerifyAxioms.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/sa3_refutes_8_over_21/Challenge.lean	lab/sa3_refutes_8_over_21	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/sa3_refutes_8_over_21/NonVacuity.lean	lab/sa3_refutes_8_over_21	leanprover/lean4:v4.35.0	no	2	0	0	no	yes
+lab/sa3_refutes_8_over_21/SA3Refutes8Over21.lean	lab/sa3_refutes_8_over_21	leanprover/lean4:v4.35.0	no	14	0	0	no	yes
+lab/sa3_refutes_8_over_21/Solution.lean	lab/sa3_refutes_8_over_21	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
+lab/sa3_refutes_8_over_21/VerifyAxioms.lean	lab/sa3_refutes_8_over_21	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/slice_rank_torus_decay/SliceRankTorusDecay.lean	lab/slice_rank_torus_decay	leanprover/lean4:v4.35.0	no	84	0	0	no	yes
 lab/slice_rank_torus_decay/VerifyAxioms.lean	lab/slice_rank_torus_decay	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/torus_cap_bridge/lean/TorusCapBridge.lean	lab/torus_cap_bridge/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
@@ -763,9 +773,12 @@ lab/behrend_depth_limit/Rows.lean	-	-	no	7	0	0	no	no
 lab/behrend_depth_limit/Sharp.lean	-	-	no	4	0	0	no	no
 lab/behrend_depth_limit/Total.lean	-	-	no	5	0	0	no	no
 lab/behrend_depth_limit/Upper.lean	-	-	no	6	0	0	no	no
+lab/behrend_integer_transfer/BehrendIntegerTransfer.lean	-	-	no	52	0	0	no	no
 lab/behrend_signed_radius/SignedRadius.lean	-	-	yes	54	0	0	no	no
+lab/capset_lu_transfer/CapSetLuTransfer.lean	-	-	no	48	0	0	no	no
 lab/capset_world_record/Alphabets7D.lean	-	-	no	3	0	0	no	no
 lab/capset_world_record/BootstrapRecord.lean	-	-	no	15	0	0	no	no
+lab/capset_world_record/CapSetTransfer.lean	-	-	no	38	0	0	no	no
 lab/capset_world_record/FlagTable22222.lean	-	-	no	5	0	0	no	no
 lab/capset_world_record/PivotCodeS28.lean	-	-	no	4	0	0	no	no
 lab/capset_world_record/Sync27.lean	-	-	no	11	0	0	no	no
@@ -865,6 +878,7 @@ lab/finite_windows/Finite.lean	-	-	no	6	0	0	no	no
 lab/finite_windows/Run.lean	-	-	no	3	0	0	no	no
 lab/five_blocks/Lower.lean	-	-	no	35	0	0	no	no
 lab/five_thirds/Envelope.lean	-	-	no	21	0	0	no	no
+lab/four_ap_signed_circle/FourAPSignedCircle.lean	-	-	no	39	0	0	no	no
 lab/growth_bridge/GrowthBridge.lean	-	-	no	6	0	0	no	no
 lab/h5_five/AffineRealization.lean	-	-	no	102	0	0	no	no
 lab/h5_five/Chart5.lean	-	-	no	6	0	0	no	no
@@ -904,7 +918,8 @@ lab/midpoint_potentials/Allowance.lean	-	-	no	11	0	0	no	no
 lab/midpoint_potentials/Frame.lean	-	-	yes	8	0	0	no	no
 lab/midpoint_potentials/OneGap.lean	-	-	yes	25	0	0	no	no
 lab/midpoint_potentials/Tower.lean	-	-	yes	14	0	0	no	no
-lab/multiband_lifts/MultibandBound.lean	-	-	no	48	0	0	no	no
+lab/multiband_lifts/MultibandAsymptotic.lean	-	-	no	24	0	0	no	no
+lab/multiband_lifts/MultibandBound.lean	-	-	no	50	0	0	no	no
 lab/multiband_lifts/ThreeBandFive.lean	-	-	no	18	0	0	no	no
 lab/multiband_lifts/TwoBandSevenEight.lean	-	-	no	35	0	0	no	no
 lab/nearest_dimension/NearestDimension.lean	-	-	no	14	0	0	no	no
@@ -1000,6 +1015,7 @@ lab/sa2_sparse_steps/Grid.lean	-	-	no	29	0	0	no	no
 lab/sa2_sparse_steps/Rate.lean	-	-	no	10	0	0	no	no
 lab/sa2_step_budget/StepBudget.lean	-	-	no	188	0	0	no	no
 lab/sa3-angle14/Angle14.lean	-	-	no	5	0	0	no	no
+lab/sa3-angle14/SubadditiveLimit.lean	-	-	no	7	0	0	no	no
 lab/saturation_powers/Branch.lean	-	-	no	4	0	0	no	no
 lab/saturation_powers/Center.lean	-	-	no	1	0	0	no	no
 lab/saturation_powers/Compress.lean	-	-	no	2	0	0	no	no
@@ -1101,6 +1117,7 @@ lab/torus7/Rigidity.lean	-	-	no	7	0	0	no	no
 lab/torus7/Triangle.lean	-	-	no	1	0	0	no	no
 lab/tower_envelope/Certificate.lean	-	-	no	17	0	0	no	no
 lab/tower_envelope_record/Certificate.lean	-	-	no	19	0	0	no	no
+lab/tower_envelope_record/IntegerTransfer.lean	-	-	no	44	0	0	no	no
 lab/triangle_criterion/Board.lean	-	-	no	6	0	0	no	no
 lab/triangle_criterion/Budget.lean	-	-	no	11	0	0	no	no
 lab/triangle_criterion/Count.lean	-	-	no	5	0	0	no	no
