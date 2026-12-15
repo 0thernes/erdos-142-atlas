@@ -2,13 +2,15 @@
 
 Breaks the two-interval `3/5 = 0.600000` density barrier of `lab/scale_stability/FiveTerms.tex` (`C_5 = 5.419596929...`) using gapped multi-band half-circle splitting and asymmetric zero-column-sum integer Farkas obstructions.
 
-## New World-Record Explicit Lower Bounds
+## End-to-End Lean 4.35.0 Formalized Lower Bounds (`k = 5, 6, 7, 8`)
 
-| $k$ | Bands on $\mathbb{R}/\mathbb{Z}$ | Density $\rho_{\mathrm{out}}$ | Weight Factor | Binary $C_k$ | Prior Record |
+> **Contemporaneous literature scope (Dec 15, 2026):** In the broader unformalized literature, **Jesse Candido** (Nov 29, 2026) achieved $C_5 = 5.6791$ via periodic sets, and **Zachary J. Lewis (`ZachL111`, Dec 13, 2026)** achieved $C_5 \approx 5.017961$ (and stronger unformalized periodic-component constants for $k = 5\dots 8$). The bounds below strictly break the `3/5` constant-weight prefix-lift ceiling of `FiveTerms.tex` (`5.4195969`) and represent the sharpest **end-to-end machine-checked Lean 4.35.0** asymptotic bounds directly on $r_5(N), r_6(N), r_7(N), r_8(N)$ (whereas our separate `HigherKRecords` package holds the global machine-checked records across $k = 9\dots 16$, beating Lewis at all 8 lengths).
+
+| $k$ | Bands on $\mathbb{R}/\mathbb{Z}$ | Density $\rho_{\mathrm{out}}$ | Weight Factor | Binary $C_k$ | Prior Prefix-Lift / Published |
 |---:|---|---:|---:|---:|---:|
-| $5, 6$ | $[3/14, 13/28) \cup [10/21, 1/2) \cup [9/14, 41/42)$ | **$17/28 = 0.60714286$** | $(d+1)^2$ | **$5.3774170$** | $5.4195969$ |
-| $7$ | $[1/12, 19/48) \cup [1/2, 5/6)$ | **$31/48 = 0.64583333$** | $d+1$ | **$5.1456556$** | $5.4195969$ / $6.0$ |
-| $8$ | $[1/12, 19/48) \cup [1/2, 5/6)$ | **$31/48 = 0.64583333$** | **$1$ (unconditional!)** | **$5.1456556$** | $5.4195969$ / $6.0$ |
+| $5, 6$ | $[3/14, 13/28) \cup [10/21, 1/2) \cup [9/14, 41/42)$ | **$17/28 = 0.60714286$** | $(d+1)^2$ | **$5.3774170$** | $5.4195969$ (`FiveTerms`); $5.6791$ (Candido); $6.0$ (O'Bryant); $5.017961$ (Lewis unformalized) |
+| $7$ | $[1/12, 19/48) \cup [1/2, 5/6)$ | **$31/48 = 0.64583333$** | $d+1$ | **$5.1456556$** | $5.4195969$ / $6.0$ (O'Bryant) |
+| $8$ | $[1/12, 19/48) \cup [1/2, 5/6)$ | **$31/48 = 0.64583333$** | **$1$ (unconditional!)** | **$5.1456556$** | $5.4195969$ / $6.0$ (O'Bryant) |
 
 ## Machine-Checked Lean 4.35.0 Suite (Zero Mathlib, Zero `sorry`)
 

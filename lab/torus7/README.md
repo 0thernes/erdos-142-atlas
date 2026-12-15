@@ -2,7 +2,7 @@
 
 **Alexander Stephen Donahue** · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Independent Researcher, Spokane, Washington
 
-[Preprint](Torus.pdf) · [LaTeX](Torus.tex) · [Roadmap audit, angles 8–28](Roadmap.md)
+[Preprint](Torus.pdf) · [LaTeX](Torus.tex) · [Roadmap audit, angles 8–28](Roadmap.md) · [Zenodo DOI `10.5281/zenodo.25120734`](https://doi.org/10.5281/zenodo.25120734) (Concept `10.5281/zenodo.25120733`)
 
 A point is free if it is not the midpoint of two distinct members of the set. A set is reducible if every nonempty finite subset has a free point. Write $M(m,2)$ for the greatest size of a reducible subset of the square grid modulo $m$, and $v_2$ for the supremum of the normalized areas of measurable reducible sets on the two-torus.
 

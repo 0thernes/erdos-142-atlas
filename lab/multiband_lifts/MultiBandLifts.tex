@@ -47,7 +47,7 @@ Let $r_k(N)$ denote the maximum cardinality of a subset of $[0, N) \cap \Z$ cont
 \[
   r_k(N) \;\ge\; c_k\, N\, L^{-\alpha_k}\, 2^{-C_k L^{1/m}}, \qquad m = \lceil \lgTwo k \rceil.
 \]
-For $k \in \{5, 6, 7, 8\}$ one has $m = 3$, and O'Bryant's explicit leading binary constant is $n 2^{(n-1)/2} = 6$. Recent digit-lift constructions in the Erd\H{o}s~142 Atlas lowered this constant for $k=5$ first to $6(\lgTwo(12/7))^{1/3} \approx 5.517446$ (pure carry-free P11 lift~\cite{p11}) and then to $6(\lgTwo(5/3))^{1/3} \approx 5.4195969$ via a two-interval constant-weight prefix lift~\cite{fiveterms}, which further proved that $3/5$ is the exact supremum among all single-interval-per-half-circle lifts.
+For $k \in \{5, 6, 7, 8\}$ one has $m = 3$, and O'Bryant's explicit leading binary constant is $n 2^{(n-1)/2} = 6$. Recent unrefereed work lowered $C_5$ via periodic constructions—notably Candido~\cite{candido} ($C_5 \approx 5.6791$) and Lewis~\cite{lewis} ($C_5 \approx 5.017961$ via periodic-component constructions, which currently leads the unformalized $k \in \{5,6,7,8\}$ numerical frontier)—while constant-weight digit-lift constructions in the Erd\H{o}s~142 Atlas lowered the formally proved constant for $k=5$ first to $6(\lgTwo(12/7))^{1/3} \approx 5.517446$ (pure carry-free P11 lift~\cite{p11}) and then to $6(\lgTwo(5/3))^{1/3} \approx 5.4195969$ via a two-interval constant-weight prefix lift~\cite{fiveterms}, which further proved that $3/5$ is the exact supremum among all single-interval-per-half-circle lifts. Our multi-band prefix lifts break that $3/5$ barrier and provide end-to-end machine-checked Lean~4.35.0 asymptotic bounds directly on $r_5(N), r_6(N), r_7(N), r_8(N)$.
 
 In this note we demonstrate that two simultaneous structural relaxations strictly surpass the $3/5$ ceiling:
 \begin{enumerate}
@@ -73,11 +73,13 @@ Put $L = \lgTwo N$. There exist absolute constants $c_5, c_7, c_8 > 0$ such that
 Construction & $k$ & Density $\rho_{\mathrm{out}}$ & Weight & Binary $C_k$ \\
 \midrule
 Rankin / O'Bryant~\cite{rankin,ob} & $5,6,7,8$ & $1/2$ & $1$ & $6.0000000$ \\
+Candido (unformalized)~\cite{candido} & $5$ & periodic & --- & $5.6791$ \\
 P11 carry-free lift~\cite{p11} & $5$ & $7/12 = 0.583333$ & $1$ & $5.5174463$ \\
 Two-band constant-weight~\cite{fiveterms} & $5$ & $3/5 = 0.600000$ & $d+1$ & $5.4195969$ \\
-\textbf{Three-band asymmetric (new)} & $\mathbf{5, 6}$ & $\mathbf{17/28 = 0.607143}$ & $(d+1)^2$ & $\mathbf{5.3774170}$ \\
-\textbf{Two-band constant-weight (new)} & $\mathbf{7}$ & $\mathbf{31/48 = 0.645833}$ & $d+1$ & $\mathbf{5.1456556}$ \\
-\textbf{Two-band carry-free (new)} & $\mathbf{8}$ & $\mathbf{31/48 = 0.645833}$ & $\mathbf{1}$ & $\mathbf{5.1456556}$ \\
+\textbf{Three-band asymmetric (Lean 4)} & $\mathbf{5, 6}$ & $\mathbf{17/28 = 0.607143}$ & $(d+1)^2$ & $\mathbf{5.3774170}$ \\
+\textbf{Two-band constant-weight (Lean 4)} & $\mathbf{7}$ & $\mathbf{31/48 = 0.645833}$ & $d+1$ & $\mathbf{5.1456556}$ \\
+\textbf{Two-band carry-free (Lean 4)} & $\mathbf{8}$ & $\mathbf{31/48 = 0.645833}$ & $\mathbf{1}$ & $\mathbf{5.1456556}$ \\
+Lewis (unformalized)~\cite{lewis} & $5$ & periodic comp. & --- & $5.017961$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -199,6 +201,8 @@ This preprint was developed with AI research agents assisting in exact linear-pr
 \bibitem{ob} K.~O'Bryant, Sets of integers that do not contain long arithmetic progressions, \emph{Electron. J. Combin.} \textbf{18} (2011), P59, \href{https://arxiv.org/abs/0811.3057v3}{arXiv:0811.3057v3}.
 \bibitem{p11} A.~S. Donahue, Digit lifts for long progression-free sets, Erd\H{o}s~142 Atlas (\code{lab/p11\_staircase}), 11 December 2026.
 \bibitem{fiveterms} A.~S. Donahue, A constant-weight construction for five-term progression-free sets, Erd\H{o}s~142 Atlas (\code{lab/scale\_stability/FiveTerms.tex}), 12 December 2026.
+\bibitem{candido} J.~Candido, Periodic lower-bound constructions for five-term progression-free sets ($C_5 \approx 5.6791$), preprint/note, 29 November 2026.
+\bibitem{lewis} Z.~J. Lewis (\code{ZachL111}), Periodic-component lower bounds for higher-$k$ progression-free sets ($C_5 \approx 5.017961$), GitHub/preprint, 13 December 2026.
 \bibitem{erdos} T.~F. Bloom, ed., \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
 \end{thebibliography}
 \end{document}
