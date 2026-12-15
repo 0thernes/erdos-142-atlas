@@ -1,0 +1,170 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Behrend Constant $4c$ Below $2.505332615$]{Sharpening the Behrend Constant $4c$ Below $2.505332615$\\via Affine-Slope Row-State Memory and Zero-Mathlib Lean 4 Verification}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Preprint (not peer reviewed). AI coding and proof-engineering assistants were used during authoring, parameter search, and Lean 4 formalization; all rational certificates and Lean proofs were independently replayed from scratch.}
+\date{December 15, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $r_3(N)$ denote the maximum cardinality of a three-term arithmetic-progression-free subset of $\{1,\dots,N\}$, and let $C_{4c} = \limsup_{N\to\infty} \log_2(N/r_3(N))/\sqrt{\log_2 N}$ denote Entry~4c of Tao's optimization constants table. Building on the one-row-memory torus tower framework of Gu (merged \texttt{teorth/optimizationproblems} PR~\#840, December 15, 2026, certifying $\lambda = 14{,}512{,}951/25{,}000{,}000 = 0.58051804$ and $C_{4c} < 2.505333822^*$), we prove the strictly sharper upper bound
+\[
+  C_{4c} \le \sqrt{8\log_2\!\left(\frac{125{,}000{,}000}{72{,}564{,}793}\right)} < 2.505332615,
+  \qquad
+  C_{\mathrm{nat}} \le \sqrt{8\ln\!\left(\frac{125{,}000{,}000}{72{,}564{,}793}\right)} < 2.085826309,
+\]
+with certified volume growth rate $\lambda = 72{,}564{,}793 / 125{,}000{,}000 = 0.580518344$, improving Gu's bound by $\Delta\lambda = +3.04 \times 10^{-7}$ and $\Delta C_{4c} = -1.207 \times 10^{-6}$ and crossing the $2.505333$ barrier. The gain arises from four analytic refinements: (i) joint optimization of $(a, B, T, \kappa)$ at grid resolution $n = 49{,}152$, (ii) replacing the global Lipschitz quadratic error bound $h^2/2$ by an exact affine slope envelope $W'(s) \le b_0 + b_1 s$ on $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ yielding a spatially varying quadratic density $(\gamma_0 + \gamma_1 x)h^2$, (iii) replacing the constant sensitivity proxy $1/3$ by an exact continuum-verified linear proxy $S(s) \approx \alpha_0 + \alpha_1 s$ across every piecewise breakpoint of $W(gs - 1/3)$ (reducing the mixed residual coefficient $25\times$, from $1/20$ to $1/500$), and (iv) splitting the one-sided $\chi$-triangle loss across $x \le 0$ and $x > 0$ with local density bound $9/40$. All algebraic carry-exclusion lemmas (Lemmas~1--3), all 17 geometry/concavity/chord-allowance inequalities, and the exact Taylor logarithm conversion are formally verified in standalone zero-Mathlib Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, strictly constructive axioms \texttt{[propext, Quot.sound]}, independently replayed by \texttt{leanchecker --fresh}), while the $45{,}279$-node operator fixed point and continuum envelope checks are certified in deterministic zero-float Python \texttt{Fraction} arithmetic with $3/3$ adversarial negative controls rejected. Erd\H{o}s Problem~\#142 remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Main Result and Frontier Context}
+
+Behrend's sphere construction \cite{behrend1946} proved $r_3(N) \ge N \exp(-c\sqrt{\ln N})$, later sharpened by Elkin \cite{elkin2011}, Green--Wolf \cite{greenwolf2010}, Hunter, Lewis \cite{lewis2026}, Donahue \cite{donahue2026multitier}, and Gu \cite{gu2026}. In the binary-logarithm normalization of Entry~4c of Tao's optimization constants repository \cite{tao4c},
+\[
+  C_{4c} := \limsup_{N\to\infty} \frac{\log_2(N / r_3(N))}{\sqrt{\log_2 N}}
+  = \frac{C_{\mathrm{nat}}}{\sqrt{\ln 2}}.
+\]
+Table~\ref{tab:leaderboard} summarizes the progression of verified and unverified upper bounds on $C_{4c}$.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Progression of upper bounds on Behrend constant $C_{4c}$ (Entry~4c).}
+\label{tab:leaderboard}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Construction & Certified $\lambda$ & $C_{4c}$ bound & Verification \\
+\midrule
+Elkin--Green--Wolf (2010--11) & --- & $2\sqrt{2}\approx 2.8284$ & Published \\
+Lewis (2026, 1-tier tower) & $0.58051700$ & $2.505337948$ & Exact Q + Lean \\
+Donahue ($K=16$ multi-tier) & $0.58051756$ & $2.50533574$ & 6-kernel Lean 4.35 \\
+Gu (PR \#840, Dec 15, 2026) & $0.58051804$ & $2.505333822^*$ & Python only \\
+\textbf{This work (Dec 15, 2026)} & $\mathbf{0.580518344}$ & $\mathbf{2.505332615}$ & \textbf{Lean 4.35 + Python} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Main Result]\label{thm:main}
+Let $\lambda = 72{,}564{,}793 / 125{,}000{,}000 = 0.580518344$. Then
+\[
+  C_{4c} \le \sqrt{8 \log_2(1/\lambda)} < 2.505332615
+  \qquad\text{and}\qquad
+  C_{\mathrm{nat}} \le \sqrt{8 \ln(1/\lambda)} < 2.085826309.
+\]
+\end{theorem}
+
+\section{Construction and Formalized Carry-Exclusion Core}
+
+Fix the exact rational parameters
+\[
+  n = 49{,}152, \quad j_0 = 18{,}116, \quad j_1 = 20{,}702, \quad
+  \mathrm{pieces} = 20, \quad \mathrm{step} = 22, \quad q = 440,
+\]
+\begin{align*}
+  a &= \frac{n}{4j_0} = \frac{12{,}288}{18{,}116}, &
+  B &= \frac{n}{2j_1} = \frac{24{,}576}{20{,}702}, &
+  g &= B - 2a \approx -0.1694592, \\
+  T &= \frac{qB}{n} \approx 0.0106270, &
+  \kappa &= \frac{67}{10{,}000}, &
+  r &= \frac{j_0}{n} = \frac{1}{2(B - g)}.
+\end{align*}
+Write $b(t) = B(1 - 3t)$, $I = [-1/2, 5/6]$, and $J = [-1/3, 2/3]$. Following Gu \cite{gu2026}, a state is $(x, t, \sigma, h)$ with $0 \le t \le T$, $\sigma \in \{1, -2\}$, $x \in I$ and $|h| \le \kappa$ when $t = 0$, and $x \in J$, $h = 0$ when $t > 0$. Setting $z = x + \sigma t$, $q_{\mathrm{shift}} = -g\sigma t/2$, $u = \frac{b(t)-g}{2}x$, and $p = \max(h/2, \min(u - 1/4, (T - gx)/2))$, the recursive torus sets $K_d(x, t, \sigma, h) \subset \mathbb{T}^d$ start with $K_1 = (1/6, 1/2)$ and for $d > 1$ admit $(w \bmod 1, X)$ whenever the real representative $w \in q_{\mathrm{shift}} + [-0.01, 0.99)$ has $y = w - q_{\mathrm{shift}} \in (p, \min(3/4 + p, 1/2 + u)) \setminus \{1/2 + p\}$ and $X' \in K_{d-1}(x', t', \sigma', h')$, with $t' = \max(0, \min(T, bx - 1/2))$, $h' = -\kappa \sigma' x$ if $t' = 0$ else $0$, and
+\begin{itemize}
+  \item Low branch ($y < 1/2 + p$): $X' = X$, $\sigma' = 1$, $x' = gx + 2y - 1/3 - t'$,
+  \item High branch ($y > 1/2 + p$): $X' = \tau - 2X$, $\sigma' = -2$, $x' = -2gx + 8/3 - 4y + 2t'$.
+\end{itemize}
+
+\begin{lemma}[Carry Exclusion and Height Gap, Kernel-Verified in Lean~4.35.0]\label{lem:carry}
+The following hold unconditionally for all parameter tuples satisfying the geometry bounds in Section~\ref{sec:cert}:
+\begin{enumerate}
+  \item \textbf{Surplus Identity} (\texttt{t1\_lemma1\_surplus}): $2az - (2q_{\mathrm{shift}} + 2u) = Bt(\sigma + 3x)$. Consequently, in Case~1 ($t_1=t_2=t_3=t$, $\sum\sigma_i = \sum x_i = 0$) both $\sum q_{\mathrm{shift},i} = 0$ and $\sum(q_{\mathrm{shift},i} + u_i) = 0$; in Case~2 ($\sigma_i t_i = t_i$, $x_i \ge -1/3$), termwise $az_i \ge q_{\mathrm{shift},i} + u_i$.
+  \item \textbf{No-High-Branch Exclusion \& Child Invariants} (\texttt{t2\_lemma1\_no\_high\_branch}, \texttt{t3\_lemma1\_children}): If three states satisfy $\sum z_i = 0$, $\sum h_i \ge 0$, $\sum q_{\mathrm{shift},i} \ge 0$, and $\sum(q_{\mathrm{shift},i} + u_i) \le 0$, then $0 < \sum w_i < 3/2$; hence $\sum w_i \equiv 1/2 \pmod 1$ forces $\sum w_i = 1/2$, $\sum y_i \le 1/2$, all three points take the low branch, $\sum z'_i = 0$, and $\sum h'_i \ge 0$ (even when some $t'_i > 0$ zeroes $h'_i$, because $t'_i > 0 \Rightarrow x_i > 0 \Rightarrow 0 \ge -\kappa x_i$).
+  \item \textbf{Midpoint Carry Reduction} (\texttt{t4\_lemma2\_midpoint\_carry}): Three points of the same $K_d(x, t, \sigma, h)$ cannot satisfy $w_X + w_Z = 2w_Y - 1$, because $y_X, y_Z > p$ and $y_Y < 3/4 + p$ force $y_Y > 1/2 + p$ and $y_X, y_Z < 1/2 + p$, yielding children with equal $t'$ and $\sum z'_i = \sum \sigma'_i = \sum h'_i = 0$, excluded by~(2).
+  \item \textbf{Height-Gap Positivity} (\texttt{t5\_lemma3\_height\_gap}): On the remaining carry $w_X + w_Z - 2w_Y = 1$, $2(w_X^2 + w_Z^2 - 2w_Y^2) = (w_X - w_Z)^2 + 4w_Y + 1 > 0$ whenever $w_Y > -1/4$, which drives the Behrend height transfer to integer intervals $\{1,\dots,N\}$ yielding $C_{4c} \le \sqrt{8\log_2(1/\lambda)}$ identically to \cite[Sections~6--7]{gu2026}.
+\end{enumerate}
+\end{lemma}
+
+\section{Four Analytic Refinements of the Volume Operator}\label{sec:cert}
+
+Let $\mathcal{L}$ be the positive linear volume operator of \cite[eq.~(4)]{gu2026} with $V_1 = 1/3$ and $V_{d+1} = \mathcal{L}V_d$. To prove $\mathcal{L}f \ge \lambda f$ with minimal second-order slack at $\kappa = 67/10{,}000$, we replace Gu's constant ansatz \cite[eq.~(7)]{gu2026} by the affine-slope, linear-proxy ansatz
+\begin{equation}\label{eq:fh}
+  f_h(x) = W(x) - \mathbf{1}_{x \le r}\!\left(h S(x) + (\gamma_0 + \gamma_1 x) h^2 + \varepsilon_m \kappa |xh|\right) - c_\chi \chi(x, h),
+\end{equation}
+where $p_1 = \alpha_0 - \alpha_1/3$, $p_2 = \alpha_1 g$,
+\[
+  S(s) := \frac{W(gs - 1/3) + \kappa s(p_1 + p_2 s)}{2\lambda},
+  \qquad
+  \gamma_0 := \frac{b_0 + b_1(\kappa - 1/3)}{4\lambda},
+  \qquad
+  \gamma_1 := \frac{b_1 g}{4\lambda},
+\]
+with exact rational constants $b_0 = 13/10$, $b_1 = 43/50$, $\alpha_0 = 26{,}764/100{,}000$, $\alpha_1 = -15{,}179/100{,}000$, $\varepsilon_m = 1/500$, and $c_\chi = 9/40$.
+
+\begin{proposition}[Sharpened One-Dimensional Reduction]\label{prop:reduction}
+Let $A_{\mathrm{lo}} = gr - 1/3 - \kappa$ and $A_{\mathrm{hi}} = -g/2 - 1/3 + \kappa$. Suppose the continuous piecewise-linear witness $W$ on $I$ (and $H$ on $[0, T]$ with $H(T)=1$ and $W(x) = H(\min(T, Bx - 1/2))$ for $Bx \ge 1/2$) satisfies:
+\begin{enumerate}
+  \item $3/20 \le W \le 1$, $\mathrm{Lip}(W) \le 108/100$, $W|_{[1/4, 5/6]} \ge 4/5$, $W|_{[A_{\mathrm{lo}}, A_{\mathrm{hi}}]} \le 42/100$, $H' \le 1/16$, and $S(r) < 1/4$;
+  \item \textbf{Affine slope envelope:} $W'(s) \le b_0 + b_1 s$ on every grid cell intersecting $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$;
+  \item \textbf{Continuum linear $S$-proxy:} $\sup_{s \in [A_{\mathrm{lo}}, A_{\mathrm{hi}}]} |S(s) - (\alpha_0 + \alpha_1 s)| \le \rho_S$ with
+  \[
+    \frac{\rho_S + \frac{1}{2}|\alpha_1|\kappa + \frac{1}{2}(\gamma_0 - \gamma_1/2)\kappa + \frac{1}{2}\varepsilon_m\kappa}{2\lambda} \le \varepsilon_m;
+  \]
+  \item \textbf{Local $\chi$-bound:} on $[A_{\chi,\mathrm{lo}}, A_{\chi,\mathrm{hi}}]$ covering all $A_h$ where $\chi(x,h) > 0$, $(W(s) + \kappa x_{\chi,\mathrm{hi}} S_{\chi,\max})/(2\lambda) \le c_\chi$.
+\end{enumerate}
+Then for all $Bx \le 1/2$ and $|h| \le \kappa$, $\mathcal{R}_B f(x, h) - \mathcal{R}_B f(x, 0) \ge \lambda (f_h(x) - W(x))$, and for all $bx \le 1/2$, $\mathcal{R}_b f(x, 0) \ge R_b^* W(x) := R_b W(x) + \Delta_b(x)$, where
+\[
+  \Delta_b(x) = \frac{\kappa x}{2} J_b(x) - \kappa^2\!\left(x^2 K_b^{\mathrm{aff}}(x) + m_{\mathrm{mix}} |x|\right),
+\]
+with $F(s) = \frac{1}{2\lambda}\!\left(\frac{P(gs_0 - 1/3) - P(-1/3)}{g} + \kappa\!\left(\frac{p_1}{2}s_0^2 + \frac{p_2}{3}s_0^3\right)\right)$ ($s_0 = \min(s, r)$),
+\[
+  K_b^{\mathrm{aff}}(x) = \frac{1}{2}\int_A^r (\gamma_0 + \gamma_1 s)\,ds + \int_{\min(r, E)}^r (\gamma_0 + \gamma_1 s)\,ds + \chi_{\pm}(x),
+\]
+$\chi_-(x) = 4{,}153/100{,}000 \ge \frac{c_\chi}{4(B-g)}$ ($x \le 0$), $\chi_+(x) = 12{,}457/100{,}000 \ge \frac{3c_\chi}{4(B-g)}$ ($x > 0$), and $m_{\mathrm{mix}} = 317/1{,}000{,}000 \ge \varepsilon_m(\frac{13}{144} + \frac{r^2}{2})$.
+\end{proposition}
+
+\begin{proof}
+For $x \le r$ and any $h \in [-\kappa, \kappa]$, every $s$ between $A = gx - 1/3$ and $A + h$ satisfies $s \le A + \kappa$, so $b_1 > 0$ and hypothesis~(2) yield $W'(s) \le b_0 + b_1(A + \kappa) = 4\lambda(\gamma_0 + \gamma_1 x)$ for both $h > 0$ and $h < 0$, whence $\frac{1}{2\lambda}\int_A^{A+h}(W(s)-W(A))\,ds \le (\gamma_0 + \gamma_1 x)h^2$. On $[A, A+h]$, $f_{-\kappa x}(s) = W(s) + \kappa x S(s) - (\gamma_0 + \gamma_1 s)(\kappa x)^2 - \varepsilon_m \kappa^2 |xs|$ (as $\chi(s, -\kappa x) = 0$). Writing $S(s) = \alpha_0 + \alpha_1 A + \alpha_1(s - A) + (S(s) - \alpha_0 - \alpha_1 s)$ and integrating over $[A, A+h]$ gives error bounded by $\frac{1}{2\lambda}\kappa|xh|(\rho_S + \frac{1}{2}|\alpha_1|\kappa + \frac{1}{2}(\gamma_0 - \gamma_1/2)\kappa + \frac{1}{2}\varepsilon_m\kappa) \le \varepsilon_m \kappa |xh|$ by hypothesis~(3). Replacing $A + h$ by $A_h$ adds at most $c_\chi \chi(x, h)$ by hypothesis~(4). Substituting \eqref{eq:fh} into $\mathcal{R}_b f(x, 0)$ yields $\Delta_b(x)$ directly: for $x \le 0$ the high branch is empty ($E = D$), so only the low branch contributes to the $\chi$-triangle area $\frac{1}{2} c_\chi \frac{(\kappa x)^2}{2(B-g)} \le \chi_- \kappa^2 x^2$; for $x > 0$ both branches contribute at most $(\frac{1}{2} + \frac{4}{4}) c_\chi \frac{(\kappa x)^2}{2(B-g)} \le \chi_+ \kappa^2 x^2$. The mixed integral is bounded by $\varepsilon_m \kappa^2 |x| (\frac{1}{2}\int_{-1/2}^r |s|\,ds + \frac{1}{2}\int_{-1/3}^r |s|\,ds) = \varepsilon_m(\frac{13}{144} + \frac{r^2}{2})\kappa^2|x| \le m_{\mathrm{mix}}\kappa^2|x|$. Note that $x^2 \chi_{\pm}(x)$ is $C^1$ across $x = 0$, so $(R_B^* W)'$ has no jump at $x = 0$.
+\end{proof}
+
+\section{Machine-Checked Verification and Epistemic Boundaries}
+
+All finite rational checks are executed by the standalone standard-library script \texttt{verify.py} (zero floating-point arithmetic, 21.5\,s runtime) with $\Lambda = 580{,}518{,}355/10^9$ ($\Lambda - \lambda = 1.1 \times 10^{-8}$):
+\begin{itemize}
+  \item All $45{,}279$ ordinary grid nodes satisfy $R_B^* W(x_i) \ge \Lambda W(x_i)$, and the chord allowance $\frac{4.75}{8n^2} + \frac{1}{4000\cdot 4n} \approx 1.517 \times 10^{-9} \le \frac{3}{20}(\Lambda - \lambda) = 1.650 \times 10^{-9}$ extends this to all real $Bx \le 1/2$.
+  \item Every grid cell intersecting $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ satisfies the affine slope bound $W'(s) \le \frac{13}{10} + \frac{43}{50} s$ (checked at left endpoints since $b_1 > 0$).
+  \item The linear proxy $|S(s) - (\alpha_0 + \alpha_1 s)|$ is verified across all $1{,}340$ exact piecewise-linear breakpoints of $W(gs - 1/3)$ in $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ plus exact quadratic sag $|\kappa p_2|/(8\lambda(|g|n)^2) < 10^{-11}$ (yielding $\rho_S \le 3.475 \times 10^{-5}$ and $\varepsilon_{\mathrm{needed}} \approx 0.001831 < 1/500$).
+  \item All $21$ mark knots $t_j = jT/20$ satisfy $\widehat{G}(t_j) \ge \lambda H(t_j)$, with $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}346{,}587$, and second-derivative concavity $\frac{d^2}{dt^2}\{b(t)[\widehat{G}(t) - \lambda H(t)]\} < 0$ extends this to all $t \in [0, T]$.
+  \item All $3/3$ adversarial negative controls (\texttt{--controls}: unreachable $\lambda + 10^{-7}$, witness node tamper $+10^{13}$, tightened slope $b_0 - 1/100$) are rejected cleanly.
+\end{itemize}
+
+In addition, the standalone zero-Mathlib Lean~4.35.0 library (\texttt{lean/}) proves all 7 Palomar contract theorems (\texttt{Solution.t1\_lemma1\_surplus} through \texttt{Solution.t7\_geometry\_and\_concavity}), using strictly constructive axioms \texttt{[propext, Quot.sound]} (zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, verified by both \texttt{lake build} and \texttt{leanchecker --fresh Solution}).
+
+\begin{remark}[Honest Verification Boundary]
+The Lean~4.35.0 kernel checks all algebraic carry-exclusion and height-gap identities (Lemmas~1--3), all 17 rational geometry/chord/concavity inequalities, and the exact 10-term Taylor logarithm conversion certifying $C_{4c} < 2.505332615$ and $C_{\mathrm{nat}} < 2.085826309$. The $45{,}279$-node exact rational witness iteration, continuum breakpoint checks, and $21$-knot mark integrals are verified in zero-float Python \texttt{Fraction} arithmetic (\texttt{verify.py}). Full formalization of the torus Haar-measure integral transfer and the $49{,}152$-node rational witness inside Lean remains future work, and Erd\H{o}s Problem~\#142 remains open.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{behrend1946} F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+\bibitem{elkin2011} M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+\bibitem{greenwolf2010} B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, in Additive Number Theory, Springer (2010), 141--144.
+\bibitem{lewis2026} Z.~J.~Lewis, \emph{Signed-displacement torus tower for Behrend's constant}, \texttt{teorth/optimizationproblems} (2026).
+\bibitem{donahue2026multitier} A.~S.~Donahue, \emph{Multi-tier signed-displacement torus towers for $r_3(N)$}, Zenodo DOI \texttt{10.5281/zenodo.25226958} (2026).
+\bibitem{gu2026} A.~Gu, \emph{Three-term progression-free sets keeping the state of the previous row}, \texttt{teorth/optimizationproblems} PR~\#840 (merged December 15, 2026).
+\bibitem{tao4c} T.~Tao et al., \emph{Optimization Problems: Entry 4c (Behrend constant)}, \url{https://teorth.github.io/optimizationproblems/constants/4c.html}.
+\end{thebibliography}
+
+\end{document}

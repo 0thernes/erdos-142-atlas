@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorems": [
+    { "challenge": "Challenge.T1_Lemma1SurplusStmt", "solution": "Solution.t1_lemma1_surplus" },
+    { "challenge": "Challenge.T2_Lemma1NoHighBranchStmt", "solution": "Solution.t2_lemma1_no_high_branch" },
+    { "challenge": "Challenge.T3_Lemma1ChildrenStmt", "solution": "Solution.t3_lemma1_children" },
+    { "challenge": "Challenge.T4_Lemma2MidpointCarryStmt", "solution": "Solution.t4_lemma2_midpoint_carry" },
+    { "challenge": "Challenge.T5_Lemma3HeightGapStmt", "solution": "Solution.t5_lemma3_height_gap" },
+    { "challenge": "Challenge.T6_WorldRecordConversionStmt", "solution": "Solution.t6_world_record_conversion" },
+    { "challenge": "Challenge.T7_GeometryAndConcavityStmt", "solution": "Solution.t7_geometry_and_concavity" }
+  ]
+}

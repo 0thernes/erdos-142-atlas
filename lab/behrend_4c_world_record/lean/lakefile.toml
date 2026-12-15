@@ -1,0 +1,16 @@
+name = "behrend_4c_world_record"
+version = "1.0.0"
+defaultTargets = ["Behrend4cRecord", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Behrend4cRecord"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,45 @@
+# Appendix V — December 14–15, 2026 World-Record Breakthroughs & Frontier Closures
+
+**Author:** Alexander Stephen Donahue (`0_0@0thernes.art`, ORCID `0009-0006-8168-9648`, Independent Researcher, Spokane, Washington, USA)  
+**Date:** December 15, 2026  
+**Scope:** Summary of verified December 14–15, 2026 records integrated into `erdos-142-atlas`, including the new Behrend `4c` world record surpassing Alex Gu's PR `#840` (`2.505333822*`) and the universal infinite-family odd-cycle Shannon-capacity theorem with four 15-decimal machine-checked records (`C_25, C_41, C_57, C_73`). Erdős Problem #142 remains **OPEN**.
+
+---
+
+## V.1 Behrend Constant `4c` World Record: $C_{4c} < 2.505332615$ (`lab/behrend_4c_world_record/`)
+
+Building on the one-row-memory torus tower framework of Gu (`teorth/optimizationproblems` PR `#840`, merged December 15, 2026, $\lambda = 14{,}512{,}951/25{,}000{,}000 = 0.58051804$, $C_{4c} < 2.505333822^*$ via unformalized Python), we certify the strictly sharper bound:
+- **Growth rate:** $\lambda = 72{,}564{,}793 / 125{,}000{,}000 = 0.580518344$ ($\Delta\lambda = +3.04 \times 10^{-7}$ over `[Gu2026]`),
+- **Tao Entry `4c`:** $C_{4c} \le \sqrt{8 \log_2(125{,}000{,}000 / 72{,}564{,}793)} < \mathbf{2.505332615}$ ($\Delta C_{4c} = -1.207 \times 10^{-6}$, crossing `2.505333`),
+- **Natural-log constant:** $C_{\mathrm{nat}} < \mathbf{2.085826309}$.
+
+Four analytic tightenings drive the improvement: (1) joint parameter optimization ($n = 49{,}152$, $j_0 = 18{,}116$, $j_1 = 20{,}702$, $q = 440$, $\kappa = 67/10{,}000$), (2) an exact grid-cell affine slope envelope $W'(s) \le \frac{13}{10} + \frac{43}{50}s$ on $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ replacing the coarse global Lipschitz constant $1/2$ by $(\gamma_0 + \gamma_1 x)h^2$, (3) an exact continuum linear sensitivity proxy $S(s) \approx \frac{26764}{100000} - \frac{15179}{100000}s$ verified across all $1{,}340$ piecewise-linear breakpoints of $W(gs - 1/3)$ plus quadratic sag $< 10^{-11}$ (reducing $\varepsilon_m$ $25\times$ from $1/20$ to $1/500$), and (4) split one-sided $\chi$-triangle loss across $x \le 0$ and $x > 0$ with local bound $9/40$.
+
+- **Zero-Mathlib Lean 4.35.0 (`lab/behrend_4c_world_record/lean/`):** All 7 Palomar contract theorems (`Solution.t1_lemma1_surplus` through `Solution.t7_geometry_and_concavity`) cover Lemmas 1–3, all 17 geometry/concavity/chord inequalities, and the exact 10-term `atanh` Taylor log conversion, using strictly constructive axioms `[propext, Quot.sound]` (zero `sorry`, zero `native_decide`, zero `Classical.choice`, `leanchecker --fresh Solution` PASS).
+- **Exact Zero-Float Python Certificate (`lab/behrend_4c_world_record/verify.py --controls`):** Certifies all $45{,}279$ ordinary fixed-point nodes, continuum slope/proxy bounds, and all $21$ mark knots ($\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}346{,}587$) in 23.08s with 3/3 adversarial negative controls rejected.
+- **Manuscript:** `lab/behrend_4c_world_record/dist/Donahue_2026_behrend_4c_world_record.pdf` (`SHA-256: 839e60fada4bc59c97182baded2ac97c08eb1bccb44a29d0cbf08397fae79e26`).
+
+---
+
+## V.2 Infinite-Family Odd-Cycle Shannon-Capacity Beat ($C_{16j+9}$, $j \ge 1$) & Four World Records (`lab/odd_cycle_infinite_family/`)
+
+Extending the Wolfram MathWorld–cited `zero-error-torus-frontier` lineage (`0TH-2026-016`), we prove five theorems end-to-end inside standalone zero-Mathlib Lean 4.35.0 (`[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`, `leanchecker --fresh Solution` PASS):
+
+1. **Universal All-$j \ge 1$ Infinite Family (`Solution.t1_infinite_family_cgr_beat`):** For every integer $j \ge 1$, with $k = 2j + 1$, $n = 8k + 1 = 16j + 9$, $M_k = 4k^2 + j = (n^2 - n - 8)/16$, and $m = M_k - 2$,
+   $$\alpha\!\left(C_{16j+9}^{\boxtimes 16}\right) \ge \bigl(M_k^4 + 6m^2 + 8m + 6\bigr)\, n^8 = \bigl(M_k^4 + 6M_k^2 - 16M_k + 14\bigr)\, n^8 > (M_k n^2)^4,$$
+   strictly improving Codenotti–Gerace–Resta (2003) Theorem 1 across infinitely many odd cycles $C_{25}, C_{41}, C_{57}, C_{73}, C_{89}, \dots$.
+2. **$C_{25}$ New World Record (`Solution.t2_c25_new_world_record`, $p = 144$, `T3c -> T3c -> C4b`):** $\Theta(C_{25}) \ge \mathbf{12.344900235675682}$ (strictly improves our November 2026 MathWorld-cited bound `12.344196091426841` by `+0.000704`).
+3. **$C_{41}$ World Record (`Solution.t3_c41_world_record`, $p = 432$, `T3c^3 -> C4b`):** $\Theta(C_{41}) \ge \mathbf{20.356925009821411}$ (`+0.007977` over CGR 2003 Table 1).
+4. **$C_{57}$ World Record (`Solution.t4_c57_world_record`, $p = 1296$, `T3c -> T3e -> T3c^2 -> C4b`):** $\Theta(C_{57}) \ge \mathbf{28.362024696562072}$ (`+0.005651` over CGR 2003 Table 1).
+5. **$C_{73}$ World Record (`Solution.t5_c73_world_record`, $p = 1296$, `T3e^2 -> T3c^2 -> C4b`):** $\Theta(C_{73}) \ge \mathbf{36.364873243254030}$ (`+0.004370` over CGR 2003 Theorem 1).
+
+Exact last-digit tightness and 2/2 negative controls pass in `lab/odd_cycle_infinite_family/verify.py --controls`. Manuscript: `lab/odd_cycle_infinite_family/dist/Donahue_2026_odd_cycle_infinite_family.pdf` (`SHA-256: 2d08d3ab13685e567deda09e085ac975a9b6502e1c01f2e546ea65f71ef7d41d`).
+
+---
+
+## V.3 Summary of Full December 14–15, 2026 Frontier Suite
+
+In addition to Sections V.1–V.2 above, the December 14–15 expansion recorded in `FINDINGS.tsv` (`CAPSET27`, `AG3Q27F`, `B4CGU27`, `MBAND27F`, `DEC15EX`, `B4CW27`, `SHANN27`) and `BOUND_ZOO.csv` includes:
+- **Cap-set growth constant (`4a`, `lab/capset_world_record/`, `teorth` PR `#857`):** $C_4 > 2.2297163214$ (1D fully inside zero-Mathlib Lean 4.36.0) and $C_4 > 2.2297163382$ (exact 2D inclusion-exclusion + Lean Perron), reclaiming #1 over Alex Gu's `2.229710563*`.
+- **$\mathrm{AG}(3,q)$ & $\mathrm{AG}(3,5)$ (`lab/ag3q_farkas_records/`, `lab/omni_ag35_concrete_drat_71/`, `lab/h5_five/`):** Unconditional all-$q$ $+43.86\%$ asymptotic upper bound ($\alpha^* = 0.595901\dots$) with first-principles Jamison–Brouwer–Schrijver in Lean 4.35.0, 9 finite Lean records ($q = 5\dots 25$), 2,759/2,759 `drat-trim`-verified $r_5(\mathbb{F}_5^3) \le 71$, pure-kernel `OrbitCover5`, and 3-implementation C++/Rust $r_5(\mathbb{F}_5^3) = 70$.
+- **All-order Lasserre, Sherali–Adams, Higher-$k$, Subquarter #160, Torus Reducibility, Non-Abelian & High-Strangeness Closures:** Unconditional all-order Lasserre barrier (`lab/omni_unconditional_lasserre/`), 11-integer $SA_3$ $50/131 > 8/21$ (`lab/sa3_refutes_8_over_21/`), $SA_4(H_3) \le 0.354668$ & $SA_3(H_4) \le 49{,}818{,}634/91{,}617{,}835$, $v_3 \le 74/243$ & $v_4 \le 20/81$ + zero-Mathlib Ellenberg–Gijswijt (`lab/slice_rank_torus_decay/`, `lab/torus_cap_bridge/`), end-to-end $k = 5..8$ Lean asymptotic bounds (`lab/multiband_lifts/`) and direct $k=4$ signed-circle (`lab/four_ap_signed_circle/`), Erdős #160 $s < 1/4$ & $[3,16]$ ghost collapse (`lab/subquarter_bridges/`), all-$\beta$ planar notch (`lab/planar_notch_obstruction/`, `lab/planar_notch_blowup/`), step-3 nilpotent $UT_4(\mathbb{F}_2) = 34$ (`lab/ut4_f2_nonabelian/`), Post-Szekeres echo $260+2$ (`lab/post_szekeres_echo/`), Klein-bottle immunity, Rényi-2 splitting, $1/3$ uniform prefix, and sharp $104/89$ doubling, all under zero unauthorized `sorry`/`partial_def` (`SORRY_ALLOWLIST.json`).

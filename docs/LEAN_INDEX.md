@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1154 |
-| Lake projects | 35 |
+| `.lean` files indexed | 1170 |
+| Lake projects | 37 |
 | Files in no Lake project | 472 |
-| `theorem` + `lemma` declarations | 20939 |
+| `theorem` + `lemma` declarations | 21208 |
 | Files with at least one real `sorry` | 9 |
 | Real `sorry` occurrences | 72 |
 | Files importing Mathlib | 169 |
@@ -42,10 +42,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
+| `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | no | 7 | 31 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | no | 4 | 185 | 0 |
 | `lab/mor_q71_counting_bridge` | `leanprover/lean4:v4.35.0` | no | 5 | 53 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
+| `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | no | 9 | 238 | 0 |
 | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | no | 4 | 114 | 0 |
 | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | no | 4 | 72 | 0 |
 | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | no | 5 | 92 | 0 |
@@ -79,10 +81,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | _(no Lake project)_ | _(none)_ | yes | 472 | 6112 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
+- `lab/behrend_4c_world_record/lean` requires: none
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
 - `lab/joint_frontier_v3` requires: none
 - `lab/mor_q71_counting_bridge` requires: none
 - `lab/neon_spectral_sos/lean` requires: none
+- `lab/odd_cycle_infinite_family/lean` requires: none
 - `lab/omni_ag35_concrete_drat_71` requires: none
 - `lab/omni_class3_nilpotent_hardy142` requires: none
 - `lab/omni_sharp_doubling_104_89` requires: none
@@ -151,6 +155,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci/proofs/GrokThm517.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 42 | 0 | yes | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokThm55.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokU.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 78 | 0 | yes | in project dir; not a declared lake target |
+| `lab/behrend_4c_world_record/lean/Behrend4cRecord.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Behrend4cRecord) |
+| `lab/behrend_4c_world_record/lean/Behrend4cRecord/CarryExclusion.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Behrend4cRecord) |
+| `lab/behrend_4c_world_record/lean/Behrend4cRecord/CertParams.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Behrend4cRecord) |
+| `lab/behrend_4c_world_record/lean/Behrend4cRecord/RatMath.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib Behrend4cRecord) |
+| `lab/behrend_4c_world_record/lean/Challenge.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lab/behrend_4c_world_record/lean/Solution.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Solution) |
+| `lab/behrend_4c_world_record/lean/VerifyAxioms.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lab/frontier_v21_chain/palomar/Challenge.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lab/frontier_v21_chain/palomar/NonVacuity.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `lab/frontier_v21_chain/palomar/Solution.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib Solution) |
@@ -186,6 +197,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/neon_spectral_sos/lean/NeonSpectralSos/PositionalGamesProofs.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 18 | 0 | no | lake target (lean_lib NeonSpectralSos) |
 | `lab/neon_spectral_sos/lean/Solution.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Solution) |
 | `lab/neon_spectral_sos/lean/VerifyAxioms.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lab/odd_cycle_infinite_family/lean/Challenge.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lab/odd_cycle_infinite_family/lean/InfiniteFamily.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib InfiniteFamily) |
+| `lab/odd_cycle_infinite_family/lean/Solution.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Solution) |
+| `lab/odd_cycle_infinite_family/lean/VerifyAxioms.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lab/odd_cycle_infinite_family/lean/ZeroErrorFrontier.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib ZeroErrorFrontier) |
+| `lab/odd_cycle_infinite_family/lean/ZeroErrorFrontier/CosetQuotient.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 38 | 0 | no | lake target (lean_lib ZeroErrorFrontier) |
+| `lab/odd_cycle_infinite_family/lean/ZeroErrorFrontier/GraphCore.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib ZeroErrorFrontier) |
+| `lab/odd_cycle_infinite_family/lean/ZeroErrorFrontier/SeparationCalculus.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 44 | 0 | no | lake target (lean_lib ZeroErrorFrontier) |
+| `lab/odd_cycle_infinite_family/lean/ZeroErrorFrontier/WorldRecords.lean` | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | 90 | 0 | no | lake target (lean_lib ZeroErrorFrontier) |
 | `lab/omni_ag35_concrete_drat_71/ConcreteAG35.lean` | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib ConcreteAG35) |
 | `lab/omni_ag35_concrete_drat_71/ConcreteAG35/Affine2D.lean` | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib ConcreteAG35) |
 | `lab/omni_ag35_concrete_drat_71/ConcreteAG35/Affine3D.lean` | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | 77 | 0 | no | lake target (lean_lib ConcreteAG35) |
@@ -1852,6 +1872,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1154 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1170 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
