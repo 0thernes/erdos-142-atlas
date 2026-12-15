@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1184 |
-| Lake projects | 38 |
-| Files in no Lake project | 472 |
-| `theorem` + `lemma` declarations | 21415 |
+| `.lean` files indexed | 1186 |
+| Lake projects | 39 |
+| Files in no Lake project | 471 |
+| `theorem` + `lemma` declarations | 21452 |
 | Files with at least one real `sorry` | 9 |
 | Real `sorry` occurrences | 72 |
 | Files importing Mathlib | 174 |
@@ -56,6 +56,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | yes | 8 | 155 | 0 |
 | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | yes | 13 | 66 | 4 |
 | `lab/post_szekeres_echo` | `leanprover/lean4:v4.35.0` | no | 2 | 47 | 0 |
+| `lab/remark67` | `leanprover/lean4:v4.37.0-rc1` | yes | 3 | 28 | 0 |
 | `lab/sa3_refutes_8_over_21` | `leanprover/lean4:v4.35.0` | no | 5 | 20 | 0 |
 | `lab/slice_rank_torus_decay` | `leanprover/lean4:v4.35.0` | no | 2 | 84 | 0 |
 | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | no | 6 | 117 | 0 |
@@ -79,7 +80,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 472 | 6112 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 471 | 6121 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_world_record/lean` requires: none
@@ -96,6 +97,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 - `lab/omni_unconditional_lasserre` requires: mathlib
 - `lab/planar_notch_obstruction` requires: mathlib
 - `lab/post_szekeres_echo` requires: none
+- `lab/remark67` requires: mathlib
 - `lab/sa3_refutes_8_over_21` requires: none
 - `lab/slice_rank_torus_decay` requires: none
 - `lab/torus_cap_bridge/lean` requires: none
@@ -263,6 +265,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/planar_notch_obstruction/VerifyAxioms.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
 | `lab/post_szekeres_echo/PostSzekeresEcho.lean` | `lab/post_szekeres_echo` | `leanprover/lean4:v4.35.0` | 47 | 0 | no | lake target (lean_lib PostSzekeresEcho) |
 | `lab/post_szekeres_echo/VerifyAxioms.lean` | `lab/post_szekeres_echo` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
+| `lab/remark67/FourSite.lean` | `lab/remark67` | `leanprover/lean4:v4.37.0-rc1` | 9 | 0 | yes | lake target (lean_lib FourSite) |
+| `lab/remark67/Hinge.lean` | `lab/remark67` | `leanprover/lean4:v4.37.0-rc1` | 8 | 0 | yes | lake target (lean_lib Hinge) |
+| `lab/remark67/Seam.lean` | `lab/remark67` | `leanprover/lean4:v4.37.0-rc1` | 11 | 0 | yes | lake target (lean_lib Seam) |
 | `lab/sa3_refutes_8_over_21/Challenge.lean` | `lab/sa3_refutes_8_over_21` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lab/sa3_refutes_8_over_21/NonVacuity.lean` | `lab/sa3_refutes_8_over_21` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib NonVacuity) |
 | `lab/sa3_refutes_8_over_21/SA3Refutes8Over21.lean` | `lab/sa3_refutes_8_over_21` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib SA3Refutes8Over21) |
@@ -1096,6 +1101,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/p11_staircase/lean/Energy.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/p11_staircase/lean/Four.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/p11_staircase/lean/Lift.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/p11_staircase/lean/StaircaseTableBounds.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/p11_staircase/lean/Transfer.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/p9/AlmostPeriod.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/p9/Scale.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
@@ -1162,13 +1168,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/profile_supplement/Frequency.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/profile_supplement/Future.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
 | `lab/profile_supplement/Representation.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
-| `lab/remark67/FourSite.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
-| `lab/remark67/Hinge.lean` | _(none)_ | _(none)_ | 8 | 0 | yes | not in any Lake project |
-| `lab/remark67/Seam.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
 | `lab/renyi2_entanglement_groups/Renyi2EntanglementGroups.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project |
 | `lab/sa2_sparse_steps/Grid.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project |
 | `lab/sa2_sparse_steps/Rate.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
 | `lab/sa2_step_budget/StepBudget.lean` | _(none)_ | _(none)_ | 188 | 0 | no | not in any Lake project |
+| `lab/sa3-angle14/AffineReductionSoundness.lean` | _(none)_ | _(none)_ | 28 | 0 | no | not in any Lake project |
 | `lab/sa3-angle14/Angle14.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/sa3-angle14/SubadditiveLimit.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/saturation_powers/Branch.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
@@ -1398,7 +1402,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-472 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+471 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1662,6 +1666,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/p11_staircase/lean/Energy.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p11_staircase/lean/Four.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p11_staircase/lean/Lift.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/p11_staircase/lean/StaircaseTableBounds.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p11_staircase/lean/Transfer.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p9/AlmostPeriod.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p9/Scale.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
@@ -1728,13 +1733,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/profile_supplement/Frequency.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/profile_supplement/Future.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
 | `lab/profile_supplement/Representation.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
-| `lab/remark67/FourSite.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/remark67/Hinge.lean` | 8 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/remark67/Seam.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/renyi2_entanglement_groups/Renyi2EntanglementGroups.lean` | 29 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa2_sparse_steps/Grid.lean` | 29 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa2_sparse_steps/Rate.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa2_step_budget/StepBudget.lean` | 188 | 0 | no | _not referenced by a CI driver_ |
+| `lab/sa3-angle14/AffineReductionSoundness.lean` | 28 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa3-angle14/Angle14.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa3-angle14/SubadditiveLimit.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/saturation_powers/Branch.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
@@ -1888,6 +1891,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1184 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1186 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
