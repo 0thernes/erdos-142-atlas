@@ -165,6 +165,10 @@ lab/uniform_doubling_k/UniformDoublingK/Core.lean	lab/uniform_doubling_k	leanpro
 lab/uniform_doubling_k/UniformDoublingK/Defs.lean	lab/uniform_doubling_k	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/uniform_doubling_k/UniformDoublingK/DualCerts.lean	lab/uniform_doubling_k	leanprover/lean4:v4.35.0	no	26	0	0	no	yes
 lab/uniform_doubling_k/VerifyAxioms.lean	lab/uniform_doubling_k	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/uniform_prefix_k3_wall/Challenge.lean	lab/uniform_prefix_k3_wall	leanprover/lean4:v4.35.0	no	7	7	0	no	yes
+lab/uniform_prefix_k3_wall/Solution.lean	lab/uniform_prefix_k3_wall	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
+lab/uniform_prefix_k3_wall/UniformPrefixK3Wall.lean	lab/uniform_prefix_k3_wall	leanprover/lean4:v4.35.0	no	10	0	0	no	yes
+lab/uniform_prefix_k3_wall/VerifyAxioms.lean	lab/uniform_prefix_k3_wall	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/atlas_review_20261130/CutoffDensity.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lab/cutoff22-23-55/Cutoff22Replay.lean	lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/cutoff22-future/BlockInduction.lean	lean	leanprover/lean4:v4.35.0	no	2	0	0	no	yes

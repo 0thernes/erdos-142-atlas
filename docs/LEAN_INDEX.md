@@ -24,12 +24,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1186 |
-| Lake projects | 39 |
+| `.lean` files indexed | 1190 |
+| Lake projects | 40 |
 | Files in no Lake project | 471 |
-| `theorem` + `lemma` declarations | 21452 |
-| Files with at least one real `sorry` | 9 |
-| Real `sorry` occurrences | 72 |
+| `theorem` + `lemma` declarations | 21477 |
+| Files with at least one real `sorry` | 10 |
+| Real `sorry` occurrences | 79 |
 | Files importing Mathlib | 174 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
@@ -61,6 +61,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/slice_rank_torus_decay` | `leanprover/lean4:v4.35.0` | no | 2 | 84 | 0 |
 | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | no | 6 | 117 | 0 |
 | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | no | 11 | 83 | 6 |
+| `lab/uniform_prefix_k3_wall` | `leanprover/lean4:v4.35.0` | no | 4 | 25 | 7 |
 | `lean` | `leanprover/lean4:v4.35.0` | no | 446 | 10932 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
 | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
@@ -102,6 +103,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 - `lab/slice_rank_torus_decay` requires: none
 - `lab/torus_cap_bridge/lean` requires: none
 - `lab/uniform_doubling_k` requires: none
+- `lab/uniform_prefix_k3_wall` requires: none
 - `lean` requires: none
 - `lean/palomar_ag26_universal` requires: none
 - `lean/palomar_ag27_spectral_sos` requires: none
@@ -292,6 +294,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_doubling_k/UniformDoublingK/Defs.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib UniformDoublingK) |
 | `lab/uniform_doubling_k/UniformDoublingK/DualCerts.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 26 | 0 | no | lake target (lean_lib UniformDoublingK) |
 | `lab/uniform_doubling_k/VerifyAxioms.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | `lab/uniform_prefix_k3_wall` | `leanprover/lean4:v4.35.0` | 7 | 7 | no | lake target (lean_lib Challenge) |
+| `lab/uniform_prefix_k3_wall/Solution.lean` | `lab/uniform_prefix_k3_wall` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Solution) |
+| `lab/uniform_prefix_k3_wall/UniformPrefixK3Wall.lean` | `lab/uniform_prefix_k3_wall` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib UniformPrefixK3Wall) |
+| `lab/uniform_prefix_k3_wall/VerifyAxioms.lean` | `lab/uniform_prefix_k3_wall` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lab/atlas_review_20261130/CutoffDensity.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib CutoffDensity) |
 | `lab/cutoff22-23-55/Cutoff22Replay.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe cutoff22_replay) |
 | `lab/cutoff22-future/BlockInduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib BlockInduction) |
@@ -1315,7 +1321,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Every real `sorry`
 
-72 real `sorry` occurrence(s) in 9 file(s). Every one is listed below with its line number and the declaration that encloses it.
+79 real `sorry` occurrence(s) in 10 file(s). Every one is listed below with its line number and the declaration that encloses it.
 
 | File | Line | Enclosing declaration | Recorded axiom status |
 | --- | --- | --- | --- |
@@ -1331,6 +1337,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_doubling_k/PalomarChallenge.lean` | 77 | `theorem` `UniformDoublingK.Palomar.all_k_exact_first_order_rate` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
 | `lab/uniform_doubling_k/PalomarChallenge.lean` | 85 | `theorem` `UniformDoublingK.Palomar.inf_doubling_tends_to_two` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
 | `lab/uniform_doubling_k/PalomarChallenge.lean` | 99 | `theorem` `UniformDoublingK.Palomar.small_k_sharp_all_N_bounds` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 36 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound` | _not recorded by the repository_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 40 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall` | _not recorded by the repository_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 44 | `theorem` `UniformPrefixK3Wall.Palomar.target_base3Schedule_tight` | _not recorded by the repository_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 50 | `theorem` `UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3` | _not recorded by the repository_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 54 | `theorem` `UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma` | _not recorded by the repository_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 62 | `theorem` `UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness` | _not recorded by the repository_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 69 | `theorem` `UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap` | _not recorded by the repository_ |
 | `lean/Erdos142Patched.lean` | 23 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
@@ -1891,6 +1904,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1186 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1190 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
