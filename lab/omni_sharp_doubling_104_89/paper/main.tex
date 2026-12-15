@@ -1,0 +1,364 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Sharp Uniform Doubling Barriers for Roth-Type Extremal Sequences: The 104/89 Profile, Disproof of MeshBarrier.lift, and Universal Stanley-Lift Closure},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Sharp Uniform Doubling Barriers ($104/89$)]{Sharp Uniform Doubling Barriers for Roth-Type\\
+Extremal Sequences: The $104/89$ Profile, Disproof of\\
+\texttt{MeshBarrier.lift}, and Universal Stanley-Lift Closure}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub: \href{https://github.com/0thernes}{https://github.com/0thernes}.
+AI-assisted independent research preprint. All theorems in Section~\ref{sec:formal} are
+machine-checked in zero-Mathlib Lean~4.35.0 with zero \texttt{sorry}, zero custom axioms,
+zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (strictly constructive
+footprint \texttt{[propext, Quot.sound]}). Not externally peer reviewed.}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 90C05, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Roth numbers, doubling barrier, subadditivity,
+separated gluing, Stanley product lifts, linear programming, constructive Lean 4}
+
+\begin{abstract}
+Any abstract proof of a uniform doubling bound $r_3(2N) \ge c\,r_3(N)$ using only
+monotonicity, subadditivity, separated two-block gluing $f(x)+f(y) \le f(2x+y)$ ($y \le x$),
+and Stanley product lifts $r_3(a)\,f(x) \le f((2a-1)x)$ is blocked by the infimum of
+$F(2d)/F(d)$ over all global model functions $F : \N \to \N$ obeying those axioms.
+In the Erd\H{o}s~142 Atlas, the previously formalized global model (\texttt{MeshBarrier.lean})
+achieved doubling ratio $6/5 = 1.2000$ while imposing an auxiliary universal lift axiom
+$2b \le q \Rightarrow b\,f(x) \le f(qx)$. In this paper we prove three sharp results,
+all kernel-checked in strictly constructive, zero-Mathlib Lean~4.35.0:
+\begin{enumerate}
+  \item \textbf{Disproof of \texttt{MeshBarrier.lift} for $r_3$:} Via a kernel-checked
+  branch-and-bound certificate proving $r_3(18) \le 8$, we prove that the axiom
+  $2b \le q \Rightarrow b\,r_3(N) \le r_3(qN)$ is \emph{false} for the true Roth function
+  at $(N, b, q) = (1, 9, 18)$: $2 \cdot 9 \le 18$, yet $9\,r_3(1) = 9 > 8 \ge r_3(18)$.
+  \item \textbf{Three global periodic-PWL barriers ($104/89$, $48/41$, $32/27$):}
+  We construct an explicit piecewise-linear periodic profile $F_{104/89}$ ($M=54$, $P=108$,
+  $A=208$) obeying monotonicity, subadditivity, and separated gluing for \emph{all}
+  $d > 0$ and $x, y \in \N$ with exact doubling ratio
+  \[
+    \frac{F_{104/89}(2d)}{F_{104/89}(d)} = \frac{104}{89} \approx 1.1685393,
+  \]
+  closing the gap to Donahue's single-scale LP barrier $160/137 \approx 1.1678832$ by a
+  factor of $\mathbf{49\times}$ relative to $6/5$. Alongside it we certify $F_{48/41}$
+  ($48/41 \approx 1.17073$, obeying the universal $5b \le 2q$ lift) and the compact
+  $6$-segment barrier $F_{32/27}$ ($32/27 \approx 1.18519$, obeying the universal
+  $9b \le 4q$ lift).
+  \item \textbf{Universal Stanley-lift closure for $F_{104/89}$:} Combining six exact
+  1D rational lifts for $a \in \{2,\dots,7\}$, the global cap $81b \le 26q$ on $F_{104/89}$,
+  and the exact density inequality $81\,r_3(a) \le 26(2a-1)$ for all $a \ge 8$ (derived
+  constructively from $r_3(18) \le 8$ and subadditivity), we prove that $F_{104/89}$
+  satisfies \emph{every} sharp Stanley product lift $r_3(a)\,F_{104/89}(x) \le F_{104/89}((2a-1)x)$
+  and every interval product lift $r_3(a)\,F_{104/89}(x) \le F_{104/89}(2ax)$ simultaneously
+  for all $a \ge 1$, $d > 0$, and $x \in \N$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Axiomatic Context}
+
+In the quantitative study of Roth numbers $r_3(N)$ (the maximum size of a $3$-AP-free
+subset of $\{0,\dots,N-1\}$), elementary combinatorial arguments yield three fundamental
+axioms satisfied by $f(x) = r_3(x)$ for all $x, y \in \N$:
+\begin{align}
+  x \le y &\implies f(x) \le f(y) && \text{(Monotonicity)}, \label{eq:mono}\\
+  f(x+y) &\le f(x) + f(y) && \text{(Subadditivity)}, \label{eq:sub}\\
+  y \le x &\implies f(x) + f(y) \le f(2x+y) && \text{(Separated two-block gluing)}. \label{eq:glue}
+\end{align}
+To these one may adjoin the sharp Stanley-type multiplicative product lifts: for every
+$a \ge 1$, placing a $3$-AP-free subset $A \subseteq [0, a)$ on blocks of stride $2x$
+separated by gaps of length $x$ produces a $3$-AP-free subset of $[0, (2a-1)x)$ of size
+$|A| \cdot r_3(x)$, giving
+\begin{equation}\label{eq:stanley}
+  r_3(a)\,f(x) \le f\bigl((2a-1)x\bigr) \quad \text{and} \quad r_3(a)\,f(x) \le f(2ax)
+  \qquad (\forall a \ge 1,\, x \in \N).
+\end{equation}
+
+A basic obstruction question in the Erd\H{o}s~142 Atlas \cite{atlas} asks: \emph{what is
+the sharpest uniform doubling ratio $c$ such that \eqref{eq:mono}--\eqref{eq:stanley}
+imply $f(2d) \ge c\,f(d)$ for all $d > 0$?} Any global model $F_d : \N \to \N$ obeying
+\eqref{eq:mono}--\eqref{eq:stanley} with $F_d(2d)/F_d(d) = \rho$ proves unconditionally that
+no derivation using solely those axioms can establish a uniform doubling constant strictly
+exceeding $\rho$.
+
+Prior work in the Atlas established two benchmarks:
+\begin{itemize}
+  \item Donahue's single-scale linear program (\texttt{AxiomBarrier160.lean}) constructed a
+  finite-domain barrier at ratio $160/137 \approx 1.1678832$, but without an infinite-domain
+  periodic extension or Stanley product lifts.
+  \item \texttt{MeshBarrier.lean} constructed a global periodic barrier at ratio
+  $6/5 = 1.2000000$, imposing an extra lift hypothesis
+  $2b \le q \implies b\,f(x) \le f(qx)$ (\texttt{MeshBarrier.lift}).
+\end{itemize}
+
+In this work we resolve both limitations simultaneously:
+\begin{enumerate}
+  \item We prove in Lean~4 (\texttt{meshBarrier\_lift\_false\_for\_r3}) that
+  \texttt{MeshBarrier.lift} is actually \emph{false} for $r_3$ itself, because
+  $r_3(18) \le 8 < 9 = 9\,r_3(1)$ while $2 \cdot 9 \le 18$. Thus the extra condition imposed
+  by \texttt{MeshBarrier.lean} was overly strong relative to the true Roth function.
+  \item We introduce a general constructive framework (\texttt{PeriodicPWL.lean}) for
+  integer-scaled periodic piecewise-linear profiles on a mesh of period $P = 2M$, and we
+  use it to certify three strictly sharper global models:
+  \begin{itemize}
+    \item $F_{104/89}$ ($104/89 \approx 1.1685393$, closing the gap from $6/5$ to $160/137$
+    by a factor of $\frac{6/5 - 160/137}{104/89 - 160/137} = \frac{44/137}{8/12193} = \mathbf{48.95\times}$,
+    i.e., $49\times$ closer to $160/137$), satisfying \textbf{all} sharp Stanley lifts
+    \eqref{eq:stanley} for every $a \ge 1$;
+    \item $F_{48/41}$ ($48/41 \approx 1.1707317$, $M = 18$), satisfying the universal lift
+    $5b \le 2q \Rightarrow b\,F(x) \le F(qx)$ (which covers every even product lift
+    $r_3(a)\,F(x) \le F(2ax)$ for $a \ge 3$);
+    \item $F_{32/27}$ ($32/27 \approx 1.1851852$, $6$ linear segments), satisfying the
+    universal lift $9b \le 4q \Rightarrow b\,F(x) \le F(qx)$ (covering every sharp Stanley
+    lift for $a \ge 3$ in a single check).
+  \end{itemize}
+\end{enumerate}
+
+\section{General Periodic Piecewise-Linear Profile Calculus}
+
+Let $M \ge 1$ be a half-period mesh resolution (full period $P = 2M$), let $A \ge 1$ be a
+linear slope parameter, and let $G : \N \to \N$ be an integer knot table with $G(0) = 0$
+and $G(P) = 0$. Write $G_{\bmod}(i) := G(i \bmod P)$.
+
+\begin{definition}[Global periodic-PWL model \texttt{Profile.F}]\label{def:pwl}
+Given a \texttt{Profile} $(M, A, G)$, for any scale $d > 0$ and any $x \in \N$, set
+$u := x \bmod (2d)$, write $M u = q d + r$ with $0 \le r < d$, and define
+\[
+  \mathrm{extra}_d(u) := (d - r)\,G_{\bmod}(q) + r\,G_{\bmod}(q + 1),
+  \qquad
+  F_d(x) := A \cdot (M x) + \mathrm{extra}_d(x \bmod 2d).
+\]
+\end{definition}
+
+Because $M \cdot 0 = 0$, $M \cdot d = M d + 0$, and $2d \bmod (2d) = 0$, this definition
+gives $F_d(0) = 0$, $F_d(d) = (A M + G(M))\,d$, and $F_d(2d) = 2 A M\,d$ identically for
+every $d > 0$, yielding the exact scale-invariant doubling ratio
+\[
+  \frac{F_d(2d)}{F_d(d)} = \frac{2 A M}{A M + G(M)} \qquad (\forall d > 0).
+\]
+
+\begin{theorem}[Finite vertex reduction for global axioms]\label{thm:vertex}
+For any \texttt{Profile} $(M, A, G)$ with $P = 2M$:
+\begin{enumerate}
+  \item \emph{Monotonicity:} If $G(i) \le G(i+1) + A M$ for all $0 \le i < P$
+  (\texttt{checkMono}), then $F_d$ satisfies \eqref{eq:mono} for all $d > 0$ and $x \le y$.
+  \item \emph{Subadditivity:} If $G((i+j)\bmod P) \le G(i) + G(j)$ for all $0 \le i, j < P$
+  (\texttt{checkSub}), then $F_d$ satisfies \eqref{eq:sub} for all $d > 0$ and $x, y \in \N$.
+  \item \emph{Separated gluing:} If the finite vertex table
+  $G(i) + G(j) \le A M \cdot \mathbf{1}_{i+j \ge \dots} + G((2i+j)\bmod P)$ holds at all
+  mesh corners of the $2$-simplex $\{0 \le j \le i < P\}$ with exact carry accounting
+  (\texttt{checkGlue}), then $F_d$ satisfies \eqref{eq:glue} for all $d > 0$ and $y \le x$.
+  \item \emph{Universal slope cap:} If $(p_{\mathrm{num}}, p_{\mathrm{den}})$ satisfies
+  $p_{\mathrm{den}} (A M i + G(i)) \le p_{\mathrm{num}} A M i$ for all $0 \le i \le P$
+  (\texttt{checkCap}), then for all $d > 0$, $x \in \N$, and $q, b \in \N$ with
+  $p_{\mathrm{num}}\,b \le p_{\mathrm{den}}\,q$, we have $b\,F_d(x) \le F_d(qx)$
+  (\texttt{Profile.universal\_lift}).
+  \item \emph{Exact 1D rational lift:} For fixed integers $(b, q)$, if the piecewise-linear
+  defect $F_d(qx) - b F_d(x)$ is nonnegative at all breakpoints $x \in \frac{1}{q}\Z \cap [0, P]$
+  (\texttt{checkLift1D}), then $b\,F_d(x) \le F_d(qx)$ holds for all $d > 0$ and $x \in \N$
+  (\texttt{Profile.exact\_lift\_1d}).
+\end{enumerate}
+\end{theorem}
+
+The key insight of Theorem~\ref{thm:vertex} is that on every simplex cell of the product mesh
+$[i, i+1] \times [j, j+1]$, the excess of $F_d(2x+y) - F_d(x) - F_d(y)$ (and similarly for
+subadditivity and 1D lifts) is affine on each sub-simplex created by the hyperplanes
+$x+y = \mathrm{const}$ and $2x+y = \mathrm{const}$, so nonnegativity at every finite mesh
+vertex implies nonnegativity globally for all real (and hence all integer $d, x, y$) arguments!
+Every theorem in \texttt{PeriodicPWL.lean} is proved by exact natural-number convex-combination
+arithmetic with zero real numbers and zero \texttt{Classical.choice}.
+
+\section{The Three Certified Barriers: $104/89$, $48/41$, and $32/27$}
+
+Using linear programming over the periodic-PWL polytope followed by exact rational scaling to
+integer vertices, we obtained three global profiles certified by kernel \texttt{decide} in
+\texttt{SharpDoublingBarrier/Barriers.lean}. Table~\ref{tab:barriers} summarizes their
+exact parameters and universal lift thresholds.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of global doubling barriers (all constructive, zero-Mathlib Lean~4.35.0).}
+\label{tab:barriers}
+\footnotesize
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Model & $M$ & $A$ & $F_d(d)/d$ & $F_d(2d)/d$ & Ratio $\rho$ & Certified Lift Closure \\
+\midrule
+Atlas \texttt{MeshBarrier} & --- & --- & --- & --- & $6/5 = 1.200000$ & $2b \le q$ (false for $r_3$) \\
+\textbf{$F_{32/27}$} (6 seg.) & $54$ & $80$ & $7{,}290$ & $8{,}640$ & $32/27 \approx 1.185185$ & Universal $9b \le 4q$ (all $a \ge 3$) \\
+\textbf{$F_{48/41}$} & $18$ & $24$ & $738$ & $864$ & $48/41 \approx 1.170732$ & Universal $5b \le 2q$ (all even $a \ge 3$) \\
+\textbf{$F_{104/89}$} & $54$ & $208$ & $19{,}224$ & $22{,}464$ & $\mathbf{104/89 \approx 1.168539}$ & \textbf{ALL Stanley lifts $\forall a \ge 1$} \\
+Donahue LP (1-scale) & --- & --- & --- & --- & $160/137 \approx 1.167883$ & Finite domain only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Global $104/89$ barrier]\label{thm:104_89}
+Let $F_{104/89}$ be defined by \texttt{prof104\_89} ($M = 54$, $P = 108$, $A = 208$, with
+explicit piecewise-linear vertex table \texttt{g104\_89} satisfying $G(54) = 7{,}992$).
+Then for every $d > 0$ and all $x, y \in \N$:
+\begin{enumerate}
+  \item $x \le y \implies F_{104/89}(d, x) \le F_{104/89}(d, y)$ (\texttt{F104\_89\_mono});
+  \item $F_{104/89}(d, x + y) \le F_{104/89}(d, x) + F_{104/89}(d, y)$ (\texttt{F104\_89\_sub});
+  \item $y \le x \implies F_{104/89}(d, x) + F_{104/89}(d, y) \le F_{104/89}(d, 2x + y)$ (\texttt{F104\_89\_glue});
+  \item $F_{104/89}(d, 0) = 0$, $F_{104/89}(d, d) = 19{,}224\,d$, $F_{104/89}(d, 2d) = 22{,}464\,d$,
+  and $89\,F_{104/89}(d, 2d) = 104\,F_{104/89}(d, d)$ (\texttt{F104\_89\_ratio});
+  \item $81b \le 26q \implies b\,F_{104/89}(d, x) \le F_{104/89}(d, qx)$ (\texttt{F104\_89\_lift\_universal});
+  \item Exact sharp Stanley lifts hold at $(b,q) \in \{(2,3), (2,5), (3,7), (4,9), (4,11), (4,13)\}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Kernel-Checked $r_3(18) \le 8$, Disproof of \texttt{MeshBarrier.lift}, and Full Stanley Closure}
+
+To connect our global model $F_{104/89}$ unconditionally to the \emph{true} Roth numbers
+$r_3(a)$ for \emph{every} $a \ge 1$---and simultaneously refute \texttt{MeshBarrier.lift}---we
+formalize an inductive branch-and-bound certificate verifier \texttt{checkTree} in
+\texttt{RothFiniteCert.lean}.
+
+\begin{theorem}[Constructive Roth upper bound $r_3(18) \le 8$]\label{thm:r3_18}
+For every decidable $3$-AP-free subset $S : \N \to \mathrm{Bool}$ (\texttt{Free3 S}),
+\[
+  |\{x < 18 : S(x) = \mathrm{true}\}| \le 8 \qquad (\texttt{free3\_count\_18\_le\_8}).
+\]
+\end{theorem}
+
+\begin{proof}
+We define an inductive decision tree \texttt{BBTree} whose internal nodes branch on whether
+a candidate vertex $v$ is included in $S$ (eliminating every $w$ forming a $3$-AP with $v$
+and any already-chosen vertex $u$) or excluded from $S$. Soundness of \texttt{checkTree}
+is proved structurally in Lean (\texttt{checkTree\_sound}), and an explicit certificate tree
+at $\mathrm{lim} = 8$ on $[0, 18)$ is verified directly inside Lean's kernel by \texttt{decide}
+(zero \texttt{native\_decide}, zero \texttt{Classical.choice}).
+\end{proof}
+
+\begin{corollary}[Disproof of \texttt{MeshBarrier.lift} for $r_3$]\label{cor:disproof}
+The universal lift property $(\forall N, q, b,\; 2b \le q \implies b\,r_3(N) \le r_3(qN))$
+is \emph{false} for the true Roth function: taking $N = 1$, $b = 9$, $q = 18$ gives
+$2 \cdot 9 \le 18$, while $r_3(1) = 1$ (witnessed by $S(x) = (x == 0)$) yields
+$9\,r_3(1) = 9 > 8 \ge r_3(18)$ (\texttt{meshBarrier\_lift\_false\_for\_r3}).
+\end{corollary}
+
+\begin{theorem}[Universal Stanley-lift closure of $F_{104/89}$]\label{thm:stanley-closure}
+\begin{enumerate}
+  \item For every integer $a \ge 8$ and every $3$-AP-free $S : \N \to \mathrm{Bool}$,
+  \[
+    81 \cdot |S \cap [0, a)| \le 26 (2a - 1) \qquad (\texttt{free3\_stanley\_density\_all\_ge\_8}).
+  \]
+  \item Consequently, for \textbf{every} $a \ge 1$, every $3$-AP-free $S : \N \to \mathrm{Bool}$,
+  every $d > 0$, and every $x \in \N$,
+  \[
+    |S \cap [0, a)| \cdot F_{104/89}(d, x) \le F_{104/89}\bigl(d, (2a-1)x\bigr)
+    \le F_{104/89}(d, 2ax)
+  \]
+  (\texttt{F104\_89\_all\_stanley\_lifts}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), decompose $[0, a)$ into $\lfloor a/18 \rfloor$ blocks of length $18$ plus a
+remainder $r = a \bmod 18 \in [0, 17]$. By Theorem~\ref{thm:r3_18} and subadditivity,
+$|S \cap [0, a)| \le 8 \lfloor a/18 \rfloor + r_3(r)$, where $r_3(r)$ is bounded on $r \le 17$
+by the kernel-checked bounds $r_3(3) \le 2$, $r_3(8) \le 4$, $r_3(9) \le 5$, $r_3(18) \le 8$.
+Notice the asymptotic slope is $8/18 = 4/9 < 52/81$, and a finite check on the small cases
+$a \in \{8, 9, \dots, 35\}$ confirms $81\,|S \cap [0, a)| \le 26(2a-1)$ for all $a \ge 8$
+(tightest at $a = 14$, where $81 \cdot 8 = 648 \le 702 = 26 \cdot 27$, and $a = 8$, where
+$81 \cdot 4 = 324 \le 390 = 26 \cdot 15$).
+
+For part~(2): for $a = 1$, $|S \cap [0,1)| \le 1$ is trivial; for $a \in \{2,\dots,7\}$,
+the exact upper bounds $r_3(a) \in \{2, 2, 3, 4, 4, 4\}$ match the six certified 1D lifts
+$(2,3)$, $(2,5)$, $(3,7)$, $(4,9)$, $(4,11)$, $(4,13)$ of Theorem~\ref{thm:104_89}(6);
+and for every $a \ge 8$, part~(1) discharges the hypothesis $81b \le 26(2a-1)$ of
+Theorem~\ref{thm:104_89}(5). Monotonicity gives the second inequality $F(d,(2a-1)x) \le F(d,2ax)$.
+\end{proof}
+
+\section{Constructive Lean 4 Verification Architecture}\label{sec:formal}
+
+The entire repository builds standalone in zero-Mathlib Lean~4.35.0 ($7/7$ Lake jobs,
+$0$ errors, $0$ warnings). Remarkably, \emph{every single one} of the $18$ audited theorems
+in \texttt{SharpDoublingBarrier/\allowbreak VerifyAxioms.lean} depends strictly on
+\texttt{[propext, Quot.sound]}---with \textbf{zero} \texttt{Classical.choice}, zero
+\texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}.
+
+\begin{table}[ht]
+\centering
+\caption{Constructive \texttt{\#print axioms} audit for \texttt{SharpDoublingBarrier} (Lean~4.35.0).}
+\label{tab:axioms}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean Declaration & Mathematical Content & Axioms \\
+\midrule
+\texttt{F104\_89\_mono}, \texttt{\_sub}, \texttt{\_glue} & Global axioms $\forall d>0,\, x,y \in \N$ & \texttt{[propext, Quot.sound]} \\
+\texttt{F104\_89\_ratio} & Exact $89\,F(2d) = 104\,F(d)$ ($\approx 1.16854$) & \texttt{[propext, Quot.sound]} \\
+\texttt{F104\_89\_lift\_universal} & Global cap $81b \le 26q \Rightarrow bF(x) \le F(qx)$ & \texttt{[propext, Quot.sound]} \\
+\texttt{F104\_89\_all\_stanley\_lifts} & Full Stanley closure $\forall a \ge 1$ & \texttt{[propext, Quot.sound]} \\
+\texttt{F48\_41\_mono}, \texttt{\_sub}, \texttt{\_glue}, \texttt{\_ratio} & Global $48/41$ barrier ($M=18$) & \texttt{[propext, Quot.sound]} \\
+\texttt{F48\_41\_lift\_universal} & Universal $5b \le 2q$ lift on $F_{48/41}$ & \texttt{[propext, Quot.sound]} \\
+\texttt{F32\_27\_mono}, \texttt{\_sub}, \texttt{\_glue}, \texttt{\_ratio} & Compact 6-segment $32/27$ barrier & \texttt{[propext, Quot.sound]} \\
+\texttt{F32\_27\_lift\_universal} & Universal $9b \le 4q$ lift on $F_{32/27}$ & \texttt{[propext, Quot.sound]} \\
+\texttt{free3\_count\_18\_le\_8} & Kernel branch-and-bound $r_3(18) \le 8$ & \texttt{[propext, Quot.sound]} \\
+\texttt{meshBarrier\_lift\_false\_for\_r3} & Disproof of \texttt{MeshBarrier.lift} at $(1,9,18)$ & \texttt{[propext, Quot.sound]} \\
+\texttt{free3\_stanley\_density\_all\_ge\_8} & $81\,r_3(a) \le 26(2a-1)$ for all $a \ge 8$ & \texttt{[propext, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest verification boundary.}
+Our barrier $104/89 \approx 1.1685393$ leaves only a $0.000656$ gap to Donahue's single-scale
+LP lower bound $160/137 \approx 1.1678832$ (which has not been extended to a global model).
+These results obstruct purely axiomatic doubling proofs from \eqref{eq:mono}--\eqref{eq:stanley}
+above $104/89$, and do not assert a bound on the true doubling ratio of $r_3(N)$ itself.
+
+\begin{thebibliography}{9}
+\bibitem{atlas}
+A.~S. Donahue and collaborators,
+\emph{Erd\H{o}s 142 Atlas},
+GitHub repository \url{https://github.com/0thernes/erdos-142-atlas}, 2026.
+
+\bibitem{erdos142}
+T.~Bloom (ed.),
+\emph{Erd\H{o}s Problems, Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{roth}
+K.~F. Roth,
+\emph{On certain sets of integers},
+J.\ London Math.\ Soc.\ \textbf{28} (1953), 104--109.
+
+\bibitem{stanley}
+J.~L. Gerver and L.~T. Ramsey (see also R.~P. Stanley / Erd\H{o}s--Tur\'an product lifts),
+\emph{Sets of integers with no long arithmetic progressions generated by the greedy algorithm},
+Math.\ Comp.\ \textbf{33} (1979), 1353--1359.
+\end{thebibliography}
+
+\end{document}

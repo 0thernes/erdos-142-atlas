@@ -1,0 +1,2 @@
+import NilpotentAndHardySpec.Class3Nilpotent
+import NilpotentAndHardySpec.GameProofErdos142Spec

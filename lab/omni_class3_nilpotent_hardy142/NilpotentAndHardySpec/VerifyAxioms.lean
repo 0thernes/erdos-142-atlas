@@ -1,0 +1,25 @@
+import NilpotentAndHardySpec
+
+/-!
+# Zero-Mathlib Axiom Audit for `NilpotentAndHardySpec` (Breakthrough V)
+-/
+
+#print axioms NilpotentAndHardySpec.hmul_assoc
+#print axioms NilpotentAndHardySpec.heisenberg_baer_ap_formula
+#print axioms NilpotentAndHardySpec.heisenberg_right_kAPFree_iff
+#print axioms NilpotentAndHardySpec.m3mul_assoc
+#print axioms NilpotentAndHardySpec.lazardLog_pow
+#print axioms NilpotentAndHardySpec.class3_lazard_quadratic_formula
+#print axioms NilpotentAndHardySpec.class3_quadratic_drift_nonzero
+#print axioms NilpotentAndHardySpec.q16_group_and_class3
+#print axioms NilpotentAndHardySpec.q16_r4_le_8
+#print axioms NilpotentAndHardySpec.q16_strict_class3_separation
+#print axioms NilpotentAndHardySpec.AbstractGroup.hall_witt_identity
+#print axioms NilpotentAndHardySpec.AbstractGroup.class3_commutators_commute
+#print axioms NilpotentAndHardySpec.AbstractGroup.class3_centralizer_of_derived_is_class2
+#print axioms NilpotentAndHardySpec.class3_2sqrtm_bound
+#print axioms NilpotentAndHardySpec.encodeExpr_injective
+#print axioms NilpotentAndHardySpec.cantor_diagonal_outside_expLog
+#print axioms NilpotentAndHardySpec.frontier_shapes_distinct
+#print axioms NilpotentAndHardySpec.superconstant_exponent_chasm
+#print axioms NilpotentAndHardySpec.multiplicative_log_asymptotic_never_bounds_ratio

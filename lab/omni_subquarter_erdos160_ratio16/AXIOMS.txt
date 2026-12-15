@@ -1,0 +1,676 @@
+⚠ [3862/4017] Replayed R3.RichExtraction
+warning: R3/RichExtraction.lean:27:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.leftLens_nonneg`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:29:44: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:31:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.rightLens_nonneg`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:33:44: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:35:8: automatically included section variable(s) unused in theorem `_private.R3.RichExtraction.0.R3.RichExtraction.sum_prod_tuple`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:85:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.mass_nonneg`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:88:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.value_le_mass`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:145:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.right_point_cap`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:157:41: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:204:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.high_level`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:255:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.large_test`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:256:30: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:280:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.mask_nonneg`:
+  [AddCommGroup G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:284:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.mask_le_one`:
+  [AddCommGroup G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:288:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.mass_mask`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:330:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/RichExtraction.lean:343:54: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:348:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.norm_mass_le_one`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:348:38: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:475:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.normalize_mass`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:522:13: Variable name `hZ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hZ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:626:6: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: R3/RichExtraction.lean:626:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: R3/RichExtraction.lean:630:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.support_moment_floor`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:647:20: Variable name `cPos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _cPos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichExtraction.lean:680:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: R3/RichExtraction.lean:680:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: R3/RichExtraction.lean:725:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/RichExtraction.lean:729:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/RichExtraction.lean:733:0: automatically included section variable(s) unused in theorem `R3.RichExtraction.entropy_lower_of_cap`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichExtraction.lean:734:13: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3864/4017] Replayed R3.LocalScale
+warning: R3/LocalScale.lean:63:125: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/LocalScale.lean:63:139: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3873/4017] Replayed R3.AdditivePath
+warning: R3/AdditivePath.lean:41:0: automatically included section variable(s) unused in theorem `R3.AdditivePath.observed_mgf`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3875/4017] Replayed R3.ShiftLaw
+warning: R3/ShiftLaw.lean:28:0: automatically included section variable(s) unused in theorem `R3.ShiftLaw.translated_count`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3878/4017] Replayed R3.EndpointVariance
+info: R3/EndpointVariance.lean:39:70: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: R3/EndpointVariance.lean:39:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/EndpointVariance.lean:86:4: Unused tactic linter: `change Real.log R + -t * a + v * t ^ 2 ≤ 0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3892/4017] Replayed R3.UniformRichLens
+warning: R3/UniformRichLens.lean:17:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.left_indicator`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3894/4017] Replayed R3.RichUniformTrial
+warning: R3/RichUniformTrial.lean:13:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.right_subset`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichUniformTrial.lean:82:8: automatically included section variable(s) unused in theorem `_private.R3.RichUniformTrial.0.R3.UniformRichLens.uniform_cap`:
+  [AddCommGroup G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3913/4017] Replayed R3.TwoWindowCenter
+warning: R3/TwoWindowCenter.lean:16:8: automatically included section variable(s) unused in theorem `_private.R3.TwoWindowCenter.0.R3.TwoWindowCenter.fiber_sum`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/TwoWindowCenter.lean:52:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3916/4017] Replayed R3.ColdOrderChange
+warning: R3/ColdOrderChange.lean:27:52: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/ColdOrderChange.lean:49:32: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3923/4070] Replayed R3.RealShiftLaw
+warning: R3/RealShiftLaw.lean:33:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.likelihood_nonneg`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RealShiftLaw.lean:36:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.shift_sum`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RealShiftLaw.lean:53:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.translated_likelihood`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RealShiftLaw.lean:93:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.uniform_supported`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3924/4070] Replayed R3.RealAdaptiveWalk
+warning: R3/RealAdaptiveWalk.lean:16:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.hit_signal`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RealAdaptiveWalk.lean:23:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.smooth_val`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RealAdaptiveWalk.lean:25:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.hit_both`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3925/4070] Replayed R3.AdaptivePhysicalStop
+warning: R3/AdaptivePhysicalStop.lean:10:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.support_nonempty`:
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/AdaptivePhysicalStop.lean:31:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.entropy_uniform`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/AdaptivePhysicalStop.lean:46:0: automatically included section variable(s) unused in theorem `R3.RealShiftLaw.reach_increases`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/AdaptivePhysicalStop.lean:167:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: R3/AdaptivePhysicalStop.lean:170:59: `if_pos` has been deprecated: Use `ite_eq_left` instead
+⚠ [3926/4070] Replayed R3.RichAnchor
+warning: R3/RichAnchor.lean:32:31: Unused tactic linter: `change 2 * j * w i + (w i + w i) ≤ 2 * (j + 1) * w i` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: R3/RichAnchor.lean:37:0: automatically included section variable(s) unused in theorem `R3.RichAnchor.scale_pos`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichAnchor.lean:62:0: automatically included section variable(s) unused in theorem `R3.RichAnchor.mem_translate`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3929/4070] Replayed R3.RichMarkCost
+warning: R3/RichMarkCost.lean:12:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.mark_card`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichMarkCost.lean:36:49: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/RichMarkCost.lean:61:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/RichMarkCost.lean:65:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.trial_cost_logs`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3938/4070] Replayed R3.RichCutoff
+warning: R3/RichCutoff.lean:25:39: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3941/4070] Replayed R3.RichSamplerBudgets
+warning: R3/RichSamplerBudgets.lean:79:54: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3943/4070] Replayed R3.CenteredExperiment
+warning: R3/CenteredExperiment.lean:12:9: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3945/4070] Replayed R3.WeightedSpectrum
+warning: R3/WeightedSpectrum.lean:12:8: automatically included section variable(s) unused in theorem `_private.R3.WeightedSpectrum.0.R3.RealShiftLaw.char_pair`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3959/4070] Replayed R3.RichEntropyPrice
+warning: R3/RichEntropyPrice.lean:15:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.height_deficit`:
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/RichEntropyPrice.lean:54:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3960/4070] Replayed R3.ActualRichRank
+warning: R3/ActualRichRank.lean:29:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3961/4070] Replayed R3.ActualRichWidth
+warning: R3/ActualRichWidth.lean:11:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.factor_le`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3962/4070] Replayed R3.RichChartCoefficients
+warning: R3/RichChartCoefficients.lean:22:71: Variable name `P0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3966/4070] Replayed R3.PhysicalResetLimit
+warning: R3/PhysicalResetLimit.lean:14:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.peakHeight_nonneg`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/PhysicalResetLimit.lean:17:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.below_peak`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/PhysicalResetLimit.lean:21:0: automatically included section variable(s) unused in theorem `R3.UniformRichLens.bound_height`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3973/4070] Replayed R3.SeedGeometry
+warning: R3/SeedGeometry.lean:49:2: Unused tactic linter: `change B.width i + U.w i ≤ B.width i + B.width i / scaleDiv B.rank` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [3977/4070] Replayed R3.TangentTable
+info: R3/TangentTable.lean:59:14: Try this:
+  [apply] abel_nf
+⚠ [3980/4070] Replayed R3.HighBinPhysical
+warning: R3/HighBinPhysical.lean:16:0: automatically included section variable(s) unused in theorem `R3.HighBinPhysical.average_nonneg`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/HighBinPhysical.lean:20:0: automatically included section variable(s) unused in theorem `R3.HighBinPhysical.bin_average`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: R3/HighBinPhysical.lean:60:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: R3/HighBinPhysical.lean:62:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ℹ [3981/4070] Replayed R3.TangentPartition
+info: R3/TangentPartition.lean:29:4: Try this:
+  [apply] abel_nf
+⚠ [3984/4070] Replayed R3.PhysicalHighChoice
+warning: R3/PhysicalHighChoice.lean:66:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/PhysicalHighChoice.lean:66:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/PhysicalHighChoice.lean:72:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/PhysicalHighChoice.lean:72:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/PhysicalHighChoice.lean:77:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/PhysicalHighChoice.lean:77:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3996/4070] Replayed R3.PhysicalColdCross
+warning: R3/PhysicalColdCross.lean:58:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3999/4070] Replayed R3.EntryPrices
+warning: R3/EntryPrices.lean:15:27: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4006/4070] Replayed R3.QuarterEpochBudget
+warning: R3/QuarterEpochBudget.lean:28:5: Variable name `pr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4016/4070] Replayed R3.RejectedPriorSupport
+warning: R3/RejectedPriorSupport.lean:17:9: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4027/4070] Replayed R3.ModerateDyadicScale
+warning: R3/ModerateDyadicScale.lean:57:0: automatically included section variable(s) unused in theorem `R3.ModeratePhysicalPrice.time_scale`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [4041/4070] Replayed R3.CubicEscape
+warning: R3/CubicEscape.lean:12:39: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4048/4070] Replayed R3.FineSeedIteration
+warning: R3/FineSeedIteration.lean:80:82: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: R3/FineSeedIteration.lean:80:91: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/FineSeedIteration.lean:80:118: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [4049/4070] Replayed R3.PositiveSeedIteration
+warning: R3/PositiveSeedIteration.lean:117:82: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: R3/PositiveSeedIteration.lean:117:91: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: R3/PositiveSeedIteration.lean:117:118: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [4055/4070] Replayed R3.OuterPhysicalFrame
+warning: R3/OuterPhysicalFrame.lean:14:0: automatically included section variable(s) unused in theorem `R3.OuterPhysicalFrame.make_rank`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [4057/4070] Replayed R3.PaidOuterBuffer
+warning: R3/PaidOuterBuffer.lean:18:69: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4060/4070] Replayed R3.GenericPaidTangent
+warning: R3/GenericPaidTangent.lean:30:5: Variable name `fc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _fc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: R3/GenericPaidTangent.lean:36:38: Variable name `x1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4067/4070] Replayed SubquarterConsequences.Rankin17AndRatioWindow16
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:42:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:48:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:63:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:131:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:137:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:170:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:687:21: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:718:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:763:6: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:767:14: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:771:55: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:862:77: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:1463:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: SubquarterConsequences/Rankin17AndRatioWindow16.lean:1496:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [4068/4070] Replayed SubquarterConsequences.SabatiniSubquarterGroups
+warning: SubquarterConsequences/SabatiniSubquarterGroups.lean:181:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SubquarterConsequences/SabatiniSubquarterGroups.lean:182:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [4070/4070] Replayed SubquarterConsequences.VerifyAxioms
+info: SubquarterConsequences/VerifyAxioms.lean:10:0: 'SubquarterConsequences.fourAPAtLeastThreeColors_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:11:0: 'SubquarterConsequences.erdos160_lower_subquarter_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:12:0: 'SubquarterConsequences.erdos160_lower_subquarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:13:0: 'SubquarterConsequences.maxAPFreeCard_three_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:14:0: 'SubquarterConsequences.rankin_17_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:15:0: 'SubquarterConsequences.ratio_r3_r17_subquarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:16:0: 'SubquarterConsequences.adjacent_ratio_window_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:17:0: 'SubquarterConsequences.adjacent_ratio_window_16_liminf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:18:0: 'SubquarterConsequences.zmod_subquarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:19:0: 'SubquarterConsequences.subgroup_coset_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SubquarterConsequences/VerifyAxioms.lean:20:0: 'SubquarterConsequences.group_element_order_subquarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4070 jobs).

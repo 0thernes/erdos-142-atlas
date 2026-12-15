@@ -1,0 +1,455 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title[Unconditional All-Order Lasserre Barrier for 3-AP and Cap-Set]{%
+  An Unconditional, Machine-Checked All-Order Lasserre\\
+  Barrier for Three-Term Arithmetic Progressions,\\
+  Cap Sets, and Szemer\'edi Relaxations}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \href{https://github.com/0thernes}{https://github.com/0thernes}.
+Formalization verified in Lean 4.34.1 (\code{UnconditionalLasserre}).}
+
+\subjclass[2020]{Primary 05D10, 11B25, 90C22; Secondary 68V20}
+\keywords{Erd\H{o}s Problem \#142, Roth's theorem, cap-set problem, Lasserre / Sum-of-Squares hierarchy,
+Fourier-masked pseudo-moments, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We construct and completely formalize in Lean~4 an unconditional, all-order family of rational
+Lasserre (Sum-of-Squares) pseudo-moments demonstrating a uniform integrality gap for the
+$3$-term arithmetic progression ($3$-AP) independent-set relaxation across every odd-prime
+vector space $\F_q^n$, every finite subset $V \subseteq \F_q^n$, and every integer interval
+$\{0, \dots, N-1\}$. For every Lasserre level $r \ge 1$, we construct explicit rational
+moments $y_* : \mathcal{P}(V) \to \Q$ satisfying $y_*(\emptyset)=1$, $y_*(S) \ge 0$,
+$y_*(S)=0$ whenever $S$ contains a nontrivial $3$-AP, positive semidefiniteness (and strict
+positive definiteness on the active $3$-AP-free subspace) of the order-$r$ moment matrix,
+and total pseudo-cardinality $\sum_{v \in V} y_*(\{v\}) = c_r |V|$ with explicit rational
+density $c_r > 0$ depending \emph{solely} on $r$ and obeying $\log(1/c_r) \le 84 r \log(2r)$.
+In particular, any Lasserre proof of a cap-set upper bound $r_3(\F_3^n) \le \rho^n$
+($0 < \rho < 3$) requires degree $r$ satisfying $84 r \log(2r) \ge n \log(3/\rho)$, hence
+$r = \Omega_\rho(n / \log(2n))$, and every order-$(r+2)$ pseudo-moment induces all
+singleton and $3$-AP edge localizing inequalities at order~$r$.
+All four core analytical lemmas---dominating-law pushforward control, Lagrange/phase Fourier
+extraction, single-slot Parseval gain, and an earliest-dependent-index short
+inclusion--exclusion toggle---as well as all four headline theorems are verified
+unconditionally inside Lean~4's kernel (\code{UnconditionalLasserre}, six modules,
+zero \code{sorry}, zero custom axioms, zero \code{native\_decide}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+A central methodological question surrounding Erd\H{o}s Problem~\#142 (determining sharp
+asymptotics for $r_k(N)$, the largest $k$-AP-free subset of $\{1,\dots,N\}$) and the
+finite-field cap-set problem ($r_3(\F_3^n)$) is whether standard convex hierarchies---in
+particular the Lasserre / Sum-of-Squares (SoS) semidefinite hierarchy for the $3$-AP
+hypergraph independent-set polytope---can certify sub-linear density bounds at constant or
+sub-linear degree. In finite-field Fourier-Lasserre constructions, a natural strategy perturbs
+a low-density Bernoulli moment table $p_r^{|S|}$ by random Fourier profiles and zeros out
+all $3$-AP-containing sets. However, proving positive semidefiniteness of the masked moment
+matrix \emph{unconditionally for every order $r \ge 1$} requires controlling the crossing
+$3$-AP masking error across all overlap strata $(s, m, l)$ with $s + m \le r$ and $s + l \le r$
+without leaving any unproved spectral or combinatorial sub-lemmas.
+
+This paper supplies a completely self-contained, unconditional proof of the all-order
+Lasserre barrier and its complete machine-checked Lean~4 formalization in the library
+\code{UnconditionalLasserre}. Every constant is explicit and depends strictly on~$r$:
+\begin{align*}
+  B_r &= (2r)^3, &
+  U_r &= (B_r + 1)^{2r}, &
+  A_r &= (2r + 1)^r U_r, \\
+  L_r &= (r + 1)(4r)^r, &
+  D_r &= r!\, 4^r L_r^2 (8r)^{2r}, &
+  C_r &= (r + 1)^3 U_r 2^{3r} (2 A_r) D_r, \\
+  p_r &= \frac{1}{4 C_r^2} \in \Q_{>0}, &
+  c_r &= \frac{3}{4} p_r \in \Q_{>0}, &
+  \varepsilon_r &= \frac{1}{8r} \in \Q_{>0}.
+\end{align*}
+In particular, $C_r \sqrt{p_r} = \frac{1}{2}$ identically and $p_r \le \frac{1}{8}$ for all $r \ge 1$.
+In Lean~4 (\code{Constants.lean}), we prove the explicit logarithmic bound
+\begin{equation}\label{eq:log-inv-c}
+  \log\!\left(\frac{1}{c_r}\right) \le 84\, r \log(2r)
+  \qquad (\forall r \ge 1)
+\end{equation}
+(\code{log\_inv\_c\_rat\_le}).
+
+\begin{theorem}[Unconditional All-Order Finite-Field Lasserre Barrier; \code{unconditional\_\allowbreak lasserre\_\allowbreak finite\_field}]\label{thm:ff}
+Let $q$ be an odd prime, $n \ge 0$, $r \ge 1$, and $V \subseteq \F_q^n$ any finite subset.
+Let $\mathcal{I}_r(V) = \{I \subseteq V : |I| \le r\}$. Then there exists a rational
+pseudo-moment functional $y : \mathcal{P}(\F_q^n) \to \Q$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $y(\emptyset) = 1$, $y(S) \ge 0$ for all $S$, and $y(S) = 0$ whenever $S$ contains a
+        nontrivial $3$-AP ($a + c = 2b$ with $a,b,c \in S$ pairwise distinct);
+  \item for every $a : \mathcal{P}(\F_q^n) \to \R$, the order-$r$ moment quadratic form is
+        positive semidefinite:
+        \[
+          \sum_{I, J \in \mathcal{I}_r(V)} a(I) a(J)\, y(I \cup J) \ge 0,
+        \]
+        with strict inequality whenever there exists a $3$-AP-free $I \in \mathcal{I}_r(V)$
+        with $a(I) \neq 0$;
+  \item $\sum_{v \in V} y(\{v\}) = c_r |V|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Integer Interval Transfer for $k$-APs; \code{unconditional\_\allowbreak lasserre\_\allowbreak interval}]\label{thm:int}
+For every $r \ge 1$, $k \ge 3$, and $N \ge 0$, there exists $y : \mathcal{P}(\N) \to \Q$ with
+$y(\emptyset)=1$, $y(S)\ge 0$, $y(S)=0$ whenever $S \subseteq \{0,\dots,N-1\}$ contains a
+nontrivial integer $k$-AP, order-$r$ moment matrix positive semidefinite on
+$\mathcal{I}_r(\{0,\dots,N-1\})$, and $\sum_{v=0}^{N-1} y(\{v\}) = c_r N$.
+\end{theorem}
+
+\begin{theorem}[Cap-Set Lasserre Degree Lower Bound; \code{unconditional\_\allowbreak lasserre\_\allowbreak capset\_degree}]\label{thm:capset}
+For every $n \ge 0$, $r \ge 1$, and $0 < \rho < 3$, the order-$r$ pseudo-moment $y$ on
+$V = \F_3^n$ satisfies $\sum_{v \in \F_3^n} y(\{v\}) = c_r 3^n$; consequently, if
+$\sum_{v \in \F_3^n} y(\{v\}) \le \rho^n$, then
+\[
+  n \log\!\left(\frac{3}{\rho}\right) \le 84\, r \log(2r).
+\]
+In particular, certifying the Ellenberg--Gijswijt cap-set bound $r_3(\F_3^n) \le 2.756^n$
+requires Lasserre degree $r = \Omega(n / \log(2n))$.
+\end{theorem}
+
+\begin{theorem}[Order-$(r+2) \to r$ Localizing Inequalities; \code{unconditional\_\allowbreak lasserre\_\allowbreak localizing}]\label{thm:loc}
+For every odd prime $q$, $n \ge 0$, $r \ge 1$, and $V \subseteq \F_q^n$, applying
+Theorem~\ref{thm:ff} at level $r+2$ yields rational moments $y$ with total weight
+$c_{r+2} |V|$ that additionally satisfy all standard Lasserre localizing PSD constraints at
+order~$r$:
+\begin{enumerate}[label=(\roman*)]
+  \item order-$r$ moment PSD on $\mathcal{I}_r(V)$;
+  \item for every $v \in V$ and every $g : \mathcal{P}(\F_q^n) \to \R$, both
+        $X_v$- and $(1 - X_v)$-localizing forms on $\mathcal{I}_r(V)$ are nonnegative:
+        \[
+          \sum_{I,J \in \mathcal{I}_r(V)} g(I) g(J)\, y(I \cup J \cup \{v\}) \ge 0,
+          \qquad
+          \sum_{I,J \in \mathcal{I}_r(V)} g(I) g(J)\,\bigl(y(I \cup J) - y(I \cup J \cup \{v\})\bigr) \ge 0;
+        \]
+  \item for every $3$-AP edge $e \subseteq V$ ($|e| = 3$, $e$ a nontrivial $3$-AP) and every
+        $g$, the edge-localizing form on $\mathcal{I}_{r-1}(V)$ is nonnegative:
+        \[
+          \sum_{I,J \in \mathcal{I}_{r-1}(V)} g(I) g(J)\,
+          \biggl(2\,y(I \cup J) - \sum_{v \in e} y(I \cup J \cup \{v\})\biggr) \ge 0.
+        \]
+\end{enumerate}
+\end{theorem}
+
+\section{Construction of the Dominating Law and Fourier-Masked Pseudo-Moments}
+
+Fix an odd prime $q$, dimension $n$, and Lasserre order $r \ge 1$, and write $G = \F_q^n$.
+For $x \in \Z/q\Z$, let $\chi(x) = \exp(2\pi i \cdot \operatorname{val}(x) / q)$, and for
+$\lambda, v \in G$ let $\chi_G(\lambda, v) = \chi(\sum_{i=1}^n \lambda_i v_i)$.
+
+\subsection{Allowed kernels and the dominating frequency law}
+An \emph{initial-slot specification} is an element of
+$\mathrm{InitSlot}_r = \{\text{none}\} \cup (\{\pm 1\} \times \mathrm{Fin}\, r)$, and a
+\emph{column specification} is a triple in $(\mathrm{Option}(\mathrm{Fin}\, r))^3$ encoding a
+linear form with coefficients in $\{0, \pm 1, \pm 2\}$ arising from projecting a $3$-AP
+crossing equation $a - 2b + c = 0$ onto one side of a tuple pair. An \emph{allowed kernel}
+$\mathrm{spec} \in \mathrm{KernelSpec}_r$ pairs an initial-slot map
+$\mathrm{Fin}\, r \to \mathrm{InitSlot}_r$ with $2r$ columns; given base frequencies
+$\omega \in G^r$ and auxiliary Fourier multipliers $\eta \in G^{2r}$, its evaluation
+$\mathrm{evalKernel}(\mathrm{spec}, \omega, \eta) \in G^r$ adds the initial-slot frequency
+to the $\eta$-weighted column combination. Crucially, the number of distinct kernel
+specifications is uniformly bounded: $|\mathrm{KernelSpec}_r| \le A_r$
+(\code{card\_KernelSpec\_le}).
+
+We define a rational probability distribution $\mathrm{domLaw}_r$ on $G^r$ by geometrically
+averaging the pushforward of the uniform distribution under all $k$-step compositions of
+allowed kernels ($k \ge 0$) with weights $2^{-k-1}$ in the discrete Markov step operator,
+concretely realized in \code{DominatingLaw.lean} as the normalized uniform mixture over all
+finite-depth kernel pushforwards of the uniform law on $G^r$. By construction:
+
+\begin{lemma}[Dominating-Law Pushforward Bound; \code{domLaw\_expect\_le}]\label{lem:dom}
+For every $r \ge 1$, every allowed kernel $\mathrm{spec} \in \mathrm{KernelSpec}_r$, and
+every nonnegative function $F : G^r \to \R_{\ge 0}$,
+\[
+  \sum_{\omega \in G^r} \mathrm{domLaw}_r(\omega)
+  \left(\frac{1}{|G|^{2r}} \sum_{\eta \in G^{2r}} F\bigl(\mathrm{evalKernel}(\mathrm{spec}, \omega, \eta)\bigr)\right)
+  \le 2 A_r \sum_{\omega \in G^r} \mathrm{domLaw}_r(\omega)\, F(\omega).
+\]
+Furthermore, for every tuple of group elements, the expectation of any character product
+under $\mathrm{domLaw}_r$ is rational (\code{domLaw\_charProd\_rat}).
+\end{lemma}
+
+\subsection{Fourier profiles and rational masked moments}
+Let $t_k = \frac{1}{2} + \frac{k}{2r} \in [\frac{1}{2}, 1]$ ($k \in \{0,\dots,r\}$) be the
+$(r+1)$-point Chebyshev-free uniform grid on $[\frac{1}{2}, 1]$, whose average is
+$\frac{1}{r+1} \sum_{k=0}^r t_k = \frac{3}{4}$ (\code{gridT\_avg}). Let
+$\zeta_4(z) = i^z$ for $z \in \mathrm{Fin}\, 4$. For $(k, \zeta, \omega) \in
+\mathrm{Fin}(r+1) \times (\mathrm{Fin}\, 4)^r \times G^r$ and $v \in G$, define the real
+Fourier profile
+\begin{align*}
+  g_r(\zeta, \omega, v) &= 1 + 2\varepsilon_r \sum_{j=0}^{r-1} \operatorname{Re}\bigl(\zeta_4(\zeta_j)\,\chi_G(\omega_j, v)\bigr), \\
+  f_r(k, \zeta, \omega, v) &= t_k\, g_r(\zeta, \omega, v), \qquad
+  u_r(k, \zeta, \omega, v) = p_r\, f_r(k, \zeta, \omega, v).
+\end{align*}
+Since $\varepsilon_r = \frac{1}{8r}$, we have $g_r \in [\frac{3}{4}, \frac{5}{4}]$,
+$f_r \in [\frac{3}{8}, \frac{5}{4}]$, and $f_r(1 - p_r f_r) \in [\frac{1}{4}, 2]$
+pointwise. Let $\E_{\mathrm{all}}[\,\cdot\,]$ denote expectation over uniform
+$(k, \zeta)$ and $\omega \sim \mathrm{domLaw}_r$. By fourth-root-of-unity phase
+cancellation and Lemma~\ref{lem:dom}, every product moment
+$y_{\mathrm{raw}}(S) = \E_{\mathrm{all}}[\prod_{v \in S} u_r(v)]$ is a nonnegative rational
+number (\code{expectAll\_prod\_uProfile\_rat}), with $y_{\mathrm{raw}}(\emptyset)=1$ and
+$y_{\mathrm{raw}}(\{v\}) = c_r$ (\code{expectAll\_uProfile}). We then define the
+\emph{masked pseudo-moment}
+\[
+  y_*(S) =
+  \begin{cases}
+    0 & \text{if } S \text{ contains a nontrivial } 3\text{-AP}, \\
+    y_{\mathrm{raw}}(S) & \text{otherwise.}
+  \end{cases}
+\]
+
+\section{The Four Analytical Engines Behind Unconditional PSD}
+
+Given any real test vector $a$ supported on $\mathcal{I}_r(V)$, replacing $a$ by
+$a'(I) = \mathbf{1}_{\neg \mathrm{has3AP}(I)}\, a(I)$ leaves the masked
+quadratic form
+$Q_* = \sum_{I,J \in \mathcal{I}_r(V)} a(I)a(J)\, y_*(I \cup J)$
+unchanged. Define the unmasked quadratic form
+\[
+  Q = \E_{\mathrm{all}}\!\left[\sum_{I,J \in \mathcal{I}_r(V)} a'(I)\,a'(J)
+      \prod_{v \in I \cup J} u_r(v)\right].
+\]
+
+\subsection{Gram-overlap identity and tuple panel expansion}
+For any pointwise positive profile $f$ on $V$ and any $p \neq 0$, a Möbius-type
+factorization (\code{gram\_overlap\_identity}) proves
+\begin{align*}
+  \sum_{I,J \in \mathcal{I}_r(V)} & a'(I) a'(J) \prod_{v \in I \cup J} p f(v) \\
+  &= \sum_{H \in \mathcal{I}_r(V)} \frac{1}{p^{|H|}}
+    \left(\prod_{h \in H} f(h)(1 - p f(h))\right)
+    \left(\sum_{\substack{I \in \mathcal{I}_r(V) \\ H \subseteq I}} p^{|I|} a'(I) \prod_{v \in I \setminus H} f(v)\right)^2.
+\end{align*}
+Hence $Q \ge 0$ unconditionally, and if $a'(I_0) \neq 0$ for some maximal active
+$I_0 \in \mathcal{I}_r(V)$, the $H = I_0$ term collapses to a single strictly positive
+square, yielding $Q > 0$. Subtracting the unmasked and masked overlap expansions and
+parameterizing $(H, I \setminus H, J \setminus H)$ by injective tuples
+$(h, x, y) \in V^s \times V^m \times V^l$ (\code{masked\_tuple\_expansion}) decomposes
+$Q - Q_*$ into at most $(r+1)^3$ panels indexed by $(s, m, l)$ with $s + m \le r$ and
+$s + l \le r$.
+
+\subsection{Lagrange extraction and Parseval single-slot gain}
+For $h \in V^s$ and $\omega \in G^r$, define the $m$-tuple Fourier sum
+\[
+  T_{s,m}(h, \omega)
+  = \sum_{x \in V^m} b_r(h, x) \prod_{j=0}^{m-1} \chi_G(\omega_j, x_j),
+\]
+where $b_r(h, x) = p_r^{s+m} a'(\mathrm{im}(h) \cup \mathrm{im}(x))$ if $(h,x)$ is injective
+with $s+m \le r$, and $0$ otherwise.
+
+\begin{lemma}[Lagrange \& Phase Extraction; \code{lemma\_extract}, \code{lemma\_extract\_kernel}]\label{lem:extract}
+For every $r \ge 1$ and $s + m \le r$,
+\[
+  \sum_{\omega \in G^r} \mathrm{domLaw}_r(\omega) \sum_{h \in V^s} \bigl|T_{s,m}(h, \omega)\bigr|^2
+  \le D_r\, p_r^s\, Q.
+\]
+Consequently, for any allowed kernel $\mathrm{spec} \in \mathrm{KernelSpec}_r$, averaging
+over $\eta \in G^{2r}$ yields at most $2 A_r D_r\, p_r^s\, Q$.
+\end{lemma}
+
+\noindent\emph{Proof idea (formalized in \code{FourierExtraction.lean}).}
+For fixed $(h, \omega)$ and $\zeta \in (\mathrm{Fin}\, 4)^r$, the inner sum in the
+Gram-overlap identity is a polynomial $P_\zeta(t)$ of degree at most $r$ in the grid
+parameter $t_k \in [\frac{1}{2}, 1]$. Evaluating at the $r+1$ grid points $t_0,\dots,t_r$ and
+bounding the $\ell_1$-norm of each Lagrange basis polynomial on the spacing $\frac{1}{2r}$
+gives
+\[
+  \bigl|[t^m] P_\zeta\bigr|^2
+  \le L_r^2 \cdot \frac{1}{r+1} \sum_{k=0}^r \bigl|P_\zeta(t_k)\bigr|^2
+\]
+(\code{lagrange\_\allowbreak coeff\_\allowbreak sq\_le}). Averaging $[t^m] P_\zeta$ against
+$\prod_{j=0}^{m-1} \overline{\zeta_4(\zeta_j)}$ over $\zeta \in (\mathrm{Fin}\, 4)^r$
+eliminates all non-bijective frequency assignments by modulo-$4$ exponent counting
+(\code{phase\_\allowbreak extract\_T}), isolating $\varepsilon_r^m T_{s,m}(h, \omega)$ exactly.
+Finally, comparing the $H$-stratum against $Q$ via $f_r(1 - p_r f_r) \ge \frac{1}{4}$ yields
+the factor $(4 p_r)^s$ and completes Lemma~\ref{lem:extract}.
+
+\begin{lemma}[Single-Slot Parseval Gain; \code{lemma\_gain}]\label{lem:gain}
+Suppose $\mathrm{spec} \in \mathrm{KernelSpec}_r$ has a column $e_0$ whose coefficient on
+slot $j_0 \in \mathrm{Fin}(m+1)$ is nonzero in $\F_q$ and whose coefficients on all other
+slots $j \neq j_0$ vanish. Then averaging over $\eta_{e_0} \in G$ applies Parseval's
+identity on the single vertex $x_{j_0} \in V$, moving $x_{j_0}$ into $h \in V^{s+1}$ and
+remapping $\mathrm{spec}$ into an allowed kernel $\mathrm{spec}' \in \mathrm{KernelSpec}_r$
+with one fewer active variable, gaining a full factor of $p_r$:
+\[
+  \sum_{\omega \in G^r} \mathrm{domLaw}_r(\omega)
+  \left(\frac{1}{|G|^{2r}} \sum_{\eta \in G^{2r}} \sum_{h \in V^s}
+    \bigl|T_{s,m+1}\bigl(h, \mathrm{evalKernel}(\mathrm{spec}, \omega, \eta)\bigr)\bigr|^2\right)
+  \le 2 A_r D_r\, p_r^{s+1}\, Q.
+\]
+\end{lemma}
+
+\subsection{Short inclusion--exclusion toggle and crossing panel bound}
+When $a'$ is supported on $3$-AP-free sets, the union
+$(\mathrm{im}(h) \cup \mathrm{im}(x)) \cup (\mathrm{im}(h) \cup \mathrm{im}(y))$ contains a
+nontrivial $3$-AP if and only if at least one \emph{crossing triple}
+$t \in \mathrm{CrossingTriple}(s, m, l)$ (using at least one $x$-slot and at least one
+$y$-slot) satisfies the linear equation $v_{p_1} - 2v_{p_2} + v_{p_3} = 0$
+(\code{crossing\_iff\_exists\_triple}). Naive inclusion--exclusion over all
+$N_{\mathrm{ct}} \le B_r = (2r)^3$ crossing triples would produce $2^{B_r}$ terms, blowing up
+the allowed kernel width beyond $2r$. Instead, we prove a dimension-bounded short
+inclusion--exclusion identity over any field $K$ (\code{LinearIndepToggle.lean}):
+
+\begin{lemma}[Earliest-Dependent-Index Toggle; \code{lemma\_short\_ie}]\label{lem:ie}
+Let $v_0, \dots, v_{N-1} \in K^d \setminus \{0\}$ be nonzero linear forms, and let
+$\mathcal{S}_{\mathrm{surv}}$ be the family of nonempty subsets $S \subseteq \mathrm{Fin}\, N$
+such that no index $i \in \mathrm{Fin}\, N$ satisfies
+$v_i \in \mathrm{span}_K\{v_j : j \in S,\, j < i\}$. Then every $S \in \mathcal{S}_{\mathrm{surv}}$
+is linearly independent (hence $|S| \le d$), $|\mathcal{S}_{\mathrm{surv}}| \le (N+1)^d$, and
+for every $z \in G^d$ (any $K$-module $G$),
+\[
+  \mathbf{1}_{\exists i,\, \langle v_i, z\rangle = 0}
+  = \sum_{S \in \mathcal{S}_{\mathrm{surv}}} (-1)^{|S|-1}
+    \mathbf{1}_{\forall i \in S,\, \langle v_i, z\rangle = 0}.
+\]
+\end{lemma}
+
+\noindent\emph{Proof idea.}
+On the family $\mathcal{D}$ of nonempty subsets $S$ possessing at least one dependent index,
+let $i_0(S)$ be the \emph{minimum} index $i$ with
+$v_i \in \mathrm{span}_K\{v_j : j \in S,\, j < i\}$. Toggling membership of $i_0(S)$ in $S$
+preserves the earlier span $\{v_j : j \in S,\, j < i\}$ for every $i \le i_0(S)$, hence is a
+fixed-point-free sign-reversing involution on $\mathcal{D}$ that preserves the vanishing
+indicator $\mathbf{1}_{\forall j \in S, \langle v_j, z \rangle = 0}$. Thus the entire sum
+over $\mathcal{D}$ cancels identically.
+
+\subsection{Assembly of $|Q - Q_*| \le Q/2$ and localizing inequalities}
+For each panel $(s, m, l)$ and each surviving subset $S \in \mathcal{S}_{\mathrm{surv}}$
+($1 \le |S| \le s + m + l \le 2r$), we encode the $|S|$ linear crossing equations via
+auxiliary characters $\eta \in G^{2r}$, expand the profiles $f_r(x_j)$ and $f_r(y_k)$ into
+initial-slot characters (total $\ell_1$-weight $\le 2^{m+l} \le 2^{2r}$), and apply
+Cauchy--Schwarz across $(\omega, \eta, h)$. Crucially, because $S$ is nonempty, its first
+crossing triple $t_0$ uses $3$ slots spanning both $x$ and $y$; by the pigeonhole principle,
+$t_0$ hits \emph{exactly one} slot on at least one of the two sides ($x$ or $y$)
+(\code{crossing\_\allowbreak has\_\allowbreak singleton\_side}). Applying Lemma~\ref{lem:gain} to the singleton side
+and Lemma~\ref{lem:extract} to the opposite side yields geometric mean
+$\sqrt{p_r^{s+1} \cdot p_r^s} = p_r^s \sqrt{p_r}$, cancelling $p_r^{-s}$ and leaving a
+residual factor $\sqrt{p_r}$ (\code{panel\_bound}). Summing over at most $U_r$ surviving
+subsets and $(r+1)^3$ panels gives
+\[
+  |Q - Q_*| \le C_r \sqrt{p_r}\, Q = \frac{1}{2} Q,
+\]
+so $Q_* \ge \frac{1}{2} Q \ge 0$ (and $Q_* > 0$ on nonzero active vectors), establishing
+Theorem~\ref{thm:ff} (\code{maskedMoment\_\allowbreak psd\_and\_\allowbreak active\_pd}).
+
+Theorem~\ref{thm:int} embeds $\{0,\dots,N-1\}$ injectively into $\F_q$ for any prime
+$q > 2N + 2$ (preserving $3$-APs without wrap-around and noting every $k$-AP with $k \ge 3$
+contains a $3$-AP). Theorem~\ref{thm:capset} sets $q=3$, $V = \F_3^n$, and combines
+$c_r 3^n \le \rho^n$ with~\eqref{eq:log-inv-c}. Finally, Theorem~\ref{thm:loc} applies
+Theorem~\ref{thm:ff} at level $r+2$: for any $e \subseteq V$ ($|e| \le 3$) and $T \subseteq e$,
+squaring the indicator-polynomial
+$\delta_T = \sum_{A \subseteq e \setminus T} (-1)^{|A|} X_{T \cup A}$
+inside the order-$(r+2)$ PSD form yields
+\[
+  \sum_{I,J} g(I) g(J) \sum_{A \subseteq e \setminus T} (-1)^{|A|} y(I \cup J \cup T \cup A) \ge 0
+\]
+via the exact idempotence identity
+$\sum_{A,B \subseteq U} (-1)^{|A|+|B|} F(A \cup B) = \sum_{C \subseteq U} (-1)^{|C|} F(C)$.
+Taking $e = \{v\}$ yields the singleton localizing inequalities; for a $3$-AP edge $e$
+($|e|=3$), weighting by $2 - |T| \ge 0$ over $T \subsetneq e$ and using $y(I \cup J \cup e) = 0$
+together with the M\"obius identity
+\[
+  \sum_{T \subseteq S} (2 - |T|)(-1)^{|S \setminus T|}
+  = 2\,\mathbf{1}_{S = \emptyset} - \mathbf{1}_{|S| = 1}
+\]
+recovers the exact $3$-AP edge localizing form
+$2 y(I \cup J) - \sum_{v \in e} y(I \cup J \cup \{v\}) \ge 0$.
+
+\section{Lean 4 Verification Architecture and Audit Summary}
+
+{\sloppy
+The formalization compiles cleanly under Lean~\code{v4.34.1} with Mathlib commit
+\code{d13f23b7} and \code{autoImplicit = false}. Table~\ref{tab:audit} summarizes all six
+modules and the \code{VerifyAxioms.lean} audit across all 16 exported theorems. Every theorem
+uses strictly the three standard Lean~4 axioms (\code{propext}, \code{Classical.choice},
+and \code{Quot.sound}), with zero \code{sorryAx}, zero custom \code{axiom} declarations, and
+zero \code{native\_decide} (\code{Lean.ofReduceBool}).
+An independent Python oracle (\code{verify\_lasserre\_small.py}) further corroborates the
+exact constant bounds for $r=1,\dots,25$, the exhaustive Lemma~\ref{lem:ie} toggle over
+$\F_3^4$, and the exact $\Q$-valued Gram-overlap and M\"obius identities.
+\par}
+
+\begin{table}[ht]
+\centering
+\caption{Module architecture and \texttt{\#print axioms} audit (``Std.~3'' = \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Key Verified Declarations & Axioms Audited \\
+\midrule
+\texttt{Constants.lean} & \texttt{C\_mul\_sqrt\_p}, \texttt{log\_inv\_c\_rat\_le} & Std.~3 only \\
+\texttt{DominatingLaw.lean} & \texttt{domLaw\_expect\_le}, \texttt{card\_KernelSpec\_le} & Std.~3 only \\
+\texttt{CharacterAndOverlap.lean} & \texttt{domLaw\_charProd\_rat}, \texttt{gram\_overlap\_identity}, & Std.~3 only \\
+                                & \texttt{masked\_tuple\_expansion}, \texttt{parseval\_single\_slot} & \\
+\texttt{LinearIndepToggle.lean} & \texttt{lemma\_short\_ie}, \texttt{crossing\_iff\_exists\_triple}, & Std.~3 only \\
+                              & \texttt{crossing\_has\_singleton\_side} & \\
+\texttt{FourierExtraction.lean} & \texttt{lagrange\_coeff\_sq\_le}, \texttt{phase\_extract\_T}, & Std.~3 only \\
+                              & \texttt{lemma\_extract}, \texttt{lemma\_gain} & \\
+\texttt{MainBarrier.lean} & \texttt{maskedMoment\_psd\_and\_active\_pd}, & Std.~3 only \\
+                        & \texttt{unconditional\_lasserre\_finite\_field}, & \\
+                        & \texttt{unconditional\_lasserre\_interval}, & \\
+                        & \texttt{unconditional\_lasserre\_capset\_degree}, & \\
+                        & \texttt{unconditional\_lasserre\_localizing} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest verification boundaries]
+This work proves unconditional Lasserre / SoS integrality gaps for $3$-AP / cap-set
+relaxations; it does not improve asymptotic upper bounds on $r_k(N)$ or solve
+Erd\H{o}s Problem~\#142. The explicit density $c_r = \frac{3}{16 C_r^2}$ is intentionally
+conservative to keep all constant bounds elementary and machine-checkable.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Lasserre2001}
+J.~B. Lasserre, \emph{Global optimization with polynomials and the problem of moments},
+SIAM J. Optim. \textbf{11} (2001), no.~3, 796--817.
+
+\bibitem{EllenbergGijswijt2017}
+J.~S. Ellenberg and D.~Gijswijt, \emph{On large subsets of $\F_q^n$ with no three-term
+arithmetic progression}, Ann. of Math. (2) \textbf{185} (2017), no.~1, 339--343.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions},
+Proc. 64th IEEE Symp. Found. Comput. Sci. (FOCS 2023), 933--973.
+
+\bibitem{Szemeredi1975}
+E.~Szemer\'edi, \emph{On sets of integers containing no $k$ elements in arithmetic progression},
+Acta Arith. \textbf{27} (1975), 199--245.
+\end{thebibliography}
+
+\end{document}

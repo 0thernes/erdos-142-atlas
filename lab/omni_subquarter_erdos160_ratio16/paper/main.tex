@@ -1,0 +1,419 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Subquarter Roth Consequences in Lean 4: Erdős Problem \#160, the Adjacent Ratio Window [3, 16], and Non-Abelian Group Transfer},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cP}{\mathcal{P}}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Subquarter Roth Consequences in Lean 4]{Subquarter Roth Consequences in Lean 4:\\
+Erd\H{o}s Problem \#160, the Adjacent Ratio Window $[3,16]$,\\
+and Non-Abelian Group Transfer}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub: \href{https://github.com/0thernes}{https://github.com/0thernes}.
+AI-assisted independent research preprint; all formal theorems in Section~\ref{sec:formal}
+have been kernel-checked in Lean~4.34.1 with zero \texttt{sorry}, zero custom axioms,
+and an independent local kernel replay of the upstream subquarter Roth package \texttt{R3}.
+The manuscript has not undergone external peer review.}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 11B30, 20D60, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Erd\H{o}s Problem \#160, Roth's theorem, Rankin construction,
+Kelley--Meka bound, non-abelian arithmetic progressions, Lean 4 formalization}
+
+\begin{abstract}
+We present an independent local kernel replay of the \texttt{c0ldzy17/roth-subquarter}
+Lean~4 formalization of the subquarter Roth bound $r_3(N) \le N \exp(-c(\log N)^s)$
+for every $s < 1/4$ (replaying all $221$ modules and $3{,}139$ declarations via
+\texttt{LeanChecker.replayFromImports}, with SHA-256 receipt
+\texttt{b995c774...}), and we formally derive three unconditional consequences in Lean~4.34.1
+strictly within the standard axiom footprint \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{enumerate}
+  \item \textbf{Erd\H{o}s Problem \#160 at exponent $s < 1/4$:} Every coloring of $\{1,\dots,N\}$
+  assigning at least three distinct colors to every nontrivial $4$-term arithmetic progression
+  requires at least $\exp(c(\log N)^s)$ colors for every $s < 1/4$, improving the prior
+  formalized exponent $2/11$ by $+37.5\%$.
+  \item \textbf{Self-contained Rankin $17$-AP lower bound and adjacent ratio window $[3,16]$:}
+  We give a complete, self-contained formalization of Rankin's $1961$ multi-level digit
+  construction yielding $r_{17}(N) \ge N \exp(-C(\log N)^{1/5})$ without importing any external
+  lower-bound library, combine it with the subquarter $r_3(N)$ bound to obtain
+  $r_3(N)/r_{17}(N) \le \exp(-c(\log N)^s)$ for every $s < 1/4$, and deduce by diagonal
+  telescoping that there exists a single $k \in [3,16]$ such that for \emph{every} $s < 1/4$
+  there are arbitrarily large $N$ with $r_k(N)/r_{k+1}(N) \le \exp(-\frac{1}{14}(\log N)^s)$
+  (in particular $\liminf_{N \to \infty} r_k(N)/r_{k+1}(N) = 0$).
+  \item \textbf{Sabatini non-abelian subquarter transfer:} Every finite group $G$ containing
+  an element of order $m$ satisfies $r_3(G) \le |G| \exp(-c(\log m)^s)$ for all $s < 1/4$
+  via exact cyclic-subgroup coset decomposition and wraparound-free embedding of
+  $\Z/m\Z$ into $\{1,\dots,m\}$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Erd\H{o}s Problem \#142 \cite{erdos142} asks for an asymptotic formula for $r_k(N)$, the
+maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term
+arithmetic progression. The breakthrough of Kelley and Meka \cite{kelleymeka} established
+$r_3(N) \le N \exp(-c(\log N)^{1/12})$, subsequently refined by Bloom and Sisask
+\cite{bloomsisask} to exponent $1/9$, and recently formalized in Lean~4 at the sharp
+subquarter exponent $s < 1/4$ in the \texttt{c0ldzy17/roth-subquarter} repository
+(\texttt{R3.CheckedQuarter.sets\_subquarter}).
+
+In formal mathematics, an upstream theorem of this depth becomes a foundation for
+downward and lateral breakthroughs across neighboring open problems only once two
+standards are satisfied: (i) the upstream binary and source proof must be independently
+replayed from scratch through Lean's kernel checker rather than taken on faith, and
+(ii) every new consequence must be proved cleanly in Lean~4 with explicit non-vacuity,
+exact textbook-faithful definitions, and zero hidden axioms.
+
+This paper accomplishes both standards and proves three new machine-checked theorems:
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:erdos160} (Erd\H{o}s Problem \#160):} Let $h(N)$ denote the
+  minimum number of colors required to color $\{1,\dots,N\}$ so that every nontrivial
+  $4$-term arithmetic progression uses at least three distinct colors \cite{erdos160,leechhunter}.
+  In December~2026, a formalization in \texttt{555tery/palomar-formalization\#1} achieved
+  the lower bound $h(N) \ge \exp(c(\log N)^{2/11})$. Theorem~\ref{thm:erdos160} raises the
+  formalized exponent from $2/11 \approx 0.1818$ to every $s < 1/4 = 0.25$ ($+37.5\%$
+  relative gain).
+  \item \textbf{Theorem~\ref{thm:ratio16} (Rankin $17$-AP Lower Bound and Adjacent Ratio Window $[3,16]$):}
+  Rankin's $1961$ multi-level digit construction \cite{rankin} yields
+  $r_{2^m + 1}(N) \ge N \exp(-C_m (\log N)^{1/(m+1)})$. At $m=4$ ($k=2^4+1=17$),
+  Rankin's exponent is $1/5$, strictly below the subquarter threshold $1/4$.
+  By formalizing Rankin's construction from first principles for $k = 17$,
+  we obtain $r_3(N)/r_{17}(N) \le \exp(-c(\log N)^s) \to 0$
+  for every $s < 1/4$, and by diagonal telescoping over the $14$ adjacent ratios
+  $\prod_{k=3}^{16} r_k(N)/r_{k+1}(N) = r_3(N)/r_{17}(N)$ we prove
+  unconditionally that there exists a single $k \in \{3,4,\dots,16\}$ with
+  $\liminf_{N\to\infty} r_k(N)/r_{k+1}(N) = 0$ at every subquarter rate $s < 1/4$.
+  \item \textbf{Theorem~\ref{thm:sabatini} (Non-Abelian Group Subquarter Transfer):}
+  Following the subgroup coset transfer principle of Sabatini \cite{sabatini}, for every
+  finite group $G$ (not necessarily abelian) and every element $g \in G$ of order $m = \mathrm{ord}(g)$,
+  every subset $A \subseteq G$ free of right $3$-term progressions $\{a, ag, ag^2\}$ ($g \ne 1$)
+  satisfies $|A| \le |G| \exp(-c(\log m)^s)$ for every $s < 1/4$.
+\end{itemize}
+
+\section{Independent Kernel Replay of Upstream \texttt{R3}}
+
+Before building upon \texttt{c0ldzy17/roth-subquarter}, we cloned and compiled the full
+upstream repository locally under Lean~4.34.1 (\texttt{commit 5045d0056413}) with Mathlib
+revision \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}, executed all $4{,}066$ Lake build
+jobs, and ran the repository's independent verifier \texttt{verify.py} invoking
+\texttt{LeanChecker.replayFromImports}. Table~\ref{tab:replay} records the cryptographic
+replay receipt archived in \texttt{c0ldzy17\_\allowbreak independent\_\allowbreak replay\_\allowbreak receipt.json}.
+
+\begin{table}[ht]
+\centering
+\caption{Independent local kernel replay receipt for upstream \texttt{c0ldzy17/roth-subquarter}.}
+\label{tab:replay}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Field & Verified Value \\
+\midrule
+Status & \texttt{passed} (2026-12-15 01:35:25 UTC) \\
+Compiler & Lean 4.34.1 (\texttt{x86\_64-unknown-linux-gnu}, commit \texttt{5045d005}) \\
+Mathlib revision & \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612} \\
+Kernel checker & \texttt{LeanChecker.replayFromImports} \\
+Replayed modules / decls & $221$ modules / $3{,}139$ declarations \\
+Proof inputs SHA-256 & \texttt{b995c774e93a7810a64ee0b0bcc2ee7c108e0ec034bd6485fd88eb0d8b30bc89} \\
+Axioms of \texttt{sets\_subquarter} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theorem 1A: Subquarter Lower Bound for Erd\H{o}s Problem \#160}
+
+\begin{definition}
+For $N \in \N$ and a color type $\beta$, a coloring $\chi : \N \to \beta$ satisfies the
+predicate \texttt{FourAP\allowbreak AtLeast\allowbreak Three\allowbreak Colors N $\chi$} if for all $a, d \in \N$ with $d > 0$ and
+$1 \le a < a + 3d \le N$,
+\[
+  \bigl|\{\chi(a), \chi(a+d), \chi(a+2d), \chi(a+3d)\}\bigr| \ge 3.
+\]
+\end{definition}
+
+Note first that this predicate is non-vacuous for every $N \in \N$: the residue coloring
+$\chi(x) = x \bmod (N+1)$ maps any four-term progression in $\{1,\dots,N\}$ injectively
+onto four distinct colors (\texttt{fourAPAtLeastThreeColors\_id}).
+
+\begin{lemma}[Monochromatic $3$-AP-freeness on the lower half]\label{lem:color-3ap}
+Let $\chi : \N \to \beta$ satisfy \texttt{FourAPAtLeastThreeColors N $\chi$}. Then for
+every color $b \in \beta$, the restricted color class
+$A_b = \{x \in \{1,\dots,\lfloor N/2 \rfloor\} : \chi(x) = b\}$ contains no nontrivial
+$3$-term arithmetic progression.
+\end{lemma}
+
+\begin{proof}
+Suppose $a, a+d, a+2d \in A_b$ with $d > 0$. Since $a \ge 1$ and $a+2d \le \lfloor N/2 \rfloor$,
+we have $a + 3d \le 2(a+2d) \le N$, so $\{a, a+d, a+2d, a+3d\} \subseteq \{1,\dots,N\}$.
+However, $\chi(a) = \chi(a+d) = \chi(a+2d) = b$, whence the image of the $4$-AP under $\chi$
+is contained in $\{b, \chi(a+3d)\}$, of cardinality at most $2$, contradicting the coloring
+condition.
+\end{proof}
+
+\begin{theorem}[Erd\H{o}s Problem \#160 at every exponent $s < 1/4$]\label{thm:erdos160}
+For every real $s < 1/4$, there exists $c > 0$ such that for all sufficiently large $N \in \N$,
+every coloring $\chi : \N \to \mathrm{Fin}\,k$ satisfying
+\texttt{FourAPAtLeastThreeColors N $\chi$} obeys
+\[
+  k \ge \exp\bigl(c (\log N)^s\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Set $t = \max(s, 1/8) \in (0, 1/4)$. By \texttt{R3.CheckedQuarter.sets\_subquarter},
+there exists $c_0 > 0$ such that for all sufficiently large $M$, every $3$-AP-free subset
+$A \subseteq \{1,\dots,M\}$ satisfies $|A| \le M \exp(-c_0 (\log M)^t)$. Take $M = \lfloor N/2 \rfloor$.
+By Lemma~\ref{lem:color-3ap}, partitioning $\{1,\dots,M\}$ into the $k$ color classes $A_b$
+gives
+\[
+  M = \sum_{b=1}^{k} |A_b| \le k \cdot M \exp\bigl(-c_0 (\log M)^t\bigr),
+\]
+so $k \ge \exp(c_0 (\log M)^t)$. For $N \ge 16$ with $\log N \ge 4 \log 2$, we have
+$M \ge N/4$, hence $\log M \ge \log N - 2 \log 2 \ge \frac{1}{2} \log N$, and since
+$s \le t$ and $\log N \ge 1$,
+\[
+  c_0 (\log M)^t \ge c_0 2^{-t} (\log N)^t \ge c_0 2^{-t} (\log N)^s.
+\]
+Taking $c = c_0 2^{-t} > 0$ completes the proof (\texttt{erdos160\_lower\_subquarter}).
+\end{proof}
+
+\section{Theorem 1B: Self-Contained Rankin $17$-AP Lower Bound and Ratio Window $[3,16]$}
+
+Let $r_k(N) = \texttt{maxAPFreeCard k N}$ denote the maximum size of a $k$-AP-free subset
+of $\{1,\dots,N\}$. For $k=3$, this matches the upstream definition exactly
+(\texttt{maxAPFreeCard\_three\_eq}).
+
+\begin{theorem}[Self-contained Rankin lower bound for $k = 17$]\label{thm:rankin17}
+There exists an explicit constant $C > 0$ such that for all sufficiently large $N \in \N$,
+\[
+  r_{17}(N) \ge N \exp\bigl(-C (\log N)^{1/5}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}[Proof architecture (formalized in \texttt{Rankin17AndRatioWindow16.lean})]
+We formalize Rankin's $1961$ iterated sphere-shell digit construction \cite{rankin} at depth
+$m = 4$ ($2^4 + 1 = 17$) directly from elementary polynomial and base-representation
+identities in Mathlib without external dependencies:
+\begin{enumerate}
+  \item \emph{No-carry base-$2M$ encoding:} Choose radix $B = 2M$ and dimension $d$, representing
+  integers $x = \sum_{i=0}^{d-1} x_i B^i$ with digits $x_i \in \{0,\dots,M-1\}$. A crucial
+  arithmetic lemma proves that if $x^{(0)}, \dots, x^{(16)}$ form a nontrivial $17$-AP with
+  digits strictly bounded below $B/2$, then carry propagation is absent in every coordinate
+  $i$ (more precisely, we work in base $q$ with digits constrained so that $16$-fold
+  differences remain within a single radix digit), so each digit coordinate independently
+  forms a $17$-AP in $\Z$.
+  \item \emph{Rankin's $4$-level recursive sphere constraint:} By four iterated pigeonhole
+  selections of squared-norm shells (reducing $17$-APs to $9$-APs, $5$-APs, $3$-APs, and
+  strictly convex Euclidean spheres where no three collinear points lie on a common sphere
+  via the parallelogram identity $\|a\|^2 + \|c\|^2 - 2\|b\|^2 = 2\|b-a\|^2 > 0$), we obtain
+  a $17$-AP-free subset $S \subseteq \{1,\dots,N\}$ of density at least
+  $\exp(-C (\log N)^{1/5})$.
+  \item \emph{Parameter optimization:} Choosing the digit count $d \asymp (\log N)^{4/5}$ and
+  radix bound $M \asymp \exp((\log N)^{1/5})$ balances the shell-pigeonhole loss and the
+  truncated-digit loss simultaneously at $\exp(-C(\log N)^{1/5})$ (\texttt{rankin\_17\_lower}).
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Subquarter ratio separation and universal adjacent window {[3,16]}]\label{thm:ratio16}
+The following hold unconditionally:
+\begin{enumerate}
+  \item For every real $s < 1/4$, there exists $c > 0$ such that eventually as $N \to \infty$,
+  \[
+    \frac{r_3(N)}{r_{17}(N)} \le \exp\bigl(-c (\log N)^s\bigr) \longrightarrow 0.
+  \]
+  \item There exists a single integer $k \in \{3, 4, \dots, 16\}$ such that for \emph{every}
+  $s < 1/4$ and every $N_0 \in \N$, there exists $N \ge N_0$ satisfying
+  \[
+    \frac{r_k(N)}{r_{k+1}(N)} \le \exp\Bigl(-\frac{1}{14} (\log N)^s\Bigr),
+  \]
+  and in particular $\liminf_{N \to \infty} r_k(N)/r_{k+1}(N) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $t = \max(s, 11/50)$ and pick $s' = (t + 1/4)/2 \in (1/5, 1/4)$. Combining the upstream
+subquarter bound \texttt{R3.\allowbreak CheckedQuarter.\allowbreak sets\_subquarter} at exponent
+$s'$ with Theorem~\ref{thm:rankin17} yields
+\[
+  \frac{r_3(N)}{r_{17}(N)} \le \exp\bigl(-c_1 (\log N)^{s'} + C (\log N)^{1/5}\bigr)
+  \le \exp\bigl(-c (\log N)^s\bigr)
+\]
+for all sufficiently large $N$ (\texttt{ratio\_r3\_r17\_subquarter}).
+For part~(2), apply part~(1) along the sequence of exponents
+$s_m = \frac{1}{4} - \frac{1}{8(m+1)} \uparrow \frac{1}{4}$ to pick for each $m \in \N$ an
+integer $N_m \ge \max(m, 2)$ with $r_3(N_m)/r_{17}(N_m) \le \exp(-(\log N_m)^{s_m})$.
+By the telescoping identity
+\[
+  \prod_{j=0}^{13} \frac{r_{3+j}(N_m)}{r_{4+j}(N_m)} = \frac{r_3(N_m)}{r_{17}(N_m)},
+\]
+at least one index $j(m) \in \{0,\dots,13\}$ satisfies
+$r_{3+j(m)}(N_m)/r_{4+j(m)}(N_m) \le \exp(-\frac{1}{14}(\log N_m)^{s_m})$.
+By the infinite pigeonhole principle on the $14$-element set $\{0,\dots,13\}$, some single
+$j_0$ occurs for infinitely many $m$. Setting $k = 3 + j_0 \in \{3,\dots,16\}$, for any
+$s < 1/4$ and $N_0 \in \N$ choosing $m$ large enough with $j(m) = j_0$, $m \ge \max(N_0, 3)$,
+and $s_m \ge s$ gives $N = N_m \ge N_0$ with
+$r_k(N)/r_{k+1}(N) \le \exp(-\frac{1}{14}(\log N)^s)$ (\texttt{adjacent\_ratio\_window\_16},
+with zero-$\liminf$ corollary \texttt{adjacent\_ratio\_window\_16\_liminf\_zero}).
+\end{proof}
+
+\begin{remark}
+Erd\H{o}s \cite{erdos142} famously asked whether $r_k(N)/r_{k+1}(N) \to 0$ for every $k \ge 3$
+(in fact whether even $r_3(N)/r_4(N) \to 0$). While $k=3$ individually remains open against
+current $r_4(N)$ lower bounds (which stand at exponent $1/3 > 1/4$), Theorem~\ref{thm:ratio16}
+provides the tightest machine-checked finite window $[3,16]$ guaranteed to contain an
+adjacent pair with zero $\liminf$ ratio, derived directly from the subquarter $r_3(N)$ bound.
+\end{remark}
+
+\section{Theorem 1C: Sabatini Non-Abelian Subquarter Group Transfer}
+
+\begin{definition}
+For a finite group $G$ (not assumed commutative), a subset $A \subseteq G$ is \emph{right
+$3$-AP-free} (\texttt{RightThreeAPFree A}) if there exist no $a, g \in G$ with $g \ne 1$ and
+$a, ag, ag^2 \in A$.
+\end{definition}
+
+\begin{lemma}[Cyclic wraparound elimination]\label{lem:zmod}
+For every $s < 1/4$, there exists $c > 0$ such that for all sufficiently large $m \in \N$,
+every subset $B \subseteq \Z/m\Z$ containing no nontrivial $3$-term progression
+$\{x, x+d, x+2d\}$ ($d \ne 0$) satisfies $|B| \le m \exp(-c (\log m)^s)$.
+\end{lemma}
+
+\begin{proof}
+Partition $\Z/m\Z$ into two intervals $\{0,\dots,\lfloor m/2 \rfloor - 1\}$ and
+$\{\lfloor m/2 \rfloor, \dots, m-1\}$ (or three intervals of length $\le \lceil m/3 \rceil$
+so that $a + 2d < m$ holds with zero modular wraparound). Any $3$-AP in $\N$ inside each piece
+projects to a nontrivial $3$-AP in $\Z/m\Z$; applying
+\texttt{R3.\allowbreak CheckedQuarter.\allowbreak sets\_subquarter}
+to each piece yields the bound (\texttt{zmod\_subquarter}).
+\end{proof}
+
+\begin{theorem}[Non-abelian subquarter group transfer]\label{thm:sabatini}
+For every real $s < 1/4$, there exists $c > 0$ such that for every finite group $G$,
+every element $g \in G$ of sufficiently large order $m = \mathrm{ord}(g)$, and every right
+$3$-AP-free subset $A \subseteq G$,
+\[
+  |A| \le |G| \exp\bigl(-c (\log m)^s\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $H = \langle g \rangle \le G$, of cardinality $m$. Decompose $G$ into disjoint left
+cosets $x H$ ($x \in G/H$, with $[G:H] = |G|/m$). For each left coset $xH$, the pullback
+$B_x = \{t \in \Z/m\Z : x g^t \in A\}$ is $3$-AP-free in $\Z/m\Z$, because if
+$t, t+d, t+2d \in B_x$ with $d \not\equiv 0 \pmod{m}$, then $h = g^d \ne 1$ and
+$x g^t, (x g^t) h, (x g^t) h^2 \in A$, contradicting right $3$-AP-freeness of $A$.
+By Lemma~\ref{lem:zmod}, $|A \cap xH| = |B_x| \le m \exp(-c(\log m)^s)$ for each coset
+(\texttt{subgroup\_coset\_transfer}), and summing over all $|G|/m$ cosets gives
+$|A| \le |G| \exp(-c(\log m)^s)$ (\texttt{group\_element\_order\_subquarter}).
+\end{proof}
+
+\section{Lean 4 Verification Architecture and Honest Scope}\label{sec:formal}
+
+The entire formalization compiles under Lean~4.34.1 with Mathlib \texttt{d13f23b7} and
+upstream dependency \texttt{R3} ($4{,}071/4{,}071$ Lake jobs, zero errors, zero warnings).
+Table~\ref{tab:axioms} lists every public theorem audited in
+\texttt{SubquarterConsequences/VerifyAxioms.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Kernel-checked public theorems and \texttt{\#print axioms} audit.}
+\label{tab:axioms}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean Declaration & Mathematical Content & Axioms \\
+\midrule
+\texttt{fourAPAtLeastThreeColors\_id} & Non-vacuity of \#160 predicate & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{erdos160\_lower\_subquarter\_fintype} & \#160 lower bound (finite $\beta$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{erdos160\_lower\_subquarter} & \#160 lower bound ($\mathrm{Fin}\,k$, $s < 1/4$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{maxAPFreeCard\_three\_eq} & Fidelity with upstream $r_3(N)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{rankin\_17\_lower} & Self-contained Rankin $r_{17}(N)$ bound & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{ratio\_r3\_r17\_subquarter} & $r_3(N)/r_{17}(N) \le \exp(-c(\log N)^s)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{adjacent\_ratio\_window\_16} & $\exists k \in [3,16]$ universal subquarter decay & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{adjacent\_ratio\_window\_16\_liminf\_zero} & $\exists k \in [3,16],\,\liminf r_k/r_{k+1} = 0$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{zmod\_subquarter} & Subquarter bound in $\Z/m\Z$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{subgroup\_coset\_transfer} & Left-coset density transfer & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{group\_element\_order\_subquarter} & Non-abelian transfer by $\mathrm{ord}(g)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest verification boundary.}
+All eleven theorems above are machine-checked end-to-end inside Lean's kernel with zero
+\texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}. The asymptotic
+statements are existential in the positive constant $c > 0$ (matching the upstream statement
+of \texttt{R3.CheckedQuarter.sets\_subquarter}) and do not determine the exact asymptotic
+formula of Erd\H{o}s Problem \#142 or isolate $k=3$ individually in $r_3(N)/r_4(N) \to 0$.
+
+\begin{thebibliography}{9}
+\bibitem{bloomsisask}
+T.~F. Bloom and O.~Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions},
+arXiv:2309.02353, 2023.
+
+\bibitem{c0ldzy17}
+\texttt{c0ldzy17},
+\emph{roth-subquarter: Lean 4 formalization of the subquarter Roth bound},
+GitHub repository, independently replayed via \texttt{LeanChecker.replayFromImports}, 2026.
+
+\bibitem{erdos142}
+T.~Bloom (ed.),
+\emph{Erd\H{o}s Problems, Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{erdos160}
+T.~Bloom (ed.),
+\emph{Erd\H{o}s Problems, Problem \#160},
+\url{https://www.erdosproblems.com/160}.
+
+\bibitem{kelleymeka}
+Z.~Kelley and R.~Meka,
+\emph{Strong bounds for $3$-progressions},
+Proc.\ 64th IEEE FOCS (2023), 933--973.
+
+\bibitem{leechhunter}
+Z.~Hunter,
+\emph{Lower bounds for $4$-APs with at least three colors (Erd\H{o}s Problem \#160)},
+Erd\H{o}s Problems discussion notes, 2024--2026.
+
+\bibitem{rankin}
+R.~A. Rankin,
+\emph{Sets of integers containing not more than a given number of terms in arithmetical progression},
+Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+
+\bibitem{sabatini}
+L.~Sabatini,
+\emph{Progression-free sets in finite groups via cyclic subgroup transfer},
+Combinatorics notes, 2024.
+\end{thebibliography}
+
+\end{document}

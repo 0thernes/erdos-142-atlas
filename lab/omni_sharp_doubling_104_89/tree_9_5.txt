@@ -1,0 +1,1 @@
+(B 4 (B 2 (B 5 L L) (B 5 (B 1 L L) (B 8 L (B 1 L L)))) (B 3 (B 5 (B 2 L L) (B 2 (B 6 L L) (B 6 L L))) (B 5 (B 2 (B 6 L L) (B 6 L L)) (B 2 (B 1 L L) L))))

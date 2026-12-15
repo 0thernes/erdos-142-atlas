@@ -1,0 +1,261 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-15T04:45:58Z",
+  "drat_trim_bin": "/root/e142_omni/drat-trim",
+  "total_specimens": 25,
+  "verified_specimens": 25,
+  "total_elapsed_sec": 145.691,
+  "specimens_merkle_sha256": "7883877328ac7c27d6b8a5e7253b2b801665395ab19406ea32ca979fe8fc05b1",
+  "specimens": [
+    {
+      "specimen": "pair_0000",
+      "cnf_bytes": 31897,
+      "drat_bytes": 10282717,
+      "cnf_sha256": "4d47687970265f384d7423a61b052efac2108c15138c7c11edd9cd2d40d409aa",
+      "drat_sha256": "308355c383d41a78d949ae7dc066595273c6528ae09d13501ba659b21e836846",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 2.7515
+    },
+    {
+      "specimen": "pair_0001",
+      "cnf_bytes": 31897,
+      "drat_bytes": 12710093,
+      "cnf_sha256": "5226ab5428bed762d68512a2ce48aedde838dd71d86ce15b3b2f97f053e455b9",
+      "drat_sha256": "71e649a670ff3aac4b4b352abd846c6151fdc8ccf0ceb59774b1b5caf3303c8e",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 3.474
+    },
+    {
+      "specimen": "pair_0002",
+      "cnf_bytes": 31903,
+      "drat_bytes": 15319990,
+      "cnf_sha256": "12feeb2f77b6052946d25359e383d9f0d316ba1d2bfdbb9f411493042b56cceb",
+      "drat_sha256": "412ddce3a4bec451b004a7ecfa5099d51b5a90a710bb783bd4789bf75fabe59e",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.0034
+    },
+    {
+      "specimen": "pair_0003",
+      "cnf_bytes": 31903,
+      "drat_bytes": 17685166,
+      "cnf_sha256": "00601d11dec95ee60be9202a76e0d72f6b4c005d70ab7bbb752d6a4c5e42a998",
+      "drat_sha256": "80a9f101f6958ede5b577ef459ff6eb4fb82fd36d117f61ebba4e3e944615bef",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.9825
+    },
+    {
+      "specimen": "pair_0004",
+      "cnf_bytes": 31897,
+      "drat_bytes": 10627466,
+      "cnf_sha256": "85084797bc46a288ab9360ec8985f954f36d40074238b99b9700ddd0e1e0b1ab",
+      "drat_sha256": "0efff0e2c8f91fcad36b9b734abf0b66138b2c2e0dc93468e2aa7532e617c10b",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 6.8129
+    },
+    {
+      "specimen": "pair_0005",
+      "cnf_bytes": 31897,
+      "drat_bytes": 11321495,
+      "cnf_sha256": "71d37629f93fcd715bb151eff24bd62c44b04f5bf0b221ef81a124bb04e3e297",
+      "drat_sha256": "714bae8aa77a8664d74ab0d1c1622e6f15c86ee9108ed769c1258cbf62caa029",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.1899
+    },
+    {
+      "specimen": "pair_0006",
+      "cnf_bytes": 31900,
+      "drat_bytes": 15295312,
+      "cnf_sha256": "b24abf0cbfc9004a94df11336d932c7482bfcdbb5dcd78a437304058ee99b704",
+      "drat_sha256": "8a964dd84811e929ed8a9da799a4f8a86c8b27a607f9a753a827cff0c6a73a4e",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 7.008
+    },
+    {
+      "specimen": "pair_0007",
+      "cnf_bytes": 31898,
+      "drat_bytes": 11534250,
+      "cnf_sha256": "444946e81ead1791fcb514196b644c556ee1ccd695ae1ff35b95556a738ab357",
+      "drat_sha256": "2703aa643eda31f703300db2884a9d1c05fe57cd9a918cd11b6334b58d8acfe8",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 4.4109
+    },
+    {
+      "specimen": "pair_0008",
+      "cnf_bytes": 31901,
+      "drat_bytes": 13985164,
+      "cnf_sha256": "d0cd8380aef21f360326f9082198cddbf8842758e1c7ab2526b9d76d84b792f9",
+      "drat_sha256": "0c14e32483ce2eeb83ed4660d2c83a809e846aa8e996f617ae3cc840802d3633",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.1867
+    },
+    {
+      "specimen": "pair_0009",
+      "cnf_bytes": 31904,
+      "drat_bytes": 14856376,
+      "cnf_sha256": "097ed8fd828b748f0a3b5c3abcb9106e5949ab90af96cd0481f132b560ef9512",
+      "drat_sha256": "6ab80f303eb097c7ad9c1c87da6b0b291180421bc3787728b81d9c7a584abdc3",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 4.7735
+    },
+    {
+      "specimen": "pair_0010",
+      "cnf_bytes": 31907,
+      "drat_bytes": 16255289,
+      "cnf_sha256": "9137c4ce1c798c1bd51b38a2022aa31ae29d089fd9ded47fc0b4d191986985dc",
+      "drat_sha256": "76ded1b5a5cf9b283e4308314124834d3a9268d092292997edd30113643225a2",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 8.6401
+    },
+    {
+      "specimen": "pair_0011",
+      "cnf_bytes": 31904,
+      "drat_bytes": 16605991,
+      "cnf_sha256": "b403c1d3d5ca6a2bd8c4fff42a3064c3173a7443ec57182f140eaf81f7a2131c",
+      "drat_sha256": "87252b9b33150e8e96c8b9f9dd369d68c578ef2cb8a876ee4f2b37e8e6757512",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.4282
+    },
+    {
+      "specimen": "pair_0012",
+      "cnf_bytes": 31907,
+      "drat_bytes": 12886648,
+      "cnf_sha256": "119e292ea7b79970c64c15299ecabde0c04035ed7816d2bee2e20828b49e8b5c",
+      "drat_sha256": "0e62e64eda1106f356f14a716bd59bd1b8d460b59b23790045190de339e454da",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 4.1214
+    },
+    {
+      "specimen": "pair_0013",
+      "cnf_bytes": 31910,
+      "drat_bytes": 12874597,
+      "cnf_sha256": "919dbf9d5b8139e275e5d809d2e56dbd0d6252498f170014c88c8e58bc6119f6",
+      "drat_sha256": "1b1007b4743455f00cdd172f5a9fbc96438449f3e5c40580c4878cc5dbffb1b2",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 3.8573
+    },
+    {
+      "specimen": "pair_0014",
+      "cnf_bytes": 31910,
+      "drat_bytes": 10703541,
+      "cnf_sha256": "5e5ebb8dbc58dc5005dbbd52b3c6cae1440136f04930693c3fbb9bdcb545660b",
+      "drat_sha256": "8462716aded2b8a6f6c3aa2cc028e5b5c3cedd5eb271378883c3ef6ad3ab0c84",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 4.256
+    },
+    {
+      "specimen": "pair_0015",
+      "cnf_bytes": 31900,
+      "drat_bytes": 17990842,
+      "cnf_sha256": "37ad2db0717ad5fbd946ecf03a7d0b1643075e5b04eeca0251ada17a2381b48e",
+      "drat_sha256": "8e2c01856425ee43542cbb18379bbd09c1c2c575c27ec96046adf0cf95fd3a5a",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.5961
+    },
+    {
+      "specimen": "pair_0016",
+      "cnf_bytes": 31903,
+      "drat_bytes": 19774507,
+      "cnf_sha256": "6259e0fe5f2516104b06df3ce8672cacb32129bc6f497df3a60eb57d6940e3cb",
+      "drat_sha256": "a8973bff2e57f51bbc14e4167eaa77b904d95dee78d8f9a0cf94f2a353a99d7c",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 10.1395
+    },
+    {
+      "specimen": "pair_0017",
+      "cnf_bytes": 31896,
+      "drat_bytes": 15359971,
+      "cnf_sha256": "e5389bab0837e94e2907b73ee4a426b6fa464f8303836c6ed969f017640bb4db",
+      "drat_sha256": "b856d564da47ff6ee7ce8b228ceae3e24e353b91eb203e8679999c3a70f0c8de",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.926
+    },
+    {
+      "specimen": "pair_0018",
+      "cnf_bytes": 31897,
+      "drat_bytes": 11732769,
+      "cnf_sha256": "5358864a1d08db2923d8d978b5521d7e052177bdf52a5710c0e9aaae175d7ac3",
+      "drat_sha256": "c8ca13edf11e2a19a84c13bd218f6201bcb700a88d009f62b358e635e694b42d",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 4.6941
+    },
+    {
+      "specimen": "pair_0019",
+      "cnf_bytes": 31900,
+      "drat_bytes": 14910237,
+      "cnf_sha256": "d21daaaede6911e4a03d2fab00b572e92ed2f38a134475565652f555fd1d650c",
+      "drat_sha256": "1dfd6b196eb84e56b40e840e8a30a53595022b9e7aa86378b77b1c95ca468754",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 4.1862
+    },
+    {
+      "specimen": "pair_0020",
+      "cnf_bytes": 31900,
+      "drat_bytes": 14054536,
+      "cnf_sha256": "7dcadcc957d6f407e22645b318e054c510ed8096776e8fc8bb7b2186c0cbd18d",
+      "drat_sha256": "ec5b596eb93cda2ec23f5accb36045972c661ca1a7ef8e8b614dfff0b308ea80",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 5.0858
+    },
+    {
+      "specimen": "pair_0021",
+      "cnf_bytes": 31903,
+      "drat_bytes": 16248049,
+      "cnf_sha256": "3d8e1db852f1e51d3232359286561bfe72a9bacd7926ad83b6a582a6525d0a54",
+      "drat_sha256": "ee9f8bb12b0ad175959edf316d69d7f189cdbbe4dba0f01f53399b947da0ef6d",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 7.3964
+    },
+    {
+      "specimen": "pair_0022",
+      "cnf_bytes": 31900,
+      "drat_bytes": 13328292,
+      "cnf_sha256": "598aabb59e187bbe79c71aa03464e8fa086f8128d0748d2f52ba819af3968674",
+      "drat_sha256": "ae8af5bb600b0187caba07d29c12debe0ab9cec7098b9fb3402a8015d53eb48e",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 7.5228
+    },
+    {
+      "specimen": "pair_0023",
+      "cnf_bytes": 31903,
+      "drat_bytes": 16655332,
+      "cnf_sha256": "5454167c8101c5d9f00f82b57546bcba90f9132b331370982030aba4609c8a6e",
+      "drat_sha256": "453a47f519632f86d206acfb5efdc6135b393708979118ef11d726ce8de57f11",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 8.9466
+    },
+    {
+      "specimen": "pair_0024",
+      "cnf_bytes": 31903,
+      "drat_bytes": 15392982,
+      "cnf_sha256": "28395237e1c010130e5edec7dcc49fe0683013b647929b2a56f818da2cffa21d",
+      "drat_sha256": "5500ca4cae2e5adf4ff01bcbf43be47c80ca9a088e568c93ea31c71abd31bc0e",
+      "drat_trim_rc": 0,
+      "verified": true,
+      "trim_sec": 6.1394
+    }
+  ]
+}

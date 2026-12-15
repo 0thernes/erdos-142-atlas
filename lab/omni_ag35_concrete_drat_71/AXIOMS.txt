@@ -1,0 +1,13 @@
+ℹ [5/5] Replayed ConcreteAG35.VerifyAxioms
+info: ConcreteAG35/VerifyAxioms.lean:11:0: 'ConcreteAG35.blocker2_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:12:0: 'ConcreteAG35.blocker2_evenData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:13:0: 'ConcreteAG35.blocker2_oddData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:14:0: 'ConcreteAG35.ag25_blocker_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:15:0: 'ConcreteAG35.planeSize_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:16:0: 'ConcreteAG35.sum_pencil_planeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:17:0: 'ConcreteAG35.singleton_pencil_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:18:0: 'ConcreteAG35.sum_planeWeight_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:19:0: 'ConcreteAG35.ag35_B53_forced_large_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:20:0: 'ConcreteAG35.ag35_B53_canonical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConcreteAG35/VerifyAxioms.lean:21:0: 'ConcreteAG35.ag35_B54_forced_large_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).

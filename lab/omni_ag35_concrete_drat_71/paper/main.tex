@@ -1,0 +1,390 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title[Concrete $\AG(3,5)$ Geometry in Lean 4 and DRAT Certification of $r_5(\F_5^3) \le 71$]{%
+  Concrete Zero-Mathlib Lean 4 Geometry of $\AG(3,5)$\\
+  and Complete 2,759-Pair \texttt{drat-trim} Certification of $r_5(\F_5^3) \le 71$}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \href{https://github.com/0thernes}{https://github.com/0thernes}.
+Lean~4 formalization verified in zero-Mathlib Lean~4.35.0 (\code{ConcreteAG35});
+UNSAT certification verified by unmodified \code{drat-trim}.}
+
+\subjclass[2020]{Primary 05B25, 51E21, 11B25; Secondary 68V15, 68V20}
+\keywords{Erd\H{o}s Problem \#142, affine blocking sets, $\AG(3,5)$, $5$-term arithmetic progressions,
+Lean 4 formalization, DRAT proof certification}
+
+\begin{document}
+
+\begin{abstract}
+Every $5$-term arithmetic progression ($5$-AP) in $\F_5^3$ is precisely an affine line of
+$\AG(3,5)$, so bounding $r_5(\F_5^3)$ from above is equivalent to bounding the minimum size
+$b(\AG(3,5))$ of an affine line-blocking set from below. We establish two machine-checked
+advances on this finite-field slice of Erd\H{o}s Problem~\#142. First, in a completely
+self-contained, zero-Mathlib Lean~4 library (\code{ConcreteAG35}, Lean~4.35.0, zero
+\code{sorry}, zero custom axioms, zero \code{native\_decide}), we construct the concrete
+incidence geometry of $\AG(2,5)$ on $\mathrm{Fin}\,5 \times \mathrm{Fin}\,5$ ($25$ points,
+$30$ lines) and $\AG(3,5)$ on $\mathrm{Fin}\,5^3$ ($125$ points, $775$ lines, $155$ planes in
+$31$ parallel classes, $4{,}650$ line--plane flags) and prove without a single abstract
+geometry hypothesis that: (i)~every planar blocker of $\AG(2,5)$ has size at least $9$;
+(ii)~every $53$-point blocker of $\AG(3,5)$ admits a parallel class whose slices satisfy
+$(9,9,9,9,17)$ or $(9,9,9,10,16)$ up to $\AGL(1,5)$; and (iii)~every $54$-point blocker of
+$\AG(3,5)$ contains a plane of size at least $16$ (discharging every abstract geometric
+assumption of earlier pencil-weight arguments). Second, combining this concrete canonical
+split with the $z$-preserving affine subgroup of order $300{,}000$, we reduce the existence
+of a $53$-point blocker to exactly $2{,}759$ canonical pairs of planar $9$-blockers across
+all $6$ $\AGL(2,5)$-orbits of the $28{,}375$ planar $9$-blockers, generate complete DRAT
+refutations for all $2{,}759$ instances, and independently verify $2{,}759/2{,}759$ proofs
+with unmodified \code{drat-trim} ($1{,}485{,}349{,}746$ verified DRAT steps, $0$ failures,
+master SHA-256 \code{b79ee002\ldots cfb68e1}), certifying $b(\AG(3,5)) \ge 54$ and hence
+$r_5(\F_5^3) \le 71$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $r_k(G)$ denote the maximum cardinality of a subset of an abelian group $G$ containing
+no nontrivial $k$-term arithmetic progression ($k$-AP). For $G = \F_5^3$ and $k = 5$, any
+nontrivial $5$-AP $\{a + t d : t \in \F_5\}$ ($d \neq 0$) is literally an affine line of
+the $3$-dimensional affine space $\AG(3,5)$. Consequently, a subset $A \subseteq \F_5^3$ is
+$5$-AP-free if and only if its complement $B = \F_5^3 \setminus A$ is an \emph{affine
+blocking set} meeting every one of the $775$ affine lines of $\AG(3,5)$. Thus
+\[
+  r_5(\F_5^3) = 125 - b(\AG(3,5)),
+\]
+where $b(\AG(3,5))$ is the minimum cardinality of a line-blocking set in $\AG(3,5)$.
+
+By the Jamison--Brouwer--Schrijver theorem~\cite{Jamison1977,BrouwerSchrijver1978}, any
+blocking set of $\AG(2,q)$ has size at least $2q-1$, giving $b(\AG(2,5)) \ge 9$, while in
+$\AG(3,q)$ the polynomial method yields $b(\AG(3,q)) \ge 3q - 2 = 13$ (or $b(\AG(3,5)) \ge 54$
+only via deeper geometric and computational analysis). Previous pencil-weight formalizations
+for $|B|=53$ and $|B|=54$ relied on \emph{abstract} axiomatized incidence/parity records rather
+than constructing $\AG(3,5)$ concretely on $\F_5^3$, and previous SAT checks for $B = 53$
+relied on unverified solver outputs rather than independently checked DRAT proofs.
+
+This paper closes both gaps simultaneously with two main deliverables:
+
+\begin{theorem}[Concrete Zero-Mathlib Lean~4 Geometry of $\AG(2,5)$ and $\AG(3,5)$;
+\code{ConcreteAG35}]
+\label{thm:lean}
+On the concrete finite types $\mathrm{Pt}_2 = \mathrm{Fin}\,5 \times \mathrm{Fin}\,5$ and
+$\mathrm{Pt}_3 = \mathrm{Fin}\,5 \times \mathrm{Fin}\,5 \times \mathrm{Fin}\,5$ (with zero
+Mathlib imports and zero abstract incidence hypotheses):
+\begin{enumerate}[label=(\roman*)]
+  \item (\code{ag25\_blocker\_ge\_9}) Every concrete line-blocking set $B : \mathrm{Pt}_2 \to \mathrm{Bool}$
+    of $\AG(2,5)$ satisfies $|B| \ge 9$.
+  \item (\code{ag35\_B53\_forced\_large\_plane}, \code{ag35\_B53\_canonical\_split}) Every
+    concrete $53$-point blocking set $B : \mathrm{Pt}_3 \to \mathrm{Bool}$ of $\AG(3,5)$
+    admits a normal direction $n \in \mathrm{PG}(2,5)$ and an affine reindexing
+    $z \mapsto a z + b$ ($a \in \F_5^\times$, $b \in \F_5$) such that the five parallel
+    plane slices $\pi_c = \{p \in \F_5^3 : n \cdot p = c\}$ satisfy
+    \[
+      |B \cap \pi_b| = |B \cap \pi_{a+b}| = |B \cap \pi_{2a+b}| = 9
+    \]
+    and either $(|B \cap \pi_{3a+b}|, |B \cap \pi_{4a+b}|) = (9, 17)$ or
+    $(|B \cap \pi_{3a+b}|, |B \cap \pi_{4a+b}|) = (10, 16)$.
+  \item (\code{ag35\_B54\_forced\_large\_plane}) Every concrete $54$-point blocking set
+    $B : \mathrm{Pt}_3 \to \mathrm{Bool}$ of $\AG(3,5)$ contains a plane $\pi$ with
+    $|B \cap \pi| \ge 16$, forcing its parallel class to have sorted slice profile in
+    $\{(9,9,9,9,18),\,(9,9,9,10,17),\,(9,9,9,11,16),\,(9,9,10,10,16)\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete $2{,}759$-Pair \code{drat-trim} Certification of $r_5(\F_5^3) \le 71$]
+\label{thm:drat}
+No $53$-point line-blocking set exists in $\AG(3,5)$. Every one of the $2{,}759$ canonical
+pairs of planar $9$-blockers on slices $(z=0, z=1)$ is refuted by a complete DRAT proof
+independently verified (\code{s VERIFIED}, exit code~$0$) by unmodified \code{drat-trim}
+across $1{,}485{,}349{,}746$ total DRAT proof steps ($26{,}162{,}589{,}954$ bytes), with
+cryptographic master Merkle root
+\[
+  \code{b79ee0025824793115a5a661015a2ef8c067ba57c6e08d2157b393e18cfb68e1}.
+\]
+Consequently, $b(\AG(3,5)) \ge 54$ and $r_5(\F_5^3) \le 125 - 54 = 71$.
+\end{theorem}
+
+\section{Concrete Zero-Mathlib Lean 4 Geometry (\code{ConcreteAG35})}
+
+Our Lean~4 formalization builds every geometric object explicitly from $\mathrm{Fin}\,5$
+arithmetic without Mathlib, proving all double-counting identities by structural induction
+on finite lists (\code{sumNat}, \code{sumInt}) and kernel-checked decidable verifiers
+(\code{decide}, never \code{native\_decide}).
+
+\subsection{Planar incidence, moments, parity bounds, and $|B| \ge 9$ (\code{Affine2D.lean})}
+We define the $6$ projective normals $\mathrm{dir}_2 : \mathrm{Fin}\,6 \to \F_5^2$
+$\{(1,0),(0,1),(1,1),(1,2),(1,3),(1,4)\}$ and the $30$ lines $\mathrm{Line}_2 = \mathrm{Fin}\,6 \times \F_5$,
+with incidence $a x + b y = c$ in $\F_5$. For any $B : \mathrm{Pt}_2 \to \mathrm{Bool}$ of
+size $s = |B|$ meeting every line ($\mathrm{IsBlocker}_2(B)$), letting $t_i$ denote the number
+of lines meeting $B$ in exactly $i$ points ($1 \le i \le 5$), concrete flag double-counting
+(\code{blocker2\_moments}) establishes
+\begin{equation}\label{eq:moments}
+  \sum_{i=1}^5 t_i = 30, \qquad
+  \sum_{i=1}^5 i\, t_i = 6 s, \qquad
+  \sum_{i=1}^5 i(i-1)\, t_i = s(s-1).
+\end{equation}
+Counting pairs of even-occupancy lines ($i \in \{2,4\}$) through points of $B$ and points
+outside $B$ proves concrete parity inequalities (\code{blocker2\_evenData},
+\code{blocker2\_oddData}):
+\begin{itemize}[leftmargin=2em]
+  \item If $s$ is even, then $E = t_2 + t_4 \ge 6$ and
+    $9 t_2 + 13 t_4 \le 3 s + E(E-1)$.
+  \item If $s$ is odd, then $30 - t_2 - t_4 \ge 6$ and $25 - s \le 3 t_2 + t_4$.
+\end{itemize}
+To prove \code{ag25\_blocker\_ge\_9}, suppose $|B| \le 8$. Adding arbitrary points yields an
+$8$-point blocker $B_8$ ($s = 8$). No $5$-line can occur (its parallel class would force
+$|B_8| \ge 5 + 4 = 9$), so $t_5 = 0$. Furthermore, any three distinct $4$-lines cover at
+least $4 + 3 + 2 = 9 > 8$ points by concrete inclusion--exclusion on $\mathrm{Pt}_2$
+(verified using the pairwise-intersection lemma \code{ag25\_lines\_meet\_le\_one}), giving
+$t_4 \le 2$. Solving \eqref{eq:moments} with $s=8, t_5=0$ yields $t_3 = 10 - 3 t_4$ and
+$t_2 = 3 t_4 - 2$, so $E = t_2 + t_4 = 4 t_4 - 2$. Combining $E \ge 6$ with $t_4 \le 2$
+forces $t_4 = 2$, $t_2 = 4$, $E = 6$, which contradicts
+$9 t_2 + 13 t_4 = 62 \le 24 + 6 \cdot 5 = 54$. Hence $|B| \ge 9$ for every concrete blocker
+of $\AG(2,5)$.
+
+\subsection{3D plane pullback, 6-plane pencils, and 4,650-flag vanishing (\code{Affine3D.lean})}
+We enumerate all $31$ projective normals in $\mathrm{PG}(2,5)$ (\code{allDir3}), the $155$
+planes $\mathrm{Plane}_3 = \mathrm{Dir}_3 \times \F_5$, and the $775$ lines of $\AG(3,5)$.
+For each plane $\pi = (n, c)$, we construct explicit concrete bijections
+$\mathrm{planeIso}_\pi : \mathrm{Pt}_2 \to \mathrm{Pt}_3$ and
+$\mathrm{lineEmbed}_\pi : \mathrm{Line}_2 \to \mathrm{Line}_3$ preserving incidence, pulling
+every 3D blocker $B$ back to a concrete 2D blocker $\mathrm{restrictPlane}(B, \pi)$ of
+$\AG(2,5)$. This immediately transfers $|B \cap \pi| \ge 9$ (\code{planeSize\_ge\_9}), all
+moment identities~\eqref{eq:moments}, and both parity bounds to every one of the $155$ planes.
+
+Because each line $L \subset \AG(3,5)$ lies in exactly $6$ planes whose union partitions
+$\F_5^3 \setminus L$, concrete double-counting proves the pencil identity
+(\code{sum\_pencil\_planeSize})
+\[
+  \sum_{\pi \ni L} |B \cap \pi| = |B| + 5\,|B \cap L|.
+\]
+In particular, if a plane $\pi$ contains a $1$-line $L$ ($|B \cap L|=1$), the remaining five
+planes through $L$ each have size at least $9$, yielding the singleton-line bound
+(\code{singleton\_pencil\_bound}): $|B \cap \pi| + 45 \le |B| + 5$.
+
+For any integer weight vector $k : \{1,\dots,5\} \to \Z$, define the weighted plane functional
+\[
+  W_{|B|,k}(\pi)
+  = \sum_{L \subset \pi} \bigl(6|B \cap \pi| - |B| - 5|B \cap L|\bigr)\, k(|B \cap L|)
+  = \sum_{i=1}^5 (6 s_\pi - |B| - 5 i)\, k(i)\, t_i(\pi).
+\]
+Swapping the sum over all $4{,}650$ incident line--plane flags $(L, \pi)$ and applying
+\code{sum\_pencil\_planeSize} proves (\code{sum\_planeWeight\_eq\_zero}):
+\begin{equation}\label{eq:flag0}
+  \sum_{n \in \mathrm{PG}(2,5)} \sum_{c \in \F_5} W_{|B|,k}(n, c) = 0.
+\end{equation}
+
+\subsection{Forced large planes for $|B|=53$ and $|B|=54$, and the canonical split}
+Assume for contradiction that every plane has size $9 \le s \le 15$. For a given $(|B|, k)$,
+our kernel-checked decision procedure \code{checkPlaneBound} exhaustively verifies lower
+bounds $\mathrm{minW}(s) \le W_{|B|,k}(\pi)$ over all nonnegative integer tuples
+$(t_1,\dots,t_5)$ obeying \eqref{eq:moments}, the parity bounds, and the singleton-line
+bound ($t_1 > 0 \implies s + 45 \le |B| + 5$). Table~\ref{tab:weights} displays the exact
+certificates verified by \code{decide} in \code{Affine3D.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact integer pencil-weight certificates verified in \code{ConcreteAG35/Affine3D.lean}.}
+\label{tab:weights}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Case & Weight vector $k(1..5)$ & $\mathrm{minW}(9)$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$ & Min class sum \\
+\midrule
+$|B|=53$ & $(3, 4, 2, -1, -4)$ & $-540$ & $-112$ & $274$ & $609$ & $875$ & $1410$ & $1419$ & $+73 > 0$ \\
+$|B|=54$ & $(6, 9, 7, 0, -7)$ & $-1650$ & $-705$ & $240$ & $1185$ & $2121$ & $2835$ & $3770$ & $+5 > 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since every parallel class of $5$ planes sums to $|B|$, checking all compositions of
+$|B| - 45 \in \{8, 9\}$ into five summands in $\{0,\dots,6\}$ (\code{class\_minW53\_ge\_73},
+\code{class\_minW54\_ge\_5}) shows that every one of the $31$ parallel classes has weight at
+least $+73$ (for $|B|=53$) or $+5$ (for $|B|=54$). Summing over all $31$ classes yields
+$0 \ge 31 \cdot 73 = 2263$ (resp.\ $0 \ge 31 \cdot 5 = 155$), contradicting~\eqref{eq:flag0}.
+Thus there exists a plane of size at least $16$ (\code{ag35\_B53\_forced\_large\_plane},
+\code{ag35\_B54\_forced\_large\_plane}).
+
+For $|B|=53$, the four remaining planes in that parallel class have sizes $\ge 9$ summing to
+$\le 37$, forcing the sorted profile $(9,9,9,9,17)$ or $(9,9,9,10,16)$. Sharp $2$-transitivity
+of $\AGL(1,5)$ on $\F_5$ ($a = c_4 - c_3 \neq 0$, $b = c_4 + a$) maps $3 \mapsto c_3$ and
+$4 \mapsto c_4$, proving \code{ag35\_B53\_canonical\_split} concretely inside Lean~4.
+
+\section{Symmetry Reduction and Complete 2,759-Pair \code{drat-trim} Certification}
+
+Applying an affine automorphism of $\AG(3,5)$ sends the canonical parallel class of
+Theorem~\ref{thm:lean}(ii) to the horizontal slices $z = 0,1,2,3,4$ with
+\[
+  |B_0| = |B_1| = |B_2| = 9, \qquad |B_3| \le 10, \qquad |B_3| + |B_4| \le 26, \qquad |B_4| \ge 16.
+\]
+Exhaustive enumeration shows $\AG(2,5)$ has exactly $28{,}375$ blocking sets of size $9$,
+partitioning into $6$ orbits under $\AGL(2,5)$ ($|\AGL(2,5)| = 12{,}000$). The
+$z$-preserving affine subgroup
+\[
+  H = \bigl\{(x,y,z) \mapsto A(x,y) + z\,v + b : A \in \GL(2,5),\, v,b \in \F_5^2\bigr\},
+  \qquad |H| = 300{,}000,
+\]
+preserves every individual slice $z = c$ and acts transitively on each $\AGL(2,5)$-orbit of
+$B_0$, while the stabilizer of $B_0$ together with the $25$ vertical shears $(x,y,z) \mapsto
+(x,y,z) + z(v_1,v_2,0)$ reduces all $28{,}375^2 = 805{,}140{,}625$ ordered pairs $(B_0, B_1)$
+to exactly $2{,}759$ canonical pairs (Table~\ref{tab:orbits}).
+
+\begin{table}[ht]
+\centering
+\caption{Decomposition of the $28{,}375$ planar $9$-blockers of $\AG(2,5)$ into $6$
+$\AGL(2,5)$-orbits and the resulting $2{,}759$ canonical slice pairs $(B_0, B_1)$.}
+\label{tab:orbits}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Orbit & Representative Bitmask & Orbit Size & Stabilizer Order & Canonical Pairs \\
+\midrule
+0 & \code{33047056} & $375$ & $32$ & $47$ \\
+1 & \code{24920592} & $12{,}000$ & $1$ & $1{,}135$ \\
+2 & \code{20857360} & $3{,}000$ & $4$ & $323$ \\
+3 & \code{26952208} & $3{,}000$ & $4$ & $290$ \\
+4 & \code{11444752} & $6{,}000$ & $2$ & $575$ \\
+5 & \code{3072528} & $4{,}000$ & $3$ & $389$ \\
+\midrule
+Total & --- & $28{,}375$ & --- & $2{,}759$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{SAT encoding and independent \code{drat-trim} verification}
+For each canonical pair $(B_0, B_1)$ in \code{canonical\_pairs\_2759.json}, we encode the
+remaining $75$ points ($z \in \{2,3,4\}$) by Boolean variables $x_1,\dots,x_{75}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item For each of the $775$ lines $L \subset \AG(3,5)$ not already hit by $B_0 \cup B_1$,
+    add the positive disjunction $\bigvee_{p \in L,\, z(p) \ge 2} x_p$.
+  \item Encode the four cardinality constraints $|B_2| \le 9$, $|B_3| \le 10$,
+    $|B_3| + |B_4| \le 26$, and $|B_4| \ge 16$ via exact Sinz~(2005) sequential counters
+    (\code{seqcounter}), producing CNFs with $1{,}137$--$2{,}021$ variables and
+    $2{,}487$--$4{,}305$ clauses.
+\end{enumerate}
+Each CNF is refuted by unmodified CaDiCaL (v1.9.5 via PySAT on pairs $0..534$ in ASCII DRAT
+and native Linux v1.7.3 on the remaining $2{,}224$ pairs in binary DRAT) and immediately
+piped together with its exact DIMACS CNF into unmodified \code{drat-trim}~\cite{WetzlerHeuleHunt2014}.
+Every pair is accepted if and only if \code{drat-trim} returns exit code~$0$ and prints
+\code{s VERIFIED}.
+
+{\sloppy
+Table~\ref{tab:drat} summarizes the complete cryptographic certification receipt
+(\code{b53\_drat\_\allowbreak certification\_receipt.json}), together with an independent
+fresh replay (\code{replay\_drat\_specimens.py}, recorded in
+\code{drat\_specimens\_\allowbreak replay\_receipt.json}) of $25$ archived ASCII CNF+DRAT
+specimens.
+\par}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the complete $2{,}759$-pair \code{drat-trim} UNSAT certification of
+$|B|=53$ and independent specimen replay.}
+\label{tab:drat}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Metric & Verified Value \\
+\midrule
+Canonical slice pairs certified & $2{,}759 / 2{,}759$ ($100\%$, $0$ SAT counterexamples, $0$ failures) \\
+Total verified DRAT proof steps & $1{,}485{,}349{,}746$ (min $219{,}084$; max $1{,}076{,}951$ per pair) \\
+Total DRAT proof volume verified & $26{,}162{,}589{,}954$ bytes ($\approx 26.16$ GB; $535$ ASCII, $2{,}224$ binary) \\
+Cumulative CaDiCaL / \code{drat-trim} CPU time & $37{,}422.44\text{ s}$ (SAT) + $34{,}294.79\text{ s}$ (\code{drat-trim}) \\
+Master SHA-256 Merkle root & \texttt{b79ee0025824793115a5a661015a2ef8c067ba57c6e08d2157b393e18cfb68e1} \\
+Independent ASCII specimen replay & $25 / 25$ \texttt{s VERIFIED} ($145.691\text{ s}$, Merkle \texttt{78838773\ldots 8fc05b1}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4 Axiom Audit and Honest Verification Boundaries}
+
+{\sloppy
+Building \code{ConcreteAG35} and \code{ConcreteAG35.VerifyAxioms} under Lean~\code{v4.35.0}
+(zero Mathlib, \code{autoImplicit = false}) completes with $6/6$ jobs, $0$ errors, and $0$
+warnings. Table~\ref{tab:axioms} records all $11$ audited declarations; every theorem depends
+strictly on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, with zero
+\code{sorryAx}, zero custom axioms, and zero \code{native\_decide}.
+\par}
+
+\begin{table}[ht]
+\centering
+\caption{Lean~4 \texttt{\#print axioms} audit for \texttt{ConcreteAG35}
+(``Std.~3'' = \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).}
+\label{tab:axioms}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Audited Declarations & Axioms \\
+\midrule
+\texttt{Affine2D.lean} & \texttt{blocker2\_moments}, \texttt{blocker2\_evenData}, & Std.~3 only \\
+                       & \texttt{blocker2\_oddData}, \texttt{ag25\_blocker\_ge\_9} & \\
+\texttt{Affine3D.lean} & \texttt{planeSize\_ge\_9}, \texttt{sum\_pencil\_planeSize}, & Std.~3 only \\
+                       & \texttt{singleton\_pencil\_bound}, \texttt{sum\_planeWeight\_eq\_zero}, & \\
+                       & \texttt{ag35\_B53\_forced\_large\_plane}, \texttt{ag35\_B53\_canonical\_split}, & \\
+                       & \texttt{ag35\_B54\_forced\_large\_plane} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest verification boundaries]
+The geometric reduction (Theorem~\ref{thm:lean}) is verified unconditionally inside Lean~4's
+kernel, while the finite orbit reduction ($28{,}375 \to 2{,}759$) and Sinz CNF generation
+run in auditable Python scripts (\code{certify\_b53\_drat.py}, \code{certify\_b53\_wsl.py}),
+and the $2{,}759$ UNSAT proofs are independently verified by unmodified \code{drat-trim}
+rather than replayed inside Lean~4's kernel. Whether $r_5(\F_5^3)$ equals $70$ or $71$
+(i.e.\ whether a $54$-point blocker exists) remains open; Theorem~\ref{thm:lean}(iii) supplies
+the complete concrete Lean~4 structural reduction for future $B=54$ certification.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BrouwerSchrijver1978}
+A.~E.~Brouwer and A.~Schrijver, \emph{The blocking number of an affine space}, J. Combin.
+Theory Ser. A \textbf{24} (1978), no.~2, 251--253.
+
+\bibitem{Jamison1977}
+R.~E.~Jamison, \emph{Covering finite fields with cosets of subspaces}, J. Combin. Theory
+Ser. A \textbf{22} (1977), no.~3, 253--266.
+
+\bibitem{Sinz2005}
+C.~Sinz, \emph{Towards an optimal CNF encoding of Boolean cardinality constraints}, in
+\emph{Principles and Practice of Constraint Programming (CP 2005)}, LNCS 3709, Springer,
+2005, 827--831.
+
+\bibitem{WetzlerHeuleHunt2014}
+N.~Wetzler, M.~J.~H.~Heule, and W.~A.~Hunt, Jr., \emph{DRAT-trim: Efficient checking and
+trimming using expressive clausal proofs}, in \emph{Theory and Applications of
+Satisfiability Testing (SAT 2014)}, LNCS 8561, Springer, 2014, 422--429.
+\end{thebibliography}
+
+\end{document}

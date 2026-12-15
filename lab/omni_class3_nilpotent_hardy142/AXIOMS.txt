@@ -1,0 +1,21 @@
+ℹ [5/5] Replayed NilpotentAndHardySpec.VerifyAxioms
+info: NilpotentAndHardySpec/VerifyAxioms.lean:7:0: 'NilpotentAndHardySpec.hmul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:8:0: 'NilpotentAndHardySpec.heisenberg_baer_ap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:9:0: 'NilpotentAndHardySpec.heisenberg_right_kAPFree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:10:0: 'NilpotentAndHardySpec.m3mul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:11:0: 'NilpotentAndHardySpec.lazardLog_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:12:0: 'NilpotentAndHardySpec.class3_lazard_quadratic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:13:0: 'NilpotentAndHardySpec.class3_quadratic_drift_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:14:0: 'NilpotentAndHardySpec.q16_group_and_class3' depends on axioms: [propext, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:15:0: 'NilpotentAndHardySpec.q16_r4_le_8' depends on axioms: [propext, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:16:0: 'NilpotentAndHardySpec.q16_strict_class3_separation' depends on axioms: [propext, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:17:0: 'NilpotentAndHardySpec.AbstractGroup.hall_witt_identity' depends on axioms: [propext]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:18:0: 'NilpotentAndHardySpec.AbstractGroup.class3_commutators_commute' depends on axioms: [propext]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:19:0: 'NilpotentAndHardySpec.AbstractGroup.class3_centralizer_of_derived_is_class2' depends on axioms: [propext]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:20:0: 'NilpotentAndHardySpec.class3_2sqrtm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:21:0: 'NilpotentAndHardySpec.encodeExpr_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:22:0: 'NilpotentAndHardySpec.cantor_diagonal_outside_expLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:23:0: 'NilpotentAndHardySpec.frontier_shapes_distinct' does not depend on any axioms
+info: NilpotentAndHardySpec/VerifyAxioms.lean:24:0: 'NilpotentAndHardySpec.superconstant_exponent_chasm' depends on axioms: [propext, Quot.sound]
+info: NilpotentAndHardySpec/VerifyAxioms.lean:25:0: 'NilpotentAndHardySpec.multiplicative_log_asymptotic_never_bounds_ratio' depends on axioms: [propext, Quot.sound]
+Build completed successfully (5 jobs).

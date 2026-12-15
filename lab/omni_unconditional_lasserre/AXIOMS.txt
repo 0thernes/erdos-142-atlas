@@ -1,0 +1,70 @@
+⚠ [3109/3115] Replayed UnconditionalLasserre.CharacterAndOverlap
+warning: UnconditionalLasserre/CharacterAndOverlap.lean:251:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: UnconditionalLasserre/CharacterAndOverlap.lean:415:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: UnconditionalLasserre/CharacterAndOverlap.lean:443:21: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: UnconditionalLasserre/CharacterAndOverlap.lean:756:23: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hH]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: UnconditionalLasserre/CharacterAndOverlap.lean:1340:45: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hax, and_false, ↓reduceIte, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3110/3115] Replayed UnconditionalLasserre.LinearIndepToggle
+warning: UnconditionalLasserre/LinearIndepToggle.lean:220:0: automatically included section variable(s) unused in theorem `UnconditionalLasserre.lemma_short_ie`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: UnconditionalLasserre/LinearIndepToggle.lean:388:4: Try this: intro S hS _ heq
+⚠ [3112/3115] Replayed UnconditionalLasserre.FourierExtraction
+warning: UnconditionalLasserre/FourierExtraction.lean:479:68: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [3115/3115] Replayed UnconditionalLasserre.VerifyAxioms
+info: UnconditionalLasserre/VerifyAxioms.lean:3:0: 'UnconditionalLasserre.log_inv_c_rat_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:4:0: 'UnconditionalLasserre.domLaw_expect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:5:0: 'UnconditionalLasserre.domLaw_charProd_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:6:0: 'UnconditionalLasserre.gram_overlap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:7:0: 'UnconditionalLasserre.masked_tuple_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:8:0: 'UnconditionalLasserre.lemma_short_ie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:9:0: 'UnconditionalLasserre.crossing_iff_exists_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:10:0: 'UnconditionalLasserre.lagrange_coeff_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:11:0: 'UnconditionalLasserre.phase_extract_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:12:0: 'UnconditionalLasserre.lemma_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:13:0: 'UnconditionalLasserre.lemma_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:14:0: 'UnconditionalLasserre.maskedMoment_psd_and_active_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:15:0: 'UnconditionalLasserre.unconditional_lasserre_finite_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:16:0: 'UnconditionalLasserre.unconditional_lasserre_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:17:0: 'UnconditionalLasserre.unconditional_lasserre_capset_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UnconditionalLasserre/VerifyAxioms.lean:18:0: 'UnconditionalLasserre.unconditional_lasserre_localizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3115 jobs).

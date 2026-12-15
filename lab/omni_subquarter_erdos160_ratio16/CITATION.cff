@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it using these metadata."
+title: "Subquarter Consequences for Erdős Problem #160 and Adjacent Ratio Windows"
+abstract: "Machine-checked Lean 4 consequences of the verified Kelley–Meka/Bloom–Sisask subquarter r_3(N) bound for Erdős Problem #160 rainbow 4-AP colorings, universal [3,16] adjacent-ratio windows, and finite-group coset transfer."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    alias: "0thernes"
+    email: "0_0@0thernes.art"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/0thernes/erdos142-subquarter-consequences"

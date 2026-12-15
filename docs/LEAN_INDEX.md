@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1109 |
-| Lake projects | 28 |
-| Files in no Lake project | 463 |
-| `theorem` + `lemma` declarations | 19918 |
+| `.lean` files indexed | 1137 |
+| Lake projects | 33 |
+| Files in no Lake project | 465 |
+| `theorem` + `lemma` declarations | 20612 |
 | Files with at least one real `sorry` | 9 |
 | Real `sorry` occurrences | 72 |
-| Files importing Mathlib | 162 |
+| Files importing Mathlib | 169 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -45,6 +45,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | no | 4 | 185 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
+| `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | no | 4 | 114 | 0 |
+| `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | no | 4 | 72 | 0 |
+| `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | no | 5 | 92 | 0 |
+| `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | yes | 5 | 40 | 0 |
+| `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | yes | 8 | 155 | 0 |
 | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | yes | 13 | 66 | 4 |
 | `lab/post_szekeres_echo` | `leanprover/lean4:v4.35.0` | no | 2 | 47 | 0 |
 | `lab/slice_rank_torus_decay` | `leanprover/lean4:v4.35.0` | no | 2 | 84 | 0 |
@@ -69,12 +74,17 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 463 | 5637 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 465 | 5858 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
 - `lab/joint_frontier_v3` requires: none
 - `lab/neon_spectral_sos/lean` requires: none
+- `lab/omni_ag35_concrete_drat_71` requires: none
+- `lab/omni_class3_nilpotent_hardy142` requires: none
+- `lab/omni_sharp_doubling_104_89` requires: none
+- `lab/omni_subquarter_erdos160_ratio16` requires: mathlib, R3
+- `lab/omni_unconditional_lasserre` requires: mathlib
 - `lab/planar_notch_obstruction` requires: mathlib
 - `lab/post_szekeres_echo` requires: none
 - `lab/slice_rank_torus_decay` requires: none
@@ -167,6 +177,32 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/neon_spectral_sos/lean/NeonSpectralSos/PositionalGamesProofs.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 18 | 0 | no | lake target (lean_lib NeonSpectralSos) |
 | `lab/neon_spectral_sos/lean/Solution.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Solution) |
 | `lab/neon_spectral_sos/lean/VerifyAxioms.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lab/omni_ag35_concrete_drat_71/ConcreteAG35.lean` | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib ConcreteAG35) |
+| `lab/omni_ag35_concrete_drat_71/ConcreteAG35/Affine2D.lean` | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib ConcreteAG35) |
+| `lab/omni_ag35_concrete_drat_71/ConcreteAG35/Affine3D.lean` | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | 77 | 0 | no | lake target (lean_lib ConcreteAG35) |
+| `lab/omni_ag35_concrete_drat_71/ConcreteAG35/VerifyAxioms.lean` | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib ConcreteAG35) |
+| `lab/omni_class3_nilpotent_hardy142/NilpotentAndHardySpec.lean` | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib NilpotentAndHardySpec) |
+| `lab/omni_class3_nilpotent_hardy142/NilpotentAndHardySpec/Class3Nilpotent.lean` | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | 63 | 0 | no | lake target (lean_lib NilpotentAndHardySpec) |
+| `lab/omni_class3_nilpotent_hardy142/NilpotentAndHardySpec/GameProofErdos142Spec.lean` | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib NilpotentAndHardySpec) |
+| `lab/omni_class3_nilpotent_hardy142/NilpotentAndHardySpec/VerifyAxioms.lean` | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib NilpotentAndHardySpec) |
+| `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
+| `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/Barriers.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
+| `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/PeriodicPWL.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
+| `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/RothFiniteCert.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
+| `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/VerifyAxioms.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
+| `lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences.lean` | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib SubquarterConsequences) |
+| `lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences/Erdos160Subquarter.lean` | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SubquarterConsequences) |
+| `lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences/Rankin17AndRatioWindow16.lean` | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | 32 | 0 | yes | lake target (lean_lib SubquarterConsequences) |
+| `lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences/SabatiniSubquarterGroups.lean` | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SubquarterConsequences) |
+| `lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences/VerifyAxioms.lean` | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib SubquarterConsequences) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib UnconditionalLasserre) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre/CharacterAndOverlap.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 47 | 0 | yes | lake target (lean_lib UnconditionalLasserre) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre/Constants.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 18 | 0 | yes | lake target (lean_lib UnconditionalLasserre) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre/DominatingLaw.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 22 | 0 | yes | lake target (lean_lib UnconditionalLasserre) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre/FourierExtraction.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 34 | 0 | yes | lake target (lean_lib UnconditionalLasserre) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre/LinearIndepToggle.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 11 | 0 | yes | lake target (lean_lib UnconditionalLasserre) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre/MainBarrier.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 23 | 0 | yes | lake target (lean_lib UnconditionalLasserre) |
+| `lab/omni_unconditional_lasserre/UnconditionalLasserre/VerifyAxioms.lean` | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib UnconditionalLasserre) |
 | `lab/planar_notch_obstruction/Falsify/BadBetaAboveEighth.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lab/planar_notch_obstruction/Falsify/BadBetaAtTwelfth.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lab/planar_notch_obstruction/Falsify/BadBound.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 1 | 0 | no | in project dir; not a declared lake target |
@@ -795,6 +831,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/affine_ceiling/Tight.lean` | _(none)_ | _(none)_ | 18 | 0 | yes | not in any Lake project |
 | `lab/ag3q_farkas_records/Affine3DGeom.lean` | _(none)_ | _(none)_ | 46 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/AsymptoticBound.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
+| `lab/ag3q_farkas_records/FiniteFieldBridge.lean` | _(none)_ | _(none)_ | 110 | 0 | no | not in any Lake project |
+| `lab/ag3q_farkas_records/JamisonBrouwerSchrijver.lean` | _(none)_ | _(none)_ | 111 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/ParityFarkasCerts.lean` | _(none)_ | _(none)_ | 23 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/VerifyAxioms.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/angle16/Angle16Cyclic.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1303,7 +1341,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-463 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+465 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1352,6 +1390,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/affine_ceiling/Tight.lean` | 18 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/Affine3DGeom.lean` | 46 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/AsymptoticBound.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_farkas_records/FiniteFieldBridge.lean` | 110 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_farkas_records/JamisonBrouwerSchrijver.lean` | 111 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/ParityFarkasCerts.lean` | 23 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/VerifyAxioms.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/Angle16Cyclic.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -1784,6 +1824,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1109 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1137 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

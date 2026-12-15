@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it as below."
+title: "An Unconditional, Machine-Checked All-Order Lasserre Barrier for Three-Term Arithmetic Progressions, Cap Sets, and Szemerédi Relaxations"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes"
+license: "MIT"
+keywords:
+  - "Erdos Problem 142"
+  - "Lasserre hierarchy"
+  - "Sum-of-Squares"
+  - "three-term arithmetic progressions"
+  - "cap-set problem"
+  - "Lean 4"

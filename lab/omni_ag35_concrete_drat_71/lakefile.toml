@@ -1,0 +1,10 @@
+name = "ConcreteAG35"
+version = "0.1.0"
+defaultTargets = ["ConcreteAG35"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "ConcreteAG35"

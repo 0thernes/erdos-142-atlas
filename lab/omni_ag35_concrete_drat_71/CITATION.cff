@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this formalization, DRAT certification, or white paper, please cite it as below."
+title: "Concrete Zero-Mathlib Lean 4 Geometry and Complete 2,759-Pair DRAT-Trim Certification of r_5(F_5^3) <= 71"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes"
+license: "MIT"
+keywords:
+  - "Erdos Problem 142"
+  - "affine blocking sets"
+  - "AG(3,5)"
+  - "finite geometry"
+  - "DRAT-trim"
+  - "SAT certification"
+  - "Lean 4"

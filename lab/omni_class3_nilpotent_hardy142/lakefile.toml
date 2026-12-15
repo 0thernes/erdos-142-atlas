@@ -1,0 +1,9 @@
+name = "NilpotentAndHardySpec"
+version = "0.1.0"
+defaultTargets = ["NilpotentAndHardySpec"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "NilpotentAndHardySpec"

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it using these metadata."
+title: "Class-3 Nilpotent Non-Reduction and Hardy-Field Specification Separation for Erdős Problem #142"
+abstract: "Zero-Mathlib Lean 4 formalization proving the class-2 vs. class-3 nilpotent AP-reduction phase transition (Lazard quadratic drift and Q_16 separation) alongside exp-log specification separation theorems for Erdős Problem #142."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    alias: "0thernes"
+    email: "0_0@0thernes.art"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/0thernes/erdos142-class3-nilpotent-and-hardy-spec"

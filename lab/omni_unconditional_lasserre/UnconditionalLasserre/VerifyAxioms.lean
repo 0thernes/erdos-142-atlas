@@ -1,0 +1,18 @@
+import UnconditionalLasserre
+
+#print axioms UnconditionalLasserre.log_inv_c_rat_le
+#print axioms UnconditionalLasserre.domLaw_expect_le
+#print axioms UnconditionalLasserre.domLaw_charProd_rat
+#print axioms UnconditionalLasserre.gram_overlap_identity
+#print axioms UnconditionalLasserre.masked_tuple_expansion
+#print axioms UnconditionalLasserre.lemma_short_ie
+#print axioms UnconditionalLasserre.crossing_iff_exists_triple
+#print axioms UnconditionalLasserre.lagrange_coeff_sq_le
+#print axioms UnconditionalLasserre.phase_extract_T
+#print axioms UnconditionalLasserre.lemma_extract
+#print axioms UnconditionalLasserre.lemma_gain
+#print axioms UnconditionalLasserre.maskedMoment_psd_and_active_pd
+#print axioms UnconditionalLasserre.unconditional_lasserre_finite_field
+#print axioms UnconditionalLasserre.unconditional_lasserre_interval
+#print axioms UnconditionalLasserre.unconditional_lasserre_capset_degree
+#print axioms UnconditionalLasserre.unconditional_lasserre_localizing

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it using these metadata."
+title: "Sharp Uniform Doubling Barrier 104/89 and the r_3-Finite-Lift Dichotomy"
+abstract: "Zero-Mathlib, strictly constructive Lean 4 formalization proving the optimal uniform doubling-glue barrier 104/89, universal Stanley-lift stability, and an exact finite-tree refutation for r_3."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    alias: "0thernes"
+    email: "0_0@0thernes.art"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/0thernes/erdos142-doubling-barrier-104-89"
