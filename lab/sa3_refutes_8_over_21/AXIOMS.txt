@@ -1,0 +1,16 @@
+'SA3Lower50_131.triTag_affine_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Lower50_131.all_256_atoms_nonneg_fin' does not depend on any axioms
+'SA3Lower50_131.all_degree4_atoms_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Lower50_131.cramer_3x3_identity' depends on axioms: [propext, Quot.sound]
+'SA3Lower50_131.poly3_specialization_nonzero' depends on axioms: [propext, Quot.sound]
+'SA3Lower50_131.no_heavy_3ap_in_specialPos12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Lower50_131.pair_3ap_tag_sum_le_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Lower50_131.literal_interval_sa3_feasible_N1_to_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Lower50_131.sa3_strict_rational_ladder' does not depend on any axioms
+'SA3Lower50_131.w30_obstruction_passes_50_131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Solution.proof_all_atoms_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Solution.proof_pair_3ap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3Solution.proof_cramer_specialization' depends on axioms: [propext, Quot.sound]
+'SA3Solution.proof_literal_refutes_8_over_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3NonVacuity.witness_sharp_phi_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SA3NonVacuity.witness_tight_atom_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

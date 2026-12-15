@@ -1,0 +1,288 @@
+{
+  "k3": [
+    {
+      "N": 1,
+      "r": 1,
+      "I": 2,
+      "M": 1,
+      "excess_ratio": "1",
+      "excess_float": 1.0
+    },
+    {
+      "N": 2,
+      "r": 2,
+      "I": 4,
+      "M": 1,
+      "excess_ratio": "1",
+      "excess_float": 1.0
+    },
+    {
+      "N": 3,
+      "r": 2,
+      "I": 7,
+      "M": 3,
+      "excess_ratio": "7/4",
+      "excess_float": 1.75
+    },
+    {
+      "N": 4,
+      "r": 3,
+      "I": 13,
+      "M": 2,
+      "excess_ratio": "13/8",
+      "excess_float": 1.625
+    },
+    {
+      "N": 5,
+      "r": 4,
+      "I": 23,
+      "M": 1,
+      "excess_ratio": "23/16",
+      "excess_float": 1.4375
+    },
+    {
+      "N": 6,
+      "r": 4,
+      "I": 40,
+      "M": 4,
+      "excess_ratio": "5/2",
+      "excess_float": 2.5
+    },
+    {
+      "N": 7,
+      "r": 4,
+      "I": 65,
+      "M": 10,
+      "excess_ratio": "65/16",
+      "excess_float": 4.0625
+    },
+    {
+      "N": 8,
+      "r": 4,
+      "I": 106,
+      "M": 25,
+      "excess_ratio": "53/8",
+      "excess_float": 6.625
+    },
+    {
+      "N": 9,
+      "r": 5,
+      "I": 169,
+      "M": 4,
+      "excess_ratio": "169/32",
+      "excess_float": 5.28125
+    },
+    {
+      "N": 10,
+      "r": 5,
+      "I": 278,
+      "M": 24,
+      "excess_ratio": "139/16",
+      "excess_float": 8.6875
+    },
+    {
+      "N": 11,
+      "r": 6,
+      "I": 443,
+      "M": 7,
+      "excess_ratio": "443/64",
+      "excess_float": 6.921875
+    },
+    {
+      "N": 12,
+      "r": 6,
+      "I": 705,
+      "M": 25,
+      "excess_ratio": "705/64",
+      "excess_float": 11.015625
+    },
+    {
+      "N": 13,
+      "r": 7,
+      "I": 1117,
+      "M": 6,
+      "excess_ratio": "1117/128",
+      "excess_float": 8.726562
+    },
+    {
+      "N": 14,
+      "r": 8,
+      "I": 1760,
+      "M": 1,
+      "excess_ratio": "55/8",
+      "excess_float": 6.875
+    },
+    {
+      "N": 15,
+      "r": 8,
+      "I": 2692,
+      "M": 4,
+      "excess_ratio": "673/64",
+      "excess_float": 10.515625
+    },
+    {
+      "N": 16,
+      "r": 8,
+      "I": 4151,
+      "M": 14,
+      "excess_ratio": "4151/256",
+      "excess_float": 16.214844
+    },
+    {
+      "N": 17,
+      "r": 8,
+      "I": 6314,
+      "M": 43,
+      "excess_ratio": "3157/128",
+      "excess_float": 24.664062
+    },
+    {
+      "N": 18,
+      "r": 8,
+      "I": 9526,
+      "M": 97,
+      "excess_ratio": "4763/128",
+      "excess_float": 37.210938
+    }
+  ],
+  "k4": [
+    {
+      "N": 1,
+      "r": 1,
+      "I": 2,
+      "M": 1,
+      "excess_ratio": "1",
+      "excess_float": 1.0
+    },
+    {
+      "N": 2,
+      "r": 2,
+      "I": 4,
+      "M": 1,
+      "excess_ratio": "1",
+      "excess_float": 1.0
+    },
+    {
+      "N": 3,
+      "r": 3,
+      "I": 8,
+      "M": 1,
+      "excess_ratio": "1",
+      "excess_float": 1.0
+    },
+    {
+      "N": 4,
+      "r": 3,
+      "I": 15,
+      "M": 4,
+      "excess_ratio": "15/8",
+      "excess_float": 1.875
+    },
+    {
+      "N": 5,
+      "r": 4,
+      "I": 29,
+      "M": 3,
+      "excess_ratio": "29/16",
+      "excess_float": 1.8125
+    },
+    {
+      "N": 6,
+      "r": 5,
+      "I": 56,
+      "M": 2,
+      "excess_ratio": "7/4",
+      "excess_float": 1.75
+    },
+    {
+      "N": 7,
+      "r": 5,
+      "I": 103,
+      "M": 9,
+      "excess_ratio": "103/32",
+      "excess_float": 3.21875
+    },
+    {
+      "N": 8,
+      "r": 6,
+      "I": 192,
+      "M": 4,
+      "excess_ratio": "3",
+      "excess_float": 3.0
+    },
+    {
+      "N": 9,
+      "r": 7,
+      "I": 364,
+      "M": 2,
+      "excess_ratio": "91/32",
+      "excess_float": 2.84375
+    },
+    {
+      "N": 10,
+      "r": 8,
+      "I": 668,
+      "M": 1,
+      "excess_ratio": "167/64",
+      "excess_float": 2.609375
+    },
+    {
+      "N": 11,
+      "r": 8,
+      "I": 1222,
+      "M": 6,
+      "excess_ratio": "611/128",
+      "excess_float": 4.773438
+    },
+    {
+      "N": 12,
+      "r": 8,
+      "I": 2233,
+      "M": 32,
+      "excess_ratio": "2233/256",
+      "excess_float": 8.722656
+    },
+    {
+      "N": 13,
+      "r": 9,
+      "I": 3987,
+      "M": 3,
+      "excess_ratio": "3987/512",
+      "excess_float": 7.787109
+    },
+    {
+      "N": 14,
+      "r": 9,
+      "I": 7138,
+      "M": 30,
+      "excess_ratio": "3569/256",
+      "excess_float": 13.941406
+    }
+  ],
+  "summary": {
+    "status": "PASS",
+    "k3_count": 18,
+    "k4_count": 14,
+    "k3_N14_rigid": {
+      "N": 14,
+      "r": 8,
+      "I": 1760,
+      "M": 1,
+      "excess_ratio": "55/8",
+      "excess_float": 6.875
+    },
+    "k4_N10_rigid": {
+      "N": 10,
+      "r": 8,
+      "I": 668,
+      "M": 1,
+      "excess_ratio": "167/64",
+      "excess_float": 2.609375
+    },
+    "controls": {
+      "control1_exact_2pow_rejected": true,
+      "control2_unique_extremizer_below_3_2_at_N5": true,
+      "control3_k3_violates_3_2_at_N4_to_8": true
+    }
+  }
+}

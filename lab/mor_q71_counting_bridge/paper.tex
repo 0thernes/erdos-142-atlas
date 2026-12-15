@@ -1,0 +1,142 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\emergencystretch=4em
+\sloppy
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Every-$N$ Counting Bridge for Morris--Ortega--Ru\'e Q7.1]{An Every-$N$ Container-Counting Bridge, Dyadic Defect Conservation, and Bad-Scale Barriers for $k$-AP-Free Subsets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\date{December 15, 2026}
+\subjclass[2020]{11B25, 05D99, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Morris--Ortega--Ru\'e Question 7.1, arithmetic-progression-free sets, hypergraph containers, dyadic defect conservation, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Let $r_k(N)$ denote the maximum cardinality of a subset of $\{0,\dots,N-1\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP), and let $I_k(N)$ denote the total number of $k$-AP-free subsets of $\{0,\dots,N-1\}$. Morris, Ortega, and Ru\'e (2026, Question~7.1) asked whether $\log_2 I_k(N) = (1+o(1)) r_k(N)$ holds for \emph{every} $N \in \mathbb{N}$; recent container arguments (Pollard 2026; Yang, \texttt{arXiv:2611.39808}) establish this asymptotic on a set of logarithmic density~$1$, leaving the every-$N$ question open. Working in zero-Mathlib Lean~4.35.0 (\texttt{MORQ71CountingBridge.lean}, 25 audited declarations strictly within \texttt{[propext, Classical.choice, Quot.sound]}, independently replayed via \texttt{leanchecker --fresh}), we formalize an exact, elementary integer framework connecting uniform interval doubling laws and dyadic scale stability directly to the every-$N$ counting obstruction: (1) unconditional hereditary and inclusion--exclusion multi-extremizer lower bounds ($2^{r_k(N)} \le I_k(N)$, and $3\cdot 2^{r_k(N)-1} \le I_k(N)$ whenever extremal uniqueness fails); (2) an exact finite container-cover ceiling coupling coarse-scale container overhead to the subadditive scale-drop defect $\Delta_{m\to qm} = q\, r_k(m) - r_k(qm) \ge 0$; (3) the exact dyadic defect conservation law $r_k(2^{a+s}) + \sum_{t=0}^{s-1} 2^{s-1-t} d_k(a+t) = 2^s r_k(2^a)$ and uniform doubling defect ceilings instantiated with Donahue's $160/137$ ($k\ge 3$) and sharp $3/2$ ($k\ge 4$) bounds; and (4) the Multiplicative Bad-Scale Counting Theorem $(2v)^B f(2^{a+s}) \le (2v-u)^B 2^s f(2^a)$, proving from pure algebra why logarithmic-density-$1$ counting is automatic while reducing every-$N$ sharpness to eliminating isolated scale-drop anomalies. Erd\H{o}s Problem~\#142 and the unconditional every-$N$ Question~7.1 remain open; this preprint is not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}
+
+Let $k \ge 2$ and $N \in \mathbb{N}$. A subset $A \subseteq [N] := \{0,\dots,N-1\}$ is \emph{$k$-AP-free} if there exist no $a \in \mathbb{N}$ and $d > 0$ such that $a + j d \in A$ for all $0 \le j < k$. Let $r_k(N) := \max\{|A| : A \subseteq [N] \text{ is } k\text{-AP-free}\}$, $I_k(N) := |\{A \subseteq [N] : A \text{ is } k\text{-AP-free}\}|$, and $M_k(N) := |\{A \subseteq [N] : A \text{ is } k\text{-AP-free},\, |A| = r_k(N)\}|$. Erd\H{o}s Problem~\#142 (\$10,000 prize) asks for an asymptotic formula for $r_k(N)$ as $N \to \infty$, and remains strictly open.
+
+A closely related structural question raised by Morris, Ortega, and Ru\'e~\cite{MOR2026} (Question~7.1) asks whether
+\begin{equation}\label{eq:mor}
+  \log_2 I_k(N) = (1 + o(1))\, r_k(N) \qquad \text{holds for \emph{every} } N \to \infty.
+\end{equation}
+Using hypergraph containers, Pollard (2026) and Yang~\cite{Yang2026} established~\eqref{eq:mor} on a set of integers of logarithmic density~$1$ (with explicit error $O((\ln\ln N)^2/\sqrt{\ln N})$ in~\cite{Yang2026}), because standard container iterations control container sizes relative to coarse sub-scales $m \mid N$ and therefore require ruling out sudden downward jumps in $r_k(N)/N$.
+
+\begin{remark}[Honest Verification Boundary]
+This paper does \emph{not} resolve Erd\H{o}s Problem~\#142 or prove~\eqref{eq:mor} unconditionally for every $N$. Every theorem in Sections~\ref{sec:counting}--\ref{sec:census} is a self-contained, unconditionally machine-checked Lean~4.35.0 result (\texttt{MORQ71CountingBridge.lean}, zero Mathlib, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, independently replayed by \texttt{leanchecker --fresh}). The analytic log-density-$1$ consequence of Theorem~\ref{thm:badscale} under Behrend--Rankin lower bounds is recorded cleanly at the paper level.
+\end{remark}
+
+\section{Hereditary, Multi-Extremizer, and Container Counting Laws}\label{sec:counting}
+
+Representing subsets of $[N]$ as bitmasks $m \in [0, 2^N)$, we prove the exact equivalence \texttt{maskFree\_iff\_KAPFree} linking the decidable checker \texttt{maskFree} to the literal progression-free predicate $\mathrm{KAPFree}(k, A)$ for all $k \ge 2$, together with exact submask cardinality $| \{s < 2^N : s \subseteq m\} | = 2^{|m|}$ (\texttt{length\_submasksOf}).
+
+\begin{theorem}[Hereditary Lower Bound and Multi-Extremizer Separation]\label{thm:lower}
+For every $k \ge 2$ and $N \in \mathbb{N}$:
+\begin{enumerate}
+  \item (\texttt{hereditary\_counting\_lower}) $2^{r_k(N)} \le I_k(N)$.
+  \item (\texttt{two\_extremizers\_strict\_excess}) If two $k$-AP-free subsets $A_1, A_2 \subseteq [N]$ satisfy $|A_1| = |A_2| = r$ with intersection $t = |A_1 \cap A_2|$, then $2^{r+1} - 2^t \le I_k(N)$.
+  \item (\texttt{two\_extremizers\_three\_halves}) Whenever $r \ge 1$ and $t < r$ (i.e.\ $M_k(N) \ge 2$), $3 \cdot 2^{r-1} \le I_k(N)$, enforcing a strict additive excess of at least $\log_2(3/2)$ in $\log_2 I_k(N) - r_k(N)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Container Cover Ceiling and Coarse-Scale Coupling]\label{thm:container}
+Let $k \ge 2$, $N \in \mathbb{N}$, and let $\mathcal{C}$ be any finite family of subsets of $[N]$ such that every $k$-AP-free $A \subseteq [N]$ is contained in some $C \in \mathcal{C}$ with $|C| \le R$. Then:
+\begin{enumerate}
+  \item (\texttt{container\_cover\_upper}) $I_k(N) \le |\mathcal{C}| \cdot 2^R$.
+  \item (\texttt{rothNum\_subadditive}, \texttt{rothNum\_mul\_le}) $r_k(a + b) \le r_k(a) + r_k(b)$ for all $a,b \in \mathbb{N}$, hence $r_k(q m) \le q\, r_k(m)$ for all $q, m \in \mathbb{N}$.
+  \item (\texttt{coarse\_scale\_container\_coupling}) If $N = qm$ and $R \le q\, r_k(m) + E$, then defining the nonnegative scale-drop defect $\Delta_{m\to qm} := q\, r_k(m) - r_k(qm) \ge 0$,
+  \[
+    I_k(qm) \le |\mathcal{C}| \cdot 2^{\,r_k(qm) + \Delta_{m\to qm} + E}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Dyadic Defect Conservation, Uniform Doubling, and Bad-Scale Barriers}\label{sec:dyadic}
+
+For any dyadically subadditive sequence $f : \mathbb{N} \to \mathbb{N}$ (satisfying $f(2^{j+1}) \le 2 f(2^j)$ for all $j$), define the dyadic doubling defect $d_f(j) := 2 f(2^j) - f(2^{j+1}) \ge 0$ and weighted defect sum $W_f(a, s) := \sum_{t=0}^{s-1} 2^{s-1-t} d_f(a + t)$.
+
+\begin{theorem}[Dyadic Defect Telescoping and Uniform Doubling Caps]\label{thm:dyadic}
+For every dyadically subadditive $f : \mathbb{N} \to \mathbb{N}$ and all $a, s \in \mathbb{N}$:
+\begin{enumerate}
+  \item (\texttt{dyadic\_defect\_telescope}, \texttt{rothNum\_dyadic\_defect\_telescope})
+  \[
+    f(2^{a+s}) + W_f(a, s) = 2^s f(2^a),
+  \]
+  which holds unconditionally for $f = r_k$ ($k \ge 2$).
+  \item (\texttt{uniform\_doubling\_power\_floor}, \texttt{uniform\_doubling\_defect\_cap}) If $q\, f(2M) \ge p\, f(M)$ for all $M$ (with $p \le 2q$), then $p^s f(2^a) \le q^s f(2^{a+s})$ and $q\, d_f(j) \le (2q - p) f(2^j)$. In particular, Donahue's uniform doubling laws~\cite{DonahueAtlas2026} give $137\, d_{r_k}(j) \le 114\, r_k(2^j)$ ($k \ge 3$, $\gamma = 160/137$) and $2\, d_{r_k}(j) \le r_k(2^j)$ ($k \ge 4$, sharp $\gamma = 3/2$).
+\end{enumerate}
+\end{theorem}
+
+Fix a rational drop threshold $u/v \in (0, 2)$ ($u \le 2v$). Call a dyadic scale $j$ \emph{$(u/v)$-bad} if $v\, f(2^{j+1}) \le (2v - u)\, f(2^j)$, and let $B(f; u, v; a, s)$ count the $(u/v)$-bad scales $j \in [a, a+s)$.
+
+\begin{theorem}[Multiplicative Bad-Scale Counting Theorem]\label{thm:badscale}
+Let $f : \mathbb{N} \to \mathbb{N}$ satisfy $f(2^{j+1}) \le 2 f(2^j)$ for all $j$. Then for all $u, v, a, s \in \mathbb{N}$ (\texttt{bad\_scales\_product\_bound}):
+\begin{equation}\label{eq:badscale}
+  (2v)^{B(f; u, v; a, s)}\, f(2^{a+s}) \le (2v - u)^{B(f; u, v; a, s)}\, 2^s f(2^a).
+\end{equation}
+Moreover (\texttt{scale\_stability\_kills\_defect}), if no scale in $[a, a+s)$ drops by more than $u/v$ (so $v\, f(2^{j+1}) \ge (2v-u) f(2^j)$ for all $a \le j < a+s$), then the coarse-scale container defect obeys
+\begin{equation}\label{eq:kill}
+  (2v - u)^s \bigl(2^s f(2^a) - f(2^{a+s})\bigr) \le \bigl((2v)^s - (2v - u)^s\bigr)\, f(2^{a+s}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof Sketch (Machine-Checked in Lean~4)]
+Induction on $s$. At step $a + s$, if scale $a+s$ is good we multiply the inductive hypothesis by $2$ using $f(2^{a+s+1}) \le 2 f(2^{a+s})$. If scale $a+s$ is bad, multiplying $2v\, f(2^{a+s+1}) \le 2(2v-u) f(2^{a+s})$ by $(2v)^B$ and applying the inductive hypothesis yields~\eqref{eq:badscale}. Equation~\eqref{eq:kill} follows by iterating $(2v-u) f(2^j) \le v f(2^{j+1})$ across $s$ steps and multiplying by $2^s$.
+\end{proof}
+
+\begin{corollary}[Conceptual Mechanism of Log-Density-$1$ vs.\ Every-$N$]
+Taking $\log_2$ of~\eqref{eq:badscale} gives $B(r_k; u, v; 0, s) \le \frac{\log_2(2^s / r_k(2^s))}{\log_2(2v/(2v-u))}$. Under any Behrend--Rankin lower bound $r_k(N) \ge N \cdot 2^{-C_k (\log_2 N)^{1/\lceil\log_2 k\rceil}}$, the number of $(u/v)$-bad dyadic scales up to $N = 2^s$ is at most $O_{k,u,v}((\log_2 N)^{1/\lceil\log_2 k\rceil}) = o(\log_2 N)$, immediately recovering the density-$1$ sparsity of bad scales while isolating isolated doubling drops ($d_{r_k}(j) / r_k(2^j) \not\to 0$) via~\eqref{eq:kill} as the exact barrier to every-$N$ Question~7.1.
+\end{corollary}
+
+\section{Pure-Kernel Finite Census and Rigid Container-Excess Dips}\label{sec:census}
+
+Table~\ref{tab:census} summarizes exact values verified directly inside the Lean~4 kernel (\texttt{exact\_census\_k3\_N1\_to\_7}, \texttt{exact\_census\_k4\_N1\_to\_6}, and \texttt{rigid\_dip\_and\_explosion\_k3}, axiom set strictly \texttt{[propext]}) and extended by the independent Python exact oracle (\texttt{verify\_mor\_q71.py}) through $N = 18$ ($k=3$) and $N = 14$ ($k=4$). Notably, the normalized container-excess ratio $I_k(N)/2^{r_k(N)}$ dips sharply at rigid unique-extremizer thresholds ($M_k(N) = 1$): $(k=3, N=5)$ drops to $23/16 = 1.4375 < 3/2$ (proving optimality of the $M_k(N) \ge 2$ hypothesis in Theorem~\ref{thm:lower}(3)), $(k=3, N=14)$ drops to $6.875$ before surging to $37.21$ at $N=18$, and $(k=4, N=10)$ drops to $2.6094$ before surging to $8.72$ at $N=12$.
+
+\begin{table}[ht]
+\centering
+\caption{Selected exact $(r_k(N), I_k(N), M_k(N))$ values and container-excess ratios $I_k(N)/2^{r_k(N)}$. Rows marked $\dagger$ are verified in pure Lean~4 kernel (\texttt{[propext]}); extended rows are verified by the independent Python exact oracle.}
+\label{tab:census}
+\begin{tabular}{@{}rrrrrr|rrrrrr@{}}
+\toprule
+$N$ & $r_3$ & $I_3(N)$ & $M_3$ & $I_3/2^{r_3}$ & Ref & $N$ & $r_4$ & $I_4(N)$ & $M_4$ & $I_4/2^{r_4}$ & Ref \\
+\midrule
+3 & 2 & 7 & 3 & 1.7500 & $\dagger$ & 4 & 3 & 15 & 4 & 1.8750 & $\dagger$ \\
+4 & 3 & 13 & 2 & 1.6250 & $\dagger$ & 5 & 4 & 29 & 3 & 1.8125 & $\dagger$ \\
+\textbf{5} & \textbf{4} & \textbf{23} & \textbf{1} & \textbf{1.4375} & $\dagger$ & 6 & 5 & 56 & 2 & 1.7500 & $\dagger$ \\
+6 & 4 & 40 & 4 & 2.5000 & $\dagger$ & 7 & 5 & 103 & 9 & 3.2188 & Py \\
+7 & 4 & 65 & 10 & 4.0625 & $\dagger$ & 8 & 6 & 192 & 4 & 3.0000 & Py \\
+12 & 6 & 705 & 25 & 11.0156 & Py & \textbf{10} & \textbf{8} & \textbf{668} & \textbf{1} & \textbf{2.6094} & Py \\
+\textbf{14} & \textbf{8} & \textbf{1760} & \textbf{1} & \textbf{6.8750} & Py & 12 & 8 & 2233 & 32 & 8.7227 & Py \\
+18 & 8 & 9526 & 97 & 37.2109 & Py & 14 & 9 & 7138 & 30 & 13.9414 & Py \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4 Verification Architecture}
+
+The formalization consists of five zero-Mathlib Lean~4.35.0 modules (\texttt{MORQ71CountingBridge}, \texttt{Challenge}, \texttt{Solution}, \texttt{NonVacuity}, and \texttt{VerifyAxioms}) with \texttt{autoImplicit = false} and \texttt{-DwarningAsError=true}. All 25 audited declarations depend strictly on standard axioms (\texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice} only on existential/filter projections; all dyadic conservation, bad-scale barrier, and finite census theorems avoid \texttt{Classical.choice} completely). All modules pass independent kernel replay via \texttt{lake env leanchecker --fresh}, and \texttt{verify\_mor\_q71.py --controls} rejects 3/3 adversarial false controls.
+
+\begin{thebibliography}{9}
+\bibitem{MOR2026} R.~Morris, J.~Ortega, and J.~Ru\'e, \emph{Counting arithmetic-progression-free sets}, arXiv:2607.17746, 2026.
+\bibitem{Yang2026} T.~Yang, \emph{Sharp counting of $k$-AP-free sets on logarithmic density~$1$}, arXiv:2611.39808, 2026.
+\bibitem{DonahueAtlas2026} A.~S.~Donahue, \emph{Erd\H{o}s Problem \#142 Atlas} (v0.27.0), \url{https://github.com/0thernes/erdos-142-atlas}, 2026.
+\end{thebibliography}
+
+\end{document}

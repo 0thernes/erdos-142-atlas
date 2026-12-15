@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "density_fraction": "50/131",
+  "beats_8_over_21": true,
+  "abstract_256_atoms_min": 0,
+  "full_q3_systems_checked": 397231,
+  "full_q3_min_atom": 0,
+  "full_q3_min_lift": 0,
+  "elapsed_s": 5.19,
+  "controls": {
+    "control1_A101_rejected": true,
+    "control2_B30_rejected": true,
+    "control3_triW2_13_rejected": true
+  }
+}

@@ -1,0 +1,96 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\emergencystretch=4em
+\sloppy
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[A Pure-Algebraic 11-Integer $50/131$ Round-3 Sherali--Adams Witness]{An 11-Integer Face-Multiset Round-3 Sherali--Adams Lower Bound $\mathrm{SA}_3(H_3(N)) \ge \frac{50}{131}N > \frac{8}{21}N$ with Lean~4 Kernel Foundations}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\date{December 15, 2026}
+\subjclass[2020]{90C05, 11B25, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Sherali--Adams hierarchy, 3-AP hypergraph, affine arrangements, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Prior Round-3 Sherali--Adams lower bounds exceeding the symmetric rook-polynomial floor $8/21 \approx 0.380952$ on the $3$-term arithmetic progression hypergraph $H_3([N])$ (specifically $5/13$ in \texttt{VerifySA3.mjs} and $952/2475$ in \texttt{refined.mjs}) required $4$--$7$ triple gap ratios, $7$--$34$ specialized four-point gap-shape lookup tables, and unformalized prose justifications for their $3$-dimensional Cramer affine-arrangement specialization. We discover a markedly simpler \textbf{11-integer closed-form witness} scaled by $D = 262$ with singleton moment $100/262 = 50/131 \approx 0.381679 > 8/21$ that uses only three triple gap ratios ($1{:}1$, $1{:}2$, $1{:}3$) and \textbf{zero} four-point gap-shape lookup tables (quadruple moments depend solely on the unordered multiset of their four triple face tags). In zero-Mathlib Lean~4.35.0 (\texttt{SA3Refutes8Over21.lean}, 16 audited declarations strictly within \texttt{[propext, Classical.choice, Quot.sound]}, with Cramer specialization strictly choice-free \texttt{[propext, Quot.sound]} and the rational ladder axiom-free, independently replayed via \texttt{leanchecker --fresh}), we formally prove: (1)~exact affine invariance of the ratio classifier; (2)~unconditional all-integer nonnegativity of all $16$ degree-$4$ Sherali--Adams atoms across all $4^4 = 256$ abstract face combinations with zero geometric assumptions; (3)~the exact $3\times 3$ Cramer adjugate identity and polynomial specialization non-vanishing lemma ($c_0 + c_1 B + c_2 B^2 + c_3 B^3 = 0$ with $2|c_j| < B$ forces $c_j = 0$), formally closing the previously unformalized reduction argument of \texttt{refined.mjs}; (4)~the sharp $1$-pair $3$-AP obstruction ceiling $\Phi(u,v; E) \le 30$ over all of $\mathbb{Z}$; and (5)~direct zero-reduction literal-interval feasibility on $H_3([N])$ ($N \le 8$). An independent exact-integer verifier confirms zero negative lifted rows across all $397{,}231$ non-degenerate $3$-plane intersections of the complete $162$-plane $\mathbb{Q}^3$ arrangement ($\min = 0$) and rejects $3/3$ adversarial perturbations. Erd\H{o}s Problem~\#142 remains open; this preprint is not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Scope}
+
+Let $H_3([N])$ denote the $3$-uniform hypergraph on $\{0,\dots,N-1\}$ whose edges are nontrivial $3$-term arithmetic progressions $(a, a+d, a+2d)$ ($d > 0$). While Szemer\'edi's theorem forces $\alpha(H_3([N])) = r_3(N) = o(N)$, constant-round Sherali--Adams linear relaxations exhibit linear blindness. The symmetric rook polynomial (\texttt{RookFolnerSA.lean}) yields the universal baseline $\mathrm{SA}_3(H_3([N])) \ge \frac{8}{21}N$, which was later refuted as an upper limit by the JavaScript affine-arrangement witnesses $5/13$ ($219$ planes, $34$ four-point shapes) and $952/2475$ ($402$ planes, $7$ four-point shapes), leaving an audit gap (\emph{Finding~\#24} / \emph{Point~26}): neither the affine-arrangement specialization lemma nor any lower bound exceeding $8/21$ had been formalized in Lean~4.
+
+\begin{remark}[Exact Verification Boundary]
+The five structural theorems in Section~\ref{sec:lean}---affine invariance, unconditional all-$N$ degree-$4$ atom nonnegativity, exact $3\times 3$ Cramer adjugate and specialization non-vanishing, the all-$\mathbb{Z}$ $1$-pair $3$-AP obstruction $\Phi \le 30$, and direct literal-interval feasibility for $N \le 8$---are proved unconditionally inside zero-Mathlib Lean~4.35.0 (\texttt{SA3Refutes8Over21.lean}, standard axioms only, \texttt{leanchecker --fresh} exit~$0$). Exhaustion of the $397{,}231$ non-degenerate $3$-plane intersections of the $162$-plane $\mathbb{Q}^3$ arrangement certifying all-$N$ lifted edge nonnegativity for $N > 8$ is verified by exact integer arithmetic in \texttt{verify\_sa3\_50\_131.py} (with $3/3$ adversarial perturbations rejected). Erd\H{o}s Problem~\#142 remains open.
+\end{remark}
+
+\section{The 11-Integer Face-Multiset Witness ($50/131$)}\label{sec:witness}
+
+For distinct integers $x, y, z$ sorted as $a < b < c$ with gaps $p = b - a$, $q = c - b$, define the affine-invariant triple tag $\tau(x,y,z) \in \{0, 1, 2, 3\}$ by $\tau = 1$ if $p = q$ ($3$-AP), $\tau = 2$ if $p = 2q$ or $q = 2p$, $\tau = 3$ if $p = 3q$ or $q = 3p$, and $\tau = 0$ otherwise. Define the scaled moment functional $y : \binom{\mathbb{Z}}{\le 4} \to \mathbb{Z}$ with denominator $W_{\emptyset} = 262$ by Table~\ref{tab:witness}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact integer weights of the $50/131$ Round-3 Sherali--Adams witness ($D = 262$). Every unlisted quadruple face multiset (including every $4$-set containing a $3$-AP face $\tau = 1$) receives weight $0$.}
+\label{tab:witness}
+\begin{tabular}{@{}lc|lc|lc@{}}
+\toprule
+Moment & Weight & Triple Tag & Weight & Quadruple Face Multiset & Weight \\
+\midrule
+$y(\emptyset)$ & $262$ & $\tau = 1$ ($1{:}1$, 3-AP) & $0$ & $\{0,0,2,2\}$ & $3$ \\
+$y(\{x\})$ & $100$ & $\tau = 0$ (generic) & $6$ & $\{0,0,2,3\}$ & $2$ \\
+$y(\{x,y\})$ & $31$ & $\tau = 2$ ($1{:}2$) & $12$ & $\{0,0,3,3\}$ & $1$ \\
+& & $\tau = 3$ ($1{:}3$) & $9$ & $\{0,2,2,3\}$ & $4$ \\
+& & & & $\{0,2,3,3\}$ & $2$ \\
+& & & & $\{2,2,3,3\}$ & $7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Crucially, LP optimization over the $1{:}1, 1{:}2$ ratio class alone ($99$ planes) stays trapped at $8/21$; adjoining the single ratio $1{:}3$ ($159$ real planes) triggers a sharp phase transition to $50/131 = 100/262 > 8/21$ without any four-point gap-shape classification.
+
+\section{Machine-Checked Lean~4 Theorems}\label{sec:lean}
+
+\begin{theorem}[Unconditional Degree-$4$ Atom Soundness]\label{thm:atoms}
+(\texttt{all\_degree4\_atoms\_nonneg}) For every $4$ pairwise-distinct integers $x_0, x_1, x_2, x_3 \in \mathbb{Z}$, all $16$ degree-$4$ Sherali--Adams atoms of the $50/131$ witness are nonnegative, with zero geometric assumptions (all $4^4 = 256$ abstract face combinations satisfy $\min = 0$).
+\end{theorem}
+
+\begin{theorem}[Exact $3\times 3$ Cramer Specialization Foundations]\label{thm:cramer}
+(\texttt{cramer\_3x3\_identity}, \texttt{poly3\_specialization\_nonzero}) For all $3\times 3$ integer systems $M \in \mathbb{Z}^{3\times 3}$ and right-hand sides $(r,s,t)$, the Cramer numerators $(x,y,z)$ satisfy $M(x,y,z)^T = \det(M)(r,s,t)^T$ identically. Moreover, for any $B \ge 2$ and integers $c_0, c_1, c_2, c_3$ with $|2 c_j| < B$, the vanishing $c_0 + c_1 B + c_2 B^2 + c_3 B^3 = 0$ forces $c_0 = c_1 = c_2 = c_3 = 0$.
+\end{theorem}
+
+\begin{theorem}[Sharp $1$-Pair $3$-AP Obstruction Ceiling]\label{thm:phi30}
+(\texttt{pair\_3ap\_tag\_sum\_le\_30}, \texttt{witness\_sharp\_phi\_30}) For every pair $u < v \in \mathbb{Z}$ and every $3$-AP $E = (a, a+d, a+2d)$ ($d > 0$) disjoint from $\{u, v\}$,
+\[
+  w(\tau(u,v,a)) + w(\tau(u,v,a+d)) + w(\tau(u,v,a+2d)) \le 30,
+\]
+ruling out $(2,2,2)$, $(2,2,3)$, and $(3,3,3)$ unconditionally over $\mathbb{Z}$. Equality $30 = 9 + 9 + 12$ is attained at $(u, v) = (0, 3)$ and $E = (-1, 4, 9)$.
+\end{theorem}
+
+\begin{theorem}[Direct Literal-Interval Feasibility and Strict Ladder]\label{thm:literal}
+(\texttt{literal\_interval\_sa3\_feasible\_N1\_to\_8}, \texttt{sa3\_strict\_rational\_ladder}) On every literal interval $H_3([N])$ with $3 \le N \le 8$, every lifted edge inequality and degree-$4$ atom of the $50/131$ witness is nonnegative by pure kernel reduction, and the Round-$3$ Sherali--Adams hierarchy obeys the strict rational ladder
+\[
+  \frac{8}{21} < \frac{50}{131} < \frac{53}{138} < \frac{5}{13} < \frac{952}{2475} < \frac{7776}{20165} < \frac{6}{13}.
+\]
+\end{theorem}
+
+\section{Independent Full-Arrangement Audit}
+
+Across all $162$ planes ($159$ real affine planes plus $3$ generic specialization planes at $B = 2^{19}$), \texttt{verify\_sa3\_50\_131.py} checks all $397{,}231$ non-degenerate $3$-plane intersections in exact arbitrary-precision integer arithmetic, confirming $\min_{\text{atom}} = 0$ and $\min_{\text{lift}} = 0$. Perturbing any tight parameter ($W_a \mapsto 101$, $W_b \mapsto 30$, or $w(2) \mapsto 13$) immediately produces a negative lifted row ($3/3$ negative controls rejected). All $16$ Lean~4.35.0 declarations compile with \texttt{-DwarningAsError=true}, depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{poly3\_specialization\_nonzero} strictly choice-free and \texttt{sa3\_strict\_rational\_ladder} axiom-free), and pass \texttt{lake env leanchecker --fresh}.
+
+\begin{thebibliography}{9}
+\bibitem{DonahueAtlas2026} A.~S.~Donahue, \emph{Erd\H{o}s Problem \#142 Atlas} (v0.27.0) and \texttt{lab/sa3-angle14}, \url{https://github.com/0thernes/erdos-142-atlas}, 2026.
+\end{thebibliography}
+
+\end{document}

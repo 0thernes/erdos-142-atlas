@@ -1,0 +1,21 @@
+name = "SA3Refutes8Over21"
+version = "1.0.0"
+defaultTargets = ["SA3Refutes8Over21", "Challenge", "Solution", "NonVacuity", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "SA3Refutes8Over21"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "VerifyAxioms"

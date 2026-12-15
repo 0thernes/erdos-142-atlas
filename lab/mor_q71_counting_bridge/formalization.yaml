@@ -1,0 +1,20 @@
+version: "v0.4"
+name: "MORQ71CountingBridge"
+title: "Every-N Container-Counting Bridge, Dyadic Defect Conservation, and Bad-Scale Barriers for k-AP-Free Subsets"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+license: "Apache-2.0"
+lean_version: "4.35.0"
+mathlib: false
+challenge_file: "Challenge.lean"
+solution_file: "Solution.lean"
+non_vacuity_file: "NonVacuity.lean"
+axiom_audit_file: "VerifyAxioms.lean"
+targets:
+  - "MORQ71Solution.proof_hereditary_lower"
+  - "MORQ71Solution.proof_dyadic_telescope"
+  - "MORQ71Solution.proof_bad_scale_barrier"
+  - "MORQ71Solution.proof_scale_stability_kills_defect"
+  - "MORQ71Solution.proof_container_coupling"

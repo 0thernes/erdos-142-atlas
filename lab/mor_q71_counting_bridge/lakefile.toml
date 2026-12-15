@@ -1,0 +1,21 @@
+name = "MORQ71CountingBridge"
+version = "1.0.0"
+defaultTargets = ["MORQ71CountingBridge", "Challenge", "Solution", "NonVacuity", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "MORQ71CountingBridge"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "VerifyAxioms"

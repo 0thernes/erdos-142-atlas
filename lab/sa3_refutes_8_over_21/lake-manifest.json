@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "SA3Refutes8Over21",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

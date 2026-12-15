@@ -1,6 +1,6 @@
 # Single-Topic Journal Submission Suite (`papers/journal/`)
 
-De-bundled, single-topic, submission-ready AMS-LaTeX manuscripts carved cleanly out of the Erdős #142 Atlas (`v0.24.0`, Edition 12.0) without modifying any historical monograph or evidence directory (`AGENTS.md` Hard Rule 7). Pure-mathematics manuscripts (Papers 1–5 and 7–22) are completely isolated from exploratory quantum/QRNG diagnostics; methodology, multi-kernel engineering, statement-fidelity case studies, and pre-registered null diagnostics are consolidated cleanly into Paper 6.
+De-bundled, single-topic, submission-ready AMS-LaTeX manuscripts carved cleanly out of the Erdős #142 Atlas (`v0.27.0`, Edition 13.0; original journal suite carved at `v0.24.0`, Edition 12.0) without modifying any historical monograph or evidence directory (`AGENTS.md` Hard Rule 7). Pure-mathematics manuscripts (Papers 1–5 and 7–22) are completely isolated from exploratory quantum/QRNG diagnostics; methodology, multi-kernel engineering, statement-fidelity case studies, and pre-registered null diagnostics are consolidated cleanly into Paper 6.
 
 - **Author:** Alexander Stephen Donahue (`ORCID 0009-0006-8168-9648`), Independent Researcher, Spokane, WA, USA
 - **License:** Apache-2.0 (referenced OEIS sequences retain CC BY-SA 4.0)

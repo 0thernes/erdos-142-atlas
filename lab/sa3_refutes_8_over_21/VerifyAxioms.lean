@@ -1,0 +1,18 @@
+import NonVacuity
+
+#print axioms SA3Lower50_131.triTag_affine_inv
+#print axioms SA3Lower50_131.all_256_atoms_nonneg_fin
+#print axioms SA3Lower50_131.all_degree4_atoms_nonneg
+#print axioms SA3Lower50_131.cramer_3x3_identity
+#print axioms SA3Lower50_131.poly3_specialization_nonzero
+#print axioms SA3Lower50_131.no_heavy_3ap_in_specialPos12
+#print axioms SA3Lower50_131.pair_3ap_tag_sum_le_30
+#print axioms SA3Lower50_131.literal_interval_sa3_feasible_N1_to_8
+#print axioms SA3Lower50_131.sa3_strict_rational_ladder
+#print axioms SA3Lower50_131.w30_obstruction_passes_50_131
+#print axioms SA3Solution.proof_all_atoms_nonneg
+#print axioms SA3Solution.proof_pair_3ap_obstruction
+#print axioms SA3Solution.proof_cramer_specialization
+#print axioms SA3Solution.proof_literal_refutes_8_over_21
+#print axioms SA3NonVacuity.witness_sharp_phi_30
+#print axioms SA3NonVacuity.witness_tight_atom_zero

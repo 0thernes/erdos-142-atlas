@@ -1,0 +1,19 @@
+version: "v0.4"
+name: "SA3Refutes8Over21"
+title: "11-Integer 50/131 Round-3 Sherali-Adams Witness, Unconditional Degree-4 Atoms, 1-Pair 3-AP Obstruction, and Cramer Specialization in Lean 4"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+license: "Apache-2.0"
+lean_version: "4.35.0"
+mathlib: false
+challenge_file: "Challenge.lean"
+solution_file: "Solution.lean"
+non_vacuity_file: "NonVacuity.lean"
+axiom_audit_file: "VerifyAxioms.lean"
+targets:
+  - "SA3Solution.proof_all_atoms_nonneg"
+  - "SA3Solution.proof_pair_3ap_obstruction"
+  - "SA3Solution.proof_cramer_specialization"
+  - "SA3Solution.proof_literal_refutes_8_over_21"
