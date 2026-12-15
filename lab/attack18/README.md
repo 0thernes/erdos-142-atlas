@@ -45,9 +45,12 @@ node folded.mjs 20 212
 node folded.mjs 20 213
 g++ -std=c++20 -O3 -march=native halves.cpp -o halves
 ./halves 12
+rustc -O halves_rust.rs -o halves_rust && ./halves_rust 12
 ```
 
-**Proof boundary.** Lean checks the central obstruction, half counts, distinct digit indices, reflection normalization, progression invariance and counting of paired and single sites. The numerical exclusions rely on the searches. There is no global UNSAT proof, LRAT certificate or Lean verification of the enumeration here.
+**Independent Rust cross-verification (`F-BLD-04`):** [halves_rust.rs](halves_rust.rs) provides an independent multi-threaded safe-Rust re-implementation (direct bit-scan conflict masks without byte-split lookup tables) that reproduces [halves-12.txt](halves-12.txt) byte-for-byte across all budgets `0..=12` (including `128,174,369` viable masks at depth 11 and `85,826,293` at depth 12; receipt in [halves-12-rust-replay.txt](halves-12-rust-replay.txt)).
+
+**Proof boundary.** Lean checks the central obstruction, half counts, distinct digit indices, reflection normalization, progression invariance and counting of paired and single sites. The numerical exclusions rely on the independent C++ and Rust searches. There is no global UNSAT proof, LRAT certificate or Lean verification of the enumeration here.
 
 ## Prior work and credit
 

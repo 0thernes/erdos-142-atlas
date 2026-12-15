@@ -5,7 +5,7 @@
 | Interval statement | Evidence | Scope |
 |---|---|---|
 | A(N)/N ≥ **952/2475** ≈ 0.384646465 | [Exact construction](refined.mjs) and [independent symbolic enumeration](symbolic.mjs) | Computer-assisted for every N ≥ 1 |
-| lim A(N)/N ≤ **7776/20165** ≈ 0.385618646 | [35 lifted rows](upper.json), [integer check](check_upper.py), [Lean proof](Angle14.lean) | Proof-checked finite threshold for each accuracy 1/m. The limit passage is in the paper. |
+| lim A(N)/N ≤ **7776/20165** ≈ 0.385618646 | [35 lifted rows](upper.json), [integer check](check_upper.py), [Lean proof](Angle14.lean), [formal Fekete limit passage](SubadditiveLimit.lean) | Proof-checked in zero-Mathlib Lean 4.35.0 (`Angle14.interval_upper`, `Angle14Limit.fekete_limsup_le_ratio`, `Angle14Limit.angle14_limit_le_7776_20165`, `Angle14Limit.angle14_subadditive_infimum_le`, strictly `[propext, Classical.choice, Quot.sound]`). |
 | The restricted optimum is 952/2475 for N ≥ 28 | [19 tight rows](refined.mjs) | Requires shape invariance and the extra triple and quadruple relations in the paper. |
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex)

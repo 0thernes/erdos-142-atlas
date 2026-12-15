@@ -17,8 +17,8 @@ def main():
         raise RuntimeError("Use the Atlas Lean 4.35.0 toolchain")
     with tempfile.TemporaryDirectory(dir=BASE) as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
-        for module in ["SAHierarchyExact", "RookFolnerSA", "Angle14"]:
-            src = (BASE if module == "Angle14" else LEAN) / (module + ".lean")
+        for module in ["SAHierarchyExact", "RookFolnerSA", "Angle14", "SubadditiveLimit"]:
+            src = (BASE if module in ("Angle14", "SubadditiveLimit") else LEAN) / (module + ".lean")
             dest = Path(tmp) / (module + ".olean")
             print("Checking", module, flush=True)
             subprocess.run(["lean", "-j2", "-s65536", "--root=" + str(src.parent),
