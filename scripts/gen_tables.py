@@ -1356,7 +1356,7 @@ add("B23","error","Nonsense","'Behrend is N^{1-o(1)}' misread as density.","myth
 add("B24","gap","Everything","No asymptotic for constant c_k.","O-C1","program","open","conjecture")
 add("B25","blindspot","Anything","No comparison to cap set exponent.","portal","table","fixed","derived")
 add("B26","error","Everything","Prior dossier's 1/9 is superseded by Raghavan 1/6.","FRONTIER","correct","fixed","verified")
-add("B27","gap","Everything","Kıral claim withdrawn 2026-12-02; Zenodo 24643030 returns HTTP 410 Gone (retracted, not an active claim).","Zenodo 24643030","tombstoned","closed","retracted")
+add("B27","gap","Everything","Kıral claim withdrawn 2026-12-02; Zenodo 24643030 returns HTTP 410 Gone (retracted, not an active claim).","Zenodo 24643030","tombstoned","refuted","retracted")
 add("B28","conflict","Psycho","OpenAI k=3 exponent not improved; paper claims all k.","FRONTIER","scope","open","reported")
 add("B29","gap","Illogical","G_3 window: 1/6 <= liminf <= limsup <= 1/2.","ATLAS s1","formalize","open","derived")
 add("B30","issue","Everything","Four targets conflated: exponent, constant, multiplicative, relative.","ATLAS s1","discipline","open","derived")
@@ -3317,7 +3317,7 @@ add("B4CW27", "gap", "Everything",
     "lab/behrend_4c_world_record/verify.py, lab/behrend_4c_world_record/lean/Solution.lean, lab/behrend_4c_world_record/dist/Donahue_2026_behrend_4c_world_record.pdf; prior-art arXiv:2611.40206",
     "Submit PR to teorth/optimizationproblems constants/4c.md and pursue full Lean formalization of the 49,152-node rational witness.", "accepted", "proof-checked")
 
-add("B6E2E27", "gap", "Everything",
+add("B6E2E27F", "gap", "Everything",
     "Closed the end-to-end Lean 4 + Mathlib Behrend-Roth world record directly against verbatim Mathlib rothNumberNat, ThreeAPFree, Finset.Icc, and ZMod (SignedTowerBehrend, 5,694 LOC across 14 files, 0 sorry, 0 custom axiom, 0 native_decide/bv_decide, 18/18 audited declarations strictly in [propext, Classical.choice, Quot.sound]): proved r_3(N) ≥ N * 2^(-2.5053376 * sqrt(log_2 N)), r_3(N) ≥ N * exp(-2.0858304 * sqrt(log N)), and r_3((Z/mZ)^n) ≥ (0.580517 * m)^n for every odd m ≥ 3, surpassing both dhrstrijker's prior end-to-end Lean record (2.50735 / 0.58002) and ZachL111's Python M=32,000 record (2.5053379476) via seam-free shifted torus coordinates, compactness-free structural Lemma 4, explicit 7(d+1)*delta linear margin stability, derivative-free chord error with sharp 4/5 curvature (6.25x tighter than 5), and 32,776 pure-kernel decide checks at M=8192.",
     "lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, lab/omni_end_to_end_behrend_25053376/AXIOMS.txt, lab/omni_end_to_end_behrend_25053376/oracle_receipt.json, lab/omni_end_to_end_behrend_25053376/paper/main.pdf; prior-art arXiv:2611.40206",
     "Extend compactness-free end-to-end Mathlib formalization to the four-region cone-tower (C_4c < 2.505332615) in future work.", "accepted", "proof-checked")

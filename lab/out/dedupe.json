@@ -12,14 +12,14 @@
     "subsumption_edges": 0,
     "conflicts_retained": 1,
     "cycles_detected": 1,
-    "schema_violations": 1,
+    "schema_violations": 0,
     "conflict_register_rows": 53
   },
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 913,
-      "out": 19,
+      "in": 912,
+      "out": 20,
       "unknown": 0,
       "conflict": 2
     }
@@ -501,17 +501,7 @@
     },
     "reflection_edges": []
   },
-  "schema_violations_claims": [
-    {
-      "id": "B27",
-      "seat": "GLM",
-      "cls": "gap",
-      "label": "retracted",
-      "errors": [
-        "invalid_status:closed"
-      ]
-    }
-  ],
+  "schema_violations_claims": [],
   "schema_violations_bound_zoo": [],
   "demo_54_202_lattice": {
     "input_minimal_sufficient": 13,
@@ -2211,7 +2201,7 @@
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "closed",
+      "status": "refuted",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -2223,12 +2213,10 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "asymptotic",
-      "fingerprint_hash": "577f5f40820425da6ca94b3e0b6808814e8def06b79a6af4188d36a934c5c6c6",
+      "fingerprint_hash": "ae1cfeb60a09c52ff657cc2a05f5decd1a02e0024be931cd8e2fb94c7d0623bb",
       "merged_from": [],
-      "lattice_state": "in",
-      "schema_errors": [
-        "invalid_status:closed"
-      ]
+      "lattice_state": "out",
+      "schema_errors": []
     },
     {
       "id": "B28",
@@ -32658,7 +32646,7 @@
       "schema_errors": []
     },
     {
-      "id": "B6E2E27",
+      "id": "B6E2E27F",
       "seat": "GLM",
       "zone": "Everything",
       "cls": "gap",

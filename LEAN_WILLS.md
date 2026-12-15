@@ -946,10 +946,10 @@ side by side instead of one being merged away.
 | B18 | gap | Everything | open | verified | FINDINGS.tsv | tier |
 | B22 | gap | Everything | fixed | derived | FINDINGS.tsv | add |
 | B24 | gap | Everything | open | conjecture | FINDINGS.tsv | program |
-| B27 | gap | Everything | closed | retracted | FINDINGS.tsv | tombstoned |
+| B27 | gap | Everything | refuted | retracted | FINDINGS.tsv | tombstoned |
 | B29 | gap | Illogical | open | derived | FINDINGS.tsv | formalize |
 | B4CW27 | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Submit PR to teorth/optimizationproblems constants/4c.md and pursue full Lean formalization of the 49,152-node rational witness. |
-| B6E2E27 | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Extend compactness-free end-to-end Mathlib formalization to the four-region cone-tower (C_4c < 2.505332615) in future work. |
+| B6E2E27F | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Extend compactness-free end-to-end Mathlib formalization to the four-region cone-tower (C_4c < 2.505332615) in future work. |
 | BDL4F | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Verify the eight model assumptions of the separate depth theorem in Lean. |
 | C03 | gap | Opposite | open | derived | FINDINGS.tsv | compute |
 | C06 | gap | Everything | open | derived | FINDINGS.tsv | build |
@@ -4657,7 +4657,6 @@ keys its rows on the pair of kind and identifier.
 | B3.22U | lean-coverage, lean-missing |
 | B3.23L | lean-coverage, lean-missing |
 | B3.23U | lean-coverage, lean-missing |
-| B6E2E27 | bound, finding |
 | BETA3_3_13 | certificate, lean-missing |
 | BETA3_8_27 | certificate, lean-missing |
 | C01 | conflict, finding, resolution |
@@ -4765,7 +4764,7 @@ keys its rows on the pair of kind and identifier.
 | T5.5 | lean-coverage, lean-missing |
 | T5.6 | lean-coverage, lean-missing |
 
-Colliding identifiers: **119**.
+Colliding identifiers: **118**.
 
 ## Portfolio of lean wills
 

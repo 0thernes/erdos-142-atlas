@@ -25,7 +25,7 @@ The research register counts historical observations about mathematics, software
 | open | 408 | The recorded question or action is outstanding in its source row. |
 | fixed | 346 | The row records a repair or a resolved defect. |
 | accepted | 115 | The observation or result is retained under its stated evidence label. |
-| refuted | 16 | Evidence contradicts the recorded claim. Its history is preserved. |
+| refuted | 17 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
 
 ### Rechecked historical actions
