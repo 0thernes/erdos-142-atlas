@@ -1,0 +1,287 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\loss}{\mathcal E}
+\setlength{\emergencystretch}{2em}
+\title[A two-state subeigenfunction]{An interpolation audit and quantitative integer transfer for a two-state Behrend construction}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.}
+\subjclass[2020]{Primary 11B25, 11B30. Secondary 65D05, 03B35}
+\keywords{Three-term progressions, positive operators, certified interpolation}
+\date{December 12, 2026}
+\begin{document}
+\begin{abstract}
+We reconstruct the integer witness submitted by 555tery for a two-state
+construction of Deldor14. On the same witness a single interpolation
+allowance of 18 replaces 20. We explain how a weighted state norm and
+a choice of direction before translation give a quantitative remainder.
+The result uses an exhaustive integer computation and a separate analytic
+argument. Lean verifies the arithmetic implications of the node tests.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $r_3(N)$ for the largest size of a subset of $\{1,\ldots,N\}$
+without a nonconstant three-term arithmetic progression. The tower,
+branch geometry and original height argument are due to Deldor14
+\cite{D}. We use the displacement, grid and integer witness of 555tery
+\cite{W}. This review responds to Atlas issue~6 \cite{I}.
+It addresses a lower bound for $r_3$, leaving the asymptotic formula
+in Erd\H os problem 142 open. We make no priority claim.
+
+\begin{theorem}\label{main}
+Subject to the finite checks in Table~\ref{data}, let
+$\lambda=580509635952/10^{12}$ and $L=\log_2 N$. Then
+\[
+ \log_2(N/r_3(N))\le C\sqrt L+O(L^{1/4}\sqrt{\log_2 L}),
+ \qquad C=2\sqrt{2\log_2(1/\lambda)}<2.5053671668999 .
+\]
+\end{theorem}
+
+\section{Preliminaries}
+Take $I=[-3/8,5/8]$ and $J=[-5/4,3/4]$.
+Our parameters are
+\[
+ a=336557/500000,\quad k=4679/16384,\quad r=k+1/256,\quad
+H=a/(2k),\quad g=H-2a
+\]
+and
+$(e,h,c,d_0)=10^{-6}(-1711,1723,916,-26)$. Set $b=cr+d_0$ and
+\[
+v(s,t)=\begin{cases}
+ gs+et&s\le1/4,\\
+ Hs-a/2+et&1/4\le s\le k,\\
+ et+256(s-k)(ht+b)& k\le s\le r,\\
+ (e+h)t+cs+d_0&r\le s.
+\end{cases}
+\]
+Write $p=(v-gs-et)/(2a)$, $A=v-a/3$, $B=A+a+2a\min(0,s)$,
+$D=-2A$, $E=D-4a\max(0,\min(s,1/4))$. The positive operator is
+\[
+ Tf(s,t)=\frac1{2a}\int_A^B f(z,s)\,dz+
+         \frac1{4a}\int_E^D f(z,-2s)\,dz .
+\]
+Both integration intervals lie in $I$ and
+$0\le p\le(s-1/4)_+$, $p<1/4$. Indeed the code checks these inequalities
+at both $t$ endpoints for every grid abscissa. The functions are
+multi-affine between successive breakpoints $-3/8,0,1/4,k,r,5/8$,
+all of which occur in the grid. Both child ordinates lie in $J$.
+
+\section{Formal proof of the interpolation bound}
+Use $n=32768$, $m=128$ and nodes $s_i=-3/8+i/n$, $t_j=-5/4+2j/m$.
+Let $f$ interpolate the nodal values bilinearly and let $L_s,L_t$
+be the maxima of absolute adjacent differences divided by mesh lengths.
+On each cell a child ordinate $u=s$ or $-2s$ stays within a single
+$t$ strip, since its fractional grid index is $56+i/512$ or $128-2i/512$
+at $s_i$. Thus for fixed endpoints the integral is affine in $u$.
+For endpoints $P,Q$ affine in each variable separately the second
+derivative in $s$ of $\int_P^Q f(z,u)\,dz$ has absolute value at most
+\[
+ L_s(P_s^2+Q_s^2)+2L_t |u_s|(|P_s|+|Q_s|).
+\]
+Differentiate the two boundary contributions and the integral of
+$f_u u_s$. At knots in $z$ the first derivative is continuous, so the
+bound gives a Lipschitz estimate on the first derivative by subdivision.
+For $t$ only the first term with $P_t,Q_t$ remains.
+
+The first two endpoints have $s$ slopes bounded in absolute value by $H$,
+the last two by $2H$. Indeed on $s<0$ the extra term in $B_s$ changes
+$g$ to $H$, and on $0<s<1/4$ the extra term in $E_s$ gives $-2H$.
+On the transition strip $|256(ht+b)|<1/2$ by the two endpoint tests.
+Also $|v_t|\le |e|$. Summing with the operator weights bounds the pure
+second derivatives by
+\[
+ (3H^2/a)L_s+(6H/a)L_t \le 6.2 L_s+11L_t,
+ \qquad (3e^2/a)L_s\le 0.0000131 L_s .
+\]
+Linear interpolation on an interval of length $\ell$ incurs error
+at most $M\ell^2/8$ when the derivative is $M$-Lipschitz, by comparison
+with the two quadratics of curvature $\pm M$. Each interpolation
+operator is a contraction in supremum norm. Hence the combined error is
+\[
+ \loss=\frac{6.2L_s+11L_t}{8n^2}
+       +\frac{4\cdot 0.0000131 L_s}{8m^2}<18.
+\]
+One ceiling after summation suffices. If $U_{ij}$ is any lower bound
+for $Tf$ at each node, then $U_{ij}\ge\lambda f_{ij}+18$ implies
+$Tf\ge\lambda f$ everywhere by positivity of interpolation.
+
+\begin{table}[ht]
+\caption{Exact replay of the submitted witness, with two allowances.}
+\label{data}
+\centering
+\begin{tabular}{lr}
+\toprule
+Nodal quantity & Value\\
+\midrule
+Nodes inspected & $4\,227\,201$\\
+Minimum and maximum of $f$ & $1\,169\,628\,590,\ 10^{10}$\\
+$L_s,\ L_t$ & $15\,832\,645\,632,\ 15\,441\,088$\\
+$\min(U-20-\lceil 58050963f/10^8\rceil)$ & $4$\\
+$\min\lfloor 10^{12}(U-20)/f\rfloor$ & $580509634243$\\
+$\min\lfloor 10^{12}(U-18)/f\rfloor$ & $580509635952$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The independent program \texttt{review6.mjs} starts at $10^{10}$ and
+iterates $f\gets\lfloor10^{10}U/\max U\rfloor$ seven times before the
+final test. Round intervals inward to mesh $1/(nQ)$ with $Q=2^{22}$,
+discard empty intervals and floor each weighted integral separately.
+These operations give lower bounds by nonnegativity. At a fixed ordinate
+put $P_i=\sum_{j<i}(f_j+f_{j+1})$. In units of $1/(2nQ^2)$ the primitive
+at micro-index $iQ+w$ equals
+$P_iQ^2+w((2Q-w)f_i+wf_{i+1})$ by trapezoidal integration.
+Interpolate between ordinates using denominator 512. Stored prefix sums
+are bounded by $2n10^{10}<2^{64}$ and each stored integral sum by
+$10^{10}$ since the total row length is at most $3/4$.
+All products and divisions use arbitrary-precision integers.
+For the decimal enclosure the code uses 48 terms of
+$2\operatorname{arctanh}((x-1)/(x+1))$ for $x=1/\lambda,2$,
+with downward rounding, a unit per term for rounding error, and a
+geometric majorant for the omitted tail. Squaring the endpoints gives
+$2.5053671668998<C<2.5053671668999$.
+
+\section{Quantitative transfer to the integers}
+We include the geometry to specify precisely how the certificate is used.
+Put $A_0 q=(gs+et,s)$ for $q=(s,t)$ and $b_0=(a,0)$.
+Start with $S_1(q)=(1/6,1/2)$. At each nonterminal step a point
+$(y,x)\in\T\times\T^{d-1}$, in unit representatives, must have
+\[
+ p(q)<y<\min(3/4+p(q),1/2+s),\qquad y\ne 1/2+p(q).
+\]
+Below the seam use child point $x$ and state $A_0q+b_0(2y-1/3)$.
+Above it use child $\tau-2x$ and state $-2A_0q+b_0(8/3-4y)$,
+where $\tau$ has every entry $1/2$. Require membership in the
+corresponding child set. By the bounds on $p$, the lower branch maps
+onto $(A,B)$ in the first state coordinate, and the upper branch onto
+$(E,D)$ when nonempty. Both angular maps preserve Haar probability.
+Thus volumes evolve by $T$ from $1/3$.
+
+Trim by distance $\varepsilon$ from both ends of the allowed row
+interval and its seam at every nonterminal step. This removes length at
+most $4\varepsilon$ per state. The resulting operator satisfies
+$T_\varepsilon f\ge(\lambda-35\varepsilon)f$ by Table~\ref{data}.
+The sets are Borel by finite recursion. At root state zero the trimmed
+volume $\mu$ therefore satisfies
+\[
+ \mu\ge\frac{\min f}{3\max f}(\lambda-35\varepsilon)^{d-1}
+ \quad(0<\varepsilon<\lambda/35).
+\]
+
+\begin{lemma}
+The trimmed block admits a nonnegative height bounded by
+$M_0=O(d(2304/\varepsilon^2)^d)$ whose defect on a modular progression
+$X+Z=2Y$ dominates $\sum_{i=1}^d\|2^d(X_i-Z_i)\|_{\T}^2$.
+Here $\|\cdot\|_{\T}$ is distance to the nearest integer.
+\end{lemma}
+\begin{proof}
+For three states summing to zero, points in the three respective sets
+cannot sum to $\tau$. At a terminal row their sum lies strictly between
+$1/2$ and $3/2$. At any other row the affine cap bounds the positive
+sum strictly below $3/2$, forcing a sum of $1/2$. All branches are then
+lower and their child states sum to zero. Induction gives the claim.
+
+Follow a progression through common branches with ordinary real row
+midpoints. The angular points remain a progression and the states
+remain ordinary vector midpoints. For
+$\|q\|_*=\max(|s|,|t|/4)$ we have
+$\|A_0\|_*\le\max(|g|+4|e|,1/4)=1/4$.
+Also $p$ is 2-Lipschitz in this norm since
+$(H+|g|+4h)/(2a)<2$ on using the slope bounds and continuity.
+Writing $\Delta$ for endpoint difference, we obtain
+\[
+ \|\Delta q_{i+1}\|_*\le\tfrac12\|\Delta q_i\|_*+4a|\Delta y_i|,
+ \qquad \|\Delta q_i\|_*\le8a\max_{j<i}|\Delta y_j|,
+\]
+with the empty maximum zero. Consider the first exceptional row.
+\begin{itemize}
+\item For $y_X+y_Z=2y_Y-1$ with lower endpoints and upper middle,
+the child points sum to $\tau$ and their states sum to zero by substitution.
+This was excluded above. If the middle is lower, use its trimmed upper
+bound and both endpoint lower bounds. If an endpoint is upper, use its
+trimmed lower bound and the middle's global upper bound.
+Either comparison gives $2p_Y-p_X-p_Z\ge4\varepsilon$,
+hence $2\|\Delta q_i\|_*\ge4\varepsilon$.
+\item At an ordinary midpoint crossing the seam two shifted rows
+$y-p(q)$ differ by at least $2\varepsilon$, so
+$|\Delta y_i|+2\|\Delta q_i\|_*\ge2\varepsilon$.
+\item For $y_X+y_Z=2y_Y+1$ the squared row defect is
+$(\Delta y_i)^2/2+2y_Y+1/2\ge1/2$.
+\end{itemize}
+Terminal rows admit only ordinary midpoints. In the first case a
+preceding row has separation at least $\delta=\varepsilon/6$.
+In the second case such a row occurs at or before $i$, since $1+16a<12$.
+
+Index rows from zero. Put $\rho=\delta^2/16$ and use
+$F=\sum_{i=0}^{d-1}\rho^i y_i^2$. In every exceptional case a row $j$
+contributes at least $\rho^j\delta^2/2$, earlier defects are nonnegative,
+and the tail costs at most $2\rho^{j+1}/(1-\rho)$. The net defect is at
+least $\rho^{d-1}\delta^2/4$, while the required torus sum is at most $d/4$.
+Otherwise the defect equals $\sum_i\rho^i(\Delta y_i)^2/2$.
+A common angular prefix multiplies original differences by a signed
+power of two dividing $2^d$, modulo one. Hence each required distance
+is at most $2^d|\Delta y_i|$. Multiplying $F$ by
+$\rho^{1-d}\max(d/\delta^2,2\cdot4^d)$ suffices.
+Since $F\le2$ and $\rho=\varepsilon^2/576$, this proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $j$ copies of the trimmed block, dimension $D=jd$, and add
+their scaled heights. Set $\eta=N^{-2/D}/32$.
+Choose a direction $\theta\in\T^D$ for which
+$\|2^d t\theta\|_\infty>\sqrt{2\eta}$ for $1\le t<N$,
+using torus distance in each coordinate. Each forbidden event has Haar
+measure $(2\sqrt{2\eta})^D=2^{-D}/N$ by surjectivity. Now choose
+a translate $\alpha$ by averaging so at least $N\mu^j$ of the
+points $n\theta+\alpha$, $1\le n\le N$, lie in the product.
+A height bin of width $\eta$ cannot contain an integer progression
+among the selected indices. Its defect would be at most $2\eta$,
+contradicting the direction condition for the endpoint difference.
+Pigeonholing the finite list gives
+\[
+ r_3(N)\ge \frac{N\mu^j}{2+32jM_0 N^{2/D}} .
+\]
+In particular no measurability assumption on a bin of an abstract
+height is needed.
+
+Set $A_*=\log_2(1/\lambda)$ and take
+$d=\lfloor L^{1/4}/\sqrt{\log_2 L}\rfloor$, $\varepsilon=1/d$ for
+sufficiently large $L$. Then $\log_2(1/\mu)\le dA_*+O(1)$ and
+$\log_2 M_0=O(d\log_2 d)$. Choose $j$ nearest to $\sqrt{2L/A_*}/d$.
+The logarithmic cost is at most
+\[
+ A_*D+2L/D+O(j+d\log_2 d+\log_2 j).
+\]
+The first two terms exceed $2\sqrt{2A_*L}$ by exactly
+$A_*(D-\sqrt{2L/A_*})^2/D=O(d^2/\sqrt L)$.
+The remaining terms have the asserted order.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+\texttt{Allowance.lean} uses only \texttt{Init} in Lean 4.35.0.
+It verifies the rational slope comparisons, the ceiling,
+and the passage from a floor test at an arbitrary positive node
+to the cleared inequality including its error term. The table is
+computed by the accompanying JavaScript replay. Interpolation,
+geometry, logarithm bounds and the asymptotic argument remain
+outside this Lean proof. No assertion about the best known coefficient
+or a logarithmic prefactor is intended.
+
+\begin{thebibliography}{9}
+\bibitem{D} Deldor14,
+\href{https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/README.md}{Two-state window}
+and \href{https://github.com/Deldor14/open-math-agents/blob/8387ad6134916ccf25ae3387a72315b3cd721883/research/erdos142-geometry-dossiers/clipped-state/README.md}{clipped-state height}, research notes.
+\bibitem{W} 555tery,
+\href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{Behrend constant 2505367},
+proof and certificate, revision \texttt{091d255a21a6}.
+\bibitem{I} 555tery, \href{https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305}{Atlas issue 6, follow-up of 10 December 2026}.
+\end{thebibliography}
+\end{document}

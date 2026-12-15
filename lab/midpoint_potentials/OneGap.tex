@@ -1,0 +1,848 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\foldcoord}[1]{\langle #1\rangle}
+\newcommand{\vol}{\lambda}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\htcost}{\mathcal H}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Midpoint potentials in the Elsholtz--Roth tower]{One-sided thinning and the height of midpoint potentials in the Elsholtz--Roth tower}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.}
+\date{December 12, 2026}
+\thanks{\emph{2020 Mathematics Subject Classification.} Primary 11B25, 11B30. Secondary 26B25, 03B35.}
+\keywords{Arithmetic progressions, midpoint inequalities, reducible sets,
+Behrend construction, formal verification}
+\begin{document}
+\begin{abstract}
+We study the height needed to enforce the quadratic midpoint inequality
+on subsets of the recursive torus construction of Elsholtz and Roth.
+At each floor, delete a strip of width $g$ from the low side of the
+quarter-level boundary. For the standard tower of fixed dimension $d$,
+the least possible oscillation on the resulting set has order
+$g^{1-d}$. The upper bound uses an affine function inherited by the
+next floor. The lower bound uses a finite family of midpoint inequalities.
+Packing translated copies at different dyadic scales also gives a lower
+bound of order $(\log M)^{d-2}/M$ on the volume lost by \emph{any}
+measurable deletion that permits oscillation at most $M$.
+A second argument sums comparisons over the last two coordinates.
+It gives an oscillation lower bound of order
+$\delta^{-1}\log^{d-1}(1/\delta)$ in fixed dimension $d\ge3$
+for arbitrary deleted volume at most $\delta$. A curved cut matches
+this bound in dimension three. A volume comparison for the
+one-sided thinning yields an explicit error term in the integer
+progression-free construction at the standard tower's growth rate.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $r_3(N)$ for the largest size of a subset of
+$\{1,\ldots,N\}$ without a nonconstant three-term arithmetic progression.
+Erd\H os problem 142 asks for an asymptotic formula for $r_k(N)$,
+the corresponding maximum for progressions of length $k$ \cite{EP}.
+The constructions of Behrend \cite{Behrend} and of Elsholtz,
+Hunter, Proske and Sauermann \cite{EHPS} motivate the search for
+large torus sets with a quantitative midpoint inequality.
+Elsholtz and Roth \cite{ER} constructed a sequence $T_d$ of such
+building blocks up to arbitrarily small losses of volume. They ask in
+Section~8(6) how the size of a potential depends on the thinning when
+the dimension increases. Here we treat the recursive tower of their
+Definition~4.7. The separate notched constructions are outside our scope.
+
+There are two optimization problems. One can prescribe the retained
+set and minimize the oscillation there. Alternatively one can choose
+the deletion subject only to a volume bound. In dimension three a curved cut along the two boundaries
+allows strictly smaller oscillation at comparable volume loss. We give matching powers for a
+specified deletion and a lower bound involving a logarithm for
+arbitrary deletions. Theorem~\ref{adaptive-main} strengthens this logarithmic bound for every fixed $d\ge3$. In dimension two the packing argument recovers the order
+of the first-floor estimate in \cite{First}. The integer consequence
+keeps the leading constant of the standard tower. It leaves the
+exponent in Erd\H os problem 142 open.
+
+\section{Preliminaries}
+All representatives belong to $[0,1)^d$. Write $\vol$ for Lebesgue
+measure in the ambient dimension, $a=1/4$, and
+$\foldcoord{t}=t$ for $t<1/2$ and $t-1/2$ otherwise.
+A midpoint triple satisfies $X+Z-2Y\in\Z^d$. A potential satisfies
+\begin{equation}\label{law}
+ f(X)+f(Z)\ \ge\ 2f(Y)+\|X-Z\|_2^2
+\end{equation}
+on every such triple in its domain, including $X=Z$. The cost uses
+the displayed representatives. In particular, if two points differ
+by half a period in one coordinate, applying \eqref{law} with each
+point as the repeated endpoint gives equality of their values.
+We call this the half-period identity. For bounded $f$ put
+$\osc f=\sup f-\inf f$. A shift of the values puts $f$ in
+$[0,\osc f]$. Write $\htcost(S)$ for the infimum of oscillations of
+bounded Borel potentials on $S$, with an empty infimum equal to
+$+\infty$. Lower bounds below use no regularity of the values.
+
+Here are the sets, with parameters as in \cite[Definitions 3.4, 4.1
+and 4.7]{ER}. Put $F_1=\{x:\foldcoord{x}<a\}$. For
+$a\le\gamma\le1/2$, $E(\gamma)$ consists of pairs $(x,s)$ satisfying
+one of the following two conditions:
+\[
+\begin{array}{ll}
+ 0\le s<a, & \foldcoord{x}<\min(a,s+1/2-\gamma),\\
+ a\le s<3/4, & \max(0,s-\gamma)\le x<1/2 .
+\end{array}
+\]
+For $B\subseteq[0,1)^m$, $F\subseteq[0,1)^{m-1}$ and
+$0\le\beta\le a$, the lift consists of $(x,t,w)$, with
+$\tau=\foldcoord{t}$, in the following zones.
+\begin{itemize}
+\item High zone. We have $a\le w<3/4$, $(x,t)\in B$ and
+$t\ge w-1/2+\beta$.
+\item Low zone. We have $0\le w<a$ and
+$\max(0,w-a+\beta)\le\tau<w+\beta$.
+For $\tau<a$ we require $(x,\tau)\in B$ (inherited row).
+For $\tau\ge a$ we require $x\in F$ (free row).
+\end{itemize}
+Start with $T_2=E(\gamma)$. To obtain $T_j$ lift $T_{j-1}$ with
+parameter $\beta_j$ and free set $F_1$ for $j=3$, $E(5/12)$ for
+$j=4$, and $T_{j-2}$ thereafter. The standard parameters are
+\[
+ \gamma=2/5,\quad\beta_3=1/8,\quad\beta_4=3/20,\quad
+ \beta_j=1/6\quad(j\ge5).
+\]
+Define $V_d(g)$ by the same recursion, requiring every low level
+$s$ or $w$ to be at most $a-g$. Apply this rule in all recursive
+calls, including the free copy of $E(5/12)$. Keep $F_1$ unchanged.
+There is no cut on the high side and no separate cut on a free row.
+
+\begin{theorem}\label{main}
+For $0<g\le1/8$, with all the allowed parameters,
+\[
+ \htcost(V_d(g))\le \frac4g\left(\frac3g\right)^{d-2}.
+\]
+If $\beta_j\ge1/8$ throughout, then
+$\vol(V_d(g))\ge(1-8g)^d\vol(T_d)$.
+For the standard parameters and $0<g\le1/32$, put $n=\fl{1/(32g)}$.
+Then
+\[
+ \htcost(V_d(g))\ \ge\ \frac n8\left(\frac{8n}{3}\right)^{d-2}.
+\]
+In particular $\htcost(V_d(g))\asymp_d g^{1-d}$ as $g\downarrow0$.
+\end{theorem}
+
+\begin{theorem}\label{arb}
+For the standard parameters let $S\subseteq T_d$ be measurable and
+support a potential of oscillation at most $M$. For each integer $K\ge0$
+such that $M< (8/3)^{d-2}2^K/8$ one has
+\begin{equation}\label{pack}
+ \vol(T_d\setminus S)\ \ge\
+ 640^{-d}\binom{K+d-2}{d-2}2^{-K}.
+\end{equation}
+Consequently, as $M\to\infty$ the loss is
+$\gg_d(\log M)^{d-2}/M$.
+\end{theorem}
+
+\section{Formal proof of the upper bound}
+Call a block with last coordinate $s$ prepared at budget $R\ge2$
+if its potential satisfies \eqref{law}, its levels are in
+$[0,a-g]\cup[a,3/4)$,
+and the following conditions hold. The squared distance between
+any two points in the entire prefix cube is at most $R$ (thus $R$
+is at least the prefix dimension). For triples whose
+prefixes form a midpoint triple the equality $s_X+s_Z=2s_Y+1$
+is forbidden. Finally put
+\[
+ P_R(s)=\frac{8R}{g}(a-s)-4R .
+\]
+On low levels $s\le a-g$ require $P_R(s)\le f\le P_R(s)+R$,
+and on high levels require $0\le f\le R$. These bands imply
+$0\le f\le 2R/g$. On retained low levels $P_R(s)\ge4R$.
+
+\begin{lemma}\label{merge}
+For a midpoint triple satisfying these band and carry conditions,
+a cost $D\le2R$ is covered by $f(X)+f(Z)-2f(Y)$ whenever the
+levels do not all belong to the same zone. In a single zone the
+level midpoint holds over $\R$.
+\end{lemma}
+\begin{proof}
+A high midpoint in a mixed triple has a low endpoint. Its value
+contributes at least $4R$, while $2f(Y)\le2R$. For a low midpoint
+the carry $-1$ is impossible by nonnegativity, and $+1$ is excluded.
+Both endpoints cannot be high. Denote the low level by $s$, the
+high one by $u$, and the middle one by $t$. Then
+$P_R(s)-2P_R(t)=4R+(8R/g)(u-a)\ge4R$. Subtracting twice the
+possible residual at $t$ leaves at least $2R$. A half-open interval
+of length at most $1/2$ admits no nonzero integral carry.
+\end{proof}
+
+On $F_1$ take $b(x)=2\foldcoord{x}^2$. For a midpoint triple the
+folded difference $\foldcoord{x}+\foldcoord{z}-2\foldcoord{y}$
+is a multiple of $1/2$ strictly between $-1/2$ and $1/2$.
+It vanishes, and the two endpoints use the same half-copy since
+the sum of their two copy bits is even. Hence the ordinary identity
+\begin{equation}\label{quad}
+ 2v^2+2u^2-4t^2=(v-u)^2\qquad(v+u=2t)
+\end{equation}
+gives the law with the full cost.
+
+The thinned $E(\gamma)$ is prepared at $R_2=2$ by taking
+$P_2(s)+b(x)+2s^2$ on low levels and $2x^2+2s^2$ on high levels.
+The bands follow from the coordinate ranges. For a forbidden carry,
+both endpoints must be high and the midpoint low by the level
+ranges. The two horizontal endpoint coordinates have sum
+at least $2s_Y+1-2\gamma>2\foldcoord{x_Y}$. Both this sum and
+$2\foldcoord{x_Y}$ lie in $[0,1)$, contradicting congruence.
+For homogeneous triples use \eqref{quad} and the preceding
+folding argument on low levels, or the horizontal interval $[0,1/2)$
+on high levels. The affine term cancels. Lemma~\ref{merge} handles
+the other triples.
+
+\begin{lemma}\label{lift}
+Suppose $B$ is prepared at $R$, and $F$ has a potential $h$
+in $[0,R]$. The thinned lift is prepared at $R'=2R/g+2$.
+\end{lemma}
+\begin{proof}
+Write $f_B$ for the old potential. Set
+\[
+ r(x,\tau)=
+ \begin{cases} f_B(x,\tau)&\tau<a,\\ h(x)&\tau\ge a,\end{cases}
+ \qquad
+ f(x,t,w)=
+ \begin{cases}
+ P_{R'}(w)+2w^2+2\tau^2+r(x,\tau)&w<a,\\
+ 2w^2+f_B(x,t)&w\ge a .
+ \end{cases}
+\]
+The residuals are at most $R'$ and the new prefix cost at most
+$R+1$. A carry $w_X+w_Z=2w_Y+1$ again forces high endpoints and
+a low midpoint. The cuts give
+$2\tau_Y<2w_Y+2\beta\le t_X+t_Z<3/2$.
+Congruence forces $t_X+t_Z=2\tau_Y+1$, so $\tau_Y<a$ and its row
+is inherited. This contradicts the carry exclusion in $B$.
+
+Apply Lemma~\ref{merge} at $w$. On high triples use $f_B$ and
+\eqref{quad}. For low triples, $\tau-w\in[\beta-a,\beta)$.
+Since the $w$ midpoint is ordinary, the folded midpoint difference
+is strictly between $-1/2$ and $1/2$, hence zero. The endpoints again
+use the same half-copy. Now apply Lemma~\ref{merge} a second time,
+at $\tau$ with budget $R$ and cost only in $x$. The inherited values
+use the old low band and the free values use $[0,R]$. There is no
+carry at $\tau$. On homogeneous inherited triples drop the
+nonnegative $\tau$ cost in the old law, and on homogeneous free
+triples use $h$. Thus $r$ pays for the $x$ cost. The two squares
+in the formula pay exactly for $t,w$ by \eqref{quad}.
+\end{proof}
+
+The old block is available as a free set at budget $R'$ by its
+height bound. The free copy of $E(5/12)$ at floor four also fits,
+since its height is at most $4/g\le R_3$. Thus
+$R_{j+1}=2R_j/g+2\le(3/g)R_j$ suffices. The height bound
+$2R_d/g$ proves the first assertion of Theorem~\ref{main}.
+All formulas are Borel by finite case distinction.
+
+\subsection{Volume}
+Partition $T_d$ according to each branch of its recursion, recording
+the half-copy bit only when the coordinate is actually folded. In
+particular, do not subdivide a high cut at $t=1/2$. Each cell is
+defined by affine inequalities. Assign every effective low level
+the value $1/8$ and every high level $a$. On a free row take
+$\tau=a$, and on an inherited row use its low parent level $1/8$.
+Restore each recorded half-copy bit. In $E(\gamma)$ set the low
+folded horizontal coordinate to $1/16$ and the high coordinate
+to $a$. Use $1/16$ for the fold in $F_1$.
+
+This gives a point $c$ satisfying the closed inequalities of the
+cell. Indeed the high cut is nonpositive at $w=a$.
+At $w=1/8$ the closed low window contains both $1/8$ and $a$
+because $1/8\le\beta\le a$. For $8g<1$, the map
+$X\mapsto(1-8g)X+8gc$ preserves all strict inequalities and sends
+each low level to at most $a-g$. Its image stays in the same cell,
+so the images are disjoint. The determinant gives the volume bound.
+For $8g=1$ the bound is immediate.
+
+\section{A finite obstruction at successive levels}\label{obstruction}
+In this section only, coordinates in arguments of functions and in
+lists of points are in units of $1/32$. Costs still use their actual
+values. Put
+\[
+ p_1=5,\qquad p_2=6,\qquad p_i=7\ (i\ge3),\qquad
+ q_i=p_i+8,\qquad c_i=p_i-4 .
+\]
+Let $A_i=(p_1,\ldots,p_i)$, $A_0=()$, and $B_i=(A_{i-1},q_i)$.
+Write $f_m(v)=f(v,8,\ldots,8)$ for padding an $m$-tuple to length
+$d$. For $2\le m\le d$ let $H_m$ be the maximum of zero and
+the following three differences:
+\begin{align*}
+ & f_m(A_{m-1},7)-f_m(A_{m-1},8),\\
+ & f_m(A_{m-1},9)-f_m(A_{m-1},8),\\
+ & f_m(B_{m-1},9)-f_m(B_{m-1},8).
+\end{align*}
+We first reason only about a finite list of points. Membership is
+checked below. Any common translation preserving the listed points
+in the domain preserves the argument.
+
+Fix $m$, abbreviate $(p,q,c)=(p_{m-1},q_{m-1},c_{m-1})$, and set
+\[
+ G_s=f_m(A_{m-2},s,8),\qquad c\le s\le q,\quad s\in\Z .
+\]
+The consecutive triples show that $G_s-2(s/32)^2$ is a convex
+sequence, by \eqref{quad}. The secants on $[c,p]$ and $[p,q]$
+therefore give
+\begin{equation}\label{sec}
+ 2G_c+G_q-3G_p\ge 3/16 .
+\end{equation}
+
+\subsection{Vertical comparisons}
+For each of the three differences defining $H_m$, take $n_m\ge1$
+equal steps from level 8 to the indicated endpoint. Ordinary midpoint
+convexity gives a first increment at most $e=H_m/n_m$.
+If $n_m=2^{k_m}$, one can instead use just the levels at distances
+$2^{-\ell}$, $0\le\ell\le k_m$, by halving about 8.
+
+Take the point at $(p,8-1/n_m)$, suppressing the initial $A_{m-2}$
+and the padding. Shift its first displayed coordinate to $p+16$.
+The half-period identity preserves its value. Pair this shifted point
+first with $(p,8+1/n_m)$ and then with $(q,8+1/n_m)$.
+Valid midpoints modulo 32 are $(q,8)$ and $(c,8)$, respectively.
+The horizontal costs are $1/4$ and $1/16$. Thus
+\begin{align}
+ 2(G_q-G_p)+1/4 &\le 2e, \label{q}\\
+ 2(G_c-G_p)+1/16 &\le G_q-G_p+2e .\label{c}
+\end{align}
+Adding and using \eqref{sec} gives $4e\ge1/2$.
+In particular $H_2\ge n_2/8$.
+
+\subsection{Propagation to the preceding floor}
+Let $m\ge3$ and $j=m-1$. Now $p$ is 6 or 7.
+By \eqref{q}--\eqref{c}, $G_c-G_p\le3e/2$ and $G_q-G_p\le e$.
+The four steps from $c$ to $p$ have average slope at least
+$-3e/8$. Every later slope and the last of those four are at least
+that large. Hence
+\begin{equation}\label{h1}
+ G_s-G_8\le(8-s)3e/8\quad(s=6,7),\qquad
+ G_9-G_8\le\frac{G_q-G_8}{q-8}\le7e/24.
+\end{equation}
+The latter uses $q-8\ge6$ and $G_p-G_8\le 2(3e/8)$.
+
+For the third difference at floor $j$ put
+\[
+ D_s=f_j(B_{j-1},s)\quad(8\le s\le23,\ s\in\Z),\quad
+ b=D_8-G_8,\quad T=D_9-D_8,
+\]
+and $C=f_j(A_{j-2},c_{j-1},8)-G_8$. Equation~\eqref{sec}
+at floor $j$ gives $2C+b\ge0$. In $G_s=f_j(A_{j-1},s)$
+for $s=6,7$ one may replace $p_{j-1}$ by $p_{j-1}+16$
+without changing the value. Pair the shifted point for $G_6$ with
+the point for $G_8$. The point for $D_{23}$ is a midpoint because
+$6+8=2\cdot23-32$. Thus
+$D_{23}\le (G_6+G_8)/2\le G_8+3e/8$.
+Convexity of the sequence $D$ yields $15T\le3e/8-b$.
+Pair the shifted point for $G_7$ with the point for $D_9$.
+The midpoint at $(c_{j-1},8)$ gives
+$-b\le2C\le3e/8+b+T$. Eliminating $b$ gives $29T\le9e/8$.
+Together with \eqref{h1} this proves $H_{m-1}\le3H_m/(8n_m)$.
+Since $H_d\le\osc f$, iteration gives
+\begin{equation}\label{power}
+ \osc f\ge\frac{n_2}{8}\prod_{m=3}^d\frac{8n_m}{3}.
+\end{equation}
+
+\subsection{Membership}
+At level 8 the high cut for any lift is nonpositive, so padding
+is allowed. At level 8 in $E(2/5)$ all horizontal integers from
+1 through 13 are allowed. At low levels from 7 up to 8 the fold 5
+and its shifted copy are allowed. For the vertical sequences in
+$E(2/5)$ with first coordinate 5, the lowest needed level is 2,
+where the upper endpoint for the fold is $5.2$. The highest is 14,
+where the lower endpoint is $1.2$. With first coordinate 13 and
+levels from 8 to 23 the lower endpoint is at most $10.2$.
+
+For a lift at floor $j\ge3$, put $b_j=32\beta_j$. The relevant
+pairs $(b_j,p_{j-1})$ are $(4,6),(24/5,7),(16/3,7)$.
+For low levels $3\le s<8$ we have
+$s-8+b_j\le p_{j-1}<s+b_j$. The shifted copy uses exactly the
+same fold. For high levels through 15 the cut is at most $b_j-1$,
+and through 23 it is at most $b_j+7\le q_{j-1}$.
+These checks inductively include $A_j$ and $B_j$ themselves.
+The shifted points occur only where the row is doubled.
+All effective low levels in these lists are at distance at least
+$1/n_i$ from 8 on floor $i$. Taking every $n_i=\fl{1/(32g)}$
+proves membership in $V_d(g)$ and completes Theorem~\ref{main}.
+
+\section{Arbitrary measurable deletions}
+\begin{proof}[Proof of Theorem~\ref{arb}]
+Use each weak composition $k_2+\cdots+k_d=K$ and put $k_1=0$.
+At floor $i$ take $n_i=2^{k_i}$ and the halving version of the
+vertical comparisons. Denote the finite set of points used, in the
+same units, by $W_k$. Translate all its points by a common vector
+$\zeta$ with independent coordinates
+\begin{equation}\label{box}
+ \frac{3}{20}\,2^{-k_i}<\zeta_i<\frac15\,2^{-k_i}.
+\end{equation}
+All translated points, divided by 32, belong to $T_d$.
+Indeed an integral low level remains low, and a low dyadic level
+is below 8 by at least $2^{-k_i}$ before translation. An integral
+high level remains high. The shifts are strictly less than $1/5$.
+At the tightest first-floor constraint $5<5.2$ the horizontal
+shift is below this margin and the vertical shift increases the
+upper endpoint. At later low levels the upper margin is at least
+$4/5$ and the lower margin at least $5/3$. At high levels the cuts
+above have slack greater than $1/5$. Padding still has a nonpositive
+cut and all relevant copy bits are preserved.
+
+For fixed $k$ the translated boxes about distinct points of $W_k$
+are disjoint, since coordinate $i$ is on the mesh $2^{-k_i}$
+before translation. We claim they are also disjoint across different
+$k$. In one coordinate let $r$ be the signed displacement from
+the nearest integer after translation. For an integral site
+$r=\zeta_i\in(1.2,1.6)2^{-k_i-3}$. For a positive dyadic offset
+$2^{-\ell}$ with $2\le\ell\le k_i$ we have
+$r\in(1,1.2)2^{-\ell}$. These two families have disjoint dyadic
+mantissas. In the second family the scale determines $\ell$, so
+subtracting the offset recovers $\zeta_i$. In the negative case
+$|r|=2^{-\ell}-\zeta_i\in(0.8,1)2^{-\ell}$, including a positive
+half-step rounded up. This again determines $\ell$ and $\zeta_i$.
+The disjoint intervals in \eqref{box} now determine $k_i$.
+This proves the claim in every coordinate.
+
+Under the hypothesis on $M$, \eqref{power} forces at least one
+point of each translate to be missing. Integrate the sum of the
+indicators of the missing sites over the box of translations.
+Disjointness shows that the lost volume for this $k$ is at least
+$32^{-d}(1/20)^d2^{-K}$. Summing over all compositions gives
+\eqref{pack}. Choosing the least admissible $K$ yields the stated
+asymptotic estimate.
+\end{proof}
+
+\section{Optimizing the deleted set}\label{adaptive}
+For the standard parameters let $M_d(\delta)$ be the infimum of
+the oscillations of bounded potentials on measurable $S\subseteq T_d$
+with $\vol(T_d\setminus S)\le\delta$. We may require Borel functions
+on Borel domains for the upper bounds. The lower bounds allow
+arbitrary real values subject only to the midpoint law.
+
+\begin{theorem}\label{adaptive-main}
+As $\delta\downarrow0$,
+\[
+ M_3(\delta)\asymp \frac{\log^2(1/\delta)}{\delta}.
+\]
+More generally, for each fixed $d\ge3$,
+$M_d(\delta)\gg_d \delta^{-1}\log^{d-1}(1/\delta)$.
+\end{theorem}
+The estimate \eqref{pack} treats the scales independently. We will
+gain another logarithm by summing inequalities for the final two
+coordinates before taking an oscillation bound.
+
+\subsection{An upper bound in dimension three}
+Work in the original unit cube with coordinates $(u,t,w)$. Fix
+$0<P\le1/8$ and write $J=\log(1/P)$,
+\[
+ s=|w-a|,\quad
+ v=\begin{cases}t&w\ge a,\\ \foldcoord{t}&w<a,\end{cases}
+ \qquad x=\max(0,a-v).
+\]
+Delete all points with $s<P$ or $0<s x<P$. The loss is at most
+$2P+3PJ$. In fact the part with $s\ge P$ costs at most $P/s$
+per high level and $2P/s$ per low level by counting copies.
+On the remaining domain put
+\begin{align*}
+ \Phi(s,x)&=s\log\frac{s}{P(1-x)},\\
+ Q&=2w^2+2v^2+2\foldcoord{u}^2,\\
+ f&=Q-10\,\mathbf 1_{\{x>0\}}+\frac{100}{P}\Phi(s,x)
+              -\frac{200J}{P}w .
+\end{align*}
+Here $0\le Q\le11/4$ and $0\le\Phi\le J/2$. Adding
+$10+150J/P$ puts $f$ in $[0,51/4+200J/P]$.
+
+For a triple write $\Delta h=h_X+h_Z-2h_Y$. The carry $+1$ in
+$w$ is impossible by the cut argument of Lemma~\ref{lift}, which
+uses no positive gap. At carry $-1$ the last two terms together
+contribute at least $100J/P$, more than the cost and the possible
+deficit in the other two terms. Assume henceforth an ordinary
+$w$ midpoint. If the endpoints lie on opposite sides, the larger
+of their distances from $a$ is $A=2s_Y+B$ with $B\ge P$.
+As $1-x_Y\ge3/4$, we have
+\[
+ \Delta\Phi\ \ge\ B\log(A/P)+2s_Y\log(3/2)
+ \ \ge\ 2P\log(3/2).
+\]
+The cost is at most 3 and the possible deficit from $Q$ and the
+indicator is at most $11/2+20$. Thus the margin suffices.
+
+On the same side of $a$, $s$ is affine. Low $w$ triples have an
+ordinary $v$ midpoint and the correct endpoint difference by the
+window argument. For high $w$ triples the carry $+1$ at $v$ is
+excluded by $E(2/5)$. A carry $-1$ implies $v_Y\ge1/2$ and
+$v_X+v_Z<1/2$. In this case, or whenever $x_Y=0$ and some endpoint
+has positive $x$, convexity of $s\log(s/P)$ and
+$-s\log(1-x)\ge s x$ give $\Delta\Phi\ge P$.
+
+It remains to consider ordinary $v$ midpoints. The function $\Phi$
+is jointly convex, since it is the perspective of $z\log z$ at
+$(s,P(1-x))$, and is increasing in $x$. Convexity of
+$v\mapsto(a-v)_+$ therefore gives $\Delta\Phi\ge0$.
+If $x_Y>0$ and some endpoint has zero $x$, the indicator term
+gains at least 10, exceeding $3+11/2$. In a homogeneous case with
+high $w$ and all $v\ge a$, all $u$ lie in $[0,1/2)$. In every
+other homogeneous case $\foldcoord{u}<a$ for all points by the
+inherited or free row definition. The argument for $F_1$ and
+\eqref{quad} give the full cost from $Q$. This proves the law.
+Taking $P=\delta/(10\log(1/\delta))$ for small $\delta$ gives the
+upper bound of Theorem~\ref{adaptive-main}.
+
+\subsection{An alternative using finitely many affine functions}
+Here is a second upper construction on the \emph{same} retained set.
+It avoids transcendental operations in the midpoint law. Take
+$n\ge0$ with $2^{n+1}P\ge1/2$, and set
+\[
+ H_c(s,x)=\max(0,s-c(1-x)),\qquad
+ F_n(s,x)=s+\sum_{j=0}^n H_{2^jP}(s,x).
+\]
+Define the potential
+\begin{align*}
+ f_n={}&Q-10\,\mathbf 1_{\{x>0\}}+
+ \frac{64}{P}\big(F_n(s,x)-2(n+2)w\big)
+ +10+\frac{128(n+2)}P .
+\end{align*}
+Since $0\le F_n(s,x)\le(n+2)/2$, it lies in
+$[0,13+192(n+2)/P]$. Choosing the least such $n$ gives the
+required $O(\log(1/P)/P)$ height. The point $(1/4,1/4,3/8)$
+is retained for all $P\le1/8$.
+
+We give the comparisons that replace those for $\Phi$.
+Every $H_c$ is jointly convex and increasing in $x$.
+For $P\le s\le1/2$ some dyadic $c$ in the sum satisfies
+$s/2\le c\le s$. This term increases by $cx$ from $x=0$, so
+\[
+ F_n(s,x)-F_n(s,0)\ge s x/2.
+\]
+Thus for an ordinary midpoint of $s$, if $x_Y=0$ and some endpoint
+has $x>0$, the gain in $F_n$ is at least $P/2$. The multiplier
+$64/P$ gives 32, enough for the cost and every possible residual
+deficit. For an ordinary $w$ midpoint crossing the boundary, let
+$A=2s_Y+B$ be the farther distance as before. For every $c$ we
+have $H_c(A,x_{\rm far})\ge 2H_c(s_Y,x_Y)$, since
+$2(1-x_Y)\ge3/2$ and $1-x_{\rm far}\le1$. The leading $s$ term
+alone gives a gain of $2B\ge2P$. At carry $-1$ in $w$ the tilt
+gives $2(n+2)$ inside the parentheses, more than the possible
+loss $n+2$ from $F_n$. All other cases follow exactly from the
+same-zone convexity and quadratic identities above. The direct
+proof in \texttt{Adaptive.lean} checks the domain conditions, both
+carry exclusions, the midpoint inequality, the height range and
+the displayed witness.
+
+\subsection{A lower bound using the two last coordinates}
+Return to units of $1/32$. Fix $d\ge3$ and put $b=d-2$. Let
+$M$ bound the oscillation on the retained set. Write $D=2^{-5K}$
+where $K$ is an integer chosen so that
+$32^d\delta\le D<32\cdot32^d\delta$. We take $K$ sufficiently
+large depending on $d$. All measures below in this proof use the
+rescaled coordinates.
+
+\paragraph{Choice of prefix.}
+Use all tuples $k_2,\ldots,k_b$ with sum $J_0\le K$, putting
+$k_1=0$. Their count is $N_0=\binom{K+b-1}{b-1}$, including the
+empty tuple for $b=1$. For each tuple form the product of the
+one-dimensional sets of allowed prefix coordinates. In coordinate
+$j$ take integers in $[0,31]$ and $8\pm2^{-\ell}$ for
+$1\le\ell\le k_j$, each shifted by the interval \eqref{box}.
+These products are disjoint by the signed displacement argument.
+Fix a tuple for which deletion in the product times the last two
+coordinate intervals totals at most $D/N_0$. Put
+\[
+ D_*=\frac{2^{J_0}D}{N_0}\le 2^{-4K},\qquad
+ \varepsilon=2^{-2K}.
+\]
+Sample $\zeta_1,\ldots,\zeta_b$ uniformly and independently as
+in \eqref{box} and put $U=A_b+\zeta$.
+A family of distinct earlier proof sites translated by this same
+$\zeta$ has disjoint boxes at fixed tuple. Its sum of densities
+in the prefix is bounded by $20^b2^{J_0}$. This is the reason for
+the factor $2^{J_0}$ in $D_*$.
+
+\paragraph{Outer reference level.}
+Choose independently and uniformly
+\[
+ A\in(p_{d-1}+.05,p_{d-1}+.10),\qquad
+ w_*\in8+(\varepsilon,2\varepsilon),\qquad S_0\in(.25,.30).
+\]
+Let $H(v)=f(U,v,w_*)$, $R=H(A)$, and $I=[A-4,A+8]$.
+We first specify all comparisons assuming their points survive.
+Their simultaneous availability will be proved below.
+Use the shifted vertical comparisons \eqref{q}--\eqref{c} at
+$(A,w_*)$ with first step $4\varepsilon$ doubled to 1.
+The lower point is strictly below 8, so the half-period identity
+still applies. These inequalities yield
+$H(A-4),H(A+8)\le R+O(\varepsilon M)$.
+For a target $v\in I$ iterate the map
+\[
+ v\ \longmapsto\ A-4+\big(2(v-A+4)\bmod 12\big)
+\]
+using representatives in $[0,12)$ for the remainder.
+At each step the old value of the coordinate is the average of
+the new one and an endpoint of $I$ (an endpoint itself requires
+no iteration). After $2K$ iterations midpoint convexity yields
+\begin{equation}\label{anchor}
+ H(v)\le R+O(\varepsilon M).
+\end{equation}
+
+\paragraph{Diagonal comparisons.}
+Let $a_i=2^{i-K}$, $s_i=a_i S_0$ and $w_i=w_*+s_i$ for $0\le i\le K$.
+At each scale use a center $8<t_i<8+.01$ to be selected below.
+For $0\le i<K$ draw independent $r_i\in(.93,.94)$ uniformly and put
+$l_i=32(1-r_i)$. Define
+\[
+ G_i(z)=f(U,t_i+z,w_i),\quad V_i=G_i(0),\quad
+ h_i=\max_{z\in\{-r_i,r_i,-l_i\}}(G_i(z)-V_i).
+\]
+Also put $V_K=f(U,t_K,w_K)$. Each $h_i$ is nonnegative by the
+two symmetric offsets. For each of the three offsets apply
+\eqref{anchor} to $v=2(t_i+z)-t_{i+1}\in I$.
+The diagonal triple with last levels $w_*,w_i,w_{i+1}$ gives
+\[
+ 2h_i\le R+O(\varepsilon M)+V_{i+1}-2V_i .
+\]
+To start the sum, use the additional target $v_0=2A-t_0$.
+By \eqref{anchor} and vertical halving from $w_*-S_0$ towards $w_*$,
+$f(U,v_0,w_*-s_0)\le R+O((\varepsilon+2^{-K})M)$.
+Its midpoint with the point for $V_0$ is the point for $R$.
+Hence $V_0\ge R-O(s_0M)$. Dividing the diagonal inequalities by
+$2s_i$ now telescopes the quantities $(V_i-R)/s_i$ because
+$s_{i+1}=2s_i$. Since $s_K>.25$ and
+$\sum_{i<K}\varepsilon/s_i=O(2^{-K})$, we obtain
+\begin{equation}\label{tel}
+ \sum_{i<K}h_i/s_i\ll M .
+\end{equation}
+
+\paragraph{The cost at a good scale.}
+For a large fixed constant $C_d$ define
+$W_i=C_dD_*/(K a_i)$, $U_i=C_dD_*/a_i$.
+Choose $m_i$ with $W_i\le2^{-m_i}<2W_i$.
+At a good scale the center has
+$t_i-8\in(.1,.2)W_i$ and the following additional points survive.
+Replace the last coordinate of $U$ by that coordinate plus 8
+to define the prefix for $B(z)=f(U+8e_b,t_i+z,w_i)$, where
+$e_b$ is the final coordinate vector. Write
+\[
+ b'=B(0)-V_i,\quad T=B(r_i)-B(0),\qquad
+ c'=f(U-4e_b,t_i,w_i)-V_i .
+\]
+The horizontal comparison \eqref{sec} gives $2c'+b'\ge3/16$.
+Shift the last prefix coordinate of the point for $G_i(-l_i)$
+by 16 and pair with the point for $G_i(0)$. The midpoint for
+$B(16r_i)$ is valid since $-l_i=32r_i-32$. Four halvings yield
+$16T\le h_i/2-b'$. Likewise pair the shifted point for
+$G_i(-r_i)$ with that for $B(r_i)$ to obtain
+$-b'\le2c'\le h_i+b'+T$. Consequently $31T\le2h_i$.
+
+Use \eqref{q}--\eqref{c} at the inner level $t_i$, now with
+step $2^{-m_i}r_i$ and terminal distance $r_i$.
+The downward first step crosses 8. By halving, all three first
+increments are bounded above by $e=2^{-m_i}h_i$.
+For $b=1$ the inequality $4e\ge1/2$ suffices.
+For $b\ge2$, the propagation argument of Section~\ref{obstruction}
+gives $H_b\le3e/8$ for the earlier sites padded by $t_i,w_i$.
+Applying the earlier dyadic comparisons up to floor $b$ gives
+$H_b\ge2^{J_0}(8/3)^{b-2}/8$. Thus in either case
+\begin{equation}\label{good}
+ h_i\ \ge\ 2^{m_i+J_0}(8/3)^{b-1}/8.
+\end{equation}
+
+\paragraph{Domain checks.}
+Include the integral prefix sites for $D_8,\ldots,D_{23}$ in the
+propagation step when $b\ge2$. All the earlier translated sites are admitted as in
+Theorem~\ref{arb}, and the high levels $t_i,w_i$ have nonpositive
+cuts. For $d=3$, $U\in(5.15,5.2)$, $I\subset(2.05,14.10)$ and
+the lowest horizontal upper endpoint in $E(2/5)$ on the low part
+of $I$ is at least $5.25$. For $d\ge4$ one has
+$I\subset(3.05,15.10)$. The last component of $U$ is in
+$(6,6.2)$ when $d=4$ and $(7,7.2)$ thereafter.
+On $I$ below 8 the lower window endpoint is at most $16/3$ and
+the upper endpoint exceeds 7 for $d=4$ and 7.8 thereafter.
+On $I$ above 8 the cut is less than 4.44.
+The values $t_i-l_i$, $t_i\pm r_i$ and all the dyadic central
+points satisfy the same checks. For the displaced prefix in $B$
+the highest required level is below $23.1$ with a cut less than
+$12.44$ (or $10.3$ in dimension three), within its allowed range.
+At the outer low levels used with $A$ or its shifted copy the fold
+is $A$ and the window contains it. In the initial vertical halving
+the predecessor $2A-t_0$ lies in $(4.09,4.21)$ if $d=3$ and
+$(6.09,6.21)$ otherwise, inside every low window encountered.
+The diagonal targets range from above $3.50$ to below $9.91$,
+so belong to $I$ in both cases.
+
+\paragraph{Simultaneous survival.}
+Independently of the variables above, sample two candidate centers
+per scale, uniformly in $8+(.1,.2)W_i$ and $8+(.1,.2)U_i$.
+Call the latter the reserve. At $K$ only a reserve is needed.
+These centers all lie below $8+.01$ for sufficiently large $K$.
+Write $\Delta_i$ for the volume deleted in the chosen prefix
+product with $w\in8+(.24,.31)a_i$. These intervals are disjoint
+and contain $w_i$, so $\sum_i\Delta_i\le D/N_0$.
+
+For the first candidate the probability of losing any required
+inner site is
+\[
+ O_d\!\left(\frac{2^{J_0}\Delta_i}{W_i a_i}\right).
+\]
+Indeed, condition on $r_i,w_*$. The density in $(t_i,w_i)$
+is bounded by a constant times $1/(W_i a_i)$. Translates by the
+offsets $0,\pm2^{-\ell}r_i$ for $0\le\ell\le m_i$ are separated
+by at least $.93W_i$, while the center interval has length $.1W_i$.
+The remaining offsets outside this list have bounded multiplicity.
+The earlier proof sites in the prefix use the disjoint boxes
+already described. Thus the density bound applies to the sum
+over distinct sites, with a constant independent of $K$.
+For a reserve only the center and the three offsets are needed,
+with $U_i$ replacing $W_i$ in the bound.
+The expected number of failing first candidates is $O_d(K/C_d)$
+and the probability of any reserve failure is $O_d(1/C_d)$.
+
+Before selecting candidates test every possible adjacent pair for
+all diagonal targets, and both initial targets, including all
+iterations in \eqref{anchor}. Each of these $O(K^2)$ sites has
+density $O_d(2^{J_0}/\varepsilon)$ in the selected product times
+the last two coordinates. For a diagonal target condition on
+$A$ and the two proposed centers. Its density as a function of
+$r_i$ is bounded, and doubling modulo 12 preserves uniform measure,
+so the same bound applies after iteration. For an initial target
+the $j$th iterate is
+$A-4+(2^j(A+4-t_0)\bmod12)$, with slope $1+2^j$ on
+$O(1+2^j)$ subintervals of the sampling interval for $A$.
+This gives the same density bound. The initial vertical halving sites and
+outer comparisons also satisfy it directly, using $A,w_*$.
+The total failure probability for these tests is
+$O_d(K^2D_*/\varepsilon)=o(1)$.
+
+Choose $C_d$ large and then $K$ large. Markov's inequality and
+the union bound give a simultaneous choice with at least $K/2$
+good scales and all reserves and connecting comparisons available.
+Use the first candidate on good scales and the reserve elsewhere.
+By \eqref{good}, each good scale contributes
+$\gg_d 2^{J_0}K/D_*$ to \eqref{tel}. Consequently
+\[
+ M\gg_d 2^{J_0}K^2/D_*=N_0K^2/D
+ \gg_d\delta^{-1}\log^{d-1}(1/\delta).
+\]
+Only membership in the deleted set enters the probabilistic argument.
+This proves Theorem~\ref{adaptive-main}.
+
+\section{Transfer to the integers}
+Write $r_\infty=\lim_d\vol(T_d)^{1/d}$ for the standard parameters.
+The positive eigenfunction in the proof of \cite[Theorem 1.1]{ER}
+is bounded away from zero on the two compact level intervals.
+Comparison with it as in \cite[Lemma 4.15]{ER} gives
+$\vol(T_d)\ge c\,r_\infty^d$ with an absolute $c>0$.
+
+\begin{corollary}
+With $L=\log N$, $A=\log(1/r_\infty)$ and natural logarithms,
+as $N\to\infty$ one has
+\[
+ \log\frac N{r_3(N)}
+ \le 2\sqrt{2AL}+O\bigl(L^{1/4}\sqrt{\log L}\bigr).
+\]
+\end{corollary}
+\begin{proof}
+The finite estimate in the proof of \cite[Proposition 6.2]{ER},
+for a set of volume $v$ with potential in $[0,H]$, is
+\[
+ r_3(N)\ge\frac{N v^k N^{-2/n}}{16(2kH+1)},\qquad n=kd .
+\]
+Take $d=\fl{L^{1/4}/\sqrt{\log L}}$ for large $L$,
+$g=1/(16d)$, and $n$ a multiple of $d$ within $d$ of
+$n_0=\sqrt{2L/A}$. Theorem~\ref{main} gives
+$v\ge (1-1/(2d))^d c\,r_\infty^d\ge c\,r_\infty^d/2$ and
+$\log H=O(d\log d)$ for the explicit upper bound.
+Taking logarithms costs
+\[
+ An+2L/n+O(k+d\log d+\log k).
+\]
+The first two terms sum to $2\sqrt{2AL}+A(n-n_0)^2/n$.
+Substitution proves the claim.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The standalone file \texttt{Tower.lean} uses Mathlib.
+The structure \texttt{Ramp.Geo} records valid prefixes, their
+midpoint relation and their squared cost. Its extension adds a real
+coordinate with an integral carry and the ordinary squared difference.
+The statement \texttt{Ramp.Ready} records the hypotheses on a
+prepared block and \texttt{Ramp.Free} records exactly the free-row
+input. The scalar argument is \texttt{Ramp.merge}. The theorem
+\texttt{Ramp.rowLaw} uses it at the inherited boundary, and
+\texttt{Ramp.lift} uses it at the last coordinate.
+The theorem \texttt{Ramp.reuse} supplies an earlier block as a free
+input at the next budget.
+
+The standalone \texttt{OneGap.lean} includes that argument and
+instantiates it at all floors. The structure \texttt{Floor} packages
+the prefix type, its geometry, the block and the free rows.
+The recursion starts in dimension two. Its separate case in
+dimension three assigns the thinned $E(5/12)$ as the free input
+to the next lift. The theorem \texttt{Ramp.all\_valid} proves
+the induction invariant, and \texttt{Ramp.standard\_bound}
+gives the law and the stated height for the standard parameters
+in dimension $n+2$. The theorem \texttt{Ramp.standard\_levels}
+also shows that every level in $[1/4,3/8]$ is represented.
+The structures use nested products of real coordinates. No
+measurability or volume assertion is part of these statements.
+
+In \texttt{Frame.lean} the proofs of \texttt{frame\_cost},
+\texttt{contract}, \texttt{radius\_ray}, \texttt{iterate} and
+\texttt{telescope} establish scalar implications under explicit
+inequality hypotheses. The geometry supplying those hypotheses,
+the volume and packing arguments, the adaptive lower bound,
+the logarithmic formula and the
+integer transfer remain outside the formal verification.
+For the alternative upper construction, \texttt{Adaptive.adaptive}
+checks the law, \texttt{Adaptive.height} gives the bound and
+\texttt{Adaptive.inhabited} verifies the witness. Lean Web with
+Lean 4.37.0-rc2 and Mathlib accepted all four files
+separately. The reported dependencies were \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The exact replay programs provide supplementary checks.
+The first tests 52,416 midpoint comparisons for the prescribed cut.
+For the adaptive upper bound, the grids with denominators
+$16,24,32$ and respective $P=1/64,1/128,1/256$ give
+3,548,635 ordered triples for each of the two potentials. The test
+uses integer arithmetic for the dyadic construction and bounds logarithms by rational
+intervals, using symbolic cancellation in equality cases.
+A further 328,101 midpoint checks test the geometry in the adaptive
+lower argument, including the reserve choices, in dimensions
+three through nine. These computations do not enter the proofs.
+
+\section*{Acknowledgment}
+OpenAI Codex agents assisted with the construction, proof review,
+computational tests, formalization and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend}
+F.~A. Behrend, On sets of integers which contain no three terms in
+arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\bibitem{EHPS}
+C.~Elsholtz, Z.~Hunter, L.~Proske and L.~Sauermann,
+Improving Behrend's construction: sets without arithmetic progressions
+in integers and over finite fields,
+\href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290}.
+\bibitem{ER}
+C.~Elsholtz and A.~Roth, A tower of reducible sets and new lower bounds
+for three-term progression-free sets in $\mathbb F_p^n$ and in the integers,
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1},
+30 November 2026. Definitions 3.4, 4.1 and 4.7, Section~4,
+Proposition~6.2, Theorem~6.4 and Section~8(6).
+\bibitem{First}
+A.~S. Donahue, The cost of thinning an Elsholtz--Roth block and the
+obstruction to unthinned midpoint potentials,
+\href{https://doi.org/10.5281/zenodo.25116121}{Zenodo,
+doi:10.5281/zenodo.25116121} (2026).
+\bibitem{EP}
+T.~F. Bloom (ed.), \emph{Erd\H os Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}

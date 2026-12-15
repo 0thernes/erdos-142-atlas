@@ -1,6 +1,6 @@
 # Persistent identifiers
 
-The Zenodo identifier assigned to this preprint is [10.5281/zenodo.25120443](https://doi.org/10.5281/zenodo.25120443).
+This preprint is archived directly in GitHub (`0thernes/erdos-142-atlas`); the draft Zenodo record ID `25120443` was never published (HTTP 404) and has been removed.
 
 Each intrinsic [Software Heritage identifier](https://www.swhid.org/specification/v1.2/) below identifies a file by content. An archive visit requires separate verification. Run `git hash-object FILE` to reproduce the final 40 digits.
 

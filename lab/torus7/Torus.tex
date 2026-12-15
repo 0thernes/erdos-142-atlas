@@ -16,11 +16,10 @@
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington}
 \thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
-Research for the Erd\H{o}s \#142 Atlas with OpenAI Codex assistance in
-proof search, programming, formalization and manuscript preparation.
-Unrefereed research manuscript.
-\href{https://doi.org/10.5281/zenodo.25120734}{doi:10.5281/zenodo.25120734}.}
-\date{12 December 2026}
+Research for the \href{https://github.com/0thernes/erdos-142-atlas}{Erd\H{o}s \#142 Atlas}
+with AI assistance in proof search, programming, formalization and manuscript preparation.
+Unrefereed research manuscript.}
+\date{14 December 2026}
 \subjclass[2020]{11B25, 11B30, 05D05, 05B25}
 \keywords{Three-term arithmetic progressions, reducible sets, finite affine planes, computer-assisted proof}
 \begin{document}
@@ -387,9 +386,12 @@ The formalization uses Lean 4.35.0 and Mathlib. The files
 cover normalization, the line lemma, the explicit witness and the
 collinear case. The noncollinear case combines a Boolean exclusion
 with explicit proofs that every geometric hypothesis implies the
-corresponding constraint. The standard \texttt{bv\_decide} tactic
-uses a compiled LRAT checker and therefore trusts the Lean compiler.
-The axiom report records its generated dependency. The C++20 program
+corresponding constraint. In \texttt{Grid.lean}, the unsatisfiability
+proof is checked purely inside the Lean~4 kernel via an explicit
+$49$-subtree branch-and-bound certificate (\texttt{decide +kernel})
+with zero \texttt{bv\_decide}, zero compiled LRAT trust axioms, and
+only standard Lean foundations (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). The C++20 program
 \texttt{fibres.cpp} instead starts with only two normalized anchors
 and uses no SAT solver or input files. The program
 \texttt{stronger.cpp} includes that census and checks

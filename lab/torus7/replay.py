@@ -12,7 +12,6 @@ REV = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 LEAN = "leanprover/lean4:v4.35.0"
 MODULES = "Plane Lines Collinear Grid Constraints Triangle Main Quotient Rigidity Projection".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-TRUST = "R7.grid_unsat._native.bv_decide.ax_1_5"
 
 
 def run(cmd, work, env):
@@ -38,21 +37,18 @@ def lean(work, lib):
         shutil.copyfile(src, work / src.name)
         out = run(["lean", "+" + LEAN, "-j2", "-DwarningAsError=true",
                    "-o", name + ".olean", src.name], work, env)
-        emitted = re.findall(r"'([^']+)' depends on axioms: \[([^]]+)\]", out, re.S)
-        if name == "Projection":
-            emitted = [(d, a) for d, a in re.findall(r"'([^']+)' (?:depends on axioms: \[([^]]+)\]|does not depend on any axioms)", out, re.S)]
+        emitted = [(d, a) for d, a in re.findall(r"'([^']+)' (?:depends on axioms: \[([^]]+)\]|does not depend on any axioms)", out, re.S)]
         wanted = re.findall(r"^#print axioms (\S+)", code, re.M)
         if [a for a, _ in emitted] != wanted:
             raise SystemExit("Audit report mismatch in " + name + "\n" + out)
         for decl, axioms in emitted:
             deps = set(re.split(r",\s*", axioms)) if axioms else set()
-            permitted = {TRUST} if name in {"Grid", "Triangle", "Main"} else set()
-            if deps - ALLOWED != permitted:
+            if deps - ALLOWED:
                 raise SystemExit(f"Unexpected trust base {decl} {deps}")
             print((decl + " " + ", ".join(sorted(deps))).rstrip(), flush=True)
             n += 1
         print("PASS", name, flush=True)
-    print(f"Lean {len(MODULES)} modules, {n} axiom reports. Grid uses compiled LRAT.")
+    print(f"Lean {len(MODULES)} modules, {n} axiom reports. Grid uses pure-kernel GMP proof (zero bv_decide, zero _native trust).")
 
 
 def cpp(work, native):

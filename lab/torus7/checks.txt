@@ -11,13 +11,13 @@ R7.witness Classical.choice, Quot.sound, propext
 PASS Lines
 R7.collinear Classical.choice, Quot.sound, propext
 PASS Collinear
-R7.grid_unsat Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
+R7.grid_unsat Classical.choice, Quot.sound, propext
 PASS Grid
 PASS Constraints
-R7.triangle Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
+R7.triangle Classical.choice, Quot.sound, propext
 PASS Triangle
-R7.upper Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
-R7.maximumCardinality Classical.choice, Quot.sound, R7.grid_unsat._native.bv_decide.ax_1_5, propext
+R7.upper Classical.choice, Quot.sound, propext
+R7.maximumCardinality Classical.choice, Quot.sound, propext
 PASS Main
 R7.fibre163 Classical.choice, Quot.sound, propext
 R7.fibre166 Classical.choice, Quot.sound, propext
@@ -33,4 +33,4 @@ ThreeFibre.internally_free
 ThreeFibre.update_preserves propext
 ThreeFibre.pool_preserves Classical.choice, Quot.sound, propext
 PASS Projection
-Lean 10 modules, 25 axiom reports. Grid uses compiled LRAT.
+Lean 10 modules, 25 axiom reports. Grid uses pure-kernel GMP proof (zero bv_decide, zero _native trust).

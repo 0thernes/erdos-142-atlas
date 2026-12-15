@@ -1,0 +1,12 @@
+{"pass":0,"minimum":-4555096301,"fail":1925583,"at":[0,0]}
+{"pass":1,"minimum":-325929184,"fail":1544521,"at":[3111,128]}
+{"pass":2,"minimum":-21119764,"fail":2959147,"at":[125,128]}
+{"pass":3,"minimum":-445042,"fail":1353364,"at":[19475,128]}
+{"pass":4,"minimum":-29245,"fail":1124415,"at":[18418,0]}
+{"pass":5,"minimum":-2835,"fail":1025362,"at":[6998,0]}
+{"pass":6,"minimum":-301,"fail":821213,"at":[0,126]}
+{"pass":7,"minimum":4,"fail":0,"at":[0,128]}
+{"nodes":4227201,"low":1169628590,"high":10000000000,"Ls":15832645632,"Lt":15441088,"allowance":20,"minimum":4,"fail":0,"floorTimesTrillion":580509634243,"tightTimesTrillion":580509635952,"sha256":"e71f02c4b5ca851cae7b874908db8380e8381edb8b72bf0f473b2bff0af0d6b2"}
+{"lambdaNumerator":580509630000,"denominator":1000000000000,"openInterval":["2.5053671905164","2.5053671905165"]}
+{"lambdaNumerator":580509634243,"denominator":1000000000000,"openInterval":["2.5053671736808","2.5053671736809"]}
+{"lambdaNumerator":580509635952,"denominator":1000000000000,"openInterval":["2.5053671668998","2.5053671668999"]}

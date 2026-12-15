@@ -1,0 +1,155 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1.03in]{geometry}
+\hypersetup{hidelinks,pdftitle={Exact endpoint integration for a two-state Behrend tower},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\displaystyle}
+\title{Exact endpoint integration for a two-state Behrend tower}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID 0009-0006-8168-9648. OpenAI Codex assisted in proof search,
+implementation, verification and writing. Unrefereed research note.}
+\date{12 December 2026}
+\subjclass[2020]{11B25, 11B30, 65D30, 47B65}
+\keywords{Arithmetic progressions, positive operators, bilinear interpolation}
+\begin{document}
+\begin{abstract}
+We reuse Pokulevskii's integer witness for a two-state construction
+of Deldor14. Evaluating its integrals at the rational endpoints and
+assigning different interpolation budgets to five strips yields a
+subeigenvalue greater than $0.580509644353653$. The minimum certified
+ratio occurs at grid index $(4,123)$. We isolate the finite check from
+the geometric construction and its application to integers.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In the convention $r_3(N)\ge N2^{-(C+o(1))\sqrt{\log_2 N}}$,
+the transfer used in \cite{P} associates the number
+$2\sqrt{2\log_2(1/\lambda)}$ to a positive subeigenfunction of rate
+$\lambda$. Pokulevskii certified $0.58050963$ using the geometry of
+\cite{D}. A subsequent comment \cite{C} lowered the uniform error allowance
+from 20 to 18. We use the same witness with exact integration and
+piecewise error bounds. The geometric and probabilistic implications
+for $r_3$ remain separate hypotheses in this comparison.
+
+\section{Preliminaries}
+Let $I=[-3/8,5/8]$, $J=[-5/4,3/4]$, $a=336557/500000$,
+$k=4679/16384$, $r=k+1/256$, and $g=a(1/(2k)-2)$.
+Write $w(x,t)=(1723t+916x-26)/10^6$. On $I\times J$ put
+\[
+v(s,t)=-1711t/10^6+
+\begin{cases}
+ gs & s\le 1/4,\\
+ (g+2a)(s-k)&1/4\le s\le k,\\
+ 256(s-k)w(r,t)& k\le s\le r,\\
+ w(s,t)&s\ge r .
+\end{cases}
+\]
+Use $A=v-a/3$, $B=A+a(1+2\min(s,0))$, $D=-2A$ and
+$E=D-a\min(1,4\max(s,0))$. The operator under study is
+\[
+Tf(s,t)=\frac1{2a}\int_A^B f(z,s)\,dz+
+        \frac1{4a}\int_E^D f(z,-2s)\,dz.
+\]
+All integration intervals lie in $I$, as follows by checking the corners
+of the strips cut at $0,1/4,k,r$ (the endpoints are separately affine).
+Take $n=32768$, $m=128$. At $s_i=-3/8+i/n$,
+$t_j=-5/4+2j/m$, let $f_{ij}$ be the positive integers of \cite{P}
+in row order, indexed from zero. Extend $f$ by bilinear interpolation.
+
+\section{Proof of the certificate}
+\begin{lemma}
+For each of the five closed strips $S$ define
+\begin{align*}
+U_S&=\max_{t\in\partial J}
+\left[L_s\left(\frac{A_s^2+B_s^2}{2a}+
+\frac{E_s^2+D_s^2}{4a}\right)
++\frac{L_t}{a}\bigl(|A_s|+|B_s|+|E_s|+|D_s|\bigr)\right],\\
+V_S&=\max_{s\in\partial I_S}
+L_s\left(\frac{A_t^2+B_t^2}{2a}+
+\frac{E_t^2+D_t^2}{4a}\right),\qquad
+e_S=\frac{U_S}{8n^2}+\frac{V_S}{2m^2}.
+\end{align*}
+Here $I_S$ is the horizontal interval of $S$, derivatives at its ends
+are one-sided from within $S$, and $L_s,L_t$ are the maximal absolute
+coordinate slopes of $f$. Put $e_i=\max_{S:s_i\in I_S}e_S$.
+If $Tf(s_i,t_j)\ge\lambda f_{ij}+e_i$ at every node, then
+$Tf\ge\lambda f$ throughout the rectangle.
+\end{lemma}
+\begin{proof}
+Each cell lies in a single strip. The child indices $56+i/512$ and
+$128-2i/512$ cross integer knots only at grid lines. On a cell, for
+fixed endpoints the integrand is affine in the child coordinate.
+For an integral from $A$ to $B$ with child coordinate $u(s)$,
+two differentiations in $s$ thus cost at most
+$L_s(A_s^2+B_s^2)+2L_t |u'|(|A_s|+|B_s|)$.
+For $t$ the child coordinate is fixed. The same calculation applies
+to the second interval. These piecewise estimates control the Lipschitz
+constant of the first derivative because the integrals have continuous
+first derivatives through crossings of endpoint knots within a cell.
+Convexity of squares and absolute values of affine functions gives the
+stated maxima at strip ends. The deviation from a chord of length $h$
+is at most $Mh^2/8$ for derivative Lipschitz constant $M$, by comparison
+with the two quadratics of second derivative $\pm M$ and the same end
+values. Successive interpolation in the two coordinates adds the two
+errors, since the interpolation weights are nonnegative with sum one.
+Each corner carries at least the budget of its cell. Bilinearity of $f$
+now gives the assertion.
+\end{proof}
+
+\begin{theorem}
+For the specified witness, $Tf\ge \lambda f$, where
+\[
+\lambda=\frac{5254027013112349881603836122518981}
+{9050714426910587097897238528000000}>
+\frac{580509644353653}{10^{15}} .
+\]
+\end{theorem}
+\begin{proof}[Computer-assisted proof]
+The adjacent differences give $L_s=15832645632$, $L_t=15441088$.
+In each column express horizontal endpoints in grid units with a
+common denominator $q$. At a point $i+b/q$ the integral from the
+left edge on row $j$, multiplied by $2nq^2$, is
+\[
+q^2\left(2\sum_{\ell=0}^i f_{\ell j}-f_{0j}-f_{ij}\right)
++b\left((2q-b)f_{ij}+bf_{i+1,j}\right).
+\]
+Omit the second term when $b=0$. This follows by integrating the linear
+interpolant on the last partial cell. Interpolate these primitives
+between rows with denominator 512, subtract at the exact endpoints,
+and apply the two operator weights. The accompanying program
+\texttt{strip\_nodes.py} compares the resulting rational values of
+$(Tf(s_i,t_j)-e_i)/f_{ij}$ by integer cross multiplication at all
+$32769\cdot129=4227201$ nodes. The minimum is the displayed fraction
+at $(4,123)$. The lemma finishes the proof.
+\end{proof}
+
+\section{Comparison and Lean verification}
+With the transfer assumptions of \cite{P} this gives $C<2.505367133564$.
+For $x=1/\lambda$ and $x=2$, the checker uses the first twenty terms
+of $2\sum_{\ell\ge0}z^{2\ell+1}/(2\ell+1)$ with $z=(x-1)/(x+1)$,
+bounding the remaining tail above by $2z^{41}/(41(1-z^2))$.
+The reported upper decimal is obtained by integer square root with
+strict upward rounding. The change concerns the numerical certificate
+for this fixed displacement. Optimality and the asymptotic equivalent
+in Erd\H os problem 142 remain open here.
+
+The file \texttt{Strips.lean} verifies the weighted interpolation
+implication given the two chord estimates, and the strict rational
+comparisons with the stated floor and the endpoint from \cite{C}.
+The analytical estimates are on paper and the nodal search is in Python.
+The companion README specifies the witness hash, dependencies and replay.
+
+\begin{thebibliography}{9}
+\bibitem{D} Deldor14,
+\href{https://github.com/Deldor14/open-math-agents/blob/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window/Displacement.md}{Two-state displacement construction}, revision 901dc30a.
+\bibitem{P} D. Pokulevskii,
+\href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{Behrend-type coefficient, proof and witness generator},
+revision 091d255a.
+\bibitem{C} Deldor14, AI-assisted
+\href{https://github.com/555tery/quandle-orbit-series/issues/78\#issuecomment-7586641111}{replay and interpolation refinement}, comment 7586641111.
+\end{thebibliography}
+\end{document}

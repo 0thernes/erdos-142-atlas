@@ -1,0 +1,99 @@
+name: Recursive midpoint potentials
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lab/midpoint_potentials/**'
+      - '.github/workflows/midpoint-potentials.yml'
+  pull_request:
+    paths:
+      - 'lab/midpoint_potentials/**'
+      - '.github/workflows/midpoint-potentials.yml'
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Replay exact arithmetic and compare output
+        working-directory: lab/midpoint_potentials
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          for script in replay adaptive probe review6; do
+            node "$script.mjs" | tee "$RUNNER_TEMP/$script.jsonl"
+            diff -u "$script.jsonl" "$RUNNER_TEMP/$script.jsonl"
+          done
+      - name: Check both manuscripts
+        working-directory: lab/midpoint_potentials
+        run: |
+          set -eu
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended cm-super
+          for paper in OneGap Reflection; do
+            for round in 1 2; do
+              pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode "$paper.tex"
+            done
+            if grep -E 'undefined references|Citation .* undefined|Reference .* undefined|multiply defined' "$paper.log"; then exit 1; fi
+          done
+  proofs:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lean: v4.35.0
+            revision: 56a005855ea17e0b0958f73ec801ae140b0a1679
+          - lean: v4.37.0-rc2
+            revision: 0c200c9b54fe785fbaeea52be8f47c60245788bc
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ matrix.revision }}
+          path: mathlib-ci
+          persist-credentials: false
+      - name: Set up the isolated Mathlib checkout
+        working-directory: mathlib-ci
+        run: |
+          set -eu
+          test "$(cat lean-toolchain)" = "leanprover/lean4:${{ matrix.lean }}"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get
+      - name: Check the recursive and adaptive constructions and lower-bound arithmetic
+        working-directory: mathlib-ci
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in Tower OneGap Frame Adaptive Allowance; do
+            src="../lab/midpoint_potentials/$f.lean"
+            report="$RUNNER_TEMP/$f.log"
+            if grep -En '(^|[[:space:]])(sorry|admit|axiom|native_decide)([[:space:]]|$)' "$src"; then exit 1; fi
+            lake env lean "$src" | tee "$report"
+            if grep -E 'sorryAx|ofReduceBool|ofReduceNat' "$report"; then exit 1; fi
+            python3 - "$src" "$report" <<'PY'
+          import re, sys
+          from pathlib import Path
+          src, log = [Path(s).read_text(encoding="utf-8") for s in sys.argv[1:]]
+          expected = [n.split(".")[-1] for n in re.findall(r"^#print axioms ([\w.]+)", src, re.M)]
+          found = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", log)
+          if not expected or [n.split(".")[-1] for n, _ in found] != expected:
+              sys.exit("Missing or extra axiom reports")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for n, items in found:
+              unexpected = {s.strip() for s in items.split(",") if s.strip()} - allowed
+              if unexpected:
+                  sys.exit(f"{n}: unexpected assumptions {unexpected}")
+          PY
+          done

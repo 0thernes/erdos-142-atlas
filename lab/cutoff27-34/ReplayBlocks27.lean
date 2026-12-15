@@ -1,6 +1,7 @@
 import Std
 
-/-! Native Lean 4.35 replay of `AP4BLOCK` certificates up to `D ≤ 31`.
+/-! **Compiled executable Lean 4 IO verifier (uses `partial def`; NOT a kernel-checked proof).**
+Native Lean 4.35 replay of `AP4BLOCK` certificates up to `D ≤ 31`.
 Checks every row directly using two 64-bit limbs (128-bit full `3D` age history),
 testing each 4-AP directly without shared code with the Rust generator or C++20 checker. -/
 namespace AP4BlockReplay27

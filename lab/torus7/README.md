@@ -2,7 +2,7 @@
 
 **Alexander Stephen Donahue** · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Independent Researcher, Spokane, Washington
 
-[Preprint](Torus.pdf) · [LaTeX](Torus.tex) · [Zenodo 10.5281/zenodo.25120734](https://doi.org/10.5281/zenodo.25120734) · [Roadmap audit, angles 8–28](Roadmap.md)
+[Preprint](Torus.pdf) · [LaTeX](Torus.tex) · [Roadmap audit, angles 8–28](Roadmap.md)
 
 A point is free if it is not the midpoint of two distinct members of the set. A set is reducible if every nonempty finite subset has a free point. Write $M(m,2)$ for the greatest size of a reducible subset of the square grid modulo $m$, and $v_2$ for the supremum of the normalized areas of measurable reducible sets on the two-torus.
 
@@ -10,7 +10,7 @@ A point is free if it is not the midpoint of two distinct members of the set. A 
 
 | Statement | Evidence |
 |---|---|
-| $M(7,2)=19$ | [Lean theorem and witness](Main.lean) with the [compiled LRAT check](Grid.lean). A separate enumeration finds 8,742,384 extremizers in 89 affine orbits. |
+| $M(7,2)=19$ | [Lean theorem and witness](Main.lean) with the [pure-kernel refutation](Grid.lean) (zero `bv_decide` / LRAT trust axioms). A separate enumeration finds 8,742,384 extremizers in 89 affine orbits. |
 | A line of three fibres of sizes 18, 19, 19 is impossible | Two C++ calculations. [Direct search](Strong.md) makes 153,963 final peeling tests. [Projected search](Projection.md) starts with 952,919,856 choices, retains 37 paths after nine steps and none after ten. A valid order would need 38 steps. |
 | $M(21,2)\le163$ | [Quotient weights](Quotient.lean) under the finite hypotheses. With a full fibre, the other eight fibres split into four pairs of total size at most 36 each. Without one, the total is at most 162. |
 | The only possible sizes at 163 are one 19 with eight 18s, or two 19s with a collinear 17 and six 18s | [Rigidity](Rigidity.lean) under the same hypotheses. Both profiles force a line of sizes 19, 18, 18. Whether either can occur remains open here. |
@@ -34,8 +34,8 @@ python replay.py --cpp
 
 The script builds in fresh temporary directories. For a local optimized C++ run add `--march-native`. It compares all count lines with [fibres.txt](fibres.txt), [stronger.txt](stronger.txt) and [Projection.txt](Projection.txt), ignoring timings and trailing spaces. The [Lean transcript](checks.txt) records ten modules and 25 dependency reports. A line containing just a theorem name means that Lean reported no axioms.
 
-**Trust.** No proof placeholders or hand-written axioms occur in the Lean sources. Lean's `bv_decide` checks a SAT certificate using a compiled LRAT verifier. The generated dependency `R7.grid_unsat._native.bv_decide.ax_1_5` therefore adds the Lean compiler to the trusted base for the grid exclusion and its dependents. The replay rejects unexpected dependencies. The other reported proofs use at most the usual propositional extensionality, quotient soundness and classical choice.
+**Trust.** No proof placeholders, hand-written axioms, `bv_decide` calls, or compiled-reflector escapes occur in the Lean sources. In v1.1.0, `Grid.lean` replaced the original `bv_decide` tactic (`R7.grid_unsat._native.bv_decide.ax_1_5`) with an explicit 49-subtree branch-and-bound certificate checked purely inside the Lean 4 kernel (`decide +kernel`), so every reported Lean theorem (`R7.grid_unsat`, `R7.triangle`, `R7.upper`, `R7.maximumCardinality`, and all companion lemmas) depends strictly on standard Lean 4 foundations (`[propext, Classical.choice, Quot.sound]` or a subset). The replay script enforces `deps ⊆ ALLOWED` with zero extra trust exceptions.
 
 To rebuild the paper run `tectonic Torus.tex`. The [manifest](SHA256SUMS.txt) covers all files here except itself. The intrinsic content identifier of the distributed PDF is `swh:1:cnt:8a6534b36aed807094319e5d1b7435ad1aa7b0b1`. This identifier can be computed offline and does not by itself establish archival.
 
-Version 1.0.0 · 12 December 2026 · Unrefereed research preprint. OpenAI Codex assisted in proof search, programming, formalization and manuscript preparation. Priority has not been independently established. The preprint is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under the [Apache License 2.0](LICENSE).
+Version 1.1.0 · 14 December 2026 (pure-kernel `Grid.lean` upgrade eliminating `bv_decide` TCB) · Unrefereed research preprint. OpenAI Codex and Antigravity assisted in proof search, programming, formalization and manuscript preparation. Priority has not been independently established. The preprint is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under the [Apache License 2.0](LICENSE).

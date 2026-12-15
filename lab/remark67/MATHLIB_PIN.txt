@@ -1,0 +1,11 @@
+# Pinned Mathlib replay receipt for lab/remark67
+lean_toolchain: leanprover/lean4:v4.37.0-rc1
+mathlib_repo: https://github.com/leanprover-community/mathlib4
+mathlib_rev: c47f9ad906c5ec32a953f99911b446cd26dcc123
+verified_date_utc: 2026-12-14
+files_verified:
+  - FourSite.lean (FourSite.noE, FourSite.noR, FourSite.noTower)
+  - Seam.lean (Seam.firstFloor, Seam.planar, Seam.tower)
+  - Hinge.lean (Hinge.full, Hinge.range_bound, Hinge.area, Hinge.achieves)
+axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0

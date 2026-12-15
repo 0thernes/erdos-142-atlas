@@ -1,6 +1,7 @@
 import Std
 
-/-! Native replay of AP4BLOCK certificates. Each row starts with its 2D
+/-! **Compiled executable Lean 4 IO verifier (uses `partial def`; NOT a kernel-checked proof).**
+Native replay of AP4BLOCK certificates. Each row starts with its 2D
 occupied ages and D inherited forbidden gaps. Inside a block this checker
 tracks all 3D occupied ages and tests each potential progression directly.
 No generated transition table or native foreign code is used. -/

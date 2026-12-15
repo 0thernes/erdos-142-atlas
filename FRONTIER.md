@@ -1,3 +1,5 @@
+> **15 December 2026 — Retraction / HTTP 410 Notice (Kıral `24643030`):** The November 29, 2026 Zenodo draft by Berke Can Kıral (`10.5281/zenodo.24643030`, mentioned in the historical 2026-11-29 paragraph below) was withdrawn/deleted and returns **HTTP 410 Gone** (also recorded in `Literature.md:L37` of `erdos-142-state-of-the-frontier`). It is NOT an active claim; Raghavan's exponent $1/6$ (`arXiv:2603.27045v3`) remains the latest public 3-AP upper-bound preprint referenced here.
+>
 > **12 December 2026.** [Reflection-doubling comparison](docs/research/REFLECTION_COEFFICIENTS.md) · Strijker, Deldor14 and Pokulevskii report stronger base-two coefficients, including C < 2.5053671906. The rational conversion is checked independently. The external geometric and spectral claims retain reported status.
 >
 > **Current status / errata (added 2026-12-01, Lane E audit; the text below is dated evidence from 2026-11-29 and is not rewritten).**

@@ -2,7 +2,7 @@
 
 **Alexander Stephen Donahue** · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · [0thernes](https://github.com/0thernes)
 
-[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25120419) · [Proof replay](replay.txt) · [Intrinsic identifiers](IDENTIFIERS.md) · [Evidence audit for items 8–28](STATUS.md)
+[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Proof replay](replay.txt) · [Intrinsic identifiers](IDENTIFIERS.md) · [Evidence audit for items 8–28](STATUS.md)
 
 **12 December 2026 · proof-checked · unrefereed.** Erdős problem 142 remains open. The asymptotic equivalent and the pointwise doubling limit remain unknown. AI assistance included exploration, proof engineering, checking and drafting. Priority is unverified.
 

@@ -1,0 +1,2 @@
+'Strip.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.endpoint' depends on axioms: [propext]

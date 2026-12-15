@@ -2,7 +2,7 @@
 
 **Alexander Stephen Donahue** · [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Independent Researcher, Spokane, Washington · 12 December 2026
 
-[Zenodo preprint](https://doi.org/10.5281/zenodo.25120511) · [Eight-page paper](ExactSize.pdf) · [LaTeX](ExactSize.tex) · [Lean transfer](Transfer.lean) · [Axiom reports](axioms.txt) · [Exact tests](stress.txt) · [Review of items 8–28](CAMPAIGN.md) · [File hashes](SHA256SUMS)
+[Eight-page paper](ExactSize.pdf) · [LaTeX](ExactSize.tex) · [Lean transfer](Transfer.lean) · [Axiom reports](axioms.txt) · [Exact tests](stress.txt) · [Review of items 8–28](CAMPAIGN.md) · [File hashes](SHA256SUMS)
 
 A large expected size can coexist with positive variance. Requiring the exact size equation in every moment row rules that out. Here is a way to meet that stronger requirement. The result concerns feasibility of a semidefinite relaxation. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for the size of actual sets and remains open.
 

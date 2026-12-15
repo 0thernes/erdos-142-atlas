@@ -18,7 +18,13 @@ $$
 
 ## Verification
 
-The sources are independent of the dependency-free Lean core. Each file imports Mathlib and was checked in Lean Web with Lean 4.37.0-rc2 and its available Mathlib build. No Mathlib commit was captured. In a compatible Mathlib project containing these files, run
+The sources are independent of the dependency-free Lean core and import Mathlib. They were originally checked in Lean Web (`4.37.0-rc2`, unpinned) and have since been **independently replayed locally against a pinned Lean + Mathlib toolchain**:
+
+- **Lean toolchain:** `leanprover/lean4:v4.37.0-rc1`
+- **Mathlib commit:** `c47f9ad906c5ec32a953f99911b446cd26dcc123` (`https://github.com/leanprover-community/mathlib4`)
+- **Replay result (14 December 2026):** `FourSite.lean`, `Seam.lean`, and `Hinge.lean` all compiled with exit code `0`, zero warnings/errors, and strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
+
+In a Mathlib project pinned to the above commit (see `lean-toolchain` and `MATHLIB_PIN.txt`), run
 
 ```sh
 lake env lean FourSite.lean
