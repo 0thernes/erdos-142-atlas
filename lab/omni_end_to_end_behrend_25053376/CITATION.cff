@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it as below."
+title: "An End-to-End Lean 4 Formalization of r3(N) >= N * 2^(-2.5053376 sqrt(log2 N)) via Compactness-Free Signed-Displacement Torus Towers"
+type: software
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+date-released: "2026-12-15"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-atlas"
+keywords:
+  - Erdos Problem 142
+  - Roth numbers
+  - Behrend construction
+  - signed-displacement torus towers
+  - Lean 4
+  - Mathlib

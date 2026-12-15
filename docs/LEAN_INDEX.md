@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1170 |
-| Lake projects | 37 |
+| `.lean` files indexed | 1184 |
+| Lake projects | 38 |
 | Files in no Lake project | 472 |
-| `theorem` + `lemma` declarations | 21208 |
+| `theorem` + `lemma` declarations | 21415 |
 | Files with at least one real `sorry` | 9 |
 | Real `sorry` occurrences | 72 |
-| Files importing Mathlib | 169 |
+| Files importing Mathlib | 174 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -50,6 +50,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/odd_cycle_infinite_family/lean` | `leanprover/lean4:v4.35.0` | no | 9 | 238 | 0 |
 | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | no | 4 | 114 | 0 |
 | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | no | 4 | 72 | 0 |
+| `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | yes | 14 | 207 | 0 |
 | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | no | 5 | 92 | 0 |
 | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | yes | 5 | 40 | 0 |
 | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | yes | 8 | 155 | 0 |
@@ -89,6 +90,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 - `lab/odd_cycle_infinite_family/lean` requires: none
 - `lab/omni_ag35_concrete_drat_71` requires: none
 - `lab/omni_class3_nilpotent_hardy142` requires: none
+- `lab/omni_end_to_end_behrend_25053376` requires: mathlib
 - `lab/omni_sharp_doubling_104_89` requires: none
 - `lab/omni_subquarter_erdos160_ratio16` requires: mathlib, R3
 - `lab/omni_unconditional_lasserre` requires: mathlib
@@ -214,6 +216,20 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/omni_class3_nilpotent_hardy142/NilpotentAndHardySpec/Class3Nilpotent.lean` | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | 63 | 0 | no | lake target (lean_lib NilpotentAndHardySpec) |
 | `lab/omni_class3_nilpotent_hardy142/NilpotentAndHardySpec/GameProofErdos142Spec.lean` | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib NilpotentAndHardySpec) |
 | `lab/omni_class3_nilpotent_hardy142/NilpotentAndHardySpec/VerifyAxioms.lean` | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib NilpotentAndHardySpec) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Cert0.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Cert1.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Cert2.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Cert3.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Cert4.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Cert5.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 20 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Defs.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 11 | 0 | yes | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/LatticeBridge.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 22 | 0 | yes | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 17 | 0 | yes | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/PiecewiseLinear.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 30 | 0 | yes | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/TowerGeom.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 48 | 0 | yes | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/VerifyAxioms.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/WitnessData.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 39 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/Barriers.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/PeriodicPWL.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
@@ -1872,6 +1888,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1170 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1184 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

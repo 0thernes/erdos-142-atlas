@@ -1,0 +1,86 @@
+[
+  {
+    "repo": "https://github.com/0thernes/erdos-142-atlas",
+    "status": 200,
+    "body": {
+      "id": 2764069,
+      "origin_url": "https://github.com/0thernes/erdos-142-atlas",
+      "visit_type": "git",
+      "save_request_date": "2026-12-15T06:42:11.652440+00:00",
+      "save_request_status": "accepted",
+      "save_task_status": "pending",
+      "visit_status": null,
+      "visit_date": null,
+      "loading_task_id": 422969156,
+      "note": "",
+      "from_webhook": false,
+      "webhook_origin": "",
+      "snapshot_swhid": null,
+      "next_run": "2026-12-15T06:42:11.621794Z",
+      "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2764069/"
+    }
+  },
+  {
+    "repo": "https://github.com/0thernes/erdos-142-state-of-the-frontier",
+    "status": 200,
+    "body": {
+      "id": 2764070,
+      "origin_url": "https://github.com/0thernes/erdos-142-state-of-the-frontier",
+      "visit_type": "git",
+      "save_request_date": "2026-12-15T06:42:13.666926+00:00",
+      "save_request_status": "accepted",
+      "save_task_status": "pending",
+      "visit_status": null,
+      "visit_date": null,
+      "loading_task_id": 422969157,
+      "note": "",
+      "from_webhook": false,
+      "webhook_origin": "",
+      "snapshot_swhid": null,
+      "next_run": "2026-12-15T06:42:13.640079Z",
+      "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2764070/"
+    }
+  },
+  {
+    "repo": "https://github.com/0thernes/erdos-142-frontier-dossier",
+    "status": 200,
+    "body": {
+      "id": 2764086,
+      "origin_url": "https://github.com/0thernes/erdos-142-frontier-dossier",
+      "visit_type": "git",
+      "save_request_date": "2026-12-15T06:47:26.131230+00:00",
+      "save_request_status": "accepted",
+      "save_task_status": "pending",
+      "visit_status": null,
+      "visit_date": null,
+      "loading_task_id": 422969184,
+      "note": "",
+      "from_webhook": false,
+      "webhook_origin": "",
+      "snapshot_swhid": null,
+      "next_run": "2026-12-15T06:47:26.087794Z",
+      "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2764086/"
+    }
+  },
+  {
+    "repo": "https://github.com/0thernes/0thernes-research-archive",
+    "status": 200,
+    "body": {
+      "id": 2764102,
+      "origin_url": "https://github.com/0thernes/0thernes-research-archive",
+      "visit_type": "git",
+      "save_request_date": "2026-12-15T06:53:09.997207+00:00",
+      "save_request_status": "accepted",
+      "save_task_status": "pending",
+      "visit_status": null,
+      "visit_date": null,
+      "loading_task_id": 422969226,
+      "note": "",
+      "from_webhook": false,
+      "webhook_origin": "",
+      "snapshot_swhid": null,
+      "next_run": "2026-12-15T06:53:09.963768Z",
+      "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2764102/"
+    }
+  }
+]

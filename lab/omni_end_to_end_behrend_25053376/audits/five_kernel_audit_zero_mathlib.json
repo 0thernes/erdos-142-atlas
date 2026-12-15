@@ -1,0 +1,143 @@
+{
+  "02_sharp_uniform_doubling_barrier_104_89": {
+    "1_lean_lake_build": {
+      "ok": true,
+      "rc": 0,
+      "sec": 0.19
+    },
+    "2_leanchecker_paranoid": {
+      "ok": true,
+      "rc": 0,
+      "sec": 96.94
+    },
+    "3_lean4lean": {
+      "ok": false,
+      "rc": 1,
+      "sec": 2.04
+    },
+    "4_con_leche": {
+      "ok": true,
+      "rc": 0,
+      "sec": 30.26
+    },
+    "5_con_ron": {
+      "ok": true,
+      "rc": 0,
+      "sec": 17.54
+    },
+    "6_nanoda_bin": {
+      "ok": true,
+      "rc": 0,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "Checked 2463 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "targeted_export_bytes": 19164015,
+    "targeted_decls_count": 19,
+    "4_con_leche_targeted": {
+      "ok": true,
+      "rc": 0
+    },
+    "5_con_ron_targeted": {
+      "ok": true,
+      "rc": 0
+    }
+  },
+  "04_ag35_concrete_geometry_lean_and_drat": {
+    "1_lean_lake_build": {
+      "ok": true,
+      "rc": 0,
+      "sec": 0.2
+    },
+    "2_leanchecker_paranoid": {
+      "ok": true,
+      "rc": 0,
+      "sec": 132.16
+    },
+    "3_lean4lean": {
+      "ok": false,
+      "rc": 1,
+      "sec": 2.43
+    },
+    "4_con_leche": {
+      "ok": true,
+      "rc": 0,
+      "sec": 33.15
+    },
+    "5_con_ron": {
+      "ok": true,
+      "rc": 0,
+      "sec": 20.01
+    },
+    "6_nanoda_bin": {
+      "ok": true,
+      "rc": 0,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "Checked 2826 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "targeted_export_bytes": 15192599,
+    "targeted_decls_count": 11,
+    "4_con_leche_targeted": {
+      "ok": true,
+      "rc": 0
+    },
+    "5_con_ron_targeted": {
+      "ok": true,
+      "rc": 0
+    }
+  },
+  "05_class3_nilpotent_and_hardy_spec_142": {
+    "1_lean_lake_build": {
+      "ok": true,
+      "rc": 0,
+      "sec": 0.21
+    },
+    "2_leanchecker_paranoid": {
+      "ok": true,
+      "rc": 0,
+      "sec": 102.15
+    },
+    "3_lean4lean": {
+      "ok": false,
+      "rc": 1,
+      "sec": 2.49
+    },
+    "4_con_leche": {
+      "ok": true,
+      "rc": 0,
+      "sec": 14.31
+    },
+    "5_con_ron": {
+      "ok": true,
+      "rc": 0,
+      "sec": 9.46
+    },
+    "6_nanoda_bin": {
+      "ok": true,
+      "rc": 0,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stdout": "Checked 3420 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "targeted_export_bytes": 16985375,
+    "targeted_decls_count": 19,
+    "4_con_leche_targeted": {
+      "ok": true,
+      "rc": 0
+    },
+    "5_con_ron_targeted": {
+      "ok": true,
+      "rc": 0
+    }
+  }
+}

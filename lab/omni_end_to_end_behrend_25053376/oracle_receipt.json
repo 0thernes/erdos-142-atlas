@@ -1,0 +1,22 @@
+{
+  "oracle": "verify_signed_tower_8192.py (zero-float fractions.Fraction)",
+  "witness_sha256": "1b74e17a03b94ed97c59d108ea0c5c4a003704fb6ad5cce9a3e7d9b556a44827",
+  "M": 8192,
+  "W": "339/500",
+  "G": "-1/6",
+  "T": "7/1000",
+  "R": "679/25000",
+  "cuts": [
+    5456,
+    5532
+  ],
+  "dmax": 224789,
+  "umax": 1162281171,
+  "certified_rate": "5805171/10000000",
+  "lambda_star": "58051709/100000000",
+  "C2_upper": "2.5053376",
+  "Ce_upper": "2.0858304",
+  "inact_checks": 10994,
+  "act_checks": 5398,
+  "status": "PASS"
+}

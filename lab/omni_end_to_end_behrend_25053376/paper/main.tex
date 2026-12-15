@@ -1,0 +1,466 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={An End-to-End Lean 4 Formalization of r3(N) >= N 2\textasciicircum(-2.5053376 sqrt(log2 N)) via Compactness-Free Signed-Displacement Torus Towers},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\newcommand{\lid}[1]{{\ttfamily\small #1}}
+\newcommand{\us}{\_\allowbreak}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+\title[End-to-End Lean 4 Behrend--Roth Bound]{An End-to-End Lean~4 Formalization of\\[5pt]
+$r_3(N) \ge N \cdot 2^{-2.5053376\sqrt{\log_2 N}}$ via Compactness-Free\\[2pt]
+Signed-Displacement Torus Towers}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub: \href{https://github.com/0thernes}{https://github.com/0thernes}.
+AI-assisted independent research preprint; all formal theorems in Section~\ref{sec:formal}
+have been kernel-checked in Lean~4.34.1 (Mathlib commit \texttt{d13f23b7}) with zero
+\texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}/\texttt{bv\_decide},
+and strictly within \texttt{[propext, Classical.choice, Quot.sound]}.
+The manuscript has not undergone external peer review.}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 11B30, 11H06, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Roth numbers, Behrend construction,
+3-term arithmetic progressions, signed-displacement torus towers,
+lattice blocks, Lean 4 formalization}
+
+\begin{abstract}
+We present a complete, unconditional, end-to-end Lean~4 + Mathlib formalization of new
+asymptotic lower bounds for the maximum size $r_3(N)$ of a $3$-term arithmetic progression-free
+subset of $\{1,\dots,N\}$ and for $3$-AP-free subsets of $(\Z/m\Z)^n$ for every odd modulus
+$m \ge 3$. Formalized directly against verbatim Mathlib definitions (\texttt{rothNumberNat},
+\texttt{ThreeAPFree}, \texttt{Finset.Icc}, and \texttt{ZMod}) with zero \texttt{sorry}, zero
+custom axioms, and zero \texttt{native\_decide} (every declaration strictly within
+\texttt{[propext, Classical.choice, Quot.sound]}), we prove:
+\begin{enumerate}
+  \item $r_3(N) \ge N \cdot 2^{-2.5053376\sqrt{\log_2 N}}$ for all sufficiently large $N$
+  (\lid{behrend\us signed\us tower\us rothNumberNat}), strictly surpassing both the prior leading
+  end-to-end Lean~4 formalization ($C_2 = 2.50735$, Strijker~2026) and the prior
+  Python-certified $M = 32{,}000$ signed-displacement record ($C_2 = 2.5053379476$,
+  ZachL111~2026);
+  \item $r_3(N) \ge N \cdot \exp(-2.0858304\sqrt{\log N})$ for all sufficiently large $N$
+  (\lid{behrend\us signed\us tower\us natLog});
+  \item for every odd integer $m \ge 3$ and all sufficiently large $n$, $(\Z/m\Z)^n$ admits a
+  $3$-AP-free subset of size at least $(0.580517\,m)^n$
+  (\lid{behrend\us signed\us tower\us odd\us modulus}), improving the prior Lean-verified odd-modulus
+  base $0.58002\,m$.
+\end{enumerate}
+Our formalization introduces four proof-architectural advances tailored to machine verification:
+(i)~seam-free shifted torus coordinates eliminating modular boundary wraparound;
+(ii)~a compactness-free structural induction for the quadratic $3$-AP defect potential
+(bypassing topology and finite subcover extraction);
+(iii)~an explicit linear trimming bound $\mu(S_{d+1}(z,\sigma)\setminus S_{d+1,\delta}(z,\sigma))
+\le 7(d+1)\delta$ (bypassing Dominated Convergence); and
+(iv)~a derivative-free integral chord-error theorem combined with a sharp four-regime
+curvature factor $\frac{4}{5}$ ($6.25\times$ tighter than the prior uniform constant~$5$),
+enabling pure-kernel certification on a compact $M = 8192 = 2^{13}$ balanced binary tree
+(\texttt{NTree}) with zero \texttt{Nat.gcd} and zero compiler-trusted evaluation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a positive integer $N$, let $r_3(N)$ denote the maximum cardinality of a subset
+$A \subseteq \{1,\dots,N\}$ containing no nontrivial $3$-term arithmetic progression
+($x + z = 2y$ with $x \ne z$). Determining the true asymptotic behavior of $r_k(N)$ for
+$k \ge 3$ is the subject of Erd\H{o}s Problem~\#142~\cite{Erdos1974,BloomErdos142}, which
+remains wide open even for $k = 3$: Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask
+established upper bounds of the shape $r_3(N) \le N \exp(-c(\log N)^{1/12})$ (recently
+sharpened toward $(\log N)^{1/4 - o(1)}$ in unpublished work), while lower bounds still lie at
+the Behrend scale $N \cdot 2^{-C_2\sqrt{\log_2 N}}$.
+
+Following Behrend's 1946 sphere construction ($C_2 = 2\sqrt{2} \approx 2.82843$),
+Elkin~\cite{Elkin2011} and Green--Wolf~\cite{GreenWolf2010} refined the lower-order factors and
+introduced the continuous torus-lattice-block framework: if an open/measurable block
+$S \subseteq [0,1)^d$ admits a bounded measurable quadratic $3$-AP defect potential (with
+dilation factor $c \in \N_{>0}$) and has Lebesgue volume $\operatorname{vol}(S) \ge \lambda^d$,
+then $r_3(N) \ge N \cdot 2^{-(2\sqrt{2\log_2(1/\lambda)} + o(1))\sqrt{\log_2 N}}$ and
+$r_3((\Z/m\Z)^n) \ge (\lambda - o(1))^n m^n$ for all odd $m \ge 3$.
+Recent breakthroughs by Hunter~\cite{Hunter2025}, Strijker~\cite{Strijker2026}, and
+ZachL111~\cite{ZachL111_2026} replaced Behrend spheres by recursive reflected/signed-displacement
+torus towers whose volumes grow via a positive integral operator $T$, pushing the certified
+exponent down from $2.625$ to $2.50735$ (formalized end-to-end in Lean~4 by
+Strijker~\cite{Strijker2026}) and to $2.5053379476$ via a $32{,}000$-cell Python rational
+certificate (ZachL111~\cite{ZachL111_2026}).
+
+Until the present work, a notable verification gap remained on the Erd\H{o}s~\#142 frontier:
+no end-to-end Lean~4 + Mathlib formalization had bridged the two-state signed-displacement
+torus tower to verbatim Mathlib \texttt{rothNumberNat}, nor surpassed Strijker's $2.50735$
+record without relying on external scripts or \texttt{native\_decide}. Table~\ref{tab:records}
+summarizes the progression of certified $r_3(N)$ lower-bound constants.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of Behrend--Roth lower-bound exponents $C_2$ (base $2$, where
+$r_3(N) \ge N\cdot 2^{-C_2\sqrt{\log_2 N}}$), $C_e = C_2\sqrt{\ln 2}$ (natural log),
+and odd-modulus base $\lambda$ in $(\Z/m\Z)^n$.}\label{tab:records}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Work & $C_2$ bound & $C_e$ bound & $(\Z/m\Z)^n$ base & Formalization status \\
+\midrule
+Behrend (1946) / Elkin (2011) & $2.82843$ & $2.35482$ & $0.50000$ & Classical \\
+Strijker (2026)~\cite{Strijker2026} & $2.50735$ & $2.08751$ & $0.58002$ & End-to-end Lean~4 \\
+ZachL111 (2026)~\cite{ZachL111_2026} & $2.5053379476$ & $2.08583067$ & $0.5805170$ & Python ($M=32{,}000$) \\
+\textbf{This work (2026)} & \textbf{2.5053376} & \textbf{2.0858304} & \textbf{0.580517} & \textbf{Lean~4 (0 \texttt{native\_decide})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main Theorems}\label{sec:main}
+
+All six headline results below are proved unconditionally in Lean~4.34.1 directly against
+Mathlib's \lid{rothNumberNat}, \lid{ThreeAPFree}, \lid{Finset.Icc}, and \lid{ZMod}
+definitions (\lid{SignedTowerBehrend/Main.lean}).
+
+\begin{theorem}[Verbatim Mathlib \texttt{rothNumberNat} lower bound]\label{thm:roth}
+There exists $N_0 \in \N$ such that for every integer $N \ge N_0$,
+\[
+  N \cdot 2^{-2.5053376\sqrt{\log_2 N}} \;\le\; \operatorname{rothNumberNat}(N).
+\]
+Equivalently (\lid{behrend\us signed\us tower\us Icc\us ThreeAPFree}), for every $N \ge N_0$ there
+exists a finite subset $A \subseteq \{1,\dots,N\}$ satisfying Mathlib's
+\lid{ThreeAPFree (A : Set $\N$)} with $|A| \ge N \cdot 2^{-2.5053376\sqrt{\log_2 N}}$.
+\end{theorem}
+
+\begin{theorem}[Natural-logarithm and asymptotic-family forms]\label{thm:natlog}
+There exists $N_0 \in \N$ such that for all $N \ge N_0$,
+\[
+  N \cdot \exp\!\left(-2.0858304\sqrt{\log N}\right) \;\le\; \operatorname{rothNumberNat}(N).
+\]
+Moreover, for every real $C > 2.5053376$, eventually
+$N \cdot 2^{-C\sqrt{\log_2 N}} \le \operatorname{rothNumberNat}(N)$; in particular,
+$N \cdot 2^{-2.50735\sqrt{\log_2 N}} < \operatorname{rothNumberNat}(N)$ for all sufficiently
+large $N$ (\lid{beats\us strijker\us 250735\us asymptotic}).
+\end{theorem}
+
+\begin{theorem}[Odd-modulus lower bound in $(\Z/m\Z)^n$]\label{thm:zmod}
+For every odd integer $m \ge 3$, there exists $N_0 \in \N$ such that for every $n \ge N_0$,
+there exists a subset $A \subseteq (\Z/m\Z)^n$ containing no nontrivial $3$-term arithmetic
+progression ($x + z = 2y$ with $x \ne z$) satisfying
+\[
+  |A| \;\ge\; (0.580517\,m)^n.
+\]
+\end{theorem}
+
+\section{Construction and Compactness-Free Tower Geometry}\label{sec:geom}
+
+\subsection{Exact Rational Parameters and Seam-Free Coordinates}
+Fix the six exact rational constants
+\[
+  W = \frac{339}{500},\quad
+  G = -\frac{1}{6},\quad
+  T = \frac{7}{1000},\quad
+  R = \frac{679}{25000},\quad
+  \mathrm{cut}_0 = \frac{149}{512},\quad
+  \mathrm{cut}_1 = \frac{615}{2048},
+\]
+and set the displacement shift $L_{\mathrm{shift}} := -GT/(2W) = 7/8136$, so that
+$2W L_{\mathrm{shift}} + GT = 0$ and the sign-separation inequality
+$R W / 3 + L_{\mathrm{shift}} < T$ holds strictly. For a discrete displacement flag
+$\sigma \in \{0, 1, -2\}$, write $i(\sigma) := \mathbf{1}_{\sigma \ne 0} \in \{0,1\}$,
+slope $a_0 := 1$, $a_1 := 1 - R = 24321/25000$, and lower window endpoint
+\[
+  p(z, i) := \begin{cases}
+    (T - G z)/(2W) & \text{if } z > \mathrm{cut}_i,\\
+    \max\!\bigl(0,\;\min(a_i z - \tfrac{1}{4},\; -G z / (2W))\bigr) & \text{if } z \le \mathrm{cut}_i.
+  \end{cases}
+\]
+Rather than indexing torus coordinates $Y \in [-1/10, 9/10)$ with a modular wraparound seam at
+$Y = 0$, we work globally in the \emph{seam-free shifted coordinate} $X = Y + \frac{1}{10} \in (0,1)$,
+with reflection-doubling map $\mathrm{reflTail}(u)_j := \operatorname{fract}(\tfrac{4}{5} - 2 u_j)$
+on $[0,1)^{d+1}$. Because $u \mapsto \operatorname{fract}(\tfrac{4}{5} - 2u)$ is the composition of
+the $2$-to-$1$ doubling map, reflection, and translation on $\R/\Z$, it preserves product Lebesgue
+measure on $[0,1)^{d+1}$ (\texttt{measurePreserving\_reflTail}) while keeping every tower slice
+strictly interior to $(0,1)^{d+1}$ (\texttt{inTower\_subset\_unitCube}).
+
+\subsection{Recursive Tower and Trimmed Tower}
+For depth $d \in \N$, state $z \in [-3/8, 5/8]$, and valid flag $\sigma \in \{0,1,-2\}$,
+the untrimmed tower $S_{d+1}(z,\sigma) \subseteq (0,1)^{d+1}$ (\texttt{inTower}) is defined
+recursively by $S_1(z,\sigma) := \{x : \tfrac{1}{6} < x_0 - \tfrac{1}{10} < \tfrac{1}{2}\}$ and,
+for $d+1$, writing $Y = x_0 - \tfrac{1}{10}$, $y = Y - \sigma L_{\mathrm{shift}}$,
+$s = a_{i(\sigma)} z$, $U = z + \sigma T$, and $\mathrm{act} = \mathbf{1}_{z > \mathrm{cut}_{i(\sigma)}}$,
+requiring either:
+\begin{itemize}
+  \item \emph{Direct branch:} $p(z,i) < y < \min(\tfrac{1}{2}+p, \tfrac{1}{2}+s)$ and
+  $\mathrm{tail}(x) \in S_d(z'_D, \sigma'_D)$ where $\sigma'_D = \mathrm{act}$ and
+  $z'_D = 2W(Y - \tfrac{1}{6}) + G U - \sigma'_D T$; or
+  \item \emph{Reflected branch:} $\tfrac{1}{2}+p < y < \min(\tfrac{3}{4}+p, \tfrac{1}{2}+s)$,
+  $\mathrm{tail}(x) \in [0,1)^{d+1}$, and $\mathrm{reflTail}(\mathrm{tail}(x)) \in S_d(z'_R, \sigma'_R)$
+  where $\sigma'_R = -2\,\mathrm{act}$ and
+  $z'_R = -2(2W(Y - \tfrac{2}{3}) + G U) - \sigma'_R T$.
+\end{itemize}
+For any margin $0 < \delta < 1/100$, the $\delta$-trimmed tower $S_{d+1,\delta}(z,\sigma) \subseteq
+S_{d+1}(z,\sigma)$ (\texttt{inTrimTower}) additionally requires $|z - \mathrm{cut}_{i(\sigma)}| \ge \delta$
+and trims every open interval boundary by $\delta$ on both sides.
+
+\subsection{Triple-Sum Exclusion and Compactness-Free Lemma~4}
+Two algebraic invariants govern $3$-AP exclusion on $S_{d+1}(z,\sigma)$:
+\begin{lemma}[Triple-sum exclusion \& reflected-triple carry exclusion]\label{lem:triple}
+\leavevmode
+\begin{enumerate}
+  \item (\lid{lemma2\us triple\us sum\us exclusion}) If valid states $(z_r,\sigma_r)$ ($r=1,2,3$)
+  with $z_r \in [-3/8, 5/8]$ satisfy $\sum U_r = 0$, $\sum \sigma_r L_{\mathrm{shift}} \ge 0$,
+  and $\sum (a_{i(\sigma_r)} z_r + \sigma_r L_{\mathrm{shift}}) \le 0$, then no triple
+  $x_r \in S_{d+1}(z_r, \sigma_r)$ satisfies
+  $x_1 + x_2 + x_3 \equiv (\tfrac{4}{5},\dots,\tfrac{4}{5}) \pmod{\Z^{d+1}}$.
+  \item (\lid{corollary3\us reflected\us triple\us excluded}) At depth $d+1$ with common flag $\sigma$,
+  common activation $\mathrm{act}$, $z_1 + z_3 = 2 z_2$, head carry $x_{1,0} + x_{3,0} - 2 x_{2,0} = -1$,
+  and tail torus progression $x_1 + x_3 - 2 x_2 \in \Z^{d+1}$, the branch pattern
+  $(\text{direct}, \text{reflected}, \text{direct})$ is impossible.
+\end{enumerate}
+\end{lemma}
+
+In prior accounts, passing from Lemma~\ref{lem:triple} to a uniform quadratic $3$-AP defect
+potential on the trimmed tower invoked topological compactness on closed subsets of $[0,1)^{d+1}$
+to extract a positive lower bound on separation. In \texttt{TowerGeom.lean}, we eliminate
+compactness and topology completely via a parameterized structural induction on $d$:
+
+\begin{theorem}[Compactness-free lattice-block potential, \lid{exists\us trimTower\us potential\us family}]\label{thm:pot}
+For every $d \in \N$ and $0 < \delta < 1/100$, there exist explicit constants $\eta_d > 0$,
+$c_d > 0$, $M_d \ge 0$ and a jointly measurable potential $F_d : \R \times \Z \times \R^{d+1} \to \R$
+with $|F_d(z,\sigma,x)| \le M_d$ on $S_{d+1,\delta}(z,\sigma)$ such that whenever $\sigma$ is valid,
+$z_1, z_2, z_3 \in [-3/8, 5/8]$ satisfy $z_1 + z_3 = 2 z_2$ and $|z_1 - z_3| < \eta_d$, and
+$x_r \in S_{d+1,\delta}(z_r,\sigma)$ satisfy $x_1 + x_3 - 2 x_2 \in \Z^{d+1}$,
+\[
+  F_d(z_1,\sigma,x_1) + F_d(z_3,\sigma,x_3) - 2 F_d(z_2,\sigma,x_2)
+  \;\ge\; c_d \sum_{j=0}^{d} \bigl\|2^d (x_{1,j} - x_{3,j})\bigr\|_{\T}^2.
+\]
+In particular, setting $z_1 = z_2 = z_3 = 0$, $\sigma = 0$, and $f(x) := F_d(0,0,x)/c_d$, the
+trimmed root tower $S_{d+1,\delta}(0,0)$ satisfies \texttt{IsLatticeBlock (2\^{}d)}
+(\texttt{exists\_trimTower\_isLatticeBlock}).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+At $d=0$, $F_0(z,\sigma,x) = (x_0 - \tfrac{1}{10})^2$ with $c_0 = 1/2$, $\eta_0 = 1$, $M_0 = 1$
+forces carry $m = 0$ directly. At step $d+1$, choose $\eta_0 = \min(\delta/2, \eta_d/(8W))$,
+$\eta = \min(\delta/2, \eta_d/2)$, and a sufficiently small tail weight $\rho > 0$ with
+$4\rho M_d \le \min(1/10, \eta_0^2/4)$, and set $F_{d+1}(z,\sigma,x) = (x_0 - \tfrac{1}{10})^2
++ \rho\,F_d(z', \sigma', \mathrm{tail}'(x))$. Because $|z_r - \mathrm{cut}_i| \ge \delta$ and
+$|z_1 - z_3| < \delta/2$, all three points share the same activation bit $\mathrm{act}$, and
+$p(\cdot,i)$ is $1$-Lipschitz on that side of $\mathrm{cut}_i$. The head carry
+$m = x_{1,0} + x_{3,0} - 2 x_{2,0} \in \{-1,0,1\}$ splits into three cases:
+$m = -1$ forces $(\text{direct}, \text{reflected}, \text{direct})$ and contradicts
+Lemma~\ref{lem:triple}(2); $m = +1$ yields $Y_1^2 + Y_3^2 - 2 Y_2^2 > 0.46$, dominating
+$4\rho M_d \le 0.1$; and for $m = 0$, either $|Y_1 - Y_3| \ge \eta_0$ (so the head defect
+$\frac{1}{2}\eta_0^2$ absorbs the entire tail) or $|Y_1 - Y_3| < \eta_0$, which forces all three
+points into the same branch with $|z'_1 - z'_3| < \eta_d$, invoking the induction hypothesis.
+\end{proof}
+
+\subsection{Exact Operator Recursion and Explicit Linear Margin Stability}
+By Fubini's theorem (\texttt{volume\_eq\_lintegral\_headSlice}), affine change of variables,
+and measure preservation of $\mathrm{reflTail}$, the Lebesgue volume of the untrimmed tower
+obeys an exact positive linear integral recursion
+$\operatorname{vol}(S_{d+1}(z,\sigma)) = (T^d(\tfrac{1}{3}))_{i(\sigma)}(z)$
+(\texttt{volume\_inTower\_eq}), where for $z \in [-3/8, 5/8]$,
+\[
+  (T f)_i(z) = \begin{cases}
+    \dfrac{3}{4W}\displaystyle\int_{-W/3}^{2W/3} f_1(u)\dd u & \text{if } z > \mathrm{cut}_i,\\[1.2ex]
+    \dfrac{1}{2W}\displaystyle\int_{A(z,i)}^{B(z,i)} f_0(u)\dd u
+    + \dfrac{1}{4W}\displaystyle\int_{D(z,i)}^{E(z,i)} f_0(u)\dd u & \text{if } z \le \mathrm{cut}_i,
+  \end{cases}
+\]
+with $A = G z + 2 W p - W/3$, $B = A + W + 2W\min(0, a_i z)$, $E = -2A$, and
+$D = E - 4W\max(0, \min(\tfrac{1}{4}, a_i z))$.
+
+To transfer volume lower bounds from $S_{d+1}(0,0)$ to the trimmed block $S_{d+1,\delta}(0,0)$
+without invoking the Dominated Convergence Theorem, we prove by direct induction on $d$
+(\lid{volume\us inTower\us sdiff\us inTrimTower\us le}) that whenever $|z - \mathrm{cut}_{i(\sigma)}| \ge \delta$,
+\[
+  \operatorname{vol}\!\bigl(S_{d+1}(z,\sigma) \setminus S_{d+1,\delta}(z,\sigma)\bigr)
+  \;\le\; 7(d+1)\,\delta.
+\]
+Indeed, the head coordinates $t$ where trimming removes a point or brings a child $z'(t)$ within
+$\delta$ of $\mathrm{cut}_{\mathrm{act}}$ lie in four boundary strips of width $\delta$ plus two
+affine preimages of width $\delta/W < 2\delta$ and $\delta/(2W) < \delta$, totaling at most
+$7\delta$, while outside this bad set the fiber difference is controlled by the inductive bound
+$7(d+1)\delta$ integrated over total slice length at most $3/4 < 1$. Choosing
+$\delta = \min\!\bigl(\frac{1}{200},\; \frac{c_0 \lambda_{\mathrm{cert}}^d}{7(d+1)}\bigr)$
+then immediately yields $\operatorname{vol}(S_{d+1,\delta}(0,0)) > r^{d+1}$ for any
+$r < \lambda_{\mathrm{cert}}$ (\lid{exists\us signedTower\us latticeBlock}).
+
+\section{Derivative-Free Chord Error and Pure-Kernel Certification}\label{sec:cert}
+
+\subsection{Tight Four-Regime Curvature Bound at \texorpdfstring{$M = 8192$}{M = 8192}}
+Let $f_0, f_1$ be continuous piecewise-linear functions on the uniform $M = 8192 = 2^{13}$ grid
+$z_j = -\frac{3}{8} + \frac{j}{8192}$ ($0 \le j \le 8192$), with integer node values
+$u_{i,j} \in [1, u_{\max}]$ and discrete step bound $|u_{i,j+1} - u_{i,j}| \le d_{\max}$, so
+each $f_i$ is globally $L$-Lipschitz with $L = M d_{\max}$. To verify
+$\lambda_{\mathrm{cert}} f_i(z) \le (Tf)_i(z)$ at \emph{every} real $z \in [-3/8, 5/8]$ from
+finitely many rational checks, we establish a derivative-free integral chord-error inequality
+(\texttt{prim\_chord\_error}): for any $L$-Lipschitz $g$ with primitive $F(v) - F(u) = \int_u^v g$
+and any $\theta \in [0,1]$,
+\[
+  \bigl|F((1-\theta)a + \theta b) - \bigl((1-\theta)F(a) + \theta F(b)\bigr)\bigr|
+  \;\le\; \frac{L}{8}(b - a)^2.
+\]
+On the inactive interval $[-3/8, \mathrm{cut}_i]$, the four integration endpoints $A, B, D, E$
+are simultaneously affine in $z$ on each of the four sub-regimes separated by the breakpoints
+$b_1 = 0$, $b_{2,i} = 1/(4 a_i)$, and $b_{3,i} = 1/(4(a_i + G/(2W)))$. Summing the four
+chord errors yields a regime-dependent curvature coefficient
+$\kappa = (\alpha_A^2 + \alpha_B^2)/(16 W) + (\alpha_D^2 + \alpha_E^2)/(32 W)$.
+Evaluating $\kappa$ across all four regimes for both $i \in \{0,1\}$ gives
+\[
+  \max_{i,\text{regime}} \kappa \;\approx\; 0.7824 \;<\; \frac{4}{5}
+\]
+(\texttt{towerOp\_inactive\_chord}), which is \textbf{$6.25\times$ sharper} than the uniform factor $5$
+used in~\cite{ZachL111_2026}. Consequently, the uniform discretization allowance drops to
+$\frac{4}{5} \frac{L}{M^2} = \frac{4 d_{\max}}{5 \cdot 8192}$, allowing $M = 8192$ to outperform
+a $32{,}000$-cell grid using the coarser factor~$5$.
+
+\subsection{Zero-GCD Pure-Kernel Balanced Tree Verification}
+To verify all grid and breakpoint inequalities inside the Lean~4 kernel \emph{without}
+\texttt{native\_decide} and without \texttt{Rat} GCD reductions, we store the $8192$ node values
+and exact trapezoidal prefix sums in balanced depth-$13$ binary trees (\texttt{NTree}) with
+$O(\log M)$ lookup, cross-multiply every inactive inequality over the exact integer common
+denominator $D_{\mathrm{ep}} = 6{,}356{,}250{,}000\,z_d$, and split the $32{,}776$ boolean
+checks across six parallel modules (\texttt{Cert0.lean}--\texttt{Cert5.lean}) using a
+divide-and-conquer binary combinator \texttt{checkAllPow2}. With
+$d_{\max} = 224{,}789$, $u_{\min} = 135{,}699{,}264$, $u_{\max} = 1{,}162{,}281{,}171$,
+we certify $\lambda_{\mathrm{cert}} = 5805171/10^7$ across all $10{,}994$ inactive grid and
+breakpoint evaluations and all $5{,}398$ active nodes (\texttt{witnessF\_subeig}).
+Setting $\lambda^* = 58051709/10^8 < \lambda_{\mathrm{cert}}$, $15$-term rational Taylor
+bounds on $\exp$ inside \texttt{Main.lean} prove
+\[
+  \log(1/\lambda^*) < \frac{543836039}{10^9},\qquad
+  \frac{6931471805}{10^{10}} < \log 2 < \frac{693147181}{10^9},
+\]
+yielding $2\sqrt{2\log_2(1/\lambda^*)} < 2.5053376$ and $\sqrt{8\log(1/\lambda^*)} < 2.0858304$.
+Finally, \texttt{LatticeBridge.lean} formalizes the full Green--Wolf lattice-block transfer
+(random translation averaging, $L^2$ Fourier/variance discretization onto $(\Z/m\Z)^d$,
+Freiman-compatible base-$B$ digit packing with Behrend sphere shell selection, and optimal
+dimension scaling), completing Theorems~\ref{thm:roth}--\ref{thm:zmod}.
+
+\section{Formal Verification Architecture and Audit}\label{sec:formal}
+
+The complete Lean~4 package \texttt{SignedTowerBehrend} consists of $14$ source files totaling
+$5{,}694$ lines of Lean~4.34.1 code against Mathlib commit \texttt{d13f23b7}, compiled with
+\texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false}. Table~\ref{tab:modules}
+details the modular architecture.
+
+\begin{table}[ht]
+\centering
+\caption{Module inventory of \texttt{SignedTowerBehrend} (Lean~4.34.1, Mathlib \texttt{d13f23b7}).}\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Lines & Role in End-to-End Proof \\
+\midrule
+\texttt{Defs.lean} & $146$ & Verbatim Mathlib bridges (\texttt{rothNumberNat}, \texttt{ThreeAPFree}, \texttt{Icc}, \texttt{ZMod}) \\
+\texttt{LatticeBridge.lean} & $953$ & Green--Wolf lattice-block transfer to \texttt{rothNumberNat} and $(\Z/m\Z)^n$ \\
+\texttt{TowerGeom.lean} & $2{,}349$ & Lemma~2, Cor.~3, compactness-free Lemma~4, $T$-recursion, $7(d+1)\delta$ trim \\
+\texttt{PiecewiseLinear.lean} & $1{,}382$ & \texttt{NTree}, FTC, \texttt{prim\_chord\_error}, $4/5$ curvature, zero-GCD \texttt{Int} check \\
+\texttt{WitnessData.lean} & $286$ & Balanced depth-$13$ witness tables ($M=8192$) and $16{,}384$ kernel checks \\
+\texttt{Cert0}--\texttt{Cert5.lean} & $100$ & Parallel pure-kernel \texttt{decide} certificates ($16{,}392$ operator inequalities) \\
+\texttt{Main.lean} & $413$ & Assembly, Taylor $\log$ bounds, Theorems~\ref{thm:roth}--\ref{thm:zmod} \\
+\texttt{VerifyAxioms.lean} & $53$ & Automated \texttt{\#print axioms} audit of $18$ public declarations \\
+\texttt{SignedTowerBehrend.lean} & $12$ & Root library export \\
+\midrule
+\textbf{Total} & \textbf{5,694} & \textbf{0 \texttt{sorry}, 0 custom axioms, 0 \texttt{native\_decide}/\texttt{bv\_decide}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Axiom Footprint and Independent Rational Replay}
+Running \lid{lake build} on \lid{SignedTowerBehrend} and
+\lid{SignedTowerBehrend.\allowbreak VerifyAxioms}
+succeeds across all $8{,}938$ build jobs. Executing
+\lid{lake env lean SignedTowerBehrend/\allowbreak VerifyAxioms.lean}
+prints the exact axiom footprint for all $18$ audited declarations (including all six headline
+theorems): every single declaration depends strictly on
+\lid{[propext, Classical.choice, Quot.sound]}. In particular, \lid{sorryAx},
+\lid{Lean.ofReduceBool}, and \lid{Lean.trustCompiler} are completely absent.
+In addition, an independent zero-float Python \lid{fractions.Fraction} verifier
+(\lid{verify\us signed\us tower\us 8192.py}) independently re-checks the SHA-256 hash of
+\lid{witness\us 8192.json} (\lid{1b74e17a03b94ed9...}), all $16{,}384$ table validity
+conditions, all $10{,}994$ inactive and $5{,}398$ active inequalities, and the exact rational
+Taylor inequalities.
+
+\subsection{Honest Epistemic Boundaries}
+We record three explicit limitations:
+(1)~Erd\H{o}s Problem~\#142 remains completely open; our results tighten the formal $k = 3$
+lower-bound constant and do not resolve the gap between Behrend-type lower bounds and
+Kelley--Meka-type upper bounds.
+(2)~As in~\cite{GreenWolf2010,Strijker2026}, the threshold $N_0$ in
+Theorems~\ref{thm:roth}--\ref{thm:zmod} is non-explicit (pure asymptotic existence).
+(3)~The optimal two-state signed-displacement spectral radius is slightly larger than
+$0.5805171$, so finer grids or higher-state towers can tighten $C_2$ further in future work
+(indeed, a companion exact-rational Python certificate for the four-region cone-tower,
+\lid{behrend\us 4c\us world\us record}, achieves $C_{4c} < 2.505332615$ without yet formalizing
+the full Haar-measure transfer to \texttt{rothNumberNat} end-to-end in Lean~4).
+
+\begin{thebibliography}{9}
+
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical
+progression}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{BloomErdos142}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database,
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets},
+Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{Erdos1974}
+P.~Erd\H{o}s, \emph{Remarks on some problems in number theory},
+Math.\ Balkanica \textbf{4} (1974), 197--202.
+
+\bibitem{GreenWolf2010}
+B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction},
+in \emph{Additive Number Theory: Festschrift in Honor of the Sixtieth Birthday of Melvyn B.\
+Nathanson}, Springer, 2010, pp.~141--144.
+
+\bibitem{Hunter2025}
+Z.~Hunter, \emph{Improved lower bounds for van der Waerden numbers and $3$-AP-free sets via
+reflected torus towers}, preprint, 2025/2026.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions},
+Proc.\ 64th IEEE FOCS (2023), 933--973.
+
+\bibitem{Strijker2026}
+D.~H.~R.~Strijker, \emph{Formalized Behrend-type lower bounds for $r_3(N)$ via cone-tower
+diamonds in Lean~4} (\texttt{dhrstrijker/roth-cone-tower-diamond}), GitHub repository, 2026.
+
+\bibitem{ZachL111_2026}
+ZachL111, \emph{Signed-displacement torus tower lower bounds for $3$-AP-free sets}
+(\texttt{ZachL111/behrend-bound}), GitHub repository, 2026.
+
+\end{thebibliography}
+
+\end{document}

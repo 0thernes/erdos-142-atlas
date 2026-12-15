@@ -1,0 +1,6 @@
+# Limitations & Honest Epistemic Boundaries — `SignedTowerBehrend`
+
+1. **Erdős Problem #142 Remains Open:** This package proves improved asymptotic lower bounds for $r_3(N)$ (`rothNumberNat N`) and $3$-AP-free subsets of $(\mathbb{Z}/m\mathbb{Z})^n$ ($m \ge 3$ odd). It does not close the exponential gap between Behrend-type lower bounds and Kelley–Meka-type upper bounds, nor does it address $k \ge 4$.
+2. **Non-Explicit Threshold $N_0$:** Theorems `behrend_signed_tower_rothNumberNat`, `behrend_signed_tower_Icc_ThreeAPFree`, `behrend_signed_tower_natLog`, `behrend_signed_tower_asymptotic`, and `behrend_signed_tower_odd_modulus` prove existential asymptotic thresholds `∃ N₀, ∀ N ≥ N₀, ...`, inherited from the Green–Wolf continuous-to-discrete lattice-block transfer.
+3. **Sub-Optimality of Discretization:** The certified sub-eigenvalue `5805171 / 10000000` is strictly below the true Perron–Frobenius eigenvalue of the two-state signed-displacement operator; finer meshes or higher-state displacement towers can sharpen $C_2$ further.
+4. **Peer Review Status:** This is an independent AI-assisted research preprint and formalization artifact that has not undergone external journal peer review. All mathematical correctness claims rest strictly on reproducible Lean 4 kernel checking and independent rational replay.

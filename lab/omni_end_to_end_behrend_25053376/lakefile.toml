@@ -1,0 +1,14 @@
+name = "signed_tower_behrend"
+defaultTargets = ["SignedTowerBehrend"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "SignedTowerBehrend"
