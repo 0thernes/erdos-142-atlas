@@ -113,8 +113,8 @@ where $P = 3^{m-4} \ge 1$, $S_2 = (0, 1, 3, 4)$, and
 $M(r) = \mathrm{szekeres}(m - 4, r)$ satisfies $2M(r) + 1 \le P$.
 
 \begin{theorem}[Universal $(\mathrm{top}_2, \mathrm{bot}_2)$ Lifting Criterion]\label{thm:lift22}
-Let $j \in \{0, 1, 2, 3, 4\}$ and let $d \colon \{0,1,2,3\}^2 \to \{0, \dots, j\}$
-be a $16$-entry shift table. Set $b(q, s) = S_2(s) + d(q, s)$. Suppose:
+Fix $j \in \{0, \dots, 4\}$ and a $16$-entry shift table
+$d \colon \{0,1,2,3\}^2 \to \{0, \dots, j\}$. Set $b(q, s) = S_2(s) + d(q, s)$. Suppose:
 \begin{enumerate}
 \item For every $q$, $0 \le b(q, 0) < b(q, 1) < b(q, 2) < b(q, 3) \le 8$.
 \item Within each quarter $q$, $\{b(q, s) : s < 4\}$ is $3$-AP-free and
@@ -125,7 +125,10 @@ $s_1, s_2, s_3 < 4$.
 -9\sigma$ for all $s_1, s_2, s_3 < 4$.
 \end{enumerate}
 Then for \emph{every} $m \ge 4$, the lifted map
-$F_m^{(2,2)}(d, x) = \mathrm{szekeres}(m, x) + d(\lfloor x / 2^{m-2}\rfloor, x \bmod 4)$
+\[
+  F_m^{(2,2)}(d, x) \;=\; \mathrm{szekeres}(m, x)
+  + d\bigl(\lfloor x / 2^{m-2}\rfloor,\, x \bmod 4\bigr)
+\]
 maps $[0, 2^m)$ injectively into $[0, T_m + j)$ with a $3$-AP-free image.
 Furthermore, distinct valid tables $d_1 \neq d_2$ produce distinct subsets
 of $\NN$ at every $m \ge 4$.
@@ -154,12 +157,10 @@ $v / 9 = P \cdot S_2(q)$.
 
 At $j = 4$, four additional extremal templates arise that vary only on
 the top $3$ bits (Table~\ref{tab:top3}):
-\[
-  c_1 = (0,0,0,0,2,2,3,4),\quad
-  c_2 = (0,0,0,0,2,3,4,4),\quad
-  c_3 = (0,0,1,2,4,4,4,4),\quad
-  c_4 = (0,1,2,2,4,4,4,4).
-\]
+\begin{align*}
+  c_1 &= (0,0,0,0,2,2,3,4), & c_2 &= (0,0,0,0,2,3,4,4), \\
+  c_3 &= (0,0,1,2,4,4,4,4), & c_4 &= (0,1,2,2,4,4,4,4).
+\end{align*}
 
 \begin{theorem}[Sign-Monotone $\mathrm{top}_3$ Lifting and Separation]\label{thm:top3}
 Let $c \in \{c_1, c_2, c_3, c_4\}$. Whenever $S_3(q_1) + S_3(q_3) - 2S_3(q_2)
@@ -174,16 +175,16 @@ within its splitting quarter $q^\star$, whereas every $F_m^{(2,2)}(d)$ has
 identical mod-$9$ slices across all middle blocks $r$).
 \end{theorem}
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \caption{Stratification of all $99$ scale-invariant Post-Szekeres templates
 verified in \texttt{PostSzekeresAlgebra.lean} for every $m \ge 4$.}
 \label{tab:top3}
-\footnotesize
+\scriptsize
 \begin{tabular}{@{}cccccc@{}}
 \toprule
 Offset $j$ & New $(\mathrm{top}_2,\mathrm{bot}_2)$ & New $\mathrm{top}_3$ &
-Cumulative All-$m$ Lower Bound & Exact $\mu(4, j)$ & Exact $\mu(3, j)$ \\
+All-$m$ Lower Bound & Exact $\mu(4, j)$ & Exact $\mu(3, j)$ \\
 \midrule
 $0$ & $1$  & $0$ & $\mathbf{1}$  & $1$  & $1$ \\
 $1$ & $3$  & $0$ & $\mathbf{4}$  & $4$  & $4$ \\
@@ -197,20 +198,21 @@ $4$ & $54$ & $4$ & $\mathbf{99}$ & $99$ & $97$ \\
 \section{Lean 4 Verification Architecture and Independent Audit}
 
 The file \texttt{PostSzekeresAlgebra.lean} compiles cleanly under
-standalone zero-Mathlib Lean~4.36.0 with \texttt{-DwarningAsError=true},
-zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly standard
-axioms (\texttt{[propext, Classical.choice, Quot.sound]}). Pure-kernel
-\texttt{decide +kernel} validates all $95$ $(\mathrm{top}_2,\mathrm{bot}_2)$
-certificates across $j = 0, \dots, 4$, all $4$ $\mathrm{top}_3$
-certificates, pairwise distinctness of all $95$ tables, pairwise
-distinctness of all $99$ image sets at $m = 4$, and all four quarter-split
-witnesses for $m \ge 5$, yielding the five master theorems
-\texttt{post\_szekeres\_j0\_ge\_1} through
-\texttt{post\_szekeres\_j4\_ge\_99}. Independently, \texttt{verify.py}
-re-derives the exact AllSAT counts for $m = 2, 3, 4$, parses the tables
-from \texttt{PostSzekeresAlgebra.lean}, and explicitly instantiates and
-tests all $99$ distinct $3$-AP-free sets at $m = 4, 5, 6, 7$ (up to
-$|S| = 128$ in $[0, 1098)$).
+standalone zero-Mathlib Lean~4.36.0 with warnings treated as errors
+(zero \texttt{sorry}, zero \texttt{native\_decide}) and strictly standard
+Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}). Pure-kernel \texttt{decide +kernel} validates all
+$95$ $(\mathrm{top}_2,\mathrm{bot}_2)$ certificates for $j = 0, \dots, 4$,
+all $4$ $\mathrm{top}_3$ certificates, pairwise distinctness of all $95$
+tables, pairwise distinctness of all $99$ image sets at $m = 4$, and all
+four quarter-split witnesses for $m \ge 5$, proving the five master
+theorems (\texttt{post\_szekeres\_j0\_ge\_1}, \texttt{j1\_ge\_4},
+\texttt{j2\_ge\_14}, \texttt{j3\_ge\_41}, and
+\texttt{post\_szekeres\_j4\_ge\_99}). Independently, \texttt{verify.py}
+re-derives the exact AllSAT counts for $m = 2, 3, 4$, parses the
+template tables directly from \texttt{PostSzekeresAlgebra.lean}, and tests
+all $99$ distinct $3$-AP-free sets at $m = 4, 5, 6, 7$ (up to $|S| = 128$
+in $[0, 1098)$).
 
 \begin{remark}[Verification Boundary and AI Disclosure]
 Theorem~\ref{thm:main} proves the exact lower bounds $\mu(m, j) \ge

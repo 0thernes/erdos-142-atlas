@@ -52,7 +52,7 @@ inverses, exact nilpotency class $3$ ($[G,[G,G]] \neq 1$ and
 $[G,[G,[G,G]]] = 1$), the non-abelian order profile
 $|\{g \in \UT : g^2 = 1\}| = 28 \notin \{2^k\}$, the exact coincidence of
 left and right $4$-APs across all $288$ supports, and the $34$-element
-witness \texttt{0xff9600f03cff60f0}---is machine-checked in standalone
+witness \texttt{0xff9600f03cff60f0}, are verified in standalone
 zero-Mathlib Lean~4.36.0 (\texttt{UT4F2Exact.lean}, zero \texttt{sorry},
 ten of thirteen theorems depending on zero axioms). The matching upper
 bound $\alpha_4(\UT) \le 34$ is certified by a monolithic,
@@ -144,9 +144,9 @@ algebraically on the six Boolean coordinates), \texttt{ut4\_one\_mul},
 \texttt{ut4\_class\_ge\_3} ($[E_{01}, [E_{12}, E_{23}]] = E_{03} \neq 1$),
 and \texttt{ut4\_class\_le\_3} ($\forall w,x,y,z,\; [w,[x,[y,z]]] = 1$,
 proved structurally via the derived subgroup $G'$ and center $Z(G)$).
-\item \textbf{Non-abelian order profile:} \texttt{ut4\_involution\_count}
-($|\{g : g^2 = 1\}| = 28$) and \texttt{ut4\_involution\_not\_pow2}
-($\neg \exists k,\; 2^k = 28$).
+\item \textbf{Non-abelian order profile:}
+\texttt{ut4\_involution\_count} verifies $|\{g : g^2 = 1\}| = 28$, and
+\texttt{ut4\_involution\_not\_pow2} proves $\neg \exists k,\; 2^k = 28$.
 \item \textbf{$4$-AP structure:} \texttt{ut4\_left\_ap\_is\_right\_ap}
 ($gd^k = (gdg^{-1})^k g$), \texttt{ut4\_order4\_count} ($36$ order-$4$
 steps), \texttt{ut4\_cyclic4\_unique\_generators} (every order-$4$ cyclic

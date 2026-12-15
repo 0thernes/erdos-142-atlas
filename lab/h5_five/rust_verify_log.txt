@@ -1,0 +1,9 @@
+Init complete in 0.03s: |A9|=28375, |B10|=252600, |S|=1135, |pairs|=2759
+Running all 5 placements across 24 CPU threads...
+  Placement 9,9,9,11,16    : checked     78286625 triples, hits = 0 (2.17s)
+  Placement 9,9,9,10,17    : checked     78286625 triples, hits = 0 (1.35s)
+  Placement 9,9,9,9,18     : checked     78286625 triples, hits = 0 (1.05s)
+  Placement 9,9,10,10,16_a : checked    696923400 triples, hits = 0 (14.65s)
+  Placement 9,9,10,10,16_b : checked    696923400 triples, hits = 0 (13.90s)
+TOTAL: checked 1628706675 triples, hits = 0 (33.15s)
+PASS: Independent 24-thread Rust verifier confirmed 0 surviving 54-point blockers!

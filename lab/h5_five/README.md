@@ -27,10 +27,12 @@ The primary run checks 1,628,706,675 triples. The second implementation tests 1,
 * `Chart5.lean` proves the right-progression equivalence under the bijection.
 * `Pencil54.lean` proves the arithmetic reduction assuming the incidence and parity data.
 * `AffineRealization.lean` (added 2026-12-15, zero-Mathlib Lean 4.35.0, zero `sorry`, `[propext, Classical.choice, Quot.sound]`) closes the geometric realization bridge on `AG(3,5)` from first principles: proves planar blocker lower bound `9 ≤ size`, 3D plane-chart bijection, line-pencil sum, flag double-count (`total_planeW_eq_zero`), existence of a parallel class with a plane of size `≥ 16` (`blocker54_exists_large_plane`), `≤ 3` holes per line in every large plane (`large_plane_holes_le_three`), transversal pruning soundness (`transversal_pruning_sound`), and horizontal `AGL(2,5)` symmetry injectivity (`horizSym_injective`, strictly `[propext, Quot.sound]`).
+* `OrbitCover5Data.lean` + `OrbitCover5.lean` (added 2026-12-15, zero-Mathlib Lean 4.35.0 `-DwarningAsError=true`, zero `sorry`, zero `native_decide`, strictly `[propext, Classical.choice, Quot.sound]`, audited in `orbit_cover_axioms.txt`) **closes `F-HOL-01` completely in pure Lean kernel**: proves `every_blocker9_in_6_orbits` (exact 6 `AGL(2,5)` orbits covering all 28,375 planar 9-blockers), `every_blocker9_translates_to_S1135` (complete cover by the exact 1,135 translation-canonical blockers), and `every_pair9_in_2759_orbits` (every ordered pair `(A, B)` of 9-blockers maps under `GL(2,5) × (F_5^2)^2` into the exact 2,759 canonical pairs checked by `search.cpp` / `rust_verify.rs`).
+* `rust_verify.rs` + `rust_verify_log.txt` (added 2026-12-15): completely independent 3rd implementation in zero-dependency multi-threaded Rust (24 CPU threads) verifying all `5` placements (`1,628,706,675` triples, `hits = 0`, 33.15s) from scratch.
 * `verify.py` checks all 15,500 ordered progressions, the 775 distinct supports, the published mask and the weight table.
 * `positive.cpp` exercises the primary solver on the known 55-point complement.
 * `cross_control.cpp` compares the second search routine to brute force on 128 planted and random graphs with 63 feasible and 65 infeasible instances.
-* `search.cpp` and `cross.cpp` supply the exhaustive step. There is no LRAT certificate or end-to-end Lean proof. The result requires trusting these finite computations.
+* `search.cpp`, `cross.cpp`, and `rust_verify.rs` supply three independent exhaustive transversal verifications of the final finite leaf search (every preceding geometric, symmetry, and 2,759-pair orbit-cover step is now 100% machine-checked in Lean 4).
 
 Independent review and priority assessment remain open. This contribution was prepared for Alexander Stephen Donahue's collective Erdős #142 project with OpenAI Codex agents working on the incidence argument, searches, formal checks and manuscript.
 
@@ -45,6 +47,9 @@ lean -j1 Witness70.lean
 lean -j1 Chart5.lean
 lean -j1 -M1250 Pencil54.lean
 lean -j1 -DwarningAsError=true AffineRealization.lean
+lean -o OrbitCover5Data.olean OrbitCover5Data.lean
+LEAN_PATH=. lean -DwarningAsError=true OrbitCover5.lean
+rustc -O rust_verify.rs -o rust_verify && ./rust_verify
 g++ -O3 -std=c++17 -march=native positive.cpp -o positive
 g++ -O3 -std=c++17 -march=native search.cpp -o search
 g++ -O3 -std=c++17 -march=native cross.cpp -o cross

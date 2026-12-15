@@ -50,6 +50,10 @@ node_modules/
 # output.  The artefacts stay on disk; only the repository stops carrying them.
 .lake/
 *.olean
+*.olean.private
+*.olean.server
+*.ir
+*.ir.sig
 *.ilean
 *.ilk
 *.exe
