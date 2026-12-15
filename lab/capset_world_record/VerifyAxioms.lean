@@ -1,0 +1,41 @@
+module
+
+import FlagTable22222
+import PivotCodeS28
+import Alphabets7D
+import Sync27
+import BootstrapRecord
+
+#print axioms CapSetWorldRecord.FlagTable22222.forward_valid
+#print axioms CapSetWorldRecord.FlagTable22222.reverse_valid
+#print axioms CapSetWorldRecord.FlagTable22222.graph_valid
+#print axioms CapSetWorldRecord.FlagTable22222.eta_exact_eq
+#print axioms CapSetWorldRecord.FlagTable22222.eta_beats_prior
+
+#print axioms CapSetWorldRecord.PivotCodeS28.codewords_and_area_valid
+#print axioms CapSetWorldRecord.PivotCodeS28.all_pairs_dist_ge_4
+#print axioms CapSetWorldRecord.PivotCodeS28.B_127_exceeds_322043210
+#print axioms CapSetWorldRecord.PivotCodeS28.B_beats_prior
+
+#print axioms CapSetWorldRecord.Alphabets7D.disjoint_MM_U
+#print axioms CapSetWorldRecord.Alphabets7D.alphabet_U_ok
+#print axioms CapSetWorldRecord.Alphabets7D.alphabet_M_ok
+
+#print axioms CapSetWorldRecord.Sync27.rowTable
+#print axioms CapSetWorldRecord.Sync27.synchronization
+
+#print axioms CapSetWorldRecord.BootstrapRecord.le_ceilDiv_mul
+#print axioms CapSetWorldRecord.BootstrapRecord.div_mul_le_self
+#print axioms CapSetWorldRecord.BootstrapRecord.perron_2x2_lower_all_powers
+#print axioms CapSetWorldRecord.BootstrapRecord.round0_rates_ok
+#print axioms CapSetWorldRecord.BootstrapRecord.round1_rates_ok
+#print axioms CapSetWorldRecord.BootstrapRecord.round2_rates_ok
+#print axioms CapSetWorldRecord.BootstrapRecord.round0_matrix_ok
+#print axioms CapSetWorldRecord.BootstrapRecord.round1_matrix_ok
+#print axioms CapSetWorldRecord.BootstrapRecord.round2_matrix_ok
+#print axioms CapSetWorldRecord.BootstrapRecord.chain_continuity
+#print axioms CapSetWorldRecord.BootstrapRecord.round0_perron
+#print axioms CapSetWorldRecord.BootstrapRecord.round1_perron
+#print axioms CapSetWorldRecord.BootstrapRecord.round2_perron
+#print axioms CapSetWorldRecord.BootstrapRecord.round2_exact2d_perron
+#print axioms CapSetWorldRecord.BootstrapRecord.record_margin_vs_prior

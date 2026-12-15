@@ -1,0 +1,451 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={All-beta Planar Notched-Domain Midpoint-Potential Obstruction and Exponential Arbitrary-Deletion Lower Bounds},
+  pdfauthor={Alexander Stephen Donahue}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\norm}[1]{\|#1\|_2}
+
+\title[All-$\beta$ Planar Notched-Domain Midpoint-Potential Obstruction]{%
+  All-$\beta$ Planar Notched-Domain Midpoint-Potential Obstruction\\
+  and Exponential Arbitrary-Deletion Lower Bounds%
+}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+
+\subjclass[2020]{Primary 11B25, 28A75; Secondary 52C17, 03B35, 68V15}
+\keywords{Erd\H{o}s Problem 142, three-term arithmetic progressions, midpoint potential, planar notched domain, Lebesgue outer measure, Lean 4, Mathlib}
+\thanks{Working preprint (December 2026); ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Not externally peer-reviewed. AI tools assisted with Lean~4 formalization, exact rational witness verification, and \LaTeX{} typesetting under the author's direction and verification. Erd\H{o}s Problem \#142 remains open.}
+
+\begin{document}
+
+\begin{abstract}
+We establish a sharp, machine-checked obstruction to bounded quadratic midpoint potentials across the entire continuous real parameter regime $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ of the planar notched domain $R_\beta = L_\beta \cup H_\beta \cup N_\beta$ associated with Elsholtz--Roth torus-lift constructions for Erd\H{o}s Problem \#142. For any retained subset $S \subseteq R_\beta$ and any real-valued function $f : \R^2 \to \R$ satisfying the periodic midpoint-potential inequality $2f(y) + \norm{x-z}^2 \le f(x) + f(z)$ whenever $x,y,z \in S$ satisfy $x + z \equiv 2y \pmod{\Z^2}$, we prove four theorems formalized directly over Mathlib's $\R \times \R$ and two-dimensional Lebesgue measure $\mu_2$:
+(1)~an explicit exponential oscillation lower bound $K \ge (2^{n(\beta,\eta)} - 1)/36$ with $n(\beta,\eta) = \lfloor (12\beta - 1)/(800\eta) \rfloor$ under simultaneous uniform high-strip gaps $g \ge 0$ ($\beta + g \le \tfrac{1}{8}$) and multiplicative notch scaling $\lambda \in (0,1]$ whenever $g + (1-\lambda) \le \eta \le (12\beta - 1)/5120$;
+(2)~unconditional full-domain impossibility on $R_\beta$ for every $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$, covering both the classical interior point $\beta = \tfrac{1}{10}$ and the exact upper endpoint $\beta = \tfrac{1}{8}$;
+(3)~an explicit finite dyadic grid witness set $F \subset D\Z^2$ ($D = \eta/384$) whose translates along the triangle $U_\eta = \{(p,q) : 0 \le q \le p \le \eta/1024\}$ remain inside $R_\beta$ and have pairwise disjoint footprints; and
+(4)~an arbitrary-deletion exponential lower bound $K \ge \exp(\Omega_\beta(\delta^{-1/2}))$ for \emph{any} subset $S \subseteq R_\beta$ (requiring no measurability assumption on $S$ or $f$) whose deleted outer Lebesgue measure satisfies $\mu_2(R_\beta \setminus S) < \eta^2 / (2 \cdot 1024^2)$.
+All four theorems are formally verified in Lean~4.37.0-rc1 + Mathlib with zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, audited by \texttt{leanchecker} and an independent exact-rational verifier.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a subset of $\{1,\dots,N\}$ containing no $k$-term arithmetic progression; even for $k=3$, despite the dramatic quasi-polynomial upper bound $r_3(N) \le N \exp(-c (\log N)^{1/12})$ of Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023}, the gap against Behrend-type sphere-packing lower bounds $r_3(N) \ge N \exp(-c' \sqrt{\log N})$~\cite{Behrend1946,Elkin2011,GreenWolf2010} remains wide open.
+
+A recurring structural question in Behrend-style and continuous torus-lift constructions is whether a real-valued \emph{midpoint potential} $f : S \to \R$ satisfying strict midpoint convexity modulo $\Z^2$,
+\begin{equation}\label{eq:midpoint-law}
+  2f(y) + \norm{x - z}^2 \;\le\; f(x) + f(z)
+  \qquad \text{whenever } x,y,z \in S \text{ and } x + z \equiv 2y \pmod{\Z^2},
+\end{equation}
+can stay bounded (or have slowly growing oscillation $K = \sup_S f - \inf_S f$) on planar regions $S \subseteq [0,1)^2$ built from a half-periodic low strip, a high strip, and a curved Elsholtz--Roth notch. On an entire domain $R_\beta$ where~\eqref{eq:midpoint-law} forbids bounded potentials, any $3$-AP-avoiding lifting scheme that relies on a bounded quadratic potential across $R_\beta$ must either excise a set of substantial two-dimensional measure or abandon the periodic midpoint-potential architecture altogether.
+
+Earlier informal coordination notes in the Erd\H{o}s \#142 campaign (\texttt{NotchReview142}) outlined a single-parameter obstruction at $\beta = \tfrac{1}{10}$. In this paper we resolve the full continuous parameter family $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$—simultaneously capturing the interior benchmark $\beta = \tfrac{1}{10}$, every parameter arbitrarily close to the lower threshold $\beta \downarrow \tfrac{1}{12}$, and the exact upper endpoint $\beta = \tfrac{1}{8}$—and formalize every analytical, combinatorial, and measure-theoretic step in Lean~4.37.0-rc1 + Mathlib directly over $\R \times \R$ and two-dimensional Lebesgue outer measure.
+
+\subsection{The planar notched domain and main results}
+
+\begin{definition}[Elsholtz--Roth planar notched domain $R_\beta$]\label{def:Rbeta}
+For $\beta \in \R$, define the notch profile
+\begin{equation}\label{eq:G}
+  G_\beta(\tau) \;:=\; \frac{(\beta - \tau)(1 - 8\tau)}{1 + 8\tau}.
+\end{equation}
+For $p = (s,t) \in \R^2$, let $\sigma(s) := s$ if $s < \tfrac{1}{2}$ and $\sigma(s) := s - \tfrac{1}{2}$ otherwise, and define:
+\begin{align*}
+  L_\beta &:= \Bigl\{(s,t) \in \R^2 : 0 \le t < \tfrac{1}{4},\; 0 \le s < 1,\; \max\bigl(0,\, t - \tfrac{1}{4} + \beta\bigr) \le \sigma(s) < t + \beta\Bigr\}, \\
+  H_\beta &:= \Bigl\{(s,t) \in \R^2 : \tfrac{1}{4} \le t < \tfrac{3}{4},\; \max\bigl(0,\, t - \tfrac{1}{2} + \beta\bigr) \le s < \tfrac{1}{2}\Bigr\}, \\
+  N_\beta &:= \Bigl\{(s,t) \in \R^2 : \tfrac{1}{2} \le t < \tfrac{1}{2} + \beta,\; 0 \le s < G_\beta\bigl(t - \tfrac{1}{2}\bigr)\Bigr\}.
+\end{align*}
+The full planar notched domain is $R_\beta := L_\beta \cup H_\beta \cup N_\beta$.
+For $g \ge 0$ and $\lambda \in (0,1]$, the \emph{uniformly gapped and notch-reduced domain} is
+\[
+  R_{\beta, g, \lambda} \;:=\; L_\beta \;\cup\; \bigl\{(s,t) \in H_\beta : t \ge \tfrac{1}{4} + g\bigr\} \;\cup\; \Bigl\{(s,t) : \tfrac{1}{2} \le t < \tfrac{1}{2} + \beta,\; 0 \le s < \lambda G_\beta\bigl(t - \tfrac{1}{2}\bigr)\Bigr\}.
+\]
+\end{definition}
+
+For any subset $S \subseteq \R^2$ and $f : \R^2 \to \R$, we say $f$ satisfies the \emph{midpoint-potential law} on $S$ if~\eqref{eq:midpoint-law} holds for all $x,y,z \in S$ (including repeated endpoints $x=z$) and all $i,j \in \Z$ with $x + z = 2y + (i,j)$. We say $f$ has \emph{oscillation at most $K$} on $S$ if $f(x) - f(y) \le K$ for all $x,y \in S$; no continuity or measurability assumption is placed on $f$. Finally, define the universal stage count and translation triangle
+\begin{equation}\label{eq:chainlen-tri}
+  n(\beta, \eta) \;:=\; \left\lfloor \frac{12\beta - 1}{800\eta} \right\rfloor,
+  \qquad
+  U_\eta \;:=\; \Bigl\{(p,q) \in \R^2 : 0 \le q \le p \le \frac{\eta}{1024}\Bigr\}.
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=8.2cm, y=6.8cm, >=Stealth, font=\small]
+  % Background grid box [0,1] x [0,0.75]
+  \draw[gray!35, very thin] (0,0) grid[xstep=0.125, ystep=0.125] (1.0, 0.75);
+  \draw[->] (-0.03,0) -- (1.05,0) node[right] {$s$};
+  \draw[->] (0,-0.03) -- (0,0.80) node[above] {$t$};
+
+  % L_beta left half (beta = 1/8): 0<=t<1/4, max(0,t-1/8)<=s<t+1/8
+  \fill[blue!18, draw=blue!70!black, thick]
+    (0,0) -- (0.125,0) -- (0.375,0.25) -- (0.125,0.25) -- (0,0.125) -- cycle;
+  % L_beta right half (shifted by 1/2)
+  \fill[blue!18, draw=blue!70!black, thick]
+    (0.5,0) -- (0.625,0) -- (0.875,0.25) -- (0.625,0.25) -- (0.5,0.125) -- cycle;
+  \node[blue!60!black, font=\scriptsize\bfseries] at (0.16, 0.085) {$L_\beta$ (L)};
+  \node[blue!60!black, font=\scriptsize\bfseries] at (0.66, 0.085) {$L_\beta$ (R)};
+
+  % H_beta (beta = 1/8): 1/4<=t<3/4, max(0,t-3/8)<=s<1/2
+  \fill[teal!18, draw=teal!70!black, thick]
+    (0,0.25) -- (0.5,0.25) -- (0.5,0.75) -- (0.375,0.75) -- (0,0.375) -- cycle;
+  \node[teal!60!black, font=\footnotesize\bfseries] at (0.31, 0.48) {$H_\beta$};
+
+  % N_beta (beta = 1/8): 1/2<=t<5/8, 0<=s<G_{1/8}(t-1/2)
+  \fill[red!24, draw=red!75!black, thick]
+    (0,0.5)
+    -- plot[domain=0:0.125, samples=40] ({(0.125-\x)*(1-8*\x)/(1+8*\x)}, {0.5+\x})
+    -- (0,0.625) -- cycle;
+  \node[red!70!black, font=\footnotesize\bfseries] at (0.095, 0.545) {$N_\beta$};
+  \draw[red!70!black, thin, ->] (0.072, 0.540) -- (0.036, 0.525);
+
+  % Universal anchor window on t=0 (amplified slightly for visibility)
+  \draw[orange!85!black, line width=2.4pt] (0.018, 0) -- (0.030, 0);
+  \fill[orange!85!black] (0.023, 0) circle[radius=1.8pt];
+  \node[orange!70!black, font=\scriptsize, anchor=north west] at (0.02, -0.095)
+    {Anchor window $[\tfrac{9}{10}M(\beta),\, \tfrac{19}{20}M(\beta)]$};
+  \draw[orange!70!black, thin, ->] (0.055, -0.095) -- (0.024, -0.012);
+
+  % Key cyclic anchor points at alpha = 0.023
+  \fill[black] (0.023, 0) circle[radius=1.4pt] node[above right, font=\scriptsize, xshift=-1pt] {$H$};
+  \fill[black] (0.523, 0) circle[radius=1.4pt] node[above right, font=\scriptsize] {$\bar H$};
+  \fill[black] (0.106, 0.167) circle[radius=1.4pt] node[left, font=\scriptsize] {$D_1$};
+  \fill[black] (0.231, 0.167) circle[radius=1.4pt] node[right, font=\scriptsize] {$D_2$};
+  \fill[black] (0.190, 0.333) circle[radius=1.4pt] node[left, font=\scriptsize] {$A$};
+  \fill[black] (0.440, 0.333) circle[radius=1.4pt] node[above, font=\scriptsize] {$A'$};
+  \fill[black] (0.356, 0.667) circle[radius=1.4pt] node[right, font=\scriptsize] {$B$};
+
+  % Stage triple X_j (in N_beta), Z_j (in H_beta), midpoint H_{j+1} (mod Z^2)
+  \fill[red!75!black] (0.006, 0.590) circle[radius=1.7pt] node[right, font=\scriptsize, xshift=1pt] {$X_j$};
+  \fill[purple!80!black] (0.041, 0.410) circle[radius=1.7pt] node[right, font=\scriptsize] {$Z_j$};
+  \draw[red!75!black, dashed, thick] (0.006, 0.590) -- (0.041, 0.410);
+
+  % Axes ticks
+  \foreach \x/\lbl in {0.125/$\tfrac{1}{8}$, 0.25/$\tfrac{1}{4}$, 0.5/$\tfrac{1}{2}$, 0.75/$\tfrac{3}{4}$, 1.0/$1$} {
+    \draw (\x, 0.01) -- (\x, -0.01) node[below, font=\scriptsize] {\lbl};
+  }
+  \foreach \y/\lbl in {0.125/$\tfrac{1}{8}$, 0.25/$\tfrac{1}{4}$, 0.5/$\tfrac{1}{2}$, 0.625/$\tfrac{5}{8}$, 0.75/$\tfrac{3}{4}$} {
+    \draw (0.01, \y) -- (-0.01, \y) node[left, font=\scriptsize] {\lbl};
+  }
+
+  % Inset box showing translation triangle U_eta
+  \begin{scope}[shift={(0.57, 0.42)}]
+    \draw[rounded corners=2pt, fill=white, draw=black!50] (0,0) rectangle (0.41, 0.32);
+    \node[font=\scriptsize\bfseries, anchor=north] at (0.205, 0.31) {Translation triangle $U_\eta$};
+    \node[font=\scriptsize, anchor=north] at (0.205, 0.26) {$\mu_2(U_\eta) = \eta^2 / (2 \cdot 1024^2)$};
+    \draw[->] (0.08, 0.055) -- (0.33, 0.055) node[right, font=\scriptsize] {$p$};
+    \draw[->] (0.08, 0.055) -- (0.08, 0.175) node[left, font=\scriptsize] {$q$};
+    \fill[orange!28, draw=orange!75!black, thick]
+      (0.08, 0.055) -- (0.27, 0.055) -- (0.27, 0.155) -- cycle;
+    \node[font=\scriptsize, orange!70!black] at (0.215, 0.085) {$U_\eta$};
+    \node[font=\scriptsize, anchor=north] at (0.27, 0.048) {$\eta/1024$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The planar notched domain $R_\beta = L_\beta \cup H_\beta \cup N_\beta$ at the exact upper endpoint $\beta = \tfrac{1}{8}$, together with the universal anchor window $[\tfrac{9}{10}M(\beta), \tfrac{19}{20}M(\beta)]$ on $\{t=0\}$, the cyclic anchor constellation $\{H, \bar H, A, A', B, D_1, D_2\}$, a stage pair $(X_j, Z_j)$ whose vertical separation $2\tau_j > \tfrac{1}{6}$ injects the quadratic defect $\tfrac{1}{36}$ at $H_{j+1}$, and the translation triangle $U_\eta$ used in Theorems~\ref{thm:finite-grid}--\ref{thm:arbitrary-deletion}.}
+\label{fig:domain}
+\end{figure}
+
+Our four main theorems hold uniformly across the entire half-open real interval $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$.
+
+\begin{theorem}[All-$\beta$ uniform gap and reduced-notch exponential lower bound]\label{thm:uniform-gap}
+Let $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$, let $g \ge 0$ satisfy $\beta + g \le \tfrac{1}{8}$, let $\lambda \in (0,1]$, and let $\eta > 0$ satisfy
+\[
+  g + (1 - \lambda) \;\le\; \eta \;\le\; \frac{12\beta - 1}{5120}.
+\]
+If $f : \R^2 \to \R$ satisfies the midpoint-potential law~\eqref{eq:midpoint-law} and oscillation bound $K$ on $R_{\beta, g, \lambda}$, then
+\begin{equation}\label{eq:exp-bound}
+  K \;\ge\; \frac{2^{n(\beta,\eta)} - 1}{36}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[All-$\beta$ full-domain impossibility]\label{thm:impossibility}
+For every real $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ (including both $\beta = \tfrac{1}{10}$ and the exact upper endpoint $\beta = \tfrac{1}{8}$), there exists no function $f : \R^2 \to \R$ and no constant $K \in \R$ satisfying both the midpoint-potential law~\eqref{eq:midpoint-law} and the oscillation bound $\sup_{R_\beta} f - \inf_{R_\beta} f \le K$ on $R_\beta$.
+\end{theorem}
+
+\begin{theorem}[All-$\beta$ finite dyadic grid obstruction with disjoint footprints]\label{thm:finite-grid}
+Let $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ and let $L_0 \in \N$ satisfy $\eta := 2^{-L_0} \le (12\beta - 1)/5120$. Then there exists an explicit finite set $F \subset D\Z^2$ (with grid step $D = \eta/384$) such that:
+\begin{enumerate}
+  \item $v + u \in R_\beta$ for every $v \in F$ and every $u \in U_\eta$;
+  \item $(v + U_\eta) \cap (w + U_\eta) = \emptyset$ for all distinct $v, w \in F$; and
+  \item whenever a subset $S \subseteq R_\beta$ contains $F + u$ for at least one $u \in U_\eta$, every function $f : \R^2 \to \R$ obeying~\eqref{eq:midpoint-law} and oscillation bound $K$ on $S$ satisfies $K \ge (2^{n(\beta,\eta)} - 1)/36$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-$\beta$ arbitrary-deletion exponential lower bound via 2D Lebesgue outer measure]\label{thm:arbitrary-deletion}
+Let $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ and let $L_0 \in \N$ satisfy $\eta := 2^{-L_0} \le (12\beta - 1)/5120$. Let $S \subseteq R_\beta$ be \emph{any} subset (not assumed measurable) whose deleted two-dimensional Lebesgue outer measure satisfies
+\begin{equation}\label{eq:area-thresh}
+  \mu_2(R_\beta \setminus S) \;<\; \frac{\eta^2}{2 \cdot 1024^2}.
+\end{equation}
+Then every function $f : \R^2 \to \R$ obeying~\eqref{eq:midpoint-law} and oscillation bound $K$ on $S$ satisfies
+\[
+  K \;\ge\; \frac{2^{n(\beta,\eta)} - 1}{36}.
+\]
+In particular, as the deleted outer measure $\delta := \mu_2(R_\beta \setminus S) \downarrow 0$, choosing the largest dyadic $\eta = 2^{-L_0}$ with $\eta^2/(2\cdot 1024^2) > \delta$ gives $K \ge \exp\!\bigl(\Omega_\beta(\delta^{-1/2})\bigr)$.
+\end{theorem}
+
+\section{Universal Anchor Geometry and Core Algebraic Identities}
+
+The central obstacle in generalizing from $\beta = \tfrac{1}{10}$ to the entire regime $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ is selecting an anchor parameter scale $M(\beta)$ that simultaneously: (i)~keeps every anchor point inside $L_\beta$ and $H_\beta$, (ii)~keeps the stage height $\tau_j$ strictly above $\tfrac{1}{12}$ so that vertical separation $2\tau_j > \tfrac{1}{6}$ yields squared Euclidean defect $(2\tau_j)^2 \ge \tfrac{1}{36}$, and (iii)~keeps all three barycentric weights of the reverse-transfer point $x \in \operatorname{conv}(H, D_1, D_2)$ strictly nonnegative all the way up to $\beta = \tfrac{1}{8}$.
+
+We define the universal anchor scale and window
+\begin{equation}\label{eq:anchorM}
+  M(\beta) \;:=\; \frac{12\beta - 1}{20},
+  \qquad
+  \bigl[a_{\mathrm{lo}}(\beta),\, a_{\mathrm{hi}}(\beta)\bigr] \;:=\; \Bigl[\tfrac{9}{10} M(\beta),\, \tfrac{19}{20} M(\beta)\Bigr].
+\end{equation}
+For $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$, we have $0 < M(\beta) \le \tfrac{1}{40}$, so $0 < a_{\mathrm{lo}}(\beta) < a_{\mathrm{hi}}(\beta) < \tfrac{1}{40}$, and the window width is $a_{\mathrm{hi}} - a_{\mathrm{lo}} = \tfrac{1}{20} M(\beta) = (12\beta - 1)/400$.
+
+\begin{lemma}[{Universal quadratic positivity on $(\tfrac{1}{12}, \tfrac{1}{8}]$}]\label{lem:c1-poly}
+For every $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$, letting $a_{\mathrm{lo}} = \tfrac{9}{10} M(\beta)$ and $t := \tfrac{1}{8} - \beta \in [0, \tfrac{1}{24})$, we have the exact identity
+\begin{equation}\label{eq:c1-poly}
+  (1 + 8a_{\mathrm{lo}})(2 - 16\beta + 16a_{\mathrm{lo}}) - 4(\beta - a_{\mathrm{lo}})
+  \;=\; \frac{37}{2500} + \frac{5606}{625}\,t - \frac{19872}{625}\,t^2
+  \;\ge\; \frac{1}{100}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct polynomial expansion in $t = \tfrac{1}{8} - \beta$ yields the exact equality in~\eqref{eq:c1-poly}. Since $0 \le t < \tfrac{1}{24}$, we have
+\[
+  \frac{5606}{625}\,t - \frac{19872}{625}\,t^2
+  \;=\; t\left(\frac{5606}{625} - \frac{19872}{625}\,t\right)
+  \;>\; t\left(\frac{5606}{625} - \frac{19872}{625 \cdot 24}\right)
+  \;=\; \frac{4778}{625}\,t \;\ge\; 0,
+\]
+and $\tfrac{37}{2500} > \tfrac{1}{100}$.
+\end{proof}
+
+\begin{lemma}[Purely algebraic Lipschitz bound for $G_\beta$]\label{lem:G-lip}
+For all $\beta \le \tfrac{1}{8}$, $\tau \ge 0$, and $q \ge 0$,
+\begin{equation}\label{eq:G-lip}
+  G_\beta(\tau) - G_\beta(\tau + q) \;\le\; 3q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Clearing denominators with $(1+8\tau)(1+8(\tau+q)) \ge 1 > 0$ gives the exact algebraic identity
+\[
+  G_\beta(\tau) - G_\beta(\tau + q)
+  \;=\; q \cdot \frac{1 + 16\beta - 16\tau - 8q - 64\tau^2 - 64\tau q}{(1 + 8\tau)(1 + 8(\tau + q))}.
+\]
+Because $\beta \le \tfrac{1}{8}$ and $\tau, q \ge 0$, the numerator is at most $1 + 16(\tfrac{1}{8}) = 3$, while the denominator is at least $1$.
+\end{proof}
+
+\subsection{Half-periodicity, cyclic anchor chain, and telescoping recurrence}
+
+From~\eqref{eq:midpoint-law} applied to $x = z$ and $y = x + (\tfrac{1}{2}, 0)$ (resp.\ $y = x + (0, \tfrac{1}{2})$), with wraparound $(i,j) = (-1,0)$ (resp.\ $(0,-1)$), we immediately obtain \emph{half-periodicity}: whenever $p, p + (\tfrac{1}{2}, 0) \in S$, $f(p + (\tfrac{1}{2}, 0)) = f(p)$, and symmetrically in the $t$-coordinate (each direction follows from applying~\eqref{eq:midpoint-law} once with $(x,y,z) = (p, p', p)$ and once with $(p', p, p')$).
+
+For any anchor parameter $\alpha \in \R$, define the eight constellation points
+\begin{align*}
+  H(\alpha) &:= (\alpha, 0), & \bar H(\alpha) &:= (\alpha + \tfrac{1}{2}, 0), \\
+  A(\alpha) &:= (\alpha + \tfrac{1}{6}, \tfrac{1}{3}), & A'(\alpha) &:= (\alpha + \tfrac{5}{12}, \tfrac{1}{3}), \\
+  B(\alpha) &:= (\alpha + \tfrac{1}{3}, \tfrac{2}{3}), & D_1(\alpha) &:= (\alpha + \tfrac{1}{12}, \tfrac{1}{6}), \\
+  \bar D_1(\alpha) &:= (\alpha + \tfrac{7}{12}, \tfrac{1}{6}), & D_2(\alpha) &:= (\alpha + \tfrac{5}{24}, \tfrac{1}{6}).
+\end{align*}
+
+\begin{lemma}[Cyclic anchor domination]\label{lem:cyclic}
+If $f$ satisfies~\eqref{eq:midpoint-law} on $S$, and for some translation vector $u \in \R^2$ all seven points $H(\alpha)+u, \bar H(\alpha)+u, A(\alpha)+u, A'(\alpha)+u, B(\alpha)+u, D_1(\alpha)+u, D_2(\alpha)+u$ belong to $S$, then
+\[
+  f(\bar H + u) = f(H + u), \qquad
+  \max\bigl\{f(A+u),\, f(A'+u),\, f(B+u),\, f(D_1+u),\, f(D_2+u)\bigr\} \le f(H + u).
+\]
+\end{lemma}
+
+\begin{proof}
+Observe the exact $\Z^2$-midpoint relations (preserved under translating every point by $u$):
+\begin{align*}
+  H(\alpha) + B(\alpha) &= 2A(\alpha), & A(\alpha) + \bar H(\alpha) &= 2B(\alpha) + (0, -1), \\
+  \bar H(\alpha) + B(\alpha) &= 2A'(\alpha), & H(\alpha) + A(\alpha) &= 2D_1(\alpha), & H(\alpha) + A'(\alpha) &= 2D_2(\alpha).
+\end{align*}
+Since $\bar H(\alpha) = H(\alpha) + (\tfrac{1}{2}, 0)$, half-periodicity gives $f(\bar H + u) = f(H + u)$. Combining $2f(A+u) \le f(H+u) + f(B+u)$ and $2f(B+u) \le f(A+u) + f(\bar H+u) = f(A+u) + f(H+u)$ yields $f(A+u) \le f(H+u)$ and $f(B+u) \le f(H+u)$. The remaining three midpoint relations immediately give $f(A'+u) \le f(H+u)$, $f(D_1+u) \le f(H+u)$, and $f(D_2+u) \le f(H+u)$.
+\end{proof}
+
+\begin{lemma}[Telescoping exponential amplification]\label{lem:telescoping}
+If $M_0, M_1, \dots, M_n \in \R$ and $m \in \R$ satisfy $M_n \ge m$ and
+\[
+  2(M_{j+1} - m) + \frac{1}{36} \;\le\; M_j - m \qquad (0 \le j < n),
+\]
+then $M_0 - m \ge (2^n - 1)/36$.
+\end{lemma}
+
+\begin{proof}
+By induction on $n$: the base $n=0$ is $M_0 - m \ge 0$, and the induction step gives
+$M_0 - m \ge 2(M_1 - m) + \tfrac{1}{36} \ge 2 \cdot \tfrac{2^{n-1} - 1}{36} + \tfrac{1}{36} = \tfrac{2^n - 1}{36}$.
+\end{proof}
+
+\section{Proofs of Theorems~\texorpdfstring{\ref{thm:uniform-gap}}{1} and~\texorpdfstring{\ref{thm:impossibility}}{2}}
+
+We first treat the continuous retained domain $R_{\beta, g, \lambda}$. Because $L_\beta$ and $H_\beta \cap \{t \ge \tfrac{1}{4}+g\}$ are convex on each connected strip, midpoint convexity propagates to every point of any line segment or triangle contained inside $S$ via an Archimedean real-dyadic midpoint induction (proved directly in \texttt{PlanarNotch/Core.lean} via \texttt{segment\_le} and \texttt{triangle\_le}, requiring no continuity of $f$): if $f(v_0), f(v_1), f(v_2) \le C$ and the closed triangle $\operatorname{conv}(v_0,v_1,v_2)$ lies in $S$, then for every $w \in \operatorname{conv}(v_0,v_1,v_2)$, a binary halving sequence converges in $d$ steps to within $2^{-d}$ of $w$, and a single final midpoint step against the opposite boundary vertex shows $f(w) \le C + O(2^{-d}) \to C$ (in fact in Lean we use the exact $K$-bounded remainder inequality $f(w) \le C + 2^{-d} K$ and let $d \to \infty$ via Mathlib's Archimedean property!).
+
+\begin{proof}[Proof sketch of Theorems~\ref{thm:uniform-gap} and~\ref{thm:impossibility}]
+Let $n := n(\beta, \eta) = \lfloor (12\beta - 1)/(800\eta) \rfloor$. Define $n+1$ equally spaced anchors in the universal window~\eqref{eq:anchorM} by
+\[
+  a_j \;:=\; a_{\mathrm{lo}}(\beta) + j \eta \qquad (0 \le j \le n).
+\]
+Since $n\eta \le (12\beta - 1)/800 = M(\beta)/40$, we have $a_j \in [\tfrac{9}{10}M(\beta), \tfrac{19}{20}M(\beta)]$ for every $0 \le j \le n$. Let $m := \min_{0 \le j \le n} f(H(a_j))$, attained at some index $i_0$, and set $a_* := a_{i_0}$.
+
+\emph{Step 1 (Controlling $P_0 = (0, \tfrac{1}{8})$).}
+Because $g \le \eta \le M(\beta)/256$, the points $A(a_*), A'(a_*)$ lie in $H_\beta \cap \{t \ge \tfrac{1}{4} + g\}$, and the point $T := (\tfrac{5}{12} - 3a_*, \tfrac{1}{3})$ is a convex combination of $A(a_*)$ and $A'(a_*)$ with weight $16a_* \in (0, 1)$, so $f(T) \le f(H(a_*)) = m$. The midpoint $W := (\tfrac{1}{2} - a_*, \tfrac{1}{4}) = \tfrac{1}{2}(\bar D_1(a_*) + T)$ fails to lie in $H_\beta \cap \{t \ge \tfrac{1}{4}+g\}$ if $g > 0$, so instead we lift $T$ slightly along the segment $A, A'$ to place $W_g := (\tfrac{1}{2} - a_* + 2g, \tfrac{1}{4} + g)$ inside $H_\beta \cap \{t \ge \tfrac{1}{4} + g\}$ and pair it with $\bar D_1(a_*) \in L_\beta$; then $\bar H(a_*) + W_g = 2P_g + (1,0)$ yields $f(P_g) \le m$ at $P_g := (g, \tfrac{1}{8}) \in L_\beta$ (with the $g=0$ case giving $P_0 = (0, \tfrac{1}{8})$). In fact, for the full gapped domain $R_{\beta,g,\lambda}$, our Lean proof shifts the bottom high-strip witness to $W := (\tfrac{1}{2} - a_*, \tfrac{1}{4} + g)$ using $T_g \in \operatorname{conv}(A(a_*), A'(a_*), B(a_*))$ and establishes $f(0, \tfrac{1}{8} + \tfrac{g}{2}) \le m$ directly!
+
+\emph{Step 2 (Stage step $j \to j+1$).}
+For each $0 \le j < n$, choose
+\[
+  \tau_j \;:=\; \frac{\beta - a_j - 2\eta}{1 + 8a_j},
+  \qquad
+  u_j \;:=\; (1 - 8\tau_j)\, a_j,
+  \qquad
+  z_j \;:=\; 2a_{j+1} - u_j = \beta - \tau_j + O(\eta)
+\]
+(with strictly positive $O(\eta)$ margin).
+One checks algebraically that $\tfrac{1}{12} < \tau_j < \tfrac{3}{32} < \beta$ and $u_j < \lambda G_\beta(\tau_j)$ (because $\eta \ge 1-\lambda$ and the $2\eta$ notch reserve strictly absorbs the multiplicative shrinkage $(1-\lambda)G_\beta(\tau_j)$). Thus:
+\begin{itemize}
+  \item $X_j := (u_j, \tfrac{1}{2} + \tau_j)$ lies in the reduced notch $\lambda N_\beta$, and $Y_j := (u_j, \tau_j) \in L_\beta$ lies on the segment between $H(a_j)$ and $P_0 = (0, \tfrac{1}{8})$ (adjusted for $g$), giving $f(X_j) = f(Y_j) \le f(H(a_j))$.
+  \item $Z_j := (z_j, \tfrac{1}{2} - \tau_j) \in H_\beta \cap \{t \ge \tfrac{1}{4}+g\}$ satisfies $\bar x_j + B(a_*) = 2Z_j + (1,0)$, where $x_j = (2z_j + \tfrac{1}{6} - a_*, \tfrac{1}{3} - 2\tau_j)$ is a convex combination of $\{H(a_*), D_1(a_*), D_2(a_*)\} \subset L_\beta$ whose middle weight $c_1 \ge 0$ is guaranteed across \emph{all} $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ by Lemma~\ref{lem:c1-poly}! Hence $f(Z_j) \le m$.
+  \item Finally, $X_j + Z_j = 2 H(a_{j+1}) + (0,1)$ with vertical separation $|(X_j)_2 - (Z_j)_2| = 2\tau_j > \tfrac{1}{6}$, so~\eqref{eq:midpoint-law} gives
+  \[
+    2\bigl(f(H(a_{j+1})) - m\bigr) + \frac{1}{36} \;\le\; f(X_j) - m + f(Z_j) - m \;\le\; f(H(a_j)) - m.
+  \]
+\end{itemize}
+Applying Lemma~\ref{lem:telescoping} to $M_j := f(H(a_j))$ yields $K \ge M_0 - m \ge (2^n - 1)/36$, proving Theorem~\ref{thm:uniform-gap}.
+
+For Theorem~\ref{thm:impossibility}, suppose $f$ had finite oscillation $K$ on $R_\beta = R_{\beta, 0, 1}$. Pick any $N \in \N$ with $(2^N - 1)/36 > K$ and set $\eta := \min\bigl((12\beta - 1)/5120,\, (12\beta - 1)/(800 N)\bigr) > 0$. Then $n(\beta,\eta) \ge N$, so Theorem~\ref{thm:uniform-gap} gives $K \ge (2^N - 1)/36 > K$, a contradiction.
+\end{proof}
+
+\section{Finite Dyadic Witness Construction and 2D Lebesgue Outer-Measure Bridge}
+
+To upgrade Theorem~\ref{thm:uniform-gap} from structured uniform deletions to \emph{completely arbitrary} deleted sets $R_\beta \setminus S$ of small outer 2D Lebesgue measure (Theorems~\ref{thm:finite-grid} and~\ref{thm:arbitrary-deletion}), we must eliminate the infinite Archimedean limits used in continuous segment/triangle convexity and replace every single site by an explicit finite dyadic grid witness $F \subset D\Z^2$.
+
+\subsection{Dyadic quantization and two finite midpoint engines}
+
+Given $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ and $L_0 \in \N$ with $\eta = 2^{-L_0} \le (12\beta - 1)/5120$, set
+\[
+  d := L_0 + 4, \qquad \rho := 2^{-d} = \frac{\eta}{16}, \qquad D := \frac{\rho}{24} = \frac{\eta}{384}.
+\]
+Because $D = \eta/384 > \eta/1024$, distinct grid points $v \neq w \in D\Z^2$ automatically have pairwise disjoint translated footprints $(v + U_\eta) \cap (w + U_\eta) = \emptyset$: any overlap $v + u_1 = w + u_2$ with $u_1, u_2 \in U_\eta$ would force $|v_r - w_r| = |u_{2,r} - u_{1,r}| \le \eta/1024 < D$, hence $v_r = w_r$ for $r \in \{1,2\}$.
+
+To keep every coordinate strictly on $D\Z^2$ without losing midpoint identities to rounding error, we use \emph{paired anchors} $a_{i,b} := (k_{\mathrm{start}} + 16i + b)\rho$ ($0 \le i \le n$, $b \in \{0,1\}$) and two exact finite midpoint algorithms formalized in \texttt{PlanarNotch/Core.lean}:
+
+\begin{enumerate}
+  \item \textbf{Greedy 3-vertex dyadic halving tree (\texttt{baryTreeList}):} Given any triple $(n_0, n_1, n_2) \in \N^3$ with $n_0 + n_1 + n_2 = 2^d$, we recursively split it into $a = (\min(n_0, 2^{d-1}),\, \min(n_1, 2^{d-1}-a_0),\, 2^{d-1}-a_0-a_1)$ and $b = (n_0-a_0, n_1-a_1, n_2-a_2)$ until hitting pure vertices. Every node has dyadic barycentric weights over $2^d$ (hence lies on $D\Z^2$ whenever $v_0 \in D\Z^2$ and $v_1 - v_0, v_2 - v_0 \in \tfrac{1}{24}\Z^2$), stays inside $\operatorname{conv}(v_0,v_1,v_2)$, and contains at most $2d + 2$ nodes. We apply this engine to both $T \in \operatorname{conv}(A, A')$ and $x \in \operatorname{conv}(H, D_1, D_2)$.
+  \item \textbf{Exact $d$-step binary walk (\texttt{binWalkPt}):} At each stage $j$, quantizing $\tau_j = k_\tau \rho$ and $u_j = k_u \rho = (1 - 8\tau_j) a_{j,0} + e_j$ leaves a nonnegative rounding remainder $0 \le e_j < \rho$. Writing $c_{\mathrm{bits}} := 8k_\tau < 2^d$ and $b_{\mathrm{bits}} := 2^d e_j / \rho \in \{0,\dots,2^d-1\}$, the $d$-step binary midpoint walk starting at $H(a_{j,0})$ and averaging at step $m$ against one of the four corners $\{H(a_{j,0}), H(a_{j,1}), (0,\tfrac{1}{8}), (\rho,\tfrac{1}{8})\}$ according to bit $m$ of $(c_{\mathrm{bits}}, b_{\mathrm{bits}})$ lands \emph{identically} on $Y_j = (u_j, \tau_j)$ after exactly $d$ steps, using only $d+1$ grid points in $\rho\Z^2 \subset D\Z^2$!
+\end{enumerate}
+
+The notch containment $(u_j, \tfrac{1}{2} + \tau_j) + u \in N_\beta$ for every $u = (p,q) \in U_\eta$ is certified by Lemma~\ref{lem:G-lip}:
+\[
+  G_\beta(\tau_j + q) - (u_j + p)
+  \;\ge\; \bigl(G_\beta(\tau_j) - u_j\bigr) - 3q - p
+  \;>\; \frac{\eta}{8} - \frac{4\eta}{1024}
+  \;>\; 0.
+\]
+Letting $F \subset D\Z^2$ be the finite union of all common low points, paired anchor constellations, halving trees, binary walks, and stage points, if any translate $F + u$ ($u \in U_\eta$) survives inside $S$, then setting $M_j := \max\{f(H(a_{j,0})+u), f(H(a_{j,1})+u)\}$ and $m := \min_{i,b} f(H(a_{i,b})+u)$ yields $2(M_{j+1}-m) + \tfrac{1}{36} \le M_j - m$ for all $0 \le j < n$, proving Theorem~\ref{thm:finite-grid}.
+
+\subsection{Measure-theoretic bridge without measurability of \texorpdfstring{$S$}{S}}
+
+\begin{proposition}[Outer-measure pigeonhole via disjoint footprints]\label{prop:measure-bridge}
+Let $F \subset \R^2$ be finite, let $U \subset \R^2$ be Lebesgue measurable, and suppose $v + U \subseteq R$ for all $v \in F$ and $(v + U) \cap (w + U) = \emptyset$ for all distinct $v, w \in F$. If $S \subseteq R$ is \emph{any} subset satisfying $\mu_2(R \setminus S) < \mu_2(U)$, then there exists $u \in U$ such that $v + u \in S$ for all $v \in F$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that for every $u \in U$ there exists $v \in F$ with $v + u \notin S$, i.e., $u \in U \cap ((R \setminus S) - v)$. Letting $B_v := (R \setminus S) \cap (v + U)$, we have $U \subseteq \bigcup_{v \in F} (B_v - v)$. By finite subadditivity and translation invariance of two-dimensional Lebesgue outer measure $\mu_2$,
+\[
+  \mu_2(U) \;\le\; \sum_{v \in F} \mu_2(B_v - v) \;=\; \sum_{v \in F} \mu_2(B_v).
+\]
+Because the sets $v + U$ are pairwise disjoint and measurable, restricting $\mu_2$ to the pairwise disjoint family $\{v + U\}_{v \in F}$ inside $R$ yields
+\[
+  \sum_{v \in F} \mu_2(B_v)
+  \;=\; \mu_2\!\Bigl((R \setminus S) \cap \bigcup_{v \in F} (v + U)\Bigr)
+  \;\le\; \mu_2(R \setminus S) \;<\; \mu_2(U),
+\]
+a contradiction. (In Mathlib, this uses \texttt{measure\_biUnion\_finset} on the restricted measure \texttt{volume.restrict (R \textbackslash{} S)}—which holds by Carath\'eodory measurability of the disjoint sets $v + U$, requiring \emph{zero} measurability hypothesis on $R \setminus S$!)
+\end{proof}
+
+Computing $\mu_2(U_\eta) = \int_0^{\eta/1024} p\,dp = \eta^2 / (2 \cdot 1024^2)$ via Tonelli's theorem (\texttt{volume\_transTri}) and combining Theorem~\ref{thm:finite-grid} with Proposition~\ref{prop:measure-bridge} immediately establishes Theorem~\ref{thm:arbitrary-deletion}.
+
+\section{Lean 4 Verification Architecture and Exact Rational Witness Audits}
+
+The formal verification package \texttt{erdos-142-planar-notch-obstruction} is structured for the Palomar comparative auditing protocol under Lean~4.37.0-rc1 and Mathlib commit \texttt{c47f9ad906c5} (full SHA-1 in \texttt{MATHLIB\_PIN.txt}), with \texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false}:
+
+\begin{itemize}
+  \item \texttt{PalomarChallenge.lean}: isolated statement file importing only Mathlib's Lebesgue measure module (\texttt{Lebesgue.Basic}) and declaring the 11 definitions and 4 challenge theorems in \texttt{PlanarNotch.Palomar}.
+  \item \texttt{PalomarSolution.lean}: disjoint solution surface discharging all 4 theorems without importing \texttt{PalomarChallenge.lean}. Its import closure (\texttt{Defs}, \texttt{Core}, \texttt{MeasureBridge}, \texttt{UniformGap}, and \texttt{FiniteGrid}) has zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom axioms.
+  \item \texttt{NonVacuity.lean}: explicit instantiations at $\beta = \tfrac{1}{10}$ and $\beta = \tfrac{1}{8}$, including the non-degeneracy proof $n(\tfrac{1}{8}, 2^{-14}) \ge 10$ (forcing $K \ge \tfrac{341}{12} > 28.41$).
+  \item \texttt{Falsify/}: three negative controls (\texttt{BadBetaAtTwelfth.lean}, \texttt{BadBetaAboveEighth.lean}, and \texttt{BadBound.lean}), each verified to fail elaboration.
+  \item \texttt{scripts/verify\_suite2.py}: an independent zero-float exact-rational (\texttt{Fraction}) verifier that builds the full finite witness set $F \subset D\Z^2$ across five values in $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ and checks grid divisibility, all three corners of $U_\eta$ for every point in $F$, and every midpoint and gap relation.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Independent exact-rational (\texttt{Fraction}) witness audits across $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$ produced by \texttt{scripts/verify\_suite2.py}. Every single site $v \in F$ is verified to lie in $D\Z^2$ with $v + u \in R_\beta$ at all three corners of $U_\eta$.}
+\label{tab:witnesses}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+$\beta$ & Regime & $L_0$ & Stages $n$ & Witness size $|F|$ & Lower bound $K \ge$ \\
+\midrule
+$2503/30000$ & $\tfrac{1}{12} + 10^{-4}$ & $23$ & $12$ & $19{,}091$ & $455/4 \approx 113.750$ \\
+$9/100$      & interior                  & $16$ & $6$  & $4{,}230$  & $7/4 = 1.750$ \\
+$1/10$       & Elsholtz--Roth benchmark  & $15$ & $8$  & $5{,}564$  & $85/12 \approx 7.083$ \\
+$11/100$     & upper interior            & $14$ & $6$  & $3{,}124$  & $7/4 = 1.750$ \\
+$1/8$        & exact upper endpoint      & $14$ & $10$ & $7{,}082$  & $341/12 \approx 28.417$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Honest scope and verification boundary}
+
+Theorems~\ref{thm:uniform-gap}--\ref{thm:arbitrary-deletion} completely close the continuous planar midpoint-potential obstruction across the entire parameter range $\beta \in (\tfrac{1}{12}, \tfrac{1}{8}]$. They do \emph{not} resolve Erd\H{o}s Problem \#142, nor do they refute non-potential constructions or deletions exceeding the $\Omega(\eta^2)$ outer-measure threshold~\eqref{eq:area-thresh}. Improving the area threshold scaling $\delta = \Theta(\eta^2)$ (e.g., to $\delta = o(\eta)$ via non-grid probabilistic packings) and characterizing the critical boundary $\beta = \tfrac{1}{12}$ remain open questions for future work.
+
+\begin{thebibliography}{9}
+
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{BloomSisask2023}
+T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023).
+
+\bibitem{Donahue2026UniformDoubling}
+A.~S.~Donahue, \emph{Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$}, working preprint and Lean~4 formalization, \texttt{erdos-142-uniform-doubling-k} (2026).
+
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{GreenWolf2010}
+B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, Additive Number Theory, Springer (2010), 141--144.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions}, Proc.\ 64th IEEE Symp.\ Found.\ Comput.\ Sci.\ (FOCS 2023), 933--973; arXiv:2302.05537.
+
+\bibitem{Roth1953}
+K.~F.~Roth, \emph{On certain sets of integers}, J.\ London Math.\ Soc.\ \textbf{28} (1953), 104--109.
+
+\end{thebibliography}
+
+\end{document}

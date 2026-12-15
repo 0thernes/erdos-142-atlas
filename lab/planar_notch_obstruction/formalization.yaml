@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: "v0.4"
+release_version: "1.0.0"
+
+project:
+  name: "All-beta Planar Notched-Domain Midpoint-Potential Obstruction and Exponential Arbitrary-Deletion Lower Bounds"
+  description: >-
+    Lean 4.37.0-rc1 + Mathlib formalization over R x R and 2D Lebesgue measure (MeasureTheory.volume)
+    proving four theorems on the continuous planar notched domain R_beta = L_beta U H_beta U N_beta
+    across the ENTIRE continuous real parameter regime beta in (1/12, 1/8], including both the
+    Elsholtz-Roth interior parameter beta = 1/10 and the exact upper endpoint beta = 1/8.
+    Establishes: (1) an explicit exponential oscillation lower bound K >= (2^n - 1)/36 under
+    uniform high-strip gaps g and multiplicative notch scaling lambda; (2) full-domain
+    impossibility of any bounded midpoint potential on R_beta for every beta in (1/12, 1/8];
+    (3) an explicit finite dyadic grid witness set F in D Z^2 whose U_eta translates lie in R_beta
+    and are pairwise disjoint; and (4) an arbitrary-deletion exponential lower bound via 2D
+    Lebesgue outer measure requiring ZERO measurability assumptions on the retained set S or
+    potential f. Structured as an isolated PalomarChallenge.lean statement file paired with a
+    disjoint PalomarSolution.lean discharging all four theorems with zero sorry, zero admit,
+    zero native_decide, and zero custom axioms, auditing strictly within
+    [propext, Classical.choice, Quot.sound].
+  authors:
+    - name: "Alexander Stephen Donahue"
+      orcid: "0009-0006-8168-9648"
+      github: "0thernes"
+  responsible_maintainers:
+    - name: "Alexander Stephen Donahue"
+      orcid: "0009-0006-8168-9648"
+      github: "0thernes"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.CA"
+    - "math.NT"
+    - "cs.LO"
+  msc2020:
+    - "11B25"
+    - "28A75"
+    - "52C17"
+    - "03B35"
+    - "68V15"
+
+sources:
+  - title: "All-beta Planar Notched-Domain Midpoint-Potential Obstruction and Exponential Arbitrary-Deletion Lower Bounds"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "paper/Donahue_2026_planar_notch_obstruction.pdf"
+    type: "preprint"
+    location: "Theorems 1-4 (original work; not peer reviewed)"
+    relationship: "formalizes"
+    author_endorsement: "self"
+
+status:
+  scope: >-
+    Complete Lean 4.37.0-rc1 + Mathlib (pinned commit c47f9ad906c5ec32a953f99911b446cd26dcc123,
+    autoImplicit = false, relaxedAutoImplicit = false) verification of all four PalomarChallenge
+    theorems in PalomarSolution.lean without importing PalomarChallenge.lean, plus concrete
+    non-vacuity witnesses at beta = 1/10 and beta = 1/8 in NonVacuity.lean, three negative
+    falsification controls in Falsify/, and an independent exact-rational Fraction verifier.
+    Does not claim a resolution of Erdos Problem #142, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PlanarNotch.Palomar.all_beta_uniform_gap_exponential"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PlanarNotch.Palomar.all_beta_full_domain_impossibility"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PlanarNotch.Palomar.all_beta_finite_grid_obstruction"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PlanarNotch.Palomar.all_beta_arbitrary_measurable_deletion_exponential"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    None on the four theorems stated. The planar domain R_beta = L_beta U H_beta U N_beta,
+    Elsholtz-Roth notch profile G_beta(tau) = (beta - tau)(1 - 8*tau)/(1 + 8*tau), midpoint-
+    potential law (1) modulo Z^2, oscillation bound OscBounded, and 2D Lebesgue outer measure
+    MeasureTheory.volume on R x R are defined directly in Mathlib without discretization shortcuts
+    or hidden measurability hypotheses on S or f.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: "Alexander Stephen Donahue directed problem formulation, all-beta generalization across (1/12, 1/8], universal anchor window and quadratic positivity design, statement fidelity audit, and verification criteria."
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: "Lean 4.37.0-rc1 + Mathlib c47f9ad906c5ec32a953f99911b446cd26dcc123 (autoImplicit = false), leanchecker, exact rational Python verifier."
+      prompting_notes: "Assisted with Lean 4 + Mathlib formalization, exact rational witness verification, and manuscript typesetting under human supervision."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Not externally peer-reviewed. All four compared Solution proofs discharge the PalomarChallenge
+    statements with zero sorry, zero admit, zero native_decide, and zero custom axioms, verified
+    by leanchecker and independent exact rational arithmetic checks.

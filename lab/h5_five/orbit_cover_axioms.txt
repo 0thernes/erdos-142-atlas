@@ -1,0 +1,6 @@
+'OrbitCover5.kernel_row0_cover' depends on axioms: [propext]
+'OrbitCover5.kernel_gl_to_S' does not depend on any axioms
+'OrbitCover5.kernel_pair_cover' does not depend on any axioms
+'OrbitCover5.every_blocker9_in_6_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCover5.every_blocker9_translates_to_S1135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCover5.every_pair9_in_2759_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]

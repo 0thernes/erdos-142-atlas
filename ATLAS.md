@@ -1,5 +1,11 @@
 # ERDŐS #142 — THE JOINT FIXED POINT
 
+**All-$k$ uniform interval doubling & Cantor packing (`v0.27.0`) · proof-checked.** Six Palomar-isolated zero-Mathlib Lean 4.35.0 theorems (`lab/uniform_doubling_k/PalomarSolution.lean`, `leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`) establish exact integer binary-tree Cantor packing matching the universal doubling ceiling $2 - 1/\lceil k/2\rceil$ to the exact leading constant $2/k$ as $k \to \infty$, plus seven sharp all-$N$ dual-certified rational doubling bounds strictly surpassing $3/2$ for $k \ge 6, 7, 8, 9, 10, 12, 16$. [Paper](lab/uniform_doubling_k/paper/Donahue_2026_all_k_uniform_doubling.pdf) · [README](lab/uniform_doubling_k/README.md).
+
+**All-$\beta$ planar notched-domain midpoint-potential obstruction (`v0.27.0`) · proof-checked.** Four Palomar-isolated Lean 4.37.0-rc1 + Mathlib theorems directly over $\mathbb{R} \times \mathbb{R}$ and 2D Lebesgue outer measure (`lab/planar_notch_obstruction/PalomarSolution.lean`, `leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`) prove full-domain impossibility, uniform-gap exponential blow-up, explicit finite dyadic grid witnesses, and the arbitrary-deletion exponential lower bound $K \ge \exp(\Omega_\beta(\delta^{-1/2}))$ across the entire continuous real interval $\beta \in (1/12, 1/8]$ (including both $\beta = 1/10$ and $\beta = 1/8$) with zero measurability assumption on $S$ or $f$. [Paper](lab/planar_notch_obstruction/paper/Donahue_2026_planar_notch_obstruction.pdf) · [README](lab/planar_notch_obstruction/README.md).
+
+**Forensic TCB closure & vault triage (`v0.27.0`).** Eliminated `bv_decide` from `lab/torus7/Grid.lean` via a pure-kernel GMP proof; closed all five AG(3,5)/$H_5$ affine lemmas in `lab/h5_five/AffineRealization.lean`; pinned and replayed `lab/remark67`; scrubbed four unpublished Zenodo 404 draft IDs (`25120419`, `25120443`, `25120511`, `25120734`); and rescued verified vault works `lab/endpoint_saturation_k45/`, `lab/joint_frontier_v3/`, and `lab/erdos142_sa_suite/` ([triage ledger](docs/UNMERGED_VAULT_TRIAGE.md)). Erdős #142 remains open; all preprints are unrefereed.
+
 **Sharp density variation · proof-checked.** As $k\to\infty$, the worst relative loss at doubling over all interval lengths is asymptotic to $1/k$. [The revised paper](lab/scale_limits/GrowthII.pdf) and [Lean proof](lab/scale_limits/Sharp.lean) cover the prime number theorem input, real suprema and limits. The fixed-$k$ formula in Erdős #142 remains open. [Replay and dependencies](lab/scale_limits/README.md) · [Audit of items 8–28](lab/scale_growth/ROADMAP_08_28.md).
 ### Atlas v2: three renormalization flows, the defect exponent, and the 2026 correction
 
@@ -196,7 +202,7 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 
 ### Reducible sets on the two-dimensional torus
 
-[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a pure-kernel Lean 4.35.0 proof (`[propext, Classical.choice, Quot.sound]`, zero `bv_decide`). Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 
 [Elsholtz and Roth, §7](https://arxiv.org/pdf/2611.40206v1#page=26) ask for the greatest possible area and give an upper bound of $2/5$. A translate of the 21-torsion grid has nine fibres indexed by the affine plane of order three. If a fibre has 19 points, the other eight form four pairs of total size at most 36 each. Without a full fibre the total is at most 162. Averaging the resulting bound over all translates gives the stated area estimate.
 

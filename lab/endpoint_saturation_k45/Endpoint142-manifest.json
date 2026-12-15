@@ -1,0 +1,153 @@
+{
+  "title": "Small maximal progression-free sets on intervals of every length",
+  "status": "Unrefereed working paper and checked source package",
+  "version": "0.2.0",
+  "date": "2026-12-11",
+  "authors": [
+    {
+      "name": "Alexander Stephen Donahue",
+      "affiliation": "Independent Researcher, Spokane, Washington",
+      "orcid": "https://orcid.org/0009-0006-8168-9648"
+    }
+  ],
+  "subjects": [
+    "11B25",
+    "05D05",
+    "11B75"
+  ],
+  "source": "https://github.com/0thernes/erdos-142-atlas/tree/ab59e43cc38cdfc2b77c0c1dcc4d87bd945ab9bd",
+  "licenses": {
+    "lean": "Apache-2.0",
+    "javascript": "MIT OR Apache-2.0",
+    "manuscript": "No public license assigned to paper or audit. CC BY 4.0 is an unconfirmed option.",
+    "python": "MIT OR Apache-2.0"
+  },
+  "scope": "Minimum cardinality of a maximal progression-free subset. No solution of the asymptotic maximum problem is claimed.",
+  "publications": {
+    "doi": null,
+    "zenodo_record": null,
+    "openAIRE": null,
+    "palomar_registration": null,
+    "bitcoin_timestamp": null,
+    "archive_receipt": null
+  },
+  "verification": {
+    "lean": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, -DwarningAsError=true. Six existence results depend on propext, Classical.choice and Quot.sound only. Integer power comparisons have no axiom dependencies.",
+    "latex": "Tectonic 0.17.0, five pages. The conversion from the integer certificates to real powers is given in the paper.",
+    "finite": "Python 3.9.13 and Node.js 25.8.2. Both earlier project scripts and both companion scripts passed. Every Lean certificate was compared with its printed mask and all signed steps were rechecked.",
+    "generatorTests": [
+      20,
+      1980
+    ],
+    "topCases": [
+      12,
+      176
+    ],
+    "maskCases": 47,
+    "intervalSamples": 37,
+    "failedCases": 0,
+    "primaryTheorems": [
+      "Endpoint142.band",
+      "Endpoint142.fourPrefactor",
+      "Endpoint142.fivePrefactor",
+      "Endpoint142.fourPowers",
+      "Endpoint142.fivePowers",
+      "Endpoint142.comparisons"
+    ]
+  },
+  "encoding": "Text files are UTF-8 with LF line endings. PDF is binary. Digests cover original bytes.",
+  "identifiers": "Intrinsic IDs per https://www.swhid.org/specification/v1.2/5.Core_identifiers/ . No ingestion or trusted timestamp is implied. The directory consists of exactly the files below with mode 100644. This manifest is excluded.",
+  "directory_swhid": "swh:1:dir:f701ee89d781acaa9ab8a9b5297b0899720d2125",
+  "files": [
+    {
+      "filename": "CITATION.cff",
+      "bytes": 874,
+      "sha256": "3873c2dfbf9710389050455b3e4814b11a326c76fb857ba18f63df6f706f6f2c",
+      "swhid": "swh:1:cnt:3387ee8e26ec837e9a38d6b53c02c1e37921332b"
+    },
+    {
+      "filename": "Endpoint142.lean",
+      "bytes": 43137,
+      "sha256": "b316b0b3e03a23374f9a7a4d8ea551d498f5e4da3427c47af583d1ddd2cdb5cc",
+      "swhid": "swh:1:cnt:171523fe63aa8b95d305aefccb13e994382ef04c"
+    },
+    {
+      "filename": "Endpoint142.pdf",
+      "bytes": 100720,
+      "sha256": "c3d3d854a88f69621276d0f84555bc7e1d60e1eedfb142d5fcc6c00eb86ff39b",
+      "swhid": "swh:1:cnt:828518c5f8b2c04a353f40fd02a23368f7414e7a"
+    },
+    {
+      "filename": "Endpoint142.tex",
+      "bytes": 16700,
+      "sha256": "f0f7393ed9376af40973ad0cc176b3cd4fae2289d424dd737185a889772dc184",
+      "swhid": "swh:1:cnt:0be680e9302703e17f694045122e9e26dcc611a1"
+    },
+    {
+      "filename": "EndpointCheck.mjs",
+      "bytes": 4432,
+      "sha256": "6b8f72872a777261fac856543ca08fb965d8b2d798f03e68e207962d803a1455",
+      "swhid": "swh:1:cnt:c48896d5fb0fec30bfa24a806f79223b84302f4c"
+    },
+    {
+      "filename": "LICENSE-Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "swhid": "swh:1:cnt:d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "filename": "LICENSE-MIT.txt",
+      "bytes": 1082,
+      "sha256": "a4e95b1de41063aac0f56e4f691b2f4d3103c59f0fd9d5f93de0b0e0add57261",
+      "swhid": "swh:1:cnt:1d3d0aaaf31d86f7323ec59ba3e7ebd6dced58f9"
+    },
+    {
+      "filename": "README.md",
+      "bytes": 3156,
+      "sha256": "f6fdb75bd2e4d5a062e6340a85ecb5bc869637937e548e10ec4f6132ffd96cda",
+      "swhid": "swh:1:cnt:d6ca625a47e7281bb4504f8d52c6b84e865420d4"
+    },
+    {
+      "filename": "Replay.txt",
+      "bytes": 3622,
+      "sha256": "5568f0cb995bfb46d783b71531cbef9591bb1af8f49912c6240daf8c1a5b5150",
+      "swhid": "swh:1:cnt:e3c727087d2a078c3e43b0cb8c6c9bb488d21fba"
+    },
+    {
+      "filename": "Research-Audit.md",
+      "bytes": 22366,
+      "sha256": "ffeea5db7e936e543b825fa96e79c960e9d3e54eb784fbc4e7bfe8f949bf8a45",
+      "swhid": "swh:1:cnt:0c3145965e4490f7f692db089530e7177bb22f8b"
+    },
+    {
+      "filename": "Review142.mjs",
+      "bytes": 5179,
+      "sha256": "d82c398df339fee2a4d3ad110b08e97d29ec1b07d561c869f678195c1316860d",
+      "swhid": "swh:1:cnt:ec29f60e2ec5cb6a4c0e42a7c096ec38100045f5"
+    },
+    {
+      "filename": "lean-toolchain",
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "swhid": "swh:1:cnt:a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "filename": "verify.py",
+      "bytes": 5565,
+      "sha256": "6a33ff984d4b79ba255acd64e3f521760865a9422ab046fbc61e31ec6578338c",
+      "swhid": "swh:1:cnt:2dd9402c47b02671cb8800f879a667399813fdbc"
+    },
+    {
+      "filename": "verify_endpoint_lift.js",
+      "bytes": 3149,
+      "sha256": "aee2af895603376a2257f9af5b795a0317387ee2274b0194892cccec9e0b9a73",
+      "swhid": "swh:1:cnt:26e33660a1d3638dede54dd9cbea647abbc61e22"
+    },
+    {
+      "filename": "verify_three_halves.js",
+      "bytes": 4503,
+      "sha256": "3b6db35d8fcc280a8225669c18a32a0631afb99774a3d59449ff8ce633c04a71",
+      "swhid": "swh:1:cnt:083c7f28187fad0f4e7db3793e41912e8920cff4"
+    }
+  ]
+}

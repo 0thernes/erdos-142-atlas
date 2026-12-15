@@ -1,0 +1,28 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "PlanarNotch.Palomar.all_beta_uniform_gap_exponential",
+    "PlanarNotch.Palomar.all_beta_full_domain_impossibility",
+    "PlanarNotch.Palomar.all_beta_finite_grid_obstruction",
+    "PlanarNotch.Palomar.all_beta_arbitrary_measurable_deletion_exponential"
+  ],
+  "definition_names": [
+    "PlanarNotch.Palomar.Pt",
+    "PlanarNotch.Palomar.G",
+    "PlanarNotch.Palomar.inL",
+    "PlanarNotch.Palomar.inH",
+    "PlanarNotch.Palomar.inN",
+    "PlanarNotch.Palomar.R",
+    "PlanarNotch.Palomar.MidpointLaw",
+    "PlanarNotch.Palomar.OscBounded",
+    "PlanarNotch.Palomar.UniformRetained",
+    "PlanarNotch.Palomar.TransTri",
+    "PlanarNotch.Palomar.chainLen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

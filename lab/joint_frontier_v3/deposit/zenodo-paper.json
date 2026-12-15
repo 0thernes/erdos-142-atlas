@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Sharp uniform coefficients for progression saturation and weighted adjacent gaps",
+    "creators": [
+      {
+        "name": "Donahue, Alexander Stephen",
+        "affiliation": "Independent Researcher, Spokane, Washington",
+        "orcid": "0009-0006-8168-9648"
+      }
+    ],
+    "description": "For lengths 4, 6, 10 and 12 we give constructions of small inclusion-maximal progression-free sets on every interval, with sharp uniform coefficients at the stated exponents. We study weighted comparisons of adjacent lengths under an explicit endpoint hypothesis. Two bounded computations investigate the neighborhood of a 43-site example. The asymptotic formula for the maximum size in Erdős problem 142 remains unresolved. Unrefereed AI-assisted working paper. Manuscript metadata only.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "additive combinatorics",
+      "arithmetic progressions",
+      "saturation",
+      "Lean 4",
+      "11B25",
+      "11B75",
+      "05D05",
+      "68V15"
+    ]
+  }
+}

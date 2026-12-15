@@ -1,0 +1,22 @@
+import OrderedField
+import NotchGeometry
+import NotchBlowup
+
+#print axioms PlanarNotchBlowup.notch_curve_lip
+#print axioms PlanarNotchBlowup.tauNum_bracket
+#print axioms PlanarNotchBlowup.tauNum_range
+#print axioms PlanarNotchBlowup.four_tau_sq_gt_inv36
+#print axioms PlanarNotchBlowup.uNum_bracket
+#print axioms PlanarNotchBlowup.notch_margin_gt_23_100
+#print axioms PlanarNotchBlowup.grid_footprints_disjoint
+#print axioms PlanarNotchBlowup.binary_interp_reconstructs_Yi
+#print axioms PlanarNotchBlowup.half_period_eq
+#print axioms PlanarNotchBlowup.cyclic_comparisons_le
+#print axioms PlanarNotchBlowup.dyadic_tree_le
+#print axioms PlanarNotchBlowup.binary_chain_le
+#print axioms PlanarNotchBlowup.stage_strict_drop
+#print axioms PlanarNotchBlowup.exp_recurrence_bound
+#print axioms PlanarNotchBlowup.planar_notch_exponential_blowup
+#print axioms PlanarNotchBlowup.uniform_family_exponential_blowup
+#print axioms PlanarNotchBlowup.strict_half_period_upper
+#print axioms PlanarNotchBlowup.strict_non_repeated_exponential_blowup

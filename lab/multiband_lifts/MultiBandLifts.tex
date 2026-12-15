@@ -1,0 +1,203 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Multi-band constant-weight prefix lifts for progression-free sets},
+  pdfauthor={Alexander Stephen Donahue}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{R}/\mathbb{Z}}
+\newcommand{\lgTwo}{\log_2}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\dd}{\Delta}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+
+\title[Multi-Band Prefix Lifts for Progression-Free Sets]{Multi-Band Constant-Weight Prefix Lifts for\\$k$-Term Progression-Free Sets ($k = 5, 6, 7, 8$):\\Breaking the $3/5$ Two-Interval Barrier}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\date{14 December 2026}
+\subjclass[2020]{Primary 11B25; Secondary 11B75, 05D05.}
+\keywords{Erd\H{o}s problem 142, arithmetic progressions, Behrend--Rankin construction, constant-weight prefix lift, Lean 4 formalization}
+
+\begin{document}
+\begin{abstract}
+Prior constant-weight prefix lifts for five-term progression-free sets achieved a sharp two-interval density ceiling of $3/5$, giving the binary leading coefficient $C_5 = 6(\lgTwo(5/3))^{1/3} = 5.4195969\ldots$ in the lower bound $r_5(N) \gg N L^{-O(1)} 2^{-C_5 L^{1/3}}$ ($L = \lgTwo N$). We break this $3/5$ barrier by splitting the lower half-circle into two gapped bands and replacing the symmetric binary obstruction with an asymmetric two-label Farkas functional. The three half-open bands $[3/14, 13/28) \cup [10/21, 1/2) \cup [9/14, 41/42)$ have exact Lebesgue measure $17/28 = 51/84 > 3/5$, lowering the leading constant for $r_5(N)$ and $r_6(N)$ to
+\[
+  C_5 = 6\bigl(\lgTwo(28/17)\bigr)^{1/3} = 5.377416999\ldots,
+\]
+a net reduction of $0.04218$. For seven- and eight-term progressions, two bands $[1/12, 19/48) \cup [1/2, 5/6)$ of exact measure $31/48 = 0.6458333\ldots$ yield a single-weight lift for $k=7$ and an unconditional carry-free lift (zero weight factor) for $k=8$, improving the binary coefficient to
+\[
+  C_7 = C_8 = 6\bigl(\lgTwo(48/31)\bigr)^{1/3} = 5.145655645\ldots.
+\]
+All three exact finite interval-extremum inequalities are formally machine-checked from scratch in zero-Mathlib Lean~4.35.0 using only standard Lean foundations, and corroborated by an independent exact-rational Python oracle. The asymptotic equivalent sought in Erd\H{o}s Problem~142 remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $r_k(N)$ denote the maximum cardinality of a subset of $[0, N) \cap \Z$ containing no nonconstant $k$-term arithmetic progression. Writing $L = \lgTwo N$, Rankin's iteration~\cite{rankin} and O'Bryant's refinement~\cite{ob} establish lower bounds of the form
+\[
+  r_k(N) \;\ge\; c_k\, N\, L^{-\alpha_k}\, 2^{-C_k L^{1/m}}, \qquad m = \lceil \lgTwo k \rceil.
+\]
+For $k \in \{5, 6, 7, 8\}$ one has $m = 3$, and O'Bryant's explicit leading binary constant is $n 2^{(n-1)/2} = 6$. Recent digit-lift constructions in the Erd\H{o}s~142 Atlas lowered this constant for $k=5$ first to $6(\lgTwo(12/7))^{1/3} \approx 5.517446$ (pure carry-free P11 lift~\cite{p11}) and then to $6(\lgTwo(5/3))^{1/3} \approx 5.4195969$ via a two-interval constant-weight prefix lift~\cite{fiveterms}, which further proved that $3/5$ is the exact supremum among all single-interval-per-half-circle lifts.
+
+In this note we demonstrate that two simultaneous structural relaxations strictly surpass the $3/5$ ceiling:
+\begin{enumerate}
+  \item \textbf{Multi-band half-circle splitting:} Partitioning $[0, 1/2)$ into two gapped intervals and fixing both prefix band counts $(w_0, w_1)$ adds only a polynomial factor $(d+1)^2$ in dimension $d$, incurring zero asymptotic exponent penalty.
+  \item \textbf{Asymmetric Farkas obstructions:} Replacing the symmetric second-difference test $p(x_0) + p(x_4) - 2 p(x_2) \ge 0$ with a general zero-column-sum integer matrix $C \in \Z^{k \times M}$ allows non-symmetric linear functionals that strictly separate every non-lifting modular $k$-AP from all lifting tuples.
+\end{enumerate}
+
+\begin{theorem}[Asymptotic bounds for $k = 5, 6, 7, 8$]\label{thm:asymp}
+Put $L = \lgTwo N$. There exist absolute constants $c_5, c_7, c_8 > 0$ such that for all sufficiently large $N$:
+\begin{align}
+  r_6(N) \ge r_5(N) &\;\ge\; c_5\, N\, L^{-1}\, 2^{-C_5 L^{1/3}}, & C_5 &= 6\bigl(\lgTwo(28/17)\bigr)^{1/3} = 5.3774169993\ldots, \label{eq:r5}\\
+  r_7(N) &\;\ge\; c_7\, N\, L^{-2/3}\, 2^{-C_7 L^{1/3}}, & C_7 &= 6\bigl(\lgTwo(48/31)\bigr)^{1/3} = 5.1456556458\ldots, \label{eq:r7}\\
+  r_8(N) &\;\ge\; c_8\, N\, L^{-1/3}\, 2^{-C_8 L^{1/3}}, & C_8 &= 6\bigl(\lgTwo(48/31)\bigr)^{1/3} = 5.1456556458\ldots. \label{eq:r8}
+\end{align}
+\end{theorem}
+
+\begin{table}[h]
+\centering\small
+\caption{Comparison of explicit binary leading constants $C_k$ for $k \in \{5,6,7,8\}$ ($m = 3$).}
+\label{tab:compare}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Construction & $k$ & Density $\rho_{\mathrm{out}}$ & Weight & Binary $C_k$ \\
+\midrule
+Rankin / O'Bryant~\cite{rankin,ob} & $5,6,7,8$ & $1/2$ & $1$ & $6.0000000$ \\
+P11 carry-free lift~\cite{p11} & $5$ & $7/12 = 0.583333$ & $1$ & $5.5174463$ \\
+Two-band constant-weight~\cite{fiveterms} & $5$ & $3/5 = 0.600000$ & $d+1$ & $5.4195969$ \\
+\textbf{Three-band asymmetric (new)} & $\mathbf{5, 6}$ & $\mathbf{17/28 = 0.607143}$ & $(d+1)^2$ & $\mathbf{5.3774170}$ \\
+\textbf{Two-band constant-weight (new)} & $\mathbf{7}$ & $\mathbf{31/48 = 0.645833}$ & $d+1$ & $\mathbf{5.1456556}$ \\
+\textbf{Two-band carry-free (new)} & $\mathbf{8}$ & $\mathbf{31/48 = 0.645833}$ & $\mathbf{1}$ & $\mathbf{5.1456556}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Finite Interval-Extremum Bounds}
+All asymptotic inequalities in Theorem~\ref{thm:asymp} follow from the three exact finite cardinality bounds below, each of which is formally proved in Lean~4 (\code{MultibandBound.lean}) with zero external axioms or numerical hypotheses.
+
+\begin{theorem}[Finite bounds for $r_5, r_7, r_8$]\label{thm:finite}
+Let $s \ge 1$, $m \ge 2$, and $d, t \ge 0$ be integers.
+\begin{enumerate}
+  \item For every $N \ge (84s + 1)^d$,
+  \begin{equation}\label{eq:fin5}
+    (51s - 3)^d \left\lceil\frac{m}{4}\right\rceil^t
+    \;\le\; (d+1)^2 (t m^2 + 1)\bigl(d(84s+1)^2 + m^t + 1\bigr)\, r_5(N).
+  \end{equation}
+  \item For every $N \ge (48s + 1)^d$,
+  \begin{equation}\label{eq:fin7}
+    (31s - 2)^d \left\lceil\frac{m}{4}\right\rceil^t
+    \;\le\; (d+1) (t m^2 + 1)\bigl(d(48s+1)^2 + m^t + 1\bigr)\, r_7(N).
+  \end{equation}
+  \item For every $N \ge (48s + 1)^d$,
+  \begin{equation}\label{eq:fin8}
+    (31s - 2)^d \left\lceil\frac{m}{4}\right\rceil^t
+    \;\le\; (t m^2 + 1)\bigl(d(48s+1)^2 + m^t + 1\bigr)\, r_8(N).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Three-Band Asymmetric Farkas Obstruction for $k = 5$}
+Represent $\T$ by $[0,1)$ and define three disjoint half-open bands of total measure $21/84 + 2/84 + 28/84 = 51/84 = 17/28$:
+\[
+  B_0 = \Bigl[\frac{18}{84}, \frac{39}{84}\Bigr), \qquad
+  B_1 = \Bigl[\frac{40}{84}, \frac{42}{84}\Bigr), \qquad
+  B_2 = \Bigl[\frac{54}{84}, \frac{82}{84}\Bigr), \qquad
+  X_3 = B_0 \cup B_1 \cup B_2.
+\]
+Note that $B_0, B_1 \subset [0, 1/2)$ and $B_2 \subset [1/2, 1)$, so the doubling map $y(x) = 2x \bmod 1$ equals $2x$ on $B_0 \cup B_1$ and $2x - 1$ on $B_2$. Write $I_0 = \mathbf{1}_{B_0}$ and $I_1 = \mathbf{1}_{B_1}$, and define the asymmetric two-label excess functional
+\begin{equation}\label{eq:farkas5}
+  F(x_0, x_1, x_2, x_3, x_4)
+  \;=\; \bigl(I_0(x_2) - I_0(x_0)\bigr)
+      + \bigl(I_1(x_0) + 2 I_1(x_1) - 7 I_1(x_2) + 2 I_1(x_3) + 2 I_1(x_4)\bigr).
+\end{equation}
+Crucially, the coefficient sums for $I_0$ and $I_1$ both vanish: $(-1) + 1 = 0$ and $1 + 2 - 7 + 2 + 2 = 0$.
+
+\begin{lemma}[Three-band local lift]\label{lem:local5}
+Let $q > 0$ be an integer and let $x_0, \ldots, x_4 \in [0, q)$ satisfy $x_i / q \in X_3$ and $q \mid x_i - 2 x_{i+1} + x_{i+2}$ for $i = 0, 1, 2$. Then
+\[
+  F(x_0/q, \ldots, x_4/q) \;\ge\; 0,
+\]
+and equality $F(x_0/q, \ldots, x_4/q) = 0$ implies that $((2 x_i) \bmod q)_{i=0}^4$ is an ordinary five-term arithmetic progression over $\Z$.
+\end{lemma}
+
+\begin{proof}
+Since $x_i / q \in [18/84, 82/84) \subset (0, 1)$, each second difference $x_i - 2 x_{i+1} + x_{i+2}$ lies in $(-2q, 2q)$ and is divisible by $q$, hence belongs to $\{-q, 0, q\}$. Splitting each $x_i$ into the three bands $B_0, B_1, B_2$ yields $3^5 = 243$ linear feasibility systems over $\Z$, solved exhaustively in \code{MultiBandFive.localLift}. On the circle, exactly $28$ band-and-winding rows are realizable: $14$ lift linearly with $F = 0$, and all $14$ non-lifting rows satisfy $F \ge 1$. The key mechanism is the narrow gap $[39/84, 40/84)$ isolating $B_1 = [40/84, 42/84)$: any progression placing its midpoint $x_2 \in B_1$ with $x_0, x_1 \in B_2$ and $x_3, x_4 \in B_0$ fails the midpoint inequality $x_4 - x_2 = 2(x_2 - x_1)$ by exact margin, ruling out every negative-$F$ configuration.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}\,(1)]
+Take odd base $q = 84s + 1$. Inside $[0, q)$, the digit ranges
+\[
+  \mathcal{D}_3 = \{18s+1, \ldots, 39s-1\} \cup \{40s+1, \ldots, 42s-1\} \cup \{54s+1, \ldots, 82s-1\}
+\]
+contain $(21s-1) + (2s-1) + (28s-1) = 51s - 3$ complete cells, and every integer $x \in [0, q^d)$ with base-$q$ digits in $\mathcal{D}_3$ satisfies $(x \bmod q^{j+1}) / q^{j+1} \in X_3$ for all $0 \le j < d$ regardless of lower digits (\code{symbolPrefix}). Fixing both prefix counts $W_0(x) = \sum_{j=0}^{d-1} I_0((x \bmod q^{j+1})/q^{j+1}) \in \{0,\ldots,d\}$ and $W_1(x) = \sum_{j=0}^{d-1} I_1((x \bmod q^{j+1})/q^{j+1}) \in \{0,\ldots,d\}$ forces the sum of $F$ across all $d$ scales to vanish on any 5-AP of common $(W_0, W_1)$. By Lemma~\ref{lem:local5}, every prefix excess vanishes, so $R_{j+1}(x_i) = (2 x_i) \bmod q^{j+1}$ is linear in $i$ at every scale $j$. Subtracting consecutive scales peels out digitwise 5-APs on $V_j(x_i) = \lfloor 2x_i / q^j \rfloor \bmod q$, and oddness of $q$ guarantees injectivity of $x \mapsto V(x)$. Coupling $\mathcal{A}$ with the inner quadratic-progression-free family $\mathcal{U}$ of size $\lceil m/4 \rceil^t$ (colours $(W_0, W_1, \E(u), \E(V(x)) - Y(u) + m^t)$) yields~\eqref{eq:fin5}.
+\end{proof}
+
+\section{Two-Band Lifts at Density $31/48$ for $k = 7$ and $k = 8$}
+Define two half-open bands on $\T$ of total measure $15/48 + 16/48 = 31/48$:
+\[
+  U_0 = \Bigl[\frac{4}{48}, \frac{19}{48}\Bigr), \qquad
+  U_1 = \Bigl[\frac{24}{48}, \frac{40}{48}\Bigr), \qquad
+  X_{78} = U_0 \cup U_1, \qquad
+  p(x) = \mathbf{1}_{U_1}(x).
+\]
+
+\begin{lemma}[Local lifts for $k = 7$ and $k = 8$]\label{lem:local78}
+Let $q > 0$ be an integer and let $x_0, \ldots, x_{k-1} \in [0, q)$ satisfy $x_i / q \in X_{78}$ and $q \mid x_i - 2 x_{i+1} + x_{i+2}$ for $0 \le i \le k-3$.
+\begin{enumerate}
+  \item If $k = 7$, then $p(x_1/q) + p(x_5/q) \le 2 p(x_3/q)$, with equality forcing $((2 x_i) \bmod q)_{i=0}^6$ to be an ordinary 7-AP over $\Z$.
+  \item If $k = 8$, then $((2 x_i) \bmod q)_{i=0}^7$ is unconditionally an ordinary 8-AP over $\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $s = (x_1 - x_0) \bmod q \in [0, q)$, so every step satisfies $x_{i+1} \in \{x_i + s, x_i + s - q\}$. Partitioning $48s$ into four regimes settles both claims transparently:
+\begin{itemize}
+  \item \emph{Alternating middle ($16q \le 48s \le 32q$):} Because both bands have width at most $16/48 = 1/3$, no two consecutive terms lie in the same band; the labels strictly alternate ($0101010\ldots$ or $1010101\ldots$), lifting linearly with $p(x_1) + p(x_5) = 2 p(x_3)$.
+  \item \emph{Forbidden window ($12q \le 48s < 16q$, and symmetrically $32q < 48s \le 36q$):} Exhaustive linear feasibility over seven terms proves no $7$-term progression fits in $X_{78}$ (\code{no7\_in\_12\_16}).
+  \item \emph{Wrap-free small step ($0 \le 48s < 12q$, and symmetrically $36q < 48s < 48q$):} Since $40/48 + 12/48 - 1 = 4/48$, no wrap $U_1 \to U_0$ is possible, so $x_0 \le x_1 \le \cdots \le x_{k-1}$ is monotone. Crossing the gap $[19/48, 24/48)$ requires $48s > 5q$, allowing at most $3$ terms in $U_0$ ($3 \cdot 5 = 15$) and at most $4$ terms in $U_1$ ($4 \cdot 5 = 20 > 16$). Thus for $k=7$ the sole non-constant monotone pattern is $0001111$ (and its reversal $1111000$), both having $p(x_1) + p(x_5) = 1 < 2 = 2 p(x_3)$; for $k=8$, $3 + 4 = 7 < 8$ eliminates crossing completely, leaving only constant-band linear lifts!
+\end{itemize}
+\end{proof}
+
+Applying odd base $q = 48s + 1$ with $31s - 2$ complete digits $\{4s+1,\ldots,19s-1\} \cup \{24s+1,\ldots,40s-1\}$, fixing one prefix weight $W$ for $k=7$ and zero weights for $k=8$, and passing the first five doubled digits of any lifted $7$-AP or $8$-AP to the inner quadratic energy elimination (\code{quadElim}) proves~\eqref{eq:fin7} and~\eqref{eq:fin8}.
+
+\section{Asymptotic Optimization}
+\begin{proof}[Proof of Theorem~\ref{thm:asymp}]
+For a base of the form $q = A s + 1$ with $B s - r$ valid digits ($\rho = B / A \in \{17/28, 31/48\}$) and weight factor $(d+1)^\beta$ ($\beta \in \{2, 1, 0\}$), put $a = \lgTwo(1/\rho)$ and choose $d$ nearest to $d_* = 2 a^{-2/3} L^{1/3}$. Take $s = \lfloor (N^{1/d} - 1) / A \rfloor$, so $q = A s + 1 \le N^{1/d}$ and $q^d / N = 1 - o(1)$, while $(1 - r/(B s))^d = 1 - O(d / N^{1/d}) = 1 - o(1)$. Setting $M = d q^2$, $H = \lgTwo M$, $t$ nearest to $\sqrt{H}$, and $m = \lfloor M^{1/t} \rfloor$ gives
+\[
+  \frac{r_k(N)}{N} \;\gg\; \frac{2^{-a d - 2t - 2 \lgTwo m}}{(d+1)^\beta (t+1)}
+  \;\gg\; L^{-(\beta + 1)/3}\, 2^{-6 a^{1/3} L^{1/3}},
+\]
+matching~\eqref{eq:r5}--\eqref{eq:r8} exactly (with $C_5 = 6(\lgTwo(28/17))^{1/3} = 5.3774169993\ldots$ and $C_7 = C_8 = 6(\lgTwo(48/31))^{1/3} = 5.1456556458\ldots$).
+\end{proof}
+
+\section{Formal Verification in Lean 4 and Independent Oracle}
+The complete finite development resides in \code{lab/multiband\_lifts/} and compiles cleanly under Lean~4.35.0 with zero Mathlib dependencies, zero \code{sorry}, zero \code{admit}, and zero custom axioms:
+\begin{itemize}\sloppy
+  \item \code{ThreeBandFive.lean}: proves \code{localLift}, \code{prefixAP}, \code{digitAP}, \code{injective}, and \code{symbolPrefix} for $X_3$ ($q = 84s+1$, $51s-3$ digits).
+  \item \code{TwoBandSevenEight.lean}: proves \code{localLift7}, \code{localLift8}, \code{digitAP7\_five}, \code{digitAP8\_five}, and \code{symbolPrefix} for $X_{78}$ ($q = 48s+1$, $31s-2$ digits).
+  \item \code{MultibandBound.lean}: proves the three finite extremum bounds \code{three\_band\_five\_bound}, \code{two\_band\_seven\_bound}, and \code{two\_band\_eight\_bound}; \code{\#print axioms} confirms strictly \code{[propext, Classical.choice, Quot.sound]}.
+  \item \code{check\_multiband.py}: independent Python exact-\code{Fraction} oracle verifying all circle rows and checking $39{,}176$ base-$85$ constant-histogram $5$-APs, $2{,}244$ base-$49$ constant-weight $7$-APs, and $2{,}520$ unconditional base-$49$ $8$-APs.
+\end{itemize}
+The asymptotic optimization in Section~5 is a paper argument outside the Lean kernel statement.
+
+\paragraph{Honest Disclosure.}
+This preprint was developed with AI research agents assisting in exact linear-programming discovery, Lean~4 formalization, independent oracle verification, and typesetting. It has not undergone external peer review. The asymptotic order of $r_k(N)$ in Erd\H{o}s Problem~142 remains open.
+
+\begin{thebibliography}{9}
+\bibitem{rankin} R.~A. Rankin, Sets of integers containing not more than a given number of terms in arithmetical progression, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{65} (1961), 332--344.
+\bibitem{ob} K.~O'Bryant, Sets of integers that do not contain long arithmetic progressions, \emph{Electron. J. Combin.} \textbf{18} (2011), P59, \href{https://arxiv.org/abs/0811.3057v3}{arXiv:0811.3057v3}.
+\bibitem{p11} A.~S. Donahue, Digit lifts for long progression-free sets, Erd\H{o}s~142 Atlas (\code{lab/p11\_staircase}), 11 December 2026.
+\bibitem{fiveterms} A.~S. Donahue, A constant-weight construction for five-term progression-free sets, Erd\H{o}s~142 Atlas (\code{lab/scale\_stability/FiveTerms.tex}), 12 December 2026.
+\bibitem{erdos} T.~F. Bloom, ed., \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\end{thebibliography}
+\end{document}

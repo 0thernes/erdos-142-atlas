@@ -1,0 +1,238 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title[Exact Infinite Post-Szekeres Perturbation Algebra for $1, 4, 14, 41, 99$]{%
+An Exact Infinite All-$m$ Perturbation Algebra Explaining the
+Post-Szekeres Multiplicity Sequence $1, 4, 14, 41, 99$}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{Primary 11B25; Secondary 05D10, 11B75, 68V20}
+\keywords{Erd\H{o}s Problem \#142, 3-term arithmetic progressions,
+Szekeres set, extremal multiplicity, base-3 carry avoidance,
+Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+At the Szekeres threshold $T_m = (3^m + 1)/2$, the binary-digit base-$3$
+Szekeres set $S_m = \{\sum_{i=0}^{m-1} b_i 3^i : b_i \in \{0,1\}\} \subset
+[0, T_m)$ is the unique $3$-term arithmetic progression-free subset of
+cardinality $2^m$ for small $m$. Immediately past the threshold on
+$[0, T_m + j)$ ($j = 0, 1, 2, 3, 4$), exhaustive AllSAT enumeration at
+$m = 4$ ($T_4 = 41$, $|S| = 16$) reveals the exact extremal multiplicity
+sequence $1, 4, 14, 41, 99$ (compared to $1, 4, 14, 43, 97$ at $m = 3$
+and $1, 4, 10, 25, 53$ at $m = 2$). We uncover the complete, scale-free
+algebraic mechanism behind all $99$ optimal sets and prove unconditionally
+for \emph{every} $m \ge 4$ that there exist at least $1, 4, 14, 41, 99$
+pairwise distinct $3$-AP-free subsets of $[0, T_m + j)$ of cardinality
+$2^m$. Specifically, $95$ of the $99$ templates are governed by a
+universal $(\mathrm{top}_2, \mathrm{bot}_2)$ base-$9$ zero-carry lifting
+criterion ($1, 4, 14, 41, 95$ across $j = 0, \dots, 4$), while the
+remaining $4$ templates at $j = 4$ obey a sign-monotone
+piecewise-constant $\mathrm{top}_3$ lifting law. All theorems---including
+full $3$-AP-freeness, injectivity, and pairwise set distinctness across
+all $m \ge 4$---are formally verified in standalone zero-Mathlib
+Lean~4.36.0 (\texttt{PostSzekeresAlgebra.lean}, zero \texttt{sorry},
+strictly standard axioms).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Theorem}
+
+For every integer $m \ge 1$, the Szekeres threshold is
+$T_m = (3^m + 1)/2$ and the Szekeres set
+$S_m = \{\mathrm{szekeres}(m, x) : 0 \le x < 2^m\} \subset [0, T_m)$
+consists of the $2^m$ integers whose base-$3$ expansions use only the
+digits $\{0, 1\}$. Let $\mu(m, j)$ denote the number of distinct
+$3$-term arithmetic progression-free ($3$-AP-free) subsets of
+$[0, T_m + j) = \{0, 1, \dots, T_m + j - 1\}$ having cardinality $2^m$.
+Exhaustive SAT enumeration (using CaDiCaL) yields the exact values
+\begin{align*}
+  \mu(2, j)_{j=0}^4 &= (1,\; 4,\; 10,\; 25,\; 53), \\
+  \mu(3, j)_{j=0}^4 &= (1,\; 4,\; 14,\; 43,\; 97), \\
+  \mu(4, j)_{j=0}^4 &= (1,\; 4,\; 14,\; 41,\; 99).
+\end{align*}
+The stabilized sequence $1, 4, 14, 41, 99$ at $m = 4$ was highlighted as
+an open structural anomaly in the Erd\H{o}s~\#142 frontier playbook
+(\texttt{E142-G-1633}). In this work we resolve the exact algebraic
+structure of all $99$ optimal sets and prove that the entire sequence
+lifts without loss to \emph{every} $m \ge 4$.
+
+\begin{theorem}[Infinite All-$m$ Post-Szekeres Multiplicity Bound]\label{thm:main}
+For every integer $m \ge 4$, the number $\mu(m, j)$ of pairwise distinct
+$3$-AP-free subsets of $[0, T_m + j)$ of cardinality $2^m$ satisfies
+\[
+  \mu(m, 0) \ge 1, \qquad
+  \mu(m, 1) \ge 4, \qquad
+  \mu(m, 2) \ge 14, \qquad
+  \mu(m, 3) \ge 41, \qquad
+  \mu(m, 4) \ge 99.
+\]
+Moreover, every witness set is explicitly constructed in closed form as
+either a $(\mathrm{top}_2, \mathrm{bot}_2)$ base-$9$ shift perturbation
+($95$ templates, stratified as $1, 4, 14, 41, 95$ for $j = 0, \dots, 4$)
+or a pure $\mathrm{top}_3$ piecewise-constant shift perturbation
+($4$ templates at $j = 4$).
+\end{theorem}
+
+\section{Universal Multi-Scale Carry-Avoidance Lifting Laws}
+
+The key structural tool is the exact multi-scale digit split of the
+Szekeres map (\texttt{szekeres\_split}): for all $a, b, x \in \NN$,
+\[
+  \mathrm{szekeres}(a + b, x) \;=\; \mathrm{szekeres}(b, x \bmod 2^b)
+  + 3^b\,\mathrm{szekeres}(a, \lfloor x / 2^b \rfloor).
+\]
+For $m \ge 4$, writing $x = q \cdot 2^{m-2} + 4r + s$ with
+$q \in \{0,1,2,3\}$ (top $2$ bits), $0 \le r < 2^{m-4}$ (middle $m-4$
+bits), and $s \in \{0,1,2,3\}$ (bottom $2$ bits) yields
+\begin{equation}\label{eq:triple}
+  \mathrm{szekeres}(m, x) \;=\; 9 P \cdot S_2(q) + 9 M(r) + S_2(s),
+\end{equation}
+where $P = 3^{m-4} \ge 1$, $S_2 = (0, 1, 3, 4)$, and
+$M(r) = \mathrm{szekeres}(m - 4, r)$ satisfies $2M(r) + 1 \le P$.
+
+\begin{theorem}[Universal $(\mathrm{top}_2, \mathrm{bot}_2)$ Lifting Criterion]\label{thm:lift22}
+Let $j \in \{0, 1, 2, 3, 4\}$ and let $d \colon \{0,1,2,3\}^2 \to \{0, \dots, j\}$
+be a $16$-entry shift table. Set $b(q, s) = S_2(s) + d(q, s)$. Suppose:
+\begin{enumerate}
+\item For every $q$, $0 \le b(q, 0) < b(q, 1) < b(q, 2) < b(q, 3) \le 8$.
+\item Within each quarter $q$, $\{b(q, s) : s < 4\}$ is $3$-AP-free and
+satisfies $b(q, s_1) + b(q, s_3) - 2b(q, s_2) \notin \{-9, +9\}$ for all
+$s_1, s_2, s_3 < 4$.
+\item Across quarters, whenever $S_2(q_1) + S_2(q_3) - 2S_2(q_2) = \sigma
+\in \{-1, +1\}$, we have $b(q_1, s_1) + b(q_3, s_3) - 2b(q_2, s_2) \neq
+-9\sigma$ for all $s_1, s_2, s_3 < 4$.
+\end{enumerate}
+Then for \emph{every} $m \ge 4$, the lifted map
+$F_m^{(2,2)}(d, x) = \mathrm{szekeres}(m, x) + d(\lfloor x / 2^{m-2}\rfloor, x \bmod 4)$
+maps $[0, 2^m)$ injectively into $[0, T_m + j)$ with a $3$-AP-free image.
+Furthermore, distinct valid tables $d_1 \neq d_2$ produce distinct subsets
+of $\NN$ at every $m \ge 4$.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Suppose $F_m^{(2,2)}(d, x_1) + F_m^{(2,2)}(d, x_3) = 2 F_m^{(2,2)}(d, x_2)$.
+By~\eqref{eq:triple},
+\[
+  9P(A_1 + A_3 - 2A_2) + 9(M_1 + M_3 - 2M_2) + (b_1 + b_3 - 2b_2) \;=\; 0,
+\]
+with $A_i = S_2(q_i)$, $|M_1 + M_3 - 2M_2| \le P - 1$, and
+$|b_1 + b_3 - 2b_2| \le 16$. If $|A_1 + A_3 - 2A_2| \ge 2$, then
+$18P \le 9(P - 1) + 16 = 9P + 7$, contradicting $P \ge 1$. If
+$A_1 + A_3 - 2A_2 = \sigma \in \{\pm 1\}$, then the extreme bound
+$9(P-1) + 16$ forces $M_1 + M_3 - 2M_2 = -\sigma(P - 1)$ uniquely (the
+next value leaves a gap of $9P - 9(P-2) = 18 > 16$), hence
+$b_1 + b_3 - 2b_2 = -9\sigma$, contradicting~(3). Thus $A_1 + A_3 = 2A_2$,
+forcing $q_1 = q_2 = q_3 = q$. Then $|b_1 + b_3 - 2b_2| \le 16$ permits
+only $M_1 + M_3 - 2M_2 \in \{-1, 0, +1\}$; values $\pm 1$ contradict~(2),
+so $M_1 + M_3 = 2M_2$ ($r_1 = r_2 = r_3$) and $b_1 + b_3 = 2b_2$
+($s_1 = s_2 = s_3$). Distinctness follows because every $b(q, s) \le 8$
+is uniquely recovered modulo $9$ on the $r = 0$ slice
+$v / 9 = P \cdot S_2(q)$.
+\end{proof}
+
+At $j = 4$, four additional extremal templates arise that vary only on
+the top $3$ bits (Table~\ref{tab:top3}):
+\[
+  c_1 = (0,0,0,0,2,2,3,4),\quad
+  c_2 = (0,0,0,0,2,3,4,4),\quad
+  c_3 = (0,0,1,2,4,4,4,4),\quad
+  c_4 = (0,1,2,2,4,4,4,4).
+\]
+
+\begin{theorem}[Sign-Monotone $\mathrm{top}_3$ Lifting and Separation]\label{thm:top3}
+Let $c \in \{c_1, c_2, c_3, c_4\}$. Whenever $S_3(q_1) + S_3(q_3) - 2S_3(q_2)
+= \sigma \in \{-1, +1\}$, $c$ satisfies $\sigma(c(q_1) + c(q_3) - 2c(q_2)) \ge 0$.
+Consequently, for every $m \ge 4$, the map
+$F_m^{(3)}(c, x) = \mathrm{szekeres}(m, x) + c(\lfloor x / 2^{m-3}\rfloor)$
+maps $[0, 2^m)$ injectively into $[0, T_m + 4)$ with a $3$-AP-free image.
+Moreover, for every $m \ge 4$, the four images are pairwise distinct and
+disjoint from all $95$ images of Theorem~\ref{thm:lift22} (for $m \ge 5$,
+every $F_m^{(3)}(c_i)$ exhibits two distinct minimum residues modulo $9$
+within its splitting quarter $q^\star$, whereas every $F_m^{(2,2)}(d)$ has
+identical mod-$9$ slices across all middle blocks $r$).
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Stratification of all $99$ scale-invariant Post-Szekeres templates
+verified in \texttt{PostSzekeresAlgebra.lean} for every $m \ge 4$.}
+\label{tab:top3}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Offset $j$ & New $(\mathrm{top}_2,\mathrm{bot}_2)$ & New $\mathrm{top}_3$ &
+Cumulative All-$m$ Lower Bound & Exact $\mu(4, j)$ & Exact $\mu(3, j)$ \\
+\midrule
+$0$ & $1$  & $0$ & $\mathbf{1}$  & $1$  & $1$ \\
+$1$ & $3$  & $0$ & $\mathbf{4}$  & $4$  & $4$ \\
+$2$ & $10$ & $0$ & $\mathbf{14}$ & $14$ & $14$ \\
+$3$ & $27$ & $0$ & $\mathbf{41}$ & $41$ & $43$ \\
+$4$ & $54$ & $4$ & $\mathbf{99}$ & $99$ & $97$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4 Verification Architecture and Independent Audit}
+
+The file \texttt{PostSzekeresAlgebra.lean} compiles cleanly under
+standalone zero-Mathlib Lean~4.36.0 with \texttt{-DwarningAsError=true},
+zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly standard
+axioms (\texttt{[propext, Classical.choice, Quot.sound]}). Pure-kernel
+\texttt{decide +kernel} validates all $95$ $(\mathrm{top}_2,\mathrm{bot}_2)$
+certificates across $j = 0, \dots, 4$, all $4$ $\mathrm{top}_3$
+certificates, pairwise distinctness of all $95$ tables, pairwise
+distinctness of all $99$ image sets at $m = 4$, and all four quarter-split
+witnesses for $m \ge 5$, yielding the five master theorems
+\texttt{post\_szekeres\_j0\_ge\_1} through
+\texttt{post\_szekeres\_j4\_ge\_99}. Independently, \texttt{verify.py}
+re-derives the exact AllSAT counts for $m = 2, 3, 4$, parses the tables
+from \texttt{PostSzekeresAlgebra.lean}, and explicitly instantiates and
+tests all $99$ distinct $3$-AP-free sets at $m = 4, 5, 6, 7$ (up to
+$|S| = 128$ in $[0, 1098)$).
+
+\begin{remark}[Verification Boundary and AI Disclosure]
+Theorem~\ref{thm:main} proves the exact lower bounds $\mu(m, j) \ge
+1, 4, 14, 41, 99$ unconditionally for all $m \ge 4$; equality
+$\mu(4, j) = 1, 4, 14, 41, 99$ is verified by exhaustive CaDiCaL AllSAT
+in \texttt{verify.py}, while whether $\mu(m, j)$ stabilizes identically
+to $(1, 4, 14, 41, 99)$ for all $m \ge 5$ remains an appealing open
+structural conjecture (note that for $j = 1, 2$ the lower bounds $4$ and
+$14$ already match $\mu(3, j)$ and $\mu(4, j)$). This research was
+conducted by Alexander Stephen Donahue with autonomous AI formalization
+and computational assistance; all proofs were independently verified by
+the Lean~4 kernel and exact Python tests.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Szekeres1936}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On some sequences of integers},
+J.\ London Math.\ Soc.\ \textbf{11} (1936), 261--264.
+
+\bibitem{Atlas2026}
+A.~S.~Donahue, \emph{Erd\H{o}s Problem \#142 Atlas and Formal Verification
+Repository}, \url{https://github.com/0thernes/erdos-142-atlas}, 2026.
+\end{thebibliography}
+
+\end{document}

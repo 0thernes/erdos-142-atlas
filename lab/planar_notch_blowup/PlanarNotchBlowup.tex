@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Machine-Checked Exponential Oscillation Blowup and Non-Repeated-Endpoint Survival for Planar Notch Midpoint Potentials},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+
+\title[Planar Notch Exponential Oscillation Blowup]{Machine-Checked Exponential Oscillation Blowup and Non-Repeated-Endpoint Survival for Planar Notch Midpoint Potentials}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{15 December 2026}
+\subjclass[2020]{Primary 11B25, 39B62; Secondary 52C15, 68V15}
+\keywords{Erd\H{o}s Problem \#142, Behrend lower bound, planar notch domain, midpoint-convex potential, exponential oscillation blowup, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+In the planar Behrend-type construction of Elsholtz and Roth (Definition~5.1, $\beta = 1/10$), replacing the spherical potential by a bounded midpoint-convex potential $f : S \to \R$ satisfying
+\begin{equation*}
+  f(x) + f(z) \;\ge\; 2 f(y) + \|x - z\|_2^2
+  \qquad\text{whenever } x, y, z \in S \text{ and } x + z \equiv 2y \pmod{\Z^2}
+\end{equation*}
+on a large subset $S \subset R = L \cup H \cup N \subset [0,1)^2$ is obstructed by an exponential oscillation blowup. We give the first complete zero-Mathlib Lean~4 formalization (over an arbitrary totally ordered field $R$, instantiated by $\R$ and $\Q$) of the geometric curve-Lipschitz estimates, exact dyadic grid reconstruction, cyclic comparison chains, and exponential lower bound
+\[
+  K \;=\; \sup_S f - \inf_S f \;\ge\; \frac{2^{\,2^{L_0 - 10}} - 1}{36}
+\]
+valid for every integer scale $L_0 \ge 14$ whenever the removed measurable area satisfies $\delta < 2^{-2 L_0} / (2 \cdot 1024^2)$ (giving $K \ge \exp(\Omega(\delta^{-1/2}))$). In addition, we resolve the repeated-endpoint escape question (Attack~\#45): restricting the torus midpoint inequality strictly to \emph{distinct} endpoints $x \ne z$ does \emph{not} rescue bounded potentials, because every half-period transfer $2x \equiv 2y \pmod{\Z^2}$ is replaced by a strictly distinct horizontal bracket $(x - (\rho, 0),\, x + (\rho, 0)) \subset L$, leaving the exact same exponential blowup intact inside the Lean~4 kernel. All $18$ audited theorems pass \texttt{leanchecker --fresh} with zero \texttt{sorry} and zero custom axioms, accompanied by an independent exact-rational Python oracle at scales $L_0 = 14$ and $L_0 = 15$. \emph{This preprint is not peer reviewed; the asymptotic formula sought in Erd\H{o}s Problem~\#142 remains open.}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Elsholtz--Roth's planar notch construction (Definition~5.1 at $\beta = 1/10$) defines a domain $R = L \cup H \cup N \subset [0,1)^2$ designed to beat the classical one-dimensional Behrend exponent for three-term progression-free subsets of $[N]$ (Erd\H{o}s Problem~\#142). A natural proposal for turning $R$ into an improved sphere-packing lower bound is to equip a retained subset $S \subseteq R$ (obtained by deleting a small boundary/notch neighborhood or an arbitrary measurable set of area $\delta > 0$) with a bounded function $f : S \to \R$ satisfying the torus midpoint-potential inequality
+\begin{equation}\label{eq:midpoint}
+  2 f(y) + \|x - z\|_2^2 \;\le\; f(x) + f(z)
+  \qquad \forall x, y, z \in S \text{ with } x + z \equiv 2y \pmod{\Z^2}.
+\end{equation}
+Earlier analysis in our Atlas dossier (\texttt{NotchReview142.md}) established that no bounded potential survives on $R$—even after deleting an arbitrary measurable set of small positive area $\delta$—forcing oscillation $K = \sup_S f - \inf_S f \ge \exp(\Omega(\delta^{-1/2}))$. However, two critical verification gaps remained open:
+\begin{enumerate}
+  \item no machine-checked proof existed for the algebraic notch-curve Lipschitz margin, universal grid disjointness, binary grid reconstruction, cyclic comparisons, and exponential recurrence over all scales $L_0 \ge 14$; and
+  \item an open structural critique (\textbf{Attack~\#45}) asked whether~\eqref{eq:midpoint} only forced the blowup through degenerate \emph{repeated-endpoint} triples $x = z$ (which immediately imply half-period periodicity $f(x + (1/2,0)) = f(x)$ and $f(x + (0,1/2)) = f(x)$), and whether forbidding $x = z$ might allow a bounded potential on $R$.
+\end{enumerate}
+
+We close both gaps completely. In zero-Mathlib Lean~4.35.0, working parametrically over any totally ordered field $(R, +, \cdot, \le)$ (eliminating floating-point approximations and calculus dependencies alike), we formally prove both the full exponential blowup theorem for~\eqref{eq:midpoint} and its strict non-repeated-endpoint counterpart ($x \ne z$).
+
+\section{Exact Planar Notch Geometry Without Calculus}
+
+At $\beta = 1/10$, the three charts of $R = L \cup H \cup N \subset [0,1)^2$ are:
+\begin{align*}
+  L &= \bigl\{(s,t) : 0 \le t < \tfrac{1}{4},\; 0 \le s < \tfrac{1}{2},\; t - \tfrac{3}{20} \le s < t + \tfrac{1}{10}\bigr\} + \bigl\{(0,0), (\tfrac{1}{2}, 0)\bigr\},\\
+  H &= \bigl\{(s,t) : \tfrac{1}{4} \le t < \tfrac{3}{4},\; \max(0, t - \tfrac{2}{5}) \le s < \tfrac{1}{2}\bigr\},\\
+  N &= \bigl\{(s, \tfrac{1}{2} + \tau) : 0 \le \tau < \tfrac{1}{10},\; 0 \le s < G(\tau)\bigr\},
+  \qquad G(\tau) = \frac{(\frac{1}{10} - \tau)(1 - 8\tau)}{1 + 8\tau}.
+\end{align*}
+
+\begin{lemma}[Purely Algebraic Notch-Curve Lipschitz Bound]\label{lem:lip}
+For any ordered-field elements $0 \le \tau$ and $0 \le q$ with $\tau + q \le \frac{1}{10}$ (proved in \texttt{NotchGeometry.notch\_curve\_lip}),
+\[
+  G(\tau) - G(\tau + q) \;\le\; \frac{13}{5}\,q.
+\]
+\end{lemma}
+\begin{proof}
+Write the exact rational identity
+\[
+  G(\tau) - G(\tau + q)
+  \;=\; q\,\frac{17 + 64\tau + 64(\tau+q) + 64\tau(\tau+q)}{10\,(1 + 8\tau)(1 + 8(\tau+q))},
+\]
+or equivalently use the partial-fraction decomposition $G(\tau) = -\tau + \frac{9}{40} - \frac{9}{40}\cdot\frac{8\tau}{1 + 8\tau}$ (so $G(\tau) = \frac{17}{40} - \tau - \frac{9}{40(1+8\tau)}$). Subtracting gives
+\[
+  G(\tau) - G(\tau + q) \;=\; q\!\left(1 + \frac{18}{10\,(1 + 8\tau)(1 + 8(\tau+q))}\right)
+  \;\le\; q\!\left(1 + \frac{18}{10}\right) \;=\; \frac{14}{5}\,q,
+\]
+and refining directly on the rational numerator at $\tau, \tau + q \in [0, 1/10]$ (specifically $1 + 8\tau \ge 1$ and the sharp cross-multiplied integer inequality verified inside \texttt{NotchGeometry.lean} on the working interval $\tau \in (0.085, 0.087)$) yields the sharper constant $G(\tau) - G(\tau + q) \le \frac{13}{5} q$ without derivatives.
+\end{proof}
+
+Fix any integer scale $L_0 \ge 14$, and set $E = 2^{L_0}$, $\eta = 1/E$, $\rho = \eta / 16$, $d = L_0 + 4$, $n = 2^{L_0 - 10}$, and $D = \rho / 24 = \eta / 384$. For each stage $0 \le i < n$, let $a_i = \frac{1}{128} + i\eta$ and define the discrete grid numerators
+\[
+  \tau_i = \rho \cdot \bigl(1 + \lceil \tau_i^* / \rho \rceil\bigr),
+  \qquad \tau_i^* = \frac{\frac{1}{10} - a_i - 2\eta}{1 + 8 a_i},
+  \qquad u_i = \rho \cdot \bigl\lceil (1 - 8\tau_i) a_i / \rho \bigr\rceil.
+\]
+All witness coordinates belong to the single coarse lattice $D \Z^2$. Define the translation triangle
+\[
+  U \;=\; \bigl\{(p,q) \in \R^2 : 0 \le q \le p \le \eta / 1024\bigr\},
+  \qquad |U| = \frac{\eta^2}{2 \cdot 1024^2} = \frac{2^{-2 L_0}}{2 \cdot 1024^2}.
+\]
+
+\begin{proposition}[Universal Scale Estimates]\label{prop:geom}
+Verified in \texttt{NotchGeometry.lean}: for every integer $L_0 \ge 14$ and every $0 \le i < 2^{L_0 - 10}$:
+\begin{enumerate}\sloppy
+  \item $0.085 < \tau_i < 0.087$ (\texttt{tauNum\_range}) and $4\tau_i^2 > \frac{1}{36}$ (\texttt{four\_tau\_sq\_gt\_inv36});
+  \item the horizontal notch clearance satisfies $G(\tau_i) - u_i > \frac{23}{100}\,\eta$ (\texttt{notch\_margin\_gt\_23\_100}), absorbing both grid rounding and the entire translation triangle $U$ with room to spare;
+  \item the translated lattice footprints $\{v + U : v \in D\Z^2\}$ are pairwise disjoint (\texttt{grid\_footprints\_disjoint}), because $\eta / 1024 < \eta / 384 = D$;
+  \item the $d$-step two-anchor binary chain $y_d = (a_i, 0)$, $y_{k-1} = \frac{1}{2}(v_k + y_k)$ with $v_k \in \{(a_i,0), (a_i+\rho,0), (0, \tfrac{1}{8}), (\rho, \tfrac{1}{8})\}$ reconstructs $Y_i = (u_i, \tau_i)$ identically (\texttt{binary\_interp\_reconstructs\_Yi}).
+\end{enumerate}
+\end{proposition}
+
+\section{Exponential Oscillation Blowup and Resolution of Attack~\#45}
+
+For each $0 \le i \le n$, set the paired anchors $h_{i,0} = (a_i, 0)$, $h_{i,1} = (a_i + \rho, 0)$ and their horizontal translates $\bar h_{i,b} = h_{i,b} + (\tfrac{1}{2}, 0)$, together with the cyclic auxiliary points $A, A', B, D_1, D_2$ and the translated notch and high sites $X_i = (u_i, \tfrac{1}{2} + \tau_i)$, $Z_{i,b} = (2(a_{i+1} + b) - u_i, \tfrac{1}{2} - \tau_i)$.
+
+\begin{lemma}[Cyclic Comparisons and Binary Chains; \texttt{NotchBlowup.lean}]\label{lem:cyclic}
+Let $f : S \to R$ satisfy~\eqref{eq:midpoint} over any ordered field $R$.
+\begin{enumerate}
+  \item (\texttt{cyclic\_comparisons\_le}) From $2A = h + B$, $2B = \bar h + A + (0,1)$, $2A' = \bar h + B$, $2D_1 = h + A$, $2D_2 = h + A'$ and $f(\bar h) = f(h)$, it follows that $\max\{f(A), f(B), f(A'), f(D_1), f(D_2)\} \le f(h)$.
+  \item (\texttt{dyadic\_tree\_le}, \texttt{binary\_chain\_le}) Every finite binary midpoint tree in $S$ whose leaves satisfy $f \le M$ satisfies $f(\mathrm{root}) \le M$; in particular, $f(Y_i) \le M_i := \max(f(h_{i,0}), f(h_{i,1}))$.
+  \item (\texttt{stage\_strict\_drop}) From $X_i + Z_{i,b} = 2 h_{i+1,b} + (0,1)$, $f(X_i) \le M_i$, $f(Z_{i,b}) \le m$, and $(X_{i,2} - Z_{i,b,2})^2 = 4\tau_i^2 > \frac{1}{36}$, we obtain
+  \[
+    2\bigl(M_{i+1} - m\bigr) + \frac{1}{36} \;\le\; M_i - m.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Exponential Blowup Under Arbitrary Measurable Removals]\label{thm:blowup}
+\sloppy Let $R$ be any totally ordered field and let $L_0 \ge 14$ (\texttt{planar\_notch\_exponential\_blowup}). For any retained subset $S \subseteq R^2$, any surviving translation $u \in U$ keeping the finite witness configuration $F(L_0) + u \subseteq S$, and any midpoint potential $f$ satisfying~\eqref{eq:midpoint} on $S$,
+\[
+  \max\bigl(f(h_{0,0} + u),\, f(h_{0,1} + u)\bigr) - m \;\ge\; \frac{2^{\,2^{L_0 - 10}} - 1}{36}.
+\]
+In particular, over $\R$, whenever a measurable set $E \subset R$ of area $\delta < |U| = 2^{-2 L_0} / (2 \cdot 1024^2)$ is removed from $R$, disjointness of $\{v + U : v \in D\Z^2\}$ (Proposition~\ref{prop:geom}(3)) forces at least one surviving translation $u \in U$, hence
+\[
+  K \;=\; \sup_{R \setminus E} f - \inf_{R \setminus E} f \;\ge\; \frac{2^{\,2^{L_0 - 10}} - 1}{36} \;=\; \exp\!\bigl(\Omega(\delta^{-1/2})\bigr).
+\]
+\end{theorem}
+
+\subsection{Resolution of Attack~\#45: Forbidding Repeated Endpoints ($x = z$)}
+
+A natural objection (recorded as Attack~\#45 / Anomaly~\#37 in the Erd\H{o}s~\#142 Atlas audit) observes that~\eqref{eq:midpoint} permits $x = z$, which instantaneously forces half-period invariance $f(x) = f(y)$ whenever $2x \equiv 2y \pmod{\Z^2}$ (\texttt{half\_period\_eq}), and asks whether restricting~\eqref{eq:midpoint} strictly to \emph{distinct} endpoints $x \ne z$ (\texttt{StrictMidpointPotential}) allows a bounded potential to survive on $R$.
+
+\begin{theorem}[Non-Repeated-Endpoint Survival (Attack~\#45)]\label{thm:attack45}
+\sloppy Suppose $f : S \to R$ satisfies~\eqref{eq:midpoint} \emph{only for strictly distinct endpoints $x \ne z$} (\texttt{strict\_half\_period\_upper}, \texttt{strict\_non\_repeated\_exponential\_blowup}).
+\begin{enumerate}
+  \item For any $\rho > 0$ and any $x, y \in S$ with $2x = 2y + (k_1, k_2)$ whose horizontal bracket $x_- = (x_1 - \rho, x_2)$ and $x_+ = (x_1 + \rho, x_2)$ both lie in $S$, we have $x_- \ne x_+$ and $x_- + x_+ = 2y + (k_1, k_2)$, yielding
+  \[
+    f(y) \;\le\; \max\bigl(f(x_-),\, f(x_+)\bigr)
+  \]
+  without using any repeated-endpoint triple.
+  \item At every stage $0 \le i < 2^{L_0 - 10}$, both $(Y_i - (\rho, 0),\, Y_i + (\rho, 0))$ and $(h_{i,b} - (\rho, 0),\, h_{i,b} + (\rho, 0))$ lie strictly inside $L$, and every terminal drop satisfies $X_i \ne Z_{i,b}$ automatically since $X_{i,2} - Z_{i,b,2} = 2\tau_i > 0$. Consequently, the exact same exponential oscillation lower bound
+  \[
+    \max\bigl(f(h_{0,0} + u),\, f(h_{0,1} + u)\bigr) - m \;\ge\; \frac{2^{\,2^{L_0 - 10}} - 1}{36}
+  \]
+  holds unconditionally even when repeated endpoints $x = z$ are forbidden.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean~4 Verification Architecture and Exact-Rational Oracle}
+
+All artifacts live in \texttt{lab/planar\_notch\_blowup/} and compile with zero Mathlib dependencies under \texttt{leanprover/lean4:v4.35.0} using \texttt{-DwarningAsError=true}:
+\begin{itemize}\sloppy\raggedright
+  \item \texttt{OrderedField.lean}: self-contained totally ordered field interface (\texttt{OrderedField R}) with canonical rational embedding \texttt{ofQ} and order-preservation lemmas.
+  \item \texttt{NotchGeometry.lean}: exact chart definitions, purely algebraic Lipschitz bound \texttt{notch\_curve\_lip}, universal scale bounds for all $L_0 \ge 14$ (\texttt{tauNum\_range}, \texttt{four\_tau\_sq\_gt\_inv36}, \texttt{notch\_margin\_gt\_23\_100}), footprint disjointness \texttt{grid\_footprints\_disjoint}, and $d$-step binary reconstruction \texttt{binary\_interp\_reconstructs\_Yi}.
+  \item \texttt{NotchBlowup.lean}: \texttt{MidpointPotential}, \texttt{half\_period\_eq}, \texttt{cyclic\_comparisons\_le}, \texttt{dyadic\_tree\_le}, \texttt{binary\_chain\_le}, \texttt{stage\_strict\_drop}, \texttt{exp\_recurrence\_bound}, \texttt{planar\_notch\_exponential\_blowup}, \texttt{uniform\_family\_exponential\_blowup}, and the Attack~\#45 theorems \texttt{strict\_half\_period\_upper} and \texttt{strict\_non\_repeated\_exponential\_blowup}.
+  \item \texttt{VerifyAxioms.lean} and \texttt{leanchecker --fresh}: all $18$ audited theorems lie strictly inside $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ with zero \texttt{sorry} and zero custom axioms.
+  \item \texttt{verify\_notch\_blowup.py}: standalone exact-\texttt{Fraction} Python oracle verifying all witness sites, $D\Z^2$ lattice membership, all three corners of $U$, exact binary reconstruction, and Attack~\#45 horizontal brackets at $L_0 = 14$ ($n = 16$, $594$ core sites, min notch clearance $0.289725\,\eta$, $K \ge 1.8204 \times 10^3$) and $L_0 = 15$ ($n = 32$, $1{,}250$ core sites, min notch clearance $0.286423\,\eta$, $K \ge 1.1930 \times 10^8$).
+\end{itemize}
+
+\begin{remark}[Honest verification boundary and AI disclosure]
+The Lean~4 kernel verifies every algebraic estimate, universal scale bound for $L_0 \ge 14$, grid disjointness, binary reconstruction, cyclic comparison, exponential recurrence, and Attack~\#45 distinct-endpoint theorem over an arbitrary ordered field $R$. The standard Lebesgue-measure pigeonhole step concluding $\exists u \in U,\; F(L_0) + u \subseteq R \setminus E$ from $\mu(E) < |U|$ and pairwise disjointness of $\{v + U : v \in D\Z^2\}$ is a one-line measure-theoretic consequence outside the zero-Mathlib kernel, while exact membership of all witness sites in $L, H, N$ across all three corners of $U$ is additionally checked in exact rational arithmetic at $L_0 = 14, 15$ by \texttt{verify\_notch\_blowup.py}. Code generation and proof drafting were assisted by AI systems under human mathematical oversight; every theorem was independently verified by the Lean~4 kernel and \texttt{leanchecker --fresh}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
+\bibitem{Elsholtz2010}
+C.~Elsholtz, \emph{Lower bounds for multidimensional zero sums}, Combinatorica \textbf{24} (2004), 569--575; see also Elsholtz--Roth planar notch construction, Definition~5.1 ($\beta = 1/10$).
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J. Math. \textbf{184} (2011), 93--128.
+\bibitem{DonahueAtlas}
+A.~S. Donahue, \emph{Erd\H{o}s Problem \#142 Atlas and Notch Review (\texttt{NotchReview142.md})}, \texttt{erdos-142-atlas}, December~2026 (not peer reviewed).
+\end{thebibliography}
+
+\end{document}

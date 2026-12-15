@@ -1,0 +1,10 @@
+{
+  "status": "candidate statement for comparison only",
+  "lean": "leanprover/lean4:v4.35.0",
+  "source": "Radix.lean",
+  "sha256": "a6f806d40da4c4fe51e35059b2ea2ad65c39b5ab580f49694bf9f8a75b672d1b",
+  "namespace": "Radix",
+  "definitions": "def Free (k : Nat) (A : List Nat) : Prop :=\n  ∀ a d : Nat, 0 < d → (∀ i : Nat, i < k → a + i*d ∈ A) → False\n\ndef Maximal (k n : Nat) (A : List Nat) : Prop :=\n  A.Nodup ∧ (∀ x ∈ A, x < n) ∧ Free k A ∧\n    ∀ x < n, x ∉ A → ∃ a d : Nat, 0 < d ∧ ∀ i : Nat, i < k → a + i*d ∈ x :: A",
+  "declaration": "theorem uniform4 (n : Nat) :\n    ∃ A : List Nat, Maximal 4 n A ∧ A.length^41 ≤ 3^13*n^28",
+  "scope": "All integer lengths, rational exponent, k=4. Requires matching the definitions including the nonzero common difference and maximality clause. No claim of Palomar acceptance."
+}

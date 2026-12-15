@@ -23,9 +23,10 @@ The primary run checks 1,628,706,675 triples. The second implementation tests 1,
 
 ## Verification scope
 
-* `Witness70.lean` proves existence of a 70-point line-free subset of the 125 residue triples.
+* `Witness70.lean` proves existence of a 70-point line-free subset of the 125 residue triples (refactored 2026-12-15 to a reflected `Bool` checker compiling in ~5s under low RAM with strictly `[propext, Quot.sound]`).
 * `Chart5.lean` proves the right-progression equivalence under the bijection.
-* `Pencil54.lean` proves the arithmetic reduction assuming the incidence and parity data. The geometry justifying those inputs is in the paper.
+* `Pencil54.lean` proves the arithmetic reduction assuming the incidence and parity data.
+* `AffineRealization.lean` (added 2026-12-15, zero-Mathlib Lean 4.35.0, zero `sorry`, `[propext, Classical.choice, Quot.sound]`) closes the geometric realization bridge on `AG(3,5)` from first principles: proves planar blocker lower bound `9 ≤ size`, 3D plane-chart bijection, line-pencil sum, flag double-count (`total_planeW_eq_zero`), existence of a parallel class with a plane of size `≥ 16` (`blocker54_exists_large_plane`), `≤ 3` holes per line in every large plane (`large_plane_holes_le_three`), transversal pruning soundness (`transversal_pruning_sound`), and horizontal `AGL(2,5)` symmetry injectivity (`horizSym_injective`, strictly `[propext, Quot.sound]`).
 * `verify.py` checks all 15,500 ordered progressions, the 775 distinct supports, the published mask and the weight table.
 * `positive.cpp` exercises the primary solver on the known 55-point complement.
 * `cross_control.cpp` compares the second search routine to brute force on 128 planted and random graphs with 63 feasible and 65 infeasible instances.
@@ -43,6 +44,7 @@ python3 -B verify.py
 lean -j1 Witness70.lean
 lean -j1 Chart5.lean
 lean -j1 -M1250 Pencil54.lean
+lean -j1 -DwarningAsError=true AffineRealization.lean
 g++ -O3 -std=c++17 -march=native positive.cpp -o positive
 g++ -O3 -std=c++17 -march=native search.cpp -o search
 g++ -O3 -std=c++17 -march=native cross.cpp -o cross

@@ -1,0 +1,11 @@
+'PlanarNotchBlowup.dyadic_midpoint_convex_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.dyadic_midpoint_convex_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.distinct_endpoint_half_period_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.doubling_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.cyclic_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.uniform_notch_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.finite_grid_notch_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.yChain_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarNotchBlowup.no_bounded_distinct_endpoint_potential_of_all_n' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

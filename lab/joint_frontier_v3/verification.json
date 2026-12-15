@@ -1,0 +1,102 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "files": {
+    "Radix.lean": {
+      "sha256": "a6f806d40da4c4fe51e35059b2ea2ad65c39b5ab580f49694bf9f8a75b672d1b",
+      "compiler_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'Radix.extend' depends on axioms: [propext, Quot.sound]",
+        "'Radix.lift' depends on axioms: [propext, Quot.sound]",
+        "'Radix.lower_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Radix.exponents4' does not depend on any axioms",
+        "'Radix.factor4' depends on axioms: [propext, Quot.sound]",
+        "'Radix.uniform4' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Radix.exponents6' does not depend on any axioms",
+        "'Radix.factor6' depends on axioms: [propext, Quot.sound]",
+        "'Radix.uniform6' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "checker": ""
+    },
+    "Higher.lean": {
+      "sha256": "668b6c7ce1b6dbb01c79e75005712893f5f3192e978c624a29e405f7a5f780fa",
+      "compiler_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'Radix.exponents10' does not depend on any axioms",
+        "'Radix.factor10' depends on axioms: [propext, Quot.sound]",
+        "'Radix.uniform10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Radix.exponents12' does not depend on any axioms",
+        "'Radix.factor12' depends on axioms: [propext, Quot.sound]",
+        "'Radix.uniform12' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "checker": ""
+    },
+    "Twelve.lean": {
+      "sha256": "b2868b9f9eb19ea9a1d714f92e1ae0fe50c1f2d2554a3110d36f30e8fd7cc86b",
+      "compiler_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'Twelve.exceptional_exact' does not depend on any axioms",
+        "'Twelve.meet_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Twelve.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Twelve.images_count' does not depend on any axioms",
+        "'Twelve.image_overlap' depends on axioms: [propext, Quot.sound]",
+        "'Twelve.images_valid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Twelve.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Twelve.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "checker": ""
+    },
+    "LogTransfer.lean": {
+      "sha256": "530ba0f0c5490e18cd55612637e4660478c0cc67c307c1b600500aa4a5efe569",
+      "compiler_exit": 0,
+      "leanchecker_exit": 0,
+      "axiom_reports": [
+        "'JointFrontier.LogTransfer.Interval.wide_at' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JointFrontier.LogTransfer.Interval.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JointFrontier.LogTransfer.Interval.weighted_windows' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "checker": ""
+    }
+  },
+  "digits": [
+    {
+      "k": 4,
+      "alpha": 0.6826061944859854,
+      "coefficient": 1.4172136633982797,
+      "rows": 10,
+      "modular_tests": 20,
+      "intervals": 120,
+      "largest": 1376
+    },
+    {
+      "k": 6,
+      "alpha": 0.8270874753469162,
+      "coefficient": 1.3208717994343444,
+      "rows": 12,
+      "modular_tests": 42,
+      "intervals": 80,
+      "largest": 1716
+    },
+    {
+      "k": 10,
+      "alpha": 0.9163138199826525,
+      "coefficient": 1.201868382682671,
+      "rows": 29,
+      "modular_tests": 110,
+      "intervals": 208,
+      "largest": 11980
+    },
+    {
+      "k": 12,
+      "alpha": 0.9348704159880586,
+      "coefficient": 1.16902950491721,
+      "rows": 36,
+      "modular_tests": 156,
+      "intervals": 296,
+      "largest": 24168
+    }
+  ],
+  "overlap": "Images in Lean order, zero-based indices\n43 12 10 12 10 18 12 12\n12 43 12 10 18 10 12 12\n10 12 43 18 10 12 10 12\n12 10 18 43 12 10 12 10\n10 18 10 12 43 12 10 14\n18 10 12 10 12 43 14 10\n12 12 10 12 10 14 43 12\n12 12 12 10 14 10 12 43\nIntersecting neighborhood indices [(0, 5), (1, 4), (2, 3)]\nOne neighborhood 145236663337723139373039612426\nEach nonempty pair intersection 27043120090000\nUnion 1161893306701785033854956629408\nThis count does not check the progressions of all candidate sets."
+}

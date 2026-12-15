@@ -1,0 +1,244 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\UT}{\mathrm{UT}_4(\FF_2)}
+
+\title[Breaking Past Baer Correspondence: $\alpha_4(\mathrm{UT}_4(\mathbb{F}_2)) = 34$]{%
+Breaking Past Baer Correspondence: Exact $4$-AP-Free Number
+$\alpha_4(\mathrm{UT}_4(\mathbb{F}_2)) = 34$ in a Step-$3$ Nilpotent Group of Order $64$}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{Primary 11B25; Secondary 20D15, 20F18, 68V15, 68V20}
+\keywords{Erd\H{o}s Problem \#142, 4-term arithmetic progressions,
+non-abelian finite groups, step-3 nilpotent groups, Baer correspondence,
+Lean 4 formal verification, LRAT SAT certificates}
+
+\begin{document}
+
+\begin{abstract}
+All eleven finite abelian groups of order $64$ have exact $4$-term
+arithmetic progression-free numbers taking values exclusively in
+$\{24, 26, 28, 32, 36, 40, 48, 64\}$, leaving a spectral gap at $34$.
+Meanwhile, step-$2$ nilpotent groups of odd order (and many step-$2$
+$2$-groups) remain tied to abelian arithmetic via the Baer correspondence.
+We break strictly past both the abelian order-$64$ classification and
+step-$2$ Baer correspondence by establishing the exact $4$-AP-free number
+of the Sylow $2$-subgroup of $\mathrm{GL}_4(\FF_2)$, the unipotent
+upper-triangular matrix group $\UT$ of order $64$:
+\[
+  \alpha_4\bigl(\UT\bigr) \;=\; 34,
+\]
+a value strictly absent from all eleven abelian groups of order $64$.
+Every algebraic and lower-bound theorem---full group associativity and
+inverses, exact nilpotency class $3$ ($[G,[G,G]] \neq 1$ and
+$[G,[G,[G,G]]] = 1$), the non-abelian order profile
+$|\{g \in \UT : g^2 = 1\}| = 28 \notin \{2^k\}$, the exact coincidence of
+left and right $4$-APs across all $288$ supports, and the $34$-element
+witness \texttt{0xff9600f03cff60f0}---is machine-checked in standalone
+zero-Mathlib Lean~4.36.0 (\texttt{UT4F2Exact.lean}, zero \texttt{sorry},
+ten of thirteen theorems depending on zero axioms). The matching upper
+bound $\alpha_4(\UT) \le 34$ is certified by a monolithic,
+zero-symmetry-breaking CaDiCaL~2.1.2 LRAT refutation
+($2{,}147{,}250$ pure-RUP additions, $0$ RAT steps) independently checked
+in $12.3\,$s by our zero-dependency Rust LRAT verifier
+together with a live negative tamper control.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Theorem}
+
+For a finite group $G$, a \emph{left $4$-term arithmetic progression}
+($4$-AP) is a $4$-element subset of the form $\{g, gd, gd^2, gd^3\}$
+consisting of four pairwise distinct elements of $G$; a \emph{right $4$-AP}
+is $\{g, dg, d^2g, d^3g\}$. The $4$-AP-free number $\alpha_4(G)$ is the
+maximum cardinality of a subset $S \subseteq G$ containing no $4$-AP.
+In finite group models of Erd\H{o}s Problem~\#142, the exact values of
+$\alpha_4(G)$ were recently closed for all eleven abelian groups of order
+$64$~\cite{Atlas2026}:
+\begin{align*}
+  \alpha_4(\ZZ_{64}) &= 24, &
+  \alpha_4(\ZZ_2 \times \ZZ_{32}) &= 26, &
+  \alpha_4(\ZZ_4 \times \ZZ_{16}) &= 26, \\
+  \alpha_4(\ZZ_8^2) &= 28, &
+  \alpha_4(\ZZ_2^2 \times \ZZ_{16}) &= 32, &
+  \alpha_4(\ZZ_2 \times \ZZ_4 \times \ZZ_8) &= 32, \\
+  \alpha_4(\ZZ_4^3) &= 36, &
+  \alpha_4(\ZZ_2^3 \times \ZZ_8) &= 40, &
+  \alpha_4(\ZZ_2^2 \times \ZZ_4^2) &= 40, \\
+  \alpha_4(\ZZ_2^4 \times \ZZ_4) &= 48, &
+  \alpha_4(\ZZ_2^6) &= 64.
+\end{align*}
+Observe that the abelian order-$64$ spectrum jumps directly from $32$ to
+$36$, omitting $34$. On the non-abelian side, step-$2$ nilpotent groups
+remain closely tied to abelian $2$-groups through the Baer
+correspondence. To test genuinely higher-step non-abelian behavior, we
+study the unipotent upper-triangular group $\UT \subset \mathrm{GL}_4(\FF_2)$
+of order $2^6 = 64$.
+
+\begin{theorem}[Exact $4$-AP-Free Number of $\UT$]\label{thm:main}
+Let $G = \UT$ be the group of $4 \times 4$ unipotent upper-triangular
+matrices over $\FF_2$. Then:
+\begin{enumerate}
+\item $G$ is a non-abelian finite $2$-group of order $64$, exponent $4$,
+and exact nilpotency class $3$: $|G'| = 8$, $|\gamma_3(G)| = 2$
+(the center $Z(G) = \{I_4, I_4 + E_{03}\}$), and $\gamma_4(G) = \{I_4\}$.
+\item The set of elements of order dividing $2$ has cardinality
+$|\{g \in G : g^2 = 1\}| = 28$ ($1$ identity, $27$ involutions, and $36$
+elements of order $4$). Since $16 < 28 < 32$ is not a power of $2$,
+this order profile is impossible in any abelian $2$-group.
+\item Every left $4$-AP in $G$ is a right $4$-AP (via conjugation
+$gd^k = (gdg^{-1})^k g$), and $G$ contains exactly $288$ distinct $4$-AP
+supports (arising from $36/2 = 18$ cyclic subgroups of order $4$, each
+partitioning $G$ into $64/4 = 16$ cosets).
+\item The exact $4$-AP-free number of $G$ is
+\[
+  \alpha_4\bigl(\UT\bigr) \;=\; 34,
+\]
+occupying the spectral gap $(32, 36)$ absent from all eleven abelian
+groups of order $64$.
+\end{enumerate}
+\end{theorem}
+
+\section{Algebraic Structure and Lean 4 Formalization}
+
+Represent each matrix $M \in \UT$ by the $6$-bit integer
+$(a_{01}, a_{02}, a_{03}, a_{12}, a_{13}, a_{23}) \in \{0,1\}^6 \cong
+\mathrm{Fin}\,64$. Multiplication $(a, b) \mapsto c$ satisfies
+\begin{align*}
+  c_{01} &= a_{01} \oplus b_{01}, &
+  c_{12} &= a_{12} \oplus b_{12}, &
+  c_{23} &= a_{23} \oplus b_{23}, \\
+  c_{02} &= a_{02} \oplus b_{02} \oplus a_{01}b_{12}, &
+  c_{13} &= a_{13} \oplus b_{13} \oplus a_{12}b_{23}, \\
+  c_{03} &= a_{03} \oplus b_{03} \oplus a_{01}b_{13} \oplus a_{02}b_{23}.
+\end{align*}
+Because $G$ has exponent $4$, the inverse map is simply $g^{-1} = g^3$.
+All thirteen structural and lower-bound theorems are proved in standalone
+zero-Mathlib Lean~4.36.0 (\texttt{UT4F2Exact.lean}, compiled with
+\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero
+\texttt{native\_decide}):
+\begin{itemize}
+\item \textbf{Group laws and class $3$:} \texttt{ut4\_assoc} (proved
+algebraically on the six Boolean coordinates), \texttt{ut4\_one\_mul},
+\texttt{ut4\_mul\_one}, \texttt{ut4\_inv\_left}, \texttt{ut4\_inv\_right},
+\texttt{ut4\_nonabelian} ($E_{01} E_{12} \neq E_{12} E_{01}$),
+\texttt{ut4\_class\_ge\_3} ($[E_{01}, [E_{12}, E_{23}]] = E_{03} \neq 1$),
+and \texttt{ut4\_class\_le\_3} ($\forall w,x,y,z,\; [w,[x,[y,z]]] = 1$,
+proved structurally via the derived subgroup $G'$ and center $Z(G)$).
+\item \textbf{Non-abelian order profile:} \texttt{ut4\_involution\_count}
+($|\{g : g^2 = 1\}| = 28$) and \texttt{ut4\_involution\_not\_pow2}
+($\neg \exists k,\; 2^k = 28$).
+\item \textbf{$4$-AP structure:} \texttt{ut4\_left\_ap\_is\_right\_ap}
+($gd^k = (gdg^{-1})^k g$), \texttt{ut4\_order4\_count} ($36$ order-$4$
+steps), \texttt{ut4\_cyclic4\_unique\_generators} (every order-$4$ cyclic
+subgroup has exactly two generators $d, d^{-1}$), and
+\texttt{ut4\_ap4\_count\_formula} ($64 \times 36 / 8 = 288$).
+\item \textbf{Lower-bound witness ($\alpha_4(\UT) \ge 34$):}
+The $64$-bit mask \texttt{0xff9600f03cff60f0} has cardinality $34$
+($15$ involutions and $19$ order-$4$ elements; verified by
+\texttt{ut4\_witness\_34\_size} and \texttt{ut4\_witness\_34\_order\_le2})
+and avoids all $4$-distinct-term left and right progressions
+(\texttt{ut4\_witness\_34\_ap4\_free},
+\texttt{ut4\_witness\_34\_right\_ap4\_free}, both with \emph{zero axioms}).
+\end{itemize}
+
+\section{Monolithic Zero-Symmetry-Breaking LRAT Upper Bound}
+
+To certify $\alpha_4(\UT) \le 34$ with zero symmetry-breaking assumptions,
+we encode the exact negation directly as a DIMACS CNF instance
+(\texttt{ut4\_f2\_ge35.cnf}):
+\begin{itemize}
+\item Variables $x_1, \dots, x_{64}$ indicate membership in $S \subseteq \UT$.
+\item $288$ four-literal clauses $\neg x_a \vee \neg x_b \vee \neg x_c
+\vee \neg x_d$ forbid every distinct $4$-AP support $\{a, b, c, d\}$.
+\item A Sinz (2005) sequential cardinality counter over $\neg x_1, \dots,
+\neg x_{64}$ enforces $\sum_{i=1}^{64} (1 - x_i) \le 29$, i.e., $|S| \ge 35$,
+bringing the total formula to $1{,}891$ variables and $3{,}976$ clauses.
+\end{itemize}
+Running CaDiCaL~2.1.2 (\texttt{--lrat --no-binary}) produces a complete
+ASCII LRAT refutation (\texttt{s UNSATISFIABLE}, $2{,}090{,}510$ conflicts).
+Our standalone zero-dependency Rust strict LRAT verifier
+(\texttt{../order64\_lrat/lrat\_verify.rs}) independently validates the
+entire proof in $12.28\,$s:
+\begin{align*}
+  \texttt{VERIFIED\_UNSAT}: \quad
+  &\texttt{orig\_clauses=3976},\;\;
+  \texttt{lrat\_adds=2147250}, \\
+  &\texttt{lrat\_dels=2143615},\;\;
+  \texttt{rat\_steps=0}.
+\end{align*}
+Every single derivation step is pure Reverse Unit Propagation (zero RAT
+steps). As a live negative control in \texttt{verify.py}, corrupting the
+final empty-clause hint causes the Rust verifier to reject the tampered
+proof with a nonzero exit code.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of $\alpha_4(\UT) = 34$ against the complete
+order-$64$ abelian spectrum~\cite{Atlas2026}.}
+\label{tab:spectrum}
+\scriptsize
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Group $G$ ($|G|=64$) & Class & $|\{g : g^2=1\}|$ & $\alpha_4(G)$ & Verification \\
+\midrule
+$\ZZ_{64}$ & $1$ (abelian) & $2$ & $24$ & Lean~4 + 78 LRAT cubes \\
+$\ZZ_2 \times \ZZ_{32}$,\; $\ZZ_4 \times \ZZ_{16}$ & $1$ (abelian) & $4$ & $26$ & Lean~4 + 176 LRAT cubes \\
+$\ZZ_8 \times \ZZ_8$ & $1$ (abelian) & $4$ & $28$ & Lean~4 + 88 LRAT cubes \\
+$\ZZ_2^2 \times \ZZ_{16}$,\; $\ZZ_2 \times \ZZ_4 \times \ZZ_8$ & $1$ (abelian) & $8$ & $32$ & Lean~4 \\
+\textbf{$\UT$ (this work)} & \textbf{$3$ (non-ab.)} & \textbf{$28 \notin \{2^k\}$} & \textbf{$34$} & \textbf{Lean~4 + monolithic LRAT} \\
+$\ZZ_4^3$ & $1$ (abelian) & $8$ & $36$ & Lean~4 \\
+$\ZZ_2^3 \times \ZZ_8$,\; $\ZZ_2^2 \times \ZZ_4^2$ & $1$ (abelian) & $16$ & $40$ & Lean~4 \\
+$\ZZ_2^4 \times \ZZ_4$ & $1$ (abelian) & $32$ & $48$ & Lean~4 \\
+$\ZZ_2^6$ & $1$ (abelian) & $64$ & $64$ & Trivial (exp.\ $2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Verification Boundary and AI Disclosure]
+All thirteen algebraic and lower-bound theorems in \texttt{UT4F2Exact.lean}
+are kernel-checked in standalone Lean~4.36.0; the upper bound
+$\alpha_4(\UT) \le 34$ is certified by a zero-symmetry-breaking CaDiCaL
+pure-RUP LRAT proof checked by our independent Rust verifier (with live
+tamper control) and cross-checked by \texttt{verify.py}. This research was
+conducted by Alexander Stephen Donahue with autonomous AI formalization
+and computational assistance; all mathematical claims are independently
+verified by the Lean~4 kernel and the Rust LRAT checker.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Baer1938}
+R.~Baer, \emph{Groups with abelian central quotient group}, Trans.\ Amer.\
+Math.\ Soc.\ \textbf{44} (1938), 357--386.
+
+\bibitem{Sinz2005}
+C.~Sinz, \emph{Towards an optimal CNF encoding of boolean cardinality
+constraints}, Principles and Practice of Constraint Programming (CP 2005),
+LNCS 3709, Springer, 2005, 827--831.
+
+\bibitem{Atlas2026}
+A.~S.~Donahue, \emph{Erd\H{o}s Problem \#142 Atlas and Formal Verification
+Repository (Order-64 Abelian Closure)},
+\url{https://github.com/0thernes/erdos-142-atlas}, 2026.
+\end{thebibliography}
+
+\end{document}

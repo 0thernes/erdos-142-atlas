@@ -1,0 +1,44 @@
+info: frontierthree: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+ℹ [2/9] Built Radix (34s)
+info: Radix.lean:339:0: 'Radix.extend' depends on axioms: [propext, Quot.sound]
+info: Radix.lean:340:0: 'Radix.lift' depends on axioms: [propext, Quot.sound]
+info: Radix.lean:341:0: 'Radix.lower_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Radix.lean:432:0: 'Radix.exponents4' does not depend on any axioms
+info: Radix.lean:433:0: 'Radix.factor4' depends on axioms: [propext, Quot.sound]
+info: Radix.lean:434:0: 'Radix.uniform4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Radix.lean:537:0: 'Radix.exponents6' does not depend on any axioms
+info: Radix.lean:538:0: 'Radix.factor6' depends on axioms: [propext, Quot.sound]
+info: Radix.lean:539:0: 'Radix.uniform6' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/9] Built LogTransfer (34s)
+info: LogTransfer.lean:770:0: 'JointFrontier.LogTransfer.Interval.wide_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogTransfer.lean:771:0: 'JointFrontier.LogTransfer.Interval.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LogTransfer.lean:772:0: 'JointFrontier.LogTransfer.Interval.weighted_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/9] Built Twelve (34s)
+info: Twelve.lean:218:0: 'Twelve.exceptional_exact' does not depend on any axioms
+info: Twelve.lean:219:0: 'Twelve.meet_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:220:0: 'Twelve.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:222:0: 'Twelve.images_count' does not depend on any axioms
+info: Twelve.lean:223:0: 'Twelve.image_overlap' depends on axioms: [propext, Quot.sound]
+info: Twelve.lean:224:0: 'Twelve.images_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:225:0: 'Twelve.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twelve.lean:226:0: 'Twelve.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/9] Built Higher (341s)
+info: Higher.lean:229:0: 'Radix.exponents10' does not depend on any axioms
+info: Higher.lean:230:0: 'Radix.factor10' depends on axioms: [propext, Quot.sound]
+info: Higher.lean:231:0: 'Radix.uniform10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Higher.lean:502:0: 'Radix.exponents12' does not depend on any axioms
+info: Higher.lean:503:0: 'Radix.factor12' depends on axioms: [propext, Quot.sound]
+info: Higher.lean:504:0: 'Radix.uniform12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9 jobs).
+
+Radix a6f806d40da4c4fe51e35059b2ea2ad65c39b5ab580f49694bf9f8a75b672d1b
+status 0
+Twelve b2868b9f9eb19ea9a1d714f92e1ae0fe50c1f2d2554a3110d36f30e8fd7cc86b
+status 0
+LogTransfer 530ba0f0c5490e18cd55612637e4660478c0cc67c307c1b600500aa4a5efe569
+status 0
+Higher 668b6c7ce1b6dbb01c79e75005712893f5f3192e978c624a29e405f7a5f780fa
+status 0
+
+Expected failure confirmed at baseTest 4 5 G4 for the mutation 1 -> 0.

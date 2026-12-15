@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: "v0.4"
+release_version: "1.0.0"
+
+project:
+  name: "Sharp All-k Uniform Interval Doubling and Binary-Tree Cantor Packing for r_k(N)"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization of six theorems establishing exact integer
+    binary-tree Cantor packing and sharp all-k, all-N uniform interval doubling bounds for the
+    Erdos-Turan progression-free extremal function r_k(N), matching the universal upper ceiling
+    2 - 1/ceil(k/2) to the exact leading constant 2/k as k -> infinity and proving seven sharp
+    all-N dual-certified rational improvements strictly surpassing 3/2 for k >= 6, 7, 8, 9, 10,
+    12, 16 (plus higher Cantor corollaries for k >= 20, 32, 64, 128). Structured as an isolated
+    zero-import PalomarChallenge.lean statement file (deliberate by sorry placeholders only in
+    the six challenge theorem bodies; zero sorry in definitions) paired with a disjoint
+    PalomarSolution.lean discharging all six theorems with zero sorry, zero admit, zero
+    native_decide, and zero custom axioms, auditing strictly within [propext, Classical.choice,
+    Quot.sound].
+  authors:
+    - name: "Alexander Stephen Donahue"
+      orcid: "0009-0006-8168-9648"
+      github: "0thernes"
+  responsible_maintainers:
+    - name: "Alexander Stephen Donahue"
+      orcid: "0009-0006-8168-9648"
+      github: "0thernes"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+    - "cs.LO"
+  msc2020:
+    - "11B25"
+    - "05D10"
+    - "03B35"
+    - "68V15"
+
+sources:
+  - title: "Sharp All-k Uniform Interval Doubling and Binary-Tree Cantor Packing for r_k(N)"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "paper/Donahue_2026_all_k_uniform_doubling.pdf"
+    type: "preprint"
+    location: "Theorems 1-6 and Corollaries 6.1-6.4 (original work; not peer reviewed)"
+    relationship: "formalizes"
+    author_endorsement: "self"
+
+status:
+  scope: >-
+    Complete zero-Mathlib Lean 4.35.0 verification (autoImplicit = false, relaxedAutoImplicit =
+    false) of all six PalomarChallenge theorems in PalomarSolution.lean without importing
+    PalomarChallenge.lean, plus four higher Cantor corollaries in UniformDoublingK/DualCerts.lean,
+    non-vacuity witnesses in NonVacuity.lean, and three negative falsification controls in Falsify/.
+    Does not claim a resolution of Erdos Problem #142, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "UniformDoublingK.Palomar.all_k_cantor_doubling"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UniformDoublingK.Palomar.all_k_general_multiplier_cantor"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UniformDoublingK.Palomar.universal_ceiling_all_M"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UniformDoublingK.Palomar.all_k_exact_first_order_rate"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UniformDoublingK.Palomar.inf_doubling_tends_to_two"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "UniformDoublingK.Palomar.small_k_sharp_all_N_bounds"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    None on the six theorems stated. The extremal function r k N is defined directly from
+    first principles over duplicate-free lists of natural numbers in {0, ..., N - 1} avoiding
+    nonconstant k-term arithmetic progressions (a + i * d for 0 <= i < k, d > 0). All bounds
+    hold unconditionally for every integer N >= 1 with zero divisibility or asymptotic cutoff
+    restrictions.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: "Alexander Stephen Donahue directed problem formulation, mathematical discovery of exact integer binary-tree Cantor packing and mixed floor/ceiling all-N dual certificates, statement fidelity audit, and verification acceptance criteria."
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: "Core Lean 4.35.0 (zero Mathlib, autoImplicit = false), leanchecker, exact rational Python verifier."
+      prompting_notes: "Assisted with LP dual certificate extraction, zero-Mathlib Lean 4.35.0 formalization, and manuscript typesetting under human supervision."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Not externally peer-reviewed. All six compared Solution proofs discharge the PalomarChallenge
+    statements with zero sorry, zero admit, zero native_decide, and zero custom axioms, verified
+    by leanchecker and independent exact rational arithmetic checks.

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it as below."
+title: "All-beta Planar Notched-Domain Midpoint-Potential Obstruction and Exponential Arbitrary-Deletion Lower Bounds"
+type: software
+version: "1.0.0"
+date-released: "2026-12-15"
+license: Apache-2.0
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington"
+    email: "0_0@0thernes.art"
+url: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "three-term arithmetic progressions"
+  - "midpoint potential"
+  - "planar notched domain"
+  - "Lebesgue measure"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"

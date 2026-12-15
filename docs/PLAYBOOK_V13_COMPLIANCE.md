@@ -1,11 +1,11 @@
-# Playbook v1.3 Gold Standard Release Checklist — Atlas v0.23.0 (Edition 11.0)
+# Playbook v1.3 Gold Standard Release Checklist — Atlas v0.27.0 (Edition 12.0)
 
-**Date:** 7 December 2026 (US Pacific, UTC−8)  
-**Target release:** `0thernes/erdos-142-atlas` `v0.23.0` (Edition 11.0, 13 single-topic journal manuscripts `papers/journal/` + five-paper series `papers/suite/` + 10-format pack `white-paper/` + 7 standalone AMS-LaTeX monographs + `neon4-dossier/` `v2.1.0`)  
+**Date:** 15 December 2026 (US Pacific, UTC−8)  
+**Target release:** `0thernes/erdos-142-atlas` `v0.27.0` (Edition 12.0, including Breakthrough Suite 1 `lab/uniform_doubling_k/`, Breakthrough Suite 2 `lab/planar_notch_obstruction/`, all five TCB holes eliminated, rescued vault packages `endpoint_saturation_k45/`, `joint_frontier_v3/`, `erdos142_sa_suite/`, `papers/journal/`, `papers/suite/`, `white-paper/`, and `neon4-dossier/` `v2.7.0`)  
 **Standard:** *Defensible Independent AI Research: Playbook for Alex Donahue (0thernes)*, merged edition 1.3 (§8 Gold Standard Release Checklist, 43 items; §9 10-pass review protocol)  
-**Author & responsibility:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`; ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648)). No AI system is listed as an author. Erdős Problem #142 remains **OPEN**, and nothing in this release has undergone external human peer review.
+**Author & responsibility:** Alexander Stephen Donahue (`Independent Researcher, Spokane, Washington`; ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648)). No AI system is listed as an author. Erdős Problem #142 remains **OPEN**, and nothing in this release has undergone external human peer review.
 
-> **Relationship to sibling reports:** The historical `v0.4.0`–`v0.5.0` Grok-seat baseline scorecard is preserved unchanged in [`docs/GROK_COMPLIANCE_REPORT.md`](GROK_COMPLIANCE_REPORT.md) (`AGENTS.md` Rule 7). The executive dual-checklist summary lives in [`docs/CHECKLIST_AUDIT.md`](CHECKLIST_AUDIT.md). Build Standard v1.2.0 (90 repository checks) is scored automatically in [`docs/BUILD_STANDARD_COMPLIANCE.md`](BUILD_STANDARD_COMPLIANCE.md) (**73 pass, 0 partial, 0 fail, 17 n/a = 100.0%**, `VERSION 0.23.0`).
+> **Relationship to sibling reports:** The historical `v0.4.0`–`v0.5.0` Grok-seat baseline scorecard is preserved unchanged in [`docs/GROK_COMPLIANCE_REPORT.md`](GROK_COMPLIANCE_REPORT.md) (`AGENTS.md` Rule 7). The executive dual-checklist summary lives in [`docs/CHECKLIST_AUDIT.md`](CHECKLIST_AUDIT.md). Build Standard v1.2.0 (90 repository checks) is scored automatically in [`docs/BUILD_STANDARD_COMPLIANCE.md`](BUILD_STANDARD_COMPLIANCE.md).
 
 ---
 
@@ -13,7 +13,7 @@
 
 Status vocabulary: **yes** = satisfied with verifiable repository evidence; **partial** = real progress recorded, with explicit remaining gap; **no** = not yet satisfied (including owner-only external-account items); **n/a** = not applicable under the maintainer's recorded scope.
 
-| # | Checklist item | `v0.23.0` status | Evidence & honest boundary |
+| # | Checklist item | `v0.27.0` status | Evidence & honest boundary |
 |---|---|---|---|
 | 1 | Claims ledger lists every claim with its evidential tag | **yes** | P1 Claims ledger (`papers/suite/p1/src/00_front.md`, tagged `K`/`C`/`P`/`N`/`R`/`X`), `CLAIMS.md`, `BOUND_ZOO.csv` (257 rows), `FINDINGS.tsv` (743 rows), 16 single-topic `papers/journal/` Claims Ledgers (`10/10` `test_journal_papers.py`), and P2 Table 1 vocabulary crosswalk. |
 | 2 | Zero `sorry`, `admit`, `native_decide`, or custom `axiom` in proved tier | **yes** (proved tier; fenced drafts explicitly separated) | `scripts/lean_sorry_fence_audit.py` + `docs/LEAN_FENCE.tsv`: **0** `sorry`, **0** `admit`, **0** `native_decide`, **0** custom `axiom`, **0** fence violations across all 496 proved-tier files (`10,586` proved theorems, including `Lasserre3CapSetPoly/Aff/Barrier.lean`, `SA2UniversalAndK11Exact.lean`, `lean/palomar_capset_l3/`, `MultiSpeciesReducibleTower.lean`, `SubKrawtchoukUniversalLoc.lean`, `Q8ExactThresholdCert.lean`, `UniversalCriticalLasserre.lean`, `UniversalRookDuality.lean`, `CriticalLasserreLinearBarrier.lean`, `Order64Exponent4Classification.lean`, `RookFolnerExactExt.lean`, `AvoiderEnforcerK4Unconditional.lean`, `TiltedReducibleTower.lean`, `KrawtchoukLocalizingHypergraphs.lean`, `ZeHuaLuCapSetCert.lean`, `FrontierV022Cert.lean`, `FrontierV023Cert.lean`). Designated open/draft files remain quarantined in `docs/LEAN_FENCE.tsv` and never enter proved-tier claims. |
@@ -44,7 +44,7 @@ Status vocabulary: **yes** = satisfied with verifiable repository evidence; **pa
 | 27 | Plain unsigned release tag (per Build Standard R1 / Playbook Finding 5) | **yes** (policy-aligned; `v0.19.0`–`v0.20.0` tags) | Plain annotated unsigned tags (`v0.3.5`–`v0.20.0` published; unsigned per Build Standard R1 and Playbook v1.3 Finding 5). |
 | 28 | GitHub artifact attestation (`actions/attest-build-provenance`) | **yes** | Configured in `.github/workflows/ci.yml` (`release` job attests `SHA256SUMS` and release artifacts via Sigstore). |
 | 29 | Zenodo DOI (if eligible) and Software Heritage SWHID | **no** | Owner-only external deposit (`AX01`–`AX04`); subject to Zenodo's April 2026 generative-AI depositor policy check (Playbook Finding 2). |
-| 30 | `CITATION.cff` validates and carries DOI/SWHID | **partial** | `CITATION.cff` validates at version `0.23.0` (`2026-12-07`, Apache-2.0, `Independent researcher`, ORCID `0009-0006-8168-9648`); DOI/SWHID fields await owner deposit (#29). |
+| 30 | `CITATION.cff` validates and carries DOI/SWHID | **partial** | `CITATION.cff` validates at version `0.27.0` (`2026-12-15`, Apache-2.0, `Independent Researcher, Spokane, Washington`, ORCID `0009-0006-8168-9648`); DOI/SWHID fields await owner deposit (#29). |
 | 31 | ORCID updated by DOI; zero false LLC affiliation | **partial** | Zero occurrences of `"0thernes LLC"` anywhere in published metadata/papers (Playbook Finding 1 clean); ORCID DOI entry awaits #29. |
 | 32 | AI-contribution statement + CRediT roles; zero AI authors | **yes** | Explicit CRediT human authorship + tool-by-tool AI disclosure in `P1 §13`, `P2 §9`, `white-paper/HARDENING_LOG.md`, `neon4-dossier/paper/` §19, and `CITATION.cff`. |
 | 33 | Prompt and transcript logs archived with hash | **partial** | Multi-seat logs and provenance archived in `seats/`, `docs/run-log.md`, and `HARDENING_LOG.md`; full raw interactive prompt transcripts remain private to the maintainer. |
@@ -53,7 +53,7 @@ Status vocabulary: **yes** = satisfied with verifiable repository evidence; **pa
 | 36 | Limitations and threats-to-validity section | **yes** | Dedicated `LIMITATIONS.md`, `P1 §§11–12`, `P2 §8`, `P5 §§1,5`, and `neon4-dossier/paper/` §11.1. |
 | 37 | Export-control self-screen | **n/a** | Pure additive combinatorics and open mathematical formalization (public fundamental research). |
 | 38 | Title and abstract claim no more than the ledger supports | **yes** | Audited in `U-40`–`U-58`: removed hype phrasing (`breakthroughs`, `atlas record (unrefereed)`) across P1 and `neon4-dossier/`, explicitly stating Erdős #142 remains OPEN in every title/abstract/front door. |
-| 39 | Versioning, errata (`ERRATA.md`), and correction/withdrawal policy | **yes** | Unified `VERSION = 0.23.0` across `CITATION.cff`, `CHANGELOG.md`, 16 `papers/journal/` manuscripts, `formalization.yaml`, and `docs/BUILD_STANDARD_COMPLIANCE.md`; append-only `docs/ERRATA.md` (`E01`–`E34`). |
+| 39 | Versioning, errata (`ERRATA.md`), and correction/withdrawal policy | **yes** | Unified `VERSION = 0.27.0` across `CITATION.cff`, `CHANGELOG.md`, `formalization.yaml`, and `docs/PLAYBOOK_V13_COMPLIANCE.md`; append-only `docs/ERRATA.md`; four unpublished Zenodo draft IDs (`25120419`, `25120443`, `25120511`, `25120734`) scrubbed and all four lab PDFs + `white-paper/ERDOS_142_ATLAS.{pdf,xlsx}` rebuilt cleanly. |
 | 40 | Venue-specific AI disclosure aligned | **yes** | Disclosed consistently across arXiv, COPE, ICMJE, Zenodo, and JOSS norms without rewriting contribution history (Playbook Finding 2). |
 | 41 | Independent outside human reproduction from scratch | **no** | Internally cross-checked across multiple independent languages and kernels, but **no external human researcher** has yet reproduced the build or reviewed the mathematics (`REPLICATION.md`). |
 | 42 | All 10 review passes recorded with date and outcome | **partial** | Mechanical and multi-seat AI passes 1–9 recorded across `HARDENING_LOG.md` (`H1`–`H39`), `docs/HARDENING_AUDIT_3CYCLES.md`, `docs/HARDENING_AUDIT_V022_UNIFIED_3CYCLES.md`, `docs/HARDENING_AUDIT_V023_MULTISPECIES_3CYCLES.md`, `docs/reviews/`, `AUDIT_REVIEW.md`, and `U-1`–`U-62`; external human hostile-expert Pass 10 remains open. |
@@ -61,9 +61,9 @@ Status vocabulary: **yes** = satisfied with verifiable repository evidence; **pa
 
 ---
 
-## Part B. 10-Pass Review Protocol Status at `v0.23.0` (Playbook v1.3 §9)
+## Part B. 10-Pass Review Protocol Status at `v0.27.0` (Playbook v1.3 §9)
 
-| Pass | Lens | `v0.23.0` status | Key verification artifact |
+| Pass | Lens | `v0.27.0` status | Key verification artifact |
 |---|---|---|---|
 | 1 | Claims ledger & scope | **completed (AI-audited)** | `P1` 19-row ledger, `CLAIMS.md`, `U-31` & `U-40`–`U-58` zero-stale/tone sweeps |
 | 2 | Statement fidelity | **completed (AI-audited; human open)** | `docs/STATEMENT_FIDELITY.md`, `formalization.yaml`, `FORMALIZATION.md`, `COVERAGE.md`, `FormalAudit.lean`, `E33`/`E34` repairs |

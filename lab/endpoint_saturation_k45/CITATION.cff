@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the working paper and identify the version of the verification code used."
+type: software
+title: "Small maximal progression-free sets on intervals of every length"
+version: "0.2.0"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    affiliation: "Independent Researcher, Spokane, Washington"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+keywords:
+  - arithmetic progressions
+  - maximal independent sets
+  - saturation
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Small maximal progression-free sets on intervals of every length"
+  authors:
+    - family-names: Donahue
+      given-names: Alexander Stephen
+      affiliation: "Independent Researcher, Spokane, Washington"
+      orcid: "https://orcid.org/0009-0006-8168-9648"
+  year: 2026
+  notes: "Unrefereed working paper, version 0.2.0."

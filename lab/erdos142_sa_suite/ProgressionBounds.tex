@@ -1,0 +1,928 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\SA}{\operatorname{SA}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lab}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\title[Interval Sherali--Adams bounds]{Sherali--Adams bounds for progressions\\in intervals and finite abelian groups}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Independent Researcher, Spokane, Washington.}
+\date{December 11, 2026. Revised working paper}
+\subjclass[2020]{Primary 11B25, 90C27. Secondary 05C65, 90C05}
+\keywords{Arithmetic progressions, Sherali--Adams hierarchy, affine averaging, extremal combinatorics}
+\begin{document}
+\begin{abstract}
+We study the Sherali--Adams relaxation of the problem of selecting a large
+subset of an interval with no nonconstant arithmetic progression of length $k$.
+For every fixed $k\ge3$, we determine the limiting density at round two and
+prove stability of the affine-invariant moments. For triples at round three,
+an exact finite arrangement computation and an affine dual give the interval
+$[952/2475,\,6192/16057]$. The lower endpoint is optimal under one explicit condition
+on triple and quadruple moments. We prove second-round uniqueness on finite
+abelian groups of sufficiently large least prime divisor. Exact third-round
+computations on prime cycles show a rise at $43$ and a return to $8/21$
+at $47$.
+The computation checks local distributions and lifted inequalities separately.
+The asymptotic formula for the integer extremum in Erd\H os problem \#142
+remains open.
+\end{abstract}
+\maketitle
+
+\section{The interval problem and the relaxation}
+
+Write $[N]_0=\{0,\ldots,N-1\}$ and let $H_k(N)$ have vertex set
+$[N]_0$ and edges $\{x,x+d,\ldots,x+(k-1)d\}$ with $d>0$.
+An independent set in this hypergraph contains no nonconstant $k$-term
+arithmetic progression. Its maximum size is $r_k(N)$ \cite{erdos}.
+The linear relaxation below uses only small sets of coordinates.
+Consequently its optimum can remain a positive fraction of $N$ even when
+$r_k(N)/N$ tends to zero \cite{sz}.
+
+We specify the convention for rounds, since indices in the literature
+differ \cite{sa,laurent}. Let $y_S$ be a real moment for each set $S$ of
+size at most $r+1$, with $y_\varnothing=1$. For disjoint sets $P,Q$ define
+\[
+ A(P,Q)=\sum_{T\subseteq Q}(-1)^{|T|}y_{P\cup T}.
+\]
+Require $A(P,Q)\ge0$ when $|P|+|Q|\le r+1$. For each edge $E$ require
+\begin{equation}\label{eq:lift}
+ R(E;P,Q)=\sum_{T\subseteq Q}(-1)^{|T|}
+ \left[(k-1)y_{P\cup T}-\sum_{e\in E}y_{P\cup T\cup\{e\}}\right]\ge0
+\end{equation}
+whenever $|P|+|Q|\le r$. The objective $\SA_r(H_k(N))$ is the maximum of
+$\sum_{x\in[N]_0}y_{\{x\}}$. These are the standard multilinearized
+inequalities obtained by multiplying each edge slack by an indicator of a
+partial assignment. The moments are in $[0,1]$ by marginalization.
+At round three for triples, the row with $P$ equal to two sites of an edge
+forces its third-order moment to vanish. Nonnegativity and marginalization
+then force every fourth-order moment containing that edge to vanish.
+
+\begin{thm}\label{thm:main}
+For each fixed $k\ge3$ one has
+\[
+ \lim_{N\to\infty}\frac{\SA_2(H_k(N))}{N}
+ =\frac{(k-1)(k^2-3k+3)}{k^3-3k^2+5k-2}.
+\]
+For $k=3$ the third round satisfies
+\[
+ \frac{952}{2475}\le \lim_{N\to\infty}\frac{\SA_3(H_3(N))}{N}
+ \le\frac{6192}{16057}.
+\]
+The third-round lower bound holds for every $N\ge1$. Its proof uses
+a finite computer-assisted case check.
+\end{thm}
+
+The project's earlier certificates \cite{atlas} include the second-round
+formula for $3\le k\le17$ and the third-round bracket $[8/21,188/487]$.
+The cubic expression itself appears in that work. Here the dependence on a
+separate search at each $k$ is removed by two grid arguments.
+Our third-round construction refines the two earlier profiles
+\cite{prior}. It distinguishes six ratios of consecutive gaps in triples
+and uses the primitive gaps of selected four-site configurations. We make no claim of bibliographic priority.
+
+\section{Passing from intervals to affine profiles}
+
+Call a profile on $\Q$ affine-invariant if $y_{aS+b}=y_S$ for all
+$a,b\in\Q$, $a\ne0$. This includes reflection. Feasibility means that
+every finite row of the system above holds on rational sites with rational
+positive differences.
+
+\begin{lem}\label{lem:avg}
+The limiting objective per site exists and equals the largest singleton
+moment of a feasible affine-invariant profile on $\Q$.
+\end{lem}
+\begin{proof}
+Restriction to consecutive subintervals gives subadditivity of the
+unnormalized optima, hence existence of the limit by Fekete's lemma.
+The restriction of an invariant profile gives one direction. For the other,
+choose optimal interval moments and average them as follows.
+
+At stage $j$ include the first $j$ finite subsets of $\Q$ of size at most
+$r+1$ in an enumeration. Take $L_j$ clearing the denominators of all
+sites included so far. Use scales
+\[
+ d=\pm L_j \prod_{i=1}^j p_i^{e_i},\qquad 0\le e_i<j ,
+\]
+where $p_i$ are the successive primes. Choose $H_j\ge1$ bounding
+$|ds|$ for every site and scale in this stage. Take $N_j$ tending to
+infinity with $H_j/N_j\to0$ and $N_j>2H_j$. Average $y_{dS+t}$ uniformly
+over all these scales and over the integers $H_j\le t<N_j-H_j$.
+All terms of a fixed row eventually occur together, so positivity survives.
+The average singleton at zero differs from the full interval average by
+$O(H_j/N_j)$.
+
+For fixed $S'=aS+b$ with $S$ nonempty, eventually every prime in $a$
+occurs in the scale box. Multiplication by $a$ matches all but an
+$O_a(1/j)$ fraction of the scales, since each prime exponent is translated
+by a fixed integer. For a matched pair $d,da$, the shift $db$ is integral
+and has magnitude at most $2H_j$, by subtracting the images of corresponding
+sites. The two translation averages therefore differ by at most
+$2H_j/(N_j-2H_j)$. A diagonal subsequence gives the required invariant
+profile. The empty moment is fixed throughout.
+\end{proof}
+
+\section{Round two for every progression length}
+
+For the lower bound put
+\[
+ d_k=k^2-3k+3,\qquad e_k=k^2-k+1,\qquad
+ D_k=k^3-3k^2+5k-2,\qquad A_k=(k-1)d_k.
+\]
+Give each particular three-site atom with $s$ ones the weight $f_s/D_k$,
+where
+\[
+ (f_0,f_1,f_2,f_3)=(1,k-1,(k-1)(k-2),(k-1)(k-2)(k-3)).
+\]
+The binomially weighted sum is $D_k$. The symmetries make all marginals
+consistent. The singleton, pair and triple moments have numerators
+$A_k,(k-1)(k-2)^2,f_3$, respectively. For a fixed two-site assignment
+with $s$ ones, let $p$ fixed ones and $q$ fixed zeros be in the edge.
+The scaled slack is
+\[
+ (k-1-p)(f_s+f_{s+1})-(k-p-q)f_{s+1}
+ =(s-p)f_s+qf_{s+1}\ge0 ,
+\]
+since $f_{s+1}=(k-1-s)f_s$. Shorter assignments follow by summing
+over unused sites. Restriction from $\Q$ covers short intervals as well.
+
+\subsection{Three inequalities}
+Take an invariant profile as in Lemma~\ref{lem:avg}. Write $a,b$ for its
+common singleton and pair moments. Define
+\begin{align*}
+ F&=(k-3)b,&G&=(2k-3)b-(k-2)a,\\
+ H&=(k-1)-(3k-2)a+(3k-1)b,\\
+ U&=(k-2)G-(k-1)F,&L&=(k-1)H-kG.
+\end{align*}
+For distinct sites let $z(i,j,t)=(k-1)y_{\{i,j,t\}}-G$ and
+$T(s,t)=z(0,s,t)$. For a fixed pair $P=\{u,v\}$ put
+$Z(E,P)=\sum_{x\in E\setminus P} z(u,v,x)$. Expanding
+\eqref{eq:lift} gives
+\begin{equation}\label{eq:three}
+ Z(E,P)\le -U\quad(|E\cap P|=2),\qquad
+ Z(E,P)\ge0\quad(|E\cap P|=1),\qquad
+ Z(E,P)\le L\quad(|E\cap P|=0).
+\end{equation}
+In each case fix the sites in $E\cap P$ to one and the other sites in $P$
+to zero. Before centering, the corresponding sums of triple moments are
+at most $F$, at least $G$, and at most $H$.
+
+For the pair $\{0,j\}$, compare the edges $[0,k-1]$ and $[1,k]$
+of consecutive integers. Their sums differ only by the term at $k$.
+Consequently
+\begin{equation}\label{eq:high}
+ T(j,k)\ge U,\qquad 1\le j\le k-1.
+\end{equation}
+Here and below $T(s,t)=T(t,s)=T(cs,ct)$ for any nonzero rational $c$,
+and $T(s,k)=T(k-s,k)$ by reflection.
+
+\subsection{An oscillation estimate}
+Fix $v>0$ and put $f(x)=T(v,x)$ for negative rational $x$.
+For any $k$-term progression $E$ entirely in the negative rationals,
+apply the middle row of \eqref{eq:three} with pair $\{0,v\}$ to
+$\{0,t,\ldots,(k-1)t\}$ for each $t\in E$, reversing the order.
+Regrouping gives
+\[
+ 0\le\sum_{j=1}^{k-1}\sum_{t\in E}f(jt)\le(k-1)L .
+\]
+In particular $L\ge0$. Omitting all but the first inner sum gives
+$-(k-2)L\le\sum_{t\in E} f(t)\le L$.
+Any two distinct negative rationals are the endpoints of a
+$(k+1)$-term progression. Subtract its two length-$k$ sums to obtain
+$|f(x)-f(y)|\le(k-1)L$. Comparing a site with the average on a
+$k$-term progression containing it gives
+\[
+ |f(x)|\le \frac{(k-1)^2+k-2}{k}L\le(k-1)L.
+\]
+Translate the middle point of any triple to zero to conclude that
+\begin{equation}\label{eq:rigid}
+ |(k-1)y_{\{i,j,t\}}-G|\le(k-1)L
+ \qquad\text{for all distinct }i,j,t.
+\end{equation}
+
+\subsection{Two grid arguments}
+For even $k$ use the pair $\{0,k\}$ and the edges
+$\{1-k,3-k,\ldots,k-1\}$ and $\{2-k,4-k,\ldots,k\}$.
+The overlaps are zero and two. Their combined sum over the sites
+$\pm1,\ldots,\pm(k-1)$ is at most $L-U$. The negative part is
+nonnegative by the edge $[1-k,0]$, and the positive part is at least
+$(k-1)U$ by \eqref{eq:high}. Thus $kU\le L$.
+
+For odd $k=2h+1$ write
+\[
+ A=\sum_{j=1}^h T(1-2j,k),\qquad B=\sum_{j=1}^h T(-2j,k).
+\]
+Again $A+B\ge0$. Consider
+\[
+ S_1=\sum_{j=1}^{2h}\sum_{i=1}^k T(2j,ik).
+\]
+For fixed $j$, the edge of positive multiples of $k$ misses $\{0,2j\}$,
+so $S_1\le2hL$. For $i\ge3$ the $j$-sum is nonnegative by the edge
+$\{0,2,\ldots,4h\}$ with pair $\{0,ik\}$. The row $i=2$ contributes
+at least $2hU$ by scaling. At $i=1$ the first $h$ terms contribute
+at least $hU$, and reflection turns the remaining terms into $A$.
+Thus $3hU+A\le2hL$.
+
+Use the second sum
+\[
+ S_2=\sum_{1\le |j|\le h}\ 
+       \sum_{i\in\{2-k,4-k,\ldots,k\}} T(2j,ik).
+\]
+The edge of odd multiples misses $\{0,2j\}$, so $S_2\le2hL$.
+For $i\ne\pm1$ the $j$-sum is nonnegative by
+$\{-2h,-2h+2,\ldots,2h\}$ and $\{0,ik\}$. The terms at $i=\pm1$
+contribute at least $2(hU+B)$ by reflection through zero.
+Adding twice the first inequality to the second yields
+$8hU+2(A+B)\le6hL$, hence $4U\le3L$.
+
+\subsection{Exceptional small lengths and elimination}
+
+For $k=3,5,7$ the coefficients needed in the final elimination
+are stronger than $3/4$. The small certificates in
+Appendix~\ref{sec:small} give $3U\le L$, $11U\le3L$ and $20U\le8L$.
+In all cases we have $U\le\rho_k L$ with
+\[
+ \rho_k=\begin{cases}
+  1/3,\ 3/11,\ 2/5 & k=3,5,7,\ \text{respectively},\\
+  1/k & k\text{ even},\\
+  3/4 & k\ge9\text{ odd}.
+ \end{cases}
+\]
+Expansion cancels $b$ in the identity
+\[
+ d_k L-e_k U=(k-1)(A_k-D_k a).
+\]
+The coefficient $d_k-e_k\rho_k$ is positive. For odd $k\ge9$ this
+follows from $4d_k-3e_k=(k-1)(k-8)+1$. For even $k\ge4$,
+$2d_k-e_k=k^2-5k+5>0$ suffices. The three remaining values follow
+by substitution. We have proved the second-round assertion and
+\begin{equation}\label{eq:stab}
+ 0\le L\le \frac{(k-1)D_k}{d_k-e_k\rho_k}(A_k/D_k-a).
+\end{equation}
+
+\begin{cor}
+The optimal affine-invariant second-round profile on $\Q$ is unique.
+Every moment differs from its optimal value by at most a constant
+depending only on $k$ times the singleton deficit.
+\end{cor}
+\begin{proof}
+Let $\delta=A_k/D_k-a$. Denote the optimal pair and triple values from the
+lower construction by $b_*$ and $t_*$. Direct substitution gives
+$e_k(b-b_*)=L-(2k^2-3k+2)\delta$ and
+$(k-1)t_*=G(A_k/D_k,b_*)$. Equations \eqref{eq:rigid} and
+\eqref{eq:stab} give the claim. This concerns invariant profiles.
+The averaging argument alone does not imply uniqueness on finite intervals.
+\end{proof}
+
+
+\section{When the second-round optimum is unique on a finite group}
+Let $G$ be a nontrivial finite abelian group. We take all progressions with
+$k$ distinct sites, and write $p_0$ for the least prime divisor of $|G|$.
+An integer whose nonzero absolute value is less than $p_0$ acts bijectively
+by multiplication on $G$.
+
+\begin{thm}\label{thm:group2}
+If $p_0>\max(2k^2+2,21)$ then the round-two optimum per site on $G$
+is $A_k/D_k$. The entire optimal profile is unique, even without imposing
+invariance.
+\end{thm}
+
+\begin{proof}
+\emph{Step 1. Global averages.}
+Evaluate a template on the sites $x+td$, with $x$ uniform in $G$ and
+$d$ uniform in $G\setminus\{0\}$ independently. Every difference of
+template indices in the two grids and in Appendix~\ref{sec:small} has
+absolute value at most $\max(k^2,21)$. Thus all sites within a template
+that should be distinct stay distinct, and each ordered pair is uniform
+among the ordered distinct pairs. Affinely equivalent triples have equal
+averages. Indeed the slope taking one to the other is a quotient of
+nonzero differences of indices and hence permutes the nonzero steps.
+Translation of the base point preserves uniformity.
+
+We can therefore use the three averaged inequalities \eqref{eq:three}
+with $a,b$ the global singleton and pair means. For $L\ge0$ take the
+pair $\{0,k(k-1)+1\}$, and sum the middle inequality for
+$\{0,t,\ldots,(k-1)t\}$ over $1\le t\le k$.
+For each $1\le j<k$ the sites $jt$ over this range form an edge disjoint
+from the pair. Thus $0\le(k-1)L$. The previous grid elimination applies,
+and the uniform lower construction works on every $k$-uniform hypergraph.
+At an optimum $L=U=0$ and the mean pair moment is $b_*$.
+
+\emph{Step 2. Triple rigidity when singletons and pairs are fixed.}
+Suppose the singleton and pair moments are constant with the optimal
+values. For fixed distinct $i,j$ put
+$f(t)=y_{\{i,j,t\}}-t_*$ outside $\{i,j\}$. Let
+\[
+ B=\{i\}\cup\{i+(j-i)/d:1\le d<k\}.
+\]
+For a $k$-term progression $E$ avoiding $B$, the rows of overlap one
+at $\{i,i+(t-i),\ldots,i+(k-1)(t-i)\}$ give
+\[
+ 0\le\sum_{d=1}^{k-1}\sum_{t\in E}f(i+d(t-i))\le0 .
+\]
+The last inequality uses disjointness of the dilated edges from the pair.
+Every inner sum is nonpositive, so the sum over $E$ itself is zero.
+
+For any $x,y\notin B$ choose $u$ so that the two progressions of length
+$k+1$ from $x$ to $u$ and from $y$ to $u$ both avoid $B$ and have distinct
+sites. For the first progression at most $k|B|+1$ endpoints are excluded,
+since $u\mapsto x+s(u-x)/k$ is a bijection for $1\le s\le k$.
+The same bound holds for the second progression. Our hypothesis leaves an
+endpoint available. Subtracting consecutive $k$-site sums gives
+$f(x)=f(u)=f(y)$. The common value is zero by summing over one such edge.
+Finally, if $t=i+(j-i)/d$ with $2\le d<k$, swap $j$ and $t$.
+The site $j$ is no longer exceptional, since $dd'-1$ is a unit
+for $1\le d'<k$. This proves triple rigidity.
+
+\emph{Step 3. Prime fields.}
+First suppose $G=\mathbb F_p$. Average an arbitrary optimum over the
+finite affine group. Its singleton and pair values are the required
+constants by Step 1. Step 2 fixes every averaged triple. Hence the
+averaged profile has equality in all three kinds of rows in
+\eqref{eq:three}. Each equality is an average of nonnegative slacks.
+The original optimum must satisfy each of those equalities individually.
+
+Use hole moments $h_S=A(\varnothing,S)$ and write $h_{ij}$ for
+$h_{\{i,j\}}$. For each fixed pair the disjoint row now says
+$\sum_{t\in E}h_{ijt}=h_{ij}$. The sliding argument of Step 2 with
+forbidden set $\{i,j\}$ gives $h_{ijt}=h_{ij}/k$ everywhere off the pair.
+By symmetry every pair has a common value $v$. The mixed row with $j$
+occupied and $i$ vacant gives
+$(k-1)(v-v/k)=h_i-v$. Consequently every singleton has a common
+hole value $u$. The means fixed in Step 1 yield
+\[
+ v=k/D_k,\qquad u=e_k/D_k.
+\]
+All moments are now determined, proving the prime-field case.
+
+\emph{Step 4. Passing to the whole group.}
+Partition $G$ into cosets of a subgroup of order $p_0$. Restriction of
+an optimum to every coset is optimal, since all cosets have the same
+upper bound and their mean attains it. Thus $h_i=u$ everywhere and
+$h_{ij}=v$ within each coset.
+
+Fix a coset $X$ and $i\notin X$. Put $v_j=h_{ij}$ for $j\in X$ and
+$\mu_j=\operatorname{avg}_{t\in X\setminus\{j\}} h_{ijt}$.
+Average the disjoint row over progressions in $X$ missing $j$ and the
+mixed row over progressions in $X$ containing $j$. The stabilizer of
+$j$ in the affine group of the coset is transitive on its other sites.
+Thus
+\[
+ \frac{v_j}{k}\le\mu_j\le
+ \operatorname{avg}_{t\in X\setminus\{j\}}v_t-\frac{u-v_j}{k-1}.
+\]
+Taking means over $j$ gives $\operatorname{avg}_{j\in X}v_j\ge ku/e_k=v$.
+The global pair mean in hole coordinates is $v$ by Step 1, so every such
+average is $v$ and both inequalities are equalities for every $j$.
+Subtracting the constant solution gives
+\[
+ \left(\frac1{k(k-1)}-\frac1{p_0-1}\right)(v_j-v)=0 .
+\]
+The coefficient is nonzero. All pairs are therefore fixed. Step 2 fixes
+the triples, completing the proof.
+\end{proof}
+
+\section{A six-ratio construction for the third round}
+
+All moment numerators in this construction have common denominator
+$49500$. The empty set, a singleton and a pair receive $49500,19040,5948$.
+For three distinct sorted rational sites reduce the two successive gaps
+to relatively prime integers and put the shorter gap first. The six marked
+pairs, in the order used in the tables, are
+\[
+ \mathcal D=\{(1,2),(1,3),(1,7),(1,6),(2,7),(3,4)\}.
+\]
+An arithmetic triple and every four-set containing one get weight zero.
+An unmarked nonarithmetic triple receives $1236$. For the remaining
+triples and the four-sets with exactly one marked face use the table below.
+A face is one of the four three-site subsets.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Gaps & $(1,2)$&$(1,3)$&$(1,7)$&$(1,6)$&$(2,7)$&$(3,4)$\\
+\midrule
+Triple &2376&1408&1936&1172&1140&1172\\
+Four sites, one marked face &212&13&618&13&13&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four-sets with no marked face have weight $13$ unless they contain an
+arithmetic triple. With two or more marked faces, reduce the three
+successive gaps to primitive integers $(u,v,w)$, using reversal to
+ensure $u\le w$. For a four-set free of arithmetic triples use
+Appendix~\ref{sec:gaps}, with weight $13$ for any unlisted shape.
+This completes the profile on $\Q$.
+\subsection{Why a finite computation suffices}
+
+Normalize the tested edge to $E=\{0,1,2\}$ and let $U=(x,y,z)$ be the
+three distinct multiplier sites. The edge can overlap $U$. Rows with fewer
+than three multiplier sites are sums of full rows, since one can fix a fresh
+site first to zero and then to one and add. We work on $\Q$ before restricting
+to an interval, so fresh sites are always available.
+
+The relevant comparisons are the nine equalities of variable sites with
+anchors, and the equations
+\begin{equation}\label{eq:planes}
+ u t_i+v t_j=(u+v)t_\ell,\qquad (u,v)\in\{(1,1)\}\cup\mathcal D,
+\end{equation}
+on the triple of variables and on each pair of variables together with
+one anchor. All permutations of the three roles are used.
+There are $10(3+6\cdot6)=390$ distinct triple equations after
+deduplication and $399$ planes in all. No moment in \eqref{eq:lift}
+uses two anchors outside $U$.
+
+\begin{lem}\label{lem:pattern}
+For distinct multiplier sites the plane incidences determine every moment
+needed for the lift and for the four-site distributions on $U\cup\{e\}$,
+$e\in E$.
+\end{lem}
+\begin{proof}
+An overlap is detected by an anchor equality. With four distinct sites,
+every face has its tag determined by \eqref{eq:planes}. If two faces are
+marked, they share two sites. Send these two sites to $0,1$ by an affine
+map. Each of the remaining two coordinates is uniquely determined by its
+marked face equation, including the roles of its three sites. Consequently
+the two equations fix the primitive gaps up to reversal. All remaining
+cases use only the incidences themselves.
+\end{proof}
+
+\begin{lem}\label{lem:generic}
+Every incidence type above has a representative from three independent
+rows of the $399$ planes augmented by
+$x=B,\ y=B^2,\ z=B^3$, where $B=1048576$.
+\end{lem}
+\begin{proof}
+For a given point take a basis for the normals of the planes through it.
+The basis equations imply every other incidence because all are consistent
+at the given point. Complete the normals to a basis by coordinate rows,
+temporarily putting independent formal parameters on their right sides.
+Varying them parametrizes the full affine intersection.
+Any equation false at the original point is a nonzero affine form on this
+intersection. Include $x=y,x=z,y=z$ among these nonincidences.
+
+After multiplying by the determinant of the completed system, each such
+test is, up to sign, a $4$ by $4$ augmented determinant. All ordinary
+coordinate coefficients have magnitude at most $9$, and ordinary right
+sides at most $18$. On setting the added coordinates to the indicated
+powers of $B$, the test is a nonzero integer polynomial of degree at most
+three. Distinct parameters have distinct powers, and only the right-hand
+column contains parameters. Each coefficient has magnitude at most
+$24\cdot18\cdot9^3=314928<B$. Dividing by the lowest power present
+and reducing modulo $B$ proves that it cannot vanish. This preserves
+every required nonincidence.
+\end{proof}
+
+\subsection{Exact verification}
+For each nonsingular row triple the verifier uses Cramer's rule, retaining
+the common determinant as a scale for the sites and the edge. A negative
+determinant reflects all sites simultaneously. Ordinary determinants use
+only small integers, with products well below $2^{53}$. Whenever a generic
+coordinate occurs, all determinant and coordinate operations use
+arbitrary-precision integers. The only divisions in computing shapes
+are exact divisions by a greatest common divisor.
+
+For each subset $S$ of $U$, initialize the entry
+$2y_S-\sum_{e\in E}y_{S\cup\{e\}}$. For each multiplier site $i$,
+subtract the entry at $S\cup\{i\}$ from that at $S$ for every $S$ missing
+$i$. The eight final entries are \eqref{eq:lift}. Applying the same
+operation to the sixteen moments of $U\cup\{e\}$ yields its atom weights.
+Each family must sum to $49500$ and all entries must be nonnegative.
+Every rational four-set appears after translating one of its sites
+to the first anchor at zero. Smaller atom families follow by
+marginalization.
+
+
+For triples of ordinary planes, the arrangement is invariant under
+permutation of $x,y,z$ and reflection about $1$. We keep representatives
+with $x<y<z$ and $x+z\le2$ in normalized coordinates. Every multiplier
+assignment is still checked. We retain all nonsingular samples with
+distinct sites involving an added coordinate plane, since these extra
+planes break that symmetry.
+
+The run of \lab{SixRatios.mjs} gives the following sample counts,
+including repeated representatives.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$|U\cap E|$ & 0 & 1 & 2 & 3\\
+\midrule
+Samples & 666341 & 50530 & 2239 & 29\\
+\bottomrule
+\end{tabular}
+\end{center}
+In total there are $719139$ arrays of eight lifts and $2102322$
+arrays of sixteen atoms. Both minima are zero. The verifier encounters
+250 distinct primitive gap shapes with at least two marked faces and
+no arithmetic triple. Lemmas~\ref{lem:pattern} and \ref{lem:generic}
+establish coverage. Thus the third-round density is at least
+\[
+ \frac{19040}{49500}=\frac{952}{2475}=\frac5{13}+\frac1{32175}
+\]
+on every interval. In particular, tying all nonarithmetic triples
+outside the three old ratios $(1,2),(1,3),(1,7)$ to one common value
+can exclude better profiles.
+
+\section{Affine duals and the remaining interval}
+
+Let $t_{u,v}$ and $q_{u,v,w}$ denote triple and four-site moments with
+the indicated primitive gaps. Write $R(x,d;P,Q)$ for \eqref{eq:lift}
+on the edge $\{x,x+d,x+2d\}$. Define
+\begin{align*}
+ \Delta={}&158t_{1,8}+152t_{4,5}+112(t_{5,7}+t_{3,11})\\
+ &-252t_{1,5}-120t_{2,5}-122t_{3,5}-24t_{2,3}
+     -8(t_{2,9}+t_{5,22})\\
+ &+8(q_{5,4,6}+q_{5,4,18}-2q_{1,5,3}).
+\end{align*}
+Expanding the first table in Appendix~\ref{sec:dual} gives
+\begin{equation}\label{eq:restricted}
+ \sum_{i=1}^{19}w_iR(x_i,d_i;P_i,Q_i)=952-2475a+\Delta .
+\end{equation}
+This proves $a\le952/2475$ whenever $\Delta\le0$. Each triple in this
+expression is unmarked. The three four-sets each have one marked face,
+of type $(1,2)$, and have no arithmetic triple. Thus $\Delta=0$ in the
+construction. The bound is exact even in the larger class defined by
+$\Delta\le0$. In particular the same restricted optimum holds on
+affine-invariant interval profiles for $N\ge28$, the smallest length
+containing the first table. An invariant profile beating the construction
+by $\eta>0$ must have $\Delta\ge2475\eta$.
+
+Without a sign condition, the second table gives
+\begin{equation}\label{eq:global}
+ \sum_{i=1}^{36}w_iR(x_i,d_i;P_i,Q_i)=6192-16057a.
+\end{equation}
+For either identity expand the rows, remove supports containing an
+arithmetic triple, and collect coefficients by primitive gaps up to reversal.
+In \eqref{eq:global} the coefficients of every pair, triple and quadruple
+cancel. The script checks both identities and changes each individual
+multiplier by one to test detection of coefficient errors.
+Lemma~\ref{lem:avg} proves the unrestricted limiting upper bound.
+This finishes the proof of Theorem~\ref{thm:main}. The gap is
+\[
+ \frac{6192}{16057}-\frac{952}{2475}
+ =\frac{38936}{39741075}<10^{-3}.
+\]
+This is an $80.73\%$ reduction in width compared with $[8/21,188/487]$.
+
+\section{Prime cycles at round three}
+
+Let $\sigma_p$ be the third-round optimum divided by $p$ for the edges
+$\{x,x+d,x+2d\}$ in $\mathbb F_p$, $d\ne0$, for odd primes $p$.
+These include progressions crossing the end of a residue interval.
+
+\begin{thm}\label{thm:prime}
+For every prime $5\le p\le53$, the exact density is given below.
+The density is $8/21$ for every prime from $11$ through $41$.
+It increases at $43$, returns to $8/21$ at $47$, and increases again at $53$.
+\end{thm}
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$ & $\sigma_p$ & Dual rows & Lifts & Atoms & $A$ & $B$\\
+\midrule
+5&$2/5$&2&80&48&2&5\\
+7&$3/7$&3&280&160&12&28\\
+11&$8/21$&4&1320&576&24&63\\
+13&$8/21$&5&2288&880&16&42\\
+17&$8/21$&5&5440&1680&8&21\\
+19&$8/21$&7&7752&2176&8&21\\
+23&$8/21$&9&14168&3360&520&1365\\
+29&$8/21$&16&29232&5616&32&84\\
+31&$8/21$&16&35960&6496&48&126\\
+37&$8/21$&11&62160&9520&104&273\\
+41&$8/21$&12&85280&11856&24&63\\
+43&$282/739$&21&98728&13120&3102&8129\\
+47&$8/21$&7&129720&15840&8&21\\
+53&$5756/15059$&23&187408&20400&5756&15059\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+The affine group acts transitively on ordered pairs of distinct elements
+and on edges. Averaging preserves both the constraints and the objective.
+It suffices to use one singleton variable, one pair variable, and one
+variable per affine orbit of larger sets. For a support $S$ of size three
+or four first set the moment to zero if $S$ contains a modular arithmetic
+triple. Otherwise try each ordered pair $x,y$ of distinct sites in $S$ and
+map $t\mapsto(t-x)/(y-x)$. Delete the images $0,1$, sort the remaining
+residues in $[p]_0$, and retain the lexicographically least tuple.
+This is a complete invariant because the normalizing maps are affine
+bijections and run over the same images on equivalent supports.
+A tuple $(i)$ has key $\mathtt t_i$ and $(i,j)$ has key $\mathtt q_{pi+j}$.
+
+For the lower certificates, \lab{PrimeCycles.mjs} supplies integer numerators
+for the empty moment $M$, singleton $a$, pair $b$ and nonzero orbit
+coordinates. Divide by $M$. For each of $\binom p3$ multiplier supports
+the code checks all eight masks against the fixed edge $\{0,1,2\}$.
+For each $\{0,1,u,v\}$ with $2\le u<v<p$ it also checks all sixteen
+atom weights. Every four-set normalizes to a set of this kind.
+Marginalization handles smaller supports. As a simple example, whenever
+the table gives $8/21$, the witness uses $(M,a,b)=(21,8,2)$ with every
+higher moment zero.
+
+For each prime the code lists positive integer weights with an atom or
+edge flag and the two disjoint sets $P,Q$. Expanding these rows in
+the above coordinates gives
+\[
+ A M-Ba-\sum_\lambda c_\lambda y_\lambda,\qquad c_\lambda\ge0,
+\]
+in common numerator units, with $A,B$ given in the last two columns.
+The remaining moments are nonnegative, so $a/M\le A/B$. The
+listed witnesses attain equality. The check uses $141$ rows, $659816$
+lifts and $91728$ atom tests. In particular at $43$ the residual is
+$3102M-8129a$ and at $53$ it is $5756M-15059a$.
+The exact inequalities $21\cdot282>8\cdot739$ and
+$21\cdot5756>8\cdot15059$ prove the two strict increases.
+\end{proof}
+
+The table does not predict monotonicity or a limit as $p$ increases.
+The small values do imply an obstruction to importing the interval
+witness directly to every prime.
+
+\section{Transfer to finite abelian groups}
+
+\begin{thm}\label{thm:transfer}
+If every prime divisor of the order of a nontrivial finite abelian
+group $G$ exceeds $13122$, the normalized third-round optimum
+for three-term progressions in $G$ lies in
+$[952/2475,6192/16057]$.
+\end{thm}
+\begin{proof}
+For the upper bound restrict to cosets of a subgroup of prime order $p$.
+In each coset average over its affine group. All indices in
+\eqref{eq:global} are in $[31]_0$. Distinct sites remain distinct
+and each rational affine identification in the cancellation reduces
+modulo $p$, since the denominators and nonzero numerators of slopes
+can be chosen among site differences. Additional identifications only
+combine coefficients. Every term suppressed because of an arithmetic
+triple still vanishes. Summing the upper bound over cosets proves the claim.
+
+For the lower bound write an edge after translation as $(0,d,2d)$ with
+$d\ne0$. The three multiplier sites and the step give four group variables
+$(x,y,z,d)$. Use the homogeneous versions of the incidence equations
+\eqref{eq:planes}, including site coincidences and the test $d=0$.
+Every relevant relation is an integer linear equation on these variables.
+
+We first bound all nonzero minors of their coefficient matrix.
+Scale the fourth column by $1/2$. Sites are represented by
+$0,e_1,e_2,e_3,e_4/2,e_4$. Each row is a nonnegative combination of
+differences of vertices in $\{0,e_1,e_2,e_3,e_4\}$, with total weight at
+most $9$. This follows by writing a tagged comparison as the sum of
+two differences with coefficients $u,v$ and expanding the midpoint
+$e_4/2$ as a convex combination. A square minor of a matrix of vertex
+differences has magnitude at most one. Indeed, expand on a row with
+at most one nonzero entry, or, when none exists, use that each row
+sums to zero. Multilinearity and undoing the column scaling bound a
+minor of size $r\le4$ by $2\cdot9^r\le13122$.
+
+Fix a group tuple and take a rational row basis of its true equations.
+If a false equation belonged to their rational row span, a nonzero
+basis minor would clear the denominators by Cramer's rule.
+The minor acts invertibly on $G$, contradicting falsity. Each false
+equation therefore cuts out a proper subspace in the rational solution
+set of the true equations. A finite union of these proper subspaces
+cannot cover the solution set over $\Q$. There is a rational realization
+with exactly the same true and false tests.
+
+Define each group moment of size at most four by realizing the comparisons
+on that set over $\Q$ and using the six-ratio prescription.
+Existence follows from the same minor argument applied to the point
+variables alone. All choices of realization give the same weight because
+the tagged relations identify a marked triple, and two marked faces
+fix the affine shape by Lemma~\ref{lem:pattern}. The remaining weights depend only on face tags. For any lifted row a simultaneous realization of $(x,y,z,d)$
+agrees with all its submoments. Every atom also admits a simultaneous
+realization. Thus the rational verification gives the group lower bound.
+\end{proof}
+
+In particular the early-prime value $8/21$ cannot recur beyond this
+explicit threshold. The threshold is a sufficient bound from determinants.
+
+\section{Verification architecture and limits}
+The complete executable checks are \lab{SixRatios.mjs} and
+\lab{PrimeCycles.mjs}. Run each file with Node.js. Both are standalone.
+Candidate weights were found by floating-point linear optimization,
+followed by rational reconstruction. Only integer data enter the checks.
+The first program recomputes the arrangement proof, both interval duals
+and the round-two certificates for $3\le k\le101$. This last range
+is a regression test. Section~3 supplies the all-$k$ argument.
+The second program checks the prime-cycle lower and upper witnesses.
+Increasing any one dual weight by one changes the resulting coefficient vector.
+In some cases the modified inequality can still imply the same bound.
+
+The standalone Lean~4 source \lab{ProgressionBounds.lean} includes
+the second-round elimination conditional on the grid inequalities,
+the third-round interval row expansions and the prime-cycle arithmetic.
+The namespace \lab{IntervalSix} evaluates interval support sets by
+removing duplicates, ordering sites and reducing primitive gaps.
+The namespace \lab{PrimeDual} starts from explicit expanded linear
+inequalities, with the orbit labels of Theorem~\ref{thm:prime}.
+The Lean source includes no admitted lemmas or user-declared axioms.
+Compilation has not been confirmed. The averaging, group transfer,
+derivation of the grid inequalities, coverage of the arrangement,
+and correctness of the prime orbit enumeration are outside this
+Lean formalization. These are computer-assisted working results
+pending independent review. Neither the cyclic computation nor the
+narrow interval for the relaxation gives the asymptotic behavior
+of the integer extremum.
+
+\appendix
+\section{Small certificates for round two}\label{sec:small}
+Each entry $(w,d,u,v)$ means that \eqref{eq:three} is used with weight
+$w$, edge $\{0,d,\ldots,(k-1)d\}$ and pair $\{u,v\}$. Reverse the
+sign for overlap one to put all rows in the $\le$ direction.
+To check cancellation, for every site in the edge outside the pair sort
+the resulting triple as $x<y<z$. Collect its coefficient by the reduced
+fraction $\min(y-x,z-y)/(z-x)$. Equal fractions characterize equality
+of affine shapes including reflection. The signed coefficients sum to
+zero in every column.
+\begin{align*}
+ k=3\quad & (2,4,6,8), (1,4,4,6), (3,5,5,10), (1,5,6,9).\\[2pt]
+ k=5\quad & (1,2,6,10),(1,2,2,8),(3,2,5,10),(2,2,3,6),\\
+ & (10,2,6,8),(3,1,0,6),(3,2,2,10),(3,2,5,8).\\[2pt]
+ k=7\quad & (15,3,15,18),(1,3,3,21),(3,2,8,9),(6,2,7,8),\\
+ & (2,3,18,21),(3,3,9,21),(3,1,12,13),(3,2,12,16),\\
+ & (3,2,7,14),(2,3,4,18),(2,3,7,21),(3,1,2,12),\\
+ & (4,3,6,15),(1,3,3,18),(3,1,1,13).
+\end{align*}
+The total weights for overlaps $(2,1,0)$ are $(3,3,1),(11,12,3)$
+and $(20,26,8)$, respectively. The resulting inequalities are
+$0\le-3U+L$, $0\le-11U+3L$ and $0\le-20U+8L$.
+
+
+\clearpage
+\section{Four-site data for the lower bound}\label{sec:gaps}
+For at least two marked faces and no arithmetic triple, these are the
+118 exceptional primitive gaps. All other shapes in this case receive
+$13$. Divide the weights by $49500$ to obtain moments.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rl}
+\toprule
+Weight & Primitive gaps up to reversal\\
+\midrule
+40 & $(2,1,9)$ \\
+88 & $(2,1,5),\quad (1,3,2),\quad (3,1,7),\quad (1,5,2)$ \\
+203 & $(3,21,4),\quad (7,49,16),\quad (1,7,42),\quad (9,49,14),\quad (2,7,63)$ \\
+203 & $(1,4,3),\quad (21,3,25),\quad (2,6,3),\quad (2,14,7),\quad (6,42,7)$ \\
+203 & $(1,7,2),\quad (4,28,21),\quad (1,3,6),\quad (1,6,42),\quad (2,7,49)$ \\
+203 & $(2,14,49),\quad (3,21,28),\quad (21,3,32),\quad (3,4,28),\quad (1,7,28)$ \\
+203 & $(7,2,14),\quad (14,2,47),\quad (16,7,49),\quad (4,3,25),\quad (9,14,49)$ \\
+203 & $(1,7,6),\quad (9,7,56),\quad (3,4,17),\quad (17,4,28),\quad (3,21,32)$ \\
+203 & $(7,1,41),\quad (6,1,49),\quad (7,1,28),\quad (6,1,41),\quad (7,2,47)$ \\
+203 & $(7,2,63),\quad (4,3,49),\quad (7,41,8),\quad (1,7,48),\quad (1,6,49)$ \\
+203 & $(3,4,49),\quad (7,25,24),\quad (9,47,16),\quad (7,17,32)$ \\
+212 & $(3,1,8)$ \\
+345 & $(6,7,14),\quad (3,14,7),\quad (1,4,2),\quad (6,14,7),\quad (2,4,21)$ \\
+345 & $(1,2,18),\quad (1,6,3),\quad (4,14,7),\quad (3,4,14),\quad (1,6,12)$ \\
+345 & $(2,7,14),\quad (7,6,8),\quad (1,2,12),\quad (1,3,8),\quad (2,12,7)$ \\
+345 & $(4,14,9),\quad (6,8,7),\quad (6,1,14),\quad (2,1,4),\quad (1,2,7)$ \\
+345 & $(3,6,8),\quad (8,4,9),\quad (7,2,12),\quad (9,4,14),\quad (4,8,9)$ \\
+345 & $(3,4,8),\quad (4,3,14),\quad (4,2,7),\quad (2,1,18),\quad (1,2,9)$ \\
+345 & $(4,3,6),\quad (7,2,18),\quad (5,3,6),\quad (3,5,4),\quad (6,1,11)$ \\
+345 & $(4,3,5),\quad (1,6,14),\quad (2,7,18),\quad (2,1,11),\quad (7,5,9)$ \\
+345 & $(3,11,7),\quad (4,2,21)$ \\
+364 & $(3,1,5)$ \\
+382 & $(2,4,3)$ \\
+432 & $(5,2,14),\quad (7,1,13)$ \\
+437 & $(1,2,5)$ \\
+446 & $(1,7,4),\quad (3,13,8)$ \\
+471 & $(3,5,16)$ \\
+492 & $(1,7,1)$ \\
+533 & $(7,1,16)$ \\
+570 & $(1,7,16)$ \\
+671 & $(1,7,14)$ \\
+673 & $(2,1,21)$ \\
+758 & $(2,1,6)$ \\
+759 & $(1,6,1)$ \\
+774 & $(1,2,21)$ \\
+779 & $(2,1,2)$ \\
+811 & $(1,2,14)$ \\
+827 & $(1,2,4)$ \\
+872 & $(3,2,4)$ \\
+891 & $(3,7,14),\quad (2,1,7),\quad (4,1,7)$ \\
+912 & $(2,1,13)$ \\
+1024 & $(1,2,6)$ \\
+1320 & $(1,2,1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Interval dual data}\label{sec:dual}
+Each row lists the weight, initial site, step, occupied coordinates
+and vacant coordinates. The sets use zero-based indexing.
+
+\begin{center}
+\textbf{The conditional bound \eqref{eq:restricted}}\\[4pt]
+\small
+\begin{tabular}{rrrll}
+\toprule
+$w$ & $x$ & $d$ & $P$ & $Q$\\
+\midrule
+122 & 0 & 1 & $0,6,8$ & $\varnothing$ \\
+92 & 0 & 5 & $\varnothing$ & $1,7,8$ \\
+306 & 0 & 2 & $0$ & $1,8$ \\
+16 & 0 & 3 & $0,8,9$ & $\varnothing$ \\
+106 & 6 & 3 & $0,8,9$ & $\varnothing$ \\
+122 & 0 & 4 & $\varnothing$ & $1,3,9$ \\
+2 & 5 & 2 & $5$ & $0,6$ \\
+168 & 0 & 2 & $0$ & $9,18$ \\
+8 & 3 & 3 & $0,4,9$ & $\varnothing$ \\
+112 & 0 & 3 & $0$ & $7,14$ \\
+92 & 0 & 5 & $1,7,8$ & $\varnothing$ \\
+112 & 0 & 6 & $0$ & $7,14$ \\
+8 & 3 & 12 & $\varnothing$ & $0,5,9$ \\
+96 & 6 & 3 & $8,12$ & $0$ \\
+244 & 0 & 3 & $0,2,9$ & $\varnothing$ \\
+1109 & 0 & 1 & $2$ & $3,4$ \\
+10 & 0 & 3 & $\varnothing$ & $8,9,12$ \\
+244 & 2 & 5 & $\varnothing$ & $0,3,9$ \\
+122 & 2 & 3 & $0,6,8$ & $\varnothing$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\textbf{The unrestricted bound \eqref{eq:global}}
+\end{center}
+\begin{center}\small
+\begin{tabular}{rrrll}
+\toprule
+$w$ & $x$ & $d$ & $P$ & $Q$\\
+\midrule
+268 & 0 & 15 & $\varnothing$ & $12,14,18$ \\
+800 & 1 & 3 & $4$ & $0,8$ \\
+452 & 0 & 5 & $1,7,8$ & $\varnothing$ \\
+380 & 0 & 9 & $0,6,8$ & $\varnothing$ \\
+170 & 5 & 2 & $7$ & $0,14$ \\
+452 & 0 & 5 & $\varnothing$ & $1,7,8$ \\
+890 & 5 & 1 & $6$ & $0,12$ \\
+464 & 0 & 3 & $0,1,4$ & $\varnothing$ \\
+1286 & 0 & 1 & $0$ & $4,8$ \\
+340 & 1 & 4 & $\varnothing$ & $0,6,8$ \\
+7764 & 0 & 1 & $2$ & $3,4$ \\
+156 & 0 & 1 & $0,3$ & $9$ \\
+142 & 2 & 3 & $5$ & $0,10$ \\
+1116 & 2 & 5 & $\varnothing$ & $0,3,9$ \\
+14 & 0 & 2 & $4,5,12$ & $\varnothing$ \\
+200 & 0 & 6 & $\varnothing$ & $3,5,9$ \\
+340 & 0 & 3 & $0,2,8$ & $\varnothing$ \\
+408 & 0 & 1 & $0,6$ & $4$ \\
+\bottomrule
+\end{tabular}\hspace{1.5em}
+\begin{tabular}{rrrll}
+\toprule
+$w$ & $x$ & $d$ & $P$ & $Q$\\
+\midrule
+636 & 0 & 3 & $\varnothing$ & $8,9,12$ \\
+340 & 0 & 1 & $0,6,8$ & $\varnothing$ \\
+636 & 0 & 3 & $3,4,12$ & $\varnothing$ \\
+636 & 0 & 2 & $0$ & $9,18$ \\
+256 & 0 & 3 & $0,4,9$ & $\varnothing$ \\
+14 & 0 & 6 & $0$ & $7,14$ \\
+1540 & 0 & 3 & $0,2,9$ & $\varnothing$ \\
+224 & 0 & 9 & $0,6$ & $2$ \\
+14 & 0 & 11 & $\varnothing$ & $2,6,8$ \\
+14 & 0 & 11 & $\varnothing$ & $4,12,16$ \\
+28 & 0 & 5 & $0$ & $8,16$ \\
+7 & 4 & 3 & $7$ & $0,14$ \\
+28 & 0 & 3 & $0$ & $7,14$ \\
+28 & 0 & 3 & $6$ & $10,14$ \\
+28 & 0 & 11 & $0,14,16$ & $\varnothing$ \\
+14 & 3 & 4 & $7$ & $0,14$ \\
+28 & 0 & 13 & $\varnothing$ & $4,10,12$ \\
+28 & 0 & 10 & $\varnothing$ & $4,6,9$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{atlas} A.~S. Donahue, \emph{Erd\H os \#142 Atlas},
+revision \lab{b215cebc}, working repository,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215cebcffe5a131b517e2074b07e4afdce244b9}{permanent source snapshot}.
+See \lab{FINDINGS.tsv} entries DS21F4 and UB25F2 and
+\lab{lean/RookFolnerFourLevel.lean}, Section~3.
+\bibitem{prior} A.~S. Donahue, \emph{Interval Sherali--Adams certificates},
+earlier project files \lab{Interval142.lean} and \lab{Verify142.mjs},
+December 2026, unpublished. The first profile gives $53/138$ in its ratio-count model. The subsequent
+working manuscript \lab{IntervalSA.tex} gives $5/13$ with three marked ratios.
+\bibitem{erdos} T.~F. Bloom (ed.), \emph{Erd\H os Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{laurent} M. Laurent, A comparison of the Sherali--Adams, Lov\'asz--Schrijver,
+and Lasserre relaxations for $0$--$1$ programming, \emph{Math. Oper. Res.}
+\textbf{28} (2003), 470--496.
+\bibitem{sa} H.~D. Sherali and W.~P. Adams, A hierarchy of relaxations
+between the continuous and convex hull representations for zero-one
+programming problems, \emph{SIAM J. Discrete Math.} \textbf{3} (1990),
+411--430. \href{https://doi.org/10.1137/0403036}{doi:10.1137/0403036}.
+\bibitem{sz} E. Szemer\'edi, On sets of integers containing no $k$ elements
+in arithmetic progression, \emph{Acta Arith.} \textbf{27} (1975), 199--245.
+\end{thebibliography}
+\end{document}

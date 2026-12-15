@@ -1,0 +1,542 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Sharp All-k Uniform Interval Doubling and Binary-Tree Cantor Packing},pdfauthor={Alexander Stephen Donahue}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\bitLen}{\operatorname{bitLen}}
+\newcommand{\treeGap}{\operatorname{treeGap}}
+
+\title[Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing]{%
+  Sharp All-$k$ Uniform Interval Doubling and\\
+  Binary-Tree Cantor Packing for $r_k(N)$}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11B25; Secondary 05D10, 03B35, 68V15}
+\keywords{Erd\H{o}s--Tur\'an function, arithmetic progressions, uniform interval doubling,
+Cantor packing, linear-programming duality, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Let $r_k(N)$ denote the maximum cardinality of a subset of $\{0,1,\dots,N-1\}$ containing
+no nontrivial $k$-term arithmetic progression. We determine the global behavior of the
+uniform interval doubling ratio $\inf_{N \ge 1} r_k(2N)/r_k(N)$—and more generally the
+$M$-fold expansion ratio $\inf_{N \ge 1} r_k(MN)/r_k(N)$ for every integer $M \ge 2$—across
+all progression lengths $k$ and all positive integers $N \ge 1$ simultaneously.
+
+First, we introduce an exact integer \emph{binary-tree Cantor packing} operator with zero
+rounding loss relative to continuous Cantor scaling, proving that for all $M \ge 2$,
+$k \ge M+2$, depth $d \ge 0$, leaf count $1 \le m \le 2^d$ satisfying
+$M m (k-1)^d \le (k-1-M)(k-2)^d$, and \emph{every} integer $N \ge 1$,
+\[
+  (mM + 1)\,r_k(N) \le (m + 1)\,r_k(MN).
+\]
+Second, we establish the matching universal ceiling
+$\inf_{N \ge 1} r_k(MN)/r_k(N) \le M - 1/\lceil k/M \rceil$ attained at $N_0 = \lceil k/M \rceil$.
+Third, combining integer Bernoulli's inequality with $d = \lceil \log_2(k+1) \rceil$, we prove
+for every $k \ge 10$ and every $N \ge 1$ the explicit lower bound
+\[
+  \inf_{N \ge 1} \frac{r_k(2N)}{r_k(N)}
+  \ge 2 - \frac{2}{k} - O\!\left(\frac{\log k}{k^2}\right),
+\]
+matching the universal ceiling $2 - 2/k + O(1/k^2)$ to the exact leading constant $2/k$
+and proving $\lim_{k\to\infty}\inf_{N \ge 1} r_k(2N)/r_k(N) = 2$.
+Fourth, via exact mixed floor/ceiling linear-programming dual certificates verified across
+all residues modulo $D$, we obtain unconditional all-$N$ rational improvements strictly
+surpassing $3/2$ for $k \ge 6, 7, 8, 9, 10, 12, 16$ (namely $17/11$, $21/13$, $5/3$,
+$32/19$, $19/11$, $16/9$, $11/6$), together with higher Cantor corollaries up to $k \ge 128$
+($119/60$). Every definition and theorem is machine-checked from first principles in
+zero-Mathlib Lean~4.35.0 (\texttt{autoImplicit = false}, zero \texttt{sorry}, zero custom
+axioms, independently replayed by \texttt{leanchecker}).
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Verification, Provenance, and Scope Notice.}
+This preprint is \emph{not externally peer reviewed}. Every formal theorem stated below is
+machine-checked in core Lean~4.35.0 (zero Mathlib) inside the companion artifact
+\texttt{erdos-142-uniform-doubling-k} (code under Apache-2.0; manuscript under CC-BY-4.0),
+auditing strictly within the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+AI tools (Gemini via Antigravity) assisted with linear-programming dual certificate extraction,
+Lean~4 proof engineering, and typesetting under direct author direction and audit. This work
+resolves uniform interval doubling ratios across all $k$; it does \emph{not} resolve the open
+asymptotic conjecture of Erd\H{o}s Problem~\#142.
+
+\section{Introduction}
+
+For integers $k \ge 3$ and $N \ge 0$, the Erd\H{o}s--Tur\'an function $r_k(N)$ is the largest
+size of a subset $A \subseteq \{0,1,\dots,N-1\}$ avoiding nontrivial $k$-term arithmetic
+progressions $a, a+d, \dots, a+(k-1)d$ ($d > 0$). By Szemer\'edi's theorem~\cite{Szemeredi1975},
+$r_k(N) = o_k(N)$ as $N \to \infty$, while Behrend-type constructions~\cite{Behrend1946,Rankin1961}
+and modern Fourier/density-increment upper bounds~\cite{KelleyMeka2023,Gowers2001} govern the
+asymptotic decay rate of $r_k(N)/N$.
+
+A fundamental finite-scale structural invariant of $r_k$ is its \emph{uniform interval doubling
+ratio}
+\[
+  \rho_k(M) \;:=\; \inf_{N \ge 1} \frac{r_k(MN)}{r_k(N)} \qquad (M \ge 2),
+\]
+measuring how much cardinality an optimal $k$-AP-free set must gain when the ambient interval
+is scaled by a factor of $M$, uniformly across \emph{all} integers $N \ge 1$ without asymptotic
+cutoffs or divisibility assumptions. By subadditivity $r_k(2N) \le 2\,r_k(N)$ and monotonicity,
+$1 \le \rho_k(2) \le 2$ trivially; at $N_0 = \lceil k/2 \rceil$, one has $r_k(N_0) = N_0$ and
+$r_k(2N_0) \le 2N_0 - 1$, giving an immediate finite-scale barrier
+$\rho_k(2) \le 2 - 1/\lceil k/2 \rceil$.
+
+Prior exact lower bounds on $\rho_k(2)$ focused on isolated small progression lengths ($k=3,4,5$,
+where two-block separation yields $3/2$ at $k \ge 5$ and LP relaxations at fixed $k$ yield
+isolated rational constants). Two natural questions remained open:
+\begin{enumerate}
+  \item Does $\rho_k(2)$ actually approach $2$ uniformly over all $N \ge 1$ as $k \to \infty$,
+        and if so, does it match the first-order ceiling rate $2 - 2/k$?
+  \item Can exact all-$N$ rational lower bounds strictly improving $3/2$ be certified
+        unconditionally for every $k \ge 6$ without losing tightness to integer floor/ceiling
+        rounding?
+\end{enumerate}
+We answer both questions completely and affirmatively.
+
+\subsection{Summary of Main Theorems}
+
+All six theorems below correspond one-to-one with the formal statements in
+\texttt{PalomarChallenge.lean} and their zero-\texttt{sorry} proofs in
+\texttt{PalomarSolution.lean}.
+
+\begin{theorem}[All-$k$, All-$N$ Binary-Tree Cantor Packing Doubling]\label{thm:cantor2}
+Let $k \ge 4$, $d \ge 0$, and $1 \le m \le 2^d$ satisfy
+\[
+  2m\,(k-1)^d \;\le\; (k-3)\,(k-2)^d.
+\]
+Then for every integer $N \ge 1$,
+\[
+  (2m + 1)\,r_k(N) \;\le\; (m + 1)\,r_k(2N),
+  \qquad\text{i.e.,}\qquad
+  \frac{r_k(2N)}{r_k(N)} \;\ge\; 2 - \frac{1}{m+1}.
+\]
+\end{theorem}
+
+\begin{theorem}[General Multiplier $M \ge 2$ Binary-Tree Cantor Packing]\label{thm:cantorM}
+Let $M \ge 2$, $k \ge M + 2$, $d \ge 0$, and $1 \le m \le 2^d$ satisfy
+\[
+  M m\,(k-1)^d \;\le\; (k - 1 - M)\,(k-2)^d.
+\]
+Then for every integer $N \ge 1$,
+\[
+  (mM + 1)\,r_k(N) \;\le\; (m + 1)\,r_k(MN),
+  \qquad\text{i.e.,}\qquad
+  \frac{r_k(MN)}{r_k(N)} \;\ge\; M - \frac{M - 1}{m + 1}.
+\]
+\end{theorem}
+
+\begin{theorem}[Matching Universal Upper Ceiling]\label{thm:ceiling}
+For every $M \ge 2$ and $k \ge M + 1$, let $N_0 = \lceil k/M \rceil = \lfloor (k+M-1)/M \rfloor$.
+Then $N_0 \ge 1$ and
+\[
+  N_0\,r_k(M N_0) \;\le\; (M N_0 - 1)\,r_k(N_0),
+  \qquad\text{hence}\qquad
+  \rho_k(M) \;\le\; M - \frac{1}{\lceil k/M \rceil}.
+\]
+In particular, $\rho_k(2) \le 2 - 1/\lceil k/2 \rceil = 2 - 2/k + O(1/k^2)$.
+\end{theorem}
+
+\begin{theorem}[Exact First-Order Rate via Integer Bernoulli]\label{thm:firstorder}
+For every integer $k \ge 10$, set $d := \bitLen(k) = \lceil \log_2(k+1) \rceil$ and
+\[
+  m \;:=\; \left\lfloor \frac{(k-3)(k-1-d)}{2(k-1)} \right\rfloor.
+\]
+Then $m \ge 1$, and for every integer $N \ge 1$,
+\[
+  (2m + 1)\,r_k(N) \;\le\; (m + 1)\,r_k(2N).
+\]
+Consequently,
+\[
+  \rho_k(2) \;\ge\; 2 - \frac{1}{m+1}
+  \;=\; 2 - \frac{2}{k} - O\!\left(\frac{\log k}{k^2}\right),
+\]
+matching Theorem~\ref{thm:ceiling} to the exact leading constant $2/k$.
+\end{theorem}
+
+\begin{theorem}[Uniform All-$N$ Convergence to $2$]\label{thm:limit2}
+For every integer $q \ge 1$, there exists $K_0$ (explicitly $K_0 = 4q + 12$) such that for all
+$k \ge K_0$ and every $N \ge 1$,
+\[
+  (2q - 1)\,r_k(N) \;\le\; q\,r_k(2N).
+\]
+In particular, $\lim_{k \to \infty} \inf_{N \ge 1} \frac{r_k(2N)}{r_k(N)} = 2$.
+\end{theorem}
+
+\begin{theorem}[Sharp All-$N$ Mixed Floor/Ceiling Dual Certificates]\label{thm:smallk}
+For every integer $N \ge 1$, the following unconditional lower bounds hold:
+\begin{align*}
+  k \ge 6 &\implies 17\,r_k(N) \le 11\,r_k(2N) \quad (17/11 \approx 1.5455),\\
+  k \ge 7 &\implies 21\,r_k(N) \le 13\,r_k(2N) \quad (21/13 \approx 1.6154),\\
+  k \ge 8 &\implies 5\,r_k(N) \le 3\,r_k(2N) \quad (5/3 \approx 1.6667),\\
+  k \ge 9 &\implies 32\,r_k(N) \le 19\,r_k(2N) \quad (32/19 \approx 1.6842),\\
+  k \ge 10 &\implies 19\,r_k(N) \le 11\,r_k(2N) \quad (19/11 \approx 1.7273),\\
+  k \ge 12 &\implies 16\,r_k(N) \le 9\,r_k(2N) \quad (16/9 \approx 1.7778),\\
+  k \ge 16 &\implies 11\,r_k(N) \le 6\,r_k(2N) \quad (11/6 \approx 1.8333).
+\end{align*}
+\end{theorem}
+
+\section{Preliminaries and Block Separation}
+
+We define $r_k(N)$ directly from duplicate-free lists $A$ of natural numbers in
+$\{0, \dots, N-1\}$ avoiding nonconstant $k$-APs. The elementary properties
+$r_k(0) = 0$, $r_k(N) = N$ for $N < k$, $r_k(N) \le N - 1$ for $N \ge k \ge 3$,
+monotonicity in both $N$ and $k$, and subadditivity $r_k(M+N) \le r_k(M) + r_k(N)$ follow
+immediately from first principles without external axioms.
+
+\begin{lemma}[Fundamental Two-Block Separation]\label{lem:twoblock}
+Let $k \ge 3$ and $a, b, g \in \N$. If
+\[
+  a + b + g \;\le\; (k - 1)(g + 1),
+\]
+then $r_k(a) + r_k(b) \le r_k(a + b + g)$. Equivalently, for any total width $W \ge a + b$
+satisfying $(k - 1)(a + b) \le (k - 2)W + (k - 1)$, we have $r_k(a) + r_k(b) \le r_k(W)$.
+\end{lemma}
+
+\begin{proof}
+Let $A \subseteq [0, a)$ and $B \subseteq [0, b)$ attain $r_k(a)$ and $r_k(b)$, and form
+$U = A \cup (B + a + g) \subseteq [0, a + b + g)$. Suppose for contradiction that
+$s, s + d, \dots, s + (k-1)d \in U$ with $d > 0$. Since $A$ and $B$ are $k$-AP-free,
+the progression cannot lie wholly inside $[0, a)$ or $[a + g, a + b + g)$. Because
+$U \cap [a, a + g) = \emptyset$, there is a first crossing index $t < k - 1$ with
+$s + td < a$ and $s + (t+1)d \ge a + g$, forcing $d \ge g + 1$. Then
+$(k - 1)(g + 1) \le (k - 1)d \le s + (k - 1)d < a + b + g$, contradicting the hypothesis.
+\end{proof}
+
+Applying Lemma~\ref{lem:twoblock} inductively yields the uniform multi-block inequality:
+whenever $c a + b + c g \le (k - 1)(g + 1)$, one has
+$c\,r_k(a) + r_k(b) \le r_k(ca + b + cg)$.
+
+\section{Exact Integer Binary-Tree Cantor Packing}
+
+Naive $m$-block linear packing of $m$ intervals of width $g$ inside a single gap-separated
+strip requires $(m - 1)$ equal gaps of size $\approx W/(k-1)$, which stalls once
+$m \approx k/2$. To bypass this linear barrier and pack $\Theta(k)$ copies of $g$ inside
+$[0, N - g)$ with total overhead bounded by a small geometric factor $((k-1)/(k-2))^d$, we
+arrange the $m$ blocks as leaves of a balanced binary tree of depth $d = \lceil \log_2 m \rceil$
+and insert scale-matched separation gaps at every internal node.
+
+A standard obstacle in discrete Cantor packings is integer ceiling rounding at each internal
+node, which typically loses an additive $+1$ per level and breaks uniformity at small $N$.
+The key discovery of this section is an integer gap formula with \emph{zero rounding loss}.
+
+\begin{definition}[Exact Integer Tree Gap]\label{def:treegap}
+For $k \ge 4$ and subtree sum $s \in \N$, define
+\[
+  \treeGap(k, s) \;:=\;
+  \begin{cases}
+    0 & \text{if } s \le k - 1,\\
+    \lfloor (s - 2) / (k - 2) \rfloor & \text{if } s > k - 1.
+  \end{cases}
+\]
+\end{definition}
+
+\begin{lemma}[Simultaneous Separation and Zero-Loss Scaling]\label{lem:treegap}
+For every $k \ge 4$ and $s \in \N$, $G := \treeGap(k, s)$ satisfies both
+\[
+  s + G \;\le\; (k - 1)(G + 1)
+  \qquad\text{and}\qquad
+  (k - 2)G \;\le\; s.
+\]
+\end{lemma}
+
+\begin{proof}
+When $s \le k - 1$, $G = 0$, so $s + 0 \le k - 1 = (k - 1)(0 + 1)$ and $0 \le s$.
+When $s \ge k$, write $s - 2 = (k - 2)G + r$ with $0 \le r \le k - 3$. Then
+$(k - 2)G \le s - 2 \le s$, while
+\[
+  s + G \;=\; (k - 2)G + r + 2 + G \;=\; (k - 1)G + (r + 2) \;\le\; (k - 1)G + (k - 1)
+  \;=\; (k - 1)(G + 1). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Exact Integer Binary-Tree Cantor Packing]\label{thm:packing}
+For every $k \ge 4$, $d \ge 0$, $g \in \N$, and $1 \le m \le 2^d$, there exists an integer
+span $W \in \N$ such that
+\[
+  m\,r_k(g) \;\le\; r_k(W)
+  \qquad\text{and}\qquad
+  (k - 2)^d W \;\le\; m\,(k - 1)^d g.
+\]
+\end{theorem}
+
+\begin{proof}
+Induct on $d$. For $d = 0$, $m = 1$ and $W = g$ suffices. For $d + 1$, if $m \le 2^d$ the
+induction hypothesis already yields $W$ satisfying the tighter bound
+$(k-2)^{d+1} W \le (k-2) m (k-1)^d g \le m (k-1)^{d+1} g$. Otherwise $2^d < m \le 2^{d+1}$;
+split $m = a + b$ with $a = \lfloor m/2 \rfloor$ and $b = m - a$, so $1 \le a, b \le 2^d$.
+By induction we obtain spans $W_a, W_b$ packing $a$ and $b$ copies of $g$. Put
+$s := W_a + W_b$, $G := \treeGap(k, s)$, and $W := s + G$.
+By Lemma~\ref{lem:treegap} and Lemma~\ref{lem:twoblock},
+\[
+  m\,r_k(g) \;=\; a\,r_k(g) + b\,r_k(g) \;\le\; r_k(W_a) + r_k(W_b) \;\le\; r_k(W).
+\]
+Furthermore, Lemma~\ref{lem:treegap} gives $(k - 2)W = (k-2)s + (k-2)G \le (k-1)s$, whence
+\[
+  (k - 2)^{d+1} W \;\le\; (k - 1)(k - 2)^d (W_a + W_b)
+  \;\le\; (k - 1)(a + b)(k - 1)^d g \;=\; m\,(k - 1)^{d+1} g. \qedhere
+\]
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:cantor2}--\ref{thm:limit2}}
+
+\begin{proof}[Proof of Theorems~\ref{thm:cantorM} and~\ref{thm:cantor2}]
+Fix $M \ge 2$, $k \ge M + 2$, $N \ge 1$, and set $g := \lfloor (MN - 1)/(k - 1) \rfloor$.
+Then $(k - 1)g \le MN - 1 < (k - 1)(g + 1)$ and $g \le N$.
+Since $(M - 1)(N - g) + N + (M - 1)g = MN \le (k - 1)(g + 1)$, uniform multi-block
+separation gives
+\begin{equation}\label{eq:pack1}
+  (M - 1)\,r_k(N - g) + r_k(N) \;\le\; r_k(MN).
+\end{equation}
+Combining~\eqref{eq:pack1} with subadditivity $r_k(N) \le r_k(N - g) + r_k(g)$ yields
+\begin{equation}\label{eq:ineq1}
+  M\,r_k(N) \;\le\; r_k(MN) + (M - 1)\,r_k(g).
+\end{equation}
+Next, Theorem~\ref{thm:packing} supplies $W$ with $m\,r_k(g) \le r_k(W)$ and
+$(k - 2)^d W \le m (k - 1)^d g$. Since $(k - 1)g \le MN$, we have $(k - 1 - M)g \le M(N - g)$.
+Multiplying by $(k - 2)^d$ and using the hypothesis $Mm(k-1)^d \le (k-1-M)(k-2)^d$:
+\[
+  (k - 2)^d M W \;\le\; M m (k - 1)^d g \;\le\; (k - 1 - M)(k - 2)^d g \;\le\; (k - 2)^d M(N - g),
+\]
+so $W \le N - g$ and $m\,r_k(g) \le r_k(N - g)$. Substituting into~\eqref{eq:pack1} gives
+\begin{equation}\label{eq:ineq2}
+  (M - 1)m\,r_k(g) + r_k(N) \;\le\; r_k(MN).
+\end{equation}
+Multiplying~\eqref{eq:ineq1} by $m$ and adding~\eqref{eq:ineq2} cancels $(M - 1)m\,r_k(g)$
+identically, producing $(mM + 1)\,r_k(N) \le (m + 1)\,r_k(MN)$. Setting $M = 2$ gives
+Theorem~\ref{thm:cantor2}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ceiling}]
+With $N_0 = \lceil k/M \rceil = \lfloor (k + M - 1)/M \rfloor$ and $k \ge M + 1 \ge 3$,
+we have $1 \le N_0 < k$ (since $2N_0 \le M N_0 \le k + M - 1 < 2k$) and $M N_0 \ge k$.
+Therefore $r_k(N_0) = N_0$ and $r_k(M N_0) \le M N_0 - 1$, so
+$N_0\,r_k(M N_0) \le (M N_0 - 1)\,r_k(N_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:firstorder} and~\ref{thm:limit2}]
+By induction on $d \le k - 1$, one verifies the exact integer Bernoulli inequality
+\begin{equation}\label{eq:bernoulli}
+  (k - 1)^d (k - 1 - d) \;\le\; (k - 2)^d (k - 1) \qquad (k \ge 3,\; 0 \le d \le k - 1).
+\end{equation}
+For $k \ge 10$ and $d = \bitLen(k)$, strong induction yields $k < 2^d$ and
+$d \le \lfloor k/2 \rfloor + 1$, whence $k - 1 - d \ge 3$ and
+$m = \lfloor (k-3)(k-1-d)/(2(k-1)) \rfloor$ satisfies $1 \le m \le k < 2^d$.
+Moreover, $2(k-1)m \le (k-3)(k-1-d)$; multiplying by $(k-1)^d$, applying~\eqref{eq:bernoulli},
+and cancelling $(k-1) > 0$ yields $2m(k-1)^d \le (k-3)(k-2)^d$. Theorem~\ref{thm:cantor2}
+then gives Theorem~\ref{thm:firstorder}. For Theorem~\ref{thm:limit2}, taking $k \ge 4q + 12$
+forces $k - 1 - d \ge 2(q - 1) + 5$, hence $m \ge q - 1$, and monotonicity of
+$(2m+1)/(m+1)$ yields $(2q - 1)\,r_k(N) \le q\,r_k(2N)$ for all $N \ge 1$.
+\end{proof}
+
+\section{Sharp All-\texorpdfstring{$N$}{N} Mixed Floor/Ceiling Dual Certificates}
+
+For small $k \in \{6, 7, 9, 10, 12\}$, the binary-tree Cantor bound of Theorem~\ref{thm:cantor2}
+can be sharpened substantially across \emph{all} $N \ge 1$ by formulating a mixed floor/ceiling
+linear program on the $4D$ variables
+\[
+  f_a(N) \;:=\; r_k\!\left(\fl_D(a,N)\right), \qquad
+  c_a(N) \;:=\; r_k\!\left(\cl_D(a,N)\right) \qquad (1 \le a \le 2D),
+\]
+where $\fl_D(a,N) := \lfloor aN/D \rfloor$ and $\cl_D(a,N) := \lceil aN/D \rceil = \lfloor (aN + D - 1)/D \rfloor$.
+Observe that $f_D(N) = c_D(N) = r_k(N)$ and $f_{2D}(N) = c_{2D}(N) = r_k(2N)$ for every $N \ge 1$.
+The valid all-$N$ inequalities are:
+\begin{itemize}
+  \item \emph{Monotonicity:} $f_a \le f_b$ whenever $a \le b$;
+  \item \emph{Exact mixed subadditivity:} $f_{a+b} \le f_a + c_b$ and $c_{a+b} \le c_a + c_b$
+        (always true for all $N \ge 1$);
+  \item \emph{Exact all-$N$ two-block separation:} $\mathsf{sep\_fff}$ holds unconditionally
+        whenever $(k_0 - 1)(a + b) \le (k_0 - 2)W$, while mixed types
+        $\mathsf{sep\_fcf}$, $\mathsf{sep\_fcc}$, $\mathsf{sep\_ccc}$ hold for all $N \ge 1$
+        and all $k \ge k_0$ whenever $(k_0 - 1)(a+b) \le (k_0 - 2)W$ \emph{and} both
+        $x_a(r) + y_b(r) \le z_W(r)$ and
+        $(k_0 - 1)(x_a(r) + y_b(r)) \le (k_0 - 2)z_W(r) + (k_0 - 1)$
+        hold for every residue $r \in \{0, 1, \dots, D - 1\}$.
+\end{itemize}
+
+\begin{remark}[Edge-Case Detection by the Lean~4 Kernel]
+During formalization, an initial LP extraction script checked only the separation inequality
+$(k_0-1)(x_a+y_b) \le (k_0-2)z_W + (k_0-1)$ across residues $r$ without simultaneously enforcing
+$x_a + y_b \le z_W$. At $N = 1$, a triple with $x_a = 0, y_b = 1, z_W = 0$ satisfies
+$(k_0 - 1)\cdot 1 \le 0 + (k_0 - 1)$ despite having negative gap $z_W - x_a - y_b = -1$.
+Lean's kernel immediately rejected that constraint via \texttt{decide}, prompting explicit
+enforcement of both inequalities; every rational ratio in Theorem~\ref{thm:smallk} survived
+unchanged (with $k \ge 6$ simplifying from $17$ to $12$ active inequalities).
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Unconditional lower bounds on $\rho_k(2)$ (valid for all $k \ge k_0$ and all $N \ge 1$)
+versus the universal ceiling $2 - 1/\lceil k/2 \rceil$ (Theorem~\ref{thm:ceiling}).}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}rllllrl@{}}
+\toprule
+$k_0$ & Lower bound & Decimal & Ceiling & Decimal & Gap & Proof method \\
+\midrule
+6   & $17/11$  & $1.5455$ & $5/3$   & $1.6667$ & $0.1212$ & Mixed LP dual ($D=25$, 12 ineqs) \\
+7   & $21/13$  & $1.6154$ & $7/4$   & $1.7500$ & $0.1346$ & Mixed LP dual ($D=18$, 13 ineqs) \\
+8   & $5/3$    & $1.6667$ & $7/4$   & $1.7500$ & $0.0833$ & Cantor tree ($d=1, m=2$) \\
+9   & $32/19$  & $1.6842$ & $9/5$   & $1.8000$ & $0.1158$ & Mixed LP dual ($D=24$, 25 ineqs) \\
+10  & $19/11$  & $1.7273$ & $9/5$   & $1.8000$ & $0.0727$ & Mixed LP dual ($D=27$, 11 ineqs) \\
+12  & $16/9$   & $1.7778$ & $11/6$  & $1.8333$ & $0.0556$ & Mixed LP dual ($D=22$, 13 ineqs) \\
+16  & $11/6$   & $1.8333$ & $15/8$  & $1.8750$ & $0.0417$ & Cantor tree ($d=3, m=5$) \\
+20  & $15/8$   & $1.8750$ & $19/10$ & $1.9000$ & $0.0250$ & Cantor tree ($d=3, m=7$) \\
+32  & $25/13$  & $1.9231$ & $31/16$ & $1.9375$ & $0.0144$ & Cantor tree ($d=4, m=12$) \\
+64  & $57/29$  & $1.9655$ & $63/32$ & $1.9688$ & $0.0032$ & Cantor tree ($d=5, m=28$) \\
+128 & $119/60$ & $1.9833$ & $127/64$& $1.9844$ & $0.0010$ & Cantor tree ($d=6, m=59$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As an explicit illustration, the 12-inequality certificate for $k \ge 6$ at $D = 25$ sums
+\begin{align*}
+  &2(f_6 + c_{19} - f_{25}) + 2(f_8 + c_{17} - f_{25}) + 2(f_{10} + c_{15} - f_{25})
+   + 2(f_{21} + c_4 - f_{25}) + 2(f_{23} + c_2 - f_{25}) \\
+  &\quad + (f_{15} - 2f_6) + 2(c_{15} - f_8 - c_4) + 2(c_{15} - f_{10} - c_2)
+   + (f_{50} - f_{15} - f_{25}) \\
+  &\quad + 6(c_{50} - c_{15} - c_{25}) + 2(f_{50} - f_{21} - c_{19})
+   + 2(f_{50} - f_{23} - c_{17}) \;=\; 11\,r_k(2N) - 17\,r_k(N) \;\ge\; 0,
+\end{align*}
+with every intermediate variable cancelling identically (zero residual slack).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm, y=4.3cm]
+  % Axes: x = log2(k/4) from k=4 (x=0) to k=128 (x=5), y = ratio from 1.30 to 2.02
+  \draw[->] (-0.1,1.30) -- (5.35,1.30) node[right] {\small $k$ (log scale)};
+  \draw[->] (0,1.28) -- (0,2.04) node[above] {\small $\rho_k(2)$};
+
+  % Horizontal reference lines
+  \draw[dashed, gray!60] (0,2.00) -- (5.2,2.00) node[right, black] {\scriptsize $2.00$};
+  \draw[dotted, gray!50] (0,1.50) -- (5.2,1.50);
+  \draw[dotted, gray!50] (0,1.75) -- (5.2,1.75);
+  \draw[dotted, gray!50] (0,1.90) -- (5.2,1.90);
+
+  % Y ticks
+  \foreach \y/\lbl in {1.30/1.30, 1.50/1.50, 1.75/1.75, 1.90/1.90, 2.00/2.00} {
+    \draw (0,\y) -- (-0.07,\y) node[left] {\scriptsize \lbl};
+  }
+  % X ticks: log2(k/4)
+  \foreach \x/\lbl in {0/4, 0.585/6, 1.0/8, 1.585/12, 2.0/16, 3.0/32, 4.0/64, 5.0/128} {
+    \draw (\x,1.30) -- (\x,1.285) node[below] {\scriptsize \lbl};
+  }
+
+  % Universal Ceiling 2 - 1/ceil(k/2)
+  \draw[thick, blue!75!black]
+    (0.000,1.5000) -- (0.322,1.6667) -- (0.585,1.6667) -- (0.807,1.7500) --
+    (1.000,1.7500) -- (1.170,1.8000) -- (1.322,1.8000) -- (1.585,1.8333) --
+    (2.000,1.8750) -- (2.322,1.9000) -- (3.000,1.9375) -- (4.000,1.9688) --
+    (5.000,1.9844);
+
+  % Our Machine-Checked All-N Lower Bounds (Dual Certs + Cantor Tree)
+  \draw[thick, red!75!black]
+    (0.000,1.3333) -- (0.322,1.5000) -- (0.585,1.5455) -- (0.807,1.6154) --
+    (1.000,1.6667) -- (1.170,1.6842) -- (1.322,1.7273) -- (1.585,1.7778) --
+    (2.000,1.8333) -- (2.322,1.8750) -- (3.000,1.9231) -- (4.000,1.9655) --
+    (5.000,1.9833);
+
+  % Data points (true circles because x=..., y=... does not distort shapes)
+  \foreach \x/\y in {0.585/1.5455, 0.807/1.6154, 1.000/1.6667, 1.170/1.6842,
+                     1.322/1.7273, 1.585/1.7778, 2.000/1.8333, 2.322/1.8750,
+                     3.000/1.9231, 4.000/1.9655, 5.000/1.9833} {
+    \fill[red!75!black] (\x,\y) circle[radius=1.6pt];
+  }
+  \foreach \x/\y in {0.585/1.6667, 1.000/1.7500, 1.585/1.8333, 2.000/1.8750,
+                     3.000/1.9375, 4.000/1.9688, 5.000/1.9844} {
+    \fill[blue!75!black] (\x,\y) circle[radius=1.4pt];
+  }
+
+  % Legend
+  \draw[thick, blue!75!black] (2.35,1.47) -- (2.75,1.47)
+    node[right, black] {\scriptsize Universal ceiling $2 - 1/\lceil k/2\rceil$ (Thm.~\ref{thm:ceiling})};
+  \draw[thick, red!75!black] (2.35,1.38) -- (2.75,1.38)
+    node[right, black] {\scriptsize Certified all-$N$ lower bounds (Thms.~\ref{thm:cantor2} \&~\ref{thm:smallk})};
+\end{tikzpicture}
+\caption{Pinching of $\rho_k(2) = \inf_{N \ge 1} r_k(2N)/r_k(N)$ between the exact universal
+ceiling (Theorem~\ref{thm:ceiling}) and our machine-checked all-$N$ lower bounds
+(Theorems~\ref{thm:cantor2}, \ref{thm:firstorder}, and~\ref{thm:smallk}) for $4 \le k \le 128$.}
+\label{fig:pinch}
+\end{figure}
+
+\section{Lean 4 Verification Architecture}
+
+The formalization is organized under \texttt{erdos-142-uniform-doubling-k} with Lean~4.35.0
+and zero external dependencies (zero Mathlib, \texttt{autoImplicit = false},
+\texttt{relaxedAutoImplicit = false}):
+\begin{itemize}
+  \item \texttt{PalomarChallenge.lean}: zero-import statement file with definitions
+        \texttt{IsKAPFree}, \texttt{ValidSet}, \texttt{maxUpTo}, \texttt{r}, and
+        \texttt{bitLen}, plus all six headline theorem signatures.
+  \item \texttt{UniformDoublingK/Defs.lean}: character-for-character identical definitions
+        separated so \texttt{PalomarSolution.lean} has zero \texttt{sorry} in its entire
+        transitive import closure.
+  \item \texttt{UniformDoublingK/Core.lean}: first-principles theory of $r_k(N)$,
+        Lemma~\ref{lem:twoblock}, Theorem~\ref{thm:packing}, and Theorems~\ref{thm:cantor2}--\ref{thm:limit2}.
+  \item \texttt{UniformDoublingK/DualCerts.lean}: Theorem~\ref{thm:smallk} and the four
+        higher Cantor corollaries ($k \ge 20, 32, 64, 128$).
+  \item \texttt{PalomarSolution.lean}, \texttt{NonVacuity.lean}, \texttt{VerifyAxioms.lean},
+        \texttt{Falsify/}: disjoint Palomar discharge, concrete non-vacuity witnesses,
+        \texttt{\#print axioms} audit (strictly \texttt{[propext, Classical.choice, Quot.sound]}),
+        and three negative falsification controls verified to fail elaboration.
+  \item \texttt{scripts/verify\_suite1.py}: independent Python verifier checking exact
+        rational cancellation, Cantor tree recurrence, Bernoulli bounds through $k = 512$, and
+        exact backtracking values of $r_k(N)$ for small $(k, N)$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{Behrend1946}
+F.~A. Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{ErdosTuran1936}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On some sequences of integers},
+J.\ London Math.\ Soc.\ \textbf{11} (1936), 261--264.
+
+\bibitem{Gowers2001}
+W.~T. Gowers,
+\emph{A new proof of Szemer\'edi's theorem},
+Geom.\ Funct.\ Anal.\ \textbf{11} (2001), 465--588.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka,
+\emph{Strong bounds for 3-progressions},
+Proc.\ 64th IEEE Symp.\ Found.\ Comput.\ Sci.\ (FOCS 2023), 933--973.
+
+\bibitem{Rankin1961}
+R.~A. Rankin,
+\emph{Sets of integers containing not more than a given number of terms in arithmetical progression},
+Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+
+\bibitem{Szemeredi1975}
+E.~Szemer\'edi,
+\emph{On sets of integers containing no $k$ elements in arithmetic progression},
+Acta Arith.\ \textbf{27} (1975), 199--245.
+
+\end{thebibliography}
+
+\end{document}

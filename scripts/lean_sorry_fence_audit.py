@@ -55,6 +55,8 @@ FENCED_SORRY_CAPS: dict[str, tuple[int, str]] = {
     "opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean": (1, "pinned external ComparatorChallenges template"),
     "research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean": (40, "Lean backlog sketches of another lane; every open statement is admitted on purpose"),
     "research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean": (5, "Lean backlog sketches of another lane; every open statement is admitted on purpose"),
+    "lab/uniform_doubling_k/PalomarChallenge.lean": (6, "Palomar challenge statement surface; all 6 theorems discharged with zero sorry in lab/uniform_doubling_k/PalomarSolution.lean"),
+    "lab/planar_notch_obstruction/PalomarChallenge.lean": (4, "Palomar challenge statement surface; all 4 theorems discharged with zero sorry in lab/planar_notch_obstruction/PalomarSolution.lean"),
 }
 
 

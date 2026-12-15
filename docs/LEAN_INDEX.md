@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1029 |
-| Lake projects | 22 |
-| Files in no Lake project | 421 |
-| `theorem` + `lemma` declarations | 17915 |
-| Files with at least one real `sorry` | 7 |
-| Real `sorry` occurrences | 62 |
-| Files importing Mathlib | 153 |
+| `.lean` files indexed | 1091 |
+| Lake projects | 25 |
+| Files in no Lake project | 455 |
+| `theorem` + `lemma` declarations | 19481 |
+| Files with at least one real `sorry` | 9 |
+| Real `sorry` occurrences | 72 |
+| Files importing Mathlib | 162 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -43,7 +43,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
+| `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | no | 4 | 185 | 0 |
 | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | no | 23 | 412 | 0 |
+| `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | yes | 13 | 66 | 4 |
+| `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | no | 11 | 83 | 6 |
 | `lean` | `leanprover/lean4:v4.35.0` | no | 446 | 10932 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
 | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
@@ -63,11 +66,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 421 | 4216 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 455 | 5448 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
+- `lab/joint_frontier_v3` requires: none
 - `lab/neon_spectral_sos/lean` requires: none
+- `lab/planar_notch_obstruction` requires: mathlib
+- `lab/uniform_doubling_k` requires: none
 - `lean` requires: none
 - `lean/palomar_ag26_universal` requires: none
 - `lean/palomar_ag27_spectral_sos` requires: none
@@ -128,6 +134,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/frontier_v21_chain/palomar/Challenge.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lab/frontier_v21_chain/palomar/NonVacuity.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `lab/frontier_v21_chain/palomar/Solution.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib Solution) |
+| `lab/joint_frontier_v3/Higher.lean` | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | 75 | 0 | no | lake target (lean_lib Higher) |
+| `lab/joint_frontier_v3/LogTransfer.lean` | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | 42 | 0 | no | lake target (lean_lib LogTransfer) |
+| `lab/joint_frontier_v3/Radix.lean` | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | 52 | 0 | no | lake target (lean_lib Radix) |
+| `lab/joint_frontier_v3/Twelve.lean` | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | 16 | 0 | no | lake target (lean_lib Twelve) |
 | `lab/neon_spectral_sos/lean/Challenge.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lab/neon_spectral_sos/lean/NegativeTamperTest.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
 | `lab/neon_spectral_sos/lean/NeonSpectralSos.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib NeonSpectralSos) |
@@ -151,6 +161,30 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/neon_spectral_sos/lean/NeonSpectralSos/PositionalGamesProofs.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 18 | 0 | no | lake target (lean_lib NeonSpectralSos) |
 | `lab/neon_spectral_sos/lean/Solution.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Solution) |
 | `lab/neon_spectral_sos/lean/VerifyAxioms.lean` | `lab/neon_spectral_sos/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lab/planar_notch_obstruction/Falsify/BadBetaAboveEighth.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lab/planar_notch_obstruction/Falsify/BadBetaAtTwelfth.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lab/planar_notch_obstruction/Falsify/BadBound.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lab/planar_notch_obstruction/NonVacuity.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 5 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 4 | 4 | yes | lake target (lean_lib PalomarChallenge) |
+| `lab/planar_notch_obstruction/PalomarSolution.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 4 | 0 | no | lake target (lean_lib PalomarSolution) |
+| `lab/planar_notch_obstruction/PlanarNotch.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 0 | 0 | no | lake target (lean_lib PlanarNotch) |
+| `lab/planar_notch_obstruction/PlanarNotch/Core.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 15 | 0 | yes | lake target (lean_lib PlanarNotch) |
+| `lab/planar_notch_obstruction/PlanarNotch/Defs.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 0 | 0 | yes | lake target (lean_lib PlanarNotch) |
+| `lab/planar_notch_obstruction/PlanarNotch/FiniteGrid.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 18 | 0 | no | lake target (lean_lib PlanarNotch) |
+| `lab/planar_notch_obstruction/PlanarNotch/MeasureBridge.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 3 | 0 | yes | lake target (lean_lib PlanarNotch) |
+| `lab/planar_notch_obstruction/PlanarNotch/UniformGap.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 14 | 0 | no | lake target (lean_lib PlanarNotch) |
+| `lab/planar_notch_obstruction/VerifyAxioms.lean` | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
+| `lab/uniform_doubling_k/Falsify/BadCeiling.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lab/uniform_doubling_k/Falsify/BadGap.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lab/uniform_doubling_k/Falsify/BadMonotonicity.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | in project dir; not a declared lake target |
+| `lab/uniform_doubling_k/NonVacuity.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 6 | 6 | no | lake target (lean_lib PalomarChallenge) |
+| `lab/uniform_doubling_k/PalomarSolution.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib PalomarSolution) |
+| `lab/uniform_doubling_k/UniformDoublingK.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib UniformDoublingK) |
+| `lab/uniform_doubling_k/UniformDoublingK/Core.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 33 | 0 | no | lake target (lean_lib UniformDoublingK) |
+| `lab/uniform_doubling_k/UniformDoublingK/Defs.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib UniformDoublingK) |
+| `lab/uniform_doubling_k/UniformDoublingK/DualCerts.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 26 | 0 | no | lake target (lean_lib UniformDoublingK) |
+| `lab/uniform_doubling_k/VerifyAxioms.lean` | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
 | `lab/atlas_review_20261130/CutoffDensity.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib CutoffDensity) |
 | `lab/cutoff22-23-55/Cutoff22Replay.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_exe cutoff22_replay) |
 | `lab/cutoff22-future/BlockInduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib BlockInduction) |
@@ -787,6 +821,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_depth_limit/Total.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/behrend_depth_limit/Upper.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/behrend_signed_radius/SignedRadius.lean` | _(none)_ | _(none)_ | 54 | 0 | yes | not in any Lake project |
+| `lab/capset_world_record/Alphabets7D.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/capset_world_record/BootstrapRecord.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `lab/capset_world_record/FlagTable22222.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/capset_world_record/PivotCodeS28.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/capset_world_record/Sync27.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/capset_world_record/VerifyAxioms.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/dflow17/DFlow17.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
@@ -837,6 +877,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/edge_transfer/Squared.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/edge_transfer/Threshold.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/edge_transfer/TwoSquares.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
+| `lab/endpoint_saturation_k45/Endpoint142.lean` | _(none)_ | _(none)_ | 76 | 0 | no | not in any Lake project |
 | `lab/entropy_distance/CycleCount.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/entropy_distance/CycleCover.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project |
 | `lab/entropy_distance/CycleWitness.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
@@ -854,6 +895,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/entropy_transfer/Host.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/entropy_transfer/Peeling.lean` | _(none)_ | _(none)_ | 33 | 0 | no | not in any Lake project |
 | `lab/entropy_transfer/SamplingDeletion.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/erdos142_sa_suite/FiveThirteenths.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `lab/erdos142_sa_suite/IntervalBounds.lean` | _(none)_ | _(none)_ | 61 | 0 | no | not in any Lake project |
+| `lab/erdos142_sa_suite/ProgressionBounds.lean` | _(none)_ | _(none)_ | 84 | 0 | no | not in any Lake project |
+| `lab/erdos142_sa_suite/ProgressionFrontier.lean` | _(none)_ | _(none)_ | 101 | 0 | no | not in any Lake project |
 | `lab/exact_cardinality/BlockBound.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
 | `lab/exact_cardinality/Budget.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
 | `lab/exact_cardinality/FourierBound.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
@@ -878,9 +923,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/five_blocks/Lower.lean` | _(none)_ | _(none)_ | 35 | 0 | no | not in any Lake project |
 | `lab/five_thirds/Envelope.lean` | _(none)_ | _(none)_ | 21 | 0 | no | not in any Lake project |
 | `lab/growth_bridge/GrowthBridge.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/h5_five/AffineRealization.lean` | _(none)_ | _(none)_ | 102 | 0 | no | not in any Lake project |
 | `lab/h5_five/Chart5.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/h5_five/OrbitCover5.lean` | _(none)_ | _(none)_ | 55 | 0 | no | not in any Lake project |
+| `lab/h5_five/OrbitCover5Data.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/h5_five/Pencil54.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
-| `lab/h5_five/Witness70.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/h5_five/Witness70.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/interval_growth/IntervalGrowth.lean` | _(none)_ | _(none)_ | 42 | 0 | no | not in any Lake project |
 | `lab/interval_l2_13/AffineInterval.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/interval_l2_13/AffineSeventh.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
@@ -907,6 +955,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/mb5_boundary/Menu.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/mb5_boundary/Pairing.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/mesh_barrier/MeshBarrier.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/midpoint_potentials/Adaptive.lean` | _(none)_ | _(none)_ | 41 | 0 | yes | not in any Lake project |
+| `lab/midpoint_potentials/Allowance.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/midpoint_potentials/Frame.lean` | _(none)_ | _(none)_ | 8 | 0 | yes | not in any Lake project |
+| `lab/midpoint_potentials/OneGap.lean` | _(none)_ | _(none)_ | 25 | 0 | yes | not in any Lake project |
+| `lab/midpoint_potentials/Tower.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project |
+| `lab/multiband_lifts/MultibandBound.lean` | _(none)_ | _(none)_ | 48 | 0 | no | not in any Lake project |
+| `lab/multiband_lifts/ThreeBandFive.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project |
+| `lab/multiband_lifts/TwoBandSevenEight.lean` | _(none)_ | _(none)_ | 35 | 0 | no | not in any Lake project |
 | `lab/nearest_dimension/NearestDimension.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
 | `lab/one_sided/Margin.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/order_criterion/Calibrate.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
@@ -940,6 +996,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/partition_law/Windows.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/period_transfer/PeriodTransfer.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
 | `lab/persistent_gap/PersistentGap.lean` | _(none)_ | _(none)_ | 98 | 0 | yes | not in any Lake project |
+| `lab/planar_notch_blowup/NotchBlowup.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `lab/planar_notch_blowup/NotchGeometry.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `lab/planar_notch_blowup/OrderedField.lean` | _(none)_ | _(none)_ | 48 | 0 | no | not in any Lake project |
+| `lab/planar_notch_blowup/PlanarNotchBlowup.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project |
+| `lab/planar_notch_blowup/VerifyAxioms.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/post_szekeres_algebra/PostSzekeresAlgebra.lean` | _(none)_ | _(none)_ | 40 | 0 | no | not in any Lake project |
 | `lab/power_profiles/Drift.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/power_profiles/Fusion.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/power_profiles/Mass.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1012,6 +1074,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_stability/Equivalence.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Extremal.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Five.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `lab/scale_stability/FiveAsymptotic.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
 | `lab/scale_stability/FiveTransfer.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Inner.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/scale_stability/Outer.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
@@ -1068,6 +1131,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/stride_centers/Stride.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/stride_centers/Variance.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `lab/stride_centers/Variation.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/strip6/Strips.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `lab/subquarter_bridges/Erdos160Subquarter.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
+| `lab/subquarter_bridges/RankinK17Ghost16.lean` | _(none)_ | _(none)_ | 72 | 0 | no | not in any Lake project |
 | `lab/three_part_splits/BlockSeven.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/three_part_splits/Charge.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
 | `lab/three_part_splits/Endpoint.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
@@ -1079,7 +1145,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/three_part_splits/Three.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/torus7/Collinear.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/torus7/Constraints.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
-| `lab/torus7/Grid.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/torus7/Grid.lean` | _(none)_ | _(none)_ | 211 | 0 | no | not in any Lake project |
 | `lab/torus7/Lines.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/torus7/Main.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/torus7/Plane.lean` | _(none)_ | _(none)_ | 13 | 0 | yes | not in any Lake project |
@@ -1088,6 +1154,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/torus7/Rigidity.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/torus7/Triangle.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
 | `lab/tower_envelope/Certificate.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `lab/tower_envelope_record/Certificate.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Board.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Budget.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Count.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1108,6 +1175,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_prefix/Tracking.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/uniform_prefix/UniformPrefix.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/uniform_variation/UniformVariation.lean` | _(none)_ | _(none)_ | 92 | 0 | no | not in any Lake project |
+| `lab/ut4_f2_nonabelian/UT4F2Exact.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1124,10 +1192,22 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Every real `sorry`
 
-62 real `sorry` occurrence(s) in 7 file(s). Every one is listed below with its line number and the declaration that encloses it.
+72 real `sorry` occurrence(s) in 9 file(s). Every one is listed below with its line number and the declaration that encloses it.
 
 | File | Line | Enclosing declaration | Recorded axiom status |
 | --- | --- | --- | --- |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 86 | `theorem` `PlanarNotch.Palomar.all_beta_uniform_gap_exponential` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 94 | `theorem` `PlanarNotch.Palomar.all_beta_full_domain_impossibility` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 118 | `theorem` `PlanarNotch.Palomar.all_beta_finite_grid_obstruction` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 136 | `theorem` `PlanarNotch.Palomar.all_beta_arbitrary_measurable_deletion_exponential` | depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 47 | `theorem` `UniformDoublingK.Palomar.all_k_cantor_doubling` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 58 | `theorem` `UniformDoublingK.Palomar.all_k_general_multiplier_cantor` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 67 | `theorem` `UniformDoublingK.Palomar.universal_ceiling_all_M` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 77 | `theorem` `UniformDoublingK.Palomar.all_k_exact_first_order_rate` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 85 | `theorem` `UniformDoublingK.Palomar.inf_doubling_tends_to_two` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 99 | `theorem` `UniformDoublingK.Palomar.small_k_sharp_all_N_bounds` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
 | `lean/Erdos142Patched.lean` | 23 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
@@ -1199,7 +1279,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-421 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+455 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1290,6 +1370,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_depth_limit/Total.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/behrend_depth_limit/Upper.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/behrend_signed_radius/SignedRadius.lean` | 54 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/capset_world_record/Alphabets7D.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/capset_world_record/BootstrapRecord.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `lab/capset_world_record/FlagTable22222.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/capset_world_record/PivotCodeS28.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/capset_world_record/Sync27.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/capset_world_record/VerifyAxioms.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/comb042_replay/ReturnCone.lean` | 5 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/comb042_replay/WalkRankings.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/dflow17/DFlow17.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
@@ -1340,6 +1426,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/edge_transfer/Squared.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/edge_transfer/Threshold.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/edge_transfer/TwoSquares.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/endpoint_saturation_k45/Endpoint142.lean` | 76 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_distance/CycleCount.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_distance/CycleCover.lean` | 12 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_distance/CycleWitness.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
@@ -1357,6 +1444,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/entropy_transfer/Host.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_transfer/Peeling.lean` | 33 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_transfer/SamplingDeletion.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/erdos142_sa_suite/FiveThirteenths.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `lab/erdos142_sa_suite/IntervalBounds.lean` | 61 | 0 | no | _not referenced by a CI driver_ |
+| `lab/erdos142_sa_suite/ProgressionBounds.lean` | 84 | 0 | no | _not referenced by a CI driver_ |
+| `lab/erdos142_sa_suite/ProgressionFrontier.lean` | 101 | 0 | no | _not referenced by a CI driver_ |
 | `lab/exact_cardinality/BlockBound.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/exact_cardinality/Budget.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/exact_cardinality/FourierBound.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
@@ -1381,9 +1472,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/five_blocks/Lower.lean` | 35 | 0 | no | _not referenced by a CI driver_ |
 | `lab/five_thirds/Envelope.lean` | 21 | 0 | no | _not referenced by a CI driver_ |
 | `lab/growth_bridge/GrowthBridge.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/AffineRealization.lean` | 102 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Chart5.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/OrbitCover5.lean` | 55 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/OrbitCover5Data.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Pencil54.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
-| `lab/h5_five/Witness70.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Witness70.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_growth/IntervalGrowth.lean` | 42 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_l2_13/AffineInterval.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_l2_13/AffineSeventh.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
@@ -1410,6 +1504,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/mb5_boundary/Menu.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/mb5_boundary/Pairing.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/mesh_barrier/MeshBarrier.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/midpoint_potentials/Adaptive.lean` | 41 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/midpoint_potentials/Allowance.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/midpoint_potentials/Frame.lean` | 8 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/midpoint_potentials/OneGap.lean` | 25 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/midpoint_potentials/Tower.lean` | 14 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/multiband_lifts/MultibandBound.lean` | 48 | 0 | no | _not referenced by a CI driver_ |
+| `lab/multiband_lifts/ThreeBandFive.lean` | 18 | 0 | no | _not referenced by a CI driver_ |
+| `lab/multiband_lifts/TwoBandSevenEight.lean` | 35 | 0 | no | _not referenced by a CI driver_ |
 | `lab/nearest_dimension/NearestDimension.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
 | `lab/one_sided/Margin.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/order_criterion/Calibrate.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
@@ -1443,6 +1545,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/partition_law/Windows.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/period_transfer/PeriodTransfer.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
 | `lab/persistent_gap/PersistentGap.lean` | 98 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/planar_notch_blowup/NotchBlowup.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `lab/planar_notch_blowup/NotchGeometry.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `lab/planar_notch_blowup/OrderedField.lean` | 48 | 0 | no | _not referenced by a CI driver_ |
+| `lab/planar_notch_blowup/PlanarNotchBlowup.lean` | 25 | 0 | no | _not referenced by a CI driver_ |
+| `lab/planar_notch_blowup/VerifyAxioms.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/post_szekeres_algebra/PostSzekeresAlgebra.lean` | 40 | 0 | no | _not referenced by a CI driver_ |
 | `lab/power_profiles/Drift.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/power_profiles/Fusion.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/power_profiles/Mass.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -1515,6 +1623,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/scale_stability/Equivalence.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Extremal.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Five.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `lab/scale_stability/FiveAsymptotic.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/FiveTransfer.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Inner.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/scale_stability/Outer.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
@@ -1571,6 +1680,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/stride_centers/Stride.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/stride_centers/Variance.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
 | `lab/stride_centers/Variation.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/strip6/Strips.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/subquarter_bridges/Erdos160Subquarter.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
+| `lab/subquarter_bridges/RankinK17Ghost16.lean` | 72 | 0 | no | _not referenced by a CI driver_ |
 | `lab/three_part_splits/BlockSeven.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/three_part_splits/Charge.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/three_part_splits/Endpoint.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
@@ -1582,7 +1694,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/three_part_splits/Three.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Collinear.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Constraints.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/torus7/Grid.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/torus7/Grid.lean` | 211 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Lines.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/torus7/Main.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Plane.lean` | 13 | 0 | yes | _not referenced by a CI driver_ |
@@ -1591,6 +1703,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/torus7/Rigidity.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Triangle.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
 | `lab/tower_envelope/Certificate.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `lab/tower_envelope_record/Certificate.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Board.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Budget.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Count.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -1611,6 +1724,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_prefix/Tracking.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/uniform_prefix/UniformPrefix.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/uniform_variation/UniformVariation.lean` | 92 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ut4_f2_nonabelian/UT4F2Exact.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | 0 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Vacuity.lean` | 12 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1638,6 +1752,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1029 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1091 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

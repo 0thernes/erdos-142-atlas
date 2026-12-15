@@ -1,0 +1,24 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "UniformDoublingK.Palomar.all_k_cantor_doubling",
+    "UniformDoublingK.Palomar.all_k_general_multiplier_cantor",
+    "UniformDoublingK.Palomar.universal_ceiling_all_M",
+    "UniformDoublingK.Palomar.all_k_exact_first_order_rate",
+    "UniformDoublingK.Palomar.inf_doubling_tends_to_two",
+    "UniformDoublingK.Palomar.small_k_sharp_all_N_bounds"
+  ],
+  "definition_names": [
+    "UniformDoublingK.Palomar.IsKAPFree",
+    "UniformDoublingK.Palomar.ValidSet",
+    "UniformDoublingK.Palomar.maxUpTo",
+    "UniformDoublingK.Palomar.r",
+    "UniformDoublingK.Palomar.bitLen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,122 @@
+All 47 printed masks match Lean witnesses.
+Radix-45 intersection table verified.
+v25.8.2
+
+{
+  k: 4,
+  b: 5,
+  cycles: 20,
+  omitted: [ 0, 4 ],
+  steps: [ 1, -1 ],
+  topCases: 12
+}
+{
+  k: 5,
+  b: 45,
+  cycles: 1980,
+  omitted: [
+     0,  1,  2,  3,  4,  5,  7, 11,
+    13, 14, 15, 20, 23, 28, 29, 30,
+    32, 36, 38, 39, 40, 41, 42, 43,
+    44
+  ],
+  steps: [
+     6,  8,  8,  7,  2,  7,  5,  5,
+     3, -2,  1, -1,  1, -3,  2, -6,
+    -5, -5, -7, -2, -7, -8, -8, -6,
+    -9
+  ],
+  topCases: 176
+}
+Direct check 4 1 1
+Direct check 4 2 2
+Direct check 4 3 3
+Direct check 4 4 3
+Direct check 4 5 4
+Direct check 4 14 8
+Direct check 4 15 9
+Direct check 4 16 9
+Direct check 4 24 9
+Direct check 4 25 12
+Direct check 4 26 12
+Direct check 4 74 24
+Direct check 4 75 27
+Direct check 4 76 27
+Direct check 4 124 27
+Direct check 4 125 36
+Direct check 4 126 36
+Direct check 5 1 1
+Direct check 5 2 2
+Direct check 5 3 3
+Direct check 5 4 4
+Direct check 5 5 4
+Direct check 5 44 20
+Direct check 5 45 20
+Direct check 5 46 26
+Direct check 5 179 64
+Direct check 5 180 80
+Direct check 5 181 80
+Direct check 5 224 80
+Direct check 5 225 80
+Direct check 5 226 80
+Direct check 5 2024 400
+Direct check 5 2025 400
+Direct check 5 2026 400
+Direct check 5 8099 1280
+Direct check 5 8100 1600
+Direct check 5 8101 1600
+PASS
+
+f0f7393ed9376af40973ad0cc176b3cd4fae2289d424dd737185a889772dc184 Endpoint142.tex
+b316b0b3e03a23374f9a7a4d8ea551d498f5e4da3427c47af583d1ddd2cdb5cc Endpoint142.lean
+6b8f72872a777261fac856543ca08fb965d8b2d798f03e68e207962d803a1455 EndpointCheck.mjs
+Masks accepted 47 { '4': 16, '5': 186 }
+Signed table and cycle test accepted
+k3_d4 period 9 weight 4 first step 9
+k3_d13 period 19 weight 6 first step 19
+k3_d19 period 27 weight 8 first step 27
+k3_d27a period 28 weight 8 first step 28
+k3_d27b period 28 weight 8 first step 28
+k3_d28 period 29 weight 8 first step 29
+k3_d39 period 52 weight 12 first step 52
+k3_d52 period 65 weight 14 first step 65
+k4_d27 period 35 weight 14 first step 35
+k5_d7 period 25 weight 16 first step 25
+Doubling arithmetic [
+  '189/260', '49/65',
+  '203/260', '259/325',
+  '259/325', '259/325',
+  '259/325', '259/345',
+  '259/345', '37/50',
+  '37/50',   '39/50',
+  '39/50',   '13/15',
+  '13/15',   '13/15',
+  '13/15'
+]
+r3(24) 10 optima 2 best achievable from each size-six left half { '8': 16, '9': 9 }
+N=69 3.495289532149853 nearest scaled loss 0.11662815196340529 other choice 0.09083034906397452
+Countermodel 1 1 1
+Countermodel 2 1 2
+Countermodel 4 3 4
+PASS. This review checks arithmetic and finite certificates. It does not compile Lean or TeX.
+
+verify_endpoint_lift.js passed [[7, 4], [11, 6]]
+verify_three_halves.js passed [[3, 2], [3, 2]]
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+'Endpoint142.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint142.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint142.fourPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint142.fivePowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint142.comparisons' does not depend on any axioms
+'Endpoint142.fourPrefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint142.fivePrefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+note: Running TeX ...
+note: Rerunning TeX because "Endpoint142.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `Endpoint142.pdf` (98.3583984375 KiB)
+note: Writing `Endpoint142.log` (12.0830078125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+
+Replay passed

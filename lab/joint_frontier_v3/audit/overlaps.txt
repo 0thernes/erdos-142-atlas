@@ -1,0 +1,14 @@
+Images in Lean order, zero-based indices
+43 12 10 12 10 18 12 12
+12 43 12 10 18 10 12 12
+10 12 43 18 10 12 10 12
+12 10 18 43 12 10 12 10
+10 18 10 12 43 12 10 14
+18 10 12 10 12 43 14 10
+12 12 10 12 10 14 43 12
+12 12 12 10 14 10 12 43
+Intersecting neighborhood indices [(0, 5), (1, 4), (2, 3)]
+One neighborhood 145236663337723139373039612426
+Each nonempty pair intersection 27043120090000
+Union 1161893306701785033854956629408
+This count does not check the progressions of all candidate sets.

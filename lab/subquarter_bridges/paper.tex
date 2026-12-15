@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,array}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{15,68,80}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Subquarter Bridges in Zero-Mathlib Lean 4: Erdos Problem 160 up to s < 1/4 and Collapse of the Adjacent-Length Ghost to [3, 16]}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{Subquarter Bridges: Erd\H{o}s \#160 \& $[3,16]$ Ghost}}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{\color{ink}\bfseries Subquarter Bridges in Zero-Mathlib Lean~4:\\
+Erd\H{o}s Problem \#160 up to $s<1/4$ and Collapse of the\\
+Adjacent-Length Ghost to $[3,16]$}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formalize two sharp combinatorial consequences of subquarter upper bounds
+for three-term arithmetic progression-free sets ($r_3(N)\le N\cdot 2^{-c(\log_2 N)^s}$
+for every $s<1/4$, such as the December~2026 Lean~4 formalization of
+\texttt{c0ldzy17} beyond Raghavan's $1/5$ exponent) in standalone, zero-Mathlib
+Lean~4.36.0. First, for Erd\H{o}s problem \#160 (coloring $[0,N)$ so every
+nonconstant $4$-AP receives at least three distinct colors), we prove
+unconditionally that every color class restricted to $[0,\lfloor(2N+1)/3\rfloor)$
+is $3$-AP-free, yielding $m\le k\cdot r_3(m)$ and immediately pushing the
+stretched-exponential coloring lower bound from $s=2/11$ all the way to every
+$s<1/4$. Second, we formalize from first principles a general all-degree
+discrete Leibniz rule, Rankin's sphere-constant theorem for arbitrary degree
+$M\ge 0$, general order-$r$ carry-free digit peeling, and the complete
+four-layer Rankin construction for $k=17$, proving unconditionally that
+$N\le 2^{49u+30}\,r_{17}(N)$ on every fifth-root shell
+$2^{u^5}\le N\le 2^{(u+1)^5}$ ($u\ge 7$). At the discrete scale
+$L_{11/50}(n)=\lfloor(\log_2 n)^{11/50}\rfloor$ (where $1/5<11/50<1/4$), this
+proves unconditionally $\neg\mathrm{Large}(L_{11/50},17)$ and collapses the
+unnamed adjacent-length ghost in Erd\H{o}s problem \#142 from $[3,64]$ down
+to $[3,16]$. Both Lean modules compile with \texttt{-DwarningAsError=true},
+zero \texttt{sorry}, and strictly standard axioms.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D10, 05D05, 68V20.
+
+\section{Introduction}
+Write $r_k(N)$ for the maximum size of a subset of $[0,N)\cap\Z$ containing no
+nonconstant $k$-term arithmetic progression. Recent progress on $r_3(N)$—from
+Kelley--Meka ($s=1/12$), Bloom--Sisask ($s=1/9$), and Raghavan ($s=1/5$) to
+the December~2026 all-subquarter exponent $s<1/4$ (formalized in Lean~4 by
+\texttt{c0ldzy17}~\cite{subquarter})—unlocks two immediate regime transitions
+whose elementary combinatorial sides had not yet been machine-checked.
+
+\begin{theorem}[Erd\H{o}s \#160 finite reduction and subquarter bridge]\label{thm:160}
+Let $c:[0,N)\to[0,k)$ be any $k$-coloring such that every nonconstant $4$-AP
+$\{a,a+d,a+2d,a+3d\}\subset[0,N)$ ($d>0$) takes at least three distinct colors.
+Set $m=\lfloor(2N+1)/3\rfloor$. Then:
+\begin{enumerate}
+\item Every color class $\{x<m : c(x)=j\}$ is $3$-AP-free, and hence $m\le k\,r_3(m)$.
+\item Whenever $2^L\cdot r_3(m)\le m$ ($N\ge 1$), necessarily $2^L\le k$.
+\end{enumerate}
+In particular, any subquarter bound $2^{\lfloor(\log_2 m)^s/A\rfloor}r_3(m)\le m$
+for $s\in(2/11,1/4)$ (such as $s=11/50=0.22$) forces
+$k\ge 2^{\lfloor(\log_2\lfloor(2N+1)/3\rfloor)^s/A\rfloor}$, advancing the
+stretched-exponential exponent for Erd\H{o}s problem \#160 from $2/11$ all the
+way up to $1/4$.
+\end{theorem}
+
+\begin{theorem}[Unconditional Rankin $k=17$ bound and collapse to {$[3,16]$}]\label{thm:ghost}
+Define the discrete scale $L_{11/50}(n)=\max\{t\in\N : t^{50}\le(\lfloor\log_2 n\rfloor)^{11}\}$,
+and write $\mathrm{Large}(L,k)$ for $\exists A>0,\exists B,\forall n\ge B,\;2^{L(n)/A}r_k(n)\le n$.
+Then:
+\begin{enumerate}
+\item \emph{(Unconditional Rankin bound.)} For every integer $u\ge 7$ and every
+      $N$ with $2^{u^5}\le N\le 2^{(u+1)^5}$,
+      \[
+        N \;\le\; 2^{49u+30}\,r_{17}(N).
+      \]
+\item \emph{(Unconditional negation at $k=17$.)} $\neg\,\mathrm{Large}(L_{11/50},17)$.
+\item \emph{(Ghost collapse to $[3,16]$.)} Assuming $\mathrm{Large}(L_{11/50},3)$,
+      there exist an index $j\in\{3,4,\ldots,16\}$ and $P>0$ such that for every
+      $H\ge 2$ and every $b\in\N$, there exists $y\ge b$ such that for all $n$
+      with $n\le y\le n^H$,
+      \[
+        2^{L_{11/50}(n)/P}\,r_j(n) \;\le\; r_{j+1}(n).
+      \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Progressive collapse of the unnamed adjacent-length ghost interval $[3,k-1]$.}
+\smallskip
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+3-AP Upper Bound Regime & Exponent $s$ & Rankin Ceiling $k=2^m+1$ & Ghost Interval \\
+\midrule
+Kelley--Meka (2023) & $1/12$ & $4097$ ($m=12$) & $[3,4096]$ \\
+Bloom--Sisask (2023) & $1/9$ & $513$ ($m=9$) & $[3,512]$ \\
+Raghavan (2025) & $1/5$ & $65$ ($m=6$) & $[3,64]$ \\
+\textbf{Subquarter ($s=11/50<1/4$, here)} & $\mathbf{11/50}$ & $\mathbf{17\;(m=4)}$ & $\mathbf{[3,16]}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:160} (\texttt{Erdos160Subquarter.lean})}
+If $\{a,a+d,a+2d\}\subset[0,m)$ with $d>0$ and $3(m-1)<2N$, then
+$2(a+3d)=3(a+2d)-a\le 3(m-1)<2N$, whence $a+3d<N$. Thus any monochromatic
+$3$-AP in $[0,m)$ extends to a $4$-AP in $[0,N)$ using at most two distinct
+colors, violating the coloring condition. Summing the cardinalities of the $k$
+color classes over $[0,m)$ gives $m=\sum_{j<k}|c^{-1}(j)\cap[0,m)|\le k\,r_3(m)$.
+Dividing by $r_3(m)>0$ immediately yields $2^L\le k$ whenever $2^L r_3(m)\le m$.
+
+\section{General Rankin Sphere-Constant Theorem and $k=17$ Bound}
+Write $(\Delta^0 f)(j)=f(j)$ and $(\Delta^{r+1} f)(j)=(\Delta^r f)(j+1)-(\Delta^r f)(j)$.
+By induction on $r$ using Pascal's identity, we prove the discrete Leibniz rule
+\[
+ \Delta^r(fg)(j)=\sum_{k=0}^r \binom{r}{k}(\Delta^k f)(j)(\Delta^{r-k}g)(j+k).
+\]
+If $\Delta^{M+1} f=0$ on $[0,2M]$, every term with $k\neq M$ vanishes in
+$\Delta^{2M}(f^2)(0)$, giving the exact top-difference formula
+\[
+ \Delta^{2M}(f^2)(0)=\binom{2M}{M}\bigl(\Delta^M f(0)\bigr)^2.
+\]
+Consequently, if $a_0,\ldots,a_{d-1}$ satisfy $\Delta^{M+1} a_i=0$ on $[0,2M]$
+and their energy $E(j)=\sum_{i<d} a_i(j)^2$ is constant on $[0,2M]$, then
+$0=\Delta^{2M} E(0)=\binom{2M}{M}\sum_{i<d}(\Delta^M a_i(0))^2$, forcing
+$\Delta^M a_i=0$ for all $i$. Downward induction on $M$ forces every $a_i$ to be
+constant (\texttt{rankin\_sphere\_constant}).
+
+For any order $r\ge 1$ and digit bound $0\le c_j<B$ with $2^{r-1}B\le q$,
+induction on $r$ yields $|\Delta^r c|<2^{r-1}B\le q$, so $\Delta^r(c+qC)=0$
+forces $\Delta^r c=0$ and $\Delta^r C=0$ (\texttt{digit\_peel}). Stacking four
+layers with difference orders $(2,3,5,9)$ and carry margins $(2,4,16,256)$
+yields a family \texttt{Rankin17} with zero nonconstant $17$-APs
+(\texttt{rankin17\_no\_ap}). Injectively packing the four shift/radius
+coordinates and within-slice rank yields the exact finite bound
+\[
+ B_1^{d_1}B_2^{d_2}B_3^{d_3}B_4^{d_4} \;\le\;
+ \prod_{\ell=1}^3(d_\ell B_\ell^2+q_{\ell+1}^{d_{\ell+1}}+1)\cdot(d_4 B_4^2+1)\,r_{17}(N).
+\]
+On each fifth-root shell $2^{u^5}\le N\le 2^{(u+1)^5}$ ($u\ge 7$), setting
+$d_1=d_2=d_3=d_4=u$, choosing the largest $B_1$ with $(2B_1)^u\le N$ (so
+$N\le 2(2B_1)^u$ via an elementary Bernoulli inequality), and setting exact
+powers of two $q_2=2^{4u^3+2u^2}$, $q_3=2^{8u^2+4u+1}$, $q_4=2^{16u+10}$
+makes the three intermediate factors telescope against $q_2^u q_3^u q_4^u$,
+leaving $N\le 2^{49u+30}r_{17}(N)$. Evaluating along the exact tower
+$n=2^{v^{50}}$ (where $u=v^{10}$ and $L_{11/50}(n)=v^{11}$) contradicts
+$2^{L_{11/50}(n)/A}r_{17}(n)\le n$ as soon as $v\ge 50A+38$, proving
+$\neg\mathrm{Large}(L_{11/50},17)$ unconditionally. Combining this with
+\texttt{power\_windows} gives Theorem~\ref{thm:ghost}.
+
+\section{Lean~4 Verification Architecture}
+Both modules compile cleanly with standalone Lean~4.36.0
+(\texttt{-DwarningAsError=true}, zero Mathlib, zero \texttt{sorry}, zero custom
+axioms). All 16 audited theorems across \texttt{Erdos160Subquarter.lean} and
+\texttt{RankinK17Ghost16.lean} depend solely on standard Lean axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, or none).
+The analytic input $\mathrm{Large}(L_{11/50},3)$ (supplied by~\cite{subquarter})
+is an explicit hypothesis to \texttt{ghost\_collapses\_to\_3\_16} and
+\texttt{erdos160\_subquarter\_family}; all other claims, including
+$m\le k\,r_3(m)$, $N\le 2^{49u+30}r_{17}(N)$, and $\neg\mathrm{Large}(L_{11/50},17)$,
+are unconditional.
+
+\section*{Disclosure}
+This research note was developed with AI assistance and has not undergone
+external peer review. All Lean~4 files and verification scripts are released
+under Apache-2.0.
+
+\begin{thebibliography}{9}\raggedright\small
+\bibitem{problem} T.~F.~Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142} and
+\href{https://www.erdosproblems.com/160}{Erd\H{o}s problem 160}.
+\bibitem{rankin} R.~A.~Rankin,
+Sets of integers containing not more than a given number of terms in
+arithmetical progression, \emph{Proc.\ Roy.\ Soc.\ Edinburgh Sect.~A}
+\textbf{65} (1961), 332--344.
+\bibitem{subquarter} \texttt{c0ldzy17},
+\href{https://github.com/c0ldzy17/roth-subquarter}{Formalization of all-subquarter bounds for $r_3(N)$ ($s<1/4$)},
+Lean~4 repository, December 2026.
+\bibitem{windows} A.~S.~Donahue,
+\emph{Adjacent progression windows},
+\texttt{erdos-142-atlas/lab/adjacent\_windows}, December 2026.
+\end{thebibliography}
+\end{document}

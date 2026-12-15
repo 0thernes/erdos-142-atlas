@@ -1,0 +1,558 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsfonts,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\definecolor{ink}{RGB}{15,64,79}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Sharp uniform coefficients for progression saturation and weighted adjacent gaps}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{Progression saturation and weighted gaps}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cert}[4]{#1 & #2 & #3 & \texttt{#4}\\}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\title{\color{ink}\bfseries Sharp uniform coefficients for progression\\
+saturation and weighted adjacent gaps}
+\author{Alexander Stephen Donahue\\[3pt]\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{December 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct small inclusion-maximal progression-free sets at every
+interval length. For $k\in\{4,6,10,12\}$ put $\alpha_k=\log_{k+1}(k-1)$.
+The minimum size $s_k(N)$ of such a set is at most
+$(k-1)(N/(k-1))^{\alpha_k}$. The uniform coefficient is best possible
+at this exponent. A signed product lemma and 87 finite certificates
+suffice. For maximum sizes, we give a separate weighted selection
+theorem. Under an endpoint gap, one fixed adjacent pair captures at
+least a $1/d$ fraction of the weight along a subsequence of any
+prescribed sequence of samples in a chain of $d$ comparisons.
+The same centers support comparisons of maxima, counts and periodic
+densities across growing intervals. We also determine the overlap
+correction for eight neighborhoods of a 43-site witness.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11B25, 11B75. Secondary 05D05, 68V15.\\
+\textbf{Keywords.} Arithmetic progressions, saturation, weighted density, Lean 4.
+
+\section{Introduction}
+Write $[N]_0=\{0,\ldots,N-1\}$. A subset is $k$-free if it contains
+no progression $x+id$ for $0\le i<k$ with $d>0$.
+Let $r_k(N)$ be the maximum size of such a set.
+An inclusion-maximal $k$-free set admits no extra site. Its
+\emph{minimum} possible size is $s_k(N)$. The asymptotic formula for
+$r_k(N)$ in Erd\H{o}s problem \#142 \cite{problem} remains open.
+
+\begin{theorem}\label{main}
+For $k\in\{4,6,10,12\}$ and every integer $N\ge1$,
+\[
+ \boxed{\quad s_k(N)\ \le\ (k-1)\left(\frac{N}{k-1}\right)^{\alpha_k},
+ \qquad\alpha_k=\frac{\log(k-1)}{\log(k+1)}.\quad}
+\]
+The least $C$ for which $s_k(N)\le C N^{\alpha_k}$ at all such
+lengths is $(k-1)^{1-\alpha_k}$.
+\end{theorem}
+The coefficient is forced by a short interval. The theorem gives no
+matching exponent lower bound as $N$ tends to infinity.
+
+\newpage
+\section{Preliminaries and formal proof}
+We generalize the signed endpoint construction of the
+Erd\H{o}s \#142 Atlas \cite{atlas} and the five-term proof
+in \cite{second}. The four-term alphabet also appears in the
+author's earlier local work with coefficient $3/2$.
+Our concern is the cost of passing from powers to all lengths.
+
+\begin{definition}
+Write $P_k(l,h;A)$ when $A\subseteq[l]_0$ is $k$-free
+and each $x\in[h]_0$ has a signed integer step $d$ with
+$x+id\in A$ for $1\le i<k$. A digit set $D\subseteq[b]_0$ is
+admissible if it has this coverage on $[b]_0$ and no cyclic
+$k$-term progression of nonzero step modulo $b$, even allowing
+repeated terms.
+\end{definition}
+When $l\le N\le h$, the property gives maximality on $[N]_0$.
+A missing site forces a nonzero step. A negative step is reversed
+to obtain an increasing progression. A site already present can use
+step zero.
+
+\begin{lemma}[Signed product]\label{product}
+If $P_k(l,h;A)$ holds and $D$ is admissible in base $b\ge2$, then
+$P_k(bl,bh;bA+D)$ holds and $|bA+D|=|A||D|$.
+\end{lemma}
+\begin{proof}
+Division with remainder gives unique coordinates. Reducing a progression
+in the product modulo $b$ forces its step to be divisible by $b$.
+Its quotient coordinates would then form a forbidden progression in
+$A$. For coverage write $x=bq+r<bh$ with $0\le r<b$. If $u,v$ are
+the signed steps at $q,r$, then $bu+v$ works at $x$ by the identity
+$x+i(bu+v)=b(q+iu)+(r+iv)$.
+\end{proof}
+
+For the four values in Theorem~\ref{main}, $b=k+1$ is prime and
+$D=\{1,\ldots,k-1\}$. The two missing digits 0 and $k$ use $+1$
+and $-1$. A nonzero modular step visits $k$ distinct residues in
+$k$ terms, exceeding $|D|=k-1$. Lean tests the four alphabets
+directly. Set $g=k-1$. The table gives a threshold $a$, a lower
+exponent $q/p$ and an upper exponent $s/r$ for each case.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$k$ & $b$ & $a$ & $ab$ & $q/p$ & $s/r$ & $\alpha_k$ & rows\\
+\midrule
+4 & 5 & 11 & 55 & 15/22 & 28/41 & 0.68260619 & 10 \\
+6 & 7 & 5 & 35 & 43/52 & 67/81 & 0.82708748 & 12 \\
+10 & 11 & 9 & 99 & 109/119 & 11/12 & 0.91631382 & 29 \\
+12 & 13 & 11 & 143 & 43/46 & 72/77 & 0.93487042 & 36 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The integer tests $b^q<g^p$ and $g^r<b^s$ give $q/p<\alpha_k<s/r$.
+In particular the following integer form is also useful for verification.
+For all $N\ge0$ the construction yields a maximal support $B$ with
+\begin{equation}\label{int}
+ |B|^r\le g^{r-s}N^s.
+\end{equation}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $g\le N<ab$. In the appendix, a row $(k,l,h,M)$
+represents the set $A$ of positions of the one bits in the
+hexadecimal integer $M$, starting at bit zero. For each fixed $k$
+use the last row whose $l$ is at most $N$. The following are the
+finite assertions checked for all 87 rows, with $m=|A|$.
+\begin{enumerate}
+\item The positions are less than $l$. For each $x\in A$ and
+$1\le d<l$ with $x+(k-1)d<l$, at least one $x+id$ is absent.
+These exhaust the possible positive-step progressions in $A$.
+\item For every $0\le x<h$, some $y\in A$ satisfies
+$x+i(y-x)\in A$ for $1\le i<k$. This and the preceding test give
+$P_k(l,h;A)$.
+\item The integer comparisons
+$m^p\le g^{p-q}l^q$ and $m^r\le g^{r-s}l^s$ hold.
+\item If $l'$ is the next row start or $ab$ at the end,
+then $h\ge l'$ for $l\ge a$ and $h\ge l'-1$ otherwise.
+There is a row at $g$ and at $a$.
+\end{enumerate}
+For example the four-term row at $l=10$ uses
+$A=\{0,2,3,5,6,7\}$. It covers through 9 but leaves 10 uncovered.
+It suffices on its own interval. The threshold $a=11$ prevents its
+use at a position that must also cover an extra site.
+
+Now let $N\ge ab$ and put $Q=\lfloor N/b\rfloor\ge a$.
+By induction a support at $Q$ has property $P_k(Q,Q+1;A)$.
+Lemma~\ref{product} gives a set fitting below $bQ$ and covering
+through $b(Q+1)-1\ge N$. This proves the induction, including the
+extra site used when passing to the next scale.
+After $t$ steps of division the final quotient $u$ satisfies
+$u\ge g$ and $ub^t\le N$. The leading support has size $m$ with
+$m^p\le g^{p-q}u^q$ and $m^r\le g^{r-s}u^s$. The product has size
+\[
+ m g^t\le g(u/g)^{q/p}g^t
+ \le g(ub^t/g)^{\alpha_k}\le g(N/g)^{\alpha_k}.
+\]
+Here the middle inequality uses $u/g\ge1$. Likewise
+$(mg^t)^r\le g^{r-s}(ub^t)^s$ gives \eqref{int}.
+For $N\le g$ the whole interval is the only maximal set.
+The bounds follow from $N/g\le1$ and equality at $N=g$ forces
+the claimed coefficient.
+\end{proof}
+
+\paragraph{What the finite test certifies.}
+The leading supports need only meet their size caps. The search
+does not have to find optimal ones. The proof uses every listed
+support explicitly and depends on no claim of SAT completeness.
+The four values of $k$ do not establish the result at an arbitrary
+prime $k+1$. The missing ingredient would be uniform control of the
+leading supports.
+
+\newpage
+\section{Weighted selection of an adjacent pair}
+Fix $d\ge1$. In this section $k$ ranges from $3$ to $d+2$.
+Let $I_k(t)$ count all $k$-free subsets of $[t]_0$, including the empty
+set. A binary word on the nonnegative integers obeys cutoff $(k,t)$
+when it has no occupied $k$-term progression with step in $[1,t]$.
+Write $|A|_p$ for the number of ones in the first $p$ positions of a
+word $A$ of period $p>0$.
+
+Let $J_k(t,h)$, for integers $t,h\ge1$, denote the joint assertion
+\[
+ h r_k(t)\le r_{k+1}(t),\qquad I_k(t)^h\le I_{k+1}(t),
+\]
+together with the existence of a period-$2t$ cutoff $(k+1,t)$ word
+$B$ with $|B|_{2t}=r_{k+1}(t)$ such that
+\[
+ h(2t)|A|_p\le p|B|_{2t}
+\]
+for every period-$p$ cutoff $(k,t)$ word $A$.
+This implies the corresponding comparison of the two suprema of
+periodic densities.
+
+\begin{lemma}\label{finite}
+If $m\ge2$, $t+1\le2^m$ and $mh\,r_k(t)\le r_{k+1}(t)$, then
+$J_k(t,h)$.
+\end{lemma}
+\begin{proof}
+Taking subsets of a maximizer and encoding each set by a sorted list
+padded with a sentinel give
+$2^{r_k(t)}\le I_k(t)\le(t+1)^{r_k(t)}$.
+The count comparison follows by raising the upper bound to $h$
+and using the lower bound at $k+1$. Counting $pt$ sites by periods
+and by consecutive $t$-blocks gives $t|A|_p\le p r_k(t)$.
+Repeat an extremal $(k+1)$-free block followed by $t$ zeros.
+No step at most $t$ can bridge that gap, and $2h r_k(t)\le r_{k+1}(t)$
+proves the last inequality.
+\end{proof}
+
+For positive integer parameters $L(n),H(n)$, call a center $n$
+\emph{good for $k$} if $J_k(t,h)$ holds for every
+\[
+ n\le L(n)t,\qquad t\le L(n)n,\qquad 1\le h\le H(n).
+\]
+Write $G_k$ for these centers.
+
+\begin{theorem}[Weighted windows]\label{weight}
+Suppose for every $n\ge n_0\ge1$ there is an integer $m(n)\ge2$ with
+\[
+ nL(n)+1\le 2^{m(n)},\qquad
+ \big(L(n)m(n)H(n)\big)^d r_3(n)\le r_{d+3}(n).
+\]
+For any prescribed sequence of nonzero finitely supported
+nonnegative integer weights $w_j$ on $[n_0,\infty)\cap\N$,
+there is a single $k\in\{3,\ldots,d+2\}$ such that for arbitrarily
+large $j$,
+\[
+ d\sum_{n\in G_k} w_j(n)\ \ge\ \sum_n w_j(n).
+\]
+The selected $k$ may depend on the sequence of weights.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Fix $n$ and suppress the dependence of $L,m,H$ on $n$.
+Multiplying adjacent ratios and using positivity gives some $k$ with
+$LmH\,r_k(n)\le r_{k+1}(n)$. For every $i\ge3$ the function $r_i$
+is nondecreasing by inclusion and subadditive by restriction to two
+consecutive intervals. Hence $r_i(a)\le Lr_i(b)$ when $a\le Lb$.
+For $t\ge n$ use this inequality for $r_k(t)$ and monotonicity for
+$r_{k+1}$. For $t\le n$ use it for $r_{k+1}(n)$ and monotonicity
+for $r_k$. Only one factor $L$ is lost. We obtain
+$mh\,r_k(t)\le r_{k+1}(t)$ throughout the window for every $h\le H$.
+Lemma~\ref{finite} applies because $t+1\le nL+1\le2^m$.
+
+Thus the $d$ sets $G_k$ cover every center from $n_0$ onward.
+Their total mass counted with multiplicity dominates the total
+sample mass. Some index has at least a $1/d$ fraction for each
+sample. A fixed index works for arbitrarily large sample numbers
+by finite pigeonhole.
+\end{proof}
+
+\begin{corollary}\label{harm}
+Under the theorem's assumptions there is a fixed $k$ with
+\[
+ \limsup_{X\to\infty}\frac{1}{\log X}
+ \sum_{\substack{n\le X\\ n\in G_k}}\frac1n\ \ge\ \frac1d .
+\]
+If $L(n)\to\infty$ and $H$ is nondecreasing, the same $k$ has
+$\{t:J_k(t,H(t))\}$ of upper natural density one.
+\end{corollary}
+\begin{proof}
+Take $w_X(n)=X!/n$ on $n_0\le n\le X$ and zero elsewhere for
+integers $X\ge n_0$. Cancel $X!$ and use
+$\sum_{n=n_0}^X1/n=\log X+O(1)$. Good centers are unbounded.
+For each such $n$, all integers between $\lceil n/L(n)\rceil$ and
+$n$ satisfy the asserted comparison with $h=H(t)$. The missed
+proportion through $n$ is at most $1/L(n)$.
+\end{proof}
+
+\paragraph{Analytic consequences.}
+Use natural logarithms. Consider either of the following inputs.
+\[
+\begin{array}{ccll}
+d&\text{possible }k&f(n)&\text{upper estimate for }r_3\\
+510&3,\ldots,512&(\log n)^{1/9}&\text{Bloom--Sisask \cite{bs}}\\
+62&3,\ldots,64&(\log n/\log\log n)^{1/6}&\text{Raghavan \cite{rag}}
+\end{array}
+\]
+In each case the cited bound gives $r_3(n)\le n e^{-A f(n)}$
+for some $A>0$ and large $n$. O'Bryant \cite[Corollary 1]{ob}
+gives $r_{d+3}(n)\ge n e^{-o(f(n))}$ since the powers of $\log n$
+in the lower-bound losses are $1/10$ and $1/7$ respectively.
+For $u,v>0$ with $d(u+v)<A$ set
+$L(n)=\lfloor e^{u f(n)}\rfloor$, $H(n)=\lfloor e^{v f(n)}\rfloor$
+for large $n$, extending monotonically at small arguments.
+Take $m(n)=\max(2,\lceil\log_2(nL(n)+1)\rceil)$.
+Then $\log m(n)=o(f(n))$. The theorem applies. This gives both
+a growing width and a growing comparison factor at the same centers.
+Neither a named index nor a full limit follows.
+
+\newpage
+\section{The twelve-deletion boundary on 212 sites}
+Here $[n]=\{1,\ldots,n\}$ and freeness means $3$-freeness. Use the
+Ergezer witness \cite{ergezer,atlas} with 43 sites
+\[
+\begin{aligned}
+ S=\{&3,4,9,11,12,16,22,24,25,27,31,48,52,54,55,57,63,67,68,70,75,76,\\
+ &91,142,145,150,152,156,161,164,165,168,181,182,187,189,190,195,\\
+ &202,204,205,207,211\}.
+\end{aligned}
+\]
+Let $T=S+1$ and $B_{2i}=T-i,\ B_{2i+1}=213-(T-i)$ for $0\le i\le3$.
+Define $\mathcal U_j$ to be all 44-subsets of $[212]$ containing
+at least 31 sites of $B_j$. The earlier 32-site neighborhoods
+were disjoint \cite{second}. Reducing the required overlap by one
+changes the count.
+
+\begin{theorem}\label{overlap}
+The intersecting pairs are exactly $(0,5)$, $(1,4)$ and $(2,3)$. There is no triple intersection. The
+union has size
+\[
+ 8\sum_{i=0}^{12}\binom{43}{i}\binom{169}{i+1}
+ -3\binom{25}{13}^2
+ =1\,161\,893\,306\,701\,785\,033\,854\,956\,629\,408.
+\]
+If every free 44-set $W\subseteq[215]$ has $|W\cap T|\le30$, then
+every free 44-set in $[212]$ lies outside this union.
+\end{theorem}
+\begin{proof}
+Directly counting the common sites of each pair of distinct images
+gives a maximum of 18, attained precisely at the three listed pairs.
+Any 44-set in two neighborhoods needs at least $31+31-44=18$ common
+sites. Equality forces it to contain the entire intersection, exactly
+13 sites from each exclusive part of size 25, and nothing else.
+This is sufficient, giving the stated correction. Each image has
+at most one partner, excluding triple intersections. A single
+neighborhood has the displayed sum before multiplication by eight,
+by choosing $i$ omissions and $i+1$ additions. For the last claim,
+reflect if necessary and translate by $i$. The resulting 44-set is
+in $[215]$, the chosen seed maps to $T$ and progressions are preserved.
+\end{proof}
+
+\paragraph{Evidence for the search hypothesis.}
+The outsider-first enumeration on $[215]$ exhausted all choices with at most twelve deletions from $T$ and found no qualifying 44-set. This run processed $1\,444\,153\,612$ partial cover nodes. The result is computational evidence for the hypothesis of Theorem~\ref{overlap}. The independent retained-site search also exhausted the budget, processing $3\,925\,002\,617$ nodes and $41\,887\,816$ extension branches.
+In the retained-site method each omitted seed site costs one extra
+outsider. A retained pair forbids completing outsiders, and cliques
+of mutually incompatible outsiders give an upper bound on the number
+of additions. The other method chooses outsiders first. It branches
+on the endpoints of each seed pair needing a deletion and uses a
+matching to bound the remaining cost from below. Two chosen outsiders
+can force a seed omission. Triples of outsiders are tested directly.
+The search does not decide unrestricted existence.
+
+\newpage
+\section{Lean 4 verification architecture}
+All four modules use Lean 4.35.0 and the standard library.
+The quantitative statements are over natural numbers.
+The distinction between the formal results and their interpretations
+is as follows.
+
+\paragraph{Signed products.}
+In \texttt{Radix.lean} the predicate \texttt{Covered} witnesses $y\in A$
+and, for every $1\le i<k$, a $z\in A$ with
+\[
+ z+ix=x+iy .
+\]
+This expresses $z=x+i(y-x)$ without a signed integer cast.
+The Boolean checker computes the candidate by natural subtraction
+and checks the equality again. This last test rejects false candidates
+caused by underflow. The lemma \texttt{Good.maximal} reverses a
+decreasing line at index $k-1$. The proof of \texttt{extend}
+combines the two signed steps. The lemma \texttt{lift} handles
+arbitrary bases meeting the explicit digit and leading hypotheses.
+
+\paragraph{Interval bounds.}
+The theorems \texttt{factor4}, \texttt{factor6}, \texttt{factor10}
+and \texttt{factor12} supply the upper bound on the leading cardinality,
+the factorization, and the rational estimate. The corresponding
+\texttt{uniform} theorems prove \eqref{int} for all natural $N$,
+including zero. The last two instances are in \texttt{Higher.lean}.
+The proof of \texttt{lower\_endpoint} forces every site at $N=k-1$.
+The logarithmic conversion is on paper. An independent bitset program
+decodes the printed masks and checks 704 pairs $(k,N)$, with the
+largest $N$ equal to 24,168.
+
+\paragraph{Weighted windows.}
+The source \texttt{LogTransfer.lean} includes the finite comparisons
+from \cite{second}. The roots \texttt{wide\_at}, \texttt{mass\_bound}
+and \texttt{weighted\_windows} implement the center argument, mass
+inequality and repeated selection. The hypothesis on endpoints is
+explicit. Harmonic weights, real limits and the cited analytic
+estimates are used in the paper.
+
+\paragraph{Neighborhoods.}
+In \texttt{Twelve.lean}, Lean verifies the eight free images, all
+six ordered exceptional pairs, the forced numerical overlaps
+and the absence of triple intersections. The transfer takes
+\texttt{NormalizedExclusion} as a hypothesis. The combinatorial
+choice formula, integer evaluation and search runs use the paper and
+companion computations. No solver is trusted as a Lean axiom.
+
+\paragraph{Attribution.}
+The author directed the research. OpenAI Codex and collaborating AI
+agents performed exploration, implementation, drafting and checks.
+The work draws on the earlier Atlas construction and on the
+Ergezer witness. No independent human review or claim of worldwide
+priority is implied.
+
+\newpage
+\appendix
+\section{Reproducible leading blocks}
+Bit zero of each hexadecimal mask $M$ is the least significant bit.
+Use the last row for the relevant $k$ with $l\le N$ once
+$k-1\le N<a(k+1)$. Coverage means $0\le x<h$. A row suffices for $N\le h$, and
+for $N\ge a$ we require $N+1\le h$ to support recursion.
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{rrrl}
+\toprule
+$k$ & $l$ & $h$ & Mask $M$\\
+\midrule
+\cert{4}{3}{4}{7}
+\cert{4}{5}{7}{1D}
+\cert{4}{8}{9}{76}
+\cert{4}{10}{10}{ED}
+\cert{4}{11}{13}{71D}
+\cert{4}{13}{18}{1D9C}
+\cert{4}{18}{24}{39CE0}
+\cert{4}{24}{35}{E7380E}
+\cert{4}{35}{49}{1D3A7401D}
+\cert{4}{49}{58}{ECE0EC056E}
+\midrule
+\cert{6}{5}{6}{1F}
+\cert{6}{6}{7}{3E}
+\cert{6}{7}{8}{7D}
+\cert{6}{8}{9}{FB}
+\cert{6}{9}{11}{1F7}
+\cert{6}{11}{13}{7DE}
+\cert{6}{13}{16}{1F7B}
+\cert{6}{16}{19}{FBDE}
+\cert{6}{19}{23}{5F6F5}
+\cert{6}{23}{27}{5F6F5B}
+\cert{6}{27}{33}{7DC6FB7}
+\cert{6}{33}{40}{1F7BCF9F0}
+\midrule
+\cert{10}{9}{10}{1FF}
+\cert{10}{10}{11}{3FE}
+\cert{10}{11}{12}{7FD}
+\cert{10}{12}{13}{FFB}
+\cert{10}{13}{14}{1FF7}
+\cert{10}{14}{15}{3FEF}
+\cert{10}{15}{16}{7FDF}
+\cert{10}{16}{17}{FFBF}
+\cert{10}{17}{19}{1FF7F}
+\cert{10}{19}{21}{7FDFE}
+\cert{10}{21}{23}{1FF7FB}
+\cert{10}{23}{25}{7FDFEF}
+\cert{10}{25}{26}{FFBFDF}
+\cert{10}{26}{28}{3FEF7FD}
+\cert{10}{28}{30}{EFFBDFF}
+\cert{10}{30}{32}{3FEBF7FD}
+\cert{10}{32}{34}{FFAFDFF6}
+\cert{10}{34}{36}{3FEBF7FDB}
+\cert{10}{36}{39}{FF7F6FEFF}
+\cert{10}{39}{42}{7FBFB7F7F8}
+\cert{10}{42}{45}{3FDFDBFBFC7}
+\cert{10}{45}{50}{1BDFF7BDFEFF}
+\cert{10}{50}{56}{3FDFEFF9FF7E6}
+\cert{10}{56}{62}{FF7FBFE7FDF9BD}
+\cert{10}{62}{68}{3FBF7FDBFEFC5FF3}
+\cert{10}{68}{75}{F6F6FEFF79F9FDFEF}
+\cert{10}{75}{81}{56FFBE77FBDDDFBEF3E}
+\cert{10}{81}{89}{1F9FF7DBFE7F73FBDDEEE}
+\cert{10}{89}{100}{17BFEF73DFF787EF7FDCF7B}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection*{Twelve-term leading blocks}
+The threshold is $a=11$. At length 143 the recursion begins.\par
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{rrrl}
+\toprule
+$k$ & $l$ & $h$ & Mask $M$\\
+\midrule
+\cert{12}{11}{12}{7FF}
+\cert{12}{12}{13}{FFE}
+\cert{12}{13}{14}{1FFD}
+\cert{12}{14}{15}{3FFB}
+\cert{12}{15}{16}{7FF7}
+\cert{12}{16}{17}{FFEF}
+\cert{12}{17}{18}{1FFDF}
+\cert{12}{18}{19}{3FFBF}
+\cert{12}{19}{20}{7FF7F}
+\cert{12}{20}{21}{FFEFF}
+\cert{12}{21}{23}{1FFDFF}
+\cert{12}{23}{25}{7FF7FE}
+\cert{12}{25}{27}{1FFDFFB}
+\cert{12}{27}{29}{7FF7FEF}
+\cert{12}{29}{31}{1FFDFFBF}
+\cert{12}{31}{32}{3FFBFF7F}
+\cert{12}{32}{35}{DFFDFEFF}
+\cert{12}{35}{38}{7FF7FEFFD}
+\cert{12}{38}{41}{3FFBFF7FEF}
+\cert{12}{41}{45}{17FF7FBFF5F}
+\cert{12}{45}{49}{1FFDFFBFF7FE}
+\cert{12}{49}{53}{17FF7FBFF5FEF}
+\cert{12}{53}{58}{1FFDBFFBF3FEFF}
+\cert{12}{58}{63}{37FF6FFEE7FDBF9}
+\cert{12}{63}{69}{7FBFFB7FCFBFFB9F}
+\cert{12}{69}{75}{13FFB7FF773EDFDF7B}
+\cert{12}{75}{82}{5DFFDEFFDFBF7FF5ABF}
+\cert{12}{82}{90}{39BFFBFDFBBE3FFBF5FF3}
+\cert{12}{90}{98}{36FB7FF773FDFEFF72FF7FC}
+\cert{12}{98}{106}{3FFBFF5FBFFA9F5BFFBF9FE53}
+\cert{12}{106}{116}{35BFFAFCF6FFEFA7E7F1FFDF7BC}
+\cert{12}{116}{123}{1FFDFFBBF7FEFFDE7FF37FEFEDBFF}
+\cert{12}{123}{133}{7FF76FFEAF79FEFDDFFCFF7BDB77EBF}
+\cert{12}{133}{134}{3FFBFF7FEFFDFFBFF7FEFFDFFBFF7FF}
+\cert{12}{134}{137}{1B36F7FEDFFDEF3FB7FED7F7FBFFB1FAF7}
+\cert{12}{137}{145}{1CFE3DEFFDF7EFDFAFFDDFE3FF7EFE57BC7}
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{problem} T. F. Bloom, ed.,
+\emph{Erd\H{o}s problem \#142},
+\url{https://www.erdosproblems.com/142}.
+See the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean}{Formal Conjectures statement}.
+\bibitem{atlas} A. S. Donahue and the Erd\H{o}s \#142 Atlas collaboration,
+\emph{Erd\H{o}s \#142 Atlas}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b215cebcffe5a131b517e2074b07e4afdce244b9}{revision b215cebc}.
+See \texttt{lean/PrimeBaseSaturation.lean}, findings NW18F2 and AX09,
+and the \href{https://github.com/0thernes/erdos-142-atlas/blob/b215cebcffe5a131b517e2074b07e4afdce244b9/lab/witness211/N212_K43_witness.json}{43-site record}.
+\bibitem{second} A. S. Donahue,
+\emph{Five-term saturation on every interval and simultaneous gaps
+at adjacent lengths}, local working paper, December 2026,
+Git revision \texttt{0a429cc7}. See also the author's earlier
+\texttt{verify\_three\_halves.js} for the four-term comparison.
+\bibitem{bs} T. F. Bloom and O. Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term arithmetic
+progressions}, Theorem 1, \href{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353}.
+\bibitem{ob} K. O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic progressions},
+Electron. J. Combin. \textbf{18} (2011), P59,
+\href{https://arxiv.org/abs/0811.3057}{arXiv:0811.3057}.
+\bibitem{rag} R. Raghavan, \emph{Improved bounds for 3-progressions},
+preprint, Theorem 1.4, \href{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3}.
+\bibitem{ergezer} M. Ergezer,
+\emph{Witness-split + window-cardinality refinement for $r_3(N)$},
+preprint, \href{https://arxiv.org/abs/2606.04016}{arXiv:2606.04016}.
+See the \href{https://zenodo.org/records/20463334}{witness archive}.
+\end{thebibliography}
+\end{document}

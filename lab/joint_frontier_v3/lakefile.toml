@@ -1,0 +1,15 @@
+name = "frontierthree"
+version = "3.0.0"
+defaultTargets = ["Radix","Higher","Twelve","LogTransfer"]
+
+[[lean_lib]]
+name = "Radix"
+
+[[lean_lib]]
+name = "Higher"
+
+[[lean_lib]]
+name = "Twelve"
+
+[[lean_lib]]
+name = "LogTransfer"

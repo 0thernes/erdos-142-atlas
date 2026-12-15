@@ -1,0 +1,413 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Small maximal progression-free sets on intervals of every length},
+ pdfauthor={Alexander Stephen Donahue}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\I}[1]{I_{#1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\sat}{\mathsf{s}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Endpoint completion in progression saturation]{Small maximal progression-free sets\\
+on intervals of every length}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Independent Researcher, Spokane, Washington.}
+\date{December 11, 2026. Working paper}
+\subjclass[2020]{Primary 11B25. Secondary 05D05, 11B75}
+\keywords{Arithmetic progressions, saturation, maximal independent sets, digit constructions}
+\begin{document}
+\begin{abstract}
+Let $\sat_k(N)$ be the least size of an inclusion-maximal subset of an
+interval of $N$ integers containing no nonconstant $k$-term arithmetic
+progression. We prove that for every $N\ge1$,
+$\sat_4(N)<\tfrac32 N^{\log_5 3}$ and
+$\sat_5(N)<\tfrac32 N^{\log_{45}20}$.
+The second exponent is approximately $0.786971$.
+The construction separates two tasks. The low digits rule out progressions
+modulo the radix, including steps of small additive order. The leading
+block completes each missing point as an endpoint, including the first
+point outside its own interval. This extra point controls every incomplete
+last block. A finite certificate for the common prefactor is included.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\I N=\{0,\ldots,N-1\}$, where $N$ is a positive integer.
+Fix $k\ge3$. An arithmetic progression of length $k$ has terms $a+id$ for
+$0\le i<k$, with $a,d$ integral and $d>0$. Call a set \emph{free}
+if it contains no such progression, with $k$ fixed. It is \emph{maximal}
+in $\I N$ if it is free and adjoining any missing point destroys freeness.
+Define
+\[
+ \sat_k(N)=\min_{A\text{ maximal in }\I N}\card A,\qquad
+ r_k(N)=\max_{A\text{ free in }\I N}\card A.
+\]
+For example, $\{1,2,3\}$ is maximal for $k=4$ in $\I5$, since
+either endpoint completes four consecutive integers. The larger free
+set $\{0,1,3,4\}$ shows why the two objectives differ. Erd\H os
+problem \#142 asks for an asymptotic formula for $r_k(N)$
+\cite{bloom,erdos}. The results here concern the minimum $\sat_k(N)$
+in the associated progression hypergraph.
+
+\begin{theorem}\label{th:main}
+For every positive integer $N$,
+\[
+ \sat_4(N)<\frac32 N^{\alpha_4},\qquad
+ \sat_5(N)<\frac32 N^{\alpha_5},
+ \qquad
+ \alpha_4=\frac{\log3}{\log5},\quad
+ \alpha_5=\frac{\log20}{\log45}.
+\]
+For $N=5^t$ and $N=45^t$, separate digit constructions give maximal sets of sizes
+$3^t$ and $20^t$, respectively, for every integer $t\ge0$.
+\end{theorem}
+
+The Atlas construction \cite{atlas} gives $\sat_5(43^t)\le20^t$.
+We translate the same twenty digits by one and change the radix to
+$45$. This keeps the numerator of the exponent fixed while increasing
+the denominator. It requires a new check of every modular step.
+The exponent drops from $0.796483\ldots$ to $0.7869708\ldots$.
+The inequality $20^{19}<45^{15}$ also gives $\alpha_5<15/19$.
+The project script \code{verify\_three\_halves.js} already tests this
+radix and prefactor. We prove the all-length transfer and certify the
+finite inputs in Lean.
+In the discussion of the five-term construction in \cite{atlas},
+the text mentions slot two, but the cited Lean instance uses slot zero.
+Indeed a missing extreme digit cannot be the middle term of a
+nonconstant progression inside the digit interval.
+
+Related work of Csajb\'ok and Nagy \cite{cn} studies small complete
+three-term progression-free sets in finite groups. The integer interval
+requires witnesses that stay inside its endpoints. The lower-bound
+project \cite{lower} studies this minimum by counting possible witnesses.
+We give explicit upper bounds. We make no assertion that the exponents
+are optimal or that a limiting exponent exists.
+
+\section{Preliminaries}
+
+\begin{definition}
+A finite set $S$ of nonnegative integers \emph{covers} $\I u$ if
+for every $x\in\I u$ there is a signed integer $D$ with
+\[
+               x+iD\in S\qquad (1\le i<k).
+\]
+We allow $D=0$. This choice is possible exactly when $x\in S$.
+For $b\ge2$ a digit set $G\subseteq\I b$ is a \emph{generator}
+if it covers $\I b$ and satisfies
+\begin{equation}\label{eq:cyc}
+ \forall a\in\I b,\quad \forall d\in\{1,\ldots,b-1\},\quad
+ \exists i\in\I k:\quad (a+id)\bmod b\notin G.
+\end{equation}
+\end{definition}
+
+If $S\subseteq\I N$ is free and covers $\I N$, it is maximal there.
+For a missing point $x$, the term with $i=1$ forces $D\ne0$.
+Reverse the order of the progression when $D<0$. All the terms other
+than $x$ belong to $S$.
+
+Condition \eqref{eq:cyc} includes modular progressions with repetitions.
+For instance the digits $\{1,2,3,4\}$ in radix six fail the five-term
+test at the sequence $1,4,1,4,1$. Two digits already give the ordinary
+progression $7,10,13,16,19$. Testing only invertible steps would miss it.
+
+\begin{lemma}[Extension by one digit]\label{lem:extend}
+Let $G$ be a generator in radix $b$. Suppose that
+$S\subseteq\I m$ is free and covers $\I u$ with $u\ge m$.
+Then
+\[
+  bS+G=\{bq+r:q\in S,\ r\in G\}
+\]
+is a free subset of $\I{bm}$ of size $\card S\card G$ and covers
+$\I{bu}$.
+\end{lemma}
+\begin{proof}
+The quotient and remainder recover $q$ and $r$ uniquely, proving the
+cardinality and range assertions. If a progression in the new set has
+step $d$ with $b\nmid d$, reduction modulo $b$ contradicts
+\eqref{eq:cyc}. Otherwise its integer quotients form a progression
+in $S$ of positive step $d/b$.
+
+For $x=bq+r<bu$ with $0\le r<b$, choose signed steps $D$ at $q$
+and $\delta$ at $r$. For $1\le i<k$,
+\[
+       x+i(bD+\delta)=b(q+iD)+(r+i\delta)\in bS+G.
+\]
+The two covering conditions hold in the ordinary integers.
+There is no carry, and the sign of each step is unrestricted.
+\end{proof}
+
+\section{Formal proof of the interval transfer}
+
+\begin{lemma}[The extra endpoint]\label{lem:greedy}
+For $m\ge k-1$ there is a free set $S_m\subseteq\I m$
+covering $\I{m+1}$.
+\end{lemma}
+\begin{proof}
+Process $m-1,m-2,\ldots,0$ in descending order. Keep a point precisely
+when its insertion preserves freeness. Each rejected point was the
+smallest term in the progression that caused its rejection, so it has
+a positive completion step in the final set. The first $k-1$ points
+were all kept. They complete $m$ with step $-1$.
+\end{proof}
+
+\begin{theorem}[Uniform transfer]\label{th:band}
+Let $k\ge3$ and let $G$ be a generator of size $c$ in radix $b$.
+Given a free $S\subseteq\I m$ covering $\I u$, $u\ge m$, the same
+set of $\card S c^t$ integers is maximal for every length $N$ in
+\begin{equation}\label{eq:range}
+                    mb^t\le N\le ub^t .
+\end{equation}
+In particular $\sat_k(N)=O_{k,b}(N^{\log_b c})$ uniformly over $N$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:extend} $t$ times. The resulting set lies below
+$mb^t$ and covers all integers in $\I{ub^t}$. This proves the first
+assertion, including both endpoints of \eqref{eq:range}.
+
+For $N\ge k-1$ choose the largest $t\ge0$ such that $(k-1)b^t\le N$.
+Write $m=\lfloor N/b^t\rfloor$. Then
+\[
+ k-1\le m<b(k-1),\qquad mb^t\le N<(m+1)b^t .
+\]
+Use Lemma~\ref{lem:greedy} and put $\alpha=\log_b c$. The generator
+is nonempty, so $\alpha\ge0$. We get
+\[
+ \sat_k(N)\le m c^t\le m^{1-\alpha}N^\alpha.
+\]
+There are only $b(k-1)-(k-1)$ possible values of $m$.
+For $N<k-1$, take all $N$ points. Finally $S=\{0\}$ and $m=u=1$
+give the separate assertion for exact powers.
+\end{proof}
+
+For example, at $N=181$ with $k=5$, $b=45$, one may use
+$S=\{0,1,2,3\}$ and $t=1$. The lone point $180$ in the final
+partial block has quotient $4$ and remainder $0$. The steps $-1$
+and $6$ yield the signed step $-39$, and all of
+$141,102,63,24$ lie in $45S+G$ for the digits below.
+
+\section{The two generators}
+
+For $k=4$ take $b=5$ and $G=\{1,2,3\}$. Every nonzero step has
+order five, so the first four residues are distinct. The missing
+digits $0,4$ have steps $1,-1$.
+
+For $k=5$ take $b=45$ and
+\[
+ G=\{6,8,9,10,12,16,17,18,19,21,22,24,25,26,27,31,33,34,35,37\}.
+\]
+Here is one signed step for every missing digit. For each column one
+checks $x+\delta,x+2\delta,x+3\delta,x+4\delta\in G$.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+x&0&1&2&3&4&5&7&11&13&14&15&20&23\\
+\delta&6&8&8&7&2&7&5&5&3&-2&1&-1&1\\[2pt]
+\hline
+x&28&29&30&32&36&38&39&40&41&42&43&44&\\
+\delta&-3&2&-6&-5&-5&-7&-2&-7&-8&-8&-6&-9&
+\end{array}
+\]
+For a short verification of \eqref{eq:cyc} define
+$T_d=\bigcap_{i=0}^3(G-id)$ in $\mathbb Z/45\mathbb Z$.
+The nonempty intersections for $1\le d\le22$ are
+\[
+\begin{array}{c|ccccc}
+d&1&2&3&5&6\\
+T_d&\{16,24\}&\{6,31\}&\{16,18\}&\{12,16\}&\{6,19\}\\
+\hline
+d&7&8&9&16&18\\
+T_d&\{10,12\}&\{9,10\}&\{8\}&\{19,21\}&\{17\}
+\end{array}
+\]
+For each displayed entry $(T_d+4d)\cap G$ is empty.
+A progression for $45-d$ reverses to one for $d$, so the test is complete.
+
+\section{The common prefactor}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use Theorem~\ref{th:band} and the two generators above. For a pair
+$(k,b)$ set
+\[
+ (p,q)=(15,22)\ \text{for }(4,5),\qquad
+ (p,q)=(11,14)\ \text{for }(5,45).
+\]
+The inequalities $3^{22}>5^{15}$ and $20^{14}>45^{11}$ imply
+$p/q<\alpha_k$. Each row in Appendix~\ref{app:top} gives
+$S\subseteq\I L$ of size $w$ covering $\I{R+1}$, with
+\begin{equation}\label{eq:integer}
+                 (2w)^q < 3^q L^p .
+\end{equation}
+Every required $m$ is in one of the bands $L\le m\le R$.
+The set in that row is free. Its lift therefore has size
+\[
+ w c^t<\tfrac32 L^{p/q} c^t
+ \le \tfrac32 m^{\alpha_k} c^t
+ \le \tfrac32 N^{\alpha_k}.
+\]
+For $1\le N<k-1$, inequality \eqref{eq:integer} holds directly
+with $L=w=N$. This also covers $N=1$, where $\sat_k(1)=1$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+
+The standalone file \code{Endpoint142.lean} targets Lean 4.35.0.
+It adapts the Atlas list representation and digit checker \cite{atlas}.
+The predicate \code{IsMaximalAPFree} requires a duplicate-free list,
+the interval bound, absence of positive-step progressions, and a
+positive-step progression after each missing point is inserted.
+The signed auxiliary predicate \code{Covers} quantifies over the entire
+coverage interval. Its zero-step case is eliminated in \code{maximal}
+before producing a positive step.
+
+The declarations \code{checked}, \code{extendGood}, \code{coverProduct},
+\code{top} and \code{band} verify the generator test, freeness,
+coverage, descending construction and interval transfer.
+For each certificate, \code{certifyTop} proves that the listed set
+is admissible, that the signed steps cover every point through $R$,
+and that \eqref{eq:integer} holds. The two theorems
+\code{fourPrefactor} and \code{fivePrefactor} produce, for every
+$n>0$, integers $L\ge1$, $t,w\ge0$ and a maximal set $A$ in $\I n$ with
+\[
+ Lb^t\le n,\qquad (2w)^q<3^qL^p,\qquad \card A=wc^t.
+\]
+These are the integral statements used in Theorem~\ref{th:main}.
+The declaration \code{comparisons} checks the integer power comparisons.
+Passing to positive real powers is the elementary step given in the paper.
+
+Lean 4.35.0 accepted the standalone file with warnings treated as
+errors. The main dependency reports list only propositional extensionality,
+classical choice and quotient soundness. The integer comparisons are
+axiom-free. The independent program \code{EndpointCheck.mjs} tests all
+188 leading lengths and selected lifts through $N=8101$.
+The second verifier \code{Review142.mjs} checks the printed hexadecimal
+masks by enumerating progressions. The release script \code{verify.py}
+compares all 47 printed sets to their Lean witnesses and checks the
+signed steps independently.
+
+\section{Scope and open questions}
+
+The change of radix gives a strictly smaller exponent than the
+base-$43$ family. It gives no comparison between the optimal sets
+at individual lengths. Determining whether a smaller generator, a
+different radix, or completions at internal positions can improve
+the exponent remains open here. There is also a difference between
+a bound along a subsequence and a uniform bound. The extra endpoint
+in Lemma~\ref{lem:greedy} supplies precisely the uniformity used here.
+The asymptotic formula for the maximum $r_k(N)$ remains unresolved.
+
+\paragraph{Research disclosure.}
+OpenAI tools assisted with the construction search, the proof draft,
+the Lean source and certificate testing. This is an unrefereed
+manuscript. No priority claim is made.
+
+\appendix
+\section{Leading-block certificates}\label{app:top}
+Each row specifies $(k,L,R,w,H)$ with $H$ a hexadecimal integer.
+Its set $S$ consists of the indices of the one bits, starting with
+index zero at the least significant bit. For instance
+$\mathtt{1d}$ specifies $\{0,2,3,4\}$. To verify a row, check
+$H<2^L$, count the $w$ one bits and check \eqref{eq:integer}.
+For $1\le d\le\lfloor R/(k-1)\rfloor$ and $0\le a\le R-(k-1)d$,
+read the $k$ bits at $a+id$, $0\le i<k$. Reject a row of all ones.
+Mark $a$ if the last $k-1$ bits are ones, and mark $a+(k-1)d$
+if the first $k-1$ bits are ones. Every zero bit in $[0,R]$ must
+be marked. This verifies freeness and coverage in both directions.
+The following table includes surplus coverage at the final row for
+each length.
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}rrrrl@{}}
+\toprule
+$k$ & $L$ & $R$ & $w$ & $H$ (hexadecimal)\\
+\midrule
+\endhead
+4 & 3 & 3 & 3 & \texttt{7}\\
+4 & 4 & 4 & 3 & \texttt{e}\\
+4 & 5 & 6 & 4 & \texttt{1d}\\
+4 & 7 & 8 & 5 & \texttt{76}\\
+4 & 9 & 9 & 6 & \texttt{1ce}\\
+4 & 10 & 10 & 7 & \texttt{1db}\\
+4 & 11 & 12 & 7 & \texttt{71d}\\
+4 & 13 & 16 & 8 & \texttt{1db8}\\
+\midrule
+5 & 4 & 4 & 4 & \texttt{f}\\
+5 & 5 & 5 & 4 & \texttt{1e}\\
+5 & 6 & 6 & 5 & \texttt{3d}\\
+5 & 7 & 7 & 6 & \texttt{7b}\\
+5 & 8 & 8 & 7 & \texttt{f7}\\
+5 & 9 & 9 & 8 & \texttt{1ef}\\
+5 & 10 & 10 & 8 & \texttt{3de}\\
+5 & 11 & 11 & 9 & \texttt{7bd}\\
+5 & 12 & 12 & 10 & \texttt{f7b}\\
+5 & 13 & 13 & 11 & \texttt{1ef7}\\
+5 & 14 & 14 & 11 & \texttt{2f6f}\\
+5 & 15 & 15 & 11 & \texttt{5ede}\\
+5 & 16 & 16 & 13 & \texttt{f7bd}\\
+5 & 17 & 17 & 13 & \texttt{1af6f}\\
+5 & 18 & 22 & 14 & \texttt{3dcef}\\
+5 & 23 & 27 & 14 & \texttt{7b9de0}\\
+5 & 28 & 35 & 18 & \texttt{f2f3d3c}\\
+5 & 36 & 42 & 20 & \texttt{ba3dbc5d0}\\
+5 & 43 & 45 & 20 & \texttt{5d1ede2e80}\\
+5 & 46 & 47 & 30 & \texttt{3def781ef7b}\\
+5 & 48 & 48 & 31 & \texttt{7bdef03def7}\\
+5 & 49 & 49 & 28 & \texttt{1ef00ba3dbc5d}\\
+5 & 50 & 50 & 28 & \texttt{3de01747b78ba}\\
+5 & 51 & 51 & 28 & \texttt{7bc02e8f6f174}\\
+5 & 52 & 52 & 28 & \texttt{f7805d1ede2e8}\\
+5 & 53 & 53 & 28 & \texttt{1ef00ba3dbc5d0}\\
+5 & 54 & 54 & 28 & \texttt{3de01747b78ba0}\\
+5 & 55 & 55 & 28 & \texttt{7bc02e8f6f1740}\\
+5 & 56 & 56 & 28 & \texttt{f7805d1ede2e80}\\
+5 & 57 & 61 & 32 & \texttt{135e7ac826bcf59}\\
+5 & 62 & 66 & 32 & \texttt{26bcf5904d79eb20}\\
+5 & 67 & 74 & 36 & \texttt{7979e9e003cbcf4f0}\\
+5 & 75 & 78 & 36 & \texttt{7979e9e003cbcf4f00}\\
+5 & 79 & 85 & 40 & \texttt{5d1ede2e8002e8f6f174}\\
+5 & 86 & 90 & 40 & \texttt{ba3dbc5d0005d1ede2e80}\\
+5 & 91 & 95 & 48 & \texttt{4d79eb209af3d64135e7ac8}\\
+5 & 96 & 118 & 52 & \texttt{a6edd14ddba29bb745376e80}\\
+5 & 119 & 152 & 64 & \texttt{4d79eb209af3d64135e7ac826bcf59}\\
+5 & 153 & 186 & 64 & \texttt{135e7ac826bcf5904d79eb209af3d6400000000}\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bloom}
+T.~F. Bloom, \emph{Erd\H os problem \#142},
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{cn}
+B.~Csajb\'ok and Z.~L. Nagy, \emph{Small complete 3-term progression
+free sets in cyclic groups and vector spaces}, preprint, 2026,
+\href{https://arxiv.org/abs/2606.30186}{arXiv:2606.30186}.
+
+\bibitem{atlas}
+A.~S. Donahue, \emph{Erd\H os \#142 Atlas}, working repository,
+2026, commit \code{ab59e43c}. Paper 4 and \code{lean/PrimeBaseSaturation.lean},
+theorem \code{k5\_base43\_saturation}.
+\url{https://github.com/0thernes/erdos-142-atlas}.
+
+\bibitem{lower}
+A.~S. Donahue, \emph{Power lower bounds for progression saturation},
+Atlas working note, 2026,
+\url{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/saturation_powers}.
+
+\bibitem{erdos}
+P.~Erd\H os, \emph{A survey of problems in combinatorial number theory},
+Ann. Discrete Math. \textbf{9} (1980), 89--115.
+\end{thebibliography}
+\end{document}

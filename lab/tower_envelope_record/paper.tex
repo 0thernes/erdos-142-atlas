@@ -1,0 +1,284 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,array}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{15,68,80}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Strict Operator Separation Beyond the Pokulevskii Reflection-Doubling Ceiling for the Behrend Constant 4c}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{A.\ S.\ Donahue}}
+\fancyhead[R]{\small\textsc{Behrend Constant $4c$ Record}}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\lo}{\lambda_-}
+\newcommand{\hi}{\lambda_+}
+\newcommand{\eps}{\varepsilon}
+\title{\color{ink}\bfseries Strict Operator Separation Beyond the Pokulevskii\\Reflection-Doubling Ceiling for the Behrend Constant $4c$}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\quad\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a strict spectral separation above the certified upper volume
+ceiling of Pokulevskii's two-state reflection-doubling operator (based on
+Deldor14's geometry) for three-term progression-free subsets of $[N]$.
+Retaining the exact five-strip bilinear displacement architecture and
+$32768\times 128$ dyadic grid, we tighten the middle transition ramp from
+$1/256$ to $43/32768$ and jointly optimize the seven rational operator
+parameters. Two discontinuous step perturbations of a deterministically
+generated nine-step integer witness certify the two-sided spectral bracket
+$0.58050965917 \le \sup_{d\ge 1} V_d(0)^{1/d} \le 0.58050965990$
+(width $7.3\times 10^{-10}$), strictly exceeding the certified upper ceiling
+$0.58050965873$ of Pokulevskii's operator by $+4.4\times 10^{-10}$.
+Under the standard reflection-doubling integer transfer, this improves the
+base-two Behrend constant $C_{4c}$ to strictly below $2.50536707478$ (and
+strictly below $2.08585491075$ in the natural-logarithm convention).
+All 514 band enclosures, positivity checks, depth-three uniform controls,
+and the strict separation inequality are machine-checked in standalone
+zero-Mathlib Lean~4.35.0, backed by two independent exact rational Python
+verifiers. We also report GPU Howard policy iteration showing that the
+unrestricted 2-state displacement optimum automatically obeys
+$p^*(s,t)\le (s-1/4)_+$ and is governed by the $t$-dependent affine crease
+$\min(P_L,P_R)$ at $\approx 0.58050965990$. Erd\H{o}s problem~142 remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 47B65, 65G20.
+
+\section{Introduction}
+Write $r_3(N)$ for the maximum size of a subset of $[0,N)\cap\mathbb{Z}$
+containing no nonconstant three-term arithmetic progression. Following the
+Teorth optimization constants catalog~\cite{cat} for constant $4c$
+(a subproblem associated with Erd\H{o}s problem~142~\cite{problem}), set
+\[
+ C_{4c}=\limsup_{N\to\infty}\frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}},
+ \qquad B(x)=\sqrt{8\log_2(1/x)}.
+\]
+Building on Deldor14's two-state reflection-doubling geometry~\cite{deldor},
+Pokulevskii~\cite{source} constructed an explicit five-strip operator $T_{\mathrm{Pok}}$
+and a $32769\times 129$ integer grid witness yielding $B(0.58050963)<2.5053671906$.
+In our earlier two-sided audit~\cite{envelope}, discontinuous step corrections
+enclosed the exact asymptotic per-coordinate volume rate of $T_{\mathrm{Pok}}$ within
+\begin{equation}\label{eq:pok-bracket}
+ 0.58050965794 \;\le\; \sup_{d\ge 1} V_d^{\mathrm{Pok}}(0)^{1/d} \;\le\; 0.58050965873,
+\end{equation}
+establishing $C_{4c}<2.50536707966$ while simultaneously proving that no sharper
+analysis of $T_{\mathrm{Pok}}$ alone can ever exceed $0.58050965873$.
+
+To advance beyond the ceiling $0.58050965873$, one must alter the operator itself.
+We diagnose the primary geometric bottleneck in $T_{\mathrm{Pok}}$: its middle
+transition strip $[k,r]$ has width $r-k=1/256=128/32768$, roughly three times
+wider than required by the corner displacement constraint
+$p(r,3/4)\le r-1/4$. Shrinking the ramp width to $43/32768$ and jointly
+optimizing the rational displacement coefficients produces a new five-strip
+operator $T_{\mathrm{rec}}$ whose certified \emph{lower} rate strictly exceeds
+the certified \emph{upper} ceiling of $T_{\mathrm{Pok}}$.
+
+\begin{theorem}\label{thm:main}
+For the optimized five-strip operator $T_{\mathrm{rec}}$ defined in
+Section~\ref{sec:operator}, let $V_1=1/3$ and $V_{d+1}=T_{\mathrm{rec}}V_d$.
+Set $\lo=0.58050965917$ and $\hi=0.58050965990$. There is an absolute
+constant $c_*>0$ such that for every state $q\in K$ and every depth $d\ge 1$,
+\[
+ c_*\,\lo^{d-1} \;\le\; V_d(q) \;<\; \hi^d.
+\]
+In particular,
+\[
+ 0.58050965873 \;<\; \lo \;\le\; \sup_{d\ge 1} V_d(0)^{1/d} \;\le\; \hi,
+\]
+giving a strict spectral separation of $+4.4\times 10^{-10}$ above the certified
+upper ceiling of $T_{\mathrm{Pok}}$. Under the reflection-doubling integer transfer
+of~\cite{source,envelope}, this implies
+\[
+ C_{4c} \;\le\; B(\lo) \;<\; 2.50536707478
+ \qquad (\text{and }\sqrt{8\ln(1/\lo)} < 2.08585491075).
+\]
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Certified two-sided spectral brackets and Behrend $4c$ bounds.}\label{tab:compare}
+\smallskip
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Operator / Witness & $\lo$ & $\hi$ & Width & Base-2 $C_{4c}$ \\
+\midrule
+Pokulevskii public check~\cite{source} & $0.58050963000$ & --- & --- & $<2.50536719060$ \\
+Two-sided $T_{\mathrm{Pok}}$~\cite{envelope} & $0.58050965794$ & $0.58050965873$ & $7.9\times 10^{-10}$ & $<2.50536707966$ \\
+\textbf{This work ($T_{\mathrm{rec}}$, 5-strip)} & $\mathbf{0.58050965917}$ & $\mathbf{0.58050965990}$ & $7.3\times 10^{-10}$ & $\mathbf{<2.50536707478}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Optimized Five-Strip Operator}\label{sec:operator}
+Fix $I=[-3/8,5/8]$, $J=[-5/4,3/4]$, and $K=I\times J$. Define the exact
+rational parameters
+\[
+ a=\frac{4207}{6250},\qquad
+ k=\frac{9359}{32768},\qquad
+ r=\frac{4701}{16384}=k+\frac{43}{32768},\qquad
+ g=a\left(\frac{1}{2k}-2\right),
+\]
+\[
+ e=-\frac{861}{500000},\qquad
+ h=\frac{1721}{1000000},\qquad
+ c=\frac{223}{250000},\qquad
+ d_0=-\frac{11}{500000}.
+\]
+Define the continuous piecewise-bilinear displacement $v:K\to\rr$ by
+\[
+ v(s,t)=et+\begin{cases}
+ gs, & s\le 1/4,\\
+ (g+2a)s-a/2, & 1/4<s\le k,\\
+ \dfrac{32768}{43}(s-k)(ht+cr+d_0), & k<s\le r,\\
+ ht+cs+d_0, & s>r.
+ \end{cases}
+\]
+Set $p(s,t)=(v(s,t)-gs-et)/(2a)$, $A=v-a/3$, $B_0=A+2a(1/2+\min(0,s))$,
+$D=-2A$, and $E=D-4a\min(1/4,\max(0,s))$. The positive linear transfer
+operator on bounded Borel functions $f:K\to\rr$ is
+\[
+ (T_{\mathrm{rec}}f)(s,t)=\frac{1}{2a}\int_A^{B_0} f(z,s)\,dz
+   +\frac{1}{4a}\int_E^D f(z,-2s)\,dz.
+\]
+All five strips separated by the dyadic breakpoints
+$S_0=-3/8<0<1/4<k<r<5/8=S_1$ align exactly to the $N=32768$ mesh and have
+separately affine endpoints in $s$ and $t$. Exact rational evaluation at
+all twelve distinct strip corners verifies:
+\begin{enumerate}
+\item continuity across $s=1/4,k,r$ (specifically $(g+2a)k=a/2$ and $(r-k)\cdot 32768=43$);
+\item admissible displacement $0\le p(s,t)\le (s-1/4)_+$ and $p(s,t)<1/4$;
+\item valid integration and child domains $S_0\le A\le B_0\le S_1$,
+      $S_0\le E\le D\le S_1$, and $s,-2s\in J$;
+\item global strip second-derivative coefficients bounded by
+      $(9.52,\,13.03,\,1.33\times 10^{-5})$, strictly within $(10,14,1.4\times 10^{-5})$.
+\end{enumerate}
+By bilinear interpolation, all admissibility inequalities extend from the
+twelve corners to all of $K$. Consequently, the reflection-doubling geometry,
+trimmed height bound, and probabilistic integer transfer of~\cite[Section~5]{envelope}
+apply verbatim to $T_{\mathrm{rec}}$.
+
+\section{Deterministic Witness and Two-Sided Certification}
+On the $32769\times 129$ grid ($s_i=-3/8+i/32768$, $t_j=-5/4+j/64$), we
+generate a pinned integer witness $w\in\{1,\ldots,10^{10}\}^{4227201}$
+deterministically in pure Python with zero floating-point operations by
+running nine inward-rounded integer power iterations ($Q=2^{22}$) from the
+constant vector $10^{10}$. The resulting little-endian 64-bit array has
+$\min w=1169784337$, $\max w=10^{10}$, and SHA-256 digest
+\begin{center}
+\texttt{\footnotesize fab9ee77e4d573e609a192df8a5cd163abf9485d6402b02735f5df3334ef2d58}.
+\end{center}
+Let $f:K\to\rr$ be the bilinear interpolation of $w$, set reference rate
+$b=0.58050965$, and define the residual $R=T_{\mathrm{rec}}f-bf$.
+Partitioning the $s$-axis every $64$ cells together with the four internal
+breakpoints yields $514$ bands. Using exact rational quadratic primitives on
+each column and signed second-derivative enclosures on every band (as in
+\cite[Section~3]{envelope}), we construct two piecewise-constant step
+corrections $u_-,u_+$ (stored in thousandths) such that on every band:
+\[
+ (\lo-b)M_f+\lo u_- \le r_-+t_-, \qquad
+ r_++t_+ \le (\hi-b)m_f+\hi u_+,
+\]
+with $m_f\le f\le M_f$, $r_-\le R\le r_+$, $t_-\le T_{\mathrm{rec}}u_-$, and
+$T_{\mathrm{rec}}u_+\le t_+$. Both corrected functions $G=f+u_-$ and
+$H=f+u_+$ are strictly positive and satisfy $\lo G\le T_{\mathrm{rec}}G$ and
+$T_{\mathrm{rec}}H\le\hi H$ everywhere on $K$. Moreover, the depth-three
+seed upper bound $V_3=T_{\mathrm{rec}}(T_{\mathrm{rec}}1)/3$ satisfies
+$60\cdot 10^9 V_3\le H\le 11\cdot 10^9$ on all 514 bands, yielding
+$V_{3+j}\le (11/60)\hi^j<\hi^{3+j}$ for all $j\ge 0$ (while $V_1=1/3<\hi$ and
+$V_2\le 1/4<\hi^2$).
+
+\section{Lean~4 Verification Architecture and Independent Oracles}
+\texttt{Certificate.lean} compiles cleanly under standalone Lean~4.35.0
+(importing only \texttt{Init}, with warnings treated as errors, zero Mathlib,
+zero \texttt{sorry}, and zero custom axioms). The kernel checks contiguous
+coverage of $[0,32768)$ and all scaled integer inequalities across all 514
+bands via \texttt{decide +kernel} (\texttt{BandComparison.checked}, zero
+axioms). The abstract ordered-ring theorems \texttt{volume}, \texttt{allDepths},
+and \texttt{strictly\_beats\_pokulevskii\_rate} in namespace
+\texttt{BandComparison} deduce Theorem~\ref{thm:main} and strict separation
+above $0.58050965873$ from pointwise enclosures and operator monotonicity and
+homogeneity. All 17 audited theorems depend solely on standard Lean axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, or none).
+
+Two completely separate Python standard-library scripts independently
+recompute all 4,227,201 exact nodal integrals, signed derivative bounds,
+step images, and depth-three bounds from the pinned witness and check exact
+equality against all 514 Lean table rows:
+\begin{itemize}
+\item \texttt{verify.py}: minimum scaled margins $313{,}450{,}399{,}848$ (lower)
+      and $585{,}465{,}429{,}190$ (upper); exact rational series bounds for
+      $\ln(1/\lo)$ and $\ln 2$ confirm $B(\lo)<2.50536707478$ (base~2) and
+      $<2.08585491075$ (natural log).
+\item \texttt{independent\_dual.py}: independent trapezoidal primitive and
+      prefix-extremum implementation reading only \texttt{record\_witness.bin}
+      and \texttt{Certificate.lean}; matches every table entry identically.
+\end{itemize}
+\begin{remark}[Verification boundary]
+As in~\cite{envelope}, the exact rational quadrature, signed derivative
+enclosures, logarithm series arithmetic, geometric incidence reduction, and
+probabilistic integer transfer are verified outside the Lean kernel by the
+two independent exact-arithmetic Python oracles and the analytic arguments
+of~\cite{source,envelope}.
+\end{remark}
+
+\section{Global Two-State Frontier via GPU Howard Policy Iteration}
+To determine how close our certified five-strip operator $T_{\mathrm{rec}}$ lies
+to the global optimum over \emph{all} two-state Lipschitz displacements
+$p:K\to[0,1/4]$, we implemented exact-primitive Bellman--Howard policy
+iteration on an NVIDIA RTX~5070~Ti GPU ($2048\times 128$ and $8192\times 256$
+double-precision meshes). At fixed eigenfunction $f>0$, maximizing
+$(T_p f)(s,t)$ pointwise over $p\in[0,1/4]$ converges in a single policy step
+with three structural findings:
+\begin{enumerate}
+\item \textbf{Automatic full-branch saturation:} Even when $p(s,t)$ is
+      completely unrestricted in $[0,1/4]$ (allowing branch-length truncation
+      on $s\le 1/4$), the global policy optimum satisfies
+      $\max_{K}(p^*(s,t)-(s-1/4)_+)\le 4.9\times 10^{-17}$, never sacrificing
+      branch length.
+\item \textbf{Near-optimality of the $t$-dependent affine crease:} Replacing
+      the vertical ramp $[k,r]$ by the exact $t$-dependent crease
+      $v_{\min}(s,t)=\max(gs+et,\,\min((g+2a)s-a/2+et,(e+h)t+cs+d_0))$
+      achieves $+1.501\times 10^{-9}$ over $T_{\mathrm{Pok}}$ at identical
+      parameters (within $3.7\times 10^{-11}$ of the unconstrained Howard
+      optimum) and $+1.731\times 10^{-9}$ after optimizing $(a,g,e,h,c,d_0)$
+      ($\lambda\approx 0.58050965990$, $C_{4c}\approx 2.5053670718$).
+\item \textbf{Higher-memory extensions:} Replacing $t'=s$ by an infinite-memory
+      IIR recurrence $t'=s+\gamma t$ (lower) and $-2(s+\gamma t)$ (upper)
+      preserves the exact reflection-doubling cancellation $q'_X+q'_Z+q'_Y=0$,
+      and three-state $(s,t,u)$ experiments show a small alternating third-lag
+      coupling ($f_u\approx +7.8\times 10^{-6}$, opposite in sign to $e$),
+      indicating that further improvements beyond $2.505367071$ will require
+      non-five-strip crease tracking or genuinely new multi-branch geometries.
+\end{enumerate}
+
+\section*{Disclosure}
+This computer-assisted mathematical preprint was developed with AI assistance
+and has not undergone external peer review. All Lean~4 proofs, Python
+verification scripts, and deterministic witness generation code are released
+open-source under Apache-2.0.
+
+\begin{thebibliography}{9}\raggedright\small
+\bibitem{problem} T.~F.~Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+\bibitem{deldor} Deldor14,
+\href{https://github.com/Deldor14/open-math-agents/tree/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window}{Two-state window},
+research notes, revision 901dc30a.
+\bibitem{source} D.~Pokulevskii (555tery),
+\href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{Behrend constant, proof and certificate},
+revision 091d255a, 10 December 2026.
+\bibitem{envelope} A.~S.~Donahue,
+\emph{A two-sided certificate for a reflection-doubling tower},
+\texttt{erdos-142-atlas/lab/tower\_envelope}, 12 December 2026.
+\bibitem{cat} T.~Tao, ed.,
+\href{https://teorth.github.io/optimizationproblems/constants/4c.html}{Optimization constants, 4c}.
+\end{thebibliography}
+\end{document}

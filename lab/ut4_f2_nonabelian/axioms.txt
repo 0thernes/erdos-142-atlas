@@ -1,0 +1,13 @@
+'UT4F2Exact.ut4_assoc' depends on axioms: [propext]
+'UT4F2Exact.ut4_nonabelian' does not depend on any axioms
+'UT4F2Exact.ut4_class_ge_3' does not depend on any axioms
+'UT4F2Exact.ut4_class_le_3' does not depend on any axioms
+'UT4F2Exact.ut4_involution_count' does not depend on any axioms
+'UT4F2Exact.ut4_involution_not_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UT4F2Exact.ut4_left_ap_is_right_ap' depends on axioms: [propext]
+'UT4F2Exact.ut4_order4_count' does not depend on any axioms
+'UT4F2Exact.ut4_cyclic4_unique_generators' does not depend on any axioms
+'UT4F2Exact.ut4_ap4_count_formula' does not depend on any axioms
+'UT4F2Exact.ut4_witness_34_size' does not depend on any axioms
+'UT4F2Exact.ut4_witness_34_ap4_free' does not depend on any axioms
+'UT4F2Exact.ut4_witness_34_right_ap4_free' does not depend on any axioms

@@ -1,0 +1,29 @@
+'CapSetWorldRecord.FlagTable22222.forward_valid' depends on axioms: [propext]
+'CapSetWorldRecord.FlagTable22222.reverse_valid' depends on axioms: [propext]
+'CapSetWorldRecord.FlagTable22222.graph_valid' depends on axioms: [propext]
+'CapSetWorldRecord.FlagTable22222.eta_exact_eq' does not depend on any axioms
+'CapSetWorldRecord.FlagTable22222.eta_beats_prior' does not depend on any axioms
+'CapSetWorldRecord.PivotCodeS28.codewords_and_area_valid' depends on axioms: [propext]
+'CapSetWorldRecord.PivotCodeS28.all_pairs_dist_ge_4' depends on axioms: [propext]
+'CapSetWorldRecord.PivotCodeS28.B_127_exceeds_322043210' does not depend on any axioms
+'CapSetWorldRecord.PivotCodeS28.B_beats_prior' does not depend on any axioms
+'CapSetWorldRecord.Alphabets7D.disjoint_MM_U' depends on axioms: [propext]
+'CapSetWorldRecord.Alphabets7D.alphabet_U_ok' depends on axioms: [propext]
+'CapSetWorldRecord.Alphabets7D.alphabet_M_ok' depends on axioms: [propext]
+'CapSetWorldRecord.Sync27.rowTable' depends on axioms: [propext]
+'CapSetWorldRecord.Sync27.synchronization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapSetWorldRecord.BootstrapRecord.le_ceilDiv_mul' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.BootstrapRecord.div_mul_le_self' depends on axioms: [propext]
+'CapSetWorldRecord.BootstrapRecord.perron_2x2_lower_all_powers' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.BootstrapRecord.round0_rates_ok' does not depend on any axioms
+'CapSetWorldRecord.BootstrapRecord.round1_rates_ok' does not depend on any axioms
+'CapSetWorldRecord.BootstrapRecord.round2_rates_ok' does not depend on any axioms
+'CapSetWorldRecord.BootstrapRecord.round0_matrix_ok' does not depend on any axioms
+'CapSetWorldRecord.BootstrapRecord.round1_matrix_ok' does not depend on any axioms
+'CapSetWorldRecord.BootstrapRecord.round2_matrix_ok' does not depend on any axioms
+'CapSetWorldRecord.BootstrapRecord.chain_continuity' does not depend on any axioms
+'CapSetWorldRecord.BootstrapRecord.round0_perron' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.BootstrapRecord.round1_perron' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.BootstrapRecord.round2_perron' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.BootstrapRecord.round2_exact2d_perron' depends on axioms: [propext, Quot.sound]
+'CapSetWorldRecord.BootstrapRecord.record_margin_vs_prior' does not depend on any axioms

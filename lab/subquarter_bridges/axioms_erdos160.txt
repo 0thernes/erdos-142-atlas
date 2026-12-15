@@ -1,0 +1,6 @@
+'Erdos160Subquarter.color_class_three_free' depends on axioms: [propext, Quot.sound]
+'Erdos160Subquarter.erdos160_pigeonhole_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Subquarter.erdos160_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Subquarter.erdos160_stretched_exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Subquarter.erdos160_subquarter_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Subquarter.exponent_11_50_in_open_interval' does not depend on any axioms
