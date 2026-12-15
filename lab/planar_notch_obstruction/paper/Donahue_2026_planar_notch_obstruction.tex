@@ -100,11 +100,11 @@ For any subset $S \subseteq \R^2$ and $f : \R^2 \to \R$, we say $f$ satisfies th
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=8.2cm, y=6.8cm, >=Stealth, font=\small]
+\begin{tikzpicture}[x=8.2cm, y=6.8cm, arrows={-Stealth}, font=\small]
   % Background grid box [0,1] x [0,0.75]
   \draw[gray!35, very thin] (0,0) grid[xstep=0.125, ystep=0.125] (1.0, 0.75);
-  \draw[->] (-0.03,0) -- (1.05,0) node[right] {$s$};
-  \draw[->] (0,-0.03) -- (0,0.80) node[above] {$t$};
+  \draw[-Stealth] (-0.03,0) -- (1.05,0) node[right] {$s$};
+  \draw[-Stealth] (0,-0.03) -- (0,0.80) node[above] {$t$};
 
   % L_beta left half (beta = 1/8): 0<=t<1/4, max(0,t-1/8)<=s<t+1/8
   \fill[blue!18, draw=blue!70!black, thick]
@@ -126,14 +126,14 @@ For any subset $S \subseteq \R^2$ and $f : \R^2 \to \R$, we say $f$ satisfies th
     -- plot[domain=0:0.125, samples=40] ({(0.125-\x)*(1-8*\x)/(1+8*\x)}, {0.5+\x})
     -- (0,0.625) -- cycle;
   \node[red!70!black, font=\footnotesize\bfseries] at (0.095, 0.545) {$N_\beta$};
-  \draw[red!70!black, thin, ->] (0.072, 0.540) -- (0.036, 0.525);
+  \draw[red!70!black, thin, -Stealth] (0.072, 0.540) -- (0.036, 0.525);
 
   % Universal anchor window on t=0 (amplified slightly for visibility)
   \draw[orange!85!black, line width=2.4pt] (0.018, 0) -- (0.030, 0);
   \fill[orange!85!black] (0.023, 0) circle[radius=1.8pt];
   \node[orange!70!black, font=\scriptsize, anchor=north west] at (0.02, -0.095)
     {Anchor window $[\tfrac{9}{10}M(\beta),\, \tfrac{19}{20}M(\beta)]$};
-  \draw[orange!70!black, thin, ->] (0.055, -0.095) -- (0.024, -0.012);
+  \draw[orange!70!black, thin, -Stealth] (0.055, -0.095) -- (0.024, -0.012);
 
   % Key cyclic anchor points at alpha = 0.023
   \fill[black] (0.023, 0) circle[radius=1.4pt] node[above right, font=\scriptsize, xshift=-1pt] {$H$};
@@ -162,8 +162,8 @@ For any subset $S \subseteq \R^2$ and $f : \R^2 \to \R$, we say $f$ satisfies th
     \draw[rounded corners=2pt, fill=white, draw=black!50] (0,0) rectangle (0.41, 0.32);
     \node[font=\scriptsize\bfseries, anchor=north] at (0.205, 0.31) {Translation triangle $U_\eta$};
     \node[font=\scriptsize, anchor=north] at (0.205, 0.26) {$\mu_2(U_\eta) = \eta^2 / (2 \cdot 1024^2)$};
-    \draw[->] (0.08, 0.055) -- (0.33, 0.055) node[right, font=\scriptsize] {$p$};
-    \draw[->] (0.08, 0.055) -- (0.08, 0.175) node[left, font=\scriptsize] {$q$};
+    \draw[-Stealth] (0.08, 0.055) -- (0.33, 0.055) node[right, font=\scriptsize] {$p$};
+    \draw[-Stealth] (0.08, 0.055) -- (0.08, 0.175) node[left, font=\scriptsize] {$q$};
     \fill[orange!28, draw=orange!75!black, thick]
       (0.08, 0.055) -- (0.27, 0.055) -- (0.27, 0.155) -- cycle;
     \node[font=\scriptsize, orange!70!black] at (0.215, 0.085) {$U_\eta$};

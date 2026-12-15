@@ -32558,12 +32558,12 @@
       "seat": "GLM",
       "zone": "Everything",
       "cls": "conflict",
-      "statement": "Reframed Behrend 4c leaderboard honestly: Alex Gu (teorth PR #840, merged 2026-12-15) leads overall unverified 4c.md at C_4c < 2.505333822* (row-state h-memory Python checker), while Donahue K=16 multi-tier signed-displacement tower (C_4c < 2.50533574, DOI 10.5281/zenodo.25226958) beats ZachL111 (2.50533795) and the 1-tier ceiling across 6 Lean kernels; BehrendIntegerTransfer.lean and TowerEnvelopeRecord/IntegerTransfer.lean formalize discrete-to-r_3 transfer.",
+      "statement": "Chronological Behrend 4c leaderboard reconciliation: Alex Gu (teorth PR #840, merged 2026-12-15) surpassed our earlier K=16 multi-tier signed-displacement tower (C_4c < 2.50533574, DOI 10.5281/zenodo.25226958) with C_4c < 2.505333822* (row-state h-memory), which was subsequently surpassed on 2026-12-15 by our four-region cone-tower witness C_4c < 2.505332615 (B4CW27) alongside our end-to-end Mathlib Lean 4 world record C_4c < 2.5053376 (B6E2E27, beating Strijker 2.50735).",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "proof-checked",
       "evidence": [
-        "lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_integer_transfer/BehrendIntegerTransfer.lean, teorth/optimizationproblems#840"
+        "lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_4c_world_record/verify.py, lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, teorth/optimizationproblems#840"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -32578,11 +32578,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_integer_transfer/BehrendIntegerTransfer.lean, teorth/optimizationproblems#840\"]",
+      "witness_dep": "sources:[\"lab/tower_envelope_record/IntegerTransfer.lean, lab/behrend_4c_world_record/verify.py, lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, teorth/optimizationproblems#840\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "ae43b27da38774be1ca60238ff26f2cbac065e12b573d9503b40ae3d07a24d53",
+      "fingerprint_hash": "0da02d3462466018016dea81622cc824e35af833bc7c108fbfb635b4a4022728",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

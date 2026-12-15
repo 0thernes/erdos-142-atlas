@@ -5,7 +5,7 @@ Zero-Mathlib, strictly constructive Lean 4 (`v4.35.0`) formalization proving the
 - **Author:** Alexander Stephen Donahue (`0thernes`), Independent Researcher, Spokane, WA, USA
 - **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 - **Version:** `1.0.0` (2026-12-15)
-- **License:** MIT (`LICENSE`)
+- **License:** Apache-2.0 (`LICENSE`)
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) (compiled from [`paper/main.tex`](paper/main.tex))
 
 ## What Is Proved

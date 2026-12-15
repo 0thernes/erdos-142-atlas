@@ -714,7 +714,7 @@ side by side instead of one being merged away.
 | AX05 | conflict | Bizarre | open | computer-assisted | FINDINGS.tsv | state which predicate the dump intends; study both asymptotics |
 | B04 | conflict | Psycho | open | reported | FINDINGS.tsv | statement fidelity |
 | B28 | conflict | Psycho | open | reported | FINDINGS.tsv | scope |
-| B4CGU27 | conflict | Everything | fixed | proof-checked | FINDINGS.tsv | Explore row-state h-memory formalization in Lean 4 beyond 2.505333822. |
+| B4CGU27 | conflict | Everything | fixed | proof-checked | FINDINGS.tsv | Submit verified PRs to teorth/optimizationproblems constants/4c.md for both 2.505332615* and end-to-end Mathlib Lean 4 2.5053376. |
 | GR117 | conflict | Meta | open | verified | FINDINGS.tsv | reword the caution |
 | GR13 | conflict | Meta | open | verified | FINDINGS.tsv | set both to reported (or paper-only); conflict row CP01 |
 | GR178 | conflict | Opposite | open | computer-assisted | FINDINGS.tsv | relabel MC25's tower reading; finish Z_64 |

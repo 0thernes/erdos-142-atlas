@@ -11,5 +11,5 @@ authors:
     email: "0_0@0thernes.art"
 version: "1.0.0"
 date-released: "2026-12-15"
-license: MIT
+license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos142-class3-nilpotent-and-hardy-spec"

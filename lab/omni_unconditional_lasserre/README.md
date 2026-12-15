@@ -2,7 +2,7 @@
 
 **Author:** Alexander Stephen Donahue — Independent Researcher, Spokane, WA, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [https://github.com/0thernes](https://github.com/0thernes) · **Email:** `0_0@0thernes.art`  
-**Version:** `1.0.0` · **License:** MIT
+**Version:** `1.0.0` · **License:** Apache-2.0
 
 ## Overview
 

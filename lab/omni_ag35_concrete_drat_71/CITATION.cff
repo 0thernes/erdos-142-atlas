@@ -9,8 +9,8 @@ authors:
     orcid: "https://orcid.org/0009-0006-8168-9648"
     affiliation: "Independent Researcher, Spokane, WA, USA"
     email: "0_0@0thernes.art"
-repository-code: "https://github.com/0thernes"
-license: "MIT"
+repository-code: "https://github.com/0thernes/erdos-142-atlas/tree/main/lab/omni_ag35_concrete_drat_71"
+license: "Apache-2.0"
 keywords:
   - "Erdos Problem 142"
   - "affine blocking sets"
