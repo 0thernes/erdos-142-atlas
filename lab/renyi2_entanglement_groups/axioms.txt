@@ -1,0 +1,13 @@
+'Renyi2Entanglement.equal_rectangles_exact_renyi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renyi2Entanglement.groups16_valid_and_commutativity' does not depend on any axioms
+'Renyi2Entanglement.ap4_hyperedge_counts' depends on axioms: [propext]
+'Renyi2Entanglement.renyi2_Z4xZ4_range_exact_5' depends on axioms: [propext]
+'Renyi2Entanglement.renyi2_Z4xZ4_sub_exact_3' depends on axioms: [propext]
+'Renyi2Entanglement.renyi2_Z2xZ8_exact_3' depends on axioms: [propext]
+'Renyi2Entanglement.renyi2_Q8xZ2_sub_exact_2' depends on axioms: [propext]
+'Renyi2Entanglement.renyi2_D8_exact_0' depends on axioms: [propext]
+'Renyi2Entanglement.renyi2_M16_exact_3' depends on axioms: [propext]
+'Renyi2Entanglement.renyi2_Q8xZ2_nonsub_5_over_512' depends on axioms: [propext]
+'Renyi2Entanglement.five_mul_pow2_ne_512' depends on axioms: [propext, Quot.sound]
+'Renyi2Entanglement.renyi2_nonsub_not_integer' depends on axioms: [propext, Quot.sound]
+'Renyi2Entanglement.exact_integer_splitting_5_3_2_0' does not depend on any axioms

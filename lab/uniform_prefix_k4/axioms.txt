@@ -1,0 +1,7 @@
+'UniformPrefixK4.glue_general_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPrefixK4.glue_base4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPrefixK4.split_cost_k4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPrefixK4.breakpoint_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPrefixK4.all_n_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPrefixK4.uniform_one_third_all_k_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformPrefixK4.beats_quarter_and_UP1_k8_to_11' does not depend on any axioms

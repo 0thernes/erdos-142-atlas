@@ -1,0 +1,99 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!60!black,
+  pdfauthor={Alexander Stephen Donahue},
+  pdftitle={Exact-Integer Renyi-2 Entanglement Splitting of 4-AP Extremizers in Order-16 Groups}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Exact-Integer R\'enyi-2 Entanglement Splitting in Order-16 Groups]%
+  {An Algebraic Equal-Rectangle Law Explaining Exact-Integer R\'enyi-2 Entanglement Splitting of $4$-AP Extremizers in Order-16 Groups}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\subjclass[2020]{Primary 11B25; Secondary 20D15, 81P40, 68V20}
+\keywords{Erd\H{o}s Problem \#142, $4$-term arithmetic progressions, R\'enyi-2 entanglement entropy, finite $2$-groups, Lean~4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Mapping the uniform quantum superposition $|\Psi_G\rangle = |\mathcal{E}_4(G)|^{-1/2}\sum_{A \in \mathcal{E}_4(G)} |A\rangle$ over all maximum $4$-AP-free subsets of a finite group $G$ reveals a striking spectral anomaly (Anomaly~\#32 / Playbook~\#39): the four order-$16$ groups $\mathbb{Z}_4 \times \mathbb{Z}_4$, $\mathbb{Z}_2 \times \mathbb{Z}_8$, $Q_8 \times \mathbb{Z}_2$, and $D_8$ all share exact order $16$ and exact $4$-AP maximum $\alpha_4(G) = 10$—and $\mathbb{Z}_4 \times \mathbb{Z}_4$ and $Q_8 \times \mathbb{Z}_2$ even share the exact same number of $4$-AP hyperedges ($24$)—yet their half-system R\'enyi-$2$ entanglement entropies split into the exact integers $5, 3, 2, 0$ bits. We uncover and formally prove the complete algebraic mechanism in standalone zero-Mathlib Lean~4.36.0 (\texttt{Renyi2EntanglementGroups.lean}, zero \texttt{sorry}, zero \texttt{native\_decide}): whenever a finite bipartite incidence relation decomposes into $K$ pairwise right-disjoint complete bipartite rectangles $L_i \times R_i$ of equal cardinality $c = |L_i|\,|R_i|$, the exact integer Gram-squared trace satisfies $K \cdot \mathrm{Tr}((M M^T)^2) = |E|^2$, forcing exact purity $\mathrm{Tr}(\rho_L^2) = 1/K$ and integer R\'enyi-$2$ entropy $S_2 = \log_2 K$ whenever $K = 2^b$. Exhaustive pure-kernel Lean~4 verification certifies the full $5, 3, 2, 0$ staircase, identifies the non-abelian modular group $M_{16}$ as an exact entanglement twin of $\mathbb{Z}_2 \times \mathbb{Z}_8$ ($S_2 = 3$), and proves two sharp obstructions where integrality breaks: a non-subgroup cut of $Q_8 \times \mathbb{Z}_2$ ($\mathrm{Tr}(\rho^2) = 5/512$, $S_2 \notin \mathbb{Z}$) and the quasidihedral group $QD_{16}$ ($\mathrm{Tr}(\rho^2) = 145/578$ even across its index-$2$ cyclic subgroup).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Universal Equal-Rectangle Purity Law}
+
+Let $G$ be a finite group of order $2n$ partitioned into two halves $G = L \sqcup R$ ($|L| = |R| = n$), and let $\mathcal{E}_4(G)$ denote the family of all maximum-cardinality $4$-AP-free subsets $A \subseteq G$ (avoiding $\{a, ad, ad^2, ad^3\}$ of four distinct elements), with cardinality $\alpha_4(G)$. Writing each $A \in \mathcal{E}_4(G)$ as a bipartite pair $(A \cap L, A \cap R)$ defines the $0$-$1$ bipartite incidence matrix $M$ with $|E| = |\mathcal{E}_4(G)|$ ones. The reduced density matrix $\rho_L = \mathrm{Tr}_R(|\Psi_G\rangle\langle\Psi_G|)$ of the uniform superposition $|\Psi_G\rangle = |E|^{-1/2}\sum_{A \in \mathcal{E}_4(G)} |A\rangle$ has exact rational purity
+\begin{equation}\label{eq:purity}
+  \mathrm{Tr}(\rho_L^2)
+  \;=\; \frac{\mathrm{Tr}((M M^T)^2)}{|E|^2}
+  \;=\; \frac{\sum_{l_1, l_2} |R(l_1) \cap R(l_2)|^2}{|E|^2},
+  \qquad S_2(G; L, R) = -\log_2 \mathrm{Tr}(\rho_L^2).
+\end{equation}
+
+\begin{theorem}[Universal Equal-Rectangle Exact-Integer Purity Law]\label{thm:rect}
+Let $E \subseteq \mathcal{L} \times \mathcal{R}$ be a finite bipartite incidence relation decomposing into $K \ge 1$ pairwise right-disjoint complete bipartite rectangles $L_i \times R_i$ ($R_i \cap R_j = \emptyset$ for $i \neq j$) of uniform cardinality $|L_i|\,|R_i| = c > 0$. Then
+\[
+  K \cdot \mathrm{Tr}((M M^T)^2) \;=\; |E|^2,
+\]
+so $\mathrm{Tr}(\rho_L^2) = 1/K$. In particular, whenever $K = 2^b$, $S_2 = b \in \mathbb{N}$ is an exact integer.
+\end{theorem}
+
+\begin{proof}
+Right-disjointness forces $|R(l_1) \cap R(l_2)| = 0$ whenever $l_1 \in L_i$, $l_2 \in L_j$ with $i \neq j$, while for $l_1, l_2 \in L_i$ we have $|R(l_1) \cap R(l_2)| = |R_i|$. Summing squares within block $i$ contributes $|L_i|^2 |R_i|^2 = c^2$, giving $\mathrm{Tr}((M M^T)^2) = K c^2$. Since $|E| = K c$, we obtain $K \cdot \mathrm{Tr}((M M^T)^2) = K^2 c^2 = |E|^2$.
+\end{proof}
+
+\section{Order-16 Exact-Integer Splitting and Non-Integer Obstructions}
+
+Table~\ref{tab:ord16} summarizes the exact pure-kernel results verified in
+\texttt{Renyi2EntanglementGroups.lean} (across all $2^{16}$ subsets of each group without floating-point arithmetic or \texttt{native\_decide}).
+
+\begin{table}[ht]
+\centering
+\caption{Exact bipartite purity $\mathrm{Tr}(\rho_L^2)$ and R\'enyi-$2$ entropy $S_2$ of $4$-AP extremizers across order-$16$ groups (zero-float Lean~4 kernel + Python verification).}
+\label{tab:ord16}
+\scriptsize
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Group \& Bipartition $(L, R)$ & Edges & $\alpha_4$ & $|\mathcal{E}_4|$ & $\mathrm{Tr}(\rho_L^2)$ & $S_2$ (bits) & Bipartite Structure \\
+\midrule
+$\mathbb{Z}_4 \times \mathbb{Z}_4$ (half-range) & $24$ & $10$ & $64$ & $1/32$ & $\mathbf{5}$ & $32$ equal rectangles (size $2$) \\
+$\mathbb{Z}_4 \times \mathbb{Z}_4$ ($H = 2\mathbb{Z}_4 \times \mathbb{Z}_4$) & $24$ & $10$ & $64$ & $1/8$ & $\mathbf{3}$ & $8$ equal rectangles (size $8$) \\
+$\mathbb{Z}_2 \times \mathbb{Z}_8$ ($H = \{0\} \times \mathbb{Z}_8$) & $72$ & $10$ & $32$ & $1/8$ & $\mathbf{3}$ & $8$ equal $2 \times 2$ rectangles \\
+$M_{16}$ ($H = \langle r \rangle$, non-abelian) & $72$ & $10$ & $32$ & $1/8$ & $\mathbf{3}$ & $8$ equal $2 \times 2$ rectangles \\
+$Q_8 \times \mathbb{Z}_2$ ($H = Q_8 \times \{0\}$) & $24$ & $10$ & $256$ & $1/4$ & $\mathbf{2}$ & $4$ equal $8 \times 8$ rectangles \\
+$D_8$ (order $16$, $H = \langle r \rangle$) & $36$ & $10$ & $256$ & $1$ & $\mathbf{0}$ & $1$ complete $16 \times 16$ rectangle \\
+\midrule
+$Q_8 \times \mathbb{Z}_2$ (non-subgroup cut) & $24$ & $10$ & $256$ & $5/512$ & $6.678\dots \notin \mathbb{Z}$ & Mixed blocks (basis obstruction) \\
+$QD_{16}$ ($H = \langle r \rangle$, independent check) & $44$ & $8$ & $2176$ & $145/578$ & $1.995\dots \notin \mathbb{Z}$ & Mixed blocks (subgroup obstruction) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Iso-Hyperedge Separation \& Basis-Dependence Obstruction]\label{thm:ord16}
+Both $\mathbb{Z}_4 \times \mathbb{Z}_4$ and $Q_8 \times \mathbb{Z}_2$ have order $16$, $\alpha_4 = 10$, and exactly $24$ distinct $4$-AP hyperedges, yet their canonical R\'enyi-$2$ purities separate strictly as $1/32$ ($S_2 = 5$) and $1/8$ ($S_2 = 3$) vs.\ $1/4$ ($S_2 = 2$). Moreover, under a non-subgroup bipartition of $Q_8 \times \mathbb{Z}_2$, the exact purity equals $5/512$; since $5 \cdot 2^k \neq 512$ for all $k \in \mathbb{N}$, $S_2 = \log_2(512/5) \notin \mathbb{N}$.
+\end{theorem}
+
+\section{Lean 4 Verification Architecture and Honest Scope}
+
+All algebraic theorems (Theorem~\ref{thm:rect}, exact non-integrality $5 \cdot 2^k \neq 512$, group associativity/commutativity, $4$-AP hyperedge counts, exhaustive $\alpha_4 = 10$ enumeration, and exact Gram-squared purity identities for all seven $\alpha_4 = 10$ configurations) compile cleanly under standalone zero-Mathlib Lean~4.36.0 (\texttt{Renyi2EntanglementGroups.lean}, warnings as errors, zero \texttt{sorry}, zero \texttt{native\_decide}, strictly standard Lean axioms). Independently, \texttt{verify.py} replays all seven configurations plus $QD_{16}$ ($\mathrm{Tr}(\rho_{\langle r \rangle}^2) = 145/578$) and confirms the exact equal-rectangle connected-component decomposition for every integer-$S_2$ entry.
+
+\begin{remark}[Verification Boundary and AI Disclosure]
+This preprint is unrefereed, and the asymptotic formula sought in Erd\H{o}s Problem~\#142 remains open. Formalization and verification were carried out by Alexander Stephen Donahue with disclosed AI assistance; all results are machine-checked in Lean~4.36.0 and exact rational Python arithmetic.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Sabatini2026}
+L.~Sabatini, \emph{Arithmetic progressions in finite non-abelian groups}, arXiv:2611.14464, 2026.
+
+\bibitem{Atlas2026}
+A.~S.~Donahue, \emph{Erd\H{o}s Problem \#142 Atlas and Formal Verification Repository}, \url{https://github.com/0thernes/erdos-142-atlas}, 2026.
+\end{thebibliography}
+
+\end{document}
