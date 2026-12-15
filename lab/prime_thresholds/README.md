@@ -8,6 +8,8 @@ For a prime $p>3$, the [main paper](Grid.pdf) gives a computer-assisted proof of
 $$w_2(p;p+2)=p(p-1)+3.$$
 This is [Maran, Reddy, Sharma and Tripathi, Conjecture 4.2, page 900](https://web.iitd.ac.in/~atripath/publications/mixed_van_der_Waerden.pdf). Equivalently, the two intervals of lengths $p(p-1)+2$ and $p(p-1)+3$ have the same largest progression-free size, $(p-1)^2$. The result concerns a growing progression length. **The fixed-length asymptotic question in [Erdős #142](https://www.erdosproblems.com/142) remains open.** Priority and peer review are unconfirmed.
 
+> **External Prior Finite-DRAT Credit (Updated 2026-12-15):** On the finite-prime SAT front, `Deldor14/open-math-agents` PR #1 (28 November 2026) independently predates and leads finite replayable DRAT certification for $p \in \{11, 13, 17, 19, 23, 29, 31\}$ (including $r_{29}(815) = 784$ and $r_{31}(933) = 900$). The present package's distinct contribution is the all-prime analytic rigidity proof for every prime $p \ge 29$ paired with the eleven Lean 4.35.0 component modules below.
+
 ## Where the evidence lies
 
 | Result | Evidence | Scope |

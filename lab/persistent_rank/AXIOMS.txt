@@ -1,0 +1,4 @@
+'UpperBounds.PersistentRank.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperBounds.PersistentRank.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpperBounds.PersistentRank.majorant' depends on axioms: [propext, Quot.sound]
+'UpperBounds.PersistentRank.beats_reset' depends on axioms: [propext, Quot.sound]
