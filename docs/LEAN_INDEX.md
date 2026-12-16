@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1246 |
+| `.lean` files indexed | 1250 |
 | Lake projects | 43 |
 | Files in no Lake project | 471 |
-| `theorem` + `lemma` declarations | 21866 |
+| `theorem` + `lemma` declarations | 22023 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 184 |
@@ -65,7 +65,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | no | 6 | 117 | 0 |
 | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | no | 11 | 83 | 6 |
 | `lab/uniform_prefix_k3_wall` | `leanprover/lean4:v4.35.0` | no | 4 | 25 | 7 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 446 | 10932 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 450 | 11089 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
 | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
 | `lean/palomar_capset_deg6_sandwich` | `leanprover/lean4:v4.35.0` | no | 5 | 40 | 0 |
@@ -495,6 +495,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/Lasserre3CapSetAff.lean` | `lean` | `leanprover/lean4:v4.35.0` | 150 | 0 | no | lake target (lean_lib Lasserre3CapSetAff) |
 | `lean/Lasserre3CapSetBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 88 | 0 | no | lake target (lean_lib Lasserre3CapSetBarrier) |
 | `lean/Lasserre3CapSetCert.lean` | `lean` | `leanprover/lean4:v4.35.0` | 64 | 0 | no | lake target (lean_lib Lasserre3CapSetCert) |
+| `lean/Lasserre3CapSetClosure.lean` | `lean` | `leanprover/lean4:v4.35.0` | 64 | 0 | no | lake target (lean_lib Lasserre3CapSetClosure) |
+| `lean/Lasserre3CapSetClosureData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 9 | 0 | no | lake target (lean_lib Lasserre3CapSetClosureData) |
 | `lean/Lasserre3CapSetData.lean` | `lean` | `leanprover/lean4:v4.35.0` | 37 | 0 | no | lake target (lean_lib Lasserre3CapSetData) |
 | `lean/Lasserre3CapSetF33Exact.lean` | `lean` | `leanprover/lean4:v4.35.0` | 110 | 0 | no | lake target (lean_lib Lasserre3CapSetF33Exact) |
 | `lean/Lasserre3CapSetLinearBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 227 | 0 | no | lake target (lean_lib Lasserre3CapSetLinearBarrier) |
@@ -732,6 +734,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/SheraliAdamsHierarchyBarrier.lean` | `lean` | `leanprover/lean4:v4.35.0` | 43 | 0 | no | lake target (lean_lib SheraliAdamsHierarchyBarrier) |
 | `lean/SheraliAdamsUniversal.lean` | `lean` | `leanprover/lean4:v4.35.0` | 46 | 0 | no | lake target (lean_lib SheraliAdamsUniversal) |
 | `lean/SliceRankObstruction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 76 | 0 | no | lake target (lean_lib SliceRankObstruction) |
+| `lean/SliceRankTorusDecay.lean` | `lean` | `leanprover/lean4:v4.35.0` | 84 | 0 | no | lake target (lean_lib SliceRankTorusDecay) |
 | `lean/SosDegree6AdditiveEnergy.lean` | `lean` | `leanprover/lean4:v4.35.0` | 13 | 0 | no | lake target (lean_lib SosDegree6AdditiveEnergy) |
 | `lean/Staircase64M255Split.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib Staircase64M255Split) |
 | `lean/Staircase64Q8Z4Z2.lean` | `lean` | `leanprover/lean4:v4.35.0` | 15 | 0 | no | lake target (lean_lib Staircase64Q8Z4Z2) |
@@ -771,6 +774,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/VerifyAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lean/VerifyBattleAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyBattleAxioms) |
 | `lean/VerifyBehrendTransferAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyBehrendTransferAxioms) |
+| `lean/VerifyCapSetDeg6ClosureAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyCapSetDeg6ClosureAxioms) |
 | `lean/VerifyCapSetDeg6SandwichAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib VerifyCapSetDeg6SandwichAxioms) |
 | `lean/VerifyCapSetPhaseAxioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyCapSetPhaseAxioms) |
 | `lean/VerifyChainV22Axioms.lean` | `lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyChainV22Axioms) |
@@ -1978,6 +1982,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1246 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1250 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
