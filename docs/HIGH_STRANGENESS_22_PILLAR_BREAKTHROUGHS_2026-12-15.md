@@ -74,7 +74,7 @@ Full campaign directory, verbatim multi-kernel receipts, SWHIDs, and scripts: `L
 | **22** | [`erdos142-ut4f3-renyi64-frontier`](https://github.com/0thernes/erdos142-ut4f3-renyi64-frontier) | [`10.5281/zenodo.25267011`](https://doi.org/10.5281/zenodo.25267011) | `10.5281/zenodo.25267010` | `swh:1:snp:4ba4be62ee6bf1f091ca6f6b8c90589f3854bc86` |
 | **53** | [`erdos-142-behrend-4c-signed-asymmetric`](https://github.com/0thernes/erdos-142-behrend-4c-signed-asymmetric) | [`10.5281/zenodo.25266985`](https://doi.org/10.5281/zenodo.25266985) | `10.5281/zenodo.25266984` | `swh:1:snp:df0ad496d736fbcbbec2745a2f01276cf2e5e578` |
 | **57** | [`erdos-142-cyclotomic-spectral-cascade`](https://github.com/0thernes/erdos-142-cyclotomic-spectral-cascade) (`0TH-2026-057`) | [`10.5281/zenodo.25276688`](https://doi.org/10.5281/zenodo.25276688) | `10.5281/zenodo.25276687` | `swh:1:snp:42f0ff876c6645c061a14cb857a3bedb36a12d73` |
-| **58** | [`erdos-142-bose-fermi-tensor-frontiers`](https://github.com/0thernes/erdos-142-bose-fermi-tensor-frontiers) (`0TH-2026-058`) | Pending Zenodo upload (frozen PDF SHA-256 `02d2ca77...`) | — | `swh:1:snp:f37446d449eebc7e7e230db39c0647317db27f62` |
+| **58** | [`erdos-142-bose-fermi-tensor-frontiers`](https://github.com/0thernes/erdos-142-bose-fermi-tensor-frontiers) (`0TH-2026-058`) | Zenodo DOI [`10.5281/zenodo.25295448`](https://doi.org/10.5281/zenodo.25295448) (Concept `10.5281/zenodo.25295447`; frozen PDF SHA-256 `02d2ca77...`) | — | `swh:1:snp:f37446d449eebc7e7e230db39c0647317db27f62` |
 
 ---
 
