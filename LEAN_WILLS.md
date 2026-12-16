@@ -17,7 +17,7 @@ only the projection is read here. A seat-gap row that the canonical
 register also carries names that identifier, so the two lanes stay visible
 side by side instead of one being merged away.
 
-## bound - 334 rows
+## bound - 335 rows
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -205,6 +205,7 @@ side by side instead of one being merged away.
 | B4C27G | lower |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: teorth/optimizationproblems#840; 0thernes/erdos-142-behrend-4c-multitier (DOI 10.5281/zenodo.25226958); lab/tower_envelope_record/; lab/behrend_integer_transfer/ |
 | B4C27W | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/behrend_4c_world_record/verify.py, lean/Solution.lean, dist/Donahue_2026_behrend_4c_world_record.pdf; prior-art arXiv:2611.40206v1 |
 | B6E2E27 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, AXIOMS.txt, oracle_receipt.json, paper/main.pdf; prior-art arXiv:2611.40206v1 |
+| B7E2E27 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Main.lean, AXIOMS.txt, MULTI_KERNEL_AUDIT.json, oracle_receipt.json, paper/main.pdf; prior-art arXiv:2611.40206v1 |
 | C32B1 | lower |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/capacity32/README.md and verify_walk.py, arXiv:2611.30110v1, LIN4A, priority: unverified |
 | CAP27R | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/capset_world_record/CapSetTransfer.lean, BootstrapRecord.lean, verify_capset_record.py; teorth/optimizationproblems#857 |
 | CD23B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3CapSetPoly.lean; lean/Lasserre3CapSetAff.lean; lean/Lasserre3CapSetBarrier.lean; lean/VerifyV023Axioms.lean; lean/palomar_capset_l3/six_kernel_palomar_receipt.json; lab/v023_capset_sa_chain/receipts/six_kernel_v023_receipt.txt; papers/journal/paper9-capset-sos-and-h4-barrier/; priority: unverified |
@@ -525,7 +526,7 @@ side by side instead of one being merged away.
 | E34 | error | Antigravity/Neon lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: lean/SA2DualSoundness.lean SA2Feasible omitted degree-3 pair-lifted ap2 inequalities, admitting (D=7, y1=4, y2=2, y3=0) for all N so CertifiedSA2Blocks SA2Upper → False (zero-Mathlib analogue of E33); 5-kernel proved and repaired via SAHierarchyBlindness.SA2FullFeasible (symmetric exact optimum 6/13) and SheraliAdamsBarrier.lean |
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 
-## finding - 887 rows, 408 marked open
+## finding - 888 rows, 408 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -949,7 +950,8 @@ side by side instead of one being merged away.
 | B27 | gap | Everything | refuted | retracted | FINDINGS.tsv | tombstoned |
 | B29 | gap | Illogical | open | derived | FINDINGS.tsv | formalize |
 | B4CW27 | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Submit PR to teorth/optimizationproblems constants/4c.md and pursue full Lean formalization of the 49,152-node rational witness. |
-| B6E2E27F | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Extend compactness-free end-to-end Mathlib formalization to the four-region cone-tower (C_4c < 2.505332615) in future work. |
+| B6E2E27F | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Superseded by B7E2E27F (RowMemoryBehrend, 2.505332611 end-to-end 6-kernel Lean 4.35 + Mathlib). |
+| B7E2E27F | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Submit verified PR to teorth/optimizationproblems constants/4c.md for the end-to-end 6-kernel Lean 4 + Mathlib record 2.505332611 and pursue finer-grid/multi-row formalizations. |
 | BDL4F | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Verify the eight model assumptions of the separate depth theorem in Lean. |
 | C03 | gap | Opposite | open | derived | FINDINGS.tsv | compute |
 | C06 | gap | Everything | open | derived | FINDINGS.tsv | build |
@@ -4772,8 +4774,8 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 997 |
 | close | 743 |
-| other | 406 |
-| replay | 396 |
+| other | 408 |
+| replay | 397 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
@@ -4786,7 +4788,7 @@ Colliding identifiers: **118**.
 | locate | 46 |
 | decide | 39 |
 | add | 36 |
-| extend | 36 |
+| extend | 35 |
 | fix | 31 |
 | review | 24 |
 | record | 22 |
@@ -4839,5 +4841,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4523**.
+Total rows with a stated lean will: **4525**.
 

@@ -60,6 +60,12 @@
         "ascii-operator": 22
       }
     },
+    "lab/omni_end_to_end_row_memory_behrend_2505332611/paper/main.tex": {
+      "reason": "ASCII >= inside \\hypersetup{pdftitle=...} PDF metadata in Zenodo-sealed paper source",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
     "mcode-lab/ERDOS_142_INTEGRATION_CHECKLIST.md": {
       "reason": "the probe notes of this seat",
       "counts": {

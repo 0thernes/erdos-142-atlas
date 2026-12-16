@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 934,
-    "merged_claims": 934,
+    "input_claims": 935,
+    "merged_claims": 935,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 912,
+      "in": 913,
       "out": 20,
       "unknown": 0,
       "conflict": 2
@@ -497,7 +497,7 @@
       "object": 310,
       "construction": 72,
       "asymptotic": 141,
-      "meta": 411
+      "meta": 412
     },
     "reflection_edges": []
   },
@@ -32663,7 +32663,7 @@
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "accepted",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -32675,7 +32675,42 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "275deff61d51b2f3ce33bfa904014a93f57525397a2d9c02c0355c6abf72634c",
+      "fingerprint_hash": "68f4b587e669df4652201e7069dcb0e7366ad197bd26d81fe49f87f17bf1d210",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "B7E2E27F",
+      "seat": "GLM",
+      "zone": "Everything",
+      "cls": "gap",
+      "statement": "Closed the four-region one-row-memory Behrend-Roth world record 100% end-to-end inside Lean 4.35.0 + Mathlib and audited across all 6 operational independent Lean 4.35.0 kernels (RowMemoryBehrend, 14,905 LOC across 37 files, 0 sorry, 0 admit, 0 custom axiom, 0 native_decide/bv_decide, 23/23 audited declarations strictly in [propext, Classical.choice, Quot.sound]): proved directly on verbatim Mathlib rothNumberNat, ThreeAPFree, Finset.Icc, and ZMod that r_3(N) >= N * 2^(-2.505332611 * sqrt(log_2 N)), r_3(N) >= N * exp(-2.085826218 * sqrt(log N)), and r_3((Z/mZ)^n) >= (0.58051834 * m)^n for every odd m >= 3, strictly surpassing 0TH-DISC-018 (2.505332615* Python), Alex Gu PR #840 (2.505333822* Python), SignedTowerBehrend 0TH-DISC-019 (2.5053376 Lean), ZachL111 (2.5053379476), and Strijker (2.50735). Verified 6/6 across lean, leanchecker (36/36 modules), leanchecker-paranoid (36/36 modules), con-leche --verified (44,107 decls), con-ron --verified (44,107 decls), and Rust nanoda_bin (46,018 decls, strict axioms), alongside 6/6 audits on lab/behrend_4c_world_record/lean and lab/odd_cycle_infinite_family/lean (honest lean4lean Windows .olean header probe recorded). Caught and fixed a genuine missing factor of n=24,576 in WitnessChecks.checkWRow during BridgeCore formalization. Companion 0TH-DISC-051 (2.505332603*) achieves a tighter numerical exponent via Python oracle without yet formalizing the Haar-measure transfer end-to-end in Lean 4.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "proof-checked",
+      "evidence": [
+        "lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Main.lean, lab/omni_end_to_end_row_memory_behrend_2505332611/AXIOMS.txt, lab/omni_end_to_end_row_memory_behrend_2505332611/MULTI_KERNEL_AUDIT.json, lab/omni_end_to_end_row_memory_behrend_2505332611/oracle_receipt.json, lab/omni_end_to_end_row_memory_behrend_2505332611/paper/main.pdf, lab/behrend_4c_world_record/lean/MULTI_KERNEL_AUDIT.json, lab/odd_cycle_infinite_family/lean/MULTI_KERNEL_AUDIT.json",
+        "prior-art arXiv:2611.40206v1"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Main.lean, lab/omni_end_to_end_row_memory_behrend_2505332611/AXIOMS.txt, lab/omni_end_to_end_row_memory_behrend_2505332611/MULTI_KERNEL_AUDIT.json, lab/omni_end_to_end_row_memory_behrend_2505332611/oracle_receipt.json, lab/omni_end_to_end_row_memory_behrend_2505332611/paper/main.pdf, lab/behrend_4c_world_record/lean/MULTI_KERNEL_AUDIT.json, lab/odd_cycle_infinite_family/lean/MULTI_KERNEL_AUDIT.json\",\"prior-art arXiv:2611.40206v1\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "c1d5cddec3a18580fb6774b1471e5ba4042aa1edf382c1e997813f7b7e5a1b01",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

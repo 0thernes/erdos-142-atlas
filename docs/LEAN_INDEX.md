@@ -24,16 +24,16 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1239 |
-| Lake projects | 42 |
+| `.lean` files indexed | 1246 |
+| Lake projects | 43 |
 | Files in no Lake project | 471 |
-| `theorem` + `lemma` declarations | 21824 |
-| Files with at least one real `sorry` | 10 |
-| Real `sorry` occurrences | 79 |
+| `theorem` + `lemma` declarations | 21866 |
+| Files with at least one real `sorry` | 12 |
+| Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 184 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
-| Files declaring a custom `axiom` | 2 |
+| Files declaring a custom `axiom` | 0 |
 | Files using `admit` | 0 |
 | Files that could not be read | 0 |
 
@@ -42,8 +42,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
-| `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | no | 12 | 56 | 0 |
+| `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | no | 12 | 68 | 12 |
 | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | no | 7 | 31 | 0 |
+| `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | no | 7 | 30 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | no | 4 | 185 | 0 |
 | `lab/mor_q71_counting_bridge` | `leanprover/lean4:v4.35.0` | no | 5 | 53 | 0 |
@@ -88,6 +89,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
 - `lab/behrend_4c_world_record/lean` requires: none
+- `lab/behrend_4c_world_record_v2/lean` requires: none
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
 - `lab/joint_frontier_v3` requires: none
 - `lab/mor_q71_counting_bridge` requires: none
@@ -171,9 +173,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/CertParams.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Behrend4cSigned) |
 | `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/RatMath.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib Behrend4cSigned) |
 | `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/SignedReduction.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Behrend4cSigned) |
-| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge); custom axiom: t1_asymmetric_lemma1_surplus, t2_asymmetric_case1_case2_zeroing, t3_carry_exclusion_and_height_gap, t4_signed_memory_reduction_algebra, t5_world_record_beats_all_and_conversion, t6_geometry_plateau_chord_and_concavity |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 6 | no | lake target (lean_lib Challenge) |
 | `lab/behrend_4c_signed_asymmetric/lean/NonVacuity.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib NonVacuity) |
-| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib PalomarChallenge); custom axiom: target_asymmetric_lemma1_surplus, target_asymmetric_case1_case2_zeroing, target_carry_exclusion_and_height_gap, target_signed_memory_reduction_algebra, target_world_record_beats_all_and_conversion, target_geometry_plateau_chord_and_concavity |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 6 | no | lake target (lean_lib PalomarChallenge) |
 | `lab/behrend_4c_signed_asymmetric/lean/PalomarSolution.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib PalomarSolution) |
 | `lab/behrend_4c_signed_asymmetric/lean/Solution.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib Solution) |
 | `lab/behrend_4c_signed_asymmetric/lean/VerifyAxioms.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
@@ -184,6 +186,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_4c_world_record/lean/Challenge.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lab/behrend_4c_world_record/lean/Solution.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Solution) |
 | `lab/behrend_4c_world_record/lean/VerifyAxioms.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
+| `lab/behrend_4c_world_record_v2/lean/Behrend4cV2.lean` | `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Behrend4cV2) |
+| `lab/behrend_4c_world_record_v2/lean/Behrend4cV2/CarryExclusion.lean` | `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Behrend4cV2) |
+| `lab/behrend_4c_world_record_v2/lean/Behrend4cV2/CertParams.lean` | `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Behrend4cV2) |
+| `lab/behrend_4c_world_record_v2/lean/Behrend4cV2/RatMath.lean` | `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | 12 | 0 | no | lake target (lean_lib Behrend4cV2) |
+| `lab/behrend_4c_world_record_v2/lean/Challenge.lean` | `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
+| `lab/behrend_4c_world_record_v2/lean/Solution.lean` | `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib Solution) |
+| `lab/behrend_4c_world_record_v2/lean/VerifyAxioms.lean` | `lab/behrend_4c_world_record_v2/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | in project dir; not a declared lake target |
 | `lab/frontier_v21_chain/palomar/Challenge.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `lab/frontier_v21_chain/palomar/NonVacuity.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `lab/frontier_v21_chain/palomar/Solution.lean` | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib Solution) |
@@ -1374,10 +1383,22 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Every real `sorry`
 
-79 real `sorry` occurrence(s) in 10 file(s). Every one is listed below with its line number and the declaration that encloses it.
+91 real `sorry` occurrence(s) in 12 file(s). Every one is listed below with its line number and the declaration that encloses it.
 
 | File | Line | Enclosing declaration | Recorded axiom status |
 | --- | --- | --- | --- |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 27 | `theorem` `Challenge.t1_asymmetric_lemma1_surplus` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 39 | `theorem` `Challenge.t2_asymmetric_case1_case2_zeroing` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 54 | `theorem` `Challenge.t3_carry_exclusion_and_height_gap` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 66 | `theorem` `Challenge.t4_signed_memory_reduction_algebra` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 73 | `theorem` `Challenge.t5_world_record_beats_all_and_conversion` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 82 | `theorem` `Challenge.t6_geometry_plateau_chord_and_concavity` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 22 | `theorem` `Behrend4cSigned.Palomar.target_asymmetric_lemma1_surplus` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 34 | `theorem` `Behrend4cSigned.Palomar.target_asymmetric_case1_case2_zeroing` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 49 | `theorem` `Behrend4cSigned.Palomar.target_carry_exclusion_and_height_gap` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 61 | `theorem` `Behrend4cSigned.Palomar.target_signed_memory_reduction_algebra` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 68 | `theorem` `Behrend4cSigned.Palomar.target_world_record_beats_all_and_conversion` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 77 | `theorem` `Behrend4cSigned.Palomar.target_geometry_plateau_chord_and_concavity` | _not recorded by the repository_ |
 | `lab/planar_notch_obstruction/PalomarChallenge.lean` | 86 | `theorem` `PlanarNotch.Palomar.all_beta_uniform_gap_exponential` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
 | `lab/planar_notch_obstruction/PalomarChallenge.lean` | 94 | `theorem` `PlanarNotch.Palomar.all_beta_full_domain_impossibility` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
 | `lab/planar_notch_obstruction/PalomarChallenge.lean` | 118 | `theorem` `PlanarNotch.Palomar.all_beta_finite_grid_obstruction` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
@@ -1957,6 +1978,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1239 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1246 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

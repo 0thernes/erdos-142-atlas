@@ -42,6 +42,14 @@
     "research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean": {
       "max_count": 5,
       "reason": "Archived research-note theorem sketch catalog (unimported)."
+    },
+    "lab/behrend_4c_signed_asymmetric/lean/Challenge.lean": {
+      "max_count": 6,
+      "reason": "Palomar formal challenge specification file (6 open challenge stubs; proved with zero sorry in sibling Solution.lean)."
+    },
+    "lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean": {
+      "max_count": 6,
+      "reason": "Palomar v0.4 formal challenge specification file (6 open challenge stubs; proved with zero sorry in sibling PalomarSolution.lean)."
     }
   }
 }

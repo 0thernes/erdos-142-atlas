@@ -38,9 +38,9 @@ lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/CarryExclusion.lean	lab/be
 lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/CertParams.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
 lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/RatMath.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	11	0	0	no	yes
 lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/SignedReduction.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	7	0	0	no	yes
-lab/behrend_4c_signed_asymmetric/lean/Challenge.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	0	0	0	yes	yes
+lab/behrend_4c_signed_asymmetric/lean/Challenge.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	6	6	0	no	yes
 lab/behrend_4c_signed_asymmetric/lean/NonVacuity.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
-lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	0	0	0	yes	yes
+lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	6	6	0	no	yes
 lab/behrend_4c_signed_asymmetric/lean/PalomarSolution.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
 lab/behrend_4c_signed_asymmetric/lean/Solution.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
 lab/behrend_4c_signed_asymmetric/lean/VerifyAxioms.lean	lab/behrend_4c_signed_asymmetric/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
@@ -51,6 +51,13 @@ lab/behrend_4c_world_record/lean/Behrend4cRecord/RatMath.lean	lab/behrend_4c_wor
 lab/behrend_4c_world_record/lean/Challenge.lean	lab/behrend_4c_world_record/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/behrend_4c_world_record/lean/Solution.lean	lab/behrend_4c_world_record/lean	leanprover/lean4:v4.35.0	no	7	0	0	no	yes
 lab/behrend_4c_world_record/lean/VerifyAxioms.lean	lab/behrend_4c_world_record/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/behrend_4c_world_record_v2/lean/Behrend4cV2.lean	lab/behrend_4c_world_record_v2/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/behrend_4c_world_record_v2/lean/Behrend4cV2/CarryExclusion.lean	lab/behrend_4c_world_record_v2/lean	leanprover/lean4:v4.35.0	no	7	0	0	no	yes
+lab/behrend_4c_world_record_v2/lean/Behrend4cV2/CertParams.lean	lab/behrend_4c_world_record_v2/lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lab/behrend_4c_world_record_v2/lean/Behrend4cV2/RatMath.lean	lab/behrend_4c_world_record_v2/lean	leanprover/lean4:v4.35.0	no	12	0	0	no	yes
+lab/behrend_4c_world_record_v2/lean/Challenge.lean	lab/behrend_4c_world_record_v2/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/behrend_4c_world_record_v2/lean/Solution.lean	lab/behrend_4c_world_record_v2/lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes
+lab/behrend_4c_world_record_v2/lean/VerifyAxioms.lean	lab/behrend_4c_world_record_v2/lean	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/frontier_v21_chain/palomar/Challenge.lean	lab/frontier_v21_chain/palomar	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/frontier_v21_chain/palomar/NonVacuity.lean	lab/frontier_v21_chain/palomar	leanprover/lean4:v4.35.0	no	1	0	0	no	yes
 lab/frontier_v21_chain/palomar/Solution.lean	lab/frontier_v21_chain/palomar	leanprover/lean4:v4.35.0	no	31	0	0	no	yes

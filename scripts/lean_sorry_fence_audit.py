@@ -58,6 +58,8 @@ FENCED_SORRY_CAPS: dict[str, tuple[int, str]] = {
     "lab/uniform_doubling_k/PalomarChallenge.lean": (6, "Palomar challenge statement surface; all 6 theorems discharged with zero sorry in lab/uniform_doubling_k/PalomarSolution.lean"),
     "lab/planar_notch_obstruction/PalomarChallenge.lean": (4, "Palomar challenge statement surface; all 4 theorems discharged with zero sorry in lab/planar_notch_obstruction/PalomarSolution.lean"),
     "lab/uniform_prefix_k3_wall/Challenge.lean": (7, "Palomar challenge statement surface; all 7 theorems discharged with zero sorry in lab/uniform_prefix_k3_wall/Solution.lean"),
+    "lab/behrend_4c_signed_asymmetric/lean/Challenge.lean": (6, "Palomar challenge statement surface; all 6 theorems discharged with zero sorry in lab/behrend_4c_signed_asymmetric/lean/Solution.lean"),
+    "lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean": (6, "Palomar v0.4 challenge statement surface; all 6 targets discharged with zero sorry in lab/behrend_4c_signed_asymmetric/lean/PalomarSolution.lean"),
 }
 
 
