@@ -1,0 +1,533 @@
+{
+  "project": "row_memory_behrend_2505332611",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "module": "RowMemoryBehrend.VerifyAxioms",
+  "source_audit": {
+    "lean_files": 37,
+    "total_lines": 14905,
+    "findings": []
+  },
+  "declarations": [
+    "RowMemoryBehrend.exists_closedTrimTower_isLatticeBlock",
+    "RowMemoryBehrend.exists_rowTower_latticeBlock",
+    "RowMemoryBehrend.prop2A_shift_bound",
+    "RowMemoryBehrend.prop2B_zero_h_bound",
+    "RowMemoryBehrend.ord_Rstar_ge_lam_W",
+    "RowMemoryBehrend.mark_GHat_ge_lam_H",
+    "RowMemoryBehrend.subEigenNorm_valid",
+    "RowMemoryBehrend.witnessHyp_cert",
+    "RowMemoryBehrend.exists_rowMemory_latticeBlock",
+    "RowMemoryBehrend.rowMemory_const_lt_2505332611",
+    "RowMemoryBehrend.rowMemory_natLog_lt_2085826218",
+    "RowMemoryBehrend.behrend_row_memory_rothNumberNat",
+    "RowMemoryBehrend.behrend_row_memory_Icc_ThreeAPFree",
+    "RowMemoryBehrend.behrend_row_memory_natLog",
+    "RowMemoryBehrend.behrend_row_memory_asymptotic",
+    "RowMemoryBehrend.behrend_row_memory_odd_modulus",
+    "RowMemoryBehrend.beats_behrend4c_2505332615",
+    "RowMemoryBehrend.beats_gu_pr840_2505333822",
+    "RowMemoryBehrend.beats_signed_tower_25053376",
+    "RowMemoryBehrend.beats_zachl111_25053379476",
+    "RowMemoryBehrend.beats_strijker_250735",
+    "RowMemoryBehrend.beats_signed_tower_25053376_asymptotic",
+    "RowMemoryBehrend.beats_behrend4c_2505332615_asymptotic"
+  ],
+  "leanexport": {
+    "rc": 0,
+    "elapsed_s": 21.69,
+    "bytes": 403821223,
+    "lines": 7680490,
+    "sha256": "e5da78b533608d6d118a2db9c9005c9e416e94f85a71b4fd11b3a7b9a6d53cd8",
+    "stderr": ""
+  },
+  "kernels": {
+    "lean_verify_axioms": {
+      "rc": 0,
+      "elapsed_s": 9.44,
+      "declarations_audited": 23,
+      "axioms_union": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "output": "'RowMemoryBehrend.exists_closedTrimTower_isLatticeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.exists_rowTower_latticeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.prop2A_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.prop2B_zero_h_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.ord_Rstar_ge_lam_W' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.mark_GHat_ge_lam_H' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.subEigenNorm_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.witnessHyp_cert' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.exists_rowMemory_latticeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.rowMemory_const_lt_2505332611' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.rowMemory_natLog_lt_2085826218' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.behrend_row_memory_rothNumberNat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.behrend_row_memory_Icc_ThreeAPFree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.behrend_row_memory_natLog' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.behrend_row_memory_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.behrend_row_memory_odd_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.beats_behrend4c_2505332615' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.beats_gu_pr840_2505333822' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.beats_signed_tower_25053376' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.beats_zachl111_25053379476' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.beats_strijker_250735' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.beats_signed_tower_25053376_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RowMemoryBehrend.beats_behrend4c_2505332615_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "leanchecker_all_36_submodules": {
+      "rc": 0,
+      "modules_passed": 36,
+      "modules_total": 36,
+      "verify_axioms_elapsed_s": 7.67,
+      "total_elapsed_s": 1206.26
+    },
+    "leanchecker_paranoid_all_36_submodules": {
+      "rc": 0,
+      "modules_passed": 36,
+      "modules_total": 36,
+      "verify_axioms_elapsed_s": 7.84,
+      "total_elapsed_s": 1506.38
+    },
+    "con_leche_verified": {
+      "rc": 0,
+      "jobs": 2,
+      "elapsed_s": 729.85,
+      "output": "con-leche: accepted 44107 declarations (--verified)"
+    },
+    "con_ron_verified": {
+      "rc": 0,
+      "jobs": 2,
+      "elapsed_s": 367.17,
+      "output": "con-ron: accepted 44107 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "rc": 0,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unpermitted_axiom_hard_error": true,
+      "elapsed_s": 1259.46,
+      "output": "Checked 46018 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "lean4lean_probe": {
+      "rc": 1,
+      "elapsed_s": 9.41,
+      "output": "lean4lean found a problem in RowMemoryBehrend.VerifyAxioms:\nfailed to read file 'L:\\Erdos 142\\04_Research_Campaigns\\10_Dec14_Omni_Breakthroughs\\07_end_to_end_row_memory_behrend_4c_world_record\\.lake\\build\\lib\\lean\\RowMemoryBehrend\\VerifyAxioms.olean', incompatible header"
+    }
+  },
+  "per_module_leanchecker": {
+    "RowMemoryBehrend.BridgeCore": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 8.36,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 9.02,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.CertAll": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 4.84,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 5.22,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.CertCore": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 4.24,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 4.34,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.ChordLemma": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 7.78,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 9.49,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Defs": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 9.12,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 8.5,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.LatticeBridge": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 7.81,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 7.5,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Main": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 8.19,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 7.93,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.MarkChecks": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 19.15,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 23.89,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.MarkConcavity": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 8.49,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 8.8,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Params": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 5.54,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 5.8,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.PiecewiseBridge": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 7.3,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 7.5,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.ReductionCore": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 8.07,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 8.76,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.RowTowerGeom": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 7.91,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 8.23,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.RowTowerVol": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 7.47,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 7.51,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.VerifyAxioms": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 7.67,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 7.84,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.WitnessS": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 4.53,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 4.71,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.WitnessS2": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 4.44,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 4.61,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.WitnessS3": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 4.42,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 4.5,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.WitnessW": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 4.58,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 4.64,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert00": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 54.57,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 69.04,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert01": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 50.42,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 61.7,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert02": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 47.87,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 64.69,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert03": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 54.46,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 68.93,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert04": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 56.56,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 73.86,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert05": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 57.22,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 71.44,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert06": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 63.33,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 77.57,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert07": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 59.46,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 80.93,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert08": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 61.44,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 70.75,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert09": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 60.95,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 80.22,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert10": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 55.75,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 79.59,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert11": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 60.71,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 74.79,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert12": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 57.66,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 89.97,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert13": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 71.26,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 88.25,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert14": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 73.27,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 85.49,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.Cert15": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 69.84,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 84.52,
+        "output": ""
+      }
+    },
+    "RowMemoryBehrend.WitnessChecks": {
+      "leanchecker": {
+        "rc": 0,
+        "elapsed_s": 111.58,
+        "output": ""
+      },
+      "leanchecker_paranoid": {
+        "rc": 0,
+        "elapsed_s": 135.85,
+        "output": ""
+      }
+    }
+  },
+  "operational_kernels_passed": "6/6"
+}

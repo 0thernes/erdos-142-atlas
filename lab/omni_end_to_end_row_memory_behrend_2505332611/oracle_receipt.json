@@ -1,0 +1,34 @@
+{
+  "script": "verify_row_memory_exact.py",
+  "mode": "independent_zero_float_audit_plus_negative_controls",
+  "elapsed_sec": 8.86,
+  "embedded_witness_audit": {
+    "witness_sha256": "5c4e67bbf13bf09d2c5b2b6e0583b02a421d582326117925c494e79471f4ad90",
+    "ordinary_nodes_checked": 22641,
+    "breakpoints_checked": 2,
+    "mark_knots_checked": 21,
+    "min_ord_margin_over_aux": 3.3221005540392475e-14,
+    "min_mark_ratio": 0.5805183451901506,
+    "lam": "116103669/200000000",
+    "aux": "580518351/1000000000",
+    "status": "PASS"
+  },
+  "negative_controls": [
+    {
+      "control": "impossible_eigenvalue_0.5806",
+      "rejected": true,
+      "reason": "ordinary node 12289 failed: R*=0.387011315140 < aux*W=0.387011315143"
+    },
+    {
+      "control": "single_node_perturbation_+1pct",
+      "rejected": true,
+      "reason": "3/20 <= W <= 1"
+    },
+    {
+      "control": "invalid_kappa_1_over_10",
+      "rejected": true,
+      "reason": "p >= h/2 on bx > 1/2"
+    }
+  ],
+  "controls_passed": "3/3"
+}

@@ -24,16 +24,16 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1190 |
-| Lake projects | 40 |
+| `.lean` files indexed | 1239 |
+| Lake projects | 42 |
 | Files in no Lake project | 471 |
-| `theorem` + `lemma` declarations | 21477 |
+| `theorem` + `lemma` declarations | 21824 |
 | Files with at least one real `sorry` | 10 |
 | Real `sorry` occurrences | 79 |
-| Files importing Mathlib | 174 |
+| Files importing Mathlib | 184 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
-| Files declaring a custom `axiom` | 0 |
+| Files declaring a custom `axiom` | 2 |
 | Files using `admit` | 0 |
 | Files that could not be read | 0 |
 
@@ -42,6 +42,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | Project | Toolchain | Mathlib | Files | Declarations | `sorry` |
 | --- | --- | --- | --- | --- | --- |
 | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | yes | 33 | 508 | 0 |
+| `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | no | 12 | 56 | 0 |
 | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | no | 7 | 31 | 0 |
 | `lab/frontier_v21_chain/palomar` | `leanprover/lean4:v4.35.0` | no | 3 | 32 | 0 |
 | `lab/joint_frontier_v3` | `leanprover/lean4:v4.35.0` | no | 4 | 185 | 0 |
@@ -51,6 +52,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/omni_ag35_concrete_drat_71` | `leanprover/lean4:v4.35.0` | no | 4 | 114 | 0 |
 | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | no | 4 | 72 | 0 |
 | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | yes | 14 | 207 | 0 |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | yes | 37 | 291 | 0 |
 | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | no | 5 | 92 | 0 |
 | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | yes | 5 | 40 | 0 |
 | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | yes | 8 | 155 | 0 |
@@ -84,6 +86,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | _(no Lake project)_ | _(none)_ | yes | 471 | 6121 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
+- `lab/behrend_4c_signed_asymmetric/lean` requires: none
 - `lab/behrend_4c_world_record/lean` requires: none
 - `lab/frontier_v21_chain/palomar` requires: erdos142-patched
 - `lab/joint_frontier_v3` requires: none
@@ -93,6 +96,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 - `lab/omni_ag35_concrete_drat_71` requires: none
 - `lab/omni_class3_nilpotent_hardy142` requires: none
 - `lab/omni_end_to_end_behrend_25053376` requires: mathlib
+- `lab/omni_end_to_end_row_memory_behrend_2505332611` requires: mathlib
 - `lab/omni_sharp_doubling_104_89` requires: none
 - `lab/omni_subquarter_erdos160_ratio16` requires: mathlib, R3
 - `lab/omni_unconditional_lasserre` requires: mathlib
@@ -161,6 +165,18 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `grok-dossier/lean-ci/proofs/GrokThm517.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 42 | 0 | yes | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokThm55.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 3 | 0 | no | in project dir; not a declared lake target |
 | `grok-dossier/lean-ci/proofs/GrokU.lean` | `grok-dossier/lean-ci` | `leanprover/lean4:v4.33.1` | 78 | 0 | yes | in project dir; not a declared lake target |
+| `lab/behrend_4c_signed_asymmetric/lean/AdversarialTests.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib AdversarialTests) |
+| `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Behrend4cSigned) |
+| `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/CarryExclusion.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Behrend4cSigned) |
+| `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/CertParams.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Behrend4cSigned) |
+| `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/RatMath.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 11 | 0 | no | lake target (lean_lib Behrend4cSigned) |
+| `lab/behrend_4c_signed_asymmetric/lean/Behrend4cSigned/SignedReduction.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Behrend4cSigned) |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge); custom axiom: t1_asymmetric_lemma1_surplus, t2_asymmetric_case1_case2_zeroing, t3_carry_exclusion_and_height_gap, t4_signed_memory_reduction_algebra, t5_world_record_beats_all_and_conversion, t6_geometry_plateau_chord_and_concavity |
+| `lab/behrend_4c_signed_asymmetric/lean/NonVacuity.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib NonVacuity) |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib PalomarChallenge); custom axiom: target_asymmetric_lemma1_surplus, target_asymmetric_case1_case2_zeroing, target_carry_exclusion_and_height_gap, target_signed_memory_reduction_algebra, target_world_record_beats_all_and_conversion, target_geometry_plateau_chord_and_concavity |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarSolution.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib PalomarSolution) |
+| `lab/behrend_4c_signed_asymmetric/lean/Solution.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib Solution) |
+| `lab/behrend_4c_signed_asymmetric/lean/VerifyAxioms.lean` | `lab/behrend_4c_signed_asymmetric/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib VerifyAxioms) |
 | `lab/behrend_4c_world_record/lean/Behrend4cRecord.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Behrend4cRecord) |
 | `lab/behrend_4c_world_record/lean/Behrend4cRecord/CarryExclusion.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Behrend4cRecord) |
 | `lab/behrend_4c_world_record/lean/Behrend4cRecord/CertParams.lean` | `lab/behrend_4c_world_record/lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Behrend4cRecord) |
@@ -234,6 +250,43 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/TowerGeom.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 48 | 0 | yes | lake target (lean_lib SignedTowerBehrend) |
 | `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/VerifyAxioms.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
 | `lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/WitnessData.lean` | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | 39 | 0 | no | lake target (lean_lib SignedTowerBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/BridgeCore.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 42 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert00.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert01.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert02.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert03.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert04.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert05.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert06.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert07.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert08.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert09.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert10.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert11.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert12.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert13.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert14.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Cert15.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/CertAll.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/CertCore.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/ChordLemma.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 8 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Defs.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 11 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/LatticeBridge.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 22 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Main.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 18 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/MarkChecks.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/MarkConcavity.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 15 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Params.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 28 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/PiecewiseBridge.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 2 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/ReductionCore.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 43 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/RowTowerGeom.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 44 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/RowTowerVol.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 25 | 0 | yes | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/VerifyAxioms.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessChecks.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 3 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS2.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS3.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessW.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/Barriers.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/PeriodicPWL.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
@@ -1904,6 +1957,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1190 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1239 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

@@ -1,0 +1,568 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={An End-to-End Multi-Kernel Lean 4 Formalization of r3(N) >= N 2^(-2.505332611 sqrt(log2 N)) via Four-Region Row-Memory Torus Towers},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\newcommand{\lid}[1]{{\ttfamily\small #1}}
+\newcommand{\us}{\_\allowbreak}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+\title[End-to-End Lean 4 Row-Memory Behrend--Roth Bound]{An End-to-End Multi-Kernel Lean~4 Formalization of\\[5pt]
+$r_3(N) \ge N \cdot 2^{-2.505332611\sqrt{\log_2 N}}$ via Four-Region\\[2pt]
+Row-Memory Torus Towers}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+GitHub: \href{https://github.com/0thernes}{https://github.com/0thernes}.
+AI-assisted independent research preprint; all $23$ audited formal theorems in
+Section~\ref{sec:formal} have been machine-checked end-to-end in Lean~4.35.0 + Mathlib
+with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}/\texttt{bv\_decide},
+and strictly within \texttt{[propext, Classical.choice, Quot.sound]}, and independently
+audited across multiple independent Lean~4 kernel implementations.
+The manuscript has not undergone external peer review.}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11B25, 05D10; Secondary 11B30, 11H06, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Roth numbers, Behrend construction,
+3-term arithmetic progressions, row-memory torus towers,
+lattice blocks, Lean 4 formalization, multi-kernel verification}
+
+\begin{abstract}
+We present a complete, unconditional, end-to-end Lean~4.35.0 + Mathlib formalization of new
+world-record machine-checked asymptotic lower bounds for the maximum size $r_3(N)$ of a
+$3$-term arithmetic progression-free subset of $\{1,\dots,N\}$ and for $3$-AP-free subsets of
+$(\Z/m\Z)^n$ for every odd modulus $m \ge 3$. Formalized directly against verbatim Mathlib
+definitions (\texttt{rothNumberNat}, \texttt{ThreeAPFree}, \texttt{Finset.Icc}, and
+\texttt{ZMod}) across $37$ modular Lean files ($14{,}905$ lines) with zero \texttt{sorry},
+zero custom axioms, and zero \texttt{native\_decide}/\texttt{bv\_decide} (all $23/23$ audited
+declarations strictly within \texttt{[propext, Classical.choice, Quot.sound]}), we prove:
+\begin{enumerate}
+  \item $r_3(N) \ge N \cdot 2^{-2.505332611\sqrt{\log_2 N}}$ for all sufficiently large $N$
+  (\lid{behrend\us row\us memory\us rothNumberNat} and
+  \lid{behrend\us row\us memory\us Icc\us ThreeAPFree}), strictly surpassing our prior
+  end-to-end Lean~4 + Mathlib record ($C_2 = 2.5053376$, \texttt{SignedTowerBehrend}),
+  Strijker's Lean~4 record ($2.50735$), ZachL111's Python record ($2.5053379476$),
+  Alex Gu's merged \texttt{teorth} PR~\#840 Python bound ($2.505333822^*$), and our prior
+  Python-certified four-region cone-tower bound ($2.505332615^*$, \texttt{0TH-DISC-018});
+  \item $r_3(N) \ge N \cdot \exp(-2.085826218\sqrt{\log N})$ for all sufficiently large $N$
+  (\lid{behrend\us row\us memory\us natLog});
+  \item for every odd integer $m \ge 3$ and all sufficiently large $n$, $(\Z/m\Z)^n$ contains a
+  $3$-AP-free subset of size at least $(0.58051834\,m)^n$
+  (\lid{behrend\us row\us memory\us odd\us modulus}).
+\end{enumerate}
+The proof unifies the full four-region one-row-memory torus tower, compactness-based
+\texttt{IsLatticeBlock (2\^{}d)} construction, exact Haar-measure integral recursion with
+explicit $10(d+1)^2\delta$ trimming stability, sharpened one-dimensional reduction
+(Propositions~2A--2B), one-sided chord interpolation, closed-form second-derivative mark
+concavity ($\Psi'' \le -1/32$, $\Psi_\Delta'' \le 1/200$), and a $24$-module zero-Mathlib
+pure-kernel \texttt{decide} witness on $n = 24{,}576$ ($32{,}768$-leaf depth-$15$ balanced
+\texttt{NTree} tables with $58$-digit exact integer multipliers). We also document a genuine
+scaling bug in an integer slope predicate caught by the Lean~4 kernel during bridge assembly,
+together with multi-kernel independent verification across the full $44{,}107$-declaration
+Mathlib + certificate proof closure.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a positive integer $N$, let $r_3(N)$ denote the maximum cardinality of a subset
+$A \subseteq \{1,\dots,N\}$ containing no nontrivial $3$-term arithmetic progression
+($x + z = 2y$ with $x \ne z$). Determining an explicit asymptotic formula for $r_k(N)$ for
+fixed $k \ge 3$ is Erd\H{o}s Problem~\#142~\cite{Erdos1974,BloomErdos142}, which remains
+completely open even at $k = 3$: Kelley--Meka~\cite{KelleyMeka2023} established upper bounds
+of the form $r_3(N) \le N\exp(-c(\log N)^{1/12})$, whereas lower bounds remain at the
+Behrend~\cite{Behrend1946} scale $N \cdot 2^{-C_2\sqrt{\log_2 N}}$.
+
+Through the continuous torus-lattice-block framework of Elkin~\cite{Elkin2011} and
+Green--Wolf~\cite{GreenWolf2010}, any measurable block $B \subseteq [0,1)^D$ admitting a
+bounded measurable quadratic $3$-AP defect potential (with integer dilation $c \ge 1$) and
+Lebesgue volume $\operatorname{vol}(B) \ge \lambda^D$ yields asymptotic lower bounds
+\[
+  r_3(N) \;\ge\; N \cdot 2^{-(2\sqrt{2\log_2(1/\lambda)} + o(1))\sqrt{\log_2 N}},
+  \qquad
+  r_3((\Z/m\Z)^n) \;\ge\; (\lambda - o(1))^n m^n \quad (m \ge 3\text{ odd}).
+\]
+Replacing Behrend spheres by recursive reflected and signed-displacement torus
+towers~\cite{Hunter2025,Strijker2026,ZachL111_2026,Gu2026} drove the best known constant $C_2$
+from $2\sqrt{2} \approx 2.82843$ down to $2.50735$ (formalized end-to-end in Lean~4 by
+Strijker~\cite{Strijker2026}), $2.5053379476$ (ZachL111~\cite{ZachL111_2026}, Python
+$M = 32{,}000$), $2.5053376$ (our prior end-to-end Lean~4 + Mathlib record
+\texttt{SignedTowerBehrend}, \texttt{0TH-DISC-019}), $2.505333822^*$ (Gu~\cite{Gu2026},
+one-row-memory $h$-state tower, unformalized Python), and $2.505332615^*$
+(\texttt{0TH-DISC-018}, Python four-region certificate with zero-Mathlib Lean algebra).
+
+Until now, a fundamental verification divide persisted between these two lines of progress:
+one-row-memory four-region towers achieved tighter numerical exponents ($< 2.505333$) only via
+unformalized Python scripts or partial zero-Mathlib Lean algebraic checks without formalizing
+the full Haar-measure transfer, compactness potential, one-dimensional reduction, mark
+concavity, and Green--Wolf bridge to Mathlib \texttt{rothNumberNat}; meanwhile, the best
+unconditional end-to-end Lean~4 + Mathlib formalization stood at $2.5053376$.
+
+The present work (\texttt{RowMemoryBehrend}) eliminates that divide completely. We formalize
+the entire four-region one-row-memory torus tower, its Haar-measure operator recursion,
+sharpened reduction inequalities, one-sided chord interpolation, mark-region second-derivative
+concavity, pure-kernel rational witness at $n = 24{,}576$, and Green--Wolf transfer
+\emph{unconditionally from first principles inside Lean~4.35.0 + Mathlib}, certifying
+$\lambda = 116{,}103{,}669/200{,}000{,}000 = 0.580518345$ and proving
+$C_2 = 2.505332611$ directly on verbatim Mathlib \texttt{rothNumberNat} and \texttt{ZMod}.
+Table~\ref{tab:records} positions this result transparently against both end-to-end
+machine-checked formalizations and Python-assisted numerical certificates (including our
+separate companion Python-assisted certificate \texttt{0TH-DISC-051} at $2.505332603^*$,
+which does not formalize the Haar-measure transfer in Lean~4).
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of Behrend--Roth lower-bound exponents $C_2$ (base~$2$),
+$C_e = C_2\sqrt{\ln 2}$ (natural log), and odd-modulus base $\lambda$ in $(\Z/m\Z)^n$.
+Asterisks ($^*$) mark exponents whose continuous tower / Haar-measure transfer relies on
+external Python scripts rather than an end-to-end Lean~4 + Mathlib proof on \texttt{rothNumberNat}.}\label{tab:records}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Work & $C_2$ bound & $C_e$ bound & $(\Z/m\Z)^n$ base & Formalization status \\
+\midrule
+Behrend (1946) / Elkin (2011) & $2.82843$ & $2.35482$ & $0.50000$ & Classical \\
+Strijker (2026)~\cite{Strijker2026} & $2.50735$ & $2.08751$ & $0.58002$ & End-to-end Lean~4 \\
+ZachL111 (2026)~\cite{ZachL111_2026} & $2.5053379476^*$ & $2.08583067^*$ & $0.5805170^*$ & Python ($M=32{,}000$) \\
+Donahue (\texttt{0TH-DISC-019}, 2026) & $2.5053376$ & $2.0858304$ & $0.580517$ & End-to-end Lean~4 + Mathlib \\
+Gu (PR~\#840, 2026)~\cite{Gu2026} & $2.505333822^*$ & --- & $0.58051804^*$ & Python (unformalized) \\
+Donahue (\texttt{0TH-DISC-018}, 2026) & $2.505332615^*$ & $2.085826309^*$ & $0.580518344^*$ & Zero-Mathlib Lean + Python \\
+\textbf{This work (\texttt{RowMemoryBehrend})} & \textbf{2.505332611} & \textbf{2.085826218} & \textbf{0.58051834} & \textbf{End-to-end Lean~4 + Mathlib} \\
+\midrule
+Companion \texttt{0TH-DISC-051} (2026) & $2.505332603^*$ & --- & $0.580518347^*$ & Zero-Mathlib Lean + Python \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main Theorems}\label{sec:main}
+
+All headline theorems below are proved unconditionally in \lid{RowMemoryBehrend/Main.lean}
+directly on verbatim Mathlib definitions (\lid{rothNumberNat}, \lid{ThreeAPFree},
+\lid{Finset.Icc}, and \lid{ZMod}), with definitional statement-fidelity pins checked in
+\lid{RowMemoryBehrend/VerifyAxioms.lean}.
+
+\begin{theorem}[Verbatim Mathlib \texttt{rothNumberNat} and \texttt{ThreeAPFree} lower bound]\label{thm:roth}
+There exists $N_0 \in \N$ such that for every integer $N \ge N_0$,
+\[
+  N \cdot 2^{-2.505332611\sqrt{\log_2 N}} \;\le\; \operatorname{rothNumberNat}(N).
+\]
+Equivalently (\lid{behrend\us row\us memory\us Icc\us ThreeAPFree}), for every $N \ge N_0$ there
+exists a finite subset $A \subseteq \{1,\dots,N\}$ satisfying Mathlib's
+\lid{ThreeAPFree (A : Set $\N$)} with $|A| \ge N \cdot 2^{-2.505332611\sqrt{\log_2 N}}$.
+\end{theorem}
+
+\begin{theorem}[Natural-logarithm and asymptotic-domination forms]\label{thm:natlog}
+There exists $N_0 \in \N$ such that for every integer $N \ge N_0$,
+\[
+  N \cdot \exp\!\left(-2.085826218\sqrt{\log N}\right) \;\le\; \operatorname{rothNumberNat}(N).
+\]
+Moreover, for every real $C > 2.505332611$, eventually
+$N \cdot 2^{-C\sqrt{\log_2 N}} \le \operatorname{rothNumberNat}(N)$
+(\lid{behrend\us row\us memory\us asymptotic}); in particular,
+$N \cdot 2^{-2.505332615\sqrt{\log_2 N}} < \operatorname{rothNumberNat}(N)$ and
+$N \cdot 2^{-2.5053376\sqrt{\log_2 N}} < \operatorname{rothNumberNat}(N)$ for all sufficiently
+large $N$ (\lid{beats\us behrend4c\us 2505332615\us asymptotic},
+\lid{beats\us signed\us tower\us 25053376\us asymptotic}).
+\end{theorem}
+
+\begin{theorem}[Odd-modulus lower bound in $(\Z/m\Z)^n$]\label{thm:zmod}
+For every odd integer $m \ge 3$, there exists $N_0 \in \N$ such that for every $n \ge N_0$,
+there exists a subset $A \subseteq (\Z/m\Z)^n$ containing no nontrivial $3$-term arithmetic
+progression ($x + z = 2y$ with $x \ne z$) satisfying
+\[
+  |A| \;\ge\; (0.58051834\,m)^n.
+\]
+\end{theorem}
+
+\section{Four-Region Row-Memory Tower Geometry and Haar Recursion}\label{sec:geom}
+
+\subsection{Exact Rational Tower Parameters}
+In \lid{RowMemoryBehrend/Params.lean}, we fix the grid resolution $n = 24{,}576 = 3 \cdot 2^{13}$,
+indices $j_0 = 9{,}058 = 2 \cdot 7 \cdot 647$, $j_1 = 10{,}352 = 16 \cdot 647$,
+$q = 220 = 20 \cdot 11$, $\mathrm{first} = n/2 + j_1 = 22{,}640$,
+$\mathrm{last} = 4n/3 = 32{,}768 = 2^{15}$, and common locator denominator
+$\mathrm{den} = \operatorname{lcm}(3, 647, 4529) = 13{,}587$, yielding the exact rational
+parameters:
+\begin{align*}
+  a &= \frac{3072}{4529}, &
+  B &= \frac{768}{647}, &
+  g &= B - 2a = -\frac{768}{4529}, &
+  T &= \frac{55}{5176}, &
+  \kappa &= \frac{67}{10000},\\
+  r &= \frac{4529}{12288} = \frac{1}{2(B-g)}, &
+  L &= -\frac{1}{2}, &
+  R &= \frac{5}{6}, &
+  \mathrm{lo} &= -\frac{1}{3}, &
+  \mathrm{hi} &= \frac{2}{3},
+\end{align*}
+with certified spectral radius $\lambda = 116{,}103{,}669 / 200{,}000{,}000 = 0.580518345$ and
+auxiliary fixed-point target $\mathrm{aux} = 580{,}518{,}351 / 10^9 = 0.580518351$.
+For a state $(x, t, \sigma, h)$ with valid discrete branch flag $\sigma \in \{1, -2\}$,
+$t \in [0, T]$, and either $(t = 0,\, x \in [L, R],\, |h| \le \kappa)$ or
+$(t > 0,\, x \in [\mathrm{lo}, \mathrm{hi}],\, h = 0)$ (\texttt{validState}), define
+\begin{align*}
+  b(t) &= B(1 - 3t), &
+  q_{\mathrm{shift}}(\sigma, t) &= -\frac{g \sigma t}{2}, &
+  u(x, t) &= \frac{b(t) - g}{2}\,x,\\
+  t'(x, t) &= \max\!\bigl(0, \min(T, b(t)x - \tfrac{1}{2})\bigr), &
+  h'(x, t, \sigma') &= \mathbf{1}_{t'(x,t) = 0}\,(-\kappa \sigma' x),
+\end{align*}
+\[
+  p(x, t, h) \;=\; \max\!\left(\frac{h}{2},\;\min\!\left(u(x,t) - \frac{1}{4},\;\frac{t'(x,t) - g x}{2}\right)\right).
+\]
+The core algebraic surplus identity
+$2a(x + \sigma t) - (2 q_{\mathrm{shift}}(\sigma, t) + 2 u(x,t)) = B t(\sigma + 3x)$
+(\lid{lemma1\us surplus\us real}) governs triple-sum carry exclusion across all branches.
+
+\subsection{Seam-Free Shifted Tower, Lemmas 1--3, and Compactness-Based Lattice Blocks}
+Working globally in seam-free shifted coordinates $X_0 = w + \frac{1}{10} \in (0.09, 0.95) \subset (0,1)$
+with reflection-doubling map $\mathrm{reflCoord}(u) := \operatorname{fract}(\frac{4}{5} - 2u)$,
+the untrimmed tower $K_{d+1}(x, t, \sigma, h) \subset [0,1)^{d+1}$ (\texttt{inRowTower}) is
+defined recursively by $K_1 := \{X : \frac{1}{6} < X_0 - \frac{1}{10} < \frac{1}{2}\}$ and,
+at depth $d+1$, writing $y = X_0 - \frac{1}{10} - q_{\mathrm{shift}}(\sigma, t)$, requiring either:
+\begin{itemize}
+  \item \emph{Low branch ($\sigma' = 1$):} $p(x,t,h) < y < \min(\frac{1}{2}+p, \frac{1}{2}+u)$
+  and $\mathrm{tail}(X) \in K_d(x_{\mathrm{low}}, t', 1, h'(x,t,1))$ where
+  $x_{\mathrm{low}} = g x + 2y - \frac{1}{3} - t'$; or
+  \item \emph{High (reflected) branch ($\sigma' = -2$):}
+  $\frac{1}{2}+p < y < \min(\frac{3}{4}+p, \frac{1}{2}+u)$,
+  $\mathrm{tail}(X) \in [0,1)^{d+1}$, and
+  $\mathrm{reflTail}(\mathrm{tail}(X)) \in K_d(x_{\mathrm{high}}, t', -2, h'(x,t,-2))$ where
+  $x_{\mathrm{high}} = -2gx + \frac{8}{3} - 4y + 2t'$.
+\end{itemize}
+For $0 < \delta < 1/100$, the closed $\delta$-trimmed sub-tower
+$\bar{K}_{d+1,\delta}(x,t,\sigma,h) \subseteq K_{d+1}(x,t,\sigma,h)$
+(\texttt{inClosedTrimTower}) enforces $|b(t)x - \frac{1}{2}| \ge \delta$ (rendering the
+discontinuous indicator in $h'$ locally constant!), trims every branch interval by $\delta$ on
+both sides, and restricts reflected tail coordinates to $[\delta, 1 - \delta]^{d+1}$.
+In \lid{RowMemoryBehrend/RowTowerGeom.lean} ($2{,}106$ lines), we prove:
+\begin{enumerate}
+  \item \textbf{Lemma~1} (\lid{lemma1\us triple\us sum\us exclusion}): triple-sum exclusion for
+  both signed-memory Cases~1 and~2 across arbitrary depths;
+  \item \textbf{Lemma~2} (\lid{lemma2\us midpoint\us carry\us excluded}): midpoint carry
+  $m = -1$ exclusion on low--high--low triples;
+  \item \textbf{Lemma~3} (\lid{lemma3\us height\us gap}): positive quadratic height gap on
+  carry $m = +1$;
+  \item \textbf{Compactness \& Lattice Block} (\lid{isCompact\us inClosedTrimTower},
+  \lid{exists\us closedTrimTower\us isLatticeBlock}): $\bar{K}_{d+1,\delta}(x,t,\sigma,h)$ is
+  compact in $\R^{d+1}$ and admits a continuous bounded quadratic $3$-AP defect potential
+  establishing \lid{IsLatticeBlock (2\^{}d)} directly on $\bar{K}_{d+1,\delta}(0,0,1,0)$.
+\end{enumerate}
+
+\subsection{Exact Haar-Measure Recursion and Explicit Quadratic Trimming Stability}
+In \lid{RowMemoryBehrend/RowTowerVol.lean} ($1{,}068$ lines), we prove that $\mathrm{reflTail}$
+preserves product Lebesgue measure on $[0,1)^d$ (\lid{measurePreserving\us reflTail}), that
+$K_{d+1}$ is jointly measurable and its volume is independent of $\sigma \in \{1,-2\}$
+(\lid{volume\us inRowTower\us indep\us sigma}), and that its Lebesgue volume obeys the exact
+positive linear integral recursion
+\[
+  \operatorname{vol}\!\bigl(K_{d+2}(x,t,\sigma,h)\bigr)
+  \;=\; \mathcal{T}\!\bigl(\operatorname{vol}(K_{d+1}(\cdot,\cdot,1,\cdot))\bigr)(x,t,h)
+\]
+(\lid{volume\us inRowTower\us succ}, where $\mathcal{T}$ is \texttt{rowOp}). Hence any bounded
+integrable sub-eigenfunction $0 \le f_{\mathrm{norm}} \le 1$ satisfying
+$\lambda f_{\mathrm{norm}} \le \mathcal{T} f_{\mathrm{norm}}$ yields
+$\operatorname{vol}(K_{d+1}(0,0,1,0)) \ge \frac{1}{3}\lambda^d f_{\mathrm{norm}}(0,0,0)$.
+Furthermore, without Dominated Convergence, direct induction on $d$ proves the explicit
+quadratic trimming loss bound (\lid{volume\us inRowTower\us sdiff\us closedTrim\us le})
+\[
+  \operatorname{vol}\!\bigl(K_{d+1}(x,t,\sigma,h) \setminus \bar{K}_{d+1,\delta}(x,t,\sigma,h)\bigr)
+  \;\le\; 10(d+1)^2\,\delta,
+\]
+since each coordinate introduces at most finitely many boundary/cut strips of width $O(\delta)$
+plus at most $2(d+1)\delta$ from the reflected tail clamp $[\delta, 1-\delta]^{d+1}$.
+Choosing $\delta$ sufficiently small yields a compact lattice block
+$B = \bar{K}_{d+1,\delta}(0,0,1,0)$ with $\operatorname{vol}(B) > r^{d+1}$ for every
+$r < \lambda$ (\lid{exists\us rowTower\us latticeBlock}, \lid{exists\us rowMemory\us latticeBlock}).
+
+\section{Sharpened Reduction, Chord Bound, Mark Concavity, and Pure-Kernel Witness}\label{sec:cert}
+
+\subsection{Four-Region Sub-Eigenfunction and Propositions 2A--2B}
+In \lid{RowMemoryBehrend/\allowbreak ReductionCore.lean} ($1{,}949$ lines), given a
+piecewise-linear profile $W : [L, R] \to [3/20, 1]$ with primitives $P, H, J$ ($P' = W$,
+$H' = P$, $J' = H$) satisfying the $21$-field continuum interface \texttt{WitnessHyp}, we
+define the four-region sub-eigenfunction $f(x, t, h)$ (\texttt{subEigen}, normalized by
+$f_{\mathrm{norm}} = \frac{1}{2}f$):
+\begin{itemize}
+  \item \emph{Region~1 ($t = 0$, $x \in [L, R]$):}
+  $f(x, 0, h) = f_h(x) := W(x) - \mathbf{1}_{x \le r}\bigl(h S(x) + (\gamma_0 + \gamma_1 x)h^2
+  + \varepsilon_m \kappa |x h|\bigr) - c_\chi \chi(x, h)$, where
+  $S(s) = (W(gs - \frac{1}{3}) + \kappa s(p_1 + p_2 s))/(2\lambda)$ is the exact first-order
+  memory sensitivity, $\gamma_0 + \gamma_1 x$ derives from the affine slope envelope
+  $W'(s) \le b_0 + b_1 s$ ($b_0 = \frac{13}{10}, b_1 = \frac{17}{20}$) on $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$,
+  and $\chi(x,h)$ captures the one-sided lower-endpoint kink excess with $c_\chi = \frac{9}{40}$.
+  \item \emph{Region~2 ($0 < t \le T$, $b(t)x \le \frac{1}{2}$):}
+  $f(x, t, 0) = R^*_{b(t)} W(x) / \lambda$, where
+  $R^*_b W(x) = R_b W(x) + \Delta_b(x)$ (\texttt{RstarFun}) combines the base four-endpoint
+  operator $R_b W(x) = \frac{1}{4}(2(P(U) - P(A)) + P(D) - P(E))$ with the exact second-order
+  memory correction $\Delta_b(x)$ using split one-sided $\chi$-constants
+  $\chi_- = \frac{4147}{10000}$ ($x \le 0$) and $\chi_+ = \frac{311}{2500}$ ($x > 0$).
+  \item \emph{Region~3 ($0 < t \le T$, $b(t)x > \frac{1}{2}$):}
+  $f(x, t, 0) = H_{\mathrm{mark}}(W, \min(T, b(t)x - \frac{1}{2}))$, where
+  $H_{\mathrm{mark}}(W, t) := W(\frac{1}{2B} + \frac{t}{B})$.
+  \item \emph{Region~4 (plateau $x \ge M_{\mathrm{cut}} = \frac{1}{2B} + \frac{T}{B}$):}
+  $W(x) = 1$ identically.
+\end{itemize}
+Using the exact upper-endpoint cancellation identity
+$\mathcal{T} f(x,0,h) - \mathcal{T} f(x,0,0) = -\frac{1}{2}\int_{A_0}^{A_h} f_{-\kappa x}(s)\dd s$
+(\lid{rowOp\us subEigen\us shift\us eq}), we prove \textbf{Proposition~2A}
+(\lid{prop2A\us shift\us bound}):
+$\lambda(f_h(x) - W(x)) \le \mathcal{T} f(x,0,h) - \mathcal{T} f(x,0,0)$ for all
+$x \in [L, \frac{1}{2B}]$ and $|h| \le \kappa$, and \textbf{Proposition~2B}
+(\lid{prop2B\us zero\us h\us bound}):
+$R^*_{b(t)} W(x) \le \mathcal{T} f(x,t,0)$ whenever $b(t)x \le \frac{1}{2}$.
+
+\subsection{One-Sided Chord Bound and Closed-Form Mark Concavity}
+Two continuum interpolation modules lift finitely many grid checks to all real states:
+\begin{enumerate}
+  \item \textbf{Ordinary sheet (\lid{ChordLemma.lean}, $969$ lines):} On each smooth piece of
+  $R^*_B W$ separated by grid nodes $x_i = -\frac{1}{2} + \frac{i}{24576}$ ($0 \le i \le 22{,}640$)
+  and the two non-grid breakpoints $x_* = (r - \frac{2}{3})/B = -\frac{263329}{1048576}$ and
+  $x_{**} = (\frac{2}{3} - r)/(2B) = \frac{263329}{2097152}$, we prove a one-sided derivative
+  Lipschitz bound with curvature constant $K_{\mathrm{curv}} = \frac{5}{2}$. Because
+  \[
+    \frac{K_{\mathrm{curv}}}{8 n^2} \;=\; \frac{5}{16 \cdot 24576^2}
+    \;\le\; \frac{3}{20}(\mathrm{aux} - \lambda) \;\le\; (\mathrm{aux} - \lambda) W(x)
+  \]
+  (\lid{chord\us allowance\us bound}), verifying $R^*_B W \ge \mathrm{aux}\cdot W$ at all
+  $22{,}641$ grid nodes and both breakpoints implies $R^*_B W(x) \ge \lambda W(x)$ for every
+  real $x \in [L, \frac{1}{2B}]$ (\lid{ord\us Rstar\us ge\us lam\us W}).
+  \item \textbf{Mark sheet (\lid{MarkConcavity.lean}, $1{,}853$ lines):} On marked steps
+  ($b(t)x > \frac{1}{2}$), $\mathcal{T} f(x,t,h) = \widehat{G}(t'(x,t))$ where
+  $\widehat{G}(t) = \frac{3}{4}\!\left(\frac{2}{3} + \frac{\mathrm{area} - \frac{1}{2} - T}{b(t)}
+  + \frac{1}{\lambda}\int_{-1/3}^{1/(2b(t))} R^*_{b(t)} W(s)\dd s\right)$.
+  Multiplying by $b(t)$ splits $b(t)\widehat{G}(t)$ into an affine term plus
+  $\frac{3}{4\lambda}(\Psi(b) + \Psi_\Delta(b))$. Computing both second derivatives in closed
+  form via the Fundamental Theorem of Calculus and Leibniz differentiation yields
+  $\Psi''(b) \le -\frac{1}{32}$ (\lid{PsiBase\us second\us deriv}) and
+  $\Psi_\Delta''(b) \le \frac{1}{200}$ (\lid{PsiDelta\us second\us deriv}). On each of the
+  $20$ affine mark pieces $[t_m, t_{m+1}]$ ($t_m = m T / 20$), where $H_{\mathrm{mark}}(W, t)$
+  is affine, $M(t) = b(t)(\widehat{G}(t) - \lambda H_{\mathrm{mark}}(W, t))$ satisfies
+  $M''(t) < 0$, so non-negativity at the $21$ knots $t_0,\dots,t_{20}$ forces
+  $\widehat{G}(t) \ge \lambda H_{\mathrm{mark}}(W, t)$ for all $t \in [0, T]$
+  (\lid{mark\us GHat\us ge\us lam\us H}), completing \lid{subEigenNorm\us valid}.
+\end{enumerate}
+
+\subsection{24-Module Zero-Mathlib Pure-Kernel Certificate and Kernel-Caught Slope Bug}
+To discharge \texttt{WitnessHyp} completely inside the Lean~4 kernel without
+\texttt{native\_decide} and without \texttt{Rat} GCD reductions, \lid{CertCore.lean} stores the
+$32{,}768$-entry witness table $w$ and its exact trapezoidal prefix sums $(s, s_2, s_3)$
+(scaled by $U_W = 11 \cdot 10^{11}$) as depth-$15$ balanced binary trees (\texttt{NTree}) across
+\lid{WitnessW}, \lid{WitnessS}, \lid{WitnessS2}, and \lid{WitnessS3} (zero Mathlib imports).
+Every ordinary-node inequality is cleared over the exact $58$-digit integer common denominator
+$D_{\mathrm{ORD}} = 10094540434210151695830995554655010816 \cdot 10^{20}$ and split across
+$16$ parallel pure-kernel modules \lid{Cert00.lean}--\lid{Cert15.lean} ($22{,}641$ ordinary
+nodes), while \lid{WitnessChecks.lean} verifies all $32{,}768$ prefix-sum recurrences, global
+bounds, slope bounds, plateau equality, $3{,}951$ affine-slope cells, $373$ $\chi$-box cells,
+and $670$ $S$-proxy nodes in $O(N)$ lockstep tree walks, and \lid{MarkChecks.lean} verifies
+the $20$ mark-piece linearity checks, $2$ $S$-proxy endpoints, $2$ non-grid breakpoints, and
+all $21$ mark knots using exact quartic primitive evaluation.
+\lid{BridgeCore.lean} ($2{,}886$ lines) and \lid{PiecewiseBridge.lean} bridge all integer
+checks to real piecewise polynomials $(W, P, H, J)$, yielding \lid{witnessHyp\us cert}.
+
+\begin{remark}[Genuine formalization bug caught by the Lean~4 kernel]\label{rem:bug}
+While proving the real-analytic bridge from \lid{WitnessChecks.checkWRow} to
+\lid{WitnessHyp.W\us affine\us slope} in \lid{BridgeCore.lean}, Lean's typechecker rejected
+an initial draft of the integer affine-slope predicate: line~65 of \lid{WitnessChecks.lean}
+had checked \lid{100 * nC * diff $\le$ (130 * nC + 85 * (i - 12288)) * unitC} instead of
+\lid{100 * nC * nC * diff $\le$ (130 * nC + 85 * (i - 12288)) * unitC}, omitting one factor of
+$n = 24{,}576$ on the left-hand side. Had the integer witness remained decoupled from the
+continuum proof, that $24{,}576\times$ slack would have gone undetected. Re-checking the
+corrected predicate against \lid{witness\us 24576\us e11.json} confirmed $0/3{,}951$ failures
+(worst cell $i = 4{,}309$, exact margin $17{,}967{,}231{,}950{,}796{,}800$, relative margin
+$2.704 \times 10^{-7}$), and the corrected pure-kernel check was recompiled cleanly.
+\end{remark}
+
+Finally, in \lid{Main.lean}, setting $\lambda^* = 58{,}051{,}834{,}499/10^{11} < \lambda$,
+$15$-term rational Taylor bounds on $\exp$ prove
+\[
+  \log(1/\lambda^*) < \frac{54383387630}{10^{11}},
+  \qquad
+  \frac{693147180559}{10^{12}} < \log 2 < \frac{69314718056}{10^{11}},
+\]
+giving $2\sqrt{2\log_2(1/\lambda^*)} < 2.505332611$ (\lid{rowMemory\us const\us lt\us 2505332611})
+and $\sqrt{8\log(1/\lambda^*)} < 2.085826218$ (\lid{rowMemory\us natLog\us lt\us 2085826218}),
+which combine with \lid{LatticeBridge.lean} to establish Theorems~\ref{thm:roth}--\ref{thm:zmod}.
+
+\section{Formal Verification Architecture and Multi-Kernel Audit}\label{sec:formal}
+
+The complete Lean~4 package \texttt{RowMemoryBehrend} comprises $37$ source files totaling
+$14{,}905$ lines of Lean~4.35.0 code against Mathlib~v4.35.0, compiled with
+\texttt{autoImplicit = false} and \texttt{relaxedAutoImplicit = false} and zero monolithic
+\texttt{import Mathlib}. Table~\ref{tab:modules} lists the complete module inventory.
+
+\begin{table}[ht]
+\centering
+\caption{Module inventory of \texttt{RowMemoryBehrend} ($37$ Lean~4.35.0 files, $14{,}905$ lines).}\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module(s) & Lines & Role in End-to-End Proof \\
+\midrule
+\texttt{CertCore.lean} & $421$ & Zero-Mathlib \texttt{NTree}, $58$-digit \texttt{checkOrdNode}, mark/proxy checkers \\
+\texttt{WitnessW, S, S2, S3.lean} & $1{,}284$ & Four depth-$15$ ($32{,}768$-leaf) witness \& prefix trees ($321\times 4$) \\
+\texttt{WitnessChecks.lean} & $83$ & $O(N)$ lockstep prefix, table, affine-slope, $\chi$-box, $S$-proxy checks \\
+\texttt{MarkChecks.lean} & $46$ & $20$ mark pieces, $2$ $S$-proxy endpoints, $2$ breakpoints, $21$ knots \\
+\texttt{Cert00}--\texttt{Cert15.lean} & $272$ & $16$ parallel pure-kernel \texttt{decide} shards ($22{,}641$ nodes; $17\times 16$) \\
+\texttt{CertAll.lean} & $270$ & Structural induction extractors unifying all $24$ cert modules \\
+\midrule
+\texttt{Defs.lean}, \texttt{Params.lean} & $333$ & Verbatim Mathlib bridges (\texttt{rothNumberNat}, \texttt{ZMod}) \& params \\
+\texttt{LatticeBridge.lean} & $963$ & Green--Wolf lattice-block transfer to \texttt{rothNumberNat}, $(\Z/m\Z)^n$ \\
+\texttt{RowTowerGeom.lean} & $2{,}106$ & Seam-free 4-region tower, Lemmas~1--3, compact \texttt{IsLatticeBlock} \\
+\texttt{RowTowerVol.lean} & $1{,}068$ & Measure-preserving \texttt{reflTail}, Haar \texttt{rowOp}, $10(d+1)^2\delta$ trim \\
+\texttt{ReductionCore.lean} & $1{,}949$ & \texttt{WitnessHyp}, 4-region \texttt{subEigenNorm}, Propositions~2A \& 2B \\
+\texttt{ChordLemma.lean} & $969$ & One-sided chord bound ($K_{\mathrm{curv}} = 5/2$), $22{,}641$ nodes + $2$ pts \\
+\texttt{MarkConcavity.lean} & $1{,}853$ & Closed-form $\Psi'' \le -1/32$, $\Psi_\Delta'' \le 1/200$, \lid{subEigenNorm\us valid} \\
+\texttt{BridgeCore.lean} & $2{,}886$ & Exact integer-to-real piecewise polynomial $(W,P,H,J)$ bridge \\
+\texttt{PiecewiseBridge.lean} & $50$ & Instantiates \lid{witnessHyp\us cert} from \texttt{CertAll} \\
+\texttt{Main}, \texttt{VerifyAxioms}, root & $352$ & $15$-term Taylor bounds, Theorems~\ref{thm:roth}--\ref{thm:zmod}, $23$-decl audit \\
+\midrule
+\textbf{Total ($37$ files)} & \textbf{14,905} & \textbf{0 \texttt{sorry}, 0 custom axioms, 0 \texttt{native\_decide}/\texttt{bv\_decide}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Axiom Footprint, Independent Rational Oracle, and 6-Kernel Verification}
+Running \texttt{lean} with \texttt{-D autoImplicit=false} and \texttt{-D relaxedAutoImplicit=false}
+on \lid{RowMemoryBehrend/\allowbreak VerifyAxioms.lean}
+succeeds with exit code~$0$ and prints the exact axiom footprint for all $23$ audited
+declarations (including all five verbatim Mathlib statement-fidelity pins): every single
+declaration depends strictly on \lid{[propext, Classical.choice, Quot.sound]}, with zero
+\lid{sorryAx}, zero \lid{Lean.ofReduceBool}, and zero \lid{Lean.trustCompiler}.
+Independently, our zero-float Python \lid{fractions.Fraction} oracle
+(\lid{verify\us row\us memory\us exact.py}, \lid{oracle\us receipt.json}) re-verifies the
+witness file \lid{witness\us 24576\us e11.json} (SHA-256 prefix \lid{5c4e67bb\allowbreak f13bf09d}):
+all $22{,}641$ ordinary nodes pass (minimum margin over $\mathrm{aux}$: $3.322 \times 10^{-14}$),
+both breakpoints pass, all $21$ mark knots pass (minimum ratio $0.5805183451901506$), and
+all $3$ adversarial negative controls (impossible $\lambda = 0.5806$, $+1\%$ single-node
+perturbation, and invalid $\kappa = 1/10$) are rejected.
+
+To eliminate single-implementation trust, we audited \texttt{RowMemoryBehrend} together with
+our two companion December~15, 2026 Lean~4.35.0 breakthroughs (\lid{behrend\us 4c\us world\us record}
+and \lid{odd\us cycle\us infinite\us family}) across all six operational Lean~4.35.0 kernels on
+Windows (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid},
+\texttt{con-leche -{}-verified}, \texttt{con-ron -{}-verified}, and \texttt{nanoda\_bin} with
+strict \lid{permitted\us axioms = ["propext", "Classical.choice", "Quot.sound"]}). Exporting
+all $23$ declarations of \lid{RowMemoryBehrend.\allowbreak VerifyAxioms} via \texttt{leanexport}
+produces a $403.8\,\mathrm{MB}$ ($7{,}680{,}490$-line, $44{,}107$-declaration) complete Mathlib +
+pure-kernel proof closure (SHA-256 \lid{e5da78b533608d6d...}). Table~\ref{tab:kernels}
+summarizes all multi-kernel verification results (with bounded concurrency \texttt{-{}-jobs=2}
+on the $403.8\,\mathrm{MB}$ export to avoid multi-thread virtual-memory exhaustion). We also
+record an honest probe of the seventh binary \texttt{lean4lean.exe}, which fails on Windows
+elan v4.35.0 across all three projects with an upstream \texttt{incompatible header}
+\texttt{.olean} error.
+
+\begin{table}[ht]
+\centering
+\caption{Multi-kernel verification summary across six operational Lean~4.35.0 kernels
+(plus honest \texttt{lean4lean.exe} Windows probe).}\label{tab:kernels}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Kernel / Checker & \texttt{RowMemoryBehrend} & \texttt{behrend\_4c} & \texttt{odd\_cycle} \\
+\midrule
+1. \texttt{lean.exe} (\texttt{VerifyAxioms}) & PASS ($23/23$ std ax., $9.4\,\mathrm{s}$) & PASS ($11/11$ constr., $0.6\,\mathrm{s}$) & PASS ($5/5$ std ax., $0.6\,\mathrm{s}$) \\
+2. \texttt{leanchecker.exe} & PASS ($36/36$ mods, $1{,}206.3\,\mathrm{s}$) & PASS ($0.8\,\mathrm{s}$) & PASS ($0.9\,\mathrm{s}$) \\
+3. \texttt{leanchecker-paranoid.exe} & PASS ($36/36$ mods, $1{,}506.4\,\mathrm{s}$) & PASS ($0.8\,\mathrm{s}$) & PASS ($1.1\,\mathrm{s}$) \\
+4. \texttt{con-leche -{}-verified} & PASS ($44{,}107$ decls, $729.9\,\mathrm{s}$) & PASS ($1{,}695$ decls, $0.4\,\mathrm{s}$) & PASS ($2{,}948$ decls, $2.9\,\mathrm{s}$) \\
+5. \texttt{con-ron -{}-verified} & PASS ($44{,}107$ decls, $367.2\,\mathrm{s}$) & PASS ($1{,}695$ decls, $0.3\,\mathrm{s}$) & PASS ($2{,}948$ decls, $1.9\,\mathrm{s}$) \\
+6. \texttt{nanoda\_bin} (Rust, strict) & PASS ($46{,}018$ decls, $1{,}259.5\,\mathrm{s}$) & PASS ($1{,}898$ decls, $0.4\,\mathrm{s}$) & PASS ($3{,}206$ decls, $9.6\,\mathrm{s}$) \\
+\midrule
+Probe: \texttt{lean4lean.exe} (Win) & Upstream \texttt{.olean} header err & Upstream \texttt{.olean} header err & Upstream \texttt{.olean} header err \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Honest Epistemic Boundaries}
+We state four explicit limitations:
+(1)~Erd\H{o}s Problem~\#142 remains completely open; our theorems tighten the formal $k = 3$
+Behrend-scale lower-bound constant and do not narrow the exponential gap to Kelley--Meka upper
+bounds or address $k \ge 4$.
+(2)~The asymptotic thresholds $N_0$ in Theorems~\ref{thm:roth}--\ref{thm:zmod} are non-explicit
+existential constants inherited from the Green--Wolf continuous-to-discrete lattice-block
+transfer.
+(3)~Finer grids or multi-row memory extensions can push $C_2$ slightly lower still (as shown by
+our companion Python-assisted certificate \texttt{0TH-DISC-051} at $2.505332603^*$, whose
+Haar-measure transfer is not yet formalized in Lean~4).
+(4)~This preprint is AI-assisted independent research that has not undergone external journal
+peer review; every claim rests solely on reproducible multi-kernel Lean~4 checking and
+zero-float rational replay.
+
+\begin{thebibliography}{9}
+
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical
+progression}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{BloomErdos142}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database,
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets},
+Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{Erdos1974}
+P.~Erd\H{o}s, \emph{Remarks on some problems in number theory},
+Math.\ Balkanica \textbf{4} (1974), 197--202.
+
+\bibitem{GreenWolf2010}
+B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction},
+in \emph{Additive Number Theory: Festschrift in Honor of the Sixtieth Birthday of Melvyn B.\
+Nathanson}, Springer, 2010, pp.~141--144.
+
+\bibitem{Gu2026}
+A.~Gu, \emph{Improved Behrend constant \texttt{4c} via one-row-memory torus towers}
+(\texttt{teorth/optimizationproblems} PR~\#840), GitHub, December 2026.
+
+\bibitem{Hunter2025}
+Z.~Hunter, \emph{Improved lower bounds for van der Waerden numbers and $3$-AP-free sets via
+reflected torus towers}, preprint, 2025/2026.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions},
+Proc.\ 64th IEEE FOCS (2023), 933--973.
+
+\bibitem{Strijker2026}
+D.~H.~R.~Strijker, \emph{Formalized Behrend-type lower bounds for $r_3(N)$ via cone-tower
+diamonds in Lean~4} (\texttt{dhrstrijker/roth-cone-tower-diamond}), GitHub repository, 2026.
+
+\bibitem{ZachL111_2026}
+ZachL111, \emph{Signed-displacement torus tower lower bounds for $3$-AP-free sets}
+(\texttt{ZachL111/behrend-bound}), GitHub repository, 2026.
+
+\end{thebibliography}
+
+\end{document}
