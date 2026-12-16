@@ -1,0 +1,26 @@
+schema_version: "0.4"
+title: "Signed One-Sided Second-Order Memory and Decoupled Sigma-Asymmetric Behrend 4c Record (C_4c < 2.505332346)"
+description: "Constructive zero-Mathlib Lean 4.35.0 formalization of the generalized sigma-asymmetric carry-exclusion lemmas, signed one-sided second-order memory reduction algebra, plateau cancellation, decoupled-boundary two-region chord allowance, sigma-asymmetric concavity, and 10-term atanh log conversion certifying C_4c < 2.505332346 (C_nat < 2.085825997, lambda = 145129603/250000000 = 0.580518412) strictly surpassing [Kaw2026b], [Don2026-4c], and [Gu2026]."
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+lean_version: "leanprover/lean4:v4.35.0"
+root_dir: "lean"
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+targets:
+  - "Behrend4cSigned.Palomar.target_asymmetric_lemma1_surplus"
+  - "Behrend4cSigned.Palomar.target_asymmetric_case1_case2_zeroing"
+  - "Behrend4cSigned.Palomar.target_carry_exclusion_and_height_gap"
+  - "Behrend4cSigned.Palomar.target_signed_memory_reduction_algebra"
+  - "Behrend4cSigned.Palomar.target_world_record_beats_all_and_conversion"
+  - "Behrend4cSigned.Palomar.target_geometry_plateau_chord_and_concavity"
+permitted_axioms:
+  - "propext"
+  - "Quot.sound"
+source:
+  kind: "preprint"
+  notes: "Accompanied by zero-float pure-stdlib Python Fraction certifier (verify.py --controls, 6/6 rejected) and independent zero-shared-code zero-math blind verifier (verify_independent.py --controls, 6/6 rejected). Preprint (not peer reviewed); Erdos Problem #142 remains open."

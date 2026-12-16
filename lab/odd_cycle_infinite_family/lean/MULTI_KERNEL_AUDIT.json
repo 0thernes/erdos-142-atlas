@@ -1,0 +1,61 @@
+{
+  "project": "odd_cycle_infinite_family",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "module": "VerifyAxioms",
+  "declarations": [
+    "Solution.t1_infinite_family_cgr_beat",
+    "Solution.t2_c25_new_world_record",
+    "Solution.t3_c41_world_record",
+    "Solution.t4_c57_world_record",
+    "Solution.t5_c73_world_record"
+  ],
+  "kernels": {
+    "lean_primary_lake_build": {
+      "rc": 0,
+      "elapsed_s": 50.29
+    },
+    "lean_verify_axioms": {
+      "rc": 0,
+      "elapsed_s": 0.58,
+      "output": "'Solution.t1_infinite_family_cgr_beat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t2_c25_new_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t3_c41_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t4_c57_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t5_c73_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "leanchecker": {
+      "rc": 0,
+      "elapsed_s": 0.93,
+      "output": ""
+    },
+    "leanchecker_paranoid": {
+      "rc": 0,
+      "elapsed_s": 1.1,
+      "output": ""
+    },
+    "con_leche_verified": {
+      "rc": 0,
+      "elapsed_s": 2.85,
+      "output": "con-leche: accepted 2948 declarations (--verified)"
+    },
+    "con_ron_verified": {
+      "rc": 0,
+      "elapsed_s": 1.86,
+      "output": "con-ron: accepted 2948 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "rc": 0,
+      "elapsed_s": 9.62,
+      "output": "Checked 3206 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "lean4lean_probe": {
+      "rc": 1,
+      "elapsed_s": 0.54,
+      "output": "lean4lean found a problem in VerifyAxioms:\nfailed to read file 'L:\\Erdos 142\\01_Canonical_Repos\\erdos-142-atlas\\lab\\odd_cycle_infinite_family\\lean\\.lake\\build\\lib\\lean\\VerifyAxioms.olean', incompatible header"
+    }
+  },
+  "leanexport": {
+    "rc": 0,
+    "elapsed_s": 2.34,
+    "bytes": 30270497,
+    "lines": 620109,
+    "sha256": "76e6c0e6ec56523780397af737b295e97494c2e841ba1c7d27053ad7c6012947",
+    "stderr": ""
+  }
+}

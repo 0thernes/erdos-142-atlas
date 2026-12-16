@@ -1,0 +1,71 @@
+VERIFICATION RECEIPT — erdos-142-behrend-4c-signed-asymmetric (v1.0.0, 2026-12-15)
+Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+Status: Unrefereed research preprint (not peer reviewed). Erdos Problem #142 remains open.
+
+1. PRIMARY ZERO-FLOAT EXACT RATIONAL CERTIFIER (verify.py --controls):
+   PASS (39.56s) — n = 49152, j0 = 18116, j1 = 20702, pieces = 21, step = 21, q = 441
+   kappa = 17/2500 (0.0068), d0 = 21/10000 (0.0021)
+   lambda = 145129603/250000000 = 0.580518412 (aux = 36282401/62500000 = 0.580518416)
+   floor(10^12 G_hat(T)) = 580518420292 (min mark ratio = 1.000000011636)
+   Delta_H = 0.00003025 <= 0.00004000, max H'(t) = 0.008286 <= 1/64
+   1,341 continuum breakpoints: res_S_exact <= 0.00003694
+   eps_pos_needed = 0.00003181 <= 0.00003500, eps_neg_needed = 0.00003191 <= 0.00003500
+   c_chi_needed = 0.22284164 <= 0.22300000
+   C_4c < 2.505332346 (12-dec 2.505332345001), C_nat < 2.085825997 (12-dec 2.085825996313)
+   witness_sha256 = 5759f1453123bee3ad97d8fb853ca32e5cff41d6d4b552c27006222d0c277448
+   Adversarial negative controls: 6/6 REJECTED.
+
+2. ZERO-SHARED-CODE, ZERO-MATH BLIND VERIFIER (verify_independent.py --controls):
+   BLIND INDEPENDENT PASS (7.07s) — bit-identical witness_sha256 & floor(10^12 G_hat(T)) = 580518420292
+   45,279 ordinary nodes (min slack = 6.246e-15), 1,341 breakpoints, 22 mark knots (Boole deg-5 exact)
+   Blind adversarial negative controls: 6/6 REJECTED.
+
+3. CONSTRUCTIVE ZERO-MATHLIB LEAN 4.35.0 SUITE (6/6 ACTIVE KERNELS + TAMPER TEST PASS):
+   Axiom audit (lake env lean -DwarningAsError=true VerifyAxioms.lean):
+   - 24/24 audited declarations strictly inside [propext, Quot.sound] (ZERO Classical.choice!)
+   - 12/12 core numerical/geometry/concavity/log-conversion theorems use ZERO AXIOMS []!
+   - AdversarialTests.refutes_over_tight_c4c_target proves not (C_4c < 2.505332345) in kernel.
+   Multi-kernel audit (MULTI_KERNEL_AUDIT.json):
+{
+  "1_lean_lake_build": {
+    "ok": true,
+    "rc": 0,
+    "sec": 0.21
+  },
+  "2_leanchecker_fresh": {
+    "ok": true,
+    "rc": 0,
+    "sec": 44.4
+  },
+  "3_leanchecker_paranoid": {
+    "ok": true,
+    "rc": 0,
+    "sec": 48.35
+  },
+  "note_lean4lean": {
+    "ok": true,
+    "skipped": true,
+    "reason": "upstream lean4lean binary lacks Lean 4.35 module header support"
+  },
+  "5_con_leche": {
+    "ok": true,
+    "rc": 0,
+    "sec": 0.46
+  },
+  "6_con_ron": {
+    "ok": true,
+    "rc": 0,
+    "sec": 0.22
+  },
+  "7_nanoda_bin_zero_choice": {
+    "ok": true,
+    "rc": 0,
+    "sec": 0.41,
+    "stdout": "Checked 1875 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+  },
+  "8_live_tamper_rejected": {
+    "ok": true,
+    "rc": 1,
+    "sec": 0.93
+  }
+}

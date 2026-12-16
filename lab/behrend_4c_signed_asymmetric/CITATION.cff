@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, rational certificate, or Lean 4 formalization, please cite it as below."
+title: "Signed One-Sided Second-Order Memory and Decoupled Sigma-Asymmetric Torus Certification for the Behrend Constant 4c (C_4c < 2.505332346)"
+type: software
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-behrend-4c-signed-asymmetric"
+url: "https://github.com/0thernes/erdos-142-behrend-4c-signed-asymmetric"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-15"
+keywords:
+  - "Erdos Problem 142"
+  - "Behrend constant"
+  - "Roth theorem"
+  - "three-term arithmetic progressions"
+  - "Lean 4"
+  - "formal verification"
+  - "exact rational certification"

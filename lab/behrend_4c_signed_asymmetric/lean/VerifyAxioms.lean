@@ -1,0 +1,33 @@
+module
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+
+public import Solution
+public import PalomarSolution
+public import NonVacuity
+public import AdversarialTests
+
+#print axioms Solution.t1_asymmetric_lemma1_surplus
+#print axioms Solution.t2_asymmetric_case1_case2_zeroing
+#print axioms Solution.t3_carry_exclusion_and_height_gap
+#print axioms Solution.t4_signed_memory_reduction_algebra
+#print axioms Solution.t5_world_record_beats_all_and_conversion
+#print axioms Solution.t6_geometry_plateau_chord_and_concavity
+#print axioms Behrend4cSigned.Palomar.target_asymmetric_lemma1_surplus
+#print axioms Behrend4cSigned.Palomar.target_asymmetric_case1_case2_zeroing
+#print axioms Behrend4cSigned.Palomar.target_carry_exclusion_and_height_gap
+#print axioms Behrend4cSigned.Palomar.target_signed_memory_reduction_algebra
+#print axioms Behrend4cSigned.Palomar.target_world_record_beats_all_and_conversion
+#print axioms Behrend4cSigned.Palomar.target_geometry_plateau_chord_and_concavity
+#print axioms Behrend4cSigned.CertParams.derived_identities_exact
+#print axioms Behrend4cSigned.CertParams.beats_all_prior_records
+#print axioms Behrend4cSigned.CertParams.geometry_chord_and_concavity_verified
+#print axioms Behrend4cSigned.CertParams.zInvLam_exact
+#print axioms Behrend4cSigned.CertParams.lamA_chain_exact
+#print axioms Behrend4cSigned.CertParams.lam_tail_and_ub_exact
+#print axioms Behrend4cSigned.CertParams.twoA_chain_exact
+#print axioms Behrend4cSigned.CertParams.signed_asymmetric_4c_conversion
+#print axioms Behrend4cSigned.NonVacuity.nonvac_case1
+#print axioms Behrend4cSigned.NonVacuity.nonvac_marked_zeroing_both_sigmas
+#print axioms Behrend4cSigned.AdversarialTests.refutes_over_tight_c4c_target
+#print axioms Behrend4cSigned.AdversarialTests.refutes_dropping_delta_small_hypothesis

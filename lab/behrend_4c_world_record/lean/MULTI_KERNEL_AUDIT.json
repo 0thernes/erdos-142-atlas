@@ -1,0 +1,67 @@
+{
+  "project": "behrend_4c_world_record",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "module": "VerifyAxioms",
+  "declarations": [
+    "Solution.t1_lemma1_surplus",
+    "Solution.t2_lemma1_no_high_branch",
+    "Solution.t3_lemma1_children",
+    "Solution.t4_lemma2_midpoint_carry",
+    "Solution.t5_lemma3_height_gap",
+    "Solution.t6_world_record_conversion",
+    "Solution.t7_geometry_and_concavity",
+    "Behrend4cRecord.CarryExclusion.lemma1_case1_sum_zero",
+    "Behrend4cRecord.CarryExclusion.lemma1_case2_nonneg",
+    "Behrend4cRecord.CertParams.zInvLam_exact",
+    "Behrend4cRecord.CertParams.lnInvLam_tail_denom_ok"
+  ],
+  "kernels": {
+    "lean_primary_lake_build": {
+      "rc": 0,
+      "elapsed_s": 0.19
+    },
+    "lean_verify_axioms": {
+      "rc": 0,
+      "elapsed_s": 0.56,
+      "output": "'Solution.t1_lemma1_surplus' depends on axioms: [propext, Quot.sound]\n'Solution.t2_lemma1_no_high_branch' depends on axioms: [propext, Quot.sound]\n'Solution.t3_lemma1_children' depends on axioms: [propext, Quot.sound]\n'Solution.t4_lemma2_midpoint_carry' depends on axioms: [propext, Quot.sound]\n'Solution.t5_lemma3_height_gap' depends on axioms: [propext, Quot.sound]\n'Solution.t6_world_record_conversion' depends on axioms: [propext, Quot.sound]\n'Solution.t7_geometry_and_concavity' depends on axioms: [propext, Quot.sound]\n'Behrend4cRecord.CarryExclusion.lemma1_case1_sum_zero' depends on axioms: [propext, Quot.sound]\n'Behrend4cRecord.CarryExclusion.lemma1_case2_nonneg' depends on axioms: [propext]\n'Behrend4cRecord.CertParams.zInvLam_exact' depends on axioms: [propext, Quot.sound]\n'Behrend4cRecord.CertParams.lnInvLam_tail_denom_ok' depends on axioms: [propext, Quot.sound]"
+    },
+    "leanchecker": {
+      "rc": 0,
+      "elapsed_s": 0.81,
+      "output": ""
+    },
+    "leanchecker_paranoid": {
+      "rc": 0,
+      "elapsed_s": 0.8,
+      "output": ""
+    },
+    "con_leche_verified": {
+      "rc": 0,
+      "elapsed_s": 0.43,
+      "output": "con-leche: accepted 1695 declarations (--verified)"
+    },
+    "con_ron_verified": {
+      "rc": 0,
+      "elapsed_s": 0.33,
+      "output": "con-ron: accepted 1695 declarations (--verified)"
+    },
+    "nanoda_bin": {
+      "rc": 0,
+      "elapsed_s": 0.4,
+      "output": "Checked 1898 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
+    },
+    "lean4lean_probe": {
+      "rc": 1,
+      "elapsed_s": 0.48,
+      "output": "lean4lean found a problem in VerifyAxioms:\nfailed to read file 'L:\\Erdos 142\\01_Canonical_Repos\\erdos-142-atlas\\lab\\behrend_4c_world_record\\lean\\.lake\\build\\lib\\lean\\VerifyAxioms.olean', incompatible header"
+    }
+  },
+  "leanexport": {
+    "rc": 0,
+    "elapsed_s": 1.14,
+    "bytes": 5941300,
+    "lines": 117962,
+    "sha256": "49b1cc61a951cd94ddc1851ed1a707dbe512d52c2da9ccdefabed119f7d93a6e",
+    "stderr": ""
+  }
+}

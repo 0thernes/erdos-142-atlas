@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+lean/.lake/
+paper/build/
+witness_n49152.json
+*.aux
+*.log
+*.out
+*.toc
