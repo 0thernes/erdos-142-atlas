@@ -34,5 +34,9 @@ jobs:
         run: ./run_all.sh ../.. | tee results.txt
       - name: Check expected outcomes (tamper test must fail, all others compile)
         run: ./expect.sh < results.txt
+      - name: Check the named dependency reports and rejection cases
+        run: |
+          python3 -B test_named.py
+          lake env python3 -B check_named.py
       - name: Quarantined sorries (report only)
         run: grep -h "declaration uses .sorry.\|sorryAx" work/*.log || true

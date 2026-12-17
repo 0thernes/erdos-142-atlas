@@ -1,5 +1,22 @@
 # Grok Lean CI with Mathlib (round 7, item 7)
 
+### Named dependency audit
+
+After the Linux compilation and receipt checks below, run
+`python3 -B test_named.py` and
+`lake env python3 -B check_named.py` here. The second command loads
+nine compiled modules from the fresh work directory and prints the axiom
+dependencies of 16 declarations, including the lower sandwich bound,
+Theorems 5.3 and 5.5, the exact Roth bridge, both versions of A3 and the
+distinction between U and UFull. The expected names are listed in
+[the checker](check_named.py). Dependencies are limited to propext,
+Classical.choice and Quot.sound. Missing, repeated or extra lines fail
+the check. The query leaves the original Lean sources unchanged.
+
+The report tests transitive axiom use. A theorem proved from numerical
+hypotheses still needs evidence for those hypotheses. In particular,
+the finite bounds for UFull remain separate certificate obligations.
+
 ### December 1 Windows import checks
 
 **Proof-checked.** The Grok period-27 and period-52 plateau computations compile using only Lean core. The four printed cyclic-avoidance declarations depend on `propext`. The compiler used 0.637 GiB of peak job commit. **Verified.** The original Opus vacuity file also compiles with imports for its finite sets, asymptotics and ring tactic, at 2.664 GiB peak. Its definitions and proof bodies are unchanged. Both runs used Lean 4.33.1 and the existing 5 GiB headroom reservation. The original, broader imports and their recorded outcomes remain available at revision `c82f597`. [Historical replay](../../erdos142-opus-computation/lean_ci_windows/windows_mathlib_replay_20261201.json)
