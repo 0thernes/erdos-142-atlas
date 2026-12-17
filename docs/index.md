@@ -1,5 +1,7 @@
 # Erdős #142 atlas — documentation index
 
+[Two-band density](../lab/prefix_barrier/README.md) · [Five-term coefficient](../lab/five_uniform/README.md)
+
 [Two power comparisons](../lab/order_criterion/README.md) · [Issue 6 operator check](../lab/behrend_issue6_exact/SHIFT.md)
 
 [Prime-length transversals](../lab/prime_thresholds/Grid.pdf) · [Mixed thresholds](../lab/prime_thresholds/Thresholds.pdf) · [Local curvature](../lab/local_curvature/Curvature.pdf) · [Reproduction and proof boundaries](../lab/prime_thresholds/README.md)

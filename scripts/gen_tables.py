@@ -3340,6 +3340,9 @@ add("DEC15EX", "gap", "Unknown",
 
 add("E1REAL", "gap", "Unknown", "For finite k-uniform hypergraphs with k >= 3 the deletion count bound holds at the exact positive root of the one-intersection test. For triples the factor is (2+sqrt(22))/7.", "lab/entropy_distance/RealEndpoint.lean uniform_endpoint and triple_endpoint", "Determine the best universal factor independently of the branching test.", "fixed", "proof-checked")
 
+add('FIVE17A', 'gap', 'Anything', 'For two digit bands separated at half the radix, the all-depth equal-weight doubling test forces 5|D| <= 3q+100. The existing construction attains limiting density 3/5.', 'lab/prefix_barrier/Barrier.lean, lab/prefix_barrier/paper.pdf', 'Determine the best finite additive constant.', 'accepted', 'proof-checked')
+add('FIVE17B', 'gap', 'Anything', 'For every integer N >= 2^4096 the two-band construction gives binary coefficient 6(log_2(5/3))^(1/3) with prefactor (256K)^(-1)(log_2 N)^(-2/3), K=257698037760.', 'lab/five_uniform/Asymptotic.lean, lab/five_uniform/paper.pdf', 'Formalize concentration for the stronger polynomial prefactor.', 'accepted', 'proof-checked')
+
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")
     w.writerow(["id", "class", "zone", "finding", "evidence", "next", "status", "label"])

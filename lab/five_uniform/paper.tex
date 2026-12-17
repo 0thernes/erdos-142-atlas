@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[a4paper,hmargin=0.92in,vmargin=0.89in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{An exact binary coefficient in a constructive bound\\ for five-term progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $r_5(N)$ for the largest size of a subset of $[0,N)$ containing
+no nonconstant five-term arithmetic progression. We give an explicit
+all-scale integer estimate and a Lean proof of the corresponding
+real lower bound. With $L=\log_2 N$ the binary exponential loss is
+$6(\log_2(5/3))^{1/3}L^{1/3}$ and the prefactor is a constant times
+$L^{-2/3}$. Raising an inequality to a common integer power permits
+the rational approximation to vary with $N$ at a uniform cost.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 68V15.
+
+\section{Introduction}
+The two-band construction of \cite{five} leads to a finite lower
+bound in the integer interval. Its optimization suggested a precise
+coefficient. Using a fixed rational majorant of the logarithm gives
+a nearby coefficient, but the original proof carries a factor
+exponential in the denominator. Letting that denominator grow would
+lose the desired estimate. We remove that dependence and prove the
+real inequality requested in \cite{question}.
+
+\begin{theorem}\label{main}
+Let $L=\log_2 N$, $\alpha=\log_2(5/3)$ and
+$K=12\cdot2\cdot2^{30}\cdot10$. For every integer $N\ge 2^{4096}$,
+\[
+  r_5(N)\ \ge\ (256K)^{-1}\,N L^{-2/3}
+                 2^{-6\alpha^{1/3} L^{1/3}}.
+\]
+\end{theorem}
+
+The coefficient is exact for this estimate. We make no claim that
+it is optimal. A stronger polynomial prefactor based on concentration
+in \cite{five} lies outside this formalization. An asymptotic
+equivalent for $r_5$ remains unknown.
+
+\section{Preliminaries}
+The extremum is over subsets of $\{0,\ldots,N-1\}$ and excludes
+$A,A+B,\ldots,A+4B$ for any positive integer $B$. Translation gives
+the same extremum on $\{1,\ldots,N\}$. We use the existing finite
+theorem of \cite{five}. For $s$ a positive odd integer, $m\ge2$,
+$d,t\ge0$ integral and $(15s)^d\le N$, it states
+\[
+ (9s)^d \left\lceil m/4\right\rceil^t
+ \le (d+1)(tm^2+1)\bigl(d(15s)^2+m^t+1\bigr)r_5(N).
+\]
+This input is a theorem about the actual interval maximum. Its proof
+uses an alphabet of $9s$ digits in radix $15s$, a common count of
+high digits and an inner class selected by its quadratic energy.
+The optimization below retains the oddness and the interval constraint.
+
+\section{A uniform integer bound for five terms}
+
+The estimate in \texttt{FiveAsymptotic.five\_asymptotic\_general} has a
+prefactor containing \(5^p\), where \(p\) is the denominator of a rational
+upper bound on \(\log_2(5/3)\). To let \(p\) grow with the scale, we replace
+this factor by a single binary digit.
+
+\begin{lemma}
+If \(p,q,d\) are nonnegative integers, \(p>0\), and
+\(5^p\le 3^p2^q\), then
+\[
+ 5^d\le 2\cdot 3^d\,2^{\lfloor qd/p\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(k=\lfloor qd/p\rfloor\). Raising to the power \(p\) reduces the claim to
+\[
+ (5^d)^p=(5^p)^d\le 3^{pd}2^{qd}
+ \le 3^{pd}2^{(k+1)p}=(2\cdot 3^d\,2^k)^p.
+\]
+This is \texttt{FiveUniform.uniform\_log}.
+\end{proof}
+
+\begin{theorem}\label{thm:five-uniform}
+Let \(u,N\) be integers with \(u\ge16\) and
+\(2^{u^3}\le N\le 2^{(u+1)^3}\). Let \(t\) be the least nonnegative
+integer satisfying \(5^{u^3}\le3^{u^3}2^{t^3}\). Then
+\[
+ N\le K(u+1)^2\,2^{6t}\,r_5(N),
+ \qquad K=12\cdot 2\cdot 2^{30}\cdot 10.
+\]
+\end{theorem}
+
+\begin{proof}
+The choice \(t=u\) is admissible, hence \(t\le u\).
+Writing \(p=u^3\) and \(q=t^3\), we have
+\(3^{2p}2^p\le5^{2p}\le3^{2p}2^{2q}\), so \(p\le 2q\)
+and \(u\le2t\). Set
+\[
+ d=\left\lfloor\frac{2u^3}{t^2}\right\rfloor+1,\qquad m=2^{t+10}.
+\]
+Thus \(2u\le d\le8u+1\) and \(dt^2\ge2u^3\).
+For \(u\ge16\), induction gives \(480u+90\le2^u\), since the left
+side grows by at most a factor of two at each step. Consequently
+\(60d+30\le2^u\), \(d\le u^2\), and
+\((60d+30)^d\le2^{ud}\le2^{u^3}\le N\).
+
+Choose the largest positive odd \(s\) with \((15s)^d\le N\).
+The preceding threshold admits \(4d+1\), so \(s\ge4d+1\).
+Bernoulli's inequality gives
+\((s/(s+2))^d\ge1-2d/(s+2)\ge1/2\), whence
+\(N<(15(s+2))^d\le2(15s)^d\).
+Moreover
+\[
+ \bigl(d(15s)^2\bigr)^d
+ \le 2^{ud}N^2
+ \le 2^{ud+2(u+1)^3}
+ \le 2^{dt(t+10)}=(m^t)^d.
+\]
+Indeed \(10dt\ge5du\), while \(4du\ge8u^2\ge6u^2+6u+2\).
+It follows that \(d(15s)^2\le m^t\).
+
+The exact finite inequality \texttt{Five.five\_bound} now gives
+\[
+ (9s)^d(m/4)^t
+ \le (d+1)(tm^2+1)\bigl(d(15s)^2+m^t+1\bigr)r_5(N).
+\]
+Here \(4\mid m\), so \(\lfloor(m+3)/4\rfloor=m/4\).
+Bounding the last parenthesis by \(3m^t\) and cancelling yields
+\[
+ N\le6(5/3)^d\,4^t(d+1)(tm^2+1)\,r_5(N).
+\]
+Since \(qd/p\le2t+q/p\le2t+1\), the lemma bounds
+\((5/3)^d\) by \(2\cdot2^{2t+1}\).
+Also \(tm^2+1\le(t+1)m^2\), \(4^tm^2=2^{4t+20}\), and
+\((d+1)(t+1)\le8(u+1)^2\). Combining these estimates gives
+the claimed inequality since \(12\cdot 2^{21}\cdot8\le K\).
+
+The Lean proof \texttt{FiveUniform.five\_uniform} uses
+\texttt{uniform\_parametric} with \((p,q,a,b)=(u^3,t^3,t,u)\).
+The general rounding estimates there give the stated, coarser \(K\).
+The auxiliary results \texttt{shell\_lower} and \texttt{thresholds}
+discharge the size conditions for all \(u\ge16\).
+\end{proof}
+
+
+\section{Formal proof of the real estimate}
+\begin{proof}[Proof of Theorem \ref{main}]
+Let $x=L^{1/3}$ and $u=\lfloor x\rfloor$. Then $u\ge16$ and the
+size hypotheses of Theorem \ref{thm:five-uniform} hold.
+Taking binary logarithms shows that an integer $j\ge0$ passes the
+test defining $t$ precisely when
+\[
+  5^{u^3}\le3^{u^3}2^{j^3}
+  \quad\Longleftrightarrow\quad
+  \alpha u^3\le j^3 .
+\]
+The least such $t$ is $\lceil\alpha^{1/3}u\rceil$, and therefore
+$t\le\alpha^{1/3}x+1$. In particular the exponential rounding costs
+at most $2^6$. The inequality $u+1\le2x$ costs another factor of
+four after squaring. Substitution gives
+\[
+ N\le 256K x^2\,2^{6\alpha^{1/3}x}\, r_5(N).
+\]
+All factors to be divided out are positive, proving the claim.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The finite extremum is \texttt{Interval.r} in \texttt{Extremal.lean}.
+The existing modules through \texttt{Five.five\_bound} and the
+integer parameter lemmas in \texttt{FiveAsymptotic.lean} use only
+Lean 4.35.0 with its standard library. The new
+\texttt{FiveUniform.five\_uniform} keeps an integer certificate for
+every rounding. In \texttt{Asymptotic.lean}, Mathlib provides the
+real logarithm, powers, floors and order lemmas.
+\texttt{FiveReal.to\_real} isolates the analytic implication.
+\texttt{FiveReal.five\_bound\_real} applies it to the integer theorem
+and \texttt{FiveReal.five\_asymptotic} quantifies the positive
+constant and threshold. The base-two logarithm is implemented as
+the natural logarithm divided by $\log 2$. The source package records
+the Mathlib revision and provides a clean replay command.
+
+\paragraph{Disclosure.} This is an AI-assisted, unrefereed proof of
+a proposed estimate. The formal result concerns one construction.
+It does not establish priority or settle the full extremal problem.
+
+\begin{thebibliography}{9}
+\bibitem{five} A. S. Donahue, \emph{A constant-weight construction for five-term progression-free sets}, project preprint, 12 December 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/2bcc10e0a9e22b9271f0f2130667742e32c84a20/lab/scale_stability}{Manuscript and Lean sources}.
+\bibitem{question} A. S. Donahue, \emph{Exact coefficient for the
+five-term bound}, \href{https://github.com/0thernes/erdos-142-frontier-dossier/issues/6}{Erd\H{o}s 142 Frontier Dossier, issue 6}.
+\end{thebibliography}
+\end{document}

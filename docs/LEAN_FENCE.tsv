@@ -982,6 +982,8 @@ lab/finite_windows/Finite.lean	-	-	no	6	0	0	no	no
 lab/finite_windows/Run.lean	-	-	no	3	0	0	no	no
 lab/five_blocks/Lower.lean	-	-	no	35	0	0	no	no
 lab/five_thirds/Envelope.lean	-	-	no	21	0	0	no	no
+lab/five_uniform/Asymptotic.lean	-	-	yes	9	0	0	no	no
+lab/five_uniform/FiveUniform.lean	-	-	no	7	0	0	no	no
 lab/fixed_cutoff/FixedCutoff.lean	-	-	no	22	0	0	no	no
 lab/four_ap_signed_circle/FourAPSignedCircle.lean	-	-	no	39	0	0	no	no
 lab/growth_bridge/GrowthBridge.lean	-	-	no	6	0	0	no	no
@@ -1093,6 +1095,13 @@ lab/power_residual/Oscillation.lean	-	-	no	4	0	0	no	no
 lab/power_residual/Rigidity.lean	-	-	yes	11	0	0	no	no
 lab/power_residual/Scaling.lean	-	-	no	5	0	0	no	no
 lab/power_residual/Weighted.lean	-	-	no	3	0	0	no	no
+lab/prefix_barrier/Balance.lean	-	-	no	5	0	0	no	no
+lab/prefix_barrier/Barrier.lean	-	-	no	1	0	0	no	no
+lab/prefix_barrier/Digits.lean	-	-	no	8	0	0	no	no
+lab/prefix_barrier/Geometry.lean	-	-	no	1	0	0	no	no
+lab/prefix_barrier/Patterns.lean	-	-	no	17	0	0	no	no
+lab/prefix_barrier/Rows.lean	-	-	no	0	0	0	no	no
+lab/prefix_barrier/Transfer.lean	-	-	no	12	0	0	no	no
 lab/prefix_profiles/Cluster.lean	-	-	yes	3	0	0	no	no
 lab/prefix_profiles/Limit.lean	-	-	no	4	0	0	no	no
 lab/prefix_profiles/Peak.lean	-	-	no	4	0	0	no	no

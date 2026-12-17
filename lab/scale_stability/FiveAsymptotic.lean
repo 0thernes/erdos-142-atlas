@@ -12,12 +12,11 @@ for every N with 2^(u^3) ≤ N ≤ 2^((u+1)^3) (so u^3 ≤ log_2 N ≤ (u+1)^3)
 and every rational approximation (p0, q0, a, b) with
   5^p0 ≤ 3^p0 * 2^q0   and   q0 * b^3 ≤ p0 * a^3.
 
-Instantiated explicitly at p0 = 1000, q0 = 737 and a = 9033, b = 10000,
-giving binary leading exponent 6 * 9033 / 10000 = 5.4198 (matching
-6 * (log_2(5/3))^(1/3) = 5.4195969... and strictly beating O'Bryant's 6
-and the earlier P11 constant 5.517446).
+The explicit corollary uses p0 = 251, q0 = 185, a = 90331, b = 100000.
+Its binary coefficient is 5.41986, with two size hypotheses on u.
+For a uniform constant and the exact coefficient see ../five_uniform/.
 
-Zero Mathlib, zero sorry, standard axioms only.
+Lean standard library only.
 Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
 -/
 

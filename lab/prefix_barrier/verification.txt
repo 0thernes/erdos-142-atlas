@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Rows c642f07d34c506fa3cb40dfdb45ae36792d7695e2a69843fc96862d18563f469
+Patterns c19248163fe5d75761b8f2a0914d2d65db4eacab651f75f5b3937c8272762783
+Digits 7ed75c3b7788b8273071d159eda83256b401e054e7e0e8b997f4c035d1bdfe2b
+Balance 060af9a12f37748019b707cec44d0b5910f6b9c7f66824d64748773038222d98
+'Geometry.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry a01b666254bd5df4d1e5d04c4ceb9e64e51f4aadf9e7391dc714088248a92515
+'Geometry.dense_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer 71ebb921c38df6af1bbffdff34be228e1e3a17e416feab51e17179008c7c99cd
+'Prefix.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Barrier d86d4e20606abd9490584d533718ada1fa3b49da2f85d2c083a489548c4db9ff
+'Prefix.two_band_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 7 modules, 4 dependency reports
+PASS. 14 winding paths, 107 vertex tests, 960 positive and 1536 negative coverage tests.

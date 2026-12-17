@@ -1,5 +1,7 @@
 # Index — Erdős #142 Atlas
 
+[Two-band density](lab/prefix_barrier/README.md) · [Five-term coefficient](lab/five_uniform/README.md)
+
 [Two power comparisons](lab/order_criterion/README.md) · [Issue 6 operator check](lab/behrend_issue6_exact/SHIFT.md)
 
 [Three-part interval bounds](lab/three_part_splits/README.md) · The least additive constant at coefficient 14 lies in [3/5, 9/5]. The upper bound also holds at coefficient 7. [Proof](lab/three_part_splits/Endpoint.lean) · [Finite search](lab/three_part_splits/check.py)

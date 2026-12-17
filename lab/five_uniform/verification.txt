@@ -1,0 +1,43 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Extremal 22518e5d1a1c808103302a60d5cd423670ecacaa83c1ccfe65d5edd0248781fb
+Packing e18a13177bbf95362b22905e68754ee69c2e33e332b9c6a819a6ced06af1b41e
+'Packing.rectangle' depends on axioms: [propext, Quot.sound]
+'Packing.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.rank_inj' depends on axioms: [propext, Quot.sound]
+Five ff7aa53e75743ddfbe27ba094b2d8722d6758bbbfd896291b2f7ac346716b4a2
+'Five.localLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.constantWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.prefixAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.digitAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.symbolInj' depends on axioms: [propext, Quot.sound]
+'Five.symbolBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.symbolPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Outer 956bcc628bbb914abafa7773cf42c5f9f301cb9c1975227006d51f5a5dfc741a
+'Five.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveTransfer a51ee4199c1c63132b0e4c53e4b55d1a800c717a5725e112571165b1e176b7ba
+'Five.lineEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.quadConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.innerLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.noFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Inner 4bdd3574b332035fab871dfae30df2f6c0d3e7b0ee8253e352980d90d3455085
+'Five.energyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bound 5ad0293aeac7b17be365d2a798e8d99571057373ce5331fbd423fee0edbd58b6
+'Five.free_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.five_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveAsymptotic b386b6569001a5cef2087fc2bad81879224c3cbe676e5cf1a17d6f1c7514d625
+'FiveAsymptotic.five_asymptotic_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveAsymptotic.five_asymptotic_541986' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveUniform ffa6a7627b3afc3236939ebebc59655ba38e00905f8578891c9228220cfb54f6
+'FiveUniform.uniform_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUniform.uniform_parametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUniform.shell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUniform.thresholds' depends on axioms: [propext, Quot.sound]
+'FiveUniform.five_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotic 6704b3b6701ef09acfe835f3a0e6b1c4f866bfd89ea248aca77578852a0b0c27
+'FiveReal.to_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveReal.five_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveReal.five_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 10 modules, 30 dependency reports
