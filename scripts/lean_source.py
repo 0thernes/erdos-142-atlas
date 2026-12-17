@@ -19,10 +19,16 @@ ORDINARY_END = re.compile(r'(?:\\(?:.|\Z)|[^"\\])*(?:"|\Z)', re.DOTALL)
 
 
 def mask_noncode(text: str) -> str:
-    result = list(text)
+    # Copy whole spans. Expanding a large proof into a Python list of
+    # individual characters multiplies the peak memory required by the scan.
+    result = []
+    copied = 0
 
     def hide(start, end):
-        result[start:end] = re.sub(r"[^\r\n]", " ", text[start:end])
+        nonlocal copied
+        result.append(text[copied:start])
+        result.append(re.sub(r"[^\r\n]+", lambda m: " " * (m.end() - m.start()), text[start:end]))
+        copied = end
 
     def block_end(pos):
         depth = 1
@@ -76,4 +82,7 @@ def mask_noncode(text: str) -> str:
         return len(text)
 
     scan(0)
+    if not result:
+        return text
+    result.append(text[copied:])
     return "".join(result)

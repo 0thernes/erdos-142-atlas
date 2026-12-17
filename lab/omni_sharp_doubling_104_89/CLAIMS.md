@@ -1,11 +1,10 @@
-# Claims Ledger
+# Claims and verification
 
-Every headline claim in `README.md` and `paper/main.pdf` maps to an exact Lean 4 theorem, verification command, and falsification criterion (Build Standard B04, B05, B42).
+| Claim | Evidence | Rejection criterion |
+|---|---|---|
+| The first periodic profile has ratio $104/89$ at every prescribed positive scale and admits all Stanley lifts. | Theorems 3.1 and 4.3, F104_89_ratio and F104_89_all_stanley_lifts | An invalid finite comparison, failed proof replay or counterexample would contradict the claimed model. No optimality is asserted. |
+| The companion profiles realize $48/41$ and $32/27$ with the displayed cap tests. | Theorem 3.1, F48_41_ratio, F32_27_ratio and corresponding lift_universal declarations | A rejected certificate or mismatched cap invalidates this entry. |
+| The unrestricted half-density lift fails for $r_3$. | Theorem 4.1 and Corollary 4.2, free3_count_18_le_8 and meshBarrier_lift_false_for_r3 | A free set of size nine on 18 sites refutes this bound. |
+| Two earlier knot tests admit counterexamples. | Theorem 5.1, print_mono_fails and print_cap_fails | Recompute the two printed tests and their conclusions, then replay the stand-alone proof. |
 
-| ID | Claim (exact text) | Where it appears | Command | Test / Artifact | Refuted if | Last verified value | Date | Status |
-|---|---|---|---|---|---|---|---|---|
-| C01 | The periodic piecewise-linear family $F_d$ for the $104/89$ profile satisfies monotonicity, subadditivity, the doubling-glue inequality, global ratio bound $104/89$, and all 1D Stanley lifts for every $d > 0$ and all $x, y \in \mathbb{N}$ | `README.md`, `paper/main.pdf` Theorem 1.1 & §3 | `lake build SharpDoublingBarrier SharpDoublingBarrier.VerifyAxioms` | `F104_89_{mono,sub,glue,ratio,lift_universal,all_stanley_lifts}` | Lean kernel rejects proof or `#print axioms` reports `Classical.choice`/`sorryAx` | 7/7 jobs, 0 warnings, strictly `[propext, Quot.sound]` | 2026-12-15 | verified |
-| C02 | Companion barriers $48/41$ and $32/27$ satisfy the same global inequalities and universal Stanley lifts | `README.md`, `paper/main.pdf` Table 1 | `lake build SharpDoublingBarrier SharpDoublingBarrier.VerifyAxioms` | `F48_41_*`, `F32_27_*` | Lean kernel rejects proof or extra axioms appear | 7/7 jobs, strictly `[propext, Quot.sound]` | 2026-12-15 | verified |
-| C03 | Exact finite branch-and-bound certificate proves $r_3(18) \le 8$ (`free3_count_18_le_8`) and refutes direct mesh-barrier lifting for $r_3$ (`meshBarrier_lift_false_for_r3`) | `README.md`, `paper/main.pdf` Theorem 1.2 & §4 | `lake build SharpDoublingBarrier SharpDoublingBarrier.VerifyAxioms` | `free3_count_18_le_8`, `meshBarrier_lift_false_for_r3`, `free3_stanley_density_all_ge_8` | Lean kernel rejects proof or `free3_count_18_le_8` fails | 7/7 jobs, strictly `[propext, Quot.sound]` | 2026-12-15 | verified |
-| C04 | Independent exact-rational Python oracles corroborate all simplex inequalities and knot conditions | `README.md`, `paper/main.pdf` §5 | `python verify_exact_104_89.py && python verify_all_lean_conditions.py` | Both Python scripts | Either script reports a violated knot/simplex inequality | Exit code 0, all checks PASS | 2026-12-15 | verified |
-| C05 | White paper `paper/main.pdf` compiles cleanly with zero overfull hboxes and passes page-by-page visual audit | `README.md`, `paper/main.pdf` | `tectonic -X compile paper/main.tex` | `paper/main.pdf` (5 pages, visually audited) | Compilation fails or visual layout breaks | 5 pages, 0 overfull hboxes, visual audit clean | 2026-12-15 | verified |
+[Replication](REPLICATION.md) explains the exact commands. [Dependencies](AXIOMS.txt) records the revised audit.

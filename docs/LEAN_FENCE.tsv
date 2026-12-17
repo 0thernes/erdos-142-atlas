@@ -161,10 +161,11 @@ lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS.lean
 lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS2.lean	lab/omni_end_to_end_row_memory_behrend_2505332611	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS3.lean	lab/omni_end_to_end_row_memory_behrend_2505332611	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessW.lean	lab/omni_end_to_end_row_memory_behrend_2505332611	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/omni_sharp_doubling_104_89/KnotErratum.lean	lab/omni_sharp_doubling_104_89	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
 lab/omni_sharp_doubling_104_89/SharpDoublingBarrier.lean	lab/omni_sharp_doubling_104_89	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/Barriers.lean	lab/omni_sharp_doubling_104_89	leanprover/lean4:v4.35.0	no	39	0	0	no	yes
 lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/PeriodicPWL.lean	lab/omni_sharp_doubling_104_89	leanprover/lean4:v4.35.0	no	31	0	0	no	yes
-lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/RothFiniteCert.lean	lab/omni_sharp_doubling_104_89	leanprover/lean4:v4.35.0	no	22	0	0	no	yes
+lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/RothFiniteCert.lean	lab/omni_sharp_doubling_104_89	leanprover/lean4:v4.35.0	no	23	0	0	no	yes
 lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/VerifyAxioms.lean	lab/omni_sharp_doubling_104_89	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
 lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences.lean	lab/omni_subquarter_erdos160_ratio16	leanprover/lean4:v4.34.1	no	0	0	0	no	yes
 lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences/Erdos160Subquarter.lean	lab/omni_subquarter_erdos160_ratio16	leanprover/lean4:v4.34.1	no	4	0	0	no	yes

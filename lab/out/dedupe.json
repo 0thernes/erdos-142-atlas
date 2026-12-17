@@ -32754,7 +32754,7 @@
       "seat": "GLM",
       "zone": "Unknown",
       "cls": "gap",
-      "statement": "Completed December 14-15 frontier expansion across zero-Mathlib Lean 4.35/4.36 and Mathlib: unconditional all-order Lasserre barrier (lab/omni_unconditional_lasserre), 11-integer SA_3 50/131 > 8/21 + Cramer proof (lab/sa3_refutes_8_over_21), MOR Q7.1 counting bridge (lab/mor_q71_counting_bridge), subquarter Erd\u0151s #160 & [3,16] ghost collapse (lab/subquarter_bridges), zero-Mathlib Ellenberg-Gijswijt & all-d torus decay (lab/slice_rank_torus_decay), Pellegrino 20 & v_4 <= 20/81 (lab/torus_cap_bridge), distinct-endpoint notch blowup closing Attack #45 (lab/planar_notch_blowup), step-3 nilpotent UT_4(F_2)=34 (lab/ut4_f2_nonabelian), Post-Szekeres echo 260+2 (lab/post_szekeres_echo), Klein-bottle immunity (lab/klein_bottle_immunity), Renyi-2 splitting (lab/renyi2_entanglement_groups), 1/3 uniform prefix (lab/uniform_prefix_k4), sharp 104/89 doubling (lab/omni_sharp_doubling_104_89), and 0 unauthorized sorry/partial_def allowlist (SORRY_ALLOWLIST.json).",
+      "statement": "Completed December 14-15 frontier expansion across zero-Mathlib Lean 4.35/4.36 and Mathlib: unconditional all-order Lasserre barrier (lab/omni_unconditional_lasserre), 11-integer SA_3 50/131 > 8/21 + Cramer proof (lab/sa3_refutes_8_over_21), MOR Q7.1 counting bridge (lab/mor_q71_counting_bridge), subquarter Erd\u0151s #160 & [3,16] ghost collapse (lab/subquarter_bridges), zero-Mathlib Ellenberg-Gijswijt & all-d torus decay (lab/slice_rank_torus_decay), Pellegrino 20 & v_4 <= 20/81 (lab/torus_cap_bridge), distinct-endpoint notch blowup closing Attack #45 (lab/planar_notch_blowup), step-3 nilpotent UT_4(F_2)=34 (lab/ut4_f2_nonabelian), Post-Szekeres echo 260+2 (lab/post_szekeres_echo), Klein-bottle immunity (lab/klein_bottle_immunity), Renyi-2 splitting (lab/renyi2_entanglement_groups), 1/3 uniform prefix (lab/uniform_prefix_k4), a comparison obstruction at 104/89 with optimality open (lab/omni_sharp_doubling_104_89), and 0 unauthorized sorry/partial_def allowlist (SORRY_ALLOWLIST.json).",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "proof-checked",
@@ -32778,7 +32778,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "7aa47d9fc6a439f011e25960e6bebc07ee4234b02798c28a2f693f18e2d4f1ff",
+      "fingerprint_hash": "12e5285e7ee4e64f32cf02e242f2586c414daab0a92e9b843a76e9d3ef1d6739",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

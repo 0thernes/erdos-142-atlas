@@ -228,11 +228,24 @@ theorem countBool_eq_countList_range (S : Nat → Bool) (n : Nat) :
     rw [List.range_succ, hgen, ← ih]
     simp only [countBool, countList, Nat.add_zero]
 
+/-- Avoid the dependency on classical choice in Lean 4.35.0's List.nodup_range. -/
+private theorem range_nodup_constructive (n : Nat) : (List.range n).Nodup := by
+  induction n with
+  | zero => exact List.nodup_nil
+  | succ n ih =>
+    rw [List.range_succ, List.nodup_append]
+    refine ⟨ih, List.nodup_cons.mpr ⟨(by intro h; cases h), List.nodup_nil⟩, ?_⟩
+    intro a ha b hb
+    have hab := List.mem_range.mp ha
+    have hbn := List.mem_singleton.mp hb
+    subst b
+    exact Nat.ne_of_lt hab
+
 theorem bound_of_tree {n lim : Nat} (t : BBTree)
     (hchk : checkTree lim t [] (List.range n) = true)
     {S : Nat → Bool} (hS : Free3 S) : countBool S n ≤ lim := by
   rw [countBool_eq_countList_range]
-  have h := checkTree_sound hS t [] (List.range n) (List.nodup_range) (by intro u hu; cases hu) hchk
+  have h := checkTree_sound hS t [] (List.range n) (range_nodup_constructive n) (by intro u hu; cases hu) hchk
   simpa using h
 
 /-! ### Exact Finite Certificates: `r_3(3) ≤ 2`, `r_3(8) ≤ 4`, `r_3(9) ≤ 5`, `r_3(18) ≤ 8` -/

@@ -1,34 +1,16 @@
-# Replication Protocol
+# Replication protocol
 
-How to independently replicate every result in `SharpDoublingBarrier` (Build Standard B43, B44).
+Use Lean 4.35.0 and Python 3.10 or later. The proofs require no Mathlib. Tectonic builds the manuscript. Run the commands from this package root, using a clean checkout and Python with assertions enabled.
 
-## Requirements
-
-- **Toolchain:** Lean `v4.35.0` (pinned in `lean-toolchain`; zero external Lean dependencies — builds completely offline)
-- **Python:** Python 3.10+ (standard library `fractions` only, for independent verification scripts)
-- **LaTeX:** Tectonic (for compiling `paper/main.tex`)
-
-## Steps
-
-```bash
-# 1. Verify file integrity
+~~~sh
 sha256sum -c CHECKSUMS.sha256
-
-# 2. Build all Lean 4 modules and run the constructive axiom audit
 lake build SharpDoublingBarrier SharpDoublingBarrier.VerifyAxioms
+lean -j1 -DwarningAsError=true -o KnotErratum.olean KnotErratum.lean
+LEAN_PATH=. leanchecker KnotErratum
+lake env leanchecker SharpDoublingBarrier.RothFiniteCert
+python -B verify_exact_104_89.py
+python -B verify_all_lean_conditions.py
+tectonic paper/main.tex
+~~~
 
-# 3. Run independent exact-rational Python checks
-python verify_exact_104_89.py
-python verify_all_lean_conditions.py
-
-# 4. Compile the white paper
-tectonic -X compile paper/main.tex
-```
-
-## Expected Results
-
-| Result | Expected output | Tolerance |
-|---|---|---|
-| `lake build SharpDoublingBarrier SharpDoublingBarrier.VerifyAxioms` | 7/7 jobs, 0 errors, 0 warnings; all 18 theorems print strictly `[propext, Quot.sound]` | Exact |
-| `verify_exact_104_89.py` / `verify_all_lean_conditions.py` | Exit code 0, all simplex/knot checks PASS | Exact |
-| `tectonic -X compile paper/main.tex` | 5-page `paper/main.pdf`, 0 overfull hboxes | Exact |
+In PowerShell use `$env:LEAN_PATH=(Get-Location).Path` before `leanchecker KnotErratum`. The two proof runs print 19 and six dependency reports respectively. Each revised report uses only propext and Quot.sound. A mismatch, an assertion failure or a nonzero exit code requires investigation. The Python checks are supplementary. The PDF digest is for the distributed file and can change with font and timestamp metadata on recompilation.
