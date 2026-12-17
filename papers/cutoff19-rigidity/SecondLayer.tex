@@ -268,9 +268,9 @@ $S$ misses $\mults_q$, then~\eqref{eq:base-steps} guarantees that $R_q$
 still attains the upper bound. This completes Theorem~\ref{th:main}.
 
 \section{Multiplicity for arbitrary forbidden steps}\label{sec:all}
-Here we give an additional proof by residue enumeration. This section
-goes beyond the formalized statements about steps through $26$ and the
-criterion for retaining the optimum.
+We now determine which stretched words survive when $S$ contains
+arbitrarily large steps. Enumerating the residues of a triple reveals
+one exception at the central gap.
 
 \begin{theorem}\label{th:spectrum}
 Let $q\ge2$ and $0\le i<q$. Put
@@ -351,14 +351,13 @@ maximizers in that case.
 
 \section{Lean 4 verification architecture}
 {\raggedright
-The proof uses Lean 4.35.0 and its standard library. The module names
-below have prefix \code{Cutoff19Layer}. The file with that name imports
-the core argument and proves \code{envelope}, \code{sharp},
-\code{maximizer\_iff} and \code{multiplicity}. The maximizer predicate
-compares a legal word with every legal competitor of the same length.
-It does not presuppose the target weight.\par}
+The proofs use Lean 4.35.0 and its standard library.
+\code{Cutoff19Layer} is both the namespace and the module prefix.
+The core module proves \code{envelope}, \code{sharp},
+\code{maximizer\_iff} and \code{multiplicity} by comparing each legal
+word with all legal words of the same length.\par}
 
-\begin{itemize}
+\begin{itemize}\raggedright
 \item \code{Base} defines the words. \code{Keys} checks the four-mask
 implication on the tree of~\cite{R} and recovers the actual terminal
 bits, including the length constraint.
@@ -367,10 +366,14 @@ block. \code{Class} checks the forbidden suffixes. \code{Legal} extends
 finite tests by gluing along two shared periods, whose combined length
 $54$ exceeds every relevant span. \code{Count} proves that the generated
 list has no duplicates and computes its length.
-\item \code{Sparse} treats nonconsecutive forbidden steps through $26$.
-\code{General} treats the criterion~\eqref{eq:survive} for arbitrary
-sets of steps. The proof of Theorem~\ref{th:spectrum} and its corollary
-in Section~\ref{sec:all} is a separate mathematical argument.
+\item \code{Sparse} treats steps through $26$ and \code{General}
+proves~\eqref{eq:survive}. For Theorem~\ref{th:spectrum},
+\code{SpecBase} and \code{Sites} describe the occupied sites.
+\code{Lower} and \code{Upper} give both directions of
+\code{Cutoff19Layer.spectrum} in \code{Spectrum}.
+\item \code{Persistent} and \code{Exceptional} identify the surviving
+words. The file \code{Cutoff19LayerFull.lean} proves the corollary
+as \code{Cutoff19Layer.full\_multiplicity}.
 \end{itemize}
 
 From the \href{https://github.com/0thernes/erdos-142-atlas}{Atlas}
@@ -380,14 +383,13 @@ python -B lab/neon_plateau_replay/generate_cutoff19.py --check
 python -B lab/neon_plateau_replay/check_second_layer.py
 python -B lab/neon_plateau_replay/check_layer_spectra.py --max-q 128
 cd lean
-lake build Cutoff19LayerGeneral Cutoff19LayerSparse
-lake env leanchecker --fresh Cutoff19LayerGeneral
-lake env leanchecker --fresh Cutoff19LayerSparse
+lake build Cutoff19LayerFull
+lake env leanchecker --fresh Cutoff19LayerFull
 \end{verbatim}
-The Python check enumerates all $2^{15}$ short words and tests the
+The second command enumerates all $2^{15}$ short words and tests the
 candidate lists at $q=0,1,2,3$ for every subset of the seven optional
 steps $20$ through $26$. With \code{python-sat} installed, add
-\code{--sat} to the second command for a separate check at seven
+\verb|--sat| to the second command for a separate check at seven
 choices of $S$ per length. Each run tests the listed witnesses and
 then blocks their site assignments while leaving counter variables
 free. The third command tests the spectra of all $8\,644$ listed words

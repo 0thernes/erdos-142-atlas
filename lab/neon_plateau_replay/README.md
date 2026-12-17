@@ -41,7 +41,15 @@ At length $27q+15$, with any additional forbidden steps from 20 through 26, the 
 The three persistent words put the extra zero on the left or right of the earlier unique word, or use a second periodic pattern. For $q\ge2$, the other $q$ words lengthen a single internal gap. Each then contains triples of both steps 23 and 26. At length 42 the only gap has no neighboring gap, so lengthening it is harmless.
 
 * [The classification](../../lean/Cutoff19Layer.lean) proves an equivalence with maximization over all legal competitors, certifies a duplicate-free list, and counts it. [The sparse version](../../lean/Cutoff19LayerSparse.lean) permits arbitrary subsets of steps 20 through 26.
-* [The arbitrary-step criterion](../../lean/Cutoff19LayerGeneral.lean) proves that the same maximum survives precisely when no forbidden step is $27t$ with $1\le 2t\le q$. This allows infinitely many extra forbidden steps. The paper also determines how many maximizers survive when the weight is retained. Its full step spectra for arbitrarily large steps have a separate paper proof and a finite [computational cross-check](check_layer_spectra.py).
+* [The arbitrary-step criterion](../../lean/Cutoff19LayerGeneral.lean) proves that the same maximum survives precisely when no forbidden step is $27t$ with $1\le 2t\le q$. This allows infinitely many extra forbidden steps. The [full multiplicity theorem](../../lean/Cutoff19LayerFull.lean) counts the surviving sets for every such choice of forbidden steps, including infinite ones.
+
+### Why a fourth set can survive
+
+For $q\ge2$, the [step spectrum](../../lean/Cutoff19LayerSpectrum.lean) of a word with one stretched gap consists of two groups. The first contains $27t+h$ for $1\le 2t\le q$ and $h\in\{-4,-1,0,1,2,5\}$. The second contains $27t+14$ for $t\ge1$ and $2t+1\le q$. In both groups $t$ is an integer. The only exception occurs when $q=2i+1$ and gap $i$ is stretched, numbering from zero. This word lacks step $27i+14$.
+
+Suppose the optimal weight survives. If no forbidden step occurs in either group, all $q+3$ sets remain. If the intersection consists solely of the exceptional step, the three persistent words and the word with the central gap remain. Every other nonempty intersection leaves only the three persistent words. [Lean proof of the exception](../../lean/Cutoff19LayerExceptional.lean) · [Direct spectrum check](check_layer_spectra.py)
+
+At length 96, the six maximizers for steps 1 through 19 each have 32 sites. Adding step 40 preserves all six, adding 41 alone leaves four, and adding 32 alone leaves three. Adding 27 alone lowers the optimal weight. The count formula makes no prediction about maximizers at the smaller weight.
 
 Run from the repository root. The optional SAT command requires Python package `python-sat` with CaDiCaL 1.9.5. All other Python checks below use the standard library.
 
@@ -49,13 +57,13 @@ Run from the repository root. The optional SAT command requires Python package `
 python -B lab/neon_plateau_replay/check_second_layer.py
 python -B lab/neon_plateau_replay/check_layer_spectra.py --max-q 128
 python -B lab/neon_plateau_replay/check_second_layer.py --sat
+python -B lab/neon_plateau_replay/check_second_layer.py --long-sat
 cd lean
-lake build Cutoff19LayerGeneral Cutoff19LayerSparse
-lake env leanchecker --fresh Cutoff19LayerGeneral
-lake env leanchecker --fresh Cutoff19LayerSparse
+lake build Cutoff19LayerFull
+lake env leanchecker --fresh Cutoff19LayerFull
 ~~~
 
-The first check exhausts all 32,768 words at length 15 and compares the predicted candidates with direct triple tests for all 128 choices of optional steps at each of four lengths. The second checks 8,644 candidate spectra through $q=128$. At each of 28 length and step combinations the SAT replay checks every predicted witness, blocks its primary variables, and asks whether any unlisted assignment of at least the target weight remains. These solver runs retain no proof logs. Lean establishes the stated formal results independently.
+The first check exhausts all 32,768 words at length 15 and compares the predicted candidates with direct triple tests for all 128 choices of optional steps at each of four lengths. The second checks 8,644 candidate spectra through $q=128$. At each of 28 length and step combinations the SAT replay checks every predicted witness, blocks its primary variables, and asks whether any unlisted assignment of at least the target weight remains. The separate long-step run checks the four 96-site examples above. These solver runs retain no proof logs. Lean establishes the stated formal results independently.
 
 ## Reproduce the full C++ graph
 

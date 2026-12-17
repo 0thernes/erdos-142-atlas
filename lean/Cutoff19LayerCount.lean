@@ -123,4 +123,12 @@ theorem candidates_length (D q : Nat) :
   have h2 : ¬q ≤ 1 := by omega
   by_cases hd : D ≤ 22 <;> simp [candidates, delayedWords, h0, h1, h2, hd]
 
+/-- The sole central delay is distinct from the three persistent words. -/
+theorem center_nodup (q i : Nat) (h : q = 2*i+1) :
+    [leftWord q, rightWord q, echo q, middle i i].Nodup := by
+  refine core_nodup q [middle i i] ?_ (by simp)
+  intro w hw
+  rw [List.mem_singleton] at hw
+  exact mem_delayedWords.mpr ⟨i, i, by omega, hw⟩
+
 end Cutoff19Layer

@@ -84,6 +84,30 @@ name = "Cutoff19LayerReduction"
 name = "Cutoff19LayerSparse"
 
 [[lean_lib]]
+name = "Cutoff19LayerSpecBase"
+
+[[lean_lib]]
+name = "Cutoff19LayerSites"
+
+[[lean_lib]]
+name = "Cutoff19LayerLower"
+
+[[lean_lib]]
+name = "Cutoff19LayerUpper"
+
+[[lean_lib]]
+name = "Cutoff19LayerSpectrum"
+
+[[lean_lib]]
+name = "Cutoff19LayerPersistent"
+
+[[lean_lib]]
+name = "Cutoff19LayerExceptional"
+
+[[lean_lib]]
+name = "Cutoff19LayerFull"
+
+[[lean_lib]]
 name = "SaturationEndpoints"
 
 [[lean_lib]]

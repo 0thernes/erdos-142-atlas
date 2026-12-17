@@ -778,6 +778,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <h3 id="second-score">One extra site changes the number of maximizers</h3>
 <p>At length 69 the maximum stays at 24 occupied sites for every cutoff from 19 through 26. Five sets attain it at cutoff 22. At cutoff 23 only three do. The two excluded sets each lengthen an internal gap and contain triples with steps 23 and 26.</p>
 <p>In general, let the length be 27<i>q</i> + 15 and forbid steps 1 through 19. Any selection of steps 20 through 26 can also be forbidden without reducing the maximum of 8(<i>q</i> + 1). At lengths 15 and 42 there are four maximizers. For <i>q</i> &ge; 2 there are <i>q</i> + 3 unless step 23 or step 26 is forbidden, in which case there are three. Even with arbitrarily large steps, the same multiple-of-27 test as at length 27<i>q</i> + 14 decides whether the maximum survives. %s · %s · %s · %s</p>
+<p><strong>A fourth maximizer at length 96.</strong> Start with steps 1 through 19 forbidden. There are six maximizers of size 32. Forbid one more step. Step 40 keeps all six, step 41 keeps four, and step 32 keeps three. The extra survivor at step 41 is the word whose central gap is stretched. Step 27 lowers the maximum itself. Lean proves the exact count for any set of extra steps whenever the original maximum survives. %s · %s</p>
 <h3 id="c-ladder-k4">k = 4 (exact through D = %d)</h3>
 %s
 <p><strong>How much does the cyclic restriction cost?</strong> For each cutoff from 11 through 16, the best density among periods longer than the cutoff is 8/17 if every nonzero cyclic step is forbidden, including steps that repeat a residue. Period 17 attains it. At cutoff 11 a period-56 word reaches 27/56. At cutoffs 12 and 13 a period-140 word reaches 33/70, beating 8/17 by 1/1190. Its first four-term progression has step 14. %s · %s · %s</p>
@@ -799,6 +800,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lean/Cutoff19Layer.lean", "Lean classification"),
        src("lean/Cutoff19LayerSparse.lean", "Individual steps"),
        src("lean/Cutoff19LayerGeneral.lean", "Arbitrary steps"),
+       src("lean/Cutoff19LayerSpectrum.lean", "Step spectrum"),
+       src("lean/Cutoff19LayerFull.lean", "Full multiplicity proof"),
        exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
        src("docs/research/interrupted-audit/Escape.pdf", "Comparison paper"),
        src("docs/research/interrupted-audit/Escape.lean", "Lean proof"),
