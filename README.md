@@ -2,6 +2,8 @@
 
 **Atlas v0.27.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Uniform interval doubling · 17 December 2026.** The [separated prime blocks study](lab/prime_block_doubling/README.md) proves the golden-ratio lower bound for $k\ge6$ and stronger bounds from seven onward. Its $O(k^{-2})$ comparison with the doubling ceiling uses [Helfgott’s theorem](https://arxiv.org/abs/1312.7748) outside Lean. [Paper](lab/prime_block_doubling/PrimeBlocks.pdf) · [Replay](lab/prime_block_doubling/check_prime_blocks.py)
+
 The [v0.27.1 release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.27.1) packages the [v0.27.0 source edition](https://github.com/0thernes/erdos-142-atlas/blob/v0.27.1/VERSION). For later changes, cite the commit used.
 
 [Sharp overlap tests on the 21-grid](https://github.com/0thernes/erdos-142-frontier-dossier/tree/f691373f5918d8bba147435b34454c2ea9f74357/lab/torus_overlap) · 17 December 2026. In a hypothetical 163-point example, some line of sizes 19, 18, 18 has union at most 41 in the single-maximum profile or 45 in the double-maximum profile. Lean verifies these thresholds and sharp examples under the vertical cap constraints. The [stand-alone triple question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) remains open.

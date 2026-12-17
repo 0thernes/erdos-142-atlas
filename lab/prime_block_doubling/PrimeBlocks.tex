@@ -1,0 +1,179 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{r_k}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Uniform doubling for progression-free sets]{Uniform doubling for progression-free sets\\ by separated prime blocks}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research preprint, version 1.0.0. No independent peer review is claimed.}
+\date{17 December 2026}
+\subjclass[2020]{Primary 11B25. Secondary 05D10, 11P32.}
+\keywords{Arithmetic progressions, extremal sets, interval growth, ternary Goldbach theorem}
+\begin{document}
+\begin{abstract}
+Let $r_k(N)$ denote the largest size of a subset of $[0,N)$ containing no
+nonconstant $k$-term arithmetic progression. A split in the ratio $3:2$
+with an intervening gap yields the golden ratio as a uniform lower bound
+for $r_k(2N)/r_k(N)$ when $k\ge6$. A prime of size seven gives $5/3$ for
+$k\ge7$ and $12/7$ for $k\ge8$. Packing three prime blocks and applying
+Helfgott's theorem gives $2-2/(k-5)$ for every $k\ge9$. Together with the
+short-interval obstruction this determines the minimum possible ratio,
+interpreted as an infimum over positive lengths, to within $O(k^{-2})$.
+The Lean proof takes the three-prime representation as explicit input.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Write $D_k=\inf_{N\ge1}\rk(2N)/\rk(N)$. This note addresses uniform
+growth, one part of the interval comparison program surrounding
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+The question of an asymptotic formula for $\rk(N)$ at fixed $k$ remains
+open. Our asymptotic statement varies $k$ and is uniform in $N$.
+
+The binary-tree construction of \cite{cantor} gives a lower estimate
+$2-2/k-O((\log k)/k^2)$, along with finite bounds including $17/11$,
+$21/13$, $5/3$ and $32/19$ at $k=6,7,8,9$, respectively. We replace
+the tree by at most three blocks, using a prime digit construction from
+\cite{variation} inside each one. A different argument works for six.
+We compare with these specific estimates. No priority claim is needed.
+
+\begin{theorem}\label{main}
+For $k\ge6$, $D_k\ge(1+\sqrt5)/2$. For $k\ge7$ we have
+$D_k\ge5/3$, and for $k\ge8$ we have $D_k\ge12/7$. For $k\ge9$,
+\[
+   2-\frac{2}{k-5}\ \le\ D_k\ \le\ 2-\frac{1}{\lceil k/2\rceil}.
+\]
+One may always take the strongest applicable bound. In particular the
+three-block estimate becomes stronger than $12/7$ only for $k>12$.
+\end{theorem}
+\noindent
+For the upper bound take $N=\lceil k/2\rceil$. Then $\rk(N)=N$ and
+$\rk(2N)\le2N-1$ since the full interval contains $k$ consecutive terms.
+The difference of the displayed bounds is at most $12/((k-5)(k+1))$.
+Thus $D_k=2-2/k+O(k^{-2})$. This argument leaves the coefficient of
+$k^{-2}$ undetermined.
+
+\section{Preliminaries and formal proof of the finite estimates}
+All intervals are half-open with integer endpoints. Set $\rk(0)=0$.
+Restriction gives monotonicity and $\rk(a+b)\le\rk(a)+\rk(b)$.
+For $N\ge1$ a singleton gives $\rk(N)>0$.
+\begin{lemma}[Separation]\label{sep}
+Let $k\ge3$ and let $a,b,g$ be nonnegative integers. Then
+$\rk(a)+\rk(b)\le\rk(a+g+b)$ if either
+\[
+ a+g+b\le(k-1)(g+1)
+\]
+or there are nonnegative integers $i,j$ with $i+j<k$,
+$a\le i(g+1)$ and $b\le j(g+1)$.
+\end{lemma}
+\begin{proof}
+Take extremizers in $[0,a)$ and $[a+g,a+g+b)$. Any increasing
+progression meeting both has step $d\ge g+1$. In the first case its
+span is at least the entire interval length. In the second case at most
+$i$ terms fit on the left and at most $j$ on the right, since points
+with spacing $d$ in an interval of length $id$ number at most $i$.
+Both cases rule out a crossing progression.
+\end{proof}
+
+\begin{proof}[Proof of the golden-ratio estimate]
+Let $\varphi=(1+\sqrt5)/2$. Use strong induction on $N$, with the
+undivided inequality at $N=0$. Put $q=\lfloor N/3\rfloor$, $b=N-q$,
+$R=\rk(N)$, $B=\rk(b)$, $Y=\rk(q)$ and $T=\rk(2N)$.
+Use lengths $N,b$ and gap $q$. The two capacities are $3,2$ since
+$N\le3q+2$ and $b\le2q+2$. Lemma~\ref{sep} gives $T\ge R+B$.
+Also $R\le B+Y$ and $B\ge\rk(2q)\ge\varphi Y$ for $N>0$.
+Consequently $R\le(1+1/\varphi)B=\varphi B$, whence $T\ge\varphi R$.
+
+The integer induction in Lean proves $R^2\le(T-R)T$. Its induction
+hypothesis and monotonicity give $Y^2\le(B-Y)B$, so $YR\le B^2$.
+Thus $R^2\le BR+YR\le B(R+B)\le(T-R)T$. Since $T\ge R$ this
+is equivalent to the required bound for $R>0$.
+\end{proof}
+
+\section{Prime blocks and the cost of a gap}
+Set $g=\lfloor 2N/(k-1)\rfloor$. Then $g\le N$ and
+$(k-1)g\le2N<(k-1)(g+1)$. The first condition in Lemma~\ref{sep},
+applied to lengths $N,N-g$ with gap $g$, and subadditivity yield
+\begin{equation}\label{loss}
+  2\rk(N)\le\rk(2N)+\rk(g).
+\end{equation}
+In particular $m\rk(g)\le\rk(2N)$ implies
+$2m\rk(N)\le(m+1)\rk(2N)$ for any integer $m\ge0$.
+
+\begin{lemma}[One prime and a possible trim]\label{lift}
+If $p\le k$ is prime, then
+\[
+  (p-1)\rk(g)\le\rk(pg), \qquad
+  (p-2)\rk(g)\le\rk((p-1)g).
+\]
+\end{lemma}
+\begin{proof}
+Given an extremizer $A$ of length $g$, take all $pa+s$ with
+$a\in A$ and $0\le s<p-1$. A step nonzero modulo $p$ visits the
+omitted residue in its first $p$ terms. A positive step divisible by
+$p$ projects to a forbidden progression in $A$. This proves the
+first inequality, as in \cite{variation}. Partition off the last $g$
+positions and use subadditivity to prove the second.
+\end{proof}
+For $k\ge p+1$ the full block fits in $(k-1)g$, so \eqref{loss}
+gives $D_k\ge2-2/p$. For $k=p\ge3$ the trimmed block gives
+$D_k\ge2-2/(p-1)$. Taking $p=7$ proves the two remaining small
+parameter bounds.
+
+\begin{theorem}[Three explicit primes]\label{witness}
+Let $k\ge9$ and let $p,q,t$ be primes with sum $k-3$ or $k-2$.
+Then $(k-6)\rk(g)\le\rk(2N)$ and
+$2(k-6)\rk(N)\le(k-5)\rk(2N)$.
+\end{theorem}
+\begin{proof}
+Write $\epsilon=p+q+t-(k-3)\in\{0,1\}$. All three primes are at most $k$.
+Use prime blocks of widths $pg,qg,(t-\epsilon)g$, separated by two
+gaps of length $g$. Their total width, including gaps, is $(k-1)g$.
+Apply Lemma~\ref{sep} first to the initial two blocks and then to
+their union and the last block. Each span test holds since the total
+width is at most $(k-1)(g+1)$. By Lemma~\ref{lift} the mass in units
+of $\rk(g)$ is at least
+\[
+ (p-1)+(q-1)+(t-1-\epsilon)=k-6.
+\]
+The conclusion follows from monotonicity and \eqref{loss}.
+\end{proof}
+For even $k\ge10$, $k-3$ is odd and exceeds five. For odd $k\ge9$,
+$k-2$ is odd and exceeds five. Helfgott's theorem \cite{helfgott}
+therefore supplies exactly the input to Theorem~\ref{witness}.
+This completes the proof of Theorem~\ref{main}. For example at $k=9$
+one may use $2,2,3$ and trim the last block. Repeated primes are allowed.
+
+\section{Lean 4 verification architecture}
+The companion file \code{PrimeBlocks.lean} imports \code{UniformVariation}
+from \cite{variation}. Its extremum is the largest attained count among
+predicates supported in $[0,N)$ excluding every positive-step progression
+of $k$ terms. The proof uses no real division. The declarations
+\code{join}, \code{golden}, \code{amplify}, \code{onePrime}, \code{seven},
+\code{eight} and \code{threePrimes} in namespace \code{PrimeBlocks}
+give the integer inequalities. The last one accepts individual primes.
+The theorem \code{uniform} takes the explicit hypothesis \code{Ternary},
+which states the three-prime theorem using the prime divisor property.
+Helfgott's proof, the real infimum and the asymptotic notation are
+external to the formalization. Lean 4.35.0 and \code{leanchecker}
+replay the dependency and the new module. The standard dependencies
+are propositional extensionality, classical choice and quotient soundness.
+The accompanying script also checks small examples directly.
+
+\begin{thebibliography}{9}
+\bibitem{cantor} A. S. Donahue, \emph{Sharp all-$k$ uniform interval
+doubling and binary-tree Cantor packing for $r_k(N)$}, 2026,
+\href{https://github.com/0thernes/erdos-142-uniform-doubling-k/tree/v1.0.1}{source release v1.0.1}.
+\bibitem{variation} A. S. Donahue, \emph{Uniform variation},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/8e5dcc98/lab/uniform_variation/UniformVariation.lean}{Lean source},
+2026, especially \code{IntervalGrowth.primeLift}.
+\bibitem{helfgott} H. A. Helfgott, \emph{The ternary Goldbach conjecture
+is true}, 2013, \href{https://arxiv.org/abs/1312.7748}{arXiv:1312.7748}.
+\end{thebibliography}
+\end{document}

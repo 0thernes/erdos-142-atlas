@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1263 |
+| `.lean` files indexed | 1264 |
 | Lake projects | 43 |
-| Files in no Lake project | 484 |
-| `theorem` + `lemma` declarations | 22101 |
+| Files in no Lake project | 485 |
+| `theorem` + `lemma` declarations | 22113 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 188 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 484 | 6199 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 485 | 6211 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1231,6 +1231,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Thin.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/prefix_profiles/Uniform.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
+| `lab/prime_block_doubling/PrimeBlocks.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
 | `lab/prime_thresholds/GapBudget.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
 | `lab/prime_thresholds/GridForced.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
 | `lab/prime_thresholds/GridLower.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
@@ -1506,7 +1507,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-484 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+485 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1828,6 +1829,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prefix_profiles/Shifts.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Thin.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prefix_profiles/Uniform.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_block_doubling/PrimeBlocks.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/GapBudget.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/GridForced.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/GridLower.lean` | 4 | 0 | no | _not referenced by a CI driver_ |

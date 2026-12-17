@@ -194,6 +194,7 @@ lab/planar_notch_obstruction/PlanarNotch/UniformGap.lean	lab/planar_notch_obstru
 lab/planar_notch_obstruction/VerifyAxioms.lean	lab/planar_notch_obstruction	leanprover/lean4:v4.37.0-rc1	no	0	0	0	no	yes
 lab/post_szekeres_echo/PostSzekeresEcho.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	47	0	0	no	yes
 lab/post_szekeres_echo/VerifyAxioms.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
+lab/prime_block_doubling/PrimeBlocks.lean	-	-	no	12	0	0	no	no
 lab/remark67/FourSite.lean	lab/remark67	leanprover/lean4:v4.37.0-rc1	yes	9	0	0	no	yes
 lab/remark67/Hinge.lean	lab/remark67	leanprover/lean4:v4.37.0-rc1	yes	8	0	0	no	yes
 lab/remark67/Seam.lean	lab/remark67	leanprover/lean4:v4.37.0-rc1	yes	11	0	0	no	yes
