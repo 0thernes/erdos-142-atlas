@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{result}{Computational result}
+\title{A residue class restriction on 44 points\\in an interval of length 212}
+\author{Alexander Stephen Donahue\\\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{17 December 2026 \quad Working note}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exhaustive search rules out a residue class of size at least 20
+in a 44-point subset of 212 consecutive integers free of nonconstant
+three-term arithmetic progressions. A row of size 21 permits exactly
+42 points at most, and the bound is attained. We give the reduction,
+search bounds and replay checks. Twenty-one unordered profiles remain
+after this test. The existence of a 44-point set remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D10, 68V15.
+
+\section{Introduction and notation}
+Write $r_3(n)$ for the largest size of a progression-free subset
+of $[0,n)\cap\mathbb Z$. Ergezer \cite{e} describes the unresolved
+distinction between 43 and 44 at $n=212$. His witness of size 43,
+translated to start the interval at zero, has sorted residue
+sizes $(6,18,19)$. Our argument uses neither an upper bound on
+$r_3(211)$ nor a prescribed endpoint. For $S\subset[0,212)$ put
+$S_j=\{i:3i+j\in S\}$ for $j=0,1,2$. These rows have available
+lengths 71, 71 and 70 respectively.
+
+\begin{result}
+If $S$ is progression-free and $|S|=44$, then $6\le |S_j|\le19$
+for all $j$. If $|S|=43$, then $|S_j|\le20$ for all $j$.
+Among progression-free sets with a row of size 21 the largest size is 42.
+\end{result}
+
+\begin{lemma}\label{split}
+Fix a progression-free row $A$. For each point $y$ of a second
+row $C$ and each point $x$ of $A$, in original coordinates, forbid
+in row $B$ the sites
+\[
+  2x-y,\quad 2y-x,\quad (x+y)/2
+\]
+whenever integral and in the interval. A completion is valid precisely
+when $B,C$ are internally progression-free and $B$ avoids these sites.
+\end{lemma}
+\begin{proof}
+If a progression step is divisible by three, all its points lie in
+one row. Otherwise its three residues are distinct. In the second
+case solving the midpoint equation for the third point gives the
+three displayed choices, according to the location of the midpoint.
+\end{proof}
+
+\section{Exhaustive computation}
+In a row we enumerate in increasing order. Upon selecting $i$ we
+discard $2i-j$ for each earlier choice $j$. These are exactly the new
+right endpoints of forbidden progressions. To bound any mask of
+available sites, take successive intervals of width 20 starting
+at the first remaining site and sum the exact ranks on the resulting
+pieces. Denote this upper bound by $U$. On a piece containing a triple,
+its rank is the maximum of the three ranks obtained by removing one
+member. On a free piece it equals its cardinality. The resulting
+table has $2^{20}$ entries. We also compute interval ranks in increasing
+order of length. To extend a length by one it suffices to test for an
+increase by one, since deletion of the last point loses at most one.
+This yields $r_3(70)=20$ and $r_3(71)=21$.
+
+Let $m$ be the desired total and $s=m-|A|$. We try both orders of the
+other rows, requiring $|C|\le\lfloor s/2\rfloor$ and $|B|\ge\lceil s/2\rceil$.
+With $t$ sites already in $C$, let $Y$ be the allowed sites of $B$.
+At the present node test whether $Y$ admits a free set of size $s-t$,
+skipping the test when a valid bound rules it out. For a possible
+further site $z$ in $C$, let $Y_z$ be $Y$ after its prohibitions.
+Retain a candidate list $P$ of those sites with
+$U(Y_z)\ge\lceil s/2\rceil$. Every additional site in a completion
+must pass this test because the final $B$ is a subset of $Y_z$.
+Consequently, if more sites are needed in $C$, then $P\ne\varnothing$ and
+\[
+ s-t\le \max_{z\in P} U(Y_z)
+          +\min\{\lfloor s/2\rfloor-t,U(P)\}.
+\]
+This inequality justifies pruning. At the first two levels the program
+uses only the individual test. No monotonicity of the function $U$
+under deletion is required.
+
+Reflection $x\mapsto211-x$ interchanges residues 0 and 1 and preserves
+residue 2. It therefore suffices to fix $A$ in row 0 or 2. The search
+returns the following counts before choosing the order of the other rows.
+\begin{center}
+\begin{tabular}{ccrrr}
+$m$ & $|A|$ & row 0 cores & row 2 cores & extendible cores\\\hline
+43 & 21 & 4 & 0 & 0\\
+44 & 21 & 4 & 0 & 0\\
+44 & 20 & 3122 & 1046 & 0
+\end{tabular}
+\end{center}
+The last line is split into 34 disjoint ranges, with 8,336 roots
+after ordering the other rows. For 44 points the smallest row has
+at least $44-2\cdot19=6$ sites. Enumerating $6\le a\le b\le c\le19$
+with $a+b+c=44$ yields 21 triples. A set with a full row and more than
+43 points can be reduced to 43 points keeping the row intact.
+Two rows of size 21 and an empty third row attain 42 by
+Lemma~\ref{split}. The computations prove the stated restrictions
+subject to the correctness of the implementations.
+
+\section{Lean verification and replay}
+The file \texttt{Residues.lean} proves the row decomposition, the
+increasing-order rule, the three forbidden positions and the branch
+inequality. Its theorems \texttt{cap43} and \texttt{profile44} take
+the interval bounds and the appropriate failed extensions as explicit
+hypotheses. The file \texttt{Examples.lean} checks the two positive examples directly. The C++ enumeration is outside the Lean kernel.
+A second traversal checks the three nonzero core counts. Direct subset
+enumeration on short intervals checks positive and negative decisions.
+The replay guide supplies the commands, witness and shard audit.
+The logs are computational records. No LRAT proof of the unrestricted
+instance is provided.
+
+\paragraph{Disclosure.}
+OpenAI Codex agents developed the argument, software and working note.
+Independent review and priority remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{e} M. Ergezer, \emph{Witness-split + window-cardinality
+refinement for $r_3(N)$}, 2026.
+\href{https://arxiv.org/abs/2606.04016}{arXiv:2606.04016}.
+\end{thebibliography}
+\end{document}

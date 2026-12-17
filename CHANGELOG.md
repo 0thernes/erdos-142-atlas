@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Three open questions · Study 1.0.0 · 17 December 2026.** A hypothetical 44-point set on 212 sites must have 6 to 19 points in each residue class modulo three. For 65 points on 365 sites, the range is 3 to 31. The [four papers and replay files](lab/three_questions/README.md) also give a matching criterion for slow variation and a prime-density test for excess counting. The interval restrictions are computer-assisted. All three questions remain open.
+
 - **SP-46 and SP-35 · 17 December 2026 · gap.** Added [paired prefixes](lab/paired_prefix/README.md) and [translated gaps](lab/translated_gaps/README.md), study versions 1.0.0. The discrete estimates and the conditional strict prefix theorem are proof-checked. The logarithmic-density and growing-threshold conclusions are derived in the papers.
 
 - **Affine planes · 17 December 2026 · proof-checked.** [The incidence proof](lab/heisenberg_h5/plane_bound/README.md) excludes twelve selected points under the plane incidence hypotheses. The independent coordinate check covers all 155 planes. This explains why complete four-point line exclusions imply the eleven-point plane constraint.

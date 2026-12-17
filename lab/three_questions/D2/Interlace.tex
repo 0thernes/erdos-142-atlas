@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Alexander Stephen Donahue},pdftitle={An antipodal matching criterion for slow variation}}\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\bD}{\beta(D)}
+\newcommand{\bt}{\beta(2D)}
+\title{An antipodal matching criterion for slow variation\\of bounded-difference progression densities}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{17 December 2026 \quad Working note}
+\begin{document}
+\maketitle
+\begin{abstract}
+At an odd period $q>4D$, a loss on doubling the cutoff forces
+many disjoint progressions with steps near half the period inside
+every nearly optimal word at the original cutoff. We bound the loss
+in both directions using a matching number. The period can be any
+prescribed odd sequence with $q/D\to\infty$. This gives an equivalent
+finite combinatorial question. Slow variation itself remains unresolved.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D10, 05C65.
+
+\section{Introduction and preliminaries}
+Fix $k\ge3$ and integer $D\ge1$. Let $a_D(n)$ be the largest size of a
+subset of $[0,n)\cap\ZZ$ containing no $k$-term progression with step
+in $[1,D]$. Restriction to successive intervals makes $a_D$ subadditive,
+so $\bD=\lim_{n\to\infty}a_D(n)/n=\inf_{n\ge1}a_D(n)/n$.
+Multiples of $D+1$ give positivity. Question D2 in the bounded-difference
+study \cite{cutoffs} asks if $\beta(\lfloor cD\rfloor)/\bD\to1$
+for every fixed $c>0$, with $D$ tending to infinity through integers.
+
+For odd $q>4D$ call $A\subseteq\ZZ/q\ZZ$ admissible at $D$ when its
+periodic extension avoids those progressions. Write $M_D$ for its maximum
+size at this period. For admissible $A$ form a hypergraph on $A$ whose
+edges are the supports of progressions contained in $A$ with steps
+\[
+ H=\{(q-d)/2 : 1\le d\le 2D,\ d\text{ odd}\}
+   =\{(q+1)/2-D,\ldots,(q-1)/2\}.
+\]
+Read progressions modulo $q$, allowing repeated visits to a vertex.
+Let $\nu(A)$ be the maximum number of pairwise disjoint edges and set
+\[
+ R=\min_A \big(M_D-|A|+\nu(A)\big),\qquad
+ G=M_D-M_{2D}.
+\]
+The minimum runs over all sets admissible at $D$.
+
+\section{The matching criterion}
+\begin{theorem}\label{thm}
+For every such period and cutoff,
+\[
+ R\le G\le kR,\qquad
+ \frac{R}{q}-\frac{2D}{q}\bt
+ \ \le\ \bD-\bt\ \le\
+ \frac{kR}{q}+\frac{D}{q}\bD .
+\]
+\end{theorem}
+\begin{proof}
+Multiplication by two is a permutation. A progression of even step
+$2s\le2D$ in $2A$ pulls back to a progression of step $s$.
+An odd step $d$ pulls back to $(q+d)/2$, the negative of $(q-d)/2$
+modulo $q$. Reversing its order gives precisely an edge of the
+hypergraph. Thus $2A$ is admissible at $2D$ exactly when $A$ is
+admissible at $D$ and has no edges. Pulling back an optimizer at
+$2D$ proves $R\le G$. Conversely, the union of a maximum matching
+meets every edge and costs at most $k\nu(A)$ vertices. Delete it
+and double the surviving set. This gives $M_{2D}\ge |A|-k\nu(A)$
+for each $A$, proving the other inequality.
+
+For $s=D,2D$, periodic repetition and padding give
+\[
+ (q-s)\beta(s)\le a_s(q-s)\le M_s\le q\beta(s).
+\]
+Indeed, append $s$ zeros to an optimal word of length $q-s$ and
+repeat. No allowed step can jump the gap between copies. Restricting
+any periodic word to a whole number of periods gives the upper bound.
+Subtract the two estimates and use the comparison with $R$.
+\end{proof}
+
+\begin{corollary}\label{crit}
+Fix any odd sequence $q=q(D)>4D$ with $q/D\to\infty$.
+D2 is equivalent to the existence, for all sufficiently large $D$, of
+sets $A_D$ admissible at $D$ satisfying
+\[
+ |A_D|/M_D\to1,\qquad \nu(A_D)/M_D\to0 .
+\]
+If $\bt\le(1-\varepsilon)\bD$ and $D/q\le\varepsilon/2$, every
+admissible $A$ with $|A|\ge(1-\varepsilon/(4k))M_D$ contains
+at least $\varepsilon M_D/(4k)$ pairwise disjoint edges.
+\end{corollary}
+\begin{proof}
+By padding, $M_D/(q\bD)\to1$. Divide Theorem~\ref{thm} by $\bD$
+and use $\bt\le\bD$. The ratio at doubling tends to one exactly when
+$R/M_D\to0$. Both summands in the minimum are nonnegative, proving
+the assertion for doubling. Iteration and monotonicity give every
+$c\ge1$ by choosing $2^j\ge c$. For $0<c<1$ put $n=\lfloor cD\rfloor$
+and choose $2^jc>1$. Eventually $n\le D\le2^jn$, and
+$1\le\beta(n)/\bD\le\beta(n)/\beta(2^jn)\to1$.
+Under the stated loss the upper bound gives $kR\ge\varepsilon q\bD/2$.
+Subtract the allowed shortfall from $R$ to obtain the matching bound.
+\end{proof}
+The existence quantifier matters. An optimizer with many edges
+does not rule out a slightly smaller set with few edges.
+
+\section{Lean verification and disclosure}
+The accompanying Lean file \texttt{Interlace.lean} checks the parity
+decomposition on nonnegative integers. For $q=2m+1$ it tests
+$2A\cup(2A+q)$ using the two alternating tracks of every odd-step
+progression. It also checks the reverse implication for decimation
+of a periodic word. For a periodic $A$ the lift agrees with the
+cyclic doubling above after the initial $q$ sites. The module \texttt{Cyclic.lean} proves the equivalence of progression avoidance on $W$ at $2D$ with avoidance on $W(2\cdot)$ at $D$ and absence of steps $(q+d)/2$ for the odd $d$ above, assuming odd period $q$. The file \texttt{Matching.lean} checks the finite deletion lemma and both matching inequalities assuming the defining extremal properties for a hereditary base family and a rank-$k$ hypergraph. The cyclic specialization,
+existence of the extrema, padding estimates and limits are written arguments.
+OpenAI Codex agents developed the argument, wrote the code and drafted
+this note. No claim of priority or independent review is made.
+\begin{thebibliography}{1}
+\bibitem{cutoffs} A. S. Donahue, \emph{Exceptional cutoffs for progression-free sets},
+study 25, working materials, 11 December 2026.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/5ef928d03102b32ad7afb5081fbebd8106317ca0/lab/exceptional_cutoffs}{Repository and definitions}.
+\end{thebibliography}
+\end{document}

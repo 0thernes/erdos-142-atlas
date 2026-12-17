@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\rk}{r_3}
+\title{Restrictions modulo three for a possible\\65-point progression-free set on 365 sites}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the three residue classes of a hypothetical 65-point set in
+$\{1,\ldots,365\}$ avoiding every nonconstant three-term arithmetic
+progression. We reduce the case of a full 32-point residue class to
+two searches with a fixed first class. The input from prior work is
+the exact interval rank table through 122 and the uniqueness of the
+32-point optimum on 122 sites. The searches show
+that 64 is sharp for sets with a full row. A hypothetical 65-point set
+must have between 3 and 31 points in each class.
+The unrestricted existence problem remains unsettled by this argument.
+\end{abstract}
+\noindent\textbf{MSC 2020.} Primary 11B25. Secondary 05D10, 68W30.
+\par\noindent\textbf{Keywords.} Arithmetic progressions, finite enumeration, residue classes.
+\section{Why a full row matters}
+Use zero-based sites $I_n=\{0,\ldots,n-1\}$, which amounts to a translation
+by $-1$. Call a set free if it contains no $x<y<z$ with $x+z=2y$.
+Write $\rk(n)$ for the maximum size of a free subset of $I_n$ and set
+\[
+ S_d=\left\{\sum_{j=0}^{d-1}\epsilon_j3^j:
+     \epsilon_j\in\{0,1\}\right\}.
+\]
+The set $S_6$ gives $\rk(365)\ge64$. Indeed, addition of two members
+and doubling a member entail no ternary carries. Equality digit by digit
+in $x+z=2y$ forces $x=y=z$. The question whether a 65th point can be
+achieved with unrestricted rearrangement is the next case of the
+Szekeres problem discussed in \cite{d}. It is a finite question, separate
+from any fixed-length asymptotic.
+For $A\subseteq I_{365}$ put
+\[
+ A_r=\{i\in I_{n_r}:3i+r\in A\},
+ \qquad (n_0,n_1,n_2)=(122,122,121).
+\]
+Each $A_r$ is free whenever $A$ is free. Tables~1--3 of \cite{d} give
+$\rk(121)=31$, $\rk(122)=32$, and $S_5$ as the unique 32-point free
+set on $I_{122}$. Thus $S_6$ achieves its size with just two classes.
+A 65-point set must use all three.
+\begin{theorem}[Computer-assisted]
+Among free subsets of $I_{365}$ with 32 points in one residue class
+modulo three, the maximum size is exactly 64. In particular, every
+free set of size 65, if one exists, satisfies
+\[
+               3\le |A_r|\le31\qquad(r=0,1,2).
+\]
+\end{theorem}
+
+\begin{lemma}
+If $A$ is free, $|A|=65$ and some class has 32 elements, then up to
+reflection $A_0=S_5$. Of the two other classes, the smaller has size
+between 1 and 16 and the larger has size between 17 and 32.
+\end{lemma}
+\begin{proof}
+The short class is excluded by $\rk(121)$. The map $x\mapsto364-x$
+interchanges classes 0 and 1 and preserves class 2. Reflection preserves
+all midpoint equalities, so uniqueness applies to class 0 after this
+normalization. The other counts sum to 33 and neither can exceed 32.
+\end{proof}
+
+\section{The residual search}
+Modulo three a progression lies either in one class or in three different
+classes. Fix class 0 as above. Let $b$ be the residue of the smaller
+remaining class, $c=3-b$, $B=A_b$ and $C=A_c$. Both $b=1$ and $b=2$
+must be examined. For each possible $y\in I_{n_b}$ compute
+\[
+ D_y=\{z\in I_{n_c}:\text{ for some }t\in S_5,\;
+          3t,\,3y+b,\,3z+c \text{ form a progression in some order}\}.
+\]
+An exact test tries all three choices of midpoint. For fixed $B$ the only
+conditions on $C$ are freeness and containment in
+$Q(B)=I_{n_c}\setminus\bigcup_{y\in B}D_y$.
+This accounts for arbitrary replacements of points outside the full
+class, with no lower bound on overlap with the other half of $S_6$.
+
+\subsection*{Upper bounds for arbitrary pools}
+For a mask $E$ on 20 consecutive sites, define $f(E)$ as the largest
+size of a free subset. If the pool is free, this is its cardinality.
+Otherwise pick a progression $e$ in $E$. Every free subset avoids at
+least one point of $e$, giving the exact recurrence
+\[
+ f(E)=\max_{t\in e} f(E\setminus\{t\}).
+\]
+The program fills this table in increasing mask order. For a general
+pool $P$, let $U(P)$ be the minimum of its cardinality and the following
+bounds. Starting at the smallest remaining site, cut off pieces of width
+20. After any number of pieces use the sum of their exact ranks plus
+$\rk(\max R-\min R+1)$ for the unprocessed remainder $R$, counting
+the empty remainder as zero. Every bound holds by restriction to the
+pieces. The implementation may stop as soon as further cuts cannot
+improve the current minimum. Even if a bound varies nonmonotonically
+under deletion, it still bounds the size of every free subset of the
+current pool.
+
+\subsection*{Exhaustion argument}
+Enumerate the smaller row in increasing order. After a prefix of size $i$,
+let $P$ be its remaining candidate pool and $Q$ the compatible larger-row
+pool. When the next selected index in an ordered row is $x$, discard
+every index at most $x$ and each $2x-t$ with $t$ a previously selected
+index of that row. This removes exactly those later points that would
+complete a progression with the new point and an earlier one. In row $B$
+also replace $Q$ by $Q\setminus D_x$.
+\begin{enumerate}
+\item If $U(Q)<17$, return. When $i>0$ and $U(Q)\ge33-i$, test $Q$
+for a free subset of size $33-i$ by the same ordered enumeration,
+pruning a branch when its pool bound is too small. This covers every
+solution in which the current prefix is the whole smaller row.
+\item No longer prefix is needed when $i=16$. Otherwise a continuation
+needs $i+U(P)+U(Q)\ge33$. Discard $y$ from $P$ whenever a bound on
+$Q\setminus D_y$ is below 17, and check the sum bound again.
+\item Branch on each remaining possible next $y$ in order, stopping if
+$i+|P|+U(Q)<33$ for the unprocessed part of the pool.
+\end{enumerate}
+Every possible completion either terminates at step 1 or has a unique
+next $y$ surviving these tests. Induction on the remaining prefix
+length therefore proves coverage. The larger-row recursion is exhaustive
+by the same argument, stopping at the requested size. A reflected
+128-bit word stores chosen indices $t$ at positions $127-t$. Shifting it
+by $2x-127$ (right for negative shifts) produces the future exclusions
+$2x-t$ in range. All shifts have magnitude at most 127.
+
+\section{Computational result}
+The program \texttt{row.cpp} produced the following completed counts.
+The first column is the residue of the smaller row. Outer calls count
+prefix visits, including calls rejected by bounds. Tests count separate
+larger-row searches and inner calls count all visits within those searches.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$b$ & Outer calls & Tests & Inner calls \\
+\midrule
+1 & 302,144,170 & 203,514 & 1,395,112,602 \\
+2 & 338,272,667 & 258,741 & 2,338,850,877 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither case gave a completion. The separate program
+\texttt{rankproof.cpp} reproduced the input interval ranks. It starts
+with the same deletion recurrence at width 21. To test an increase at
+$n>21$, both endpoints must belong to a set of size $\rk(n-1)+1$,
+since either omission would give that size on $n-1$ sites.
+It chooses the remaining points in order, also forbidding the midpoint
+of each selected point and the fixed right endpoint when integral.
+The pool bounds use only ranks for shorter intervals. Finally, an
+unrestricted enumeration on $I_{122}$ at size 32 visited
+$47{,}500{,}019$ nodes and returned $S_5$ alone.
+\begin{proof}[Proof of the theorem]
+For size 65 the lemma reduces a full class to precisely the two exhausted
+cases. Any larger free set with such a class would contain a 65-point
+subset retaining it. The set $S_6$ attains 64 with counts $(32,32,0)$.
+For any hypothetical 65-point set each count is thus at most 31 and
+the sum of the other two is at most 62, proving the lower bound of 3.
+\end{proof}
+
+\section{Verification boundary}
+The companion file \texttt{TernarySplit.lean} checks the row count identity,
+inheritance of freeness, the three mixed midpoint tests, reflection,
+and the conditional deduction of the count bounds. The theorem
+\texttt{lowerWitness} verifies the 64-point example and all three counts
+without an external hypothesis. The theorem \texttt{profile} takes the two interval bounds and exclusion of the two
+ordered residual cases as explicit hypotheses. Uniqueness enters the
+justification of that exclusion on paper. Lean does not verify the
+C++ enumeration or the interval tables. The kit's \texttt{README.md}
+gives the replay procedure. This work makes no priority claim.
+
+\paragraph{Disclosure.}
+OpenAI Codex agents assisted in the mathematical analysis, programming,
+Lean formalization, verification and preparation of this manuscript.
+This is a research note without peer review.
+
+\begin{thebibliography}{1}
+\bibitem{d}
+J.~Dybizbański, \emph{Sequences containing no 3-term arithmetic progressions},
+Electronic Journal of Combinatorics \textbf{19}(2) (2012), P15,
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i2p15/pdf/}{Tables 1--3 and Section 4}.
+\end{thebibliography}
+\end{document}

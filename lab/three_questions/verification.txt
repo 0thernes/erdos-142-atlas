@@ -1,0 +1,32 @@
+Three questions on progression-free sets | Study 1.0.0
+Lean 4.35.0, -DwarningAsError=true, Std only.
+
+D2/Cyclic.lean
+'Cyclic.criterion' depends on axioms: [propext, Quot.sound]
+
+D2/Interlace.lean
+'Interlace.characterize' depends on axioms: [propext, Quot.sound]
+'Interlace.reverse_interlace' depends on axioms: [propext, Quot.sound]
+
+D2/Matching.lean
+'Antipodes.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antipodes.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E1/PrimeBudget.lean
+'PrimeBudget.smooth_budget' depends on axioms: [propext, Quot.sound]
+
+Sites212/Examples.lean
+'Examples212.fullRow42' depends on axioms: [propext, Quot.sound]
+'Examples212.ergezer43' depends on axioms: [propext, Quot.sound]
+
+Sites212/Residues.lean
+'Residue212.free_iff' depends on axioms: [propext, Quot.sound]
+'Residue212.append_iff' depends on axioms: [propext, Quot.sound]
+'Residue212.forbidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue212.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residue212.cap43' depends on axioms: [propext, Quot.sound]
+'Residue212.profile44' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sites365/TernarySplit.lean
+'TernarySplit.lowerWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernarySplit.profile' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+Small decisions checked 282 positive 93
+42-point control and two 21-row exclusions passed
+Second census 71 21 4
+Second census 71 20 3122
+Second census 70 20 1046
+Checked 34 shards and 4168 cores.
+Remaining sorted profiles 21

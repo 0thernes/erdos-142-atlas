@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\title{A prime threshold for excess entropy\\in progression-free sets}
+\author{Alexander Stephen Donahue\\\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a positive upper-limit gap under a fixed degree cap, a positive
+fraction of primes below $c\log n$ must show increased extremal density,
+for every fixed $c>1$. We give a tail bound, a weighted mean bound and a
+criterion involving only one shorter interval at each length.
+These necessary conditions leave all-length sharp counting open.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D10, 05C65.
+
+\section{Introduction and definitions}
+Fix $k\ge3$ and an integer $D\ge1$. For $U\subseteq [n]$ use the
+hypergraph of all nonconstant $k$-term arithmetic progressions in $U$.
+Let $H(U)$ be the base-two logarithm of its independent-set count.
+Put $R(n)=r_k(n)$, the largest independent-set size on $[n]$, and
+let $H_D(n)$ maximize $H(U)$ over hosts of maximum degree at most $D$.
+Write $C=\limsup_n H_D(n)/R(n)$. This lies in $[1,D+1]$ by using
+an extremal independent host for the lower bound and greedy coloring
+with $D+1$ colors for the upper bound. All other logarithms are natural.
+Define
+\[
+ b=-\log_2(1-2^{-kD}),\quad
+ \kappa=-\log_2(1-2^{-k}),\quad
+ a=\frac{b(C-1)}{C(1-\kappa)},\quad
+ F_n(p)=\frac{pR(\ceil{n/p})}{R(n)}.
+\]
+Residue classes give $F_n(p)\ge1$.
+
+\begin{theorem}
+Assume $C>1$ and take \emph{any} sequence $n\to\infty$ with
+$H_D(n)/R(n)\to C$. For $x=c\log n$ with fixed $c>1$, and
+$0<t<1-1/c$, one has
+\[
+ \liminf \frac{\#\{p\le x\text{ prime}: F_n(p)>1+at\}}{\pi(x)}
+ \ \ge\ 1-\frac1{c(1-t)} .
+\]
+Moreover, writing $\theta(x)=\sum_{p\le x}\log p$ over primes,
+\[
+ \liminf \frac{\sum_{p\le x} F_n(p)\log p}{\theta(x)}
+ \ \ge\ 1+a(1-1/c).
+\]
+\end{theorem}
+
+\section{Proof}
+Choose a maximizing host $U$ with $m$ edges and $v$ vertices.
+We use $H(U)\le v-\kappa\tau$ for the minimum vertex cover size
+$\tau$, as in Yang's cover bound \cite{yang,atlas}.
+For completeness, expose a uniformly random subset one fresh edge
+at a time. On each still uncovered edge reveal bits until the first
+zero or until every bit is one. In the latter case reject. Otherwise
+discard edges containing the zero and continue. Previously exposed
+bits on any surviving edge are ones, so the conditional chance to
+continue is at most $1-2^{-k}$. Acceptance requires at least
+$\tau$ successful rounds. Since $v-\tau\le R(n)$ and $\tau\le m$,
+\[
+ m\ge\frac{H_D(n)-R(n)}{1-\kappa}.
+\]
+
+For a prime $p$, let $m_p$ count edges whose difference $d_e$ is
+divisible by $p$. Keep just these edges, giving a product over
+residue classes. Each compressed class has maximum degree at most $D$.
+Restoring crossing edges costs at least $b$ bits apiece by the
+partition argument in \cite{atlas}. Indeed, before adding an edge
+$e$, choose one point outside $e$ in each preceding edge meeting
+$e$. Clear those points and set every bit on $e$ to one.
+This produces a previously independent set forbidden by $e$,
+with at most $2^{k+k(D-1)}$ preimages. Thus
+\[
+ H_D(n)+b(m-m_p)\le pH_D(\ceil{n/p}).
+\]
+Uniformly in $p\le x$, the smaller intervals tend to infinity, so
+their ratios are at most $C+o(1)$. It follows that
+\[
+ F_n(p)\ge 1+a(1-m_p/m)-o(1).
+\]
+By unique factorization the entire divisibility budget satisfies
+\[
+ \sum_{p\le x}m_p\log p
+ =\sum_e\sum_{\substack{p\le x\\p\mid d_e}}\log p
+ \le \sum_e\log d_e\le m\log n.
+\]
+Averaging proves the second assertion by the prime number theorem.
+Each prime with $F_n(p)\le1+at$ costs at least
+$(1-t-o(1))m\log p$ of this budget. Their total weight is
+at most $(1+o(1))\log n/(1-t)$. Primes below $x/\log x$ are
+$o(\pi(x))$ in number, and all remaining weights are
+$(1+o(1))\log x$. This proves the first assertion. \qed
+
+\section{A test at a single length}
+Take a positive integer $j$ such that $2^{-j}<a/2$ and fix any
+$c>2(1+3^j)$. Set $x=c\log n$, $M=\ceil{n/x}$. Under the
+hypotheses of the theorem,
+\[
+ \liminf\frac{xR(M)}{R(n)}
+ \ \ge\ \frac{1+a/2}{1+2^{-j}}>1 .
+\]
+Indeed, choose $2/c<\eta<1/(1+3^j)$. By the theorem with $t=1/2$
+and the prime number theorem, for all sufficiently large lengths of
+the sequence there is a prime $p\in[(1-\eta)x,x]$ with
+$F_n(p)>1+a/2$. The difference $h=\ceil{n/p}-M$ satisfies
+$0\le h\le M\eta/(1-\eta)+1$, so $3^j h\le M$ eventually.
+To see that $R(3s)\ge 2R(s)$, use zero-based intervals and replace each
+chosen integer $u$ by $3u$ and $3u+1$. A progression in this
+union must have step divisible by three, since otherwise its first
+three residues exhaust all classes. It would project to a forbidden
+progression. Taking $R(0)=0$, we get
+\[
+ R(M+h)\le R(M)+R(h)\le(1+2^{-j})R(M).
+\]
+Together with $p\le x$ this proves the claim. In particular,
+a sequence attaining $C>1$ cannot have asymptotically equal densities
+at the two lengths $M$ and $n$ for even one such fixed $c$.
+
+\section{Scope and check}
+The earlier fixed-modulus test \cite{atlas} forces divisibility by
+each fixed prime under a smoothness assumption. Here the product
+of admissible primes is bounded explicitly on a moving scale.
+In particular if, for every fixed degree cap with $C>1$, there is
+a sequence attaining $C$ on which $F_n(p)=1+o(1)$ uniformly outside
+$o(\pi(c\log n))$ primes up to $c\log n$ for some $c>1$, then no
+such cap exists. The bounded-degree reduction attributed to Yang
+in \cite{atlas} would then give all-length sharpness. We have no
+proof of this regularity. The fixed cap and the hypothesis of
+attaining the upper limit are essential to the argument as given.
+
+The companion Lean file \texttt{PrimeBudget.lean} proves the
+finite double count for arbitrary Boolean incidence tables:
+if each chosen column has at least $B$ marks and each row carries
+weight at most $L$, then $B$ times total column weight is at most
+$L$ times the number of rows. For real weights apply this to
+$\lfloor M\log p\rfloor$ and $L=\lfloor M\log n\rfloor$, divide
+by $M$ and pass to the limit for each fixed table.
+The arithmetic, entropy and asymptotic arguments are on paper.
+This working note was derived and drafted with OpenAI Codex.
+Independent review and historical priority remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{atlas} A. S. Donahue, \emph{Overlapping progressions and the
+all-length counting question}, Atlas working study,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/db1d1de4/lab/entropy_e1}{revision db1d1de4},
+section on partitions.
+\bibitem{yang} T. Yang,
+\href{https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf}{manuscript on counting sets without arithmetic progressions},
+Lemma 5.1 and Proposition 5.3 as cited by \cite{atlas}.
+\end{thebibliography}
+\end{document}
