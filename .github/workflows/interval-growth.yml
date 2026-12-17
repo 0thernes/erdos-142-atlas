@@ -8,6 +8,8 @@ on:
       - 'lab/five_thirds/**'
       - 'lab/interval_growth/**'
       - 'lab/growth_bridge/**'
+      - 'lab/prime_block_doubling/**'
+      - 'lab/uniform_variation/UniformVariation.lean'
       - 'scripts/check_sp34.py'
       - '.github/workflows/interval-growth.yml'
   workflow_dispatch:
@@ -32,3 +34,5 @@ jobs:
         run: python3 -B scripts/check_sp34.py
       - name: Verify all nine comparisons on a common extremal function
         run: python3 -B lab/growth_bridge/replay.py
+      - name: Replay separated prime blocks and test small intervals
+        run: python3 -B lab/prime_block_doubling/check_prime_blocks.py
