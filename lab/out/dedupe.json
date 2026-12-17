@@ -29788,7 +29788,7 @@
       "seat": "GLM",
       "zone": "Everything",
       "cls": "gap",
-      "statement": "Any 65-site 3-free subset of [365] has overlap at most 51 with the ternary seed. The C++ search reached twelve deletions. A second implementation agrees at nine and ten.",
+      "statement": "Any 65-site 3-free subset of [365] has overlap at most 50 with the ternary seed. The C++ and Rust searches agree through thirteen deletions.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "computer-assisted",
@@ -29812,7 +29812,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "object",
-      "fingerprint_hash": "afa691f6bc82f6670319f3ed3c388c16dc508fa8b5bf2f7f77f2505262baa6d4",
+      "fingerprint_hash": "b60f80715cd56cd33fd2e76a16e7857769da07e06377fba874238523f77f1463",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

@@ -3009,7 +3009,8 @@ add("P11F2", "blindspot", "Formalization", "The digit exclusion holds for five t
 add("P11F3", "concern", "Everything", "The P11 staircase fits constructed losses much better than finite extremal losses. Neither decides O-C1.", "lab/p11_staircase/fits.csv; lab/p11_staircase/finite.csv", "Seek asymptotic comparisons independent of the construction.", "open", "computer-assisted")
 
 add('A18PAIR', 'gap', 'Everything', 'Any 44-site 3-free subset of [212] has at most 19 unordered pairs at any fixed sum. Both parities and all placements were searched.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search the residual case with at most 19 pairs at every sum.', 'open', 'computer-assisted')
-add('A18D12', 'gap', 'Everything', 'Any 65-site 3-free subset of [365] has overlap at most 51 with the ternary seed. The C++ search reached twelve deletions. A second implementation agrees at nine and ten.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search candidates omitting at least thirteen seed sites.', 'open', 'computer-assisted')
+# Keep the original register identifier as the exclusion improves.
+add('A18D12', 'gap', 'Everything', 'Any 65-site 3-free subset of [365] has overlap at most 50 with the ternary seed. The C++ and Rust searches agree through thirteen deletions.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search candidates omitting at least fourteen seed sites and adding at least fifteen others.', 'open', 'computer-assisted')
 
 add("SA3A14L", "gap", "Anything",
     "Two exact enumerations give SA3(H3(N))/N ≥ 952/2475 on all intervals. This refutes the proposed interval limit 8/21. The 19-row equality is restricted to the stated moment class.",

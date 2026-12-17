@@ -862,7 +862,7 @@ side by side instead of one being merged away.
 | X32 | error | Nonsense | fixed | verified | FINDINGS.tsv | correct |
 | A16F1 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Preserve the signed upper and nonnegative lower conventions when comparing other models. |
 | A16F2 | gap | Formalization | open | computer-assisted | FINDINGS.tsv | Discharge the accepts hypotheses of Angle16.replay23 and Angle16.replay29 by closed Lean kernel proofs. |
-| A18D12 | gap | Everything | open | computer-assisted | FINDINGS.tsv | Search candidates omitting at least thirteen seed sites. |
+| A18D12 | gap | Everything | open | computer-assisted | FINDINGS.tsv | Search candidates omitting at least fourteen seed sites and adding at least fifteen others. |
 | A18PAIR | gap | Everything | open | computer-assisted | FINDINGS.tsv | Search the residual case with at most 19 pairs at every sum. |
 | AAR11 | gap | Uncanny Valley | fixed | computer-assisted | FINDINGS.tsv | retain each result's finite validity range |
 | AC422L | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Encode or independently check the external graph-certificate hypothesis in Lean. |
