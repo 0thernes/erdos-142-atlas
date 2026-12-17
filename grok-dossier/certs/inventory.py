@@ -188,11 +188,11 @@ def rows() -> list[dict[str, str]]:
     })
     out.append({
         "id": "CUTOFF27_P54",
-        "claim": "period-54 cutoff-27 optimum is 18 (weight 19 excluded)",
-        "kind": "computer-assisted",
-        "label": "computer-assisted",
-        "evidence": "lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; lean/Cutoff27Period54.lean",
-        "note": "Grok independently re-ran verify_period54.py on 1 December 2026 (US Pacific); it exited 0 and reported period-54 optimum 18, weight 19 excluded in 88452 pairs of coset supports, and legal coset counts by weight {5: 2754, 6: 1836, 7: 324, 8: 0}. This is a periodic/cutoff statement, not an unrestricted r_4 bound. The Lean file is another lane's; it was not recompiled in this pass.",
+        "claim": "Period 54 has maximum 22 at cutoff 26, 18 at cutoffs 27 through 53 and zero thereafter.",
+        "kind": "lean-kernel",
+        "label": "proof-checked",
+        "evidence": "lab/cutoff27-period54/kernel/Cycle54Boundary.lean; lab/cutoff27-period54/kernel/replay.py; lab/cutoff27-period54/verify_period54.py",
+        "note": "The December 1 enumeration excluded 19 sites in 88,452 pairs. The December 17 theorem Cycle54.boundaries combines the 27-cycle parity bound, the affine pullback and five checked RUP traces. The interval problem remains open.",
     })
     out.append({
         "id": "LRAT_NEON",

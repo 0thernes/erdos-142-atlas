@@ -158,7 +158,7 @@ side by side instead of one being merged away.
 | B035 | exact asymptotic |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: classical |
 | CD22B2 | exact classification |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Order64OrbitTables.lean; lean/Order64Exponent4Classification.lean; lean/VerifyV022Axioms.lean; lab/v022_frontier_chain/six_kernel_audit_report.json; papers/journal/paper2b-finite-group-ap4/; arXiv:2611.14464v1; priority: unverified |
 | AST427PER | exact in restricted family |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; arXiv:0907.2831; priority: unverified |
-| CDX54EX | exact in restricted family |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; priority: unverified |
+| CDX54EX | exact in restricted family |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/cutoff27-period54/kernel/Cycle54Boundary.lean: Cycle54.boundaries; lab/cutoff27-period54/kernel/Cycle54.pdf; priority: unverified |
 | ASA1B | exact relaxation |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: seats/astra-full-sa.md; lab/astra_sa_blocks/certificates.json |
 | APS2B | exact separation threshold |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_psd_onset/README.md |
 | NW12B2 | exact-dichotomy |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Z4RankObstruction.lean: no_skew_tournament_ge_4, z4Pow_upper, z4Pow_strict_drop_ge_4, upper_Z4Pow4_135, z4Pow_sharp_dichotomy; lab/tsotchke_quantum_bridges/moonlab_qgt_qrng_receipt.txt; NW12B1; doi:10.1007/s10623-020-00769-0; priority: unverified |
@@ -374,7 +374,7 @@ side by side instead of one being merged away.
 | BETA3_3_13 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | BETA3_8_27 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | BETA6_7_11 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
-| CUTOFF27_P54 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
+| CUTOFF27_P54 |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | replay Cycle54.boundaries with lab/cutoff27-period54/kernel/replay.py and verify the five RUP traces. |
 | CYC_K4_D22 |  |  | verified | verified | grok-dossier/certs/inventory.tsv | keep as a standing certificate; re-verify it on every release and cite it from the bound it supports |
 | H5_CAP42 |  |  | computer-assisted | computer-assisted | grok-dossier/certs/inventory.tsv | keep as a computer-assisted certificate; re-verify it and record the exact claim it supports |
 | LASSERRE3_AND_SPECTRAL_SOS |  |  | proof-checked | proof-checked | grok-dossier/certs/inventory.tsv | review it: decide whether it becomes a standing certificate or is retired, and record the decision |
@@ -925,7 +925,7 @@ side by side instead of one being merged away.
 | AST422R | gap | Meta | fixed | computer-assisted | FINDINGS.tsv | A kernel evaluation of the complete external blob, or a refinement proof for the binary reader, remains open. |
 | AST422X | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Determine the density at cutoff 23. Worldwide priority: unverified. |
 | AST423P | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Determine beta_4(27). Worldwide priority: unverified. |
-| AST427W | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Determine the unrestricted density at cutoff 27 or improve either endpoint. |
+| AST427W | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Use the all-length upper certificate in lab/cutoff27-34 for the matching density of 2/5. |
 | ASTDIMACS | gap | Meta | accepted | proof-checked | FINDINGS.tsv | Prove that a general DIMACS serializer emits precisely these clauses. The target-44 decision for 212 is open. |
 | ASTINTERVAL | gap | N-flow | fixed | proof-checked | FINDINGS.tsv | Use the interval laws when transporting a finite estimate between lengths or progression sizes. |
 | ASTPIN | gap | Meta | fixed | verified | FINDINGS.tsv | Verify each edition against its pinned source and run strict-current checks for the live release. |
@@ -987,7 +987,7 @@ side by side instead of one being merged away.
 | CD27F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Extend Rook-Duality exact LP closures to non-symmetric prime moduli k = 11, 13 and higher rounds r ≥ 5. |
 | CD27F3 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Refactor RookFolnerSA.insertTerm into a balanced tree so checkCert proofs also pass nanoda_bin within Win32 1 MB stack, and lift SA_2(H_16) and SA_5(H_3) ≤ 426,956/1,221,073 into Lean. |
 | CD27F4 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | Attack N = 33 BF with distributed transposition tables or extract a compressed formal winning strategy tree for N = 34. |
-| CDX54 | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | The native search and an independent coset enumeration give the exact period-54 maximum of 18 (CDX54EX). The unrestricted density at cutoff 27 remains open. |
+| CDX54 | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Replay Cycle54.boundaries for the exact period-54 maxima (CDX54EX). The separate cutoff-27 density over all periods is 2/5. |
 | CDXBLOCK | gap | D-flow | fixed | proof-checked | FINDINGS.tsv | Kernel evaluation of the numerical checkpoint closure remains open. |
 | CDXPL19 | gap | D-flow | fixed | computer-assisted | FINDINGS.tsv | Formalize the cutoff-19 interval certificate to discharge the remaining Lean hypothesis. Historical priority remains unverified. |
 | CDXS4E | gap | Opposite | fixed | proof-checked | FINDINGS.tsv | Apply the witness extension in comparisons between interval lengths. |
@@ -1377,7 +1377,7 @@ side by side instead of one being merged away.
 | ASA1 | problem | Opposite | accepted | computer-assisted | FINDINGS.tsv | the true integer optimum and higher relaxations remain distinct targets |
 | ASEAM1 | problem | Unknown | accepted | computer-assisted | FINDINGS.tsv | determine optimal connecting blocks when insertions are allowed |
 | ASPB1 | problem | Distorted | accepted | computer-assisted | FINDINGS.tsv | exact cutoff-27 optimum open |
-| AST427P | problem | D-flow | accepted | computer-assisted | FINDINGS.tsv | Search larger periods for a better lower bound or supply an all-period upper certificate. |
+| AST427P | problem | D-flow | accepted | computer-assisted | FINDINGS.tsv | Use the all-period bound in lab/cutoff27-34 to rule out any larger density at these cutoffs. |
 | ASTRATIO | problem | N-flow | accepted | derived | FINDINGS.tsv | The fixed-index full limit and identification of the index remain open. Worldwide priority: unverified. |
 | AX07 | problem | Uncanny Valley | open | computer-assisted | FINDINGS.tsv | compute SA_R2 for N=20..30; the limit and the 5-tier hierarchy are AX12 |
 | AX11 | problem | Weird | open | computer-assisted | FINDINGS.tsv | independent replay of the upper bounds through 84; tighten AG21B8 at 85 |
@@ -4776,10 +4776,10 @@ Colliding identifiers: **118**.
 
 | leading verb | rows |
 |---|---:|
-| keep | 998 |
+| keep | 997 |
 | close | 743 |
-| other | 408 |
-| replay | 398 |
+| other | 407 |
+| replay | 400 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 210 |
@@ -4788,7 +4788,7 @@ Colliding identifiers: **118**.
 | prove | 93 |
 | reduce | 74 |
 | merge | 73 |
-| determine | 54 |
+| determine | 53 |
 | locate | 46 |
 | decide | 39 |
 | add | 36 |
@@ -4797,15 +4797,15 @@ Colliding identifiers: **118**.
 | review | 24 |
 | record | 22 |
 | reconcile | 19 |
+| use | 19 |
 | retain | 18 |
 | re-derive | 17 |
-| use | 17 |
 | test | 15 |
 | state | 14 |
 | cite | 13 |
 | formalize | 13 |
 | run | 13 |
-| search | 13 |
+| search | 12 |
 | start | 11 |
 | wait | 10 |
 | quote | 9 |

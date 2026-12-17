@@ -148,8 +148,13 @@ def synthesis_html(root, file_url):
         'next open cutoff 35, period-55 lower witness 21/55). '
         + link("lab/cutoff27-34/README.md", "Exact 2/5 closure and replay") + ' · '
         + link("lab/cutoff27-period35/README.md", "Periodic witness and period-81 receipts")
-        + '. A separate proof splits a 54-site word into three 18-site residue classes (bound 21 in Lean; exact period-54 maximum 18). '
-        + link("lab/cutoff27-period54/README.md", "Period-54 Lean bound and SAT traces")
+        + '.</p><p><strong>Two jumps at period 54 (proof-checked).</strong> '
+        'Lean verifies that the maximum drops from 22 sites at cutoff 26 to 18 at cutoffs 27 through 53. '
+        'Step 27 rules out opposite pairs. From cutoff 54 onward, every occupied site would repeat four times. '
+        'The proof includes five SAT refutations with 8,231 checked clause additions. '
+        + link("lab/cutoff27-period54/kernel/Cycle54.pdf", "Six-page paper") + ' · '
+        + link("lab/cutoff27-period54/kernel/Cycle54Boundary.lean", "Lean theorem") + ' · '
+        + link("lab/cutoff27-period54/kernel/README.md", "Replay instructions")
         + '.</p><p><strong>Earlier results from Edition 12.0 · Live-CI Sharded Behrend Towers, Degree-6 Relaxation Values (muCap3 &#8805;3<sup>n</sup>/6 for FeasibleL3PlusF3; L<sub>3</sub><sup>SF</sup> upper 47/200+ for ShearFourierFeasible, n&#8805;4; linked only at n=4), Exact SA<sub>2</sub>(H<sub>3..17</sub>), PG(n,3), 5-Tier Cap-Set SA &amp; Odd-Abelian Monoidal L<sub>2</sub><sup>loc+</sup>.</strong> '
         'Both Behrend reducible towers (<code>TiltedReducibleTower.lean</code>, 11 shards; <code>MultiSpeciesReducibleTower.lean</code>, 23 shards, C&#8242; &lt; 2.15549 conditional on the unformalized transfer, unrefereed; LaVerdi&#8217;s unverified 2.152759 is better) now compile and pass <code>leanchecker</code> live inside GitHub Actions 16 GiB CI (<code>&lt; 2 GiB</code> per shard via zero-axiom <code>checkPairs_slice_join</code>), with independent numerical verification confirming 0.559472 achieves 99.9995% of the multi-species affine/convex ceiling (~0.559475). '
         'In Degree-6 SoS on ternary cap sets, 6-kernel zero-Mathlib <code>Lasserre3CapSetLinearBarrier.lean</code> (3<sup>n</sup>/6, n \u2265 22 EG gap), choice-free <code>Lasserre3CapSetUpper.lean</code> (47/200 + 99/(200\u00b73<sup>n-2</sup>)), and <code>Lasserre3CapSetF33Exact.lean</code> (exact \u2124<sub>3</sub><sup>3</sup> floor separation 9 \u2264 L<sub>3</sub><sup>SF</sup> \u2264 91/10 &lt; 10 &lt; 52/5 \u2264 L<sub>2</sub><sup>+</sup>; Paper 21) join <code>Lasserre3CapSetBarrier.lean</code> (\u03a9(N<sup>3/4</sup>) &gt; N<sup>2/3</sup>), <code>Lasserre3CapSetPG3.lean</code> (PG(n,3) 3<sup>n</sup>/7), <code>Lasserre2AbelianMonoidal.lean</code> (odd-abelian monoidal closure), and exact zero-float Q8 threshold N<sub>0</sub> = 50. '
