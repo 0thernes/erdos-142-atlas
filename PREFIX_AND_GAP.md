@@ -21,6 +21,12 @@ A **different construction** gives $4A(N)\ge r_3(N)$ for all $N$. Its liminf equ
 
 [Proof map and reproduction](lab/prefix_profiles/README.md) · [TeX source](lab/prefix_profiles/Prefixes.tex)
 
+### Two schedules and the quarter question
+
+**SP46F4 · gap · proof-checked.** Even two independently timed [pure-gap schedules](lab/uniform_prefix_k3_wall/README.md) have a low point. In every integer window $[N,4374N]$ with $N>0$, some $x$ has combined available length at most $41x/60$. Placing the schedules on two residue classes modulo three gives at most $41/180$ of the sites below $3x$ at that cut. Issue 8 compares counts with $r_3(3x)$, so it remains open. The [one-third guarantee for longer progressions](lab/uniform_prefix_k4/README.md) assumes $k\ge4$.
+
+[Paper](lab/two_schedules/TwoSchedules.pdf) · [Lean theorem](lab/two_schedules/TwoSchedules.lean) · [Reproduction](lab/two_schedules/README.md)
+
 ## SP-35 · Fix the progression length
 
 **Derived from published bounds.** Some fixed $k$ between 3 and 4096 has $r_{k+1}(N)-r_k(N)\to\infty$ through **all** sufficiently large lengths. The deduction leaves the index unidentified.
@@ -33,7 +39,7 @@ $$
 
 One large surplus at $L$ therefore persists at all later lengths starting at $2L-1$. Selection over a finite chain of indices supplies a recurring index.
 
-Lean verifies the transfer and selection and takes the [Kelley–Meka bound as presented by Bloom and Sisask](https://msp.org/ent/2023/2-1/ent-v2-n1-p02-p.pdf#page=4) and [O'Bryant's Corollary 1](https://arxiv.org/pdf/0811.3057#page=2) as hypotheses. [Dossier issue 1](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) tracks formalizing the triple upper bound. The [combined proof](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ef1c29d3021623e460018b6bc2edd91089fd79a6/lab/adjacent_agreement) now supplies the lower estimate in Lean from the parallel Rankin construction. The additive conclusion alone does not give a diverging ratio.
+Lean verifies the transfer and selection and takes the [Kelley–Meka bound as presented by Bloom and Sisask](https://msp.org/ent/2023/2-1/ent-v2-n1-p02-p.pdf#page=4) and [O'Bryant's Corollary 1](https://arxiv.org/pdf/0811.3057#page=2) as hypotheses. [Dossier issue 1](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) is closed. The [final Lean proof](https://github.com/0thernes/erdos-142-frontier-dossier/blob/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km/Complete.lean) discharges both analytic inputs. The [combined proof](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ef1c29d3021623e460018b6bc2edd91089fd79a6/lab/adjacent_agreement) now supplies the lower estimate in Lean from the parallel Rankin construction. The additive conclusion alone does not give a diverging ratio.
 
 [Proof map and reproduction](lab/adjacent_persistence/README.md) · [TeX source](lab/adjacent_persistence/Gaps.tex) · [Later supplement on the least future gap](https://github.com/0thernes/erdos-142-frontier-dossier/tree/4f970d437f958778b02d3eefa665bd441f723370/lab/profile_supplement)
 

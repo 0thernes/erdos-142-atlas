@@ -1232,6 +1232,7 @@ lab/triangle_criterion/Rectangle.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Triangle.lean	-	-	no	32	0	0	no	no
 lab/two_fibres/MatchingPair.lean	-	-	no	5	0	0	no	no
 lab/two_fibres/TwoFibres.lean	-	-	no	4	0	0	no	no
+lab/two_schedules/TwoSchedules.lean	-	-	no	10	0	0	no	no
 lab/two_sided_tower/Comparison.lean	-	-	yes	2	0	0	no	no
 lab/two_sided_tower/NormGrowth.lean	-	-	yes	5	0	0	no	no
 lab/two_state_audit/TwoState.lean	-	-	yes	4	0	0	no	no

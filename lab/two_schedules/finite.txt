@@ -1,0 +1,8 @@
+ratio 0 strict lower bound 26/15
+ratio 1 strict lower bound 195/112
+ratio 2 strict lower bound 1456/825
+ratio 3 strict lower bound 10725/5822
+ratio 4 strict lower bound 75686/35235
+ratio 5 strict lower bound 458055/73132
+windows tested 1000
+pointwise negative control at 27 passed

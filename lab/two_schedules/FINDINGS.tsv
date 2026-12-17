@@ -1,0 +1,2 @@
+id	class	zone	finding	evidence	next	status	label
+SP46F4	gap	Anything	Two independently timed pure-gap schedules have combined support length at most 41x/60 for some integer x in every window [N,4374N] with positive integer N.	lab/two_schedules/TwoSchedules.lean, TwoSchedules.window.	Compare block counts with r3(3x) at a common cut. Atlas issue 8 remains open.	accepted	proof-checked

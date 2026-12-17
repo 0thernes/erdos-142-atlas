@@ -1,0 +1,148 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\F}{F}
+\title[Two pure-gap schedules]{A finite obstruction for two independent\\ pure-gap schedules}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Research note, 17 December 2026. AI assistance was used for the argument,
+formalization, verification and exposition. No priority claim is made.}
+\subjclass[2020]{Primary 11B05, Secondary 11B25, 03B35}
+\keywords{Prefix density, block schedules, arithmetic progressions, Lean 4}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+Consider two block schedules in which the next block starts at least
+twice as far out as the previous endpoint, with length at most the gap
+just crossed. Write $F_j(x)$ for the available length in schedule $j$
+below $x$. For every positive integer $N$ some integer $x$ between $N$
+and $4374N$ satisfies $60(F_1(x)+F_2(x))\le41x$. The two schedules may
+vary independently. The proof takes seven successive cuts, alternating
+between schedules, and ends in a contradiction among linear inequalities.
+The conclusion concerns the lengths of the supporting intervals.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A block construction of a set without three-term progressions can place
+a new block sufficiently far from its predecessors to exclude crossings.
+One schedule then has low fill at the start of every block
+\cite{wall}. Could the second schedule compensate at all these points?
+A natural model puts the two schedules in different residue classes
+modulo three. An arithmetic triple supported on two such classes must
+be monochromatic, since three residues in arithmetic progression are
+either all equal or all distinct.
+
+We prove a finite obstruction that allows the block lengths and phases
+of both schedules to vary. Our statistic is deliberately geometric.
+In the residue model the combined fraction of available sites below
+$3x$ is at most $41/180<1/4$ at the selected cut. This says nothing
+by itself about the ratio to the maximum size $r_3(3x)$ of a set
+without three-term progressions. The prefix question of \cite{issue}
+and the asymptotic problem of \cite{erdos} remain open.
+
+\section{Preliminaries}
+A schedule consists of two sequences of natural numbers $M_i,G_i$
+indexed from zero, with $M_0>0$, satisfying
+\begin{equation}\label{conditions}
+2M_i\le G_i,\qquad G_i\le M_{i+1},\qquad M_{i+1}+M_i\le2G_i .
+\end{equation}
+The available blocks are $[G_i,M_{i+1})$. We count no initial seed.
+Write
+\[
+S_i=\sum_{j<i}(M_{j+1}-G_j),\qquad
+F(x)=\sum_{j\ge0}\max\{0,\min\{x,M_{j+1}\}-G_j\}.
+\]
+The blocks are disjoint, $M_i\ge i+1$, and $G_i$ strictly increases.
+Thus the first $x$ summands suffice for each $x\in\NN$. Empty blocks
+are permitted. For example, $M_i=3^i$ and $G_i=2\cdot3^i$ satisfy
+all three conditions.
+
+\begin{lemma}\label{cut}
+For every integer $x\ge0$ one has $2F(x)\le x$, and some $y\le x$
+satisfies $4F(y)\le y$ and $F(x)+F(y)\le y$.
+\end{lemma}
+\begin{proof}
+Twice the length of block $i$ is at most $M_{i+1}-M_i$, whence
+$2S_i\le M_i$. Before the first block take $y=0$. Otherwise take
+$y=G_i\le x$ with $x\le G_{i+1}$. Set $d=\min(x,M_{i+1})-G_i$.
+Then $F(y)=S_i\le y/4$, $F(x)=S_i+d$, and $d\le y-M_i$.
+Consequently $F(x)+F(y)\le M_i+d\le y$. Adding $d$ gives
+$2F(x)\le y+d\le x$.
+\end{proof}
+
+\section{Formal proof of the window bound}
+\begin{theorem}\label{main}
+For any two schedules $A,B$ satisfying \eqref{conditions} and every
+integer $N\ge1$, there exists an integer $x$ such that
+\[
+N\le x\le4374N,\qquad 60(F_A(x)+F_B(x))\le41x .
+\]
+\end{theorem}
+\begin{proof}
+Suppose the strict reverse inequality holds throughout the window.
+Set $t=4374N$. By Lemma~\ref{cut}, $F_B(t)\le t/2$, so that
+$F_A(t)>11t/60$. Cut $A$ at $t$ to obtain $x_0$ with
+$F_A(x_0)\le x_0/4$ and $x_0\ge F_A(t)>729N$.
+
+Let $P_i=A$ for even $i$ and $P_i=B$ for odd $i$. At any $x_i$ in
+the window with $4F_{P_i}(x_i)\le x_i$ the other contribution satisfies
+\begin{equation}\label{big}
+30F_{P_{i+1}}(x_i)>13x_i .
+\end{equation}
+Apply Lemma~\ref{cut} to $P_{i+1}$ at $x_i$ to obtain $x_{i+1}\le x_i$
+with $4F_{P_{i+1}}(x_{i+1})\le x_{i+1}$ and
+\begin{equation}\label{cost}
+ F_{P_{i+1}}(x_i)+F_{P_{i+1}}(x_{i+1})\le x_{i+1}.
+\end{equation}
+In particular $x_{i+1}>13x_i/30>x_i/3$. Since $729=3^6$ this gives
+$x_0,\ldots,x_6$ in the window. All denominators used below are positive.
+
+Monotonicity gives $13x_1/30<F_A(x_1)\le F_A(x_0)\le x_0/4$.
+Next use \eqref{big} at $i$ and $i+2$, noting that
+$F_{P_{i+1}}(x_{i+2})\le F_{P_{i+1}}(x_{i+1})$.
+Equation~\eqref{cost} now gives
+\[
+52x_1<30x_0,\qquad
+13(x_i+x_{i+2})<30x_{i+1}\quad(0\le i\le4),\qquad
+13x_5<30x_6.
+\]
+Thus $u_i=x_i/x_{i+1}$ satisfies $u_0>26/15$ and
+$u_i+1/u_{i+1}<30/13$ for $0\le i\le4$. Starting from $26/15$
+and iterating $v\mapsto1/(30/13-v)$ gives successive strict lower bounds
+\[
+\frac{195}{112},\quad\frac{1456}{825},\quad
+\frac{10725}{5822},\quad\frac{75686}{35235},\quad
+\frac{458055}{73132}.
+\]
+The last exceeds $30/13$, contradicting $u_5<30/13$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The companion file \texttt{TwoSchedules.lean} uses Lean 4.35.0 and
+\texttt{Std}. The structure \texttt{Schedule} records exactly
+\eqref{conditions} and positivity of the seed. The lemmas
+\texttt{growth}, \texttt{full}, and \texttt{stable} justify the finite
+sum. The lemmas \texttt{mono} and \texttt{cut} supply the two ingredients
+used in \texttt{TwoSchedules.window}. The proof eliminates the seven
+integer variables with \texttt{omega}, avoiding division. The kernel
+dependency printout lists \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}. The accompanying Python script independently
+checks the rational recurrence and samples schedules. Its output is
+unnecessary for the proof. No sharpness or priority assertion is needed.
+
+\begin{thebibliography}{9}
+\bibitem{wall} A.~S. Donahue, \emph{Uniform prefix constructions for
+three-term progressions}, \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/uniform_prefix_k3_wall}{Erd\H{o}s 142 Atlas, pure-gap study}, 2026.
+\bibitem{issue} A.~S. Donahue, \emph{Can a single infinite 3-AP-free
+set beat the quarter bound in liminf?},
+\href{https://github.com/0thernes/erdos-142-atlas/issues/8}{Atlas issue 8}, 2026.
+\bibitem{erdos} T.~F. Bloom, \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/142}{Problem 142}.
+\end{thebibliography}
+\end{document}
