@@ -71,6 +71,10 @@ def audit():
         print("sum", c, "cores", r["cores"], "placements", r["placements"], "maximum", maximum)
     for d in (9, 10, BUDGET):
         table = rows(read(f"halves-{d}.txt"), d)
+        if d == 12:
+            _, sep, rust = read("halves-12-rust-replay.txt").partition("\n\n")
+            require(sep and rust == read("halves-12.txt") and rows(rust, d) == table,
+                    "Rust table disagrees with C++ at total budget 12")
         if d <= 10:
             check = json.loads(read(f"half-{d}.json"))
             require(check["budget"] == d and check["witnesses"] == 0 and

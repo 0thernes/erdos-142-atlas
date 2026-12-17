@@ -1,0 +1,207 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\hypersetup{hidelinks,pdftitle={Common endpoints in ternary progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{T_n}
+\newcommand{\E}{E_n}
+\title{Common endpoints for midpoint obstructions near a ternary progression-free set}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. AI assistance was used in the derivation, formalization, computation, and preparation of this manuscript.}
+\subjclass[2020]{Primary 11B25, Secondary 05C69, 05D05, 68V15}
+\keywords{Arithmetic progression, ternary digits, vertex cover, Lean 4}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We study local changes to the set of integers whose ternary digits are zero
+or one. A proposed new midpoint $x$ determines a Boolean face whose free
+coordinates are the ones in the ternary expansion of $2x$. If there are
+$h$ such coordinates, precisely $2^{h-1}$ deletions are necessary and
+sufficient to remove all old pairs about $x$. We prove a simultaneous
+restriction. With fewer than $2^k$ deletions, all selected new midpoints
+having at least $k$ free coordinates admit a common seed endpoint. In
+six digits a separate finite calculation gives the exact maximum number
+of four-free-coordinate additions for each deletion budget through fifteen.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $r_3(N)$ be the largest size of a subset of $N$ consecutive integers
+with no nonconstant three-term arithmetic progression. The classical
+zero-one ternary construction gives $2^n$ points in an interval of length
+$(3^n+1)/2$. For a survey of the finite problem see \cite{ggk}. At $n=6$
+the length is $365$. The question of a $65$-point example motivates the
+local searches of \cite{atlas}. We study which additions are compatible
+with a prescribed distance from the ternary construction. Our restrictions
+leave the unrestricted interval question and the asymptotic problem
+\cite{erdos} open.
+
+\section{Preliminaries}
+Write $I_n=\{0,\ldots,(3^n-1)/2\}$ and
+\[
+ \T=\left\{\sum_{j=0}^{n-1}a_j3^j : a_j\in\{0,1\}\right\}.
+\]
+A set is \emph{free} if it contains no distinct $a,b,c$ with $a+c=2b$.
+Adding two members of $\T$ produces no carries. Thus $a+c=2b$ with all
+three in $\T$ forces $a_j=b_j=c_j$ in every coordinate. We call
+$x\in I_n\setminus\T$ an outsider. Let $h(x)$ count the ones in the
+$n$-digit expansion of $2x$, and put
+\[
+ \E(x)=\{a\in\T:2x-a\in\T\}.
+\]
+For any $A\subseteq I_n$ its deletion cost is $d(A)=|\T\setminus A|$.
+This counts omitted seed points even when additions are present.
+
+\section{Formal proof of the structural restriction}
+\begin{theorem}\label{main}
+For an outsider $x$ the pairs of distinct seed points with midpoint $x$
+form a matching of size $2^{h(x)-1}$. This is the minimum number of seed
+deletions that meet every such pair. For an integer $k\ge0$, if $A$ is
+free and $d(A)<2^k$, then
+for every finite $X\subseteq A\setminus\T$ with $h(x)\ge k$ for all $x\in X$,
+\[
+ \text{there exists }a\in\T\text{ such that }2x-a\in\T
+ \quad\text{for every }x\in X .
+\]
+The common endpoint can be one of the deleted points.
+\end{theorem}
+\begin{proof}
+For $s=2x$ the allowed pairs of digits in $a+b=s$ are
+$(0,0)$ if $s_j=0$, $(1,1)$ if $s_j=2$, and $(0,1)$ or $(1,0)$
+if $s_j=1$. These independent choices give $2^{h(x)}$ ordered pairs.
+There is no fixed point of $a\mapsto 2x-a$ on $\E(x)$, since a fixed
+point would equal the outsider. The resulting two-element orbits are
+disjoint. A cover needs at least one point of each orbit, and deleting
+the lesser endpoint of each suffices for this midpoint condition.
+
+If $\E(x)$ and $\E(y)$ were disjoint for two points of $X$, their
+matchings would require at least $2^k$ deletions in total. Indeed twice
+their total size is $2^{h(x)}+2^{h(y)}\ge 2^{k+1}$. This contradicts
+the budget. Now each $\E(x)$ fixes the digits where $s_j=0$ or $2$
+and leaves the others free. Pairwise intersection precludes conflicting
+fixed digits. In each coordinate choose the required digit if one exists
+and zero otherwise. The resulting seed point belongs to every face.
+\end{proof}
+
+\begin{corollary}\label{cap}
+Under the hypotheses of Theorem~\ref{main}, at most $\binom{n}{h}$
+distinct selected outsiders have a specified $h\ge k$.
+\end{corollary}
+\begin{proof}
+Fix a common endpoint $a$. Once the $h$ positions of the ones are
+specified, each remaining digit of $2x$ is $2a_j$. This determines $x$.
+\end{proof}
+
+\section{A sharp finite restriction in six digits}
+The parity of $2x$ forces $h(x)$ even. The case $h=0$ describes exactly
+the seed. For $h=2,4,6$ the counts of outsiders are
+$\binom{6}{h}2^{6-h}=240,60,1$ respectively, and the corresponding
+matching sizes are $2,8,32$. With at most fifteen deletions the center
+$182$ is excluded and Corollary~\ref{cap} permits at most fifteen of
+the sixty outsiders with $h=4$. Further constraints arise when an
+outsider is an endpoint, or two or three outsiders occur together.
+
+\begin{theorem}[Computer-assisted]\label{finite}
+For free subsets of $I_6$ with deletion cost at most $d$, the maximum
+number of selected outsiders with $h=4$ is
+\[
+\begin{array}{c|ccccc}
+d&0\text{--}7&8\text{--}9&10\text{--}11&12\text{--}13&14\text{--}15\\ \hline
+\text{maximum}&0&1&2&3&5 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Delete all other outsiders from a prospective example. This preserves
+the objective, the deletion cost and freeness. For a candidate set $X$
+from the sixty points, reject any internal progression. Force deletion of
+each seed point completing a progression with two members of $X$.
+On the remaining seed points join two vertices if they complete a
+progression in any order with one member of $X$. Exactly the vertex
+covers of this graph remove all remaining conflicts. This accounts for
+every distribution of a triple between the two sets.
+
+The program \texttt{heavy.py} solves this cover problem by splitting
+on a vertex of maximum degree. A cover either includes the vertex or
+includes every neighbor. A greedy matching lower-bounds the residual
+cost. The program starts with singletons and tests a set only if every
+one-point deletion survived the previous level. This omission is sound
+because every subset of a feasible set is feasible with the same deleted
+seed points. The table reports counts of distinct $X$ by minimum cost.
+A dash denotes zero.
+\[
+\begin{array}{c|rrrrrrrr}
+|X|\backslash d&8&9&10&11&12&13&14&15\\ \hline
+1&24&-&24&-&-&-&4&4\\
+2&-&-&80&16&228&42&110&166\\
+3&-&-&-&-&82&206&462&686\\
+4&-&-&-&-&-&-&174&452\\
+5&-&-&-&-&-&-&4&46\\
+6&-&-&-&-&-&-&-&-
+\end{array}
+\]
+No six-element set survived. The accompanying \texttt{heavy.json}
+gives attaining additions and deletions for $8\le d\le15$. For smaller
+budgets take $T_6$ itself. For each surviving $X$, we checked one
+realizing set by intersecting its occupancy bit vector
+with shifts by $s$ and $2s$ for every $1\le s\le182$.
+\end{proof}
+
+For example, the jump from three additions to five at cost fourteen
+is attained by adding $20,47,56,137,164$ and deleting
+\[
+ 0,1,3,4,27,28,30,31,81,82,84,85,244,246.
+\]
+
+A second enumeration in \texttt{check\_heavy.py} uses Theorem~\ref{main}
+with $k=4$. For each of the $64$ possible common endpoints, flipping
+four of its digits supplies the other endpoint in $\binom{6}{4}=15$
+ways. We enumerate subsets of these midpoints, counting each subset
+only once across all common endpoints. For each candidate we generate
+progressions by their middle points and branch on the two ends of an
+uncovered edge. This gives an independent check on the cost table.
+
+\begin{corollary}
+If a free set of size $65$ has deletion cost $12,13,14$ or $15$,
+then it contains at least $10,11,10$ or $11$ outsiders with $h=2$,
+respectively.
+\end{corollary}
+\begin{proof}
+There are $d+1$ outsiders. The unique outsider with $h=6$ requires
+$32$ deletions. Subtract the maxima in Theorem~\ref{finite}
+from $d+1$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+\begingroup\raggedright
+The standalone file \texttt{TernaryObstruction.lean} uses Lean 4.35.0.
+It counts seed endpoints recursively by their least significant digit.
+The lemmas \texttt{pair\_count}, \texttt{sharp\_threshold} and
+\texttt{overlap\_bound} establish the exact midpoint cost and its
+necessary consequence for free sets. The proof of
+\texttt{common\_obstruction} combines disjoint accounting with
+\texttt{common\_seed}, which constructs a common endpoint coordinate by
+coordinate. The specialization \texttt{four\_digit\_obstruction} uses
+the equivalent overlap threshold $|A\cap T_6|\ge49$.
+The lemma \texttt{six\_digit\_census} checks the three outsider counts
+by kernel reduction. The theorem \texttt{lower\_witnesses} checks the
+examples at costs $8,10,12,14$. For each it proves the interval bound,
+absence of duplicates and progressions, overlap with the seed and count
+of additions having $h=4$. The binomial bound is proved here on paper.
+The upper bounds in Theorem~\ref{finite} rely on the two enumerations.
+Reproduction commands accompany the sources.\par
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{ggk} W. Gasarch, J. Glenn and C. Kruskal,
+\emph{Finding Large Sets Without Arithmetic Progressions of Length Three:
+An Empirical View and Survey II}, 2025, \href{https://arxiv.org/abs/2501.01634}{arXiv:2501.01634}.
+\bibitem{atlas} A. S. Donahue and contributors,
+\emph{Attack 18. Two finite restrictions for three-term progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/250907b64780d6dceaee4e4ff238b8126fae35b9/lab/attack18}{Erd\H{o}s 142 Atlas, source 250907b6}.
+\bibitem{erdos} T. Bloom (ed.), \emph{Erd\H{o}s Problem 142},
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}

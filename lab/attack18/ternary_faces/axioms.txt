@@ -1,0 +1,9 @@
+'TernaryObstruction.six_digit_census' does not depend on any axioms
+'TernaryObstruction.pair_count' depends on axioms: [propext, Quot.sound]
+'TernaryObstruction.sharp_threshold' depends on axioms: [propext, Quot.sound]
+'TernaryObstruction.overlap_bound' depends on axioms: [propext, Quot.sound]
+'TernaryObstruction.disjoint_charge' depends on axioms: [propext, Quot.sound]
+'TernaryObstruction.common_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryObstruction.common_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryObstruction.four_digit_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryObstruction.lower_witnesses' depends on axioms: [propext, Quot.sound]

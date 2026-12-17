@@ -26,7 +26,7 @@ In zero-based coordinates let S be the numbers with five ternary digits in {0,1}
 
 Choose the surviving left seed points and enough left newcomers to make 33. Each newcomer forces deletions on the right, either directly or through a pair of right seed points that cannot both survive. The program enumerates covers of these pairs, including optional extra deletions. It checks the remaining nonseed sites on **both** sides for an extension to 65. The [depth-12 log](halves-12.txt) records 426,637 choices of left prefix and right deletion mask that reached this last screening. These counts are search states, not distinct 65-point sets.
 
-Two implementations agree on the complete right-mask counts at budgets 9 and 10. The C++ search incrementally retains seed sites. The JavaScript cross-check lists left deletion masks and assigns each candidate a necessary blocking pair. Both use the same mathematical half-interval reduction. Budgets 11 and 12 have only the C++ result in this record.
+Two implementations agree on the complete right-mask counts at budgets 9 and 10. The C++ search incrementally retains seed sites. The JavaScript cross-check lists left deletion masks and assigns each candidate a necessary blocking pair. Both use the same mathematical half-interval reduction. A later Rust implementation also reproduced the table at total budget 12, including its row with 11 left deletions. The separate total-budget-11 run is recorded only in C++.
 
 ## Reproduce
 
@@ -48,7 +48,9 @@ g++ -std=c++20 -O3 -march=native halves.cpp -o halves
 rustc -O halves_rust.rs -o halves_rust && ./halves_rust 12
 ```
 
-**Independent Rust cross-verification (`F-BLD-04`):** [halves_rust.rs](halves_rust.rs) provides an independent multi-threaded safe-Rust re-implementation (direct bit-scan conflict masks without byte-split lookup tables) that reproduces [halves-12.txt](halves-12.txt) byte-for-byte across all budgets `0..=12` (including `128,174,369` viable masks at depth 11 and `85,826,293` at depth 12; receipt in [halves-12-rust-replay.txt](halves-12-rust-replay.txt)).
+**Rust cross-check at budget 12.** The [Rust implementation](halves_rust.rs) computes conflict masks by scanning the bits directly. The table in the [historical receipt](halves-12-rust-replay.txt), after its preamble, matches [the C++ output](halves-12.txt) at all 13 left-deletion counts. Its historical header gives a different digest from the committed LF file. The SHA-256 of the committed table is `4313814176a170c56b337bc8657e2920f4a405e7d772a4132d12390f06bcc445`. The verifier compares the table content directly.
+
+**Which additions are possible?** The [common endpoint study](ternary_faces/README.md) proves a restriction valid at every ternary depth. In six digits it gives a separate sharp table for the additions with four free coordinates. The [paper](ternary_faces/TernaryFaces.pdf) distinguishes the structural proof and four examples checked in Lean from the two finite searches.
 
 **Proof boundary.** Lean checks the central obstruction, half counts, distinct digit indices, reflection normalization, progression invariance and counting of paired and single sites. The numerical exclusions rely on the independent C++ and Rust searches. There is no global UNSAT proof, LRAT certificate or Lean verification of the enumeration here.
 
