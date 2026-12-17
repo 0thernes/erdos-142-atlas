@@ -76,11 +76,11 @@ _CHALLENGE_WILL = {
     "Cor54_strictness": "discharge the certificate hypotheses and the 45..210 window, or import the Python finite check as a trusted step",
     "Cor54_hyps_hold": "discharge the 13 certified lines and the bound r_3(211) at most 43 as Lean hypotheses",
     "Cor54_finite_window": "prove the finite comparison on 45 at most n at most 210 by decide, or import it as a computation",
-    "Thm5_13": "prove U(N) below N/2 for N at least 17 from the dual certificates, and the limit bound from subadditivity",
-    "beta4_27_eq": "test equality at cutoff 27 by seeking an admissible word of density 11/27 with period a multiple of 27 greater than 27; a strict drop requires a certified upper bound below 11/27",
+    "Thm5_13": "Apply GrokU.grokU_not_below_half at 17. Use UFull and a positive index for a corrected target.",
+    "beta4_27_eq": "Replay lab/cutoff27-34 and lean/Cutoff27Plateau.lean. The checked upper input gives 2/5, below 11/27.",
     "r3_212_in_window": "produce a checkable proof for r_3(212) in 43 or 44; both solvers returned UNKNOWN after four hours, so a proof-producing rerun needs a longer budget",
     "Erdos142_unconstrained": "retire the tautological form: it is not the intended problem, so the placeholder should be dropped in favour of the function-class version",
-    "Erdos142_regularly_varying": "state the intended function class as an explicit hypothesis and check the regularly varying representative against the exact values",
+    "Erdos142_regularly_varying": "Use CountDoubling.frequent in docs/research/interrupted-audit/CountDoubling.lean. A ratio of one belongs to the density question.",
 }
 
 
@@ -400,12 +400,17 @@ def challenge_rows() -> list[dict[str, str]]:
             continue
         name = match.group(1)
         witness = witnesses.get(name)
+        correction = {
+            "Thm5_13": ("refuted", "proof-checked"),
+            "beta4_27_eq": ("refuted", "computer-assisted"),
+            "Erdos142_regularly_varying": ("refuted", "derived"),
+        }.get(name)
         rows.append({
             "id": name,
-            "cls": "lean-proof" if witness else "lean-open",
+            "cls": "lean-correction" if correction else "lean-proof" if witness else "lean-open",
             "zone": "Formalisation",
-            "status": "fixed" if witness else "open",
-            "label": "proof-checked" if witness else "reported",
+            "status": correction[0] if correction else "fixed" if witness else "open",
+            "label": correction[1] if correction else "proof-checked" if witness else "reported",
             "next": f"Replay {witness} against this proposition." if witness else _challenge_will(name, line),
             "src": "grok-dossier/lean-ci/proofs/GrokChallenges.lean:%d" % number,
         })

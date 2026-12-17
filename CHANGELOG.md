@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- [Fixed steps and long arithmetic progressions](lab/fixed_cutoff/) · 17 December 2026. For each fixed step cutoff D and all sufficiently large lengths k, the maximum limiting density is 1 − 1/q, where q is the largest integer at most k coprime to every allowed step. Lean checks the finite-word estimates and periodic rigidity. The unrestricted problem remains open.
 - **17 December · 104/89 erratum.** The [revised study](lab/omni_sharp_doubling_104_89/README.md) corrects the printed monotonicity and cap tests, gives two checked counterexamples to the original tests and replaces a dependency on Classical.choice. The earlier verified profile remains valid. Its optimality is open.
 
 - **SP46F4 · 17 December 2026.** [A finite obstruction for two independent pure-gap schedules](lab/two_schedules/README.md) proves a support-length bound in Lean 4.35.0. The [prefix and gap guide](PREFIX_AND_GAP.md) distinguishes this result from the open ratio problem and records the completed SP-35 proof.

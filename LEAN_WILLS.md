@@ -1665,15 +1665,15 @@ side by side instead of one being merged away.
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
+| Erdos142_regularly_varying | lean-correction | Formalisation | refuted | derived | grok-dossier/lean-ci/proofs/GrokChallenges.lean | Use CountDoubling.frequent in docs/research/interrupted-audit/CountDoubling.lean. A ratio of one belongs to the density question. |
+| Thm5_13 | lean-correction | Formalisation | refuted | proof-checked | grok-dossier/lean-ci/proofs/GrokChallenges.lean | Apply GrokU.grokU_not_below_half at 17. Use UFull and a positive index for a corrected target. |
+| beta4_27_eq | lean-correction | Formalisation | refuted | computer-assisted | grok-dossier/lean-ci/proofs/GrokChallenges.lean | Replay lab/cutoff27-34 and lean/Cutoff27Plateau.lean. The checked upper input gives 2/5, below 11/27. |
 | Cor54_finite_window | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove the finite comparison on 45 at most n at most 210 by decide, or import it as a computation |
 | Cor54_hyps_hold | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | discharge the 13 certified lines and the bound r_3(211) at most 43 as Lean hypotheses |
 | Cor54_strictness | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | discharge the certificate hypotheses and the 45..210 window, or import the Python finite check as a trusted step |
-| Erdos142_regularly_varying | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | state the intended function class as an explicit hypothesis and check the regularly varying representative against the exact values |
 | Erdos142_unconstrained | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | retire the tautological form: it is not the intended problem, so the placeholder should be dropped in favour of the function-class version |
 | Prop5_8 | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove the analytic claim that r_3(N)/r_m(N) tends to zero for every m at least 65 under the stated Raghavan hypothesis, or restate the row as a conditional statement |
-| Thm5_13 | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | prove U(N) below N/2 for N at least 17 from the dual certificates, and the limit bound from subadditivity |
 | Thm5_4 | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | state the finite certificate inequality as a decidable proposition and add a kernel checker for the ten-million-state certificates |
-| beta4_27_eq | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | test equality at cutoff 27 by seeking an admissible word of density 11/27 with period a multiple of 27 greater than 27; a strict drop requires a certified upper bound below 11/27 |
 | r3_212_in_window | lean-open | Formalisation | open | reported | grok-dossier/lean-ci/proofs/GrokChallenges.lean | produce a checkable proof for r_3(212) in 43 or 44; both solvers returned UNKNOWN after four hours, so a proof-producing rerun needs a longer budget |
 | Lemma5_12 | lean-proof | Formalisation | fixed | proof-checked | grok-dossier/lean-ci/proofs/GrokChallenges.lean | Replay GrokU.lemma5_12 against this proposition. |
 | U_subadditive | lean-proof | Formalisation | fixed | proof-checked | grok-dossier/lean-ci/proofs/GrokChallenges.lean | Replay GrokU.U_subadditive against this proposition. |
@@ -1738,7 +1738,7 @@ side by side instead of one being merged away.
 | C5.4S | gap | P1 §5 (unnamed corollary after T5.4) | partial (implication proved; arithmetic checker landed) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: agreement of r3Claim with maxCard 3, r_3(211)≤43, and the infinite tail of each LineCert |
 | C5.9 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
 | CH_212 | gap | challenges | statement (challenges file) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: certificate |
-| CH_B427 | gap | challenges | statement (challenges file) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: open mathematically |
+| CH_B427 | gap | challenges | statement (challenges file) | yes | grok-dossier/lean-coverage/missing_inventory.tsv | add this statement to the Lean coverage table with its gap closed: computer-assisted drop to 2/5 |
 | E07 | gap | P1 §8 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: - |
 | E10 | gap | P1 §8 | not formalizable now | not now | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: analytic constant |
 | E12 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
@@ -1749,7 +1749,7 @@ side by side instead of one being merged away.
 | E24 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
 | E29 | gap | P1 §8 | decide | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
 | EPROV | gap | P1 §8 | not formalizable | no | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
-| FC142 | gap | P1 §5 | statement | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: sorry-free intended statement |
+| FC142 | gap | P1 §5 | statement | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: refuted raw-count placeholder |
 | L5.1 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining part of this statement: GrokStmt.f_subadditive, tendsto_beta |
 | L5.12 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: — |
 | L5.2 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: general k,D statement |
@@ -1768,7 +1768,7 @@ side by side instead of one being merged away.
 | RKFIN | gap | P1 Tab. 3 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: Lean checker for cake_lpr traces |
 | T5.10 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: matching dual in Lean |
 | T5.11 | gap | P1 §5 | open | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: formal replay of the separation proof and rational certificates |
-| T5.13 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: Lean checker using U |
+| T5.13 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: weak U target refuted |
 | T5.17 | gap | P1 §5 | partial | yes | grok-dossier/lean-coverage/missing_inventory.tsv | close the remaining gap for this statement: asymptotic packaging |
 | T5.18 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
 | T5.3 | gap | P1 §5 | proved | yes | grok-dossier/lean-coverage/missing_inventory.tsv | record what remains open for this statement and who proves it |
@@ -4777,13 +4777,13 @@ Colliding identifiers: **118**.
 | keep | 998 |
 | close | 743 |
 | other | 408 |
-| replay | 397 |
+| replay | 398 |
 | resolve | 299 |
 | correct | 282 |
-| apply | 209 |
+| apply | 210 |
 | check | 206 |
 | address | 152 |
-| prove | 94 |
+| prove | 93 |
 | reduce | 74 |
 | merge | 73 |
 | determine | 53 |
@@ -4797,9 +4797,9 @@ Colliding identifiers: **118**.
 | reconcile | 19 |
 | retain | 18 |
 | re-derive | 17 |
-| test | 16 |
-| use | 16 |
-| state | 15 |
+| use | 17 |
+| test | 15 |
+| state | 14 |
 | cite | 13 |
 | run | 13 |
 | search | 13 |

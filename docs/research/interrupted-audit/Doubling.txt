@@ -1,0 +1,5 @@
+'CountDoubling.existsExtremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,7 @@
 # December 1 interrupted audit and design review
 
+[December 17 corrections and design decision](Disposition.md) · [Doubling obstruction](Doubling.pdf) · [Lean proof](CountDoubling.lean)
+
 AI-assisted working record, December 1, 2026 (Pacific), prepared by Codex. Erdős #142 remains open. The saved readers covered the changes from `d987d4d` to `ee93511`. This reconciliation compares their output with public atlas revision `2a9b253`.
 
 The eleven delta readers and eleven design scouts delivered their notes. The delta plan survived, including all 127 proposals. The two restarted workflows ended at the weekly usage limit before delivering their verification and design decisions. The public repository subsequently acquired independent work on several of the same questions. The tables below identify those deliverables at their own sources.

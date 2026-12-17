@@ -1,0 +1,50 @@
+17 December 2026
+Lean 4.35.0
+lean -j1 -DwarningAsError=true FixedCutoff.lean
+'FixedCutoff.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.finiteWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCutoff.fifteen' depends on axioms: [propext, Quot.sound]
+'FixedCutoff.outside' depends on axioms: [propext, Quot.sound]
+
+Python 3.12
+python -B probe.py
+{
+  "periods": [
+    1,
+    15
+  ],
+  "k": [
+    3,
+    22
+  ],
+  "cutoffs": [
+    1,
+    6
+  ],
+  "anchored_legal": 3190732,
+  "covered": 2841021,
+  "rigid_equalities": 85,
+  "outside_range_counterexample": [
+    10,
+    3,
+    23,
+    [
+      6,
+      13,
+      20
+    ]
+  ]
+}
+
+SHA-256
+748d1313db06d4eaaf86e64917237be7ae31b28d3864a4cca4d89810ae228c33  FixedCutoff.lean
+63020dbabd53b95f9af49cd6b2c70969932e83d762de4c470a5b0ad0f895bd28  FixedCutoff.tex
+6f45e9df2242e515a262b0b3a11f3b2d13f663c9e594a11c98eb13a59c6e4930  FixedCutoff.pdf
+092c8ff2ac5023ace5ba8421a626c4d222b3adcefef428dfbb4cf66f207c4362  README.md
+b9da3882cf07a27bfa3f9a58d99f1020f5215ff4cc6f3f0a08d5650cf3ea269d  probe.py

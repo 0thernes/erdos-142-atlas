@@ -1,0 +1,203 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed steps and long arithmetic progressions},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\beta_k(D)}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Fixed steps and long progressions]{Fixed steps and long arithmetic progressions\\
+Exact densities and periodic rigidity}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI assistance was used in developing the argument, formalization and manuscript.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05D05, 68V15}
+\keywords{Arithmetic progression, extremal density, bounded differences, stability, Lean 4}
+\begin{document}
+\begin{abstract}
+Fix a positive integer $D$. Among binary words avoiding an occupied
+$k$-term arithmetic progression of step at most $D$, the limiting
+maximum density for all sufficiently large $k$ is $1-1/q$, where $q$
+is the largest integer at most $k$ coprime to each integer from $1$
+through $D$. The threshold $k\ge(D+2)\operatorname{lcm}(1,\ldots,D)$
+suffices. An explicit local criterion also works at smaller lengths.
+The proof charges a positive cost to long gaps between zeros. This
+gives a stability bound and identifies all periodic maximizers in the
+eventual range. The integer bounds for finite words, the periodic
+result and the sufficient threshold are verified in Lean 4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $R_{k,D}(N)$ for the largest size of a subset of
+$\{0,\ldots,N-1\}$ containing no progression
+$a,a+d,\ldots,a+(k-1)d$ with $1\le d\le D$. Here $k\ge3$ and $D\ge1$.
+Raff and Zeilberger \cite{RZ} proved that the limit
+$\B=\lim_{N\to\infty}R_{k,D}(N)/N$ exists and is rational.
+We consider the dependence on $k$ when $D$ is fixed. This order of
+parameters matters. The unrestricted asymptotic formula in Erd\H{o}s
+problem \#142 remains open.
+
+The step-one condition gives $\B\le 1-1/k$. If $k$ is coprime to
+all the allowed steps, deleting a single residue class modulo $k$
+attains this bound. Earlier Atlas work \cite{Atlas} treats this case,
+the next spacing in a range of even lengths and several individual
+cutoffs. We give a condition that permits larger losses in spacing.
+A modular construction gives the lower bound. For the converse we
+compare the residues of consecutive holes between two flanking holes.
+This yields a short inequality which can be iterated even when the
+relevant divisor changes along the word.
+
+\section{Preliminaries and statements}
+A hole is a zero in a binary word. An admissible infinite word has at
+least one hole on each progression under consideration. Index its
+holes by $0\le h_0<h_1<\cdots$. Append zeros to a finite word whenever an
+infinite extension is needed. Every progression crossing the boundary
+then meets a hole.
+
+Let $q$ be the largest integer in $[1,k]$ having no divisor in $[2,D]$.
+Equivalently, $\gcd(q,d)=1$ for $1\le d\le D$. Pick $1\le R\le D$ such
+that each integer $q<g\le k$ has a divisor in $[2,R]$. The choice $R=D$
+always works. Put $b=k-q$, $g_i=h_{i+1}-h_i$ and
+$E_n=\#\{0\le i<n:g_i>q\}$.
+
+\begin{theorem}\label{th:main}
+Suppose an integer $t\ge0$ satisfies
+\begin{equation}\label{eq:room}
+  (R+2)(b+t)\le k .
+\end{equation}
+Then for all admissible words and all $n\ge0$,
+\begin{equation}\label{eq:stable}
+ h_n+tE_n\le h_0+nq+(R+1)(b+t).
+\end{equation}
+Writing $C=k-1+(R+1)(b+t)$, one has
+\begin{equation}\label{eq:finite}
+ (q-1)N-(q-1)\le qR_{k,D}(N)\le(q-1)N+C .
+\end{equation}
+In particular $\B=1-1/q$. For a periodic word with $p$ holes per
+period of length $L$, we have $L+tE_p\le pq$. If $t>0$, the only
+periodic maximizers are the translates of the word whose holes are the
+multiples of $q$.
+\end{theorem}
+
+\begin{corollary}\label{cor:large}
+Let $M$ be any positive common multiple of $1,\ldots,D$. For all
+$k\ge(D+2)M$ the conclusions hold with $R=D$ and $t=1$.
+\end{corollary}
+\begin{proof}
+The candidate $1+M\lfloor(k-1)/M\rfloor$ has remainder one upon
+division by every $d$ in $[2,D]$. It lies at most $M-1$ below $k$.
+Thus $b+1\le M$, which gives \eqref{eq:room}.
+\end{proof}
+In this range the reciprocal of the missing density increases by
+exactly $M$ when $k$ increases by $M$. Indeed $q+M$ is admissible as
+a spacing and a larger one would give a better spacing at $k$ by
+subtracting $M$.
+
+\section{Formal proof of Theorem~\ref{th:main}}
+Step one gives $h_0\le k-1$ and $g_i\le k$ for every $i$.
+\begin{lemma}\label{lem:collision}
+If $2\le d\le D$ divides $g_{i+1}$, then
+$h_{i+d+1}-h_i\le dk$.
+\end{lemma}
+\begin{proof}
+The $d$ interior holes $h_{i+1},\ldots,h_{i+d}$ represent at most
+$d-1$ residues modulo $d$, since the first two agree. If the span
+were greater than $dk$, its open interior would contain $dk$
+consecutive sites. The missing residue would give $k$ occupied sites
+in progression with step $d$.
+\end{proof}
+
+Set $F_i=h_i+tE_i$ and $A_i=\max(F_i+q,F_{i+1})$.
+We always have $F_{i+1}\le F_i+k+t$, so $A_i\le F_i+k+t$.
+\begin{lemma}\label{lem:jump}
+For each $i$ there exists $1\le m\le R+1$ such that
+$A_{i+m}\le A_i+mq$.
+\end{lemma}
+\begin{proof}
+If $g_{i+1}\le q$ then $F_{i+2}\le F_{i+1}+q$, and $m=1$ works.
+Otherwise take a divisor $2\le d\le R$ of $g_{i+1}$ and put $m=d+1$.
+By Lemma~\ref{lem:collision} we obtain
+\begin{align*}
+ A_{i+d+1}&\le F_{i+d+1}+k+t\\
+           &\le F_i+dk+(d+1)t+k+t\\
+           &= F_i+(d+2)(k+t)-k\\
+           &\le F_i+(d+2)q\le A_i+(d+1)q.
+\end{align*}
+The penultimate step uses $(d+2)(k-q+t)\le k$.
+\end{proof}
+
+For $n\ge1$, start at index zero and apply Lemma~\ref{lem:jump} while
+more than $R$ indices remain before $n-1$. Each jump fits. At the
+stopping index $j$, set $r=n-1-j\le R$. We have
+\[
+ F_n\le F_{j+1}+r(k+t)\le A_0+jq+r(k+t)
+ \le h_0+nq+(r+1)(b+t).
+\]
+This proves \eqref{eq:stable}, with $n=0$ immediate.
+
+For a prefix of length $N$ let $Z$ be its number of holes. Since
+$N\le h_Z$, the upper bound follows from
+$N+tE_Z\le Zq+C$. For the lower bound take $h_i=iq$. For every
+allowed $d$, the first $q$ members of a progression visit all residues
+modulo $q$, since $d$ is invertible. Thus this word is admissible, and
+its prefix has $Z=\lceil N/q\rceil$. Substitution proves
+\eqref{eq:finite}. Division by $qN$ and passage to the limit give the
+density.
+
+For a periodic word, $p\ge1$ and $h_{i+p}=h_i+L$. Hence
+$h_{np}=h_0+nL$ and $E_{np}=nE_p$. Applying \eqref{eq:stable}
+and letting $n$ grow yields $L+tE_p\le pq$. At equality of the density
+with $1-1/q$ we have $L=pq$. For $t>0$ this forces $E_p=0$, so every
+gap is at most $q$. Their sum in one period is $pq$, forcing every
+gap to equal $q$. This completes the proof. \hfill$\square$
+
+\section{Examples and limitations}
+At $k=15$ and $3\le D\le12$ one may take $q=13$ and $R=3$, since
+$14$ and $15$ have divisors $2$ and $3$ respectively. Equality holds
+in \eqref{eq:room} for $t=1$. The density is $12/13$, with a unique
+periodic maximizer up to translation. More generally, if $p\ge13$ is
+prime and $3\mid p+2$, then $k=p+2$ and $3\le D<p$ give the same
+argument with $q=p$.
+
+The condition cannot simply be dropped. At $k=10,D=3$ we get $q=7$.
+Holes at $6,13,20$ modulo $23$ give an admissible word of density
+$20/23>6/7$, as in the Atlas ladder \cite{Atlas}. One can check
+each of the $23$ starting residues for the three steps. The theorem
+makes no assertion about the least threshold for a given $D$ or
+uniqueness among nonperiodic words.
+
+\section{Lean 4 verification architecture}
+The accompanying \code{FixedCutoff.lean} uses Lean 4.35.0 with
+\code{Std}. The predicate \code{Hits} encodes increasing hole sequences.
+The structure \code{Sieve} records the spacing and the covering
+divisors. The declarations \code{collision}, \code{jump} and
+\code{stability} prove the two lemmas and the charged inequality.
+The lattice argument adapts the finite permutation proof in
+\cite{Atlas}. Theorems \code{extension} and \code{finiteWords} transfer
+the estimates to Boolean words on an arbitrary finite interval.
+The latter gives both uniform integer inequalities on zero counts.
+Maximizing over the finitely many words and taking the real limit are
+the elementary deductions given above. The declarations
+\code{periodic} and \code{rigidity} treat periodic hole sequences.
+Theorem \code{eventual} constructs the parameters, and
+\code{fifteen} and \code{outside} check the two numerical examples.
+An independent enumeration accompanies the proof for testing.
+No enumeration is needed for the general estimate.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{RZ} P. Raff and D. Zeilberger,
+\emph{Finite analogs of Szemer\'edi's theorem}, 2009,
+\href{https://arxiv.org/abs/0907.2831v2}{arXiv:0907.2831v2}.
+\bibitem{Atlas} A. S. Donahue, \emph{Universal all-$k$ prime/even
+bounded-difference cutoff laws}, Erd\H{o}s \#142 Atlas,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4ce504645bbc654c8e0854eeb1d594bb273d6364/lean/CutoffUniversalCompositeLaws.lean}{Lean source at revision \texttt{4ce50464}}.
+\end{thebibliography}
+\end{document}

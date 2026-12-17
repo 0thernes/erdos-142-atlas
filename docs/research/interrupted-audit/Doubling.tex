@@ -1,0 +1,79 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{A doubling obstruction for raw progression-free counts}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI assistance was used in the argument, verification and writing.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05D05}
+\begin{document}
+\begin{abstract}
+An elementary two-digit construction rules out a proposed limiting
+doubling ratio of one for the raw extremal counts in the three-term
+case. We record a finite certificate of the normalization error in an
+Erd\H{o}s \#142 challenge list.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An archived challenge \cite{challenge} proposes a function agreeing
+eventually with the exact extremal count on integers and satisfying
+$f(2x)/f(x)\to1$. The earlier audit \cite{audit} identified a scale
+problem. We give a short finite obstruction. This correction makes no
+claim of novelty for the construction.
+
+\section{Preliminaries}
+Let $r(n)$ be the largest size of $A\subseteq\{0,\ldots,n-1\}$ in which
+$x+z=2y$ implies $x=y=z$. Translation by one leaves this condition
+unchanged. For $n\ge1$ the value $r(n)$ is positive.
+\begin{proposition}
+For every positive $n$ at least one of the two ratios
+$r(2n)/r(n)$ and $r(4n)/r(2n)$ is at least $\sqrt{2}$.
+\end{proposition}
+
+\section{Formal proof}
+Take an extremal set $A$ and form
+$B=\{3a+e:a\in A,\ e\in\{0,1\}\}$. The residues separate the two
+copies, and $B\subseteq[0,3n)$. In any progression in $B$ the three
+low digits satisfy $e_1+e_3\equiv2e_2\pmod3$. Both sides lie in
+$[0,2]$, so equality holds over the integers. Thus all three digits
+agree. The high digits form a progression in $A$ and must coincide.
+Consequently
+\[
+ r(4n)\ge r(3n)\ge 2r(n).
+\]
+The product of the two ratios is at least two. This proves the
+proposition. \hfill$\square$
+
+In particular there are arbitrarily large integers with doubling
+ratio at least $7/5$. Eventual agreement of $f$ with $r$ at the
+integers precludes the proposed limit even along integer arguments.
+For the density $\delta(n)=r(n)/n$ the ratio
+$\delta(2n)/\delta(n)$ equals $r(2n)/(2r(n))$. Whether the density
+ratio tends to one is a separate question. Erd\H{o}s \#142 remains open.
+
+\section{Lean 4 verification architecture}
+The file \texttt{CountDoubling.lean} uses the bundled standard library of
+Lean 4.35.0. The predicate \texttt{Pack} encodes an indexed set by
+requiring every progression of images to have three equal indices.
+This forces injectivity by repeating one index. Conversely any
+enumeration without repetitions of a progression-free set witnesses
+the predicate. The theorem \texttt{existsExtremal} gives existence.
+The declarations \texttt{lift}, \texttt{quadruple} and
+\texttt{obstruction} verify the construction and the squared integer
+inequalities. The theorem \texttt{frequent} verifies the rational
+consequence. The deductions about real limits are given above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{challenge} Erd\H{o}s \#142 Atlas, \emph{Challenge definitions},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4ce504645bbc654c8e0854eeb1d594bb273d6364/grok-dossier/lean-ci/proofs/GrokChallenges.lean#L71}{revision \texttt{4ce50464}, line 71}.
+\bibitem{audit} Erd\H{o}s \#142 Research Dossier, \emph{Lean audit,
+Mathlib}, entry LM16, 1 December 2026, Atlas research notes,
+revision \texttt{4ce50464}.
+\end{thebibliography}
+\end{document}
