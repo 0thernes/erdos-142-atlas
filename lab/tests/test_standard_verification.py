@@ -58,6 +58,20 @@ def beta3_rows() -> list[dict]:
 class DeterminismTests(unittest.TestCase):
     """B03: regenerating the registers must be byte-identical."""
 
+    def test_behrend_v2_distribution_bytes(self):
+        """The two Windows transcripts must match the original package digests."""
+        base = ROOT / "lab" / "behrend_4c_world_record_v2"
+        manifest = (base / "CHECKSUMS.sha256").read_text(encoding="utf-8")
+        lines = [line.split(maxsplit=1) for line in manifest.splitlines()]
+        checks = {name: digest for digest, name in lines}
+        self.assertEqual(len(lines), len(checks))
+        self.assertEqual(len(checks), 19)
+        self.assertTrue({"VERIFICATION_RECEIPT.txt", "INDEPENDENT_RECEIPT.txt"} <= checks.keys())
+        for name, expected in checks.items():
+            with self.subTest(name=name):
+                raw = (base / name).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
+
     def test_gen_tables_is_deterministic(self):
         before = {}
         for rel in ("FINDINGS.tsv", "BOUND_ZOO.csv", "ZONES.csv", "PORTALS.csv"):

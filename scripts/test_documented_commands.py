@@ -19,6 +19,12 @@ RECIPE = re.compile(r"\bjust ([a-z][a-z0-9_-]*)")
 SCRIPT = re.compile(r"\b((?:scripts|lab|site|papers|docs|seats|lean|grok-dossier|neon4-dossier|mcode-lab|erdos142-codex-computation|erdos142-opus-computation|research_notes|reports|white-paper|evals|data|repo-checklist)/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+)")
 
 
+def local_paths(text: str) -> list[str]:
+    """A path inside an HTTP URL may belong to a different repository."""
+    local = re.sub(r"""(?i)\bhttps?://[^\s<>"'`\[\]()]+""", " ", text)
+    return SCRIPT.findall(local)
+
+
 def recipes() -> set[str]:
     names = set()
     for line in JUSTFILE.read_text(encoding="utf-8").splitlines():
@@ -29,6 +35,12 @@ def recipes() -> set[str]:
 
 
 class DocumentedCommandsTests(unittest.TestCase):
+    def test_external_paths_do_not_mask_local_ones(self):
+        text = ("[proof](https://github.com/author/project/blob/abc/lab/product/paper.pdf) "
+                "and <http://example.org/site/remote.html>\n"
+                "[local](docs/guide.md) and `lab/product/missing.py`")
+        self.assertEqual(local_paths(text), ["docs/guide.md", "lab/product/missing.py"])
+
     def test_named_recipes_exist(self):
         known = recipes()
         self.assertTrue(known, "no recipes were read from the justfile")
@@ -43,7 +55,7 @@ class DocumentedCommandsTests(unittest.TestCase):
         for doc in DOCS:
             if not doc.is_file():
                 continue
-            for rel in SCRIPT.findall(doc.read_text(encoding="utf-8")):
+            for rel in local_paths(doc.read_text(encoding="utf-8")):
                 rel = rel.rstrip(".,;:)")
                 # A path may name a directory entry or a file that a lane adds
                 # later; only a path that looks absolute in the text is checked.

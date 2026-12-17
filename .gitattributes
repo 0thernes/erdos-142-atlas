@@ -28,3 +28,8 @@ PORTALS.csv linguist-generated=true
 lab/out/* linguist-generated=true
 opus-dossier/sources/* linguist-documentation=true
 erdos142-codex-computation/*.json linguist-generated=true
+
+# Preserve the two original Windows transcripts byte for byte. Their recorded
+# hashes in the package predate import. Never normalize them on checkout or add.
+/lab/behrend_4c_world_record_v2/INDEPENDENT_RECEIPT.txt -text !eol whitespace=cr-at-eol
+/lab/behrend_4c_world_record_v2/VERIFICATION_RECEIPT.txt -text !eol whitespace=cr-at-eol
