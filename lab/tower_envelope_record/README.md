@@ -1,30 +1,46 @@
-# Behrend Constant `4c` Record: Strict Separation Above Pokulevskii's Operator Ceiling
+# Two volume bounds for the nine-step reflection-doubling tower
 
-**15 December 2026 · computer-assisted · Erdős #142 remains open.**
+**15 December 2026 · computer-assisted · replay corrected 17 December 2026**
 
-- **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, Washington`, [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648))
-- **Artifacts:** [Paper (`paper.pdf`)](paper.pdf) · [TeX (`paper.tex`)](paper.tex) · [Standalone Lean 4.35.0 (`Certificate.lean`)](Certificate.lean) · [Integer Transfer & 45-Step Log Cert (`IntegerTransfer.lean`)](IntegerTransfer.lean) · [Axiom audit (`axioms.txt`)](axioms.txt) · [Primary replay (`verified.txt`)](verified.txt) · [Independent replay (`independent.txt`)](independent.txt)
+Alexander Stephen Donahue · Independent Researcher, Spokane, WA, USA · [ORCID](https://orcid.org/0009-0006-8168-9648)
 
-## Main Result
+[Paper](paper.pdf) · [TeX](paper.tex) · [Band comparison](Certificate.lean) · [Integer transfer](IntegerTransfer.lean) · [Primary calculation](verified.txt) · [Independent calculation](independent.txt)
 
-Retaining the exact five-strip bilinear reflection-doubling geometry of Deldor14 / Pokulevskii on the $32768 \times 128$ mesh, tightening the middle ramp from $1/256$ to $43/32768$ and jointly optimizing the seven rational operator parameters gives a new operator $T_{\mathrm{rec}}$ with certified two-sided spectral bracket
+## What the comparison establishes
+
+For the five-strip construction in the paper, the middle ramp has width $43/32768$.
+On the $32768 \times 128$ mesh, the two tests bound the growth rate of the untrimmed tower volumes by
 
 $$
-0.58050965873 \;<\; \mathbf{0.58050965917} \;\le\; \sup_{d \ge 1} V_d(0)^{1/d} \;\le\; \mathbf{0.58050965990}.
+0.58050965917 \le \sup_{d\ge1} V_d(0)^{1/d} \le 0.58050965990.
 $$
 
-- **Strict separation above Pokulevskii's entire certified operator ceiling (`0.58050965873`):** $+4.4 \times 10^{-10}$ (proved inside Lean via `BandComparison.strictly_beats_pokulevskii_ceiling` and `BandComparison.strictly_beats_pokulevskii_rate`).
-- **New Behrend `4c` constant bound (under the standard reflection-doubling integer transfer):**
-  - Base-2 convention: $C_{4c} < \mathbf{2.50536707478}$ (beats Pokulevskii's `2.5053671906` and our earlier two-sided bound `2.50536707966`).
-  - Natural-log convention: $\sqrt{8 \ln(1/\lambda_-)} < \mathbf{2.08585491075}$.
-- **Deterministic pinned witness SHA-256 (9 pure-integer steps from `10^10`):**
-  `fab9ee77e4d573e609a192df8a5cd163abf9485d6402b02735f5df3334ef2d58`
+The lower endpoint exceeds the [earlier study's upper endpoint](../tower_envelope/README.md)
+for the fixed parameters of [Danil Pokulevskii](https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367)
+by $44/10^{11}$. Both studies use [Deldor14's geometry](https://github.com/Deldor14/open-math-agents/tree/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window).
+The earlier endpoint $0.58050965873$ belongs to the seven-step comparison.
+The upper bounds apply to their respective operators only.
 
-## Offline Replay (Python 3.10+ & Lean 4.35.0)
+- **Verified computation.** Two implementations check 4,227,201 grid nodes and 514 bands. The minimum scaled lower and upper slacks are 313450399848 and 585465429190.
+- **Proof-checked.** Lean checks the band arithmetic and comparison under the stated laws. The two `strictly_beats_pokulevskii_*` declarations compare endpoint numbers. The connection from the geometry to the operator hypotheses uses the paper and the numerical certificates.
+- **Derived, conditional.** The lower rate gives the base-two threshold $2.50536707478$ and the natural-log threshold $2.08585491075$. The Lean conclusion `tower_4c_asymptotic_250536707478` requires `DiscreteTowerRealization`, $u\ge4$, $2^{u^2}\le N\le 2^{(u+1)^2}$ and the explicit size hypothesis `hM_thresh`. The classical benchmark uses a different embedding condition. Establishing the optimized discrete realization is a separate obligation. Erdős #142 remains open.
+
+## Reproduce from a clean checkout
+
+Run these commands here with Python 3.10+ and the toolchain in [lean-toolchain](lean-toolchain) installed via elan. The full replay needs a writable study directory and uses only the Python standard library.
 
 ```sh
-lean -s65536 -j1 -DwarningAsError=true Certificate.lean
-python -B generate.py
-python -B verify.py record_witness.bin
-python -I -B independent_dual.py record_witness.bin Certificate.lean
+python -B replay.py --check
+python -B replay.py
 ```
+
+The first command checks [17 tracked files](SHA256SUMS.txt) against Git bytes, allowing CRLF checkout conversion for text. It reconstructs the historical JSON from the Lean rows and checks its digest. This quick check alone does not recalculate the geometry.
+
+The full command repeats the quick check, compiles both modules with warnings as errors, checks 27 axiom reports, regenerates the witness from the constant $10^{10}$ in nine integer steps and compares both checker outputs with the saved logs. It uses a fresh temporary directory each time. Existing local outputs are left untouched.
+
+| Generated file | SHA-256 |
+| --- | --- |
+| `record_witness.bin` | `fab9ee77e4d573e609a192df8a5cd163abf9485d6402b02735f5df3334ef2d58` |
+| `record_cert_data.json` | `2cb13e54209146ef933dac2c59c8a9bb1c3ece34984646c2a83e715a3ed642ce` |
+
+The original checksum list mixed checkout-specific line endings with generated files. The corrected list covers tracked inputs only, excluding the list itself. The certificate, transfer proof, paper and recorded outputs are unchanged.
