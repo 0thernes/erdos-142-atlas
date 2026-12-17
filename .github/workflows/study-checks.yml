@@ -8,8 +8,7 @@ on:
       - 'lab/prefix_profiles/**'
       - 'lab/two_schedules/**'
       - 'lab/fixed_cutoff/**'
-      - 'docs/research/interrupted-audit/CountDoubling.lean'
-      - 'docs/research/interrupted-audit/Doubling.txt'
+      - 'docs/research/interrupted-audit/**'
       - 'lab/adjacent_persistence/**'
       - 'PREFIX_AND_GAP.md'
       - 'scripts/check_prefix_and_gap.py'
@@ -29,6 +28,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -B scripts/check_prefix_and_gap.py
+      - name: Recompute the December review from its two input revisions
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin d145b156e6e38ba3ff8643511d0bb1bb25742fce 3d84b66a678c2cabe984d8d3dd3ed3d53c7589d5
+          audit=docs/research/interrupted-audit
+          python -B "$audit/review_check.py" --full
+          python -B "$audit/crosscheck_escape.py" | diff -u <(sed -n '/^period 12 /,$p' "$audit/Escape.txt") -
 
   two-schedules:
     name: Replay both schedules, fixed cutoffs and the count obstruction
@@ -77,9 +83,11 @@ jobs:
           grep ' depends on axioms: ' verification.txt > "$work/FixedCutoff.txt"
           cp FixedCutoff.lean "$audit/CountDoubling.lean" "$work/"
           cp "$audit/Doubling.txt" "$work/CountDoubling.txt"
+          cp "$audit/Escape.lean" "$work/"
+          grep ' depends on axioms: ' "$audit/Escape.txt" > "$work/Escape.txt"
           cd "$work"
           export LEAN_PATH="$work" LEAN_NUM_THREADS=1
-          for module in FixedCutoff CountDoubling; do
+          for module in FixedCutoff CountDoubling Escape; do
             "$bin/lean" -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" > "$module.out" || { cat "$module.out"; exit 1; }
             diff -u "$module.txt" "$module.out"
             "$bin/leanchecker" "$module"
