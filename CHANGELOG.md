@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- [Signed projections v1.0.0](https://github.com/0thernes/erdos-142-frontier-dossier/tree/71d19d4f46b9a97b922bafd6c9a4512e6d3f0ab5/lab/signed_slots) · 17 December 2026 · proof-checked. For inclusion-maximal progression-free sets the first length threshold drops from 12 to 10 with three classes, and from 20 to 16 with one. The paper and Lean proof cover all stages. The maximum-size asymptotic remains open.
+
 - [Sharp overlap tests on the 21-grid](https://github.com/0thernes/erdos-142-frontier-dossier/tree/f691373f5918d8bba147435b34454c2ea9f74357/lab/torus_overlap) · 17 December 2026. In a hypothetical 163-point example, some line of sizes 19, 18, 18 has union at most 41 in the single-maximum profile or 45 in the double-maximum profile. Lean verifies these thresholds and sharp examples under the vertical cap constraints. The [stand-alone triple question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) remains open.
 - Link the merged 4c2 contribution and distinguish the release tag from the source version.
 
