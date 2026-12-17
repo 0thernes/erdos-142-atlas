@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-01 US Pacific",
+  "label": "proof-checked",
+  "scope": "Four successful Windows elaborations in one interrupted manifest replay. The two narrowed inputs are GrokBeta3 and Opus142Vacuity. Each source hash and Git blob below matches the named source commit. Other manifest inputs were development copies. The remaining 19 cases have no verdict in this receipt.",
+  "source_commit_for_listed_inputs": "eff2c919f3458c8c2b17f622534ddd30024ae91d",
+  "command": "pwsh -NoProfile -File lean_ci_replay.ps1 -Root <source> -Work <work> -WaitMinutes 2 -MemoryWaitMinutes 1",
+  "runner_git_blob": "b7cdd5767ead4fa67bc0cca5222a749fd72b8e2b",
+  "limits_GiB": {
+    "minimum": 6,
+    "maximum": 10,
+    "headroom": 5
+  },
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "72c0a4648ab62d881b1d133312509813a348d6fd",
+  "prerequisite": "Build completed successfully (1032 jobs).",
+  "prebuild_log_sha256": "250097f96b23c10a9392bc461a11cf934e5d8476ee1e0b0bfcbd24ec7d20d932",
+  "receipt_encoding": "SHA-256 of original source, log and olean bytes. Axiom reports are verbatim compiler output.",
+  "rows": [
+    {
+      "source": "grok-dossier/lean-ci/proofs/GrokLogConcave.lean",
+      "source_sha256": "40c2e55e5fb24f66095ae91cf0ffac1dfa46662453ed24bcfac59e7dd584537c",
+      "source_git_blob": "9363ef3dee1418496d20e3da77a16d307ddb08d5",
+      "log_sha256": "3a652abb5177587f5fa05f00ff8296d8c6f777c9e8aa4031d04f1b48fd2d3125",
+      "olean_sha256": "69bc50664239b74c455640e2b8e5e97dde32d2ece92fcea8ebfc2e11ecb3ddb5",
+      "exit": 0,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "sorryAx_theorems": 0,
+      "peak_GiB": 0.54,
+      "cap_GiB": 6.525390625,
+      "free_commit_GiB_at_start": 11.525390625,
+      "axiom_reports": [
+        "'GrokLogConcave.fail_58' does not depend on any axioms",
+        "'GrokLogConcave.fail_59' does not depend on any axioms",
+        "'GrokLogConcave.fail_63' does not depend on any axioms",
+        "'GrokLogConcave.fail_64' does not depend on any axioms",
+        "'GrokLogConcave.fail_65' does not depend on any axioms",
+        "'GrokLogConcave.fail_74' does not depend on any axioms",
+        "'GrokLogConcave.all_fail' depends on axioms: [propext]",
+        "'GrokLogConcave.r3_used' does not depend on any axioms"
+      ]
+    },
+    {
+      "source": "grok-dossier/lean-ci/proofs/GrokBeta3.lean",
+      "source_sha256": "7bf77e838b81081b84aa87cb337e68634e1a41a9e8750110ac8424cdd2de1ce5",
+      "source_git_blob": "b6936d2840816587a737bd3a74ecec807f7deda9",
+      "log_sha256": "79bb99596b630dea6bdc45487042ec8a958b24d9ea2a8cbebfcfa4040cd483dc",
+      "olean_sha256": "14c1f89ef59cc182b79b6f0b9d56ab25dd5dc740314ba7b1f89e4f9660162e32",
+      "exit": 0,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "sorryAx_theorems": 0,
+      "peak_GiB": 0.637,
+      "cap_GiB": 6.40716552734375,
+      "free_commit_GiB_at_start": 11.40716552734375,
+      "axiom_reports": [
+        "'GrokBeta3.word27_free_26' depends on axioms: [propext]",
+        "'GrokBeta3.word27_fails_27' depends on axioms: [propext]",
+        "'GrokBeta3.word52_free_51' depends on axioms: [propext]",
+        "'GrokBeta3.word52_fails_52' depends on axioms: [propext]"
+      ]
+    },
+    {
+      "source": "grok-dossier/lean-ci/proofs/BehrendRounding.lean",
+      "source_sha256": "756fb6ac38cdd12037c1489bf7fa905a23d3270778c5a2f8269c0e7de296aa26",
+      "source_git_blob": "d2e59f448be03f9d761a54d6fee1c81ba4e41edb",
+      "log_sha256": "01c0b0962cf3dcea758bc4c3cfe83f382798c1c6dd9d92780040c37058a54dd9",
+      "olean_sha256": "f6722f38f1cfb0ea956ce71455793a74fde0b1af61c33458ae7a7a186ff53086",
+      "exit": 0,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "sorryAx_theorems": 0,
+      "peak_GiB": 2.134,
+      "cap_GiB": 6.279254913330078,
+      "free_commit_GiB_at_start": 11.279254913330078,
+      "axiom_reports": [
+        "'BehrendRounding.rounding_loss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BehrendRounding.nearest_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BehrendRounding.nearest_loss_small' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "source": "opus-dossier/lean/Opus142Vacuity.lean",
+      "source_sha256": "e0db64d09c9963c74370c315aa2b18a0c4aee3da7add1a752f6bf6d05862a52c",
+      "source_git_blob": "0339ebc2dc40c77deea7494866de16fde84643ed",
+      "log_sha256": "2422587d57184cfa8d17051dcccd53450fb5f6e5196acbc5fc3aba226591b178",
+      "olean_sha256": "c17832eef058116e4fdaa5630b7ec82c9ca0441d94b2a34d388021e2e40f6989",
+      "exit": 0,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "sorryAx_theorems": 0,
+      "peak_GiB": 2.664,
+      "cap_GiB": 6.269317626953125,
+      "free_commit_GiB_at_start": 11.269317626953125,
+      "axiom_reports": [
+        "'Opus142.erdos_142_with_tautological_answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Opus142.erdos_142_exists_answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Opus142.erdos_142_isTheta_with_tautological_answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Opus142.maxCard_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Opus142.maxCard_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Opus142.maxCard_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Opus142.sparse_defect' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ]
+}

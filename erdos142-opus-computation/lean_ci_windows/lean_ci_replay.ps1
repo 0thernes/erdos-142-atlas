@@ -16,7 +16,8 @@ param(
   [double] $MinGB = 6,
   [double] $HeadroomGB = 5,
   [int] $WaitMinutes = 45,
-  [int] $MemoryWaitMinutes = $WaitMinutes
+  [int] $MemoryWaitMinutes = $WaitMinutes,
+  [switch] $ListSources
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path -LiteralPath $Root).Path.TrimEnd('\')
@@ -29,17 +30,33 @@ $Jobs = 1
 $ci = Join-Path $Root 'grok-dossier\lean-ci'
 $runAll = Get-Content -LiteralPath (Join-Path $ci 'run_all.sh') -Raw
 
-# Parse WAVE1..WAVE4 from run_all.sh so the file list stays the source manifest.
+# Read the declarative subset used by run_all.sh. Reject partial parses before
+# touching the work directory. This also keeps the port independent of Bash.
 $waves = @()
-foreach ($m in [regex]::Matches($runAll, 'WAVE(\d)="([^"]*)"', 'Singleline')) {
-  $waves += ,@($m.Groups[2].Value -split '\s+' | Where-Object { $_ })
+$refs = @()
+foreach ($m in [regex]::Matches($runAll, '(?m)^WAVE([0-9]+)="([^"]*)"\r?$')) {
+  $id = $waves.Count + 1
+  if ($m.Groups[1].Value -cne [string]$id) { throw "Expected WAVE$id in dependency order" }
+  $sources = @($m.Groups[2].Value.Trim() -split '\s+')
+  foreach ($src in $sources) {
+    if ($src -cnotmatch '^(?:[a-zA-Z0-9_-][a-zA-Z0-9_.-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.lean$') {
+      throw "Invalid source in WAVE$id"
+    }
+  }
+  $waves += ,$sources
+  $refs += '$WAVE' + $id
 }
-if ($waves.Count -ne 4) { throw "expected 4 waves in run_all.sh, found $($waves.Count)" }
+$lists = [regex]::Matches($runAll, '(?m)^FILES="([^"]*)"\r?$')
+if (-not $waves.Count -or $lists.Count -ne 1 -or
+    (($lists[0].Groups[1].Value.Trim() -split '\s+') -join ' ') -cne ($refs -join ' ')) {
+  throw 'Dependency waves disagree with FILES in run_all.sh'
+}
 $files = @($waves | ForEach-Object { $_ })
 
 if (@($files | Group-Object { [IO.Path]::GetFileName($_) } | Where-Object Count -gt 1).Count) {
   throw 'Duplicate Lean module basenames in the manifest'
 }
+if ($ListSources) { $files; return }
 Enter-MathlibLock -Owner 'manifest replay' -WaitMinutes $WaitMinutes
 try {
   [void][IO.Directory]::CreateDirectory($Work)
@@ -68,7 +85,8 @@ try {
   $manifest = foreach ($f in $files) {
     $src = Join-Path $Root ($f -replace '/', '\')
     Copy-Item -LiteralPath $src -Destination $Work
-    $h = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLower()
+    $copy = Join-Path $Work ([IO.Path]::GetFileName($f))
+    $h = (Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash.ToLowerInvariant()
     "$h  $f"
   }
   $manifest | Set-Content -LiteralPath (Join-Path $Work 'SOURCES.sha256') -Encoding utf8

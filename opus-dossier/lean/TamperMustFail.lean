@@ -3,7 +3,8 @@ Negative tamper control for `Opus142Vacuity.lean`. This file MUST FAIL to compil
 it claims `N ~ 2N`, which is false, using the same proof term (`IsEquivalent.refl`)
 that proves the tautological answer. A non-zero exit code is the expected result.
 -/
-import Mathlib
+import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+import Mathlib.Data.Real.Basic
 
 open Asymptotics Filter
 

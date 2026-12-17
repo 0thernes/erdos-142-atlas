@@ -1,6 +1,7 @@
 """Windows integration checks using small processes and a core-only Lean fixture."""
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -69,6 +70,34 @@ Exit-CappedSlot $third
         subprocess.run(["pwsh", "-NoProfile", "-File", script, HERE / "capped_common.ps1", self.tmp / "slots"],
                        check=True, timeout=30)
 
+    def test_current_repository_manifest(self):
+        root = HERE.parents[1]
+        script = (root / "grok-dossier/lean-ci/run_all.sh").read_text(encoding="utf-8")
+        waves = dict(re.findall(r'^(WAVE[0-9]+)="([^"]*)"$', script, re.M))
+        order = re.search(r'^FILES="([^"]*)"$', script, re.M)[1].split()
+        expected = [path for ref in order for path in waves[ref.removeprefix("$")].split()]
+        result = self.run_script("lean_ci_replay.ps1", "-Root", root, "-ListSources",
+                                 "-Work", self.tmp / "unused")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.splitlines(), expected)
+        self.assertFalse((self.tmp / "unused").exists())
+
+    def test_reject_inconsistent_manifest_before_lock_or_cleanup(self):
+        ci = self.tmp / "grok-dossier/lean-ci"
+        ci.mkdir(parents=True)
+        cases = [
+            ('WAVE1="A.lean"\nWAVE3="B.lean"', '$WAVE1 $WAVE3'),
+            ('WAVE1="A.lean"\nWAVE2="B.lean"', '$WAVE1'),
+            ('WAVE1="A.lean"\nWAVE2="B.lean"', '$WAVE2 $WAVE1'),
+            ('WAVE1="../A.lean"', '$WAVE1'),
+            ('WAVE1="A.lean sub/A.lean"', '$WAVE1'),
+        ]
+        for waves, refs in cases:
+            with self.subTest(waves=waves, refs=refs):
+                (ci / "run_all.sh").write_text(f'{waves}\nFILES="{refs}"\n')
+                result = self.run_script("lean_ci_replay.ps1", "-Root", self.tmp, "-ListSources")
+                self.assertNotEqual(result.returncode, 0)
+
     def test_two_entry_points_and_failed_receipt(self):
         ci = self.tmp / "grok-dossier/lean-ci"
         ci.mkdir(parents=True)
@@ -85,7 +114,11 @@ Exit-CappedSlot $third
             path = self.tmp / rel
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(source + "\n")
-        (ci / "run_all.sh").write_text("".join(f'WAVE{i}="{name}"\n' for i, name in enumerate(sources, 1)))
+        sources.append("Fifth.lean")
+        (self.tmp / sources[-1]).write_text("import B\nexample : a = 1 := rfl\n")
+        (ci / "run_all.sh").write_text(
+            "".join(f'WAVE{i}="{name}"\n' for i, name in enumerate(sources, 1))
+            + 'FILES="$WAVE1 $WAVE2 $WAVE3 $WAVE4 $WAVE5"\n')
         work = self.tmp / "work [literal]"
         skipped = self.run_script("lean_ci_replay.ps1", "-Root", self.tmp, "-Work", work,
                                   "-MinGB", "65536", "-MaxGB", "65536", "-MemoryWaitMinutes", "0")
@@ -99,12 +132,13 @@ Exit-CappedSlot $third
         prebuild = work / "prebuild.log"
         self.assertEqual(replay.returncode, 0, replay.stdout + replay.stderr +
                          (prebuild.read_text(encoding="utf-8") if prebuild.exists() else ""))
-        self.assertIn("Verified 4 Lean compilation receipts", (work / "expect.txt").read_text())
+        self.assertIn("Verified 5 Lean compilation receipts", (work / "expect.txt").read_text())
+        self.assertIn("RESULT Fifth.lean rc=0", (work / "results.txt").read_text())
         elab = self.run_script("lean_elab.ps1", "-Folder", self.tmp, "-EnvFile", work / "ENV.txt",
                                "-Files", "A.lean,B.lean", *lean_cap)
         self.assertEqual(elab.returncode, 0, elab.stdout + elab.stderr)
         self.assertIn("RESULT B rc=0 errors=0", elab.stdout)
-        (self.tmp / sources[-1]).write_text("theorem deliberatelyUnproved : True := by sorry\n")
+        (self.tmp / sources[3]).write_text("theorem deliberatelyUnproved : True := by sorry\n")
         bad = self.run_script("lean_ci_replay.ps1", *args)
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("unproved declaration", (work / "expect.txt").read_text())

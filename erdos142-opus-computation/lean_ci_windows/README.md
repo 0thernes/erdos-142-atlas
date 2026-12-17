@@ -10,7 +10,9 @@ Both are bash scripts, and `run_all.sh` does not work on Windows:
 - It extends `LEAN_PATH` with `:`. Lean on Windows separates `LEAN_PATH` entries with `;`, and Windows paths contain `:` themselves.
 - It relies on the work folder lying inside `lean-ci/`. Lean 4.33 refuses an input file outside its root directory, which defaults to the working directory, and derives the module name (`import FV142BridgeB`) from the path under that root.
 
-This folder holds a PowerShell port. It reads the source manifest from `run_all.sh` itself (the `WAVE1` to `WAVE4` lists), compiles in the same dependency waves, writes the same `RESULT` lines, and applies the acceptance rules of `expect.sh`. It edits no source file.
+This folder holds a PowerShell port. It reads the source manifest from `run_all.sh` itself (all numbered `WAVE` lists in the order declared by `FILES`), compiles in the same dependency waves, writes the same `RESULT` lines, and applies the acceptance rules of `expect.sh`. It edits no source file.
+
+Use `pwsh -NoProfile -File lean_ci_replay.ps1 -Root <atlas> -ListSources` to inspect the ordered manifest. The runner checks the declared waves and paths before preparing the work directory. It hashes the copies supplied to Lean.
 
 | File | What it does |
 |---|---|
@@ -72,3 +74,7 @@ Origin/main `ee93511`, 2026-12-01 10:39 to 10:46 PT: all 17 receipts were accept
 - `opus-dossier/lean/TamperMustFail.lean` fails with the required type mismatch on `IsEquivalent.refl`.
 
 Compiling is not the same as checking that a statement says what its prose claims; the statement-fidelity review of these files is separate work.
+
+## Recovered Windows results from December 1, 2026
+
+The [four-source replay](windows_import_replay_20261201.json) and [two targeted checks](windows_targeted_replay_20261201.json) record five successful compilations and the expected type error for the false equivalence. Their source hashes identify the historical files. The current manifest also includes later additions. A new run needs its own complete set of results.

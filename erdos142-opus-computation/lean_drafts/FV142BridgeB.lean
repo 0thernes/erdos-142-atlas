@@ -27,7 +27,17 @@ d13f23b), so its statement is re-derived here (step 3b) rather than imported; th
 Lean v4.33.1 / Mathlib 0df444a. `OAI.QuantitativeDensityTheorem` enters only as a hypothesis.
 No `axiom`, `native_decide` or `implemented_by` is used.
 -/
-import Mathlib
+import Mathlib.Algebra.Module.NatInt
+import Mathlib.Data.ENat.Lattice
+import Mathlib.Data.Set.Card
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 open Filter Topology Asymptotics
 
