@@ -1,6 +1,8 @@
 """Regression tests for the atlas prose scanner against Markdown and TeX source."""
 import importlib.util
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "lint_math_prose.py"
@@ -13,6 +15,15 @@ class MathProse(unittest.TestCase):
     def check(self, source, expected=(), *, tex=False):
         findings = [(number, kind) for number, kind, _ in scanner.lint(source, tex=tex)]
         self.assertEqual(findings, list(expected))
+
+    def test_baseline_keeps_a_paper_specific_reason(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "baseline.json"
+            path.write_text('{"files":{"paper.tex":{"reason":"PDF metadata"}}}', encoding="utf-8")
+            with patch.object(scanner, "BASELINE", path):
+                scanner.write_baseline({"paper.tex": {"ascii-operator": 1}})
+                self.assertEqual(scanner.load_baseline()["files"]["paper.tex"],
+                                 {"reason": "PDF metadata", "counts": {"ascii-operator": 1}})
 
     def test_fenced_diagrams_and_powershell(self):
         self.check("~~~~mermaid\nA --> B\n```\n~~~\nErdos\n~~~~\n"

@@ -814,7 +814,7 @@ def ingest_repo_claims() -> Tuple[List[Claim], List[dict]]:
         ),
         Claim(
             id="N12", seat="Neon", zone="Meta", cls="error",
-            statement="Wave 3 exhaustive 848-file cross-seat audit: (1) scripts/build_white_paper.py line 66 falsely writes |states(beta_k(D))|=I_k(2D) instead of true universal I_k((k-1)D); (2) lab/out/beta3_D19.json & beta3_D20.json are 0-byte invalid JSONs; (3) opus-dossier/DOSSIER_ROUND3.md commits TRUSTED_BUILD_PLACEHOLDER & APAP_PLACEHOLDER; (4) Grok GR61 falsely asserts no saturation values in repo",
+            statement="Wave 3 exhaustive 848-file cross-seat audit: (1) scripts/build_white_paper.py line 66 falsely writes |states(beta_k(D))|=I_k(2D) instead of true universal I_k((k-1)D); (2) lab/out/beta3_D19.json & beta3_D20.json were empty at audit time (since repaired in GR77); (3) opus-dossier/DOSSIER_ROUND3.md commits TRUSTED_BUILD_PLACEHOLDER & APAP_PLACEHOLDER; (4) Grok GR61 falsely asserts no saturation values in repo",
             proof_status="verified",
             evidence=["neon4-dossier/WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md", "scripts/build_white_paper.py", "opus-dossier/DOSSIER_ROUND3.md"],
             status="open", host_group="Z", length_regime="all_k", forbidden_steps="all",

@@ -3741,11 +3741,15 @@
     },
     {
       "D": 19,
-      "error": "pending or failed (see beta_extension.log)"
+      "error": "MemoryError",
+      "diagnostic": "beta3_D19.err",
+      "independent_bound": "B052"
     },
     {
       "D": 20,
-      "error": "pending or failed (see beta_extension.log)"
+      "error": "MemoryError",
+      "diagnostic": "beta3_D20.err",
+      "independent_bound": "B052"
     }
   ],
   "neon_plateau": [

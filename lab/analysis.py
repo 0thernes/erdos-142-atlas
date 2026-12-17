@@ -171,6 +171,11 @@ for D in range(1, 21):
         try:
             obj = json.loads(cached.read_text(encoding="utf-8"))
             if obj.get("k") == 3 and obj.get("cutoff") == D:
+                if obj.get("status") == "failed":
+                    beta_rows.append({"D": D, "error": obj["error"],
+                                      "diagnostic": obj["diagnostic"],
+                                      "independent_bound": obj["independent_bound"]})
+                    continue
                 frac = Fraction(obj["density"])
                 beta_rows.append({
                     "D": D, "beta": str(frac), "beta_float": float(frac),

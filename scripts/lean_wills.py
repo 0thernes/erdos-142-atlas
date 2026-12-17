@@ -110,7 +110,7 @@ def _coverage_will(row: dict[str, str]) -> str:
     """A disposition for a Lean coverage row, derived from its status and note."""
     status = norm(row.get("status") or "")
     note = (row.get("note") or "").strip()
-    tail = (" The note says: " + note) if note else ""
+    tail = (". " + note) if note else ""
     if status.startswith("proved"):
         return ("keep as a kernel-checked witness and re-run the Lean CI job on every release" + tail)
     if status.startswith("partial"):
@@ -293,15 +293,15 @@ def _backlog_will(row):
 
 
 def _missing_will(row):
-    """A disposition for a Lean item that is not yet covered.
-
-    The missing inventory names the gap for each claim that has no Lean
-    statement yet.  The gap is the move.
-    """
+    """Retain completed proofs while distinguishing explicit outstanding gaps."""
     gap = (row.get("gap") or "").strip()
     note = (row.get("note") or "").strip()
-    if norm(row.get("in_coverage") or "") == "no":
+    covered = norm(row.get("in_coverage") or "")
+    if covered == "no":
         return "add this statement to the Lean coverage table with its gap closed: %s" % (gap or "state the general claim")
+    status = norm(row.get("lean_status") or "")
+    if covered == "yes" and status in {"proved", "decide"} and norm(gap) in {"", "none", "-", "—"}:
+        return _coverage_will({"status": status, "note": note})
     if gap and norm(gap) != "none":
         return "close the remaining gap for this statement: %s" % gap
     if note:

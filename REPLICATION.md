@@ -23,8 +23,9 @@ of truth; the registers are outputs.
 
     python lab/analysis.py
 
-Writes lab/out/results.json, lab/out/beta3.csv, lab/out/summary.md and the per-cutoff
-certificates lab/out/beta3_D*.json.
+Reads the cached per-cutoff records in lab/out/beta3_D*.json. Writes lab/out/results.json,
+lab/out/beta3.csv and lab/out/summary.md. The failure records at cutoffs 19 and 20
+preserve the Python diagnostics. See B052 for the independent result.
 
 ## 3. Run the tests
 

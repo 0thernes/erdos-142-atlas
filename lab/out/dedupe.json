@@ -274,8 +274,8 @@
         "claim_a": "ATLAS.md sec 3.3: the exact value at D=19 is open",
         "claim_b": "BOUND_ZOO B052: beta_3(D) = 8/27 exactly for 19 <= D <= 26 (Neon4 Rust solver + independent Rust verifier + C++ replay)",
         "type": "status/range",
-        "status": "open",
-        "resolution": "Not a contradiction in the mathematics: the canonical lab's own D=19 solve failed (lab/out/beta3_D19.json empty, lab/out/beta3_D19.err present) and the value comes from a different engine. Reword ATLAS sec 3.3 to say 'not computed by the canonical lab' rather than 'open'. Seat MC08."
+        "status": "resolved",
+        "resolution": "ATLAS section 3.3 distinguishes the failed Python run from the exact value. See MC08 and B052. Lean proves the density by a separate strict-prefix argument."
       },
       {
         "id": "MCC02",
@@ -471,11 +471,11 @@
       }
     ],
     "status_counts": {
-      "open": 32,
+      "open": 31,
       "closed": 8,
       "refuted": 3,
       "fixed": 2,
-      "resolved": 8
+      "resolved": 9
     }
   },
   "cycles": [
@@ -495,9 +495,9 @@
   "stratification": {
     "counts": {
       "object": 313,
-      "construction": 72,
+      "construction": 71,
       "asymptotic": 141,
-      "meta": 412
+      "meta": 413
     },
     "reflection_edges": []
   },
@@ -9496,22 +9496,22 @@
       "seat": "Grok",
       "zone": "Creepy",
       "cls": "problem",
-      "statement": "lab/out/beta3_D19.json and lab/out/beta3_D20.json are tracked 0-byte files; the matching .err files hold Python MemoryError traces. An empty JSON in the evidence folder looks like a result. The true values (8/27) exist only via B052 (Neon Rust + C++ replay). Opus E142-G-0628 notes the MemoryError only.",
+      "statement": "Empty output from failed solver attempts at cutoffs 19, 20 and 27 could be mistaken for evidence. Each JSON file now records the failure, links its diagnostic and points to the independent result. The failed runs supply no bound.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "beta3_D20.err",
-        "lab/out/beta3_D19.err",
-        "lab/out/beta3_D19.json (0 B)",
-        "lab/out/beta3_D20.json (0 B)"
+        "lab/out/beta3_D19.json",
+        "lab/out/beta3_D20.json",
+        "lab/out/beta3_D27_rust.json",
+        "lab/tests/test_lab.py"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -9519,11 +9519,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "FINDINGS:GR77",
+      "witness_dep": "sources:[\"lab/out/beta3_D19.json\",\"lab/out/beta3_D20.json\",\"lab/out/beta3_D27_rust.json\",\"lab/tests/test_lab.py\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "object",
-      "fingerprint_hash": "7401728e88d0cd1d62b4d14bdeeb88a5a76d3f026d70265755d862d4ec5e69bc",
+      "fingerprint_hash": "6ac1c4ce787967bbbe013b5287d742c7c4329fe0fed41b1ed99b14e50aa9c594",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -10489,22 +10489,24 @@
       "seat": "MCode",
       "zone": "Unknown",
       "cls": "blindspot",
-      "statement": "A bounded-period witness search is a LOWER-BOUND DEVICE: a periodic witness of density c/p proves only beta_k(D) >= c/p, so widening the search can never raise a recorded optimum whose exact value is already certified. The earlier short-witness search (periods 1..14) therefore cannot decide the question it was used to decide, and the same holds for the atlas's own period-bounded D=19 attempt, whose output lab/out/beta3_D19.json is empty while BOUND_ZOO B052 asserts the exact value 8/27 for D=19..26 from a different engine (Neon4 Rust solver). Two routes, one of which fails in-repo.",
+      "statement": "A search restricted to periods 1 through 68 gives a lower bound for the unrestricted period problem at cutoff 19 (B044). It establishes no matching upper bound. The failed Python finite-range computation is separate. B052 supplies independent upper certificates.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "derived",
       "evidence": [
-        "BOUND_ZOO B044, B052",
-        "lab/out/beta3_D19.json (empty) and lab/out/beta3_D19.err",
+        "ATLAS.md sec 3.3",
+        "B044",
+        "B052",
+        "lab/out/beta3_D19.err",
         "mcode-lab/results/roth_escape.json",
-        "seat MC05 (seats/mcode-report.md)"
+        "seats/mcode-report.md"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -10515,8 +10517,8 @@
       "witness_dep": "FINDINGS:MC05",
       "cycle_hint": "",
       "formula_class_guarded": true,
-      "stratum": "construction",
-      "fingerprint_hash": "35d42806a878602e7496a9e7cf21b52731a0ca0705f1755bc6f9ae8eff521dd9",
+      "stratum": "object",
+      "fingerprint_hash": "ed407311d261791152805557e987691186b6c34a32aa02c1d98570351b57714c",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -10598,23 +10600,23 @@
       "seat": "MCode",
       "zone": "Meta",
       "cls": "conflict",
-      "statement": "ATLAS.md sec 3.3 says 'The exact value at D=19 is open' while BOUND_ZOO B052 asserts beta_3(D) = 8/27 exactly for 19 <= D <= 26 (Neon4 Rust solver + independent Rust verifier + C++ replay). Not a contradiction in the mathematics: the canonical lab's OWN D=19 attempt failed (lab/out/beta3_D19.json is 0 bytes with lab/out/beta3_D19.err) and the value comes from a different engine. The wording should say 'not computed by the canonical lab' rather than 'open'.",
+      "statement": "ATLAS section 3.3 now distinguishes the failed Python computation at cutoff 19 from the solved mathematical problem. The independent strict-prefix proof in Lean gives beta_3(19) = 8/27.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
-      "proof_status": "derived",
+      "proof_status": "proof-checked",
       "evidence": [
         "ATLAS.md sec 3.3",
-        "BOUND_ZOO B044, B052",
-        "lab/out/beta3_D19.json, lab/out/beta3_D19.err",
-        "seat MC08 (seats/mcode-report.md)",
-        "seats/CONFLICTS.tsv MCC01"
+        "B052",
+        "lean/Cutoff19Rigidity.lean",
+        "seats/CONFLICTS.tsv MCC01",
+        "seats/mcode-report.md"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -10626,7 +10628,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "849ccf50b5299636d567fa90358b87a1b309b7262e0f1d96bb5b8b219e4de1b7",
+      "fingerprint_hash": "12822a4ba3c109f477486213e2366a99e171774a07a24d3f5b878f9030ff494a",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -11096,7 +11098,7 @@
       "seat": "Astra",
       "zone": "Creepy",
       "cls": "issue",
-      "statement": "Two zero-byte legacy JSON outputs are failed memory-limited runs; later exact certificates resolve the density at cutoffs 19 and 20.",
+      "statement": "The original runs at cutoffs 19 and 20 exhausted memory. The former empty outputs now identify these failures. B052 supplies independent proofs of the density.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
@@ -11122,7 +11124,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "object",
-      "fingerprint_hash": "59ced319e23a52aa597c1d4fbca8171eae3eff316a9e5017b4fe5c2f5b689af8",
+      "fingerprint_hash": "386f4f1b95515bd4c35dcab148231230d42c2c42645e8430872ed489377e791d",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -11132,22 +11134,21 @@
       "seat": "MCode",
       "zone": "Meta",
       "cls": "gap",
-      "statement": "requirements.txt in this atlas is EMPTY, yet scripts/build_white_paper.py imports 'markdown' and 'yaml' and lab/analysis.py re-runs the verified certificates. The white-paper pack therefore cannot be rebuilt from a clean environment: this seat hit ModuleNotFoundError and had to fall back on a system interpreter that happened to have markdown 3.11.3. The build standard's B01/B02 (reproducible build, pinned toolchains) is not satisfiable as written. Declaring the two dependencies and pinning them is a two-line fix.",
+      "statement": "The former empty requirements file omitted dependencies needed to build the compendium. It now pins Markdown, PyYAML, the math renderer and the PDF and XML checks. Building also requires the external tools documented by the paper builder.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
       "evidence": [
-        "build attempt 2026-11-30",
-        "requirements.txt (0 bytes)",
-        "scripts/build_white_paper.py imports",
-        "seat MC13 (seats/mcode-report.md)"
+        "requirements.txt",
+        "scripts/build_white_paper.py",
+        "seats/mcode-report.md"
       ],
       "confidence": 0.5,
       "supports": [],
       "contradicts": [],
       "dual_of": null,
       "subsumes": [],
-      "status": "open",
+      "status": "fixed",
       "host_group": "Z",
       "length_regime": "k=3",
       "forbidden_steps": "all",
@@ -11159,7 +11160,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "6de87708f55e7314a2a498e3c3f9530d192cb27cfab0f3cf13b6483cd130fe55",
+      "fingerprint_hash": "3df58f4a20219165bb473148e08bfdf10ff4d56fbf983dcad142eb3ad5a192b3",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -21158,15 +21159,16 @@
       "seat": "Codex",
       "zone": "D-flow",
       "cls": "gap",
-      "statement": "For three-term cutoffs 19 through 26, every interval length 27q+14 has finite maximum 8(q+1). The period-27 lower construction was published by Halbeisen and Halbeisen in 2005. The cutoff-19 interval certificate gives the matching upper bound and sharp additive constant 104.",
+      "statement": "At three-term cutoffs 19 through 26, the maximum on a labelled interval of length 27q+14 is 8(q+1). The unique optimizer repeats the eight residues of Halbeisen and Halbeisen (2005), truncated to the interval. Lean proves the sharp intercept 104 and all equality cases.",
       "quantifiers": "for all q and D",
       "conditions": "q a nonnegative integer, 19 <= D <= 26, n = 27q + 14",
-      "proof_status": "computer-assisted",
+      "proof_status": "proof-checked",
       "evidence": [
         "B052",
         "Halbeisen and Halbeisen (2005), p. 119",
         "lab/neon_plateau_replay/README.md",
-        "lean/Cutoff19Plateau.lean"
+        "lean/Cutoff19Rigidity.lean",
+        "lean/Cutoff19Steps.lean"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -21184,8 +21186,8 @@
       "witness_dep": "FINDINGS:CDXPL19",
       "cycle_hint": "",
       "formula_class_guarded": true,
-      "stratum": "object",
-      "fingerprint_hash": "c2cf9df963fc5422b0f132cef53e2c95a6d245482f3ac1c2b1cfd99bb00b738c",
+      "stratum": "meta",
+      "fingerprint_hash": "fb44d57461853b25cebb14bf18413475b20dd7cc69f1beb9b1d7e879ae5c4045",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -34303,7 +34305,7 @@
       "seat": "Neon",
       "zone": "Meta",
       "cls": "error",
-      "statement": "Wave 3 exhaustive 848-file cross-seat audit: (1) scripts/build_white_paper.py line 66 falsely writes |states(beta_k(D))|=I_k(2D) instead of true universal I_k((k-1)D); (2) lab/out/beta3_D19.json & beta3_D20.json are 0-byte invalid JSONs; (3) opus-dossier/DOSSIER_ROUND3.md commits TRUSTED_BUILD_PLACEHOLDER & APAP_PLACEHOLDER; (4) Grok GR61 falsely asserts no saturation values in repo",
+      "statement": "Wave 3 exhaustive 848-file cross-seat audit: (1) scripts/build_white_paper.py line 66 falsely writes |states(beta_k(D))|=I_k(2D) instead of true universal I_k((k-1)D); (2) lab/out/beta3_D19.json & beta3_D20.json were empty at audit time (since repaired in GR77); (3) opus-dossier/DOSSIER_ROUND3.md commits TRUSTED_BUILD_PLACEHOLDER & APAP_PLACEHOLDER; (4) Grok GR61 falsely asserts no saturation values in repo",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "verified",
@@ -34329,7 +34331,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "867c09765780024879db6e1d03fb5cee7c150456507873450a6001183b5e6666",
+      "fingerprint_hash": "9e852aaacfad7130823d41358ea1a955ed95618e8cd4633317ae6f8adc176432",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

@@ -5,7 +5,7 @@
 //           (parses lean/MultiSpeciesCertData.lean, checks ALL 2,106 exact i128 Bernstein subcells
 //            for B->B, B->G, G->F + volume eigenvalue + 2 negative sharpness controls 0.559500, 0.560000)
 //   Link 2: Sub-Krawtchouk Full-Localizing Lasserre Chain
-//           (exact Cholesky PSD on ALL 12 lines of Cap(F_3^2), ALL 20 3-APs of H_3(10),
+//           (floating-point Cholesky PSD checks on ALL 12 lines of Cap(F_3^2), ALL 20 3-APs of H_3(10),
 //            and ALL 12 4-APs Order-2 56x56 localizing matrices of H_4(10) at q=17!)
 //   Link 4: World-First Prime-Square k=9 Cutoff Ladder (D=1,2,3,7,8) + Composite k=8 D=10 (43/56)
 //           bit-exact compressed-state SPFA (8,366,801 verified edges!) + 5 witnesses + 5 tampers!
@@ -14,8 +14,10 @@
 
 #![forbid(unsafe_code)]
 
+use std::env;
+use std::ffi::OsString;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 fn parse_int_array(src: &str, name: &str) -> Vec<i128> {
@@ -222,21 +224,44 @@ fn check_coupled_op(s_in: &SpeciesSpec, s_out: &SpeciesSpec, lo_p: i128, lo_q: i
     (true, cells)
 }
 
-fn verify_link1_multispecies(repo_root: &Path) {
-    let data_path = repo_root.join("lean").join("MultiSpeciesCertData.lean");
-    let src = fs::read_to_string(&data_path).expect("read MultiSpeciesCertData.lean");
-    let b_lo = parse_int_array(&src, "msBLo");
-    let b_hi = parse_int_array(&src, "msBHi");
-    let g_lo = parse_int_array(&src, "msGLo");
-    let g_hi = parse_int_array(&src, "msGHi");
-    let f_lo = parse_int_array(&src, "msFLo");
-    let f_hi = parse_int_array(&src, "msFHi");
-    let pts_b_lo = parse_nat_list(&src, "msPtsBLo");
-    let pts_b_hi = parse_nat_list(&src, "msPtsBHi");
-    let pts_g_lo = parse_nat_list(&src, "msPtsGLo");
-    let pts_g_hi = parse_nat_list(&src, "msPtsGHi");
-    let pts_f_lo = parse_nat_list(&src, "msPtsFLo");
-    let pts_f_hi = parse_nat_list(&src, "msPtsFHi");
+const CERTIFICATE: &str = "lean/MultiSpeciesCertData.lean";
+
+fn certificate_path(args: &[OsString]) -> Result<PathBuf, String> {
+    match args {
+        [] => {
+            let cwd = env::current_dir().map_err(|err| format!("cannot get working directory: {}", err))?;
+            cwd.ancestors()
+                .map(|dir| dir.join(CERTIFICATE))
+                .find(|path| path.is_file())
+                .ok_or_else(|| format!("cannot find {} above {}. Pass --repo-root PATH", CERTIFICATE, cwd.display()))
+        }
+        // Never silently verify a different checkout if the caller supplied a root.
+        [flag, root] if flag == "--repo-root" && !root.is_empty() => {
+            Ok(Path::new(root).join(CERTIFICATE))
+        }
+        _ => Err("usage: verify_v023_rust [--repo-root PATH]".to_owned()),
+    }
+}
+
+fn read_certificate() -> Result<String, String> {
+    let args: Vec<_> = env::args_os().skip(1).collect();
+    let path = certificate_path(&args)?;
+    fs::read_to_string(&path).map_err(|err| format!("cannot read {}: {}", path.display(), err))
+}
+
+fn verify_link1_multispecies(src: &str) {
+    let b_lo = parse_int_array(src, "msBLo");
+    let b_hi = parse_int_array(src, "msBHi");
+    let g_lo = parse_int_array(src, "msGLo");
+    let g_hi = parse_int_array(src, "msGHi");
+    let f_lo = parse_int_array(src, "msFLo");
+    let f_hi = parse_int_array(src, "msFHi");
+    let pts_b_lo = parse_nat_list(src, "msPtsBLo");
+    let pts_b_hi = parse_nat_list(src, "msPtsBHi");
+    let pts_g_lo = parse_nat_list(src, "msPtsGLo");
+    let pts_g_hi = parse_nat_list(src, "msPtsGHi");
+    let pts_f_lo = parse_nat_list(src, "msPtsFLo");
+    let pts_f_hi = parse_nat_list(src, "msPtsFHi");
 
     let fi: i128 = 4830911722;
     let k = 120usize;
@@ -606,9 +631,12 @@ fn verify_link4_witnesses() {
 
 fn main() {
     let t0 = Instant::now();
-    let repo_root = Path::new(r"Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142");
+    let src = read_certificate().unwrap_or_else(|err| {
+        eprintln!("error: {}", err);
+        std::process::exit(2);
+    });
     println!("=== SAFE RUST (#![forbid(unsafe_code)]) FULL v0.23.0 CHAIN VERIFICATION ===");
-    verify_link1_multispecies(repo_root);
+    verify_link1_multispecies(&src);
     verify_link2_subkrawtchouk();
     verify_link4_witnesses();
 
@@ -625,4 +653,28 @@ fn main() {
         total_edges,
         t0.elapsed().as_secs_f64()
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn explicit_root_is_used_verbatim_even_if_missing() {
+        let root = Path::new("missing checkout with spaces");
+        let args = ["--repo-root".into(), root.as_os_str().to_owned()];
+        assert_eq!(certificate_path(&args).unwrap(), root.join(CERTIFICATE));
+    }
+
+    #[test]
+    fn reject_empty_missing_extra_or_unknown_arguments() {
+        for args in &[
+            vec!["--repo-root".into(), OsString::new()],
+            vec!["--repo-root".into()],
+            vec!["--repo-root".into(), ".".into(), "extra".into()],
+            vec!["--unknown".into(), ".".into()],
+        ] {
+            assert!(certificate_path(args).is_err());
+        }
+    }
 }

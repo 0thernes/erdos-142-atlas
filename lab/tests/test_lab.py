@@ -85,6 +85,25 @@ class AtlasOutputs(unittest.TestCase):
         if "vertices" in beta.get(18, {}):
             self.assertEqual(beta[18]["vertices"], 7207773)
 
+    def test_failed_attempts_are_not_certificates(self) -> None:
+        rows = {row["D"]: row for row in self.data["beta3"]}
+        for cutoff, stem, key in ((19, "beta3_D19", "B052"), (20, "beta3_D20", "B052"),
+                                  (27, "beta3_D27_rust", "ASB10")):
+            with self.subTest(cutoff=cutoff):
+                data = json.loads((OUT / (stem + ".json")).read_text(encoding="utf-8"))
+                self.assertEqual((data["status"], data["cutoff"], data["k"]), ("failed", cutoff, 3))
+                self.assertIsNone(data["result"])
+                self.assertNotIn("density", data)
+                self.assertNotIn("periodic_word", data)
+                self.assertEqual(data["diagnostic"], stem + ".err")
+                log = (OUT / data["diagnostic"]).read_text(encoding="utf-8")
+                self.assertIn(data["error"], log.splitlines())
+                self.assertEqual(data["independent_bound"], key)
+                if cutoff in (19, 20):
+                    self.assertNotIn("beta", rows[cutoff])
+                    self.assertEqual(rows[cutoff]["error"], "MemoryError")
+                    self.assertEqual(rows[cutoff]["independent_bound"], key)
+
     def test_periods_are_witness_lengths(self) -> None:
         cases = json.loads((ROOT / "erdos142-codex-computation" / "certificates.json").read_text())
         records = {c["cutoff"]: c for c in cases if c["k"] == 3}

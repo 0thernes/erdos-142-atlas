@@ -281,8 +281,10 @@ def load_baseline() -> dict:
 
 def write_baseline(counts) -> None:
     files = {}
+    old = load_baseline()["files"]
     for rel in sorted(counts):
-        files[rel] = {"reason": reason_for(rel), "counts": dict(sorted(counts[rel].items()))}
+        reason = old.get(rel, {}).get("reason") or reason_for(rel)
+        files[rel] = {"reason": reason, "counts": dict(sorted(counts[rel].items()))}
     payload = {
         "note": ("Prose findings tolerated in this repository, by file and kind. A file that is "
                  "not listed fails the lint check, and a listed file whose counts change also "

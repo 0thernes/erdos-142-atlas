@@ -54,6 +54,42 @@ SOURCES = {
 
 
 class LeanWillTests(unittest.TestCase):
+    def test_covered_proofs_keep_replay_instructions(self) -> None:
+        for status in ("proved", "decide"):
+            for gap in ("none", "", "-", "—"):
+                with self.subTest(status=status, gap=gap):
+                    row = {"in_coverage": "yes", "lean_status": status,
+                           "gap": gap, "note": "See the checked declaration."}
+                    self.assertEqual(LW._missing_will(row), LW._coverage_will(
+                        {"status": status, "note": row["note"]}))
+                    self.assertTrue(LW._missing_will(row).startswith("keep"))
+
+    def test_covered_proof_can_have_a_separate_open_gap(self) -> None:
+        row = {"in_coverage": "yes", "lean_status": "proved",
+               "gap": "paper lower bound not in Lean"}
+        action = LW._missing_will(row)
+        self.assertTrue(action.startswith("close"))
+        self.assertIn(row["gap"], action)
+        self.assertTrue(LW._missing_will({**row, "in_coverage": "no"}).startswith("add"))
+
+    def test_cutoff19_coverage_has_a_dated_proof_and_no_remaining_gap(self) -> None:
+        ident = "BETA3_8_27"
+        covered, = [row for row in LW.read_rows(ROOT / SOURCES["lean-coverage"], "\t")
+                    if row["id"] == ident]
+        inventory, = [row for row in LW.read_tsv_loose(ROOT / SOURCES["lean-missing"])
+                      if row["id"] == ident]
+        self.assertEqual((covered["status"], covered["since"]), ("proved", "99c27579"))
+        self.assertIn("Cutoff19Rigidity.density", covered["lean"])
+        self.assertEqual((inventory["in_coverage"], inventory["lean_status"], inventory["gap"]),
+                         ("yes", "proved", "none"))
+        self.assertIn("Cutoff19Rigidity.density", LW._missing_will(inventory))
+        script = (ROOT / SOURCES["lean-coverage"]).with_name("lean_coverage.py")
+        spec = importlib.util.spec_from_file_location("lean_coverage", script)
+        assert spec is not None and spec.loader is not None
+        coverage = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(coverage)
+        self.assertIsNone(coverage.BEFORE[ident])
+
     def test_portfolio_verbs_count_their_own_rows(self) -> None:
         rows, _ = LW.collect()
         expected = Counter(LW.verb_of(row["next"]) for row in rows)

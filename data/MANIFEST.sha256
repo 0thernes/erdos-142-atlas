@@ -4,12 +4,12 @@ a917af4a167576dc853362a05cd11b65a20990dd2ac92f83b2ce967b9996deb3  ../lab/out/bet
 b34605454412329fe6d82d60b5517e3aa248fea53849d5c4d1ba9c565f28184b  ../lab/out/beta3_D16.json
 c3357f859fee53cabe426593ac9f3f4e181f56ce68a57c0843c87227199b8ac2  ../lab/out/beta3_D17.json
 1e04e9537c906f8d7e22a95e8b0685f4deb0ad12341127c0fc814f38ec7ce98a  ../lab/out/beta3_D18.json
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D19.json
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D20.json
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../lab/out/beta3_D27_rust.json
+58dc2c0db8e664fd5183becb6ac758774591f97cee438cae5f0b080dd7e4ed40  ../lab/out/beta3_D19.json
+4fafbcf5b14f448297ab78642c06bf56d0f78cc0dce745745a9b6616c5d6f637  ../lab/out/beta3_D20.json
+4f35cdb8ec37b0589c25c8686d73a4bba6b3cd3190e52c3492eb6efdad596841  ../lab/out/beta3_D27_rust.json
 8d134378442f48c4fb2f349b0dfbf7c85fdcf2d4e5626759be190fcf5bc4aef2  ../lab/out/beta_decay.json
 3441ac6cffcc566556ff4cec8473344bdd4c99d6cf3f88958aa6d07a329c4537  ../lab/out/coverage.csv
-3419c9fad16843a2f88fb10b3d3bed4555b816343bf7afe4449a805f486d4b43  ../lab/out/dedupe.json
+47c5226ce75e64dadbce1c808bfe771a291d6d03ce029e0e9f2ff232c9d5f446  ../lab/out/dedupe.json
 43536e5097a9c20590d34fbf70fed5ab872023b10fde5a6746a187af5d04ede7  ../lab/out/entropy.json
 cddf1993e3be454249665158c0d7d2658bcbd3bcd830d80146154ca7469e17d9  ../lab/out/entropy_check24.json
 a8543c1784668efef0a0a5bd34c52dab1c6a4677afe5c525704f72861eb8cfb0  ../lab/out/experiments.json
@@ -18,7 +18,7 @@ df9ee097ad184b3259e1ed044b521167e8451f1ff4050281cb34f698c24cd5c7  ../lab/out/fou
 c9d97d5277a7bf82bd3a30821bf83d2965f60ee63dfe2429a70a217a16632996  ../lab/out/four_pillar_six_kernel_state.json
 c69d8ae2ac3807a40f0f17093bce58f3a12f917ac6fe6e5571cf05158d693abb  ../lab/out/mixed_radix.json
 d39e101a197a1de18439bd0a9d55e0ca1ef1b5f04cf08e93df983197193efe53  ../lab/out/r3_212_milp.json
-38ffd40ff1054a446ef595763fc9b8b10492f8f1123a9c8a975c01e87752ae0a  ../lab/out/results.json
+6ba405dedfec712735040e25d640865b3600fa59a774446ccfc3a5e5a2ff3c8d  ../lab/out/results.json
 a807050c45d62a0c96ac346bce60012b3e3f402167a68377287a4d2b624c61c4  ../lab/out/run_log.json
 4290c4a3860adea0448807dd407b4dced991d0ccc05417b2e3260a392432246a  ../lab/out/tsotchke_fit.json
 32fbfc07757d598725c45a96ffbbd196bd75631d2cdaf9294872b04e06eed431  ../lab/out/v22_six_kernel_receipt.txt

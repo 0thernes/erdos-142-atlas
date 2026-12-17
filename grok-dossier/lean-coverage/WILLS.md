@@ -24,5 +24,6 @@ Grok seat, round 7. This is the next concrete Lean move for every formalizable r
 | CH_212 | statement (challenges file) | a cake_lpr (or equivalent) proof that r3(212) cannot be 44, or a 44-site witness; nothing is claimed until one exists. |
 | CH_B427 | statement (challenges file) | a cutoff-27 prefix certificate meeting 11/27, or a periodic word beating 11/27; the equality is mathematically open. |
 | LC_TOP | decide (arithmetic of claimed coefficients) | formalize the coefficient enumeration or import a maximum-set witness for each N. |
-| BETA3_8_27 | statement not yet; certificate is computer-assisted C++/Python | a Lean statement of the plateau and a kernel check of the period-27 word (702 start/step pairs), then a prefix-potential checker. |
 | BETA3_3_13 | partial overlap with T5.6; plateaus themselves not in Lean | Lean statements for each plateau interval and a kernel check of the periodic words; prefix exploration remains computer-assisted until a Lean checker exists. |
+
+**Completed on 17 December 2026.** The former BETA3_8_27 task is covered by [Cutoff19Rigidity.density](../../lean/Cutoff19Rigidity.lean) at [99c27579](https://github.com/0thernes/erdos-142-atlas/commit/99c27579). Lean checks a strict-prefix certificate on 32,269 states. The [full C++ graph replay](../../lab/neon_plateau_replay/README.md) remains independent.

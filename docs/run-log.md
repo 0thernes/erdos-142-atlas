@@ -23,5 +23,6 @@ last.
 - A run absent from this table was not performed here.
 - A row saying "no conflicts" means two independent implementations agreed; it is not a
   proof that either is correct.
-- Timeouts are recorded as timeouts. See lab/out/beta3_D19.err and lab/out/beta3_D20.err
-  for the two cutoffs that exceeded the declared budget.
+- The Python runs recorded MemoryError in lab/out/beta3_D19.err and lab/out/beta3_D20.err.
+  The Rust attempt at cutoff 27 failed to allocate memory. The independent results are
+  B052 and ASB10. Run `python scripts/record_d27_and_drift.py` to reconstruct the failure records.

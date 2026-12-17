@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "k": 3,
+  "cutoff": 27,
+  "result": null,
+  "error": "memory allocation of 4294967296 bytes failed",
+  "diagnostic": "beta3_D27_rust.err",
+  "independent_bound": "ASB10"
+}

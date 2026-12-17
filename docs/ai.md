@@ -22,8 +22,8 @@ repository's AI components are model seats, not a runtime dependency.
   explosion forecast in ATLAS.md section 3.5: the per-cutoff graph grows about 1.44x per
   unit of D, so a cutoff is attempted only while it fits the declared budget (rough
   ceiling 10M states, about 6 GB resident).
-- **A seat killed by its budget reports the timeout, not a guess.** See
-  lab/out/beta3_D19.err and lab/out/beta3_D20.err.
+- **Report the observed failure.** The Python runs at cutoffs 19 and 20 exhausted memory.
+  See lab/out/beta3_D19.err and lab/out/beta3_D20.err. The independent result is B052.
 - **Model-generated sources are labelled, not trusted.** A manuscript produced by a model
   is labelled paper-only or weaker until a human digests it; the tier is the lower label.
 

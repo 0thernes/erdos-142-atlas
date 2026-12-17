@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "k": 3,
+  "cutoff": 20,
+  "result": null,
+  "error": "MemoryError",
+  "diagnostic": "beta3_D20.err",
+  "independent_bound": "B052"
+}

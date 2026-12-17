@@ -119,8 +119,9 @@ of truth; the registers are outputs.
 
     python lab/analysis.py
 
-Writes lab/out/results.json, lab/out/beta3.csv, lab/out/summary.md and the per-cutoff
-certificates lab/out/beta3_D*.json.
+Reads the cached per-cutoff records in lab/out/beta3_D*.json. Writes lab/out/results.json,
+lab/out/beta3.csv and lab/out/summary.md. The failure records at cutoffs 19 and 20
+preserve the Python diagnostics. See B052 for the independent result.
 
 ## 3. Run the tests
 
@@ -254,8 +255,8 @@ repository's AI components are model seats, not a runtime dependency.
   explosion forecast in ATLAS.md section 3.5: the per-cutoff graph grows about 1.44x per
   unit of D, so a cutoff is attempted only while it fits the declared budget (rough
   ceiling 10M states, about 6 GB resident).
-- **A seat killed by its budget reports the timeout, not a guess.** See
-  lab/out/beta3_D19.err and lab/out/beta3_D20.err.
+- **Report the observed failure.** The Python runs at cutoffs 19 and 20 exhausted memory.
+  See lab/out/beta3_D19.err and lab/out/beta3_D20.err. The independent result is B052.
 - **Model-generated sources are labelled, not trusted.** A manuscript produced by a model
   is labelled paper-only or weaker until a human digests it; the tier is the lower label.
 
@@ -420,8 +421,9 @@ last.
 - A run absent from this table was not performed here.
 - A row saying "no conflicts" means two independent implementations agreed; it is not a
   proof that either is correct.
-- Timeouts are recorded as timeouts. See lab/out/beta3_D19.err and lab/out/beta3_D20.err
-  for the two cutoffs that exceeded the declared budget.
+- The Python runs recorded MemoryError in lab/out/beta3_D19.err and lab/out/beta3_D20.err.
+  The Rust attempt at cutoff 27 failed to allocate memory. The independent results are
+  B052 and ASB10. Run `python scripts/record_d27_and_drift.py` to reconstruct the failure records.
 """
 
 DOCS["docs/reviews/2026-11-30-redteam-mcode.md"] = """# Red-team review of the MCode seat's contributions

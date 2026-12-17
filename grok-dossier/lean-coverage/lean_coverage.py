@@ -4,7 +4,7 @@
 Reads coverage.tsv, checks that every Lean identifier it cites exists as a
 `theorem`/`lemma`/`def` in some tracked .lean file, and writes COVERAGE.md and
 papers/suite/generated/lean_coverage.md.  Exit 1 on a dangling reference.
-Status before v0.5.0 is given by BEFORE for rows added or upgraded in v0.5.0.
+BEFORE records earlier statuses. None excludes rows introduced after that edition.
 """
 import argparse
 import csv, re, subprocess, sys
@@ -17,7 +17,8 @@ ORDER = ["proved", "decide", "partial", "statement", "open", "not formalizable n
 BEFORE = {"T5.11": "not formalizable now", "P5.15": "not formalizable now", "E07": "not formalizable now", "L5.12": "open", "L5.1": "open", "T5.3": "open", "T5.5": "open", "P5.7": "open", "P5.8": "open",
           "C5.9": "open", "T5.13": "open", "P5.16": "open", "E12": "open", "E19": "open",
           "E24": "open", "E29": "open", "P-2": "open", "P-7": "open", "B3.22L": "open",
-          "B3.22U": "open", "B3.23L": None, "B3.23U": None, "RKFIN": "open", "T5.6": "partial"}
+          "B3.22U": "open", "B3.23L": None, "B3.23U": None, "RKFIN": "open", "T5.6": "partial",
+          "BETA3_8_27": None}
 
 def lean_names():
     files = subprocess.run(["git", "ls-files", "*.lean"], cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -39,7 +40,7 @@ def main(paper_output=None):
     short = {n.split(".")[-1] for n in names} | names
     bad = []
     for r in rows:
-        for ident in re.findall(r"\b(?:BehrendRounding|GrokU|GrokThm517|GrokConstants|GrokProp515|GrokSaturation|Cutoff23Plateau|Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity|MakerBreaker3AP|Order64Abelian|Order64LRAT|LeanLRAT|Lasserre2Cert|MaxCardFast|MaxCardHigherK|MaxCardBitFast|MaxCardBitFast47|MaxCardBitFast48|LratSoundness|RothEscape)\.([A-Za-z_][\w']*)", r["lean"]):
+        for ident in re.findall(r"\b(?:BehrendRounding|GrokU|GrokThm517|GrokConstants|GrokProp515|GrokSaturation|Cutoff19Rigidity|Cutoff19Steps|Cutoff23Plateau|Period78|Cutoff22Block|GrokStmt|GrokFinite|GrokFV142Variants|FormalAudit|StrictPrefix28|FiveTermCutoffs|CyclicDensity|MakerBreaker3AP|Order64Abelian|Order64LRAT|LeanLRAT|Lasserre2Cert|MaxCardFast|MaxCardHigherK|MaxCardBitFast|MaxCardBitFast47|MaxCardBitFast48|LratSoundness|RothEscape)\.([A-Za-z_][\w']*)", r["lean"]):
             if ident != "lean" and ident not in short:
                 bad.append((r["id"], ident))
         for ident in re.findall(r": ([a-z][A-Za-z0-9_]+)(?![\w*])", r["lean"]):
