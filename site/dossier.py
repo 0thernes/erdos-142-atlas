@@ -767,6 +767,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
         return rows
 
     sections.append(("c-ladder", "Bounded differences: the D-flow ladder", """
+<p><b>17 December 2026 · Fixed steps and long progressions.</b> Fix D and increase the progression length k. Let q be the largest integer at most k coprime to every step from 1 through D. Once k ≥ (D + 2) lcm(1, …, D), the limiting maximum density is 1 − 1/q. The maximizing periodic words have one hole every q positions. A sharper local test gives 12/13 for k = 15 and 3 ≤ D ≤ 12. The unrestricted asymptotic remains open. %s · %s · %s.</p>
 <p>For each cutoff D the density <span class="cd-math">\u03b2<sub>k</sub>(D)</span> is exact when a periodic word (lower bound) meets an all-length certificate (upper bound). These are finite-cutoff theorems. They say nothing direct about the asymptotic of r<sub>k</sub>(N), and fits of the ladder for D \u2264 13 cannot distinguish exponents 1, 1/2, 1/3 or 1/6. A bounded-period search can only supply lower bounds.</p>
 %s
 <h3 id="c-ladder-k3">k = 3 (exact through D = %d)</h3>
@@ -782,7 +783,10 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <p><strong>Six terms at D = 11.</strong> A repeating word with 58 ones in 89 positions meets the bound 89 f<sub>6,11</sub>(n) ≤ 58n + 464 for every length n. The intercept is attained at length 81. Every maximizing periodic word is a shift of the same period-89 pattern. Each rotation contains a six-term progression of step 12. The upper bound at D = 12 uses a separate computation.</p>
 <p><strong>Period limits.</strong> At the open cutoffs for three, four and five terms, the lower endpoints are optimal through periods 105, 73 and 55 respectively (DF17B3). Longer periods remain open. %s</p>
 <p class="meta">Each row names its source. The build checks the fractions against the registers and the last exact cutoffs against the %s. At three-term cutoff 12, the maximizing period-177 word contains a progression of step 13 (MCode MC03). At four-term cutoff 22, the period-78 word contains a progression of step 23.</p>
-""" % (svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
+""" % (src("lab/fixed_cutoff/FixedCutoff.pdf", "Paper"),
+       src("lab/fixed_cutoff/FixedCutoff.lean", "Lean proof"),
+       src("lab/fixed_cutoff/verification.txt", "Verification record"),
+       svg_ladder(lad), exact_last[3], table(["D", "\u03b2\u2083(D)", "Label", "Credit (register text)", "Register"], ladder_rows(3), "Three-term ladder"),
        src("papers/cutoff19-rigidity/Rigidity.pdf", "Rigidity paper"),
        src("lean/Cutoff19Steps.lean", "Lean proof"),
        src("lab/neon_plateau_replay/README.md", "Finite proof and replay"),
@@ -873,9 +877,12 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <p>\u201cKernel-checked\u201d means the Lean kernel accepted a proof of the stated theorem. It does not mean the statement captures the mathematics, and several results below are implications whose hypotheses are checked by external programs. No Lean development proves an asymptotic formula, and none could: the problem has no faithful formal target yet.</p>
 %s
 %s
-<p>Open statements that are not yet theorems are recorded as definitions and propositions in <code>GrokChallenges.lean</code>, with no <code>sorry</code>. OpenAI\u2019s Lean development (L2 and L3) has not been replayed by the atlas; a strict replay needs about 14 hours and 14.3 GiB of memory per third-party reports. See the %s and %s.</p>
+<p><b>Three challenge corrections.</b> For triples, r(4n) ≥ 2r(n), so the raw count cannot have doubling ratio tending to one. The density question remains open. The weak relaxation in the archived Theorem 5.13 target differs from the full relaxation. At cutoff 27 the four-term value is 2/5 with a computer-assisted upper bound. See the %s and the %s.</p>
+<p>The definitions in <code>GrokChallenges.lean</code> preserve the original targets. A definition alone gives no proof. OpenAI\u2019s Lean development (L2 and L3) has not been replayed by the atlas; a strict replay needs about 14 hours and 14.3 GiB of memory per third-party reports. See the %s and %s.</p>
 """ % (table(["Status", "Rows"], cov_rows, "Lean coverage table (P1 statements and errata), counted at build time", (1,)),
        table(["Result", "Scope and caveats", "Producer and checker", "File"], formal, "Selected kernel-checked results and their caveats"),
+       src("docs/research/interrupted-audit/Disposition.md", "correction record"),
+       src("docs/research/interrupted-audit/CountDoubling.lean", "integer proof"),
        src("grok-dossier/lean-coverage/COVERAGE.md", "coverage table"), src("FORMALIZATION.md", "formalization guide"))))
 
     # ---------------------------------------------------------------- 8 lane results

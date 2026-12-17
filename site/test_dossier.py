@@ -28,6 +28,14 @@ class DossierNumbers(unittest.TestCase):
         cls.page, cls.fragment, _ = build_site.build("dossier")
         cls.text = text_of(cls.page)
 
+    def test_fixed_steps_and_doubling_corrections(self):
+        for item in ("FixedCutoff.pdf", "FixedCutoff.lean", "verification.txt"):
+            self.assertIn("lab/fixed_cutoff/" + item, self.page)
+        for item in ("Disposition.md", "CountDoubling.lean"):
+            self.assertIn("docs/research/interrupted-audit/" + item, self.page)
+        self.assertIn("The density question remains open", self.text)
+        self.assertIn("12/13 for k = 15", self.text)
+
     def test_companion_repository_links(self):
         base = 'https://github.com/0thernes/erdos-142-frontier-dossier'
         for path in ('', '/blob/main/docs/RESEARCH_GUIDE.md', '/blob/main/REPLICATION.md'):
