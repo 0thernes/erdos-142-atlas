@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathop{\rm d}}
+\title{Two intervals from one optimizer for infinite sets\\without three-term progressions}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $r(n)$ for the largest size of a subset of $[0,n)$ containing
+no nonconstant three-term arithmetic progression. We construct a single
+infinite progression-free set with lower prefix ratio at least $1/4$ and
+ratio at least $4/15-\varepsilon$ outside a set of logarithmic density
+zero for each $\varepsilon>0$. A sufficient condition for a strict improvement
+at all large lengths is $r(9m)\ge 8.99r(m)$ eventually. Under that hypothesis
+we obtain $203/800$ in the ordinary lower limit.
+The construction takes two intervals of a common finite optimizer.
+Lean verifies the discrete construction, all prefix inequalities, the ordinary
+quarter estimate in rational form and the conditional improvement.
+The logarithmic-density argument uses Behrend's bound on paper.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75.
+
+\section{Introduction}
+How closely can one infinite set follow the finite maximum at every
+length? The ternary construction in \cite{base} gives a quarter of the
+finite optimum. For separated blocks a common restriction on the support
+forces cuts close to a quarter on long multiplicative windows \cite{wall}.
+Here the last interval reaches $11m$, beyond the $9m$ endpoint allowed
+by two successive ternary steps. The same optimizer supplies both new
+intervals, so that progressions involving them together are controlled.
+
+\begin{theorem}\label{uncond}
+There is an infinite three-term-progression-free set $A\subseteq\N$ such
+that, with $A(n)=|A\cap[0,n)|$,
+\[
+ \liminf_{n\to\infty}\frac{A(n)}{r(n)}\ge\frac14,\qquad
+ \sum_{\substack{1\le n\le X\\ A(n)/r(n)<4/15-\varepsilon}}\frac1n
+ =o_\varepsilon(\log X)\quad(\varepsilon>0).
+\]
+In particular, for every fixed $C>1$ there are arbitrarily large $x$ for
+which the stronger inequality holds throughout $[x,Cx]$.
+\end{theorem}
+
+\begin{theorem}\label{cond}
+If $100(9r(m)-r(9m))\le r(m)$ for all sufficiently large $m$,
+there exists an infinite three-term-progression-free set $A$ with
+$800 A(n)\ge203 r(n)$ for all sufficiently large $n$.
+\end{theorem}
+The regularity hypothesis is open here. Theorem~\ref{uncond} permits
+exceptional cuts arbitrarily far out.
+
+\section{Preliminaries}
+All intervals consist of integers, $\N$ begins at zero, and a progression
+has positive step. Translation and restriction give monotonicity and
+$r(a+b)\le r(a)+r(b)$. In particular $r(pm)\le p r(m)$ for integer
+$p\ge0$. Write $R=r(m)$ and $D=D(m)=9R-r(9m)$. For a free set
+$S\subseteq[0,m)$ of size $s$ we keep a nonnegative integer $e$ such that
+\begin{equation}\label{res}
+ R+r(x)+r(m-x)+e\le 4s\qquad(0\le x\le m).
+\end{equation}
+Thus $2R+e\le4s$. Splitting at an arbitrary point and removing whole
+intervals of length $m$ gives, for $0\le n\le(k+1)m$,
+\begin{equation}\label{multi}
+ r(n)+r((k+1)m-n)+R+e\le4s+kR.
+\end{equation}
+Indeed if $n=jm+x$ with $0\le x\le m$ and $0\le j\le k$, the two
+upper bounds are $jR+r(x)$ and $(k-j)R+r(m-x)$.
+
+\section{Construction and proof of the discrete estimates}
+Begin at $m=1$ with $S=\{0\}$ and $e=0$. Each step retains the old set.
+The \emph{single step} adjoins $2m+B$ for a free optimizer $B$ on
+$[0,m)$ and replaces $m$ by $3m$. The \emph{paired step} takes a free
+optimizer $B$ on $[0,9m)$ and adjoins
+\[
+ 2m+\bigl(B\cap([0,m)\cup[4m,9m))\bigr),
+ \qquad m'=11m .
+\]
+Use the paired step only when $100D\le R$.
+For each fixed decision rule the infinite union will be denoted by $A$.
+
+\begin{lemma}\label{local}
+Each step preserves freeness and \eqref{res} with $e'=0$.
+The paired step also allows $e'=\lfloor r(11m)/4\rfloor$.
+For every integer cut $m\le n\le m'$,
+\begin{equation}\label{cut}
+ r(n)+e\le 4A(n)+4d,\qquad
+ d=0\text{ for a single step},\quad d=D\text{ for a paired step}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Two old terms cannot produce a last term $\ge2m$. With one old term
+and two new terms $y<z$, the old term must equal $2y-z$. Within
+$[2m,3m)$ or within $[6m,11m)$ we have $2y-z>m$.
+Across these intervals $2y-z<0$. All new terms lie in one translate
+of $B$.
+
+For a single step, \eqref{multi} with $k=2$ gives \eqref{res} at $3m$
+with $e'=e+3R-r(3m)$. For the paired step the omitted interval
+contains at most $3R$ points. The number $b$ adjoined is at least
+$6R-D\ge5.99R$. At $11m$, \eqref{multi} with $k=10$ bounds the new
+left side of \eqref{res} by $4s+9R+11R+11R/4\le 4(s+b)$ with the
+claimed $e'$. Each step adds points. The union is infinite and every
+triple is contained in some finite stage.
+
+For $m\le n\le2m$, use $r(n)\le2R$. The first new interval has at
+least $R-d$ points, since the final $8m$ sites of the paired optimizer
+contain at most $8R$ points. For $2m\le n\le3m$, put $u=3m-n$.
+Then $A(n)\ge s+R-d-r(u)$. Substituting in \eqref{multi} with
+$k=2$ proves \eqref{cut} since $3r(u)\le3R$. In the paired case,
+$3m\le n\le6m$ gives $A(n)\ge s+R-D$ and $r(n)\le6R$.
+Finally for $6m\le n\le11m$ put $u=11m-n$. Now
+$A(n)\ge s+6R-D-r(u)$. By \eqref{multi} with $k=10$,
+\[
+ 4A(n)+4D-r(n)-e\ge15R-3r(u)\ge0.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cond}]
+Use the paired step whenever $100D\le R$. Eventually all steps are paired.
+After a paired step, at the next scale $m$ with $R\ge100$ we may use
+$e=\lfloor R/4\rfloor$. Throughout that next step, \eqref{cut} implies
+\[
+ 4A(n)-r(n)\ge \lfloor R/4\rfloor-4D
+ \ge .20R\ge .015r(n)
+\]
+because $r(n)\le11R$. The single-step construction on two copies of an
+optimizer gives $r(3m)\ge2r(m)$, so $R\to\infty$.
+\end{proof}
+
+\begin{corollary}\label{dyad}
+The conclusion of Theorem~\ref{cond} holds if
+$3200r(2m)\ge6399r(m)$ for every sufficiently large $m$.
+In particular it follows from the pointwise limit $r(2m)/r(m)\to2$.
+\end{corollary}
+\begin{proof}
+Four doublings and $(1-u)^4\ge 1-4u$ for $0\le u\le1$ give
+\[
+ r(16m)\ge16(1-1/6400)^4 R\ge 15.99R .
+\]
+Since $r(16m)\le r(9m)+7R$, we obtain $r(9m)\ge8.99R$.
+\end{proof}
+
+\section{Logarithmically typical cuts}
+\begin{proof}[Proof of Theorem~\ref{uncond}]
+Put $w(m)=100+\lceil(\log(2m))^{1/4}\rceil$ and pair the intervals
+when $w(m)D(m)\le r(m)$. Otherwise use a single step.
+On either step, $r(n)\ge R$ and \eqref{cut} imply
+\[
+ A(n)/r(n)\ge 1/4-1/w(m).
+\]
+Since $w(m)$ tends to infinity, this proves the ordinary lower bound.
+
+Write $m_0=1$, $m_{j+1}\in\{3m_j,11m_j\}$ for the successive scales,
+$R_j=r(m_j)$ and $\rho_j=R_j/m_j$. The densities $\rho_j$ decrease
+weakly by subadditivity. Behrend's lower bound \cite{beh} gives
+\begin{equation}\label{budget}
+ \log(1/\rho_J)=O(\sqrt J),
+\end{equation}
+since $m_J\le11^J$. Let $b_1<b_2<\cdots$ be the indices of single
+steps, stopping if the list ends. Whenever $b_{i+2}\le J$, the quotient
+$m_{b_{i+2}}/m_{b_i}$ is divisible by $9$ because two factors of $3$
+have been used. Thus
+\[
+ \rho_{b_{i+2}}\le \frac{r(9m_{b_i})}{9m_{b_i}}
+ <\rho_{b_i}\left(1-\frac{1}{9w(m_{b_i})}\right).
+\]
+Summing logarithmic drops separately for odd and even $i$ and using
+$w(m_J)=O(J^{1/4})$ bounds the number of single steps through $J$
+by $O(J^{3/4})$.
+
+Fix an integer $L\ge1$ and a real $\eta>0$. Outside $o(J)$ indices
+$j\le J$, the steps $j-L,\ldots,j$ are paired and
+$\rho_{j-L}\le(1+\eta)\rho_j$. Indeed, at most $L+1$ indices are
+lost per single step, and each adjacent logarithmic drop contributes
+to at most $L$ of the length-$L$ sums in \eqref{budget}.
+For such $j$, put $m=m_j$, $R=R_j$, $h=m/11^L=m_{j-L}$.
+Uniformly for integers $0\le u\le 11m$, rounding up to a multiple of $h$
+gives
+\begin{equation}\label{linear}
+ r(u)\le \lceil u/h\rceil r(h)\le (u/m+11^{-L})(1+\eta)R .
+\end{equation}
+As $\rho_i\ge\rho_j$ for $i\le j$, the preceding $L$ additions alone give
+\[
+ \frac{A(m)}R\ge \sum_{\ell=1}^L(6-o(1))11^{-\ell}
+ =\frac35(1-11^{-L})-o(1)
+\]
+as $j\to\infty$ with $L$ fixed. In the current paired step write $t=n/m$.
+The first interval contributes at least $R-D-r(3m-n)$ while it is
+being filled. In the last interval the two contributions together are
+at least $6R-D-r(11m-n)$. Applying \eqref{linear} to these tails
+and using $D/R\le1/w(m)$ yields
+\[
+ \frac{A(n)}R\ge F(t)-O(\eta+11^{-L})-o(1),\qquad
+ F(t)=\frac35+\min(1,(t-2)_+)+(t-6)_+,\quad 1\le t\le11,
+\]
+where $v_+=\max(v,0)$ and we may take $0<\eta\le1$.
+On the four linear pieces the minimum of $F(t)/t$ occurs at
+$t=6$, where it equals $4/15$. Applying \eqref{linear} to $n$ as
+well, choose $L$ large, then $\eta$ small, then $j$ large to obtain
+the desired ratio for every cut on each retained step.
+
+Each omitted step has harmonic weight at most $1+\log 11$. Since
+$m_J\ge3^J$, the total omitted weight through $X$ is $o(\log X)$.
+The retained steps contain arbitrarily long consecutive runs, proving
+the assertion about multiplicative windows.
+\end{proof}
+
+\section{Lean verification and scope}
+The accompanying Lean 4.35.0 files use the standard library. The finite
+maximum and optimizer are in \texttt{Uniform.lean} from \cite{base}.
+The files \texttt{Burst.lean} and \texttt{Cuts.lean} prove the geometry,
+reserve and pointwise bounds. The file \texttt{Infinite.lean} proves
+freeness and infinitude for every safe decision rule and the estimate after
+a paired step. In \texttt{Limits.lean}, \texttt{quarter} takes a rule for
+which each fixed integer $q$ eventually satisfies $qD(m)\le r(m)$ at every
+paired scale. It gives $q r(n)\le4q A(n)+4r(n)$ eventually for each $q$.
+The theorem \texttt{conditional} proves Theorem~\ref{cond} including
+its quantifiers. The theorem \texttt{dyadic} verifies the fixed integer
+threshold in Corollary~\ref{dyad} by linear arithmetic.
+Run \texttt{python -B replay.py} in the source directory.
+The real logarithms, choice of $w$, Behrend input and weighted limiting
+argument are paper deductions. No proof of the regularity hypothesis or
+of a strict unconditional ordinary lower limit is claimed.
+Codex assisted with the construction, formalization and text. Priority
+and peer review have not been established.
+
+\begin{thebibliography}{9}
+\bibitem{beh} F.~A. Behrend, On sets of integers which contain no three
+terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{Article}.
+\bibitem{base} A.~S. Donahue, \emph{Uniform prefix construction},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/8498bff6216052112e8fa0d1671a5a2851ab3dda/lab/prefix_profiles/Uniform.lean}{Atlas Lean source}, 2026.
+\bibitem{wall} A.~S. Donahue, \emph{Common prefix cuts for separated blocks},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/quarter_windows}{Frontier dossier}, 2026.
+\end{thebibliography}
+\end{document}

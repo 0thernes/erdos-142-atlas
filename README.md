@@ -2,6 +2,8 @@
 
 **Atlas v0.27.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Infinite prefixes and adjacent gaps · 17 December 2026.** The [paired construction](lab/paired_prefix/README.md) gives one infinite set with liminf at least $1/4$ and ratio at least $4/15-\varepsilon$ outside a set of logarithmic density zero for each $\varepsilon>0$. A [Lean theorem](lab/paired_prefix/Limits.lean) gives a strict improvement under an explicit doubling hypothesis. The [translated interval estimate](lab/translated_gaps/README.md) bounds the frequency of small additive gaps for each fixed index. Both all-length questions remain open.
+
 **Three-term progressions in 365 sites · 17 December 2026.** A 65-point progression-free set would have to omit at least 14 of the 64 ternary seed points and add at least 15 points outside the seed. The [two search programs](lab/attack18/README.md) agree on the exclusion through 13 deletions. The [common endpoint study](lab/attack18/ternary_faces/README.md) gives a structural theorem in Lean and a separate finite cost table. The unrestricted existence question remains open.
 
 **Five-term progressions · 17 December 2026.** [The two-band prefix test](lab/prefix_barrier/README.md) has sharp limiting density 3/5. The [uniform lower bound](lab/five_uniform/README.md) proves the exact binary coefficient $6(\log_2(5/3))^{1/3}$ with prefactor proportional to $(\log_2 N)^{-2/3}$ for $N\ge 2^{4096}$. Both studies include a paper, Lean sources and replay instructions. The fixed-length asymptotic remains open.

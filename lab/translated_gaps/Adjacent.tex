@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bad}{B_{k,b}}
+\newcommand{\gap}{\Delta_k}
+\title{Adjacent progression-free maxima in translated intervals}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ be the maximum size of a $k$-term arithmetic-progression-free
+subset of $[0,n)$. For every fixed $k\ge3$ and $b\ge0$, the lengths $n$ with
+$r_{k+1}(n)-r_k(n)\le b$ have upper Banach density zero.
+We prove a finite uniform estimate by summing the cost of a separated
+block across all endpoints of a translated interval. With Behrend's bound the threshold can grow faster than any fixed
+power of $h/r_k(h)$, where $h$ is the interval length. Lean checks the finite inequalities and the fixed-threshold
+deduction from a stated form of Szemer\'edi's theorem.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75.
+
+\section{Introduction}
+The problem of separating consecutive progression-free maxima is sensitive
+to the order of the quantifiers. Earlier work \cite{persist} shows that
+there exists a fixed $3\le k\le4096$ whose adjacent gap grows without bound
+along the full sequence. Here we fix the index in advance and bound the
+number of exceptions in \emph{every} interval of a given length. Our argument
+uses the separated blocks of \cite{persist} and the classical zero-density
+theorem \cite{sz}.
+
+\section{Preliminaries and statement}
+All intervals consist of integers. For $k\ge3$ write $\gap(n)=r_{k+1}(n)-r_k(n)$,
+where progressions have strictly positive common difference. Put
+\[
+  \Bad(x,h)=\#\{n\in[x,x+h):\gap(n)\le b\}.
+\]
+The parameters $b,x,h$ are nonnegative integers. Splitting a free set into two
+intervals and translating gives $r_k(u+v)\le r_k(u)+r_k(v)$. Both monotonicity
+in the interval length and $\gap(n)\ge0$ follow by inclusion.
+
+\begin{theorem}\label{main}
+For $m\ge1$ put $w=2m-1$ and $t_+=\max(t,0)$. Then
+\begin{align}
+ \Bad(x+w,h)(r_{k+1}(m)-b)_+ &\le w r_k(h),\label{trans}\\
+ (\Bad(x,h)-w)_+(r_{k+1}(m)-b)_+ &\le w r_k(h).\label{unif}
+\end{align}
+For each fixed $k$ and $b$ we have
+$\lim_{h\to\infty}\sup_{x\ge0}\Bad(x,h)/h=0$.
+\end{theorem}
+
+\section{Proof by summing changes of the maximum}
+\begin{lemma}\label{join}
+For every $u\ge0$ and $m\ge1$,
+$r_k(u)+r_{k+1}(m)\le r_{k+1}(u+2m-1)$.
+\end{lemma}
+\begin{proof}
+Place the two optimizers in $[0,u)$ and $[u+m-1,u+2m-1)$.
+A progression meeting both blocks has step at least $m$, so at most
+one term lies in the second block. A crossing progression of length
+$k+1$ would therefore start with $k$ terms in the first block, which
+is impossible. Neither block alone contains a forbidden progression.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+At a bad endpoint $u+w$, Lemma~\ref{join} gives
+\[
+ r_k(u+w)-r_k(u)\ge r_{k+1}(m)-b.
+\]
+The left side is nonnegative at every endpoint. Sum over $x\le u<x+h$.
+Writing each change as a sum of $w$ one-step changes and reversing
+the order of summation gives
+\[
+ \sum_{u=x}^{x+h-1}(r_k(u+w)-r_k(u))=
+ \sum_{j=0}^{w-1}(r_k(x+j+h)-r_k(x+j))\le w r_k(h).
+\]
+The last inequality uses subadditivity separately for each $j$.
+This proves \eqref{trans}. Shifting a window right by $w$ drops at most
+$w$ bad endpoints, giving \eqref{unif} even when $h<w$.
+
+A singleton followed by an optimal second block in Lemma~\ref{join}
+gives $r_{k+1}(2m)\ge1+r_{k+1}(m)$. Thus $r_{k+1}(2^b)\ge b+1$ and
+\[
+ \Bad(x,h)\le(2^{b+1}-1)(1+r_k(h)).
+\]
+By Szemer\'edi's theorem \cite{sz}, $r_k(h)=o(h)$ at every fixed $k\ge3$.
+The right side is independent of $x$, proving the limit.
+\end{proof}
+
+\section{Growing thresholds}
+\begin{lemma}\label{cantor}
+If $j\ge3$ and $d\ge0$ then $r_j(3^d)\ge2^d$.
+\end{lemma}
+\begin{proof}
+Take two copies of an optimal $j$-free set in $[0,m)$, shifting the second
+by $2m$. The first three terms of a progression in their union force the
+step to be at most $m$. Indeed, the middle term is either below $m$ or
+at least $2m$, and the first and third terms lie in $[0,3m)$. Crossing
+requires a step greater than $m$. Hence $r_j(3m)\ge2r_j(m)$, and induction
+from $m=1$ suffices.
+\end{proof}
+\begin{corollary}\label{grow}
+For every integer $d\ge0$,
+\[
+ 2^d B_{k,2^d}(x,h)\le (2\cdot3^{d+1}-1)(2^d+r_k(h)).
+\]
+Let $D(h)=h/r_k(h)$ for $h\ge1$. For every fixed
+$0<\gamma<\log 2/\log(3/2)$ we have
+\[
+ \lim_{h\to\infty}\sup_{x\ge0}
+ \frac{B_{k,\lfloor D(h)^\gamma\rfloor}(x,h)}{h}=0.
+\]
+\end{corollary}
+\begin{proof}
+Take $m=3^{d+1}$ in \eqref{unif}. Lemma~\ref{cantor} makes the second
+factor at least $2^d$, proving the finite bound. Put $\alpha=\log_3 2$.
+The same lemma at $d=\lfloor\log_3 h\rfloor$ gives
+$r_k(h)\ge h^\alpha/2$. Now take $d=\lceil\log_2 D(h)^\gamma\rceil$.
+By monotonicity in the threshold, the exceptional proportion is at most
+\[
+ 6\left(\frac{3^d}{h}+\frac{(3/2)^d}{D(h)}\right)
+ \le \frac{18D(h)^{\gamma/\alpha}}{h}
+       +9D(h)^{\gamma(1-\alpha)/\alpha-1}.
+\]
+The first term tends to zero since $D(h)\le 2h^{1-\alpha}$ and
+$\gamma(1-\alpha)/\alpha<1$. The second tends to zero since
+$D(h)\to\infty$ by \cite{sz}.
+\end{proof}
+
+\section{A stronger consequence of Behrend's theorem}
+\begin{corollary}\label{behrend}
+For every fixed $\gamma>0$ and $k\ge3$,
+\[
+ \lim_{h\to\infty}\sup_{x\ge0}
+ \frac{B_{k,\lfloor D(h)^\gamma\rfloor}(x,h)}{h}=0.
+\]
+In fact one may replace $D(h)^\gamma$ by
+$\exp(c(\log D(h))^2)$ for some absolute $c>0$.
+\end{corollary}
+\begin{proof}
+Write $D=D(h)$. We have $D\to\infty$ by \cite{sz}. By the construction
+of Behrend \cite{behrend}, for some absolute $C>0$ and all large $n$,
+\[
+  r_j(n)\ge r_3(n)\ge n\exp(-C\sqrt{\log n})\qquad(j\ge3).
+\]
+Hence $D\le\exp(C\sqrt{\log h})=h^{o(1)}$.
+Whenever $2b\le r_{k+1}(m)$, inequality \eqref{unif} gives
+\begin{equation}\label{opt}
+ \frac{\Bad(x,h)}h\le \frac{2m}h+\frac{4m}{D r_{k+1}(m)}.
+\end{equation}
+For the first assertion take $m=\lfloor D^{\gamma+1}\rfloor$.
+Then $m=h^{o(1)}=o(h)$, while
+$r_{k+1}(m)\ge m^{1-o(1)}=D^{\gamma+1-o(1)}$.
+Thus $b=\lfloor D^\gamma\rfloor$ meets the hypothesis for all large $h$.
+The second term in \eqref{opt} is at most $4D^{-1+o(1)}$.
+
+For the stronger assertion take $a=1/(4C^2)$,
+$m=\lfloor\exp(a(\log D)^2)\rfloor$ and $c=a/2$.
+Then $m\le h^{1/4}$, and
+\[
+ r_{k+1}(m)\ge m\exp(-C\sqrt{\log m})\ge mD^{-1/2}.
+\]
+This exceeds $2\exp(c(\log D)^2)$ eventually since $a>c$.
+The bound \eqref{opt} now gives $2h^{-3/4}+4D^{-1/2}$, uniformly in $x$.
+\end{proof}
+
+\section{Lean verification and scope}
+The accompanying files use Lean 4.35.0 and its standard library.
+\texttt{Gap.lean} reuses the finite maxima and block lemma of \cite{persist}.
+In \texttt{Window.lean}, \texttt{translated} and \texttt{uniform} prove
+\eqref{trans} and \eqref{unif}. The theorem \texttt{of\_sparse} takes the
+explicit input $\forall q\in\mathbb N\,\exists H\,\forall h\ge H,\,
+q r_k(h)\le h$ and deduces the analogous assertion for $\Bad(x,h)$
+simultaneously for all $x$. The input is external.
+In \texttt{Threshold.lean}, \texttt{cantor} and \texttt{power\_bound}
+prove Lemma~\ref{cantor} and the finite part of Corollary~\ref{grow}.
+The real-variable limit there and Corollary~\ref{behrend} are paper
+deductions. The latter also uses the external Behrend estimate.
+Run \texttt{python -B replay.py} from the source directory to rebuild the
+modules and check the printed dependencies.
+
+Upper Banach density zero permits infinitely many exceptional lengths,
+as illustrated by the squares. This argument leaves full divergence for a
+prescribed $k\ge3$ unresolved. No priority or peer-review claim is made.
+Codex assisted with the argument, Lean formalization and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{behrend}
+F.~A. Behrend, On sets of integers which contain no three terms in
+arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\bibitem{persist}
+A.~S. Donahue, \emph{Persistent additive gaps between adjacent
+progression-free maxima}, research note, 2026.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/adjacent_persistence}{Manuscript and formalization}.
+\bibitem{sz}
+E.~Szemer\'edi, On sets of integers containing $k$ elements in arithmetic
+progression, \emph{Acta Arith.} \textbf{27} (1975), 199--245.
+\href{https://doi.org/10.4064/aa-27-1-199-245}{doi:10.4064/aa-27-1-199-245}.
+\end{thebibliography}
+\end{document}

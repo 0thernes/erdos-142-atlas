@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **SP-46 and SP-35 · 17 December 2026 · gap.** Added [paired prefixes](lab/paired_prefix/README.md) and [translated gaps](lab/translated_gaps/README.md), study versions 1.0.0. The discrete estimates and the conditional strict prefix theorem are proof-checked. The logarithmic-density and growing-threshold conclusions are derived in the papers.
+
 - **Affine planes · 17 December 2026 · proof-checked.** [The incidence proof](lab/heisenberg_h5/plane_bound/README.md) excludes twelve selected points under the plane incidence hypotheses. The independent coordinate check covers all 155 planes. This explains why complete four-point line exclusions imply the eleven-point plane constraint.
 
 - **Signed product transfer · 17 December 2026 · proof-checked.** [The formal construction](https://github.com/0thernes/erdos-142-frontier-dossier/blob/a12a28a673ce2c6ae465963b70fd560af417f0ad/lab/sharp_copies_product/README.md) derives the centered energy bound and both local forms from signed block weights. The proof ends at an exact-size moment witness for disjoint copies. The single-domain Fourier estimate remains separate.

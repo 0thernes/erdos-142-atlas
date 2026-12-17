@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Gap.lean 7959596fff6760a2b265482c6967f138a6e00a7bbb78d36aa6997c6bf8e9fbf4
+'Adjacent.transfer_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Window.lean 3487dc445e4083f7d62c0767ea1d37b7b4e2278f55aa47c63f1294e5970086ea
+'Adjacent.Window.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.fixed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Threshold.lean a56d12c6d015ceaccc0b659fc58673bc630ca925a380be811b664695b9b4eac5
+'Adjacent.Window.double_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.cantor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Three fresh modules and nine axiom reports.

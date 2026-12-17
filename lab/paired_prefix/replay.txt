@@ -1,0 +1,21 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Uniform.lean 6de3a92b0b5a3006069ca58544486a93009e201bc6706313a33c068326614f8c
+'Uniform.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burst.lean dc147d4d5ab3289e59dd7a00343ad96d6cc7a388fb548c75e91637203046a062
+'Burst.good' depends on axioms: [propext, Quot.sound]
+'Burst.burstRich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cuts.lean 676786a71d84ce536b5051c2a71263448a5aecb17238befdbecd6af21f0f8e3d
+'Burst.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Infinite.lean bbf89633ed7980a219136fbb6f2a6d4ef9b37b0cccc5fa14757cd27df9e5f80a
+'Burst.freeUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.infiniteUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.afterBurst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limits.lean 2b6e19c1a98d45b703c92c9dfb69296213e84cf7b1b00c0aba9e6ed9a1e9a5a3
+'Burst.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Five clean modules and 14 verified axiom reports.
