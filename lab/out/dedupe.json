@@ -6,8 +6,8 @@
     "idempotent": true
   },
   "counts": {
-    "input_claims": 946,
-    "merged_claims": 946,
+    "input_claims": 948,
+    "merged_claims": 948,
     "duplicates_merged": 0,
     "subsumption_edges": 0,
     "conflicts_retained": 1,
@@ -18,7 +18,7 @@
   "fixed_point_summary": {
     "iterations": 1,
     "lattice_counts": {
-      "in": 924,
+      "in": 926,
       "out": 20,
       "unknown": 0,
       "conflict": 2
@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 321,
+      "object": 322,
       "construction": 71,
       "asymptotic": 141,
-      "meta": 413
+      "meta": 414
     },
     "reflection_edges": []
   },
@@ -32985,6 +32985,74 @@
       "formula_class_guarded": true,
       "stratum": "object",
       "fingerprint_hash": "a9e4e39101caade82230530cdf848bc9694779540cd77099cd1447718679fecb",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "T55EX",
+      "seat": "GLM",
+      "zone": "Anything",
+      "cls": "gap",
+      "statement": "No reducible line of sizes 19,18,18 in F7^2 times F3 survives exhaustive projection. Thus M(21,2) <= 162 and v2 <= 18/49.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus55"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "accepted",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus55\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "object",
+      "fingerprint_hash": "a4e2de92bc664fed0372b14a654114ec439a0c457b6e41e788422bfb6a5a5dfc",
+      "merged_from": [],
+      "lattice_state": "in",
+      "schema_errors": []
+    },
+    {
+      "id": "T76FIN",
+      "seat": "GLM",
+      "zone": "Formal",
+      "cls": "gap",
+      "statement": "The NoPlane76 reduction to five peeling tests is formal. The independent side tests exclude all 19,188 passing crosses by computation.",
+      "quantifiers": "unspecified",
+      "conditions": "unspecified",
+      "proof_status": "computer-assisted",
+      "evidence": [
+        "https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus_plane76"
+      ],
+      "confidence": 0.5,
+      "supports": [],
+      "contradicts": [],
+      "dual_of": null,
+      "subsumes": [],
+      "status": "open",
+      "host_group": "Z",
+      "length_regime": "k=3",
+      "forbidden_steps": "all",
+      "normalization": "natural",
+      "error_guarantee": "unspecified",
+      "comparison_target": "",
+      "bound_direction": "",
+      "witness_dep": "sources:[\"https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus_plane76\"]",
+      "cycle_hint": "",
+      "formula_class_guarded": true,
+      "stratum": "meta",
+      "fingerprint_hash": "397d9f7240f11085e8ffee63b90338c1f6bd61fe17ef00c95c37ba4bc502bcec",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

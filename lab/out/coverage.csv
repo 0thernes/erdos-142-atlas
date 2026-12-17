@@ -1,6 +1,6 @@
 zone,Astra,Codex,Fable/Opus,GLM,Grok,MCode,Neon,total
 All,4,1,0,4,0,0,0,9
-Anything,0,14,0,20,2,0,0,36
+Anything,0,14,0,21,2,0,0,37
 Asymptotics,0,3,0,1,0,0,0,4
 Bizarre,0,0,0,11,3,0,1,15
 Bounds,0,0,0,0,1,0,0,1
@@ -9,7 +9,7 @@ Creepy,2,0,0,28,3,1,1,35
 D-flow,0,1,0,24,0,0,0,25
 Distorted,6,1,0,28,25,12,4,76
 Everything,1,18,26,75,8,4,0,132
-Formal,0,0,0,22,0,0,0,22
+Formal,0,0,0,23,0,0,0,23
 Formalization,0,10,0,17,0,0,0,27
 Games,0,0,0,2,0,0,0,2
 Groups,0,0,0,9,0,0,0,9
