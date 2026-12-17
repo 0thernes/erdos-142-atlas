@@ -1226,7 +1226,7 @@ lab/short_blocks/TailNat.lean	-	-	no	2	0	0	no	no
 lab/sparse_formal/FormulaAudit.lean	-	-	yes	9	0	0	no	no
 lab/sparse_formal/LocalWindows.lean	-	-	no	4	0	0	no	no
 lab/sparse_formal/OneThreeDensity.lean	-	-	no	24	0	0	no	no
-lab/state_complexity/Probe.lean	-	-	no	11	0	0	no	no
+lab/state_complexity/Probe.lean	-	-	no	47	0	0	no	no
 lab/strict_cube/Capacity.lean	-	-	yes	6	0	0	no	no
 lab/strict_cube/Rate.lean	-	-	yes	3	0	0	no	no
 lab/strict_cube/SharpPlane.lean	-	-	yes	5	0	0	no	no

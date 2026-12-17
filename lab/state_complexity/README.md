@@ -20,7 +20,8 @@ The stored window can shrink dramatically in the number of states. In bits, the 
 
 * **proof-checked** · `Probe.sharp` proves the exact threshold for tests using the future sites $i+D,\ldots,i+(k-1)D$. With old positions $0,\ldots,w$ and $w<D$, every test reads the intended bit for every valid history precisely when $w\le(k-2)(D-w)$. The converse constructs a counterexample at each larger width in that domain. Failure of this particular test does not imply indistinguishability under all tests.
 * **proof-checked** · `Probe.distinguish` separates short histories. `Probe.suffix` proves the upper memory bound. `Probe.recover` proves injectivity of the description of a raw window by $k+1$ shorter continuation classes. `Probe.separate` reduces any one-sided distinction to the future tail of a single crossing progression. Positions in Lean use $n=k-2$.
-* **derived** · The note converts these maps to the displayed cardinal inequalities. The conclusion $\log_2 M=\Theta_k(r_k(D))$ also uses [Morris, Ortega and Rué, Theorem 1.4](https://arxiv.org/pdf/2607.17746#page=3). That external theorem and the conversion to cardinalities are outside the Lean file.
+* **proof-checked** · `Probe.Count.state_count` proves all four inequalities in the display. `Probe.Count.normalize` treats every prefix length, including zero. `Probe.Count.unbounded` removes the difference cutoff on intervals of length at most $W$. `Probe.Count.antichain` proves the exact criterion for merging histories at a common cut. They must have the same inclusion-minimal sets of future sites completing crossing progressions. The file uses shortest covering lists for finite cardinalities and records rejection on finite future supports.
+* **derived** · The consequence $\log_2 M=\Theta_k(r_k(D))$ uses [Morris, Ortega and Rué, Theorem 1.4](https://arxiv.org/pdf/2607.17746#page=3). That external theorem and the asymptotic corollary are outside the Lean proof.
 * **computer-assisted** · [check.py](check.py) compares direct partition refinement and inclusion-minimal crossing conditions on every pair $3\le k\le9$, $1\le (k-1)D\le16$. For $k=4,D=5$, the 12,903 valid windows yield 1,127 masks by retaining all eligible past sites and 762 distinct continuation languages. The script also tests all valid short prefixes for $D\le8$ in that progression-length range. Of 38,802 bit tests, 402 falsely reported occupancy, all above the proven threshold.
 
 The exact general state count and a leading asymptotic constant are open here. No solution to Erdős 142, priority claim or external review is asserted. AI assistance was used.
@@ -35,6 +36,16 @@ python -B check.py
 tectonic Probe.tex
 ```
 
-For the extended audit, install matching executables for leanchecker, leanchecker-paranoid, leanexport, con-leche, con-ron and nanoda_bin. Set `PROBE_TOOLCHAIN` to the toolchain root if it is outside the default Windows Elan folder. Run `python -B verify.py`. This recreates verification.json and compiles a temporary strict threshold in place of the inclusive one as a negative control. The replay requires a type mismatch for that control.
+For the extended audit, install matching executables for leanchecker, leanchecker-paranoid, leanexport, con-leche, con-ron and nanoda_bin. Set `PROBE_TOOLCHAIN` to the toolchain root if it is outside the default Windows Elan folder. Run `python -B verify.py` to regenerate verification.json in a scratch copy.
 
-The dated run used six checks including the compiler. The two leanchecker modes share code. Con-leche and con-ron accepted 1,489 declarations. Nanoda reported no type-checking errors over 1,653 declarations and one pretty-printer error when printing axioms. Use the five Lean dependency reports in verification.json for that information. The checker counts describe the respective tool outputs, not the number of new mathematical theorems.
+## Negative controls
+
+Each modified theorem must fail type checking. [The independent finite tests](finite.json) give a mathematical witness for each mutation.
+
+| Change | Witness |
+|---|---|
+| Replace the inclusive threshold by a strict inequality | At $k=3,D=2,w=1$, equality holds and all eight tests read the right bit. |
+| Replace the upper exponent by one | At $k=3,D=2$, there are 13 valid windows and only six continuation classes. |
+| Compare every crossing tail before minimizing | At $k=3,D=3$, the histories $\{-5,-2,0\}$ and $\{-4,-1,0\}$ give six and seven tails. Both reduce to $\{1\},\{2\},\{3,6\}$. All 64 futures on the next six sites agree. |
+
+The dated run used six checks including the compiler. The two leanchecker modes share code. Con-leche and con-ron each accepted 1,704 declarations. Nanoda checked 1,872 declarations without errors. Eleven Lean dependency reports and the exported axiom list identify only `propext`, `Quot.sound` and `Classical.choice`. The checker counts include dependencies.

@@ -188,19 +188,23 @@ pruning can still leave equivalent states.
 
 \section{Lean 4 verification architecture}
 The standalone file \texttt{Probe.lean} imports \texttt{Std} under Lean
-4.35.0. It represents a history by its predicate on natural positions and
-sets $n=k-2$. The predicate \texttt{Bad} quantifies an actual first term
-and positive step. The theorem \texttt{sharp} proves the equivalence of
-Theorem~\ref{thm:probe}, including explicit false positives in
-\texttt{obstruction}. Theorems \texttt{distinguish}, \texttt{suffix},
-\texttt{edge\_spec} and \texttt{recover} prove the underlying separation,
-memory and tuple recovery statements. Theorem \texttt{separate} reduces
-any one-sided distinction to a crossing tail. The predicate for equivalent
-histories quantifies even infinite future sets. Any failure is witnessed
-by a finite progression, so this tests the same equivalence as finite
-words. The conversion to cardinalities, the antichain argument and the
-external counting corollary are given in prose. The numerical table is a
-separate computation.
+4.35.0. It uses $n=k-2$ and zero-based positions. The predicate
+\texttt{Bad} requires a first term and positive step.
+Theorem \texttt{sharp} proves Theorem~\ref{thm:probe}, with explicit
+false positives in \texttt{obstruction}. Theorem \texttt{separate}
+reduces a distinction to the future tail of one progression.
+
+In \texttt{Probe.Count}, a language records rejection on finite future
+supports, which determines acceptance by complementation.
+\texttt{normalize} handles every prefix length including zero.
+Cardinality is the shortest list covering a finite family. A shortest
+list has neither repetitions nor extraneous entries, since either could
+be deleted. Theorem \texttt{state\_count} proves the full chain of
+Theorem~\ref{thm:main} using the decoder and a product of lists.
+Theorem \texttt{unbounded} removes the step cutoff on short intervals.
+Theorem \texttt{antichain} proves the equivalence in the lemma at a common
+cut, after padding if necessary. The external counting corollary and
+numerical table remain separate from the formal proof.
 
 \subsection*{Disclosure}
 AI assistance was used for the arguments, implementation and exposition.

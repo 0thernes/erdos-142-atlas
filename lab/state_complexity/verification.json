@@ -1,12 +1,18 @@
 {
-  "utc": "2026-12-17T17:43:29.494667+00:00",
-  "source_sha256": "f47675796457314cb53471a1c9df302f0bbd23004662d5b8dce1a78973bfc890",
+  "utc": "2026-12-17T18:12:43.788143+00:00",
+  "source_sha256": "94d85593b08bba913395888ef99a83f1898453e0d9be1bf2ce3f17fd367f82c9",
   "targets": [
     "Probe.sharp",
     "Probe.distinguish",
     "Probe.suffix",
     "Probe.recover",
-    "Probe.separate"
+    "Probe.separate",
+    "Probe.Count.normalize",
+    "Probe.Count.decode_lang",
+    "Probe.Count.unbounded",
+    "Probe.Count.state_count",
+    "Probe.Count.recognition",
+    "Probe.Count.antichain"
   ],
   "checks": [
     {
@@ -20,7 +26,7 @@
       "tool": "lean",
       "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
       "exit": 0,
-      "text": "'Probe.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.suffix' depends on axioms: [propext, Quot.sound]\n'Probe.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.separate' depends on axioms: [propext, Quot.sound]",
+      "text": "'Probe.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.suffix' depends on axioms: [propext, Quot.sound]\n'Probe.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.separate' depends on axioms: [propext, Quot.sound]\n'Probe.Count.normalize' depends on axioms: [propext, Quot.sound]\n'Probe.Count.decode_lang' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.Count.unbounded' depends on axioms: [propext, Quot.sound]\n'Probe.Count.state_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.Count.recognition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.Count.antichain' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "negative": false
     },
     {
@@ -48,21 +54,21 @@
       "tool": "con-leche",
       "sha256": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0",
       "exit": 0,
-      "text": "con-leche: accepted 1489 declarations (--verified)",
+      "text": "con-leche: accepted 1704 declarations (--verified)",
       "negative": false
     },
     {
       "tool": "con-ron",
       "sha256": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40",
       "exit": 0,
-      "text": "con-ron: accepted 1489 declarations (--verified)",
+      "text": "con-ron: accepted 1704 declarations (--verified)",
       "negative": false
     },
     {
       "tool": "nanoda_bin",
       "sha256": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8",
       "exit": 0,
-      "text": "Checked 1653 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "text": "axiom propext {a b : Sort 0} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Sort 0} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 1872 declarations with no errors",
       "negative": false
     },
     {
@@ -70,9 +76,29 @@
       "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
       "exit": 1,
       "text": "Narrow.lean:132:22: error: Application type mismatch: The argument\n  reads_of_le hn hw\nhas type\n  w \u2264 n * (D - w) \u2192 Reads n D w\nbut is expected to have type\n  w < n * (D - w) \u2192 Reads n D w\nin the application\n  { mp := fun e => ?m.21, mpr := reads_of_le hn hw }\nNarrow.lean:135:42: error: Application type mismatch: The argument\n  wide\nhas type\n  w.succ > n * (D - w)\nbut is expected to have type\n  ?m.32 * (D - w) < w\nin the application\n  obstruction hw wide",
-      "negative": true
+      "negative": true,
+      "control": "Narrow",
+      "variant_sha256": "a53e6549b7c485c0be3a966f6577621d839851ca84c670f14b2f9e2907786892"
+    },
+    {
+      "tool": "lean",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+      "exit": 1,
+      "text": "TooFew.lean:625:4: error: Application type mismatch: The argument\n  Nat.pow_le_pow_left (read_bound hn hd) ?m.66\nhas type\n  I n D (edge n D + 1) ^ ?m.66 \u2264 M n D hd ^ ?m.66\nbut is expected to have type\n  I n D (edge n D + 1) ^ (n + 3) \u2264 M n D hd ^ 1\nin the application\n  Nat.le_trans (partition_bound (edge_spec hn hd).right.right) (Nat.pow_le_pow_left (read_bound hn hd) ?m.66)",
+      "negative": true,
+      "control": "TooFew",
+      "variant_sha256": "44fc052aa293ffaa029ca8773d97fd668572aa2269f570ccec5562ab47cd959b"
+    },
+    {
+      "tool": "lean",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+      "exit": 1,
+      "text": "AllTails.lean:807:22: error: Application type mismatch: The argument\n  minimal_transfer hs ht e\nhas type\n  Minimal n D w S ?m.29 \u2192 Minimal n D w T ?m.29\nbut is expected to have type\n  Tail n D w S x\u271d \u2192 Tail n D w T x\u271d\nin the application\n  Iff.intro (minimal_transfer hs ht e)\nAllTails.lean:813:34: error: Type mismatch\n  (same G).mp\nhas type\n  Tail n D w S G \u2192 Tail n D w T G\nbut is expected to have type\n  Minimal n D w S G \u2192 Minimal n D w T G\nAllTails.lean:814:34: error: Type mismatch\n  (same G).mpr\nhas type\n  Tail n D w T G \u2192 Tail n D w S G\nbut is expected to have type\n  Minimal n D w T G \u2192 Minimal n D w S G",
+      "negative": true,
+      "control": "AllTails",
+      "variant_sha256": "223e3b2c819797016bc31f70b410f599c73c057805c63571ef187708aa651c47"
     }
   ],
-  "export_sha256": "427855bc59b369c0d30c971dc31de072abea2696cee26a08fd70df65e5719af1",
-  "export_bytes": 5613526
+  "export_sha256": "9a18772a2991d3311dcf2b0107abc8f5e03c525940a5b47865df300509fdfa05",
+  "export_bytes": 7137248
 }

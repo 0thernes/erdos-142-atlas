@@ -264,5 +264,52 @@
       "raw": 64960,
       "max_distinguishing_length": 16
     }
-  ]
+  ],
+  "controls": {
+    "Narrow": {
+      "k": 3,
+      "D": 2,
+      "w": 1,
+      "correct": 8
+    },
+    "TooFew": {
+      "k": 3,
+      "D": 2,
+      "raw": 13,
+      "residuals": 6
+    },
+    "AllTails": {
+      "k": 3,
+      "D": 3,
+      "histories": [
+        [
+          -5,
+          -2,
+          0
+        ],
+        [
+          -4,
+          -1,
+          0
+        ]
+      ],
+      "tail_counts": [
+        6,
+        7
+      ],
+      "common_minima": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "futures_checked": 64
+    }
+  }
 }

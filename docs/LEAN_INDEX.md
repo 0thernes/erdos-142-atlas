@@ -27,7 +27,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `.lean` files indexed | 1307 |
 | Lake projects | 43 |
 | Files in no Lake project | 524 |
-| `theorem` + `lemma` declarations | 22445 |
+| `theorem` + `lemma` declarations | 22481 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 189 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 524 | 6508 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 524 | 6544 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1361,7 +1361,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/state_complexity/Probe.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/state_complexity/Probe.lean` | _(none)_ | _(none)_ | 47 | 0 | no | not in any Lake project |
 | `lab/strict_cube/Capacity.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/strict_cube/Rate.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/strict_cube/SharpPlane.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
@@ -1998,7 +1998,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/sparse_formal/FormulaAudit.lean` | 9 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/sparse_formal/LocalWindows.lean` | 4 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/sparse_formal/OneThreeDensity.lean` | 24 | 0 | no | scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/state_complexity/Probe.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/state_complexity/Probe.lean` | 47 | 0 | no | _not referenced by a CI driver_ |
 | `lab/strict_cube/Capacity.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/strict_cube/Rate.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/strict_cube/SharpPlane.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |

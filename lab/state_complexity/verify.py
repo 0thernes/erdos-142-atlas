@@ -3,7 +3,9 @@ import datetime, hashlib, json, os, re, shutil, subprocess, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TARGETS = ['Probe.' + name for name in ('sharp','distinguish','suffix','recover','separate')]
+TARGETS = ['Probe.' + name for name in ('sharp','distinguish','suffix','recover','separate',
+    'Count.normalize','Count.decode_lang','Count.unbounded','Count.state_count',
+    'Count.recognition','Count.antichain')]
 ALLOWED = {'propext','Classical.choice','Quot.sound'}
 
 def sha(data):
@@ -49,18 +51,30 @@ def audit(build):
     file.write_bytes(export)
     for checker in ('con-leche','con-ron'):
         invoke(checker,'proof.ndjson')
+        require(re.search(r'accepted [1-9][0-9]* declarations',receipt['checks'][-1]['text']),checker+' acceptance')
     config=dict(export_file_path='proof.ndjson',use_stdin=False,permitted_axioms=sorted(ALLOWED),
                 unpermitted_axiom_hard_error=True,nat_extension=True,string_extension=True,
-                pp_decl_names=[],pp_options={'all':False},pp_to_stdout=False,print_success_message=True)
+                pp_decl_names=[],pp_options={'all':False},pp_to_stdout=True,print_success_message=True)
     (build/'nanoda.json').write_text(json.dumps(config),encoding='utf8')
-    nano=invoke('nanoda_bin','nanoda.json')
-    require(b'no typechecker errors' in nano,'missing Nanoda success report')
-    bad=source.replace(b'Reads n D w \xe2\x86\x94 w \xe2\x89\xa4 n*(D-w)',b'Reads n D w <-> w < n*(D-w)')
-    require(bad!=source,'threshold mutation failed')
-    (build/'Narrow.lean').write_bytes(bad.split(b'#print axioms')[0])
-    invoke('lean','-j1','-DwarningAsError=true','Narrow.lean',reject=True)
+    invoke('nanoda_bin','nanoda.json')
     msg=receipt['checks'][-1]['text']
-    require('mismatch' in msg.lower() and 'unexpected token' not in msg,'mutation not rejected by type checking')
+    require(re.search(r'Checked [1-9][0-9]* declarations with no errors\s*$',msg),'missing clean Nanoda result')
+    require(set(re.findall(r'^axiom ([A-Za-z]+(?:\.[A-Za-z]+)*)',msg,re.M))==ALLOWED,'Nanoda axioms')
+    variants = [
+        ('Narrow', 'Reads n D w ↔ w ≤ n*(D-w)', 'Reads n D w ↔ w < n*(D-w)'),
+        ('TooFew', 'I n D ((n+1)*D) ≤ M n D hd ^ (n+3)', 'I n D ((n+1)*D) ≤ M n D hd ^ 1'),
+        ('AllTails', '∀ G, Minimal n D w S G ↔ Minimal n D w T G',
+                     '∀ G, Tail n D w S G ↔ Tail n D w T G')]
+    for name,original,mutant in variants:
+        require(source.count(original.encode())==1, name+' must modify exactly one occurrence')
+        bad=source.replace(original.encode(),mutant.encode()).split(b'#print axioms')[0]
+        file=build/(name+'.lean')
+        file.write_bytes(bad)
+        invoke('lean','-j1','-DwarningAsError=true',file.name,reject=True)
+        entry=receipt['checks'][-1]
+        entry.update(control=name,variant_sha256=sha(bad))
+        msg=entry['text'].lower()
+        require('mismatch' in msg and 'unexpected token' not in msg,name+' not rejected by type checking')
     require(source==(ROOT/'Probe.lean').read_bytes(),'source changed')
     (ROOT/'verification.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8',newline='\n')
 

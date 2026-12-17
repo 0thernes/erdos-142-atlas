@@ -88,6 +88,41 @@ def classes(k,D):
     return dict(k=k,D=D,width=width,lower=lower,residuals=len(table),live_masks=len(live),
                 raw=len(states),max_distinguishing_length=t)
 
+def controls(rows):
+    """Counterexamples to the three mutations, independent of Lean diagnostics."""
+    # Equality in the threshold is safe. Check all eight queries on two sites.
+    ntests=0
+    for mask in range(4):
+        S={j for j in range(2) if mask>>j&1}
+        for i in range(2):
+            check(clean(S|{i+2,i+4},3,2)==(i not in S),'strict threshold')
+            ntests+=1
+    pair=next(r for r in rows if (r['k'],r['D'])==(3,2))
+    check((pair['raw'],pair['residuals'])==(13,6),'exponent one')
+    # Two histories have different collections of tails, but the same minima.
+    A,B={-5,-2,0},{-4,-1,0}
+    def tails(S):
+        result=set()
+        for first in range(-5,1):
+            for step in range(1,4):
+                p={first,first+step,first+2*step}
+                F=frozenset(i for i in p if i>0)
+                if F and p-F<=S:result.add(F)
+        return result
+    def minimal(family):
+        return {t for t in family if not any(s<t for s in family)}
+    a,b=tails(A),tails(B)
+    target={frozenset(x) for x in ((1,),(2,),(3,6))}
+    check(a!=b and minimal(a)==minimal(b)==target,'minimality')
+    for mask in range(64):
+        F={i+1 for i in range(6) if mask>>i&1}
+        check(clean(A|F,3,3)==clean(B|F,3,3),'six-site extension')
+    return dict(Narrow=dict(k=3,D=2,w=1,correct=ntests),
+                TooFew=dict(k=3,D=2,raw=pair['raw'],residuals=pair['residuals']),
+                AllTails=dict(k=3,D=3,histories=[sorted(A),sorted(B)],
+                              tail_counts=[len(a),len(b)],common_minima=sorted(map(sorted,target)),
+                              futures_checked=64))
+
 if __name__=='__main__':
     result=dict(probes=probes(),automata=[])
     print(result['probes'],flush=True)
@@ -96,4 +131,6 @@ if __name__=='__main__':
             row=classes(k,D)
             print(row,flush=True)
             result['automata'].append(row)
+    result['controls']=controls(result['automata'])
+    print(result['controls'])
     Path(__file__).with_name('finite.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8',newline='\n')
