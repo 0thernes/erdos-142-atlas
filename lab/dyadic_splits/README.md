@@ -12,6 +12,8 @@ The [December 12 release](https://github.com/0thernes/erdos-142-atlas/releases/t
 
 The [three-part argument](https://github.com/0thernes/erdos-142-frontier-dossier/blob/main/lab/three_part_splits/Endpoint.lean) proves the upper bound $9/5+7\Delta$ for the same block sum. The [later universal cut study](https://github.com/0thernes/erdos142-universal-cut-split-sa3) gives $L_j\le31/40$ under the interval laws. Its rational telescoping theorem uses that cap, a recurrence and the charge $2d/(4-d)$. Relating the charge to logarithmic loss and instantiating the recurrence are separate steps. [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) tracks the least additive constant at slope 14. [Atlas issue 9](https://github.com/0thernes/erdos-142-atlas/issues/9) records the broader question.
 
+**17 December 2026 · proof-checked.** The [simultaneous rounded cuts proof](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/rounded_cuts) gives $L_j\le18/25$ and $\sum_{j=a}^{a+H-1}L_j\le43/25+(168/25)\Delta$ for every $k\ge3$ and $a,H\ge0$. It instantiates the integer bound at the actual maximum and uses a linear potential with the tighter cap. At slope 14 the least additive constant is in $[3/5,43/25]$. The optimal value and the pointwise limit remain open.
+
 ## How expensive is a cut?
 
 Let $r_k(n)$ be the largest size of a subset of $[0,n)$ containing no nonconstant $k$-term arithmetic progression. For each fixed $k\ge3$, define $F_j=r_k(2^j)$, $D_j=2F_j-F_{j+1}$ and $E_j=\sum_{i<j}D_i$. At a cut $x+y=n$, separate optimization can overestimate the true maximum. For example, $r_3(5)+r_3(5)=8$ but $r_3(10)=5$. The doubling from 8 to 16 is exact in the same shell.

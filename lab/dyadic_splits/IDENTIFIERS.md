@@ -15,7 +15,7 @@ Computed from the exact bytes using the [SWHID specification](https://www.swhid.
 | [Interval.lean](Interval.lean) | `swh:1:cnt:ddcd0d30cf293799e444099545f3a056f77196ca` | `60dfd880f6bed8c36dd0473f4504cbc8dd67acdcd953801986230d3e42aeaaff` |
 | [LogBudget.lean](LogBudget.lean) | `swh:1:cnt:6d3a812dd6ce2b8c63305ca267084ddde71aceaa` | `aaa16a41001feb6448a56cb5f388b9ff51401c8a73cfc022d128818bb14a22bd` |
 | [Moment.lean](Moment.lean) | `swh:1:cnt:288aebe3427d83bc27059aa71230cda2f1783ff2` | `f9216d0b4a5081d28c242ce64e399f05a6190fa4ecdfd99b9df3c2647fc50997` |
-| [README.md](README.md) | `swh:1:cnt:31867c6bf3005973c3f2a1f78e7f47d0a6063a44` | `45c63b6fb82824f736d632d112c679ea29ac08b80feac7ae1a6c82ddddf30951` |
+| [README.md](README.md) | `swh:1:cnt:167b3906365caa8fa230a8e7e5e31d8995458bc0` | `9943a48433fe7784d22ea623253c3ce7d51926ebb9c8799325f920d94baae5f1` |
 | [RampCriterion.lean](RampCriterion.lean) | `swh:1:cnt:713163abd4f8c77208584acc3ef75720108b47b0` | `7a085a674e864f508a23f8c8f27a1bb93aaf5dd5be80d355a917b63f1e3c20cd` |
 | [STATUS.md](STATUS.md) | `swh:1:cnt:375abf77d42844bff2901bc380c371e5b7669f53` | `f4d4f56833b7e4a3d6c640b1fbda77f0dc8b2d0cb9b6527c6a3d009682fece2c` |
 | [Sampling.lean](Sampling.lean) | `swh:1:cnt:9d56bb3b97be30d3b445ada05bef023c89390a0b` | `c377e3f59d07e22355acd4eaff0c9313003ccdf56b84d07d13329208f8131071` |
