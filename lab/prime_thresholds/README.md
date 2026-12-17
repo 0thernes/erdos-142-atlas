@@ -1,5 +1,14 @@
 # Prime-length progressions and exact mixed thresholds
 
+## Projected count replication · 17 December 2026
+
+[Paper](ProjectedCounts.pdf) · [Source](ProjectedCounts.tex) · [Independent checks and replay](PROJECTED_COUNTS.md) · [Witnesses in Lean](ProjectedWitnesses.lean)
+
+A separate exact-cardinality SAT encoding recovers 26,627 distinct site sets across the 21 instances. The 38 exceptions occur at $(p,s)=(5,1),(5,2),(7,2)$ with multiplicities 3, 27 and 8. A direct search checks the complete small lists at 5 and 7. Lean verifies the exhibited exceptions. Exhaustiveness over all 21 rows is a computational result.
+
+The separate [MRST project at bc1decf](https://github.com/0thernes/erdos142-mrst-all-prime/blob/bc1decf57c303804575d6f3299f13d32f3135555/Solution.lean) supplies the connected Lean threshold argument for primes at least 29 and the cases 5 and 7. The five remaining upper exclusions at 11, 13, 17, 19 and 23 still require formal verification in [Dossier issue 7](https://github.com/0thernes/erdos-142-frontier-dossier/issues/7). The 11-module report below describes the original component files. This addendum has its own replay. The fixed-length asymptotic in Erdős problem 142 remains open.
+
+
 **Alexander Stephen Donahue** · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 
 Research package 1.0.0 · 12 December 2026 · Unrefereed

@@ -1,0 +1,113 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks,allcolors=blue,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={Counting critical transversals by site projection}]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{\bfseries Counting critical transversals by site projection\\
+\large Independent finite checks for prime progression lengths}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We independently reproduce a census of sets meeting all prime-length
+arithmetic progressions at three adjacent interval lengths. Across 21
+instances we enumerate 26,627 site sets. Exactly 38 contain no complete
+residue class. A second direct subset search checks the six smallest
+instances. Lean~4 validates all 38 exceptional witnesses. Completeness
+of the census depends on the finite computations.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 05D10, 11B25, 05C65, 68V15.
+\quad\textbf{License.} CC BY 4.0.
+
+\section{Introduction and preliminaries}
+The prime-length census in \cite{grid} used a search over patterns of
+occupied blocks. The replication question \cite{issue} asks for counts
+independent of that search. Write \(n=p(p-1)+s\) and \(q=p-1+s\)
+for \(s\in\{0,1,2\}\). A transversal is a subset \(H\subseteq[1,n]\)
+meeting every set \(\{a+id:0\le i<p\}\) with positive integers \(a,d\)
+and \(a+(p-1)d\le n\). We count transversals of size exactly \(q\).
+An exceptional set contains no full residue class modulo \(p\) in this
+interval. We do not infer a general asymptotic for Erd\H{o}s problem 142.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+&\multicolumn{3}{c}{All transversals of size \(q\)}&Exceptional counts\\
+\cmidrule(lr){2-4}
+\(p\)&\(s=0\)&\(s=1\)&\(s=2\)&in the same order\\
+\midrule
+5&5&24&112&\(0,3,27\)\\
+7&7&43&267&\(0,0,8\)\\
+11&11&111&1,111&\(0,0,0\)\\
+13&13&157&1,885&\(0,0,0\)\\
+17&17&273&4,369&\(0,0,0\)\\
+19&19&343&6,175&\(0,0,0\)\\
+23&23&507&11,155&\(0,0,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at \(p=5,s=1\) the exceptional sets are
+\(\{5,6,7,12,17\}\), \(\{5,10,11,12,17\}\) and
+\(\{5,10,15,16,17\}\). The accompanying JSON lists all 38 sets.
+\newpage
+
+\section{Counting argument and formal proof of the reduction}
+\begin{proposition}
+For the primes above, the number of nonexceptional sets is \(p\)
+when \(s=0\) and \((p-s)p^s+s p^{s-1}\) otherwise.
+\end{proposition}
+\begin{proof}
+A full class hits every progression of step coprime to \(p\).
+The only other possible step is \(p\), whose progressions are precisely
+the \(s\) classes of size \(p\). If we choose a full class of size
+\(p-1\), each of those \(s\) progressions needs one hit and exhausts
+the remaining budget. Choosing a long class instead leaves \(s-1\)
+other long classes. No two classes can be full since \(2(p-1)>q\).
+\end{proof}
+
+\begin{proposition}
+The projected SAT procedure enumerates every transversal of size \(q\)
+exactly once, provided each solver answer is correct and the procedure
+terminates with unsatisfiability.
+\end{proposition}
+\begin{proof}
+Use a site variable \(x_i\) for membership and one positive clause per
+progression. Partition the first \(p(p-1)\) sites into \(p-1\) progressions
+of step 1, then separately of step \(p-1\). In either partition each
+block needs at least one hit. Impose an upper bound \(s+1\) on each
+block, and require exactly \(s\) true literals among the tail sites
+and all block thresholds for levels \(2,\ldots,s+1\). The thresholds
+count the excess over one in each block. These constraints are therefore
+equivalent to the size requirement in the presence of the positive clauses.
+
+For any input sequence, the threshold \(T_{i,j}\) for at least \(j\)
+true inputs among the first \(i\) is encoded by
+\(T_{i,j}\leftrightarrow T_{i-1,j}\lor(T_{i-1,j-1}\land x_i)\),
+with \(T_{i,0}\) true and \(T_{i,j}\) false for \(j>i\).
+Induction proves exactness. After a model with site set \(H\) we add
+\(\bigvee_{i\in H}\neg x_i\). Any excluded projection contains \(H\)
+and hence equals it by cardinality. The final unsatisfiability answer
+rules out every remaining projection.
+\end{proof}
+
+\section{Lean 4 verification architecture and limits}
+\texttt{ProjectedWitnesses.lean} uses kernel reduction in Lean 4.35.0.
+It checks list lengths, distinctness, site bounds, every progression and
+a missing site in every residue class. The three witness theorems give
+lower bounds. The SAT exhaustions are external. For \(p=5,7\), a
+separate increasing-subset search prunes when the next site would pass
+an unhit progression's last site or leave an unavoidable gap longer than
+\(p\). It agrees on all six sorted lists. SHA-256 digests bind the
+sorted projections to the recorded census.
+
+\begin{thebibliography}{9}
+\bibitem{grid} A.~S. Donahue, \emph{A prime-length mixed van der Waerden
+number}, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a2137ec77a84988e3a507e8778660a01a017c9de/lab/prime_thresholds}{research package}, 2026.
+\bibitem{issue} \href{https://github.com/0thernes/erdos-142-atlas/issues/12}{Erd\H{o}s 142 Atlas, issue 12}, independent projected-count task.
+\end{thebibliography}
+\end{document}

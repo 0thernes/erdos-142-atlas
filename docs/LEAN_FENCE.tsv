@@ -1097,6 +1097,7 @@ lab/prime_thresholds/GridStep.lean	-	-	yes	4	0	0	no	no
 lab/prime_thresholds/Lattice.lean	-	-	no	5	0	0	no	no
 lab/prime_thresholds/LowerLCM.lean	-	-	yes	2	0	0	no	no
 lab/prime_thresholds/NoCover.lean	-	-	yes	5	0	0	no	no
+lab/prime_thresholds/ProjectedWitnesses.lean	-	-	no	5	0	0	no	no
 lab/prime_thresholds/Propagation.lean	-	-	yes	5	0	0	no	no
 lab/prime_thresholds/RunCost.lean	-	-	yes	7	0	0	no	no
 lab/prime_thresholds/Window.lean	-	-	no	17	0	0	no	no
