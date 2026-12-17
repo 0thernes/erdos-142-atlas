@@ -57,6 +57,15 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("The density question remains open", self.text)
         self.assertIn("12/13 for k = 15", self.text)
 
+    def test_real_pair_lift(self):
+        for item in ("FullLimit.pdf", "FullLimit.lean", "FullLimit.txt", "check_full.py"):
+            for page in (self.page, self.fragment):
+                self.assertIn("docs/research/interrupted-audit/" + item, page)
+        for phrase in ("real optimum per site tends to 6/13",
+                       "infimum over positive lengths is also 6/13",
+                       "restricted model allows at least 4/7"):
+            self.assertIn(phrase, self.text)
+
     def test_four_term_cyclic_comparison(self):
         for item in ("Escape.pdf", "Escape.lean", "REVIEW.md"):
             self.assertIn("docs/research/interrupted-audit/" + item, self.page)
