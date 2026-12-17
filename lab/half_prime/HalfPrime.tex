@@ -1,0 +1,106 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{r_k}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title[One prime suffices for interval doubling]{One prime suffices for a second-order estimate\\ in interval doubling}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research preprint. Version 1.0.0. No independent peer review or priority claim.}
+\date{17 December 2026}
+\subjclass[2020]{Primary 11B25. Secondary 05D10, 11A41.}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+Let $r_k(n)$ count the maximum number of integers in an interval of length $n$ with no nonconstant $k$-term arithmetic progression. For every $k\ge4$ and every $n>0$, we prove that doubling the interval increases the extremal size by a factor of at least $2-1/(\floor{k/2}-1)$. A single application of Bertrand's postulate replaces a three-prime representation in an earlier estimate. A second construction spreads the cost of a short complementary block across several copies and narrows the asymptotic second-order range.
+\end{abstract}
+\maketitle
+\section{Introduction}
+With integer intervals $[0,n)$ and $\rk(0)=0$, put
+\[
+ D_k=\inf_{n\ge1}\frac{\rk(2n)}{\rk(n)},\qquad h=\floor{k/2}.
+\]
+We consider the limit in which $k$ grows. Determining an asymptotic formula for $\rk(n)$ at fixed $k$, as in \href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}, remains open. The prime-block construction of \cite{pb} gave $D_k\ge 2-2/(k-5)$ for $k\ge9$, using an external ternary Goldbach theorem. Here we prove the following estimate with a weaker arithmetic input.
+\begin{theorem}\label{main}
+For all $k\ge4$,
+\[
+  2-\frac{1}{h-1}\ \le D_k\le\ 2-\frac1{\lceil k/2\rceil}.
+\]
+\end{theorem}
+The denominator of the subtracted term in the lower bound, with numerator two, is $k-2$ for even $k$ and $k-3$ for odd $k$. Thus the bound strictly improves the earlier three-prime estimate throughout its range. Individual small-$k$ results can be stronger. For the upper bound take $n=\lceil k/2\rceil$. Its full interval is admissible and the doubled interval contains $k$ consecutive integers. Deleting one central point suffices since any such progression must have step one and both possible runs contain that point.
+
+\section{Preliminaries}
+Restriction to consecutive pieces gives monotonicity and subadditivity of $\rk$, in particular $\rk(mg)\le m\rk(g)$. We recall the two ingredients from \cite{pb}.
+\begin{lemma}\label{sep}
+Suppose $a,b,g,i,j$ are nonnegative integers with $i+j<k$, $a\le i(g+1)$ and $b\le j(g+1)$. Then $\rk(a)+\rk(b)\le\rk(a+g+b)$.
+\end{lemma}
+\begin{proof}
+Place optimal sets in two intervals of lengths $a,b$ separated by $g$ unused sites. A progression crossing the gap has step at least $g+1$, so at most $i$ terms fit on the left and $j$ on the right.
+\end{proof}
+\begin{lemma}\label{trim}
+For any prime $p\le k$ and integers $0\le u\le p$, $g\ge0$,
+\[
+             u\rk(g)\le \rk(ug)+\rk(g).
+\]
+\end{lemma}
+\begin{proof}
+From an optimal set $A$ on $g$ sites take $px+s$ for $x\in A$ and $0\le s<p-1$. A step nonzero modulo $p$ visits the excluded residue. A step divisible by $p$ projects to a forbidden progression in $A$. This gives $(p-1)\rk(g)\le \rk(pg)$. Cutting off the last $(p-u)g$ sites costs at most $(p-u)\rk(g)$ by subadditivity. The price of trimming is therefore already accounted for in the coefficient $u$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Let $g=\floor{n/h}$ and $b=n-g$. Abbreviate $\rk(n),\rk(2n),\rk(b),\rk(g)$ by $R,T,B,Y$ respectively. Since $n<h(g+1)$ and the lengths are integral,
+\[
+ n\le h(g+1),\qquad (h-1)g\le b\le(h-1)(g+1).
+\]
+Apply Lemma~\ref{sep} with capacities $h,h-1$. Their sum is at most $k-1$. Thus
+\begin{equation}\label{joint}
+ T\ge R+B,\qquad R\le B+Y,\qquad 2R\le T+Y.
+\end{equation}
+Bertrand's postulate \cite{bertrand} supplies a prime $h<p\le2h\le k$. Lemma~\ref{trim} at $u=h-1$ gives $(h-2)Y\le B$. Hence
+\[
+ (h-2)R\le(h-2)(B+Y)\le(h-1)B.
+\]
+Adding $(h-1)R$ and applying \eqref{joint} proves $(2h-3)R\le(h-1)T$. This proof includes $g=0$. \qed
+
+\section{A short complementary block}
+\begin{theorem}\label{rest}
+Let $p$ be prime, $p+a+1=2h$ with $a\ge0$, and $t\ge1$ be integral with $ta\le p$. Then
+\[
+          D_k\ge 2-\frac{2}{2h-1-1/t}.
+\]
+\end{theorem}
+\begin{proof}
+Use the same $g,Y,R,T$. Put two blocks of lengths $pg,ag$ on either side of a gap of length $g$. The capacities $p,a$ sum to $2h-1$ and the total length $2hg$ is at most $2n$. Thus $T\ge \rk(pg)+\rk(ag)$. Lemma~\ref{trim} at $u=ta$ gives
+\[
+       t\rk(ag)\ge \rk(tag)\ge(ta-1)Y.
+\]
+Together with $\rk(pg)\ge(p-1)Y$ this gives $tT\ge mY$ for $m=t(2h-2)-1$. Multiply $2R\le T+Y$ by $m$ to get $2mR\le(m+t)T$. Division proves the claim.
+\end{proof}
+For example at $k=16$ take $p=13$, $a=2$, $t=6$. The new bound is $166/89$, compared with $13/7$ in Theorem~\ref{main}. If $a=0$, let $t$ tend to infinity.
+\begin{corollary}
+Write $E_k=k^2(D_k-2+2/k)$. Then
+\[
+\begin{aligned}
+ -2 &\le \liminf_{k\ {\rm even}}E_k\le\limsup_{k\ {\rm even}}E_k\le0,\\
+ -4 &\le \liminf_{k\ {\rm odd}}E_k\le\limsup_{k\ {\rm odd}}E_k\le2.
+\end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+Choose the largest prime $p\le2h-1$. By the prime number theorem \cite{pnt}, $p/(2h-1)\to1$, since every fixed proportional interval ending there eventually contains a prime. Thus $a=o(h)$, and one can take $t=\floor{p/\max(1,a)}\to\infty$. The denominator in Theorem~\ref{rest} is $k-1-o(1)$ for even $k$ and $k-2-o(1)$ for odd $k$. Subtract $2-2/k$, multiply by $k^2$ and use the upper example in Theorem~\ref{main}.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The finite lower inequalities are in namespace \texttt{HalfPrime}. The module \texttt{HalfPrime.lean} imports \texttt{PrimeBlocks} and uses the attained predicate maximum \texttt{IntervalGrowth.r}. The declarations \texttt{trim} and \texttt{localBound} prove the trimming lemma and the conditional inequality given an individual prime. In \texttt{Internal.lean}, \texttt{uniform} supplies that prime by Mathlib's \path{Nat.exists_prime_lt_and_le_two_mul}. The declaration \texttt{recover} proves the earlier integer estimate without its ternary hypothesis. This bypasses the need to formalize the ternary theorem itself. In \texttt{Remainder.lean}, \texttt{remainder} proves $2mR\le(m+t)T$ with explicit integer inputs. In \texttt{Endpoint.lean}, \texttt{endpoint} proves both exact counts for the upper example. Real infima and the passage to limits via the prime number theorem remain arguments on paper. The exact second-order coefficient remains undetermined.
+
+\begin{thebibliography}{9}
+\bibitem{pb} A. S. Donahue, \emph{Uniform doubling for progression-free sets by separated prime blocks}, \href{https://github.com/0thernes/erdos-142-atlas/releases/tag/prime-blocks-v1.0.0}{version 1.0.0}, 2026.
+\bibitem{bertrand} P. Stevens and B. Bailey, \emph{Bertrand's postulate}, \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Bertrand.lean}{Mathlib source for Lean 4.35.0}.
+\bibitem{pnt} J. Hadamard, \emph{Sur la distribution des z\'eros de la fonction $\zeta(s)$ et ses cons\'equences arithm\'etiques}, Bull. Soc. Math. France \textbf{24} (1896), 199--220.
+\end{thebibliography}
+\end{document}

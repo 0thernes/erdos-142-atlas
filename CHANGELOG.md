@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- [One prime suffices](lab/half_prime/README.md) improves the uniform doubling bound and removes the external ternary hypothesis. The exact second-order term remains open.
+
 - **Torus grid · 17 December 2026 · computer-assisted.** The [unrestricted search](https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus55) excludes reducible lines of sizes 19, 18, 18 across 104,137,121,424 fixed pairs. This gives $M(21,2)\le162$ and $v_2\le18/49$. Lean checks the projection and the conditional counting arguments. The enumeration uses C++ and the area step uses translation averaging.
 
 - **Item 26 · Sharp deletion factor for triples · 17 December 2026 · paper-only.** The [new manuscript](lab/entropy_sharp/Sharp.pdf) gives $\sqrt{304/343}$ per deletion, with equality on eight integers. [Lean proves the paired case](lab/entropy_sharp/Perfect.lean) and [reduces the general bound](lab/entropy_sharp/Accounting.lean) to a remaining decomposition. [Proof status and replay](lab/entropy_sharp/README.md). The all-length count and Erdős #142 remain open.

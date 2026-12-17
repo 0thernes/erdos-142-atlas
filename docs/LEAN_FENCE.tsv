@@ -1028,6 +1028,10 @@ lab/h5_five/Placement.lean	-	-	no	7	0	0	no	no
 lab/h5_five/Residual.lean	-	-	no	2	0	0	no	no
 lab/h5_five/Sections.lean	-	-	no	5	0	0	no	no
 lab/h5_five/Witness70.lean	-	-	no	5	0	0	no	no
+lab/half_prime/Endpoint.lean	-	-	no	3	0	0	no	no
+lab/half_prime/HalfPrime.lean	-	-	no	3	0	0	no	no
+lab/half_prime/Internal.lean	-	-	yes	2	0	0	no	no
+lab/half_prime/Remainder.lean	-	-	no	1	0	0	no	no
 lab/heisenberg_h5/plane_bound/PlaneCeiling.lean	-	-	no	14	0	0	no	no
 lab/interval_growth/IntervalGrowth.lean	-	-	no	42	0	0	no	no
 lab/interval_l2_13/AffineInterval.lean	-	-	no	6	0	0	no	no

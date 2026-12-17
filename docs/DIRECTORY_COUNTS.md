@@ -8,7 +8,7 @@ the diagram shows the structure and this table shows the size.
 
 | Directory | Tracked files |
 |---|---:|
-| lab | 3356 |
+| lab | 3368 |
 | lean | 649 |
 | research_notes | 343 |
 | papers | 341 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **6126** |
+| **total** | **6138** |

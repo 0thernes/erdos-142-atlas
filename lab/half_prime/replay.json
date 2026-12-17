@@ -1,0 +1,36 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": {
+    "UniformVariation": {
+      "sha256": "b6507b7c141dbbf2664223c30369e2c9c57bb032890fc2819d57eeb40b472b89"
+    },
+    "PrimeBlocks": {
+      "sha256": "c522ba175964bb6b8462bbde202a91fa7d96d694160d03f8969d5115544fb283"
+    },
+    "HalfPrime": {
+      "sha256": "73dc47be1e87e855c2c6bacf838db682911c4e6ff31c61575e25c644a463dfd3",
+      "trim": "propext, Classical.choice, Quot.sound",
+      "localBound": "propext, Classical.choice, Quot.sound"
+    },
+    "Remainder": {
+      "sha256": "287f8d5fc14e89bbd11119f6ade8d0a221bf61536af97f4d24ee100232f48b4e",
+      "remainder": "propext, Classical.choice, Quot.sound"
+    },
+    "Endpoint": {
+      "sha256": "a6487c10e9ead7975756362fde156dc09f7669e3f30c628e861ceb1f30e7ff13",
+      "endpoint": "propext, Classical.choice, Quot.sound"
+    },
+    "Mathlib.Tactic.NormNum.Prime": {
+      "sha256": "421550c22b3700c805ae572ae6da8e4fc0a12ba7e3053244e5aff778f32581d9"
+    },
+    "Mathlib.NumberTheory.Bertrand": {
+      "sha256": "91aed0ae5e324993157982ff06a5eb8002fd7224c2a3fa1b47db937650cef9dd"
+    },
+    "Internal": {
+      "sha256": "18b253e3cf6f621f65a036af9dd17376ddb74c3d331878ac7fe3591390e4a4df",
+      "uniform": "propext, Classical.choice, Quot.sound",
+      "recover": "propext, Classical.choice, Quot.sound"
+    }
+  }
+}
