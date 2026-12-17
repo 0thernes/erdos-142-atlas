@@ -36,6 +36,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --require-hashes -r requirements.lock
+      - name: Verify the published directory inventory against the Git index
+        run: python -B scripts/directory_counts.py --check
       - name: Exercise edition and source-drift controls
         run: |
           python -B -m unittest discover -s scripts -p test_academic_pack.py
@@ -106,7 +108,6 @@ jobs:
           python -B -m unittest discover -s lab/sat -v
           python -B lab/sat/smoke.py --certify
           python -B lab/sat/certify_suite.py --check
-          python -B scripts/directory_counts.py --check
           python -B -m unittest discover -s scripts -p test_documented_commands.py
       - name: Run tests
         run: python -m unittest discover -s lab/tests -v
