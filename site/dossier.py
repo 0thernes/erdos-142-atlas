@@ -813,7 +813,8 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
     sections.append(("c-exact", "Exact values and certificates", """
 %s
 <p>%s The exact values above come from the OEIS b-files; the SAT receipts archived here reach interval length %d, and small-N values say nothing about the asymptotic (at N = 211 the exact density is about 0.204).</p>
-<p><b>The 65-site question at interval length 365 (computer-assisted).</b> Any 65-site set avoiding three-term progressions must share at most 56 sites with the 64-site ternary construction. Two independent searches agreed on all 704,494,193 ways to delete up to seven seed sites. All 4,893,284 complete candidates contained a progression. The unrestricted question remains open. See the %s.</p>
+<p><b>How close can 65 points be to the ternary construction?</b> A set of 65 points in 365 consecutive integers avoiding three-term progressions can retain <b>at most 50 of the 64 seed points</b>. It would have to delete at least 14 seed points and add at least 15 others. The %s excluded solutions with at most seven deletions. The %s extends the exclusion through 13. C++ and Rust implement the same half-interval reduction and agree on all 14 rows, including 2,438,533 right completions in total. These are search states, and several can represent the same set.</p>
+<p>The %s proves a restriction on the possible midpoints. The %s verifies that restriction and four examples. The upper bounds for additions whose doubled zero-based coordinate has four ternary digits equal to one rely on finite searches. Whether any progression-free 65-point set exists in this interval remains open.</p>
 <h3 id="c-sat">SAT receipts</h3>
 <p>Each finite upper bound <span class="cd-math">r<sub>k</sub>(N) \u2264 m</span> is an UNSAT proof for the formula \u201cthere is a k-progression-free set of size m + 1\u201d. A receipt counts only if its formula and proof hashes match the archived inputs and both drat-trim and cake_lpr (a checker proved correct in HOL4) accept it. The trusted base still includes the CNF encoding, which a separate audit checks.</p>
 %s
@@ -822,7 +823,10 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <p>The minimum size of an inclusion-maximal set is 13 at interval length 45, 14 at 46 and 47, 15 at 48 and 49, and 16 at every length from 50 through 54. At lengths 25 and 33 there is exactly one minimum set. The %s gives both witnesses, the counts through length 35, the five SAT proofs and the scope of the Lean extension theorem.</p>
 <p>Certificates inventory: %d rows (%s). See the %s and the %s.</p>
 """ % (table(["Value", "Source", "Label", "Register"], ex_rows, "Exact values of r_k(N)"), model_txt, sat_max,
-       src("lab/szekeres365-neighborhood/README.md", "365-site enumeration and replay"),
+       src("lab/szekeres365-neighborhood/README.md", "earlier census"),
+       src("lab/attack18/README.md", "13-deletion search and replay"),
+       src("lab/attack18/ternary_faces/TernaryFaces.pdf", "common endpoint paper"),
+       src("lab/attack18/ternary_faces/TernaryObstruction.lean", "Lean proof"),
        table(["Family", "Cases", "Verified", "Range", "Status"], sat_rows, "SAT and CNF receipts, counted at build time", (1, 2)),
        src("grok-dossier/lab/verified_sat/replay-2026-12-01/README.md", "December replay record"),
        src("lab/saturation4_certificates/README.md", "four-term saturation census"),

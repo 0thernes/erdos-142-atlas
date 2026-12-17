@@ -2,6 +2,8 @@
 
 **Atlas v0.27.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Three-term progressions in 365 sites · 17 December 2026.** A 65-point progression-free set would have to omit at least 14 of the 64 ternary seed points and add at least 15 points outside the seed. The [two search programs](lab/attack18/README.md) agree on the exclusion through 13 deletions. The [common endpoint study](lab/attack18/ternary_faces/README.md) gives a structural theorem in Lean and a separate finite cost table. The unrestricted existence question remains open.
+
 **Five-term progressions · 17 December 2026.** [The two-band prefix test](lab/prefix_barrier/README.md) has sharp limiting density 3/5. The [uniform lower bound](lab/five_uniform/README.md) proves the exact binary coefficient $6(\log_2(5/3))^{1/3}$ with prefactor proportional to $(\log_2 N)^{-2/3}$ for $N\ge 2^{4096}$. Both studies include a paper, Lean sources and replay instructions. The fixed-length asymptotic remains open.
 
 **SP-13(c) · gap · December 17, 2026.** [State complexity of bounded-difference progression avoidance](lab/state_complexity/README.md). For valid binary windows of length $W=(k-1)D$, let $I$ count windows and $M$ count distinct continuation languages. **Proof-checked** $M\le I\le M^{k+1}$ for $k\ge3$ and $D\ge1$, [sharp extension test and exact continuation criterion](lab/state_complexity/Probe.lean). **Computer-assisted** [26 finite comparisons](lab/state_complexity/finite.json). [Note](lab/state_complexity/Probe.pdf) and [scope](lab/state_complexity/README.md) distinguish recognition of all inputs from certificate search.

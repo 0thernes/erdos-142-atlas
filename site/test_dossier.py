@@ -28,6 +28,27 @@ class DossierNumbers(unittest.TestCase):
         cls.page, cls.fragment, _ = build_site.build("dossier")
         cls.text = text_of(cls.page)
 
+    def test_ternary_bound_against_both_searches(self):
+        folder = ROOT / "lab" / "attack18"
+        table = (folder / "halves-13.txt").read_text(encoding="utf-8")
+        rust = (folder / "halves-13-rust-replay.txt").read_text(encoding="utf-8")
+        self.assertEqual(rust.partition("\n\n")[2], table)
+        lines = table.splitlines()
+        self.assertEqual(lines[-1], "EXHAUSTED")
+        budget = int(lines[0].split()[1])
+        self.assertEqual(budget, 13)
+        rows = [list(map(int, r.split())) for r in lines[2:-1]]
+        self.assertEqual([r[0] for r in rows], list(range(budget + 1)))
+        self.assertIn(f"at most {64 - budget - 1} of the 64 seed points", self.text)
+        self.assertIn(f"delete at least {budget + 1} seed points", self.text)
+        self.assertIn(f"add at least {budget + 2} others", self.text)
+        self.assertIn(f"{sum(r[3] for r in rows):,} right completions", self.text)
+        self.assertIn("lab/szekeres365-neighborhood/README.md", self.page)
+        for path in ("README.md", "ternary_faces/TernaryFaces.pdf",
+                     "ternary_faces/TernaryObstruction.lean"):
+            self.assertTrue((folder / path).is_file())
+            self.assertIn("lab/attack18/" + path, self.page)
+
     def test_fixed_steps_and_doubling_corrections(self):
         for item in ("FixedCutoff.pdf", "FixedCutoff.lean", "verification.txt"):
             self.assertIn("lab/fixed_cutoff/" + item, self.page)
