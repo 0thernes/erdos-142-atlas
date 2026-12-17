@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent multi-threaded safe-Rust cross-verifier for Attack 18
-// (r_3(365) with <= 12 deletions from the 64-point ternary seed, closing F-BLD-04).
-//
-// Deliberately uses a completely independent implementation (direct bit-scan
-// conflict masks without byte-split lookup tables, explicit 3-AP verification,
-// and std::thread parallelism over the top-level split) to verify every budget
-// level k = 0..=12 against halves-12.txt.
+// Same half-interval reduction as halves.cpp, with direct bit scans,
+// explicit witness checks and a parallel top-level split. The controller
+// compares stdout with the separate C++ run for the same total budget.
+// This executable computes one table and does not perform that comparison.
 //
 // Compile: rustc -O halves_rust.rs -o halves_rust
 // Usage:   halves_rust [MAX_DELETIONS]   (default 12)
@@ -472,13 +470,13 @@ fn collect_prefix_tasks(
 fn main() {
     let lim: usize = env::args()
         .nth(1)
-        .map(|s| s.parse().expect("integer 0..=12"))
+        .map(|s| s.parse().expect("integer 0..=13"))
         .unwrap_or(12);
-    assert!(lim <= 12);
+    assert!(lim <= 13);
 
     let t_start = Instant::now();
     let tab = Arc::new(Tables::build());
-    let nthreads = thread::available_parallelism().map(|n| n.get()).unwrap_or(8);
+    let nthreads = thread::available_parallelism().map(|n| n.get()).unwrap_or(1).min(2);
 
     println!("max_deletions {}", lim);
     println!("left_del viable_masks forced_fit_33 right_completions tail_nodes");
@@ -545,7 +543,7 @@ fn main() {
     }
     println!("EXHAUSTED");
     eprintln!(
-        "RUST_ATTACK18_OK: Independent multi-threaded Rust verifier ({} threads) matched all 0..={} budgets in {:.2}s.",
+        "Finished with {} threads at total deletion budget {} in {:.2}s.",
         nthreads,
         lim,
         t_start.elapsed().as_secs_f64()

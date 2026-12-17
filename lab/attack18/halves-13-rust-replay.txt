@@ -1,0 +1,21 @@
+# Independent Rust replay at total budget 13 using two threads.
+# Compare stdout after LF normalization. The rows count search states.
+# SHA-256 of normalized stdout: fb46fd33a75dbe13f83b6af2375002d046c1fb625028995c3715773142e7c0b0
+
+max_deletions 13
+left_del viable_masks forced_fit_33 right_completions tail_nodes
+0 0 0 0 0
+1 8 0 0 0
+2 120 8 669456 0
+3 1528 171 1173419 71
+4 15115 1462 375150 27
+5 108718 3792 184813 2
+6 615924 3742 33491 0
+7 2742498 1601 1702 0
+8 9670105 141 502 0
+9 27406567 11 0 0
+10 64289060 0 0 0
+11 128975856 0 0 0
+12 225594798 0 0 0
+13 210111250 0 0 0
+EXHAUSTED

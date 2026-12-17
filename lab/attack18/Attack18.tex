@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amssymb,booktabs}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \newtheorem{lemma}{Lemma}
 \newtheorem{finding}{Computational result}
@@ -10,12 +10,12 @@
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 \subjclass[2020]{Primary 11B25, Secondary 05D10, 68W30}
 \keywords{Arithmetic progressions, extremal sets, finite enumeration, Lean}
-\date{December 11, 2026}
+\date{December 17, 2026}
 \begin{document}
 \begin{abstract}
 We give two computer-assisted restrictions on sets avoiding three-term
 arithmetic progressions. In an interval of length 212, every free set of 44 points would have at most 19 unordered pairs of distinct points at any fixed sum.
-In an interval of length 365 a 65-point set can retain at most 51
+In an interval of length 365 a 65-point set can retain at most 50
 points of the standard ternary construction. The latter search uses a
 half-interval argument to avoid listing all deletion patterns.
 We separate the Lean-verified reductions from the finite enumerations.
@@ -124,10 +124,10 @@ One block must have at least 33 points.
 \end{proof}
 
 \begin{finding}
-A free 65-point set in $I_{365}$ satisfies $|A\cap T|\le 51$.
+A free 65-point set in $I_{365}$ satisfies $|A\cap T|\le 50$.
 \end{finding}
 \begin{proof}[Enumeration]
-Fix a budget $D=12$. Let $K=S\setminus A$, $k=|K|$, $B=S\setminus K$,
+Fix a budget $D=13$. Let $K=S\setminus A$, $k=|K|$, $B=S\setminus K$,
 and $R=243+S$. The right side may lose at most $b=D-k$ seed points.
 By Lemma~\ref{heavy} we can select $k+1$ points $U$ outside $S$ in
 $I_{182}$ with $B\cup U\subseteq A$. This is a subset of size 33.
@@ -165,17 +165,18 @@ $k$ & Viable masks & Forced bound & Right completions & Tail nodes\\
 \midrule
 0 & 0 & 0 & 0 & 0 \\
 1 & 8 & 0 & 0 & 0 \\
-2 & 120 & 8 & 143,216 & 0 \\
-3 & 1,528 & 161 & 216,718 & 14 \\
-4 & 15,115 & 913 & 42,591 & 4 \\
-5 & 108,718 & 1,398 & 21,524 & 0 \\
-6 & 615,924 & 742 & 2,513 & 0 \\
-7 & 2,742,498 & 181 & 43 & 0 \\
-8 & 9,667,899 & 10 & 32 & 0 \\
-9 & 27,391,936 & 0 & 0 & 0 \\
-10 & 64,177,824 & 0 & 0 & 0 \\
-11 & 128,174,369 & 0 & 0 & 0 \\
-12 & 85,826,293 & 0 & 0 & 0 \\
+2 & 120 & 8 & 669,456 & 0 \\
+3 & 1,528 & 171 & 1,173,419 & 71 \\
+4 & 15,115 & 1,462 & 375,150 & 27 \\
+5 & 108,718 & 3,792 & 184,813 & 2 \\
+6 & 615,924 & 3,742 & 33,491 & 0 \\
+7 & 2,742,498 & 1,601 & 1,702 & 0 \\
+8 & 9,670,105 & 141 & 502 & 0 \\
+9 & 27,406,567 & 11 & 0 & 0 \\
+10 & 64,289,060 & 0 & 0 & 0 \\
+11 & 128,975,856 & 0 & 0 & 0 \\
+12 & 225,594,798 & 0 & 0 & 0 \\
+13 & 210,111,250 & 0 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -183,16 +184,20 @@ The columns count masks surviving the individual tests, 33-point selections
 within the forced deletion budget, completed right masks with their
 selections, and final recursive calls. One set may admit many choices
 of $U$. These are search counts. No branch reached size 65.
-Thus at least $D+1$ seed sites must be absent.
+Thus at least $D+1=14$ seed sites must be absent. A set of size $65$
+would need at least $15$ additions outside the seed.
 \end{proof}
 
 \section{Verification and limits}
 The file \texttt{Attack18.lean} uses Lean 4.35.0 and its standard library.
 It verifies the central-pair obstruction, the heavy-half implication,
 pair accounting, indexing of the low ternary digits, and the arithmetic
-of reflection and translation. The C++ and JavaScript enumerations are
+of reflection and translation. The C++, Rust and JavaScript enumerations are
 outside the Lean kernel. No SAT refutation of either full instance is claimed.
-The folded search passed 381 comparisons and 98 extension checks on small or boundary cases. A second implementation of the half-interval search confirmed the right-completion counts at budgets eight, nine and ten. It visits all left deletion masks, indexes candidates by a necessary pair, and uses the smallest selected newcomers as a canonical prefix. The final two deletion levels use the C++ program alone.
+The folded search passed 381 comparisons and 98 extension checks on small or boundary cases. A second implementation of the half-interval search confirmed the right-completion counts at budgets eight, nine and ten. It visits all left deletion masks, indexes candidates by a necessary pair, and uses the smallest selected newcomers as a canonical prefix. At total budget $13$, a Rust implementation uses direct bit scans in place
+of lookup tables. It agrees with the C++ implementation on all fourteen
+rows, including $2{,}438{,}533$ right completions and $100$ tail nodes
+in total. The programs share the same mathematical reduction.
 The unrestricted status of both questions remains unchanged by these
 exclusions. No priority claim is made.
 

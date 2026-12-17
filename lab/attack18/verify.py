@@ -1,5 +1,6 @@
 """Audit the finite records or repeat the actual enumerations. Python 3.9+."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -9,7 +10,7 @@ import tempfile
 
 BASE = Path(__file__).resolve().parent
 PAIRS = 20
-BUDGET = 12
+BUDGET = 13
 
 # One-based witness from M. Ergezer, Zenodo 20463334, N212_K43_witness.json.
 ERGEZER = [
@@ -69,12 +70,17 @@ def audit():
         require(any(sum(x < s-x and s-x in witness for x in witness) >= PAIRS
                     for s in range(c, 1, -2)), "witness lacks the reported core")
         print("sum", c, "cores", r["cores"], "placements", r["placements"], "maximum", maximum)
-    for d in (9, 10, BUDGET):
+    for d in (9, 10, 11, 12, BUDGET):
         table = rows(read(f"halves-{d}.txt"), d)
-        if d == 12:
-            _, sep, rust = read("halves-12-rust-replay.txt").partition("\n\n")
-            require(sep and rust == read("halves-12.txt") and rows(rust, d) == table,
-                    "Rust table disagrees with C++ at total budget 12")
+        if d in (12, 13):
+            header, sep, rust = read(f"halves-{d}-rust-replay.txt").partition("\n\n")
+            require(sep and rust == read(f"halves-{d}.txt") and rows(rust, d) == table,
+                    f"Rust table disagrees with C++ at total budget {d}")
+            if d == 13:
+                require(header.splitlines()[-1] == "# SHA-256 of normalized stdout: "
+                        + hashlib.sha256(rust.encode("utf8")).hexdigest(), "Rust digest")
+                require([sum(col) for col in zip(*(r[1:] for r in table))] ==
+                        [669531547, 10928, 2438533, 100], "depth-13 state counts")
         if d <= 10:
             check = json.loads(read(f"half-{d}.json"))
             require(check["budget"] == d and check["witnesses"] == 0 and
@@ -99,9 +105,13 @@ def replay(full):
         exe = str(Path(tmp).resolve() / ("halves.exe" if os.name == "nt" else "halves"))
         run(os.environ.get("CXX", "g++"), "-std=c++20", "-O3", "-march=native",
             "halves.cpp", "-o", exe)
-        for d in ((9, 10, BUDGET) if full else (8,)):
+        rust = str(Path(tmp).resolve() / ("cross.exe" if os.name == "nt" else "cross"))
+        run(os.environ.get("RUSTC", "rustc"), "-O", "halves_rust.rs", "-o", rust)
+        for d in ((9, 10, 11, 12, BUDGET) if full else (8,)):
             txt = run(exe, str(d))
             require(txt == read(f"halves-{d}.txt"), "C++ replay")
+            if d in (8, 12, 13):
+                require(run(rust, str(d)) == txt, f"Rust cross-check at total budget {d}")
             if d <= 10:
                 j = json.loads(run("node","half_check.mjs",str(d)))
                 require(j["witnesses"] == 0 and [r["rightMasks"] for r in j["table"]] ==

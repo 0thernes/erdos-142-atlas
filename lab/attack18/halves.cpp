@@ -1,5 +1,5 @@
 // g++ -O3 -std=c++20 -march=native -o halves halves.cpp
-// Usage: halves MAX_DELETIONS  (0 to 12). 0 exhausted, 7 witness, 2 bad input.
+// Usage: halves MAX_DELETIONS  (0 to 13). 0 exhausted, 7 witness, 2 bad input.
 #include <algorithm>
 #include <bit>
 #include <cstdint>
@@ -142,8 +142,8 @@ void selectLeft(int pos,int d,M keep,Set v){
 }
 int main(int argc,char**argv){
     if(argc!=2)return 2;
-    for(lim=0;lim<=12 && to_string(lim)!=argv[1];lim++){}
-    if(lim>12)return 2;
+    for(lim=0;lim<=13 && to_string(lim)!=argv[1];lim++){}
+    if(lim>13)return 2;
     init();
     cout<<"max_deletions "<<lim<<"\nleft_del viable_masks forced_fit_33 right_completions tail_nodes"<<endl;
     for(k=0;k<=lim;k++){
