@@ -1,5 +1,11 @@
 # December 1 interrupted audit and design review
 
+[December 17 review of all 66 groups](REVIEW.md) · [Selected replay results](receipts.md)
+
+The review links all 127 proposals and records separate dispositions
+for finite calculations, formal results and historical reports.
+Its new checks supersede the earlier open annotations below where indicated.
+
 **T-07 · proof-checked, 17 December.** For each four-term cutoff from
 11 through 16 the best cyclic density over all periods greater than
 the cutoff is exactly 8/17 when every nonzero step is forbidden,
