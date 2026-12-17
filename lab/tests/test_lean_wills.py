@@ -108,7 +108,18 @@ class LeanWillTests(unittest.TestCase):
             row = by_id[name]
             self.assertEqual((row["status"], row["label"]), ("fixed", "proof-checked"))
             self.assertIn("GrokU.", row["next"])
-        self.assertEqual(by_id["Erdos142_regularly_varying"]["status"], "open")
+        corrections = {
+            "Thm5_13": ("proof-checked", "GrokU.grokU_not_below_half"),
+            "beta4_27_eq": ("computer-assisted", "Cutoff27Plateau.lean"),
+            "Erdos142_regularly_varying": ("derived", "CountDoubling.frequent"),
+        }
+        for name, (label, source) in corrections.items():
+            with self.subTest(challenge=name):
+                row = by_id[name]
+                self.assertEqual((row["cls"], row["status"], row["label"]),
+                                 ("lean-correction", "refuted", label))
+                self.assertIn(source, row["next"])
+        self.assertEqual(by_id["r3_212_in_window"]["status"], "open")
 
     def test_identifiers_are_unique_within_a_kind(self) -> None:
         """Two registers may share an identifier; one register may not."""
