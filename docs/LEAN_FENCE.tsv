@@ -194,7 +194,6 @@ lab/planar_notch_obstruction/PlanarNotch/UniformGap.lean	lab/planar_notch_obstru
 lab/planar_notch_obstruction/VerifyAxioms.lean	lab/planar_notch_obstruction	leanprover/lean4:v4.37.0-rc1	no	0	0	0	no	yes
 lab/post_szekeres_echo/PostSzekeresEcho.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	47	0	0	no	yes
 lab/post_szekeres_echo/VerifyAxioms.lean	lab/post_szekeres_echo	leanprover/lean4:v4.35.0	no	0	0	0	no	yes
-lab/prime_block_doubling/PrimeBlocks.lean	-	-	no	12	0	0	no	no
 lab/remark67/FourSite.lean	lab/remark67	leanprover/lean4:v4.37.0-rc1	yes	9	0	0	no	yes
 lab/remark67/Hinge.lean	lab/remark67	leanprover/lean4:v4.37.0-rc1	yes	8	0	0	no	yes
 lab/remark67/Seam.lean	lab/remark67	leanprover/lean4:v4.37.0-rc1	yes	11	0	0	no	yes
@@ -1097,6 +1096,7 @@ lab/prefix_profiles/Sharp.lean	-	-	yes	5	0	0	no	no
 lab/prefix_profiles/Shifts.lean	-	-	no	9	0	0	no	no
 lab/prefix_profiles/Thin.lean	-	-	no	3	0	0	no	no
 lab/prefix_profiles/Uniform.lean	-	-	no	24	0	0	no	no
+lab/prime_block_doubling/PrimeBlocks.lean	-	-	no	12	0	0	no	no
 lab/prime_thresholds/GapBudget.lean	-	-	yes	4	0	0	no	no
 lab/prime_thresholds/GridForced.lean	-	-	yes	1	0	0	no	no
 lab/prime_thresholds/GridLower.lean	-	-	no	4	0	0	no	no
@@ -1109,6 +1109,21 @@ lab/prime_thresholds/ProjectedWitnesses.lean	-	-	no	5	0	0	no	no
 lab/prime_thresholds/Propagation.lean	-	-	yes	5	0	0	no	no
 lab/prime_thresholds/RunCost.lean	-	-	yes	7	0	0	no	no
 lab/prime_thresholds/Window.lean	-	-	no	17	0	0	no	no
+lab/prime_thresholds/kernel11/Exact11.lean	-	-	no	2	0	0	no	no
+lab/prime_thresholds/kernel11/Final11.lean	-	-	no	4	0	0	no	no
+lab/prime_thresholds/kernel11/Mask11.lean	-	-	no	8	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow0.lean	-	-	no	12	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow1.lean	-	-	no	11	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow10.lean	-	-	no	2	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow2.lean	-	-	no	10	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow3.lean	-	-	no	9	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow4.lean	-	-	no	8	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow5.lean	-	-	no	7	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow6.lean	-	-	no	6	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow7.lean	-	-	no	5	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow8.lean	-	-	no	4	0	0	no	no
+lab/prime_thresholds/kernel11/MaskRow9.lean	-	-	no	3	0	0	no	no
+lab/prime_thresholds/kernel11/Words11.lean	-	-	no	5	0	0	no	no
 lab/prime_windows/PrimeWindows.lean	-	-	no	53	0	0	no	no
 lab/profile_supplement/CommonGap.lean	-	-	no	2	0	0	no	no
 lab/profile_supplement/Frequency.lean	-	-	no	5	0	0	no	no

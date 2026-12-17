@@ -1,0 +1,21 @@
+Lean 4.35.0
+Dependency: 0thernes/erdos142-mrst-all-prime bc1decf57c303804575d6f3299f13d32f3135555
+
+'MRST.Eleven.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.proofOfReject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.row10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Eleven.exactSizes' depends on axioms: [propext, Classical.choice, Quot.sound]

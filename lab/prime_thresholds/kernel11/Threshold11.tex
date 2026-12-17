@@ -1,0 +1,177 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\AP}{\mathcal E}
+\newcommand{\N}{\mathbb N}
+\title[Eleven-term progression transversals]{A kernel-checkable exclusion for\\eleven-term progression transversals}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. AI-assisted research note, unrefereed.}
+\subjclass[2020]{11B25, 05D10, 68V15}
+\keywords{Arithmetic progression, transversal, mixed van der Waerden number, Lean}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+We give a finite proof for the prime $11$ in the mixed van der Waerden
+problem of Maran, Reddy, Sharma and Tripathi. Every set hitting all
+eleven-term progressions on $[1,113]$ has at least thirteen elements.
+Four consecutive singly occupied blocks force identical offsets.
+This reduces the search to 66 occupancy patterns. An integer-mask
+calculation for each pattern supplies the hypotheses of a previously
+formalized certificate theorem. The argument also gives
+$r_{11}(110+s)=100$ for $0\leq s\leq 3$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and preliminaries}
+Write $[n]=\{1,\ldots,n\}$. A transversal meets every set
+$\{a+jd:0\leq j<11\}$ with $a,d\geq 1$ and $a+10d\leq n$.
+Let $\tau_{11}(n)$ be the minimum transversal size. Taking complements
+gives $r_{11}(n)=n-\tau_{11}(n)$, the largest size of an eleven-term
+progression-free subset of $[n]$. The mixed threshold $w_2(11;13)$ is
+the least $n$ for which $\tau_{11}(n)\geq 13$. Indeed, twelve exceptional
+colors may each occur at most once, and their union must meet all
+progressions to avoid a monochromatic progression in the remaining color.
+
+\begin{theorem}\label{thm}
+For $s\in\{0,1,2,3\}$ we have $\tau_{11}(110+s)=10+s$ and
+$r_{11}(110+s)=100$. Consequently $w_2(11;13)=113$.
+\end{theorem}
+The theorem addresses the instance $p=11$ of \cite[Conjecture 4.2]{mrst}.
+Its contribution is the kernel-checkable exclusion and its small search
+description. Earlier finite computations already give the predicted
+value \cite{atlas}. No priority claim is intended. The result leaves the
+general fixed-length asymptotic in Erd\H{o}s problem 142 open.
+
+\section{The singleton reduction}
+Partition $[113]$ into $B_i=\{11i+1,\ldots,11i+11\}$ for $0\leq i<10$
+and $B_{10}=\{111,112,113\}$. A full block meets every transversal
+in at least one site since it is a progression. In a run of $u$
+successive full blocks each containing exactly one hit, let
+$f_j\in[11]$ be the offset in the $j$th block, counted from zero.
+
+\begin{lemma}\label{run}
+If $u\geq4$ then the offsets are constant.
+\end{lemma}
+\begin{proof}
+The offsets are nonincreasing since an increase leaves a gap containing
+eleven consecutive unhit sites. For each $1\leq d\leq u$, a window of
+$d$ consecutive blocks partitions into $d$ progressions of step $d$ and
+length eleven. Its $d$ hits represent all residues modulo $d$ exactly
+once. For offsets at distance $t>0$, sliding a window of length $t$
+one block shows that the two exchanged hits are congruent modulo $t$.
+A window of length $d>t$ containing both hits separates their residues.
+Thus the drop $D=f_j-f_{j+t}$ satisfies
+\[
+ 0\leq D\leq 10,\qquad t\mid D,\qquad
+ d\nmid 11t-D\quad(t<d\leq u).
+\]
+On four consecutive blocks the outer drop is a multiple of three.
+It cannot be nine since $4\mid33-9$, so it is at most six. Each
+distance-two drop is even and at most six. The values $2,4,6$ would
+give differences $20,18,16$, divisible respectively by $4,3,4$.
+Thus both distance-two drops vanish. Monotonicity gives equality of
+all four entries, and overlapping windows finish the proof.
+\end{proof}
+
+\section{Formal proof of the exclusion}
+Any transversal of size at most twelve could be enlarged to exactly
+twelve sites. There are two extra hits beyond the ten mandatory hits.
+Let $0\leq x\leq y\leq10$ index their blocks, allowing repetition.
+Block $i$ then has occupancy
+\[
+ b_i=\mathbf 1_{i<10}+\mathbf 1_{i=x}+\mathbf 1_{i=y}.
+\]
+These are the $\binom{12}{2}=66$ possible allocations. Group consecutive
+singleton full blocks into runs. Each occupied nonsingleton block and
+each occupied tail form individual parts. The options for these
+individual parts are all subsets of the indicated size. For length
+$u=1,2,3$ the run options are the nonincreasing words satisfying the
+divisibility tests in Lemma~\ref{run}, giving $11,36,24$ words
+respectively. For $u\geq4$ there are just eleven constant words.
+Every candidate transversal occurs among the resulting choices.
+
+Let $\AP=\{(a,d):1\leq d\leq 11,\ 1\leq a\leq113-10d\}$.
+It has 583 elements. Define
+\[
+  U=\{128d+a:(a,d)\in\AP\},\qquad
+  S=\{128d-jd:1\leq d\leq11,\ 0\leq j<11\}.
+\]
+Encode finite sets of nonnegative integers as binary masks. With
+$M(X)=\bigcup_{z\in X}(z+S)$, every hit at $z=a+jd$ sets the bit
+$128d+a$. Only this forward implication is required. For each ordered
+part $P$, let $F$ be the union of the site intervals of all later parts.
+For a prefix of chosen sites $C$ and an option $O$ at $P$, reject the
+branch immediately if
+\[
+   U\not\subseteq M(C)\cup M(O)\cup M(F).
+\]
+Otherwise test the remaining parts with $C\cup O$. A node rejects
+when all its options reject. An empty list of parts returns false
+because a surviving leaf cannot certify exclusion. Each row file supplies
+the order of its parts and the kernel evaluates this recurrence from
+$C=\varnothing$. The order affects running time alone.
+
+\begin{lemma}\label{bridge}
+A rejection supplies a certificate accepted by the block checker
+of \cite{project}.
+\end{lemma}
+\begin{proof}
+Induct on the number of remaining parts. Rejection with no remaining
+part is impossible. For the current part take as mandatory all
+progressions missing both $C$ and the later intervals $F$. The original
+checker retains only options meeting every mandatory progression.
+For any retained option every progression meets $C$, $F$ or the
+option. The forward implication for masks guarantees that every
+bit in $U$ is present. Hence the rejection must come from the
+recursive call. The induction hypothesis provides a child certificate
+for each retained option. Their ordered list and the mandatory
+progressions constitute a valid step of the original checker.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+The finite checks cover all pairs $x,y$. By Lemma~\ref{bridge} and
+soundness of the block checker, no twelve-site transversal exists on
+$[113]$. Thus $\tau_{11}(113)\geq13$. Adding each new endpoint to
+a transversal costs at most one hit, so $\tau_{11}(110+s)\geq10+s$.
+For the reverse inequality select the ten multiples of eleven and
+the last $s$ sites above $110$. A progression of step coprime to
+eleven meets a multiple of eleven. The only remaining step is eleven,
+and its last site lies above $110$. This proves the transversal
+formula. Complementation gives the extremal formula, and monotonicity
+of $\tau_{11}$ gives the mixed threshold.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The formalization imports \texttt{MRST.SmallPrimesCore} from the
+pinned project \cite{project}. Its transversal definition quantifies
+over positive starts and steps. Counts are restricted to the indicated
+interval. \texttt{Words11} proves Lemma~\ref{run} and completeness of
+the option lists. In \texttt{Mask11}, the theorem
+\texttt{proofOfReject} proves Lemma~\ref{bridge}.
+The eleven \texttt{MaskRow} modules use \texttt{decide +kernel}
+on the explicit finite tests. For $x=0,\ldots,10$ their respective
+numbers of tests are $11,10,\ldots,1$. \texttt{Final11} assembles
+the exclusion and the length-112 witness. \texttt{Exact11} derives
+all four pairs of bounds. Run \texttt{python verify11.py} as explained
+in the companion guide. The replay audits the theorem dependencies.
+No external SAT solver or trusted verdict from Python enters the proof.
+
+\begin{thebibliography}{9}
+\bibitem{mrst}
+K. Maran, S. P. Reddy, D. Sharma and A. Tripathi,
+\emph{Some results on a class of mixed van der Waerden numbers},
+Rocky Mountain J. Math. \textbf{48} (2018), 885--904.
+\href{https://doi.org/10.1216/RMJ-2018-48-3-885}{Publisher record}.
+\bibitem{atlas}
+A. S. Donahue, \emph{Prime-length transversal study}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/250907b64780d6dceaee4e4ff238b8126fae35b9/lab/prime_thresholds}{Atlas source and census}.
+\bibitem{project}
+A. S. Donahue, \emph{MRST All Prime}, 2026,
+\href{https://github.com/0thernes/erdos142-mrst-all-prime/tree/bc1decf57c303804575d6f3299f13d32f3135555}{Lean 4.35.0 source at revision bc1decf}.
+\end{thebibliography}
+\end{document}

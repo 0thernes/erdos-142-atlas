@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1264 |
+| `.lean` files indexed | 1279 |
 | Lake projects | 43 |
-| Files in no Lake project | 485 |
-| `theorem` + `lemma` declarations | 22113 |
+| Files in no Lake project | 500 |
+| `theorem` + `lemma` declarations | 22209 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 188 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 485 | 6211 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 500 | 6307 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1244,6 +1244,21 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prime_thresholds/Propagation.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/prime_thresholds/RunCost.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
 | `lab/prime_thresholds/Window.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/Exact11.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/Final11.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/Mask11.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow0.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow1.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow10.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow2.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow3.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow4.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow5.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow6.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow7.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow8.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/MaskRow9.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/kernel11/Words11.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/prime_windows/PrimeWindows.lean` | _(none)_ | _(none)_ | 53 | 0 | no | not in any Lake project |
 | `lab/profile_supplement/CommonGap.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/profile_supplement/Frequency.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1507,7 +1522,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-485 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+500 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1842,6 +1857,21 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prime_thresholds/Propagation.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/RunCost.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/Window.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/Exact11.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/Final11.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/Mask11.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow0.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow1.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow10.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow2.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow3.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow4.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow5.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow6.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow7.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow8.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/MaskRow9.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/kernel11/Words11.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prime_windows/PrimeWindows.lean` | 53 | 0 | no | _not referenced by a CI driver_ |
 | `lab/profile_supplement/CommonGap.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
 | `lab/profile_supplement/Frequency.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -2010,6 +2040,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1263 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1279 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
