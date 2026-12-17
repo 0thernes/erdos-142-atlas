@@ -6,6 +6,12 @@
 
 **12 December 2026 · proof-checked · unrefereed.** Erdős problem 142 remains open. The asymptotic equivalent and the pointwise doubling limit remain unknown. AI assistance included exploration, proof engineering, checking and drafting. Priority is unverified.
 
+## Versions and follow-up
+
+The [December 12 release](https://github.com/0thernes/erdos-142-atlas/releases/tag/dyadic-splits-v1.0.0) preserves v1.0.0. The PDF matches the [v1.0.1 deposit](https://zenodo.org/records/25120419) published on December 15. The TeX has identical text with LF in Git and CRLF in the deposit. The title page predates DOI registration. The identifiers in this directory refer to Git blob bytes, so a Windows checkout that converts LF to CRLF can give different file hashes. The original release and its checksums remain distinct.
+
+The [three-part argument](https://github.com/0thernes/erdos-142-frontier-dossier/blob/main/lab/three_part_splits/Endpoint.lean) proves the upper bound $9/5+7\Delta$ for the same block sum. The [later universal cut study](https://github.com/0thernes/erdos142-universal-cut-split-sa3) gives $L_j\le31/40$ under the interval laws. Its rational telescoping theorem uses that cap, a recurrence and the charge $2d/(4-d)$. Relating the charge to logarithmic loss and instantiating the recurrence are separate steps. [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) tracks the least additive constant at slope 14. [Atlas issue 9](https://github.com/0thernes/erdos-142-atlas/issues/9) records the broader question.
+
 ## How expensive is a cut?
 
 Let $r_k(n)$ be the largest size of a subset of $[0,n)$ containing no nonconstant $k$-term arithmetic progression. For each fixed $k\ge3$, define $F_j=r_k(2^j)$, $D_j=2F_j-F_{j+1}$ and $E_j=\sum_{i<j}D_i$. At a cut $x+y=n$, separate optimization can overestimate the true maximum. For example, $r_3(5)+r_3(5)=8$ but $r_3(10)=5$. The doubling from 8 to 16 is exact in the same shell.

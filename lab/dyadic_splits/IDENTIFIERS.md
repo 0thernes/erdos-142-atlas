@@ -15,13 +15,13 @@ Computed from the exact bytes using the [SWHID specification](https://www.swhid.
 | [Interval.lean](Interval.lean) | `swh:1:cnt:ddcd0d30cf293799e444099545f3a056f77196ca` | `60dfd880f6bed8c36dd0473f4504cbc8dd67acdcd953801986230d3e42aeaaff` |
 | [LogBudget.lean](LogBudget.lean) | `swh:1:cnt:6d3a812dd6ce2b8c63305ca267084ddde71aceaa` | `aaa16a41001feb6448a56cb5f388b9ff51401c8a73cfc022d128818bb14a22bd` |
 | [Moment.lean](Moment.lean) | `swh:1:cnt:288aebe3427d83bc27059aa71230cda2f1783ff2` | `f9216d0b4a5081d28c242ce64e399f05a6190fa4ecdfd99b9df3c2647fc50997` |
-| [README.md](README.md) | `swh:1:cnt:71801d1defe0d7dc94377f01cf6106e0076a42fa` | `a7e76b1258f96477f861587efb7e17f3494c6c473ec79cbcecdaf7c77c846924` |
+| [README.md](README.md) | `swh:1:cnt:31867c6bf3005973c3f2a1f78e7f47d0a6063a44` | `45c63b6fb82824f736d632d112c679ea29ac08b80feac7ae1a6c82ddddf30951` |
 | [RampCriterion.lean](RampCriterion.lean) | `swh:1:cnt:713163abd4f8c77208584acc3ef75720108b47b0` | `7a085a674e864f508a23f8c8f27a1bb93aaf5dd5be80d355a917b63f1e3c20cd` |
 | [STATUS.md](STATUS.md) | `swh:1:cnt:375abf77d42844bff2901bc380c371e5b7669f53` | `f4d4f56833b7e4a3d6c640b1fbda77f0dc8b2d0cb9b6527c6a3d009682fece2c` |
 | [Sampling.lean](Sampling.lean) | `swh:1:cnt:9d56bb3b97be30d3b445ada05bef023c89390a0b` | `c377e3f59d07e22355acd4eaff0c9313003ccdf56b84d07d13329208f8131071` |
 | [Sharp.lean](Sharp.lean) | `swh:1:cnt:d3db8f7630cf1fc3deb0790cdf50e82697f9224b` | `98e7698161e08c5bfe7e1f87e95d1f47a0a65ee13e04d2ace2794749c5079094` |
 | [lean-toolchain](lean-toolchain) | `swh:1:cnt:a6aff065db2882c535684f8c5bcd4f16e9a23915` | `ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c` |
-| [paper.pdf](paper.pdf) | `swh:1:cnt:b498e91c19e364f2227c93e8645aa9b939432e61` | `75759aeac93a995098b1dcef9fa49fa97d69b82c594418c49886b42f90b5d8d9` |
-| [paper.tex](paper.tex) | `swh:1:cnt:b22e3861a1c14c46fff15a10830799293157d765` | `04eaa4c0b7b1fa8ca20bbcefa711f6325bf8d32cd6d7fe14fc4b7966bbee7709` |
+| [paper.pdf](paper.pdf) | `swh:1:cnt:83bc5e17f151b80a21f2bc59c993cc8dcd2fc749` | `92969757b17203790ce715139c4e4e735a81fa7861b4e8a10a7664366cf3a657` |
+| [paper.tex](paper.tex) | `swh:1:cnt:09fd8308f69e6ef5fb974004e31da7117f297333` | `a90effc3c096ed0ab9248d357f67db83537d29fd73107963d81224b043f8ff94` |
 | [replay.txt](replay.txt) | `swh:1:cnt:66207225d670a7e74f018242a7dcd47d8cf1045b` | `aad225acb27e38cb6d2daccce79b6852267d797c4c3a415d128e39df04d8b322` |
 | [verify.py](verify.py) | `swh:1:cnt:499217f6de9fcff201dfcc95b45ad5d6a40b1e61` | `b9e6b14623dd6007644cedf1de85ee70f8b030c0368428717bb7abbea9332781` |
