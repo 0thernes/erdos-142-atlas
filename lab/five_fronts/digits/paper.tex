@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[a4paper,hmargin=0.93in,vmargin=0.88in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{One upper-digit count for five terms\\A three-interval construction and the sharp\\finite two-interval allowance}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let an alphabet in radix $q$ consist of complete digit cells on the two
+sides of $1/2$. Count only the digits in the upper half. We require that
+doubling any five-term arithmetic progression of words of equal count
+give an ordinary progression in each digit position. We exhibit three
+intervals of density $38/63>3/5$ that pass at every depth. For a
+single interval on each side we improve the finite bound from
+$3q/5+20$ to $3q/5+1$ and show that the additive constant is best
+possible over all radices, even if restricted to odd radices. A leading
+digit absorbs two carries and a lower alternating digit realizes a grid
+of half-integer steps.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 68V15.
+
+\section{Introduction}
+A constant-count construction for five-term progression-free sets
+\cite{five} uses two digit intervals of combined density $3/5$.
+The previous upper bound \cite{previous} shows that this is the sharp
+limiting density for the associated two-interval test. Its finite
+rounding loss leaves open how much room remains at a given radix.
+There is also a distinction between adding intervals and adding
+weight constraints. A three-interval study \cite{multi} uses two counts
+and obtains $17/28$. Here the single original high-digit count suffices
+to go beyond $3/5$.
+
+\section{Preliminaries and statements}
+Write $D\subset\{0,\ldots,q-1\}$, $q\ge2$. Each cell
+$[a/q,(a+1)/q)$, $a\in D$, must lie in $[0,1/2)$ or $[1/2,1)$.
+Let $d_j(n)=\lfloor n/q^j\rfloor\bmod q$. A word of depth $d$
+is an integer $0\le n<q^d$ whose bottom $d$ digits lie in $D$,
+including any leading zeros. Its weight is the number of these digits
+in the upper half. A tuple is affine if its three consecutive second
+differences vanish. The alphabet passes if, for every $d\ge1$ and
+every positive-step progression $n_i=A+iB$, $0\le i\le4$, of such
+words of equal weight, each tuple $(d_j(2n_i))_i$ with $0\le j<d$
+is affine.
+
+\begin{theorem}\label{three}
+For $q=63t$ with positive integer $t$ the alphabet
+\[
+ [0,30t)\ \cup\ [32t,36t)\ \cup\ [57t,61t)
+\]
+of integer digits passes. Its size is $38t$.
+\end{theorem}
+\begin{theorem}\label{two}
+For $D=[L,U)\cup[H,V)$ with $0\le L\le U$, $2U\le q\le 2H$,
+$H\le V\le q$, every passing alphabet satisfies
+\[
+                    5|D|\le 3q+5 .
+\]
+Equality occurs at $q=5$.
+\end{theorem}
+In particular the new density exceeds the two-interval limiting
+density by $1/315$. For every $t>5$ it even exceeds the finite
+two-interval bound at the same radix. Deleting any digits preserves
+the test, so one may also split the three intervals into any fixed
+larger number of pieces with asymptotically negligible losses. We do
+not determine the optimum for an arbitrary number of intervals.
+
+\section{Formal proof for three intervals}
+Use the real bands $[0,30),[32,36),[57,61)$ on a circle of length
+63. A point in the first band has label zero and either of the other
+bands gives label one. For a circular progression $x_i$ let
+$p_i$ be its labels, and let $C=p_0+p_4-2p_2$.
+\begin{lemma}
+Every such progression has $C\ge0$. If $C=0$ then the five
+numbers $2x_i\bmod 63$ form an ordinary progression.
+\end{lemma}
+\begin{proof}
+Here are the complete finite checks in a form using only rational
+arithmetic. For each assignment of the five bands and each of the
+$2^4$ choices of whether successive steps wrap, write $k_i$ for the
+cumulative number of wraps with $k_0=0$. If the assigned bands are
+$[\ell_i,u_i)$ set $a_i=\ell_i+63k_i$ and $b_i=u_i+63k_i$.
+A line $A+iB$ with $0\le B<63$ belongs to these translated bands
+if and only if
+\[
+\max\left(0,\max_{i<j}\frac{a_j-b_i}{j-i}\right)
+<
+\min\left(63,\min_{i<j}\frac{b_j-a_i}{j-i}\right).
+\]
+Indeed any interior step works with $A=\max_i(a_i-iB)$.
+The strict inequality accounts for the excluded right endpoints.
+The tuples $2x_i\bmod 63$ are affine precisely when $2k_i+p_i$
+is affine. The following counts result from testing the $3^5 2^4$
+assignments. The independent script \texttt{cells.py} implements
+exactly these loops.
+\[
+\begin{array}{c|rr}
+ C&\text{affine}&\text{non-affine}\\\hline
+ -2,-1&0&0\\
+ 0&10&0\\
+ 1&0&12\\
+ 2&0&2
+\end{array}
+\]
+The formal proof checks the corresponding integer statement for
+every modulus by bounding each of the three second differences
+before reduction to a multiple of the modulus in $\{-1,0,1\}$.
+The band inequalities settle all cases by linear arithmetic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{three}]
+The full-cell condition puts the normalized prefix
+$(n_i\bmod q^{j+1})/q^{j+1}$ in the corresponding band divided
+by 63, with label exactly that of digit $j$. Those five prefixes
+are in arithmetic progression modulo one. The label costs are
+nonnegative and sum to zero by equality of weights. All are
+therefore zero. Hence $((2n_i)\bmod q^j)_i$ is affine at each
+level, including the trivial level $j=0$. Subtracting successive
+levels and dividing by $q^j$ proves the digit statement. The widths
+sum to $38t$. When $t$ is odd, multiplication by 2 is injective
+modulo $q^d$, as also checked in the formalization.
+\end{proof}
+
+\section{Formal proof for two intervals}
+Assume $q\ge6$ and $5|D|>3q+5$. Both intervals are nonempty,
+each has width at least two, and one has width at least three.
+Fix three consecutive digits $T,T+1,T+2$ in that interval. All
+three have the same label.
+
+\subsection{Finding signed rows}
+A grid row is a line $a+ib$ in doubled digit units, with
+nonnegative integer $a,b$ and indices $0\le h_i\le5$, satisfying
+\[
+  2(q\lfloor h_i/2\rfloor + D^-_{p_i})\le a+ib
+  <2(q\lfloor h_i/2\rfloor + D^+_{p_i}),\qquad p_i=h_i\bmod 2 ,
+\]
+where $(D^-_0,D^+_0)=(L,U)$ and $(D^-_1,D^+_1)=(H,V)$.
+The two signs needed are those of $C=p_0+p_4-2p_2$.
+\begin{lemma}\label{grid}
+Some grid row has $C>0$ and some grid row has $C<0$.
+\end{lemma}
+\begin{proof}
+This is a finite system of linear integer inequalities with the
+radix as a variable. The following is a reproducible case certificate.
+For a proposed path write $l_i,r_i$ for the left and right bounds in the
+display above. Choose
+\[
+ b=\max\left(0,\max_{i<j}
+       \left\lceil\frac{l_j-r_i+1}{j-i}\right\rceil\right),
+ \qquad a=\max_i(l_i-ib).
+\]
+If any nonnegative integer step works, this one does, since it is the
+least step satisfying all lower bounds. The comparisons with the upper
+bounds are $l_i+jb<r_j+ib$ for $0\le i,j\le4$.
+The certificate in \texttt{LinearGrid.lean} gives a shortened list of
+lower bounds for each path and proves all five memberships directly.
+It uses $w=U-L$, $v=V-H$ and $g=H-L$ and only the size, separation
+and strict density inequalities. The final decision trees
+\texttt{gridUp} and \texttt{gridDown} select the paths by linear
+comparisons. Each leaf constructs a witness, so a computational
+search assumption is unnecessary. The path lists and sufficient
+conditions appear in the appendix.
+\end{proof}
+
+\subsection{From half steps to genuine words}
+For either $p=0,1$ there is a line $P_i=A+iB$ satisfying
+$\lfloor 2P_i/q\rfloor=p+i$ with residues in $D$. Take
+$B=\lfloor q/2\rfloor$. For even $q$ choose the respective starts
+$\max(L,H-B)$ and $\max(H,q+L-B)$. For odd $q$ use
+$\max(L+2,H+1-B)$ and $\max(H+2,q+L+1-B)$.
+Substitution for $i=0,\ldots,4$ gives the required interval
+inequalities, using $5|D|\ge3q+6$ and the two half bounds.
+In particular $P_i+Tq$ is an ordinary two-digit progression with
+weight a constant plus $(p+i)\bmod 2$. A constant lower row with
+label $p$ is also possible by taking $P_i=L$ or $H$.
+
+For a grid witness use the alternating row if $b$ is odd and the
+constant row if $b$ is even, starting with $p=a\bmod 2$. Form
+\[
+ X_i=P_i+q\big(\lfloor a/2\rfloor+i\lfloor b/2\rfloor+Tq\big).
+\]
+This is an ordinary progression satisfying
+$\lfloor X_i/q\rfloor=\lfloor(a+ib)/2\rfloor+Tq$.
+The middle digit thus lies in $D$ with label $h_i\bmod 2$.
+The top digit is $T+\lfloor h_i/2\rfloor$ and lies among the
+three chosen digits. No place above it is needed. The lower and
+top digits contribute zero endpoint cost. Consequently the
+weight profile of this three-digit block has the same cost as its
+grid row.
+
+\subsection{Balancing and the cut identity}
+Write $w_i,v_i$ for the two block weight profiles with respective costs
+$y>0$ and $-x<0$. Blocks of fixed lengths concatenate without carries,
+since every entry is strictly below the corresponding radix power.
+Reversing a block reverses the progression. The concatenation remains
+affine as a tuple of integers, with signed step allowed for now.
+Take $x$ copies of the first block paired with its reversal and $y$
+copies of the second paired with its reversal. The resulting weights
+are
+\[
+ t_i=x(w_i+w_{4-i})+y(v_i+v_{4-i}).
+\]
+Thus $t_0=t_2=t_4$ and $t_1=t_3$. Append $t_0$ alternating blocks
+starting low and $t_1$ starting high. All weights agree.
+Arrange the lowest three digits to be the original positive block,
+possible since $x>0$.
+
+If the alphabet passes, the doubled digits of this tuple are affine.
+This holds also for negative step by reversal and for zero step by
+constancy. Hence every quotient $\lfloor 2n_i/q^j\rfloor$ is affine,
+by induction subtracting a digit and dividing by $q$. Its parity at
+level $j+1$ is the upper-half label of digit $j$ by the full-cell
+hypothesis. An affine integer tuple has the same parity at all even
+indices. The weights of every initial block of low places therefore
+agree at the three even indices. Cutting after three digits now
+contradicts the strictly positive cost of the first block.
+
+\begin{proof}[Completion of Theorem \ref{two}]
+The argument above excludes all violations for $q\ge6$.
+At smaller radices only $q=4$, $D=\{0,1,2,3\}$ could violate
+the inequality. The words $3,8,13,18,23$ have depth three and
+weight one, whereas digit one after doubling is $1,0,2,1,3$.
+For sharpness take $q=5$ and $D=\{0,1,3,4\}$. A step nonzero
+modulo five hits every residue and thus the forbidden digit 2.
+When the step is divisible by five, remove the bottom digit and
+repeat. A progression at depth $d$ must have step divisible by
+$5^d$, excluding every positive step. This extremal example passes
+vacuously. It establishes the best uniform additive constant,
+without deciding the best error for all sufficiently large radices.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The three-interval result uses \texttt{SingleWeight.localLift},
+\texttt{symbolPrefix}, \texttt{constantWeight} and
+\texttt{digitAP}. The two-interval proof uses the earlier
+\texttt{Prefix.Pass} definition unchanged. \texttt{Blocks} and
+\texttt{Cut} implement concatenation, orientation and the cut
+identity. \texttt{BalanceExact}, \texttt{LinearGrid}, \texttt{Seed}
+and \texttt{Realize} provide the balancing lemma, signed rows and
+digit construction. The targets are \texttt{Sharp.sharp\_upper}
+and \texttt{Sharp.sharp\_attained}. All use the Lean 4.35.0
+standard library. The discovery programs do not supply axioms.
+
+\paragraph{Scope.} This AI-assisted manuscript is unrefereed.
+The results concern a digit test. They give no matching upper bound
+on $r_5(N)$ and do not settle Erd\H{o}s problem 142. We make no
+priority claim.
+\begin{thebibliography}{9}
+\bibitem{five} A. S. Donahue, \emph{A constant-weight construction for five-term progression-free sets}, December 12, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/3d84b66a678c2cabe984d8d3dd3ed3d53c7589d5/lab/scale_stability}{Paper and code}.
+\bibitem{previous} A. S. Donahue, \emph{The sharp two-band density for five-term arithmetic progressions under digit doubling}, December 17, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/f351a595c3b3a21bff4e5ba3331e5bd1cf0ec76a/lab/prefix_barrier}{Proof and manuscript}.
+\bibitem{multi} A. S. Donahue, \emph{Three-band, two-weight constant-histogram lift for five-term progressions}.
+\href{https://github.com/0thernes/erdos-142-atlas/blob/3d84b66a678c2cabe984d8d3dd3ed3d53c7589d5/lab/multiband_lifts/ThreeBandFive.lean}{Formal source}.
+\end{thebibliography}
+\appendix
+\section{The two finite lists}
+\input{certificates}
+\end{document}

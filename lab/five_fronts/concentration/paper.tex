@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18374D}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Concentration in the two-band construction for five-term progressions},pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lgx}{\log_2}
+\newcommand{\rr}{r_5(N)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\title{\color{ink}Concentration in the two-band construction\\for five-term progressions}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use two finite second-moment estimates to sharpen the polynomial
+factor in an interval construction for five-term progression-free sets.
+A common weight of the outer words and a common energy of the inner
+words can each be selected at a cost proportional to the square root of
+the corresponding dimension, apart from the digit range. This replaces
+a factor $(\log_2 N)^{-2/3}$ by $(\log_2 N)^{-1/3}$ in the earlier
+uniform estimate while preserving its exponential coefficient. The
+finite counting argument, the integer parameter choices and the real
+inequality are formalized in Lean.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 68V15.
+\section{Introduction and interval estimate}
+Write $\rr$ for the largest cardinality of a subset of
+$\{0,\ldots,N-1\}$ containing no progression $a,a+h,\ldots,a+4h$
+with integer $h>0$. All logarithms with subscript $2$ are binary. Put
+\[
+  \alpha=\lgx(5/3),\qquad
+  K=2\cdot4\cdot3\cdot100\cdot32\cdot2^{20}.
+\]
+\begin{theorem}\label{thm:real}
+For every integer $N\ge 2^{4096}$, writing $L=\lgx N$, one has
+\[
+ \boxed{\displaystyle
+ \rr \ \ge\ \frac{N}{128K\,L^{1/3}}\,
+           2^{-6\alpha^{1/3}L^{1/3}}.}
+\]
+\end{theorem}
+The theorem gives a lower bound throughout the interval of admissible
+$N$. It does not give a matching upper bound or determine the asymptotic
+order requested in Erd\H{o}s problem 142. The comparison here is with
+the uniform shell estimate in the Atlas development~\cite{atlas}.
+We make no claim of priority for the concentration method or of optimality
+among other constructions.
+
+For integers $u\ge16$ and $2^{u^3}\le N\le 2^{(u+1)^3}$, let $t$
+be the least nonnegative integer satisfying
+\begin{equation}\label{eq:t}
+        5^{u^3}\le 3^{u^3}2^{t^3}.
+\end{equation}
+Here $t\le u$ because $5\le 6$. The earlier estimate, implemented as
+\id{FiveUniform.five\_uniform}, has the form
+\[
+ N\le (12\cdot2\cdot2^{30}\cdot10)(u+1)^2\,2^{6t}\rr.
+\]
+We will prove $N\le K(u+1)2^{6t}\rr$. The gain comes before the
+choice of $t$, when the dimensions of two digit vectors enter the count.
+\section{Selecting one exact value}
+\begin{lemma}\label{lem:moment}
+Let $R,B,H$ be positive integers and $0\le n\le H^2$. Assign to each
+letter $j$ of an alphabet of size $R$ an integer $f(j)\in[0,B]$.
+Among the $R^n$ words of length $n$, some value of the sum $W$ of
+the letter weights occurs at least $R^n/(10HB)$ times.
+\end{lemma}
+\begin{proof}
+Write $b=\sum_j f(j)$ and $c=nb$. For $D_j=Rf(j)-b$ we have
+$\sum_j D_j=0$ and $|D_j|\le RB$. Thus for any integer $A$,
+\[
+ \sum_j(A+D_j)^2=RA^2+\sum_jD_j^2\le R\bigl(A^2+(RB)^2\bigr).
+\]
+Appending a letter and inducting from the empty word gives
+\[
+ \sum_{\text{words}}(RW-c)^2\le R^n n(RB)^2.
+\]
+At most a quarter of the words have $|RW-c|>2HRB$. Retain the
+weaker estimate that at least half remain. For these words $W$ lies
+between $\lfloor c/R\rfloor-2HB$ and $\lfloor c/R\rfloor+2HB$.
+There are at most $4HB+1\le5HB$ possibilities. Pigeonholing gives
+the claim. All the comparisons can be made with integers.
+\end{proof}
+
+\section{The two digit systems}
+Fix a positive odd integer $s$, integers $d,t\ge0$ and $m\ge2$,
+and let $q=15s$ with $q^d\le N$. Use all $d$-digit base-$q$ words
+whose digits belong to
+\[
+    [2s,7s)\ \cup\ [11s,15s)
+\]
+with integer endpoints and integer digits. There are $(9s)^d$ such
+words. Write $x$ for the value of a word. Each normalized prefix
+$(x\bmod q^{i+1})/q^{i+1}$, $0\le i<d$, lies in the appropriate
+half-open band $[2/15,7/15)$ or $[11/15,1)$. Give these bands labels
+$0$ and $1$ respectively. The weight $w$ is the number of upper-band
+digits. Define
+\[
+ D_i(x)=\left\lfloor\frac{2x}{q^i}\right\rfloor\bmod q,
+ \qquad E(x)=\sum_{i=0}^{d-1}D_i(x)^2.
+\]
+The energy uses the digits of the doubled integer, whereas the labels
+are computed from the original prefixes.
+
+An inner word $g=(g_0,\ldots,g_{t-1})$ has integer digits
+$0\le 4g_i<m$, giving $\lceil m/4\rceil^t$ possibilities. Write
+\[
+   y(g)=\sum_{i=0}^{t-1} g_i m^i,\qquad a(g)=\sum_{i=0}^{t-1}g_i^2 .
+\]
+Both word encodings are injective by positional uniqueness.
+
+\subsection{Why the slices exclude a progression}
+For fixed integers $w,a,z$, retain outer words of weight $w$ satisfying
+$E(x)=y(g)+z$ for some inner word of energy $a$. We recall the proof
+of the exclusion property from~\cite{five}, implemented as
+\id{Five.free\_slice}.
+
+For five outer values in progression, fix a prefix length $i+1$ and
+let $v_j$ be fifteen times the normalized prefix at position $j$, for
+$j=0,\ldots,4$. The successive second differences of $(v_j)$ belong
+to $\{-15,0,15\}$, since each is a multiple of $15$ of absolute value
+less than $30$. Write $p_j$ for the band label and
+$b_j=\Delta^2 v_j/15$, where $\Delta$ is the forward difference.
+The following short table lists the possibilities. The last two
+columns are strict bounds for $12(v_1-v_0)$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$p_0p_1p_2p_3p_4$ & $(b_0,b_1,b_2)$ & Lower & Upper\\
+\midrule
+$00000$ & $(0,0,0)$   & $-15$ & $15$\\
+$00011$ & $(0,1,-1)$  & $-30$ & $-24$\\
+$01010$ & $(-1,1,-1)$ & $76$  & $104$\\
+$10101$ & $(1,-1,1)$  & $-102$& $-78$\\
+$11000$ & $(-1,1,0)$  & $24$  & $30$\\
+$11111$ & $(0,0,0)$   & $-12$ & $12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is an integer test for reproducing the table. For each of the
+$2^5\cdot3^3$ choices, set $c_0=c_1=0$ and
+$c_{j+2}=2c_{j+1}-c_j+b_j$. Subtract $15c_j$ from both endpoints
+of the band $[2,7)$ or $[11,15)$ to obtain $[\ell_j,h_j)$.
+Then $v_j-15c_j=v_0+j(v_1-v_0)$. The intervals for $v_0$ have a
+common point precisely when
+\[
+ \max_{i<j}\frac{12(\ell_j-h_i)}{j-i}
+   < 12(v_1-v_0) <
+ \min_{i<j}\frac{12(h_j-\ell_i)}{j-i}.
+\]
+All bounds are integers, so retain just the choices with lower
+bound less than upper bound. Lean proves the required implications
+directly by integer arithmetic in \id{Five.localLift}.
+
+In each row $p_0+p_4\ge2p_2$, and in each equality row
+$\Delta^2p_j=2b_j$. The five weights agree, so adding the
+nonnegative excesses over prefixes forces equality at every prefix.
+Thus $2v_j-15p_j$ is linear in $j$ at each prefix. These are the
+normalized doubled residues, scaled by $15$. Subtracting consecutive
+unnormalized doubled residues and dividing by the appropriate power
+of $q$ gives a linear progression in each digit $D_i$.
+
+It follows that $E$ and hence $y=E-z$ have vanishing third
+differences. The same holds in each inner digit. Indeed, the third
+difference in the lowest digit is a multiple of $m$ with absolute
+value less than $m$, since both positive and negative coefficient
+sums have magnitude four and every digit is less than $m/4$.
+Remove that digit, divide by $m$ and repeat. For a vector $g$ of
+quadratic sequences, expansion gives
+\[
+       \Delta^4\|g\|^2=6\|\Delta^2g\|^2 .
+\]
+The energy is fixed, so $g$ is linear. For a linear vector sequence
+$v$, the identity $\Delta^2\|v\|^2=2\|\Delta v\|^2$ forces constancy
+when the norm is fixed. Apply it first to $g$ and then to $D$,
+whose energy $E=y+z$ is now fixed. Finally, multiplication by two
+is injective modulo the odd integer $q^d$, so all the $x$ agree.
+This contradicts a positive step.
+
+\subsection{Counting with two concentrated statistics}
+\begin{theorem}\label{thm:finite}
+For the parameters above and a positive integer $H$ satisfying
+$\max(d,t)\le H^2$,
+\[
+  (9s)^d\lceil m/4\rceil^t
+  \ \le\ 100H^2m^2(dq^2+m^t+1)\rr .
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:moment} with $B=1$ to the outer labels and with
+$B=m^2$ to the inner squared digits. This gives sets $X$ of common
+weight and $Y$ of common energy, with $Y$ encoded by its values $y$,
+such that
+\[
+ (9s)^d\le 10H|X|,\qquad
+ \lceil m/4\rceil^t\le 10Hm^2|Y|.
+\]
+For each $(x,y)\in X\times Y$ use the shift $z=E(x)-y$. Since
+$0\le E(x)\le dq^2$ and $0\le y<m^t$, the integer $z+m^t$ lies
+between zero and $dq^2+m^t$. For each shift, the possible $x$ form
+a subset of a progression-free slice in $[0,N)$, and $x$ determines
+$y$ uniquely. Thus $|X||Y|\le(dq^2+m^t+1)\rr$. More explicitly,
+one may encode each pair by $z+m^t$ and the zero-based rank of $x$
+in that slice. This is the injection in \id{DigitsWide.count\_pair}.
+Multiplying the two bounds proves the theorem.
+\end{proof}
+
+\section{Integer parameters on a shell}
+\begin{theorem}\label{thm:shell}
+For integers $u\ge16$ and $2^{u^3}\le N\le 2^{(u+1)^3}$, with $t$
+minimal in \eqref{eq:t},
+\[
+                 N\le K(u+1) 2^{6t}\rr .
+\]
+\end{theorem}
+\begin{proof}
+The witness inequality and $(5/3)^2\ge2$ imply $u^3\le2t^3$,
+so $u/2\le t\le u$. Take
+\[
+  d=\left\lfloor\frac{2u^3}{t^2}\right\rfloor+1,\qquad
+  m=2^{t+10},\qquad H=\lfloor\sqrt{8u+1}\rfloor+1 .
+\]
+Then $2u\le d\le8u+1$, $dt^2\ge2u^3$ and
+$\max(d,t)\le H^2\le32(u+1)$. We give the size estimates explicitly.
+
+First, $480u+90\le2^u$ by induction from $16$, and $8u+1\le u^2$,
+so $(60d+30)^d\le2^{ud}\le N$. Let $s$ be the largest positive
+odd integer with $(15s)^d\le N$. Then $s\ge4d+1$ and
+\[
+ q^d\le N < (15(s+2))^d\le 2 q^d,\qquad q=15s .
+\]
+Indeed, $(1+2/s)^d\le\sum_{j=0}^d(2d/s)^j\le2$ by the binomial
+formula. Next, $d\le2^u$ and $q^d\le2^{(u+1)^3}$ imply
+\[
+ \lgx(dq^2)\le u+\frac{2(u+1)^3}{d}
+ \le u+t^2+3u+3+1/u \le t^2+10t .
+\]
+The middle step uses $dt^2\ge2u^3$ and $d\ge2u$, and the last uses
+$u\ge16$ and $2t\ge u$. Thus $dq^2\le m^t$.
+
+Finally $t^3d\le2tu^3+t^3\le(2t+1)u^3$. Raising
+\eqref{eq:t} to the power $d$ and taking roots gives
+$(5/3)^d\le 2^{2t+1}$. We allow the weaker
+$(5/3)^d\le4\cdot2^{2t}$ used by the integer logarithm lemma in
+the formalization.
+Since $4\mid m$, Theorem~\ref{thm:finite} now gives
+\begin{align*}
+  N &\le 2(5/3)^d(9s)^d\\
+    &\le 2(5/3)^d\,4^t\,100 H^2m^2\,
+           \frac{dq^2+m^t+1}{m^t}\,\rr\\
+    &\le 2\cdot4\cdot 2^{2t}\cdot4^t\cdot100\cdot32(u+1)
+                \cdot 2^{2t+20}\cdot3\,\rr\\
+    &=K(u+1)2^{6t}\rr .
+\end{align*}
+\end{proof}
+
+\section{Passage to real powers}
+\begin{proof}[Proof of Theorem~\ref{thm:real}]
+Take $x=L^{1/3}$ and $u=\lfloor x\rfloor$. Since $N\ge 2^{4096}$,
+we have $x\ge16$, so the hypotheses of Theorem~\ref{thm:shell} hold.
+For a nonnegative integer $j$, taking logarithms shows that
+$5^{u^3}\le3^{u^3}2^{j^3}$ is equivalent to $\alpha u^3\le j^3$.
+Hence $t=\lceil\alpha^{1/3}u\rceil\le\alpha^{1/3}x+1$. This costs
+at most a factor $2^6$ in the exponential. The factor $u+1$ is at
+most $2x$. Substitution gives
+\[
+          N\le 128K\,x\,2^{6\alpha^{1/3}x}\rr .
+\]
+All the factors divided out are positive.
+\end{proof}
+
+\section{Proof scope and provenance}
+The December 12 preprint~\cite{five} already gives the concentration
+refinement as a paper argument. Its formal finite bound counts the
+full ranges of both statistics. The subsequent uniform proof~\cite{atlas}
+attains the exact exponential coefficient with a quadratic factor
+in $u+1$. Here the new formal steps are the integer second moment,
+the selection of both exact values, the count after selection, and
+the resulting linear factor through the real estimate.
+
+In Lean 4.35.0, \id{Spread.step} propagates the second moment and
+\id{Spread.fibre} selects one value. The two input populations are
+\id{DigitsWide.outer\_pop} and \id{DigitsWide.inner\_pop}.
+Theorems~\ref{thm:finite} and~\ref{thm:shell} are
+\id{DigitsWide.concentrated\_bound} and \id{SharpShell.shell}.
+The real implication \id{SharpReal.to\_real} takes a shell theorem
+as a parameter. Theorem~\ref{thm:real}, \id{SharpReal.five\_bound\_real},
+discharges that parameter for \id{Interval.r 5}. The corollary
+\id{SharpReal.five\_asymptotic} quantifies a positive constant and
+an integer threshold. The accompanying replay script checks the
+Mathlib revision, rebuilds the local modules and checks their declarations.
+
+\paragraph{Disclosure.}
+This is an AI-assisted, unrefereed research manuscript. The proof
+concerns an explicit lower bound for five terms. The displayed
+carry table is explanatory, and the formal proof establishes its
+needed implications independently.
+
+\begin{thebibliography}{9}
+\bibitem{five} A. S. Donahue,
+\emph{A constant-weight construction for five-term progression-free sets},
+12 December 2026, especially the paragraph \emph{A concentration refinement}.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/2bcc10e0a9e22b9271f0f2130667742e32c84a20/lab/scale_stability}{Atlas preprint and formal sources}.
+\bibitem{atlas} A. S. Donahue,
+\emph{An exact binary coefficient in a constructive bound for five-term progression-free sets},
+17 December 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/3d84b66a678c2cabe984d8d3dd3ed3d53c7589d5/lab/five_uniform}{Atlas uniform estimate and formal sources}.
+\end{thebibliography}
+\end{document}

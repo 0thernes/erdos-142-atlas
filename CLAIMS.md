@@ -1262,6 +1262,14 @@ asymptotic formula for it.
 | E1REAL | gap | Unknown | For finite k-uniform hypergraphs with k >= 3 the deletion count bound holds at the exact positive root of the one-intersection test. For triples the factor is (2+sqrt(22))/7. | lab/entropy_distance/RealEndpoint.lean uniform_endpoint and triple_endpoint | fixed | proof-checked |
 | FIVE17A | gap | Anything | For two digit bands separated at half the radix, the all-depth equal-weight doubling test forces 5\|D\| <= 3q+100. The existing construction attains limiting density 3/5. | lab/prefix_barrier/Barrier.lean, lab/prefix_barrier/paper.pdf | accepted | proof-checked |
 | FIVE17B | gap | Anything | For every integer N >= 2^4096 the two-band construction gives binary coefficient 6(log_2(5/3))^(1/3) with prefactor (256K)^(-1)(log_2 N)^(-2/3), K=257698037760. | lab/five_uniform/Asymptotic.lean, lab/five_uniform/paper.pdf | accepted | proof-checked |
+| DEL17A | gap | Anything | For triples the sharp universal deletion factor is sqrt(304/343). The five-cycle with two doubled links forces equality on eight integers. | lab/entropy_sharp/Sharp.pdf, lab/entropy_distance/CycleWitness.lean | open | paper-only |
+| DEL17B | gap | Anything | For maximum point degree at most two and a partition into b intersecting pairs, the squared independent-set probability is at most (43/64)^b. | lab/entropy_sharp/Perfect.lean | accepted | proof-checked |
+| HP17A | gap | Anything | For h=floor(k/2), k>=4 and every N, (2h-3)r_k(N) <= (h-1)r_k(2N). Bertrand suffices. At k=16 the complementary block gives factor 166/89. | lab/half_prime/Internal.lean, lab/half_prime/Remainder.lean, lab/half_prime/HalfPrime.pdf | accepted | proof-checked |
+| FIVE17C | gap | Anything | Three digit intervals of density 38/63 pass the equal-weight doubling test with one count for every radix 63t, t positive. | lab/five_fronts/digits/SingleWeight.lean | accepted | proof-checked |
+| FIVE17D | gap | Anything | The best additive constant above 3q/5 is 1 for the two-interval test over all radices, even restricted to odd radices. Radix five attains it. | lab/five_fronts/digits/SharpBound.lean | accepted | proof-checked |
+| FIVE17E | gap | Anything | For N >= 2^4096 the uniform five-term lower bound in FIVE17B admits prefactor (log_2 N)^(-1/3)/10307921510400. | lab/five_fronts/concentration/SharpReal.lean | accepted | proof-checked |
+| ROW17C | gap | Anything | Compact row data with a fixed positive mass factor in all dimensions imply the eventual lower bound for the interval Roth number. | lab/five_fronts/transfer/Transfer.lean | open | proof-checked |
+| PC17C | gap | Anything | The normalized tests at d=0 and at B=3A/2, g=0 in the fixed-rank construction force 1/(2+A) below 1168141/4336282. | lab/five_fronts/matching/Ceiling.lean | accepted | proof-checked |
 
 ## House rules
 

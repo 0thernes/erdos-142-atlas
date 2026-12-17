@@ -1,0 +1,14 @@
+RowMemoryBehrend\Defs 7e164ee60163dee81577f4af34db72cade8d5c4eb221f75f63f9869a3570a19c
+
+Integer prefix through line 527 85fd1637f847c49bfe73f8935daf8af65f344688aec1bd9eeba31e4e9daa80e0
+RowMemoryBehrend\LatticeBridge 69515ff81cf8a14a757fc68272ff4c8e208f3e805dcd0b4254410207270894f8
+
+SignedHeight 604a11ccb32e0671d7feb7f7c2cdf0452d9157695a786a8c8ae85ecb5442abde
+'SignedHeight.compact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedHeight.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedHeight.compact_row_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Transfer 46f1ce8e70bed15ae3e027b6a3f483504198dff127dcaab3b4ed5e029a43c01d
+'SignedHeight.integer_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean compilation and kernel replay passed.

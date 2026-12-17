@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{29,68,94}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\color{ink}\Large\bfseries A fractional moment in the high tensor estimate\\[3pt]
+for three-term progressions\par}
+\medskip
+Alexander Stephen Donahue\\
+{\small Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}\\
+Research note for Erd\H{o}s problem 142 \quad 17 December 2026}
+\end{center}
+\begin{abstract}
+A real interpolation parameter $q=3.983$ improves the projection
+cost in Lewis's predictable-column argument from $35/8$ to
+$(q+1)(1-1/(2q))$. We prove the operator implication from the
+conditional-splitting kernel estimates, including passage to arbitrary
+coordinate restrictions. We give rational parameters for the two
+scalar experiments and verify a strict low and high margin. Assuming
+the surrounding analytic and combinatorial inputs, this changes the
+strict exponent threshold from $1/3.71285$ to $1/3.712826$.
+The gain is small and concerns only length three. The unrestricted
+matching problem remains open.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 47B06, 68V15.
+
+\section{Introduction and conditional conclusion}
+Let $r_3(N)$ denote the maximum size of a subset of $\{1,\ldots,N\}$
+containing no nonconstant three-term arithmetic progression.
+Write PC and CS for Zachary J. Lewis's preprints identified on the
+last page. The following statement spells out the dependence on the
+upstream arguments.
+
+\begin{theorem}[Conditional interval implication]
+Assume the packing, sampling, moment and interval arguments of
+PC and its cited predecessors apply at the parameters below under
+the stated strict parameter tests. In particular assume the kernel
+bounds of CS, Lemma 4.2 (the decomposition in Section 4), the
+three-term matrix estimates of PC, Proposition 4.1, with the high
+projection estimates supplied here, and the second experiment of
+PC, Section 5.1. Then for each fixed $0<\beta<500000/1856413$,
+there exists $c_\beta>0$ such that, for all sufficiently large $N$,
+\[
+ r_3(N)\le N\exp\bigl(-c_\beta(\log N)^\beta\bigr).
+\]
+\end{theorem}
+The earlier strict endpoint $20000/74257$ is inside this conditional
+range. No assertion is made at the new endpoint. The operator
+and scalar implications are independent of any priority claim.
+The preprints have not been independently verified here.
+
+\section{A fixed-rank projection with real interpolation index}
+Write $L\to\infty$ and $k\ge1$. Exponents below allow uniform
+$o(k)$ errors. The letter $k$ here counts slots, with progression
+length fixed at three. Let $\mathsf T$ be a linear map from a
+finite-dimensional Hilbert space to functions on a finite probability
+space. Use its $L^2$ adjoint and put $\mathsf K=\mathsf T\mathsf T^*$.
+Fix finite $s>0$, $\xi$ and $q$. Take $H=sh/2$ with $0\le h\le 2k$.
+Assume $\mathsf K$ is the sum of
+$L^{o(k)}$ terms $B$, each with $0\le f\le h$, satisfying
+\begin{equation}\label{eq:input}
+ \norm{B}_{Q'\to Q}\le L^{H-sf/2+o(k)},\qquad
+ \norm{B}_{\HS}\le L^{H+(\xi-s)f/2+o(k)} .
+\end{equation}
+Here $Q\to\infty$, $Q'=Q/(Q-1)$, and Hilbert--Schmidt norms use
+$L^2$. One can include a negligible error as a term with $f=0$.
+This is exactly the form supplied by the CS kernel estimate. Its
+growing moment order is called $Q$ here to leave $q$ for a fixed
+real number.
+
+\begin{lemma}\label{lem:proj}
+Suppose $\xi\le qs$, $q>2$, $1/q\le\lambda\le1/2$ and
+$0\le r=O(k)$. On every coordinate subspace $U$ of the domain
+there is an orthogonal projection $P$ in $U$, of rank at most
+$L^{r+o(k)}$, such that $\mathsf T_U=\mathsf T|_U$ satisfies
+\begin{align}
+ \norm{\mathsf T_U P}_{\HS}^2
+ &\le L^{H+(1-1/(2q))r+o(k)},\label{eq:top}\\
+ \norm{\mathsf T_U(1-P)}_{\ell^2\to L^{2/\lambda}}^2
+ &\le L^{H-\lambda r/(q+1)+o(k)}.\label{eq:tail}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+On the full domain, duality gives
+$\norm{\mathsf T}_{2\to Q}^2=\norm{\mathsf K}_{Q'\to Q}
+\le L^{H+o(k)}$. Indeed the quadratic form on any $L^{Q'}$ unit
+vector equals the squared norm of the image under $\mathsf T^*$,
+and the reverse bound is composition.
+From the $L^2$ input space of each $B$ remove the first
+$\lceil L^r\rceil$ right singular directions, or all if fewer, and
+intersect the orthogonal complements to obtain $\mathcal D$ of
+codimension at most $L^{r+o(k)}$. On its unit sphere the $L^2$
+output has exponent at most $H+((\xi-s)f-r)/2+o(k)$ by the sum of
+squared singular values. The $L^Q$ exponent is at most $H-sf/2+o(k)$
+since $\norm{u}_{Q'}\le\norm{u}_2$. Interpolating the output to
+$L^{2q}$ uses weight $(1/(2q)-1/Q)/(1/2-1/Q)=1/q+o(1)$ on $L^2$.
+The extra exponent is
+\[
+ \frac{(\xi-qs)f-r}{2q}\le-\frac{r}{2q}.
+\]
+After summation the same bound holds for $\mathsf K|_{\mathcal D}$.
+
+Group the squared singular values of $\mathsf T$ above
+$L^{H-r/(q+1)}$ into dyadic bands with typical size $L^{H-v}$.
+There are $O(1+k\log L)$ such bands and $-o(k)\le v\le r/(q+1)$,
+choosing the upper band endpoint. In each right singular band
+impose $\mathcal J u\in\mathcal D$, where $\mathcal J$ is the inverse
+of $\mathsf T^*$ into the corresponding left singular band.
+For unit $u$, $\norm{\mathcal J u}_2\ll L^{(v-H)/2}$ and
+$\mathsf T u=\mathsf K\mathcal J u$. Thus the squared $L^2$
+and $L^{2q}$ exponents are at most $H-v$ and $H+v-r/q+o(k)$.
+Interpolating to $L^{2/\lambda}$ yields a squared saving of at least
+\[
+ \frac{(q\lambda-1)v+q(1-\lambda)(r/q-v)}{q-1}
+ =\frac{(2q\lambda-q-1)v+(1-\lambda)r}{q-1}
+ \ge\frac{\lambda r}{q+1},
+\]
+because the coefficient of $v$ is nonpositive. For the remaining
+small squared singular values interpolate $L^2$ with $L^Q$ using
+weight $\lambda+o(1)$ on $L^2$. This gives the same saving.
+The number of bands is $L^{o(k)}$, so the triangle inequality gives
+\eqref{eq:tail} on the orthogonal complement of a space $M$ of
+dimension at most $L^{r+o(k)}$.
+
+Take $P$ to project onto the image of $M$ under orthogonal projection
+to $U$. Then $(1-P)U\subset M^\perp$. For the energy estimate use
+a separate argument. Since $\norm{B}_{2\to2}\le\norm{B}_{Q'\to Q}$,
+the singular-value inequality
+\[
+ \norm{B}_{S_{2q}}\le
+ \norm{B}_{\op}^{1-1/q}\norm{B}_{\HS}^{1/q}
+ \le L^{H+(\xi-qs)f/(2q)+o(k)}
+\]
+gives $\norm{\mathsf K}_{S_{2q}}\le L^{H+o(k)}$.
+This works for noninteger $q$ by summing powers of singular values.
+The sum of the largest $\dim(PU)$ squared singular values of
+$\mathsf T$ bounds $\norm{\mathsf T_U P}_{\HS}^2$.
+H\"older at $2q$ proves \eqref{eq:top}. The zero-dimensional cases
+are immediate.
+\end{proof}
+
+The normalization of the physical subprobability is as in CS,
+Section 4. A mass less than $L^{-Dk}$, with fixed $D$ large in
+terms of the upper bound on $r/k$, allows $P=0$ by the trivial
+supremum estimate. Otherwise one works with the normalized law,
+then decreases the output norms on restoring the mass.
+
+\paragraph{Why the fixed rank matters.}
+It is tempting to use rank exponent $r+v$ separately in each band,
+which would give an energy cost $H+r$ on the full space.
+That energy estimate does not automatically survive restriction.
+For $\mathsf T=\operatorname{diag}(M,1)$, removing the second
+basis vector costs squared energy one. Projecting its span into
+$U=\operatorname{span}(1,1)$ instead costs $(M^2+1)/2$.
+The projected part of the sampled matrix must be supported on used
+rows for the cubic estimate in PC. Hence the adaptive calculation
+alone cannot replace Lemma~\ref{lem:proj}.
+
+\section{Application to the two experiments}
+Use the following exact decimal rationals. The exponents $A,s,t$
+enter PC's packing and $q$ enters Lemma~\ref{lem:proj}.
+\[
+\begin{array}{rrrr}
+ A=1.712826 & s=0.57434814 & t=1.00000001 & q=3.983\\
+ \bar B=2.42565198 & \nu_0=0.14358701 & \nu_c=0.14358702 & \sigma=0.50000001\\
+ b=2.95761 & K=0.70689 & y=0.08996 & w=0.676414\\
+ x_2=0.85641298 & \lambda_2=0.999999 & \epsilon_J=0.3 &
+\end{array}
+\]
+Put $H_0=A+s/2$, $\xi_0=A+s$, $B_*=3A/2$, $\lambda=2s/B_*$.
+Here $\xi\le\xi_0<qs$, and $1/q<\lambda<1/2$. The coefficient of
+projected energy, its cost relative to the tail saving, and the
+resulting mixing parameters are
+\[
+ \rho=1-\frac1{2q},\qquad C=(q+1)\rho=\frac{17355789}{3983000},
+ \qquad \theta=\frac{\lambda^2}{(C+\lambda)(2-\lambda)},
+ \qquad a=\lambda-(2-\lambda)\theta.
+\]
+To identify exactly what is assumed, write $M,P_*,J_0$ for
+the three exponents denoted $M_\lambda,P_\lambda,J_0$ in PC,
+Section 4. Here $P_*$ denotes a number, distinct from the law in
+that paper. From the complementary, projected-middle and
+doubly projected terms assume respective gains at least
+\[
+ M+\lambda r/(q+1)+J_0,\qquad M+\lambda\alpha-\rho r+J_0,\qquad
+ P_*-(2-\lambda)\alpha+J_0 .
+\]
+Indeed these are precisely the substitutions of
+\eqref{eq:tail} and \eqref{eq:top} in the first two terms. The third
+uses only contractivity and support on used rows.
+The first two gains agree at
+$r=\lambda\alpha/(\rho+\lambda/(q+1))$, with common increment
+$(2-\lambda)\theta\alpha$ above $M+J_0$.
+When $P_*\ge M$, balance against the third by taking
+$\alpha=(P_*-M)/((2-\lambda)(1+\theta))$. Otherwise use PC's
+unprojected estimate. In either case one gains at least
+$(M+\theta P_*)/(1+\theta)+J_0$.
+The subsequent log-sum and coverage steps of PC require
+$a>0$, $(1+\theta)(1-\lambda)+2\theta/3>0$, and
+$2(1-\lambda)(1+\theta)\ge1$. All hold.
+
+For the second experiment take the two weights $1-y,y$, with
+zero direct weight, and define
+\begin{align*}
+ x_1&=\frac{(1-y)s}{K-ys/x_2},&
+ u&=\frac{2s}{b},&z&=\frac{\lambda_2s}{x_2},\\
+ \Lambda&=2(1-K)+(1-y)u+yz,&
+ \Gamma&=3(1-K)+2yz,&
+ \ell&=1-\Lambda+\Gamma .
+\end{align*}
+Thus $K=(1-y)s/x_1+ys/x_2$ and $0<\Gamma<\Lambda<1$.
+Let $D=\pos{3A+3g-2B}$ and $R=s+g+\pos{\lambda B-2s}$.
+The two low and high gains, as functions of $(B,g)$ and $d$
+respectively, are
+\begin{align*}
+ L_1&= B-R+\theta(B/3-R)+aD,&
+ H_1&=H_0+\ind_{\{d\ge2\}},\\
+ L_2&= B-s-Kg-(1-y)\pos{uB-2s}+(\Lambda+K-1)D,&
+ H_2&=(1-\Lambda)d+\pos{H_0-\ell\pos{d-\xi_0}} .
+\end{align*}
+Write $L_w=wL_1+(1-w)L_2$ and similarly for $H_w$.
+
+\begin{theorem}[Scalar margin]
+For $B\ge\bar B$, $0\le g\le\nu_c+\sigma(B-\bar B)$, and $d\ge0$,
+both $L_w$ and $H_w$ exceed $2t+4\cdot10^{-8}$.
+\end{theorem}
+\begin{proof}
+For $d<2$ both high gains are at least $H_0=2t+5\cdot10^{-8}$.
+For $d\ge2$ the weighted gain is at least $w(H_0+1)$, which
+exceeds $2t+0.02$.
+
+Put $g_c(B)=2B/3-A$, $g_m(B)=\nu_c+\sigma(B-\bar B)$ and
+$B_c=(A+\nu_c-\sigma\bar B)/(2/3-\sigma)$. The three lines
+$B=B_*$, $B=b$, $g=g_c(B)$ cut the domain into affine pieces.
+Direct substitution of the displayed rational numbers gives the
+following strict lower bounds. The arguments are exact.
+\[
+\begin{array}{ccc@{\qquad}ccc}
+\toprule
+ B&g&L_w-2t & B&g&L_w-2t\\
+\midrule
+ \bar B &0 &0.00000207 & b&0&0.270\\
+ \bar B &g_m(\bar B)&0.084 & b&g_c(b)&0.031\\
+ B_* &0 &0.00000253 & b&g_m(b)&0.119\\
+ B_* &g_m(B_*)&0.126 & B_c&g_m(B_c)&0.00000289\\
+\bottomrule
+\end{array}
+\]
+These are all vertices, since $\bar B<B_*<b<B_c$. Along the
+unbounded directions $(1,v)$, $v=0,\sigma$, the slopes are
+\[
+ w[1-\lambda-v+\theta(1/3-\lambda-v)]
+ +(1-w)[1-Kv-(1-y)u].
+\]
+They exceed $0.58$ and $0.119$, respectively. The conclusion
+follows by affinity. The exact script enumerates the intersections
+and Lean proves the two universal inequalities by cases.
+\end{proof}
+At $(B_*,0)$ reverting to $C=35/8$ with all other input parameters
+unchanged gives $L_w-2t<-0.000016$. This check concerns this
+particular certificate and says nothing about other choices.
+
+\section{Dependency checks and interval implication}
+For clarity the sufficient numerical tests used in PC are
+\begin{gather*}
+ 1<t<A<2,\quad 3-t<2,\quad 2<\bar B<2A-t,\quad
+ 1-A/2<\nu_0<\nu_c<(\bar B-t)/2,\quad 1/2<\sigma<2/3,\\
+ s+\nu_0<1,\quad 2\nu_0<s,\quad \xi_0/2+\nu_0<3/2<A,\quad
+ \xi_0>2+\nu_0,\\
+ 2\nu_0<\epsilon_J<\bar B-t,\quad t+2\epsilon_J+\nu_0<\xi_0,\quad
+ s<x_1<x_2<1-\nu_0,\\
+ 0<u<2x_1/b<1,\quad 0<\lambda_2<\min(1,\bar B/t),\quad
+ 2x_2>\lambda_2 t+2\nu_0.
+\end{gather*}
+The parameters satisfy these with strict slack. For the auxiliary
+box exponents take $A-2e,A-e$ and the lower packing cutoff
+$\bar B+e$ for sufficiently small $e>0$. The script tests
+$e=10^{-12}$ as a witness to the open inequalities. Error terms
+in the proof still require passage to arbitrarily small parameters.
+
+By the assumed packing and averaging estimates, failure of the
+price inequality would yield the same packed law in the two
+experiments, with
+\[
+ \EE\left[\sum_{i\in J}L_w(B_i,g_i)+\sum_{i\in I}H_w(d_i)\right]
+ \le 2tk+\mathcal E,\qquad
+ \EE |I\cup J|\ge k-(3t+1)k/B_1-o(k).
+\]
+Here the sets are disjoint, $B_1$ is the upper packing cutoff and
+$\mathcal E$ has the small-parameter form of PC, Section 2.2.
+Taking explicit errors below a quarter of the scalar margin times
+$k$, then $B_1$ large and finally $L$ large, contradicts the scalar
+theorem. This recovers the physical price inequality at the new $A$.
+
+For the interval step use PC, Section 6, with
+$\eta_*=1-1/t$, $c_0=2+\eta_*/8$, $c_1=64/\eta_*$,
+$\bar\nu=\nu_0$, $R_0=1.2$, $R=1.7$.
+The critical strict tests include $R+\bar\nu<2$, $R<A$ and
+$(2+3\eta_*/4)(1-3\eta_*/64)>c_0$.
+The growing-contact parameters are $1.6<t_c<1.61$,
+$v=1$, $\delta_r=0.15$, $d_0=1.3$, $\epsilon_0=\epsilon_1=0.01$.
+All the interval inequalities are replayed in the script.
+The assumed contact and covering results now give, for each fixed
+$0<\omega<1/4$ and each nonempty progression-free set $E$,
+\[
+ \log N\ll_\omega (3+\log(N/|E|))^{2+A+\omega}.
+\]
+For $\beta<1/(2+A)$ positive, choose $\omega$ sufficiently small
+that $1/(2+A+\omega)>\beta$ and rearrange. The increase in the
+strict threshold equals $240000/137851660141$.
+
+\section{A two-point obstruction to further tuning}
+The following result concerns the fixed-rank two-experiment test above,
+including other admissible choices of its parameters. It is independent
+of the validity of the cited analytic inputs.
+
+\begin{theorem}
+Suppose the parameter tests above hold with $q>2$, $qs\ge A+s$,
+$0<\lambda\le1/2$, $0\le w\le1$ and
+$C=(q+1)(1-1/(2q))$. If both scalar tests are strictly above $2t$
+on their domains, then
+\[
+  A>\frac{2000000}{1168141},\qquad
+  \frac{1}{2+A}<\frac{1168141}{4336282}<0.269388.
+\]
+\end{theorem}
+\begin{proof}
+Only the points $d=0$ and $(B,g)=(3A/2,0)$ are needed.
+The latter lies in the domain since $\bar B<2A-t<3A/2$.
+At the former the gains both equal $A+s/2$. At the latter $D=0$,
+and the second low gain is at most $3A/2-s$.
+Put $x=s/A$, $v=x+(3\lambda/2-2x)_+$, and
+$\theta=\lambda^2/((C+\lambda)(2-\lambda))$. Thus
+$v\ge x$, $4v\ge3\lambda$, $qx\ge1+x$, and necessarily
+\begin{align*}
+ 2&<A(1+x/2),\\
+ 2&<A\left[w(3/2-v+\theta(1/2-v))+(1-w)(3/2-x)\right].
+\end{align*}
+Take $a_0=.336282$ and suppose $A\le 2/(1+a_0/2)$.
+Then $x>a_0$ by the first test. If $v\ge1/2$ the first summand
+inside the convex combination has unweighted value at most one.
+Otherwise write $\delta=v-a_0\ge0$. From $q\ge1+1/v$,
+using the tangent of the reciprocal at $a_0$, one gets
+$q\ge3.973694-9\delta$ and $q\ge3$. Consequently
+\[
+ C=q+1/2-1/(2q)\ge 4.347866-10\delta,\qquad C\ge3.
+\]
+Indeed the derivative in $q$ lies between one and $19/18$ for $q\ge3$.
+Set $c_0=4.347866$, $l_0=.448376=4a_0/3$ and
+$D_0=(c_0+l_0)(2-l_0)$. The denominator $D'=(C+\lambda)(2-\lambda)$
+is at least $4.5$ and satisfies
+\[
+ D'-D_0=(C-c_0)(2-\lambda)
+  +(l_0-\lambda)(c_0+\lambda+l_0-2)\ge-27\delta.
+\]
+Also $\lambda^2\le l_0^2+4\delta/3$. Since
+$.027015D_0>l_0^2$ and $4.5-27(.027015)>4/3$,
+we obtain $\theta\le .027015+\delta$. Therefore
+\[
+ 3/2-v+\theta(1/2-v)
+ \le 3/2-a_0+.027015(1/2-a_0)<1+a_0/2.
+\]
+The second unweighted value $3/2-x$ is smaller still than
+$1+a_0/2$. This contradicts the second test.
+\end{proof}
+
+The rational exponent achieved in the conditional calculation and
+this upper limit differ by less than $0.000052$. Any improvement
+beyond this limit must change a hypothesis of the scalar test or
+the interval transfer. It is not a restriction on the true size of
+progression-free sets.
+
+\section{Lean verification and scope}
+\texttt{Ceiling.obstruction} proves the two normalized inequalities
+force the displayed bounds on $A$ and $1/(2+A)$. The reduction to
+the two tested points is given above.
+\texttt{Scalar.lean} proves the listed interpolation steps, balance
+and scalar margins over the reals. Run \texttt{check.ps1} in the
+campaign folder for Lean 4.35.0 with Mathlib and the exact rational
+verification \texttt{verify.py}. The kernel proof, the conditional
+application to PC and the interval transfer are written arguments.
+This note supplies neither a matching lower bound nor a result for
+longer progressions.
+
+\section{Bibliography}
+Zachary J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/predictable-columns}{\emph{Predictable columns and three-term progressions}} (PC),
+\href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/conditional-splitting}{\emph{Conditional splitting}, Sections 3--5} (CS), and
+\href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/double-compression}{\emph{Double compression}, Section 5}.
+All three sources are pinned to Git revision
+\texttt{d747596743effbbdb96fe55858a8ac78c483f1c5}.
+\end{document}

@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\wt}{\widetilde W}
+\newcommand{\dint}{\displaystyle\int}
+\newcommand{\sgn}{\operatorname{sgn}}
+\allowdisplaybreaks
+\title{From the signed-memory witness to an integer bound\\
+\large A transfer argument for the corrected version 3 tower}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine the fixed rational rate $\lambda=580518449/10^9$ in the signed-memory construction of Donahue. The argument separates rational comparisons at finitely many nodes from real interpolation, the torus construction and the final lattice argument. A useful cancellation permits both curvature estimates to be made on a common integral with just three moving endpoints. The associated Lean lemmas give the integer conclusion from compact row data. The analytic construction of those data is a paper argument.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75, 68V15.
+
+\section{Introduction and profile parameters}
+Write $r_3(N)$ for the maximum size of a subset of $[1,N]$ with no three distinct elements in arithmetic progression. Use the rational constants of \cite{v3}, with both corrections,
+\[
+ n=73728,\quad r=27172/n,\quad B=n/(2\cdot31050),\quad
+ \beta=1/(2r),\quad g=B-\beta,\quad T=666B/n .
+\]
+Put $\kappa=.007$, $d_0=.00216$, $c_0=-.00045$, $L=-1/2$, $\ell=-1/3$, $u=2/3$, $R=5/6$, $m=1/(2B)$ and $p_*=(1/2+T)/B$. All terminating decimals in this note are exact. The piecewise linear functions $W$ on $[L,m]$ and $H$ on $[0,T]$ have the tabulated ordinates divided by $37\cdot10^{15}$ at spacings $1/n$ and $T/18$, respectively. Extend $W$ to $\wt$ on $[L,R]$ by using $H(Bs-1/2)$ for $m<s\le p_*$ and $1$ above $p_*$. Its only jump is upward at $m$, of size $\Delta=H(0)-W(m)\le .00004$.
+
+
+For $s\in[L,r]$ set $A_s=\ell+gs$, $I=[A_r-\kappa,A_L+\kappa]$,
+$\alpha(s)=.267574-.151780s$, $\eps=.000028$ and
+\[
+ M(v)=1.0855-.4335v-1.9735v^2,\qquad
+ S(s)=\frac{W(A_s)+\kappa s\alpha(A_s)}{2\lambda}.
+\]
+With $s_-=\min(s,0)$ put
+\[
+ Q_\pm(s)=\frac{M(A_s)+\ind_{\pm=+}\,\kappa M'(A_s)/3+
+ \kappa\alpha' s_-}{4\lambda},\qquad
+ C_3=\frac{\max_{v\in I} Q_+(v)}{2\lambda}.
+\]
+For $h\ne0$ let $\eta=\sgn h$, $a=|h|$, $d=\eta(s-r)$,
+$e=.21656$, $e_+=.4115$, $e_-=.4046$, and put
+\[
+ X(s,h)=\ind_{0<d<a/\beta}
+ \big[e+\eta e_\eta(a+(B+g)d)\big](a-\beta d).
+\]
+Set $f_0=\wt$. For $0<|h|\le\kappa$ use
+\[
+ f_h(s)=\wt(s)-X(s,h)
+ -\ind_{\{s<r\}\cup\{s=r,\ h>0\}}
+ \big[hS(s)+h^2 Q_\eta(s)+\eps\kappa|s|a+
+ \ind_{h<0} C_3\kappa^2s^2a\big].
+\]
+The bracket need only be evaluated where its indicator is one. In particular $f_h(r)=W(r)$ for $h<0$, as required by the cutoff correction. Extend $f_h$ by $1$ to $s>R$ for oriented integrals. On $[p_*,\infty)$ all the functions equal $1$.
+
+\section{Rows, transition and cancellation}
+Use unmarked states $(x,0,\sigma,h)$ with $x\in[L,R]$, $|h|\le\kappa$, and marked states $(x,t,\sigma,2\sigma c)$ with $x\in[\ell,u]$, $0<t\le T$. In both cases $\sigma\in\{1,-2\}$. On marked states take
+\[
+ D_0=d_0(1-t/T),\quad c=c_0(1-t/T),\quad b=B(1-3t)-6D_0.
+\]
+On unmarked states take $D_0=c=0$, $b=B$. Write
+\[
+ \begin{gathered}
+ q=-g\sigma t/2,\qquad z=bx-2\sigma D_0,\qquad v=(z-gx)/2,\\
+ t'=\min(T,(z-1/2)_+),\qquad
+ p=\max\{h/2,\min(v-1/4,(T-gx)/2)\}.
+ \end{gathered}
+\]
+For a coordinate $X\in[0,1)$ write $w=X-1/10$ and $y=w-q$. Admit
+\[
+ p<y<\min(3/4+p,1/2+v),\qquad y\ne 1/2+p.
+\]
+Below the excluded point use $\sigma'=1$, $x'=gx+2y+\ell-t'$, leaving the remaining coordinates unchanged. Above it use $\sigma'=-2$, $x'=-2gx+8/3-4y+2t'$, applying $\rho(X)=\{4/5-2X\}$ to each remaining coordinate (braces mean fractional part). Use $h'=-\kappa\sigma'x$ for $t'=0$ and $h'=2\sigma'c(t')$ otherwise. These operations are Borel. The product map on the remaining coordinates preserves uniform measure, by splitting each doubled circle into two full branches. Denote by $\mathcal T$ integration of a child function over the admitted head. The last coordinate is handled separately by $1/6<w<1/2$.
+
+
+When $z>1/2$ we have $x>(.5-4d_0)/B>.4$. Consequently $2p=t'-gx$ and the two branches cover all of $(\ell,u)$ in $x'$, with densities $1/2,1/4$. In particular they yield marked states. Always $|q|<.002$ and $-.0035\le p<.077$, so $-.01<w<.84$ and the shift causes no seam.
+
+For $z\le 1/2$ one has $-.5\le x\le.5$ (in the marked case $x\le(.5+2d_0)/1.13$), so both child memories are legal. Set
+\[
+ A=\ell+\max(gx+h,z-1/2),\quad U=u+z,\quad E=u-2z,\quad
+ V=A+1,\quad D=-2A .
+\]
+Here $A\in I$. Indeed in the ordinary case with $h=0$ the minimum occurs at $x=r$, and varying $h$ costs at most $\kappa$. In the marked case $1.149<b<1.175$ and $|h|\le.0018$, so for $x\le .39$ use $gx+h\ge .39g-.0018$, and for $x>.39$ use $z-.5\ge1.149\cdot.39-4d_0-.5$. The upper bound follows from $x\ge L$. Thus $p_*<D,V<R$. Also $U>.07>A$, $E\ge\ell$. The low interval is $(A,\min(U,V))$ and the high one is $(E,D)$ when $E<D$, empty otherwise. This proves validity of the row. For any $x,z,A$ in this range define
+\[
+ F(x,z,A)=\frac{U-A}2+\frac12\int_A^U (f_{-\kappa x}(s)-1)\,ds+
+                 \frac14\int_E^\infty (f_{2\kappa x}(s)-1)\,ds.                 \tag{1}
+\]
+This equals the actual integral of $f$ over the row. In fact $D-E=2(U-V)$, so the two physical intervals have total mass $(U-A)/2$ after weighting, whether $U<V$ or $U\ge V$. The integrals of the deviations from one can run through the plateau beyond $V$ and $D$. In particular at fixed $x,z$ the only dependence on $A$ is through an antiderivative of $-f_{-\kappa x}/2$.
+
+
+Define the parent function $P$ as follows. On ordinary states ($t=0$) use $P=f_h(x)$. On marked states with $z\le 1/2$ use $P=F(x,z,A)/\lambda$ and with $z>1/2$ use $P=H(t')$. In particular the two marked branches need not have the same parent function. To prove $\mathcal TP\ge\lambda P$, it remains to show
+\begin{align}
+ F(x,Bx,A)&\ge\lambda f_h(x) &&(L\le x\le m),\tag{2}\\
+ G(t):=\tfrac34\sum_{\sigma}\omega_\sigma
+       \int_\ell^u P(x,t,\sigma,2\sigma c(t))\,dx&\ge\lambda H(t)
+       &&(0<t\le T),\tag{3}
+\end{align}
+where $\omega_1=2/3$, $\omega_{-2}=1/3$. Indeed for $z>1/2$ the integrated child value is exactly $G(t')$. For marked $z\le1/2$ equality holds by definition.
+
+\section{Comparison for signed ordinary memories}
+Here and below the finite inputs are those checked by the rational verifier in \cite{v3}. We give the precise uses of these inputs so that the interpolation can be checked independently. On $I$ we have $0\le W'\le M$, $W\le .42$, $M'>0$ and
+\[
+ \rho:=\sup_I|S-\alpha|,\qquad
+ \rho+\eps\kappa\max_I|s|+C_3\kappa^2\max_I s^2\le2\lambda\eps. \tag{4}
+\]
+The slope checks use cell left endpoints for the increasing $M$. The residual is bounded at endpoints and breakpoints of $W(\ell+gs)$, adding $|\kappa g\alpha'|/[8\lambda(|g|n)^2]$ for quadratic interpolation between them. Equation (4) uses the corrected quadratic power of $\kappa$. On $[L,r]$ the two $Q$ are positive by piecewise concavity and their endpoint checks. On $I$ one has $Q_-\le Q_+$. These statements and all comparisons below disregard derivatives at finitely many corners.
+
+For $x\le r$ first compare the lower endpoints $A_x$ and $A_x+h$ without clipping. On this segment $s\in I$ and the child is
+\[
+ f_{-\kappa x}(s)=W(s)+\kappa x S(s)
+ -Q_{\sgn(-x)}(s)\kappa^2x^2
+ -\eps\kappa^2|sx|-\ind_{x>0}C_3\kappa^3s^2|x|.
+\]
+Terms with zero coefficient are omitted. To upper bound for $h>0$, drop the three subtractions and replace $S$ by $\alpha$ with error $\rho$. To lower bound for $h<0$, retain their absolute costs, using $\max_I Q_+=2\lambda C_3$ and (4). More explicitly,
+\[
+ -2\lambda(\eps\kappa|x|+C_3\kappa^2 x^2)
+ \le f_{-\kappa x}(s)-W(s)-\kappa x\alpha(s)
+ \le 2\lambda\eps\kappa|x|.
+\]
+For $h>0$ the integral of $W$ from $A_x$ to $A_x+h$ is at most
+$hW(A_x)+\tfrac12 h^2[M(A_x)+\kappa M'(A_x)/3]$ by integrating the tangent upper bound on $M$. For $h<0$ the same oriented upper bound holds without the derivative term, since $M$ increases. The linear proxy contributes $\kappa x[h\alpha(A_x)+h^2\alpha'/2]$, where $x\alpha'\le x_-\alpha'$. Combining these inequalities shows that the loss $\tfrac12\int_{A_x}^{A_x+h} f_{-\kappa x}$ is at most $\lambda$ times the bracket defining $f_h(x)$.
+
+
+There are two clipping corrections. For $h=a>0$ and $x=r+d$, $0<d<a/\beta$, the actual lost segment is $[A_r+Bd,A_r+gd+a]$. For $h=-a<0$ and $x=r-d$, $0<d<a/\beta$, the hypothetical gain must be reduced by the segment $[A_r-gd-a,A_r-Bd]$. Each has length $a-\beta d$ and midpoint $A_r+\eta(a+(B+g)d)/2$. On either segment the integrand is at most $W(s)+\kappa x S(s)$. The finite checks give
+\[
+ W'(s)\le4\lambda e_+\quad(A_r<s<A_r+\kappa),\quad
+ W'(s)\ge4\lambda e_-\quad(A_r-\kappa<s<A_r),
+\]
+and $(W(A_r)+\kappa(r+\kappa/\beta)\sup_{[A_r-\kappa,A_r+\kappa]}S)/(2\lambda)\le e$. Thus on each side use the corresponding line $W(A_r)+4\lambda e_\eta(s-A_r)$ as an upper bound. Integration gives at most $\lambda X(x,h)$ after multiplication by $1/2$. At $x=r,h<0$ there is no change at all. On the remaining $x>r$ outside the positive clipping interval the row is unchanged. This proves (2) from its $h=0$ case.
+
+\section{Ordinary interpolation}
+We give somewhat loose bounds because the crucial quantity here is the sign of the jumps. The finite checks give $3/20\le\wt\le1$, $|\wt'|\le1.08$ and $\wt\ge .8$ on $[1/4,R]$. Direct substitution in the formulas (using $A_s\in I$) gives
+\[
+ |S|<.37,\quad |S'|<.17,\quad 0<Q_\pm<.50,\quad
+ |Q'_\pm|<.15,\quad C_3<.45.
+\]
+For clarity, $M<1.10$, $|M'|<1.17$ on $I$, and
+$2\lambda |S'|\le1.08|g|+\kappa(|\alpha(A_s)|+.5|g\alpha'|)$.
+It follows that $|f_h-\wt|<.005$ and, on each smooth piece,
+\[
+ |\partial_s f_h|<1.4,\quad
+ |\partial_h f_h|<.61,\quad |\partial_h^2 f_h|<1.9,\quad
+ \partial_s f_h>-.002\ \text{on } I.
+ \tag{5}
+\]
+Indeed the extra $s$ derivative of $X$ costs at most
+$\beta[e+.412\kappa(1+(B+g)/\beta)]+.412(B+g)\kappa<.305$,
+its $h$ derivative at most $e+.412\kappa(2+(B+g)/\beta)<.225$, and its second $h$ derivative at most $.824$.
+On $I$ the $X$ term is absent. In particular $0<f_h<1.01$ and $f_h\le .425$ on $I$.
+
+Treat $x,z,A$ temporarily as independent in (1), taking one-sided derivatives at breaks. On each smooth piece with $x\ne0$,
+\[
+ |F_x|<.009,\qquad F_{xx}<.001,\qquad
+ |F_{xA}|<.0022,\qquad F_{AA}\le.001,\qquad
+ F_A=-f_{-\kappa x}(A)/2.
+ \tag{6}
+\]
+To see this, the first integral has length at most $1.6$ and the second has effective length at most $.8$ ($p_*-E$ if positive). Apply (5) with speeds $\kappa,2\kappa$ and weights $1/2,1/4$. In taking two derivatives the moving outer edge of $X$ adds a nonpositive term, since the subtracted function there is the positive part of a linear factor times a positive smooth factor. The fixed boundary $r$ does not move with $x$. The estimates for the derivatives involving $A$ use $A\in I$. The integrals are continuous in $x$ at $0$, with bounded one-sided derivatives.
+
+
+Now let $z=Bx$ and $A=\ell+\max(gx,Bx-1/2)$. On the interiors of the ordinary grid cells, away from finitely many additional breaks, $|A'|\le B$ and
+\[
+ F_z=\tfrac12(f_{-\kappa x}(U)+f_{2\kappa x}(E)-1),\quad
+ |F_{zz}|\le 2.1,\quad |F_{xz}|<.007,\quad F_{Az}=0.
+\]
+By (6) the second derivative of this composition is bounded above by
+$.001+2B(.007+.0022)+B^2(2.1+.001)<5$.
+The kinks $x=0,r$ lie on grid lines. Away from them the integrals contributing to $F_x$ are continuous by dominated convergence, including at crossings of the outer support of $X$. Potential derivative jumps arise only through $F_z$ when $U$ or $E$ crosses $r$ or $m$. At $r$ the relevant memories are positive, since $U=r$ occurs at $x<0$ and $E=r$ at $x>0$. The left minus right limit of $f_a$ at $r$ is
+\[
+ J(a)=(e-S(r)-\eps\kappa r)a+(e_+-Q_+(r))a^2\ge0,
+\]
+by the two rational endpoint comparisons. Thus $U=r$ contributes a downward jump. The upward jump at $x_D=(u-r)/(2B)$, where $E=r$, is $(B/2)J(2\kappa x_D)\le10^{-6}$ by the rational check, which even drops the $\eps$ subtraction. At $E=m$ the jump is downward, while the upward jump at $x_U=(m-u)/B$ is at most $B\Delta/2<3\cdot10^{-5}$.
+
+On a cell of length $1/n$ the interpolating chord can exceed the function by at most $5/(8n^2)+j/(4n)$, with $j$ the total upward derivative jump in its interior. Indeed subtract $(5/2)x^2$ and each upward jump times the corresponding positive-part ramp. What remains is concave. The two upward jumps are in distinct cells. The verifier checks the endpoint lower bound $(\lambda+8\cdot10^{-10}) W$ at all $67915$ nodes. In the two exceptional cells its lower bounds for $W$ are $.75$ at $x_D$ and $.4$ at $x_U$. Elsewhere use $.15$. In each case the chord error is below $8\cdot10^{-10}$ times this lower bound. This proves (2).
+
+\section{Curvature of the marked integral}
+For the marked formulas only, extend $t$ down to zero by the right limit. Set
+\[
+ l_\sigma=-b/3-2\sigma D_0,\quad
+ \gamma_\sigma=l_\sigma'=B+(2\sigma-2)d_0/T,\quad
+ x=\frac{z+2\sigma D_0}{b},\quad
+ A=\ell+\max(gx+2\sigma c,z-1/2).
+\]
+With $K_\sigma(z,t)=F(x,z,A)$, changing variables gives
+\begin{align*}
+ \Phi(t)&=b(t)[G(t)-\lambda H(t)]\\
+ &=\tfrac34\sum_\sigma\omega_\sigma
+ \left[\lambda^{-1}\int_{l_\sigma}^{1/2} K_\sigma(z,t)\,dz
+ + bu-2\sigma D_0-1/2-T+\int_0^T H(s)\,ds\right]-\lambda bH(t).
+\end{align*}
+Indeed $bu-2\sigma D_0>1/2+T$ for both signs. We prove concavity on each marked knot interval.
+
+Use dots for $t$ derivatives at fixed $z$. The rational parameters give $-2.36<b'<0$, $|D_0'|<.202$, $|c'|<.042$, $|x|<.45$, and
+\[
+ \dot x=(2\sigma D_0'-b'x)/b,\qquad \ddot x=-2 b'\dot x/b .
+\]
+In particular $|\dot x|<1.64$, $|\dot A|<.45$ on each active piece, and the length in $z$ is less than $1$. Integrating with $dz=b\,dx$ yields
+\[
+ \int|\dot x|\,dz\le .808(.45+1/3)+2.36(.45^2+1/9)/2<1.01,\qquad
+ \int|\ddot x|\,dz<4.16.
+\]
+On the smooth pieces $|\ddot A|\le .17|\ddot x|$. Thus (6) gives the upper bound
+\[
+ \int\ddot K_\sigma\,dz\le
+ (.009+.213\cdot.17)4.16+.001(1.64)^2+
+ .0044(1.64)(.45)+.001(.45)^2 < .20. \tag{7}
+\]
+Here switching between the two branches in $A$ contributes only nonpositive terms, since $F_A<0$ and the maximum has an upward derivative jump. At $x=0$ the smooth linear term of $f$ has the same derivative from both sides. The subtracted $|h|$ and $(-h)_+$ terms have nonnegative coefficients, and the integral of $X$ is $O(h^2)$, so the jump for $F$ is again nonpositive. A moving split $z=s(t)$ in the integral of a continuous $K$ contributes $(K_t^- - K_t^+)s'$ to the second derivative, with signs referring to sides in $z$. This equals $(K_z^+ - K_z^-)(s')^2$ by differentiating continuity along the split. The two switches just discussed have downward $z$-derivative jumps, and are interior smooth graphs ($x=0$ and $(b-g)x=1/2+2\sigma(D_0+c)$). Other breaks have continuous $K_t$ at fixed $z$ away from the switches. These differentiations can also be done after splitting by all the affine profile breaks and their inverse images. Boundaries are piecewise rational functions of $t$ since all arguments are affine in $z$ for fixed $t$. At isolated collisions the first derivative of the integral is continuous by bounded convergence, as $K$ is continuous and the two genuine switches have zero measure in $z$.
+
+The moving lower endpoint adds
+$-2\gamma_\sigma\dot K_\sigma-\gamma_\sigma^2\partial_zK_\sigma$ at $z=l_\sigma$. Here $x=\ell$, the first branch of $A$ is active, $E>p_*$ and $1/4<U<r$. Along that endpoint
+\[
+ \frac{d}{dt}K_\sigma(l_\sigma,t)=\gamma_\sigma F_z+2\sigma c'F_A,\qquad
+ \partial_z K_\sigma=F_z+(F_x+gF_A)/b .
+\]
+As $F_z\ge .795/2$, the boundary contribution is at most
+\[
+ \gamma_\sigma^2[-.795/2+(.009+.17\cdot.213)/1.149]
+ +2|\gamma_\sigma\sigma|(.042)(.425).
+\]
+The weighted mean is below $-.30$, using
+$\sum\omega_\sigma\gamma_\sigma^2>.93$ and
+$\sum\omega_\sigma|\gamma_\sigma\sigma|<.81$.
+Finally $H'\le 1/64$ on each knot interval, so
+\[
+ \Phi'' \le \tfrac{3}{4\lambda}(.20-.30)+2\lambda(2.36)/64<0.
+\]
+The rational checks give $\Phi\ge0$ at every knot, including the right limit at zero. Hence (3) holds.
+
+
+\section{Finite checks and integral formulas}
+For reproducibility, the data dependency is
+\texttt{witness\_n73728.json} in \cite{v3}, SHA-256
+\begin{center}\small\ttfamily
+273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc.
+\end{center}
+The arithmetic proof uses \texttt{verify\_independent.py}. To identify the calculations, let $P_1,P_2,P_3$ be successive primitives of $\wt$, vanishing at $L$. Integrating the physical low and high intervals against $\wt$ takes differences of $P_1$. The linear $S$ term reduces to the same primitive at $\ell+gs$ divided by $g$, plus a polynomial. The four density corrections are integrated by powers after splitting at $0,r,r+\sgn(h)|h|/\beta$. This yields exactly the ordinary expression called \texttt{rhs} in the verifier. For marked knots at fixed $\sigma$, split the parent $x$ interval at
+\[
+ x=0,\; z=gx+h,\quad z=gx+h+1/2,\quad
+ U=r,\quad U=r-\kappa x/\beta,\quad
+ E=r,\quad E=r+2\kappa x/\beta,\quad E=0.
+\]
+Ignore splits outside the interval. Indeed $A<0<U$, $A$ stays below both cutoff neighborhoods, and the physical upper limits $D,V$ exceed them. At $x<0$ the high $\chi$ term cannot arise since $E>r+\kappa/\beta$, while at $x>0$ the low $\chi$ interval is fully covered. Thus all primitive arguments are affine on each resulting piece. Integrate $P_1(ax+b)$ by $P_2/a$ and $xP_1(ax+b)$ by $xP_2/a-P_3/a^2$, with the constant-argument cases taken separately. Every remaining polynomial has degree at most five (the quadratic $Q$ has a cubic primitive multiplied by $x^2$). The five equally spaced Boole weights $(7,32,12,32,7)/90$ times the interval length integrate it exactly, as is checked on powers $0$ through $5$. The remaining marked part is $u+(\int_0^T H-1/2-2\sigma D_0-T)/b$. This accounts for all $19$ knot tests. The rational comparison is computer assisted. The other inequalities used in interpolation follow from the displayed bounds.
+
+\section{From positive volume to compact row data}
+Let $T_d$ be the set obtained with $d$ coordinates from the root $(0,0,1,0)$ using the row recursion and the special last interval. By Fubini its volume is $\mathcal T^{d-1}(1/3)$ evaluated at the root. The parent function has $0<P<2$, since every physical row has length at most $3/4$, and $P$ at the root is $W(0)\ge .15$. Positivity and (2)--(3) give
+\[
+ |T_d|\ge \tfrac16\lambda^{d-1}W(0).
+\]
+In the cube, each finite recursion has a finite partition by the branch and the integer parts removed during each reflection, and by the lower and upper clamping choices for $t'$. On each such Borel piece the effective coordinates $w_i$ are affine functions of the original coordinates. Select compact subsets inside the finitely many disjoint pieces by inner regularity, retaining together at least half the volume. On their compact union $T$ all effective coordinates are continuous and every branch decision is locally constant, since the finitely many disjoint compact sets are separated. Extend the effective coordinates by zero off $T$ for measurability. Thus $|T|\ge .01\lambda^d$. This avoids requiring uniform continuity of the marked memory across $t=0$.
+
+\paragraph{A forbidden triple sum.}
+Consider three valid states at equal remaining depth and put $\xi=x+\sigma t$. Suppose
+\[
+ \sum\xi=0,\quad \sum x\le0,\quad
+ \sum h\ge0,\quad\sum q\ge0,\quad\sum(q+v)\le0.
+\]
+Their three row vectors cannot sum to $4/5$ modulo one in every coordinate. Indeed on the last interval the sum of the three $w$ lies strictly between $1/2$ and $3/2$. Otherwise $p\ge h/2$ and $y<1/2+v$ imply $0<\sum w<3/2$, forcing $\sum w=1/2$. As $\sum y\le1/2$ and $\sum p\ge0$, all three branches are low. Then $\xi'=g\xi+2w-1/3$, so $\sum\xi'=0$, $\sum x'\le0$ and $\sum q'\ge0$. Also $h'\ge-\kappa x$ even when $t'>0$, since then $x>.4$ and $2c(t')\ge-.0009$. Hence $\sum h'\ge0$. Finally
+\[
+ \beta\xi-2(q+v)=(Bt+2D_0)(\sigma+3x)
+\]
+is nonnegative at every low child, since for a marked child $x'\ge-1/3$. Thus $\sum(q'+v')\le0$ and the same contradiction follows by induction on the unchanged tails.
+
+
+\paragraph{The first exceptional coordinate.}
+For a modular progression $(X,Y,Z)\in T^3$ start in a common state. As long as preceding branches agree, their common composition on the tail is affine modulo one, of slope $(-2)^j$ for some $j<d$. The head carry $m_i=w_i(X)+w_i(Z)-2w_i(Y)$ is therefore an integer and lies in $\{-1,0,1\}$. In this argument a common branch need not mean a common state. The exclusion of a negative carry below is used only when the states agree.
+
+When the states agree, carry $-1$ would force a high midpoint and two low endpoints by $p<y<3/4+p$. The three child $\xi'$ sum to zero, using the low formula above and $\xi'=-2g\xi-4w+8/3$ for the high midpoint. The common $t'$ and child signs $1,1,-2$ give $\sum x'=\sum q'=\sum h'=0$. The surplus identity gives $\sum(q'+v')=0$. Yet reflecting just the midpoint tail converts the modular progression to the forbidden triple sum. On the last interval only carry zero is possible.
+
+For the height argument define
+\[
+ D_i=2w_i(X)^2+2w_i(Z)^2-4w_i(Y)^2.
+\]
+For zero carry $D_i=(w_i(X)-w_i(Z))^2$. For positive carry $D_i=(w_i(X)-w_i(Z))^2+1+4w_i(Y)>0$. Even if the states have diverged, a negative carry at the first exceptional coordinate forces a strictly positive earlier gap, since vanishing earlier zero-carry gaps imply identical head coordinates and therefore identical states.
+
+Stop at the first nonzero carry or first branch disagreement, whichever occurs first. For positive carry or a branch disagreement with zero carry use the prefix ending at this coordinate. For negative carry use the prefix ending \emph{just before} it. The latter is nonempty by the common-state exclusion. Every selected prefix has all $D_i\ge0$ and positive sum. Indeed if all its zero-carry gaps vanished then agreement of previous states would force agreement of branches at a zero-carry stop, or preclude the negative carry at the next coordinate. For each prefix length the corresponding exceptional set of triples is compact. Modularity is closed on $T^3$, and all required carries before and at the stop are specified by finitely many equalities. Branch tests are clopen relative to $T$. Thus the positive prefix sums have a common positive lower bound $\delta$ across nonempty exceptional sets, by continuity.
+
+When there is no stop, with $c_d=2^d$ one has
+\[
+ \|c_d(X_i-Z_i)\|_{\R/\mathbb Z}^2\le c_d^2D_i
+\]
+at every coordinate, since the effective slope divides $c_d$. Here $\|\,\cdot\,\|_{\R/\mathbb Z}$ is distance to an integer. These are precisely the alternatives in the accompanying \texttt{RowData} definition, indexing coordinates from zero. For completeness take $a=1+5d/\delta$ (any positive $\delta$ if no exceptions) and
+\[
+ H_d(X)=(1+c_d^2)\sum_{i=0}^{d-1} a^{d-i}2w_i(X)^2.
+\]
+For an exceptional prefix ending at $k$, the weighted sum of $D_i$ is at least $a^{d-k-1}(a\delta-4d)\ge d$, since $D_i\ge-4$. Consequently in every case
+\[
+ 2H_d(Y)+\sum_i\|c_d(X_i-Z_i)\|_{\R/\mathbb Z}^2\le H_d(X)+H_d(Z). \tag{8}
+\]
+
+\section{Integer extraction}
+\begin{theorem}
+With the rational witness checks above, every $C>\sqrt{8\log_2(1/\lambda)}$ satisfies
+\[
+ r_3(N)\ge N\,2^{-C\sqrt{\log_2 N}}
+\]
+for all sufficiently large $N$. In particular the conclusion holds at $C=2.505332198192$.
+\end{theorem}
+\begin{proof}
+Fix $d$ and use $v_d=.01\lambda^d$. For a positive integer $s$ put $D=ds$. Take an integer $Q>N^{1/D}$ coprime to $c_d$, with $Q\le N^{1/D}+c_d$. Map $j=1,\ldots,N$ to the translated torus vector with coordinates $j/Q^i+\theta_i$ for $1\le i\le D$. Uniform translation gives some choice with at least $Nv_d^s$ hits in $T^s$. The sum of the $s$ heights is bounded by a constant depending on $d$ times $s$. A bin of width $1/(3Q^2)$ contains $\gg_d Nv_d^s/(sQ^2)$ hits. In a progression within that bin, summing (8) gives $\|c_d(j-k)/Q^i\|_{\R/\mathbb Z}<1/Q$ for all $i$, where $j,k$ are the two endpoints. Inductively $Q^i$ divides $c_d(j-k)$, since after division by $Q^{i-1}$ the numerator is integral and any nonzero residue has distance at least $1/Q$. Coprimality and $Q^D>N$ imply $j=k$.
+
+Take $s$ nearest to $\sqrt{2\log_2 N/(d\log_2(1/v_d))}$. The binary logarithm of the loss is bounded above by
+\[
+ s\log_2(1/v_d)+\frac{2\log_2 N}{ds}+O_d(\log\log N)
+ =\sqrt{\frac{8\log_2(1/v_d)}d}\sqrt{\log_2 N}+o_d(\sqrt{\log N}).
+\]
+Choose $d$ sufficiently large before sending $N$ to infinity. The stated decimal follows from the rational log comparison in \cite{v3}, using $24$ terms in $2\operatorname{arctanh}((x-1)/(x+1))$ with the tail bounded by a geometric series.
+\end{proof}
+
+\paragraph{Proof boundary.}
+The files \texttt{SignedHeight.lean} and \texttt{Transfer.lean} prove the compact ordered-energy construction and the integer implication from the stated row data using the integer part of \cite{bridge}. The particular row data and lower volume for this witness are supplied by the analytic and computer-assisted argument above. This is an unrefereed verification draft. No assertion of optimality, priority or complete Lean formalization follows from the compilation.
+
+\begin{thebibliography}{9}
+\bibitem{v3} A.\,S. Donahue, \emph{Signed-memory witness for entry 4c}, version 3, including cutoff and negative-child corrections.
+\href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/785182aff1b6a3ab93450a113e1a50b3d26dbe70}{Repository at 785182af}. See \texttt{paper/main.tex}, \texttt{erratum}, \texttt{proxy} and the independent rational verifier.
+\bibitem{bridge} A.\,S. Donahue, \emph{Row-memory Behrend tower}, earlier parameters. \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/omni_end_to_end_row_memory_behrend_2505332611}{Atlas sources}. We adapt the shifted coordinates and forbidden triple-sum argument and use the generic integer theorem of \texttt{RowMemoryBehrend/LatticeBridge.lean}, through line 527. See the replay script for source hashes.
+\end{thebibliography}
+\end{document}

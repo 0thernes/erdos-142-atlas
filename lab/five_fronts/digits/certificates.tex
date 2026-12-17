@@ -1,0 +1,33 @@
+Here $w=U-L$, $v=V-H$, $g=H-L$. Each row is sufficient if
+all of its inequalities hold. To check coverage directly, suppose
+one inequality fails on every row of a sign. Negate the chosen
+inequalities as integer inequalities and intersect with
+$2w,2v\le q$, $w\le g\le q-v$,
+$5(w+v)\ge 3q+6$, $q\ge6$. Each intersection is empty.
+The Lean decision trees implement this finite check by pruning
+inconsistent branches. A path denotes the five $h_i$, with the
+leftmost digit at $i=0$.
+\begin{center}\small
+\begin{tabular}{ccl}
+Sign & Path & Sufficient conditions\\\hline
++ & \texttt{00011} & $3w\ge 2g+2,\quad w+v\ge g+1$\\
++ & \texttt{01233} & $w+v+g\ge q+2,\quad w+3v\ge q+g+2$\\
++ & \texttt{12234} & $3v+3g\ge 2q+3,\quad q+3w\ge 3g+2,\quad 3w\ge q+2$\\
++ & \texttt{12233} & $w+v+g\ge q+1,\quad 4v+4g\ge 3q+2,\quad 2v+g\ge q+2$\\
+& & $4v\ge q+2,\quad 2w\ge g+1,\quad w+v\ge g+1$\\
++ & \texttt{11222} & $2v+g\ge q+1,\quad w+2v+2g\ge 2q+2$\\
++ & \texttt{11223} & $2v+g\ge q+1,\quad w+v+g\ge q+1,\quad 4v\ge q+2$\\
+& & $w+v\ge g+2,\quad q+4w\ge 4g+2,\quad 2w\ge g+1$\\
++ & \texttt{11234} & $4v+g\ge 2q+2,\quad 2w\ge g+2$\\
++ & \texttt{11233} & $3v+3g\ge 2q+2,\quad 3v\ge q+3,\quad q+3w\ge 3g+2$\\
+- & \texttt{00122} & $q+3w\ge 3g+2,\quad 3w\ge q+3,\quad 3v+3g\ge 2q+2$\\
+- & \texttt{00123} & $4w\ge q+g+2,\quad 2v+g\ge q+2$\\
+- & \texttt{00112} & $2w\ge g+1,\quad w+v\ge g+1,\quad 4w\ge q+2$\\
+& & $w+v+g\ge q+2,\quad 4v+4g\ge 3q+2,\quad 2v+g\ge q+1$\\
+- & \texttt{00111} & $2w\ge g+1,\quad 2w+v\ge 2g+2$\\
+- & \texttt{01122} & $w+v\ge g+1,\quad q+4w\ge 4g+2,\quad 2w\ge g+2$\\
+& & $4w\ge q+2,\quad 2v+g\ge q+1,\quad w+v+g\ge q+1$\\
+- & \texttt{12344} & $w+v\ge g+2,\quad 3w+v+g\ge 2q+2$\\
+- & \texttt{12334} & $3v\ge q+2,\quad 3v+3g\ge 2q+3,\quad q+3w\ge 3g+2$\\
+- & \texttt{11122} & $3v+2g\ge 2q+2,\quad w+v+g\ge q+1$\\
+\end{tabular}\end{center}

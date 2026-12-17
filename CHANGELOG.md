@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Five research questions · study 1.0.0 · 17 December 2026 · gap.** [Four papers and replay files](lab/five_fronts/README.md) give proof-checked single-count density 38/63, sharp two-interval allowance 1, and the concentration refinement for five terms. Lean also checks the compact-row implication and a two-point obstruction to tuning the fixed-rank upper-bound experiment. The witness-to-row construction is paper-only and the three-term exponent improvement is conditional.
+
 - [One prime suffices](lab/half_prime/README.md) improves the uniform doubling bound and removes the external ternary hypothesis. The exact second-order term remains open.
 
 - **Torus grid · 17 December 2026 · computer-assisted.** The [unrestricted search](https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus55) excludes reducible lines of sizes 19, 18, 18 across 104,137,121,424 fixed pairs. This gives $M(21,2)\le162$ and $v_2\le18/49$. Lean checks the projection and the conditional counting arguments. The enumeration uses C++ and the area step uses translation averaging.

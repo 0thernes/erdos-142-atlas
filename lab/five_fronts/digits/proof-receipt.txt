@@ -1,0 +1,85 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Rows c642f07d34c506fa3cb40dfdb45ae36792d7695e2a69843fc96862d18563f469
+replaying Rows
+Kernel replay passed Rows
+Transfer 71ebb921c38df6af1bbffdff34be228e1e3a17e416feab51e17179008c7c99cd
+'Prefix.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Transfer
+Kernel replay passed Transfer
+Blocks 2e3d56ee4ca550cd452d8c2a7c8ffff79df996920b11263229f285d15db3818b
+replaying Blocks
+Kernel replay passed Blocks
+Cut 41f7832f80947a576748db0da689bf4475b3ee84e4002eaf6c9a91e7b26994d0
+'Sharp.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cut
+Kernel replay passed Cut
+BalanceExact cfa282f376195aae35865decd50460df9a2a07a4ce02664923979ff4479cd824
+'Sharp.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BalanceExact
+Kernel replay passed BalanceExact
+LinearGrid 0f0cedd81eb2bcea53675d24142dae662d92de62c2e3e49e39273105205702f1
+'Sharp.gridUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.gridDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LinearGrid
+Kernel replay passed LinearGrid
+Seed d6a262ef5fa5db15b7a46d3904eb43ac0e523a882716e20423da7432933ed4c0
+'Sharp.altBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Seed
+Kernel replay passed Seed
+Realize 80960767d1b751a9283285e8b2d2c78090f8a8c16fe1fdd032844a5368087ed8
+'Sharp.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Realize
+Kernel replay passed Realize
+SharpBound c7b5ee6f2cd8b0bcd129d3f3a27a6adbc0557ea0ca8e57e314d821c981ab7206
+'Sharp.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.sharp_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SharpBound
+Kernel replay passed SharpBound
+SingleWeight afd96243189327084017240e02e2ac89b4a01a490687587091eaafb4f231d94f
+'SingleWeight.localLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWeight.constantWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWeight.prefixAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWeight.digitAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWeight.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWeight.symbolInj' depends on axioms: [propext, Quot.sound]
+'SingleWeight.symbolBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWeight.symbolPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleWeight.improvement' depends on axioms: [propext, Quot.sound]
+
+Resumed kernel verification of retained builds
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Rows c642f07d34c506fa3cb40dfdb45ae36792d7695e2a69843fc96862d18563f469 olean 3d7d6b0c11ba8267abdaeefb30023fc21573520d71aa9e338494c333f67c71b0
+Transfer 71ebb921c38df6af1bbffdff34be228e1e3a17e416feab51e17179008c7c99cd olean 6fbef01f9e0c483794259502a114f6fa60ad9177e593dea72b5146adb1a0f0a1
+Blocks 2e3d56ee4ca550cd452d8c2a7c8ffff79df996920b11263229f285d15db3818b olean f9119c946107e310a7ba63b9d448f7061cb52e349d7df737c6ed31287ca3b1f1
+Cut 41f7832f80947a576748db0da689bf4475b3ee84e4002eaf6c9a91e7b26994d0 olean e6ed329daaa33aa20fca439e35b2a5a7ce3e605e0ba9487a9d521387c785898c
+BalanceExact cfa282f376195aae35865decd50460df9a2a07a4ce02664923979ff4479cd824 olean b4f5da34a4496fafbe43506adc261610184f0b03530a6c2ced5342d84ae318b2
+LinearGrid 0f0cedd81eb2bcea53675d24142dae662d92de62c2e3e49e39273105205702f1 olean 9afd82907b2275a68aa51c4783acfa41e15249e03f86951fbb5441bfb8ef4555
+Seed d6a262ef5fa5db15b7a46d3904eb43ac0e523a882716e20423da7432933ed4c0 olean 3359ec96286309eef6cb0093bf238861ff057f9b0b4877bf0fda3bb202744ef5
+Realize 80960767d1b751a9283285e8b2d2c78090f8a8c16fe1fdd032844a5368087ed8 olean b003aeefec3cbcc3c20f91a9e893fe9a79e96388f2cd17d26663fa70ec4f8a20
+SharpBound c7b5ee6f2cd8b0bcd129d3f3a27a6adbc0557ea0ca8e57e314d821c981ab7206 olean 839b3e9bca391a0f880f48bcfdc6263798af58e569643e74fa397d8234563274
+SingleWeight afd96243189327084017240e02e2ac89b4a01a490687587091eaafb4f231d94f olean ab2523456e4cfd6c68540ec7464454d00b4e9621785c80413ef7ef77f5447029
+replaying SingleWeight
+PASS SingleWeight
+replaying Rows
+PASS Rows
+replaying Transfer
+PASS Transfer
+replaying Blocks
+PASS Blocks
+replaying Cut
+PASS Cut
+replaying BalanceExact
+PASS BalanceExact
+replaying LinearGrid
+PASS LinearGrid
+replaying Seed
+PASS Seed
+replaying Realize
+PASS Realize
+replaying SharpBound
+PASS SharpBound
+PASS 10 modules, 20 dependency reports
+38/63 [((0, True), 10), ((1, False), 12), ((2, False), 2)] PASS 3888 band-and-wrap assignments
+17/28 single-weight comparison [((-2, False), 6), ((-1, False), 2), ((0, True), 14), ((2, False), 6)] [((0, 0, 2, 2, 1), Fraction(307, 8), Fraction(509, 8), -2), ((0, 1, 2, 2, 0), Fraction(20, 1), Fraction(41, 2), -2)]

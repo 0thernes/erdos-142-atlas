@@ -1,0 +1,109 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Extremal 22518e5d1a1c808103302a60d5cd423670ecacaa83c1ccfe65d5edd0248781fb
+Packing e18a13177bbf95362b22905e68754ee69c2e33e332b9c6a819a6ced06af1b41e
+'Packing.rectangle' depends on axioms: [propext, Quot.sound]
+'Packing.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.rank_inj' depends on axioms: [propext, Quot.sound]
+Five ff7aa53e75743ddfbe27ba094b2d8722d6758bbbfd896291b2f7ac346716b4a2
+'Five.localLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.constantWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.prefixAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.digitAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.symbolInj' depends on axioms: [propext, Quot.sound]
+'Five.symbolBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.symbolPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Outer 956bcc628bbb914abafa7773cf42c5f9f301cb9c1975227006d51f5a5dfc741a
+'Five.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveTransfer a51ee4199c1c63132b0e4c53e4b55d1a800c717a5725e112571165b1e176b7ba
+'Five.lineEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.quadConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.innerLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.noFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Inner 4bdd3574b332035fab871dfae30df2f6c0d3e7b0ee8253e352980d90d3455085
+'Five.energyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bound 5ad0293aeac7b17be365d2a798e8d99571057373ce5331fbd423fee0edbd58b6
+'Five.free_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.five_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveAsymptotic b386b6569001a5cef2087fc2bad81879224c3cbe676e5cf1a17d6f1c7514d625
+'FiveAsymptotic.five_asymptotic_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveAsymptotic.five_asymptotic_541986' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveUniform ffa6a7627b3afc3236939ebebc59655ba38e00905f8578891c9228220cfb54f6
+'FiveUniform.uniform_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUniform.uniform_parametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUniform.shell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveUniform.thresholds' depends on axioms: [propext, Quot.sound]
+'FiveUniform.five_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spread 8729c49de908a22a8fd273dc3b5012d93a93bc681d65c786357f82ee9da025d9
+Fibre 7522b95fbaf9a18d3cae352d9d276628cc9ec2cffa35dde7fa9480f5c6b516ea
+'Spread.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitsWide babda11582ace46bcb8b73b3df88e4338069292829466d0e976fcc52e213da9b
+'DigitsWide.outer_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitsWide.inner_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentrated 42bf02ed9f5b8bce2bdb43ab26879003d761f794f54838bda9a6fa130950ae33
+'DigitsWide.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitsWide.concentrated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpShell 19195198619933a702e133a24bf8fe43377f3674cb10232964d4fb812d47e6d8
+'SharpShell.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpReal 8b1b9491fba7f57d90750eefe4ba49bf6e676b63996b7ab2284ed51c8f5e2d85
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'SharpReal.to_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpReal.five_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpReal.five_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Resumed kernel verification of retained builds
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Extremal 22518e5d1a1c808103302a60d5cd423670ecacaa83c1ccfe65d5edd0248781fb olean bb4c913d957ca6885e6a8c04a4244cff0cb2b368a2ba93ecf34e5e5800c3a310
+Packing e18a13177bbf95362b22905e68754ee69c2e33e332b9c6a819a6ced06af1b41e olean 08d1bf37dccdf9f1e7c532bc1b51cc01dab4a7ebe61a47ed516f839c2bc07096
+Five ff7aa53e75743ddfbe27ba094b2d8722d6758bbbfd896291b2f7ac346716b4a2 olean 0fe3075254a7be142323468f710e4c6ed03a8031e96a1ada2f138df64ac93432
+Outer 956bcc628bbb914abafa7773cf42c5f9f301cb9c1975227006d51f5a5dfc741a olean a742b68e392cdd4a30b9aa1a135cafc283a2bee05034ceb3dc165e98f458c17c
+FiveTransfer a51ee4199c1c63132b0e4c53e4b55d1a800c717a5725e112571165b1e176b7ba olean 04f49d9848644faff212128c7d56ccb506c2120257d145c827e3cb5c12554ec7
+Inner 4bdd3574b332035fab871dfae30df2f6c0d3e7b0ee8253e352980d90d3455085 olean be2b16d50de769924463ec995272fd07a4054d23cd8b88da01425718044daa41
+Bound 5ad0293aeac7b17be365d2a798e8d99571057373ce5331fbd423fee0edbd58b6 olean 24d4bf1a670d5c7d56b84dde3ee4e3075c381aee825e9a1001b024f90e026f44
+FiveAsymptotic b386b6569001a5cef2087fc2bad81879224c3cbe676e5cf1a17d6f1c7514d625 olean 27bb6eef21069523d1cdb6d28f8aea36f4f8df741c66fa5fb86a291fdab8d98a
+FiveUniform ffa6a7627b3afc3236939ebebc59655ba38e00905f8578891c9228220cfb54f6 olean 230385bb572e81d6298fbc6a79e5ea2558425d0f56d558950cb7d62af9d7706e
+Spread 8729c49de908a22a8fd273dc3b5012d93a93bc681d65c786357f82ee9da025d9 olean d30d306a1c900100ee9dc9c7a1c517c5fc4e6b3e1de1fc14fc8adfe9460e48d9
+Fibre 7522b95fbaf9a18d3cae352d9d276628cc9ec2cffa35dde7fa9480f5c6b516ea olean 112a7e02761025476f2e7f210cb2dfee3a527a462196ecd9ca4579d0178351b3
+DigitsWide babda11582ace46bcb8b73b3df88e4338069292829466d0e976fcc52e213da9b olean 8ab3af7aedbca57236b3b15ad06ab19e1ba1c2345690d2a714983c3f67020325
+Concentrated 42bf02ed9f5b8bce2bdb43ab26879003d761f794f54838bda9a6fa130950ae33 olean c38606967e7d8a688c12ab8b12a4e8ee16c616bbbc1024a534a6f1a7cd75d030
+SharpShell 19195198619933a702e133a24bf8fe43377f3674cb10232964d4fb812d47e6d8 olean 7d0576e6c45b8f6faea58089dcaa06ab010220184452bc1a2ba610ec708b510d
+SharpReal 8b1b9491fba7f57d90750eefe4ba49bf6e676b63996b7ab2284ed51c8f5e2d85 olean 860f0c92594d3225682fe1dadcc29fe7556a35ab6a687c1e67af7d9e5196db86
+replaying Spread
+PASS Spread
+replaying Fibre
+PASS Fibre
+replaying DigitsWide
+PASS DigitsWide
+replaying Concentrated
+PASS Concentrated
+replaying SharpShell
+PASS SharpShell
+replaying SharpReal
+PASS SharpReal
+replaying Extremal
+PASS Extremal
+replaying Packing
+PASS Packing
+replaying Five
+PASS Five
+replaying Outer
+PASS Outer
+replaying FiveTransfer
+PASS FiveTransfer
+replaying Inner
+PASS Inner
+replaying Bound
+PASS Bound
+replaying FiveAsymptotic
+PASS FiveAsymptotic
+replaying FiveUniform
+PASS FiveUniform
+PASS 15 modules, 36 dependency reports

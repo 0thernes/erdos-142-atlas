@@ -1,0 +1,17 @@
+BLIND VERIFIED (zero shared code, zero math, zero float) in 22.83s
+  witness_sha256         = 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc
+  ordinary_nodes_checked = 67915 (ALL PASS)
+  mark_knots_checked     = 19 (ALL PASS)
+  floor(10^12 * G_hat(T))= 580518449349  (min knot ratio = 1.000000000601)
+  Fixed-rate conversion < 2.505332198192 < 2.505332199   |   Natural-log conversion < 2.085825874087 < 2.085825875
+
+=== RUNNING 8 BLIND ADVERSARIAL NEGATIVE CONTROLS (ALL MUST FAIL!) ===
+  [PASS REJECTED] BC1: inflated lam (+1e-9) -> ordinary fixed point failed at i=0
+  [PASS REJECTED] BC2: overly tight b0_sl (-2e-4) -> quad W' at 17786
+  [PASS REJECTED] BC3: overly small eps_pos (2e-5) -> eps_pos
+  [PASS REJECTED] BC4: overly small c_chi0_p (0.2164) -> c_chi0_p
+  [PASS REJECTED] BC5: overly large c_chi1_m (0.4060) -> c_chi1_m
+  [PASS REJECTED] BC6: illegal marked memory c0_m (-2/1000) -> marked memory legality
+  [PASS REJECTED] BC7: single-node w_ord tamper (+1e13 at i=25000) -> Lip <= 1.08
+  [PASS REJECTED] BC8: single-knot h_knots tamper (+step*1e11 at k=7) -> H bounds
+ALL 8/8 BLIND ADVERSARIAL NEGATIVE CONTROLS CLEANLY REJECTED!

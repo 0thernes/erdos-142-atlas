@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1346 |
+| `.lean` files indexed | 1377 |
 | Lake projects | 43 |
-| Files in no Lake project | 554 |
-| `theorem` + `lemma` declarations | 22902 |
+| Files in no Lake project | 585 |
+| `theorem` + `lemma` declarations | 23125 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
-| Files importing Mathlib | 195 |
+| Files importing Mathlib | 201 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 554 | 6883 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 585 | 7106 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1146,6 +1146,37 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/finite_windows/Finite.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
 | `lab/finite_windows/Run.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/five_blocks/Lower.lean` | _(none)_ | _(none)_ | 35 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Bound.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Concentrated.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/DigitsWide.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Extremal.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Fibre.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Five.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/FiveAsymptotic.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/FiveTransfer.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/FiveUniform.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Inner.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Outer.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Packing.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/SharpReal.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
+| `lab/five_fronts/concentration/SharpShell.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Spread.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `lab/five_fronts/digits/BalanceExact.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/Blocks.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/Cut.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/LinearGrid.lean` | _(none)_ | _(none)_ | 20 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/Realize.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/Rows.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/Seed.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/SharpBound.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/SingleWeight.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project |
+| `lab/five_fronts/digits/Transfer.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `lab/five_fronts/matching/Ceiling.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `lab/five_fronts/matching/Scalar.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
+| `lab/five_fronts/transfer/RowMemoryBehrend/Defs.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
+| `lab/five_fronts/transfer/RowMemoryBehrend/LatticeBridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project |
+| `lab/five_fronts/transfer/SignedHeight.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/five_fronts/transfer/Transfer.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/five_thirds/Envelope.lean` | _(none)_ | _(none)_ | 21 | 0 | no | not in any Lake project |
 | `lab/five_uniform/Asymptotic.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
 | `lab/five_uniform/FiveUniform.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
@@ -1589,7 +1620,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-554 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+585 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1813,6 +1844,37 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/finite_windows/Finite.lean` | 6 | 0 | no | grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
 | `lab/finite_windows/Run.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/five_blocks/Lower.lean` | 35 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Bound.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Concentrated.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/DigitsWide.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Extremal.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Fibre.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Five.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/FiveAsymptotic.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/FiveTransfer.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/FiveUniform.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Inner.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Outer.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Packing.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/SharpReal.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/SharpShell.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Spread.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/BalanceExact.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/Blocks.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/Cut.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/LinearGrid.lean` | 20 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/Realize.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/Rows.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/Seed.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/SharpBound.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/SingleWeight.lean` | 18 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/digits/Transfer.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/matching/Ceiling.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/five_fronts/matching/Scalar.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/five_fronts/transfer/RowMemoryBehrend/Defs.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/five_fronts/transfer/RowMemoryBehrend/LatticeBridge.lean` | 16 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/five_fronts/transfer/SignedHeight.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/transfer/Transfer.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
 | `lab/five_thirds/Envelope.lean` | 21 | 0 | no | _not referenced by a CI driver_ |
 | `lab/five_uniform/Asymptotic.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/five_uniform/FiveUniform.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
@@ -2161,6 +2223,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1346 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1377 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

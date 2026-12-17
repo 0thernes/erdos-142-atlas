@@ -1,0 +1,5 @@
+'Ceiling.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ceiling.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ceiling.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Ceiling
+PASS kernel replay
