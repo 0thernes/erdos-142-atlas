@@ -527,7 +527,7 @@ side by side instead of one being merged away.
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 | E35-CLOSED | error | Alexander S. Donahue / Antigravity lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: Corrects: E35 (B1)-(B4) / Frontier Point 27 unconditionally closed in zero-Mathlib Lean 4.35.0 (lean/Lasserre3CapSetClosureData.lean, lean/Lasserre3CapSetClosure.lean, lean/SliceRankTorusDecay.lean, lean/VerifyCapSetDeg6ClosureAxioms.lean; standalone 6-kernel repo 0thernes/erdos-142-capset-deg6-unconditional-closure): (B1) 7 Taylor-shifted (q = 9 + r) exact integer Cholesky+DD PSD certs prove single-predicate sandwich [1/6, 47/200 + 99/(200*3^(n-2))] for all n ≥ 4; (B2) capset_indicator_feasible_L3PlusF3 proves cap-set soundness; (B3) unconditional Lean Ellenberg-Gijswijt \|A\| ≤ 3*M(n) ≤ 3*2.755105^n with strict separation n=16,17 and n ≥ 19 (n=18 sharp); (B4) unconditional zero-Mathlib Pellegrino theorem alpha_3(F_3^3) = 9. |
 
-## finding - 893 rows, 405 marked open
+## finding - 901 rows, 407 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -1041,6 +1041,9 @@ side by side instead of one being merged away.
 | FG55 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test smaller dilations and sharpen the gain. |
 | FIVE17A | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Determine the best finite additive constant. |
 | FIVE17B | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Formalize concentration for the stronger polynomial prefactor. |
+| FIVE17C | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Determine the best one-count density with arbitrary alphabets. |
+| FIVE17D | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Determine the best eventual error for sufficiently large radices. |
+| FIVE17E | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Transfer concentration to the three-interval family. |
 | FPF1 | gap | Formal | fixed | proof-checked | FINDINGS.tsv | Determine whether fixed-level Lasserre L_r^+(Z_p) maintains an asymptotic density gap as p grows (Q7 SDP). |
 | FPF2 | gap | Weird | fixed | proof-checked | FINDINGS.tsv | Classify Avoider-Enforcer parity oscillation length for k=5 and test whether k-AP oscillation depth grows with k. |
 | FPF3 | gap | Unusual | fixed | proof-checked | FINDINGS.tsv | Investigate whether the 2-qubit Pauli extraspecial drop persists across higher extraspecial families 2_-^{1+2d} for d ≥ 3. |
@@ -1080,6 +1083,7 @@ side by side instead of one being merged away.
 | HB14F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Determine whether Degree-6 localizing L_3^{loc+}(H_3(F_3^n)) and L_3^{loc+}(H_3(N)) remain linear or collapse to sublinear density. |
 | HB14F3 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Determine whether full localizing linear blindness L_r^{loc+}(H_{r+1}(N)) = Omega(N) holds for every r ≥ 4. |
 | HB14F4 | gap | Relaxations | fixed | computer-assisted | FINDINGS.tsv | Investigate whether Order-3 Lasserre L_3(H_3(N)) recovers exact floor r_3(50) = 16 and identify the first Order-3 interval floor-failure threshold. |
+| HP17A | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Determine the second-order coefficient for each parity. |
 | M01 | gap | Weird | open | reported | FINDINGS.tsv | digital method |
 | M06 | gap | Unreasonable | open | derived | FINDINGS.tsv | compute |
 | M09 | gap | Opposite | open | derived | FINDINGS.tsv | Lasserre |
@@ -1176,6 +1180,7 @@ side by side instead of one being merged away.
 | P11F1 | gap | Everything | open | derived | FINDINGS.tsv | Check the counting argument formally and compare other constructions. |
 | P8R28 | gap | Unknown | fixed | proof-checked | FINDINGS.tsv | Test the local condition on actual extremizers. |
 | P9F2 | gap | Everything | open | paper-only | FINDINGS.tsv | Obtain independent review and formalize the full analytic proof. |
+| PC17C | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Find a new experiment or transfer that avoids this pair of constraints. |
 | PG142F2 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Formalize extraction of the longest run. |
 | PG142F3 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Derive the distance bounds in Lean from the missing point. |
 | PG142F5 | gap | Counting | accepted | proof-checked | FINDINGS.tsv | Test alternative equality characterizations. |
@@ -1188,6 +1193,7 @@ side by side instead of one being merged away.
 | R7F3 | gap | Everything | fixed | derived | FINDINGS.tsv | Decide whether either profile can occur. The exact area remains open. |
 | RC74F1 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Seek independent review and determine the least dimension giving a strict gain for individual inputs. |
 | RC74F2 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Determine when several missing fibres can be combined. |
+| ROW17C | gap | Anything | open | proof-checked | FINDINGS.tsv | Formalize the analytic profile and derive row data from the corrected signed-memory witness. |
 | RS12F1 | gap | Formalization | accepted | proof-checked | FINDINGS.tsv | Decide positivity for an actual repeated-squaring sequence. Sharpness for the actual maximum remains open. |
 | RV05 | gap | D-flow | open | computer-assisted | FINDINGS.tsv | NW11B1 resolves 52 at 14/65. Tighten the enclosure at 85. |
 | S05 | gap | Illogical | open | verified | FINDINGS.tsv | define class |
@@ -1211,6 +1217,8 @@ side by side instead of one being merged away.
 | SP43F1 | gap | Anything | open | paper-only | FINDINGS.tsv | Bound the capped count at every fixed D. Priority unverified. |
 | SP46F1 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Quantify the largest prefix lengths that admit uniform approximation. |
 | SP46F3 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Determine the supremal liminf over all infinite 3-AP-free sets. |
+| T55EX | gap | Anything | accepted | computer-assisted | FINDINGS.tsv | Test whether nine fibres of size 18 can occur. Some line must have union size at most 38. |
+| T76FIN | gap | Formal | open | computer-assisted | FINDINGS.tsv | Prove completeness of the finite cross and side tables inside Lean. |
 | TL26F1 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Optimize floor-dependent slopes alpha_d or piecewise-nonlinear boundary profiles to push r_inf above 0.559431. |
 | TL26F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Investigate whether localizing hypergraph barriers extend below k = 2t via higher-degree affine-completion SoS. |
 | TL26F3 | gap | Anything | fixed | proof-checked | FINDINGS.tsv | Ingest and replay ZeHua Lu's external Appendix C raw-row DP archive if published separately. |
@@ -4781,17 +4789,17 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 1018 |
 | close | 739 |
-| other | 407 |
+| other | 409 |
 | replay | 400 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
 | check | 206 |
 | address | 152 |
-| prove | 93 |
+| prove | 94 |
 | reduce | 74 |
 | merge | 73 |
-| determine | 53 |
+| determine | 56 |
 | locate | 46 |
 | decide | 39 |
 | extend | 36 |
@@ -4802,10 +4810,10 @@ Colliding identifiers: **118**.
 | retain | 19 |
 | use | 19 |
 | re-derive | 17 |
-| test | 15 |
+| test | 16 |
+| formalize | 14 |
 | state | 14 |
 | cite | 13 |
-| formalize | 13 |
 | run | 13 |
 | search | 12 |
 | start | 11 |
@@ -4848,5 +4856,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4532**.
+Total rows with a stated lean will: **4540**.
 

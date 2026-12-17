@@ -419,7 +419,9 @@ def finite_frontier_summary(facts: dict) -> str:
     evidence = "The archive contains no passing receipt for the 43-site assignment at N = 212."
     if model is not None and "R3_43_MODEL" in inventory:
         evidence = f"A complete 43-site assignment satisfies all {model['clauses']:,} clauses at N = 212."
-    return f"The register reports {claim}. {evidence} The 44-site threshold remains undecided."
+    return (f"The register reports {claim}. {evidence} "
+            "A 44-set would require 6 to 19 sites per residue class modulo three. "
+            "The 44-site threshold remains undecided.")
 
 
 def current_status_html() -> str:
