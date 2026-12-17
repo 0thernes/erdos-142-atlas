@@ -12,7 +12,7 @@
       "reason": "generated mirror of register rows that quote source text verbatim",
       "counts": {
         "ascii-Erdos": 7,
-        "ascii-operator": 204
+        "ascii-operator": 207
       }
     },
     "LEAN_WILLS.md": {
