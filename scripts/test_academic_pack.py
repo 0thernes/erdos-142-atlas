@@ -20,6 +20,36 @@ from verify_academic_pack import (
 )
 
 
+class CutoffComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        self.frontier = (self.root / "papers/suite/FRONTIER-ADDENDUM.md").read_text(encoding="utf-8")
+
+    def test_published_cutoffs_match_the_register_and_abstract(self):
+        from build_white_paper import cutoff_totals, read_registers
+
+        # The period-89 computation supplied the sixth new six-term entry in December.
+        _, bounds = read_registers(self.root)
+        row, = [b for b in bounds if b["id"] == "DF17B1"]
+        self.assertIn("beta_6(11)", row["object"])
+        self.assertTrue(row["bound"].startswith("58/89 exact."))
+        limits, count = cutoff_totals(self.frontier)
+        self.assertEqual((limits, count), ([84, 34, 24, 11], 118))
+        abstract = (self.root / "docs/research/ATLAS_ABSTRACT.md").read_text(encoding="utf-8")
+        self.assertIn("$D=" + ",".join(map(str, limits)) + "$", abstract)
+        self.assertIn(f"**{count} additional exact entries**", abstract)
+        self.assertIn(f"={count}$ additional exact", self.frontier)
+        self.assertIn(f"**{count} exact entries**", (self.root / "ATLAS.md").read_text(encoding="utf-8"))
+
+    def test_reject_stale_or_duplicate_frontier_rows(self):
+        from build_white_paper import cutoff_totals
+
+        row = "| 6 | 5 | 11 | 6 |"
+        for bad in ("| 6 | 4 | 11 | 7 |", "| 6 | 5 | 10 | 6 |", "", row + "\n" + row):
+            with self.subTest(replacement=bad), self.assertRaises(ValueError):
+                cutoff_totals(self.frontier.replace(row, bad, 1))
+
+
 class FormulaRenderingTests(unittest.TestCase):
     def test_refresh_preserves_locally_edited_reader_guide(self):
         from build_white_paper import publish

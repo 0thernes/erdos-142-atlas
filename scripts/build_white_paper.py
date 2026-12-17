@@ -643,6 +643,22 @@ def sha256(path: Path) -> str:
 
 
 
+def cutoff_totals(addendum: str) -> tuple[list[int], int]:
+    """Count (k, D) pairs from the consecutive ranges in the pinned frontier table."""
+    # Raff and Zeilberger, arXiv:0907.2831v2, p. 2. Row D=5, column k=6 gives 22/30.
+    printed = {3: 17, 4: 8, 5: 5, 6: 5}
+    last = {}
+    rows = re.findall(r"^\| ([3-6]) \| (\d+) \| (\d+) \| (\d+) \|", addendum, re.M)
+    for cells in rows:
+        k, previous, current, extra = map(int, cells)
+        if k in last or previous != printed[k] or current - previous != extra:
+            raise ValueError(f"Inconsistent frontier comparison for k={k}")
+        last[k] = current
+    if last.keys() != printed.keys():
+        raise ValueError("Incomplete frontier comparison for k=3 through 6")
+    return [last[k] for k in printed], sum(last.values()) - sum(printed.values())
+
+
 def generate(directory: Path, snapshot: PaperSnapshot) -> None:
     changed = snapshot.drift(ROOT)
     if changed:
@@ -655,6 +671,9 @@ def generate(directory: Path, snapshot: PaperSnapshot) -> None:
         for _, heading in appendices
     ]
     findings, bounds = read_registers(snapshot.root)
+    frontier = (snapshot.root / "papers/suite/FRONTIER-ADDENDUM.md").read_text(encoding="utf-8")
+    cutoffs, extra = cutoff_totals(frontier)
+    limits = ", ".join(map(str, cutoffs))
     text = build_text(snapshot, version, date, appendices, chapters, findings)
     rendered = md_to_html(text)
     def write(ext, content):
@@ -692,7 +711,8 @@ def generate(directory: Path, snapshot: PaperSnapshot) -> None:
     idx = ["# Erdős #142 white-paper pack", "",
            f"Version {version} · {date} · {len(findings)} findings and {len(bounds)} bounds.", "",
            f"Research input revision `{snapshot.commit}`.", "",
-           f"The prose combines the current atlas and {len(appendices)} source appendices. Historical records are retained verbatim in the data exports. Highlights include exact bounded-difference densities through **D = 84** (`118` additional entries beyond Raff–Zeilberger 2009), **dual zero-gap Q6 closures `lim UFull(N)/N = 6/13`** (`SA2ExactLimit.lean`, `SA2ExactSixThirteenths.lean`), exact all-$k$ `SA₁` and universal Rook-Placement SA limits (`RookFolnerSA.lean`), first pure-kernel `L₃⁺(ℤ₁₃) < L₂⁺(ℤ₁₃)` separation (`92×92` integer Cholesky in `Lasserre3CyclicSOS.lean`) and all-$N$ `L₂(H₃(N)) ≥ N^{{2/3}}/2` + cyclic `p = 5..37`/`p = 41` gap (`lab/neon_spectral_sos/`), complete **11/11 order-64 abelian optima in Lean** (`Order64AbelianComplete.lean` + 345/345 LRAT), **5-group Order-64 Commutator Rigidity Staircase** (`36,36,36,34,32` + `Q₈ × Q₈ = 28`, 112,319-step Binary-Totalizer LRAT in `Order64CommutatorStaircase.lean`), infinite non-abelian `D_{{2n}}/Q_{{4n}}/E_d^±` and order-16/32 atlases, sub-$N^{{4/5}}$ prime-base saturation `s₅(43^t) ≤ 20^t` + exact `s₄(1..46)` (`SaturationK4Exact.lean` + 30/30 CaDiCaL LRAT), general $k$-AP Erdős–Selfridge + `M_MF(5) = 28` + 5-kernel Avoider–Enforcer $k$-AP parity oscillations (`AvoiderEnforcerOscillation.lean`), and quadruple-verified `N = 104` Q9 log-concavity failure (`325` Lean files, `313` proved-tier, `126` default targets, `5,619` proved-tier theorems, `411 + 39` audited axioms). [Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/FRONTIER-ADDENDUM.md) · [Four-Pillar Gold Standard Preprint](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/four-pillar-frontier/four_pillar_frontier.pdf) · [Exact Q6 6/13 Lean](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/SA2ExactSixThirteenths.lean) · [D=69..84 Lean](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Cutoff69Plateau.lean)", "",
+           f"The prose combines the current atlas and {len(appendices)} source appendices. Historical records are retained verbatim in the data exports. The exact bounded-difference tables reach cutoffs **{limits}** for progression lengths 3, 4, 5 and 6, respectively. This gives **{extra} additional entries** beyond Raff and Zeilberger’s 2009 printed table. A [period-89 construction and a finite exclusion](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/dflow17/README.md) give density 58/89 for six terms at cutoff 11. The exclusion uses a computer search. Lean verifies the witness and the reduction to that search. The unrestricted asymptotic question remains open.", "",
+           "[Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/suite/FRONTIER-ADDENDUM.md) · [Four-Pillar Gold Standard Preprint](https://github.com/0thernes/erdos-142-atlas/blob/main/papers/four-pillar-frontier/four_pillar_frontier.pdf) · [Exact Q6 6/13 Lean](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/SA2ExactSixThirteenths.lean) · [D=69..84 Lean](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/Cutoff69Plateau.lean)", "",
            "Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/main/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv)", "",
            "| File | Bytes | SHA-256 (first 16) |", "|---|---:|---|"]
     for p in files:
