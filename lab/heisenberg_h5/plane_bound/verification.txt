@@ -1,0 +1,5 @@
+'PlaneCeiling.noTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+155 planes, 775 lines, 4650 plane-line incidences
+46500 point pairs and 67425 line pairs checked within planes
+Rejected duplicate-line substitution
+11-point witness [1, 2, 3, 6, 7, 8, 11, 12, 14, 18, 19] all 14 single-point extensions rejected

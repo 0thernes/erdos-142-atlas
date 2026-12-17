@@ -1,0 +1,124 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.09in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks,pdfauthor={Alexander Stephen Donahue},pdftitle={Plane bounds from four-point exclusions over F5}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\title[Plane bounds from line exclusions]{Plane bounds from four-point exclusions\\over the field of five elements}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Verification note prepared with assistance from OpenAI Codex.}
+\date{17 December 2026}
+\subjclass[2020]{Primary 51E21, 05B25; Secondary 68V15}
+\keywords{affine plane, multiple cap, incidence matrix, redundant constraint}
+\begin{document}
+\begin{abstract}
+If every affine line over the field of five elements contains at most
+three selected points, an affine plane contains at most eleven.
+We give a short incidence proof of this known bound, with a Lean 4
+proof of the abstract counting argument. The bound explains why a
+plane counter can be omitted in a Boolean encoding that retains every
+four-point exclusion on each line. A separate check verifies the
+incidence hypotheses in all 155 planes of the three-dimensional space.
+\end{abstract}
+\maketitle
+
+\section{Introduction and preliminaries}
+A multiple cap with parameter three meets each line in at most three
+points. We return to a standard planar bound in this subject
+\cite{EL,atlas}. Our purpose is to identify which hypotheses an
+encoding needs. We make no priority claim for the value eleven.
+In the affine plane $\F_5^2$, the six directions give thirty lines,
+each of size five. Every point is on six lines, two distinct points
+determine a unique line, and distinct lines meet in at most one point.
+
+\section{An incidence proof}
+\begin{theorem}\label{thm}
+A subset of $\F_5^2$ meeting every line in at most three points has
+size at most eleven.
+\end{theorem}
+\begin{proof}
+If the subset contains at least twelve points, choose twelve of them
+and call this set $S$. Write $C$ for its thirteen-point complement.
+For a line $\ell$ put $d_\ell=|\ell\cap S|$. Each $p\in S$ satisfies
+\[
+ \sum_{\ell\ni p} d_\ell = 6+11=17.
+\]
+Indeed, $p$ contributes six times and each other selected point once.
+A line with a single selected point would make this sum at most
+$1+5\cdot3=16$ at that point. Thus $d_\ell\in\{0,2,3\}$.
+
+Summing the degrees of the selected points and then the displayed
+identity over $S$ gives
+\[
+ \sum_{\ell}d_\ell=72,\qquad \sum_{\ell}d_\ell^2=204.
+\]
+Let $E$ be the family of lines disjoint from $S$. The polynomial
+$(d-2)(d-3)$ vanishes at two and three and equals six at zero. Hence
+\[
+ 6|E|=204-5\cdot72+6\cdot30=24.
+\]
+For $p\in C$, write $v_p$ for the number of lines of $E$ through $p$.
+All four lines lie in $C$. Counting ordered pairs of these lines yields
+\[
+ \sum_{p\in C} v_p=20,\qquad
+ \sum_{p\in C} v_p^2
+ =\sum_{\ell,m\in E}|\ell\cap m|\le 4\cdot5+4\cdot3=32.
+\]
+Since $(v-1)(v-2)\ge0$ for each integer $v$, we obtain
+$60\le 32+2\cdot13=58$, a contradiction.
+\end{proof}
+
+\section{Consequences for Boolean encodings}
+\begin{corollary}
+Assign a Boolean variable $x_p$ to each $p\in\F_5^3$.
+Include the clause $\bigvee_{p\in Q}\neg x_p$ for every four-element
+subset $Q$ of every affine line. Then for each affine plane $P$
+the inequality $\sum_{p\in P}x_p\le11$ holds. The implication survives
+arbitrary fixed variable assignments and exact clause simplification.
+\end{corollary}
+\begin{proof}
+Four selected points of any line would falsify their clause. Apply
+Theorem~\ref{thm} inside $P$. With variables fixed, a satisfying assignment
+to the simplified clauses extends by those values to one satisfying the
+original clauses. This proves the same inequality for the extension.
+\end{proof}
+Thus sound and complete plane counters with fresh auxiliary variables
+preserve the feasible point assignments. The counts of auxiliary
+extensions and the strength of unit propagation can change.
+Other constraints, such as a lower bound on a particular slice, require
+their own justification.
+
+\paragraph{Sharpness.}
+Index a point $(x,y,z)$ by $1+25x+5y+z$, using representatives
+$0,\ldots,4$. The indices
+$\{1,2,3,6,7,8,11,12,14,18,19\}$ in $x=0$ give an eleven-point example.
+The accompanying computation checks every line and rejects all fourteen
+single-point extensions within that plane.
+
+\section{Lean 4 verification and scope}
+The file \texttt{PlaneCeiling.lean} uses \texttt{Std} in Lean 4.35.0.
+The theorem \texttt{PlaneCeiling.noTwelve} takes lists for $S,C$ and
+the lines, together with an incidence function. Its hypotheses specify
+the sizes, incidence degrees, selected-point pair counts and upper
+bounds on line intersections in $C$. It derives the contradiction
+above, including the two moment calculations. The reported dependencies
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The separate script \texttt{plane\_check.py} constructs the coordinate
+geometry, checks all plane incidences and tests a duplicate-line error.
+The reduction to twelve points and the Boolean interpretation are
+written arguments. The Lean theorem does not parse a formula or decide
+a three-dimensional optimum. This result concerns a finite geometry.
+The asymptotic problem for integer intervals \cite{erdos} remains open.
+
+\begin{thebibliography}{9}
+\bibitem{EL} Y. Edel and I. Landjev, \emph{On multiple caps in finite
+projective spaces}, Des. Codes Cryptogr. \textbf{56} (2010), 163--175.
+\href{https://biblio.ugent.be/publication/939465}{Bibliographic record}.
+\bibitem{atlas} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/91af88b7e1074b83db12ff07df701ec752567bcc/lab/heisenberg_h5}{\emph{Finite affine caps and the modulus-five Heisenberg group}},
+Erd\H os 142 Atlas, revision \texttt{91af88b7}, 2026.
+\bibitem{erdos} T. F. Bloom, \href{https://www.erdosproblems.com/142}{\emph{Erd\H os Problem 142}}, Erd\H os Problems.
+\end{thebibliography}
+\end{document}

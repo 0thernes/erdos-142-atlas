@@ -7,6 +7,8 @@ $$\alpha_4(H_5) = m_3(\mathrm{AG}(3, 5)) = 42.$$
 
 In particular, **no $(43,3)$-cap or $(44,3)$-cap in $\mathrm{PG}(3, 5)$ admits an empty projective plane (0-plane)**, completing the affine maximum of the 5-element Heisenberg right-progression model independently of Edel–Landjev Theorem 8!
 
+[Why eleven points per plane suffice](plane_bound/README.md) · [Lean incidence proof](plane_bound/PlaneCeiling.lean) · [Two-page note](plane_bound/PlaneCeiling.pdf). The four-point line exclusions imply the planar upper bound, including after fixed-variable simplification. The three-dimensional search remains a separate step.
+
 ## Complete Self-Contained Proof Architecture
 
 1. **Odd-modulus bijection (`lean/HeisenbergH5.lean` — `proof-checked`):**
