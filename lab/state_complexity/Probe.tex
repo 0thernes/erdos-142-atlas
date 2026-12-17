@@ -1,0 +1,222 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How much history does progression avoidance require?},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\Log}{\log_2}
+\newcommand{\AP}{\mathrm{AP}}
+\title[State complexity of progression avoidance]{How much history does progression avoidance require?\\
+Sharp extension tests and a counting bound}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\subjclass[2020]{Primary 11B25, 68Q45. Secondary 05D10, 11B30}
+\keywords{arithmetic progressions, bounded differences, state complexity, enumeration}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+Consider a stream of bits in which the ones must avoid $k$-term
+arithmetic progressions of positive difference at most $D$.
+Let $M$ count the distinct continuation languages of valid prefixes, and
+let $I$ count valid windows of length $(k-1)D$.
+We prove $M\le I\le M^{k+1}$. A single prescribed extension for each bit
+reads the entire prefix up to a sharp length. Beyond this length we give
+a false positive for every admissible parameter pair.
+A separate characterization by minimal crossing obstructions yields a
+finite procedure for computing the exact quotient. Combined with the
+counting theorem of Morris, Ortega and Ru\'e, the required number of bits
+is $\Theta_k(r_k(D))$ for fixed $k$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Raff and Zeilberger \cite{RZ} studied finite analogues of progression
+avoidance. In the bounded-difference version, one can accept or reject the
+next bit by keeping a fixed window. Two windows may permit exactly the same
+future strings. How much memory can one save by identifying every such pair?
+This is the question behind the SP-13 automaton problem in the Erd\H{o}s
+142 Atlas \cite{Atlas}. We give a bound on the logarithmic scale that holds for
+every cutoff.
+
+\subsection*{Preliminaries}
+Let $k\ge3$, $D\ge1$, and $W=(k-1)D$ be integers. A word is valid if its
+occupied positions contain no $k$-term progression with integer difference
+$d$ in $[1,D]$. Write $I_k(N)$ for the number of subsets of an $N$-point
+interval avoiding all $k$-term progressions of positive difference.
+Write $r_k(N)$ for their maximum size. On $W$ consecutive sites a
+progression of difference $D$ already needs one more site. Thus the number
+of valid windows is precisely $I_k(W)$.
+
+Let $M_k(D)$ count the distinct languages of finite extensions of valid
+prefixes. A complete minimal deterministic automaton has one further
+rejecting state, by the Myhill--Nerode theorem \cite{Nerode}.
+We count only the accepting states. Set
+\[
+ m=1+\floor{\frac{(k-2)D}{k-1}},\qquad M=M_k(D).
+\]
+
+\begin{theorem}\label{thm:main}
+For every $k,D$ as above,
+\[
+ I_k(m)\le M\le I_k(W)\le I_k(m)^{\lceil W/m\rceil}
+ \le M^{k+1}.
+\]
+\end{theorem}
+
+Thus minimization may save many states, while the number of bits
+$\Log M$ is always at least $\Log I_k(W)/(k+1)$. The assertion concerns
+recognition of all valid inputs. It gives no lower bound on the size of a
+certificate that visits only selected prefixes.
+
+\section{Formal proof of the extension criterion}
+Number the old positions from $0$ to $w$ with $0\le w<D$.
+For $0\le i\le w$ define the future set
+\[
+ B_i=\{i+D,i+2D,\ldots,i+(k-1)D\}.
+\]
+The test appends an extension with ones precisely on $B_i$, ending at its
+last site. Its answer is positive when the resulting word is invalid.
+
+\begin{theorem}\label{thm:probe}
+The tests correctly recover every bit of every valid $S\subseteq[0,w]$
+if and only if
+\[
+                  w\le (k-2)(D-w).
+\]
+\end{theorem}
+\begin{proof}
+If $i\in S$, adjoining $B_i$ gives a forbidden progression.
+Suppose the displayed inequality holds and $x,x+d,\ldots,x+(k-1)d$
+is a forbidden progression in $S\cup B_i$. Its last term is new because
+$S$ is valid. If the penultimate term is also new then $d$ is a positive
+multiple of $D$, hence $d=D$. The last term is at most $i+(k-1)D$,
+so $x\le i$. The second term $x+D$ exceeds $w$ and is therefore at
+least $i+D$. This forces $x=i$.
+
+Otherwise $x+(k-2)d\le w$ while $x+(k-1)d\ge i+D$. Hence
+$d\ge D-w+i$ and
+\[
+ w\ge x+(k-2)d\ge x+(k-2)(D-w)+(k-2)i\ge w+x+(k-2)i.
+\]
+Thus $x=i=0$. In either case the tested site is occupied.
+
+Conversely let $w>(k-2)(D-w)$. Put $d=D-w$ and $c=w-(k-2)d>0$.
+The $k-1$ sites $c,c+d,\ldots,w$ form a valid set excluding zero.
+The first site of $B_0$ is $D=w+d$, which completes a forbidden
+progression. This proves sharpness for the specified tests.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:probe}, two different valid prefixes of length $m$
+can be distinguished by testing a differing bit. Every valid prefix
+can be replaced by its last $W$ bits, padding shorter prefixes on the left
+with zeros. Indeed a forbidden progression that uses a new site can reach
+at most $W$ sites back from that site. These facts give the first two
+inequalities.
+
+Split each length-$W$ word into $\lceil W/m\rceil$ consecutive pieces of
+length $m$, padding the last one on the right with zeros when needed.
+Each piece avoids progressions and their tuple recovers the original word.
+Finally $m>(k-2)D/(k-1)$ gives
+$W/m<(k-1)^2/(k-2)=k+1/(k-2)\le k+1$.
+\end{proof}
+
+\begin{corollary}\label{cor:bits}
+For fixed $k\ge3$, $\Log M_k(D)=\Theta_k(r_k(D))$.
+\end{corollary}
+\begin{proof}
+Every subset of an extremal set is valid. Also $D\le2m$, so by partition
+$r_k(D)\le2r_k(m)$. It follows that
+$\Log M\ge r_k(m)\ge r_k(D)/2$.
+For the upper bound we invoke \cite[Theorem 1.4]{MOR} in the form
+$\Log I_k(N)\le C_k r_k(N)$. Partitioning $W$ into $k-1$ intervals of
+length $D$ gives $\Log M\le C_k(k-1)r_k(D)$.
+\end{proof}
+The corollary uses a preprint as an external mathematical input.
+It supplies neither a leading constant nor the asymptotic formula for
+$r_k(N)$ requested in Erd\H{o}s problem 142.
+
+\section{Exact minimization and finite checks}
+Place the cut between sites $0$ and $1$ by translation. For a valid
+history $S$, consider every progression of difference at most $D$ that
+crosses the cut and whose old sites all belong to $S$. Retain the set of
+its new sites. Let $\mathcal A(S)$ consist of the inclusion-minimal
+distinct sets obtained this way.
+
+\begin{lemma}
+Two valid histories admit the same finite extensions if and only if their
+families $\mathcal A$ coincide. When they differ, a distinguishing
+extension needs at most $k-1$ ones, all among the next $W$ sites.
+\end{lemma}
+\begin{proof}
+A future word fails either internally or by containing a member of
+$\mathcal A(S)$. For unequal families, take an inclusion-minimal member
+$A$ of their symmetric difference. Suppose $A$ belongs to the first family.
+No member of the second family is contained in $A$. Equality is excluded,
+and a proper subset would be common by minimality and hence contradict
+the antichain property of the first family. The future word supported
+on $A$ is internally valid because $|A|\le k-1$. It distinguishes the
+histories. A crossing progression ends at most $W$ sites beyond the cut.
+\end{proof}
+
+The companion program \texttt{check.py} independently refines the transition
+partition of valid windows until stable and compares it with the partition
+defined by $\mathcal A$. It checks both directions of equality for
+$3\le k\le9$, $(k-1)D\le16$. Selected rows follow. The column $L$
+counts masks retaining the union of all old portions of eligible crossing
+progressions before minimization. The rejecting sink is excluded.
+\[
+\begin{array}{rr|r|r|r|r}
+ k&D&I_k(m)&M&L&I_k(W)\\ \hline
+ 3&2&4&6&7&13\\
+ 3&8&23&642&1196&4151\\
+ 4&5&15&762&1127&12903\\
+ 5&4&16&572&821&45132\\
+ 6&3&8&251&302&28821\\
+ 9&2&4&57&61&64960
+\end{array}
+\]
+At $k=3,D=2$ the histories $\{-1,0\}$ and $\{-3,-1,0\}$ both forbid
+site $1$. The older bit is retained by the second mask because of
+$(-3,-1,1)$, but it changes no extension. This illustrates why sound
+pruning can still leave equivalent states.
+
+\section{Lean 4 verification architecture}
+The standalone file \texttt{Probe.lean} imports \texttt{Std} under Lean
+4.35.0. It represents a history by its predicate on natural positions and
+sets $n=k-2$. The predicate \texttt{Bad} quantifies an actual first term
+and positive step. The theorem \texttt{sharp} proves the equivalence of
+Theorem~\ref{thm:probe}, including explicit false positives in
+\texttt{obstruction}. Theorems \texttt{distinguish}, \texttt{suffix},
+\texttt{edge\_spec} and \texttt{recover} prove the underlying separation,
+memory and tuple recovery statements. Theorem \texttt{separate} reduces
+any one-sided distinction to a crossing tail. The predicate for equivalent
+histories quantifies even infinite future sets. Any failure is witnessed
+by a finite progression, so this tests the same equivalence as finite
+words. The conversion to cardinalities, the antichain argument and the
+external counting corollary are given in prose. The numerical table is a
+separate computation.
+
+\subsection*{Disclosure}
+AI assistance was used for the arguments, implementation and exposition.
+This work is a research note. External review and priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{Atlas} A. S. Donahue,
+\emph{Erd\H{o}s 142 Atlas}, research notes, SP-13,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/250907b64780d6dceaee4e4ff238b8126fae35b9}{revision 250907b6}.
+\bibitem{MOR} P. Morris, M. Ortega and J. Ru\'e,
+\emph{Counting subsets of integers free of arithmetic configurations},
+preprint (2026), \href{https://arxiv.org/abs/2607.17746v1}{arXiv:2607.17746v1}.
+\bibitem{Nerode} A. Nerode, Linear automaton transformations,
+\emph{Proc. Amer. Math. Soc.} \textbf{9} (1958), 541--544.
+\bibitem{RZ} P. Raff and D. Zeilberger,
+\emph{Finite analogs of Szemer\'edi's theorem},
+\href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831} (2009).
+\end{thebibliography}
+\end{document}

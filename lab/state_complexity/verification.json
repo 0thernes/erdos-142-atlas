@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-17T17:43:29.494667+00:00",
+  "source_sha256": "f47675796457314cb53471a1c9df302f0bbd23004662d5b8dce1a78973bfc890",
+  "targets": [
+    "Probe.sharp",
+    "Probe.distinguish",
+    "Probe.suffix",
+    "Probe.recover",
+    "Probe.separate"
+  ],
+  "checks": [
+    {
+      "tool": "lean",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+      "exit": 0,
+      "text": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "negative": false
+    },
+    {
+      "tool": "lean",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+      "exit": 0,
+      "text": "'Probe.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.suffix' depends on axioms: [propext, Quot.sound]\n'Probe.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Probe.separate' depends on axioms: [propext, Quot.sound]",
+      "negative": false
+    },
+    {
+      "tool": "leanchecker",
+      "sha256": "9ef6baeb28d5e28897d5ed6dddd60ff81e511d97374013ece435dff38e9e0137",
+      "exit": 0,
+      "text": "",
+      "negative": false
+    },
+    {
+      "tool": "leanchecker-paranoid",
+      "sha256": "3430a114fcb94d1697555bed88f252a1479d936aff26f36fd2dd1f098144ec9c",
+      "exit": 0,
+      "text": "",
+      "negative": false
+    },
+    {
+      "tool": "leanexport",
+      "sha256": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3",
+      "exit": 0,
+      "text": "",
+      "negative": false
+    },
+    {
+      "tool": "con-leche",
+      "sha256": "4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0",
+      "exit": 0,
+      "text": "con-leche: accepted 1489 declarations (--verified)",
+      "negative": false
+    },
+    {
+      "tool": "con-ron",
+      "sha256": "4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40",
+      "exit": 0,
+      "text": "con-ron: accepted 1489 declarations (--verified)",
+      "negative": false
+    },
+    {
+      "tool": "nanoda_bin",
+      "sha256": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8",
+      "exit": 0,
+      "text": "Checked 1653 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "negative": false
+    },
+    {
+      "tool": "lean",
+      "sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+      "exit": 1,
+      "text": "Narrow.lean:132:22: error: Application type mismatch: The argument\n  reads_of_le hn hw\nhas type\n  w \u2264 n * (D - w) \u2192 Reads n D w\nbut is expected to have type\n  w < n * (D - w) \u2192 Reads n D w\nin the application\n  { mp := fun e => ?m.21, mpr := reads_of_le hn hw }\nNarrow.lean:135:42: error: Application type mismatch: The argument\n  wide\nhas type\n  w.succ > n * (D - w)\nbut is expected to have type\n  ?m.32 * (D - w) < w\nin the application\n  obstruction hw wide",
+      "negative": true
+    }
+  ],
+  "export_sha256": "427855bc59b369c0d30c971dc31de072abea2696cee26a08fd70df65e5719af1",
+  "export_bytes": 5613526
+}

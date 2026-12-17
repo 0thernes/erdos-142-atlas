@@ -2,6 +2,8 @@
 
 **Atlas v0.27.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**SP-13(c) · gap · December 17, 2026.** [State complexity of bounded-difference progression avoidance](lab/state_complexity/README.md). For valid binary windows of length $W=(k-1)D$, let $I$ count windows and $M$ count distinct continuation languages. **Derived** $M\le I\le M^{k+1}$ for $k\ge3$ and $D\ge1$. **Proof-checked** [sharp extension test and recovery maps](lab/state_complexity/Probe.lean). **Computer-assisted** [26 finite comparisons](lab/state_complexity/finite.json). [Note](lab/state_complexity/Probe.pdf) and [scope](lab/state_complexity/README.md) distinguish recognition of all inputs from certificate search.
+
 **Uniform interval doubling · 17 December 2026.** The [separated prime blocks study](lab/prime_block_doubling/README.md) proves the golden-ratio lower bound for $k\ge6$ and stronger bounds from seven onward. Its $O(k^{-2})$ comparison with the doubling ceiling uses [Helfgott’s theorem](https://arxiv.org/abs/1312.7748) outside Lean. [Paper](lab/prime_block_doubling/PrimeBlocks.pdf) · [Replay](lab/prime_block_doubling/check_prime_blocks.py)
 
 The [v0.27.1 release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.27.1) packages the [v0.27.0 source edition](https://github.com/0thernes/erdos-142-atlas/blob/v0.27.1/VERSION). For later changes, cite the commit used.
