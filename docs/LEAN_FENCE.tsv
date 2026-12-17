@@ -999,6 +999,7 @@ lab/lasserre_fourier/Crossing.lean	-	-	no	3	0	0	no	no
 lab/lasserre_fourier/Frequency.lean	-	-	yes	12	0	0	no	no
 lab/lasserre_fourier/Overlap.lean	-	-	yes	3	0	0	no	no
 lab/lasserre_fourier/SliceParseval.lean	-	-	yes	4	0	0	no	no
+lab/limsup/Limsup.lean	-	-	yes	18	0	0	no	no
 lab/local_curvature/BlockRigidity.lean	-	-	no	2	0	0	no	no
 lab/local_curvature/Census.lean	-	-	no	4	0	0	no	no
 lab/local_curvature/Covariance.lean	-	-	yes	5	0	0	no	no
@@ -1221,6 +1222,8 @@ lab/triangle_criterion/Count.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Nine.lean	-	-	no	8	0	0	no	no
 lab/triangle_criterion/Rectangle.lean	-	-	no	5	0	0	no	no
 lab/triangle_criterion/Triangle.lean	-	-	no	32	0	0	no	no
+lab/two_fibres/MatchingPair.lean	-	-	no	5	0	0	no	no
+lab/two_fibres/TwoFibres.lean	-	-	no	4	0	0	no	no
 lab/two_sided_tower/Comparison.lean	-	-	yes	2	0	0	no	no
 lab/two_sided_tower/NormGrowth.lean	-	-	yes	5	0	0	no	no
 lab/two_state_audit/TwoState.lean	-	-	yes	4	0	0	no	no

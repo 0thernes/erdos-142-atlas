@@ -1,0 +1,188 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,xcolor}
+\definecolor{ink}{RGB}{21,49,77}
+\definecolor{teal}{RGB}{0,94,96}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={From integer prefix tests to real extremal densities},
+pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\test}{\mathcal A_D(t,r)}
+\newcommand{\mass}{M_n(B)}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\textsc{\color{teal}Additive combinatorics \quad / \quad Formalization note \quad / \quad 17 December 2026}}\par
+\vspace{.8em}
+{\LARGE\bfseries\color{ink}From integer prefix tests to real extremal densities}\par
+\vspace{.7em}
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\end{center}
+\begin{abstract}
+We formalize the relation between finite prefix counts and the limiting
+density of sets avoiding arithmetic progressions of bounded step.
+A window inequality proves convergence and gives a witness of prescribed
+length for one direction of the integer criterion. At a critical window,
+we deduce constancy through twice the cutoff, strict spacing between
+distinct exact cutoffs, and an explicit gap whenever equality fails.
+We give a Lean 4 proof using the real limsup in Mathlib.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D05, 68V15.
+\quad\textbf{Keywords.} Progressions, density, formal proofs.
+
+\section{Introduction and preliminaries}
+Fix $k\ge3$ and a cutoff $D\ge1$. A binary word on $\N=\{0,1,\ldots\}$
+is admissible at $D$ if its support contains no $k$-term arithmetic
+progression with step $d$ in $1\le d\le D$.
+For a finite word the condition is imposed only on progressions wholly
+in its domain. Put $\mass=\sum_{i<n}B(i)$ and let $a_D(n)$ be the
+maximum number of ones in a length-$n$ admissible word. Write
+\[
+ x_D(n)=a_D(n)/n\quad(n>0),\qquad
+ \beta_D=\limsup_{n\to\infty}x_D(n).
+\]
+Our aim is to connect this real number to the integer predicate
+\code{Approaches} in the earlier prefix theorem~\cite{finite}.
+This addresses the formalization question in~\cite{issue}. The maximizing
+word can change at every length.
+
+\begin{lemma}\label{l:window}
+For $t,n\ge1$ we have
+$t a_D(n)\le n a_D(t)+t^2$.
+Consequently $x_D(t)\ge\beta_D$ for all $t\ge1$, and
+$x_D(n)\to\beta_D$.
+\end{lemma}
+\begin{proof}
+Extend a maximizing length-$n$ word by zeros. This preserves admissibility
+since any progression crossing the boundary encounters a zero. Conversely
+every admissible infinite word restricts to an admissible prefix, so the
+finite maximum equals the maximum over such prefixes.
+
+Sum the counts of the $n$ windows of length $t$ starting at
+$0,\ldots,n-1$. Each count is at most $a_D(t)$. At offset $j<t$
+the sum of the $n$ letters is at least $a_D(n)-j$, so the loss over
+all offsets is at most $t^2$. This proves the inequality. Thus
+$x_D(n)\le x_D(t)+t/n$. Taking the limsup at fixed $t$ gives the lower
+bound on $x_D(t)$. Every term dominates the limsup, so the limit exists.
+\end{proof}
+
+\newpage
+\section{Quantifiers in the integer test}
+For integers $t\ge1$ and $r\ge0$, write $\test$ for the assertion
+\begin{equation}\label{eq:test}
+ \forall H,K\ge1\ \ \exists B,n\qquad Hnr+K<Ht\mass+n,
+\end{equation}
+where $H,K,n$ are integers, $n\ge0$, and $B$ is an admissible infinite
+binary word at $D$. A witness necessarily has $n>0$.
+
+\begin{theorem}\label{thm:iff}
+We have $\test$ if and only if $r/t\le\beta_D$.
+In the direction from the density inequality to the integer test one
+may always take $n=K+1$.
+\end{theorem}
+\begin{proof}
+If $r/t\le\beta_D$, put $n=K+1$. By Lemma~\ref{l:window},
+$t a_D(n)\ge rn$. Extend a maximizing word by zeros. Multiplying by
+$H$ and using $K<n$ gives~\eqref{eq:test}.
+
+Conversely, suppose $\beta_D<c<r/t$. There is an integer $N\ge1$
+such that $x_D(n)<c$ for $n\ge N$. Choose a positive integer
+$H>1/(r-ct)$ and take $K=HtN+N+1$. For $n\le N$ the right side
+of~\eqref{eq:test} is at most $HtN+N<K$. For $n>N$ we have
+\[
+       Ht\mass+n < (Htc+1)n < Hrn.
+\]
+Neither range permits a witness, contradicting $\test$.
+\end{proof}
+
+Write $r_k(t)$ for the unrestricted progression-free maximum in $t$
+sites. If $1\le t\le 2D+1$, every progression fitting in that window
+has step at most $D$ since $k-1\ge2$. Hence $a_D(t)=r_k(t)$.
+For any integer $r\ge r_k(t)$, Lemma~\ref{l:window} gives
+$t a_D(n)\le nr+t^2$ and $\beta_D\le r/t$. Theorem~\ref{thm:iff}
+therefore yields the exact equivalence
+\[
+       \boxed{\quad\test\ \Longleftrightarrow\
+          \limsup_{n\to\infty}\frac{a_D(n)}n=\frac rt.\quad}
+\]
+The upper bound matters. With $r=0$, for example, the inequality
+$r/t\le\beta_D$ always holds. The set of multiples of $D+1$ gives
+$\beta_D\ge1/(D+1)>0$, so equality fails.
+
+\section{Exact cutoffs}
+Take $t=2D+1$ and $r\ge r_k(t)$. Let
+\[
+ q=\lfloor k/2\rfloor,\qquad L=qt+1,\qquad C=Lt^2+L^2r.
+\]
+The prefix theorem~\cite{finite} states that
+$Lnr+C<Lt\mass+n$ for some admissible word yields a $t$-periodic
+word of mass $r$ per period admissible through $2D$. The integer
+test supplies that hypothesis by taking $H=L$ and $K=C+1$.
+
+\newpage
+\begin{corollary}\label{cor:plateau}
+If $\beta_D=r/t$, then $\beta_E=\beta_D$ for every $D\le E\le 2D$.
+If $D<E$ both attain their own bounds at lengths $2D+1$ and $2E+1$,
+respectively, then $2D<E$.
+\end{corollary}
+\begin{proof}
+Apply the exact equivalence and the prefix theorem. The resulting
+periodic witness gives $\beta_E\ge r/t$ by taking multiples of its period.
+Inclusion of the admissible families gives the reverse inequality.
+For two equalities, the prefix theorem supplies two exact periodic
+witnesses, so the periodic spacing theorem~\cite{fibre} gives $2D<E$.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+If $\beta_D<r/t$, then $r/t-\beta_D\ge 1/(Lt)$.
+\end{corollary}
+\begin{proof}
+Suppose $\delta=1-L(r-t\beta_D)>0$. Choose a positive integer
+$n>C/\delta$ and an admissible $B$ with $\mass=a_D(n)$.
+Lemma~\ref{l:window} gives
+\[
+      Lt\mass+n-Lnr\ \ge\ n\bigl(1-L(r-t\beta_D)\bigr)> C.
+\]
+The prefix theorem now supplies a periodic witness of density $r/t$
+at cutoff $D$, contradicting the hypothesis.
+\end{proof}
+
+\section{Lean verification architecture}
+The file \code{Limsup.lean} imports the integer prefix development and
+Mathlib on Lean 4.35.0. In the namespace \code{PeriodTransfer},
+\code{maxCount\_spec} identifies the actual finite maximum and
+\code{boundary\_error} bounds the discarded letters.
+The real sequence is defined for every natural index by total division.
+All arguments involving a positive denominator explicitly require
+positive length or work eventually at infinity. The value at zero has
+no effect on the limit.
+
+\code{beta\_le\_density} and \code{density\_tendsto} prove the two
+limit statements. Theorems \code{approaches\_iff\_le\_beta} and
+\code{approaches\_iff\_limsup} distinguish the two versions of the test.
+The final results are \code{limsup\_plateau}, \code{limsup\_spacing} and
+\code{deficit\_gap}. The latter formalizes the gap observed
+in~\cite{finite}. The unrestricted asymptotic formula in
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}
+remains open.
+
+\smallskip
+\noindent{\small\textbf{Provenance.} OpenAI Codex agents developed and checked
+the arguments, wrote the Lean proofs and drafted this note.
+Independent review and priority assessment remain pending.}
+
+\begin{thebibliography}{9}\small
+\bibitem{finite} A.~S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/bc76dd2e50fdd17a60b79f9a875c94456c3e7d50/lab/finite_windows}{\emph{Periodic witnesses from finite window counts}} (2026).
+\bibitem{fibre} A.~S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/bc76dd2e50fdd17a60b79f9a875c94456c3e7d50/lab/fibre_growth}{\emph{Missing fibres in products of reducible sets}}, \S4 (2026).
+\bibitem{issue} A.~S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/issues/8}{\emph{Connect finite-prefix attainment to the real limsup in Lean}}, Frontier Dossier, issue 8 (2026).
+\end{thebibliography}
+\end{document}

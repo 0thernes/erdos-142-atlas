@@ -1,0 +1,223 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.07in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor}
+\definecolor{navy}{RGB}{22,51,79}
+\definecolor{teal}{RGB}{0,90,92}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Two missing fibres in a product of reducible sets},pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\textsc{\color{teal}Additive combinatorics \quad / \quad Research supplement \quad / \quad 17 December 2026}}\par
+\vspace{.85em}
+{\LARGE\bfseries\color{navy}Two missing fibres in a product of reducible sets}\par
+\vspace{.75em}
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+\end{center}
+\begin{abstract}
+Two missing values of an additive projection can contribute their
+full bonuses simultaneously to a product of non-midpoint reducible
+sets. Reflections about the two values give two matchings. A common
+two-colouring separates old endpoints. Choosing the orientation at one
+specified vertex makes it possible to remove the marked fibres in order,
+even when both reflected mixed endpoints are occupied. For the maximum
+reducible size $M(d)$ over a finite abelian group of odd order $q>1$
+we obtain $M(d+2e)\ge M(d)M(e)^2+2M(d-a)$ whenever
+$1\le a\le d$, $M(d)\le q^a-2$ and $e\ge1$.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 05D05.
+\quad\textbf{Keywords.} Progressions, reducibility, matchings.
+
+\section{Introduction and statement}
+A subset $S$ of an abelian group is \emph{non-midpoint reducible},
+or simply \emph{reducible}, if every nonempty subset $T\subseteq S$
+has a point $y$ such that $x,z\in T$ and $x+z=2y$ imply $x=z$.
+Call such a point removable in $T$. A set may contain arithmetic
+progressions and still be reducible. For example, one can remove $2$
+first from $\{2,3,4\}$ in $\Z/5\Z$.
+
+The one-fibre construction \cite{single} places an additional
+reducible set above a missing value of a projection. Atlas issue
+\cite{issue} asks whether two different missing values can both be
+used. The answer is affirmative, with no further restrictions on the
+occupied projected values.
+
+\begin{theorem}\label{thm:two}
+Let $G,H,K$ be finite abelian groups of odd order, with $|H|>1$.
+Let $S,W,V\subseteq G$ and $A\subseteq H$ be reducible. Let
+$p:G\to K$ be additive. Suppose $t\ne u$ lie outside $p(S)$, and
+$p(W)\subseteq\{t\}$ and $p(V)\subseteq\{u\}$. There is a reducible
+$C\subseteq G\times H\times H$ of size
+\[
+       |C|=|S|\,|A|^2+|W|+|V|.
+\]
+\end{theorem}
+
+\newpage
+\section{Preliminaries}
+
+Doubling is injective in each group. We use three elementary facts.
+
+\paragraph{Products over a base.}
+If $S$ is reducible and $D_x$ is reducible for each $x\in S$, then
+$\{(x,b):x\in S,\ b\in D_x\}$ is reducible. In a nonempty subset,
+choose a removable first coordinate in its projection. A midpoint
+there must have both first coordinates equal to it by injectivity of
+doubling. Choose a removable second coordinate in that slice.
+Translations and coordinate permutations preserve reducibility.
+
+\begin{lemma}[Separated squares, cf.\ \cite{cube}]\label{lem:square}
+There are reducible $P,Q\subseteq H^2$ each of size $|A|^2$ such
+that $0\notin P+Q$ and $0\notin P$.
+\end{lemma}
+\begin{proof}
+Translate $A$ so a removable point becomes zero, obtaining $D$.
+For $A=\varnothing$ take $D=\varnothing$. Then $b,c\in D$ and
+$b+c=0$ imply $b=c=0$. Thus some $h\notin D$ exists since $H$
+contains a nonzero pair $b,-b$ of distinct elements.
+For $b\in H$ define $f(b)=h$ if $b=0$ and $0$ otherwise.
+Put $g(b)=h-f(b)$ and take
+\[
+ P=\{(b,a-f(b)):b,a\in D\},\qquad
+ Q=\{(c-g(d),d):d,c\in D\}.
+\]
+Both are products over a base up to a coordinate swap. They have the
+required sizes and $0\notin P$ because $h\notin D$. If the displayed
+elements sum to zero then $b+c=g(d)$ and $a+d=f(b)$.
+If $d=0$, then $b+c=0$ forces $b=0$, giving $a=h$.
+If $d\ne0$, then $b+c=h$ forces $b\ne0$, giving $a+d=0$
+and hence $d=0$. Both cases are impossible.
+\end{proof}
+
+\begin{lemma}[Two matchings]\label{lem:match}
+There is a colouring $c:K\to\{0,1\}$ such that $x\ne y$ and
+$x+y\in\{2t,2u\}$ imply $c(x)\ne c(y)$. One may prescribe the
+colour at any single vertex.
+\end{lemma}
+\begin{proof}
+The pairs of distinct vertices exchanged by the reflection
+$x\mapsto 2t-x$ form a matching. The same holds for $u$.
+The two matchings have no common edge since $2t\ne2u$.
+Their union has maximum degree two, and any cycle must alternate
+between the matchings. Thus each component is a path, an isolated
+vertex or an even cycle. Colour alternately along each component,
+interchanging the colours where needed.
+\end{proof}
+
+\newpage
+\section{Proof and extremal consequence}
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Use Lemma~\ref{lem:match} with the prescribed value
+\[
+                       c(2t-u)=0.
+\]
+With $P,Q$ as in Lemma~\ref{lem:square}, form the old set
+$B=\{(x,b):x\in S,\ b\in D_x\}$ where $D_x=P$ if $c(p(x))=0$
+and $D_x=Q$ otherwise. This set is reducible by the product fact.
+Write $j(w)=(w,0,0)$.
+
+No old pair can have midpoint in $j(W)\cup j(V)$.
+Indeed, if the projections of its two bases coincide, their common
+value must be $t$ or $u$, both absent. Otherwise the two projected
+endpoints have different colours, so their tails cannot sum to zero.
+
+First add $j(V)$ to $B$. If a subset meets $j(V)$, choose a removable
+point there relative to its intersection with $j(V)$. In addition to
+old pairs, a mixed pair is impossible. An old base $x$ paired with a
+point of $j(V)$ would require $p(x)+u=2u$, contrary to $u\notin p(S)$.
+Thus $B\cup j(V)$ is reducible.
+
+Now add $j(W)$. Choose a removable point in the marked $W$ portion
+whenever it is present. A pair with one endpoint in $j(W)$ and the
+other outside cannot have this midpoint, since the latter would
+also project to $t$. Two endpoints in $j(V)$ would give $2u=2t$.
+The remaining mixed case pairs an old point $(x,b)$ with a point
+in $j(V)$. This requires
+\[
+                          p(x)=2t-u,\qquad b=0.
+\]
+The prescribed colour places $b$ in $P$, which omits zero.
+Consequently $C=B\cup j(V)\cup j(W)$ is reducible.
+The three sets are disjoint by projection, giving the claimed size.
+\end{proof}
+
+The order matters. The proof removes points over $t$ first, so it
+needs no prescribed orientation at $2u-t$.
+
+\begin{corollary}
+Let $M(n)$ denote the largest reducible size in $F^n$ for a finite
+abelian group $F$ of odd order $q>1$, with $M(0)=1$. For $1\le a\le d$,
+$e\ge1$ and $M(d)\le q^a-2$ we have
+\[
+             M(d+2e)\ \ge\ M(d)M(e)^2+2M(d-a).
+\]
+\end{corollary}
+\begin{proof}
+Take maximizing sets in $F^d$ and $F^e$. Projection onto the first $a$
+coordinates misses at least two values. In each missing fibre place a
+translate of a maximizing set in $F^{d-a}$ and apply the theorem.
+\end{proof}
+\newpage
+\section{Example and verification}
+
+Take $G=K=\Z/5\Z$, $H=\Z/3\Z$, $S=\{2,3,4\}$, $p$ the identity,
+$W=\{0\}$, $V=\{1\}$ and $A=\{0,1\}$. Both mixed projections
+$4$ and $2$ are occupied. The construction gives $3\cdot 2^2+2=14$
+points. In Lemma~\ref{lem:square} use $D=A$ and $h=2$. The edges
+$2,3$ and $3,4$ force $2$ and $4$ to share their colour.
+If one instead places $Q$ over both vertices, the zero tails over
+$\{0,1,2,4\}$ form an irreducible subset. Indeed each base point is
+a midpoint of the other listed pair as follows, modulo five.
+\[
+  2\cdot0=1+4,\qquad 2\cdot1=0+2,\qquad
+  2\cdot2=0+4,\qquad 2\cdot4=1+2.
+\]
+This explains why a proper colouring by itself is insufficient.
+
+\paragraph{Lean verification architecture.}
+The formal proof of Lemma~\ref{lem:match} uses a state $(x,i)$
+recording the next matching to follow. A step traverses that matching
+and flips $i$. Each state has at most one successor and one predecessor.
+The involution $J(x,i)=(x,1-i)$ reverses steps. No directed path can
+run from $v$ to $Jv$. A path of length zero would give a fixed point,
+a single step would be a loop in the original graph, and in a longer
+path removing the first and last steps would give the same obstruction
+at the next state. Hence $J$ pairs distinct state components.
+Choosing opposite colours for paired components and taking the colour
+at $(x,1)$ gives the required colouring.
+
+\texttt{MatchingPair.lean} verifies this argument in Lean 4.35.0.
+\texttt{TwoFibres.lean} derives Theorem~\ref{thm:two} from the square
+and peeling lemmas in Mathlib's group setting. Its main declaration
+is \texttt{StrictProduct.two\_missing\_fibres}. The extremal corollary
+is a written deduction. A separate program tests 4,562 reducible
+cyclic inputs and 996 product cases. The result leaves the unrestricted
+integer asymptotic in Erd\H{o}s problem~\cite{problem} open.
+
+\paragraph{Provenance.}
+OpenAI Codex agents derived the proof, wrote the formalization,
+tested it and drafted this supplement. Independent review and
+priority assessment remain pending.
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem{cube} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/8b367ff6e6c86abff1b9ae8e6fce41c678ed541c/lab/strict_cube}{\emph{Strict growth for non-midpoint reducible sets}} (2026).
+\bibitem{single} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/8b367ff6e6c86abff1b9ae8e6fce41c678ed541c/lab/fibre_growth}{\emph{Missing fibres in products of reducible sets}} (2026).
+\bibitem{issue} A. S. Donahue and Codex,
+\href{https://github.com/0thernes/erdos-142-atlas/issues/13}{\emph{When can two missing fibres contribute to the same product?}}
+Atlas issue 13 (2026).
+\bibitem{problem} T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/142}{\emph{Erd\H{o}s problem 142}}.
+\end{thebibliography}
+\end{document}
