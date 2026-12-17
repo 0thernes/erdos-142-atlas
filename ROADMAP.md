@@ -14,7 +14,7 @@
 
 ## Next
 
-- [x] Extend β_3(D) to D=14..20 (P1). Now exact through **`D=84`** (`14/65`, `14/69`, `1/5`; `Cutoff69Plateau.lean`), plus `β_4(1..34)`, `β_5(1..24)` (`[5/9,3/5]` at `25..26`), and `β_6(1..10)` (`118` additional exact entries beyond Raff–Zeilberger 2009).
+- [x] Extend β_3(D) to D=14..20 (P1). Now exact through **`D=84`** (`14/65`, `14/69`, `1/5`; `Cutoff69Plateau.lean`), plus `β_4(1..34)`, `β_5(1..24)` (`[5/9,11/19]` at `25..26`), and [`β_6(1..11)`](lab/dflow17/README.md) (`118` additional exact entries beyond Raff–Zeilberger 2009).
 - [ ] Test slow variation β(2D)/β(D) (P2). Ratios are tabulated in `lab/out/results.json` (`slow_variation`) and `seats/astra-cutoff-doubling.md`; no theorem.
 - [ ] Audit Raghavan/Kıral constants (P9).
 - [ ] Submit the Lean `3≤k` fix (P10). Patch drafted in `neon4-dossier/upstream-proposal/`; not yet merged upstream.
