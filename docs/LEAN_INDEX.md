@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1256 |
+| `.lean` files indexed | 1261 |
 | Lake projects | 43 |
-| Files in no Lake project | 477 |
-| `theorem` + `lemma` declarations | 22067 |
+| Files in no Lake project | 482 |
+| `theorem` + `lemma` declarations | 22086 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 187 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 477 | 6165 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 482 | 6184 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1114,9 +1114,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/growth_bridge/GrowthBridge.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/h5_five/AffineRealization.lean` | _(none)_ | _(none)_ | 102 | 0 | no | not in any Lake project |
 | `lab/h5_five/Chart5.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/h5_five/Counter.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/h5_five/ExportPairs.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/h5_five/OrbitCover5.lean` | _(none)_ | _(none)_ | 55 | 0 | no | not in any Lake project |
 | `lab/h5_five/OrbitCover5Data.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/h5_five/Pencil54.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/h5_five/Placement.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/h5_five/Residual.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/h5_five/Sections.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/h5_five/Witness70.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/interval_growth/IntervalGrowth.lean` | _(none)_ | _(none)_ | 42 | 0 | no | not in any Lake project |
 | `lab/interval_l2_13/AffineInterval.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
@@ -1499,7 +1504,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-477 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+482 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1704,9 +1709,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/growth_bridge/GrowthBridge.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/AffineRealization.lean` | 102 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Chart5.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Counter.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/ExportPairs.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/OrbitCover5.lean` | 55 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/OrbitCover5Data.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Pencil54.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Placement.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Residual.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/h5_five/Sections.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/h5_five/Witness70.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_growth/IntervalGrowth.lean` | 42 | 0 | no | _not referenced by a CI driver_ |
 | `lab/interval_l2_13/AffineInterval.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
@@ -1994,6 +2004,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1256 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1261 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

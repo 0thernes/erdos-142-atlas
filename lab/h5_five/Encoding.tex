@@ -1,0 +1,215 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\AG}{\mathrm{AG}(3,5)}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title[Five section profiles in affine space]{Five affine section profiles and the Boolean\\
+encoding of line blockers in $\mathrm{AG}(3,5)$}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research and formalization. This verification note has not undergone peer review.}
+\subjclass[2020]{Primary 51E21, 03B35. Secondary 05B25, 68T15}
+\keywords{Affine blocking sets, section profiles, satisfiability, formal verification}
+\date{December 17, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+For five parallel sections of sizes at least nine, totaling 54 and with a
+section of size at least 16, we classify the size functions under the
+affine group of the section labels. Exactly five orbits occur. We prove
+that after fixing two nine-point sections, a family of Boolean constraints
+projects exactly onto the remaining incidence and size conditions.
+Lean checks the two statements. A separate reconstruction agrees with
+all 2,759 ordered pairs exported from Lean and the recorded input hash
+prefixes of 13,795 SAT instances. This separates a proof of the encoding
+from the computational exclusion of its solutions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A line blocker in $\AG$ is a subset of $\F^3$ meeting every affine line.
+Its complement contains no full line. The finite calculation in
+\cite{atlas} tests the existence of a 54-point blocker, whose complement
+would have size 71. The associated integer problem asks for an asymptotic
+formula for the largest progression-free subset of an interval
+\cite{erdos}. The present results concern the finite reduction only.
+
+Two issues arise before a solver is called. Sorting the five occupancies
+may use a permutation that does not preserve lines. Also, a sequential
+counter usually constrains its auxiliary variables in one direction only.
+We address both issues and identify the hypotheses needed for equality
+in the size constraints. We take the incidence bounds that select the
+parallel class as hypotheses. No solver outcome is a premise of our
+theorems.
+
+\section{Preliminaries}
+Use coordinates $(u,z)\in\F^2\times\F$ and write $P_z$ for the set of
+selected points in section $z$. The section labels are changed by
+$z\mapsto a+bz$, with $b\ne0$. This is the restriction of an affine
+bijection of the space acting trivially on $u$. Each transversal line is
+specified by its first two points $u,v$ at labels $0,1$. Its coordinate
+at $z$ is $(1-z)u+zv$. A point variable is true when selected for the
+blocker. A hole is an unselected point.
+
+\begin{theorem}\label{profiles}
+Suppose $n:\F\to\mathbb N$ satisfies $n(z)\ge9$ for all $z$,
+$\sum_z n(z)=54$ and $\max_z n(z)\ge16$. There is exactly one row of
+Table~\ref{rows} of the form $(n(a+bi))_{i=0}^4$ with $b\ne0$.
+The affine map realizing this row need not be unique.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{Canonical size functions. The last column is the large section's label.}
+\label{rows}
+\centering
+\begin{tabular}{lrrrrrc}
+\hline
+Mode & $0$ & $1$ & $2$ & $3$ & $4$ & $h$\\ \hline
+\file{p9_18}  &9&9&9&9&18&4\\
+\file{p10_17} &9&9&10&9&17&4\\
+\file{p11_16} &9&9&11&9&16&4\\
+\file{two9_a} &9&9&10&10&16&4\\
+\file{two9_b} &9&9&10&16&10&3\\ \hline
+\end{tabular}
+\end{table}
+
+\section{Formal proof}
+\begin{proof}[Proof of Theorem~\ref{profiles}]
+The large section is unique since $2\cdot16+3\cdot9>54$. Its size
+is at most 18. The four other excesses over nine total at most two.
+With at most one positive excess, send label 4 to the large section and
+label 2 to the exceptional small section, choosing any other section if
+there is none. Two distinct prescribed images determine an invertible
+affine map. This gives the first three rows.
+
+In the remaining case the excesses are $1,1,0,0$. Give the two
+nine-point sections labels 0 and 1. The only freedom left is
+$z\mapsto1-z$, which interchanges 2 and 4 and fixes 3. The large section
+therefore lies either at the midpoint of the two nine-point sections or
+away from it. These conditions are invariant under affine maps. They
+give the last two rows and distinguish them, while the first three
+are already distinguished by their multisets. Each displayed row
+satisfies the numerical hypotheses.
+\end{proof}
+
+\begin{lemma}\label{counter}
+For $N\ge2$ and $k\ge1$ the following sequential clauses on Boolean
+inputs $x_1,\ldots,x_N$ admit auxiliary bits $s_{ij}$ if and only if
+$\sum_i x_i\le k$.
+Use $1\le i<N$ and $1\le j\le k$. Require
+$x_1\Rightarrow s_{11}$ and $\neg s_{1j}$ for $j>1$.
+For $2\le i<N$ require
+\[
+ x_i\Rightarrow s_{i1},\qquad
+ s_{i-1,j}\Rightarrow s_{ij},\qquad
+ x_i\land s_{i-1,j-1}\Rightarrow s_{ij}\quad(j>1),
+\]
+where the carry implication holds for every $j$.
+For $2\le i\le N$ require $x_i\Rightarrow\neg s_{i-1,k}$.
+\end{lemma}
+\begin{proof}
+These are sequential threshold clauses of the type studied by
+Sinz~\cite{sinz}. Induct on $i$ to force $s_{ij}$ whenever the
+prefix of length $i$ contains at least $j$ ones. Carry the previous
+threshold or use the new input and the preceding threshold. For $j=1$
+the input implication suffices. A $(k+1)$st one would violate the
+overflow clause, including at $i=N$. Conversely assign $s_{ij}$ the
+truth value of the prefix reaching $j$. The bound makes every overflow
+clause true and the prefix recurrence verifies the rest. This constructs
+one assignment without assuming uniqueness.
+\end{proof}
+
+Fix nine-point blockers $A=P_0$ and $B=P_1$ in the first two planes.
+Let $h$ be the indicated large label and $k_z$ the entries of the chosen
+row. Use the following formula on the three free planes.
+\begin{enumerate}
+\item For every planar line in each free plane include the disjunction
+of its five point variables.
+\item For every transversal missing $A,B$ include the disjunction of its
+three remaining point variables.
+\item For every line of plane $h$ include the five disjunctions obtained
+by omitting one point at a time.
+\item Use disjoint counters of Lemma~\ref{counter} with limits $k_z$ on
+the three free sections and limit nine on the complemented bits in plane $h$.
+\end{enumerate}
+
+\begin{theorem}\label{projection}
+For given free point bits the formula admits auxiliary bits if and only if
+the five sections meet every line, the large section meets each of its
+planar lines at least twice, $|P_z|\le k_z$ for $z=2,3,4$, and
+$|P_h|\ge16$. With total size 54 the three upper bounds are equalities.
+\end{theorem}
+\begin{proof}
+The fixed masks handle their planar lines. A transversal has either a
+selected fixed point or exactly the residual requirement in item 2.
+On a nonempty line the omission clauses exclude both no hit and a
+unique hit, and any two distinct hits suffice after one omission.
+Lemma~\ref{counter} applies separately to each of the four counters.
+The last gives $25-|P_h|\le9$. The upper bounds sum to 36, precisely the
+remaining size when the total is 54. Hence no strict inequality is possible
+in that case.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The Lean 4.35.0 sources use the standard library.
+In \file{Placement.lean}, \file{five_modes} translates the large section
+to label 4 and reduces the four excesses to a kernel-checked table.
+Of $3^4$ tuples, 15 meet the sum bound. Theorems \file{bijective} and
+\file{inequivalent} check the maps and the separation of the rows.
+In \file{Counter.lean}, \file{counter_iff} uses zero-based indices
+and counts true inputs over a list. In \file{Sections.lean},
+\file{omit_iff}, \file{four_iff} and \file{saturated_iff} handle
+omissions, caps and equality. In \file{Residual.lean},
+\file{residual_iff} composes these facts for arbitrary nonempty plane
+lines and any transversal family. Its intended specialization uses the
+30 planar lines and 625 transversals. The auxiliary arrays are separate
+existential witnesses. The theorem concerns the formula before numbering
+variables and serializing it.
+
+\section{A reproducible input check}
+For each plane enumerate the nine-point subsets hitting the five horizontal
+rows, then filter by the other 25 lines. This leaves 28,375 masks in 1,135
+translation classes. The independent translations of the first two masks
+extend to the shear $u\mapsto u+(1-z)t_0+zt_1$. A common invertible
+linear map acts on both. Taking first-mask representatives and then orbits
+of the second mask under each stabilizer yields
+$47+1135+323+290+575+389=2759$ pairs. The sum of the products of the
+first and stabilizer orbit sizes is $1135^2$.
+
+Each pair leaves $16^2=256$ transversals. There are 90 planar clauses
+and 150 omission clauses. A counter with 25 inputs costs
+$k+23(2k+1)+1=47k+24$ clauses. The limits sum to 45, giving
+$90+256+150+47\cdot45+96=2707$ clauses. The generator reserves a
+final unused row per counter, allocating $75+25\cdot45=1200$ variables.
+The label of the large plane matters even when the sorted sizes agree.
+
+Run \file{python -B replay_encoding.py} in the accompanying directory.
+The audit compares all pairs to \file{OrbitCover5Data.pairAt}, rebuilds
+the 13,795 inputs and checks the recorded 16-hexadecimal-digit SHA-256
+prefixes. Seven negative controls exercise the comparison.
+The table records earlier LRAT checks~\cite{lrat}. It contains neither
+the proof streams nor full per-instance hashes. Agreement tests the
+input reconstruction. A proof of unsatisfiability requires a separate
+refutation check or exhaustive search. No claim of priority or
+end-to-end kernel verification of the 70-point maximum is made here.
+
+\begin{thebibliography}{9}
+\bibitem{atlas} A. S. Donahue, \emph{The maximum size of a line-free set in
+affine three-space over five elements}, computational note, December 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/8e5dcc982438809c9d9152851f170369b202d1e7/lab/h5_five}{Atlas source snapshot}.
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H os problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{lrat} L. Cruz-Filipe, M. J. H. Heule, W. A. Hunt Jr., M. Kaufmann
+and P. Schneider-Kamp, \emph{Efficient certified RAT verification},
+\href{https://arxiv.org/abs/1612.02353}{arXiv:1612.02353}.
+\bibitem{sinz} C. Sinz, \emph{Towards an optimal CNF encoding of Boolean
+cardinality constraints}, CP 2005, LNCS \textbf{3709}, 827--831.
+\href{https://www.carstensinz.de/papers/CP-2005.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}

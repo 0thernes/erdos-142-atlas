@@ -979,9 +979,14 @@ lab/four_ap_signed_circle/FourAPSignedCircle.lean	-	-	no	39	0	0	no	no
 lab/growth_bridge/GrowthBridge.lean	-	-	no	6	0	0	no	no
 lab/h5_five/AffineRealization.lean	-	-	no	102	0	0	no	no
 lab/h5_five/Chart5.lean	-	-	no	6	0	0	no	no
+lab/h5_five/Counter.lean	-	-	no	5	0	0	no	no
+lab/h5_five/ExportPairs.lean	-	-	no	0	0	0	no	no
 lab/h5_five/OrbitCover5.lean	-	-	no	55	0	0	no	no
 lab/h5_five/OrbitCover5Data.lean	-	-	no	0	0	0	no	no
 lab/h5_five/Pencil54.lean	-	-	no	11	0	0	no	no
+lab/h5_five/Placement.lean	-	-	no	7	0	0	no	no
+lab/h5_five/Residual.lean	-	-	no	2	0	0	no	no
+lab/h5_five/Sections.lean	-	-	no	5	0	0	no	no
 lab/h5_five/Witness70.lean	-	-	no	5	0	0	no	no
 lab/interval_growth/IntervalGrowth.lean	-	-	no	42	0	0	no	no
 lab/interval_l2_13/AffineInterval.lean	-	-	no	6	0	0	no	no

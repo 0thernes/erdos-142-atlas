@@ -9,8 +9,10 @@ across ALL 5 surviving |B|=54 placements (total 13,795 UNSAT instances):
   4. two9_a : |P2| <= 10, |P3| <= 10, |P4| <= 16, |P4| >= 16 + large_plane_holes_le_three(P4)
   5. two9_b : |P2| <= 10, |P4| <= 10, |P3| <= 16, |P3| >= 16 + large_plane_holes_le_three(P3)
 
-Every assumption in every CNF is machine-checked in Lean 4 (Pencil54.lean, AffineRealization.lean,
-OrbitCover5.lean). Supports crash-safe checkpoint/resume and executes positive + negative controls
+Lean checks geometric reductions, placement counts, orbit coverage and the
+abstract residual constraints. DIMACS serialization and LRAT verification are
+separate computational steps. See replay_encoding.py for the input audit.
+Supports crash-safe checkpoint/resume and executes positive + negative controls
 before running the full suite.
 """
 import concurrent.futures

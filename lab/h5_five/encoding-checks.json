@@ -1,0 +1,67 @@
+{
+  "row_candidates": 1253125,
+  "blockers": 28375,
+  "masks": 1135,
+  "ordered_pair_mass": 1288225,
+  "pair_classes": 2759,
+  "per_rep": {
+    "1082431": 47,
+    "1082463": 1135,
+    "1082617": 323,
+    "1082803": 290,
+    "1083709": 575,
+    "1084047": 389
+  },
+  "table_sha256": "ef092a94ae7b77ce872a41096d5a28cae9cb1d728ee33fa7e95ae28e79e0cb9a",
+  "gzip_sha256": "8ce4c2d49d6e6e9d7f7b0e04ae508e5b4b9144e83eece93e249eae3eb6e416ed",
+  "pairs_sha256": "716636292231266d2c179469f8229fe60ca77caf50e70480b61cd5cc218d5175",
+  "lean_export_checked": true,
+  "cnf_prefix_matches": 13795,
+  "cnf_index_sha256": "1a5000971c3c1a5f0ecfa7448af9a26af069fb73d8eafd61474302aedd673c63",
+  "negative_controls_rejected": [
+    "duplicate",
+    "missing placement",
+    "invalid proof digest",
+    "failed record",
+    "wrong original count",
+    "swapped inputs",
+    "corrupted clause"
+  ],
+  "by_mode": {
+    "p9_18": {
+      "bytes": 42007318828,
+      "rup": 257484681,
+      "rat": 0,
+      "del": 241072367
+    },
+    "p10_17": {
+      "bytes": 52158952584,
+      "rup": 322235520,
+      "rat": 0,
+      "del": 305409591
+    },
+    "p11_16": {
+      "bytes": 62803687983,
+      "rup": 385044096,
+      "rat": 0,
+      "del": 364766931
+    },
+    "two9_a": {
+      "bytes": 65584245498,
+      "rup": 400825454,
+      "rat": 0,
+      "del": 379484704
+    },
+    "two9_b": {
+      "bytes": 66078830558,
+      "rup": 402391279,
+      "rat": 0,
+      "del": 381302908
+    }
+  },
+  "recorded_lrat_bytes": 288633035451,
+  "recorded_rup": 1767981030,
+  "recorded_rat": 0,
+  "recorded_deletions": 1672036501,
+  "proof_streams_rechecked": 0
+}
