@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths: ["opus-dossier/lean/**", "erdos142-opus-computation/lean_drafts/**", "lab/sparse_formal/**",
-            "neon4-dossier/upstream-proposal/**", "grok-dossier/lean-ci/**"]
+            "neon4-dossier/upstream-proposal/**", "grok-dossier/lean-ci/**",
+            "docs/research/interrupted-audit/FullLimit.lean", "docs/research/interrupted-audit/check_full.py"]
 jobs:
   lean-mathlib:
     runs-on: ubuntu-24.04
@@ -38,5 +39,7 @@ jobs:
         run: |
           python3 -B test_named.py
           lake env python3 -B check_named.py
+      - name: Verify the real pair lift and its six dependency reports
+        run: lake env python3 -B check_full_ci.py
       - name: Quarantined sorries (report only)
         run: grep -h "declaration uses .sorry.\|sorryAx" work/*.log || true

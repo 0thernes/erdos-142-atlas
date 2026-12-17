@@ -12,10 +12,10 @@ the diagram shows the structure and this table shows the size.
 | lean | 649 |
 | research_notes | 343 |
 | papers | 341 |
-| grok-dossier | 307 |
+| grok-dossier | 308 |
 | erdos142-opus-computation | 306 |
 | neon4-dossier | 269 |
-| docs | 121 |
+| docs | 126 |
 | (root files) | 80 |
 | scripts | 74 |
 | seats | 61 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **6202** |
+| **total** | **6208** |

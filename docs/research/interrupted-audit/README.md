@@ -1,5 +1,15 @@
 # December 1 interrupted audit and design review
 
+**Full pair lift · gap · proof-checked, 17 December.** For three-term
+progressions the real full round-two optimum divided by the interval
+length converges to 6/13. Its infimum over positive lengths is the same.
+The weighted recursion gives a finite error estimate directly for
+`GrokU.UFull`. Earlier integer-coordinate proofs already give the
+constant. The restricted model `GrokU.U` still has a 4/7 lower bound.
+The unrestricted fixed-length asymptotic remains open.
+[Paper](FullLimit.pdf) · [TeX](FullLimit.tex) · [Lean](FullLimit.lean)
+· [Replay and dependencies](FullLimit.txt) · [Polynomial check](check_full.py)
+
 [December 17 review of all 66 groups](REVIEW.md) · [Selected replay results](receipts.md)
 
 The review links all 127 proposals and records separate dispositions

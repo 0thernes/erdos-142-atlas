@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1377 |
+| `.lean` files indexed | 1378 |
 | Lake projects | 43 |
-| Files in no Lake project | 585 |
-| `theorem` + `lemma` declarations | 23125 |
+| Files in no Lake project | 586 |
+| `theorem` + `lemma` declarations | 23150 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 201 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 585 | 7106 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 586 | 7131 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -929,6 +929,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `docs/research/HistoricalFindings.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/CountDoubling.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `docs/research/interrupted-audit/Escape.lean` | _(none)_ | _(none)_ | 97 | 0 | no | not in any Lake project |
+| `docs/research/interrupted-audit/FullLimit.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1620,13 +1621,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-585 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+586 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
 | `docs/research/HistoricalFindings.lean` | 4 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/CountDoubling.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `docs/research/interrupted-audit/Escape.lean` | 97 | 0 | no | _not referenced by a CI driver_ |
+| `docs/research/interrupted-audit/FullLimit.lean` | 25 | 0 | no | _not referenced by a CI driver_ |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | 14 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 14 | 7 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -2223,6 +2225,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1377 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1378 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

@@ -1,0 +1,216 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\U}{U_{\mathrm{full}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\atlas}[2]{\href{https://github.com/0thernes/erdos-142-atlas/blob/df6501dac03b4df8d780497d0ea32a730c4245c9/#1}{#2}}
+\title[Weighted recursion for the full pair lift]{A weighted recursion for the full pair lift\\ of three-term progressions}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI assistance was used in deriving the estimate, formalization and drafting.}
+\subjclass[2020]{Primary 05D05, Secondary 11B25, 90C05}
+\keywords{Arithmetic progressions, Sherali--Adams relaxation, formal verification}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We give a finite inequality for the real round-two Sherali--Adams
+relaxation of the three-term progression hypergraph on $N$ consecutive
+sites. At each iteration the pair at distance $2d$ gives way to pairs at
+distances $d,4d,9d$ with weights $1/6,1/6,2/3$. The resulting error has
+an explicit geometric sum. The inequality recovers the known limit
+$6/13$ and identifies the infimum over positive lengths in the original
+real-valued formalization. It uses no numerical optimization input.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a three-term progression $A$, the inequality
+$\sum_{i\in A}x_i\le 2$ excludes its incidence in a binary set.
+Multiplying by indicators of assignments on two sites and linearizing
+yields a stronger relaxation \cite{sa}. Which sites one allows matters.
+The model in \cite{real} distinguishes a restricted version, whose
+two sites must lie in $A$, from the full version. The former has
+normalized value at least $4/7$ at every positive length.
+The value $6/13$ for the full version was already obtained by a
+scale average in integer coordinates \cite{grid,earlier}.
+
+Here we reuse the five local inequalities in \cite{grid}. We treat
+their pair coefficients as transition weights and evaluate the
+accumulated boundary cost. This gives a finite estimate and a direct
+proof for the real supremum defined in \cite{real}. There is no
+assumption that real feasible points have a common integer denominator.
+The unrestricted fixed-length asymptotic in Erd\H{o}s problem \#142
+remains open.
+
+\section{Preliminaries}
+Put $I_N=\{0,\ldots,N-1\}$. Use square-free monomials
+$x_S=\prod_{i\in S}x_i$, with $x_S x_T=x_{S\cup T}$, and extend
+$\Y(x_S)=y_S\in\R$ linearly. Require $y_\emptyset=1$ and set
+$y_S=0$ for $S\not\subset I_N$ or $|S|>3$. Singletons belong to
+$[0,1]$. For each triple of distinct sites in $I_N$, every Boolean
+atom has nonnegative image under $\Y$. Such an atom has one factor
+$x_i$ or $1-x_i$ for each site. For each three-term progression
+$A\subset I_N$ of positive difference require $y_A=0$ and
+$\Y(H_A)\ge0$, where $H_A=2-\sum_{i\in A}x_i$.
+
+For $u<v$ in $I_N$ and $\alpha,\beta\in\{0,1\}$ put
+\[
+ R(A;u,v;\alpha\beta)=\Y\!\left(H_A e_\alpha(x_u)e_\beta(x_v)\right),
+ \qquad e_1(x)=x,\quad e_0(x)=1-x.
+\]
+Require $R\ge0$ for all these choices, including pairs disjoint
+from $A$. This is precisely the predicate \texttt{GrokU.feasibleFull}.
+Write $X=\sum_{i\in I_N}y_{\{i\}}$ and $\U(N)=\sup_y X$ over
+feasible real moments. For $N\ge3$ each moment lies in $[0,1]$,
+since on a triple its value is the sum of a subset of the eight
+nonnegative atom masses, which sum to one. The extension by zero
+also satisfies these bounds.
+
+\begin{theorem}\label{main}
+Let $E_l=\frac{2700}{29}((41/6)^l-2^l)$. For all integers
+$N\ge3$ and $l\ge1$,
+\[
+ \frac6{13}\ \le\ \frac{\U(N)}N\
+ \le\ \frac6{13}+\frac{12}{39l}+\frac{E_l}{39lN}.
+\]
+The lower bound holds for $N=1,2$ as well. In particular
+\[
+ \lim_{N\to\infty}\frac{\U(N)}N
+ =\inf_{N\ge1}\frac{\U(N)}N=\frac6{13}.
+\]
+\end{theorem}
+
+\section{Formal proof}
+\subsection{A feasible vector}
+Use moments $1,6/13,2/13,0$ at cardinalities $0,1,2,3$
+in $I_N$, respectively, and zero elsewhere. The atom masses in units
+of $1/13$ are $1,2,2,0$ per assignment with $0,1,2,3$ ones.
+The unlifted constraint holds since $18\le26$. Put
+$B=e_\alpha(x_u)e_\beta(x_v)$. The next table gives the cost
+$13\Y(x_i B)$ of a site and the budget $26\Y(B)$ for a progression.
+\[
+\begin{array}{c|ccc|c}
+\alpha\beta&i=u&i=v&i\notin\{u,v\}&\text{budget}\\\hline
+11&2&2&0&4\\
+10&4&0&2&8\\
+01&0&4&2&8\\
+00&0&0&2&6
+\end{array}
+\]
+In each row the three distinct sites of $A$ cost at most the budget.
+This proves the lower bound for every positive $N$.
+
+\subsection{Five rows at one scale}
+Fix $d\ge1$ and $0\le t<N-10d$. In the next display, an offset
+$i$ means the site $t+id$. Take the following rows with the indicated
+multiplicities.
+\[
+\begin{array}{c|c|c|r}
+ A&(u,v)&\alpha\beta&\text{multiplicity}\\\hline
+ (0,5,10)&(6,9)&00&8\\
+ (0,3,6)&(6,9)&10&8\\
+ (5,7,9)&(5,6)&10&8\\
+ (6,8,10)&(9,10)&01&8\\
+ (0,3,6)&(2,4)&00&1
+\end{array}
+\]
+Write $s_i=y_{\{t+id\}}$ and $p_{ij}=y_{\{t+id,t+jd\}}$.
+Expand the weighted sum using $x_i^2=x_i$. The cubic terms on
+$(0,6,9),(5,6,9),(6,9,10)$ cancel. The remaining cubic supports
+are progressions $(3,6,9)$, $(5,6,7)$, $(8,9,10)$, $(0,2,4)$, $(2,3,4)$
+and $(2,4,6)$, so their moments vanish. We obtain
+\begin{align*}
+ 9s_0+2s_2+s_3+2s_4+9s_6+16s_9
+ &\le 18+8(p_{0,9}+p_{6,9}-p_{3,6}-p_{5,7}-p_{8,10})\\
+ &\quad+p_{2,3}+p_{3,4}+p_{0,2}+2p_{2,4}\\
+ &\quad+p_{4,6}+p_{0,4}+p_{2,6}.
+\end{align*}
+
+\begin{lemma}\label{step}
+For $N\ge3$, put $K=39X-18N$ and
+$P_j=\sum_{i\in I_N}y_{\{i,i+j\}}$. Every positive $d$ satisfies
+\[
+ K+12P_{2d}\le450d+2P_d+2P_{4d}+8P_{9d}.
+\]
+\end{lemma}
+\begin{proof}
+When $10d\le N$, sum over the $N-10d$ translates. Each shifted
+singleton sum lies between $X-10d$ and $X$. Each shifted pair sum
+of gap $j$ lies between $P_j-10d$ and $P_j$, because each omitted
+term is in $[0,1]$. The singleton coefficients sum to $39$.
+The three negative pair coefficients have absolute sum $24$. The
+constant contributes $18(N-10d)$. Thus the total endpoint allowance
+is $(39+24-18)10d=450d$. Grouping the pairs by gap gives coefficients
+$2,-12,0,2,8$ at $d,2d,3d,4d,9d$. If $10d>N$, the left side is
+at most $33N<450d$ by the moment bounds.
+\end{proof}
+
+\subsection{Iteration}
+For every integer $x\ge1$ and depth $l\ge0$ we claim
+\begin{equation}\label{walk}
+ lK+12P_{2^l x}\le12N+xE_l.
+\end{equation}
+The base case follows from $P_x\le N$. To pass from $l$ to $l+1$,
+take $d=2^l x$ in Lemma~\ref{step}. Average \eqref{walk} for the
+three starting values $x,4x,9x$ with weights $1/6,1/6,2/3$.
+The pair combination in this average is exactly the one on the
+right of the lemma. Its substitution leaves the new cost
+\[
+ 450\cdot2^l x+\left(\frac16+\frac46+\frac{18}3\right)xE_l
+ =x\left(450\cdot2^l+\frac{41}6E_l\right)=xE_{l+1}.
+\]
+This proves \eqref{walk}. The initial factor $2^l$ ensures that all
+successive distances are integers, even along repeated halvings.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $x=1$ and discard the nonnegative initial pair term in
+\eqref{walk}. The bound is uniform over feasible vectors, so it
+passes to the supremum. Divide by $39lN$. For fixed $l$, the last
+error tends to zero as $N$ increases. Then let $l$ tend to infinity.
+The common lower bound and convergence give the positive-index
+infimum. In a system with division by zero defined to give zero,
+including $N=0$ would change this infimum.
+\end{proof}
+
+\newpage
+\section{Lean 4 verification architecture}
+The companion \texttt{FullLimit.lean} imports \texttt{GrokThm513}
+and uses the namespace \texttt{GrokU.FullLimit}. The declarations
+\texttt{feasible\_six} and \texttt{lower} check the vector.
+The lemmas \texttt{point}, \texttt{scale} and \texttt{walk} implement
+the local expansion, the translated sum and the induction.
+The public \texttt{finite\_bound} keeps denominators cleared.
+For \texttt{exact\_limit}, a putative excess
+$\delta=39U_{\mathrm{full},\lim}-18>0$ would give
+$(l\delta-12)N\le E_l$ for all $N\ge3$ by the subadditive
+limit bound of \cite{real}. Choose $l>12/\delta$ and then
+$N>E_l/(l\delta-12)$ to contradict this inequality.
+The statements \texttt{tends} and \texttt{positive\_infimum}
+expose the two conclusions separately.
+The independent check \texttt{check\_full.py} expands the five rows
+as integer polynomials and tests the recursion through depth thirty.
+It supplies no hypotheses to the proof.
+
+\begin{thebibliography}{9}
+\bibitem{sa} H.~D. Sherali and W.~P. Adams,
+A hierarchy of relaxations between the continuous and convex hull
+representations for zero-one programming problems,
+\emph{SIAM J. Discrete Math.} \textbf{3} (1990), 411--430.
+\bibitem{real} Erd\H{o}s \#142 Atlas contributors,
+\atlas{grok-dossier/lean-ci/proofs/GrokThm513.lean}{\texttt{GrokThm513.lean}},
+real feasible regions and subadditive limits, revision \texttt{df6501da}.
+\bibitem{grid} Erd\H{o}s \#142 Atlas contributors,
+\atlas{lean/SA2ExactSixThirteenths.lean}{\texttt{SA2ExactSixThirteenths.lean}},
+five lifted inequalities and scale summation, revision \texttt{df6501da}.
+\bibitem{earlier} Erd\H{o}s \#142 Atlas contributors,
+\atlas{lean/SA2ExactLimit.lean}{\texttt{SA2ExactLimit.lean}},
+full three-term relaxation in integer coordinates, revision \texttt{df6501da}.
+\end{thebibliography}
+\end{document}

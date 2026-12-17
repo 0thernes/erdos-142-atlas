@@ -1,0 +1,55 @@
+Weighted recursion for the full real pair lift
+
+Model
+  GrokU.feasibleFull on the interval of length N, with all external
+  and overlapping pairs. The limit and positive-index infimum equal
+  6/13. The finite bound assumes N >= 3 and positive depth L.
+  This proof does not establish the individual optimum at 26 or the
+  unrestricted fixed-k asymptotic.
+
+Reproduction
+  Use the repository root. The first commands also check the original
+  manifest, including the deliberate rejection case.
+
+  cd grok-dossier/lean-ci
+  lake exe cache get
+  JOBS=1 ./run_all.sh ../.. > results.txt
+  ./expect.sh < results.txt
+  python3 -B test_named.py
+  lake env python3 -B check_full_ci.py
+
+  The last command reruns the exact polynomial and finite walk checks,
+  then compiles the companion source and requires the six dependency
+  reports below. It rejects omissions, extra output and unapproved axioms.
+  The check uses only Python's standard library and the pinned Lean project.
+
+Local scope, 17 December 2026
+  Windows Lean 4.33.1 and the existing Mathlib cache at
+  0df444a360eaa60ab8c11dca51a86af692955474. The four listed dependencies
+  came from the original sources. FV142BridgeB, GrokU and GrokCor54
+  had passing native compilation receipts. GrokThm513 and the companion
+  file were compiled in sequence from local copies. The full upstream
+  workflow is a separate check. No numerical certificate is a hypothesis
+  of the six declarations.
+
+Dependency output
+
+'GrokU.FullLimit.feasible_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrokU.FullLimit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrokU.FullLimit.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrokU.FullLimit.exact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrokU.FullLimit.tends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrokU.FullLimit.positive_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+6e1ce2558eb05598668c3516e44ee5d92677235cffa95c39b2cf00f033dd205a  FullLimit.lean
+dbefb1c0df06bab3bd8183f0be0750cdf58638cfd2a668c943c0864ffcd7e6cb  FullLimit.tex
+739591be94b16fda97e8bbe19daa3fbaef930fc0c3e318cb80e9dc2ee36d55f3  FullLimit.pdf
+d952a76db50f166ccebf7ac0747efcbc9b6424fd08ac087907c8e27decbe43f0  check_full.py
+93c12325e2dd46f0a082540a4e59e83417f16c68a6b0e9535148be51a33b97e5  check_full_ci.py
+bcf797e7313d2df3d144cf463fbd268c7ac95fc008d5324be1ef1fac271df0c1  erdos142-opus-computation/lean_drafts/FV142BridgeB.lean
+d964a75e71d12ee94536c5f6ad667c5466b7927d7d2251a91d4998b7658bea8b  grok-dossier/lean-ci/proofs/GrokU.lean
+e8817d93396ee89409a47d5bac76f7881f189b377a5ea95297844fde979d0347  grok-dossier/lean-ci/proofs/GrokCor54.lean
+861c4ff2083ffe7c7da862c17fc7ccb8a96b2dbd7f601a39e6436ec47f3f2e5b  grok-dossier/lean-ci/proofs/GrokThm513.lean
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  grok-dossier/lean-ci/lean-toolchain
+2c59cf533b9501a0adb4ae4cce58c2fd00e5b48d1aa695a5cf763865beff36cc  grok-dossier/lean-ci/lake-manifest.json

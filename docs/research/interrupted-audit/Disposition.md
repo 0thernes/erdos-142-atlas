@@ -61,8 +61,10 @@ the comparison at four times the size, the squared inequality and a
 rational bound at arbitrarily large indices.
 
 The first review priority is a direct equivalence lemma at each adapter
-boundary. The next is a positive-index limit statement for the full
-relaxation with an explicit certificate dependency. Preserve the 312
+boundary. The [real full relaxation](FullLimit.pdf) now has a positive-index
+limit and infimum [in Lean](FullLimit.lean). Its finite bound comes
+from a weighted recursion on five lifted rows and needs no numerical
+certificate. Specific finite optima remain separate questions. Preserve the 312
 finite and 26 cyclic SAT outcomes at their original inputs. Require hashes
 and an independent replay before extending either scope. A solver timeout
 leaves the target undecided. The original 127 reader proposals retain
