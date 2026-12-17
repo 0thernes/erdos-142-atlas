@@ -1,0 +1,410 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=1in,vmargin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdftitle={The second score and the multiplicity of extremal sets avoiding short progressions},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ones}{\operatorname{wt}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\steps}{\mathcal D}
+\newcommand{\mults}{\mathcal M}
+\newcommand{\core}{\{1,\ldots,19\}}
+\newcommand{\Del}{\Delta}
+\title[The second score for short progressions]{The second score and the multiplicity of extremal sets avoiding short progressions}
+\author{Alexander Stephen Donahue}
+\thanks{Independent Researcher, Spokane, Washington.
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}.}
+\date{17 December 2026}
+\subjclass[2020]{11B25, 05D05, 68V15}
+\keywords{Arithmetic progressions, finite intervals, extremal sets, formal verification}
+\begin{document}
+\begin{abstract}
+For a binary word of length $n$ with $m$ occupied sites, put
+$\sigma=27m-8n$. If the occupied sites avoid three-term arithmetic
+progressions of steps $1$ through $19$, the two largest attainable
+scores are $104$ and $96$. We classify all words of score $96$.
+Their lengths are $27q+15$ and their weight is $8(q+1)$. For $q\ge2$
+there are $q+3$ such words. Forbidding either step $23$ or step $26$
+reduces this number to three without changing the weight. We give an
+exact criterion for retaining the weight under arbitrary additional
+forbidden steps, and determine the multiplicity whenever it is retained.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a set $S$ of positive integers let $f_S(n)$ denote the maximum size
+of a subset of $I_n=\{0,\ldots,n-1\}$ containing no triple $a,a+d,a+2d$
+with $d\in S$. We call such subsets $S$-admissible. Write $f_D$ for the
+cutoff $S=\{1,\ldots,D\}$. We work in the finite-difference model of
+Raff and Zeilberger~\cite{RZ}. The fixed steps here limit the conclusions
+one can draw about the unrestricted growth question in Erd\H{o}s
+problem 142~\cite{E}.
+
+A companion note~\cite{R} proves $27f_{19}(n)\le8n+104$ and shows that
+each length $27q+14$ has a unique maximizer. One more site leaves the
+maximum unchanged but destroys uniqueness. Here we identify every way
+in which this can happen. All counts are on the labelled interval, so
+we count distinct reflections separately. Throughout,
+$\N=\{0,1,\ldots\}$.
+
+\begin{theorem}\label{th:main}
+Let $S$ contain $\core$.
+For $n\not\equiv14\pmod {27}$ one has
+\[
+                27 f_S(n)\le8n+96.
+\]
+Equality is possible only at $n=27q+15$. At these lengths,
+\begin{equation}\label{eq:survive}
+ f_S(27q+15)=8(q+1)
+ \quad\Longleftrightarrow\quad
+ S\cap\mults_q=\varnothing,\qquad
+ \mults_q=\{27t:1\le 2t\le q,\ t\in\N\}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{th:short}
+If $\core\subseteq S\subseteq\{1,\ldots,26\}$, the number of
+maximizers at length $27q+15$ is
+\[
+ \begin{cases}
+ 4 & q=0,1,\\
+ q+3 & q\ge2,\quad S\cap\{23,26\}=\varnothing,\\
+ 3 & q\ge2,\quad S\cap\{23,26\}\ne\varnothing.
+ \end{cases}
+\]
+In particular, for cutoffs $19\le D\le26$ the multiplicity changes
+at $D=23$ for every $q\ge2$.
+\end{theorem}
+
+\section{Preliminaries and the list of words}
+A word $w$ records membership from left to right, starting at site
+zero. Its length is $|w|$, its number of ones is $\ones(w)$ and its
+score is $\sigma(w)=27\ones(w)-8|w|$. Scores add under concatenation.
+Exponents on words denote repetition. Use the following blocks, displayed with
+their occupied positions.
+\[
+\begin{array}{ccl}
+T=\mathtt{11011000011011} &\quad& U=\{0,1,3,4,9,10,12,13\},\\
+E=\mathtt{101101000101101} && V=\{0,2,3,5,9,11,12,14\},\\
+C=\mathtt{110110000011011} && \phantom{V={}}\{0,1,3,4,10,11,13,14\}.
+\end{array}
+\]
+The first row comes from the cyclic example of Halbeisen and
+Halbeisen~\cite[pp.~117, 119]{HH}. Put
+\[
+       X=0^{13}T,\qquad Y=0^{12}E,\qquad B_q=TX^q.
+\]
+Both $X$ and $Y$ have length $27$, weight eight and score zero.
+We will prove that the words of score $96$ admissible at cutoff $19$
+are exactly the following:
+\begin{align}
+  &L_q=0B_q,\qquad R_q=B_q0,\qquad F_q=EY^q
+                                      &&(q\ge0),\label{eq:base}\\
+  &C                                  &&(q=0),\label{eq:once}\\
+  &H_{q,i}=B_i0X^{q-i}                &&(0\le i<q).\label{eq:delay}
+\end{align}
+In $H_{q,i}$ the gap after copy $i$ of $T$, counting the first copy
+as zero, contains fourteen zeros instead of thirteen. Each listed word
+has length $27q+15$ and weight $8(q+1)$. The first two bits distinguish
+$L_q$ and $F_q$ from one another and from all other words. The last bit
+separates $R_q$ from the remaining words. Different stretched gaps give
+different first positions of disagreement with $R_q$.
+
+\section{Proof of the classification}
+\subsection{Four terminal patterns}
+\begin{lemma}\label{lem:tails}
+If $w$ is admissible at cutoff $19$ and $\sigma(w)\ge96$, it ends in
+$T$, $T0$, $C$ or $E$. Only $T$ is possible above $96$.
+\end{lemma}
+\begin{proof}
+We recall the certificate in~\cite{R}. Call a nonempty word strict if
+all its nonempty prefixes have positive score. Record its last $38$ bits
+as a mask $m$ with the newest bit least significant and missing bits
+zero. The certificate is a function $P$ on masks, zero outside a table
+of $32\,269$ positive values, with $P(1)\ge19$ and $P\le104$.
+For $s_b(m)=(2m+b)\bmod 2^{38}$ the checked inequalities are
+\[
+ P(s_0(m))\ge P(m)-8\ \ (P(m)>8),\qquad
+ P(s_1(m))\ge P(m)+19\ \ (P(m)>0,\ 1\text{ legal}).
+\]
+Appending one is legal precisely when bits $d-1$ and $2d-1$ are
+never simultaneously set for $1\le d\le19$. Induction from the first
+bit $1$ bounds the score of every strict admissible word by $P(m)$.
+The additional check in this paper is the following implication on
+every table entry, verified by a traversal of the same tree:
+\[
+\begin{array}{c|rrrr}
+m\text{ when }P(m)\ge96 &13851&27702&27675&23085\\ \hline
+\text{binary suffix}&T&T0&C&E\\
+\text{upper bound on }P(m)&104&96&96&96
+\end{array}
+\]
+The leading one of each suffix ensures it is present even with padding.
+Remove nonempty prefixes of nonpositive score until the remaining word
+is strict. This procedure terminates, preserves admissibility and cannot
+decrease the score. The final suffix is nonempty because its score is
+positive. Its terminal pattern also ends the original word.
+\end{proof}
+
+\subsection{Forced gaps and the score bound}
+With the first bit of a terminal block at position zero, every preceding
+site $-j$ indicated below must be empty if present. Each displayed entry
+$d$ gives two occupied sites $d-j$ and $2d-j$ of the block.
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+ j&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\ \hline
+ T&1&3&3&4&9&9&8&9&9&10&12&12&13&\\
+ C&1&3&3&4&8&10&10&9&10&10&11&13&13&14\\
+ E&3&2&3&9&5&9&9&10&9&12&11&12&&
+\end{array}
+\]
+Above $96$ Lemma~\ref{lem:tails} forces a final $T$. Whenever the word
+has length at least $27$, delete the resulting $X$ and repeat without
+changing the score. The remaining word is $0^rT$ with $0\le r<13$.
+Its score is $104-8r$, so $r=0$. Thus the only score above $96$ is
+$104$, which requires $n\equiv14\pmod{27}$. Similarly, score $96$
+requires $n\equiv15\pmod{27}$, since $8$ is invertible modulo $27$.
+This proves the inequality in Theorem~\ref{th:main}. The words $T$ and
+$0T$ attain the two scores.
+
+\subsection{Reduction at score 96}
+At length $15$ the four endings give $0T,T0,C,E$ directly. For $q\ge1$
+consider a word of score $96$ and length $27q+15$. A final $T$ or $E$
+allows deletion of $X$ or $Y$, respectively, leaving the same score
+at length $27(q-1)+15$. An ending $T0$ gives $R_q$ because deleting
+the last zero raises the score to $104$, forcing $B_q$ as above.
+An ending $C$ would force a suffix $0^{14}C$ of score $-16$ and
+hence a prefix of score $112$, which is impossible.
+
+The following table records all the local obstructions needed to
+reverse these deletions. Indices start from zero in the indicated
+suffix. Each row lists three occupied sites in arithmetic progression.
+\[
+\begin{array}{c|c|c}
+\text{suffix}&\text{sites}&\text{step}\\ \hline
+(0T)Y &1,14,27 &13\\
+(T0)Y &13,27,41 &14\\
+CY &1,14,27 &13\\
+EX,\ CX &0,14,28 &14
+\end{array}
+\]
+In particular an appended $Y$ is possible only after $F_{q-1}$, as
+every stretched word ends in $0T$. Appending $X$ carries $L_{q-1}$
+to $L_q$, $R_{q-1}$ to $H_{q,q-1}$ and $H_{q-1,i}$ to $H_{q,i}$.
+Induction now proves necessity of the list.
+
+\section{Which additional steps matter?}
+Let $\steps(w)$ be the set of positive steps of triples of ones in $w$.
+We first establish Theorems~\ref{th:main} and~\ref{th:short} using only
+short local checks and a single column of occupied sites in each word.
+The full set $\steps(H_{q,i})$ is determined separately in
+Section~\ref{sec:all}.
+
+\subsection{Legality of the list}
+Each of $U,V$ has the form
+$\{e u+3v+9w:u,v,w\in\{0,1\}\}$ with $e=1,2$, respectively.
+For $x+z\equiv2y\pmod{27}$ in either set, reduction modulo three forces
+the three low digits to agree since $e$ is invertible modulo three.
+Subtract the common digit and divide by three twice in succession.
+The last digits agree as well. Thus $x=y=z$. It follows that
+\begin{equation}\label{eq:base-steps}
+ \steps(L_q)=\steps(R_q)=\steps(F_q)=\mults_q.
+\end{equation}
+Indeed the step must be a multiple $27t$ and the length requires
+$54t\le27q+14$, or $2t\le q$. Conversely take the column of positions
+$27k+1$ for $L_q$ and $27k$ for $R_q,F_q$, where $0\le k\le q$.
+For $C$ the seven possible positive steps give no triples by inspection.
+
+For the stretched words write $P_0=T0^{13}$, so
+$H_{q,i}=P_0^i(T0)X^{q-i}$. Within either side of the stretched gap
+there is no step at most $26$, by the calculation for $U$. Any triple
+of step at most $26$ meeting both sides has span at most $52$ and can
+be found, after translation, in
+\[
+                     J=P_0^2(T0)X^2.
+\]
+In fact the two copies on either side contribute $54$ sites each.
+Testing the starts $0\le a<123-2d$ in this word of length $123$
+gives no triples for $1\le d\le22$ or $d=24,25$.
+For clarity, this finite check can be performed by encoding the word
+as the binary integer $b$ and testing whether
+\[
+             b\ \mathbin{\&}\ (b\mathbin{\gg}d)\
+                \mathbin{\&}\ (b\mathbin{\gg}2d)
+\]
+is zero, where the operations are bitwise intersection and right shift.
+The same check on $T0X$ gives no triples of steps $1$ through $26$.
+This proves sufficiency of the list at cutoff $19$ and covers $q=1$.
+
+For $q\ge2$ there is an ordinary gap adjacent to the stretched one.
+The following local words exhibit both exceptional steps, with indices
+starting at the indicated word's first site:
+\[
+\begin{array}{c|c|c}
+ & d=23 & d=26\\ \hline
+ P_0(T0)X & 13,36,59 & 4,30,56\\
+ (T0)XX   & 9,32,55 & 3,29,55
+\end{array}
+\]
+If $i>0$ the first row occurs, and if $i=0$ the second occurs.
+Thus either forbidden step removes all $q$ stretched words. The three
+words in~\eqref{eq:base} survive every cutoff through $26$. The list
+therefore proves Theorem~\ref{th:short}.
+
+\subsection{Retention of the optimum}
+The stretched word $H_{q,i}$ contains $27k+1$ for every $0\le k\le q$.
+For $k\le i$ this is site one in its copy of $T$, and for $k>i$ it is
+site zero of the shifted copy. Thus every candidate contains a triple
+of every step in $\mults_q$, including the vacuous case $q=0$.
+Forbidding any such step strictly lowers the maximum. Conversely, if
+$S$ misses $\mults_q$, then~\eqref{eq:base-steps} guarantees that $R_q$
+still attains the upper bound. This completes Theorem~\ref{th:main}.
+
+\section{Multiplicity for arbitrary forbidden steps}\label{sec:all}
+Here we give an additional proof by residue enumeration. This section
+goes beyond the formalized statements about steps through $26$ and the
+criterion for retaining the optimum.
+
+\begin{theorem}\label{th:spectrum}
+Let $q\ge2$ and $0\le i<q$. Put
+\begin{align*}
+ \Del&=\{-4,-1,0,1,2,5\},\\
+ A_q&=\{27t+h:t\ge1,\ 2t\le q,\ h\in\Del\},\\
+ B'_q&=\{27t+14:t\ge1,\ 2t+1\le q\},
+\end{align*}
+where $t$ is integral. Then
+\[
+ \steps(H_{q,i})=
+ \begin{cases}
+  (A_q\cup B'_q)\setminus\{27i+14\}&q=2i+1,\\
+  A_q\cup B'_q&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Every site in the support is uniquely $27a+x+\delta_a$, with
+$0\le a\le q$, $x\in U$ and $\delta_a$ the indicator of $a>i$.
+For a triple in increasing order use block indices $a\le b\le c$
+and residues $x,y,z$ in this representation. When all shifts agree,
+the cyclic calculation for $U$ forces a step in $\mults_q\subseteq A_q$.
+
+Otherwise $a\le i<c$. Set $e=\delta_b$, $k=a+c-2b$ and $h=y-x+e$.
+The midpoint condition and step become
+\begin{equation}\label{eq:mid}
+        27k=2y-x-z+2e-1,\qquad d=27(b-a)+h .
+\end{equation}
+The following table gives the exact possibilities. Each row is
+obtained by taking the eight choices each of $x,y\in U$ and retaining
+$h=y-x+e$ precisely when $2y-x+2e-1-27k\in U$.
+Since $0\le x,y,z\le13$, no further $k$ can occur.
+\[
+\begin{array}{c|r|c}
+ e & k & \text{attainable }h\\ \hline
+ 0&0 &\Del\\
+ 1&0 &\Del\\
+ 0&-1 &-13\\
+ 1&1 &14
+\end{array}
+\]
+For $k=0$ the block indices are $a,a+t,a+2t$ with $t\ge1$, since
+the first and last blocks are distinct. For every $2t\le q$ with
+$t\ge1$, take $a=\max(0,i+1-2t)$. Then $a\le i<a+2t\le q$.
+Both values of $e$ allow all of $\Del$, so this case gives exactly
+$A_q$.
+
+For $k=1$ the indices are $a,a+t,a+2t+1$, and $a\le i<a+t$.
+For $k=-1$ they are $a,a+t+1,a+2t+1$, and $a+t+1\le i<a+2t+1$.
+In both cases $t\ge1$, $2t+1\le q$ and $d=27t+14$.
+As $a$ ranges from zero through $q-2t-1$, the first case permits
+precisely $0\le i\le q-t-2$ and the second precisely $t+1\le i\le q-1$.
+These unions of consecutive integer intervals omit just $i=t$ when
+$q=2t+1$ and otherwise cover all $0\le i<q$. The offset $14$ is
+distinct modulo $27$ from each element of $\Del$, proving the formula.
+\end{proof}
+
+\begin{corollary}
+Suppose $\core\subseteq S$, $q\ge2$ and $S\cap\mults_q=\varnothing$.
+Put $K=S\cap(A_q\cup B'_q)$. There are $q+3$ maximizers if $K$ is
+empty. There are four if $q=2i+1$ and $K=\{27i+14\}$ for some $i$.
+In all other cases there are three.
+\end{corollary}
+\begin{proof}
+The words of~\eqref{eq:base} always survive under the hypothesis.
+By Theorem~\ref{th:spectrum} either all stretched words survive, only
+the central one survives, or none do, in the respective cases.
+\end{proof}
+
+At $q=0,1$ all four words survive for every $S$ containing $\core$,
+since steps greater than $26$ cannot fit. At $q=3$ the length is $96$ and the optimum is $32$.
+Starting at cutoff $19$ gives six maximizers. Adding just step $41$
+leaves four, including the word whose middle gap is stretched.
+Adding step $23$ instead leaves three. Adding step $27$ lowers the
+optimum, and the classification here makes no claim about the new
+maximizers in that case.
+
+\section{Lean 4 verification architecture}
+{\raggedright
+The proof uses Lean 4.35.0 and its standard library. The module names
+below have prefix \code{Cutoff19Layer}. The file with that name imports
+the core argument and proves \code{envelope}, \code{sharp},
+\code{maximizer\_iff} and \code{multiplicity}. The maximizer predicate
+compares a legal word with every legal competitor of the same length.
+It does not presuppose the target weight.\par}
+
+\begin{itemize}
+\item \code{Base} defines the words. \code{Keys} checks the four-mask
+implication on the tree of~\cite{R} and recovers the actual terminal
+bits, including the length constraint.
+\item \code{Reduction} proves the score gap and the reduction by one
+block. \code{Class} checks the forbidden suffixes. \code{Legal} extends
+finite tests by gluing along two shared periods, whose combined length
+$54$ exceeds every relevant span. \code{Count} proves that the generated
+list has no duplicates and computes its length.
+\item \code{Sparse} treats nonconsecutive forbidden steps through $26$.
+\code{General} treats the criterion~\eqref{eq:survive} for arbitrary
+sets of steps. The proof of Theorem~\ref{th:spectrum} and its corollary
+in Section~\ref{sec:all} is a separate mathematical argument.
+\end{itemize}
+
+From the \href{https://github.com/0thernes/erdos-142-atlas}{Atlas}
+root at the revision containing this paper, run
+\begin{verbatim}
+python -B lab/neon_plateau_replay/generate_cutoff19.py --check
+python -B lab/neon_plateau_replay/check_second_layer.py
+python -B lab/neon_plateau_replay/check_layer_spectra.py --max-q 128
+cd lean
+lake build Cutoff19LayerGeneral Cutoff19LayerSparse
+lake env leanchecker --fresh Cutoff19LayerGeneral
+lake env leanchecker --fresh Cutoff19LayerSparse
+\end{verbatim}
+The Python check enumerates all $2^{15}$ short words and tests the
+candidate lists at $q=0,1,2,3$ for every subset of the seven optional
+steps $20$ through $26$. With \code{python-sat} installed, add
+\code{--sat} to the second command for a separate check at seven
+choices of $S$ per length. Each run tests the listed witnesses and
+then blocks their site assignments while leaving counter variables
+free. The third command tests the spectra of all $8\,644$ listed words
+through $q=128$. These computations are independent of the Lean proof.
+
+\begin{thebibliography}{9}
+\bibitem{R} A.~S. Donahue, \emph{Rigidity of extremal sets avoiding
+short three-term progressions}, companion note, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/99c27579/papers/cutoff19-rigidity/Rigidity.pdf}
+{Erd\H{o}s 142 Atlas}.
+\bibitem{E} T.~F. Bloom, \emph{Erd\H{o}s problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{HH} L. Halbeisen and S. Halbeisen,
+\href{https://ems.press/content/serial-article-files/45272}
+{Avoiding arithmetic progressions in cyclic groups},
+\emph{Elem. Math.} \textbf{60} (2005), 114--123.
+\bibitem{RZ} P. Raff and D. Zeilberger, \emph{Finite analogs of
+Szemer\'edi's theorem}, \href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831}, 2009.
+\end{thebibliography}
+\end{document}

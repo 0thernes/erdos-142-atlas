@@ -284,6 +284,15 @@ lean/CriticalLasserreLinearBarrier.lean	lean	leanprover/lean4:v4.35.0	no	66	0	0	
 lean/CsajbokNagyAllMSat.lean	lean	leanprover/lean4:v4.35.0	no	26	0	0	no	yes
 lean/CsajbokNagyCyclicSat.lean	lean	leanprover/lean4:v4.35.0	no	28	0	0	no	yes
 lean/CsajbokNagySaturation.lean	lean	leanprover/lean4:v4.35.0	no	31	0	0	no	yes
+lean/Cutoff19Layer.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
+lean/Cutoff19LayerBase.lean	lean	leanprover/lean4:v4.35.0	no	14	0	0	no	yes
+lean/Cutoff19LayerClass.lean	lean	leanprover/lean4:v4.35.0	no	13	0	0	no	yes
+lean/Cutoff19LayerCount.lean	lean	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
+lean/Cutoff19LayerGeneral.lean	lean	leanprover/lean4:v4.35.0	no	7	0	0	no	yes
+lean/Cutoff19LayerKeys.lean	lean	leanprover/lean4:v4.35.0	no	4	0	0	no	yes
+lean/Cutoff19LayerLegal.lean	lean	leanprover/lean4:v4.35.0	no	13	0	0	no	yes
+lean/Cutoff19LayerReduction.lean	lean	leanprover/lean4:v4.35.0	no	8	0	0	no	yes
+lean/Cutoff19LayerSparse.lean	lean	leanprover/lean4:v4.35.0	no	10	0	0	no	yes
 lean/Cutoff19Plateau.lean	lean	leanprover/lean4:v4.35.0	no	5	0	0	no	yes
 lean/Cutoff19Rigidity.lean	lean	leanprover/lean4:v4.35.0	no	14	0	0	no	yes
 lean/Cutoff19Steps.lean	lean	leanprover/lean4:v4.35.0	no	6	0	0	no	yes

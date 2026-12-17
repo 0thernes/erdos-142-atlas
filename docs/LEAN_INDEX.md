@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1333 |
+| `.lean` files indexed | 1342 |
 | Lake projects | 43 |
 | Files in no Lake project | 550 |
-| `theorem` + `lemma` declarations | 22811 |
+| `theorem` + `lemma` declarations | 22893 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 194 |
@@ -65,7 +65,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/torus_cap_bridge/lean` | `leanprover/lean4:v4.35.0` | no | 6 | 117 | 0 |
 | `lab/uniform_doubling_k` | `leanprover/lean4:v4.35.0` | no | 11 | 83 | 6 |
 | `lab/uniform_prefix_k3_wall` | `leanprover/lean4:v4.35.0` | no | 4 | 25 | 7 |
-| `lean` | `leanprover/lean4:v4.35.0` | no | 453 | 11115 | 1 |
+| `lean` | `leanprover/lean4:v4.35.0` | no | 462 | 11197 | 1 |
 | `lean/palomar_ag26_universal` | `leanprover/lean4:v4.35.0` | no | 4 | 20 | 0 |
 | `lean/palomar_ag27_spectral_sos` | `leanprover/lean4:v4.35.0` | no | 4 | 36 | 0 |
 | `lean/palomar_capset_deg6_sandwich` | `leanprover/lean4:v4.35.0` | no | 5 | 40 | 0 |
@@ -419,6 +419,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/CsajbokNagyAllMSat.lean` | `lean` | `leanprover/lean4:v4.35.0` | 26 | 0 | no | lake target (lean_lib CsajbokNagyAllMSat) |
 | `lean/CsajbokNagyCyclicSat.lean` | `lean` | `leanprover/lean4:v4.35.0` | 28 | 0 | no | lake target (lean_lib CsajbokNagyCyclicSat) |
 | `lean/CsajbokNagySaturation.lean` | `lean` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib CsajbokNagySaturation) |
+| `lean/Cutoff19Layer.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Cutoff19Layer) |
+| `lean/Cutoff19LayerBase.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib Cutoff19LayerBase) |
+| `lean/Cutoff19LayerClass.lean` | `lean` | `leanprover/lean4:v4.35.0` | 13 | 0 | no | lake target (lean_lib Cutoff19LayerClass) |
+| `lean/Cutoff19LayerCount.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Cutoff19LayerCount) |
+| `lean/Cutoff19LayerGeneral.lean` | `lean` | `leanprover/lean4:v4.35.0` | 7 | 0 | no | lake target (lean_lib Cutoff19LayerGeneral) |
+| `lean/Cutoff19LayerKeys.lean` | `lean` | `leanprover/lean4:v4.35.0` | 4 | 0 | no | lake target (lean_lib Cutoff19LayerKeys) |
+| `lean/Cutoff19LayerLegal.lean` | `lean` | `leanprover/lean4:v4.35.0` | 13 | 0 | no | lake target (lean_lib Cutoff19LayerLegal) |
+| `lean/Cutoff19LayerReduction.lean` | `lean` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | lake target (lean_lib Cutoff19LayerReduction) |
+| `lean/Cutoff19LayerSparse.lean` | `lean` | `leanprover/lean4:v4.35.0` | 10 | 0 | no | lake target (lean_lib Cutoff19LayerSparse) |
 | `lean/Cutoff19Plateau.lean` | `lean` | `leanprover/lean4:v4.35.0` | 5 | 0 | no | lake target (lean_lib Cutoff19Plateau) |
 | `lean/Cutoff19Rigidity.lean` | `lean` | `leanprover/lean4:v4.35.0` | 14 | 0 | no | lake target (lean_lib Cutoff19Rigidity) |
 | `lean/Cutoff19Steps.lean` | `lean` | `leanprover/lean4:v4.35.0` | 6 | 0 | no | lake target (lean_lib Cutoff19Steps) |
@@ -2144,6 +2153,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1333 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1342 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

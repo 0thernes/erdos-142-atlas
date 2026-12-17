@@ -2,7 +2,7 @@
 
 [Paper](PrimeBudget.pdf) · [Source](PrimeBudget.tex) · [Lean](PrimeBudget.lean) · [Proof log](../verification.txt)
 
-Fix k >= 3 and D >= 1, let R(n) = r_k(n), let H_D(n) maximize log2 independent-set count over induced hosts of maximum degree at most D, and put C = limsup H_D(n)/R(n).
+Fix $k\ge3$ and $D\ge1$, let R(n) = r_k(n), let H_D(n) maximize log2 independent-set count over induced hosts of maximum degree at most D, and put C = limsup H_D(n)/R(n).
 
 **Paper theorem.** On any sequence attaining C > 1, take x = c ln n for any fixed c > 1. With b = -log2(1-2^(-kD)), κ = -log2(1-2^(-k)) and a = b(C-1)/(C(1-κ)), the limiting lower fraction of primes up to x for which p R(ceil(n/p))/R(n) > 1+at is at least 1-1/(c(1-t)) for each fixed 0 < t < 1-1/c. The logarithmically weighted mean ratio has lower limit at least 1+a(1-1/c).
 

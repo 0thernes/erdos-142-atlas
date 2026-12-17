@@ -57,6 +57,33 @@ name = "Cutoff19Rigidity"
 name = "Cutoff19Steps"
 
 [[lean_lib]]
+name = "Cutoff19Layer"
+
+[[lean_lib]]
+name = "Cutoff19LayerBase"
+
+[[lean_lib]]
+name = "Cutoff19LayerClass"
+
+[[lean_lib]]
+name = "Cutoff19LayerCount"
+
+[[lean_lib]]
+name = "Cutoff19LayerGeneral"
+
+[[lean_lib]]
+name = "Cutoff19LayerKeys"
+
+[[lean_lib]]
+name = "Cutoff19LayerLegal"
+
+[[lean_lib]]
+name = "Cutoff19LayerReduction"
+
+[[lean_lib]]
+name = "Cutoff19LayerSparse"
+
+[[lean_lib]]
 name = "SaturationEndpoints"
 
 [[lean_lib]]

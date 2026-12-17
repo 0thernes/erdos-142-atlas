@@ -8,10 +8,10 @@ the diagram shows the structure and this table shows the size.
 
 | Directory | Tracked files |
 |---|---:|
-| lab | 3354 |
-| lean | 640 |
+| lab | 3356 |
+| lean | 649 |
 | research_notes | 343 |
-| papers | 339 |
+| papers | 341 |
 | grok-dossier | 307 |
 | erdos142-opus-computation | 306 |
 | neon4-dossier | 269 |
@@ -35,4 +35,4 @@ the diagram shows the structure and this table shows the size.
 | evals | 1 |
 | examples | 1 |
 | reports | 1 |
-| **total** | **6113** |
+| **total** | **6126** |
