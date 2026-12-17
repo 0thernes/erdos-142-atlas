@@ -35,9 +35,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .lean_source import mask_noncode
+    from .lean_source import ADMIT, NAME, NATIVE_DECIDE, SORRY, axiom_names, keyword_view, mask_noncode
 else:
-    from lean_source import mask_noncode
+    from lean_source import ADMIT, NAME, NATIVE_DECIDE, SORRY, axiom_names, keyword_view, mask_noncode
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", ".lake", ".tmp", ".cache", "target", "node_modules", "__pycache__"}
@@ -56,16 +56,12 @@ MODIFIERS = r"(?:private|protected|noncomputable|unsafe|partial|nonrec)"
 DECL_LINE_RE = re.compile(
     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)?"
     r"(?:" + MODIFIERS + r"[ \t]+)*"
-    r"(?P<kind>theorem|lemma)[ \t]+"
-    r"(?P<name>[^\s(){}\[\]:;,]+)"
+    r"(?P<kind>theorem|lemma)(?:[ \t]+|(?=«))"
+    r"(?P<name>" + NAME + r")"
 )
 BLOCK_LINE_RE = re.compile(r"^[ \t]*(?P<kind>namespace|section)[ \t]+(?P<name>[^\s]+)")
 END_LINE_RE = re.compile(r"^[ \t]*end(?:[ \t]+(?P<name>[^\s]+))?(?![A-Za-z0-9_'])")
 IMPORT_LINE_RE = re.compile(r"^[ \t]*import[ \t]+(?P<module>[^\s]+)", re.M)
-AXIOM_LINE_RE = re.compile(r"^[ \t]*axiom[ \t]+(?P<name>[^\s(){}\[\]:;,]+)", re.M)
-SORRY_RE = re.compile(r"\bsorry\b")
-NATIVE_DECIDE_RE = re.compile(r"\bnative_decide\b")
-ADMIT_RE = re.compile(r"\badmit\b")
 
 MATHLIB_RE = re.compile(r"^Mathlib(\.|$)")
 FORMAL_CONJECTURES_RE = re.compile(r"^FormalConjectures(ForMathlib)?(\.|$)")
@@ -225,7 +221,7 @@ def module_paths(project, root):
 # --------------------------------------------------------------- scanning ----
 
 
-def scan_declarations(code):
+def scan_declarations(code, keywords=None):
     """Return (declarations, sorries) found in comment-stripped Lean source.
 
     A sorry is attached to the innermost declaration that is open at its
@@ -239,7 +235,9 @@ def scan_declarations(code):
     blocks = []
     decl_stack = []
 
-    for number, line in enumerate(code.split("\n"), start=1):
+    if keywords is None:
+        keywords = keyword_view(code)
+    for number, (line, visible) in enumerate(zip(code.split("\n"), keywords.split("\n")), start=1):
         block = BLOCK_LINE_RE.match(line)
         if block:
             blocks.append((block.group("kind"), block.group("name")))
@@ -272,7 +270,7 @@ def scan_declarations(code):
                 }
             )
 
-        for _ in SORRY_RE.finditer(line):
+        for _ in SORRY.finditer(visible):
             enclosing = decl_stack[-1][1] if decl_stack else ""
             column = len(line) - len(line.lstrip())
             sorries.append(
@@ -292,9 +290,10 @@ def scan_declarations(code):
 
 def analyse_source(code):
     """Compute every per-file fact from comment-stripped Lean source."""
-    declarations, sorries = scan_declarations(code)
+    keywords = keyword_view(code)
+    declarations, sorries = scan_declarations(code, keywords)
     imports = [match.group("module") for match in IMPORT_LINE_RE.finditer(code)]
-    axioms = [match.group("name") for match in AXIOM_LINE_RE.finditer(code)]
+    axioms = axiom_names(code, keywords)
     return {
         "declarations": declarations,
         "sorries": sorries,
@@ -303,9 +302,9 @@ def analyse_source(code):
         "formal_conjectures": any(
             FORMAL_CONJECTURES_RE.match(module) for module in imports
         ),
-        "native_decide": len(NATIVE_DECIDE_RE.findall(code)),
+        "native_decide": len(NATIVE_DECIDE.findall(keywords)),
         "custom_axioms": axioms,
-        "admits": len(ADMIT_RE.findall(code)),
+        "admits": len(ADMIT.findall(keywords)),
     }
 
 

@@ -128,9 +128,9 @@ class DossierNumbers(unittest.TestCase):
         self.assertEqual(counts["lean_fence"]["declarations"],
                          sum(int(r["declarations"] or 0) for r in fence))
         real_projects = len({(r["project"] or "").strip() for r in fence
-                             if (r["project"] or "").strip() not in ("", "(none)")})
+                             if r["in_lake_project"] == "yes"})
         self.assertEqual(counts["lean_fence"]["projects"], real_projects)
-        self.assertIn("%d Lean files in %d projects" % (len(fence), real_projects), self.text)
+        self.assertIn("%d Lean files, %d named projects" % (len(fence), real_projects), self.text)
 
     def test_opus_seat_conflicts_distinct_from_atlas_seat_conflicts(self):
         with (ROOT / "seats" / "CONFLICTS.tsv").open(encoding="utf-8", newline="") as fh:

@@ -1,0 +1,249 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\hypersetup{pdftitle={Rigidity of extremal sets avoiding short three-term progressions},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ones}{\operatorname{wt}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{\bfseries Rigidity of extremal sets avoiding\\ short three-term progressions}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A\subseteq\{0,\ldots,n-1\}$ contain no three-term progression with
+positive difference at most $19$. We prove $27|A|\le 8n+104$ and classify
+all cases of equality. They occur precisely at lengths $27q+14$, with a
+unique labelled set at each length. This determines which additional
+forbidden differences, even from an infinite set, preserve the maximum.
+The proof combines a Lean-checked certificate on $32\,269$ states with a
+forced gap of thirteen unoccupied sites. It identifies exactly the cutoffs
+for which the entire family of finite maxima holds.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 68V15.\\
+\textbf{Keywords.} Arithmetic progressions, finite intervals, extremal sets,
+formal verification.
+
+\section{Introduction}
+Write $I_n=\{0,\ldots,n-1\}$, with $I_0=\varnothing$. For a set $S$ of
+positive integers let $f_S(n)$ be the maximum cardinality of a subset of
+$I_n$ containing no triple $a,a+d,a+2d$ with $d\in S$. Write $f_D$ for
+$S=\{1,\ldots,D\}$. This finite-difference model is studied by Raff and
+Zeilberger~\cite{RZ}. Its limiting density for fixed $D$ concerns a different
+quantifier from the unrestricted growth question in Erd\H{o}s problem
+142~\cite{E}. We make no inference about unrestricted asymptotics.
+
+The cyclic example of Halbeisen and Halbeisen~\cite[pp.~117, 119]{HH} has
+occupied residues
+\[
+ T=\{0,1,3,4,9,10,12,13\}\pmod {27}.
+\]
+Let $W_n=\{i\in I_n:i\bmod 27\in T\}$. Earlier Atlas work~\cite{Atlas}
+derived the affine upper bound and the finite values below by a separate
+graph computation. A cardinality bound alone does not identify the
+maximizer. We show that the final state of an equality case controls
+every site, including the boundary of the interval.
+
+\begin{theorem}\label{th:main}
+For $D\ge19$ every admissible $A\subseteq I_n$ satisfies
+$27|A|\le 8n+104$. At $D=19$ equality holds if and only if
+$n=27q+14$ for $q\in\N=\{0,1,\ldots\}$ and $A=W_n$.
+\end{theorem}
+
+\section{Preliminaries}
+Represent a subset by its binary word $w$ in increasing site order.
+Its length is $|w|$, its number of ones is $\ones(w)$, and its score is
+$\sigma(w)=27\ones(w)-8|w|$. Scores add under concatenation.
+The word of $W_{14}$ is $B=\mathtt{11011000011011}$.
+Every full period is $B0^{13}$.
+
+The digits of members of $T$ in base three belong to $\{0,1\}$.
+If $x+z\equiv 2y\pmod {27}$ with $x,y,z\in T$, reduction modulo three
+forces the three low digits to agree. Subtract this digit from each term
+and divide by three. Repeating twice gives $x=y=z$. Consequently $W_n$
+contains a triple of a given positive step $d$ exactly when
+\begin{equation}\label{eq:step}
+  27\mid d\quad\text{and}\quad 2d<n .
+\end{equation}
+Necessity follows by reduction and the length constraint. For sufficiency
+use the start $0$. In particular $W_{27q+14}$ has $8(q+1)$ sites and is
+admissible for $D\le26$.
+
+\section{Formal proof}
+\subsection{The finite certificate}
+A word is \emph{strict} if each of its nonempty prefixes has positive
+score. As long as a nonempty prefix has nonpositive score, remove it.
+The suffix remains admissible, its score weakly increases, and length
+strictly decreases. Thus an upper bound of $104$ for strict words gives
+the same bound for all words. If an original word attains that bound,
+so does every suffix obtained in this way.
+
+\begin{lemma}\label{lem:potential}
+Every nonempty strict word admissible at cutoff $19$ has score at most
+$104$. If its score is $104$, its last fourteen bits are $B$.
+\end{lemma}
+\begin{proof}
+Encode the last $38$ bits by a nonnegative integer $m$, newest bit least
+significant and missing bits zero. Put $s_b(m)=(2m+b)\bmod 2^{38}$.
+Appending $1$ is legal precisely when no pair of bits at positions
+$d-1,2d-1$ are both set for $1\le d\le19$. Appending $0$ is always legal.
+
+The accompanying finite table defines $P(m)$, taken to be zero on a
+missing key. Lean checks the following properties for every stored pair
+$(m,v)$ and checks $P(1)\ge19$:
+\begin{align*}
+ v&\le104, &v=104&\ \Longrightarrow\ m=13851,\\
+ v>8&\ \Longrightarrow\ P(s_0(m))\ge v-8,
+ &\text{$1$ legal}&\ \Longrightarrow\ P(s_1(m))\ge v+19 .
+\end{align*}
+To generate the table, start a stack with $(1,19)$. Pop a pair and
+discard it if the stored value is at least the proposed value. Otherwise
+replace the value and push the positive successors specified by these
+inequalities, using the indicated lower bounds as values. Reject any
+proposal above $104$. Each replacement increases a bounded integer on a
+finite domain. The final table has $32\,269$ positive entries. The proof
+uses the checked inequalities alone.
+
+A nonempty strict word begins with $1$. Induction on its length now gives
+$0<\sigma(w)\le P(m)$. In the zero-bit case the preceding score must
+exceed $8$, so the corresponding inequality applies. In the one-bit case
+the score rises by $19$. At equality the mask is $13851$, whose binary
+expansion is $B$. Its high bit forces length at least fourteen, even with
+zero padding.
+\end{proof}
+
+\subsection{From the terminal bits to the entire set}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The reduction and Lemma~\ref{lem:potential} give the upper bound at
+$19$, hence at every larger cutoff. At equality, $8n+104\equiv0\pmod{27}$
+forces $n=27q+14$. The reduction leaves a suffix of score $104$, so the
+original word ends with $B$. Index this suffix from zero. If a site
+$-j$ immediately before it were occupied, the corresponding $d$ in the
+following table would give $-j+d,-j+2d\in T$.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+j&1&2&3&4&5&6&7&8&9&10&11&12&13\\ \hline
+d&1&3&3&4&9&9&8&9&9&10&12&12&13
+\end{array}
+\]
+For $q>0$ all thirteen preceding positions therefore exist and are empty.
+Deleting $0^{13}B$ removes $27$ sites and eight ones, preserving the
+score and admissibility. At $q=0$ the entire word is $B$. Induction
+gives $B(0^{13}B)^q$, the word of $W_{27q+14}$. The construction in
+Section~2 proves the converse.
+\end{proof}
+
+\begin{theorem}[Additional forbidden steps]\label{th:steps}
+Suppose $\{1,\ldots,19\}\subseteq S$. Then
+\[
+ f_S(27q+14)=8(q+1)
+ \quad\Longleftrightarrow\quad
+ S\cap\{27t:1\le t\le\lfloor q/2\rfloor\}=\varnothing.
+\]
+Whenever equality holds, $W_{27q+14}$ is the unique maximizer on the
+labelled interval.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:main} leaves only one candidate of this size.
+By~\eqref{eq:step} it survives exactly when no forbidden multiple $27t$
+has $54t<27q+14$, equivalently $2t\le q$.
+\end{proof}
+
+\begin{corollary}\label{cor:cut}
+For nonnegative integer $D$ the inequality $27f_D(n)\le8n+104$ holds
+for every $n$ exactly when $D\ge19$. The identities
+$f_D(27q+14)=8(q+1)$ hold for every $q$ exactly when $19\le D\le26$.
+In this range $104$ is the least intercept at the indicated slope and
+$\lim_{n\to\infty} f_D(n)/n=8/27$.
+\end{corollary}
+\begin{proof}
+At every $D\le18$ use the residues $\{1,3,4,8,9,11\}$ modulo $19$.
+Checking the $19\cdot18$ start and step pairs modulo $19$ excludes
+nonconstant triples. At $n=176=27\cdot6+14$ there are $9\cdot6+3=57$
+occupied sites, giving score $131$ and exceeding the proposed maximum
+$56$. At $D\ge27$ Theorem~\ref{th:steps} excludes equality for all
+$q\ge2$. At $19\le D\le26$ it gives equality for every $q$. Length
+$14$ forces the intercept, and the periodic witness supplies at least
+$8\lfloor n/27\rfloor$ sites at every length. Division by $n$ and the
+upper bound give the limit.
+\end{proof}
+
+For example, adding step $54$ alone to the first nineteen steps first
+changes the maximum in this family at $q=4$. Adding every positive step
+coprime to $27$ preserves every one of these maxima. Failure of a finite
+equality at larger cutoffs does not by itself prove a strict drop in
+limiting density.
+
+\clearpage
+\section{Lean 4 verification architecture}
+{\raggedright
+All proofs use Lean 4.35.0 with the standard library.
+Prefix deletion is formalized in \code{StrictPrefixReduction}.
+The module \code{StrictPrefixCertEngine} proves the bit invariant
+and induction over a table represented by a binary search tree.
+The generated \code{Cutoff19Tree} checks the transitions and the peak by
+kernel reduction. The program generating this data need not be trusted.\par}
+
+The construction in \code{Cutoff19Plateau} feeds
+\code{Cutoff19Rigidity}, whose declarations \code{equality\_iff},
+\code{extremal} and \code{density} give the equality classification, the
+unique maximizer and the two-sided rational limit. In \code{Cutoff19Steps},
+\code{sensitivity} quantifies over arbitrary predicates on steps.
+The declarations \code{upper\_iff} and \code{plateau\_iff} handle both
+endpoints. A separate Python search checks lengths $14$ and $41$.
+An optional SAT run blocks the proposed optimizer and tests the same
+weight threshold. Neither finite test enters the Lean proof.
+
+\subsection{Reproducing the checks}
+Use the \href{https://github.com/0thernes/erdos-142-atlas}{Atlas repository}
+at the revision containing this paper. From its root, the following
+commands check the data and the two short lengths, then build the
+formalization and replay the transitive closure of the final module.
+\begin{verbatim}
+python -B lab/neon_plateau_replay/generate_cutoff19.py --check
+python -B lab/neon_plateau_replay/check_rigidity.py
+cd lean
+lake build Cutoff19Steps
+lake env leanchecker --fresh Cutoff19Steps
+\end{verbatim}
+The first command should report $32\,269$ states and peak key $13851$.
+To repeat the optional solver run, append \code{--sat} to the second
+command with \code{python-sat} and CaDiCaL 1.9.5 installed. At length
+$41$ and cutoff $19$ the instance contains $399$ progression clauses
+before encoding the size constraint. The blocking clause refers only to
+the $41$ site variables. This prevents auxiliary counter assignments
+from representing spurious second solutions.
+
+\subsection{Scope}
+The finite extremizer is unique with the left endpoint fixed. This
+statement does not classify every periodic configuration of optimal
+limiting density. The earlier full graph and the smaller table also
+certify different invariants. The former bounds future gains from a
+history. The latter bounds accumulated scores of strict prefixes.
+The smaller table suffices for this proof without verifying each edge
+of the full graph in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Atlas} A.~S. Donahue, \emph{Erd\H{o}s 142 Atlas},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/4ce50464/lab/neon_plateau_replay}
+{cutoff-19 graph replay}, revision \code{4ce50464}, 2026.
+\bibitem{E} T.~F. Bloom, \emph{Erd\H{o}s problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{HH} L. Halbeisen and S. Halbeisen,
+\href{https://ems.press/content/serial-article-files/45272}
+{Avoiding arithmetic progressions in cyclic groups},
+\emph{Elem. Math.} \textbf{60} (2005), 114--123.
+\bibitem{RZ} P. Raff and D. Zeilberger, \emph{Finite analogs of
+Szemer\'edi's theorem}, \href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831}, 2009.
+\end{thebibliography}
+\end{document}

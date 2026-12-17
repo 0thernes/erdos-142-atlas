@@ -1,7 +1,7 @@
 import CutoffWindow
 
 /-! Finite equality cases for the three-term, bounded-step density 8/27.
-The cutoff-19 graph replay supplies the affine upper bound. The periodic
+Cutoff19Tree now proves the affine upper bound independently of the graph replay. The periodic
 construction and its exact occupancy are proved here for every prefix
 length of the form 27q + 14. -/
 namespace Cutoff19Plateau
@@ -44,7 +44,7 @@ def Upper (D c : Nat) : Prop :=
   ∀ w, CutoffDensity.Admissible 3 D w → 27 * w.count true ≤ 8 * w.length + c
 
 /-- At length 27q + 14 the feasible occupancy thresholds are precisely
-those at most 8(q + 1). The external input is the cutoff-19 upper bound. -/
+those at most 8(q + 1). See Cutoff19Rigidity.threshold_iff for the unconditional theorem. -/
 theorem threshold_iff_of_upper {D : Nat} (lo : 19 ≤ D) (hi : D ≤ 26)
     (upper : Upper 19 104) (q t : Nat) :
     (∃ w : List Bool, w.length = 27 * q + 14 ∧ CutoffDensity.Admissible 3 D w ∧

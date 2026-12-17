@@ -95,7 +95,7 @@ private theorem findNonposPrefix_some {p q : Nat} {w : List Bool} :
         subst h
         exact ⟨by omega, Nat.le_refl _, by omega⟩
 
-private theorem split_prefix_case (p q : Nat) (w : List Bool) :
+theorem split_prefix_case (p q : Nat) (w : List Bool) :
     StrictPrefix p q w ∨ ∃ u v : List Bool, w = u ++ v ∧ u ≠ [] ∧ score p q u ≤ 0 := by
   cases h : findNonposPrefix p q w w.length with
   | none =>

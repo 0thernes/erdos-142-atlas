@@ -1,0 +1,30 @@
+name: Cutoff 19 rigidity
+on:
+  push:
+    paths:
+      - "lean/Cutoff19*.lean"
+      - "lean/StrictPrefix*.lean"
+      - "lean/CutoffWindow.lean"
+      - "lab/atlas_review_20261130/CutoffDensity.lean"
+      - "lab/neon_plateau_replay/**"
+      - ".github/workflows/cutoff19.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Regenerate the certificate in memory and independently test small instances
+        run: |
+          python3 -B lab/neon_plateau_replay/generate_cutoff19.py --check
+          python3 -B lab/neon_plateau_replay/check_rigidity.py
+      - name: Build the pinned Lean proof
+        working-directory: lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/lake" build Cutoff19Steps

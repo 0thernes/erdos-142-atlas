@@ -39,9 +39,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .lean_source import mask_noncode
+    from .lean_source import ADMIT, NATIVE_DECIDE, SORRY, axiom_names, keyword_view, mask_noncode
 else:
-    from lean_source import mask_noncode
+    from lean_source import ADMIT, NATIVE_DECIDE, SORRY, axiom_names, keyword_view, mask_noncode
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", ".lake", ".tmp", ".cache", "target", "node_modules", "__pycache__"}
@@ -92,10 +92,11 @@ def audit_all() -> dict:
         rel = fp.relative_to(ROOT).as_posix()
         code = mask_noncode(fp.read_text(encoding="utf-8"))
         thms = re.findall(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
-        axioms = re.findall(r"^\s*axiom\s+([A-Za-z0-9_'.]+)", code, flags=re.M)
-        sorries = len(re.findall(r"\bsorry\b", code))
-        admits = len(re.findall(r"\badmit\b", code))
-        native_decides = len(re.findall(r"\bnative_decide\b", code))
+        keywords = keyword_view(code)
+        axioms = axiom_names(code, keywords)
+        sorries = len(SORRY.findall(keywords))
+        admits = len(ADMIT.findall(keywords))
+        native_decides = len(NATIVE_DECIDE.findall(keywords))
         fenced = rel in FENCED_SORRY_CAPS
         tier = "fenced-open-or-draft" if fenced else ("external-snapshot" if rel.startswith("opus-dossier/sources/") else "proved")
 

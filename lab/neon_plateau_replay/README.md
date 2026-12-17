@@ -1,8 +1,30 @@
 # Independent replay of the cutoff-19 to cutoff-26 plateau
 
-**Computer-assisted.** The maximum limiting density of a set avoiding three-term arithmetic progressions at every positive integer step through $D$ is exactly $8/27$ for $19\le D\le26$. Neon supplied the original computation and period-27 word. This replay builds a separate integer upper-bound verifier and checks the published word through step 26. The bounded-step result leaves the unrestricted asymptotic in Erdős #142 open.
+**Lean verification and independent C++ replay.** The maximum limiting density of a set avoiding three-term arithmetic progressions at every positive integer step through $D$ is exactly $8/27$ for $19\le D\le26$. Neon supplied the original computation and period-27 word. This replay builds a separate integer upper-bound verifier and checks the published word through step 26. The bounded-step result leaves the unrestricted asymptotic in Erdős #142 open.
 
-## Reproduce
+## Equality and uniqueness · 17 December 2026
+
+**Update to CDXPL19.** The upper inequality formerly supplied by the external replay now has a Lean proof. The argument also determines every equality case. See the [four-page paper](../../papers/cutoff19-rigidity/Rigidity.pdf) and its [LaTeX source](../../papers/cutoff19-rigidity/Rigidity.tex).
+
+At cutoff 19 a word has score $27|A|-8n=104$ precisely when $n=27q+14$ and its occupied sites are $0,1,3,4,9,10,12,13$ modulo 27. The interval starts at zero. There is exactly **one** maximizing set at each of these lengths for cutoffs 19 through 26. Periodic orbits with optimal limiting density answer a different question.
+
+* [Cutoff19Tree](../../lean/Cutoff19Tree.lean) checks 32,269 positive-score states. Deleting nonpositive prefixes reduces the upper bound to strict prefixes. The sole peak key is 13851, which forces the last fourteen bits.
+* [Cutoff19Rigidity](../../lean/Cutoff19Rigidity.lean) forces the preceding thirteen bits to vanish and strips the resulting block. Induction determines the entire word. The module also proves the sharp intercept, exact thresholds and limiting density.
+* [Cutoff19Steps](../../lean/Cutoff19Steps.lean) allows any forbidden step set containing 1 through 19. The maximum at $27q+14$ stays $8(q+1)$ exactly when none of the steps $27t$ with $1\le t\le\lfloor q/2\rfloor$ is forbidden. Among ordinary cutoffs the identities hold for every $q$ precisely for $19\le D\le26$. At cutoff 18 a length-176 word has 57 sites. At cutoff 27 the length-68 optimizer from cutoff 19 is excluded.
+
+Run from the repository root with Python 3.10 or later and the pinned Lean toolchain. The data comparison runs in memory. The Lake target builds its imports, including the larger generated table. Allow several minutes and substantial memory for that module.
+
+~~~sh
+python -B lab/neon_plateau_replay/generate_cutoff19.py --check
+python -B lab/neon_plateau_replay/check_rigidity.py
+cd lean
+lake build Cutoff19Steps
+lake env leanchecker --fresh Cutoff19Steps
+~~~
+
+For an optional second check of the 41-site search, install Python package `python-sat` with CaDiCaL 1.9.5 and run [check_rigidity.py](check_rigidity.py) with `--sat`. It blocks the entire site assignment independently of the auxiliary variables. The SAT run supplies a cross-check without a retained proof log. Lean proves the general statement without invoking the solver or the Python generator.
+
+## Reproduce the full C++ graph
 
 From the repository root, run the following command with Git, Python 3 and a C++17 compiler available. The default compiler is **g++**. The **CXX** environment variable can specify another compatible compiler executable. A clone must contain the pinned Git object listed below.
 
@@ -30,7 +52,7 @@ $$
 
 **Proof.** Number the sites from zero. Each of the first $q$ full periods contributes eight sites of $T$. The remaining 14 sites contain every residue in $T$, since its largest residue is 13. Any forbidden triple would reduce to a nonconstant triple modulo 27. Thus the prefix contains $8(q+1)$ admissible sites. Conversely, any set legal at cutoff $D$ is legal at cutoff 19. Substituting $n=27q+14$ into the verified inequality $27f_{3,19}(n)\le8n+104$ gives $27f_{3,D}(n)\le216(q+1)$. The bounds agree. Already at $n=14$, the excess $27\cdot8-8\cdot14=104$ shows that 104 is the smallest possible additive constant at this slope for each of the eight cutoffs.
 
-**Formal scope.** Lean proves the construction admissible, counts its occupied sites for every $q$, and proves the exact threshold given the cutoff-19 upper inequality. The C++ replay above establishes that hypothesis. [Lean declarations](../../lean/Cutoff19Plateau.lean)
+**Original proof.** This conditional deduction remains available. The new proof discharges the upper inequality by a different certificate. It does not replay the original 19,925,242 graph edges in Lean. [Lean declarations](../../lean/Cutoff19Plateau.lean)
 
 **Priority as of 1 December 2026.** Raff's thesis and the Raff–Zeilberger table stop at cutoff 17 for triples. The authors' 2024 supplement gives periodic words through 13, skipping 12. A search of the public citation trail and of work on bounded common differences, forbidden patterns and periodic words found no earlier proof of the cutoff-19 interval upper bound. Worldwide priority remains unverified. [Raff's thesis, Figure 2.6](https://sites.math.rutgers.edu/~zeilberg/Theses/PaulRaffThesis.pdf) · [Raff–Zeilberger, table on p. 2](https://arxiv.org/pdf/0907.2831v2#page=2) · [Authors' 2024 supplement](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/szemeredi.html)
 

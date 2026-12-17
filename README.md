@@ -8,6 +8,8 @@ The [v0.27.1 release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v
 
 [Fixed steps and long arithmetic progressions](lab/fixed_cutoff/) · 17 December 2026. For each fixed step cutoff D and all sufficiently large lengths k, the maximum limiting density is 1 − 1/q, where q is the largest integer at most k coprime to every allowed step. Lean checks the finite-word estimates and periodic rigidity. The unrestricted problem remains open.
 
+[Unique extremizers for short three-term progressions](papers/cutoff19-rigidity/Rigidity.pdf) · 17 December 2026. For each cutoff from 19 through 26, exactly one subset of the labelled interval of length $27q+14$ attains $8(q+1)$ sites. [Lean proof](lean/Cutoff19Rigidity.lean) · [Which extra steps change the answer?](lean/Cutoff19Steps.lean) · [Replay and scope](lab/neon_plateau_replay/README.md)
+
 [Sharp overlap tests on the 21-grid](https://github.com/0thernes/erdos-142-frontier-dossier/tree/f691373f5918d8bba147435b34454c2ea9f74357/lab/torus_overlap) · 17 December 2026. In a hypothetical 163-point example, some line of sizes 19, 18, 18 has union at most 41 in the single-maximum profile or 45 in the double-maximum profile. Lean verifies these thresholds and sharp examples under the vertical cap constraints. The [stand-alone triple question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) remains open.
 
 

@@ -227,7 +227,7 @@ private theorem lookup_nodeOK {p q M modMask : Nat} {ok1Fn : Nat → Bool} {root
           simp only [hok, ↓reduceIte, decide_eq_true_eq] at h1
           exact h1
 
-private theorem admissible_prefix {k D : Nat} {u v : List Bool}
+theorem admissible_prefix {k D : Nat} {u v : List Bool}
     (h : Admissible k D (u ++ v)) : Admissible k D u := by
   intro start d hd hD hall
   apply h start d hd hD
@@ -245,13 +245,14 @@ private theorem strictPrefix_prefix {p q : Nat} {u v : List Bool}
   intro a b hab hne
   exact h a (b ++ v) (by rw [hab, List.append_assoc]) hne
 
-/-- Core induction: any closed finite potential `BST` bounds every strict-prefix word. -/
-theorem strict_prefix_le_of_bst {D p q M : Nat} (hD : 1 ≤ D) (hp : 0 < p) (_hpq : p < q)
+/-- Recover the state potential as well as the uniform cap. -/
+theorem strict_prefix_lookup_of_bst {D p q M : Nat} (hD : 1 ≤ D) (hp : 0 < p) (_hpq : p < q)
     (ok1Fn : Nat → Bool) (root : BST)
     (hok1 : ∀ m, ok1Gen m D = true → ok1Fn m = true)
     (hbase : q - p ≤ lookup root 1)
     (hchk : checkAll p q M (2 ^ (2 * D)) ok1Fn root root = true) :
-    ∀ w : List Bool, Admissible 3 D w → StrictPrefix p q w → score p q w ≤ (M : Int) := by
+    ∀ w : List Bool, w ≠ [] → Admissible 3 D w → StrictPrefix p q w →
+      score p q w ≤ (lookup root (maskOf D w) : Int) ∧ 0 < lookup root (maskOf D w) := by
   have hmod1 : 1 % (2 ^ (2 * D)) = 1 := by
     apply Nat.mod_eq_of_lt
     have h2 : 2 ≤ 2 * D := by omega
@@ -306,6 +307,16 @@ theorem strict_prefix_le_of_bst {D p q M : Nat} (hD : 1 ≤ D) (hp : 0 < p) (_hp
           have hstep := hnode.2.2 (hok1 _ hgen)
           simp only [Bool.toNat_true]
           omega
+  exact hnonempty
+
+/-- Core induction: any closed finite potential `BST` bounds every strict-prefix word. -/
+theorem strict_prefix_le_of_bst {D p q M : Nat} (hD : 1 ≤ D) (hp : 0 < p) (_hpq : p < q)
+    (ok1Fn : Nat → Bool) (root : BST)
+    (hok1 : ∀ m, ok1Gen m D = true → ok1Fn m = true)
+    (hbase : q - p ≤ lookup root 1)
+    (hchk : checkAll p q M (2 ^ (2 * D)) ok1Fn root root = true) :
+    ∀ w : List Bool, Admissible 3 D w → StrictPrefix p q w → score p q w ≤ (M : Int) := by
+  have hnonempty := strict_prefix_lookup_of_bst hD hp _hpq ok1Fn root hok1 hbase hchk
   intro w hadm hsp
   cases w with
   | nil =>

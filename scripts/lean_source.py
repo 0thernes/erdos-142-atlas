@@ -8,6 +8,29 @@ kernel replay and axiom inspection establish a theorem's proof dependencies.
 import re
 
 
+# Keep the original character offsets to recover exact declaration names,
+# including qualified names whose last component contains spaces.
+ESCAPED = re.compile(r"«[^»]*»")
+NAME = r"(?:«[^»]*»|[^\s«»(){}\[\]:;,])+"
+AXIOM = re.compile(
+    r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*"
+    r"(?:(?:private|protected|public|noncomputable|unsafe|nonrec)[ \t]+)*"
+    r"axiom(?:\s+|(?=«))(?P<name>" + NAME + r")", re.M
+)
+SORRY = re.compile(r"(?<![\w'])sorry(?![\w'!?])")
+ADMIT = re.compile(r"(?<![\w'])admit(?![\w'!?])")
+NATIVE_DECIDE = re.compile(r"(?<![\w'])native_decide(?![\w'!?])")
+
+
+def keyword_view(masked: str) -> str:
+    """Hide words inside escaped identifiers without changing source positions."""
+    return ESCAPED.sub(lambda m: re.sub(r"[^«»\r\n]", "_", m[0]), masked)
+
+
+def axiom_names(masked: str, keywords: str) -> list[str]:
+    return [masked[m.start("name"):m.end("name")] for m in AXIOM.finditer(keywords)]
+
+
 MARK = re.compile(
     r'--|/-|(?P<raw>\br(?P<hashes>#*)")|(?P<interp>\b(?:s!|m!|f!|dbg_trace)\s*"'
     r'|\btrace\[[^\]\n]+\]\s*")|(?P<string>")|(?P<char>\'(?:\\.|[^\\\'\n])\')'

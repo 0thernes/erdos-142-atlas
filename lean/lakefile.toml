@@ -46,6 +46,16 @@ name = "CutoffWindow"
 [[lean_lib]]
 name = "Cutoff19Plateau"
 
+# Explicit targets with their own single-threaded certificate workflow.
+[[lean_lib]]
+name = "Cutoff19Tree"
+
+[[lean_lib]]
+name = "Cutoff19Rigidity"
+
+[[lean_lib]]
+name = "Cutoff19Steps"
+
 [[lean_lib]]
 name = "SaturationEndpoints"
 
