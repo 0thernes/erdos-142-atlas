@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-MODULES = ("Cover", "Price", "Deletion", "CycleWitness", "Triangle", "CycleCount", "CycleCover", "Main", "Threshold")
+MODULES = ("Cover", "Price", "Deletion", "CycleWitness", "Triangle", "CycleCount", "CycleCover", "Main", "Threshold", "RealEndpoint")
 
 
 def main():

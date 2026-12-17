@@ -1,0 +1,27 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling Cover.lean bf5ba0ba657b0d1244f3ce390d234684367605225bf845de52655a43d7850070
+'E1.Cover.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Cover.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Price.lean a8aed322c4ff01a31564f697e0ef8fb2fa35c3bc2df0832eecfcf3c497b577e4
+'E1.Price.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Price.general_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Price.x_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Price.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Deletion.lean 6c8e348351ad7e856a4f01ee894b8b5cbfb94da85da858c1a2d2e35645cb2cee
+'E1.Deletion.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Threshold.lean 842e1b29cdde7b160eb4622ca526c5633755b38825543926910dadf2c88d0b67
+'E1.Deletion.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.valid_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.triple_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.triple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RealEndpoint.lean 2f0d4e2fbf1d39c9bfbefc8828655bfc92597f5b319de2179edfe04c79de847b
+'E1.Deletion.endpoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.uniform_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Deletion.triple_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker Cover passed
+leanchecker Price passed
+leanchecker Deletion passed
+leanchecker Threshold passed
+leanchecker RealEndpoint passed
+All five modules compiled with warnings as errors and replayed.

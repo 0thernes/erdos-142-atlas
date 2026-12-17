@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Proof-checked · 17 December.** [Item 26](lab/entropy_distance/README.md) extends the rational deletion inequality to its real endpoint for every uniformity at least three. The exact finite replay tightens the integer bound for 246 hosts. The Windows sync script now defaults to its own checkout.
+
 - [Fixed-cardinality moments](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ca65afda7535c1c9440fca720c8a6d1cc4879b2c/lab/half_triangle) · 17 December 2026. Lean verifies the finite moment bound and the half-size test for doubling. The interior-proportion corollary is paper-only.
 
 - **[Sharp copy threshold](lab/sharp_copies/README.md) · 17 December 2026.** For the quarter-size product inequality, $B\delta\ge128r/9$ suffices and the uniform coefficient is sharp. Lean checks the block estimates and limiting obstruction. The [paper](lab/sharp_copies/SharpCopies.pdf) connects them to Boolean moments and derives the conditional $pN/9$ bound on the original domain.

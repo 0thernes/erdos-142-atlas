@@ -5,6 +5,7 @@ Coordinates start at zero. An edge is a nonconstant increasing k-AP.
 """
 from fractions import Fraction as Q
 from itertools import combinations
+from math import isqrt
 
 
 def check(condition, label):
@@ -107,6 +108,16 @@ def cycle(k, points, edges):
     return count
 
 
+def endpoint_floor(v, tau, t):
+    """Exact floor of 2^v (7/8)^tau ((2+sqrt(22))/7)^t for nonnegative integers."""
+    # Work in Z[sqrt(22)]. Take the square-root floor after multiplying by
+    # the entire integer numerator. A final integral division preserves it.
+    a, b = (1 << v) * 7**tau, 0
+    for _ in range(t):
+        a, b = 2*a + 22*b, a + 2*b
+    return (a + isqrt(22*b*b)) // (8**tau * 7**t)
+
+
 def interval(n):
     """All induced 3-AP hosts in [0,n). Each mask denotes a vertex subset.
 
@@ -165,15 +176,19 @@ def interval(n):
     p, gamma, g = prices(3)
     g = Q(47789, 50000)
     bounds = {}
-    violations = 0
+    violations = stricter = 0
     first = smallest = None
     for mask, count in enumerate(counts):
         key = mask.bit_count(), tau[mask], dist[mask]
         if key not in bounds:
             v, a, b = key
             base = 2**v * p**a
-            bounds[key] = int(base * gamma**b), int(base * g**b)
-        strong, proved = bounds[key]
+            exact = endpoint_floor(v, a, b)
+            coarse = int(base * g**b)
+            check(int(base * Q(95577, 100000)**b) <= exact <= coarse, ("bracket", key))
+            bounds[key] = int(base * gamma**b), exact, coarse
+        strong, proved, coarse = bounds[key]
+        stricter += proved < coarse
         check(count <= proved, ("deletion inequality", mask, key, count, proved))
         if count > strong:
             violations += 1
@@ -185,6 +200,7 @@ def interval(n):
     check((counts[witness], tau[witness], dist[witness]) == (152, 3, 2),
           "independent interval check")
     print(f"3-AP hosts in [0,{n}): {size} checked, 0 violations at g = 47789/50000.")
+    print(f"At (2+sqrt(22))/7: 0 violations, {stricter} hosts with a smaller integer upper bound.")
     print(f"At gamma = 46/49 per deletion: {violations} violations, "
           f"first interval length {first}, minimum vertices in this scan {smallest}.")
 

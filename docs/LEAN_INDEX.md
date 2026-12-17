@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1261 |
+| `.lean` files indexed | 1262 |
 | Lake projects | 43 |
-| Files in no Lake project | 482 |
-| `theorem` + `lemma` declarations | 22086 |
+| Files in no Lake project | 483 |
+| `theorem` + `lemma` declarations | 22091 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
-| Files importing Mathlib | 187 |
+| Files importing Mathlib | 188 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 482 | 6184 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 483 | 6189 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1072,6 +1072,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/entropy_distance/Deletion.lean` | _(none)_ | _(none)_ | 10 | 0 | yes | not in any Lake project |
 | `lab/entropy_distance/Main.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/entropy_distance/Price.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
+| `lab/entropy_distance/RealEndpoint.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/entropy_distance/Threshold.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/entropy_distance/Triangle.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
 | `lab/entropy_e1/Cover.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
@@ -1504,7 +1505,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-482 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+483 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1667,6 +1668,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/entropy_distance/Deletion.lean` | 10 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_distance/Main.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_distance/Price.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/entropy_distance/RealEndpoint.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_distance/Threshold.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_distance/Triangle.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_e1/Cover.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
@@ -2004,6 +2006,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1261 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1262 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

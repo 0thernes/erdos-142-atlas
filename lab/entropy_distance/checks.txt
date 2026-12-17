@@ -9,4 +9,5 @@ k = 16, triangle on 47 vertices: I = 140728898633726
 k = 32, triangle on 95 vertices: I = 39614081220238680663311515646
 Induced triangle families and exact gaps passed for 3 <= k <= 32.
 3-AP hosts in [0,19): 524288 checked, 0 violations at g = 47789/50000.
+At (2+sqrt(22))/7: 0 violations, 246 hosts with a smaller integer upper bound.
 At gamma = 46/49 per deletion: 6 violations, first interval length 19, minimum vertices in this scan 8.

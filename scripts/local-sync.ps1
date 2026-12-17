@@ -28,7 +28,7 @@
   changing the tree, writing to remotes, or creating a release.
 
 .PARAMETER RepoPath
-  Repository root. Default is the workstation checkout on Z:.
+  Repository root. Defaults to the checkout containing this script.
 
 .PARAMETER Lean
   Run the Mathlib Lean wave and, if enough RAM is free, GrokMaxCardEnumTable.
@@ -59,7 +59,7 @@
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingWMICmdlet', '', Justification='WMI is the fallback when CIM is unavailable on Windows PowerShell 5.1.')]
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification='Names describe byte counts and check bundles.')]
 param(
-  [string]$RepoPath = 'Z:\[Vibe Coded (AI)]\OpenCode & Abliterated Heretic Uncensored\Erdos 142',
+  [string]$RepoPath = (Split-Path -Parent $PSScriptRoot),
   [switch]$Lean,
   [switch]$Certs,
   [string]$Release = '',

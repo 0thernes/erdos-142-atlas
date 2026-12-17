@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=1.13in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The exact real endpoint in deletion-distance counting},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\title{The exact real endpoint in deletion-distance counting\\
+\large A formal extension of the one-intersection test}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A branching argument bounds the number of independent sets by charging a
+factor for every vertex needed to reach a matching. Its original formal
+statement admits rational factors. We show how to take the exact algebraic
+endpoint for each finite uniform hypergraph without rounding the factor or
+changing the branching proof. For triples the factor is
+$(2+\sqrt{22})/7$. The endpoint minimizes the factor allowed by this test.
+Its optimality for the underlying counting problem is open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} Primary 05C65, 05A16. Secondary 11B25, 68V15.
+
+\section{Introduction}
+A finite set of integers gives a hypergraph by taking its nonconstant
+$k$-term arithmetic progressions as edges. The independent sets are
+exactly its progression-free subsets. More generally, fix an arbitrary
+finite $k$-uniform hypergraph $H=(U,\mathcal F)$ with $k\ge3$. Put
+$v=|U|$ and let $I(H)$ count the subsets of $U$ containing no edge.
+
+Let $\tau$ be any nonnegative integer lower bound on the size of every
+vertex cover. Let $t$ be any nonnegative integer lower bound on the size
+of a set $S\subseteq U$ such that the edges disjoint from $S$ are pairwise
+disjoint. Both minima are attained, since $S=U$ works for each.
+Deleting vertices discards all edges meeting them. Contracting those
+edges instead would change the parameter.
+
+\section{Preliminaries}
+Write $q_j=1-2^{-j}$, $u=2^{-k}$, $p=q_k$ and $a=q_{k-1}=1-2u$.
+The rational branching lemma \cite{base} states that
+\begin{equation}\label{bound}
+ I(H)\le 2^v p^\tau g^t
+\end{equation}
+whenever $g\in\Q$, $0<g\le1$, and $x=pg$ satisfies
+\[
+ x\ge a,\qquad x^2\ge q_s x+2^{-s}q_{k-s}^2
+       \quad(1\le s<k).
+\]
+The first condition pays for shortened edges. The others pay for pairs
+of full edges sharing $s$ points. We recall the reduction in \cite{test}
+to identify the precise input to the real argument.
+
+\section{Formal proof of the endpoint bound}
+\begin{theorem}\label{main}
+Put
+\[
+ g_*=\frac{1+\sqrt{1+8a^2}}{4p}.
+\]
+Then $0<g_*<1$. A rational $g$ in $(0,1]$ passes all the preceding tests
+if and only if $g\ge g_*$. Inequality \eqref{bound} holds with $g=g_*$.
+In particular, for $k=3$,
+\[
+ I(H)\le 2^v (7/8)^\tau \left(\frac{2+\sqrt{22}}7\right)^t .
+\]
+\end{theorem}
+\begin{proof}
+Let $F_s(x)=x^2-q_s x-2^{-s}q_{k-s}^2$. The difference
+\[
+ F_s(x)-F_1(x)
+ =\tfrac{u}{2}q_{s-1}q_{k-s-1}+(q_s-\tfrac12)(p-x)
+\]
+is nonnegative on $0<x\le p$. Both indices in the product are
+nonnegative, including the boundary case $s=k-1$. Also $F_1(x)\ge0$
+implies $x^2\ge a^2+x(1-x)>a^2$, hence $x>a$. Thus only
+$P(x)=2F_1(x)=2x^2-x-a^2\ge0$ is needed.
+
+The roots of $P$ are $(1\pm\sqrt{1+8a^2})/4$. The smaller is negative
+since $a>0$. The values $P(a)=a(a-1)<0$ and $P(p)=ua>0$ put the
+positive root strictly between $a$ and $p$. Dividing by $p>0$ proves
+the stated characterization, including the direction that excludes
+smaller trial factors.
+
+Fix $H,\tau,t$ and regard $B(y)=2^v p^\tau y^t$ as a real polynomial.
+If $B(g_*)<I(H)$, continuity gives a right neighborhood of $g_*$ on
+which the strict inequality persists. Since $g_*<1$, this neighborhood
+contains a rational $g$ strictly between $g_*$ and $1$. The rational
+lemma gives $I(H)\le B(g)$, a contradiction. This argument also
+applies when $t=0$, in which case $B$ is constant. Finally substitute
+$p=7/8$ and $a=3/4$ into $g_*$ to obtain the triple formula.
+\end{proof}
+
+\section{What the threshold measures}
+For triples the earlier rational choice $47789/50000$ exceeds $g_*$
+by about $6.32\cdot10^{-6}$. For a fixed host the ratio of the new
+right side to the previous one is exactly $(50000g_*/47789)^t$.
+There is no improvement for a matching. The integer set
+$\{0,1,2,3,7,9,11,18\}$ in \cite{base} has $I=152$ and minima
+$\tau=3$, $t=2$. Consequently a universal nonnegative triple factor
+must be at least $\sqrt{304/343}$, even for progression hypergraphs.
+Between this lower bound and $g_*$ the branching test alone cannot
+decide the counting problem. No estimate uniform in the length of an
+ambient interval is inferred by exchanging a limit and an extremum.
+The asymptotic question in Erd\H{o}s problem 142 \cite{erdos} remains open.
+
+\newpage
+\section{Lean 4 verification architecture}
+\setlength{\emergencystretch}{2em}
+The dependency chain begins with \texttt{Cover.lean},
+\texttt{Price.lean} and \texttt{Deletion.lean}. The predicate
+\texttt{Valid} and the theorem \texttt{independent} use rational
+arithmetic. The equivalence \texttt{valid\_iff\_one} in
+\texttt{Threshold.lean} supplies the quadratic.
+\texttt{RealEndpoint.lean} imports that module, interprets the rational
+quantities in $\R$ and applies the finite inequality with the same
+vertex set, edge family and two lower bounds throughout. In particular
+the passage to the endpoint requires neither rationality of a square
+root nor a new induction on the hypergraph. The finite example is
+checked separately in \texttt{CycleWitness.lean}.
+
+\paragraph{Reading the statements.}
+All four results below belong to the namespace
+\texttt{E1.Deletion}. The distinction between rational test inputs
+and real bounds is essential.
+\begin{description}
+\item[\texttt{endpoint\_mem}] For $k\ge3$ the real number
+\texttt{endpoint} lies in $(0,1)$. This leaves room for rational
+approximations from above.
+\item[\texttt{endpoint\_iff}] Given $g\in\Q$ with $0<g\le1$, the
+predicate \texttt{Valid} holds precisely when the image of $g$ in
+$\R$ is at least the endpoint.
+\item[\texttt{uniform\_endpoint}] The conclusion counts the elements
+of the power set of $U$ that contain no member of $\mathcal F$.
+Its hypotheses include containment in $U$, exact uniformity and
+the two lower bounds. The quantified condition for $t$ compares
+distinct surviving edges only.
+\item[\texttt{triple\_endpoint}] This identity evaluates the factor
+at $k=3$. Rewriting the general theorem with it gives the stated
+inequality for triples.
+\end{description}
+
+\paragraph{Reproduction.}
+Use Lean 4.35.0 with the corresponding Mathlib build. Compile the
+dependencies in the order above with a fresh output directory on
+the module path, then compile \texttt{RealEndpoint.lean}. The
+module prints each theorem's dependencies. Run \texttt{leanchecker}
+on the resulting modules to replay the declarations. The independent
+small-host enumeration in \cite{base} checks examples and the earlier
+rational factor. The proof of Theorem~\ref{main} does not use that
+enumeration.
+
+\begin{thebibliography}{9}
+\bibitem{base} A.~S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/counting-v1.0.0/lab/entropy_distance/distance.pdf}{Counting progression-free sets by deletion distance to a matching},
+research note, 12 December 2026.
+\bibitem{test} A.~S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/counting-v1.0.0/lab/entropy_distance/threshold.pdf}{A single quadratic for the deletion bound},
+supplement, 12 December 2026.
+\bibitem{erdos} T.~F. Bloom (ed.),
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\end{thebibliography}
+\end{document}
