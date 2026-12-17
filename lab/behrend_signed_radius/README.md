@@ -1,5 +1,7 @@
 # Signed affine Behrend kernels
 
+**17 December · Proof-checked extension.** The [unequal-weight study](https://github.com/0thernes/erdos-142-atlas/releases/tag/behrend-v1.1.0) gives the least low-mean coefficient 5/4 and then the least peak coefficient 5/12 at that mean. For signed products the upper prefactor falls from 7/2 to 8/3. The joint spectral radius remains 1/2. The study ZIP includes the standalone Lean source, both final axiom reports, the paper, and 6,305 rational cut checks. The original equal-weight result below is unchanged.
+
 **BDL4 · proof-checked · gap** · Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · 12 December 2026
 
 [Three-page verification note](radius.pdf) · [LaTeX](radius.tex) · [Standalone Lean source](SignedRadius.lean) · [Verification log](verification.txt)
