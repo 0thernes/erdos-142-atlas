@@ -57,6 +57,15 @@ class DossierNumbers(unittest.TestCase):
         self.assertIn("The density question remains open", self.text)
         self.assertIn("12/13 for k = 15", self.text)
 
+    def test_four_term_cyclic_comparison(self):
+        for item in ("Escape.pdf", "Escape.lean", "REVIEW.md"):
+            self.assertIn("docs/research/interrupted-audit/" + item, self.page)
+        for statement in ("including steps that repeat a residue",
+                          "period-56 word reaches 27/56",
+                          "period-140 word reaches 33/70", "1/1190",
+                          "first four-term progression has step 14"):
+            self.assertIn(statement, self.text)
+
     def test_companion_repository_links(self):
         base = 'https://github.com/0thernes/erdos-142-frontier-dossier'
         for path in ('', '/blob/main/docs/RESEARCH_GUIDE.md', '/blob/main/REPLICATION.md'):

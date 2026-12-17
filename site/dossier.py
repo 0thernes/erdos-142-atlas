@@ -776,6 +776,7 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
 <p><strong>Which extra steps change the maximum?</strong> Once steps 1 through 19 are forbidden, the maximum drops exactly when a further forbidden step equals 27<i>t</i> for a positive integer <i>t</i> with 2<i>t</i> &le; <i>q</i>. At length 68, step 27 first rules out the unique optimizer. At cutoff 18, a separate 176-site example has 57 occupied sites instead of 56. %s · %s · <a href="https://ems.press/content/serial-article-files/45272#page=6">Published construction</a> · %s</p>
 <h3 id="c-ladder-k4">k = 4 (exact through D = %d)</h3>
 %s
+<p><strong>How much does the cyclic restriction cost?</strong> For each cutoff from 11 through 16, the best density among periods longer than the cutoff is 8/17 if every nonzero cyclic step is forbidden, including steps that repeat a residue. Period 17 attains it. At cutoff 11 a period-56 word reaches 27/56. At cutoffs 12 and 13 a period-140 word reaches 33/70, beating 8/17 by 1/1190. Its first four-term progression has step 14. %s · %s · %s</p>
 <h3 id="c-ladder-k5">k = 5 (exact for 5 \u2264 D \u2264 %d)</h3>
 %s
 <h3 id="c-ladder-k6">k = 6 (exact through D = %d)</h3>
@@ -791,6 +792,9 @@ def current_sections(file_url, site_url: str, window_figure: str = "", root: Pat
        src("lean/Cutoff19Steps.lean", "Lean proof"),
        src("lab/neon_plateau_replay/README.md", "Finite proof and replay"),
        exact_last[4], table(["D", "\u03b2\u2084(D)", "Label", "Credit (register text)", "Register"], ladder_rows(4), "Four-term ladder"),
+       src("docs/research/interrupted-audit/Escape.pdf", "Comparison paper"),
+       src("docs/research/interrupted-audit/Escape.lean", "Lean proof"),
+       src("docs/research/interrupted-audit/REVIEW.md", "Review of 66 research questions"),
        exact_last[5], table(["D", "\u03b2\u2085(D)", "Label", "Credit (register text)", "Register"], ladder_rows(5), "Five-term ladder"),
        exact_last[6], table(["D", "\u03b2\u2086(D)", "Label", "Credit (register text)", "Register"], ladder_rows(6), "Six-term ladder"),
        src("lab/dflow17/README.md", "Proofs, verifiers and scope"),
