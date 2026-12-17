@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact Arbitrary-Precision Python 3.12 Verification Suite for AG27 / Paper 19:
-  - Link 1: Walsh-Hoffman folded-cube spectral bound, folded 7-cube alpha = 22 <= 26,
+  - Link 1: Walsh-Hoffman folded-cube spectral bound, folded 7-cube 22 <= alpha <= 26,
             exact macroscopic Omega(4^n/n) collapse (n=6..12), projective 15|H|<=341,
             and exhaustive 1024 x 1024 4-AP-free verification of the 428-element (Z/4Z)^5 witness.
   - Link 2: Exact rational Fraction checks of Shifted-Bernoulli Mobius Rank-1 identity
@@ -14,6 +14,7 @@ SPDX-License-Identifier: Apache-2.0
 """
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 from fractions import Fraction
@@ -275,7 +276,11 @@ def verify_links2_to_4() -> dict:
 
 
 def main() -> None:
-    RECEIPT_DIR.mkdir(parents=True, exist_ok=True)
+    if not __debug__:
+        raise SystemExit("AG27 verification requires Python assertions. Disable optimization.")
+    parser = argparse.ArgumentParser(description="Run the AG27 exact arithmetic checks.")
+    parser.add_argument("--check", action="store_true", help="Compare receipt bytes without writing.")
+    args = parser.parse_args()
     res = {
         "toolchain": "Python 3.12 exact Fraction/int",
         "link1": verify_link1(),
@@ -283,7 +288,13 @@ def main() -> None:
         "status": "PASS",
     }
     out_path = RECEIPT_DIR / "verify_ag27_python_receipt.json"
-    out_path.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    data = (json.dumps(res, indent=2) + "\n").encode("utf-8")
+    if args.check:
+        if not out_path.is_file() or out_path.read_bytes() != data:
+            raise SystemExit(f"Missing or stale AG27 receipt: {out_path}")
+    else:
+        RECEIPT_DIR.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(data)
     print("=== PYTHON 3.12 EXACT ARBITRARY-PRECISION AG27 AUDIT: PASS ===")
     print(f"  Link 1: (Z/4Z)^5 428 witness 4-AP-free (1024x1023 exhaustive), hist={res['link1']['z4pow5_fiber_hist']}")
     print(f"          Folded 7-cube alpha >= 22, Hoffman <= 26, eigs={res['link1']['folded_cube7_eigs']}")

@@ -178,8 +178,17 @@ class TestAG27SpectralSoS(unittest.TestCase):
             actual_hash = hashlib.sha256((LAB_DIR / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             self.assertEqual(actual_hash, expected_hash, f"SHA-256 mismatch on {rel}")
 
-        # Live exact Python replay (writes identical receipt)
-        p = subprocess.run([sys.executable, str(LAB_DIR / "verify_ag27_exact.py")], capture_output=True, text=True)
+        # Compare literal bytes after recomputation. A regression test must never
+        # refresh the evidence it is supposed to verify.
+        script = str(LAB_DIR / "verify_ag27_exact.py")
+        receipt = RECEIPT_DIR / "verify_ag27_python_receipt.json"
+        before = receipt.stat().st_mtime_ns
+        p = subprocess.run([sys.executable, script, "--check"], capture_output=True, text=True)
+        self.assertEqual(receipt.stat().st_mtime_ns, before)
+        optimized = subprocess.run([sys.executable, "-O", script, "--check"],
+                                   capture_output=True, text=True)
+        self.assertNotEqual(optimized.returncode, 0)
+        self.assertIn("requires Python assertions", optimized.stderr)
         self.assertEqual(p.returncode, 0, f"Live verify_ag27_exact.py failed: {p.stderr}")
         self.assertIn("PYTHON 3.12 EXACT ARBITRARY-PRECISION AG27 AUDIT: PASS", p.stdout)
 
