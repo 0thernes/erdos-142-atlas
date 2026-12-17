@@ -64,6 +64,7 @@ VERBS = (
 # Dispositions for sources this seat does not own.
 # ---------------------------------------------------------------------------
 _CERT_WILL = {
+    "CUTOFF27_P54": "replay Cycle54.boundaries with lab/cutoff27-period54/kernel/replay.py and verify the five RUP traces.",
     "SAT312": "replay the 312 finite upper-bound certificates; prove that first-use numbering, DIMACS serialization and parsing preserve the typed clause semantics",
     "SA_R2": "keep as the round-2 Sherali-Adams dual witness; the cheap CI re-verifies the four committed JSON certificates",
 }

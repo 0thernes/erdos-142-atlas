@@ -211,9 +211,9 @@ BOUNDS.extend([
 ])
 
 BOUNDS.extend([
-    ("CDX54EX", "four-term cyclic avoidance, period 54, steps 1 through 27", "exact maximum = 18 sites",
-     "Atlas, December 2026", "exact in restricted family", "explicit witness; native threshold-19 exhaustion and independent coset-support enumeration",
-     "computer-assisted", "lab/cutoff27-period54/verify_period54.py; lab/cutoff27-period54/README.md; priority: unverified"),
+    ("CDX54EX", "four-term cyclic avoidance, period 54, integer cutoff D ≥ 26", "maximum 22 at D=26, 18 at 27≤D≤53, zero at D≥54",
+     "Atlas, December 2026", "exact in restricted family", "parity restriction, affine classification, five Lean-checked RUP traces and explicit witnesses",
+     "proof-checked", "lab/cutoff27-period54/kernel/Cycle54Boundary.lean: Cycle54.boundaries; lab/cutoff27-period54/kernel/Cycle54.pdf; priority: unverified"),
     ("CDX54B", "four-term cyclic avoidance, period 54, steps 1 through 27", "occupied sites ≤ 21",
      "Atlas coset proof, December 2026", "finite upper", "three residue classes, each with at most seven occupied sites",
      "proof-checked", "lean/Cutoff27Period54.lean: period54_cap; lab/cutoff27-period54/README.md; AST427PER; priority: unverified"),
@@ -2112,15 +2112,15 @@ add("ASTINTERVAL", "gap", "N-flow",
 add("AST427W", "gap", "D-flow",
     "One 14-site support modulo 35 avoids every four-term progression of step 1 through 34. Every prefix of the deposited rotation contains at least two fifths of its length in occupied sites. The sharp prefix-length boundary at step 35 is 105. The width between this lower density and the inherited upper bound 11/27 is 1/135.",
     "lean/Cutoff27Period35.lean; lab/cutoff27-period35/README.md; arXiv:0907.2831; priority: unverified",
-    "Determine the unrestricted density at cutoff 27 or improve either endpoint.", "accepted", "proof-checked")
+    "Use the all-length upper certificate in lab/cutoff27-34 for the matching density of 2/5.", "accepted", "proof-checked")
 add("CDX54", "gap", "D-flow",
     "Period 54 can contain at most 21 sites at four-term cutoff 27. Each of three residue classes has at most seven sites. The Lean proof discharges the finite counting step. Separate SAT and exhaustive subset checks certify that seven is sharp in the 18-site subproblem.",
     "lean/Cutoff27Period54.lean: cap18, witness18_attains, period54_cap; lab/cutoff27-period54/receipt.json; AST427P; priority: unverified",
-    "The native search and an independent coset enumeration give the exact period-54 maximum of 18 (CDX54EX). The unrestricted density at cutoff 27 remains open.", "accepted", "proof-checked")
+    "Replay Cycle54.boundaries for the exact period-54 maxima (CDX54EX). The separate cutoff-27 density over all periods is 2/5.", "accepted", "proof-checked")
 add("AST427P", "problem", "D-flow",
     "At each four-term cutoff 27 through 34, the optimum among periods at most 81 equals 2/5. Periods up to 27 cannot have a single occupied residue. The 54 exhaustive cutoff-27 searches at larger periods visited 538,649,154 nodes. Any periodic construction attaining 11/27 at cutoff 27 must have period at least 108.",
     "lab/cutoff27-period35/periods28-81.tsv; lab/cutoff27-period35/verify.py; lab/cutoff22-lower/period_search.cpp; arXiv:0907.2831; priority: unverified",
-    "Search larger periods for a better lower bound or supply an all-period upper certificate.", "accepted", "computer-assisted")
+    "Use the all-period bound in lab/cutoff27-34 to rule out any larger density at these cutoffs.", "accepted", "computer-assisted")
 
 add("ASTFIG01", "bug", "D-flow",
     "The public three-term density diagram stopped at cutoff 18 while its caption described cutoff 19. The chart and accessible exact-value table now cover all 51 certified integer cutoffs.",
