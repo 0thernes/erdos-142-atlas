@@ -1,5 +1,7 @@
 # Counting progression-free sets by deletion distance to a matching
 
+**Subsequent study · counting v1.2.0 · paper-only.** A [matching argument](../entropy_sharp/README.md) gives the sharp triple factor $\sqrt{304/343}$ and classifies equality. The formal proof still needs the decomposition for arbitrary unmatched triples. The sections below record the earlier branching result and its original scope.
+
 [Paper](distance.pdf) · [LaTeX](distance.tex) · [Lean theorem](Main.lean) · [Eight-point certificate](CycleWitness.lean) · [Independent checks](checks.txt) · [Roadmap review, items 8–28](ROADMAP.md)
 
 **12 December 2026 · item 26 · SP-43 / E1.** Alexander Stephen Donahue, Independent Researcher, Spokane, Washington. [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648). Unrefereed. Historical priority is unverified.

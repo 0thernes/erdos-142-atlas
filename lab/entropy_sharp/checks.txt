@@ -1,0 +1,113 @@
+unmatched mass 7/8, zero masks 8 passed
+triangle  mass 23/32, zero masks 2 passed
+pentagon  mass 19/32, zero masks 2 passed
+D         mass 23/28, zero masks 2 passed
+S         mass 79/98, zero masks 4 passed
+1 FF FF  E(h^2) 43/64  fourth-power margin 1815/200704
+          weaker E(h^2) 43/64  adjusted second-moment margin 3/448
+1 FF FU  E(h^2) 1049/1568  fourth-power margin 31695/2458624
+          weaker E(h^2) 1049/1568  adjusted second-moment margin 15/1568
+1 FF FD  E(h^2) 44747/67712  fourth-power margin 132885255/4637065216
+          weaker E(h^2) 8483/12800  adjusted second-moment margin 1723/90048
+1 FF FS  E(h^2) 532523/798848  fourth-power margin 23259966663/666379829248
+          weaker E(h^2) 1049/1568  adjusted second-moment margin 907/39984
+1 FF UD  E(h^2) 22783/33856  fourth-power margin 14729727/1159266304
+          weaker E(h^2) 211627/313600  adjusted second-moment margin 2237/315168
+1 FF US  E(h^2) 13283311/19571776  fourth-power margin 7734786370527/399994492506112
+          weaker E(h^2) 6541/9604  adjusted second-moment margin 5317/489804
+1 FF DD  E(h^2) 47592499/71639296  fourth-power margin 152181942992343/5249602982772736
+          weaker E(h^2) 1710883/2560000  adjusted second-moment margin 305723/18099648
+1 FF DS  E(h^2) 1071139/1597696  fourth-power margin 26300717722248471/754405939172343808
+          weaker E(h^2) 211627/313600  adjusted second-moment margin 162857/8036784
+1 FF SS  E(h^2) 6743374963/9971220736  fourth-power margin 4446928629097559127/108413592975730868224
+          weaker E(h^2) 6541/9604  adjusted second-moment margin 598217/24980004
+1 FU FU  E(h^2) 25687/38416  fourth-power margin 19718655/1475789056
+          weaker E(h^2) 25687/38416  adjusted second-moment margin 381/38416
+1 FU FD  E(h^2) 1095865/1658944  fourth-power margin 80721254991/2783398395904
+          weaker E(h^2) 41549/62720  adjusted second-moment margin 6119/315168
+1 FU FS  E(h^2) 13040473/19571776  fourth-power margin 14127201429519/399994492506112
+          weaker E(h^2) 25687/38416  adjusted second-moment margin 1327/57624
+1 FU UD  E(h^2) 558461/829472  fourth-power margin 8531649783/695849598976
+          weaker E(h^2) 1037413/1536640  adjusted second-moment margin 52603/7721616
+1 FU US  E(h^2) 325531469/479508512  fourth-power margin 4583990471024151/240096694126793728
+          weaker E(h^2) 320569/470596  adjusted second-moment margin 15149/1411788
+1 FU DD  E(h^2) 1166978513/1755162752  fourth-power margin 89102199606729567/3151074190409334784
+          weaker E(h^2) 8388973/12544000  adjusted second-moment margin 1041799/63348768
+1 FU DS  E(h^2) 26258465/39143552  fourth-power margin 15558405078293927583/452832164988199370752
+          weaker E(h^2) 1037413/1536640  adjusted second-moment margin 3934909/196901208
+1 FU SS  E(h^2) 165273750161/244294908032  fourth-power margin 2649088228777216974303/65075259183682453651456
+          weaker E(h^2) 320569/470596  adjusted second-moment margin 1715449/72001188
+1 FD FD  E(h^2) 46756417/71639296  fourth-power margin 231065373379455/5249602982772736
+          weaker E(h^2) 1680241/2560000  adjusted second-moment margin 520217/18099648
+1 FD FS  E(h^2) 556350913/845181184  fourth-power margin 104838793666983/2089767144521728
+          weaker E(h^2) 41549/62720  adjusted second-moment margin 259907/8036784
+1 FD UD  E(h^2) 23824805/35819648  fourth-power margin 36685642726311/1312400745693184
+          weaker E(h^2) 41949449/62720000  adjusted second-moment margin 1037215/63348768
+1 FD US  E(h^2) 13886742101/20706939008  fourth-power margin 15669122851870193607/452832164988199370752
+          weaker E(h^2) 6481/9604  adjusted second-moment margin 1995767/98450604
+1 FD DD  E(h^2) 49790179517/75794375168  fourth-power margin 257472064936616559735/5943054538385083334656
+          weaker E(h^2) 339241481/512000000  adjusted second-moment margin 93972337/3638029248
+1 FD DS  E(h^2) 2117693/3195392  fourth-power margin 42064449556530020872503/854059946113253735661568
+          weaker E(h^2) 41949449/62720000  adjusted second-moment margin 47423707/1615393584
+1 FD SS  E(h^2) 7050556882685/10549551538688  fourth-power margin 6803919044784065058470391/122734594953453012992917504
+          weaker E(h^2) 6481/9604  adjusted second-moment margin 166594117/5020980804
+1 FS FS  E(h^2) 6620285761/9971220736  fourth-power margin 6091850963413461375/108413592975730868224
+          weaker E(h^2) 25687/38416  adjusted second-moment margin 26363/734706
+1 FS UD  E(h^2) 283511717/422590592  fourth-power margin 6464392051140519/188601484793085952
+          weaker E(h^2) 1037413/1536640  adjusted second-moment margin 3934909/196901208
+1 FS US  E(h^2) 165258052181/244294908032  fourth-power margin 2654276910399745643463/65075259183682453651456
+          weaker E(h^2) 320569/470596  adjusted second-moment margin 1715449/72001188
+1 FS DD  E(h^2) 592453104893/894201692672  fourth-power margin 42259064098160009068023/854059946113253735661568
+          weaker E(h^2) 8388973/12544000  adjusted second-moment margin 2796371/95023152
+1 FS DS  E(h^2) 13330647629/19942441472  fourth-power margin 6784800142790321419940535/122734594953453012992917504
+          weaker E(h^2) 1037413/1536640  adjusted second-moment margin 41294623/1255245201
+1 FS SS  E(h^2) 83902921720637/124460777226752  fourth-power margin 1081809511888821095493026679/17637849505695729534939430912
+          weaker E(h^2) 320569/470596  adjusted second-moment margin 134630399/3672060588
+1 UD UD  E(h^2) 12145225/17909824  fourth-power margin 3570253702959/328100186423296
+          weaker E(h^2) 1047752161/1536640000  adjusted second-moment margin 5421107/1552044816
+1 UD US  E(h^2) 7079371321/10353469504  fourth-power margin 2010183957291736911/113208041247049842688
+          weaker E(h^2) 323761/470596  adjusted second-moment margin 35872583/4824079596
+1 UD DD  E(h^2) 25379994721/37897187584  fourth-power margin 39989378279937860415/1485763634596270833664
+          weaker E(h^2) 8472650209/12544000000  adjusted second-moment margin 167669255/12733102368
+1 UD DS  E(h^2) 1079521/1597696  fourth-power margin 7054008877180977384447/213514986528313433915392
+          weaker E(h^2) 1047752161/1536640000  adjusted second-moment margin 662114309/39577142808
+1 UD SS  E(h^2) 3594266181025/5274775769344  fourth-power margin 1209818470130184407769279/30683648738363253248229376
+          weaker E(h^2) 323761/470596  adjusted second-moment margin 5067111733/246028059396
+1 US US  E(h^2) 4126736284969/5985225246784  fourth-power margin 956239192135239590928495/39061424325005392804286464
+          weaker E(h^2) 16008001/23059204  adjusted second-moment margin 678669017/59976989604
+1 US DD  E(h^2) 14792646746641/21907941470464  fourth-power margin 17231764522799959138302687/512649482654480554830856192
+          weaker E(h^2) 654481/960400  adjusted second-moment margin 338339167/19788571404
+1 US DS  E(h^2) 332863225249/488589816064  fourth-power margin 2916888796169084533152117663/73671440620810171048998731776
+          weaker E(h^2) 323761/470596  adjusted second-moment margin 5067111733/246028059396
+1 US SS  E(h^2) 2095138325927761/3049289042055424  fourth-power margin 485331643763802865051478173791/10587119165793861653347393404928
+          weaker E(h^2) 16008001/23059204  adjusted second-moment margin 74632122367/3058826469804
+1 DD DD  E(h^2) 53043268852561/80190448927744  fourth-power margin 284430871422461835466559583/6728108270687599302830718976
+          weaker E(h^2) 68518821121/102400000000  adjusted second-moment margin 16569455657/731243878848
+1 DD DS  E(h^2) 2255965009/3380724736  fourth-power margin 46653569761443202178069035551/966877848755030101127518486528
+          weaker E(h^2) 8472650209/12544000000  adjusted second-moment margin 8511891107/324694110384
+1 DD SS  E(h^2) 7510622723494801/11161425527931904  fourth-power margin 7570126901039338427828934125535/138947344008424342197229934608384
+          weaker E(h^2) 654481/960400  adjusted second-moment margin 30344917517/1009217141604
+1 DS DS  E(h^2) 26851738225/39884882944  fourth-power margin 7516119315427872559494644204511/138947344008424342197229934608384
+          weaker E(h^2) 1047752161/1536640000  adjusted second-moment margin 7495204223/252304285401
+1 DS SS  E(h^2) 168999558000289/248921554453504  fourth-power margin 1201831747771122460698002246930847/19967738874000112623586789977751552
+          weaker E(h^2) 323761/470596  adjusted second-moment margin 420303198383/12547431029196
+1 SS SS  E(h^2) 1063708616719875025/1553519421344318464  fourth-power margin 189815556807440989647122568454799199/2869508579567246447982355571572473856
+          weaker E(h^2) 16008001/23059204  adjusted second-moment margin 5807238365717/156000149960004
+m=1 checked 45 patterns, least fourth-power margin 1815/200704 at FF/FF
+m=1 weaker checked 45 patterns, least adjusted second-moment margin 5421107/1552044816 at UD/UD
+2 F  F   E(h^2) 43/64  fourth-power margin 1815/200704
+          weaker E(h^2) 43/64  adjusted second-moment margin 3/448
+2 F  D   E(h^2) 45613/67712  fourth-power margin 7804785/662437888
+          weaker E(h^2) 8641/12800  adjusted second-moment margin 617/90048
+2 F  S   E(h^2) 541645/798848  fourth-power margin 13461406167/666379829248
+          weaker E(h^2) 533/784  adjusted second-moment margin 241/19992
+2 D  D   E(h^2) 48622729/71639296  fourth-power margin 407134143/40282095616
+          weaker E(h^2) 1745041/2560000  adjusted second-moment margin 66617/18099648
+2 D  S   E(h^2) 577392841/845181184  fourth-power margin 13990650071663151/754405939172343808
+          weaker E(h^2) 841/1225  adjusted second-moment margin 17783/2009196
+2 S  S   E(h^2) 6857992969/9971220736  fourth-power margin 2887966957859375535/108413592975730868224
+          weaker E(h^2) 26569/38416  adjusted second-moment margin 86273/6245001
+m=2 checked 6 patterns, least fourth-power margin 1815/200704 at F/F
+m=2 weaker checked 6 patterns, least adjusted second-moment margin 66617/18099648 at D/D
+Eight-point 3-AP witness verified, pentagon multiplicities 1 2 1 2 1, I=152, tau=3, t=2
+All local rational checks passed. Graph decomposition and induction are separate.

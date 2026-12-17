@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Item 26 · Sharp deletion factor for triples · 17 December 2026 · paper-only.** The [new manuscript](lab/entropy_sharp/Sharp.pdf) gives $\sqrt{304/343}$ per deletion, with equality on eight integers. [Lean proves the paired case](lab/entropy_sharp/Perfect.lean) and [reduces the general bound](lab/entropy_sharp/Accounting.lean) to a remaining decomposition. [Proof status and replay](lab/entropy_sharp/README.md). The all-length count and Erdős #142 remain open.
+
 - **Three open questions · Study 1.0.0 · 17 December 2026.** A hypothetical 44-point set on 212 sites must have 6 to 19 points in each residue class modulo three. For 65 points on 365 sites, the range is 3 to 31. The [four papers and replay files](lab/three_questions/README.md) also give a matching criterion for slow variation and a prime-density test for excess counting. The interval restrictions are computer-assisted. All three questions remain open.
 
 - **SP-46 and SP-35 · 17 December 2026 · gap.** Added [paired prefixes](lab/paired_prefix/README.md) and [translated gaps](lab/translated_gaps/README.md), study versions 1.0.0. The discrete estimates and the conditional strict prefix theorem are proof-checked. The logarithmic-density and growing-threshold conclusions are derived in the papers.

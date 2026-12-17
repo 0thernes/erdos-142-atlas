@@ -1,0 +1,413 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The sharp deletion penalty for independent sets in triple systems},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pat}{\mathcal P}
+\newcommand{\om}{\mathrm{ord}}
+\title[The sharp deletion penalty for triples]{The sharp deletion penalty for independent sets in triple systems}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Research manuscript. Independent review and priority assessment are pending.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 05C65, 05C69. Secondary 05D40, 11B25}
+\keywords{independent sets, triple systems, deletion distance, arithmetic progressions}
+\begin{document}
+\begin{abstract}
+Let $\tau$ be the transversal number of a finite triple system on $v$ points
+and $t$ the fewest points whose deletion leaves pairwise disjoint triples.
+We prove that the number of independent sets is at most
+$2^v(7/8)^\tau(304/343)^{t/2}$.
+The factor is sharp even for the induced three-term progressions in a finite
+set of integers. We characterize equality by a five-cycle with two doubled
+links, together with isolated triples and points. The proof reduces to point
+degree at most two, chooses a matching of the triples and estimates the
+remaining functions by repeated Cauchy--Schwarz.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $I(\HH)$ for the number of independent sets, including the empty set,
+of a finite family $\HH$ of distinct three-element subsets of $V$.
+A transversal meets every triple. Deleting a point discards all triples
+containing it. The parameters $\tau$ and $t$ are respectively the minimum
+transversal size and the minimum number of deletions needed for the
+remaining triples to be pairwise disjoint. Set
+\[
+ P(\HH)=2^{-|V|}I(\HH),\qquad
+ p=\frac78,\qquad x=\sqrt{\frac{19}{28}},\qquad
+ g=\frac xp=\sqrt{\frac{304}{343}}.
+\]
+A cover argument of Yang \cite{Yang} gives $P\le p^\tau$.
+The Atlas deletion study \cite{Atlas} records the factor
+$(2+\sqrt{22})/7$ obtained by branching on two intersecting triples.
+The obstruction to improving that test is local. The proof below uses
+information about the rest of the family.
+
+\begin{definition}
+The system $\pat$ has five triples ordered cyclically. Consecutive
+intersections have sizes $1,2,1,2,1$ in this order, and all other
+intersections are empty. It has eight points, one of them private
+to the triple between the two single links.
+\end{definition}
+
+\begin{theorem}\label{t:main}
+For every finite triple system
+\begin{equation}\label{eq:main}
+ I(\HH)\le 2^{|V|}p^\tau g^t.
+\end{equation}
+Equality holds precisely for disjoint unions of copies of $\pat$, isolated
+triples and isolated points. The smallest nonnegative constant that can
+replace $g$ is the same for all triple systems and for induced systems of
+three-term arithmetic progressions in the integers.
+\end{theorem}
+
+The application concerns a finite stability term. For fixed $k\ge3$ the
+all-length counting problem asks whether $\log_2 I_k(N)\sim r_k(N)$,
+where $I_k(N)$ counts the progression-free subsets of $[N]$ and $r_k(N)$
+is their largest size. An asymptotic formula for $r_k(N)$ itself is the
+subject of Erd\H{o}s problem 142 \cite{Bloom}. Our theorem leaves both
+questions open.
+
+\section{Preliminaries and the degree reduction}
+Choose each point independently with probability $1/2$. A triple is
+satisfied if some bit is zero. Thus $P$ is the probability that all
+triples are satisfied. We call the points with bit zero the cover.
+
+\begin{lemma}\label{l:high}
+If \eqref{eq:main} holds for all systems of maximum point degree at most
+two, it holds for every system. It is strict if some point has degree
+at least three.
+\end{lemma}
+\begin{proof}
+Induct on $|V|$. Querying a zero discards every incident triple. Querying
+a one removes that point from the unsatisfied constraints, leaving
+possibly shorter edges. A branch with an empty constraint contributes
+zero. Keep querying until no shortened constraint remains.
+At a leaf with $b$ zeros and $r$ ones the residual system has parameters
+at least $\tau-b,t-b$. Indeed the $b$ zeros together with any residual
+solution suffice for the original problem, since every surviving triple
+is unqueried. By induction the contribution relative to $p^\tau g^t$
+is at most $a^b 2^{-r}$, where
+\[
+ a=(2x)^{-1}=\sqrt{7/19}<61/100,\qquad z=3a/2.
+\]
+The inequality remains valid if either lower bound is negative.
+We may budget $a$ for a zero and $1/2$ for a one. A shortened pair
+costs at most $z<1$ by querying through the first zero, and a singleton
+costs $a<1$. Hence, after a prescribed sequence of queries, completing
+the shortened constraints never increases its bound. This last assertion
+follows by induction on the remaining number of unqueried points.
+
+Take a point of degree at least three. A zero costs $a$. A one leaves
+three distinct pairs from any three of its incident triples.
+If these are disjoint their joint cost is at most $z^3$.
+Otherwise query a point in two pairs. If all three contain it, its zero
+suffices and its one forces three zeros. If it lies in just two, its zero
+leaves the third pair and its one forces two zeros.
+The respective upper bounds are
+\[
+ z^3,\qquad a+\tfrac12 a^3,\qquad az+\tfrac12 a^2.
+\]
+Each is less than $77/100$ by substitution of $61/100$ for $a$.
+The total cost is less than $61/100+(77/100)/2<1$. Additional constraints
+are handled by the completion argument above.
+\end{proof}
+
+\section{Matching the triples}
+Assume henceforth that every point has degree at most two. Make a graph
+whose nodes are triples and whose links are shared points. Private points
+give no link. Each node has three sites in total. Two nodes can have one
+or two links. Choose a maximum matching $M$ of nodes, breaking ties by
+maximizing the number of matched pairs with two links. Write $b=|M|$,
+and let $u$ be the number of unmatched nodes.
+\begin{lemma}\label{l:match}
+We have $t\le b$ and $\tau\le b+u$. It suffices to show
+\begin{equation}\label{eq:match}
+ P(\HH)\le p^u x^b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Unmatched nodes are pairwise nonadjacent by maximality. Delete a shared
+point of each matched pair. The surviving triples are disjoint.
+Adding one point per unmatched node gives a transversal. Now
+$p^u x^b=p^{b+u}g^b\le p^\tau g^t$.
+\end{proof}
+
+Call a site on a matched node an input from $U$ if it links to an
+unmatched node. No unmatched node supplies two sites to the same endpoint
+of a pair. Otherwise that pair is single and we could match the endpoint
+to the unmatched node by a double link instead. Also if both endpoints
+of a pair receive unmatched inputs, they come from the same node,
+since two different nodes would augment the matching.
+
+Classify the pairs as follows.
+\begin{itemize}
+\item A double pair with inputs from $U$ at both ends forms a triangle
+with their common unmatched node. A double pair with exactly one such
+input has type $D$.
+\item A single pair with two such inputs at one end has type $S$. They
+come from distinct nodes, so the opposite end has no such input.
+\item Other pairs are ordinary. An ordinary double has no unmatched
+input and an ordinary single has at most one on each side.
+\end{itemize}
+A $D$ or $S$ has one or two output sites respectively on the end opposite
+its inputs. Suppose two such output ends are linked. Replace the two
+matched pairs by that link and one unmatched input link at each of their
+opposite ends. This augments $M$ whenever we can choose distinct
+unmatched nodes, in particular whenever either pair has type $S$.
+Thus only two pairs of type $D$ with the same unmatched node can be
+joined. They form a pentagon. Each triangle or pentagon uses all sites
+of its matched pairs and two at its unmatched node. These pieces are
+disjoint in nodes and have at most one external link.
+
+Both outputs of an $S$ cannot meet the same ordinary node. That node
+would be matched singly. Replace the two single matches by the double
+link from the output end to the ordinary node and one link to an unmatched
+input of the $S$. This preserves size and increases the number of double
+matches. Consequently, after removing the closed pieces, each output
+is private or goes to an ordinary node, and two outputs of one $S$ enter
+distinct nodes. They can enter opposite sides of a single pair.
+
+\section{Eliminating constraints}
+We use the following elementary comparison to avoid an independence
+assumption on outputs.
+\begin{lemma}\label{l:mask}
+Fix a collection of nodes to eliminate. Let $Y$ denote their output bits
+and $\mu$ the unnormalized distribution on $Y$ including the constraints
+of the collection. Suppose that each outside node uses at most one bit
+of $Y$ and all inputs and internal bits of the collection are independent
+of the other outside variables. If for every set $R$ of outputs
+\[
+ \mu\{Y_i=0\ (i\in R)\}\le C\prod_{i\in R}(1-q_i),
+\]
+we may upper bound the probability by extracting $C$, dropping the
+collection and making its outputs independent bits of means $q_i$.
+\end{lemma}
+\begin{proof}
+Fix every outside variable except the outputs. The outside constraints
+are either impossible, or require exactly a specified subset of outputs
+to be zero with the rest unrestricted. Apply the assumed inequality and
+average. Remaining constraints are still individual node constraints, so
+the argument can be repeated.
+\end{proof}
+
+\subsection*{Unmatched nodes}
+Eliminate every triangle and pentagon together with its unmatched node.
+For fixed external bits $i,j$ the success probability of a double pair is
+$L(i,j)=1$ when $i=j=0$ and $3/4$ otherwise. Let $y$ be the third bit at
+the unmatched node and let $i,j,c$ be independent fair bits.
+For a triangle average $(1-ijy)L(i,j)$ and for a pentagon average
+$(1-ijy)L(i,c)L(c,j)$. The resulting table is
+\[
+\begin{array}{c|ccc|c}
+ &y=0&y=1&\text{mean}&\Prob(y=0\mid\text{success})\\ \hline
+ \text{triangle}&13/16&10/16&23/32&13/23\\
+ \text{pentagon}&85/128&67/128&19/32&85/152
+\end{array}
+\]
+The last column is at most $4/7$ and $23/32<px$, $19/32=px^2$.
+Use Lemma~\ref{l:mask} with output mean $3/7$. A remaining unmatched
+node by itself has mass $p$ and has mass $2^{-r}\le p(4/7)^r$ when
+$r\ge1$ specified sites must be zero. No outside node receives two
+sites from it. Apply the lemma again. We retain the symbol $U$ for all
+these outputs, including the third site of a closed piece.
+
+\subsection*{The remaining $D$ and $S$ pairs}
+For $D$ the weights at output zero and one, after averaging the input
+and the double link, are $25/28$ and $3/4$. The mass is $d=23/28$.
+The normalized zero probability $25/46$ is at most $11/20$. We use output
+mean $9/20$.
+For $S$ the weight is $89/98=1-(3/7)^2/2$ unless both outputs are one,
+when it is $1/2$. The mean is $s=79/98$. The normalized probabilities
+for forcing one specified zero and for forcing both zeros are
+$89/158\le4/7$ and $89/316\le(4/7)^2$. Thus we may use two independent
+outputs of mean $3/7$. These applications of Lemma~\ref{l:mask} include
+private outputs by imposing no condition on them.
+
+\section{The ordinary pairs}
+Keep all fair external bits, including private ones, and integrate the other
+external bits and the shared bits internal to each ordinary pair.
+The input symbols, their means and the factors allowed in a squared norm
+estimate are
+\[
+\begin{array}{c|cccc}
+ \text{symbol}&F&U&D&S\\ \hline
+ \text{mean}&1/2&3/7&9/20&3/7\\
+ \text{factor}&1&1&C_D=201/200&C_S=51/50 .
+\end{array}
+\]
+For a side $A$ let $a_A$ be the product of the nonfair means,
+$\alpha_A=2^{-\#F(A)}$ and $i_A$ the indicator that all its fair bits
+are one. Empty products are one. If the pair has $m$ common sites its
+conditional success probability is
+\[
+ h=1-2^{-m}(i_Aa_A+i_Ba_B-i_Ai_Ba_Aa_B).
+\]
+Indeed failure requires all common sites to be selected and at least one
+side to be completely selected. The two sides have disjoint sites.
+Each remaining bit appears in at most two functions. The read-twice case
+of Finner's inequality \cite{Finner} gives
+\begin{equation}\label{eq:fin}
+ \E\prod h\le\prod(\E h^2)^{1/2}.
+\end{equation}
+For completeness, average first over a single bit, applying
+Cauchy--Schwarz to the two functions using it, with a dummy constant one
+if necessary. Replace those functions by their conditional root mean
+squares. The remaining dependencies still satisfy the same condition,
+and the full second moment of each factor is preserved. Induct on the
+number of bits.
+
+\begin{lemma}\label{l:table}
+For an ordinary pair with $r_D,r_S$ inputs of the indicated types,
+\[
+ R=\frac{\E h^2}{C_D^{r_D} C_S^{r_S}}<x^2.
+\]
+\end{lemma}
+\begin{proof}
+Here are the complete finite calculation and its loop bounds.
+For $m=1$ the side list is $FF,FU,FD,FS,UD,US,DD,DS,SS$.
+For $m=2$ it is $F,D,S$. For each unordered pair of sides, allowing
+repetition, write $w_A(1)=\alpha_A$, $w_A(0)=1-\alpha_A$ and likewise
+for $B$. Evaluate
+\[
+ R=C_D^{-r_D} C_S^{-r_S}
+ \sum_{i,j\in\{0,1\}} w_A(i)w_B(j)
+ \big[1-2^{-m}(i a_A+j a_B-ij a_A a_B)\big]^2 .
+\]
+The table gives the minimum gap by exact rational arithmetic.
+\[
+\begin{array}{c|r|c|c}
+ m&\text{cases}&\text{minimizer}&\min(19/28-R)\\ \hline
+ 1&45&UD,UD&5421107/1552044816\\
+ 2&6&D,D&66617/18099648
+\end{array}
+\]
+For example, the first minimizing pair has no fair sites and
+$a_A=a_B=27/140$. Its value is
+$[1-27/140+(27/140)^2/2]^2(200/201)^2$.
+The companion Lean file checks strict comparison over the ordered symbols
+directly. The two positive gaps also follow by the displayed finite sum.
+\end{proof}
+
+\section{Proof of the theorem}
+Let $n_D,n_S$ count the remaining pairs of the two special types,
+$n_{\om}$ the ordinary pairs, and $c$ the number of matched pairs
+already absorbed in triangles and pentagons. We have
+$b=c+n_D+n_S+n_{\om}$. Each $D$ supplies at most one site, and
+each $S$ at most two. Since
+\[
+ d^2 C_D<x^2,\qquad s^2 C_S^2<x^2,
+\]
+the extracted masses, \eqref{eq:fin} and Lemma~\ref{l:table} yield
+\[
+ P^2\le p^{2u} x^{2c} (d^2 C_D)^{n_D}
+       (s^2 C_S^2)^{n_S} x^{2n_{\om}}\le p^{2u} x^{2b}.
+\]
+This proves \eqref{eq:match}, hence \eqref{eq:main} by
+Lemmas~\ref{l:match} and~\ref{l:high}.
+
+Strictness holds for a high-degree point, an ordinary pair, a remaining
+$D$ or $S$, or a triangle. In their absence only pentagons and unmatched
+nodes remain. No two unmatched nodes are adjacent, so all third sites of
+the pentagons are private. The unmatched nodes outside the pentagons
+are isolated. Conversely, a pentagon has $\tau=3$ since each site covers
+at most two of five nodes and three suffice. One deletion leaves at least
+three nodes, which cannot be independent on a five-cycle. Two matched
+links suffice, giving $t=2$. Its probability $19/32=p^3g^2$ gives equality.
+The parameters add and the probabilities multiply over components.
+
+Finally, take $V=\{0,1,2,3,7,9,11,18\}$. Testing the midpoint of each
+pair of distinct endpoints gives exactly the following triples in cyclic
+order:
+\[
+ (0,9,18),\quad(0,1,2),\quad(1,2,3),\quad(3,7,11),\quad(7,9,11).
+\]
+These form $\pat$, with $I=152$ and $t=2>0$. A smaller nonnegative
+factor would fail on this induced integer host. This proves
+Theorem~\ref{t:main}. \qed
+
+\section{Two consequences}
+\begin{corollary}\label{c:perfect}
+Suppose every point belongs to at most two triples and the triples can
+be partitioned into $b$ intersecting pairs. Then
+$P(\HH)^2\le (43/64)^b$.
+\end{corollary}
+\begin{proof}
+There are no unmatched nodes. For a pair with $m$ common sites the
+probability that neither side has every external bit on is
+$(1-2^{-(3-m)})^2$. On that event $h=1$, and otherwise $h=1-2^{-m}$.
+The second moment is $43/64$ for both $m=1$ and $m=2$.
+Apply \eqref{eq:fin} to these pairs.
+\end{proof}
+
+\begin{corollary}\label{c:entropy}
+For $U\subseteq [N]$ let $H(U)$ be the base-two logarithm of its
+number of three-term-progression-free subsets. Write $H_1(N)$ for
+the maximum over hosts whose induced triples are disjoint. With
+$\kappa=-\log_2 p$, $\delta=-\log_2 g$ and
+$B=\kappa r_3(N)+(1-\kappa)|U|$, one has
+\[
+ H(U)\le\min\{B-\delta t,H_1(N)+t\}
+ \le \frac{B+\delta H_1(N)}{1+\delta}.
+\]
+\end{corollary}
+\begin{proof}
+The complement of a transversal is independent, so
+$\tau\ge |U|-r_3(N)$. Take logarithms in \eqref{eq:main}.
+Restriction after $t$ deletions has fibres of size at most $2^t$.
+Average the resulting two bounds with weights $1/(1+\delta)$ and
+$\delta/(1+\delta)$.
+\end{proof}
+The weight of $H_1(N)$ in the comparison of \cite{Atlas} increases from
+approximately $0.06126$ to $0.08009$. This improves that estimate when
+$H_1(N)<B$. On a host that already has disjoint triples $t=0$, so the
+penalty alone cannot supply an all-length estimate.
+
+\section{Lean 4 verification architecture and scope}
+The calculation uses Lean 4.35.0 and Mathlib. The file
+\texttt{HighDegree.lean} proves the reduction for the upper bound with
+an explicit low-degree hypothesis. The finite averages in
+\texttt{Finner.lean} prove \eqref{eq:fin} for arbitrary finite families
+with the stated dependency condition. The exact rational checks in
+\texttt{Ports.lean} verify the two closed-piece evaluations, the
+forced-zero comparisons and all ordinary local bounds.
+The eight-point instance is checked independently by
+\texttt{CycleWitness.lean} in the earlier study \cite{Atlas}.
+The files \texttt{Matching.lean} and \texttt{CoverMatching.lean} give the
+matching exchanges, the two cardinality bounds and the conditional
+reduction. The averaging and forced-zero comparison lemmas are in
+\texttt{Average.lean} and \texttt{Masks.lean}. Corollary~\ref{c:perfect}
+is proved for actual finite families in \texttt{Perfect.lean}.
+In \texttt{Accounting.lean}, the explicit hypothesis
+\texttt{StageExists} asks for the data after eliminating the exceptional
+pieces, including the upper estimate for that elimination, the port counts
+and the identification of each local second moment. The paper constructs
+these data. The formal proof still needs the construction for arbitrary
+unmatched nodes. The equality classification and
+Corollary~\ref{c:entropy} are also paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom} T. F. Bloom, ed., \emph{Erd\H{o}s problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{Atlas} A. S. Donahue, \emph{Counting progression-free sets by
+deletion distance to a matching}, with supplements and source code,
+Erd\H{o}s 142 Atlas, counting-v1.1.0, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/47aed916e5ed328c8f0813d79f5c3d71f38b4c72/lab/entropy_distance}{Pinned study}.
+\bibitem{Finner} H. Finner, A generalization of H\"older's inequality
+and some probability inequalities, \emph{Ann. Probab.} \textbf{20} (1992),
+1893--1901.
+\bibitem{Yang} T. Yang, \emph{Hypergraph containers with deferred
+constraints}, 2026, \href{https://arxiv.org/abs/2611.39808}{arXiv:2611.39808},
+Section 5.
+\end{thebibliography}
+\end{document}

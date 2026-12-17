@@ -2,6 +2,8 @@
 
 **Atlas v0.27.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Item 26 · Sharp deletion factor for triples · 17 December 2026 · paper-only.** The [new manuscript](lab/entropy_sharp/Sharp.pdf) gives $\sqrt{304/343}$ per deletion, with equality on eight integers. [Lean proves the paired case](lab/entropy_sharp/Perfect.lean) and [reduces the general bound](lab/entropy_sharp/Accounting.lean) to a remaining decomposition. [Proof status and replay](lab/entropy_sharp/README.md). The all-length count and Erdős #142 remain open.
+
 **Three open questions · Study 1.0.0 · 17 December 2026.** A hypothetical 44-point set on 212 sites must have 6 to 19 points in each residue class modulo three. For 65 points on 365 sites, the range is 3 to 31. The [four papers and replay files](lab/three_questions/README.md) also give a matching criterion for slow variation and a prime-density test for excess counting. The interval restrictions are computer-assisted. All three questions remain open.
 
 **Infinite prefixes and adjacent gaps · 17 December 2026.** The [paired construction](lab/paired_prefix/README.md) gives one infinite set with liminf at least $1/4$ and ratio at least $4/15-\varepsilon$ outside a set of logarithmic density zero for each $\varepsilon>0$. A [Lean theorem](lab/paired_prefix/Limits.lean) gives a strict improvement under an explicit doubling hypothesis. The [translated interval estimate](lab/translated_gaps/README.md) bounds the frequency of small additive gaps for each fixed index. Both all-length questions remain open.
@@ -201,7 +203,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 ## Start here
 
-[Counting release](https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.0.0) · [Sharper deletion bound](lab/entropy_distance/README.md) · [Five-way comparison of the external tower results](docs/research/REFLECTION_DOUBLING.md)
+[Counting study](lab/entropy_sharp/README.md) · [Sharper deletion bound](lab/entropy_distance/README.md) · [Five-way comparison of the external tower results](docs/research/REFLECTION_DOUBLING.md)
 
 **12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal k-AP-free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md)
 

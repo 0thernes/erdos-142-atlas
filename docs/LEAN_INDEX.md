@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1309 |
+| `.lean` files indexed | 1333 |
 | Lake projects | 43 |
-| Files in no Lake project | 526 |
-| `theorem` + `lemma` declarations | 22592 |
+| Files in no Lake project | 550 |
+| `theorem` + `lemma` declarations | 22811 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
-| Files importing Mathlib | 189 |
+| Files importing Mathlib | 194 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 0 |
 | Files declaring a custom `axiom` | 0 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 526 | 6655 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 550 | 6874 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1098,6 +1098,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/entropy_e1/Scalar.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
 | `lab/entropy_e1/Stability.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
 | `lab/entropy_exchange/ExchangeBounds.lean` | _(none)_ | _(none)_ | 212 | 0 | no | not in any Lake project |
+| `lab/entropy_sharp/Accounting.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
+| `lab/entropy_sharp/Average.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `lab/entropy_sharp/CoverMatching.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/entropy_sharp/Finner.lean` | _(none)_ | _(none)_ | 8 | 0 | yes | not in any Lake project |
+| `lab/entropy_sharp/HighDegree.lean` | _(none)_ | _(none)_ | 17 | 0 | yes | not in any Lake project |
+| `lab/entropy_sharp/Masks.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
+| `lab/entropy_sharp/Matching.lean` | _(none)_ | _(none)_ | 18 | 0 | yes | not in any Lake project |
+| `lab/entropy_sharp/Perfect.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `lab/entropy_sharp/Ports.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
 | `lab/entropy_stability/SharpAvoidance.lean` | _(none)_ | _(none)_ | 147 | 0 | no | not in any Lake project |
 | `lab/entropy_transfer/Host.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/entropy_transfer/Peeling.lean` | _(none)_ | _(none)_ | 33 | 0 | no | not in any Lake project |
@@ -1206,6 +1215,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/p11_staircase/lean/Transfer.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/p9/AlmostPeriod.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/p9/Scale.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/paired_prefix/Burst.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/paired_prefix/Cuts.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/paired_prefix/Infinite.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/paired_prefix/Limits.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/paired_prefix/Uniform.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
 | `lab/partition_law/Cell.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
 | `lab/partition_law/Endpoint.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
 | `lab/partition_law/Energy.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1392,6 +1406,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/three_part_splits/Ratios.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/three_part_splits/SmallSide.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/three_part_splits/Three.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/three_questions/D2/Cyclic.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/three_questions/D2/Interlace.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/three_questions/D2/Matching.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/three_questions/E1/PrimeBudget.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/three_questions/Sites212/Examples.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/three_questions/Sites212/Residues.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `lab/three_questions/Sites365/TernarySplit.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
 | `lab/torus7/Collinear.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/torus7/Constraints.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
 | `lab/torus7/Grid.lean` | _(none)_ | _(none)_ | 211 | 0 | no | not in any Lake project |
@@ -1405,6 +1426,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/tower_envelope/Certificate.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
 | `lab/tower_envelope_record/Certificate.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `lab/tower_envelope_record/IntegerTransfer.lean` | _(none)_ | _(none)_ | 44 | 0 | no | not in any Lake project |
+| `lab/translated_gaps/Gap.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `lab/translated_gaps/Threshold.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `lab/translated_gaps/Window.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Board.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Budget.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Count.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
@@ -1552,7 +1576,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-526 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+550 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1737,6 +1761,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/entropy_e1/Scalar.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_e1/Stability.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_exchange/ExchangeBounds.lean` | 212 | 0 | no | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/Accounting.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/Average.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/CoverMatching.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/Finner.lean` | 8 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/HighDegree.lean` | 17 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/Masks.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/Matching.lean` | 18 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/Perfect.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `lab/entropy_sharp/Ports.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/entropy_stability/SharpAvoidance.lean` | 147 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_transfer/Host.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/entropy_transfer/Peeling.lean` | 33 | 0 | no | _not referenced by a CI driver_ |
@@ -1845,6 +1878,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/p11_staircase/lean/Transfer.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p9/AlmostPeriod.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `lab/p9/Scale.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/paired_prefix/Burst.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/paired_prefix/Cuts.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/paired_prefix/Infinite.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/paired_prefix/Limits.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/paired_prefix/Uniform.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
 | `lab/partition_law/Cell.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/partition_law/Endpoint.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/partition_law/Energy.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -2031,6 +2069,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/three_part_splits/Ratios.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/three_part_splits/SmallSide.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/three_part_splits/Three.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/three_questions/D2/Cyclic.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/three_questions/D2/Interlace.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/three_questions/D2/Matching.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/three_questions/E1/PrimeBudget.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/three_questions/Sites212/Examples.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/three_questions/Sites212/Residues.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `lab/three_questions/Sites365/TernarySplit.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Collinear.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/torus7/Constraints.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/torus7/Grid.lean` | 211 | 0 | no | _not referenced by a CI driver_ |
@@ -2044,6 +2089,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/tower_envelope/Certificate.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
 | `lab/tower_envelope_record/Certificate.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
 | `lab/tower_envelope_record/IntegerTransfer.lean` | 44 | 0 | no | _not referenced by a CI driver_ |
+| `lab/translated_gaps/Gap.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `lab/translated_gaps/Threshold.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `lab/translated_gaps/Window.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Board.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Budget.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Count.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
@@ -2096,6 +2144,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1309 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1333 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
