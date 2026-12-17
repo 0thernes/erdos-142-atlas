@@ -204,7 +204,7 @@ The differences matter. Adding `(log N)^{1/4}` to `c√log N` preserves both exp
 
 ### Reducible sets on the two-dimensional torus
 
-[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a pure-kernel Lean 4.35.0 proof (`[propext, Classical.choice, Quot.sound]`, zero `bv_decide`). Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a pure-kernel Lean 4.35.0 proof (`[propext, Classical.choice, Quot.sound]`, zero `bv_decide`). Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. The earlier bound was $163/441$. The [three-fibre exclusion](https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus55) improves it to $M(21,2)\le162$ and $v_2\le18/49$. The area argument is on paper. [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 
 [Elsholtz and Roth, §7](https://arxiv.org/pdf/2611.40206v1#page=26) ask for the greatest possible area and give an upper bound of $2/5$. A translate of the 21-torsion grid has nine fibres indexed by the affine plane of order three. If a fibre has 19 points, the other eight form four pairs of total size at most 36 each. Without a full fibre the total is at most 162. Averaging the resulting bound over all translates gives the stated area estimate.
 

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Torus grid · 17 December 2026 · computer-assisted.** The [unrestricted search](https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus55) excludes reducible lines of sizes 19, 18, 18 across 104,137,121,424 fixed pairs. This gives $M(21,2)\le162$ and $v_2\le18/49$. Lean checks the projection and the conditional counting arguments. The enumeration uses C++ and the area step uses translation averaging.
+
 - **Item 26 · Sharp deletion factor for triples · 17 December 2026 · paper-only.** The [new manuscript](lab/entropy_sharp/Sharp.pdf) gives $\sqrt{304/343}$ per deletion, with equality on eight integers. [Lean proves the paired case](lab/entropy_sharp/Perfect.lean) and [reduces the general bound](lab/entropy_sharp/Accounting.lean) to a remaining decomposition. [Proof status and replay](lab/entropy_sharp/README.md). The all-length count and Erdős #142 remain open.
 
 - **Three open questions · Study 1.0.0 · 17 December 2026.** A hypothetical 44-point set on 212 sites must have 6 to 19 points in each residue class modulo three. For 65 points on 365 sites, the range is 3 to 31. The [four papers and replay files](lab/three_questions/README.md) also give a matching criterion for slow variation and a prime-density test for excess counting. The interval restrictions are computer-assisted. All three questions remain open.
