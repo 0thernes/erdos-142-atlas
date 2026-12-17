@@ -1,0 +1,23 @@
+Lean 4.35.0, Windows x86-64, 17 December 2026
+lean -j1 -o Escape.olean Escape.lean
+leanchecker Escape
+Both commands exited 0 under a 3 GiB process limit.
+
+'Escape.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.achieve' depends on axioms: [propext, Quot.sound]
+'Escape.escape11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.escape12and13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+python -B crosscheck_escape.py
+SHA-256 and intrinsic content identifiers refer to the deposited bytes.
+They do not attest archival ingestion.
+period 12 nodes, height, survivors 825 20 0
+period 13 nodes, height, survivors 1139 23 0
+period 14 nodes, height, survivors 1865 23 0
+period >=15 nodes, height, survivors 214441 125 0
+period 17 density 8/17 excess 0 first step and start 17 0
+period 56 density 27/56 excess 11/952 first step and start 12 1
+period 140 density 33/70 excess 1/1190 first step and start 14 1
+Escape.lean abf1067076edd580a24140fde07aa31882034463a95c696bb5f72e09f5b6bea1 swh:1:cnt:7922989dfe5f9681148ba13f3995b11a14e4e648
+Escape.tex 30d5fa6d6815610c014e842aa455695a1416d8bcb1743887831e042812769c93 swh:1:cnt:8f43bb096b7d5a7063e9cf73fcc6deba93a188a4
+Escape.pdf bccfa38bbd423aa9d134f3b90f5e3a8feb073183f765bb194790ad84a0cdf937 swh:1:cnt:8fefb72d82ced7605662a316614b6928cccf7983

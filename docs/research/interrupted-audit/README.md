@@ -1,5 +1,16 @@
 # December 1 interrupted audit and design review
 
+**T-07 · proof-checked, 17 December.** For each four-term cutoff from
+11 through 16 the best cyclic density over all periods greater than
+the cutoff is exactly 8/17 when every nonzero step is forbidden,
+including those with repeated residues. Period 17 attains the bound.
+The period-56 and period-140 words beat it at cutoffs 11 and 12–13
+respectively. The shared word at 12 and 13 first fails at step 14.
+This answers the all-period question recorded below. The unrestricted
+asymptotic problem remains open.
+[Paper](Escape.pdf) · [TeX](Escape.tex) · [Standalone Lean](Escape.lean)
+· [Kernel report and reproduction](Escape.txt) · [Independent traversal](crosscheck_escape.py)
+
 [December 17 corrections and design decision](Disposition.md) · [Doubling obstruction](Doubling.pdf) · [Lean proof](CountDoubling.lean)
 
 AI-assisted working record, December 1, 2026 (Pacific), prepared by Codex. Erdős #142 remains open. The saved readers covered the changes from `d987d4d` to `ee93511`. This reconciliation compares their output with public atlas revision `2a9b253`.

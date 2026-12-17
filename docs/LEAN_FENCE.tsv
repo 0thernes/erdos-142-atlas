@@ -784,6 +784,7 @@ palomar-package/NonVacuity.lean	palomar-package	leanprover/lean4:v4.35.0	no	1	0	
 palomar-package/Solution.lean	palomar-package	leanprover/lean4:v4.35.0	no	88	0	0	no	yes
 docs/research/HistoricalFindings.lean	-	-	no	4	0	0	no	no
 docs/research/interrupted-audit/CountDoubling.lean	-	-	no	6	0	0	no	no
+docs/research/interrupted-audit/Escape.lean	-	-	no	97	0	0	no	no
 erdos142-opus-computation/lean_drafts/FV142BridgeA.lean	-	-	yes	14	0	0	no	no
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean	-	-	yes	16	0	0	no	no
 erdos142-opus-computation/lean_drafts/FV142Variants.lean	-	-	yes	14	7	0	no	no

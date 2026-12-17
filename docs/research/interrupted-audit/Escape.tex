@@ -1,0 +1,176 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\capfour}{\operatorname{cap}_4}
+\newcommand{\Z}{\mathbb Z}
+\title[Four-term cyclic capacities]{Four-term cyclic capacities\\ at six consecutive step cutoffs}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI assistance was used for discovery, verification and drafting.}
+\subjclass[2020]{Primary 11B25, Secondary 05D05}
+\keywords{arithmetic progressions, cyclic groups, bounded differences, formal verification}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+For $11\le D\le16$, we determine the maximum density of a cyclic set
+of period $p>D$ that avoids four-term progressions for every nonzero
+cyclic step. Repeated residues in a progression are allowed. This
+maximum is $8/17$ in all six cases. At cutoffs $11,12,13$, explicit
+periodic sets avoiding only the required steps have strictly larger
+density. The all-period upper bound and all witnesses have been
+checked in the Lean kernel.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The bounded-difference problem restricts the steps of progressions
+in an interval. One way to build long admissible words is to repeat a
+cyclic construction. How much is lost if we require the cyclic
+construction to avoid every nonzero step? An earlier calculation
+\cite{neon,ladder} supplied four-term witnesses that beat the
+period-$17$ example. For a comparison with the best cyclic set one
+must also rule out higher densities at all other periods. This is
+the question recorded as T-07 in \cite{plan}. We answer it under the
+precise convention below. No claim of historical priority is made.
+The unrestricted asymptotic question in Erd\H{o}s \#142 remains open.
+
+\section{Preliminaries}
+For $p\ge 1$, put $G_p=\Z/p\Z$. A set $A\subset G_p$ is
+\emph{clean} if it contains no list $a,a+d,a+2d,a+3d$ with
+$d\ne0$ in $G_p$. A step of order two or three still counts.
+Write $\capfour(p)$ for the maximum size of such a set. We consider
+\[
+ C(D)=\sup_{p>D}\frac{\capfour(p)}p.
+\]
+A binary word is $D$-admissible if its ones avoid all four-term
+progressions at integer steps $1,\ldots,D$. Repeating a clean set with
+$p>D$ gives a $D$-admissible word. The converse need not hold.
+
+\begin{theorem}\label{thm}
+For all $p\ge12$, $17\capfour(p)\le 8p$. Equality holds at $p=17$.
+Consequently $C(D)=8/17$ for $11\le D\le16$. For $D=11$ there is
+a $D$-admissible periodic word of density $27/56$, and for both
+$D=12$ and $D=13$ there is one of density $33/70$.
+\end{theorem}
+
+\section{Formal proof}
+For a word $w$ with sites numbered from zero let
+$S_w(n)=17\sum_{i<n} w_i-8n$. A one adds $9$ to this score and a
+zero subtracts $8$.
+
+\begin{lemma}
+If $w$ has period $p$ and $S_w(p)>0$, then some shift of $w$ has
+strictly positive score at every positive length.
+\end{lemma}
+\begin{proof}
+Choose the last index $i$ where the minimum over $0,\ldots,p-1$
+is attained. For $i<m<p$ the score at $m$ strictly exceeds that
+at $i$. For $m\ge p$, write $m=qp+r$ with $0\le r<p$.
+Then $S_w(m)=qS_w(p)+S_w(r)>S_w(i)$. The score at length $n$
+after shifting by $i$ is $S_w(i+n)-S_w(i)$.
+\end{proof}
+
+\begin{lemma}\label{tree}
+No repeated clean set with period at least $12$ has strictly
+positive score at all lengths $1$ through $126$.
+\end{lemma}
+\begin{proof}
+We describe the finite calculation in the accompanying file.
+For $p\ge15$ test steps $1$ through $14$ and impose no periodicity.
+For $p=12,13,14$ test these same steps with $p$ omitted, and require
+every bit from index $p$ onward to agree with the bit $p$ places
+earlier. Each of the tested steps is nonzero modulo the relevant
+period.
+
+At a node let $n$ denote the length, $s$ the score, and
+$x=\sum_{i<n}w_i2^{n-1-i}$. From the empty node $(0,0,0)$ try
+both extensions $b\in\{0,1\}$. Discard those that violate a required
+period or give $s+17b-8\le0$. For $b=1$ also discard the extension
+if, for any tested $d$, all bits of the mask
+\[
+ M_d=2^{d-1}+2^{2d-1}+2^{3d-1}
+\]
+are set in $x$. The three bits are exactly the possible predecessor
+sites of a progression ending at the new one. Missing sites have
+bit zero. Continue from $(n+1,2x+b,s+17b-8)$.
+
+The following counts include the empty node. These diagnostic counts
+are reproducible by direct traversal. Only the last column is needed
+in the proof.
+\begin{center}
+\begin{tabular}{lrrr}
+Period case & Prefixes & Maximal length & At length $126$\\
+\hline
+$12$ & 825 & 20 & 0\\
+$13$ & 1,139 & 23 & 0\\
+$14$ & 1,865 & 23 & 0\\
+$\ge15$ & 214,441 & 125 & 0
+\end{tabular}
+\end{center}
+The Boolean predicate \texttt{dead} with fuel zero is false.
+With positive fuel it holds if each extension is discarded or
+satisfies the predicate with one less unit of fuel. The kernel checks
+this predicate at the root with fuel $126$ in all four cases.
+Conversely, induction on the fuel along a repeated clean word
+with positive prefixes supplies a surviving branch. The two
+conclusions are incompatible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm}]
+If a clean set had density greater than $8/17$, the shift lemma
+would contradict Lemma \ref{tree}. For attainment and the two
+comparisons we use the words of \cite{ladder}. To specify a word
+of period $p$, let site $i$ be bit $i\bmod p$ of the integer $x$,
+counting from the least significant bit. The three integers in
+order of increasing period are
+\begin{align*}
+ x_{17} &= 29719,\\
+ x_{56} &= 1255889009336759,\\
+ x_{140}&=709044500653746165852195990894972380557786.
+\end{align*}
+Testing all $p$ starts and the indicated consecutive steps gives
+\begin{center}
+\begin{tabular}{rrrr}
+Period & Ones & Steps excluded & First progression $(a,d)$\\
+\hline
+17 & 8 & $1,\ldots,16$ & $(0,17)$\\
+56 & 27 & $1,\ldots,11$ & $(1,12)$\\
+140 & 66 & $1,\ldots,13$ & $(1,14)$
+\end{tabular}
+\end{center}
+Reduction of starts and steps modulo $17$ proves cleanliness for
+the first word. The other two densities exceed $8/17$ by $11/952$
+and $1/1190$, respectively. In particular the word used at cutoff
+$12$ still avoids step $13$. This proves the claims.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The standalone file \texttt{Escape.lean} imports \texttt{Std} in
+Lean 4.35.0. The lemmas \texttt{readHist}, \texttt{matchMask} and
+\texttt{noHit} identify the bit tests with progressions.
+The formal proof uses \texttt{rise} for the shift and
+\texttt{survives} for the induction.
+The larger finite calculation is split at internal nodes.
+The lemma \texttt{fork} joins both children, and
+\texttt{decide +kernel} checks each terminal subtree.
+The tree partition has no trusted mathematical role.
+The resulting unconditional declarations are \texttt{allPeriods},
+\texttt{achieve}, \texttt{escape11} and \texttt{escape12and13}.
+They prove the integer comparisons directly. No external certificate
+or previously computed bounded-difference upper bound is assumed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{neon} Erd\H{o}s \#142 Atlas, \emph{Four-term periodic witnesses},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/d145b156/neon4-dossier/CLAIMS.md}{entry C39}.
+\bibitem{ladder} Erd\H{o}s \#142 Atlas, \emph{Bounded-difference
+ladder}, \href{https://github.com/0thernes/erdos-142-atlas/blob/d145b156/grok-dossier/beta_ladder/k_ladder.json}{four-term rows at cutoffs 11--14}.
+\bibitem{plan} Erd\H{o}s \#142 Research Dossier, \emph{December 1
+verification plan}, section 5, T-07,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/d145b156/research_notes}{archived research notes}.
+\end{thebibliography}
+\end{document}
