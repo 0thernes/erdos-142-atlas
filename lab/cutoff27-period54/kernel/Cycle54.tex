@@ -1,0 +1,384 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Four-term progression avoidance on the 54-cycle},
+ pdfauthor={Alexander Stephen Donahue},
+ pdfsubject={An exact finite maximum by coset enumeration and SAT certificates}}
+\pagestyle{myheadings}
+\markright{\small A. S. Donahue \hfill Four-term progression avoidance on the 54-cycle\hspace{1em}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\name}[1]{\texttt{\small #1}}
+\title{\bfseries Four-term progression avoidance\\ on the 54-cycle}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{\small 17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A subset of $\Z/54\Z$ avoiding four-term arithmetic progressions of
+nonzero step has at most 18 elements, and the bound is sharp.
+Repeated residues within a progression are allowed. We give a reproducible
+proof of this previously computed value. A putative 19-element set has a
+seven-element fibre modulo three. There are just three possibilities for
+this fibre up to affine equivalence. A short enumeration rules out every
+completion. A second check replaces the completion search by three Boolean
+formulas with 8,009 reverse unit propagation steps in total.
+We also determine the adjacent values. The maximum falls from 22 to 18
+when the antipodal step is first forbidden, and from 18 to zero when
+the step equals the period.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11B25. Secondary 05D05, 68V15.
+
+\section{Introduction and preliminaries}
+Let $A\subseteq\Z/n\Z$. Call $A$ admissible at cutoff $D$ if for every
+$a\in\Z/n\Z$ and every integer $1\le d\le D$, at least one term of
+\[
+                 a,\quad a+d,\quad a+2d,\quad a+3d
+\]
+lies outside $A$. Write $M(n,D)$ for the largest size of such a set.
+At $D=n-1$ this is the cyclic convention of Halbeisen and
+Halbeisen~\cite{HH}. It tests sequences, so $d=27$ excludes an occupied
+opposite pair on the 54-cycle and $d=18$ excludes an occupied coset of the
+subgroup of order three.
+
+\begin{theorem}\label{main}
+For integer $D\ge26$,
+\[
+ M(54,D)=\begin{cases}
+ 22 & D=26,\\
+ 18 & 27\le D\le53,\\
+ 0 & D\ge54.
+ \end{cases}
+\]
+\end{theorem}
+
+The Atlas previously obtained the middle value by a branch search and a
+coset enumeration~\cite{atlas}. We give a self-contained replay and reduce
+the last exclusion to three separately checkable certificates. The reduction
+also explains the scope of the answer. Reversing the sequence replaces
+$d$ by $54-d$, so every cutoff in the theorem tests all nonzero residue
+steps. At $D=54$, the step $54$ visits one site four times and the only
+admissible support is empty. Section~\ref{boundary} treats $D=26$.
+
+\newpage
+\section{Proof by finite enumeration}\label{proof}
+For the lower bound, the following set passes all $54\cdot53$ tests,
+as verified in Section~\ref{replay}.
+\[
+  W=\{0,1,2,4,5,7,8,13,14,16,17,23,25,30,33,36,38,51\}.
+\]
+For the upper bound it suffices to exclude sets of size exactly 19,
+since admissibility passes to subsets. For $r=0,1,2$ put
+\[
+ A_r=\{x\in\Z/18\Z:r+3x\in A\}.
+\]
+A progression of step $1\le e\le9$ in a fibre lifts to one of step $3e$
+in $A$. Thus $A_r$ belongs to the family $\F$ of admissible subsets
+of the 18-cycle at cutoff 9. Write $\F_j=\{B\in\F:|B|=j\}$.
+
+\begin{lemma}\label{fibres}
+Every member of $\F$ has at most seven elements. The members of
+$\F_7$ are precisely the distinct sets $uB_t+v$, where
+\[
+ B_t=\{0,1,2,4,5,7,t\},\quad t\in\{8,12,15\},\qquad
+ u\in\{1,5,7,11,13,17\},\quad v\in\Z/18\Z.
+\]
+\end{lemma}
+\begin{proof}
+Step nine allows at most one endpoint from each of the nine opposite
+pairs. In particular, $|B|\le9$ for $B\in\F$. For each pair choose its lower endpoint,
+its upper endpoint or neither. Discard a partial set as soon as it
+contains a forbidden sequence. This examines at most $3^9$ complete
+choices, and each legal set has a unique chain of partial choices. The
+first loop in Section~\ref{replay} gives
+\[
+\begin{array}{c|rrrrrrrrrr}
+j&0&1&2&3&4&5&6&7&8&9\\ \hline
+|\F_j|&1&18&144&666&1836&2754&1836&324&0&0
+\end{array}
+\]
+The next check compares $\F_7$ with the set of the $3\cdot6\cdot18=324$
+affine images. Equality and cardinality give both coverage and uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $27\le D\le53$]
+If $|A|=19$, some $A_r$ has size at least seven, hence exactly seven.
+Write $A_r=uB_t+v$. Since 18 and 54 have the same prime divisors,
+each listed $u$ is also a unit modulo 54. The bijection
+$g(y)=uy+3v+r$ sends each nonzero step to a nonzero step, so
+$g^{-1}(A)$ is admissible and has size 19. Moreover,
+\[
+ g(3x)=3(ux+v)+r\in A\quad\Longleftrightarrow\quad
+ ux+v\in A_r\quad\Longleftrightarrow\quad x\in B_t.
+\]
+After this change of coordinates $A_0=B_t$.
+The ordered sizes of $A_1,A_2$ must be $(5,7)$,
+$(6,6)$ or $(7,5)$.
+
+A step divisible by three stays inside a fibre. Every other step visits
+all three fibres. For each progression of the latter kind, write
+$(P,Q,Z)$ for the three projections of its support in fibre coordinates.
+A completion $(B_t,B,C)$ fails this test exactly when $P\subseteq B_t$,
+$Q\subseteq B$ and $Z\subseteq C$. The last loop in Section~\ref{replay}
+eliminates every $C$ for each of the $3(2754+1836+324)=14{,}742$
+choices of $(B_t,B)$. This excludes 19 and proves the result.
+\end{proof}
+
+\newpage
+\section{Executable verification of the finite steps}\label{replay}
+This Python 3 listing uses no imports. Run it with assertions enabled.
+Each edge is the support of a sequence, so repeated terms give smaller
+edges. There are 972 distinct edges meeting all three fibres. For fixed
+$k=|B|$, bit $i$ of \name{live} records whether the $i$th member of
+$\F_{12-k}$ can still serve as $C$. The mask \name{bad[z]} marks precisely
+the members containing $Z$. Clearing its bits whenever the other two
+inclusions hold implements the exclusion in Section~\ref{proof}.
+\begingroup\small
+\begin{verbatim}
+def edges(n):
+    return {frozenset((a+d*j) % n for j in range(4))
+            for a in range(n) for d in range(1, n)}
+
+E, H = edges(18), edges(54)
+W = {0,1,2,4,5,7,8,13,14,16,17,23,25,30,33,36,38,51}
+assert len(W) == 18 and not any(e <= W for e in H)
+
+# Choose neither endpoint or just one in each opposite pair.
+F = [frozenset()]
+for i in range(9):
+    F = [s | t for s in F for t in (set(),{i},{i+9})
+         if not any(e <= s | t for e in E)]
+L = [[s for s in F if len(s) == k] for k in range(10)]
+assert not L[8] and not L[9]
+R = [{0,1,2,4,5,7,t} for t in (8,12,15)]
+orbit = {frozenset((u*x+v) % 18 for x in a) for a in R
+         for u in (1,5,7,11,13,17) for v in range(18)}
+assert len(orbit) == 324 and orbit == set(L[7])
+
+def part(e, r):
+    return frozenset(x//3 for x in e if x % 3 == r)
+
+T = [tuple(part(e,r) for r in range(3)) for e in H]
+T = [(p,q,z) for p,q,z in T if p and q and z]
+for k in (5,6,7):
+    V = L[12-k]
+    bad = {z:sum(1 << i for i,c in enumerate(V) if z <= c)
+           for z in {z for p,q,z in T}}
+    for a in R:
+        tests = [(q,bad[z]) for p,q,z in T if p <= a]
+        for b in L[k]:
+            live = (1 << len(V))-1
+            for q,mask in tests:
+                if q <= b:
+                    live &= ~mask
+            assert live == 0
+print([len(row) for row in L], len(T))
+\end{verbatim}
+\endgroup
+The output is the row of counts in Lemma~\ref{fibres} followed by 972.
+This check uses neither a SAT solver nor a precomputed list of legal
+fibres. Its failure condition is explicit. A nonzero final mask would
+identify a concrete completion by the index of any remaining bit.
+
+\newpage
+\section{A second check using Boolean certificates}\label{sat}
+The fibre lemma and affine change of variables also give a different way
+to test the last step of the proof. We retain all 54 Boolean variables
+$x_i$, with $x_i$ true
+when $i$ is occupied. For each $t\in\{8,12,15\}$ impose the following
+conditions, denoting the resulting formula by $\Phi_t$.
+\[
+\begin{aligned}
+ x_{3b}&=1 &&(b\in B_t),\\
+ \bigvee_{j=0}^3\neg x_{(a+jd)\bmod 54}&=1
+    &&(0\le a<54,\ 1\le d\le27),\\
+ \#\{i:x_i=0\}&\le35.
+\end{aligned}
+\]
+Only the seven specified sites are fixed in advance. Any admissible
+set of size at least 19 has a seven-site fibre and therefore yields a
+model of at least one $\Phi_t$ after the affine pullback.
+
+\paragraph{The size condition.}
+Use a sequential counter~\cite{sinz} with variables $s_{ij}$ for
+$0\le i\le52$, $1\le j\le35$. To extend a site assignment, set
+$s_{ij}$ true when the prefix through site $i$ has at least $j$
+absences. Initially impose $\neg x_0\Rightarrow s_{0,1}$ and
+$\neg s_{0,j}$ for $j>1$. For $1\le i\le52$ impose
+\[
+\begin{aligned}
+ \neg x_i&\Rightarrow s_{i,1},\\
+ s_{i-1,j}&\Rightarrow s_{ij} &&(1\le j\le35),\\
+ (\neg x_i\land s_{i-1,j-1})&\Rightarrow s_{ij} &&(2\le j\le35).
+\end{aligned}
+\]
+For $1\le i\le53$ forbid $\neg x_i\land s_{i-1,35}$. These clauses hold
+under the stated extension whenever there are at most 35 absences.
+Conversely the implications force the corresponding prefix bits by
+induction, so a 36th absence would violate the last rule.
+The encoding uses $54+53\cdot35=1{,}909$ variables and
+\[
+ 7+54\cdot27+\bigl(35+52\cdot71+1\bigr)=5{,}193
+\]
+clauses before deduplication. In particular, repeated literals are
+retained in the input to preserve clause numbering.
+
+\paragraph{Checking a refutation.}
+Each proof is a sequence of clause additions with ordered hints in
+the reverse unit propagation fragment of LRAT~\cite{lrat}. Falsify
+the proposed clause and follow its hints. Each forced literal must
+follow from a unit clause until some clause has no remaining literal.
+This conflict proves the new clause by contradiction. Induction over
+the additions proves that reaching the empty clause refutes the input.
+The three traces have the following sizes, counting the empty clause.
+\[
+\begin{array}{c|rrr|r}
+t&8&12&15&\text{Total}\\ \hline
+\text{Additions}&3{,}054&2{,}455&2{,}500&8{,}009\\
+\text{Hints}&180{,}872&148{,}965&163{,}607&493{,}444
+\end{array}
+\]
+The companion script \name{check\_trace.py} reconstructs each formula
+and replays the additions extracted from the Lean files. All three traces
+passed. For each case the script rejected a truncated trace, a repeated
+final addition and a one-step refutation using only a unit clause.
+
+\newpage
+\section{The boundary at the antipodal step}\label{boundary}
+\begin{lemma}\label{parity}
+For $n\ge 1$ and positive cutoff $D$,
+\[
+ 2M(n,D)\le M(2n,D)\le 2M(n,\lfloor D/2\rfloor),
+\]
+where $M(n,0)=n$.
+\end{lemma}
+\begin{proof}
+The full preimage under reduction modulo $n$ doubles a support.
+Every forbidden sequence in the preimage would reduce to one in the
+original support, with the same integer step. Conversely, restrict a
+support modulo $2n$ to the sites $2x+r$ for each $r\in\{0,1\}$.
+A forbidden sequence in the $x$ coordinates at step $e$ would lift to
+one at step $2e$. Sum the two resulting bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} at $D=26$]
+Reversal gives $M(27,26)=M(27,13)$. By Lemma~\ref{parity} it suffices
+to show their common value is 11. The lower bound follows by testing
+the Atlas witness~\cite{atlas} $\{0,1,2,4,5,7,8,9,15,17,19\}$.
+Each fibre modulo three of a hypothetical 12-site set on the 27-cycle
+must avoid steps 1 through 4 on the 9-cycle. The following independent
+exhaustion checks all $\binom95=126$ five-site candidates and lists
+the 81 admissible four-site sets. All three fibres must therefore
+have size four. The last line excludes all $81^3=531{,}441$ triples.
+\begingroup\small
+\begin{verbatim}
+from itertools import combinations, product
+def edges(n):
+    return {frozenset((a+i*d) % n for i in range(4))
+            for a in range(n) for d in range(1, n//2+1)}
+E = edges(9)
+def good(t):
+    return not any(e.issubset(t) for e in E)
+assert not any(map(good, combinations(range(9), 5)))
+L = list(filter(good, combinations(range(9), 4)))
+assert len(L) == 81
+F = [[sum(1 << (3*x+r) for x in t) for t in L] for r in range(3)]
+C = [sum(1 << x for x in e) for e in edges(27)
+     if len({x % 3 for x in e}) > 1]
+assert len(C) == 243
+for a,b,c in product(*F):
+    assert any((a|b|c) & e == e for e in C)
+\end{verbatim}
+\endgroup
+This proves $M(54,26)=22$. In the doubled witness the 11 opposite
+pairs all become forbidden at $D=27$.
+\end{proof}
+
+\newpage
+\section{Lean 4 verification architecture}\label{lean}
+\begingroup\small
+The Lean 4.35.0 target \name{Cycle54.exact54} pairs a universal upper bound
+with an existential witness for $27\le D\le53$.
+The predicate \name{CyclicAt} requires a list of distinct residues below
+the period. It quantifies over all starts and all integer steps from one
+through the cutoff. Distinctness applies to the support list, while the
+progression itself may revisit a residue.
+
+\paragraph{Reduction.}
+The Atlas module \name{Cutoff27Period54} supplies the fibre classification,
+the witness and the cutoff equivalence. The new \name{Cycle54Bridge}
+module implements the affine pullback. The key obligation is that a
+putative counterexample supplies a model of some $\Phi_t$.
+The module \name{Cycle54Formula} uses
+\name{LeanLRAT.sinz\_at\_least\_sound} to extend the site assignment,
+preserving all 54 site values. Only this direction of the counter
+argument is needed for the upper bound.
+
+\paragraph{The shorter cycle.}
+For the 27-cycle, \name{Cap27.bound} examines $2^9$ masks in a fibre.
+The four-site sets form two orbits of sizes 54 and 27, represented by
+$\{0,1,2,4\}$ and $\{0,1,3,4\}$. The two resulting formulas each have
+417 variables and 1,146 clauses. They require 85 and 137 additions
+respectively. The same checker verifies these 222 additions and their
+9,029 hints. The parity restriction and repetition in Lemma~\ref{parity}
+are formalized in \name{Cycle54Parity}.
+
+\paragraph{Checking and scope.}
+The three \name{Cycle54Tail} modules contain clause additions and hints
+for $t=8,12,15$. Their proof obligations apply \name{checkLRAT} directly
+to the formulas defined in Lean and use \name{lrat\_unsat\_sound} to
+exclude satisfying assignments. The lemma \name{Cycle54.joinChecks}
+combines checked blocks of nonempty additions with the final block
+that derives the empty clause. The source of \name{Cycle54Exact}
+combines these exclusions with the reduction and the lower witness.
+Lean accepted \name{Cycle54.boundaries}, which combines all three
+ranges. The axiom query reports only \name{propext},
+\name{Classical.choice} and \name{Quot.sound}.
+
+\paragraph{Relation to the interval problem.}
+Raff and Zeilberger~\cite{RZ} study a fixed step cutoff on intervals
+without fixing a period. At $D=27$, repeating the residues
+\[
+  \{0,1,2,4,5,7,9,12,14,20,22,26,29,30\}\pmod {35}
+\]
+already gives density $2/5>18/54$ by the modular test in
+\name{Cutoff27Period35}~\cite{atlas}. Thus the maximum at period 54
+cannot bound that density from above. With no cutoff, every nonempty
+periodic set contains a progression of step its period. The theorem
+gives no asymptotic formula for the interval maximum $r_4(N)$ in
+Erd\H{o}s problem \#142~\cite{bloom}.
+
+\endgroup
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{atlas} Erd\H{o}s \#142 Atlas, \emph{A three-coset upper bound at period 54}.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/8e5dcc982438809c9d9152851f170369b202d1e7/lab/cutoff27-period54}{Finite computations}
+and \href{https://github.com/0thernes/erdos-142-atlas/tree/8e5dcc982438809c9d9152851f170369b202d1e7/lean}{Lean sources},
+revision \texttt{8e5dcc98} (2026).
+\bibitem{bloom} T.~F. Bloom, \emph{Erd\H{o}s problem \#142}.
+\url{https://www.erdosproblems.com/142}.
+\bibitem{lrat} L.~Cruz-Filipe, M.~Heule, W.~Hunt, M.~Kaufmann and
+P.~Schneider-Kamp, \emph{Efficient certified RAT verification},
+\href{https://arxiv.org/abs/1612.02353}{arXiv:1612.02353} (2016).
+\bibitem{HH} L.~Halbeisen and S.~Halbeisen,
+\href{https://doi.org/10.4171/EM/16}{Avoiding arithmetic progressions in cyclic groups},
+\emph{Elem. Math.} \textbf{60} (2005), 114--123.
+\bibitem{RZ} P.~Raff and D.~Zeilberger,
+\emph{Finite analogs of Szemer\'edi's theorem},
+\href{https://arxiv.org/abs/0907.2831}{arXiv:0907.2831} (2009).
+\bibitem{sinz} C.~Sinz,
+\href{https://doi.org/10.1007/11564751_73}{Towards an optimal CNF encoding of Boolean cardinality constraints},
+\emph{CP 2005}, LNCS \textbf{3709} (2005), 827--831.
+\end{thebibliography}
+\endgroup
+\end{document}

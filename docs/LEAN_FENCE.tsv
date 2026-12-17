@@ -888,6 +888,17 @@ lab/capset_world_record/Sync27.lean	-	-	no	11	0	0	no	no
 lab/capset_world_record/VerifyAxioms.lean	-	-	no	0	0	0	no	no
 lab/comb042_replay/ReturnCone.lean	-	-	no	5	0	0	no	no
 lab/comb042_replay/WalkRankings.lean	-	-	no	7	0	0	no	no
+lab/cutoff27-period54/kernel/Cap27.lean	-	-	no	18	0	0	no	no
+lab/cutoff27-period54/kernel/Cap27Witness.lean	-	-	no	2	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Blocks.lean	-	-	no	1	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Boundary.lean	-	-	no	1	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Bridge.lean	-	-	no	8	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Exact.lean	-	-	no	2	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Formula.lean	-	-	no	1	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Parity.lean	-	-	no	7	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Tail12.lean	-	-	no	9	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Tail15.lean	-	-	no	9	0	0	no	no
+lab/cutoff27-period54/kernel/Cycle54Tail8.lean	-	-	no	10	0	0	no	no
 lab/dflow17/DFlow17.lean	-	-	no	13	0	0	no	no
 lab/dyadic_regularity/Binary.lean	-	-	no	7	0	0	no	no
 lab/dyadic_regularity/Budget.lean	-	-	no	19	0	0	no	no

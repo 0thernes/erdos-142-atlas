@@ -1,8 +1,12 @@
-# A three-coset upper bound at period 54
+# Exact four-term avoidance on the 54-cycle
 
-Let a cyclic word on 54 sites avoid every four-term progression with integer step from 1 through 27, with indices reduced modulo 54. Then it has **at most 21 occupied sites**. In particular, it cannot attain density $11/27$, which would require 22 sites. This bound is a consequence of the existing period search. The proof below checks this case independently. The exact period-54 maximum is **18** (computer-assisted). The native branch search and the independent coset enumeration below both exclude 19.
+[Paper](kernel/Cycle54.pdf) · [LaTeX](kernel/Cycle54.tex) · [Kernel proof](kernel/Cycle54Boundary.lean) · [Reproduction](kernel/README.md)
 
-## Proof
+For positive integer steps at most $D$, a cyclic word on 54 sites can occupy **22** sites at $D=26$, **18** at each $27 \le D \le 53$, and **zero** at $D \ge 54$. A step may revisit a site. The step 27 excludes each opposite pair. The step 54 returns immediately to the starting site.
+
+Lean verifies all three cases. The upper bound of 18 completes the earlier three-coset argument below. Its three remaining rooted cases are now excluded by checked RUP traces. The earlier independent searches and the elementary upper bound of 21 are retained for comparison. These statements concern one period. They do not determine the optimum over all periods or the interval asymptotic.
+
+## The original three-coset bound of 21
 
 For each $r\in\{0,1,2\}$ restrict the support to $r+3t$, with $t\in\mathbb Z/18\mathbb Z$. Four occupied terms at step $e$ in this restriction lift to four occupied terms at step $3e$ in the original word. Thus each restriction avoids the nine steps $1\le e\le9$. At $e=9$ the progression visits two distinct sites twice. Both sites occupied would still give a forbidden progression in the integer lift.
 
