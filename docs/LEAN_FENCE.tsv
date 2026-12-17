@@ -1161,6 +1161,8 @@ lab/scale_windows/Thin.lean	-	-	no	4	0	0	no	no
 lab/scale_windows/Twelve.lean	-	-	no	2	0	0	no	no
 lab/scale_windows/Two.lean	-	-	no	4	0	0	no	no
 lab/scale_windows/Weight.lean	-	-	no	5	0	0	no	no
+lab/sharp_copies/SharpCopies.lean	-	-	yes	9	0	0	no	no
+lab/sharp_copies/Window.lean	-	-	yes	3	0	0	no	no
 lab/short_blocks/Blocks.lean	-	-	no	3	0	0	no	no
 lab/short_blocks/ExactLimit.lean	-	-	yes	3	0	0	no	no
 lab/short_blocks/GapFamily.lean	-	-	no	3	0	0	no	no

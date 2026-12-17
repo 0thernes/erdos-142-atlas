@@ -1,0 +1,265 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Pos}{Pos}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Copies and cardinality]{A sharp copy threshold for the product\\
+cardinality inequality and a Fourier application}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted work. Independent review is pending.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 90C22. Secondary 05D05, 11B25, 42C05}
+\keywords{Boolean moments, exact cardinality, Krawtchouk polynomials, arithmetic progressions}
+\begin{abstract}
+For normalized Boolean moment functionals positive on squares through
+degree $2r$, a particular route to exact cardinality uses a product of
+$B$ copies of a functional of density $\delta$. We show that the
+uniform sufficient condition $B\delta\ge100r$ for its quarter-size
+localizing inequality can be replaced by $B\delta\ge128r/9$. Every
+smaller uniform coefficient fails for that inequality on Bernoulli
+products. A second application of the two-form estimate improves a
+same-domain Fourier bound from $pN/64$ to $pN/9$ for the specified
+construction. These statements concern relaxations of independent sets.
+\end{abstract}
+\maketitle
+\section{Introduction and preliminaries}
+A fixed objective value in a moment relaxation need not imply the
+identities for fixed cardinality. One way to impose them is to combine
+a positive localizing form with a falling-factorial transformation
+\cite{size}. We determine how many copies this sufficient condition can
+require. The main distinction is between the cost of the product
+inequality and the feasibility of an exact-size solution.
+
+Let $H$ be a hypergraph on $n\ge1$ vertices. Work on the Boolean cube
+with coordinates $x_j$, monomials $x_I=\prod_{j\in I}x_j$ and
+$X=\sum_j x_j$. An order-$s$ functional has $\E 1=1$,
+$\E g^2\ge0$ for $\deg g\le s$, and $\E x_I=0$ whenever $I$ contains
+an edge and $|I|\le 2s$. Write $\delta=\E X/n$. We can extend missing
+higher moments by zero and invert on the Boolean lattice. In fact the
+weight of a subset $A$ is $\sum_{I\supseteq A}(-1)^{|I|-|A|}\E x_I$.
+This signed weight vanishes on sets containing an edge. An exact-size
+order-$r$ solution here also requires nonnegative moments and
+$\E[(X-m)x_I]=0$ for all $|I|<2r$.
+
+We use the finite transfer in \cite[Theorem 1]{size}. For
+$r\ge1$, $m\ge2r$ integers, order-$2r$ positivity and
+\begin{equation}\label{loc}
+ \E[Xg^2]\ge(m+2r)\E[g^2]\qquad(\deg g\le 2r-1)
+\end{equation}
+suffice for such an order-$r$ solution. The theorem below concerns
+\eqref{loc} for the product itself. In \eqref{loc} on the product,
+$X$ counts all selected vertices in the $B$ blocks.
+
+\begin{theorem}\label{main}
+Let $B\ge1$ be an integer. Use $B$ independent copies of any order-$2r$
+functional with $0<\delta\le1$. For every integer
+$2r\le m\le B\delta n/4$, condition $B\delta\ge128r/9$ implies
+\eqref{loc} and hence exact-size feasibility on the disjoint union.
+For each $\gamma<128/9$, the replacement $B\delta\ge\gamma r$ fails
+to force \eqref{loc} for arbitrarily large $r$, even for a one-vertex
+edgeless hypergraph with an ordinary probability law.
+\end{theorem}
+
+\section{Proof of the sufficient condition}
+We first establish an inequality for two complementary forms. Suppose
+$a,b\ge0$, $0\le p\le1$ and
+\[
+ P(x,y)=pa x^2+2Txy+Cy^2,\qquad
+ P'(x,y)=(1-p)a x^2-2Txy+(b-C)y^2
+\]
+are nonnegative for real $x,y$. Set $F=P(1,1)$.
+\begin{lemma}\label{two}
+For $u>0$ we have $F+ub\ge pu a/(1-p+u)$. In particular
+\begin{equation}\label{line}
+ F\ge \tfrac58 p(a+b)-\tfrac53 b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $q=1-p+u$. Direct expansion gives
+\[
+ (1+u)P(1-p,q)+uP'(p,-q)=q\big(q(F+ub)-pua\big).
+\]
+Both terms on the left are nonnegative. For $u=5/3-5p/8>0$,
+$u-5q/8=25p/64\ge0$, giving \eqref{line}.
+\end{proof}
+
+The product form is positive on squares through degree $2r$.
+Indeed the tensor product of the block Gram matrices on monomials of
+degree at most $2r$ is positive semidefinite. Restrict to total degree
+at most $2r$. Its entries are the requisite product moments.
+For $\deg g\le d=2r-1$ write $Q=\E g^2$. In block $i$ let $u_i$
+denote integration of $g$ over that block, $v_i=g-u_i$,
+$a_i=\E u_i^2$, $b_i=\E v_i^2$. These are orthogonal components since
+$\E_i v_i=0$. Thus $a_i+b_i=Q$.
+
+For completeness split every block into the constant and centered
+parts, using the commuting projections $\E_i$ and $1-\E_i$.
+The components $g_S$ centered precisely on the set $S$ of blocks are
+orthogonal by factorization. Each monomial of degree at most $d$
+meets at most $d$ blocks. Hence $g_S=0$ when $|S|>d$ and
+\[
+ \sum_i b_i=\sum_S |S|\E g_S^2\le d Q.
+\]
+The splitting does not increase degree. This argument also works
+when some components have zero norm.
+
+Take $P_i(x,y)=\E[(X_i/n)(xu_i+yv_i)^2]$, where $X_i$ is the
+cardinality in block $i$. For every Boolean coordinate $x_j$,
+$x_j h^2=(x_j h)^2$ and $(1-x_j)h^2=((1-x_j)h)^2$.
+The required squares have degree in their bases at most $d+1=2r$.
+Averaging inside the block proves positivity of both forms of
+Lemma~\ref{two}, and independence gives $P_i(1,0)=\delta a_i$.
+Consequently
+\[
+ \E[Xg^2]\ge n\left(\tfrac58 B\delta-\tfrac53(2r-1)\right)Q.
+\]
+The difference between the coefficient and $B\delta n/4+2r$
+is at least $2r(n-1)+5n/3$ when $9B\delta\ge128r$.
+This proves the first assertion of Theorem~\ref{main}.
+
+\section{Sharpness from the top degree layers}
+Fix $\max(8,\gamma)<c<128/9$. Let $B=r^2$, $n=1$, $\delta=c/r$
+and $m=\lfloor cr/4\rfloor$. For large $r$ these parameters are
+admissible. Use independent Bernoulli bits of mean $\delta$.
+Write $Z_i=(x_i-\delta)/\sqrt{\delta(1-\delta)}$. The products
+$Z_S$ form an orthonormal basis. Let $e_j$ be the sum of $Z_S$ for
+$|S|=j$ divided by $\sqrt{\binom Bj}$.
+
+Multiplication by one bit has diagonal entries $\delta,1-\delta$ and
+off-diagonal entry $\sqrt{\delta(1-\delta)}$ in the local basis
+$1,Z_i$. Therefore multiplication by $X$ on the symmetric layers has
+diagonal and adjacent entries
+\[
+ D_j=(B-j)\delta+j(1-\delta),\qquad
+ H_j=\sqrt{(B-j)(j+1)\delta(1-\delta)} .
+\]
+Indeed the upward contributions count $\binom Bj(B-j)$ inclusions
+between consecutive layers, followed by division by the two normalizing
+factors. All other entries vanish. This is the elementary binomial
+orthogonal-polynomial calculation behind the Krawtchouk description.
+Related extremal-root methods occur for measure-based optimization
+bounds \cite{kl}.
+
+Use $d=2r-1$ and $g=\sum_{j=d-k+1}^d(-1)^j e_j$ for a fixed $k\ge2$.
+Then $\E g^2=k$ and the energy is the sum of those $k$ diagonal
+entries minus twice the sum of the $k-1$ internal couplings.
+For each of these layers $D_j/r\to c+2$ and $H_j/r\to\sqrt{2c}$.
+Hence
+\[
+ \lim_{r\to\infty}\frac{\E[Xg^2]}{r\E g^2}
+  = c+2-2(1-1/k)\sqrt{2c}.
+\]
+Because $3c/4<2\sqrt{2c}$, choose $k$ large enough that this is
+strictly less than $c/4+2$. Even the smaller target $cr/4-1+2r$
+exceeds the quotient for large $r$. Thus \eqref{loc} fails.
+The example has genuine subsets of size $m$. It proves sharpness
+only for the stated product inequality.
+
+\section{A direct application on the same vertex set}
+Use the construction of \cite[Section 6]{size}, with $R=2r$,
+$V\subseteq\F_q^a$ of size $N\ge1$ for an odd prime $q$.
+Write $U=((2R)^3+1)^{2R}$, $A=(2R+1)^R U$,
+$D=R!4^R((R+1)(4R)^R)^2(8R)^{2R}$,
+$C=(R+1)^3U2^{3R}(2AD)$, $p=1/(4C^2)$ and $K=UC$.
+In particular $C\ge32U$ and $R,K\le1/(128p)$.
+
+The unmasked functional is a mixture of conditionally independent
+Boolean bits with means $w_i=p f_i$, $3/8\le f_i\le5/4$.
+A support is active when it contains no nonconstant three-term
+progression. Masking sets all inactive moments to zero. Use $Q,Q_*$
+for the unmasked and masked squared norms, and $\E_*$ for masked
+expectation. We specify the two inputs to make the dependence clear.
+On active polynomials of degree at most $R$, suppose
+$\frac12 Q\le Q_*\le\frac32 Q$. For such $g$ of degree at most $R-1$
+let $h_i$ consist of the monomials that become inactive after adjoining
+$i$. Suppose $\sum_i Q(h_i)\le K Q(g)$.
+
+\begin{theorem}\label{direct}
+Under these inputs every integer size through
+$\max(1,\lfloor pN/9\rfloor)$ has nonnegative exact-size moments
+of order $r$ on the original set $V$.
+\end{theorem}
+\begin{proof}
+Discard inactive rows in the masked test, as every extension stays
+inactive. For active $g$ apply Lemma~\ref{two} conditionally to the
+individual bits with $u=31$, $p$ in that lemma replaced by $w_i$.
+Since $31w_i/(32-w_i)\ge93p/256$, the lower bound in a single block
+is at least $(93p/256)(a_i+b_i)-32b_i$. The support count and
+averaging give
+\[
+ \E[Xg^2]\ge(93pN/256-32R)Q(g).
+\]
+Retaining only active products now gives
+\begin{align*}
+ \E_*[Xg^2]&=\sum_i Q_*(x_i(g-h_i))\\
+ &\ge\tfrac12\left(\tfrac{31}{32}\E[Xg^2]-31KQ(g)\right).
+\end{align*}
+Here $(x-y)^2\ge31x^2/32-31y^2$ follows from $(x-32y)^2\ge0$.
+For $N\ge40/p^2$, both $5120R$ and $5120K$ are at most $pN$.
+Substitution gives $\E_*[Xg^2]\ge(m+R)Q_*(g)$ for $m\le pN/9$.
+The order-$R$ masked positivity follows from comparison on the active
+rows. Boolean inversion and \cite[Theorem 1]{size} now apply when
+$m\ge R$. If $N<40/p^2$ and $m\le pN/9$ then $2m^2<N$. This also
+holds for $m<R$ when $N\ge40/p^2$. In either case greedily choose $m$
+points since $j<m$ chosen points exclude at most
+$j+3\binom j2\le 2j^2$ points. Size zero and a singleton are immediate.
+\end{proof}
+
+For the specific Fourier law in \cite{barrier}, the two inputs can
+be traced more precisely. In \texttt{MainBarrier.lean}, the proof of
+\texttt{maskedMoment\_psd\_and\_active\_pd} bounds
+$|Q-Q_*|\le Q/2$ after restricting to active coefficients.
+In \texttt{FourierExtraction.lean}, \texttt{lemma\_extract\_kernel}
+gives the ordered-tuple estimate with factor $2ADp^s$.
+The permitted frequency maps include the restrictions of the
+$1,1,-2$ columns on free slots, with unused columns padded by zeros.
+The profile grid and phases are independent of the frequency law.
+These are exactly the inputs for the written rejection argument
+in \cite[Lemma 6]{size}. Combining them gives a paper deduction for
+that profile. Positivity of a general moment matrix alone would not
+supply this rejection bound. The same conclusion for integer intervals
+follows by embedding in a prime field of size greater than $2N+3$,
+which creates no additional three-term progressions on the interval.
+
+\section{Lean 4 verification architecture}
+The files use Lean 4.35.0 and Mathlib. In \texttt{SharpCopies.lean},
+\texttt{dual}, \texttt{local\_bound}, \texttt{combined} and
+\texttt{quarter} check the complementary-form calculation and its
+summation, given the block energy data. The theorems
+\texttt{singleton}, \texttt{absorb} and \texttt{direct} check the
+numerical Fourier implications. In \texttt{Window.lean},
+\texttt{window\_sharp} proves the eventual strict inequality for the
+finite sums with the displayed coefficients. The accompanying exact
+tests also compute the matrices by binomial summation in small
+dimensions. The block decomposition, Bernoulli interpretation,
+identification of Fourier inputs, rejection argument and assembly
+with the earlier transfer theorem remain written proofs.
+The constants concern a relaxation. Erd\H{o}s problem 142 remains
+open. OpenAI Codex agents assisted with the proofs, code and text.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{size} A. S. Donahue, \emph{Exact cardinality in Boolean
+moment relaxations for progression-free sets}, 2026,
+\href{https://doi.org/10.5281/zenodo.25120511}{doi:10.5281/zenodo.25120511}.
+\bibitem{barrier} A. S. Donahue and collaborators,
+\emph{Unconditional all-order Lasserre barrier}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/961b89fe1122cb024f45c682d0fd2b4b58e5863a/lab/omni_unconditional_lasserre/UnconditionalLasserre}{Lean sources at revision 961b89fe}.
+\bibitem{kl} E. de Klerk and M. Laurent,
+\emph{Worst-case examples for Lasserre's measure-based hierarchy for
+polynomial optimization on the hypercube}, Math. Oper. Res. (2019),
+\href{https://doi.org/10.1287/moor.2018.0983}{doi:10.1287/moor.2018.0983}.
+\end{thebibliography}
+\end{document}

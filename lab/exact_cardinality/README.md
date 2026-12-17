@@ -1,5 +1,7 @@
 # Exact cardinality in Boolean moment relaxations for progression-free sets
 
+**17 December 2026.** The PDF and source match the 12 December [deposit](https://zenodo.org/records/25120511). The [follow-up](../sharp_copies/README.md) proves the sharp coefficient $128/9$ for the quarter-size product inequality and gives a stronger same-domain bound under two Fourier estimates. The earlier paper retains its original constants.
+
 **Alexander Stephen Donahue** · [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Independent Researcher, Spokane, Washington · 12 December 2026
 
 [Eight-page paper](ExactSize.pdf) · [LaTeX](ExactSize.tex) · [Lean transfer](Transfer.lean) · [Axiom reports](axioms.txt) · [Exact tests](stress.txt) · [Review of items 8–28](CAMPAIGN.md) · [File hashes](SHA256SUMS) · [Zenodo DOI `10.5281/zenodo.25120511`](https://doi.org/10.5281/zenodo.25120511) (Concept `10.5281/zenodo.25120509`)

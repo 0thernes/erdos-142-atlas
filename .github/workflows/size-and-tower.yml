@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'lab/exact_cardinality/**'
+      - 'lab/lasserre_fourier/**'
+      - 'lab/sharp_copies/**'
       - 'lab/two_sided_tower/**'
       - '.github/workflows/size-and-tower.yml'
   workflow_dispatch:
@@ -16,14 +18,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Check both studies and run the signed-moment regression tests
+      - name: Check the four studies and replay the moment tests
         run: |
           (cd lab/exact_cardinality && sha256sum -c SHA256SUMS)
           (cd lab/two_sided_tower && sha256sum -c SHA256SUMS)
+          (cd lab/lasserre_fourier && sha256sum -c SHA256SUMS)
+          (cd lab/sharp_copies && sha256sum -c SHA256SUMS)
+          python -I -B lab/lasserre_fourier/replay.py
+          python -I -B lab/sharp_copies/verify.py > "$RUNNER_TEMP/sharp.txt"
+          diff -u lab/sharp_copies/checks.txt "$RUNNER_TEMP/sharp.txt"
           python -I -B lab/exact_cardinality/replay.py --python-only
       - name: Rebuild the witness and verify both sides at all 4227201 nodes
         working-directory: lab/two_sided_tower

@@ -1,5 +1,7 @@
 # Item 12 · Fourier mixtures for progression-free sets
 
+**17 December 2026.** The [subsequent Lean development](https://github.com/0thernes/erdos-142-atlas/tree/961b89fe1122cb024f45c682d0fd2b4b58e5863a/lab/omni_unconditional_lasserre/UnconditionalLasserre) covers the all-order barrier for its specific Fourier law. The [exact-size follow-up](../sharp_copies/README.md) explains the comparison and kernel inputs. Its combination with the rejection argument remains a written proof. The status below records the original draft.
+
 [Research draft](FourierLasserre.pdf) · [LaTeX source](FourierLasserre.tex) · [Exact test output](check_fourier.txt) · [Lean axiom output](axioms.txt)
 
 **Status on December 11, 2026 — paper-only.** The draft argues for the linear side of the order-three question and gives a bound for every order. Independent expert review, priority and an end-to-end Lean proof are outstanding. Erdős #142 remains open.
