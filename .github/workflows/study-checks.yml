@@ -7,6 +7,9 @@ on:
     paths:
       - 'lab/prefix_profiles/**'
       - 'lab/two_schedules/**'
+      - 'lab/fixed_cutoff/**'
+      - 'docs/research/interrupted-audit/CountDoubling.lean'
+      - 'docs/research/interrupted-audit/Doubling.txt'
       - 'lab/adjacent_persistence/**'
       - 'PREFIX_AND_GAP.md'
       - 'scripts/check_prefix_and_gap.py'
@@ -28,7 +31,7 @@ jobs:
       - run: python -B scripts/check_prefix_and_gap.py
 
   two-schedules:
-    name: Check both schedules in Lean 4.35 and compare the exact recurrence
+    name: Replay both schedules, fixed cutoffs and the count obstruction
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -56,3 +59,28 @@ jobs:
           elan toolchain install leanprover/lean4:v4.35.0
           lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true TwoSchedules.lean | diff -u axioms.txt -
           python -B check.py | diff -u finite.txt -
+      - name: Check fixed steps, raw counts and periodic examples
+        shell: bash
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+        run: |
+          set -euo pipefail
+          repo="$PWD"
+          study="$repo/lab/fixed_cutoff"
+          audit="$repo/docs/research/interrupted-audit"
+          bin="$(dirname "$(elan which lean)")"
+          work="$(mktemp -d "$RUNNER_TEMP/fixed.XXXXXXXX")"
+          cd "$study"
+          sed -n '/^SHA-256$/,$p' verification.txt | tail -n +2 | sha256sum -c -
+          sed -n '/^{/,/^}/p' verification.txt > "$work/expected.json"
+          python -B probe.py | diff -u "$work/expected.json" -
+          grep ' depends on axioms: ' verification.txt > "$work/FixedCutoff.txt"
+          cp FixedCutoff.lean "$audit/CountDoubling.lean" "$work/"
+          cp "$audit/Doubling.txt" "$work/CountDoubling.txt"
+          cd "$work"
+          export LEAN_PATH="$work" LEAN_NUM_THREADS=1
+          for module in FixedCutoff CountDoubling; do
+            "$bin/lean" -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" > "$module.out" || { cat "$module.out"; exit 1; }
+            diff -u "$module.txt" "$module.out"
+            "$bin/leanchecker" "$module"
+          done
