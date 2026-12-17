@@ -6,6 +6,7 @@ on:
     tags: ['v*']
     paths:
       - 'lab/prefix_profiles/**'
+      - 'lab/two_schedules/**'
       - 'lab/adjacent_persistence/**'
       - 'PREFIX_AND_GAP.md'
       - 'scripts/check_prefix_and_gap.py'
@@ -25,3 +26,33 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -B scripts/check_prefix_and_gap.py
+
+  two-schedules:
+    name: Check both schedules in Lean 4.35 and compare the exact recurrence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned elan release
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the exact theorem dependencies and independent examples
+        working-directory: lab/two_schedules
+        shell: bash
+        run: |
+          set -euo pipefail
+          elan toolchain install leanprover/lean4:v4.35.0
+          lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true TwoSchedules.lean | diff -u axioms.txt -
+          python -B check.py | diff -u finite.txt -
