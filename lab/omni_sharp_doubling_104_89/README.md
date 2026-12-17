@@ -1,37 +1,21 @@
-# Sharp Uniform Doubling Barrier $104/89$ and the $r_3$-Finite-Lift Dichotomy
+# A periodic obstruction at 104/89 for interval doubling
 
-Zero-Mathlib, strictly constructive Lean 4 (`v4.35.0`) formalization proving the optimal uniform doubling-glue barrier $104/89 \approx 1.16854$, its universal Stanley-lift stability, and an exact finite-tree refutation showing why mesh doubling barriers cannot directly lift $r_3(N)$ bounds.
+Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID](https://orcid.org/0009-0006-8168-9648) · [GitHub](https://github.com/0thernes)
 
-- **Author:** Alexander Stephen Donahue (`0thernes`), Independent Researcher, Spokane, WA, USA
-- **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
-- **Version:** `1.0.0` (2026-12-15)
-- **License:** Apache-2.0 (`LICENSE`)
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) (compiled from [`paper/main.tex`](paper/main.tex))
+[Revised paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Stand-alone Lean erratum](KnotErratum.lean) · [Proof dependencies](AXIOMS.txt) · [Reproduction](REPLICATION.md)
 
-## What Is Proved
+Let $r_3(n)$ denote the largest size of a subset of the first $n$ nonnegative integers that avoids nonconstant three-term arithmetic progressions. A proposed lower bound for the ratio $r_3(2n)/r_3(n)$ may exploit structure beyond a short list of elementary comparisons.
 
-All 18 audited theorems in `SharpDoublingBarrier/VerifyAxioms.lean` compile with zero Mathlib dependencies, zero `sorry`, zero custom axioms, zero `native_decide`, and **zero `Classical.choice`** (strictly constructive `[propext, Quot.sound]`):
+## Verified results
 
-1. **Generic Periodic Piecewise-Linear Simplex Engine** (`SharpDoublingBarrier/PeriodicPWL.lean`): exact nonnegative integer simplex decompositions reducing global monotonicity, subadditivity, doubling-glue inequalities, and 1D Stanley product lifts `b * F d x ≤ F d (q * x)` for all `d > 0` and all `x, y : Nat` to finite kernel-decidable checks.
-2. **Exact Barriers $104/89$, $48/41$, $32/27$** (`SharpDoublingBarrier/Barriers.lean`): `F104_89_{mono, sub, glue, ratio, lift_universal, all_stanley_lifts}`, `F48_41_*`, `F32_27_*`.
-3. **Finite $r_3$-Lift Refutation & Exact Branch-and-Bound Tree** (`SharpDoublingBarrier/RothFiniteCert.lean`): `free3_count_18_le_8`, `meshBarrier_lift_false_for_r3`, `free3_stanley_density_all_ge_8` — proving via an embedded exact proof tree that the mesh-barrier lift inequality fails for $r_3$ at $N=18$.
+1. For every prescribed $d>0$ the model $F_d$ is monotone and subadditive, satisfies $F_d(x)+F_d(y)\le F_d(2x+y)$ for $y\le x$, and has $F_d(2d)/F_d(d)=104/89$. These comparisons and all Stanley product lifts together cannot imply a larger uniform ratio. The optimal ratio in that class remains undetermined. See [profile certificates](SharpDoublingBarrier/Barriers.lean) and [the interpolation proof](SharpDoublingBarrier/PeriodicPWL.lean).
+2. The first model obeys $r_3(a)F_d(x)\le F_d((2a-1)x)$ for all $a\ge1$. The companion profiles at $48/41$ and $32/27$ have their own sufficient lift tests. See [finite certificates](SharpDoublingBarrier/RothFiniteCert.lean).
+3. A proof tree gives $r_3(18)\le8$. Thus the implication $2b\le q\Rightarrow br_3(x)\le r_3(qx)$ fails at $(b,q,x)=(9,18,1)$. The earlier MeshBarrier.lift theorem applies to its specified profile and remains valid. There is no admissible nine-digit free set modulo 18.
 
-## Quickstart
+The actual $r_3$ doubling question and [Erdős problem 142](https://www.erdosproblems.com/142) remain open in this work. See [limitations](LIMITATIONS.md).
 
-Prerequisites: Lean `v4.35.0` (pinned in `lean-toolchain`; zero external Lean dependencies).
+## Correction of 17 December 2026
 
-```bash
-lake build SharpDoublingBarrier SharpDoublingBarrier.VerifyAxioms
-python verify_exact_104_89.py
-python verify_all_lean_conditions.py
-```
+The first edition used $AM$ in place of $A$ in two tests on knot indices. Section 5 gives counterexamples to both printed statements. The original Lean profile tests already used the correct coefficient. A fresh dependency audit also found Classical.choice in four of the 19 original reports through List.nodup_range. A direct proof by induction removes this dependency without changing the theorem statements. The revised 19 reports and six additional reports use only propext and Quot.sound under Lean 4.35.0.
 
-Expected output: 7/7 Lean build jobs succeed with 0 warnings; every theorem in `VerifyAxioms.lean` depends strictly on `[propext, Quot.sound]`; both independent Python exact-rational oracles exit 0.
-
-## Documentation & Verification Ledger
-
-- [`CLAIMS.md`](CLAIMS.md) — Falsifiable claims ledger.
-- [`STATEMENT_FIDELITY.md`](STATEMENT_FIDELITY.md) — Exact comparison of paper statements vs. Lean 4 definitions.
-- [`LIMITATIONS.md`](LIMITATIONS.md) — Honest verification boundaries.
-- [`REPLICATION.md`](REPLICATION.md) — Clean-clone replication protocol.
-- [`CHECKSUMS.sha256`](CHECKSUMS.sha256) — Cryptographic SHA-256 manifest.
+This is an AI-assisted research preprint. Priority and independent peer review remain unverified.

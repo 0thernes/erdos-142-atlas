@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **17 December · 104/89 erratum.** The [revised study](lab/omni_sharp_doubling_104_89/README.md) corrects the printed monotonicity and cap tests, gives two checked counterexamples to the original tests and replaces a dependency on Classical.choice. The earlier verified profile remains valid. Its optimality is open.
+
 - **SP46F4 · 17 December 2026.** [A finite obstruction for two independent pure-gap schedules](lab/two_schedules/README.md) proves a support-length bound in Lean 4.35.0. The [prefix and gap guide](PREFIX_AND_GAP.md) distinguishes this result from the open ratio problem and records the completed SP-35 proof.
 
 - **Proof-checked · 17 December.** [Item 26](lab/entropy_distance/README.md) extends the rational deletion inequality to its real endpoint for every uniformity at least three. The exact finite replay tightens the integer bound for 246 hosts. The Windows sync script now defaults to its own checkout.

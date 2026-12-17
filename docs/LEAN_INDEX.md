@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1279 |
+| `.lean` files indexed | 1280 |
 | Lake projects | 43 |
 | Files in no Lake project | 500 |
-| `theorem` + `lemma` declarations | 22209 |
+| `theorem` + `lemma` declarations | 22218 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 188 |
@@ -54,7 +54,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/omni_class3_nilpotent_hardy142` | `leanprover/lean4:v4.35.0` | no | 4 | 72 | 0 |
 | `lab/omni_end_to_end_behrend_25053376` | `leanprover/lean4:v4.34.1` | yes | 14 | 207 | 0 |
 | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | yes | 37 | 291 | 0 |
-| `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | no | 5 | 92 | 0 |
+| `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | no | 6 | 101 | 0 |
 | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | yes | 5 | 40 | 0 |
 | `lab/omni_unconditional_lasserre` | `leanprover/lean4:v4.34.1` | yes | 8 | 155 | 0 |
 | `lab/planar_notch_obstruction` | `leanprover/lean4:v4.37.0-rc1` | yes | 13 | 66 | 4 |
@@ -296,10 +296,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS2.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
 | `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessS3.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
 | `lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/WitnessW.lean` | `lab/omni_end_to_end_row_memory_behrend_2505332611` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib RowMemoryBehrend) |
+| `lab/omni_sharp_doubling_104_89/KnotErratum.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 8 | 0 | no | in project dir; not a declared lake target |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/Barriers.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 39 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/PeriodicPWL.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 31 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
-| `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/RothFiniteCert.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 22 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
+| `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/RothFiniteCert.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 23 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_sharp_doubling_104_89/SharpDoublingBarrier/VerifyAxioms.lean` | `lab/omni_sharp_doubling_104_89` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib SharpDoublingBarrier) |
 | `lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences.lean` | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | 0 | 0 | no | lake target (lean_lib SubquarterConsequences) |
 | `lab/omni_subquarter_erdos160_ratio16/SubquarterConsequences/Erdos160Subquarter.lean` | `lab/omni_subquarter_erdos160_ratio16` | `leanprover/lean4:v4.34.1` | 4 | 0 | no | lake target (lean_lib SubquarterConsequences) |

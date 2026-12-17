@@ -1,3 +1,6 @@
+if not __debug__:
+    raise RuntimeError("Run the checker with Python assertions enabled")
+
 """
 Generate exact verified Lean 4 data + independent verification oracle for
 Breakthrough II: Sharp Uniform Doubling Barrier 104/89 (plus 48/41, 32/27)
@@ -176,6 +179,8 @@ for a, b, q in [(2,2,3), (3,2,5), (4,3,7), (5,4,9), (6,4,11), (7,4,13)]:
         for i in range(108) for j in range(q + 1)
     )
     print(f"[{'PASS' if ok else 'FAIL'}] 104/89 Stanley 1D vertex check a={a} ({b}*F(x) <= F({q}*x))")
+    if not ok:
+        raise SystemExit("Exact lift or cap test failed")
 
 # Check global ratio cap for each profile:
 # F(d, x) <= C_num / C_den * A * M * x  <=>  C_den * G[i] <= (C_num - C_den) * A * i for all i = 0..P!
@@ -186,3 +191,5 @@ for name, A, M, G, cn, cd in [
 ]:
     ok = all(cd * G[i] <= (cn - cd) * A * i for i in range(2 * M + 1))
     print(f"[{'PASS' if ok else 'FAIL'}] {name} global cap F(x) <= ({cn}/{cd})*A*M*x")
+    if not ok:
+        raise SystemExit("Exact lift or cap test failed")

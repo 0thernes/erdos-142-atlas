@@ -38,7 +38,7 @@ knots_104_89 = [
 
 # Scale by 4806 = 54 * 89:
 print("104/89 scaled by 4806 (so d = 54, F(d, x) = 52*x + extra(d, x % 2d)):")
-pts = [(i, int(g * 4806)) for i, g in knots_104_89]
+pts = [(i, g * 4806) for i, g in knots_104_89]
 for idx in range(len(pts) - 1):
     x0, y0 = pts[idx]
     x1, y1 = pts[idx + 1]
@@ -109,3 +109,6 @@ print(f"  glue_ok = {glue_ok}")
 print(f"  max F(x)/(52x) = {max_rat} = {float(max_rat):.8f}")
 for (a, b, q), w in stanley_checks.items():
     print(f"  Stanley a={a} ({b}*F(x) <= F({q}*x)): max_violation = {w} ({'PASS' if w <= 0 else 'FAIL'})")
+
+if not (mono_ok and sub_ok and glue_ok and max_rat == Fraction(81, 26) and all(w <= 0 for w in stanley_checks.values())):
+    raise SystemExit("Exact profile test failed")

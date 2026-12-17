@@ -1,24 +1,7 @@
-# Limitations
+# Scope of the interval doubling obstruction
 
-Honest verification boundaries of `SharpDoublingBarrier` (Build Standard B41).
+The profile is a witness that a specified collection of inequalities cannot force a ratio above $104/89$. Its exact ratio at the specified scale is verified. Neither optimality among all models nor an upper bound for the actual interval maximum follows.
 
-## Mathematical & Verification Scope
+The model satisfies every Stanley product lift and the stated cap test. No assertion about the full family of cyclic digit lifts for this model is needed. The finite refutation at $r_3(18)$ excludes the unrestricted half-density lift on the interval maximum. The earlier 6/5 mesh profile satisfies its own half-density inequality.
 
-- **Barrier result vs. solving Erdős #142:** Proving the uniform doubling-glue barrier $104/89$ demonstrates an exact structural obstruction for periodic piecewise-linear doubling-glue envelopes; it does **not** prove new upper bounds on $r_k(N)$ or solve Erdős Problem #142.
-- **Mesh-barrier $r_3$ dichotomy:** `meshBarrier_lift_false_for_r3` rules out the specific uniform mesh-barrier lift hypothesis for $r_3$ (via the exact finite tree proving `free3_count_18_le_8`), showing that any lifting proof for $r_3$ must use non-uniform or higher-order structure beyond pure doubling-glue subadditivity.
-- **Zero-Mathlib scope:** The formalization uses pure Lean 4 core (`v4.35.0`) and exact natural-number integer simplex arithmetic. Real-valued ratio interpretations ($104/89 \approx 1.16854$) are encoded as cross-multiplied integer inequalities (`89 * F d x ≤ 104 * A * M * x` and exact tightness witnesses) to avoid floating-point or classical-real axioms.
-
-## Platforms
-
-| OS | Status |
-|---|---|
-| Windows (x86_64) | Verified (`lake build` 7/7 jobs, Lean `v4.35.0`; Python 3.12 oracles; Tectonic PDF) |
-| Linux | Expected identical (zero OS-specific code or dependencies); untested in CI |
-| macOS | Untested |
-
-## Literal versus Metaphor
-
-| Term used | Literal meaning | Metaphor or marketing? |
-|---|---|---|
-| Strictly constructive | `#print axioms` reports only `[propext, Quot.sound]` — zero `Classical.choice`, zero `sorryAx`, zero `native_decide` | Literal |
-| Sharp barrier | Exact rational optimum $104/89$ with proved upper bound AND explicit tightness witness | Literal |
+Lean proves statements at natural-number indices and positive integer denominators. The paper explains the geometric interpolation. The model constants and executable proof-tree certificates are checked by the kernel. These checks do not establish novelty or external review.
