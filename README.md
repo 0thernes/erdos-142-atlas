@@ -61,7 +61,7 @@ The [v0.27.1 release](https://github.com/0thernes/erdos-142-atlas/releases/tag/v
 
 [Every prefix for short progressions](lab/short_blocks/README.md) · [Three-page paper](lab/short_blocks/ShortBlocks.pdf) · [Doubling criterion](lab/short_blocks/ShortLimit.lean) · [Exact lower limit](lab/short_blocks/ExactLimit.lean)
 
-**17 December 2026 · [Signed projections](https://github.com/0thernes/erdos-142-frontier-dossier/tree/71d19d4f46b9a97b922bafd6c9a4512e6d3f0ab5/lab/signed_slots) · proof-checked.** Every inclusion-maximal set of size $m$ without a progression of length $k$ in an interval of size $N$ satisfies $(N+2m)^{14} \le 3^{14}m^{24}$ for $k \ge 10$. For $k \ge 16$ this improves to $m \ge N^{7/12}$. The next two single-class thresholds are 36 and 76. The asymptotic maximum in Erdős #142 remains open.
+**17 December 2026 · [Signed projections](https://github.com/0thernes/erdos-142-frontier-dossier/tree/d57bbe72985f3714594abcad2eae66aea8090db0/lab/signed_slots) · proof-checked.** Every inclusion-maximal set of size $m$ without a progression of length $k$ in an interval of size $N$ satisfies $(N+2m)^{14} \le 3^{14}m^{24}$ for $k \ge 10$. For $k \ge 16$ this improves to $m \ge N^{7/12}$. The next two single-class thresholds are 36 and 76. The asymptotic maximum in Erdős #142 remains open.
 
 **[Atlas v0.25.0](docs/RELEASE_v0.25.0.md) · 12 December 2026 · Erdős #142 remains open.** Explore the [saturation bounds and finite inverse test](lab/scale_windows/README.md), [interval growth theorem](lab/interval_growth/README.md) and [full changelog](CHANGELOG.md). The papers are unrefereed.
 
