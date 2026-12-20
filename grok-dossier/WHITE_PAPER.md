@@ -1,18 +1,20 @@
-# Grok white paper: moved into the paper series
+# Grok white paper and the Atlas paper series
 
-From atlas release v0.4.0 (1 December 2026, Asia/Manila) the Grok-seat white paper continues as
-**P1, the main white paper of the Erdős #142 Atlas paper series**:
+The white paper continues as **P1** in the Erdős #142 Atlas paper series. Use the edition, Atlas release and research-input revision printed in the volume when citing it. The repository may have advanced since that edition.
 
-- [`papers/suite/E142-P1-Main-White-Paper.md`](../papers/suite/E142-P1-Main-White-Paper.md) and `.pdf` (currently **edition 8.0, atlas release v0.20.0**; initiated at edition 3.0 / v0.4.0)
-- the other four papers and the build: [`papers/suite/`](../papers/suite/README.md)
+- [Read P1](../papers/suite/E142-P1-Main-White-Paper.md) or [open its PDF](../papers/suite/E142-P1-Main-White-Paper.pdf).
+- [Read the frontier addendum](../papers/suite/FRONTIER-ADDENDUM.md) for later evidence and qualifications.
+- [Find all five volumes and the build instructions](../papers/suite/README.md).
+- [Check corrections to the earlier editions](WHITE_PAPER_ERRATA_2026-12-01.md).
 
-Earlier editions are kept unchanged beside this file:
+## Historical editions
 
-| file | edition |
-|---|---|
-| `WHITE_PAPER_edition2.1.md` / `.pdf` | edition 2.1 (30 Nov 2026, atlas v0.3.7), the bytes released at tag v0.3.7 |
-| `WHITE_PAPER_edition2.0.md` / `.pdf` | edition 2.0 (atlas v0.3.6) |
-| `WHITE_PAPER_edition1.md` / `.pdf` | edition 1 (29 Nov 2026) |
+The original files remain available for citation and comparison. Edition 2.0 has text extending beyond the right edge of page 1 in the PDF. Use its Markdown source to read the complete line.
 
-`white-paper-build/` holds the sources of edition 2.1. It is frozen; its id references were updated after
-the release (RV → GL, OI16), so a rebuild does not reproduce the v0.3.7 bytes exactly.
+| Edition | Original files | Release |
+| --- | --- | --- |
+| 2.1 | [Markdown](WHITE_PAPER_edition2.1.md) · [PDF](WHITE_PAPER_edition2.1.pdf) | 30 November 2026, Atlas v0.3.7 |
+| 2.0 | [Markdown](WHITE_PAPER_edition2.0.md) · [PDF](WHITE_PAPER_edition2.0.pdf) | Atlas v0.3.6 |
+| 1 | [Markdown](WHITE_PAPER_edition1.md) · [PDF](WHITE_PAPER_edition1.pdf) | 29 November 2026 |
+
+The frozen [build sources](white-paper-build/) for edition 2.1 received identifier corrections after release. Rebuilding these sources can therefore produce bytes different from those at v0.3.7.
