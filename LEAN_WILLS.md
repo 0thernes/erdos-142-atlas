@@ -207,7 +207,7 @@ side by side instead of one being merged away.
 | B6E2E27 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/omni_end_to_end_behrend_25053376/SignedTowerBehrend/Main.lean, AXIOMS.txt, oracle_receipt.json, paper/main.pdf; prior-art arXiv:2611.40206v1 |
 | B7E2E27 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/omni_end_to_end_row_memory_behrend_2505332611/RowMemoryBehrend/Main.lean, AXIOMS.txt, MULTI_KERNEL_AUDIT.json, oracle_receipt.json, paper/main.pdf; prior-art arXiv:2611.40206v1 |
 | C32B1 | lower |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/capacity32/README.md and verify_walk.py, arXiv:2611.30110v1, LIN4A, priority: unverified |
-| CAP27R | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/capset_world_record/CapSetTransfer.lean, BootstrapRecord.lean, verify_capset_record.py; teorth/optimizationproblems#857 |
+| CAP27R | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/capset_world_record/CapSetTransfer.lean, lab/capset_world_record/CapSetWorldRecord.pdf, lab/capset_packing/README.md |
 | CD23B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre3CapSetPoly.lean; lean/Lasserre3CapSetAff.lean; lean/Lasserre3CapSetBarrier.lean; lean/VerifyV023Axioms.lean; lean/palomar_capset_l3/six_kernel_palomar_receipt.json; lab/v023_capset_sa_chain/receipts/six_kernel_v023_receipt.txt; papers/journal/paper9-capset-sos-and-h4-barrier/; priority: unverified |
 | CD26B1 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/LasserreCriticalDiagonalAllR.lean; lean/VerifyCriticalDiagV23Axioms.lean; lean/palomar_critical_diagonal_v23/six_kernel_receipt.txt; lab/critical_diagonal_chain/receipts/six_kernel_cd26_receipt.txt; papers/journal/paper16-critical-diagonal-sos-and-saturation/dist/Donahue_2026_critical_diagonal_sos_and_saturation.pdf; doi:10.1137/S1052623400366802; D6B1; CD27B1; priority: unverified |
 | CD26B2 | lower |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/Lasserre2AllPrimesCapSet.lean; lean/VerifyCriticalDiagV23Axioms.lean; lab/critical_diagonal_chain/receipts/six_kernel_cd26_receipt.txt; lab/critical_diagonal_chain/receipts/rust_cd26_receipt.txt; lab/critical_diagonal_chain/receipts/zig_cd26_receipt.txt; lab/critical_diagonal_chain/receipts/cpp20_asm_cd26_receipt.txt; doi:10.4007/annals.2017.185.1.8; FV22B1; priority: unverified |
@@ -321,7 +321,7 @@ side by side instead of one being merged away.
 | AG21B2 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2606.30186v1 Thm 1.2, Lemmas 3.2-3.3, Cor 3.5 (S60); extends arXiv:2401.06283v4 (S61) |
 | AG21B4 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv:2605.19310v1 (S64) |
 | AG21B9 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lean/HigherKSaturation.lean; lab/higher_lasserre_chain/s5_s6_exact_censuses.json; lab/higher_lasserre_chain/six_kernel_audit_report.json; NW18B2; arXiv:2401.06283; priority: unverified |
-| AG3Q27 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/ag3q_farkas_records/FiniteFieldBridge.lean, JamisonBrouwerSchrijver.lean, AsymptoticBound.lean, ParityFarkasCerts.lean |
+| AG3Q27 | upper |  | proof-checked | proof-checked | BOUND_ZOO.csv | replay the cited proof and compare its hypotheses with this bound. Source: lab/ag3q_farkas_records/FiniteFieldBridge.lean, lab/ag3q_farkas_records/AG3QFarkasRecords.pdf, lab/ag3q_farkas_records/verify_ag3q_records.py |
 | AGRB1 | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: grok-dossier/tsotchke-lab/sa_r2/sa_round2_cert_grok_N23.json; lab/atlas_review_20261130/SA_BLOCKS.md |
 | AML2B | upper |  | computer-assisted | computer-assisted | BOUND_ZOO.csv | replay the finite computation and check which hypotheses extend the bound beyond the computed cases. Source: lab/astra_multilag/local_result.json; lab/astra_multilag/README.md |
 | B001 | upper |  | reported | reported | BOUND_ZOO.csv | locate the exact source statement and check the quantifiers, constants and range. Source: arXiv 2603.27045v3 Thm 1.4 |
@@ -907,7 +907,7 @@ side by side instead of one being merged away.
 | AG27F2 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Optimize critDenom constants on Degree-8 H_5 and Degree-10 H_6. |
 | AG27F3 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Determine whether the strictly super-critical regime r > k (e.g., Degree-8 L_4^{loc+}(H_3(N))) exhibits a sharp transition or admits polynomial lower bounds. |
 | AG27F4 | gap | Relaxations | fixed | proof-checked | FINDINGS.tsv | Investigate the open strictly super-critical triangle r > k inside the same unified FeasibleLocLasserre framework. |
-| AG3Q27F | gap | Distorted | accepted | proof-checked | FINDINGS.tsv | Submit AG(3,5) ≤ 71 and = 70 to ProofXiv and AIProofWatch and pursue full LRAT for B=54. |
+| AG3Q27F | gap | Distorted | accepted | proof-checked | FINDINGS.tsv | Connect the residual clauses to checked refutations for all five placements. A summary of the LRAT runs cannot substitute for the missing proof streams. |
 | AGAPMEM | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Sharpness concerns contiguous suffix length. Other representations may compress the states. |
 | AHEIS3 | gap | Unknown | open | computer-assisted | FINDINGS.tsv | AHB03 and AHEIS4 give the sharper literature interval. Exact value remains unresolved here. |
 | AIMAX | gap | Unknown | accepted | proof-checked | FINDINGS.tsv | The asymptotic formula for fixed k at least three remains open. |
@@ -971,7 +971,7 @@ side by side instead of one being merged away.
 | C25 | gap | Creepy | open | derived | FINDINGS.tsv | enumerate |
 | C28 | gap | Creepy | open | computer-assisted | FINDINGS.tsv | asymptotic? |
 | C32F1 | gap | Formalization | open | computer-assisted | FINDINGS.tsv | Verify the grouped filling argument and connect the 32-step dynamic program to the spectral theorem. |
-| CAPSET27 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Await independent second-party replay on teorth PR #857 and formalize Lu analytic recursion step. |
+| CAPSET27 | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Prove the analytic transfer for these three rounds. In the separate joint-score calculation, discharge both UniformPacking and FinalPacking for certificate4a. |
 | CD22F1 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Decide whether strictly sub-diagonal L_3(H_3(N)) lifts from Ω(N^{2/3}) to Ω(N) or drops to o(N). |
 | CD22F2 | gap | Groups | fixed | proof-checked | FINDINGS.tsv | Extend pure-algebraic zero-LRAT orbit classification across the remaining order-64 non-abelian families beyond central-N_8. |
 | CD22F3 | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Determine whether lim SA_3(H_3(N))/N = 8/21 holds with zero gap on intervals as it does on Z_11 and Z_13. |
@@ -4790,14 +4790,14 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 1018 |
 | close | 739 |
-| other | 410 |
+| other | 409 |
 | replay | 400 |
 | resolve | 299 |
 | correct | 282 |
 | apply | 209 |
 | check | 206 |
 | address | 152 |
-| prove | 94 |
+| prove | 95 |
 | reduce | 74 |
 | merge | 73 |
 | determine | 56 |

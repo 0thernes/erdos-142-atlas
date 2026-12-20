@@ -866,7 +866,7 @@ def main() -> int:
             return 1
         print("LEAN_WILLS.md is a fixed point and every row has a lean will")
         return 0
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_bytes(text.encode("utf-8"))
     print("wrote LEAN_WILLS.md (%d rows)" % len(rows))
     return 0
 

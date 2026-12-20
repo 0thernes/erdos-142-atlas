@@ -494,10 +494,10 @@
   ],
   "stratification": {
     "counts": {
-      "object": 323,
+      "object": 324,
       "construction": 71,
       "asymptotic": 141,
-      "meta": 414
+      "meta": 413
     },
     "reflection_edges": []
   },
@@ -32480,12 +32480,12 @@
       "seat": "GLM",
       "zone": "Anything",
       "cls": "gap",
-      "statement": "Reclaimed ternary cap-set growth constant (Tao 4a) world lead via 10-row width-(2,2,2,2,2) flag table, 833-codeword distance-4 pivot code (S <= 28), and asymmetric 27-step walk: C_4 > 2.2297163214 (1D fully inside zero-Mathlib Lean 4.36.0 incl. CapSetTransfer.lean) and C_4 > 2.2297163382 (2D exact inclusion-exclusion + Lean Perron; teorth/optimizationproblems PR #857).",
+      "statement": "The proof-checked result for the earlier seven-dimensional construction is conditional. Under LuRecursiveCapSetStep for its three rounds, C_4 >= 2.2297163214. The two-dimensional matrix target 2.2297163382 uses an additional Python count. The earlier priority claim is withdrawn.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "proof-checked",
       "evidence": [
-        "lab/capset_world_record/CapSetTransfer.lean, lab/capset_world_record/verify_capset_record.py, lab/capset_lu_transfer/CapSetLuTransfer.lean"
+        "lab/capset_world_record/CapSetTransfer.lean, lab/capset_world_record/verify_capset_record.py, lab/capset_packing/CapTransfer.lean"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -32500,11 +32500,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/capset_world_record/CapSetTransfer.lean, lab/capset_world_record/verify_capset_record.py, lab/capset_lu_transfer/CapSetLuTransfer.lean\"]",
+      "witness_dep": "sources:[\"lab/capset_world_record/CapSetTransfer.lean, lab/capset_world_record/verify_capset_record.py, lab/capset_packing/CapTransfer.lean\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
-      "stratum": "meta",
-      "fingerprint_hash": "1218631d0be226cbba964682c62e3c1eddb00f4bd0012351a4fddfdf26a239c7",
+      "stratum": "object",
+      "fingerprint_hash": "8a1693035a0076635c171df57bb9ce0fc545f4270b72c7880bb0325387eaace8",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
@@ -32514,7 +32514,7 @@
       "seat": "GLM",
       "zone": "Distorted",
       "cls": "gap",
-      "statement": "Proved unconditional all-q +43.86% asymptotic upper record on AG(3,q) (alpha* = 0.595901... vs Elsholtz et al. sqrt(2)-1), first-principles Jamison-Brouwer-Schrijver & concrete F_q^3 bridge in zero-Mathlib Lean 4.35.0, 9 finite Lean records (q=5..25) plus exact-DP r_19 <= 6125, concrete AG(3,5) geometry + 2,759/2,759 drat-trim r_5(F_5^3) <= 71, and pure-kernel OrbitCover5 + 3rd Rust replay for r_5(F_5^3)=70.",
+      "statement": "For line-free subsets of affine three-space, Lean checks three explicit rational thresholds and nine finite upper bounds, including 6126 at q = 19. The separate integer calculation gives 6125. The asymptotic coefficient 0.595901\u2026 comes from the paper. At q = 5 the Lean orbit cover is one component of the computer-assisted value 70.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "proof-checked",
@@ -32538,7 +32538,7 @@
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "53d77de0867aa6ea2d186facd5bb6666d356b6c6c8fc3d5288d27c9a660b9a6e",
+      "fingerprint_hash": "f6eed7735934599d5d9dfd138038460a332dcfc7e795a1a2a867c4f89d0a6f38",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []
