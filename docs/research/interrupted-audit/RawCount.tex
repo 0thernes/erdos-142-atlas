@@ -1,0 +1,116 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title[Raw counts and interpolation]{A doubling obstruction for raw progression-free counts\\ and the real interpolation question}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI assistance was used in the argument, verification and writing.}
+\date{December 17, 2026, revised December 20, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05D05}
+\addtolength{\textheight}{3\baselineskip}
+\addtolength{\topmargin}{-1.5\baselineskip}
+\begin{document}
+\begin{abstract}
+An elementary two-digit construction rules out a proposed limiting
+doubling ratio of one for the raw extremal counts in the three-term
+case. The proof includes the equivalence between indexed packings
+and finite subsets. It addresses the normalization error in an
+Erd\H{o}s \#142 challenge list.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An archived challenge \cite{challenge} proposes a function agreeing
+eventually with the exact extremal count on integers and satisfying
+$f(2x)/f(x)\to1$. The earlier audit \cite{audit} identified a scale
+problem. We give a short finite obstruction. This correction makes no
+claim of novelty for the construction.
+
+\section{Preliminaries}
+Let $r(n)$ be the largest size of $A\subseteq\{0,\ldots,n-1\}$ in which
+$x+z=2y$ implies $x=y=z$. Translation by one leaves this condition
+unchanged. For $n\ge1$ the value $r(n)$ is positive.
+\begin{proposition}
+For every positive $n$ at least one of the two ratios
+$r(2n)/r(n)$ and $r(4n)/r(2n)$ is at least $\sqrt{2}$.
+\end{proposition}
+
+\section{Formal proof}
+Take an extremal set $A$ and form
+$B=\{3a+e:a\in A,\ e\in\{0,1\}\}$. The residues separate the two
+copies, and $B\subseteq[0,3n)$. In any progression in $B$ the three
+low digits satisfy $e_1+e_3\equiv2e_2\pmod3$. Both sides lie in
+$[0,2]$, so equality holds over the integers. Thus all three digits
+agree. The high digits form a progression in $A$ and must coincide.
+Consequently
+\[
+ r(4n)\ge r(3n)\ge 2r(n).
+\]
+The product of the two ratios is at least two. This proves the
+proposition. \hfill$\square$
+
+In particular there are arbitrarily large integers with doubling
+ratio at least $7/5$. Eventual agreement of $f$ with $r$ at the
+integers precludes the proposed limit even along integer arguments.
+For the density $\delta(n)=r(n)/n$ the ratio
+$\delta(2n)/\delta(n)$ equals $r(2n)/(2r(n))$. Whether the density
+ratio tends to one is a separate question. Erd\H{o}s \#142 remains open.
+
+\subsection*{From indexed packings to the archived definition}
+Consider an indexing $g$ of $m$ points in $[0,n)$, with the property
+that $g(i)+g(k)=2g(j)$ forces $i=j=k$ for indices less than $m$.
+In particular, setting $k=j$ proves injectivity. The image after
+adding one therefore has size $m$ in $\{1,\ldots,n\}$. A progression
+$a,a+d,a+2d$ in that image with $d>0$ would give three distinct
+indices violating the property. Conversely, enumerate without
+repetition the elements of any admissible set in $\{1,\ldots,n\}$
+and subtract one. Unequal endpoints in a midpoint identity would,
+after ordering them, yield a positive-step progression. Equal
+endpoints force all three indices equal. This gives the desired
+equivalence, including the empty indexing. Taking a maximum on
+the finite interval gives precisely the count in \cite{challenge}.
+
+If a real interpolation as in the introduction existed, the ratio
+at integers would eventually lie strictly between $0$ and $7/5$.
+Choose $n$ from the arbitrarily large indices above, large enough
+that the agreement holds at both $n$ and $2n$. The denominator is
+positive. Indeed, even under the formal convention that division
+by zero returns zero, strict positivity of the ratio excludes a zero
+denominator. Multiplying by the positive count contradicts
+$7r(n)\le5r(2n)$. No continuity or measurability assumption is used.
+
+\section{Lean 4 verification architecture}
+The file \texttt{CountDoubling.lean} uses the bundled standard library of
+Lean 4.35.0. The predicate \texttt{Pack} encodes an indexed set by
+requiring every progression of images to have three equal indices.
+This forces injectivity by repeating one index. Conversely any
+enumeration without repetitions of a progression-free set witnesses
+the predicate. The theorem \texttt{existsExtremal} gives existence.
+The declarations \texttt{lift}, \texttt{quadruple} and
+\texttt{obstruction} verify the construction and the squared integer
+inequalities. The theorem \texttt{frequent} verifies the rational
+consequence. The companion \texttt{RawCount.lean} uses the same
+source with Lean 4.33.1 and the Mathlib environment of
+\texttt{GrokChallenges}. The statements \texttt{pack\_iff} and
+\texttt{canonical} identify the indexed extremal problem with
+\texttt{FV142B.maxCard} at length three.
+
+The lemma \texttt{no\_interpolation} rules out the real limit.
+At length three, \texttt{refute\_raw} applies this lemma to negate
+the archived proposition
+\begin{center}
+\texttt{GrokChallenges.Erdos142\_regularly\_varying}.
+\end{center}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{challenge} Erd\H{o}s \#142 Atlas, \emph{Challenge definitions},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/4ce504645bbc654c8e0854eeb1d594bb273d6364/grok-dossier/lean-ci/proofs/GrokChallenges.lean#L71}{revision \texttt{4ce50464}, line 71}.
+\bibitem{audit} Erd\H{o}s \#142 Research Dossier, \emph{Lean audit,
+Mathlib}, entry LM16, 1 December 2026, Atlas research notes,
+revision \texttt{4ce50464}.
+\end{thebibliography}
+\end{document}

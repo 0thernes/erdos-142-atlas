@@ -1,5 +1,15 @@
 # December 1 interrupted audit and design review
 
+**Raw three-term counts · error · proof-checked, 20 December.**
+The archived interpolation question uses the raw maximum. For arbitrarily
+large positive integers the doubling ratio is at least 7/5, which excludes
+a limit of one. The [Lean adapter](RawCount.lean) identifies indexed
+packings with sets in [1,n] and proves the negation of the archived
+statement. Dividing by n changes the question. Slow variation of the density
+and Erdős #142 remain open.
+[Revised paper](RawCount.pdf) · [TeX](RawCount.tex) · [Finite proof](CountDoubling.lean)
+· [Statement checks](AtlasStatements.lean) · [Replay and hashes](RawCount.txt)
+
 **Full pair lift · gap · proof-checked, 17 December.** For three-term
 progressions the real full round-two optimum divided by the interval
 length converges to 6/13. Its infimum over positive lengths is the same.

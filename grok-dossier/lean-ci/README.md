@@ -15,7 +15,34 @@ the check. The query leaves the original Lean sources unchanged.
 
 The report tests transitive axiom use. A theorem proved from numerical
 hypotheses still needs evidence for those hypotheses. In particular,
-the finite bounds for UFull remain separate certificate obligations.
+a particular small-interval optimum can still need a separate certificate.
+The [weighted recursion](../../docs/research/interrupted-audit/FullLimit.lean)
+gives a general finite upper estimate and the limiting full value directly.
+
+### Type checks for the interval papers
+
+After the named audit, run the following in this directory.
+
+```sh
+lake env python3 -B check_full_ci.py
+python3 -B test_statements.py
+lake env python3 -B check_statements.py
+```
+
+The first command checks the real pair lift. The second exercises the
+[packet hashes](../../docs/research/interrupted-audit/RawCount.txt) and
+report parser, including rejection of modified files. The last command
+builds the two count proofs and [16 independently written theorem
+statements](../../docs/research/interrupted-audit/AtlasStatements.lean)
+in a fresh directory with warnings treated as errors. Lean must accept
+the actual proofs at those types. For instance, the interpolation claim
+uses the raw count and the infimum excludes length zero. The negative
+controls reject a proof of True, an infimum including zero and a swap
+to the restricted relaxation.
+
+These checks share lower-level definitions, including the atom and
+pair expressions. Their mathematical interpretation still needs review.
+The receipts identify the reviewed files by digest. They are not signatures.
 
 ### December 1 Windows import checks
 
@@ -25,7 +52,7 @@ This compiles the atlas's Mathlib-dependent Lean files **unmodified**. Each file
 - formal-conjectures 72c0a4648ab62d881b1d133312509813a348d6fd and its Mathlib, taken from the Mathlib cache;
 - Lean 4.33.1.
 
-The workflow `.github/workflows/grok-lean-mathlib.yml` is optional (`continue-on-error`) and separate from `ci.yml`. Run `bash run_all.sh --list` here to print the source manifest used by the compiler and receipt checker. The checker requires one complete record for every listed source. The negative control must report Lean's type mismatch for `IsEquivalent.refl`.
+The workflow `.github/workflows/grok-lean-mathlib.yml` is separate from `ci.yml`. It reports failed checks directly. No branch protection setting is changed. Run `bash run_all.sh --list` here to print the source manifest used by the compiler and receipt checker. The checker requires one complete record for every listed source. The negative control must report Lean's type mismatch for `IsEquivalent.refl`.
 
 The historical-findings module verifies the three-term Roth-number equality at every interval length and three statement conventions. It runs after its Mathlib prerequisites in the last wave. [Theorems and replay](../../docs/research/HISTORICAL_REPLAY.md)
 

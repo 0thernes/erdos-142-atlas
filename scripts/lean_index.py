@@ -392,6 +392,8 @@ CI_DRIVERS = (
     FIVE_FRONTS,
     ".github/workflows/ci.yml",
     "grok-dossier/lean-ci/run_all.sh",
+    "grok-dossier/lean-ci/check_full_ci.py",
+    "grok-dossier/lean-ci/check_statements.py",
     "grok-dossier/lean-core/run.sh",
     "scripts/verify_frontier_lean.py",
 )

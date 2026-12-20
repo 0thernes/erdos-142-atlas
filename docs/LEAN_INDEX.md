@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1419 |
+| `.lean` files indexed | 1421 |
 | Lake projects | 43 |
-| Files in no Lake project | 619 |
-| `theorem` + `lemma` declarations | 23391 |
+| Files in no Lake project | 621 |
+| `theorem` + `lemma` declarations | 23415 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 201 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 619 | 7346 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 621 | 7370 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -935,9 +935,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `palomar-package/NonVacuity.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `palomar-package/Solution.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 88 | 0 | no | lake target (lean_lib Solution) |
 | `docs/research/HistoricalFindings.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `docs/research/interrupted-audit/CountDoubling.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `docs/research/interrupted-audit/AtlasStatements.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
+| `docs/research/interrupted-audit/CountDoubling.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/Escape.lean` | _(none)_ | _(none)_ | 97 | 0 | no | not in any Lake project |
-| `docs/research/interrupted-audit/FullLimit.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project |
+| `docs/research/interrupted-audit/FullLimit.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/check_full_ci.py (leanprover/lean4:v4.33.1) |
+| `docs/research/interrupted-audit/RawCount.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1516,7 +1518,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/translated_gaps/Window.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Board.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Budget.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
-| `lab/triangle_criterion/Count.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/triangle_criterion/Count.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `lab/triangle_criterion/Nine.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Rectangle.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/triangle_criterion/Triangle.lean` | _(none)_ | _(none)_ | 32 | 0 | no | not in any Lake project |
@@ -1526,7 +1528,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/two_sided_tower/Comparison.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project |
 | `lab/two_sided_tower/NormGrowth.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/two_state_audit/TwoState.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
-| `lab/uniform_doubling/Doubling.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/uniform_doubling/Doubling.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `lab/uniform_prefix/Attain.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
 | `lab/uniform_prefix/Blocks.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/uniform_prefix/Costs.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
@@ -1662,14 +1664,16 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-619 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+621 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
 | `docs/research/HistoricalFindings.lean` | 4 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `docs/research/interrupted-audit/CountDoubling.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `docs/research/interrupted-audit/AtlasStatements.lean` | 16 | 0 | no | grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
+| `docs/research/interrupted-audit/CountDoubling.lean` | 6 | 0 | no | grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/Escape.lean` | 97 | 0 | no | _not referenced by a CI driver_ |
-| `docs/research/interrupted-audit/FullLimit.lean` | 25 | 0 | no | _not referenced by a CI driver_ |
+| `docs/research/interrupted-audit/FullLimit.lean` | 25 | 0 | no | grok-dossier/lean-ci/check_full_ci.py (leanprover/lean4:v4.33.1) |
+| `docs/research/interrupted-audit/RawCount.lean` | 8 | 0 | no | grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | 14 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 14 | 7 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -2248,7 +2252,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/translated_gaps/Window.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Board.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Budget.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
-| `lab/triangle_criterion/Count.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/triangle_criterion/Count.lean` | 5 | 0 | no | grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `lab/triangle_criterion/Nine.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Rectangle.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/triangle_criterion/Triangle.lean` | 32 | 0 | no | _not referenced by a CI driver_ |
@@ -2258,7 +2262,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/two_sided_tower/Comparison.lean` | 2 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/two_sided_tower/NormGrowth.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/two_state_audit/TwoState.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/uniform_doubling/Doubling.lean` | 29 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/uniform_doubling/Doubling.lean` | 29 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0); grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `lab/uniform_prefix/Attain.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
 | `lab/uniform_prefix/Blocks.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/uniform_prefix/Costs.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
@@ -2299,6 +2303,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1419 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1421 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

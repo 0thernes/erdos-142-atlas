@@ -1,6 +1,6 @@
 # December 1 challenge corrections and Lean architecture
 
-17 December 2026 · Erdős #142 Research Dossier · AI-assisted review
+17 December 2026, updated 20 December · Erdős #142 Research Dossier · AI-assisted review
 
 [Original record](README.md) · [Proof](CountDoubling.lean) · [Correction note](Doubling.pdf) · [TeX](Doubling.tex) · [Lean log](Doubling.txt)
 
@@ -12,7 +12,8 @@ is refuted as written. The original [Mathlib audit](<../../../research_notes/Erd
 already flagged the scaling error in LM16. For triples, placing two
 copies of an extremal set in residues 0 and 1 modulo three proves
 r(4n) ≥ 2r(n). At least one of two consecutive doubling ratios is at
-least √2. The paper gives the real-limit deduction. The corresponding
+least √2. The [revised paper](RawCount.pdf) and [Lean proof](RawCount.lean)
+give the real-limit deduction. The corresponding
 question for r(n)/n remains open. These statements have different
 denominators. The normalized doubling question alone would still fall
 short of the unrestricted asymptotic formula.
@@ -47,11 +48,14 @@ records**. It is a new decision in this review.
 The [historical adapters](../HistoricalFindings.lean) connect the length-three
 maximum to the Roth number. The A3 integration already has a Linux
 receipt in the [reconciliation](README.md). Preserve it at its recorded
-revision. Today's proof of the doubling obstruction uses Lean 4.35.0
+revision. The standalone proof of the doubling obstruction uses Lean 4.35.0
 and Std. Its definition of a packing explicitly forces injectivity.
-The transfer from enumeration to the finite-set definition is explained
-in the correction note. No Mathlib equivalence theorem for this new
-encoding is claimed.
+The [Mathlib adapter](RawCount.lean) proves the equivalence for all n
+and m in `CountDoubling.pack_iff` and identifies the exact maximum in
+`canonical`. Its real-limit argument excludes a zero denominator using
+an eventually positive ratio. The [statement checks](AtlasStatements.lean)
+expand the raw-count conjecture and separately check the full pair
+relaxation. See the [pinned replay and hashes](RawCount.txt).
 
 ## Verification and remaining work
 
@@ -60,8 +64,7 @@ The five declarations include existence of an exact maximum, the lift,
 the comparison at four times the size, the squared inequality and a
 rational bound at arbitrarily large indices.
 
-The first review priority is a direct equivalence lemma at each adapter
-boundary. The [real full relaxation](FullLimit.pdf) now has a positive-index
+The [real full relaxation](FullLimit.pdf) now has a positive-index
 limit and infimum [in Lean](FullLimit.lean). Its finite bound comes
 from a weighted recursion on five lifted rows and needs no numerical
 certificate. Specific finite optima remain separate questions. Preserve the 312

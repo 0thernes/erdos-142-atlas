@@ -1,0 +1,68 @@
+20 December 2026 · Erdős #142 Research Dossier · three-term interval counts
+Status · proof-checked · correction to a normalization error · AI-assisted
+
+CountDoubling.lean builds the digit lift for indexed packings. RawCount.lean
+identifies that problem with maxCard 3 on [1,n], including the empty interval.
+It rules out the doubling limit one for a real function agreeing eventually
+with the raw counts at the integers. It does not decide the density version
+or the unrestricted fixed-length asymptotic problem.
+
+Local replay on Windows with Lean 4.33.1, the Mathlib pin in
+grok-dossier/lean-ci/lake-manifest.json and the dependency objects from
+the earlier source-matched replay. CountDoubling, RawCount and the separate
+statement checks compiled. leanchecker -v RawCount returned 0 on that module.
+This records a targeted replay. It does not certify every imported module.
+
+To reproduce on Linux, use the pinned toolchain in grok-dossier/lean-ci.
+Run lake exe cache get and ./run_all.sh ../.. > results.txt in a fresh
+checkout. Then run the following commands in order.
+
+./expect.sh < results.txt
+python3 -B test_named.py
+lake env python3 -B check_named.py
+lake env python3 -B check_full_ci.py
+python3 -B test_statements.py
+lake env python3 -B check_statements.py
+
+For the paper, run tectonic RawCount.tex from this directory. The PDF checksum
+identifies the reviewed copy. Other TeX installations can produce different bytes.
+The first ten reports concern counting. The remaining sixteen check the
+separate statements for counting and the full pair lift, including the
+positive-index infimum. Axiom reports do not establish mathematical novelty,
+priority or peer review.
+
+'CountDoubling.existsExtremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'CountDoubling.pack_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.fourfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.no_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDoubling.refute_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'AtlasStatements.existsExtremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.fourfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasStatements.infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+298c79275df420520ea6dcb26a3ad5f79b0405e20e99f879363ab161e9d470e5  CountDoubling.lean
+3037e67d3bc5317c84c03041902cbb4230f4d136967d2ff53a6d41dbcb7e9e0a  RawCount.lean
+5c9c5aa105e25e3d28da33f86618edb1c5a3b980f3ec2fa8258a30cc6f9a5867  RawCount.tex
+a1672425cfada98b57b71fc41efabe0e539b6e267c0a5476ef1a216e9022f559  RawCount.pdf
+20521ceee01067486a3dfcdb11ebfd3276a10bdbcfbecc6a944bcb2f3ebc81cf  AtlasStatements.lean

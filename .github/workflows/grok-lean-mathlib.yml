@@ -4,14 +4,19 @@ on:
   push:
     paths: ["opus-dossier/lean/**", "erdos142-opus-computation/lean_drafts/**", "lab/sparse_formal/**",
             "neon4-dossier/upstream-proposal/**", "grok-dossier/lean-ci/**",
-            "docs/research/interrupted-audit/FullLimit.lean", "docs/research/interrupted-audit/check_full.py"]
+            "docs/research/interrupted-audit/FullLimit.lean", "docs/research/interrupted-audit/check_full.py",
+            "docs/research/interrupted-audit/CountDoubling.lean", "docs/research/interrupted-audit/RawCount.*",
+            "docs/research/interrupted-audit/AtlasStatements.lean", "docs/research/HistoricalFindings.lean",
+            ".github/workflows/grok-lean-mathlib.yml"]
+permissions:
+  contents: read
 jobs:
   lean-mathlib:
     runs-on: ubuntu-24.04
-    continue-on-error: true
     timeout-minutes: 90
     defaults:
       run:
+        shell: bash
         working-directory: grok-dossier/lean-ci
     steps:
       - uses: actions/checkout@v7
@@ -41,5 +46,9 @@ jobs:
           lake env python3 -B check_named.py
       - name: Verify the real pair lift and its six dependency reports
         run: lake env python3 -B check_full_ci.py
+      - name: Verify count interpolation and the 16 interval statements
+        run: |
+          python3 -B test_statements.py
+          lake env python3 -B check_statements.py
       - name: Quarantined sorries (report only)
         run: grep -h "declaration uses .sorry.\|sorryAx" work/*.log || true
