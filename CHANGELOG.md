@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **20 December 2026 · proof scope.** Correct the cap-set and affine-space entries in both registers and [Appendix V](docs/DEC15_WORLD_RECORDS_ADDENDUM.md). The one-dimensional cap-set estimate is non-strict and conditional. The affine-space entries separate finite Lean bounds, a written asymptotic argument and the integer calculation for order 19. See [issue 21](https://github.com/0thernes/erdos-142-atlas/issues/21).
+
 - **Counting v1.3.0 · 20 December 2026 · verified.** Added a [single clean replay](lab/entropy_sharp/full-replay.txt) of all 16 study modules, [six checks against damaged transcripts](lab/entropy_sharp/audit_replay.py) and [rebuild comparisons for both papers](lab/entropy_sharp/paper-rebuild.json). The hypotheses of the formal results are unchanged.
 
 - **20 December 2026 · gap.** The [cap-set study](lab/capset_world_record/README.md) now restricts `LuRecursiveCapSetStep` to the three rounds used in the proof. This replaces the previous premise over arbitrary certificates with a weaker, explicit assumption. The conditional Lean result is a non-strict estimate. The two-dimensional calculation also uses Python. The replay rejects optimized Python, missing flag edges, distance-two collisions and inflated targets. Clarified the affine geometry and orbit verification scopes, corrected the source and paper edition references, and added checks for missing summaries and inaccurate Lean replay counts.
