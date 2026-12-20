@@ -3,7 +3,7 @@ module
 @[expose] public section
 
 /-!
-# World-Record 3-Round Exact Rational Bootstrap & Spectral Dominance (`C_4 > 2.2297163212` / `2.2297163380`)
+# Three-round spectral targets (`2.2297163214` and `2.2297163382`)
 
 Zero-Mathlib, strictly constructive (`[propext, Quot.sound]`) Lean 4.36.0 kernel verification of:
 1. Monotone rational binary-exponentiation soundness lemmas (`le_ceilDiv_mul`, `div_mul_le_self`).
@@ -17,10 +17,10 @@ Zero-Mathlib, strictly constructive (`[propext, Quot.sound]`) Lean 4.36.0 kernel
    `J_r * (10^(8*134) * t_r^964) ≤ L_r * (10^12 * t_den^964)`.
 4. Unconditional constructive Perron–Collatz–Wielandt spectral dominance (`perron_2x2_lower_all_powers`)
    proving `∃ v > 0, ∀ k, (10^12 + 1)^k * v ≤ J_r^k * v` for all three rounds:
-   - Round 0: `z = 2` → `C_4 > 2.229369727`
-   - Round 1: `z = 2.229369727` → `C_4 > 2.229715824`
-   - Round 2 (1D union bound in Lean kernel): `z = 2.229715824` → **`C_4 > 22297163214/10000000000 = 2.2297163214`**
-   - Round 2 (2D exact inclusion-exclusion, oracle + Lean Perron): **`C_4 > 22297163382/10000000000 = 2.2297163382`**!
+   - Round 0: `z = 2` → `target = 2.229369727`
+   - Round 1: `z = 2.229369727` → `target = 2.229715824`
+   - Round 2 (1D union bound in Lean kernel): `z = 2.229715824` → **`target = 22297163214/10000000000 = 2.2297163214`**
+   - Round 2 (2D exact inclusion-exclusion, oracle + Lean Perron): **`target = 22297163382/10000000000 = 2.2297163382`**!
 
 Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
 -/
@@ -383,7 +383,7 @@ theorem round2_perron :
   simp only [checkPerron, decide_eq_true_eq] at h
   exact perron_2x2_lower_all_powers round2.J (scale12 + 1) h.1 h.2.1 h.2.2
 
-/-- Constructive Perron dominance for the exact 2D inclusion-exclusion matrix at `C_4 > 22297163382/10000000000`
+/-- Constructive Perron dominance for the exact 2D inclusion-exclusion matrix at `target = 22297163382/10000000000`
 (paired with exact 1,072-digit integer matrix replay in `verify_capset_record.py`). -/
 theorem round2_exact2d_perron :
     ∃ v : Nat × Nat, 0 < v.1 ∧ 0 < v.2 ∧ ∀ k : Nat,

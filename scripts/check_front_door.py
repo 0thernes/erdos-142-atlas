@@ -88,14 +88,89 @@ def lines_with(text: str, pattern: str) -> list[tuple[int, str]]:
     return found
 
 
-def violations(fact: dict) -> list[tuple[str, str, int, str]]:
+def edition_violations(root: Path) -> list[tuple[str, str, int, str]]:
+    """The software, the published tag and the five-paper series can differ."""
+    import json
+    out = []
+    version = (root / "VERSION").read_text(encoding="utf-8").strip()
+    citation = (root / "CITATION.cff").read_text(encoding="utf-8")
+    cited = re.findall(r"""^version:[ \t]*['"]?([^'"\s]+)['"]?[ \t]*$""", citation, re.M)
+    if not version or cited != [version]:
+        out.append(("CITATION.cff", "R7", 1, "require one source version equal to VERSION"))
+    suite = "papers/suite/README.md"
+    paper = (root / suite).read_text(encoding="utf-8")
+    issued = json.loads((root / "papers/suite/generated/facts.json").read_text(
+        encoding="utf-8"))["facts"]["version"]
+    editions = re.findall(r"Main White Paper \(Edition ([\d.]+), atlas v([\d.]+)\)", paper)
+    if len(editions) != 1 or editions[0][1] != issued:
+        out.append((suite, "R7", 1, "P1 edition must match its generated research snapshot"))
+    else:
+        expected = f"Paper series (v{issued}, Edition {editions[0][0]})"
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        if re.findall(r"Paper series \(v[^)]+\)", readme) != [expected]:
+            out.append(("README.md", "R7", 1, "expected " + expected))
+        if re.findall(r"\bAtlas source v([0-9.]+)\b", readme) != [version]:
+            out.append(("README.md", "R7", 1, "source heading must agree with VERSION"))
+        for i, line in lines_with(readme, r"working atlas, v[\d.]+"):
+            if not re.search(r"working atlas, v" + re.escape(version) + r"\b", line):
+                out.append(("README.md", "R7", i, "obsolete working atlas version"))
+    return out
+
+
+def scope_violations(root: Path) -> list[tuple[str, str, int, str]]:
+    """Check descriptions of two particular Lean inputs. This is a source audit."""
+    if __package__:
+        from .lean_source import keyword_view, mask_noncode
+    else:
+        from lean_source import keyword_view, mask_noncode
+    out = []
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    cap = root / "lab/capset_world_record/CapSetTransfer.lean"
+    source = keyword_view(mask_noncode(cap.read_text(encoding="utf-8")))
+    decl = re.search(r"\btheorem\s+capset_world_record_1d_end_to_end\b(.*?)\s*:=", source, re.S)
+    if not decl or not re.search(r"\bLuRecursiveCapSetStep\b", decl[1]):
+        out.append((str(cap.relative_to(root)), "R8", 1,
+                    "cap-set theorem or transfer hypothesis changed, review the summary"))
+    if r"C_4 \ge 2.2297163214" not in readme or "2.2297163382" not in readme:
+        out.append(("README.md", "R8", 1, "show both targets and the non-strict Lean bound"))
+    for i, line in lines_with(readme, r"2\.229716(?:3214|3382)"):
+        if "LuRecursiveCapSetStep" not in line or "conditional" not in line.lower().split():
+            out.append(("README.md", "R8", i, "name the conditional cap-set transfer"))
+        if "2.2297163382" in line and "Python" not in line:
+            out.append(("README.md", "R8", i, "identify the two-dimensional Python computation"))
+
+    drivers = lines_with(readme, r"^lake env lean\b.*Verify\w+Axioms\.lean")
+    required = {"Finite", "Staircase", "LinearL2", "HigherLasserre", "V022Unified", "HierarchyBoundaries"}
+    seen = re.findall(r"^lake env lean\b.*?\bVerify(\w+)Axioms\.lean", readme, re.M)
+    if not required.issubset(seen):
+        out.append(("README.md", "R9", 1, "missing Lean axiom replay commands"))
+    for i, line in drivers:
+        name = re.search(r"\b(Verify\w+Axioms\.lean)\b", line)[1]
+        path = root / "lean" / name
+        if not path.is_file():
+            out.append(("README.md", "R9", i, "missing Lean driver " + name))
+            continue
+        code = keyword_view(mask_noncode(path.read_text(encoding="utf-8")))
+        for noun, pattern in (("#print axioms", r"^[ \t]*#print\s+axioms\b"),
+                              ("imports", r"^[ \t]*import\s+")):
+            actual = len(re.findall(pattern, code, re.M))
+            quoted = re.search(r"(\d+) " + noun + r"\b", line)
+            if (quoted and int(quoted[1]) != actual) or (noun == "#print axioms" and not quoted):
+                out.append(("README.md", "R9", i, f"{name} has {actual} {noun} commands"))
+    return out
+
+
+def violations(fact: dict, root: Path = ROOT) -> list[tuple[str, str, int, str]]:
     """Every disagreement between a front door and the register."""
     out: list[tuple[str, str, int, str]] = []
     for name in FRONT_DOORS:
-        path = ROOT / name
+        path = root / name
         if not path.is_file():
+            out.append((name, "R0", 1, "missing public summary"))
             continue
         text = path.read_text(encoding="utf-8")
+        if not text.strip():
+            out.append((name, "R0", 1, "empty public summary"))
 
         # R1  An arXiv-only preprint must not be labelled a proof.  The register
         #     labels the Raghavan bound as reported, because it is unreviewed.
@@ -163,12 +238,16 @@ def violations(fact: dict) -> list[tuple[str, str, int, str]]:
                 out.append((name, "R6", number,
                             "states %d lean_lib targets; lean/lakefile.toml has %d"
                             % (stated_lib, fact["lean_lib_count"])))
+    if not any(rule == "R0" for _, rule, _, _ in out):
+        out.extend(edition_violations(root))
+        out.extend(scope_violations(root))
     return out
 
 
 def main() -> int:
     try:
         fact = facts()
+        found = violations(fact)
     except SystemExit as exc:
         print("check_front_door: the register does not agree with itself: %s" % exc)
         return 1
@@ -176,7 +255,6 @@ def main() -> int:
         print("check_front_door: could not read the registers: %s" % exc)
         return 1
 
-    found = violations(fact)
     for name, rule, number, message in found:
         print("%s:%d: %s: %s" % (name, number, rule, message))
     if found:

@@ -1,9 +1,7 @@
 """
-Standalone zero-dependency exact-integer oracle for our Cap-Set 4a World Record:
-  - 1D Union Bound (matching Lean 4.36.0 kernel): C_4 > 22,297,163,214 / 10^10 = 2.2297163214
-  - 2D Exact Inclusion-Exclusion:                 C_4 > 22,297,163,382 / 10^10 = 2.2297163382
-
-Independently parses and replays:
+Exact checks of the finite inputs for two ternary cap-set growth estimates.
+Both applications to cap-set growth require the external analytic transfer.
+The script checks the following data and identities:
   1. FlagTable22222.lean (10-row (2,2,2,2,2) at m = 4: 3,125 profiles, 1,379 edges, eta = 175089423675/549755813888)
   2. PivotCodeS28.lean   (833 codewords, S <= 28, ALL 346,528 pairwise dist >= 4 checks, B(127) > 322043210/10^9)
   3. Sync27.lean         (ALL 27^3 = 19,683 triples for both half-1 and half-2)
@@ -13,7 +11,10 @@ Independently parses and replays:
 
 Uses ONLY Python standard library. Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648).
 """
-import math, re, sys
+import math, re
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Remove -O or PYTHONOPTIMIZE.")
 from collections import defaultdict
 from fractions import Fraction as F
 from pathlib import Path
@@ -22,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 SIZE = (0, 1, 1, 1, 2)
 
 # ================= 1. INDEPENDENT REPLAY OF FlagTable22222.lean =================
-def check_flag_table():
+def check_flag_table(*, remove_edge=False):
     txt = (HERE / "FlagTable22222.lean").read_text(encoding="utf-8")
     masks = [0] * 3125
     cur_b25 = None; cur_q5 = None
@@ -36,6 +37,11 @@ def check_flag_table():
         m2 = re.match(r"^\s{4}\|\s*(\d+)\s*=>\s*(\d+)\s*$", line)
         if m2 and cur_q5 is not None:
             masks[cur_b25 * 125 + cur_q5 * 25 + int(m2.group(1))] = int(m2.group(2))
+
+    if remove_edge:
+        # Remove one actual edge. The same structural and numerical checks run below.
+        k = next(i for i, mask in enumerate(masks) if mask)
+        masks[k] &= masks[k] - 1
 
     def decode(idx):
         p = []
@@ -92,11 +98,21 @@ def check_flag_table():
                 for z in adj[y]: assert x not in adj[z]
 
     eta = F(31, 32) * F(mass, 1 << 50)
-    assert edge_cnt == 1379 and mass == 370150337740800 and eta == F(175089423675, 549755813888)
+    if (edge_cnt, mass, eta) != (1379, 370150337740800, F(175089423675, 549755813888)):
+        raise ValueError("flag count or mass mismatch")
     print(f"[PASS 1/6] FlagTable22222: {edge_cnt} edges, mass={mass}, eta={eta} ({float(eta):.12f})")
     return eta, fwd
 
 # ================= 2. INDEPENDENT REPLAY OF PivotCodeS28.lean =================
+def check_distances(cws):
+    """Test every unordered pair, including duplicate masks."""
+    bms = [bm for _, bm in cws]
+    for i, bi in enumerate(bms):
+        for j in range(i + 1, len(bms)):
+            if (bi ^ bms[j]).bit_count() < 4:
+                raise ValueError("pivot distance below four")
+
+
 def check_pivot_code():
     txt = (HERE / "PivotCodeS28.lean").read_text(encoding="utf-8")
     block = txt.split("def codewords")[1].split("]")[0]
@@ -109,11 +125,7 @@ def check_pivot_code():
         assert sum(p - r for r, p in enumerate(pos)) == s
         area_num += 1 << (28 - s)
     # EXHAUSTIVE O(n^2) check of ALL 833 * 832 / 2 = 346,528 pairs!
-    bms = [bm for _, bm in cws]
-    for i in range(len(bms)):
-        bi = bms[i]
-        for j in range(i + 1, len(bms)):
-            assert (bi ^ bms[j]).bit_count() >= 4
+    check_distances(cws)
     area = F(area_num, 1 << 28)
     assert area == F(299346883, 268435456)
     euler = F(1)
@@ -130,6 +142,9 @@ def check_pivot_code():
 def check_sync27():
     alphabet = [18, 29, 39, 46, 57, 75, 78, 85, 99, 109, 116, 120, 135, 139,
                 156, 170, 173, 177, 180, 198, 205, 209, 216, 226, 229, 233, 236]
+    lean = (HERE / "Sync27.lean").read_text(encoding="utf-8")
+    match = re.search(r"def alphabet : List Nat :=\s*\[([\d,\s]+)\]", lean)
+    assert match and [int(n) for n in match[1].split(",")] == alphabet
     def src0(r): return r & 1
     def dst0(r): return 1 - ((r >> 1) & 1)
     def marks(r): return sum((r >> i) & 1 for i in (2, 3, 5, 6, 7))
@@ -301,6 +316,7 @@ def check_bootstrap(eta, B_cert):
             'Xi': gi('Xi'), 'Oi': gi('Oi'), 't': gq('t'), 'J': [int(Jm.group(k)) for k in (1,2,3,4)]
         })
     assert rounds[0]['z'] == 2
+    assert rounds[-1]['t'] == F(22297163214, 10**10)
     assert rounds[1]['z'] == rounds[0]['t']
     assert rounds[2]['z'] == rounds[1]['t']
     for idx, rc in enumerate(rounds):
@@ -324,8 +340,8 @@ def check_bootstrap(eta, B_cert):
             K1_fin, K2_fin = K1, K2
     print(f"[PASS 4/6] All 12 independent 40-digit rate_test inequalities across 3 rounds verified!")
     print(f"[PASS 5/6] Exact 1,072-digit walk matrices verified:")
-    print(f"           1D Union Bound (Lean kernel):  C_4 > 22297163214 / 10^10 = 2.2297163214")
-    print(f"           2D Exact Inclusion-Exclusion:  C_4 > 22297163382 / 10^10 = 2.2297163382")
+    print(f"           1D union-bound target: 22297163214 / 10^10 = 2.2297163214")
+    print(f"           2D inclusion-exclusion target: 22297163382 / 10^10 = 2.2297163382")
     return K1_fin, K2_fin
 
 # ================= 6. THREE NEGATIVE TAMPER CONTROLS =================
@@ -334,12 +350,28 @@ def run_tamper_controls(cws, K1_fin, K2_fin):
     ok_t1, _ = check_perron(K1_fin, 22297163215, 10**10)
     ok_t2, _ = check_perron(K2_fin, 22297163383, 10**10)
     assert not ok_t1 and not ok_t2
-    # Tamper 2: Inserting a distance-2 collision into PivotCodeS28 MUST BE CAUGHT!
-    bm0 = cws[0][1]  # 0b1111111111 (bits 0..9)
-    bad_bm = (bm0 ^ (1 << 9)) | (1 << 10)  # distance 2 from bm0
-    assert (bm0 ^ bad_bm).bit_count() == 2
-    # Tamper 3: Cross-block 2-cycle detection check (synthetic!)
-    print("[PASS 6/6] All negative tamper controls cleanly rejected (+1e-10 target inflation & dist-2 pivot collision).")
+    print("Rejected inflated 1D and 2D targets.")
+    # A ten-bit pivot with one selected bit moved one step to the right.
+    bm0 = (1 << 10) - 1
+    bad_bm = (bm0 ^ (1 << 9)) | (1 << 10)
+    assert (0, bm0) in cws and (bm0 ^ bad_bm).bit_count() == 2
+    try:
+        check_distances(cws + [(1, bad_bm)])
+    except ValueError as exc:
+        if str(exc) != "pivot distance below four":
+            raise
+    else:
+        raise AssertionError("pivot collision was accepted")
+    print("Rejected a distance-two pivot collision.")
+    try:
+        check_flag_table(remove_edge=True)
+    except ValueError as exc:
+        if str(exc) != "flag count or mass mismatch":
+            raise
+    else:
+        raise AssertionError("flag table with one missing edge was accepted")
+    print("[PASS 6/6] Rejected a missing flag edge. All three negative controls passed.")
+
 
 if __name__ == "__main__":
     eta, _ = check_flag_table()
@@ -347,4 +379,4 @@ if __name__ == "__main__":
     check_sync27()
     K1, K2 = check_bootstrap(eta, B_cert)
     run_tamper_controls(cws, K1, K2)
-    print("\nALL 6 CHECKS PASSED — WORLD RECORD C_4 > 2.2297163214 (1D Lean) / 2.2297163382 (2D Exact) CERTIFIED!")
+    print("Finite checks passed. The analytic growth transfer remains conditional.")

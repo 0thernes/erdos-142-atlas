@@ -1,5 +1,9 @@
 # Index — Erdős #142 Atlas
 
+The [source version](VERSION), the [published tag](https://github.com/0thernes/erdos-142-atlas/releases/latest) and the [five-paper edition](papers/suite/README.md) have separate records. Cite a commit for results added after a tag.
+
+[Strict quarter theorem](lab/strict_quarter/README.md) · [Unmatched triples](lab/entropy_sharp/README.md) · [Conditional cap-set transfer](lab/capset_world_record/README.md) · [Exact sizes and the Fourier comparison](https://github.com/0thernes/erdos-142-frontier-dossier/tree/42830d73ff6a233e67ae48fe2eaec8ca1171cc3e/lab/fourier_direct)
+
 [Two-band density](lab/prefix_barrier/README.md) · [Five-term coefficient](lab/five_uniform/README.md)
 
 [Two power comparisons](lab/order_criterion/README.md) · [Issue 6 operator check](lab/behrend_issue6_exact/SHIFT.md)
@@ -30,12 +34,12 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 
 | File | Status | Role |
 |---|---|---|
-| `README.md` | v0.23.0 | one-line purpose, corrected frontier, quickstart, map |
-| `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
+| `README.md` | [source edition](VERSION) | one-line purpose, corrected frontier, quickstart, map |
+| `AGENTS.md` | [source edition](VERSION) | canonical agent entry point; identity; rules; traps |
 | [Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) | proof-checked | Infinite prefix bound, sharp buffers, delayed comparison and a Rankin lower estimate |
 | [Repeated squaring](lab/dyadic_sampling/README.md) | proof-checked | Sharp subadditive sampling factor and a vanishing criterion for the three-term interval maximum |
 | [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 48 seed points for 65 in [365] after the [endpoint charge search](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bf25d5e9db0012b72dc66ac0d3280ca39b691421/lab/ternary365) |
-| `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
+| `ATLAS.md` | [source edition](VERSION) | master synthesis (the long read) |
 | [Adjacent ratios, #27](lab/adjacent_windows/README.md) | derived, unrefereed | [Density-one power intervals](lab/adjacent_windows/paper.pdf), [Lean reduction](lab/adjacent_windows/Windows.lean) and size-model obstruction |
 | [Five thirds](lab/five_thirds/README.md) | proof-checked, unrefereed | [Rational interpolation and a 29-row proof](lab/five_thirds/Envelope.pdf) |
 | [SP-34](lab/uniform_doubling/README.md) | proof-checked, unrefereed | [Seven scale comparisons](lab/uniform_doubling/Doubling.pdf) and the [audit of targets 8–28](lab/uniform_doubling/coverage8-28.md) |
@@ -76,18 +80,18 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | [Saturation and dyadic losses](lab/scale_windows/README.md) | proof-checked | [One-offset family](lab/scale_windows/One.lean), [finite inverse test](lab/scale_windows/Product.lean), [scope and audit](lab/scale_windows/AUDIT.md) |
 | [Behrend depth limit](lab/behrend_depth_limit/README.md) | paper-only | [Sharp norm](lab/behrend_depth_limit/Sharp.lean), [finite search and scope](lab/behrend_depth_limit/joint.pdf), [roadmap items 8–28](lab/behrend_depth_limit/LANES.md) · [Zenodo 1.0.0](https://doi.org/10.5281/zenodo.25120437) · [All versions](https://doi.org/10.5281/zenodo.25120436) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:5101d9a75e8ce2205771a68d7677f40cbfd284d8/) |
 | [Behrend 4c, five side stages](lab/behrend_depth5/README.md) | computer-assisted | [Fixed-cut enclosure](lab/behrend_depth5/COMPARISON.md) from 0.560302983300 to 0.560302983399, [conditional application](lab/behrend_depth5/depth-five.pdf), two checkers and 16 Lean lemmas |
-| `INDEX.md` | v0.23.0 | this file |
-| `VERSION` | 0.25.0 | single version source |
-| `CHANGELOG.md` | v0.23.0 | history |
-| `HARDENING_LOG.md` | v0.23.0 | verification runs, issues |
+| `INDEX.md` | [source edition](VERSION) | this file |
+| `VERSION` | [source edition](VERSION) | version used by the citation file |
+| `CHANGELOG.md` | [source edition](VERSION) | history |
+| `HARDENING_LOG.md` | [source edition](VERSION) | verification runs, issues |
 | `LICENSE` | Apache-2.0 | whole repository (v0.4.0); OEIS data CC BY-SA 4.0; third-party terms in `NOTICE` |
 | `NOTICE` | Apache-2.0 | copyright and third-party licenses |
-| `CITATION.cff` | v0.23.0 | citation metadata |
-| `SECURITY.md` | v0.23.0 | private reporting |
-| `CONTRIBUTING.md` | v0.23.0 | direct-to-main workflow |
-| `CODE_OF_CONDUCT.md` | v0.23.0 | Contributor Covenant |
-| `SUPPORT.md` | v0.23.0 | where to ask |
-| `ROADMAP.md` | v0.23.0 | now/next/later |
+| `CITATION.cff` | [source edition](VERSION) | citation metadata |
+| `SECURITY.md` | [source edition](VERSION) | private reporting |
+| `CONTRIBUTING.md` | [source edition](VERSION) | direct-to-main workflow |
+| `CODE_OF_CONDUCT.md` | [source edition](VERSION) | Contributor Covenant |
+| `SUPPORT.md` | [source edition](VERSION) | where to ask |
+| `ROADMAP.md` | [source edition](VERSION) | now/next/later |
 
 ## Research registers
 

@@ -10,10 +10,10 @@ public import BootstrapRecord
 
 /-!
 # Ternary Cap-Set Transfer Bridge, Exact Soundness of `powUp`/`powDown`/`rateTest`,
-# and End-to-End 3-Round Perron Bootstrap (`C_4 > 2.2297163214`)
+# and Conditional Three-Round Perron Bootstrap (`C_4 ≥ 2.2297163214`)
 
-Zero-Mathlib Lean 4.36.0 module closing EVERY finite algebraic, arithmetic, and combinatorial
-transfer link in `lab/capset_world_record/`:
+Lean 4.36.0 verifies the following finite steps. The recursive cap-set construction
+remains a hypothesis, with inputs restricted to three specified rounds.
 
 1. **Concrete Ternary Cap Sets `IsCapSet3 d A` & Product Supermultiplicativity:**
    - Defines coordinatewise addition `addF3 d` on `𝔽_3^d` (encoded as `0 .. 3^d - 1`),
@@ -43,8 +43,8 @@ transfer link in `lab/capset_world_record/`:
      `L = computeL27 rc.Xi rc.Oi`, proving an explicit strictly positive vector `v > 0` with
        `((scale12 + 1) * 10^(8*134) * rc.t.1^964)^k * v_i ≤ (scale12 * rc.t.2^964)^k * (L^k v)_i`
      for EVERY `k : Nat`!
-   - Isolates the single published external analytic lemma (Lu `arXiv:2611.30110v1`, weighted
-     recursive Stirling/entropy product transfer) cleanly as `LuRecursiveCapSetStep`, and composes
+   - Assumes a weighted recursive transfer motivated by Lu (`arXiv:2611.30110v1`).
+     The implication below takes this as `LuRecursiveCapSetStep` and composes
      all three kernel-certified rounds from the proved seed `CapGrowthAtLeast 2 1` into the
      single end-to-end theorem:
        `capset_world_record_1d_end_to_end : LuRecursiveCapSetStep → CapGrowthAtLeast 22297163214 10000000000`.
@@ -926,23 +926,20 @@ theorem capGrowth_of_rat_eq {a b c d : Nat} (hb : 0 < b) (_hd : 0 < d)
       _ = b ^ n * (K * d ^ n * cap3 n) := by ac_rfl
   exact Nat.le_of_mul_le_mul_left hmul hbpos
 
-/-- **Explicit External Analytic Hypothesis (Lu `arXiv:2611.30110v1`, Wu/Gu 2026):**
-    This single named `Prop` isolates the ONLY step lying outside our zero-Mathlib Lean 4.36.0
-    kernel: given our kernel-verified 10-row binary flag table (`FlagTable22222`), 833-codeword
-    `S ≤ 28` distance-4 pivot code (`PivotCodeS28`), 7D alphabets (`Alphabets7D`), asymmetric
-    27-step cyclic synchronization (`Sync27`), a proved input cap-set growth rate `rc.z`,
-    the 4 exact unrounded rational inequalities `ExactRoundRates rc`, and the exact unscaled
-    walk-matrix exponential growth `ExactWalkMatrixGrowth rc`, Lu's weighted recursive
-    Stirling/entropy product construction produces cap sets attaining growth rate `rc.t`. -/
+/-- External growth transfer for the three one-dimensional certificates.
+    An application has to supply the implication for these parameters. Its proof must
+    justify the use of the flag table, pivot code, alphabets and synchronized walks
+    in the recursive construction. The numerical tests alone do not supply that proof.
+    We make no assumption about the transfer for arbitrary records. -/
 def LuRecursiveCapSetStep : Prop :=
   ∀ rc : RoundCert,
-    CapSetWorldRecord.FlagTable22222.eta_exact_eq = CapSetWorldRecord.FlagTable22222.eta_exact_eq →
+    (rc = round0 ∨ rc = round1 ∨ rc = round2) →
     CapGrowthAtLeast rc.z.1 rc.z.2 →
     ExactRoundRates rc →
     ExactWalkMatrixGrowth rc →
     CapGrowthAtLeast rc.t.1 rc.t.2
 
-/-- **END-TO-END CROWN THEOREM (`C_4 > 2.2297163214`):**
+/-- **Conditional one-dimensional growth estimate (`C_4 ≥ 2.2297163214`).**
     Composing the unconditionally proved seed `cap_growth_seed_two` (`z_0 = 2`), exact rational
     soundness of all 12 `rateTest` inequalities (`round0/1/2_exact_rates`), exact unscaled
     1,072-digit walk-matrix Perron dominance (`round0/1/2_walk_growth`), and exact chain
@@ -952,15 +949,15 @@ theorem capset_world_record_1d_end_to_end (hLu : LuRecursiveCapSetStep) :
     CapGrowthAtLeast 22297163214 10000000000 := by
   have h0_in : CapGrowthAtLeast round0.z.1 round0.z.2 := cap_growth_seed_two
   have h0_out : CapGrowthAtLeast round0.t.1 round0.t.2 :=
-    hLu round0 rfl h0_in round0_exact_rates round0_walk_growth
+    hLu round0 (Or.inl rfl) h0_in round0_exact_rates round0_walk_growth
   have h1_in : CapGrowthAtLeast round1.z.1 round1.z.2 :=
     capGrowth_of_rat_eq (by decide) (by decide) chain_continuity.2.1.symm h0_out
   have h1_out : CapGrowthAtLeast round1.t.1 round1.t.2 :=
-    hLu round1 rfl h1_in round1_exact_rates round1_walk_growth
+    hLu round1 (Or.inr (Or.inl rfl)) h1_in round1_exact_rates round1_walk_growth
   have h2_in : CapGrowthAtLeast round2.z.1 round2.z.2 :=
     capGrowth_of_rat_eq (by decide) (by decide) chain_continuity.2.2.1.symm h1_out
   have h2_out : CapGrowthAtLeast round2.t.1 round2.t.2 :=
-    hLu round2 rfl h2_in round2_exact_rates round2_walk_growth
+    hLu round2 (Or.inr (Or.inr rfl)) h2_in round2_exact_rates round2_walk_growth
   exact h2_out
 
 end CapSetWorldRecord.CapSetTransfer

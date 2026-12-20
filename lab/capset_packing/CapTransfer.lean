@@ -214,8 +214,8 @@ def FinalPacking : Prop :=
 theorem certificate4a (step : UniformPacking) (last : FinalPacking) :
     CapGrowthAtLeast target denom := by
   have H := recoverLu step
-  have h0 := H round0 rfl cap_growth_seed_two round0_exact_rates round0_walk_growth
-  have h1 := H round1 rfl (capGrowth_of_rat_eq (by decide) (by decide)
+  have h0 := H round0 (Or.inl rfl) cap_growth_seed_two round0_exact_rates round0_walk_growth
+  have h1 := H round1 (Or.inr (Or.inl rfl)) (capGrowth_of_rat_eq (by decide) (by decide)
     chain_continuity.2.1.symm h0) round1_exact_rates round1_walk_growth
   exact close dominate2D (last (capGrowth_of_rat_eq (by decide) (by decide)
     chain_continuity.2.2.1.symm h1) round2_exact_rates)
