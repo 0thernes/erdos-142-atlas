@@ -1,0 +1,22 @@
+# Independent Rust replay at total budget 14.
+# Rows 0 through 9 together, rows 10 through 14 summed over 32 disjoint masks.
+# SHA-256 of normalized stdout: bd03380e7aa1f6c55ce410e66604c43f516c55cc196ea12c0813f9efece74de9
+
+max_deletions 14
+left_del viable_masks forced_fit_33 right_completions tail_nodes
+0 0 0 0 0
+1 8 0 0 0
+2 120 8 2511296 21
+3 1528 175 5149909 934
+4 15115 1753 2452653 342
+5 108718 7410 1293446 81
+6 615924 12196 320279 2
+7 2742498 8265 31547 0
+8 9670105 2503 5631 0
+9 27410348 329 22 0
+10 64298634 12 0 0
+11 129001018 0 0 0
+12 225791620 0 0 0
+13 347349594 0 0 0
+14 386705350 0 0 0
+EXHAUSTED

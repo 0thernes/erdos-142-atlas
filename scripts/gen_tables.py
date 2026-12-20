@@ -3010,7 +3010,7 @@ add("P11F3", "concern", "Everything", "The P11 staircase fits constructed losses
 
 add('A18PAIR', 'gap', 'Everything', 'Any 44-site 3-free subset of [212] has at most 19 unordered pairs at any fixed sum. Both parities and all placements were searched.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search the residual case with at most 19 pairs at every sum.', 'open', 'computer-assisted')
 # Keep the original register identifier as the exclusion improves.
-add('A18D12', 'gap', 'Everything', 'Any 65-site 3-free subset of [365] has overlap at most 50 with the ternary seed. The C++ and Rust searches agree through thirteen deletions.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search candidates omitting at least fourteen seed sites and adding at least fifteen others.', 'open', 'computer-assisted')
+add('A18D12', 'gap', 'Everything', 'Any 65-site 3-free subset of [365] has overlap at most 48 with the ternary seed. C++ and Rust agree through fourteen deletions for an overlap ceiling of 49. The separate C++ endpoint charge search in the Frontier Dossier excludes fifteen deletions.', 'lab/attack18/README.md, lab/attack18/verify.py', 'Search candidates omitting at least sixteen seed sites and adding at least seventeen others.', 'open', 'computer-assisted')
 
 add("SA3A14L", "gap", "Anything",
     "Two exact enumerations give SA3(H3(N))/N ≥ 952/2475 on all intervals. This refutes the proposed interval limit 8/21. The 19-row equality is restricted to the stated moment class.",
@@ -3355,6 +3355,8 @@ add('FIVE17D', 'gap', 'Anything', 'The best additive constant above 3q/5 is 1 fo
 add('FIVE17E', 'gap', 'Anything', 'For N ≥ 2^4096 the uniform five-term lower bound in FIVE17B admits prefactor (log_2 N)^(-1/3)/10307921510400.', 'lab/five_fronts/concentration/SharpReal.lean', 'Transfer concentration to the three-interval family.', 'accepted', 'proof-checked')
 add('ROW17C', 'gap', 'Anything', 'Compact row data with a fixed positive mass factor in all dimensions imply the eventual lower bound for the interval Roth number.', 'lab/five_fronts/transfer/Transfer.lean', 'Formalize the analytic profile and derive row data from the corrected signed-memory witness.', 'open', 'proof-checked')
 add('PC17C', 'gap', 'Anything', 'The normalized tests at d=0 and at B=3A/2, g=0 in the fixed-rank construction force 1/(2+A) below 1168141/4336282.', 'lab/five_fronts/matching/Ceiling.lean', 'Find a new experiment or transfer that avoids this pair of constraints.', 'accepted', 'proof-checked')
+
+add('DEL20A', 'gap', 'Anything', 'For triples of maximum point degree two with a maximum matching favoring double intersections, the product bound includes unmatched triples. The sharp deletion estimate follows if the charge sum is at most four per pair on average.', 'lab/entropy_sharp/Credit.lean, lab/entropy_sharp/Residual.lean, lab/entropy_sharp/Unmatched.pdf', 'Handle the over-budget cases including the doubled pentagon in issue 19.', 'accepted', 'proof-checked')
 
 with (ROOT / "FINDINGS.tsv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, delimiter="\t", lineterminator="\n")

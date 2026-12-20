@@ -13,7 +13,7 @@ Closed items include fixes, accepted observations, refutations and recorded deci
 | A. Sweep items | grok-dossier/open_issues_sweep.tsv | 33 | 19 | 11 | 3 | 0 | 29 |
 | B. Consolidated errata | grok-dossier/errata_status.tsv | 36 | 31 | 5 | 0 | 0 | 16 |
 | C. Conflicts (unique ids) | seats/CONFLICTS.tsv, seats/grok-google-ai-conflicts.tsv | 53 | 51 | 2 | 0 | 0 | 39 |
-| D. Findings register | FINDINGS.tsv | 901 | 493 | — | 407 | 1 | 376 |
+| D. Findings register | FINDINGS.tsv | 902 | 494 | — | 407 | 1 | 376 |
 | E. Alex-only actions | grok-dossier/alex_only.tsv | 8 | 0 | 0 | 8 | — | 8 |
 
 Conflict rows mirrored in both conflict files are counted once (6 duplicates: CP25, CP26, CP27, CP28, CP29, CP30); the v0.3.7 count of 39 included them.
@@ -24,7 +24,7 @@ The research register counts historical observations about mathematics, software
 |---|---:|---|
 | open | 407 | The recorded question or action is outstanding in its source row. |
 | fixed | 352 | The row records a repair or a resolved defect. |
-| accepted | 124 | The observation or result is retained under its stated evidence label. |
+| accepted | 125 | The observation or result is retained under its stated evidence label. |
 | refuted | 17 | Evidence contradicts the recorded claim. Its history is preserved. |
 | unknown | 1 | The available evidence does not settle the recorded question. |
 
@@ -618,7 +618,7 @@ Text is cut at 240 characters; the full row is in FINDINGS.tsv. Next step is the
 | ID | Class | Label | Status | Finding | Evidence | Next step |
 |---|---|---|---|---|---|---|
 | A16F2 | gap | computer-assisted | open | Cyclic L3+ < L2+ holds at 23 and 29 by exact integer checks. Lean proves soundness, with both large certificate evaluations still outside the kernel. | lab/angle16/receipt.json, Angle16Cyclic.lean and replay.txt. Additional two-square bounds in ANCHORS.md. | Discharge the accepts hypotheses of Angle16.replay23 and Angle16.replay29 by closed Lean kernel proofs. |
-| A18D12 | gap | computer-assisted | open | Any 65-site 3-free subset of [365] has overlap at most 50 with the ternary seed. The C++ and Rust searches agree through thirteen deletions. | lab/attack18/README.md, lab/attack18/verify.py | Search candidates omitting at least fourteen seed sites and adding at least fifteen others. |
+| A18D12 | gap | computer-assisted | open | Any 65-site 3-free subset of [365] has overlap at most 48 with the ternary seed. C++ and Rust agree through fourteen deletions for an overlap ceiling of 49. The separate C++ endpoint charge search in the Frontier Dossier excludes fifteen d… | lab/attack18/README.md, lab/attack18/verify.py | Search candidates omitting at least sixteen seed sites and adding at least seventeen others. |
 | A18PAIR | gap | computer-assisted | open | Any 44-site 3-free subset of [212] has at most 19 unordered pairs at any fixed sum. Both parities and all placements were searched. | lab/attack18/README.md, lab/attack18/verify.py | Search the residual case with at most 19 pairs at every sum. |
 | AST365 | gap | computer-assisted | open | A second implementation checked the 365-site ternary deletion census. Every 65-site progression-free set on this interval would omit at least five of the 64 seed sites. The unrestricted SAT retry returned INDETERMINATE. | lab/szekeres365-neighborhood/README.md; crosscheck.py; results.json; minisat365.txt; d00127a | Find a 65-site witness on the full interval or certify its exclusion. |
 | AST365D7 | gap | computer-assisted | open | Every 65-site set in [365] avoiding three-term progressions would omit at least eight of the 64 ternary seed sites. Two independent searches agreed on all 704,494,193 deletion sets of size at most seven and all 4,893,284 candidate supports. | lab/szekeres365-neighborhood/README.md; deletions.cpp; outsider_census.cpp; outsider_census.tsv; AST365; OEIS A065825 | Find a 65-site witness with at most 56 seed sites or certify the unrestricted upper bound. |
