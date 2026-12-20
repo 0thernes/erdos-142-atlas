@@ -4,7 +4,9 @@ Breaks the two-interval `3/5 = 0.600000` density barrier of `lab/scale_stability
 
 ## End-to-End Lean 4.35.0 Formalized Lower Bounds (`k = 5, 6, 7, 8`)
 
-> **Contemporaneous literature scope (Dec 15, 2026):** In the broader unformalized literature, **Jesse Candido** (Nov 29, 2026) achieved $C_5 = 5.6791$ via periodic sets, and **Zachary J. Lewis (`ZachL111`, Dec 13, 2026)** achieved $C_5 \approx 5.017961$ (and stronger unformalized periodic-component constants for $k = 5\dots 8$). The bounds below strictly break the `3/5` constant-weight prefix-lift ceiling of `FiveTerms.tex` (`5.4195969`) and represent the sharpest **end-to-end machine-checked Lean 4.35.0** asymptotic bounds directly on $r_5(N), r_6(N), r_7(N), r_8(N)$ (whereas our separate `HigherKRecords` package holds the global machine-checked records across $k = 9\dots 16$, beating Lewis at all 8 lengths).
+The table gives binary coefficients for lower bounds. For a fixed progression length, a smaller coefficient gives the better leading term. The paper reports $C_5=5.6791$ for Jesse Candido and $C_5\approx5.017961$ for Zachary J. Lewis in its December 2026 comparison. This repository does not formalize those two external estimates.
+
+Read the [formal statements](MultibandAsymptotic.lean) with their interval and size hypotheses. For example, `two_band_seven_asymptotic_5145666` requires $u\ge4$, $2^{u^3}\le N\le2^{(u+1)^3}$ and two further inequalities controlling the dimension and digit parameters. Labels in historical comments do not establish priority.
 
 | $k$ | Bands on $\mathbb{R}/\mathbb{Z}$ | Density $\rho_{\mathrm{out}}$ | Weight Factor | Binary $C_k$ | Prior Prefix-Lift / Published |
 |---:|---|---:|---:|---:|---:|
