@@ -1,0 +1,166 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Counting independent sets in triple systems with unmatched triples},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\title{Counting independent sets in triple systems with unmatched triples}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Unrefereed research supplement.}
+\date{December 20, 2026}
+\subjclass[2020]{Primary 05C65, 05C69. Secondary 05D40, 11B25}
+\begin{document}
+\begin{abstract}
+A product of explicit second moments bounds the independent-set
+probability of every finite triple system of maximum point degree two.
+This extends a perfect-pairing estimate to systems with unmatched
+triples. An integer test on the matching suffices for the sharp
+deletion bound. We verify the implications in Lean and identify a
+tight example outside the test.
+\end{abstract}
+\maketitle
+\section{Introduction}
+The deletion problem in \cite{first} asks how the probability that a
+uniform random subset is independent decreases when removing many
+points is necessary to leave disjoint triples. The manuscript gives
+a general argument. Its Lean verification previously covered perfectly
+paired systems and several separate implications. Here we treat unmatched
+triples directly, retaining the effect of their shared points on the
+remaining constraints. The aim is a finite counting theorem. The
+all-length enumeration question and the asymptotic formula in Erd\H{o}s
+problem 142 remain open.
+
+\section{Preliminaries}
+Let $F$ be a family of distinct triples on a finite set of $v$ points,
+each point lying in at most two triples. Let $I$ count independent
+subsets and $P=I/2^v$. Regard the triples as nodes, with a link for
+each shared point. Choose a maximum matching $M$ of the nodes, breaking
+ties by maximizing the number of matched pairs that share two points.
+Put $b=|M|$, let $u$ count the unmatched nodes and put $p=7/8$.
+An input is a point shared by a matched node and an unmatched node.
+For an oriented matched pair let $m$ be its number of common points
+and $l,r$ the numbers of inputs on its two sides. Thus
+$1\le m\le 2$ and $0\le l,r\le 3-m$.
+
+For this row put $a=(3/7)^l$, $d=(3/7)^r$.
+Let $J,K$ be independent indicators with means $2^{m+l-3}$ and
+$2^{m+r-3}$. Define
+\[
+ H(m,l,r)=\mathbb E\big[(1-2^{-m}(Ja+Kd-JKad))^2\big],
+\]
+where the square is taken before averaging. Define the integer $c$
+by the following table. Interchanging the two sides preserves both columns.
+\[
+\begin{array}{ccc|rc}
+m&l&r&H(m,l,r)&c\\\hline
+1&0&0&43/64&0\\
+1&1&0&1049/1568&0\\
+1&1&1&25687/38416&0\\
+1&2&0&6541/9604&6\\
+1&2&1&320569/470596&6\\
+1&2&2&16008001/23059204&16\\
+2&0&0&43/64&0\\
+2&1&0&533/784&5\\
+2&1&1&26569/38416&14
+\end{array}
+\]
+Some rows are excluded by additional matching exchanges. Including them
+keeps the numerical comparison independent of those exclusions.
+
+\begin{theorem}
+With $H_e,c_e$ the entries for each $e\in M$, one has
+\[
+ P^2\le p^{2u}\prod_{e\in M}H_e .
+\]
+If every charge is zero, $P^2\le p^{2u}(43/64)^b$.
+If $\sum_e c_e\le4b$, then
+\[
+ I\le 2^v p^\tau (304/343)^{t/2},
+\]
+where $\tau$ is the least size of a set meeting all triples and $t$
+is the fewest points whose deletion leaves disjoint triples. A deletion
+discards every triple containing the deleted point.
+\end{theorem}
+
+\section{Proof}
+Unmatched nodes are pairwise disjoint by maximality. An unmatched
+node cannot meet a matched endpoint in two points. The endpoint could
+then share only one point with its partner, by the degree bound.
+Exchanging the matched link for the double link would improve the
+secondary objective.
+
+Give each point an independent fair selection bit. Freeze all bits
+outside a particular unmatched triple. Every remaining triple sees at
+most one of its bits. The outside constraints are therefore either
+impossible or prescribe zeros on a subset of these bits. With no
+prescribed zero, the success mass of the triple is $p$. With $j>0$
+zeros it is $2^{-j}\le p(4/7)^j$. Thus one may remove the constraint,
+extract a factor $p$ and let the shared bits be independent with
+selection probability $3/7$ for an upper bound. The comparison holds
+for each outside assignment. It can be repeated over any subset of
+the unmatched triples, since these triples are disjoint.
+
+After all these replacements, a common point and an input each occur
+in exactly one remaining pair. Average them privately in that pair.
+The two sets of remaining fair bits on its sides are disjoint. Their
+all-selected indicators have the laws of $J,K$ above. Failure requires
+all $m$ common points and at least one complete side. Inclusion-exclusion
+gives conditional success $1-2^{-m}(Ja+Kd-JKad)$.
+Every remaining fair bit occurs in at most two pair functions. Integrating
+one bit at a time and applying Cauchy--Schwarz to the two factors using
+that bit bounds the squared mean product by the product of second
+moments. Use a dummy factor one for a single occurrence.
+This is the read-twice case of \cite{finner}. It gives the first claim.
+
+The zero rows have $H\le43/64$. For $q=501/500$, direct rational
+comparison of the table gives
+\[
+ H(m,l,r)q^4\le (19/28)q^{c(m,l,r)}.
+\]
+Multiply over the matching. When $\sum_e c_e\le4b$ the right side
+gives $P^2\le p^{2u}(19/28)^b$. Choosing one common point per
+pair leaves disjoint triples, and adding one point from each unmatched
+triple gives a transversal. Hence $t\le b$, $\tau\le b+u$.
+Since $19/28=p^2(304/343)$, taking square roots proves the result.
+\qed
+
+\section{Examples and limits}
+For the three-term progressions induced by the ten integers
+\[
+ 0,1,2,10,18,26,100,174,300,426
+\]
+the five triples form a path with successive intersection sizes
+$1,2,1,1$. The preferred matching has two pairs and one unmatched
+node. The charges are $5$ and $0$, so the criterion applies.
+Enumeration gives $I=581$, $\tau=3$, $t=2$.
+In contrast, the eight-point integer host $\{0,1,2,3,7,9,11,18\}$
+has two charges of $5$. Their sum exceeds $8$ even though $I=152$
+gives equality in the deletion bound. The product estimate remains
+valid there, but the replacement loses information about the two
+inputs from the same unmatched node. The general proof in \cite{first}
+treats this pentagon jointly.
+
+\section{Lean 4 verification architecture}
+The modules use Lean 4.35.0 and Mathlib.
+\texttt{Unmatched.lean} proves the replacement for actual families.
+\texttt{BiasedPair.lean} computes the conditional second moment.
+\texttt{Residual.lean} verifies the support conditions and the count
+bound. In \texttt{Credit.lean}, the theorems \texttt{ordinary\_count}
+and \texttt{sharp\_count} check the two specializations. The latter
+takes the integer inequality as an explicit hypothesis. Neither
+specialization assumes the general decomposition of \cite{first}.
+The accompanying Python program independently enumerates all thirteen
+ordered rows and the examples. The general sharp theorem and the
+equality classification still require further formalization.
+
+\begin{thebibliography}{9}
+\bibitem{first} A. S. Donahue, \emph{The sharp deletion penalty for
+independent sets in triple systems}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.2.0}{Counting v1.2.0}.
+\bibitem{finner} H. Finner, A generalization of H\"older's inequality
+and some probability inequalities, \emph{Ann. Probab.} \textbf{20}
+(1992), 1893--1901.
+\end{thebibliography}
+\end{document}

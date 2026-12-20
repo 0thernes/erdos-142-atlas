@@ -1,5 +1,21 @@
 # The sharp deletion factor for triples
 
+## Counting v1.3.0 · Unmatched triples · 20 December 2026
+
+[Supplement](Unmatched.pdf) · [LaTeX](Unmatched.tex) · [Exact checks](unmatched-checks.txt) · [Lean transcript](unmatched-replay.txt) · [Open formalization](https://github.com/0thernes/erdos-142-atlas/issues/19)
+
+**Proof-checked.** Suppose each point belongs to at most two triples. Pair intersecting triples, maximizing the number $b$ of pairs and then the number sharing two points. Let $u$ count the unpaired triples. The proof [removes unpaired triples](Unmatched.lean), [computes each second moment](BiasedPair.lean) and [counts the original independent subsets](Residual.lean). Writing $I$ for the count on $v$ points gives
+
+$$
+(I/2^v)^2 \le (7/8)^{2u}\prod_{e\in M} H_e .
+$$
+
+The table in the supplement assigns a moment $H_e$ and a charge $c_e$ to each pair using its intersection size and the number of points shared with unmatched triples on each side. [Credit.lean](Credit.lean) proves the sharp deletion bound below if $\sum_e c_e\le4b$. This implication does not assume `StageExists`. The product inequality needs no charge budget.
+
+**Computer-assisted examples.** The [enumerator](verify_unmatched.py) checks all 13 ordered rows and every subset of three integer hosts. The ten-point host has 581 independent subsets and costs 5 of 8. The eight-point equality example has 152 and costs 10 of 8. It shows why this sufficient condition cannot settle the full theorem. The general decomposition and equality classification remain paper-only.
+
+## Original study · Counting v1.2.0
+
 [Manuscript](Sharp.pdf) · [LaTeX](Sharp.tex) · [Exact tests](check_blocks.py) · [Lean replay](replay.py) · [Question 16](https://github.com/0thernes/erdos-142-atlas/issues/16)
 
 **Counting v1.2.0 · 17 December 2026 · Alexander Stephen Donahue**
@@ -49,8 +65,10 @@ Keep the sibling studies [entropy_e1](../entropy_e1) and [entropy_distance](../e
 ```text
 python -B check_blocks.py
 python -B check_blocks.py --table
+python -B verify_unmatched.py
 python -B replay.py
 tectonic Sharp.tex
+tectonic Unmatched.tex
 ```
 
 The independent Python program checks 45 single-link and six double-link cases with fractions and enumerates all 256 subsets of the witness. It includes the slightly relaxed output probabilities used in the paper. The Lean runner compiles each source in a fresh directory and invokes leanchecker on each module. The earlier [interval scan](../entropy_distance/verify.py) is separate finite evidence.

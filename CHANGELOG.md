@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Counting v1.3.0 · 20 December 2026 · proof-checked.** For maximum point degree at most two, the [product bound](lab/entropy_sharp/Residual.lean) now allows unmatched triples. The [sharp factor](lab/entropy_sharp/Credit.lean) follows when the matching charges total at most $4b$ for $b$ pairs. The [supplement](lab/entropy_sharp/Unmatched.pdf) shows why the eight-point equality case exceeds this budget. [General formalization remains open](https://github.com/0thernes/erdos-142-atlas/issues/19).
+
 - **Fourier study 1.0.0 · gap · 20 December 2026.** The [comparison](https://github.com/0thernes/erdos-142-frontier-dossier/blob/42830d73ff6a233e67ae48fe2eaec8ca1171cc3e/lab/fourier_direct/Comparison/MaskComparison.lean) is proof-checked. The [same-interval proof](https://github.com/0thernes/erdos-142-frontier-dossier/blob/42830d73ff6a233e67ae48fe2eaec8ca1171cc3e/lab/fourier_direct/README.md) improves the denominator from 9 to 4 for the relaxation. The full construction of the rejection expansion remains paper-only. Added the truncated Boolean transfer and finite Bernoulli calculations.
 
 - **SP-46 · 20 December 2026 · proof-checked.** [Strict quarter study](lab/strict_quarter/README.md) gives a uniform positive improvement at every prefix. The [finite competitor formulation](lab/strict_quarter/Audit.lean) makes the quantifiers explicit. Clean Lean 4.35.0 replay covers 15 modules and 24 dependency reports. The earlier larger conditional constant and the separate density estimate retain their original scope.

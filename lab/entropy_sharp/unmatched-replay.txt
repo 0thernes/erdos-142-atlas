@@ -1,0 +1,25 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Four additional modules against built dependencies. Residual and Credit replayed after LF normalization.
+Unmatched 20379b47cd6dda7b2ea43a252b9e925be5e1d5967539da35f640dc378262141e
+'E1.Reduce.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Reduce.eliminate_exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS lean Unmatched
+PASS leanchecker Unmatched
+BiasedPair 607db6fd06d63a6419950ddf26cd38c4fb666b9497faf6507523ee35219904c5
+'E1.Biased.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Biased.pair_moment_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS lean BiasedPair
+PASS leanchecker BiasedPair
+Residual 892c6517f2de9de7c7bc4e5eaa27a0e06ffbd172cc7acf329b1d8b5991f208e9
+'E1.Residual.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Residual.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Residual.count_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS lean Residual
+PASS leanchecker Residual
+Credit 863b268d7374811bf62279327804baf4a3a2bc66c63521ba50266bf43e8dfeed
+'E1.Credit.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Credit.weighted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Credit.ordinary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Credit.sharp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS lean Credit
+PASS leanchecker Credit

@@ -1,0 +1,17 @@
+m=1 l=0 r=0  second moment 43/64  charge 0
+m=1 l=0 r=1  second moment 1049/1568  charge 0
+m=1 l=0 r=2  second moment 6541/9604  charge 6
+m=1 l=1 r=0  second moment 1049/1568  charge 0
+m=1 l=1 r=1  second moment 25687/38416  charge 0
+m=1 l=1 r=2  second moment 320569/470596  charge 6
+m=1 l=2 r=0  second moment 6541/9604  charge 6
+m=1 l=2 r=1  second moment 320569/470596  charge 6
+m=1 l=2 r=2  second moment 16008001/23059204  charge 16
+m=2 l=0 r=0  second moment 43/64  charge 0
+m=2 l=0 r=1  second moment 533/784  charge 5
+m=2 l=1 r=0  second moment 533/784  charge 5
+m=2 l=1 r=1  second moment 26569/38416  charge 14
+[0, 1, 2, 10, 18, 100, 182]  I=89 tau=2 t=1 charges=[0, 0] limit=4
+[0, 1, 2, 10, 18, 26, 100, 174, 300, 426]  I=581 tau=3 t=2 charges=[5] limit=8
+[0, 1, 2, 3, 7, 9, 11, 18]  I=152 tau=3 t=2 charges=[10] limit=8
+PASS all 13 local rows and three complete integer examples.

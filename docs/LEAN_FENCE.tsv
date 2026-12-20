@@ -983,13 +983,17 @@ lab/entropy_e1/Stability.lean	-	-	yes	9	0	0	no	no
 lab/entropy_exchange/ExchangeBounds.lean	-	-	no	212	0	0	no	no
 lab/entropy_sharp/Accounting.lean	-	-	yes	7	0	0	no	no
 lab/entropy_sharp/Average.lean	-	-	no	10	0	0	no	no
+lab/entropy_sharp/BiasedPair.lean	-	-	no	9	0	0	no	no
 lab/entropy_sharp/CoverMatching.lean	-	-	no	5	0	0	no	no
+lab/entropy_sharp/Credit.lean	-	-	no	10	0	0	no	no
 lab/entropy_sharp/Finner.lean	-	-	yes	8	0	0	no	no
 lab/entropy_sharp/HighDegree.lean	-	-	yes	17	0	0	no	no
 lab/entropy_sharp/Masks.lean	-	-	no	9	0	0	no	no
 lab/entropy_sharp/Matching.lean	-	-	yes	18	0	0	no	no
 lab/entropy_sharp/Perfect.lean	-	-	no	10	0	0	no	no
 lab/entropy_sharp/Ports.lean	-	-	yes	11	0	0	no	no
+lab/entropy_sharp/Residual.lean	-	-	no	12	0	0	no	no
+lab/entropy_sharp/Unmatched.lean	-	-	no	9	0	0	no	no
 lab/entropy_stability/SharpAvoidance.lean	-	-	no	147	0	0	no	no
 lab/entropy_transfer/Host.lean	-	-	no	5	0	0	no	no
 lab/entropy_transfer/Peeling.lean	-	-	no	33	0	0	no	no

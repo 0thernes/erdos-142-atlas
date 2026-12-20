@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 SIBLINGS = {"Cover": "entropy_e1", "Deletion": "entropy_distance",
             "CycleWitness": "entropy_distance"}
 MODULES = ("Cover", "Deletion", "CycleWitness", "HighDegree", "Matching",
-           "CoverMatching", "Finner", "Average", "Masks", "Ports", "Perfect", "Accounting")
+           "CoverMatching", "Finner", "Average", "Masks", "Ports", "Perfect", "Accounting",
+           "Unmatched", "BiasedPair", "Residual", "Credit")
 
 
 def main():
@@ -43,12 +44,13 @@ def main():
             data = source.read_bytes().replace(b"\r\n", b"\n")
             print("Compiling", mod, hashlib.sha256(data).hexdigest())
             (Path(tmp) / source.name).write_bytes(data)
-            run(["lean", "-j1", "-DwarningAsError=true", "-o", mod + ".olean", source.name])
+            run(["lean", "-j1", "-s32768", "-DwarningAsError=true", "-o", mod + ".olean", source.name])
         for mod in MODULES:
             print("Replaying", mod)
             run(["leanchecker", mod])
         print(f"Compiled and replayed {len(MODULES)} modules.")
         print("The general upper bound in Accounting.lean assumes StageExists.")
+        print("Credit.sharp_count requires the charge budget and degree bound.")
 
 
 if __name__ == "__main__":
