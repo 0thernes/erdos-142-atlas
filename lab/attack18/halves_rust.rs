@@ -8,6 +8,7 @@
 // Compile: rustc -O halves_rust.rs -o halves_rust
 // Usage:   halves_rust [MAX_DELETIONS]   (default 12)
 
+#![forbid(unsafe_code)]
 use std::env;
 use std::process;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -81,8 +82,9 @@ struct Tables {
     seed_idx: [i32; N],
     // pair_ban[i][j] = extras x in [0, W) forming a 3-AP with L[i] and L[j] (j < i)
     pair_ban: Vec<Vec<Bits182>>,
+    link: [u32; W],
     // left_extra_ban[x][i] = extras y in [0, W) forming a 3-AP with x and L[i]
-    left_extra_ban: Vec<[Bits182; H]>,
+    left_extra_ban: Vec<Vec<Bits182>>,
     // triple_ban[x][y] = extras z in [0, W) forming a 3-AP with x and y
     triple_ban: Vec<Vec<Bits182>>,
     // cross_req[x][i] = bitmask of j in 0..H where (x, L[i], R[j]) is 3-AP
@@ -93,6 +95,30 @@ struct Tables {
     right_edges: Vec<Vec<u32>>,
     // greedy disjoint matching lower bound on right deletions forced by choosing x
     match_lb: [u32; W],
+}
+
+fn pack(r: &[Bits182]) -> Vec<Bits182> {
+    let mut v = vec![Bits182::default(); 1024];
+    for block in 0..4 {
+        for i in 1usize..256 {
+            let a = v[block*256+(i & (i-1))];
+            let b = r[block*8+i.trailing_zeros() as usize];
+            v[block*256+i] = Bits182 {w0:a.w0|b.w0,w1:a.w1|b.w1,w2:a.w2|b.w2};
+        }
+    }
+    v
+}
+
+#[inline]
+fn lookup(r: &[Bits182], keep: u32) -> Bits182 {
+    let mut bits = Bits182::default();
+    for (i, m) in keep.to_le_bytes().iter().enumerate() {
+        let a = r[i*256 + *m as usize];
+        bits.w0 |= a.w0;
+        bits.w1 |= a.w1;
+        bits.w2 |= a.w2;
+    }
+    bits
 }
 
 impl Tables {
@@ -179,7 +205,23 @@ impl Tables {
             }
         }
 
+        // Compress four tables of eight sites for the inner loops.
+        let pair_ban = pair_ban.iter().map(|r| pack(r)).collect();
+        let left_extra_ban = left_extra_ban.iter().map(|r| pack(r)).collect();
+        let mut link = [0u32; W];
+        for x in 0..W {
+            let mut rights = 0;
+            for i in 0..H {
+                let t = cross_req[x][i];
+                if t != 0 {
+                    assert!(x >= 122 && t.is_power_of_two() && (t & rights)==0);
+                    rights |= t;
+                    link[x] |= 1u32 << i;
+                }
+            }
+        }
         Self {
+            link,
             left_pts,
             right_pts,
             seed_idx,
@@ -195,38 +237,49 @@ impl Tables {
 
     #[inline]
     fn ban_for_new_left(&self, pos: usize, keep: u32) -> Bits182 {
-        let mut out = Bits182::default();
-        let mut m = keep;
-        while m != 0 {
-            let j = m.trailing_zeros() as usize;
-            m &= m - 1;
-            let b = self.pair_ban[pos][j];
-            out.w0 |= b.w0;
-            out.w1 |= b.w1;
-            out.w2 |= b.w2;
-        }
-        out
+        lookup(&self.pair_ban[pos],keep)
     }
 
     #[inline]
-    fn ban_extra_left(&self, x: usize, keep: u32) -> Bits182 {
-        let mut out = Bits182::default();
-        let mut m = keep;
-        while m != 0 {
-            let i = m.trailing_zeros() as usize;
-            m &= m - 1;
-            let b = self.left_extra_ban[x][i];
-            out.w0 |= b.w0;
-            out.w1 |= b.w1;
-            out.w2 |= b.w2;
+    fn ban_extra_left(&self,x:usize,keep:u32) -> Bits182 {
+        lookup(&self.left_extra_ban[x],keep)
+    }
+
+    // Discard a singleton when its own distinct obligations exceed b.
+    // Each disjoint pair forbidden by a retained left site then loses
+    // at least one more place. Never subtract for overlapping pairs.
+    fn feasible(&self,keep:u32,v:&mut Bits182,k:usize,b:u32)->bool {
+        let mut mid = (v.w1 >> 58) | (v.w2 << 6);
+        while mid!=0 {
+            let i=mid.trailing_zeros() as usize;
+            mid &= mid-1;
+            if (self.link[122+i] & keep).count_ones()>b {
+                if i<6 { v.w1 &= !(1u64 << (58+i)); }
+                else { v.w2 &= !(1u64 << (i-6)); }
+            }
         }
-        out
+        let mut remaining=*v;
+        let mut capacity=remaining.count() as usize;
+        if capacity<=k {return false;}
+        while let Some(x)=remaining.pop_first(){
+            let conflict=self.ban_extra_left(x,keep);
+            let a=remaining.w0 & conflict.w0;
+            let b=remaining.w1 & conflict.w1;
+            let c=remaining.w2 & conflict.w2;
+            if a!=0 {remaining.w0 ^= a & a.wrapping_neg();}
+            else if b!=0 {remaining.w1 ^= b & b.wrapping_neg();}
+            else if c!=0 {remaining.w2 ^= c & c.wrapping_neg();}
+            else {continue;}
+            capacity-=1;
+            if capacity<=k {return false;}
+        }
+        true
     }
 
     #[inline]
     fn cross_mask(&self, x: usize, keep: u32) -> u32 {
         let mut out = 0u32;
-        let mut m = keep;
+        let mut m = keep & self.link[x];
         while m != 0 {
             let i = m.trailing_zeros() as usize;
             m &= m - 1;
@@ -429,6 +482,7 @@ fn select_left(
     }
     if pos == H {
         cnt.halves += 1;
+        if k >= 5 && !tab.feasible(keep,&mut v,k,b) { return; }
         add_left(tab, keep, v, 0, 0, chosen, k, b, cnt);
         return;
     }
@@ -470,9 +524,17 @@ fn collect_prefix_tasks(
 fn main() {
     let lim: usize = env::args()
         .nth(1)
-        .map(|s| s.parse().expect("integer 0..=13"))
+        .map(|s| s.parse().expect("integer 0..=14"))
         .unwrap_or(12);
-    assert!(lim <= 13);
+    assert!(lim <= 14);
+    let args: Vec<_> = env::args().skip(2).map(|s| s.parse::<usize>().expect("number")).collect();
+    let (start, end, shard) = match args.as_slice() {
+        [] => (0, lim, None),
+        &[lo, hi] => (lo, hi, None),
+        &[lo, hi, prefix] if lo >= 7 && prefix < 32 => (lo, hi, Some(prefix as u32)),
+        _ => panic!("MAX_DELETIONS [START END [KEEP_LOW5]]"),
+    };
+    assert!(start <= end && end <= lim);
 
     let t_start = Instant::now();
     let tab = Arc::new(Tables::build());
@@ -481,7 +543,8 @@ fn main() {
     println!("max_deletions {}", lim);
     println!("left_del viable_masks forced_fit_33 right_completions tail_nodes");
 
-    for k in 0..=lim {
+    if let Some(p) = shard { println!("keep_low5 {}", p); }
+    for k in start..=end {
         let b = (lim - k) as u32;
         let mut init_v = Bits182::default();
         for x in 0..W {
@@ -494,6 +557,10 @@ fn main() {
         let mut tasks = Vec::new();
         collect_prefix_tasks(&tab, 0, split_depth, 0, 0, init_v, k, &mut tasks);
 
+        if let Some(p) = shard {
+            assert!(split_depth >= 5);
+            tasks.retain(|&(_, _, keep, _)| keep & 31 == p);
+        }
         if tasks.len() <= 1 {
             let mut chosen = [0usize; 32];
             let mut cnt = Counts::default();
@@ -541,7 +608,11 @@ fn main() {
             );
         }
     }
-    println!("EXHAUSTED");
+    if shard.is_none() && start == 0 && end == lim {
+        println!("EXHAUSTED");
+    } else {
+        println!("PARTIAL");
+    }
     eprintln!(
         "Finished with {} threads at total deletion budget {} in {:.2}s.",
         nthreads,

@@ -1,0 +1,2 @@
+'PrefixPacking.cross_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPacking.required_classes' depends on axioms: [propext, Classical.choice, Quot.sound]

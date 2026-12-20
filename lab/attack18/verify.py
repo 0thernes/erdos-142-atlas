@@ -10,7 +10,7 @@ import tempfile
 
 BASE = Path(__file__).resolve().parent
 PAIRS = 20
-BUDGET = 13
+BUDGET = 14
 
 # One-based witness from M. Ergezer, Zenodo 20463334, N212_K43_witness.json.
 ERGEZER = [
@@ -47,6 +47,21 @@ def rows(txt, d):
     return table
 
 
+def check_classes(text, table):
+    lines = text.splitlines()
+    require(len(lines) == 161 and lines[0] ==
+            "keep_low5 left_del viable_masks forced_fit_33 right_completions tail_nodes",
+            "incomplete partition table")
+    totals = {k: [0]*4 for k in range(10, 15)}
+    for i, line in enumerate(lines[1:]):
+        mask, k, *row = map(int, line.split())
+        require((mask, k) == (i // 5, 10 + i % 5) and len(row) == 4 and min(row) >= 0,
+                "bad partition key or row")
+        require(row[0] <= math.comb(27, k-5+bin(mask).count("1")), "too many masks")
+        totals[k] = [x+y for x, y in zip(totals[k], row)]
+    require(all(table[k][1:] == row for k, row in totals.items()), "partition totals")
+
+
 def audit():
     free(ERGEZER, 212, 43)
     seed = [1 + int(format(i, "b"), 3) for i in range(64)]
@@ -70,17 +85,20 @@ def audit():
         require(any(sum(x < s-x and s-x in witness for x in witness) >= PAIRS
                     for s in range(c, 1, -2)), "witness lacks the reported core")
         print("sum", c, "cores", r["cores"], "placements", r["placements"], "maximum", maximum)
-    for d in (9, 10, 11, 12, BUDGET):
+    for d in (9, 10, 11, 12, 13, BUDGET):
         table = rows(read(f"halves-{d}.txt"), d)
-        if d in (12, 13):
+        if d in (12, 13, 14):
             header, sep, rust = read(f"halves-{d}-rust-replay.txt").partition("\n\n")
             require(sep and rust == read(f"halves-{d}.txt") and rows(rust, d) == table,
                     f"Rust table disagrees with C++ at total budget {d}")
-            if d == 13:
+            if d in (13, 14):
                 require(header.splitlines()[-1] == "# SHA-256 of normalized stdout: "
                         + hashlib.sha256(rust.encode("utf8")).hexdigest(), "Rust digest")
                 require([sum(col) for col in zip(*(r[1:] for r in table))] ==
-                        [669531547, 10928, 2438533, 100], "depth-13 state counts")
+                        {13: [669531547, 10928, 2438533, 100],
+                         14: [1193710580, 32651, 11764783, 1380]}[d], f"depth-{d} state counts")
+            if d == 14:
+                check_classes(read("halves-14-classes.txt"), table)
         if d <= 10:
             check = json.loads(read(f"half-{d}.json"))
             require(check["budget"] == d and check["witnesses"] == 0 and
@@ -101,16 +119,37 @@ def replay(full):
     require(json.loads(run("node","folded.mjs","test")) ==
             {"passed": True, "checks": 381, "extensions": 98}, "folded self-test")
     require(run("lean", "-j1", "Attack18.lean") == read("lean-check.txt"), "Lean replay")
+    require(run("lean", "-j1", "-DwarningAsError=true", "PrefixPacking.lean") ==
+            read("prefix-check.txt"), "packing proof")
+    import sys
+    import partition
+    print(run(sys.executable, "-B", "check_prefix.py"), end="")
     with tempfile.TemporaryDirectory() as tmp:
         exe = str(Path(tmp).resolve() / ("halves.exe" if os.name == "nt" else "halves"))
         run(os.environ.get("CXX", "g++"), "-std=c++20", "-O3", "-march=native",
             "halves.cpp", "-o", exe)
         rust = str(Path(tmp).resolve() / ("cross.exe" if os.name == "nt" else "cross"))
         run(os.environ.get("RUSTC", "rustc"), "-O", "halves_rust.rs", "-o", rust)
-        for d in ((9, 10, 11, 12, BUDGET) if full else (8,)):
+        # Compare all 32 classes, their sum, and an invalid receipt.
+        record_dir = Path(tmp) / "records"
+        require(partition.replay((exe, rust), 8, record_dir) == read("halves-8.txt"),
+                "prefix partition control")
+        stale = record_dir / "0-8-7-8-0.json"
+        saved = json.loads(stale.read_text(encoding="utf8"))
+        saved["args"][-1] = 1
+        stale.write_text(json.dumps(saved), encoding="utf8")
+        try:
+            partition.replay((exe, rust), 8, record_dir)
+        except ValueError as err:
+            if "stale record" not in str(err):
+                raise
+        else:
+            raise ValueError("wrong prefix accepted")
+        print("All 32 prefix classes agree. Wrong-class mutation rejected.")
+        for d in ((9, 10, 11, 12, 13, BUDGET) if full else (8,)):
             txt = run(exe, str(d))
             require(txt == read(f"halves-{d}.txt"), "C++ replay")
-            if d in (8, 12, 13):
+            if d in (8, 12, 13, 14):
                 require(run(rust, str(d)) == txt, f"Rust cross-check at total budget {d}")
             if d <= 10:
                 j = json.loads(run("node","half_check.mjs",str(d)))

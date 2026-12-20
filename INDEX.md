@@ -34,7 +34,7 @@ A map of every canonical file, its status, and its role. Prior work is listed se
 | `AGENTS.md` | v0.23.0 | canonical agent entry point; identity; rules; traps |
 | [Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) | proof-checked | Infinite prefix bound, sharp buffers, delayed comparison and a Rankin lower estimate |
 | [Repeated squaring](lab/dyadic_sampling/README.md) | proof-checked | Sharp subadditive sampling factor and a vanishing criterion for the three-term interval maximum |
-| [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 50 seed points for 65 in [365] after the thirteen-deletion search |
+| [Attack 18](lab/attack18/README.md) | computer-assisted | At most 19 pairs of a common sum for 44 points in [212] and at most 48 seed points for 65 in [365] after the [endpoint charge search](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bf25d5e9db0012b72dc66ac0d3280ca39b691421/lab/ternary365) |
 | `ATLAS.md` | v0.23.0 | master synthesis (the long read) |
 | [Adjacent ratios, #27](lab/adjacent_windows/README.md) | derived, unrefereed | [Density-one power intervals](lab/adjacent_windows/paper.pdf), [Lean reduction](lab/adjacent_windows/Windows.lean) and size-model obstruction |
 | [Five thirds](lab/five_thirds/README.md) | proof-checked, unrefereed | [Rational interpolation and a 29-row proof](lab/five_thirds/Envelope.pdf) |

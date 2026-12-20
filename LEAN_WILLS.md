@@ -527,7 +527,7 @@ side by side instead of one being merged away.
 | E35 | error | HumanLean review (credited); atlas lane edit | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: DS21 overclaim corrections (text only; overclaims in claim text, not errata in the math; the Lean proofs are unchanged and clean). (B1) "Two-sided Degree-6 cap-set sandwich [1/6, 47/200]" compared two different predicates: 1/6 is a lower point muCap3 for FeasibleL3PlusF3, 47/200 is an upper value for ShearFourierFeasible (L_3^{SF}, n≥4); linked only at n=4 by link1_muCap3_shearFourier_feasible_n4; nestedness for n≥5 not formalized. Reworded in lean/Lasserre3CapSetUpper.lean, BOUND_ZOO DS21B2, FINDINGS DS21F2 and the site. (B2) Palomar target Target_CapSet_Deg6_Exp_Gap_And_Sandwich is pure arithmetic; its description now reads "Arithmetic crossover 6·2756^n<3000^n (n≥22) and numeric sandwich constants", with a fidelity note that the relaxation is not formalized; module column now points to Lasserre3CapSetLinearBarrier.lean; the Lean identifier is kept (pinned in formalization.yaml). (B3) The exponential gap against the cap number was called "unconditional"; it is conditional on Ellenberg–Gijswijt (Annals 185, 2017) Thm 4 (\|A\| ≤ 3·m_{⌊2n/3⌋}, not formalized; Cor 5 gives o(2.756^n)) and on the numeric check 3·m ≤ 2.756^n for n=10..499 (not in Lean; fails at n=1,2,3,6,9). (B4) DS21F1 and DS21F2 moved from fixed to partial: Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. F_3^3 floor separation: Lean proves a 9-cap and L ≤ 91/10; alpha_3(F_3^3)=9 is Pellegrino 1970; the comparator is conditional on UnconstrainedF33SF. "Degree-6" means Lasserre level 3. |
 | E35-CLOSED | error | Alexander S. Donahue / Antigravity lane | fixed | reported | grok-dossier/errata_status.tsv | keep the erratum closed and re-check it at the next sweep The erratum reads: Corrects: E35 (B1)-(B4) / Frontier Point 27 unconditionally closed in zero-Mathlib Lean 4.35.0 (lean/Lasserre3CapSetClosureData.lean, lean/Lasserre3CapSetClosure.lean, lean/SliceRankTorusDecay.lean, lean/VerifyCapSetDeg6ClosureAxioms.lean; standalone 6-kernel repo 0thernes/erdos-142-capset-deg6-unconditional-closure): (B1) 7 Taylor-shifted (q = 9 + r) exact integer Cholesky+DD PSD certs prove single-predicate sandwich [1/6, 47/200 + 99/(200*3^(n-2))] for all n ≥ 4; (B2) capset_indicator_feasible_L3PlusF3 proves cap-set soundness; (B3) unconditional Lean Ellenberg-Gijswijt \|A\| ≤ 3*M(n) ≤ 3*2.755105^n with strict separation n=16,17 and n ≥ 19 (n=18 sharp); (B4) unconditional zero-Mathlib Pellegrino theorem alpha_3(F_3^3) = 9. |
 
-## finding - 901 rows, 407 marked open
+## finding - 902 rows, 407 marked open
 
 | id | class | zone | status | label | source | lean will |
 |---|---|---|---|---|---|---|
@@ -862,7 +862,7 @@ side by side instead of one being merged away.
 | X32 | error | Nonsense | fixed | verified | FINDINGS.tsv | correct |
 | A16F1 | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Preserve the signed upper and nonnegative lower conventions when comparing other models. |
 | A16F2 | gap | Formalization | open | computer-assisted | FINDINGS.tsv | Discharge the accepts hypotheses of Angle16.replay23 and Angle16.replay29 by closed Lean kernel proofs. |
-| A18D12 | gap | Everything | open | computer-assisted | FINDINGS.tsv | Search candidates omitting at least fourteen seed sites and adding at least fifteen others. |
+| A18D12 | gap | Everything | open | computer-assisted | FINDINGS.tsv | Search candidates omitting at least sixteen seed sites and adding at least seventeen others. |
 | A18PAIR | gap | Everything | open | computer-assisted | FINDINGS.tsv | Search the residual case with at most 19 pairs at every sum. |
 | AAR11 | gap | Uncanny Valley | fixed | computer-assisted | FINDINGS.tsv | retain each result's finite validity range |
 | AC422L | gap | D-flow | accepted | proof-checked | FINDINGS.tsv | Encode or independently check the external graph-certificate hypothesis in Lean. |
@@ -1018,6 +1018,7 @@ side by side instead of one being merged away.
 | DEC15EX | gap | Unknown | accepted | proof-checked | FINDINGS.tsv | Continue Palomar editorial registration and open asymptotic formula for Erdős #142. |
 | DEL17A | gap | Anything | open | paper-only | FINDINGS.tsv | Formalize StageExists for arbitrary unmatched triples and the equality classification. |
 | DEL17B | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Extend the decomposition to unmatched triples. |
+| DEL20A | gap | Anything | accepted | proof-checked | FINDINGS.tsv | Handle the over-budget cases including the doubled pentagon in issue 19. |
 | DF17F1 | gap | Everything | fixed | computer-assisted | FINDINGS.tsv | Move the finite TreeCheck premise into the Lean kernel. |
 | DF17F3 | gap | Everything | open | computer-assisted | FINDINGS.tsv | Seek a longer improving period or an all-length upper certificate. |
 | DS21F1 | gap | Relaxations | open | proof-checked | FINDINGS.tsv | Lean gives ≥1/6 (all n) and SF-ceiling 47/200+ (n≥4); not resolved. Determine whether L_3^+(H_3(F_3^n))/3^n can be pushed above 1/6 or whether full localizing Order-2 hyperedge constraints survive at Degree 6. |
@@ -4789,7 +4790,7 @@ Colliding identifiers: **118**.
 |---|---:|
 | keep | 1018 |
 | close | 739 |
-| other | 409 |
+| other | 410 |
 | replay | 400 |
 | resolve | 299 |
 | correct | 282 |
@@ -4856,5 +4857,5 @@ Colliding identifiers: **118**.
 | re-read | 1 |
 | repeat | 1 |
 
-Total rows with a stated lean will: **4540**.
+Total rows with a stated lean will: **4541**.
 

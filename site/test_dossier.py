@@ -30,21 +30,35 @@ class DossierNumbers(unittest.TestCase):
 
     def test_ternary_bound_against_both_searches(self):
         folder = ROOT / "lab" / "attack18"
-        table = (folder / "halves-13.txt").read_text(encoding="utf-8")
-        rust = (folder / "halves-13-rust-replay.txt").read_text(encoding="utf-8")
+        table = (folder / "halves-14.txt").read_text(encoding="utf-8")
+        rust = (folder / "halves-14-rust-replay.txt").read_text(encoding="utf-8")
         self.assertEqual(rust.partition("\n\n")[2], table)
         lines = table.splitlines()
         self.assertEqual(lines[-1], "EXHAUSTED")
         budget = int(lines[0].split()[1])
-        self.assertEqual(budget, 13)
+        self.assertEqual(budget, 14)
         rows = [list(map(int, r.split())) for r in lines[2:-1]]
         self.assertEqual([r[0] for r in rows], list(range(budget + 1)))
         self.assertIn(f"at most {64 - budget - 1} of the 64 seed points", self.text)
+        self.assertIn('href="https://github.com/0thernes/erdos-142-frontier-dossier/tree/bf25d5e9db0012b72dc66ac0d3280ca39b691421/lab/ternary365"', self.page)
+        self.assertIn("at most 48 of the 64 seed points", self.text)
+        self.assertIn("delete at least 16 seed points and add at least 17 others", self.text)
         self.assertIn(f"delete at least {budget + 1} seed points", self.text)
         self.assertIn(f"add at least {budget + 2} others", self.text)
         self.assertIn(f"{sum(r[3] for r in rows):,} right completions", self.text)
+        self.assertIn(f"agree on all {len(rows)} rows", self.text)
+        parts = (folder / "halves-14-classes.txt").read_text(encoding="utf-8").splitlines()
+        cells = [list(map(int, line.split())) for line in parts[1:]]
+        self.assertEqual([(c[0], c[1]) for c in cells],
+                         [(m, k) for m in range(32) for k in range(10, budget + 1)])
+        self.assertTrue(all(len(c) == 6 and min(c) >= 0 for c in cells))
+        for row in rows[10:]:
+            totals = [sum(c[i] for c in cells if c[1] == row[0]) for i in range(2, 6)]
+            self.assertEqual(totals, row[1:])
+        self.assertIn(f"{len(cells)} counts by partition", self.text)
         self.assertIn("lab/szekeres365-neighborhood/README.md", self.page)
-        for path in ("README.md", "ternary_faces/TernaryFaces.pdf",
+        for path in ("README.md", "halves-14-classes.txt", "PrefixPacking.pdf",
+                     "PrefixPacking.lean", "ternary_faces/TernaryFaces.pdf",
                      "ternary_faces/TernaryObstruction.lean"):
             self.assertTrue((folder / path).is_file())
             self.assertIn("lab/attack18/" + path, self.page)

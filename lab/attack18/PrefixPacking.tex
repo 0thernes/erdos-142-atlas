@@ -1,0 +1,162 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=0.95in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Pruning near a ternary seed]{A packing test for partial extensions\\of the six-digit ternary seed}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\subjclass[2020]{Primary 11B25, Secondary 05C69, 68W30}
+\keywords{Arithmetic progression, ternary construction, clique partition, Lean 4}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We give two tests for rejecting partial configurations in the search for
+a set of $65$ integers in $365$ consecutive positions avoiding three-term
+arithmetic progressions. One test counts forced deletions across the two
+halves. The second bounds how many new points can be chosen from the
+remaining candidates. We prove the tests in Lean 4 and compare two
+implementations with exact calculations on small candidate pools.
+The result is a local obstruction. It does not decide the unrestricted
+existence question.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A set is \emph{free} if it contains no three distinct elements
+$x<y<z$ with $x+z=2y$. Write $I_n=\{0,\ldots,n-1\}$.
+The maximum cardinality of a free subset of $I_n$ is denoted by
+$r_3(n)$. This is one instance of the extremal function in
+Erd\H{o}s problem 142~\cite{problem}.
+The six-digit ternary construction has $64$ elements in $I_{365}$.
+We ask how a putative larger free set can meet this particular construction.
+A half-interval search~\cite{study} fixes some of the seed elements
+and then chooses additional sites. This note gives two necessary
+conditions that can be evaluated before those choices are made.
+
+\section{Preliminaries}
+Let
+\[
+ S=\left\{\sum_{i=0}^{4} a_i3^i : a_i\in\{0,1\}\right\},
+ \qquad R=243+S,\qquad T=S\cup R.
+\]
+We have $|S|=32$ and $121-S=S$. To see that $T$ is free, reduce
+$x+z=2y$ modulo $3$. For digits in $\{0,1\}$ all three low
+digits must coincide. Repeating the argument gives $x=y=z$.
+
+Suppose that $A\subset I_{365}$ is free, $|A|=65$ and
+$|T\setminus A|<32$. At least one of the $32$ pairs $\{s,364-s\}$
+with $s\in S$ survives. Hence $182\notin A$. Reflection preserves $T$,
+so we may take $|A\cap I_{182}|\ge33$.
+Put $K=A\cap S$, $k=32-|K|$ and suppose that $|R\setminus A|\le b$.
+Let $V\subseteq I_{182}\setminus S$ contain all the selected
+left outsiders, so $|A\cap V|\ge k+1$.
+
+\section{The packing test and its proof}
+For a candidate $x\in V$ put
+\[
+ C_K(x)=\{r\in R : 2x-r\in K\},\qquad
+ V_b=\{x\in V : |C_K(x)|\le b\}.
+\]
+Join distinct $x,y\in V_b$ when some $z\in K$ forms a three-term
+progression with $x$ and $y$ in any order. A clique is a collection
+in which every two distinct vertices are joined.
+
+\begin{lemma}
+If $x\in A\cap V$, then $C_K(x)\subseteq R\setminus A$.
+For $x<122$, the set $C_K(x)$ is empty.
+\end{lemma}
+\begin{proof}
+For $l\in K$ and $r\in R$ we have $l\le121$ and $r\ge243$.
+Neither $2l=x+r$ nor $2r=x+l$ is possible.
+In the remaining case $l+r=2x$ we have $l<x<r$ and
+$2x\ge243$. The first two points are selected, so the last one
+is absent. For a fixed $x$ the map $l\mapsto 2x-l$ is injective.
+\end{proof}
+
+\begin{theorem}\label{pack}
+Every partition of $V_b$ into $m$ cliques satisfies $m\ge k+1$.
+In particular, if the conflict graph contains $t$ disjoint edges, then
+\[
+                 |V_b|-t\ge k+1 .
+\]
+\end{theorem}
+\begin{proof}
+The lemma gives $A\cap V\subseteq V_b$. If two members of the same
+clique belonged to $A$, the retained point witnessing their edge would
+complete a progression in $A$. Each clique therefore contains at most
+one selected site, giving $k+1\le |A\cap V|\le m$.
+For the second inequality take each of the $t$ edges as one class
+and put all remaining vertices in singleton classes.
+\end{proof}
+
+For example, if $0,1\in K$, the candidate $122$ forces both
+$243$ and $244$ to be omitted. Even if the right budget permits both
+omissions, the candidates $122$ and $61$ cannot be selected together
+because $0,61,122$ is a progression.
+Any clique partition suffices. Overlapping edges cannot generally
+be counted as separate losses.
+
+\section{Lean 4 verification and implementation}
+The standalone file \texttt{PrefixPacking.lean} uses the standard
+library of Lean 4.35.0. The theorem \texttt{cross\_cost} bounds a
+filtered list of right sites by the list of actual omissions.
+The predicate \texttt{Blocks} records a retained witness and all three
+orders of the midpoint. The theorem \texttt{class\_bound} gives the
+one-point bound for a pairwise conflicting list. The theorem
+\texttt{required\_classes} assumes a permutation of the candidate pool
+into unaffordable sites and concatenated classes. It derives the bound
+of Theorem~\ref{pack} from the cardinality premise on the left.
+The earlier half-interval lemma is checked separately in
+\texttt{Attack18.lean}~\cite{study}.
+
+The C++ test tabulates costs for two groups of 16 retained-site bits.
+For a fixed site let $a$ and $c$ be the costs in the two groups.
+The lookup accepts exactly when
+\[
+   \exists j\in\{0,\ldots,b\}\quad a\le j\quad\text{and}\quad c\le b-j.
+\]
+This is equivalent to $a+c\le b$ by taking $j=a$ in the reverse
+direction. The right sites are disjoint by injectivity.
+The Rust test counts the relevant retained bits directly.
+C++ grows each clique by intersecting neighborhoods. Rust uses
+disjoint pairs. Both programs check their assumptions on the cross pairs
+during initialization.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Control & C++ & Rust\\
+\midrule
+Single-site costs compared & 172,800 & 172,800\\
+Candidate pools and thresholds & 3,456 & 3,456\\
+Feasible controls retained & 2,304 & 2,304\\
+Rejections using conflicts & 738 & 651\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{check\_prefix.py} tests 128 retained masks,
+nine budgets and all 150 left outsiders. For each mask and budget
+it also solves a 14-candidate pair-conflict problem by exact recursion,
+testing the largest feasible size and the next size. The counts of
+rejections differ because the two bounds can differ. A deliberately
+inverted feasible decision was detected for each implementation.
+These tests check examples of the native code. No equivalence theorem
+between the binaries and the Lean definitions is asserted.
+
+\paragraph{Acknowledgment}
+Codex assisted with formalization, code and tests in the collaborative
+Atlas project. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T. F. Bloom, \emph{Erd\H{o}s problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{study} A. S. Donahue and collaborators,
+\emph{Reflection pairs and ternary overlap in two finite problems on
+progression-free sets}, Erd\H{o}s 142 Atlas,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/bdea45d548f2d526342dff329b92fcb0a1bcdc90/lab/attack18}{revision bdea45d5} (2026).
+\end{thebibliography}
+\end{document}

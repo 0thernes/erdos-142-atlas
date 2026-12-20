@@ -1,5 +1,7 @@
 // g++ -O3 -std=c++20 -march=native -o halves halves.cpp
-// Usage: halves MAX_DELETIONS  (0 to 13). 0 exhausted, 7 witness, 2 bad input.
+// Usage: halves MAX_DELETIONS [START END [KEEP_LOW5]]. Budgets 0..14.
+// KEEP_LOW5 in 0..31 requires START >= 7. Partial tables end in PARTIAL.
+// Exit 7 with a witness, 2 on bad arguments, 0 after the selected range.
 #include <algorithm>
 #include <bit>
 #include <cstdint>
@@ -36,6 +38,62 @@ Set ban(Set row[4][256],M m){
 M crossMask(int x,M m){
     auto &row=crossCost[x];
     return row[0][m&255]|row[1][(m>>8)&255]|row[2][(m>>16)&255]|row[3][m>>24];
+}
+
+// Singletons in 122..181 can be midpoints of left-right pairs.
+// For fixed x the required right sites 2*x-L[i] are distinct.
+U atMost[2][9][65536];
+void buildBounds(){
+    for(int side=0;side<2;side++){
+        U hit[16]{};
+        for(int i=0;i<16;i++)for(int x=122;x<W;x++)
+            if(crossMask(x,bit(side*16+i)))hit[i]|=U(1)<<(x-122);
+        for(int j=0;j<=8;j++)atMost[side][j][0]=~U(0);
+        for(int m=1;m<65536;m++){
+            int i=countr_zero((M)m), t=m&(m-1);
+            for(int j=0;j<=8;j++){
+                U prior=j?atMost[side][j-1][t]:0;
+                atMost[side][j][m]=(atMost[side][j][t]&~hit[i])|prior;
+            }
+            if(atMost[side][8][m]!=~U(0))abort();
+        }
+    }
+    // Check all hypotheses before using the two-way convolution.
+    for(int x=0;x<W;x++){
+        M seen=0;
+        for(int i=0;i<32;i++){
+            M w=crossMask(x,bit(i));
+            if((x<122 && w) || popcount(w)>1 || (w&seen))abort();
+            seen|=w;
+        }
+        if(popcount(seen)>8)abort();
+    }
+}
+inline void filterCross(Set& v,M keep){
+    if(b>=8)return;
+    U ok=0;
+    for(int j=0;j<=b;j++)
+        ok|=atMost[0][j][keep&65535]&atMost[1][b-j][keep>>16];
+    v.b&=(ok<<58)|((U(1)<<58)-1);
+    v.c&=ok>>6;
+}
+// Partition a remaining list into cliques of mutually incompatible
+// newcomers. Stop once enough vertices have been lost to rule out 33.
+bool canFit(M keep,Set v,int slack){
+    while((v.a||v.b||v.c)){
+        int x=v.pop();
+        Set neighbors=ban(leftBan[x],keep);
+        for(;;){
+            Set q{neighbors.a&v.a,neighbors.b&v.b,neighbors.c&v.c};
+            if(!(q.a||q.b||q.c))break;
+            if(--slack<0)return false;
+            int y=q.pop();
+            if(y<64)v.a&=~(U(1)<<y);else if(y<128)v.b&=~(U(1)<<(y-64));else v.c&=~(U(1)<<(y-128));
+            Set fresh=ban(leftBan[y],keep);
+            neighbors={q.a&fresh.a,q.b&fresh.b,q.c&fresh.c};
+        }
+    }
+    return true;
 }
 void init(){
     fill(idx,idx+N,-1);
@@ -132,26 +190,47 @@ void addLeft(M keep,Set v,int n,M forced){
         chosen[n]=x;addLeft(keep,rem,n+1,req);
     }
 }
+int shard=-1;
 void selectLeft(int pos,int d,M keep,Set v){
+    if(pos==5 && shard>=0 && int(keep & 31)!=shard)return;
     if(v.size()<=k)return;
-    if(pos==H){halves++;addLeft(keep,v,0,0);return;}
+    if(pos==H){
+        halves++;
+        filterCross(v,keep);
+        int slack=v.size()-k-1;
+        if(slack<0)return;
+        if(k>=5 && !canFit(keep,v,slack))return;
+        addLeft(keep,v,0,0);
+        return;
+    }
     if(d<k)selectLeft(pos+1,d+1,keep,v);
     if(k-d<H-pos){
         v.drop(ban(table[pos],keep));selectLeft(pos+1,d,keep|bit(pos),v);
     }
 }
 int main(int argc,char**argv){
-    if(argc!=2)return 2;
-    for(lim=0;lim<=13 && to_string(lim)!=argv[1];lim++){}
-    if(lim>13)return 2;
-    init();
+    if(argc!=2 && argc!=4 && argc!=5)return 2;
+    for(lim=0;lim<=14 && to_string(lim)!=argv[1];lim++){}
+    if(lim>14)return 2;
+    init();buildBounds();
     cout<<"max_deletions "<<lim<<"\nleft_del viable_masks forced_fit_33 right_completions tail_nodes"<<endl;
-    for(k=0;k<=lim;k++){
+    auto parse=[](const string& s) {
+        for(int i=0;i<32;i++)if(s==to_string(i))return i;
+        return -1;
+    };
+    int start=argc>=4?parse(argv[2]):0,finish=argc>=4?parse(argv[3]):lim;
+    if(argc==5) {
+        shard=parse(argv[4]);
+        if(shard<0 || start<7)return 2;
+        cout<<"keep_low5 "<<shard<<endl;
+    }
+    if(start<0 || finish>lim || start>finish)return 2;
+    for(k=start;k<=finish;k++){
         b=lim-k;halves=subsets=assignments=finishes=0;
         Set v;
         for(int x=0;x<W;x++)if(idx[x]<0 && matchCost[x]<=b)v.add(x);
         selectLeft(0,0,0,v);
         cout<<k<<' '<<halves<<' '<<subsets<<' '<<assignments<<' '<<finishes<<endl;
     }
-    cout<<"EXHAUSTED"<<endl;
+    cout<<(shard<0&&start==0&&finish==lim?"EXHAUSTED":"PARTIAL")<<endl;
 }
