@@ -16,14 +16,14 @@ def git(*args: str) -> bytes:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
 
 
-def hash_blobs(oids):
+def hash_blobs(oids, *, root=ROOT):
     """Read each distinct object once, using bounded memory for its contents."""
     digests, sizes = {}, {}
     # A file for the small request list lets Git fill stdout while we read it.
     with tempfile.TemporaryFile() as requests:
         requests.writelines(oid + b"\n" for oid in oids)
         requests.seek(0)
-        with subprocess.Popen(["git", "cat-file", "--batch", "--buffer"], cwd=ROOT,
+        with subprocess.Popen(["git", "cat-file", "--batch", "--buffer"], cwd=root,
                               stdin=requests, stdout=subprocess.PIPE) as child:
             with child.stdout as stream:
                 for oid in oids:

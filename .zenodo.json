@@ -1,6 +1,6 @@
 {
-  "title": "Erdős Problem #142 Atlas (v0.24.3, Edition 12.0): Machine-Checked Formal Proofs, Exact Combinatorial Frontiers, and Single-Topic Preprints",
-  "description": "Public archival snapshot of the Erdős Problem #142 Atlas (v0.24.3, Edition 12.0). Erdős Problem #142 ($10,000 prize, asymptotic formula for r_k(N)) remains open; this repository does not claim a solution. It provides a falsifiable, machine-checked research atlas comprising 626 Lean 4.35.0 source files (614 proved-tier files with 13,371 zero-sorry, zero-Mathlib theorems strictly within [propext, Classical.choice, Quot.sound], including sharded Behrend reducible-tower spectral certificates compiling live in 16 GiB CI), 16 standalone Palomar verification packages, 22 single-topic AMS-LaTeX preprints with clean-room arXiv source tarballs, and an integrated 5-paper monograph suite. Preprints are unrefereed and carry no externally minted DOI prior to formal deposit. AI-assisted proof engineering, numerical certificate discovery, and verification harness automation were used throughout under human direction and independent multi-kernel formal verification.",
+  "title": "Erdős #142 — The Joint Fixed Point: Atlas, Findings Register, and Lab",
+  "description": "Research software and working papers on Erdős problem 142. The problem asks for an asymptotic formula for the largest subset of the first N positive integers with no nonconstant arithmetic progression of a fixed length k ≥ 3. The Atlas records bounds, finite computations, certificates, Lean proofs, open questions and corrections. It does not claim a solution. AI tools assisted with research, proof drafting, verification software and writing. The working papers are unrefereed.",
   "upload_type": "software",
   "license": "Apache-2.0",
   "creators": [
@@ -22,6 +22,6 @@
     "formal verification",
     "additive combinatorics"
   ],
-  "notes": "Epistemic status: unrefereed preprints and machine-checked formalization archive; Erdos Problem #142 remains open. AI-assisted tooling was used for search, certificate generation, and Lean proof drafting; all formal theorems are independently checked by the Lean 4.35.0 kernel and external typecheckers. Referenced OEIS sequences retain CC BY-SA 4.0.",
+  "notes": "Use the archived Git tag and version DOI to identify the release. Check each study's hypotheses and replay instructions. The Lean source inventory includes open challenges and drafts. Independent checker results apply only to the modules and revisions named in the verification reports. Referenced OEIS sequences retain CC BY-SA 4.0.",
   "access_right": "open"
 }

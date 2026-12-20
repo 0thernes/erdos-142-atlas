@@ -63,6 +63,53 @@ class DossierNumbers(unittest.TestCase):
             self.assertTrue((folder / path).is_file())
             self.assertIn("lab/attack18/" + path, self.page)
 
+    def test_formula_scope_and_inherited_admission(self):
+        self.assertNotIn("none could: the problem has no faithful formal target", self.text)
+        self.assertIn("three-term specialization inherits that admission", self.text)
+        for filename in ("Erdos142Core.lean", "Erdos142Patched.lean"):
+            self.assertIn("lean/" + filename, self.page)
+        with (ROOT / "docs/LEAN_FENCE.tsv").open(encoding="utf-8", newline="") as fh:
+            counts = {row["path"]: int(row["sorry"]) for row in csv.DictReader(fh, delimiter="\t")}
+        self.assertEqual(counts["lean/Erdos142Core.lean"], 0)
+        self.assertEqual(counts["lean/Erdos142Patched.lean"], 1)
+
+    def test_group_maximum_and_open_cutoffs(self):
+        theorem = "z4Pow_complete_zero_gap_phase_transition"
+        source = (ROOT / "lean/Z4PowZeroGapPhaseTransition.lean").read_text(encoding="utf-8")
+        self.assertIn("(Z4Pow 4).ExactMax 128", source.split("theorem " + theorem, 1)[1])
+        self.assertIn(theorem, self.page)
+        self.assertIn("The exact maximum is 128", self.text)
+        self.assertNotIn("tighten order-256", self.text)
+        self.assertNotIn("triple-crown open cutoff breaks", self.text)
+
+    def test_heisenberg_search_obligations(self):
+        proof = (ROOT / "lean/HeisenbergH5.lean").read_text(encoding="utf-8")
+        statement = proof.split("theorem h5_exact_42", 1)[1].split(":= by", 1)[0]
+        for premise in ("no_43_ge11", "no_43_eq10"):
+            self.assertIn("(" + premise + " :", statement)
+            self.assertIn(premise, self.text)
+        self.assertIn("lab/heisenberg_h5/README.md", self.page)
+        self.assertIn("two external search hypotheses", self.text)
+        self.assertNotIn("= 42 exact self-contained", self.text)
+
+    def test_game_thresholds_and_scope(self):
+        main, _, _ = build_site.build()
+        for html in (main, self.page):
+            text = re.sub(r"[\s_]+", "", text_of(html))
+            self.assertIn("MMF(5)=28", text)
+            self.assertIn("MBF(5)=32", text)
+            self.assertNotIn("31≤MBF(5)≤", text)
+            self.assertNotIn("closeMBF(5)in[31,37]", text)
+        receipt = ROOT / "lab/v023_frontier_chain/receipts/mbf5_eq_32_strict_audit_receipt.txt"
+        self.assertIn("M_BF(5) = 32 EXACTLY VERIFIED", receipt.read_text(encoding="utf-8"))
+        self.assertIn("boundary32 assumes those two finite outcomes", self.text)
+        self.assertIn("lab/mb5_boundary/README.md", self.page)
+        self.assertIn("lab/mb5_boundary/BreakerFirst.lean", self.page)
+        source = (ROOT / "lab/mb5_boundary/BreakerFirst.lean").read_text(encoding="utf-8")
+        statement = source.split("theorem boundary32", 1)[1].split(":= by", 1)[0]
+        for argument in ("(lower :", "(upper :", "Threshold 32"):
+            self.assertIn(argument, statement)
+
     def test_fixed_steps_and_doubling_corrections(self):
         for item in ("FixedCutoff.pdf", "FixedCutoff.lean", "verification.txt"):
             self.assertIn("lab/fixed_cutoff/" + item, self.page)

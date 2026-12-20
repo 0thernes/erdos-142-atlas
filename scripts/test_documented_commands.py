@@ -1,4 +1,4 @@
-"""Every command and file the orientation documents name must exist.
+"""Check documented commands, paths and release citation instructions.
 
 docs/ERGONOMICS.md tells a newcomer how to run the repository. A command that
 is named there and does not exist is a broken instruction, and the cost of
@@ -7,6 +7,10 @@ the commands and the file paths it names, and checks them against the
 justfile and the tree.
 """
 
+import hashlib
+import json
+import subprocess
+import tempfile
 import pathlib
 import re
 import unittest
@@ -32,6 +36,68 @@ def recipes() -> set[str]:
         if match:
             names.add(match.group(1))
     return names
+
+
+class RepositoryMapTests(unittest.TestCase):
+    def test_staged_counts_and_duplicate_hashes(self):
+        if __package__:
+            from . import repo_map
+        else:
+            import repo_map
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            payload = b"x" * 1024
+            for name in ["README.md", "folder with spaces/copy", "third"]:
+                path = root / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(payload)
+            (root / "short").write_bytes(payload[:-1])
+            (root / "small").write_bytes(payload[:-1])
+            (root / "docs").mkdir()
+            (root / repo_map.SELF).write_bytes(payload)
+            subprocess.run(["git", "add", "-f", "."], cwd=root, check=True)
+            (root / "third").unlink()
+            (root / "README.md").write_bytes(b"edited")
+            (root / "new").write_bytes(payload)
+            files = repo_map.staged_files(root)
+            self.assertNotIn("new", files)
+            self.assertEqual(files["README.md"][1], 1024)
+            rows = {r["name"]: r for r in repo_map.entries(files)}
+            self.assertEqual((rows["docs"]["files"], rows["docs"]["bytes"]), (1, 0))
+            groups, size = repo_map.duplicate_groups(root, files)
+            self.assertEqual(size, 2048)
+            self.assertEqual(groups, [{"paths": ["README.md", "folder with spaces/copy", "third"],
+                                       "digest": hashlib.sha256(payload).hexdigest()}])
+            self.assertEqual(repo_map.duplicate_groups(root, files, limit=0), ([], size))
+
+    def test_dotfiles_require_a_classification(self):
+        if __package__:
+            from . import repo_map
+        else:
+            import repo_map
+        self.assertEqual(repo_map.classify(".zenodo.json")[0], "config")
+        self.assertIsNone(repo_map.classify(".new-unclassified-directory"))
+
+
+class CitationInstructionsTests(unittest.TestCase):
+    def test_shared_zenodo_metadata_is_not_a_frozen_edition(self):
+        # This template is reused by both Atlas releases and study-specific tags.
+        # A version string in the title once mislabelled unrelated deposits.
+        data = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+        self.assertFalse({"version", "publication_date", "doi"} & data.keys())
+        for key in ("title", "description", "notes"):
+            with self.subTest(field=key):
+                text = data[key]
+                self.assertTrue(text.strip())
+                self.assertNotRegex(text, r"(?i)\b(?:v?\d+\.\d+\.\d+|edition\s+\d+)\b")
+                self.assertNotRegex(text, r"(?i)\b[\d,]+\s+(?:Lean\s+)?(?:source\s+)?files\b")
+                self.assertNotRegex(text, r"(?i)\ball formal theorems are independently checked\b")
+
+    def test_atlas_citation_points_to_the_collection(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("https://doi.org/10.5281/zenodo.25240523", readme)
+        self.assertNotRegex(readme, r"(?i)\bno (?:monorepo-level )?DOI (?:yet|has been minted)\b")
 
 
 class DocumentedCommandsTests(unittest.TestCase):

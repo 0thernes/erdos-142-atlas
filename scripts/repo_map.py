@@ -6,24 +6,22 @@ and it carries several overlapping indexes.  This generator produces one
 authoritative map: what each top-level path is, how big it is, which script
 rebuilds it, and which file to read first.
 
-It is deterministic and stdlib-only.  Running it twice gives byte-identical
-output.  With --check it verifies that the committed map is a fixed point and
-that no top-level path is unclassified; with an unclassified path it exits
-non-zero and names it, because an unmapped path is how a repository stops
-being navigable.
+Generate from a single staged Git tree. The role check is separate from
+size statistics, which describe the snapshot used for generation.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
-import os
 import subprocess
-import sys
 from pathlib import Path
+
+if __package__:
+    from .make_manifest import hash_blobs
+else:
+    from make_manifest import hash_blobs
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path("docs/REPO_MAP.md")
-SKIP_DIRS = {".git", ".lake", ".tmp", "__pycache__", "node_modules", ".ruff_cache", ".cache"}
 # Directories that hold build output. They are git-ignored, so they hold no
 # tracked file, but the rule table classifies them and the map names them.
 IGNORED_PATHS = {"_site"}
@@ -94,6 +92,13 @@ EXPLICIT = {
     "LICENSE": ("config", "the Apache-2.0 licence for the whole repository"),
     "NOTICE": ("config", "the copyright notice and third-party licence summary"),
     "CITATION.cff": ("config", "the citation metadata"),
+    ".editorconfig": ("config", "editor whitespace and encoding settings"),
+    ".env.example": ("config", "an example of local environment settings"),
+    ".gitattributes": ("config", "Git file and line-ending rules"),
+    ".gitignore": ("config", "files excluded from version control"),
+    ".gitleaks.toml": ("config", "rules for scanning the tree for exposed credentials"),
+    ".python-version": ("config", "the Python version used by the project"),
+    ".zenodo.json": ("config", "the shared metadata template for future Zenodo releases"),
     "formalization.yaml": ("config", "Palomar-compatible formalization provenance and trust-base disclosure"),
     "SECURITY.md": ("config", "how to report a security issue"),
     "CONTRIBUTING.md": ("front-door", "the direct-to-main contribution workflow"),
@@ -165,122 +170,79 @@ EXPLICIT = {
 def classify(name):
     if name in EXPLICIT:
         return EXPLICIT[name]
-    if name.startswith(".") or name.endswith((".pyc", ".tmp")):
+    if name.endswith((".pyc", ".tmp")):
         return ("scratch", "not part of the record")
     if name.endswith((".md", ".txt", ".pdf", ".zip", ".png", ".json")):
         return ("archive", "retained output or note without a current generator")
     return None
 
 
-def walk(root):
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
-        yield Path(dirpath), dirnames, filenames
+def staged_files(root):
+    """Read names, byte counts and object IDs from the same Git index snapshot."""
+    tree = subprocess.check_output(["git", "write-tree"], cwd=root).strip().decode("ascii")
+    listing = subprocess.check_output(["git", "ls-tree", "-rlz", tree], cwd=root)
+    files = {}
+    for entry in listing.split(b"\0"):
+        if not entry:
+            continue
+        header, path = entry.split(b"\t", 1)
+        _, kind, oid, size = header.split()
+        name = path.decode("utf-8")
+        if kind != b"blob":
+            raise ValueError(f"Expected a Git blob for {name}")
+        files[name] = (oid, int(size))
+    return files
 
 
-def tracked_paths(root):
-    """The tracked files, as paths relative to the root.
-
-    The map describes the repository as it is published, so it counts the
-    files in the Git index and not the files that happen to lie on the
-    machine. A build output such as the Pages staging directory is
-    git-ignored: counting it made the map depend on whether that directory
-    had been built, so a reader on a fresh clone and a reader on a working
-    machine saw different tables.
-    """
-    out = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
-    return [name for name in out.decode("utf-8", "surrogateescape").split("\0") if name]
-
-
-def entries(root):
-    """One row per top-level path: its role, its size and what to read first.
-
-    The sizes count the tracked files, so the table is the same on a fresh
-    clone and on a working machine. IGNORED_PATHS names the directories that
-    hold build output; they carry no tracked file, and the table says so.
-    """
+def entries(files):
     per = {}
-    for name in tracked_paths(root):
-        top = name.split("/", 1)[0] if "/" in name else name
-        bucket = per.setdefault(top, {"files": 0, "bytes": 0})
-        bucket["files"] += 1
-        if name == SELF.as_posix():
-            continue
-        try:
-            bucket["bytes"] += (root / name).stat().st_size
-        except OSError:
-            pass
-    out = []
-    for name in sorted(set(per) | IGNORED_PATHS):
-        role = classify(name)
-        bucket = per.get(name, {"files": 0, "bytes": 0})
-        out.append({"name": name, "role": role[0] if role else None,
-                    "purpose": role[1] if role else "",
-                    "files": bucket["files"], "bytes": bucket["bytes"]})
-    return out
-
-
-def duplicate_groups(root, limit=12):
-    by_hash = {}
-    for name in tracked_paths(root):
-        path = root / name
-        try:
-            if path.stat().st_size < 1024:
-                continue
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        except OSError:
-            continue
-        by_hash.setdefault(digest, []).append(name)
-    groups = []
-    redundant = 0
-    for digest, paths in by_hash.items():
-        if len(paths) < 2:
-            continue
-        groups.append({"digest": digest, "paths": sorted(paths)})
-        try:
-            redundant += (len(paths) - 1) * (root / paths[0]).stat().st_size
-        except OSError:
-            pass
-    groups.sort(key=lambda g: (-len(g["paths"]), g["paths"][0]))
-    return groups[:limit], redundant
-
-
-def largest_files(root, limit=15):
+    for name, (_, size) in files.items():
+        top = name.partition("/")[0]
+        row = per.setdefault(top, {"files": 0, "bytes": 0})
+        row["files"] += 1
+        if name != SELF.as_posix():
+            row["bytes"] += size
     rows = []
-    for name in tracked_paths(root):
-        path = root / name
-        try:
-            rows.append((name, path.stat().st_size))
-        except OSError:
-            pass
-    rows.sort(key=lambda r: -r[1])
-    return rows[:limit]
+    for name in sorted(set(per) | IGNORED_PATHS):
+        role, purpose = classify(name) or (None, "")
+        rows.append({"name": name, "role": role, "purpose": purpose,
+                     **per.get(name, {"files": 0, "bytes": 0})})
+    return rows
 
 
-def render(root):
-    rows = entries(root)
+def duplicate_groups(root, files, limit=12):
+    """Identify duplicates by blob ID, then stream only the reported groups for SHA-256."""
+    by_oid = {}
+    for name, (oid, size) in files.items():
+        if name != SELF.as_posix() and size >= 1024:
+            by_oid.setdefault(oid, []).append(name)
+    groups = [(oid, sorted(paths)) for oid, paths in by_oid.items() if len(paths) > 1]
+    groups.sort(key=lambda item: (-len(item[1]), item[1][0]))
+    redundant = sum((len(paths) - 1) * files[paths[0]][1] for _, paths in groups)
+    shown = groups[:limit]
+    digests, _ = hash_blobs([oid for oid, _ in shown], root=root) if shown else ({}, {})
+    return [{"digest": digests[oid], "paths": paths} for oid, paths in shown], redundant
+
+
+def render(root, files=None):
+    if files is None:
+        files = staged_files(root)
+    rows = entries(files)
     unclassified = [r["name"] for r in rows if r["role"] is None]
-    groups, redundant = duplicate_groups(root)
-    biggest = largest_files(root)
+    groups, redundant = duplicate_groups(root, files)
+    sizes = [(name, size) for name, (_, size) in files.items() if name != SELF.as_posix()]
+    biggest = sorted(sizes, key=lambda pair: (-pair[1], pair[0]))[:15]
     out = []
     out.append("# Repository map")
     out.append("")
-    out.append("Generated by " + BT + "scripts/repo_map.py" + BT + ". Do not edit by hand; edit the")
-    out.append("rule table in that script and regenerate. Run " + BT + "python -B scripts/repo_map.py --check" + BT)
-    out.append("to confirm the committed map is current and that no top-level path is")
-    out.append("unclassified.")
+    out.append("Stage the source changes, then run " + BT + "python -B scripts/repo_map.py" + BT)
+    out.append("to regenerate this file. Edit the rule table in the script to change a role.")
     out.append("")
-    out.append("## What this map is")
-    out.append("")
-    out.append("One authoritative classification of the repository's top-level paths: what")
-    out.append("each one is, how large it is, and what to read first. The repository also")
-    out.append("carries several narrower indexes; this one is the complete one, and it")
-    out.append("fails when a path is unmapped, so the map cannot quietly fall behind the")
-    out.append("tree.")
-    out.append("")
-    out.append("The sizes count the files in the Git index, so the table is the same on a")
-    out.append("fresh clone and on a working machine. A git-ignored build directory holds")
-    out.append("no tracked file and is named with a count of zero.")
+    out.append("Run " + BT + "python -B scripts/repo_map.py --check" + BT + " to verify the top-level roles.")
+    out.append("File counts, byte totals and duplicate groups describe the staged Git tree")
+    out.append("at generation time. The role check does not compare those statistics.")
+    out.append("The map counts itself as one file and excludes its own bytes. Ignored")
+    out.append("build directories have no tracked files. Unstaged edits are excluded.")
     out.append("")
     out.append("## The classification rule")
     out.append("")
@@ -305,7 +267,7 @@ def render(root):
     out.append("")
     out.append("## Duplicate content")
     out.append("")
-    out.append("Byte-identical files above 1 KiB are kept where each lane's copy carries")
+    out.append("Byte-identical files of at least 1 KiB are kept where each lane's copy carries")
     out.append("its own provenance. The groups below are the largest; the tree holds")
     out.append("%s redundant bytes in duplicated content." % format(redundant, ","))
     out.append("")
@@ -339,7 +301,7 @@ def render(root):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Classify the repository's top-level paths.")
     parser.add_argument("--check", action="store_true",
-                        help="verify the committed map is a fixed point and nothing is unclassified")
+                        help="verify each top-level classification, independently of size changes")
     args = parser.parse_args(argv)
     root = ROOT
     target = root / OUTPUT
@@ -353,7 +315,8 @@ def main(argv=None):
             print("repo_map: %s is missing" % OUTPUT)
             return 1
         committed = target.read_text(encoding="utf-8")
-        rows = entries(root)
+        names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
+        rows = entries({p.decode("utf-8"): (None, 0) for p in names.split(b"\0") if p})
         unclassified = [r["name"] for r in rows if r["role"] is None]
         if unclassified:
             print("repo_map: unclassified top-level paths: %s" % ", ".join(unclassified))
@@ -367,10 +330,11 @@ def main(argv=None):
         print("repo_map: every top-level path is classified and the committed map agrees "
               "with the rule table (%d paths)" % len(rows))
         return 0
-    text = render(root)
+    files = staged_files(root)
+    text = render(root, files)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8", newline="\n")
-    rows = entries(root)
+    rows = entries(files)
     unclassified = [r["name"] for r in rows if r["role"] is None]
     print("wrote %s (%d top-level paths, %d unclassified)"
           % (OUTPUT, len(rows), len(unclassified)))
