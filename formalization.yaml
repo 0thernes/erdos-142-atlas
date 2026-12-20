@@ -152,6 +152,13 @@ allowed_axioms:
   - "Classical.choice"
   - "Quot.sound"
 
+computer_assisted:
+  scope: "The combined mixed prime study uses native evaluation at 13, 17, 19 and 23. Its importing results also require that trust assumption."
+  source: "lab/prime_thresholds/allprime/AllPrime.lean"
+  dependency_report: "lab/prime_thresholds/allprime/axioms.txt"
+  replay: "lab/prime_thresholds/allprime/replay.py"
+  review: "The lexical audit pins the four native test modules and their importer by SHA-256. The separate kernel proof at 13 does not change this combined report."
+
 # Policy for a proof claim. The lexical fence checks only the subset listed below.
 lexical_checks: ["sorry", "admit", "axiom", "native_decide"]
 forbidden_tokens_in_proved_tier:

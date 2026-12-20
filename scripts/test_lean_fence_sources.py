@@ -11,6 +11,60 @@ from lean_sorry_fence_audit import ROOT, audit_all, lean_sources
 from lean_source import mask_noncode
 
 
+class NativeBoundaryTests(unittest.TestCase):
+    def test_mixed_prime_evidence_is_computer_assisted(self):
+        from lean_sorry_fence_audit import NATIVE_SOURCES, PRIME_STUDY
+        import shutil
+
+        scratch = ROOT / ".tmp"
+        scratch.mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=scratch) as tmp:
+            root = Path(tmp)
+            study = root / PRIME_STUDY
+            study.mkdir(parents=True)
+            for name in (*NATIVE_SOURCES, "axioms.txt"):
+                shutil.copyfile(ROOT / PRIME_STUDY / name, study / name)
+            with patch("lean_sorry_fence_audit.ROOT", root):
+                result = audit_all()
+                self.assertEqual(result["violations"], [])
+                self.assertEqual(result["total_native_decides"], 4)
+                self.assertEqual(result["computer_assisted_files"], 5)
+                self.assertEqual(result["proved_files"], 0)
+                proof = study / "Check13.lean"
+                original = proof.read_bytes()
+                for suffix in (b"\nexample : True := by native_decide\n",
+                               b"\nexample : True := by sorry\n",
+                               b"\nexample : True := by trivial\n"):
+                    with self.subTest(suffix=suffix):
+                        proof.write_bytes(original + suffix)
+                        self.assertTrue(audit_all()["violations"])
+                proof.write_bytes(original)
+                extra = root / "Outside.lean"
+                for source in ("import Check17", "public import AllPrime",
+                               "import /- separator -/ «Check23»",
+                               "example : True := by native_decide"):
+                    with self.subTest(source=source):
+                        extra.write_text(source, encoding="utf-8")
+                        self.assertTrue(audit_all()["violations"])
+                extra.write_text("-- import Check13", encoding="utf-8")
+                self.assertEqual(audit_all()["violations"], [])
+                proof.unlink()
+                self.assertTrue(audit_all()["violations"])
+
+    def test_native_receipt_cannot_hide_a_dependency(self):
+        from lean_sorry_fence_audit import PRIME_STUDY, native_receipt_errors
+
+        receipt = (ROOT / PRIME_STUDY / "axioms.txt").read_text(encoding="utf-8")
+        self.assertEqual(native_receipt_errors(receipt), [])
+        for original, changed in (("tested17._native.native_decide.ax_1_1", "propext"),
+                                  ("upper23", "upper19"),
+                                  ("mixedThreshold", "unrelated"),
+                                  ("Quot.sound", "Quot.sound, Extra.axiom")):
+            with self.subTest(changed=changed):
+                self.assertTrue(native_receipt_errors(receipt.replace(original, changed, 1)))
+        self.assertTrue(native_receipt_errors(receipt + "\nerror: did not compile"))
+
+
 class SourceSelectionTests(unittest.TestCase):
     def test_lexer_keeps_offsets_and_ignores_nested_comments_and_literals(self):
         text = (
