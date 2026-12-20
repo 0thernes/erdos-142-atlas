@@ -8,7 +8,7 @@ the diagram shows the structure and this table shows the size.
 
 | Directory | Tracked files |
 |---|---:|
-| lab | 3515 |
+| lab | 3524 |
 | lean | 657 |
 | research_notes | 343 |
 | papers | 341 |
@@ -17,12 +17,12 @@ the diagram shows the structure and this table shows the size.
 | neon4-dossier | 269 |
 | docs | 127 |
 | (root files) | 80 |
-| scripts | 78 |
+| scripts | 79 |
 | seats | 61 |
 | mcode-lab | 48 |
 | opus-dossier | 35 |
 | tsotchke | 33 |
-| .github | 23 |
+| .github | 24 |
 | site | 21 |
 | white-paper | 19 |
 | repo-checklist | 11 |
@@ -36,4 +36,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **6307** |
+| **total** | **6318** |

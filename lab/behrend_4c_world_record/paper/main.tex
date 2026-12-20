@@ -9,13 +9,13 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[Behrend Constant $4c$ Below $2.505332615$]{Sharpening the Behrend Constant $4c$ Below $2.505332615$\\via Affine-Slope Row-State Memory and Zero-Mathlib Lean 4 Verification}
+\title[Behrend Constant $4c$ Below $2.505332615$]{An Upper Bound for the Behrend Constant $4c$ Below $2.505332615$\\via Affine-Slope Row-State Memory and Zero-Mathlib Lean 4 Verification}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
 \email{0\_0@0thernes.art}
 \thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Preprint (not peer reviewed). AI coding and proof-engineering assistants were used during authoring, parameter search, and Lean 4 formalization; all rational certificates and Lean proofs were independently replayed from scratch.}
-\date{December 15, 2026}
+\date{December 15, 2026. Revised December 20, 2026}
 
 \begin{document}
 
@@ -38,9 +38,9 @@ Behrend's sphere construction \cite{behrend1946} proved $r_3(N) \ge N \exp(-c\sq
   C_{4c} := \limsup_{N\to\infty} \frac{\log_2(N / r_3(N))}{\sqrt{\log_2 N}}
   = \frac{C_{\mathrm{nat}}}{\sqrt{\ln 2}}.
 \]
-Table~\ref{tab:leaderboard} summarizes the progression of verified and unverified upper bounds on $C_{4c}$.
+Table~\ref{tab:leaderboard} compares selected upper bounds on $C_{4c}$ through December 15, 2026. The comparison is historical and makes no claim of current priority.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \small
 \caption{Progression of upper bounds on Behrend constant $C_{4c}$ (Entry~4c).}
@@ -92,7 +92,7 @@ Write $b(t) = B(1 - 3t)$, $I = [-1/2, 5/6]$, and $J = [-1/3, 2/3]$. Following Gu
 The following hold unconditionally for all parameter tuples satisfying the geometry bounds in Section~\ref{sec:cert}:
 \begin{enumerate}
   \item \textbf{Surplus Identity} (\texttt{t1\_lemma1\_surplus}): $2az - (2q_{\mathrm{shift}} + 2u) = Bt(\sigma + 3x)$. Consequently, in Case~1 ($t_1=t_2=t_3=t$, $\sum\sigma_i = \sum x_i = 0$) both $\sum q_{\mathrm{shift},i} = 0$ and $\sum(q_{\mathrm{shift},i} + u_i) = 0$; in Case~2 ($\sigma_i t_i = t_i$, $x_i \ge -1/3$), termwise $az_i \ge q_{\mathrm{shift},i} + u_i$.
-  \item \textbf{No-High-Branch Exclusion \& Child Invariants} (\texttt{t2\_lemma1\_no\_high\_branch}, \texttt{t3\_lemma1\_children}): If three states satisfy $\sum z_i = 0$, $\sum h_i \ge 0$, $\sum q_{\mathrm{shift},i} \ge 0$, and $\sum(q_{\mathrm{shift},i} + u_i) \le 0$, then $0 < \sum w_i < 3/2$; hence $\sum w_i \equiv 1/2 \pmod 1$ forces $\sum w_i = 1/2$, $\sum y_i \le 1/2$, all three points take the low branch, $\sum z'_i = 0$, and $\sum h'_i \ge 0$ (even when some $t'_i > 0$ zeroes $h'_i$, because $t'_i > 0 \Rightarrow x_i > 0 \Rightarrow 0 \ge -\kappa x_i$).
+  \item \textbf{No-High-Branch Exclusion \& Child Invariants}\par\noindent (\texttt{t2\_lemma1\_no\_high\_branch}, \texttt{t3\_lemma1\_children}): If three states satisfy $\sum z_i = 0$, $\sum h_i \ge 0$, $\sum q_{\mathrm{shift},i} \ge 0$, and $\sum(q_{\mathrm{shift},i} + u_i) \le 0$, then $0 < \sum w_i < 3/2$; hence $\sum w_i \equiv 1/2 \pmod 1$ forces $\sum w_i = 1/2$, $\sum y_i \le 1/2$, all three points take the low branch, $\sum z'_i = 0$, and $\sum h'_i \ge 0$ (even when some $t'_i > 0$ zeroes $h'_i$, because $t'_i > 0 \Rightarrow x_i > 0 \Rightarrow 0 \ge -\kappa x_i$).
   \item \textbf{Midpoint Carry Reduction} (\texttt{t4\_lemma2\_midpoint\_carry}): Three points of the same $K_d(x, t, \sigma, h)$ cannot satisfy $w_X + w_Z = 2w_Y - 1$, because $y_X, y_Z > p$ and $y_Y < 3/4 + p$ force $y_Y > 1/2 + p$ and $y_X, y_Z < 1/2 + p$, yielding children with equal $t'$ and $\sum z'_i = \sum \sigma'_i = \sum h'_i = 0$, excluded by~(2).
   \item \textbf{Height-Gap Positivity} (\texttt{t5\_lemma3\_height\_gap}): On the remaining carry $w_X + w_Z - 2w_Y = 1$, $2(w_X^2 + w_Z^2 - 2w_Y^2) = (w_X - w_Z)^2 + 4w_Y + 1 > 0$ whenever $w_Y > -1/4$, which drives the Behrend height transfer to integer intervals $\{1,\dots,N\}$ yielding $C_{4c} \le \sqrt{8\log_2(1/\lambda)}$ identically to \cite[Sections~6--7]{gu2026}.
 \end{enumerate}
@@ -123,7 +123,7 @@ Let $A_{\mathrm{lo}} = gr - 1/3 - \kappa$ and $A_{\mathrm{hi}} = -g/2 - 1/3 + \k
   \[
     \frac{\rho_S + \frac{1}{2}|\alpha_1|\kappa + \frac{1}{2}(\gamma_0 - \gamma_1/2)\kappa + \frac{1}{2}\varepsilon_m\kappa}{2\lambda} \le \varepsilon_m;
   \]
-  \item \textbf{Local $\chi$-bound:} on $[A_{\chi,\mathrm{lo}}, A_{\chi,\mathrm{hi}}]$ covering all $A_h$ where $\chi(x,h) > 0$, $(W(s) + \kappa x_{\chi,\mathrm{hi}} S_{\chi,\max})/(2\lambda) \le c_\chi$.
+  \item \textbf{Local $\chi$-bound:} on $[A_{\chi,\mathrm{lo}}, A_{\chi,\mathrm{hi}}]$ covering all $A_h$ where $\chi(x,h) > 0$, we require \[ \frac{W(s) + \kappa x_{\chi,\mathrm{hi}} S_{\chi,\max}}{2\lambda} \le c_\chi. \]
 \end{enumerate}
 Then for all $Bx \le 1/2$ and $|h| \le \kappa$, $\mathcal{R}_B f(x, h) - \mathcal{R}_B f(x, 0) \ge \lambda (f_h(x) - W(x))$, and for all $bx \le 1/2$, $\mathcal{R}_b f(x, 0) \ge R_b^* W(x) := R_b W(x) + \Delta_b(x)$, where
 \[
@@ -137,12 +137,81 @@ $\chi_-(x) = 4{,}153/100{,}000 \ge \frac{c_\chi}{4(B-g)}$ ($x \le 0$), $\chi_+(x
 \end{proposition}
 
 \begin{proof}
-For $x \le r$ and any $h \in [-\kappa, \kappa]$, every $s$ between $A = gx - 1/3$ and $A + h$ satisfies $s \le A + \kappa$, so $b_1 > 0$ and hypothesis~(2) yield $W'(s) \le b_0 + b_1(A + \kappa) = 4\lambda(\gamma_0 + \gamma_1 x)$ for both $h > 0$ and $h < 0$, whence $\frac{1}{2\lambda}\int_A^{A+h}(W(s)-W(A))\,ds \le (\gamma_0 + \gamma_1 x)h^2$. On $[A, A+h]$, $f_{-\kappa x}(s) = W(s) + \kappa x S(s) - (\gamma_0 + \gamma_1 s)(\kappa x)^2 - \varepsilon_m \kappa^2 |xs|$ (as $\chi(s, -\kappa x) = 0$). Writing $S(s) = \alpha_0 + \alpha_1 A + \alpha_1(s - A) + (S(s) - \alpha_0 - \alpha_1 s)$ and integrating over $[A, A+h]$ gives error bounded by $\frac{1}{2\lambda}\kappa|xh|(\rho_S + \frac{1}{2}|\alpha_1|\kappa + \frac{1}{2}(\gamma_0 - \gamma_1/2)\kappa + \frac{1}{2}\varepsilon_m\kappa) \le \varepsilon_m \kappa |xh|$ by hypothesis~(3). Replacing $A + h$ by $A_h$ adds at most $c_\chi \chi(x, h)$ by hypothesis~(4). Substituting \eqref{eq:fh} into $\mathcal{R}_b f(x, 0)$ yields $\Delta_b(x)$ directly: for $x \le 0$ the high branch is empty ($E = D$), so only the low branch contributes to the $\chi$-triangle area $\frac{1}{2} c_\chi \frac{(\kappa x)^2}{2(B-g)} \le \chi_- \kappa^2 x^2$; for $x > 0$ both branches contribute at most $(\frac{1}{2} + \frac{4}{4}) c_\chi \frac{(\kappa x)^2}{2(B-g)} \le \chi_+ \kappa^2 x^2$. The mixed integral is bounded by $\varepsilon_m \kappa^2 |x| (\frac{1}{2}\int_{-1/2}^r |s|\,ds + \frac{1}{2}\int_{-1/3}^r |s|\,ds) = \varepsilon_m(\frac{13}{144} + \frac{r^2}{2})\kappa^2|x| \le m_{\mathrm{mix}}\kappa^2|x|$. Note that $x^2 \chi_{\pm}(x)$ is $C^1$ across $x = 0$, so $(R_B^* W)'$ has no jump at $x = 0$.
+For $x \le r$ and any $h \in [-\kappa, \kappa]$, every $s$ between $A = gx - 1/3$ and $A + h$ satisfies $s \le A + \kappa$, so $b_1 > 0$ and hypothesis~(2) yield $W'(s) \le b_0 + b_1(A + \kappa) = 4\lambda(\gamma_0 + \gamma_1 x)$ for both $h > 0$ and $h < 0$, whence $\frac{1}{2\lambda}\int_A^{A+h}(W(s)-W(A))\,ds \le (\gamma_0 + \gamma_1 x)h^2$. On $[A, A+h]$, $f_{-\kappa x}(s) = W(s) + \kappa x S(s) - (\gamma_0 + \gamma_1 s)(\kappa x)^2 - \varepsilon_m \kappa^2 |xs|$ (as $\chi(s, -\kappa x) = 0$). Writing $S(s) = \alpha_0 + \alpha_1 A + \alpha_1(s - A) + (S(s) - \alpha_0 - \alpha_1 s)$ and integrating over $[A, A+h]$ gives error bounded by $\frac{1}{2\lambda}\kappa|xh|(\rho_S + \frac{1}{2}|\alpha_1|\kappa + \frac{1}{2}(\gamma_0 - \gamma_1/2)\kappa + \frac{1}{2}\varepsilon_m\kappa) \le \varepsilon_m \kappa |xh|$ by hypothesis~(3). Replacing $A + h$ by $A_h$ adds at most $c_\chi \chi(x, h)$ by hypothesis~(4). Substituting \eqref{eq:fh} into $\mathcal{R}_b f(x, 0)$ yields $\Delta_b(x)$ directly: for $x \le 0$ the high branch is empty ($E = D$), so only the low branch contributes to the $\chi$-triangle area $\frac{1}{2} c_\chi \frac{(\kappa x)^2}{2(B-g)} \le \chi_- \kappa^2 x^2$; for $x > 0$ both branches contribute at most $(\frac{1}{2} + \frac{4}{4}) c_\chi \frac{(\kappa x)^2}{2(B-g)} \le \chi_+ \kappa^2 x^2$. The mixed integral is bounded by $\varepsilon_m \kappa^2 |x| (\frac{1}{2}\int_{-1/2}^r |s|\,ds + \frac{1}{2}\int_{-1/3}^r |s|\,ds) = \varepsilon_m(\frac{13}{144} + \frac{r^2}{2})\kappa^2|x| \le m_{\mathrm{mix}}\kappa^2|x|$. The factor $x^2\chi_\pm(x)$ is $C^1$ at zero. The separate mixed term has a corner there, which we account for below.
 \end{proof}
+
+\subsection*{One-sided derivatives and the chord estimate}
+Here we give the interpolation argument for the stated parameters. Write
+$P(s)=\int_0^s W(v)\,dv$ and use the capped primitive $F$ above, so
+$F'(s)=S(s)$ for $s<r$ and $F'(s)=0$ for $s>r$. For $-1/2\le x\le 1/(2B)$ put
+\begin{align*}
+ A&=\max(gx,Bx-1/2)-1/3, & U&=A+1+\min(0,(B-g)x),\\
+ D&=-2A, & E&=D-2\min(1/2,\max(0,(B-g)x)).
+\end{align*}
+The two branch integrals and their first-order correction are
+\[
+ R_B W=\frac{P(U)-P(A)}2+\frac{P(D)-P(E)}4,\qquad
+ J_B=F(U)-F(A)-F(r)+F(E).
+\]
+Write $G=R_B^*W$ and $[v]_a=v(a+)-v(a-)$. At zero, $U=D=E=2/3$,
+$[A']_0=[D']_0=0$, $[U']_0=g-B$ and $[E']_0=2(g-B)$.
+The two endpoint contributions to $[(R_BW)']_0$ therefore cancel.
+Continuity of $J_B$ gives the same derivative $J_B(0)$ from both sides
+for $xJ_B(x)$, and boundedness of $K_B^{\mathrm{aff}}$ gives derivative
+zero for $x^2K_B^{\mathrm{aff}}(x)$ there. Thus
+\[
+ [G']_0=-2\kappa^2 m_{\mathrm{mix}}<0.
+\]
+The ordinary nodes are $x_i=-1/2+i/n$ for $0\le i\le 45{,}278$.
+Both $0=x_{24{,}576}$ and $r=x_{42{,}692}$ are nodes, so no open cell
+crosses either change of endpoint formula.
+
+Inside cells the only possible derivative jumps come from $U=r$ at
+$x_-=(r-2/3)/B$ and $E=r$ at $x_+=(2/3-r)/(2B)$. The latter also
+changes the lower limit in $K_B^{\mathrm{aff}}$. With
+$\gamma(s)=\gamma_0+\gamma_1s$, differentiation gives
+\begin{align*}
+ [G']_{x_-}&=\kappa(2/3-r)S(r)/2<1/4000,\\
+ [G']_{x_+}&=-\kappa Bx_+ S(r)-2\kappa^2 Bx_+^2\gamma(r)<0 .
+\end{align*}
+Here $S(r)>0$ and $\gamma(r)>0$ follow from the parameters and $W\ge3/20$.
+
+For completeness, bound the ordinary second derivatives on each smooth
+piece. The slopes of $A,U$ have magnitude at most $B$ and those of $D,E$
+at most $2B$, so $|(R_BW)''|\le 3(1.08)B^2$. On $[-1/2,r]$ the displayed
+formulas for $S,\gamma$ give $|S|<1$, $|S'|<1/5$, $|\gamma|<1/2$ and
+$|\gamma'|<1/10$ wherever defined, using $|g|<0.17$, $\lambda>0.58$
+and $\mathrm{Lip}(W)\le1.08$. Thus, writing $K=K_B^{\mathrm{aff}}$,
+\[
+ |J_B'|\le4B,\quad |J_B''|\le6B^2/5,\qquad
+ |K|<1,\quad |K'|\le5B/4,\quad |K''|\le9B^2/20 .
+\]
+Indeed each integration length in $K$ is below one and the two moving
+limits have slopes bounded by $B$ and $2B$. Since $|x|\le1/2$ and $B<1.19$,
+\[
+ |\Delta_B''|\le
+ \frac{\kappa}{2}(8B+3B^2/5)+
+ \kappa^2(2+5B/2+9B^2/80)<0.18 .
+\]
+Consequently $G''\le4.75$ on smooth pieces. Knots of $W$ inside the
+primitives cause no derivative jump because $W$ and $S$ are continuous.
+
+On a cell $[u,v]$, subtract $4.75\,x^2/2$ and
+$\max(0,x-x_-)/4000$ from $G$. The result is concave there, since its
+derivative is nonincreasing on each smooth piece and has only nonpositive
+jumps in the interior. The two subtracted terms lie below their chords
+by at most $4.75(v-u)^2/8$ and $(v-u)/16000$, respectively. Since $W$
+is affine on each cell, the node inequalities $G(x_i)\ge\Lambda W(x_i)$
+give
+\[
+ G(x)\ge\Lambda W(x)-\frac{4.75}{8n^2}-\frac{1}{16000n}
+ \ge\lambda W(x),
+\]
+where the last step uses $W\ge3/20$ and the rational allowance below.
 
 \section{Machine-Checked Verification and Epistemic Boundaries}
 
-All finite rational checks are executed by the standalone standard-library script \texttt{verify.py} (zero floating-point arithmetic, 21.5\,s runtime) with $\Lambda = 580{,}518{,}355/10^9$ ($\Lambda - \lambda = 1.1 \times 10^{-8}$):
+All finite rational checks are executed by the standalone script \texttt{verify.py} (zero floating-point arithmetic, standard library only) with $\Lambda = 580{,}518{,}355/10^9$ ($\Lambda - \lambda = 1.1 \times 10^{-8}$):
 \begin{itemize}
   \item All $45{,}279$ ordinary grid nodes satisfy $R_B^* W(x_i) \ge \Lambda W(x_i)$, and the chord allowance $\frac{4.75}{8n^2} + \frac{1}{4000\cdot 4n} \approx 1.517 \times 10^{-9} \le \frac{3}{20}(\Lambda - \lambda) = 1.650 \times 10^{-9}$ extends this to all real $Bx \le 1/2$.
   \item Every grid cell intersecting $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ satisfies the affine slope bound $W'(s) \le \frac{13}{10} + \frac{43}{50} s$ (checked at left endpoints since $b_1 > 0$).
@@ -151,10 +220,10 @@ All finite rational checks are executed by the standalone standard-library scrip
   \item All $3/3$ adversarial negative controls (\texttt{--controls}: unreachable $\lambda + 10^{-7}$, witness node tamper $+10^{13}$, tightened slope $b_0 - 1/100$) are rejected cleanly.
 \end{itemize}
 
-In addition, the standalone zero-Mathlib Lean~4.35.0 library (\texttt{lean/}) proves all 7 Palomar contract theorems (\texttt{Solution.t1\_lemma1\_surplus} through \texttt{Solution.t7\_geometry\_and\_concavity}), using strictly constructive axioms \texttt{[propext, Quot.sound]} (zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, verified by both \texttt{lake build} and \texttt{leanchecker --fresh Solution}).
+The standalone Lean~4.35.0 library in \texttt{lean/} proves the seven Palomar contract theorems without Mathlib. These range from \texttt{Solution.t1\_lemma1\_surplus} to \texttt{Solution.t7\_geometry\_and\_concavity}. The reported axiom set is \texttt{[propext, Quot.sound]}. The checks comprise \texttt{lake build} and \texttt{leanchecker --fresh Solution}. The interpolation proof above is a written argument.
 
 \begin{remark}[Honest Verification Boundary]
-The Lean~4.35.0 kernel checks all algebraic carry-exclusion and height-gap identities (Lemmas~1--3), all 17 rational geometry/chord/concavity inequalities, and the exact 10-term Taylor logarithm conversion certifying $C_{4c} < 2.505332615$ and $C_{\mathrm{nat}} < 2.085826309$. The $45{,}279$-node exact rational witness iteration, continuum breakpoint checks, and $21$-knot mark integrals are verified in zero-float Python \texttt{Fraction} arithmetic (\texttt{verify.py}). Full formalization of the torus Haar-measure integral transfer and the $49{,}152$-node rational witness inside Lean remains future work, and Erd\H{o}s Problem~\#142 remains open.
+The Lean~4.35.0 kernel checks all algebraic carry-exclusion and height-gap identities (Lemmas~1--3), all 17 rational geometry/chord/concavity inequalities, and the exact 10-term Taylor logarithm conversion certifying $C_{4c} < 2.505332615$ and $C_{\mathrm{nat}} < 2.085826309$. The $45{,}279$-node exact rational witness iteration, continuum breakpoint checks, and $21$-knot mark integrals are verified in zero-float Python \texttt{Fraction} arithmetic (\texttt{verify.py}). Full formalization of the torus Haar-measure integral transfer and the $45{,}279$-node ordinary rational witness inside Lean remains future work, and Erd\H{o}s Problem~\#142 remains open.
 \end{remark}
 
 \begin{thebibliography}{9}
@@ -164,7 +233,7 @@ The Lean~4.35.0 kernel checks all algebraic carry-exclusion and height-gap ident
 \bibitem{lewis2026} Z.~J.~Lewis, \emph{Signed-displacement torus tower for Behrend's constant}, \texttt{teorth/optimizationproblems} (2026).
 \bibitem{donahue2026multitier} A.~S.~Donahue, \emph{Multi-tier signed-displacement torus towers for $r_3(N)$}, Zenodo DOI \texttt{10.5281/zenodo.25226958} (2026).
 \bibitem{gu2026} A.~Gu, \emph{Three-term progression-free sets keeping the state of the previous row}, \texttt{teorth/optimizationproblems} PR~\#840 (merged December 15, 2026).
-\bibitem{tao4c} T.~Tao et al., \emph{Optimization Problems: Entry 4c (Behrend constant)}, \url{https://teorth.github.io/optimizationproblems/constants/4c.html}.
+\bibitem{tao4c} T.~Tao et al., \href{https://teorth.github.io/optimizationproblems/constants/4c.html}{\emph{Optimization Problems: Entry 4c (Behrend constant)}}.
 \end{thebibliography}
 
 \end{document}

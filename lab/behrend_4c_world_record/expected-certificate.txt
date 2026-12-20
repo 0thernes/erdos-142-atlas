@@ -1,0 +1,16 @@
+PASS — exact rational certificate
+  n = 49152, j0 = 18116, j1 = 20702, pieces = 20, step = 22, kappa = 67/10000
+  lambda = 72564793/125000000, ordinary nodes = 45279, mark knots = 21
+  floor(10^12 G_hat(T)) = 580518346587
+  continuum S-proxy breakpoints checked = 1340
+  ceil(10^10 res_S_exact) = 347481
+  ceil(10^10 eps_needed) = 18305135, eps_m = 1/500
+  chi node indices = [4751, 5493], c_chi - chi_bound = 46233620855973743299084756815084017532283813/20403609505631381732209518428189569843200000000
+  C_4c < 501066523/200000000  (floor(10^9 C_4c_ub) = 2505332614)
+  C_nat < 2085826309/1000000000  (floor(10^9 C_nat_ub) = 2085826220)
+
+=== RUNNING 3 ADVERSARIAL NEGATIVE CONTROLS ===
+  [CONTROL 1 REJECTED OK] increased lambda (+1e-7): marks G_hat(t_j) >= lam*H(t_j) failed
+  [CONTROL 2 REJECTED OK] witness node tamper: fixedpoint R_B^* W >= aux*W failed
+  [CONTROL 3 REJECTED OK] invalid affine slope b0 - 0.01: affine slope failed at cell 5579
+ALL 3/3 NEGATIVE CONTROLS REJECTED AS REQUIRED.

@@ -315,12 +315,14 @@ Take $s$ nearest to $\sqrt{2\log_2 N/(d\log_2(1/v_d))}$. The binary logarithm of
 Choose $d$ sufficiently large before sending $N$ to infinity. The stated decimal follows from the rational log comparison in \cite{v3}, using $24$ terms in $2\operatorname{arctanh}((x-1)/(x+1))$ with the tail bounded by a geometric series.
 \end{proof}
 
-\paragraph{Proof boundary.}
+\paragraph{Lean verification and proof boundary.}
+In \texttt{SignedHeight.integer\_transfer}, $K$ and $\lambda$ are fixed and positive. For every positive dimension $n$, the formal hypothesis requires an integer $c>0$ and data of type \texttt{RowData} with volume at least $K\lambda^n$. Both $c$ and the data may depend on $n$. The compactness, energy and modular triple conditions are fields of those data. In this manuscript $K=.01$. The numerical witness alone does not instantiate that hypothesis.
+
 The files \texttt{SignedHeight.lean} and \texttt{Transfer.lean} prove the compact ordered-energy construction and the integer implication from the stated row data using the integer part of \cite{bridge}. The particular row data and lower volume for this witness are supplied by the analytic and computer-assisted argument above. This is an unrefereed verification draft. No assertion of optimality, priority or complete Lean formalization follows from the compilation.
 
 \begin{thebibliography}{9}
 \bibitem{v3} A.\,S. Donahue, \emph{Signed-memory witness for entry 4c}, version 3, including cutoff and negative-child corrections.
 \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/785182aff1b6a3ab93450a113e1a50b3d26dbe70}{Repository at 785182af}. See \texttt{paper/main.tex}, \texttt{erratum}, \texttt{proxy} and the independent rational verifier.
-\bibitem{bridge} A.\,S. Donahue, \emph{Row-memory Behrend tower}, earlier parameters. \href{https://github.com/0thernes/erdos-142-atlas/tree/main/lab/omni_end_to_end_row_memory_behrend_2505332611}{Atlas sources}. We adapt the shifted coordinates and forbidden triple-sum argument and use the generic integer theorem of \texttt{RowMemoryBehrend/LatticeBridge.lean}, through line 527. See the replay script for source hashes.
+\bibitem{bridge} A.\,S. Donahue, \emph{Row-memory Behrend tower}, earlier parameters. \href{https://github.com/0thernes/erdos-142-atlas/tree/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/omni_end_to_end_row_memory_behrend_2505332611}{Atlas sources at 9351da89}. We adapt the shifted coordinates and forbidden triple-sum argument and use the generic integer theorem of \texttt{RowMemoryBehrend/LatticeBridge.lean}, through line 527. See the original compile transcript and study manifest for source hashes.
 \end{thebibliography}
 \end{document}

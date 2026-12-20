@@ -1,6 +1,6 @@
 # Five research questions on progression-free intervals
 
-**Study edition 1.0.0 · 17 December 2026 · Alexander Stephen Donahue**
+**Study edition 1.1.0 · 20 December 2026 · Alexander Stephen Donahue**
 Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 
 [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for the largest size $r_k(N)$ of a subset of an interval of length $N$ without a nonconstant $k$-term arithmetic progression. The full question remains open. The papers below separate new formal results from analytic arguments still under review. They are AI-assisted, unrefereed manuscripts. This edition makes no priority claim.
@@ -36,6 +36,8 @@ In terms of $\log(N/r_3(N))$, even taking both drafts at face value would only b
 **A sharper limit on this method.** For this fixed-rank pair of experiments, testing just the high gain at zero and the low gain at $B=3A/2$, $g=0$ gives $A>2000000/1168141$. The [formal obstruction](matching/Ceiling.lean) bounds $1/(2+A)$ strictly below $1168141/4336282$, about $0.269387692$. This leaves less than $0.000052$ of possible improvement above the conditional threshold within those hypotheses. The paper shows how the two tests imply the normalized hypotheses. The ceiling concerns the method alone.
 
 ## How to audit the package
+
+Read [the verification protocol](VERIFICATION.md) before replaying a result. It distinguishes checks on recorded evidence from recompilation in empty directories. The evidence in the December 17 transcripts belongs to the original proof sources. The verification update retains those sources and records the new checks separately.
 
 Use the four study guides linked above. The digits proof needs only Lean 4.35.0 and Python. The other studies use the pinned Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The transfer checks additionally need the pinned version 3 verifier and witness. Each paper includes its TeX source. Keep the digit certificate tables with their manuscript. [Digit replay](digits/proof-receipt.txt) and [concentration replay](concentration/proof-receipt.txt) include the retained build hashes and completed per-module kernel checks. The receipts concern the listed sources. A new replay from a clean directory is the independent check.
 

@@ -1,3 +1,5 @@
+Historical run before the 20 December correction. See README.md for the current replay.
+
 # Verification Receipt — Behrend Constant 4c World Record (C_4c < 2.505332615)
 Date: 2026-12-15 UTC
 Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)

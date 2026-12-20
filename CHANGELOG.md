@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Five research questions 1.1.0 · 20 December 2026.** The [verification guide](lab/five_fronts/VERIFICATION.md) covers clean builds of all 31 Lean modules and distinguishes recorded evidence from fresh kernel checks. The updated transfer paper specifies the compact row data required in every positive dimension. The formal statements and proofs are unchanged.
+
 - **20 December 2026 · proof-checked.** Linked the Dossier [square packing and conditional one-chain criterion](https://github.com/0thernes/erdos-142-frontier-dossier/tree/98b2abf9fe8f4608e1fd79570b5126626229a6c2/lab/orbit_transfer) and [uniform sliding estimate](https://github.com/0thernes/erdos-142-frontier-dossier/tree/98b2abf9fe8f4608e1fd79570b5126626229a6c2/lab/square_increment) to the exact proof revision. The proposed Fourier extension remains outside Lean coverage.
 **Three verification studies · 20 December 2026.** The [mixed threshold proof](lab/prime_thresholds/allprime/README.md) covers every prime from five using native evaluation in four cases. The [cap-set calculation](lab/capset_packing/README.md) checks a matrix root to 15 decimal places and identifies two packing hypotheses. The [three-term review](lab/upper_comparison/README.md) compares four drafts and gives a failing test for the proposed 0.27 parameters. These results leave the integer asymptotic open.
 
