@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 25
     defaults:
       run:
+        shell: bash
         working-directory: lab/h5_five
     steps:
       - uses: actions/checkout@v4
@@ -48,9 +49,11 @@ jobs:
           cadical --version
           g++ -std=c++17 -O2 -Wall -Wextra -Werror lrat_check.cpp -o "$RUNNER_TEMP/check"
           python3 -O -B check_lrat_controls.py "$RUNNER_TEMP/check" -v
-          python3 -O -B lrat_certify_70.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/sample.tsv" 1 --sample | tee "$RUNNER_TEMP/fresh.log"
+          python3 -O -B lrat_certify_70.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/sample.tsv" 1 --sample > "$RUNNER_TEMP/fresh.log"
+          cat "$RUNNER_TEMP/fresh.log"
           grep -Fx 'scope=sample records=5 fresh_proofs=5 prior_records_without_replay=0' "$RUNNER_TEMP/fresh.log"
       - name: Ensure saved rows receive no fresh proof credit
         run: |
-          python3 -O -B lrat_certify_70.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/sample.tsv" 1 --sample | tee "$RUNNER_TEMP/resume.log"
+          python3 -O -B lrat_certify_70.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/sample.tsv" 1 --sample > "$RUNNER_TEMP/resume.log"
+          cat "$RUNNER_TEMP/resume.log"
           grep -Fx 'scope=sample records=5 fresh_proofs=0 prior_records_without_replay=5' "$RUNNER_TEMP/resume.log"
