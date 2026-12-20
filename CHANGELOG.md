@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Fourier study 1.0.0 · gap · 20 December 2026.** The [comparison](https://github.com/0thernes/erdos-142-frontier-dossier/blob/42830d73ff6a233e67ae48fe2eaec8ca1171cc3e/lab/fourier_direct/Comparison/MaskComparison.lean) is proof-checked. The [same-interval proof](https://github.com/0thernes/erdos-142-frontier-dossier/blob/42830d73ff6a233e67ae48fe2eaec8ca1171cc3e/lab/fourier_direct/README.md) improves the denominator from 9 to 4 for the relaxation. The full construction of the rejection expansion remains paper-only. Added the truncated Boolean transfer and finite Bernoulli calculations.
+
 - **SP-46 · 20 December 2026 · proof-checked.** [Strict quarter study](lab/strict_quarter/README.md) gives a uniform positive improvement at every prefix. The [finite competitor formulation](lab/strict_quarter/Audit.lean) makes the quantifiers explicit. Clean Lean 4.35.0 replay covers 15 modules and 24 dependency reports. The earlier larger conditional constant and the separate density estimate retain their original scope.
 
 - **Five research questions · study 1.0.0 · 17 December 2026 · gap.** [Four papers and replay files](lab/five_fronts/README.md) give proof-checked single-count density 38/63, sharp two-interval allowance 1, and the concentration refinement for five terms. Lean also checks the compact-row implication and a two-point obstruction to tuning the fixed-rank upper-bound experiment. The witness-to-row construction is paper-only and the three-term exponent improvement is conditional.

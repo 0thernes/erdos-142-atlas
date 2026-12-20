@@ -248,6 +248,12 @@ def main(check=False):
     w("")
     reg = "\n".join(L)
 
+    def errata_note(row_id, rendered):
+        """Typeset prose after truncation. Keep literal quotations such as GR196 intact."""
+        if row_id in {"E07", "E16", "E21", "GR119", "GR181"}:
+            return rendered.replace(" -> ", " → ").replace(" <= ", " ≤ ").replace(" >= ", " ≥ ")
+        return rendered
+
     E = []
     e = E.append
     e("# Errata")
@@ -259,7 +265,7 @@ def main(check=False):
     e("| ID | Recorded in | Status | Owner | Note |")
     e("|---|---|---|---|---|")
     for r in errata:
-        e(f"| {r['id']} | v{r['recorded']} | {r['status']} | {cell(r['owner'])} | {cell(r['note'])} |")
+        e(f"| {r['id']} | v{r['recorded']} | {r['status']} | {cell(r['owner'])} | {errata_note(r['id'], cell(r['note']))} |")
     e("")
     e("## Register rows that correct another row")
     e("")
@@ -267,7 +273,7 @@ def main(check=False):
     e("|---|---|---|---|")
     for r in findings:
         if "Corrects:" in r["finding"] or "Corrects:" in r["next"]:
-            e(f"| {r['id']} | {r['status']} | {r['label']} | {cell(r['finding'], 300)} |")
+            e(f"| {r['id']} | {r['status']} | {r['label']} | {errata_note(r['id'], cell(r['finding'], 300))} |")
     e("")
     e("## Paper errata")
     e("")
