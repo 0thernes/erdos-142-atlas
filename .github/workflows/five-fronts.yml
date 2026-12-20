@@ -1,0 +1,91 @@
+name: Five studies
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['five-fronts-v*']
+    paths:
+      - 'lab/five_fronts/**'
+      - '.github/workflows/five-fronts.yml'
+  pull_request:
+    paths:
+      - 'lab/five_fronts/**'
+      - '.github/workflows/five-fronts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Inventory, evidence and negative controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compare pinned artifacts and run exact inputs
+        working-directory: lab/five_fronts
+        run: |
+          set -euo pipefail
+          sha256sum --check --strict CHECKSUMS.sha256
+          git init -q "$RUNNER_TEMP/v3"
+          git -C "$RUNNER_TEMP/v3" fetch --no-tags --depth=1 https://github.com/0thernes/erdos-142-behrend-4c-record-v3.git 785182aff1b6a3ab93450a113e1a50b3d26dbe70
+          git -C "$RUNNER_TEMP/v3" checkout -q --detach FETCH_HEAD
+          python3 -I -B -u verify.py --v3 "$RUNNER_TEMP/v3"
+      - name: Compile all four papers from source
+        working-directory: lab/five_fronts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra
+          for target in digits/paper concentration/paper transfer/paper matching/Projection; do
+            dir=${target%/*}
+            name=${target#*/}
+            dest="$RUNNER_TEMP/papers/$dir"
+            mkdir -p "$dest"
+            cp "$dir"/*.tex "$dest/"
+            (
+              cd "$dest"
+              for pass in 1 2 3; do
+                pdflatex -halt-on-error -interaction=nonstopmode -no-shell-escape "$name.tex" > build.log || { tail -n 60 build.log; exit 1; }
+              done
+              test -s "$name.pdf"
+              if grep -Ei 'undefined (references|citations)|LaTeX Warning: (Reference|Citation).*undefined|Missing character:' "$name.log"; then exit 1; fi
+            )
+          done
+  lean:
+    name: Lean 4.35.0 and kernel replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install the pinned compiler
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y elan
+          elan toolchain install leanprover/lean4:v4.35.0
+          elan run leanprover/lean4:v4.35.0 lean --version
+      - name: Replay all ten standard library modules
+        working-directory: lab/five_fronts
+        run: python3 -I -B -u replay.py digits
+      - name: Prepare the recorded Mathlib dependencies
+        run: |
+          set -euo pipefail
+          export MATHLIB_DIR="$RUNNER_TEMP/mathlib"
+          git init -q "$MATHLIB_DIR"
+          git -C "$MATHLIB_DIR" fetch --no-tags --depth=1 https://github.com/leanprover-community/mathlib4.git 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cd "$MATHLIB_DIR"
+          git checkout -q --detach FETCH_HEAD
+          lake +leanprover/lean4:v4.35.0 exe cache get
+      - name: Replay concentration, integer implication and scalar estimates
+        working-directory: lab/five_fronts
+        run: |
+          set -euo pipefail
+          export MATHLIB_DIR="$RUNNER_TEMP/mathlib"
+          for project in concentration transfer matching; do
+            python3 -I -B -u replay.py "$project"
+          done

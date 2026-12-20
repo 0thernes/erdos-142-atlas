@@ -22,7 +22,7 @@ Set MATHLIB_DIR to the built Mathlib checkout at 56a005855ea17e0b0958f73ec801ae1
 .\check.ps1
 ```
 
-The script checks and loads the supplied Mathlib tree, invokes Lean 4.35.0 on [Scalar.lean](Scalar.lean), then runs [verify.py](verify.py) using Python 3.9 or later and the standard library. The independent rational check alone is `python -I -B verify.py`. Compare [replay.log](replay.log).
+The script calls the same portable replay as python -I -B replay.py. It checks the supplied Mathlib revision, compiles [Scalar.lean](Scalar.lean) and [Ceiling.lean](Ceiling.lean), replays both modules in the kernel and runs [verify.py](verify.py) with Python 3.9 or later. The independent rational check alone is `python -I -B verify.py`. Compare [replay.log](replay.log).
 
 Lean proves the parameter comparisons in `params`, the kernel and band interpolation arithmetic, balance of the cutoffs, and the uniform low and high margin over their real domains. All six theorem reports list only propext, Classical.choice and Quot.sound. The Python check covers eight vertices, two unbounded directions, the packing and interval parameter inequalities and negative controls. The analytic arguments and progression bound are outside the formal verification.
 

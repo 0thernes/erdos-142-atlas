@@ -6,7 +6,9 @@ from subprocess import check_output
 import sys
 if not __debug__:
     raise RuntimeError('Run without -O')
-v3=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[3]/'01_Canonical_Repos/Research/erdos-142-behrend-4c-record-v3'
+if len(sys.argv)!=2:
+    raise SystemExit('Supply the path to the v3 Git checkout')
+v3=Path(sys.argv[1]).resolve(strict=True)
 ref='785182aff1b6a3ab93450a113e1a50b3d26dbe70'
 for name,expected in [('verify_independent.py','7f2ceae2b3fe335f034361a865f475d68fb5f307'),('witness_n73728.json','d8d1a510a74b363bc5ca416d94ccbca41d2309ef')]:
     git=['git','-C',str(v3)]

@@ -2,14 +2,19 @@
 from itertools import product
 from fractions import Fraction
 from collections import Counter
+if not __debug__:
+    raise RuntimeError('Run without -O')
+
 def classify(bands,period):
     assert all(0<=a<b<=period and (2*b<=period or 2*a>=period) for a,b in bands)
     table=Counter()
     failures=[]
+    scanned=0
     # Work in original units. Even steps larger than a half-turn are covered.
     for r in product(range(len(bands)),repeat=5):
         p=[int(2*bands[j][0]>=period) for j in r]
         for carries in product(range(2),repeat=4):
+            scanned+=1
             k=[0]
             for c in carries:k.append(k[-1]+c)
             l=[bands[j][0]+period*t for j,t in zip(r,k)]
@@ -25,11 +30,13 @@ def classify(bands,period):
             cost=p[0]+p[4]-2*p[2]
             table[cost,lift]+=1
             if cost<0 or cost==0 and not lift:failures.append((r,A,B,cost))
-    return table,failures
+    return table,failures,scanned
 if __name__=='__main__':
-    table,bad=classify([(0,30),(32,36),(57,61)],63)
+    table,bad,scanned=classify([(0,30),(32,36),(57,61)],63)
     assert not bad,bad
-    print('38/63',sorted(table.items()),'PASS 3888 band-and-wrap assignments')
+    assert scanned==3888 and table==Counter({(0,True):10,(1,False):12,(2,False):2})
+    print('38/63',sorted(table.items()),'PASS',scanned,'band-and-wrap assignments')
     # one high-bit weight is weaker than both of the older histogram constraints
-    table,bad=classify([(18,39),(40,42),(54,82)],84)
+    table,bad,scanned=classify([(18,39),(40,42),(54,82)],84)
+    assert scanned==3888 and bad and any(case[-1]<0 for case in bad)
     print('17/28 single-weight comparison',sorted(table.items()),bad[:2])
