@@ -1,0 +1,40 @@
+name: Three questions on progression-free sets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/three_questions/**'
+      - 'scripts/check_three_questions.py'
+      - '.github/workflows/three-questions.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Study files, archived shards, finite checks and Lean imports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify original receipts and replay the current study
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/study.zip" https://github.com/0thernes/erdos-142-atlas/releases/download/three-questions-v1.0.0/ThreeQuestions-1.0.0.zip
+          python -I -B scripts/check_three_questions.py --lean --archive "$RUNNER_TEMP/study.zip"

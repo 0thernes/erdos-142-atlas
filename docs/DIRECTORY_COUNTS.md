@@ -17,12 +17,12 @@ the diagram shows the structure and this table shows the size.
 | neon4-dossier | 269 |
 | docs | 127 |
 | (root files) | 80 |
-| scripts | 79 |
+| scripts | 80 |
 | seats | 61 |
 | mcode-lab | 48 |
 | opus-dossier | 35 |
 | tsotchke | 33 |
-| .github | 25 |
+| .github | 26 |
 | site | 21 |
 | white-paper | 19 |
 | repo-checklist | 11 |
@@ -36,4 +36,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **6320** |
+| **total** | **6322** |

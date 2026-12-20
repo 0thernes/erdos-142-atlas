@@ -39,6 +39,27 @@ $$
 
 for a fixed $\delta>0$ depending on $k,D,C,c$. The [paper](E1/PrimeBudget.pdf) gives explicit constants and a consequence at one shorter length for sufficiently large fixed $c$. The key restriction is that the sum of the logarithms of the distinct primes dividing any progression step is at most $\ln n$. The proof does not establish the required regularity of $r_k$ on those lengths. The target for unrestricted counts $I_k(n)$ remains $\log_2 I_k(n)=(1+o(1))r_k(n)$ for all lengths.
 
+## Later evidence for question 18
+
+**Computer-assisted.** The [endpoint study](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bf25d5e9db0012b72dc66ac0d3280ca39b691421/lab/ternary365) excludes up to fifteen omissions from the 64-point ternary seed on 365 sites. This is a separate search from the full-row test below.
+
+**Derived.** A hypothetical 65-set retains at most 48 seed points and introduces at least 17 new points. The seed uses only residues 0 and 1 in zero-based coordinates. If residue 2 contains $t$ points, all $t$ are new, so residues 0 and 1 together contribute at least $\max(0,17-t)$ new points. The bound constrains the search even when neither long row is full. It leaves the existence question open.
+
+[212 and 365 search](https://github.com/0thernes/erdos-142-atlas/issues/17) · [D2 limit question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/14) · [E1 counting question](https://github.com/0thernes/erdos-142-atlas/issues/18)
+
+## Replay from the Atlas checkout
+
+The [1.0.0 release](https://github.com/0thernes/erdos-142-atlas/releases/tag/three-questions-v1.0.0) preserves the original notes and search receipts. The [current verification script](../../scripts/check_three_questions.py) is maintained separately. From the repository root use Python 3.12 or later and a clean study directory. Keep the downloaded ZIP outside that directory.
+
+```sh
+python -I -B scripts/check_three_questions.py
+python -I -B scripts/check_three_questions.py --lean --papers --archive ThreeQuestions-1.0.0.zip
+```
+
+The first command checks file coverage and hashes, both 212 witnesses, the candidate list, the structure of the 365 logs and the D2 enumeration. Six negative controls exercise rejection of corrupt evidence. The second command also checks the original ZIP digest, recomputes the 212 summary from all 34 shards, runs Lean 4.35.0 and leanchecker on seven modules, checks dependencies for 16 named declarations after a fresh import, and typesets all four papers with Tectonic. Each option is independent. Elan supplies the pinned toolchain.
+
+The [workflow](../../.github/workflows/three-questions.yml) runs the archive and Lean checks. Typesetting verifies that the sources build. It does not compare PDF bytes. For a new exhaustive search follow the C++ instructions for [212](Sites212/README.md) and [365](Sites365/README.md). Rechecking the stored logs alone cannot certify that the searches exhausted the domain.
+
 ## Verification guide
 
 | Paper | Lean 4.35.0 checks | Additional evidence |
