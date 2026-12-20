@@ -1,5 +1,9 @@
 # Prime-length progressions and exact mixed thresholds
 
+## All primes from five · computer-assisted
+
+The [combined argument](allprime/README.md) proves the first impossible length $p(p-1)+3$ for a progression-free color and $p+1$ singleton colors. Its four native calculations cover 13, 17, 19 and 23. A separate [kernel proof for 13](https://github.com/0thernes/erdos-142-frontier-dossier/tree/82b67606efc5227a2dd0c9c1ce645b47776ecdba/lab/prime_thresholds/kernel13) reduces the kernel-only gap to 17, 19 and 23. The [issue](https://github.com/0thernes/erdos-142-frontier-dossier/issues/7) tracks these stronger requirements. See the original component reports below for their narrower scope.
+
 ## A checked threshold at 11
 
 [Paper](kernel11/Threshold11.pdf) · [TeX](kernel11/Threshold11.tex) · [Lean](kernel11/Final11.lean) · [Reproduction](kernel11/README.md)
@@ -12,7 +16,7 @@ At 112 sites, twelve points suffice to hit every 11-term arithmetic progression.
 
 A separate exact-cardinality SAT encoding recovers 26,627 distinct site sets across the 21 instances. The 38 exceptions occur at $(p,s)=(5,1),(5,2),(7,2)$ with multiplicities 3, 27 and 8. A direct search checks the complete small lists at 5 and 7. Lean verifies the exhibited exceptions. Exhaustiveness over all 21 rows is a computational result.
 
-The separate [MRST project at bc1decf](https://github.com/0thernes/erdos142-mrst-all-prime/blob/bc1decf57c303804575d6f3299f13d32f3135555/Solution.lean) supplies the connected Lean threshold argument for primes at least 29 and the cases 5 and 7. The [separate kernel proof at 11](kernel11/README.md) now covers the first intermediate prime. Upper exclusions at 13, 17, 19 and 23 remain on [Dossier issue 7](https://github.com/0thernes/erdos-142-frontier-dossier/issues/7). The 11-module report below describes the original component files. This addendum has its own replay. The fixed-length asymptotic in Erdős problem 142 remains open.
+The separate [MRST project at bc1decf](https://github.com/0thernes/erdos142-mrst-all-prime/blob/bc1decf57c303804575d6f3299f13d32f3135555/Solution.lean) supplies the connected Lean threshold argument for primes at least 29 and the cases 5 and 7. The [separate kernel proof at 11](kernel11/README.md) now covers the first intermediate prime. [Dossier issue 7](https://github.com/0thernes/erdos-142-frontier-dossier/issues/7) tracks the remaining kernel-only proofs at 17, 19 and 23. The 11-module report below describes the original component files. This addendum has its own replay. The fixed-length asymptotic in Erdős problem 142 remains open.
 
 
 **Alexander Stephen Donahue** · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)

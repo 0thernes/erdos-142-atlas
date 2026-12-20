@@ -20,6 +20,108 @@ from verify_academic_pack import (
 )
 
 
+class FormalizationMetadataTests(unittest.TestCase):
+    """Compare the public trust disclosure to sources independently of the paper date."""
+
+    def setUp(self):
+        import yaml
+
+        self.root = Path(__file__).resolve().parents[1]
+        self.record = yaml.safe_load(self.text("formalization.yaml"))
+
+    def text(self, name):
+        return (self.root / name).read_text(encoding="utf-8")
+
+    def local_file(self, name):
+        path = self.root / name
+        self.assertTrue(path.resolve().is_relative_to(self.root) and path.is_file(), name)
+
+    def check_record(self, record):
+        import re
+        import tomllib
+        from lean_source import keyword_view, mask_noncode
+
+        self.assertEqual(record["version"], self.text("VERSION").strip())
+        projects = {p["path"]: p for p in record["lean_projects"]}
+        self.assertEqual(len(projects), len(record["lean_projects"]))
+        main = projects["lean/"]
+        lake = tomllib.loads(self.text("lean/lakefile.toml"))
+        self.assertEqual(main["default_targets"], len(lake["defaultTargets"]))
+        self.assertEqual(main["lean_lib_targets"], len(lake["lean_lib"]))
+        for path, project in projects.items():
+            self.assertEqual(project["toolchain"], self.text(path + "lean-toolchain").strip(), path)
+            for key in ("challenge_file", "solution_file", "comparator_config", "statement_fidelity_file"):
+                if key in project:
+                    self.local_file(project[key])
+            for key in ("axiom_audit_files", "negative_tamper_files"):
+                for name in project.get(key, []):
+                    self.local_file(name)
+        for name in record["standalone_controls"]:
+            self.local_file(name)
+        audits = sorted(p.relative_to(self.root).as_posix()
+                        for p in (self.root / "lean").glob("Verify*Axioms.lean"))
+        self.assertTrue(audits)
+        self.assertEqual(sorted(main["axiom_audit_files"]), audits)
+        directives = sum(len(re.findall(r"^\s*#print\s+axioms\b",
+                                        keyword_view(mask_noncode(self.text(name))), flags=re.M))
+                         for name in audits)
+        metrics = record["corpus_metrics"]
+        self.assertEqual(metrics["root_print_axioms_directives"], directives)
+        for key in ("index", "sources", "allowlist", "fence_audit_script",
+                    "statement_fidelity_table", "algorithms_reference", "coverage_table"):
+            self.local_file(metrics[key])
+        examples = record["evidence_examples"]
+        self.assertEqual([row["status"] for row in examples], ["proof-checked", "computer-assisted"])
+        for row in examples:
+            for key in ("source", "latex", "pdf"):
+                self.local_file(row[key])
+            self.assertIn(r"\begin{document}", self.text(row["latex"]))
+            with (self.root / row["pdf"]).open("rb") as paper:
+                self.assertEqual(paper.read(5), b"%PDF-")
+        self.local_file(examples[1]["instructions"])
+        strict = examples[0]
+        self.local_file(strict["competitor_statement"])
+        self.local_file(strict["replay"])
+        receipt = self.text(strict["receipt"])
+        for theorem in (strict["theorem"], "all_finite_competitors"):
+            self.assertIn(f"'{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]", receipt)
+        # The receipt pins source bytes. It cannot replace a clean Lean replay.
+        rows = re.findall(r"^(\w+\.lean) ([0-9a-f]{64})$", receipt, re.M)
+        folder = (self.root / strict["source"]).parent
+        self.assertTrue(rows)
+        self.assertEqual(sorted(name for name, digest in rows), sorted(p.name for p in folder.glob("*.lean")))
+        for name, digest in rows:
+            raw = (folder / name).read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest, name)
+
+    def test_manifest_matches_sources(self):
+        self.check_record(self.record)
+
+    def test_stale_manifest_fails(self):
+        from copy import deepcopy
+
+        for field in ("version", "lean_lib_targets", "control", "audit", "directives", "paper", "theorem"):
+            with self.subTest(field=field):
+                data = deepcopy(self.record)
+                main = next(p for p in data["lean_projects"] if p["path"] == "lean/")
+                if field == "version":
+                    data["version"] = "0.0.0"
+                elif field == "lean_lib_targets":
+                    main["lean_lib_targets"] -= 1
+                elif field == "control":
+                    data["standalone_controls"][0] = "missing/Tamper.lean"
+                elif field == "audit":
+                    main["axiom_audit_files"].pop()
+                elif field == "directives":
+                    data["corpus_metrics"]["root_print_axioms_directives"] -= 1
+                elif field == "paper":
+                    data["evidence_examples"][1]["pdf"] = "VERSION"
+                else:
+                    data["evidence_examples"][0]["theorem"] = "Missing.target"
+                with self.assertRaises(AssertionError):
+                    self.check_record(data)
+
+
 class CutoffComparisonTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(__file__).resolve().parents[1]

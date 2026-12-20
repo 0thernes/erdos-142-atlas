@@ -1,11 +1,13 @@
-# Machine-Checked End-to-End Lu Cap-Set Transfer (`capset_lu_transfer`)
+# Synchronized cap sets and the conditional Perron transfer
+
+**Scope of the proof.** The theorem `perron_to_cap3_exponential_growth` requires two sequences, cap bounds and a step inequality for every index. The numerical dominance check orders rational rates. It does not construct the sequences for a particular walk matrix. See the [packing hypotheses and exact grid calculation](../capset_packing/README.md) for the remaining comparison.
 
 **Author:** Alexander Stephen Donahue (`0009-0006-8168-9648`, Independent Researcher, Spokane, Washington, USA)
 **Status:** Machine-checked in standalone zero-Mathlib Lean 4.36.0 (`-DwarningAsError=true`, zero `sorry`, zero `native_decide`, strictly standard axioms) + independent Python verification + Tectonic AMS-LaTeX preprint.
 
 ## Overview
 
-This package closes the external recursive cap-set transfer gap (`F-HOL-03`) by formalizing the complete structural bridge from synchronized zero-block skeletons, 3-colored sum-free matchings, and 2×2 Perron–Collatz–Wielandt transfer matrices directly into genuine ternary cap sets `IsCapSet n S` (`S ⊆ F_3^n`) and the extremal function `cap3 n`:
+This package formalizes structural implications from synchronized zero-block skeletons, 3-colored sum-free matchings, and 2×2 Perron–Collatz–Wielandt transfer matrices directly into genuine ternary cap sets `IsCapSet n S` (`S ⊆ F_3^n`) and the extremal function `cap3 n`:
 
 1. **Synchronized Zero-Block Filling (`sync_block_filling_capset`, `cap3_sync_block_filling`):**
    Proves that any zero-sum triple in $(\mathbb{F}_3^d)^L$ induces zero-block masks satisfying `NoDoubleOne` (matching `lab/capset_world_record/Sync27.lean`'s bitmask condition `conflicts t = 0`), lifting any synchronized skeleton $W \subseteq \{0,1\}^L$ and nonzero cap sets $C_j \subseteq \mathbb{F}_3^d \setminus \{\mathbf{0}\}$ into an unconditional cap set in $\mathbb{F}_3^{Ld}$ with
@@ -15,7 +17,7 @@ This package closes the external recursive cap-set transfer gap (`F-HOL-03`) by 
 3. **3-Colored Tensor Composition & Zero-Loss Nonzero Extraction (`tricolored_tensor_product`, `capset_remove_zero`):**
    Proves multiplicative composition $|T_1 \otimes T_2| = |T_1|\cdot|T_2|$ of 3-colored sum-free matchings and zero-dimension-loss extraction of nonzero cap sets in $\mathbb{F}_3^d \setminus \{\mathbf{0}\}$ of size at least $|C|-1$.
 4. **Perron-to-`cap3` Exponential Growth Bridge (`perron_to_cap3_exponential_growth`, `capset_world_record_dominance`):**
-   Lifts any 2×2 transfer-matrix recurrence meeting the Perron–Collatz–Wielandt dominance certificate (`BootstrapRecord.lean`) directly to unconditional exponential lower bounds $J^k \cdot c_0 \le Q^k \cdot V_0 \cdot \mathrm{cap}_3(Dk + C_0)$ for all $k \in \mathbb{N}$, and certifies with zero axioms the strict rate hierarchy $20^{1/4} < 2.2180 < 2.2202 < 2.2297157343 < 2.2297163214 < 2.2297163382$.
+   Lifts any 2×2 transfer-matrix recurrence meeting the Perron–Collatz–Wielandt dominance certificate (`BootstrapRecord.lean`) to exponential lower bounds conditional on the stated input sequences and inequalities $J^k \cdot c_0 \le Q^k \cdot V_0 \cdot \mathrm{cap}_3(Dk + C_0)$ for all $k \in \mathbb{N}$, and certifies with zero axioms the strict rate hierarchy $20^{1/4} < 2.2180 < 2.2202 < 2.2297157343 < 2.2297163214 < 2.2297163382$.
 
 ## Files
 

@@ -1,0 +1,558 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\capc}{\Lambda}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\setlength\emergencystretch{1.5em}
+\title{From a binary flag table to ternary caps\\[3pt]\large A transfer proof and exact audit for the 27-step construction}
+\author{Alexander Stephen Donahue\\\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the missing combinatorial and analytic transfer for the Atlas
+cap-set certificate \cite{atlas}, starting at the binary cap.
+The main estimate constructs caps in every dimension $964k$ with
+a single loss independent of $k$ and of the terminal colour.
+A direct two-score count then gives $\Lambda>2.229716338273918$.
+We specify separately which calculations and implications have Lean proofs.
+This is a verification of an earlier construction. Lu's revised preprint
+\cite{lu2} reports the larger $2.230431461$.
+\end{abstract}
+
+\noindent\textbf{MSC 2020}\quad 05D05, 11B30, 05B40.
+\section{Introduction and preliminaries}
+A cap in $\F_3^n$ is a set in which $u+v+w=0$ forces $u=v=w$.
+Write $r(n)$ for its maximum size and $\Lambda=\lim r(n)^{1/n}$,
+the constant of problem 4a \cite{tao}. Products show supermultiplicativity.
+In general a positive supermultiplicative sequence $a_n$, $a_0=1$, of
+at most exponential growth has root limit $\sup_{d\ge1}a_d^{1/d}$.
+Indeed, write $n=qd+j$ and use $a_n\ge a_d^q\min_{0\le i<d}a_i$.
+In particular, for each positive $X$ strictly below that limit there is
+$c_X>0$ with $a_n\ge c_XX^n$ for all $n\ge0$.
+
+\begin{theorem}\label{th}
+For the parameters specified below the exact integer walk matrix $K$
+and $W=10^{1072}$ satisfy, for one integer $C>0$,
+\[
+  (K^k)_{0e}\le C W^k r(964k)\qquad(k\ge0,\ e=0,1).
+\]
+The same holds for the union-bound matrix of each of the three rounds
+with a possibly different $C$. Consequently $\Lambda>2.229716338273918$.
+\end{theorem}
+
+The transfer adapts the argument of Gu \cite{gu}, with antecedents in
+Lu and Wu \cite{lu1,wu}, to different finite data. Gu uses a seven-row
+window, a fourteen-plane code and a 28-step walk. Here the residual
+dimension is four, there are ten rows in five pairs, 833 pivot masks,
+and 13 forward and 14 reversed transitions. All finite inputs are those of
+\cite{atlas}. Sections 2--6 prove the packing statements on paper.
+Section 7 records the checked arithmetic and formal boundary.
+
+\section{A binary filter}
+Fix $b\ge127$. A word over $\{0,1,-1\}^b$ carries its block sum
+$\pi$ in $\F_3$. Only words with at most one zero will be used.
+We construct random accepted words with colours in $\F_3$.
+Under uniform independent signs, averaged also over the filter,
+a word without a zero survives with probability at least
+$B=322043210/10^9$ and has colour zero.
+Every particular word with one zero survives with probability at least
+$\eta=175089423675/549755813888$ and receives a nonzero colour.
+The key property is that three accepted words summing to zero with the
+same $\pi$ have colours summing to zero, and equal colours force equal words.
+
+Take independent uniform binary rows with $b$ entries. With probability
+one the columns are linearly independent, since a fixed nonzero relation
+survives $t$ rows with probability $2^{-t}$. Denote by $V_S$ the span
+of columns indexed by $S$. For a column space $V$ let $P(V)$ be the
+row numbers at which projection rank increases. These are precisely
+the possible first nonzero positions. Thus $P(V)\subseteq P(U)$
+when $V\subseteq U$, and coordinates on $P(V)$ identify $V$ with the
+full binary space on those positions. For a consecutive interval $d$
+write $L_d(V)$ for the image there of vectors vanishing on earlier rows.
+Its dimension is $|P(V)\cap d|$, with those pivots determining the image
+vector. For a codimension-one inclusion exactly one row and hence
+one block gains a pivot.
+
+\paragraph{Finite table.}
+In a window of ten rows use five consecutive pairs. Its profile
+$(L_0,\ldots,L_4)$ is encoded in radix five, least significant pair
+first, with digits for zero, the lines spanned by binary $1,2,3$,
+and the full plane, in that order. A cover raises just one component
+by one dimension. In the mask of the lower profile, bits $3j,3j+1,3j+2$
+select the three possible lines from zero at pair $j$.
+The unique rise from a line uses bit $3j$.
+The following observations use only enumerations in \ttt{check.py}.
+\begin{itemize}
+\item There are 1379 selected covers, each with lower rank at most four.
+At either fixed end there are at most two choices of the other end
+and all changes occur at the same pair.
+\item At every base $p$ of rank at most three form a graph on its
+covers. For distinct $x,y$ use the arc $x\to y$ if $x\to x\vee y$ is
+selected, taking componentwise sums of subspaces. There is no directed
+triangle. Opposite arcs require rises from $p$ at the same pair.
+\end{itemize}
+The replay enumerates all $5^5$ profiles, reconstructs each edge,
+and checks both incidences, all two-way arcs and all three-step returns.
+
+\paragraph{One zero.}
+If there are fewer than four plus signs, reverse all signs.
+The oriented plus set $S$ now has size $h\ge4$. Put $U=S\cup\{i\}$
+for zero position $i$. Read to the $(h-4)$th pivot of $V_S$,
+using the empty prefix if $h=4$. Require identical pivots on this prefix
+for $V_S,V_U$, then a selected cover in the next ten rows.
+Either end of an accepted edge determines $h$, the prefix cutoff and
+the changing pair.
+
+When the remaining dimensions are $\ell,\ell+1$, the next row reduces
+both with probability $1-2^{-\ell}$, reduces only the upper with
+probability $2^{-\ell-1}$, and otherwise reduces neither. Skipping the
+last outcome gives prefix success probability
+\[
+ \prod_{\ell=5}^{h}\frac{1-2^{-\ell}}{1-2^{-\ell-1}}
+  =\frac{31/32}{1-2^{-h-1}}\ge31/32.
+\]
+The ten fresh rows on a nested basis now give 50 independent uniform
+bits. For a lower profile of dimensions $r_j$, write $r=\sum r_j$ and
+$f_j=\sum_{i>j}(2-r_i)$. A specified cover rising at $d$ has mass
+\[
+ 2^{\sum_j r_j f_j+r+f_d}\prod_{i=0}^{r-1}(16-2^i).
+\]
+Indeed a reduced basis at each pair can take arbitrary entries on
+later nonpivots, giving the first exponent sum. The four lower columns
+span that space in the displayed product number of ways by full row
+rank. The extra column has a prescribed nonzero coset in pair $d$
+after eliminating earlier pivots, free later nonpivots, and $2^r$
+choices of lift. The verified sum is $370150337740800$.
+Multiplication by $(31/32)2^{-50}$ gives $\eta$.
+
+\paragraph{No zero.}
+For a plus set $X$ of size $k$ require $10\le k\le b-14$. Its pivots
+must consist of the first $k-10$ rows followed by ten of the next 24
+rows picked by a listed mask. A mask with positions $0\le u_1<\dots<u_{10}<24$
+has shift $\sigma=\sum_i u_i-45$. For all 833 masks the 8330 nine-point
+deletions are distinct. Thus the distance at fixed weight is at least
+four, and adding or removing a single pivot can lead to at most one
+codeword of a given size. The shift sum is
+$\sum 2^{-\sigma}=299346883/268435456$.
+A prescribed pivot list $p_1<\dots<p_k$ has probability
+$2^{-\sum (p_i-i)}\prod_{j=1}^k(1-2^{-j})$:
+each skipped row with $j$ remaining dimensions costs $2^{-j}$.
+The allowed binomial mass is nondecreasing in $b$ by adjoining a sign.
+The lower estimate
+\[
+ (1-2^{-40})\prod_{j=1}^{40}(1-2^{-j})
+ \frac{299346883}{268435456}\,2^{-127}
+ \sum_{k=10}^{113}\binom{127}{k}> B
+\]
+uses the union bound on the remaining product tail.
+
+\section{Why the filter excludes lines}
+
+\paragraph{Three one-zero words.}
+If two zero positions coincide, the third zero is there as well and
+the words are equal coordinatewise. Otherwise the three exceptional
+positions are distinct, and all other signs agree. The original plus
+counts differ by at most two, and equality of the block sums forces them
+to agree modulo three. Hence all use the same orientation. On the three
+positions each word has one plus, one minus and one zero. Thus there are
+three lower spaces $V_i=V_{A\cup\{i\}}$ over $H=V_A$, and after cyclic
+labelling three upper spaces $W_i=V_i+V_{i+1}$.
+For each truncation up to the earliest prefix cutoff, the projected ranks
+satisfy $\operatorname{rank} V_{i+1}\le\operatorname{rank} W_i
+=\operatorname{rank} V_i$. Equality around this cycle synchronizes
+the cutoffs, also when the prefix is empty.
+
+If all lower profiles agree, every selected rise occurs in the same
+pair $d$. The projections strictly before it coincide by inclusion
+and equality of ranks. Call this projection $D$ and the common image
+on the pair $L$. Each $V_i$ gives a well-defined linear map $g_i$
+from $D$ to $\F_2^2/L$ by lifting to $V_i$ and reading the pair
+modulo $L$. The image of $g_i+g_{i+1}$ is $L_d(W_i)/L$: cancellation
+of earlier coordinates requires equal projections for the two summands.
+There are at most two possible lines here. A linear form on the quotient
+can be chosen to be one on their nonzero generators, since two distinct
+nonzero binary vectors are independent. Composition therefore gives
+three pairwise distinct forms on $D$, agreeing on the projection of
+$H$. That projection has codimension at most one and allows at most
+two extensions, a contradiction.
+
+Otherwise all three pivots gained over $H$ lie in the window.
+A gain in the common prefix would force all three gains there and
+leave identical profiles. A gain after the window would leave $V_i$
+projecting just as $H$ through its end, preventing the rise to $W_{i-1}$.
+The window rank of $H$ is at most three. Each lower profile is now a
+vertex of its cover graph. For unequal consecutive vertices their join
+is the upper profile by inclusion and total dimension, so their arc exists.
+Three distinct vertices contradict the triangle test. With just two
+vertices the opposite arcs put both gains over $H$ in one pair $d$.
+Two equal vertices give spaces with identical projection through $d$:
+clear earlier rows with $H$ and use their common line modulo $L_d(H)$.
+Their mutual selected rise must be later than $d$. The other rise
+out of the repeated vertex is at $d$, contradicting the fixed-end test.
+
+\paragraph{Mixed lines.}
+Three zero-free words give only equality. Just one word with a zero
+would make the other two block sums different. In the remaining case
+there are two one-zero words with distinct zero positions $i,j$
+and a zero-free word with plus set $X$. Equality of block sums forces
+the signs of the latter at $i,j$ to agree, since the two one-zero
+words have the respective opposite signs there and agree elsewhere.
+All involved plus counts are at least $|X|-2\ge8$, so no sign reversal
+is used. If $i,j\in X$ the two edges share a lower end $S=X\setminus
+\{i,j\}$ and have upper ends $X\setminus\{i\},X\setminus\{j\}$.
+If $i,j\notin X$ they share an upper end $U=X\cup\{i,j\}$ and have
+lower ends $X\cup\{i\},X\cup\{j\}$.
+
+Assign each edge colour $(-1)^{f(S)+g(U)}$. We describe readings at
+the separate ends. Make all arbitrary choices in a fixed ordering, with
+default zero if the specified decoding or local shape fails. Every
+reading uses only its own end and its role. Write $P_S=P(V_S)$.
+
+\paragraph{Upper reading $g$.}
+For an upper end $U'$ add one row $e$ to its pivots to reach the
+code of size $|U'|+1$. In the common-lower case this uniquely recovers
+$P_X$. The changing pair $d$ is known from either end. If $e$ lies
+inside $d$, the successive dimensions there are $0,1,2$, forcing
+the same branch for both edges. The two lines are distinct: before
+$d$ both upper projections equal the lower one, so clearing earlier
+rows by the lower space shows their images span the plane in $V_X$.
+Replacing the upper line by zero recovers the lower profile.
+Use the line index among its at most two possible rises as $g$.
+
+If $e$ is outside $d$, both upper-end images at $d$ equal the image
+of $V_X$. They have identical pivots there and the same pivots as $S$
+elsewhere. Thus they see identical upper profiles, the same $e$,
+and the same candidates for the lower image. Choose $w$ in the upper
+image outside both possible lower images. Two proper subspaces cannot
+cover the space, as the sum of a vector exclusive to each is in neither
+when the subspaces are incomparable. Lift $w$ to the unique vector
+of $V_{U'}$ taking its pivot values on $d$ and zero at other pivots.
+It vanishes before $d$ and has image $w$. Read its value at $e$.
+Equal readings would force the lifts equal on $P_X$, hence identical,
+so in the intersection $V_S$ by column independence. This contradicts
+the choice of $w$.
+
+\paragraph{Lower reading $f$.}
+For a lower end $S'$ delete one pivot $e$ to reach the code of size
+$|S'|-1$. In the common-upper case the result is again uniquely $P_X$.
+Inside $d$ the dimensions of $V_X,V_{S'},V_U$ are $0,1,2$.
+The two lines span the plane by clearing earlier rows with $V_X$.
+Replace the line by the plane and read its index among at most two
+incoming possibilities.
+
+Outside $d$ the lower images there agree with that of $V_X$, and their
+pivots elsewhere agree with those of $U$. Thus $e$ and the lower profile
+are common. Choose a linear form $\ell$ vanishing on the lower image
+and nonzero on each possible upper image, again using the at most two
+lines in the quotient. Lift the unit pivot vector at $e$ in $V_{S'}$
+and apply $\ell$ to its entries on $d$. The two lifts differ, since
+a common lift would be in the intersection $V_X$ with all its pivots
+zero and still have a one at $e$. Their sum in $V_U$ vanishes at
+all the common lower pivots. The sole remaining pivot is on $d$,
+so this sum vanishes earlier and its image is outside the lower image.
+It therefore has reading one. This proves separation in both cases,
+giving opposite colours on a mixed line and completing the filter.
+
+\section{Weighted recursion and alphabet capacities}
+Assign weight $x>0$ to zero and $1/2$ to either sign, multiplying over
+positions. Write $F_m(x)$ for the maximum weight of a cap of length $m$,
+and $F(x)$ for its root limit. The product argument applies as
+$1\le F_m(x)\le(1+x)^m$.
+Apply the filter independently to $m$ blocks, also interchanging its
+two nonzero colours independently at random in each block. Each nonzero
+colour has expected weight at least $\eta bx/2$, the zero colour at
+least $B$. Restrict the colour string to a cap achieving $F_m(y)$ for
+$y=B/(\eta bx)$. Restrict the string of block sums independently to a
+random translate of an optimal cap of size $r(m)$. A zero sum forces
+the block sums equal, then the colours sum to zero, then colour strings
+are equal, hence each block is equal. The expectation, and therefore
+the maximum, satisfies
+\[
+ F_{bm}(x)\ \ge\ (r(m)/3^m)(\eta bx)^m F_m(y).
+\]
+For $0<z\le\Lambda$, put $c=127$, $a=z\eta bx/3$,
+$w=zcB/(3bx)$ and $y'=B/(\eta cy)$. Taking roots and repeating the
+inequality at length $c$ yields
+\[
+ F(x)^b\ge aF(y),\qquad F(y)^c\ge wF(y'),\qquad
+ F(y')^c\ge aF(y).
+\]
+In the last inequality $cy'=bx$. Thus $F(y)^{c^2-1}\ge aw^c$,
+so for $R\ge0$ we have the implication
+\begin{equation}\label{rate}
+ (R^b/a)^{16128}<aw^{127}\quad\Longrightarrow\quad F(x)>R .
+\end{equation}
+
+Let $\kappa(A)$ be the root limit for the largest cap in $A^m$.
+Adjoining $j$ isolated points (points on no nonconstant line in the
+enlarged alphabet) increases capacity by at least $j$. Indeed fix
+their positions and values and use a cap on the remaining positions.
+In a line all these data agree. For any $0<X<\kappa(A)$ the union
+has size at least $c_X(j+X)^m$ by the binomial theorem.
+
+Suppose a colouring of $A$ into $0,+,-$ preserves zero sums and
+the three classes have capacities at least $Z,V/2,V/2$ with $Z,V>0$.
+Then
+\[
+ \kappa(A)\ge V F(Z/V).
+\]
+For each colour word from a cap attaining $F_m(Z/V)$ group positions
+of each colour together and fill each group with a cap. Using the three
+rates reduced by a common factor $1-\epsilon$ with $0<\epsilon<1$
+costs only one constant per colour, uniform in group size.
+The union has size at least $c((1-\epsilon)V)^m F_m(Z/V)$.
+A zero sum fixes the colour word and then all entries by the three
+cap conditions. Take roots and let $\epsilon$ decrease to zero.
+
+Put $D=12+44s$, $N=48+2Dv$. Use \eqref{rate} on the four triples
+\[
+ (R,b,x)=(s,249,1/22),\ (v,635,1/D),\
+ (p,141,(4+4z)/N),\ (q,181,1/16).
+\]
+The lists in \ttt{Alphabets7D.lean} use the encoding
+$\sum_{j=0}^6 u_j3^j$. Enumerating the third point $-u-v$ for each
+distinct pair verifies all splits, isolated points, class sizes,
+and colour properties used next. In particular $M,U$ are disjoint
+and $(-M-M)\cap U$ is empty.
+\begin{itemize}
+\item $U$ has 64 isolated points and three cap classes of sizes
+$8,64,64$. Hence $\kappa(U)\ge64+128q$.
+\item The zero class of $M$ contains four isolated points and a set
+of twelve. On the twelve the linear map $u_1+u_6$ has fibres of size
+four, and every nonconstant line has three different values. Pulling
+back an optimal cap gives $4^m r(m)$ words: equality of image strings
+forces equality on any zero sum. The class has capacity at least $4+4z$.
+\item Each nonzero class of $M$ contains 24 isolated points, then
+a split of sizes $1,29,29$. Each group of 29 has six isolated points,
+then a split into caps of sizes $1,11,11$. These groups have capacities
+at least $6+22s=D/2$. Each nonzero class thus has capacity at least
+$24+Dv=N/2$. The final split gives $\kappa(M)\ge Np$.
+\end{itemize}
+All isolation statements refer to the class under consideration.
+
+\section{Closed walks and recovery of erased coordinates}
+For an integer atom $u$, let $b_j$ be its bit of weight $2^j$.
+Set $i=b_0$, $j=1-b_1$ and $h=1-b_4$. A walk has 27 steps
+numbered $0$ to $26$. At positions $0$ through $12$ the transition
+is $i\to j$, and thereafter $1-j\to1-i$. Match adjacent vertices
+including the return. Each regular atom contributes a pair of scores
+from the following table.
+\begin{center}
+\footnotesize
+\begin{tabular}{clrrrr}
+\toprule
+Class & Atoms & $0$ & $1$--$12$ & $13$--$25$ & $26$\\
+\midrule
+0 & 18 & $(-10,-9)$ & $(-8,0)$ & $(0,-8)$ & $(0,-8)$\\
+1 & 46,78,198,170,226 & $(-12,3)$ & $(-8,6)$ & $(6,-8)$ & $(6,-8)$\\
+2 & 156,116,180,120,216 & $(12,9)$ & $(10,2)$ & $(5,2)$ & $(5,2)$\\
+3 & 39,135,75,139,99 & $(-1,-2)$ & $(-2,4)$ & $(1,6)$ & $(1,6)$\\
+4 & 29,85,57,177,209 & $(19,4)$ & $(16,0)$ & $(0,16)$ & $(0,15)$\\
+5 & 109,173,205,229,233 & $(23,-8)$ & $(16,-6)$ & $(-6,16)$ & $(-6,16)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Accept a closed walk if it uses the additional atom 236 or both
+of its total scores are nonnegative.
+
+\begin{lemma}
+If for three accepted walks, at each step no bit among $2,\dots,7$
+takes value one exactly twice, then the walks coincide.
+\end{lemma}
+\begin{proof}
+The finite triple test of \ttt{Sync27} and the independent enumeration
+in \ttt{check.py} give the following laws for the ordinary sums $u,v$
+of the three start and end vertices at a step.
+Different atoms imply $u=2$ or $v=1$. If $u=1$ or $v=2$ then
+$u=v\in\{1,2\}$, no atom is 236 and the sum of the scores of index
+$u$ is nonpositive, strictly negative at position zero. A sum two
+therefore propagates backwards around the cycle and a sum one
+propagates forwards. Either contradicts acceptance after summing
+the score inequalities. All atoms consequently agree.
+\end{proof}
+
+At each step bits $2,3,5,6,7$ select seven-dimensional entries in
+$M$ for one and in $U$ for zero. Bit 4 selects a scalar zero for one
+and a free sign for zero. Erase the scalar at step zero and the vector
+for bit 5 at step 26. This leaves $134\cdot7+26=964$ coordinates.
+Call $h$ at step zero the output and the erased bit 5 the input.
+Stack $k$ walks from outside to inside, matching each input to the
+next output. Fix outer output zero and innermost input $e\in\{0,1\}$.
+
+\begin{lemma}\label{recover}
+A zero sum of three filled stacks with the prescribed endpoints forces
+their walks to coincide at all levels.
+\end{lemma}
+\begin{proof}
+Two marked entries and one unmarked entry are impossible in a retained
+slot by $(-M-M)\cap U=\varnothing$ or by the scalar rule.
+In a level let $o,d$ be the ordinary sums of the three output and input
+bits. The two erased positions are compatible if $o\ne1$ and $d\ne2$,
+since the erased scalar mark sum is $3-o$. In that case the previous
+lemma forces identical walks and $o,d\in\{0,3\}$.
+Begin with $d=3e$. If $d\ne2$, an output sum $o=2$ would give
+compatibility and therefore equality, a contradiction. Working outwards
+gives $d\ne2$ everywhere. Now start with $o=0$ on the outside.
+Compatibility forces equality and hence $d\in\{0,3\}$, passing the
+same hypothesis inwards. This proves the assertion.
+\end{proof}
+
+\section{One constant for the entire packing}
+Take nonnegative integers $X_i,O_i$ such that
+$X=X_i/10^8<Np$, $O=O_i/10^8<64+128q$. Use the factors $X_i,O_i$
+at retained vector positions according to the mark, and $1+h$ at
+retained scalars. Let $K_{\alpha\delta}$ sum products over accepted
+walks with output $\alpha$ and input $\delta$. Thus $K/W$ is the
+matrix for factors $X,O$.
+
+For each fixed stack group all marked vector slots across all levels
+and choose one cap in $M^m$ on them. Likewise choose a cap in $U^u$
+on the unmarked slots. Take the full product with all scalar choices,
+then undo the coordinate permutation. This is a cap of size at least
+\[
+   c_Mc_U X^m O^u \prod_{\text{retained scalars}}(1+h),
+   \qquad m+u=134k.
+\]
+Both constants are independent of $k$ and of the stack by Section 1.
+If a weight is zero, first increase it to any positive number below
+the corresponding capacity and then use monotonicity, with $0^0=1$.
+The union over stacks is a cap by Lemma~\ref{recover}. The sets are
+disjoint: a repeated point could be used in all three positions of
+a zero sum, with different stacks. Within one stack the filling is
+injective. Summing gives
+\begin{equation}\label{packing}
+ (K^k)_{0e}\le C W^k r(964k),\qquad
+ C=\max\{1,\lceil(c_Mc_U)^{-1}\rceil\}.
+\end{equation}
+For $k=0$ the one empty word suffices for the identity matrix.
+A separate loss per level would not justify this estimate.
+
+Let $T$ count all closed walks and $B_1,B_2$ those without 236
+failing the respective scores, all entrywise with the same weights.
+Define $L=\max(0,T-B_1-B_2)$ entrywise. Then
+$L\le K=T-B_1-B_2+B_{12}$, with $B_{12}$ the intersection.
+Consequently \eqref{packing} holds also for $L$ by monotonicity.
+To see that $L$ is exactly \ttt{computeL27} even for variable
+$X_i,O_i$, group the atoms of each class by their constant
+$h$, their number $m$ of marked vector bits, and the last deleted bit.
+The respective pairs $(m,h)$, including 236 last, are
+\[
+ (0,0),(3,1),(3,0),(2,1),(2,0),(4,1),(5,1).
+\]
+Their class sizes are $1,5,5,5,5,5,1$. The counts with bit 5
+equal to one are $0,3,3,2,2,4,1$. In the interior multiply each class
+size by $(1+h)X_i^m O_i^{5-m}$. At the head omit $1+h$ and filter
+by $h$. At the tail retain only atoms with bit 5 equal to the chosen
+$\delta$, subtracting one from its corresponding exponent.
+These are precisely the four \ttt{classWeight} columns. Products of
+transition matrices sum all paths by induction, with trace imposing
+closure. For each score, weight a regular transition also by the
+monomial of degree score plus 12. Right multiplication of matrix
+polynomials is the shifted coefficient addition in \ttt{stepPoly}.
+Trace summed over degrees below $27\cdot12=324$ counts exactly the
+failure. The synchronization code uses a shift of 20 instead, with
+the correspondingly shifted comparison. Truncated natural subtraction
+gives $L$.
+
+\paragraph{Arbitrary round certificates.}
+The Atlas predicate \ttt{CapGrowthAtLeast}$(a,d)$ means that for
+some positive integer $C'$ and arbitrarily large $n$,
+$a^n\le C'd^n r(n)$. For $d>0$ this implies $a/d\le\Lambda$ by taking
+roots. We do not require the converse at equality.
+The raw rational type allows zero denominators. In the exact rate tests
+the right side of each strict comparison contains
+$(R_{\rm den}^{b}a_{\rm num})^{16128}$.
+Thus all four $R$ denominators are positive, as is the numerator of
+the seed $z$ from the first test. Its denominator is positive by
+the seed growth predicate at $n\ge1$. All intermediate denominators
+are now positive since $D\ge12$, $N\ge48$. The four numerators of
+the rates need only be nonnegative. This justifies every division
+in the proof, also for noncanonical fractions.
+
+For any matrix $P$ satisfying \eqref{packing}, suppose a pair
+$v_0,v_1$ of positive integers satisfies
+\[
+ (W a^{964})^k v_0\le (d^{964})^k(P^kv)_0.
+\]
+Summing the two endpoint estimates against $v$ and cancelling $W^k$
+gives $a^{964k}\le C(v_0+v_1)d^{964k}r(964k)$.
+This implies the stated growth predicate without division by $d$,
+so it also handles a malformed target. The stronger
+\ttt{ExactWalkMatrixGrowth} implies this premise for $P=L$ by cancelling
+the common scale and discarding its extra unit of slack. Thus the
+universal implication \ttt{LuRecursiveCapSetStep} follows on paper
+from the fixed data. The reflexive equality of the flag theorem with
+itself in its statement places no restriction on the input.
+
+\section{Numerical conclusion and verification boundary}
+The binary cube is a cap, giving $z=2$. The first two rounds use the
+union bound for the two bad-score events. At round three retain their
+intersection by counting both scores together. The raw 27-atom dynamic
+program in \ttt{check.py} independently reproduces the following
+integers. In each row the two vector weights have denominator $10^8$.
+The column at right gives a lower bound on the root limit after transfer.
+\begin{center}\small
+\begin{tabular}{lrrl}
+\toprule
+Round & $X_i$ & $O_i$ & Lower bound\\
+\midrule
+First & 16139758785 & 19262614365 & 2.2293697270\\
+Second & 16166486697 & 19270393511 & 2.2297158240\\
+Third, union bound & 16166525152 & 19270404637 & 2.2297163214\\
+Third, joint scores & 16166525152 & 19270404637 & 2.229716338273918\\
+\bottomrule
+\end{tabular}
+\end{center}
+The joint calculation uses the second row as input, without feeding
+the third row back into itself. The twelve rate comparisons have
+positive slack. The smallest lower estimate of the log-base-two
+slack, rounded down in units of $10^{-15}$, is $661896383$.
+
+For the last row write $d=10^{15}$, $n=2229716338273918$,
+$A=d^{964}K$, $s=Wn^{964}$ and $t=W(n+1)^{964}$. The certificate
+gives the exact integer comparisons
+\[
+ \max(A_{00},A_{11})<s,\quad 0<A_{01},\qquad
+ (s-A_{00})(s-A_{11})<A_{01}A_{10}<(t-A_{00})(t-A_{11}).
+\]
+The vector $(A_{01},s-A_{00})$ has positive entries and $Av\ge sv$
+coordinatewise. The same strict determinant condition holds by
+continuity at some rational $n'/d'>n/d$ sufficiently close to $n/d$,
+using the corresponding new scale. Clearing denominators and applying
+\eqref{packing} proves the strict assertion of Theorem~\ref{th}.
+The upper comparison locates the root of this particular matrix.
+It gives no upper bound on $\Lambda$.
+
+\paragraph{Formal architecture.}
+The original Lean modules establish the finite flag and pivot
+checks, the alphabet and synchronization facts, the seed and
+one-score arithmetic. The two-score matrix is computed independently
+in Python and matched entry for entry to the Lean literal.
+In \ttt{CapTransfer.lean}, \ttt{ratesRegular} excludes malformed
+denominators under the displayed hypotheses, \ttt{nestedRecovery}
+and \ttt{nestedCap} verify abstract recovery and union steps,
+and \ttt{strictGrid} verifies the last determinant comparison.
+The theorem \ttt{certificate4a} proves the weak lower grid value
+given \ttt{UniformPacking} and \ttt{FinalPacking}. These are mathematical
+premises, even when the axiom report lists just ordinary Lean axioms.
+This paper supplies the packing argument. Its construction of caps
+of the required sizes and the correspondence of the joint count
+with the matrix entries remain outside the Lean kernel.
+The proof is AI-assisted and unrefereed.
+
+\begin{thebibliography}{9}
+\bibitem{tao} T. Tao et al., \href{https://teorth.github.io/optimizationproblems/constants/4a.html}{Optimization problems, constant 4a}.
+\bibitem{lu1} Z. Lu, \href{https://arxiv.org/abs/2611.30110v1}{Cap-set construction, first version}, Appendix B.
+\bibitem{wu} \href{https://github.com/deletfsi/cap-set-growth-constant/tree/39a732e2b70092dc748e480d9ffdb79ef74fb9a7/versions/v4}{Wu, Cap set growth constant, version 4}, Lean sources.
+\bibitem{gu} \href{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/blob/3076b9463ac3cfccd3cc2e704c82705ba01824e6/cap-set-constant/PROOF.md}{Gu, The growth constant of ternary cap sets exceeds 2.229710563}, December 14, 2026.
+\bibitem{atlas} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/tree/923b901c363ebd728e1be241ab4dab916691bafd/lab/capset_world_record}{Atlas cap-set study}, revision 923b901.
+\bibitem{lu2} Z. Lu, \href{https://arxiv.org/abs/2611.30110v2}{Revised cap-set construction}, version 2.
+\end{thebibliography}
+\end{document}

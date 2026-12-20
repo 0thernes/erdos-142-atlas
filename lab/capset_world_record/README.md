@@ -1,4 +1,6 @@
-# Ternary Cap-Set Growth Constant World Record (`C_4 > 2.2297163214` 1D Lean Kernel / `2.2297163382` 2D Exact)
+# Seven-dimensional ternary cap-set construction and finite certificates
+
+**Historical comparison.** The constants in this study use Lu’s earlier construction. See the [joint-score audit](../capset_packing/README.md) for the exact matrix comparison and the two packing assumptions. See [Lu v2](https://arxiv.org/abs/2611.30110v2) for the later construction with a larger reported bound. The original title and filenames identify a dated study.
 
 **Alexander Stephen Donahue** · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · [0thernes](https://github.com/0thernes)
 
@@ -8,7 +10,7 @@
 
 ## Summary
 
-This package certifies a new global lower bound on the ternary cap-set growth constant $C_4 = \lim_{n \to \infty} r_3(\mathbb{F}_3^n)^{1/n}$ (Tao's optimization constant `4a`, finite-field counterpart to Erdős Problem #142) under the analytic transfer of Lu's weighted seven-dimensional recursive product framework:
+This study derives a lower bound on the ternary cap-set growth constant $C_4 = \lim_{n \to \infty} r_3(\mathbb{F}_3^n)^{1/n}$ (Tao's optimization constant `4a`, finite-field counterpart to Erdős Problem #142) under the analytic transfer of Lu's weighted seven-dimensional recursive product framework:
 
 | Result | Flag $\eta$ | Pivot $B(127)$ | Walk $(t_1, t_2)$ | Certified $C_4 >$ | Margin vs. Gu (2026) |
 | --- | --- | --- | --- | --- | --- |

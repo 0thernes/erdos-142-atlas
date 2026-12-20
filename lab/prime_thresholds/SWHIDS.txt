@@ -27,7 +27,7 @@ swh:1:cnt:746a03fdf156bb7f27223686f4a364792f5a55fb  ProjectedCounts.py
 swh:1:cnt:837d73362461152030cebc9b17850da6adfc6b64  ProjectedCounts.tex
 swh:1:cnt:a4325639265bbb876bbec81d28dd228820a1251a  ProjectedWitnesses.lean
 swh:1:cnt:2cd53e6a4a454f21b3cc3c4680048dbda513289e  Propagation.lean
-swh:1:cnt:12645410336747647d601fb51cd4fb41be70a718  README.md
+swh:1:cnt:d600ff197954b63a447a2ce762c06fff56d2e394  README.md
 swh:1:cnt:cb4edb8327c28cf48751103c5c7c425ad38a9bb0  RunCost.lean
 swh:1:cnt:510c3c658485c48f850afa37fc4e946d1aa9798c  SecondCheck.py
 swh:1:cnt:bdf2d199475a340b1f448e9210c57a743ceb85d9  SecondCheck.txt

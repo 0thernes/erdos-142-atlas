@@ -1,0 +1,296 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The mixed van der Waerden threshold for primes p at least five},
+  pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\title[Mixed van der Waerden numbers for primes]{The mixed van der Waerden threshold\\
+  $w_2(p;p+2)$ for every prime $p\geq 5$}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+  AI-assisted research manuscript, unrefereed.}
+\subjclass[2020]{05D10, 11B25, 68V15}
+\keywords{Mixed van der Waerden number, arithmetic progression, transversal, Lean}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+For a prime $p\geq 5$, write $m=p(p-1)$. We give a computer-assisted
+proof that $w_2(p;p+2)=m+3$, as conjectured by Maran, Reddy, Sharma
+and Tripathi. On each of the four intervals $[1,m+s]$, $0\leq s\leq3$,
+the largest set avoiding $p$-term arithmetic progressions has size
+$(p-1)^2$. The main computation excludes transversals of size $p+1$
+at $m+3$ for $p=13,17,19,23$. It distributes two excess hits among
+blocks and tests the resulting 710 patterns. Lean verifies the reduction
+and uses native evaluation for these four finite tests. Earlier Lean
+proofs supply the remaining primes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In a coloring of an integer interval with $p+2$ colors, suppose that
+$p+1$ colors may each be used at most once. How far can the interval
+extend before the remaining color must contain a $p$-term arithmetic
+progression? The first length that forces such a progression is
+$w_2(p;p+2)$. Maran, Reddy, Sharma and Tripathi
+\cite[Conjecture 4.2, p.~900]{mrst} proposed the formula below.
+
+\begin{theorem}\label{main}
+For every prime $p\geq 5$, set $m=p(p-1)$. Then
+\[
+    w_2(p;p+2)=m+3.
+\]
+For each $s\in\{0,1,2,3\}$ the minimum number of points meeting
+every $p$-term progression and the maximum size of a set avoiding
+these progressions satisfy
+\[
+  \tau_p(m+s)=p-1+s,\qquad r_p(m+s)=(p-1)^2 .
+\]
+\end{theorem}
+
+The proof combines the prior results for $5,7$ and primes at least
+$29$ \cite{project} with the separate calculation for $11$ \cite{eleven}
+and four further exclusions. The finite values were already supported
+by computational work \cite{atlas}. Here we connect a single search
+procedure for all four further primes to the proof of the coloring
+statement. The combined theorem depends on four native evaluations
+in Lean. We make no claim of priority. The progression length grows
+with the size of the interval in this result, leaving the fixed-length
+asymptotic question in Erd\H{o}s problem 142 open.
+
+\section{Preliminaries and reduction}
+Write $[n]=\{1,\dots,n\}$. A progression is a set
+$\{a+jd:0\leq j<p\}$ for integers $a,d\geq1$ with $a+(p-1)d\leq n$.
+A transversal $H\subseteq[n]$ meets every such progression. Its
+complement contains none, so $r_p(n)=n-\tau_p(n)$.
+
+\begin{lemma}\label{colors}
+There exists a coloring of $[n]$ in colors $0,\dots,k$ with no
+$p$-term progression of color zero and no repeated positive color
+if and only if $\tau_p(n)\leq k$.
+\end{lemma}
+\begin{proof}
+The positively colored sites form a transversal and carry distinct
+labels in $[k]$. Conversely, list a transversal of size at most $k$
+in increasing order, give its sites their ranks as labels, and assign
+zero elsewhere.
+\end{proof}
+
+\begin{lemma}\label{endpoint}
+For prime $p\geq5$, the inequality $\tau_p(m+3)\geq p+2$ implies
+all conclusions of Theorem~\ref{main}.
+\end{lemma}
+\begin{proof}
+For $0\leq s\leq3$, take
+\[
+  H_s=\{p,2p,\ldots,(p-1)p\}\cup\{m+i:1\leq i\leq s\}.
+\]
+Every possible step is at most $p$, since $(p+1)(p-1)>m+2$.
+For step $d<p$ the terms represent all residues modulo $p$, hence
+include a multiple of $p$. For step $p$ the last term is $m+a$
+with $1\leq a\leq s$. Thus $\tau_p(m+s)\leq |H_s|=p-1+s$.
+Adjoining a new endpoint to a transversal preserves the transversal
+property on the interval extended by one site. Therefore
+\[
+  p+2\leq \tau_p(m+3)\leq \tau_p(m+s)+3-s .
+\]
+Equality follows in the claimed formula for $\tau_p$ and subtraction
+gives the formula for $r_p$. With $k=p+1$, Lemma~\ref{colors} gives
+a valid coloring at $m+2$ and excludes one at $m+3$. Restricting a
+valid coloring to any shorter interval preserves validity, which
+proves the threshold.
+\end{proof}
+
+\section{The four finite exclusions}
+Fix $p\in\{13,17,19,23\}$ and let $N=m+3$. Any transversal of size
+at most $p+1$ could be enlarged to size exactly $p+1$. Divide $[N]$
+into $p-1$ full blocks $B_i=ip+[p]$, $0\leq i<p-1$, and the tail
+$B_{p-1}=m+[3]$. Each full block is a progression, forcing one hit.
+There remain two hits. Their block indices form a pair $0\leq x\leq
+y<p$, with repetition allowed. Hence the occupancy of block $i$ is
+\[
+   b_i=\one_{i<p-1}+\one_{i=x}+\one_{i=y}.
+\]
+This gives $\binom{p+1}{2}$ patterns. We treat each run of consecutive
+full blocks of occupancy one as a single part. Each other occupied
+block, including an occupied tail, forms its own part, with all
+$b_i$-element subsets of that block as options.
+
+\begin{lemma}\label{offsets}
+In a run of $u$ singly occupied full blocks, write $f_j\in[p]$
+for the offset of the hit in the $j$th block. For any pair of
+positions $j,j+t$ in this run with $t>0$, the drop $D=f_j-f_{j+t}$
+satisfies
+\[
+   0\leq D<p,\qquad t\mid D,\qquad
+   d\nmid tp-D\quad\text{for all } t<d\leq u .
+\]
+\end{lemma}
+\begin{proof}
+An increase between adjacent offsets would leave at least $p$
+consecutive sites unhit. In any window of $d$ consecutive blocks
+in the run, partition the $dp$ sites into $d$ progressions of step
+$d$ according to residue. The $d$ hits must represent each residue
+once. Sliding a window of $t$ blocks by one block exchanges two hits
+congruent modulo $t$, so $t\mid tp-D$. For $t<d\leq u$ some window
+of $d$ blocks contains both hits, which must therefore differ modulo
+$d$. This proves all assertions.
+\end{proof}
+
+To list the options of a run we grow words from the right. Start
+with the empty word and prepend each possible offset in $[p]$ that
+passes Lemma~\ref{offsets} against every offset already present.
+Use the final run length $u$ in the tests at every stage. Induction
+on suffix length shows that the generator retains the suffix of
+every realizable word. Thus the parts and their options cover every
+candidate transversal.
+
+\subsection*{Testing a pattern}
+Order the parts, starting with a longest singleton run when present.
+The order affects only the amount of work. Encode a finite set of
+nonnegative integers by the corresponding bits in a natural number.
+Define
+\begin{align*}
+  \E&=\{(a,d):1\leq d\leq p,\ 1\leq a\leq N-(p-1)d\},\\
+  U&=\{512d+a:(a,d)\in\E\},\\
+  S&=\{512d-jd:1\leq d\leq p,\ 0\leq j<p\},\qquad
+  M(X)=\bigcup_{z\in X}(z+S).
+\end{align*}
+Whenever $z=a+jd$ hits a progression, $512d+a$ belongs to $M(\{z\})$.
+The algorithm needs only this implication, so any extra marked bits
+can at worst retain more options.
+
+At a node let $C$ be the chosen sites and $F$ the union of the
+intervals of all parts strictly after the current one. Compute
+\[
+    R=U\setminus\bigl(M(C)\cup M(F)\bigr).
+\]
+Discard a current option $O$ if $R\not\subseteq M(O)$. Otherwise
+recurse with chosen sites $C\cup O$. A node rejects if each option
+is discarded or leads to a rejecting child. A leaf with no parts
+remaining returns false. The search starts with $C=\varnothing$.
+
+\begin{lemma}\label{sound}
+Rejection excludes every transversal following the given pattern.
+\end{lemma}
+\begin{proof}
+If a completion exists, its current option must cover all bits in
+$R$, since its remaining sites belong to $F$. This option therefore
+survives and its child admits a completion. Induction on the number
+of parts reaches a leaf, which cannot reject.
+
+For the formal certificate, take all progressions missing $C$ and
+$F$ as mandatory. Any option hitting each of these passes the bit
+test. If the node rejects, every such option therefore has a
+rejecting child. Inductively their certificates, together with the
+mandatory progressions, form a step of the block checker in
+\cite{project}. This proves the implication used in the Lean proof.
+\end{proof}
+
+\begin{proposition}\label{finite}
+For each of the four primes $13,17,19,23$ we have $\tau_p(N)\geq p+2$.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+For every $0\leq x\leq y<p$ the computation checks that the ordered
+parts realize the prescribed occupancy pattern and that the root
+rejects. The table gives the full inputs and totals. The progression
+count is $\sum_{d=1}^p(N-(p-1)d)$. Each row is evaluated in the
+indicated Lean module.
+\begin{center}
+\begin{tabular}{rrrrrl}
+\hline
+$p$ & $N$ & Size excluded & Progressions & Patterns & Module\\
+\hline
+13 & 159 & 14 & 975  & 91  & \texttt{Check13}\\
+17 & 275 & 18 & 2227 & 153 & \texttt{Check17}\\
+19 & 345 & 20 & 3135 & 190 & \texttt{Check19}\\
+23 & 509 & 24 & 5635 & 276 & \texttt{Check23}\\
+\hline
+\end{tabular}
+\end{center}
+All four conjunctions evaluate to true. By Lemmas~\ref{offsets}
+and~\ref{sound}, a transversal of size $p+1$ is impossible. Enlargement
+excludes all smaller sizes as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The endpoint bound for $5$ and $7$ follows from the corresponding
+block certificates in \cite{project}. For $11$ the 66 patterns are
+checked in \cite{eleven}. Proposition~\ref{finite} supplies the four
+remaining primes below $29$.
+
+For $p\geq29$ we invoke the complete residue class theorem of
+\cite{project}. A transversal of $[m+3]$ of size at most $p+1$
+would contain an entire residue class modulo $p$ in this interval.
+The classes of $1,2,3$ each have $p$ sites and are themselves
+progressions, so the transversal must meet all three. If its full
+class is one of these, two further hits are required. Otherwise
+the full class has $p-1$ sites and three further hits are required.
+Both cases require at least $p+2$ hits. The endpoint bound now
+holds for every prime in the stated range. Apply Lemma~\ref{endpoint}.
+\end{proof}
+
+\section{Verification and scope}
+The companion sources use Lean 4.35.0. The module \texttt{WordTrie}
+proves completeness of the run generator. The theorem
+\texttt{proofOfReject} in \texttt{Packed} constructs the certificate
+implication in Lemma~\ref{sound}. The module \texttt{Bridge} checks
+all placements against the imported block checker. In \texttt{Fast},
+the equality \texttt{fastAll\_correct} justifies precomputing $S$ and
+testing the residual set $R$ once per node.
+
+The four \texttt{Check} modules use \texttt{native\_decide}. Each
+adds one compiler-backed evaluation axiom to the final dependency
+report. The $11$ proof uses kernel reduction. The combined proof
+depends on the four evaluation axioms together with
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Thus independent reproduction of the four calculations matters.
+The third-party SAT solver used below contributes no Lean axiom.
+
+The module \texttt{Universal} partitions the primes and proves the
+endpoint and size statements conditional on the four tests.
+\texttt{Coloring} formalizes Lemma~\ref{colors} and restriction of
+colorings. In \texttt{AllPrime}, the four tests discharge the condition.
+The resulting declarations in namespace \texttt{MRST.Middle} are
+\texttt{allPrimeUpper}, \texttt{mixedThreshold} and \texttt{exactSizes}.
+In particular, \texttt{mixedThreshold} quantifies over every natural
+$n$ and gives the equivalence between existence of a valid coloring
+and $n<m+3$. The guide accompanying \texttt{replay.py} specifies
+the source revisions, commands and expected axiom reports.
+
+As a separate check, \texttt{independent.py} assigns one Boolean
+variable to every site, with a positive clause for each progression.
+Partition $[m]$ into $p-1$ progressions of length $p$ using step one,
+then use a second such partition with step $p-1$. In either partition
+each progression needs a first hit. Counting the remaining hits
+and all hits in the tail gives exactly $|H|-(p-1)$, bounded by two.
+Both encodings impose that bound. For $p=11,13,17,19,23$ the solver
+reports unsatisfiability. Removing the progression clauses through
+the last site permits the witness $\{1,2,p,2p,\dots,(p-1)p\}$ in
+every case. These solver outcomes provide a computational cross-check.
+
+\begin{thebibliography}{9}
+\bibitem{mrst}
+K. Maran, S. P. Reddy, D. Sharma and A. Tripathi,
+\emph{Some results on a class of mixed van der Waerden numbers},
+Rocky Mountain J. Math. \textbf{48} (2018), 885--904.
+\href{https://doi.org/10.1216/RMJ-2018-48-3-885}{doi:10.1216/RMJ-2018-48-3-885}.
+\bibitem{project}
+A. S. Donahue, \emph{MRST All Prime}, 2026.
+\href{https://github.com/0thernes/erdos142-mrst-all-prime/tree/bc1decf57c303804575d6f3299f13d32f3135555}{Lean sources at revision \texttt{bc1decf}}.
+See \texttt{MRST.MainTheorem}, \texttt{MRST.SmallPrimes} and
+\texttt{MRST.SmallPrimesCore}.
+\bibitem{eleven}
+A. S. Donahue, \emph{A kernel-checkable exclusion for eleven-term
+progression transversals}, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/ffd3fb677f8b5767dbc4d68e6c9b45543b4ea30b/lab/prime_thresholds/kernel11}{Atlas source, paper and replay at revision \texttt{ffd3fb6}}.
+\bibitem{atlas}
+A. S. Donahue, \emph{Prime-length transversal study}, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/250907b64780d6dceaee4e4ff238b8126fae35b9/lab/prime_thresholds}{Atlas computations at revision \texttt{250907b}}.
+\end{thebibliography}
+\end{document}

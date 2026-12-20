@@ -1,0 +1,69 @@
+name: Prime, cap and exponent evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/capset_packing/**'
+      - 'lab/capset_world_record/**'
+      - 'lab/prime_thresholds/allprime/**'
+      - 'lab/upper_comparison/**'
+      - '.github/workflows/three-studies.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check study artifacts and exact arithmetic
+        run: |
+          for dir in lab/capset_packing lab/upper_comparison lab/prime_thresholds/allprime; do
+            (cd "$dir" && sha256sum -c SHA256SUMS)
+          done
+          python3 -I -B lab/capset_packing/check.py lab/capset_world_record
+          git clone --quiet https://github.com/0thernes/erdos142-mrst-all-prime.git "$RUNNER_TEMP/mrst"
+          python3 -I -B lab/prime_thresholds/allprime/replay.py --mrst "$RUNNER_TEMP/mrst" --inputs-only
+      - name: Independently generate and solve all five interval encodings
+        working-directory: lab/prime_thresholds/allprime
+        run: |
+          python3 -m pip install python-sat==1.9.dev25
+          python3 -B independent.py > "$RUNNER_TEMP/observed.jsonl"
+          python3 -B compare_sat.py "$RUNNER_TEMP/observed.jsonl"
+      - name: Check the four scalar systems and the Lean comparisons
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.35.0
+          python3 -I -B lab/upper_comparison/verify.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [packing, primes]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+      - name: Replay the conditional packing theorem and inspect its assumptions
+        if: matrix.study == 'packing'
+        run: |
+          elan toolchain install leanprover/lean4:v4.36.0
+          python3 -I -B lab/capset_packing/replay.py lab/capset_world_record "$RUNNER_TEMP/packing"
+      - name: Rebuild 34 modules with four native evaluation dependencies
+        if: matrix.study == 'primes'
+        run: |
+          elan toolchain install leanprover/lean4:v4.35.0
+          git clone --quiet https://github.com/0thernes/erdos142-mrst-all-prime.git "$RUNNER_TEMP/mrst"
+          python3 -I -B lab/prime_thresholds/allprime/replay.py --mrst "$RUNNER_TEMP/mrst"
