@@ -71,8 +71,13 @@ def replay(a,out):
             results[name][thm]=hit[1]
             print(hit[0],flush=True)
     subprocess.run([sys.executable,'-B',str(HERE/'test_half_prime.py')],check=True)
+    actual = dict(lean=version.strip(), mathlib=rev, modules=results)
+    reference = json.loads((HERE / 'replay.json').read_text(encoding='utf-8'))
+    for field in ('mathlib', 'modules'):
+        require(actual[field] == reference[field], 'reference mismatch in ' + field)
     if a.receipt:
-        a.receipt.write_text(json.dumps(dict(lean=version.strip(),mathlib=rev,modules=results),indent=2)+'\n',encoding='utf-8')
+        with a.receipt.open('x', encoding='utf-8', newline='\n') as output:
+            output.write(json.dumps(actual, indent=2) + '\n')
     print('PASS: eight modules built, six axiom reports verified and finite tests passed.')
 
 def main():
@@ -84,6 +89,8 @@ def main():
     p.add_argument('--scratch',type=Path,default=HERE)
     p.add_argument('--receipt',type=Path)
     args=p.parse_args()
+    if args.receipt and args.receipt.exists():
+        p.error('choose a new receipt path, existing files are preserved')
     with tempfile.TemporaryDirectory(prefix='half-prime-',dir=args.scratch.resolve()) as work:
         replay(args,Path(work))
 if __name__=='__main__':main()

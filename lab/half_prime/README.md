@@ -18,7 +18,7 @@ Lean checks the integer inequality for every length and both counts giving the u
 
 The proof uses one prime between $h$ and $2h$. Take a prime digit lift, cut off any number of equal-width strips and bound the discarded mass by subadditivity. The surviving block has enough mass for a gap of length $\lfloor n/h\rfloor$. The two capacities $h$ and $h-1$ exclude every crossing progression. The Lean declaration `HalfPrime.recover` derives the previous integer estimate unconditionally from Mathlib's [Bertrand theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html). The general ternary Goldbach theorem itself is outside this work.
 
-**Proof-checked refinement.** If $p+a+1=2h$, $p$ is prime, $a\ge0$, $t\ge1$ and $ta\le p$, then the denominator $2h-2$ in $2-2/(2h-2)$ improves to $2h-1-1/t$. For $k=16$ use $p=13$, $a=2$, $t=6$ to obtain $166/89$.
+**Proof-checked refinement.** If $p+a+1=2h$, $p$ is prime, $a$ is a nonnegative integer, and $t$ is a positive integer with $ta\le p$, the bound is $2-2/(2h-1-1/t)$. At $t=1$ this recovers the first estimate. The improvement is strict for $t>1$. For $k=16$ use $p=13$, $a=2$, $t=6$ to obtain $166/89$.
 
 **Derived on paper.** Applying the prime number theorem to the refined estimate gives the following bounds for $E_k=k^2(D_k-2+2/k)$.
 
@@ -38,14 +38,16 @@ git checkout --detach 56a005855ea17e0b0958f73ec801ae140b0a1679
 lake exe cache get Mathlib/NumberTheory/Bertrand.lean
 ~~~
 
-From the study directory run
+From the study directory, verify the distributed bytes before compiling. The example uses a POSIX shell. Write generated files to a separate directory so a replay leaves the reference receipt and PDF unchanged.
 
 ~~~sh
+sha256sum -c SHA256SUMS.txt
+out=$(mktemp -d)
 python -B test_half_prime.py
-python -B replay.py --mathlib /path/to/mathlib4 --receipt replay.json
-tectonic HalfPrime.tex
+python -B replay.py --mathlib /path/to/mathlib4 --receipt "$out/actual.json"
+tectonic --outdir "$out" HalfPrime.tex
 ~~~
 
-The two original modules may sit next to the new sources as in the portable package or under `uniform_variation` and `prime_block_doubling` in the enclosing lab. Pass `--lab /path/to/lab` for a separate lab checkout. Use `--overlay` only for a matching supplemental cache. The replay trusts the compiled Mathlib prerequisites, checks the revision and four source digests, rebuilds eight modules in a fresh directory, and verifies six axiom reports against exactly `propext`, `Classical.choice` and `Quot.sound`. The two Mathlib sources are recompiled with their original module names. The setup files locate the isolated artifacts without writing into Mathlib.
+The replay compares the pinned Mathlib revision, module hashes and theorem dependencies with [the reference receipt](replay.json). The local platform identifier may differ. The two original modules may sit next to the new sources as in the portable package or under `uniform_variation` and `prime_block_doubling` in the enclosing lab. Pass `--lab /path/to/lab` for a separate lab checkout. Use `--overlay` only for a matching supplemental cache. The replay trusts the compiled Mathlib prerequisites, checks the revision and four source digests, rebuilds eight modules in a fresh directory, and verifies six axiom reports against exactly `propext`, `Classical.choice` and `Quot.sound`. The two Mathlib sources are recompiled with their original module names. The setup files locate the isolated artifacts without writing into Mathlib.
 
 The separate finite checks solve a minimum hitting-set problem on every positive-step progression. They cover 252 small pairs, 21 endpoint pairs and 3,456 parameter checks. These examples provide independent regression tests. They cannot establish a universal bound.
