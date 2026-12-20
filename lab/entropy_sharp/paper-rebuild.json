@@ -1,0 +1,116 @@
+{
+  "engine": "Tectonic 0.17.0+20260731",
+  "pymupdf": "2.2",
+  "studies": {
+    "Sharp": {
+      "tex": "f5caa1de3606745808a04377a21bf4922a7061a17039c499dc934e41362fe01d",
+      "published": {
+        "source_name": "Sharp.pdf",
+        "sha256": "521727bdcf50b1ce192aff0e1296c1d455425c17f3f9c5682ff0663c629d66f9",
+        "pages": 6,
+        "author": "Alexander Stephen Donahue",
+        "title": "The sharp deletion penalty for independent sets in triple systems",
+        "page_text": [
+          "6bde5027535b3b9264b9febdb9c4182dc2bd6e90485d96f1e5349ca9b5126d5b",
+          "deae7b85cf1b82c203f36f0813b581aca7aa05ed7c1d605f420f6558c8fce125",
+          "7a0ede50e8066368b6d851304decab141c180f1331cbe07488c87b9db3198b9d",
+          "b4191ac2c790a1c61ab6ad0aa5596ee9bdfe10b8b456e557d89223bc640638de",
+          "0f7e14f1b82a420fa2aeca915dc4c0e4400dbc9e3bc43f4d09e9a0b13629f5a1",
+          "0e413f6d07a07bd12b2c6e679a3a0454a6212343fa3e05f10bf3b9043cb4df5d"
+        ],
+        "page_render_100dpi": [
+          "74e50edf0d9b7027010ee6446d9957001079bd0e74b514d79c24d2b8cfce4833",
+          "7bff4b82f9924525db5ed991fb5cd6c6822d30785e96acee2ce84f019c79fa84",
+          "408d90c3c1e73de772a2c6c923f09c78aa25c06dcf04ff385579e67f49471f6d",
+          "0ac566800ecac9e9a5bf8bee9f6371fc1ae62fbeceba05f42a2538af49ccc41f",
+          "4c26027e0758346a0206d1ab609e4ac6b86a98758f64dbd0741618c79d475894",
+          "958efec5e4a8921893fd2fb141301ea28e1f60fd950a221d8564684d0a6dad14"
+        ],
+        "uris": [
+          "https://orcid.org/0009-0006-8168-9648",
+          "https://www.erdosproblems.com/142",
+          "https://github.com/0thernes/erdos-142-atlas/tree/47aed916e5ed328c8f0813d79f5c3d71f38b4c72/lab/entropy_distance",
+          "https://arxiv.org/abs/2611.39808"
+        ]
+      },
+      "rebuilt": {
+        "source_name": "Sharp.pdf",
+        "sha256": "37936524792be543a5a754474d748d47a1d047d54de6b16d1d76cdb6f1269bf7",
+        "pages": 6,
+        "author": "Alexander Stephen Donahue",
+        "title": "The sharp deletion penalty for independent sets in triple systems",
+        "page_text": [
+          "6bde5027535b3b9264b9febdb9c4182dc2bd6e90485d96f1e5349ca9b5126d5b",
+          "deae7b85cf1b82c203f36f0813b581aca7aa05ed7c1d605f420f6558c8fce125",
+          "7a0ede50e8066368b6d851304decab141c180f1331cbe07488c87b9db3198b9d",
+          "b4191ac2c790a1c61ab6ad0aa5596ee9bdfe10b8b456e557d89223bc640638de",
+          "0f7e14f1b82a420fa2aeca915dc4c0e4400dbc9e3bc43f4d09e9a0b13629f5a1",
+          "0e413f6d07a07bd12b2c6e679a3a0454a6212343fa3e05f10bf3b9043cb4df5d"
+        ],
+        "page_render_100dpi": [
+          "74e50edf0d9b7027010ee6446d9957001079bd0e74b514d79c24d2b8cfce4833",
+          "7bff4b82f9924525db5ed991fb5cd6c6822d30785e96acee2ce84f019c79fa84",
+          "408d90c3c1e73de772a2c6c923f09c78aa25c06dcf04ff385579e67f49471f6d",
+          "0ac566800ecac9e9a5bf8bee9f6371fc1ae62fbeceba05f42a2538af49ccc41f",
+          "4c26027e0758346a0206d1ab609e4ac6b86a98758f64dbd0741618c79d475894",
+          "958efec5e4a8921893fd2fb141301ea28e1f60fd950a221d8564684d0a6dad14"
+        ],
+        "uris": [
+          "https://orcid.org/0009-0006-8168-9648",
+          "https://www.erdosproblems.com/142",
+          "https://github.com/0thernes/erdos-142-atlas/tree/47aed916e5ed328c8f0813d79f5c3d71f38b4c72/lab/entropy_distance",
+          "https://arxiv.org/abs/2611.39808"
+        ]
+      },
+      "diff": [],
+      "issues": []
+    },
+    "Unmatched": {
+      "tex": "3e26b0047701be10f75a0a9054fd06b9aa6424a9ba7eec4355a8f468066071c5",
+      "published": {
+        "source_name": "Unmatched.pdf",
+        "sha256": "c2692960111fdecd1fc7b87bff964bbce16148d777864cbb6701cdf3252a91ab",
+        "pages": 3,
+        "author": "Alexander Stephen Donahue",
+        "title": "Counting independent sets in triple systems with unmatched triples",
+        "page_text": [
+          "c359fbd988d3f812848d8458f75843a251e1d983347e9d4ca6e5614fecab1025",
+          "498de57d2b11c6844dd67c0915e4d45366cbe4f747c9ae7eeb8b7fd88bd065d4",
+          "a2a3e15334886f96c072dbbf2623d4bb236d4130972afdd01812c2a543374dcf"
+        ],
+        "page_render_100dpi": [
+          "a5cec687ed8d48f65d4711a0101eaefda56b5cee6cde31e835f846b3212fa7c8",
+          "5cc5af722323e36af09d2be48dafaad4d436665ee9c47064f0aaacd1ea1eed75",
+          "f2df25bf5e1f4ec8006b0e8d9c3a5bf89cc65db08371d7551801d700e30e30b1"
+        ],
+        "uris": [
+          "https://orcid.org/0009-0006-8168-9648",
+          "https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.2.0"
+        ]
+      },
+      "rebuilt": {
+        "source_name": "Unmatched.pdf",
+        "sha256": "79534a62499ef31116feab831e2301c0a7d87a4c66ca61b6ac3f37b66cd7e5f9",
+        "pages": 3,
+        "author": "Alexander Stephen Donahue",
+        "title": "Counting independent sets in triple systems with unmatched triples",
+        "page_text": [
+          "c359fbd988d3f812848d8458f75843a251e1d983347e9d4ca6e5614fecab1025",
+          "498de57d2b11c6844dd67c0915e4d45366cbe4f747c9ae7eeb8b7fd88bd065d4",
+          "a2a3e15334886f96c072dbbf2623d4bb236d4130972afdd01812c2a543374dcf"
+        ],
+        "page_render_100dpi": [
+          "a5cec687ed8d48f65d4711a0101eaefda56b5cee6cde31e835f846b3212fa7c8",
+          "5cc5af722323e36af09d2be48dafaad4d436665ee9c47064f0aaacd1ea1eed75",
+          "f2df25bf5e1f4ec8006b0e8d9c3a5bf89cc65db08371d7551801d700e30e30b1"
+        ],
+        "uris": [
+          "https://orcid.org/0009-0006-8168-9648",
+          "https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.2.0"
+        ]
+      },
+      "diff": [],
+      "issues": []
+    }
+  }
+}

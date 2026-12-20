@@ -1,0 +1,324 @@
+{
+  "study_commit": "ab6e91463edb9030c44435e3780ad1ee93f5de01",
+  "zip_sha256": "8950c73d90f64e5ed4edd60f3a1dc01f952da36ac4ea558a192557beffd698f6",
+  "atlas_git": "3a25d2384a19d65ab5dbe3529eab4574aba89cd1",
+  "inputs": {
+    "CycleWitness": "0c583a5ab4d2aac731ab79bf46c57a40ef77848f5a4f9e0f5c162dcdbe109379",
+    "Deletion": "6c8e348351ad7e856a4f01ee894b8b5cbfb94da85da858c1a2d2e35645cb2cee",
+    "Cover": "bf5ba0ba657b0d1244f3ce390d234684367605225bf845de52655a43d7850070",
+    "Accounting": "97524eb14b3f89e6f9629d7852f4f0a1479df58e5073e2aaf63ad348741537d0",
+    "Average": "af7141d192626b9559deeb75c075f32a42cb883d13552e5fc946ff37d0869aa9",
+    "BiasedPair": "607db6fd06d63a6419950ddf26cd38c4fb666b9497faf6507523ee35219904c5",
+    "CoverMatching": "9bdb29941c9965c8039c9d8750f218bc14f748bfd5c6de8017d082d42e634c2e",
+    "Credit": "863b268d7374811bf62279327804baf4a3a2bc66c63521ba50266bf43e8dfeed",
+    "Finner": "7adc61b6e2fed071d10c6b85081cdd51f8dadaec3e6041e57df811f0bfe799fe",
+    "HighDegree": "4e02f3a6b083f98504893f3e704a4bed45c236848ce4967141a86a3039973b82",
+    "Masks": "59fda66a6c71d320b616b389b35f135622e11b5ce08a3f08dd4ca83255995c25",
+    "Matching": "8ae95236b3ed2140d359e777c51a1eebe152a8e11c482c3321e6e21cda86b6a4",
+    "Perfect": "86c68c6fe55798f0c76b77ca6a1ab3ba2c239684a1fbdd92c9d24a5f9e2deb8c",
+    "Ports": "536836844b159ebdc8b646ede742834989993f062c33a24f5eda299f1e15ccd0",
+    "Residual": "892c6517f2de9de7c7bc4e5eaa27a0e06ffbd172cc7acf329b1d8b5991f208e9",
+    "Unmatched": "20379b47cd6dda7b2ea43a252b9e925be5e1d5967539da35f640dc378262141e"
+  },
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_manifest_sha256": "a7190d6c08899259e731c0d98b94fb540feb172f0dc7754be2a097ceae253f3d",
+  "mathlib_tracked_changes": [],
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "extra_packages": [
+    "aesop",
+    "batteries",
+    "importGraph",
+    "LeanSearchClient",
+    "plausible",
+    "proofwidgets",
+    "Qq"
+  ],
+  "transcript_sha256": "1f9ec174f7cb3fc3ff1fe24733cd3885f355369da7627c4b17724036f776bcd7",
+  "reports": {
+    "Cover": {
+      "E1.Cover.cover_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Cover.independent_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Deletion": {
+      "E1.Deletion.independent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "CycleWitness": {
+      "E1.CycleWitness.progression_iff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "E1.CycleWitness.subsets_complete": [
+        "propext",
+        "Quot.sound"
+      ],
+      "E1.CycleWitness.subsets_sound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "E1.CycleWitness.subsets_unique": [
+        "propext",
+        "Quot.sound"
+      ],
+      "E1.CycleWitness.subsets_length": [
+        "propext"
+      ],
+      "E1.CycleWitness.counterexample": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "HighDegree": {
+      "E1.Sharp.covers_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Sharp.independent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Matching": {
+      "E1.Matching.exists_best": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.Best.disjoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.Best.no_double_swap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.Best.common_source": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.Best.output_join": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.Best.no_double_output": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.Best.unmatched_single": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.Best.single_output": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "CoverMatching": {
+      "E1.Matching.Best.bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.of_matched": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Matching.independent_of_matched": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Finner": {
+      "E1.Finner.read_twice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Average": {
+      "E1.Finner.private_public": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Masks": {
+      "E1.Finner.eliminate_masks": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Finner.admissible_masked": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Finner.forced_scaled_bias": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Ports": {
+      "E1.Ports.single_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Ports.double_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Ports.paid": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Ports.free_forced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Ports.source_eval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Ports.source_test": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Ports.one_forced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Ports.two_forced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Perfect": {
+      "E1.Perfect.pair_moment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Perfect.independent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Accounting": {
+      "E1.Accounting.settle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Accounting.Stage.bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Accounting.independent_of_stage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Unmatched": {
+      "E1.Reduce.outside": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Reduce.eliminate_exposed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "BiasedPair": {
+      "E1.Biased.pair_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Biased.pair_moment_strong": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Residual": {
+      "E1.Residual.extraction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Residual.product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Residual.count_product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Credit": {
+      "E1.Credit.row": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Credit.weighted_count": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Credit.ordinary_count": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1.Credit.sharp_count": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "replay_script_sha256": "3e58e65e24e224f1aac06e024779cbc3ee5c7a7a87ff9ecceb13bf541af1d2f2",
+  "run_date": "2026-12-20",
+  "release_url": "https://github.com/0thernes/erdos-142-atlas/releases/tag/counting-v1.3.0",
+  "scope": "Clean build of all 16 study modules against prebuilt Mathlib dependencies. Only explicit #print axioms requests appear in reports."
+}

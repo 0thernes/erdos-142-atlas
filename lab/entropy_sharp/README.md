@@ -60,6 +60,20 @@ For the [all-length comparison](../entropy_distance/distance.pdf), the weight on
 
 ## Reproduce the evidence
 
+### Clean replay of the published ZIP · 20 December 2026
+
+**Verified.** Starting with the [Counting v1.3.0 archive](https://github.com/0thernes/erdos-142-atlas/releases/download/counting-v1.3.0/Erdos-142-Counting-v1.3.0.zip) and no study object files, a single run compiled all 16 Lean modules with warnings treated as errors and replayed each with leanchecker. The [complete transcript](full-replay.txt) contains 51 explicit axiom reports. Only `propext`, `Classical.choice` and `Quot.sound` occur in those reports. The [run record](replay-record.json) includes the ZIP digest, source hashes, Lean version and [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). Mathlib and its dependencies were prebuilt. The earlier [supplement log](unmatched-replay.txt) records the four-module run.
+
+**Reading the formal statement.** In `Credit.sharp_count` the Lean parameter `t` is a lower bound on the paper's transversal number $\tau$, while `m` is a lower bound on the paper's deletion distance $t$. The theorem requires the degree bound, preferred matching and charge budget. The general result in `Accounting.lean` still requires `StageExists`. Kernel replay verifies these implications with their stated hypotheses.
+
+**Manuscripts.** Rebuilding both sources with Tectonic 0.17.0 in cached mode reproduced the extracted text, links and 100 dpi pixel samples of all nine published pages. The [comparison](paper-rebuild.json) includes hashes for each page, source and PDF. PDF bytes may differ across builds.
+
+### Check the records in this checkout
+
+With Python 3.10 or later, run `python -B audit_replay.py`. It compares all 16 source hashes, checks the recorded statements and dependencies, reruns the exact rational tests and rejects six damaged transcripts. This is a consistency test. The released ZIP predates these additional records. To perform an independent kernel replay, use the commands below. Save fresh output from `replay.py` to a UTF-8 file and pass it to `python -B audit_replay.py --log path/to/output.txt` to compare the results. A matching log alone cannot establish who ran the compiler.
+
+### Rebuild the proofs and papers
+
 Keep the sibling studies [entropy_e1](../entropy_e1) and [entropy_distance](../entropy_distance). From this directory use Python 3.10 or later, Lean 4.35.0 and matching Mathlib, with Lean and leanchecker on PATH and the built dependency directories on LEAN_PATH.
 
 ```text

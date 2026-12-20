@@ -1,0 +1,87 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling Cover bf5ba0ba657b0d1244f3ce390d234684367605225bf845de52655a43d7850070
+'E1.Cover.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Cover.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Deletion 6c8e348351ad7e856a4f01ee894b8b5cbfb94da85da858c1a2d2e35645cb2cee
+'E1.Deletion.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling CycleWitness 0c583a5ab4d2aac731ab79bf46c57a40ef77848f5a4f9e0f5c162dcdbe109379
+'E1.CycleWitness.progression_iff' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_complete' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_sound' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_unique' depends on axioms: [propext, Quot.sound]
+'E1.CycleWitness.subsets_length' depends on axioms: [propext]
+'E1.CycleWitness.counterexample' depends on axioms: [propext, Quot.sound]
+Compiling HighDegree 4e02f3a6b083f98504893f3e704a4bed45c236848ce4967141a86a3039973b82
+'E1.Sharp.covers_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Sharp.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Matching 8ae95236b3ed2140d359e777c51a1eebe152a8e11c482c3321e6e21cda86b6a4
+'E1.Matching.exists_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.Best.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.Best.no_double_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.Best.common_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.Best.output_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.Best.no_double_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.Best.unmatched_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.Best.single_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling CoverMatching 9bdb29941c9965c8039c9d8750f218bc14f748bfd5c6de8017d082d42e634c2e
+'E1.Matching.Best.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.of_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Matching.independent_of_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Finner 7adc61b6e2fed071d10c6b85081cdd51f8dadaec3e6041e57df811f0bfe799fe
+'E1.Finner.read_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Average af7141d192626b9559deeb75c075f32a42cb883d13552e5fc946ff37d0869aa9
+'E1.Finner.private_public' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Masks 59fda66a6c71d320b616b389b35f135622e11b5ce08a3f08dd4ca83255995c25
+'E1.Finner.eliminate_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Finner.admissible_masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Finner.forced_scaled_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Ports 536836844b159ebdc8b646ede742834989993f062c33a24f5eda299f1e15ccd0
+'E1.Ports.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Ports.double_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Ports.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Ports.free_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Ports.source_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Ports.source_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Ports.one_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Ports.two_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Perfect 86c68c6fe55798f0c76b77ca6a1ab3ba2c239684a1fbdd92c9d24a5f9e2deb8c
+'E1.Perfect.pair_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Perfect.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Accounting 97524eb14b3f89e6f9629d7852f4f0a1479df58e5073e2aaf63ad348741537d0
+'E1.Accounting.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Accounting.Stage.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Accounting.independent_of_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Unmatched 20379b47cd6dda7b2ea43a252b9e925be5e1d5967539da35f640dc378262141e
+'E1.Reduce.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Reduce.eliminate_exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling BiasedPair 607db6fd06d63a6419950ddf26cd38c4fb666b9497faf6507523ee35219904c5
+'E1.Biased.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Biased.pair_moment_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Residual 892c6517f2de9de7c7bc4e5eaa27a0e06ffbd172cc7acf329b1d8b5991f208e9
+'E1.Residual.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Residual.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Residual.count_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Credit 863b268d7374811bf62279327804baf4a3a2bc66c63521ba50266bf43e8dfeed
+'E1.Credit.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Credit.weighted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Credit.ordinary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.Credit.sharp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Cover
+Replaying Deletion
+Replaying CycleWitness
+Replaying HighDegree
+Replaying Matching
+Replaying CoverMatching
+Replaying Finner
+Replaying Average
+Replaying Masks
+Replaying Ports
+Replaying Perfect
+Replaying Accounting
+Replaying Unmatched
+Replaying BiasedPair
+Replaying Residual
+Replaying Credit
+Compiled and replayed 16 modules.
+The general upper bound in Accounting.lean assumes StageExists.
+Credit.sharp_count requires the charge budget and degree bound.
