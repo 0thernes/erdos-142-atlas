@@ -11,6 +11,31 @@ Write $r_k(N)$ for the largest size of a subset of $\{0,\ldots,N-1\}$ containing
 | Can one infinite set track the finite optimum? | [Prefix profiles, 5 pages](lab/prefix_profiles/Prefixes.pdf) | [Cluster values](lab/prefix_profiles/Cluster.lean) · [All lengths](lab/prefix_profiles/Uniform.lean) · [Sharpness](lab/prefix_profiles/Sharp.lean) | [47 declarations](lab/prefix_profiles/replay.txt) · [Enumeration](lab/prefix_profiles/finite.txt) |
 | Can one fixed adjacent pair have a growing gap? | [Persistent gaps, 4 pages](lab/adjacent_persistence/Gaps.pdf) | [Transfer](lab/adjacent_persistence/Gap.lean) · [Selection](lab/adjacent_persistence/Selection.lean) · [Explicit inputs](lab/adjacent_persistence/Consequence.lean) | [24 declarations](lab/adjacent_persistence/replay.txt) · [Finite controls](lab/adjacent_persistence/finite.txt) |
 
+## Verify the three studies
+
+**SP-46 and SP-35 · issue · verified.** These are the current study packages. The table above describes the earlier proofs.
+
+| Study | What to inspect | Evidence boundary |
+| --- | --- | --- |
+| [Strict quarter](lab/strict_quarter/StrictQuarter.pdf) · [TeX](lab/strict_quarter/StrictQuarter.tex) | [Every finite competitor](lab/strict_quarter/Audit.lean) · [24 reports](lab/strict_quarter/replay.txt) | **proof-checked** for every length. The witness is existential in the final statement. |
+| [Paired prefixes](lab/paired_prefix/Prefix.pdf) · [TeX](lab/paired_prefix/Prefix.tex) | [Final estimates](lab/paired_prefix/Limits.lean) · [14 reports](lab/paired_prefix/replay.txt) | **proof-checked** with a growth hypothesis for $203/800$. The logarithmic-density statement is **derived** using Behrend. |
+| [Translated gaps](lab/translated_gaps/Adjacent.pdf) · [TeX](lab/translated_gaps/Adjacent.tex) | [Uniform window bound](lab/translated_gaps/Window.lean) · [9 reports](lab/translated_gaps/replay.txt) | **proof-checked** finite inequality. The density-zero conclusion is **derived** using Szemerédi. Sparse exceptions remain possible. |
+
+From an LF checkout with Python 3.9 or later run the first command for a static check. The second also recompiles the three studies with Lean 4.35.0 on PATH and checks the exact dependency lists. Shared modules occur in more than one study.
+
+```sh
+python -B scripts/check_prefix_releases.py
+python -B scripts/check_prefix_releases.py --lean
+```
+
+For an independent comparison, download the ZIP assets from the [strict quarter release](https://github.com/0thernes/erdos-142-atlas/releases/tag/strict-quarter-v1.0.0) and [paired and translated release](https://github.com/0thernes/erdos-142-atlas/releases/tag/paired-prefixes-translated-gaps-v1.0.0) into the same directory. Use the named study ZIPs, since GitHub's automatic source archives contain the entire Atlas.
+
+```sh
+python -B scripts/check_prefix_releases.py --archives path/to/downloads
+```
+
+The [recorded revisions and SHA-256 values](scripts/prefix_releases.json) identify the release bytes. The checker reads each archive in memory, verifies its internal inventory and compares Lean, replay, TeX and PDF files with this checkout. Current README files can carry later corrections. These comparisons establish consistency with the recorded artifacts. They do not authenticate authorship, establish priority or replace review of the formal statement. To rebuild a paper, copy its linked TeX file to a clean directory and run `tectonic` with that filename. PDF metadata can vary between builds.
+
 ## SP-46 · Fix the set
 
 **Affirmative · proof-checked.** The [strict quarter proof](lab/strict_quarter/README.md) gives a single infinite set and a fixed integer $q>0$ such that $(q+1)r_3(N)\le 4q A(N)$ for every $N$. [Strict.strict_quarter](lab/strict_quarter/StrictQuarter.lean) and [the direct comparison with every finite competitor](lab/strict_quarter/Audit.lean) use the Lean standard library. The proof uses a shifted optimizer, seventeen windows and a growth contradiction. The optimal constant remains open. The results below describe the earlier constructions.

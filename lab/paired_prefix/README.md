@@ -2,7 +2,7 @@
 
 **SP-46 · gap · Study 1.0.0 · 17 December 2026**
 
-[Paper](Prefix.pdf) · [LaTeX](Prefix.tex) · [Lean conclusions](Limits.lean) · [Replay log](replay.txt) · [Open question](https://github.com/0thernes/erdos-142-atlas/issues/8)
+[Paper](Prefix.pdf) · [LaTeX](Prefix.tex) · [Lean conclusions](Limits.lean) · [Replay log](replay.txt) · [Resolved question](https://github.com/0thernes/erdos-142-atlas/issues/8)
 
 Write $r(n)=r_3(n)$ for the finite maximum on $[0,n)$ and $A(n)$ for the number of points of $A$ below $n$. A single optimizer on $[0,9m)$ supplies the new points in $[2m,3m)$ and $[6m,11m)$. The two groups can interact, but all their points come from one translate of a progression-free set.
 
@@ -12,7 +12,9 @@ Write $r(n)=r_3(n)$ for the finite maximum on $[0,n)$ and $A(n)$ for the number 
 | If $100r(9m)\ge899r(m)$ eventually, some infinite free set satisfies $800A(n)\ge203r(n)$ eventually. | **proof-checked** in `Burst.conditional`. | The hypothesis has not been established. |
 | The same conclusion follows if $3200r(2m)\ge6399r(m)$ eventually. | **proof-checked** in `Burst.dyadic`. | The all-length doubling limit in [Atlas issue 9](https://github.com/0thernes/erdos-142-atlas/issues/9) for triples would suffice. |
 
-The first statement uses a decision rule whose tolerance tends to zero. The conditional result uses a fixed tolerance. The two conclusions can involve different sets. All three questions about the unrestricted strict liminf, a specific adjacent index with full divergence, and the fixed-length equivalent remain open here.
+The first statement uses a decision rule whose tolerance tends to zero. The conditional result uses a fixed tolerance. The two conclusions can involve different sets.
+
+**SP-46 · issue · proof-checked.** The later [strict quarter proof](../strict_quarter/README.md) establishes a smaller unconditional gain at every prefix. The $203/800$ estimate above remains conditional. The [released paper](https://github.com/0thernes/erdos-142-atlas/releases/tag/paired-prefixes-translated-gaps-v1.0.0) records the state on 17 December. Full divergence at a prescribed adjacent index and the fixed-length equivalent remain open.
 
 ## Reproduction
 

@@ -1,0 +1,41 @@
+{
+  "archives": {
+    "SP46-Strict-Quarter-v1.0.0.zip": {
+      "commit": "55c7981d9144c6d05a0a051f758d0a3d0f1f859c",
+      "release": "https://github.com/0thernes/erdos-142-atlas/releases/tag/strict-quarter-v1.0.0",
+      "studies": [
+        "strict_quarter"
+      ],
+      "sha256": "5df040379b65a8ab2ed4874666b78eb552913f0fa0fbcecb48cfefe66abee963"
+    },
+    "Paired-Prefixes-and-Translated-Gaps-v1.0.0.zip": {
+      "commit": "f9b941ce66ac05a41e738d866e401f4ecfd8adb7",
+      "release": "https://github.com/0thernes/erdos-142-atlas/releases/tag/paired-prefixes-translated-gaps-v1.0.0",
+      "studies": [
+        "paired_prefix",
+        "translated_gaps"
+      ],
+      "sha256": "d5eecbda6965630a824d5b0ba1ba8c193f3ba9e5ba884b02d86397c85d846ed7"
+    }
+  },
+  "files": {
+    "strict_quarter": {
+      "replay.py": "3dccea2d449faa6fcb373728a6d00cfe61cc8a7adbb85f8f1caac8c99b6c4b1f",
+      "replay.txt": "21b7ef9caaa21777fb04537641e19924a791cde33068b72992cb7f0a7ee3d0e4",
+      "StrictQuarter.pdf": "44f90fbcf6a5c8547bf9931aa35869eef0434a1d8578553906d7dc3c9241d90f",
+      "StrictQuarter.tex": "42412a80978b6be4e217bf9e551069367c0c054a6e0e4db38ae5408732b03179"
+    },
+    "paired_prefix": {
+      "Prefix.pdf": "bf79eda3744686f5e3083a0cfd70de59a765dc0ddb1b4526d86cfcc31ce41fc7",
+      "Prefix.tex": "1d6b4bbd9335bec94099ef53a5df3144e97fd2add513bbc08c591d59f369cb78",
+      "replay.py": "687dc4358278f301ebd1fd7492aae5ad2362cf7a151eec1e1229f32d2a0cd4e3",
+      "replay.txt": "baeaba62e25ebedf07bbe8e2d3d694b50461bb405ecf3f438aef092d4b35fae4"
+    },
+    "translated_gaps": {
+      "Adjacent.pdf": "e0e860bed62f2e2c9a1240404df6131941200ac3928fcb4323f4d347955d393a",
+      "Adjacent.tex": "4d7c7c4936d87517b11c38137a6980d3f0709d75866cb17c053e27ad90a3070e",
+      "replay.py": "fef3769b0709a1cbce4692d4dfc24e64e14e8184800e98219e038ce14bb376b0",
+      "replay.txt": "dd4d7234daa0883e2dc8699a1e8a6be28617f19a86c27a34d1440fc4abe0c4fc"
+    }
+  }
+}

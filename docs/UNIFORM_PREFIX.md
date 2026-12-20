@@ -1,6 +1,6 @@
 # Uniform prefixes and the interval maximum
 
-**12 December 2026 · Research guide**
+**Research guide · 12 December 2026 · Triple case updated 20 December 2026**
 
 Erdős [problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula at fixed progression length. This edition investigates a different quantifier in the same extremal problem. Each prefix of one infinite set must preserve every earlier membership decision.
 
@@ -12,7 +12,7 @@ Erdős [problem 142](https://www.erdosproblems.com/142) asks for an asymptotic f
 | Can the loss always be smaller than order 1/k? | [Two-prefix obstruction](../lab/uniform_prefix/Obstruction.lean) and [matching witness](../lab/uniform_prefix/Attain.lean) give the exact minimum worst loss on that pair for k congruent to 3 modulo 6, starting at 9. | Find the optimal unrestricted coefficient or show how it varies with k. |
 | What changes if the first finitely many lengths are ignored? | [The paper](../lab/uniform_prefix/Paper.pdf) proves that the specified gaps force a late loss of at least 4/(k+1). | The two-prefix obstruction alone gives no conclusion for the unrestricted limiting problem. |
 | How regular is the finite maximum itself? | [Oscillation and all shorter lengths](../lab/dyadic_regularity/README.md) control all but a sparse set of scales. | Eliminate sparse exceptions for the true maximum and determine a main term. |
-| How does this relate to earlier infinite constructions? | [The triple-free study](../lab/prefix_profiles/README.md) gives a uniform quarter bound and optimal limsup one for triples. | The best liminf for triples remains open here. |
+| How does this relate to earlier infinite constructions? | The [strict quarter theorem](../lab/strict_quarter/README.md) beats $1/4$ at every positive length. [The earlier study](../lab/prefix_profiles/README.md) gives optimal limsup one for a different set. | The best liminf for triples remains open here. |
 | How strong is the external Behrend evidence? | [Independent finite verification](../lab/issue6_review/README.md) records the scope of the numerical check of the latest comparator in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6). | Check the geometric deduction and transfer separately. |
 
 ## Verification

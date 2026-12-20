@@ -4,7 +4,9 @@
 
 Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID](https://orcid.org/0009-0006-8168-9648)
 
-[Paper](TwoSchedules.pdf) · [LaTeX](TwoSchedules.tex) · [Lean](TwoSchedules.lean) · [Dependency output](axioms.txt) · [Finite checks](finite.txt) · [Open question](https://github.com/0thernes/erdos-142-atlas/issues/8)
+[Paper](TwoSchedules.pdf) · [LaTeX](TwoSchedules.tex) · [Lean](TwoSchedules.lean) · [Dependency output](axioms.txt) · [Finite checks](finite.txt) · [Resolved question](https://github.com/0thernes/erdos-142-atlas/issues/8)
+
+**SP-46 · issue · proof-checked.** The [strict quarter theorem](../strict_quarter/README.md) resolves the unrestricted question. Here the two schedules are constrained by separate gap inequalities. For example, the [paired construction](../paired_prefix/README.md) uses a second interval with $M=3m$, $G=6m$ and next horizon $11m$. For $m>0$ it violates $3m+11m\le 2(6m)$. Both pieces come from the same progression-free optimizer.
 
 Can the second schedule always fill the gaps left by the first? Give each schedule its own sequences of natural numbers with $M_0>0$, $2M_i\le G_i\le M_{i+1}$ and $M_i+M_{i+1}\le 2G_i$. Count the sites below $x$ in its intervals $[G_i,M_{i+1})$ and call the resulting count $F(x)$. Neither schedule needs fixed ratios or a prescribed phase.
 
