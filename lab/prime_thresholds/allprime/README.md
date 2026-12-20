@@ -63,6 +63,12 @@ basename. Only use this for your own interrupted run. It checks the input
 manifest, completed outputs and logs before reusing them. For an independent
 verification run the default command in a fresh directory.
 
+## Hosted evidence
+
+The [clean 34-module build](https://github.com/0thernes/erdos-142-atlas/actions/runs/50676006102/job/156370606588) passed on commit `55655b6043c30f43c7b4a5a8e28aee6657dfcd1e`. The log names all four native dependencies in the final three results. This run predates downloadable receipts.
+
+On subsequent successful runs of the [three-study workflow](https://github.com/0thernes/erdos-142-atlas/actions/workflows/three-studies.yml), download the `primes` artifact for the desired revision and attempt. The workflow requests 30 days of retention. After extraction, run `sha256sum --strict --check SHA256SUMS` in that directory. Compare `revision.json` with the workflow run, `inputs.json` with the pinned source list, and `AllPrime.log` with the expected declarations below. The companion `packing` artifact describes a separate conditional theorem. Both are build records. To check the proofs independently, run the source commands above.
+
 ## Proof and trust boundary
 
 [WordTrie](WordTrie.lean) proves coverage of admissible runs.

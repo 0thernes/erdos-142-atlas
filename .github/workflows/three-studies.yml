@@ -67,3 +67,50 @@ jobs:
           elan toolchain install leanprover/lean4:v4.35.0
           git clone --quiet https://github.com/0thernes/erdos142-mrst-all-prime.git "$RUNNER_TEMP/mrst"
           python3 -I -B lab/prime_thresholds/allprime/replay.py --mrst "$RUNNER_TEMP/mrst"
+      - name: Validate and collect the completed replay
+        env:
+          STUDY: ${{ matrix.study }}
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          out = temp / "study-evidence"
+          out.mkdir()
+          if os.environ["STUDY"] == "primes":
+              [result] = Path("build").glob("replay-*/verified.json")
+              directory = result.parent
+              files = ["inputs.json", "AllPrime.log", "verified.json"]
+              record = json.loads(result.read_bytes())
+              if record["inputs"] != json.loads((directory / "inputs.json").read_bytes()):
+                  raise ValueError("Source manifests differ")
+              hashes = json.loads(Path("lab/prime_thresholds/allprime/sources.json").read_bytes())
+              modules = record["modules"]
+              if (len(modules) != 34 or record["inputs"]["sources_sha256"] != hashes
+                      or {key + ".lean" for key in modules} != set(hashes)):
+                  raise ValueError("Prime source inventory changed")
+              digest = hashlib.sha256((directory / "AllPrime.log").read_bytes()).hexdigest()
+              if digest != modules["AllPrime"]["sha256"]["AllPrime.log"]:
+                  raise ValueError("Final axiom report changed")
+          else:
+              directory = temp / "packing"
+              files = ["files.json", "finite.txt", "lean-version.txt", "CapTransfer.txt", "result.json"]
+              record = json.loads((directory / "result.json").read_bytes())
+              if record["result"] != "PASS" or record["axiom_reports"] != {"VerifyAxioms": 46, "CapTransfer": 9}:
+                  raise ValueError("Incomplete conditional packing evidence")
+          for name in files:
+              shutil.copyfile(directory / name, out / name)
+          meta = {k: os.environ["GITHUB_" + k] for k in ("REPOSITORY", "SHA", "RUN_ID", "RUN_ATTEMPT")}
+          (out / "revision.json").write_text(json.dumps(meta, indent=2) + "\n")
+          PY
+          cd "$RUNNER_TEMP/study-evidence"
+          sha256sum -- * > SHA256SUMS
+          sha256sum --strict --check SHA256SUMS
+      - name: Retain replay inputs, outcome and axiom reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.study }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/study-evidence/
+          if-no-files-found: error
+          retention-days: 30
