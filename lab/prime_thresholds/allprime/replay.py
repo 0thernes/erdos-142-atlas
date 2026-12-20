@@ -153,7 +153,7 @@ def main():
             check_reports(name, log.read_text("utf-8"))
             print("REUSED", name, flush=True)
             continue
-        cmd = LEAN + ["-j1", "-M1800", "-DwarningAsError=true"]
+        cmd = LEAN + ["-j1", "-M8192", "-DwarningAsError=true"]
         if name in MRST_FILES:
             cmd.append("-DautoImplicit=false")
         cmd.extend(["-o", name + ".olean", name + ".lean"])

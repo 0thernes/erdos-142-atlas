@@ -27,6 +27,8 @@ remains open.
 
 ## Replay from source
 
+The first hosted run [reached MaskRow2](https://github.com/0thernes/erdos-142-atlas/actions/runs/50671980969/job/156357869584) and exhausted the per-process Lean memory allowance. The serial replay now permits 8,192 MB per Lean process. The source pins, kernel decision procedures, warnings-as-errors setting and exact axiom comparisons are unchanged. Only a run that writes `verified.json` establishes a completed replay.
+
 Use Git, Python 3.10+ and Lean 4.35.0 via elan. Use complete clones with
 the two revisions below. From this directory run
 
@@ -47,7 +49,7 @@ For other locations use the --atlas, --mrst and --out options.
 
 A fresh run creates a new replay subdirectory under build.
 It copies the pinned dependency sources and this folder's eleven proof modules,
-restricts `LEAN_PATH` to that directory, then runs Lean serially with `-j1 -M1800`
+restricts `LEAN_PATH` to that directory, then runs Lean serially with `-j1 -M8192`
 and warnings treated as errors. It compiles eight MRST modules, fifteen Atlas
 modules including `Exact11`, and eleven campaign modules. Long finite checks
 can take several minutes each.
