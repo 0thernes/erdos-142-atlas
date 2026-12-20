@@ -22,12 +22,6 @@
         "ascii-operator": 77
       }
     },
-    "docs/ERRATA.md": {
-      "reason": "generated mirror of errata rows that quote source text verbatim",
-      "counts": {
-        "ascii-operator": 5
-      }
-    },
     "google-ai-search/FIDELITY.md": {
       "reason": "the search dump of another lane",
       "counts": {
