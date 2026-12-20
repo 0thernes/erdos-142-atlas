@@ -1,68 +1,100 @@
-# Replication Protocol — Erdős #142 Atlas
+# Reproducing an Atlas claim
 
-The document a reviewer follows to reproduce every number in this repository from a clean
-clone. It exists because the standard asks for it (B43) and because an atlas that cannot
-be re-derived is a collection of claims.
+Start with an exact Git revision. Record the revision, platform, tool versions and full
+command output. A result applies to the inputs and declaration checked. The fixed-length
+asymptotic in Erdős #142 remains open.
 
-## 0. Environment
+## 1. Identify the source and verify the distribution
 
-- Python 3.12. The repo's own code is standard-library only, except the optional
-  PyYAML, openpyxl and markdown used to render the white-paper pack.
-- No network access is needed for the lab, the tests, table generation or the audit.
-- The white-paper PDF additionally needs markdown and yaml; the audit needs pwsh
-  (PowerShell 7) or bash.
+In a clean clone, run these commands from the repository root with Python 3.12.
 
-## 1. Regenerate the registers
+    git rev-parse HEAD
+    git status --short
+    python -B scripts/make_manifest.py --check
 
-    python scripts/gen_tables.py
+The manifests cover committed Git blobs, excluding the two manifest files themselves.
+Check local changes separately. Matching hashes establish consistency with that revision.
+They cannot establish authorship, mathematical correctness or external peer review.
 
-Writes FINDINGS.tsv, BOUND_ZOO.csv, ZONES.csv, PORTALS.csv. The generator is the source
-of truth; the registers are outputs.
+## 2. Check the Lean inventory and selected evidence
 
-## 2. Run the lab
+    python -B scripts/lean_index.py
+    git diff --exit-code -- docs/LEAN_INDEX.md docs/LEAN_FENCE.tsv
+    python -B scripts/lean_sorry_fence_audit.py
+    python -B scripts/check_sorry_allowlist.py
 
-    python lab/analysis.py
+Read the [source inventory](docs/LEAN_INDEX.md) alongside the
+[trust disclosure](formalization.yaml). An admitted specification, a negative test
+and a completed proof play different roles. Static checks can identify certain tokens
+and count declarations. They do not elaborate terms or check imported axioms.
 
-Reads the cached per-cutoff records in lab/out/beta3_D*.json. Writes lab/out/results.json,
-lab/out/beta3.csv and lab/out/summary.md. The failure records at cutoffs 19 and 20
-preserve the Python diagnostics. See B052 for the independent result.
+For the [unconditional strict quarter bound](lab/strict_quarter/README.md), use
+Lean 4.35.0. Set LEAN_EXE to the matching executable if needed.
 
-## 3. Run the tests
+    python -B lab/strict_quarter/replay.py
 
-    python -m unittest discover -s lab/tests -v
+Compare the output with the [recorded run](lab/strict_quarter/replay.txt).
+The target is Strict.strict_quarter. The independent statement of its conclusion,
+all_finite_competitors, compares the same infinite set with every finite competitor.
+Check the quantifier order and the positive integer q in the [source](lab/strict_quarter/Audit.lean).
+Both reports should list only propext, Classical.choice and Quot.sound.
+A replay failure needs investigation even if a prior receipt passed.
 
-Expected: all tests pass, including the registry-schema guard (class, label and status
-whitelists) and the output-based regression tests over lab/out/.
+For the bounded-difference six-term cutoff at D=11 the density is 58/89.
+The [cutoff study](lab/dflow17/README.md) separates the Lean reduction from the
+finite C++ certificate checks. Replaying the former alone leaves the computation unchecked.
+The D=12 bound has a separate [proof and scope](lab/dflow17/k6d12/README.md).
 
-## 4. Verify the pre-existing finite-range certificates
+## 3. Regenerate the registers and lab outputs
 
-    cd erdos142-codex-computation && python -B finite_range.py verify
-    cd erdos142-codex-computation && python -B constraint_cores.py verify
+    python -B scripts/gen_tables.py
+    python -B lab/analysis.py
+    python -B scripts/make_standard_docs.py --claims-and-data
+    git diff --exit-code -- FINDINGS.tsv BOUND_ZOO.csv ZONES.csv PORTALS.csv CLAIMS.md lab/out data/MANIFEST.sha256
+    python -B -m unittest discover -s lab/tests -v
 
-## 5. Verify the half-extension experiment
+The lab reads cached records for the bounded-difference problem. A matching table
+can reproduce the published summary without rerunning every solver.
+The [continuous integration workflow](.github/workflows/ci.yml) specifies additional
+dependencies and separate commands for SAT, C++, certificate and publication tests.
 
+## 4. Check the finite computations
+
+From the repository root run the following commands in order.
+
+    cd erdos142-codex-computation
+    python -B finite_range.py verify
+    python -B constraint_cores.py verify
+    cd ..
     python -B verify_halves.py
 
-## 6. Independent cross-check (the MCode seat)
+For the separate MCode implementation install its numerical dependencies in a fresh
+environment. Record the solver version and investigate any conflicting witness or bound.
 
-    python mcode-lab/probe/mcode_verify.py --all
+    python -m pip install -r mcode-lab/probe/requirements.txt
+    python -B mcode-lab/probe/mcode_verify.py --all
 
-This re-derives the bounded-difference densities with a different solver (a numpy tropical
-max-cycle-mean with a potential certificate), cross-checks them against a HiGHS integer
-program over the cyclic group, and re-checks every stored witness. It is the independent
-oracle for the D-flow rows: if the two routes disagree, the row is wrong.
+## 5. Check the published papers
 
-## 7. Rebuild the white-paper pack and the manifests
+Use a full Git history and the pinned publication dependencies in a Python 3.12
+environment. Installation may require a network connection.
 
-    python scripts/build_white_paper.py
-    python scripts/make_standard_docs.py
-    python scripts/make_manifest.py
+    python -m pip install --require-hashes -r requirements.lock
+    python -B -m unittest discover -s scripts -p test_academic_pack.py
+    python -B scripts/verify_academic_pack.py . --require-zip --strict-current
+    python -B papers/suite/tools/verify_appendices.py --pdf
+    python -B papers/suite/tools/verify_glyphs.py
 
-## 8. Audit against the Build Standard
+The publication tests compare input files, displayed material and selected proof metadata.
+They do not prove that every mathematical sentence matches a Lean declaration.
+For example, to rebuild the strict quarter manuscript, run the command below in
+[its directory](lab/strict_quarter/), using Tectonic with the needed TeX packages available.
 
-    pwsh scripts/Audit-Repo.ps1 -Path . -Json audit.json
+    tectonic StrictQuarter.tex
 
-Report only; it never edits a file and never blocks anything.
+Compare the mathematical text, hypotheses and citations with the committed PDF.
+Typesetting metadata can differ across environments. Preserve the committed files
+and record any differences separately.
 
 ## Independent replication log
 
