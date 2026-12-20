@@ -28,6 +28,7 @@ Outputs (both regenerated deterministically, byte for byte):
 from __future__ import annotations
 
 import argparse
+import ast
 import os
 import re
 import subprocess
@@ -356,7 +357,39 @@ def enumerate_lean_files(root):
 
 # ------------------------------------------------------ CI compile drivers ----
 
+FIVE_FRONTS = ".github/workflows/five-fronts.yml"
+
+
+def five_fronts_references(root, workflow):
+    """Read the literal module lists without importing or executing the runner."""
+    if "working-directory: lab/five_fronts" not in workflow:
+        return set()
+    runner = root / "lab/five_fronts/replay.py"
+    if not runner.is_file():
+        return set()
+    literals = [
+        ast.literal_eval(stmt.value)
+        for stmt in ast.parse(runner.read_text(encoding="utf-8")).body
+        if isinstance(stmt, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id == "STUDIES" for t in stmt.targets
+        )
+    ]
+    if len(literals) != 1:
+        raise ValueError("Expected one literal STUDIES mapping in the Five Fronts runner")
+    groups = set(re.findall(r"replay\.py ([a-z]+)\s*$", workflow, re.M))
+    if 'replay.py "$project"' in workflow:
+        for loop in re.findall(r"for project in ([a-z ]+); do", workflow):
+            groups.update(loop.split())
+    return {
+        "lab/five_fronts/" + group + "/" + module.replace(".", "/") + ".lean"
+        for group, modules in literals[0].items()
+        if group in groups or "all" in groups
+        for module in modules.split()
+    }
+
+
 CI_DRIVERS = (
+    FIVE_FRONTS,
     ".github/workflows/ci.yml",
     "grok-dossier/lean-ci/run_all.sh",
     "grok-dossier/lean-core/run.sh",
@@ -503,6 +536,7 @@ def build_records(root, files, projects):
         project["ident"]: module_paths(project, root) for project in projects
     }
     drivers = ci_driver_info(root, projects)
+    five_paths = five_fronts_references(root, drivers[FIVE_FRONTS]["text"]) if FIVE_FRONTS in drivers else set()
     records = []
     for relative in files:
         project, target = project_of(relative, projects, modules)
@@ -571,12 +605,16 @@ def build_records(root, files, projects):
         if not record["in_lake_project"]:
             hits = []
             for driver, details in drivers.items():
-                if ci_references(details["text"], relative, files, details["dir"]):
+                referenced = (
+                    relative in five_paths if driver == FIVE_FRONTS
+                    else ci_references(details["text"], relative, files, details["dir"])
+                )
+                if referenced:
                     token = details["toolchain"] or "toolchain not pinned here"
                     hits.append(driver + " (" + token + ")")
             record["ci"] = "; ".join(hits)
             if hits:
-                notes.append("CI compiles it: " + record["ci"])
+                notes.append("CI driver reference: " + record["ci"])
         record["note"] = "; ".join(notes)
         records.append(record)
     records.sort(
@@ -897,30 +935,20 @@ def render_markdown(records, projects, recorded_axioms):
     else:
         add(
             str(len(loose))
-            + " file(s) are outside every Lake project. They are compiled ad "
-            "hoc: either by an explicit "
-            + q("lean")
-            + " command in "
-            + q(".github/workflows/ci.yml")
-            + ", by "
-            + q("grok-dossier/lean-ci/run_all.sh")
-            + " under the "
-            + q("grok-dossier/lean-ci")
-            + " toolchain, by "
-            + q("grok-dossier/lean-core/run.sh")
-            + ", or by "
-            + q("scripts/verify_frontier_lean.py")
-            + ". Being outside a Lake project means no "
-            + q("lakefile.toml")
-            + " declares them as a build target, so "
-            + q("lake build")
-            + " will not produce them."
+            + " files lie outside the detected Lake projects. This table lists references "
+            "in the build scripts and workflows inspected by the index. For Five Fronts, "
+            "the index reads the module lists in "
+            + q("lab/five_fronts/replay.py")
+            + " and the selected projects in "
+            + q(FIVE_FRONTS)
+            + ". Check the logs for the revision in question to establish whether a build passed. "
+            "A blank entry leaves the build status undetermined."
         )
         add("")
         add(
             "| Path | Declarations | "
             + q("sorry")
-            + " | Mathlib | Compiled by |"
+            + " | Mathlib | CI driver reference |"
         )
         add("| --- | --- | --- | --- | --- |")
         for record in loose:

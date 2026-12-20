@@ -934,21 +934,21 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `palomar-package/Challenge.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `palomar-package/NonVacuity.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `palomar-package/Solution.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 88 | 0 | no | lake target (lean_lib Solution) |
-| `docs/research/HistoricalFindings.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `docs/research/HistoricalFindings.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/CountDoubling.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `docs/research/interrupted-audit/Escape.lean` | _(none)_ | _(none)_ | 97 | 0 | no | not in any Lake project |
 | `docs/research/interrupted-audit/FullLimit.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project |
-| `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142BridgeA.lean` | _(none)_ | _(none)_ | 14 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | _(none)_ | _(none)_ | 12 | 1 | yes | not in any Lake project |
 | `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeB.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project |
 | `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | _(none)_ | _(none)_ | 14 | 7 | yes | not in any Lake project |
-| `grok-dossier/lean-core/GrokFinite.lean` | _(none)_ | _(none)_ | 70 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
-| `grok-dossier/lean-core/GrokWitness.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
-| `grok-dossier/lean-core/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
-| `grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
-| `lab/CutoffDoubling.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `grok-dossier/lean-core/GrokFinite.lean` | _(none)_ | _(none)_ | 70 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `grok-dossier/lean-core/GrokWitness.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `grok-dossier/lean-core/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `grok-dossier/tsotchke-lab/moonlab/RosenbergAP3.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/CutoffDoubling.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/adjacent_coefficients/Averaged.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `lab/adjacent_coefficients/Cancel.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/adjacent_coefficients/Extension.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
@@ -963,8 +963,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/adjacent_persistence/Gap.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
 | `lab/adjacent_persistence/Persistence.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/adjacent_persistence/Selection.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
-| `lab/adjacent_windows/Switch.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/adjacent_windows/Windows.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/adjacent_windows/Switch.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/adjacent_windows/Windows.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/affine_ceiling/Budget.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/affine_ceiling/Ceiling.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
 | `lab/affine_ceiling/Contraction.lean` | _(none)_ | _(none)_ | 22 | 0 | no | not in any Lake project |
@@ -999,14 +999,14 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/angle28/Profile.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
 | `lab/angle28/RampCriterion.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `lab/angle28/Train.lean` | _(none)_ | _(none)_ | 17 | 0 | yes | not in any Lake project |
-| `lab/astra_heisenberg/CosetCounterexample.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/astra_heisenberg/CosetRelaxation.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/astra_heisenberg/FiveTerm.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/astra_heisenberg/FiveTermIncrements.lean` | _(none)_ | _(none)_ | 26 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/CosetCounterexample.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/CosetRelaxation.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/FiveTerm.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/astra_heisenberg/FiveTermIncrements.lean` | _(none)_ | _(none)_ | 26 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/astra_heisenberg/OddCoordinates.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
-| `lab/atlas_review_20261130/CyclicDensity.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/atlas_review_20261130/FiveTermCutoffs.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
-| `lab/atlas_review_20261130/StrictPrefix28.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/CyclicDensity.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/FiveTermCutoffs.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/atlas_review_20261130/StrictPrefix28.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/attack18/Attack18.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
 | `lab/attack18/PrefixPacking.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `lab/attack18/ternary_faces/TernaryObstruction.lean` | _(none)_ | _(none)_ | 34 | 0 | no | not in any Lake project |
@@ -1042,8 +1042,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/capset_world_record/PivotCodeS28.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/capset_world_record/Sync27.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `lab/capset_world_record/VerifyAxioms.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
-| `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/comb042_replay/ReturnCone.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/comb042_replay/WalkRankings.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/cutoff27-period54/kernel/Cap27.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project |
 | `lab/cutoff27-period54/kernel/Cap27Witness.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/cutoff27-period54/kernel/Cycle54Blocks.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
@@ -1059,7 +1059,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/dyadic_regularity/Binary.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/dyadic_regularity/Budget.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `lab/dyadic_regularity/Curvature.lean` | _(none)_ | _(none)_ | 19 | 0 | yes | not in any Lake project |
-| `lab/dyadic_regularity/Cutoffs.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/dyadic_regularity/Cutoffs.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/dyadic_regularity/Dyadic.lean` | _(none)_ | _(none)_ | 15 | 0 | yes | not in any Lake project |
 | `lab/dyadic_regularity/Entropy.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/dyadic_regularity/Maximal.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
@@ -1157,41 +1157,41 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/fibre_growth/CubeBounds.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/fibre_growth/Exact.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/fibre_growth/MissingFibre.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
-| `lab/finite_windows/Density.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/finite_windows/Finite.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
+| `lab/finite_windows/Density.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0); scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/finite_windows/Finite.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
 | `lab/finite_windows/Run.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/five_blocks/Lower.lean` | _(none)_ | _(none)_ | 35 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Bound.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Concentrated.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/DigitsWide.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Extremal.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Fibre.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Five.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/FiveAsymptotic.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/FiveTransfer.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/FiveUniform.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Inner.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Outer.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Packing.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/SharpReal.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
-| `lab/five_fronts/concentration/SharpShell.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
-| `lab/five_fronts/concentration/Spread.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
-| `lab/five_fronts/digits/BalanceExact.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/Blocks.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/Cut.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/LinearGrid.lean` | _(none)_ | _(none)_ | 20 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/Realize.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/Rows.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/Seed.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/SharpBound.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/SingleWeight.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project |
-| `lab/five_fronts/digits/Transfer.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
-| `lab/five_fronts/matching/Ceiling.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
-| `lab/five_fronts/matching/Scalar.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
-| `lab/five_fronts/transfer/RowMemoryBehrend/Defs.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
-| `lab/five_fronts/transfer/RowMemoryBehrend/LatticeBridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project |
-| `lab/five_fronts/transfer/SignedHeight.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
-| `lab/five_fronts/transfer/Transfer.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/five_fronts/concentration/Bound.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Concentrated.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/DigitsWide.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Extremal.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Fibre.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Five.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/FiveAsymptotic.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/FiveTransfer.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/FiveUniform.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Inner.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Outer.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Packing.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/SharpReal.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/SharpShell.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Spread.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/BalanceExact.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Blocks.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Cut.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/LinearGrid.lean` | _(none)_ | _(none)_ | 20 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Realize.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Rows.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Seed.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/SharpBound.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/SingleWeight.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Transfer.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/matching/Ceiling.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/matching/Scalar.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/RowMemoryBehrend/Defs.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/RowMemoryBehrend/LatticeBridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/SignedHeight.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/Transfer.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
 | `lab/five_thirds/Envelope.lean` | _(none)_ | _(none)_ | 21 | 0 | no | not in any Lake project |
 | `lab/five_uniform/Asymptotic.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project |
 | `lab/five_uniform/FiveUniform.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
@@ -1444,20 +1444,20 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/short_blocks/ShortSphere.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
 | `lab/short_blocks/ShortSum.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/short_blocks/TailNat.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
-| `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
-| `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI compiles it: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/sparse_formal/FormulaAudit.lean` | _(none)_ | _(none)_ | 9 | 0 | yes | not in any Lake project; imports FormalConjectures; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/sparse_formal/LocalWindows.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
+| `lab/sparse_formal/OneThreeDensity.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project; CI driver reference: scripts/verify_frontier_lean.py (leanprover/lean4:v4.35.0) |
 | `lab/state_complexity/Probe.lean` | _(none)_ | _(none)_ | 47 | 0 | no | not in any Lake project |
 | `lab/strict_cube/Capacity.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `lab/strict_cube/Rate.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `lab/strict_cube/SharpPlane.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/strict_cube/StrictProduct.lean` | _(none)_ | _(none)_ | 10 | 0 | yes | not in any Lake project |
-| `lab/strict_quarter/Audit.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `lab/strict_quarter/Audit.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `lab/strict_quarter/Barrier.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/strict_quarter/Burst.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/strict_quarter/Cuts.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/strict_quarter/Guard.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
-| `lab/strict_quarter/History.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/strict_quarter/History.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/strict_quarter/Pair.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/strict_quarter/Record.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/strict_quarter/Select.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
@@ -1526,7 +1526,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/two_sided_tower/Comparison.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project |
 | `lab/two_sided_tower/NormGrowth.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/two_state_audit/TwoState.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
-| `lab/uniform_doubling/Doubling.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project; CI compiles it: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/uniform_doubling/Doubling.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/uniform_prefix/Attain.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
 | `lab/uniform_prefix/Blocks.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/uniform_prefix/Costs.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
@@ -1540,11 +1540,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_variation/UniformVariation.lean` | _(none)_ | _(none)_ | 92 | 0 | no | not in any Lake project |
 | `lab/upper_comparison/Ordering.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/ut4_f2_nonabelian/UT4F2Exact.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
-| `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `opus-dossier/lean/Opus142Variants.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
-| `opus-dossier/lean/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Vacuity.lean` | _(none)_ | _(none)_ | 12 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/Opus142Variants.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
+| `opus-dossier/lean/TamperMustFail.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | _(none)_ | _(none)_ | 1 | 1 | yes | not in any Lake project |
 | `opus-dossier/sources/openai_Progressions_Main.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `opus-dossier/sources/openai_Results_Basic.lean` | _(none)_ | _(none)_ | 13 | 0 | yes | not in any Lake project |
@@ -1662,9 +1662,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-619 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+619 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
-| Path | Declarations | `sorry` | Mathlib | Compiled by |
+| Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
 | `docs/research/HistoricalFindings.lean` | 4 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/CountDoubling.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
@@ -1893,37 +1893,37 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/finite_windows/Finite.lean` | 6 | 0 | no | grok-dossier/lean-core/run.sh (leanprover/lean4:v4.35.0) |
 | `lab/finite_windows/Run.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/five_blocks/Lower.lean` | 35 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Bound.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Concentrated.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/DigitsWide.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Extremal.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Fibre.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Five.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/FiveAsymptotic.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/FiveTransfer.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/FiveUniform.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Inner.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Outer.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Packing.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/SharpReal.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/SharpShell.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/concentration/Spread.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/BalanceExact.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/Blocks.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/Cut.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/LinearGrid.lean` | 20 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/Realize.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/Rows.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/Seed.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/SharpBound.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/SingleWeight.lean` | 18 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/digits/Transfer.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/matching/Ceiling.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/five_fronts/matching/Scalar.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/five_fronts/transfer/RowMemoryBehrend/Defs.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/five_fronts/transfer/RowMemoryBehrend/LatticeBridge.lean` | 16 | 0 | yes | _not referenced by a CI driver_ |
-| `lab/five_fronts/transfer/SignedHeight.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
-| `lab/five_fronts/transfer/Transfer.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/five_fronts/concentration/Bound.lean` | 4 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Concentrated.lean` | 2 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/DigitsWide.lean` | 4 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Extremal.lean` | 16 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Fibre.lean` | 3 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Five.lean` | 17 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/FiveAsymptotic.lean` | 13 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/FiveTransfer.lean` | 11 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/FiveUniform.lean` | 7 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Inner.lean` | 3 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Outer.lean` | 4 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Packing.lean` | 7 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/SharpReal.lean` | 9 | 0 | yes | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/SharpShell.lean` | 4 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/concentration/Spread.lean` | 3 | 0 | yes | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/BalanceExact.lean` | 1 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Blocks.lean` | 9 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Cut.lean` | 2 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/LinearGrid.lean` | 20 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Realize.lean` | 2 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Rows.lean` | 0 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Seed.lean` | 5 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/SharpBound.lean` | 6 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/SingleWeight.lean` | 18 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/digits/Transfer.lean` | 12 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/matching/Ceiling.lean` | 3 | 0 | yes | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/matching/Scalar.lean` | 6 | 0 | yes | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/RowMemoryBehrend/Defs.lean` | 11 | 0 | yes | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/RowMemoryBehrend/LatticeBridge.lean` | 16 | 0 | yes | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/SignedHeight.lean` | 3 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
+| `lab/five_fronts/transfer/Transfer.lean` | 2 | 0 | no | .github/workflows/five-fronts.yml (leanprover/lean4:v4.35.0) |
 | `lab/five_thirds/Envelope.lean` | 21 | 0 | no | _not referenced by a CI driver_ |
 | `lab/five_uniform/Asymptotic.lean` | 9 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/five_uniform/FiveUniform.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
