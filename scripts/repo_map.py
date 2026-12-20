@@ -132,6 +132,7 @@ EXPLICIT = {
     "docs": ("front-door", "architecture, methods, notation, verification and the research record"),
     "lab": ("tooling", "the computational lab: exact values, certificates and regression tests"),
     "scripts": ("tooling", "the generators, checkers and audit scripts"),
+    "tests": ("tooling", "regression tests for the replay scripts, including SP-13(c) negative controls"),
     "site": ("site", "the GitHub Pages sources for the research dossier"),
     "papers": ("publication", "the five-paper suite and the local-density paper"),
     "white-paper": ("publication", "the canonical multi-format white-paper pack"),
