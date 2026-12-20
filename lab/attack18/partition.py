@@ -8,6 +8,7 @@ Use verify.py for the unpartitioned enumeration.
 """
 import hashlib
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -20,6 +21,26 @@ def require(ok, message):
 
 def digest(exe):
     return hashlib.sha256(exe.read_bytes()).hexdigest()
+
+
+def decode(text):
+    """Only unambiguous JSON objects and integer-valued numeric tokens."""
+    def unique(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), "duplicate JSON key")
+        return result
+
+    def invalid(token):
+        raise ValueError(f"non-integer numeric token {token}")
+
+    return json.loads(text, object_pairs_hook=unique, parse_float=invalid, parse_constant=invalid)
+
+
+def check_counts(row, k, ceiling):
+    require(len(row) == 4 and min(row) >= 0 and row[0] <= ceiling, "impossible mask count")
+    # No prefix without a viable mask, no assignments without a prefix, and
+    # no tail visits without assignments. The reverse implications need not hold.
+    require(all(a or not b for a, b in zip(row, row[1:])), f"orphan counts at k={k}")
 
 
 def header(budget):
@@ -39,13 +60,15 @@ def parse(output, budget, first, last, *prefix):
     for k, line in enumerate(lines[len(head):-1], first):
         row = list(map(int, line.split()))
         require(len(row) == 5 and row[0] == k and min(row) >= 0, "wrong partition row")
+        bound = math.comb(27, k - 5 + bin(prefix[0]).count("1")) if prefix else math.comb(32, k)
+        check_counts(row[1:], k, bound)
         result[k] = row[1:]
     return result
 
 
 def run_one(exe, args, path, pin):
     if path.exists():
-        obj = json.loads(path.read_text(encoding="utf8"))
+        obj = decode(path.read_text(encoding="utf8"))
     else:
         proc = subprocess.run([str(exe), *map(str, args)], capture_output=True, encoding="utf8")
         if proc.returncode:
@@ -57,7 +80,10 @@ def run_one(exe, args, path, pin):
         tmp = path.with_suffix(".writing")
         tmp.write_text(json.dumps(obj, sort_keys=True) + "\n", encoding="utf8")
         tmp.replace(path)
-    require(obj["binary"] == pin and obj["args"] == list(args), f"stale record {path}")
+    require(isinstance(obj, dict) and set(obj) == {"binary", "args", "stdout"}
+            and obj["binary"] == pin and obj["args"] == list(args)
+            and all(type(x) is int for x in obj["args"]) and isinstance(obj["stdout"], str),
+            f"stale record {path}")
     return parse(obj["stdout"], *args)
 
 
@@ -88,7 +114,10 @@ def replay(executables, budget, out):
         require(keys == (set(range(32)) if k >= first else {None}), f"incomplete row {k}")
     require(pins == [digest(left), digest(right)], "binary changed")
     lines = header(budget) + [" ".join(map(str, [k, *v])) for k, v in enumerate(totals)]
-    return "\n".join(lines + ["EXHAUSTED", ""])
+    text = "\n".join(lines + ["EXHAUSTED", ""])
+    reference = Path(__file__).resolve().with_name(f"halves-{budget}.txt")
+    require(text == reference.read_text(encoding="utf8"), "partition sums differ from baseline")
+    return text
 
 
 if __name__ == "__main__":

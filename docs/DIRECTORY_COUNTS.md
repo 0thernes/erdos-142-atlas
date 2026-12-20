@@ -15,14 +15,14 @@ the diagram shows the structure and this table shows the size.
 | grok-dossier | 310 |
 | erdos142-opus-computation | 306 |
 | neon4-dossier | 269 |
-| docs | 132 |
+| docs | 142 |
 | (root files) | 80 |
 | scripts | 80 |
 | seats | 61 |
 | mcode-lab | 48 |
 | opus-dossier | 35 |
 | tsotchke | 33 |
-| .github | 27 |
+| .github | 30 |
 | site | 21 |
 | white-paper | 19 |
 | repo-checklist | 11 |
@@ -36,4 +36,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **6330** |
+| **total** | **6343** |

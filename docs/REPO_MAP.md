@@ -41,7 +41,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `.editorconfig` | config | 1 | 355 | editor whitespace and encoding settings |
 | `.env.example` | config | 1 | 521 | an example of local environment settings |
 | `.gitattributes` | config | 1 | 960 | Git file and line-ending rules |
-| `.github` | config | 27 | 84,955 | the workflows, issue templates and labels |
+| `.github` | config | 30 | 90,694 | the workflows, issue templates and labels |
 | `.gitignore` | config | 1 | 1,479 | files excluded from version control |
 | `.gitleaks.toml` | config | 1 | 845 | rules for scanning the tree for exposed credentials |
 | `.python-version` | config | 1 | 5 | the Python version used by the project |
@@ -107,7 +107,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 3,127 | the machine-readable registers and their manifests |
-| `docs` | front-door | 132 | 2,783,863 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 142 | 2,907,325 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,654 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 306 | 5,624,486 | another lane's code, data and certificates |
@@ -120,14 +120,14 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
 | `justfile` | tooling | 1 | 5,483 | the one-word command recipes |
-| `lab` | tooling | 3525 | 116,403,064 | the computational lab: exact values, certificates and regression tests |
+| `lab` | tooling | 3525 | 116,409,742 | the computational lab: exact values, certificates and regression tests |
 | `lean` | tooling | 657 | 61,170,549 | the canonical Lean project and its finite theorems |
 | `llms.txt` | archive | 1 | 5,713 | retained output or note without a current generator |
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
 | `neon4-dossier` | evidence | 269 | 16,336,635 | another lane's claims, Lean project and paper |
 | `opus-dossier` | evidence | 35 | 273,582 | another lane's lab, vacuity proof and source captures |
 | `palomar-package` | tooling | 10 | 138,491 | standalone zero-import Palomar comparator package verified across six independent Lean kernels |
-| `papers` | publication | 341 | 14,521,112 | the five-paper suite and the local-density paper |
+| `papers` | publication | 341 | 14,521,740 | the five-paper suite and the local-density paper |
 | `period19.py` | evidence | 1 | 1,989 | the exhaustive period check at cutoff 19 |
 | `plot_halves.py` | evidence | 1 | 2,266 | the figure generator |
 | `repo-checklist` | config | 11 | 283,317 | the Build Standard audit and its item-level results |

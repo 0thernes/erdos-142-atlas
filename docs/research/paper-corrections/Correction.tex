@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{16304C}
+\definecolor{accent}{HTML}{00685E}
+\usepackage[colorlinks=true,urlcolor=accent,pdftitle={Cutoff counts and cyclic avoidance},
+  pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par\smallskip{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\atlas}[2]{\href{https://github.com/0thernes/erdos-142-atlas/blob/3a25d2384a19d65ab5dbe3529eab4574aba89cd1/#1}{#2}}
+\begin{document}
+{\color{accent}\small\sffamily\bfseries ERD\H OS \#142 ATLAS\hfill CORRECTION\quad / \quad20 DECEMBER 2026}\par
+{\color{ink}\sffamily\LARGE\bfseries Cutoff counts and cyclic avoidance}\par
+{\sffamily Alexander Stephen Donahue\quad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}\\
+Independent Researcher, Spokane, Washington\hfill MSC 2020\quad 11B25, 05D10}\par
+\smallskip\hrule
+\heading{Abstract}
+We correct a one-entry overcount in Papers I and III of the Atlas v0.24.0
+edition. We also exhibit a six-element subset of eight residues that separates
+two definitions of cyclic avoidance.
+\heading{Introduction and counting convention}
+For progressions of length $k$ with allowed differences $1,\ldots,D$, write
+$\beta_k(D)$ for the limiting maximum density of an avoiding set on an interval.
+The edition reports \textbf{117} exact pairs $(k,D)$ beyond the printed table of
+\href{https://arxiv.org/pdf/0907.2831v2\#page=2}{Raff and Zeilberger (2009, p.~2)}.
+Their entry at $k=6$, $D=5$ is already $22/30=11/15$.
+The last printed cutoffs for $k=4,5,6$ are therefore $8,5,5$.
+
+\begingroup\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Last exact cutoff $D$ & $k=3$ & $k=4$ & $k=5$ & $k=6$ & Extra pairs\\
+\midrule
+Printed table & 17 & 8 & 5 & 5 & ---\\
+Paper I, update U-15 & 64 & 34 & 24 & 10 & 97\\
+Papers I and III, v0.24.0 & 84 & 34 & 24 & 10 & 117\\
+\atlas{papers/suite/FRONTIER-ADDENDUM.md}{Addendum, table at 3a25d238} & 84 & 34 & 24 & 11 & 118\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+Subtract each printed cutoff from its column, counting each parameter once even
+on a plateau. The v0.24.0 sum is $67+26+19+5=117$. This agrees with Paper I,
+p.~28. Correct the abstract and summary on pp.~2 and 5, the update table
+(U-15 and U-20, including the earlier count of 97), and Paper III, p.~2.
+Only the later \atlas{lab/dflow17/README.md}{computer-assisted result}
+$\beta_6(11)=58/89$ adds the sixth six-term pair. The totals measure coverage
+against one table. Priority remains unverified.
+
+\heading{Which six-term progressions are forbidden?}
+At period $P$, test $a+jd\bmod P$ for $0\le j<6$ and $1\le d<P$,
+\emph{including repeated residues}. The
+\atlas{lean/RothEscapeCascade.lean\#L461-L481}{Lean ceiling theorem}
+gives $3|A|\le 2P$ for $P\ge8$ under this convention. For $P\ge11$ it
+assumes $3f_{6,10}(n)\le 2n+14$, where $f$ is the finite interval maximum.
+Applying this to 15 periods gives $15(3|A|-2P)\le14$.
+The three smaller periods are checked separately. On the integers, any
+nonempty periodic set contains a progression of step $P$.
+
+\textbf{Counterexample and proof.}
+Take $A=\{1,2,3,5,6,7\}$ modulo 8.
+An even step has order at most four. An odd step visits every residue modulo
+four in its first four terms, hence hits 0 or 4 modulo eight. Thus $A$ avoids
+six distinct terms at density $3/4>2/3$. Yet step four gives
+$(1,5,1,5,1,5)$ in $A$.
+\heading{Formal verification}
+The file \texttt{PeriodEight.lean} uses Lean 4.35.0 with no library imports.
+It checks the size, the strict density comparison, all pairs of starts and
+steps, and the repeated progression above by kernel reduction.
+The ceiling for arbitrary periods is a separate conditional theorem.
+The accompanying script checks the archived sources and recomputes both
+maxima for each of the periods 8, 9 and 10.
+
+{\small\textbf{References.}
+P.~Raff and D.~Zeilberger, \emph{Finite Analogs of Szemer\'edi's Theorem}
+(2009), \href{https://arxiv.org/abs/0907.2831v2}{arXiv:0907.2831v2}, p.~2.
+Erd\H os \#142 Atlas,
+\atlas{papers/suite/E142-P1-Main-White-Paper.pdf}{Paper I}, pp.~2, 5, 28, 34 and
+\atlas{papers/suite/E142-P3-Navigator.pdf}{Paper III}, p.~2.}
+
+
+\smallskip\hrule\smallskip
+{\small\sffamily\color{ink}AI-assisted, unrefereed correction. The unrestricted asymptotic problem remains open.}
+\end{document}

@@ -58,9 +58,12 @@ Run from this directory with Python 3.9+, Node.js, a C++20 compiler, Rust and th
 
 ```sh
 python -B verify.py
+python -B verify.py --test
 python -B verify.py --quick
 python -B verify.py --full
 ```
+
+The default audit and `--test` need only Python. Use a checkout with LF line endings or extract a Git archive. The verifier hashes the exact bytes of all 43 listed files and requires each expected path once. This detects changes relative to the supplied manifest. For provenance, obtain the manifest and verifier from a trusted revision. The `--test` command adds rejection checks using in-memory copies and an isolated temporary receipt. It leaves the study files unchanged. The partition controller checks the sum of both programs' class counts against the saved unpartitioned table. For fresh runs use an empty private output directory, since valid-looking cached receipts can be reused.
 
 The first command validates the saved summaries, witness sets and consistency of the counts. It cannot establish exhaustion from summaries alone. The quick check compiles both native programs, compares the C++, Rust and JavaScript counts at depth eight, runs 381 folded checks and 98 extension checks, replays both Lean files and tests the new pruning rules. It also compares all 32 prefix classes for the high rows at depth eight, checks their sum against the unpartitioned table and tests rejection of a mislabeled record. The full check instead runs the main enumerations and compares their outputs, including direct C++ and Rust comparisons at budgets 12, 13 and 14 and the JavaScript checks at 9 and 10. Allow time for hundreds of millions of recursive calls. The main computations can also be run directly.
 

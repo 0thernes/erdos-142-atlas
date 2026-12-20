@@ -1,5 +1,9 @@
 # Erdős #142 Atlas paper series
 
+**Correction to Papers I and III.** The archived edition adds 117 exact pairs to the printed table. The later addendum reaches 118 at the six-term cutoff $D=11$. See the [corrected page references, period-eight counterexample and replay](../../docs/research/paper-corrections/README.md) before using the historical totals or changing the convention on repeated residues.
+
+**Domain of the logarithmic defect.** For $k\ge 2$ and $N\ge 1$, the defect is positive exactly when $N\ge k$. The [finite threshold note and Lean proof](../../docs/research/variant-bounds/README.md) correct a hypothesis in the historical variants draft.
+
 Five papers built from one state of this repository. Each is published as Markdown (readable on GitHub) and as PDF. Cross-references have the form [P2, §3]. Every number in the papers is read from a tracked file at build time (`generated/facts.json`, `generated/t_*.md`), or is stated in a source file under `p*/src/` with its repository source.
 
 Each volume prints its full research-input revision. The generated facts and page-count table belong to that edition. The appendix verifier checks the four digest lists against the corresponding Git blobs and the printed PDF entries. [Edition facts](generated/facts.json) · [PDF page counts](generated/pages.json) · [Original v0.4.0 volumes](https://github.com/0thernes/erdos-142-atlas/tree/v0.4.0/papers/suite)

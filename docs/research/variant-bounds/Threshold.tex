@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{HTML}{16304C}
+\definecolor{accent}{HTML}{00685E}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,
+  pdftitle={When is the progression-free defect positive?},
+  pdfauthor={Alexander Stephen Donahue}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newtheorem*{threshold}{Theorem}
+\newcommand{\heading}[1]{\par\smallskip{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\atlas}[2]{\href{https://github.com/0thernes/erdos-142-atlas/blob/3a25d2384a19d65ab5dbe3529eab4574aba89cd1/erdos142-opus-computation/lean_drafts/#1}{#2}}
+\newcommand{\banner}[1]{\noindent{\color{accent}\small\sffamily\bfseries ERD\H OS \#142 ATLAS\hfill #1\quad / \quad20 DECEMBER 2026}\par}
+\begin{document}
+\pagestyle{empty}
+\banner{CORRECTION 1/2}
+{\color{ink}\sffamily\LARGE\bfseries When is the progression-free defect positive?}\par
+{\sffamily Alexander Stephen Donahue\quad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}\\
+Independent Researcher, Spokane, Washington\hfill MSC 2020\quad 11B25, 05D10}\par
+\smallskip\hrule
+\heading{Abstract}
+A note in the Atlas formal variants draft gives $N\ge 3$ as a sufficient condition
+for a positive logarithmic defect at every progression length $k\ge3$.
+The sharp condition is $N\ge k$. We prove both directions for the exact interval convention used by the draft and identify the first counterexample. This is a correction to a domain statement.
+\heading{Introduction and preliminaries}
+Let $k\ge2$ be an integer. For $N\ge0$ write $[N]=\{1,\dots,N\}$. Let $r_k(N)$ be
+the maximum cardinality of a subset of $[N]$ containing no sequence
+\[
+ a,\ a+d,\ \dots,\ a+(k-1)d\qquad(a,d\in\mathbb N,\ d>0).
+\]
+For $N>0$ put $G_k(N)=\log(N/r_k(N))$, with the natural logarithm. The draft
+\cite{variants} uses $\log G_k(N)$ in a proposed exponent of saving.
+This second logarithm requires a positive input in ordinary real analysis.
+\begin{threshold}
+For all $N\ge0$ one has $r_k(N)<N$ if and only if $k\le N$.
+For $N\ge1$ one has $r_k(N)\ge1$, and
+\[
+ \boxed{\quad G_k(N)>0 \quad\Longleftrightarrow\quad k\le N.\quad}
+\]
+\end{threshold}
+\begin{proof}
+If $N<k$, a progression in $[N]$ would have $a\ge1$ and
+$a+(k-1)d\ge 1+(k-1)=k>N$. Thus $[N]$ itself is admissible and
+$r_k(N)=N$. Conversely, if $k\le N$, the progression starting at~1 with
+step~1 lies in $[N]$. Every admissible set is then a proper subset, so
+$r_k(N)\le N-1$.
+
+When $N\ge1$, the set $\{1\}$ is admissible because the first two terms of
+a positive-step progression are distinct. Thus the ratio has a positive
+denominator. Its logarithm is positive precisely when the ratio exceeds~1,
+which is equivalent to $r_k(N)<N$.
+\end{proof}
+\heading{The counterexample}
+For $k=4$ and $N=3$, every subset of $\{1,2,3\}$ is admissible. Thus
+$r_4(3)=3$ and $G_4(3)=0$. These are the smallest parameters allowed by
+the draft for which strict saving can fail. The issue is a second logarithm
+of zero even though the first logarithm is well defined.
+\newpage
+\banner{CORRECTION 2/2}
+\heading{The corrected domain}
+For $k\ge3$, the restriction $N\ge k$ also implies $\log\log N>0$.
+Consequently
+\[
+   \lambda_k(N)=\frac{\log G_k(N)}{\log\log N}
+\]
+has its ordinary real meaning throughout this range. At each fixed $k$,
+the correction removes only finitely many inputs, which leaves questions
+about convergence at infinity unchanged.
+\heading{Formal proof in Lean 4}
+The companion file \texttt{Threshold.lean} imports the bridge~\cite{bridge}.
+Its \texttt{FV142B.maxCard} ranges over finite subsets of the closed interval
+from~1 to~$N$. The bridge identifies freeness for sets of exactly $k$ terms
+with exclusion of positive-step progressions for $k\ge2$. This permits use
+of the first and last terms for the lower bound and the explicit unit-step
+progression for the strict upper bound.
+
+The declarations in namespace \texttt{ExactThree} have these scopes.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \texttt{maxCard\_lt\_self\_iff} proves the strict inequality criterion.
+\item \texttt{one\_le\_maxCard} proves positivity by a singleton.
+\item \texttt{defect\_pos\_iff} uses the positivity criterion for the real logarithm
+and division by a positive real number.
+\item \texttt{four\_three} proves $r_4(3)=3$ in the same model.
+\end{itemize}
+The final discussion about limits is explanatory. The four declarations do
+not resolve a limiting exponent or Erd\H os problem~\#142. The companion
+guide specifies Lean 4.33.1, the Mathlib revision and the replay procedure.
+This AI-assisted correction is unrefereed. No priority claim is made.
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{variants}
+Erd\H os \#142 Atlas, \atlas{FV142Variants.lean\#L19-L21}{\texttt{FV142Variants.lean}},
+lines 19--21 and the definitions of $G$ and $\lambda$, snapshot \texttt{3a25d238}.
+\bibitem{bridge}
+Erd\H os \#142 Atlas, \atlas{FV142BridgeB.lean}{\texttt{FV142BridgeB.lean}},
+sections 1--2, same snapshot. The source records the upstream definitions
+and licenses for Formal Conjectures and OpenAI.
+\end{thebibliography}
+\endgroup
+\end{document}

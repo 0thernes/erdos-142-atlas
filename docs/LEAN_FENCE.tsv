@@ -805,6 +805,8 @@ docs/research/interrupted-audit/CountDoubling.lean	-	-	no	6	0	0	no	no
 docs/research/interrupted-audit/Escape.lean	-	-	no	97	0	0	no	no
 docs/research/interrupted-audit/FullLimit.lean	-	-	no	25	0	0	no	no
 docs/research/interrupted-audit/RawCount.lean	-	-	no	8	0	0	no	no
+docs/research/paper-corrections/PeriodEight.lean	-	-	no	4	0	0	no	no
+docs/research/variant-bounds/Threshold.lean	-	-	no	4	0	0	no	no
 erdos142-opus-computation/lean_drafts/FV142BridgeA.lean	-	-	yes	14	0	0	no	no
 erdos142-opus-computation/lean_drafts/FV142BridgeB.lean	-	-	yes	16	0	0	no	no
 erdos142-opus-computation/lean_drafts/FV142Variants.lean	-	-	yes	14	7	0	no	no
