@@ -24,15 +24,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1406 |
+| `.lean` files indexed | 1419 |
 | Lake projects | 43 |
-| Files in no Lake project | 606 |
-| `theorem` + `lemma` declarations | 23334 |
+| Files in no Lake project | 619 |
+| `theorem` + `lemma` declarations | 23391 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 201 |
 | Files importing FormalConjectures | 1 |
-| Files using `native_decide` | 0 |
+| Files using `native_decide` | 4 |
 | Files declaring a custom `axiom` | 0 |
 | Files using `admit` | 0 |
 | Files that could not be read | 0 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 606 | 7289 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 619 | 7346 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1034,6 +1034,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_integer_transfer/BehrendIntegerTransfer.lean` | _(none)_ | _(none)_ | 52 | 0 | no | not in any Lake project |
 | `lab/behrend_signed_radius/SignedRadius.lean` | _(none)_ | _(none)_ | 54 | 0 | yes | not in any Lake project |
 | `lab/capset_lu_transfer/CapSetLuTransfer.lean` | _(none)_ | _(none)_ | 48 | 0 | no | not in any Lake project |
+| `lab/capset_packing/CapTransfer.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
 | `lab/capset_world_record/Alphabets7D.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/capset_world_record/BootstrapRecord.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
 | `lab/capset_world_record/CapSetTransfer.lean` | _(none)_ | _(none)_ | 38 | 0 | no | not in any Lake project |
@@ -1345,6 +1346,17 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prime_thresholds/Propagation.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
 | `lab/prime_thresholds/RunCost.lean` | _(none)_ | _(none)_ | 7 | 0 | yes | not in any Lake project |
 | `lab/prime_thresholds/Window.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/allprime/AllPrime.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/allprime/Bridge.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/allprime/Check13.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; 1 native_decide |
+| `lab/prime_thresholds/allprime/Check17.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; 1 native_decide |
+| `lab/prime_thresholds/allprime/Check19.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; 1 native_decide |
+| `lab/prime_thresholds/allprime/Check23.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project; 1 native_decide |
+| `lab/prime_thresholds/allprime/Coloring.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/allprime/Fast.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/allprime/Packed.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/allprime/Universal.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/prime_thresholds/allprime/WordTrie.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/prime_thresholds/kernel11/Exact11.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/prime_thresholds/kernel11/Final11.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/prime_thresholds/kernel11/Mask11.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
@@ -1526,6 +1538,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_prefix/UniformPrefix.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `lab/uniform_prefix_k4/UniformPrefixK4.lean` | _(none)_ | _(none)_ | 27 | 0 | no | not in any Lake project |
 | `lab/uniform_variation/UniformVariation.lean` | _(none)_ | _(none)_ | 92 | 0 | no | not in any Lake project |
+| `lab/upper_comparison/Ordering.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/ut4_f2_nonabelian/UT4F2Exact.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | _(none)_ | _(none)_ | 0 | 0 | no | no code: every line is inside a block or line comment; not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | _(none)_ | _(none)_ | 16 | 0 | yes | not in any Lake project; CI compiles it: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -1571,13 +1584,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_doubling_k/PalomarChallenge.lean` | 77 | `theorem` `UniformDoublingK.Palomar.all_k_exact_first_order_rate` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
 | `lab/uniform_doubling_k/PalomarChallenge.lean` | 85 | `theorem` `UniformDoublingK.Palomar.inf_doubling_tends_to_two` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
 | `lab/uniform_doubling_k/PalomarChallenge.lean` | 99 | `theorem` `UniformDoublingK.Palomar.small_k_sharp_all_N_bounds` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 36 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound` | _not recorded by the repository_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 40 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall` | _not recorded by the repository_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 44 | `theorem` `UniformPrefixK3Wall.Palomar.target_base3Schedule_tight` | _not recorded by the repository_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 50 | `theorem` `UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3` | _not recorded by the repository_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 54 | `theorem` `UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma` | _not recorded by the repository_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 62 | `theorem` `UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness` | _not recorded by the repository_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 69 | `theorem` `UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap` | _not recorded by the repository_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 36 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 40 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 44 | `theorem` `UniformPrefixK3Wall.Palomar.target_base3Schedule_tight` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 50 | `theorem` `UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 54 | `theorem` `UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma` | does not depend on any axioms _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 62 | `theorem` `UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 69 | `theorem` `UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
 | `lean/Erdos142Patched.lean` | 23 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
 | `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
@@ -1649,7 +1662,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-606 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
+619 file(s) are outside every Lake project. They are compiled ad hoc: either by an explicit `lean` command in `.github/workflows/ci.yml`, by `grok-dossier/lean-ci/run_all.sh` under the `grok-dossier/lean-ci` toolchain, by `grok-dossier/lean-core/run.sh`, or by `scripts/verify_frontier_lean.py`. Being outside a Lake project means no `lakefile.toml` declares them as a build target, so `lake build` will not produce them.
 
 | Path | Declarations | `sorry` | Mathlib | Compiled by |
 | --- | --- | --- | --- | --- |
@@ -1753,6 +1766,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/behrend_integer_transfer/BehrendIntegerTransfer.lean` | 52 | 0 | no | _not referenced by a CI driver_ |
 | `lab/behrend_signed_radius/SignedRadius.lean` | 54 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/capset_lu_transfer/CapSetLuTransfer.lean` | 48 | 0 | no | _not referenced by a CI driver_ |
+| `lab/capset_packing/CapTransfer.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
 | `lab/capset_world_record/Alphabets7D.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/capset_world_record/BootstrapRecord.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
 | `lab/capset_world_record/CapSetTransfer.lean` | 38 | 0 | no | _not referenced by a CI driver_ |
@@ -2064,6 +2078,17 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/prime_thresholds/Propagation.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/RunCost.lean` | 7 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/Window.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/AllPrime.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Bridge.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Check13.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Check17.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Check19.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Check23.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Coloring.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Fast.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Packed.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/Universal.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/prime_thresholds/allprime/WordTrie.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/kernel11/Exact11.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/kernel11/Final11.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/prime_thresholds/kernel11/Mask11.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
@@ -2245,6 +2270,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/uniform_prefix/UniformPrefix.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `lab/uniform_prefix_k4/UniformPrefixK4.lean` | 27 | 0 | no | _not referenced by a CI driver_ |
 | `lab/uniform_variation/UniformVariation.lean` | 92 | 0 | no | _not referenced by a CI driver_ |
+| `lab/upper_comparison/Ordering.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ut4_f2_nonabelian/UT4F2Exact.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
 | `neon4-dossier/upstream-proposal/FormalConjectures142Patch.lean` | 0 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `opus-dossier/lean/Opus142Bridge.lean` | 16 | 0 | yes | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
@@ -2273,6 +2299,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1406 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1419 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
