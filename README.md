@@ -1,5 +1,7 @@
 # Erdős #142 — The Joint Fixed Point
 
+**Three verification studies · 20 December 2026.** The [mixed threshold proof](lab/prime_thresholds/allprime/README.md) covers every prime from five using native evaluation in four cases. The [cap-set calculation](lab/capset_packing/README.md) checks a matrix root to 15 decimal places and identifies two packing hypotheses. The [three-term review](lab/upper_comparison/README.md) compares four drafts and gives a failing test for the proposed 0.27 parameters. These results leave the integer asymptotic open.
+
 **Atlas v0.27.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
 **Counting v1.3.0 · 20 December 2026 · proof-checked.** For maximum point degree at most two, the [product bound](lab/entropy_sharp/Residual.lean) now allows unmatched triples. The [sharp factor](lab/entropy_sharp/Credit.lean) follows when the matching charges total at most $4b$ for $b$ pairs. The [supplement](lab/entropy_sharp/Unmatched.pdf) shows why the eight-point equality case exceeds this budget. [General formalization remains open](https://github.com/0thernes/erdos-142-atlas/issues/19).

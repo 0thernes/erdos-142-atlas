@@ -1,0 +1,26 @@
+'MRST.Eleven.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MRST.Middle.upper13' depends on axioms: [propext, Classical.choice, Quot.sound, tested13._native.native_decide.ax_1_1]
+'MRST.Middle.upper17' depends on axioms: [propext, Classical.choice, Quot.sound, tested17._native.native_decide.ax_1_1]
+'MRST.Middle.upper19' depends on axioms: [propext, Classical.choice, Quot.sound, tested19._native.native_decide.ax_1_1]
+'MRST.Middle.upper23' depends on axioms: [propext, Classical.choice, Quot.sound, tested23._native.native_decide.ax_1_1]
+'MRST.Middle.allPrimeUpper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tested13._native.native_decide.ax_1_1,
+ tested17._native.native_decide.ax_1_1,
+ tested19._native.native_decide.ax_1_1,
+ tested23._native.native_decide.ax_1_1]
+'MRST.Middle.mixedThreshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tested13._native.native_decide.ax_1_1,
+ tested17._native.native_decide.ax_1_1,
+ tested19._native.native_decide.ax_1_1,
+ tested23._native.native_decide.ax_1_1]
+'MRST.Middle.exactSizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ tested13._native.native_decide.ax_1_1,
+ tested17._native.native_decide.ax_1_1,
+ tested19._native.native_decide.ax_1_1,
+ tested23._native.native_decide.ax_1_1]

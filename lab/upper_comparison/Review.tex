@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\title{Which exponent does the calculation support?\\\large A review of four drafts on progression-free subsets of the integers}
+\author{Alexander Stephen Donahue\\\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{20 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}\maketitle
+\begin{abstract}
+We check the sampling and volume budgets of two local drafts and
+independently reconstruct the scalar certificates of two more. Both
+variable-order calculations clear their stated margins. The newer
+conditional-columns manuscript of Lewis has a stronger claimed exponent.
+All four scalar systems tested here pass exact rational tests. These calculations
+do not verify the underlying analytic estimates.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 11B30.
+
+\section{Introduction and common normalization}
+Let $r_3(N)$ be the maximum size of a subset of $[1,N]$ containing
+no nonconstant three-term arithmetic progression, and put $X=\log N$.
+Compare the proposed savings $f(X)$ in $r_3(N)\le N\exp(-cf(X))$ for
+a fixed $c>0$ and sufficiently large $N$. Larger asymptotic order
+means a stronger estimate. An open range $s<s_0$ allows the constant
+to depend on $s$ and gives no endpoint conclusion.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Source & Saving or range for $X^s$ & Evidence examined\\
+\midrule
+Raghavan \cite{rag} & $(X/\log X)^{1/6}$ & Theorem 1.4, PDF v3\\
+Expansion \cite{exp} & $X^{3/17}$ & Local derivation\\
+Alternating \cite{alt} & $X^{2/11}/(\log X)^{1/11}$ & Local derivation\\
+Subquarter \cite{sub} & $s<1/4$ & Lean statement and earlier replay\\
+Lewis \cite{pc} & $s<20000/74257$ & Predecessor threshold\\
+Compression \cite{comp} & $s<10^6/3712817$ & Conditional improvement\\
+Lewis \cite{mix} & $s<80/297$ & Manuscript and numerical core\\
+Mixed \cite{localmix} & $s<250000/928121$ & Conditional improvement\\
+Lewis \cite{latest} & $s<10000/37109$ & Written claim, partial Lean\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $1/5$ specialization of the subquarter statement alone suffices
+to exceed both sampling rates. The local alternating saving improves
+on the older local one by $X^{1/187}/(\log X)^{1/11}$, which diverges.
+Neither comparison is a uniform finite-$N$ comparison. In particular
+the explicit $2^{-29}$ and $N\ge16$ in Expansion have no analogues
+in the asymptotic argument of Alternating.
+
+\section{The sampling proofs}
+\paragraph{Moment lift and weighted choice.}
+In Expansion, Sections 3--5, the regularity estimate gives
+$\beta s\ge(1+600\cdot 2^{-24})^{-1}$ in the notation of the
+lift. The deficit is at least $3/(8\beta)$. H\"older loses at most
+$3/2$ and the even moment transfer at most $\sqrt2$, leaving more
+than $1/(8\beta)$. Positivity is needed for the Fourier coefficients
+of the autocorrelation after transfer. Taking it for the original
+convolution would be unjustified for a nonsymmetric set. The numerical
+step is $\binom{32}4/8^4>(17/16)^{32}$. The common-translate survival
+probability is $(\alpha^2\beta F)^p$, so under product-size weighting
+the mean becomes $\mathbb EF^{p+1}/\mathbb EF^p$. This ratio is at
+least the $p$-norm. Removing either small side costs at most
+$2(\alpha^{p+1}e/4)\alpha^{-p}/\alpha=e/2$ in expectation.
+This also justifies the later mean-selection step with real cutoffs
+directly, without rounding.
+
+\paragraph{Sampling direction and dependence.}
+For two preimages of the same tuple-shift output write
+$u_i=y_i+x=y'_i+x'$. Then $z+x-x'-y'_i=z-y_i$. A sign reversal
+would destroy the test. A preimage shift determines its whole tuple.
+Consequently the pigeonhole count is a count of distinct shifts.
+The exceptional fraction is estimated separately for each shift.
+There is no need for a single subset good simultaneously for every
+shift. In the alternating draft the opposite side must be the full
+cleaned side at every stage. Losing a fraction $2^{-17}$ from only
+the sampling side inflates the initial failure probability by at
+most $(1-2^{-17})^{-1}$. The three rejection costs are at most
+$1/16$, $e^{-4H}$ and $m_i e^{-2H}<1/4$, leaving over half of all
+tuple-shift pairs. The test bound uses
+$3b_i/4-\log 2\ge b_i/32$ for $b_i\ge1$.
+
+\paragraph{Closing the budgets.}
+For the first draft, subtracting $\Delta$ from the larger cost lowers
+$\max(h+k,2\max(h,k)-\Delta)$ by at least $\Delta$ before the common
+charge. The estimate $b^3\le8L$ gives $K\le\Delta/256$. This supports
+the claimed bounds on moves, rank $O(L^5/(b\log(2L)))$ and log
+inverse radius $O(L\log(2L))$. Their product is $O(L^{17/3})$.
+For the second, put $D=\log(2L)$ and $B_j=\sqrt{LD}/(D+j)$.
+At each restart the sum of costs starts below $H/2$.
+The decrease $H/(2D_i)$ implies $\sum_i1/D_i\le1$ across the
+whole segment. Resetting this budget after a failed expansion
+would invalidate the argument. The integral test gives
+$\sum_{j\ge0}B_j^2\le L(1+1/D)$. Within a successful chain
+$b_iD_i^2=B_j^2$ and $\sum_i 2^{i-n}<2$ bound the short-sample
+cost by $O(H^2/B_j)$. Unrolling the recurrence gives
+$D_n\ge B_j/(2\sqrt e)$, so the long sample fits the same bound.
+
+In the small spectral mass case the uncontrolled error on the
+spectrum is at most $2(2^{-14}/\sqrt L)8\sqrt L\,s=2^{-10}s$.
+In the large mass case the log gain is at least $D/2+j$.
+Even with the fallback $B_j<16$, the ratio of rank cost to log gain
+is $O(H^2/\sqrt{LD})$. Multiplying by total log gain at most $L$
+and log inverse radius $O(LD)$ gives $O(L^{11/2}\sqrt D)$.
+Inverting gives the log-log loss in the table. We found no
+contradiction in these steps. The probabilistic, Fourier and Bohr
+set estimates require their own verification for a formal theorem.
+
+\section{Interpolation and competition}
+Write $\rho$ for the interpolation order and $\lambda$ for the output
+parameter of Compression, Section 2. The coefficient of the kernel
+index $f$ after interpolation is $(\xi-\rho s)/(2\rho)\le0$.
+For a band at $v\le b/(\rho+1)$ the excess after clearing the
+positive denominators is
+\[
+ (\rho+1-2\rho\lambda)\bigl(b-(\rho+1)v\bigr)\ge0.
+\]
+The Schatten bound uses order $2\rho$ on $TT^*$, so H\"older costs
+$1-1/(2\rho)$ on the rank exponent. Restriction to a coordinate
+subspace works by projecting the discarded directions into it.
+This argument still needs the uniform kernel decomposition, the
+common packed distribution, sampling and reversal estimates, and
+both cases of the interval reduction from the cited predecessor
+papers. Separate estimates on two different distributions would
+not justify the weighted average.
+
+\paragraph{Independent scalar check.}
+The accompanying Python program derives the piecewise affine
+functions from Compression, Sections 3--4 and Lewis \cite{mix},
+Section 6. It uses neither project's generator. Intersect the two
+edges of $0\le g\le\nu+\sigma(B-B_0)$, $B=B_0$, each vertical hinge
+and $g=2B/3-A$. For mixed moments include the additional line
+$B-g=3A/2$ from the tail. Beyond the final crossing every hinge
+has a fixed sign throughout the strip since $\sigma<2/3$.
+Both recession slopes are positive in every test. Thus minima
+of the low expressions occur at vertices. In the high expressions
+we use the lower bounds split at the flag threshold and check
+the discarded coefficients. The entries below are rounded for display.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+System & Vertices & Minimum low excess & High lower excess\\
+\midrule
+Fixed order & 8 & $9.79451\,10^{-6}$ & $3\,10^{-7}$\\
+Variable order & 8 & $2.84586\,10^{-6}$ & $8\,10^{-8}$\\
+Mixed moments & 12 & $1.27544\,10^{-5}$ & $1.34922\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three minima occur at $(3A/2,0)$. The variable-order high
+estimate allows only $10^{-8}$ above the requested $7\,10^{-8}$
+margin. The mixed-moment threshold exceeds the local one by
+$25360/1102706649$. Its proof uses four prices, including a
+mixed-moment estimate for repeated lists and a separate count for
+large alphabets. The check here begins at their proposed gains.
+It does not validate these analytic inputs.
+
+\section{Update for the fourth draft}
+The newer local Mixed draft changes the predictable-column
+projection order inside the four-experiment argument. Replacing
+$35/8$ by $q+1/2-1/(2q)$, $q=(A+s)/s$, in the second price
+and retaining all four experiments gives thirteen feasible vertices.
+The minimum low excess is $2.1233058\cdot10^{-6}$ at
+$(2.42496798,0)$, with both recession slopes positive. The high
+lower excess is $301899/500000000000$. Both clear $1/2000000$.
+The two omitted coefficients exceed $9.65\cdot10^{-7}$ and
+$4.28\cdot10^{-7}$. The additional arity and moment tests in the
+script also pass. The high test at $(3A/2,0,0)$ in the proposed
+$27/100$ trial instead gives $-0.015493778184273$ exactly.
+Thus that parameter set fails even before analytical dependencies
+are considered.
+
+The latest source inspected \cite{latest} uses conditional probabilities
+over fourteen scales. It states an interval cost $O_\omega(L^{3.7109+\omega})$
+for every fixed sufficiently small positive $\omega$. Inverting gives
+the last strict range in the table. Its threshold exceeds the newest
+local conditional threshold by $3960000/34441642189$ and remains
+below $83/308$. The latter ceiling refers to a particular four-price
+method. It imposes no restriction on the actual exponent in Roth's
+problem. The latest author's Lean supplement checks 28 deductions.
+Sampling, entropy, Fourier arguments and the reduction to the scalar
+criteria are written arguments. We reviewed the statement and scope
+of this version without certifying those dependencies or replaying its
+full numerical suite.
+
+\section{Formal verification and disposition}
+The companion \texttt{Ordering.lean} verifies integer cross products
+and the polynomial identity over integers. The external theorem
+\texttt{sets\_subquarter} concerns all progression-free subsets of
+the integer interval $[1,N]$. We inspected its predicate and the
+earlier local replay receipt, which reports 221 modules and 3,139
+declarations. We did not rebuild that dependency here. Treat the
+four local drafts as research manuscripts. The variable-order
+idea is a checkable modification of the older calculation, and
+its stated threshold has already been surpassed as a claim.
+No endpoint, priority or refereeing claim follows from this review.
+\begin{thebibliography}{9}
+\bibitem{rag} R. Raghavan, \href{https://arxiv.org/pdf/2603.27045v3}{Improved bounds for 3-progressions}, Theorem 1.4.
+\bibitem{exp} A. S. Donahue, \emph{Expansion of popular differences}, local source revision of December 14, 2026.
+\bibitem{alt} A. S. Donahue, \emph{Alternating restricted samples}, December 17, 2026.
+\bibitem{comp} 0thernes research program, \emph{Variable-order interpolation in the predictable-columns argument}, December 17, 2026.
+\bibitem{sub} c0ldzy17, \href{https://github.com/c0ldzy17/roth-subquarter/blob/cc026e0360d8784eb2946418d7cdb51074fe3eab/R3/CheckedQuarter.lean}{CheckedQuarter.lean}.
+\bibitem{pc} Z. J. Lewis, \href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/predictable-columns}{Predictable columns}.
+\bibitem{mix} Z. J. Lewis, \href{https://github.com/ZachL111/erdos-142/blob/e17dfad0403a4ed5328a4df5310d5992dd9a7b61/mixed-moments/main.tex}{Mixed moments and three-term progressions}, Sections 6--7.
+\bibitem{localmix} 0thernes research program, \emph{A variable projection order for mixed moments}, local draft, December 17, 2026.
+\bibitem{latest} Z. J. Lewis, \href{https://github.com/ZachL111/erdos-142/blob/51801158fdfaca691de9aa423e6a38eec4c5013b/conditional-columns/main.tex}{Conditional columns}, Theorem 1.1 and accompanying verification notes.
+\end{thebibliography}
+\end{document}

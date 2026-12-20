@@ -1,0 +1,9 @@
+'Cap4aTransfer.ratesRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap4aTransfer.nestedCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap4aTransfer.nestedRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap4aTransfer.fixedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap4aTransfer.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap4aTransfer.recoverLu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cap4aTransfer.strictGrid' does not depend on any axioms
+'Cap4aTransfer.dominate2D' depends on axioms: [propext, Quot.sound]
+'Cap4aTransfer.certificate4a' depends on axioms: [propext, Classical.choice, Quot.sound]
