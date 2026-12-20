@@ -149,7 +149,7 @@ def cross_rows():
     return sorted(tr)
 
 
-def audit(directory, lean_pairs=None, controls=False):
+def audit(directory, lean_pairs=None, controls=False, *, cnf_digests=None):
     pairs_list, report = pairs()
     lean = (directory/'OrbitCover5Data.lean').read_text('utf8')
     lean_reps = re.search(r'def reps6 : List Nat := \[([0-9, ]+)\]', lean)
@@ -173,7 +173,8 @@ def audit(directory, lean_pairs=None, controls=False):
         records = {}
         for item in entries:
             key = item['mode'], int(item['pair_idx'])
-            require(key not in records and item['status'] == 'OK', ('duplicate or failed', key))
+            require(key not in records, ('duplicate', key))
+            require(item['status'] == 'OK', ('failed record', key))
             require(re.fullmatch('[0-9a-f]{16}', item['lrat_sha16']), ('LRAT prefix format', key))
             require(int(item['rup']) > 0 and int(item['rat']) == 0 and int(item['lrat_bytes']) > 0,
                     ('counter mismatch', key))
@@ -187,19 +188,29 @@ def audit(directory, lean_pairs=None, controls=False):
 
     records = index(items)
     tested = []
-    def reject(label, fn):
+
+    def reject(label, reason, fn):
         try:
             fn()
-        except ValueError:
+        except ValueError as exc:
+            if exc.args != (reason,):
+                raise ValueError('unexpected rejection for ' + label) from exc
             tested.append(label)
         else:
             raise ValueError('negative control accepted: ' + label)
 
     if controls:
-        reject('duplicate', lambda: index([items[0]] + items))
-        reject('missing placement', lambda: index([r for r in items if r['mode'] != 'two9_b']))
-        reject('invalid proof digest', lambda: index([dict(items[0], lrat_sha16='bad')]))
-        reject('failed record', lambda: index([dict(items[0], status='FAIL')]))
+        first = items[0]
+        key = first['mode'], int(first['pair_idx'])
+        reject('duplicate', ('duplicate', key), lambda: index([first, *items]))
+        reject('missing placement', 'receipt coverage',
+               lambda: index([r for r in items if r['mode'] != 'two9_b']))
+        # Change just one field in a complete table. A partial table would also
+        # fail coverage if the intended validator were accidentally removed.
+        reject('invalid proof digest', ('LRAT prefix format', key),
+               lambda: index([dict(first, lrat_sha16='bad'), *items[1:]]))
+        reject('failed record', ('failed record', key),
+               lambda: index([dict(first, status='FAIL'), *items[1:]]))
     planar = b''.join(row(*(i+base for i in line)) for base in (1,26,51) for line in LINES)
     fragments = {mode: template(rules) for mode, rules in MODES.items()}
     trans = cross_rows()
@@ -216,11 +227,16 @@ def audit(directory, lean_pairs=None, controls=False):
             header = f'p cnf {nv} {count}\n'.encode()
             full = sha(header + planar + mid + suffix)
             match(rec, count, full)
+            if cnf_digests is not None:
+                cnf_digests[mode, ix] = full
             if controls and ix == 0 and mode == 'p9_18':
-                reject('wrong original count', lambda: match(rec, count+1, full))
-                reject('swapped inputs', lambda: match(records[mode, 1], count, full))
-                wrong = sha(header + planar + mid + suffix.replace(b' 0\n', b' 1\n', 1))
-                reject('corrupted clause', lambda: match(rec, count, wrong))
+                reject('wrong original count', 'clause count',
+                       lambda: match(dict(rec, orig=str(count + 1)), count, full))
+                reject('swapped inputs', 'CNF prefix', lambda: match(records[mode, 1], count, full))
+                # Flip one literal without changing the DIMACS shape or terminators.
+                literal, rest = suffix.split(b' ', 1)
+                wrong = sha(header + planar + mid + str(-int(literal)).encode() + b' ' + rest)
+                reject('corrupted clause', 'CNF prefix', lambda: match(rec, count, wrong))
             commit.update(f'{mode}\t{ix}\t{a}\t{b}\t{full}\n'.encode())
             for j, k in enumerate(('lrat_bytes','rup','rat','del')):
                 sums[mode][j] += int(rec[k])

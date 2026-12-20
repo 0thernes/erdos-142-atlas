@@ -49,6 +49,51 @@ The primary run checks 1,628,706,675 triples. The second implementation tests 1,
 
 Independent review and priority assessment remain open. This contribution was prepared for Alexander Stephen Donahue's collective Erdős #142 project with OpenAI Codex agents working on the incidence argument, searches, formal checks and manuscript.
 
+## Rechecking the proof verifier
+
+The original checker accepted a wrong DIMACS clause count, a reused proof
+identifier, a missing final zero and extra hints after a contradiction.
+The revised checker rejects these cases. These parser failures alone give
+no evidence that any particular historical proof was invalid. The seven
+input controls now check the reason for rejection. In particular, changing
+one status or proof digest leaves the other 13,794 records intact.
+
+Use Python 3.10 or later, a C++17 compiler and the ASCII LRAT output of
+CaDiCaL 2.1.2. From this directory on Linux, place the solver bundled with
+Lean 4.35.0 on PATH and run the five fresh cases below.
+
+```sh
+set -eu
+work=$(mktemp -d)
+export PATH="$(lean --print-prefix)/bin:$PATH"
+cadical --version
+g++ -std=c++17 -O2 -Wall -Wextra -Werror lrat_check.cpp -o "$work/check"
+python3 -O -B check_lrat_controls.py "$work/check" -v
+python3 -O -B lrat_certify_70.py "$work/check" "$work/sample.tsv" 1 --sample
+```
+
+The sample checks pair zero in all five placements. The full run below
+uses a separate output table. It processes 13,795 proofs and can take
+substantial CPU time. The last positional argument controls the number
+of workers. Each worker keeps only its current temporary CNF and proof.
+
+```sh
+python3 -B lrat_certify_70.py "$work/check" "$work/full.tsv" 1
+```
+
+The new table records full SHA-256 digests of inputs and proofs. Its header
+binds the pair order, input index, scope, driver, solver and checker.
+Every new CNF must match the independent reconstruction before solving.
+On resume, the driver validates the saved rows and reports them separately
+from freshly checked proofs. Reusing a row cannot authenticate deleted
+proof bytes. Use a new output path for a full replay. The historical
+short-digest table remains an input to the audit only.
+
+The [open formalization issue](https://github.com/0thernes/erdos-142-atlas/issues/15)
+tracks the remaining connection from the geometry to the numbered clauses
+and the checked refutations. For the geometric specialization, the incidences
+must use indices 0 through 24 in each plane, the same range the counters read.
+
 ## Replay
 
 Use a current GCC or Clang with C++17, Python 3.10+ and Lean 4.35.0 with the standard library. From this directory on a POSIX shell run

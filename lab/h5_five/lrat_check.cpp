@@ -2,6 +2,7 @@
 // Fast standalone zero-dependency LRAT (RUP + RAT) UNSAT proof verifier.
 // Parses DIMACS CNF and ASCII LRAT with raw pointer scanning (zero istringstream overhead).
 #include <algorithm>
+#include <climits>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -20,6 +21,16 @@ static inline void skip_ws(const char*& p, const char* end) {
     while (p < end && (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n')) ++p;
 }
 
+static void malformed(const char* why) {
+    std::cerr << "malformed input: " << why << '\n';
+    std::exit(1);
+}
+
+static void line_end(const char*& p, const char* end) {
+    while (p < end && (*p == ' ' || *p == '\t')) ++p;
+    if (p < end && *p != '\n' && *p != '\r') malformed("unexpected trailing data");
+}
+
 static inline bool read_ll(const char*& p, const char* end, long long& out) {
     while (p < end && (*p == ' ' || *p == '\t')) ++p;
     if (p >= end || *p == '\n' || *p == '\r') return false;
@@ -30,12 +41,16 @@ static inline bool read_ll(const char*& p, const char* end, long long& out) {
     } else if (*p == '+') {
         ++p;
     }
-    if (p >= end || *p < '0' || *p > '9') return false;
+    if (p >= end || *p < '0' || *p > '9') malformed("expected integer");
     long long v = 0;
     while (p < end && *p >= '0' && *p <= '9') {
-        v = v * 10 + (*p - '0');
+        int digit = *p - '0';
+        if (v > (INT_MAX - 1 - digit) / 10) malformed("integer out of range");
+        v = v * 10 + digit;
         ++p;
     }
+    if (p < end && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n')
+        malformed("missing token separator");
     out = neg ? -v : v;
     return true;
 }
@@ -44,9 +59,10 @@ static std::string slurp(const char* path) {
     std::ifstream ifs(path, std::ios::binary | std::ios::ate);
     if (!ifs) return {};
     auto sz = ifs.tellg();
+    if (sz < 0) return {};
     std::string buf(static_cast<size_t>(sz), '\0');
     ifs.seekg(0);
-    if (sz > 0) ifs.read(&buf[0], sz);
+    if (sz > 0 && !ifs.read(&buf[0], sz)) return {};
     return buf;
 }
 
@@ -61,6 +77,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     int nvars = 0, nclauses = 0;
+    bool header = false;
     std::vector<Clause> db(1);
     const char* p = cnf_buf.data();
     const char* end = p + cnf_buf.size();
@@ -70,16 +87,25 @@ int main(int argc, char** argv) {
         if (p >= end) break;
         if (*p == 'c' || *p == 'p') {
             if (*p == 'p') {
+                if (header) malformed("duplicate DIMACS header");
                 ++p;
+                if (p == end || (*p != ' ' && *p != '\t')) malformed("DIMACS header");
                 while (p < end && (*p == ' ' || *p == '\t')) ++p;
-                while (p < end && *p != ' ' && *p != '\t' && *p != '\n' && *p != '\r') ++p;
+                if (end - p < 4 || std::string(p, 3) != "cnf" || (p[3] != ' ' && p[3] != '\t'))
+                    malformed("expected p cnf");
+                p += 3;
                 long long nv = 0, nc = 0;
-                if (read_ll(p, end, nv)) nvars = static_cast<int>(nv);
-                if (read_ll(p, end, nc)) nclauses = static_cast<int>(nc);
+                if (!read_ll(p, end, nv) || !read_ll(p, end, nc) || nv < 0 || nc < 0)
+                    malformed("DIMACS dimensions");
+                line_end(p, end);
+                nvars = static_cast<int>(nv);
+                nclauses = static_cast<int>(nc);
+                header = true;
             }
             while (p < end && *p != '\n') ++p;
             continue;
         }
+        if (!header) malformed("missing DIMACS header");
         long long lit = 0;
         while (read_ll(p, end, lit)) {
             if (lit == 0) {
@@ -87,13 +113,15 @@ int main(int argc, char** argv) {
                 cur.clear();
             } else {
                 int al = static_cast<int>(lit < 0 ? -lit : lit);
-                if (al > nvars) nvars = al;
+                if (al > nvars) malformed("literal exceeds DIMACS variable count");
                 cur.push_back(static_cast<int>(lit));
             }
         }
         if (p < end && (*p == '\n' || *p == '\r')) ++p;
     }
     int loaded_orig = static_cast<int>(db.size()) - 1;
+    if (!header || !cur.empty() || loaded_orig != nclauses) malformed("DIMACS clause count or terminator");
+    long long last_id = loaded_orig;
 
     std::string lrat_buf = slurp(argv[2]);
     if (lrat_buf.empty()) {
@@ -142,7 +170,7 @@ int main(int argc, char** argv) {
             continue;
         }
         long long id = 0;
-        if (!read_ll(lp, lend, id)) {
+        if (!read_ll(lp, lend, id) || id <= 0) {
             std::cerr << "malformed line id\n";
             return 1;
         }
@@ -153,8 +181,11 @@ int main(int argc, char** argv) {
         }
         if (*lp == 'd') {
             ++lp;
+            if (lp == lend || (*lp != ' ' && *lp != '\t')) malformed("deletion separator");
             long long did = 0;
-            while (read_ll(lp, lend, did) && did != 0) {
+            for (;;) {
+                if (!read_ll(lp, lend, did)) malformed("missing deletion terminator");
+                if (!did) break;
                 if (did <= 0 || static_cast<size_t>(did) >= db.size() || !db[did].active) {
                     std::cerr << "invalid delete id=" << did << "\n";
                     return 1;
@@ -163,16 +194,26 @@ int main(int argc, char** argv) {
                 db[did].lits.clear();
                 ++del_cnt;
             }
-            while (lp < lend && *lp != '\n') ++lp;
+            line_end(lp, lend);
             continue;
         }
+        if (proved_empty || id <= last_id) malformed("out-of-order or post-refutation addition");
+        last_id = id;
         cl.clear();
         long long lit = 0;
-        while (read_ll(lp, lend, lit) && lit != 0) cl.push_back(static_cast<int>(lit));
+        for (;;) {
+            if (!read_ll(lp, lend, lit)) malformed("missing clause terminator");
+            if (!lit) break;
+            cl.push_back(static_cast<int>(lit));
+        }
         hints.clear();
         long long h = 0;
-        while (read_ll(lp, lend, h) && h != 0) hints.push_back(h);
-        while (lp < lend && *lp != '\n') ++lp;
+        for (;;) {
+            if (!read_ll(lp, lend, h)) malformed("missing hint terminator");
+            if (!h) break;
+            hints.push_back(h);
+        }
+        line_end(lp, lend);
 
         size_t base_mark = trail.size();
         bool taut = false;
@@ -230,6 +271,7 @@ int main(int argc, char** argv) {
             }
         }
         if (conflict) {
+            if (pos != hints.size()) malformed("unused hints after RUP conflict");
             ++rup_cnt;
         } else {
             if (cl.empty()) {
@@ -246,6 +288,9 @@ int main(int argc, char** argv) {
                     return 1;
                 }
                 long long rcid = -hints[pos++];
+                if (static_cast<size_t>(rcid) >= db.size() || !db[rcid].active ||
+                    std::find(db[rcid].lits.begin(), db[rcid].lits.end(), -pivot) == db[rcid].lits.end() ||
+                    rat_map.count(rcid)) malformed("invalid RAT candidate");
                 std::vector<long long> sub;
                 while (pos < hints.size() && hints[pos] > 0) sub.push_back(hints[pos++]);
                 rat_map[rcid] = std::move(sub);
@@ -286,7 +331,7 @@ int main(int argc, char** argv) {
                     if (v == 0) set_lit(-l);
                 }
                 for (long long hid : it->second) {
-                    if (rconflict) break;
+                    if (rconflict) malformed("unused hints after RAT conflict");
                     if (hid <= 0 || static_cast<size_t>(hid) >= db.size() || !db[hid].active) {
                         backtrack(base_mark);
                         std::cerr << "inactive RAT sub-hint " << hid << "\n";
@@ -337,7 +382,6 @@ int main(int argc, char** argv) {
         db[id].active = true;
         if (cl.empty()) {
             proved_empty = true;
-            break;
         }
     }
     if (!proved_empty) {

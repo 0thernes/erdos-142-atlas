@@ -12,17 +12,23 @@ across ALL 5 surviving |B|=54 placements (total 13,795 UNSAT instances):
 Lean checks geometric reductions, placement counts, orbit coverage and the
 abstract residual constraints. DIMACS serialization and LRAT verification are
 separate computational steps. See replay_encoding.py for the input audit.
-Supports crash-safe checkpoint/resume and executes positive + negative controls
-before running the full suite.
+A fresh pass checks every selected proof. Resuming accepts validated input
+records as a checkpoint only. It cannot authenticate proofs no longer on disk.
 """
+import argparse
 import concurrent.futures
-import hashlib
+import json
+import math
 import os
+from pathlib import Path
 import re
+import shutil
 import subprocess
-import sys
 import tempfile
 import time
+
+
+from audit_h5 import MODES, audit, require, sha
 
 
 def pt(x: int, y: int) -> int:
@@ -82,7 +88,7 @@ def build_canonical_pairs_2759():
         for g in gl:
             S_set.add(norm(applyperm(rep, g)))
     S = sorted(S_set)
-    assert len(S) == 1135, f"Expected 1135 canonical 9-blockers, got {len(S)}"
+    require(len(S) == 1135, f"Expected 1135 canonical 9-blockers, got {len(S)}")
     # Verify A reps match OrbitCover5Data.reps6 bit-for-bit
     a_reps = []
     pairs = []
@@ -95,8 +101,8 @@ def build_canonical_pairs_2759():
             if any(norm(applyperm(b, g)) < b for g in stab):
                 continue
             pairs.append((a, b))
-    assert a_reps == REPS6, f"A-reps mismatch: {a_reps} != {REPS6}"
-    assert len(pairs) == 2759, f"Expected 2759 canonical pairs, got {len(pairs)}"
+    require(a_reps == REPS6, f"A-reps mismatch: {a_reps} != {REPS6}")
+    require(len(pairs) == 2759, f"Expected 2759 canonical pairs, got {len(pairs)}")
     return pairs
 
 
@@ -192,7 +198,7 @@ CHECKER_BIN = None
 
 def run_controls(checker_bin: str):
     """Run strict negative controls (truncated proof, bogus clause, bad hint) on lrat_check."""
-    with tempfile.TemporaryDirectory(dir="/dev/shm") as td:
+    with tempfile.TemporaryDirectory() as td:
         cnf_p = os.path.join(td, "php32.cnf")
         lrat_p = os.path.join(td, "php32.lrat")
         # PHP(3,2): 3 pigeons, 2 holes (6 vars, 9 clauses) -> UNSAT
@@ -205,40 +211,43 @@ def run_controls(checker_bin: str):
         with open(cnf_p, "w") as f:
             f.write(cnf_text)
         p1 = subprocess.run(["cadical", "--lrat=true", "--binary=false", "-q", cnf_p, lrat_p])
-        assert p1.returncode == 20, f"PHP(3,2) cadical failed rc={p1.returncode}"
+        require(p1.returncode == 20, f"PHP(3,2) cadical failed rc={p1.returncode}")
         p2 = subprocess.run([checker_bin, cnf_p, lrat_p], capture_output=True, text=True)
-        assert p2.returncode == 0, f"PHP(3,2) check failed: {p2.stderr}"
+        require(p2.returncode == 0, f"PHP(3,2) check failed: {p2.stderr}")
         # Control 1: truncated proof
         with open(lrat_p) as f:
             lines = f.readlines()
         trunc_p = os.path.join(td, "trunc.lrat")
         with open(trunc_p, "w") as f:
-            f.writelines(lines[:-1])
+            # Remove the empty clause itself, even if deletions follow it.
+            end = next(i for i, line in enumerate(lines) if line.split()[1:2] == ["0"])
+            f.writelines(lines[:end])
         pt1 = subprocess.run([checker_bin, cnf_p, trunc_p], capture_output=True, text=True)
-        assert pt1.returncode != 0, "Truncated LRAT unexpectedly accepted!"
+        require(pt1.returncode == 1, "Truncated LRAT unexpectedly accepted!")
         # Control 2: bogus unit clause
         bogus_p = os.path.join(td, "bogus.lrat")
         with open(bogus_p, "w") as f:
             f.write("10 1 0 1 0\n11 0 10 0\n")
         pt2 = subprocess.run([checker_bin, cnf_p, bogus_p], capture_output=True, text=True)
-        assert pt2.returncode != 0, "Bogus LRAT unexpectedly accepted!"
+        require(pt2.returncode == 1, "Bogus LRAT unexpectedly accepted!")
         # Control 3: SAT instance must not produce UNSAT
         sat_p = os.path.join(td, "sat.cnf")
         with open(sat_p, "w") as f:
             f.write("p cnf 2 1\n1 2 0\n")
         ps = subprocess.run(["cadical", "--lrat=true", "--binary=false", "-q", sat_p, os.path.join(td, "sat.lrat")])
-        assert ps.returncode == 10, f"SAT control expected rc=10, got {ps.returncode}"
-    print("CONTROLS: PASS (php32_ok=0 trunc_reject!=0 bogus_reject!=0 sat_rc=10)", flush=True)
+        require(ps.returncode == 10, f"SAT control expected rc=10, got {ps.returncode}")
+    print("CONTROLS: PASS (php32_ok=0 trunc_reject=1 bogus_reject=1 sat_rc=10)", flush=True)
 
 
 def solve_one(args):
-    idx, am, bm, mode, checker_bin = args
+    idx, am, bm, mode, checker_bin, expected_sha = args
     nv, clauses = encode_cnf(am, bm, mode)
     lines = [f"p cnf {nv} {len(clauses)}\n"]
     lines.extend(" ".join(map(str, c)) + " 0\n" for c in clauses)
     cnf_bytes = "".join(lines).encode("ascii")
-    cnf_sha = hashlib.sha256(cnf_bytes).hexdigest()[:16]
-    with tempfile.TemporaryDirectory(dir="/dev/shm") as td:
+    cnf_sha = sha(cnf_bytes)
+    require(cnf_sha == expected_sha, ("independent CNF mismatch", mode, idx))
+    with tempfile.TemporaryDirectory() as td:
         cnf_p = os.path.join(td, "f.cnf")
         lrat_p = os.path.join(td, "f.lrat")
         with open(cnf_p, "wb") as f:
@@ -261,109 +270,109 @@ def solve_one(args):
         t2 = time.perf_counter()
         with open(lrat_p, "rb") as f:
             lrat_data = f.read()
-        lrat_sha = hashlib.sha256(lrat_data).hexdigest()[:16]
+        lrat_sha = sha(lrat_data)
         lrat_sz = len(lrat_data)
         if p2.returncode != 0:
             return (idx, mode, False, f"lrat_check fail: {p2.stderr.strip()}", cnf_sha, lrat_sha, lrat_sz, 0, 0, 0, 0, t1 - t0, t2 - t1)
-        m = re.search(r"orig=(\d+) rup=(\d+) rat=(\d+) del=(\d+)", p2.stdout)
-        orig, rup, rat, dlt = (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))) if m else (0, 0, 0, 0)
+        m = re.fullmatch(r"LRAT_VERIFIED_UNSAT orig=(\d+) rup=(\d+) rat=(\d+) del=(\d+)", p2.stdout.strip())
+        require(m and lrat_sz, "missing checker summary or proof")
+        orig, rup, rat, dlt = (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)))
+        require(orig == len(clauses) and rup > 0, "inconsistent checker counts")
         return (idx, mode, True, "OK", cnf_sha, lrat_sha, lrat_sz, orig, rup, rat, dlt, t1 - t0, t2 - t1)
 
 
-def main():
-    checker_bin = sys.argv[1]
-    out_tsv = sys.argv[2]
-    workers = int(sys.argv[3]) if len(sys.argv) > 3 else 24
-    modes = ["p9_18", "p10_17", "p11_16", "two9_a", "two9_b"]
+FIELDS = ("mode", "pair_idx", "status", "cnf_sha256", "lrat_sha256", "lrat_bytes",
+          "orig", "rup", "rat", "del", "solve_s", "check_s")
+ROOT = Path(__file__).resolve().parent
 
-    pairs = build_canonical_pairs_2759()
-    pairs_sha = hashlib.sha256(
-        "".join(f"{a} {b}\n" for a, b in pairs).encode("ascii")
-    ).hexdigest()
-    print(f"LOADED_PAIRS: {len(pairs)} sha256={pairs_sha}", flush=True)
-    run_controls(checker_bin)
 
-    done = set()
-    if os.path.exists(out_tsv):
-        with open(out_tsv, "r", encoding="utf-8") as f:
-            for line in f:
-                if line.startswith("#") or line.startswith("mode\t") or not line.strip():
-                    continue
-                parts = line.rstrip("\n").split("\t")
-                if len(parts) >= 12 and parts[2] == "OK":
-                    done.add((parts[0], int(parts[1])))
-        print(f"RESUMED: {len(done)} already verified instances from {out_tsv}", flush=True)
-    else:
-        os.makedirs(os.path.dirname(os.path.abspath(out_tsv)), exist_ok=True)
-        with open(out_tsv, "w", encoding="utf-8") as f:
-            f.write(f"# pairs_count=2759 pairs_sha256={pairs_sha}\n")
-            f.write("mode\tpair_idx\tstatus\tcnf_sha16\tlrat_sha16\tlrat_bytes\torig\trup\trat\tdel\tsolve_s\tcheck_s\n")
-
-    t_all = time.perf_counter()
-    for mode in modes:
-        todo = [
-            (i, pairs[i][0], pairs[i][1], mode, checker_bin)
-            for i in range(len(pairs))
-            if (mode, i) not in done
-        ]
-        if not todo:
-            print(f"MODE={mode:8s} ALREADY COMPLETE (2759/2759)", flush=True)
-            continue
-        t0 = time.perf_counter()
-        ok_cnt = 0
-        tot_rup = 0
-        tot_rat = 0
-        tot_bytes = 0
-        with open(out_tsv, "a", encoding="utf-8") as fout:
-            with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
-                for res in ex.map(solve_one, todo, chunksize=4):
-                    idx, md, ok, msg, csha, lsha, lsz, orig, rup, rat, dlt, ts, tc = res
-                    if not ok:
-                        print(f"FATAL FAIL mode={md} idx={idx}: {msg}", flush=True)
-                        sys.exit(1)
-                    ok_cnt += 1
-                    tot_rup += rup
-                    tot_rat += rat
-                    tot_bytes += lsz
-                    fout.write(
-                        f"{md}\t{idx}\tOK\t{csha}\t{lsha}\t{lsz}\t{orig}\t{rup}\t{rat}\t{dlt}\t{ts:.4f}\t{tc:.4f}\n"
-                    )
-                    if ok_cnt % 500 == 0 or ok_cnt == len(todo):
-                        fout.flush()
-                        dt = time.perf_counter() - t0
-                        print(
-                            f"  [{md:6s}] {ok_cnt}/{len(todo)} elapsed={dt:.1f}s "
-                            f"rup={tot_rup} rat={tot_rat} mb={tot_bytes/1048576:.1f}",
-                            flush=True,
-                        )
-        dt = time.perf_counter() - t0
-        print(
-            f"MODE_DONE={mode:8s} verified={ok_cnt}/{len(todo)} wall={dt:.2f}s "
-            f"total_rup={tot_rup} total_rat={tot_rat} total_mb={tot_bytes/1048576:.2f}",
-            flush=True,
-        )
-
-    # Final aggregate digest check
-    rows = []
-    with open(out_tsv, "r", encoding="utf-8") as f:
+def read_records(path, header, expected):
+    """Validate each record against its exact mode, ordered pair and DIMACS bytes."""
+    rows = {}
+    with path.open(encoding="ascii") as f:
+        require(f.readline() == header, "incompatible checkpoint provenance or scope")
+        require(f.readline() == "\t".join(FIELDS) + "\n", "invalid checkpoint schema")
         for line in f:
-            if line.startswith("#") or line.startswith("mode\t") or not line.strip():
-                continue
-            rows.append(line.rstrip("\n").split("\t"))
-    assert len(rows) == 2759 * 5, f"Expected 13795 verified rows, got {len(rows)}"
-    by_mode = {}
-    for r in rows:
-        md = r[0]
-        by_mode.setdefault(md, [0, 0, 0, 0, 0])
-        by_mode[md][0] += 1
-        by_mode[md][1] += int(r[5])
-        by_mode[md][2] += int(r[7])
-        by_mode[md][3] += int(r[8])
-        by_mode[md][4] += int(r[9])
-    print(f"ALL_13795_AG35_LRAT_VERIFIED_UNSAT wall={time.perf_counter()-t_all:.2f}s", flush=True)
-    for md in modes:
-        c, b, rup, rat, dlt = by_mode[md]
-        print(f"  SUMMARY {md:8s}: n={c} lrat_mb={b/1048576:.2f} rup={rup} rat={rat} del={dlt}", flush=True)
+            fields = line.rstrip("\n").split("\t")
+            require(line.endswith("\n") and len(fields) == len(FIELDS), "partial checkpoint row")
+            mode, index, status, cnf, proof = fields[:5]
+            key = mode, int(index)
+            require(index == str(key[1]) and key in expected, ("unknown instance", key))
+            require(key not in rows, ("duplicate instance", key))
+            require(status == "OK" and cnf == expected[key], ("status or CNF mismatch", key))
+            require(re.fullmatch("[0-9a-f]{64}", proof), ("invalid proof digest", key))
+            size, orig, rup, rat, deleted = map(int, fields[5:10])
+            require(size > 0 and orig == 2707 and rup > 0 and min(rat, deleted) >= 0,
+                    ("invalid proof accounting", key))
+            times = list(map(float, fields[10:]))
+            require(all(math.isfinite(t) and t >= 0 for t in times), ("invalid timing", key))
+            rows[key] = line
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checker", help="compiled lrat_check executable")
+    parser.add_argument("table", type=Path, help="write a fresh TSV or continue a matching v2 table")
+    parser.add_argument("workers", nargs="?", type=int, default=1)
+    parser.add_argument("--sample", action="store_true", help="only pair 0 in each placement")
+    args = parser.parse_args()
+    require(args.workers > 0, "workers must be positive")
+    checker = Path(args.checker).resolve(strict=True)
+    solver = shutil.which("cadical")
+    require(solver, "cadical must be on PATH")
+    digests = {}
+    report = audit(ROOT, cnf_digests=digests)
+    recorded = json.loads((ROOT / "encoding-checks.json").read_text(encoding="utf-8"))
+    for name in ("pairs_sha256", "cnf_index_sha256", "cnf_prefix_matches"):
+        require(report[name] == recorded[name], ("input audit drift", name))
+    pairs = build_canonical_pairs_2759()
+    pairs_sha = sha("".join(f"{a} {b}\n" for a, b in pairs).encode("ascii"))
+    require(pairs_sha == report["pairs_sha256"], "ordered pair digest")
+    scope = "sample" if args.sample else "full"
+    expected = {(mode, i): digests[mode, i] for mode in MODES
+                for i in range(1 if args.sample else len(pairs))}
+    header = (f"# h5-v2 scope={scope} pairs={pairs_sha} inputs={report['cnf_index_sha256']} "
+              f"checker={sha(checker.read_bytes())} solver={sha(Path(solver).read_bytes())} "
+              f"driver={sha(Path(__file__).read_bytes())}\n")
+    path = args.table
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        with path.open("x", encoding="ascii", newline="\n") as out:
+            out.write(header + "\t".join(FIELDS) + "\n")
+    previous = read_records(path, header, expected)
+    run_controls(str(checker))
+    fresh = {}
+    todo = [(i, *pairs[i], mode, str(checker), digest)
+            for (mode, i), digest in expected.items() if (mode, i) not in previous]
+    if todo:
+        with path.open("a", encoding="ascii", newline="\n") as out, \
+                concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as pool:
+            for res in pool.map(solve_one, todo, chunksize=4):
+                i, mode, ok, msg, cnf, proof, size, orig, rup, rat, deleted, ts, tc = res
+                key = mode, i
+                require(ok, (key, msg))
+                require(key not in previous and key not in fresh and expected[key] == cnf,
+                        ("unexpected result", key))
+                line = (f"{mode}\t{i}\tOK\t{cnf}\t{proof}\t{size}\t{orig}\t{rup}\t{rat}\t"
+                        f"{deleted}\t{ts:.4f}\t{tc:.4f}\n")
+                fresh[key] = line
+                out.write(line)
+                out.flush()
+                if len(fresh) % 500 == 0:
+                    print(f"Fresh proofs checked: {len(fresh)}/{len(todo)}", flush=True)
+    final = read_records(path, header, expected)
+    require(final == previous | fresh and final.keys() == expected.keys(),
+            "changed checkpoint or incomplete placement coverage")
+    print(f"scope={scope} records={len(final)} fresh_proofs={len(fresh)} "
+          f"prior_records_without_replay={len(previous)}")
+    if previous:
+        print("Checkpoint records were reused. A complete fresh replay needs a new output path.")
+    elif args.sample:
+        print("Five sample proofs checked. This does not certify the full search.")
+    else:
+        require(len(fresh) == 13795, "full proof count")
+        print("ALL_13795_AG35_LRAT_VERIFIED_UNSAT")
 
 
 if __name__ == "__main__":

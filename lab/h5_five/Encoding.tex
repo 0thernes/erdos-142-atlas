@@ -162,13 +162,17 @@ In \file{Placement.lean}, \file{five_modes} translates the large section
 to label 4 and reduces the four excesses to a kernel-checked table.
 Of $3^4$ tuples, 15 meet the sum bound. Theorems \file{bijective} and
 \file{inequivalent} check the maps and the separation of the rows.
+Uniqueness follows because affine bijections are closed under composition
+and inversion.
 In \file{Counter.lean}, \file{counter_iff} uses zero-based indices
 and counts true inputs over a list. In \file{Sections.lean},
 \file{omit_iff}, \file{four_iff} and \file{saturated_iff} handle
 omissions, caps and equality. In \file{Residual.lean},
 \file{residual_iff} composes these facts for arbitrary nonempty plane
-lines and any transversal family. Its intended specialization uses the
-30 planar lines and 625 transversals. The auxiliary arrays are separate
+lines and any transversal family. The intended application supplies the
+30 planar lines and 625 transversals, with each point index between
+0 and 24 inclusive. This range matters because the counters inspect
+only those 25 positions in each plane. The auxiliary arrays are separate
 existential witnesses. The theorem concerns the formula before numbering
 variables and serializing it.
 

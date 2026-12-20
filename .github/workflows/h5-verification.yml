@@ -1,0 +1,56 @@
+name: Five affine placements and proof checker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/h5_five/**'
+      - '.github/workflows/h5-verification.yml'
+  pull_request:
+    paths:
+      - 'lab/h5_five/**'
+      - '.github/workflows/h5-verification.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: lab/h5_five
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check recorded files and dependencies
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan texlive-latex-recommended
+          elan toolchain install leanprover/lean4:v4.35.0
+          lean --version
+          echo "$(lean --print-prefix)/bin" >> "$GITHUB_PATH"
+      - name: Compile both manuscripts and check references
+        run: |
+          for source in paper Encoding; do
+            for pass in 1 2; do
+              pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP" "$source.tex" > /dev/null || { tail -80 "$RUNNER_TEMP/$source.log"; exit 1; }
+            done
+            if grep -Ei 'undefined (references|citations)|LaTeX Warning: (Citation|Reference).*undefined' "$RUNNER_TEMP/$source.log"; then exit 1; fi
+          done
+      - name: Check the witness, geometry, four Lean modules and all input fingerprints
+        run: |
+          python3 -B verify.py
+          python3 -B replay_encoding.py
+      - name: Reject malformed records and check five new proofs
+        run: |
+          cadical --version
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror lrat_check.cpp -o "$RUNNER_TEMP/check"
+          python3 -O -B check_lrat_controls.py "$RUNNER_TEMP/check" -v
+          python3 -O -B lrat_certify_70.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/sample.tsv" 1 --sample | tee "$RUNNER_TEMP/fresh.log"
+          grep -Fx 'scope=sample records=5 fresh_proofs=5 prior_records_without_replay=0' "$RUNNER_TEMP/fresh.log"
+      - name: Ensure saved rows receive no fresh proof credit
+        run: |
+          python3 -O -B lrat_certify_70.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/sample.tsv" 1 --sample | tee "$RUNNER_TEMP/resume.log"
+          grep -Fx 'scope=sample records=5 fresh_proofs=0 prior_records_without_replay=5' "$RUNNER_TEMP/resume.log"

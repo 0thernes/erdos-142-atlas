@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **H5 verification · 20 December 2026 · computer-assisted.** The [proof checker](lab/h5_five/README.md#rechecking-the-proof-verifier) now rejects malformed DIMACS and LRAT records and distinguishes saved rows from fresh refutations. Five new sample proofs passed. The [formal exclusion](https://github.com/0thernes/erdos-142-atlas/issues/15) remains open.
+
 - **Five research questions 1.1.0 · 20 December 2026.** The [verification guide](lab/five_fronts/VERIFICATION.md) covers clean builds of all 31 Lean modules and distinguishes recorded evidence from fresh kernel checks. The updated transfer paper specifies the compact row data required in every positive dimension. The formal statements and proofs are unchanged.
 
 - **20 December 2026 · proof-checked.** Linked the Dossier [square packing and conditional one-chain criterion](https://github.com/0thernes/erdos-142-frontier-dossier/tree/98b2abf9fe8f4608e1fd79570b5126626229a6c2/lab/orbit_transfer) and [uniform sliding estimate](https://github.com/0thernes/erdos-142-frontier-dossier/tree/98b2abf9fe8f4608e1fd79570b5126626229a6c2/lab/square_increment) to the exact proof revision. The proposed Fourier extension remains outside Lean coverage.
