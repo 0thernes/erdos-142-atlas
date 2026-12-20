@@ -18,6 +18,17 @@ The default run checks the nine file hashes and pins the manifest to [the review
 
 The Lean option also compiles the source with warnings treated as errors and checks the eleven fresh dependency reports. Elan selects Lean 4.35.0 from the copied toolchain file. Only the Lean standard library is required. The [GitHub workflow](../.github/workflows/sp13.yml) runs the tests and this Lean option on changes to the study or its verification files.
 
+## Compiler compatibility
+
+The hosted workflow also checks the same source with Lean [4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and [4.37.1](https://github.com/leanprover/lean4/releases/tag/v4.37.1). Run either check independently with Elan. A first run can download the requested release.
+
+~~~sh
+python -B scripts/check_sp13.py --compat 4.36.0
+python -B scripts/check_sp13.py --compat 4.37.1
+~~~
+
+Each check changes the toolchain file in a temporary directory, verifies the compiler version, treats warnings as errors and checks all eleven axiom reports. The same option accepts 4.37.0 for comparison. The six-checker export and its archived hash remain specific to 4.35.0.
+
 ## Extended replay and paper comparison
 
 ~~~sh

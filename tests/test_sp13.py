@@ -19,6 +19,18 @@ class StudyChecks(unittest.TestCase):
         cls.record = json.loads(cls.bundle["verification.json"])
         cls.finite = json.loads(cls.bundle["finite.json"])
 
+    def test_compatibility_uses_the_requested_compiler(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            pin = work / "lean-toolchain"
+            pin.write_bytes(self.bundle["lean-toolchain"])
+            with patch.object(audit, "run", return_value="Lean (version 4.35.0, old)") as run:
+                with self.assertRaisesRegex(Exception, "Wrong Lean version"):
+                    audit.compile_proof(work, "4.37.1")
+                run.assert_called_once_with(work, "lean", "--version")
+            self.assertEqual(pin.read_bytes(), b"leanprover/lean4:v4.37.1\n")
+            self.assertEqual(audit.snapshot(audit.STUDY), self.bundle)
+
     def test_reference(self):
         audit.check_receipt(self.record, self.source)
         audit.check_counts(self.finite)

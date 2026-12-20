@@ -167,7 +167,18 @@ def paper(folder, original):
     print("Fresh TeX build matches the text and external links on all three archived pages")
 
 
-def replay(folder, *, lean=False, extended=False, typeset=False):
+def compile_proof(work, version):
+    # Elan reads the temporary pin. The archived file remains untouched.
+    toolchain = work / "lean-toolchain"
+    if version != "4.35.0":
+        toolchain.write_bytes(f"leanprover/lean4:v{version}\n".encode("ascii"))
+    require(f"version {version}," in run(work, "lean", "--version"), "Wrong Lean version")
+    output = run(work, "lean", "-j1", "-DwarningAsError=true", "Probe.lean")
+    check_axioms(output)
+    print(f"Lean {version} compiled the proof and reported all 11 axiom lists")
+
+
+def replay(folder, *, lean=False, extended=False, typeset=False, compat=None):
     files = snapshot(folder)
     proof = files["Probe.lean"]
     record = json.loads(files["verification.json"])
@@ -193,11 +204,8 @@ def replay(folder, *, lean=False, extended=False, typeset=False):
                 require(fresh[key] == record[key], f"Different export field: {key}")
             print("Six checks and three negative controls passed. Export SHA-256:",
                   fresh["export_sha256"], flush=True)
-        elif lean:
-            require("version 4.35.0," in run(work, "lean", "--version"), "Wrong Lean version")
-            output = run(work, "lean", "-j1", "-DwarningAsError=true", "Probe.lean")
-            check_axioms(output)
-            print("Lean 4.35.0 compiled the proof and reported all 11 axiom lists")
+        elif lean or compat:
+            compile_proof(work, compat or "4.35.0")
         if typeset:
             paper(work, files["Probe.pdf"])
     require(snapshot(folder) == files, "Study changed during the replay")
@@ -208,6 +216,8 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--lean", action="store_true", help="compile using the pinned Lean version")
     mode.add_argument("--extended", action="store_true", help="repeat the full six-checker audit")
+    mode.add_argument("--compat", choices=("4.36.0", "4.37.0", "4.37.1"),
+                      help="test another Lean compiler on a temporary copy")
     parser.add_argument("--paper", action="store_true", help="compare rebuilt PDF using PyMuPDF")
     args = parser.parse_args()
-    replay(STUDY, lean=args.lean, extended=args.extended, typeset=args.paper)
+    replay(STUDY, lean=args.lean, extended=args.extended, typeset=args.paper, compat=args.compat)

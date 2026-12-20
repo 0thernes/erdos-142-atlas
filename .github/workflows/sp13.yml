@@ -43,5 +43,9 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Recompute all finite rows and compile the proof
         run: python -B scripts/check_sp13.py --lean
+      - name: Check the same source and axiom reports with Lean 4.36.0
+        run: python -B scripts/check_sp13.py --compat 4.36.0
+      - name: Check the same source and axiom reports with Lean 4.37.1
+        run: python -B scripts/check_sp13.py --compat 4.37.1
       - name: Check that published evidence has not changed
         run: test -z "$(git status --porcelain --untracked-files=all -- lab/state_complexity)"
