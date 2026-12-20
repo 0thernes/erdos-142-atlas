@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **SP-46 · 20 December 2026 · proof-checked.** [Strict quarter study](lab/strict_quarter/README.md) gives a uniform positive improvement at every prefix. The [finite competitor formulation](lab/strict_quarter/Audit.lean) makes the quantifiers explicit. Clean Lean 4.35.0 replay covers 15 modules and 24 dependency reports. The earlier larger conditional constant and the separate density estimate retain their original scope.
+
 - **Five research questions · study 1.0.0 · 17 December 2026 · gap.** [Four papers and replay files](lab/five_fronts/README.md) give proof-checked single-count density 38/63, sharp two-interval allowance 1, and the concentration refinement for five terms. Lean also checks the compact-row implication and a two-point obstruction to tuning the fixed-rank upper-bound experiment. The witness-to-row construction is paper-only and the three-term exponent improvement is conditional.
 
 - [One prime suffices](lab/half_prime/README.md) improves the uniform doubling bound and removes the external ternary hypothesis. The exact second-order term remains open.

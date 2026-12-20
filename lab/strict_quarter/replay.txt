@@ -1,0 +1,41 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Uniform.lean 6de3a92b0b5a3006069ca58544486a93009e201bc6706313a33c068326614f8c
+'Uniform.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burst.lean dc147d4d5ab3289e59dd7a00343ad96d6cc7a388fb548c75e91637203046a062
+'Burst.good' depends on axioms: [propext, Quot.sound]
+'Burst.burstRich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cuts.lean 676786a71d84ce536b5051c2a71263448a5aecb17238befdbecd6af21f0f8e3d
+'Burst.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burst.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Guard.lean d6e9b8d2bbd4bfc0420ab0b775d0e9f43295be8ae4edb23070672c6260ccfd57
+History.lean eb57551221cc45698788af65a726712385666bf0e5fa9b3cd8e0169a8df816b7
+'Strict.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.lean 7d5495212b209efb009a7836bdd0211c586d7f6924ff72d2ebf0f11cefd74d2a
+'Strict.record' depends on axioms: [propext, Quot.sound]
+State.lean 3ac3a13102382627e6dfa923f38149b2ffed4718b30332df6e90a4d057e3d939
+'Strict.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strict.singleCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shift.lean 8e2c39715965f45fdad6fb2210281d29dd9be639adb7c0af8fc7d537c242e317
+'Strict.combined_good' depends on axioms: [propext, Quot.sound]
+'Strict.combined_length' depends on axioms: [propext, Quot.sound]
+'Strict.first_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strict.second_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Smooth.lean fcfb4ff915ca5b9bc1b892bab63977b8b0812dc66f8b3ebccfe5f322eb7b721c
+'Strict.offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Select.lean 6041b24353f64f6159337d99a3cc5971ad84bef0e860b6b6c164dfe3ead9eec1
+'Strict.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pair.lean 790093597b6eb90b18607416ce76f78731091e47756432187b6b93ecea18ed03
+'Strict.makePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Walk.lean 8645edaa618c4b8c993672a27213965cb0c8708f3eeff07e1949d9915ee7cfb0
+'Strict.walk_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strict.walk_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strict.walk_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Barrier.lean eeca688dfb869a2c083a49a302fe180e0c4961167c221ca40e24ff9557c75b31
+'Strict.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrictQuarter.lean 39d2b7a3af9722789bfcc506b683be5b8d2b4e335981c1a1ff59723be120d8f4
+'Strict.strict_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.lean 9c7af161ab4f7f9c44c9970a376ebb516ac8882af1b9b40000b9acd9a4a29e46
+'all_finite_competitors' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. 15 fresh modules and 24 axiom reports.

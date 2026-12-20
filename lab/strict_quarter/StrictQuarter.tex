@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{A strict improvement on the quarter bound for\\infinite sets without three-term progressions}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026 \quad Revised 20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r(n)$ be the maximum size of a subset of $[0,n)$ containing no
+nonconstant three-term arithmetic progression. We construct one infinite
+progression-free set $A$ and a constant $\delta>0$ such that
+$|A\cap[0,n)|\ge(1/4+\delta)r(n)$ for every $n$. The construction uses
+two intervals of a translated or reflected optimizer. We select a common
+offset that protects short prefixes and then select one of seventeen
+windows to control the loss in the first interval. If every such extension
+fails at consecutive scales, a weighted sum of two successive surpluses
+grows faster than the scale. This gives a contradiction at the first
+violation of a fixed bound. The argument uses no asymptotic estimate for
+the finite maximum.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B75.
+
+\section{Introduction and statement}
+We use $\N=\{0,1,\ldots\}$ and integer intervals. Call a set free if it
+has no $x<y<z$ with $x+z=2y$. Write $A(n)=|A\cap[0,n)|$.
+The finite maximum $r(n)$ allows the set to depend on the length.
+The infinite problem requires the same set to perform well at every
+length. The ternary construction in \cite{uniform} gives the constant
+$1/4$. A restriction on independently separated intervals obstructs
+an improvement for that class \cite{wall}. The paired construction in
+\cite{pair} bypasses this restriction, with a previous strict result
+conditional on regularity of $r$. Here we remove the hypothesis.
+A parallel manuscript in the Frontier Dossier \cite{adaptive} also
+proposes an unconditional gain using an adaptive construction. It shares
+the seventeen-window idea. The present proof uses different estimates
+and verifies the complete qualitative conclusion in Lean. The larger
+numerical gain in that manuscript is outside the claim verified here.
+
+\begin{theorem}\label{main}
+There are an infinite free set $A\subseteq\N$ and an integer $q>0$ with
+\[
+             (q+1)r(n)\le 4q A(n) \qquad(n\in\N).
+\]
+In particular, $\liminf_{n\to\infty} A(n)/r(n)>1/4$.
+\end{theorem}
+The proof gives a very small guaranteed gain. We make no claim that the
+constant is near optimal. This answers the prefix question posed in
+\cite{issue}. The asymptotic formula asked for in Erd\H os problem 142
+remains separate.
+
+\section{States and extensions}
+Restriction and translation give $r(u+v)\le r(u)+r(v)$ and monotonicity.
+In particular $r(tu)\le t r(u)$ for nonnegative integers $t$.
+For $m\ge1$ write
+\[
+ R=r(m),\quad P_m=\max_{0\le x\le m}(r(x)+r(m-x)),\quad
+ d(m)=3R-r(3m),\quad f(m)=2R-r(2m).
+\]
+Then $0\le f(m)\le d(m)$. A state consists of a free set
+$S\subseteq[0,m)$ of size $s$, with
+\[
+           P_m\le2s,\qquad g=4s-2R>0 .
+\]
+Thus $g\le2R$. Start with $m=1$, $S=\{0\}$. For a larger state
+$(m',T)$ require $S\subseteq T$ and
+\begin{equation}\label{cuts}
+             100r(n)+g\le400T(n)\qquad (m\le n\le m').
+\end{equation}
+Every later superset inherits these inequalities. We use the following rule.
+\begin{enumerate}
+\item If a state with $m'=11m$ satisfies the requirements and
+$r(m')\le10g'$, take one such state. Call this a reset.
+\item Otherwise take a single step to $m'=3m$, adjoining $2m+B$
+for an optimizer $B$ of length $m$.
+\end{enumerate}
+There are finitely many choices at each step. The existence of the
+sequence suffices. The reset test need not be efficient.
+
+\begin{lemma}\label{basic}
+The single step works and gives $g'=g+2d(m)$. A reset exists whenever
+$200(9R-r(9m))\le g$.
+\end{lemma}
+\begin{proof}
+The basic split estimate, valid for $0\le x\le(k+1)m$, is
+\begin{equation}\label{split}
+ r(x)+r((k+1)m-x)\le kR+P_m\le kR+2s.
+\end{equation}
+Remove whole intervals of length $m$ on each side, leaving two pieces
+of total length $m$. For a single step this proves $P_{3m}\le2(s+R)$.
+
+For a paired extension take an optimizer of length $9m$ and keep only
+its points in $[0,m)\cup[4m,9m)$, then translate by $2m$.
+Both the single and paired constructions are free. Two old terms cannot
+produce a new last term. For two new terms $y<z$ in the same selected
+interval, $2y-z>m$. In different selected intervals $2y-z<0$.
+All new points belong to a common translate of a free set.
+This argument works as well with any free set on $[0,9m)$.
+
+Put $D=0$ for the single step and $D=9R-r(9m)$ for the paired one.
+The first interval contributes at least $R-D$ points. A paired step adds
+at least $6R-D$ points since the omitted middle costs at most $3R$.
+For either step, at every cut in its range we have
+\begin{equation}\label{plain}
+               4T(n)-r(n)\ge g/2-4D .
+\end{equation}
+For $m\le n\le2m$ use $r(n)\le2R$. For $2m\le n\le3m$ use
+$T(n)\ge s+R-D-r(3m-n)$ and \eqref{split} with $k=2$.
+For $3m\le n\le6m$ use $r(n)\le6R$. For $6m\le n\le11m$ use
+$T(n)\ge s+6R-D-r(11m-n)$, \eqref{split} with $k=10$, and
+$r(11m-n)\le5R$. This gives \eqref{plain} and hence \eqref{cuts} in
+the claimed cases. The formula for the single-step surplus follows
+by substitution.
+
+For the reset, $D\le R/100$ implies $|T|\ge6R$. This last size bound
+alone gives $P_{11m}\le12R\le2|T|$ by \eqref{split} and $s\le R$.
+Also $g'\ge24R-22R=2R$ and $r(11m)\le11R\le10g'$.
+\end{proof}
+
+\section{Selecting the offset}
+We give a second sufficient condition for a reset. Let
+$U=18R-r(18m)$ and suppose
+\begin{equation}\label{local}
+ 10000g\le R,\quad 10000U\le R,\quad
+ 10000r(h)\le g,\quad
+ hR\le m r(h)\le (1+10^{-5}) hR
+\end{equation}
+for some integer $h>0$. Choose an optimizer $B$ on $[0,18m)$ and also
+consider its reflection $t\mapsto18m-1-t$. For either orientation write
+$p(t)$ for the number of points below $t$ in that orientation.
+
+\begin{lemma}\label{offset}
+There is an integer $0\le v<m$ such that for both orientations and every
+$0\le a\le a+x\le18m$ satisfying the corresponding congruence,
+\begin{equation}\label{protect}
+ 100r(x)\le400(p(a+x)-p(a))+g .
+\end{equation}
+The congruences are $a\equiv v\pmod m$ in the forward orientation and
+$18m-a\equiv v\pmod m$ in the reverse orientation.
+\end{lemma}
+\begin{proof}
+Put $N=18m$, $C=r(h)$, $E=hC$ and $F(t)=hp(t)$. Rounding an interval
+length up to a multiple of $h$ gives
+\[
+ h r(x)\le Cx+E,\qquad F(b)-F(a)\le C(b-a)+E\quad(a\le b).
+\]
+From \eqref{local}, $E\le Cm/1000$ and
+$CN-F(N)\le Cm/1000$. Indeed $h/m\le C/R$ and
+$18Cm-h(18R-U)\le (18\cdot10^{-5}+10^{-4})hR$.
+
+Call a start $a$ bad if for some $a<b\le N$ we have
+$2(F(b)-F(a))\le C(b-a)$ and $10E\le C(b-a)$.
+Beginning at the first bad start, take such a witnessing interval
+and continue from its end, always taking the earliest remaining bad start.
+The disjoint intervals cover every bad start. If there are $l$ intervals
+of total length $Z$, the at most $l+1$ complementary intervals give
+\[
+ F(N)\le CZ/2+C(N-Z)+(l+1)E,\qquad lE\le CZ/10 .
+\]
+Consequently $(2/5)CZ\le CN-F(N)+E\le2Cm/1000$,
+so at most $m/10$ starts are bad. This applies separately to the two
+orientations. Exclude their bad residues using the two indicated maps.
+Fewer than $m$ residues are excluded. For an allowed start, if
+$Cx<10E$ then $r(x)\le11C$. Otherwise $Cx\le2(F(a+x)-F(a))$
+for positive $x$, giving $r(x)\le2(p(a+x)-p(a))+C$.
+Both conclusions imply \eqref{protect}.
+\end{proof}
+
+\begin{lemma}\label{criterion}
+Under \eqref{local}, a reset exists if
+\begin{equation}\label{test}
+ 400U+200g\le17\big(98g+100(6R-r(6m))\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition $[v,v+17m)$ into seventeen intervals of length $m$ in the
+forward orientation. The two discarded ends have combined size at most
+$r(v)+r(m-v)\le2s=R+g/2$ in $B$. Some interval contains $R-\ell$
+points with
+\[
+                   17\ell\le U+g/2 .
+\]
+Use it in forward order if its zero-based index is at most eight,
+and reflect the whole optimizer otherwise. Its new start $a$ satisfies
+$a+9m\le18m$ and the appropriate congruence of Lemma~\ref{offset}.
+The same congruence holds at $a+4m$.
+
+Take the points in $[a,a+m)$ and $[a+4m,a+9m)$ and translate by $2m-a$.
+The resulting extension $T$ is free by Lemma~\ref{basic}.
+The complement of the second interval has two pieces of total length
+$13m$, so \eqref{split} bounds its population by $12R+2s$.
+Hence the second interval contributes at least $5R-U-g/2$ points.
+Together with $s$ and $R-\ell$, this gives $|T|\ge6R$ by \eqref{local}.
+
+For $m\le n\le2m$ the old points suffice. At $2m+x$ with $0\le x\le m$,
+use \eqref{protect} and $r(2m+x)\le2R+r(x)$.
+From \eqref{test},
+\[
+                   400\ell\le98g+100(6R-r(6m)).
+\]
+Thus $400(s+R-\ell)\ge100r(6m)+2g$. This covers the gap through $6m$.
+At $6m+x$ with $0\le x\le5m$ apply \eqref{protect} at $a+4m$ and
+$r(6m+x)\le r(6m)+r(x)$. This leaves at least $g$ of slack in
+\eqref{cuts}. The size bound supplies the remaining reset requirements.
+\end{proof}
+
+\section{Control from earlier scales}
+Index successive states by $i$ starting at zero, and write $m_i,R_i,g_i$
+for their parameters, $d_i=d(m_i)$ and $f_i=f(m_i)$.
+If $10g_{i+1}<R_{i+1}$ then the step from $i$ was single.
+If two successive steps are single, then
+\begin{equation}\label{growth}
+                       301g_i\le300g_{i+2}.
+\end{equation}
+Indeed $9R_i-r(9m_i)=3d_i+d_{i+1}>g_i/200$ by
+Lemma~\ref{basic}, while $g_{i+2}=g_i+2d_i+2d_{i+1}$.
+
+\begin{lemma}\label{back}
+Fix $L\ge 600000000000000$. If $10^6 3^L g_i<R_i$, there is a $j\le i$
+such that $10000R_j\le g_i$ and
+\[
+                 m_j R_i\le m_i R_j\le(1+10^{-5})m_jR_i .
+\]
+\end{lemma}
+\begin{proof}
+The hypothesis forces $L$ preceding single steps. Indeed the threshold
+$10^6 3^t g<R$ with $t>0$ rules out the initial state and a reset,
+and propagates backwards with $t-1$ since $R$ grows by at most three
+and $g$ cannot decrease on a single step. Put $k=i-L$.
+By \eqref{growth} and monotonicity on the run,
+$10^{12}g_k\le g_i$ and $10^6 g_i<R_k$.
+The first bound follows even by adding $g_k/300$ per two steps.
+
+Move back from $k$ until the latest $j\le k$ with $10000R_j\le g_i$.
+As long as $10000R_t>g_i$ we have $R_t>10g_t$ since $g_t\le g_k$,
+so the preceding step is single and we cannot be at the initial state.
+At the crossing $g_i<110000R_j$ by $R_{j+1}\le11R_j$.
+In particular $10^6g_k<R_j$.
+
+For any run of $u$ single steps from $a$ to $b$,
+\[
+ m_b=3^u m_a,\qquad R_b\le3^uR_a,\qquad
+ 2\cdot3^u R_a\le2R_b+3^u g_b .
+\]
+The last bound follows by summing the defects with weights at most
+$3^u$ and using $g_b-g_a=2\sum_{t=a}^{b-1}d_t$.
+Split at $k$ and put $Q=3^{i-j}$. We obtain
+\[
+ 2Q R_j\le 2R_i+3^L g_i+Q g_k
+           \le (2+10^{-6})R_i+10^{-6}Q R_j .
+\]
+Rearrangement gives the required comparison.
+\end{proof}
+
+\section{The first violation}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $K=10^6 3^{L+300}$. Suppose $n$ is the first index with
+$K g_n<R_n$. As before the last 300 steps are single. Relabel these
+states from 0 through 300 for the following calculation.
+For $0\le i\le300$ we have
+\[
+ 10^6 3^L g_{300}<R_i,\qquad g_i\le g_{300},\qquad
+ g_{300}\le3^{300-i}g_i .
+\]
+The last estimate for $i<300$ uses minimality of the violation and
+$R_{300}\le3^{300-i}R_i$. For $i<298$ apply Lemma~\ref{back}
+in the original sequence to find $h=m_j$ as required by \eqref{local}.
+Three successive single steps give
+\[
+ 18R_i-r(18m_i)=6d_i+2d_{i+1}+f_{i+2}\le3g_{i+3},\qquad
+ 6R_i-r(6m_i)=2d_i+f_{i+1}.
+\]
+Thus \eqref{local} holds. The failure of a reset forces the strict
+reverse of \eqref{test}, or equivalently
+\[
+ 4g_{i+2}+4f_{i+2}>9.66g_i+9g_{i+1}+17f_{i+1}.
+\]
+Define $W_i=32g_{i+1}+25g_i+32f_{i+1}$. The last inequality gives
+$40W_{i+1}\ge121W_i$. On the other hand
+\[
+ W_0\ge57g_0,\qquad W_{298}\le57g_{300}
+ \le 57\cdot3^{300}g_0 ,
+\]
+using $f_{299}\le d_{299}$ and the recurrence for $g$.
+This contradicts $121^{298}>40^{298}3^{300}$.
+We have proved $R_i\le K g_i$ for every original index $i$.
+
+Take $A$ to be the union of the nested finite sets. It is free since
+every triple occurs within a finite stage. Sizes are unbounded since
+$2s_i\ge R_i$ and $r(3m)\ge2r(m)$ by using two copies of an optimizer.
+For any $n\ge1$ take $m_i\le n\le m_{i+1}$. We have
+$r(n)\le11R_i\le11K g_i$, and \eqref{cuts} gives the assertion with
+$q=1100K$. The case $n=0$ is immediate.
+\end{proof}
+
+\section{Verification architecture and scope}
+The Lean 4.35.0 development uses the standard library and the finite
+optimum \texttt{Uniform.r} of \cite{uniform}. In particular the finite
+maximum is attained and is defined independently of the constructed set.
+The proof is divided into the state invariant, estimates for shifted and
+reflected lists, an interval covering argument, the selection of the
+heaviest window, the backward estimates and the final recurrence.
+The theorem \texttt{Strict.strict\_quarter} proves Theorem~\ref{main}
+in integer form. The separate statement \texttt{all\_finite\_competitors}
+in \texttt{Audit.lean} compares one infinite set directly to every free
+list of distinct elements in the interval. Run \texttt{python -B replay.py}
+to check both statements from source. The use of classical choice does
+not give an efficient algorithm for finding the finite optimizers.
+This preprint is AI-assisted and unrefereed. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{adaptive} A.~S. Donahue, \emph{A strict improvement over one quarter
+for infinite three-term-progression-free prefixes},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/54e099d54937672a48f5182a0155ae4ecd59f7d8/lab/adaptive_prefix}{Frontier Dossier, adaptive study}, 2026.
+\bibitem{uniform} A.~S. Donahue, \emph{Uniform prefix construction},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/8498bff6216052112e8fa0d1671a5a2851ab3dda/lab/prefix_profiles/Uniform.lean}{Lean source}, 2026.
+\bibitem{wall} A.~S. Donahue, \emph{Common prefix cuts for separated blocks},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/quarter_windows}{Frontier Dossier}, 2026.
+\bibitem{pair} A.~S. Donahue, \emph{Two intervals from one optimizer for infinite
+sets without three-term progressions},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/paired_prefix}{preprint and proof files}, 2026.
+\bibitem{issue} A.~S. Donahue, \emph{Can a single infinite 3-AP-free set beat
+the quarter bound in liminf?}
+\href{https://github.com/0thernes/erdos-142-atlas/issues/8}{Atlas question 8}, 2026.
+\end{thebibliography}
+\end{document}

@@ -13,17 +13,19 @@ Write $r_k(N)$ for the largest size of a subset of $\{0,\ldots,N-1\}$ containing
 
 ## SP-46 · Fix the set
 
+**Affirmative · proof-checked.** The [strict quarter proof](lab/strict_quarter/README.md) gives a single infinite set and a fixed integer $q>0$ such that $(q+1)r_3(N)\le 4q A(N)$ for every $N$. [Strict.strict_quarter](lab/strict_quarter/StrictQuarter.lean) and [the direct comparison with every finite competitor](lab/strict_quarter/Audit.lean) use the Lean standard library. The proof uses a shifted optimizer, seventeen windows and a growth contradiction. The optimal constant remains open. The results below describe the earlier constructions.
+
 **Proof-checked.** For an infinite 3-AP-free set $A$, put $A(N)=|A\cap[0,N)|$. Specify any admissible initial segment, including its absent sites. Specify countably many unbounded sets of lengths. There is a **single continuation** for which $A(N)/r_3(N)$ has every subsequential limit in $[0,1]$ along each of the specified sets. The continuation can depend on that family. In particular, the best attainable limsup is one.
 
 For example, fixing the first three membership bits to `101` prevents taking site 4. A length-five extension has at most three points, while $r_3(5)=4$. The theorem concerns arbitrarily late lengths. It permits this early loss.
 
-A **different construction** gives $4A(N)\ge r_3(N)$ for all $N$. Its liminf equals $1/4$. This gives a lower bound on the best possible liminf. [Atlas issue 8](https://github.com/0thernes/erdos-142-atlas/issues/8) asks whether one can improve it.
+A **different construction** gives $4A(N)\ge r_3(N)$ for all $N$. Its liminf equals $1/4$. This gives a lower bound on the best possible liminf. [Atlas issue 8](https://github.com/0thernes/erdos-142-atlas/issues/8) asked whether one can improve it. The strict quarter theorem above does so.
 
 [Proof map and reproduction](lab/prefix_profiles/README.md) · [TeX source](lab/prefix_profiles/Prefixes.tex)
 
 ### Two schedules and the quarter question
 
-**SP46F4 · gap · proof-checked.** Even two independently timed [pure-gap schedules](lab/uniform_prefix_k3_wall/README.md) have a low point. In every integer window $[N,4374N]$ with $N>0$, some $x$ has combined available length at most $41x/60$. Placing the schedules on two residue classes modulo three gives at most $41/180$ of the sites below $3x$ at that cut. Issue 8 compares counts with $r_3(3x)$, so it remains open. The [one-third guarantee for longer progressions](lab/uniform_prefix_k4/README.md) assumes $k\ge4$.
+**SP46F4 · gap · proof-checked.** Even two independently timed [pure-gap schedules](lab/uniform_prefix_k3_wall/README.md) have a low point. In every integer window $[N,4374N]$ with $N>0$, some $x$ has combined available length at most $41x/60$. Placing the schedules on two residue classes modulo three gives at most $41/180$ of the sites below $3x$ at that cut. This restriction covers the pure-gap schedules. The shifted construction uses two parts of a common optimizer. The [one-third guarantee for longer progressions](lab/uniform_prefix_k4/README.md) assumes $k\ge4$.
 
 [Paper](lab/two_schedules/TwoSchedules.pdf) · [Lean theorem](lab/two_schedules/TwoSchedules.lean) · [Reproduction](lab/two_schedules/README.md)
 
