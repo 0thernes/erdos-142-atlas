@@ -41,7 +41,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `.editorconfig` | config | 1 | 355 | editor whitespace and encoding settings |
 | `.env.example` | config | 1 | 521 | an example of local environment settings |
 | `.gitattributes` | config | 1 | 960 | Git file and line-ending rules |
-| `.github` | config | 30 | 90,694 | the workflows, issue templates and labels |
+| `.github` | config | 30 | 93,283 | the workflows, issue templates and labels |
 | `.gitignore` | config | 1 | 1,479 | files excluded from version control |
 | `.gitleaks.toml` | config | 1 | 845 | rules for scanning the tree for exposed credentials |
 | `.python-version` | config | 1 | 5 | the Python version used by the project |
@@ -54,7 +54,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `AUDIT_INVENTORY.csv` | config | 1 | 302,058 | the dated source inventory |
 | `AUDIT_REVIEW.md` | front-door | 1 | 5,272 | the source audit: folder statistics and findings |
 | `BOUND_ZOO.csv` | generated | 1 | 257,131 | the live bound register with proof status |
-| `CHANGELOG.md` | front-door | 1 | 262,761 | the version history |
+| `CHANGELOG.md` | front-door | 1 | 263,116 | the version history |
 | `CITATION.cff` | config | 1 | 2,248 | the citation metadata |
 | `CLAIMS.md` | generated | 1 | 679,197 | the falsifiable claim ledger |
 | `CLAUDE.md` | front-door | 1 | 11 | agent entry point for Claude-family tools |
@@ -78,7 +78,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `LICENSES` | config | 1 | 149 | the licence texts of vendored material |
 | `LIMITATIONS.md` | front-door | 1 | 5,386 | what the atlas does not claim |
 | `LINK_STATUS.tsv` | config | 1 | 2,237 | the link-check record of the white-paper pack |
-| `MANIFEST.sha256` | config | 1 | 693,408 | the SHA-256 manifest of every tracked file |
+| `MANIFEST.sha256` | config | 1 | 695,327 | the SHA-256 manifest of every tracked file |
 | `MEGA_REPORT.md` | archive | 1 | 26,439 | retained output or note without a current generator |
 | `MYTHS.md` | register | 1 | 5,831 | the misreadings the atlas corrects |
 | `NOTICE` | config | 1 | 2,538 | the copyright notice and third-party licence summary |
@@ -87,7 +87,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `PREREGISTRATION.md` | archive | 1 | 2,140 | retained output or note without a current generator |
 | `PROGRAMS.md` | register | 1 | 13,582 | the research programs with first experiments and value of information |
 | `README.md` | front-door | 1 | 142,025 | the front door: the problem, the frontier and the map |
-| `RELEASE_MANIFEST.sha256` | config | 1 | 693,567 | the SHA-256 manifest of the release assets |
+| `RELEASE_MANIFEST.sha256` | config | 1 | 695,486 | the SHA-256 manifest of the release assets |
 | `RELEASE_v0.11.0.md` | archive | 1 | 2,046 | retained output or note without a current generator |
 | `REPLICATION.md` | front-door | 1 | 5,386 | how to reproduce the verification chain |
 | `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 53,562 | the prior GLM atlas sweep |
@@ -107,7 +107,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 3,127 | the machine-readable registers and their manifests |
-| `docs` | front-door | 142 | 2,907,325 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 142 | 2,907,882 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,654 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 306 | 5,624,486 | another lane's code, data and certificates |
@@ -120,7 +120,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
 | `justfile` | tooling | 1 | 5,483 | the one-word command recipes |
-| `lab` | tooling | 3525 | 116,409,742 | the computational lab: exact values, certificates and regression tests |
+| `lab` | tooling | 3530 | 116,439,856 | the computational lab: exact values, certificates and regression tests |
 | `lean` | tooling | 657 | 61,170,549 | the canonical Lean project and its finite theorems |
 | `llms.txt` | archive | 1 | 5,713 | retained output or note without a current generator |
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
