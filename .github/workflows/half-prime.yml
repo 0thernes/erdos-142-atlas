@@ -50,7 +50,8 @@ jobs:
           elan toolchain install "$ELAN_TOOLCHAIN"
           git init -q "$RUNNER_TEMP/mathlib"
           cd "$RUNNER_TEMP/mathlib"
-          git fetch -q --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+          git remote add origin https://github.com/leanprover-community/mathlib4.git
+          git fetch -q --depth=1 origin "$MATHLIB_REV"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$MATHLIB_REV"
           lake exe cache get Mathlib/NumberTheory/Bertrand.lean
@@ -58,6 +59,23 @@ jobs:
         working-directory: lab/half_prime
         shell: bash
         run: |
+          python3 -B - "$RUNNER_TEMP/mathlib" <<'PY'
+          from pathlib import Path
+          import sys
+          from replay import HASHES, source_hash
+          for name, wanted in HASHES.items():
+              if not name.startswith("Mathlib."):
+                  continue
+              original = (Path(sys.argv[1]) / (name.replace(".", "/") + ".lean")).read_bytes()
+              windows = original.replace(b"\n", b"\r\n")
+              if source_hash(name, original) != wanted or source_hash(name, windows) != wanted:
+                  raise SystemExit(name + " checkout mismatch")
+              if source_hash(name, original + b" ") == wanted:
+                  raise SystemExit(name + " accepted changed bytes")
+              if source_hash(name, original.replace(b"\n", b"\r\n", 1)) == wanted:
+                  raise SystemExit(name + " accepted mixed line endings")
+              print(name, "LF and CRLF match. Mixed and altered sources rejected.")
+          PY
           python3 -B replay.py --mathlib "$RUNNER_TEMP/mathlib" \
             --scratch "$RUNNER_TEMP" --receipt "$RUNNER_TEMP/actual.json"
           test -s "$RUNNER_TEMP/actual.json"

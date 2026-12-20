@@ -22,10 +22,10 @@
       "endpoint": "propext, Classical.choice, Quot.sound"
     },
     "Mathlib.Tactic.NormNum.Prime": {
-      "sha256": "421550c22b3700c805ae572ae6da8e4fc0a12ba7e3053244e5aff778f32581d9"
+      "sha256": "297b67690a57f171d3a63e1ad7aea3bcbd244aa42ec092d71aeb5367f663b211"
     },
     "Mathlib.NumberTheory.Bertrand": {
-      "sha256": "91aed0ae5e324993157982ff06a5eb8002fd7224c2a3fa1b47db937650cef9dd"
+      "sha256": "7eab7ffd816cf6ec845b9641ed693724b51549b8ef344d4c5e04725688a8f190"
     },
     "Internal": {
       "sha256": "18b253e3cf6f621f65a036af9dd17376ddb74c3d331878ac7fe3591390e4a4df",

@@ -6,13 +6,22 @@ HERE=Path(__file__).resolve().parent
 REV='56a005855ea17e0b0958f73ec801ae140b0a1679'
 HASHES={'UniformVariation':'b6507b7c141dbbf2664223c30369e2c9c57bb032890fc2819d57eeb40b472b89',
         'PrimeBlocks':'c522ba175964bb6b8462bbde202a91fa7d96d694160d03f8969d5115544fb283',
-        'Mathlib.Tactic.NormNum.Prime':'421550c22b3700c805ae572ae6da8e4fc0a12ba7e3053244e5aff778f32581d9',
-        'Mathlib.NumberTheory.Bertrand':'91aed0ae5e324993157982ff06a5eb8002fd7224c2a3fa1b47db937650cef9dd'}
+        'Mathlib.Tactic.NormNum.Prime':'297b67690a57f171d3a63e1ad7aea3bcbd244aa42ec092d71aeb5367f663b211',
+        'Mathlib.NumberTheory.Bertrand':'7eab7ffd816cf6ec845b9641ed693724b51549b8ef344d4c5e04725688a8f190'}
 CHECKS={'HalfPrime':['trim','localBound'],'Remainder':['remainder'],
         'Endpoint':['endpoint'],'Internal':['uniform','recover']}
 
 def require(ok,reason):
     if not ok:raise RuntimeError(reason)
+
+def source_hash(name, data):
+    # These two upstream Git blobs use LF. Recognize a full Windows checkout
+    # only when every newline is CRLF and there is no other carriage return.
+    if name.startswith('Mathlib.') and b'\r' in data:
+        lf = data.replace(b'\r\n', b'\n')
+        if b'\r' not in lf and lf.replace(b'\n', b'\r\n') == data:
+            data = lf
+    return hashlib.sha256(data).hexdigest()
 
 def artifacts(out,name):
     return [[str(out/(name+'.'+s)) for s in suffixes] for suffixes in
@@ -42,7 +51,7 @@ def replay(a,out):
             base=(a.lab or HERE.parent)/sub
         rel=name.replace('.','/')+'.lean'
         data=(base/rel).read_bytes()
-        sha=hashlib.sha256(data).hexdigest()
+        sha=source_hash(name, data)
         if name in HASHES: require(sha==HASHES[name],f'{name} changed, check LF line endings and revision')
         if name in CHECKS:
             require(not re.search(rb'\b(sorry|admit|axiom|native_decide)\b',data),name)
