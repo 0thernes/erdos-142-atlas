@@ -1,0 +1,47 @@
+name: SP-13 continuation classes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/state_complexity/**'
+      - 'scripts/check_sp13.py'
+      - 'tests/test_sp13.py'
+      - 'docs/SP13_REPLAY.md'
+      - '.github/workflows/sp13.yml'
+  pull_request:
+    paths:
+      - 'lab/state_complexity/**'
+      - 'scripts/check_sp13.py'
+      - 'tests/test_sp13.py'
+      - 'docs/SP13_REPLAY.md'
+      - '.github/workflows/sp13.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: Finite counts, negative tests and Lean 4.35.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.12'
+      - run: python -B tests/test_sp13.py -v
+      - name: Install the pinned Elan release
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Recompute all finite rows and compile the proof
+        run: python -B scripts/check_sp13.py --lean
+      - name: Check that published evidence has not changed
+        run: test -z "$(git status --porcelain --untracked-files=all -- lab/state_complexity)"
