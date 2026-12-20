@@ -31,6 +31,8 @@ The existence and value of a second-order coefficient remain open in this study.
 
 ## Replay
 
+[Automated checks](https://github.com/0thernes/erdos-142-atlas/actions/workflows/half-prime.yml) run when this study or either imported local source changes. The proof job recomputes the finite table, tests receipt protection and replays all eight modules. It compares six theorem dependency reports with the stored receipt. The paper job builds the manuscript twice and checks references and extracted text. These checks do not formalize the passage to the infimum or the prime number theorem argument.
+
 Use Python 3.10 or later, Git, Lean 4.35.0 with Lake, and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Use LF checkout on all platforms. Prepare Mathlib in a separate directory. From that checkout run
 
 ~~~sh
@@ -43,7 +45,7 @@ From the study directory, verify the distributed bytes before compiling. The exa
 ~~~sh
 sha256sum -c SHA256SUMS.txt
 out=$(mktemp -d)
-python -B test_half_prime.py
+python -B test_half_prime.py | diff -u finite.json -
 python -B replay.py --mathlib /path/to/mathlib4 --receipt "$out/actual.json"
 tectonic --outdir "$out" HalfPrime.tex
 ~~~
