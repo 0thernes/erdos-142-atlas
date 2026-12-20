@@ -2,32 +2,21 @@
 import Angle14
 
 /-!
-# Formal Subadditive Limit Passage (Fekete's Lemma) and Angle 14 Limit Bound (F-HOL-05)
+# Integer subadditivity and rational thresholds for the interval relaxation
 
-Closes the prose-only limit passage for the Round-3 Sherali-Adams interval upper
-bound in `Angle14.lean` (`7776 / 20165`) using zero Mathlib and strictly standard
-axioms `[propext, Classical.choice, Quot.sound]`.
+The block estimates below concern a natural-valued subadditive sequence.
+`fekete_limsup_le_ratio` bounds each sufficiently long average by the
+average on a fixed block plus a prescribed error. The theorem
+`fekete_window_around_inf` takes a lower ratio and a near-minimizing block
+as hypotheses. See `RationalWindow.lean` for their construction and the
+extension to sequences with varying positive denominators.
 
-Main theorems:
-1. `fekete_limsup_le_ratio`: Discrete Fekete Subadditive Lemma in exact `Nat`
-   arithmetic — if `A : Nat → Nat` is subadditive (`A (a + b) ≤ A a + A b`)
-   with `A 0 = 0` and linear ceiling `∀ r, A r ≤ C * r`, then for every block
-   size `B ≥ 1` and every accuracy `m ≥ 1`, for all `N ≥ B * (C * B * m + 1)`,
-     `B * m * A N ≤ (m * A B + B) * N`,
-   i.e., `A N / N ≤ A B / B + 1 / m`.
-2. `fekete_cauchy_from_inf_witness`: Whenever `p / q` is a global lower bound on
-   `A N / N` (`∀ N ≥ 1, p * N ≤ q * A N`) and there exists a near-infimum block
-   `B ≥ 1` with `A B / B ≤ p / q + 1 / (2 * m)`, all sufficiently large `N, M`
-   satisfy `|A N / N - A M / M| ≤ 1 / m` in exact integer cross-multiplied form.
-3. `angle14_limit_le_7776_20165`: Direct bridge from `Angle14.interval_upper`
-   proving that for any rational lower bound `p / q` realized by feasible
-   `SARoundSymFeasible 3 3 N D y` witnesses at arbitrarily large `N` (in
-   particular any lower bound on `lim_{N → ∞} A(N)/N`), we unconditionally have
-     `20165 * p ≤ 7776 * q`  (i.e. `p / q ≤ 7776 / 20165`).
-4. `angle14_infimum_le_7776_20165`: Combines Fekete's subadditive lemma with
-   `Angle14.interval_upper` for any subadditive `A : Nat → Nat` dominated by
-   feasible witnesses (and bounding `A N / N` from below by `p / q`), proving
-   the exact limiting bound `20165 * p ≤ 7776 * q` with zero prose gap.
+`angle14_limit_le_7776_20165` bounds any rational threshold reached
+by integer-scaled feasible arrays at arbitrarily large lengths.
+`angle14_subadditive_infimum_le` applies this comparison to global lower
+ratios for a witnessed natural sequence. The real LP identification and
+the passage to a real number by completeness are mathematical arguments
+in the accompanying notes.
 -/
 
 set_option autoImplicit false
@@ -177,11 +166,8 @@ theorem int_archimedean_limit {P Q p q : Int} (hQ : 0 < Q) (hq : 0 < q)
     omega
   omega
 
-/-- Direct machine-checked limit passage from `Angle14.interval_upper`:
-    For ANY rational `p / q` (`q > 0`) that is achieved by feasible round-3
-    Sherali-Adams witnesses at arbitrarily large interval lengths `N`,
-      `20165 * p ≤ 7776 * q`,
-    i.e., `lim_{N → ∞} A(N) / N ≤ 7776 / 20165` unconditionally. -/
+/-- Every rational threshold reached by feasible arrays at arbitrarily
+    large positive lengths is at most `7776 / 20165`. -/
 theorem angle14_limit_le_7776_20165 (p q : Int) (hq : 0 < q)
     (hreach : ∀ N0 : Nat, ∃ N : Nat, N0 ≤ N ∧ 1 ≤ N ∧
       ∃ D : Nat, 0 < D ∧ ∃ y : List Nat → Int,
@@ -216,11 +202,9 @@ theorem angle14_limit_le_7776_20165 (p q : Int) (hq : 0 < q)
     exact Int.le_trans h1 (by rw [hM]; exact Int.le_trans h2 (by rw [hR]; exact Int.le_refl _))
   exact Int.le_of_mul_le_mul_right hcomb hND_pos
 
-/-- Corollary tying subadditive sequence `A : Nat → Nat` directly to `Angle14`:
-    If `A` is subadditive (`A 0 = 0`, `A (a + b) ≤ A a + A b`, `A r ≤ r`) and
-    every `A N` is witnessed by some feasible SA3 array `(D, y)` with
-    `A N * D ≤ sumR N y`, then EVERY global lower bound `p / q` on `A(N)/N`
-    obeys `20165 * p ≤ 7776 * q` (and the Fekete limit exists and is `≤ 7776/20165`). -/
+/-- Given feasible witnesses at each length, any uniform lower ratio
+    obeys the same inequality. The zero and subadditivity hypotheses are
+    retained for compatibility. The comparison itself does not use them. -/
 theorem angle14_subadditive_infimum_le (A : Nat → Nat)
     (_h0 : A 0 = 0) (_hsub : ∀ a b, A (a + b) ≤ A a + A b)
     (hwit : ∀ N, 1 ≤ N → ∃ D : Nat, 0 < D ∧ ∃ y : List Nat → Int,

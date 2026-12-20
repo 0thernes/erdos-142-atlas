@@ -1,0 +1,121 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163854}
+\definecolor{mark}{HTML}{086860}
+\usepackage[colorlinks=true,urlcolor=mark,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Rational windows for subadditive interval optima},pdfauthor={Alexander Stephen Donahue}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}ERD\H OS 142 \quad / \quad INTERVAL RELAXATIONS}
+\fancyhead[R]{\small\color{ink}ANGLE 14 \quad / \quad SUPPLEMENT}
+\fancyfoot[L]{\small\color{ink}20 December 2026 \quad $\cdot$ \quad Unrefereed research note}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\begin{document}
+{\LARGE\bfseries\color{ink}Rational windows for subadditive interval optima\par}
+\smallskip
+Alexander Stephen Donahue \quad $\cdot$ \quad Independent Researcher, Spokane, Washington\\
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\sub{Why the denominator matters}
+An interval linear program may have a rational optimum whose denominator
+changes with the interval length. A lemma for a sequence of natural numbers
+cannot be applied to these values without a reduction. We give such a
+reduction, including the choice of a block close to the infimum. This is
+an integer-arithmetic proof of a form of Fekete's lemma.
+
+\sub{Theorem}
+Let $F,G\colon\mathbb N\to\mathbb N$ satisfy $F(0)=0$ and $G(n)>0$ for all
+$n$. Suppose that $x_n=F(n)/G(n)$ satisfies $x_{i+j}\le x_i+x_j$.
+For every integer $m\ge1$ there are integers $p\ge0$ and $T\ge1$ such that
+\[
+ \frac{p}{4m}\ \le\ \frac{x_n}{n}\ \le\ \frac{p+4}{4m}
+ \qquad(n\ge T).
+\]
+Thus for $n,\ell\ge T$ we have $|x_n/n-x_\ell/\ell|\le 1/m$.
+The two assertions are \code{rational\_window} and
+\code{rational\_cauchy} in \code{RationalWindow.lean}.
+
+\sub{Proof}
+Put $A_n=\lceil x_n\rceil$. This is the least natural number $a$ such that
+$F(n)\le aG(n)$. It satisfies $x_n\le A_n\le x_n+1$ and $A_0=0$.
+Since $A_i+A_j$ is an integer upper bound on $x_{i+j}$, we have
+$A_{i+j}\le A_i+A_j$. In particular $A_n\le Cn$ for $C=A_1$.
+
+Let $q=4m$. Choose the least $k\in\mathbb N$ for which there is a block
+$B\ge1$ with $qA_B\le kB$. The choice $B=1$, $k=qA_1$ shows that
+the set is nonempty. Write $a=\max(k-1,0)$. Minimality and nonnegativity give
+\[
+ a n\le q A_n\quad(n\ge1),\qquad q A_B\le(a+1)B .
+\]
+For $n=tB+r$ with $0\le r<B$, subadditivity gives
+$A_n\le tA_B+Cr$. Therefore, for $n\ge1$ and $n\ge C B^2 q$,
+\[
+ \frac{A_n}{n}\le \frac{A_B}{B}+\frac{CB}{n}
+ \le\frac{a+2}{q}.
+\]
+This is the block estimate used in the proof of \code{integer\_window}.
+\sub{Removing the rounding error}
+Choose $T=\max(q,CB^2q)$ and $p=\max(a-1,0)$. For $n\ge T$,
+\[
+ \frac{x_n}{n}\ge \frac{A_n}{n}-\frac1n\ge\frac{a-1}{q}.
+\]
+Nonnegativity handles $a=0$. Also $x_n/n\le(a+2)/q\le(p+4)/q$.
+Subtracting the bounds in the two orders proves the claim. \hfill$\square$
+
+\newpage
+\sub{Two checks on the hypotheses}
+For $G(n)=2(n+1)$ and $F(n)=n(n+1)$ the quotient is $n/2$.
+The sequence is additive, and every positive normalized value is exactly
+$1/2$. The proof uses $A_n=\lceil n/2\rceil$ rather than treating $n/2$
+as an integer. For comparison, $F(n)=n^2$ with $G(n)=1$ violates the
+subadditivity hypothesis already at $i=j=1$. Its normalized sequence
+grows without bound.
+
+The proof gives an explicit threshold in terms of the selected block $B$.
+It gives no uniform algorithm for finding a minimizing block from finitely
+many queries. For example, a sequence can agree with $x_n=n$ through a
+long initial interval and then become constant, as in $x_n=\min(n,L)$.
+
+\sub{Application to round three}
+Let $V_n$ be the maximum sum of singleton moments in the interval relaxation
+of the accompanying Angle 14 paper. Pad by $V_0=0$. For fixed $n$ this
+is a finite linear program with rational coefficients. The empty-set
+assignment is feasible. The atom inequalities bound each moment between
+zero and one, so a rational optimal vertex exists. Restriction to the first
+$i$ and last $j$ sites gives feasible solutions for the two shorter
+intervals, since every constraint on a block also occurs in the full
+interval. The singleton objective splits. Hence $V_{i+j}\le V_i+V_j$.
+
+Choose any rational representations $V_n=F(n)/G(n)$ with $G(n)>0$.
+The theorem applies without a common denominator. Real completeness gives
+a limit $v$ of $V_n/n$. If $v>7776/20165$, choose a rational $p/q$
+strictly between these numbers. At all sufficiently large lengths an
+optimal rational array, scaled by a common positive denominator for that
+length, would witness the threshold $p/q$. This contradicts
+\code{angle14\_limit\_le\_7776\_20165}. The strict choice avoids assuming
+that a sequence ever reaches its own limit.
+
+\sub{Scope and reproduction}
+The Lean files prove the integer inequalities, the rational Cauchy estimate
+and the bound for rational thresholds witnessed at arbitrarily large
+lengths. The LP interpretation, rational vertex argument and real
+completeness step above are written mathematics. The
+\href{https://github.com/0thernes/sa3-h3-world-record-lean4/tree/eeef7a6f1018506391b1ba456a9a6e2a16aaaaf5}{twelve-ratio study}
+uses an additional sampling argument and integer enumeration for the
+lower bound $1616/4195$. The resulting comparison width is
+$6736/16918435$. Neither endpoint is established as optimal.
+
+Run \code{python replay\_lean.py} from the Atlas Angle 14 directory with
+Lean 4.35.0. This supplement uses the proof of the finite upper estimate
+in \code{Angle14.lean} and the block estimate in
+\code{SubadditiveLimit.lean}. AI tools assisted with formalization and
+verification. No mathematical priority or resolution of Erd\H os problem
+142 is claimed.
+\end{document}
