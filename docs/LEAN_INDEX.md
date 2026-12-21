@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1423 |
+| `.lean` files indexed | 1424 |
 | Lake projects | 43 |
-| Files in no Lake project | 623 |
-| `theorem` + `lemma` declarations | 23423 |
+| Files in no Lake project | 624 |
+| `theorem` + `lemma` declarations | 23430 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 201 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 623 | 7378 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 624 | 7385 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1387,6 +1387,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/sa2_step_budget/StepBudget.lean` | _(none)_ | _(none)_ | 188 | 0 | no | not in any Lake project |
 | `lab/sa3-angle14/AffineReductionSoundness.lean` | _(none)_ | _(none)_ | 28 | 0 | no | not in any Lake project |
 | `lab/sa3-angle14/Angle14.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/sa3-angle14/RationalWindow.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/sa3-angle14/SubadditiveLimit.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/saturation_powers/Branch.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/saturation_powers/Center.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
@@ -1666,7 +1667,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-623 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+624 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
@@ -2123,6 +2124,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/sa2_step_budget/StepBudget.lean` | 188 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa3-angle14/AffineReductionSoundness.lean` | 28 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa3-angle14/Angle14.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/sa3-angle14/RationalWindow.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa3-angle14/SubadditiveLimit.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/saturation_powers/Branch.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/saturation_powers/Center.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
@@ -2307,6 +2309,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1423 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1424 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
