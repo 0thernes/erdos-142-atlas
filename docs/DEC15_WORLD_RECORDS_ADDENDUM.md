@@ -1,12 +1,12 @@
-# Appendix V — December 14–15, 2026 World-Record Breakthroughs & Frontier Closures
+# Appendix V — December 14–15, 2026 dated candidates and frontier closures
 
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`, ORCID `0009-0006-8168-9648`, Independent Researcher, Spokane, Washington, USA)  
 **Date:** December 15, 2026  
-**Scope:** Summary of verified December 14–15, 2026 records integrated into `erdos-142-atlas`, including the new Behrend `4c` world record surpassing Alex Gu's PR `#840` (`2.505333822*`) and the universal infinite-family odd-cycle Shannon-capacity theorem with four 15-decimal machine-checked records (`C_25, C_41, C_57, C_73`). Erdős Problem #142 remains **OPEN**.
+**Scope:** Summary of December 14–15, 2026 candidate bounds integrated into `erdos-142-atlas`, including the dated Behrend `4c` candidate $C_{4c} < 2.505332615$ that then surpassed Alex Gu's PR `#840` (`2.505333822*`), and the universal infinite-family odd-cycle Shannon-capacity theorem with four 15-decimal machine-checked capacity candidates (`C_25, C_41, C_57, C_73`). The live teorth 4c table accessed 21 December 2026 UTC lists later starred smaller candidates. Starred table entries are not refereed world records. Erdős Problem #142 remains **OPEN**.
 
 ---
 
-## V.1 Behrend Constant `4c` World Record: $C_{4c} < 2.505332615$ (`lab/behrend_4c_world_record/`)
+## V.1 Behrend Constant `4c` dated 15 December 2026 candidate: $C_{4c} < 2.505332615$ (`lab/behrend_4c_world_record/`)
 
 Building on the one-row-memory torus tower framework of Gu (`teorth/optimizationproblems` PR `#840`, merged December 15, 2026, $\lambda = 14{,}512{,}951/25{,}000{,}000 = 0.58051804$, $C_{4c} < 2.505333822^*$ via unformalized Python), we certify the strictly sharper bound:
 - **Growth rate:** $\lambda = 72{,}564{,}793 / 125{,}000{,}000 = 0.580518344$ ($\Delta\lambda = +3.04 \times 10^{-7}$ over `[Gu2026]`),
@@ -32,7 +32,7 @@ Four proof-engineering advances enable pure-kernel certification on a compact $M
 
 ---
 
-## V.1c End-to-End 6-Kernel Lean 4.35 + Mathlib Four-Region Row-Memory World Record: $r_3(N) \ge N \cdot 2^{-2.505332611\sqrt{\log_2 N}}$ (`lab/omni_end_to_end_row_memory_behrend_2505332611/`)
+## V.1c End-to-End 6-Kernel Lean 4.35 + Mathlib Four-Region Row-Memory dated 15 December 2026 candidate: $r_3(N) \ge N \cdot 2^{-2.505332611\sqrt{\log_2 N}}$ (`lab/omni_end_to_end_row_memory_behrend_2505332611/`)
 
 Eliminating the distinction between four-region Python certificates and end-to-end Mathlib proofs, `RowMemoryBehrend` (`14,905` lines across `37` Lean `v4.35.0` + Mathlib files, `autoImplicit = false`, `0 sorry`, `0 admit`, `0 custom axiom`, `0 native_decide/bv_decide`, `23/23` audited declarations strictly in `[propext, Classical.choice, Quot.sound]`) proves unconditionally on **verbatim Mathlib `rothNumberNat`, `ThreeAPFree`, `Finset.Icc`, and `ZMod`**:
 - **Base-2 verbatim Mathlib `rothNumberNat` (`behrend_row_memory_rothNumberNat`, `behrend_row_memory_Icc_ThreeAPFree`):** $r_3(N) \ge N \cdot 2^{-2.505332611\sqrt{\log_2 N}}$ for all sufficiently large $N$, strictly surpassing `0TH-DISC-018` (`2.505332615*` Python), Alex Gu PR `#840` (`2.505333822*` Python), `0TH-DISC-019` (`2.5053376` Lean), `ZachL111` (`2.5053379476`), and `dhrstrijker` (`2.50735`);
@@ -43,17 +43,17 @@ The formalization unifies the full four-region row-memory torus tower, compact c
 
 ---
 
-## V.2 Infinite-Family Odd-Cycle Shannon-Capacity Beat ($C_{16j+9}$, $j \ge 1$) & Four World Records (`lab/odd_cycle_infinite_family/`)
+## V.2 Infinite-Family Odd-Cycle Shannon-Capacity Beat ($C_{16j+9}$, $j \ge 1$) & Four dated 15 December 2026 capacity candidates (`lab/odd_cycle_infinite_family/`)
 
 Extending the Wolfram MathWorld–cited `zero-error-torus-frontier` lineage (`0TH-2026-016`), we prove five theorems end-to-end inside standalone zero-Mathlib Lean 4.35.0 (`[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`, `leanchecker --fresh Solution` PASS):
 
 1. **Universal All-$j \ge 1$ Infinite Family (`Solution.t1_infinite_family_cgr_beat`):** For every integer $j \ge 1$, with $k = 2j + 1$, $n = 8k + 1 = 16j + 9$, $M_k = 4k^2 + j = (n^2 - n - 8)/16$, and $m = M_k - 2$,
    $$\alpha\!\left(C_{16j+9}^{\boxtimes 16}\right) \ge \bigl(M_k^4 + 6m^2 + 8m + 6\bigr)\, n^8 = \bigl(M_k^4 + 6M_k^2 - 16M_k + 14\bigr)\, n^8 > (M_k n^2)^4,$$
    strictly improving Codenotti–Gerace–Resta (2003) Theorem 1 across infinitely many odd cycles $C_{25}, C_{41}, C_{57}, C_{73}, C_{89}, \dots$.
-2. **$C_{25}$ New World Record (`Solution.t2_c25_new_world_record`, $p = 144$, `T3c -> T3c -> C4b`):** $\Theta(C_{25}) \ge \mathbf{12.344900235675682}$ (strictly improves our November 2026 MathWorld-cited bound `12.344196091426841` by `+0.000704`).
-3. **$C_{41}$ World Record (`Solution.t3_c41_world_record`, $p = 432$, `T3c^3 -> C4b`):** $\Theta(C_{41}) \ge \mathbf{20.356925009821411}$ (`+0.007977` over CGR 2003 Table 1).
-4. **$C_{57}$ World Record (`Solution.t4_c57_world_record`, $p = 1296$, `T3c -> T3e -> T3c^2 -> C4b`):** $\Theta(C_{57}) \ge \mathbf{28.362024696562072}$ (`+0.005651` over CGR 2003 Table 1).
-5. **$C_{73}$ World Record (`Solution.t5_c73_world_record`, $p = 1296$, `T3e^2 -> T3c^2 -> C4b`):** $\Theta(C_{73}) \ge \mathbf{36.364873243254030}$ (`+0.004370` over CGR 2003 Theorem 1).
+2. **$C_{25}$ dated capacity candidate (`Solution.t2_c25_new_world_record`, $p = 144$, `T3c -> T3c -> C4b`):** $\Theta(C_{25}) \ge \mathbf{12.344900235675682}$ (strictly improves our November 2026 MathWorld-cited bound `12.344196091426841` by `+0.000704`).
+3. **$C_{41}$ dated capacity candidate (`Solution.t3_c41_world_record`, $p = 432$, `T3c^3 -> C4b`):** $\Theta(C_{41}) \ge \mathbf{20.356925009821411}$ (`+0.007977` over CGR 2003 Table 1).
+4. **$C_{57}$ dated capacity candidate (`Solution.t4_c57_world_record`, $p = 1296$, `T3c -> T3e -> T3c^2 -> C4b`):** $\Theta(C_{57}) \ge \mathbf{28.362024696562072}$ (`+0.005651` over CGR 2003 Table 1).
+5. **$C_{73}$ dated capacity candidate (`Solution.t5_c73_world_record`, $p = 1296$, `T3e^2 -> T3c^2 -> C4b`):** $\Theta(C_{73}) \ge \mathbf{36.364873243254030}$ (`+0.004370` over CGR 2003 Theorem 1).
 
 Exact last-digit tightness and 2/2 negative controls pass in `lab/odd_cycle_infinite_family/verify.py --controls`. Manuscript: `lab/odd_cycle_infinite_family/dist/Donahue_2026_odd_cycle_infinite_family.pdf` (`SHA-256: 2d08d3ab13685e567deda09e085ac975a9b6502e1c01f2e546ea65f71ef7d41d`).
 
