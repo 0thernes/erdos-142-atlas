@@ -18,7 +18,7 @@
 
 \title[Cubic Flag Weights and Parity-Farkas Bounds for Line-Free Sets in AG(3,q)]%
 {A $+43.86\%$ Asymptotic Improvement and Nine Machine-Checked\\
-Finite World Records for Line-Free Sets in $\AG(3,q)$}
+Finite Upper Bounds for Line-Free Sets in $\AG(3,q)$}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
@@ -88,11 +88,11 @@ Let $F$ be any finite field of order $q$ (even or odd) and let $A \subseteq F^3$
 \end{enumerate}
 \end{theorem}
 
-\subsection{Nine Machine-Checked Finite World Records (\texorpdfstring{$q \in \{5,\dots,25\}$}{q = 5..25})}
+\subsection{Nine Machine-Checked Finite Upper Bounds (\texorpdfstring{$q \in \{5,\dots,25\}$}{q = 5..25})}
 
 For odd prime powers $q$, an elementary mod-$2$ incidence argument (Section~\ref{sec:parity}) enforces two exact linear parity inequalities on every affine plane $\pi$ together with an odd-plane-count upper bound on every line pencil whose total sum $b + qi$ is odd. Coupling these constraints with 3D line-plane flag duality produces compact exact integer Farkas certificates verified in seconds inside the Lean~4.35.0 kernel:
 
-\begin{theorem}[Unconditional Finite World Records]\label{thm:finite}
+\begin{theorem}[Unconditional Finite Upper Bounds]\label{thm:finite}
 For every $q \in \{5,7,9,11,13,17,19,23,25\}$ and every finite field $F$ of order $q$, the blocking-set lower bound $\tau(\AG(3,q)) \ge b+1$ and concrete line-free upper bound $|A| \le q^3 - b - 1$ of Table~\ref{tab:finite} hold. Nine of these bounds (the DP benchmark $q=5$ and all eight zero-DP parity-affine bounds for $q \ge 7$) are certified unconditionally on concrete line-free subsets $A \subseteq F^3$ in Lean~4 by \texttt{ParityFarkasCerts.lean} and \texttt{FiniteFieldBridge.lean} (\texttt{AG3Q.r\ub ag3\ub 5\ub le\ub 72} through \texttt{AG3Q.r\ub ag3\ub 25\ub le\ub 14361}, together with concrete \texttt{Fin p} instantiations for $p \in \{7,19,23\}$), while the sharpened DP bound $r_{19}(\AG(3,19)) \le 6125$ is verified in exact integer arithmetic by \texttt{verify\ub ag3q\ub records.py}.
 \end{theorem}
 

@@ -6,9 +6,9 @@
 
 ## Summary
 
-`SignedTowerBehrend` is a complete, unconditional, **end-to-end Lean 4.34.1 + Mathlib** formalization proving new world-record asymptotic lower bounds directly on **verbatim Mathlib definitions** (`rothNumberNat`, `ThreeAPFree`, `Finset.Icc`, `ZMod`) with **zero `sorry`, zero custom `axiom`, and zero `native_decide`/`bv_decide`**:
+`SignedTowerBehrend` is a complete, unconditional, **end-to-end Lean 4.34.1 + Mathlib** formalization of a dated 15 December 2026 candidate bound, proved directly on **verbatim Mathlib definitions** (`rothNumberNat`, `ThreeAPFree`, `Finset.Icc`, `ZMod`) with **zero `sorry`, zero custom `axiom`, and zero `native_decide`/`bv_decide`**. The later [row-memory formalization](../omni_end_to_end_row_memory_behrend_2505332611/README.md) records a smaller exponent. The live [Tao 4c table](https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md) accessed 21 December 2026 UTC lists later starred smaller candidates. Starred table entries are not refereed world records. Erdős #142 remains open.
 
-| Theorem (`SignedTowerBehrend.Main`) | Verbatim Statement | Prior Record Beaten |
+| Theorem (`SignedTowerBehrend.Main`) | Verbatim Statement | Historical comparison |
 |---|---|---|
 | `behrend_signed_tower_rothNumberNat` | `∃ N₀, ∀ N ≥ N₀, N * 2 ^ (-2.5053376 * √(log₂ N)) ≤ rothNumberNat N` | Beats `dhrstrijker` (`2.50735`, Lean 4) and `ZachL111` (`2.5053379476`, Python `M=32000`) |
 | `behrend_signed_tower_Icc_ThreeAPFree` | `∃ N₀, ∀ N ≥ N₀, ∃ A ⊆ Finset.Icc 1 N, ThreeAPFree (A : Set ℕ) ∧ N * 2 ^ (-2.5053376 * √(log₂ N)) ≤ A.card` | Verbatim `{1,…,N}` `ThreeAPFree` form |
@@ -33,4 +33,4 @@
 
 ## Honest Scope
 
-Erdős Problem #142 remains **OPEN**. This repository establishes an improved machine-checked lower bound for the $k = 3$ case (`rothNumberNat`) and does not resolve Erdős Problem #142.
+Erdős Problem #142 remains **OPEN**. This directory records a dated machine-checked lower bound for the $k = 3$ case (`rothNumberNat`). It does not resolve Erdős Problem #142, and it is not a current refereed record.
