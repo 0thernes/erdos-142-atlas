@@ -1,3 +1,9 @@
+/-
+CHALLENGE PLACEHOLDER / COMPARATOR SOURCE. The `sorry` below is an intentional
+unproved statement, not a certified theorem and not a solution of Erdős #142.
+Erdős #142 remains OPEN. This file formalizes an Erdős #3 reciprocal statement,
+not the interval asymptotic.
+-/
 import Mathlib
 
 namespace OAI

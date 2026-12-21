@@ -5,6 +5,8 @@ Author: Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, 
 ORCID: 0009-0006-8168-9648
 
 PALOMAR ISOLATED ZERO-IMPORT STATEMENT FILE (`Challenge.lean`) — UniformPrefixK3Wall.
+CHALLENGE PLACEHOLDER. The `sorry` proofs below are intentional statement placeholders,
+not certified theorems and not a solution of Erdős #142.
 Zero external imports; all 7 headline theorem signatures match `Solution.lean` byte-for-byte.
 -/
 module

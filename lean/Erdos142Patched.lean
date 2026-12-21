@@ -3,6 +3,9 @@ import Erdos142Core
 /-
 Erdős #142 — the patched open problem (P10).
 
+STATUS: Erdős #142 remains OPEN. This file is an intentional incomplete marker, not a
+proof and not a certified theorem. The `sorry` below is deliberate.
+
 The definitions (`APFreeList`, `r`, `RelOne`, `Formula`) and every proved lemma live in
 `Erdos142Core.lean`. This module holds only the open conjecture, as an explicit
 `sorry`-marked Lean will. Nothing else in the package imports it, so the proved modules

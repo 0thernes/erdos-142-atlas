@@ -1,4 +1,7 @@
 /-
+INCOMPLETE DRAFT / STATEMENT SKETCHES — not certified theorems, not a solution of Erdős #142.
+Erdős #142 remains OPEN. Each `sorry` marks an unproved sketch.
+
 AI-assisted working document, not peer-reviewed.
 Prepared for the user by claude-sonnet-5-5 (repo campaign, Lean backlog builder), 2026-12-01 PT.
 
