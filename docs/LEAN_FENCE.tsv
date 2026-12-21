@@ -1252,6 +1252,7 @@ lab/sa2_sparse_steps/Rate.lean	-	-	no	10	0	0	no	no
 lab/sa2_step_budget/StepBudget.lean	-	-	no	188	0	0	no	no
 lab/sa3-angle14/AffineReductionSoundness.lean	-	-	no	28	0	0	no	no
 lab/sa3-angle14/Angle14.lean	-	-	no	5	0	0	no	no
+lab/sa3-angle14/RationalWindow.lean	-	-	no	7	0	0	no	no
 lab/sa3-angle14/SubadditiveLimit.lean	-	-	no	7	0	0	no	no
 lab/saturation_powers/Branch.lean	-	-	no	4	0	0	no	no
 lab/saturation_powers/Center.lean	-	-	no	1	0	0	no	no
