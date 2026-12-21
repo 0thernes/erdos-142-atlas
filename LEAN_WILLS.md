@@ -952,7 +952,7 @@ side by side instead of one being merged away.
 | B29 | gap | Illogical | open | derived | FINDINGS.tsv | formalize |
 | B4CW27 | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Submit PR to teorth/optimizationproblems constants/4c.md and pursue full Lean formalization of the 49,152-node rational witness. |
 | B6E2E27F | gap | Everything | fixed | proof-checked | FINDINGS.tsv | Superseded by B7E2E27F (RowMemoryBehrend, 2.505332611 end-to-end 6-kernel Lean 4.35 + Mathlib). |
-| B7E2E27F | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Submit verified PR to teorth/optimizationproblems constants/4c.md for the end-to-end 6-kernel Lean 4 + Mathlib record 2.505332611 and pursue finer-grid/multi-row formalizations. |
+| B7E2E27F | gap | Everything | accepted | proof-checked | FINDINGS.tsv | Submit verified PR to teorth/optimizationproblems constants/4c.md for the dated 15 Dec 2026 end-to-end 6-kernel Lean 4 + Mathlib candidate 2.505332611 and pursue finer-grid/multi-row formalizations. |
 | BDL4F | gap | Formalization | fixed | proof-checked | FINDINGS.tsv | Verify the eight model assumptions of the separate depth theorem in Lean. |
 | C03 | gap | Opposite | open | derived | FINDINGS.tsv | compute |
 | C06 | gap | Everything | open | derived | FINDINGS.tsv | build |
