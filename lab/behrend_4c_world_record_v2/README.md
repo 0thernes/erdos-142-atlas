@@ -1,10 +1,13 @@
-# Behrend Constant `4c` Record: `C_4c < 2.505332361` (`λ = 72,564,801 / 125,000,000 = 0.580518408`)
+# Behrend Constant `4c` dated candidate: `C_4c < 2.505332361` (`λ = 72,564,801 / 125,000,000 = 0.580518408`)
 
 **Author:** Alexander Stephen Donahue (ORCID: [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), Independent Researcher, Spokane, Washington, USA)  
 **License:** `Apache-2.0`  
-**Status:** Unrefereed research artifact; prepared with AI assistance under human direction and independently replayed from scratch. Erdős Problem #142 remains open.
+**Status:** Unrefereed research artifact; prepared with AI assistance under human direction and independently replayed from scratch. Dated 15 December 2026 candidate. Erdős Problem #142 remains open.
 
 ## Headline Result
+
+The live [Tao 4c table](https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md) accessed 21 December 2026 UTC lists later starred smaller candidates. Starred table entries are not refereed world records. The figures below remain the certified conversion of this witness.
+
 
 Certifies the volume growth rate
 $$\lambda = \frac{72{,}564{,}801}{125{,}000{,}000} = 0.580518408$$
