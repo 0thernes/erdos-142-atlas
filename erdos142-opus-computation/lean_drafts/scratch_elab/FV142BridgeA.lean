@@ -1,4 +1,7 @@
 /-
+INCOMPLETE DRAFT / SKELETON — not a certified theorem, not a solution of Erdős #142.
+Erdős #142 remains OPEN. The remaining `sorry` is an unproved hole, not a completed bridge.
+
 AI-assisted working document, not peer-reviewed.
 Prepared for the user by claude-opus-5-5 (workflow 2, formal-variants researcher FV), 2026-11-30 PT.
 

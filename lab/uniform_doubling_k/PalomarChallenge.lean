@@ -2,8 +2,9 @@
 /-!
 # Palomar Challenge Surface: Sharp All-k Uniform Interval Doubling & Binary-Tree Cantor Packing for r_k(N)
 
-Isolated zero-import statement file (deliberate `by sorry` placeholders only in the six
-challenge theorems; zero `sorry` in definitions). Discharged completely with zero `sorry`,
+CHALLENGE PLACEHOLDER. Isolated zero-import statement file (deliberate `by sorry`
+placeholders only in the six challenge theorems; zero `sorry` in definitions). These
+placeholders are not certified theorems. Discharged completely with zero `sorry`,
 zero `admit`, zero `native_decide`, and zero custom axioms in `PalomarSolution.lean`.
 -/
 

@@ -7,6 +7,9 @@ public import Behrend4cSigned.CertParams
 
 /-!
 # Palomar v0.4 Challenge Interface (`Challenge.lean`)
+
+CHALLENGE PLACEHOLDER. The `sorry` proofs in this file are intentional statement
+placeholders, not certified theorems and not a solution of Erdős #142.
 -/
 
 @[expose] public section

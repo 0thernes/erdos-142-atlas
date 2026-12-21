@@ -5,8 +5,9 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 # Palomar Challenge Surface: All-β ∈ (1/12, 1/8] Planar Notched-Domain Midpoint-Potential
 # Obstruction & Exponential Arbitrary-Deletion Lower Bound
 
-Standalone statement file (deliberate `by sorry` placeholders only in the four challenge
-theorems; zero `sorry` in definitions). Discharged completely with zero `sorry`, zero `admit`,
+CHALLENGE PLACEHOLDER. Standalone statement file (deliberate `by sorry` placeholders only
+in the four challenge theorems; zero `sorry` in definitions). These placeholders are not
+certified theorems. Discharged completely with zero `sorry`, zero `admit`,
 zero `native_decide`, and zero custom axioms in `PalomarSolution.lean`.
 -/
 

@@ -1565,99 +1565,99 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | File | Line | Enclosing declaration | Recorded axiom status |
 | --- | --- | --- | --- |
-| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 27 | `theorem` `Challenge.t1_asymmetric_lemma1_surplus` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 39 | `theorem` `Challenge.t2_asymmetric_case1_case2_zeroing` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 54 | `theorem` `Challenge.t3_carry_exclusion_and_height_gap` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 66 | `theorem` `Challenge.t4_signed_memory_reduction_algebra` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 73 | `theorem` `Challenge.t5_world_record_beats_all_and_conversion` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 82 | `theorem` `Challenge.t6_geometry_plateau_chord_and_concavity` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 22 | `theorem` `Behrend4cSigned.Palomar.target_asymmetric_lemma1_surplus` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 34 | `theorem` `Behrend4cSigned.Palomar.target_asymmetric_case1_case2_zeroing` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 49 | `theorem` `Behrend4cSigned.Palomar.target_carry_exclusion_and_height_gap` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 61 | `theorem` `Behrend4cSigned.Palomar.target_signed_memory_reduction_algebra` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 68 | `theorem` `Behrend4cSigned.Palomar.target_world_record_beats_all_and_conversion` | _not recorded by the repository_ |
-| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 77 | `theorem` `Behrend4cSigned.Palomar.target_geometry_plateau_chord_and_concavity` | _not recorded by the repository_ |
-| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 86 | `theorem` `PlanarNotch.Palomar.all_beta_uniform_gap_exponential` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
-| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 94 | `theorem` `PlanarNotch.Palomar.all_beta_full_domain_impossibility` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
-| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 118 | `theorem` `PlanarNotch.Palomar.all_beta_finite_grid_obstruction` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
-| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 136 | `theorem` `PlanarNotch.Palomar.all_beta_arbitrary_measurable_deletion_exponential` | depends on axioms: [propext,
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 30 | `theorem` `Challenge.t1_asymmetric_lemma1_surplus` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 42 | `theorem` `Challenge.t2_asymmetric_case1_case2_zeroing` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 57 | `theorem` `Challenge.t3_carry_exclusion_and_height_gap` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 69 | `theorem` `Challenge.t4_signed_memory_reduction_algebra` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 76 | `theorem` `Challenge.t5_world_record_beats_all_and_conversion` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/Challenge.lean` | 85 | `theorem` `Challenge.t6_geometry_plateau_chord_and_concavity` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 27 | `theorem` `Behrend4cSigned.Palomar.target_asymmetric_lemma1_surplus` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 39 | `theorem` `Behrend4cSigned.Palomar.target_asymmetric_case1_case2_zeroing` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 54 | `theorem` `Behrend4cSigned.Palomar.target_carry_exclusion_and_height_gap` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 66 | `theorem` `Behrend4cSigned.Palomar.target_signed_memory_reduction_algebra` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 73 | `theorem` `Behrend4cSigned.Palomar.target_world_record_beats_all_and_conversion` | _not recorded by the repository_ |
+| `lab/behrend_4c_signed_asymmetric/lean/PalomarChallenge.lean` | 82 | `theorem` `Behrend4cSigned.Palomar.target_geometry_plateau_chord_and_concavity` | _not recorded by the repository_ |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 87 | `theorem` `PlanarNotch.Palomar.all_beta_uniform_gap_exponential` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 95 | `theorem` `PlanarNotch.Palomar.all_beta_full_domain_impossibility` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 119 | `theorem` `PlanarNotch.Palomar.all_beta_finite_grid_obstruction` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
+| `lab/planar_notch_obstruction/PalomarChallenge.lean` | 137 | `theorem` `PlanarNotch.Palomar.all_beta_arbitrary_measurable_deletion_exponential` | depends on axioms: [propext,
  Classical.choice,
  Quot.sound] _(recorded in `lab/planar_notch_obstruction/AXIOMS.txt`)_ |
-| `lab/uniform_doubling_k/PalomarChallenge.lean` | 47 | `theorem` `UniformDoublingK.Palomar.all_k_cantor_doubling` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
-| `lab/uniform_doubling_k/PalomarChallenge.lean` | 58 | `theorem` `UniformDoublingK.Palomar.all_k_general_multiplier_cantor` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
-| `lab/uniform_doubling_k/PalomarChallenge.lean` | 67 | `theorem` `UniformDoublingK.Palomar.universal_ceiling_all_M` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
-| `lab/uniform_doubling_k/PalomarChallenge.lean` | 77 | `theorem` `UniformDoublingK.Palomar.all_k_exact_first_order_rate` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
-| `lab/uniform_doubling_k/PalomarChallenge.lean` | 85 | `theorem` `UniformDoublingK.Palomar.inf_doubling_tends_to_two` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
-| `lab/uniform_doubling_k/PalomarChallenge.lean` | 99 | `theorem` `UniformDoublingK.Palomar.small_k_sharp_all_N_bounds` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 36 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 40 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 44 | `theorem` `UniformPrefixK3Wall.Palomar.target_base3Schedule_tight` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 50 | `theorem` `UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 54 | `theorem` `UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma` | does not depend on any axioms _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 62 | `theorem` `UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
-| `lab/uniform_prefix_k3_wall/Challenge.lean` | 69 | `theorem` `UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
-| `lean/Erdos142Patched.lean` | 23 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 99 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 128 | `theorem` `FV142V.weakRatio_4096` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 183 | `theorem` `FV142V.three_noPowerLaw` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 188 | `theorem` `FV142V.three_noPolylog` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 194 | `theorem` `FV142V.three_noStretchedExp_outside` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | 176 | `theorem` `FV142A.exists_free_not_summable` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `grok-dossier/lean-ci/bridge_a3_scout_axioms.txt`)_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 82 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 93 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 99 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 128 | `theorem` `FV142V.weakRatio_4096` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 183 | `theorem` `FV142V.three_noPowerLaw` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 188 | `theorem` `FV142V.three_noPolylog` | _not recorded by the repository_ |
-| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 194 | `theorem` `FV142V.three_noStretchedExp_outside` | _not recorded by the repository_ |
-| `opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | 32 | `theorem` `OAI.Erdos3.manuscriptReciprocalProgressionTheorem` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 36 | `theorem` `LB.rd_eq_rO` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 95 | `theorem` `LB.LB_E004_maxCard_one` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 96 | `theorem` `LB.LB_E004_extremalNumber_one` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 97 | `theorem` `LB.LB_E004_disagree` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 102 | `theorem` `LB.LB_E005_opposite_regime` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 117 | `theorem` `LB.LB_E008_r3_100` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 118 | `theorem` `LB.LB_E008_r3_150` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 121 | `theorem` `LB.LB_V001_r3_211` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 122 | `theorem` `LB.LB_V002_r3_212` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 124 | `theorem` `LB.LB_V003_szekeres_lower` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 125 | `theorem` `LB.LB_V003_szekeres_122` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 126 | `theorem` `LB.LB_V004_frontier` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 128 | `theorem` `LB.LB_V005_pegg_false` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 132 | `theorem` `LB.LB_D001_fb_subadditive` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 137 | `theorem` `LB.LB_D002_upper` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 141 | `theorem` `LB.LB_D003_roth_escape` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 146 | `theorem` `LB.LB_D004_upper` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 152 | `theorem` `LB.LB_D005_upper` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 158 | `theorem` `LB.LB_D006_upper` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 164 | `theorem` `LB.LB_D007_beta4_22` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 168 | `theorem` `LB.LB_D008_beta4_23_26` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 171 | `theorem` `LB.LB_D011_steps13` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 172 | `theorem` `LB.LB_D011_n5` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 175 | `theorem` `LB.LB_L001_mono` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 176 | `theorem` `LB.LB_L001_succ` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 177 | `theorem` `LB.LB_L001_subadd` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 180 | `theorem` `LB.LB_L002_lemmaG` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 186 | `theorem` `LB.LB_L003_dyadic_criterion` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 198 | `theorem` `LB.LB_L004_weak_ratio` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 202 | `theorem` `LB.LB_L005_threshold` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 215 | `theorem` `LB.LB_L007_rv_equiv` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 218 | `theorem` `LB.LB_L008_digit_product` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 221 | `theorem` `LB.LB_L010_no_power_law` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 224 | `theorem` `LB.LB_L010_no_polylog` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 231 | `theorem` `LB.LB_F001_bridgeA` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 234 | `theorem` `LB.LB_F002_bridgeB` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 236 | `theorem` `LB.LB_F003_maxCard_eq_rO` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 238 | `theorem` `LB.LB_F004_roth_bridge` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 243 | `theorem` `LB.LB_F005_behrend_sharp` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 272 | `theorem` `LB.LB_B001_window_lower` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 20 | `theorem` `LB.LB_F007_paper_implies_lean` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 24 | `theorem` `LB.LB_F007_infinitely_many_j` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 28 | `theorem` `LB.LB_F013_555tery` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 52 | `theorem` `LB.LB_T001_upper_of_unsat` | _not recorded by the repository_ |
-| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 61 | `theorem` `LB.LB_T003_density_of_affine` | _not recorded by the repository_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 48 | `theorem` `UniformDoublingK.Palomar.all_k_cantor_doubling` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 59 | `theorem` `UniformDoublingK.Palomar.all_k_general_multiplier_cantor` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 68 | `theorem` `UniformDoublingK.Palomar.universal_ceiling_all_M` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 78 | `theorem` `UniformDoublingK.Palomar.all_k_exact_first_order_rate` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 86 | `theorem` `UniformDoublingK.Palomar.inf_doubling_tends_to_two` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_doubling_k/PalomarChallenge.lean` | 100 | `theorem` `UniformDoublingK.Palomar.small_k_sharp_all_N_bounds` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `lab/uniform_doubling_k/AXIOMS.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 38 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_cumulative_bound` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 42 | `theorem` `UniformPrefixK3Wall.Palomar.target_pure_gap_quarter_wall` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 46 | `theorem` `UniformPrefixK3Wall.Palomar.target_base3Schedule_tight` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 52 | `theorem` `UniformPrefixK3Wall.Palomar.target_mod3_zero_one_no_mixed_ap3` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 56 | `theorem` `UniformPrefixK3Wall.Palomar.target_parallel_mod3_pythagorean_comma` | does not depend on any axioms _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 64 | `theorem` `UniformPrefixK3Wall.Palomar.target_k3_base4_crossing_witness` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lab/uniform_prefix_k3_wall/Challenge.lean` | 71 | `theorem` `UniformPrefixK3Wall.Palomar.target_parity_two_block_zero_gap` | depends on axioms: [propext, Quot.sound] _(recorded in `lab/uniform_prefix_k3_wall/axioms.txt`)_ |
+| `lean/Erdos142Patched.lean` | 26 | `theorem` `Erdos142Patched.erdos_142_patched` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `lab/cloud_replay_20261201/out/logs/VerifyAxioms.log`)_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 85 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 96 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 102 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 131 | `theorem` `FV142V.weakRatio_4096` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 186 | `theorem` `FV142V.three_noPowerLaw` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 191 | `theorem` `FV142V.three_noPolylog` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/FV142Variants.lean` | 197 | `theorem` `FV142V.three_noStretchedExp_outside` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142BridgeA.lean` | 179 | `theorem` `FV142A.exists_free_not_summable` | depends on axioms: [propext, Classical.choice, Quot.sound] _(recorded in `grok-dossier/lean-ci/bridge_a3_scout_axioms.txt`)_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 86 | `theorem` `FV142V.window_three_refereed` | depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound] _(recorded in `erdos142-opus-computation/lean_drafts/scratch_elab/elab_output.txt`)_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 97 | `theorem` `FV142V.window_three_of_raghavan` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 103 | `theorem` `FV142V.limsup_rankin` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 132 | `theorem` `FV142V.weakRatio_4096` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 187 | `theorem` `FV142V.three_noPowerLaw` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 192 | `theorem` `FV142V.three_noPolylog` | _not recorded by the repository_ |
+| `erdos142-opus-computation/lean_drafts/scratch_elab/FV142Variants.lean` | 198 | `theorem` `FV142V.three_noStretchedExp_outside` | _not recorded by the repository_ |
+| `opus-dossier/sources/lean__ComparatorChallenges__ErdosReciprocal.lean` | 38 | `theorem` `OAI.Erdos3.manuscriptReciprocalProgressionTheorem` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 39 | `theorem` `LB.rd_eq_rO` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 98 | `theorem` `LB.LB_E004_maxCard_one` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 99 | `theorem` `LB.LB_E004_extremalNumber_one` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 100 | `theorem` `LB.LB_E004_disagree` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 105 | `theorem` `LB.LB_E005_opposite_regime` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 120 | `theorem` `LB.LB_E008_r3_100` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 121 | `theorem` `LB.LB_E008_r3_150` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 124 | `theorem` `LB.LB_V001_r3_211` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 125 | `theorem` `LB.LB_V002_r3_212` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 127 | `theorem` `LB.LB_V003_szekeres_lower` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 128 | `theorem` `LB.LB_V003_szekeres_122` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 129 | `theorem` `LB.LB_V004_frontier` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 131 | `theorem` `LB.LB_V005_pegg_false` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 135 | `theorem` `LB.LB_D001_fb_subadditive` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 140 | `theorem` `LB.LB_D002_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 144 | `theorem` `LB.LB_D003_roth_escape` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 149 | `theorem` `LB.LB_D004_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 155 | `theorem` `LB.LB_D005_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 161 | `theorem` `LB.LB_D006_upper` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 167 | `theorem` `LB.LB_D007_beta4_22` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 171 | `theorem` `LB.LB_D008_beta4_23_26` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 174 | `theorem` `LB.LB_D011_steps13` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 175 | `theorem` `LB.LB_D011_n5` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 178 | `theorem` `LB.LB_L001_mono` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 179 | `theorem` `LB.LB_L001_succ` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 180 | `theorem` `LB.LB_L001_subadd` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 183 | `theorem` `LB.LB_L002_lemmaG` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 189 | `theorem` `LB.LB_L003_dyadic_criterion` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 201 | `theorem` `LB.LB_L004_weak_ratio` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 205 | `theorem` `LB.LB_L005_threshold` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 218 | `theorem` `LB.LB_L007_rv_equiv` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 221 | `theorem` `LB.LB_L008_digit_product` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 224 | `theorem` `LB.LB_L010_no_power_law` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 227 | `theorem` `LB.LB_L010_no_polylog` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 234 | `theorem` `LB.LB_F001_bridgeA` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 237 | `theorem` `LB.LB_F002_bridgeB` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 239 | `theorem` `LB.LB_F003_maxCard_eq_rO` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 241 | `theorem` `LB.LB_F004_roth_bridge` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 246 | `theorem` `LB.LB_F005_behrend_sharp` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches.lean` | 275 | `theorem` `LB.LB_B001_window_lower` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 23 | `theorem` `LB.LB_F007_paper_implies_lean` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 27 | `theorem` `LB.LB_F007_infinitely_many_j` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 31 | `theorem` `LB.LB_F013_555tery` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 55 | `theorem` `LB.LB_T001_upper_of_unsat` | _not recorded by the repository_ |
+| `research_notes/Erdős 142 Opus research dossier/reconciled/LBSketches2.lean` | 64 | `theorem` `LB.LB_T003_density_of_affine` | _not recorded by the repository_ |
 
 ## Files with no code
 
