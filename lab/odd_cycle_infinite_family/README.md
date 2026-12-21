@@ -1,8 +1,8 @@
-# Infinite-Family Odd-Cycle Shannon-Capacity Beat ($C_{16j+9}$, $j \ge 1$) & Four World Records ($C_{25}, C_{41}, C_{57}, C_{73}$)
+# Infinite-Family Odd-Cycle Shannon-Capacity Beat ($C_{16j+9}$, $j \ge 1$) & Four dated capacity candidates ($C_{25}, C_{41}, C_{57}, C_{73}$)
 
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Date:** December 15, 2026  
-**Status:** Unrefereed research preprint & machine-checked Lean 4.35.0 artifact. Exact $\Theta(C_n)$ for odd $n \ge 7$ remains **OPEN**.
+**Status:** Unrefereed research preprint and machine-checked Lean 4.35.0 artifact. Dated 15 December 2026 capacity candidates. These comparisons are not refereed world records. Exact $\Theta(C_n)$ for odd $n \ge 7$ remains **OPEN**. Erdős #142 remains open.
 
 ---
 

@@ -1,4 +1,4 @@
-# `lab/ag3q_farkas_records` — Universal Asymptotic & Finite World Records for Line-Free Sets in $\mathrm{AG}(3, q)$
+# `lab/ag3q_farkas_records` — Asymptotic and finite upper bounds for line-free sets in $\mathrm{AG}(3, q)$
 
 - **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
 - **Affiliation:** Independent Researcher, Spokane, Washington
@@ -6,7 +6,7 @@
 
 ## Headline Results
 
-### 1. Universal All-$q$ Asymptotic World Record (All Prime Powers $q$, Even and Odd)
+### 1. Universal all-$q$ asymptotic upper bound (all prime powers $q$, even and odd)
 Using a closed-form **cubic-cancelling quadratic-plus-delta** 3D line-plane flag weight (`nuCubic`) paired with the discrete $1$-secant envelope $(i - 4)(i - 5) \ge 0$ and low-secant pencil exclusion (zero parity, zero DP, zero search), we improve the published state-of-the-art upper bound of Elsholtz–Führer–Füredi–Kovács–Pach–Simon–Velich (*Period. Math. Hungar.* 2025, `arXiv:2310.03382v2`, Theorem 1.5; $r_p(\mathbb{F}_p^3) \le p^3 - 2p^2 - (\sqrt{2}-1)p + 2$, $\sqrt{2}-1 \approx 0.41421$) by **`+43.86%`** in the linear coefficient:
 
 $$r_q(\mathrm{AG}(3, q)) \le q^3 - 2q^2 - (\alpha^* - o(1))\,q,$$
@@ -18,7 +18,7 @@ Three explicit all-$q$ theorems are kernel-verified **unconditionally** in Lean 
 - `AG3Q.r_ag3_le_059` (via `no_blocker_059`): for all $q \ge 600$, $|A| \le q^3 - 2q^2 - \lfloor \frac{59}{100} q \rfloor - 1$ ($0.59000\,q$).
 - `AG3Q.r_ag3_le_0595` (via `no_blocker_0595`): for all $q \ge 15000$, $|A| \le q^3 - 2q^2 - \lfloor \frac{119}{200} q \rfloor - 1$ (**$0.59500\,q$**, **`+43.65%`** over Elsholtz et al. 2025).
 
-### 2. Nine Kernel-Verified Finite World Records + Tenth Exact-DP Record ($q = 5, \dots, 25$)
+### 2. Nine kernel-verified finite upper bounds and one exact-DP bound ($q = 5, \dots, 25$)
 Pairing a first-principles proof of the Odd/Even-Plane Parity Lemma (`Affine3DGeom.lean`) with exact integer Farkas certificates (`ParityFarkasCerts.lean`) yields:
 
 | $q$ | Excl. $b$ | New $r_q(\mathrm{AG}(3,q)) \le$ | Elsholtz Thm 1.5 | Gain | Method | Verification |

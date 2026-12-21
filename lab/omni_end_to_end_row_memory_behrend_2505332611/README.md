@@ -6,9 +6,9 @@
 
 ## Summary
 
-`RowMemoryBehrend` is a complete, unconditional, **end-to-end Lean 4.35.0 + Mathlib** formalization — audited across **all 6 operational independent Lean 4.35.0 kernels** — proving new worldwide machine-checked asymptotic lower bounds directly on **verbatim Mathlib definitions** (`rothNumberNat`, `ThreeAPFree`, `Finset.Icc`, `ZMod`) with **zero `sorry`, zero `admit`, zero custom `axiom`, and zero `native_decide`/`bv_decide`**:
+`RowMemoryBehrend` is a complete, unconditional, **end-to-end Lean 4.35.0 + Mathlib** formalization — audited across **all 6 operational independent Lean 4.35.0 kernels** — of a dated 15 December 2026 candidate bound, proved directly on **verbatim Mathlib definitions** (`rothNumberNat`, `ThreeAPFree`, `Finset.Icc`, `ZMod`) with **zero `sorry`, zero `admit`, zero custom `axiom`, and zero `native_decide`/`bv_decide`**. The live [Tao 4c table](https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md) accessed 21 December 2026 UTC lists later starred smaller candidates. Starred table entries are not refereed world records. Erdős #142 remains open.
 
-| Theorem (`RowMemoryBehrend.Main`) | Verbatim Statement | Prior Records Beaten |
+| Theorem (`RowMemoryBehrend.Main`) | Verbatim Statement | Historical comparison |
 |---|---|---|
 | `behrend_row_memory_rothNumberNat` | `∃ N₀, ∀ N ≥ N₀, N * 2 ^ (-2.505332611 * √(log₂ N)) ≤ rothNumberNat N` | Beats `0TH-DISC-018` (`2.505332615*` Python), Gu PR `#840` (`2.505333822*` Python), `0TH-DISC-019` (`2.5053376` Lean), `ZachL111` (`2.5053379476` Python), and `dhrstrijker` (`2.50735` Lean) |
 | `behrend_row_memory_Icc_ThreeAPFree` | `∃ N₀, ∀ N ≥ N₀, ∃ A ⊆ Finset.Icc 1 N, ThreeAPFree (A : Set ℕ) ∧ N * 2 ^ (-2.505332611 * √(log₂ N)) ≤ A.card` | Verbatim `{1,…,N}` `ThreeAPFree` form |
@@ -41,4 +41,4 @@
 
 ## Honest Scope
 
-Erdős Problem #142 remains **OPEN**. This repository establishes the leading unconditional end-to-end Lean 4 + Mathlib + 6-kernel lower bound for $r_3(N)$ (`rothNumberNat`) and $(\mathbb{Z}/m\mathbb{Z})^n$ ($m \ge 3$ odd); our separate companion Python-assisted certificate `0TH-DISC-051` reports a tighter numerical exponent ($C_{4c} < 2.505332603^*$) without yet formalizing the Haar-measure transfer end-to-end in Lean 4.
+Erdős Problem #142 remains **OPEN**. This directory records a dated end-to-end Lean 4 + Mathlib formalization of the exponent $2.505332611$ for $r_3(N)$ (`rothNumberNat`) and $(\mathbb{Z}/m\mathbb{Z})^n$ ($m \ge 3$ odd). The separate companion Python-assisted certificate `0TH-DISC-051` reports $C_{4c} < 2.505332603^*$ without formalizing the Haar-measure transfer end-to-end in Lean 4. Neither figure is a current refereed record.
