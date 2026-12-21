@@ -357,7 +357,8 @@ int main(int argc, char** argv) {
                     }
                     if (unset == 0) {
                         rconflict = true;
-                        break;
+                        // Any remaining hint for this candidate must reach the guard above.
+                        continue;
                     }
                     if (unset == 1)
                         set_lit(unit);

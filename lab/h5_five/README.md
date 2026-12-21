@@ -53,8 +53,15 @@ Independent review and priority assessment remain open. This contribution was pr
 
 The original checker accepted a wrong DIMACS clause count, a reused proof
 identifier, a missing final zero and extra hints after a contradiction.
-The revised checker rejects these cases. These parser failures alone give
-no evidence that any particular historical proof was invalid. The seven
+Version 1.1.0 rejected the four original fixtures. A separate RAT branch
+still ignored trailing hints once a sub-hint produced a conflict.
+Version 1.1.1 rejects extra hints for that candidate and accepts the next
+candidate after a completed branch. The [regression tests](check_lrat_controls.py)
+exercise the first and last candidates and a conflict before propagation.
+
+The [historical table](ag35_lrat_13795.tsv.gz) records 1,767,981,030 RUP
+steps and zero RAT steps across 13,795 rows. The parser defect alone gives
+no evidence of an invalid historical refutation. The seven
 input controls now check the reason for rejection. In particular, changing
 one status or proof digest leaves the other 13,794 records intact.
 

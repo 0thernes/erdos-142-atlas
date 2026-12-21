@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **H5 v1.1.1 · 20 December 2026 · verified.** The [native checker](lab/h5_five/lrat_check.cpp) rejects unused hints after a RAT candidate reaches a contradiction. Six [malformed examples](lab/h5_five/check_lrat_controls.py) passed v1.1.0 and now fail with the expected diagnostic. The 13,795 historical rows record zero RAT steps. The upper bound of 70 remains computer-assisted. [Open proof obligations](https://github.com/0thernes/erdos-142-atlas/issues/15).
+
 - **20 December 2026 · proof scope.** Correct the cap-set and affine-space entries in both registers and [Appendix V](docs/DEC15_WORLD_RECORDS_ADDENDUM.md). The one-dimensional cap-set estimate is non-strict and conditional. The affine-space entries separate finite Lean bounds, a written asymptotic argument and the integer calculation for order 19. See [issue 21](https://github.com/0thernes/erdos-142-atlas/issues/21).
 
 - **Research guide · 20 December 2026.** The [comparison table](README.md#selected-comparisons-and-evidence) now separates dated comparisons from claims of priority. The [C++](lab/v023_frontier_chain/receipts/mbf5_eq_32_strict_audit_receipt.txt) and [Rust](lab/v023_frontier_chain/receipts/rust_all4_verified_receipt.txt) search records document the reported five-term game threshold. The [multi-band guide](lab/multiband_lifts/README.md) identifies size hypotheses. The [finite-field transfer study](https://github.com/0thernes/erdos-142-frontier-dossier/tree/120908fbd023a1f089b8b6d743b8aaafc5640361/lab/finite_transfer) treats conditional inequalities. None of these comparisons establishes priority or settles the asymptotic problem.
