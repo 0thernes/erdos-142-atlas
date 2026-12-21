@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **21 December 2026 · honesty pass.** The [README](README.md) and [cross-registry index](docs/CROSS_REGISTRY_SCHOLARLY_INDEX.md) now record the live Tao 4c table accessed 21 December 2026 UTC, including later starred smaller candidates after the 4c3 entry 2.505332199. The [signed-asymmetric](lab/behrend_4c_signed_asymmetric/README.md) and [v2](lab/behrend_4c_world_record_v2/README.md) Behrend notes keep their certified witness conversions and no longer present those dated candidates as current world records. Starred table entries are not refereed records. Erdős #142 remains open. Source version remains `0.27.0`; the [v0.27.1 tag](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.27.1) packages that source edition.
+
 - **H5 v1.1.1 · 20 December 2026 · verified.** The [native checker](lab/h5_five/lrat_check.cpp) rejects unused hints after a RAT candidate reaches a contradiction. Six [malformed examples](lab/h5_five/check_lrat_controls.py) passed v1.1.0 and now fail with the expected diagnostic. The 13,795 historical rows record zero RAT steps. The upper bound of 70 remains computer-assisted. [Open proof obligations](https://github.com/0thernes/erdos-142-atlas/issues/15).
 
 - **20 December 2026 · proof scope.** Correct the cap-set and affine-space entries in both registers and [Appendix V](docs/DEC15_WORLD_RECORDS_ADDENDUM.md). The one-dimensional cap-set estimate is non-strict and conditional. The affine-space entries separate finite Lean bounds, a written asymptotic argument and the integer calculation for order 19. See [issue 21](https://github.com/0thernes/erdos-142-atlas/issues/21).

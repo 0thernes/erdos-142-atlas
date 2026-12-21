@@ -1,13 +1,15 @@
-# Signed One-Sided Second-Order Memory & Decoupled $\sigma$-Asymmetric Behrend $4c$ Record ($C_{4c} < 2.505332346$, $C_{\mathrm{nat}} < 2.085826$)
+# Signed One-Sided Second-Order Memory & Decoupled $\sigma$-Asymmetric Behrend $4c$ Candidate ($C_{4c} < 2.505332346$, $C_{\mathrm{nat}} < 2.085826$)
 
 **Author:** Alexander Stephen Donahue ([ORCID `0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648))  
 **Affiliation:** Independent Researcher, Spokane, Washington, USA (`0_0@0thernes.art`)  
-**Status:** Research preprint (**not peer reviewed**; AI-assisted under human direction). **Erdős Problem #142 remains open.**  
+**Status:** Research preprint (**not peer reviewed**; AI-assisted under human direction). Dated 15 December 2026 candidate. **Erdős Problem #142 remains open.**  
 **Licenses:** Code & Lean 4 proofs [`Apache-2.0`](LICENSE) · Manuscript & figures [`CC-BY-4.0`](LICENSE-DOCS)
 
 ---
 
-## Headline Verified World Record (Entry `4c`)
+## Dated 15 December 2026 candidate (Entry `4c`)
+
+The live [Tao 4c table](https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md) accessed 21 December 2026 UTC lists later starred smaller candidates. Starred table entries are not refereed world records. The figures below remain the certified conversion of this witness.
 
 $$\lambda = \frac{145{,}129{,}603}{250{,}000{,}000} = 0.580518412 \qquad \bigl(\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}420{,}292\bigr)$$
 
