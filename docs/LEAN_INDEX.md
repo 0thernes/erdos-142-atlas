@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1424 |
+| `.lean` files indexed | 1475 |
 | Lake projects | 43 |
-| Files in no Lake project | 624 |
-| `theorem` + `lemma` declarations | 23430 |
+| Files in no Lake project | 675 |
+| `theorem` + `lemma` declarations | 24648 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
-| Files importing Mathlib | 201 |
+| Files importing Mathlib | 210 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 4 |
 | Files declaring a custom `axiom` | 0 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 624 | 7385 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 675 | 8603 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -934,6 +934,57 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `palomar-package/Challenge.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 0 | 0 | no | lake target (lean_lib Challenge) |
 | `palomar-package/NonVacuity.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `palomar-package/Solution.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 88 | 0 | no | lake target (lean_lib Solution) |
+| `atlas-suite/proof-packets/4c-carry-automaton-2026-12-25/PermutationTraps.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/BehrendLossScale.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/ExactScaleTransfer.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/SeparableShellBarrier.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B17/PairwiseMajorant.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RankRounding.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RealCalibration.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/SourceDomain.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B21/ExponentComposition.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B23/GeneralIntersection.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B23/Intersection.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/M19/Cyclic5Continuation.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/adaptive/AdaptiveBounds.lean` | _(none)_ | _(none)_ | 37 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/adaptive/AdaptiveR4.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/density-band/DensityBand.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/density-band/baseline/FiniteRemainders.lean` | _(none)_ | _(none)_ | 118 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/density-band/baseline/KFreeUpperBounds.lean` | _(none)_ | _(none)_ | 44 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/oai-rate/RateArithmetic.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/rank-filter/MultiBlock.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/rank-filter/ProductCounts.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/rank-filter/RankFilter.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/relative-mixing/RelativeMixing.lean` | _(none)_ | _(none)_ | 22 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/relative-mixing/Wave8Apex/Core.lean` | _(none)_ | _(none)_ | 111 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/reset-barrier/BandTargets.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/reset-barrier/ResetBridge.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/reverse-transfer/KFreeUpperBounds.lean` | _(none)_ | _(none)_ | 44 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/reverse-transfer/ReverseTransfer.lean` | _(none)_ | _(none)_ | 27 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/BalancedWeighted.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/DensityWeights.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/WeightedGVN.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/WeightedR4.lean` | _(none)_ | _(none)_ | 59 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/AdditiveCore.lean` | _(none)_ | _(none)_ | 76 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/BSGAndRuzsaModel.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/BertrandPrimes.lean` | _(none)_ | _(none)_ | 31 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/BohrSets.lean` | _(none)_ | _(none)_ | 59 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/ExactRat.lean` | _(none)_ | _(none)_ | 52 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/FourierHelpers.lean` | _(none)_ | _(none)_ | 21 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/Gowers1998R4Z.lean` | _(none)_ | _(none)_ | 58 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/GowersU3InverseZ.lean` | _(none)_ | _(none)_ | 37 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/HeilbronnAndBertrand.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/RationalDFT.lean` | _(none)_ | _(none)_ | 39 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/RationalFourier.lean` | _(none)_ | _(none)_ | 58 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/BinaryFlags/BinaryFlags.lean` | _(none)_ | _(none)_ | 10 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/ConservativeTransfer/ConservativeTransfer.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/MarginalCoupling/MarginalCoupling.lean` | _(none)_ | _(none)_ | 2 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/SparseDirectionBarrier/SparseDirectionBarrier.lean` | _(none)_ | _(none)_ | 23 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4b/GlobalShiftBarrier/GlobalShiftBarrier.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4b/PaleyProductBarrier/PaleyProductBarrier.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4b/RefinedCrossing/RefinedCrossing.lean` | _(none)_ | _(none)_ | 15 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/shannon/ShannonEnvelope/ShannonEnvelope.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `docs/research/HistoricalFindings.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/AtlasStatements.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/CountDoubling.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project; CI driver reference: grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
@@ -1667,10 +1718,61 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-624 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+675 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
+| `atlas-suite/proof-packets/4c-carry-automaton-2026-12-25/PermutationTraps.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/BehrendLossScale.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/ExactScaleTransfer.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/SeparableShellBarrier.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B17/PairwiseMajorant.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RankRounding.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RealCalibration.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/SourceDomain.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B21/ExponentComposition.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B23/GeneralIntersection.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/B23/Intersection.lean` | 18 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/auxiliary-2026-12-25/M19/Cyclic5Continuation.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/adaptive/AdaptiveBounds.lean` | 37 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/adaptive/AdaptiveR4.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/density-band/DensityBand.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/density-band/baseline/FiniteRemainders.lean` | 118 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/density-band/baseline/KFreeUpperBounds.lean` | 44 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/oai-rate/RateArithmetic.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/rank-filter/MultiBlock.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/rank-filter/ProductCounts.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/rank-filter/RankFilter.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/relative-mixing/RelativeMixing.lean` | 22 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/relative-mixing/Wave8Apex/Core.lean` | 111 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/reset-barrier/BandTargets.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/reset-barrier/ResetBridge.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/reverse-transfer/KFreeUpperBounds.lean` | 44 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/reverse-transfer/ReverseTransfer.lean` | 27 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/BalancedWeighted.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/DensityWeights.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/WeightedGVN.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/WeightedR4.lean` | 59 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/AdditiveCore.lean` | 76 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/BSGAndRuzsaModel.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/BertrandPrimes.lean` | 31 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/BohrSets.lean` | 59 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/ExactRat.lean` | 52 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/FourierHelpers.lean` | 21 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/Gowers1998R4Z.lean` | 58 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/GowersU3InverseZ.lean` | 37 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/HeilbronnAndBertrand.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/RationalDFT.lean` | 39 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/m03-2026-12-25/weighted/baseline/Wave8Crowns/RationalFourier.lean` | 58 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/BinaryFlags/BinaryFlags.lean` | 10 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/ConservativeTransfer/ConservativeTransfer.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/MarginalCoupling/MarginalCoupling.lean` | 2 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4a/SparseDirectionBarrier/SparseDirectionBarrier.lean` | 23 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4b/GlobalShiftBarrier/GlobalShiftBarrier.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4b/PaleyProductBarrier/PaleyProductBarrier.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/4b/RefinedCrossing/RefinedCrossing.lean` | 15 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/triplet-shannon-2026-12-25/shannon/ShannonEnvelope/ShannonEnvelope.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `docs/research/HistoricalFindings.lean` | 4 | 0 | no | grok-dossier/lean-ci/run_all.sh (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/AtlasStatements.lean` | 16 | 0 | no | grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
 | `docs/research/interrupted-audit/CountDoubling.lean` | 6 | 0 | no | grok-dossier/lean-ci/check_statements.py (leanprover/lean4:v4.33.1) |
@@ -2309,6 +2411,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1424 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1475 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).
