@@ -1,0 +1,3 @@
+'FourC.ParitySignature.base5_complete' depends on axioms: [propext, Quot.sound]
+'FourC.ParitySignature.odd_radix_complete' depends on axioms: [propext, Quot.sound]
+'FourC.ParitySignature.no_carry_same_parity' depends on axioms: [propext, Quot.sound]

@@ -66,6 +66,13 @@
       "scope": "9,491-point finite cyclic cap, exact mixed-histogram partial-cell density bound, full-cell obstruction, and sharp abstract additive checksum capacity. No new global coefficient.",
       "members": 36,
       "manifestSha256": "f691102dfbb8b2b5e1d523f229206808ed84eeab404f7aa5573272bd0d0e3d53"
+    },
+    {
+      "slug": "4c-parity-lifts-2026-12-25",
+      "title": "4c: odd-shell rate and growing-lift obstruction",
+      "scope": "All-length fixed-radix cyclic construction from 25,877 odd values with polynomial score loss; all sufficiently large bare lifts have equal-score APs; exact full-parity-fiber carry-free cardinality. No global coefficient improvement.",
+      "members": 26,
+      "manifestSha256": "64f98f4e09b5c441f592425600bac03853ab3d15b38d2ad7dce3139a5e7e8318"
     }
   ]
 }

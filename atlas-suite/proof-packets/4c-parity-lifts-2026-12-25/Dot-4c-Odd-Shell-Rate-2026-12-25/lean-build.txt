@@ -1,0 +1,10 @@
+'odd_base_zero_residual' depends on axioms: [propext, Quot.sound]
+'peel_odd' depends on axioms: [propext, Quot.sound]
+'cyclic_odd_coordinatewise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'midpoint_eq_iff_scalar' depends on axioms: [propext, Quot.sound]
+'midpoint_energy_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'midpoint_equal_score_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cyclic_equal_score_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'coordinatewise_encode_midpoint' depends on axioms: [propext, Quot.sound]
+'cyclic_terminal_carry_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+build_exit=0

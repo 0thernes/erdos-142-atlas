@@ -1,0 +1,19 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{A sharp full-parity-fiber obstruction to carry elimination}
+\author{Alexander S. Donahue (with AI assistance)}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}We characterize full binary parity-fiber unions in odd radix that exclude all nonzero carries in three-term progressions. This is a restricted method obstruction, not a new global asymptotic bound.\end{abstract}
+Let $B\ge5$ be odd and $n\ge1$. For each $s\in\{0,1\}^n$, let $F_s$ be the full set of base-$B$ words with respective digit parities $s_i$. The carry convention for $X+Z=2Y$ is $x_i+z_i-2y_i=Bc_{i+1}-c_i$, with $c_0=c_n=0$ and $c_i\in\{-1,0,1\}$. For equality modulo $B^n$ the terminal $c_n$ may be nonzero.
+\begin{theorem}
+A union of full fibers has only zero carry vectors for every integer three-term progression if and only if it has at most one signature of each total parity. For cyclic progressions modulo $B^n$ this holds if and only if there is at most one signature. Consequently the respective largest cardinalities are $B((B+1)/2)^{n-1}$ and $((B+1)/2)^n$.
+\end{theorem}
+\begin{proof}
+Fix prescribed endpoint signatures $s,t$ and midpoint signature $u$. Set $c_0=0$ and $c_{i+1}=(s_i+t_i+c_i)\bmod 2$. Each compatible local quintuple of parities and input/output states admits digits $x,y,z\in\{0,1,2,3,4\}$ satisfying $x+z-2y=5c_{i+1}-c_i$. The 16 cases are explicitly certified in the companion finite table and Lean theorem. For $B=5+2h$, add $2h c_{i+1}$ to $x$; digit bounds and parities persist, and the residual becomes $Bc_{i+1}-c_i$. Summing weighted residuals gives $X+Z-2Y=B^nc_n$. If $s\ne t$, some carry is nonzero and $X\ne Z$; since $B^n$ is odd all three points are distinct even modulo $B^n$. Equal total endpoint parity implies $c_n=0$. Thus distinct signatures of equal total parity force a proper integer progression with nonzero carry, and any distinct signatures force one in the cyclic setting.
+
+Conversely equal endpoint signatures imply even digit residuals; from zero incoming carry, odd $B$ and $c_{i+1}\in\{-1,0,1\}$ force $c_{i+1}=0$. For integer progressions the endpoints have equal integer parity, hence equal total parity. The stated signature conditions therefore suffice. The greatest even-total-size fiber is all even, and greatest odd-total-size fiber has one odd digit. The two cardinality formulas follow, and both maxima are attained.
+\end{proof}
+The full fibers can contain carry-free progressions. The theorem does not bound arbitrary proper subfibers, nor the 4c coefficient; it excludes exponential improvement from choosing full parity signatures alone.
+\end{document}

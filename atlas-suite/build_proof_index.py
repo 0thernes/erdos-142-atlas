@@ -10,7 +10,8 @@ groups=[
 ('auxiliary-2026-12-25','Auxiliary disproofs and finite extremals','B17, B19, B21, B23, and M19 exact scoped components and replay data; not global asymptotic closure.'),
 ('4c-profile-geometry-2026-12-25','4c: growing-period, cyclic-product and carry geometry','Exact connected-flow counterexamples, Lean arithmetic budgets, fixed-radix cyclic product and block-score cancellation, finite selected fibers, interactive carry chamber, and ATG-labelled carry tensor example (26 Lean reports, rank 6 vs 5 on labelled cut). No new global coefficient.'),
 ('4c-hill112-2026-12-25','4c: Hill112 natural and transformed carry lifts','All-base Lean counterexample in natural coordinates, exact full-fiber deletion bounds of at most 85 tags for B >= 12, weighted position traps, 677 and 4406-point finite cyclic caps, and cross-block score cancellations. 2.033186 is a restricted model floor, not a bound attained.'),
-('4c-value-coupling-2026-12-25','4c: value coupling and checksum capacity','9,491-point finite cyclic cap, exact mixed-histogram partial-cell density bound, full-cell obstruction, and sharp abstract additive checksum capacity. No new global coefficient.')]
+('4c-value-coupling-2026-12-25','4c: value coupling and checksum capacity','9,491-point finite cyclic cap, exact mixed-histogram partial-cell density bound, full-cell obstruction, and sharp abstract additive checksum capacity. No new global coefficient.'),
+('4c-parity-lifts-2026-12-25','4c: odd-shell rate and growing-lift obstruction','All-length fixed-radix cyclic construction from 25,877 odd values with polynomial score loss; all sufficiently large bare lifts have equal-score APs; exact full-parity-fiber carry-free cardinality. No global coefficient improvement.')]
 records=[]
 for slug,title,scope in groups:
  d=P/slug; raw=(d/'SHA256SUMS').read_bytes(); manifest={}

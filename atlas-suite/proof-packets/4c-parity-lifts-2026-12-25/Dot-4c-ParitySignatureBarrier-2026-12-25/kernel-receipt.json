@@ -1,0 +1,9 @@
+{
+  "fresh_exit": 0,
+  "source_sha256": "cb5d83dcb2db58209762a5921f2ccbaa8d3b0684061b0e6efb91d7d92758709b",
+  "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "tex_exit": 0,
+  "compile_exit": 0,
+  "named_axiom_reports": 3,
+  "scope": "local witness, growing odd radix and zero-incoming step only; full extremal theorem analytic"
+}

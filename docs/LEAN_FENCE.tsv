@@ -805,6 +805,8 @@ atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/ExactScaleTransfer.lean	-
 atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/SeparableShellBarrier.lean	-	-	yes	5	0	0	no	no
 atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean	-	-	no	11	0	0	no	no
 atlas-suite/proof-packets/4c-hill112-2026-12-25/formal/Hill112.lean	-	-	no	12	0	0	no	no
+atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-Odd-Shell-Rate-2026-12-25/OddShell.lean	-	-	no	10	0	0	no	no
+atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-ParitySignatureBarrier-2026-12-25/ParitySignature.lean	-	-	no	3	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryATG.lean	-	-	no	22	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean	-	-	no	4	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean	-	-	no	10	0	0	no	no

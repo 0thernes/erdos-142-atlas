@@ -1,0 +1,117 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,url}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title[Parity-guarded cyclic blocks]{A parity-guarded cyclic block construction for the six fixed base-15 shells}
+\author{Private research verification note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We verify an all-length cyclic progression-free selection from the union of
+six specific repaired base-$15$ shell alphabets. Its exponential block rate
+is the full union size. This is a scoped improvement over the pure-shell
+product comparator, not a new asymptotic Behrend constant or a priority
+claim. The underlying odd-base parity guard is elementary.
+\end{abstract}
+
+\begin{theorem}
+Let $M>1$ be odd, and let $A\subseteq\{0,\dots,M-1\}$ be nonempty,
+with all elements congruent to a common $p\pmod2$. Put
+$E(a)=\sum_{i=0}^{n-1}a_iM^i$. For any real-valued strictly convex
+function $f$ on $[0,M-1]$, each fixed score fiber
+$F_s=\{a\in A^n:\sum_i f(a_i)=s\}$ has cyclically progression-free
+image $E(F_s)$ in $\mathbb Z/M^n\mathbb Z$.
+\end{theorem}
+\begin{proof}
+If $E(x)+E(z)\equiv2E(y)\pmod{M^n}$, reduce modulo $M$.
+The residual $d=x_0+z_0-2y_0$ is even, divisible by odd $M$, and
+$|d|<2M$. Thus $d=0$. Subtract the equal lowest-block contributions
+and divide by $M$; iterate to obtain $x_i+z_i=2y_i$ for every $i$.
+In particular the integer equality holds exactly; any terminal
+multiple of $M^n$ is zero. Strict convexity gives
+$f(x_i)+f(z_i)-2f(y_i)\ge0$ with equality only for $x_i=z_i$.
+Equal total scores force equality at each coordinate. The encoding is
+injective by radix uniqueness, so no proper cyclic progression exists.
+\end{proof}
+
+\begin{corollary}
+Write $q(a)=(a^2-1)/8$ for odd $a$ (an integer), and assume all of
+$A$ is odd. Let $s_0\ge\sqrt{\operatorname{Var}_{a\sim U(A)}q(a)}$
+be a positive integer. For each $n\ge1$ there exists a cyclic
+progression-free set of cardinality at least
+\[
+ \frac{3|A|^n}{4(4s_0\lceil\sqrt n\rceil+1)}.
+\]
+It follows that the maximum score-fiber cardinality has exponential
+rate $|A|$. The same density formula holds in any complete fixed
+label histogram if $s_0$ bounds the standard deviation in each shell.
+\end{corollary}
+\begin{proof}
+Under the uniform product distribution the sum of $q$ has variance
+at most $ns_0^2$ (for fixed histograms, condition on the label order;
+the mean and variance do not depend on the order). Chebyshev bounds
+the probability outside the interval of radius $2s_0\lceil\sqrt n\rceil$
+about the mean by $1/4$. At most $4s_0\lceil\sqrt n\rceil+1$
+integer scores lie in that interval. Pigeonhole and the theorem
+give the bound. The upper bound $|A|^n$ is trivial.
+\end{proof}
+
+\section*{Verified finite input}
+For $M=15^6=11\,390\,625$ the six distinct, pairwise disjoint shell
+sets have squared-digit scores
+355, 367, 379, 391, 403, 415 and sizes
+4406, 4350, 4309, 4232, 4244, 4336.
+Each integer block has the parity of its sum of base-$15$ digits,
+which equals that of its squared-digit score. Hence all $25\,877$
+union blocks are odd; direct replay verifies every value and score.
+The exact variance of $q$ on their union is
+\[
+ \frac{14369616941058435011796517826924628}{669619129},
+ \]
+We take $s_0=4\,632\,427\,911\,782$.
+
+The displayed cardinality lower bound exceeds $4406^n$ at $n=19$,
+the first crossing of this particular bound. Its exponential density
+exponent, relative to $M^n$, is
+$\log(25877)/\log(M)\approx0.6253644423$ instead of the
+pure-cell comparator $\log(4406)/\log(M)\approx0.5164061412$.
+This is existence by pigeonhole, not a list of the largest fiber.
+The odd guard with the full odd alphabet is itself much larger,
+giving exponent $\log((M-1)/2)/\log M\approx0.9573403238$.
+
+\section*{Growing natural Hill tags and limitations}
+For odd $B=3m$ with $m$ odd, lift the normalized natural Hill
+$112$ cap tags in $\mathbb F_3^6$ to $[0,B-1]^6$ and retain every
+odd squared-digit score. The exact tag parity imbalance
+$\sum_{t}(-1)^{\sum_i t_i}=32$ yields
+$(112m^6-32)/2$ odd-score blocks: for each tag, the even-minus-odd
+counts factor as the product of the single-coordinate imbalances
+$(-1)^{t_i}$. Thus the parity theorem applies to these base-$B^6$
+blocks at every such $B$. This has asymptotic alphabet fraction
+$56/729$, inferior to the unrestricted odd-block guard's $1/2$.
+The block-square score has range of order $B^{12}$; it is not the
+ordinary six-digit square score of range order $B^2$. Hence no
+competitive growing-base coefficient or sub-$2$ constant follows.
+
+The preceding mixed-histogram gadget argument gives zero retained
+density when the minority count diverges; the present result exhibits
+polynomial-loss selections and therefore rules out any positive
+exponential penalty inferred from those gadget constraints. In
+particular the entire fixed-shell union has an all-length rate proof,
+without depending on the six individual cyclic cap certificates.
+No claim is made about more general varying alphabets lacking the parity
+guard, or about global upper bounds on progression-free sets.
+
+\begin{thebibliography}{9}
+\bibitem{dhj} D. H. J. Polymath,
+A new proof of the density Hales--Jewett theorem,
+\emph{Ann. of Math.} 175 (2012), 1283--1327.
+\bibitem{moser} D. H. J. Polymath,
+Density Hales--Jewett and Moser numbers,
+arXiv:1002.0374.
+\bibitem{edel} Y. Edel, numeric Hill cap generator,
+\url{https://www.yvesedel.de/}, numeric CAPs directory, (112,6,3).
+\end{thebibliography}
+\end{document}
