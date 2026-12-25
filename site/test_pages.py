@@ -89,6 +89,17 @@ class PagesTests(unittest.TestCase):
         self.assertIn("44-site threshold remains undecided", page)
         self.assertIn("B050", page)
 
+    def test_super_atlas_is_in_the_assembled_artifact(self):
+        import build_site
+        from assemble_pages import assemble
+        with TemporaryDirectory() as temp:
+            dst = Path(temp) / "site"
+            main, _, _ = build_site.build()
+            assemble(build_site.ROOT, dst, {"index.html": main, **build_site.companion_pages()})
+            for name in ("Erdos-142-Super-Atlas.html", "check-super-atlas.py"):
+                self.assertEqual((dst / "atlas-suite" / name).read_bytes(),
+                                 (build_site.ROOT / "atlas-suite" / name).read_bytes())
+
     def test_missing_companion_and_anchor_are_rejected(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

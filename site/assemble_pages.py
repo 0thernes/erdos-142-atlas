@@ -98,7 +98,8 @@ def assemble(root: Path, destination: Path, pages: dict) -> None:
     if suite.is_dir():
         target = destination / "atlas-suite"
         target.mkdir()
-        for name in ("index.html", "machinery.html", "obstruction.html", "isr.html", "triple.html", "ledger.json"):
+        for name in ("index.html", "machinery.html", "obstruction.html", "isr.html", "triple.html", "ledger.json",
+                     "Erdos-142-Super-Atlas.html", "check-super-atlas.py"):
             copy2(suite / name, target / name)
         packet_source = suite / "proof-packets"
         packet_index = packet_source / "index.json"
