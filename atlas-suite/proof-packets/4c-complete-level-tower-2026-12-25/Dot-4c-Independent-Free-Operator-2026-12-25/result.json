@@ -1,0 +1,71 @@
+{
+  "exact_lambda": "17/28",
+  "nonmonotone_rational_ceiling": "641/1000",
+  "nonmonotone_radical_ceiling": 0.6403882032022076,
+  "architecture_floor_monotone": 2.399820127938366,
+  "architecture_floor_general": 2.2680059314550722,
+  "profile_trials": [
+    {
+      "N": 8,
+      "monotone": false,
+      "profiles": 400,
+      "pair_checks": 800,
+      "max_output": "219863/720000"
+    },
+    {
+      "N": 16,
+      "monotone": false,
+      "profiles": 400,
+      "pair_checks": 1600,
+      "max_output": "26099/100352"
+    },
+    {
+      "N": 32,
+      "monotone": false,
+      "profiles": 400,
+      "pair_checks": 3200,
+      "max_output": "3897/16384"
+    },
+    {
+      "N": 64,
+      "monotone": false,
+      "profiles": 400,
+      "pair_checks": 6400,
+      "max_output": "249797/1081344"
+    },
+    {
+      "N": 8,
+      "monotone": true,
+      "profiles": 400,
+      "pair_checks": 800,
+      "max_output": "5127/17920"
+    },
+    {
+      "N": 16,
+      "monotone": true,
+      "profiles": 400,
+      "pair_checks": 1600,
+      "max_output": "77359/324352"
+    },
+    {
+      "N": 32,
+      "monotone": true,
+      "profiles": 400,
+      "pair_checks": 3200,
+      "max_output": "1100359/5074944"
+    },
+    {
+      "N": 64,
+      "monotone": true,
+      "profiles": 400,
+      "pair_checks": 6400,
+      "max_output": "1803577/9863168"
+    }
+  ],
+  "scalar_grid_checks": 52381,
+  "drop_pair_output": "3/7",
+  "drop_monotonic_output": "45/112",
+  "claimed_max_out": "289/784",
+  "seed_E_max_volume": "7/24",
+  "seed_E_max_low_slice": "1/2"
+}

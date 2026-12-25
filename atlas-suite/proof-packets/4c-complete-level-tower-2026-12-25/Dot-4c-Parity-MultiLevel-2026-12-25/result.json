@@ -1,0 +1,139 @@
+{
+  "scope": "Exact finite parity score counting and analytic many-level barrier; not a global 4c lower bound",
+  "jacobi_r4_checked_positive_t": 4096,
+  "dyadic_bound_checked": 4096,
+  "parity_profiles": 308,
+  "shell_levels": 24996,
+  "top_K_union_checks": 1809,
+  "small_signed_counts": [
+    {
+      "B": 3,
+      "max_r2": 8,
+      "max_r4": 192,
+      "dyadic_C_B": 640
+    },
+    {
+      "B": 5,
+      "max_r2": 12,
+      "max_r4": 960,
+      "dyadic_C_B": 3584
+    },
+    {
+      "B": 7,
+      "max_r2": 16,
+      "max_r4": 2496,
+      "dyadic_C_B": 10368
+    },
+    {
+      "B": 9,
+      "max_r2": 16,
+      "max_r4": 4608,
+      "dyadic_C_B": 18432
+    },
+    {
+      "B": 11,
+      "max_r2": 16,
+      "max_r4": 8064,
+      "dyadic_C_B": 32000
+    },
+    {
+      "B": 13,
+      "max_r2": 16,
+      "max_r4": 11520,
+      "dyadic_C_B": 50688
+    },
+    {
+      "B": 15,
+      "max_r2": 24,
+      "max_r4": 14976,
+      "dyadic_C_B": 68992
+    }
+  ],
+  "tiny_actual_shells": [
+    {
+      "B": 3,
+      "d": 2,
+      "largest_shell": 2,
+      "number_scores": 3
+    },
+    {
+      "B": 3,
+      "d": 3,
+      "largest_shell": 3,
+      "number_scores": 4
+    },
+    {
+      "B": 3,
+      "d": 4,
+      "largest_shell": 6,
+      "number_scores": 5
+    },
+    {
+      "B": 5,
+      "d": 2,
+      "largest_shell": 2,
+      "number_scores": 6
+    },
+    {
+      "B": 5,
+      "d": 3,
+      "largest_shell": 6,
+      "number_scores": 10
+    },
+    {
+      "B": 5,
+      "d": 4,
+      "largest_shell": 12,
+      "number_scores": 14
+    },
+    {
+      "B": 7,
+      "d": 2,
+      "largest_shell": 2,
+      "number_scores": 10
+    },
+    {
+      "B": 7,
+      "d": 3,
+      "largest_shell": 6,
+      "number_scores": 19
+    },
+    {
+      "B": 7,
+      "d": 4,
+      "largest_shell": 24,
+      "number_scores": 29
+    }
+  ],
+  "tiny_endpoint_checks": 393,
+  "sharpness_diagnostic": [
+    {
+      "k": 4,
+      "binary_coefficient_upper_diagnostic": "3.20738211136531439053079372609410237828193490353446615632509"
+    },
+    {
+      "k": 8,
+      "binary_coefficient_upper_diagnostic": "3.17294201176822962051108491488310461497925656950758355384980"
+    },
+    {
+      "k": 16,
+      "binary_coefficient_upper_diagnostic": "3.04936476466011570840926249457738607033075997289455035235056"
+    },
+    {
+      "k": 32,
+      "binary_coefficient_upper_diagnostic": "2.96100964572808746934892588223951071473730716039502308555333"
+    },
+    {
+      "k": 64,
+      "binary_coefficient_upper_diagnostic": "2.90576692893846873297234062164060135829501562924011783912783"
+    },
+    {
+      "k": 128,
+      "binary_coefficient_upper_diagnostic": "2.87262129857034931787843022105094922208860258165652595724891"
+    },
+    {
+      "k": 256,
+      "binary_coefficient_upper_diagnostic": "2.85328634752227965900809463302464475617670126418825656170232"
+    }
+  ]
+}

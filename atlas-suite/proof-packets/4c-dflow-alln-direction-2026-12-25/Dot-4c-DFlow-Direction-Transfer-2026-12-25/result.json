@@ -1,0 +1,214 @@
+{
+  "nonlocal_control": {
+    "p": 101,
+    "D": 2,
+    "density": "66/101",
+    "short_step_checks": 13332,
+    "large_step_AP": [
+      0,
+      3,
+      6
+    ]
+  },
+  "status": "PASS",
+  "cases": [
+    {
+      "D": 2,
+      "m": 2,
+      "p": 53,
+      "W": 8,
+      "R": 2,
+      "score_bin": 32,
+      "A_size": 15,
+      "direction": [
+        37,
+        44
+      ],
+      "line_base": [
+        0,
+        7
+      ],
+      "occupied": [
+        29,
+        42
+      ],
+      "density": "2/53",
+      "first_bad_step": 53
+    },
+    {
+      "D": 5,
+      "m": 2,
+      "p": 73,
+      "W": 8,
+      "R": 2,
+      "score_bin": 128,
+      "A_size": 17,
+      "direction": [
+        62,
+        21
+      ],
+      "line_base": [
+        0,
+        71
+      ],
+      "occupied": [
+        12,
+        33,
+        70
+      ],
+      "density": "3/73",
+      "first_bad_step": 73
+    },
+    {
+      "D": 10,
+      "m": 2,
+      "p": 97,
+      "W": 8,
+      "R": 2,
+      "score_bin": 128,
+      "A_size": 17,
+      "direction": [
+        62,
+        36
+      ],
+      "line_base": [
+        0,
+        93
+      ],
+      "occupied": [
+        49,
+        52
+      ],
+      "density": "2/97",
+      "first_bad_step": 97
+    },
+    {
+      "D": 20,
+      "m": 2,
+      "p": 127,
+      "W": 8,
+      "R": 2,
+      "score_bin": 128,
+      "A_size": 17,
+      "direction": [
+        44,
+        45
+      ],
+      "line_base": [
+        0,
+        34
+      ],
+      "occupied": [
+        0,
+        110
+      ],
+      "density": "2/127",
+      "first_bad_step": 127
+    },
+    {
+      "D": 50,
+      "m": 2,
+      "p": 193,
+      "W": 8,
+      "R": 2,
+      "score_bin": 729,
+      "A_size": 18,
+      "direction": [
+        67,
+        9
+      ],
+      "line_base": [
+        0,
+        81
+      ],
+      "occupied": [
+        0
+      ],
+      "density": "1/193",
+      "first_bad_step": 193
+    },
+    {
+      "D": 2,
+      "m": 3,
+      "p": 53,
+      "W": 12,
+      "R": 2,
+      "score_bin": 53,
+      "A_size": 342,
+      "direction": [
+        6,
+        18,
+        10
+      ],
+      "line_base": [
+        0,
+        4,
+        26
+      ],
+      "occupied": [
+        0,
+        30
+      ],
+      "density": "2/53",
+      "first_bad_step": 53
+    },
+    {
+      "D": 5,
+      "m": 3,
+      "p": 53,
+      "W": 12,
+      "R": 2,
+      "score_bin": 53,
+      "A_size": 342,
+      "direction": [
+        36,
+        35,
+        13
+      ],
+      "line_base": [
+        0,
+        26,
+        4
+      ],
+      "occupied": [
+        0,
+        21
+      ],
+      "density": "2/53",
+      "first_bad_step": 53
+    },
+    {
+      "D": 10,
+      "m": 3,
+      "p": 73,
+      "W": 12,
+      "R": 2,
+      "score_bin": 101,
+      "A_size": 442,
+      "direction": [
+        68,
+        4,
+        60
+      ],
+      "line_base": [
+        0,
+        53,
+        40
+      ],
+      "occupied": [
+        8,
+        14,
+        29
+      ],
+      "density": "3/73",
+      "first_bad_step": 73
+    }
+  ],
+  "short_step_checks": 173,
+  "exact_first_moment": {
+    "lines": 600,
+    "ordered_APs": 20,
+    "occupancy": "2",
+    "listed_APs": "1/3"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "Dot-4c-Parity-MultiLevel-2026-12-25": {
+    "sourceManifestSha256": "625a2c80b54b0dc8d5a4704adfce67410782fc55fdfe2216c2fc1e38581f8d81",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "c610665737457350726ce1c92ab6f1166148d6282f81b2d4f6c9b52d39e27179",
+        "publicSha256": "c610665737457350726ce1c92ab6f1166148d6282f81b2d4f6c9b52d39e27179"
+      },
+      "note.tex": {
+        "originalSha256": "43b7fb6b37934275849bbc1bae662a4f138e0b7a2cc4c8ae6548202bdcce1a8b",
+        "publicSha256": "43b7fb6b37934275849bbc1bae662a4f138e0b7a2cc4c8ae6548202bdcce1a8b"
+      },
+      "README.md": {
+        "originalSha256": "e8a2df91c9cdb4ccff0f56ccccb473eec3a25e1e741e39fb4248f1c1347b3b5a",
+        "publicSha256": "6b1d412b332c1f9ca56ee73311d21698460f41903594bb923081a4a7e76f7f7d"
+      },
+      "result.json": {
+        "originalSha256": "d7c7903156f4566b4d9a6c5733ae7241ee0d7c1ed3fee19d1624ca7fa485d5bc",
+        "publicSha256": "d7c7903156f4566b4d9a6c5733ae7241ee0d7c1ed3fee19d1624ca7fa485d5bc"
+      },
+      "verify.py": {
+        "originalSha256": "fc9815fbd0f2774ae6f352312a1f5c6db4dd00b7e2387c77290d99d06cdf5af7",
+        "publicSha256": "fc9815fbd0f2774ae6f352312a1f5c6db4dd00b7e2387c77290d99d06cdf5af7"
+      }
+    }
+  },
+  "Dot-4c-Central-CrossLevel-2026-12-25": {
+    "sourceManifestSha256": "3eef4e371c4bd7de3322e28b05a958a44b2b5bc1c00e806162155635af239e9c",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "61e44055f7c0bff041173870ba95ed84d9d1e937ac51a02633896c935d2a27f8",
+        "publicSha256": "61e44055f7c0bff041173870ba95ed84d9d1e937ac51a02633896c935d2a27f8"
+      },
+      "note.tex": {
+        "originalSha256": "2b567259ca6f24fe4a1d468b078d45ad7368dfa3ee86511df1b351dfe9fc5a24",
+        "publicSha256": "2b567259ca6f24fe4a1d468b078d45ad7368dfa3ee86511df1b351dfe9fc5a24"
+      },
+      "README.md": {
+        "originalSha256": "d860bdc10d51756e275f8c91f5500dcb42d443cebe9292bb569e4777609ef3eb",
+        "publicSha256": "3eabbde99be936874ad952bd7deeacc959918df311be9fafecb3d1e9a1ce1f6d"
+      },
+      "result.json": {
+        "originalSha256": "a096da40034817e10739070889c32ca8d1a48d787d2707055943917304412769",
+        "publicSha256": "a096da40034817e10739070889c32ca8d1a48d787d2707055943917304412769"
+      },
+      "verify.py": {
+        "originalSha256": "871ac44512cd90e198d8cb329a5b240d88a24d7a0004adafffed09a9e957de1c",
+        "publicSha256": "871ac44512cd90e198d8cb329a5b240d88a24d7a0004adafffed09a9e957de1c"
+      }
+    }
+  },
+  "Dot-4c-HighTail-CompleteLevels-2026-12-25": {
+    "sourceManifestSha256": "81c8d42d733c608e9c9b7d26fbb8026bc8cebe8dff2b580d9214a42421994815",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "17e4042f1c676765386369422efafc4f470fa76fbb18d4bb7309f2df1f43a7e7",
+        "publicSha256": "17e4042f1c676765386369422efafc4f470fa76fbb18d4bb7309f2df1f43a7e7"
+      },
+      "note.tex": {
+        "originalSha256": "c394a3bd747754be9e673a7a5bcd7bc8e8814b8fef576c020e2fd3ed24053d4b",
+        "publicSha256": "c394a3bd747754be9e673a7a5bcd7bc8e8814b8fef576c020e2fd3ed24053d4b"
+      },
+      "README.md": {
+        "originalSha256": "7269eabcac1bd363096239a46d6f9e4a97986f7ea51a53e7a30ac4de1130fc86",
+        "publicSha256": "e7c0e6ca42ec554a3f2611d221121077af450da52289c52c86397d6a2ccf74aa"
+      },
+      "result.json": {
+        "originalSha256": "b69d604881db030a0347d7823fd85d481f776aefa87e59227af5dd012b619a43",
+        "publicSha256": "b69d604881db030a0347d7823fd85d481f776aefa87e59227af5dd012b619a43"
+      },
+      "verify.py": {
+        "originalSha256": "c33c50cc96c8c78a56cdb1035edcf1ccad15442e21985dd25d60d1a76c60c9f5",
+        "publicSha256": "c33c50cc96c8c78a56cdb1035edcf1ccad15442e21985dd25d60d1a76c60c9f5"
+      }
+    }
+  },
+  "Dot-4c-Independent-Free-Operator-2026-12-25": {
+    "sourceManifestSha256": "3510fa35bb11fa23a7c1e0e34b9a1722a00c51d3e2ad973b5ed1bf7d831ae63d",
+    "files": {
+      "FreeOperator.lean": {
+        "originalSha256": "078c1545799e3868b2f32067ac541ed6c7a0c2a97223219ccbcff76dfe93a0ba",
+        "publicSha256": "d48cb2bdfeaa071d224fa474bd5c9315fbdbb1c2714be6e3a5daf7a57ab12e76"
+      },
+      "README.md": {
+        "originalSha256": "40227f6b6b1a779072daa3d5f815d3e3f156c8907bb270f01c90328ecb6946bd",
+        "publicSha256": "892f2aa2575486616a55adbd9c4ce58b79feb20d37928d754d6b6872ca6e114d"
+      },
+      "lean-build.txt": {
+        "originalSha256": "e2b964953023ea4654153c1fbff02104448221226bb2d0f2022d2626dd9ff74f",
+        "publicSha256": "e91d0d5351605203e7f7de8ad2016ac2e0f0f16333c949efc9d2cc40fe2810f2"
+      },
+      "lean-fresh.txt": {
+        "originalSha256": "996e2504a789d8f025121cca1963d6d11a4c558838e3da67569f7bca3f4db7f3",
+        "publicSha256": "d674cac741c436e9ea676a4bddf8815e50c4b51c0ca27dc2567ff1af524bf1b7"
+      },
+      "paper.pdf": {
+        "originalSha256": "c9736e1551a922b7e08c264e8cdf4c3fac96618625e6cca8f13d3386366e72ae",
+        "publicSha256": "c9736e1551a922b7e08c264e8cdf4c3fac96618625e6cca8f13d3386366e72ae"
+      },
+      "paper.tex": {
+        "originalSha256": "67d644791d7fe2c5ba8aa56d229c1d08d39c732e7d93f1f9915addd368918253",
+        "publicSha256": "9e68e55f95cdd7cd2a850ca259f6de8151abec986a6eb56331586981b0ab1cb2"
+      },
+      "replay.txt": {
+        "originalSha256": "f069a942abe9cb490d217ce1e5b30f4c54dd3fb15f81ba73af7c113e9d995984",
+        "publicSha256": "52f650d5884109e32bf93f6b364ab95e1a8663a97a682b92b0fb4a1d74e323bd"
+      },
+      "result.json": {
+        "originalSha256": "42ec8e1d23ad37358b1a31d792e09a7b9bbd2bbb92848bccfa21a8051f49de51",
+        "publicSha256": "1f77f8cc890c7b7419052ae920eb0248432ba7eeea5519c202d869832f204f30"
+      },
+      "tex-build.txt": {
+        "originalSha256": "a3ce53fad24e6098880df4f296f7a97f765b2de8243b708924b2b643623ab349",
+        "publicSha256": "6a46fa293f585db1b566738e242669614bc6a8added82976201c5166ffd53275"
+      },
+      "verify.py": {
+        "originalSha256": "85cbb381ffe4c05e687b4e0dad83ec4c023481d5e9b0479d9774e766326fe0c9",
+        "publicSha256": "6da039758d9bed80298e18600f9453c170ec91728229fdcf95a5b2c52091ea69"
+      }
+    }
+  }
+}

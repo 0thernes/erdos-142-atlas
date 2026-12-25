@@ -1,0 +1,225 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,url}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title[Independent free-row operator ceilings]{Paired-cut density ceilings for independently substituted free rows}
+\author{Private research verification note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A volume obstruction is derived for a relaxed Elsholtz--Roth
+block operator with independent, even row-dependent, free sets,
+nonlinear cuts and windows. It does not assume a free set is the
+floor two dimensions lower. Shared cut constraints improve the
+envelope ceiling to $(1+\sqrt{17})/8$, and monotone high profiles
+improve it further to the exact rational $17/28$. This does not
+bound arbitrary reducible sets, Gu--Lewis signed-memory operators
+or Erd\H{o}s problem 142 in general.
+\end{abstract}
+
+\section{Relaxed geometry}
+Let $b(t)\ge0$ be a measurable integrable input slice profile
+supported in $[0,3/4)$, of dimension $d-1$. Write
+\[
+ a=\int_0^{3/4}b(t)\,dt,\qquad
+ l=\int_0^{1/4}b(t)\,dt,\qquad h=a-l.
+\]
+Let $\mu>0$ bound the essential supremum of the low profile
+and the measure of every free row used by the next operator.
+The output has nonnegative slice profile supported in $[0,3/4)$:
+\begin{itemize}
+\item At high levels $v\in[1/4,3/4)$ its profile is bounded
+by $H(v)=\int_{\max(0,C(v))}^{3/4} b(t)\,dt$, understood as
+zero if the lower limit exceeds $3/4$.
+\item At low levels $w\in[0,1/4)$ its profile is bounded by
+$L(w)=2\int_{I_w}r_w(\tau)\,d\tau$ where
+$I_w\subseteq[0,U(w)]$, $0\le U(w)\le1/2$, is an interval
+of length at most $1/4$ ending at $U(w)$. It suffices that
+$I_w\subseteq[\max(0,U(w)-1/4),U(w)]$.
+For $\tau<1/4$, $r_w(\tau)\le b(\tau)$; otherwise
+$r_w(\tau)\le\mu$. All quantities are nonnegative.
+\item The paired cut satisfies $C(w+1/2)\ge U(w)$.
+\end{itemize}
+This includes the volume recursion of Elsholtz--Roth
+\cite[Remark 3.6 and Proposition 4.10]{er}. Their full wrapped
+triple condition implies the paired condition by taking the
+two high levels equal to $w+1/2$. We impose only the weaker
+paired condition, allowing curved and nonmonotone cuts, and
+independent free rows at each level. We do not assert that
+every allowed output has valid progression geometry.
+All upper bounds below hold even for this relaxation.
+For the monotone theorem we assume the input $b$ is
+nonincreasing on the high interval $[1/4,3/4)$.
+
+\section{Paired slice estimate}
+\begin{theorem}
+For any output of the relaxed operator, with volume $a'$,
+\[
+                   a'\le \frac{a}{4}+\frac{h}{4}+\frac{\mu}{8}.
+\]
+Its low slice supremum is at most $\mu/2$ and its high mass
+at most $a/2$.
+\end{theorem}
+\begin{proof}
+For each low $w$, pair its slice with the high slice at
+$w+1/2$. Write $U=U(w)$ and use $C(w+1/2)\ge U$.
+If $U\le1/4$, the high and low bounds sum to at most
+$a+\int_0^U b\le a+l\le a+\mu/2-l$ since $l\le\mu/4$.
+If $U=1/4+q$, with $0\le q\le1/4$, then the high profile
+loses at least $l$ and the low slice uses at most a low
+tail of length $1/4-q$ and a free part of length $q$.
+Consequently
+\[
+ H(w+1/2)+L(w)
+ \le a-l+2\mu(1/4-q)+2\mu q=a-l+\mu/2.
+\]
+(The low interval may be shorter.) The unpaired high quarter
+$[1/4,1/2)$ is bounded by $a$. Integrate these estimates to obtain
+$a'\le a/2+\mu/8-l/4$. The other two bounds follow directly from
+the low window length and the high levels' total length.
+\end{proof}
+
+\begin{theorem}
+Suppose additionally that the high input profile is nonincreasing
+and $a\le\mu$. Let $\alpha=a/\mu$, $z=l/\mu$.
+Then
+\[
+ \frac{a'}{\mu}
+ \le \frac{3\alpha}{8}+\frac18-\frac z8
+             +\frac{\alpha z}{2}-\frac{z^2}{2}
+ \le \frac{\alpha^2}{8}+\frac{5\alpha}{16}+\frac{17}{128}.
+\]
+\end{theorem}
+\begin{proof}
+For $0\le q\le1/4$, monotonicity implies
+$\int_{1/4}^{1/4+q} b\ge2qh$, because this initial interval
+has average at least the average on the whole high interval
+of length $1/2$. Also
+$\int_0^q b\ge\max(0,l-\mu(1/4-q))$.
+In the case $U=1/4+q$, the paired bound therefore sharpens to
+\begin{align*}
+ H(w+1/2)+L(w)
+ &\le a+l+2q(\mu-h)\\
+ &\quad -2\max(0,l-\mu(1/4-q)).
+\end{align*}
+Here $0\le h\le a\le\mu$. The expression is increasing until
+$q_*=1/4-l/\mu$ and nonincreasing thereafter (the two slopes
+are $2(\mu-h)$ and $-2h$). Its maximum is
+$a+l+2(\mu-h)(1/4-l/\mu)$. This also bounds the case $U\le1/4$.
+Integrating paired and unpaired quarters yields
+\[
+ a'\le \tfrac12a+\tfrac14 l+
+       \tfrac12(\mu-h)(\tfrac14-l/\mu).
+\]
+Normalize and expand. Completing the square in $z$ proves
+the second inequality, with exact difference
+$\tfrac12(z-\alpha/2+1/8)^2$.
+\end{proof}
+
+\section{Independent-DAG closure and transfer budget}
+\begin{corollary}
+Set $\lambda_0=(1+\sqrt{17})/8$.
+Suppose a family of seed objects in dimension $d$ has volume
+at most $\lambda_0^d$, low slice supremum at most
+$\lambda_0^{d-1}$ and high mass at most
+$\lambda_0^{d-1}/2$ whenever used as an input block.
+Seed objects used only as free sets need only satisfy the
+volume bound. Generate larger objects by the relaxed operator,
+using arbitrary independently chosen previously generated
+free rows of dimension $d-1$, or by Cartesian products (a
+product used as a block takes its level coordinate from a
+block factor). All generated objects satisfy the same envelope.
+\end{corollary}
+\begin{proof}
+Products multiply volumes and scale the distinguished block's
+profile by the other factors' volumes. For an operator step,
+choose the upper envelope $\mu=\lambda_0^{d-1}$, regardless
+of the actual row supremum. The first theorem gives
+\[
+ a'\le\lambda_0^{d-1}(\lambda_0/4+1/4)
+       =\lambda_0^{d+1},
+\]
+because $\lambda_0^2=\lambda_0/4+1/4$.
+Low slice and high mass bounds propagate since $\lambda_0>1/2$.
+No free row is required to coincide with the ancestor floor.
+\end{proof}
+
+\begin{corollary}
+Set $\lambda_1=17/28$. For seed blocks with nonincreasing
+high profile, volume at most $\lambda_1^d$ and low slice
+supremum at most $\lambda_1^{d-1}$, and seed free sets obeying
+the volume bound, the analogous closure has volume at most
+$\lambda_1^d$ if generated block profiles remain high-monotone.
+In particular this holds for exact high-cut profiles with
+nondecreasing $C$ and products with the block level retained.
+\end{corollary}
+\begin{proof}
+Use $\mu=\lambda_1^{d-1}$ and $\alpha\le\lambda_1$.
+The polynomial upper bound is increasing for $\alpha\ge0$,
+and its value at $17/28$ is exactly $(17/28)^2$.
+The low slice bound propagates since $1/2\le\lambda_1$,
+and the high cut profile is nonincreasing when $C$ is.
+Products preserve the envelope and high monotonicity as above.
+\end{proof}
+
+For example the original one-dimensional half interval and all
+two-dimensional $E(\gamma)$ seed blocks satisfy both envelopes:
+the latter have volume at most $7/24$, low slice bound $1/2$,
+and nonincreasing high profiles \cite[Proposition 4.10]{er}.
+The nonmonotone high mass is at most $1/4$, since every high
+slice is at most $1/2$. Enlarged free-only seeds obeying the
+volume bound are permitted, as are products of such seeds.
+A new external seed with larger normalized volume would need
+a new envelope; no universal bound on arbitrary independent
+free sets is claimed.
+
+Under the volume-potential transfer of \cite[Proposition 6.2]{er},
+a volume $v$ in dimension $d$ gives the construction coefficient
+$C=2\sqrt{(2/d)\log_2(1/v)}$.
+The two envelopes therefore impose architecture-specific floors
+\[
+ C\ge 2\sqrt{2\log_2(1/\lambda_0)},\qquad
+ C\ge 2\sqrt{2\log_2(28/17)},
+\]
+respectively. Both exceed 2, since both rates are below $1/\sqrt2$.
+The latter floor is approximately $2.399820128$.
+This is not a lower bound on the true 4c constant, nor a proof
+that all generated sets carry the required potential.
+Elsholtz--Roth's Proposition 7.7 bounds their floor-two-lower
+tower at $(1+\sqrt3)/4$; our proof uses the paired cut and
+profile information to treat the stated larger closure.
+Gu--Lewis row-memory towers use state-dependent child profiles
+and reflection-doubling of tails, not this inherited-slice
+operator. Their actual recorded rate near $0.58051845$ is
+not contradicted or subsumed. A construction surpassing these
+ceilings must escape at least one of the stated structural
+envelope conditions; sub-1 remains far outside this method.
+
+\section{Exact controls}
+The checker runs 3200 rational step-profile stress tests over
+four grid sizes, 24000 paired-slice checks and 52381 scalar
+integer grid checks. Dropping the paired cut permits, with
+$a=17/28$ and $\mu=1$, all high slices full and all low slices
+free, yielding $a'=a/2+1/8>(17/28)^2$. Dropping high monotonicity
+while keeping the paired cut yields a second exact control:
+take low profile 1 on the terminal interval of length $3/28$
+and zero otherwise, high profile 2 on $[1/2,3/4)$ and zero
+elsewhere, and free rows of measure 1. Use $U=11/28$ with
+the maximal window and high cut $C=U$ on the paired quarter;
+the other high quarter uses all of $b$. Its output volume is
+$45/112>(17/28)^2$. These are relaxation-profile examples,
+not claimed progression-free geometries. The Lean certificate
+checks scalar square-gap identities, the rational $17/28$
+ceiling, and paired before/after maximum inequalities.
+Measurable integral reasoning and product closure are proved in
+this paper, not fully Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{er} C. Elsholtz and A. Roth,
+A tower of reducible sets and new lower bounds for three-term
+progression-free sets in $\mathbb F_p^n$ and in the integers,
+arXiv:2611.40206v1, 30 November 2026.
+\end{thebibliography}
+\end{document}

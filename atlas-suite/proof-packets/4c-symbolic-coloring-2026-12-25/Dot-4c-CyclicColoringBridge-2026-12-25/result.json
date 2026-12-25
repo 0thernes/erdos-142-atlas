@@ -1,0 +1,576 @@
+{
+  "rows": [
+    {
+      "n": 1,
+      "interval": 1,
+      "cyclic": 1,
+      "witness": [
+        0
+      ],
+      "greedy_colors": 1,
+      "cover": [
+        [
+          0
+        ]
+      ],
+      "harmonic_bound": "1",
+      "cyclic_edges": 0
+    },
+    {
+      "n": 2,
+      "interval": 2,
+      "cyclic": 2,
+      "witness": [
+        0,
+        1
+      ],
+      "greedy_colors": 1,
+      "cover": [
+        [
+          0,
+          1
+        ]
+      ],
+      "harmonic_bound": "3/2",
+      "cyclic_edges": 0
+    },
+    {
+      "n": 3,
+      "interval": 2,
+      "cyclic": 2,
+      "witness": [
+        0,
+        1
+      ],
+      "greedy_colors": 2,
+      "cover": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "harmonic_bound": "9/4",
+      "cyclic_edges": 1
+    },
+    {
+      "n": 4,
+      "interval": 3,
+      "cyclic": 2,
+      "witness": [
+        0,
+        1
+      ],
+      "greedy_colors": 2,
+      "cover": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "harmonic_bound": "3",
+      "cyclic_edges": 4
+    },
+    {
+      "n": 5,
+      "interval": 4,
+      "cyclic": 2,
+      "witness": [
+        0,
+        1
+      ],
+      "greedy_colors": 3,
+      "cover": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "harmonic_bound": "15/4",
+      "cyclic_edges": 10
+    },
+    {
+      "n": 6,
+      "interval": 4,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 2,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "harmonic_bound": "25/8",
+      "cyclic_edges": 8
+    },
+    {
+      "n": 7,
+      "interval": 4,
+      "cyclic": 3,
+      "witness": [
+        0,
+        1,
+        3
+      ],
+      "greedy_colors": 3,
+      "cover": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "harmonic_bound": "77/18",
+      "cyclic_edges": 21
+    },
+    {
+      "n": 8,
+      "interval": 4,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 3,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "harmonic_bound": "25/6",
+      "cyclic_edges": 24
+    },
+    {
+      "n": 9,
+      "interval": 5,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 3,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "harmonic_bound": "75/16",
+      "cyclic_edges": 30
+    },
+    {
+      "n": 10,
+      "interval": 5,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 4,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          8,
+          9
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "harmonic_bound": "125/24",
+      "cyclic_edges": 40
+    },
+    {
+      "n": 11,
+      "interval": 6,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 4,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          8,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          2
+        ]
+      ],
+      "harmonic_bound": "275/48",
+      "cyclic_edges": 55
+    },
+    {
+      "n": 12,
+      "interval": 6,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 4,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          8,
+          9
+        ],
+        [
+          7,
+          10,
+          11
+        ],
+        [
+          2
+        ]
+      ],
+      "harmonic_bound": "25/4",
+      "cyclic_edges": 52
+    },
+    {
+      "n": 13,
+      "interval": 7,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 4,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          8,
+          9
+        ],
+        [
+          7,
+          10,
+          11
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "harmonic_bound": "325/48",
+      "cyclic_edges": 78
+    },
+    {
+      "n": 14,
+      "interval": 8,
+      "cyclic": 6,
+      "witness": [
+        0,
+        1,
+        3,
+        7,
+        8,
+        10
+      ],
+      "greedy_colors": 3,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          7,
+          8,
+          10
+        ],
+        [
+          2,
+          4,
+          9,
+          11
+        ],
+        [
+          5,
+          6,
+          12,
+          13
+        ]
+      ],
+      "harmonic_bound": "343/60",
+      "cyclic_edges": 84
+    },
+    {
+      "n": 15,
+      "interval": 8,
+      "cyclic": 4,
+      "witness": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "greedy_colors": 6,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          13,
+          14
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          12
+        ]
+      ],
+      "harmonic_bound": "125/16",
+      "cyclic_edges": 95
+    },
+    {
+      "n": 16,
+      "interval": 8,
+      "cyclic": 6,
+      "witness": [
+        0,
+        1,
+        3,
+        4,
+        9,
+        11
+      ],
+      "greedy_colors": 4,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4,
+          9,
+          11
+        ],
+        [
+          5,
+          7,
+          8,
+          13,
+          15
+        ],
+        [
+          2,
+          10,
+          12
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "harmonic_bound": "98/15",
+      "cyclic_edges": 112
+    },
+    {
+      "n": 17,
+      "interval": 8,
+      "cyclic": 5,
+      "witness": [
+        0,
+        1,
+        3,
+        7,
+        8
+      ],
+      "greedy_colors": 5,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          7,
+          8
+        ],
+        [
+          2,
+          5,
+          9,
+          10
+        ],
+        [
+          4,
+          13,
+          14,
+          16
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "harmonic_bound": "2329/300",
+      "cyclic_edges": 136
+    },
+    {
+      "n": 18,
+      "interval": 8,
+      "cyclic": 8,
+      "witness": [
+        0,
+        1,
+        3,
+        4,
+        9,
+        10,
+        12,
+        13
+      ],
+      "greedy_colors": 3,
+      "cover": [
+        [
+          0,
+          1,
+          3,
+          4,
+          9,
+          10,
+          12,
+          13
+        ],
+        [
+          2,
+          5,
+          6,
+          11,
+          14,
+          15
+        ],
+        [
+          7,
+          8,
+          16,
+          17
+        ]
+      ],
+      "harmonic_bound": "6849/1120",
+      "cyclic_edges": 132
+    }
+  ],
+  "maxima_scope": "exhaustive combinations for n<=18",
+  "proof_scope": "finite checks; analytic all-N equivalence"
+}

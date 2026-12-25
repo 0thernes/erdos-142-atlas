@@ -1,0 +1,30 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{A cyclic hypergraph-coloring reformulation of the Behrend coefficient}
+\author{Alexander S. Donahue (with AI assistance)}
+\date{25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}An exact equivalence with integral and fractional coloring of cyclic arithmetic-progression hypergraphs is derived. No improved bound on the coefficient is asserted.\end{abstract}
+Let $a(M)$ be the independence number of the hypergraph $G_M$ on $\mathbb Z/M\mathbb Z$ whose edges are unordered sets of three distinct terms of an arithmetic progression. Let $\chi(M),\chi_f(M)$ denote its chromatic and fractional chromatic numbers, and $H_j=\sum_{i=1}^j i^{-1}$.
+\begin{theorem}
+For every $M\ge1$,
+\begin{align*}
+r_3(\lfloor(M+1)/2\rfloor)&\le a(M)\le r_3(M),\\
+\chi_f(M)&=M/a(M),\\
+\lceil M/a(M)\rceil &\le\chi(M)\le\lfloor (M/a(M))H_{a(M)}\rfloor.
+\end{align*}
+Consequently the coefficient in Tao's problem 4c satisfies
+\[
+C_{4c}=\limsup_{M\to\infty}\frac{\log_2\chi(M)}{\sqrt{\log_2 M}}
+       =\limsup_{M\to\infty}\frac{\log_2\chi_f(M)}{\sqrt{\log_2 M}}.
+\]
+\end{theorem}
+\begin{proof}
+The half-interval embedding has every progression residual of absolute value less than $M$; the opposite comparison holds because every integer progression in the full interval is cyclic. In a fractional coloring, summing all vertex constraints bounds the total weight below by $M/a(M)$. The translates of any largest independent set $A$, each weighted $1/|A|$, attain this bound: each vertex lies in exactly $|A|$ translates, counting duplicate translates with multiplicity.
+
+For integral coloring, greedily cover the remaining vertices by the translate with maximum uncovered cardinality and assign each vertex its first color. Charge each covered vertex the reciprocal of the number covered in that step. In a fixed translate $A+t$, order vertices by when they are covered. At the time of its $j$th vertex, the chosen translate covers at least $|A|-j+1$ previously uncolored points. Its charge is at most the reciprocal of that number. Thus every translate receives total charge at most $H_{|A|}$. Summing charges over the $M$ translates counts each charge $|A|$ times, proving the upper bound. The lower bound follows from maximum independent-set size. This is the harmonic greedy-cover argument of Chv\'atal (1979), specialized here.
+
+The interval and cyclic sizes differ in scale by at most a factor two. The two finite comparisons hence give the same normalized $\limsup$ of logarithmic density loss. The logarithm of the harmonic overhead is $O(\log\log M)=o(\sqrt{\log M})$, so integral and fractional coloring have the same coefficient.\end{proof}
+An all-scale coloring with $2^{o(\sqrt{\log_2 M})}$ colors would establish $C_{4c}=0$. The equivalence does not provide such a coloring, nor a new numerical upper or lower bound. For the classical cover inequality see V. Chv\'atal, \emph{Mathematics of Operations Research} 4 (1979), 233--235, DOI 10.1287/moor.4.3.233.
+\paragraph{Other lengths.} The same finite sandwich holds for every fixed $k\ge3$ after replacing three-term edges by proper cyclic $k$-term edges and $a(M)$ by the corresponding independence number. In the half interval each consecutive second difference has absolute value below $M$, so a modular progression becomes an integer progression. The cover argument is independent of hyperedge cardinality. This is a reusable reformulation, not a new bound for $r_4$.\end{document}

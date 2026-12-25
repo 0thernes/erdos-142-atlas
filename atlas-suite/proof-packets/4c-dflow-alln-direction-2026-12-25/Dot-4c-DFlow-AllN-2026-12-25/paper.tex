@@ -1,0 +1,260 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,url}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title[All-length D-flow equivalence]{All-length bounded-difference normalization and the Behrend constant}
+\author{Private proof-engineering note}
+\date{25 December 2026}
+\begin{document}
+\begin{abstract}
+Starting from the pointwise part of the 29 November
+\texttt{SCALE\_COMPARISON} note, we derive an explicit all-length
+normalized comparison, equating both limsup and liminf ratios
+with those of the bounded-difference extremal density.
+A dense-cutoff criterion and explicit all-length loss follow
+from monotonicity. The main chain, including limit existence
+and equality of extended limsup/liminf, is formalized in Lean.
+No improvement in the numerical constant or priority claim is made.
+\end{abstract}
+\maketitle
+
+\section{Definitions and historical orientation}
+For a fixed $k\ge2$, let $r_k(N)$ be the greatest size of a subset
+of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic
+progression, and $f_{k,D}(n)$ the greatest size when common
+differences $1,\ldots,D$ alone are forbidden. Put
+\[
+ \delta_k(N)=r_k(N)/N,\qquad
+ \beta_k(D)=\lim_{n\to\infty} f_{k,D}(n)/n.
+\]
+The latter is the fixed-difference limiting slope of
+Raff and Zeilberger \cite{rz}. It exists by subadditivity
+and Fekete's lemma: splitting an interval into two bounds the
+total by the sum of the respective extrema. It is nonincreasing
+in $D$. The Lean formalization defines the optimum via all
+finite binary words and obtains this limit from the finite
+maximum, not an assumed numerical oracle or external
+finite-state certificate. Translating a word's occupied
+zero-based positions by one identifies its count and avoidance
+condition with the interval definition.
+
+The 29 November 2026 private note \cite{scale} already gives
+the tiling and padding inequalities and a logarithmic
+density-one comparison. We only use its pointwise inequalities
+to establish the stronger all-length consequence for
+\emph{normalized logarithmic loss}, which does not assert
+pointwise density equivalence.
+
+\section{Exact pointwise comparison}
+\begin{theorem}
+For $N\ge1$ and $D_N=\lfloor(N-1)/(k-1)\rfloor$,
+\[
+ \beta_k(D_N)\le\delta_k(N)
+ \le(1+D_N/N)\beta_k(D_N).
+\]
+More generally, for every integer $D\ge0$ and $N\ge1$,
+$\beta_k(D)\ge r_k(N)/(N+D)$.
+\end{theorem}
+\begin{proof}
+At length $N$ all positive common differences of $k$-term
+progressions are at most $D_N$, so
+$f_{k,D_N}(N)=r_k(N)$. Subadditivity gives
+$\beta_k(D_N)\le f_{k,D_N}(N)/N$.
+For the opposite direction, repeat an extremizer at length
+$N$, inserting $D$ zeros after each occupied block. Any
+progression with step at most $D$ cannot cross between
+occupied blocks: the gap between such occupied positions is
+at least $D+1$. Hence $m$ repetitions give
+$f_{k,D}(m(N+D))\ge m r_k(N)$. Take the limit along multiples
+of $N+D$, obtaining the general padding inequality. Set
+$D=D_N$. If $D=0$, no positive step is forbidden and the
+same argument holds (the main asymptotic concerns $D\ge2$).
+\end{proof}
+A singleton in each period of length $D+1$ gives
+$\beta_k(D)\ge1/(D+1)>0$, including $D=0$.
+Consequently neither exact loss uses a zero-density logarithm.
+
+\section{The all-length D-flow equivalence}
+Write $\ell(D)=\log_2(1/\beta_k(D))$, and
+$g(N)=\log_2(1/\delta_k(N))$. For $D=D_N\ge2$ put
+$a=\sqrt{\log_2 D}$, $b=\sqrt{\log_2 N}$.
+The pointwise comparison gives
+\[
+ 0\le \ell(D)-g(N)\le p=\log_2(1+D/N).
+\]
+Also $0\le g(N)\le\ell(D)\le\log_2(D+1)\le2a^2$
+and $0<a\le b$. The following quantitative conclusion
+uses no slow-variation or density-one premise.
+
+\begin{theorem}
+For all lengths with $D=D_N\ge2$,
+\[
+ 0\le\frac{\ell(D)}{\sqrt{\log_2 D}}-
+        \frac{g(N)}{\sqrt{\log_2 N}}
+ \le\frac{\log_2((N+D)/D)}{\sqrt{\log_2 D}}
+ \le\frac{\log_2((3k-1)/2)}{\sqrt{\log_2 D}}.
+\]
+Consequently both limsup and liminf of the normalized
+losses coincide, including as extended nonnegative-real limits.
+In particular the Tao 4c constant, by its definition \cite{tao}, is
+\[
+ C_{4c}=\limsup_{D\to\infty}
+       \frac{\log_2(1/\beta_3(D))}{\sqrt{\log_2 D}}.
+\]
+The $k=3$ normalized error is at most $2/\sqrt{\log_2 D}$.
+\end{theorem}
+\begin{proof}
+The difference is nonnegative. Multiply it by $a$:
+\[
+ a(\ell/a-g/b)=\ell-g+g(b-a)/b.
+\]
+Since $g\le2a^2$ and $2a^2\le b(a+b)$ for $b\ge a$,
+the expression is at most $p+(b^2-a^2)$.
+Combining the base-two logarithms yields
+$p+b^2-a^2=\log_2((N+D)/D)$.
+The floor definition implies $N\le(k-1)(D+1)$ and
+$D+1\le3D/2$ for $D\ge2$, giving the stated bound.
+It tends to zero uniformly over $N$ as $N\to\infty$.
+The cutoff map visits every nonnegative $D$, with
+right inverse $N=(k-1)D+1$ tending to infinity.
+Thus taking limsup or liminf of the cutoff sequence
+does not change it. Equal asymptotic normalized losses
+therefore imply the claimed extended-limit identities.
+\end{proof}
+
+This is a characterization, not a new numerical bound on 4c.
+Specifically, a proof that
+$\ell_3(D)=o(\sqrt{\log_2 D})$ for all sufficiently large $D$
+is equivalent to $C_{4c}=0$; proving $C_{4c}<2$ or $<1$
+requires the corresponding all-cutoff limsup estimate.
+A lower bound for normalized loss at infinitely many cutoffs
+gives a limsup lower bound, not necessarily a liminf lower bound.
+
+\section{Dense cutoff acceleration and explicit loss}
+Let $D_1<D_2<\cdots\to\infty$, with $D_1\ge2$,
+and put $\rho_j=\log_2 D_{j+1}/\log_2 D_j$.
+For $D_j\le D\le D_{j+1}$, monotonicity of $\ell$
+and the two endpoint denominators yield
+\[
+ \frac{G(D_j)}{\sqrt{\rho_j}}\le G(D)
+       \le\sqrt{\rho_j}G(D_{j+1}),\qquad
+ G(D)=\frac{\ell(D)}{\sqrt{\log_2 D}}.
+\]
+Thus $\rho_j\to1$ suffices to transfer both subsequence
+limsup and liminf to every cutoff. The same holds for
+$r_k(N)$ by the previous theorem. For example any bounded
+ratio $D_{j+1}/D_j$ suffices, but is not necessary.
+
+Suppose exact cutoff certificates give
+$\beta_k(D_j)\ge2^{-C\sqrt{\log_2 D_j}-e_j}$
+for a fixed $C\ge0$ and real losses $e_j$.
+If $D=D_N\in[D_j,D_{j+1}]$ then
+\[
+ r_k(N)\ge
+ N 2^{-C\sqrt{\log_2 D_{j+1}}-e_{j+1}}.
+\]
+This is an explicit finite all-length lower bound, with
+normalization cost at most
+$C\sqrt{\rho_j}+|e_{j+1}|/\sqrt{\log_2 D_j}$.
+If $e_j=o(\sqrt{\log_2 D_j})$ and $\rho_j\to1$,
+the limsup is at most $C$. Rational lower certificates
+$b_j\le\beta_k(D_j)$ can be used directly:
+$r_k(N)\ge\lceil N b_{j+1}\rceil$.
+An upper certificate $\beta_k(D_j)\le u_j$ gives
+$r_k((k-1)D_j+1)\le((k-1)D_j+1+D_j)u_j$.
+No extrapolation beyond the cutoff bracket is justified.
+
+The density condition on cutoffs cannot simply be omitted from
+a monotonicity-only proof. For example take the artificial
+increasing sequence $D_j=2^{2^j}$ and a monotone function
+$\ell(D_j)=2^{j/2}$; for $D_j<D\le D_{j+1}$ set
+$\ell(D)=2^{(j+1)/2}$. This is compatible with nonnegative
+monotone logarithmic loss and eventually
+$\ell(D)\le\log_2(D+1)$.
+Its normalized loss equals 1 on the sampled cutoffs, but its
+full limsup is $\sqrt2$. This is a synthetic control,
+not a claim about actual $\beta_k$.
+
+\section{Exact controls and formalization boundary}
+The checker reproduces 11 small-cutoff values for
+$k=3,4,5$ by finite-memory graphs. Each proposed rational
+cycle mean has a verified potential inequality on every edge
+and a direct cyclic witness, so the numerical certificate is
+independent of the initial dynamic-programming guess. The
+potential telescopes along any bounded-difference word to an
+upper density and a cyclic witness gives the matching lower
+density. It also enumerates interval extrema for $n\le14$,
+checks 29 exact all-length sandwiches and 154 direct padded
+constructions. These are finite controls only.
+The Lean development uses the pinned Mathlib subadditive
+limit theorem and proves all finite-word splitting/padding,
+cutoff equality, monotonicity, singleton positivity,
+the quantitative logarithmic gap, its convergence to zero,
+and equality of the two extended limsup/liminf pairs.
+No external numerical certificate or unproved $\beta$ premise
+is used by this proof. The word definition matches interval avoidance by the index translation explained above. The separate \texttt{WordRothJoin.lean} kernel proof now identifies the word optimum for $k=3$ with Mathlib's literal \texttt{rothNumberNat} for every $N$, and proves the corresponding canonical extended limsup/liminf and all-length error convergence directly.
+The dense-subsequence interpolation is also kernel-checked by the normalized cutoff bracket theorem. No assertion of new mathematical
+priority, pointwise density convergence or solved \#142.
+
+
+\section{Addendum: general finite patterns and square differences}
+Let $\mathcal P$ be a translation-invariant family of forbidden
+finite subsets of the integers, each with at least two distinct
+points. For a cutoff $D$, retain only patterns with diameter
+at most $D$; up to translation there are finitely many.
+Define $f_{\mathcal P,D}(n)$ and its limiting density
+$\beta_{\mathcal P}(D)$ as above. Subadditivity and singleton
+padding imply existence and $\beta_{\mathcal P}(D)\ge1/(D+1)$.
+For any unrestricted extremum $R_{\mathcal P}(N)$,
+\[
+ \beta_{\mathcal P}(N-1)\le R_{\mathcal P}(N)/N
+ \le(1+(N-1)/N)\beta_{\mathcal P}(N-1).
+\]
+Indeed every pattern contained in an interval of length $N$
+has diameter at most $N-1$; padding by $D$ empty positions
+prevents a pattern of diameter at most $D$ from meeting two
+occupied blocks. This is the same finite comparison.
+A local finite-memory graph storing the last $D$ bits gives
+the slope as the maximal cycle mean: any finite path decomposes
+into cycles and a bounded residual path, while repeating a
+legal cycle supplies its density. This generalization is
+proved here in prose, not asserted as the Lean AP theorem.
+
+For Tao problem 4b, forbid positive square gaps. Let
+$\sigma_q$ be the local density avoiding gaps $1^2,\ldots,q^2$,
+and set $q=\lfloor\sqrt{N-1}\rfloor$. All square gaps
+in $[1,N]$ are at most $q^2$, so the stronger padding
+comparison is
+\[
+ \sigma_q\le r(N)/N\le(1+q^2/N)\sigma_q.
+\]
+The Tao definition of $C_{4b}$ is the least exponent with
+$r(N)\le N^{C_{4b}+o(1)}$, equivalently
+$\limsup_N \log r(N)/\log N$. Thus
+\[
+ C_{4b}=1-\liminf_{q\to\infty}
+         \frac{\log(1/\sigma_q)}{2\log q}.
+\]
+The complementary liminf exponent equals $1$ minus the
+corresponding limsup. This follows by taking logarithms
+of the bounded factor comparison, using $\log N/(2\log q)\to1$,
+$0\le\log(1/\sigma_q)\le\log(q^2+1)$, and the
+cofinal right inverse $N=q^2+1$. It supplies a precise
+bounded-gap exponent reformulation, not a stronger 4b bound.
+The separate exact graph-control script computes
+$\sigma_1=1/2$, $\sigma_2=\sigma_3=2/5$ using a verified
+dual potential and periodic witness, and checks 13 finite
+square-free sandwiches. This does not identify the finite-field
+cap-set problem 4a with the integer diameter-cutoff model.
+
+\begin{thebibliography}{9}
+\bibitem{rz} P. Raff and D. Zeilberger, Finite Analogs of
+Szemer\'edi's Theorem, arXiv:0907.2831v2.
+\bibitem{scale} A. S. Donahue, SCALE\_COMPARISON.md,
+29 November 2026, historical source retained with 1 December erratum.
+\bibitem{tao} T. Tao et al., Optimization constants in mathematics,
+constants/4c.md, pinned local snapshot.
+\url{https://github.com/teorth/optimizationproblems}.
+\end{thebibliography}
+\end{document}

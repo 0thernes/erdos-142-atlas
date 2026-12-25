@@ -1,0 +1,9 @@
+{
+  "source_sha256": "64b82fcc216dc3b26cafa5d8ff70591bc43f78bf2a1ed0e824e29a3286f08c59",
+  "compile_exit": 0,
+  "scope": "arithmetic no-wrap and unique cyclic shift; finite coloring and asymptotic equivalence analytic",
+  "named_axiom_reports": 4,
+  "fresh_exit": 0,
+  "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "tex_exit": 0
+}

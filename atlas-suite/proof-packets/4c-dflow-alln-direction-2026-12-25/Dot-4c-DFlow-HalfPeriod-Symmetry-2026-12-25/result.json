@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "exact_sign_action_controls": 68200,
+  "unique_max_shift_checks": 3080,
+  "approximate_correction_checks": 250,
+  "modular_box_position_checks": 14424480,
+  "observed_coverage": [
+    {
+      "p": 1009,
+      "k": 2,
+      "D": 504,
+      "eta": "1/16",
+      "all_targets_hit": 12,
+      "trials": 12,
+      "targets_hit": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "p": 100003,
+      "k": 3,
+      "D": 50001,
+      "eta": "1/27",
+      "all_targets_hit": 12,
+      "trials": 12,
+      "targets_hit": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "p": 100003,
+      "k": 4,
+      "D": 50001,
+      "eta": "1/16",
+      "all_targets_hit": 11,
+      "trials": 12,
+      "targets_hit": [
+        16,
+        16,
+        16,
+        8,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    }
+  ]
+}

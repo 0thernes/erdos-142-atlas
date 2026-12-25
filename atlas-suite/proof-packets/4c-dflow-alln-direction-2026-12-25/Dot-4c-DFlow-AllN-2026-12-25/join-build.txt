@@ -1,0 +1,8 @@
+'DFlowAllN.memSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlowAllN.supportCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlowAllN.good3_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlowAllN.supportOfSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlowAllN.wordOptimum_eq_rothNumberNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlowAllN.canonicalRothEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFlowAllN.canonicalRothGapTendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+build_exit=0

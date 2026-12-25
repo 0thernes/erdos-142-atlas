@@ -1,0 +1,8 @@
+'square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'polynomial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'monotone_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'paired_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'paired_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nonmonotone_rational_ceiling' depends on axioms: [propext, Quot.sound]
+build_exit=0

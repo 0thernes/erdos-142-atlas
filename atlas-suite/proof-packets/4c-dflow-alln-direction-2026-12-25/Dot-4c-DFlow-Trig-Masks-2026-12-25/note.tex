@@ -1,0 +1,133 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\sloppy
+\title[Trigonometric curvature regions]{Trigonometric curvature regions along bounded progression directions}
+\author{Research verification note}
+\maketitle
+Let $p$ be an odd prime, $D<p$, $a\in\mathbb F_p^m\setminus\{0\}$.
+Define
+\[
+\begin{aligned}
+F(x)&=\sum_i\cos(2\pi x_i/p),\quad
+w_{j,i}=\sin^2(\pi ja_i/p),\\
+K&=\{x:\sum_iw_{j,i}\cos(2\pi x_i/p)\ge T,\ 1\le j\le D\}.
+\end{aligned}
+\]
+with $T>0$. These are joint coordinate conditions, not independent
+half-box restrictions.
+
+\begin{theorem}
+Writing $\rho=|K|/p^m$, one has
+$\beta_3(D)\ge\rho T/(2m+T)$. If $K\ne\varnothing$, then
+$T\le\pi^2m/\lfloor D^{1/m}\rfloor^2$.
+\end{theorem}
+\begin{proof}
+The exact trigonometric second difference along $ja$ is
+$F(x-ja)+F(x+ja)-2F(x)=-4\sum_iw_{j,i}\cos(2\pi x_i/p)$.
+A common score bin of width at most $T$ would force absolute
+second difference at most $2T$, contradicting the lower curvature
+$4T$ at the midpoint. Choose the densest such bin in $[-m,m]$;
+it contains a proportion at least $T/(2m+T)$ of $K$. Affine lines
+parallel to $a$ partition the parent, so a densest line supplies
+a period-$p$ word avoiding every $j\le D$.
+For the threshold bound put $q=\lfloor D^{1/m}\rfloor$ and
+partition the torus into $q^m$ cells. Two of the $D+1$ points
+$0,a,\ldots,Da$ share a cell. Their difference has centered
+fractional coordinates at most $1/q$, so its weight sum is at most
+$\pi^2m/q^2$, and no midpoint curvature can exceed this sum.
+\end{proof}
+A family with $\rho\ge2^{-(c+o(1))m}$ and
+$T/m\ge D^{-2/m}2^{-o(m)}$ at $m\sim\sqrt{2\log_2 D/c}$
+would give coefficient $2\sqrt{2c}$; strict sub-2 asks $c<1/2$.
+This is a sufficient condition only.
+
+\begin{theorem}[Random mask gate]
+Suppose $m\to\infty$, $\log p\ge c_0m^2$ for fixed $c_0>0$,
+and $p/3\le D<p$. With probability tending to one for uniform $a$,
+each coordinate $i$ admits a scalar $j\le D$ such that $ja_i$ lies
+in $[p/3,2p/3]$ modulo $p$ and all other centered residues have
+absolute value at most $p/(10m)$. For these directions $\rho=O(2^{-m})$.
+\end{theorem}
+\begin{proof}
+Fix $i$. The mask probability for a uniform point is
+$\mu\ge\tfrac14(10m)^{-(m-1)}$. Let $Z$ count the hits, so
+$\mathbb EZ=D\mu$. For a pair $j,k$, put $r=k/j$ modulo $p$.
+A one-coordinate pair incidence on either specified integer interval $I$
+counts lattice points in $I\times I$ in the determinant-$p$ lattice
+$\Lambda_r=\{(u,v):v\equiv ru\pmod p\}$.
+The shortest vector length $\lambda\le2\sqrt p$ by elementary
+pigeonholing. At most $16p^{2/3}$ ratios have
+$\lambda<p^{1/3}$, since each short nonzero vector determines the ratio.
+For all other ratios choose the shortest vector as a primitive basis
+vector and extend it to a basis. Reduce the parallel component of the
+second vector to length at most $\lambda/2$; its perpendicular component
+is $p/\lambda$. The cell diameter is at most $4p^{2/3}$. Disjoint
+fundamental cells at the points in the square fit inside a square enlarged
+by $4p^{2/3}$ on each side. Thus the pair count is at most
+$(|I|+8p^{2/3})^2/p$.
+Independence over coordinate choices and $|I|/p\ge1/(10m)$ give
+generic joint probability at most
+$\mu^2(1+80mp^{-1/3})^{2m}$. Exceptional ratio probability is at most
+$\mu$. For each $j$ there are at most $16p^{2/3}$ exceptional $k$.
+Consequently
+\[
+\frac{\mathbb EZ^2}{(\mathbb EZ)^2}
+\le(1+80mp^{-1/3})^{2m}+\frac{16p^{2/3}}{D\mu}.
+\]
+Subtracting one, Chebyshev bounds $\Pr(Z=0)$ by the resulting error.
+A union over all $m$ coordinates still tends to zero since
+$\log(1/\mu)=O(m\log m)$ and $\log p\ge c_0m^2$.
+At an $i$-mask the primary weight is at least $3/4$, and all other
+weights sum to at most $\pi^2/(100m)$. Positive curvature forces
+$\cos(2\pi x_i/p)\ge-\pi^2/(75m)$ for every $x\in K$.
+Each coordinate mask has proportion $1/2+O(1/m)$, giving the claim.
+\end{proof}
+\begin{remark}
+For a global parent score bin of width $W$ contained in this mask,
+fixing all but three coordinates gives density at most
+$C2^{-m}(W+1/p)$. To see this, under continuous uniform phases the cosine
+density belongs to $L^{3/2}$; Young's convolution inequality bounds the
+threefold convolution in $L^\infty$. Independent uniform jitter
+in a grid cell changes each cosine by at most $\pi/p$, so the discrete
+sum interval is controlled by a continuous interval enlarged by $6\pi/p$.
+All remaining coordinates contribute their mask factors.
+For $W\le T$ and $m\asymp\sqrt{\log D}$ this global density has at
+least the classical loss coefficient $2\sqrt2$. It does not bound
+a particularly dense affine line or exclude structured directions.
+\end{remark}
+\begin{remark}
+Correlated harmonics $(a,2a)$ yield weights $w,4w(1-w)$. The region
+$c_1\ge\eta$, $c_1+4c_2\ge\eta$ in two cosine coordinates gives
+curvature at least $\eta w$ despite allowing $c_2<0$. Its limiting
+continuous density is greater than $1/4$ but less than $0.291$ per
+independent root. More generally an all-scalar local harmonic-block
+condition integrates to $\sum_i c_i\ge0$, which has phase measure
+$1/2$ by phase-shift symmetry. Bounded harmonics reduce effective
+recurrence dimension to the number of independent roots. This excludes
+an improvement via the independent local harmonic-block budget, not
+joint cross-block constraints.
+\end{remark}
+\section*{Optimized alteration criterion}
+For any $A\subset\mathbb F_p^m$, let $\delta>0$ be density and
+$\tau$ the normalized ordered nonzero AP incidence. The prior
+direction-transfer theorem gives
+$\beta_3(D)\ge\max_{0\le\theta\le1}(\theta\delta-D\theta^3\tau)$.
+For $r=D\tau/\delta\le1/3$, take $\theta=1$ to get at least
+$2\delta/3$. Otherwise take $\theta=(3r)^{-1/2}$ to get
+$2\delta/(3\sqrt{3r})$. Uniformly
+\[
+\beta_3(D)\ge\frac{2\delta}{3\sqrt3}\min(1,r^{-1/2}).
+\]
+With $a_D=\log_2(1/\delta)/\sqrt{\log_2D}$ and
+$b_D=(\log_2r)_+/\sqrt{\log_2D}$, where $b_D=0$ if $r=0$, the
+coefficient upper bound is
+$a_D+b_D/2+O(1/\sqrt{\log_2D})$. Families at all large $D$ or
+scales with adjacent log ratio tending to one and
+$\limsup(a_D+b_D/2)<2$ would give an all-length strict sub-2 bound.
+The all-length transfer averages period translates at
+$D=\lfloor(N-1)/2\rfloor$. No such family has been proved here.
+\end{document}

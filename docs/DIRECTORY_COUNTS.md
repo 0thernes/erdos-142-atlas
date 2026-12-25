@@ -10,7 +10,7 @@ the diagram shows the structure and this table shows the size.
 |---|---:|
 | lab | 3534 |
 | lean | 657 |
-| atlas-suite | 421 |
+| atlas-suite | 544 |
 | research_notes | 343 |
 | papers | 341 |
 | grok-dossier | 310 |
@@ -37,4 +37,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **6773** |
+| **total** | **6896** |

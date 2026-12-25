@@ -1,0 +1,9 @@
+'scaled_partial_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_partial_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'row_mass_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'full_row_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'convex_chord_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'slope_gu_bounds' does not depend on any axioms
+'slope_lewis_bounds' does not depend on any axioms
+'scalar_case_checks' does not depend on any axioms
+build_exit=0

@@ -1,0 +1,57 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{High-tail obstruction for complete Euclidean score levels in an odd-radix parity box}
+\author{Research working note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We control complete score levels near the upper end of an all-even odd-radix digit box by a balanced-deficit construction. Together with earlier central and lower-band constraints, this gives the sharp scoped classical binary loss floor $2\sqrt2$ for complete-level AP-free unions in the jointly growing dimension/radix regime. Arbitrary proper subfibers remain outside the theorem.
+\end{abstract}
+Let $B=2q+1$ and write scaled digits $x_i\in[0,q]\cap\mathbb Z$, encoded as $\sum_i2x_iB^i$. Put $D=dq^2-\sum_i x_i^2$. Fix an integer $C\ge1$, $q\ge4$, $d\ge\max(36,8(C+1))$. Set
+\[
+m_0=\left\lceil\sqrt{32q/d}\right\rceil,\qquad S_0=\max(4qd,2q(dm_0+2)).
+\]
+\begin{theorem}
+In an AP-free union of complete score levels, the number of selected deficit levels in $[S_0,Cq^2]$ is $O_C(\sqrt q\,d^{3/2}+\log q)$. The total number of all words with $0\le D<S_0$ is at most $(21e\sqrt q)^d$.
+\end{theorem}
+\begin{proof}
+Write slack digits $z_i=q-x_i$, with total $U$. For $U=dm+r$ ($0\le r<d$), balanced slack entries $m,m+1$ have square score $V_0(U)=dm^2+r(2m+1)$. Put $F(U)=2qU-V_0(U)$. Exactly
+\[
+ F(U+1)-F(U)=2q-2\lfloor U/d\rfloor-1,\qquad F(U)\equiv U\pmod2.
+\]
+For target $S_0\le D\le Cq^2$, take $U$ of parity $D$ minimal with $F(U)\ge D$. Existence follows by testing $Cq$ or $Cq+1$ with the correct parity, since $m+1\le q/2$ throughout that range, hence $F(U)\ge3qU/2$. Also $U\ge D/(2q)\ge dm_0+2$. Consequently
+\[
+ 0\le F(U)-D\le4q,\quad F(U)-D\equiv0\pmod2,\quad
+ m\ge m_0,\quad m\ge D/(4qd).
+\]
+
+Pair equal balanced entries. Their number is at least $(d-2)/2$. Reserve four pairs. The remaining pairs yield $\ell\ge(d-18)/8\ge d/16$ groups of four pairs. In any group perturb each pair by $\pm a_i$. Lagrange four squares realizes each squared increment $2j$ for $0\le j\le m^2$ with all $a_i\le m$, preserving linear sum and valid digits. Thus all even increments through $2\ell m^2\ge4q$ are possible. Use increment $F(U)-D$ to obtain slack vector of deficit exactly $D$, leaving the reserved four pairs untouched.
+
+On the four reserved pairs, a second four-square displacement of norm $t=2j$, $1\le j\le m^2$, is orthogonal to the actual midpoint $x=q-z$ and has zero linear sum. Both endpoint words lie in the box, with score $\sum_i x_i^2+t$. Therefore complete levels $D$ and $D-t$ are incompatible, for every even gap $2\le t\le2m^2$, and $2m^2\ge D^2/(8q^2d^2)$.
+
+Partition the large deficits into dyadic intervals $[R,2R)$, $R=2^j S_0$, truncated at $Cq^2$. In a window of $\lfloor R^2/(8q^2d^2)\rfloor+1$ integers at most one selected deficit of each parity is possible. Summing window counts over the dyadic intervals gives
+\[
+ K_{\rm high}\le32q^2d^2/S_0+2(1+\log_2(Cq^2/S_0)),
+\]
+when nonempty. Since $S_0\ge2qd\sqrt{32q/d}$ this is $O_C(\sqrt q\,d^{3/2}+\log q)$.
+
+For $D<S_0$ use $qz_i\le2qz_i-z_i^2$, so $U<S_0/q\le8d+12\sqrt{qd}$. Ignoring upper digit restrictions, weak compositions bound the number of words by
+\[
+ \binom{\lfloor8d+12\sqrt{qd}\rfloor+d}{d}
+ \le[e(9+12\sqrt{q/d})]^d\le(21e\sqrt q)^d.
+\]
+\end{proof}
+\section*{Combined coefficient floor within this architecture}
+Prior parity-shell counting (Jacobi four-square fiber bound) gives, for $K$ selected levels and natural logarithmic loss $L$, the inequality
+\[
+L\ge d\ln(B/(q+1))+2\ln B-\ln K-O(1+\ln\ln B).
+\]
+For the large-deficit high tail insert $\ln K_{\rm high}\le\tfrac12\ln q+\tfrac32\ln d+O_C(1)$. By AM--GM this gives a preliminary floor $\sqrt6$. A stronger bound follows from the high-tail geometry itself. Every word with $D\le Cq^2$ has $U\le Cq$, so the total high tail has cardinality at most $\binom{Cq+d}{d}\le[e(Cq+d)/d]^d$. If the large-deficit portion had bounded normalized loss along a jointly growing subsequence, the preceding level-count inequality (with $\ln d=o(d)$ and $\ln\ln B=o(\ln B)$) would force $L\ge c_1d+c_2\ln B$ for fixed positive $c_1,c_2$. Thus $d/\ln B$ and $\ln B/d$ would both be bounded, implying $q/d\to\infty$. The high-tail composition bound would then give $L\ge d\ln d-O_C(d)$, contradicting bounded normalized loss. Hence the large-deficit portion has divergent normalized loss. For the small-deficit tail the loss is already at least $\tfrac d2\ln q-O(d)$, giving divergent normalized loss uniformly.
+
+Take $C=15$. The preceding central/lower complete-level theorem covers scores through $8\lfloor q/2\rfloor^2+6+(d-15)q^2$, with only $O(d+\log q)$ selected levels; its coefficient floor is $2\sqrt2$. Every higher score has deficit below $15q^2$. The two high-tail portions have divergent normalized loss. Combining the portions costs at most $\ln3$ in log loss. Thus the sharp classical floor $2\sqrt2$ holds for the specified complete-level architecture when both dimension and radix grow. Sharpness is attained along the usual largest all-even single shell with $B=2^k+1,d=2k$. Fixed radix has divergent normalized loss by parity density. Fixed small dimensions and arbitrary proper subfibers are not claimed covered. This is not a universal lower bound for 4c.
+
+\section*{Exact controls}
+The replay constructs 22517 explicit high-tail AP witnesses, including exhaustive gap-two tests throughout the feasible high interval at $q=100,d=128$. It tests minimal parity-compatible $U$, two-step overlap including mean changes, core availability, tail capacity, squared score and exact encoding, across 28 additional nonempty sampled parameter pairs, plus 772 packing and threshold controls. No Lean or novelty claim.
+\end{document}

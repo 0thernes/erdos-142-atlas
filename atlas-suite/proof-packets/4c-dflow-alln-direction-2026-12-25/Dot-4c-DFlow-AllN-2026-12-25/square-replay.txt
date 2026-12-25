@@ -1,0 +1,5 @@
+q 1 sigma 1/2 states 2
+q 2 sigma 2/5 states 8
+q 3 sigma 2/5 states 57
+PASS finite 13 sha4b 354e5f19b4a8c494c720a8075c5533b9962ffaf4cae8326090bd75e91894b041
+replay_exit=0

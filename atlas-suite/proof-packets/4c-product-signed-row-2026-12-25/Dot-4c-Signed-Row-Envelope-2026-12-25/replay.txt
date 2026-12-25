@@ -1,0 +1,21 @@
+{
+  "pins": {
+    "Params.lean": "8b0cd225c9bcd23c0b31f59dc1777f5d6851a9dc4bca83ed9ebfa7f109e4ff47",
+    "RowTowerGeom.lean": "5ce979057829eb0271eb6e52350c6d0e090f5432fe257c1a0f7d3bc2aec8d100",
+    "RowTowerVol.lean": "8630dc176523a37931db38ece769fe6fe4831b424b02210aee790417e27fdf64",
+    "Lewis-interpolation-source.tex": "89978e7fd2bf5c610d15df242c08b042c016f3f329570d826127d93154646992"
+  },
+  "common_lambda": "13/20",
+  "Gu_rows": 20000,
+  "Lewis_rows": 20000,
+  "Lewis_marked": 6092,
+  "arbitrary_relaxation_rows": 10000,
+  "sampled_Gu_max": "266601580871755215318816923/413823536003699955000000000",
+  "sampled_Lewis_max": "3618083389616323442085669403013/5588363960299209503500000000000",
+  "exact_scalar_grid_checks": 10001,
+  "discriminant": "-271319/900000000",
+  "min_deficit": "271319/2496960000",
+  "full_branch_slack": "47/13600",
+  "architecture_coefficient_floor": 2.2297773462770136
+}
+replay_exit=0

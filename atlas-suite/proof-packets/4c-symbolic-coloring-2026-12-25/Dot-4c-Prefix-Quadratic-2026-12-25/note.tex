@@ -1,0 +1,40 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A bounded-height obstruction to prefix-quadratic carry correction}
+\author{Research working note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+For a digit word $w$, define $P_i(w)=\sum_{j\le i}w_j$, $L(w)=\sum_iP_i(w)$ and $Q(w)=\sum_iP_i(w)^2$. The latter is a strictly convex, nonseparable position-dependent quadratic form with range $O(n^3B^2)$ for $n$ base-$B$ digits. In the absence of carries its level sets are AP-free.
+\begin{theorem}
+For every odd base $B=2v-1\ge11$, there is a proper integer AP of length-$60$ digit words with equal full digit multisets, equal $L$, equal $Q$, and equal $Q$ on reversed words.
+\end{theorem}
+\begin{proof}
+Start with the odd-base trap $(1,v,0),(v,0,1),(0,v,1)$. Its raw digit second differences are $(-B,B+1,-1)$, so it is an exact AP. All three have common digit sum $S=v+1$. Prefix second differences are $(-B,1,0)$. Write
+\[
+D_1=-2v+2,\quad D_2=-2v^2+2v+2,\quad D_w=-2v+3
+\]
+for the second differences of $L,Q,\sum_i iP_i$, respectively.
+
+Complement each digit around a common integer $C\in[v,B-1]$, yielding another valid AP and common sum $3C-S$. Prefixes become $Ci-P_i$. A pair of original and complement blocks has equal digit multisets, and equal linear prefix sums across roles. If the common incoming prefix total is $H$, the contributions $2HD_1$ and $-2HD_1$ cancel. For original then complement, or complement then original, the respective prefix-square second differences are
+\[
+ E_{+-}=2D_2-2CD_w-2SD_1,\qquad
+ E_{-+}=2D_2-2CD_w+2(3C-S)D_1.
+\]
+These are independent of $H$. Choose five pairs with $(C,\mathrm{order})$ equal to
+\[
+(v,+-),\ (v,-+),\ (v+2,-+),\ (v+4,+-),\ (2v-2,+-).
+\]
+All centers are valid for $v\ge6$. Their second differences are
+\begin{align*}
+4v^2-2v,\quad &-8v^2+10v,\quad -8v^2-6v+12,\\
+&4v^2+14v-24,\quad 8v^2-16v+12.
+\end{align*}
+Their sum is identically zero. Concatenating gives a proper AP of $30$ digits, with equal histograms and equal $L$, and zero second difference of $Q$. Append a second copy with endpoint roles exchanged. Its common incoming prefix offset changes any difference of $Q$ by twice the offset times a difference of $L$, which is zero. Hence the final endpoints have equal quadratic score and their second difference against the midpoint is zero. All three $Q$ scores coincide. Equal total sums, $L$ and $Q$ imply equal squared-suffix sums by writing suffixes as total minus earlier prefixes. All local exact APs preserve the global integer midpoint identity under concatenation, and the endpoint words differ, so the AP is proper.
+\end{proof}
+\section*{Scope}
+This rules out universal separation by the specified nonlinear checksum, even with complete multisets and extra prefix/suffix statistics, on the full digit box in growing odd bases. It does not rule out selected proper subfibers or general nonlinear constraints. Exact Python regression covers $1000$ bases and $25{,}000$ prefix-offset controls. No Lean or global 4c claim.
+
+For context, Section 7 of Elsholtz and Roth, \href{https://arxiv.org/html/2611.40206v1}{arXiv:2611.40206v1}, gives distinct scoped reducibility and restricted-tower barriers, not lower bounds on the actual 4c constant.
+\end{document}

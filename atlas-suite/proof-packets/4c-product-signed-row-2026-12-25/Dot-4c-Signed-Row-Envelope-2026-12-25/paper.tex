@@ -1,0 +1,246 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,url}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title[Signed row envelope]{An affine super-eigenfunction for the signed two-branch row operator}
+\author{Private verification note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a uniform rate ceiling of $13/20$ for an explicit
+relaxation containing the pinned Gu row-memory and Lewis
+two-regime positive volume operators. The bound is valid for
+independent, history-dependent row choices preserving the
+common child domain. It is a restriction on this operator
+architecture, not a lower bound on the global Behrend constant.
+\end{abstract}
+
+\section{A common branch template}
+Write $I=[-1/2,5/6]$. At a state with coordinate $x\in I$ and
+arbitrary auxiliary variables, let $k,v\in\mathbb R$ and
+\[
+ A=k-2v-\tfrac13,\quad
+ L=\max(0,\min(1/2,1/2+v)),\quad
+ H=\max(0,\min(1/4,v)).
+\]
+The direct child coordinate has density $1/2$ on $[A,A+2L]$;
+the reflected child coordinate has density $1/4$ on
+$[-2A-4H,-2A]$. Zero-length branches carry zero mass.
+Require each positive-length child interval to lie in $I$.
+The child auxiliary variables may depend arbitrarily on
+state, branch and coordinate. Assume the envelopes
+\[
+\begin{array}{c|cc}
+ &x\ge0&x\le0\\ \hline
+ k&\le(119/100)x+1/125&\le(113/100)x+1/125\\
+ v&\le(17/25)x+11/1000&\le(129/200)x+11/1000.
+\end{array}
+\]
+Thus no lower bound on $k$ or $v$ is needed for the one-step
+estimate. The child-domain assumption is needed to propagate it.
+This template retains the reciprocal branch Jacobians and signed
+boundary relation of the actual volume operators; it is not a
+new progression-free geometric construction.
+
+\begin{theorem}
+For $W(x)=1+x$ and every row in the template,
+$\mathcal R W(x)\le(13/20)W(x)$.
+Any nonstationary product of such positive rows on states preserving
+$I$ has exponential volume rate at most $13/20$.
+\end{theorem}
+\begin{proof}
+Integrating the affine weight exactly gives
+\[
+ \mathcal R W=L+H+(L-2H)A+L^2-2H^2.
+\]
+For $v<-1/2$ both branches are empty. For $-1/2\le v\le0$
+the expression becomes
+$(1/2+v)(7/6+k-v)$.
+For $0\le v\le1/4$ it equals
+\[
+ P(k,v)=7/12+k/2+(2/3-2k)v+2v^2.
+\]
+For $v\ge1/4$ it equals $7/8$ independently of $k$, due to
+cancellation of $L-2H=0$.
+
+Put $\lambda=13/20$, $c=1/125$, $e=11/1000$.
+When $x\ge0$, bound $k\le K=(119/100)x+c$ and
+$v\le V=(17/25)x+e$. On the negative-$v$ branch the upper
+expression after replacing $k$ by $K$ is increasing in
+$v\le0$, so it is bounded by $P(K,0)$.
+On the partial reflected branch, $P$ is nondecreasing in $k$
+and convex in $v\in[0,1/4]$, so its maximum occurs at
+$0$ or $\min(V,1/4)$. Now $P(K,0)\le\lambda(1+x)$ since
+$7/12+c/2<\lambda$ and $119/200<\lambda$.
+If $V\le1/4$, a direct expansion gives
+\[
+ \lambda(1+x)-P(K,V)
+ =\frac{867}{1250}x^2-\frac{58679}{150000}x
+                  +\frac{82901}{1500000}.
+\]
+Its discriminant is $-271319/900000000$, so it is
+strictly positive for all real $x$. Its minimum is
+$271319/2496960000$. If $V\ge1/4$, then
+$x\ge239/680$ and $\lambda(1+x)-7/8\ge47/13600>0$.
+This also handles the full two-branch case.
+
+When $x\le0$, put $K=(113/100)x+c$ and $V=(129/200)x+e$.
+If $V\le0$, replace $k$ by $K$ and maximize the direct
+expression at $v=V$: its derivative $2/3+K-2v$ is positive,
+since $x\ge-1/2$. If both branches are empty the bound is
+trivial. Otherwise
+\[
+ 1/2+V\le(1/2+e)(1+x),\qquad
+ 7/6+K-V\le7/6.
+\]
+The product is less than $\lambda(1+x)$ because
+$(1/2+e)(7/6)<\lambda$.
+If $V>0$, then $x>-11/645$ and $k\le c$, $v\le e$.
+On both the negative and nonnegative partial branches the
+upper value is at most $7/12+c/2+(2/3)e+2e^2$, which is
+strictly less than $\lambda(1-11/645)$. This exhausts all cases.
+
+Finally $1/2\le W\le11/6$ on $I$. Any bounded nonnegative
+terminal volume is bounded by a fixed multiple of $W$.
+Positivity and the common row inequality yield an upper bound
+of that multiple times $\lambda^j W(x)$ after $j$ steps by
+induction, regardless of nonstationarity or auxiliary history,
+if the child domain is preserved. There is no appeal to
+an unverified spectral approximation.
+\end{proof}
+
+\section{Exact match to pinned source operators}
+\subsection*{Gu one-row-memory implementation}
+The pinned implementation \cite{gu,don} uses
+\[
+ b=B(1-3t),\quad u=(b-g)x/2.
+\]
+\[
+ t'=\max(0,\min(T,bx-1/2)),
+\]
+\[
+ p=\max(h/2,\min(u-1/4,(t'-gx)/2))
+\]
+with $B=768/647$, $g=-768/4529$, $T=55/5176$,
+$0\le t\le T$ and $|h|\le67/10000$.
+The head intervals are $(p,\min(p+1/2,u+1/2))$
+and $(p+1/2,\min(p+3/4,u+1/2))$,
+with state-coordinate child maps of slopes $2$ and $-4$.
+Set $k=bx-t'$ and $v=u-p$. The direct lower endpoint is
+$A=gx+2p-1/3-t'$ and the reflected upper endpoint is
+$-2A$, yielding precisely the template after the two affine
+changes of variable. The source's reflection-doubling tail
+map is Haar-preserving, not a second volume factor.
+The certified numerical constants give
+$113/100\le b\le119/100$,
+$129/200\le(b-g)/2\le17/25$,
+$t'\ge0$, and $p\ge-67/20000$. These imply the envelopes.
+There is no assumption about the sign of $v$ or upper bound
+on $p$ in the scalar theorem.
+
+For completeness, child-domain bounds can also be seen directly.
+If $x\le2/5$, then $t'=0$ and
+$A\ge g(2/5)-67/10000-1/3\ge-5/12$.
+If $x\ge2/5$, then $k\ge (2/5)B(1-3T)-T>5/12$ and
+$p\ge\min(u-1/4,(t'-gx)/2)$ gives
+$A\ge\min(k-5/6,-1/3)\ge-5/12$.
+In all states $A\le\max(gx+h-t'-1/3,-1/3)<-1/6$.
+Thus $A\in I$, every positive-length low interval stays in $I$,
+and $-2A\le5/6$.
+If $k\le1/2$, the reflected lower endpoint is at least
+$2/3-2k\ge-1/3$ when that branch is nonempty.
+If $k>1/2$, the active minimum is $(t'-gx)/2$ and it
+dominates $h/2$ (use $x>1/(2B)$ and $-g/(2B)>67/10000$).
+Then $A=-1/3$, $H=1/4$, and the reflected lower endpoint is
+$-1/3$. These cover the entire closed coordinate/state box.
+For actual iteration, the upstream
+\texttt{validState\_child\_low\_closed} and
+\texttt{validState\_child\_high\_closed} theorems provide
+the auxiliary-state closure as well. The scalar bound does
+not assert that arbitrary changed child memories retain geometry.
+
+\subsection*{Lewis two-regime implementation}
+In the pinned primary interpolation manuscript \cite{liu},
+$B=98304/82808$, $g=B-98304/(2\cdot36217)$,
+$113/100\le b\le B$, $0\le\delta\le.002$,
+$\sigma\in\{1,-2\}$, $|h|\le.014$.
+With $z=bx-2\sigma\delta$ and $w=gx+h$, when $z\le1/2$
+the direct and reflected child intervals are
+\[
+ [A,\min(A+1,z+2/3)],\quad
+ [\min(-2A,2/3-2z),-2A],
+\]
+\[
+ A=\max(w,z-1/2)-1/3.
+\]
+Set $k=z$, $v=(z-\max(w,z-1/2))/2$.
+Their lengths and densities give the same template.
+The exact signed displacement satisfies $g\approx-.170021$,
+not the rounded value $-.17$. Nonetheless
+$129/200\le(b-g)/2\le17/25$, since $B<119/100$.
+Now $k\le bx+.008$ and $v\le(b-g)x/2+.011$.
+When $z>1/2$ the source specifies both child intervals as
+$[-1/3,2/3]$; set $k=1/2$, $v=1/4$.
+Such a state satisfies $x\ge246/595$, from $z\le(119/100)x+.008$,
+so both envelopes hold even at the plateau.
+
+For the ordinary source formula, $A\ge-5/12$:
+if $x\le2/5$, then $w\ge g(2/5)-.014>-1/12$;
+otherwise $z\ge(113/100)(2/5)-.004>5/12$ and
+$z-1/2>-1/12$. Also $w\le -g/2+.014<1/6$,
+so $A<-1/6$ whenever $z\le1/2$.
+Thus the direct interval lies in $I$ when nonempty.
+The reflected upper endpoint is at most $5/6$, and its
+lower endpoint is at least $-1/3$ because $z\le1/2$.
+The plateau intervals also lie in $I$.
+This directly verifies the common child coordinate box; the
+manuscript's reachable-state and tier bounds give its
+auxiliary parameter envelope. We do not claim fresh
+formalization of Lewis's full geometric transfer.
+
+\section{Scope and verification}
+Both the pinned Gu rate near $0.580518345$ and the reported
+Lewis-derived rate near $0.580518528$ are compatible with this
+upper envelope. The earlier two-valued argument in \cite{old}
+gave a ceiling $17/25$ for a larger class using different
+hypotheses; our affine certificate gives $13/20$ for the
+stated parameter window including the pinned implementations.
+Since $2(13/20)^2=169/200<1$, even arbitrary independent row
+choices within the template cannot reach the density rate
+$1/\sqrt2$ required for coefficient $2$ in the standard
+volume-transfer formula $C=2\sqrt{2\log_2(1/\lambda)}$.
+Within that mechanism the floor is
+$2\sqrt{2\log_2(20/13)}\approx2.2297773463$.
+This is not a global constraint on the true Behrend constant.
+To evade this certificate a construction must change at least
+one of the branch masses/Jacobians, signed endpoint relation,
+parameter envelopes, common domain, or inferred volume-transfer
+architecture. The result proves no improvement in the lower rate.
+
+Exact rational replay checks 20,000 source Gu rows (full closed
+box), 20,000 Lewis rows (including plateau), 10,000 arbitrary
+relaxed rows, and 10,001 integer-grid polynomial identities.
+Source SHA256 values are verified. The Lean certificate checks
+the square/discriminant identity and strict sign, affine row
+cancellation, convex chord inequality, and cross-multiplied
+exact rational parameter and case comparisons. The integral
+calculation, coordinate-box argument and positive-operator
+induction are prose proofs, not fully Lean-formalized.
+No literature priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{gu} A. Gu, row-memory Behrend construction,
+FireflySentinel/optimization-constants-llm-experiment,
+commit \texttt{313f0c257094b}, behrend-constant directory.
+\bibitem{don} A. S. Donahue, Row-memory lower bounds for
+three-term progression-free sets, local pinned source
+\texttt{erdos142-row-memory-behrend-2505332611}.
+\bibitem{liu} Z. J. Lewis, Interpolation in the two-regime torus
+tower, ZachL111/erdos-142, commit \texttt{a350ec365015},
+tower-interpolation/main.tex.
+\bibitem{old} A. S. Donahue, Two corrections and a volume barrier
+for reflected torus towers, 17 December 2026, local source
+\texttt{erdos-142-behrend-4c-record-v3/studies/two-regime}.
+\end{thebibliography}
+\end{document}

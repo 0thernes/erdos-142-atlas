@@ -1,0 +1,10 @@
+{'N': 8, 'monotone': False, 'profiles': 400, 'pair_checks': 800, 'max_output': '219863/720000'}
+{'N': 16, 'monotone': False, 'profiles': 400, 'pair_checks': 1600, 'max_output': '26099/100352'}
+{'N': 32, 'monotone': False, 'profiles': 400, 'pair_checks': 3200, 'max_output': '3897/16384'}
+{'N': 64, 'monotone': False, 'profiles': 400, 'pair_checks': 6400, 'max_output': '249797/1081344'}
+{'N': 8, 'monotone': True, 'profiles': 400, 'pair_checks': 800, 'max_output': '5127/17920'}
+{'N': 16, 'monotone': True, 'profiles': 400, 'pair_checks': 1600, 'max_output': '77359/324352'}
+{'N': 32, 'monotone': True, 'profiles': 400, 'pair_checks': 3200, 'max_output': '1100359/5074944'}
+{'N': 64, 'monotone': True, 'profiles': 400, 'pair_checks': 6400, 'max_output': '1803577/9863168'}
+PASS 52381 scalar grid checks
+replay_exit=0

@@ -1,0 +1,44 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{A bounded-height equal-square-score obstruction in a growing-radix cyclic-cap lift}
+\author{Research working note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a specific computationally certified $9491$-point cyclic cap modulo $15^6$, its bare full residue lift fails to protect all Euclidean score fibers at every sufficiently large radix multiple. The failure occurs at bounded dimension, and does not exclude coupled subfibers or other constructions.
+\end{abstract}
+Let $M=15^6=11,390,625$ and $A$ be the recorded $9491$-point cyclic cap in $\mathbb Z/M\mathbb Z$. For $q\ge1$ put $B=Mq$ and $D_q=\{a+Mt:a\in A,\,0\le t<q\}$. For a triple $u=(x,y,z)$ write $\Delta(u)=x+z-2y$ and $E(u)=x^2+z^2-2y^2$. The carry equation is $c+\Delta(u)=Bc'$.
+\begin{theorem}
+For every integer $q\ge242362$, some proper integer AP of radix-$B$ digit words from $D_q$ has equal squared-digit sums. Dimension $8$ suffices for even $q$, and $16$ for odd $q$.
+\end{theorem}
+\begin{proof}
+The actual cap contains the residues of the two triples
+\[
+R_+=(9536479,10965625,12394770),\qquad
+R_-=(11088151,11935602,12783054).
+\]
+Their differences are $-1,+1$, respectively, and
+\[
+E(R_+)+E(R_-)=5521263750000=2M\cdot242360.
+\]
+Put $h=242360$ and $R'_+=R_++Mh(1,1,1)$. Since $E(u+s\mathbf1)=E(u)+2s\Delta(u)$, the shifted pair has zero total energy, while its differences remain $-1,+1$. Both are in $D_q^3$ for $q\ge h+2$.
+
+Fix any $a\in A$. If $q=2k$, quotient triples $(k,0,k)$ and $(0,k,0)$ have differences $\pm q$ and opposite energies. Lifting each coordinate to $a+Mt$ changes their differences to $\pm B$, preserving aggregate zero energy. Pair each lifted positive start with $R'_+$ as the next digit and each negative start with $R_-$. Each pair is an exact two-digit AP: low difference $\pm B$ and high difference $\mp1$. The total energy of both cycles is zero.
+
+For odd $q$, use Lagrange's four-square theorem to write $q=x^2+y^2+z^2+w^2$. The four Hadamard sums $x+y+z+w$, $x+y-z-w$, $x-y+z-w$, $x-y-z+w$ are odd. Their absolute values $d_i$ satisfy $\sum_i d_i^2=4q$ and $0<d_i\le2\sqrt q\le q-2$. For each of the first two $d_i$, choose a positive-start midpoint $t_+\in[0,(q-d_i-2)/2]$ and endpoints $(2t_++q\pm d_i)/2$. For each remaining $d_i$, choose a negative-start midpoint $t_-\in[(q+d_i)/2,q-1]$ and endpoints $(2t_--q\pm d_i)/2$. All digit intervals consist of integers. The difference of midpoint sums $\sum t_- -\sum t_+$ ranges over an integer interval whose minimum is $(\sum_i d_i)/2+2\le2\sqrt q+2\le q+1$ and maximum is $2(q-1)\ge q+1$. Select midpoints giving exactly $q+1$. The four dual-sign starts have total energy
+\[
+2q(\sum t_+-\sum t_-)+2q^2+\tfrac12\sum_i d_i^2=0.
+\]
+Their total raw difference is zero. Lifting by $a+Mt$ preserves aggregate zero energy because $E(a+Mu)=M^2E(u)+2aM\Delta(u)$. Pair positive starts with $R'_+$ and negative starts with $R_-$. Equal numbers of each return give total energy zero.
+
+In either parity, concatenate all the resulting two-digit integer APs and their endpoint reversals. Each block has zero integer midpoint difference; all assembled words still form a proper AP by base-$B$ injectivity. Reversal equalizes total endpoint scores and doubles the zero aggregate second difference. Hence all three squared-digit sums are equal. There are $8$ digits for even $q$ and $16$ for odd $q$.
+\end{proof}
+\section*{Reachability, safe variant and scope}
+At carry $0$, reduction modulo $M$ forces equal tags but can leave carry zero. For $c=\pm1$ the actual cap has shifted tag triples, in counts $80554$ and $81124$ respectively for $c=-1,+1$. With fixed return tags, every one of the nine transitions on $\{-1,0,1\}$ is realizable at $q\ge4$: if the tag difference plus $c$ is $Mh$, $|h|\le1$, then a quotient difference $qc'-h$ lies in $[-2(q-1),2(q-1)]$.
+
+All entries of $A$ are odd. Restricting quotient $t$ to even values makes every actual digit odd. Parity forbids any nonzero zero-to-zero carry path: in odd base, zero cannot leave; in even base, nonzero cannot continue. Global squared score then gives AP-free fibers. This safe alternative has density only $9491/(2M)+o(1)$, far too weak for sub-$2$.
+
+The result refutes protection of \emph{every} square-score fiber of this particular bare residue lift, at all sufficiently large multiples; no global positive lower bound on the 4c constant follows. Proper nonlocal subfibers and unrelated alphabets remain open. Exact replay in the prior packet verifies cap membership, shifted counts, 36 state edges and eight explicit equal-score witnesses of both parities. No Lean or novelty claim.
+\end{document}

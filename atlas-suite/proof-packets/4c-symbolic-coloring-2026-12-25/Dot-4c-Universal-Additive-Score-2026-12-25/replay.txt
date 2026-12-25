@@ -1,0 +1,7 @@
+{'m': 3, 'subsets': 8, 'reducible': 7, 'irreducible': 1, 'maxR': 2, 'worst_primitive_witness_length': 6}
+{'m': 5, 'subsets': 32, 'reducible': 26, 'irreducible': 6, 'maxR': 3, 'worst_primitive_witness_length': 18}
+{'m': 7, 'subsets': 128, 'reducible': 99, 'irreducible': 29, 'maxR': 4, 'worst_primitive_witness_length': 42}
+{'m': 9, 'subsets': 512, 'reducible': 316, 'irreducible': 196, 'maxR': 5, 'worst_primitive_witness_length': 54}
+{'m': 11, 'subsets': 2048, 'reducible': 1277, 'irreducible': 771, 'maxR': 6, 'worst_primitive_witness_length': 198}
+PASS CacheInfo(hits=58, misses=945, maxsize=None, currsize=945)
+replay_exit=0

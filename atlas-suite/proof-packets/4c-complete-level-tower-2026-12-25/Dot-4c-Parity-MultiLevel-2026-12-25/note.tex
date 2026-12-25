@@ -1,0 +1,49 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A parity-shell many-level density barrier}
+\author{Research working note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound arbitrary subsets of at most $K$ unweighted Euclidean levels inside a fixed odd-radix parity box. The classical binary coefficient $2\sqrt2$ is sharp if the number of levels is subexponential on the square-root-log scale. Strict sub-$2$ necessitates exponentially many levels on that scale. This is not a universal 4c lower bound.
+\end{abstract}
+\begin{theorem}
+Let $B\ge3$ be odd, $d\ge1$, $N=B^d$, $m=(B+1)/2$. Prescribe the parity of every coordinate in $\{0,\dots,B-1\}^d$. Let $A$ be a nonempty subset supported on at most $K$ squared-digit sums. For $d\ge4$,
+\[
+|A|\le\min\{m^d,K m^{d-4}C_B\},\quad
+C_B=32(B-1)^2[1+\lceil\log_2(4(B-1)^2)\rceil].
+\]
+If $N\to\infty$ and $\log_2 K=o(\sqrt{\log_2 N})$, then
+\[
+\liminf\frac{\log_2(N/|A|)}{\sqrt{\log_2 N}}\ge2\sqrt2.
+\]
+This is sharp. More generally if the normalized loss is at most $C+o(1)$ for finite $C$, then
+\[
+\log_2 K\ge(2\sqrt2-C-o(1))\sqrt{\log_2 N}.
+\]
+\end{theorem}
+\begin{proof}
+For a fixed level and $d\ge4$, fix $d-4$ coordinates. The remaining coordinates satisfy a four-square equation with right-hand side $0\le t\le4(B-1)^2$. At $t=0$ there is one solution. Otherwise Jacobi's identity gives
+\[
+r_4(t)=8\sum_{a\mid t,\ 4\nmid a}a
+\le8t\sum_{j\mid t}\frac1j\le8t(1+\lceil\log_2 t\rceil).
+\]
+This proves the finite bound and the natural-log loss inequality
+\[
+L=\ln(N/|A|)\ge d\ln(B/m)+2\ln B-\ln K-O(1+\ln\ln B).
+\]
+For $d=2,3$ fix $d-2$ digits and use $r_2(t)\le4\tau(t)=O_\epsilon(B^\epsilon)$ for positive $t\le2(B-1)^2$ (at zero there is one solution); then $L\ge(2-\epsilon)\ln B-\ln K-O_\epsilon(1)$. For $d=1$ use $|A|\le K$.
+
+If $B$ stays bounded while $N\to\infty$, the parity-box bound gives divergent normalized loss. If $d$ stays bounded, $B\to\infty$ and the dimensional inequalities prove divergence under the sub-square-root-log condition on $\ln K$. On a subsequence of finite liminf both parameters therefore grow. Put $H=d\ln B$ and $a_B=\ln(B/m)\to\ln2$. By AM--GM, $d a_B+2\ln B\ge2\sqrt{2a_BH}$. The logarithmic error is $o(\sqrt H)$ and $\ln K=o(\sqrt H)$; conversion to binary coefficient proves the claimed floor.
+
+For sharpness, take $B=2^k+1$, $d=2k$, all-even digits, and choose a largest square level, of size at least $m^d/[d(B-1)^2+1]$. These shells are AP-free: from zero input carry the raw difference is even and divisible by odd $B$, with magnitude less than $2B$, hence zero. Inductively no carries occur, and equal Euclidean norms force triviality. Their upper loss has binary normalized limit $2\sqrt2$.
+
+For the general necessary level budget, bounded $B$ is again impossible under finite normalized loss; bounded $d$ instead forces $\ln K\gg\ln B$, stronger than the asserted budget. In the growing regime the same AM--GM inequality rearranges to the stated necessary condition.
+\end{proof}
+\section*{Implications and scope}
+Strict sub-$2$ requires at least $2^{(2\sqrt2-2-o(1))\sqrt{\log_2N}}$ levels, with exponent coefficient about $.828427$. For growing $B,d$ and $K\le B^{\beta+o(1)}$, $\beta<2$, the same calculation gives coefficient floor $2\sqrt{2-\beta}$. The theorem holds even for arbitrary selected subsets of these levels, independently of their AP properties. It neither proves nor disproves cross-level selection outside this budget. For raw cardinality, taking the largest $K$ levels provides the averaging lower bound, but those levels need not form an AP-free union.
+
+Exact finite controls: 4096 positive Jacobi counts, 308 parity profiles, 24996 levels, 1809 union tests. No Lean or global 4c claim. Jacobi identity primary proof: M. D. Hirschhorn, \href{https://web.maths.unsw.edu.au/~mikeh/webpapers/paper18.pdf}{A simple proof of Jacobi's four-square theorem}, J. Austral. Math. Soc. 32 (1982), 61--67.
+\end{document}

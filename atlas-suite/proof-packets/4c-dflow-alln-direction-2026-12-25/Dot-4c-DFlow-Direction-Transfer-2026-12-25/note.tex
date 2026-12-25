@@ -1,0 +1,111 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\title{Direction-sparse transfer to bounded-difference periodic words}
+\author{Research verification note}
+\maketitle
+Let $p$ be an odd prime, $V=\mathbb F_p^m$, and $1\le D<p$.
+For $A\subset V$, let $E(A)$ consist of nonzero $h$ for which
+$x,x+h,x+2h\in A$ for some $x$. Write $\beta_3(D)$ for the maximal
+limiting density avoiding three-term progressions of steps $1,\ldots,D$.
+
+\begin{theorem}
+If $\bigcup_{j=1}^D j^{-1}E(A)\ne V\setminus\{0\}$,
+then $\beta_3(D)\ge |A|/p^m$. In particular $D|E(A)|<p^m-1$ suffices.
+\end{theorem}
+\begin{proof}
+Choose a nonzero direction $a$ outside the union. Each word
+$w_x(t)=1_A(x+ta)$ is periodic of period $p$ and excludes all the specified
+steps, including wraparound: a violation would put $ja\in E(A)$.
+Affine lines parallel to $a$ partition $V$, so a densest one has density
+at least $|A|/p^m$. The sufficient cardinality condition follows since
+each nonzero scalar is invertible.
+\end{proof}
+
+\begin{theorem}
+For arbitrary $A$, let $\delta=|A|/p^m$ and let
+$\tau$ be the count of ordered pairs $(x,h)$ with $h\ne0$ and
+$x,x+h,x+2h\in A$, divided by $p^m(p^m-1)$. Then
+\[
+\beta_3(D)\ge\max_{0\le\theta\le1}(\theta\delta-D\theta^3\tau).
+\]
+\end{theorem}
+\begin{proof}
+Choose $x\in V$ and $a\in V\setminus\{0\}$ independently uniformly.
+The expected number of occupied residues is $p\delta$. For each
+$t\in\mathbb F_p$ and $1\le j\le D$, the pair $(x+ta,ja)$ is uniform
+on $V\times(V\setminus\{0\})$. The expected listed violation count
+is $pD\tau$. Thin occupied sites independently with probability $\theta$;
+each listed progression has three distinct residues since $p$ is odd and
+$j\ne0$. Expected occupied and violation counts become $p\theta\delta$
+and $pD\theta^3\tau$. Delete at most one residue for each surviving
+listed violation. This removes all violations without creating new ones,
+and defines another period-$p$ word. A best outcome attains at least the
+expected difference.
+\end{proof}
+
+\begin{corollary}
+If $\tau\le\delta/(2D)$, then $\beta_3(D)\ge\delta/2$.
+For every $D\ge2$ and integer $m\ge1$ there is a period-$p$ witness with
+\[
+\beta_3(D)\ge 2^{-m}/(4608 D^{2/m}).
+\]
+\end{corollary}
+\begin{proof}
+The first assertion uses $\theta=1$. For the second,
+put $L=\lceil D^{1/m}\rceil$, choose a prime $p>\max(2D,24L)$
+(existence by infinitude of primes), and set
+$R=\lfloor p/(12L)\rfloor\ge2$, $M=(p+1)/2$, $W=mR^2$.
+In $\{0,\ldots,M-1\}^m$, select all points in the densest squared-norm
+bin of width $W+1$. There are at most $2M^2/R^2$ bins, so
+$\delta\ge(M/p)^mR^2/(2M^2)$. Every modular progression in the box
+has zero integer second differences, since they are divisible by $p$
+and bounded in absolute value by $p-1$. If the midpoint is $y$
+and difference $h$, then
+\[
+\tfrac12(\|y+h\|^2+\|y-h\|^2)-\|y\|^2=\|h\|^2\le W.
+\]
+The number of integer vectors with norm squared at most $mR^2$
+is at most
+\[
+e^{m/2}\biggl(\sum_{n\in\mathbb Z}e^{-n^2/(2R^2)}\biggr)^m
+\le [\sqrt e(1+\sqrt{2\pi}R)]^m\le(8R)^m,
+\]
+using the decreasing Gaussian integral. Thus $D|E(A)|\le D(8R)^m
+\le(2/3)^m p^m<p^m-1$. The first theorem supplies the witness.
+Finally $R\ge p/(24L)$, $M/p\ge1/2$, $M\le p$, and
+$L\le2 D^{1/m}$ give the asserted numerical lower bound.
+\end{proof}
+Taking $m=\lceil\sqrt{2\log_2D}\rceil$ yields the classical
+upper loss coefficient $2\sqrt2$, not a new improvement.
+For each integer $N\ge3$ put $D=\lfloor(N-1)/2\rfloor$.
+Every positive 3AP step in $[N]$ is at most $D$. Averaging the
+$ p$ translates of a period-$p$ witness gives an $N$-point interval
+containing at least $N$ times its periodic density. Hence the bound
+transfers to every $N$ without a further density loss.
+
+\begin{remark}
+If witnesses occur at $D_i\to\infty$ with
+$\log D_{i+1}/\log D_i\to1$, monotonicity transfers any limiting
+coefficient bound along them to all scales by choosing the next
+$D_i$ above a given $D$. A single finite witness cannot establish
+an asymptotic coefficient. The direction and alteration criteria
+are useful gates for nonlocal parent sets allowing large-step
+progressions, but no sub-2 family is provided here.
+\end{remark}
+\begin{remark}
+A concrete nonproduct control is
+$A=\{(x,y)\in\mathbb F_{101}^2:x-y^2\in Q\}$ with
+$Q=\{3k,3k+1:0\le k\le32\}$. Horizontal sections have density
+$66/101$, avoid steps $1,2$, and on $y=0$ permit $(0,3,6)$.
+This checks scope, not an improved coefficient.
+\end{remark}
+The accompanying exact Python replay and JSON receipt provide finite
+controls, not a Lean-checked proof. Background comparison: the
+November 29 \texttt{SCALE\_COMPARISON} proof and Raff--Zeilberger,
+\texttt{arXiv:0907.2831}. The Gaussian integral is standard (NIST DLMF
+7.2.1). No claim of novelty or priority.
+\end{document}

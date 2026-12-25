@@ -73,6 +73,34 @@
       "scope": "All-length fixed-radix cyclic construction from 25,877 odd values with polynomial score loss; all sufficiently large bare lifts have equal-score APs; exact full-parity-fiber carry-free cardinality. No global coefficient improvement.",
       "members": 26,
       "manifestSha256": "64f98f4e09b5c441f592425600bac03853ab3d15b38d2ad7dce3139a5e7e8318"
+    },
+    {
+      "slug": "4c-symbolic-coloring-2026-12-25",
+      "title": "4c: symbolic-score obstruction and coloring equivalence",
+      "scope": "Universal equal-histogram witness in irreducible cores; exact clean complete-histogram rate; scoped reachable-checksum and nonlinear prefix-quadratic obstructions; cyclic integral/fractional coloring equivalence. Includes companion bare-lift paper; no new global coefficient.",
+      "members": 35,
+      "manifestSha256": "9f1f426b8ac7ba1f1c62e2706f80ce67149b2fbf4d8d432c1d90542b2997959f"
+    },
+    {
+      "slug": "4c-complete-level-tower-2026-12-25",
+      "title": "4c: complete-level and independent-row tower boundaries",
+      "scope": "Parity multi-level counting gate; explicit lower, central and high-tail full-level clashes; sharp classical all-even complete-level growing-radix floor. Independent paired-cut free-row density ceilings under explicit envelope hypotheses, distinct from Gu and Lewis signed memory. No new global coefficient.",
+      "members": 27,
+      "manifestSha256": "83dfd74768102927a97ddc80c708b04d3d9b7966eaedfc6303ff96b8105a9adb"
+    },
+    {
+      "slug": "4c-product-signed-row-2026-12-25",
+      "title": "4c: independent-product and signed-row envelopes",
+      "scope": "Exact odd-radix universally carry-free product capacity; weaker even-radix bound, finite controls distinct from theorem; necessary proper high-tail dimension window; common affine signed Gu-Lewis row envelope under explicit valid-domain conditions. No new global coefficient.",
+      "members": 21,
+      "manifestSha256": "e0ee7a4e4cac58d829de88514c6c51cd761e1295e69bd772f51647d4c3ab3834"
+    },
+    {
+      "slug": "4c-dflow-alln-direction-2026-12-25",
+      "title": "4c: exact all-N D-flow equivalence and harmonic obstructions",
+      "scope": "25 Lean declarations with main fresh replay and separate canonical Mathlib join check; exact normalized limsup/liminf bridge, finite affine alteration gate, generic trigonometric masks and robust half-period symmetry under the stated orbit-coverage hypothesis. No new global coefficient.",
+      "members": 34,
+      "manifestSha256": "f11059782fb93b66ea1b755577552b283e02eda19288209850ce9bdc3087b6d9"
     }
   ]
 }

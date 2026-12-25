@@ -1,0 +1,1 @@
+AMS-LaTeX presentation addendum to the prior immutable private packet Dot-4c-Value-Lift-Carry-2026-12-25, manifest b1446140e9354468f5760a5ea10ef9990a2e0de5764389bd597c71afd3616343. This addendum reproduces its scoped bounded-height analytic theorem and evidence boundary; no source-packet files modified. No fresh computational replay, Lean, publication or priority claim.

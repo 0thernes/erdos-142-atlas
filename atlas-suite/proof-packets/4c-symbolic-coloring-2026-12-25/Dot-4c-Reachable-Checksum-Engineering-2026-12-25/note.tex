@@ -1,0 +1,45 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Reachable carry checksums: a joint-label barrier and a full-box construction}
+\author{Research working note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For full even-radix digit boxes with optional parity guards, we bound occupied joint labels for a dissociation-certified linear checksum and quadratic score. This limits uniform averaging guarantees, not actual largest fibers. An alternating-weight checksum independently recovers the classical Behrend coefficient.
+\end{abstract}
+\begin{theorem}
+Let $B\ge4$ be even, $d\ge2$, and $g$ digit positions be parity guarded. Write $F$ for unguarded internal carry indices, $k=|F|$. Suppose a linear checksum with weights $w_i$ in $\mathbb Z$ or $\mathbb Z/Q$ has dissociated carry coefficients $\alpha_j=Bw_{j-1}-w_j$ for $j\in F$. The number $J$ of occupied joint checksum--square-score labels satisfies
+\[
+J\ge\frac{c_\epsilon B^{2-\epsilon}}{8d+1}2^{(k-5)/2}\qquad(\epsilon>0).
+\]
+Consequently this uniform pigeonhole guarantee cannot yield binary normalized loss coefficient strictly below $2$.
+\end{theorem}
+\begin{proof}
+The recurrence is $c_i+x_i+z_i-2y_i=Bc_{i+1}$ with $c_0=c_d=0$ and $c_i\in\{-1,0,1\}$. Parity forces $c_i=0$ at guarded positions. Conversely arbitrary signs at free indices are reachable: a full alphabet realizes differences in $[-2(B-1),2(B-1)]$, and a guarded alphabet realizes all even differences in $[-2(B-2),2(B-2)]$. In particular $g+k\ge d-1$.
+
+Reserve two coordinates, removing at most four adjacent carry indices, leaving $k'\ge k-4$. On other coordinates, allow binary increments $0,2$ from a common allowed baseline. Let $S$ be the translated actual checksum image. Every doubled subset sum of the remaining $\alpha_j$ lies in $BS-S$ because predecessor and successor indices are individually distinct. Doubling mod $Q$ identifies at most two elements, so $|S|^2\ge2^{k'-1}$ (over $\mathbb Z$ the stronger factor holds).
+
+The reserved coordinates have at least $B^2/4$ digit pairs. Their square sums have multiplicity $O_\epsilon(B^\epsilon)$ by $r_2(t)\le4\tau(t)$ and the elementary divisor estimate; $t=0$ is harmless. Choose scores separated by more than $8d$, losing at most factor $8d+1$, and fix a representative pair for each. Remaining binary coordinates vary square score by at most $8d$, so different chosen pair scores give disjoint score intervals. Each contributes at least $|S|$ joint labels.
+
+The box has size $B^d/2^g$. Logarithmic loss of its average-fiber guarantee (rounding costs at most $\ln2$) therefore satisfies
+\[
+ L_{\rm guide}\ge\tfrac12 d\ln2+(2-\epsilon)\ln B
+ -O_\epsilon(1)-\ln(8d+1).
+\]
+AM--GM and $\ln d=o(d)$ imply $\liminf L_{\rm guide}/\sqrt{d\ln B}\ge2\sqrt{\ln2}$ as $\epsilon\downarrow0$. Binary conversion divides by $\sqrt{\ln2}$. Bounded dimension or base gives divergent normalized loss. This is a bound on the averaging guarantee only, not on a deliberately selected larger fiber.
+\end{proof}
+\begin{theorem}
+Let $B=2^r$, $d=2r+1$ and weights $w_{2j}=0$, $w_{2j+1}=2^j$ for $0\le j<r$. Fixing both integer checksum and square sum on the full box gives AP-free fibers, one with at least
+\[
+\frac{B^d}{((B-1)^2+1)(d(B-1)^2+1)}
+\]
+points, giving the classical binary coefficient at most $2\sqrt2$.
+\end{theorem}
+\begin{proof}
+Carry coefficients are $-2^j,B2^j$. Vanishing signed sum gives $BU=V$ with $|V|\le B-1$, hence $U=V=0$; binary subset-sum uniqueness forces all carries zero. Coordinatewise midpoint equality and equal norms force triviality. The checksum range has cardinality at most $(B-1)^2+1$, the square-score range at most $d(B-1)^2+1$. Pigeonhole and $d=2r+1$, $\ln B=r\ln2$ yield loss at most $4\ln B+O(\ln d)$, or binary coefficient $2\sqrt2$.
+\end{proof}
+\section*{Scope and replay}
+Dissociation is a sufficient zero-carry certificate from checksum second difference, not necessary for all proofs using equal checksum and norm. No new universal 4c bound is established. Exact controls: 8,184 reachable paths, 24 occupied-label tests, alternating checksum cases through $r=10$. No Lean claim. Two-square identity: \href{https://mathweb.ucsd.edu/~jmckerna/Teaching/17-18/Spring/104C/l_4.pdf}{UC San Diego Gaussian-integers notes, Theorem 4.6}.
+\end{document}

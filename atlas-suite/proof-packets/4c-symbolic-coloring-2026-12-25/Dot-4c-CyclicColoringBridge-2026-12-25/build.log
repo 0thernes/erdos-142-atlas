@@ -1,0 +1,4 @@
+'FourC.CyclicColoring.no_wrap' depends on axioms: [propext, Quot.sound]
+'FourC.CyclicColoring.interval_embedding' depends on axioms: [propext, Quot.sound]
+'FourC.CyclicColoring.shift_exists' depends on axioms: [propext, Quot.sound]
+'FourC.CyclicColoring.shift_unique' depends on axioms: [propext, Quot.sound]

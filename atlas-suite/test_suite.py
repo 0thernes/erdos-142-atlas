@@ -62,6 +62,13 @@ class Audit(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),digest)
                 count+=1
         self.assertGreater(count,0)
+    def test_super_atlas_integrity(self):
+        out=subprocess.run([sys.executable,str(D/'check-super-atlas.py')],check=True,capture_output=True,text=True)
+        receipt=json.loads(out.stdout)
+        self.assertEqual(receipt['failures'],[])
+        self.assertEqual(receipt['catalogueCommit'],self.d['catalogue']['commit'])
+        self.assertGreater(receipt['checks'],100)
+        self.assertIn('Erdos-142-Super-Atlas.html',Doc((D/'index.html').read_text(encoding='utf8')).links)
     def test_deterministic(self):
         h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
         files=[D/n for n in self.names]+[p for p in (D/'roles').rglob('*') if p.is_file()]

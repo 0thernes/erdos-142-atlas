@@ -1,0 +1,35 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact cross-level arithmetic progressions in central parity-shell bands}
+\author{Research working note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+Let $B=2q+1$ with $q\ge3$, and scale the all-even digit box by two, so that words lie in $\{0,\dots,q\}^d$ and are encoded by $\sum_i2u_iB^i$. A complete scaled-score level contains all words with a fixed sum of squared scaled digits.
+\begin{theorem}
+Let $d\ge15$, $1\le m\le\lfloor q/2\rfloor$, $L_0=8m^2+6$. For any integer
+\[
+ L_0\le L\le L_0+(d-15)q^2,\qquad 2\le t\le2m^2+1,
+\]
+the union of complete levels $L,L+t$ contains a proper integer AP with midpoint score $L$ and equal endpoint scores $L+t$.
+\end{theorem}
+\begin{proof}
+Put $j=t/2$ if $t$ is even, otherwise $j=(t-3)/2$. In either case $0\le j\le m^2$. By Lagrange choose nonnegative $a_1,\dots,a_4$ with $\sum a_i^2=j$. In the first eight coordinates choose midpoint $(m,m)$ repeated four times, displacement $(a_1,-a_1,\ldots,a_4,-a_4)$. This is orthogonal to the midpoint, has squared norm $2j$, and both endpoints lie in $[0,q]^8$. In the next three coordinates choose midpoint $(2,1,1)$ and displacement $0$ if even, $(1,-1,-1)$ if odd. The latter is orthogonal, of squared norm $3$, and both endpoints are valid. These eleven midpoint coordinates contribute $L_0$.
+
+Write $L-L_0=sq^2+r$ with $s\le d-15$, $0\le r<q^2$. Fill the $d-11$ tail coordinates with $s$ copies of $q$, four nonnegative squares representing $r$ (each digit at most $q$), and zeros. Displacement is zero there. Thus the assembled midpoint $y$ has squared norm $L$, displacement $h$ satisfies $\langle y,h\rangle=0$, $\|h\|^2=t$. The endpoints $y\pm h$ have squared norm $L+t$ and are distinct. Their coordinatewise midpoint identity implies the exact integer midpoint identity under radix encoding.
+\end{proof}
+\begin{corollary}
+With $m=\lfloor q/2\rfloor$, an AP-free union of complete levels selects at most $5(d-15)+2$ levels from the stated central interval.
+\end{corollary}
+\begin{proof}
+Every pair of selected central scores avoids gaps $2$ through $2m^2+1$. Windows of $2m^2+2$ successive integers thus contain at most two selected scores. The interval has $(d-15)q^2+1$ integers, and $q^2\le5(m^2+1)$, giving the bound. More precisely, for gap prohibition $2,\ldots,T$ in an $n$-integer window, $s$ selected points need span at least $s+T(\lceil s/2\rceil-1)$: consecutive clusters have size at most two and are separated by $T$ omitted integers. Adjacent pairs with these gaps attain the minimum span. This exact packing statement is necessary, not a certificate that the corresponding complete levels are AP-free.
+\end{proof}
+\section*{Lower-tail extension}
+For $q\ge9,d\ge16$ and $14\le L<8\lfloor q/2\rfloor^2+6$, use $m=\lfloor\sqrt{(L-6)/8}\rfloor$. Then $L-(8m^2+6)\le16m+7\le q^2$, so the theorem applies. If $L\ge64$, $2m^2+1\ge L/16$. Partition each dyadic score interval with lower endpoint $2^j$, $j\ge6$, into sixteen consecutive windows of length $2^{j-4}$. Each contains at most two selected scores. Hence only $O(\log q)$ lower-tail levels may be used, and the combined lower/central count is $O(d+\log q)$.
+
+The earlier parity many-level counting bound now forces the classical binary coefficient floor $2\sqrt2$ if the AP-free union uses only complete levels in these regions. The upper extreme tail and proper value-level subfibers remain outside this theorem. No global 4c lower bound follows.
+\section*{Replay}
+Exact finite controls: 1226 nonnegative four-square representations, 69768 central APs, 221344 lower-tail controls, 112 packing tests, and recorded representative witnesses. No Lean claim.
+\end{document}
