@@ -1,0 +1,257 @@
+{
+  "status": "PASS",
+  "vertex_controls": 56354,
+  "role_extension_checks": 169062,
+  "actual_no_wrap_AP_checks": 237468,
+  "cases": [
+    {
+      "p": 17,
+      "a": 1,
+      "b": 4,
+      "K": 1,
+      "total_APs": 4,
+      "max_actual_degree": 2
+    },
+    {
+      "p": 17,
+      "a": 1,
+      "b": 8,
+      "K": 1,
+      "total_APs": 20,
+      "max_actual_degree": 3
+    },
+    {
+      "p": 17,
+      "a": 1,
+      "b": 17,
+      "K": 1,
+      "total_APs": 255,
+      "max_actual_degree": 3
+    },
+    {
+      "p": 17,
+      "a": 2,
+      "b": 4,
+      "K": 1,
+      "total_APs": 2,
+      "max_actual_degree": 1
+    },
+    {
+      "p": 17,
+      "a": 2,
+      "b": 8,
+      "K": 1,
+      "total_APs": 24,
+      "max_actual_degree": 2
+    },
+    {
+      "p": 17,
+      "a": 2,
+      "b": 17,
+      "K": 1,
+      "total_APs": 255,
+      "max_actual_degree": 3
+    },
+    {
+      "p": 31,
+      "a": 1,
+      "b": 7,
+      "K": 3,
+      "total_APs": 21,
+      "max_actual_degree": 4
+    },
+    {
+      "p": 31,
+      "a": 1,
+      "b": 15,
+      "K": 3,
+      "total_APs": 255,
+      "max_actual_degree": 8
+    },
+    {
+      "p": 31,
+      "a": 1,
+      "b": 31,
+      "K": 3,
+      "total_APs": 2511,
+      "max_actual_degree": 9
+    },
+    {
+      "p": 31,
+      "a": 2,
+      "b": 7,
+      "K": 3,
+      "total_APs": 34,
+      "max_actual_degree": 2
+    },
+    {
+      "p": 31,
+      "a": 2,
+      "b": 15,
+      "K": 3,
+      "total_APs": 274,
+      "max_actual_degree": 6
+    },
+    {
+      "p": 31,
+      "a": 2,
+      "b": 31,
+      "K": 3,
+      "total_APs": 2511,
+      "max_actual_degree": 9
+    },
+    {
+      "p": 43,
+      "a": 1,
+      "b": 10,
+      "K": 4,
+      "total_APs": 74,
+      "max_actual_degree": 4
+    },
+    {
+      "p": 43,
+      "a": 1,
+      "b": 21,
+      "K": 4,
+      "total_APs": 699,
+      "max_actual_degree": 9
+    },
+    {
+      "p": 43,
+      "a": 1,
+      "b": 43,
+      "K": 4,
+      "total_APs": 6536,
+      "max_actual_degree": 12
+    },
+    {
+      "p": 43,
+      "a": 2,
+      "b": 10,
+      "K": 4,
+      "total_APs": 68,
+      "max_actual_degree": 3
+    },
+    {
+      "p": 43,
+      "a": 2,
+      "b": 21,
+      "K": 4,
+      "total_APs": 725,
+      "max_actual_degree": 9
+    },
+    {
+      "p": 43,
+      "a": 2,
+      "b": 43,
+      "K": 4,
+      "total_APs": 6536,
+      "max_actual_degree": 12
+    },
+    {
+      "p": 61,
+      "a": 1,
+      "b": 15,
+      "K": 6,
+      "total_APs": 323,
+      "max_actual_degree": 6
+    },
+    {
+      "p": 61,
+      "a": 1,
+      "b": 30,
+      "K": 6,
+      "total_APs": 2222,
+      "max_actual_degree": 11
+    },
+    {
+      "p": 61,
+      "a": 1,
+      "b": 61,
+      "K": 6,
+      "total_APs": 19764,
+      "max_actual_degree": 18
+    },
+    {
+      "p": 61,
+      "a": 2,
+      "b": 15,
+      "K": 6,
+      "total_APs": 237,
+      "max_actual_degree": 5
+    },
+    {
+      "p": 61,
+      "a": 2,
+      "b": 30,
+      "K": 6,
+      "total_APs": 2294,
+      "max_actual_degree": 12
+    },
+    {
+      "p": 61,
+      "a": 2,
+      "b": 61,
+      "K": 6,
+      "total_APs": 19764,
+      "max_actual_degree": 18
+    },
+    {
+      "p": 97,
+      "a": 1,
+      "b": 24,
+      "K": 9,
+      "total_APs": 1154,
+      "max_actual_degree": 8
+    },
+    {
+      "p": 97,
+      "a": 1,
+      "b": 48,
+      "K": 9,
+      "total_APs": 8903,
+      "max_actual_degree": 16
+    },
+    {
+      "p": 97,
+      "a": 1,
+      "b": 97,
+      "K": 9,
+      "total_APs": 75951,
+      "max_actual_degree": 27
+    },
+    {
+      "p": 97,
+      "a": 2,
+      "b": 24,
+      "K": 9,
+      "total_APs": 1110,
+      "max_actual_degree": 7
+    },
+    {
+      "p": 97,
+      "a": 2,
+      "b": 48,
+      "K": 9,
+      "total_APs": 8991,
+      "max_actual_degree": 15
+    },
+    {
+      "p": 97,
+      "a": 2,
+      "b": 97,
+      "K": 9,
+      "total_APs": 75951,
+      "max_actual_degree": 27
+    }
+  ],
+  "large_control": {
+    "p": 100000007,
+    "K": 3125000,
+    "Rupper": 29,
+    "Hupper": 290029,
+    "G": 1,
+    "delta": 1,
+    "each_role_count": 3125000
+  }
+}

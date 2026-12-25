@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "even_pair_checks": 1502,
+  "root_pair_checks": 518,
+  "cyclotomic_integer_checks": 6411,
+  "differencing_checks": 7968,
+  "exact_resultants": {
+    "2": "8",
+    "3": "324",
+    "4": "51200",
+    "5": "30250000",
+    "6": "67312207872",
+    "7": "573716316045376",
+    "8": "19013538952721203200"
+  }
+}

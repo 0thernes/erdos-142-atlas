@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "short_pair_AP_checks": 264159,
+  "positive_definite_lattice_checks": 1130,
+  "cubic_differencing_checks": 15774,
+  "cases": [
+    {
+      "p": 7,
+      "t": 1,
+      "K": 0,
+      "eligible": 0,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 13,
+      "t": 7,
+      "K": 1,
+      "eligible": 1,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 19,
+      "t": 16,
+      "K": 1,
+      "eligible": 1,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 31,
+      "t": 8,
+      "K": 3,
+      "eligible": 3,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 37,
+      "t": 33,
+      "K": 3,
+      "eligible": 3,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 61,
+      "t": 56,
+      "K": 6,
+      "eligible": 5,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 97,
+      "t": 20,
+      "K": 9,
+      "eligible": 8,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 1009,
+      "t": 211,
+      "K": 100,
+      "eligible": 80,
+      "bound_nonvacuous": false
+    },
+    {
+      "p": 100003,
+      "t": 97629,
+      "K": 10000,
+      "eligible": 8002,
+      "bound_nonvacuous": true
+    },
+    {
+      "p": 1000003,
+      "t": 833502,
+      "K": 100000,
+      "eligible": 79950,
+      "bound_nonvacuous": true
+    }
+  ]
+}

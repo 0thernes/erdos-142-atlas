@@ -1,0 +1,91 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{A short-step Fourier obstruction to cubic translated fibers}
+\author{Research verification note}
+\maketitle
+Let $p\ge7$ be prime with $p\equiv1\pmod3$, $\alpha\ne0$ in
+$\mathbb F_p$, and define
+\[
+A=\{u+pv\in\mathbb Z/p^2:v-\alpha u^3\in B\},\qquad
+B\subset\mathbb F_p.
+\]
+Write $K=\min(D,\lfloor p/10\rfloor)$ and $\delta=|B|/p$.
+\begin{theorem}
+If $A$ avoids all periodic AP steps $1,\ldots,D$ and
+$K\ge20\sqrt p$, then
+\[
+\delta\le\min\left(1,\frac{4\sqrt2,p^{3/4}(2+\log p)^2}{K}\right).
+\]
+\end{theorem}
+\begin{proof}
+Choose a nontrivial cube root of unity $\zeta$, set
+$t=(\zeta-1)^{-1}$ and $C=\alpha(3t^2-3t+1)=-6\alpha t\ne0$.
+Here $3t^2+3t+1=0$ in $\mathbb F_p$.
+If $1\le d\le K$ and the ordinary representative $u=td$ lies
+in $J=[K,p-1-K]$, both $u\pm d$ remain ordinary low digits.
+Also $u+d=\zeta u$ modulo $p$. For any $b\in B$ choose high digit
+$v=\alpha u^3+b$ modulo $p$. The residual labels at the ordinary
+steps about $x=u+pv$ are
+$b+Cd^3,b,b$. Therefore $B-B$ avoids each such $Cd^3$.
+Let $W(z)$ count the eligible $d$ giving $Cd^3=z$; the weighted
+difference incidence against $B$ is zero.
+
+The lattice $\Lambda=\{(d,u):u\equiv td\pmod p\}$ has
+determinant $p$. Its nonzero vectors satisfy the positive definite
+form $Q=d^2+3du+3u^2$ divisible by $p$, and $0<Q\le4(d^2+u^2)$,
+so its shortest vector length $\lambda\ge\sqrt p/2$.
+Elementary pigeonholing gives $\lambda\le2\sqrt p$.
+Choose a primitive shortest vector and extend it to a lattice basis.
+Reducing the parallel projection of the second vector to
+at most $\lambda/2$ leaves perpendicular component $p/\lambda$.
+Thus its fundamental cell diameter is at most
+$1.5\lambda+p/\lambda\le5\sqrt p$.
+The rectangle for $d\in[1,K]$, $u\in J$ has side lengths
+$K,p-2K$ using half-integer boundaries. Every point in the
+rectangle inset by $5\sqrt p$ on each side is covered by a
+fundamental cell anchored in the original rectangle. Hence the
+eligible count $N$ satisfies
+\[
+Np\ge(K-10\sqrt p)_+(p-2K-10\sqrt p)_+.
+\]
+Under $20\sqrt p\le K\le p/10$, this implies $N\ge K/4$.
+
+For any cubic polynomial $P$ with nonzero cubic coefficient, set
+$G=\sum_x e_p(P(x))$. Expanding the squared magnitude by shifts
+$h$ gives $\sum_h\sum_xe_p(P(x+h)-P(x))$. At $h=0$ the sum is $p$;
+at nonzero $h$ the exponent is a quadratic with nonzero leading
+coefficient because $p\ne3$, so the complete sum has magnitude
+$\sqrt p$. Thus $|G|\le\sqrt2 p^{3/4}$.
+For an interval indicator the unnormalized Fourier $L^1$ norm
+is at most $p(2+\log p)$ by the geometric progression bound
+$p/(2|\xi|)$ on centered nonzero frequencies and the harmonic sum.
+Complete both interval indicators $d\in[1,K]$ and $td\in J$
+in the transform of $W$. At a nonzero frequency the inner complete
+polynomial retains a nonzero cubic coefficient. Therefore
+\[
+\max_{\xi\ne0}|\widehat W(\xi)|
+\le\sqrt2 p^{3/4}(2+\log p)^2.
+\]
+Fourier inversion and Parseval on the vanishing weighted difference
+incidence give $N|B|^2/p\le\max_{\xi\ne0}|\widehat W(\xi)|\,|B|$.
+Use $N\ge K/4$ to conclude. Distinct cube values are not assumed,
+since the nonnegative weight $W$ incorporates multiplicities.
+\end{proof}
+If $D<p^2$ (necessary for nonempty periodic words) and
+$p\le D^{4/3-\varepsilon}$ for fixed $\varepsilon>0$, the theorem
+gives polynomial density loss along growing such families:
+for $p\le10D$, $K\asymp p>\sqrt D$; otherwise $K=D$.
+It excludes a finite square-root-log coefficient for this cubic
+complete translated-fiber architecture in the stated range.
+It has no conclusion for $p\equiv2\pmod3$, where the cube-root
+pair mechanism is absent, or for larger primes, arbitrary
+translations, proper partial fibers, and general nonlinear sets.
+
+Exact finite tests accompany the proof: low pair AP identities,
+positive definite lattice congruences, cubic differencing coefficients,
+and eligible counts including primes where $K\ge20\sqrt p$.
+No Lean theorem, global 4c obstruction, or new coefficient is claimed.
+\end{document}

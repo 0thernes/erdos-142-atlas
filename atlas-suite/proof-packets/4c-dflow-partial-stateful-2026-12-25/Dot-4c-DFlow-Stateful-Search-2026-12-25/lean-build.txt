@@ -1,0 +1,7 @@
+'ThickCarry.fine_residual_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickCarry.coarse_interval_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickCarry.robust_adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThickCarry.l2_counterexample' does not depend on any axioms
+'ThickCarry.binary_root_lower' does not depend on any axioms
+'ThickCarry.binary_root_upper' does not depend on any axioms
+'ThickCarry.binary_root_above_sqrt2' does not depend on any axioms

@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title[Hybrid interval--residue carry gates]{Hybrid interval--residue carry-free gates: parity split and a bounded state classification}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+For mixed interval and residue chunks we prove an exact carry
+relation, a half-density obstruction for odd residue moduli,
+and a weaker bound for even moduli. An exact finite enumeration
+closes two-state examples at the first even-modulus case.
+General even-modulus graphs and partial selections remain open.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+
+\section{Exact hybrid chunk relation}
+Fix integers $h,q\ge2$. At a digit place use base
+$B=hqL+r$, $0\le r<q$. A category $(a,b)$ with
+$0\le a<h$, $0\le b<q$ represents the $L$ digits
+$qLa+b+qu$ for $0\le u<L$. Omit the final $r$ extra base digits.
+Each category word is FULLY lifted, with all fine choices.
+For three categories of coarse indices $a_x,a_y,a_z$ and residue
+indices $b_x,b_y,b_z$, write $A=a_x+a_z-2a_y$,
+$R=b_x+b_z-2b_y$. The exact carry equation at entering and
+exiting carries $c,c'\in\{-1,0,1\}$ is
+\[
+ u_x+u_z-2u_y=L(hc'-A)+(rc'-c-R)/q.
+\]
+As established in the full interval theorem, the fine residual
+assumes all integers in $[-2(L-1),2(L-1)]$.
+Therefore the relation is exact when the right side is integral
+and belongs to that interval.
+For $r=0$, the quotient $( -c-R)/q$, when integral, belongs
+to $\{-1,0,1\}$. For $L\ge3$ transition feasibility is exactly
+\[
+ q\mid(c+R),\qquad |hc'-A|\le1.
+\]
+For arbitrary $r$, the integral quotient $e=(rc'-c-R)/q$
+has $|e|\le2$ because $|rc'-c-R|\le3q-2$.
+For $L\ge4$ feasibility is exactly
+$|hc'-A|\le1$, or $hc'-A=2,e=-2$,
+or $hc'-A=-2,e=2$, in addition to divisibility.
+These include the boundary cases; no continuous approximation
+is required. Three full lifted words with carries starting
+and ending at zero give an actual integer AP by telescoping.
+
+\section{Exact parity split for $r=0$}
+Let $S\subset([h]\times[q])^n$ be any accepted category language
+(indexing both alphabets from zero and digit positions from least
+significant to most significant). Assume its full lift is a
+CARRY-FREE PRESELECTION: every accepted integer AP must have
+all carries zero; a later score is not included in this test.
+Fix the initial residue $b_0$ and final coarse index $a_{n-1}$.
+The other information is exactly the combined symbols
+$(a_i,b_{i+1})$ for $0\le i<n-1$. This is only a reindexing,
+not a loss of information.
+
+\begin{theorem}
+For odd $q$, the density of the full lift is at most $2^{1-n}$.
+For even $q$, its density is at most $((h-1)/h)^{n-1}$.
+In particular $h=2$ gives the half-density bound also for even $q$.
+No state-width assumption is needed.
+\end{theorem}
+\begin{proof}
+For odd $q$ let $t$ denote the inverse of two modulo $q$.
+For even $h$ pair coarse indices $a$ and $a+h/2$ for
+$0\le a<h/2$. Pair each combined symbol $(a,b)$ with
+$(a+h/2,b-t\pmod q)$, a perfect matching over all $hq$
+symbols. For odd $h$ define a permutation on combined symbols:
+$a'=a+(h-1)/2\pmod h$, $\sigma=\operatorname{sgn}(a-a')$,
+and $b'=b+\sigma t\pmod q$. The coarse index advances by an
+increment coprime to $h$, so each permutation cycle has length
+a multiple of $h\ge3$. Thus its undirected edges are distinct
+and every vertex lies on two, each given weight $1/2$.
+In both cases pair weights cover each symbol with total one
+and their sum equals $hq/2$.
+
+Suppose distinct $W,V\in S$ share the fixed initial/final labels
+and lie in one product of these weighted pairs on combined
+symbols. Use endpoint category words both $W$, midpoint $V$.
+At coordinate $i$ choose outgoing carry
+$c_{i+1}=\operatorname{sgn}(a_i^W-a_i^V)$, zero if equal.
+Every paired coarse difference is a half or near-half, hence
+$|hc_{i+1}-2(a_i^W-a_i^V)|\le1$.
+The paired next-residue rule gives
+$c_{i+1}+2(b_{i+1}^W-b_{i+1}^V)\equiv0\pmod q$,
+in either pair orientation. At the initial position the residues
+are equal and $c_0=0$; the final coarse indices are equal so
+$c_n=0$. All carry transitions are feasible by the exact
+relation. At least one carry is nonzero, hence a proper AP with
+carry exists in the full lift, contradiction. Thus each product
+pair clique contains at most one accepted combined-symbol word.
+Weighted sum bounds each fixed-boundary fibre by $(hq/2)^{n-1}$.
+There are $hq$ fixed-boundary choices. Each category word
+represents $L^n$ actual words, so division by $(hqL)^n$
+proves the density bound.
+
+For even $q$ (indeed any $q$) use the disjoint pairs
+$(h-1,b)$ with $(0,b+1\pmod q)$, $b\in[q]$, and singleton
+combined symbols for every other coarse index. These
+$q+(h-2)q=(h-1)q$ sets partition the alphabet.
+Use endpoint category words $W,V$ and midpoint $W$.
+At any differing pair coordinate $i$, choose $c_{i+1}$
+as the sign of $a_i^V-a_i^W$. Then
+$|hc_{i+1}-(a_i^V-a_i^W)|=1$.
+The next residue pairing ensures
+$c_{i+1}+b_{i+1}^V-b_{i+1}^W\equiv0\pmod q$ in either
+orientation. Equal combined symbols use zero carry.
+Again initial/final constraints hold, and distinct words
+would give a proper carried AP. Each product set contains at
+most one accepted word. Counting $(hq)((h-1)q)^{n-1}$
+category words and dividing by $(hq)^n$ proves the second bound.
+\end{proof}
+
+For even $q,h\ge3$ this bound is weaker than half and leaves
+a genuine gap; odd-$q$ argument cannot be extrapolated using
+the inverse of two modulo an even number. For nonzero radix
+remainder these product pairing proofs are not asserted.
+
+\section{Exact bounded graph classification}
+The attached independent C++ exhaustive enumerator implements
+the exact finite product carry gate for homogeneous deterministic
+partial graphs, unique start, every accepting subset, with at
+most two reachable states. The flag tracks whether ANY carry
+has been nonzero. A terminal carry-zero product state with
+flag true and all three graph states accepting is an exact
+counterexample in the full chunk lift; it is not merely an
+overapproximation. For fixed $h,q,r$, the relation is stable
+for $L\ge3$ if $r=0$ and $L\ge4$ otherwise.
+
+For $h=3,q=2,r=0$ it enumerates all $3^{12}=531441$ labelled
+two-state partial transition graphs, of which 484785 have both
+states reachable, and checks 36447 safe accepting subsets.
+Co-reachable strongly connected component matrices reduce to
+29 canonical forms. For each irreducible $2\times2$ matrix
+$\begin{pmatrix}a&b\\c&d\end{pmatrix}$ the exact checks
+$a,d\le3$ and $(3-a)(3-d)\ge bc$ establish Perron root at most 3;
+singleton components have diagonal at most 3.
+There are 19 nonempty safe one-state alphabets, all with at most
+three categories. Thus the maximum normalized category growth
+in this class is $3/6=1/2$, attained by a fixed residue class.
+
+A separate exact remainder enumeration gives the same upper bound
+for $h=3,q=2,r=1$, with 43031 safe accepting subsets,
+29 component forms and 23 safe nonempty one-state alphabets.
+For $h=2,q=2,r=1$ it checks all $3^8=6561$ two-state graphs,
+5265 reachable, 1802 safe accepting subsets, 11 component
+forms, and 8 safe one-state alphabets; normalized category rate
+at most $2/4=1/2$. Code uses the corresponding exact remainder
+relation. With omitted extra digits, normalized fine-digit rate
+is no larger than category rate, and approaches it as $L\to\infty$.
+These are exact finite-class upper bounds, not a conclusion
+for all graphs or all even-modulus hybrid languages.
+
+\section{Scope}
+A carry-free preselection with normalized density rate
+$2^{-a}$ per digit, $a<1$, could improve the usual squared-norm
+score transfer, with coefficient $2\sqrt{2a}$ when optimized.
+No such hybrid family is established here. The odd-$q$ and
+two-coarse-category theorems rule out that particular full-chunk
+preselection route. The general even-$q$, $h\ge3$ case remains
+open beyond tested classes. Nonuniform-width LP and larger
+graph/block exploratory searches found no positive candidate,
+but are not asserted as proof of impossibility; one block-SAT
+case was not completed. Partial chunk fibres, score-aware
+carry elimination and unrestricted progression-free sets remain
+outside the bounds. No priority or global 4c claim.
+\end{document}

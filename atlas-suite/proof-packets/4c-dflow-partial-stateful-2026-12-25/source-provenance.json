@@ -1,0 +1,122 @@
+{
+  "Dot-4c-DFlow-Monomial-SkewLift-2026-12-25": {
+    "sourceManifestSha256": "f03411e80d5348347c631fb60ba842afc6f91db480b47b58cc5452064ae7b506",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "b46ec40edc1ef9bd66dfcddcbf2b4daef7332deb5257ac1acf3d6acb1dc9dd3e",
+        "publicSha256": "b46ec40edc1ef9bd66dfcddcbf2b4daef7332deb5257ac1acf3d6acb1dc9dd3e"
+      },
+      "note.tex": {
+        "originalSha256": "ffc51a82b5b17e777b0277da574fb9ae50101c4b4d2a4dfc2c7441c8cc1d0e9c",
+        "publicSha256": "8d5b7e07d2844c8a76b76b47f3aef8ebc8105ee8d13b532e716ac560dc3c1cf6"
+      },
+      "README.md": {
+        "originalSha256": "dacda63f7963506eb648590f7540f99055ea4a0f4c8fa0859b15835c94474bab",
+        "publicSha256": "056227e755973d65c4681413f1df19a0c5bab183eaf5d44b3e8ffefba3a2ac55"
+      },
+      "result.json": {
+        "originalSha256": "583560b636fe1b9d749eca012b28d85d02753837714c3c8bdf8cedb21ce60e0d",
+        "publicSha256": "bf8a1e25ee450d933a15ce17c0cf7da450c955c502641e8b308ee5da04c97ee9"
+      },
+      "verify.py": {
+        "originalSha256": "a77dcde48f0bcdeeca06ae512222c9b955b57429b86448f73af108c65e3479aa",
+        "publicSha256": "660fea9c83034530f6bbda12f2d154aab2b258aaecd16ab27122e358d97458c2"
+      }
+    }
+  },
+  "Dot-4c-DFlow-PartialFiber-LabelGraphs-2026-12-25": {
+    "sourceManifestSha256": "ab29147e57248d7e886b309dd7b34e6a7efccfe22ca731f3127a100644996920",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "e0d8b6811ea5f3e2da0d9bb386657a997226ea77ca9286c16ca797f1eb36ce44",
+        "publicSha256": "e0d8b6811ea5f3e2da0d9bb386657a997226ea77ca9286c16ca797f1eb36ce44"
+      },
+      "note.tex": {
+        "originalSha256": "a980abf95b586956a45a3683a55e090d4932ee655e5521492e6941d6d36560e6",
+        "publicSha256": "ea28ff4c11658088f214e2a280f279c2727d98c3f2bb2871ab0bb66e9a1a3fc6"
+      },
+      "README.md": {
+        "originalSha256": "d162534a7529176ab222a6b6f3cdbe07f04c66273bf0631afd9bada234611d5b",
+        "publicSha256": "4ef110cdf6e78080c97ad7b874701c947d06f01e463199dc7de1e734ddbd717a"
+      },
+      "result.json": {
+        "originalSha256": "5c03d79bbc7ff39fadaa9fc290a4e0e812a1a387b2330629ce2b41d1256bb340",
+        "publicSha256": "f6e6abb1bb17cd23600fc0a2c0c93ce710bedee71397d1657fdfbbf598773f07"
+      },
+      "verify.py": {
+        "originalSha256": "7286a1d1506d86a5148fa17d0d690ddf3c0674b3fda57485fcdbc8f21971cad0",
+        "publicSha256": "9c68b6c0504394b5625d8c80e1b7027fd6097b67b35aea008c285907cb17028b"
+      }
+    }
+  },
+  "Dot-4c-DFlow-CrossLabel-Classes-2026-12-25": {
+    "sourceManifestSha256": "2e3c4e47193d3cdf5380a82b71c1d39764013006447e4d214aa74d5212420bba",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "5e325d99c7a1eed618a8bf482f2ac7dad5825a28e67c29e4688a608e810b9994",
+        "publicSha256": "5e325d99c7a1eed618a8bf482f2ac7dad5825a28e67c29e4688a608e810b9994"
+      },
+      "note.tex": {
+        "originalSha256": "eb6928e7b976ed656a9d9c444856c395eef2d78dd60b8a0aeab363375e78903c",
+        "publicSha256": "6dc33a6593a720268bf57160aa2f8762749d270186f18b3fc2c52a60b3f55e16"
+      },
+      "README.md": {
+        "originalSha256": "bbb1828ad1165dc031641600a6657ee4137301d7cd3e64d05dcf1abbfc1498c1",
+        "publicSha256": "9693f498a41fce8661dd9cbdb601849ed4bdc4ab5703864ee89f81b05967002b"
+      },
+      "result.json": {
+        "originalSha256": "dd64855e82195570d10a886b99b8282c52e493b03b5c9462b168a8285be875e2",
+        "publicSha256": "0685d74b38aae3557bf7331a4773abee6276d8e80b093cad409e4062477d9444"
+      },
+      "verify.py": {
+        "originalSha256": "ad01d6f95fb13bc04ead1b692054c14672412aa278358ef5d74428f839567108",
+        "publicSha256": "a849f16c15e0aac5e9140807d9dbc35c8bf2e4ffd3db9afa065783be84af20e4"
+      }
+    }
+  },
+  "Dot-4c-DFlow-Stateful-Search-2026-12-25": {
+    "sourceManifestSha256": "512e9a118936699ddf3919248388e43cad1ad5ed9d5d272168f43941b3e02646",
+    "files": {
+      "README.md": {
+        "originalSha256": "586ce2f8a72928cfad2ad2cf39280972683808f26c1cd965cbd6e12034ef219f",
+        "publicSha256": "8f30f8232f73580c12faf5c8ceaa7af0e689a9a173be1ae32bde7cde43f22067"
+      },
+      "paper.tex": {
+        "originalSha256": "eedb5199c872b5882be14675989a395ce3c1d32a731ba30e97f78e0f05c2cb9b",
+        "publicSha256": "07e38cf50ee14a426a69bf9e4061aafd0c9ec2103a539bef270a11a08bba55b4"
+      },
+      "paper.pdf": {
+        "originalSha256": "1be4e850da1102ce3242590e40ee4a16f94383558240eb1cbdf53544522599de",
+        "publicSha256": "1be4e850da1102ce3242590e40ee4a16f94383558240eb1cbdf53544522599de"
+      },
+      "tex-build.txt": {
+        "originalSha256": "6321b3d64efb8e41697d6aecec1117d149b1e7e4b38fd29af394a1d717c1813f",
+        "publicSha256": "f82659e54783ae8555a9a636bc2ad7466bd66319f383ee49e735d2c92c155827"
+      },
+      "verify.py": {
+        "originalSha256": "6c7c38773aab7136125a39140851cd4cfa22575d046b04ba17155b1368d5b57b",
+        "publicSha256": "e51d50c6f2df0774b2ca2a834e6fef961c4b66474256228e2eb657744808ae4d"
+      },
+      "verified.json": {
+        "originalSha256": "c9693494852e3f6834d557ca7ae9e8b97ed76cfc86224ff8ec96cc8c7e1f4749",
+        "publicSha256": "7811310e4a242a5b202e0c9e151bdc1d3c5366282d8fc6583821fb3d68718764"
+      },
+      "verify.log": {
+        "originalSha256": "ead3413274f8d1298e57ed552f040c977cd1815437d977e7e68625cc0b5f6f12",
+        "publicSha256": "5b4bf5217d904783e23e911b9d22b78f6351413d58fcc73ed3abbed296e700b6"
+      },
+      "ThickCarry.lean": {
+        "originalSha256": "09ae36e7fe5ca65e7167edef411c5c3b0f1efc04257b009d741fa29e747456a3",
+        "publicSha256": "a203980d058a16d0f77221718c80c8a5c55298b7e5dbc8b55b7187f3cf16b97d"
+      },
+      "lean-build.txt": {
+        "originalSha256": "8b89439621e43eddf7e51917d68bdd68792cab0549a6e6b5bd1c6b36e5e5e191",
+        "publicSha256": "0025d0be08cad0be6e878c68aa482e8a2e5ca91176686d4a94a867c9cceb071e"
+      },
+      "lean-receipt.txt": {
+        "originalSha256": "9ed042c008ae80118a5c38ec085c9012d7723a6450ac8d1a0506974ba39dc2cf",
+        "publicSha256": "7154f9c15feb31cf5427e38489d9ea18f8c667f422c54505e5396b6ac242691a"
+      }
+    }
+  }
+}

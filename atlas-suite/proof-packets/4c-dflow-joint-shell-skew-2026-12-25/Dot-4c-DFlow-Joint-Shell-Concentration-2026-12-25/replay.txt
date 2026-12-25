@@ -1,0 +1,11 @@
+{
+  "scalar_controls": 5,
+  "asymptotic_area_controls": 100,
+  "determinant_controls": 2000,
+  "negative_area_control": 1,
+  "dichotomy_controls": 12632,
+  "digit_pair_phase_controls": 125760,
+  "pair_score_bin_controls": 116,
+  "max_observed_pair_count": 9
+}
+EXACT REPLAY PASS

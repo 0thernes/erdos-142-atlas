@@ -1,0 +1,4 @@
+'runThreshold' does not depend on any axioms
+'strengthenedThreshold' does not depend on any axioms
+'exponentBalance' does not depend on any axioms
+'pairExponent' does not depend on any axioms

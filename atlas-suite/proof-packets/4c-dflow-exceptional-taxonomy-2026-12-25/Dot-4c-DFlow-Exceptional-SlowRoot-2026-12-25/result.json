@@ -1,0 +1,208 @@
+{
+  "status": "PASS",
+  "integer_recurrence_coordinate_checks": 330009,
+  "mask_coordinate_checks": 32,
+  "random_fast_coordinate_checks": 2640072,
+  "cases": [
+    {
+      "p": 10007,
+      "D": 2501,
+      "r": 1,
+      "s": 3,
+      "q": 100,
+      "exact_min_centered": 100,
+      "mask_witnesses": [
+        {
+          "i": 1,
+          "j": 50,
+          "residues": [
+            50,
+            50,
+            50,
+            5000
+          ]
+        }
+      ],
+      "random_fast_observations": [
+        {
+          "min_centered": 65,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 74,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 59,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 86,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 77,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 23,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 92,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 9,
+          "above_guaranteed_threshold": true
+        }
+      ]
+    },
+    {
+      "p": 64007,
+      "D": 16001,
+      "r": 2,
+      "s": 3,
+      "q": 40,
+      "exact_min_centered": 1567,
+      "mask_witnesses": [
+        {
+          "i": 1,
+          "j": 800,
+          "residues": [
+            800,
+            800,
+            800,
+            32000,
+            63867
+          ]
+        },
+        {
+          "i": 2,
+          "j": 20,
+          "residues": [
+            20,
+            20,
+            20,
+            800,
+            32000
+          ]
+        }
+      ],
+      "random_fast_observations": [
+        {
+          "min_centered": 535,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 964,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 1381,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 1157,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 741,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 1166,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 927,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 1001,
+          "above_guaranteed_threshold": true
+        }
+      ]
+    },
+    {
+      "p": 160001,
+      "D": 40000,
+      "r": 3,
+      "s": 3,
+      "q": 20,
+      "exact_min_centered": 7981,
+      "mask_witnesses": [
+        {
+          "i": 1,
+          "j": 4000,
+          "residues": [
+            4000,
+            4000,
+            4000,
+            80000,
+            159991,
+            159801
+          ]
+        },
+        {
+          "i": 2,
+          "j": 200,
+          "residues": [
+            200,
+            200,
+            200,
+            4000,
+            80000,
+            159991
+          ]
+        },
+        {
+          "i": 3,
+          "j": 10,
+          "residues": [
+            10,
+            10,
+            10,
+            200,
+            4000,
+            80000
+          ]
+        }
+      ],
+      "random_fast_observations": [
+        {
+          "min_centered": 3959,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 3816,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 6137,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 4872,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 4078,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 5870,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 6485,
+          "above_guaranteed_threshold": true
+        },
+        {
+          "min_centered": 3192,
+          "above_guaranteed_threshold": true
+        }
+      ]
+    }
+  ]
+}

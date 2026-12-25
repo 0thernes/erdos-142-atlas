@@ -1,0 +1,100 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{Actual APs in nonlinear polynomially shifted partial fibers}
+\author{Research verification note}
+\maketitle
+Let $p>n\ge2$ be an odd prime and fixed degree respectively,
+$\alpha\ne0$, and $g\in\mathbb F_p[X]$ have degree exactly $n$.
+For sets $B,U\subset\mathbb F_p$ retain the encoded points
+\[
+A=\{l+pv\bmod p^2:b_0=v-\alpha l^2\in B,\ l-g(b_0)\in U\}.
+\]
+Its density is $\delta_B\delta_U$.
+Put $G_B=\|\widehat B\|_1/p$, $G_U=\|\widehat U\|_1/p$,
+$R=2+\log p$, and $\epsilon_n=2^{1-n}$.
+
+\begin{theorem}
+For integer $1\le K\le\min(D,p/10)$, define
+\[
+\begin{aligned}
+E_n&=[2Kp^{2-\epsilon_n}+(K+2p)p]G_B^3G_U^3,\\
+E_{\rm lin}&=p^{5/2}R^2G_B^3\delta_U^3.
+\end{aligned}
+\]
+If $(p^2K/2)(\delta_B\delta_U)^3>E_n+E_{\rm lin}$,
+then $A$ contains an ordinary no-wrap AP of positive step at most $D$.
+\end{theorem}
+\begin{proof}
+Use low midpoint $l\in J=[K,p-1-K]$ and $1\le d\le K$.
+For fixed high digit the low sites $l+i d$ stay in range.
+Put $h_0=0$, $h_\pm=-\alpha d^2\mp2\alpha ld$,
+$b_i=b+h_i$, $r_i=l+i d-g(b_i)$.
+The product of the six indicators $1_B(b_i)1_U(r_i)$
+counts actual ordinary short APs when summed over $l,d,b$.
+
+Expand the six indicators by Fourier inversion with frequencies
+$\xi_i,\eta_i$, normalization $p^{-6}$. The exponent in $b$ is
+\[
+P(b)=\sum_i\xi_i(b+h_i)+\sum_i\eta_i(l+i d)
+-\sum_i\eta_i g(b+h_i).
+\]
+All zero frequencies contribute
+$|J|Kp(\delta_B\delta_U)^3\ge(p^2K/2)(\delta_B\delta_U)^3$.
+
+First suppose $\eta$ not identically zero. If $E=\sum_i\eta_i\ne0$,
+the coefficient of $b^n$ is $-g_nE\ne0$. The elementary complete
+Weyl bound for fixed degree $n$ gives magnitude
+$\le2p^{1-\epsilon_n}$ after summing $b$.
+This bound follows by repeated differencing from the exact quadratic
+Gauss magnitude: if $C_j\le2$ bounds degree $j$, squaring and
+shifting gives $C_{j+1}\le\sqrt{1+C_j}\le2$, with the
+exponent loss halved and leading coefficient nonzero since $p>n$.
+
+If $E=0$ and $\eta\ne0$, the coefficient of $b^{n-1}$ is
+$-n g_n\sum_i\eta_i h_i$ for $n\ge3$, with extra
+$\sum_i\xi_i$ for $n=2$. Here
+$\sum_i\eta_i h_i=-\alpha(\eta_-+\eta_+)d^2+
+2\alpha(\eta_- -\eta_+)ld$.
+When $\eta_-\ne\eta_+$ it vanishes at at most one $l$ per
+$d$. When they are equal nonzero, for $n\ge3$ it is
+nonzero at every $d\ne0$; for $n=2$ at most two $d$ roots
+are exceptional. Thus at most $K+2p$ pairs can lose the
+next degree. For the rest apply the degree-$(n-1)$ complete
+bound (nonconstant linear sum zero); on exceptions use $p$.
+Summing absolute frequency weights bounded by
+$p^6G_B^3G_U^3$ gives precisely error $E_n$.
+
+If $\eta_i=0$ for all $i$ and $\xi\ne0$, summing $b$ forces
+$\sum\xi_i=0$. The remaining phase is
+$-\alpha(\xi_++\xi_-)d^2+2\alpha(\xi_- -\xi_+)ld$.
+Complete the ordinary $l,d$ interval indicators by Fourier
+inversion; normalized $L^1$ factors at most $R$ each.
+If the $ld$ coefficient is nonzero, summing $l$ leaves a unique
+$d$, magnitude $p$. Otherwise the $d^2$ coefficient is nonzero
+(as $p$ odd and $\xi$ not all zero), giving at most $p^{3/2}$.
+Sum the B frequency weights bounded by $p^3G_B^3$, include the
+factor $|U|^3$ and normalization $p^{-5}$ after the $b$ sum.
+This gives $E_{\rm lin}$. The main term dominates both errors,
+proving actual positive-step AP existence.
+\end{proof}
+For growing $D,p$ with $D<p^2$, $p\le D^{2-\eta}$ for fixed
+$\eta>0$, $\delta_B\delta_U\ge\exp(-C\sqrt{\log D})$ and
+$G_B,G_U=p^{o(1)}$, both densities are $p^{-o(1)}$.
+Taking $K=\lfloor\min(D,p/10)\rfloor$ gives
+$K\ge p^{1/2+c}$ for some $c>0$ eventually.
+For fixed $n$, the nonlinear error relative to main tends
+to zero by the positive Weyl exponent $\epsilon_n$;
+the linear error relative tends to zero by $K\gg\sqrt p$
+with a fixed polynomial gap. Thus this low-spectral fixed-degree
+polynomial translated-low-fiber architecture cannot achieve a finite
+square-root-log coefficient in the stated range.
+This does not cover arbitrary high-spectral masks, growing selector
+degree, non-polynomial selectors, arbitrary incomplete low fibers,
+or another high translation $f$. No general 4c or Lean theorem claimed.
+
+Exact finite controls independently verify actual memberships,
+binomial expansions, degree cases and exceptional counts.
+\end{document}

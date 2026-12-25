@@ -1,0 +1,466 @@
+[
+  {
+    "packet": "Dot-4c-DFlow-Carry-Moments-2026-12-25",
+    "originalManifestSha256": "7fa8970a54d901b65e170a4dc67daa96210c32daec0ab4c68cff61700ce96ef1",
+    "originalManifestMembers": [
+      {
+        "file": "README.md",
+        "sha256": "e2cd934098a95292134b6bf0bfcd5e3bc0ea0e694468f3ee0f12952cd032c44d"
+      },
+      {
+        "file": "paper.tex",
+        "sha256": "b267fc3847a47acac5f83bb9bf7d70c865d2e49e193cc76846a19d857be4916d"
+      },
+      {
+        "file": "paper.pdf",
+        "sha256": "12a961e9d9ff84432510b8b5739b0beae32f980a1efe84ab458c97a038471c18"
+      },
+      {
+        "file": "tex-build.txt",
+        "sha256": "a54d02a50aa3f9a17700d38fddf9ea93b5e8ddee384ed0f898b8201e2838533b"
+      },
+      {
+        "file": "verify.py",
+        "sha256": "2c4dc1fd770723fcd2ed6e597dc48290321fe97327eafc9daea2b19eb6373f26"
+      },
+      {
+        "file": "verified.json",
+        "sha256": "1f62da5d9b68a8c734a3cf58605a6337746ae93ae95ce03b583cff007e6e779c"
+      },
+      {
+        "file": "verify.log",
+        "sha256": "d6421da8bf9b4b163806295667ba30660a279cceb33bfaf020d22a91270805aa"
+      },
+      {
+        "file": "CarryMoments.lean",
+        "sha256": "4b80a1b7e98140caa44a21c09c925c7c16eee772b37bc1c9adb609ea52b18f28"
+      },
+      {
+        "file": "CarryMoments.olean",
+        "sha256": "37e3b00c708aaacf45cd8f261dc861b6744f48c0b16926502076edaad2759246"
+      },
+      {
+        "file": "lean-build.txt",
+        "sha256": "c76ae428853ae5dac08ee814e4967b641170d8a914c0026b131a29f8972d3a80"
+      },
+      {
+        "file": "lean-receipt.txt",
+        "sha256": "d852381f35631a1d3555f90f966170c9067ba1d3f82b1008598d17c916c7ddd0"
+      }
+    ],
+    "publicFiles": [
+      {
+        "file": "README.md",
+        "originalSha256": "e2cd934098a95292134b6bf0bfcd5e3bc0ea0e694468f3ee0f12952cd032c44d",
+        "publicSha256": "8a410de785814b105eb92382de7dac4f0735403521288887dee713bf00f70139",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "b267fc3847a47acac5f83bb9bf7d70c865d2e49e193cc76846a19d857be4916d",
+        "publicSha256": "18d8e85c29a3f4a4f677f705c5376ad7a1a1d5998de8fd4e938822b8d2c72bff",
+        "normalized": true
+      },
+      {
+        "file": "paper.pdf",
+        "originalSha256": "12a961e9d9ff84432510b8b5739b0beae32f980a1efe84ab458c97a038471c18",
+        "publicSha256": "12a961e9d9ff84432510b8b5739b0beae32f980a1efe84ab458c97a038471c18",
+        "normalized": false
+      },
+      {
+        "file": "tex-build.txt",
+        "originalSha256": "a54d02a50aa3f9a17700d38fddf9ea93b5e8ddee384ed0f898b8201e2838533b",
+        "publicSha256": "ab08d1f3ce842df1f6dba0cab6700a031df17e8b7f5c694ca6dbfc42204ab3cc",
+        "normalized": true
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "2c4dc1fd770723fcd2ed6e597dc48290321fe97327eafc9daea2b19eb6373f26",
+        "publicSha256": "ec2a3cf700b036f49f3b713d9c8912021a9233ed382d75939d290217e6769a5c",
+        "normalized": true
+      },
+      {
+        "file": "verified.json",
+        "originalSha256": "1f62da5d9b68a8c734a3cf58605a6337746ae93ae95ce03b583cff007e6e779c",
+        "publicSha256": "26ad47445d6d752c146e1c7137d043da79efa96aeed8ec26d76e5211e148dd8a",
+        "normalized": true
+      },
+      {
+        "file": "verify.log",
+        "originalSha256": "d6421da8bf9b4b163806295667ba30660a279cceb33bfaf020d22a91270805aa",
+        "publicSha256": "9a1cc19c18d580f8d66ae0e2a469e7adc1ac942e50059d23c8709011c2115dd2",
+        "normalized": true
+      },
+      {
+        "file": "CarryMoments.lean",
+        "originalSha256": "4b80a1b7e98140caa44a21c09c925c7c16eee772b37bc1c9adb609ea52b18f28",
+        "publicSha256": "3bf7d1d57f95776de468527440db0d81e851d353abbaa64a3b0d893f6c1b914f",
+        "normalized": true,
+        "normalizationNote": "Whitespace-only trailing-space and EOF normalization; token sequence unchanged."
+      },
+      {
+        "file": "lean-build.txt",
+        "originalSha256": "c76ae428853ae5dac08ee814e4967b641170d8a914c0026b131a29f8972d3a80",
+        "publicSha256": "69219a27242fdf0a14e935898b7d1fe709f38367f4ab78753b6809db888d94c4",
+        "normalized": true
+      },
+      {
+        "file": "lean-receipt.txt",
+        "originalSha256": "d852381f35631a1d3555f90f966170c9067ba1d3f82b1008598d17c916c7ddd0",
+        "publicSha256": "af51b95e31c4f4f080922fd8171a3f8c0a26bfce0e3f7f81da2c7448103b2085",
+        "normalized": true
+      }
+    ],
+    "excluded": [
+      "CarryMoments.olean (compiled artifact not shipped)"
+    ],
+    "status": "Validated scoped proof component; not global 4c bound or priority claim"
+  },
+  {
+    "packet": "Dot-4c-DFlow-AffineSymmetric-ActualAP-2026-12-25",
+    "originalManifestSha256": "7357d07d0981b3f7d1bca5cae5eae1fa11438af504e99e647d473c1391d1ff9c",
+    "originalManifestMembers": [
+      {
+        "file": "note.pdf",
+        "sha256": "5f4964b138d68fbbf8a0953c429fcb53a3a757a7748a4c3c5f27f827f4080f77"
+      },
+      {
+        "file": "note.tex",
+        "sha256": "3f95f12f7e2c3a58857d4e0da2443a5ea10e0547563e9fb86e52b32e818a6c8d"
+      },
+      {
+        "file": "README.md",
+        "sha256": "bc176dd986adea9cb6e85affacd78774fe40d62b4831ce29ec1ee42abf27af73"
+      },
+      {
+        "file": "result.json",
+        "sha256": "7db09fc7a4cacfa090020e55d87dd0345d621a97767c7475e6cbcc0dd7649e26"
+      },
+      {
+        "file": "verify.py",
+        "sha256": "14d9f6778db5bbd3ee140a9d5b02844eb2aa314620a55e6ae5de84f059efe950"
+      }
+    ],
+    "publicFiles": [
+      {
+        "file": "note.pdf",
+        "originalSha256": "5f4964b138d68fbbf8a0953c429fcb53a3a757a7748a4c3c5f27f827f4080f77",
+        "publicSha256": "5f4964b138d68fbbf8a0953c429fcb53a3a757a7748a4c3c5f27f827f4080f77",
+        "normalized": false
+      },
+      {
+        "file": "note.tex",
+        "originalSha256": "3f95f12f7e2c3a58857d4e0da2443a5ea10e0547563e9fb86e52b32e818a6c8d",
+        "publicSha256": "118668544249580e7d2fc4a1c39b8f66941ce5bab4fe9ac1860bdb331d7ebad0",
+        "normalized": true
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "bc176dd986adea9cb6e85affacd78774fe40d62b4831ce29ec1ee42abf27af73",
+        "publicSha256": "472bef2f70aa08845b28d2b8d9aa8b0ae4525fb5cc47ba3d0fc792350b451dc3",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "7db09fc7a4cacfa090020e55d87dd0345d621a97767c7475e6cbcc0dd7649e26",
+        "publicSha256": "bead8de283019e7de6223f4a1f8e1985fc32ce4f4d7e966ab0bba2a59d9d1d73",
+        "normalized": true
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "14d9f6778db5bbd3ee140a9d5b02844eb2aa314620a55e6ae5de84f059efe950",
+        "publicSha256": "d0368f3359ffa5e6c3bb2c4961ecea6a61fb4bf25dba669f12370688ee2fc771",
+        "normalized": true
+      }
+    ],
+    "excluded": [],
+    "status": "Validated scoped proof component; not global 4c bound or priority claim"
+  },
+  {
+    "packet": "Dot-4c-DFlow-AffineAsymmetric-ActualAP-2026-12-25",
+    "originalManifestSha256": "39d2e9ae7b4571b5e01ed74f02459433f0b473251884f7c7df83cef071395515",
+    "originalManifestMembers": [
+      {
+        "file": "note.pdf",
+        "sha256": "4e644bba949fcfe90bfc6793aadf1ba959a68ff41811dcad61ba4fec6f766423"
+      },
+      {
+        "file": "note.tex",
+        "sha256": "8d9f425d4cb47880f50fe05a011dfbedfb4e1337a1e428a2550368fc25579d20"
+      },
+      {
+        "file": "README.md",
+        "sha256": "91958f8735574223afe52ff869517d22a44578704ef50f3ade971d317b4c3719"
+      },
+      {
+        "file": "result.json",
+        "sha256": "094fc1c452636e03cacfc73de22cb64c61f6b013708d51f4556d61bd3958e85f"
+      },
+      {
+        "file": "verify.py",
+        "sha256": "307c75a2f9313a70794a7533bbe74a945ffbd6e738c41d1f5a5162978e14c0b1"
+      }
+    ],
+    "publicFiles": [
+      {
+        "file": "note.pdf",
+        "originalSha256": "4e644bba949fcfe90bfc6793aadf1ba959a68ff41811dcad61ba4fec6f766423",
+        "publicSha256": "4e644bba949fcfe90bfc6793aadf1ba959a68ff41811dcad61ba4fec6f766423",
+        "normalized": false
+      },
+      {
+        "file": "note.tex",
+        "originalSha256": "8d9f425d4cb47880f50fe05a011dfbedfb4e1337a1e428a2550368fc25579d20",
+        "publicSha256": "ea254ac4c0d025ba154b69d429c32b1dd6ba2595f33209b5c9846fbc5ab0f9da",
+        "normalized": true
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "91958f8735574223afe52ff869517d22a44578704ef50f3ade971d317b4c3719",
+        "publicSha256": "f9d72d05b5e9af1fe8c19b914e83878716a1c9ad672b67f6e9c194c5964043e9",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "094fc1c452636e03cacfc73de22cb64c61f6b013708d51f4556d61bd3958e85f",
+        "publicSha256": "816be62c32cfbcabc01b33f30eff33b0dfde671625c5b89e1ed091c5510e9d1b",
+        "normalized": true
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "307c75a2f9313a70794a7533bbe74a945ffbd6e738c41d1f5a5162978e14c0b1",
+        "publicSha256": "017b07de5b25aabc5ccff52c046230d59a4a0c631b879a80bfd460e16d25b1ea",
+        "normalized": true
+      }
+    ],
+    "excluded": [],
+    "status": "Validated scoped proof component; not global 4c bound or priority claim"
+  },
+  {
+    "packet": "Dot-4c-DFlow-Complementary-Translate-Gate-2026-12-25",
+    "originalManifestSha256": "9a54009ddbb043e1537adc24ccf9ccd5d1896a5563f931009d982fbb6d4a58f9",
+    "originalManifestMembers": [
+      {
+        "file": "note.pdf",
+        "sha256": "c78024ab0a16673fd6954d45a53a02148df5e6a3c6793fea8c68b5cac6f61175"
+      },
+      {
+        "file": "note.tex",
+        "sha256": "7ef35cdfbdb740feb9c6d31ff3d82245329b33d46711c4c2d62617ee1cbd9d3d"
+      },
+      {
+        "file": "README.md",
+        "sha256": "73ed5ee36b1861b89ec0955da85a3f441b05375dec757fffd90f79db7e91fe0e"
+      },
+      {
+        "file": "result.json",
+        "sha256": "423551c6b8a97e91a7de2a74e37396e259ec101908fb48ee7bd568693d6d26c1"
+      },
+      {
+        "file": "verify.py",
+        "sha256": "d7010ca0359d311e8b828bf76e68c4a29a3e0eed53b3d04f93bb66472f7e52e3"
+      }
+    ],
+    "publicFiles": [
+      {
+        "file": "note.pdf",
+        "originalSha256": "c78024ab0a16673fd6954d45a53a02148df5e6a3c6793fea8c68b5cac6f61175",
+        "publicSha256": "c78024ab0a16673fd6954d45a53a02148df5e6a3c6793fea8c68b5cac6f61175",
+        "normalized": false
+      },
+      {
+        "file": "note.tex",
+        "originalSha256": "7ef35cdfbdb740feb9c6d31ff3d82245329b33d46711c4c2d62617ee1cbd9d3d",
+        "publicSha256": "f5f49f6ae1d9d94fecae330f47d09870322f356576dd76851afb358ca4813195",
+        "normalized": true
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "73ed5ee36b1861b89ec0955da85a3f441b05375dec757fffd90f79db7e91fe0e",
+        "publicSha256": "e67bf64e75505475238e4b6709f10ff402bb97599e9916bc651656ea6b890db0",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "423551c6b8a97e91a7de2a74e37396e259ec101908fb48ee7bd568693d6d26c1",
+        "publicSha256": "1e59fc06f19fb00bf38a178134edd3986345e9351894b37afe63dd042abe0718",
+        "normalized": true
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "d7010ca0359d311e8b828bf76e68c4a29a3e0eed53b3d04f93bb66472f7e52e3",
+        "publicSha256": "ab2efa5785cb564a19048b295fa81804e5a737ba9af95cd5bb003e7ee10c4a2e",
+        "normalized": true
+      }
+    ],
+    "excluded": [],
+    "status": "Validated scoped proof component; not global 4c bound or priority claim"
+  },
+  {
+    "packet": "Dot-4c-Integrated-Defect-Transfer-2026-12-25",
+    "originalManifestSha256": "6a63e524143e9686cce6f2699a3802013a8290bd3d9edec2672315e4eba2f573",
+    "originalManifestMembers": [
+      {
+        "file": "exact-controls.json",
+        "sha256": "c6ae734ddea290ac3512f6e8442a395bb75de79ec014011e0ce6a0ebe74d3af9"
+      },
+      {
+        "file": "exact-controls.py",
+        "sha256": "b180b846be6efcd3221414dcd23b830f496854f334139d7394c16d65d7b7f397"
+      },
+      {
+        "file": "RESEARCH_MEMO.md",
+        "sha256": "58c794e13052d945897edeecdf292e2c166bfff686b0fdcd275b4e82d539de7c"
+      },
+      {
+        "file": "source-pins.json",
+        "sha256": "532ddc6b583bc9d0d293390ceccaabc8085bd74cba6511b82a0147004d736b2b"
+      }
+    ],
+    "publicFiles": [
+      {
+        "file": "exact-controls.json",
+        "originalSha256": "c6ae734ddea290ac3512f6e8442a395bb75de79ec014011e0ce6a0ebe74d3af9",
+        "publicSha256": "c6ae734ddea290ac3512f6e8442a395bb75de79ec014011e0ce6a0ebe74d3af9",
+        "normalized": false
+      },
+      {
+        "file": "exact-controls.py",
+        "originalSha256": "b180b846be6efcd3221414dcd23b830f496854f334139d7394c16d65d7b7f397",
+        "publicSha256": "b180b846be6efcd3221414dcd23b830f496854f334139d7394c16d65d7b7f397",
+        "normalized": false
+      },
+      {
+        "file": "RESEARCH_MEMO.md",
+        "originalSha256": "58c794e13052d945897edeecdf292e2c166bfff686b0fdcd275b4e82d539de7c",
+        "publicSha256": "e72d325e64109cdb63e928ee85101614ab24b3eb310cf8c4e6e1e3dac773874c",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "source-pins.json",
+        "originalSha256": "532ddc6b583bc9d0d293390ceccaabc8085bd74cba6511b82a0147004d736b2b",
+        "publicSha256": "532ddc6b583bc9d0d293390ceccaabc8085bd74cba6511b82a0147004d736b2b",
+        "normalized": false
+      }
+    ],
+    "excluded": [],
+    "status": "Validated scoped proof component; not global 4c bound or priority claim"
+  },
+  {
+    "packet": "Dot-4c-Gu-K3-Cancellation-Cover-2026-12-25",
+    "originalManifestSha256": "2610688900149ada4ab547b75c03cfd49b47dc5367d3552fca905dc2f4eef56d",
+    "originalManifestMembers": [
+      {
+        "file": "Gu-K3-Cancellation-Cover.html",
+        "sha256": "0d76525d2ecf1531478d4dd63c12f1349c04642a5a36ae82ce85106e95ddf7b9"
+      },
+      {
+        "file": "README.md",
+        "sha256": "191d48f063295b0bc0ae43fe27b13a856be2cc49313e2bfb282aa6230f0eba88"
+      },
+      {
+        "file": "results.json",
+        "sha256": "ef81c820ddb77828a3a1a2345cd1b5a8f621b6ed6f20a63cb40b2f9306644b29"
+      },
+      {
+        "file": "verify.py",
+        "sha256": "02d3d10595b8d92fa8bc712639187a9966a3264eab5cb32167a6c9874bba19a6"
+      }
+    ],
+    "publicFiles": [
+      {
+        "file": "Gu-K3-Cancellation-Cover.html",
+        "originalSha256": "0d76525d2ecf1531478d4dd63c12f1349c04642a5a36ae82ce85106e95ddf7b9",
+        "publicSha256": "0d76525d2ecf1531478d4dd63c12f1349c04642a5a36ae82ce85106e95ddf7b9",
+        "normalized": false
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "191d48f063295b0bc0ae43fe27b13a856be2cc49313e2bfb282aa6230f0eba88",
+        "publicSha256": "01c9cc25edb874fca57f38403ba0d884d218d4f37d64fe29b63b74e2782c6ebc",
+        "normalized": true
+      },
+      {
+        "file": "results.json",
+        "originalSha256": "ef81c820ddb77828a3a1a2345cd1b5a8f621b6ed6f20a63cb40b2f9306644b29",
+        "publicSha256": "ef81c820ddb77828a3a1a2345cd1b5a8f621b6ed6f20a63cb40b2f9306644b29",
+        "normalized": false
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "02d3d10595b8d92fa8bc712639187a9966a3264eab5cb32167a6c9874bba19a6",
+        "publicSha256": "02d3d10595b8d92fa8bc712639187a9966a3264eab5cb32167a6c9874bba19a6",
+        "normalized": false
+      }
+    ],
+    "excluded": [],
+    "status": "Validated scoped proof component; not global 4c bound or priority claim"
+  },
+  {
+    "packet": "Dot-4c-DFlow-PolynomialLowShift-ActualAP-2026-12-25",
+    "originalManifestSha256": "8272c084e116aea820f6d811983bcb45bc57f3ee04860c2f3a513bf36e366a31",
+    "originalManifestMembers": [
+      {
+        "file": "note.pdf",
+        "sha256": "ce16027e3b4d10f4e4063627c812b807f2d5024f3067c8c5281c1d199dc82699"
+      },
+      {
+        "file": "note.tex",
+        "sha256": "499155691403ae2e5b1b501117b573156b7b59d75320d4c55763a588d3309f05"
+      },
+      {
+        "file": "README.md",
+        "sha256": "dd931b54434e854c2a26bfcedba4ad0dc6eb09dd8ee3f21e5aa60b32a043c878"
+      },
+      {
+        "file": "result.json",
+        "sha256": "fcc51f18a65ea9e5605999f0e333042b534384651704cfc5576af78dfbe74aeb"
+      },
+      {
+        "file": "verify.py",
+        "sha256": "e922627265336f50380a298cb14a74970c0ed09b968f9342a457dddeed03c035"
+      }
+    ],
+    "publicFiles": [
+      {
+        "file": "note.pdf",
+        "originalSha256": "ce16027e3b4d10f4e4063627c812b807f2d5024f3067c8c5281c1d199dc82699",
+        "publicSha256": "ce16027e3b4d10f4e4063627c812b807f2d5024f3067c8c5281c1d199dc82699",
+        "normalized": false
+      },
+      {
+        "file": "note.tex",
+        "originalSha256": "499155691403ae2e5b1b501117b573156b7b59d75320d4c55763a588d3309f05",
+        "publicSha256": "899336312a417957e11020edf125c2a53443e3619dac9657f3241381350092ae",
+        "normalized": true
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "dd931b54434e854c2a26bfcedba4ad0dc6eb09dd8ee3f21e5aa60b32a043c878",
+        "publicSha256": "9668faaeb9f2f3ff9d038f924d18093388ae42ef9c49b6f2e84611268fd2d49f",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "fcc51f18a65ea9e5605999f0e333042b534384651704cfc5576af78dfbe74aeb",
+        "publicSha256": "b298ba7539a55216f4042dd2efa8a1a1ad3d4a070d6f4c81c96d34a4f5516b86",
+        "normalized": true
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "e922627265336f50380a298cb14a74970c0ed09b968f9342a457dddeed03c035",
+        "publicSha256": "93c848fa29c74d468498d0af3f370fcd0ef086c51854d646901a8635416c621d",
+        "normalized": true,
+        "normalizationNote": "Whitespace-only trailing-space and EOF normalization; token sequence unchanged."
+      }
+    ],
+    "excluded": [],
+    "status": "Analytic fixed-degree low-spectral nonlinear translated-mask actual short AP theorem; not arbitrary nonlinear masks, Lean proof or global 4c bound."
+  }
+]

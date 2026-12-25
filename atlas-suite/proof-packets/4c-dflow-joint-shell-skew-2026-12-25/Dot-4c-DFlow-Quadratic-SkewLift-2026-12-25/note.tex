@@ -1,0 +1,100 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{Short-step obstruction for a quadratic translated-fiber lift}
+\author{Research verification note}
+\maketitle
+Let $p\ge5$ be odd prime, $\alpha\in\mathbb F_p^*$, $B\subset\mathbb F_p$.
+Use ordinary representatives $u,v\in[0,p-1]$ to define
+\[
+A=\{u+pv\in\mathbb Z/p^2:v-\alpha u^2\in B\}.
+\]
+The periodic density is $\delta=|B|/p$. This is a complete translated
+fiber model; partial fibers are not assumed.
+\begin{theorem}
+If $A$ avoids every step $1,\ldots,D$, put
+$K=\min(D,\lfloor(p-1)/3\rfloor)$ and
+$M=\lfloor(K+1)/2\rfloor$. Then
+\[
+\delta\le\min\{1,\sqrt p(2+\log p)/M\}.
+\]
+\end{theorem}
+\begin{proof}
+For odd $1\le d\le K$, choose $u=(p-d)/2$; both $u\pm d$ lie
+in the ordinary low-digit interval. For $b\in B$ take high
+digit $v=\alpha u^2+b$ modulo $p$. The ordinary integer step
+$d$ preserves $v$, and the three residual labels at midpoint,
+plus and minus are respectively
+$b,b,b-2\alpha d^2$. A simultaneous occurrence forbids step $d$.
+Thus $B-B$ avoids
+$S=\{-2\alpha d^2:d\le K,\ d\text{ odd}\}$, whose size is $M$
+since the indicated squares are distinct mod $p$.
+
+Write $e_p(t)=e^{2\pi it/p}$ and use the unnormalized finite Fourier
+transform. At a nonzero frequency the transform of $1_S$ is an
+incomplete quadratic sum in $n=0,\ldots,M-1$, $d=2n+1$, with
+nonzero quadratic coefficient. Complete quadratic sums have
+magnitude $\sqrt p$: square the absolute value and change variables
+to $u-v,u+v$, leaving only $u-v=0$. For $I=[0,M-1]$ the
+geometric progression bound gives
+$|\widehat I(t)|\le p/(2|t|)$ for centered nonzero frequencies, so
+$\sum_t|\widehat I(t)|\le p(2+\log p)$.
+Fourier expansion of the interval indicator therefore gives
+\[
+\max_{\xi\ne0}|\widehat {1_S}(\xi)|\le\sqrt p(2+\log p).
+\]
+The incidence count $\sum_{x,y\in B}1_S(x-y)$ is zero.
+Fourier inversion and Parseval bound its nonzero-frequency contribution
+in absolute value by $\sqrt p(2+\log p)|B|$, while its zero-frequency
+term equals $M|B|^2/p$. Rearranging proves the claim.
+\end{proof}
+If $D<p^2$ and $p\le D^{2-\varepsilon}$ for fixed
+$\varepsilon>0$, this gives polynomial decay in $D$: for $p\le3D$,
+$M\gg p>\sqrt D$; otherwise $M\gg D$.
+Thus this architecture cannot attain any finite square-root-log
+coefficient in that range, even though the period can greatly exceed
+$D$. For $p\gg D^2$ the estimate may be vacuous.
+\begin{theorem}[Full cyclic criterion]
+Let $Q$ denote the nonzero quadratic residues. At full cyclic cutoff
+$D\ge(p^2-1)/2$, $A$ is progression-free iff $B$ is a cyclic cap and
+\[
+(B+B-2B)\cap(-2\alpha Q+\{-1,0,1\})=\varnothing.
+\]
+If $p\equiv3\pmod4$, no nonempty such lift exists. If
+$p\equiv1\pmod4$, any such $B$ has size at most
+$(1+\sqrt{4p-3})/2$.
+\end{theorem}
+\begin{proof}
+Every nonzero low difference has an ordinary centered representative
+$1\le d\le(p-1)/2$ up to reversal. Low midpoint carry
+$c=(u_-+u_+-2u)/p$ takes all three values $-1,0,1$ as $u$ varies.
+The encoded progression condition forces residual second difference
+$-c-2\alpha d^2$ modulo $p$, and conversely that equality constructs
+a modular progression with nonzero low difference. Zero low difference
+is exactly a cyclic progression in $B$. This proves the equivalence.
+
+For $p\equiv3\pmod4$, the coset $-2\alpha Q$ contains either
+$1$ or $-1$, and its shifted union contains zero, impossible for
+a nonempty $B$. For $p\equiv1\pmod4$, nonempty $B$ requires the
+coset to be the nonresidue class, and the containment of
+$2(B-B)$ in $B+B-2B$ implies every nonzero difference in $B$ has
+character $\chi(2)$. The quadratic character correlation is
+$p-1$ on equal arguments and $-1$ on distinct arguments (for the
+latter, substitute the ratio $(x-b)/(x-b')$).
+Hence for $G(x)=\sum_{b\in B}\chi(x-b)$,
+$\sum_xG(x)^2=|B|(p-|B|)$, whereas for $x\in B$,
+$G(x)=\chi(2)(|B|-1)$. Restriction to $B$ gives
+$(|B|-1)^2\le p-|B|$, yielding the numerical bound.
+\end{proof}
+A possible huge-prime escape is to find $B$ with its entire
+second-difference set avoiding $-2d^2-c$ for $1\le d\le D$ and
+$c\in\{-1,0,1\}$. This sufficient gate entails square-like
+difference avoidance (take endpoints equal) and is not solved here.
+
+The companion exact integer replay checks residual identities,
+complete Gauss correlation coefficients, actual forbidden-edge
+sets and exact small maxima. Neither a global obstruction nor a
+Lean theorem is claimed.
+\end{document}

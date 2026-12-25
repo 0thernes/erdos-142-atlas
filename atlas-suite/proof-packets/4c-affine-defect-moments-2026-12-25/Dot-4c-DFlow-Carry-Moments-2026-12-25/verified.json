@@ -1,0 +1,8 @@
+{
+  "moment_sign_checks": 9832,
+  "root_polynomial_checks": 9832,
+  "mixed_radix_checksums": 8000,
+  "VC_checks": 400,
+  "syndrome_injection_checks": 400,
+  "carry_language_injection_checks": 400
+}

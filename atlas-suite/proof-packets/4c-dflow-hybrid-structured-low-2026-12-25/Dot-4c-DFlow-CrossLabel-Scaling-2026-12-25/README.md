@@ -1,0 +1,18 @@
+# Bounded cross-label scaling diagnostics
+
+Heuristic class-choice construction followed by direct exact cyclic verification. This packet DOES NOT establish optimality, a new global beta_3 cutoff record, or an asymptotic coefficient. It tests whether the previous small-prime gains persist when label count grows, with bounded class count and deliberate constant deletion.
+
+Primes p=61,113,257, D=p-1. Choose nonzero quadratic alpha so -2alpha is a nonresidue (all primes here are 1 mod 4); previous full-orbit graph criterion ensures singleton label graph is AP-free. Test label counts approximately p*2^(-a sqrt(log2 D)) for a=.5 and 1, both contiguous interval and fixed-seed random label sets (12 parent instances). Enumerate every actual short AP in each parent exactly with modular integer arithmetic; repeated-label pairs give per-label graphs, all-distinct occurrences retained as exact triples. Greedy graph coloring and randomized chunks give balanced C=2 or3 classes. Deduplicate forbidden class assignments, record E,L and the LLL sufficient budget a_D+l_D/3; bounded randomized local search (two starts, at most 800 moves each, reduced to300 for large E) seeks low conflict count. No exact SAT-optimum claim. Two repair choices:
+- discard a whole selected label to hit violated class assignments;
+- retain all selected chunks initially and greedily delete individual high-degree vertices from the actual surviving AP hypergraph.
+Also test unequal full color classes per label (constant class count; heuristic objective occurrence count minus selected vertices, at most500 moves), then individual high-degree deletion.
+
+Every reported selected set was verified by all positive steps≤D with exact integer membership, both midpoint-oriented in construction and endpoint-oriented in independent.py. A score below two for a finite row is not evidence of a below-two limiting coefficient.
+
+Best observed periodic cardinalities (exact safe witnesses, see result.json for residues):
+- p61, D60: 330/3721, unequal classes, b11 interval.
+- p113, D112: 903/12769, unequal classes, b19 interval.
+- p257, D256: 2900/66049, balanced C2 plus individual vertex cover, b96 interval.
+These are substantially better than discarding whole labels in the same heuristic (especially at p257) but still weaker than simple known/provable period witnesses. Benchmark D60 is 14/65 from canonical Cutoff52Plateau.lean. For D112 and D256, use the canonical W65 and W91 cyclic caps (Cutoff52Plateau.lean and CutoffFrontierV021.lean) as low digits and append two high digits {0,1} modulo3. The resulting exact words have density 28/195 and 34/273 respectively (periods195,273); the independent verifier checks every relevant step directly. They are lower benchmarks, not claimed optimal for 112 or256. Each beats every tested candidate at the same D.
+
+The class sparsity gate did not improve: E,L grow sharply in the denser label cases; bounded C often leaves conflicts. In some sparse p61 cases C2/3 assignments are already clean, but no scaling law follows. Degree-weighted deletion reduces the loss in these finite tests because removing one vertex can hit many AP occurrences without discarding its entire independent label class. This does not prove a normalized asymptotic gain: the number and structure of surviving APs still grows, and benchmark density is strictly worse. Unequal classes improve selected small cases but do not establish any general coefficient advantage. Random labels do not solve the issue in tested regimes. All rotations, score values, and finite density outputs are stored in result.json; only exact periodic memberships are claimed, not any numerical extrapolation.

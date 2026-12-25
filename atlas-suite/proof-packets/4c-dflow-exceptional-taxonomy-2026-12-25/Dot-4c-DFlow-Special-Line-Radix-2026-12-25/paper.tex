@@ -1,0 +1,166 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\title[Special-line radix concentration]{Special-line concentration bounds for nested cyclic radix curvature shells}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+For nested mixed-radix cyclic directions, every individual affine line
+and every curvature-compatible score bin has a uniform concentration
+bound. In the growing-radix regime this particular construction
+cannot establish a strict sub-two binary Behrend coefficient by
+choosing exceptional lines. This is a restriction on a construction
+architecture, not a bound on the unrestricted progression-free extremum.
+\end{abstract}
+\maketitle
+
+\section{Model and scope}
+Let $m\ge1$, and let even integer radices $B_i\ge16$ have product
+$P=\prod_{i=1}^m B_i$. Set $b=\min_iB_i$, $M=\max_iB_i$,
+$a_i=\prod_{k<i}B_k$, and $Q_i=P/a_i$, with $Q_{m+1}=1$.
+Take $P/2\le D<P$; no primality of $P$ is required here.
+For arbitrary real offsets $x_i\in\T=\mathbb R/\mathbb Z$,
+put $\theta_i(t)=x_i+t/Q_i\pmod1$ for $t\in\mathbb Z/P\mathbb Z$.
+Define
+\[
+\begin{gathered}
+F(t)=\sum_{i=1}^m\cos(2\pi\theta_i(t)),\\
+C_j(t)=\sum_i\sin^2(\pi j/Q_i)\cos(2\pi\theta_i(t)),\\
+K_T=\{t:C_j(t)\ge T\ (1\le j\le D)\}.
+\end{gathered}
+\]
+For $T>0$ and any interval $I$ of length at most $T$, the word
+$1_{K_T\cap F^{-1}(I)}$ periodically extended to $\mathbb Z$ excludes
+all three-term progressions of integer step $1\le j\le D$.
+Indeed, the identity $F(t-j)+F(t+j)-2F(t)=-4C_j(t)$
+contradicts membership in a common interval, where its absolute
+value is at most $2T$. This reasoning allows wraparound and even
+coincident endpoint residues when $j=P/2$: the three integer
+positions remain distinct. The excluded step $P$ is outside the range.
+
+\section{Uniform upper bound on each line and each bin}
+\begin{theorem}
+For every choice of offsets, $T>0$, and interval $I$ of width at most
+$T$, one has
+\[
+ \frac{|K_T\cap F^{-1}(I)|}{P}
+ \le \frac{50}{M}\left(\frac12+\frac5b\right)^{m-1}.
+\]
+Consequently, as $P\to\infty$, $b\to\infty$, and $P/2\le D<P$,
+any nonempty such bin has
+\[
+ \log_2\frac{P}{|K_T\cap F^{-1}(I)|}
+ \ge (2-o(1))\sqrt{\log_2 D}.
+\]
+This remains true for arbitrary proper subsets of the bin.
+\end{theorem}
+\begin{proof}
+First, for each $i$ use the integer mask step $j=Q_i/2$.
+It is at most $D$ because $Q_i\le P$; all faster coordinates
+$k>i$ have integral $j/Q_k$ since $B_i$ is even.
+At coordinate $i$ the weight equals one. The sum of all lower-index
+weights is at most
+\[
+ \frac{\pi^2}{4}\sum_{r\ge1}b^{-2r}
+ =\frac{\pi^2}{4(b^2-1)}\le \frac3{b^2}.
+\]
+Hence every $t\in K_T$ has $\cos(2\pi\theta_i(t))\ge-3/b^2$.
+
+Choose $i$ with $B_i=M$. The step $j=Q_{i+1}=Q_i/B_i$ is positive
+and at most $P/b\le D$. Faster coordinates have zero weight,
+coordinate $i$ weight $\sin^2(\pi/B_i)$, and lower coordinates
+are geometrically smaller. Since each cosine is at most one,
+if $K_T$ is nonempty then
+\[
+ T\le \frac{\pi^2}{B_i^2}(1+1/(b^2-1))
+ \le \frac{4\pi^2}{3B_i^2}<\frac{14}{B_i^2}.
+\]
+
+Write each $t$ uniquely as $t=\sum_{k=1}^m d_k Q_{k+1}$,
+$0\le d_k<B_k$. Uniqueness follows successively by division with
+remainder starting from $Q_{m+1}=1$. For fixed all other digits,
+vary $d_i=B_i u$ over $u=d_i/B_i\in[0,1)$.
+Then faster phases are unchanged. Apart from their constant score,
+the variable part is
+\[
+f(u)=\cos(2\pi u+\phi_i)
+ +\sum_{k<i}\cos(2\pi r_ku+\phi_k),\quad
+r_k=Q_i/Q_k\le b^{-(i-k)}.
+\]
+The constants $\phi_k$ are arbitrary. Since $b\ge4$,
+$\sum r_k\le1/3$ and $\sum r_k^2\le1/15$.
+Partition $[0,1]$ at the at most four interior crossings
+$|\sin(2\pi u+\phi_i)|=1/2$. On a region with $|\sin|\ge1/2$,
+$|f'|\ge2\pi(1/2-1/3)>1$, so the preimage of a score interval of
+width $W\le1$ has length at most $W\le\sqrt W$.
+On the other regions, $|\cos|\ge\sqrt3/2>3/4$ and
+$|f''|\ge (2\pi)^2(3/4-1/15)>2$, with fixed sign.
+Split each at its possible single zero of $f'$. On each monotone
+piece, variation over any subinterval of length $l$ is at least
+$l^2$, by integrating the monotone derivative starting at its
+endpoint of smaller magnitude. Thus the preimage length is at
+most $\sqrt W$. There are at most ten monotone pieces overall.
+Each interval of length $\sqrt W$ contains at most
+$B_i\sqrt W+1$ grid points. At $W\le T<14/B_i^2$, the total
+number of admissible digits $d_i$ is at most $50$.
+The empty or zero-width cases are included by limits or monotonicity.
+
+To count possible assignments of other digits, replace $d_i$ by zero.
+For each coordinate $k<i$, its phase moves by at most
+$r_k\le1/b$ and its cosine changes by at most $2\pi/b<7/b$.
+Faster phases do not move. Every assignment that could extend to a
+valid point therefore meets the relaxed mask
+$\cos(2\pi\theta_k)\ge-8/b$ at $d_i=0$, for every $k\ne i$.
+The circle proportion of this arc is
+$1/2+\arcsin(8/b)/\pi\le1/2+4/b$ (use convexity of arcsine
+on $[0,1]$ and $b\ge16$). Assign digits in the order
+$m,m-1,\ldots,1$, skipping $i$. For each $k$ the phase depends only
+on the already assigned higher-index digits and on $d_k$; all
+lower-index digit contributions are integers. Its $B_k$ possible
+values are equally spaced. At most
+$B_k(1/2+4/b)+1\le B_k(1/2+5/b)$ meet its relaxed mask.
+Multiplication and the previous bound on $d_i$ prove the result
+after division by $P$.
+
+Finally let $\gamma_b=1-\log_2(1+10/b)\to1$. Since
+$\log_2 M\ge\log_2P/m$, the loss is at least
+$\log_2 P/m+(m-1)\gamma_b-\log_2 50
+\ge2\sqrt{\gamma_b\log_2P}-\gamma_b-\log_2 50$ by AM--GM.
+For $D<P\le2D$, the normalized limiting lower bound is two.
+\end{proof}
+
+\section{Constructive benchmark and unresolved gap}
+The upper bound does not assert it is attained. A direct same-architecture
+lower benchmark uses the strict coordinate masks
+$\cos(2\pi\theta_k)\ge1/m$ for $m\ge2$.
+Their arc proportion is at least $1/2-1/(2m)$ by the same arcsine
+inequality. Every affine line has at least
+$P(1/2-1/(2m)-1/b)^m$ such points when that base is positive,
+by triangular digit counting, now with the lower arc grid bound.
+For any $1\le j<P$, take the largest $i$ such that $Q_i$ does not
+divide $j$, which exists since $Q_1=P$. Then $Q_{i+1}$ divides
+$j$, so $j/Q_i$ has nonzero fraction $r/B_i$,
+$1\le r<B_i$. Its weight is at least $4/B_i^2\ge4/M^2$
+by $\sin(\pi/B_i)\ge2/B_i$. Hence on these strict masks
+$C_j\ge4/(mM^2)$. Set $T=4/(mM^2)$.
+All scores lie in $[1,m]$, so partitioning into bins of width
+at most $T$ gives at least one bin density
+\[
+ \frac{(1/2-1/(2m)-1/b)^m}{1+m/T}.
+\]
+For even equal radices $B_i=B$ with $B\gg m$ and $\log_2B\asymp m$,
+this is $2^{-m}B^{-2}$ up to polynomial factors, yielding the
+classical coefficient $2\sqrt2$ with optimized $m\approx2\log_2B$.
+It does not approach two. The gap between the necessary loss
+$m+\log_2B$ and this sufficient loss $m+2\log_2B$ is unresolved
+in this model.
+
+In particular, the theorem covers arbitrary choices of affine
+offsets, bin locations, thresholds and subfibers in this
+nested cyclic architecture, but not generic prime-period
+directions, periods much larger than the cutoff, nonlinear scores,
+or altered selection not contained in one curvature-compatible bin.
+It is not a global lower bound for Erd\H{o}s \#142 or Tao 4c,
+nor a priority claim.
+\end{document}

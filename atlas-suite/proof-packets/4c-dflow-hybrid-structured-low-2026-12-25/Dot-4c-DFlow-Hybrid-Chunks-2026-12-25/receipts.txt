@@ -1,0 +1,8 @@
+25 December 2026 UTC. C++ independent exact enumeration:
+g++ -O3 -std=c++17 exact-enum.cpp -o exact-enum.exe; execute, exit0.
+g++ -O3 -std=c++17 remainder-h2.cpp -o remainder-h2.exe; execute, exit0.
+g++ -O3 -std=c++17 remainder-h3.cpp -o remainder-h3.exe; execute, exit0.
+All spectral comparisons exact integer arithmetic.
+Lean4.36.0 build (lean +leanprover/lean4:v4.36.0 -o HybridCarry.olean HybridCarry.lean) exit0, standard axioms only.
+Independent LEAN_PATH set to packet; leanchecker +leanprover/lean4:v4.36.0 --fresh HybridCarry exit0, no diagnostic output.
+Only arithmetic component, not full theorem.

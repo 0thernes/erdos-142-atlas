@@ -1,0 +1,264 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[State width versus progression-free density]{State width versus progression-free density in layered digit graphs}
+\date{25 December 2026 UTC}
+\begin{document}
+\sloppy
+\begin{abstract}
+We bound the density of progression-free sets accepted by layered
+digit graphs, allowing nondeterminism and variable radices. The
+result also holds for periodic words avoiding small-step progressions.
+It restricts the memory and alphabet of these constructions, not
+the unrestricted extremal function.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+
+\section{Model and exact fibre lemma}
+Let integer radices $B_1,\ldots,B_n\ge2$ be ordered from most to
+least significant, $N=\prod_i B_i$, and identify each length-$n$
+digit word with the unique integer in $[0,N)$ given by its mixed
+radix expansion, allowing leading zeros.
+A layered graph has state sets $S_0,\ldots,S_n$ and directed edges
+from $S_{i-1}$ to $S_i$ labelled by digits $0,\ldots,B_i-1$.
+A word is accepted if some labelled path from an allowed starting
+state to an allowed final state exists.
+Edges and state updates may be arbitrary, nondeterministic and
+position-dependent; the state width is $s=\max_i|S_i|$.
+Count DISTINCT accepted words, not paths.
+Delete states and edges on no accepting path. This trimming does
+not change the accepted set.
+
+Define $r_3(Q)$ as the largest size of a subset of $[0,Q)$
+containing no nonconstant three-term arithmetic progression.
+Write $R(a,b)=\prod_{i=a+1}^b B_i$ for a block of successive
+digit positions between layers $a,b$.
+\begin{lemma}
+If the accepted set is three-term-progression-free, then for every
+fixed pair of trimmed states $u\in S_a,v\in S_b$, the distinct
+block words labelling paths from $u$ to $v$ are progression-free
+as integers in $[0,R(a,b))$.
+The same holds for a periodic $D$-safe accepted set (see below)
+whenever the full place-value product from position $a+1$ to
+the end is at most $2D+1$.
+\end{lemma}
+\begin{proof}
+Fix a path from an allowed starting state to $u$ and one from
+$v$ to an allowed final state; these exist by trimming.
+Let their digit words have values $p$ and $h$, and let
+$R=R(a,b)$ and $U=R(b,n)>0$.
+Any allowed block value $z$ now gives accepted value
+$pRU+zU+h$. This injective affine map preserves any proper
+three-term progression, multiplying its step by $U$.
+If the accepted values are progression-free this is impossible.
+For the bounded-step case, every proper block progression has
+step $d\le(R-1)/2$, so its embedded step $dU\le(RU-U)/2\le D$
+when $RU\le2D+1$. Wraparound is unnecessary for this obstruction:
+the three embedded accepted values are already ordinary integer
+positions in $[0,N)$.
+\end{proof}
+
+\section{Exact distinct-word count and entropy}
+For a partition into consecutive blocks $j=1,\ldots,k$ of products
+$Q_j$, all of which meet the lemma's hypothesis, let $s_j$ denote
+the trimmed state width at the end of block $j$.
+Starting from a fixed state, there are at most $s_j r_3(Q_j)$
+distinct pairs of (block word, ending state). More than one path
+with the same word and endpoint is counted once.
+Given each accepted word choose one accepting path, for instance
+lexicographically smallest after ordering all edges.
+The resulting sequence of state endpoints and block words determines
+the original word uniquely. For each block, condition on the previous
+endpoint. Multiplication therefore gives, for a unique initial state,
+\[
+ |A|\le\prod_{j=1}^k s_j r_3(Q_j).
+\]
+With several initial states use an extra factor counting those states.
+An unrestricted final tail of product $Q_{\rm tail}$ contributes
+at most $Q_{\rm tail}$, with no final state factor, since only
+the tail WORD needs to be retained. A prefix outside the proved
+block range may be counted by all possible prefix words, and
+the initial state at the first retained layer by its width.
+
+For deterministic transitions a block word has at most one
+endpoint from a fixed start, so each block factor can be replaced
+by $\min(Q_j,s_jr_3(Q_j))$. This factorwise minimum is NOT asserted
+for nondeterministic graphs: distinct words may have different
+possible endpoints, and the endpoint information is essential to
+the concatenation count. A global minimum with $N$ is always valid.
+
+There is also an entropy version. Choose a uniformly random accepted
+word and one accepting path per word as above. Let $V$ be the
+tuple of boundary states (including initial and end states of the
+retained blocks), and $W_j$ its block words. Conditional on $V$,
+each $W_j$ ranges over a fibre of size at most $r_3(Q_j)$.
+Using the chain rule and subadditivity of Shannon entropy,
+in natural logarithm units,
+\[
+ \log|A|\le H(V)+\sum_j\log r_3(Q_j)
+\]
+for a full partition (arbitrary prefix/tail add their logarithmic
+radix products). Thus the actual entropy of boundary states, not
+just the nominal state count, is an information budget for avoiding
+progressions. For a deterministic graph with unique initial state
+and uniform accepted words, one may equivalently sum the conditional
+transition-state entropies: $H(W_j\mid W_{<j})\le
+H(W_j\mid V_{j-1})\le H(V_j\mid V_{j-1})+\log r_3(Q_j)$.
+The first inequality uses that $V_{j-1}$ is determined by the prefix.
+
+\section{Quantitative width--alphabet tradeoff}
+Use the preprint bound of Bloom and Sisask \cite[Theorem 1]{BS23}:
+for some fixed $c>0$,
+\[
+ r_3(Q)/Q\le\exp(-c(\log Q)^{1/9})\qquad(Q\text{ sufficiently large}).
+\]
+We only use sufficiently large $Q$; no assertion at $Q=2$.
+This exponent is an external input, not derived here, and no
+claim about the strongest currently known exponent is needed.
+
+\begin{theorem}
+Consider a family of layered digit graphs with nonempty accepted
+progression-free sets $A\subset[0,N)$, $N\to\infty$.
+Put $X=\log N$, $w=\log(s+1)$, $h=\max_i\log B_i$.
+If $\log(N/|A|)=O(\sqrt X)$ along the family, then for some
+positive constant $c_0$ independent of family index,
+\[
+ \max\{w^9,h\}\ge c_0 X^{9/16}
+\]
+for all sufficiently large indices.
+Equivalently at each such index either
+$w\ge c_0^{1/9}X^{1/16}$ or $h\ge c_0X^{9/16}$.
+\end{theorem}
+\begin{proof}
+Choose $Y=\max\{Cw^9,h,Y_0\}$, with $C$ large enough and
+$Y_0$ a fixed constant so that $cY^{1/9}\ge4w$ and the external
+estimate applies for $\log Q\ge Y$.
+Greedily form consecutive blocks whose log product first reaches
+$Y$. Each lies in $[Y,Y+h]\subset[Y,2Y]$; the remaining tail
+has log product $<Y$. If $Y>X/4$, the conclusion follows directly.
+Otherwise there are at least $(X-Y)/(2Y)\ge X/(4Y)$ complete blocks.
+For each, by the distinct-word bound, the loss in logarithmic density
+is at least $cY^{1/9}-\log s\ge3cY^{1/9}/4$.
+With a single initial state multiply these factors. With multiple
+initial states the extra $s$ factor costs at most $w$; since there is
+at least one block and $w\le cY^{1/9}/4$, the net loss is at least
+$kcY^{1/9}/2$, where $k$ is the number of complete blocks.
+Hence
+\[
+ \log(N/|A|)\ge (c/8)X/Y^{8/9}.
+\]
+The assumed $O(\sqrt X)$ forces $Y\ge c'X^{9/16}$.
+Since $Y_0$ is fixed and $C$ absolute, the stated result follows.
+\end{proof}
+
+In particular fixed radix, or any radix whose logarithm is
+$o((\log N)^{9/16})$, requires
+$s\ge\exp(\Omega((\log N)^{1/16}))$ for Behrend-scale density.
+This rules out polynomial state width in $\log N$ even for
+nondeterministic graphs. A huge digit alphabet can avoid the
+obstruction (the transition rule itself may encode the hard
+progression-free set), so state count alone is not a complete
+complexity measure. This theorem makes no claim for arbitrary
+variable-order digit queries, for unbounded-precision hidden states,
+or for multiple passes that retain information outside the state.
+For example, the binary positions of weights $1,4$ alone give the entire
+set $\{0,1,4,5\}$, which is AP-free, whereas treating those two
+noncontiguous positions as a contiguous base-two block would
+incorrectly give $\{0,1,2,3\}$. The place-value order is essential.
+
+\section{Application to bounded-step periodic D-flow}
+Suppose the same graph recognizes occupied residues of a periodic
+binary word of period $N$ which has no integer progression of
+step $1\le d\le D$. Assume it is nonempty, so $N>D$: if $N\le D$,
+any occupied site and its translates by $N,2N$ are forbidden.
+The word can contain proper progressions of step $>D$.
+Let $Q$ be the product of the maximal least-significant suffix of
+radices with product $\le 2D+1$ (empty suffix product 1).
+If all radices fit then $Q=N>D$; otherwise maximality implies
+$Q>(2D+1)e^{-h}$. Thus $\log Q\ge\log D-h$.
+
+Every block in that suffix meets the second hypothesis of the
+fibre lemma. Count unrestricted prefix words by $N/Q$ and possible
+states entering the suffix by $s$, then use complete consecutive
+blocks within the suffix and an unrestricted remaining tail.
+The same quantitative argument applies with $X'=\log Q$ in place
+of $X$; the single entry-state factor $s$ is absorbed as before.
+
+More explicitly set $Z=\log D$. If $h\ge Z/2$ then the claimed
+alphabet obstruction is already true. Otherwise $X'\ge Z/2$.
+If $\log(N/|A|)=O(\sqrt Z)$, this is $O(\sqrt{X'})$ because
+$Q\le 2D+1$. Consequently
+\[
+ \max\{w^9,h\}=\Omega(Z^{9/16}).
+\]
+This is the same dichotomy even when the word period is far beyond
+$D$. Since the D-flow comparison connects $\beta_3(D)$ to ordinary
+all-$N$ density, this is a memory/alphabet constraint on this class
+of potential sub-two constructions, not a bound on $\beta_3(D)$
+itself. It assumes digit positions are read in place-value order.
+
+
+\section{A sharp small-width benchmark}
+In a one-state-per-layer binary graph with nonempty language, the
+allowed digits at each position form a nonempty subset of $\{0,1\}$.
+If two consecutive positions both allow both digits, fix all other
+positions; the contiguous two-digit block realizes values
+$0,1,2,3$, hence a proper AP. Thus at most $\lceil n/2\rceil$
+positions can be free, so $|A|\le2^{\lceil n/2\rceil}$.
+Equality is achieved by allowing binary digits of weights
+$1,4,16,\ldots$ and fixing all other digits to zero. Equivalently
+the values have base-four digits in $\{0,1\}$, with no carry:
+any digitwise second-difference lies in $[-2,2]$, so a residue
+divisible by four must vanish; recurse to higher digits.
+A proper AP is therefore impossible. This exact small-width
+benchmark illustrates a genuine construction restriction but
+does not yield a new global asymptotic bound.
+
+\section{Independent finite-state safety certificate}
+For a homogeneous finite labelled graph over base $B$ with $s$
+states, reading least significant digit first, absence of proper APs
+within each individual equal-length accepted language admits
+an exact finite test. Cross-length comparisons are not asserted.
+Take three copies of the graph, an integer carry $c\in\{-1,0,1\}$,
+and a flag indicating some unequal endpoint digits. From carry
+$c$, for digit triple $(x,y,z)$ along three edges require
+$c+x+z-2y$ divisible by $B$, with next carry
+$c'=(c+x+z-2y)/B$. Starting with carry zero, this lies in
+$\{-1,0,1\}$ because $|c+x+z-2y|\le2B-1$.
+The flag is updated by logical OR with $x\ne z$.
+Initialize each graph state at any permitted start and require all
+three final states permitted, carry zero and flag true at acceptance.
+The telescoping identity
+\[
+ \sum_{j=0}^{n-1} B^j(x_j+z_j-2y_j)=B^n c_n-c_0
+\]
+shows that acceptance gives an exact nonconstant integer AP
+(the flag removes equal endpoints). Conversely any proper integer AP
+has unique integer carries at every digit since its total residual
+is zero, so gives a product path using any accepting path for each
+word. Thus breadth-first search decides safety, and if unsafe
+a shortest nontrivial witness has length at most $6s^3-1$:
+a shortest path in this finite directed product graph has no
+repeated vertex. This is an arbitrary-state safety gate, not just
+independent-digit verification. Reading MSD first can be converted
+by reversing edges and exchanging start/final sets. For layered
+graphs with mixed radices, use the same carry relation in reversed
+layer order with the corresponding radix, and prescribed terminal
+layer (finite horizon, no homogeneous pumping bound).
+No new rate follows merely from this safety test.
+
+\section{Limitations}
+The external density theorem is used only to turn an exact
+finite factorization into a width constraint. No stronger
+unrestricted bound or new numerical 4c coefficient is implied.
+No priority or end-to-end Lean claim.
+\begin{thebibliography}{9}
+\bibitem{BS23} T. F. Bloom and O. Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions},
+arXiv:2309.02353v1 (5 September 2023).
+\href{https://arxiv.org/html/2309.02353v1}{Primary TeX-derived full text}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+'StateWidth.embed_ap' depends on axioms: [propext, Quot.sound]
+'StateWidth.embed_lt' depends on axioms: [propext, Quot.sound]
+'StateWidth.bounded_step' depends on axioms: [propext, Quot.sound]
+'StateWidth.carry_step' depends on axioms: [propext, Quot.sound]
+'StateWidth.exponent_dichotomy' does not depend on any axioms

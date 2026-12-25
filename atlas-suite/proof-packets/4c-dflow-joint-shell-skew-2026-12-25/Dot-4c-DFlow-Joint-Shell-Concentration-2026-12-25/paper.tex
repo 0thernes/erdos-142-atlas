@@ -1,0 +1,237 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Joint radix shell concentration]{A joint score-bin concentration obstruction in mixed radix curvature shells}
+\date{25 December 2026 UTC}
+\begin{document}
+\sloppy
+\raggedbottom
+\begin{abstract}
+An exact lattice-area and curvature argument bounds the conditional
+two-digit concentration of nested cyclic shells. Combining this
+with a radix-uniformity dichotomy improves the necessary loss
+coefficient in this particular construction to $2.016$, strictly
+above two. This is not a restriction on unrestricted progression-free
+sets, nor a new global Behrend constant bound.
+\end{abstract}
+\maketitle
+
+\section{Setting}
+Use the preceding Special-line Radix theorem. In its notation the even
+radices $B_1,\ldots,B_m\ge16$ have product $P$, minimum $b$, maximum
+$M$, with $P/2\le D<P$. Let $Q_i=\prod_{k=i}^m B_k$, $Q_{m+1}=1$,
+and $t=\sum d_k Q_{k+1}$ with $0\le d_k<B_k$. Affine phase offsets
+are arbitrary. The score is
+$F(t)=\sum_k\cos(2\pi(x_k+t/Q_k))$ and $K_T$ requires
+$C_j(t)=\sum_k\sin^2(\pi j/Q_k)\cos(2\pi(x_k+t/Q_k))\ge T$
+for each $1\le j\le D$. Let $A=K_T\cap F^{-1}(I)$ for an interval
+$I$ of width $W\le T$, where $T>0$. All subsets of $A$ are
+$D$-safe periodic selections, including wraparound, by the exact
+score second-difference identity proved there.
+
+We recall and use three explicit facts from that theorem:
+\begin{enumerate}
+\item the step $Q_k/2$ forces $\cos(2\pi(x_k+t/Q_k))\ge-3/b^2$;
+more precisely if $k>1$ its negative allowance is at most
+$(\pi^2/4)B_{k-1}^{-2}(1-b^{-2})^{-1}$;
+\item the step $Q_{i+1}$ where $B_i=M$ gives $T<14/M^2$ for
+nonempty $K_T$;
+\item conditional on all other digits, any one digit has at most 50
+choices in a score bin of width $T$ (the previous proof used
+$B_i\sqrt{T}<4$, and works for every $B_i\le M$).
+\end{enumerate}
+The earlier all-line bound is
+$|A|/P\le(50/M)(1/2+5/b)^{m-1}$.
+These facts use no primality assumption.
+
+\section{Two-digit concentration}
+\begin{lemma}
+Suppose three consecutive radices satisfy
+$B_{i-1},B_i,B_{i+1}\ge M^{19/20}$ for $2\le i<m$.
+Conditional on all digits except $i,i+1$, the number
+of admissible pairs of these two digits is $O(M^{15/17})$,
+uniformly over all remaining digits, offsets, and intervals, as
+$M\to\infty$, for any $m$ and $b\ge16$.
+\end{lemma}
+\begin{proof}
+Write $u=d_i/B_i$, $v=d_{i+1}/B_{i+1}$ and extend their range
+to $[0,1]^2$. Removing the constant contribution of faster
+coordinates, the score becomes
+\[
+ \begin{aligned}f(u,v)&=\cos(2\pi(u+v/B_i)+\phi_i)+\cos(2\pi v+\phi_{i+1})\\
+&\quad+\sum_{k<i}\cos(2\pi r_k(u+v/B_i)+\phi_k).\end{aligned}
+\]
+where $r_k=Q_i/Q_k\le M^{-19/20}b^{-(i-k-1)}$.
+The displayed formula is understood as a single real function, not
+a modular approximation. Set $f_0(u,v)=\cos(2\pi u+\phi_i)+
+\cos(2\pi v+\phi_{i+1})$ (plus any irrelevant constant).
+By the mean value inequality and geometric sums
+$\sum r_k=O(M^{-19/20})$, $\sum r_k^2=O(M^{-19/10})$,
+all first and second derivative differences between $f$ and
+$f_0$ are $O(M^{-19/20})$, uniformly on the square.
+In particular the gradient and Hessian of $f$ are uniformly bounded
+by an absolute constant, independently of $m$.
+
+Put $\delta=M^{-2/17}$. The actual masks for both selected
+coordinates have negative allowance $O(M^{-19/10})$
+by the immediate-predecessor version above; comparing the first
+main phase to its $v=0$ value moves its cosine by
+$O(M^{-19/20})$. At every admissible point, both main cosines
+in $f_0$ are thus at least $-o(\delta)$.
+
+Call an admissible point boundary if either main cosine is
+less than $2\delta$, or either main sine has absolute value less
+than $2\delta$. For large $M$ the corresponding phase coordinate
+belongs to a union of at most a fixed number of arcs of total
+length $O(\delta)$: its cosine lies in $[-\delta,2\delta]$,
+or its sine lies in $[-2\delta,2\delta]$. This follows from the
+bounded arcsine derivative in a fixed neighborhood of zero.
+Since the phases of $f_0$ are independent functions of $u$
+and $v$, the offending digit has $O(M\delta+1)$ possible values,
+and for each fixed value the other digit has at most 50 choices
+by the earlier one-digit theorem. Taking the union gives
+$O(M\delta+1)$ boundary points.
+
+At all remaining (interior) points both main cosines and absolute
+main sines are at least $2\delta$. Choose a sufficiently small
+absolute $c>0$ and a regular square grid on $[0,1]^2$ of side
+$\ell=1/\lceil c^{-1}M^{2/3}\delta^{-1/3}\rceil$.
+Thus $\ell\asymp c\delta^{1/3}M^{-2/3}$, and
+$W=O(M^{-2})=o(\ell)$, $\ell=o(\delta)$.
+Assign boundary points of grid cells consistently to a single cell.
+
+If a cell contains an interior point of $A$, then throughout its
+closure the main cosines are at least $\delta$ and main sines
+have absolute value at least $\delta$. The gradient perturbation
+bound implies $|f_v|\ge\delta$ there for large $M$, and the
+Hessian perturbation implies
+$\nabla^2 f\preceq-\delta\,\mathrm{Id}$ there.
+Every point in this cell has its score in the interval $I$
+enlarged on both sides by $C\ell$, for an absolute constant $C$.
+For a fixed $u$, the portion of $v\in[0,1]$ with
+$|\sin(2\pi v+\phi_{i+1})|\ge\delta$ is at most three
+intervals. On each the derivative $f_v$ has fixed sign
+and magnitude at least $\delta$, since the bound relative
+to $f_0$ holds throughout $[0,1]^2$.
+The total length of its preimage of this enlarged score interval
+is at most $3(W+2C\ell)/\delta$.
+Fubini's theorem therefore bounds the area of all occupied
+cell interiors by $O(\ell/\delta)$; they are pairwise disjoint
+and each has area $\ell^2$. Their number is $O(1/(\delta\ell))$.
+
+Now take any three admissible interior points $z_0,z_1,z_2$
+in a common cell. The Taylor remainder at $z_0$ is $O(\ell^2)$,
+where the implied constant is absolute. Since their scores differ
+by at most $W$ and $\|\nabla f(z_0)\|\ge\delta$, both vectors
+$z_r-z_0$ have projection on the unit gradient at $z_0$ of
+absolute value at most $(W+C'\ell^2)/\delta$; tangential
+projection is at most $\sqrt2\ell$. Thus their triangle area is
+at most $C''\ell(W+\ell^2)/\delta$.
+Taking $c$ sufficiently small makes the cubic term less than
+$1/(4M^2)$, and the other term is
+$O(M^{-8/3}\delta^{-2/3})=o(M^{-2})$.
+For sufficiently large $M$ their area is strictly less than
+$1/(2M^2)$. But noncollinear points in the rectangular lattice
+$(B_i^{-1}\mathbb Z)\times(B_{i+1}^{-1}\mathbb Z)$ have triangle
+area at least $1/(2B_iB_{i+1})\ge1/(2M^2)$ by the integer
+determinant formula. All admissible interior points in a common
+cell are consequently collinear.
+
+Along the line containing these points, adjacent distinct grid
+points are at distance at least $1/M$. For $n\ge3$ points,
+choose the first, a middle, and the last in their linear order.
+Their two consecutive distances $s,t$ obey
+$st\ge (n-2)^2/(4M^2)$. The negative Hessian bound along their
+segment implies that the value at the middle exceeds linear
+interpolation between the endpoints by at least
+$\delta st/2$: apply concavity to the restriction of
+$f$ plus the quadratic $\delta r^2/2$ in unit-distance
+coordinate $r$. All three scores lie in an interval of width $W$,
+so $\delta st/2\le W\le14/M^2$. Hence $n=O(\delta^{-1/2})$,
+including the cases of fewer points.
+
+The interior count is at most
+$O(\delta^{-1/2}/(\delta\ell))=
+O(M^{2/3}\delta^{-11/6})$. Together with the boundary estimate
+and $\delta=M^{-2/17}$ this is
+$O(M^{15/17})$, since $2/3+(11/6)(2/17)=15/17$.
+\end{proof}
+
+\section{Whole-line bound and mixed-radix dichotomy}
+For each assignment of all OTHER digits that could extend to
+an admissible pair, set the two selected digits to zero.
+For any unselected coordinate, the combined fraction shift
+is at most $2/b$ (only lower indices move; higher phases
+stay integral). The cosine changes by at most $4\pi/b<13/b$.
+Thus its relaxed mask is $\cos\ge-14/b$, since the original
+negative allowance is at most $3/b^2$. For $b\to\infty$,
+the relaxed arc has proportion at most $1/2+7/b$ using
+$\arcsin z\le\pi z/2$ on $[0,1]$. For $b\ge28$, triangular
+digit counting gives at most $B_k(1/2+8/b)$ choices per
+unselected digit; the same argument as the prior theorem
+works after both selected digits are fixed. Consequently,
+in the three-consecutive-large-radix case,
+\[
+ \frac{|A|}{P}
+ \le C\frac{M^{15/17}}{B_iB_{i+1}}
+       \left(\frac12+\frac8b\right)^{m-2}
+ \le C M^{-173/170}
+       \left(\frac12+\frac8b\right)^{m-2}.
+\]
+Indeed $2(19/20)-15/17=173/170$.
+
+\begin{theorem}
+For arbitrary mixed radices, affine offsets and bins in the stated
+model, along any sequence $P\to\infty$, $b\to\infty$ and
+$P/2\le D<P$ with $A$ nonempty,
+\[
+ \liminf \frac{\log_2(P/|A|)}{\sqrt{\log_2D}}
+ \ge 2.016.
+\]
+\end{theorem}
+\begin{proof}
+Write $L=\log_2P$, $x=m/\sqrt L$, $y=\log_2M/\sqrt L$. Always
+$xy\ge1$. Suppose there were a sequence with limiting normalized
+loss strictly less than $2.016$ (pass to a subsequence).
+Because $\log_2P-\log_2D\le1$, normalization by $\sqrt L$
+has the same finite limits. The previous one-digit theorem gives
+loss at least
+$\log_2M+(m-1)(1-\log_2(1+10/b))-\log_2 50$.
+Hence $x,y$ stay bounded and away from zero, and after
+passing to a further subsequence their limiting values $x_*,y_*$
+satisfy $x_*y_*\ge1$ and $x_*+y_*\le2.016$.
+In particular $m\to\infty$.
+
+Let $q$ be the proportion of radices smaller than $M^{19/20}$.
+Summing their logarithms gives
+$L\le m\log_2M(1-q/20)$, so
+$q\le20(1-1/(xy))$.
+The limiting upper bound is
+\[
+ 20\left(1-\frac1{(1.008)^2}\right)<\frac13.
+\]
+The strict inequality is rational: $(126/125)^2<60/59$.
+If there is no run of three consecutive large radices, then each
+disjoint block of three indices contains a small radix,
+so $q\ge\lfloor m/3\rfloor/m\to1/3$, a contradiction.
+Thus for all sufficiently advanced indices such a run exists.
+
+The two-digit estimate now gives limiting normalized loss at least
+$x_*+(173/170)y_*\ge2\sqrt{173/170}>2.016$ by AM--GM,
+since $x_*y_*\ge1$. The final strict inequality is rational after
+squaring: $173/170>(126/125)^2$. This contradiction proves the
+claim.
+\end{proof}
+
+\section{Scope}
+The lower benchmark from the preceding packet remains
+the classical $2\sqrt2$ in this exact architecture.
+The new necessary coefficient $2.016$ is not matched and
+is not an exact architecture optimum. The argument bounds
+all individual affine lines and all selected score intervals,
+including proper subfibers, for the nested cyclic radix scores
+and $D$ comparable to the period. It does not bound arbitrary
+prime directions, nonlinear scores, other constructions, or
+the actual Erd\H{o}s \#142 extremal constant. No priority claim.
+\end{document}

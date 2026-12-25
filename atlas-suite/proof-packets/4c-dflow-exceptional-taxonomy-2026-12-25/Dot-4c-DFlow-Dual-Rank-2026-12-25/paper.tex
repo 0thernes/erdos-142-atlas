@@ -1,0 +1,245 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Dual-rank curvature obstruction]{A dual-rank obstruction for engineered exceptional curvature orbits}
+\author{Private research note}
+\date{25 December 2026}
+\begin{document}
+\begin{abstract}
+We give an explicit compact Fourier test and modular-grid rank
+reduction for deterministic exceptional cyclic directions.
+Missing half-period boxes entails short dual characters. The
+result closes the global density-times-curvature-width
+pigeonhole guarantee at the classical loss scale in the stated
+parameter regime, without a randomness hypothesis on the direction.
+It does not bound the densest exceptional line or the true
+bounded-difference extremum.
+\end{abstract}
+\maketitle
+
+\section{Setup}
+Let $p$ be an odd prime, $(p-1)/2\le D<p$,
+$a\in\mathbb F_p^k\setminus\{0\}$.
+Write $t_j=ja/p\pmod1$ in $\mathbb T^k$ and
+$\Lambda^*=\{n\in\mathbb Z^k:n\cdot a\equiv0\pmod p\}$.
+Consider integer frequency rows $\ell_i\in\mathbb Z^k$,
+$i=1,\ldots,m$, generating $\mathbb Z^k$ as a lattice,
+and $L_1=\max_i\|\ell_i\|_1$.
+The previous trigonometric-shell gate uses discrete phase vectors
+$\theta\in(2\pi/p)\mathbb F_p^m$ and
+\[
+ K=\left\{\theta:\sum_i\sin^2(\pi\ell_i\cdot t_j)
+                  \cos\theta_i\ge T,\quad 1\le j\le D\right\}
+\]
+for $T>0$, with $\rho=|K|/p^m$. The earlier constructive
+pigeonhole guarantee is proportional to $\rho T/(2m+T)$.
+Our concern is the maximum possible value of this guarantee,
+not the true density obtainable by specially chosen subfibers.
+
+\section{Polynomial-height dual-character coverage}
+Fix $0<\eta<1/4$. Let $r_0=2k+2$, $A_0=r_0/\eta$ and
+$R=\lceil12A_0^2\rceil$. Let $S$ denote the short dual set
+$\{n\in\Lambda^*: \|n\|_\infty\le R\}$ and define
+\[
+ H=\{h\in\mathbb F_2^k:n\cdot h=0\pmod2\text{ for every }n\in S\}.
+\]
+\begin{lemma}
+Every half period $h/2$ for $h\in H\setminus\{0\}$ lies
+within centered sup-distance $\eta$ of some $t_j$, $1\le j\le D$.
+In particular, a missed nonzero half period forces a nonzero short
+dual character.
+\end{lemma}
+\begin{proof}
+On the circle let $g$ be the normalized indicator of
+$[-\eta/r_0,\eta/r_0]$, and $f=g^{*r_0}$ its $r_0$-fold
+convolution. This is continuous, nonnegative, mean one and
+supported in $[-\eta,\eta]$. Its Fourier coefficients
+$\widehat f(n)$ are nonnegative (even convolution power) and
+bounded by $\min(1,(A_0/|n|)^{r_0})$ for $n\ne0$.
+The integral estimate for a decreasing power gives
+\[
+ \sum_n|\widehat f(n)|\le6A_0,\qquad
+ \sum_{|n|>R}|\widehat f(n)|
+   \le2A_0(A_0/R)^{r_0-1}.
+\]
+For the first bound one can use
+$\sum_{n>A_0}(A_0/n)^{r_0}\le1+A_0/(r_0-1)$.
+The tensor Fourier series for
+$F(t)=\prod_{i=1}^k f(t_i)$ is absolutely convergent.
+The tail outside the sup-norm $R$ cube has total mass at most
+\[
+ 2kA_0(6A_0)^{k-1}(A_0/R)^{2k+1}<1.
+\]
+Indeed $R\ge12A_0^2$ bounds this by
+$2k6^{k-1}12^{-2k-1}A_0^{-k-1}<1$.
+Using the finite geometric sum of each character,
+the orbit average of $F(t_j-h/2)$ over $0\le j<p$
+equals
+\[
+ \sum_{n\in\Lambda^*}(-1)^{n\cdot h}
+                        \prod_i\widehat f(n_i).
+\]
+Its short terms are nonnegative for $h\in H$, and the zero
+term is 1. The tail has absolute value less than 1, so
+the average is positive. Some orbit point lies in the
+desired box. For nonzero $h$ this cannot be $j=0$
+as $\eta<1/4$. The box is invariant under negation,
+so replacing $j$ by $p-j$ if necessary puts the hit in
+$[1,D]$. This proves the assertion.
+\end{proof}
+
+\section{Modular rank counting and short returns}
+Let $r=\operatorname{rank}_{\mathbb Q}S$, $s=k-r$.
+Choose $r$ independent short rows as an integer matrix $M$.
+Let $B$ be an invertible $r\times r$ pivot minor, and
+\[
+ C_M=|\det B|\prod_{i=1}^r(1+\|M_i\|_1).
+\]
+When $r=0$ use $C_M=1$. For every integer grid parameter
+$q\ge1$, the orbit meets at most $C_M q^s$ of the
+half-open side-$1/q$ boxes in the fundamental cube.
+
+\begin{proof}
+For a point $t$ in a grid cell indexed by
+$z\in\{0,\ldots,q-1\}^k$ write $qt=z+u$ with
+$u\in[0,1)^k$. Since $Mt\in\mathbb Z^r$,
+$Mz\equiv-Mu\pmod q$ and $Mu\in\mathbb Z^r$.
+Each row of $Mu$ has at most $1+\|M_i\|_1$ possibilities.
+Fixing the nonpivot coordinates of $z$, each residue
+equation for the pivot variables modulo $q$ has at most
+$|\det B|$ solutions: if nonempty it is a coset of the
+kernel of $B$ modulo $q$. That kernel injects into
+$\mathbb Z^r/B\mathbb Z^r$ by $x\mapsto Bx/q$ modulo
+$B\mathbb Z^r$ (choose any representative of $x$).
+Invertibility of $B$ proves injectivity, and the quotient
+has $|\det B|$ elements. There are $q^{k-r}$ choices of
+nonpivot coordinates, proving the bound.
+\end{proof}
+
+If $s\ge1$ and $D\ge C_M$, take
+$q=\lfloor(D/C_M)^{1/s}\rfloor$. Among $D+1$ orbit
+points $t_0,\ldots,t_D$, two share a grid cell, giving a
+positive return $j\le D$ with sup-distance at most $1/q$
+from zero. The curvature gate therefore forces
+\[
+ T\le\sum_i\sin^2(\pi\ell_i\cdot t_j)
+       \le \pi^2m L_1^2/q^2.
+\]
+This is the effective-dimension return bound. Also
+$C_M\le(kR+1)^r r!R^r$ by the elementary determinant
+expansion. If $r=k$, then $p$ divides the nonzero determinant
+of $M$ since $Ma=0\pmod p$ and $a\ne0$.
+This would imply $p\le k!R^k$.
+
+\section{Half-period subgroup density bound}
+Put $r_2=\operatorname{rank}_{\mathbb F_2}(S\bmod2)$,
+$s_2=k-r_2\ge s$. Then $|H|=2^{s_2}$.
+For independent Haar continuous phases write
+$F_\theta(t)=\sum_i\cos\theta_i\cos(2\pi\ell_i\cdot t)$.
+The signs at the half periods indexed by distinct $h$ in $H$
+are distinct: the rows generate $\mathbb Z^k$, hence separate
+the reductions mod 2. The $2^{s_2}$ values
+$F_\theta(h/2)$ have a unique maximum almost surely,
+because a difference is a nonzero linear combination of
+independent continuous cosine variables. Shifting each phase
+by 0 or $\pi$ according to the sign character of $h\in H$
+preserves Haar law and translates the group of competitors.
+Thus the event that 0 attains the maximum has measure
+$2^{-s_2}$.
+
+This bound has a robust form. If
+$F_\theta(0)\ge F_\theta(h/2)-\varepsilon$ for all $h\in H$
+and $0\le\varepsilon\le1/2$, contract every phase in
+$[-\pi,\pi)$ by $1-u$, where $u=\sqrt{\varepsilon/2}$.
+All cosines increase. For a negative cosine of argument
+$m_0\in[\pi/2,\pi]$ in absolute value, the increase is
+$2\sin((1-u/2)m_0)\sin(um_0/2)\ge u^2$, by chord
+bounds on sine. For each competitor, the half-period loss
+is twice the sum of cosines with negative sign at that
+competitor. A previously negative sum at least
+$-\varepsilon/2$ contains a negative cosine, so its increase
+is at least $u^2=\varepsilon/2$. All sums become nonnegative.
+The contraction is injective with Jacobian $(1-u)^m$.
+Thus the approximate region has continuous measure at most
+$(1-u)^{-m}2^{-s_2}$.
+
+For the actual discrete phase region $K$, the coverage lemma
+and the vanishing first derivative of cosine at each half
+period give
+$F_\theta(0)\ge F_\theta(h/2)-2\pi^2mL_1^2\eta^2$.
+Indeed the positive gate implies $F_\theta(0)\ge F_\theta(t_j)$
+and $|\cos(2\pi\ell_i\cdot t_j)-(-1)^{\ell_i\cdot h}|
+\le2\pi^2 L_1^2\eta^2$.
+Add independent uniform circular jitter of radius $\pi/p$
+to each grid phase. This makes the phases independent Haar
+uniform, and each cosine changes by at most $\pi/p$.
+Every grid point in $K$ maps into the continuous approximate
+region with
+\[
+ \varepsilon=2\pi^2mL_1^2\eta^2+2\pi m/p.
+\]
+Hence $\rho\le(1-\sqrt{\varepsilon/2})^{-m}2^{-s_2}$
+when $\varepsilon\le1/2$.
+
+\section{Asymptotic obstruction to the global guarantee}
+\begin{theorem}
+Assume $k\to\infty$, $\log D\ge c k^2$ for a fixed $c>0$,
+$m\le k^{a_0}$, $L_1\le k^{b_0}$ for fixed nonnegative
+$a_0,b_0$, and $(p-1)/2\le D<p$. The frequency rows are
+normalized to generate $\mathbb Z^k$.
+For every deterministic nonzero direction $a$, the above
+global density--width pigeonhole guarantee has loss at least
+$(2\sqrt2-o(1))\sqrt{\log_2 D}$:
+\[
+ \log_2\!\left(\frac{2m+T}{\rho T}\right)
+       \ge (2\sqrt2-o(1))\sqrt{\log_2 D}
+\]
+whenever $K$ is nonempty. No strict sub-2 certificate can
+follow merely by increasing this guarantee within these
+hypotheses.
+\end{theorem}
+\begin{proof}
+Choose $\eta=k^{-b_0-2a_0-2}$ for large $k$.
+Then $R$ is polynomial in $k$ and
+$\varepsilon=O(k^{-3a_0-4})+O(k^{a_0}/p)$,
+so $m\sqrt\varepsilon=o(1)$.
+Also $p>k!R^k$ eventually, forcing $s\ge1$, and
+$\log_2 C_M=O(k\log k)=o(\log_2 D)$.
+Thus $D/C_M\to\infty$ and
+$\log_2 q\ge(\log_2 D-\log_2 C_M)/s-1$.
+Combining density and return estimates gives, with
+$X=\log_2 D$,
+\[
+ \log_2(m/(\rho T))
+ \ge s+\frac{2(X-\log_2 C_M)}s-O(\log k)-o(1).
+\]
+Use $s_2\ge s$ and the arithmetic--geometric mean inequality;
+the right side is at least
+$2\sqrt{2(X-o(X))}-O(\log k)-o(1)
+=(2\sqrt2-o(1))\sqrt X$.
+The stated guarantee is no larger than $\rho T/(2m)$.
+\end{proof}
+
+\section{Boundary and checks}
+This proof makes the exceptional-orbit tradeoff explicit:
+the short dual characters suppress some half-period
+competitors, but the same rational rank forces smaller
+short returns. It is not a theorem about the densest
+individual affine line, larger periods $p\gg D$,
+nonpolynomial harmonic descriptions, or a different
+curvature/score selection method. It does not disprove a
+sub-2 4c construction. The previous random-direction and
+full-half-period bounds are special cases of the mechanism.
+
+Exact integer/rational controls verify the Fourier-tail
+bound at 240 parameter instances; a missed-box example
+$p=101,a=(1,1)$ (only compatible half periods reached);
+1800 modular-grid counts and 1800 actual pivot-fiber bounds;
+1096 rank/determinant modular controls, and 57000 exact rational cell identities $Mz+Mu\equiv0\pmod q$ (including nondiagonal pivot matrices). They are
+regressions, not the analytic proof's foundation.
+The proof uses elementary absolutely convergent Fourier
+series, integer determinant index and Haar phase symmetry.
+No Lean formalization or priority claim.
+\end{document}

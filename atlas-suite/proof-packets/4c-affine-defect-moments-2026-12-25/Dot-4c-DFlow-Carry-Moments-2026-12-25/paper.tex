@@ -1,0 +1,221 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Carry moment syndromes and pair-cover barriers]{Carry-sensitive terminal moment checks and their pair-cover obstruction}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+Modular linear digit checks can efficiently eliminate carries
+with bounded sign changes. However, for the previously
+certified full-pair-cover architectures, even arbitrary linear
+carry-separating syndromes cannot improve the average
+density guarantee merely by allowing carries and then checking
+their syndromes. We prove the exact finite statements and
+distinguish actual selected fibres from the average guarantee.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+
+\section{Modular terminal carry moments}
+Index mixed-radix digits least significant first by
+$i=0,\ldots,n-1$ and radices $B_i$. For integer APs the
+carry relation is $x_i+z_i-2y_i=B_i c_{i+1}-c_i$,
+where $c_0=c_n=0$ and $c_i\in\{-1,0,1\}$.
+Let $H$ be a finite abelian group and let $p_i\in H$ for
+$i=1,\ldots,n-1$. Choose digit weights $w_i\in H$ by
+$w_0=0$, $w_i=B_{i-1}w_{i-1}-p_i$; no division or unit
+assumption is needed. Then the digit checksum $\chi(W)=\sum_i w_iW_i$
+satisfies the exact telescoping identity
+\[
+ \chi(x)+\chi(z)-2\chi(y)=\sum_{i=1}^{n-1}p_i c_i.
+\]
+Thus any linear homomorphism $\mathbb Z^{n-1}\to H$ of
+carry vectors can be implemented by this terminal checksum.
+
+\begin{lemma}
+A nonzero signed real sequence indexed by $1,\ldots,n-1$ with at
+most $k$ sign changes (zeros omitted) cannot have all its power
+moments $\sum_i c_i i^r$ zero for $0\le r\le k$.
+\end{lemma}
+\begin{proof}
+In increasing order of nonzero indices, for every sign change
+place a rational root strictly between the two adjacent nonzero
+indices where the sign changes. The product of the corresponding
+linear factors, multiplied by one global sign, gives a
+polynomial $P$ of degree at most $k$, with $c_iP(i)>0$ at
+every nonzero index. Thus $\sum_i c_iP(i)>0$, contradicting
+vanishing of all its power moments. The proof includes zero
+coordinates and arbitrary gaps between sign changes.
+\end{proof}
+
+For integer carries $|c_i|\le1$ take the product of cyclic
+moduli $M_r=1+\sum_{i=1}^{n-1}i^r$, $r=0,\ldots,k$, and
+$p_i=(i^r\pmod {M_r})_r$. If three words are in the same
+checksum fibre, all carry moments are zero modulo their respective
+moduli, hence zero exactly by the absolute moment bound.
+The lemma eliminates every nonzero carry when all possible AP
+carry sequences have at most $k$ sign changes.
+The total checksum cardinality has logarithm
+$O((k+1)^2\log n)$. One may implement components separately;
+no Chinese-remainder coprimality premise is required.
+
+For a fixed homogeneous category/state graph with a finite carry
+product, trim its reachable states further to those which can
+reach a terminal carry-zero accepting triple. If every strongly
+connected component contains at most one of the two nonzero carry
+signs, then every accepting path has at most $K-1$ sign changes,
+where $K$ is the number of these components. Along a component,
+all nonzero signs are equal, even if zeros intervene; the
+component condensation graph is acyclic. Conversely a
+reachable/co-reachable component containing both signs permits
+arbitrarily many alternating sign visits by looping its paths.
+When digit/carry transitions are exact, these are actual AP
+carry sequences, not artifacts of a conservative abstraction.
+This gives a finite certificate for bounded sign changes.
+
+\paragraph{Conditional construction transfer.}
+Suppose a base $B$ digit language of length $n$ has at least
+$B^n2^{-an-o(n)}$ words and every AP has at most $k$ carry
+sign changes, with $(k+1)^2\log n=o(n)$. Choosing a largest
+terminal checksum fibre loses at most $\log_2|H|=o(n)$ bits.
+Within it any AP has no carry. A largest exact squared-norm
+score fibre loses at most $\log_2(1+n(B-1)^2)$ further bits
+and is AP-free by coordinatewise strict convexity.
+The guaranteed loss is $an+2\log_2 B+o(n)+O(\log n)$.
+For a family admitting growing $B$ with $\log B\asymp n$,
+choose $\log_2 B\sim an/2$ so the coefficient is
+$2\sqrt{2a}$ on scales $N=B^n$; if consecutive sampled log
+scales have ratio tending to one, padding and monotonicity
+give the same coefficient for all sufficiently large lengths.
+This is a sufficient conditional construction, not a successful
+input family asserted here.
+
+\section{Abstract exact pair-clique property}
+We use the exact pair-cover properties proved in four preceding
+packets. After fixing relevant boundary symbols, each product
+clique consists of independent two-element choices (some
+singletons permitted). Orient each pair. For a word $W$ in a
+clique let $u(W)\in\{0,1\}^m$ encode its pair choices.
+For any two distinct accepted words $W,V$ in the clique,
+the earlier constructive proofs give an actual proper AP
+with carry vector
+\[
+ c(W,V)=J\bigl(u(W)-u(V)\bigr),
+\]
+where $J$ inserts these coordinates in distinct carry positions
+with fixed signs, and all other carries are zero.
+In particular $J$ is injective on differences.
+For clarity the precise instances are:
+\begin{enumerate}
+\item Full interval categories: fix top category; endpoints
+$W,W$, midpoint $V$. Carry at the next position is sign of
+the oriented category difference. The exact fine interval
+transition lemma supplies actual digits.
+\item Full residue categories: fix transformed first label
+$\Psi_0$; use endpoints $W,V$, midpoint $W$.
+The triangular residue transform gives the carry sign from
+the oriented cyclic adjacent pair difference. For modulus two,
+choose the sign according to pair orientation (both represent
+the residue one); the exact $L_i\ge4$ fine-digit feasibility
+lemma permits either. Both terminal carries vanish.
+\item Robust interior: fix actual top digit. The near-half
+pair construction uses $y=V,z=W$ and modifies each digit
+of $x$ from $W$ by at most two to realize the signed carry.
+This statement applies to the robust subset, not arbitrary
+boundary words.
+\item Hybrid $r=0$, odd residue modulus: fix initial residue
+and final coarse index; combined pair symbols have an oriented
+coarse difference, and endpoints $W,W$, midpoint $V$ give
+that carry sign. The adjusted next residue ensures entering
+congruence, and reversal of pair orientation reverses carry.
+Even residue modulus: use extreme combined pairs, with
+middle singletons, endpoints $W,V$ midpoint $W$; sign again
+matches oriented coarse difference (up to a fixed reversal).
+For $h=2$ all combined symbols are paired, for $h>2$ use the
+weaker cover bound. The exact previous half-cover proofs certify
+these statements including boundary digits.
+\end{enumerate}
+In each case the carry signs are not a freely hypothesized
+abstract sequence; the earlier actual fine-digit constructions
+realize them simultaneously at every coordinate.
+
+\section{Bounded sign changes: a VC packing obstruction}
+\begin{theorem}
+In each product clique above, if all accepted AP carry sequences
+have at most $k$ sign changes after deleting zeros, the number
+of accepted clique words is at most
+$\sum_{j=0}^{\min(m,k+1)}\binom{m}{j}$.
+\end{theorem}
+\begin{proof}
+If $k+2$ pair coordinates in their carry-position order were
+shattered by the binary choice family, choose two members
+with alternating complementary binary patterns there (with
+orientations adjusted by $J$). Their actual constructed AP
+has alternating nonzero carry signs at the selected $k+2$
+positions. Other nonzero signs between them cannot decrease
+the number of sign changes below $k+1$, a contradiction.
+Thus its VC dimension is at most $k+1$.
+For completeness the usual binomial bound follows by induction:
+split a family on its last bit into $\mathcal F_0,\mathcal F_1$,
+so $|\mathcal F|=|\mathcal F_0\cup\mathcal F_1|+
+|\mathcal F_0\cap\mathcal F_1|$. The union has VC dimension
+at most $d$; the intersection at most $d-1$, since it realizes
+both last-bit extensions. Induct using Pascal's identity.
+\end{proof}
+Weighted product cover therefore multiplies the prior
+carry-free density bounds by at most that binomial sum, instead
+of one. For $k=o(n)$ this is $\exp(o(n))$ (here $m\le n-1$):
+the binomial entropy bound, or $\binom{n}{j}\le(en/j)^j$,
+implies $\log\sum_{j\le k+1}\binom{n}{j}=o(n)$.
+In particular fixed/slower sign-change budgets keep the
+half-per-digit leading entropy obstruction in the exact
+full-pair-cover architectures, and the weaker $(h-1)/h$ bound
+in the extreme-pair even-modulus hybrid. This is not a
+bound on arbitrary thin partial fibres or score-aware sets.
+
+\section{Any globally carry-separating linear syndrome}
+\begin{theorem}
+Let $L:\mathbb Z^{n-1}\to H$ be a homomorphism to a finite
+abelian group. Suppose every nonzero carry vector of an actual
+AP in the preselection has $L(c)\ne0$. Then each product pair
+clique above contains at most $|H|$ accepted words.
+The same conclusion with $|H|$ replaced by the number of
+distinct possible AP carry vectors (including zero) holds
+without a homomorphism hypothesis.
+\end{theorem}
+\begin{proof}
+Inside one clique, map $W\mapsto L(Ju(W))$.
+If two distinct members have equal image, the exact AP
+constructed from them has nonzero carry
+$J(u(W)-u(V))$ in the kernel, impossible. This proves injectivity.
+For the second assertion fix one reference clique word $V$;
+the vectors $J(u(W)-u(V))$ are all distinct actual carry vectors
+(or zero for the reference itself).
+\end{proof}
+
+For instance the full interval bound becomes
+$|A|/\prod B_i\le2^{1-n}|H|$; the full residue comparison
+includes its prior unequal fibre factor, and the robust
+interior comparison includes $(1-4/L)^{-n}$ for disjoint thick
+boxes. The appropriate hybrid pair/singleton cover supplies
+its own factor. Thus any subexponential syndrome cardinality
+or carry-language cardinality still leaves half asymptotically
+where the original pair cover was a half-cover.
+More generally the bound shows the product-pair cost of making
+a GLOBALLY separating syndrome with large $|H|$.
+
+Choosing a largest checksum fibre by pigeonhole guarantees
+$|A|/|H|$ words. In the half-cover cases the theorem bounds
+THIS NUMERICAL GUARANTEE by $2^{1-n}$ times the ambient size
+(up to prior lift/erosion correction). It is an upper bound
+on the naive certified average expression, NOT an upper bound
+on the actual largest checksum fibre, nor on any particular
+selected fibre. A more clever selected fibre might avoid
+carried APs without requiring a globally carry-separating
+linear map; this theorem does not exclude that possibility.
+It also does not restrict carry-aware nonlinear terminal energies
+that allow zero syndrome on a nonzero carry.
+No new unrestricted Erd\H{o}s~\#142 bound or priority claim.
+\end{document}

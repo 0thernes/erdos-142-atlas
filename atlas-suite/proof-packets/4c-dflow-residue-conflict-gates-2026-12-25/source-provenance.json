@@ -1,0 +1,89 @@
+{
+  "Dot-4c-DFlow-NearFull-Conflict-Lower-2026-12-25": {
+    "sourceManifestSha256": "2a0485c822a32f75599e4253c76d486caf99f02b49269179b099afc67f737189",
+    "files": {
+      "README.md": {
+        "originalSha256": "b7a548cd946795ce87bb0315e1a3f49f13428f427a0e40c8d3a85935fc8e9b43",
+        "publicSha256": "18cfc982bfcc35361f718c2ea7ac6eae80fa95557241e4162466f863ceaa2616"
+      },
+      "result.json": {
+        "originalSha256": "58ea459d8c7ee02101a5ee603577aea74be03fb9cdf3d5d1d87afd2ab690c817",
+        "publicSha256": "966e8bb87ed54f5ea4dabc89f84cbf4bc3382dd9088b51ca27a9484a5438da61"
+      },
+      "verify.py": {
+        "originalSha256": "77abe486ebc7126a422c1597051b9fe72266ddaaf9b54f55fbad3ba265caa9d1",
+        "publicSha256": "86430058bec65d78dd89643fe8bdf000790f49d6520492ceee25d8183076666d"
+      }
+    }
+  },
+  "Dot-4c-DFlow-StructuredLabel-Degree-2026-12-25": {
+    "sourceManifestSha256": "4343ff2f0c1549bf15d10f6577dedd3b6ac36eaabb790f2d12f1df2f4ec00a35",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "d65f0e94dbcf83d05ca3d2b3d2c4ca8d051fac57f5371e1d6165ae341277d9d2",
+        "publicSha256": "d65f0e94dbcf83d05ca3d2b3d2c4ca8d051fac57f5371e1d6165ae341277d9d2"
+      },
+      "note.tex": {
+        "originalSha256": "04eb71c6d6d863722f00019a4a60537daf381eadcd01e8966b82f5b3f0128649",
+        "publicSha256": "3bebaa10a33f6605b6aad1461a62004148e83f8cc5587c031ac0f65804bbe9c9"
+      },
+      "README.md": {
+        "originalSha256": "68adbc521fffa4572e9d97c07413ed9fb0d4cf5d3b133d69170d474d03ac5bb1",
+        "publicSha256": "2141579a6857d4cd80c200c35a642d85f9494d94b77df4fd9d77dbd57eb13902"
+      },
+      "result.json": {
+        "originalSha256": "2df9017938215dd5b8ca7f75577284751f520059e3e5585e5a6239070bcddeca",
+        "publicSha256": "00485ca4030d7c8d9ea759b31a2bfa284806846956a988618744a06c10d9dc06"
+      },
+      "verify.py": {
+        "originalSha256": "96060473b767f5de711dd952a513f5fbaf085446de4abfcbd54d64e99d3f712f",
+        "publicSha256": "136d643768495f37cc00e111936d5d2d48c3ef40cefda7e0b0a60f8f14ebff41"
+      }
+    }
+  },
+  "Dot-4c-DFlow-Thin-Residue-2026-12-25": {
+    "sourceManifestSha256": "d5032b3d73d8e476036c0fc3a31118b7953606793bf3a64e7a5d1c052153fa6a",
+    "files": {
+      "README.md": {
+        "originalSha256": "b6aa0c0ef2d92abb34f74d3beaa908405f9d1d8e4d2bada92af345f8ea371374",
+        "publicSha256": "ea6a7c57382a570992cecf361d3f786dafb4d64a18e372444bddc17115b7f379"
+      },
+      "paper.tex": {
+        "originalSha256": "108d9e53eb10efb22d4f074615677b5d32527f6ed1f8c136453b52a80279853d",
+        "publicSha256": "8a9a3567b81b1300ad939d7a14ada8713a404a66158ec1f0b2b363d16b1d4330"
+      },
+      "paper.pdf": {
+        "originalSha256": "e531d53eeacaba2771b8df133205669ed18a1b4cbdca187f3d8df41dd0d72cda",
+        "publicSha256": "e531d53eeacaba2771b8df133205669ed18a1b4cbdca187f3d8df41dd0d72cda"
+      },
+      "tex-build.txt": {
+        "originalSha256": "bcc6d2101bc1ef2d3872f802d7690d567f3a68069515c4f883f670bc50d3723a",
+        "publicSha256": "1ac361c292373827f99155bb04cc9d21587d52762ef0f741a2de85cd2e8af768"
+      },
+      "verify.py": {
+        "originalSha256": "2b70cde6592a1d43b8d1954da99ae796c63962f1af030f43311865b6c94b03ae",
+        "publicSha256": "7c4a3edae9375d9aaa2735b78ae300d1d534dfe70fe72a37638bddf7e4c59922"
+      },
+      "verified.json": {
+        "originalSha256": "2409a966080712d14d61a911488154372f4ce6443f8244076c09af634982b0c7",
+        "publicSha256": "6b7a44c2f8b3a4a0c0e8f7bba9d58769b95bc32371939b8a5a856be482c21f85"
+      },
+      "verify.log": {
+        "originalSha256": "dca9b114a1c77bfcd58451241dd10901723e5772db39bafe36429b7d3baf9a3e",
+        "publicSha256": "a54837ffbf15d6a8900d59c92d983d035ad9593bc5783f8afe2426f248dee593"
+      },
+      "ResidueCarry.lean": {
+        "originalSha256": "70f6cc5ad6fd9f4f3672ac5074132b1bbd5eacd987a771f77ff34c2b5de0c369",
+        "publicSha256": "22b840b5f907982675c31381a29524058650c86771aa1b9fdc977719ea936b5a"
+      },
+      "lean-build.txt": {
+        "originalSha256": "2f4b8cdf64b19f26aaa864ad2c4cc174e853b790a9a82a2e6e4335dc0172568f",
+        "publicSha256": "b5ec088bc0270c4f437d317e0c91bceee1935701cb38020d078ea2c5d0a003a2"
+      },
+      "lean-receipt.txt": {
+        "originalSha256": "40d8d9fe9bec70a7b27649dbec6284645567a902c8cda09546d389c2f1e81ea1",
+        "publicSha256": "c20490d8e55f69de3ba9c8512f663f40132b68c50a2b53dbd1f6da8d08b1d166"
+      }
+    }
+  }
+}

@@ -1,0 +1,244 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title[Stateful digit gain and interval obstruction]{A stateful digit construction and a half-density obstruction for thick carry-free preselection}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+A three-state binary automaton gives a certified all-length
+progression-free construction improving the alternating-bit growth
+rate. Separately, full interval lifts and robust interiors cannot
+give pre-score carry-free density above half per digit in the
+large-width limit. These are distinct architecture results, not
+a new unrestricted progression-free coefficient.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+
+\section{Stateful binary construction}
+Read binary digits least significant first, starting at state 0,
+and allow every state as final. The partial deterministic
+transition graph is
+\[
+ 0\xrightarrow{1}1,\quad
+ 1\xrightarrow{1}0,\quad 1\xrightarrow{0}2,\quad
+ 2\xrightarrow{0}0,\quad 2\xrightarrow{1}0.
+\]
+All other transitions are absent. Its adjacency count matrix is
+\[
+ M=\begin{pmatrix}0&1&0\\1&0&1\\2&0&0\end{pmatrix},
+ \qquad \det(XI-M)=X^3-X-2.
+\]
+The earlier state-width safety gate takes three states
+$(a,b,c)$, carry $k\in\{-1,0,1\}$, and flag $f$ indicating
+unequal endpoint digits. From an edge triple labelled $(x,y,z)$
+the next carry must be $k'=(k+x+z-2y)/2$ integral, and
+$f'=f\lor(x\ne z)$.
+
+A direct finite certificate is the following exact reachable
+state set, with initial $(0,0,0,0,0)$:
+\[
+\begin{gathered}
+ (0,0,0,0,0),\ (1,1,1,0,0),\ (2,2,2,0,0),\\
+ (2,0,2,-1,0),\ (0,2,0,1,0),\\
+ (0,0,0,-1,0),\ (0,0,0,1,0),\ (0,1,0,-1,1).
+\end{gathered}
+\]
+No state has both $k=0$ and $f=1$. Closure of this set under all
+edge triples establishes that every accepted equal-length
+language is progression-free; different lengths are not compared.
+The size $A_n$ of the length-$n$ language is the sum of the entries
+in row vector $(1,0,0)M^n$ since transitions are deterministic.
+Cayley--Hamilton gives
+$A_n=A_{n-2}+2A_{n-3}$ for $n\ge3$ with
+$A_0=1,A_1=1,A_2=2$. The return-loop code at state zero is
+$\{11,100,101\}$ in least-significant-first order, giving a
+genuine variable-length stateful construction.
+The matrix is irreducible and primitive (cycles of lengths two and
+three), so $\lim A_n^{1/n}=\lambda$, the unique positive root of
+$X^3-X-2$. Direct rational evaluation gives
+$15213/10000<\lambda<15214/10000$ and
+$\lambda>\sqrt2$. This is a finite-state rate gain over the
+alternating free/fixed bit construction. Since $\lambda<2$,
+it remains exponentially sparse, not a Behrend-scale improvement.
+
+\paragraph{Exact limited-size optimality.}
+The attached exact verifier enumerates every homogeneous partial
+deterministic binary graph with $s\in\{1,2,3\}$ labelled states,
+unique start state zero, and every nonempty accepting subset,
+discarding unreachable states (a graph with fewer reachable states
+is covered at its actual size). It computes all reachable carry
+product states exactly. A final subset is safe precisely when it
+contains no entire state triple of a reachable terminal carry-zero,
+flag-true state. Co-reachable strongly connected components of
+all safe graphs reduce, up to state permutation, to nine distinct
+adjacency matrices. One has characteristic polynomial $X^3-X-2$.
+For each other matrix $C$ the verifier gives an integer power $k$
+and maximum row sum $m$ with $m\,10000^k\le15213^k$, so
+$\rho(C)\le15213/10000<\lambda$ by the induced row-sum norm.
+For a finite reducible graph its exponential growth is bounded by
+the maximum spectral radius among its strongly connected
+components: order components topologically and use block upper
+triangularity, or decompose paths into their component traversals.
+Thus the witness has maximum exponential growth among this exact
+small class. This is a finite exhaustive result, not optimality
+among arbitrary state sizes, position-dependent graphs, or NFAs.
+
+\section{Exact interval-category carries}
+Use radices $B_i=q_iL_i$ with $q_i\ge2$ and $L_i\ge2$.
+Each coarse category $a$ consists of all digits $L_i a+u$,
+$0\le u<L_i$. A FULL lift of a category language contains
+every combination of fine digits within every accepted category word.
+For three categorical digits $a,b,d$ and entering/exiting carries
+$c,c'\in\{-1,0,1\}$, the exact fine-digit equation is
+\[
+ u+w-2v=L_i(q_ic'-(a+d-2b))-c.
+\]
+The left-hand side assumes every integer in
+$[-2(L_i-1),2(L_i-1)]$. Indeed $u+w$ ranges over the full interval
+$[0,2(L_i-1)]$ and its translates by $-2v$, $0\le v<L_i$, overlap
+or meet without integer gaps when $L_i\ge2$.
+Consequently transition feasibility is exactly that the right-hand
+side belongs to this interval. For $L_i\ge3$ this is equivalent to
+$|q_ic'-(a+d-2b)|\le1$, independently of the entering carry.
+At $L_i=2$ use the exact interval test; in particular
+$q_ic'-(a+d-2b)=1,c=-1$ is infeasible (right side 3, upper bound 2).
+This avoids an endpoint approximation.
+
+\section{Half-cover obstruction for full interval lifts}
+Call a digit language CARRY-FREE PRESELECTION if every proper
+ordinary integer AP of three accepted equal-length values has
+all carries zero (coordinatewise digit AP). Such a language may
+have many coordinatewise APs; a subsequent squared-norm score
+fibre can eliminate them by strict convexity. This subsection
+does not assume that later score when testing carry freedom.
+
+For any integer $q\ge2$ define a weighted family of two-element
+sets of categories. For even $q$, use pairs
+$\{a,a+q/2\}$, $0\le a<q/2$, of weight one.
+For odd $q$ use $\{a,a+(q-1)/2\pmod q\}$ for all $a\in\mathbb Z/q$,
+each of weight $1/2$; these are distinct edges of a cycle because
+$\gcd(q,(q-1)/2)=1$. The integer differences in each edge are
+exactly $\pm(q/2)$ for even $q$ or $\pm(q\pm1)/2$ for odd $q$.
+Each vertex receives total incident weight one; the sum of edge
+weights is $q/2$.
+
+\begin{theorem}
+For a FULL category lift with every $L_i\ge3$, if the resulting
+digit language is a carry-free preselection, its density among all
+mixed-radix words of length $n$ is at most $2^{1-n}$,
+independent of the category language and its state complexity.
+\end{theorem}
+\begin{proof}
+Index digits from least to most significant. Fix the most
+significant category exactly. In the other $n-1$ coordinates
+form a product of the weighted pairs just described.
+Suppose two distinct accepted category words $W,V$ belong to
+this product and have the fixed top category.
+Use endpoint categories $W,W$ and midpoint categories $V$.
+At coordinate $i$ choose exiting carry $c_{i+1}=0$ if
+$W_i=V_i$, otherwise $c_{i+1}=1$ if $W_i>V_i$ and $-1$ if
+$W_i<V_i$. Then
+$|q_i c_{i+1}-2(W_i-V_i)|\le1$. Start carry zero,
+and the terminal carry is zero since top categories agree.
+By the exact interval feasibility relation, all these carry
+transitions can be realized by fine digit triples independently
+at each coordinate; the full-lift assumption permits all of them.
+The resulting accepted values satisfy $x+z=2y$ by telescoping.
+Some carry is nonzero, so the AP is proper (equal values would
+have identical digits and all carries zero). This contradicts
+preselection safety.
+
+Hence each product of weighted pairs contains at most one
+accepted lower-category vector. Give that product the product
+of its pair weights. Each lower-category vector is covered with
+total weight one, and total product weights sum to
+$\prod_{i<n}(q_i/2)$. Thus the size of the category fibre is
+at most that product. Summing over $q_n$ top categories gives
+$|S|\le q_n\prod_{i<n}(q_i/2)$.
+Each category word lifts to exactly $\prod_i L_i$ actual digit
+words; dividing by $\prod_i B_i$ yields $2^{1-n}$.
+\end{proof}
+
+This bound allows arbitrary global correlations of category
+indices, not just small-state graphs. A per-coordinate
+half-interval gives the expected base $1/2$; the top-category
+factor two is harmless for exponential growth.
+It explains why a scalable fixed coarse-category graph cannot
+obtain carry-free preselection rate strictly greater than half
+of the alphabet. One must change the FULL interval lift or
+allow score-aware elimination of carries.
+
+\section{Robust-interior extension for nonuniform boxes}
+Let arbitrary radices $B_i\ge2$ be indexed least significant first.
+For a digit language $A$ let $A^{-}$ consist of the vectors $W$
+whose full integer perturbation cube
+$W+\{-2,-1,0,1,2\}^n$ is contained in $A$. This definition
+requires all perturbed digits to remain legal; it excludes
+ambient boundary points automatically. It is independent
+of whether $A$ has any box decomposition.
+
+\begin{theorem}
+If $A$ is a carry-free preselection then
+$|A^-|\le 2^{1-n}\prod_i B_i$.
+If in addition $A$ is a disjoint union of axis-aligned integer
+interval boxes, all side lengths at least $L>4$, then
+\[
+ \frac{|A|}{\prod_i B_i}
+ \le 2^{1-n}(1-4/L)^{-n}.
+\]
+\end{theorem}
+\begin{proof}
+Use the same weighted pairs, now for the ACTUAL digit alphabet
+$B_i$, and fix the top digit exactly.
+Suppose $W,V\in A^-$ are distinct and coordinatewise either
+equal or in the same near-half pair. Choose carries as above,
+starting $c_0=0$, ending $c_n=0$ (equal top), and let
+$e_i=2(W_i-V_i)-B_i c_{i+1}$, so $|e_i|\le1$.
+Set $z_i=W_i$, $y_i=V_i$, and $x_i=W_i-c_i-e_i$.
+Then $|x_i-W_i|\le2$ and $x\in A$ by robust membership;
+$y,z\in A$ as well. The exact equation
+$c_i+x_i+z_i-2y_i=B_i c_{i+1}$ holds at every digit.
+As before the resulting AP is proper and has a nonzero carry,
+contradicting preselection. The weighted product cover
+therefore gives $|A^-|\le B_n\prod_{i<n}(B_i/2)$.
+
+For an interval box of side lengths $\ell_i\ge L$, delete two
+integer positions at each end of every side. Its remaining
+inner box is contained in $A^-$ and has cardinality
+$\prod_i(\ell_i-4)\ge(1-4/L)^n\prod_i\ell_i$.
+Since the boxes are disjoint, their eroded subsets are disjoint,
+so summing gives $|A^-|\ge(1-4/L)^n|A|$ and proves the bound.
+\end{proof}
+
+This applies to a deterministic digit-state graph whose
+transition labels can be partitioned into disjoint contiguous
+integer intervals of length at least $L$: each accepting path
+with its interval choices is a box, and determinism and the
+disjoint label partitions make those boxes disjoint. It
+also covers arbitrary disjoint box unions, regardless of state
+or transition complexity. For $L\to\infty$ the per-digit
+density rate is at most half plus $o(1)$.
+It does NOT apply to arbitrary thin or highly fragmented partial
+subfibres; it does NOT exclude score-aware carry corrections
+which permit nonzero carries before imposing their final score.
+No unrestricted 4c bound follows.
+
+\section{Consequences for a usual squared-norm transfer}
+If a carry-free preselection in a base-$B$ digit cube has size
+$|A|$, partition by the exact score $\sum_i x_i^2$.
+There are at most $1+n(B-1)^2$ scores; a largest fibre has
+size at least $|A|/(1+n(B-1)^2)$ and is AP-free by the
+coordinatewise identity
+$\|x\|^2+\|z\|^2-2\|y\|^2=2\|x-y\|^2$ for $x+z=2y$.
+A construction family with rate $|A|/B^n\gtrsim 2^{-a n}$,
+$a<1$, could improve the classical coefficient by the usual
+optimization of $an+2\log_2 B$ at fixed $\log_2 N=n\log_2 B$.
+Theorems here show that full interval lifts and thick disjoint
+boxes cannot certify such a preselection exponent $a<1$ in
+the growing-width regime. This constrains that particular
+sufficient construction route, not the actual maximum score
+fibre, not later nonlinear selection, and not Erd\H{o}s~\#142.
+No priority claim.
+\end{document}

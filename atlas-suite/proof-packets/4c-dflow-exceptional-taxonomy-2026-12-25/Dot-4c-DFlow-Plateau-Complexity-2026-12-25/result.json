@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "cells_checked": 239,
+  "unsafe_cells": 102,
+  "unions_checked": 2780,
+  "safe_unions": 502,
+  "endpoint_distribution_checks": 1868,
+  "orbit_order_negative_control": {
+    "p": 6,
+    "a": [
+      2,
+      4
+    ],
+    "order": 3
+  }
+}

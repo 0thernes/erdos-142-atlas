@@ -1,0 +1,6 @@
+Lean 4.36.0, 25 December 2026 UTC.
+Build: lean +leanprover/lean4:v4.36.0 -o ThickCarry.olean ThickCarry.lean
+Exit0. Three named algebra lemmas standard propext/Classical.choice/Quot.sound; four named scalar controls axiom-free.
+Independent: LEAN_PATH set to packet; leanchecker +leanprover/lean4:v4.36.0 --fresh ThickCarry
+Exit0, no diagnostic output.
+Scope: seven exact finite algebra/scalar components; not an end-to-end formalization of graph enumeration or weighted cover theorem.

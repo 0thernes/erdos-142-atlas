@@ -1,0 +1,88 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{Partial translated fibers and residual-label graphs}
+\author{Research verification note}
+\maketitle
+Let $p$ be an odd prime, $1\le D<p^2$, and $f:\mathbb F_p\to
+\mathbb F_p$ have maximum preimage size $\nu$. For each label
+$b\in B\subset\mathbb F_p$ write
+$x_b(u)=u+p(f(u)+b\bmod p)$ using ordinary representatives,
+viewed modulo $p^2$.
+\begin{theorem}
+There is a partial selection of these translated fibers, of density
+at least
+\[
+\frac{|B|/p}{\nu(2\lfloor2D/p\rfloor+3)},
+\]
+which has no periodic AP of step $1\le j\le D$ with a repeated
+residual label.
+\end{theorem}
+\begin{proof}
+For each label, join two distinct low vertices if the cyclic distance
+of their encoded positions is at most $2D$. For an adjacent pair,
+write a centered integer difference $h$, $|h|\le2D$. Then
+$h\equiv v-u\pmod p$ and
+$n=(h-(v-u))/p$ is an integer with
+$|n|\le\lfloor2D/p\rfloor+1$, since $|v-u|\le p-1$.
+The encoded difference modulo $p^2$ implies
+$f(v)-f(u)\equiv n\pmod p$. Thus at most
+$\nu(2\lfloor2D/p\rfloor+3)$ vertices including $u$ can occur,
+giving the corresponding maximum degree minus one.
+Greedy color each label graph and retain one largest independent
+color class per label. Any repeated-label pair in a periodic AP of
+step at most $D$ would have cyclic distance at most $2D$ and
+contradict independence. Since $p$ is odd and $j<p^2$, the
+three residues are distinct.
+\end{proof}
+This is a constant-factor partial repair for $D=O(p)$ and
+bounded $\nu$. It does not remove all-distinct label APs.
+
+If $B$ has only two labels, every AP repeats one. A sharper
+finite construction forms each label graph using only actual
+parent APs: join the repeated pair, or choose a pair when all
+three labels coincide. Independent sets in these graphs suffice
+for global $D$-safety. The exact companion search uses two-label
+quadratic parents with already safe single-label graphs and
+$D=p-1$. It computes maximum independent sets in the repeated-pair
+graphs and verifies finished periodic words directly. At primes
+$5,7,11,13,19$ the resulting sizes $8,12,20,25,36$ respectively
+strictly exceed the best complete quadratic translated parent
+sizes $5,7,11,13,19$. These are restricted finite gains, not
+global extremizers or asymptotic improvements.
+
+\begin{theorem}[Residual-only distinct-label gate]
+For the quadratic short-step forbidden difference set
+$S=\{-2\alpha d^2:d\le\min(D,\lfloor(p-1)/3\rfloor),\ d\text{
+odd}\}$, write $M=|S|$ and $H=\sqrt p(2+\log p)$.
+If $B$ contains no all-distinct triple with
+$x+z-2y\in S$, then
+\[
+|B|/p\le(H+3)/M.
+\]
+\end{theorem}
+\begin{proof}
+The earlier quadratic proof gives
+$\max_{\xi\ne0}|\widehat{1_S}(\xi)|\le H$ by elementary
+incomplete Gauss completion. Count
+$T=\sum_{x,y,z\in B}1_S(x+z-2y)$. Every contributing triple
+has a repeated pair, so $T\le3|B|^2$. Fourier inversion gives
+zero-frequency main term $M|B|^3/p$; the absolute nonzero
+contribution is at most
+\[
+\frac Hp\sum_\xi |\widehat B(\xi)|^2|\widehat B(-2\xi)|
+\le H|B|^2
+\]
+by Parseval and the trivial bound on the remaining transform.
+Rearranging yields the assertion.
+\end{proof}
+Thus imposing a residual-only all-distinct gate after repeated-label
+repair retains the earlier polynomial loss regime. Actual partial
+selection need not satisfy this sufficient condition: a residual
+triple may lack three simultaneously retained low positions.
+Coordinated correlations between different labels are the
+remaining open construction target. No universal 4c bound or
+Lean theorem is claimed.
+\end{document}

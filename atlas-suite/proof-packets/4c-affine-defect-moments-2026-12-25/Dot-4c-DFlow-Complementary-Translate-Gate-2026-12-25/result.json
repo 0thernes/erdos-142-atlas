@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "wrapped_residual_identity_checks": 118032,
+  "translate_intersection_triple_checks": 19874,
+  "distinct_triple_checks": 14544,
+  "interval_intersection_checks": 48,
+  "positive_example": {
+    "p": 101,
+    "D": 100,
+    "alpha": 1,
+    "kappa": 46,
+    "B": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "U": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "occupied": [
+      0,
+      102,
+      406,
+      912,
+      948,
+      1620,
+      2608,
+      2813,
+      2823,
+      3371,
+      3933,
+      5245,
+      5943,
+      5996,
+      6759,
+      6909,
+      7827,
+      8028,
+      8431,
+      8475,
+      8928,
+      9036,
+      9275,
+      9843,
+      10086
+    ],
+    "step_checks": 2500
+  }
+}

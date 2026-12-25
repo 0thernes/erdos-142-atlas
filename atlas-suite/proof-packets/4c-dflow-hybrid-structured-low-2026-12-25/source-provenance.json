@@ -1,0 +1,121 @@
+{
+  "Dot-4c-DFlow-CrossLabel-Scaling-2026-12-25": {
+    "sourceManifestSha256": "e14b4f6c67efe837646a388339423d4441e8ef5d44ad5f80b3bfe2c3afde741b",
+    "files": {
+      "independent-result.json": {
+        "originalSha256": "e279f2dd897fa5a207e0b9ae1af41492631bcef060f6ac6a268f9bcc19cafd71",
+        "publicSha256": "cb8028180d7577cbd76decc05f9f66056c9eb4994c074f9789759c075ce2803a"
+      },
+      "independent.py": {
+        "originalSha256": "266ac3cc9a20f42908c9af9f83c704b40c8bc856b0336c20a7f872d08dce0f6f",
+        "publicSha256": "db6b9ab048bb7b66dc1a7d85cbd4f549e5f0b4aa981bbc3f6409dc19d18fda7c"
+      },
+      "README.md": {
+        "originalSha256": "c78db8236fe6d3f9df80fdd0add42b434dad62d3ec4187ea3d0a310afbe6d04b",
+        "publicSha256": "6dd67df9221af5056785fa5dd753be7731349639f3e17112388366d7ce7c0bc8"
+      },
+      "result.json": {
+        "originalSha256": "7449b5ea3dff815cb4d424f33d01d6c5c3f8a7c0a311b5fa78e0b562a26b1803",
+        "publicSha256": "92c7a7a0dde7b6e832db7fce99352c60e448e7cda2504eca76325755aaac30b7"
+      },
+      "verify.py": {
+        "originalSha256": "016df23053d08088d7081de7f3a3b4e4768820b9e73cb08be054fc60351782c2",
+        "publicSha256": "27ab794269e7c542cbbb5537cedeebcf2316413a062c4289e99452058c2d3310"
+      }
+    }
+  },
+  "Dot-4c-DFlow-StructuredLow-Partitions-2026-12-25": {
+    "sourceManifestSha256": "4efe3b6521344fd30a40b1c23dc4620fc4f41b7ca755b59f5bded92531bc1877",
+    "files": {
+      "note.pdf": {
+        "originalSha256": "f660f0a654eb4984d378c5de6974e7f566380d06e6cf954ac05d6a70f9e69354",
+        "publicSha256": "f660f0a654eb4984d378c5de6974e7f566380d06e6cf954ac05d6a70f9e69354"
+      },
+      "note.tex": {
+        "originalSha256": "c3b99268c9062654ff7625c9be568baca593fd2c4b5ce5e9e25d5ea0e352963b",
+        "publicSha256": "e3a317cfb1bce87a2f2bdd01f12cc788503cdbf4b94c6ae7e6cf8db9719d7b6c"
+      },
+      "README.md": {
+        "originalSha256": "8f03eacd99093cac988cd4c369566f664426408096bf20bc5190276369c564d3",
+        "publicSha256": "656453b3483e79b38c31ede0c954b647e5534e9d5df182aba83b1d7fede55626"
+      },
+      "result.json": {
+        "originalSha256": "dc3573dcd951720cfff45a360ac34a5d885d0d7bdf999d2791da28eda70ac636",
+        "publicSha256": "fdc7191d0cec60e7aa423d6072b8c90f21013f78f7cbb2998bad782442c5c7ea"
+      },
+      "verify.py": {
+        "originalSha256": "c3a1b9c699173526c1e383252652a659110568725b6b07884833c4de5a5881c1",
+        "publicSha256": "647460cea825f2d163cfab1870ad4915e8ae5c17a77bc263fe5435265ab21a1a"
+      }
+    }
+  },
+  "Dot-4c-DFlow-Hybrid-Chunks-2026-12-25": {
+    "sourceManifestSha256": "338a61055a80a2cc37646fa61fec039c21e093a81e54dfd75430f4025f2bf468",
+    "files": {
+      "README.md": {
+        "originalSha256": "dd2ce9d87cf1dfc973f5e0dbb5b43e224db7e47c02d19fc6ad60674feb2da36d",
+        "publicSha256": "39b68eb19d58545582e0118b24255c6841c92063785fb7c472af79f4d89451d7"
+      },
+      "paper.tex": {
+        "originalSha256": "7ae9bdacc14f38704dd86c631c0e98f8aee44b0a0fbbb6f7f3a5781c6c13c431",
+        "publicSha256": "2e9b402b17e1d61a3a2fe5cef70093bb30cec6706907051be40ba59ebfeb7e8d"
+      },
+      "paper.pdf": {
+        "originalSha256": "39da77ab6ab3b3e7ad15b1242555d19137860e7ca31d3111b863ea026075f106",
+        "publicSha256": "39da77ab6ab3b3e7ad15b1242555d19137860e7ca31d3111b863ea026075f106"
+      },
+      "tex-build.txt": {
+        "originalSha256": "92667c7af303cc2ea9a1c1bebeced45b9623969d2dd874b08a258d7d439a9e16",
+        "publicSha256": "5f72ba491cc2a7c654951164c7a720ac55be32e63e3d40db4c74cdef0a8d79be"
+      },
+      "verify.py": {
+        "originalSha256": "416cccdd577229ae36795e2e48b6c7a7760d50dadbad5c25998f6ac2293182a4",
+        "publicSha256": "a7a6eb4ff3258a5ea55ad630e67d63f05230760919f1284ccfaa35d4b2938508"
+      },
+      "verified.json": {
+        "originalSha256": "2060e8810b56cc233d9ba53694662e5968a7d02aacc78cc297af36d63609af44",
+        "publicSha256": "0bb47a7b92144462482c1fe6ba34c405396c139bde259344b12a7fae209bbcdf"
+      },
+      "verify.log": {
+        "originalSha256": "0a9b0d5e2101c0d30192dd694fe937532612017147111f0f892ec85dde0fb77a",
+        "publicSha256": "bcb20fecb1e12e308244921ecf897e49df210849e2d3dd26dc949a71fe8e8c6d"
+      },
+      "exact-enum.cpp": {
+        "originalSha256": "52c1600b726b6db0972da0cacdf845058dc46972882d38d32add87c180128911",
+        "publicSha256": "8dcad98aee5770416d67cbf230df858636658f634cbedbaf79209b1f652ba8ed"
+      },
+      "exact-enum.log": {
+        "originalSha256": "2c5a95f80716d59f34381ee5ceec6bc92134f6419b1c57810efb71bd8e25122e",
+        "publicSha256": "10bb98421237d39ae4b6995d586ff0f7991ae800927e55e443aac77dd042a2da"
+      },
+      "remainder-h2.cpp": {
+        "originalSha256": "90a544e12e3dba12114fa3010f7887f028bfd6427c33c2d2729c6913c29db0a4",
+        "publicSha256": "acb53681d5d487844bed06155e6c6a0bdc8a3ed52e6b0811669def0c0fa9e958"
+      },
+      "remainder-h2.log": {
+        "originalSha256": "6caeb1955c1fa2a919eca2543f53cd8c5c5055c4ff7b02d297eebfe1ec29ffef",
+        "publicSha256": "89b06896e60f24658128a88207d6cfd29fb8a023a65e0534bf1aa4684a997d98"
+      },
+      "remainder-h3.cpp": {
+        "originalSha256": "f1c878d5c3f50a59886094550f530c0177e6e65ec6f9f8f7391a543520a396cf",
+        "publicSha256": "c09bac4eea3833f50a3ed2a3f7a174abd3be5f059b038e1daa8e308ed60baad9"
+      },
+      "remainder-h3.log": {
+        "originalSha256": "3b8f2514ebe9fb5425d45e6ab44f708c1cbead7c5f662a50ca9e0a11e02bc24c",
+        "publicSha256": "68e677fe71dbfe199ac39bfa7a3fdeb0a4ea8409193ce5306bdeac820b896c57"
+      },
+      "HybridCarry.lean": {
+        "originalSha256": "6b0e8462da08c53b2b90a2bdb01597fd52a4b27a76efc3e46dfb7550f225e0f8",
+        "publicSha256": "ddb4ed90992e140751362f11338de8bedde6c2ab0c7bdfc0a63ca2d928824ee2"
+      },
+      "lean-build.txt": {
+        "originalSha256": "3dbafeebef7095a3a05e3a508d48fd283ff930c10ffdf9bc759c0ac3338b3fb8",
+        "publicSha256": "747fa9c55eb6a5fc682f7e84fe187e399cb027d411f52e5a8edb3b2dab50edb6"
+      },
+      "receipts.txt": {
+        "originalSha256": "70c3ecb6a1081d0cc3c86dd86f0b37ebb982a8f0222f00a539b3fa71030c8a24",
+        "publicSha256": "e26e18519f5262cf4c4b97f8b281d7d32da02d985b4e531584c1450ff1cb290c"
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{Robust short-step conflicts for structured quadratic labels}
+\author{Research verification note}
+\maketitle
+Let $p$ be odd prime, $\alpha\ne0$, and $B\subset\mathbb F_p$
+have $b>0$ elements and density $\delta=b/p$. Write the complete
+quadratic parent as $x_b(u)=u+p(\alpha u^2+b\bmod p)$.
+Put $R=2+\log p$, $H=\sqrt p R$, and
+$G=\|\widehat{1_B}\|_1/p$.
+For a contiguous interval $B$, $G\le R$: at nonzero centered
+frequency $|k|\le(p-1)/2$, the geometric sum is bounded by
+$p/(2|k|)$ using $\sin(\pi|k|/p)\ge2|k|/p$. A union of
+$J$ disjoint intervals has $G\le JR$. The proof in fact uses
+only $G$.
+
+\begin{theorem}
+Suppose
+\[
+\begin{gathered}
+1\le K\le\min(D,p/10,b^2/(32p)),\\\
+K\delta\ge8H,\quad K\delta^2\ge HG^2,\\
+\delta^2p\ge48,\quad K\delta^3\ge192R.
+\end{gathered}
+\]
+Every partial pool retaining at least $71/72$ of the parent
+vertices contains at least $Kb^3/(4p)$ actual no-wrap AP
+occurrences with steps at most $K$ and three distinct labels.
+Any partition of that pool into disjoint chunks per label
+has at least $Kb^3/(24p)$ deduplicated forbidden chunk assignments,
+and some label occurs in at least $Kb^2/(8p)$ such assignments.
+\end{theorem}
+\begin{proof}
+The prior near-full proof counts the unrestricted quadratic
+residual triples by Fourier inversion on the distinct set
+$\{-2\alpha d^2:d\le K\}$. It gives at least
+$A_0/2$ actual no-wrap distinct-label occurrences, where
+$A_0=Kb^3/p$, after excluding low boundary midpoints and
+repeated labels. We refine the degree estimate.
+
+For a fixed low vertex $u$ and residual $b_0$, its midpoint-role
+count is at most the unrestricted expression
+\[
+\begin{aligned}
+N_M={}&\sum_{d=1}^K1_B(b_0-\alpha d^2+2\alpha ud)\\
+&\hspace{1em}\cdot1_B(b_0-\alpha d^2-2\alpha ud).
+\end{aligned}
+\]
+Fourier expansion gives main term $K\delta^2$. For frequency
+pair $(\xi,\eta)$ the quadratic coefficient is
+$-\alpha(\xi+\eta)$ and linear coefficient $2\alpha u(\xi-\eta)$.
+All nonzero quadratic coefficients contribute in absolute value
+at most $HG^2$ by complete Gauss and interval completion.
+Degenerate nonzero pairs give the linear bound
+\[
+L_M(u)=p^{-2}\sum_{\xi\ne0}|\widehat B(\xi)|^2
+|\widehat I(4\alpha u\xi)|,\quad I=[1,K].
+\]
+For either endpoint role the remaining labels instead equal
+$b_0-\alpha d^2\pm2\alpha ud$ and
+$b_0-4\alpha d^2\pm4\alpha ud$.
+The quadratic coefficient is $-\alpha(\xi+4\eta)$, linear
+$\pm2\alpha u(\xi+2\eta)$. The degenerate case $\xi=-4\eta\ne0$
+leads in either sign to
+\[
+L_E(u)=p^{-2}\sum_{\eta\ne0}
+|\widehat B(-4\eta)\widehat B(\eta)|
+|\widehat I(4\alpha u\eta)|.
+\]
+Thus each endpoint role is bounded by $K\delta^2+HG^2+L_E(u)$.
+
+Exclude $u=0$. For a fixed nonzero frequency, multiplication by
+$4\alpha\xi$ (or $4\alpha\eta$) permutes nonzero $u$.
+The interval $L^1$ bound is $\|\widehat I\|_1\le pR$,
+and Parseval gives $\sum|\widehat B|^2=pb$; Cauchy gives
+$\sum|\widehat B(-4\eta)\widehat B(\eta)|\le pb$.
+Consequently both degenerate terms average at most
+$bR/(p-1)\le2\delta R$ over nonzero $u$.
+Markov and a union bound, adding back $u=0$ as exceptional, leave at most
+$1+4pR/(K\delta)$ exceptional low residues where either
+linear term exceeds $K\delta^2$.
+Every other vertex has total extension degree at most
+$9K\delta^2$ by the hypothesis; its actual no-wrap degree is no larger.
+
+Discarding all exceptional vertices costs at most
+$3K b(1+4pR/(K\delta))=3Kb+12p^2R$ counted APs, since each
+vertex has the trivial degree bound $3K$. Relative to $A_0$
+this is at most $3/(\delta^2p)+12R/(K\delta^3)\le1/8$.
+Thus at least $3A_0/8$ remain on typical vertices.
+Removing at most $pb/72$ additional vertices destroys at most
+$9K\delta^2pb/72=A_0/8$, leaving $A_0/4$.
+For distinct labels, each ordered triple determines at most one
+counted no-wrap occurrence: $d^2$ fixed by its second difference,
+$d\in[1,K]$ unique, low midpoint determined linearly and high
+midpoint fixed. Hence each deduplicated chunk assignment accounts
+for at most six occurrences, one per ordering of its three labels.
+This proves both stated assignment lower bounds.
+\end{proof}
+For growing $D,p$ with $D<p^2$, $p\le D^{2-\eta}$,
+$\delta\ge\exp(-C\sqrt{\log D})$ and $G=p^{o(1)}$, take
+$K=\lfloor\min(D,p/10,\delta^2p/32)\rfloor$.
+The inequalities eventually hold: in the $K\asymp D$ case use
+$p\le D^{2-\eta}$, and otherwise $K\asymp\delta^2p$ with
+$p>\sqrt D$. Both assignment counts per label grow polynomially
+in $D$. Balanced chunks with bounded base coloring count $C_0$
+and $C\to\infty$, $C=p^{o(1)}$, retain fraction at least
+$C/(C+C_0)-C/p\to1$ and therefore fail the sufficient sparse LLL
+and label-discard criteria at a finite coefficient.
+
+This is a structured-label near-full pool barrier, not a proof that
+safe assignments cannot exist with large conflict counts. Bounded
+small $C$ with structured constant deletion, irregular spectra,
+huge periods and arbitrary partial selections remain open.
+Exact finite controls verify all ordinary role extensions and
+modular residual identities. No Lean or general 4c claim is made.
+\end{document}

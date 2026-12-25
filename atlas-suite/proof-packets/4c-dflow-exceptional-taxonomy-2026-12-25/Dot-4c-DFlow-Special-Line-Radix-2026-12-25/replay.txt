@@ -1,0 +1,13 @@
+{
+  "radix_bijections": 11712,
+  "mask_step_coordinates": 30,
+  "short_return_coordinates": 12,
+  "shortest_step_cover": 11707,
+  "partial_digit_fibres": 1184,
+  "max_admissible_fibre": 3,
+  "outer_mask_bin_tests": 10,
+  "strict_lower_mask_points": 183,
+  "checked_AP_centres": 2496
+}
+certified_words [(256, 4), (256, 2), (288, 4), (288, 2), (288, 4), (288, 2)]
+EXACT REPLAY PASS

@@ -101,6 +101,55 @@
       "scope": "25 Lean declarations with main fresh replay and separate canonical Mathlib join check; exact normalized limsup/liminf bridge, finite affine alteration gate, generic trigonometric masks and robust half-period symmetry under the stated orbit-coverage hypothesis. No new global coefficient.",
       "members": 34,
       "manifestSha256": "f11059782fb93b66ea1b755577552b283e02eda19288209850ce9bdc3087b6d9"
+    },
+    {
+      "slug": "4c-dflow-exceptional-taxonomy-2026-12-25",
+      "title": "4c: exceptional D-flow and special-line/plateau architecture gates",
+      "scope": "Five exact analytic proof components and finite replays: slow-root exceptional construction, dual-character rank and half-period coverage, hierarchical power ladders, uniform mixed-radix special-line coefficient floor 2 with separate classical construction, and complete plateau-cell complexity. All bounds are method-specific; no global coefficient improvement or Lean claim for these packets.",
+      "members": 29,
+      "manifestSha256": "b09722a9a18ec2d0aca23387e0fcaa7ff7a618a023d83391e190bf2d28e0bd62"
+    },
+    {
+      "slug": "4c-dflow-joint-shell-skew-2026-12-25",
+      "title": "4c: joint-shell and quadratic skew-lift gates",
+      "scope": "Nested cyclic mixed-radix score architecture: analytic floor 2.016, four elementary Lean scalar checks only, separate classical benchmark. Quadratic complete translated-fiber short-cutoff polynomial density loss under the stated p,D range and exact full cyclic criterion; huge-period and partial-fiber cases remain open. No global coefficient improvement.",
+      "members": 17,
+      "manifestSha256": "be5a5784ae6a1a9bff456694785aa1bb87b62e6beac1bd38d1a9deaccaaa9a0e"
+    },
+    {
+      "slug": "4c-dflow-cubic-state-width-2026-12-25",
+      "title": "4c: cubic skew-lift and finite-state width tradeoffs",
+      "scope": "Cubic translated full-fibre polynomial short-cutoff loss under specified prime and period assumptions; arbitrary contiguous layered digit graphs, distinct-word block fibres, state-alphabet tradeoff even for periods much larger than cutoff, exact finite graph safety checker and five elementary Lean components. No global coefficient improvement.",
+      "members": 17,
+      "manifestSha256": "d7fa184132433637b5f36f589eb9aad0e9cd1509abc0684e283362607f0d6cda"
+    },
+    {
+      "slug": "4c-dflow-partial-stateful-2026-12-25",
+      "title": "4c: monomial, partial-fibre and stateful search",
+      "scope": "Fixed-degree monomial translated full fibres under specified prime/period assumptions; partial-label graph repair and exact finite cross-label class selection, separate conditional sparsity gate; exact optimum for at most three reachable states in the binary partial DFA model and thick interval/robust interior carry-free barriers. Seven auxiliary Lean arithmetic components. No global coefficient improvement.",
+      "members": 27,
+      "manifestSha256": "ea2964e99a6c9a06b517a76bf7aa356742ed3b54a1fcb279a1108c9fee92866b"
+    },
+    {
+      "slug": "4c-dflow-residue-conflict-gates-2026-12-25",
+      "title": "4c: full residue fibres and structured-label conflict barriers",
+      "scope": "Near-full quadratic parent class pools under stated hypotheses, stronger low-spectral-complexity typical-degree count; full residue-fibre carry-free preselection obstruction via triangular transform and fractional pair cover, sharp q=2 fixture and two supporting Lean algebra components only. Partial residue fibres and structured deletions remain open. No global coefficient improvement.",
+      "members": 20,
+      "manifestSha256": "a3eb3dea857fd62970201a8ee38c6ad7a2556b1fdcb764b2da5d2cb7385c4ff8"
+    },
+    {
+      "slug": "4c-dflow-hybrid-structured-low-2026-12-25",
+      "title": "4c: hybrid chunks and structured low-partition gates",
+      "scope": "Exact finite cross-label witnesses compared against stronger benchmark words (no improvement); label-dependent bounded-fragmentation or fixed-density low-spectral common-library obstructions; odd-q and selected even-q hybrid carry-free gates, exact two-state classifications and scoped supporting Lean arithmetic. Exploratory SAT/LP results not universal proofs. No global coefficient improvement.",
+      "members": 28,
+      "manifestSha256": "8906bce311c7fdd26fe60d7af2afa0aa037ac9dbfe676075a6731ad1a6e10c93"
+    },
+    {
+      "slug": "4c-affine-defect-moments-2026-12-25",
+      "title": "4c: carry moments, defect geometry and nonlinear selector gates",
+      "scope": "Seven independently replayed research components: carry-moment checksum and restricted syndrome obstructions, integrated defect transfer, exact Gu K3 signed cancellation and safe cover with weaker coefficient, affine symmetric and asymmetric actual AP obstructions, fixed-degree polynomial low-spectral shift obstructions, and separate complementary residual gate. Three supporting Lean checksum lemmas freshly checked. No improved global coefficient or general arbitrary-selector obstruction.",
+      "members": 41,
+      "manifestSha256": "82e91257047fca5bcd5a77fce2eb9794f9e74e9532112f99be8d24d0555a18bf"
     }
   ]
 }

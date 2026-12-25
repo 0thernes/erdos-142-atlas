@@ -1,0 +1,39 @@
+{
+  "fourier_tail_rational_checks": 240,
+  "exceptional_orbit": {
+    "p": 101,
+    "a": [
+      1,
+      1
+    ],
+    "eta": "1/100",
+    "compatible": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "hits": {
+      "(0, 0)": [
+        0,
+        1,
+        100
+      ],
+      "(0, 1)": [],
+      "(1, 0)": [],
+      "(1, 1)": [
+        50,
+        51
+      ]
+    }
+  },
+  "grid_count_checks": 1800,
+  "pivot_fiber_checks": 1800,
+  "rank_mod_controls": 1096,
+  "exact_cell_identities": 57000
+}
+replay_exit=0

@@ -1,0 +1,6 @@
+Lean 4.36.0, 25 December 2026 UTC.
+Build: lean +leanprover/lean4:v4.36.0 -o StateWidth.olean StateWidth.lean
+Exit0; first four named lemmas depend only on standard propext and Quot.sound; fifth has no axioms.
+Independent: LEAN_PATH set to this packet directory; leanchecker +leanprover/lean4:v4.36.0 --fresh StateWidth
+Tool process exit0, no diagnostic output.
+Scope: exact finite affine/step/carry algebra and integer exponent identity only, not the complete analytic or graph theorem.

@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{An actual short-step obstruction for symmetric affine-coupled fibers}
+\author{Research verification note}
+\maketitle
+Let $p\ge5$ be prime, $\alpha,\kappa\ne0$ in $\mathbb F_p$,
+$B\subset\mathbb F_p$ have $b>0$ elements and density $\delta=b/p$.
+Take $U=t-\kappa B$ for fixed shift $t$ (including zero), and
+retain encoded pairs with residual $b_0=v-\alpha u^2\in B$ and
+$r_0=u-\kappa b_0\in U$. Put $G=\|\widehat B\|_1/p$,
+$R=2+\log p$.
+\begin{theorem}
+If an integer $K$ satisfies
+\[
+\begin{gathered}
+2\le K\le\min(D+1,p/10,b^3/(8p^2)),\\
+K\delta^6\ge4\sqrt p R G^6,\qquad K\delta^4>2,
+\end{gathered}
+\]
+then the actual partial set contains an ordinary no-wrap
+progression of positive step at most $D$.
+\end{theorem}
+\begin{proof}
+Use low midpoint interval $J=[K,p-1-K]$ and triangular weight
+$w(d)=(1-|d|/K)_+$ on centered residues. It is the convolution
+of the length-$K$ interval and its reflection, divided by $K$,
+so $\widehat w\ge0$, $\sum_d w(d)=K$ and
+$\|\widehat w\|_1=p$.
+For fixed high digit $v$, ordinary low sites $u_i=u+id$ stay
+in range. With $b=b_0=v-\alpha u^2$, set
+$b_i=b-\alpha i^2d^2-2\alpha iud$ and $r_i=u_i-\kappa b_i$.
+Let $T$ be the weighted sum over $u\in J$, $d$, $b\in\mathbb F_p$
+of the product of $1_B(b_i)1_U(r_i)$ for $i=-1,0,1$.
+This counts actual no-wrap APs, with $d=0$ contributing at
+most $b^2$.
+
+Expand all six indicators with frequencies $\xi_i,\eta_i$,
+and put $s_i=\xi_i-\kappa\eta_i$. Summing over the midpoint
+residual forces $\sum s_i=0$, supplies factor $p$, and leaves
+normalization $p^{-5}$. The remaining phase is
+\[
+\begin{aligned}
+&-\alpha(s_++s_-)d^2+2\alpha(s_--s_+)ud\\
+&+(\eta_++\eta_0+\eta_-)u+(\eta_+-\eta_-)d .
+\end{aligned}
+\]
+In the sector all $s_i=0$, define
+$F(u)=\sum_b1_B(b)1_U(u-\kappa b)$.
+Then $\widehat F(\eta)=e_p(-\eta t)|\widehat B(\kappa\eta)|^2$.
+The sector is exactly
+\[
+p^{-2}\sum_{u,d}1_J(u)w(d)F(u-d)F(u)F(u+d),
+\]
+since the three $F$ expansions contribute $p^{-3}$.
+With full $u$, its Fourier triples satisfy $\sum_i\eta_i=0$,
+so the linear shift phases cancel. All remaining terms are
+nonnegative, including the triangular weight transform.
+The zero triple gives $Kb^6/p^4$. Excluding at most $2K$
+low midpoints loses at most $2K^2b^3/p^2$, since $F\le b$
+and $\sum_d w(d)=K$. The ratio is at most $1/4$ by the
+hypothesis.
+
+For all other sectors expand $1_J,w$ by Fourier inversion.
+Their normalized $L^1$ factors are at most $R,1$ (ordinary
+interval geometric sum and triangular positivity).
+The complete phase is of the form $A d^2+B ud+C u+E d$.
+If $s_-\ne s_+$ then $B\ne0$ and summing over $u$ leaves
+a unique $d$, magnitude $p$. If $s_-=s_+\ne0$ then the
+$u$ sum is zero or $p$ and the $d$ sum is a nondegenerate
+quadratic of magnitude $\sqrt p$. Otherwise all $s_i=0$,
+the main sector. Thus off-sector magnitude per frequency tuple
+is at most $p^{3/2}R$ before normalization.
+The sum of absolute six Fourier coefficient products is at
+most $(pG)^6$, since reflection, shift and dilation preserve
+Fourier $L^1$. Hence the off-sector error is at most
+$p^{5/2}RG^6\le Kb^6/(4p^4)$.
+Consequently $T\ge Kb^6/(2p^4)>b^2$ by the final condition.
+A nonzero $d$ occurs; reverse its sign if necessary to obtain
+positive step at most $K-1\le D$.
+\end{proof}
+For growing $D,p$ with $D<p^2$, $p\le D^{2-\varepsilon}$,
+$\delta\ge\exp(-C\sqrt{\log D})$ and $G=p^{o(1)}$, one has
+$p>\sqrt D$, hence $\delta=p^{-o(1)}$. Choose
+$K=\lfloor\min(D+1,p/10,\delta^3p/8)\rfloor$; this is at least
+$p^{1/2+\epsilon'}$ for some fixed $\epsilon'>0$ eventually, and
+all hypotheses hold. Thus this partial affine-coupled architecture
+with symmetric translated low set and low spectral complexity
+cannot attain a finite coefficient in the specified regime.
+Intervals or unions of subpolynomially many intervals satisfy
+the spectral assumption.
+
+This is an actual AP existence theorem rather than an obstruction
+to a residual-only sufficient compatibility condition.
+Asymmetric $U$ with genuine Fourier phases, high-spectral $B$,
+arbitrary nonlinear coupling and huge-prime regimes remain open.
+Finite controls independently check actual membership, triangular
+convolution, integer main-sector and boundary estimates.
+No general 4c or Lean theorem is claimed.
+\end{document}

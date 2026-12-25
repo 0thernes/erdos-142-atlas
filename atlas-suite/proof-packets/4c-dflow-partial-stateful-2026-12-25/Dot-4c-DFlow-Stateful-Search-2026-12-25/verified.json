@@ -1,0 +1,273 @@
+{
+  "binary_witness_reachable": [
+    [
+      0,
+      0,
+      0,
+      -1,
+      false
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      false
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      false
+    ],
+    [
+      0,
+      1,
+      0,
+      -1,
+      true
+    ],
+    [
+      0,
+      2,
+      0,
+      1,
+      false
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      false
+    ],
+    [
+      2,
+      0,
+      2,
+      -1,
+      false
+    ],
+    [
+      2,
+      2,
+      2,
+      0,
+      false
+    ]
+  ],
+  "counts_all_final_n0_to24": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    7,
+    10,
+    15,
+    24,
+    35,
+    54,
+    83,
+    124,
+    191,
+    290,
+    439,
+    672,
+    1019,
+    1550,
+    2363,
+    3588,
+    5463,
+    8314,
+    12639,
+    19240
+  ],
+  "exact_search": {
+    "1": {
+      "graphs": 4,
+      "reachable": 4,
+      "safe_F": 3
+    },
+    "2": {
+      "graphs": 81,
+      "reachable": 45,
+      "safe_F": 72
+    },
+    "3": {
+      "graphs": 4096,
+      "reachable": 1632,
+      "safe_F": 3868
+    }
+  },
+  "canonical_SCC_certificates": [
+    {
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "power": 1,
+      "max_row_sum": 0,
+      "rational_bound": "15213/10000"
+    },
+    {
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "power": 2,
+      "max_row_sum": 2,
+      "rational_bound": "15213/10000"
+    },
+    {
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "power": 1,
+      "max_row_sum": 1,
+      "rational_bound": "15213/10000"
+    },
+    {
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "power": 2,
+      "max_row_sum": 2,
+      "rational_bound": "15213/10000"
+    },
+    {
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "power": 2,
+      "max_row_sum": 2,
+      "rational_bound": "15213/10000"
+    },
+    {
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "exact_charpoly": [
+        1,
+        0,
+        -1,
+        -2
+      ]
+    },
+    {
+      "matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "power": 1,
+      "max_row_sum": 1,
+      "rational_bound": "15213/10000"
+    },
+    {
+      "matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "power": 2,
+      "max_row_sum": 2,
+      "rational_bound": "15213/10000"
+    },
+    {
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "power": 1,
+      "max_row_sum": 1,
+      "rational_bound": "15213/10000"
+    }
+  ],
+  "coarse_carry_controls": 81585,
+  "actual_carried_AP_realizations": 84,
+  "fractional_cover_controls": 10415,
+  "robust_adjustment_controls": 26690
+}

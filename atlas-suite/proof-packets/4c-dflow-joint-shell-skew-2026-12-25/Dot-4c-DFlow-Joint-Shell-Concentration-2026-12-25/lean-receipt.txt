@@ -1,0 +1,6 @@
+Lean 4.36.0 command receipts, 25 December 2026 UTC.
+Build: lean +leanprover/lean4:v4.36.0 -o ScalarChecks.olean ScalarChecks.lean
+Compiler succeeded and printed all four named declarations axiom-free.
+Independent: LEAN_PATH set to this packet directory; leanchecker +leanprover/lean4:v4.36.0 --fresh ScalarChecks
+Tool process returned exit code 0 with no diagnostic output.
+Scope: four finite scalar arithmetic identities only. Full analytic theorem is in the paper and is NOT Lean-formalized.

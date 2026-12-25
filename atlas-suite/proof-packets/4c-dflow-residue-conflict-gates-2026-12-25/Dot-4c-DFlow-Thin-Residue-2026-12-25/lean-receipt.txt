@@ -1,0 +1,6 @@
+Lean 4.36.0, 25 December 2026 UTC.
+Build: lean +leanprover/lean4:v4.36.0 -o ResidueCarry.olean ResidueCarry.lean
+Exit0; two named arithmetic components standard axioms only.
+Independent LEAN_PATH set to packet; leanchecker +leanprover/lean4:v4.36.0 --fresh ResidueCarry
+Exit0, no diagnostic output.
+Scope: target-bound and congruent carry-update algebra only.

@@ -1,0 +1,107 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{An exceptional slow-root orbit with coupled curvature}
+\author{Research verification note}
+\maketitle
+Let $4D<p<8D$ be prime, $r\ge1$,
+$q=\lfloor p^{1/(r+1)}\rfloor\ge\max(8,2(r+1))$.
+Use $s$ bounded slow frequencies, one equal to $1$, and fast
+frequencies $q,\ldots,q^r$ modulo $p$.
+The first root misses its half-period on $1\le j\le D$.
+\begin{theorem}
+The smallest maximum centered fractional residue over steps $1\le j\le D$
+lies between $1/(4q)$ and $\max(1/q,B_0/p)$, where $B_0$ bounds
+the slow integer frequencies.
+\end{theorem}
+\begin{proof}
+For $R_i=\operatorname{rep}_p(jq^i)$, $0\le i\le r$, if all
+$|R_i|<p/(4q)$ then $R_{i+1}=qR_i$ exactly since the latter is
+within $[-p/4,p/4]$. Thus $R_r=q^rj\ge q^r>p/(2q)$,
+using $p<(q+1)^{r+1}\le2q^{r+1}$; contradiction. Step one
+gives the upper bound.
+\end{proof}
+\begin{theorem}
+For each fast index $i$, set $d=\lfloor q/2\rfloor$ and
+$j_i$ to the nearest integer to $pd/q^{i+1}$. In the regime
+$q\ge9$, $D\ge2$, these are actual steps $1\le j_i\le D$,
+with primary fractional phase within $1/q$ of $1/2$ and
+all other fast centered phases within $1/q$ of zero.
+Slow centered phases are within $B_0/q$ of zero.
+\end{theorem}
+\begin{proof}
+The real phase $q^k d/q^{i+1}$ is small for $k<i$, near
+$1/2$ for $k=i$, and integral for $k>i$. Rounding introduces
+at most $q^r/(2p)\le1/(2q)$ error. Also
+$1\le j_i\le p/(2q)+1/2\le D$. The slow estimate follows
+from this same bound.
+\end{proof}
+Consequently a midpoint region requiring trigonometric curvature
+at least $T>0$ along every short step must have each fast cosine
+at least $-4\pi^2m\max(1,B_0^2)/(3q^2)$ ($m=r+s$):
+each primary weight is at least $3/4$, and the other weight
+sum is bounded by $\pi^2m\max(1,B_0^2)/q^2$.
+For $m$ polynomial in $r$ and $\log D\ge c r^2$ this
+gives global region density at most $C2^{-r}$.
+
+\begin{theorem}[Nonlocal construction]
+Take $s=3$, all slow frequencies equal to one, and
+$\gamma=r^{-2}$. Require every fast cosine at least $\gamma$
+and the sum of the slow cosines at least $\gamma$.
+For large $r$, this region has density at least $c_1 2^{-r}$
+and curvature threshold $T=\gamma/(4q^2)$, yielding
+\[
+\beta_3(D)\ge c_2\,2^{-r}/(m r^2 q^2).
+\]
+\end{theorem}
+\begin{proof}
+The slow sum of three independent continuous cosine variables is
+symmetric with bounded density by Young's convolution inequality
+(each cosine density lies in $L^{3/2}$).
+Uniform phase jitter changes the grid sum by at most $3\pi/p$,
+so the slow constraint holds on proportion
+$\ge1/2-O(\gamma+1/p)$. Each fast condition has proportion
+$\ge1/2-O(\gamma+1/p)$, whose product is at least $c 2^{-r}$.
+Identical slow weights multiply the slow sum, and every fast
+weight multiplies a cosine at least $\gamma$. At least one
+root weight is $\ge1/(4q^2)$ by the first theorem and the
+sine chord bound. Hence all the required curvatures exceed or
+equal $T$. The trigonometric score-bin transfer gives a densest
+bin then a densest affine line, with density at least the
+parent region density times $T/(2m+T)$, proving the assertion.
+\end{proof}
+For all large $D$ take $r=\lfloor\sqrt{2\log_2 D}\rfloor$,
+so $\log_2q=\log_2D/(r+1)+O(1)$. Averaging period translates
+at $D=\lfloor(N-1)/2\rfloor$ gives the all-length classical
+coefficient $2\sqrt2$, not a new improvement.
+The region couples the three slow phases and permits negative
+slow cosines.
+
+Conversely, global parent score bins of width $W\le T$ have
+density $\le C2^{-r}(W+1/p)$: fix all but three phases,
+retain all but at most three fast coordinate masks, and use
+the bounded continuous triple convolution with jitter for the
+remaining score interval. Step one gives
+$T\le\pi^2m\max(1,B_0^2)/q^2$. Thus the binary global-bin loss
+is at least $r+2\log_2 D/(r+1)-O(\log m)$, matching the classical
+coefficient in the construction regime. This is not an upper
+bound on any particular dense affine line.
+
+The random-fast counterpart also has return scale
+$D^{-1/(r+1)}$: Dirichlet over $\lfloor D^{r/(r+1)}\rfloor$
+steps bounds the fast returns and slow drift, while for
+$t=D^{-1/(r+1)}/24$ a return below $t$ forces $j\le pt$
+by the first slow root, and each independent fast event has
+probability at most $3t$ (if $t<1/p$ a return is impossible).
+The union bound is at most
+$8Dt(3t)^r=8^{-r}/3$.
+Thus same-scale slow drift adds one genuine recurrence dimension,
+not one per duplicated slow variable.
+
+The accompanying exact integer replay tests complete recurrence
+ranges, explicit masks and random-fast diagnostics. No general
+exceptional-direction bound, no Lean claim and no sub-2 result
+are made.
+\end{document}

@@ -1,0 +1,7 @@
+{
+  "tao": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/4c.md",
+  "gu": "https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md",
+  "lewis": "https://github.com/ZachL111/erdos-142/blob/d747596743effbbdb96fe55858a8ac78c483f1c5/two-regime-tower/main.tex",
+  "er": "https://arxiv.org/abs/2611.40206v1",
+  "scope": "Primary source exact pins for Tao, Gu, Lewis. ER versioned primary abstract only. No external sources redistributed."
+}

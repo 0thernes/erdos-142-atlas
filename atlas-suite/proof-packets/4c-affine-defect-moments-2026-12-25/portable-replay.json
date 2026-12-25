@@ -1,0 +1,89 @@
+{
+  "python": "3.12.10",
+  "records": [
+    {
+      "packet": "Dot-4c-DFlow-Carry-Moments-2026-12-25",
+      "script": "verify.py",
+      "result": "verified.json",
+      "exitCode": 0,
+      "scope": "isolated exact portable arithmetic replay; normalized output byte-identical",
+      "resultSha256Normalized": "26ad47445d6d752c146e1c7137d043da79efa96aeed8ec26d76e5211e148dd8a",
+      "stdout": "{\n  \"moment_sign_checks\": 9832,\n  \"root_polynomial_checks\": 9832,\n  \"mixed_radix_checksums\": 8000,\n  \"VC_checks\": 400,\n  \"syndrome_injection_checks\": 400,\n  \"carry_language_injection_checks\": 400\n}\nEXACT REPLAY PASS",
+      "stderr": ""
+    },
+    {
+      "packet": "Dot-4c-DFlow-AffineSymmetric-ActualAP-2026-12-25",
+      "script": "verify.py",
+      "result": "result.json",
+      "exitCode": 0,
+      "scope": "isolated exact portable arithmetic replay; normalized output byte-identical",
+      "resultSha256Normalized": "bead8de283019e7de6223f4a1f8e1985fc32ce4f4d7e966ab0bba2a59d9d1d73",
+      "stdout": "{'status': 'PASS', 'actual_role_membership_checks': 108412, 'triangular_convolution_checks': 720, 'integer_main_boundary_controls': 48, 'large_nonvacuous_control': {'p': 100000007, 'K': 10000000, 'G': 1, 'delta_B': 1, 'actual_weighted_AP_count': 80000012600000490000000}}",
+      "stderr": ""
+    },
+    {
+      "packet": "Dot-4c-DFlow-AffineAsymmetric-ActualAP-2026-12-25",
+      "script": "verify.py",
+      "result": "result.json",
+      "exitCode": 0,
+      "scope": "isolated exact portable arithmetic replay; normalized output byte-identical",
+      "resultSha256Normalized": "816be62c32cfbcabc01b33f30eff33b0dfde671625c5b89e1ed091c5510e9d1b",
+      "stdout": "{'status': 'PASS', 'convolution_pointwise_controls': 25460, 'energy_identity_controls': 20, 'integer_weighted_lower_controls': 40, 'actual_affine_membership_checks': 116183, 'large_full_mask_control': {'p': 100000007, 'K': 10000000, 'delta_B': 1, 'delta_U': 1, 'G_B': 1, 'G_U': 1, 'T': 80000012600000490000000}}",
+      "stderr": ""
+    },
+    {
+      "packet": "Dot-4c-DFlow-Complementary-Translate-Gate-2026-12-25",
+      "script": "verify.py",
+      "result": "result.json",
+      "exitCode": 0,
+      "scope": "isolated exact portable arithmetic replay; normalized output byte-identical",
+      "resultSha256Normalized": "1e59fc06f19fb00bf38a178134edd3986345e9351894b37afe63dd042abe0718",
+      "stdout": "{'status': 'PASS', 'wrapped_residual_identity_checks': 118032, 'translate_intersection_triple_checks': 19874, 'distinct_triple_checks': 14544, 'interval_intersection_checks': 48, 'positive_example': {'p': 101, 'D': 100, 'alpha': 1, 'kappa': 46, 'B': [0, 1, 2, 3, 4], 'U': [0, 1, 2, 3, 4], 'occupied': [0, 102, 406, 912, 948, 1620, 2608, 2813, 2823, 3371, 3933, 5245, 5943, 5996, 6759, 6909, 7827, 8028, 8431, 8475, 8928, 9036, 9275, 9843, 10086], 'step_checks': 2500}}",
+      "stderr": ""
+    },
+    {
+      "packet": "Dot-4c-Integrated-Defect-Transfer-2026-12-25",
+      "script": "exact-controls.py",
+      "result": "exact-controls.json",
+      "exitCode": 0,
+      "scope": "isolated exact portable arithmetic replay; normalized output byte-identical",
+      "resultSha256Normalized": "c6ae734ddea290ac3512f6e8442a395bb75de79ec014011e0ce6a0ebe74d3af9",
+      "stdout": "18 exact signed-grid checks; 256 AP count checks",
+      "stderr": ""
+    },
+    {
+      "packet": "Dot-4c-Gu-K3-Cancellation-Cover-2026-12-25",
+      "script": "verify.py",
+      "result": "results.json",
+      "exitCode": 0,
+      "scope": "isolated exact portable arithmetic replay; normalized output byte-identical",
+      "resultSha256Normalized": "ef81c820ddb77828a3a1a2345cd1b5a8f621b6ed6f20a63cb40b2f9306644b29",
+      "stdout": "PASS 3726 exact affine windows; robust chart box and signs; volume 12358350540952086008017733/162455374423027378298880000",
+      "stderr": ""
+    },
+    {
+      "packet": "Dot-4c-DFlow-PolynomialLowShift-ActualAP-2026-12-25",
+      "script": "verify.py",
+      "result": "result.json",
+      "exitCode": 0,
+      "scope": "isolated exact portable arithmetic replay; normalized output byte-identical",
+      "resultSha256Normalized": "b298ba7539a55216f4042dd2efa8a1a1ad3d4a070d6f4c81c96d34a4f5516b86",
+      "stdout": "{'status': 'PASS', 'actual_nonlinear_membership_checks': 82452, 'exact_phase_degree_checks': 56592, 'exception_count_controls': 192, 'large_full_control': {'p': 1000000007, 'K': 100000000, 'n': 2, 'main': 80000001260000004900000000, 'error_upper': 32388279264080392250721818}}",
+      "stderr": ""
+    }
+  ],
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "buildExit": 0,
+    "freshKernelExit": 0,
+    "namedReports": 3,
+    "axiomReports": [
+      "'CarryMoments.checksum_step' depends on axioms: [propext, Quot.sound]",
+      "'CarryMoments.checksum_mod_step' depends on axioms: [propext, Quot.sound]",
+      "'CarryMoments.bounded_mod_zero' depends on axioms: [propext, Quot.sound]"
+    ],
+    "scope": "finite checksum algebra only, not full mathematical VC or graph proof",
+    "sameKernel": true,
+    "outputOmitted": true
+  }
+}

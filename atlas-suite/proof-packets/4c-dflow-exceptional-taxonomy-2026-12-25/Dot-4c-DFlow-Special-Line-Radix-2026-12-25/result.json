@@ -1,0 +1,121 @@
+{
+  "radix_bijections": 11712,
+  "mask_step_coordinates": 30,
+  "short_return_coordinates": 12,
+  "shortest_step_cover": 11707,
+  "partial_digit_fibres": 1184,
+  "max_admissible_fibre": 3,
+  "outer_mask_bin_tests": 10,
+  "strict_lower_mask_points": 183,
+  "certified_periodic_words": [
+    {
+      "radices": [
+        16,
+        16
+      ],
+      "offsets": [
+        "0",
+        "0"
+      ],
+      "count": 4,
+      "period": 256,
+      "cutoff": 128,
+      "selected": [
+        1,
+        16,
+        240,
+        255
+      ]
+    },
+    {
+      "radices": [
+        16,
+        16
+      ],
+      "offsets": [
+        "74/97",
+        "88/97"
+      ],
+      "count": 2,
+      "period": 256,
+      "cutoff": 128,
+      "selected": [
+        49,
+        50
+      ]
+    },
+    {
+      "radices": [
+        16,
+        18
+      ],
+      "offsets": [
+        "0",
+        "0"
+      ],
+      "count": 4,
+      "period": 288,
+      "cutoff": 144,
+      "selected": [
+        16,
+        36,
+        252,
+        272
+      ]
+    },
+    {
+      "radices": [
+        16,
+        18
+      ],
+      "offsets": [
+        "87/97",
+        "81/97"
+      ],
+      "count": 2,
+      "period": 288,
+      "cutoff": 144,
+      "selected": [
+        4,
+        56
+      ]
+    },
+    {
+      "radices": [
+        18,
+        16
+      ],
+      "offsets": [
+        "0",
+        "0"
+      ],
+      "count": 4,
+      "period": 288,
+      "cutoff": 144,
+      "selected": [
+        2,
+        31,
+        257,
+        286
+      ]
+    },
+    {
+      "radices": [
+        18,
+        16
+      ],
+      "offsets": [
+        "62/97",
+        "21/97"
+      ],
+      "count": 2,
+      "period": 288,
+      "cutoff": 144,
+      "selected": [
+        60,
+        111
+      ]
+    }
+  ],
+  "checked_AP_centres": 2496
+}

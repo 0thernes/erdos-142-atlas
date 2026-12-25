@@ -1,0 +1,148 @@
+{
+  "source_constants": [
+    "1536/2267",
+    "6144/5171",
+    "-1956864/11722657",
+    "54/5171"
+  ],
+  "positive_defect": "37/480",
+  "negative_defect": "-79/960",
+  "midpoint_box_radius": "1/200",
+  "step12_box_radius": "1/1000",
+  "h3_interval": [
+    "1/10",
+    "7/40"
+  ],
+  "positive_lower": "81107/3000000",
+  "negative_upper": "-8939/250000",
+  "derivative_interval": [
+    "-253/100",
+    "-43/25"
+  ],
+  "unconditional_integral_small_ball_coefficient": "1/375000000000",
+  "parent_volume": "64951463/668565504",
+  "retained_volume": "12358350540952086008017733/162455374423027378298880000",
+  "retention": "12358350540952086008017733/15782618423861140627391250",
+  "retained_affine_window": [
+    "3/25",
+    "-2/125"
+  ],
+  "exact_grid_candidates": 3726,
+  "parent_cells": [
+    {
+      "left": "-1/3",
+      "right": "-20403/326144",
+      "left_width": "1243/4534",
+      "right_width": "583/1274",
+      "volume": "15553539045/941955402752"
+    },
+    {
+      "left": "-20403/326144",
+      "right": "0",
+      "left_width": "583/1274",
+      "right_width": "1/2",
+      "volume": "2074305/415507456"
+    },
+    {
+      "left": "0",
+      "right": "9/1024",
+      "left_width": "1/2",
+      "right_width": "1147/2267",
+      "volume": "13683/18571264"
+    },
+    {
+      "left": "9/1024",
+      "right": "2267/6144",
+      "left_width": "1147/2267",
+      "right_width": "3/4",
+      "volume": "25203857/668565504"
+    },
+    {
+      "left": "2267/6144",
+      "right": "5279/12288",
+      "left_width": "3/4",
+      "right_width": "3/4",
+      "volume": "745/98304"
+    },
+    {
+      "left": "5279/12288",
+      "right": "2/3",
+      "left_width": "3/4",
+      "right_width": "3/4",
+      "volume": "971/32768"
+    }
+  ],
+  "retained_cells": [
+    {
+      "left": "-1/3",
+      "right": "-20403/326144",
+      "left_width": "1243/4534",
+      "right_width": "583/1274",
+      "volume": "15553539045/941955402752"
+    },
+    {
+      "left": "-20403/326144",
+      "right": "-4534/157995",
+      "left_width": "583/1274",
+      "right_width": "50617/105330",
+      "volume": "27457913193199609/10372071640191206400"
+    },
+    {
+      "left": "-4534/157995",
+      "right": "0",
+      "left_width": "50617/105330",
+      "right_width": "121/250",
+      "volume": "2878997053/1248121001250"
+    },
+    {
+      "left": "0",
+      "right": "9/1024",
+      "left_width": "121/250",
+      "right_width": "62087/128000",
+      "volume": "372117/524288000"
+    },
+    {
+      "left": "9/1024",
+      "right": "2/15",
+      "left_width": "62087/128000",
+      "right_width": "1/2",
+      "volume": "80401477/7864320000"
+    },
+    {
+      "left": "2/15",
+      "right": "2267/6144",
+      "left_width": "1/2",
+      "right_width": "120761/256000",
+      "volume": "600260293/31457280000"
+    },
+    {
+      "left": "2267/6144",
+      "right": "29471/70220",
+      "left_width": "120761/256000",
+      "right_width": "1/2",
+      "volume": "1360790084231/331339530240000"
+    },
+    {
+      "left": "29471/70220",
+      "right": "5279/12288",
+      "left_width": "1/2",
+      "right_width": "573938201/1160704000",
+      "volume": "2467795112294533/3004586860216320000"
+    },
+    {
+      "left": "5279/12288",
+      "right": "31096439/53535855",
+      "left_width": "573938201/1160704000",
+      "right_width": "1/2",
+      "volume": "12760968525675030143/1018089980590817280000"
+    },
+    {
+      "left": "31096439/53535855",
+      "right": "2/3",
+      "left_width": "1/2",
+      "right_width": "1456143863/2930664250",
+      "volume": "372823427839623/52298538780561250"
+    }
+  ],
+  "scope": "Exact rational witness and conservative measurable cover; tube/transfer and derivative proof in README; no new 4c bound or Lean claim"
+}

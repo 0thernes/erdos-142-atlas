@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{Coordinated class selection for partial translated fibers}
+\author{Research verification note}
+\maketitle
+Let $p$ be odd prime, $D<p^2$, $B\subset\mathbb F_p$. Encoded
+parent vertices are $x_b(u)=u+p(f(u)+b\bmod p)$. Suppose each
+label has a graph of sufficient repeated-label constraints colorable
+with at most $C_0$ colors (e.g. the proximity graph of the prior note).
+\begin{theorem}
+Choose integer $C\ge2$, $C+C_0\le p$, and
+$s=\lfloor p/(C+C_0)\rfloor$. Each label admits $C$ disjoint
+independent chunks of exactly $s$ vertices. After deduplicating
+all forbidden assignments of three chunks induced by all-distinct
+short APs, let $L$ be the maximum number involving a single label and
+$E$ the total. If $L=0$ or $eC^{-3}(3L-2)\le1$, there is a
+$D$-safe periodic selection of density at least $|B|s/p^2$.
+Alternatively without the local-lemma hypothesis there is one of density
+at least
+\[
+\frac{s}{p^2}\max(0,|B|-E/C^3).
+\]
+\end{theorem}
+\begin{proof}
+Split each of the at most $C_0$ independent color classes into
+full chunks of size $s$, discarding its remainder. The total
+number of chunks is at least $p/s-C_0\ge C$.
+Choose exactly one of $C$ chunks independently uniformly per label.
+Repeated-label APs are excluded by independence. Each distinct-label
+AP whose vertices belong to designated chunks forbids one simultaneous
+triple of choices. Identify duplicate assignments; each resulting
+event has probability $C^{-3}$. Its event variable set consists of
+three distinct labels. Events sharing none of these variables are
+independent jointly, and each event meets at most $3(L-1)$ others.
+The symmetric Lovasz local lemma applies under the given inequality.
+All retained labels contribute exactly $s$ vertices.
+Alternatively the expected number of violated assignments is
+$E/C^3$. Discard one whole selected label per violated assignment;
+this removes all APs represented by it and creates no new ones.
+Some outcome retains at least $|B|-E/C^3$ labels.
+\end{proof}
+For completeness the symmetric lemma's standard conditional induction
+suffices: if event probability is at most $x(1-x)^d$, separate any
+conditioning set of nonoccurrences into neighbors ($\le d$) and
+nonneighbors. Divide the former conditioned probability by their
+joint nonoccurrence, bounded below by $(1-x)^d$ by induction.
+The resulting conditional probability is at most $x$.
+Multiply nonoccurrence probabilities to get positive success.
+For $d\ge1$ take $x=1/(d+1)$, using
+$x(1-x)^d\ge1/[e(d+1)]$; for $d=0$ use independence.
+
+Since $s/p\ge1/[2(C+C_0)]$, for bounded $C_0$ the sufficient
+coefficient budget is $a_D+\ell_D/3+o(1)$ where
+\[
+a_D=\frac{\log_2(p/|B|)}{\sqrt{\log_2D}},\qquad
+\ell_D=\frac{\log_2\max(1,L)}{\sqrt{\log_2D}},
+\]
+choosing $C$ of order $\max(2,L^{1/3})$ when feasible.
+The alteration version uses $E/|B|$ in place of $L$.
+An all-scale family with limit superior below two would give
+strict sub-two by period-translate averaging. This is a conditional
+gate only.
+
+\begin{theorem}
+For quadratic $f(u)=\alpha u^2$, $\alpha\ne0$, and $D<p$,
+each ordered distinct residual triple occurs in at most twelve
+actual periodic short APs.
+\end{theorem}
+\begin{proof}
+For step $d\in[1,D]$, the ordinary low second difference is $pc$
+with $c\in\{-1,0,1\}$. The residual second difference equals
+$-c-2\alpha d^2$ modulo $p$. For each $c$ a prescribed residual
+triple gives at most two roots for $d$. For either, the plus low
+carry $t_+\in\{0,1\}$ gives
+$b_+-b_0=t_+-\alpha(2ud+d^2)$ modulo $p$, determining the low
+midpoint $u$ uniquely. The high midpoint is fixed by $b_0$.
+This yields at most $3\cdot2\cdot2=12$ candidates.
+\end{proof}
+Hence occurrence-based $L\le36(|B|-1)(|B|-2)$, also $3Dp$ by
+per-vertex incidence. Deduplicated conflicts could be far smaller,
+but the generic sufficient $C$ of order $|B|^{2/3}$ is polynomial
+loss, not an improved bound.
+
+\section*{Exact finite restricted examples}
+The companion replay fixes quadratic $\alpha$ for primes
+$5,7,11,13,17,19,23$ with $D=p-1$, checks all three-label sets
+$\{0,1,b\}$, and maximizes a sufficient constraint hypergraph
+by exact delete-one-from-edge recursion in connected components.
+Repeated-label edges are pairs, all-distinct edges are triples.
+The resulting sizes are $9,15,25,32,46,49,60$ respectively,
+strictly above the independently recomputed best two-label
+construction sizes $8,12,20,25,34,36,44$. All retained periodic
+words are directly verified. Balanced chunk choices are also
+exhausted on selected three- and four-to-seven-label parents,
+recording actual deduplicated conflicts and safe assignments.
+These are finite gains within a restricted architecture,
+not unrestricted $\beta_3$ records or a new asymptotic coefficient.
+No Lean theorem is claimed.
+\end{document}

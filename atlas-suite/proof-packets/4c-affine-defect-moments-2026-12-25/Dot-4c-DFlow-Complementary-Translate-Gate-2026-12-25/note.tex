@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{Complementary residual gates for nonlinear translated low fibers}
+\author{Research verification note}
+\maketitle
+Let $p\ge5$ be odd prime, $D<p$, $\alpha\ne0$, and
+$B,U\subset\mathbb F_p$. For any function $g:B\to\mathbb F_p$
+retain encoded points with $b=v-\alpha u^2\in B$ and
+$u-g(b)\in U$. Density is $\delta=|B||U|/p^2$.
+Write $\Delta(X)=X+X-2X$ and
+$T_D=\{-2\alpha d^2-c:1\le d\le D,\ c=-1,0,1\}$.
+\begin{theorem}
+If every label triple in $B$ with $\Delta b\in T_D$
+has $-\Delta g(b)\notin\Delta(U)$, the actual partial
+set is D-safe. The all-distinct-only version suffices after
+independent removal of repeated-label APs.
+\end{theorem}
+\begin{proof}
+An encoded modular AP at step $d$ has low midpoint carry
+$c=(u_-+u_+-2u_0)/p\in\{-1,0,1\}$ in ordinary representatives.
+The high second difference equals $-c$ modulo $p$.
+Subtracting the quadratic low values gives
+$\Delta b=-c-2\alpha d^2$ in $\mathbb F_p$.
+The retained low labels $r_i=u_i-g(b_i)$ obey
+$\Delta r=-\Delta g(b)$ because low second difference vanishes
+modulo $p$. This contradicts the asserted gate whenever all
+three encoded points are retained. Wrap is included in $c$.
+\end{proof}
+For $g(b)=\kappa b$, $\kappa\ne0$, the complete gate is
+$T_D\cap\Delta(B)\cap(-\kappa^{-1}\Delta(U))=\varnothing$.
+A zero value in $T_D$ cannot be discarded: all-equal labels
+give zero on both difference sides. Choosing $p\equiv1\pmod4$
+and $-2\alpha$ nonresidue avoids zero for $D<p$.
+
+\begin{theorem}
+Put $M=\lfloor(1+\min(D,\lfloor(p-1)/3\rfloor))/2\rfloor$ and
+$H=\sqrt p(2+\log p)$. The all-triple gate forces
+$\delta\le H/M$; the distinct-only gate forces
+$\delta\le(H+3)/M$, for every function $g$ and arbitrary fragmented
+sets $B,U$.
+\end{theorem}
+\begin{proof}
+Choose $t$ maximizing $J=\{b\in B:g(b)\in t-U\}$.
+Each label belongs to exactly $|U|$ translates, so
+$|J|\ge|B||U|/p$. For any triple in $J$, write
+$g(b_i)=t-u_i'$ with $u_i'\in U$, hence
+$-\Delta g(b)=\Delta u'\in\Delta(U)$.
+The complete gate thus forces $J-J$ to avoid
+$S=\{-2\alpha d^2:d\le\min(D,\lfloor(p-1)/3\rfloor),
+\ d\text{ odd}\}$ by taking two equal labels.
+The distinct gate excludes all-distinct residual triples in $J$
+with $\Delta\in S$. The prior quadratic incomplete-Gauss theorem
+gives $|S|=M$ and $\max_{\xi\ne0}|\widehat S(\xi)|\le H$.
+Difference incidence then yields $|J|/p\le H/M$.
+For all-distinct incidence, the main term is $M|J|^3/p$,
+off-frequency error at most $H|J|^2$ by Parseval,
+and repeated tuples at most $3|J|^2$, giving the second bound.
+Since $\delta\le|J|/p$, both follow.
+\end{proof}
+These are polynomial loss bounds for $D<p\le D^{2-\varepsilon}$.
+The compatibility gate is sufficient only. Actual affine or
+nonlinear coupled fibers can exclude residual-compatible triples
+at their specified low midpoints and steps, so this is not
+an actual-set impossibility theorem. Very large primes remain
+outside the nontrivial parameter range.
+
+For a positive but weak finite control take $p=101,D=100$,
+$\alpha=1$, $B=U=\{0,1,2,3,4\}$ and $\kappa=11^{-1}$ mod $p$.
+The two complementary difference sets meet only at zero
+(their nonzero scaled distances are between 11 and 88 in
+ordinary representatives); $T_D$ avoids zero.
+The resulting exact period-10201 word has size25 and avoids
+every short step, but is not near a global record.
+No new asymptotic coefficient or Lean theorem is claimed.
+\end{document}

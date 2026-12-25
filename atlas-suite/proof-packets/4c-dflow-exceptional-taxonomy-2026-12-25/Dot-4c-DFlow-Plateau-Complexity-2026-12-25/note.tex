@@ -1,0 +1,92 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\sloppy
+\title{Complexity of complete plateau-label cells in D-flow}
+\author{Research verification note}
+\maketitle
+Let $p\ge2$, $V=(\mathbb Z/p)^m$, and choose $a\in V$ of additive
+order greater than $D$. Partition coordinate $i$ into $L_i$ nonempty
+contiguous intervals of ordinary residues. Let $A\subset V$ be a union
+of complete Cartesian cells, chosen by any rule of the full label vector.
+Assume $A$ contains no three-point progression in direction $ja$ for
+$1\le j\le D$.
+\begin{lemma}
+For integer $0\le b_i\le\lfloor(p-1)/2\rfloor$, if
+$\prod_i\lceil p/(b_i+1)\rceil\le D$, some $1\le j\le D$
+has all centered coordinates of $ja$ bounded by $b_i$ in absolute value.
+\end{lemma}
+\begin{proof}
+Partition the ordinary residues of each coordinate into bins of at
+most $b_i+1$ sites. Two of the $D+1$ points $0,a,\ldots,Da$ occupy
+the same product bin. Their index difference is the desired $j$.
+Since the orbit order exceeds $D$, their difference is nonzero.
+It is not order two either: such a vector in an even modulus
+would have a coordinate $p/2$, outside the allowed radii.
+\end{proof}
+\begin{theorem}
+$|A|/p^m\le\min\{1,3^m\prod_iL_i/D\}$.
+\end{theorem}
+\begin{proof}
+An occupied full cell with side lengths $\ell_i$ contains its
+central integer midpoint. Apply the lemma with
+$b_i=\lfloor(\ell_i-1)/2\rfloor$. If its hypothesis held, the
+two endpoints of the returned progression would remain in the cell,
+an ordinary no-wrap progression and hence a modular progression.
+Therefore
+\[
+D<\prod_i\left\lceil\frac p{\lceil\ell_i/2\rceil}\right\rceil
+\le\prod_i\frac{3p}{\ell_i}.
+\]
+The normalized cell volume is less than $3^m/D$. At most
+$\prod_i L_i$ cells are occupied, proving the bound.
+\end{proof}
+In particular, for density $\delta>0$ and a uniform complexity cap $L$,
+\[
+\log L\ge (\log D+\log\delta)/m-\log3.
+\]
+If $m\sim c\sqrt{\log D}$ and
+$\delta\ge\exp(-C\sqrt{\log D})$, the inequality requires
+$\log L\ge\log D/m-O(1)$. A complexity polynomial in $\log D$
+instead gives density at most $D^{-1+o(1)}$ for
+$m=O(\sqrt{\log D})$, much worse than a finite square-root-log
+coefficient.
+
+\begin{theorem}[Pointwise variant]
+Suppose a selected midpoint set $S$ satisfies the stronger property
+that for each $x\in S$ and $j\le D$, at least one of the two endpoints
+differs in its interval label vector. Then, for $0<t<1$,
+\[
+|S|/p^m\le D^{-t}\prod_i\frac{(4L_i)^t}{1-t}.
+\]
+\end{theorem}
+\begin{proof}
+For each $x$, let $b_i$ be its minimum ordinary distance to an
+endpoint of its interval, and $Z_i=(b_i+1)/p$. The lemma implies
+$\prod_i\lceil1/Z_i\rceil>D$, hence $\prod_i Z_i<2^m/D$.
+Under uniform independent coordinate sampling,
+$\Pr(Z_i\le u)\le\min(1,2L_i u)$: at most
+$2\lfloor pu\rfloor$ sites in each interval meet this threshold.
+Thus $Z_i$ stochastically dominates a uniform variable on
+$[0,1/(2L_i)]$, giving
+$\mathbb E Z_i^{-t}\le(2L_i)^t/(1-t)$.
+Independence followed by Markov proves the bound.
+\end{proof}
+These theorems permit uneven cells and arbitrary complete-cell label
+predicates, including tie-rich and lexicographic combinations. A
+partial selection inside cells need not satisfy the pointwise
+hypothesis and is not covered. Nor do the bounds cover joint
+non-Cartesian partitions or a special affine line extracted from a
+parent with progressions elsewhere. The orbit order assumption is
+essential to interpreting a returned vector as nonzero; repetitions
+at a smaller period are themselves forbidden integer steps in a
+periodic word but need not be distinct vector points.
+
+The accompanying exact integer replay checks uneven intervals,
+prime and composite groups with adequate orbit order, arbitrary
+small complete-cell unions, the sufficient no-wrap radius test,
+and endpoint distributions. No result here claims a general
+bound on 4c or a new coefficient.
+\end{document}

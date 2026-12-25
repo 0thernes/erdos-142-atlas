@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "independently_verified_variants": 60,
+  "endpoint_oriented_step_checks": 10184264,
+  "best": {
+    "61": {
+      "D": 60,
+      "count": 330,
+      "period": 3721,
+      "variant": "asymmetric",
+      "kind": "interval",
+      "b": 11,
+      "density": "330/3721",
+      "finite_loss": 1.438091969511248,
+      "independent_benchmark": {
+        "period": 65,
+        "count": 14,
+        "density": "14/65"
+      }
+    },
+    "113": {
+      "D": 112,
+      "count": 903,
+      "period": 12769,
+      "variant": "asymmetric",
+      "kind": "interval",
+      "b": 19,
+      "density": "903/12769",
+      "finite_loss": 1.4647921466854226,
+      "independent_benchmark": {
+        "period": 195,
+        "count": 28,
+        "density": "28/195"
+      }
+    },
+    "257": {
+      "D": 256,
+      "count": 2900,
+      "period": 66049,
+      "variant": "C2-vertex-cover",
+      "kind": "interval",
+      "b": 96,
+      "density": "2900/66049",
+      "finite_loss": 1.5943178715944868,
+      "independent_benchmark": {
+        "period": 273,
+        "count": 34,
+        "density": "34/273"
+      }
+    }
+  }
+}

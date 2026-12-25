@@ -1,0 +1,145 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\sloppy
+\title{Structured low-position partitions in quadratic partial fibers}
+\author{Research verification note}
+\maketitle
+Let $p\ge5$ be prime, $\alpha\ne0$, and consider partial
+quadratic translated fibers
+$P=\{u+pv\bmod p^2:b=v-\alpha u^2,\ u\in U_b\}$.
+All progressions below are ordinary no-wrap low-digit steps
+inside a single high block. Write $R=2+\log p$, $H=\sqrt p R$.
+
+\begin{theorem}[Shared ordinary progression]
+Suppose $b=|B|$ residual labels share a retained ordinary
+AP segment $U_0$ of length $L$ and step $1\le q<p$.
+Choose $2q\le K\le\min(D,p/10,qL/10)$,
+$U$ the central part with distance at least $K$ from the two
+segment endpoints, and $I=\{q,2q,\ldots,q\lfloor K/q\rfloor\}$.
+Writing $M=|I|$, the number of actual short APs with midpoint
+in $U$ and residuals in $B$ is at least
+\[
+|U|M b^3/p^2-|U|H b^2/p-pR b^{3/2}.
+\]
+Subtracting $3b^2$ gives a lower bound on the three-distinct-label
+occurrences.
+\end{theorem}
+\begin{proof}
+All $u\pm d$ remain in $U_0$. At ordinary step $d$ in the same
+high block, residual labels are $b_0,b_0-\alpha d^2\pm2\alpha ud$.
+Expanding the two endpoint indicators, the count equals
+\[
+\frac1{p^2}\sum_{\xi,\eta}
+\widehat B(\xi)\widehat B(\eta)\widehat B(-\xi-\eta)
+\sum_{d\in I}e_p(-\alpha(\xi+\eta)d^2)
+\sum_{u\in U}e_p(2\alpha d(\xi-\eta)u).
+\]
+The zero pair gives the asserted main term. For $\xi=\eta\ne0$,
+the $u$ sum is $|U|$ and the $d=qj$ sum is incomplete quadratic
+of magnitude at most $H$ (complete Gauss magnitude $\sqrt p$,
+ordinary interval Fourier $L^1$ norm at most $pR$).
+By Parseval and $\max|\widehat B|\le b$ the diagonal error
+is at most $|U|Hb^2/p$.
+If $\xi\ne\eta$, the frequencies $2\alpha d(\xi-\eta)$ are
+distinct, so their $|\widehat U|$ sum is at most $pR$ since
+$U$ is an ordinary progression of invertible step $q$.
+By Cauchy and Parseval the total absolute triple Fourier weight
+is at most $p^2b^{3/2}$. This proves the off-diagonal estimate.
+A prescribed ordered residual triple determines $d^2$, hence
+one $d\le p/10$, a unique low midpoint $u$ and a fixed high
+midpoint. Repeated-label triples number at most $3b^2$.
+\end{proof}
+
+\begin{theorem}[Uneven label-dependent fragmentation]
+Suppose growing $D,p$ satisfy $D<p^2$, $p\le D^{2-\varepsilon}$
+for fixed $\varepsilon>0$. Each $U_b$ may depend arbitrarily on its
+label, but is a union of at most $J=p^{o(1)}$ ordinary AP
+segments of positive steps at most $Q=p^{o(1)}$.
+Then no D-safe such family has density $\ge\exp(-C\sqrt{\log D})$
+for fixed $C$.
+\end{theorem}
+\begin{proof}
+Write $\delta=|P|/p^2=p^{-o(1)}$ under the putative lower bound.
+At least $\delta p/2$ labels retain at least $\delta p/2$
+sites: smaller fibers account for less than half the total,
+and each larger fiber contributes at most $p$.
+Each large fiber has a constituent segment of at least
+$\delta p/(2J)$ sites.
+Set $L=\lfloor\delta p/(8J)\rfloor=p^{1-o(1)}$.
+For every step $q\le Q$ and phase $c\bmod q$, partition its
+ordinary residue progression into full consecutive index blocks
+of $L$ sites plus a tail. Any segment of at least $4L$
+sites contains such a full block. There are at most
+$Q^2(p/L+1)=p^{o(1)}$ possible aligned blocks.
+Pigeonhole a group $B$ of $p^{1-o(1)}$ labels with one common
+block $U_0$.
+Set $K=\lfloor\min(D,p/10,qL/10)\rfloor$.
+Then $K\ge p^{1/2+\kappa}$ eventually for some fixed $\kappa>0$,
+since $qL=p^{1-o(1)}$ or larger and $D\ge p^{1/(2-\varepsilon)}$.
+In the preceding theorem $|U|\ge L/2$, $M\ge K/(2q)$.
+The diagonal/main ratio is $H/(M b/p)$; the off-diagonal/main
+ratio is $p^3R/(|U|M b^{3/2})$. Both vanish, as does the
+repeated-label ratio. Thus actual short APs occur, contradiction.
+\end{proof}
+This includes arbitrary label-to-congruence-class maps with
+subpolynomially many classes (a full class is one ordinary progression),
+and different, uneven low intervals for different labels. It excludes
+only this limited fragmentation, not arbitrary independent chunks.
+
+\begin{theorem}[Common low-mask library]
+Under the same growing prime/cutoff regime, suppose retained low
+sets belong to a library of $p^{o(1)}$ masks, each of density
+at least a fixed $c>0$ and normalized Fourier $L^1$ norm
+$G_U=p^{o(1)}$ uniformly. Then no D-safe family has
+density $\ge\exp(-C\sqrt{\log D})$ for fixed $C$.
+\end{theorem}
+\begin{proof}
+Pigeonhole $B$ of $p^{1-o(1)}$ labels sharing one actual $U$.
+Use $K=\lfloor\min(D,cp/10)\rfloor$, $I=[1,K]$, and
+$J_0=[K,p-1-K]$. The central low interval contains at least
+$cp-2K\ge4cp/5$ points of $U$. Partition into full blocks of
+length $L=\lfloor cK/4\rfloor$ plus tail; a positive fraction
+depending only on $c$ of full blocks have density at least $c/2$.
+Choose fixed $t$ with $r_3(t)<ct/8$ by Roth's theorem.
+Within any such block $S$, for every $e\le cL/(16t)$, the total
+$S$-incidence of length-$t$ APs of step $e$ is at least
+$t(|S|-2te)\ge ctL/4$: each interior point occurs at all
+$t$ possible positions. At least $cL/8$ of those containers have
+a 3AP, else incidence is less than $r_3(t)L+t(cL/8)$.
+Each ordinary 3AP is contained in at most $t^2$ length-$t$ APs,
+by its index gap and first position. Summing over steps and dense
+blocks gives $\Omega_c(pK)$ low APs of $U$ inside $J_0$.
+No quantitative shrinking-density Roth estimate is invoked.
+
+Repeat the earlier Fourier expansion of the two residual endpoints,
+inserting $1_U(u-d)1_U(u)1_U(u+d)$ and both interval indicators.
+The zero B frequency pair contributes at least
+$\Omega_c(K b^3/p)$.
+Expand the three low-mask factors and the two interval indicators;
+their normalized Fourier $L^1$ product is at most $G_U^3R^2$.
+With any resulting linear shifts $C_1,E_1$, the complete
+two-variable phase is
+$-\alpha(\xi+\eta)d^2+2\alpha(\xi-\eta)ud+C_1u+E_1d$.
+If $\xi\ne\eta$, summing $u$ leaves exactly one $d$,
+so magnitude is $p$. If $\xi=\eta\ne0$, the $u$ sum is zero
+or $p$ and the $d$ sum is complete nondegenerate quadratic,
+giving magnitude at most $p^{3/2}$.
+The same triple B Fourier Cauchy bounds as before give total errors
+at most
+\[
+p G_U^3R^2 b^{3/2}+\sqrt p G_U^3R^2 b^2.
+\]
+They are $p^{5/2+o(1)}$, whereas the main term is
+$Kp^{2-o(1)}$ and $K\ge p^{1/2+\kappa}$. Thus actual APs
+exist (even after subtracting at most $3b^2$ repeated tuples),
+contradiction.
+\end{proof}
+These results leave open high-fragmentation per-label sets, a huge
+library of spectrally complex masks, arbitrary nonlinear translations,
+and periods far beyond the stated prime/cutoff range.
+The exact companion replay checks ordinary shared segment AP identities,
+alignment quantization, two-variable exponent distributions, and
+container multiplicity. No Lean or general 4c theorem is claimed.
+\end{document}

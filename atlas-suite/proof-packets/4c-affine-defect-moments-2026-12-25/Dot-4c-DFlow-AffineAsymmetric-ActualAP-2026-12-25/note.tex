@@ -1,0 +1,119 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\sloppy
+\title{Asymmetric convolution and actual APs in affine-coupled fibers}
+\author{Research verification note}
+\maketitle
+Let $p\ge5$ be prime, $\alpha,\kappa\ne0$ in $\mathbb F_p$,
+and $B,U$ arbitrary nonempty subsets, of sizes $b,u$ and densities
+$\delta_B,\delta_U$. Retain encoded points when
+$v-\alpha l^2=b_0\in B$ and $l-\kappa b_0\in U$.
+Write $X=\kappa B$, $Y=U$, $F=1_X*1_Y$ (unnormalized convolution).
+\begin{lemma}
+For the triangular weight $w(h)=(1-|h|/K)_+$, supported on centered
+residues with $K<p/2$, one has
+\[
+\sum_{t,h}w(h)F(t)F(t+h)F(t+2h)\ge Kb^6u^6/p^8.
+\]
+\end{lemma}
+\begin{proof}
+Put $X_h=X\cap(X-h)$, $Y_h=Y\cap(Y-h)$,
+$\rho(h)=|X_h||Y_h|$ and $F_h=1_{X_h}*1_{Y_h}$.
+Every representing pair for $t$ in $F_h$ gives injectively a
+representation in $F(t)$, $F(t+h)$, and $F(t+2h)$, by shifting
+neither, one, or both coordinates. Thus
+\[
+\sum_tF(t)F(t+h)F(t+2h)\ge\sum_tF_h(t)^3\ge\rho(h)^3/p^2.
+\]
+Each of $|X_h|,|Y_h|$ is an autocorrelation with nonnegative
+Fourier transform, hence their product also has nonnegative
+Fourier transform. The additive energy identity and Cauchy give
+$\sum_h\rho(h)=\sum_tF(t)^2\ge b^2u^2/p$.
+The triangular weight has sum $K$ and nonnegative Fourier
+transform (interval autocorrelation divided by $K$).
+Consequently $\sum_h w(h)\rho(h)\ge Kb^2u^2/p^2$.
+Weighted Jensen now gives
+$\sum_h w(h)\rho(h)^3\ge Kb^6u^6/p^6$.
+Combine with the pointwise AP estimate.
+No positivity of $\widehat F$ itself is assumed.
+\end{proof}
+\begin{theorem}
+Put $G_B=\|\widehat B\|_1/p$, $G_U=\|\widehat U\|_1/p$,
+$R=2+\log p$. If
+\[
+\begin{gathered}
+2\le K\le\min(D+1,p/10,b^6u^6/(8p^8\min(b,u)^3)),\\
+K\delta_B^6\delta_U^6\ge4\sqrt p R G_B^3G_U^3,\\
+K\delta_B^5\delta_U^5>2,
+\end{gathered}
+\]
+the actual partial set contains a nonzero ordinary no-wrap
+AP with positive step at most $D$.
+\end{theorem}
+\begin{proof}
+Restrict ordinary low midpoint $l$ to $J=[K,p-1-K]$, and
+use signed steps $|d|<K$ with weight $w$. At a fixed high digit
+the three low sites are $l_i=l+id$ and residual labels
+$b_i=b_0-\alpha i^2d^2-2\alpha ild$, $r_i=l_i-\kappa b_i$.
+Let $T$ be the weighted sum over $l,d,b_0$ of the six
+indicator factors $1_B(b_i)1_U(r_i)$ times $1_J(l)w(d)$.
+It counts actual no-wrap progressions; the $d=0$ contribution is
+at most $bu$.
+
+Expand all six transforms with frequencies $\xi_i,\eta_i$,
+and put $s_i=\xi_i-\kappa\eta_i$.
+The sum over $b_0$ forces $\sum_i s_i=0$, contributes $p$,
+and leaves normalization $p^{-5}$. The remaining phase is
+\[
+-\alpha(s_++s_-)d^2+2\alpha(s_--s_+)ld+\text{linear terms}.
+\]
+Main sector all $s_i=0$ is exactly
+$p^{-2}\sum_{l,d}1_J(l)w(d)F(l-d)F(l)F(l+d)$
+because $\widehat F(\eta)=\widehat B(\kappa\eta)\widehat U(\eta)$
+and the three $F$ factors expand with normalization $p^{-3}$.
+The lemma gives the full-$l$ main lower bound $K b^6u^6/p^{10}$.
+Removing at most $2K$ boundary midpoints costs at most
+$2K^2\min(b,u)^3/p^2$, using $\sum_d w(d)=K$.
+This is at most one quarter of the main lower bound.
+
+For every other sector, complete $1_J,w$ by Fourier inversion,
+with normalized $L^1$ factors at most $R,1$. A complete
+two-variable phase has the form $A d^2+Bld+C l+E d$.
+If $s_-\ne s_+$, then $B\ne0$ and summing $l$ leaves a
+unique $d$, magnitude $p$. If equal and nonzero, $A\ne0$ and
+the $l$ sum is zero or $p$, while the $d$ sum is a quadratic
+of magnitude $\sqrt p$. The zero case is exactly the main
+sector. Hence each off-sector sum is bounded by $p^{3/2}R$.
+Sum the absolute six Fourier weights, bounded by
+$(pG_B)^3(pG_U)^3$, with normalization $p^{-5}$.
+Total error is at most $p^{5/2}R G_B^3G_U^3$, at most a further
+quarter of the main lower bound by assumption.
+Thus $T\ge K\delta_B^6\delta_U^6p^2/2>bu$, as required.
+A nonzero signed step can be reversed to positive.
+\end{proof}
+For growing $D,p$ with $D<p^2$, $p\le D^{2-\varepsilon}$,
+$\delta_B\delta_U\ge\exp(-C\sqrt{\log D})$, and
+$G_B,G_U=p^{o(1)}$, each density is $p^{-o(1)}$ since
+$p>\sqrt D$. The boundary upper scale for $K$ is $p^{1-o(1)}$;
+choosing the largest allowable integer $K$ gives
+$K\ge p^{1/2+\epsilon'}$ for fixed $\epsilon'>0$ eventually.
+All hypotheses hold, so this affine-coupled family cannot
+be D-safe with a finite square-root-log coefficient.
+
+More precisely, in the comparable-scale case $p\asymp D$ with
+the same density assumption, D-safety forces failure of the
+spectral inequality:
+$G_BG_U\ge p^{1/6-o(1)}$ (at least one $G\ge p^{1/12-o(1)}$).
+This is a necessary spectral complexity threshold only, not a
+sufficient high-spectral construction.
+
+The exact replay verifies the convolution pointwise lower bounds,
+additive energy identity, weighted Jensen inequalities with integer
+weights, and actual affine membership identities. The theorem
+does not cover high-spectral arbitrary masks, non-affine shifts,
+huge p beyond the stated regime, or arbitrary partial fibers.
+No global 4c bound or Lean theorem is claimed.
+\end{document}

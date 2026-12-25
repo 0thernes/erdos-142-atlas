@@ -1,0 +1,4 @@
+binary counts [1, 1, 2, 3, 4, 7, 10, 15, 24, 35, 54, 83, 124, 191, 290, 439, 672, 1019, 1550, 2363, 3588, 5463, 8314, 12639, 19240]
+exact search {'1': {'graphs': 4, 'reachable': 4, 'safe_F': 3}, '2': {'graphs': 81, 'reachable': 45, 'safe_F': 72}, '3': {'graphs': 4096, 'reachable': 1632, 'safe_F': 3868}} canonical SCCs 9 lambda-charpoly matches 1
+coarse carry 81585 realizations 84 fractional cover 10415 robust adjustments 26690
+EXACT REPLAY PASS

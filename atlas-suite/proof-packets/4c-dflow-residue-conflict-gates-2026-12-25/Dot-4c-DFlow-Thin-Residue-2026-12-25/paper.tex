@@ -1,0 +1,174 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Full residue-fibre obstruction]{A half-density obstruction for full thin residue fibres under arbitrary carry correlations}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+A triangular modular transform converts a carry-freedom
+condition into a product-pair packing bound. It applies to
+arbitrary unions of full digit residue fibres, with no finite-state
+assumption and without requiring invertible radices modulo the
+residue modulus. Partial residue fibres remain outside the result.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+
+\section{Full residue fibres and exact carries}
+Fix an integer modulus $q\ge2$. Index mixed radix digits
+from least significant to most significant by $i=0,\ldots,n-1$.
+Let $B_i=qL_i+r_i$ where $0\le r_i<q$ and $L_i\ge4$.
+For each digit residue $a\in\mathbb Z/q\mathbb Z$, represented
+as $0\le a<q$, its full fibre consists of all digits $a+qu$
+in $[0,B_i)$. Every such fibre contains $a+q\{0,\ldots,L_i-1\}$
+and has size $L_i$ or $L_i+1$.
+Given an arbitrary residue word set $S\subset(\mathbb Z/q\mathbb Z)^n$,
+the FULL lift $A$ consists of every digit word whose sequence of
+residue classes is in $S$. There is no automaton/state-width
+assumption, and $S$ can impose arbitrary global correlations.
+
+For any actual integer AP with equal-length digits $x_i,y_i,z_i$,
+the usual carry satisfies
+$c_i+x_i+z_i-2y_i=B_i c_{i+1}$ with $c_0=c_n=0$,
+$c_i\in\{-1,0,1\}$. This recurrence is equivalent to the integer AP
+equation by the mixed-radix telescoping identity, and nonzero carry
+implies a proper AP since equal values have identical digit words.
+
+Call $A$ a CARRY-FREE PRESELECTION if every AP of three accepted
+values has all carries zero. Coordinatewise APs may remain; a later
+score fibre can eliminate them separately. The condition here is
+tested on the FULL lift before such a later score.
+\begin{lemma}
+For any $a,b,d\in\{0,\ldots,q-1\}$ and any
+$c,c'\in\{-1,0,1\}$ at position $i$, an actual digit triple with
+these residues satisfies the carry equation if and only if
+\[
+ c+a+d-2b\equiv r_i c'\pmod q.
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows by reduction modulo $q$. For sufficiency the
+integer target
+$t=(B_i c'-c-a-d+2b)/q$ has absolute value at most
+$(B_i+1+2(q-1))/q=L_i+r_i/q+2-1/q<L_i+3$.
+Thus $|t|\le L_i+2\le2(L_i-1)$ using $L_i\ge4$.
+There exist $u,v,w\in\{0,\ldots,L_i-1\}$ with
+$u+w-2v=t$: $u+w$ fills every integer in $[0,2(L_i-1)]$,
+and subtracting $2v$ fills the entire integer interval
+$[-2(L_i-1),2(L_i-1)]$ with no gaps.
+Then the actual digits $a+qu,b+qv,d+qw$ are valid in their full
+fibres and satisfy the exact carry equation. This handles both
+signs of incoming and outgoing carry, including $r_i=0$ and
+noninvertible $r_i$ modulo $q$.
+\end{proof}
+
+\section{Backward triangular transform}
+For each residue word $W$, define
+\[
+ \Psi_n(W)=0,\qquad
+ \Psi_i(W)=W_i+r_i\Psi_{i+1}(W)\pmod q
+ \quad(i=n-1,\ldots,0).
+\]
+The map $W\mapsto(\Psi_0,\ldots,\Psi_{n-1})$ is a bijection:
+the inverse is $W_i=\Psi_i-r_i\Psi_{i+1}\pmod q$.
+It is therefore valid even when some radix residues are zero
+or nonunits.
+
+Define a weighted cover of adjacent pairs on $\mathbb Z/q\mathbb Z$.
+For $q=2$ use the sole unordered pair $\{0,1\}$ with weight one
+(do not count the duplicate oriented edges).
+For $q\ge3$ use the $q$ distinct unordered pairs
+$\{a,a+1\pmod q\}$, each with weight $1/2$.
+Every vertex receives total incident weight one;
+the sum of pair weights equals $q/2$.
+
+\begin{theorem}
+If a full residue lift $A$ as above is a carry-free preselection,
+then
+\[
+ |S|\le q(q/2)^{n-1},
+ \qquad
+ \frac{|A|}{\prod_i B_i}
+ \le 2^{1-n}\prod_i\frac{q\lceil B_i/q\rceil}{B_i}
+ \le 2^{1-n}\prod_i(1+1/L_i).
+\]
+In particular for $q=2$ at most two full parity words may be
+retained, regardless of $n$. When all radices are divisible by $q$,
+the actual density bound is exactly $2^{1-n}$.
+\end{theorem}
+\begin{proof}
+Fix the transformed coordinate $\Psi_0$. In the remaining
+$n-1$ coordinates consider any Cartesian product of adjacent
+pairs from the weighted cover. Suppose two distinct residue
+words $W,V\in S$ have transformed words in this product with
+the same fixed $\Psi_0$. For $1\le i<n$ select
+$c_i\in\{-1,0,1\}$ representing the residue
+$\Psi_i(W)-\Psi_i(V)$. Such a representative exists because
+the two transformed symbols are equal or adjacent on the cyclic
+residue alphabet: their difference is $0,1$ or $-1$ modulo $q$.
+For $q=2$ the signs $\pm1$ agree modulo two, and either one
+may be chosen for an unequal pair. Put $c_0=c_n=0$.
+By invertibility at least one interior carry is nonzero.
+The transform identity gives
+\[
+ V_i-W_i\equiv r_i c_{i+1}-c_i\pmod q.
+\]
+Use endpoint residue words $W,V$ and midpoint residue word $W$.
+Their residue second difference is $V_i-W_i$. The lemma therefore
+realizes every prescribed carry step by an actual digit triple,
+independently across coordinates. Full-lift membership ensures
+all three resulting words are in $A$.
+The true integer AP identity follows from carry telescoping
+with endpoints $c_0=c_n=0$. It is proper because
+some internal carry is nonzero. This contradicts carry-free
+preselection.
+
+Thus each product of adjacent pairs contains at most one of
+the accepted transformed suffix words for the fixed first symbol.
+Give it the product of its pair weights. Summing gives bound
+$(q/2)^{n-1}$ on the fibre because every transformed suffix
+is covered with weight exactly one. Sum over the $q$ possible
+first symbols. Finally a residue word lifts to at most
+$\prod_i\lceil B_i/q\rceil$ actual words, and divide by
+$\prod_i B_i$. Since $B_i\ge qL_i$, the last inequality follows.
+If $q\mid B_i$ the factor for that position is exactly one.
+\end{proof}
+
+
+\paragraph{Sharp parity case.}
+For $q=2$ the category count bound is attained: choose any two
+residue words $W,V$ with different $\Psi_0$. To see their full
+lift is carry-free, consider any accepted AP. The midpoint's
+coefficient two vanishes modulo two, and the residue endpoint
+difference is their sum modulo two. Hence the carry recurrence
+backwards from $c_n=0$ forces $c_i$ to equal the difference of
+the transformed endpoint residues modulo two. If the endpoint
+residue words were different, the transformed first symbols
+would differ and this would contradict $c_0=0$. If equal, all
+carries are zero modulo two, hence zero in $\{-1,0,1\}$.
+For even bases each parity fibre has size exactly $B_i/2$,
+so the actual density attains $2^{1-n}$. This small sharp case
+does not improve the usual half-per-digit preselection cost.
+
+\section{Scope and construction implication}
+For $\min L_i\to\infty$ the bound implies a per-digit density
+rate at most $1/2+o(1)$, even allowing arbitrary correlations
+or infinite state complexity of the residue language.
+Thus the full-residue-fibre carry-free preselection followed by
+an independent squared-norm score cannot gain a guaranteed
+density cost below one bit per digit at its preselection stage.
+This statement differs from the prior full INTERVAL lift
+and robust-interior obstruction: residue fibres may have empty
+robust interior in the ordinary digit metric.
+The transform above uses congruence exactly, not a rejection
+by a conservative carry overapproximation.
+
+The theorem does NOT apply to partial residue fibres, joint
+interval/residue restrictions, or score-aware constructions
+which permit carries before final score. It does not bound
+arbitrary thin digit sets or $r_3(N)$ or $\beta_3(D)$
+unconditionally. The constant residue modulus is fixed across
+positions (radix residues may vary). No priority claim.
+\end{document}

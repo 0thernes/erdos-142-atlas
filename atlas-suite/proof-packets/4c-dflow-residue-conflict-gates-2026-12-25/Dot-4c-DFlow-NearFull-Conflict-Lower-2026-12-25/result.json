@@ -1,0 +1,215 @@
+{
+  "status": "PASS",
+  "actual_AP_identity_checks": 33232,
+  "unique_ordered_triple_checks": 33232,
+  "arbitrary_pool_dedup_controls": 20,
+  "cases": [
+    {
+      "p": 17,
+      "b": 7,
+      "K": 1,
+      "formal_count": 24,
+      "actual_distinct": 18,
+      "retained": 17,
+      "dedup": 17,
+      "L": 10
+    },
+    {
+      "p": 17,
+      "b": 14,
+      "K": 1,
+      "formal_count": 161,
+      "actual_distinct": 118,
+      "retained": 107,
+      "dedup": 107,
+      "L": 27
+    },
+    {
+      "p": 17,
+      "b": 16,
+      "K": 1,
+      "formal_count": 241,
+      "actual_distinct": 182,
+      "retained": 166,
+      "dedup": 166,
+      "L": 35
+    },
+    {
+      "p": 17,
+      "b": 8,
+      "K": 1,
+      "formal_count": 30,
+      "actual_distinct": 17,
+      "retained": 17,
+      "dedup": 17,
+      "L": 8
+    },
+    {
+      "p": 17,
+      "b": 17,
+      "K": 1,
+      "formal_count": 289,
+      "actual_distinct": 221,
+      "retained": 202,
+      "dedup": 202,
+      "L": 39
+    },
+    {
+      "p": 31,
+      "b": 16,
+      "K": 1,
+      "formal_count": 137,
+      "actual_distinct": 109,
+      "retained": 102,
+      "dedup": 102,
+      "L": 26
+    },
+    {
+      "p": 31,
+      "b": 25,
+      "K": 1,
+      "formal_count": 502,
+      "actual_distinct": 426,
+      "retained": 412,
+      "dedup": 412,
+      "L": 56
+    },
+    {
+      "p": 31,
+      "b": 15,
+      "K": 2,
+      "formal_count": 217,
+      "actual_distinct": 169,
+      "retained": 155,
+      "dedup": 147,
+      "L": 38
+    },
+    {
+      "p": 31,
+      "b": 22,
+      "K": 2,
+      "formal_count": 686,
+      "actual_distinct": 571,
+      "retained": 545,
+      "dedup": 525,
+      "L": 81
+    },
+    {
+      "p": 31,
+      "b": 29,
+      "K": 1,
+      "formal_count": 787,
+      "actual_distinct": 681,
+      "retained": 647,
+      "dedup": 647,
+      "L": 71
+    },
+    {
+      "p": 43,
+      "b": 15,
+      "K": 4,
+      "formal_count": 306,
+      "actual_distinct": 229,
+      "retained": 217,
+      "dedup": 205,
+      "L": 50
+    },
+    {
+      "p": 43,
+      "b": 22,
+      "K": 2,
+      "formal_count": 494,
+      "actual_distinct": 421,
+      "retained": 406,
+      "dedup": 397,
+      "L": 72
+    },
+    {
+      "p": 43,
+      "b": 43,
+      "K": 1,
+      "formal_count": 1849,
+      "actual_distinct": 1677,
+      "retained": 1621,
+      "dedup": 1621,
+      "L": 117
+    },
+    {
+      "p": 43,
+      "b": 36,
+      "K": 3,
+      "formal_count": 3259,
+      "actual_distinct": 2814,
+      "retained": 2720,
+      "dedup": 2554,
+      "L": 224
+    },
+    {
+      "p": 43,
+      "b": 21,
+      "K": 2,
+      "formal_count": 444,
+      "actual_distinct": 372,
+      "retained": 361,
+      "dedup": 351,
+      "L": 64
+    },
+    {
+      "p": 61,
+      "b": 53,
+      "K": 1,
+      "formal_count": 2440,
+      "actual_distinct": 2261,
+      "retained": 2211,
+      "dedup": 2211,
+      "L": 134
+    },
+    {
+      "p": 61,
+      "b": 51,
+      "K": 5,
+      "formal_count": 10853,
+      "actual_distinct": 9474,
+      "retained": 9248,
+      "dedup": 8850,
+      "L": 548
+    },
+    {
+      "p": 61,
+      "b": 56,
+      "K": 3,
+      "formal_count": 8635,
+      "actual_distinct": 7844,
+      "retained": 7660,
+      "dedup": 7204,
+      "L": 399
+    },
+    {
+      "p": 61,
+      "b": 34,
+      "K": 2,
+      "formal_count": 1310,
+      "actual_distinct": 1183,
+      "retained": 1157,
+      "dedup": 1135,
+      "L": 119
+    },
+    {
+      "p": 61,
+      "b": 40,
+      "K": 5,
+      "formal_count": 5234,
+      "actual_distinct": 4445,
+      "retained": 4337,
+      "dedup": 4159,
+      "L": 335
+    }
+  ],
+  "large_closed_form_control": {
+    "p": 100000007,
+    "K": 3125000,
+    "Hupper": 290029,
+    "no_wrap_total": 30273441494140756250000,
+    "removed_bound": 833333450000004
+  }
+}

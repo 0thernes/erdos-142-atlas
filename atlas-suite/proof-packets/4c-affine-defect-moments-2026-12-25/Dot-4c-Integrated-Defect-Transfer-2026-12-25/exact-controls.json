@@ -1,0 +1,169 @@
+{
+  "AP_count_cases": 256,
+  "signed_finite_group_cases": 18,
+  "scope": "Only exact finite analogue controls; not proof of continuous torus claim or new bound. Prime p>N, all AP steps invertible.",
+  "cases": [
+    {
+      "prime": 5,
+      "N": 4,
+      "score_dimensions": 1,
+      "width": 1,
+      "T": "2/5",
+      "layer_rhs": "64/125",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 5,
+      "N": 4,
+      "score_dimensions": 2,
+      "width": 1,
+      "T": "3/10",
+      "layer_rhs": "68/625",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 5,
+      "N": 4,
+      "score_dimensions": 1,
+      "width": 2,
+      "T": "2/5",
+      "layer_rhs": "64/75",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 5,
+      "N": 4,
+      "score_dimensions": 2,
+      "width": 2,
+      "T": "2/5",
+      "layer_rhs": "64/225",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 5,
+      "N": 4,
+      "score_dimensions": 1,
+      "width": 3,
+      "T": "3/5",
+      "layer_rhs": "28/25",
+      "actual_best_clean_layer": 3
+    },
+    {
+      "prime": 5,
+      "N": 4,
+      "score_dimensions": 2,
+      "width": 3,
+      "T": "3/5",
+      "layer_rhs": "14/25",
+      "actual_best_clean_layer": 3
+    },
+    {
+      "prime": 7,
+      "N": 6,
+      "score_dimensions": 1,
+      "width": 1,
+      "T": "3/7",
+      "layer_rhs": "144/343",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 7,
+      "N": 6,
+      "score_dimensions": 2,
+      "width": 1,
+      "T": "5/21",
+      "layer_rhs": "192/2401",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 7,
+      "N": 6,
+      "score_dimensions": 1,
+      "width": 2,
+      "T": "3/7",
+      "layer_rhs": "36/49",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 7,
+      "N": 6,
+      "score_dimensions": 2,
+      "width": 2,
+      "T": "3/7",
+      "layer_rhs": "9/49",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 7,
+      "N": 6,
+      "score_dimensions": 1,
+      "width": 3,
+      "T": "3/7",
+      "layer_rhs": "48/49",
+      "actual_best_clean_layer": 3
+    },
+    {
+      "prime": 7,
+      "N": 6,
+      "score_dimensions": 2,
+      "width": 3,
+      "T": "3/7",
+      "layer_rhs": "16/49",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 11,
+      "N": 10,
+      "score_dimensions": 1,
+      "width": 1,
+      "T": "5/11",
+      "layer_rhs": "100/1331",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 11,
+      "N": 10,
+      "score_dimensions": 2,
+      "width": 1,
+      "T": "1/5",
+      "layer_rhs": "60/1331",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 11,
+      "N": 10,
+      "score_dimensions": 1,
+      "width": 2,
+      "T": "5/11",
+      "layer_rhs": "50/363",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 11,
+      "N": 10,
+      "score_dimensions": 2,
+      "width": 2,
+      "T": "13/55",
+      "layer_rhs": "145/1089",
+      "actual_best_clean_layer": 2
+    },
+    {
+      "prime": 11,
+      "N": 10,
+      "score_dimensions": 1,
+      "width": 3,
+      "T": "5/11",
+      "layer_rhs": "25/121",
+      "actual_best_clean_layer": 3
+    },
+    {
+      "prime": 11,
+      "N": 10,
+      "score_dimensions": 2,
+      "width": 3,
+      "T": "21/55",
+      "layer_rhs": "65/484",
+      "actual_best_clean_layer": 2
+    }
+  ]
+}
