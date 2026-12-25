@@ -139,6 +139,7 @@ EXPLICIT = {
     "scripts": ("tooling", "the generators, checkers and audit scripts"),
     "tests": ("tooling", "regression tests for the replay scripts, including SP-13(c) negative controls"),
     "site": ("site", "the GitHub Pages sources for the research dossier"),
+    "atlas-suite": ("site", "the public four-atlas views, shared catalogue ledger and refresh tooling"),
     "papers": ("publication", "the five-paper suite and the local-density paper"),
     "white-paper": ("publication", "the canonical multi-format white-paper pack"),
     "reports": ("evidence", "the long-form reports of the contributing lanes"),
