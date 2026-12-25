@@ -1,0 +1,6 @@
+'FourC.ChecksumCapacity.subsetSums_length' depends on axioms: [propext, Quot.sound]
+'FourC.ChecksumCapacity.residue_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.ChecksumCapacity.binaryWeights_length' depends on axioms: [propext]
+'FourC.ChecksumCapacity.binaryWeights_sums' depends on axioms: [propext]
+'FourC.ChecksumCapacity.binary_residues_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.ChecksumCapacity.checksum_telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]

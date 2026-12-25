@@ -1,0 +1,163 @@
+{
+  "Dot-4c-Complete-Histogram-2026-12-25": {
+    "sourceManifestSha256": "e2c54a0cf23d200afe12374f0f067a389b799c3f0d487ba85f94c57e7554bc8a",
+    "files": {
+      "README.md": {
+        "originalSha256": "999d56d74e6d36a11562f5cbd2825ccd66261469e3961226af79c34a02433910",
+        "publicSha256": "b581e9bb4e703e592973f760673497196b0ef67dfeecc131b2874c4de22d2e35"
+      },
+      "result.json": {
+        "originalSha256": "d21120bad3ebdec2729bfab05e93b13a361b473e139998925aa75ed20f2754f6",
+        "publicSha256": "d21120bad3ebdec2729bfab05e93b13a361b473e139998925aa75ed20f2754f6"
+      },
+      "shells.json": {
+        "originalSha256": "8f8f3a0e77716cc3040cebf7180692489d808fbf55100a1c02e3822c93e903b2",
+        "publicSha256": "8f8f3a0e77716cc3040cebf7180692489d808fbf55100a1c02e3822c93e903b2"
+      },
+      "verify.py": {
+        "originalSha256": "a38531dee03def07994c605a321b981c6f7845c89b149d816f55dc9b4967e37c",
+        "publicSha256": "a38531dee03def07994c605a321b981c6f7845c89b149d816f55dc9b4967e37c"
+      }
+    }
+  },
+  "Dot-4c-LabelSequence-2026-12-25": {
+    "sourceManifestSha256": "bc0e8755410f5da86d795d270a6928b33cf3a74aba945c24751b1b23b6a6bf11",
+    "files": {
+      "CellUnion.lean": {
+        "originalSha256": "f1ff5811cd15acc8089ccf0918e2138d4fab71c8813ce5b0c7fcc1c9d118a01e",
+        "publicSha256": "5729c57428490986ff3609f963a0c4ee7c29fb99c3c0743dd44eff57a7743c88"
+      },
+      "build.log": {
+        "originalSha256": "bd47693a40bfdbc5184f99de08854b531fca55f052c2c6c974fb45d07a08b2de",
+        "publicSha256": "14618f05fee063247a65709e860eb5a25790064438b532c469e2066bf9d02065"
+      },
+      "fresh.log": {
+        "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "publicSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "kernel-receipt.json": {
+        "originalSha256": "4ba6973707be235d34a88ad2a23e22ab04a3309a5df4515450a1ca19cfaa2e5d",
+        "publicSha256": "1356704324d7510f989bcaf6873326fdb7ac4e2b67faf40ba66f06b56e4eef9f"
+      },
+      "README.md": {
+        "originalSha256": "a2c25716dfd2b953430d8776e7488ea53e130b389ae887274f666719713172b4",
+        "publicSha256": "8e20d59e1dca46da79181ab2ecb9052e7a7597ab11f6bc80ada3fcdd58ff2d56"
+      },
+      "shells.json": {
+        "originalSha256": "8f8f3a0e77716cc3040cebf7180692489d808fbf55100a1c02e3822c93e903b2",
+        "publicSha256": "8f8f3a0e77716cc3040cebf7180692489d808fbf55100a1c02e3822c93e903b2"
+      },
+      "search.py": {
+        "originalSha256": "1f56163e5d0e458813ad2dfd1a7d14fa466bef6b37785d21d5f2985d7cb97367",
+        "publicSha256": "d3e7f5b34ea5486343dadbbef4a5a078e894aaa910a6276a289dd298d45ff014"
+      },
+      "result.json": {
+        "originalSha256": "eefa9e76a2f18e7212ccf9d1b7d427101bada22f393228170652a32becf222f9",
+        "publicSha256": "f813c774d74339681f798cafdca93697b16e03e38b517b9b97c895f510938462"
+      },
+      "verify.py": {
+        "originalSha256": "2c857fb89902fb24d291981621f86e798cb38200f48e04e855d3988c20f2d487",
+        "publicSha256": "30e1d001980a1c15c2a18ea5897b0e4b7a3529a79fd74162193ad9fdbde45258"
+      },
+      "verification.json": {
+        "originalSha256": "2d802f456ce537cb469e830afa980219dfb1be81197637df83f093ea8eaaa96e",
+        "publicSha256": "2d802f456ce537cb469e830afa980219dfb1be81197637df83f093ea8eaaa96e"
+      }
+    }
+  },
+  "Dot-4c-Value-Union-2026-12-25": {
+    "sourceManifestSha256": "8ff87daa1ea109ceefdce25232eb51ee3d8b7335f9983bb2e89e0f8053de085d",
+    "files": {
+      "independent-result.json": {
+        "originalSha256": "f83b5a06baae8863cb7c57d9c153157e02595cbea4bcd12f7bfdb924e33e5574",
+        "publicSha256": "f83b5a06baae8863cb7c57d9c153157e02595cbea4bcd12f7bfdb924e33e5574"
+      },
+      "independent.py": {
+        "originalSha256": "2b455456baa90848773ccd06a82db0a6e2f1cf4751fa29b3408f7f2cf0fc1419",
+        "publicSha256": "2b455456baa90848773ccd06a82db0a6e2f1cf4751fa29b3408f7f2cf0fc1419"
+      },
+      "README.md": {
+        "originalSha256": "151077c22e3f2d6e40cf0674fb197826e0c6d7d52571a190a4d4d20175d8485c",
+        "publicSha256": "ac7dbcbe12746f79a13afd339edf886053c45c39f06a9d0d2cc3e488d4af9f8d"
+      },
+      "result.json": {
+        "originalSha256": "5bb2f25af17ebc1d883adc993a55eb342c1c9bcc69cc4b2c7b60c1de858b3222",
+        "publicSha256": "5bb2f25af17ebc1d883adc993a55eb342c1c9bcc69cc4b2c7b60c1de858b3222"
+      },
+      "shells.json": {
+        "originalSha256": "8f8f3a0e77716cc3040cebf7180692489d808fbf55100a1c02e3822c93e903b2",
+        "publicSha256": "8f8f3a0e77716cc3040cebf7180692489d808fbf55100a1c02e3822c93e903b2"
+      },
+      "verify.py": {
+        "originalSha256": "e91058f1e1601c533913212eb9f9969f68b650d507b9dd022905ca52d1c98068",
+        "publicSha256": "e91058f1e1601c533913212eb9f9969f68b650d507b9dd022905ca52d1c98068"
+      }
+    }
+  },
+  "Dot-4c-Partial-Cell-Coupling-2026-12-25": {
+    "sourceManifestSha256": "1d118b9c16dd63419240ea142cb9b778b5015c5e7a5f9045080d305704c36e66",
+    "files": {
+      "README.md": {
+        "originalSha256": "41879d7a293ffdd4d99e74b65ef7445c2e152192515382b1a2fc42bcf168f287",
+        "publicSha256": "abb227a601c340dd69e1de79d03988d8a47dea98cc47f3e1441e1da9525e2f87"
+      },
+      "moser_replay.txt": {
+        "originalSha256": "faa199e4a6279a68cdd643f1e06816da8e12633bc0d49ab4e7039f794be334f6",
+        "publicSha256": "5bfe7856663d04c6a183d00b8cf56777c873cab8bea8ecc0d30a2e8a47478d26"
+      },
+      "moser_small.json": {
+        "originalSha256": "dbf9437297f6e6bc4187dca8752f2ab39c266dfcb19faacb63cf4c140d05662d",
+        "publicSha256": "249663e25a3022fcb5fe628219b443cf3ce458dc89b9e1e0aac495005871ec19"
+      },
+      "moser_small.py": {
+        "originalSha256": "5557101da8bb5bb2f54bd5064cc3480816855994003a0de00b3ddb59426d56a8",
+        "publicSha256": "8340ae38e977d3b72ec25fac4478b0da09696fa6b3bca435e6c1cfc81940c8c0"
+      },
+      "packing.json": {
+        "originalSha256": "8a716e693d1db10a7bfa456ff10be0b4e5725b55fe2821f93807fb54bc42c442",
+        "publicSha256": "615b8c41df645d2ac6521910fe51c01631f40cb61a84a49f4c53dadaa4b8b628"
+      },
+      "replay.txt": {
+        "originalSha256": "f83fc78938ee340d591ab7d75a86c6de338a0106f26a55e0586f11ed5a32ad07",
+        "publicSha256": "ec6bff11b6f0cf791f7c378bd148c25e5c2933de7d959bca73f617a7cd5e8594"
+      },
+      "verify.py": {
+        "originalSha256": "ad021e92e8124f8151d06446fc6373fac1e2954051307f6f7c6e32e50eee6cc0",
+        "publicSha256": "5d2059c19227559c6e251bcda8c26a8f90798bb3dd6566cfe6a0957fd6d06d84"
+      }
+    }
+  },
+  "Dot-4c-ChecksumCapacity-2026-12-25": {
+    "sourceManifestSha256": "1615e881903da66c2839f40055f77910cf3a08fa048ca7b52726a161c9b9f8eb",
+    "files": {
+      "ChecksumCapacity.lean": {
+        "originalSha256": "677487a158d743f449740009ab26db16f87c84a985c9d7f8526a23feac611141",
+        "publicSha256": "22dea0b4a664ee155b338729358ce956c38bf59bdf6e62d4f9e0b9a6f1a02576"
+      },
+      "README.md": {
+        "originalSha256": "a94e2bb64de8ee2431e0c0e3855f1c562bfa398053412b67ede674a09f809c7d",
+        "publicSha256": "613eb7f5e32e6df4a36ebf16463ba4c54cb574adc9443f3158d61d381300044e"
+      },
+      "build.log": {
+        "originalSha256": "f004782efb3c4dcee3a4b9148bf268eae2042bfa2d4c39d1b4012ee1c250f2cf",
+        "publicSha256": "7f1b1fdc6d911dba203cb684e308519eb513f561a93aed632bb0e3fe573034e7"
+      },
+      "fresh.log": {
+        "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "publicSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "kernel-receipt.json": {
+        "originalSha256": "8f5025b3e7e56673fac42d903bfddd56aceb298f12329be7522b62dd4a8a561a",
+        "publicSha256": "400963694f936e44389c19d7568b16bc51b8e1dba986b3992e0c75b53446d975"
+      },
+      "verify.py": {
+        "originalSha256": "158cd00834d666b1005d67aaaec874fb2c4152eb4ed8148044ec32be4b60d57f",
+        "publicSha256": "a9dc531d58b17a32a84457854d5dcfe59554d936c3e5b73354d198d6c21a3e4e"
+      },
+      "result.json": {
+        "originalSha256": "a309609fad46e2128dd610b4deae5cdb0d2fb1c086977e764834edd7c15bd604",
+        "publicSha256": "a309609fad46e2128dd610b4deae5cdb0d2fb1c086977e764834edd7c15bd604"
+      }
+    }
+  }
+}

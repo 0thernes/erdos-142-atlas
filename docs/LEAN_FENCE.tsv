@@ -809,6 +809,8 @@ atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/Carr
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean	-	-	no	4	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean	-	-	no	10	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/growing-period/GrowingPeriod.lean	-	-	no	17	0	0	no	no
+atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-ChecksumCapacity-2026-12-25/ChecksumCapacity.lean	-	-	no	6	0	0	no	no
+atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-LabelSequence-2026-12-25/CellUnion.lean	-	-	no	3	0	0	no	no
 atlas-suite/proof-packets/auxiliary-2026-12-25/B17/PairwiseMajorant.lean	-	-	no	19	0	0	no	no
 atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RankRounding.lean	-	-	no	6	0	0	no	no
 atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RealCalibration.lean	-	-	yes	5	0	0	no	no

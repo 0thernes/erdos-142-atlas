@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-25",
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "named_reports": 6,
+  "fresh_kernel_exit": 0,
+  "finite_weight_tuples": 179111,
+  "telescoping_checks": 1700,
+  "scope": "unrestricted abstract carry checksum capacity; no global 4c bound"
+}

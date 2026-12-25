@@ -1,0 +1,3 @@
+'FourC.CellUnion.unique_low_high' depends on axioms: [propext, Quot.sound]
+'FourC.CellUnion.mixed_label_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CellUnion.at_most_single_full_cell' depends on axioms: [propext, Classical.choice, Quot.sound]

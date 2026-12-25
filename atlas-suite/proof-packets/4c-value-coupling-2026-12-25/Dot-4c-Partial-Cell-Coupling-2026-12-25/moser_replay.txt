@@ -1,0 +1,1 @@
+[(0, 1, {'deletion_budget': 0, 'feasible': True, 'states': 1}), (1, 2, {'deletion_budget': 1, 'feasible': True, 'states': 2}), (2, 6, {'deletion_budget': 3, 'feasible': True, 'states': 4}), (3, 16, {'deletion_budget': 11, 'feasible': True, 'states': 275})]

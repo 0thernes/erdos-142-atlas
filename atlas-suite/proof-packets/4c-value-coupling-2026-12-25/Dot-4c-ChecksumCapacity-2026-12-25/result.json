@@ -1,0 +1,110 @@
+{
+  "small_exhaustion": [
+    {
+      "k": 1,
+      "all_below_bound_weight_tuples": 1,
+      "sharp_modulus": 2
+    },
+    {
+      "k": 2,
+      "all_below_bound_weight_tuples": 14,
+      "sharp_modulus": 4
+    },
+    {
+      "k": 3,
+      "all_below_bound_weight_tuples": 784,
+      "sharp_modulus": 8
+    },
+    {
+      "k": 4,
+      "all_below_bound_weight_tuples": 178312,
+      "sharp_modulus": 16
+    }
+  ],
+  "telescoping_checks": 1700,
+  "explicit_abstract_carry_relation": {
+    "radix": 11390625,
+    "q": 17,
+    "weights": [
+      1,
+      5,
+      11,
+      19,
+      29,
+      41
+    ],
+    "coefficients_mod_q": [
+      8,
+      3,
+      5,
+      14,
+      13
+    ],
+    "colliding_binary_masks": [
+      1,
+      6
+    ],
+    "subset_residue": 8,
+    "carries": [
+      0,
+      1,
+      -1,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "deltas": [
+      11390625,
+      -11390626,
+      -11390624,
+      1,
+      0,
+      0
+    ],
+    "unrestricted_actual_blocks": [
+      [
+        11390624,
+        0,
+        1
+      ],
+      [
+        0,
+        5695313,
+        0
+      ],
+      [
+        0,
+        5695312,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "integer_AP": [
+      1477891880035411781249,
+      738945940017705890625,
+      1
+    ],
+    "score_residues": [
+      14,
+      16,
+      1
+    ],
+    "warning": "only checksum AP relation established, not individual equal score or reachability in restricted alphabet"
+  },
+  "scope": "arbitrary abstract signed carry vectors and one additive checksum group; actual reachable sets can be much smaller"
+}

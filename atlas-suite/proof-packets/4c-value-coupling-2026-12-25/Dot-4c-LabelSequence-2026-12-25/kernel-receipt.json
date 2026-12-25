@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-25",
+  "lean": "4.35.0",
+  "named_reports": 3,
+  "fresh_kernel_exit": 0,
+  "ordered_label_pairs": 30,
+  "seeded_cell_cases": 1268,
+  "scope": "general complete-cell mixing theorem given ordered pair AP hypothesis, verified finite B15 six-shell instantiation by exact Python; checksum counterexample, no asymptotic 4c bound"
+}

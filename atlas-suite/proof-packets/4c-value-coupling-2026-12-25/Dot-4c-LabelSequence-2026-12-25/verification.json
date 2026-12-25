@@ -1,0 +1,46 @@
+{
+  "ordered_label_pair_witnesses": 30,
+  "random_distinct_label_cells": 1268,
+  "checksum_counterexample": {
+    "labels_l": [
+      355,
+      367,
+      367,
+      355
+    ],
+    "labels_r": [
+      367,
+      355,
+      355,
+      367
+    ],
+    "blocks": [
+      [
+        26231,
+        5171,
+        5171,
+        26231
+      ],
+      [
+        1558405,
+        1719251,
+        1719251,
+        1558405
+      ],
+      [
+        3090579,
+        3433331,
+        3433331,
+        3090579
+      ]
+    ],
+    "integers": [
+      38766582576126959779854356,
+      2303154318373108893891855280,
+      4567542054170090828003856204
+    ],
+    "checksum": 2166
+  },
+  "shells_sha256": "8f8f3a0e77716cc3040cebf7180692489d808fbf55100a1c02e3822c93e903b2",
+  "scope": "fixed B15 six tested shells, union of complete label product cells only"
+}

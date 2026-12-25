@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1480 |
+| `.lean` files indexed | 1482 |
 | Lake projects | 43 |
-| Files in no Lake project | 680 |
-| `theorem` + `lemma` declarations | 24713 |
+| Files in no Lake project | 682 |
+| `theorem` + `lemma` declarations | 24722 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 210 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 680 | 8668 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 682 | 8677 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -944,6 +944,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/growing-period/GrowingPeriod.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-ChecksumCapacity-2026-12-25/ChecksumCapacity.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-LabelSequence-2026-12-25/CellUnion.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B17/PairwiseMajorant.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RankRounding.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RealCalibration.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
@@ -1723,7 +1725,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-680 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+682 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
@@ -1737,6 +1739,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/growing-period/GrowingPeriod.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-ChecksumCapacity-2026-12-25/ChecksumCapacity.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-LabelSequence-2026-12-25/CellUnion.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B17/PairwiseMajorant.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RankRounding.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RealCalibration.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
@@ -2421,6 +2425,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1480 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1482 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

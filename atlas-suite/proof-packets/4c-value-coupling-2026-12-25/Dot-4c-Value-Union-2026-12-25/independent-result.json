@@ -1,0 +1,19 @@
+{
+  "witness_size": 9491,
+  "modulus": 11390625,
+  "unordered_distinct_endpoint_checks": 45034795,
+  "source_shell_membership": true,
+  "score_histogram": {
+    "391": 1697,
+    "415": 1469,
+    "379": 1576,
+    "367": 1549,
+    "355": 1521,
+    "403": 1679
+  },
+  "ratio_vs_single": 2.154108034498411,
+  "ratio_vs_guard_shell": 2.876060606060606,
+  "fixed_block_power_exponent": 0.5636342620484553,
+  "cyclic_APs": 0,
+  "scope": "Independent exact endpoint witness check; derived ratios/exponent illustrative, not 4c bound"
+}

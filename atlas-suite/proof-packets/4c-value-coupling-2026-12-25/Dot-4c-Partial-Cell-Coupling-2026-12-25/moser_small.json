@@ -1,0 +1,248 @@
+[
+  {
+    "k": 0,
+    "points": 1,
+    "proper_AP_edges": 0,
+    "max_cap": 1,
+    "cap": [
+      []
+    ],
+    "proof": [
+      {
+        "deletion_budget": 0,
+        "feasible": true,
+        "states": 1
+      }
+    ]
+  },
+  {
+    "k": 1,
+    "points": 3,
+    "proper_AP_edges": 1,
+    "max_cap": 2,
+    "cap": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "proof": [
+      {
+        "deletion_budget": 0,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 1,
+        "feasible": true,
+        "states": 2
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "points": 9,
+    "proper_AP_edges": 8,
+    "max_cap": 6,
+    "cap": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "proof": [
+      {
+        "deletion_budget": 0,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 1,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 2,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 3,
+        "feasible": true,
+        "states": 4
+      }
+    ]
+  },
+  {
+    "k": 3,
+    "points": 27,
+    "proper_AP_edges": 49,
+    "max_cap": 16,
+    "cap": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "proof": [
+      {
+        "deletion_budget": 0,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 1,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 2,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 3,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 4,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 5,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 6,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 7,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 8,
+        "feasible": false,
+        "states": 1
+      },
+      {
+        "deletion_budget": 9,
+        "feasible": false,
+        "states": 75
+      },
+      {
+        "deletion_budget": 10,
+        "feasible": false,
+        "states": 365
+      },
+      {
+        "deletion_budget": 11,
+        "feasible": true,
+        "states": 275
+      }
+    ]
+  }
+]
