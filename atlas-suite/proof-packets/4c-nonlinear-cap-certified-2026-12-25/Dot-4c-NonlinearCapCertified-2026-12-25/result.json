@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "lambda": "72549/125000",
+  "lambda_decimal": "0.580392",
+  "minimum_exact_ratio": "290719185333966646649/500900963966400000000",
+  "all_state_cells": 4608,
+  "positive_weights": true,
+  "zero_sum_triples": 1801,
+  "C4c_upper_expression": "sqrt(8 log2(125000/72549))",
+  "C4c_upper_decimal": "2.5058339308861462791911261589685562527323482578147",
+  "scope": "analytic all-N construction; weaker than source benchmark"
+}

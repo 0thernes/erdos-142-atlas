@@ -1,0 +1,98 @@
+[
+  {
+    "packet": "Dot-C07-MemoryShiftEnvelope-2026-12-25",
+    "originalManifestSha256": "2fbb02fd8d4635175836deef08e696419737b8dbfa5b433ffd3a554851c1f6ab",
+    "members": [
+      {
+        "file": "numeric-receipt.json",
+        "originalSha256": "2a4acb7bfdd8677fb5dd4d4a8828441fca072750e0b73442e3a05d2de5e4a804",
+        "publicSha256": "2a4acb7bfdd8677fb5dd4d4a8828441fca072750e0b73442e3a05d2de5e4a804",
+        "transformation": "preserve byte-identical exact numerical receipt"
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "58e1ee54a417ab70ba9f542f6ed918c1cb3bfa55dd5f6925d7c900bf692f6a5b",
+        "publicSha256": "feefa0135d805c1c9a942172fd1ffc065c78163ab88e88c8d4960806b77811d8",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "verify_memory.py",
+        "originalSha256": "08add027c5f598ee4e2388eb229026f605d2adc7893a1ae72241044fca1da08e",
+        "publicSha256": "690d8dd40414d4bf22c2a436ed5bd41909e4fa7192f199f6d97097f6fd678157",
+        "transformation": "UTF-8/LF and trailing whitespace normalization; explicit profile argument, exact source/profile hash safeguards unchanged"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-SignedAggregateBadStep-2026-12-25",
+    "originalManifestSha256": "570afee07bfa3b4380ac8fb0b00e0abe2cbfa5a286345b2d4dcdb25c2d020751",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "627b2b3d67b2a9170180daa7b02b959e2865eb97fa0eb681df4420fb5da51d9e",
+        "publicSha256": "191ed691c32d757572f8096e26738e4c6e7d12f164e8de75ca1b3c3aacc0c040",
+        "transformation": "UTF-8/LF and trailing whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "be0c4d404e7026911851670c1ce66862b1435ee4ad2c7eaeb4d76e281026ef2d",
+        "publicSha256": "ec3b4a2289afa698082b5ec5f9e9f1c8bbd8421db3325a5e2ee26c86d75ccbc3",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "e05d5cbe73f22eefdd7db240aaaa16115c4ec52648fe3ba888273ec1eb969ad3",
+        "publicSha256": "20ca446aa9189b286b72e1ba59f070ded393f7973887256e25b61bf62819f4aa",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-Edge-Feature-Circulation-2026-12-25",
+    "originalManifestSha256": "c1a3b8fbc1fa53975374e07ebaf8d5721ac8229e4b2cf688e72946984d76b0d2",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "7ff798a07fa611a3ea0267f42a53f8d9f0b3f196bbebbcce0b7ed10bad060abc",
+        "publicSha256": "30283e4623661a0ca9a0bf335b066bfe2e8fc18483fc8f728bf1485137798e48",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "EdgeFeatureCirculation.lean",
+        "originalSha256": "6b22701605a3d1c29d1dfd0c088597621a9f00e7180cab4197321d93697cad2c",
+        "publicSha256": "f09388ffcb1461abe89275f6312dc5d6a70464902facc79a8d10db5f1fb2abef",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "7320e0ffc60e9b17ab658a9156901ab81eb05ca0d4a27596d85f60d5a23674f3",
+        "publicSha256": "b82a60ced57af5503d2d84921da709bfca99f9cf8efea6f9d85e17d129c4f5ce",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "1095306ea8232d4e387541e97f21067423b61bb6d2be0f8ba03a3d9b1182f966",
+        "publicSha256": "cd2697a20d8bd5013305346c8c8e1d8b6edefedb416310af12f4d1e01475fe3d",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "replay.json",
+        "originalSha256": "68263386af6aa82cd6ab6d128be9d4c4d6a288869a61b3efee5f933e7910e05b",
+        "publicSha256": "27f18f06b7ba40d0f2f1dc610e0b55bf3931771ff9dfe392b3da03a0081f9d5b",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "even-run-small-32.json",
+        "originalSha256": "700ced5b9244254c3eaa67365a70000e1887d71b2902f2c1a8afb5c9fca0c282",
+        "publicSha256": "39cfe558bce739ee7d88896a30350160a5901a38a98128f4df423d25fe06f1b5",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ]
+  }
+]

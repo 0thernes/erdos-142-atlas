@@ -1,0 +1,42 @@
+[
+  {
+    "packet": "Dot-C07-PhysicalChildIntegrationAudit-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B independent.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "independent-receipt.json": true
+    },
+    "stdoutSha256": "3e415995a8a88cf533a22c1413b4c6bdb314b70df13f739ec48601d3f014f719",
+    "sourceAndProfilePinsVerified": true,
+    "scope": "exact dictionary arithmetic + 219 chart coverage; source generation separate; no full physical proof"
+  },
+  {
+    "packet": "Dot-4c-Cyclic-Reset-Order-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "replay.json": true
+    },
+    "stdoutSha256": "483441a1fc5f3148ea107da811988415e3d32fc4745f5cb5d61ac814d047ab03"
+  },
+  {
+    "packet": "Dot-4c-Cyclic-Reset-Order-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o CyclicResetOrder.olean CyclicResetOrder.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'CyclicResetOrder.segment_relations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicResetOrder.rotation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicResetOrder.segment_digits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicResetOrder.segment_parities' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CyclicResetOrder.repeat_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "scope": "five finite arithmetic supporting lemmas only"
+  },
+  {
+    "packet": "Dot-4c-Cyclic-Reset-Order-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh CyclicResetOrder",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "five finite arithmetic supporting lemmas only"
+  }
+]

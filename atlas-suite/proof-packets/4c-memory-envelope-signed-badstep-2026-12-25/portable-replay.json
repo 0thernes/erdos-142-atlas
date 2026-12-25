@@ -1,0 +1,55 @@
+[
+  {
+    "packet": "Dot-C07-MemoryShiftEnvelope-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify_memory.py path/to/base_profile.json",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "numeric-receipt.json": true
+    },
+    "stdoutSha256": "ae6c4dd42673575879dfd42fac8b6be20248568a945a70893e3c9633a7fdde59",
+    "sourceAndProfilePinsVerified": true,
+    "originalSourceGeometryReplay": true,
+    "scope": "exact numerical hypotheses for analytic ordinary signed-memory lower envelope and profile safety, not full physical operator or C07"
+  },
+  {
+    "packet": "Dot-4c-SignedAggregateBadStep-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "8dd04b9ce3c8fca1fd4a6eeae45451f38969c7429dba1be4ffdff25dfa07743d"
+  },
+  {
+    "packet": "Dot-4c-Edge-Feature-Circulation-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "replay.json": true
+    },
+    "stdoutSha256": "68263386af6aa82cd6ab6d128be9d4c4d6a288869a61b3efee5f933e7910e05b"
+  },
+  {
+    "packet": "Dot-4c-Edge-Feature-Circulation-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o EdgeFeatureCirculation.olean EdgeFeatureCirculation.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'EdgeFeatureCirculation.isolated_trade' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EdgeFeatureCirculation.even_run_trade' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EdgeFeatureCirculation.isolated_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EdgeFeatureCirculation.even_run_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EdgeFeatureCirculation.isolated_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EdgeFeatureCirculation.even_run_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EdgeFeatureCirculation.block_swap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EdgeFeatureCirculation.concat' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "scope": "eight finite parametric carry arithmetic supporting lemmas, not circulation framework full proof"
+  },
+  {
+    "packet": "Dot-4c-Edge-Feature-Circulation-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh EdgeFeatureCirculation",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "eight finite parametric carry arithmetic supporting lemmas, not circulation framework full proof"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "packet": "Dot-4c-MatrixHalfRankBudget-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "4c9789489280922595dff91a257c451343dabbdc15bc848006197d74fb326459",
+    "scope": "finite exact binary rank/half-fibre controls; analytic spectral theorem independent"
+  }
+]

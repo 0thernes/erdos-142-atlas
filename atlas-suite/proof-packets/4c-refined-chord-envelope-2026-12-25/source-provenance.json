@@ -1,0 +1,82 @@
+{
+  "source_manifest_sha256": "95c9439f2d5f4ac744115149fbaf1abcd563f64c4329a56b5f7734fa1a08c14c",
+  "source_members_verified": 16,
+  "copied": {
+    "endpoint/Chart-23-0-000.json": {
+      "original_sha256": "a4c3cf85364db99d8f7ddac0f5431ca7a7989fdf580f43eb63560cd2c94f9d57",
+      "packaged_sha256": "a4c3cf85364db99d8f7ddac0f5431ca7a7989fdf580f43eb63560cd2c94f9d57"
+    },
+    "endpoint/Chart-23-0-000.json.replay.json": {
+      "original_sha256": "02fc71730f5b36c1e9686dc628730cd36dd91bf950eb5c87d4f301f2be4e5582",
+      "packaged_sha256": "7a1e783bc965368ddd8d87b751a63ee170bf5a48d8803c76c144722208411d1b"
+    },
+    "endpoint/independent_chart.py": {
+      "original_sha256": "e9698674dec6fad4e078987b9c88bf3a5e677adbba1136cb16b52d9a0f404cfb",
+      "packaged_sha256": "a39429127241d353168d093c2ad84a89b32a9d8b493e6c475162ee56413b86ce"
+    },
+    "endpoint/tighten.py": {
+      "original_sha256": "9144f0f1294042fd7be6b2d8d58720e3ba50f94576fcab74a0ddd8c3c1b2a8e8",
+      "packaged_sha256": "b4914733c3c5f11597eadc8a489e945b714b843457e7466fdea1395829936d26",
+      "normalization_note": "Trailing whitespace normalized only; no mathematical or program token change."
+    },
+    "independent_final.py": {
+      "original_sha256": "727b5ba36a5d189f6e111517d28f5d00310d3f35cdacf5f1aaec41ea273f6d05",
+      "packaged_sha256": "bcdf7d8d06dd39b955027ab50eea20776c3c15be5f5c40e4e41c82acdbab63f6"
+    },
+    "independent-final.json": {
+      "original_sha256": "ee8fed47c9d1e74b8d69266eff090c9c1dccebc8d81c1070cf0f1fb6af75d1d1",
+      "packaged_sha256": "ce6ac48b13efa618cb0d56d38454994e262c1737f0f0f8a6d3de42378dc3e9ef"
+    },
+    "pre/independent_chart.py": {
+      "original_sha256": "b968c890b0bc89107770738c8f24a42fac8ac5bc656aef4065af054927bf5b2d",
+      "packaged_sha256": "5fbafdd17de46af0e2b3220293f3b5abdbcb9fe4a5a12a5b59a3937665a5c1a9"
+    },
+    "pre/Pre-15-0-1-000.json": {
+      "original_sha256": "9854eb591e6a5c733f664254f4a4ea3bdab57848e54df7543404723c8d699824",
+      "packaged_sha256": "9854eb591e6a5c733f664254f4a4ea3bdab57848e54df7543404723c8d699824"
+    },
+    "pre/Pre-15-0-1-000.json.replay.json": {
+      "original_sha256": "06dd247c0a1a7ecd163f79dfbaea1d54f47d4270eaba6d7b8a47b2f46c64abff",
+      "packaged_sha256": "e4a0de58a83bd552d6e782b4ab5eda583af22865f9e597d7e5c1e56a081070b1"
+    },
+    "pre/Pre-15-0-1-001.json": {
+      "original_sha256": "711d7e7fcf6b51b34a9a9b7506aa33816d5a27bb56d24e19fea64372ba9d81ee",
+      "packaged_sha256": "711d7e7fcf6b51b34a9a9b7506aa33816d5a27bb56d24e19fea64372ba9d81ee"
+    },
+    "pre/Pre-15-0-1-001.json.replay.json": {
+      "original_sha256": "cb25680fc7221af710ff671872ec8ed306809951f2bd9662c98136c430a8d633",
+      "packaged_sha256": "c44442b7a90fe0da1ccf4e92e5b249354bb0460f557489f10754b8106c03a797"
+    },
+    "pre/tighten.py": {
+      "original_sha256": "95309c0c079cf99f66562a7fb1cdc290b0facc5a21c1fcee06a80535a906830d",
+      "packaged_sha256": "9a95045a54108f8bcb4ffdad182e92787b3c63b66f83a87b833b05e837d520e2",
+      "normalization_note": "Trailing whitespace normalized only; no mathematical or program token change."
+    },
+    "README.md": {
+      "original_sha256": "52a9608e918ca06b832abb546934cc2b1deda612c2f18023fc48af2f11b5f934",
+      "packaged_sha256": "cf045dd74ad16fdd0c911e8aa9c681aabff208757799f34d49578466e8c73b94"
+    }
+  },
+  "input_public_refs": {
+    "profile_repo": "0thernes/erdos-142-battlespace-campaign-v65",
+    "commit": "67b940d126e6a5996c187634c2cc902e290dd00e",
+    "profile_blob": "1e703edc44277d737a8cc444c5102e7552b23551",
+    "coefficient_blob": "ca47ed42fabc8242fb03af629c88d5262979de4a",
+    "profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+    "coefficient_sha256": "aa4a4cf7fbceaeda367a0d4beeeaea6c7b76bc745ae96fd87b6c1b50dff2353e",
+    "upstream_source_repo": "ZachL111/erdos-142",
+    "upstream_commit": "98fc98548185f391bccb8c0db36ca92de371645b",
+    "upstream_verify_py_sha256": "84c664f225da18904e753b2914ee212a08296e7578703f9590d191aa2f1b8d9b",
+    "prior_chart_groups": [
+      26,
+      27
+    ]
+  },
+  "omitted": [
+    "test.py",
+    "test_patches.py",
+    "result.json",
+    "unsealed failed marked experiments",
+    "raw third-party source/profile"
+  ]
+}

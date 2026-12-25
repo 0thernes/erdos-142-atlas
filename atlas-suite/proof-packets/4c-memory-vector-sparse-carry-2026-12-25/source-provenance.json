@@ -1,0 +1,92 @@
+{
+  "packets": {
+    "Dot-C07-RefinedMemoryBonus": {
+      "original_manifest_sha256": "502bdb4ca833b152157150e3666be1972e3c11a00b030240f95dfd19b860a0fa",
+      "source_members": {
+        "README.md": {
+          "original_sha256": "fda650aec40429b27c40ec9c3fad89793052b35a123cdaf97075446d91b0c42c",
+          "packaged_sha256": "63dd5f6ae43dab2866cc790c3f64c514a23f8b88c24ce9fe3ba5bda13152b06b",
+          "normalization_note": "Unicode mathematical prose and trailing whitespace normalized; no mathematical statement changed."
+        },
+        "result.json": {
+          "original_sha256": "a5acedf79a17dd20497406d567480209a6720ca4acf49c98ef14f010f036d480",
+          "packaged_sha256": "2717dab94f639bc1f4243c93ef149916063c60b98c53ad9ac858055610e859b8"
+        },
+        "verify.py": {
+          "original_sha256": "5560249854918f485e60e161e06625edf893bf57fb3efde4fd45dd713e6ac6ec",
+          "packaged_sha256": "6029b30e0594f7a356e3b317515598bf42556e9aaff26babe1f47141d6b96e15"
+        }
+      }
+    },
+    "Dot-4c-SignedStrongConvexity": {
+      "original_manifest_sha256": "61432542a6d24a5b2e0878aa4974dd7cfc912f0136fdc6fee3f65f9a331b7fa0",
+      "source_members": {
+        "README.md": {
+          "original_sha256": "909b4faf3a973a01e0d4933cec7dd298442bc4606c59308613a912fade627292",
+          "packaged_sha256": "ceb0908477f8219acec05e04920e87c5e125aafe74fd24a8f0da9ab87697e144",
+          "normalization_note": "Unicode mathematical prose and trailing whitespace normalized; no mathematical statement changed."
+        },
+        "result.json": {
+          "original_sha256": "c7dd14a54af46b9ffd0d904d6370901d1696a3d0323ebaf8c282526cc5e6ad6f",
+          "packaged_sha256": "211c00496923a454472041227211ffca7d0b0cc82e31c2de5d8c37615c8851cc"
+        },
+        "verify.py": {
+          "original_sha256": "aaab973f6f7b1fd55a03adfa72990ca2851e4f9b13036a34f7f7a7942680e1e8",
+          "packaged_sha256": "ee75d1f700567f8d425fcd2a517a2a8d1af9ff0c5fc3fd25f0c5971af92ac37a"
+        }
+      }
+    },
+    "Dot-4c-VectorAggregateBarrier": {
+      "original_manifest_sha256": "00befbda356fe706a98cf40f955b211d1956c4e38ad67b6395e5bc2e965e30a4",
+      "source_members": {
+        "README.md": {
+          "original_sha256": "e0cbc97bba6239a13f8870d87cc64805fed46b207c49926c7ddfc16e6ba273e9",
+          "packaged_sha256": "b1d350bdbca7a9aefe82551f9986747bf09bef6ac1f7aea28f9e38a066d072b1",
+          "normalization_note": "Unicode mathematical prose and trailing whitespace normalized; no mathematical statement changed."
+        },
+        "result.json": {
+          "original_sha256": "24acf158d3d0ac45bdd19fb0c25734e16fab0d93a5685052b71b658ed7062936",
+          "packaged_sha256": "99618c27464017b472275374e09b8f0b06db55224512d3010193383dfa36c382"
+        },
+        "verify.py": {
+          "original_sha256": "d3ea337d017c53a2b610ecb7c130a91a8d1cae1106a4155be063fc14ea48cb22",
+          "packaged_sha256": "a5fc97d6ec909f0e31b62b249f746a30f0d7eab14733f5cb8d480401e5893605"
+        }
+      }
+    },
+    "Dot-4c-SparseCarryCorrection": {
+      "original_manifest_sha256": "252e4b59a5180a0a4ef0b4697372469125c71854615a081215034a8a0b791a3e",
+      "source_members": {
+        "README.md": {
+          "original_sha256": "0f7391ea67cc6e3e6df55676762509337a4db56382f791efd184545edebe2e8a",
+          "packaged_sha256": "b9fb0d5dab3931d906a6856c9300df24ef080b0f0942321792f19dd4ee5b82da",
+          "normalization_note": "Unicode mathematical prose and trailing whitespace normalized; no mathematical statement changed."
+        },
+        "result.json": {
+          "original_sha256": "384841911b63801f2d2c68950b47fff69fe7c7196ac6d932426801c85f8d56cc",
+          "packaged_sha256": "02d5ff3c09612a96f2b1bcd6944cb66c691da173910bde30171565c72acf325e"
+        },
+        "verify.py": {
+          "original_sha256": "808cee7de54f4be47f85b37df4d111fd6f8c2f4712f9e9a93a3617d5e3145188",
+          "packaged_sha256": "6a4d454f5cf77c1d354013c861180cc7c625ca25a81efe16b94f67bc5aec0b4f"
+        }
+      }
+    }
+  },
+  "memory_receipt_dependency": {
+    "original_manifest_sha256": "2fbb02fd8d4635175836deef08e696419737b8dbfa5b433ffd3a554851c1f6ab",
+    "group": 29,
+    "numeric_receipt_sha256": "2a4acb7bfdd8677fb5dd4d4a8828441fca072750e0b73442e3a05d2de5e4a804"
+  },
+  "source_profile": {
+    "repo": "0thernes/erdos-142-battlespace-campaign-v65",
+    "commit": "67b940d126e6a5996c187634c2cc902e290dd00e",
+    "profile_blob": "1e703edc44277d737a8cc444c5102e7552b23551",
+    "coefficient_blob": "ca47ed42fabc8242fb03af629c88d5262979de4a",
+    "profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+    "coefficient_sha256": "aa4a4cf7fbceaeda367a0d4beeeaea6c7b76bc745ae96fd87b6c1b50dff2353e",
+    "upstream_repo": "ZachL111/erdos-142",
+    "upstream_commit": "98fc98548185f391bccb8c0db36ca92de371645b",
+    "upstream_verify_sha256": "84c664f225da18904e753b2914ee212a08296e7578703f9590d191aa2f1b8d9b"
+  }
+}

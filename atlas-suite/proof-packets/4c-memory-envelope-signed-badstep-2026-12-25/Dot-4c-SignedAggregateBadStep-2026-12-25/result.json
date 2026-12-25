@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checks": {
+    "balancing_and_containment": 388,
+    "offset_length": 388,
+    "AP_count": 296
+  },
+  "scope": "analytic integrated probability theorem; exact rational geometry controls only"
+}

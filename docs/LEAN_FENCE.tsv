@@ -821,14 +821,17 @@ atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-DFlow
 atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean	-	-	no	14	0	0	no	no
 atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean	-	-	no	11	0	0	no	no
 atlas-suite/proof-packets/4c-hill112-2026-12-25/formal/Hill112.lean	-	-	no	12	0	0	no	no
+atlas-suite/proof-packets/4c-memory-envelope-signed-badstep-2026-12-25/Dot-4c-Edge-Feature-Circulation-2026-12-25/EdgeFeatureCirculation.lean	-	-	no	8	0	0	no	no
 atlas-suite/proof-packets/4c-ordinary-residue-halffiber-2026-12-25/Dot-4c-Partial-Residue-Marker-2026-12-25/PartialResidueMarker.lean	-	-	no	7	0	0	no	no
 atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-Odd-Shell-Rate-2026-12-25/OddShell.lean	-	-	no	10	0	0	no	no
 atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-ParitySignatureBarrier-2026-12-25/ParitySignature.lean	-	-	no	3	0	0	no	no
+atlas-suite/proof-packets/4c-physical-child-integration-cyclic-reset-2026-12-25/Dot-4c-Cyclic-Reset-Order-2026-12-25/CyclicResetOrder.lean	-	-	no	5	0	0	no	no
 atlas-suite/proof-packets/4c-product-signed-row-2026-12-25/Dot-4c-Signed-Row-Envelope-2026-12-25/RowEnvelope.lean	-	-	no	10	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryATG.lean	-	-	no	22	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean	-	-	no	4	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean	-	-	no	10	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/growing-period/GrowingPeriod.lean	-	-	no	17	0	0	no	no
+atlas-suite/proof-packets/4c-selective-rank-m04-exact22-2026-12-25/Dot-M04-F7-Exact22-2026-12-25/F7Exact22.lean	-	-	no	5	0	0	no	no
 atlas-suite/proof-packets/4c-symbolic-coloring-2026-12-25/Dot-4c-CyclicColoringBridge-2026-12-25/CyclicColoring.lean	-	-	no	4	0	0	no	no
 atlas-suite/proof-packets/4c-symbolic-coloring-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean	-	-	no	14	0	0	no	no
 atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-ChecksumCapacity-2026-12-25/ChecksumCapacity.lean	-	-	no	6	0	0	no	no

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "independent_patch_checks": [
+    {
+      "chart": "pre/Pre-15-0-1-000.json",
+      "status": "PASS",
+      "receipt_matched": true,
+      "sha256": "9854eb591e6a5c733f664254f4a4ea3bdab57848e54df7543404723c8d699824"
+    },
+    {
+      "chart": "pre/Pre-15-0-1-001.json",
+      "status": "PASS",
+      "receipt_matched": true,
+      "sha256": "711d7e7fcf6b51b34a9a9b7506aa33816d5a27bb56d24e19fea64372ba9d81ee"
+    },
+    {
+      "chart": "endpoint/Chart-23-0-000.json",
+      "status": "PASS",
+      "receipt_matched": true,
+      "sha256": "a4c3cf85364db99d8f7ddac0f5431ca7a7989fdf580f43eb63560cd2c94f9d57"
+    }
+  ],
+  "independent_final": {
+    "status": "PASS",
+    "source_coeff_sha256": "aa4a4cf7fbceaeda367a0d4beeeaea6c7b76bc745ae96fd87b6c1b50dff2353e",
+    "verified_charts": 219,
+    "verified_subcells": 2000,
+    "patched_subcells": 3,
+    "minimum_margin_display": 1.3763687719611456e-18,
+    "maximum_refinement_depth": 0,
+    "total_bernstein_leaves": 2000,
+    "scope": "Exact independent power-basis recomputation of all required v65 continuous piecewise-linear pre/marked residual chords from independently replayed rational lower enclosures. Does not itself prove literal Lean profile or all-state refined rate."
+  },
+  "complete_receipt_semantic_match": true,
+  "prior_chart_hash_matches": 219,
+  "scope": "Old lambda, exact gain chords, not all higher-rate or full C07"
+}

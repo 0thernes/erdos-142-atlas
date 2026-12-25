@@ -1,0 +1,12 @@
+[
+  {
+    "packet": "Dot-4c-NonlinearCapCertified-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "61593bf69f519045e40825e47053f9cc43fdc5baebb783c8a8f5ad1660e14614",
+    "scope": "exact finite profile/all-state volume subeigenfunction certificate; analytic all-N transfer, no Lean or new record"
+  }
+]

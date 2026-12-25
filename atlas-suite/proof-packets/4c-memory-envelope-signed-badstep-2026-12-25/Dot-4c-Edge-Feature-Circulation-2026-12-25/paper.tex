@@ -1,0 +1,223 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[State-feature carry circulation]{Exact circulation criterion and scalable block-score carry trades for reset digit transducers}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact finite all-length decision criterion for equal-feature
+carried APs in reset transducers, and two scalable countertrades
+defeating arbitrary return-block additive scores on dense partial
+residue languages. The countertrades concern universal fibre safety,
+not the size or safety of a particular selected bin.
+\end{abstract}
+
+\section{Exact reset circulation criterion}
+Fix a radix $B$, a finite deterministic partial digit transducer with
+one initial and final reset state $r$, and a feature increment
+$g(e,d)\in\mathbb Z^k$ for each allowed transition $e$ with actual
+digit $d$. A reset word has feature sum $F(w)=\sum_i g(e_i,d_i)$.
+Digits are least significant first. A proper integer AP has distinct
+endpoints; it is carried if some internal carry is nonzero.
+
+Form a finite directed multigraph with vertices
+$(q_X,q_Y,q_Z,c)$, $c\in\{-1,0,1\}$, and root $(r,r,r,0)$.
+An edge records a triple of allowed digit transitions $e_X,e_Y,e_Z$
+with actual digits $x,y,z$ and $x+z-2y+c=Bc'$. Its new vertex
+records the three new states and $c'$. Its vector weight is
+\[
+ w=g(e_X,x)+g(e_Z,z)-2g(e_Y,y).
+\]
+Mark edges with outgoing carry nonzero. To detect any proper AP
+instead of just carried APs, use the mark $x\ne z$.
+
+\begin{theorem}[Finite exact all-length decision]
+There is a marked AP of reset words with equal feature sums if and
+only if the graph admits a rational nonnegative edge circulation
+$f$ with zero total weight $\sum_e f_e w_e=0$, positive mass on
+a marked edge, and nonempty support strongly connected to and
+containing the root. Equivalently, connected balanced integer edge
+multiplicities suffice.
+\end{theorem}
+\begin{proof}
+For a marked equal-feature AP the ordinary radix carry sequence
+starts and ends at zero and satisfies the edge equations; its closed
+root walk gives integer multiplicities, balanced at every vertex,
+with the claimed weight and support properties.
+
+Conversely clear denominators of the rational circulation.
+The support is balanced and connected, so the directed Euler
+algorithm supplies a closed root walk using each edge exactly
+its multiplicity. Its digits form reset words $X,Y,Z$ and the
+weighted radix second difference telescopes to zero. A marked
+$x\ne z$ gives unequal integer endpoints; a marked carry also
+gives unequal endpoints, since equal endpoints in an integer AP
+would force all three words identical and every carry zero.
+The weight relation reads $F(X)+F(Z)=2F(Y)$, not necessarily
+three equal sums. Append the endpoint-interchanged copy of the
+whole reset triple. Integer AP equality is preserved across a
+reset boundary, and all three new feature sums are
+$F(X)+F(Z)=2F(Y)=F(Z)+F(X)$. The mark is retained.
+\end{proof}
+
+\paragraph{Exact support filtration.}
+First restrict the edge graph to the root strongly connected
+component. At each iteration compute the cone of nonnegative
+balanced zero-weight circulations on the current edges.
+An edge is live if this cone has a vector with its coordinate
+positive. This is a rational linear feasibility check with the
+coordinate normalized to one. Discard all nonlive edges and
+restrict again to the root strongly connected component.
+Repeat until no edge is removed; termination is finite.
+Any feasible root-connected marked circulation survives every
+deletion. Conversely, at a nonempty fixed point each remaining
+edge has a rational circulation positive on it. Summing one
+such circulation per edge gives a circulation positive throughout
+the remaining strongly connected root support. Hence the theorem
+applies if and only if that support contains a mark.
+Connectivity matters: zero weights in two disconnected components
+can cancel algebraically without yielding a root walk.
+
+The checks can use exact linear programming or independently
+verified rational feasibility certificates. For a matrix $A$ of
+flow and weight equations, impossibility of $f_e>0$ with
+$Af=0,f\ge0$ has a separating certificate $A^T y\ge0$ with
+$(A^T y)_e>0$ (the elementary cone separation alternative, applied
+to the other columns and $-A_e$).
+No floating solver outcome alone establishes an exact decision.
+
+\section{Rate budget for a successful architecture}
+Assume at least $c_B(\lambda_B B)^n$ accepted reset words at the
+relevant lengths. Take $\lambda_B\to\lambda>0$ and suppose
+the prefactor loss is negligible. Fix the number and coefficients
+of the features. If coordinate $j$ has integer range $O(B^{d_j})$
+per transition, write $\eta=\sum_j d_j$; the total number of bins
+is at most $O(n^k B^\eta)$.
+If no carried AP can survive inside a bin, add the ordinary
+squared norm, of range $O(nB^2)$. The coordinatewise norm identity
+then excludes all proper carry-free APs in a joint bin.
+The largest joint bin has base-two log-density
+loss bounded by
+\[
+ n\log_2(1/\lambda)+(\eta+2)\log_2B+o(n+\log B).
+\]
+If the criterion instead excludes all proper APs, the extra norm
+is unnecessary and the exponent $\eta+2$ is replaced by $\eta$.
+Optimizing $n\log_2 B\sim\log_2N$ gives respective upper
+construction coefficients
+$2\sqrt{\log_2(1/\lambda)(\eta+2)}$ and
+$2\sqrt{\log_2(1/\lambda)\eta}$.
+This all-$N$ statement requires reset-length and radix
+interpolation with negligible loss. For all sufficiently large
+radices in a fixed arithmetic progression and all sufficiently large
+lengths one may take $n$ near the optimizer and the largest admissible
+$B\le N^{1/n}$. The usual $D$-zero-padding transfer then applies.
+
+This is a sufficient bound based on largest-bin averaging, not
+a lower bound on the best individual bin. Count-only features have
+$d_j=0$; actual linear and quadratic score coordinates cost powers
+one and two. More features are not a free rate improvement.
+
+\section{A scalable odd-run-reset trade}
+For $B=20+36k$, $k\ge0$, let
+\[
+\begin{gathered}
+a=6+10k,\quad b=10+18k,\quad h=14+26k,\quad
+z=12+22k,\\
+t=19+34k,\qquad v=1+2k.
+\end{gathered}
+\]
+Let $C$ be the even central digits strictly between $B/4$ and
+$3B/4$, and $T$ all odd digits. Then $a,b,h,z\in C$ and
+$t,v\in T$ by direct inequalities and parity.
+Consider the reset language whose return blocks are $C$ or
+$T^j C$ for $1\le j\le L$; it suffices that $L\ge1$.
+Use the three length-three AP blocks below:
+\[
+\begin{array}{c|ccc|c}
+ &X&Y&Z&\text{second differences}\\\hline
+1&(a,b,b)&(t,h,z)&(z,t,h)&(-B,1,0)\\
+2&(b,b,a)&(v,a,a)&(z,v,a)&(B,-1,0)\\
+3&(t,h,a)&(b,b,a)&(v,a,a)&(0,0,0).
+\end{array}
+\]
+Each is an exact integer AP and all words return to reset.
+Concatenate the three rows. As multisets of entire return blocks
+(not merely transition counts), their endpoint sum equals twice
+the midpoint multiset. To verify, the tail-return block $(t,h)$
+occurs in $X,Y,Z$ with counts $(1,1,1)$, and $(v,a)$ with
+counts $(0,1,2)$. The central singletons have multiplicities
+\[
+\begin{array}{c|ccc}
+ &a&b&z\\\hline
+ X&3&4&0\\
+ Y&2&2&1\\
+ Z&1&0&2
+\end{array}
+\]
+so the balance holds. Append the endpoint-interchanged copy.
+The result is a proper AP of length eighteen with identical
+complete return-block histograms. It defeats any score depending
+only on that histogram, regardless of codomain or nonlinearity.
+In particular arbitrary actual-digit features summed per transition
+or per return block do not guarantee universal fibre safety here.
+
+For $L\ge2$, the normalized parent growth in these radices exceeds
+$1/2$: central and odd density tend to $c=1/4,t=1/2$;
+already the three return blocks of lengths one, two and three
+have weights $c,tc,t^2c$. At growth parameter $1/2$ their
+return-series sum is $c/(1/2)+tc/(1/2)^2+t^2c/(1/2)^3=3/2>1$.
+The positive root of the return equation thus exceeds $1/2$.
+This high parent rate is not an AP-free score-fibre rate.
+
+\section{A scalable even-run-reset trade}
+For $B=20+44k$, $k\ge0$, put
+\[
+ a=8+18k,\quad b=10+22k,\quad c=6+14k,\quad
+ t=19+42k,\quad u=13+30k.
+\]
+Here $a,b,c\in C$, $t,u\in T$. The reset language consisting
+of concatenations of central singleton blocks and odd pairs $TT$
+allows every even-length tail run. Its two-state weighted transfer
+matrix has limiting growth
+$\lambda=(1/4+\sqrt{1/16+1})/2$, between $1/2$ and $2/3$.
+
+Use
+\[
+ X=(a,a,t,u,c),\quad Y=(t,u,c,b,a),\quad
+ Z=(b,t,u,c,b).
+\]
+The exact second differences are $(-B,1,B,-1,0)$, hence a
+proper integer progression with internal carries. Each word
+contains one equal pair $(t,u)$, and central singleton multiset
+balance is
+$(2a+c)+(2b+c)=2(a+b+c)$ in the free multiset monoid.
+Append the endpoint-interchanged copy to obtain length ten and
+identical complete reset-block histograms. Thus arbitrary
+within-block nonlinear scores do not separate all APs in this
+dense language. The construction is symbolic along the specified
+radix progression, not a claim for every radix.
+
+For this parent rate, even an additional actual linear score
+coordinate plus the ordinary norm incurs the sufficient
+largest-bin coefficient $2\sqrt{3\log_2(1/\lambda)}$.
+As $\lambda<2/3$ and $(3/2)^{16}>2^9$, this coefficient is
+strictly greater than $\sqrt{27}/2>2.506$. This comparison is
+only a budget for the stated construction strategy, not an
+impossibility for a specially selected fibre.
+
+\paragraph{Scope.}
+The exact trades are existential equal-feature counterexamples:
+they do not assert that every selected bin is contaminated or
+bound the density of an AP-free partial bin. Arbitrary scores
+coupling actual values across reset-block boundaries, different
+state-dependent supports, and other radix sequences remain open.
+The circulation criterion applies to such finite-state additive
+feature models if their full finite state and actual transitions
+are specified. The Lean companion verifies local trade identities,
+bounds and concatenation, not the complete graph/rate theory.
+\end{document}

@@ -1,0 +1,34 @@
+[
+  {
+    "packet": "Dot-4c-SelectiveRankBlockBridge-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "ac7c8a4233bd4f0c7f87c66e9993aac0ba1299a6669d9c8699ded50ad483014a",
+    "scope": "exact rational lower-root/block controls; analytic all-N finite-rank transfer, no improved coefficient"
+  },
+  {
+    "packet": "Dot-M04-F7-Exact22-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "bbe79cd9a48daf3a4bc07e8c60cf8d735caea158eddc576e94409863b5ada484"
+  },
+  {
+    "packet": "Dot-M04-F7-Exact22-2026-12-25",
+    "scope": "original manifest-bound Lean arithmetic build and fresh kernel receipt; not repeated in packaging pass until resource slot available",
+    "originalFreshExit": 0,
+    "originalAxioms": [
+      "'F7Exact22.incidence_cases' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'F7Exact22.exclude_low_odd_directions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'F7Exact22.direction_types' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'F7Exact22.direction_counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'F7Exact22.empty_union_impossible' depends on axioms: [propext, Quot.sound]"
+    ],
+    "originalLeanSourceSha256": "aeb4446af7c2a6b1455a9a4cca8d8d75d5891b489d57e14afa5f4827f3eb0e78"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "packet": "Dot-4c-MatrixHalfRankBudget-2026-12-25",
+    "originalManifestSha256": "658ccf62a552f05cdadbc6aaab83995278725dfd81a3b0c4dde979f4a3086815",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "40b03b6c83806ef4a5719a93d1207d4bd07462f12d70d4b6a60ef81b5cce82aa",
+        "publicSha256": "763ef4e9a06848b91a0423edcc1efd41774f15949a8bf165dc5fcde55add744a",
+        "transformation": "UTF-8/LF and trailing whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "69306708bf085f198ec51073624edebbc36fc42e5ca6a6b9eb84cd46f50bc15f",
+        "publicSha256": "a8371afe8d8d58f3e4cffa063dafa616e35b78747be2c7e0c15d154ab7ec38ce",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "53f8023eba2f304daeb727c1d5da1c6c0ea09e009379fb27833e4fab94587147",
+        "publicSha256": "e26251c34a225a9303f824fae1f27e99496cdb9d0bcc2b4950466417acf22500",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      }
+    ]
+  }
+]

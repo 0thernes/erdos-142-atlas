@@ -1,0 +1,8 @@
+{
+  "parametric_family_instances": 2006,
+  "parametric_word_length_sum": 28084,
+  "finite_flow_support_edges": 16,
+  "finite_flow_equal_hist_length": 32,
+  "connectivity_negative_positive": 2,
+  "exact_rate_comparison": 1
+}

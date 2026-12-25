@@ -1,0 +1,11 @@
+# Group 33 - Selective rank-block bridge
+
+Two scoped research packets. No new global 4c record or exact determination, no priority claim or full theorem Lean claim.
+
+The bounded-low-run block restriction yields exact positive-operator lower factor lambda^B-C 2^-B, preserving volume under selective finite-nullity diagonal even tail maps; high-map horizon 2B-1 suffices to enforce the analytic forbidden-sum condition. The exact lower rational roots at B=16,32,64,128 and exhaustive bounded block low-run controls independently replayed. B=128 horizon255 yields an actual all-N analytic upper coefficient about 2.50583393178289, weaker than the nonlinear-cap source rate and current Gu benchmark. Finite-rank approximates input rate, not improves it. The exact source lower-profile certificate is hash-bound to independently verified Group30 original source; copied here as locally authored proof data.
+
+Reproduce with Python 3.14 standard library python -X utf8 -B verify.py in disposable copy. Original manifest and all members verified; public-safe LF-normalized author-created text and exact data, no third-party raw/private paths/logs/binaries. Analytic invariant/volume/transfer is separate from arithmetic replay.
+
+## M04 finite F7^2 exact22 reproduction
+
+The exact finite 5-AP-free maximum 22 under nonzero common difference is a prior-known numerical value, not novel, and is distinct from integer asymptotics. Independent elementary affine incidence proof gives upper bound, explicit 22-point witness gives lower. The prior literature Table 1 m4(2,7)=22 projective arc max is independently rechecked (Mathematics 2020 8(3), 320, https://www.mdpi.com/2227-7390/8/3/320). Exact Python verifies 56 affine lines, 1176 five-AP subsets by two routes, witness and incidence-only contradiction. Only 22 explicit integer coordinates extracted from source diagnostic fixture (hash verified); raw fixture excluded. Five Lean arithmetic helpers, not complete affine geometry/upper theorem Lean formalization. Original manifest-bound fresh exit0 retained; packaging replay status separately in portable-replay.json. Reproduce in disposable copy python -X utf8 -B verify.py, Lean4.36.0 F7Exact22.lean build then fresh leanchecker.

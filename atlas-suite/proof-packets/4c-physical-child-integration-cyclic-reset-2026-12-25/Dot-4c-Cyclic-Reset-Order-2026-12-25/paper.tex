@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title[Cyclic reset order]{An integer progression among cyclic orders of reset blocks}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+A dense even-run digit transducer admits proper ordinary integer
+progressions whose reset-block sequences are cyclic rotations.
+Consequently every cyclic-order-invariant score fails universal
+fibre safety on a growing radix progression.
+\end{abstract}
+
+For radix $B$, let $C$ be the even digits strictly between
+$B/4$ and $3B/4$, and let $T$ be all odd digits.
+The reset language consists of concatenations of central
+singletons and adjacent odd pairs $TT$. Its normalized limiting
+parent growth, as $B\to\infty$, is the positive root of
+$\lambda^2-\lambda/4-1/4=0$, namely
+$(1/4+\sqrt{1/16+1})/2>1/2$.
+Throughout, digit words are least significant first.
+
+\begin{theorem}
+For each $B=24m+4$ with $m\ge1$, and every positive integer $j$,
+the reset language contains a proper carried ordinary integer
+three-term progression of length $6j$ whose three ordered
+reset-block sequences differ only by cyclic rotation.
+Thus any score invariant under cyclic rotation of whole reset
+blocks has at least one contaminated fibre at that length.
+\end{theorem}
+\begin{proof}
+Use three two-digit segments
+\[
+ A=(16m+3,14m+3),\quad
+ V=(8m+2,6m+2),\quad W=(1,22m+5).
+\]
+All digits lie in $[0,B)$ for $m\ge1$. The two digits of
+$A$ and $W$ are odd; the two of $V$ are even and strictly
+between $B/4$ and $3B/4$. Thus $A,W$ are each an odd-pair
+return block, while $V$ is two central singleton return
+blocks. All three segments begin and end in reset.
+
+Put $Q=B^2$, $R=(Q-1)/3$ (an integer since $B\equiv1\pmod3$),
+and write $a,v,w$ for their base-$B$ integer values.
+Direct substitution gives
+$v=a-R$ and $w=a+R+1$.
+Concatenate the segments in the three orders
+$(A,V,W)$, $(V,W,A)$, $(W,A,V)$, giving integers
+\[
+ x=a+Qv+Q^2w,\quad y=v+Qw+Q^2a,\quad
+ z=w+Qa+Q^2v.
+\]
+Then
+\begin{align*}
+ x+z-2y
+ &= (Q-1)\bigl(-(2Q+1)a+(Q+2)v+(Q-1)w\bigr)\\
+ &= (Q-1)(Q-1-3R)=0.
+\end{align*}
+This is equality of ordinary integers, not just an equality
+modulo $Q^3-1$. The endpoints differ because their first
+two-digit segments have distinct values $a,w$.
+The low digit second difference is
+$(16m+3)+1-2(8m+2)=0$; the next equals
+$(14m+3)+(22m+5)-2(6m+2)=24m+4=B$, so a
+nonzero internal carry occurs.
+
+At the return-block level the first sequence is
+$[A,V_0,V_1,W]$, the second is $[V_0,V_1,W,A]$,
+and the third is $[W,A,V_0,V_1]$; these are rotations.
+Repeat each six-digit word $j$ times. Its integer value
+is multiplied by the same positive factor
+$1+B^6+\cdots+B^{6(j-1)}$, so proper integer AP equality,
+the carried property and reset acceptance persist.
+The repeated block sequences are still rotations of one
+another. Any rotation-invariant score therefore assigns
+the same value to all three words.
+\end{proof}
+
+\paragraph{Scope and a falsifiable distinction.}
+The score may depend on the full cyclic order, arbitrary
+actual values, all cyclic $k$-grams, or any nonlinear
+rotation-invariant function, of any range. This does not
+require additivity. The theorem only asserts the existence
+of a contaminated fibre, not that a selected bin has
+positive contamination density. It applies on the stated
+radix progression and lengths divisible by six. It does
+not cover general linear/noncyclic order-sensitive scores
+with marked ends, prefix state or boundary couplings.
+Indeed the linear bigram histograms of the displayed
+ordered return-block sequences differ, while every cyclic
+bigram histogram coincides. No unrestricted 4c bound or
+peer-reviewed novelty claim is made.
+
+The Lean companion verifies the exact segment relations,
+ordinary integer rotation identity, digit bounds, parity
+and repetition identity. The reset-language and cyclic-score
+consequences are elementary arguments above, not claimed
+fully formalized.
+\end{document}

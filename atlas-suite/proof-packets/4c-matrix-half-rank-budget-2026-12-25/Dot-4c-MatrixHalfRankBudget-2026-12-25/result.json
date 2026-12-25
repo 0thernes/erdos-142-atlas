@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": {
+    "rank_kernel": 1800,
+    "exact_grid_fibers": 377
+  },
+  "partial_rank_fibers": 302,
+  "grid_controls": [
+    {
+      "dimension": 1,
+      "grid_members": 5,
+      "grid_images": 5
+    },
+    {
+      "dimension": 2,
+      "grid_members": 24,
+      "grid_images": 17
+    },
+    {
+      "dimension": 3,
+      "grid_members": 134,
+      "grid_images": 71
+    },
+    {
+      "dimension": 4,
+      "grid_members": 604,
+      "grid_images": 284
+    }
+  ],
+  "scope": "finite rank/identity controls; analytic spectral theorem independent"
+}

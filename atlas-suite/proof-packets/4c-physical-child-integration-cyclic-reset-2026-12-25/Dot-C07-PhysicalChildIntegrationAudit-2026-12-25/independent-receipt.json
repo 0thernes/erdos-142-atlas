@@ -1,0 +1,19 @@
+{
+  "passed": 219,
+  "unique_guard_polynomials": 33364,
+  "inverse_bernstein_coefficients": 80935,
+  "guard_reference_occurrences": 133740,
+  "stats": {
+    "affine_endpoint_guards": 98112,
+    "chi_support_endpoint_guards": 12702,
+    "subintervals": 3942,
+    "source_edge_identities": 59130,
+    "tail_intervals": 438
+  },
+  "checks": {
+    "rational_signs": 70598,
+    "division_guards": 1554
+  },
+  "boole_degree_checks": 6,
+  "scope": "independent exact dictionary arithmetic + chart coverage; source generation separate"
+}

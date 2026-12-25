@@ -1,0 +1,80 @@
+[
+  {
+    "packet": "Dot-4c-SelectiveRankBlockBridge-2026-12-25",
+    "originalManifestSha256": "f0599fb4873d315c1e3e4dd958fb9fdafe2a6440d8141ac9947444656069c462",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "7c0deb402426f969cde86ed62aecef1bd22fde5b191c9bf68fcda2318f934762",
+        "publicSha256": "2c4ef0bfda30de3586b96c422bc0b36cb61cf8b55b26e23d6dffc9ef01dc73c3",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "fe2588c5455396c79e0a1f76e99d24317606d84413898390fb26fbf14a81af61",
+        "publicSha256": "3d3bede06c15aa0b56306c82c2963bd7b592ef22e4172aab7ead6d8566980766",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "source-lower-cert.json",
+        "originalSha256": "9b773016f1684ee8f4f226c6607d028fab7c1b81c32e13a44572e9bf6a30d89c",
+        "publicSha256": "bd3e384d2596c556a6fcbaa881415496c723bfc1152651895a4c9621e7b5663d",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "3550c8c16c5407405123056786cc459fc014396dcfc13b8f8c27ececd0769792",
+        "publicSha256": "e045c2693abaf384df43f1711b1a35e9497345658a7a2aed10d9b66e3fe12620",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ],
+    "sourceLowerCertificate": {
+      "originalPacket": "Dot-4c-NonlinearCapCertified-2026-12-25",
+      "originalManifestSha256": "a27526b66e1486bf39282c816920ae1231ad3777c1973273061bb2ca535b9caa",
+      "originalLowerCertificateSha256": "9b773016f1684ee8f4f226c6607d028fab7c1b81c32e13a44572e9bf6a30d89c",
+      "bindingVerified": true
+    }
+  },
+  {
+    "packet": "Dot-M04-F7-Exact22-2026-12-25",
+    "originalManifestSha256": "7f764510e3215e3d7ef78d16c789d5f899fad98c2e1e04f97063d694c88926b9",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "b691469f02b6dcf7766457132824da04070594988fce1328f91b4f9906b80171",
+        "publicSha256": "a604ad7c6cddb03666dc174c4c9f6c8a2f50dade8ad831daaa535d9977dbc795",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "F7Exact22.lean",
+        "originalSha256": "aeb4446af7c2a6b1455a9a4cca8d8d75d5891b489d57e14afa5f4827f3eb0e78",
+        "publicSha256": "a7a49ad023883c264b6f9029e87df333e65672076317f0de8e0628ec5ce8e075",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "139a453393b2d2af6391b51f0648909376aa61a691871b91da876048816933d3",
+        "publicSha256": "7b4027c3172b232caf5f8dfaaa444489812bb438a4759344694fc3eed2e59581",
+        "transformation": "UTF-8/LF and whitespace normalization; use exact minimal local extracted witness data, fixture hash independently checked"
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "b6167f8d66133844f0ce3a3d7cf6f540e41fd5f3f524f87bf6973b30b9745a36",
+        "publicSha256": "d0b55f841ddebbd98f97f223e399a4e84410df3721e43d0df9b8d6307c285f5e",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ],
+    "minimalWitnessExtraction": {
+      "file": "witness22.json",
+      "publicSha256": "2581857c59ba0e57568a096ad438e2e33393766f48e143990f2dc8a53c41231e",
+      "originalFixtureSha256": "a0deb5555cfb4c56483b955a6c489fd1e4736f8a45ff7f9d06ab083485a411f8",
+      "onlyExplicitWitnessCoordinatesExtracted": true
+    },
+    "literature": {
+      "url": "https://www.mdpi.com/2227-7390/8/3/320",
+      "finding": "Table 1 m4(2,7)=22 (projective max), prior known numerical value"
+    }
+  }
+]

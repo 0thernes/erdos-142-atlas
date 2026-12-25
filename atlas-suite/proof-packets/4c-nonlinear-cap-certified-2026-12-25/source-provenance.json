@@ -1,0 +1,40 @@
+[
+  {
+    "packet": "Dot-4c-NonlinearCapCertified-2026-12-25",
+    "originalManifestSha256": "a27526b66e1486bf39282c816920ae1231ad3777c1973273061bb2ca535b9caa",
+    "members": [
+      {
+        "file": "lower-cert.json",
+        "originalSha256": "9b773016f1684ee8f4f226c6607d028fab7c1b81c32e13a44572e9bf6a30d89c",
+        "publicSha256": "bd3e384d2596c556a6fcbaa881415496c723bfc1152651895a4c9621e7b5663d",
+        "transformation": "UTF-8/LF input/receipt normalization; math bytes otherwise preserved"
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "d667eae3a81aabbac13ece05acc33bd92f90ee710bc8560af3ac5e74c79af623",
+        "publicSha256": "11e481ac6661484a8a08cfd777512f0e716394f995c482d986e9b824398c0bb1",
+        "transformation": "UTF-8/LF whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "20eec60d544da8a19197c507914ea19ffc9f3504196b991ef68836ea60dc3f6a",
+        "publicSha256": "00199208573bbf61286003b8f1e08ea4181fd1f9e5cf63def47ec3bf04b3e50e",
+        "transformation": "UTF-8/LF input/receipt normalization; math bytes otherwise preserved"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "fde235b56d0d27f0cab39f52d0502f0e93064836cf0347ab29763a916ea41a59",
+        "publicSha256": "fc3ba4e2525da45b125447905203f47a6ed568e4046453f1a6b1cf9a93cab4d4",
+        "transformation": "UTF-8/LF whitespace normalization"
+      }
+    ],
+    "primarySourcePin": {
+      "commit": "313f0c257094b1c48ebd01b0a9d8598ae73de5a9",
+      "gitBlob": "29a7d54ce12b31dc207a48c1d619ee0587f2ed17",
+      "url": "https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md",
+      "scope": "source comparison and fixed-block transfer; self-contained new analytic construction; raw source not included"
+    }
+  }
+]
