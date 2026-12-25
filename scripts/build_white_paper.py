@@ -237,7 +237,7 @@ h2 {{ font: 600 24px/1.3 'Segoe UI', Calibri, sans-serif; color:#193948; margin-
 h3 {{ font: 600 19px/1.3 'Segoe UI', Calibri, sans-serif; color:#193948; margin-top: 1.6em; }}
 h4 {{ font: 600 16px/1.3 'Segoe UI', Calibri, sans-serif; color:#193948; }}
 p, li {{ color:var(--ink); }}
-math, math * {{ font-family:"Noto Sans Math", "DejaVu Sans", sans-serif !important; }}
+math, math * {{ font-family:"Noto Sans Math", "Cambria Math", "DejaVu Sans", sans-serif !important; }}
 blockquote {{ border-left:3px solid var(--accent); margin:1.2em 0; padding:.4em 1em; color:var(--muted); background:#f2f7f8; }}
 code {{ font: 13px/1.4 Consolas, monospace; background:#eef3f4; padding:1px 4px; border-radius:3px; }}
 pre {{ background:#0f1c20; color:#e8f1f2; padding:14px 16px; border-radius:6px; overflow:auto; }}
@@ -486,6 +486,17 @@ def write_xlsx(path: Path, sheets: list[tuple[str, list[list]]]) -> None:
 
 
 
+def math_sign_counts(text: str) -> Counter:
+    """Recognize canonically equivalent Unicode signs, never discard math symbols.
+
+    Chromium can map a single not-identical glyph to U+2261 + U+0338 in the
+    PDF ToUnicode map. NFC restores U+2262; a missing overlay or a detached
+    overlay still fails the sign-count guard.
+    """
+    return Counter(c for c in unicodedata.normalize("NFC", text)
+                   if ord(c) > 127 and unicodedata.category(c) == "Sm")
+
+
 class ContentAudit(HTMLParser):
     """Collect the hyperlinks and mathematical signs that must reach the printed pages."""
     def __init__(self):
@@ -512,7 +523,7 @@ class ContentAudit(HTMLParser):
 
     def handle_data(self, text):
         if self.in_body:
-            self.signs.update(c for c in text if ord(c) > 127 and unicodedata.category(c) == "Sm")
+            self.signs.update(math_sign_counts(text))
 
 
 def normalize_table_ids(writer) -> None:
@@ -590,8 +601,9 @@ def write_pdf(path: Path, rendered_html: str, chapters, date: str) -> None:
         reader = PdfReader(printed)
         if not reader.pages:
             raise ValueError("Browser produced an empty PDF.")
-        signs = Counter(c for page in reader.pages for c in (page.extract_text() or "")
-                        if c in expected.signs)
+        signs = Counter()
+        for page in reader.pages:
+            signs.update(math_sign_counts(page.extract_text() or ""))
         if expected.signs - signs:
             raise ValueError(f"Mathematical signs lost in print: {expected.signs - signs}")
         writer = PdfWriter()

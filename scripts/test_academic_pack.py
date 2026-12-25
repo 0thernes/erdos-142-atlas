@@ -20,6 +20,23 @@ from verify_academic_pack import (
 )
 
 
+class MathGlyphTests(unittest.TestCase):
+    def test_canonical_overlay_preserves_math_identity(self):
+        from build_white_paper import math_sign_counts
+        expected=math_sign_counts("\u2262")
+        self.assertEqual(expected,math_sign_counts("\u2261\u0338"))
+        self.assertTrue(expected-math_sign_counts("\u2261"))
+        self.assertTrue(expected-math_sign_counts("\u2261 \u0338"))
+        self.assertTrue(expected-math_sign_counts("\u2260"))
+        self.assertEqual(math_sign_counts("\u2262\u2262")["\u2262"],2)
+
+    def test_html_entity_math_audit(self):
+        from build_white_paper import ContentAudit
+        audit=ContentAudit()
+        audit.feed("<html><body><math><mo>&#x2262;</mo></math></body></html>")
+        self.assertEqual(audit.signs["\u2262"],1)
+
+
 class FormalizationMetadataTests(unittest.TestCase):
     """Compare the public trust disclosure to sources independently of the paper date."""
 

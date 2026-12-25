@@ -62,6 +62,11 @@ class Contract(unittest.TestCase):
     def test_parse_direction(self):
         b=b"## Known upper bounds\n| $1$ | [a] | comment |\n## Known lower bounds\n| $0$ | [b] | comment |\n"
         a=parse_rows(b);self.assertEqual([x['direction'] for x in a],['upper','lower'])
+    def test_optional_trailing_separator_and_escaped_pipe(self):
+        b=b"## Known upper bounds\n| $1$ | [a] |\n## Known lower bounds\n| $\\|A\\|$ | [b] | comment"
+        a=parse_rows(b)
+        self.assertEqual([x['reference'] for x in a],['[a]','[b]'])
+        self.assertEqual(a[1]['value'],r'$\|A\|$')
     def test_missing_direction(self):
         with self.assertRaisesRegex(ValueError,'Unclassified'):parse_rows(b"| $1$ | x | y |")
     def test_added_row_reported(self):
