@@ -377,6 +377,7 @@ def site_nav(active: str, notes_url: str) -> str:
     for href, label in items:
         cur = ' aria-current="page"' if href == active else ""
         parts.append('<a href="%s"%s>%s</a>' % (esc(href), cur, esc(label)))
+    parts.append('<a href="https://0thernes.github.io/erdos-142-atlas/atlas-suite/">Four-atlas suite</a>')
     parts.append('<a href="%s">Repository</a>' % esc(REPO_URL))
     parts.append('<a href="%s">v%s source</a>' % (esc(release_url()), esc(atlas_version())))
     parts.append('<a href="%s/releases/latest">Latest release</a>' % esc(REPO_URL))

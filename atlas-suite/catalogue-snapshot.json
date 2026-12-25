@@ -1,0 +1,647 @@
+{
+  "schema": 1,
+  "catalogue": {
+    "repository": "teorth/optimizationproblems",
+    "commit": "0252d21c8a4dc44298e489a7945e2aa716ed4b7d",
+    "committedAt": "2026-12-25T09:11:40Z",
+    "checkedAt": "2026-12-25T09:23:15+00:00"
+  },
+  "tables": {
+    "4a": {
+      "blob": "0d67261358b94dbc336e0187689fab7ad6c20c8e",
+      "sha256": "408d89609b793d3c78d431e2bf91027c32e069ba734d419965832719bf2e6d16",
+      "url": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/4a.md",
+      "rows": [
+        {
+          "value": "$3$",
+          "reference": "Trivial",
+          "lineSha256": "3304fe27fa9e8b5a6215914c22b1c6160ca07e86241b0415a05d03d2ff9a328a"
+        },
+        {
+          "value": "$2.756$",
+          "reference": "[EG2016]",
+          "lineSha256": "44a328cfa15b110d5e9ae5e63e385e3666f15330075e32a89afe179ec784456c"
+        },
+        {
+          "value": "$2$",
+          "reference": "Trivial",
+          "lineSha256": "7dabd21e59d5de3839c8a9ae247afa2e81bf59e5478188eec26be0ace1715cf6"
+        },
+        {
+          "value": "$2.1146$",
+          "reference": "[P1970]",
+          "lineSha256": "79ff1b89e3472fdd9a116fba1d11ee7c98ac811b4b527113f9e6f9738b5a8cac"
+        },
+        {
+          "value": "$2.2101$",
+          "reference": "[CF1994]",
+          "lineSha256": "ca2ed704b77b4a39a63f86d8053c9891ee605c38863f94bc2fb81746b961e207"
+        },
+        {
+          "value": "$2.2173$",
+          "reference": "[E2004]",
+          "lineSha256": "906997686e05ffe5722efd71330bda95f04aef7205021ffb3a601460f91f4d9e"
+        },
+        {
+          "value": "$2.2180$",
+          "reference": "[T2023]",
+          "lineSha256": "725ea2bfbae3b972f97bbff710552f4e4233be2aee35e9f2c05726fe31347642"
+        },
+        {
+          "value": "$2.2202$",
+          "reference": "[RBNBKDREWFKF2023]",
+          "lineSha256": "8ed1217ecf5f21de3f825e54ed67a073587f929468b331de4985ef15508ed0cd"
+        },
+        {
+          "value": "$2.2203$",
+          "reference": "[ZWLPLZJZZZ2025]",
+          "lineSha256": "e0c367b190dc9824aee92011f965f81563180bba2739bb61c4aa649b56568a2f"
+        },
+        {
+          "value": "$2.2292$",
+          "reference": "[L2026]",
+          "lineSha256": "f6d12d4d9227634103ca7e3f4be7c9b1fca218716b6b336e4c8667adae4f2c71"
+        },
+        {
+          "value": "$2.2296$*",
+          "reference": "[LaV2026]",
+          "lineSha256": "c21ed974e04ab58df5c627557d6fe62dcb56d47e45395ce2befe832e0f489218"
+        },
+        {
+          "value": "$2.2296496$*",
+          "reference": "[Lin2026]",
+          "lineSha256": "762b4f47a7368b350ae14dbf84ec83b70bbd31bc93f66e37792ef87aeaf3f0c2"
+        },
+        {
+          "value": "$2.229671139787$",
+          "reference": "[Qian2026]",
+          "lineSha256": "d7ad1b71ace058cd7674ba8f612fe58023985eee10ff9c16c6097e837f4dea00"
+        },
+        {
+          "value": "$2.22967576593$*",
+          "reference": "[WU2026]",
+          "lineSha256": "5db20b890e56794639ebde28a5d9104a597bab88073930b35d3c7dd71b87dccf"
+        },
+        {
+          "value": "$2.22967738323$*",
+          "reference": "[WU2026-v2]",
+          "lineSha256": "96cf3df3928be08b4499230afbcc454be6e0175cfb38ebd1e0638756e9112239"
+        },
+        {
+          "value": "$2.229710563$*",
+          "reference": "[Gu2026]",
+          "lineSha256": "94a666ef5886a600232ba92dbc9692b16acfc92c9cb93431e87cfb4aef1a4adb"
+        },
+        {
+          "value": "$2.2297163382$*",
+          "reference": "[Don2026-4a]",
+          "lineSha256": "78b3737ddb9cba00a29688e7f6f05dfb3622ba0951cceb40dcf2db965cb23b27"
+        },
+        {
+          "value": "$2.2297163408$* ($1393572713/625000000$)",
+          "reference": "[Tir2026-4a]",
+          "lineSha256": "f7e7ca1a1c25af17570c5bf7cdc32e7c3e7df48b0727e733362c73516db1969b"
+        },
+        {
+          "value": "$>2.23043147368$\\*",
+          "reference": "[NW2026-4a]",
+          "lineSha256": "fde1127c95c6511c1fa4f732ba400192a713bd803ec979ff425175f878dee979"
+        },
+        {
+          "value": "$2.2304314751$*",
+          "reference": "[Don2026-4a-v2]",
+          "lineSha256": "e239341a69bb8f382fe45a3aecad65813898043a807b27a57c6899cc83c1d908"
+        },
+        {
+          "value": "$> 89217293/40000000 = 2.2304323250$*",
+          "reference": "[Tir2026-4a-v2]",
+          "lineSha256": "8f21859c27103c2a911148be26d88c74ea7e3d36f5c3f30f5a683934b0958d09"
+        },
+        {
+          "value": "$>2.230432363468$* (exact $2230432363468/10^{12}$)",
+          "reference": "[Don2026-4a-var]",
+          "lineSha256": "807368a10d514f4a1e161e9c6f241f4177654a6dfcd90a6209a12ffb57b08998"
+        }
+      ]
+    },
+    "4b": {
+      "blob": "47bf186099408c1f6109cc640b7f5346e8586060",
+      "sha256": "10d1fbb7ce948467ebd9eb1e4b6fb1509b31d0fdf8cc9678dec8def532fb9ce7",
+      "url": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/4b.md",
+      "rows": [
+        {
+          "value": "$1$",
+          "reference": "Trivial",
+          "lineSha256": "b063d17021ff3fe0924a7369fa5d774bdc271919c6b7f5dcfc7ee2aef37d36c5"
+        },
+        {
+          "value": "$1 - c$ for an absolute constant $c > 0$",
+          "reference": "[OAI2026]",
+          "lineSha256": "83ce4d1735c1222120600fc994bb4d75d9da110cf0eab9c59f60f7f8eb788fbf"
+        },
+        {
+          "value": "$0.99998722\\ldots$\\*",
+          "reference": "[Nas2026c](#Nas2026c)",
+          "lineSha256": "61afd74dbf06bcb1d0ae4afe1a579a30fe53d560368d9d35a827539826d681d0"
+        },
+        {
+          "value": "$\\tfrac12$",
+          "reference": "Trivial / folklore (see [BG2008])",
+          "lineSha256": "26e181d7ab67a888d19dbfe182dbcb56f9635ddb0f4d641effc8b5c2f3020002"
+        },
+        {
+          "value": "$\\frac12\\!\\left(1+\\frac{\\log 7}{\\log 65}\\right)\\approx 0.733077$",
+          "reference": "[Ruz1984]",
+          "lineSha256": "c56a82c9efbbbd250e633cf84e80f0705fc93e80d6cdf8dfeba305af87ebacfc"
+        },
+        {
+          "value": "$\\frac12\\!\\left(1+\\frac{\\log 12}{\\log 205}\\right)\\approx 0.733412$",
+          "reference": "[BG2008]",
+          "lineSha256": "5c0af62862dfdf8472e0301546c1a8101a3b98ac522dc6686568c6ae6956e6e8"
+        },
+        {
+          "value": "$\\approx 0.752796$",
+          "reference": "[Kra2026]",
+          "lineSha256": "2c5af40dfe61cb8199d2e902cea834987e165f42e910e0349651516f1d808b2b"
+        },
+        {
+          "value": "$\\approx 0.753742$",
+          "reference": "[Jon2026a]",
+          "lineSha256": "395c895bb238201529c813a98e3dcf9fecba0a9a56948f4127c32b935d9fc470"
+        },
+        {
+          "value": "$0.75806746$ (exact $37903373/50000000$)",
+          "reference": "[Nas2026a]",
+          "lineSha256": "2cb166fea563819bcf9853d06cc55718e3ddbb73f4bd50871ccf5fb04ea03c54"
+        },
+        {
+          "value": "$0.75806770413$ (exact $75806770413/10^{11}$)",
+          "reference": "[Jon2026b]",
+          "lineSha256": "77408a91c68912c169073fc16ca8d1c457c24519486e6fc3e858610a213ca3b7"
+        },
+        {
+          "value": "$0.7580758$ (exact $473797394875551/625000000000000$)",
+          "reference": "[Nas2026b]",
+          "lineSha256": "4b57ce8406c32dc1f3e91d7168b87e4d472087e4d038c24b1e4c21e7d7b84727"
+        },
+        {
+          "value": "$0.7580758319355759$* (exact $7580758319355759/10^{16}$)",
+          "reference": "[Nutz2026]",
+          "lineSha256": "28cc0fc0bf60554b50b74d8a7291eb45df944f07ab5eef1347591baee5c60771"
+        },
+        {
+          "value": "$0.75807646554$\\* (exact $37903823277/50000000000$)",
+          "reference": "[Chen2026]",
+          "lineSha256": "99a34ab3e2dcc5ca4d149d09f625ca436f76bf448d22a90d0cbb4c77efa28a7e"
+        },
+        {
+          "value": "$0.7580764655425$\\* (exact $303230586217/400000000000$)",
+          "reference": "[Tir2026-4b]",
+          "lineSha256": "e7ccef75503a51c05d59fc14a63e888ed8923eea64f1a8edcd7eb4680b4b4e58"
+        },
+        {
+          "value": "$0.758076465542968$\\*",
+          "reference": "[NW2026-4b]",
+          "lineSha256": "8c2d2d2e874bcf0d9fa0b997948fade4c88b660bec21453ac964db6a4afdaf97"
+        },
+        {
+          "value": "$0.7580764741243$\\* (exact $7580764741243/10^{13}$)",
+          "reference": "[Don2026-4b]",
+          "lineSha256": "ffa3ba29d6b4fd24130d9fa5c2201e211cbe4c2221bdaafdfcacade20b2f0715"
+        },
+        {
+          "value": "$\\ge 0.758076588229$*",
+          "reference": "[Tir2026-4b-v2]",
+          "lineSha256": "d6b2d1b6ffe0cac65bec84bb5c93e8714ae2360feea48190d0fdfb7ccf9a6866"
+        },
+        {
+          "value": "$\\ge 0.758076596813$* (exact $758076596813/10^{12}$)",
+          "reference": "[Don2026-4b-allN]",
+          "lineSha256": "9b1b21875a76e32f821fc541546dc64fb515142fcfa54286401a9499b4a79aa0"
+        }
+      ]
+    },
+    "4c": {
+      "blob": "b4e192ea7e37f898b02c1a492a5393810d01c7b4",
+      "sha256": "3f3d9b0ca35139be97e757067f20c2d2efeef9d6493dbab8cfe0c7265063f93f",
+      "url": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/4c.md",
+      "rows": [
+        {
+          "value": "$2\\sqrt{2} \\approx 2.828427$",
+          "reference": "[Beh1946]",
+          "lineSha256": "0434c128db5e84b418a54b6d9d5da1415973accfc59677455a68050f1ca89f8e"
+        },
+        {
+          "value": "$2\\sqrt{\\log\\_2(24/7)} \\approx 2.666539$",
+          "reference": "[EHPS2024]",
+          "lineSha256": "bef7b4043c8b8b4e62ff4deeb97853de4a84f0cd962c43e815ae511e528214e4"
+        },
+        {
+          "value": "$2\\sqrt{\\log\\_2(250/73)} \\approx 2.665303$",
+          "reference": "[555tery2026]",
+          "lineSha256": "b851667a524a8e8347bfe1f30366489b9fa5bdf5f9c371cba3ceb165c1d88326"
+        },
+        {
+          "value": "$2.60685$",
+          "reference": "[ER2026]",
+          "lineSha256": "60cc704491f887e9b2801207577621e6d0c9e6a52210c48011d17a405f00f146"
+        },
+        {
+          "value": "$2\\sqrt{\\log\\_2((12+2\\sqrt{6})/5)} \\approx 2.650989$*",
+          "reference": "[VH2026]",
+          "lineSha256": "2737b194368b45315dcbc98b26237707fced2ba20542e46ad349b67bc0b3973d"
+        },
+        {
+          "value": "$2.5857265253$*",
+          "reference": "[LaV2026]",
+          "lineSha256": "4420d0c05552c6b2693b16472b264762420cb4ec9f0d7fc3237f2bc9677ee50a"
+        },
+        {
+          "value": "$2.5856858564$*",
+          "reference": "[Kaw2026]",
+          "lineSha256": "30b660ee2d7698c57cb8e08cdc35d73b9d0e6b4cb60170eecde742c6043074dd"
+        },
+        {
+          "value": "$2.5856851036$*",
+          "reference": "[SB2026]",
+          "lineSha256": "3a7b1def2d199e0b6627868d1f6abc89d0043b45179b35a4689d67038776685a"
+        },
+        {
+          "value": "$2.505333822$*",
+          "reference": "[Gu2026]",
+          "lineSha256": "260bdbcfa91bd480b1a811071c7283cd0160e770e7462700baa770a3b007f0e8"
+        },
+        {
+          "value": "$\\sqrt{8\\log\\_2(250000/140143)} \\approx 2.584614$*",
+          "reference": "[Cir2026]",
+          "lineSha256": "4327bb24426e747b895ebc0fc449682d9cd761cafae8e6d9fbc362b56e6d4c51"
+        },
+        {
+          "value": "$2.505332615$*",
+          "reference": "[Don2026-4c]",
+          "lineSha256": "f51aa0cde9681fd6354590a8757a16e83324e657c0af882773d9eb89b7747e3d"
+        },
+        {
+          "value": "$2.505332492$*",
+          "reference": "[Kaw2026b]",
+          "lineSha256": "8a78e1dc1ac4cce8a1900e34a644ad29ede4086934ab7eac99a722c375cbf949"
+        },
+        {
+          "value": "$2.505332346$*",
+          "reference": "[Don2026-4c2]",
+          "lineSha256": "32d3e9517c4175ac3b01c94fd55d75ae87904dee4b1a14f36aa63cc3d2801d23"
+        },
+        {
+          "value": "$2.505332199$*",
+          "reference": "[Don2026-4c3]",
+          "lineSha256": "cb23b4df378a3a3a2e83e6038dcf6e7f2aaa941a05970c690ebedca4287c1d1a"
+        },
+        {
+          "value": "$2.5053321955$*",
+          "reference": "[Tir2026-4c]",
+          "lineSha256": "881bb4b1b363a6a28d592adbd1917d77b1d48d1293848f9c2a135eadcca5f74a"
+        },
+        {
+          "value": "$<2.50533219533908$\\*",
+          "reference": "[NW2026-4cR3]",
+          "lineSha256": "624960d5fdc1be3529496fa93b9236fd97aa611772df2091a22aa6f001fc6118"
+        },
+        {
+          "value": "$2.505331884734$*",
+          "reference": "[Don2026-4c4]",
+          "lineSha256": "80f61c1f4e3b0588c23a3f726f39da40f1a386b3c20e3a74e1b6decf2d476283"
+        },
+        {
+          "value": "$2.5053376$* ($2.505332611$* v4.35)",
+          "reference": "[Don2026-4c-lean]",
+          "lineSha256": "42584500bc789e2ad0de5546e4fd2142447033d36cd2534421a49cb1699b95b8"
+        },
+        {
+          "value": "$0$",
+          "reference": "Trivial",
+          "lineSha256": "6329fab319fdc705df52e7d257dafaf8a2ac28b744fc72aae00a4e924bfce643"
+        }
+      ]
+    },
+    "9a": {
+      "blob": "a50b1e46201f172ed014fa0e890d0a835721252b",
+      "sha256": "c72535419f4425f1609cc3b0f70fd1a4fa117596211b45a991962cf5a9d2799d",
+      "url": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/9a.md",
+      "rows": [
+        {
+          "value": "$7/2 = 3.5$",
+          "reference": "[S1956]",
+          "lineSha256": "ba934f3d56b1fc3f752a06a1ae8701b598c219046278fba97622b54b53130f41"
+        },
+        {
+          "value": "$\\vartheta({\\mathcal C}\\_{7}) \\approx 3.3177$",
+          "reference": "[L1979]",
+          "lineSha256": "7c763e41d30d6b074c4d132cbede54f3ed2b3a5f3556e22883f2d2030640b1b1"
+        },
+        {
+          "value": "$343^{1/5} \\approx 3.2141$",
+          "reference": "[BMRRST1971]",
+          "lineSha256": "0dbc1579d6d0b35681a4e790d2f2dcefb8463c1e3f522b19e6fe6577326e26b7"
+        },
+        {
+          "value": "$108^{1/4} \\approx 3.2237$",
+          "reference": "[VZ2002]",
+          "lineSha256": "23f4cdf35c17f3bd77d35fa3bcdd2d1e7d19e7ce4af27b2466d23b7d4e6d6281"
+        },
+        {
+          "value": "$350^{1/5} \\approx 3.2271$",
+          "reference": "[MO2017]",
+          "lineSha256": "652c7e1de981062d7bea2fa6440127df0407f6e28f843f5f02eceb9239cf8dad"
+        },
+        {
+          "value": "$367^{1/5} \\approx 3.2579$",
+          "reference": "[PS2018]",
+          "lineSha256": "0d2ec8f297e5ebb6f337ab8547b09917d70968fee7f47a981d9372b01f33b218"
+        },
+        {
+          "value": "$134753^{1/10} \\approx 3.258021$",
+          "reference": "[IRCR2026]",
+          "lineSha256": "bf8cc0e348c4606cee8911f74aa4354cdd581bb59e67d272e053821074474921"
+        },
+        {
+          "value": "$3.258789153908\\ldots$",
+          "reference": "[Gao2026]",
+          "lineSha256": "336a6b5d5b67c115bf008ee2ac4d0bc606e513aee3b927c56a8d548dd6ccc866"
+        },
+        {
+          "value": "$3.258805369885\\ldots$",
+          "reference": "[BPZ2026]",
+          "lineSha256": "28bc50f11de763481521d03bd8af2b66c7d5d361a8c26bab6b87d601777124b1"
+        },
+        {
+          "value": "$3.25883262\\ldots$",
+          "reference": "[Tan2026]",
+          "lineSha256": "b63c4b4b946eeefea10d8e68af4caec774a4b3cffee9477a9be2aa0a3580f971"
+        },
+        {
+          "value": "$3.258838705444608\\ldots$*",
+          "reference": "[LT2026]",
+          "lineSha256": "d4447843750a0d72b3099b264b5786aa67f5eca716f09e787487480ef58a49f5"
+        },
+        {
+          "value": "$>3.25883916095583330$\\*",
+          "reference": "[R2026c]",
+          "lineSha256": "7275892a131b077c70e6ca14495be4844437f0b45313ca5c346d038e95c20718"
+        },
+        {
+          "value": "$3.2588405876641976\\ldots$*",
+          "reference": "[Ina2026]",
+          "lineSha256": "e88b0b4730822671f06a34cfece18a1442f4f8d0ea2b4da13f40255ba63c62ab"
+        },
+        {
+          "value": "$>3.258840600867091819$\\*",
+          "reference": "[C7Edit2026]",
+          "lineSha256": "89cefc72d6d5b6905fea718876c110d6d218eaeba81307498378ae842058fda4"
+        },
+        {
+          "value": "$>3.258840740007218172580904627979$\\*",
+          "reference": "[LVfa2026]",
+          "lineSha256": "ea48659293864694c3b249dcd8f3e2796305c6bbd6668a36afb6f5b46e38adb2"
+        },
+        {
+          "value": "$>3.258840743626256307481363428131$\\*",
+          "reference": "[SparksC72026]",
+          "lineSha256": "f5e049cb2744769470ab0c55fc3bbc79444e63256f3295559cb7f75c2f42facb"
+        },
+        {
+          "value": "$>3.258840745092082977342885526311$\\*",
+          "reference": "[LaV2026]",
+          "lineSha256": "6d48788c55e790bedf502da69e4846dda2967e46c76d34bda36a3f9e3289573e"
+        },
+        {
+          "value": "$>3.258840745097657012703689199287$\\*",
+          "reference": "[Feng2026e]",
+          "lineSha256": "61f5151aade296205a2f5066f5ce7e09c5d67abf3294a7ba8ee670ab45943a97"
+        },
+        {
+          "value": "$>3.258840746644975107662540776574$\\*",
+          "reference": "[SparksC7X0022026]",
+          "lineSha256": "a124fa31adc447e59ae935a8be8d1c1b2aab060d714345befd1ef148d142da89"
+        },
+        {
+          "value": "$>3.258840747759329015143042308943$\\*",
+          "reference": "[KawaneC72026]",
+          "lineSha256": "abdc4a37be7831eca3dc479154ebb9abd9e2f68ee5f3ecad5cac45c414f330a1"
+        },
+        {
+          "value": "$>3.258840747759352572653472940016$\\*",
+          "reference": "[NW2026-9a]",
+          "lineSha256": "f8743a1f68367d3e77562023a595db6205695b03bd722ebf310eb79b68d2ff77"
+        },
+        {
+          "value": "$>3.258840752010055967251430604414$\\*",
+          "reference": "[Liu2026-9a]",
+          "lineSha256": "f939ec2ef6fd703d6128aec1a66cdff016fe5a91d7aadaa0a22c762167cdea3c"
+        },
+        {
+          "value": "$>3.2588407947990178053791872645941782299736$",
+          "reference": "[Du2026-9a]",
+          "lineSha256": "68573a1a2eb529f018c592fe725ad999e8ef2f07928a8d64bbd5dede83aeacb1"
+        },
+        {
+          "value": "$>3.258840828519472217045278549235$\\*",
+          "reference": "[AH2026C7a]",
+          "lineSha256": "d618cdfaeede20c860378fc4f7999be84af9ffac937bea7a8528ef31604db339"
+        },
+        {
+          "value": "$>3.258840854198368095938177042064$\\*",
+          "reference": "[AH2026C7b]",
+          "lineSha256": "ae5a8a3ccaa28162c5cad47e2ce5d190ea10da118d5e75115f8e3385bbfe9f57"
+        },
+        {
+          "value": "$>3.258849407268554$\\*",
+          "reference": "[NW2026-9aH]",
+          "lineSha256": "47c762723e525b7d01bedb6144d453849424e45c04139859f67a33668681a4b2"
+        },
+        {
+          "value": "$>3.258849407268566138$\\*",
+          "reference": "[Tir2026-9a]",
+          "lineSha256": "f04296f1f12002ef64276489b04337bcf38fccfea19a393c269176151a15b872"
+        },
+        {
+          "value": "$> 8147123520287559/2500000000000000 = 3.2588494081150236$*",
+          "reference": "[Tir2026-9a-v2]",
+          "lineSha256": "7d98c5ffbfdf2fef15d4f32ef48f9d9f47f32c2fc403fd6eed1c682b6e2c0143"
+        },
+        {
+          "value": "$> 3.2588521256608499$*",
+          "reference": "[RP2026-9a]",
+          "lineSha256": "9607f207e4acd91658914730233d3ae888401a9e057944349379ed0cb96ce126"
+        },
+        {
+          "value": "$>3.25885212577686563$*",
+          "reference": "[RP2026-9a-v2]",
+          "lineSha256": "4944688b56edc863ce6bd8594a33e42a8ce69bf743ce6c565b37391d392489d5"
+        },
+        {
+          "value": "$> 3.25885212667413311$",
+          "reference": "[Kamieth2026-9a]",
+          "lineSha256": "6ee93f94f0b2f6dd1bf2ace48c26a59e2beb315919f881986198ccaf7e2ee262"
+        },
+        {
+          "value": "$> 3.25885212735487616$*",
+          "reference": "[PS2026-9a-split]",
+          "lineSha256": "e1c71ca804f375deee42801ae0e5675229c2be21d013f3f0f44a6275d4afc766"
+        },
+        {
+          "value": "$> 3.258852163679515$*",
+          "reference": "[Champagne2026-9a-v8]",
+          "lineSha256": "7229abebc139d335741ecdb2029ac38e9a2dae77a2cfd505e27caa9f6644fec2"
+        },
+        {
+          "value": "$> 3.25885216367969595$*",
+          "reference": "[PS2026-9a-rate]",
+          "lineSha256": "4fa26968df25497c35a9f6eef3ebde4ade978d70aa9677c4950fe4209f157654"
+        },
+        {
+          "value": "$> 3.25885254044938$*",
+          "reference": "[Champagne2026-9a-v14]",
+          "lineSha256": "db78adcbc431e241afe0cabf42edb943bfc53e7ee2aa91a4b8c70b17eed2c300"
+        },
+        {
+          "value": "$> 3.258852540557$*",
+          "reference": "[PS2026-9a-refit]",
+          "lineSha256": "81956d89ac64ef7d7a1295ce9c20f5e6cf90cdefbb55e51de6b649c741f9594e"
+        },
+        {
+          "value": "$> 3.25885254315$*",
+          "reference": "[PS2026-9a-ternary]",
+          "lineSha256": "a03121925530285992c0f01d10d71522653404b6ac3b2466bf5163610f35daca"
+        },
+        {
+          "value": "$> 3.258852544142089$\\*",
+          "reference": "[PS2026-9a-ten]",
+          "lineSha256": "231824cdcd5178904c38750fe249111d812d9451ce483b8821a5712a47ea7f5e"
+        },
+        {
+          "value": "$> 3.25885254561465$\\*",
+          "reference": "[PS2026-9a-trees]",
+          "lineSha256": "a0efeb1983833f8ead3fa9946a7cad668a0a42b9aa89c91f7eb2ff620ff07b30"
+        },
+        {
+          "value": "$> 3.258852557788651$",
+          "reference": "[Kamieth2026-9a-v2]",
+          "lineSha256": "719024f3652ba7241162586309ad53752b84d0ac8f64a6835380dc7bb1ad2f96"
+        },
+        {
+          "value": "$> 3.25885255932$\\*",
+          "reference": "[PS2026-9a-combined]",
+          "lineSha256": "45d61a565c96c3361c7df6aa2e6a1a968c99675c2e2987a8aebbb4426e6b1494"
+        },
+        {
+          "value": "$> 3.2588529877296$\\*",
+          "reference": "[Champagne2026-9a-recursive]",
+          "lineSha256": "cbb33764e2912f0931f16093e85a390eeb9c8d8e4e79453675116fdafbf796d3"
+        },
+        {
+          "value": "$> 3.25885300548532$\\*",
+          "reference": "[Champagne2026-9a-conditional]",
+          "lineSha256": "9887d1acdf3a8a71759d6df60962a4731c3bda7c37628389bb3f3a7af3559130"
+        },
+        {
+          "value": "$> 3.25885306028001$\\*",
+          "reference": "[Champagne2026-9a-right]",
+          "lineSha256": "81d2120000adcd70c5046536d9de710fd5fa7c61db4c756553a2152e77f21b58"
+        },
+        {
+          "value": "$> 3.25885306574$\\*",
+          "reference": "[PS2026-9a-right]",
+          "lineSha256": "0ed28af8a84586df231e57686c0931b0cc5f9d0f01443efd2f376d68c6771724"
+        },
+        {
+          "value": "$> 3.2588531940278$\\*",
+          "reference": "[PS2026-9a-dual]",
+          "lineSha256": "7c87967825249d4a45e618f3b0e528969904496135646ac14201f1614f51166d"
+        },
+        {
+          "value": "$> 3.25885319782917$\\*",
+          "reference": "[PS2026-9a-dual-joint]",
+          "lineSha256": "bf022efd502e01ac17f3b1979c2b3334769dc3c94544a7cbeaf7aa89fc96a4d6"
+        },
+        {
+          "value": "$> 3.25885679$\\*",
+          "reference": "[Champagne2026-9a-terminal]",
+          "lineSha256": "b26823a60b1b2452efc711fbe6cab5a3a5164cabb6b71b649e058483ff727303"
+        },
+        {
+          "value": "$> 3.25885680$\\*",
+          "reference": "[Champagne2026-9a-closure]",
+          "lineSha256": "3763620a72171025adf5e4475b2ca490d4786a2b62f3cb0318e32536bd5a884f"
+        },
+        {
+          "value": "$> 3.25885684$\\*",
+          "reference": "[Champagne2026-9a-iterated]",
+          "lineSha256": "d6024af51eb169b90039e7bdc1f0b0d2da510728c2aeecce90a81fc4f6bb049a"
+        },
+        {
+          "value": "$> 3.25885710244$\\*",
+          "reference": "[PS2026-9a-iter52]",
+          "lineSha256": "88e5ced80f8b0caf017ccbd98ae62ebf23ac516e575016fc9dffdd19f4895af0"
+        },
+        {
+          "value": "$> 3.25885710741$\\*",
+          "reference": "[PS2026-9a-iter51]",
+          "lineSha256": "7bc99a52ba79e10326df068a539efa813ce101316c3109f49535ec78cf66baee"
+        },
+        {
+          "value": "$> 3.25885749276528$\\*",
+          "reference": "[PS2026-9a-two-tree]",
+          "lineSha256": "fd2147909df3f12ed2b4a068c2bde0354c6ad780a75780059339dc489b810d8f"
+        },
+        {
+          "value": "$> 3.25885758539609$\\*",
+          "reference": "[PS2026-9a-retuned-180]",
+          "lineSha256": "32920b9f00f5d7b36903fccdea51d2ace0705ed48d5a1b43ba8b9145f2c9ce6c"
+        },
+        {
+          "value": "$> 3.2588576710968$\\*",
+          "reference": "[Champagne2026-9a-sixty]",
+          "lineSha256": "686a858202f3183c2a8fde296d7f8ecaa2a89d3a7169a59221e0a144370ef163"
+        }
+      ]
+    }
+  },
+  "pullRequests": {
+    "1458": {
+      "number": 1458,
+      "state": "open",
+      "mergedAt": null,
+      "head": "1257849b671b11d2ccb2463267075829e02628a4",
+      "mergeCommit": null,
+      "mergeableState": "dirty",
+      "url": "https://github.com/teorth/optimizationproblems/pull/1458"
+    },
+    "1466": {
+      "number": 1466,
+      "state": "merged",
+      "mergedAt": "2026-12-25T09:00:56Z",
+      "head": "ff20d4fc9b2c4c66b3a5a00ee69b290f8e3617e1",
+      "mergeCommit": "0ea3a3763201016502e6217b3973263372c1cb70",
+      "mergeableState": null,
+      "url": "https://github.com/teorth/optimizationproblems/pull/1466"
+    },
+    "1469": {
+      "number": 1469,
+      "state": "merged",
+      "mergedAt": "2026-12-25T09:00:56Z",
+      "head": "4da8827972c35776b83833525ea5235a1fed8084",
+      "mergeCommit": "1db29a96fc8c26af4f5554666ff82fa5e0d5e102",
+      "mergeableState": null,
+      "url": "https://github.com/teorth/optimizationproblems/pull/1469"
+    },
+    "1461": {
+      "number": 1461,
+      "state": "merged",
+      "mergedAt": "2026-12-25T08:57:04Z",
+      "head": "d7a43c5922656c5233e23c1154aa2d188c270663",
+      "mergeCommit": "a052a946528684852145ef3d1374ae6168b93a60",
+      "mergeableState": null,
+      "url": "https://github.com/teorth/optimizationproblems/pull/1461"
+    }
+  }
+}

@@ -570,3 +570,7 @@ The `just tables`, `just lab` and `just verify` recipes regenerate the registers
 - Other third-party material (vendored Build Standard, README snapshots, third-party manuscripts) keeps its own terms; see `NOTICE`.
 - Prior work by Codex, Opus, GLM, and the named model teams is kept in place with its provenance. The canonical atlas cites it; it does not overwrite it.
 - AI disclosure: model names, versions, dates, and roles are recorded in `AGENTS.md`, `seats/`, and `SOURCES.md`.
+
+## Four-atlas current evidence
+
+See the [maintained Mathematical Machinery Atlas](atlas-suite/README.md), synchronized from the [four-atlas public evidence hub](https://0thernes.github.io/erdos-142-atlas/atlas-suite/). Historical editions are retained; current numerical status and proof scope are distinguished.

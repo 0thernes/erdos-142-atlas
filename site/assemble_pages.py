@@ -92,6 +92,12 @@ def assemble(root: Path, destination: Path, pages: dict) -> None:
         for asset in assets:
             copy2(asset, destination / folder / asset.name)
     copytree(root / "white-paper", destination / "white-paper")
+    suite = root / "atlas-suite"
+    if suite.is_dir():
+        target = destination / "atlas-suite"
+        target.mkdir()
+        for name in ("index.html", "machinery.html", "obstruction.html", "isr.html", "triple.html", "ledger.json"):
+            copy2(suite / name, target / name)
     (destination / ".nojekyll").touch()
     documents, references, sources = check_links(destination, root.resolve())
     print(f"Checked {documents} HTML documents, {references} local references and "

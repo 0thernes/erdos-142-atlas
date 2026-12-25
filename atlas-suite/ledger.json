@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "catalogue": {
+    "repository": "teorth/optimizationproblems",
+    "commit": "0252d21c8a4dc44298e489a7945e2aa716ed4b7d",
+    "committedAt": "2026-12-25T09:11:40Z",
+    "checkedAt": "2026-12-25T09:23:15+00:00"
+  },
+  "claims": [
+    {
+      "id": "4a",
+      "direction": "lower",
+      "value": "2.230432363468",
+      "catalogueLabel": "[Don2026-4a-var]",
+      "marker": "starred",
+      "placement": "merged numerical catalogue leader",
+      "row": {
+        "value": "$>2.230432363468$* (exact $2230432363468/10^{12}$)",
+        "reference": "[Don2026-4a-var]",
+        "lineSha256": "807368a10d514f4a1e161e9c6f241f4177654a6dfcd90a6209a12ffb57b08998"
+      },
+      "unstarred": {
+        "value": "2.229671139787",
+        "label": "[Qian2026]",
+        "row": {
+          "value": "$2.229671139787$",
+          "reference": "[Qian2026]",
+          "lineSha256": "d7ad1b71ace058cd7674ba8f612fe58023985eee10ff9c16c6097e837f4dea00"
+        }
+      },
+      "opposite": "Upper bound 2.756 (Ellenberg–Gijswijt, [EG2016]); PR #1458 is open.",
+      "proofScope": "Source-based finite variance checks, conditional on construction/assembly input. Starred, not a complete unconditional Lean record.",
+      "source": "https://github.com/0thernes/erdos142-capset-4a-lu-v2-record/tree/81f1d6ff8859991267b06cc859e937f56168b6d2",
+      "table": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/4a.md"
+    },
+    {
+      "id": "4b",
+      "direction": "lower",
+      "value": "0.758076596813",
+      "catalogueLabel": "[Don2026-4b-allN]",
+      "marker": "starred",
+      "placement": "merged numerical catalogue leader",
+      "row": {
+        "value": "$\\ge 0.758076596813$* (exact $758076596813/10^{12}$)",
+        "reference": "[Don2026-4b-allN]",
+        "lineSha256": "9b1b21875a76e32f821fc541546dc64fb515142fcfa54286401a9499b4a79aa0"
+      },
+      "unstarred": {
+        "value": "0.7580758",
+        "label": "[Nas2026b]",
+        "row": {
+          "value": "$0.7580758$ (exact $473797394875551/625000000000000$)",
+          "reference": "[Nas2026b]",
+          "lineSha256": "4b57ce8406c32dc1f3e91d7168b87e4d472087e4d038c24b1e4c21e7d7b84727"
+        },
+        "exact": "473797394875551/625000000000000"
+      },
+      "opposite": "Upper: unstarred 1−c (c>0); [Nas2026c] starred ≈0.99998722.",
+      "proofScope": "Computational all-N candidate with written transfer. Finite Lean evidence is narrower and uses a distinct exact input variant.",
+      "source": "https://github.com/0thernes/erdos142-sarkozy-4b-record/tree/9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8",
+      "table": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/4b.md"
+    },
+    {
+      "id": "4c",
+      "direction": "upper",
+      "value": "2.505331884734",
+      "catalogueLabel": "[Don2026-4c4]",
+      "marker": "starred",
+      "placement": "merged numerical catalogue leader",
+      "row": {
+        "value": "$2.505331884734$*",
+        "reference": "[Don2026-4c4]",
+        "lineSha256": "80f61c1f4e3b0588c23a3f726f39da40f1a386b3c20e3a74e1b6decf2d476283"
+      },
+      "unstarred": {
+        "value": "2.60685",
+        "label": "[ER2026]",
+        "row": {
+          "value": "$2.60685$",
+          "reference": "[ER2026]",
+          "lineSha256": "60cc704491f887e9b2801207577621e6d0c9e6a52210c48011d17a405f00f146"
+        }
+      },
+      "opposite": "Lower bound 0 (trivial).",
+      "proofScope": "Two-regime geometric/transfer study; starred. Separate end-to-end Mathlib coefficient ≈2.505332611 is weaker.",
+      "source": "https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/58dd2b9377593b55748e7bdcc248cf06c2cb1342/studies/two-regime",
+      "table": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/4c.md"
+    }
+  ],
+  "roles": {
+    "machinery": {
+      "title": "Mathematical Machinery Atlas",
+      "repo": "erdos-142-atlas",
+      "mission": "Theorem interfaces, source identities, reusable proof methods, and computational certificates.",
+      "items": [
+        "A numerical certificate is bound to exact inputs, theorem statement, toolchain and scope.",
+        "4a variance candidate: finite certificate plus Lu/Tiruviluamala construction and assembly dependencies; no complete asymptotic Lean proof in the submitted packet.",
+        "4b all-N computational candidate: exact finite checks and written CRT/stopping/return-code transfer; the older finite Lean input differs from the refined exponent and mass model.",
+        "4c row-memory end-to-end Mathlib result is a separate weaker coefficient from the stronger starred two-regime candidate."
+      ],
+      "links": [
+        [
+          "4a pinned certificate",
+          "https://github.com/0thernes/erdos142-capset-4a-lu-v2-record/tree/81f1d6ff8859991267b06cc859e937f56168b6d2"
+        ],
+        [
+          "4b pinned computational packet",
+          "https://github.com/0thernes/erdos142-sarkozy-4b-record/tree/9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8"
+        ],
+        [
+          "4c row-memory proof",
+          "https://github.com/0thernes/erdos142-row-memory-behrend-2505332611/tree/a3687fd4597b627217557359760cfba3929c1304"
+        ]
+      ]
+    },
+    "obstruction": {
+      "title": "Unified Obstruction Atlas",
+      "repo": "erdos-142-frontier-dossier",
+      "mission": "Explicit premises, counterexamples, failed routes and proof obligations across 4a–4c.",
+      "items": [
+        "Do not mistake local pattern checks for global extremal results.",
+        "Finite witnesses and asymptotic transfer require their own evidence; a scope-limited obstruction does not rule out all methods.",
+        "4a: close the retained-word and asymptotic assembly interface.",
+        "4b: close refined interval-moment, square-difference, and all-N transfer interfaces.",
+        "4c: close the baseline continuous gain and continuous-to-integer transfer; exact coefficient remains unknown."
+      ],
+      "links": [
+        [
+          "Public triple-crown corrections",
+          "https://github.com/0thernes/erdos-142-frontier-dossier/blob/12676fdaa02196ed9e50866c80d2e02defadaffa/docs/TRIPLE_CROWN_VERIFICATION_2026-12-24.md"
+        ],
+        [
+          "Two-regime study",
+          "https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/58dd2b9377593b55748e7bdcc248cf06c2cb1342/studies/two-regime"
+        ]
+      ]
+    },
+    "isr": {
+      "title": "ISR Battlespace Atlas",
+      "repo": "erdos142-battlespace-dashboard",
+      "mission": "Current comparisons and public-source monitoring, with historical editions clearly separated.",
+      "items": [
+        "Tao 9a is distinct from 4a–4c and higher-k Rankin coefficients.",
+        "MathWorld attributes mixed-lift odd-cycle lower bounds to Donahue; that citation does not determine the exact Shannon capacities.",
+        "External C7 progression-free coefficient is a fixed seven-term comparison, not a Tao 4c improvement.",
+        "Retain historical citations and credit; do not publish restricted candidates merely because they appear in a private working atlas."
+      ],
+      "links": [
+        [
+          "Existing observatory",
+          "https://0thernes.github.io/erdos142-battlespace-dashboard/"
+        ],
+        [
+          "MathWorld Shannon capacity",
+          "https://mathworld.wolfram.com/ShannonCapacity.html#Cycles"
+        ],
+        [
+          "C7 external comparison",
+          "https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-8054216222"
+        ]
+      ]
+    },
+    "triple": {
+      "title": "Triple Crown Atlas",
+      "repo": "erdos-142-state-of-the-frontier",
+      "mission": "The three catalogue bounds and six exact-constant directions, with numerical and proof status kept distinct.",
+      "items": [
+        "All three best listed starred numerical rows simultaneously belong to Donahue at the pinned catalogue snapshot.",
+        "Asterisks remain. Independent replay, full asymptotic Lean proof, maintainer de-asterisking and peer review are separate evidence categories.",
+        "No exact constant is determined here. 4a and 4b improve a lower bound; 4c improves the upper coefficient, which means a stronger construction lower bound for r3(N).",
+        "The other three directions (4a upper, 4b upper, 4c lower) remain open research goals."
+      ],
+      "links": [
+        [
+          "4a merged PR",
+          "https://github.com/teorth/optimizationproblems/pull/1469"
+        ],
+        [
+          "4b merged PR",
+          "https://github.com/teorth/optimizationproblems/pull/1466"
+        ],
+        [
+          "4a upper known EG refinement PR",
+          "https://github.com/teorth/optimizationproblems/pull/1458"
+        ]
+      ]
+    }
+  },
+  "comparators": {
+    "9a": {
+      "value": "3.2588576710968",
+      "status": "external merged starred",
+      "row": {
+        "value": "$> 3.2588576710968$\\*",
+        "reference": "[Champagne2026-9a-sixty]",
+        "lineSha256": "686a858202f3183c2a8fde296d7f8ecaa2a89d3a7169a59221e0a144370ef163"
+      },
+      "source": "https://github.com/teorth/optimizationproblems/blob/0252d21c8a4dc44298e489a7945e2aa716ed4b7d/constants/9a.md"
+    },
+    "shannon": {
+      "C57": "28.362066152175756",
+      "C73": "36.364949330019131",
+      "scope": "Historical cited lower bounds in MathWorld, not a global current ranking or exact capacities.",
+      "source": "https://mathworld.wolfram.com/ShannonCapacity.html#Cycles",
+      "release": "https://github.com/0thernes/erdos-142-odd-cycle-infinite-family/releases/tag/v1.1.0"
+    },
+    "C7": {
+      "value": "3.64706473",
+      "historicalComparator": "3.879183848",
+      "scope": "Reported fixed seven-term coefficient, not Tao 4c.",
+      "source": "https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-8054216222"
+    }
+  },
+  "pullRequests": {
+    "1458": {
+      "number": 1458,
+      "state": "open",
+      "mergedAt": null,
+      "head": "1257849b671b11d2ccb2463267075829e02628a4",
+      "mergeCommit": null,
+      "mergeableState": "dirty",
+      "url": "https://github.com/teorth/optimizationproblems/pull/1458"
+    },
+    "1466": {
+      "number": 1466,
+      "state": "merged",
+      "mergedAt": "2026-12-25T09:00:56Z",
+      "head": "ff20d4fc9b2c4c66b3a5a00ee69b290f8e3617e1",
+      "mergeCommit": "0ea3a3763201016502e6217b3973263372c1cb70",
+      "mergeableState": null,
+      "url": "https://github.com/teorth/optimizationproblems/pull/1466"
+    },
+    "1469": {
+      "number": 1469,
+      "state": "merged",
+      "mergedAt": "2026-12-25T09:00:56Z",
+      "head": "4da8827972c35776b83833525ea5235a1fed8084",
+      "mergeCommit": "1db29a96fc8c26af4f5554666ff82fa5e0d5e102",
+      "mergeableState": null,
+      "url": "https://github.com/teorth/optimizationproblems/pull/1469"
+    },
+    "1461": {
+      "number": 1461,
+      "state": "merged",
+      "mergedAt": "2026-12-25T08:57:04Z",
+      "head": "d7a43c5922656c5233e23c1154aa2d188c270663",
+      "mergeCommit": "a052a946528684852145ef3d1374ae6168b93a60",
+      "mergeableState": null,
+      "url": "https://github.com/teorth/optimizationproblems/pull/1461"
+    }
+  },
+  "sourceSnapshotSha256": "6a2c55c0041708ce9cb4f243ec7788de9dbc9b328456b538137b5b5b5f275312",
+  "status": "Public-source snapshot; not independent mathematical certification. Exact constants remain open."
+}
