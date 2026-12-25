@@ -10,9 +10,9 @@ the diagram shows the structure and this table shows the size.
 |---|---:|
 | lab | 3534 |
 | lean | 657 |
+| atlas-suite | 357 |
 | research_notes | 343 |
 | papers | 341 |
-| atlas-suite | 337 |
 | grok-dossier | 310 |
 | erdos142-opus-computation | 306 |
 | neon4-dossier | 269 |
@@ -37,4 +37,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **6689** |
+| **total** | **6709** |

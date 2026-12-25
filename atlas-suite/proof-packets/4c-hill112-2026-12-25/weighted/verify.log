@@ -1,0 +1,12 @@
+{
+  "source_matrix_sha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310",
+  "B3_orientations": 33,
+  "B3_proper_fiber_cycles": 33,
+  "parametric_lifts": 17,
+  "limited_B9_replay": true,
+  "negative_controls": [
+    "out-of-range digit",
+    "incorrect affine slope"
+  ],
+  "scope": "Actual finite B3 APs and parametric B=3+6n APs for 17 sampled orientations; fixed periodic score, full tensor lift only"
+}

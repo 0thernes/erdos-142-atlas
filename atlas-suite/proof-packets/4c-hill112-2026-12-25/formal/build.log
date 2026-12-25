@@ -1,0 +1,12 @@
+'FourC.Hill112.residue0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.residue1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.residue2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.residue3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.residue4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.residue5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.all_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.source_size' does not depend on any axioms
+'FourC.Hill112.source_distinct' does not depend on any axioms
+'FourC.Hill112.threshold_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Hill112.proper_order' depends on axioms: [propext, Quot.sound]

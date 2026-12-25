@@ -42,6 +42,26 @@ class Audit(unittest.TestCase):
             self.assertIn(self.d['catalogue']['commit'],p)
             for n in ['README.md','index.html']:
                 self.assertIn(hashlib.sha256((D/'roles'/k/n).read_bytes()).hexdigest()+'  '+n,(D/'roles'/k/'SHA256SUMS').read_text())
+    def test_proof_packets_git_bound(self):
+        root=D.parent
+        tracked=set(subprocess.check_output(['git','-C',str(root),'ls-files','-z','--','atlas-suite/proof-packets/']).decode().split('\0'))
+        idx=json.loads((D/'proof-packets'/'index.json').read_text(encoding='utf8'))
+        count=0
+        for packet in idx['packets']:
+            group=D/'proof-packets'/packet['slug']
+            man=group/'SHA256SUMS'
+            self.assertIn(man.relative_to(root).as_posix(),tracked)
+            self.assertEqual(hashlib.sha256(man.read_bytes()).hexdigest(),packet['manifestSha256'])
+            lines=man.read_text(encoding='utf8').splitlines()
+            self.assertEqual(len(lines),packet['members'])
+            for row in lines:
+                digest,rel=row.split('  ',1)
+                path=(group/rel).resolve()
+                self.assertTrue(path.is_relative_to(group.resolve()))
+                self.assertIn(path.relative_to(root).as_posix(),tracked)
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),digest)
+                count+=1
+        self.assertGreater(count,0)
     def test_deterministic(self):
         h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
         files=[D/n for n in self.names]+[p for p in (D/'roles').rglob('*') if p.is_file()]

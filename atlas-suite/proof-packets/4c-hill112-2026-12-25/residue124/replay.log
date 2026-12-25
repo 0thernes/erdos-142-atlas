@@ -1,0 +1,72 @@
+[
+  {
+    "base": 4,
+    "residue": 4,
+    "edges": 100,
+    "edge_size_histogram": {
+      "3": 76,
+      "2": 24
+    },
+    "disjoint_matching": 21,
+    "matching_size_histogram": {
+      "2": 6,
+      "3": 15
+    },
+    "deleted_at_least": 21,
+    "surviving_tags_at_most": 91,
+    "sub2_threshold": 92,
+    "symbolic_scope": "B=4+6n, n>=0, all position-independent additive digit scores"
+  },
+  {
+    "base": 7,
+    "residue": 1,
+    "edges": 364,
+    "edge_size_histogram": {
+      "3": 322,
+      "2": 42
+    },
+    "disjoint_matching": 39,
+    "matching_size_histogram": {
+      "2": 20,
+      "3": 19
+    },
+    "deleted_at_least": 39,
+    "surviving_tags_at_most": 73,
+    "sub2_threshold": 92,
+    "symbolic_scope": "B=7+6n, n>=0, all position-independent additive digit scores"
+  },
+  {
+    "base": 8,
+    "residue": 2,
+    "edges": 252,
+    "edge_size_histogram": {
+      "3": 252
+    },
+    "disjoint_matching": 32,
+    "matching_size_histogram": {
+      "3": 32
+    },
+    "deleted_at_least": 32,
+    "surviving_tags_at_most": 80,
+    "sub2_threshold": 92,
+    "symbolic_scope": "B=8+6n, n>=0, all position-independent additive digit scores"
+  },
+  {
+    "base": 10,
+    "residue": 4,
+    "edges": 472,
+    "edge_size_histogram": {
+      "3": 448,
+      "2": 24
+    },
+    "disjoint_matching": 38,
+    "matching_size_histogram": {
+      "3": 25,
+      "2": 13
+    },
+    "deleted_at_least": 38,
+    "surviving_tags_at_most": 74,
+    "sub2_threshold": 92,
+    "symbolic_scope": "B=10+6n, n>=0, all position-independent additive digit scores"
+  }
+]

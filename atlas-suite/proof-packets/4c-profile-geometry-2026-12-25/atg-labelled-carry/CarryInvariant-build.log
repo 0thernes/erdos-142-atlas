@@ -1,0 +1,4 @@
+'CarryInvariant.invariant_reachable' does not depend on any axioms
+'CarryInvariant.invariant_blocks_all_lengths' does not depend on any axioms
+'CarryInvariant.flag_never_clears' does not depend on any axioms
+'CarryInvariant.flagged_terminal_certificate' does not depend on any axioms

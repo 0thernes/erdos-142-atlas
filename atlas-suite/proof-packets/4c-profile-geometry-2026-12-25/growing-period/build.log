@@ -1,0 +1,7 @@
+'FourC.GrowingPeriod.finite_remainder_coprime' depends on axioms: [propext, Quot.sound]
+'FourC.GrowingPeriod.compact_period_cover' depends on axioms: [propext, Quot.sound]
+'FourC.GrowingPeriod.phase_difference_unique' depends on axioms: [propext, Quot.sound]
+'FourC.GrowingPeriod.growing_period_length' depends on axioms: [propext, Quot.sound]
+'FourC.GrowingPeriod.coprime_of_dvd_pred' depends on axioms: [propext, Quot.sound]
+'FourC.GrowingPeriod.all_period_length_budget' depends on axioms: [propext, Quot.sound]
+'FourC.GrowingPeriod.compact_period_budget' depends on axioms: [propext, Quot.sound]

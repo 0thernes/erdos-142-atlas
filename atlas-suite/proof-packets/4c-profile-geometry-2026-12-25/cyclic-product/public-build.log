@@ -1,0 +1,10 @@
+'FourC.CyclicProduct.product_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CyclicProduct.product_integer_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CyclicProduct.lift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CyclicProduct.unique_low_high' depends on axioms: [propext, Quot.sound]
+'FourC.CyclicProduct.four_block_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CyclicProduct.four_block_equal_histogram_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CyclicProduct.b15_mixed_APs' does not depend on any axioms
+'FourC.CyclicProduct.b15_concatenation_AP' does not depend on any axioms
+'FourC.CyclicProduct.b15_exact_scores' does not depend on any axioms
+'FourC.CyclicProduct.b15_arbitrary_block_score_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
