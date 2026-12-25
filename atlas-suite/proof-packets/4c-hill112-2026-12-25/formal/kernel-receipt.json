@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-25",
+  "lean_version": "4.35.0",
+  "all_base_theorem": "FourC.Hill112.all_bases",
+  "reports": 12,
+  "fresh_kernel_exit": 0,
+  "source_count": 112,
+  "cap_pair_checks": 12432,
+  "scope": "All-base direct natural lift counterexample, arbitrary position-independent scalar score, digit bounds, exact tags, proper integer AP. Strong 85-tag bound computational only.",
+  "latex_pages": 3,
+  "visual_review": "all pages inspected",
+  "tex_no_overfull": true
+}

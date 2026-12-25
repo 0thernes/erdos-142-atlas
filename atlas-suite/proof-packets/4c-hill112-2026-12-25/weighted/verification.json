@@ -1,0 +1,328 @@
+{
+  "source_matrix_sha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310",
+  "B3_orientations": 33,
+  "B3_proper_fiber_cycles": 33,
+  "parametric_lifts": 17,
+  "records": [
+    {
+      "seed": -1,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2974,
+      "B3_distinct_nontrivial_features": 1542,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 0,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2922,
+      "B3_distinct_nontrivial_features": 1528,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 1,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3045,
+      "B3_distinct_nontrivial_features": 2251,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 2,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2886,
+      "B3_distinct_nontrivial_features": 1554,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 3,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2961,
+      "B3_distinct_nontrivial_features": 2281,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 4,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2939,
+      "B3_distinct_nontrivial_features": 1518,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 5,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2992,
+      "B3_distinct_nontrivial_features": 2382,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 6,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2930,
+      "B3_distinct_nontrivial_features": 1555,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 7,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2999,
+      "B3_distinct_nontrivial_features": 2171,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 8,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2892,
+      "B3_distinct_nontrivial_features": 1560,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 9,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3006,
+      "B3_distinct_nontrivial_features": 2037,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 10,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2965,
+      "B3_distinct_nontrivial_features": 1578,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 11,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2952,
+      "B3_distinct_nontrivial_features": 2287,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 12,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3026,
+      "B3_distinct_nontrivial_features": 1589,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 13,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2915,
+      "B3_distinct_nontrivial_features": 2287,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 14,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3168,
+      "B3_distinct_nontrivial_features": 1650,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 15,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2977,
+      "B3_distinct_nontrivial_features": 2146,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 16,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2997,
+      "B3_distinct_nontrivial_features": 1559,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 17,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2951,
+      "B3_distinct_nontrivial_features": 2364,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 18,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2966,
+      "B3_distinct_nontrivial_features": 1576,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 19,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3100,
+      "B3_distinct_nontrivial_features": 2050,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 20,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2936,
+      "B3_distinct_nontrivial_features": 1521,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 21,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3059,
+      "B3_distinct_nontrivial_features": 2275,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 22,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2966,
+      "B3_distinct_nontrivial_features": 1600,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 23,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3001,
+      "B3_distinct_nontrivial_features": 2295,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 24,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2944,
+      "B3_distinct_nontrivial_features": 1570,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 25,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2957,
+      "B3_distinct_nontrivial_features": 2162,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 26,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3027,
+      "B3_distinct_nontrivial_features": 1581,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 27,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2969,
+      "B3_distinct_nontrivial_features": 2259,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 28,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2927,
+      "B3_distinct_nontrivial_features": 1570,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 29,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2967,
+      "B3_distinct_nontrivial_features": 2366,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": true,
+      "B_symbolic": "B=3+6n, n>=0"
+    },
+    {
+      "seed": 30,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 2957,
+      "B3_distinct_nontrivial_features": 1524,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    },
+    {
+      "seed": 31,
+      "B3_AP_blocks": 3,
+      "B3_transition_count": 3065,
+      "B3_distinct_nontrivial_features": 2294,
+      "signed_dual": true,
+      "positive_dual": true,
+      "liftable": false
+    }
+  ],
+  "limited_B9_replay": true,
+  "negative_controls": [
+    "out-of-range digit",
+    "incorrect affine slope"
+  ],
+  "scope": "Actual finite B3 APs and parametric B=3+6n APs for 17 sampled orientations; fixed periodic score, full tensor lift only"
+}

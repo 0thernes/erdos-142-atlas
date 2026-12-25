@@ -7,7 +7,9 @@ groups=[
 ('4c-earlier-2026-12-25','4c: scale, shell and transfer audit','Three approved Lean sources and 14 named reports; structured 95 historical reports for Tower8, prefix and StageLean with import/dependency limits. Continuous gain and full integer transfer open.'),
 ('4c-gamma-targets-2026-12-25','4c: Gamma barrier and exact sub-2 ladder','Analytic sharp 2sqrt2 barrier only for ordinary guarded mixed-radix Euclidean single shells; 11 Lean reports for equal-score carry trap; 38 conditional rational targets, no achieved sub-2 bound.'),
 ('4c-carry-automaton-2026-12-25','4c: permutation and local potential method barriers','Analytic exact ceil(B/2) alphabet cap for strictly positive local carry potential. 16 named Lean reports certify component algebra. 1,205 Farkas rejections, 18 exact primal certificates, 512 nearest-neighbor rules independently replayed; no global 4c lower bound.'),
-('auxiliary-2026-12-25','Auxiliary disproofs and finite extremals','B17, B19, B21, B23, and M19 exact scoped components and replay data; not global asymptotic closure.')]
+('auxiliary-2026-12-25','Auxiliary disproofs and finite extremals','B17, B19, B21, B23, and M19 exact scoped components and replay data; not global asymptotic closure.'),
+('4c-profile-geometry-2026-12-25','4c: growing-period, cyclic-product and carry geometry','Exact connected-flow counterexamples, Lean arithmetic budgets, fixed-radix cyclic product and block-score cancellation, finite selected fibers, interactive carry chamber, and ATG-labelled carry tensor example (26 Lean reports, rank 6 vs 5 on labelled cut). No new global coefficient.'),
+('4c-hill112-2026-12-25','4c: Hill112 natural and transformed carry lifts','All-base Lean counterexample in natural coordinates, exact full-fiber deletion bounds of at most 85 tags for B >= 12, weighted position traps, 677 and 4406-point finite cyclic caps, and cross-block score cancellations. 2.033186 is a restricted model floor, not a bound attained.')]
 records=[]
 for slug,title,scope in groups:
  d=P/slug; raw=(d/'SHA256SUMS').read_bytes(); manifest={}

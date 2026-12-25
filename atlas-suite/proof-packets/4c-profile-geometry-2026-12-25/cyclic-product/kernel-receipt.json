@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-25",
+  "lean": "4.35.0",
+  "reports": 10,
+  "fresh_kernel_exit": 0,
+  "scope": "generic cyclic fixed-radix product; exact B15 mixed-block AP and arbitrary block-score function cancellation; no asymptotic coefficient"
+}

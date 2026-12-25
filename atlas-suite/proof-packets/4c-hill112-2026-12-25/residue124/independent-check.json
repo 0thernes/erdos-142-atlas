@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "base": 4,
+      "deleted_at_least": 21,
+      "disjoint_matching": 21,
+      "edge_size_histogram": {
+        "2": 24,
+        "3": 76
+      },
+      "edges": 100,
+      "matching_size_histogram": {
+        "2": 6,
+        "3": 15
+      },
+      "residue": 4,
+      "sub2_threshold": 92,
+      "surviving_tags_at_most": 91,
+      "symbolic_scope": "B=4+6n, n>=0, all position-independent additive digit scores"
+    },
+    {
+      "base": 7,
+      "deleted_at_least": 39,
+      "disjoint_matching": 39,
+      "edge_size_histogram": {
+        "2": 42,
+        "3": 322
+      },
+      "edges": 364,
+      "matching_size_histogram": {
+        "2": 20,
+        "3": 19
+      },
+      "residue": 1,
+      "sub2_threshold": 92,
+      "surviving_tags_at_most": 73,
+      "symbolic_scope": "B=7+6n, n>=0, all position-independent additive digit scores"
+    },
+    {
+      "base": 8,
+      "deleted_at_least": 32,
+      "disjoint_matching": 32,
+      "edge_size_histogram": {
+        "3": 252
+      },
+      "edges": 252,
+      "matching_size_histogram": {
+        "3": 32
+      },
+      "residue": 2,
+      "sub2_threshold": 92,
+      "surviving_tags_at_most": 80,
+      "symbolic_scope": "B=8+6n, n>=0, all position-independent additive digit scores"
+    },
+    {
+      "base": 10,
+      "deleted_at_least": 38,
+      "disjoint_matching": 38,
+      "edge_size_histogram": {
+        "2": 24,
+        "3": 448
+      },
+      "edges": 472,
+      "matching_size_histogram": {
+        "2": 13,
+        "3": 25
+      },
+      "residue": 4,
+      "sub2_threshold": 92,
+      "surviving_tags_at_most": 74,
+      "symbolic_scope": "B=10+6n, n>=0, all position-independent additive digit scores"
+    }
+  ],
+  "negative_controls": [
+    "B4:out-of-range digit",
+    "B4:duplicate matching support",
+    "B7:out-of-range digit",
+    "B7:duplicate matching support",
+    "B8:out-of-range digit",
+    "B8:duplicate matching support",
+    "B10:out-of-range digit",
+    "B10:duplicate matching support"
+  ]
+}

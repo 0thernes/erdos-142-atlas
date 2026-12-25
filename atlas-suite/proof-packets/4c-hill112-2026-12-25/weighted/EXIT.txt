@@ -1,0 +1,1 @@
+ordinary/optimized verify exits 0/0; no Lean claim

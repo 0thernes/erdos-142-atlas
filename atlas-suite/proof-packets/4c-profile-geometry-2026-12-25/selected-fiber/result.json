@@ -1,0 +1,387 @@
+{
+  "sparse_fiber_checks": [
+    {
+      "length": 3,
+      "words": 5,
+      "score_fibers": 3,
+      "max": 2,
+      "ordered_pair_checks": 4
+    },
+    {
+      "length": 4,
+      "words": 7,
+      "score_fibers": 3,
+      "max": 3,
+      "ordered_pair_checks": 12
+    },
+    {
+      "length": 5,
+      "words": 13,
+      "score_fibers": 6,
+      "max": 4,
+      "ordered_pair_checks": 26
+    },
+    {
+      "length": 6,
+      "words": 23,
+      "score_fibers": 6,
+      "max": 6,
+      "ordered_pair_checks": 82
+    },
+    {
+      "length": 7,
+      "words": 37,
+      "score_fibers": 6,
+      "max": 12,
+      "ordered_pair_checks": 252
+    },
+    {
+      "length": 8,
+      "words": 63,
+      "score_fibers": 10,
+      "max": 20,
+      "ordered_pair_checks": 656
+    },
+    {
+      "length": 9,
+      "words": 109,
+      "score_fibers": 10,
+      "max": 30,
+      "ordered_pair_checks": 1690
+    },
+    {
+      "length": 10,
+      "words": 183,
+      "score_fibers": 10,
+      "max": 42,
+      "ordered_pair_checks": 4626
+    },
+    {
+      "length": 11,
+      "words": 309,
+      "score_fibers": 15,
+      "max": 60,
+      "ordered_pair_checks": 12666
+    },
+    {
+      "length": 12,
+      "words": 527,
+      "score_fibers": 15,
+      "max": 105,
+      "ordered_pair_checks": 33742
+    },
+    {
+      "length": 13,
+      "words": 893,
+      "score_fibers": 15,
+      "max": 168,
+      "ordered_pair_checks": 90016
+    },
+    {
+      "length": 14,
+      "words": 1511,
+      "score_fibers": 21,
+      "max": 252,
+      "ordered_pair_checks": 244100
+    }
+  ],
+  "explicit_family_checks": [
+    {
+      "length": 8,
+      "size": 2
+    },
+    {
+      "length": 9,
+      "size": 6
+    },
+    {
+      "length": 10,
+      "size": 12
+    },
+    {
+      "length": 11,
+      "size": 20
+    },
+    {
+      "length": 12,
+      "size": 30
+    },
+    {
+      "length": 13,
+      "size": 42
+    },
+    {
+      "length": 14,
+      "size": 56
+    },
+    {
+      "length": 15,
+      "size": 72
+    },
+    {
+      "length": 16,
+      "size": 90
+    },
+    {
+      "length": 17,
+      "size": 110
+    },
+    {
+      "length": 18,
+      "size": 132
+    },
+    {
+      "length": 19,
+      "size": 156
+    },
+    {
+      "length": 20,
+      "size": 182
+    },
+    {
+      "length": 21,
+      "size": 210
+    },
+    {
+      "length": 22,
+      "size": 240
+    },
+    {
+      "length": 23,
+      "size": 272
+    },
+    {
+      "length": 24,
+      "size": 306
+    }
+  ],
+  "scope": "Exact finite selected trigram-profile fibers; not a new 4c bound",
+  "rows": [
+    {
+      "length": 3,
+      "language_size": 17,
+      "fiber_count": 17,
+      "maximum_profile_size": 1,
+      "maximum_clean_profile_size": 1,
+      "binary_maximum_profile_size": 1,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 4,
+      "language_size": 41,
+      "fiber_count": 41,
+      "maximum_profile_size": 1,
+      "maximum_clean_profile_size": 1,
+      "binary_maximum_profile_size": 1,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 5,
+      "language_size": 99,
+      "fiber_count": 99,
+      "maximum_profile_size": 1,
+      "maximum_clean_profile_size": 1,
+      "binary_maximum_profile_size": 1,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 6,
+      "language_size": 239,
+      "fiber_count": 235,
+      "maximum_profile_size": 2,
+      "maximum_clean_profile_size": 2,
+      "binary_maximum_profile_size": 2,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 7,
+      "language_size": 577,
+      "fiber_count": 539,
+      "maximum_profile_size": 3,
+      "maximum_clean_profile_size": 3,
+      "binary_maximum_profile_size": 3,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 8,
+      "language_size": 1393,
+      "fiber_count": 1186,
+      "maximum_profile_size": 4,
+      "maximum_clean_profile_size": 4,
+      "binary_maximum_profile_size": 4,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 9,
+      "language_size": 3363,
+      "fiber_count": 2496,
+      "maximum_profile_size": 6,
+      "maximum_clean_profile_size": 6,
+      "binary_maximum_profile_size": 6,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 10,
+      "language_size": 8119,
+      "fiber_count": 5015,
+      "maximum_profile_size": 12,
+      "maximum_clean_profile_size": 12,
+      "binary_maximum_profile_size": 9,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 11,
+      "language_size": 19601,
+      "fiber_count": 9641,
+      "maximum_profile_size": 20,
+      "maximum_clean_profile_size": 20,
+      "binary_maximum_profile_size": 12,
+      "dirty_fibers": 0,
+      "nontrivial_aps": 0
+    },
+    {
+      "length": 12,
+      "language_size": 47321,
+      "fiber_count": 17790,
+      "maximum_profile_size": 30,
+      "maximum_clean_profile_size": 30,
+      "binary_maximum_profile_size": 20,
+      "dirty_fibers": 1,
+      "nontrivial_aps": 1
+    }
+  ],
+  "n12_maximum_clean_fiber": [
+    261,
+    495,
+    747,
+    783,
+    1467,
+    1485,
+    2205,
+    2241,
+    2349,
+    4383,
+    4401,
+    4455,
+    6579,
+    6615,
+    6723,
+    7047,
+    13131,
+    13149,
+    13203,
+    13365,
+    19701,
+    19737,
+    19845,
+    20169,
+    21141,
+    39375,
+    39393,
+    39447,
+    39609,
+    40095
+  ],
+  "n12_maximum_clean_words": [
+    "000000100200",
+    "000000200100",
+    "000001000200",
+    "000001002000",
+    "000002000100",
+    "000002001000",
+    "000010000200",
+    "000010002000",
+    "000010020000",
+    "000020000100",
+    "000020001000",
+    "000020010000",
+    "000100000200",
+    "000100002000",
+    "000100020000",
+    "000100200000",
+    "000200000100",
+    "000200001000",
+    "000200010000",
+    "000200100000",
+    "001000000200",
+    "001000002000",
+    "001000020000",
+    "001000200000",
+    "001002000000",
+    "002000000100",
+    "002000001000",
+    "002000010000",
+    "002000100000",
+    "002001000000"
+  ],
+  "n12_maximum_clean_profile": [
+    "00",
+    "00",
+    [
+      [
+        "000",
+        4
+      ],
+      [
+        "001",
+        1
+      ],
+      [
+        "002",
+        1
+      ],
+      [
+        "010",
+        1
+      ],
+      [
+        "020",
+        1
+      ],
+      [
+        "100",
+        1
+      ],
+      [
+        "200",
+        1
+      ]
+    ]
+  ],
+  "n12_dirty_fiber": [
+    362170,
+    362458,
+    366058,
+    366130,
+    377920,
+    378496,
+    389584,
+    389782
+  ],
+  "n12_unique_ap": [
+    366058,
+    377920,
+    389782
+  ],
+  "n12_repair": [
+    362170,
+    362458,
+    366058,
+    366130,
+    378496,
+    389584,
+    389782
+  ],
+  "two_block_product_size": 900,
+  "two_block_product_modulus": 282429536481,
+  "two_block_product_ordered_pair_checks": 809100,
+  "binary_maximality_n6_controls": 665
+}

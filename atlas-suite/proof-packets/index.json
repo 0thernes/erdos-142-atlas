@@ -45,6 +45,20 @@
       "scope": "B17, B19, B21, B23, and M19 exact scoped components and replay data; not global asymptotic closure.",
       "members": 48,
       "manifestSha256": "5e79925e59dd3a1dfd01a1f13076919c971c908468b4880408e46e8e0efc2bca"
+    },
+    {
+      "slug": "4c-profile-geometry-2026-12-25",
+      "title": "4c: growing-period, cyclic-product and carry geometry",
+      "scope": "Exact connected-flow counterexamples, Lean arithmetic budgets, fixed-radix cyclic product and block-score cancellation, finite selected fibers, interactive carry chamber, and ATG-labelled carry tensor example (26 Lean reports, rank 6 vs 5 on labelled cut). No new global coefficient.",
+      "members": 46,
+      "manifestSha256": "f166311eda25f53be564c1bcc00f9891be606bbbb0a36d5645b91e011ba5301a"
+    },
+    {
+      "slug": "4c-hill112-2026-12-25",
+      "title": "4c: Hill112 natural and transformed carry lifts",
+      "scope": "All-base Lean counterexample in natural coordinates, exact full-fiber deletion bounds of at most 85 tags for B >= 12, weighted position traps, 677 and 4406-point finite cyclic caps, and cross-block score cancellations. 2.033186 is a restricted model floor, not a bound attained.",
+      "members": 69,
+      "manifestSha256": "e46528dd8ec4b6e7826c2867c8bd137d9a555424ea4a77f857a08d76b0bca841"
     }
   ]
 }

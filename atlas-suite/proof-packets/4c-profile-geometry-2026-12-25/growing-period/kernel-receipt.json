@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-25",
+  "lean_version": "4.35.0",
+  "named_reports": 7,
+  "fresh_kernel_exit": 0,
+  "proof_scope": "Arithmetic length budgets, coprimality, phase difference uniqueness. Word/profile lifting analytic, exact replay only.",
+  "python_direct_cases": 1024,
+  "positions_per_channel": 1757000,
+  "prime_subset_controls": 1023,
+  "negative_controls": 2
+}

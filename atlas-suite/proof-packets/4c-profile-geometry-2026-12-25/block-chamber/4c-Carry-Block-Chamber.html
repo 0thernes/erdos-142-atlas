@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4c · Carry-block chamber</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#152438;--ink:#f4f8ff;--muted:#a9bdd2;--line:#344b65;--a:#65e4d4;--b:#ffd38a;--edge:#9ebfff;--good:#83e4a5;--bad:#ff9d9d;--shadow:#0004}
+html[data-theme=light]{color-scheme:light;--bg:#f3f7fb;--panel:#fff;--ink:#142b43;--muted:#425d76;--line:#c1d0e0;--a:#006c62;--b:#884c00;--edge:#245abd;--good:#08672b;--bad:#a52632;--shadow:#1232}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px 18px 64px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.055em;line-height:1.05;margin:8px 0 18px}h2{margin:.1em 0 .5em;font-size:1.35rem}p{margin:.4em 0 .85em}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.13em;color:var(--a);text-transform:uppercase}.small{font-size:.9rem;color:var(--muted)}.mono,output,.digits,.number{font-family:Consolas,monospace;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.card{border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--panel);box-shadow:0 10px 24px var(--shadow);min-width:0;margin:14px 0}.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}.grid>.card{margin:0}.banner{border-left:4px solid var(--b);padding:12px 14px;background:var(--panel);border-radius:8px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.62em .8em;min-height:44px;max-width:100%;cursor:pointer}button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);font-weight:700}button:hover,select:hover{border-color:var(--a)}button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--edge);outline-offset:2px}label{display:grid;gap:6px;font-weight:650;min-width:0}select{width:100%}.board{display:grid;gap:8px}.board-row{display:grid;grid-template-columns:45px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}.board-row .head{display:grid;place-items:center;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}.row-btn{display:grid;place-items:center;padding:5px;min-width:0}.tile{border:1px solid var(--line);border-radius:9px;text-align:center;padding:.62em .15em}.tile strong{display:block;font:750 clamp(.98rem,3vw,1.45rem)/1 Consolas,monospace}.tile small{font-size:.76rem}.high{color:var(--a);border-color:var(--a)}.low{color:var(--b);border-color:var(--b)}.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.totals div{border:1px solid var(--line);padding:10px;border-radius:9px;min-width:0}.bar{height:18px;display:flex;overflow:hidden;border:1px solid var(--line);border-radius:20px;margin:.4em 0}.bar span{display:block}.bar .h{background:var(--a)}.bar .l{background:var(--b)}.pass{color:var(--good)}.fail{color:var(--bad)}.result{display:grid;grid-template-columns:1fr;gap:7px}.result output{display:block;padding:9px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;font-size:1rem}.result b{color:var(--muted);font-size:.86rem;font-family:system-ui}.formula{background:var(--bg);padding:10px;border-radius:8px;border-left:3px solid var(--a);overflow-wrap:anywhere}.tablewrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:490px}th,td{text-align:center;padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:var(--muted)}tbody tr:last-child td{border:0}.carry{font-weight:800;color:var(--edge)}.sumline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.sumline div{padding:10px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.sumline strong{display:block;font:700 1.4rem Consolas,monospace}.legend{display:flex;gap:14px;flex-wrap:wrap}.skip{position:absolute;top:-100px;left:10px;padding:10px;background:var(--bg);color:var(--ink);z-index:100}.skip:focus{top:10px}footer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:12px}summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:13px}.toolbar label{width:100%}.board-row{grid-template-columns:35px repeat(3,minmax(0,1fr))}}@media(max-width:400px){main{padding:14px 10px 40px}.totals{grid-template-columns:1fr}.toolbar button{flex:1}.tile small{font-size:.7rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body><a class="skip" href="#lab">Skip to carry-block lab</a>
+<main id="lab">
+<header><div><div class="eyebrow">Erdős #142 research · 4c finite witness</div><h1>Carry-block chamber</h1></div><button id="theme" type="button">Light mode</button></header>
+<p class="small">Think of each six-digit block as a piece: two proper arithmetic progressions have opposite score defects. Slotting each piece and its endpoint reversal into one larger integer progression balances all three score histograms, without eliminating the progression itself.</p>
+<div class="banner"><strong>Evidence boundary.</strong> This is an exact finite counterexample to a selected histogram-filter idea for the squared base-15 digit score. It is not a bound on the global Behrend constant, a general impossibility theorem, a claim of new priority, or a proof of a stronger construction.</div>
+<section class="card">
+ <h2>Assemble the chamber</h2>
+ <div class="toolbar">
+  <label>Sequence (left to right = least to most significant)<select id="mode"><option value="balanced">Four blocks: A, Aʳ, B, Bʳ</option><option value="singleA">Single A: −12 score defect</option><option value="singleB">Single B: +12 score defect</option><option value="pair">A, B: cancel defect, not equal scores</option></select></label>
+  <button id="reverse" aria-pressed="false" type="button">Reverse all endpoints</button>
+  <button id="rotate" type="button">Rotate blocks</button><button id="reset" type="button">Reset assembly</button>
+ </div>
+ <div id="assemblyLabel" class="mono small" role="status"></div>
+ <div class="grid">
+ <section class="card"><h2>Score board</h2><p class="small">Select a block for its digit carry trace. X, Y, Z are the three complete integer words; each cell is one block score.</p>
+ <div class="legend"><span class="high">● 367: high</span><span class="low">● 355: low</span></div>
+ <div id="board" class="board"></div><div id="hist" class="totals"></div>
+ <p class="small">The two-color rows denote score values, not the underlying base-15 digits. The histogram forgets block order. Equal score histograms imply equal sums of any shared function of these block scores, but the three actual digit histograms may differ.</p></section>
+ <section class="card"><h2>Exact integer assembly</h2><div class="result" id="words" aria-live="polite"></div>
+ <p class="formula mono">R = 15⁶ = 11,390,625<br>Wⱼ = Σᵢ blockⱼ,ᵢ · Rⁱ<br>The AP condition is X + Z = 2Y, with X ≠ Z.</p>
+ <div class="sumline" id="verdict"></div><p id="diagnosis" role="status"></p></section>
+ </div>
+</section>
+<section class="card"><h2 id="traceTitle">Digit carry trace</h2>
+<p class="formula mono">dᵢ = xᵢ + zᵢ − 2yᵢ<br>c₀ = 0; dᵢ + cᵢ = 15cᵢ₊₁<br>an integer AP returns to carry zero after the last digit.</p>
+<p class="small">Digits shown least-significant first. Carry is exact signed arithmetic, not a heuristic energy score. Each base-15 alphabet digit lies in {0,…,14}.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable signed carry trace"><table><thead><tr><th>Digit i</th><th>X</th><th>Y</th><th>Z</th><th>Raw defect dᵢ</th><th>Carry in</th><th>Carry out</th></tr></thead><tbody id="trace"></tbody></table></div>
+<p id="traceSummary" class="small mono"></p>
+</section>
+<section class="card">
+<h2>Why the pieces fit</h2>
+<p>With s(w) = Σᵢ digitᵢ(w)², block A has words (5171, 1719251, 3433331), scores (367, 367, 355), and score defect s(X)+s(Z)−2s(Y)=−12. Block B has words (5171, 2668429, 5331687), scores (367, 355, 355), and score defect +12.</p>
+<p>Reversing X and Z keeps the arithmetic-progression identity and the score defect, but swaps the endpoints' scores. In the balanced four-block sequence, every complete integer has two blocks scoring 367 and two scoring 355. Their total is 1444 each. Each block individually has zero final carry, so no carry enters the next block.</p>
+<p>Cancellation alone does not establish equal scores: the A+B preset has total score defect zero, yet the three total scores are distinct. The balanced four-block witness closes that gap. Adding the same leading-zero padding to all words preserves the witness, but does not prove rejection for other filters or all candidate constructions.</p>
+<details><summary>Verification and provenance</summary><p>Inputs: A and B exact integers supplied for this research audit. This standalone browser computes every digit, score, signed carry transition, histogram, assembled integer and AP test with BigInt. Python replay independently checks the same arithmetic for all four-block permutations and endpoint swaps; see <code>verify.py</code>, <code>receipt.json</code>, and <code>SHA256SUMS</code> in the packet. Browser and Python tests certify these finite statements only. No formal Lean proof or independent registry verification claimed in this packet.</p></details>
+</section>
+<footer>Private working packet · Offline, no external dependencies · Score histogram is not the digit histogram · Exact finite witness, no asymptotic inference.</footer>
+</main>
+<script>
+"use strict";
+const BASE=15n,DIGITS=6,R=BASE**BigInt(DIGITS);
+const RAW={A:[5171n,1719251n,3433331n],B:[5171n,2668429n,5331687n]};
+const id=n=>document.getElementById(n);
+const digits=x=>Array.from({length:DIGITS},(_,i)=>x/BASE**BigInt(i)%BASE);
+const score=x=>digits(x).reduce((s,d)=>s+d*d,0n);
+const sum=xs=>xs.reduce((a,b)=>a+b,0n);
+function block(t,reverse=false){const numbers=RAW[t].slice();if(reverse)numbers.reverse();const scores=numbers.map(score);return {t,reverse,numbers,scores,delta:scores[0]+scores[2]-2n*scores[1],label:t+(reverse?"ʳ":"")}}
+function carries(b){let c=0n;const rows=[];for(let i=0;i<DIGITS;i++){const [x,y,z]=b.numbers.map(n=>digits(n)[i]),d=x+z-2n*y;if((d+c)%BASE!==0n)throw new Error("Invalid integer AP carry");const next=(d+c)/BASE;rows.push({i,x,y,z,d,c,next});c=next}return {rows,end:c}}
+function assemble(bs){const words=[0,1,2].map(j=>sum(bs.map((b,i)=>b.numbers[j]*R**BigInt(i))));const scoreCols=[0,1,2].map(j=>bs.map(b=>b.scores[j]));const hist=scoreCols.map(xs=>[BigInt(xs.filter(s=>s===367n).length),BigInt(xs.filter(s=>s===355n).length)]);const totals=scoreCols.map(sum),sameHist=hist.every(h=>h[0]===hist[0][0]&&h[1]===hist[0][1]),sameScore=totals.every(t=>t===totals[0]);return {words,hist,totals,sameHist,sameScore,proper:words[0]+words[2]===2n*words[1]&&words[0]!==words[2],delta:totals[0]+totals[2]-2n*totals[1],gap:words[1]-words[0]}}
+const presets={balanced:[["A",false],["A",true],["B",false],["B",true]],singleA:[["A",false]],singleB:[["B",false]],pair:[["A",false],["B",false]]};
+let mode="balanced",flip=false,rotation=0,pick=0;
+function sequence(){const p=presets[mode].slice(),r=rotation%p.length;return p.slice(r).concat(p.slice(0,r)).map(([t,v])=>block(t,v!==flip))}
+function render(){
+ const bs=sequence(),a=assemble(bs);pick=Math.max(0,Math.min(bs.length-1,pick));
+ id("assemblyLabel").textContent=bs.map(b=>b.label).join(" → ")+" (least significant first)";
+ id("reverse").setAttribute("aria-pressed",String(flip));
+ id("board").innerHTML='<div class="board-row"><div class="head">Block</div>'+["X","Y","Z"].map(v=>'<div class="head">'+v+'</div>').join("")+'</div>'+bs.map((b,i)=>'<div class="board-row"><button class="row-btn" type="button" data-pick="'+i+'" aria-pressed="'+(i===pick)+'" aria-label="Inspect block '+(i+1)+', '+b.label+'">'+b.label+'</button>'+b.scores.map(s=>'<div class="tile '+(s===367n?"high":"low")+'"><strong>'+s+'</strong><small>'+ (s===367n?"high":"low")+'</small></div>').join("")+'</div>').join("");
+ id("board").querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{pick=Number(b.dataset.pick);render();id("board").querySelector('[data-pick="'+pick+'"]')?.focus()}));
+ id("hist").innerHTML=a.hist.map((h,j)=>'<div><strong>'+["X","Y","Z"][j]+'</strong><div class="bar" aria-hidden="true"><span class="h" style="flex:'+h[0]+'"></span><span class="l" style="flex:'+h[1]+'"></span></div><span class="small">'+h[0]+' high · '+h[1]+' low<br>Total: '+a.totals[j]+'</span></div>').join("");
+ id("words").innerHTML=a.words.map((w,j)=>'<output><b>'+["X","Y","Z"][j]+'</b><br>'+w.toString()+'</output>').join("")+'<output><b>Signed common step Y−X</b><br>'+a.gap+'</output><output><b>X+Z−2Y</b><br>'+(a.words[0]+a.words[2]-2n*a.words[1])+'</output>';
+ id("verdict").innerHTML='<div><span class="small">Proper integer AP?</span><strong class="'+(a.proper?"pass":"fail")+'">'+(a.proper?"YES":"NO")+'</strong></div><div><span class="small">Equal score histograms?</span><strong class="'+(a.sameHist?"pass":"fail")+'">'+(a.sameHist?"YES":"NO")+'</strong></div><div><span class="small">Equal total scores?</span><strong class="'+(a.sameScore?"pass":"fail")+'">'+(a.sameScore?"YES":"NO")+'</strong></div><div><span class="small">Score defect</span><strong>'+a.delta+'</strong></div>';
+ id("diagnosis").textContent=a.proper&&a.sameHist?"Exact collision: a proper integer AP survives the equal-score-histogram filter.":a.proper&&a.delta===0n?"Zero score defect does not imply equal scores. Select the four-block balanced witness.":"This individual piece has a nonzero score defect. Pair it with the complementary piece.";
+ const b=bs[pick],t=carries(b);
+ id("traceTitle").textContent="Digit carry trace · block "+(pick+1)+" ("+b.label+")";
+ id("trace").innerHTML=t.rows.map(v=>'<tr><td>'+v.i+'</td><td>'+v.x+'</td><td>'+v.y+'</td><td>'+v.z+'</td><td>'+v.d+'</td><td class="carry">'+v.c+'</td><td class="carry">'+v.next+'</td></tr>').join("");
+ id("traceSummary").textContent="Endpoint words: "+b.numbers.join(", ")+" · scores: "+b.scores.join(", ")+" · score defect: "+b.delta+" · final carry: "+t.end;
+}
+id("mode").addEventListener("change",()=>{mode=id("mode").value;rotation=0;pick=0;render()});
+id("reverse").addEventListener("click",()=>{flip=!flip;render()});
+id("rotate").addEventListener("click",()=>{rotation=(rotation+1)%presets[mode].length;pick=0;render()});
+id("reset").addEventListener("click",()=>{mode="balanced";id("mode").value=mode;flip=false;rotation=0;pick=0;render()});
+id("theme").addEventListener("click",()=>{const light=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=light?"light":"dark";id("theme").textContent=light?"Dark mode":"Light mode"});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "source_manifest": "c09ac62ec59e766914ca35e1e8c5560542a0daa2cff3bcb48d387d6516826b4b",
+  "sample0": {
+    "permutation": [
+      0,
+      1,
+      5,
+      2,
+      4,
+      3
+    ],
+    "translation": [
+      1,
+      2,
+      0,
+      1,
+      0,
+      2
+    ],
+    "shears": [],
+    "edge_counts_by_residue_0_to_5": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      14
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathrm E}
+\title{Carry obstructions to the direct Hill 112-cap residue lift}
+\author{0thernes research working note}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a particular proposed digit construction for the Behrend-type coefficient in Tao's optimization problem 4c. For the normalized published Hill 112-cap in its original affine coordinates, every integer radix \(B\ge3\) admits three distinct words of six digits whose tags lie in the cap, whose digit multisets agree, and whose integer encodings form a three-term arithmetic progression. The existence theorem is formalized in Lean 4.35.0. Additional exact symbolic-witness hypergraphs certify that, for \(B\ge12\), every retained subset that protects \emph{all} additive-score fibers has at most 85 tags. This excludes the required 92-tag threshold for the proposed sub-2 two-loss construction. It is not a bound on the general 4c coefficient, and does not exclude different affine coordinates, selected clean fibers, or nonlocal constructions.
+\end{abstract}
+\section{Definitions and the conditional target}
+Let \(C\subset\F_3^6\) be the specific normalized 112-cap obtained from the seven-row generator matrix published by Yves Edel \cite{edel}. The first six coordinates of each column are multiplied by its nonzero seventh coordinate. This normalizes the seventh coordinate to one. The numerical fixture has 112 distinct vectors; independent arithmetic checks verified all \(112\cdot111=12432\) ordered distinct pairs.
+
+For a word \(w=(w_0,\ldots,w_5)\in\{0,\ldots,B-1\}^6\), let
+\[
+ \E_B(w)=\sum_{i=0}^5 w_iB^i,\quad
+ \tau(w)=(w_i\bmod3)_{i=0}^{5},\quad
+ S_f(w)=\sum_{i=0}^5 f(w_i).
+\]
+For \(T\subseteq C\) the full residue lift consists of all words with \(\tau(w)\in T\). Call \(T\) \emph{all-fiber safe} if no three distinct integer encodings in this lift form an AP with equal \(S_f\) for the intended position-independent scalar score \(f\). The counterexamples below have equal complete digit multisets, so they defeat every such \(f\), even if chosen after the tags.
+
+If a valid block construction of \(K\) tags out of \(3^6\) could be tensored over \(d/6\) blocks, keeping the asymptotic fraction \((K^{1/6}/3)^d\), and the score label count were \(B^{2+o(1)}\), the balanced two-loss model would give the candidate
+\[
+ C_{\rm model}(K)=2\sqrt{\frac{2\ln(3/K^{1/6})}{\ln2}}.
+\]
+Here the actual carry-safe construction and the all-scale passage are indispensable. The formula is a conditional model, not a universal characterization of all constructions. It yields
+\[
+ C_{\rm model}(K)<2
+ \iff K>3^6/8=729/8
+ \iff K\ge92
+\]
+for integer \(K\). In particular \(K=112\) suggests \(1.8982167359\), but has not established that coefficient.
+
+\section{An all-radix direct-lift obstruction}
+\begin{theorem}[Natural-coordinate Hill112 obstruction]
+For every integer \(B\ge3\), there exist three words \(x,y,z\) in the full residue lift of the specified \(C\), each of length six, with
+\[
+ \E_B(x)<\E_B(y)<\E_B(z),\qquad
+ \E_B(x)+\E_B(z)=2\E_B(y),\qquad
+ S_f(x)=S_f(y)=S_f(z)
+\]
+for every scalar function \(f\colon\Z\to\Z\).
+\end{theorem}
+\begin{proof}
+The proof uses two templates in least-significant-digit order. For odd \(B=2k+1\), define
+\[
+ O:\quad (1,k+1,0),\quad(k+1,0,1),\quad(0,k+1,1).
+\]
+The coordinate difference \(x+z-2y=(-B,B+1,-1)\) has weighted sum zero. For even \(B=2k\), define
+\[
+ E:\quad(0,1,k,0),\quad(k,0,0,1),\quad(0,0,k,1).
+\]
+Its difference is \((-B,1,B,-1)\), again with weighted sum zero. Each template uses identical digit multisets. Adding a constant to all digits preserves both properties. Placing it in consecutive coordinates and filling the remaining positions with digits common to all three words also preserves both properties. The encoded difference between the middle and first word is \(k(B+1)>0\) for \(O\) and \(k(B-1)(B+1)>0\) for \(E\), multiplied by the appropriate power of \(B\).
+
+Use the following exact choices. The start coordinate is zero-based, and the common other digits are given in order.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+\(B\bmod6\) & Template & Shift & Start & Common digits\\
+\midrule
+0&E&1&0&1,2\\
+1&O&1&0&0,0,0\\
+2&E&0&0&0,1\\
+3&O&1&1&0,1,0\\
+4&E&0&0&0,1\\
+5&O&0&0&1,0,1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(B\ge4\), all displayed digits are in the radix range. Increasing \(B\) by six increases \(k\) by three, preserving every tag residue. The tags for the six cases belong to \(C\) by exact membership in the normalized source list. For \(B=3\), the words
+\[
+ (2,0,0,2,0,1),\quad(2,0,0,0,2,1),\quad(2,0,0,1,0,2)
+\]
+encode \(299,407,515\) respectively and supply the remaining case. These choices, all digit bounds, tag membership, midpoint equality, strict ordering, and the score equality for arbitrary \(f\) are checked in the Lean theorem \texttt{FourC.Hill112.all\_bases} and its supporting lemmas. The normalized source list is independently matched to the matrix fixture.
+\end{proof}
+
+\section{Restricting the tag subset}
+A single bad triple invalidates the full lift, but perhaps a small number of tags could be removed. For each proper AP with equal multisets, form a hyperedge from the distinct tags of its three words. An all-fiber safe subset must omit at least one member of every such edge. Pairwise disjoint hyperedges force at least their number of deletions. An exact minimum transversal can sometimes give a larger bound.
+
+\begin{lemma}[Parametric witness transfer]
+Fix a reference radix \(B_0\) and an AP of words with a common digit multiset. Suppose every occurrence of digit \(a\) is replaced by \(a+t_a(B-B_0)/2\), with \(t_a\in\{0,1,2\}\). For \(B\ge B_0\) and \(B\equiv B_0\bmod6\), digit bounds, integer tags and multiset equality are preserved. If the original signed carry sequence has \(c_0=c_6=0\) and
+\[
+ t_{x_i}+t_{z_i}-2t_{y_i}=2c_{i+1}
+\]
+for each coordinate \(i\), its carry equations stay valid for every such \(B\).
+\end{lemma}
+\begin{proof}
+A slope of \(0,1,2\) shifts a digit by \(0,(B-B_0)/2,B-B_0\) respectively, preserving the interval \([0,B-1]\). The shift is divisible by three. A common map of digit values preserves the multiset equality. The original equation \(\delta_i+c_i=B_0c_{i+1}\) gains precisely \((B-B_0)c_{i+1}\) under the slope condition, yielding the claimed equality. The stored certificates also directly verify noncollapse of the encodings for all relevant scales; equivalently, the permitted digit maps are checked on each witness. Summing the signed carry identities with radix weights gives the midpoint equation.
+\end{proof}
+
+\begin{theorem}[Scoped full-fiber deletion bound]
+For \(B\ge12\), an all-fiber-safe subset \(T\) of the natural-coordinate full residue lift of \(C\) has \(|T|\le85\), for every position-independent additive score \(f\).
+\end{theorem}
+\begin{proof}
+The following certificate counts bound the surviving tags. The certificate type indicates whether a disjoint edge matching or exact minimum-transversal replay is used; an upper bound on surviving tags is sufficient.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+\(B\bmod6\) & Necessary deletions & Survivor upper bound & Certificate\\
+\midrule
+0&38&74&Exact listed-motif transversal\\
+1&39&73&Disjoint parametric supports\\
+2&32&80&Disjoint parametric supports\\
+3&27&85&Exact stable-support transversal\\
+4&38&74&Disjoint parametric supports\\
+5&32&80&Exact listed-motif transversal\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each hyperedge is bound to exact integer-digit witnesses and either a template stable in the specified residue class or the affine carry lemma. The odd divisible-by-three case has 211 stable supports, 27 minimum necessary deletions, and an independently checked component recurrence. The nonzero residues 1, 2 and 4 have 1188 verified symbolic supports across the reference radices, including a weaker finite control at \(B=4\). The largest survivor upper bound in the table is 85. These deletion certificates are computational, not end-to-end Lean proofs; the source code and complete witnesses accompany the working note.
+\end{proof}
+
+\section{Scientific boundary and next tests}
+For the particular all-fiber, natural-coordinate model the bound \(K\le85\) gives \(C_{\rm model}(K)\ge 2.03318602795\) by the conditional formula. This does not bound the optimal Behrend coefficient: affine transformations of the finite-field cap do not commute with radix carries, a selected fiber need not protect all fibers, and non-product constructions may change both loss mechanisms. In particular a finite motif-free subset is not a carry-safe construction or an asymptotic theorem. A credible sub-2 claim requires a new construction or a full carry-aware transfer, with exact counting, asymptotics and all-scale extension. No novelty, peer review, registration, DOI, accepted catalogue record or Palomar verification is claimed here.
+
+\section*{Reproduction}
+The accompanying sources bind the exact matrix, Lean statements, axiom reports, fresh kernel receipt and Python certificates by SHA-256. Rebuild the Lean module using Lean 4.35.0, then replay with \texttt{leanchecker --fresh Hill112}. The independently checked Python packets preserve exact original source data. The Lean theorem covers the all-base existence result for the encoded list; the stronger 85-tag deletion theorem uses the explicit computational certificates.
+
+\begin{thebibliography}{1}
+\bibitem{edel} Yves Edel, \emph{A 112 cap in AG(6,3)}. Published numerical generator matrix, \url{https://www.yvesedel.de/Matritzen/CAPs/details/(112,6,3).html}.
+\end{thebibliography}
+\end{document}

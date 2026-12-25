@@ -1,0 +1,289 @@
+{
+  "direct": {
+    "sourceManifestSha256": "3011a6f9ad2ee99544618236a3ed0001a718e7a984c75ac2f0f4518dcebe5854",
+    "files": {
+      "hill112.matrix": {
+        "originalSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310",
+        "publicSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310"
+      },
+      "README.md": {
+        "originalSha256": "c51ed1bd3f31d9345bd76127aad762e3936ced0585c51be3aeee7e6bb87b53a3",
+        "publicSha256": "e0d523512a94cf477e32e637f50db191e70328e41119f1cc65090a377f1e83a4"
+      },
+      "result.json": {
+        "originalSha256": "d2568627b6aaffa80d5ab14e0076498cf42015d6ba852ab6288017a481aaed15",
+        "publicSha256": "d2568627b6aaffa80d5ab14e0076498cf42015d6ba852ab6288017a481aaed15"
+      },
+      "verify.py": {
+        "originalSha256": "6c3f70997ccd7d40a7341ccf8f80328ec38fb5a7cb0f4b2b019d3a036eb50c72",
+        "publicSha256": "6c3f70997ccd7d40a7341ccf8f80328ec38fb5a7cb0f4b2b019d3a036eb50c72"
+      }
+    }
+  },
+  "odd-broader": {
+    "sourceManifestSha256": "5f68769938f5ca7ae5d9bb493c7a8537639449e40a21914ab1fd1180f337462b",
+    "files": {
+      "candidates.json": {
+        "originalSha256": "2ad127181b74adc8d169169894e4a6976c11b6c0108eba5874c9131766466e62",
+        "publicSha256": "2ad127181b74adc8d169169894e4a6976c11b6c0108eba5874c9131766466e62"
+      },
+      "hill112.matrix": {
+        "originalSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310",
+        "publicSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310"
+      },
+      "README.md": {
+        "originalSha256": "a9f0f68ca172c819104246fe2a5440d77f2445fde3e0883ff18916b2183e0a8e",
+        "publicSha256": "0e4b62a39a2bb3da43da67d3ad951dcc263c37d38e2ee34c1d2400ba5aa3f562"
+      },
+      "result.json": {
+        "originalSha256": "babf7b8b6b90fa054891dc785db5dcf888e5423cb0822df4348a97c3c2dd3bdd",
+        "publicSha256": "babf7b8b6b90fa054891dc785db5dcf888e5423cb0822df4348a97c3c2dd3bdd"
+      },
+      "verify.py": {
+        "originalSha256": "e25fbc9b5bedf4bbe27b8881212f29ceb0a9f6d6801c05f7aa08dc49ed7af291",
+        "publicSha256": "e25fbc9b5bedf4bbe27b8881212f29ceb0a9f6d6801c05f7aa08dc49ed7af291"
+      }
+    }
+  },
+  "residue124": {
+    "sourceManifestSha256": "f1fdebc9eb64b70c03dc40fa845b96701b52e5f59dd8582117b4bf0fad441fe0",
+    "files": {
+      "base-10.json": {
+        "originalSha256": "957c7add93cbc7db0ef2f7cffa34a75f1acb0eae678a62e78fd95dd5134806bd",
+        "publicSha256": "ca7f685def8e5685ed461e0edc25e865d9b592e40dc3c1bb47a29791f421e03f"
+      },
+      "base-4.json": {
+        "originalSha256": "cbe631e14032a3ba715ef063a50ccc5ff2e4503e3d27477bb5d21ca246c39ac8",
+        "publicSha256": "211c37c0309627e91568a0e9ab0364371dd49517902dfb81f51eeb60d2949b96"
+      },
+      "base-7.json": {
+        "originalSha256": "3b66b6ddd14a1d510f13b5326560daccfe740a14068022a9ce6c614c1be79d1a",
+        "publicSha256": "5308b1b3c341fc6ad1bb99e59a14f832089d1da864c20cff935dc5e427999e13"
+      },
+      "base-8.json": {
+        "originalSha256": "a00e59069060b09d37279a9f46d6885c53cf14f5a15e60ee3543d520a0a2f717",
+        "publicSha256": "ae976017b1b64be1cc08f8f080c059d7d655ae6a7b83282815a50ad59fd75ab8"
+      },
+      "EXIT.txt": {
+        "originalSha256": "91edf34a2966b34e929f32384626aff084e9099f73925d330b6dfb3b35f4a41a",
+        "publicSha256": "91edf34a2966b34e929f32384626aff084e9099f73925d330b6dfb3b35f4a41a"
+      },
+      "improve_matching.py": {
+        "originalSha256": "d9741fa4b1a9839d9f006aa5a24d17cda3c05e7a58c8375bf193939c00db1a21",
+        "publicSha256": "d9741fa4b1a9839d9f006aa5a24d17cda3c05e7a58c8375bf193939c00db1a21"
+      },
+      "independent-check.json": {
+        "originalSha256": "812ec5c309e44141216f657eb79e2cc3a46feabc978b121e40904dfe8b327e96",
+        "publicSha256": "26671266db8e9d8175fee175a99697d7e33d4d73d6b6e0ce9f5b014c826c378c"
+      },
+      "README.md": {
+        "originalSha256": "5ec74931e4f9a757a188a34a246c293612bc566b4e883252252716cce184643a",
+        "publicSha256": "73cff6d1d107bb87bd58818ae437148f4e69ebf5f48b60752cf9fa2ab7327ed0"
+      },
+      "replay-optimized.log": {
+        "originalSha256": "032bc5eae4cbc3f6a10a8af5cbaea673d83eb1368b0c4180bb99c3f70f0159e5",
+        "publicSha256": "e3088f2e8565be21a830e21e2669166faf009863ca6fb21888ed2ebf4ec5ba7d"
+      },
+      "replay.log": {
+        "originalSha256": "032bc5eae4cbc3f6a10a8af5cbaea673d83eb1368b0c4180bb99c3f70f0159e5",
+        "publicSha256": "e3088f2e8565be21a830e21e2669166faf009863ca6fb21888ed2ebf4ec5ba7d"
+      },
+      "search.py": {
+        "originalSha256": "e5254155f0e2b97759b256d549548388472e9855bb26858e5975eb1fb704dea7",
+        "publicSha256": "e5254155f0e2b97759b256d549548388472e9855bb26858e5975eb1fb704dea7"
+      },
+      "verify_certificate.py": {
+        "originalSha256": "bbca8921acd200e715acdb4615dcf510c3a80d2bb33cfb15c4f8f6262cc1275b",
+        "publicSha256": "bbca8921acd200e715acdb4615dcf510c3a80d2bb33cfb15c4f8f6262cc1275b"
+      }
+    }
+  },
+  "transformed": {
+    "sourceManifestSha256": "c09ac62ec59e766914ca35e1e8c5560542a0daa2cff3bcb48d387d6516826b4b",
+    "files": {
+      "hill112.matrix": {
+        "originalSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310",
+        "publicSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310"
+      },
+      "input.json": {
+        "originalSha256": "d3cee7a80b1e99565ef9657a68374d905764ed1083b5a87f491e4b1db899903e",
+        "publicSha256": "d3cee7a80b1e99565ef9657a68374d905764ed1083b5a87f491e4b1db899903e"
+      },
+      "rational-lift.py": {
+        "originalSha256": "e0144da4e838dafe077f0d895d255abc9ee8c5ddb6401701b59ed7efd452a024",
+        "publicSha256": "e0144da4e838dafe077f0d895d255abc9ee8c5ddb6401701b59ed7efd452a024"
+      },
+      "rational-result.json": {
+        "originalSha256": "ed0d44520c7a9e243771a590e62003fa06e3a0b0d44813b9a2a144844e382cd0",
+        "publicSha256": "ed0d44520c7a9e243771a590e62003fa06e3a0b0d44813b9a2a144844e382cd0"
+      },
+      "README.md": {
+        "originalSha256": "64f414e0961031d04c3609b371f3a91263dea6abe3f4a73e5275ea8542a43677",
+        "publicSha256": "b2e0fbb068717cf90414f88095b51d16f966c524d3a5d6dadb67e44d04d46ab6"
+      },
+      "result.json": {
+        "originalSha256": "e23bad439a1f2510e075b3e9e3085752d335cac04e471e801a8e47a57dd75794",
+        "publicSha256": "e23bad439a1f2510e075b3e9e3085752d335cac04e471e801a8e47a57dd75794"
+      },
+      "verify.py": {
+        "originalSha256": "882d7bcd7c8d071f3107c53b0fc128e40b2e32283f72e1d3f8c16c9f0836e2a0",
+        "publicSha256": "882d7bcd7c8d071f3107c53b0fc128e40b2e32283f72e1d3f8c16c9f0836e2a0"
+      }
+    }
+  },
+  "formal": {
+    "sourceManifestSha256": "3ad1e09751f8326c615e34e9bca10adf24c329a9ecbea35ddc651c5e8caa9fe2",
+    "files": {
+      "Hill112.lean": {
+        "originalSha256": "2f506179229f57d9ffe3642b731b3712984dd5c17d3f7e778deec44e0722c19a",
+        "publicSha256": "e721184ded65020a0dac312a3d68cbab9e06e47d368a825dfb38064d7419507d"
+      },
+      "hill112.matrix": {
+        "originalSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310",
+        "publicSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310"
+      },
+      "verify_source.py": {
+        "originalSha256": "f5302e5818c898818498dfe1b159d9dc5e2e80b05cc72e156871f05991257b95",
+        "publicSha256": "65ec6fc503bae83ecea77c08204b19bb31e2fb48504364907f0de133ec44438b"
+      },
+      "source-binding.json": {
+        "originalSha256": "4d368d33dfd713450f7afc92a08f0ee7d58ca51648ed116aa82d07fbc5f9da85",
+        "publicSha256": "55f0808bb5d7f81a3c7fad6b9199707bf666c3ac8e44a3fefe299a6af202f84e"
+      },
+      "build.log": {
+        "originalSha256": "db0775ec526c35e9ee1a5d4ec1347c07e7020d55968693d192465ba7e60eed1c",
+        "publicSha256": "d2a8b0180e8f89351281c37bec09466d546914938f75ee458fe3a15fcc59ba39"
+      },
+      "fresh.log": {
+        "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "publicSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "kernel-receipt.json": {
+        "originalSha256": "49aa3fda488347edfc47dfe2bfddc99a154c268898484242d5fed3bd54d00022",
+        "publicSha256": "1bb33f8685d84465fd1139162eb5dbb3cb55b4eba552c15b42e0740ad1a6fbb2"
+      },
+      "Hill112-Obstruction.tex": {
+        "originalSha256": "b9ef60d84dddf97a2178bbb96688b24f600837c7f1dbea4dc7ee242c36345c61",
+        "publicSha256": "3855dfcfaf64092f73d7e475973fbf953555268a5a4dd3428ec95937ee1e47c0"
+      },
+      "Hill112-Obstruction.pdf": {
+        "originalSha256": "30b657442a5a4a759bb433395f6d81f4867a409ad11bcc46c46327a492f527eb",
+        "publicSha256": "30b657442a5a4a759bb433395f6d81f4867a409ad11bcc46c46327a492f527eb"
+      },
+      "latex-build.log": {
+        "originalSha256": "6632c6ede0fbeb5ecd806ea3462621699069096139e5e02912276894fd4253d2",
+        "publicSha256": "426d4ea9bec2e195f4dc9bfc663baee75206c9d859fc0a9f8ef7a48eb6e77d9c"
+      }
+    }
+  },
+  "weighted": {
+    "sourceManifestSha256": "c79ece25f0aaa9028d6ddff976d1a43e93555d38487592a08adbdfc51a0b0ac9",
+    "files": {
+      "EXIT.txt": {
+        "originalSha256": "556293b1bc0d1f5f5095f5792d4913ca9c2508781d484081c7a89d0b2820c8e1",
+        "publicSha256": "556293b1bc0d1f5f5095f5792d4913ca9c2508781d484081c7a89d0b2820c8e1"
+      },
+      "fiber_cycles.py": {
+        "originalSha256": "1b768706c7befe5024c8b08a880a3ddfa4cb35fc89a9defa1fbdff4b857542da",
+        "publicSha256": "1b768706c7befe5024c8b08a880a3ddfa4cb35fc89a9defa1fbdff4b857542da"
+      },
+      "fiber-cycles-B3.json": {
+        "originalSha256": "5316b2b8148fec20841075d0de0dc06c2c1648a235f3abb1f4b267b65f3de22c",
+        "publicSha256": "f442848902926cc1669ee851a0444be348321ff3a23ec215aa0f9139db66ced9"
+      },
+      "lift_cycles.py": {
+        "originalSha256": "3264902dcb64fcd8173e795bc4206fb3161f0f079dc4a103c6f39d9bb5078345",
+        "publicSha256": "3264902dcb64fcd8173e795bc4206fb3161f0f079dc4a103c6f39d9bb5078345"
+      },
+      "liftable-fiber-cycles.json": {
+        "originalSha256": "5e15a4f774919e9940441b5fcfd2a6262ec572643cb2f07e025f5affbe718f3f",
+        "publicSha256": "899f0b09c899e7291cc1b02f63afcae4cb514fb7b8f4bf574a8cb56dad087a08"
+      },
+      "limited_base9.py": {
+        "originalSha256": "299c51129035262d6b6553241a27544d6e6599c45d59bd624c921a66094f7f3e",
+        "publicSha256": "299c51129035262d6b6553241a27544d6e6599c45d59bd624c921a66094f7f3e"
+      },
+      "limited-B9.json": {
+        "originalSha256": "9fdabd7bff2144444df8420308a1276ab2b5e3595a05ce7593ee91508567c639",
+        "publicSha256": "67172bffc3466c3623ae5f134705d7fc01a4dda9fa629fc038cd69e7391318bb"
+      },
+      "README.md": {
+        "originalSha256": "5b85bc3ec0e50a1b4de73a5d3c675e183fafc38ad878c5f09cbfe624433e7301",
+        "publicSha256": "3aa0a6b0e49a0410597dbb2896ec1034b75f7cdffd6018e5099ba5e81f790ef2"
+      },
+      "search-B3.json": {
+        "originalSha256": "38bfce773fb5fb575b967a567673b130282f69aa877bca5e79bee29147678585",
+        "publicSha256": "e84a5b7bcaa43ed864e0cecff094d8eb870f797e3a6ce609c5bd09b6347f9ef6"
+      },
+      "signed_search.py": {
+        "originalSha256": "28d697edda2e540f9a0a661d61dd1af180ab7b5c9bf06c45999f3c9698bc246f",
+        "publicSha256": "28d697edda2e540f9a0a661d61dd1af180ab7b5c9bf06c45999f3c9698bc246f"
+      },
+      "signed-B3.json": {
+        "originalSha256": "8974bd4eb6daf066de4ebd5d272f1e92e6c5251abaf0867b1c74645fb7f0a96b",
+        "publicSha256": "d26d8e7a6ada0135dd96ba8c1332e72d282355e500b506cd02bea5d81838c4fa"
+      },
+      "verification.json": {
+        "originalSha256": "05f870e4be859bb8e1c248ab44ba4f1f5c27b6e178398f99bf17a396ecc6e319",
+        "publicSha256": "f2f1f68e99011fd4236cdcbb1fdbef1bf00812697678c001a3ba3abc0feb000b"
+      },
+      "verify-optimized.log": {
+        "originalSha256": "1c21f474c955051a51ae5c99551d246be5fd6fe5da44bbfd3133c29ff42e4823",
+        "publicSha256": "0f48cc21875b72afb65d3dbdab7c2127528da320c97402efec1ad905032a8c1f"
+      },
+      "verify.log": {
+        "originalSha256": "1c21f474c955051a51ae5c99551d246be5fd6fe5da44bbfd3133c29ff42e4823",
+        "publicSha256": "0f48cc21875b72afb65d3dbdab7c2127528da320c97402efec1ad905032a8c1f"
+      },
+      "verify.py": {
+        "originalSha256": "50aa0d35f6e3ec074563d1131c9b2d56526dabe6d24db887ab4238d5ef987891",
+        "publicSha256": "50aa0d35f6e3ec074563d1131c9b2d56526dabe6d24db887ab4238d5ef987891"
+      },
+      "weighted_search.py": {
+        "originalSha256": "9f83b37f1220826d9e29440f12e673eb72bf0a662740811a435f47449e7f2253",
+        "publicSha256": "9f83b37f1220826d9e29440f12e673eb72bf0a662740811a435f47449e7f2253"
+      }
+    }
+  },
+  "selected-scores": {
+    "sourceManifestSha256": "2ae3819daa218ffba327bb5402aaaf36a2c3b0be986a81b3d4af2433eb7b16ed",
+    "files": {
+      "cross-block-result.json": {
+        "originalSha256": "680c14db466e4178f1acf7025653fc964aad9cc24bd72a90c7c7c57640b24640",
+        "publicSha256": "680c14db466e4178f1acf7025653fc964aad9cc24bd72a90c7c7c57640b24640"
+      },
+      "cross-block.py": {
+        "originalSha256": "8ded686350397a45792d991b7fa0e26e04e63245c48b514842b95a6c2219d24f",
+        "publicSha256": "8ded686350397a45792d991b7fa0e26e04e63245c48b514842b95a6c2219d24f"
+      },
+      "hill112.matrix": {
+        "originalSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310",
+        "publicSha256": "151152e642c7305677cb2a419a241972cb47ca6e0487fb831cfcc0e8293f1310"
+      },
+      "improve.py": {
+        "originalSha256": "49fa1391e014369bbc24cab2df519d3435a289aabbdb5c183876edab4b50431a",
+        "publicSha256": "49fa1391e014369bbc24cab2df519d3435a289aabbdb5c183876edab4b50431a"
+      },
+      "improved-result.json": {
+        "originalSha256": "0c7d80cbbf1bf7f89caf8e6fad5d5fb7520de340360802459ac3f9495bec8959",
+        "publicSha256": "0c7d80cbbf1bf7f89caf8e6fad5d5fb7520de340360802459ac3f9495bec8959"
+      },
+      "orientation.json": {
+        "originalSha256": "9395eb0e663d1fb7c888f3e5abcf915ca3cc169ca464e30b42b822e5d57921d6",
+        "publicSha256": "9395eb0e663d1fb7c888f3e5abcf915ca3cc169ca464e30b42b822e5d57921d6"
+      },
+      "README.md": {
+        "originalSha256": "b72a5ca5e03fdc42ee0d612428ed4dbe0b9cfdbca3f72232e0acd68dd5de227f",
+        "publicSha256": "6ec66bb39f20033bac9e8365dd733161b027389661443ee862e1f56849bc3469"
+      },
+      "result.json": {
+        "originalSha256": "6d010d050a942c39020de2b032f7593e8a3903dffdd2c76d6ded1c758093cb86",
+        "publicSha256": "6d010d050a942c39020de2b032f7593e8a3903dffdd2c76d6ded1c758093cb86"
+      },
+      "verify.py": {
+        "originalSha256": "c10880bc1fa71bb76debc45cbc0600a097b18cababdb16e3a1bab3b72250396b",
+        "publicSha256": "c10880bc1fa71bb76debc45cbc0600a097b18cababdb16e3a1bab3b72250396b"
+      }
+    }
+  }
+}

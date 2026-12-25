@@ -1,0 +1,276 @@
+{
+  "base": 15,
+  "block_width": 6,
+  "block_radix": 11390625,
+  "blocks": [
+    {
+      "words": [
+        5171,
+        1719251,
+        3433331
+      ],
+      "scores": [
+        367,
+        367,
+        355
+      ],
+      "delta": -12,
+      "carry": [
+        {
+          "i": 0,
+          "x": 11,
+          "y": 11,
+          "z": 11,
+          "defect": 0,
+          "carry_in": 0,
+          "carry_out": 0
+        },
+        {
+          "i": 1,
+          "x": 14,
+          "y": 1,
+          "z": 3,
+          "defect": 15,
+          "carry_in": 0,
+          "carry_out": 1
+        },
+        {
+          "i": 2,
+          "x": 7,
+          "y": 6,
+          "z": 4,
+          "defect": -1,
+          "carry_in": 1,
+          "carry_out": 0
+        },
+        {
+          "i": 3,
+          "x": 1,
+          "y": 14,
+          "z": 12,
+          "defect": -15,
+          "carry_in": 0,
+          "carry_out": -1
+        },
+        {
+          "i": 4,
+          "x": 0,
+          "y": 3,
+          "z": 7,
+          "defect": 1,
+          "carry_in": -1,
+          "carry_out": 0
+        },
+        {
+          "i": 5,
+          "x": 0,
+          "y": 2,
+          "z": 4,
+          "defect": 0,
+          "carry_in": 0,
+          "carry_out": 0
+        }
+      ]
+    },
+    {
+      "words": [
+        5171,
+        2668429,
+        5331687
+      ],
+      "scores": [
+        367,
+        355,
+        355
+      ],
+      "delta": 12,
+      "carry": [
+        {
+          "i": 0,
+          "x": 11,
+          "y": 4,
+          "z": 12,
+          "defect": 15,
+          "carry_in": 0,
+          "carry_out": 1
+        },
+        {
+          "i": 1,
+          "x": 14,
+          "y": 10,
+          "z": 5,
+          "defect": -1,
+          "carry_in": 1,
+          "carry_out": 0
+        },
+        {
+          "i": 2,
+          "x": 7,
+          "y": 9,
+          "z": 11,
+          "defect": 0,
+          "carry_in": 0,
+          "carry_out": 0
+        },
+        {
+          "i": 3,
+          "x": 1,
+          "y": 10,
+          "z": 4,
+          "defect": -15,
+          "carry_in": 0,
+          "carry_out": -1
+        },
+        {
+          "i": 4,
+          "x": 0,
+          "y": 7,
+          "z": 0,
+          "defect": -14,
+          "carry_in": -1,
+          "carry_out": -1
+        },
+        {
+          "i": 5,
+          "x": 0,
+          "y": 3,
+          "z": 7,
+          "defect": 1,
+          "carry_in": -1,
+          "carry_out": 0
+        }
+      ]
+    }
+  ],
+  "balanced": {
+    "words": [
+      7879656924861261223508583296,
+      3943649897769893683442797376,
+      7642870678526143377011456
+    ],
+    "score_histograms": [
+      {
+        "355": 2,
+        "367": 2
+      },
+      {
+        "355": 2,
+        "367": 2
+      },
+      {
+        "355": 2,
+        "367": 2
+      }
+    ],
+    "score_totals": [
+      1444,
+      1444,
+      1444
+    ],
+    "digit_histograms": [
+      {
+        "0": 5,
+        "1": 2,
+        "3": 1,
+        "4": 3,
+        "5": 1,
+        "7": 4,
+        "11": 4,
+        "12": 2,
+        "14": 2
+      },
+      {
+        "1": 2,
+        "2": 2,
+        "3": 4,
+        "4": 2,
+        "6": 2,
+        "7": 2,
+        "9": 2,
+        "10": 4,
+        "11": 2,
+        "14": 2
+      },
+      {
+        "0": 5,
+        "1": 2,
+        "3": 1,
+        "4": 3,
+        "5": 1,
+        "7": 4,
+        "11": 4,
+        "12": 2,
+        "14": 2
+      }
+    ],
+    "proper_ap": true,
+    "equal_score_histograms": true,
+    "score_defect": 0,
+    "gap": -3936007027091367540065785920
+  },
+  "pair": {
+    "words": [
+      58900927046,
+      30395075797376,
+      60731250667706
+    ],
+    "score_histograms": [
+      {
+        "367": 2
+      },
+      {
+        "355": 1,
+        "367": 1
+      },
+      {
+        "355": 2
+      }
+    ],
+    "score_totals": [
+      734,
+      722,
+      710
+    ],
+    "digit_histograms": [
+      {
+        "0": 4,
+        "1": 2,
+        "7": 2,
+        "11": 2,
+        "14": 2
+      },
+      {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 1,
+        "6": 1,
+        "7": 1,
+        "9": 1,
+        "10": 2,
+        "11": 1,
+        "14": 1
+      },
+      {
+        "0": 1,
+        "3": 1,
+        "4": 3,
+        "5": 1,
+        "7": 2,
+        "11": 2,
+        "12": 2
+      }
+    ],
+    "proper_ap": true,
+    "equal_score_histograms": false,
+    "score_defect": 0,
+    "gap": 30336174870330
+  },
+  "permutation_and_endpoint_swap_checks": 48,
+  "negative_controls": [
+    "A+B score defect zero but unequal score totals",
+    "remove last block breaks score histogram equality",
+    "add 1 to first endpoint breaks integer AP"
+  ],
+  "scope": "Exact finite base-15 square-digit score histogram obstruction only; not a global bound, formal Lean result, or priority claim."
+}

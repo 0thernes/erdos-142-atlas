@@ -1,0 +1,22 @@
+(function(){
+const checks=[];const run=(name,f)=>{try{if(!f())throw Error("assertion false");checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:String(e)})}};
+const el=x=>document.getElementById(x);
+const click=x=>el(x).click();
+const select=v=>{el("mode").value=v;el("mode").dispatchEvent(new Event("change",{bubbles:true}))};
+run("four balanced block rows",()=>document.querySelectorAll("#board [data-pick]").length===4);
+run("exact AP receipt",()=>el("words").textContent.includes("7879656924861261223508583296")&&assemble(sequence()).proper);
+run("equal score histograms",()=>el("diagnosis").textContent.includes("Exact collision")&&assemble(sequence()).sameHist);
+run("all totals 1444",()=>assemble(sequence()).totals.every(x=>x===1444n));
+run("selected carry trace six digits",()=>{document.querySelector('[data-pick="2"]').click();return el("traceTitle").textContent.includes("block 3")&&document.querySelectorAll("#trace tr").length===6&&el("traceSummary").textContent.includes("final carry: 0")});
+run("reverse endpoints swaps exact integer words",()=>{const before=assemble(sequence());click("reverse");const after=assemble(sequence());return before.words[0]===after.words[2]&&before.words[2]===after.words[0]&&before.gap===-after.gap&&after.sameHist});
+run("rotate retains proper and equal histogram",()=>{click("rotate");return assemble(sequence()).proper&&assemble(sequence()).sameHist});
+run("single A defect minus twelve",()=>{select("singleA");const v=assemble(sequence());return v.delta===-12n&&v.proper&&!v.sameHist});
+run("single B defect plus twelve",()=>{select("singleB");const v=assemble(sequence());return v.delta===12n&&v.proper&&!v.sameHist});
+run("pair zero delta is not same score",()=>{select("pair");return el("diagnosis").textContent.includes("does not imply equal scores")&&!assemble(sequence()).sameScore});
+run("reset returns default",()=>{click("reset");return el("mode").value==="balanced"&&el("reverse").getAttribute("aria-pressed")==="false"&&assemble(sequence()).sameHist});
+run("theme switches",()=>{click("theme");return document.documentElement.dataset.theme==="light"});
+run("width does not overflow",()=>document.documentElement.scrollWidth<=innerWidth);
+run("no external dependencies",()=>document.querySelectorAll("script[src], link[rel=stylesheet]").length===0);
+const r=document.createElement("pre");r.id="qa";r.textContent=JSON.stringify({checks,width:innerWidth,scrollWidth:document.documentElement.scrollWidth});document.body.appendChild(r);
+if(window.parent!==window)window.parent.postMessage(r.textContent,"*");
+})();

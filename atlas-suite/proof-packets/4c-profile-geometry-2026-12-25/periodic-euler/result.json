@@ -1,0 +1,532 @@
+{
+  "periodic_witnesses": 64,
+  "width": 3,
+  "rows": [
+    {
+      "period": 1,
+      "padding": 0,
+      "length": 12,
+      "phase_gram_keys": 10,
+      "positive_edges": 12,
+      "total_edges": 12
+    },
+    {
+      "period": 2,
+      "padding": 1,
+      "length": 26,
+      "phase_gram_keys": 20,
+      "positive_edges": 26,
+      "total_edges": 26
+    },
+    {
+      "period": 3,
+      "padding": 1,
+      "length": 39,
+      "phase_gram_keys": 30,
+      "positive_edges": 39,
+      "total_edges": 39
+    },
+    {
+      "period": 4,
+      "padding": 1,
+      "length": 52,
+      "phase_gram_keys": 40,
+      "positive_edges": 52,
+      "total_edges": 52
+    },
+    {
+      "period": 5,
+      "padding": 4,
+      "length": 80,
+      "phase_gram_keys": 64,
+      "positive_edges": 75,
+      "total_edges": 80
+    },
+    {
+      "period": 6,
+      "padding": 1,
+      "length": 78,
+      "phase_gram_keys": 60,
+      "positive_edges": 78,
+      "total_edges": 78
+    },
+    {
+      "period": 7,
+      "padding": 3,
+      "length": 105,
+      "phase_gram_keys": 90,
+      "positive_edges": 105,
+      "total_edges": 105
+    },
+    {
+      "period": 8,
+      "padding": 5,
+      "length": 136,
+      "phase_gram_keys": 103,
+      "positive_edges": 120,
+      "total_edges": 136
+    },
+    {
+      "period": 9,
+      "padding": 7,
+      "length": 171,
+      "phase_gram_keys": 116,
+      "positive_edges": 135,
+      "total_edges": 171
+    },
+    {
+      "period": 10,
+      "padding": 9,
+      "length": 210,
+      "phase_gram_keys": 129,
+      "positive_edges": 150,
+      "total_edges": 210
+    },
+    {
+      "period": 11,
+      "padding": 0,
+      "length": 132,
+      "phase_gram_keys": 120,
+      "positive_edges": 132,
+      "total_edges": 132
+    },
+    {
+      "period": 12,
+      "padding": 1,
+      "length": 156,
+      "phase_gram_keys": 120,
+      "positive_edges": 156,
+      "total_edges": 156
+    },
+    {
+      "period": 13,
+      "padding": 2,
+      "length": 182,
+      "phase_gram_keys": 155,
+      "positive_edges": 182,
+      "total_edges": 182
+    },
+    {
+      "period": 14,
+      "padding": 3,
+      "length": 210,
+      "phase_gram_keys": 181,
+      "positive_edges": 210,
+      "total_edges": 210
+    },
+    {
+      "period": 15,
+      "padding": 4,
+      "length": 240,
+      "phase_gram_keys": 194,
+      "positive_edges": 225,
+      "total_edges": 240
+    },
+    {
+      "period": 16,
+      "padding": 5,
+      "length": 272,
+      "phase_gram_keys": 207,
+      "positive_edges": 240,
+      "total_edges": 272
+    },
+    {
+      "period": 17,
+      "padding": 6,
+      "length": 306,
+      "phase_gram_keys": 220,
+      "positive_edges": 255,
+      "total_edges": 306
+    },
+    {
+      "period": 18,
+      "padding": 7,
+      "length": 342,
+      "phase_gram_keys": 233,
+      "positive_edges": 270,
+      "total_edges": 342
+    },
+    {
+      "period": 19,
+      "padding": 8,
+      "length": 380,
+      "phase_gram_keys": 246,
+      "positive_edges": 285,
+      "total_edges": 380
+    },
+    {
+      "period": 20,
+      "padding": 9,
+      "length": 420,
+      "phase_gram_keys": 259,
+      "positive_edges": 300,
+      "total_edges": 420
+    },
+    {
+      "period": 21,
+      "padding": 10,
+      "length": 462,
+      "phase_gram_keys": 272,
+      "positive_edges": 315,
+      "total_edges": 462
+    },
+    {
+      "period": 22,
+      "padding": 11,
+      "length": 506,
+      "phase_gram_keys": 285,
+      "positive_edges": 330,
+      "total_edges": 506
+    },
+    {
+      "period": 23,
+      "padding": 12,
+      "length": 552,
+      "phase_gram_keys": 298,
+      "positive_edges": 345,
+      "total_edges": 552
+    },
+    {
+      "period": 24,
+      "padding": 13,
+      "length": 600,
+      "phase_gram_keys": 311,
+      "positive_edges": 360,
+      "total_edges": 600
+    },
+    {
+      "period": 25,
+      "padding": 14,
+      "length": 650,
+      "phase_gram_keys": 324,
+      "positive_edges": 375,
+      "total_edges": 650
+    },
+    {
+      "period": 26,
+      "padding": 15,
+      "length": 702,
+      "phase_gram_keys": 337,
+      "positive_edges": 390,
+      "total_edges": 702
+    },
+    {
+      "period": 27,
+      "padding": 16,
+      "length": 756,
+      "phase_gram_keys": 350,
+      "positive_edges": 405,
+      "total_edges": 756
+    },
+    {
+      "period": 28,
+      "padding": 17,
+      "length": 812,
+      "phase_gram_keys": 363,
+      "positive_edges": 420,
+      "total_edges": 812
+    },
+    {
+      "period": 29,
+      "padding": 18,
+      "length": 870,
+      "phase_gram_keys": 376,
+      "positive_edges": 435,
+      "total_edges": 870
+    },
+    {
+      "period": 30,
+      "padding": 19,
+      "length": 930,
+      "phase_gram_keys": 389,
+      "positive_edges": 450,
+      "total_edges": 930
+    },
+    {
+      "period": 31,
+      "padding": 20,
+      "length": 992,
+      "phase_gram_keys": 402,
+      "positive_edges": 465,
+      "total_edges": 992
+    },
+    {
+      "period": 32,
+      "padding": 21,
+      "length": 1056,
+      "phase_gram_keys": 415,
+      "positive_edges": 480,
+      "total_edges": 1056
+    },
+    {
+      "period": 33,
+      "padding": 22,
+      "length": 1122,
+      "phase_gram_keys": 428,
+      "positive_edges": 495,
+      "total_edges": 1122
+    },
+    {
+      "period": 34,
+      "padding": 23,
+      "length": 1190,
+      "phase_gram_keys": 441,
+      "positive_edges": 510,
+      "total_edges": 1190
+    },
+    {
+      "period": 35,
+      "padding": 24,
+      "length": 1260,
+      "phase_gram_keys": 454,
+      "positive_edges": 525,
+      "total_edges": 1260
+    },
+    {
+      "period": 36,
+      "padding": 25,
+      "length": 1332,
+      "phase_gram_keys": 467,
+      "positive_edges": 540,
+      "total_edges": 1332
+    },
+    {
+      "period": 37,
+      "padding": 26,
+      "length": 1406,
+      "phase_gram_keys": 480,
+      "positive_edges": 555,
+      "total_edges": 1406
+    },
+    {
+      "period": 38,
+      "padding": 27,
+      "length": 1482,
+      "phase_gram_keys": 493,
+      "positive_edges": 570,
+      "total_edges": 1482
+    },
+    {
+      "period": 39,
+      "padding": 28,
+      "length": 1560,
+      "phase_gram_keys": 506,
+      "positive_edges": 585,
+      "total_edges": 1560
+    },
+    {
+      "period": 40,
+      "padding": 29,
+      "length": 1640,
+      "phase_gram_keys": 519,
+      "positive_edges": 600,
+      "total_edges": 1640
+    },
+    {
+      "period": 41,
+      "padding": 30,
+      "length": 1722,
+      "phase_gram_keys": 532,
+      "positive_edges": 615,
+      "total_edges": 1722
+    },
+    {
+      "period": 42,
+      "padding": 31,
+      "length": 1806,
+      "phase_gram_keys": 545,
+      "positive_edges": 630,
+      "total_edges": 1806
+    },
+    {
+      "period": 43,
+      "padding": 32,
+      "length": 1892,
+      "phase_gram_keys": 558,
+      "positive_edges": 645,
+      "total_edges": 1892
+    },
+    {
+      "period": 44,
+      "padding": 33,
+      "length": 1980,
+      "phase_gram_keys": 571,
+      "positive_edges": 660,
+      "total_edges": 1980
+    },
+    {
+      "period": 45,
+      "padding": 34,
+      "length": 2070,
+      "phase_gram_keys": 584,
+      "positive_edges": 675,
+      "total_edges": 2070
+    },
+    {
+      "period": 46,
+      "padding": 35,
+      "length": 2162,
+      "phase_gram_keys": 597,
+      "positive_edges": 690,
+      "total_edges": 2162
+    },
+    {
+      "period": 47,
+      "padding": 36,
+      "length": 2256,
+      "phase_gram_keys": 610,
+      "positive_edges": 705,
+      "total_edges": 2256
+    },
+    {
+      "period": 48,
+      "padding": 37,
+      "length": 2352,
+      "phase_gram_keys": 623,
+      "positive_edges": 720,
+      "total_edges": 2352
+    },
+    {
+      "period": 49,
+      "padding": 38,
+      "length": 2450,
+      "phase_gram_keys": 636,
+      "positive_edges": 735,
+      "total_edges": 2450
+    },
+    {
+      "period": 50,
+      "padding": 39,
+      "length": 2550,
+      "phase_gram_keys": 649,
+      "positive_edges": 750,
+      "total_edges": 2550
+    },
+    {
+      "period": 51,
+      "padding": 40,
+      "length": 2652,
+      "phase_gram_keys": 662,
+      "positive_edges": 765,
+      "total_edges": 2652
+    },
+    {
+      "period": 52,
+      "padding": 41,
+      "length": 2756,
+      "phase_gram_keys": 675,
+      "positive_edges": 780,
+      "total_edges": 2756
+    },
+    {
+      "period": 53,
+      "padding": 42,
+      "length": 2862,
+      "phase_gram_keys": 688,
+      "positive_edges": 795,
+      "total_edges": 2862
+    },
+    {
+      "period": 54,
+      "padding": 43,
+      "length": 2970,
+      "phase_gram_keys": 701,
+      "positive_edges": 810,
+      "total_edges": 2970
+    },
+    {
+      "period": 55,
+      "padding": 44,
+      "length": 3080,
+      "phase_gram_keys": 714,
+      "positive_edges": 825,
+      "total_edges": 3080
+    },
+    {
+      "period": 56,
+      "padding": 45,
+      "length": 3192,
+      "phase_gram_keys": 727,
+      "positive_edges": 840,
+      "total_edges": 3192
+    },
+    {
+      "period": 57,
+      "padding": 46,
+      "length": 3306,
+      "phase_gram_keys": 740,
+      "positive_edges": 855,
+      "total_edges": 3306
+    },
+    {
+      "period": 58,
+      "padding": 47,
+      "length": 3422,
+      "phase_gram_keys": 753,
+      "positive_edges": 870,
+      "total_edges": 3422
+    },
+    {
+      "period": 59,
+      "padding": 48,
+      "length": 3540,
+      "phase_gram_keys": 766,
+      "positive_edges": 885,
+      "total_edges": 3540
+    },
+    {
+      "period": 60,
+      "padding": 49,
+      "length": 3660,
+      "phase_gram_keys": 779,
+      "positive_edges": 900,
+      "total_edges": 3660
+    },
+    {
+      "period": 61,
+      "padding": 50,
+      "length": 3782,
+      "phase_gram_keys": 792,
+      "positive_edges": 915,
+      "total_edges": 3782
+    },
+    {
+      "period": 62,
+      "padding": 51,
+      "length": 3906,
+      "phase_gram_keys": 805,
+      "positive_edges": 930,
+      "total_edges": 3906
+    },
+    {
+      "period": 63,
+      "padding": 52,
+      "length": 4032,
+      "phase_gram_keys": 818,
+      "positive_edges": 945,
+      "total_edges": 4032
+    },
+    {
+      "period": 64,
+      "padding": 53,
+      "length": 4160,
+      "phase_gram_keys": 831,
+      "positive_edges": 960,
+      "total_edges": 4160
+    }
+  ],
+  "disconnected_controls": 40,
+  "period_two_example": {
+    "words": [
+      "02001210102010200121010201",
+      "02010121020010201012102001",
+      "02012102001010201210200101"
+    ],
+    "integers": [
+      583615054792,
+      602526926080,
+      621438797368
+    ]
+  },
+  "scope": "Exact finite carry and periodic-profile witnesses; not a universal 4c coefficient obstruction."
+}
