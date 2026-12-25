@@ -41,7 +41,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `.editorconfig` | config | 1 | 355 | editor whitespace and encoding settings |
 | `.env.example` | config | 1 | 521 | an example of local environment settings |
 | `.gitattributes` | config | 1 | 960 | Git file and line-ending rules |
-| `.github` | config | 30 | 93,374 | the workflows, issue templates and labels |
+| `.github` | config | 30 | 93,555 | the workflows, issue templates and labels |
 | `.gitignore` | config | 1 | 1,479 | files excluded from version control |
 | `.gitleaks.toml` | config | 1 | 845 | rules for scanning the tree for exposed credentials |
 | `.python-version` | config | 1 | 5 | the Python version used by the project |
@@ -105,10 +105,10 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `VERSION` | config | 1 | 7 | the single source of the version number |
 | `ZONES.csv` | generated | 1 | 10,058 | the 80 views: 20 zones by 4 lenses |
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
-| `atlas-suite` | site | 25 | 118,040 | the public four-atlas views, shared catalogue ledger and refresh tooling |
+| `atlas-suite` | site | 29 | 133,655 | the public four-atlas views, shared catalogue ledger and refresh tooling |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 3,127 | the machine-readable registers and their manifests |
-| `docs` | front-door | 142 | 2,909,772 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 142 | 2,909,793 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,654 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 306 | 5,625,052 | another lane's code, data and certificates |

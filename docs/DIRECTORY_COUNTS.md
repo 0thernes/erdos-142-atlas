@@ -23,6 +23,7 @@ the diagram shows the structure and this table shows the size.
 | opus-dossier | 35 |
 | tsotchke | 33 |
 | .github | 30 |
+| atlas-suite | 29 |
 | site | 21 |
 | white-paper | 19 |
 | repo-checklist | 11 |
@@ -36,4 +37,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **6352** |
+| **total** | **6381** |

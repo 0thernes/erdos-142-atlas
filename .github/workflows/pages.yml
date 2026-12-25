@@ -82,6 +82,9 @@ jobs:
         run: |
           python -m pip install -r site/requirements.txt
           python -B -m unittest discover -s site
+          python -B -m unittest discover -s atlas-suite -p "test_*.py"
+          python -O -B atlas-suite/test_contract.py
+          python -B atlas-suite/check_manifest.py --check
           python -B site/build_site.py --assemble _site
       - uses: actions/configure-pages@v6
       - id: upload
