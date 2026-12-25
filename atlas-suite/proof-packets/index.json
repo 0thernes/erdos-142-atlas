@@ -9,7 +9,7 @@
       "title": "M03 / M18: integer bounds, mixing and falsification",
       "scope": "Eight scoped advances with Lean, exact finite certificates and conditional/analytic boundaries. The finite r4(57)=28 certificate combines a Lean witness and independently replayed UNSAT proof; q=1 band only. Relative mixing requires its stated U3 residual. No new M18 result.",
       "members": 80,
-      "manifestSha256": "805b537e83c9ad86e4621e3e333a816625545033cecbdd6f5a248a4b3624f051"
+      "manifestSha256": "c4a71bcc086a1a0553fc801292f502b608f1076c21852983f6a4fcd531f96f66"
     },
     {
       "slug": "triplet-shannon-2026-12-25",
@@ -23,21 +23,21 @@
       "title": "4c: scale, shell and transfer audit",
       "scope": "Three approved Lean sources and 14 named reports; structured 95 historical reports for Tower8, prefix and StageLean with import/dependency limits. Continuous gain and full integer transfer open.",
       "members": 8,
-      "manifestSha256": "f7f09e23f310013e257ccdd0901212be557820d6fb43feb2c1e11cdbc190ade5"
+      "manifestSha256": "8cb4fa3160de08e5547b3ac75b7a0af1bd06b71f6babedd589bb463866686661"
     },
     {
       "slug": "4c-gamma-targets-2026-12-25",
       "title": "4c: Gamma barrier and exact sub-2 ladder",
       "scope": "Analytic sharp 2sqrt2 barrier only for ordinary guarded mixed-radix Euclidean single shells; 11 Lean reports for equal-score carry trap; 38 conditional rational targets, no achieved sub-2 bound.",
       "members": 20,
-      "manifestSha256": "d5b278dd46c068c5301dc037f7e161b3a73fecb09be99bef4846f0c994eaa487"
+      "manifestSha256": "298542904114230fb4ee973db4ec4c17f77268a98f5e62b01314164ec8b2ffac"
     },
     {
       "slug": "4c-carry-automaton-2026-12-25",
       "title": "4c: permutation and local potential method barriers",
       "scope": "Analytic exact ceil(B/2) alphabet cap for strictly positive local carry potential. 16 named Lean reports certify component algebra. 1,205 Farkas rejections, 18 exact primal certificates, 512 nearest-neighbor rules independently replayed; no global 4c lower bound.",
       "members": 22,
-      "manifestSha256": "4ae4880943de7559621ec122d037e6259b494011cb43905224b4aec55076770f"
+      "manifestSha256": "ce6934c5300286856745bfe21f1eb48ae97c9c02dce88defa357f03d0d45b2e1"
     },
     {
       "slug": "auxiliary-2026-12-25",
