@@ -1,0 +1,34 @@
+{
+  "checked_utc": "2026-12-25T16:13:04.162187+00:00",
+  "lean": "4.36.0",
+  "fresh_kernel_exit": {
+    "RankFilter": 0,
+    "ProductCounts": 0,
+    "MultiBlock": 0
+  },
+  "kernel_seconds": {
+    "RankFilter": 57.2868432,
+    "ProductCounts": 57.9634284,
+    "MultiBlock": 58.0086141
+  },
+  "axiom_reports": 14,
+  "proof_scope": "explicit fixed high-rank-only quadratic spread implication counterexample; rank/Gauss spread argument analytic, finite algebra and tensor arithmetic Lean-checked; not disproof of corrected target or Green-Tao",
+  "hashes": {
+    "RankFilter.lean": "23066f7cf87fac883d320d765f89d77ef3cd4d03c1f1cd50b6c920d7c0826590",
+    "ProductCounts.lean": "65c0bfb1b0423d8582c7a0cbfa0c2f3018c84c938b5218e189acb3d2f4974c76",
+    "MultiBlock.lean": "1082605929a7a7fba85351fcd417b38e3bb7c77d5598f12e36691c4f4347f988",
+    "RankFilter.olean": "4293de9e934e08b69abaee57036c286c7bf5b650c5396dcd764f5c9cb0848f3e",
+    "ProductCounts.olean": "25189f26c27945deeced5d204db7766a87994577d2c9b9e79bab8d171780ff0c",
+    "MultiBlock.olean": "d2b1d52ae6c8cdd88cd704295955896abdcd99880d9e4c23580801af6c22085a",
+    "build.log": "e232c3a88d8bcb70c0951018ce1e2d43d8a7d2089f09ab3a6d75e1a38fb0cb4c",
+    "product.log": "da8fa1d168b1109be0d4ba334b53853745f39a420c9d4a66387f170e01cf3951",
+    "multi.log": "ae92ab61d6560975e69a7657fa9fe51e746d1beac8c08311bdff2ddc3d849925",
+    "RankFilter.kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ProductCounts.kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "MultiBlock.kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel-results.json": "208cecd30e0ee412862540d880b9e466b3c927e7c47ab1cdf0a94871702a57bc",
+    "README.md": "49c8f1a705738949919db41c986c4aeb9756951e41832be478bc614a02a665d5",
+    "replay.py": "90781989ea86d253b5159909e3f47df2fca3ba20fa8a4faee7f757701999331a",
+    "replay.json": "d0958073df4f4b4d6138f4b74fd4a59595d14184b1e6f058cbd92453c660dba8"
+  }
+}

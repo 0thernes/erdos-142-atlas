@@ -1,0 +1,73 @@
+{
+  "source": [
+    {
+      "repo": "erdos-142-eleven-blindspots",
+      "commit": "eeb17d779e75be9c4c3d4d7823feea70e9c52983",
+      "path": "ElevenBlindspots/B21_EntropicU3U4Sifting.lean",
+      "blob": "fcfe17b63810fdb0e73438eca51f9b4e1d1b2e68",
+      "sha256": "36bf05725a9f63171b402bb983f2b92718e06adb3e82bf8ee49c59f5874fd053",
+      "line": 296,
+      "statement": "theorem log_loss_accounting_exponent_law (L logN a b : Nat)\n    (hcodim : L ^ a * L ^ b \u2264 logN) :\n    L ^ (a + b) \u2264 logN "
+    },
+    {
+      "repo": "erdos-142-ops10-to-21-campaign-v67",
+      "commit": "deea5e2ec257bd6e37f303a9e0d27a0f8a2bcf98",
+      "path": "CampaignV66/Tier7RankinAndErdos142Crown.lean",
+      "blob": "11ab4da799ae9ba5512f53649a5dd7938c21f5ac",
+      "sha256": "e7cb0867f1cd182e56c8ceccb3f9c9f314ca7c5e6d2c4a6095a2cdbb24440f4f",
+      "line": 542,
+      "statement": "theorem kelley_meka_theta3_collapse (a1 b1 a2 b2 : Nat) (hlt : a1 + b1 < a2 + b2) :\n    frac 1 (a2 + b2 + 1) (by omega) <\u1d63 frac 1 (a1 + b1 + 1) (by omega) \u2227\n    (ofNat (a1 + b1 + 1) *\u1d63 frac 1 (a1 + b1 + 1) (by omega) \u2248\u1d63 ofNat 1) "
+    },
+    {
+      "repo": "erdos-142-battlespace-campaign-v67",
+      "commit": "7a72d7859c03cd3903e19af727a130c497574a74",
+      "path": "CampaignV67/GowersCharPAndRothM01M03M04M07.lean",
+      "blob": "4f8505774749a2c07ccd9f7eded5b1e098c31497",
+      "sha256": "7d481c4d9140154792043ddb58ad09aa039178b14335eeefb7ec39cb329e03d2",
+      "line": 80,
+      "statement": "theorem kelley_meka_log_loss_accounting (cR cD L a n : Nat)\n    (hcodim : (cR * L) * (cD * L ^ a) \u2264 n) :\n    (cR * cD) * L ^ (a + 1) \u2264 n "
+    },
+    {
+      "repo": "erdos-142-all-order-gowers-nilpotent-extremals",
+      "commit": "992ed610bdc942b7c2e06cc4fb84213482e84d8c",
+      "path": "AllOrderFrontier/P5SingularitiesS1toS5Deep.lean",
+      "blob": "6b99db44e67e19c93c6c4dddd91b35c8e6a7f56b",
+      "sha256": "8e8636fd605753a44061df18290d01cd67c68008a9b6c8aa0d6ff2241b128128",
+      "line": 1416,
+      "statement": "theorem kelley_meka_log_loss_accounting_law (a b C L logN : Nat)\n    (hbudget : logN \u2264 C * L ^ a * L ^ b) :\n    logN \u2264 C * L ^ (a + b) "
+    }
+  ],
+  "headroom_checks": 170625,
+  "variable_budget_checks": 21032,
+  "multiplicative_checks": 2560,
+  "negative_controls": {
+    "additive_max_only": [
+      2,
+      [
+        3,
+        3
+      ],
+      3,
+      16,
+      8
+    ],
+    "too_many_phases": [
+      2,
+      [
+        2,
+        2,
+        2
+      ],
+      3,
+      12,
+      8
+    ],
+    "zero_coefficient": [
+      0,
+      2,
+      100,
+      1
+    ]
+  },
+  "scope": "Exact natural-number costs only; analytic transfer, actual increments and asymptotic exponents remain open."
+}

@@ -1,0 +1,9 @@
+{
+  "lean": "4.35.0",
+  "buildExit": 0,
+  "kernelExit": 0,
+  "axiomReports": 10,
+  "sourceSha256": "68a64fcc6494cf10eeabb13d340c934721f5ee2778bb5ce25c0187f2d3eed82f",
+  "oleanSha256": "ece6273dd8fa68312c3cd2dda1f4ab13455bf62fcc2e89951150800dc08cd7f2",
+  "scope": "all positive m, cyclic 3AP mean and pairwise moments do not suffice for triple counting; elementary no priority claim"
+}

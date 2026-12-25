@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\La}{\Lambda_4}
+\title{\vspace{-2em}Relative quadratic-cell mixing by a weighted collision bound\\and a sharper split-pencil rank budget}
+\author{M03 research working note for Alexander Donahue}
+\date{25 December 2026 \quad\textbar\quad Private, unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit relative mixing interface on a high-rank quadratic refinement over $\F_5$, using a weighted pair-key collision identity formalized in Lean. The generic rank threshold is $R\ge6m+4$ for $m$ quadratic coordinates; split pencils admit an exact sharper spectral budget, with per-block rank 12 instead of the generic sufficient 100 when $m=16$. A relative $U^3$ residual condition yields the desired half-density-fourth-power count for arbitrary subsets. Establishing that residual from spread, and preserving the integer transfer, remain the central open gates. This is an explicit scoped extension of known quadratic-factor counting machinery, not a claim of priority or a new asymptotic $r_4$ bound.
+\end{abstract}
+\section{A weighted model collision identity}
+For a finite abelian group $G$ of order $g$, and real $h:G\to[0,1]$, set
+\[
+ P(h)=g^{-3}\sum_{a,b,c\in G}h(a)h(b)h(c)h(a-3b+3c).
+\]
+Define $H(t)=\sum_{a-3b=t}h(a)h(b)$. The compatibility condition is exactly $a-3b=d-3c$, so
+\[
+ g^3 P(h)=\sum_t H(t)^2\ge g^{-1}\left(\sum_t H(t)\right)^2
+       =g^{-1}\left(\sum_a h(a)\right)^4 .
+\]
+Thus $P(h)\ge(\E h)^4$. No Fourier positivity assumption is needed at the label level. The Lean theorem \texttt{direct\_fourth\_moment} proves the exact integer-weight version for arbitrary keys on $\mathrm{Fin}(g)$; the bucket identity and one-hot mass conservation are separately proved. In the quadratic model the key is $a-3b$. Rational weights follow by clearing denominators; real weights by continuity. The model inequality is also covered by classical quadratic-factor counting arguments \cite{gt,gt2}; our scope is a reusable explicit certificate linked to the existing same-atom result \cite{core}.
+
+\section{An explicit relative mixing gate}
+Work on $V=\F_5^n$ (or an affine subspace identified with such a space).
+Let $Q=(Q_0,Q_1):V\to\F_5^{d_0}\times\F_5^{m-d_0}$ be a quadratic map, with $W=\{Q_0=c\}$. Let $R$ be a lower bound on the rank of every nonzero linear combination of its homogeneous quadratic matrices. Write $\La(f)=\E_{x,y\in V}\prod_{j=0}^3 f(x+jy)$, including $y=0$.
+For the one-point distribution the additive error is at most $5^{-R/2}$. For the distribution of $(Q(x),Q(x+y),Q(x+2y))$ the same absolute error bound holds: for each nonzero triple of character vectors the quadratic block matrix on $(x,y)$ is
+\[
+ B=\begin{pmatrix}
+ M(v_0+v_1+v_2)&M(v_1+2v_2)\\
+ M(v_1+2v_2)&M(v_1+4v_2)
+ \end{pmatrix}.
+\]
+The three arguments cannot all vanish, by the invertible Vandermonde transformation; one block has rank at least $R$. The entire matrix has rank at least that of this submatrix. Completing the square (or squaring a quadratic Gauss sum and summing over the radical) gives absolute normalized bias at most $5^{-R/2}$, regardless of linear terms. Fourier inversion proves both distribution estimates. The fourth label is determined by $Q(x+3y)=Q(x)-3Q(x+y)+3Q(x+2y)$.
+Consequently both distributions have relative pointwise error at most $\delta=5^{3m-R/2}$. If $R\ge6m+4$, then $\delta\le1/25$.
+
+\begin{theorem}
+If the two relative distribution errors are at most $1/25$, then every $Q$-measurable $f:V\to[0,1]$ supported on $W$ satisfies
+\[
+ \La(f)\ \ge\ \frac23\alpha^4\La(1_W),\qquad
+ \alpha=\E_{x\in W} f(x).
+\]
+For an arbitrary $A\subset W$, let $f=\E(1_A\mid Q)$, and $\alpha=|A|/|W|$.
+If $\|1_A-f\|_{U^3(V)}\le \alpha^4 5^{-3d_0}/25$, then
+$\La(1_A)\ge\frac12\alpha^4\La(1_W)$.
+\end{theorem}
+\begin{proof}
+On the label fibre $Q_0=c$, write $h$ for the profile and $\beta$ for its uniform mean. The one-point error gives $\beta\ge[(1-\delta)/(1+\delta)]\alpha$ by comparing the numerator and denominator of the conditional mean. By the triple distribution and model inequality,
+$\La(f)\ge (1-\delta)5^{-3d_0}P(h)\ge(1-\delta)5^{-3d_0}\beta^4$.
+Also $(1-\delta)5^{-3d_0}\le\La(1_W)\le(1+\delta)5^{-3d_0}$.
+The ratio is therefore at least $((1-\delta)/(1+\delta))^5\alpha^4$
+and $(12/13)^5>2/3$. For arbitrary $A$, telescoping the four factors and applying the standard generalized von Neumann inequality bounds the difference by $4\|1_A-f\|_{U^3}$. Under the hypothesis this is at most $(1/6)\alpha^4\La(1_W)$, giving the result.
+\end{proof}
+For $d_0\ge1$ we also have $\La(1_W)/(\E 1_W)^4\ge 5^{d_0}(1-\delta)/(1+\delta)^4>1$; when $d_0=0$ the ratio is 1. Thus this proves the corresponding normalized $W$-weighted half-density-fourth-power target under the explicit residual hypothesis, not under spread alone. A proper progression exists if $5^{n-2d_0}>3/\alpha^3$: the $y=0$ count is at most $(1+\delta)\alpha5^{-n-d_0}$ while the lower bound is at least $(1-\delta)\alpha^4 5^{-3d_0}/2$.
+
+\section{Rank-spectrum certificate instead of worst-case rank}
+For a character triple $v$ write $\rho(v)=\operatorname{rank} B(v)$. A sharper sufficient error budget for the triple distribution is directly
+\[
+ \sum_{v\ne0}5^{-\rho(v)/2}\le1/25 .
+\]
+The corresponding one-point budget is $\sum_{u\ne0}5^{-\operatorname{rank}M(u)/2}$. Both are exact sums after bounding each odd-rank term above by $5^{-\lfloor\rho/2\rfloor}$. This allows explicit instance certificates instead of a uniform crude rank threshold.
+
+For a split pencil, suppose the $m$ quadratic forms have disjoint variable blocks, each of rank $2t$ (or ranks at least $2t$). The coefficient transformation to the symmetric $2\times2$ block runs over all 125 symmetric matrices. There is one rank-zero matrix, 24 rank-one and 100 rank-two. Tensor product rank gives the triple budget
+\[
+ \delta_{\rm split}\le(1+24\,5^{-t}+100\,5^{-2t})^m-1 .
+\]
+The one-point budget $(1+4\,5^{-t})^m-1$ is smaller. For split hyperbolic forms $Q_i=\sum_{j=1}^t u_{ij}v_{ij}$ there are no oscillating signs in the normalized Gauss terms on triples, and the zero label triple attains the bound exactly. For these explicit forms rank-spectrum convolution on each block independently verifies equality for $t=1,\ldots,8$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Quadratics $m$ & $t$ & Split rank per block $2t$ & Generic sufficient rank\\ \midrule
+1&4&8&10\\
+2&5&10&16\\
+4&5&10&28\\
+8&6&12&52\\
+16&6&12&100\\
+32&7&14&196\\
+64&7&14&388\\ \bottomrule
+\end{tabular}
+\end{center}
+The table uses the exact inequality
+$25(5^{2t}+24\,5^t+100)^m\le26\,5^{2tm}$.
+Lean checked each threshold and refusal of $t-1$, all 125 coefficient matrices, the generic rank arithmetic, and the explicit $2/3$ to $1/2$ loss budget (22 named reports). These are per-block rank thresholds within a restricted disjoint-block family; the total ambient dimension is at least $2tm$ and arbitrary pencils cannot use this shortcut. The split result must not be confused with a universally improved Green--Tao exponent.
+
+\section{Boundary and next gate}
+The replay checks 625 elementary hyperbolic input pairs, eight convolution powers, 242 nonzero single-coordinate integer profiles and 256 two-coordinate profiles against independent direct triple sums. The split rank spectrum is sharp, but the residual hypothesis is still a hypothesis. In particular, a spread condition which only tests fixed high-rank subvarieties cannot force it (the earlier rank-filter counterexample remains valid). The next actual theorem is uniform relative $U^3$ control from rank-adaptive spread, or a modified non-polynomial cell structure with an adequate count and cost budget. Integer transfer, all density bands beyond the first, and Erd\H{o}s \#142 remain unresolved by this note. No publication or mathematical-priority claim.
+
+\begin{thebibliography}{3}
+\bibitem{gt} B. Green and T. Tao, \emph{New bounds for Szemer\'edi's theorem, I}, \href{https://arxiv.org/abs/math/0509560}{arXiv:math/0509560}.
+\bibitem{gt2} B. Green and T. Tao, \emph{New bounds for Szemer\'edi's theorem, Ia}, \href{https://arxiv.org/abs/1205.1330}{arXiv:1205.1330}.
+\bibitem{core} 0thernes, Wave8Apex, \href{https://github.com/0thernes/erdos-142-kelleymeka-f5-gt12-nilbohr-allk-sa2-lasserre-and-shannon-1mod4/blob/6cce9ab00295e10af274169f1ddad9408330c025/Wave8Apex/GreenTaoF5QuadraticFactors.lean}{\emph{GreenTaoF5QuadraticFactors.lean}}, commit 6cce9ab0.
+\end{thebibliography}
+\end{document}

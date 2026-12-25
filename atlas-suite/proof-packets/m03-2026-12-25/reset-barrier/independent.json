@@ -1,0 +1,23 @@
+{
+  "prime_trial_divisions": 255,
+  "upper_endpoint_checks": 7921144,
+  "max_length": 270,
+  "witness": {
+    "a": 0,
+    "q": 128,
+    "length": 270,
+    "signed_sum": 3488
+  },
+  "full_mean": "16912157/67109888",
+  "score": "46344937419/1099528404992",
+  "cell": {
+    "threshold": 8193,
+    "count": 16653,
+    "weight_sum": 204127840,
+    "mean": "911285/1218048",
+    "signed_score": 135412928,
+    "retained_fraction": "16653/65537",
+    "layers_checked": 16384
+  },
+  "negative_control": "claimed maximum L-1 rejected by length-L exact witness"
+}

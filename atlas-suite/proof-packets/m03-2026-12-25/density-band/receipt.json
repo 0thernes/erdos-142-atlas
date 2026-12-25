@@ -1,0 +1,41 @@
+{
+  "checkedUTC": "2026-12-25T16:49:48.283710+00:00",
+  "lean": "4.35.0",
+  "fresh_kernel_exit": {
+    "DensityBand": 0
+  },
+  "axiom_reports": 8,
+  "prior_finite_receipt_sha256": "9340639de4fe550018b2adbee795a671ebbc7d4475d8b1cf2c2ed30d1c2feb37",
+  "prior_compiled_imports": {
+    "KFreeUpperBounds.olean": "62dc47c568b87c99edb1d8623728ed6bd4133ce877945398850a23de5fcb2042",
+    "FiniteRemainders.olean": "4e85aba79721247cd05bbdcdfecc237639896535dd8073b33a7faea340d067ea"
+  },
+  "finite_upper": "188942 RUP additions; 2 searches; not end-to-end Lean upper",
+  "scope": "Known exact r4(57)=28 independently checked; hybrid composition for half-density N>=504 and q=1 all N, not q>=2",
+  "hashes": {
+    "DensityBand.lean": "bda397f016bc09f24b21a3337da51c7eb6e4d529cb812e2c8ca6ba20614eb4d4",
+    "DensityBand.olean": "b1274ab07c883aff615d5249368a6fabb5fc7c753390fab137bb182a71f474ff",
+    "build.log": "63f4031a62be118817af21a9886e7334d569c4926106e7a46d387f2ec580bd6a",
+    "kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel-receipt.json": "d6862184eb02d7110925bd01f95eb4d5f9067b71df970e3e37a792633eb77300",
+    "search57.cpp": "33eb86ef3ef7357cfa30d7317e2b265daf84cd5bdf62a97f9a125dcb169d261b",
+    "reverse57.cpp": "de62d0fa5302862bbe371597c25dbb22c91647a81d362a3834acfc0378755334",
+    "forward57.log": "b39d662203abb20b153c931101309bb527a5ed0ab2852ae2b14b95871af7323d",
+    "reverse57.log": "afb6325518b172d3eed1c6ea44f5a3f4edb7cdb92d6737a1e9370615334dba70",
+    "sat57.py": "2467d619c345b1bc0faefff3645b494e4f4581f8e18cfcab31687daa7a3acb36",
+    "replay-rup.py": "ec61a0523756d8b7d5bb91463ea142b3009ce70ec8d948ab9e498d63ed1a0b3d",
+    "upper57.cnf": "e28f4d7c8604e9c3dde1b35df5068eee87864891bbfa5305a7541d4f30ac497c",
+    "upper57.drup": "adecee3b6b86c8e711f4649f28c25f0130f3878703fde732f7804f0f6d45d1f4",
+    "rup-receipt.json": "1eae9a8a429f1d02b2e1a93cc1109f8b5e37daab31a43222be65b04d7d5cb8fd",
+    "README.md": "5ab514e800ba808a73ccb52e81e07fdbe4706a4dd15503eb2509023692dd2e9f",
+    "source-checkpoint.json": "969dd0a67e3b45936b68058c97e5b12a849fa577d4b333f77dbbd76bdfe839c6",
+    "OAI26-Model.lean": "35a9de981b6ca7c218f86848167e3c369d37474653f966a2c716bf822ff2101e",
+    "OAI26-Conclusions.lean": "db1b84d9dfc899abaf754be06c83fe99bc999d29556b6d3ef431b3607c89d603",
+    "FormalConjectures-3.lean": "ed3a9d58e44f5ac42d0678afb03051b483682474e83bb74508e95c44faf442f4",
+    "FormalConjectures-142.lean": "7ed339a865dc0d03894b67915c8215c2a02286221f2f5eac79e43ad7d6b22de5",
+    "M03-Mini-War-Room.html": "724dbaa7f0299b1719fe8bf7b3fc332dd26ea4aa48a21fa1642e4734fab74c6c",
+    "M03-wave-ledger.json": "5b53d7bc1ee3db4e0c07ab67fbae4002782ba4353c06f182142af1bacb3791e6",
+    "mini-browser-test.js": "ec1df869ec21889ad4342bb125c6f4916aee6093e99b6b8a668df00ae8f98321",
+    "mini-browser-results.json": "8ed9e4ae6f132df416603a6352f6c5dc622e770dabc2cea162d32a1a75f3b5c4"
+  }
+}

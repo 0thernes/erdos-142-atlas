@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-25T14:32:14.801129+00:00",
+  "lean": "4.36.0",
+  "modules": [
+    {
+      "module": "Intersection",
+      "sourceSha256": "e28082e6ba26dd31557a3cb30d551e5fbd3a5eec5b99d7f95030f28426e0a3cf",
+      "oleanSha256": "3ce00b8020c4bba202a1ae1492eb0f1acde3f1a6d2ba4f98615c1ee39adfff68",
+      "buildExit": 0,
+      "kernelExit": 0,
+      "axiomReports": 16,
+      "axiomFree": 4,
+      "axiomLogSha256": "963afba6cfd8fa9bc0cc6a09b6d0f60e944c9a631282fb6ccd0514a4844e4ef2",
+      "kernelLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "GeneralIntersection",
+      "sourceSha256": "b915165ed47d37136711cf6e6580e850e72de64e6191c1d78a1218cd6b2508bb",
+      "oleanSha256": "067c44beb5abd8b4ab4d5b6fbe56e48c8e0d6e35cb0af7437d558624dfe565e9",
+      "buildExit": 0,
+      "kernelExit": 0,
+      "axiomReports": 6,
+      "axiomFree": 0,
+      "axiomLogSha256": "99d030e8727c31494867af7b9e10a3076b4a5649fb49c5bb84f8cfc730a0f61a",
+      "kernelLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "pinnedDependencies": [
+    {
+      "path": "Wave8Apex/Core.lean",
+      "sha256": "8b873b60542a82f55df4c56ed08beae6b0957602d08b64ea113ed6bc9eae3a6d",
+      "gitBlob": "cf7bdd7d76bf7ebb4892ce12d8e8629a9af3e273",
+      "oleanSha256": "1eaedbe2b374845cae439516c416fd5ad92063db842bfdb05e744426e9f1d345"
+    },
+    {
+      "path": "Wave8Apex/AllKSA2LasserreAnd5APExtremals.lean",
+      "sha256": "f96afebac9f8cc308cabb617e3c31b17aeec0fd8272f3ffd537f3bd51b0c915c",
+      "gitBlob": "362bab7d4f3a707c9dc71e55bcebc53525a26c94",
+      "oleanSha256": "0cfcb5dce4707dc6df7f33eb33cefac26821403309e7952ff4699c7a58c7d9cb"
+    }
+  ],
+  "dependencyCommit": "6cce9ab00295e10af274169f1ddad9408330c025"
+}

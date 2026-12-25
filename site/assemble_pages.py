@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from shutil import copy2, copytree, rmtree
@@ -98,6 +100,36 @@ def assemble(root: Path, destination: Path, pages: dict) -> None:
         target.mkdir()
         for name in ("index.html", "machinery.html", "obstruction.html", "isr.html", "triple.html", "ledger.json"):
             copy2(suite / name, target / name)
+        packet_source = suite / "proof-packets"
+        packet_index = packet_source / "index.json"
+        if packet_index.is_file():
+            packet_target = target / "proof-packets"
+            packet_target.mkdir()
+            for name in ("index.html", "index.json"):
+                copy2(packet_source / name, packet_target / name)
+            catalogue = json.loads(packet_index.read_text(encoding="utf-8"))
+            for entry in catalogue["packets"]:
+                slug = entry["slug"]
+                directory = (packet_source / slug).resolve()
+                if directory.parent != packet_source.resolve():
+                    raise SystemExit("Unsafe proof packet directory")
+                manifest = directory / "SHA256SUMS"
+                if hashlib.sha256(manifest.read_bytes()).hexdigest() != entry["manifestSha256"]:
+                    raise SystemExit("Proof packet manifest differs from public index")
+                out = packet_target / slug
+                out.mkdir()
+                copy2(manifest, out / "SHA256SUMS")
+                for line in manifest.read_text(encoding="utf-8").splitlines():
+                    digest, name = line.split("  ", 1)
+                    source = (directory / name).resolve()
+                    if not source.is_relative_to(directory) or not source.is_file():
+                        raise SystemExit("Unsafe or missing proof packet path")
+                    if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+                        raise SystemExit("Proof packet file hash mismatch")
+                    dest = out / name
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    copy2(source, dest)
+
     (destination / ".nojekyll").touch()
     documents, references, sources = check_links(destination, root.resolve())
     print(f"Checked {documents} HTML documents, {references} local references and "

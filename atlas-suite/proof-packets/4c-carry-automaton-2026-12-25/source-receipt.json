@@ -1,0 +1,8 @@
+{
+  "originalSourceSha256": "f32b94e2fb95d96fff8da4568e82f9a4dd335804accf09e008e7fda638cae41c",
+  "originalReceiptSha256": "30f310bd58faf871734c68611e592cb6694c1be0eb776ad625b26381e3f1b8bc",
+  "namedLeanReports": 16,
+  "freshKernelExit": 0,
+  "scope": "analytic strict potential alphabet theorem and permutation traps; finite exact LP and coupled nearest-neighbor energy checks; no global 4c lower bound",
+  "publicChanges": "README publication label and TeX publication label only; source and JSON normalized to UTF-8 LF where necessary. No compiled Lean objects included."
+}

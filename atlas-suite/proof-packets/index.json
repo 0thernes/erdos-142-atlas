@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "edition": "2026-12-25",
+  "status": "Research components and independent replays, not peer-reviewed or complete resolutions. Exact constants remain open.",
+  "catalogueCommit": "0252d21c8a4dc44298e489a7945e2aa716ed4b7d",
+  "packets": [
+    {
+      "slug": "m03-2026-12-25",
+      "title": "M03 / M18: integer bounds, mixing and falsification",
+      "scope": "Eight scoped advances with Lean, exact finite certificates and conditional/analytic boundaries. The finite r4(57)=28 certificate combines a Lean witness and independently replayed UNSAT proof; q=1 band only. Relative mixing requires its stated U3 residual. No new M18 result.",
+      "members": 80,
+      "manifestSha256": "805b537e83c9ad86e4621e3e333a816625545033cecbdd6f5a248a4b3624f051"
+    },
+    {
+      "slug": "triplet-shannon-2026-12-25",
+      "title": "4a, 4b and Shannon: formal proof components",
+      "scope": "Eight Lean modules, 70 reports; source-linked crossing existence, six-factor fixed Paley obstruction, and a sharp witness-family offset; no new unconditional numerical record or exact capacity.",
+      "members": 24,
+      "manifestSha256": "30f1e066c2b73c20fe87d07d7e617cb25036799fe0e10b90923c91a74abfa52d"
+    },
+    {
+      "slug": "4c-earlier-2026-12-25",
+      "title": "4c: scale, shell and transfer audit",
+      "scope": "Three approved Lean sources and 14 named reports; structured 95 historical reports for Tower8, prefix and StageLean with import/dependency limits. Continuous gain and full integer transfer open.",
+      "members": 8,
+      "manifestSha256": "f7f09e23f310013e257ccdd0901212be557820d6fb43feb2c1e11cdbc190ade5"
+    },
+    {
+      "slug": "4c-gamma-targets-2026-12-25",
+      "title": "4c: Gamma barrier and exact sub-2 ladder",
+      "scope": "Analytic sharp 2sqrt2 barrier only for ordinary guarded mixed-radix Euclidean single shells; 11 Lean reports for equal-score carry trap; 38 conditional rational targets, no achieved sub-2 bound.",
+      "members": 20,
+      "manifestSha256": "d5b278dd46c068c5301dc037f7e161b3a73fecb09be99bef4846f0c994eaa487"
+    },
+    {
+      "slug": "4c-carry-automaton-2026-12-25",
+      "title": "4c: permutation and local potential method barriers",
+      "scope": "Analytic exact ceil(B/2) alphabet cap for strictly positive local carry potential. 16 named Lean reports certify component algebra. 1,205 Farkas rejections, 18 exact primal certificates, 512 nearest-neighbor rules independently replayed; no global 4c lower bound.",
+      "members": 22,
+      "manifestSha256": "4ae4880943de7559621ec122d037e6259b494011cb43905224b4aec55076770f"
+    },
+    {
+      "slug": "auxiliary-2026-12-25",
+      "title": "Auxiliary disproofs and finite extremals",
+      "scope": "B17, B19, B21, B23, and M19 exact scoped components and replay data; not global asymptotic closure.",
+      "members": 48,
+      "manifestSha256": "5e79925e59dd3a1dfd01a1f13076919c971c908468b4880408e46e8e0efc2bca"
+    }
+  ]
+}

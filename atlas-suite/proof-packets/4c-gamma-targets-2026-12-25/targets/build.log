@@ -1,0 +1,23 @@
+CarryTargets.lean:46:43: warning: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CarryTargets.lean:46:54: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FourC.Targets.odd_base_ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Targets.equal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Targets.digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.Targets.explicit_ap' does not depend on any axioms
+'FourC.Targets.explicit_norm' does not depend on any axioms
+'FourC.Targets.odd_base_tag_obstruction' depends on axioms: [propext, Quot.sound]
+'FourC.Targets.tag_affine_step' depends on axioms: [propext, Quot.sound]
+'FourC.Targets.cap112_sub2_budget' does not depend on any axioms
+'FourC.Targets.cap45_sub2_budget' does not depend on any axioms
+'FourC.Targets.cap2218_sub2_budget' does not depend on any axioms
+'FourC.Targets.budget_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

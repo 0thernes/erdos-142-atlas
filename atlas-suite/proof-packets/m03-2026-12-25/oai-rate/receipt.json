@@ -1,0 +1,30 @@
+{
+  "checkedUTC": "2026-12-25T16:56:31.084768+00:00",
+  "lean": "4.36.0",
+  "fresh_kernel_exit": {
+    "RateArithmetic": 0
+  },
+  "axiom_reports": 7,
+  "scope": "exact arithmetic certificates for source-parametric formula; source endpoint and real analysis bridge inspected, external proof not independently rebuilt",
+  "hashes": {
+    "OAI26-AmplificationFinalCostGrowth.lean": "4c4c60d4f3dd89d53cb833820a0bf7aebeb5e3782a3e9ae1faed9356a7b79dac",
+    "OAI26-AmplificationSourceRankBudget.lean": "e2a31f849c6b1ee92ef136c06a6b7c8d5a65b9cf23ca6de35fe152a8a88887b3",
+    "OAI26-AmplificationSourceResourceBudget.lean": "d0479cbbd212cdbc507fec2d3c655e03d8b87fe28c5cae62e172c04bf58b9cbf",
+    "OAI26-Conclusions.lean": "db1b84d9dfc899abaf754be06c83fe99bc999d29556b6d3ef431b3607c89d603",
+    "OAI26-DensityBoundFromInvariant.lean": "60af7f97aa4f6dd3b07fad6832f0039313f1a8ff9b20b69f3fd23b37c5ec3451",
+    "OAI26-Model.lean": "35a9de981b6ca7c218f86848167e3c369d37474653f966a2c716bf822ff2101e",
+    "OAI26-RelativeAmplificationDiscount.lean": "6306631f06b7079151020e08578df122843dd2a391f0e93226d9cb3d44ea5a98",
+    "OAI26-RelativePatchAmplificationIteration.lean": "e8e0635724a03ed4f38a72e145a9652c5687ba41ee7f53de9abed7893859fd4d",
+    "OAI26-RelativeSourceDensityParameter.lean": "72bb5da184b4acf018b55450e9afc148e56c46c3deb129e235b3acd7c768a182",
+    "OAI26-UniformRelativePatchSource.lean": "df57df35f6186e109d3b83e3b423ab6ff8bb61901fb5b292cea1f132bb5d2d55",
+    "RateArithmetic.lean": "678ef727068e226ad04c2e2d4fe9d86bebae4c964b752557b625c134b80b11f9",
+    "RateArithmetic.olean": "22c75486c299cad1d2c57a45b796c46d8d8bf7bab840f2eaaab4706d8dabe1c4",
+    "build.log": "fe3ede5c177726f9dbf3182e98d21748184aea7544d0ab51072e30acdb661f3e",
+    "kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel-receipt.json": "453da7a018d499498595b540e3893a4196dde9d87eade1b8efcebd512788ac4b",
+    "README.md": "78d14c912cb300c8415ef16e6e7ea468a5694261b75be46845940bd4ddba469c",
+    "rate-replay.py": "819257eb2c16b3c70f9013a6bda3b820fe3b1746ab882e42346dd50c4e309a82",
+    "rate-table.json": "e0d31ad621eb601bba9460661f919309e209035b84d5854918341a838409e9f6",
+    "source-checkpoint.json": "969dd0a67e3b45936b68058c97e5b12a849fa577d4b333f77dbbd76bdfe839c6"
+  }
+}

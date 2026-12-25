@@ -1,0 +1,37 @@
+[
+  {
+    "label": "wrong root state",
+    "rejected": true,
+    "reason": "wrong root"
+  },
+  {
+    "label": "corrupt root budget",
+    "rejected": true,
+    "reason": "branch shape"
+  },
+  {
+    "label": "missing branch child",
+    "rejected": true,
+    "reason": "branch edge invalid"
+  },
+  {
+    "label": "reused wrong branch child",
+    "rejected": true,
+    "reason": "child state mismatch"
+  },
+  {
+    "label": "pack repeated edge",
+    "rejected": true,
+    "reason": "packing not disjoint"
+  },
+  {
+    "label": "zero-budget false",
+    "rejected": true,
+    "reason": "zero-budget leaf"
+  },
+  {
+    "label": "witness same size but contains AP",
+    "rejected": true,
+    "reason": "witness contains AP"
+  }
+]

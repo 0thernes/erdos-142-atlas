@@ -1,0 +1,14 @@
+{
+  "weighted_and_full_cauchy_checks": 460,
+  "rational_scale_fixtures": 216,
+  "cube_terms": 986260,
+  "exact_integer_density_budget_checks": 125249,
+  "sharp_mass_fixtures": 53,
+  "negative_controls": 2,
+  "old_u3_power": 32,
+  "new_u3_power": 21,
+  "old_final_K": 15400,
+  "new_final_K": 10102,
+  "old_C_log2": 72200,
+  "new_C_log2": 66822
+}

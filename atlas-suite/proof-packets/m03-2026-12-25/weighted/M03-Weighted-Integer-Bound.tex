@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Density-weighted Cauchy--Schwarz in a formalized integer four-term progression bound}
+\author{Alexander S. Donahue\\\small ORCID 0009-0006-8168-9648}
+\date{25 December 2026 --- private research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace three cardinality-only Cauchy--Schwarz bounds by exact square-mass estimates in a previously formalized Gowers-type integer density-increment argument. The normalized balanced $U^3$ input loss improves from power $32$ to power $21$ of inverse density. A complete source-adapted Lean 4 proof improves its explicit log-log bound from $(C,K)=(2^{72200},15400)$ to $(2^{66822},10102)$. This does not improve the stronger asymptotic integer bound of Green--Tao. We additionally give a separate analytical obstruction showing that no exponent below $8$ can work uniformly in this particular balanced-$U^3$ input interface.
+\end{abstract}
+\section{Weighted generalized von Neumann estimate}
+Let $P$ be prime, let $s_0,s_1,s_2,s_3$ be distinct residues, and write
+\[
+ F=\sum_{x,d\in\mathbb Z/P\mathbb Z}\prod_{i=0}^3g_i(x+s_i d),\quad
+ W(g)=\sum_x g(x)^2,\quad
+ U(g)=P^4\|g\|_{U^3}^8
+\]
+for real functions $g_i$. The exact-rational proof formalizes the unnormalized expressions.
+\begin{theorem}
+If the non-target square masses $W(g_i)$ for $i=0,1,2$ are bounded by $M$, and $|g_2|\le1$, then $F^8\le M^{11}P U(g_3)$.
+\end{theorem}
+\begin{proof}
+In the usual three Cauchy--Schwarz elimination steps, retain respectively the square masses $A_0=W(g_0)$, $A_1=\sum_{h,z}(\Delta_{(s_1-s_0)h}g_1(z))^2$ and
+\[
+ A_2=\sum_{h,k,w}
+ (\Delta_{(s_2-s_1)k}\Delta_{(s_2-s_0)h}g_2(w))^2.
+\]
+Here $\Delta_h g(x)=g(x)g(x+h)$. Exact changes of variables yield $F^8\le A_0^4 A_1^2 A_2 P U(g_3)$. Since prime-field nonzero shifts run over the whole group, $A_1=W(g_1)^2$. Dropping one of the four squared factors in $A_2$ (bounded by one) and reindexing the two independent shifts gives $A_2\le W(g_2)^3$. The resulting exponent is $4+4+3=11$. The proof, including the reindexing and weighted inequalities, is checked in \texttt{WeightedGVN.lean} and \texttt{DensityWeights.lean}.
+\end{proof}
+\section{Actual integer bound}
+Let $A\subseteq\{0,\ldots,N-1\}$ be nonempty and 4-AP-free, $D=\lfloor N/|A|\rfloor+1$, $\alpha=|A|/N$, and $f=1_A-\alpha1_{[0,N)}$ on the cycle of prime size $4N<P\le8N$. The source-faithful four-site telescoping argument for $N\ge32$ and $N\ge64D^4$ supplies a term $T$ with $P^2\le 16384 D^4|T|$. Its three non-target factors have square masses at most $|A|$. Thus
+\[
+ P^{16}\le 2^{112}D^{32}|A|^{11}P U(f)
+ \le 2^{112}D^{21}P^{12} U(f),
+\]
+since $D|A|\le N+|A|\le2N<P$. Cancelling yields $P^4\le 2^{112}D^{21}U(f)$, exactly the theorem of \texttt{BalancedWeighted.lean}. The existing downstream phase, rank, and density-increment machinery takes $K_{U^3}=2^{112}(D+1)^{21}$ and composes powers $4$, $120$ and $1$. This changes the density cost exponents from $128,15360,15392$ to $84,10080,10101$.
+\begin{theorem}
+For every $N\ge2$ and every nonempty 4-AP-free $A\subseteq[0,N)$,
+\[
+ \lfloor\log_2\lfloor\log_2 N\rfloor\rfloor
+ \le 2^{66822}\left(\left\lfloor N/|A|\right\rfloor+1\right)^{10102}.
+\]
+\end{theorem}
+The literal proof is \texttt{M03.WeightedR4.r4\_weighted\_explicit}. It retains the full phase-removal, integer unwrapping, density increment and scale iteration of the archived zero-Mathlib source. Four new modules build with Lean 4.36.0 and pass separate fresh kernel replays using pinned existing compiled dependencies. The result strengthens the archived Gowers-type log-log inequality, not the asymptotically stronger $N(\log N)^{-c}$ bound of Green--Tao \cite{GT17}. The finite-field result \cite{GT12} is a separate benchmark.
+\section{Obstruction to a uniform power below eight}
+\begin{proposition}
+For any fixed real $e<8$ and constant $C>0$, the proposed universal input bound $P^4\le C D^e U(f)$ fails for some inputs satisfying the very same $N,P,A,D$ hypotheses above.
+\end{proposition}
+\begin{proof}
+Fix $0<a<1/4$. Behrend-type sets $B\subseteq[0,N)$ have no 3-AP and size $N^{1-o(1)}$ \cite{OB}. Independently retain each element with probability $\theta=N^{-a}$ to construct $A$. Its size is between $\theta |B|/2$ and $2\theta |B|$ with probability $1-o(1)$. Thus $D=N^{a+o(1)}$ and the required $N\ge64D^4$ holds eventually.
+
+For a cube with vertices $x+\omega\cdot h$, let $W\subseteq\mathbb F_P^3$ be spanned by differences $\omega-\omega'$ for equal vertices. If its dimension is $r$, the $r$ independent constraints on $h$ permit at most $P^{4-r}$ tuples $(x,h)$. Uniformly in $P$, there are at most finitely many such spans: generators belong to $\{-1,0,1\}^3$. The quotient by $W$ has dimension $3-r$ and a basis chosen among the images of standard coordinates. Their binary subset sums give at least $2^{3-r}$ different cube vertices, since equality of actual vertices is equivalent to membership of the index difference in $W$. A cube with this many distinct vertices is retained with probability at most $\theta^{2^{3-r}}$. Consequently
+\[
+ \mathbb E U(1_A)\ll P^4\theta^8+P^3\theta^4+P^2\theta^2+P\theta
+ \ll P^4\theta^8
+\]
+because $\theta\ge P^{-1/4}$. By Markov's inequality there is a realization satisfying both the size estimate and $U(1_A)\ll P^4\theta^8$. The triangle inequality for the Gowers norm gives $\|f\|_{U^3}\le \|1_A\|_{U^3}+\alpha\|1_{[0,N)}\|_{U^3}\ll\theta$. Therefore $D^e\|f\|_{U^3}^8\ll N^{a(e-8)+o(1)}\to0$. This contradicts any fixed positive lower constant.
+\end{proof}
+The thinning obstruction is analytical, not a Lean-checked asymptotic result. It does not establish attainability at $e=8$. The explicit target $(C,K)=(2,1)$ is a separate all-$N$ statement; even this would not determine $r_4(N)$. Its sufficiently-large-$N$ version follows from the stronger known integer log bound. A new analytic interface is needed to approach it explicitly by this formalization route.
+\paragraph{Verification.} Exact arithmetic replay checked 460 weighted Cauchy--Schwarz fixtures, 986,260 cube terms, 125,249 integer budget identities, 15,768 direction-collision tuples and two rejected mutations. Twelve named axiom audits report only standard Lean axioms. Imported archived sources and compiled dependencies are hash-bound. The complete original dependency tree is not claimed freshly rebuilt in this pass. AI-assisted research, source adaptation, formalization and audit; no priority or publication claim.
+\begin{thebibliography}{9}
+\bibitem{GT12} B. Green and T. Tao, New bounds for Szemer\'edi's theorem, Ia: Progressions of length 4 in finite field geometries revisited, arXiv:1205.1330 (2012).
+\bibitem{GT17} B. Green and T. Tao, New bounds for Szemer\'edi's theorem, III: A polylogarithmic bound for $r_4(N)$, Mathematika (2017), arXiv:1705.01703.
+\bibitem{OB} K. O'Bryant, Sets of integers that do not contain long arithmetic progressions, Electron. J. Combin. 18 (2011), P59, arXiv:0811.3057.
+\end{thebibliography}
+\end{document}

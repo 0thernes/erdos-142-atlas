@@ -1,0 +1,75 @@
+{
+  "source_commit": "6cce9ab00295e10af274169f1ddad9408330c025",
+  "pinned_sources": [
+    {
+      "path": "Wave8Apex/Core.lean",
+      "sha256": "8b873b60542a82f55df4c56ed08beae6b0957602d08b64ea113ed6bc9eae3a6d",
+      "gitBlob": "cf7bdd7d76bf7ebb4892ce12d8e8629a9af3e273",
+      "oleanSha256": "1eaedbe2b374845cae439516c416fd5ad92063db842bfdb05e744426e9f1d345"
+    },
+    {
+      "path": "Wave8Apex/AllKSA2LasserreAnd5APExtremals.lean",
+      "sha256": "f96afebac9f8cc308cabb617e3c31b17aeec0fd8272f3ffd537f3bd51b0c915c",
+      "gitBlob": "362bab7d4f3a707c9dc71e55bcebc53525a26c94",
+      "oleanSha256": "0cfcb5dce4707dc6df7f33eb33cefac26821403309e7952ff4699c7a58c7d9cb"
+    }
+  ],
+  "cases": [
+    {
+      "N": 13,
+      "k": 4,
+      "scale": 13,
+      "one": 9,
+      "offdiag": 6,
+      "lift_checks": 4056,
+      "ordered_aps": 156,
+      "edge_masks": 78,
+      "determinant_slack": 0,
+      "integer_objective": "9",
+      "sa2_objective": "9",
+      "psd_ceiling": "9",
+      "subsets_checked": 8192,
+      "independent_subsets": 1886,
+      "integral_max": 6,
+      "integral_witness": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "N": 17,
+      "k": 4,
+      "scale": 153,
+      "one": 105,
+      "offdiag": 70,
+      "lift_checks": 9248,
+      "ordered_aps": 272,
+      "edge_masks": 136,
+      "determinant_slack": 0,
+      "integer_objective": "35/3",
+      "sa2_objective": "153/13",
+      "psd_ceiling": "35/3",
+      "subsets_checked": 131072,
+      "independent_subsets": 13924,
+      "integral_max": 8,
+      "integral_witness": [
+        0,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        11
+      ]
+    }
+  ],
+  "strict_gap17": "4/39",
+  "negative_control_sa2_quadratic": -2652,
+  "corrupted17_q": 69,
+  "scope": "Exact integer-scaled SA2 plus all-integer moment PSD test model of pinned source. Python exhaustive integral extrema separately; not full SOS, no asymptotic bound."
+}

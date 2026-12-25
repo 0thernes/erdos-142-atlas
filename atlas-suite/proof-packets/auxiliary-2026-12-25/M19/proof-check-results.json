@@ -1,0 +1,146 @@
+{
+  "results": [
+    {
+      "n": 14,
+      "exact": 8,
+      "edges": 84,
+      "nodes": 800,
+      "kinds": {
+        "pack": 67,
+        "zero": 468,
+        "branch": 265
+      },
+      "sha256": "f99b910615fd79c5230799a146e15d60c8036f65c136ea5e026a945f3afaefcc"
+    },
+    {
+      "n": 15,
+      "exact": 12,
+      "edges": 63,
+      "nodes": 1,
+      "kinds": {
+        "pack": 1
+      },
+      "sha256": "8f737c61aa1fd2247955260f18aeda12e513cab7e7d737bd94be67237c4fdd8e"
+    },
+    {
+      "n": 16,
+      "exact": 10,
+      "edges": 96,
+      "nodes": 908,
+      "kinds": {
+        "pack": 105,
+        "zero": 547,
+        "branch": 256
+      },
+      "sha256": "3d186825e25bccb270ae1203957913ceb083d4a00f8a26aab97d3e21f5189a89"
+    },
+    {
+      "n": 17,
+      "exact": 9,
+      "edges": 136,
+      "nodes": 9012,
+      "kinds": {
+        "pack": 384,
+        "zero": 5102,
+        "branch": 3526
+      },
+      "sha256": "370b857e13087979a1ec63030bd7a17e4b7c24ed2d3948f176aad564f0cb3a1c"
+    },
+    {
+      "n": 18,
+      "exact": 10,
+      "edges": 126,
+      "nodes": 9169,
+      "kinds": {
+        "pack": 1039,
+        "zero": 5057,
+        "branch": 3073
+      },
+      "sha256": "0fcb4a4c12c54a1d343a45af2b9acbeedd8de342c75059847f58238668a79da1"
+    },
+    {
+      "n": 19,
+      "exact": 10,
+      "edges": 171,
+      "nodes": 26718,
+      "kinds": {
+        "pack": 1834,
+        "branch": 10431,
+        "zero": 14453
+      },
+      "sha256": "b9fb24947c1bc0dc973b538f258f28c70a10d06a28bf1996b37fc56dea668fbf"
+    },
+    {
+      "n": 20,
+      "exact": 16,
+      "edges": 124,
+      "nodes": 1,
+      "kinds": {
+        "pack": 1
+      },
+      "sha256": "359b0b0a35d28980bc2d3d1cf41fc8da0c7d492a2f6091292028b3ce41427dbd"
+    },
+    {
+      "n": 21,
+      "exact": 12,
+      "edges": 189,
+      "nodes": 19247,
+      "kinds": {
+        "pack": 5166,
+        "zero": 8281,
+        "branch": 5800
+      },
+      "sha256": "2be93335b23857bde90a6291ae7f77ac0703b24f2f6f4ea80d9b30211a385ec3"
+    },
+    {
+      "n": 22,
+      "exact": 12,
+      "edges": 220,
+      "nodes": 76311,
+      "kinds": {
+        "pack": 18129,
+        "zero": 33845,
+        "branch": 24337
+      },
+      "sha256": "2aa9f09cfaf501a0df9408838dd5ae66233e7b782712edb463a02a110713eef8"
+    }
+  ],
+  "negative_controls": [
+    {
+      "n": 14,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 15,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 16,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 17,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 18,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 19,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 20,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 21,
+      "control": "false smaller bound rejected"
+    },
+    {
+      "n": 22,
+      "control": "false smaller bound rejected"
+    }
+  ]
+}

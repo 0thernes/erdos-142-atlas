@@ -1,0 +1,2 @@
+'MarginalCoupling.coupling_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginalCoupling.dependent_factor_control' depends on axioms: [propext, Classical.choice, Quot.sound]

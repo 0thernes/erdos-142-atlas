@@ -1,0 +1,7 @@
+{
+  "command": "leanchecker --fresh ExponentComposition",
+  "exit": 0,
+  "toolchain": "4.35.0",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "olean_sha256": "8323a6b779b8178f6f02c2edd35ce2be55cbec9b67a554a5be79989d2bd9735c"
+}

@@ -1,0 +1,37 @@
+{
+  "hashes": {
+    "README.md": "e59bc56bade510fb7596ab9f98c863cbe8ed1fd3942867f92ee087fb61d414dc",
+    "ResetBridge.lean": "3c81ae85a7bbf3f41acb12713cbcef1e1644a2c3e58eaa99fcc3f5e1db208e9b",
+    "BandTargets.lean": "3a75f1228197b20f6e421a83c13d80146e9822d72b170cdbc19d67d60ef30679",
+    "ResetBridge.olean": "d9de1870883eb3abac6af2cd57017753268136abd8c72c0501b93f9f09094512",
+    "BandTargets.olean": "2b0ff68f72ce43a602f607c3581ccbdf90aacbb6f7023218ca07996b96d096bc",
+    "build.log": "d9e82ed7f7b3f6236b1b3b57451e82f0ef8104824172e5560609d35fa6e72f7d",
+    "band-build.log": "4bd2aac4b39e0d27a1bbe76fd1badc291e3e41bd8f84e7aa7e94e25b743fa50f",
+    "kernel-receipt.json": "e1aed20b58e1d327a1700db72d8706b4980fb4f0e5218302e0bbdbd14670aa41",
+    "band-kernel-receipt.json": "c7cafd70f8a664b25cf3279a748fd3f003e5201b726e5ee4b457ee7c4b410195",
+    "search.cpp": "ef4b8bb4ce8e84240c70f40ca4f1aa710517f46e663f787b70e02214c9f5571c",
+    "search.json": "b3f618c36ca1aa5437c1f15b48cb3ec24109f472cdbe3bb33e6a3dae3a2fae78",
+    "independent.py": "971c7b0936a0ceb8c0e07515a07c58de1873dc71f53acc5b54a3749fb813cc30",
+    "independent.json": "077257194a0fa91b0bdf3884688257ce83e7018185b966078103c95537dc23c2",
+    "check-q2-blocks.py": "da1e779bd02ec42d51bacf448a20e1cf896808688b4387fcd39e9540e21b20fa",
+    "q2-small-block-obstruction.json": "283b7d2433d7bbd34b630182552e16da2ecfba2f122c9a657a97c15c8ef96bb1",
+    "oeis-witness-candidate.txt": "dff2a3a4e7d1b20bf2d9636362f94b9d278c5cfd60eec829c8b5386ff4b3e935",
+    "M03-Reset-Barrier.tex": "daac1f01cfb19a5e464b524b7ae42c7479c1861cf8d265e1425cbb83ca2454bd",
+    "M03-Reset-Barrier.pdf": "096ba48ef2000bc76e8dbbe75e571d7593348528f30027c1a7166a2ea5ca7c7d",
+    "source-checkpoint.json": "805406b35f585bfcac90d177e64162f8e33b13198065764a3c5d7ee4c3b24f44",
+    "OAI26-SlicedPolynomialPatchReset.lean": "b1f1c4835e3ab40359e2cf166d703cd1f9349b655178ba43033fa17b51c81ec3",
+    "OAI26-PolynomialPatchProductBudget.lean": "166cfae11f9e0f60ef14b3f9d406a016f216bb6adad8d679f795a872df51bc38",
+    "OAI26-DependentPatchValue.lean": "c6cec7c360a087c162483ffab058883e167b25a054a71231967dfa706c4a7684"
+  },
+  "axiom_reports": 22,
+  "fresh_kernel_exit": {
+    "ResetBridge": 0,
+    "BandTargets": 0
+  },
+  "exact_witness_length": 270,
+  "q2_excluded_block_lengths": [
+    1,
+    155
+  ],
+  "scope": "analytic generic quadratic reset obstruction; hybrid finite check; Lean layer bridge and conditional density-band reductions; no M03 closure"
+}

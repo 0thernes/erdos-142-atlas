@@ -1,0 +1,37 @@
+{
+  "commit": "9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8",
+  "dataset": "verification/allN/portable-reference-replay.json",
+  "datasetSha256": "30bda7a1c024b59301a4911253bedda8c12ffd26205d820b7b6737b9684ce0c0",
+  "oldLeanSourceSha256": "c6769a440d6688800f56c9041e4fb6931756aa47599ec54f04682eda2501af65",
+  "binaryLeanSourceSha256": "4e1571e2854d83e8eeded95313176833ce3c62e3e380dc391ec5cefce06ef50f",
+  "imports": {
+    "Sarkozy4bRecord.olean": "498c9a9a73ba9fcb0ada249fa40f0c101d9bb02f4dccaba3ee0e70d7797ce769",
+    "BinaryReturnCrossing.olean": "55b41d89a4ff1da9c3c3f401eee52e9e4272ca009210fa659b93bfdbc8a90855"
+  },
+  "leanSourceSha256": "da03441254d9997cb707e537b5fd634f75c12922e479df720c21c4011c476b38",
+  "leanOleanSha256": "6ca0621d994f04e5eec6487a8adbc3a03a1870dd68b4831ed67a3a8008d124fa",
+  "buildLogSha256": "84112f52f8452bf6ae7e92779cc1279fc55fcd50a86247bdcf91e1e865f4001f",
+  "massScale": "340282366920938463463374607431768211456",
+  "massTotal": "340282366920941762340495554145225271690",
+  "delta": "3298877120946713457060234",
+  "q": "103150967570228",
+  "e": "58",
+  "depth": "5982756119073224",
+  "lengthBound": "173499927453123496",
+  "budgetSurplus": "93",
+  "oldBudgetRefinedSurplus": "3429",
+  "negativeControls": {
+    "qMinusOneFails": true,
+    "eMinusOneFails": true,
+    "zeroSurplusFails": true
+  },
+  "scope": "Exact refined weighted-bin arithmetic and explicit finite concatenation existence. No actual bucket index, word list, analytic interval moment, CRT assembly, asymptotic lower bound, or exact constant proved by this module.",
+  "freshKernelReplay": {
+    "command": "leanchecker --fresh RefinedCrossing",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "exitCode": 0,
+    "output": "none",
+    "scope": "Fresh replay in the same Lean kernel; pinned imported artifacts, not independently implemented kernel or entire source reconstruction."
+  },
+  "paperSha256": "628cae2f04b4ee6fddfa2cc1b6dabc60fb970a5afbfb87d423d723424c0afef6"
+}

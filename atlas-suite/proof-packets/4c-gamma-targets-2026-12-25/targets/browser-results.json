@@ -1,0 +1,169 @@
+{
+  "passed": 41,
+  "checks": [
+    {
+      "name": "1440 responsive",
+      "pass": true
+    },
+    {
+      "name": "1440 38 exact targets",
+      "pass": true
+    },
+    {
+      "name": "1440 zero and strict near-2",
+      "pass": true
+    },
+    {
+      "name": "1440 tenths",
+      "pass": true
+    },
+    {
+      "name": "1440 eighths",
+      "pass": true
+    },
+    {
+      "name": "1440 quarters",
+      "pass": true
+    },
+    {
+      "name": "1440 thirds",
+      "pass": true
+    },
+    {
+      "name": "1440 all",
+      "pass": true
+    },
+    {
+      "name": "1440 hypothetical sub2",
+      "pass": true
+    },
+    {
+      "name": "1440 rejects model",
+      "pass": true
+    },
+    {
+      "name": "768 responsive",
+      "pass": true
+    },
+    {
+      "name": "768 38 exact targets",
+      "pass": true
+    },
+    {
+      "name": "768 zero and strict near-2",
+      "pass": true
+    },
+    {
+      "name": "768 tenths",
+      "pass": true
+    },
+    {
+      "name": "768 eighths",
+      "pass": true
+    },
+    {
+      "name": "768 quarters",
+      "pass": true
+    },
+    {
+      "name": "768 thirds",
+      "pass": true
+    },
+    {
+      "name": "768 all",
+      "pass": true
+    },
+    {
+      "name": "768 hypothetical sub2",
+      "pass": true
+    },
+    {
+      "name": "768 rejects model",
+      "pass": true
+    },
+    {
+      "name": "390 responsive",
+      "pass": true
+    },
+    {
+      "name": "390 38 exact targets",
+      "pass": true
+    },
+    {
+      "name": "390 zero and strict near-2",
+      "pass": true
+    },
+    {
+      "name": "390 tenths",
+      "pass": true
+    },
+    {
+      "name": "390 eighths",
+      "pass": true
+    },
+    {
+      "name": "390 quarters",
+      "pass": true
+    },
+    {
+      "name": "390 thirds",
+      "pass": true
+    },
+    {
+      "name": "390 all",
+      "pass": true
+    },
+    {
+      "name": "390 hypothetical sub2",
+      "pass": true
+    },
+    {
+      "name": "390 rejects model",
+      "pass": true
+    },
+    {
+      "name": "320 responsive",
+      "pass": true
+    },
+    {
+      "name": "320 38 exact targets",
+      "pass": true
+    },
+    {
+      "name": "320 zero and strict near-2",
+      "pass": true
+    },
+    {
+      "name": "320 tenths",
+      "pass": true
+    },
+    {
+      "name": "320 eighths",
+      "pass": true
+    },
+    {
+      "name": "320 quarters",
+      "pass": true
+    },
+    {
+      "name": "320 thirds",
+      "pass": true
+    },
+    {
+      "name": "320 all",
+      "pass": true
+    },
+    {
+      "name": "320 hypothetical sub2",
+      "pass": true
+    },
+    {
+      "name": "320 rejects model",
+      "pass": true
+    },
+    {
+      "name": "no JS exception",
+      "pass": true
+    }
+  ]
+}

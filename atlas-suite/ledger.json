@@ -96,7 +96,9 @@
         "A numerical certificate is bound to exact inputs, theorem statement, toolchain and scope.",
         "4a variance candidate: finite certificate plus Lu/Tiruviluamala construction and assembly dependencies; no complete asymptotic Lean proof in the submitted packet.",
         "4b all-N computational candidate: exact finite checks and written CRT/stopping/return-code transfer; the older finite Lean input differs from the refined exponent and mass model.",
-        "4c row-memory end-to-end Mathlib result is a separate weaker coefficient from the stronger starred two-regime candidate."
+        "4c row-memory end-to-end Mathlib result is a separate weaker coefficient from the stronger starred two-regime candidate.",
+        "25 Dec scoped proof release: formalized M03 weighted/adaptive integer log-log bounds, relative quadratic mixing under a residual U3 condition, exact finite q=1 band and reusable collision/scale interfaces; no stronger general asymptotic claim.",
+        "4c exact scale and prefix components, carry-state rigidity, and 38 conditional sub-2/zero target budgets; proof and hypothesis separated."
       ],
       "links": [
         [
@@ -110,6 +112,10 @@
         [
           "4c row-memory proof",
           "https://github.com/0thernes/erdos142-row-memory-behrend-2505332611/tree/a3687fd4597b627217557359760cfba3929c1304"
+        ],
+        [
+          "25 Dec validated proof components and exact scope ledger",
+          "https://0thernes.github.io/erdos-142-atlas/atlas-suite/proof-packets/index.html"
         ]
       ]
     },
@@ -122,7 +128,9 @@
         "Finite witnesses and asymptotic transfer require their own evidence; a scope-limited obstruction does not rule out all methods.",
         "4a: close the retained-word and asymptotic assembly interface.",
         "4b: close refined interval-moment, square-difference, and all-N transfer interfaces.",
-        "4c: close the baseline continuous gain and continuous-to-integer transfer; exact coefficient remains unknown."
+        "4c: close the baseline continuous gain and continuous-to-integer transfer; exact coefficient remains unknown.",
+        "4a sparse-direction test obstruction; 4b six fixed Paley-chain product cap 0.748 (specific route only), and 4c ordinary mixed-radix shell barrier 2sqrt2.",
+        "4c strict positive local carry potential cap ceil(B/2); permutation and checksum traps, base-3 58 high-growth rules explicitly refuted for identical bigram-profile scores. None is a universal 4c lower bound."
       ],
       "links": [
         [
@@ -132,6 +140,10 @@
         [
           "Two-regime study",
           "https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/58dd2b9377593b55748e7bdcc248cf06c2cb1342/studies/two-regime"
+        ],
+        [
+          "25 Dec validated proof components and exact scope ledger",
+          "https://0thernes.github.io/erdos-142-atlas/atlas-suite/proof-packets/index.html"
         ]
       ]
     },
@@ -143,7 +155,9 @@
         "Tao 9a is distinct from 4a–4c and higher-k Rankin coefficients.",
         "MathWorld attributes mixed-lift odd-cycle lower bounds to Donahue; that citation does not determine the exact Shannon capacities.",
         "External C7 progression-free coefficient is a fixed seven-term comparison, not a Tao 4c improvement.",
-        "Retain historical citations and credit; do not publish restricted candidates merely because they appear in a private working atlas."
+        "Retain historical citations and credit; publish only reviewed and approved sanitized evidence, retaining exact scope and excluding restricted data.",
+        "Approved sanitized 25 Dec evidence-release packets: six groups of exact proofs, conditional reductions, analytic disproofs and reproducible finite checks. Scope boundaries remain with each result.",
+        "M31 uniform family witness offset 0.346271 is a lower witness, not an upper bound on Shannon capacity. External 9a and MathWorld numerical comparisons remain separate."
       ],
       "links": [
         [
@@ -157,6 +171,10 @@
         [
           "C7 external comparison",
           "https://github.com/555tery/quandle-orbit-series/issues/78#issuecomment-8054216222"
+        ],
+        [
+          "25 Dec validated proof components and exact scope ledger",
+          "https://0thernes.github.io/erdos-142-atlas/atlas-suite/proof-packets/index.html"
         ]
       ]
     },
@@ -168,7 +186,9 @@
         "All three best listed starred numerical rows simultaneously belong to Donahue at the pinned catalogue snapshot.",
         "Asterisks remain. Independent replay, full asymptotic Lean proof, maintainer de-asterisking and peer review are separate evidence categories.",
         "No exact constant is determined here. 4a and 4b improve a lower bound; 4c improves the upper coefficient, which means a stronger construction lower bound for r3(N).",
-        "The other three directions (4a upper, 4b upper, 4c lower) remain open research goals."
+        "The other three directions (4a upper, 4b upper, 4c lower) remain open research goals.",
+        "The approved 25 Dec companion proof packets do not change the three starred numerical catalogue rows. 4a retained-word assembly, 4b full asymptotic Lean transfer, 4c continuous gain and all-state transfer remain open.",
+        "4c sub-0.1 and zero targets are unproved; the target engine gives exact conditional loss budgets, not attained coefficients."
       ],
       "links": [
         [
@@ -182,6 +202,10 @@
         [
           "4a upper known EG refinement PR",
           "https://github.com/teorth/optimizationproblems/pull/1458"
+        ],
+        [
+          "25 Dec validated proof components and exact scope ledger",
+          "https://0thernes.github.io/erdos-142-atlas/atlas-suite/proof-packets/index.html"
         ]
       ]
     }

@@ -1,0 +1,3 @@
+'GlobalShiftBarrier.greedy_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalShiftBarrier.interval_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalShiftBarrier.required_shift_count' depends on axioms: [propext, Classical.choice, Quot.sound]

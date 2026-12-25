@@ -1,0 +1,93 @@
+{
+  "checked_utc": "2026-12-25T15:35:43.776196+00:00",
+  "lean": "4.36.0",
+  "fresh_kernel_exit": {
+    "WeightedGVN": 0,
+    "DensityWeights": 0,
+    "BalancedWeighted": 0,
+    "WeightedR4": 0
+  },
+  "fresh_build_exit": {
+    "WeightedGVN": 0,
+    "DensityWeights": 0,
+    "BalancedWeighted": 0,
+    "WeightedR4": 0
+  },
+  "axiom_reports": 12,
+  "baseline_source": "local 0thernes Wave8Crowns archive; eponymous public GitHub lookup returned 404",
+  "baseline_dependency_hashes": {
+    "AdditiveCore": {
+      "source_sha256": "50fbbf0aa2c2803e12389fd0e5b93d32d724ec4a71362a1d40e31fe1a3ca8b0e",
+      "olean_sha256": "203e70436b83451c736654a680a8a566f72ead2b03b57fba5e0ddbc8d5f22c5d"
+    },
+    "BertrandPrimes": {
+      "source_sha256": "9c08e656d13988b50a59d0f2b4497094f6898aab287926d00ac46f960f945c5e",
+      "olean_sha256": "f4ee6a2b7e2fc8cf602afab17e5d2141a8cc6b9d912a2d0dec62e7d4e47fafc7"
+    },
+    "BohrSets": {
+      "source_sha256": "3f20b0a244855364ec53eaad86f5090a0e18bd9b5f44f3f55aa3936604205a63",
+      "olean_sha256": "25b55832d13551b7124efa118b57198c05fcdf99448e3323d9833d62e58b559f"
+    },
+    "ExactRat": {
+      "source_sha256": "0f913b5c8e94b87de9291d7684fed6acc055a03b85ae6ba786052d2f25fc83da",
+      "olean_sha256": "47e301edea1b747f13d4435baed0f2f281e743abaafcf964dd9ccfdac850088f"
+    },
+    "RationalFourier": {
+      "source_sha256": "e1060ea7a57d9b55420d49b63ac11e186a2a45de1fafcb9721b7bebe97ab33d3",
+      "olean_sha256": "ed927cc937a47e5023d6595f65cb27da55329f45b7b1742d81100421650d877b"
+    },
+    "RationalDFT": {
+      "source_sha256": "cdf148d67142dfd30b14cc512994c2f2ac87f3a239f0f34efe56dce78ec5c84a",
+      "olean_sha256": "969e50faaf5d080503350d0ebb9e2dfdd4562c1d5e10381343839cbe1c163e5c"
+    },
+    "FourierHelpers": {
+      "source_sha256": "06cbba1cd1459e1f6748113017137076ac8166b1a5227aa2f4aa2b7e752328e5",
+      "olean_sha256": "532dafe37a11e520e08a5035e3aa8e88243a3002d1c90a7fdb7bfb3c78645a99"
+    },
+    "BSGAndRuzsaModel": {
+      "source_sha256": "d99c0f71f1b578ed73ef86818149dc8649eb476f26aa78734109f3f0b1340d73",
+      "olean_sha256": "3ce1737f5a227e2508a28f28f0ce1eb4f0870691315435d6c5a3b2cb3584f64b"
+    },
+    "GowersU3InverseZ": {
+      "source_sha256": "44f4e8d08f45a2b5c4566222cdaf990db5887df639d4aaa019a1cd6c8ccb68ed",
+      "olean_sha256": "c6161ec5d81578af444263c26542c03da342cbefbf8441904d88beeb350d8ea5"
+    },
+    "HeilbronnAndBertrand": {
+      "source_sha256": "4a60925b6d35a135c0b9cb953d8bec46ad9fdde056f9273093564835b51a1206",
+      "olean_sha256": "00a6cd4d23f140aa4a4700859cb979444149612f313fbb8d7cd60ff0f8fc56f7"
+    },
+    "Gowers1998R4Z": {
+      "source_sha256": "c72104e64b94855e148768af597a13710a63d4933e82e1de94e5a0f3f9632309",
+      "olean_sha256": "29dec0b00e1222021328c0c721a49f4460fa918e07fd75bd3beb73e93cd39f96"
+    }
+  },
+  "baseline_full_clean_source_rebuild": "not performed this pass; included portable rebuild.py",
+  "proof_scope": "explicit integer log-log inequality C=2^66822 K=10102, actual weighted balanced derivative exponent 21; thinning barrier below 8 analytic only",
+  "hashes": {
+    "WeightedGVN.lean": "9c5104104412ac09485079bfc39d98bff1d1dad1ccc09fc697876b3aadce7d9e",
+    "DensityWeights.lean": "83b98483e0bc947a1ba00ec5a49fbb2e2a5e0cf59bad3446002abf9dfc142862",
+    "BalancedWeighted.lean": "9442d83ce18fac2ca46d9cf15a90bcff1f8c55fdddebc044930a7214c59a53fa",
+    "WeightedR4.lean": "ff16b71430831d5cc61ff928256a1fd87b50bccd59d84cc48f7652627847cc78",
+    "WeightedGVN.olean": "cad44121d8780f5a65a6eb9a66509e20e9df8c4ffb7f8e450fcbc47c899d29dd",
+    "DensityWeights.olean": "54a82a1761afa377b74b3d1b10cf7e2210131eaaad9c08d300c019efa027b26d",
+    "BalancedWeighted.olean": "ef318e99bf6bd556462a2d2aee10d317f37c7361fd9fa798495325a2923d7b56",
+    "WeightedR4.olean": "ace076172985ec4125a272eddd9253d21187ec7d8dd0ac9e4c49012c42390917",
+    "WeightedGVN.build.log": "c083a541c0bb2bfcb8e91ca51ab2f8215b7849368e46c79f3907937766f4e1aa",
+    "DensityWeights.build.log": "26aca9776d633843b6f8c3bc5ba433c3a4ff9199ace5cd889a66b7df25f6bc10",
+    "BalancedWeighted.build.log": "fe823155bfbae5e4e0424e0a9faffdeba784bba77b69aaf929b3afb0ff7f361a",
+    "WeightedR4.build.log": "e1219514d72bb0636655819d6459ce51c18bb3aa62c8148605bfaf56c5ebe508",
+    "generate.py": "107791185fdf6dfe396e078eaf39c2a3e543b4231c451d63bf6a1ff37c14d8a8",
+    "generate-balanced.py": "8cfbc90d689c1a5f35f21c15723fcaaba0f198ed18ea6c201d73937883bae3a2",
+    "generate-r4.py": "9256b203f7287f56c37ebdd64b0273f62d9d5a8a1d7a5fc42910e5c3f3b4e113",
+    "replay.py": "d1532a8449a8f7a2e10bb32b719f7cb3e5d7e48181bc9a7a1753027a7667711a",
+    "replay.json": "ba465178e0688d1e80a9cad44f53e641820976cb805cfa59d45339dc7f589dc7",
+    "cube-thinning-replay.py": "91719e9800ce16aef5d364dbf9704c3746ffbd227d1d9fa31882e19eab27ec4b",
+    "cube-thinning-replay.json": "a6128e606fba9109e418ae2d8420a450ff1c46be57f862e2183caf1ad54860a4",
+    "rebuild.py": "bc74e2a6fdaa3af41f307e5747ca97dff7f92001bc8e8c8451d05916a72d1e89",
+    "README.md": "f2a0be950cc56c36b9c29be775108afe78d5290e53c12f86648a937b58d37d20",
+    "M03-Weighted-Integer-Bound.tex": "f085714935fb3054236bcf3c38b6b1dc4666f2e69a1520c415ea6ee89dadb49a",
+    "M03-Weighted-Integer-Bound.pdf": "31e37fd52935148e32354bc0432c41da80e50a92f7cac07a1ba42b736d16b188",
+    "M03-Weighted-Integer-Bound.log": "2b5fc9b9774d57fec3ead51276c6f874bd9c23d1bc7af5dddca7d55c53c8bb6e",
+    "fresh-kernel-receipt.txt": "8e46f751650e244fe5eb252c09c30ebbb6ab916a71bb14c6ea9c9dbcf6ed7c31"
+  }
+}

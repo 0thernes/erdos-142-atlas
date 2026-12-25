@@ -1,0 +1,461 @@
+[
+  {
+    "n": 5,
+    "bound": 4,
+    "hitting_set_impossible_size": 0,
+    "min_hitting_set": [
+      0
+    ],
+    "witness": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "upper_states": 1,
+    "total_states": 3,
+    "seconds": 0.0
+  },
+  {
+    "n": 6,
+    "bound": 4,
+    "hitting_set_impossible_size": 1,
+    "min_hitting_set": [
+      0,
+      1
+    ],
+    "witness": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "upper_states": 6,
+    "total_states": 9,
+    "seconds": 0.001
+  },
+  {
+    "n": 7,
+    "bound": 4,
+    "hitting_set_impossible_size": 2,
+    "min_hitting_set": [
+      0,
+      1,
+      2
+    ],
+    "witness": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "upper_states": 21,
+    "total_states": 25,
+    "seconds": 0.0
+  },
+  {
+    "n": 8,
+    "bound": 6,
+    "hitting_set_impossible_size": 1,
+    "min_hitting_set": [
+      0,
+      4
+    ],
+    "witness": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "upper_states": 6,
+    "total_states": 9,
+    "seconds": 0.0
+  },
+  {
+    "n": 9,
+    "bound": 6,
+    "hitting_set_impossible_size": 2,
+    "min_hitting_set": [
+      0,
+      3,
+      6
+    ],
+    "witness": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+    ],
+    "upper_states": 24,
+    "total_states": 28,
+    "seconds": 0.0
+  },
+  {
+    "n": 10,
+    "bound": 8,
+    "hitting_set_impossible_size": 1,
+    "min_hitting_set": [
+      0,
+      5
+    ],
+    "witness": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "upper_states": 1,
+    "total_states": 4,
+    "seconds": 0.0
+  },
+  {
+    "n": 11,
+    "bound": 6,
+    "hitting_set_impossible_size": 4,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ],
+    "witness": [
+      3,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upper_states": 222,
+    "total_states": 228,
+    "seconds": 0.0
+  },
+  {
+    "n": 12,
+    "bound": 8,
+    "hitting_set_impossible_size": 3,
+    "min_hitting_set": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "witness": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11
+    ],
+    "upper_states": 71,
+    "total_states": 76,
+    "seconds": 0.001
+  },
+  {
+    "n": 13,
+    "bound": 7,
+    "hitting_set_impossible_size": 5,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      8
+    ],
+    "witness": [
+      3,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+    ],
+    "upper_states": 803,
+    "total_states": 810,
+    "seconds": 0.001
+  },
+  {
+    "n": 14,
+    "bound": 8,
+    "hitting_set_impossible_size": 5,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9
+    ],
+    "witness": [
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12,
+      13
+    ],
+    "upper_states": 800,
+    "total_states": 807,
+    "seconds": 0.001
+  },
+  {
+    "n": 15,
+    "bound": 12,
+    "hitting_set_impossible_size": 2,
+    "min_hitting_set": [
+      0,
+      5,
+      10
+    ],
+    "witness": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "upper_states": 1,
+    "total_states": 5,
+    "seconds": 0.001
+  },
+  {
+    "n": 16,
+    "bound": 10,
+    "hitting_set_impossible_size": 5,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      4,
+      9,
+      12
+    ],
+    "witness": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      15
+    ],
+    "upper_states": 908,
+    "total_states": 964,
+    "seconds": 0.00151
+  },
+  {
+    "n": 17,
+    "bound": 9,
+    "hitting_set_impossible_size": 7,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      10,
+      13
+    ],
+    "witness": [
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      14,
+      15,
+      16
+    ],
+    "upper_states": 9012,
+    "total_states": 9021,
+    "seconds": 0.014
+  },
+  {
+    "n": 18,
+    "bound": 10,
+    "hitting_set_impossible_size": 7,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7,
+      12,
+      13
+    ],
+    "witness": [
+      3,
+      4,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17
+    ],
+    "upper_states": 9169,
+    "total_states": 9178,
+    "seconds": 0.013
+  },
+  {
+    "n": 19,
+    "bound": 10,
+    "hitting_set_impossible_size": 8,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      12,
+      14
+    ],
+    "witness": [
+      5,
+      6,
+      8,
+      10,
+      11,
+      13,
+      15,
+      16,
+      17,
+      18
+    ],
+    "upper_states": 26718,
+    "total_states": 26728,
+    "seconds": 0.04558
+  },
+  {
+    "n": 20,
+    "bound": 16,
+    "hitting_set_impossible_size": 3,
+    "min_hitting_set": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "witness": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19
+    ],
+    "upper_states": 1,
+    "total_states": 6,
+    "seconds": 0.0
+  },
+  {
+    "n": 21,
+    "bound": 12,
+    "hitting_set_impossible_size": 8,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9,
+      14,
+      15,
+      16
+    ],
+    "witness": [
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12,
+      13,
+      17,
+      18,
+      19,
+      20
+    ],
+    "upper_states": 19247,
+    "total_states": 19257,
+    "seconds": 0.04106
+  },
+  {
+    "n": 22,
+    "bound": 12,
+    "hitting_set_impossible_size": 9,
+    "min_hitting_set": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8,
+      9,
+      12,
+      13,
+      17
+    ],
+    "witness": [
+      5,
+      6,
+      7,
+      10,
+      11,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21
+    ],
+    "upper_states": 76311,
+    "total_states": 76322,
+    "seconds": 0.17591
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "pinnedRepo": "erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals",
+  "sourceCommit": "416486b01fa50e87ffe1b598c9950ddb176c395f",
+  "sourcePath": "Wave8Crowns/SarkozyIntervalMomentCRT.lean",
+  "sourceGitBlob": "f383973d320d7f8dc88a61fcc8e7592dd491af61",
+  "sourceSha256": "0d0a709923011d840cd783e6cb237523bc6516b32860da803898d06ed211069d",
+  "ratios": {
+    "upper": [
+      187,
+      250
+    ],
+    "target": [
+      758076596813,
+      1000000000000
+    ],
+    "budgetDenominator": 47
+  },
+  "checkedForwardPairs": 122,
+  "scope": "Exact arithmetic independent source replay. Six fixed chain-free-digit lifts only, with arbitrary word depths and canonical additive-height CRT. One-less-weight controls fail these sufficient certificates, not mathematical necessity."
+}

@@ -1,0 +1,10 @@
+{
+  "result": "UNSAT via independent reverse-unit-propagation replay",
+  "rup_additions": 188942,
+  "ignored_deletions": 184353,
+  "variables": 17863,
+  "clauses": 35487,
+  "ap_edges": 513,
+  "scope": "literal AP clauses, cardinality at least 29, minimum translation, and verified caps 15/20/26/29",
+  "seconds": 34.48399999999674
+}

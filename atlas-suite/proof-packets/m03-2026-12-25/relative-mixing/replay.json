@@ -1,0 +1,112 @@
+{
+  "hyperbolic_spectrum": [
+    {
+      "t": 1,
+      "rank": 2,
+      "zero_count": 49,
+      "max_relative_error": "44/5"
+    },
+    {
+      "t": 2,
+      "rank": 4,
+      "zero_count": 6625,
+      "max_relative_error": "28/25"
+    },
+    {
+      "t": 3,
+      "rank": 6,
+      "zero_count": 2340625,
+      "max_relative_error": "124/625"
+    },
+    {
+      "t": 4,
+      "rank": 8,
+      "zero_count": 1267890625,
+      "max_relative_error": "604/15625"
+    },
+    {
+      "t": 5,
+      "rank": 10,
+      "zero_count": 768806640625,
+      "max_relative_error": "3004/390625"
+    },
+    {
+      "t": 6,
+      "rank": 12,
+      "zero_count": 477569775390625,
+      "max_relative_error": "15004/9765625"
+    },
+    {
+      "t": 7,
+      "rank": 14,
+      "zero_count": 298114781494140625,
+      "max_relative_error": "75004/244140625"
+    },
+    {
+      "t": 8,
+      "rank": 16,
+      "zero_count": 186275959136962890625,
+      "max_relative_error": "375004/6103515625"
+    }
+  ],
+  "scalar_nonzero_profiles": 242,
+  "two_label_profiles": 256,
+  "min_relative_ratio_at_t5": "1",
+  "scope": "Independent split rank and label counts; not proof of arbitrary A spread-to-mixing",
+  "rank_budget_table": [
+    {
+      "m": 1,
+      "t": 4,
+      "split_min_rank": 8,
+      "generic_rank": 10
+    },
+    {
+      "m": 2,
+      "t": 5,
+      "split_min_rank": 10,
+      "generic_rank": 16
+    },
+    {
+      "m": 4,
+      "t": 5,
+      "split_min_rank": 10,
+      "generic_rank": 28
+    },
+    {
+      "m": 8,
+      "t": 6,
+      "split_min_rank": 12,
+      "generic_rank": 52
+    },
+    {
+      "m": 10,
+      "t": 6,
+      "split_min_rank": 12,
+      "generic_rank": 64
+    },
+    {
+      "m": 16,
+      "t": 6,
+      "split_min_rank": 12,
+      "generic_rank": 100
+    },
+    {
+      "m": 32,
+      "t": 7,
+      "split_min_rank": 14,
+      "generic_rank": 196
+    },
+    {
+      "m": 64,
+      "t": 7,
+      "split_min_rank": 14,
+      "generic_rank": 388
+    },
+    {
+      "m": 128,
+      "t": 8,
+      "split_min_rank": 16,
+      "generic_rank": 772
+    }
+  ]
+}

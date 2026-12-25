@@ -1,0 +1,15 @@
+'RefinedCrossing.scaled_bernoulli' depends on axioms: [propext, Quot.sound]
+'RefinedCrossing.doubling_block' depends on axioms: [propext, Quot.sound]
+'RefinedCrossing.bounded_bucket_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedCrossing.refined_mass_total' does not depend on any axioms
+'RefinedCrossing.refined_budget_exact' does not depend on any axioms
+'RefinedCrossing.old_budget_still_positive' does not depend on any axioms
+'RefinedCrossing.budget_not_equal' does not depend on any axioms
+'RefinedCrossing.mass_input_not_equal' does not depend on any axioms
+'RefinedCrossing.refined_mass_bounded' depends on axioms: [propext]
+'RefinedCrossing.refined_block' depends on axioms: [propext, Quot.sound]
+'RefinedCrossing.refined_explicit_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedCrossing.refined_depth_value' does not depend on any axioms
+'RefinedCrossing.refined_length_bound_value' does not depend on any axioms
+'RefinedCrossing.refined_budget_surplus' does not depend on any axioms
+'RefinedCrossing.old_budget_refined_surplus' does not depend on any axioms

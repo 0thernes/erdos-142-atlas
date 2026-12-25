@@ -1,0 +1,8290 @@
+[
+  {
+    "mask": 27,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 31,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 20
+    }
+  },
+  {
+    "mask": 59,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 20
+    }
+  },
+  {
+    "mask": 63,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 7,
+      "max_row_sum": 192
+    }
+  },
+  {
+    "mask": 283,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 287,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 7,
+      "max_row_sum": 192
+    }
+  },
+  {
+    "mask": 315,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 7,
+      "max_row_sum": 192
+    }
+  },
+  {
+    "mask": 319,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 12,
+      "max_row_sum": 8191
+    }
+  },
+  {
+    "mask": 325,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 327,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 20
+    }
+  },
+  {
+    "mask": 333,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 357,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 365,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 432,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 433,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 440,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 20
+    }
+  },
+  {
+    "mask": 441,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 7,
+      "max_row_sum": 192
+    }
+  },
+  {
+    "mask": 453,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 20
+    }
+  },
+  {
+    "mask": 455,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 7,
+      "max_row_sum": 192
+    }
+  },
+  {
+    "mask": 496,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 20
+    }
+  },
+  {
+    "mask": 504,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 2.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 7,
+      "max_row_sum": 192
+    }
+  },
+  {
+    "mask": 374,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.9999999999999993,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 205,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.839286755214161,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 358,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.83928675521416,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 370,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.7548776662466923,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 118,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.6180339887498951,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 11,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 15,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 26,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 30,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 43,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 47,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 8
+    }
+  },
+  {
+    "mask": 58,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 62,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 8
+    }
+  },
+  {
+    "mask": 69,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 71,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 77,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 101,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 109,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 154,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 176,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 177,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 184,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 185,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 9
+    }
+  },
+  {
+    "mask": 197,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 199,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 8
+    }
+  },
+  {
+    "mask": 240,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 248,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 8
+    }
+  },
+  {
+    "mask": 267,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 271,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 9
+    }
+  },
+  {
+    "mask": 282,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 286,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 299,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 303,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 19
+    }
+  },
+  {
+    "mask": 314,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 9
+    }
+  },
+  {
+    "mask": 318,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 19
+    }
+  },
+  {
+    "mask": 324,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 326,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 332,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 340,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 342,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 348,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 356,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 364,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 372,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 380,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 19
+    }
+  },
+  {
+    "mask": 410,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 416,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 417,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 420,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 424,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 425,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 452,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 454,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 8
+    }
+  },
+  {
+    "mask": 480,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 488,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.618033988749895,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 8
+    }
+  },
+  {
+    "mask": 236,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.6180339887498945,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 114,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.4655712318767684,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 354,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.4655712318767684,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 99,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.4655712318767682,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 141,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.4655712318767682,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 228,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.4142135623730951,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 204,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.3247179572447463,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 172,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.324717957244746,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 102,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.3247179572447454,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 142,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.3247179572447454,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 98,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0000000000000009,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 140,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0000000000000009,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 1,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 3,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 5,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 7,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 3
+    }
+  },
+  {
+    "mask": 9,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 10,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 13,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 14,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 16,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 17,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 18,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 19,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 20,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 21,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 22,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 23,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 24,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 25,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 28,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 29,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 33,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 35,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 37,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 39,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 41,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 42,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 45,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 46,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 48,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 49,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 50,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 51,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 52,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 53,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 54,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 55,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 56,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 3
+    }
+  },
+  {
+    "mask": 57,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 60,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 61,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 65,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 67,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 68,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 70,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 73,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 76,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 80,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 82,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 84,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 86,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 88,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 92,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 97,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 100,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 105,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 108,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 112,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 116,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 120,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 124,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 129,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 131,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 133,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 135,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 137,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 138,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 144,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 145,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 146,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 147,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 152,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 153,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 160,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 161,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 164,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 165,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 168,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 169,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 193,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 195,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 196,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 198,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 201,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 208,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 210,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 216,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 224,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 225,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 232,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 233,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 256,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 257,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 258,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 259,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 260,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 261,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 262,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 263,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 264,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 265,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 266,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 268,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 269,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 270,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 272,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 273,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 274,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 275,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 276,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 277,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 278,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 279,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 280,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 281,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 284,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 285,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 288,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 289,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 290,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 291,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 292,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 293,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 294,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 295,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 296,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 297,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 298,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 300,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 301,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 302,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 304,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 305,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 306,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 307,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 308,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 309,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 310,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 311,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 15
+    }
+  },
+  {
+    "mask": 312,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 313,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 316,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 317,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 4,
+      "max_row_sum": 15
+    }
+  },
+  {
+    "mask": 320,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 321,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 322,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 323,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 328,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 329,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 336,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 338,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 344,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 352,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 353,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 360,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 361,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 368,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 376,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 384,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 385,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 386,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 387,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 388,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 389,
+    "matrix": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 390,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 391,
+    "matrix": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 392,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 393,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 394,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 400,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 401,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 402,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 403,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 408,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 409,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 448,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 3
+    }
+  },
+  {
+    "mask": 449,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 450,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 451,
+    "matrix": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 456,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 457,
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 464,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 2,
+      "max_row_sum": 4
+    }
+  },
+  {
+    "mask": 466,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 472,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "spectral_radius_numeric": 1.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 3,
+      "max_row_sum": 7
+    }
+  },
+  {
+    "mask": 0,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 0
+    }
+  },
+  {
+    "mask": 2,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 4,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 6,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 8,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 12,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 32,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 34,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 36,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 38,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 40,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 44,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 64,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 66,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 72,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 96,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 104,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 128,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 130,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 132,
+    "matrix": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 134,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 136,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 1
+    }
+  },
+  {
+    "mask": 192,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 194,
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  },
+  {
+    "mask": 200,
+    "matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "spectral_radius_numeric": 0.0,
+    "why": "energy_gap",
+    "gap": 2,
+    "row_bound": {
+      "below": true,
+      "power": 1,
+      "max_row_sum": 2
+    }
+  }
+]

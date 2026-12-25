@@ -1,0 +1,7 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "module": "ShannonEnvelope",
+  "fresh": true,
+  "exit_code": 0,
+  "stdout_stderr_bytes": 0
+}

@@ -1,0 +1,105 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\enc}{\operatorname{enc}}
+\title{\vspace{-1.6em}Carry-state rigidity for additive digit scores\\and nonlocal escapes for the 4c construction search}
+\author{4c research working note for Alexander Donahue}
+\date{25 December 2026 \quad\textbar\quad Public working note, unrefereed}
+\begin{document}\maketitle
+\begin{abstract}
+We prove two scoped limitations of independent digit alphabets. Permutation-preserving arithmetic progressions force asymptotic alphabet density at most $2/3$ for odd bases and $1/2$ for even bases whenever every additive-score class must be progression-free. More strongly, the largest alphabet admitting a strictly positive local carry-potential certificate is exactly $\lceil B/2\rceil$ in any base $B\ge2$. We give exact finite Farkas certificates, an infinite checksum obstruction and a cheap global filter that eliminates a restricted set of motifs but does not eliminate all bad progressions. These results are disproofs of particular proof routes, not a global positive lower bound for the 4c constant.
+\end{abstract}
+\section{Permanent permutation obstructions}
+For base $B$, write $\enc_B(x)=\sum_{i=0}^{d-1}x_iB^i$ and let $D\subset\{0,\ldots,B-1\}$ be a digit alphabet. For arbitrary scalar $s:D\to\mathbb R$, the additive word score is $\sum_i s(x_i)$. If three words are permutations of the same multiset, they have precisely the same score, even if $s$ is unknown, noninteger or chosen by an optimizer.
+
+For $B=2k+1$ ($k\ge1$), the three words with digits written low to high
+\[
+ (1,k+1,0),\quad(k+1,0,1),\quad(0,k+1,1)
+\]
+encode a nontrivial 3-AP. Indeed the middle minus first equals $2k(k+1)>0$, and the two endpoint values sum to twice the middle. Translation of all digits by $a$, and complement $x_i\mapsto B-1-x_i$, produce the forbidden supports
+\[
+ \{a,a+1,a+k+1\},\quad\{a,a+k,a+k+1\},\quad 0\le a<k.
+\]
+Interleave the ordered digits $k,0,k+1,1,k+2,2,\ldots,k-1,2k$.
+Every consecutive triple in this list is one of the forbidden supports. Partition into disjoint triples and at most two leftover digits. If all additive-score classes on $D^d$ are AP-free for $d\ge3$, padding the trap with identical remaining digits if necessary, then
+$|D|\le\lceil 2B/3\rceil$.
+
+For $B=2k$ ($k\ge2$), both patterns $\{0,1,k\}$ and $\{0,1,k+1\}$ have permutation traps:
+\[
+\begin{array}{c|ccc}
+ &x&y&z\\\hline
+ 4\text{ digits}&(0,1,k,0)&(k,0,0,1)&(0,0,k,1)\\
+ 3\text{ digits}&(k+1,1,0)&(1,k+1,0)&(k+1,0,1).
+\end{array}
+\]
+They are nontrivial APs with endpoint sum exactly twice the middle, and preserve their multisets. Translate and complement these patterns. In the adjacent two columns $\{i,i+k,i+1,i+k+1\}$ for $0\le i<k-1$, all four three-element subsets are forbidden. Pair disjoint columns to get $|D|\le k+(k\bmod 2)$ for $d\ge4$. A single protected shell, arbitrary nonseparable selection, or some subset of a shell is not covered by this argument.
+
+\paragraph{A leading-coefficient consequence for ordinary Euclidean scores.}
+Suppose every shell of a memoryless alphabet is progression-free after encoding, so the preceding alphabet cap applies, and choose any one integer Euclidean shell of size $K$. The standard two-square divisor estimate (\href{https://mathweb.ucsd.edu/~jmckerna/Teaching/17-18/Spring/104C/l_4.pdf}{Theorem 4.6}) $r_2(t)\ll_\epsilon t^{\epsilon/2}$ gives $K\le C_\epsilon |D|^{d-2}B^\epsilon$ by fixing all but two digits. With $H=d\ln B$ and $a_B=\ln(B/|D|)$,
+\[
+ \ln(B^d/K)\ge(d-2)a_B+(2-\epsilon)\ln B-\ln C_\epsilon.
+\]
+For unbounded $B,d$, the odd alphabet cap implies $a_B\ge\ln(3/2)-o(1)$ and the even cap implies $a_B\ge\ln2-o(1)$. AM--GM then gives binary liminf coefficient at least $2\sqrt{2\ln(3/2)/\ln2}\approx2.163$ in the odd-base class, and $2\sqrt2$ in the even-base class. If $d$ is bounded the two-square bound forces divergence; if $B$ is bounded the alphabet cap has a fixed positive density loss (for even $B\ge4$ and odd $B\ge3$). The special base 2 with full alphabet has the same-popcount AP $3,6,9$ in four digits, so cannot protect all its shells. This is a scoped necessary lower bound for memoryless alphabets protecting \emph{every} Euclidean shell, not for a single selectively retained shell or arbitrary 4c constructions.
+\section{Exact sharp cap for strict local carry potentials}
+For all $B\ge2$ consider carry states $c\in\{-1,0,1\}$. At each digit, $x,z$ are endpoints and $y$ is the midpoint. The admissible transition $c\to c'$ obeys
+\[
+ x+z-2y+c=B c',\qquad x,y,z\in D.
+\]
+Actual integer progressions correspond to words of equal length with a $0$-to-$0$ carry path. Call an edge \emph{live} if it lies on some such carry path (ignore scores when determining reachability). A strict local certificate consists of scalar scores $s$ and state potentials $p$ with
+\[
+ s(x)+s(z)-2s(y)+p(c)-p(c')>0
+ \quad\text{for every live nontrivial-digit edge}.
+\tag{1}
+\]
+A trivial-digit live edge must be $0\to0$ and has zero adjusted score. Telescoping proves every nontrivial 3-AP has positive aggregate score difference, hence cannot lie in an equal-score class. This sufficient condition is stronger than AP-freeness.
+
+\begin{theorem}
+For any base $B\ge2$, the maximum size of a digit alphabet admitting (1) is exactly $\lceil B/2\rceil$.
+\end{theorem}
+\begin{proof}
+The interval $D=\{0,\ldots,\lceil B/2\rceil-1\}$ has no nonzero carry reachable from $0$. Use $s(x)=x^2$ and $p=0$. Nontrivial digit APs have strictly positive second difference.
+
+For even $B=2k$, assume $|D|>k$. Some pair $a,a+k$ lies in $D$ because the $k$ opposite pairs partition the digits. Some adjacent pair $u,u+1$ also lies in $D$. Repeated endpoints across the first pair allow transitions $0\to+1$ and $0\to-1$; the adjacent pair supplies $+1\to0$ and $-1\to0$. Thus all four edges are live. Their signed score contributions, listed in an order pairing each transition with its opposite score, are
+\[
+ 2s(a+k)-2s(a),\quad 2s(a)-2s(a+k),\quad
+ s(u)-s(u+1),\quad s(u+1)-s(u).
+\]
+They sum to zero. The potentials likewise sum to zero, contradicting four strict inequalities.
+
+For odd $B=2k+1$, assume $|D|>k+1$. An adjacent pair exists, and a pair $a,a+k+1$ exists by using the $k$ disjoint pairs at that distance. It gives the two transitions $-1\to+1$ and $+1\to-1$ with opposite score differences. To prove these are live, partition $D$ by parity as $E$ and $O$, both nonempty. The integer sumset $E+O$ has at least $|E|+|O|-1=|D|-1$ members (strictly increasing sums along a monotone path). Each sum is odd and lies in $[1,2B-3]$, so distinct sums have distinct residues mod $B$. Since 2 is invertible mod odd $B$, the modular midpoint set also has size at least $|D|-1>B-|D|$. One such midpoint belongs to $D$. Its odd endpoint sum cannot be twice an integer without wrapping, so it gives $0\to+1$ or $0\to-1$. Via the paired nonzero toggles and the adjacent-digit return edges all required transitions are live. The two toggle inequalities sum to zero, a contradiction.
+\end{proof}
+This rules out improving the asymptotic $1/2$ alphabet density through a strict local potential alone, regardless of the choice of additive score. The proof uses only integer carries. The Lean file certifies the parametric permutation identities, the arbitrary-score equalities, carry identities, and the integer strict-inequality contradictions. The combinatorial reachability and pigeonhole reasoning above is analytic.
+
+\section{Finite exact certificates and two escape tests}
+We independently replayed strict live-potential feasibility in bases 7, 9, 11. Linear programming generated candidates and nonnegative Farkas combinations; an independent integer checker verified every chosen score and potential and every contradictory combination of edge rows (no optimizer trusted). Unreachable transitions were intentionally excluded.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Base & Tested sizes & Largest feasible size & Density\\ \midrule
+7 & 5,4 & 4 & $4/7$\\
+9 & 6,5 & 5 & $5/9$\\
+11 & 8,7,6 & 6 & $6/11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 18 primal and 1,205 dual certificates, 8,128 exact individual certificate-edge checks. A separate finite shortest-path exploration with fixed Euclidean block score (not arbitrary score) gives maximum sizes 4 in radix $3^2$ and 6 in radix $4^2$ for the positive-return-energy criterion. None is an asymptotic sub-2 construction.
+
+\paragraph{Moment checksums do not automatically fix the problem.}
+Let $\epsilon_j=(-1)^{\operatorname{popcount}(j)}$ for $0\le j<2^{r+1}$. The polynomial $\sum_j\epsilon_j z^j=\prod_{\ell=0}^r(1-z^{2^\ell})$ has a root of order $r+1$ at 1, so $\sum_j\epsilon_j j^t=0$ for $t\le r$. Concatenate the odd-base three-digit trap block or its digitwise complement according to this sign. Each block is an exact AP, so the long words form an exact nontrivial AP. All three word histograms coincide. Differences in each coordinate of a complemented block reverse sign; the Prouhet identity cancels each positional moment of degree $\le r$. Thus even imposing all $r+1$ such checksums, including modulo arbitrary moduli, cannot separate the triple at height $3\cdot2^{r+1}$. Padding with identical digits preserves the equalities. This does not refute more general coupled checksum schemes.
+
+\paragraph{A cheap nonseparable escape, but a further trap.}
+There are at most $2B$ elementary forbidden-support motifs above. In the full digit cube of length $d$, remove every word containing all three digits of any motif. By union-bound counting over ordered distinct positions the removed fraction is
+\[
+ \le 2B\,d(d-1)(d-2) B^{-3}.
+\]
+For $B$ exponential in $d$ this is $o(1)$; the histogram filter eliminates these particular patterns with negligible density cost, unlike the memoryless alphabet wall. It does not yet protect equal-score classes. Indeed for $B=7$, digits $\{0,2,5\}$ avoid the elementary half-offset motifs and their permutations encode $19,133,247$. In general $B=3u+1$, the words $(2u+1,u,0),(0,2u+1,u),(u,0,2u+1)$ are an exact 3-AP. The next search must use a full carry automaton on globally coupled states, rather than a small catalogue of local forbidden triples.
+
+\paragraph{First genuinely coupled finite gate.}
+For base 3, exhaust all $2^9=512$ nearest-neighbor digit adjacency matrices, allowing any initial and final digit. The three-word transducer state consists of the current carry, the three previous digits and a flag recording whether any digit triple was nontrivial; add initial and terminal states. Use squared-digit energy. On the reachable and co-reachable graph, accept only if every nontrivial return path has positive total energy (negative live cycles fail). Two independent exact relaxations agree: 296 accepted, 216 rejected. In every accepted adjacency matrix, every strongly connected component has internal row sum at most 2; hence its spectral radius is at most 2, attained by the full two-digit rule. Independent exact row-power bounds also certify every accepted matrix below $3/\sqrt2$. This exhausts a specific fixed-base, nearest-neighbor, squared-score positive-energy proof method; a negative energy path alone does not disprove equal-score AP-freeness. It does not imply a bound for arbitrary memory, scores or variable-base coupled codes.
+\section{What this means for sub-2 and zero}
+The strict local potential method cannot retain more than asymptotic $1/2$ per independent block. A $k$-digit block of base-$m$ digits, block score loss exponent $b$, and retention $\rho$ has conditional balanced binary coefficient $2\sqrt{b(-\ln\rho)/(k\ln2)}$. Therefore with $\rho\le1/2$ and $b\ge2$, $k=1,2$ cannot give strict sub-2 by this model, while $k\ge3$ is not excluded if the score range and carry proof genuinely scale. The sharp local-potential construction uses the square of the block value, whose score range grows like $m^{2k}$; pretending this is $m^2$ would invalidate the proposed improvement. A zero target requires a different scaling or vanishing normalized loss product, not just a decimal tuning.
+
+The exact replay checks 18,330 parametric word traps, 28,941 permitted-support subsets, 47,958 dense subsets, 27 Prouhet constructions and the finite Farkas certificates above. Classical no-carry sphere constructions are well known (see Elkin, \href{https://arxiv.org/abs/0801.4310}{arXiv:0801.4310}); no novelty claim is made for the individual identities or for this compiled method barrier. All global 4c targets remain open. Not a peer-reviewed submission.
+\end{document}

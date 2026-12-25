@@ -1,0 +1,9 @@
+{
+  "all_masks_independently_replayed": 512,
+  "accepted": 296,
+  "rejected": 216,
+  "all_accepted_exact_row_bound_below_3_over_sqrt2": true,
+  "all_accepted_SCC_internal_row_sum_at_most_2": true,
+  "maximum_internal_row_sum": 2,
+  "scope": "Squared-digit energy criterion, nearest-neighbor base3 rules, all initial/final digits allowed"
+}

@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The Gamma route and a sharp mixed-radix Euclidean-shell barrier for 4c}
+\author{4c research working note for Alexander Donahue}
+\date{25 December 2026 \quad|\quad Unrefereed research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+An ordinary integer Euclidean shell in a carry-free mixed-radix box cannot improve the classical binary Behrend coefficient $2\sqrt2$. We prove this using two-coordinate fibers and the sum-of-two-squares divisor estimate. This limited statement permits unequal widths and an unguarded leading radix, but excludes thick annuli, multiple shells and nonseparable constructions. Exact $\Gamma$ values do not remove this obstruction.
+\end{abstract}
+\begin{theorem}
+Let $d\ge2$, integer widths $m_i\ge2$, and integer radices $b_i\ge2m_i-1$ for $i<d$, with $b_d\ge m_d$. Embed $x_i\in\{0,\ldots,m_i-1\}$ by $x\mapsto \sum_i x_i\prod_{j<i}b_j$ into $[0,N-1]$, where $N=\prod_i b_i$. Let $A$ be a nonempty subset of one shell $\sum_i x_i^2=s$ and put $K=|A|$. Along every sequence with $N\to\infty$,
+\[
+ \liminf \frac{\ln(N/K)}{\sqrt{\ln N}}\ \ge\ 2\sqrt{2\ln2}.
+\]
+The corresponding binary coefficient is $2\sqrt2$, and equality is attained along a sequence in this construction class.
+\end{theorem}
+The radix conditions imply injectivity. An embedded three-term progression forces the successive lower digit midpoint relations by reduction modulo the radices, since $|x_i+y_i-2z_i| \le 2(m_i-1)<b_i$; the final digit follows by division. Equality of the Euclidean norms then forces identical endpoints by strict convexity.
+\begin{proof}
+Write $P=\prod_i m_i$, $H=\ln N$, $L=\ln(N/K)$, $F=\ln(N/P)$, and let $X_1=\ln M_1\ge X_2=\ln M_2$ correspond to the two largest widths. Fix all but those two coordinates. The remaining digits obey $u^2+v^2=t$ with $0\le t\le 2(M_1-1)^2$. For $t=0$ there is at most one solution. Otherwise the classical ordered signed representation count gives
+\[
+ r_2(t)=4\sum_{a\mid t}\chi_4(a)\le4\tau(t),
+\]
+where $\chi_4$ is the usual character modulo 4 \cite{gauss}. For every $\eta>0$, $\tau(t)\le C_\eta t^\eta$: in $\tau(t)=\prod_{p^e\parallel t}(e+1)$, for $p\ge2^{1/\eta}$ use $e+1\le2^e\le p^{\eta e}$, and for each remaining prime use $(e+1)p^{-\eta e}\le(1-p^{-\eta})^{-2}$. With $\eta=\epsilon/2$ for $0<\epsilon<1$, every two-coordinate fiber has at most $B_\epsilon M_1^\epsilon$ points for a constant depending only on $\epsilon$. Therefore
+\begin{equation}
+ L\ge F+(1-\epsilon)X_1+X_2-\ln B_\epsilon
+ \ge F+(2-\epsilon)X_2-\ln B_\epsilon.
+\end{equation}
+Deleting only the largest coordinate is injective (its nonnegative square is determined by the others), so $X_1\le L-F$; also $F\le L$.
+
+Fix $T\ge2$, put $c_T=\ln(2-1/T)$ and $c_0=\ln(3/2)$, and let $k$ count guarded digits with width at least $T$. Then $F\ge kc_T$. Each guarded digit contributes at least $c_0$ to $F$, so there are at most $F/c_0$ small guarded digits. After removing one largest digit, at most $k$ large digits remain, even if the unguarded leading digit is large. Hence
+\begin{equation}
+ H=F+\sum_i\ln m_i\le F+X_1+kX_2+(F/c_0+1)\ln T
+ \le 2L+kX_2+(L/c_0+1)\ln T.
+\end{equation}
+If the desired liminf is infinite there is nothing to prove. Otherwise pass to a subsequence attaining the finite liminf, on which $L=O(\sqrt H)$. For fixed $T$, (2) implies $kX_2/H\ge1-o(1)$. By (1) and AM--GM,
+\[
+ L+\ln B_\epsilon\ge kc_T+(2-\epsilon)X_2
+ \ge2\sqrt{c_T(2-\epsilon)kX_2}.
+\]
+Divide by $\sqrt H$, let $N\to\infty$ along the subsequence, then take $T\to\infty$ and $\epsilon\downarrow0$. This includes bounded dimension or width; indeed bounded $d$ gives $H\le F+dX_1\le(d+1)L$, and bounded widths give $H=O(L+1)$. With $d=1$, one shell has at most one point.
+
+For sharpness, take $d=2k$, $m_i=m=2^k$, and every $b_i=b=2m-1$. Pigeonholing over at most $d(m-1)^2+1$ integer scores gives a shell with
+\[
+ L\le d\ln(b/m)+\ln(d(m-1)^2+1),\qquad H=d\ln b.
+\]
+The quotient $L/\sqrt H$ tends from above in the limiting bound to $2\sqrt{2\ln2}$. The binary conversion is $L/\sqrt{H\ln2}$. This reproduces the classical coefficient as a sharp wall in the stated family, not as a global lower bound on 4c.
+\end{proof}
+\section*{Where Gamma helps and where it cannot}
+The volume of the $\ell_p$ unit sublevel body is
+\[
+ V_{p,d}=\frac{[2\Gamma(1+1/p)]^d}{\Gamma(1+d/p)}.
+\]
+Product integration of $\exp(-\sum_i |x_i|^p)$ gives the numerator; radial scaling gives $V_{p,d}\Gamma(1+d/p)$. For $p=2$ the arguments of $\Gamma$ are half-integers or integers, not $\pi+1$. A fixed numerical factor changes logarithmic loss by $O(1)$; a genuine factor per coordinate can matter, but cannot evade the theorem's counting wall within its assumptions. Stirling gives $\kappa_d=(2\pi e/d)^{d/2}(\pi d)^{-1/2}(1+O(d^{-1}))$ \cite{dlmf}. A full ball may protrude outside the digit box: unclipped volume is not a valid count of admissible digits.
+
+A tempting $1<p<2$ exact integer score cannot have subquadratic range if strictly discretely convex. If $f:\{0,\dots,n\}\to\mathbb Z$ has positive discrete second differences then they are at least one. For $j=\lfloor n/2\rfloor$, telescoping first differences yields
+$f(n)+f(0)-f(j)-f(n-j)\ge j(n-j)$. Thus $2(\max f-\min f)\ge\lfloor n^2/4\rfloor$. The real-valued scores $x^p$ need not have small numbers of distinct sums even if their real range is short. This is a range obstruction only; it does not generalize the two-coordinate fiber estimate to arbitrary convex scores. Thick annuli \cite{elkin}, nonseparable constructions and coupled transfer rules remain genuine alternatives.
+\section*{Exact finite replay and scope}
+The companion Python program checked $72{,}962$ positive integers against the exact divisor representation identity and bound; $1{,}278$ mixed-width families, $131{,}705$ nonempty shells, $395{,}115$ exact fiber inequalities, and $117$ mixed-radix grids with $19{,}930$ distinct endpoint checks. These are validations, not a formal kernel proof of the analytic theorem. No priority or 4c closure is asserted. The known leading coefficient $2.828427\ldots$ is larger than the current $2.50533\ldots$ construction candidates, which this restricted wall does not refute.
+\begin{thebibliography}{3}
+\bibitem{gauss} Gaussian integers and the sum-of-two-squares representation formula, Theorem 4.6, \href{https://mathweb.ucsd.edu/~jmckerna/Teaching/17-18/Spring/104C/l_4.pdf}{UC San Diego lecture notes}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/5.11}{\S5.11}.
+\bibitem{elkin} M. Elkin, \emph{An improved construction of progression-free sets}, \href{https://arxiv.org/abs/0801.4310}{arXiv:0801.4310}.
+\end{thebibliography}
+\end{document}

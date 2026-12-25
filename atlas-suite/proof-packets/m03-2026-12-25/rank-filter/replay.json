@@ -1,0 +1,88 @@
+{
+  "cubic_tests": 31250,
+  "anisotropic_roots": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "prod_counts": [
+    {
+      "m": 0,
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ratio": "1/5"
+    },
+    {
+      "m": 1,
+      "counts": [
+        9,
+        4,
+        4,
+        4,
+        4
+      ],
+      "ratio": "9/125"
+    },
+    {
+      "m": 2,
+      "counts": [
+        145,
+        120,
+        120,
+        120,
+        120
+      ],
+      "ratio": "29/625"
+    },
+    {
+      "m": 3,
+      "counts": [
+        3225,
+        3100,
+        3100,
+        3100,
+        3100
+      ],
+      "ratio": "129/3125"
+    },
+    {
+      "m": 4,
+      "counts": [
+        78625,
+        78000,
+        78000,
+        78000,
+        78000
+      ],
+      "ratio": "629/15625"
+    }
+  ],
+  "exact_graphs": [
+    {
+      "m": 0,
+      "size": 125,
+      "ordered_pairs_checked": 15625,
+      "four_ap_count": 125,
+      "ambient_pairs": 390625,
+      "ratio": "1/5"
+    },
+    {
+      "m": 1,
+      "size": 3125,
+      "ordered_pairs_checked": 9765625,
+      "four_ap_count": 28125,
+      "ambient_pairs": 244140625,
+      "ratio": "9/125"
+    }
+  ],
+  "rank_and_budget_checks": 1624,
+  "negative_controls": 2,
+  "scope": "finite algebra and sample/replay, not full Lean formalization of Gauss/affine spread"
+}

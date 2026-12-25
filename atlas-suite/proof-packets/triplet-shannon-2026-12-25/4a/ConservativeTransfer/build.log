@@ -1,0 +1,5 @@
+'ConservativeTransfer.bootstrap_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConservativeTransfer.fallback_beats_merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConservativeTransfer.fallback_below_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConservativeTransfer.exact_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConservativeTransfer.pinned_fallback' depends on axioms: [propext, Classical.choice, Quot.sound]

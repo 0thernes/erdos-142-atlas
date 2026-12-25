@@ -1,0 +1,44 @@
+{
+  "dependency": [
+    {
+      "source": "Wave8Apex/Core.lean",
+      "sourceSHA256": "8b873b60542a82f55df4c56ed08beae6b0957602d08b64ea113ed6bc9eae3a6d",
+      "oleanSHA256": "1eaedbe2b374845cae439516c416fd5ad92063db842bfdb05e744426e9f1d345",
+      "commit": "6cce9ab00295e10af274169f1ddad9408330c025"
+    },
+    {
+      "source": "Wave8Apex/AllKSA2LasserreAnd5APExtremals.lean",
+      "sourceSHA256": "f96afebac9f8cc308cabb617e3c31b17aeec0fd8272f3ffd537f3bd51b0c915c",
+      "oleanSHA256": "0cfcb5dce4707dc6df7f33eb33cefac26821403309e7952ff4699c7a58c7d9cb",
+      "commit": "6cce9ab00295e10af274169f1ddad9408330c025"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_matches_pinned_git": true,
+  "formal_exact_moduli": [
+    14,
+    15,
+    16,
+    20
+  ],
+  "computational_exact_moduli": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "explicit_dag_nodes": 142167,
+  "axioms": "Only propext, Classical.choice, Quot.sound per 12 reports",
+  "lean_build_exit": 0,
+  "fresh_leanchecker_exit": 0,
+  "independent_cardinality_layer_checks": 1822820,
+  "negative_controls_rejected": 16,
+  "build_log_sha256": "ec79f626cc9b2fe17365641839a1d5ffb221b722c950a49ab6f7a4ca6f79e5e1",
+  "olean_sha256": "84ce676d402da45e46e753df070ab47eda0bda9e603f64536979c0b9d817614c",
+  "source_sha256": "dea59d507f6bdb0159c6068c652badf6b3c63503581157b1626b19b9f15a7d08"
+}

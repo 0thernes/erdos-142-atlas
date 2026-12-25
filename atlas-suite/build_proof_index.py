@@ -1,0 +1,24 @@
+from pathlib import Path
+import json,hashlib,html
+D=Path(__file__).resolve().parent;P=D/'proof-packets'
+groups=[
+('m03-2026-12-25','M03 / M18: integer bounds, mixing and falsification','Eight scoped advances with Lean, exact finite certificates and conditional/analytic boundaries. The finite r4(57)=28 certificate combines a Lean witness and independently replayed UNSAT proof; q=1 band only. Relative mixing requires its stated U3 residual. No new M18 result.'),
+('triplet-shannon-2026-12-25','4a, 4b and Shannon: formal proof components','Eight Lean modules, 70 reports; source-linked crossing existence, six-factor fixed Paley obstruction, and a sharp witness-family offset; no new unconditional numerical record or exact capacity.'),
+('4c-earlier-2026-12-25','4c: scale, shell and transfer audit','Three approved Lean sources and 14 named reports; structured 95 historical reports for Tower8, prefix and StageLean with import/dependency limits. Continuous gain and full integer transfer open.'),
+('4c-gamma-targets-2026-12-25','4c: Gamma barrier and exact sub-2 ladder','Analytic sharp 2sqrt2 barrier only for ordinary guarded mixed-radix Euclidean single shells; 11 Lean reports for equal-score carry trap; 38 conditional rational targets, no achieved sub-2 bound.'),
+('4c-carry-automaton-2026-12-25','4c: permutation and local potential method barriers','Analytic exact ceil(B/2) alphabet cap for strictly positive local carry potential. 16 named Lean reports certify component algebra. 1,205 Farkas rejections, 18 exact primal certificates, 512 nearest-neighbor rules independently replayed; no global 4c lower bound.'),
+('auxiliary-2026-12-25','Auxiliary disproofs and finite extremals','B17, B19, B21, B23, and M19 exact scoped components and replay data; not global asymptotic closure.')]
+records=[]
+for slug,title,scope in groups:
+ d=P/slug; raw=(d/'SHA256SUMS').read_bytes(); manifest={}
+ for line in raw.decode('utf8').splitlines():
+  h,n=line.split('  ',1); q=(d/n).resolve()
+  if not q.is_relative_to(d.resolve()) or not q.is_file() or hashlib.sha256(q.read_bytes()).hexdigest()!=h:raise ValueError('Unbound packet member '+slug+'/'+n)
+  manifest[n]=h
+ records.append({'slug':slug,'title':title,'scope':scope,'members':len(manifest),'manifestSha256':hashlib.sha256(raw).hexdigest()})
+data={'schema':1,'edition':'2026-12-25','status':'Research components and independent replays, not peer-reviewed or complete resolutions. Exact constants remain open.','catalogueCommit':'0252d21c8a4dc44298e489a7945e2aa716ed4b7d','packets':records}
+(P/'index.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8',newline='\n')
+e=html.escape
+cards=''.join('<section><h2>'+e(r['title'])+'</h2><p>'+e(r['scope'])+'</p><p>'+str(r['members'])+' manifest-bound files; SHA-256 <code>'+r['manifestSha256']+'</code></p><a href="'+r['slug']+'/README.md">Read proof scope and reproduction</a> · <a href="'+r['slug']+'/SHA256SUMS">Exact manifest</a> · <a href="https://github.com/0thernes/erdos-142-atlas/tree/main/atlas-suite/proof-packets/'+r['slug']+'">Source repository</a></section>' for r in records)
+(P/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validated research components | 25 Dec 2026</title><style>*{box-sizing:border-box}body{background:#101722;color:#e6f0fd;font:16px/1.5 system-ui;margin:0}main{max-width:1100px;margin:auto;padding:22px}section{background:#1a2635;margin:15px 0;padding:16px;border:1px solid #46566b;border-radius:12px}h2{font-size:1.25rem}a{color:#80daf5}code{overflow-wrap:anywhere;color:#ade9fb}p{line-height:1.5}.warning{border-left:4px solid #f6c36d;padding-left:12px}</style><main><nav><a href="../index.html">Four-atlas suite</a> · <a href="index.json">Machine-readable packet index</a></nav><h1>Verified research components</h1><p class="warning">25 December 2026. Scope-limited results, exact checks and counterexamples. No priority claim, peer-review claim, new unconditional leaderboard claim or exact-constant closure.</p><p>'+str(len(records))+' curated packets, '+str(sum(r['members'] for r in records))+' manifest-bound source and evidence files. Large or restricted inputs and incomplete proof obligations are expressly identified rather than presented as complete proofs.</p><p><a href="4c-gamma-targets-2026-12-25/targets/4c-Exact-Target-Engine.html">Interactive 4c target engine</a> · <a href="4c-carry-automaton-2026-12-25/4c-Carry-Permutation-Barrier.pdf">Carry-state rigidity proof note</a></p>'+cards+'<footer>Research by Alexander S. Donahue with AI assistance. Public catalogue status unchanged at the checked revision.</footer></main></html>\n',encoding='utf8',newline='\n')
+print(json.dumps({'groups':len(records),'files':sum(r['members'] for r in records)}))

@@ -1,0 +1,1095 @@
+{
+  "formal_modules": [
+    {
+      "declarations": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactScaleTransfer.power_bracket"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactScaleTransfer.allN_upper"
+        },
+        {
+          "axioms": [],
+          "declaration": "ExactScaleTransfer.loss_ratio_scale"
+        }
+      ],
+      "exit": 0,
+      "module": "ExactScaleTransfer",
+      "original_log_sha256": "9e1a2ba46fe6badd7031c8d16b11807fd208373be9e88d12e75d8a2fe36b1e59",
+      "original_olean_sha256": "d5a949ce58215e2c24e14165514167d1fccb5a04bc0d12d5442cc82ec59b1d14",
+      "original_source_sha256": "894a16805641c4531ba453ee02eb8e67b4e307832118d502077cc852d3ded8b5",
+      "public_source_sha256": "858e7eb8aae8f18dc942b6dc1d6c70d3f7e59b689cd5a2f17d9c83564532b912",
+      "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+      "source_included": true
+    },
+    {
+      "declarations": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactBehrendScale.log_loss_interpolate"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactBehrendScale.sqrt_loss_interpolate"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactBehrendScale.sqrt_loss_allN"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactBehrendScale.absorb_grid_loss"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactBehrendScale.sqrt_loss_eventually"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "ExactBehrendScale.zero_loss_route"
+        }
+      ],
+      "exit": 0,
+      "module": "BehrendLossScale",
+      "original_log_sha256": "eaca1633209a48afdba72f62c8923caf663dd69e674c18e609ec3fa01d89251b",
+      "original_olean_sha256": "a8a067bd769eb612ce7bb9753a5d8b5bcfbbb9d32b28427cc5f365243d0a7ab1",
+      "original_source_sha256": "4a2fcde0747079dc2880541cbc9752571b7902c47495fe23e48949e645512548",
+      "public_source_sha256": "0ca3a26346e0192ab76e5b94a506e7104db11ec7f49b9d12fabf20a513f404da",
+      "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+      "source_included": true
+    },
+    {
+      "declarations": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "SeparableShellBarrier.loss_wall"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "SeparableShellBarrier.mixed_shell_wall"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "SeparableShellBarrier.shell_card_fiber"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "SeparableShellBarrier.actual_shell_wall"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "SeparableShellBarrier.explicit_loss_wall"
+        }
+      ],
+      "exit": 0,
+      "module": "SeparableShellBarrier",
+      "original_log_sha256": "e028a429c3f9d61c64a45a62b2b9c71295a0dbc2f0edf4643fd1f190c9fbb955",
+      "original_olean_sha256": "bf8b05c5f64ddbb37acb3192c985616f89ea275a573777f9cc1a8e0ce0500bb3",
+      "original_source_sha256": "f96f381a36a143dd095bd3800f781afa7aed6aa36bfcab326a4a2ed5a8bc13a5",
+      "public_source_sha256": "eb5a57243eb2a423b7731db3a0298500a97e26133a06d99f281d148f23131a51",
+      "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+      "source_included": true
+    }
+  ],
+  "original_manifest_sha256": {
+    "adapter": "27d56796f21bcacf53a372894d81abf337f7336bf54e8d7e1e118d9c895d7c2b",
+    "allscale": "7875b5ea4e554226537b191c1adbb37a64bfee2d2b48ced8a836aa9c1b41ce2e",
+    "crosswalk": "7d82e59700a7354ccc4439dc7d14cced3e197798e21bac313a0715df86c3db9f",
+    "prefix": "bc4fee89fb31d611fd6d17b52de7dd65bbb3dfeaee3d035c95eb2df8a14cdba2",
+    "profile": "ecc470b7a8cb269adff5ad32b6f64a728c83efedf3db6f45286b48e61cc60d2b",
+    "separable": "44fcedc13b5dc0cc59326b2e807cf3383d17cc204331259dbd9207a37b3f8874",
+    "stage": "b7e8c9bff349bb9bc7d7e759f6bd82663116d46cdbf512ffeebbc9e89de7bf5c",
+    "tower": "3f4a778cf7a6a4a719fd11c5e3a504b175fe544ec43e6562a57c2e3253c4e5df"
+  },
+  "published_source_original_sha256": {
+    "BehrendLossScale.lean": "4a2fcde0747079dc2880541cbc9752571b7902c47495fe23e48949e645512548",
+    "ExactScaleTransfer.lean": "894a16805641c4531ba453ee02eb8e67b4e307832118d502077cc852d3ded8b5",
+    "SeparableShellBarrier.lean": "f96f381a36a143dd095bd3800f781afa7aed6aa36bfcab326a4a2ed5a8bc13a5",
+    "mixed_shell_replay.py": "df76c3228aafc54c06e1c01c9cde8762f7d19beb164bc327bc250d9990c24cc7",
+    "regression.json": "cc4b35db079295052b709dcb090a194bcd9862dcb6455c5ddd8e8110df17bd15"
+  },
+  "scope": "receipt verification only for historical Lean runs; shell Python fixture independently rerun in this publication prep; no private arrays, compiled artifacts or raw logs",
+  "withheld_dependency_modules": {
+    "prefix": [
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "PrefixHeight.ramp_diff"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "PrefixHeight.primitive_at"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "PrefixHeight.primitive_difference"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "PrefixHeight.primitive_mono"
+          }
+        ],
+        "exit": 0,
+        "module": "PrefixHeight",
+        "original_log_sha256": "4ae31d5eb25b9f161fc106557530c8adbfc31ba4272e860a160ae24e5f55de72",
+        "original_olean_sha256": "bc7ad18b7aa1a62fa2e8ae026767edc1144826bf80cdb4f133ec73be1072d605",
+        "original_source_sha256": "e280ccecc5c71e0c87c5a184e6823000627ce1b8cf1b0722cdfd3f824982a68a",
+        "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.guarded_class_le"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.mixed_le_class"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.guarded_class_le_integral"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.mixed_le_integral"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.rawW_nonneg"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.overlap_scaled"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.ofReal_max_zero"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.area_eq_prefix"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.prefix_in_cell"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.prefix_at_right"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixBridge.prefix_area_le_integral"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerPrefixBridge",
+        "original_log_sha256": "c8130e70a776d923909a297eeef239d88073e4d74daec587e07e23637cf8c6be",
+        "original_olean_sha256": "f59b89cadb17d7eb76812b7b41b46122fe0c46e21ab3994e927dea2cb30cc20b",
+        "original_source_sha256": "29c61c85a06614ea117df11f8c03cd36e9d8d4fa1f79ebad1cb3972af1566a63",
+        "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixIncoming.row_prefix_incoming"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerPrefixIncoming",
+        "original_log_sha256": "a1bb1214929a1357ec48c7c775ffe933454b9613f0d37b0817223c26a1886107",
+        "original_olean_sha256": "7d8249b4a7574973e0e65877cbd6d25ba6f8ecd85dd45fee90c25b5dc74491dc",
+        "original_source_sha256": "94bf790a2ac3f1f34a73acf03d4b4dced9e1c787c446d7af6fe91d2d012d4904",
+        "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixIndex.index_bounds"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixIndex.prefix_lookup"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerPrefixIndex.nonempty_clipped"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerPrefixIndex",
+        "original_log_sha256": "fa69cfaae462ff91ba3c5a51cda8d19b84786ad1eb0cb43596ed5f68c6869151",
+        "original_olean_sha256": "a67a81f96b1552c2acd7bfe36b82d8cf8b46d66b0be5f80d992032229927f635",
+        "original_source_sha256": "30ad99c81d8a82b342dc1babb2fa6ac000735efdb6ac0010b0ce2e17e69b47b9",
+        "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+        "source_included": false
+      }
+    ],
+    "stage": {
+      "declarations": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.low_selector_child_ordinary"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.volumeOp_measurable"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.stagedBase_meas"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.stagedBase_low_nonOrd"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.propagated_budget"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.concave_chord_lower"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.mark_unweight"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.pre_trapezoid_sum"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.mark_trapezoid_sum"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.pre_trapezoid_factor"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "declaration": "TowerVolumeStage.mark_trapezoid_factor"
+        }
+      ],
+      "exit": 0,
+      "module": "TowerVolumeStage",
+      "original_log_sha256": "d17ab3b4a15d29c0846af61359d3d4fd31f08b4bf9364defb902cb51c6174788",
+      "original_olean_sha256": "1ea1d27fa82b3bd303fd78b48be082fc1b38255cc258c2e46da3eb6838a5ccc8",
+      "original_source_sha256": "04294e4201f608e31144897c90b2801ceaa5899dd3f515e82fb38ce3a41a2a89",
+      "scope": "historical local elaboration and named axiom reports; no fresh independent kernel replay",
+      "source_included": false
+    },
+    "tower8": [
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.path_cong"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.reflect_cube"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.cube_eq_pi"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.reflect_measure_preserving"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeStep",
+        "original_log_sha256": "e080f31451ac8eff47c25c61f5deef5d086c429047c593da12527f0a66da2612",
+        "original_source_sha256": "c0ffa8931c8d091e7380947edafe9472ad8761e307b606695f4a06918e45624c",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.acceptedHead_meas"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.cons_cube_iff"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.tail_cons_low"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.tail_cons_high"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.head_slice"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.section_volume"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volume_step"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeRecurrence",
+        "original_log_sha256": "857387995d1748fbc7e67d198546260edb66602bd161385d91d65e4ab86279a6",
+        "original_source_sha256": "3dbcb411a8464e03d49cfd9149407e16acc855d8e460874455eec42a0b2bf95d",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volumeOp_mono"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volumeOp_mul"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volume_ge_subeigen"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.v65_roth_of_subeigen"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeClosure",
+        "original_log_sha256": "089fbe69c9e04208a8ead008953f1088cfdf0b153df88b42cac4e989799b725e",
+        "original_source_sha256": "2d93014f3e0665b449b5da4479e781fed3add1a4e27a26d07290d83b4636527b",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.rep_measure_preserving"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.acceptedAngle_meas"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.acceptedAngle_subset"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volumeOp_angle"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeAngle",
+        "original_log_sha256": "c34082ba98269bb3c6860072a611e7db0213245956c0a77d1eb24b32884bf754",
+        "original_source_sha256": "6d66220209850326157e6355212b573a8aef02f8eb44197bc3186866149592c0",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.affine_pos"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.affine_neg"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.acceptedAngle_split"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.angle_split_disjoint"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.step_low_formula"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.step_high_formula"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.child_meas"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volumeOp_split"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeSplit",
+        "original_log_sha256": "fca786d1ea060b8ba76950f7df7abe1e7b14b649b97cb054ee780ca18896e9ca",
+        "original_source_sha256": "9bac9e34846bccffea302cf7f1b64fdaa57a0d4a7c1c3c8fa91cbfb28ce2c6b4",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.reachable_valid"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volumeOp_mono_reachable"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volume_ge_reachable"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.v65_roth_reachable"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.v65_roth_reachable_bounded"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeReachable",
+        "original_log_sha256": "b3794c58cdc56e9182c0f587847ad9c06f2806139fd54062cec0ccef74a7c973",
+        "original_source_sha256": "409a7e3d8c89ee49525bb785ed3862a535affc96cd9a6bab7bf23a68ce89e6e4",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.rate_order"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.volumeOp_add"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.residual_lifts"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.v65_roth_of_refined_rows"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeRows",
+        "original_log_sha256": "b03ed0dcd0110e50e3cfeba4cb36f34f0c91f92a19f661cdc2f4815874e6e4a5",
+        "original_source_sha256": "2a3684d172bf6b3c40fb8d242bdbb9bfaa5caed2aeeaaf1cdeedfd8959465239",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [],
+            "declaration": "TowerHeightData.root_ord"
+          },
+          {
+            "axioms": [],
+            "declaration": "TowerHeightData.root_oth"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerHeightData",
+        "original_log_sha256": "280e5a52eaa3dc584443917a332342547802366d045654f230f6bc836b8737bd",
+        "original_source_sha256": "49b5e0ced515fd1a102864e7a6eaf35996dcc1157697ff0e9cd15f8595442cec",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "declaration": "TowerHeightData.raw_bound"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerHeightBound",
+        "original_log_sha256": "5c3e3e60324abfcc430bb783bf96d0b263146aea6daf9e73d93c2f3cb1aa91eb",
+        "original_source_sha256": "a67e6cbb993b450b1009715983bdc94b39cf202613826a0844056878c3eb2da5",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.xIndex_meas"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.rowIndex_meas"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.height_meas"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.height_nonneg"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.height_upper"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.rowIndex_root"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.height_root"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.height_root_pos"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.child_class_constant"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.height_child"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerHeightProfile",
+        "original_log_sha256": "9b3e0b8e51f064149d24fe91a3b2e146196084534b7152245dfa1e8cd596d73f",
+        "original_source_sha256": "da423775c048683092a51b3a226f7035afdcdb075477e7acb3e52f81a8445371",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.xIndex_cell"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.cellSum_le"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.cell_inter_volume"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.heightArea_le"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.heightOp_lower"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerHeightIntegral",
+        "original_log_sha256": "03d6b0724c8eb3236be7bc2be08f8854dd2fd3ca2a1d25224d096044a1cce26c",
+        "original_source_sha256": "cd7b16ac9964b5ec5765d0d1b98e77f212bc0198f55bd23275adf1264f055731",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.selector_t"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.z_minus_t"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.actualA_formula"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.operator_ends"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.row_intervals"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeRowIntervals",
+        "original_log_sha256": "b4d250b527029a5362f6da455cd1d1a9fb3730f78beb58fae295b76152517505",
+        "original_source_sha256": "dfc238169b14576b6b50d9bff9de07fd518278a027bf4aa5cbd7de7192162755",
+        "source_included": false
+      },
+      {
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.parent_tight_data"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.tight_parent"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.mix_bounds"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.valid_tight"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.ordinary_exact_z"
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "declaration": "TowerVolumeStep.verifier_enclosures"
+          }
+        ],
+        "exit": 0,
+        "module": "TowerVolumeRowEnclosures",
+        "original_log_sha256": "a463af3c82007e907961d03d9d0a9f6636e9de5441a6724ffd0894513619d8e4",
+        "original_source_sha256": "7f35218a8de23753a620cca7ccf0c2a44d3a745e31b4a8b9e04d79ec4fe76e74",
+        "source_included": false
+      }
+    ]
+  }
+}

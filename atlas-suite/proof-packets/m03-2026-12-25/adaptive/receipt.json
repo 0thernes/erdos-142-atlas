@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-12-25T16:02:28.436609+00:00",
+  "lean": "4.36.0",
+  "fresh_kernel_exit": {
+    "AdaptiveR4": 0,
+    "AdaptiveBounds": 0
+  },
+  "kernel_seconds": {
+    "AdaptiveR4": 65.8980022,
+    "AdaptiveBounds": 66.5776864
+  },
+  "axiom_reports": 8,
+  "prior_receipt_sha256": "d49986a64747c360aa6c845f02af3cc748336cfa8c13bec5ab2ac8ef16aff52c",
+  "prior_certificate_sha256": "494e0ecb145346f5ee65af0a6af5852c08e539f963b0f1fece481d5c76ac527e",
+  "baseline_full_clean_source_rebuild": false,
+  "proof_scope": "all-N integer 4AP-free log-log bound; K=10101, C=2^62785; stronger mixed log bound k=10100; D-power 21 unchanged",
+  "hashes": {
+    "AdaptiveR4.lean": "2c3351ba72f83e31386eccae0786e296fe1bc3caa4a84e83170b2a7a931b56d5",
+    "AdaptiveBounds.lean": "77c7dbdd8d2528135a9e4321c0edc6d50184dfd43d5afe0061e0a5b36f9f58c0",
+    "AdaptiveR4.olean": "4fd9a3aeb9862bbcadb25e46a9cd5bcfb3db20e2866fe29ac287987bd9701197",
+    "AdaptiveBounds.olean": "56fbb748e63ff2208f64cfbf1639a92854776e3c0e48f77ba692de2a9291d471",
+    "build.log": "7c6b58d692292cb23d6bd7a0576691e252e8d4963c7fc7b11b55cae98042dbce",
+    "bounds.log": "389d1f582eda2dca46409f1920c788f982140485c3312b4a4c2095dce50eb063",
+    "AdaptiveR4.kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AdaptiveBounds.kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel-results.json": "2692e3c0f9551490f232fc1c2e567db4c0da4712cfcc356e8cad75eac03d3f63",
+    "README.md": "7050ea1aeb038bd1204596d15cafb831edb661d6b0001095d8c3bc9902af6f96",
+    "replay.py": "b5c0577cb389f9bd289710fdf0165f1ddc73f8cc378dad255ac0995919444894",
+    "replay.json": "e4e9868e295b20333bd1087135e2e4e0a4a38840f11f0e621294ec0ab1537ac0",
+    "rebuild.py": "c5b750ef8395c46485f8be9bafad3d4d87b9427eb662445dedcc18e24d89c354"
+  }
+}

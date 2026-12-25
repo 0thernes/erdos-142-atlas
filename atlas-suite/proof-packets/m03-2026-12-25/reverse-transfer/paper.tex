@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A quantitative obstruction to progression-preserving embeddings of integer intervals in characteristic five}
+\author{Alexander S. Donahue\\\small ORCID 0009-0006-8168-9648}
+\date{25 December 2026 --- private research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain an exact sharp bound on the number of consecutive four-term progression windows preserved by an injection of an integer interval into a vector space over $\mathbb F_5$. Applying the bound to residue chains yields a finite lower bound for lost progressions of every positive difference. Summation gives an asymptotic lost proportion of at least $3\pi/4-2$. The finite statements and their attaining axis-walk construction are checked in Lean 4; the limiting corollary is proved analytically. This is a restriction on literal pointwise transport, not an improvement to the integer Szemer\'edi bound.
+\end{abstract}
+Let $I_N=\{0,\ldots,N-1\}$ and $f:I_N\to\mathbb F_5^n$ be injective. Call $(a,a+d,a+2d,a+3d)$ with $d>0$ and $a+3d<N$ preserved if its images, in that order, are a four-term arithmetic progression. Injectivity ensures that the image progression is proper. Set
+\[
+ C(m)=2\lfloor m/4\rfloor+\min(m\bmod4,2),\qquad L(m)=m-C(m).
+\]
+\begin{theorem}
+At most $C(\max(N-3,0))$ of the consecutive progression windows are preserved. This bound is attained if the dimension is unrestricted. For each $1\le d\le\lfloor(N-1)/3\rfloor$, write $N-3d=qd+r$, $0\le r<d$. The number of lost progressions of difference $d$ is at least
+\[
+(d-r)L(q)+rL(q+1).
+\]
+\end{theorem}
+\begin{proof}
+On a fixed chain of stride $d$, each preserved window requires three consecutive edge differences to agree. Three preserved windows among four successive starts have overlapping edge intervals whose union contains five successive edges. These five edge differences consequently agree. Their sum is zero in characteristic five, contradicting injectivity. Thus every block of four starts contains at most two preserved windows. Padding invalid starts with zero and partitioning the valid starts yields $C(m)$.
+
+For sharpness on the consecutive chain, use the map
+\[
+ f(x)_j=\min(4,\max(0,x-4j))\pmod 5
+\]
+for $0\le j<N$. Each coordinate increases monotonically from zero to four, so the path is injective. A consecutive window is preserved precisely when its starting index is $0$ or $1$ modulo four. Therefore it attains $C(\max(N-3,0))$. For fixed $d$, the $N-3d$ valid starts split into residue classes modulo $d$. Exactly $r$ classes have $q+1$ starts, with the remaining $d-r$ having $q$. Apply the same argument on each class and sum.
+\end{proof}
+\begin{corollary}
+For any sequence of injections $f_N:I_N\to\mathbb F_5^{n_N}$, the lower limit of the proportion of lost positive-step integer four-term progressions is at least
+\[
+\frac{3\pi}{4}-2=0.3561944901923449\ldots.
+\]
+\end{corollary}
+\begin{proof}
+The identity $L(m)=\sum_{k\ge1}(\mathbf1_{m\ge4k-1}+\mathbf1_{m\ge4k})$ follows directly from the definition. For fixed $t$, the number of residue classes with at least $t$ valid starts at difference $d$ is $\min(d,\max(0,N-(t+2)d))$. Dividing the sum over $d$ by $N^2$, the Riemann sum limit is
+\[
+\int_0^{1/(t+2)}\min(x,1-(t+2)x)\,dx
+=\frac1{2(t+2)(t+3)}.
+\]
+Use finitely many pairs $t=4k-1,4k$ first, then increase the number of pairs, which is justified by nonnegativity. The total number of progressions is $N^2/6+O(N)$. Hence the required liminf is at least
+\[
+3\sum_{k\ge1}\left(\frac1{4k+1}-\frac1{4k+3}\right)
+=3\left(\frac\pi4-\frac23\right).
+\]
+Here the final step uses the alternating arctangent series. This is a universal lower bound on the lost proportion, not an assertion that different stride envelopes are simultaneously attained.
+\end{proof}
+\paragraph{Verification and limitations.}
+The finite window bound, axis-walk attainment, fixed-difference residue formula and summed envelope are formalized in \texttt{ReverseTransfer.lean}, independently replayed with Lean 4.35.0 and \texttt{leanchecker --fresh}. The analytic limit is not yet encoded. The theorem concerns literal transport of progression relations on the entire interval, not sparse-subset, approximate or distributional transference. The integer result of Green--Tao \cite{GT17} is distinct from their finite-field result \cite{GT12}. No improvement to either asymptotic bound or priority claim is made. AI-assisted research derivation and formalization; unpublished private draft.
+\begin{thebibliography}{9}
+\bibitem{GT12} B. Green and T. Tao, New bounds for Szemer\'edi's theorem, Ia: Progressions of length 4 in finite field geometries revisited, arXiv:1205.1330 (2012).
+\bibitem{GT17} B. Green and T. Tao, New bounds for Szemer\'edi's theorem, III: A polylogarithmic bound for $r_4(N)$, Mathematika (2017), arXiv:1705.01703.
+\end{thebibliography}
+\end{document}

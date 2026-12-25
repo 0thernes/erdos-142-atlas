@@ -1,0 +1,36 @@
+{
+  "scalar_six_tuples": 15625,
+  "scalar_admissible": 25,
+  "sharp_axis_lengths": 120,
+  "permutation_and_random_embeddings": 1075,
+  "fixed_step_tests": 8333,
+  "progression_windows": 205425,
+  "negative_controls": 6,
+  "triangular_identity_checks": 497,
+  "aggregate_arithmetic": [
+    {
+      "N": 100,
+      "total": 1617,
+      "lower_exact_residue": 564,
+      "fraction": 0.34879406307977734
+    },
+    {
+      "N": 1000,
+      "total": 166167,
+      "lower_exact_residue": 59137,
+      "fraction": 0.35588895508735185
+    },
+    {
+      "N": 10000,
+      "total": 16661667,
+      "lower_exact_residue": 5933997,
+      "fraction": 0.3561466568741291
+    },
+    {
+      "N": 100000,
+      "total": 1666616667,
+      "lower_exact_residue": 593631651,
+      "fraction": 0.3561896762190486
+    }
+  ]
+}

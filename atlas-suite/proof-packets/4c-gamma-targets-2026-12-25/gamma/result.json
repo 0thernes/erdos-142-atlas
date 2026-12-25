@@ -1,0 +1,58 @@
+{
+  "two_square_exact_positive_n_checked": 72962,
+  "r2_formula_exact_checks": 72962,
+  "nonnegative_pair_width": 192,
+  "mixed_shell_width_families": 1278,
+  "nonempty_shells": 131705,
+  "total_grid_points": 5135085,
+  "fiber_checks": 395115,
+  "mixed_radix_explicit_grids": 117,
+  "encoded_grid_points": 7371,
+  "ap_endpoint_checks": 19930,
+  "sharp_natural_coefficient": "2.354820045030949382023138652919399275494771378771641077045051513000053",
+  "sharp_binary_coefficient": "2.828427124746190097603377448419396157139343750753896146353359475981465",
+  "pigeonhole_upper_loss_bounds": [
+    {
+      "d": 4,
+      "log2_m": 2,
+      "upper_bound_normalized_binary_loss": "2.518290325785055414010012117830337512582668855056855961077013517764996"
+    },
+    {
+      "d": 8,
+      "log2_m": 4,
+      "upper_bound_normalized_binary_loss": "2.930362117572654613987097085552522141099202310568392702232043823022960"
+    },
+    {
+      "d": 16,
+      "log2_m": 8,
+      "upper_bound_normalized_binary_loss": "2.995767789742142314682508140028533984636336020332714763050241494916400"
+    },
+    {
+      "d": 32,
+      "log2_m": 16,
+      "upper_bound_normalized_binary_loss": "2.958334562354211086714718759626530479203534062974270984722184156203005"
+    },
+    {
+      "d": 64,
+      "log2_m": 32,
+      "upper_bound_normalized_binary_loss": "2.915800737016847114445244001111004328259884728184531078347307965999661"
+    },
+    {
+      "d": 128,
+      "log2_m": 64,
+      "upper_bound_normalized_binary_loss": "2.883328238471858543336401629961794696749199266049585693930423555517071"
+    },
+    {
+      "d": 256,
+      "log2_m": 128,
+      "upper_bound_normalized_binary_loss": "2.861465445558277400837224565577543943207754297704643263753273115253601"
+    },
+    {
+      "d": 512,
+      "log2_m": 256,
+      "upper_bound_normalized_binary_loss": "2.847729796294634438617085336330184768451453104981019244435077784527169"
+    }
+  ],
+  "scope": "analytic mixed-width single ordinary integer Euclidean shell, not a global 4c lower bound; exact finite controls do not prove the limit",
+  "proof_receipt": "See README.md and paper.tex."
+}

@@ -1,0 +1,13 @@
+{
+  "covered_m": [
+    1,
+    155
+  ],
+  "all_inequalities": "3*r4(m)>m",
+  "exact_AP_checks": 202878,
+  "source": "https://oeis.org/A003003/a003003.txt",
+  "source_rows": 119,
+  "padding": 32,
+  "conclusion": "No block cap b with 3*b<=m can be valid for any 1<=m<=155.",
+  "not_claimed": "No exact upper bounds or priority; verified lower witnesses only."
+}

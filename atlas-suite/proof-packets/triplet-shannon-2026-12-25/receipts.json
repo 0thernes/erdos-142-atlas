@@ -1,0 +1,98 @@
+[
+  {
+    "module": "SparseDirectionBarrier",
+    "leanVersion": "4.35.0-rc2",
+    "namedAxiomReports": 23,
+    "originalSourceSha256": "102b2ad29420ffc3cc9a7eb90331445ce80e88a81e550224aad5634873df00fe",
+    "originalBuildLogSha256": "87bcf3138f23f63b465cbe23a4b604ce4e880d6ada36881fb31eff62dfedebb2",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": false,
+    "scope": "Ternary Hamming code with exactly 3^116 elements in F3^121 excludes support-1/2 pair differences but contains a support-3 progression. Relaxation counterexample only, not a cap-set bound or novelty claim.",
+    "normalizedPublicSourceSha256": "750e581337060b9308389c42d2f098b1d4c5248f11269a4eaba67334c2e8eaeb",
+    "normalizedPublicBuildLogSha256": "87bcf3138f23f63b465cbe23a4b604ce4e880d6ada36881fb31eff62dfedebb2"
+  },
+  {
+    "module": "ConservativeTransfer",
+    "leanVersion": "4.35.0",
+    "namedAxiomReports": 5,
+    "originalSourceSha256": "6e909e45a9445f2bb5a60507f8a2a33e170bef0a8dab1a176d4970cd03c157cc",
+    "originalBuildLogSha256": "ea5efe22e9549e765072b90eb97ae8e1d0a4e8c3f2ac0fa196db3be86ef772bb",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": false,
+    "scope": "Conditional scalar transfer and conservative fallback; actual construction and outer inequality are not proved.",
+    "normalizedPublicSourceSha256": "3eb036b31c65ee3825ff2d75d689f097ddbfccc1439a91c8b0286e4603f43b2a",
+    "normalizedPublicBuildLogSha256": "a40b8596843843d98fcd6fb110225ba5041a8b7abfc0aa1a5039a500ee647d9d"
+  },
+  {
+    "module": "MarginalCoupling",
+    "leanVersion": "4.35.0",
+    "namedAxiomReports": 2,
+    "originalSourceSha256": "8294edd34b20c9f850ff525fa44e8616f6d5020dd15657fb0f5d8454fb95d5bb",
+    "originalBuildLogSha256": "842a8018ca638bb71d746f946d3244af184b69c445ead1738b1482977196a30f",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": false,
+    "scope": "Finite coupling error and product-of-means counterexample; no retained-word construction or 4a bound.",
+    "normalizedPublicSourceSha256": "bc2d5eaa07f2e594467dac2f3540fb94b2dfd7404ea477364bb04c4331f2bb2c",
+    "normalizedPublicBuildLogSha256": "eef6d126949c51807c7c2e24a0419b1ad6c1f551e02a8a052ecd7c0cb644bc87"
+  },
+  {
+    "module": "BinaryFlags",
+    "leanVersion": "4.35.0",
+    "namedAxiomReports": 10,
+    "originalSourceSha256": "134401d418ba19546e3b560b1e9d1f219b464f0968b5f4a29574ea2eb785595b",
+    "originalBuildLogSha256": "d186d885277d09c61f6be89a4d51436822281fce63be217265fe2687fa379719",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": false,
+    "scope": "Binary linear algebra and row-minimum reduction only. No source-specific private tables, outer assembly or unconditional candidate coefficient.",
+    "normalizedPublicSourceSha256": "9b25b6ead38738398faf9100ed1b51d1389b4938398617068451e23e770d4f21",
+    "normalizedPublicBuildLogSha256": "47734989b621923ec16fd25e4b85adecf6191d1961d45853ad3326f91ecb5147"
+  },
+  {
+    "module": "GlobalShiftBarrier",
+    "leanVersion": "4.35.0-rc2",
+    "namedAxiomReports": 3,
+    "originalSourceSha256": "c2799932cc034cfecd335f3bc51e2175252ba5f6cdefddb4f99673437f07544f",
+    "originalBuildLogSha256": "74528d694cee1584e13fe86bdb19234442b8d679a8995cd23610b768cb6380df",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": false,
+    "scope": "N <= (|D|+1)|A| for a greedy D-avoiding set. Rules out sparse-shift-only upper routes, not a bound for original square-difference-free problem.",
+    "normalizedPublicSourceSha256": "62cda2f715e646d9abc161901cb43516738cd6bdea6854e4469fa44c0aad872f",
+    "normalizedPublicBuildLogSha256": "74528d694cee1584e13fe86bdb19234442b8d679a8995cd23610b768cb6380df"
+  },
+  {
+    "module": "RefinedCrossing",
+    "leanVersion": "4.36.0",
+    "namedAxiomReports": 15,
+    "originalSourceSha256": "da03441254d9997cb707e537b5fd634f75c12922e479df720c21c4011c476b38",
+    "originalBuildLogSha256": "84112f52f8452bf6ae7e92779cc1279fc55fcd50a86247bdcf91e1e865f4001f",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": true,
+    "scope": "Explicit depth 5982756119073224 and length bound 173499927453123496 in a refined finite mass model; not a witness index, all-N CRT transfer or new numerical bound.",
+    "normalizedPublicSourceSha256": "c0eda1a744e8780c607dbb438432da257a40f5f0508b207e4e34dda0af8a7698",
+    "normalizedPublicBuildLogSha256": "db17ec54570a278e06329910665f45f913f86b7a4114a5c593704206b7c7caca"
+  },
+  {
+    "module": "PaleyProductBarrier",
+    "leanVersion": "4.36.0",
+    "namedAxiomReports": 9,
+    "originalSourceSha256": "78f22cd862b1c40be5097c837dbfd74d5f35402f8843df6c5fb8983cce2d3c93",
+    "originalBuildLogSha256": "8ab7f1d22d0893c174d50991b4da24b4789ef11b7204a33078f620fa782c2764",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": true,
+    "scope": "Six fixed Paley-chain lift products with arbitrary depths and canonical additive CRT height have rate <=187/250=0.748. Not a universal upper bound or restriction on all CRT rerankings.",
+    "normalizedPublicSourceSha256": "251fe4a543cd834139f7c5b6b16c80b84628f1500274a3079508969b332f77fb",
+    "normalizedPublicBuildLogSha256": "a6a862e45438cb6eedc2448c44539dce97918c5d6f46c65b001035e0d77e5f02"
+  },
+  {
+    "module": "ShannonEnvelope",
+    "leanVersion": "4.36.0",
+    "namedAxiomReports": 3,
+    "originalSourceSha256": "30053f2c4da49b613013c662492c470b51bc43ff5b458257f4f3802d59be0f10",
+    "originalBuildLogSha256": "54ac5198fa00e87518fe279085448bc9cf95bbca16941024cad734361b5e6abf",
+    "localSourceBuildPassed": true,
+    "separateSameKernelFreshReplayPassed": true,
+    "scope": "For q>=4, n=4q+1, M=floor(n q(q^2+floor(q/4))/4), W=M n^4: 2q+0.346271 < W^(1/8) < 2q+0.375. W from pinned construction; capacity lower bound only. Upper inequality bounds this witness, not capacity; next millionth fails at q=7.",
+    "normalizedPublicSourceSha256": "bdfda9a1b7ac3cad88ca2bd5eb509a71cda632437a03223ec8049a91986d856a",
+    "normalizedPublicBuildLogSha256": "7370d3113482ac287b5862bed5b6f3ada2239aaadcbdd26e2cae0c831c0e7aff"
+  }
+]

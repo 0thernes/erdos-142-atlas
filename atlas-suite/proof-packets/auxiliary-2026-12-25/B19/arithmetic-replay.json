@@ -1,0 +1,19 @@
+{
+  "seed": 142,
+  "exactCases": 20000,
+  "satisfiedPoweredWitnesses": 18726,
+  "floorInvalidCases": 800,
+  "explicitFloorCounterexample": {
+    "p": 3,
+    "n": 4,
+    "z": 25,
+    "a": 3,
+    "q": 2,
+    "poweredLHS": 6561,
+    "poweredRHS": 16875,
+    "floorRHS": 75,
+    "integerLHS": 81,
+    "ceilRHS": 225
+  },
+  "scope": "Supplementary exact arithmetic regression; not mathematical proof of universal implication (Lean handles it)."
+}

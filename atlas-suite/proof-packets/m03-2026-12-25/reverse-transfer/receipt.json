@@ -1,0 +1,26 @@
+{
+  "checkedUTC": "2026-12-25T15:07:48.572343+00:00",
+  "lean": "4.35.0",
+  "freshBuildExit": 0,
+  "freshKernelExit": 0,
+  "axiomReports": 26,
+  "scope": "Finite sharp consecutive-window and all-stride exact residue envelope Lean checked; asymptotic constant analytic proof only",
+  "sourceCommit": "5bb09d11c7ddc6caf0731ce1529f1a7e4aca1058",
+  "gt2017SourceUrl": "https://arxiv.org/html/1705.01703v3",
+  "gt2017SourceSha256": "fa7d2ce67f34440ff4dff1541d733e8739ec50fbf160e81f38e517159eaf34e4",
+  "hashes": {
+    "ReverseTransfer.lean": "5be7fd504db0fe1829047b61d688f42b34d2f08dac8d717ad8fd262a10d69fab",
+    "KFreeUpperBounds.lean": "4c7d7a401554a279e205c07f2a27a255e916a56b52afe3cc5873670cc6cb9dc2",
+    "ReverseTransfer.olean": "489a3422aab9152fa445f8e505b4ed5ec4ad9927d732f7dfdabb7bfae49054c2",
+    "KFreeUpperBounds.olean": "62dc47c568b87c99edb1d8623728ed6bd4133ce877945398850a23de5fcb2042",
+    "build.log": "3d4e5faad11494e757bbe33afa092c0827c02f193d8b1c3c66e734e9290bc108",
+    "kernel-receipt.txt": "d478d49acb829bdec70bafd45896f6bdf2541161741ac1d60ea407e69091c19b",
+    "replay.py": "5ee09030629c3f2294f99b61ffe92c5cd96ea42ca15698f027b590b2dbed8b33",
+    "replay.json": "0b42ed2413f68ac32a7a66dbb2921a5d9c01c35633a9065f6f5f20dc548c3061",
+    "README.md": "7c8a0bd956e63d9c592391af66adab22fe5e53c3a9585adb21163384a076a6d7",
+    "paper.tex": "f854a53f40eae4ef04aeabea2e44f88879964d742c74cdde98133142a8673d07",
+    "paper.pdf": "375d28466b55fd5e8393da56da314b115a5ecbde457e689e280961b204862db5",
+    "paper.log": "7038d630410c00154926f6fc7ef3e27fcfaa30a8335000928da8a97a0398e9dd",
+    "GT-Analytic-Gate.md": "400b27cbfa793dcfd5860bfaf74e87634c860086dd9e0fa34b7c07c006b69afb"
+  }
+}

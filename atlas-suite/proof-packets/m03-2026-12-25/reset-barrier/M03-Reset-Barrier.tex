@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\title{\vspace{-1.5em}A quadratic reset-length obstruction and an exact\\ structured-cell selection bridge}
+\author{M03 research working note for Alexander Donahue}
+\date{25 December 2026 \quad\textbar\quad Private, unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate a limitation of a generic density-increment reset: even a one-dimensional degree-two polynomial patch, with bounded Lipschitz constant and fixed positive score, need not admit a density-increasing ordinary arithmetic progression longer than $O(\sqrt{N\log N})$. At $N=65\,537$ the exact maximum length in our constructed example is 270, whereas a quadratic threshold cell retains 16,653 points. An exact finite signed layer-selection lemma, formalized in Lean, provides a length-preserving alternative in the sense of retained cardinality. This is a scoped obstruction and bridge, not a new bound for 4-AP-free integer sets.
+\end{abstract}
+
+\section{The patch example and its score}
+Let $p\ge65537$ be an odd prime, $m=\lfloor p/4\rfloor$, and $I=\{0,\ldots,m-1\}\subset\Z/p\Z$. Define
+\[
+ F(r)=\frac{1}{m}\#\{(u,v)\in I^2:u-v=r\pmod p\}
+     =\frac{(m-\dist(r,p\Z))_+}{m},
+ \qquad f(x)=F(x^2),\quad 0\le x<p.
+\]
+Here $F$ is the discrete tent; it is the periodization on the grid of the real tent
+$\phi(t)=(1-p|t|/m)_+$, supported on $[-m/p,m/p]\subset[-1/4,1/4]$.
+Its Lipschitz constant is $p/m<5$. In the pinned source \cite{reset,patch,kernel}, set $s=2$, $d=1$, slot weight 2 and center polynomial $x^2/p$; the residual is integer minus this center. The one-slot patch value is $f(x)$ by the unique contributing residual. Thus the example fits the stated polynomial patch interface at ordinary real-variable inputs. This matching is a mathematical source inspection, not a rebuilt external Lean proof.
+
+For normalized Fourier transform on $\Z/p\Z$, the coefficients of $F$ are nonnegative:
+\[
+ \widehat F(k)=\frac{1}{mp}\left|\sum_{u\in I} e^{-2\pi i k u/p}\right|^2,
+ \qquad \sum_k\widehat F(k)=F(0)=1.
+\]
+The coefficients of $F^2$ are their convolution, likewise nonnegative with sum 1. The constant coefficients are
+\[
+ \widehat F(0)=m/p,\qquad \widehat{F^2}(0)=\frac{2m^2+1}{3mp}.
+\]
+The latter follows from $m^2+2\sum_{j=1}^{m-1}j^2=m(2m^2+1)/3$. For $k\ne0$ the complete quadratic sum has magnitude $\sqrt p$: squaring its modulus and changing variables $(x,y)$ to $(x-y,x+y)$ gives $\sum_{u,v}e^{2\pi iku v/p}=p$. Consequently the mean of either $F(x^2)$ or $F(x^2)^2$ differs from its constant coefficient by at most $p^{-1/2}$.
+
+Take $b=1/2$. Our patch score is
+\[
+ \E_x (f(x)-b)f(x)\ge
+ \frac{m^2+2}{6mp}-\frac{3}{2\sqrt p}
+ \ge\frac1{24}-\frac1{8p}-\frac3{2\sqrt p}>\frac1{32}.
+\]
+The final inequality follows from $p\ge65537$ and $m\ge(p-3)/4$. In the sliced reset contract take the full slice $M=N=p$, $q_0=1,a_0=0$, $U=\log 64$. Its fixed score and Lipschitz requirements hold. For any fixed constants $C,P_{\rm reset}$ the room inequality holds for sufficiently large primes.
+
+\section{An actual obstruction, not just budget algebra}
+\begin{theorem}
+For the preceding example, any arithmetic progression $a,a+q,\ldots,a+(L-1)q$ contained in $[0,p-1]$, $q>0$, on which the mean of $f$ is greater than $1/2$, satisfies
+\[
+ L<4\sqrt{p(3+2\log p)}.
+\]
+In particular, no generic length guarantee $p^{1/2+\varepsilon}$ with fixed $\varepsilon>0$ is valid for all such scored patches and arbitrary bounded $f$.
+\end{theorem}
+\begin{proof}
+We may assume $L\ge2$, so $q<p$. For each $k\ne0$, put
+$S=\sum_{j=0}^{L-1}e^{2\pi i k(a+qj)^2/p}$.
+Expanding $|S|^2$ by the difference $h$ gives
+\[
+ |S|^2\le L+2\sum_{h=1}^{L-1}\min\{L-h,p/(2r_h)\},
+ \qquad r_h=\dist(2kq^2h,p\Z).
+\]
+Indeed the inner sum is geometric; $|\sin(\pi t/p)|\ge2\dist(t,p\Z)/p$.
+For $1\le h<L\le p$ the residues $2kq^2h$ are distinct and nonzero, so each distance $1,\ldots,(p-1)/2$ occurs at most twice. Therefore
+\[
+ |S|^2\le p+2p H_{(p-1)/2}\le p(3+2\log p).
+\]
+By the positive Fourier coefficients and their sum at most 1 outside zero, the progression mean of $f$ is at most $m/p+\sqrt{p(3+2\log p)}/L$. Since $m/p\le1/4$, the assertion follows. The case $L=1$ is immediate.
+\end{proof}
+The stronger $p^{1-o(1)}$ reset needed at the tight single-log potential cannot be obtained by strengthening only the output length of a generic arbitrary-$f$ patch lemma. The present source's weaker reset is not refuted. Our $f$ is a bounded real weight, not a 4-AP-free set. A reset specialized to AP-free sets may avoid this obstruction.
+
+\section{Exact finite replay and an alternative bridge}
+For $p=65537$, use integer weights $w_x=m f(x)$ and signed scores $v_x=2w_x-m$. The replay uses exact integers only.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Exact result\\ \midrule
+$m$ & 16,384\\
+$\sum w_x$ & 270,594,512\\
+$\sum w_x^2$ & 2,958,229,241,008\\
+$\sum w_xv_x$ & 1,483,037,997,408\\
+Maximum length with mean $>1/2$ & 270\\
+Extremizing start and step & $(0,128)$\\
+Witness signed sum & 3,488\\
+Quadratic cell threshold $w_x\ge8193$ & 16,653 points\\
+Mean on cell & $911285/1218048$\\ \bottomrule
+\end{tabular}
+\end{center}
+The first executable scans 15,859,954 points across step sizes, using decreasing prefix minima and backward endpoint search. Independently the second verifier tests 7,921,144 endpoints, using the minimum among all prefixes eligible for a segment of length at least 271. Steps $q\ge243$ cannot fit 271 points. The strict witness, step cap and abstract prefix inequality are Lean checked; the large finite upper replay is external exact computation, not an end-to-end Lean certificate.
+
+For any finite $X$, $0\le f,w\le1$ and $\E[(f-b)w]\ge\sigma>0$, there exists a superlevel cell $B_t=\{x:w(x)\ge t\}$ with
+\[
+ \frac1{|X|}\sum_{x\in B_t}(f(x)-b)\ge\sigma,\quad
+ |B_t|\ge\frac{\sigma}{1-b}|X|,\quad
+ \E_{B_t} f\ge b+\sigma|X|/|B_t|.
+\]
+Indeed integrate the superlevel scores over $t\in(0,1]$; the integral is the weighted score, and finitely many levels give a maximizing cell. In the discrete case, the exact identity is
+$\sum_x \min(W,w_x)v_x=\sum_{j=1}^{W}\sum_{w_x\ge j}v_x$.
+The Lean theorem \texttt{large\_good\_layer} proves signed selection and the cardinality inequality without assuming positivity of the individual scores. This replaces a progression reset by retention of a large cell, but further mixing and iterative closure for such cells are unproved.
+
+\section{All density bands: exact cutoffs and remaining targets}
+Write $q=\lfloor N/|A|\rfloor$, $D=q+1$. The target is
+$\lfloor\log_2\lfloor\log_2 N\rfloor\rfloor\le2D$.
+For $N\ge2$ it is exactly equivalent to $N<T_q=2^{2^{2(q+1)+1}}$.
+Hence only $N\ge T_q$ must be excluded in each band. Lean verifies
+$T_1=2^{32}$, $T_2=2^{128}$, $T_3=2^{512}$, $T_4=2^{2048}$.
+A finite block cap $r_4(m)\le b$ with $d=m-(q+1)b>0$ suffices when
+$q(N\bmod m)\le\lfloor N/m\rfloor d$: the block cap implies $(q+1)|A|\le N$, contradicting membership in the band. The Lean theorem \texttt{band\_via\_block} proves this conditional reduction, not the missing finite cap. In fact, the first 155 block lengths cannot work for $q=2$: we replayed the 119 published lower witnesses from OEIS A003003 (Wagstaff, Shao et al., and Cariboni), the four elementary cases, and 32 padded copies of the 52-point witness at 123. All 202,878 explicit AP checks passed and $3r_4(m)>m$ for every $1\le m\le155$. These are verified lower witnesses, not newly computed maxima.
+
+A separate finite-tail strategy follows from any explicit upper bound
+$r_4(N)\le C N/(\log N)^c$, with $c>0,C>0$. If $N\ge T_q$, then
+$\log\log N\ge q\log2$ for $q\ge1$. Put $a=c\log2$.
+For every integer
+\[
+ q\ge Q=\max\{1,\lceil4/a^2\rceil,\lceil2\max(0,\log C)/a\rceil\}
+\]
+we have $a q\ge\sqrt q+\log C\ge\log(q+1)+\log C$ (use
+$\log(q+1)\le\sqrt q$). Thus $|A|/N\le1/(q+1)$, impossible in band $q$.
+If the explicit bound only begins at $N_0$, also require $T_q\ge N_0$.
+This reduces all remaining bands to finitely many explicit tasks once the constants are extracted. No numeric $Q$ is asserted here. The earlier $q=1$ hybrid certificate is retained; $q\ge2$ and a uniform target remain open in our work. Neither a log-log bound nor the present obstruction closes the stronger M03 asymptotic problem or Erd\H{o}s \#142.
+
+\begin{thebibliography}{3}
+\bibitem{reset} OpenAI, \emph{SlicedPolynomialPatchReset.lean}, pinned commit
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Polynomial/SlicedPolynomialPatchReset.lean}{adc7f1241b42e}.
+\bibitem{patch} OpenAI, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Polynomial/PolynomialPatchProductBudget.lean}{\emph{PolynomialPatchProductBudget.lean}}, same pin.
+\bibitem{kernel} OpenAI, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Estimates/DependentPatchValue.lean}{\emph{DependentPatchValue.lean}}, same pin.
+\end{thebibliography}
+\end{document}

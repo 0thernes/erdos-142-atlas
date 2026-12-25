@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'atlas-suite/**'
       - 'VERSION'
       - 'docs/RELEASE_v*.md'
       - 'CROSS_MODEL.md'

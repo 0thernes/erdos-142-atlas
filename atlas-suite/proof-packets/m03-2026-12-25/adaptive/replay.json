@@ -1,0 +1,10 @@
+{
+  "checks": 11144,
+  "exact_stage_range": [
+    2,
+    128
+  ],
+  "random_fraction_cases": 5000,
+  "negative_controls": 2,
+  "note": "finite checks of arithmetic and counting transitions only; asymptotic theorem is supplied by Lean"
+}

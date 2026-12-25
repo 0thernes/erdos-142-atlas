@@ -1,0 +1,235 @@
+{
+  "base": 3,
+  "total_matrices": 512,
+  "states": 164,
+  "transition_templates": 1494,
+  "accepted": 296,
+  "all_accepted_exactly_below_B_over_sqrt2": true,
+  "top": [
+    {
+      "mask": 27,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 1,
+        "max_row_sum": 2
+      }
+    },
+    {
+      "mask": 31,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 4,
+        "max_row_sum": 20
+      }
+    },
+    {
+      "mask": 59,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 4,
+        "max_row_sum": 20
+      }
+    },
+    {
+      "mask": 63,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 7,
+        "max_row_sum": 192
+      }
+    },
+    {
+      "mask": 283,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 1,
+        "max_row_sum": 2
+      }
+    },
+    {
+      "mask": 287,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 7,
+        "max_row_sum": 192
+      }
+    },
+    {
+      "mask": 315,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 7,
+        "max_row_sum": 192
+      }
+    },
+    {
+      "mask": 319,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "spectral_radius_numeric": 2.0,
+      "why": "energy_gap",
+      "gap": 2,
+      "row_bound": {
+        "below": true,
+        "power": 12,
+        "max_row_sum": 8191
+      }
+    }
+  ],
+  "scope": "Fixed B=3, all nearest-neighbor digit rules, squared-digit additive score, strict positive-return-energy certificate; not global closure. Numerical radius ranking illustrative, exact row-sum upper certificates."
+}

@@ -1,0 +1,22 @@
+{
+  "hashes": {
+    "README.md": "1d62cfa4049e10ac9703dce28e05701ecc60d6e09e2b86d5f42b1e510d2d5849",
+    "RelativeMixing.lean": "120dd10afb29ad94a58ee96a3b8de83c3d7edbc74f243e61abc06a130af5dd38",
+    "RelativeMixing.olean": "10124d72b9d0dac81c4dfbc09e37ebcc0c1ab8f3ed898bf47a0d5a7f8ffd6fd6",
+    "build.log": "74c1ca9ee5c11dd1e72f95ac2f61d378292503966dc068fe88e4a5d82d674197",
+    "kernel-receipt.json": "e8f43f0a6717402b650833f7e2c893167bdf8355359d6f47ddf4c6d9036a03b0",
+    "replay.py": "9bba9d82989815d82a4dce1873b655597f374ee4f03d47bb4928c4aff375cdd7",
+    "replay.json": "e3b9e085741bc564df61f490385ebdfe3edd42d06eddec04328eebf755320c16",
+    "M03-Relative-Mixing.tex": "bdd0b8ff36c0b9eec0c4f9508cba1487309656dfe44652af2566c6cf31cee0ad",
+    "M03-Relative-Mixing.pdf": "93f74468c2b3c6db2351c84bdf98d628a744d7c1004a3adcb090ba45f567cc60",
+    "Wave8Apex/Core.lean": "8b873b60542a82f55df4c56ed08beae6b0957602d08b64ea113ed6bc9eae3a6d",
+    "Wave8Apex/GreenTaoF5QuadraticFactors.lean": "30098604824533eab9f92b5a335ce3ea8999ad080bbc84d31d78dad7d31606a4",
+    "make-receipt.py": "83461b288eeec0a5ab1323fddba7eb468d38b8dea3bd8e043e0beea2c66637c4"
+  },
+  "axiom_reports": 22,
+  "fresh_kernel_exit": {
+    "RelativeMixing": 0
+  },
+  "dependency_commit": "6cce9ab00295e10af274169f1ddad9408330c025",
+  "scope": "Lean weighted collision identity, rank spectrum and arithmetic; analytic relative transfer and U3 residual hypothesis; no general M03 closure"
+}

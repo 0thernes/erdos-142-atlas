@@ -15,6 +15,7 @@ the diagram shows the structure and this table shows the size.
 | grok-dossier | 310 |
 | erdos142-opus-computation | 306 |
 | neon4-dossier | 269 |
+| atlas-suite | 240 |
 | docs | 142 |
 | (root files) | 80 |
 | scripts | 80 |
@@ -23,7 +24,6 @@ the diagram shows the structure and this table shows the size.
 | opus-dossier | 35 |
 | tsotchke | 33 |
 | .github | 30 |
-| atlas-suite | 29 |
 | site | 21 |
 | white-paper | 19 |
 | repo-checklist | 11 |
@@ -37,4 +37,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **6381** |
+| **total** | **6592** |

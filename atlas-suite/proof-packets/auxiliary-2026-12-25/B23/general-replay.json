@@ -1,0 +1,11 @@
+{
+  "scope": "Integer scalar witness inequalities for hit-count 0 or 1; does not assert existence of regular groups of arbitrary N. Universality follows from Lean theorem and actual regularity hypothesis.",
+  "checked": 188012,
+  "below_and_at": 130298,
+  "above": 57714,
+  "ties": 94,
+  "k_range": [
+    3,
+    96
+  ]
+}
