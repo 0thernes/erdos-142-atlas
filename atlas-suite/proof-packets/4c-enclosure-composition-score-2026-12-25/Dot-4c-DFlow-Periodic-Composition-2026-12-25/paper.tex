@@ -1,0 +1,206 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\loss}{\mathcal L}
+\title[Carry trades and digit compositions]{Carry trades obstruct complete digit compositions at growing radix}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound a restricted construction, not the Roth extremum. A complete
+base-$B$ digit histogram, and even one such histogram for each periodic
+position class, cannot attain Behrend-scale density loss as the radix,
+word length and number of classes vary. Explicit carried integer
+progressions certify the obstruction.
+\end{abstract}
+All logarithms below are natural. Digits are listed least significant
+first, so $V_B(w)=\sum_i w_iB^i$. A complete histogram fibre consists of
+\emph{all} words with the specified multiplicities, not an arbitrary
+subset. A proper progression has distinct endpoints.
+\begin{lemma}[Three-digit carry trade]
+For $B\ge3$, put $k=\lfloor B/2\rfloor$. Whenever
+$a,a+1,a+k+1$ lie in $[0,B)$, a fibre containing one of each of these
+digits contains an integer three-term progression, if three consecutive
+positions are available. The mirrored triple under $x\mapsto B-1-x$
+has the same property.
+\end{lemma}
+\begin{proof}
+Put $b=a+1,c=a+k+1$. For $B=2k$ use
+$X=(c,b,a),Y=(b,c,a),Z=(c,a,b)$; the coordinate second differences
+are $(B,-B-1,1)$. For $B=2k+1$ use
+$X=(b,c,a),Y=(c,a,b),Z=(a,c,b)$, with differences
+$(-B,B+1,-1)$. In each case the weighted sum is zero,
+$X\ne Z$, and each word permutes the same three digits.
+Reflection negates the second differences. Identically filling the
+remaining positions preserves the progression.
+\end{proof}
+
+\begin{lemma}[Support bound]
+A subset $S\subseteq[0,B)$ avoiding both three-digit templates has
+$|S|\le 4B/5$ for every $B\ge3$, and
+$|S|\le 2B/3+O(1)$ uniformly as $B\to\infty$.
+\end{lemma}
+\begin{proof}
+For $B=3$ the only triple is forbidden. For larger $B$, pair
+columns $j$ and $j+k$, $0\le j<k$, writing their indicators as
+$L_j,H_j$. For $0\le j<k-1$, the forbidden triples are
+$(j,j+1,j+k+1)$ and $(j,j+k,j+k+1)$; the latter is a reflected
+template. Thus $L_jH_{j+1}=1$ forces $H_j=L_{j+1}=0$.
+In particular, a full column forces $H_{j+1}=0$ and
+$L_{j-1}=0$ when those neighbours exist. Full columns cannot be
+adjacent; a gap of two between consecutive full columns has an empty
+intermediate column. Let $F,E$ count full and empty columns.
+If $F\ge1$, let $t$ count gaps of two and $u$ gaps of at least three.
+Then $E\ge t$, $F=1+t+u$ and $2t+3u\le k-1$, hence
+$F-E\le1+u\le(k+2)/3$. If $F=0$ this bound is immediate.
+The paired columns contain $k+F-E$ digits. There is at most one
+unpaired digit (odd $B$), so
+$|S|\le k+\lfloor(k+2)/3\rfloor+(B\bmod2)$.
+This is at most $4B/5$ for $k\ge2$ (directly for $k=2,3$), and
+$2B/3+O(1)$.
+\end{proof}
+
+\begin{theorem}[Single complete composition]
+Let $N=B^n$ with $B\ge2,n\ge1$. Along any sequence of AP-free
+complete histogram fibres $H$ with $N\to\infty$, the loss
+$\loss=\log(N/|H|)$ is
+$\Omega(\log N/\log\log N)$. This order is attained by an explicit
+family, including after all-$N$ interval transfer.
+\end{theorem}
+\begin{proof}
+For $B\ge3$ and $n\ge3$ the support bound gives
+$|H|\le(4B/5)^n$. For $B=2$, the words for $3,6,9$ in four binary
+digits all have weight two, so a safe histogram has fewer than two
+copies of some digit; for $n\ge4$ its size is at most $n$.
+Hence in either case $\loss\ge c n$ for an absolute $c>0$ (for
+$n<4$ use $|H|\le n!$ directly, or enumerate the bounded exceptions).
+Also $|H|\le n!\le n^n$. Write $X=n\log B$. If $B\ge n^2$ and
+$n\ge2$, $\loss\ge X/2$; if $n=1$ it equals $X$.
+Otherwise $\log B<2\log n=O(\log X)$, giving
+$n\gg X/\log X$ and the desired loss.
+
+For the matching order let $B=2m,n=m$ and use each digit
+$0,\dots,m-1$ once. The $m!$ permutations form one complete fibre.
+In an integer progression among these words, the LSD second difference
+is a multiple of $B$ but has absolute value $<B$, hence zero.
+Induction gives a coordinatewise progression. Equal sums of squared
+digits force equality of the endpoints. For $P_m=(2m)^m$,
+$\log(P_m/m!)=\Theta(m)$ and $\log P_m=\Theta(m\log m)$,
+using $m!\ge(m/e)^m$ from the integral of $\log x$.
+For $P_m\le N<P_{m+1}$ embed the same set in $[0,N)$.
+The extra log loss is at most
+$\log(P_{m+1}/P_m)=\log(2(m+1))+m\log(1+1/m)=O(\log m)$.
+The standard zero-padding comparison also transfers this interval
+benchmark to a $D$-safe periodic word with a constant-factor density
+loss at $N=2D+1$. Explicitly, repeat the word with $D$ zeros appended:
+a step at most $D$ cannot cross the empty gap. This benchmark is worse
+than Behrend, not an improvement.
+\end{proof}
+
+\begin{lemma}[Phase-shifted trades]
+Split positions into classes modulo $p$. If $n\ge tp+\gcd(t,p)-1$,
+a length-$t$ proper progression whose three words are permutations of
+one template can be replicated into a proper base-$B$ progression with
+identical phase histograms. Every phase consumes one copy of the
+template multiset in each word.
+\end{lemma}
+\begin{proof}
+Let $g=\gcd(t,p)$ and use starts
+$s_{r,j}=r(tp/g+1)+tj$, $0\le r<g,0\le j<p/g$.
+Within a batch windows are disjoint and consecutive, with one gap
+between batches. The last endpoint is $tp+g-1$. Modulo $p$ starts
+are $r+tj$, which exhaust the residue classes exactly once. For
+every offset of the template the starts plus that offset likewise
+exhaust the phases. Each phase therefore receives exactly the
+template multiset in each word. Fill unused positions identically.
+Each block second difference vanishes as an integer, so the sum
+vanishes. Endpoint differences of the replicated blocks have the
+same nonzero sign, giving a proper progression.
+\end{proof}
+
+\begin{lemma}[Phase entropy budget]
+For a length-$m$ full histogram with $B$ available digits let
+$L_m=\log(B^m/|H|)$. If $m\ge B\ge2$ then
+\[
+L_m\ge \frac{\lfloor B/2\rfloor}{2}\log(1+m/B).
+\]
+If $1\le m<B$ then
+$L_m\ge m\log(B/m)+\lfloor m/2\rfloor\log2$.
+\end{lemma}
+\begin{proof}
+Maximum multinomial mass occurs at counts differing by at most one:
+moving a count from $a$ to $b$ when $a\ge b+2$ multiplies the
+multinomial by $a/(b+1)>1$. For $m\ge B$, partition the labels
+into $\lfloor B/2\rfloor$ pairs and possibly a singleton. Conditional
+on the pair totals, splits in each pair are independent fair binomials.
+Each total $t\ge2\lfloor m/B\rfloor\ge m/B$.
+The largest fair binomial mass is at most $(t+1)^{-1/2}$:
+for $t=2j$ the assertion follows by induction from the ratio
+$(2j-1)/(2j)$ and
+$(2j-1)(2j+1)\le (2j)^2$; for odd $t=2j+1$ use the
+ratio $(2j+1)/(2j+2)$ to the preceding even case.
+Multiplying these conditional bounds and noting that the pair totals
+have probability at most one proves the result for the maximum,
+and thus for every histogram. If $m<B$, use $|H|\le m!$ and the
+first $\lfloor m/2\rfloor$ factors of $m!$ at most $m/2$.
+\end{proof}
+
+\begin{theorem}[Nonlocal periodic grouped compositions]
+Let $1\le p\le n$ and specify one complete digit histogram in each
+class of positions modulo $p$. Let $A$ be the resulting full fibre.
+If it is AP-free in $[0,B^n)$, then uniformly along any sequence
+$B^n\to\infty$,
+\[
+\frac{\log(B^n/|A|)}{\sqrt{n\log B}}\longrightarrow\infty.
+\]
+\end{theorem}
+\begin{proof}
+Put $m=\lfloor n/p\rfloor\ge1$, so class lengths are $m$ or $m+1$,
+and write $S_r$ for each support. Suppose $B\ge3$ and $m\ge5$.
+Then the phase-trade lemma with $t=3$ applies.
+The common support $T=\bigcap_r S_r$ avoids the templates, so
+$\sum_r(B-|S_r|)\ge B-|T|\ge B/5$.
+Since $|A|\le\prod_r |S_r|^{m_r}$ and $-\log(1-x)\ge x$,
+the loss is at least $m/5$.
+For binary $B=2,m\ge5$, the lemma with $t=4$ implies at least one
+phase has a digit of count at most one (the binary $3,6,9$ trade
+uses each digit twice). Its histogram mass is at most
+$(m_r+1)2^{-m_r}$, so the loss is at least $c m$ for an absolute
+$c>0$. Thus $\loss\gg m$ whenever $m\ge5$.
+
+For $m\ge B$ the entropy lemma also gives
+$\loss\gg p B\log(1+m/B)$. Consequently if $m\ge\max(B,5)$,
+\[
+\frac{\loss^2}{n\log B}\gg
+\frac{B\log(1+m/B)}{\log B},
+\]
+since $n\le p(m+1)\le2pm$.
+This diverges when $B\to\infty$, or when $B$ is bounded and
+$m\to\infty$. If both $B,m$ are bounded, the maximum histogram
+mass is strictly below one uniformly, giving $\loss\gg p\gg n$.
+
+Finally if $m<B$ (or $m<5$), each class has positive loss at least
+a constant times its size, uniformly: apply the entropy lemma
+when the class length is below $B$, and for bounded class length
+with $B$ bounded use the finite set of nontrivial probabilities;
+the boundary $m<B,m+1=B$ is covered by the first entropy bound.
+Thus $\loss\gg n$. If $\log B\le2\log(n+1)$ and $n\to\infty$,
+the target ratio diverges. Otherwise simply $|A|\le n^n$,
+giving $\loss\ge n(\log B-\log n)\ge\frac12 n\log B$.
+These cases cover all sequences, including bounded $n$.
+\end{proof}
+
+\paragraph{Scope.}
+The two results concern a single complete composition or a single
+complete periodic tuple of compositions in ordinary integer base.
+They do not constrain an arbitrary union or proper subset of
+histogram fibres, arbitrary nonperiodic masks, or general
+$D$-safe words. In particular they imply no lower bound on the
+unrestricted Behrend constant. The Lean file proves the local
+integer arithmetic identities and scalar support inequalities;
+the combinatorial and asymptotic arguments above are ordinary
+mathematical proofs, not claimed Lean-formalized.
+\end{document}

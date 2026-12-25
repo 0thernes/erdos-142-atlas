@@ -1,0 +1,87 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title[Affine strip obstructions]{Affine-strip and finite two-band obstructions for torus heights}
+\date{25 December 2026 UTC}
+\begin{document}
+\sloppy
+\begin{abstract}
+A rational-circle slice bound implies an exact quarter-density
+ceiling for any one affine strip supporting a piecewise strongly
+convex torus height. A finite two-band search is completely
+rejected by explicit rational circle-length witnesses.
+This is not a bound for arbitrary nonlinear fibers or 4c.
+\end{abstract}
+\maketitle
+Recall the exact affine-circle theorem of the preceding
+Torus Box Height packet: a bounded nonnegative AP-difference
+height, with branchwise positive curvature along every rational
+circle it intersects, restricts occupied circle parameter measure
+to at most one half. This follows by uniform one-dimensional
+small-step sublevel bounds and the supremum argument.
+The theorem applies in particular to finite piecewise positive
+definite quadratic torus heights, including on slanted polytopes.
+
+\begin{theorem}
+Let $K\subset\mathbb T^2$ be an affine strip
+$w\in I$, $v-\alpha w-\beta\pmod1\in J$,
+where $I$ is a real interval of length $W\le1$ in a fundamental
+chart, and $J$ is a circular arc of length $L$.
+If $K$ has a height satisfying the affine-circle theorem,
+then $|K|=WL\le1/4$.
+\end{theorem}
+\begin{proof}
+Vertical circle sections imply $L\le1/2$.
+When $W\le1/2$ the result follows. Otherwise if $L>1/4$,
+choose integer $m$ nearest $\alpha$, so $|m-\alpha|\le1/2$.
+A circle $v=mw+\gamma$ with $\gamma$ chosen to align the
+arc centres at the midpoint of $I$ has a contiguous parameter
+interval inside the strip of length at least
+$\min(W,L/|m-\alpha|)$ (when slopes equal, use $W$).
+Both arguments exceed one half, contradicting the slice bound.
+Thus $L\le1/4$ when $W>1/2$, completing the proof.
+The use of open arcs changes no positive interval length.
+\end{proof}
+
+\section{Exact finite two-band class}
+We also tested a precisely enumerated finite class of
+unions of two disjoint root bands with independently affine
+tail slopes. The first and second root intervals have
+lengths $(W_1,W_2)$, the first starts at zero,
+the second starts at $W_1+$gap, and both share tail
+arc length $L$.
+The triples $(W_1,W_2,L)$ are
+$(7/20,7/20,1/2)$, $(3/8,3/8,9/20)$,
+$(2/5,2/5,17/40)$. Gaps range over $1/20,1/10,1/5$,
+retaining only intervals contained in $[0,1]$.
+First slopes range over $0,1/4,1/2$;
+second slopes over $-2,-1,-1/2,0,1/2,1,2$.
+First tail intercept zero, second $k/8$ for $0\le k<8$.
+Their areas are respectively $0.35,0.3375,0.34$, all exceeding
+the square of the known volume rate near $0.5805$.
+
+Every one of the resulting 1512 distinct rational shapes has
+an explicit rational affine circle $v=mw+\gamma$, with
+integer $-4\le m\le4$, whose occupied parameter measure
+exceeds $1/2$. The witnesses are in the attached JSON.
+For each band, the intersection length is computed independently
+as follows: if $m=\alpha$, either the whole root interval is
+occupied (strict arc membership) or none is. Otherwise the
+parameter map $(m-\alpha)w+\gamma-\beta$ traverses a real
+interval monotonically. Intersect its range with all open
+intervals $(k,k+L)$, $k\in\mathbb Z$, and divide the total
+length by $|m-\alpha|$. Only finitely many integer translates
+intersect this bounded range. Sum the two band contributions;
+their root intervals are disjoint. The independent verifier
+reconstructs the exact shapes, all witness lengths and
+completeness of enumeration. The minimum certified rejecting
+circle length is $241/480>1/2$.
+
+Therefore no member of this explicitly bounded two-band class
+can carry the indicated height. This is a finite exact
+obstruction, not a claim that arbitrary two-band slopes,
+intercepts, widths or nonlinear strips are impossible.
+It does not exclude piecewise heights lacking the
+circle curvature condition, or other torus constructions.
+No global 4c bound or priority claim.
+\end{document}

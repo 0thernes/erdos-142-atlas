@@ -1,0 +1,153 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Signed carry energy certificates]{A signed cross-position carry-energy transfer and five exact dual obstructions}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+We formulate an additive, transition-dependent quadratic energy
+with cross-position interactions, allowing nonzero carries before
+the terminal score. A rational product-state potential certificate
+would transfer a dense state graph to a progression-free family.
+Five representative high-rate Markov graphs have exact finite
+dual obstructions for this particular certificate system.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+\section{Conditional transfer}
+Fix $q\ge2$ and a deterministic Markov graph on the digit
+categories $0,\ldots,q-1$, with an extra initial state.
+Input radix $B=qL$ with $L\ge3$; a category $a$ means
+digits $aL,\ldots,(a+1)L-1$. The state after a digit is its
+category, and an allowed transition is an edge of the graph.
+All regular states are final.
+For three paths, exact carry feasibility is the previously proved
+interval relation $|q c'-(a+d-2b)|\le1$,
+$c,c'\in\{-1,0,1\}$.
+Trim the triple-state carry graph to vertices reachable from the
+initial triple and co-reachable to a terminal carry-zero triple.
+
+Use normalized digits $x_i\in[0,1)$ and $x_{-1}=0$.
+Assign rational coefficients $\alpha_e,\beta_e,\gamma_e$ to
+each allowed edge, and energy
+\[
+ G(x)=\sum_i\bigl(\alpha_{e_i}x_i+\beta_{e_i}
+          +\gamma_{e_i}x_{i-1}x_i\bigr).
+\]
+This is nonseparable in consecutive coordinates but finite memory.
+Suppose there exist a rational potential $\Phi$ on the trimmed
+triple-state carry graph, rational $K$ and $\epsilon>0$, so that
+at every transition, on the entire limiting continuous polytopes
+for prior and current digit triples, the local second difference
+of $G$ obeys
+\[
+ \Delta G_i-Kc_{i+1}\ge
+ \Phi(\text{next})-\Phi(\text{previous})
+ +\epsilon\,\mathbf1_{c_{i+1}\ne0}.
+\]
+The initial potential is zero and all terminal carry-zero potentials
+are nonnegative. Limiting normalized digit triples obey
+$x+z-2y=c'$; the prior polygon uses its exiting carry.
+The first previous digits are zero. Each of the two polygons is
+convex, and the local expression is separately affine in the
+two polygon coordinates; its minimum over their Cartesian product
+occurs at a pair of vertices. Thus this condition is a finite
+rational linear system in the score coefficients, potentials,
+$K,\epsilon$. No quadratic minimization assumption is needed for
+this affine/bilinear system.
+
+Add the modular net-carry checksum of the preceding moment packet,
+with modulus $n+1$ and desired carry coefficient one. Three words
+in one checksum fibre have $\sum_i c_i=0$ exactly.
+For finite base the true normalized relation is
+$x+z-2y=c'-c/B$. Each actual point in an interval polygon
+can be moved to the limiting polygon with each normalized
+coordinate changed by at most $1/B$: adjust $x,z$ in their
+box until their sum belongs to the limiting feasible sum slab,
+then set $y$ by the limiting equality. The slab adjustment is
+at most $|c|/B$ because the actual equality differs by just that
+amount and the limiting polygon is nonempty. This also gives
+the claimed bound for $y$. The correction is unnecessary when
+the incoming carry is zero. Each local expression has bounded
+Lipschitz constant on the compact digit box for fixed coefficients.
+The previous polygon can need adjustment only if its incoming
+carry was nonzero. Thus the cumulative error is at most
+$C\#\{i:c_i\ne0\}/B$, for a coefficient-dependent constant $C$.
+The terminal potential and checksum telescoping then give
+$\Delta G\ge(\epsilon-C/B)\#\{i:c_i\ne0\}$.
+
+Add $\delta\sum x_i^2$ to $G$ with a fixed positive rational
+$\delta$ sufficiently small. For carry-free APs,
+$\Delta G\ge0$ and the ordinary squared-norm difference is
+strictly positive for proper APs. For carried APs, any digit step
+with both entering and exiting carry zero contributes
+nonnegatively to the squared norm, and at most twice the
+number of nonzero carries of the remaining steps can contribute
+negatively. Each such local squared difference is bounded below
+by $-2$, since normalized digits lie in $[0,1)$. So take
+$4\delta<\epsilon/2$ and $B>2C/\epsilon$. The combined energy
+difference is strictly positive for every proper AP within the
+checksum fibre, even with arbitrarily changing carry signs.
+
+Fixed rational coefficients can be cleared by a fixed positive
+integer denominator and then multiplied by $B^2$, giving
+integer-valued terminal score of range $O(nB^2)$.
+Pigeonholing checksum and terminal energy therefore yields a
+progression-free set with density at least the initial language
+density divided by $O(n^2B^2)$. If its adjacency count matrix had
+Perron growth $\lambda$ with $\lambda/q=2^{-a}>1/2$, then
+for growing bases $\log_2B\sim an/2$ and admissible lengths
+with adjacent log-scales ratio one, this would yield coefficient
+$2\sqrt{2a}<2\sqrt2$ for the usual integer extremum.
+This is a conditional transfer, not an established high-rate input.
+
+\section{Five exact dual obstructions}
+The attached independent rational verifier reconstructs the
+trimmed product graph and every possible vertex-pair inequality
+for the exact system above. It checks nonnegative multipliers
+on these constraints and zero terminal-boundary constraints,
+whose weighted sum is exactly $\epsilon\le0$ for each of
+the following five high-rate Markov adjacency matrices:
+\[
+\begin{gathered}
+\begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix},\quad
+\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix},\quad
+\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix},\\
+\begin{pmatrix}1&1&0&0\\1&1&1&0\\0&1&1&1\\0&0&1&1\end{pmatrix},
+\quad
+\begin{pmatrix}1&1&1&0\\0&1&1&1\\1&0&1&1\\1&1&0&1\end{pmatrix}.
+\end{gathered}
+\]
+The rational certificates use respectively 39, 38, 44, 71
+and 70 inequality rows. Their sums are exact, not an LP
+tolerance: the independent checker uses only fractions and
+integer graph operations to regenerate all admissible rows,
+check membership of each certificate row, and sum multipliers.
+The proof is independent of the floating search that originally
+suggested the dual multipliers. These five specific graphs
+therefore cannot have positive $\epsilon$ in the stated
+transition-dependent affine/bilinear plus small common quadratic
+certificate architecture, with the net-carry checksum.
+
+This is not a dual for all Markov graphs, and does not exclude
+other energy functions, nonuniform partitions, arbitrary
+higher-memory states, nonlinear torus-height certificates,
+or actual score-fibre constructions lacking a global positive
+margin. Exploratory LP searches found no positive witness but
+are not proof of broader impossibility.
+
+\paragraph{Relation to Gu--Lewis.}
+The pinned Gu proof \cite[Lemma 3 and Section 7]{Gu} uses a first-exception one-sided carry and weighted torus height,
+then fixes dimension before taking products and transferring to
+integers. The present finite-base additive energy requires a
+global strictly positive carried-AP margin after net syndrome.
+It is therefore different and intentionally does not assert
+an obstruction to Gu's height or to torus nonnegative heights
+with isolated nonzero-step degeneracies.
+No priority claim, no unrestricted 4c result.
+\begin{thebibliography}{9}
+\bibitem{Gu} A. Gu, \emph{Three-term progression-free sets keeping the state of the previous row}, 14 December 2026.
+\href{https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md}{Pinned primary proof}.
+\end{thebibliography}
+\end{document}

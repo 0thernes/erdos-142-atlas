@@ -1,0 +1,204 @@
+[
+  {
+    "packet": "Dot-4c-DFlow-Carry-Energy-2026-12-25",
+    "command": "python -X utf8 -B dual-check.py",
+    "exit": 0,
+    "stdoutSha256": "9a0d6a8072211cc9f100bd89f7008bb8c3e0e83371ef5355ef8580d26db0269b",
+    "jsonSemanticReplay": {}
+  },
+  {
+    "packet": "Dot-4c-Factorized-Matrix-Carry-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "d6bec3c9de86110bed8b35f8cf761c96d06dd7332d96848b1118d32dd6ba633a",
+    "jsonSemanticReplay": {
+      "verified.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-Factorized-Matrix-Carry-2026-12-25",
+    "command": "python -X utf8 -B ehps-cover.py",
+    "exit": 0,
+    "stdoutSha256": "975368603d7a71bc14d6d616a1b8a58888b0beaafe2a61e517dc26475f4a6cd0",
+    "jsonSemanticReplay": {
+      "ehps-cover.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-Factorized-Matrix-Carry-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o Gaussian.olean Gaussian.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'Gaussian.factor' depends on axioms: [propext, Quot.sound]",
+      "'Gaussian.factor_other' depends on axioms: [propext, Quot.sound]",
+      "'Gaussian.mixed_relation' depends on axioms: [propext, Quot.sound]",
+      "'Gaussian.eisenstein_det_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Gaussian.stripe_trap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Gaussian.stripe_budget' depends on axioms: [propext, Quot.sound]"
+    ],
+    "scope": "arithmetic helper lemmas only"
+  },
+  {
+    "packet": "Dot-4c-Factorized-Matrix-Carry-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh Gaussian",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "arithmetic helper lemmas only"
+  },
+  {
+    "packet": "Dot-4c-DFlow-Torus-Box-Height-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "1726fff8e68c57c27d304f02ba06daa7eb85bd85eaa02d75384bebea0bec3aa5",
+    "jsonSemanticReplay": {
+      "verified.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-DFlow-Torus-Box-Height-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o TorusBox.olean TorusBox.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'TorusBox.third_grid_trim' depends on axioms: [propext, Quot.sound]",
+      "'TorusBox.absolute_half_budget' depends on axioms: [propext, Quot.sound]",
+      "'TorusBox.transfer_deletion' depends on axioms: [propext, Quot.sound]"
+    ],
+    "scope": "arithmetic helper lemmas only"
+  },
+  {
+    "packet": "Dot-4c-DFlow-Torus-Box-Height-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh TorusBox",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "arithmetic helper lemmas only"
+  },
+  {
+    "packet": "Dot-4c-Gu-Half-Shift-Amplification-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "cca14e06e4f1af9cb3c3f8013465dec3e77a2acf08c514743f1b6a4bd09bb2dd",
+    "jsonSemanticReplay": {
+      "verified.json": true
+    }
+  },
+  {
+    "packet": "Dot-C07-ActualMarkedChamber-2026-12-25",
+    "sourcePinVerified": true,
+    "profilePinVerified": true,
+    "sourceReconstruction": "original sealed source-based receipt; not re-executed by this packaging pass",
+    "noThirdPartySourceIncluded": true
+  },
+  {
+    "packet": "Dot-C07-ActualMarkedChamber-2026-12-25",
+    "command": "python -X utf8 -B independent_check.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "independent-replay.json": true
+    },
+    "leanSourceByteReplay": true,
+    "scope": "independent inverse-basis identity/sign checker; does not independently bind the full source geometry or formalize the Bernstein basis theorem"
+  },
+  {
+    "packet": "Dot-C07-ActualMarkedChamber-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o BernsteinCheck.olean BernsteinCheck.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'C07Bernstein.numerator_power_0' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_0' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_1' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_1' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_2' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_2' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_3' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_3' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_4' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_4' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_5' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_5' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_6' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_6' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_7' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_7' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_8' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_8' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_9' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_9' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_10' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_10' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_11' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_11' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_12' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_12' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_13' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_13' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_14' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_14' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_15' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_15' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_16' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_16' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_17' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_17' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_18' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_18' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_19' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_19' does not depend on any axioms",
+      "'C07Bernstein.numerator_power_20' does not depend on any axioms",
+      "'C07Bernstein.numerator_sign_20' does not depend on any axioms",
+      "'C07Bernstein.numerator_scale' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_0' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_0' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_1' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_1' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_2' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_2' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_3' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_3' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_4' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_4' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_5' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_5' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_6' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_6' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_7' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_7' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_8' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_8' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_9' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_9' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_10' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_10' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_11' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_11' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_12' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_12' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_13' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_13' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_14' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_14' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_15' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_15' does not depend on any axioms",
+      "'C07Bernstein.denominator_power_16' does not depend on any axioms",
+      "'C07Bernstein.denominator_sign_16' does not depend on any axioms",
+      "'C07Bernstein.denominator_scale' does not depend on any axioms"
+    ],
+    "scope": "78 arithmetic declarations; not end-to-end C07"
+  },
+  {
+    "packet": "Dot-C07-ActualMarkedChamber-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh BernsteinCheck",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "78 arithmetic declarations; not end-to-end C07"
+  },
+  {
+    "packet": "Dot-C07-ActualMarkedChamber-2026-12-25",
+    "command": "python -X utf8 -B verify-crossings.py",
+    "exit": 0,
+    "result": {
+      "linear_roots": 9,
+      "quadratic_isolators": 1
+    },
+    "scope": "exact consistency with source-recorded failed polynomial guards, not full source coverage"
+  }
+]

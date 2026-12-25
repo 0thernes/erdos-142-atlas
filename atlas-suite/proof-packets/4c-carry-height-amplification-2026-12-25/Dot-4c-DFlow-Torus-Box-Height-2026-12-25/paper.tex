@@ -1,0 +1,162 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Torus height and affine circle barriers]{A fixed-dimensional torus-height transfer and exact affine-circle obstructions}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+A nonnegative quadratic torus height need not be strictly positive
+at every nonzero step: branchwise curvature still controls
+small-defect volume. We give exact transfer and circle obstructions
+for this architecture, including a sharp obstruction to equal
+third-grid boxes. Exploratory box searches did not yield an
+improvement.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+
+\section{Nonnegative heights suffice: fixed dimension transfer}
+Let $K\subset\mathbb T^d$ have normalized Haar measure $\mu>0$
+and a bounded measurable function $F:K\to[0,H]$.
+For $Y,Y\pm h\in K$ suppose
+$D_Y(h)=F(Y-h)+F(Y+h)-2F(Y)\ge0$ and
+\[
+ |\{h:Y\pm h\in K,\ D_Y(h)\le v\}|
+ \le C v^{d/2}\quad(v>0,Y\in K).
+\]
+Recall the exact transfer in Gu's pinned proof
+\cite[Lemma 3 and Section 7]{Gu}. For completeness fix $d,K,F,C,H$
+before sending $N$ to infinity.
+For $j$ independent product copies choose uniform
+$\theta,\xi\in\mathbb T^{dj}$ and map integer $n$ to
+$n\theta+\xi$. Its expected kept count in $K^j$ is $N\mu^j$.
+For any nontrivial integer AP the midpoint image and step image
+are independent uniform: midpoint conditional on $\theta$ is
+uniform by $\xi$, and multiplication by a nonzero integer
+preserves Haar.
+Partition kept points by their sum height in bins of width
+$\eta=\tfrac12(2C)^{-2/d}N^{-2/(dj)}$.
+A kept AP in one bin has total difference at most $2\eta$;
+nonnegativity bounds each copy's difference by that.
+Conditioning on the midpoint, its probability is at most
+$\mu^j(C(2\eta)^{d/2})^j=\mu^j 2^{-j}/N$.
+There are at most $N^2$ integer APs, so deleting one point
+per monochromatic AP loses in expectation at most $N\mu^j2^{-j}$.
+For some choice at least $N\mu^j/2$ remain, when $j\ge1$.
+At most $1+jH/\eta$ bins, hence
+$r_3(N)\ge N\mu^j/[2(1+jH/\eta)]$ for every $N$.
+Choosing $j$ nearest the positive minimizer of
+$j\log_2(1/\mu)+2\log_2N/(dj)$ gives
+\[
+ C_{4c}\le\sqrt{8\log_2(1/\mu)/d}.
+\]
+The constants $C,H$ may be arbitrarily large as functions of
+FIXED $d$; only $O_d(\log j)$ loss is incurred.
+No strict positivity at every nonzero $h$ is required:
+finite zero-defect steps are allowed if the sublevel estimate holds.
+
+\section{Piecewise quadratic certificate}
+Let $K$ be a finite union of (open/trimmed) convex polytopes
+in a fundamental cube, with separate quadratic heights having
+positive definite Hessians uniformly bounded below by $\delta I$.
+Shared boundaries can be discarded or assigned consistently; the
+nonnegative AP condition is required for the actual retained set.
+For fixed $Y$, endpoint branch pair and integer wrap tuple,
+the admissible $h$ form a convex set in a real chart, because
+each endpoint condition is affine in $h$ and each polytope is convex.
+On this set $D_Y(h)$ has Hessian at least $2\delta I$.
+If nonnegative on all such APs, any two $h_1,h_2$ in a sublevel
+of $v$ have midpoint in the same convex set, and strong
+convexity yields
+$0\le D_Y((h_1+h_2)/2)\le v-\delta\|h_1-h_2\|^2/4$.
+Thus sublevel diameter is $O(\sqrt{v/\delta})$, volume
+$O(v^{d/2})$. There are finitely many endpoint branches and
+integer shifts in a bounded chart, uniformly in $Y$.
+This proves the transfer hypothesis even when some nonzero
+steps have zero difference.
+
+For axis-aligned grid boxes of side $1/q$ (possibly trimmed),
+use local coordinates $u,w$ for the endpoints and $t$ for the
+midpoint in each digit coordinate. A torus AP has exact local
+constraint $u+w-2t=K_i$, where $K_i$ is an integer;
+for untrimmed open unit local intervals $K_i\in\{-1,0,1\}$.
+The feasible endpoint pairs form rational polygons.
+For diagonal per-box quadratic coefficients, the minimum
+of the total second difference separates by coordinates:
+minimize the quadratic in $(u,w)$ on each polygon by enumerating
+vertices, stationary edge points and interior stationary
+points. In a singular stationary face the minimum is also
+attained on a lower-dimensional boundary face. All candidate
+coordinates are rational when coefficients are rational.
+Cross-coordinate full Hessians couple these polygons and
+require exact product-face minimization, not just vertex sampling.
+This is a constructive finite verification interface.
+
+\section{Exact absolute and affine-circle bound}
+\begin{theorem}
+Any torus-height block satisfying the first section has $\mu\le1/2$.
+Furthermore for a piecewise quadratic height as above, its
+intersection with any nonconstant rational affine circle
+$Y_0+t v\pmod{\mathbb Z^d}$, $t\in\mathbb T$,
+$v\in\mathbb Z^d\setminus\{0\}$, has parameter measure at most $1/2$.
+\end{theorem}
+\begin{proof}
+For each $Y\in K$ the set of $h$ with both endpoints in $K$ is
+an intersection of two translates/reflections of $K$ and has
+measure at least $2\mu-1$. Let $M=\sup_K F$ and take $Y$ with
+$F(Y)$ arbitrarily close to $M$. Every such difference is at
+most $2(M-F(Y))$. If $\mu>1/2$, the uniform sublevel bound
+gives a contradiction as $F(Y)\to M$. Attainment of the
+supremum is not necessary.
+For the circle, the restricted function is bounded and has
+nonnegative differences since the integer circle map preserves
+midpoint relations. On each of finitely many one-dimensional
+branch intervals its Hessian is at least $\delta\|v\|^2>0$,
+and fixed endpoint branches/wrap chart give convex parameter-step
+intervals. The same strong convexity argument supplies a
+uniform $O(v_0^{1/2})$ sublevel bound for threshold $v_0$.
+Apply the absolute bound in dimension one to the set of
+occupied circle parameters. No injectivity of the circle
+parametrization is needed.
+\end{proof}
+
+\paragraph{Exact grid consequence.}
+For a union of trimmed equal $q$-grid boxes, take
+$v\in\{-1,0,1\}^d\setminus\{0\}$, start at the centre of one
+box and follow the circle. Each visited box whose category lies
+on that modular line is traversed for a parameter interval
+of length $(1-2\eta)/q$, where $0\le\eta<1/2$ is the local
+coordinate trim. Thus at most $q/[2(1-2\eta)]$ selected boxes
+can lie on any such line. For $q=3$, any two distinct category
+words are connected by one such circle: choose coordinatewise
+difference representatives in $\{-1,0,1\}$. If both boxes are
+selected and $\eta<1/8$, their two disjoint visits alone have
+measure $2(1-2\eta)/3>1/2$, contradiction. Therefore for
+$q=3$ at most ONE such box can be selected in any $d$,
+regardless of piecewise positive-definite quadratic coefficients.
+This exact theorem explains the failed third-grid searches,
+not merely a solver diagnosis.
+
+The absolute $1/2$ bound is not a per-dimension bound
+$\mu^{1/d}\le1/2$. It permits the known higher-dimensional
+torus constructions. The circle result requires branchwise
+positive curvature along the restricted direction; it is
+not asserted for arbitrary measurable heights on slices.
+
+\section{Exploratory search status}
+Diagonal piecewise quadratic LPs and exact-min cutting-plane
+design were explored on $q=3,d=2$ exhaustive symmetry classes
+above target and $q=4,d=2$ sampled shapes, with several rational
+trims. Full-Hessian vertex LPs also explored sampled fourth-grid
+shapes. No positive candidate found. The exact third-grid
+theorem above is a proof; fourth-grid and higher-dimensional
+floating infeasibility reports are not universal certificates.
+A proof for arbitrary slanted or non-grid polytope geometry
+would require new work, not extrapolation.
+No improvement on 4c or priority claim.
+\begin{thebibliography}{9}
+\bibitem{Gu} A. Gu, \emph{Three-term progression-free sets keeping the state of the previous row},
+14 December 2026, \href{https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md}{pinned primary proof}.
+\end{thebibliography}
+\end{document}

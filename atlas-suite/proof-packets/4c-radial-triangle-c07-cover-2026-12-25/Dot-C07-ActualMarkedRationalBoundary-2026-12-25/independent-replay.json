@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "adjacent_shared_endpoint_exact": true,
+  "both_uniform_residuals_gt": "1/100000000",
+  "sides": [
+    {
+      "side": -1,
+      "unique_guards": 1480,
+      "weak_only_guard_polynomials": 1,
+      "coefficients": 4084,
+      "point_identities": 3
+    },
+    {
+      "side": 1,
+      "unique_guards": 1480,
+      "weak_only_guard_polynomials": 1,
+      "coefficients": 4084,
+      "point_identities": 3
+    }
+  ]
+}

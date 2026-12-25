@@ -1,0 +1,11 @@
+{
+  "even_exhaustive_supports": 34902,
+  "odd_exhaustive_supports": 3108,
+  "odd_random_supports": 132,
+  "odd_direct_integer_replays": 3180,
+  "odd_max_trade_length": 48369786,
+  "odd_max_closed_class": 33,
+  "odd_four_digit_templates": 2080,
+  "narrow_norm_controls": 2679,
+  "negative_control": 1
+}

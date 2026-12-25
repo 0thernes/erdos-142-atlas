@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "selected_triangles": 12,
+  "area": "3/8",
+  "line_rows_pass": 144,
+  "certificates": [
+    {
+      "name": "fixed-line-identityQ-cert.json",
+      "verified_source_inequalities": 12,
+      "affine_sum_zero": true,
+      "quadratic_matrix_sum": [
+        "-1/2",
+        "-1/2",
+        "-1/2"
+      ],
+      "identity_Q_contradiction": "1"
+    },
+    {
+      "name": "fixed-line-generalQ-cert.json",
+      "verified_source_inequalities": 15,
+      "affine_sum_zero": true,
+      "quadratic_matrix_sum": [
+        "-1",
+        "0",
+        "-1"
+      ],
+      "identity_Q_contradiction": "2"
+    }
+  ]
+}

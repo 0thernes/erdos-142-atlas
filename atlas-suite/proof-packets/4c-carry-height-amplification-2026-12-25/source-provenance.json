@@ -1,0 +1,210 @@
+[
+  {
+    "packet": "Dot-4c-DFlow-Carry-Energy-2026-12-25",
+    "originalManifestSha256": "b4cd00ee4f594175e4c95e27e375d97e65af61c105f4f9a8fd71cecbdb8a74d6",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "62c0319a7bad69793fcb5476d56b200a1d0da068bed5b20c791afaa6be27d524",
+        "publicSha256": "27e1098fae198fa4b437bc7adaf206184f1126756a30f2a21386a9cb46f7ff01",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "1a87cdcb9972716aee7bbef9470769fd8084dc6e992c4dde4a23829a3b8531e9",
+        "publicSha256": "ae22ef37265c9c0defd15dbc4d82acaceee6e5f9c9cc3debdee55582718832a4",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "dual.json",
+        "originalSha256": "241b2ac332625cfe353bc0c1c62c7914a20f67c2f02bf1a36821811954b5c916",
+        "publicSha256": "dd0bb997462d3e0ec11233f9149c13f0073123535bac8f2ace50d0722ce1309b"
+      },
+      {
+        "file": "dual-check.py",
+        "originalSha256": "1b096709d034d131f0733fead061099cf3258b32ef4b624aa7c4eb4e36329a74",
+        "publicSha256": "ce855860910983ae6235fe9afec5a32439a69f4a4f1ba55abb20990ca02ee631"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-Factorized-Matrix-Carry-2026-12-25",
+    "originalManifestSha256": "9038a4f7cbc6646df1a3155c45e0c977379152ca909e8c9db1fc81cdbcab0b52",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "0e18767572b316710dd8324e99503a0000471a9d1a91e54cef674548a8de59d8",
+        "publicSha256": "021288115b372f156c4920dbc0700d529f5965d357acc06251f61ac75138a0ee",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "843736bd40b4fc672859796780a0ab5893a18a2219ab0686056a4a0e2d2eea2c",
+        "publicSha256": "516349b5ed7068b71e88e6aa96691b4b5696276c54a7dbfb3a8d743268c75d20",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "fa233957089f052e8dfe05f6a8d7903f9cb8fc7edbfd61a9ec183eca5e9f3343",
+        "publicSha256": "4b28defa4f84652c678a9e112dc989765aeac861dbddfe1f9ed70e25bc7ef705"
+      },
+      {
+        "file": "verified.json",
+        "originalSha256": "04f12d6204456cb0fe11e22ae93b0331bed7b74826e7346ce22ea2866dc189df",
+        "publicSha256": "3c1e4c22aa8921f2f801ac26fda14b979b59e2ec0c7a6719ffc2a05846855df0"
+      },
+      {
+        "file": "ehps-cover.py",
+        "originalSha256": "27954c41fb0c51fbb521432037a5c8b71fdb15b3e1e685e54f70cb86f16a39a9",
+        "publicSha256": "30d58d88d74f9c717e8db2c155dc2ae9a495bdda172e62bc1c29f1437e0d2115"
+      },
+      {
+        "file": "ehps-cover.json",
+        "originalSha256": "1c8294768ec2bb4ef37e75cd680165710f712644cdae8c530430096b288fbddf",
+        "publicSha256": "29e117cd2fdc01dc0e1a64b3f19af56f82e6a97a88ec59906ff113d121089c12"
+      },
+      {
+        "file": "Gaussian.lean",
+        "originalSha256": "b6feea420420de44426741769e2b3859aa5b6dac301bf95ee9812a1c4c8a71d8",
+        "publicSha256": "cb4eacab62879439bef0784c5b8da4501765a6b5cadb4d0f4f045b8db8e5bf07"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-DFlow-Torus-Box-Height-2026-12-25",
+    "originalManifestSha256": "1c8188774e8565597d436d9bbd7645ed215a10527613d404c5b78b1b53325ea9",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "9a70b1fc3e9ce1612a4242139e406b5111c7f0d618e709cb7229e18382024825",
+        "publicSha256": "5430ae509fdbec1f11d35ddd68b7ec8951445cf71bf6eacda3658ae57970675c",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "f1b5e2af78677842ceeb2c7776ea250a2ae079c05050b42dedf39f80b3fef75e",
+        "publicSha256": "ac01926b2e4a082fe8422cd8047688196f3083322ba2159c8eac8faaf31f6977"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "e0f3ce6386e43956a9d4e60491e161b7dc828a9ad2d77b4bb8ce55a685a84e83",
+        "publicSha256": "62668847b975fca6df89f06466582a6b27c0e6390205800b1d8fd89e29a82c90"
+      },
+      {
+        "file": "verified.json",
+        "originalSha256": "18b3cab07cee3c3cae2363e6fcad1d6d7269a33b4b984034aee074ef49d3e65d",
+        "publicSha256": "62ce798abffe74ee347e00cbe04140cea8217b809b38c602b2a5aff18a642ad4"
+      },
+      {
+        "file": "TorusBox.lean",
+        "originalSha256": "12f51bf0b847c9ed7d2ee9360e73e1249aa2a76ce4bc4ee50010ce5a69fc8482",
+        "publicSha256": "b86df72b08d6ae2232e345ffd500976002cde181690f3efb000e01f060434dba",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-Gu-Half-Shift-Amplification-2026-12-25",
+    "originalManifestSha256": "39be7f907a8563c4244876ab161dd9a7b906236bdee8da4aff24c373e1e3a6fa",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "c751d040c21bcdc97840dfe35d5a151e09c1aa62a911eba2acf961ab40225785",
+        "publicSha256": "c8fdf3bd74abf6e007b18c51f7ae628cc885fd3d6e557f23c4c8ea56f68514fd"
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "f4b994cef158f97a5d23491aedf3ffc7157c4eb7753a2a840ec4d0cd56d4ff46",
+        "publicSha256": "ddaef23e38411544f2d2092678dba30f50e823a7e3422364e7d4ea209a0cb8ed"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "982e5028fe87b80a20296cd69dfc4b55c1ee0d4b87f81352d71e007dbd91cd2c",
+        "publicSha256": "2efed3d217d48333e89912b880ca32fe0a65e2003f825f86baa9a2dfa9474d11"
+      },
+      {
+        "file": "verified.json",
+        "originalSha256": "d28d782e23738fd93f111ec8fcaf53bd9eccb5189ceb82f2f8c0d770620028f1",
+        "publicSha256": "a94764532e40f1544e79139a7633daa90f1d9eeb0256348a26441dd801c52fb7"
+      },
+      {
+        "file": "witnesses.json",
+        "originalSha256": "3cf9e8b3c5868b6e8e16b1f8c31e1f05da67a8c13ff82cf9e07e921e31622bed",
+        "publicSha256": "16a89223e5442507889070c50e09401e1b849f9856f8bb0c8c7f856aba93b881"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-C07-ActualMarkedChamber-2026-12-25",
+    "originalManifestSha256": "c656eea2cf4dced1d9cc6274189130632cafbe8d3eb46d1d5107183182fc36fc",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "2ea2c63d1f300b84661ec6411964d254065d6ba1b4fd551b2fd0033c4b5ffdd6",
+        "publicSha256": "57708920aad4fd7a748c6c8c2eccbf6e3fdeecf49ce3470b252db95c2b4c4f2c",
+        "transformation": "UTF-8/LF and trailing whitespace normalization; portable reproduction path and exact public profile pin",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "verify_chamber.py",
+        "originalSha256": "78a77e56e5bf4611faa06a941142da70687ae9266937a38ac5954f21e636817e",
+        "publicSha256": "2b8b33462be5258e1916f11b95812b6f47e50c0b8f6141ccbc87d2543f34fede",
+        "transformation": "UTF-8/LF and trailing whitespace normalization; supplied profile path argument; omit source trace code excerpts"
+      },
+      {
+        "file": "independent_check.py",
+        "originalSha256": "d81daed85bfada946fad5c44d9f6b9b598e662a8d80adb93486931141a3592f7",
+        "publicSha256": "d81daed85bfada946fad5c44d9f6b9b598e662a8d80adb93486931141a3592f7",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "independent-replay.json",
+        "originalSha256": "927073da96995b50710468946e9c5ff2379647b61370aa2d8b2e52111625e926",
+        "publicSha256": "927073da96995b50710468946e9c5ff2379647b61370aa2d8b2e52111625e926",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "BernsteinCheck.lean",
+        "originalSha256": "efa098d7992c1dd54373e3e250451b4203659b7119f4870a384d8a5a10c19660",
+        "publicSha256": "efa098d7992c1dd54373e3e250451b4203659b7119f4870a384d8a5a10c19660",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "certificate.json",
+        "originalSha256": "4d9dc6bcffe1e78428b19290e90ecde883d5bcbefe1601dde0712d52672688f4",
+        "publicSha256": "271be996f252d8c7bad96bad1daa2c52dd315bdd61a1d4779db5f49f2ed9c59a",
+        "transformation": "UTF-8/LF and trailing whitespace normalization; omit source trace code excerpts (retain line/function)"
+      },
+      {
+        "file": "crossing-roots.json",
+        "originalSha256": "c2bbb97ad4166e72bb76da0f3ef96d38587533e1f20c4b5449c0c9b9beb27758",
+        "publicSha256": "c2bbb97ad4166e72bb76da0f3ef96d38587533e1f20c4b5449c0c9b9beb27758",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "guard-certificates.json",
+        "originalSha256": "dc21010738aff5836a8812ed7edbb65c4aa1180df490b416415aee575c434a18",
+        "publicSha256": "dc21010738aff5836a8812ed7edbb65c4aa1180df490b416415aee575c434a18",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "lean-receipt.json",
+        "originalSha256": "43fd792570f269002bc11ca753b1459e91188360002bece05578b9fb6aa911a3",
+        "publicSha256": "43fd792570f269002bc11ca753b1459e91188360002bece05578b9fb6aa911a3",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      }
+    ],
+    "additionalPackagingChecker": {
+      "file": "verify-crossings.py",
+      "publicSha256": "65fdc951ddbc510bb3747730eeead28fb9b049293dedc5de672a1a9aca33d4e7",
+      "source": "new exact arithmetic check of ten sealed crossing records"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "area": "127/448",
+  "root": "0.53243041128127050021542068580837495501465825870537",
+  "C4c_upper_expression": "2 sqrt(log2(448/127))",
+  "C4c_upper_decimal": "2.6971616453490052209173501455996241886778459810580",
+  "checks": {
+    "ordinary_same_branch": 60936,
+    "mixed_ordinary": 44512,
+    "positive_carry": 12784,
+    "negative_carry_arc_exclusion": 1389
+  },
+  "minimum_sample_exception": "145349/42467328",
+  "scope": "analytic all-N theorem; no current record claim"
+}

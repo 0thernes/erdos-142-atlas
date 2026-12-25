@@ -1,0 +1,253 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Partial-residue repair]{A partial-residue carry-cover bound and an order-sensitive tail-unwrapping construction}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two exact limits on local carry-repair architectures and a
+constructive score that permits genuine integer carry progressions
+before score selection. The score is order-sensitive and allows
+unions of distinct tail masks. The explicit rate is weaker than
+Behrend; none of the limits apply to unrestricted Roth sets.
+\end{abstract}
+
+\section{A partial-residue carry-cover bound}
+Use least significant first digits in mixed radices $B_i$, all
+multiples of four with $B_i\ge32$. The weights are
+$P_0=1,P_{i+1}=B_iP_i$. For each position use the two digit classes
+\[
+ C_i=\{d: d\equiv0\pmod2,\quad B_i<4d<3B_i\},
+ \qquad T_i=\{1,3,\ldots,B_i-1\}.
+\]
+Write their labels as $0,1$. We allow an arbitrary set $U$ of
+binary label words of length $n$, retaining \emph{all} choices of
+digits within the designated class at every position. We call a
+proper integer AP carried if at least one internal carry is nonzero.
+This is a partial residue support, not a union of full residue
+fibres (the even digits are truncated to a central interval).
+
+\begin{lemma}
+For labels $a,b,d$ of an endpoint, midpoint and endpoint, the
+local carry transition $c\to e$, $c,e\in\{-1,0,1\}$, is
+realizable exactly when
+\[
+ a\mathbin{\mathrm{xor}}d=\mathbf1_{c\ne0},
+ \qquad e=0\ \text{or}\ (a,b,d)\ne(0,0,0).
+\]
+\end{lemma}
+\begin{proof}
+The equation is $x+z-2y=B_i e-c$. Parity gives the first
+condition. If all three labels are central, $|x+z-2y|<B_i$ and
+the parity condition gives $c=0$, so $e=0$. Conversely the
+two digit sets are step-two intervals symmetric about $B_i/2$.
+Their radii satisfy $r_C\ge B_i/4-2$, $r_T=B_i/2-1$.
+The differences attain all integers of the proper parity in
+$[-R,R]$, $R=r_a+2r_b+r_d$: endpoint sums form a step-two
+interval and the midpoint changes this interval in steps of four
+with no gaps. Unless all labels are central, $R\ge
+3(B_i/4-2)+(B_i/2-1)\ge B_i+1$ for $B_i\ge32$.
+Thus all the indicated targets are attained. In the central case
+zero is attained by equal digits.
+\end{proof}
+
+\begin{theorem}[Arbitrary label families]
+If the full partial-residue lift of $U$ has no carried proper
+integer AP, its density in $[0,P_n)$ is at most $2^{1-n}$.
+The result requires no finite-state, stationarity or regularity
+restriction on $U$.
+\end{theorem}
+\begin{proof}
+If $U$ is empty there is nothing to show. Fix $Y\in U$.
+Choose independent fair bits $f_i$ for $0\le i<n-1$ with
+$Y_i=0$. In the random compatibility class, keep a word $X\in U$
+if $X_{i+1}=f_i$ whenever $X_i=Y_i=0$.
+Suppose distinct compatible $X,Z$ have the same first bit.
+Set $c_0=c_n=0$, and for $0<i<n$ set $c_i=1$ if
+$X_i\ne Z_i$ and zero otherwise. The parity condition holds.
+If $X_i=Y_i=Z_i=0$ then compatibility forces
+$X_{i+1}=Z_{i+1}$ (or the position is terminal), so $c_{i+1}=0$.
+The local lemma therefore provides actual digits independently at
+every position with the specified endpoint and midpoint labels
+and carries. Their weighted second difference telescopes:
+$\sum_iP_i(B_ic_{i+1}-c_i)=P_nc_n-c_0=0$.
+Distinct endpoint labels give distinct integer endpoints, and some
+internal carry is nonzero. This contradicts the hypothesis.
+Thus at most two words, one per possible first bit, occupy any
+random class. A word with $z$ zero labels is compatible with
+probability at least $2^{-z}$. Taking expectations gives
+$\sum_{X\in U}2^{-z(X)}\le2$. Since
+$|C_i|/B_i\le1/4$ and $|T_i|/B_i=1/2$, the actual density
+is at most $2^{-n}\sum_X2^{-z(X)}\le2^{1-n}$.
+\end{proof}
+
+\section{A deterministic local marker gate}
+The following obstruction is for a different restriction:
+a local marker demanded to have nonnegative second difference
+on \emph{all} entering and exiting carries, regardless of
+reachability in a particular language.
+
+\begin{lemma}[Adjacent sumset]
+For nonempty subsets $A,D$ of $\mathbb Z/B\mathbb Z$,
+\[
+ |A+D+\{0,1\}|\ge \min(B,|A|+|D|).
+\]
+\end{lemma}
+\begin{proof}
+For completeness, in a prime cyclic group the sumset inequality
+$|E+F|\ge\min(p,|E|+|F|-1)$ follows as follows.
+If $|E|+|F|>p$, every translate $t-F$ intersects $E$.
+Otherwise suppose $|E+F|\le e+f-2$ and enlarge the sumset to
+a set $G$ of that size. The polynomial
+$Q(X,Y)=\prod_{g\in G}(X+Y-g)$ vanishes on $E\times F$,
+but its coefficient of $X^{e-1}Y^{f-1}$ is
+$\binom{e+f-2}{e-1}\ne0$ in $\mathbb F_p$.
+That coefficient equals the sum of
+$Q(x,y)/(\prod_{u\in E\setminus\{x\}}(x-u)
+\prod_{v\in F\setminus\{y\}}(y-v))$
+over the grid: this follows by univariate Lagrange interpolation
+on each monomial of total degree at most $e+f-2$. The contradiction
+proves the inequality.
+
+Now thicken each residue $a\in A$ to the open arc
+$(a/B,(a+1)/B)$ in the circle, and likewise $D$.
+The sum of these finite arc unions has measure
+$|A+D+\{0,1\}|/B$ (missing endpoints have measure zero).
+Intersect with grids of mesh $1/p$ along arbitrarily large primes.
+The proportions of grid points in the two unions and their sum
+converge to their measures, and the prime-grid sumset lies in
+the latter sum. Apply the prime inequality and pass to the limit.
+\end{proof}
+
+\begin{theorem}[All-entering-carry marker limit]
+Let $S\subseteq\{0,\dots,B-1\}$ and a nonconstant marker
+$m:S\to\mathbb R$ satisfy
+$m(x)+m(z)-2m(y)\ge0$ for every local transition
+$x+z-2y+c=Be$ with $c,e\in\{-1,0,1\}$.
+Then $|S|\le B/2$.
+\end{theorem}
+\begin{proof}
+Let $T$ be the nonempty set of markers attaining the maximum,
+and $C=S\setminus T$ (also nonempty).
+If $x\in C,z\in S,y\in T$ and
+$x+z-2y\equiv -c\pmod B$ for $c\in\{-1,0,1\}$,
+then $e=(x+z-2y+c)/B\in\{-1,0,1\}$, since its numerator
+is strictly between $-2B$ and $2B$. But the marker second
+difference is strictly negative, a contradiction. Hence
+$C+S$ avoids $2T+\{-1,0,1\}$ modulo $B$.
+Consequently $C+S+\{0,1\}$ and $2T+\{0,1\}$ are disjoint.
+The latter set has size at least $|T|$: doubling is injective
+for odd $B$; for even $B$ its image has at least $|T|/2$ elements
+of even residue and their translates by one are disjoint.
+By the adjacent sumset lemma and nonempty $T$,
+$|C|+|S|+|T|\le B$, giving $2|S|\le B$.
+\end{proof}
+The theorem does not apply if the local inequalities are required
+only for a proper reachable carry subset, or if state potentials
+rather than a digit-only marker enter the inequality.
+
+\section{An explicit union of isolated tail masks}
+Here is an actual order-sensitive repair construction, allowing
+both tail branches while admitting carries before score selection.
+Let $B$ be a multiple of 100, $B\ge100$, and use digit sets
+\[
+ C=[.30B,.70B]\cap\mathbb Z,\quad
+ T_0=[.24B,.26B]\cap\mathbb Z,\quad
+ T_1=T_0+B/2,\quad T=T_0\cup T_1.
+\]
+The decimals are exact rational endpoints.
+Take all words whose tail positions are isolated (no adjacent
+tails) and whose last digit is central. For each word let
+$m_i=\mathbf1_{d_i\in T}$, $s_i=\mathbf1_{d_i\in T_1}$,
+and put $s_{-1}=0$. Define an integer transformed coordinate
+\[
+ u_i=2d_i-Bs_i+s_{i-1}.
+\]
+Use the score pair $(\sum_i m_i,\sum_i u_i^2)$, selecting a
+single joint fibre.
+
+\begin{theorem}[Carry-unwrapping]
+Every joint score fibre is AP-free as a set of ordinary
+base-$B$ integers.
+\end{theorem}
+\begin{proof}
+First, any local transition with a central participant has
+$|x+z-2y|\le .98B$, so cannot have nonzero outgoing carry
+even allowing entering carry $\pm1$. If the midpoint is low
+tail and either endpoint central, then
+$x+z-2y\ge(.30+.24-2\cdot.26)B=.02B>1$,
+so outgoing carry zero is also impossible. Reflect for high tail.
+Thus a tail midpoint forces both endpoints tail, which makes
+the marker second difference nonnegative coordinate by coordinate.
+Equality of total tail counts implies equality of all three marker
+masks. In particular all tails are isolated in all three words,
+the last position is central, and each tail has incoming carry zero.
+
+At a common tail position express each digit as $d=t+(B/2)s$,
+$t\in T_0,s\in\{0,1\}$. The second difference of $t$ has
+absolute value at most $.04B<B/2$. Since
+$\Delta t+(B/2)\Delta s=Be$ for outgoing carry $e$, integrality
+gives $\Delta s=2e$ and $\Delta t=0$. Here $\Delta$ denotes
+endpoint sum minus twice midpoint. The following central position
+has $\Delta d=-e$ and zero outgoing carry.
+Therefore at the tail the transformed difference is
+$\Delta(2d-Bs)=0$, and at its next central digit it is
+$\Delta(2d+s_{i-1})=-2e+2e=0$.
+Other central positions also have transformed difference zero.
+All transformed coordinates form ordinary coordinatewise APs.
+Equal squared norms now force identical transformed endpoints by
+$2\Delta(u_i^2)=(u_i(X)-u_i(Z))^2$ and summation.
+On a fixed isolated mask the transform is injective: each
+following central coordinate has parity $s_{i-1}$, recovering
+the tail side, and then every digit is recoverable. So the
+original endpoints coincide.
+\end{proof}
+
+The parent really admits carried APs. In base 100 the LSD-first
+words $(74,48),(25,50),(76,51)$ encode $4874,5025,5176$.
+Their common mask is tail then central; their carry is $+1$ and
+the next coordinate returns it to zero. The transformed words
+are coordinatewise APs with unequal squared norms, so the score
+separates them.
+
+\paragraph{Exact rate and all-$N$ transfer.}
+Let $c_B=|C|=.40B+1$, $t_B=|T|=.04B+2$.
+The number $F_n$ of parent words equals
+$F_0=1,F_1=c_B,F_n=c_BF_{n-1}+c_Bt_B F_{n-2}$, by
+appending either one central digit or an isolated tail followed
+by a central digit. Its positive growth root is
+$L_B=(c_B+\sqrt{c_B^2+4c_Bt_B})/2$, and
+$F_n\ge(c_B/L_B)L_B^n$ by induction.
+The score pair has at most
+$(n+1)(4n(B+1)^2+1)$ values, bounding $|u_i|\le2(B+1)$.
+A largest joint fibre has at least $F_n$ divided by this number.
+Writing
+$\lambda=\lim L_B/B=(.4+\sqrt{.224})/2$ and
+$a=\log_2(1/\lambda)$, its log-density loss is
+$n(a+o(1))+2\log_2 B+O(\log n)$.
+For every large $N$ take the nearest integer
+$n\sim\sqrt{2\log_2 N/a}$ and the largest multiple of 100
+not exceeding $N^{1/n}$. Then $B^n\le N$ and
+$\log(N/B^n)=o(1)$; $B$ grows exponentially in $\sqrt{\log N}$.
+This gives the all-$N$ benchmark loss
+$(\sqrt{8a}+o(1))\sqrt{\log_2 N}$ in base-two logs.
+Since $\lambda<1/2$ this is strictly weaker than the ordinary
+Behrend coefficient $\sqrt8$, let alone the incumbent.
+At $N=2D+1$, repeat the word after $D$ zero padding to obtain
+a $D$-safe periodic word with at most a constant-factor loss:
+a step at most $D$ cannot cross the empty gap.
+
+\paragraph{Scope.}
+The partial-residue cover concerns full lifts of the specified
+two partial classes and no carried AP before score selection; it
+does not constrain arbitrary subselections inside these classes.
+The marker theorem is an all-entering-carry local gate, not a
+state-dependent geometry bound. The tail construction genuinely
+permits carries and incomplete unions, but provides no improved
+unrestricted 4c coefficient. The Lean companion certifies local
+arithmetic identities, not the entire ordinary proofs.
+\end{document}

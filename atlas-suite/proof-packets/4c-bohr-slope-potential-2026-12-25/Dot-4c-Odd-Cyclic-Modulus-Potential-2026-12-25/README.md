@@ -1,0 +1,20 @@
+# Exact odd cyclic modulus-dependent potential capacity
+25 December 2026. Derived during an AI-assisted mathematical review. Credit: Gemini motivates torsion slices and balanced cycles; this research developed unweighted half-density/peeling proof; this pass extends to arbitrary modulus c and supplies exact counterexample for zero-cost constraints. No external novelty, priority or global 4c implication asserted.
+
+## Definitions and theorem
+For odd q≥3 and integer c modulo q, define A⊆Z/qZ feasible if some f:A→R and κ>0 satisfy f(x)+f(z)−2f(y)≥κ||c(x−z)/q||_T² for every modular AP x+z=2y, including zero-cost APs. Put g=gcd(q,c), with gcd(q,0)=q. The exact maximum cardinality is (q+g)/2, and exact density (q+g)/(2q).
+
+Upper bound: in any nonempty A choose y maximizing f. The reflection 2y−A has size |A|, so |A∩(2y−A)|≥2|A|−q. If x lies in the intersection, z=2y−x also belongs to A. At maximum y, Δf≤0, so feasibility forces c(x−z)=0 in Z/qZ. Since q odd, this means c(x−y)=0. The intersection lies in y+ker(c), of size g. Therefore 2|A|≤q+g. Same upper bound (|G|+|ker c|)/2 holds for all finite odd-order abelian groups G, without claiming attainment there.
+
+Lower bound: write q=g m, c=g c' with m odd; for c=0 take m=1,c'=0. The quotient map π:Z/qZ→Z/mZ (reduction mod m) has kernel ker(c). Take A=π^{-1}({0,…,(m−1)/2}), |A|=g(m+1)/2=(q+g)/2. Set f(v)=r(v)^2 on A for representative r in this interval. Any modular AP in A reduces to an AP in quotient, and the real second difference of the representatives has absolute value≤m−1; divisible by m implies zero. Thus Δf=2h²≥0, with h integer. If cost is positive then quotient endpoints distinct and h≠0, so Δf≥2 while norm²≤1/4. Hence κ=8 suffices for the entire set, including every zero-cost AP. Trivial c=0 case f=0 works. This is an exact all-odd-q theorem, not merely a finite search.
+
+## Exact peeling when all nontrivial costs are positive
+For coprime c, all nonconstant APs in odd cyclic G have distinct endpoints and positive cost. A potential exists iff every nonempty induced subset has a center-free vertex. Necessity follows by maximizing f in that subset. For sufficiency peel a center-free vertex repeatedly, ordering y_0,...,y_(n−1); assign f(y_i)=3^(n−i). Any nonconstant AP centered at y_i has at least one earlier endpoint, whose score is at least 3 f(y_i), giving strict positive defect. Finiteness then permits a common positive κ. This reasoning also holds for ordinary strict AP constraints in any finite odd group. With noncoprime c, peeling only the positive-cost APs is a necessary relaxation, not sufficient: zero-cost inequalities must still be nonnegative.
+
+### Exact negative control of weighted peeling sufficiency
+q=9,c=3,A={0,1,2,3,6}. Positive-only peeling succeeds. The five APs (endpoint,midpoint,endpoint)
+(6,0,3), (0,1,2), (1,2,3), (0,3,6), (2,6,1)
+have costs zero, positive, positive, zero, positive. Summing their defects cancels every vertex coefficient. But three strictly positive and two nonnegative defects would sum positively, contradiction. Thus a balanced cycle may critically use zero-cost APs. Exact integer certificate (no LP numeric dependence). This does not threaten the exact optimum theorem: it only refutes a proposed characterization of every feasible subset.
+
+## Evidence
+replay.py independently exhausts q=3,5,...,15 and all c residues: 63 classes and 626,232 subsets. 290,296 positive-only relaxation accepted, 335,936 rejected; every accepted set passes all positive-cost peeling-order conditions; exact upper optimum of this relaxation agrees with the formula in every class. Each quotient witness independently tested on **all** modular APs with κ=8, including zero-cost cases. Full-set test c=0 vs c≠0, q9 c1 maximum5 vs c3 maximum6, and mixed zero/positive cycle negative control included. OddCyclicModulus.lean proves abstract intersection counting arithmetic, no-wrap, five-cycle balance and impossibility (5 declarations; Lean4.36.0 [propext, Quot.sound], fresh kernel exit 0). Group/cardinality and quotient witness prose are **not** end-to-end Lean. No third-party paper copied.

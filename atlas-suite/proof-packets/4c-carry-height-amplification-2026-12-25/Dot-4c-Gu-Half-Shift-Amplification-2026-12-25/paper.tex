@@ -1,0 +1,86 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Half-shift amplification gate]{A half-shift amplification gate and exact residual witnesses for finite Gu towers}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+A subgroup residual-exclusion condition would transfer a torus
+height to a union of translates and amplify its volume.
+Exact rational witnesses disprove the condition for every
+nonzero binary half-shift in ten specific finite Gu blocks.
+This does not exclude restricted subblocks or other dimensions.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+\section{Exact conditional amplification}
+Let $T\subset\mathbb T^d$ be a measurable torus-height block
+with bounded nonnegative height $F$ and Gu's sublevel step
+bound $C v^{d/2}$. Let $H\le\mathbb T^d$ be a finite subgroup.
+Suppose
+\[
+ (T+T-2T)\cap H=\{0\}.
+\]
+Then all translates $T+h$, $h\in H$, are disjoint: if $a,b\in T$
+differ by a nonzero subgroup element, the residual $a+b-2b=a-b$
+contradicts the hypothesis. Define on their union
+$F'(x+h)=F(x)$, a well-defined measurable height.
+For any AP of translated points $X+h_X,Y+h_Y,Z+h_Z$,
+the base residual belongs to $H$, hence zero.
+Therefore the height second difference is unchanged and nonnegative.
+For fixed translated midpoint $Y+h_Y$, each possible endpoint
+label pair contributes a translate of the corresponding original
+step sublevel set (since the base points form an ordinary torus AP).
+A union bound by $|H|^2$ choices gives sublevel constant
+$|H|^2 C$, with the same exponent. Thus Gu's fixed-dimensional
+integer transfer applies with amplified volume $|H|\mu(T)$.
+For a doubling subgroup $H=\{0,h\}$, $2h=0$, the condition
+is simply exclusion of the nonzero half-target $h$.
+
+For a possible partial repair, let an integer character
+$u\in\mathbb Z^d$ satisfy $u\cdot h=1/2\pmod1$.
+Restrict $T$ to those $x$ whose character lies in an OPEN
+arc of length at most $1/4$. The lifted character residual
+for any triple of restricted points has absolute value
+strictly less than $1/2$ (two positive and two negative
+arc widths in total), and cannot equal $1/2$ modulo one.
+The restricted block therefore meets the order-two amplification
+condition. If its volume exceeds half of the desired original
+block-volume target, the transfer would improve the coefficient.
+No such volume comparison is asserted in this packet.
+
+\section{Exact countercontrols on the source blocks}
+We use Gu's pinned primary construction \cite{Gu}.
+Parameters $n=24576$, $j_0=9068$, $j_1=10342$,
+$a=n/(4j_0)$, $B=n/(2j_1)$, $g=B-2a$,
+$T=216B/n$, $\kappa=9/2000$, and the precise branch/state
+recursions in Sections 2 and 6 of that proof.
+For each dimension $d=2,3,4,5,6$, consider both common
+initial states
+$(x,t,\sigma,h_{\rm state})=(0,0,1,0)$ and $(3/5,0,1,0)$.
+The latter is an admissible unmarked state; this test is
+on membership and residuals, not a new volume theorem.
+
+For EVERY nonzero $h\in\{0,1/2\}^d$ at each of these ten blocks,
+the attached JSON gives three explicit rational points $X,Y,Z$
+strictly in that exact source block with
+$X+Z-2Y=h\pmod1$. An independently written verifier follows
+the source recursive representative and state equations exactly
+using rational arithmetic, including the affine high-branch
+tail transform, validates all intermediate state domains, and
+checks strict row-endpoint, branch-seam, and $bx-1/2$ margins,
+as well as last row margins. The smallest such margin across
+all 238 witnesses is $4488431/23656321826>0$.
+Consequently none of these blocks satisfies the half-shift
+residual-exclusion gate even after a sufficiently small
+uniform source seam trim. This is an actual obstruction for
+these ten blocks, not failure merely to find a witness and not
+an extrapolation to all dimensions, other initial states or
+proper subsets. The partial character restriction remains open.
+No new global 4c coefficient or priority claim.
+\begin{thebibliography}{9}
+\bibitem{Gu} A. Gu, \emph{Three-term progression-free sets keeping the state of the previous row},
+14 December 2026. \href{https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md}{Pinned primary proof}.
+\end{thebibliography}
+\end{document}

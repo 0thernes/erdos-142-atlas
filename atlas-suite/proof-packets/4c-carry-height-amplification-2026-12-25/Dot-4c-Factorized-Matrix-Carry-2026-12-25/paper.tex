@@ -1,0 +1,237 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Factorized matrix carry gates]{Gaussian factored carry maps, exact mixed-relation traps, and bounded geometric obstructions}
+\date{25 December 2026 UTC}
+\begin{document}
+\begin{abstract}
+We verify the matrix carry relations for Gaussian and Eisenstein
+endomorphisms. A two-stage Gaussian factorization is exact but
+does not by itself change Haar volume. We give a complete
+three-dimensional torus-height example using the factored carry,
+with the classical volume benchmark, and exact obstructions for
+three specific extensions. No general coupled matrix construction
+or global improvement is claimed.
+\end{abstract}
+\maketitle
+\sloppy
+\raggedbottom
+\section{Haar measure and the mixed relation}
+Let $\mathbb T^2=\mathbb R^2/\mathbb Z^2$ and integer matrices
+\[
+ A=\begin{pmatrix}1&-1\\1&1\end{pmatrix},\quad
+ C=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad
+ E=\begin{pmatrix}1&-1\\1&2\end{pmatrix}.
+\]
+Direct multiplication gives $CA=AC=2I$, $\det A=\det C=2$,
+$\det E=3$. Each nonsingular integer matrix induces a
+surjective group endomorphism of the torus; pushforward of normalized
+Haar is normalized Haar by translation invariance and surjectivity.
+Thus for every measurable tail domain $P$, its preimage under
+such a map has equal Haar measure. The finite covering degree
+does NOT create a penalty in tail integration, nor a volume gain
+merely because one determinant is smaller than another.
+The row coordinate Jacobian in Gu's operator is separate.
+
+Suppose $X+Z=2Y$ on $\mathbb T^2$, and map the middle tail
+to $Y'=\tau_1-AY$, keeping endpoint tails unchanged. The
+exact relation is
+\[
+ X+Z+CY'=C\tau_1.
+\]
+This follows directly from $CA=2I$, with no cancellation of a
+noninjective torus covering. If a second branch maps
+$Y''=\tau_2+CY'$ and keeps the endpoint tails unchanged,
+then $X+Z+Y''=\tau_2+C\tau_1$, exactly completing the
+scalar $-2I$ transformation in two degree-two steps.
+
+For general low map $L$ and high map $H$, to obtain equal
+coefficients in a child relation
+$LX+LZ+HY$ independent of $Y$ on every original torus AP,
+substitute $Z=2Y-X$ to obtain $(2L+H)Y$.
+It is independent of $Y$ iff $H=-2L$ as integer matrices:
+a nonzero integer matrix defines a nonconstant torus map.
+Translations alter only the target. Thus the equal-coefficient
+positive sum relation imposes determinant ratio $2^k$ in
+dimension $k$; merely changing to degree two or three cannot
+reuse that same relation. In dimension two there is no integer
+$D$ with $DE=2I$, because $\det D\cdot3=4$ is impossible.
+This does not forbid other matrix relations for Eisenstein maps.
+
+The Gaussian factorization alone is also a reparametrization:
+if after the first high map all acceptance and height conditions
+depend only on $CY'$, then they depend on the raw $Y$ through
+$C\tau_1-2Y$, exactly the original scalar transformation.
+No volume gain is possible from this factorization identity.
+A substantive two-row construction must distinguish different
+points in a $C$-fibre in its intermediate state.
+
+\section{A complete factorized matrix torus-height example}
+Fix rational $a\in[1/4,1/2)$ (for instance $a=2/5$) and set
+\[
+ P=(0,a)\times(0,1/2),\quad
+ R=(0,1-2a)\times(0,1/2),\quad Q=C^{-1}(R)\subset\mathbb T^2.
+\]
+The inverse image denotes all torus preimages, not one inverse
+branch. Define $K\subset\mathbb T^3$ by first-coordinate
+representative $w\in(0,3/4)$: for $w<1/2$ retain raw tail
+$V\in P$; for $w>1/2$ retain raw tail with $-AV\in Q$.
+Then $|K|=\tfrac12(a/2)+\tfrac14((1-2a)/2)=1/8$.
+
+For a torus AP all of whose points lie in $K$, a negative
+first-coordinate carry $w_X+w_Z-2w_Y=-1$ forces the midpoint
+in the high branch and endpoints in the low branch: the
+midpoint exceeds $1/2$, and if an endpoint were at least
+$1/2$ their sum would exceed $1/2$, whereas $2w_Y-1<1/2$.
+The factorized mixed relation would then give
+$V_X+V_Z+CY'=0$ on the torus, with $V_X,V_Z\in P$,
+$CY'\in R$. Its first-coordinate real sum lies strictly
+between zero and $2a+(1-2a)=1$, impossible. This is an exact
+linear interval separation witness.
+
+Trim all interval endpoints and the root seam by a fixed small
+margin $\eta>0$ (using the $R$ coordinates on the high tail).
+The trimmed volume tends to $1/8$ as $\eta\downarrow0$.
+On the low tail use ordinary squared-norm height on $P$.
+On the high raw tail use ordinary squared-norm height
+on $C(-AV)=-2V\pmod1$ represented inside $R$.
+Since each coordinate interval of $P$ and $R$ has length
+at most $1/2$, any torus AP entirely in that tail representation
+is an ordinary real AP. In the same-branch ordinary-root case
+all height differences are nonnegative.
+Otherwise the first-coordinate squared height has positive
+difference bounded below by a constant depending on $\eta$:
+a positive carry gives at least $1/2$; an ordinary midpoint
+with mixed branches has endpoints separated by at least a
+positive multiple of $\eta$. Weight the tail squared height
+by a sufficiently small fixed rational $\rho>0$ so that its
+bounded negative contributions cannot cancel this first
+positive difference. Then $F=w^2+\rho F_{\rm tail}$ has
+nonnegative AP second difference.
+
+For sufficiently small sublevel value $v$, only same-branch
+ordinary-root APs can contribute. At fixed midpoint their
+root and represented tail step differences are bounded by
+$C_\eta\sqrt v$, by the ordinary squared-norm identity.
+The represented tail step is either the raw torus step or
+its $-2I$ image; both preserve Haar, hence the sublevel
+step volume is $O_\eta(v^{3/2})$. For larger $v$ enlarge
+the constant using total measure one. The fixed-dimensional
+torus transfer \cite[Lemma 3 and Section 7]{Gu} then gives
+the classical coefficient $\sqrt{8\log_2(8)/3}=2\sqrt2$
+in the limit $\eta\downarrow0$. This is a valid construction
+with coupled maps but NOT a numerical improvement. It does
+not require claiming every carried step is forbidden.
+
+The same stripe trap yields a no-gain bound if each tail
+domain has the strong-convexity-along-slice height property:
+a one-dimensional torus slice has measure at most $1/2$
+by the supremum/sublevel argument, so $\mu(P)\le a/2$
+and the high represented stripe volume at most $(1-2a)/2$.
+The volume cancellation above remains.
+
+\section{Stronger three-dimensional mixed sumset barrier}
+Suppose the same root lengths $1/2$ and $1/4$ have arbitrary
+low and high represented tail blocks of volumes $\mu_L,\mu_H$,
+and the mixed relation is excluded by the sumset
+$K_L+K_L+C K_H$ missing a target. If the low block has no
+positive-measure overlap with any nonzero half-period translate,
+then doubling on it is injective almost everywhere. Splitting
+the torus into four fundamental inverse branches proves that
+the measure of its doubling image is $4\mu_L$.
+Hence $\mu(K_L+K_L)\ge4\mu_L$, while
+$\mu(C K_H)\ge\mu_H$ by Haar preimage preservation.
+The missing-target condition makes their translated sets
+disjoint, so $4\mu_L+\mu_H\le1$.
+
+Any block with bounded nonnegative torus AP height and
+sublevel step volume $O(v^{d/2})$ has absolute measure at most
+$1/2$: at each midpoint the allowed endpoint-step measure
+is at least $2\mu-1$; choose a midpoint whose height approaches
+its supremum, and every such step has difference at most twice
+the gap to that supremum, giving a contradiction if $\mu>1/2$.
+Consequently the high block in this model has $\mu_H\le1/2$,
+and root volume
+$\frac12\mu_L+\frac14\mu_H\le
+\frac18+\frac18\mu_H\le3/16$.
+This is below $0.5805^3$. A single strictly convex global
+quadratic height on an open low block has the asserted
+half-translate nonoverlap: order-two APs in both directions
+force equal heights on any overlap, impossible on a nonempty
+open set for a positive definite quadratic translated by a
+nonzero half-period representative (split by wrap pattern).
+Boundary measure-zero sets can be discarded.
+Piecewise heights allowing half-torsion equality are not covered.
+
+
+\paragraph{Quantified torsion obligation.}
+For an arbitrary measurable low block define $\nu(t)$ as the
+number of doubling preimages of $t$ in $K_L$. Let
+$m=|2K_L|$ denote the measure of the doubling image (not the
+Minkowski sum), and put
+$\Delta=\int(\nu-1)_+=4\mu_L-m$ by Haar disintegration.
+The mixed-sum exclusion gives
+$\mu_H\le\min(1/2,1-m)$ just as before, even when doubling
+is not injective. Hence
+\[
+ \frac12\mu_L+\frac14\mu_H
+ \le\frac{m+\Delta}{8}+\frac14\min(1/2,1-m)
+ \le\frac3{16}+\frac{\Delta}{8}.
+\]
+The last expression is obtained by checking $m\le1/2$ and
+$m\ge1/2$ separately. To exceed even the rate $29/50=0.58$
+in dimension three requires
+$\Delta>8(29/50)^3-3/2=1903/31250$.
+The ordered off-diagonal pairs of each doubling fibre give
+\[
+ \sum_{0\ne h\in(\tfrac12\mathbb Z/\mathbb Z)^2}
+ |K_L\cap(K_L+h)|=\frac14\int\nu(\nu-1)
+ \ge\frac{\Delta}{2}.
+\]
+Thus at least one of the three nonzero half-shifts must have
+overlap exceeding $1903/187500$ in such an improved model.
+Nonnegative torus height forces equal heights on those order-two
+pairs by using both midpoint orientations. Any improved low-tail
+domain in THIS root scheme therefore needs substantial
+positive-measure half-torsion height equality; a strictly
+convex single chart cannot suffice. This is a necessary
+structural requirement, not an assertion of sufficiency.
+
+\section{Exact test of two EHPS low tails}
+The 2024 Elsholtz--Hunter--Proske--Sauermann block
+\cite[Definition 4.1]{EHPS} is a union of three rational convex polygons
+with area approaching $7/24$. Test this specific low tail
+unchanged in the mixed-sum-exclusion model.
+For rational trims $\varepsilon=1/1000$ and $1/100$, the
+independent rational verifier enumerates exact polygon vertices,
+convex hulls of all six pairwise Minkowski sums, and translated
+grid cells strictly contained in one of those convex sums.
+Of the $32^2$ grid cells, 977 are certified in both cases,
+so $\mu(K_L+K_L)\ge977/1024$. Strict interior containment
+ensures membership in sums of the actual open polygon interiors;
+the boundary conventions of the source do not affect this.
+Exact low volumes are $3493009/12000000$ and $34309/120000$.
+Therefore any mixed sum trap requires high volume at most
+$47/1024$, and corresponding root volume is bounded respectively
+by $30147197/192000000$ and $1186013/7680000$, both below
+$19/100$. This is an exact obstruction to these TWO low-tail
+instances with unchanged mixed-sum exclusion, not all EHPS
+variants, partial fibres, or other branch geometries.
+
+\section{Scope}
+A genuine mixed Gaussian construction could use an intermediate
+branch whose acceptance differs across $C$-fibres, or a
+nonlinear coupled polygon height and target relation not
+covered by the single stripe / low-tail bounds above.
+No improved coefficient is established here, and none of
+these model-specific facts is an unrestricted 4c bound.
+No priority claim.
+\begin{thebibliography}{9}
+\bibitem{Gu} A. Gu, \emph{Three-term progression-free sets keeping the state of the previous row}, 14 December 2026.
+\href{https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md}{Pinned primary proof}.
+\bibitem{EHPS} C. Elsholtz, Z. Hunter, L. Proske and L. Sauermann,
+\emph{Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields},
+arXiv:2406.12290v1, 2024.
+\href{https://arxiv.org/html/2406.12290v1}{Primary full text}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,211 @@
+[
+  {
+    "packet": "Dot-4c-DFlow-AdaptiveBohr-2026-12-25",
+    "originalManifestSha256": "b5f2052d2aec8c57595bbd5be3c8027f970e35f3a074cdfd0de9a1a8eb88021c",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "92b8eb683be361a7dc0df219b5a6676f9f214f90f16d419f91936dc9807ac02b",
+        "publicSha256": "b902393a9bf8dfc2e500028f8cc8d4cc08f56d985f1b87ccaaee6774aa4beb85",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "04a4b0006ef94657f5e81432d5ac5ce39dbf237c54c2c521b238e05719c54842",
+        "publicSha256": "443dd38bed1a53e587716ec1bdd37890d5ec50dc7014600ca84bf873ffd0d8b2"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "b950606c5d3bd93045602948ebaf56e4b8212d9b5b0aebc0e8b28ab24a5da8cc",
+        "publicSha256": "9e5258cdcf88f55435314e8319cca31776378f3a3c9186cf7f58364c95195ad2"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-DFlow-SlopeCharacterRepair-2026-12-25",
+    "originalManifestSha256": "25020544aac9c43c6497edfa647b39560380c564b132cafa4dede37687db2502",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "3e6aaad1a525e81479d0897755e41bf38bec4eb0e8b0a8505008189b8f167c3d",
+        "publicSha256": "b65766b3d9d7b7383a4a08c5f109dc30dedea064749fe84ba164f1c3f1ea39b1",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "3db7df3d78aad7215cd86a1b7128f5ae26196b980018594404f6a3afc7d4b765",
+        "publicSha256": "79bf33da7b77699384f7b249ce6538641d6527ca530cba86df9d53faa2c72972"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "49170d745e8cfaff63c12c88b82d0ffe102657b888fb33213178ba0e594c7d3e",
+        "publicSha256": "977f4334f55b96d838e1a5d2af37924bb09e24a7f8f7699431167a8df4763e88"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-DFlow-SlopePartialBohr-2026-12-25",
+    "originalManifestSha256": "e563abbb3e78d360842e8e4a12fe98f4f4e993c601802b2c5010fdbc23a4466e",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "47bf79c5e2c8612386711a63d55581169e8262e939c6d65db77b1c3faf225e42",
+        "publicSha256": "caeb4e3bfc088fd8ec99ef71a960ed4380513b08732cb23cbe6e66d8ccefb18d",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "98fe6b96302f2bde632b8ee76a0f6c1f65df016766980a08f2b26247fde50783",
+        "publicSha256": "50bca4f2eab734389392516cfbf0455870fe7afe46aaaf70769aa6f1fbb1a578"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "8c8fa60f6d77e65c3f865dce2437623ea20991679d61e9440d2f7d1da0143bf0",
+        "publicSha256": "98c9f12453cce6f540803fff3eb4938bbad40817f3ebb5600d574d524f066738"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-DFlow-SlopeSelector-2026-12-25",
+    "originalManifestSha256": "c778dca3fae0174e327e4c914c48aa7f4f4120f9016989a7d9e34220f2274623",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "4aae068a1f8f7bce528b650e72564bcca586ebf41e38ecba1fc3983761074c85",
+        "publicSha256": "f584c2c8812fac6f192bcd9063b07b841e244d8ada3ad71eac44ac7289661602",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "8efd09d8015e737e101424c423d61e7180be28aa74f5514aafec25f48590309d",
+        "publicSha256": "32566fd8363cfc480955defd65ec8e337ef184256860826059bb0e0e096ec38b"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "512cbdb7cf8d1ed12c6ca1eac31f7cfaa93ff637bc781bc0097e81b72e5565c5",
+        "publicSha256": "e3535e7799e1a688a6509589caf6caa21e197b8b2d3a6475073c989c8ccfd5ef"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25",
+    "originalManifestSha256": "c54750930f4f2b8ff6874d4e9e789311d8057f8ad3c948c1cbb1e7df551225ac",
+    "members": [
+      {
+        "file": "build.log",
+        "originalSha256": "daebaf15a9aaae4a639baebc18280586a02fa02d0fc8da064e4bd5f5c8041041",
+        "publicSha256": "12b1234b26be52e44b57b8769a3e0966b4a5fa30b7aed6646a957e11de4f380b"
+      },
+      {
+        "file": "OddCyclicModulus.lean",
+        "originalSha256": "f6b7ac492dd93a8496ce25a9fa28be9cf00a99367cf20018e399afa8ebb0180a",
+        "publicSha256": "f6b7ac492dd93a8496ce25a9fa28be9cf00a99367cf20018e399afa8ebb0180a"
+      },
+      {
+        "file": "OddCyclicModulus.olean",
+        "originalSha256": "2b4758d460c6c085e2b54569de3132305b9d98aa74b1bd0504516b116dc5ee52",
+        "excluded": "generated Lean binary"
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "af16b493be544e9e8bbf2c169147584106eadc08516bc8b8c5f32fb016886909",
+        "publicSha256": "42c380155680dc907a36ec4d66e88b5f3a207d0e8db28ebcd52c566d7f1e2919"
+      },
+      {
+        "file": "receipt.json",
+        "originalSha256": "b6991304333a4c23e4a69d5a3ce0e2e2ecb24786cce53016ff876e506f8e2961",
+        "publicSha256": "b6991304333a4c23e4a69d5a3ce0e2e2ecb24786cce53016ff876e506f8e2961"
+      },
+      {
+        "file": "replay.json",
+        "originalSha256": "2c2e9b6fd3391ad0df5d3896e6b80eb00b466923e5e652567e05cc88f438ae63",
+        "publicSha256": "2c2e9b6fd3391ad0df5d3896e6b80eb00b466923e5e652567e05cc88f438ae63"
+      },
+      {
+        "file": "replay.py",
+        "originalSha256": "60440cc88394b745f03b1bd336ab245b6412991697d967ae1adf02552219f2d5",
+        "publicSha256": "60440cc88394b745f03b1bd336ab245b6412991697d967ae1adf02552219f2d5"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-PotentialTensor-2026-12-25",
+    "originalManifestSha256": "0437294faa52e2c95939ba4bef4f6790c8f1e311fb9e82a57701a915d475c6f8",
+    "members": [
+      {
+        "file": "compress.py",
+        "originalSha256": "5a3e69a42aa717701345ded00ff776f36ad1022be6ca3d39a0406ca27e3d80bc",
+        "publicSha256": "4e08b4458b24cef2cfedbe505521dc95ac7cac7faa1dafe51a43220816d53310"
+      },
+      {
+        "file": "compressed-result.json",
+        "originalSha256": "98c5f7c93291aed3344c41fc0720955a23a165f57b58d765b8270c248770b828",
+        "publicSha256": "1a22a186adfefe9ceac0515180aff0ca6955f02b143f42f07ce7122ddd553c35"
+      },
+      {
+        "file": "compressed.json",
+        "originalSha256": "03c6b7cf9224720fe8308e1b9b41f430cc1bc9704f92a28412ebf94e18028dc2",
+        "publicSha256": "df947b5a2be296941eea2ae404aceab63841e2d5b2d980d6a2e4dbf5e89f9985"
+      },
+      {
+        "file": "finite.json",
+        "originalSha256": "47a653c1fe3de9b5336ddf838ab9a68ff710f4f106fab7b6f4139cb1c7659422",
+        "publicSha256": "9f922e7924e4f6e99c292582bdf3a8f5bfdac996c6dad77c39ab2782e03d75c6"
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "7981c9c495263162049a07ada98646a17eea3be5a5dd61a95c10dee8865a92e2",
+        "publicSha256": "98b56062d5d87c29d60a3024e226df7b9dddeb90816d514a973d35eb698d593c",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "f01dd7163b01a78c3e481dc5c51b936f9754ad1b626339919e72d17901f7aa5f",
+        "publicSha256": "4be3622e5a92e349be32243663cdd51f893e280008113ddc041a9800959f6439"
+      },
+      {
+        "file": "search.py",
+        "originalSha256": "20cbcddb03e23f475c47e7878ecbe4b29d6de4fdea23e4c8c07d85a7c20f29ee",
+        "publicSha256": "75e9e98f619e5b4e70b73f8bc85c90be16160ed4a367ec3e131e1de7eb60daf0"
+      },
+      {
+        "file": "verify-compressed.py",
+        "originalSha256": "238ca9ece86e58fe834c2c6631aaabb8ebafeaa68d5660b4ddd3f4b0c9612265",
+        "publicSha256": "7243f1e0ac60cd9d8057226b9a08ecaae165ffc0c390cf54a65c44731791d203"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "1fef84baffa3e3c56b74b8991db9327dedb032799157fbcc72192f63c8c2202a",
+        "publicSha256": "c6286d1da76c3af54747f87509e5e9e2a3e4611ddea9634ed9d44e6e64718f7e"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-Torus-PotentialHalfFiber-2026-12-25",
+    "originalManifestSha256": "540029832a08abb03162ac83228c3e130b9607fda9c5505d33d51243d95010eb",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "43be9d6dfe74290deb80b458395914d5357b3071fb7553ca429d546b9c25ac91",
+        "publicSha256": "33e21d36b261ff5dd11b9b5731def2eb6e5cd8632a3f01227dbab8155dc5a97d",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "1c88a7f0650b0a5aa65b6d3af0dd98a5971a9cabe19428c57e9d6a06d96dee97",
+        "publicSha256": "b0b4ba96c3cc1e3d5a67941e360a5f72cf716548e3064f134eee4042521be978"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "271c91777f6410ddde39e8968733ed14176b7e3ba5cb9b71c1f249578a8d9664",
+        "publicSha256": "f0713e82e88cb0b817b3959a82036d3eba7454bf45c8c19f6038b32af65e0cb7"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "toolchain": "Lean 4.36.0",
+  "fresh_kernel_exit": 0,
+  "build_exit": 0,
+  "axiom_reports": 5,
+  "axioms": "propext, Quot.sound",
+  "scope": "finite arithmetic helper lemmas, no-wrap and exact balanced-cycle impossibility, not full finite group theorem formalization"
+}

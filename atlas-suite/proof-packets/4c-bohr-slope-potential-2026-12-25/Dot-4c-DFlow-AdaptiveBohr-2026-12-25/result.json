@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "exact finite membership and analytic premises; no global coefficient or Lean",
+  "checks": {
+    "W_size": 324,
+    "common_memberships": 49711,
+    "short_difference": 972,
+    "actual_low_AP": 2263,
+    "large_low_AP": 85410,
+    "actual_edge_identities": 69111
+  },
+  "nonvacuity": {
+    "p": 10007,
+    "M": 16,
+    "K": 78,
+    "centers": 1095,
+    "steps": 78
+  }
+}

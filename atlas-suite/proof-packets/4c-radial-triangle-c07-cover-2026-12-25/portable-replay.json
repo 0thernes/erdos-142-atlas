@@ -1,0 +1,87 @@
+[
+  {
+    "scope": "C07 exact source and profile pin verified independently; source generators preserved and original source-based generation receipt not fully rerun",
+    "sourceCommit": "98fc98548185f391bccb8c0db36ca92de371645b",
+    "sourceVerifierSha256": "84c664f225da18904e753b2914ee212a08296e7578703f9590d191aa2f1b8d9b",
+    "sourcePaperSha256": "2b21c58adbdff3f246ec61bf13c6d0cff844b87298847e57a91c6672250b0b3e",
+    "profileSha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+    "externalFilesIncluded": false
+  },
+  {
+    "packet": "Dot-4c-RadialHalfFiberGrid-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "79ffaf2a567567e22eaf64c4badc0f6517d7db0d9a3aff1b73d41217edcdfcc0",
+    "jsonSemanticReplay": {
+      "verify-result.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-RadialHalfFiberGrid-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify-rup.py",
+    "exit": 0,
+    "stdoutSha256": "512f1a52acd6d10bac3a9ccfc6dc7c1a76ce3be722ebbd0ca31671d71359a00c",
+    "jsonSemanticReplay": {
+      "rup-result.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-DFlow-Slanted-Bands-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "fe0bf67e3c127bc815fb32b5bc9cc957647eff1e4599c6595ec7b616a261b5bb",
+    "jsonSemanticReplay": {
+      "verified.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-Triangle12-ExactFarkas-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "9df7f45e0ee85c4d42bf3c8b48b8b240167b21be5008229803af21e5e4432da0",
+    "jsonSemanticReplay": {
+      "result.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-Triangle12-ConvexOrder-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "266905062729731a361cc6a407dcf36233a371d92d61cb1d1c1062c8a53185de",
+    "jsonSemanticReplay": {
+      "result.json": true
+    }
+  },
+  {
+    "packet": "Dot-C07-ActualMarkedRationalBoundary-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B independent_check.py",
+    "exit": 0,
+    "stdoutSha256": "e5d346f68468afb23b334af6fe9a013216b52941c53ba44c1fc0ed7cc815165e",
+    "jsonSemanticReplay": {
+      "independent-replay.json": true
+    }
+  },
+  {
+    "packet": "Dot-C07-Interval7-EventCover-Sealed-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B independent_check.py",
+    "exit": 0,
+    "stdoutSha256": "1d7ce8422b8d25ffac361652cd169b20c4708ff8e14f89789f974c2298a1db3f",
+    "jsonSemanticReplay": {
+      "independent-replay.json": true
+    }
+  },
+  {
+    "packet": "Dot-C07-Interval7-EventCover-Sealed-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify_events.py",
+    "exit": 0,
+    "result": {
+      "charts": 61,
+      "gaps": 62,
+      "rational_events": 30,
+      "irrational_quadratic_isolators": 92,
+      "guard_dictionary_members": 2153,
+      "selected_sliver_length_verified": true,
+      "all_boundary_polynomials_bound_to_chart_guard_refs": true
+    }
+  }
+]

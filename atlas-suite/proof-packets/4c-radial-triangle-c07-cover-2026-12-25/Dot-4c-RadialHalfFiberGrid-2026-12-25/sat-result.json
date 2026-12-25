@@ -1,0 +1,44 @@
+[
+  {
+    "q": 3,
+    "n": 2,
+    "target": 10,
+    "status": false,
+    "clauses": 1532,
+    "conf_budget": 100000,
+    "proof_rows": 3171
+  },
+  {
+    "q": 4,
+    "n": 2,
+    "target": 17,
+    "status": false,
+    "clauses": 4440,
+    "conf_budget": 100000,
+    "proof_rows": 75038
+  },
+  {
+    "q": 5,
+    "n": 2,
+    "target": 34,
+    "status": null,
+    "clauses": 11900,
+    "conf_budget": 20000
+  },
+  {
+    "q": 6,
+    "n": 2,
+    "target": 49,
+    "status": null,
+    "clauses": 23792,
+    "conf_budget": 20000
+  },
+  {
+    "q": 3,
+    "n": 3,
+    "target": 43,
+    "status": null,
+    "clauses": 78852,
+    "conf_budget": 10000
+  }
+]

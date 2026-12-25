@@ -1,0 +1,77 @@
+[
+  {
+    "packet": "Dot-C07-OrdinaryNodeChord-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B independent_check.py path/to/base_profile.json",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "independent-replay.json": true
+    },
+    "stdoutSha256": "ff6d947d66f001cf15aabff1f5c64c64ec3d4ebcb560ea1bdd4a49e78286bebf",
+    "sourceAndProfilePinsVerified": true,
+    "scope": "ordinary old-rate scalar lower-expression continuum; plateau endpoint source receipt separate; no full C07",
+    "sourceGeneration": "original sealed source generation; not rerun"
+  },
+  {
+    "packet": "Dot-4c-Partial-Residue-Marker-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "replay.json": true
+    },
+    "stdoutSha256": "5ae581f12b3c36f84e5f0f11217d365c296c697d9e889f64d1603c74be2d3891"
+  },
+  {
+    "packet": "Dot-4c-Partial-Residue-Marker-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o PartialResidueMarker.olean PartialResidueMarker.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'PartialResidueMarker.ccc_gate' depends on axioms: [propext, Quot.sound]",
+      "'PartialResidueMarker.local_carry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PartialResidueMarker.residue_gate' depends on axioms: [propext, Quot.sound]",
+      "'PartialResidueMarker.tail_unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PartialResidueMarker.carry_weight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PartialResidueMarker.tail_marker_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PartialResidueMarker.norm_delta' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "scope": "seven finite local carry arithmetic lemmas only"
+  },
+  {
+    "packet": "Dot-4c-Partial-Residue-Marker-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh PartialResidueMarker",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "seven finite local carry arithmetic lemmas only"
+  },
+  {
+    "packet": "Dot-4c-RecursiveHalfFiberBudget-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "cae34fc9a73e0af1c3daee284a4361bf0085ac6ab2fa4ac9aed9091342ccf83e"
+  },
+  {
+    "packet": "Dot-4c-MixedEvenTwoDimensional-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "75b396ee563125764585d34d0fb0d13b2cdb1ae0e82a3f16833f85e1a441e954",
+    "scope": "finite algebra/geometry controls supporting self-contained analytic all-N construction; coefficient weaker than best; no new Lean"
+  },
+  {
+    "packet": "Dot-C07-OrdinaryNodeChord-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify_plateau.py path/to/base_profile.json path/to/group26/Chart-23-0-000.json",
+    "exit": 0,
+    "result": {
+      "status": "PASS",
+      "marked_final_chart_sha256": "f499cf161c5cec389671e9aef1eef3443553cdd2c59fd7092e9b87e3aec94058",
+      "profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+      "both_endpoint_profile_values": "1",
+      "actual_endpoint_residual_positive": true,
+      "scope": "exact scalar endpoint and pinned source saturation receipt only; no physical envelope formalization"
+    }
+  }
+]

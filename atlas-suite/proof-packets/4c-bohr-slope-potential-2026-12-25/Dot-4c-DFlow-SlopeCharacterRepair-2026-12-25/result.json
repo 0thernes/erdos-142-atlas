@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": {
+    "character_identities": 456689,
+    "actual_coset_AP": 392,
+    "generic_root_separation": 2471,
+    "tournament_controls": 118656
+  },
+  "scope": "finite algebra and actual witnesses; analytic general theorem uses ordinary Weil; no Lean/global claim"
+}

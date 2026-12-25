@@ -1,0 +1,56 @@
+[
+  {
+    "packet": "Dot-4c-Universal-Carry-Score-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "replay.json": true
+    },
+    "stdoutSha256": "96c436fa0693762fca5ead65848220d211507110377171d930dcb2d820829674"
+  },
+  {
+    "packet": "Dot-4c-Universal-Carry-Score-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o UniversalCarryScore.olean UniversalCarryScore.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'UniversalCarryScore.even_trade' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'UniversalCarryScore.odd_adjacent_trade' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'UniversalCarryScore.carry_return_pos' depends on axioms: [propext, Quot.sound]",
+      "'UniversalCarryScore.carry_return_neg' depends on axioms: [propext, Quot.sound]",
+      "'UniversalCarryScore.adjacent_balance' depends on axioms: [propext, Quot.sound]",
+      "'UniversalCarryScore.swap_closes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'UniversalCarryScore.narrow_delta' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'UniversalCarryScore.zero_carry' depends on axioms: [propext, Quot.sound]",
+      "'UniversalCarryScore.norm_delta' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "scope": "finite carry arithmetic only"
+  },
+  {
+    "packet": "Dot-4c-Universal-Carry-Score-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh UniversalCarryScore",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "finite carry arithmetic only"
+  },
+  {
+    "packet": "Dot-4c-LexicographicSliceLP-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "verify-result.json": true
+    },
+    "stdoutSha256": "86126dc01430ba9e13fec2ba777767b2622b8687e1fc0e4615ac3933b226850f"
+  },
+  {
+    "packet": "Dot-C07-AllMarked-Baseline-Sealed-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B independent_sweep.py path/to/base_profile.json",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "independent-replay.json": true
+    },
+    "sourceAndProfilePinsVerified": true,
+    "sourceGeneration": "original sealed source generation; not rerun",
+    "stdoutSha256": "59d79166a4a626f4fdab43c6f4e90a124e599d7ac048b5c3852cbd625ce72b24",
+    "scope": "all 31 marked class intervals at old rate only; stronger gap 30/31; no global C07"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "cnf": "q3-n2-target10.cnf",
+    "RUP_additions": 1398,
+    "ignored_deletions": 1773,
+    "status": "PASS"
+  },
+  {
+    "cnf": "q4-n2-target17.cnf",
+    "RUP_additions": 39019,
+    "ignored_deletions": 36019,
+    "status": "PASS"
+  }
+]

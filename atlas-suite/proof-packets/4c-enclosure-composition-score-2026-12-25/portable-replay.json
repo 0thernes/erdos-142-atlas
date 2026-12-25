@@ -1,0 +1,99 @@
+[
+  {
+    "scope": "C07 exact source and profile pin independently verified; actual source generation remains original sealed receipt, independent arithmetic replay includes hash-pinned profile",
+    "sourceCommit": "98fc98548185f391bccb8c0db36ca92de371645b",
+    "sourceVerifierSha256": "84c664f225da18904e753b2914ee212a08296e7578703f9590d191aa2f1b8d9b",
+    "sourcePaperSha256": "2b21c58adbdff3f246ec61bf13c6d0cff844b87298847e57a91c6672250b0b3e",
+    "profileSha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+    "externalFilesIncluded": false
+  },
+  {
+    "packet": "Dot-C07-MarkedPrimitiveEnclosure-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B independent_check.py path/to/base_profile.json",
+    "exit": 0,
+    "stdoutSha256": "5acb70a2686bf032f0d6b6a47b128a7cb5c3628f96cde282c96abf594819daba",
+    "jsonSemanticReplay": {
+      "independent-replay.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-DFlow-Periodic-Composition-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "c0bc647a0f0480c94cb728e684edd318aa2e758b7514318e9d4df6cbf88e84aa",
+    "jsonSemanticReplay": {
+      "replay.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-DFlow-Periodic-Composition-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o PeriodicComposition.olean PeriodicComposition.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'PeriodicComposition.even_template' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PeriodicComposition.odd_template' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PeriodicComposition.even_digits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PeriodicComposition.odd_digits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PeriodicComposition.binary_template' does not depend on any axioms",
+      "'PeriodicComposition.common_prefix_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PeriodicComposition.mirror' depends on axioms: [propext, Quot.sound]",
+      "'PeriodicComposition.gap_bound' depends on axioms: [propext, Quot.sound]",
+      "'PeriodicComposition.even_support' depends on axioms: [propext, Quot.sound]",
+      "'PeriodicComposition.odd_support' depends on axioms: [propext, Quot.sound]"
+    ],
+    "scope": "finite arithmetic/algebra supporting declarations only"
+  },
+  {
+    "packet": "Dot-4c-DFlow-Periodic-Composition-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh PeriodicComposition",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "finite arithmetic/algebra supporting declarations only"
+  },
+  {
+    "packet": "Dot-4c-Triangle11-DualClasses-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "ce0855b2d9a2d3f74025ec9b7fe13f3bd5d6a27486b1e7722ecea6c23b7a4133",
+    "jsonSemanticReplay": {
+      "result.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-Universal-Additive-Score-2026-12-25",
+    "command": "Python 3.12 -X utf8 -B verify.py",
+    "exit": 0,
+    "stdoutSha256": "1eb394561e2de3f9fab690cef0685b817b5a053a03c3351ae4601350c859477e",
+    "jsonSemanticReplay": {
+      "result.json": true
+    }
+  },
+  {
+    "packet": "Dot-4c-Universal-Additive-Score-2026-12-25",
+    "command": "lean +leanprover/lean4:v4.36.0 -o ScoreBarrier.olean ScoreBarrier.lean",
+    "exit": 0,
+    "reportedAxioms": [
+      "'reversal_endpoint_scores' depends on axioms: [propext, Quot.sound]",
+      "'reversal_delta_scores' depends on axioms: [propext, Quot.sound]",
+      "'zero_delta_equal_scores' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'balanced_histograms' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'permutation_preserves_any_commutative_score' depends on axioms: [propext]",
+      "'universal_histogram_score' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'reversal_preserves_AP' depends on axioms: [propext]",
+      "'reversal_preserves_distinct' depends on axioms: [propext, Quot.sound]",
+      "'highest_endpoint_positive' depends on axioms: [propext, Quot.sound]",
+      "'delta_append' depends on axioms: [propext, Quot.sound]",
+      "'delta_replicate' depends on axioms: [propext, Quot.sound]",
+      "'common_padding_preserves_score' depends on axioms: [propext, Quot.sound]",
+      "'superincreasing_step' depends on axioms: [propext, Quot.sound]"
+    ],
+    "scope": "finite arithmetic/algebra supporting declarations only"
+  },
+  {
+    "packet": "Dot-4c-Universal-Additive-Score-2026-12-25",
+    "command": "elan run leanprover/lean4:v4.36.0 leanchecker --fresh ScoreBarrier",
+    "exit": 0,
+    "reportedAxioms": [],
+    "scope": "finite arithmetic/algebra supporting declarations only"
+  }
+]

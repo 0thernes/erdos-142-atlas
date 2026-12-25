@@ -1,0 +1,32 @@
+[
+  {
+    "packet": "Dot-C07-PreMarked-EnclosureSweep-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B independent_sweep.py path/to/base_profile.json",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "independent-replay.json": true
+    },
+    "stdoutSha256": "b58beff191dbe9cd4a9c55efe8f765dd63e9046ff882558434b4bbc37473884e",
+    "sourceAndProfilePinsVerified": true,
+    "scope": "all 188 pre-marked class-half-tier charts at old rate and strong GAP_PRE; not ordinary/physical/full C07",
+    "sourceGeneration": "original sealed source generation; not rerun"
+  },
+  {
+    "packet": "Dot-4c-ConstantSliceNonattainment-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "result.json": true
+    },
+    "stdoutSha256": "b462b661bfac179890ed7907bb87012fe05fb45c63baf459ce3e5664b8585f41"
+  },
+  {
+    "packet": "Dot-4c-SignPureRoot-2026-12-25",
+    "command": "Python 3.14 -X utf8 -B verify.py",
+    "exit": 0,
+    "jsonSemanticReplay": {
+      "verify-result.json": true
+    },
+    "stdoutSha256": "4a95716360d75d8fe4cfa8656c01f746ba962213f051d18f300b6d38c0d8a661"
+  }
+]

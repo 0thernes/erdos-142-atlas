@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1496 |
+| `.lean` files indexed | 1504 |
 | Lake projects | 43 |
-| Files in no Lake project | 696 |
-| `theorem` + `lemma` declarations | 24847 |
+| Files in no Lake project | 704 |
+| `theorem` + `lemma` declarations | 24979 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 212 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 696 | 8802 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 704 | 8934 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -935,7 +935,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `palomar-package/NonVacuity.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 1 | 0 | no | lake target (lean_lib NonVacuity) |
 | `palomar-package/Solution.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 88 | 0 | no | lake target (lean_lib Solution) |
 | `atlas-suite/proof-packets/4c-affine-defect-moments-2026-12-25/Dot-4c-DFlow-Carry-Moments-2026-12-25/CarryMoments.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-bohr-slope-potential-2026-12-25/Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25/OddCyclicModulus.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-carry-automaton-2026-12-25/PermutationTraps.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-DFlow-Torus-Box-Height-2026-12-25/TorusBox.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-Factorized-Matrix-Carry-2026-12-25/Gaussian.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-C07-ActualMarkedChamber-2026-12-25/BernsteinCheck.lean` | _(none)_ | _(none)_ | 78 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-carry-score-lexicographic-slice-2026-12-25/Dot-4c-Universal-Carry-Score-2026-12-25/UniversalCarryScore.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-complete-level-tower-2026-12-25/Dot-4c-Independent-Free-Operator-2026-12-25/FreeOperator.lean` | _(none)_ | _(none)_ | 9 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-dflow-alln-direction-2026-12-25/Dot-4c-DFlow-AllN-2026-12-25/DFlowAllN.lean` | _(none)_ | _(none)_ | 45 | 0 | yes | not in any Lake project |
 | `atlas-suite/proof-packets/4c-dflow-alln-direction-2026-12-25/Dot-4c-DFlow-AllN-2026-12-25/WordRothJoin.lean` | _(none)_ | _(none)_ | 8 | 0 | yes | not in any Lake project |
@@ -947,8 +952,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/BehrendLossScale.lean` | _(none)_ | _(none)_ | 6 | 0 | yes | not in any Lake project |
 | `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/ExactScaleTransfer.lean` | _(none)_ | _(none)_ | 3 | 0 | yes | not in any Lake project |
 | `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/SeparableShellBarrier.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
+| `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-DFlow-Periodic-Composition-2026-12-25/PeriodicComposition.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-hill112-2026-12-25/formal/Hill112.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-ordinary-residue-halffiber-2026-12-25/Dot-4c-Partial-Residue-Marker-2026-12-25/PartialResidueMarker.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-Odd-Shell-Rate-2026-12-25/OddShell.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-ParitySignatureBarrier-2026-12-25/ParitySignature.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-product-signed-row-2026-12-25/Dot-4c-Signed-Row-Envelope-2026-12-25/RowEnvelope.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
@@ -1739,12 +1747,17 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-696 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+704 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
 | `atlas-suite/proof-packets/4c-affine-defect-moments-2026-12-25/Dot-4c-DFlow-Carry-Moments-2026-12-25/CarryMoments.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-bohr-slope-potential-2026-12-25/Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25/OddCyclicModulus.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-carry-automaton-2026-12-25/PermutationTraps.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-DFlow-Torus-Box-Height-2026-12-25/TorusBox.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-Factorized-Matrix-Carry-2026-12-25/Gaussian.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-C07-ActualMarkedChamber-2026-12-25/BernsteinCheck.lean` | 78 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-carry-score-lexicographic-slice-2026-12-25/Dot-4c-Universal-Carry-Score-2026-12-25/UniversalCarryScore.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-complete-level-tower-2026-12-25/Dot-4c-Independent-Free-Operator-2026-12-25/FreeOperator.lean` | 9 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-dflow-alln-direction-2026-12-25/Dot-4c-DFlow-AllN-2026-12-25/DFlowAllN.lean` | 45 | 0 | yes | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-dflow-alln-direction-2026-12-25/Dot-4c-DFlow-AllN-2026-12-25/WordRothJoin.lean` | 8 | 0 | yes | _not referenced by a CI driver_ |
@@ -1756,8 +1769,11 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/BehrendLossScale.lean` | 6 | 0 | yes | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/ExactScaleTransfer.lean` | 3 | 0 | yes | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/SeparableShellBarrier.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-DFlow-Periodic-Composition-2026-12-25/PeriodicComposition.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-hill112-2026-12-25/formal/Hill112.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-ordinary-residue-halffiber-2026-12-25/Dot-4c-Partial-Residue-Marker-2026-12-25/PartialResidueMarker.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-Odd-Shell-Rate-2026-12-25/OddShell.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-ParitySignatureBarrier-2026-12-25/ParitySignature.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-product-signed-row-2026-12-25/Dot-4c-Signed-Row-Envelope-2026-12-25/RowEnvelope.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
@@ -2453,6 +2469,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1496 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1504 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

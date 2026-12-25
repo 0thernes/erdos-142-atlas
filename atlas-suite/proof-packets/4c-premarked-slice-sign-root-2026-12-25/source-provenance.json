@@ -1,0 +1,1238 @@
+[
+  {
+    "packet": "Dot-C07-PreMarked-EnclosureSweep-2026-12-25",
+    "originalManifestSha256": "8b9d17e71eaa04fbcc010cc3702ac675c38a6bc660cd3196e2e655aa4cfa1d57",
+    "members": [
+      {
+        "file": "independent-replay.json",
+        "originalSha256": "a24d2d7ee2aa3381c66fa538038d8f096e8765decf567e947ae7d1828269a983",
+        "publicSha256": "a24d2d7ee2aa3381c66fa538038d8f096e8765decf567e947ae7d1828269a983",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "independent_chart.py",
+        "originalSha256": "b968c890b0bc89107770738c8f24a42fac8ac5bc656aef4065af054927bf5b2d",
+        "publicSha256": "5fbafdd17de46af0e2b3220293f3b5abdbcb9fe4a5a12a5b59a3937665a5c1a9",
+        "transformation": "UTF-8/LF and whitespace normalization; accept explicit profile file path, original hash guard unchanged"
+      },
+      {
+        "file": "independent_sweep.py",
+        "originalSha256": "ff06c376752e399cd7d771913668ab414f457c17990e7b9453552e5c39babaad",
+        "publicSha256": "8cdf8fe6569399cf576202f2d52dba958b3e8fc28dc44c756f7a42491a097ffd",
+        "transformation": "UTF-8/LF and whitespace normalization; accept explicit profile file path, original hash guard unchanged"
+      },
+      {
+        "file": "Pre-00-0-0-000.json",
+        "originalSha256": "3180c2a1acfd14dd21800a14e44b34b6415b1ade37f213a379ba59e94694cca1",
+        "publicSha256": "3180c2a1acfd14dd21800a14e44b34b6415b1ade37f213a379ba59e94694cca1",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-00-0-1-001.json",
+        "originalSha256": "01880bd60ec5efb5ab38ecf693cb70b9498049d3ac1dd8e2b69b927d128b40ab",
+        "publicSha256": "01880bd60ec5efb5ab38ecf693cb70b9498049d3ac1dd8e2b69b927d128b40ab",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-00-1-0-002.json",
+        "originalSha256": "9ec8af371363502cf67a46a11d5319c5b3cba7ce97fc313bd257b8b763c10b62",
+        "publicSha256": "9ec8af371363502cf67a46a11d5319c5b3cba7ce97fc313bd257b8b763c10b62",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-00-1-1-003.json",
+        "originalSha256": "60e0f5c76f0b689c4b931d733c30bdf497acd6f45248320b6be42e42200c860b",
+        "publicSha256": "60e0f5c76f0b689c4b931d733c30bdf497acd6f45248320b6be42e42200c860b",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-01-0-0-004.json",
+        "originalSha256": "3fad55fa676e92e0a811f2d96e5ba3eca0a879938d9166c15ce7c8782c3e52f4",
+        "publicSha256": "3fad55fa676e92e0a811f2d96e5ba3eca0a879938d9166c15ce7c8782c3e52f4",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-01-0-1-005.json",
+        "originalSha256": "951db8d0d3c16994dd24150260df4777d366275a062426fb0a5f85658d7310c2",
+        "publicSha256": "951db8d0d3c16994dd24150260df4777d366275a062426fb0a5f85658d7310c2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-01-1-0-006.json",
+        "originalSha256": "5afd958187201797935dd7db1f29f01dd99ee3c09174c82d65de3e86dc8af028",
+        "publicSha256": "5afd958187201797935dd7db1f29f01dd99ee3c09174c82d65de3e86dc8af028",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-01-1-1-007.json",
+        "originalSha256": "2112ff1b06034bb65ecaf25aa3759742b593801fbf51ca1e6be1d98be8e3ec7c",
+        "publicSha256": "2112ff1b06034bb65ecaf25aa3759742b593801fbf51ca1e6be1d98be8e3ec7c",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-02-0-0-008.json",
+        "originalSha256": "c0998b81230a601de804b69951dcdcf30367a5d533bb16ea3b6dd50c99cdafaa",
+        "publicSha256": "c0998b81230a601de804b69951dcdcf30367a5d533bb16ea3b6dd50c99cdafaa",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-02-0-1-009.json",
+        "originalSha256": "5671e92b97b4ac45718a10e834d451dc2799f1f3eae584400579cd161e057272",
+        "publicSha256": "5671e92b97b4ac45718a10e834d451dc2799f1f3eae584400579cd161e057272",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-02-1-0-010.json",
+        "originalSha256": "a81ec56a165611cf3d8bf6af906182dff14102e287a38fb3459c65aa2e84052f",
+        "publicSha256": "a81ec56a165611cf3d8bf6af906182dff14102e287a38fb3459c65aa2e84052f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-02-1-1-011.json",
+        "originalSha256": "df479f36029238f7c43a11bc3c8e030c3f339ce23a8fb7b052fd54fcdb3ddb74",
+        "publicSha256": "df479f36029238f7c43a11bc3c8e030c3f339ce23a8fb7b052fd54fcdb3ddb74",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-03-0-0-012.json",
+        "originalSha256": "8f81317530b5edbb6f739417a58215edc462ca9c3687246bf8ce00ccafb57920",
+        "publicSha256": "8f81317530b5edbb6f739417a58215edc462ca9c3687246bf8ce00ccafb57920",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-03-0-1-013.json",
+        "originalSha256": "add153a239e332ecd1ba622636168c05209e3444846411c4a77ee7fd38647ba3",
+        "publicSha256": "add153a239e332ecd1ba622636168c05209e3444846411c4a77ee7fd38647ba3",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-03-1-0-014.json",
+        "originalSha256": "0e2eb14d20e2ba908dc117e0fa1f8a263a4ee00e15a0c89bcc0a727460d7d503",
+        "publicSha256": "0e2eb14d20e2ba908dc117e0fa1f8a263a4ee00e15a0c89bcc0a727460d7d503",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-03-1-1-015.json",
+        "originalSha256": "421b33e7472d24dbfeb32840ead3b64ad942ba54f82555f9f099b8fc0b5d4952",
+        "publicSha256": "421b33e7472d24dbfeb32840ead3b64ad942ba54f82555f9f099b8fc0b5d4952",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-04-0-0-016.json",
+        "originalSha256": "5e48264b23a44917eb65fbbcfc7686ac996f428f6f36639956358f7893b130b4",
+        "publicSha256": "5e48264b23a44917eb65fbbcfc7686ac996f428f6f36639956358f7893b130b4",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-04-0-1-017.json",
+        "originalSha256": "47b9c2514bae1b6e420c6716ba6c38b9556d1ec4e56e38dcd313181ff30852ce",
+        "publicSha256": "47b9c2514bae1b6e420c6716ba6c38b9556d1ec4e56e38dcd313181ff30852ce",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-04-1-0-018.json",
+        "originalSha256": "b1f2df581c442e4bbbab053b7b84837e5d89450df6d06e685c953bb7a17edab4",
+        "publicSha256": "b1f2df581c442e4bbbab053b7b84837e5d89450df6d06e685c953bb7a17edab4",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-04-1-1-019.json",
+        "originalSha256": "39b01306f51a2028d682977033f12e2245bb8b2e4c4afdcb31ebdf49cc7743c4",
+        "publicSha256": "39b01306f51a2028d682977033f12e2245bb8b2e4c4afdcb31ebdf49cc7743c4",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-05-0-0-020.json",
+        "originalSha256": "eaee77ca13bb8824d8c6a602833a854fe4144aa7e3191f81417e66bc03ef1862",
+        "publicSha256": "eaee77ca13bb8824d8c6a602833a854fe4144aa7e3191f81417e66bc03ef1862",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-05-0-1-021.json",
+        "originalSha256": "4c3a4983cee27cec2984121f51436bb312c897889f001706bdede02170477fa7",
+        "publicSha256": "4c3a4983cee27cec2984121f51436bb312c897889f001706bdede02170477fa7",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-05-1-0-022.json",
+        "originalSha256": "103263b842d26184a64d265fc7d54f17eab369f8ea256e1e1be181e5fe111378",
+        "publicSha256": "103263b842d26184a64d265fc7d54f17eab369f8ea256e1e1be181e5fe111378",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-05-1-1-023.json",
+        "originalSha256": "13101036c391a176155577187663fa959a237cc3bbc01e69f55f0f46400eb147",
+        "publicSha256": "13101036c391a176155577187663fa959a237cc3bbc01e69f55f0f46400eb147",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-06-0-0-024.json",
+        "originalSha256": "15066606bf4a86e58a44471ebfa0edc2cf80daa1630a34db497eed312a0def36",
+        "publicSha256": "15066606bf4a86e58a44471ebfa0edc2cf80daa1630a34db497eed312a0def36",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-06-0-1-025.json",
+        "originalSha256": "7b8f032acabcc5ea453d3485bc37efbd85f6fa7fd3748382d9fbc589970c35ac",
+        "publicSha256": "7b8f032acabcc5ea453d3485bc37efbd85f6fa7fd3748382d9fbc589970c35ac",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-06-1-0-026.json",
+        "originalSha256": "dc42c67b3e9f192bc4369820b5aba0a8a60e373e4b973c243d6ecb5fcbc74c87",
+        "publicSha256": "dc42c67b3e9f192bc4369820b5aba0a8a60e373e4b973c243d6ecb5fcbc74c87",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-06-1-1-027.json",
+        "originalSha256": "d525eecc0ebbdc10d18c1893d26a15887c3afdb1e83c7327589c514f7924a091",
+        "publicSha256": "d525eecc0ebbdc10d18c1893d26a15887c3afdb1e83c7327589c514f7924a091",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-07-0-0-028.json",
+        "originalSha256": "13a1fb64006fcb143f8c0f0009261f42e836c4f4ae8ef779a9667b4be1300b51",
+        "publicSha256": "13a1fb64006fcb143f8c0f0009261f42e836c4f4ae8ef779a9667b4be1300b51",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-07-0-1-029.json",
+        "originalSha256": "8121722e575c443e454250c9c5c648248637997347dd52428d0b30eb04e7af70",
+        "publicSha256": "8121722e575c443e454250c9c5c648248637997347dd52428d0b30eb04e7af70",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-07-1-0-030.json",
+        "originalSha256": "e44ae297cbecd7ed49ccb7151c1e68b885328072f1d730c35bae8a13cf697c2e",
+        "publicSha256": "e44ae297cbecd7ed49ccb7151c1e68b885328072f1d730c35bae8a13cf697c2e",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-07-1-1-031.json",
+        "originalSha256": "c71fd67440515d997c7640f313bafc3e935b7c2b66d831797d3a6c1c66085e6f",
+        "publicSha256": "c71fd67440515d997c7640f313bafc3e935b7c2b66d831797d3a6c1c66085e6f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-08-0-0-032.json",
+        "originalSha256": "b59cee17c6befa1c98cead65ff6b432bb23dba43097e2ba2d62ed42764b7ac45",
+        "publicSha256": "b59cee17c6befa1c98cead65ff6b432bb23dba43097e2ba2d62ed42764b7ac45",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-08-0-1-033.json",
+        "originalSha256": "cad2bd48e9099dc1078faba2085a3fbdd58d030fcc5b762486a5cd5e3fdc0047",
+        "publicSha256": "cad2bd48e9099dc1078faba2085a3fbdd58d030fcc5b762486a5cd5e3fdc0047",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-08-1-0-034.json",
+        "originalSha256": "fa950b5057892d3ac1bb3c941af61314f635e9b64815f22571a68944e71904f0",
+        "publicSha256": "fa950b5057892d3ac1bb3c941af61314f635e9b64815f22571a68944e71904f0",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-08-1-1-035.json",
+        "originalSha256": "b1d95bb175625850ff6dcfc84009a62237e859af51b51f22b26f75b31bfe4736",
+        "publicSha256": "b1d95bb175625850ff6dcfc84009a62237e859af51b51f22b26f75b31bfe4736",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-09-0-0-036.json",
+        "originalSha256": "37238cc962cbf12310a25eed34512e63f50c6d3f2f82ec5995fe7bb5340a653f",
+        "publicSha256": "37238cc962cbf12310a25eed34512e63f50c6d3f2f82ec5995fe7bb5340a653f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-09-0-1-037.json",
+        "originalSha256": "b9187873ea31c0a47a121a1a4638ffe846bcab871ff70089eb432b69529678d5",
+        "publicSha256": "b9187873ea31c0a47a121a1a4638ffe846bcab871ff70089eb432b69529678d5",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-09-1-0-038.json",
+        "originalSha256": "3247325b118b25dde2a748c5f5702a04eac44c8df6ca8cc9ff1e481d4e1234f3",
+        "publicSha256": "3247325b118b25dde2a748c5f5702a04eac44c8df6ca8cc9ff1e481d4e1234f3",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-09-1-1-039.json",
+        "originalSha256": "5fb1a513460fce4214ac7a4a45addd117e9951d3513c268173210f58b6d1ab57",
+        "publicSha256": "5fb1a513460fce4214ac7a4a45addd117e9951d3513c268173210f58b6d1ab57",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-10-0-0-040.json",
+        "originalSha256": "b21a7cc2765f84bfa59bf17b07d5734a3aa0126131da21ee13c415ada8f5a3ec",
+        "publicSha256": "b21a7cc2765f84bfa59bf17b07d5734a3aa0126131da21ee13c415ada8f5a3ec",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-10-0-1-041.json",
+        "originalSha256": "baddda54e3ad3476929ea741ab0d54bb15b86ac72dc4e8f3e13ffb96232b9c92",
+        "publicSha256": "baddda54e3ad3476929ea741ab0d54bb15b86ac72dc4e8f3e13ffb96232b9c92",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-10-1-0-042.json",
+        "originalSha256": "4b9215a61f00d5b54285d308820f134812a1087ef254e97de000920b89f1ec97",
+        "publicSha256": "4b9215a61f00d5b54285d308820f134812a1087ef254e97de000920b89f1ec97",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-10-1-1-043.json",
+        "originalSha256": "228138dcec57eb3089d1997e2988763f8c5ceddb7cd4af89f4fc1771139ca840",
+        "publicSha256": "228138dcec57eb3089d1997e2988763f8c5ceddb7cd4af89f4fc1771139ca840",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-11-0-0-044.json",
+        "originalSha256": "68e7d9970cd1109bc13ff4454c23c0478aab5fa45769367860980ec99747f978",
+        "publicSha256": "68e7d9970cd1109bc13ff4454c23c0478aab5fa45769367860980ec99747f978",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-11-0-1-045.json",
+        "originalSha256": "b2dd39b12722e9b87380513e634de34336591893b7da09b925bf756ee792c440",
+        "publicSha256": "b2dd39b12722e9b87380513e634de34336591893b7da09b925bf756ee792c440",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-11-1-0-046.json",
+        "originalSha256": "a652dac8a68c5ef08329081af77a4f5b02be363e72ec56017bdb129aa59c491d",
+        "publicSha256": "a652dac8a68c5ef08329081af77a4f5b02be363e72ec56017bdb129aa59c491d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-11-1-1-047.json",
+        "originalSha256": "a75aa382040a9b12956b5e4e15074a1d0a2d059470d4c4b5820068a00f8d3d4b",
+        "publicSha256": "a75aa382040a9b12956b5e4e15074a1d0a2d059470d4c4b5820068a00f8d3d4b",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-12-0-0-048.json",
+        "originalSha256": "6be7883e53692586a4264f39808804eb6bf388a9f9cc29ffdc069e6e50eafb8e",
+        "publicSha256": "6be7883e53692586a4264f39808804eb6bf388a9f9cc29ffdc069e6e50eafb8e",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-12-0-1-049.json",
+        "originalSha256": "70fe940bbcffb13f0372202cd1f07e82ef81a364d76f1b7690d96a736393b013",
+        "publicSha256": "70fe940bbcffb13f0372202cd1f07e82ef81a364d76f1b7690d96a736393b013",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-12-1-0-050.json",
+        "originalSha256": "8f7a0aae3fa3dce63b1de7ac96037eee425ef7e09b34a0e88c22e6b8911f0c26",
+        "publicSha256": "8f7a0aae3fa3dce63b1de7ac96037eee425ef7e09b34a0e88c22e6b8911f0c26",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-12-1-1-051.json",
+        "originalSha256": "7ea67cb25f830bf1a70f4f8616f72bf2d7a9792b55bdfcb9dc30b5298bd2a318",
+        "publicSha256": "7ea67cb25f830bf1a70f4f8616f72bf2d7a9792b55bdfcb9dc30b5298bd2a318",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-13-0-0-052.json",
+        "originalSha256": "264b3d851c281eaa1cf1add8649d2a56a0473a53c73638c602edea9d17d51285",
+        "publicSha256": "264b3d851c281eaa1cf1add8649d2a56a0473a53c73638c602edea9d17d51285",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-13-0-1-053.json",
+        "originalSha256": "6cd026cacedd733a2648863e9da7627ad59d80869f53fd6e843d7ab4d1251b7e",
+        "publicSha256": "6cd026cacedd733a2648863e9da7627ad59d80869f53fd6e843d7ab4d1251b7e",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-13-1-0-054.json",
+        "originalSha256": "8ebbecfc20ca7f824e6ffeb229246d543edf5a40b73c657f96614ee8a5952286",
+        "publicSha256": "8ebbecfc20ca7f824e6ffeb229246d543edf5a40b73c657f96614ee8a5952286",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-13-1-1-055.json",
+        "originalSha256": "e966c19f5b6c67036b4370955c12a24d5cc5f374e53b2458725a9805d722c45b",
+        "publicSha256": "e966c19f5b6c67036b4370955c12a24d5cc5f374e53b2458725a9805d722c45b",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-14-0-0-056.json",
+        "originalSha256": "25729742c8ec8d9bff7549248a7a62618becba6220f83c0f21bd85cd39b5899f",
+        "publicSha256": "25729742c8ec8d9bff7549248a7a62618becba6220f83c0f21bd85cd39b5899f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-14-0-1-057.json",
+        "originalSha256": "643be3078dde3b720de51eb5c25c92552517f127559d139deae891b2711e8220",
+        "publicSha256": "643be3078dde3b720de51eb5c25c92552517f127559d139deae891b2711e8220",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-14-1-0-058.json",
+        "originalSha256": "7a907d446f6b5f132881bae221b019b47672982e1c55760f7ba7ec4ec94d197f",
+        "publicSha256": "7a907d446f6b5f132881bae221b019b47672982e1c55760f7ba7ec4ec94d197f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-14-1-1-059.json",
+        "originalSha256": "87ed10e3bc43d164f0e380f3ff9b5e89ae55227e6966e941fb6c4244de7d04c8",
+        "publicSha256": "87ed10e3bc43d164f0e380f3ff9b5e89ae55227e6966e941fb6c4244de7d04c8",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-15-0-0-060.json",
+        "originalSha256": "4354b251b4b1050cfa9578a5a8cccd53df30072582c4d82a97ee88b5d7191095",
+        "publicSha256": "4354b251b4b1050cfa9578a5a8cccd53df30072582c4d82a97ee88b5d7191095",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-15-0-1-061.json",
+        "originalSha256": "c82b8e785d0fc38621acf3f1cb21ff8cf424b2dd6f2d0127f34c6fbe863cbf66",
+        "publicSha256": "c82b8e785d0fc38621acf3f1cb21ff8cf424b2dd6f2d0127f34c6fbe863cbf66",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-15-1-0-062.json",
+        "originalSha256": "4c00ab89b613378f8431b2f33ffed0c3fcbad23655aad668c21b5381f86ca6f3",
+        "publicSha256": "4c00ab89b613378f8431b2f33ffed0c3fcbad23655aad668c21b5381f86ca6f3",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-15-1-1-063.json",
+        "originalSha256": "af792c70bb7b746fad70fd69cd678b26b1c997fe3053d7da765617354713439b",
+        "publicSha256": "af792c70bb7b746fad70fd69cd678b26b1c997fe3053d7da765617354713439b",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-16-0-0-064.json",
+        "originalSha256": "4fc9b1e8c0c5fb59b86e696950c6aebcb4939c0e6a66ae967c9fb4bf20b16a43",
+        "publicSha256": "4fc9b1e8c0c5fb59b86e696950c6aebcb4939c0e6a66ae967c9fb4bf20b16a43",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-16-0-1-065.json",
+        "originalSha256": "82cece4460331209b34f86aac82a8e8736e54cd9d524e90f78558ea741846e1b",
+        "publicSha256": "82cece4460331209b34f86aac82a8e8736e54cd9d524e90f78558ea741846e1b",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-16-1-0-066.json",
+        "originalSha256": "7550249567a9e46d6ea7bd469c3a3c031db2eb4c99fa7f2bf38e615f1b6f702a",
+        "publicSha256": "7550249567a9e46d6ea7bd469c3a3c031db2eb4c99fa7f2bf38e615f1b6f702a",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-16-1-1-067.json",
+        "originalSha256": "fd7c562ae6e6e9b07ac7140a6827d9f6ef412a472e0f1badc448c0a246b2218f",
+        "publicSha256": "fd7c562ae6e6e9b07ac7140a6827d9f6ef412a472e0f1badc448c0a246b2218f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-17-0-0-068.json",
+        "originalSha256": "a328b1ff0217a21e41a4477512be64ad8e1f37f96b88514c10513f33a40a56a4",
+        "publicSha256": "a328b1ff0217a21e41a4477512be64ad8e1f37f96b88514c10513f33a40a56a4",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-17-0-1-069.json",
+        "originalSha256": "6f561adf4096f8b9b6ececeb46e1c7c131e55be412b84e1aae9a9df53a31b2f2",
+        "publicSha256": "6f561adf4096f8b9b6ececeb46e1c7c131e55be412b84e1aae9a9df53a31b2f2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-17-1-0-070.json",
+        "originalSha256": "017f70b4ba7d9d66e13aedab03de1d38cc9ca5f593612828f38ebffcbe2c14d2",
+        "publicSha256": "017f70b4ba7d9d66e13aedab03de1d38cc9ca5f593612828f38ebffcbe2c14d2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-17-1-1-071.json",
+        "originalSha256": "82dd90b566597229ff1002fb6d4376f6f8d423261c8db19573aa07f2f6c8f0c8",
+        "publicSha256": "82dd90b566597229ff1002fb6d4376f6f8d423261c8db19573aa07f2f6c8f0c8",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-18-0-0-072.json",
+        "originalSha256": "545e4609ab1eaf892b106d16903aaffedcffdd61c0d6e3ab1cf920d17fe7eeff",
+        "publicSha256": "545e4609ab1eaf892b106d16903aaffedcffdd61c0d6e3ab1cf920d17fe7eeff",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-18-0-1-073.json",
+        "originalSha256": "2743f62fdaa1c05160f33c7f1f7cd40abe514743ee6f5faff1f86673bfa0be14",
+        "publicSha256": "2743f62fdaa1c05160f33c7f1f7cd40abe514743ee6f5faff1f86673bfa0be14",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-18-1-0-074.json",
+        "originalSha256": "f8ef83ee79504f8a29f3de2fe5466832955380549826c5e8ab50e950e55d2320",
+        "publicSha256": "f8ef83ee79504f8a29f3de2fe5466832955380549826c5e8ab50e950e55d2320",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-18-1-1-075.json",
+        "originalSha256": "cb4dbd7973de475a45771c15a1b2e44c506e7b32eb3efa2e2f35f89ab799c53b",
+        "publicSha256": "cb4dbd7973de475a45771c15a1b2e44c506e7b32eb3efa2e2f35f89ab799c53b",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-19-0-0-076.json",
+        "originalSha256": "1dd5cfe52bb7c163d750f8b62f8827a288d88356a2be7eb135be404df167ec07",
+        "publicSha256": "1dd5cfe52bb7c163d750f8b62f8827a288d88356a2be7eb135be404df167ec07",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-19-0-1-077.json",
+        "originalSha256": "15aa7f1ac647b6952331a50b0633ac945756590ec9f518262b5558f7d163de08",
+        "publicSha256": "15aa7f1ac647b6952331a50b0633ac945756590ec9f518262b5558f7d163de08",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-19-1-0-078.json",
+        "originalSha256": "938679b7399618a86696014cbf70f80c270a8d778c303fda68ec6820c8b8f981",
+        "publicSha256": "938679b7399618a86696014cbf70f80c270a8d778c303fda68ec6820c8b8f981",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-19-1-1-079.json",
+        "originalSha256": "b7589b556584ef3bb07937400114fda2a426a6e7ce0a29c084c9e8460e984f2d",
+        "publicSha256": "b7589b556584ef3bb07937400114fda2a426a6e7ce0a29c084c9e8460e984f2d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-20-0-0-080.json",
+        "originalSha256": "22d8870d634de65135952fcaf5f602476d05e998b7ecbe131ba6d691e717e399",
+        "publicSha256": "22d8870d634de65135952fcaf5f602476d05e998b7ecbe131ba6d691e717e399",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-20-0-1-081.json",
+        "originalSha256": "bd4c3c5f6f0d75f5377e08316a010deaddd8b5d4f63090d1d865fef45e309468",
+        "publicSha256": "bd4c3c5f6f0d75f5377e08316a010deaddd8b5d4f63090d1d865fef45e309468",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-20-1-0-082.json",
+        "originalSha256": "1dfa8f6be0915be0c582b50f0b7d85d4ae61c8a59b1c7d03f06e31d509306aa7",
+        "publicSha256": "1dfa8f6be0915be0c582b50f0b7d85d4ae61c8a59b1c7d03f06e31d509306aa7",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-20-1-1-083.json",
+        "originalSha256": "947eaebcdbdcf4cee4a9a7e688a0cac30aa2e96cba21514854a90722f31bed11",
+        "publicSha256": "947eaebcdbdcf4cee4a9a7e688a0cac30aa2e96cba21514854a90722f31bed11",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-21-0-0-084.json",
+        "originalSha256": "0390c5e7c21d8f271d06bfbd2b1165036bec3cbbac8464dceb094440cb8e7064",
+        "publicSha256": "0390c5e7c21d8f271d06bfbd2b1165036bec3cbbac8464dceb094440cb8e7064",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-21-0-1-085.json",
+        "originalSha256": "316fa61aa0ea507c28a335d9a63880deafdf573a2440e1ad571be145f7f337ea",
+        "publicSha256": "316fa61aa0ea507c28a335d9a63880deafdf573a2440e1ad571be145f7f337ea",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-21-1-0-086.json",
+        "originalSha256": "22b769830bfa38ec278be384deb82284866f08ce8137ee310fd6f8c1ef5c891e",
+        "publicSha256": "22b769830bfa38ec278be384deb82284866f08ce8137ee310fd6f8c1ef5c891e",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-21-1-1-087.json",
+        "originalSha256": "d96fd480a4f76d1608cd25ae975a4368f6f7b628270c0e2c62c288e2a4683fc0",
+        "publicSha256": "d96fd480a4f76d1608cd25ae975a4368f6f7b628270c0e2c62c288e2a4683fc0",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-22-0-0-088.json",
+        "originalSha256": "9498f018c3c733009f8745062139d60c17f80ec569c64af3308ea53cd5ccefce",
+        "publicSha256": "9498f018c3c733009f8745062139d60c17f80ec569c64af3308ea53cd5ccefce",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-22-0-1-089.json",
+        "originalSha256": "855cd7753d3d30c44c63e8d2a6e1041a6c2e03935a349a6bc071517725cf3bb3",
+        "publicSha256": "855cd7753d3d30c44c63e8d2a6e1041a6c2e03935a349a6bc071517725cf3bb3",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-22-1-0-090.json",
+        "originalSha256": "b1f3f17fbe6580e4985da4f7a132e543ee56674de03ac07923ebabf6d02d691f",
+        "publicSha256": "b1f3f17fbe6580e4985da4f7a132e543ee56674de03ac07923ebabf6d02d691f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-22-1-1-091.json",
+        "originalSha256": "0a46f584defc185be7a9cd98122b6fa08acfce4365092d353b3a9eb44b14f7e1",
+        "publicSha256": "0a46f584defc185be7a9cd98122b6fa08acfce4365092d353b3a9eb44b14f7e1",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-23-0-0-092.json",
+        "originalSha256": "c3678e2cdc764c8ef4af5f5c9b691384a4ee9d530c45c2cd147a8f104161649f",
+        "publicSha256": "c3678e2cdc764c8ef4af5f5c9b691384a4ee9d530c45c2cd147a8f104161649f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-23-0-1-093.json",
+        "originalSha256": "632a7be6b50ef79aa97dc4aca06af530cada6848fd621be9f7cff415435edf28",
+        "publicSha256": "632a7be6b50ef79aa97dc4aca06af530cada6848fd621be9f7cff415435edf28",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-23-1-0-094.json",
+        "originalSha256": "e67450d2d11a17e505ad234a5019c1ea56f7d52bc82961b416e2a35db340cf59",
+        "publicSha256": "e67450d2d11a17e505ad234a5019c1ea56f7d52bc82961b416e2a35db340cf59",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-23-1-1-095.json",
+        "originalSha256": "65f05270ea591616e37f59d94304f96a49292862ecd6061b42ee11fe3c03b450",
+        "publicSha256": "65f05270ea591616e37f59d94304f96a49292862ecd6061b42ee11fe3c03b450",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-24-0-0-096.json",
+        "originalSha256": "7487e8c22e67917128346a94993feffe59151cb308355a9b8437464fe19167fd",
+        "publicSha256": "7487e8c22e67917128346a94993feffe59151cb308355a9b8437464fe19167fd",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-24-0-1-097.json",
+        "originalSha256": "5b790e51606280825219eab7e53dfbe4b21679f99f0e399e8a8eba26cf8230bf",
+        "publicSha256": "5b790e51606280825219eab7e53dfbe4b21679f99f0e399e8a8eba26cf8230bf",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-24-1-0-098.json",
+        "originalSha256": "309c226214c80f1d998ec35115723be1503398d821a28525010ec9e4cf3b10f0",
+        "publicSha256": "309c226214c80f1d998ec35115723be1503398d821a28525010ec9e4cf3b10f0",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-24-1-1-099.json",
+        "originalSha256": "dc62b4175ee1ec37737de97cff9686f63016f778a4505b86d5f82d01f1f5f19f",
+        "publicSha256": "dc62b4175ee1ec37737de97cff9686f63016f778a4505b86d5f82d01f1f5f19f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-25-0-0-100.json",
+        "originalSha256": "45ab790f28eead3013ba5a28f20ce0badb881fa48e277a9cdb03da068a56d42a",
+        "publicSha256": "45ab790f28eead3013ba5a28f20ce0badb881fa48e277a9cdb03da068a56d42a",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-25-0-1-101.json",
+        "originalSha256": "60ca8e850cb8edafda89893e7c15a132fad8ee120d135e5ca41b6bc23c2d45e8",
+        "publicSha256": "60ca8e850cb8edafda89893e7c15a132fad8ee120d135e5ca41b6bc23c2d45e8",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-25-1-0-102.json",
+        "originalSha256": "26744e75e25e5b2c727cbc9c93323531842cff6c0725bbf598d1452d03d6bb70",
+        "publicSha256": "26744e75e25e5b2c727cbc9c93323531842cff6c0725bbf598d1452d03d6bb70",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-25-1-1-103.json",
+        "originalSha256": "0203ddbdf90d5182922bd14b53dbb8a10b03e81e5e5d78bcdecce5ee44c3cedd",
+        "publicSha256": "0203ddbdf90d5182922bd14b53dbb8a10b03e81e5e5d78bcdecce5ee44c3cedd",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-26-0-0-104.json",
+        "originalSha256": "c0ffe47772d129855d95ac80cc935141ab6aa9b2b4ba42e957fde266a3339b9c",
+        "publicSha256": "c0ffe47772d129855d95ac80cc935141ab6aa9b2b4ba42e957fde266a3339b9c",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-26-0-1-105.json",
+        "originalSha256": "79dddbbcf440e4dd47c6430bea3c55425e38c1bd6eda308610eb4489dd9f1e6f",
+        "publicSha256": "79dddbbcf440e4dd47c6430bea3c55425e38c1bd6eda308610eb4489dd9f1e6f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-26-1-0-106.json",
+        "originalSha256": "7e482bfa3b3ca0417de3e9f1e5a56b266d531c61ff34c189288346da3bf21a67",
+        "publicSha256": "7e482bfa3b3ca0417de3e9f1e5a56b266d531c61ff34c189288346da3bf21a67",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-26-1-1-107.json",
+        "originalSha256": "37a3a547cc5f672ca78a8558c755d2c144216d69d6daf9f9e6060d2859d53435",
+        "publicSha256": "37a3a547cc5f672ca78a8558c755d2c144216d69d6daf9f9e6060d2859d53435",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-27-0-0-108.json",
+        "originalSha256": "c2afad71c87705afd13b3bbfcd5117bab79bbe286dfa24905bcdcaf855382eea",
+        "publicSha256": "c2afad71c87705afd13b3bbfcd5117bab79bbe286dfa24905bcdcaf855382eea",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-27-0-1-109.json",
+        "originalSha256": "b2d30d12f70e0c97f15afef7fbf39b4e05768e31948401b70e05e5bc2135697d",
+        "publicSha256": "b2d30d12f70e0c97f15afef7fbf39b4e05768e31948401b70e05e5bc2135697d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-27-1-0-110.json",
+        "originalSha256": "eda59b2b26614a497385b5dc3b2d0c00319a51c4546651143f4a5c040c9065cf",
+        "publicSha256": "eda59b2b26614a497385b5dc3b2d0c00319a51c4546651143f4a5c040c9065cf",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-27-1-1-111.json",
+        "originalSha256": "5c028df9e9eb9e14567f7b5884d53c9c4de791dc82b3c9d2e770c74a07b76996",
+        "publicSha256": "5c028df9e9eb9e14567f7b5884d53c9c4de791dc82b3c9d2e770c74a07b76996",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-28-0-0-112.json",
+        "originalSha256": "21bace4935373c1797a5841597ccfc30904cea9def7a62258c3a29e18598715c",
+        "publicSha256": "21bace4935373c1797a5841597ccfc30904cea9def7a62258c3a29e18598715c",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-28-0-1-113.json",
+        "originalSha256": "01a57a1fd46af2eb90d72ac9b2ecd435cd2501316206d3567054bd3e1c4962f8",
+        "publicSha256": "01a57a1fd46af2eb90d72ac9b2ecd435cd2501316206d3567054bd3e1c4962f8",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-28-1-0-114.json",
+        "originalSha256": "2fa86ba9209323c8ab5373abfed22dac4cbf11d973e47a29bc579933f454d904",
+        "publicSha256": "2fa86ba9209323c8ab5373abfed22dac4cbf11d973e47a29bc579933f454d904",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-28-1-1-115.json",
+        "originalSha256": "a33b5f33439194b6769ca3d9cb331651d2303c8b9bc640c93019b00203662f0b",
+        "publicSha256": "a33b5f33439194b6769ca3d9cb331651d2303c8b9bc640c93019b00203662f0b",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-29-0-0-116.json",
+        "originalSha256": "dbdb040d4a4811f92aae4f5b417640a72f773336b73f498ac2e5b43d1b51faa3",
+        "publicSha256": "dbdb040d4a4811f92aae4f5b417640a72f773336b73f498ac2e5b43d1b51faa3",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-29-0-1-117.json",
+        "originalSha256": "6e3b646d2f9f4b92c922c3a6559d7b18edb3aad5f2039566a366678ecae5186a",
+        "publicSha256": "6e3b646d2f9f4b92c922c3a6559d7b18edb3aad5f2039566a366678ecae5186a",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-29-1-0-118.json",
+        "originalSha256": "ce1ffc583150a373969cfe83c48b963fc9c4e473188352a04215cb3f6f5adc58",
+        "publicSha256": "ce1ffc583150a373969cfe83c48b963fc9c4e473188352a04215cb3f6f5adc58",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-29-1-1-119.json",
+        "originalSha256": "9bda9b57ca7a41edb923144dfc147efabcf12cf11ffc77cb7a26cc8dad7a5bf5",
+        "publicSha256": "9bda9b57ca7a41edb923144dfc147efabcf12cf11ffc77cb7a26cc8dad7a5bf5",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-30-0-0-120.json",
+        "originalSha256": "53a8e8da6abaf5138a01884c16d8b8f74e7e0abd1d544d6fd81a1f59d1759caa",
+        "publicSha256": "53a8e8da6abaf5138a01884c16d8b8f74e7e0abd1d544d6fd81a1f59d1759caa",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-30-0-1-121.json",
+        "originalSha256": "05f5b4eaab375c827206f49e580dde8cb3a754d9c391dfe8457132f6dadffdc3",
+        "publicSha256": "05f5b4eaab375c827206f49e580dde8cb3a754d9c391dfe8457132f6dadffdc3",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-30-1-0-122.json",
+        "originalSha256": "dde0eee08e63897e21d8f093e41d56b28cb83ebacab3b32392e066f588ca63ac",
+        "publicSha256": "dde0eee08e63897e21d8f093e41d56b28cb83ebacab3b32392e066f588ca63ac",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-30-1-1-123.json",
+        "originalSha256": "454ef85191849c0dcf4328fe79ba4df80dcc7d9971af6e4aebae78be991faaa6",
+        "publicSha256": "454ef85191849c0dcf4328fe79ba4df80dcc7d9971af6e4aebae78be991faaa6",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-31-0-0-124.json",
+        "originalSha256": "3faa2a2603b46d0530bdee804c6528fe17828fbba47c64511f46602606bf7301",
+        "publicSha256": "3faa2a2603b46d0530bdee804c6528fe17828fbba47c64511f46602606bf7301",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-31-0-1-125.json",
+        "originalSha256": "ec1463c1451fa2c1a81d0ebb8ba428fef67da2c651a87b2b8b9152b77ee0b2d6",
+        "publicSha256": "ec1463c1451fa2c1a81d0ebb8ba428fef67da2c651a87b2b8b9152b77ee0b2d6",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-31-1-0-126.json",
+        "originalSha256": "5837710400cd6ed806d3051e607e268abbf0f82b2506bd150cf1ff093c594cab",
+        "publicSha256": "5837710400cd6ed806d3051e607e268abbf0f82b2506bd150cf1ff093c594cab",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-31-1-1-127.json",
+        "originalSha256": "22bfac24ae899d91ede931b2fa6a681e5b26be9c854a2a96c1eb129aff4097e2",
+        "publicSha256": "22bfac24ae899d91ede931b2fa6a681e5b26be9c854a2a96c1eb129aff4097e2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-32-0-0-128.json",
+        "originalSha256": "83b887a657f8e5f8a1ffde509c3d04d49c6af1d4d1464853bb7edd16d3ebb04f",
+        "publicSha256": "83b887a657f8e5f8a1ffde509c3d04d49c6af1d4d1464853bb7edd16d3ebb04f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-32-0-1-129.json",
+        "originalSha256": "3a4e1a605a9971b766a504f1f88c931e8f3be1095158f6328cf0b17d4c4d5639",
+        "publicSha256": "3a4e1a605a9971b766a504f1f88c931e8f3be1095158f6328cf0b17d4c4d5639",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-32-1-0-130.json",
+        "originalSha256": "60e821e4ad73d01dc07b50a414e95aedf4786af3e0bb1385342d76dacc4c4420",
+        "publicSha256": "60e821e4ad73d01dc07b50a414e95aedf4786af3e0bb1385342d76dacc4c4420",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-32-1-1-131.json",
+        "originalSha256": "4b692d1945ac5978f2c62e4bbebebfa9dbd58c7b96caef6c891279075dbfb9e2",
+        "publicSha256": "4b692d1945ac5978f2c62e4bbebebfa9dbd58c7b96caef6c891279075dbfb9e2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-33-0-0-132.json",
+        "originalSha256": "0c49e45dea184d7bda251d68a73dda0fbeb2adf7a5b6318e2c5459fa9d95ab8f",
+        "publicSha256": "0c49e45dea184d7bda251d68a73dda0fbeb2adf7a5b6318e2c5459fa9d95ab8f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-33-0-1-133.json",
+        "originalSha256": "107df6eaf764e25ecafcf1c8a72915bc829b4190222e096e904f45bca1a2148d",
+        "publicSha256": "107df6eaf764e25ecafcf1c8a72915bc829b4190222e096e904f45bca1a2148d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-33-1-0-134.json",
+        "originalSha256": "27caad7879d3be0e2899cc2d8318259a023bdb609346977c4943ab6398b9eba8",
+        "publicSha256": "27caad7879d3be0e2899cc2d8318259a023bdb609346977c4943ab6398b9eba8",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-33-1-1-135.json",
+        "originalSha256": "f6f3939cfd74e2553fd396496740188e3c1d56a6953de4825fe980fc2d2f0e60",
+        "publicSha256": "f6f3939cfd74e2553fd396496740188e3c1d56a6953de4825fe980fc2d2f0e60",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-34-0-0-136.json",
+        "originalSha256": "a80a99249e7183d0baf5e619ac40bc2c3dc0a62e0b42b1d0ed3755e51f47c0ae",
+        "publicSha256": "a80a99249e7183d0baf5e619ac40bc2c3dc0a62e0b42b1d0ed3755e51f47c0ae",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-34-0-1-137.json",
+        "originalSha256": "3bd93b057341a7810995be151186ab793de2a1be805148a9ed483be563ba44b2",
+        "publicSha256": "3bd93b057341a7810995be151186ab793de2a1be805148a9ed483be563ba44b2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-34-1-0-138.json",
+        "originalSha256": "2a0521275ea4a5be216f947ac16ec3e718f792780ae307d9ed9a1a621b4c3435",
+        "publicSha256": "2a0521275ea4a5be216f947ac16ec3e718f792780ae307d9ed9a1a621b4c3435",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-34-1-1-139.json",
+        "originalSha256": "643449697c5132547ac30c5bf1917a78e94ce0b560816e0452fc955fecf1cb7f",
+        "publicSha256": "643449697c5132547ac30c5bf1917a78e94ce0b560816e0452fc955fecf1cb7f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-35-0-0-140.json",
+        "originalSha256": "be1366452bc0752861a61b0b6b9f3771d5d001c13d0009f42a3117607d67fda8",
+        "publicSha256": "be1366452bc0752861a61b0b6b9f3771d5d001c13d0009f42a3117607d67fda8",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-35-0-1-141.json",
+        "originalSha256": "5b01439419bcb44faf40c1fa997fa4116332fe2d557293b2184a3ad61e133871",
+        "publicSha256": "5b01439419bcb44faf40c1fa997fa4116332fe2d557293b2184a3ad61e133871",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-35-1-0-142.json",
+        "originalSha256": "2385d8ad83416e6c12049250156097bc9e06279a74f4ca165d4f691af52ffd84",
+        "publicSha256": "2385d8ad83416e6c12049250156097bc9e06279a74f4ca165d4f691af52ffd84",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-35-1-1-143.json",
+        "originalSha256": "16e11d6d7da99b8b0e1a861fa4494cbd628914cabfd31e907319f7019cd35933",
+        "publicSha256": "16e11d6d7da99b8b0e1a861fa4494cbd628914cabfd31e907319f7019cd35933",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-36-0-0-144.json",
+        "originalSha256": "ecc4195d8f57bcc969e9eb30f94ed3da02e78e893ce1e2642bff331ca4350b6d",
+        "publicSha256": "ecc4195d8f57bcc969e9eb30f94ed3da02e78e893ce1e2642bff331ca4350b6d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-36-0-1-145.json",
+        "originalSha256": "787dc1844d47f54c39ebfc15793aacae59fdb23360d572e038b9465f7a5880b9",
+        "publicSha256": "787dc1844d47f54c39ebfc15793aacae59fdb23360d572e038b9465f7a5880b9",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-36-1-0-146.json",
+        "originalSha256": "ec0c155365f1223b5836768e5d052cd9c2f41ea6321aee81cbb8178fc434f94d",
+        "publicSha256": "ec0c155365f1223b5836768e5d052cd9c2f41ea6321aee81cbb8178fc434f94d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-36-1-1-147.json",
+        "originalSha256": "14194e66e5590aa4fc4d20ebcf1d719aec94fa687fcdcb9703d32ba985723d84",
+        "publicSha256": "14194e66e5590aa4fc4d20ebcf1d719aec94fa687fcdcb9703d32ba985723d84",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-37-0-0-148.json",
+        "originalSha256": "c4b42ef651738ec96388b21cfa0eef7cae92a1a47341af590a59267ec853c4c2",
+        "publicSha256": "c4b42ef651738ec96388b21cfa0eef7cae92a1a47341af590a59267ec853c4c2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-37-0-1-149.json",
+        "originalSha256": "b6e173dc3376143399107d69d8dbb4d05fd0f357cc54c3fd6e49707fd35bb0aa",
+        "publicSha256": "b6e173dc3376143399107d69d8dbb4d05fd0f357cc54c3fd6e49707fd35bb0aa",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-37-1-0-150.json",
+        "originalSha256": "416dee969fb117e762e2e97ba3f1f7b1549edda468251fca8b16284bbf2f8ddf",
+        "publicSha256": "416dee969fb117e762e2e97ba3f1f7b1549edda468251fca8b16284bbf2f8ddf",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-37-1-1-151.json",
+        "originalSha256": "f1e2b062538e8970c48f022d2bfcdb77133df7506bd118664d460d1aaec3f67d",
+        "publicSha256": "f1e2b062538e8970c48f022d2bfcdb77133df7506bd118664d460d1aaec3f67d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-38-0-0-152.json",
+        "originalSha256": "83f6c83a35cc64f48a81dc5b862ed7a2058b7f59b9673df9369cd00173e75b35",
+        "publicSha256": "83f6c83a35cc64f48a81dc5b862ed7a2058b7f59b9673df9369cd00173e75b35",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-38-0-1-153.json",
+        "originalSha256": "0b0d14f938dbd1e4ae1b1c35928c955d6bde944fd117d3b796f330e7c7b63a74",
+        "publicSha256": "0b0d14f938dbd1e4ae1b1c35928c955d6bde944fd117d3b796f330e7c7b63a74",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-38-1-0-154.json",
+        "originalSha256": "0d1fc4f1c7680f1ed9ad5d040688f2230704831c849dd3e6c4778a69c15f8c13",
+        "publicSha256": "0d1fc4f1c7680f1ed9ad5d040688f2230704831c849dd3e6c4778a69c15f8c13",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-38-1-1-155.json",
+        "originalSha256": "a0644c292b4a487ce2645fb6cda535905a869dd3fd1a6dcda106fbe441f75436",
+        "publicSha256": "a0644c292b4a487ce2645fb6cda535905a869dd3fd1a6dcda106fbe441f75436",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-39-0-0-156.json",
+        "originalSha256": "1b11e4e801bae9fc26f3494f7d363dd1ad8d7234f00d821e0b19198d5f7c16cb",
+        "publicSha256": "1b11e4e801bae9fc26f3494f7d363dd1ad8d7234f00d821e0b19198d5f7c16cb",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-39-0-1-157.json",
+        "originalSha256": "93c881d142e759e7f998c36a7f63878a1af1d8c2d26ad2eea8b122e33c025679",
+        "publicSha256": "93c881d142e759e7f998c36a7f63878a1af1d8c2d26ad2eea8b122e33c025679",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-39-1-0-158.json",
+        "originalSha256": "af6f84b3e31112f9d5a0d98fa979b30a66ea81a069b176ac1fab199fc5d4c96c",
+        "publicSha256": "af6f84b3e31112f9d5a0d98fa979b30a66ea81a069b176ac1fab199fc5d4c96c",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-39-1-1-159.json",
+        "originalSha256": "14c05bfb4e73fdec1aebd2495c5c80a22c46561a6c3ee2c01f7c1c29d0dc662a",
+        "publicSha256": "14c05bfb4e73fdec1aebd2495c5c80a22c46561a6c3ee2c01f7c1c29d0dc662a",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-40-0-0-160.json",
+        "originalSha256": "f6d6e2de31ca3341b11053833ce61c6022f75f6d46f669c9629ace4b5786ec49",
+        "publicSha256": "f6d6e2de31ca3341b11053833ce61c6022f75f6d46f669c9629ace4b5786ec49",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-40-0-1-161.json",
+        "originalSha256": "c6833a6f4abddc734b32c3445aa31e032d45b223f06105c165602a28534b7802",
+        "publicSha256": "c6833a6f4abddc734b32c3445aa31e032d45b223f06105c165602a28534b7802",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-40-1-0-162.json",
+        "originalSha256": "99c3a25d5b0c2d1a7728ebd649d9ac0d782b09e6da60f39c2bad51e4630d9e1c",
+        "publicSha256": "99c3a25d5b0c2d1a7728ebd649d9ac0d782b09e6da60f39c2bad51e4630d9e1c",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-40-1-1-163.json",
+        "originalSha256": "bc1f3305b5383fb592483aca5b61b9b4bd050b72ce8df47419e4c0f60c3a20c8",
+        "publicSha256": "bc1f3305b5383fb592483aca5b61b9b4bd050b72ce8df47419e4c0f60c3a20c8",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-41-0-0-164.json",
+        "originalSha256": "ec71bfd7a8c01a21ecdff09cff6a627e46ab2b1b1361946f8bc668a1929dca17",
+        "publicSha256": "ec71bfd7a8c01a21ecdff09cff6a627e46ab2b1b1361946f8bc668a1929dca17",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-41-0-1-165.json",
+        "originalSha256": "cd46eb8ce90ff64377be680a83419f192c10bf1b823cec0b76bc059666e16fda",
+        "publicSha256": "cd46eb8ce90ff64377be680a83419f192c10bf1b823cec0b76bc059666e16fda",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-41-1-0-166.json",
+        "originalSha256": "ddfd3b56730d43358b71c66029a20ef3031089e73aec8b75bbd1a40cae15e4ac",
+        "publicSha256": "ddfd3b56730d43358b71c66029a20ef3031089e73aec8b75bbd1a40cae15e4ac",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-41-1-1-167.json",
+        "originalSha256": "b997f995f241feb13c96eab541c10fa716d73dd7d3801d22a6beea4616b5d69c",
+        "publicSha256": "b997f995f241feb13c96eab541c10fa716d73dd7d3801d22a6beea4616b5d69c",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-42-0-0-168.json",
+        "originalSha256": "b412f149d0fa120fb06e053696e1aec2d0ae7752a8627e18baa5988fde5257a0",
+        "publicSha256": "b412f149d0fa120fb06e053696e1aec2d0ae7752a8627e18baa5988fde5257a0",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-42-0-1-169.json",
+        "originalSha256": "7277ac3e90a08a8508b4fad53a42c63907bf4e52374b989fc2e1a576281c2c84",
+        "publicSha256": "7277ac3e90a08a8508b4fad53a42c63907bf4e52374b989fc2e1a576281c2c84",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-42-1-0-170.json",
+        "originalSha256": "bdeca52e8d97db317dbd4c5765f1a1d6c17fff60208e074c41d1854387a82ddc",
+        "publicSha256": "bdeca52e8d97db317dbd4c5765f1a1d6c17fff60208e074c41d1854387a82ddc",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-42-1-1-171.json",
+        "originalSha256": "f29038ded1bee46407f0d93007b139317177ea493df569ec161ccc777d6e8400",
+        "publicSha256": "f29038ded1bee46407f0d93007b139317177ea493df569ec161ccc777d6e8400",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-43-0-0-172.json",
+        "originalSha256": "d4940070e9525ae21a24a2100d9f185047620bd8af3c1cb8306a81e14da07f8d",
+        "publicSha256": "d4940070e9525ae21a24a2100d9f185047620bd8af3c1cb8306a81e14da07f8d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-43-0-1-173.json",
+        "originalSha256": "272c67cec93fc1798267013d47016c98e094a90073228a50a1b81a2762c4e427",
+        "publicSha256": "272c67cec93fc1798267013d47016c98e094a90073228a50a1b81a2762c4e427",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-43-1-0-174.json",
+        "originalSha256": "d848762060bceca872e7e096a08c53d1ef827f7c45c6b91907d0543fad81fc48",
+        "publicSha256": "d848762060bceca872e7e096a08c53d1ef827f7c45c6b91907d0543fad81fc48",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-43-1-1-175.json",
+        "originalSha256": "c6b24b488f9fe16a4c2493208202b37ce8675fafb24c71b4b5982326a5d162e0",
+        "publicSha256": "c6b24b488f9fe16a4c2493208202b37ce8675fafb24c71b4b5982326a5d162e0",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-44-0-0-176.json",
+        "originalSha256": "e3816562beeea6fa9d4f611277ae46c2db72e79d54f560cecf2cc7dd069c2d8f",
+        "publicSha256": "e3816562beeea6fa9d4f611277ae46c2db72e79d54f560cecf2cc7dd069c2d8f",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-44-0-1-177.json",
+        "originalSha256": "745805b61b8619edab6b323818bf3764d1022c27f62ff2e8f0b110caf00335f0",
+        "publicSha256": "745805b61b8619edab6b323818bf3764d1022c27f62ff2e8f0b110caf00335f0",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-44-1-0-178.json",
+        "originalSha256": "b127c94d590fb4ab25b4f0981eb3fdf056a51c2d14cec4555429081ae8426325",
+        "publicSha256": "b127c94d590fb4ab25b4f0981eb3fdf056a51c2d14cec4555429081ae8426325",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-44-1-1-179.json",
+        "originalSha256": "2f77b9189d8481797e53f726de7101f23678017bf6581a4e814e986780c1f458",
+        "publicSha256": "2f77b9189d8481797e53f726de7101f23678017bf6581a4e814e986780c1f458",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-45-0-0-180.json",
+        "originalSha256": "4411666e7c51e463c91c5ad0ffb653689f31b73d46fbc534f768f830353b81f9",
+        "publicSha256": "4411666e7c51e463c91c5ad0ffb653689f31b73d46fbc534f768f830353b81f9",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-45-0-1-181.json",
+        "originalSha256": "82fd0ad8812bf43e77f29e88c5653417e1423a8533f5256aaf59217d8762ea27",
+        "publicSha256": "82fd0ad8812bf43e77f29e88c5653417e1423a8533f5256aaf59217d8762ea27",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-45-1-0-182.json",
+        "originalSha256": "1b8392653599eb173aa210e59083a5943e29710a0d0ba3bcd42a7a76d557e541",
+        "publicSha256": "1b8392653599eb173aa210e59083a5943e29710a0d0ba3bcd42a7a76d557e541",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-45-1-1-183.json",
+        "originalSha256": "62aa422fb696f3659ebd2e07f698625cadfd63f9e7f651f50c2cdefd39afd88d",
+        "publicSha256": "62aa422fb696f3659ebd2e07f698625cadfd63f9e7f651f50c2cdefd39afd88d",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-46-0-0-184.json",
+        "originalSha256": "19072726bec53d562d70545b11717fb38e7cfbb33d2c6af96c3f5eeff0adb0c0",
+        "publicSha256": "19072726bec53d562d70545b11717fb38e7cfbb33d2c6af96c3f5eeff0adb0c0",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-46-0-1-185.json",
+        "originalSha256": "3510ac4c091676cf2f8a5d79f96f96bdabe7d5a679eb77056564979506729f54",
+        "publicSha256": "3510ac4c091676cf2f8a5d79f96f96bdabe7d5a679eb77056564979506729f54",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-46-1-0-186.json",
+        "originalSha256": "2c669f74231749d5d6168e00235c131570d1fe2128df796a94d7da8516346fa2",
+        "publicSha256": "2c669f74231749d5d6168e00235c131570d1fe2128df796a94d7da8516346fa2",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "Pre-46-1-1-187.json",
+        "originalSha256": "fabda60924de6c16d6ed098ab70f648dee50ea4d6dff31875f4824e30cf805bf",
+        "publicSha256": "fabda60924de6c16d6ed098ab70f648dee50ea4d6dff31875f4824e30cf805bf",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      },
+      {
+        "file": "premarked_sweep.py",
+        "originalSha256": "1f136e89951481d9bf9389be3a1fbcd7b689cf93f1a613173d433e7c4785ccde",
+        "publicSha256": "a902982621c33e66b7fa6f95a1e05f5ec3dbbb5eb7cdb80ce60d5b1564615cfd",
+        "transformation": "UTF-8/LF and whitespace normalization; accept explicit profile file path, original hash guard unchanged"
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "54e73cd10358b3ea8510c16450ac2353e4a2ce79134e76251e0b6fe60905d7e4",
+        "publicSha256": "e6866fd322aa8addcf7bbac89324cc04eac2ce158bf0eae3542506c70cbaa4e3",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "sweep.json",
+        "originalSha256": "f89492914b421e8ccfb6ae89c313c1f24c9adbc3110a3f7db4ba1b993a6fc836",
+        "publicSha256": "f89492914b421e8ccfb6ae89c313c1f24c9adbc3110a3f7db4ba1b993a6fc836",
+        "transformation": "byte-identical source certificate/receipt (internal SHA-256 links preserved)"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-ConstantSliceNonattainment-2026-12-25",
+    "originalManifestSha256": "4563570f9fce92df791962c098e6fc1f7d151c4647c72e5ac2b4fc8f5def38ed",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "7c49807875b62161a84ed37070e553b1b799d9ca8e7c018fa915831189c1bd24",
+        "publicSha256": "07c2f299533de7f457dc544669f651e5967f50a881f6b3532a65c01743107f74",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "9b68ba02e15345584c6442ef912068754f27fea04d63974cf23f6f7ab1dafbd2",
+        "publicSha256": "67f9c4f26b92134eac34e0f56862a3f692365514d5505cb8f9ecf54160353f1b",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "543c060a87a691f1cd6ce35e7c17bca0124fe4fa3866202c12e4e8cf7b8587ef",
+        "publicSha256": "08b3e67d43c5f8967cab0a28f71c3ea79e9640b08baf2f86a98da678161d1c47",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-SignPureRoot-2026-12-25",
+    "originalManifestSha256": "a3a3c10c8ff775eb63e58197cb3046ad16a394979c186f2d02c86b7c5ca3af1f",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "753693223fad8f417a2d197d199927cc9929ad2753705c4ac6a515c479a943bd",
+        "publicSha256": "473dd94042884cd7eedff4609173817aded95069aaa1676840888492a6d333b1",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "80a650903dce0aae8ae2ab2da6cea9197df4257b4a43ed52a6ab4db87f3ab516",
+        "publicSha256": "6d1ebc8d587a3e711c918a1b5c709cc062cb44c0baa001d35055c4a510b60b7b",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "search.py",
+        "originalSha256": "28a50be0f67981cb8e448c812e66fd1df5e3582cdd3f5e3dc5a1fb1e4bc7ead6",
+        "publicSha256": "00eaf2753dfbb6d29fd3b6a8f8ce64ba6b51fa49fd6d6fb0dd7f22604ba926e2",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify-result.json",
+        "originalSha256": "fc62d37b8d9e614006ab36a19da3a6961d51c2b65581e7490fa4657bc023654f",
+        "publicSha256": "2362d1094fbd22687c4c782e8cd4df6b1889284a7e2f6bed321497e1a94e0a59",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "0aca1d59fac2bfb3a3e35a47f9360fe0376b586f39c3e7e22f3589c45b650eef",
+        "publicSha256": "b306075c920c56735cfe33aa30e382014abae231f2a9d32d66a470d45e59ccd5",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ]
+  }
+]

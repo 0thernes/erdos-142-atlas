@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "witnesses": [
+    {
+      "q": 3,
+      "n": 2,
+      "size": 4,
+      "min_defect": null,
+      "largest_two_tensor_level": 2
+    },
+    {
+      "q": 3,
+      "n": 3,
+      "size": 9,
+      "min_defect": null,
+      "largest_two_tensor_level": 2
+    },
+    {
+      "q": 5,
+      "n": 2,
+      "size": 10,
+      "min_defect": 2,
+      "largest_two_tensor_level": 2
+    },
+    {
+      "q": 7,
+      "n": 2,
+      "size": 18,
+      "min_defect": 2,
+      "largest_two_tensor_level": 2
+    },
+    {
+      "q": 9,
+      "n": 2,
+      "size": 28,
+      "min_defect": 2,
+      "largest_two_tensor_level": 2
+    },
+    {
+      "q": 5,
+      "n": 3,
+      "size": 32,
+      "min_defect": 1,
+      "largest_two_tensor_level": 2
+    }
+  ],
+  "checks": {
+    "cap_layer_checks": 12,
+    "strict_AP_defects": 502,
+    "quotient_AP_checks": 4
+  }
+}

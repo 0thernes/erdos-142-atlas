@@ -1,0 +1,12 @@
+{
+  "local_residue_transitions": 648,
+  "actual_carried_integer_witnesses": 1452,
+  "safe_mask_families": 262,
+  "weighted_class_checks": 1849,
+  "adjacent_sumset_checks": 86367,
+  "feasible_marker_partition_checks": 375,
+  "tail_local_transition_checks": 15462,
+  "tail_score_bins": 12761,
+  "tail_score_endpoint_pairs": 580100,
+  "explicit_carried_AP_repaired": 1
+}

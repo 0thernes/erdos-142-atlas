@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "checks": {
+    "independent_polygon_minima": 172,
+    "feasible_witnesses": 10,
+    "CNF_clause_replays": 5972
+  }
+}

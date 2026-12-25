@@ -1,0 +1,63 @@
+{
+  "nontrivial_even_fibers": 188,
+  "status": "PASS",
+  "half_fiber_checks": 2831,
+  "exact_matrix_budgets": 57,
+  "finite_restrictions": [
+    {
+      "template": 0,
+      "d": 1,
+      "grid_members": 3,
+      "grid_image": 3
+    },
+    {
+      "template": 0,
+      "d": 2,
+      "grid_members": 47,
+      "grid_image": 40
+    },
+    {
+      "template": 0,
+      "d": 3,
+      "grid_members": 657,
+      "grid_image": 475
+    },
+    {
+      "template": 1,
+      "d": 1,
+      "grid_members": 3,
+      "grid_image": 3
+    },
+    {
+      "template": 1,
+      "d": 2,
+      "grid_members": 51,
+      "grid_image": 48
+    },
+    {
+      "template": 1,
+      "d": 3,
+      "grid_members": 849,
+      "grid_image": 741
+    },
+    {
+      "template": 2,
+      "d": 1,
+      "grid_members": 3,
+      "grid_image": 3
+    },
+    {
+      "template": 2,
+      "d": 2,
+      "grid_members": 66,
+      "grid_image": 66
+    },
+    {
+      "template": 2,
+      "d": 3,
+      "grid_members": 1452,
+      "grid_image": 1452
+    }
+  ],
+  "scope": "analytic mechanism theorem; rational-grid controls only"
+}

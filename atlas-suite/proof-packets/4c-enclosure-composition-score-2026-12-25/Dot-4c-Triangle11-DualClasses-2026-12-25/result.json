@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": {
+    "line_inequalities": 44784,
+    "source_AP_inequalities": 4910,
+    "exact_dual_certificates": 311
+  },
+  "unique_open_AP_polytopes": 188,
+  "certified_symmetry_classes": 311,
+  "distinct_shape_orbit_images": 19456,
+  "scope": "sampled enumerated classes only, not complete universe"
+}

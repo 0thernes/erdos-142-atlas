@@ -1,0 +1,7 @@
+{
+  "toolchain": "Lean 4.36.0",
+  "build_exit": 0,
+  "fresh_kernel_exit": 0,
+  "axiom_free_arithmetic_declarations": 78,
+  "scope": "final inverse-basis integer coefficient identities, positivity, and common scaling arithmetic; no formalized source operator or global C07 result"
+}

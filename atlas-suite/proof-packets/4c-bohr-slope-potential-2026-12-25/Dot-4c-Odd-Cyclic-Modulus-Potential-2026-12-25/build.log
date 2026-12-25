@@ -1,0 +1,5 @@
+'OddCyclicModulus.intersection_bound' depends on axioms: [propext, Quot.sound]
+'OddCyclicModulus.odd_half_threshold' depends on axioms: [propext, Quot.sound]
+'OddCyclicModulus.no_wrap' depends on axioms: [propext, Quot.sound]
+'OddCyclicModulus.five_cycle_balance' depends on axioms: [propext, Quot.sound]
+'OddCyclicModulus.five_cycle_impossible' depends on axioms: [propext, Quot.sound]

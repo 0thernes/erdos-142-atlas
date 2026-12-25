@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checks": {
+    "layer_counts": 60,
+    "integer_defects": 251,
+    "height2_negative_controls": 59049
+  },
+  "exact_optimum_scope": "height3 is minimal integer height for saved F5^2 size10 witness only; other solver outputs are valid upper heights"
+}

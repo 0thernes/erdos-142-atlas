@@ -1,0 +1,226 @@
+[
+  {
+    "triangle": 0,
+    "positive_atoms": 2,
+    "negative_atoms": 3,
+    "status": 0,
+    "transport": [
+      {
+        "positive": [
+          "0",
+          "-1/2"
+        ],
+        "negative": [
+          "0",
+          "-1"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "0",
+          "-1/2"
+        ],
+        "negative": [
+          "0",
+          "0"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "-1/2",
+          "-1"
+        ],
+        "negative": [
+          "0",
+          "-1"
+        ],
+        "mass": "2/5"
+      },
+      {
+        "positive": [
+          "-1/2",
+          "-1"
+        ],
+        "negative": [
+          "-1",
+          "-1"
+        ],
+        "mass": "2/5"
+      }
+    ]
+  },
+  {
+    "triangle": 1,
+    "positive_atoms": 1,
+    "negative_atoms": 2,
+    "status": 0,
+    "transport": [
+      {
+        "positive": [
+          "-1/2",
+          "0"
+        ],
+        "negative": [
+          "0",
+          "0"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "-1/2",
+          "0"
+        ],
+        "negative": [
+          "-1",
+          "0"
+        ],
+        "mass": "1/5"
+      }
+    ]
+  },
+  {
+    "triangle": 2,
+    "positive_atoms": 1,
+    "negative_atoms": 2,
+    "status": 0,
+    "transport": [
+      {
+        "positive": [
+          "0",
+          "1/2"
+        ],
+        "negative": [
+          "0",
+          "0"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "0",
+          "1/2"
+        ],
+        "negative": [
+          "0",
+          "1"
+        ],
+        "mass": "1/5"
+      }
+    ]
+  },
+  {
+    "triangle": 4,
+    "positive_atoms": 1,
+    "negative_atoms": 2,
+    "status": 0,
+    "transport": [
+      {
+        "positive": [
+          "1/2",
+          "-1"
+        ],
+        "negative": [
+          "0",
+          "-1"
+        ],
+        "mass": "2/5"
+      },
+      {
+        "positive": [
+          "1/2",
+          "-1"
+        ],
+        "negative": [
+          "1",
+          "-1"
+        ],
+        "mass": "2/5"
+      }
+    ]
+  },
+  {
+    "triangle": 5,
+    "positive_atoms": 2,
+    "negative_atoms": 3,
+    "status": 0,
+    "transport": [
+      {
+        "positive": [
+          "1/2",
+          "0"
+        ],
+        "negative": [
+          "1",
+          "0"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "1/2",
+          "0"
+        ],
+        "negative": [
+          "0",
+          "0"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "0",
+          "-1/2"
+        ],
+        "negative": [
+          "0",
+          "-1"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "0",
+          "-1/2"
+        ],
+        "negative": [
+          "0",
+          "0"
+        ],
+        "mass": "1/5"
+      }
+    ]
+  },
+  {
+    "triangle": 7,
+    "positive_atoms": 1,
+    "negative_atoms": 2,
+    "status": 0,
+    "transport": [
+      {
+        "positive": [
+          "0",
+          "1/2"
+        ],
+        "negative": [
+          "0",
+          "0"
+        ],
+        "mass": "1/5"
+      },
+      {
+        "positive": [
+          "0",
+          "1/2"
+        ],
+        "negative": [
+          "0",
+          "1"
+        ],
+        "mass": "1/5"
+      }
+    ]
+  }
+]

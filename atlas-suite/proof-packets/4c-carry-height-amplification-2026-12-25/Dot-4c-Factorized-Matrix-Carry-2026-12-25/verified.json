@@ -1,0 +1,31 @@
+{
+  "matrix_modular_fibres": 93,
+  "mixed_relation_checks": 2000,
+  "naive_relation_negative_controls": 2000,
+  "factorization_checks": 2000,
+  "root_AP_checks": 32846,
+  "ordinary_tail_checks": 28954,
+  "root_sets": [
+    {
+      "p": 10,
+      "count": 48,
+      "checked_APs": 184
+    },
+    {
+      "p": 12,
+      "count": 116,
+      "checked_APs": 878
+    },
+    {
+      "p": 16,
+      "count": 330,
+      "checked_APs": 6904
+    },
+    {
+      "p": 20,
+      "count": 631,
+      "checked_APs": 24880
+    }
+  ],
+  "torsion_budget_controls": 3136
+}

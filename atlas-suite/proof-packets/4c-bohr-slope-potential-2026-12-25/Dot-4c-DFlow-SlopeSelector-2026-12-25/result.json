@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "checks": {
+    "field_identities": 357363,
+    "actual_AP": 133644
+  },
+  "finite_sample": [
+    {
+      "p": 5,
+      "trials": 75,
+      "positive": 0,
+      "min_count": 0,
+      "D": 18
+    },
+    {
+      "p": 7,
+      "trials": 147,
+      "positive": 0,
+      "min_count": 0,
+      "D": 36
+    },
+    {
+      "p": 11,
+      "trials": 363,
+      "positive": 161,
+      "min_count": 0,
+      "D": 90
+    },
+    {
+      "p": 17,
+      "trials": 600,
+      "positive": 215,
+      "min_count": 0,
+      "D": 216
+    },
+    {
+      "p": 31,
+      "trials": 600,
+      "positive": 475,
+      "min_count": 0,
+      "D": 720
+    },
+    {
+      "p": 61,
+      "trials": 600,
+      "positive": 536,
+      "min_count": 0,
+      "D": 2790
+    },
+    {
+      "p": 101,
+      "trials": 600,
+      "positive": 591,
+      "min_count": 0,
+      "D": 7650
+    },
+    {
+      "p": 251,
+      "trials": 600,
+      "positive": 600,
+      "min_count": 3,
+      "D": 47250
+    },
+    {
+      "p": 503,
+      "trials": 600,
+      "positive": 600,
+      "min_count": 11,
+      "D": 189756
+    },
+    {
+      "p": 1009,
+      "trials": 600,
+      "positive": 600,
+      "min_count": 21,
+      "D": 763560
+    },
+    {
+      "p": 4001,
+      "trials": 600,
+      "positive": 600,
+      "min_count": 110,
+      "D": 12006000
+    }
+  ],
+  "large_sufficient_exact_control": {
+    "p": 170141183460469231731687303715884105727,
+    "D": 21711016731996786641919559689128982722232910349616901909800766045909885648896,
+    "main_numerator": 184696904045599121307558000469423189701179470022041614156445164144141628866800107556145011409013178387075023503360,
+    "main_denominator": 28948022309329048855892746252171976962977213799489202546401021394546514198529,
+    "error_upper": 119408091308073382289409016397299712
+  },
+  "scope": "finite sampled pair controls plus analytic theorem; no Lean/global coefficient"
+}

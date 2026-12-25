@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "finite_primal_checks": 5461,
+  "finite_dual_rows": 244,
+  "length_profile_checks": 1669,
+  "continuum_area_bound": "1/3",
+  "short_root_area_bound": "5/16"
+}

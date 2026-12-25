@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": {
+    "full_preimage_sum": 1400,
+    "descent_disjointness": 1400,
+    "half_union": 1400,
+    "finite_depth_invariance": 36
+  },
+  "finite_depth_controls": [
+    {
+      "modulus": 6,
+      "depth": 1,
+      "size": 2
+    },
+    {
+      "modulus": 12,
+      "depth": 2,
+      "size": 4
+    },
+    {
+      "modulus": 24,
+      "depth": 3,
+      "size": 8
+    },
+    {
+      "modulus": 48,
+      "depth": 4,
+      "size": 16
+    },
+    {
+      "modulus": 96,
+      "depth": 5,
+      "size": 32
+    },
+    {
+      "modulus": 192,
+      "depth": 6,
+      "size": 64
+    },
+    {
+      "modulus": 384,
+      "depth": 7,
+      "size": 128
+    },
+    {
+      "modulus": 768,
+      "depth": 8,
+      "size": 256
+    }
+  ],
+  "scope": "finite group identities only; analytic argument uses circle measure"
+}

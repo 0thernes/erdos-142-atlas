@@ -1,0 +1,26 @@
+{
+  "benchmark_endpoint_pairs": 12964552,
+  "benchmark_lengths": 7,
+  "exact_multinomial_binomial_checks": 3101,
+  "explicit_even_odd_mirrors": 8064,
+  "integer_grouped_AP_replays": 1272,
+  "maximum_avoiding_support": {
+    "3": 2,
+    "4": 3,
+    "5": 3,
+    "6": 4,
+    "7": 5,
+    "8": 6,
+    "9": 6,
+    "10": 7,
+    "11": 7,
+    "12": 8,
+    "13": 9,
+    "14": 10,
+    "15": 10,
+    "16": 11
+  },
+  "negative_controls": 2,
+  "phase_schedules": 256,
+  "template_avoiding_supports_checked": 41650
+}

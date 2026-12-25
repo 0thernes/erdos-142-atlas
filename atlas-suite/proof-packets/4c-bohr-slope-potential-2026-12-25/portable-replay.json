@@ -1,0 +1,81 @@
+[
+  {
+    "packet": "Dot-4c-DFlow-AdaptiveBohr-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "result": "result.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  },
+  {
+    "packet": "Dot-4c-DFlow-SlopeCharacterRepair-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "result": "result.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  },
+  {
+    "packet": "Dot-4c-DFlow-SlopePartialBohr-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "result": "result.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  },
+  {
+    "packet": "Dot-4c-DFlow-SlopeSelector-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "result": "result.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  },
+  {
+    "packet": "Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25",
+    "command": "python -X utf8 -B replay.py",
+    "exit": 0,
+    "result": "replay.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  },
+  {
+    "packet": "Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25",
+    "command": "lean -o OddCyclicModulus.olean OddCyclicModulus.lean && leanchecker --fresh OddCyclicModulus",
+    "version": "4.36.0",
+    "compileExit": 0,
+    "freshKernelExit": 0,
+    "axiomReport": [
+      "'OddCyclicModulus.intersection_bound' depends on axioms: [propext, Quot.sound]",
+      "'OddCyclicModulus.odd_half_threshold' depends on axioms: [propext, Quot.sound]",
+      "'OddCyclicModulus.no_wrap' depends on axioms: [propext, Quot.sound]",
+      "'OddCyclicModulus.five_cycle_balance' depends on axioms: [propext, Quot.sound]",
+      "'OddCyclicModulus.five_cycle_impossible' depends on axioms: [propext, Quot.sound]"
+    ],
+    "scope": "arithmetic declarations only; same kernel replay"
+  },
+  {
+    "packet": "Dot-4c-PotentialTensor-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "result": "result.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  },
+  {
+    "packet": "Dot-4c-PotentialTensor-2026-12-25",
+    "command": "python -X utf8 -B verify-compressed.py",
+    "exit": 0,
+    "result": "compressed-result.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  },
+  {
+    "packet": "Dot-4c-Torus-PotentialHalfFiber-2026-12-25",
+    "command": "python -X utf8 -B verify.py",
+    "exit": 0,
+    "result": "result.json",
+    "normalizedByteIdentical": true,
+    "exactParsedJsonIdentical": true
+  }
+]

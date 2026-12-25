@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": {
+    "matching_edges": 5078,
+    "pair_witnesses": 5648,
+    "phase_identities": 76800,
+    "low_AP_nonvacuity": 85332
+  },
+  "scope": "exact finite degree and phase controls plus analytic theorem, no Lean/global coefficient"
+}

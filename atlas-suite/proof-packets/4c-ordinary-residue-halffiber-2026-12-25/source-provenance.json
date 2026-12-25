@@ -1,0 +1,159 @@
+[
+  {
+    "packet": "Dot-C07-OrdinaryNodeChord-2026-12-25",
+    "originalManifestSha256": "459701a4964851230dc405c1b1ea005f4501e8ed3f8c7c0d445ed12439480298",
+    "members": [
+      {
+        "file": "independent-replay.json",
+        "originalSha256": "1be3461a872fe41de5f40f0855dc700a697fc193388702022c76015f2b9b05d1",
+        "publicSha256": "1be3461a872fe41de5f40f0855dc700a697fc193388702022c76015f2b9b05d1",
+        "transformation": "byte-identical source certificate/receipt, preserve hashes"
+      },
+      {
+        "file": "independent_check.py",
+        "originalSha256": "f57faa2420584518b9506ad916c595c0ed2cc87091198fd38d3e4849926960d2",
+        "publicSha256": "eb10c5d045cfd61bfb2f0ca2c5d3d5a1487795c67b185e8712007923aaaea952",
+        "transformation": "UTF-8/LF and whitespace normalization; accept explicit profile argument, original hash guards intact"
+      },
+      {
+        "file": "node-floors.json",
+        "originalSha256": "6d04eb229f9af7aee0da1797cc46b5ed400cd47fb126ee81437f6e9532cec78e",
+        "publicSha256": "6d04eb229f9af7aee0da1797cc46b5ed400cd47fb126ee81437f6e9532cec78e",
+        "transformation": "byte-identical source certificate/receipt, preserve hashes"
+      },
+      {
+        "file": "node-replay.json",
+        "originalSha256": "47ca50bca3a532ff3260f5896e955f1ba07fa380d1e39dee0dd6aec8a495e1cb",
+        "publicSha256": "47ca50bca3a532ff3260f5896e955f1ba07fa380d1e39dee0dd6aec8a495e1cb",
+        "transformation": "byte-identical source certificate/receipt, preserve hashes"
+      },
+      {
+        "file": "ordinary-continuum.json",
+        "originalSha256": "0f0e918fcb7fe70cfacf7149ba2dd1f9e7007790ae805391b3af2e19e30145c3",
+        "publicSha256": "0f0e918fcb7fe70cfacf7149ba2dd1f9e7007790ae805391b3af2e19e30145c3",
+        "transformation": "byte-identical source certificate/receipt, preserve hashes"
+      },
+      {
+        "file": "ordinary_continuum.py",
+        "originalSha256": "1cc30be7b43c8dcecdfb0a72c6955f65c92c30f6efa224683c925d471f030b16",
+        "publicSha256": "6a5cd72a9f3022fe6b04f462db5b5ac575f367d4667f381e7d75e4405c36f87f",
+        "transformation": "UTF-8/LF and whitespace normalization; accept explicit profile argument, original hash guards intact"
+      },
+      {
+        "file": "plateau-source-receipt.json",
+        "originalSha256": "207bc8da1761ce589c9e101dc5df31bce82cd4fc09990ba6ba6c324b9d554580",
+        "publicSha256": "207bc8da1761ce589c9e101dc5df31bce82cd4fc09990ba6ba6c324b9d554580",
+        "transformation": "byte-identical source certificate/receipt, preserve hashes"
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "4494c214fa22fe641abaa36825af5e0f8734672ed14b316c1b3fb7e34aa5ba3a",
+        "publicSha256": "7a46e2d1c56d77c90bec3b4de0df78930f811fc606a6667a49cc9f01accee8ac",
+        "transformation": "UTF-8/LF and whitespace normalization; plateau cross-receipt replay instructions",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "verify_nodes.py",
+        "originalSha256": "a59a151aed3ab8a385756679d1fbf3223e40b24f471b1d870f01ff2aedcae87b",
+        "publicSha256": "d4a6cb5ee4608648d5606f2994ed2821d71d86567153ebdb47c2cf6e423ab9ae",
+        "transformation": "UTF-8/LF and whitespace normalization; accept explicit profile argument, original hash guards intact"
+      }
+    ],
+    "additionalPackagingVerifier": {
+      "file": "verify_plateau.py",
+      "publicSha256": "1283300a3abe2ea98373aea2fa6d67f1114e4a477e7f4735d7794439c21943ce",
+      "scope": "exact group26 source chart, profile and scalar endpoint bound to sealed plateau receipt"
+    }
+  },
+  {
+    "packet": "Dot-4c-Partial-Residue-Marker-2026-12-25",
+    "originalManifestSha256": "ba79c5f2694ff4a8e54042bae2a00833f904002ee9913ea6498b53999aca73f0",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "28f5f1a66a91e8abdf0c63548b7ddeafdd05793a5ca99117af440087ea6a57a4",
+        "publicSha256": "3f3ab9096d49b7a910dd2a06e9a0871d4efa234974ac173250c7fd6e18bfeec6",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "ae3bfe8e4852a2fbb4f4a0f541502a6cde461fe5e2da1d0eab0a8eab021ed3ad",
+        "publicSha256": "44b60d5af956c71ec2d6cd2a10353dc16cd670a9ac841abdb593294f2141cf5d",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "PartialResidueMarker.lean",
+        "originalSha256": "9fa788c558dde0cbbbd46efb80ee442f9c05985cf7c21f2813955dfe4dd0aa17",
+        "publicSha256": "054d333b33699d5457a21c0fab05c422df47f6969e8988cbe25be554904eb930",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "018a8f5aec3f835e40774b08eee3bff9470a6345889be081303301030f4b90c0",
+        "publicSha256": "7895b44e3d7e4e7fc499246f91c17800de4014d889de2b82bb6e72706ba812a7",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "replay.json",
+        "originalSha256": "5ae581f12b3c36f84e5f0f11217d365c296c697d9e889f64d1603c74be2d3891",
+        "publicSha256": "4bf2a91942c6551112e55be672a1cf279f0c8716cba9eeb13353d4d47a5001a1",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-RecursiveHalfFiberBudget-2026-12-25",
+    "originalManifestSha256": "6da843b33c23a327030f07119e65680a2d9c43a4b2c9bbda66d0984d9a2cd61d",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "420547911a0771f7d9f9b1aca3299d207a78b0c2f343e73f604c9dfae15dd156",
+        "publicSha256": "e646c2e7c62c2cfd8f7c7d35b757d13af8942d400b97a919e2b2dc6fc0073d1f",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "33083136ff980992cafbd503bc087373fdbd7f9afaa36d2e80700e0409b6aef2",
+        "publicSha256": "4d519a4b8bfcc2d62d04e0a6d3d29cea0be6c894a24759451d5cd6ee235b3e4e",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "88573aad265240afc649b5780a566d6f3549dc6829e175c382c8eab8e0f4e71c",
+        "publicSha256": "021f9c454893208063387350ea2699389409b29dd77cdb683bcde6f0e73d5b0b",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-MixedEvenTwoDimensional-2026-12-25",
+    "originalManifestSha256": "3880ff29e61b6440e99cc41545734516ac75a18532086f0f16cedb80bbf30e3e",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "c7bab16c124eb7b69ed068d214186f104e540a9bb39b4e5437a60ef52618c650",
+        "publicSha256": "c6046f899bc2e502f3cf115d1feb7ba0367dd0397d0794aca458e569a82291d5",
+        "transformation": "UTF-8/LF and trailing whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "eaf443d5ba7aac4a2a69d0827643439447e03c5b71ab4dcd53333e85f73b6af4",
+        "publicSha256": "32f6795a795a71d599332cdf785549edd6baa232fb79242141ea169bc9b419ce",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "2e6fa04bb0f53b995cfdd9da38126ed7827df375d701da6616316e63d0d5f8a4",
+        "publicSha256": "036ee7d3fc0bc056f3f6b7cf33c052607841471ac733624deba0d113e8b5bcbe",
+        "transformation": "UTF-8/LF and trailing whitespace normalization"
+      }
+    ]
+  }
+]

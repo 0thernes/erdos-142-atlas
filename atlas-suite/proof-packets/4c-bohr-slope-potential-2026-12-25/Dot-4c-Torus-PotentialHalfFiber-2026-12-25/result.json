@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checks": {
+    "lift_identities": 40166,
+    "heavy_gate": 383,
+    "translate_incidence": 191
+  },
+  "scope": "analytic continuous proofs and exact finite lift/control; no Lean/global coefficient"
+}

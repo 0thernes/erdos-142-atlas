@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "open_root_triples": 819,
+  "quarter_orbits": 35,
+  "tail_relation_controls": 144,
+  "scope": "analytic exact root sign-purity gate only"
+}

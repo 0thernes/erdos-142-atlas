@@ -1,0 +1,316 @@
+[
+  {
+    "packet": "Dot-4c-Universal-Carry-Score-2026-12-25",
+    "originalManifestSha256": "482887425a5552045642b0225acca5140c514785fbb9d06dee30b36c83561f4a",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "708432ec733930ca962999ad4db30ce1efdfb77f62fa14adb05036527517ef88",
+        "publicSha256": "e116759cf82f525239516bbda79e4a665d6b738621ef0a541cccc412a6ce7e48",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "UniversalCarryScore.lean",
+        "originalSha256": "39111fd4e5b5073e559eb407cdef551c18342038328425a1b419aa9272875f1e",
+        "publicSha256": "5980b9ce2221d0c09ed0021f3a4bfca2ea3e622a1ef1488d3410634f0e346368",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "paper.tex",
+        "originalSha256": "6701fb47bd7eee0d2d280aa966202ac571d001d258d8c8916c53187306a50e01",
+        "publicSha256": "f88277ed06f22ba70e1eda54611ffdeafbb8b31f3d12f11e6e2fa41a597348c2",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "3ff1ab7e3c7f8ba4e611cb34ff97dca82696cdfe93a4e20ca6a4a66aebe9a240",
+        "publicSha256": "48ef4bb08ff4c004e2387a1870b595048d831e716a7daaf27b7ed6f7ceca46dd",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "replay.json",
+        "originalSha256": "96c436fa0693762fca5ead65848220d211507110377171d930dcb2d820829674",
+        "publicSha256": "ca6eb51a2190fc915db652e43de4e1ead55f053e9438de21c3c52ecd80d6776e",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-4c-LexicographicSliceLP-2026-12-25",
+    "originalManifestSha256": "41b5347406583b79487332909c46433d189dd1c8b3fc6b1260668388cf722eea",
+    "members": [
+      {
+        "file": "README.md",
+        "originalSha256": "c9ff1dc4617d542393e3e73f4b2e76d93f1025665731979496378383921e67c8",
+        "publicSha256": "db7ba0caa4f03f1dae3159dda8974a09be26e527f7f7f0ac6efced0c939ff4c4",
+        "transformation": "UTF-8/LF and whitespace normalization",
+        "normalized": true,
+        "normalizationNote": "Unicode mathematical prose normalization; no changed mathematical statements."
+      },
+      {
+        "file": "result.json",
+        "originalSha256": "5298733ddfc879e9b6d4302cf7330ca86e7c14925392ad55dfb8cb69f242c999",
+        "publicSha256": "4a5e078da30e6eeaa86550258248ac1cddb38fbe3c4c6c041bc81a698e4f5ae3",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "search.py",
+        "originalSha256": "3aee0c41ea94ace688759454dbca9365b0582f51eb16b159973c9b3949f42fee",
+        "publicSha256": "ef73f623d4793b07964771cac89aa42dc2cc859559873753b4ffd29361016779",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify-result.json",
+        "originalSha256": "2524130b845564921b1b13e54add585cee48ed1ef20e1f81eee6e80d7502161a",
+        "publicSha256": "e65af33927bf2ee4c20193259a87555832e27edd3cf521898eb8cb0ebbd75cfa",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "verify.py",
+        "originalSha256": "684db6ba1db1643c535028546913abf39def2284dc4a2ffab3e58526567cad12",
+        "publicSha256": "4ea5fba6cf44d90c02cafde7275f59e1072a1319928809b04a2f41e19cacffec",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      }
+    ]
+  },
+  {
+    "packet": "Dot-C07-AllMarked-Baseline-Sealed-2026-12-25",
+    "originalManifestSha256": "d984a5aaaeda24c37726bbf630c5c7d8bd7c5aa1697c45acd171217a5829fdb9",
+    "members": [
+      {
+        "file": "Chart-00-0-000.json",
+        "originalSha256": "9ce154bc59f64ab8a2362738c84f58488cd2cbb36ad03362bd6130c164cfe2c6",
+        "publicSha256": "9ce154bc59f64ab8a2362738c84f58488cd2cbb36ad03362bd6130c164cfe2c6",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-00-1-001.json",
+        "originalSha256": "f46caeda97befb1d77234752e5e509ca82bc486dd9881e736ca98a0d931c6a13",
+        "publicSha256": "f46caeda97befb1d77234752e5e509ca82bc486dd9881e736ca98a0d931c6a13",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-01-0-002.json",
+        "originalSha256": "6cf7bcdcf76fb23294f342ff64c7506fd36beba70156e85901c39d0ad311cea2",
+        "publicSha256": "6cf7bcdcf76fb23294f342ff64c7506fd36beba70156e85901c39d0ad311cea2",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-01-1-003.json",
+        "originalSha256": "576632642ae73d6b564077c4f0f6fb19b6819adcfadcd7c146108cf87fc8a0a0",
+        "publicSha256": "576632642ae73d6b564077c4f0f6fb19b6819adcfadcd7c146108cf87fc8a0a0",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-02-0-004.json",
+        "originalSha256": "facd7f3eafa6430de2ac99e5fce52d6e4ec9fc96c0d11fe55d0d71d9db6e3e7c",
+        "publicSha256": "facd7f3eafa6430de2ac99e5fce52d6e4ec9fc96c0d11fe55d0d71d9db6e3e7c",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-02-1-005.json",
+        "originalSha256": "7ea1b81f95bab00f911e85511fdb2fca2694812e1dc2398157cb37fe703ace34",
+        "publicSha256": "7ea1b81f95bab00f911e85511fdb2fca2694812e1dc2398157cb37fe703ace34",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-03-0-006.json",
+        "originalSha256": "f9befe44c15f36f9b56b6fd6514d8f86f8f0d5f1895f7f93e007949aff403f59",
+        "publicSha256": "f9befe44c15f36f9b56b6fd6514d8f86f8f0d5f1895f7f93e007949aff403f59",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-03-1-007.json",
+        "originalSha256": "8c0aabc64ffdbcefd78a7d0f4738f9a4f4057d2c6b2ba9d19039af5f4ea63ada",
+        "publicSha256": "8c0aabc64ffdbcefd78a7d0f4738f9a4f4057d2c6b2ba9d19039af5f4ea63ada",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-04-0-008.json",
+        "originalSha256": "1d3fef44a4e61a38f121b947f58ad29e8d1f6545297ac5e89f315c25a76a1e73",
+        "publicSha256": "1d3fef44a4e61a38f121b947f58ad29e8d1f6545297ac5e89f315c25a76a1e73",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-04-1-009.json",
+        "originalSha256": "aab55939c10418b2e4cf8bd7045dcc7ccefedf414fef2de9bf5d8452a07c9748",
+        "publicSha256": "aab55939c10418b2e4cf8bd7045dcc7ccefedf414fef2de9bf5d8452a07c9748",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-05-0-010.json",
+        "originalSha256": "7d1f5e4f21a19f2450e002f021cbeb145da621f7a40ed3e031731e863e63612f",
+        "publicSha256": "7d1f5e4f21a19f2450e002f021cbeb145da621f7a40ed3e031731e863e63612f",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-05-1-011.json",
+        "originalSha256": "3b13b26ba150df0f95d231ab57dae9ea8d61bcd447bad2160591e84c2c470657",
+        "publicSha256": "3b13b26ba150df0f95d231ab57dae9ea8d61bcd447bad2160591e84c2c470657",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-06-0-012.json",
+        "originalSha256": "1e87f4ff71c8b147675b94649ba0dfeaaff3dc6d91833f6e4018f9c884d6a1e6",
+        "publicSha256": "1e87f4ff71c8b147675b94649ba0dfeaaff3dc6d91833f6e4018f9c884d6a1e6",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-06-1-013.json",
+        "originalSha256": "cbcef61bd86ca27f6bc9017292c97d9e81abff2daf0846e16d7139451c10d892",
+        "publicSha256": "cbcef61bd86ca27f6bc9017292c97d9e81abff2daf0846e16d7139451c10d892",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-07-0-014.json",
+        "originalSha256": "de65636176cc5430cd5f6b783b903b4034f6c963433cd3fcae79845a85f9b75b",
+        "publicSha256": "de65636176cc5430cd5f6b783b903b4034f6c963433cd3fcae79845a85f9b75b",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-08-0-015.json",
+        "originalSha256": "bfeb81f45bf67fe11bc2b6e2c172523e9cafe857bed059cb5f9a0784447dd32b",
+        "publicSha256": "bfeb81f45bf67fe11bc2b6e2c172523e9cafe857bed059cb5f9a0784447dd32b",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-09-0-016.json",
+        "originalSha256": "ee60d6fd2c995e184053ed6b1e42c3c7f3335d4fd7c1e8fda0059570f1a48769",
+        "publicSha256": "ee60d6fd2c995e184053ed6b1e42c3c7f3335d4fd7c1e8fda0059570f1a48769",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-10-0-017.json",
+        "originalSha256": "97726a057c50ce761b0c38ef2a2bbeb41949192784e6ce780e6c05ed3f5fc76f",
+        "publicSha256": "97726a057c50ce761b0c38ef2a2bbeb41949192784e6ce780e6c05ed3f5fc76f",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-11-0-018.json",
+        "originalSha256": "7c1a81447e85879338a342ef963451b91c8a6cdf294db7c339d9a9d0e0fc1efe",
+        "publicSha256": "7c1a81447e85879338a342ef963451b91c8a6cdf294db7c339d9a9d0e0fc1efe",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-12-0-019.json",
+        "originalSha256": "e982cd1e77b07f83f3cdc972af7a69dd70bd6550ea62f583beeb6b050a96c23e",
+        "publicSha256": "e982cd1e77b07f83f3cdc972af7a69dd70bd6550ea62f583beeb6b050a96c23e",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-13-0-020.json",
+        "originalSha256": "975c6766290066c2e042977ac63418993df0b157764c3afd3c2486873022f584",
+        "publicSha256": "975c6766290066c2e042977ac63418993df0b157764c3afd3c2486873022f584",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-14-0-021.json",
+        "originalSha256": "89d1ebe1806b6b1348242e9b5eefea6b1ba2dadef63ff32d32fbdab9d1000cbe",
+        "publicSha256": "89d1ebe1806b6b1348242e9b5eefea6b1ba2dadef63ff32d32fbdab9d1000cbe",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-15-0-022.json",
+        "originalSha256": "65d654c00601d206353b9a034a12773ce6d7180a7b395da7f7693d896faa6a91",
+        "publicSha256": "65d654c00601d206353b9a034a12773ce6d7180a7b395da7f7693d896faa6a91",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-16-0-023.json",
+        "originalSha256": "3aae419094a3c63ee2f0d933c49873833549087852bbf5198da80e7f231b6c0a",
+        "publicSha256": "3aae419094a3c63ee2f0d933c49873833549087852bbf5198da80e7f231b6c0a",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-17-0-024.json",
+        "originalSha256": "c8123067b1f3fbf1ffaf472a4aac1d61c31f2bde5a5407ad6c9e2769e5cb984a",
+        "publicSha256": "c8123067b1f3fbf1ffaf472a4aac1d61c31f2bde5a5407ad6c9e2769e5cb984a",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-18-0-025.json",
+        "originalSha256": "a989ee196c47f423941be699b6606ebabdaecd168bcf5e68ed8ac85b0b260826",
+        "publicSha256": "a989ee196c47f423941be699b6606ebabdaecd168bcf5e68ed8ac85b0b260826",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-19-0-026.json",
+        "originalSha256": "db0a6cb7f3f459b908ae896e0909817f3214e2dbfb90fd00df7dd989ea357749",
+        "publicSha256": "db0a6cb7f3f459b908ae896e0909817f3214e2dbfb90fd00df7dd989ea357749",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-20-0-027.json",
+        "originalSha256": "39ee277ed4ad47097bea5b64ededc76ce2faa5c821ffceb205e72f33759c081d",
+        "publicSha256": "39ee277ed4ad47097bea5b64ededc76ce2faa5c821ffceb205e72f33759c081d",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-21-0-028.json",
+        "originalSha256": "93524a1c64b4e316ea32de9b015ed8106c82e75250716cb22f706cec3b444588",
+        "publicSha256": "93524a1c64b4e316ea32de9b015ed8106c82e75250716cb22f706cec3b444588",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-22-0-029.json",
+        "originalSha256": "c96a5866589d1439d377e29f28623f37e2272a53113c9156e5bf504d35749138",
+        "publicSha256": "c96a5866589d1439d377e29f28623f37e2272a53113c9156e5bf504d35749138",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "Chart-23-0-000.json",
+        "originalSha256": "f499cf161c5cec389671e9aef1eef3443553cdd2c59fd7092e9b87e3aec94058",
+        "publicSha256": "f499cf161c5cec389671e9aef1eef3443553cdd2c59fd7092e9b87e3aec94058",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "independent-replay.json",
+        "originalSha256": "b7931679de130f5200412da4f27929c8a2d1196f4d1077e49a25651c37314175",
+        "publicSha256": "b7931679de130f5200412da4f27929c8a2d1196f4d1077e49a25651c37314175",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "independent_chart.py",
+        "originalSha256": "e9698674dec6fad4e078987b9c88bf3a5e677adbba1136cb16b52d9a0f404cfb",
+        "publicSha256": "a39429127241d353168d093c2ad84a89b32a9d8b493e6c475162ee56413b86ce",
+        "transformation": "UTF-8/LF and whitespace normalization; explicit profile argument; exact source/profile hash safeguards unchanged"
+      },
+      {
+        "file": "independent_sweep.py",
+        "originalSha256": "5c1c0f5773c9169da6ed83966be60073ca999bfd21496a9d32ff94ac62a9cdc1",
+        "publicSha256": "4b001b8d406103f789082b7587f401fffb517ad46742c78a49ef21491f3d7694",
+        "transformation": "UTF-8/LF and whitespace normalization; forwards explicit profile argument to chart verifier"
+      },
+      {
+        "file": "marked_sweep.py",
+        "originalSha256": "153d4a8d06c420ae3716a27ae16fde3bb2d93f6708f9660a8f66d51e0f0b445f",
+        "publicSha256": "a6765e5e7a6a2c2d386396f35ea5a745335fed888585e0dc7a236f3c474bae8d",
+        "transformation": "UTF-8/LF and whitespace normalization; explicit profile argument; exact source/profile hash safeguards unchanged"
+      },
+      {
+        "file": "README.md",
+        "originalSha256": "bb7478e06eb737ba1ffd381252050cb847792d7ed8d9657a6d3662affdda4d87",
+        "publicSha256": "d9c3592f871a5bad7d195c49d05f2b5bdc1d8b9550f17b8f3c5428a0a737ac4f",
+        "transformation": "UTF-8/LF and whitespace normalization"
+      },
+      {
+        "file": "sweep.json",
+        "originalSha256": "c60199e54711d4abb431a75181a1e2c8c6171d16c9014ad4e999d30393db0242",
+        "publicSha256": "c60199e54711d4abb431a75181a1e2c8c6171d16c9014ad4e999d30393db0242",
+        "transformation": "byte-identical certificate/receipt, internal hashes preserved"
+      },
+      {
+        "file": "verify_endpoint.py",
+        "originalSha256": "998b13287fdfa9f98af41828cba3739eb8478f42cfb8352e48b86eb57af4ff37",
+        "publicSha256": "f39f8030235666657c51634cac2bd9cc32a6de4c34c606dc570f7b8d54f1b38b",
+        "transformation": "UTF-8/LF and whitespace normalization; explicit profile argument; exact source/profile hash safeguards unchanged"
+      }
+    ]
+  }
+]

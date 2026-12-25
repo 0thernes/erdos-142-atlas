@@ -1,0 +1,177 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Universal histogram scores]{Sharp support bound for universally progression-free histogram scores in integer radix}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a sharp support bound for histogram-dependent scores in integer
+radix. Every score fibre can be three-term-progression-free at all
+word lengths only when the support has at most $\lceil B/2\rceil$
+digits. Our counterexamples are integer progressions with actual carries.
+\end{abstract}
+
+Write $V_B(w)=\sum_{i=0}^{n-1}w_i B^i$ for a length-$n$ digit word
+over $S\subseteq\{0,\ldots,B-1\}$, with least significant digit
+first. A histogram is the vector of digit multiplicities.
+A histogram-dependent score is any function of this vector, with
+arbitrary codomain and optionally depending on $n$. This includes
+additive scores $\sum_i f(w_i)$ in any abelian group, real scores,
+vector scores, symbolic scores, and nonlinear functions of the
+histogram. A proper progression has unequal endpoints.
+
+\begin{theorem}
+Let $B\ge2$. If $|S|>\lceil B/2\rceil$, there is a proper integer
+three-term progression of words over $S$ with identical histograms.
+For even $B$ there is such a progression of length four.
+For odd $B$ there is one of length at most
+$4s2^{s-1}$ for some $s\le|S|$.
+Identical padding extends the obstruction to all larger lengths.
+Conversely, $S=\{0,\ldots,\lceil B/2\rceil-1\}$ admits the score
+$\sum_i w_i^2$ with every fibre AP-free at every length.
+Thus the maximum support size for the universal-fibre property is
+exactly $\lceil B/2\rceil$.
+\end{theorem}
+
+\begin{proof}[Even radix]
+Write $B=2k$. A support larger than $k$ contains an antipodal pair
+$a,b=a+k$ by the $k$ disjoint pairs, and contains adjacent
+$u,v=u+1$ because an independent set of the length-$B$ path has
+size at most $k$ (partition consecutive pairs).
+The pairs may overlap; the resulting histogram counts multiplicity.
+Use
+\[
+ X=(b,u,a,v),\qquad Y=(a,v,b,u),\qquad Z=(b,v,a,u).
+\]
+All words contain the same multiset $\{a,b,u,v\}$.
+The coordinate second differences $x_i+z_i-2y_i$ are
+$(B,-1,-B,1)$. Their radix-weighted sum is zero.
+Since $u\ne v$, injectivity of radix expansion gives $V_B(X)\ne V_B(Z)$.
+This is an actual integer progression, with carries $0,1,0,-1,0$.
+\end{proof}
+
+\begin{lemma}[Stationary modular trades]
+Suppose $B$ is odd and $|S|>(B+1)/2$. Then there are a nonempty
+$C\subseteq S$ and positive integers $w_y$ ($y\in C$) and pairs
+$x_y,z_y\in C$, distinct, such that
+$x_y+z_y\equiv2y\pmod B$ and
+\[
+ \sum_{y\in C}w_y(\mathbf e_{x_y}+\mathbf e_{z_y}
+                    -2\mathbf e_y)=0.
+\]
+With $s=|C|$, one can take $\sum_y w_y\le s2^{s-1}$.
+\end{lemma}
+\begin{proof}
+For each $y\in S$, the intersection $S\cap(2y-S)$ in
+$\mathbb Z/B\mathbb Z$ has size at least $2|S|-B\ge3$.
+One member is $y$. Since $B$ is odd, reflection in $y$ has no other
+fixed point. Choose a distinct endpoint pair for each midpoint.
+The directed graph from each midpoint to its two endpoints has a
+nonempty closed strongly connected component $C$. Each vertex in
+$C$ has two distinct outgoing endpoints in $C$, neither equal to it.
+Let $A$ denote its adjacency matrix, with rows indexed by sources.
+The right nullspace of $L=2I-A$ consists only of constant vectors:
+a maximum of a real harmonic vector propagates to both out-neighbours,
+and strong connectivity propagates it everywhere. Thus $L$ has rank
+$s-1$.
+For a root $r$, let $t_r$ be the principal cofactor of $L$ obtained
+by deleting row and column $r$. Every remaining row is the sum of
+the two row vectors $\mathbf e_y^T-\mathbf e_x^T$ and
+$\mathbf e_y^T-\mathbf e_z^T$ with root column removed.
+Multilinearity expands the determinant into $2^{s-1}$ terms,
+one for each choice of a single outgoing edge from every nonroot.
+If the chosen edges contain a directed cycle, its rows sum to zero,
+so the term is zero. Otherwise every vertex reaches the root;
+ordering by increasing distance to the root gives a triangular
+matrix with diagonal one, so the term is one. Strong connectivity
+permits a choice leading to any given root (choose a shortest-path
+edge). Therefore $1\le t_r\le2^{s-1}$.
+Since $L\operatorname{adj}(L)=0$, each column of the adjugate is
+constant and its diagonal entry is the corresponding $t_r$.
+Consequently $\operatorname{adj}(L)=\mathbf1 t^T$, and
+$\operatorname{adj}(L)L=0$ implies $t^T L=0$.
+Set $w_y=t_y$; the sum is at most $s2^{s-1}$.
+The equation $L^T w=0$ is precisely the claimed histogram identity.
+\end{proof}
+
+\begin{proof}[Odd radix]
+Take the stationary trade above. Its digit second differences
+$D_y=x_y+z_y-2y$ are multiples of $B$ in $(-2B,2B)$, hence lie in
+$\{-B,0,B\}$. Applying the digit-value functional to the stationary
+histogram identity yields $\sum_y w_yD_y=0$. Thus the total
+multiplicities of $+B$ and $-B$ are equal.
+
+The support also contains adjacent digits $u,v=u+1$:
+otherwise at most $(B+1)/2$ digits can be selected from the
+length-$B$ path by pairing consecutive positions and leaving one
+unpaired. For each of the $w_y$ copies of $(x_y,y,z_y)$, use a
+little block of triple digits as follows:
+\[
+\begin{array}{c|c|c}
+D_y & \text{additional triple} & \text{block second differences}\\
+0 & \text{none} & (0)\\
+B & (u,v,v) & (B,-1)\\
+-B & (v,u,u) & (-B,1)
+\end{array}
+\]
+The extra triple returns carry $+1$ or $-1$ to zero.
+Indeed a carry transition obeys
+$D_i+c_i=Bc_{i+1}$ with $c_0=0$, and each block ends with zero
+carry. Consequently each block satisfies the integer AP equality and
+concatenating the blocks preserves the integer equality.
+The total histogram second difference remains zero: the added
+positive-carry returns contribute $\mathbf e_u-\mathbf e_v$,
+the negative-carry returns contribute its negative, with equal
+multiplicity. Let the concatenation be $(X,Y,Z)$.
+Its histogram relation is $h_X+h_Z=2h_Y$, which need not yet imply
+$h_X=h_Y=h_Z$. Append a second copy with endpoints interchanged.
+The resulting three words have identical histograms
+$h_X+h_Z,2h_Y,h_Z+h_X$. Their endpoints differ since some original
+$x_y\ne z_y$. All digits are in $S$ and their ordinary base-$B$
+expansions are injective. Each original block uses at most two
+positions and the interchange doubles length, giving at most
+$4\sum w_y\le4s2^{s-1}$.
+This proves the odd case including composite odd $B$.
+\end{proof}
+
+\begin{proof}[Sharp positive direction]
+Put $S=\{0,\ldots,\lceil B/2\rceil-1\}$. All coordinate second
+differences have absolute value $<B$. In an integer progression
+the LSD difference is divisible by $B$ and hence zero; divide the
+remaining equality by $B$ and repeat. Thus all coordinate
+progressions are carry-free. On any equal squared-norm fibre,
+\[
+ 2\sum_i(x_i^2+z_i^2-2y_i^2)=\sum_i(x_i-z_i)^2=0
+\]
+forces equal endpoints. Such a fibre is AP-free for every $n$.
+The negative constructions show impossibility for any
+histogram-dependent score on a larger support: the three constructed
+words necessarily share the score. Appending identical digits in
+unused positions preserves both histogram equality and the integer
+progression, so the obstruction persists at each larger length.
+\end{proof}
+
+\paragraph{An additional short odd-radix witness.}
+For $B=2k+1$, if $S$ contains $a,a+1,b,b+1$ with $b=a+k$,
+take $(b,a,a+1,b+1),(a,a+1,b+1,b),(b+1,a+1,a,b)$.
+Again the second differences are $(B,-1,-B,1)$ and histograms
+coincide. This fixture is not required by the general odd proof,
+whose length can grow substantially.
+
+\paragraph{Scope.}
+This is an existence obstruction to demanding safety of
+\emph{every} score fibre over one fixed support at every length.
+It does not assert that a particular selected histogram, maximum
+score bin, arbitrary proper subfibre, or union of selected score
+fibres is contaminated. Nor does it exclude growing odd radix
+with lengths below the stationary witness threshold, or
+position-dependent scores and supports. It supplies no global
+bound on the unrestricted Behrend constant.
+The Lean companion certifies the local carry identities and
+arithmetic norm relation; stationary graph and general
+combinatorial proofs are as written, not claimed kernel-formalized.
+\end{document}

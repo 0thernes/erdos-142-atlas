@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "initial": [
+        "3/5",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 2,
+      "nonzero_targets": 3,
+      "minimum_margin": "269404643/118281609130"
+    },
+    {
+      "initial": [
+        "3/5",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 3,
+      "nonzero_targets": 7,
+      "minimum_margin": "71/6054"
+    },
+    {
+      "initial": [
+        "3/5",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 4,
+      "nonzero_targets": 15,
+      "minimum_margin": "961503127651101/3162760452394870330"
+    },
+    {
+      "initial": [
+        "3/5",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 5,
+      "nonzero_targets": 31,
+      "minimum_margin": "847134336573664097/1571682460126472707735"
+    },
+    {
+      "initial": [
+        "3/5",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 6,
+      "nonzero_targets": 63,
+      "minimum_margin": "34951503/118281609130"
+    },
+    {
+      "initial": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 2,
+      "nonzero_targets": 3,
+      "minimum_margin": "31/2018"
+    },
+    {
+      "initial": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 3,
+      "nonzero_targets": 7,
+      "minimum_margin": "3/2018"
+    },
+    {
+      "initial": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 4,
+      "nonzero_targets": 15,
+      "minimum_margin": "2/1009"
+    },
+    {
+      "initial": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 5,
+      "nonzero_targets": 31,
+      "minimum_margin": "4488431/23656321826"
+    },
+    {
+      "initial": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "d": 6,
+      "nonzero_targets": 63,
+      "minimum_margin": "1/2018"
+    }
+  ],
+  "total_witnesses": 238,
+  "global_minimum_margin": "4488431/23656321826"
+}
