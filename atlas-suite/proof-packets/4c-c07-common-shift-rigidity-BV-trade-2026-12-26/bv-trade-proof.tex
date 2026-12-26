@@ -1,0 +1,227 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Dynamic shift regularity and a quantitative singular-variation sheet trade}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Physical assumptions}
+Use the exact optimal two-row fibre profiles and strong
+negative first-history gate (including repeated endpoints)
+of the common-shift partial-sheet rigidity theorem.
+Allow the second-row shift at a high root $1/2+v$ on the
+plateau $J=(0,1/12)$ to vary as a real Borel function $a(v)$
+with values in $[0,1/4]$. The relative low and high intervals
+are respectively $(a(v),a(v)+1/2)$ and
+$(a(v)+1/2,a(v)+3/4)$ in real representatives, with two
+physical preimage sheets under $T(t)=1/2-2t\pmod1$.
+Use the same measurable definitions $a_j(v),c_h(v),L(v),R(v)$
+and $\delta(v)=(a_0(v)-a_1(v))/2$ as in the earlier theorem
+(the shift $a(v)$ is distinct from sheet masses $a_j(v)$).
+We require the strong cross-prefix gate for actual ordered
+APs whose earlier high roots differ, not merely a local gate
+when earlier physical prefixes coincide. This is not an
+automatic consequence of a source-specific local negative lemma.
+
+\section{Shift-sensitive exact cross inequality}
+For earlier high roots $u,w$ centered at $v$, write
+$\Delta a=a(u)+a(w)-2a(v)$.
+An actual negative transformed split with endpoint low
+relative coordinates $s,t$ and high midpoint relative
+coordinate $r$ has real representative defect $-1$ exactly when
+\[
+ s+t+\Delta a=2r.
+\]
+Indeed the defect is $s+t-2r+\Delta a-1$.
+For the physical lift $t_j=(U-b+j)/m\pmod1$ with $m=-2$,
+the physical AP equation still requires
+$j+l\equiv2h+1\pmod2$, so endpoints are opposite sheets.
+These computations use actual shifted representatives; they
+do not identify different affine shifts or divide a modular
+equation in a group with torsion.
+
+Consequently, for opposite low endpoint sheets $A,B$ and
+any high midpoint sheet $C$,
+$(A+B+\Delta a)\cap2\cdot C=\varnothing$ as relative
+real intervals. If both $A,B$ are nonnull, choose $t\in B$
+near its essential infimum $\beta\le1/2-|B|$.
+The length of $(A+t)\cap(0,1/2)$ is at least $|A|-t$.
+Translating by $\Delta a$ can reduce its intersection with
+$(0,1/2)$ by at most $|\Delta a|$ (compare the two shifted
+target intervals). Hence
+$2|C|\le1/2-|A|+\beta+|\Delta a|$ and
+\[
+ |A|+|B|+2|C|\le1+|\Delta a|.\tag{1}
+\]
+If either low set is null this last inequality is immediate
+from $|A|+|B|\le1/2$ and $|C|\le1/4$.
+At repeated roots the shift defect vanishes, so the earlier
+plateau saturation still gives $c_0=c_1=R=1/2-L$ a.e.
+Both orientations of (1) therefore yield, for good-index
+triples $u=v+h,w=v-h$,
+\[
+ |\delta(v+h)-\delta(v-h)|\le
+ 2L(v)-L(v+h)-L(v-h)+|a(v+h)-2a(v)+a(v-h)|.\tag{2}
+\]
+
+\section{Regular shifts}
+\begin{theorem}
+If $a\in W^{1,1}_{\rm loc}(J)$ (in particular locally
+absolutely continuous or locally Lipschitz), all high-root
+fibres are antipodally invariant a.e. and the initial whole
+selfsumset hole has sharp upper bound $1/288$.
+\end{theorem}
+\begin{proof}
+For any compact interval inside $J$,
+\[
+ \|a(\cdot+h)-2a+a(\cdot-h)\|_{L^1}
+ \le \int_0^h
+ \|a'(\cdot+t)-a'(\cdot-h+t)\|_{L^1}\,dt=o(h),
+\]
+where the $L^1$ norms may be taken on a slightly larger
+compact interval (or extend the derivative by zero beyond
+it). Translation continuity in $L^1$ proves the last step.
+For a nonnegative smooth compactly supported test $\phi$,
+integrate (2). The $L$ term is $O(h^2)$ by the same
+change-of-variables and Taylor argument as before;
+the extra shift term is $o(h)$. Divide by $2h$ and take the
+signed difference limit. The weak derivative of $\delta$
+is zero, whence $\delta$ is a.e. constant on connected $J$.
+The unchanged repeated-root constraint
+$|\delta(v)|\le1/6-2v$ forces that constant to be zero.
+At each fixed plateau root the shift is identical across the
+three copies, so the previous saturated set-equality proof
+applies exactly. The two sheets coincide a.e. There is no
+need for any endpoint value of $a$, or a common shift away
+from the plateau. Above the plateau the repeated-root
+saturation forces half-invariance as before.
+Apply the full-sheet arbitrary Borel theorem.
+\end{proof}
+
+\section{Singular variation and partial-sheet core}
+\begin{lemma}
+For almost every plateau root (even without shift regularity),
+both low sheet sets are upper intervals of their respective
+lengths $a_0,a_1$ a.e., and both high sheet sets are the common
+lower interval of length $R$. In particular
+\[
+ |H_v\cap(H_v+1/2)|=1/2-|\delta(v)|.
+ \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+At fixed root the two opposite-sheet low sumsets and each
+doubled high set are disjoint. If both low sets are nonnull,
+the truncated translate argument gives
+$2R\le1/2-a_0+\beta_1$, where $\beta_1$ is the essential
+infimum of the second low set. Since $2R=1-a_0-a_1$,
+this forces $\beta_1\ge1/2-a_1$, and equality follows from
+its measure. Swap the sheets to get both upper intervals.
+Their Minkowski sum contains the open interval
+$(1-a_0-a_1,1)$, even after null deletions. The high sets
+of length $R$ are consequently the lower interval
+$(0,R)$ a.e. If one low sheet is empty, their total
+$a_0+a_1\ge1/2$ forces the other full; $R=1/4$ and both
+high sheets full. If $R=0$ both low sheets are full.
+The transformed union of the actual physical fibre therefore
+has measure $\max(a_0,a_1)+R=1/2+|\delta|$.
+It equals the measure of the doubled physical image.
+The core identity
+$|H\cap(H+1/2)|=2|H|-|2\cdot H|$ then gives (3).
+\end{proof}
+
+\begin{theorem}
+If $a\in BV(J)$, write $Da=a'\,dv+D^s a$ for its
+Lebesgue decomposition. Then $\delta\in BV(J)$ with
+\[
+ |D\delta|\le |D^s a|
+ \quad\text{as measures on }J.\tag{4}
+\]
+In particular its endpoint trace exists, and
+$m=|\delta(0+)|\le\min(1/6,|D^s a|(J))$.
+The initial whole physical selfsumset hole satisfies
+\[
+ |\mathbb T^2\setminus(Y+Y)|
+ \le \tfrac12(1/12+m/2)^2.\tag{5}
+\]
+The same bound (5) holds for arbitrary Borel shifts with
+$m=\operatorname*{ess\,liminf}_{v\downarrow0}|\delta(v)|$,
+without asserting the derivative statement (4).
+\end{theorem}
+\begin{proof}
+For the BV part use a canonical BV representative; replacing
+it by the actual Borel representative changes no integrated
+finite-difference statement since fixed translates of null sets
+remain null. For $\phi\ge0$ compactly supported smooth,
+the singular-measure contribution to the absolute second
+difference in (2) has integral bounded by
+\[
+ \int_J\phi(v)|D^s a|((v-h,v+h])\,dv.
+\]
+Indeed the difference of the two adjacent first differences
+is the difference of the derivative masses on the two
+adjacent intervals; the triangle inequality gives this bound.
+The absolutely continuous part has integral $o(h)$ as in
+the preceding argument. Divide the displayed bound by $2h$,
+apply Tonelli, and let $h\downarrow0$. The inner average
+of $\phi$ on the interval of radius $h$ around a measure
+point converges uniformly to $\phi$, yielding
+$\int\phi\,d|D^s a|$.
+The $L$ contribution is $O(h^2)$ as before. For any smooth
+compactly supported signed $\psi$, dominate $|\psi|$ by a
+smooth nonnegative compactly supported function $\phi$,
+apply the integrated absolute difference bound to the signed
+difference divided by $2h$, and approximate $|\psi|$
+uniformly from above by such $\phi$ inside a fixed compact
+neighborhood. The result is
+$|\int\delta\psi'|\le\int|\psi|\,d|D^s a|$.
+The distributional derivative is thus a finite signed measure
+dominated in variation by $|D^s a|$: this follows by extending the
+bounded functional on compactly supported smooth functions
+to continuous test functions and the measure representation
+theorem (or the standard definition of distributional BV).
+Since $\delta$ is bounded, it is BV on $J$.
+Its trace at $1/12$ is zero from
+$|\delta(v)|\le1/6-2v$ a.e. Thus the variation bound
+gives the stated bound on $m$, and the pointwise constraint
+also gives $m\le1/6$.
+
+For (5) the earlier Borel sheet proof already gives full
+coverage of first-sum slices $x<1/2$ and $x>2/3$ a.e.,
+using forced full sheets above $v=1/12$.
+For $x=1/2+r$, $0<r<1/6$, the equal low roots at $x/2$
+give an antipodally free essential selfsum complement $C$.
+Take mixed roots $u=r-v$ and small $v>0$ on the plateau.
+Instead of all of $H_v$, use its half-invariant core,
+whose mass is $1/2-|\delta(v)|$ by (3).
+By the doubled essential sumset estimate the mixed core
+sum complement $D$ is half-invariant with
+\[
+ |D|\le\max(0,1/6-2r+2v+|\delta(v)|).
+\]
+The missing actual slice lies inside $C\cap D$, whose
+measure is at most $|D|/2$. Choose good indices $v\downarrow0$
+with $|\delta(v)|\to m$. In the BV case this follows
+from the essential trace; in the arbitrary measurable case
+it follows from the definition of essential lower limit,
+and deleting null translates of the bad low-root indices
+does not obstruct the choice. Thus the missing slice has
+measure at most $\max(0,1/12-r+m/2)$.
+Since $m\le1/6$, integrating the bound over $0<r<1/6$
+gives (5). Analytic sumset measurability, null first-sum
+cutpoints and completed Haar Fubini are as in the preceding
+Borel full/partial-sheet proof.
+\end{proof}
+
+The BV estimate quantifies precisely a possible escape at
+singular dynamic shifts. It is not an attained partial-sheet
+value and does not imply a new global rate. It requires the
+actual strong cross-prefix negative gate, not a weaker local
+gate, and exact optimal fibre profiles.
+
+\section*{Provenance}
+Common-shift partial rigidity:
+\texttt{c70cfb3785ab259743fdecead4ff157086988cdfd71a08f0065deafc7e631acb}.
+Borel sheet hole bounds:
+\texttt{188d33ab58c1b1a477adb1d7772929f26f42c65f94032054b91d8ad8e7e8dd01}.
+\end{document}

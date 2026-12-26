@@ -1,0 +1,2 @@
+# C07 exact zero-shift reusable reservoir depletion
+Independently reviewed fixed one-root zero-shift, constant-child prepend. Includes stronger exact identity q_Z=(|D|+|E|)/4, the telescoping resource law and a strict quarter-shift counterexample (exact reservoir 1/48 when naive zero-shift bound is zero). Single product-seed relative factor approaches 3/4, but repeated fixed-seed root is 1/2. No global 4c bound, general variable-fibre construction or repeatable shifted gain claimed. Own analytical proof and exact receipts, portable controls. No protected source data or Lean.

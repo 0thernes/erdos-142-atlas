@@ -1,0 +1,4 @@
+depletion-primary.json -text !eol whitespace=cr-at-eol
+IDD-primary.json -text !eol whitespace=cr-at-eol
+renewal-primary.json -text !eol whitespace=cr-at-eol
+tex-compile-receipt.json -text !eol whitespace=cr-at-eol

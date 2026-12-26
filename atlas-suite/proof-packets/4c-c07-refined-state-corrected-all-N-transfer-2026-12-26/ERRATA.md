@@ -1,0 +1,6 @@
+# Abstract lemma amendment
+The original abstract refined-state lemma omitted the explicit nonzero integer scalar multiplier premise even though its small-defect tube proof used it. The corrected source adds the precise coordinatewise history-fixed affine map x_i → m_i x_i+b_i modulo one with m_i a nonzero integer. This ensures Haar-surjective scalar maps and null coordinate seam preimages. No more general rank-deficient map or arbitrary prefix-dependent affine constant is covered by this amendment.
+
+Counterexample to the omitted premise: take K equal to the full D-dimensional torus, every transformed coordinate constantly 1/4 (one common low label and shift zero). The prescribed weighted square height is constant, hence every torus AP has zero score defect and its step can be arbitrary. A tube containing all steps has Haar one, not O(s^{D/2}) as s decreases to zero. This refutes the prescribed-score/tube assertion without the added hypothesis, not the existence of every possible score after trimming or other modifications.
+
+The actual dynamic construction uses m_i=(-2)^{k_i}, always nonzero. The correction changes no actual block volume, exact AP controls, expectation algebra, transfer coefficient or comparison with the incumbent. The original packet remains immutable, and the corrected paper includes the full theorem and proof.

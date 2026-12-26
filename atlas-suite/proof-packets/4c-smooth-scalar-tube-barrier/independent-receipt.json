@@ -1,0 +1,9 @@
+{
+  "affine_pair_vs_projection_controls": 72,
+  "circle_selected_bin_controls": 11552,
+  "flat_selected_bin_controls": 15960,
+  "index_count_controls": 79,
+  "random_offset_controls": 5000,
+  "rare_varying_bin_counterexamples": 63,
+  "scope": "Fixed-score local regular chart; fixed selected regular level only. No global coefficient or actual independent-set bound."
+}

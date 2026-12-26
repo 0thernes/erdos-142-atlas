@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{Sharper uniform prefactors for two variable-high spectral barriers}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The fixed-one-sixth and arbitrary-shift constant-low variable-high prepend operators satisfy independently reviewed two-step depletion inequalities. Solving their equality comparison recurrences yields sharper uniform prefactors below $2$ and $7/4$ respectively. The spectral roots are unchanged. These bounds concern only the specified architecture and neither prove attainment nor improve the incumbent geometric rate.
+\end{abstract}
+\section{Setting}
+For the actual prepend operator, the low root interval of length $1/2$ attaches one fixed Borel suffix $A$ and high roots of length $1/4$ attach full inverse fibers under $T(x)=\tau-2x$ of jointly Borel $B_v\subseteq Q_A$ pointwise. Here $Q_A=\{c\in A:\tau-c\notin A+A\}$ and all volumes are completed Haar measures of actual sets. Let $V_n$ be current volume and $q_n$ reusable mass. Both reviewed proofs give
+\[
+q_0\le V_0,\qquad q_1\le 3V_0/4,\qquad
+V_{n+1}\le V_n/2+q_n/4.
+\]
+For each case below the respective two-step inequality has nonnegative coefficients. Therefore, if $V_0>0$, $q_n/V_0$ is bounded by the equality recurrence $u_n$ starting at $u_0=1,u_1=3/4$, and $V_n/V_0$ by the equality recurrence $v_0=1$, $v_{n+1}=v_n/2+u_n/4$. If $V_0=0$, all masses vanish. This comparison is purely scalar and introduces no new geometric assumption.
+\section{Fixed shift one sixth}
+The proved recurrence is $q_{n+2}\le(q_{n+1}+q_n)/4$. Let
+\[
+s=\sqrt{17},\quad R=(1+s)/8,\quad T=(1-s)/8.
+\]
+Then
+\[
+u_n=\frac{s+5}{2s}R^n+\frac{s-5}{2s}T^n
+\]
+solves the initial data and the characteristic equation. Direct substitution gives
+\[
+v_n=C_R R^n+C_T T^n-2^{-n},\qquad
+C_R=\frac{s+5}{s(s-3)},\quad C_T=\frac{5-s}{s(s+3)}.
+\]
+Indeed $C_R+C_T=2$, so $v_0=1$, and each term solves the inhomogeneous recurrence. Since $4<s<5$, $0<C_T<1$ and $|T|<1/2$. Thus $C_T T^n-2^{-n}\le0$ and
+\[
+V_n\le C_R V_0R^n<2V_0R^n\quad(V_0>0),
+\]
+where $C_R<2$ follows also from $7s<29$, i.e. $49\cdot17<29^2$.
+\section{Arbitrary shifts}
+The proved recurrence is $q_{n+2}\le3q_{n+1}/8+3q_n/16$. Let
+\[
+s=\sqrt{57},\quad R=(3+s)/16,\quad T=(3-s)/16.
+\]
+Now
+\[
+u_n=\frac{s+9}{2s}R^n+\frac{s-9}{2s}T^n,
+\qquad
+v_n=C_R R^n+C_T T^n-\frac34 2^{-n},
+\]
+where
+\[
+C_R=\frac{2(s+9)}{s(s-5)},\qquad
+C_T=\frac{2(9-s)}{s(s+5)}.
+\]
+Direct substitution verifies $C_R+C_T=7/4$, the initial data, and the two recurrences. Since $7<s<8$, $0<C_T<3/4$ and $|T|<1/2$. Hence
+\[
+V_n\le C_R V_0R^n<\frac74 V_0R^n\quad(V_0>0).
+\]
+Each $C_R$ is the least uniform prefactor for its abstract equality sequence because $v_n/R^n\to C_R$. There is no claim the equality sequence is realizable by actual suffix sets.
+\section{Scope and verification}
+The fixed root $R$ lies between $5/8$ and $13/20$; the arbitrary-shift root between $5/8$ and $2/3$. Both are strictly below $1/\sqrt2$, giving an obstruction to strict-sub-two via the standard volume-root transfer for this fixed-seed architecture. Both remain above the incumbent geometric rate. No bound is asserted for variable-low fibers, different physical maps, multilevel coupled geometry, growing seeds as absolute dimension choices, or unrestricted 4c. No Lean proof or external acceptance is claimed. Exact independent quadratic-field recurrence checks and geometric controls are provided in the accompanying packet, together with both primary proofs and review receipts.
+
+MSC2020: 05D10, 11B25, 11B30.
+\end{document}

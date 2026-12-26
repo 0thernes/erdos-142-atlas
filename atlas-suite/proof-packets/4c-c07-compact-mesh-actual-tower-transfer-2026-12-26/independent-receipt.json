@@ -1,0 +1,67 @@
+{
+  "additional_hvol_source_sha": "49dcd15a4119b6e7e2098be85a4f8d0a020794f90e009553b8ad897e56aceb6c",
+  "both_affine_composition_controls": 6300,
+  "carry_identity_controls": {
+    "-1": 1332,
+    "0": 2668,
+    "1": 1332
+  },
+  "expectation_exponent_controls": 216,
+  "inverse_arc_measure_controls": 3712,
+  "lexical_tail_controls": 19000,
+  "original_replay": {
+    "actual_angle_affine_controls": 1925,
+    "coefficient_square_margin": "28251692523210828843741116100675061113/270760617406228636491106250000000000000000000000000000",
+    "gu_source_hashes": {
+      "Params.lean": "8b0cd225c9bcd23c0b31f59dc1777f5d6851a9dc4bca83ed9ebfa7f109e4ff47",
+      "RowTowerGeom.lean": "5ce979057829eb0271eb6e52350c6d0e090f5432fe257c1a0f7d3bc2aec8d100",
+      "RowTowerVol.lean": "8630dc176523a37931db38ece769fe6fe4831b424b02210aee790417e27fdf64"
+    },
+    "local_prefix_compile_exit_archived": 0,
+    "pinned_packets": {
+      "all-six-independent-review": "ac098c5a2dfbaf4f9c03c000dcf316008a44b307f7483d6e3b0696bb29e1c802",
+      "all-six-mathematical-assembly": "600251843b55d7e5db5eabe74582b2db5fc556b61017a02d972c8ec17c9f7ff6",
+      "corrected-refined-state-transfer": "0d30994ecbb508522561bf4ef640d5b7208f0b2e2b25e83ae81e3687ce2527e7"
+    },
+    "source_anchors": {
+      "Params.lean:def hNext ": 97,
+      "Params.lean:def qShift ": 88,
+      "Params.lean:def tNext ": 94,
+      "RowTowerGeom.lean:def inRowTower": 74,
+      "RowTowerGeom.lean:def reflCoord": 59,
+      "RowTowerGeom.lean:lemma inRowTower_head_bounds ": 358,
+      "RowTowerGeom.lean:lemma validState_child_high ": 333,
+      "RowTowerGeom.lean:lemma validState_child_low ": 282,
+      "RowTowerGeom.lean:theorem lemma2_midpoint_carry_excluded": 584,
+      "RowTowerVol.lean:theorem exists_rowTower_latticeBlock": 1017,
+      "RowTowerVol.lean:theorem measurableSet_inRowTower (": 241,
+      "RowTowerVol.lean:theorem volume_inRowTower_ge_subeigen": 619,
+      "TowerCarry.lean:def AP ": 38,
+      "TowerCarry.lean:def tail ": 32,
+      "TowerCompactTrace.lean:def towerCube ": 49,
+      "TowerCompactTrace.lean:theorem towerCube_meas": 52,
+      "TowerEnergyPrefix.lean:theorem prior_equal_no_negative": 52,
+      "TowerEnergyPrefix.lean:theorem same_state_no_negative": 10,
+      "TowerEnergyTrace.lean:theorem trace_AP": 49,
+      "TowerEnergyTrace.lean:theorem trace_states_equal": 69,
+      "TowerMeasurablePath.lean:def angle ": 154,
+      "TowerMeasurablePath.lean:def rep ": 13,
+      "TowerMeasurablePath.lean:theorem angle_meas": 155,
+      "TowerMeasurablePath.lean:theorem finite_tower_joint_meas": 139,
+      "TowerMeasurablePath.lean:theorem headLow_meas": 51,
+      "TowerMeasurablePath.lean:theorem path_iff_canon": 86,
+      "TowerMeasurablePath.lean:theorem rep_bounds": 20
+    },
+    "v65_source_hashes": {
+      "TowerCarry.lean": "f5ffb7004283111cf421a952b099727e401629400a1014f1e92378b78e515d6b",
+      "TowerCompactTrace.lean": "8480cd257354f95a58c3a1cc07c66ee8be2bb725b027ada2bc9400c605d6d520",
+      "TowerEnergyPrefix.lean": "62335d72fd448ef9d87f40d5aa36c1cf304d7f44b0251872919442e36e0eed87",
+      "TowerEnergyTrace.lean": "32d18358c72a840e84cf64860bf0b5b6f28fa25e17bbb5b0a336226bb0cadca3",
+      "TowerMeasurablePath.lean": "f91725f02cbc7daef228c440afa4f088ef061ea446a3728975215921f9aa4ab1"
+    },
+    "volume_hypothesis_scope": "existing all-six mathematical assembly, not fresh joined Lean"
+  },
+  "repeated_endpoint_nontrivial_torsion_cases": 56,
+  "scope": "Independent proof and data audit; original volume premise remains scoped mathematical hybrid, no joined Lean.",
+  "source_manifest": "d899f095644f712a6ce08c608ea4f29bd4b1e763c16ef8add624d0dfaa29bbfe"
+}

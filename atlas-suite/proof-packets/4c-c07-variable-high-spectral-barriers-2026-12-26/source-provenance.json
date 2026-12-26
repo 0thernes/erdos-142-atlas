@@ -1,0 +1,137 @@
+{
+  "scope": "own mathematical evidence, portable public scripts do not recheck private predecessor file trees",
+  "packets": {
+    "fixed-primary": {
+      "manifest": "0c9d0205bfaa9767ebb94d4cd28b818bf29ef9fb2a5e3aa246e003cc2cd2afa4",
+      "members": {
+        "paper.tex": "0cc8dace5d909109d0b4df38f2b049ecee0f7cdfc944b50e1557cc2bffca4d96",
+        "README.md": "74abc7bc15dd154e57cfc7ef903a2f055e7ef76390537dfcc9685525bce8f36d",
+        "result.json": "3955713d211ac75e693a6cd2234507ee471323dc1abe2714fb79012c6696b9c9",
+        "verify.py": "f021eb483be10dcb518010455238ef4de7a303905bbe492a5d7a6792f31268ef"
+      }
+    },
+    "fixed-review": {
+      "manifest": "499709f8e391ee025bcc0d9bb50db98bbd014b9d51a179f4e4f77227a0125a1b",
+      "members": {
+        "README.md": "4d134a65645be0e9984c0f0dedf8e8f5ceb5b0df88a062eb6009dfdcb4d0e22e",
+        "result.json": "aedd699741aaef265e7c8dd49c117a3575563f4af1f7df2615f719ef3f2940fe",
+        "verify.py": "b337b9dfdf85ab3b6f466eb05bf15cda3bfd259d4839aaf51777bdd767e8194a"
+      }
+    },
+    "all-shift-primary": {
+      "manifest": "8239eac93b481f53fd8049766088accb8c1d174339eaa1984e1bafdae712ca4e",
+      "members": {
+        "paper.tex": "c9ab22ea5479216d3b8c078080147af65d469e077c523b62132b7edd50e545dc",
+        "README.md": "5d448a0c6711b28e0a76a25c811fc6549e11445a6d7c75653c8ce05fdcbdf453",
+        "result.json": "c32ce05a198482fe0c7cac3e4fc1613c0c3e8b1510425821aa3b385fce3dde6e",
+        "verify.py": "ddb7999348ab982def4a77ee03848224bfd7cb93db64488ff574d7dd53e8f537"
+      }
+    },
+    "all-shift-review": {
+      "manifest": "f5778d42f7d984a00ce371e829247b199629cab2bc4483321a6b49e3f6d987ab",
+      "members": {
+        "README.md": "43d6230ec230b1c257d5502be6a218f43111890fb51457671f8ddd812aec1cc0",
+        "result.json": "bf76c3916fd83ce7bf120fe931fad82a968fd7e3504d4139426a774a4a1c4013",
+        "verify.py": "74417dac32d14a721b499fa8af2c272ea61fb9b6e3bed76dc055c9ee11b1911c"
+      }
+    }
+  },
+  "projections": [
+    {
+      "packet": "fixed-primary",
+      "original": "paper.tex",
+      "original_sha256": "0cc8dace5d909109d0b4df38f2b049ecee0f7cdfc944b50e1557cc2bffca4d96",
+      "public": "fixed-primary.tex",
+      "public_sha256": "11d87fd8b7c31e37f3eb6f05d3fa4dcafd762ba4dd909353047caa61bd4ae141",
+      "transformation": "typesetting only: author/affiliation/ORCID, page margins, short title and hash line breaks; mathematical proof unchanged"
+    },
+    {
+      "packet": "fixed-primary",
+      "original": "verify.py",
+      "original_sha256": "f021eb483be10dcb518010455238ef4de7a303905bbe492a5d7a6792f31268ef",
+      "public": "verify-fixed-primary.py",
+      "public_sha256": "7da2a8cf118ed0401940e522de2d14cf41acf3626661888ef411be64fda48a9a",
+      "transformation": "remove private predecessor path/hash traversal only; review count explicitly historical receipt; preserve all exact arithmetic"
+    },
+    {
+      "packet": "fixed-primary",
+      "original": "result.json",
+      "original_sha256": "3955713d211ac75e693a6cd2234507ee471323dc1abe2714fb79012c6696b9c9",
+      "public": "fixed-primary-receipt.json",
+      "public_sha256": "3955713d211ac75e693a6cd2234507ee471323dc1abe2714fb79012c6696b9c9",
+      "transformation": "exact original receipt"
+    },
+    {
+      "packet": "fixed-review",
+      "original": "README.md",
+      "original_sha256": "4d134a65645be0e9984c0f0dedf8e8f5ceb5b0df88a062eb6009dfdcb4d0e22e",
+      "public": "fixed-review.md",
+      "public_sha256": "4d134a65645be0e9984c0f0dedf8e8f5ceb5b0df88a062eb6009dfdcb4d0e22e",
+      "transformation": "exact"
+    },
+    {
+      "packet": "fixed-review",
+      "original": "verify.py",
+      "original_sha256": "b337b9dfdf85ab3b6f466eb05bf15cda3bfd259d4839aaf51777bdd767e8194a",
+      "public": "verify-fixed-review.py",
+      "public_sha256": "9f4dad7646d93ac4220a04e50c8b221e08f40ee4b52c070f87b4e6711c868c21",
+      "transformation": "remove private predecessor path/hash traversal only; review count explicitly historical receipt; preserve all exact arithmetic"
+    },
+    {
+      "packet": "fixed-review",
+      "original": "result.json",
+      "original_sha256": "aedd699741aaef265e7c8dd49c117a3575563f4af1f7df2615f719ef3f2940fe",
+      "public": "fixed-review-receipt.json",
+      "public_sha256": "aedd699741aaef265e7c8dd49c117a3575563f4af1f7df2615f719ef3f2940fe",
+      "transformation": "exact original receipt"
+    },
+    {
+      "packet": "all-shift-primary",
+      "original": "paper.tex",
+      "original_sha256": "c9ab22ea5479216d3b8c078080147af65d469e077c523b62132b7edd50e545dc",
+      "public": "all-shift-primary.tex",
+      "public_sha256": "17cae026994ea2f235062a51acebe7232932f74cc84bb430bfc9958207dce7d8",
+      "transformation": "typesetting only: author/affiliation/ORCID, page margins, short title and hash line breaks; mathematical proof unchanged"
+    },
+    {
+      "packet": "all-shift-primary",
+      "original": "verify.py",
+      "original_sha256": "ddb7999348ab982def4a77ee03848224bfd7cb93db64488ff574d7dd53e8f537",
+      "public": "verify-all-shift-primary.py",
+      "public_sha256": "4856263be0b5299547a33dc0208eac18aa195fd26667689007f03c80363ffc4c",
+      "transformation": "remove private predecessor path/hash traversal only; review count explicitly historical receipt; preserve all exact arithmetic"
+    },
+    {
+      "packet": "all-shift-primary",
+      "original": "result.json",
+      "original_sha256": "c32ce05a198482fe0c7cac3e4fc1613c0c3e8b1510425821aa3b385fce3dde6e",
+      "public": "all-shift-primary-receipt.json",
+      "public_sha256": "c32ce05a198482fe0c7cac3e4fc1613c0c3e8b1510425821aa3b385fce3dde6e",
+      "transformation": "exact original receipt"
+    },
+    {
+      "packet": "all-shift-review",
+      "original": "README.md",
+      "original_sha256": "43d6230ec230b1c257d5502be6a218f43111890fb51457671f8ddd812aec1cc0",
+      "public": "all-shift-review.md",
+      "public_sha256": "43d6230ec230b1c257d5502be6a218f43111890fb51457671f8ddd812aec1cc0",
+      "transformation": "exact"
+    },
+    {
+      "packet": "all-shift-review",
+      "original": "verify.py",
+      "original_sha256": "74417dac32d14a721b499fa8af2c272ea61fb9b6e3bed76dc055c9ee11b1911c",
+      "public": "verify-all-shift-review.py",
+      "public_sha256": "7269a33b7a046156a7d755d093c762e48543649d19a99aaa09cd866c8ec0a2be",
+      "transformation": "remove private predecessor path/hash traversal only; review count explicitly historical receipt; preserve all exact arithmetic"
+    },
+    {
+      "packet": "all-shift-review",
+      "original": "result.json",
+      "original_sha256": "bf76c3916fd83ce7bf120fe931fad82a968fd7e3504d4139426a774a4a1c4013",
+      "public": "all-shift-review-receipt.json",
+      "public_sha256": "bf76c3916fd83ce7bf120fe931fad82a968fd7e3504d4139426a774a4a1c4013",
+      "transformation": "exact original receipt"
+    }
+  ]
+}

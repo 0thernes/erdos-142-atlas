@@ -1,0 +1,2 @@
+all-shift-primary-receipt.json -text !eol whitespace=cr-at-eol
+fixed-primary-receipt.json -text !eol whitespace=cr-at-eol

@@ -584,6 +584,90 @@
       "scope": "Sharp full-sheet 1/288 for arbitrary Borel shapes under specified optimal gate; partial-sheet upper 1/72 not asserted attained.",
       "members": 11,
       "manifestSha256": "e0ddff2d3e712bb62bd9edba9b4a90a67e434534f5f015e0622d64d633eb5784"
+    },
+    {
+      "slug": "4c-c07-actual-all-node-residual-2026-12-26",
+      "title": "4c: actual finite nodal residual",
+      "scope": "Literal 89617 node local Lean aggregate and independent source arithmetic receipt only; no continuum, global coefficient or fresh kernel replay.",
+      "members": 7,
+      "manifestSha256": "8f939b69f395a8f287d678347a03578ebb8b2aa832fca33e487b1cd6bf994e1f"
+    },
+    {
+      "slug": "4c-c07-common-shift-rigidity-BV-trade-2026-12-26",
+      "title": "4c: common-shift rigidity and BV trade",
+      "scope": "Sharp fixed common-shift full-sheet 1/288; BV upper trade only, no dynamic attainment or arbitrary profiles.",
+      "members": 10,
+      "manifestSha256": "9633b6fdbc4200004ff8b4181a38e5134fbb27adb79315560f94e3f339354f9a"
+    },
+    {
+      "slug": "4c-c07-piecewise-anchor-residual-envelope-2026-12-26",
+      "title": "4c: piecewise anchor residual envelope",
+      "scope": "Exact enhanced source-bound analytical reserves on all 222 charts and 2000 rows at unchanged rate; no new Lean/global coefficient.",
+      "members": 9,
+      "manifestSha256": "6dd281008604666dac7199887027b7538a6e153f62811e71c6a8989475eaf419"
+    },
+    {
+      "slug": "4c-dynamic-partial-sheet-downward",
+      "title": "4c: dynamic partial-sheet downward repair",
+      "scope": "Finite physical torus geometry exact 14161/165888; first differing history gate only, negative control refutes old fixed-history premise.",
+      "members": 10,
+      "manifestSha256": "fdf1212b8934daa9a15a92f735f98a9b744a830d699c9eaeae5ffc9e2ec6f2c7"
+    },
+    {
+      "slug": "4c-c07-refined-state-corrected-all-N-transfer-2026-12-26",
+      "title": "4c: corrected refined-state all-N transfer",
+      "scope": "Actual all-N coefficient 2.664663009188493 weaker than incumbent; corrected nonzero scalar map premise, no new record or arbitrary rank-deficient map.",
+      "members": 11,
+      "manifestSha256": "05996be8bb0e38bb5d46c845e1ae263dca1da9f56262e4ffe5321774d3d09049"
+    },
+    {
+      "slug": "4c-c07-hbase-partition-curvature-receipt-2026-12-26",
+      "title": "4c: hBase actual partition and curvature receipts",
+      "scope": "Exact local source partition and packed integer curvature; value jumps distinguished from chart derivative jumps; complete real chain separate.",
+      "members": 7,
+      "manifestSha256": "209392da78e30c23ba56095276c57d27416333c8d4d693fb8ae049abc78c2278"
+    },
+    {
+      "slug": "4c-c07-compact-mesh-actual-tower-transfer-2026-12-26",
+      "title": "4c: compact mesh actual tower transfer",
+      "scope": "Analytical all-N transfer conditional on existing literal all-depth volume premise; unchanged coefficient, no complete joined Lean replay.",
+      "members": 10,
+      "manifestSha256": "0c1970f114b361ae1162e205292d9c8a58421d22ed2abf1681c2fd8230245a57"
+    },
+    {
+      "slug": "4c-smooth-scalar-tube-barrier",
+      "title": "4c: smooth scalar tube barrier",
+      "scope": "Sharp local projected-step and center-pair exponents under smooth regular chart hypotheses; first-moment method scope only.",
+      "members": 12,
+      "manifestSha256": "04ec150bce242006e444be2f3a5343dc7281daaa8d2c49664b24f643fae141cf"
+    },
+    {
+      "slug": "4c-c07-zero-shift-reservoir-depletion-2026-12-26",
+      "title": "4c: zero-shift reservoir depletion",
+      "scope": "Exact fixed constant-child zero-shift prepend depletion; quarter-shift counterexample to broader formula, no global claim.",
+      "members": 10,
+      "manifestSha256": "4b4e0c11dfe67c292a72db1b89311e56c8f8c0085fc626279f42395ac638ea77"
+    },
+    {
+      "slug": "4c-c07-shifted-reservoir-maximal-depletion-2026-12-26",
+      "title": "4c: shifted finite reservoir renewal and maximal depletion",
+      "scope": "Exact finite stages 0\u20136 and adaptive all-shift maximal constant-child asymptotic volume root 1/2; partial choice excluded from maximal theorem.",
+      "members": 14,
+      "manifestSha256": "97ba76e0e5dc4973bade4bf01fab07a4a0a1353fe9189d93bc9729d090c36638"
+    },
+    {
+      "slug": "4c-c07-partial-reservoir-spectral-barrier-2026-12-26",
+      "title": "4c: partial reservoir spectral barrier",
+      "scope": "Arbitrary shifts/partial measurable choices under constant-child operator imply R=(1+sqrt17)/8; variable-root control outside premise, no global or improved rate.",
+      "members": 10,
+      "manifestSha256": "d048810435a475a85d64e446b164c5162bc118371b875f79f4a4ba5401ba138b"
+    },
+    {
+      "slug": "4c-c07-variable-high-spectral-barriers-2026-12-26",
+      "title": "4c: variable-high spectral barriers",
+      "scope": "Variable-high constant-low operator fixed and arbitrary shift recurrence roots, sharpened uniform prefactors; no variable-low, other operator or general coefficient claim.",
+      "members": 23,
+      "manifestSha256": "ffa54f9009f445361b928d8d0d44d5a306a95d7b743af4ebf9b82a891a630ff6"
     }
   ]
 }

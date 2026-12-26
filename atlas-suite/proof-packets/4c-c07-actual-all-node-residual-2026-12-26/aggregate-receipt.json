@@ -1,0 +1,35 @@
+{
+  "pins": {
+    "sweep": "986dfac1ae148c7c6b4787d14538d39822632b6a206b967d77fd4bd2e82d149c",
+    "agg": "019e28f824488715fc6223ca2af53e93e1ca1ca693e153a8bbaa7858dcedaaaa",
+    "sem": "084fdfef022317e8b06b9eea1aa0204d3837245835e1f6d59f5d3d3ffd696719",
+    "chart": "bb9d33bdc38bb96faa5953052210a268c949f7760c113ee0d60e228f5a424993",
+    "prim": "6211a9ec055f434621118906224b3fff74235eba2cb9557cb410fdb3e43b5f9e",
+    "review": "c77f60fc2efbaafae361f01bfba8a240036f491105678e8a240b4a32eb00e140"
+  },
+  "manifest_members": {
+    "sweep": 286,
+    "agg": 50,
+    "sem": 75,
+    "chart": 70,
+    "prim": 106,
+    "review": 2
+  },
+  "batches": 71,
+  "chunk_theorems": 1694,
+  "sweep_named_axioms": 1764,
+  "aggregate_modules": 12,
+  "aggregate_named_axioms": 14,
+  "all_literal_nodes": 89617,
+  "actual_row_checks": 179234,
+  "actual_address_checks": 439396,
+  "node_values_digest": "3751a19571893675ec04bf20ba3e627a27596084d57d3019c2e47d243d1485e0",
+  "min_gap": 1430,
+  "literal_sha256": "105f7ba312f722cbc4ffdbb366f5d7a170131c2c9d772a02a3d746b96ac6dca6",
+  "packed_W_sha256": "0ba4bac33883b46c52d4d92be442ab3ab81118dd9a7abe9b1c49495791b8c43d",
+  "packed_prefix_sha256": "21b417b2d2000e3f7105ad99712a3e2324e730e123ad454eb0be688a8289f5ce",
+  "gap_source_sha256": "308e2dca743b81de5873510dec0145c5c7ad35afe717e65ffe6fe967086deb49",
+  "source_floor_sha256": "6d04eb229f9af7aee0da1797cc46b5ed400cd47fb126ee81437f6e9532cec78e",
+  "fresh_lean": false,
+  "scope": "local bound all literal nodes and actual source arithmetic; not continuous or global"
+}

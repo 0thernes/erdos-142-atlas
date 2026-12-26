@@ -1,0 +1,61 @@
+{
+  "bounds_by_k_P_H_J": [
+    {
+      "positive": 2754,
+      "ratiosC_summary": {
+        "max_pct": 47.52453553820522,
+        "median_pct": 29.955037118826326,
+        "min_pct": 0.0,
+        "p90_pct": 32.64663206025665
+      },
+      "ratiosE_summary": {
+        "max_pct": 47.52453553820522,
+        "median_pct": 29.955037118826326,
+        "min_pct": 0.0,
+        "p90_pct": 32.64663206025665
+      },
+      "strict_abs": 2754,
+      "strict_chord": 2754,
+      "zero": 1880
+    },
+    {
+      "positive": 2754,
+      "ratiosC_summary": {
+        "max_pct": 31.005158347308903,
+        "median_pct": 14.570392639484487,
+        "min_pct": 0.0,
+        "p90_pct": 16.354108296452946
+      },
+      "ratiosE_summary": {
+        "max_pct": 31.005158347308903,
+        "median_pct": 14.570392639484487,
+        "min_pct": 0.0,
+        "p90_pct": 16.354108296452946
+      },
+      "strict_abs": 2754,
+      "strict_chord": 2754,
+      "zero": 1880
+    },
+    {
+      "positive": 2754,
+      "ratiosC_summary": {
+        "max_pct": 22.75634706182452,
+        "median_pct": 8.515427594554382,
+        "min_pct": 0.0,
+        "p90_pct": 9.891769407347843
+      },
+      "ratiosE_summary": {
+        "max_pct": 22.75634706182452,
+        "median_pct": 8.515427594554382,
+        "min_pct": 0.0,
+        "p90_pct": 9.891769407347843
+      },
+      "strict_abs": 2754,
+      "strict_chord": 2754,
+      "zero": 1880
+    }
+  ],
+  "endpoint_primitive_error_checks": 27804,
+  "receipts": 4634,
+  "scope": "private exact receipt-wide endpoint max comparison, no chart arithmetic/margin recomputation or raw source output"
+}

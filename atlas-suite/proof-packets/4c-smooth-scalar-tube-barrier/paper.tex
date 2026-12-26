@@ -1,0 +1,256 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\title[Smooth scalar tube barriers]{Smooth scalar score tubes: center-pair and projected-step barriers}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed smooth scalar score on a buffered open torus
+chart we distinguish the measure of same-bin center--step
+pairs from that of their step projection. We prove sharp
+local pair exponents and a projected-step lower bound in
+dimension at least two, including one selected bin near a
+fixed regular level. A moving rare-bin example explains
+why the fixed-level assumption matters. These are obstacles
+to specified first-moment certificates, not global bounds on
+progression-free sets or a resolution of the Behrend constant.
+\end{abstract}
+\section{Setup and pair mass}
+Let $U$ be an actual open Euclidean lift of a torus chart
+of fixed dimension $D\ge1$, with an interior ball.
+Let $F:U\to\mathbb R$ have locally Lipschitz gradient
+($C^{1,1}$). Use half-open bins of width $0<\delta<1$
+and arbitrary offset $\tau$. A same-bin pair $(x,v)$ has
+$x-v,x,x+v\in U$ with all three scores in one bin.
+The projected step set consists of $v$ with at least one
+such center. All constructions below lie in buffered local
+lifts; constants may depend on $F,U,D$.
+\begin{theorem}
+All-bin pair mass is at least $c\delta^{(D+1)/2}$,
+uniformly in offset for small $\delta$. In a regular
+rectangle with a common interior score interval, each
+complete bin in that interval has center mass comparable
+to $\delta$ and pair mass at least
+$c\delta^{(D+3)/2}$. The two pair exponents are sharp.
+\end{theorem}
+\begin{proof}
+With Lipschitz-gradient constant $L$ on a compact buffered
+region, Taylor's integral formula gives
+\[
+ |F(x\pm v)-F(x)\mp\nabla F(x)\cdot v|
+ \le L|v|^2/2.
+\]
+Thus central defect is bounded by $L|v|^2$, but this
+alone is not a same-bin condition.
+
+If no regular point exists in an interior ball, the score
+there is constant, giving stronger mass on a smaller
+ball. Otherwise choose a buffered rectangle around a
+regular point with one signed partial derivative between
+$g>0$ and $G$. Shrink transverse coordinates so all
+axial images contain a fixed positive-length interval,
+using continuity of their endpoints. Each complete bin
+within that interval has inverse middle-half length at least
+$\delta/(2G)$ and entire inverse length at most $\delta/g$
+on each axial fiber. Fubini gives the asserted center
+bounds. Summing complete bins yields positive middle-half
+center volume independent of offset and small $\delta$.
+
+For such a center use $e=\nabla F(x)/|\nabla F(x)|$ and
+$v=te+w$, $w\perp e$. With $A$ an upper gradient bound,
+choose fixed $a,b>0$ so $Aa\le1/16$ and
+$L(a^2+b^2)/2\le1/16$. For $|t|\le a\delta$ and
+$|w|\le b\sqrt\delta$, both endpoint differences are
+at most $\delta/8$, and buffer ensures all endpoints
+remain in $U$. The tube volume is a positive constant
+times $\delta^{(D+1)/2}$. Integration over centers proves
+both assertions (the zero-dimensional transverse ball
+has volume one).
+
+For sharpness take $F(x)=x_1+|x|^2$ on a bounded regular
+box with $|x_1|<1/8$. The gradient norm is at least
+$3/4$. Same-bin pairs obey
+\[
+ |v|^2<\delta,\qquad |\nabla F(x)\cdot v|<\delta/2,
+\]
+by the exact sum and difference identities for the
+endpoint scores. The ball intersected with the normal
+slab has volume $O(\delta^{(D+1)/2})$ per center;
+any one bin has center volume $O(\delta)$ by the same
+partial-derivative argument. This matches both bounds
+and excludes a universal pair bound of order
+$\delta^{D/2}$.
+\end{proof}
+\section{Projection over centers}
+\begin{theorem}
+For $D\ge2$, the projected same-bin step set has measure
+at least $c\delta^{D/2}$, uniformly in offset.
+This exponent is sharp on local charts.
+\end{theorem}
+\begin{proof}
+It suffices to give explicit measurable subsets of that
+projection. The constant case is immediate. Otherwise
+choose a closed regular ball strictly inside $U$ with
+gradient norm at least $g>0$ on a neighborhood.
+If two interior gradients are nonparallel, a nonempty
+open cone of unit vectors has strictly opposite dot
+products with them. Along their joining segment each
+direction $u$ in the cone has a center $x$ with
+$\nabla F(x)\cdot u=0$. Move $x$ along its unit gradient
+to the nearest bin midpoint, at distance at most
+$\delta/g$: the derivative along this short segment is
+at least $g/2$, uniformly for small $\delta$. At the
+new center $x'$,
+$|\nabla F(x')\cdot u|\le L\delta/g$.
+For $v=ru$ and $r\le b\sqrt\delta$ with fixed small
+$b>0$, Taylor bounds each score difference by
+\[
+ L\delta r/g+Lr^2/2<\delta/2.
+\]
+Hence the entire truncated cone is projected bad and
+has volume $c\delta^{D/2}$.
+
+If all gradients on the ball are parallel to one axis,
+the score is constant along transverse segments in a
+smaller cylinder, by the fundamental theorem of calculus.
+Choose an axial bin midpoint inside its buffer; transverse
+steps of fixed sufficiently small radius and axial steps
+of radius $a\delta$ stay within the same bin. Their
+volume $c\delta$ is at least $c\delta^{D/2}$ for $D\ge2$.
+The quadratic example of Theorem 1 confines projected
+steps to $|v|<\sqrt\delta$, proving sharpness. In
+dimension one the affine score $F(x)=x$ on a buffered
+interval has projected step length $\delta$, not order
+$\sqrt\delta$.
+\end{proof}
+\section{A single selected regular level}
+\begin{theorem}
+Fix a regular level $s_0$ with at least one regular point
+in $U$. For a particular bin of width $\delta$ whose
+midpoint is within $C\delta$ of $s_0$ for fixed $C\ge0$,
+the projection for that bin alone has measure
+at least $c\delta^{D/2}$ for $D\ge2$ and small $\delta$.
+\end{theorem}
+\begin{proof}
+The implicit function theorem gives a connected local
+level graph and a compact buffered smaller patch,
+with $|\nabla F|\ge g>0$. If two normals are nonparallel,
+use the cone argument above but connect their centers
+by a path entirely on the level graph. Every tangent
+witness starts at score $s_0$; shifting along its normal
+by at most $2C\delta/g$ reaches the specified midpoint,
+not a direction-dependent choice of bin. The preceding
+Taylor estimate, with this distance, gives the same cone.
+
+Otherwise all normals on the graph are parallel to
+one fixed unit normal $n$. All tangent vectors are
+perpendicular to $n$, so a smaller graph is a planar
+disk. At its center $x_0$, $F(x_0+w)=s_0$ for transverse
+$w$ in a fixed small disk. Shift to $x'=x_0+tn$ at the
+target midpoint, $|t|\le2C\delta/g$. Then
+\begin{align*}
+ |F(x'+w)-F(x')|
+ &\le\left|\int_0^t
+ (\nabla F(x_0+w+sn)-\nabla F(x_0+sn))\cdot n\,ds
+ \right|\\
+ &\le L|w||t|.
+\end{align*}
+The identity before the estimate holds also for negative
+$t$ and $w$. Fix transverse radius $b_0$ small enough
+that $(2CL/g)b_0\le1/8$, and add an axial component
+of size at most $\delta/(8A)$ with $A$ an upper gradient
+bound. Both endpoint differences are at most $\delta/4$.
+Thus a cylinder of volume $c\delta$ works for this one bin.
+When $C=0$ or $L=0$ the transverse restriction is automatic.
+\end{proof}
+\begin{remark}
+One cannot freely vary the regular level with $\delta$.
+Take fixed $F(x)=x_1$ on $U=(0,1/4)^D$, and the bin
+$[-\delta+\epsilon,\epsilon)$ where
+$\epsilon=\delta^D$ and $D\ge2$. Its selected regular
+level $\epsilon/2$ approaches the chart boundary. All
+local projected steps have $|v_1|<\epsilon/2$, so their
+measure is $O(\delta^D)=o(\delta^{D/2})$. This explicit
+counterexample is to arbitrary moving-bin uniformity,
+not to the fixed-level theorem.
+\end{remark}
+\section{What the first-moment barriers do and do not say}
+For fixed scores $a,b,c$ and one uniform offset in
+$[0,\delta)$, the probability that all lie in one bin is
+\[
+ \max\{0,1-(\max(a,b,c)-\min(a,b,c))/\delta\}.
+\]
+Indeed the forbidden offsets occupy the score range
+modulo $\delta$, truncated at one full period; boundary
+ties have offset measure zero. The fixed-offset proofs
+above do not depend on randomness.
+
+For independent Haar points $\alpha,\beta$ on the torus,
+sample $x_i=\beta+i\alpha$, $1\le i\le N$. For each
+fixed index progression, center $x_{i+d}$ and step
+$d\alpha$ are independent Haar variables: multiplication
+by nonzero integer $d$ is a surjective torus homomorphism,
+and conditional on $\alpha$ the translated $\beta$ is
+Haar. The sum of bad projected-step probabilities over
+$d=1,\ldots,\lfloor(N-1)/2\rfloor$ is at least
+$c\lfloor(N-1)/2\rfloor\delta^{D/2}$.
+Thus a union-bound certificate that this sum is below
+one requires $N\delta^{D/2}=O(1/c)$.
+
+For a selected regular complete bin in the regular
+rectangle, expected size is $\asymp N\delta$. The
+$\lfloor(N-1)^2/4\rfloor$ index progressions give
+expected same-bin AP count at least
+$cN^2\delta^{(D+3)/2}$. Consequently a positivity
+certificate for expected size minus one deletion per AP
+requires $N\delta^{(D+1)/2}=O(1)$ with dimension-specific
+constants. This comparison uses that rectangle's selected
+size, not arbitrary additional mass elsewhere in a
+global bin. Neither certificate is necessary for actual
+AP-free sets; neither asserts independent direction events
+or excludes targeted deletion and correlations.
+
+For illustration only, put $S=\log N$. Assume along a
+dimension family $D=\Theta(\sqrt S)$ that parent log-cost
+is $aD+o(D)$, $a>0$, and dimension-dependent log constants
+in the preceding comparisons are uniformly $o(S)$.
+The leading necessary projected bin cost is $2S/D$,
+versus $2S/(D+1)$ for pair deletion, with their explicit
+difference $2S/[D(D+1)]=O(1)$.
+Minimizing the common leading expression gives
+\[
+ \min_{D>0}(aD+2S/D)=2\sqrt{2aS}.
+\]
+The normal first-derivative slab therefore changes no
+leading coefficient in this modeled regime. This is
+not a construction attaining that cost or a universal
+lower bound for other architectures.
+
+For fixed $k$ simultaneous scalar scores with a locally
+rank-$k$ Jacobian, the inverse function theorem gives a
+common regular score box with bin volume comparable to
+$\delta^k$. The common tangent space has dimension $D-k$;
+normal radius $O(\delta)$ and tangent radius
+$O(\sqrt\delta)$ give per-bin pair lower mass
+$c\delta^{k+(D+k)/2}$. The analogous pair certificate needs
+$N\delta^{(D+k)/2}=O(1)$, and with $k$ bin log losses the
+same modeled leading cost is $2\sqrt{2kaS}$. This does
+not concern growing $k$, rank-deficient scores, or
+different parent-cost laws.
+
+\section*{Evidence and scope}
+Three portable exact rational checkers supplement the
+analytic arguments, including the actual selected-bin
+flat/circle controls, random-offset measures, quadratic
+sharpness identities and moving-bin counterexample.
+The source-provenance ledger gives exact source manifest
+identities and the independent review. No protected data
+or Lean artifacts are needed to run the controls.
+Scale-dependent gradient bounds and chart radii, nonsmooth
+scores, arbitrary subsets carved from bins and
+nonregular levels remain outside the hypotheses. Nothing
+here establishes a global 4c lower bound, an asymptotic
+closure, or a new leaderboard entry.
+\end{document}

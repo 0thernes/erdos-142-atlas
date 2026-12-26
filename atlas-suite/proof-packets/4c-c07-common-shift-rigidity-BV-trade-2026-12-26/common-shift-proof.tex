@@ -1,0 +1,181 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Optimal partial-sheet rigidity at a common second-row shift}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Exact hypotheses}
+Use the physical two-row binary low/high architecture and
+strong negative first-history gate including repeated endpoints.
+Let low-root physical second-coordinate fibres have the
+specified optimal mass $f(u)=\min(1/2,1/6+u)$,
+and high-root physical second-coordinate fibres $H_v$ have
+mass $g(v)=\min(1/2,2/3-2v)$ almost everywhere.
+Fibre sets are jointly Borel, arbitrary shapes and partial sheets.
+The transformed second-row shift is the \emph{same} for all
+high roots in the plateau $J=(0,1/12)$; this is the actual
+fixed-shift two-row architecture. Outside this plateau no
+common high-root second shift is needed for the repeated-root
+argument below. Low-root second rows use allowed low/high
+arcs of total width $3/4$, possibly with root-dependent shifts.
+No prior full-sheet assumption is made.
+
+\begin{theorem}
+Under these hypotheses the high-root physical fibres
+are necessarily antipodally invariant up to null sets
+for almost every $v$. On the plateau $J$, the two
+transformed sheet selections even coincide a.e. with the
+same upper low interval and lower high interval (with lengths
+depending on $v$). Hence the whole initial physical selfsumset
+hole is at most the sharp $1/288$ within this class,
+via the preceding arbitrary Borel full-sheet theorem.
+No common-shift conclusion is asserted for independently
+varying plateau shifts.
+\end{theorem}
+\begin{proof}
+On $J$ the first root is high, hence the physical second
+coordinate is represented on two sheets of
+$T(t)=1/2-2t\pmod1$.
+In transformed relative coordinates, let $A_j(v)\subset(0,1/2)$
+be low selections on sheet $j=0,1$, and
+$C_h(v)\subset(0,1/4)$ the high relative selections on sheet
+$h=0,1$. Define
+\[
+ a_j(v)=|A_j(v)|,\qquad c_h(v)=|C_h(v)|,\qquad
+ L(v)=\tfrac12(a_0(v)+a_1(v)),\quad
+ \delta(v)=\tfrac12(a_0(v)-a_1(v)),\quad
+ R(v)=\tfrac12(c_0(v)+c_1(v)).
+\]
+These functions are Borel measurable by Fubini.
+Since the total physical fibre mass is $g(v)=1/2$ a.e.
+and each high transformed sheet has width at most $1/4$,
+we have $L(v)+R(v)=1/2$ and $L(v)\ge1/4$ a.e.
+
+For repeated earlier high root $v$, the physical negative
+second-row lift condition is exactly $j+l\equiv2h+1\pmod2$,
+so the endpoint low sheets must be opposite.
+This condition is independent of $h$ and the common shift.
+By the preceding exact sheet inequality,
+\[
+ a_0(v)+a_1(v)+2c_h(v)\le1
+ \quad(h=0,1).
+\]
+Thus $c_h(v)\le1/2-L(v)=R(v)$; their average equals $R(v)$,
+forcing both equal to $R(v)$ a.e.
+
+Consider now earlier high roots $1/2+u,1/2+v,1/2+w$
+with $u+w=2v$ in $J$. These form a real and physical AP with
+the same first history and the same stipulated second-row
+shift. The exact physical lift formula and truncated sumset
+inequality, with either orientation of the opposite endpoint
+sheets, give
+\[
+ a_0(u)+a_1(w)+2c_h(v)\le1,\qquad
+ a_1(u)+a_0(w)+2c_h(v)\le1.
+\]
+For triples of good fibre indices this implies
+\[
+ |\delta(u)-\delta(w)|\le2L(v)-L(u)-L(w).\tag{1}
+\]
+Here the right side is necessarily nonnegative. No continuity
+or concavity assumption is made on the measurable mass functions.
+
+\medskip\noindent
+We show that $\delta$ is constant a.e. on $J$.
+For any nonnegative $\phi\in C_c^\infty(J)$ and sufficiently
+small $h>0$, apply (1) with $u=v+h,w=v-h$.
+The good-index condition holds for almost every $v$ (translations
+of null sets remain null). Integrate to obtain
+\[
+ \begin{aligned}
+ \int |\delta(v+h)-\delta(v-h)|\phi(v)\,dv
+ &\le \int L(v)(2\phi(v)-\phi(v-h)-\phi(v+h))\,dv\\
+ & = O_\phi(h^2).
+ \end{aligned}
+\]
+Extend functions by zero for the change of variables;
+the compact support and small-$h$ choice keep all sampled
+arguments inside $J$. The $O(h^2)$ bound follows from
+bounded $L$ and Taylor's theorem for the smooth test function.
+In particular the corresponding signed integral divided
+by $2h$ tends to zero. By change of variables and dominated
+convergence its limit is $-\int\delta(v)\phi'(v)\,dv$.
+Thus the weak derivative of $\delta$ vanishes on $J$.
+The assertion holds for arbitrary smooth test functions by
+writing each as a difference of nonnegative ones, using a
+compactly supported nonnegative bump dominating its absolute
+value. Equivalently convolution with ordinary smooth approximate
+identities has zero derivative on every smaller interval,
+showing $\delta$ equals a constant a.e. on the connected
+interval $J$.
+
+\medskip\noindent
+At any good $v\in J$, a repeated negative first-root AP with
+low root $v$ and high midpoint $1/2+v$ is excluded.
+Writing $F_v$ for the physical low-root second fibre, this means
+$(F_v+F_v)\cap(2\cdot H_v)=\varnothing$.
+The circle essential sumset inequality gives
+$|2\cdot H_v|\le1-2f(v)$.
+The doubled physical high fibre has the same measure as
+its transformed union across sheets under $T$, an affine
+dilation. Its disjoint low and high transformed parts yield
+\[
+ |2\cdot H_v|\ge\max(a_0(v),a_1(v))+
+ \max(c_0(v),c_1(v))
+ =L(v)+|\delta(v)|+R(v)=1/2+|\delta(v)|.
+\]
+Therefore $|\delta(v)|\le1/6-2v$ a.e. on $J$.
+As the left side is a.e. constant, the bound on sets of
+positive measure arbitrarily close to $1/12$ forces $\delta=0$.
+This used no boundary continuity or pointwise limiting value.
+
+\medskip\noindent
+At a good plateau root, both low sheet lengths are now $L$
+and both high lengths are $R=1/2-L$.
+The actual lift condition implies
+$(A_0+A_1)\cap2\cdot C_h=\varnothing$ in the relative real
+interval $(0,1/2)$, with $2\cdot C_h$ now ordinary real doubling.
+Choose $t\in A_1$ tending to its essential infimum $b_1$.
+The translate $(A_0+t)\cap(0,1/2)$ has length at least $L-t$.
+It is disjoint from the doubled high selection of length $2R$.
+Consequently $2R\le1/2-L+b_1$, giving
+$b_1\ge1/2-L$. The reverse bound is automatic for a subset
+of $(0,1/2)$ of length $L$. Thus $A_1$ is the upper interval
+$(1/2-L,1/2)$ up to a null set. Interchanging the low sheets
+proves the same for $A_0$.
+Their real Minkowski sum contains the entire open interval
+$(1-2L,1)$, since deleting null sets from the two intervals
+does not remove any interior sum (the decompositions form
+an interval of positive length).
+Every $C_h$ must therefore be contained, up to endpoints,
+in $(0,1/2-L)$, and its length is exactly $R=1/2-L$.
+Hence both high selections equal that lower interval a.e.
+This also covers the edge $L=1/4,R=1/4$; when $L=1/2,R=0$,
+the low sheets are already full and the high ones null.
+
+The two transformed sheet selections coincide almost everywhere
+on both parts. This is precisely half-invariance of the
+physical fibre (up to null sets).
+For almost every $v\in(1/12,1/4)$, the repeated-root
+disjointness and $2f(v)+g(v)=1$ already force
+$|2\cdot H_v|=|H_v|$, as shown in the preceding Borel-sheet
+theorem, hence half-invariance there as well.
+
+We have established the full-sheet (a.e.) hypotheses of that
+theorem without imposing them initially in the common-shift
+plateau architecture. Its whole-hole upper bound $1/288$
+now applies to the actual Borel selection; the affine example
+attains equality. This is an initial-shape statement and does
+not assert arbitrary later prefix operators preserve the
+necessary fullness inductions. It does not bound nonoptimal
+profiles, dynamically differing plateau shifts, or unrestricted
+4c.
+\end{proof}
+
+\section*{Provenance}
+Exact arbitrary-sheet cross-fibre lift and inequality:
+\texttt{281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9}.
+Optimal Borel sheet whole-hole theorem:
+\texttt{188d33ab58c1b1a477adb1d7772929f26f42c65f94032054b91d8ad8e7e8dd01}.
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\title{Finite literal-node residual closure for the C07 base operator}
+\begin{document}\maketitle
+\section{Exact statement and scope}
+Let $i$ be a natural index, $0\le i<89617$. With the pinned source profile, grid, normalization unit and existing rate $v_0$, the recorded local Lean declaration \texttt{allResidual} asserts
+\[
+\frac{82}{10^{12}}\operatorname{node}(i)
++\left(v_0+\frac{82}{10^{12}}\right)\frac{1430}{\operatorname{unit}}
+\le K_{\rm signed}(\operatorname{grid}(i))-v_0\operatorname{node}(i).
+\]
+There is no additional chart or primitive premise in this declaration. It is a literal-source specific statement, not a proof for arbitrary profiles.
+\section{Finite certificate mechanism}
+The source evaluator is a chart-specific integer expression $E_i$ divided by a positive chart scale $s_i$. Its rational identity with the actual source kernel is a separate recorded theorem. The index-local integer checker establishes a cross-multiplied inequality using the exact source floor $W_i+g_i$, with $g_i\ge1430$. Positive scale and normalization allow division and conversion to the real nodal statement. Complete interval dispatch uses ordered disjoint inclusive chunks $[l_j,r_j]$ with $l_1=0$, $r_m=89616$, and $l_{j+1}=r_j+1$. Each local chunk proof supplies the checker on the whole chunk. Thus the aggregate checker covers every index before invoking the chart-to-real bridge. A contiguous endpoint chain suffices for coverage; merely counting rows would not.
+The private source replay independently verified all 1694 chunks, 71 batch receipts and 12 aggregate modules, 439396 local addresses and 179234 packed row comparisons. The stream of exact rational node values was independently rederived and hash-matched. Recorded named axiom reports were inspected (1764 sweep, 14 aggregate), with standard axioms only; no new recursive Lean replay was attempted. Exact source provenance is recorded by digests, without exporting protected arrays or coefficients.
+\section{Boundary}
+The finite theorem alone does not prove interpolation, curvature, corrected operator positivity at nonnodes, all-state geometry, or an improved asymptotic coefficient. The accompanying portable controls are synthetic arithmetic and package-integrity checks, not a replacement for the private actual source replay.
+\end{document}

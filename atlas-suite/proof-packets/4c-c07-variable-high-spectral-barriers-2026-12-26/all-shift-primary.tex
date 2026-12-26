@@ -1,0 +1,239 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title[Variable high spectral barrier]{An all-shift spectral barrier with root-dependent high reservoirs}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\email{ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+Consider the constant-low, variable-high prepend
+architecture from the fixed-one-sixth theorem. At each
+step choose arbitrary shift $a\in[0,1/4]$, low root
+$(a,a+1/2)$ with common physical suffix $A$, and high
+root $a+1/2+v$, $0<v<1/4$, with full $T^{-1}B_v$
+where $T(z)=\tau-2z$ coordinatewise.
+Require a jointly Borel family $B_v\subset Q_A$
+pointwise, with
+$Q_A=\{c\in A:\tau-c\notin A+A\}$.
+No maximal-use assumption is imposed.
+All sets are the actual chosen sets; no arbitrary null
+substitution in sumsets is used.
+The theorem below permits an arbitrary sequence of root
+shifts but does not permit the low continuation to vary
+with its root.
+
+\section{First-step bookkeeping and shift-independent witnesses}
+Write $q=|Q_A|$, $V=|A|$, $b=4\int|B_v|dv$ and
+$Z$ for the first prepended block. Then $b\le q$,
+$V_1=V/2+b/4$, and
+\[
+ q_1\le q/2+b/4-d,\qquad
+ d=q/2-|Q_{Z,L}|\ge0.\tag{1}
+\]
+The low containment follows from availability of LL
+root pairings for all first sums except a null seam,
+regardless of root shift. The high mass is at most $b/4$.
+Define the essential root-support suffix set
+$U=\{c: |\{v:c\in B_v\}|>0\}$; it is Borel,
+lies in $Q_A$ and has $|U|\ge b$.
+
+At the next prepend, let $B'_w\subset Q_Z$ be the actual
+high child at relative root $w$, $b'=4\int|B'_w|dw$.
+Let $t_w$ be the mass of its points whose root within $Z$
+is low and whose suffix within $A$ lies in $U$, and
+$t=4\int t_wdw$.
+The high part of $Q_Z$ has mass at most $b/4$ and the
+low part outside $U$ at most $(q-|U|)/2$.
+Therefore
+\[
+ t\ge b'+b/4-q/2.\tag{2}
+\]
+
+We record that the two witness bounds from the fixed
+one-sixth theorem hold for \emph{any first shift} $a$.
+For fixed next $w$ and $c_s\in U$, the section
+$S=\{r:(a+r,c_s)\in B'_w,\ 0<r<1/2\}$ has mass
+$\beta$. Choose any $v_0$ with $c_s\in B_{v_0}$.
+For a low point $c=(a+r,c_s)$ of $Z$, choose high
+$p=(a+1/2+v_0,p_s)$ with $T(p_s)=c_s$.
+Then $b_1=T(\tau-c-p)$ has suffix $c_s$ and root
+relative value $2r+2v_0-\theta\pmod1$, where
+$\theta=1/2-3a$. This is a bijective twofold-length
+coordinate map from $0<r<1/2$ to the circle up to endpoints.
+Thus root mass $\beta/2$ has $b_1\in B'_w$, giving
+an actual mixed cover $\tau-c\in Z+T^{-1}B'_w$.
+Intersecting the low reusable section of $Z$ loses at
+most its deficit. Integrating over $U$ gives
+\[
+ |Q_Z\cap(\tau-(Z+T^{-1}B'_w))|\ge t_w/2-d.
+ \tag{3}
+\]
+The choice of high root for each suffix is used only
+to prove a section measure lower bound, so no measurable
+choice function is needed.
+
+For the second witness, take a low-root point $b_1\in B'_w$
+with suffix $b_s\in U$. For a physical preimage
+$c\in T^{-1}\{b_1\}$ the two inverse root lifts give
+reflected first-sum values separated by a half modulo one
+(relative to the earlier $2a$). Given a high relative
+root $v_0$ with $b_s\in B_{v_0}$, the mixed first sum
+range for that high root and all low roots is the open
+half-circle $(1/2+v_0,1+v_0)$ in the relative sum.
+At least one of the two inverse-root target lifts is inside
+it except possibly if both lie on endpoints.
+The set of admissible $v_0$ has positive measure by $U$,
+so choose one avoiding finitely many endpoints.
+For that target choose the appropriate actual low root,
+low suffix $b_s\in A$, and high suffix
+$z=\tau-c_s-b_s$ with $T(z)=b_s\in B_{v_0}$.
+This gives an actual reflected target sum in $Z+Z$
+for every corresponding inverse suffix sheet.
+The two inverse-root sheets split Haar measure equally.
+Therefore among $T^{-1}B'_w$ at least mass $t_w/2$
+is not reusable through the LL-type test
+$\tau-c\notin Z+Z$ at the next prepend.\footnote{Here LL
+means both endpoints in the next low child $Z$, whose
+full prior root structure was used to construct the
+witness.}
+Both bounds extend the fixed-one-sixth proof without
+assuming the previous shift was $1/6$.
+
+\section{Second-root wrap classification and two-step deficit}
+Write $\theta'=1/2-3a'$ for the next root shift.
+At a low new root $u\in(0,1/2)$ the target first sum
+relative to $2a'$ is $x=\theta'-u\pmod1$.
+For a high new root $w$, put
+\[
+ J=\{w\in(0,1/4):\theta'-2w\pmod1\in(0,1/2)\},
+ \qquad O=(0,1/4)\setminus J.
+\]
+Ignore endpoints of these intervals, which are null.
+Let $b_J=4\int_J|B'_w|dw$, $b_O=b'-b_J$, and
+$t_J=4\int_J t_wdw$, $t_O=t-t_J$.
+
+For every $w\in J$, the low new root
+$u=\theta'-2w\pmod1$ is valid. Its relative target
+first sum is $2w$, attained by two equal high roots
+$1/2+w$ modulo one. For every suffix $c\in B'_w$
+a repeated inverse physical suffix realizes
+$2z=\tau-c$, so removes this low-root mass from the
+reusable set. The map $w\mapsto u$ is injective a.e.
+on the interval of length $1/4$ and scales length
+by two. Total low loss is at least $b_J/2$.
+Also every new high point at such $w$ is mixed-covered
+at its reflected target using the same high root $w$
+and low root $u$. Its suffix $c$ satisfies
+$b_1=T(c)\in B'_w\subset Z$; choose low suffix $b_1$
+and high suffix $z=\tau-c-b_1$ with $T(z)=b_1$.
+Thus high loss from $J$ is the entire $b_J/4$.
+These two losses together cost $3b_J/4$.
+
+For high roots in $O$, the inverse-root witness from
+the first part still removes at least $t_w/2$ from the
+physical suffix of mass $|B'_w|$. Integrating over $O$
+gives an additional high loss $t_O/8$.
+
+For low new roots in the LH-only range $x\in(1/2,1)$,
+a high root $w$ is available in a mixed pair precisely
+when $x>1/2+w$. Its available $u$-range has length
+\[
+ \lambda(w)=
+ \begin{cases}
+ 1/2-\max(w,\theta'),&\theta'\ge0,\\
+ 1/2-|\theta'|-w,&\theta'<0,
+ \end{cases}
+\]
+for $w\in O$ (the expressions are nonnegative
+in the ranges used below). This follows by intersecting
+$(1/2+w,1)$ with the wrapped low target interval:
+$(1/2+\theta',1)$ when $\theta'\ge0$, or
+$(1/2,1-|\theta'|)$ when $\theta'<0$.
+These low roots are disjoint from the earlier HH-loss
+roots, so these exclusions may be added without overlap.
+
+If $\theta'\le1/4$, then $\lambda(w)\ge1/8$
+for $w\in O$. In the nonnegative case both $w$ and
+$\theta'$ are at most $1/4$, giving even $1/4$.
+If $\theta'<0$, put $s=-\theta'\le1/4$.
+Here $J=(1/4-s/2,1/4)$, so $w$ in $O$ is at most
+$1/4-s/2$ and $\lambda(w)\ge1/4-s/2\ge1/8$.
+Choose some $w\in O$ with $t_w\ge t_O-\varepsilon$,
+possible since $4|O|\le1$; if $O$ is null then this
+term is omitted. At every eligible low root $u$ the
+suffix exclusions in (3) with this $w$ apply, since
+the high member of the next mixed root pair uses the
+actual child $B'_w$. Thus the low LH-only loss is at
+least $t_O/16-d/8$ after letting $\varepsilon$ decrease
+to zero (a negative lower bound is harmless).
+Combined with the own-root diagonal and high inverse losses,
+\[
+ q_2\le q_1/2+b'/4-3b_J/4-3t_O/16+d/8
+ \le q_1/2+b'/4-3t/16+d/8,
+ \tag{4}
+\]
+using $t_J\le b_J$.
+Substituting (2) and the upper bound on $d$ from (1)
+gives
+\[
+ q_2\le 3q_1/8+b'/16-b/64+5q/32.
+\]
+Since $b'\le q_1$ and $b\ge4q_1-2q$ from (1),
+this implies $q_2\le3q_1/8+3q/16$.
+
+If instead $\theta'>1/4$, then $J=(0,\theta'/2)$,
+so $|O|=1/4-\theta'/2\le1/8$.
+We can discard the other losses and use the own-root
+ones alone:
+\[
+ q_2\le q_1/2+b'/4-3b_J/4
+ \le q_1/2+b_O/4\le5q_1/8.
+\]
+Indeed $b_O\le4|O|q_1\le q_1/2$ since every high
+child has mass at most $q_1$. By (1),
+$q_1\le3q/4$, and hence
+$5q_1/8\le3q_1/8+3q/16$.
+This covers every allowed shift.
+
+\begin{theorem}
+For every iteration of arbitrary shifts and arbitrary
+jointly Borel partial high-reservoir choices, with
+the low child constant at each step as specified,
+\[
+ q_{n+2}\le\frac38 q_{n+1}+\frac3{16}q_n.
+\]
+Put $R=(3+\sqrt{57})/16$. Then
+$q_n\le(3/2)V_0R^n$ and $V_n\le4V_0R^n$.
+In particular $R<1/\sqrt2$.
+\end{theorem}
+\begin{proof}
+The recurrence has just been proved for any two consecutive
+shifts/actual high families.
+Its positive root satisfies $R^2=3R/8+3/16$,
+$5/8<R<2/3$ (evaluate the quadratic at these rational
+endpoints). With $q_0\le V_0$ and $q_1\le3q_0/4$,
+induction gives the stated bound. The exact volume
+recurrence $V_{n+1}=V_n/2+b_n/4$ and $b_n\le q_n$
+give $V_n\le4 V_0R^n$ by the same geometric convolution
+as in the earlier partial-reservoir theorem since $R>5/8$.
+Finally $(2/3)^2<1/2$.
+\end{proof}
+Thus no strict sub-two binary coefficient can be obtained
+from the volume roots of this entire variable-high,
+constant-low prepend family, via that volume-root transfer.
+The root bound is not asserted sharp and exceeds the
+incumbent geometric rate. Root-dependent low child shapes,
+other physical maps, multilevel coupled repairs, and
+unrestricted 4c are outside scope. All witnesses used actual
+pointwise selections; Fubini/complete Haar and section
+witness choices do not replace any sumset by an arbitrary
+a.e.-equivalent one.
+
+\section*{Provenance}
+Variable high fixed shift:
+\begin{center}\texttt{0c9d0205bfaa9767ebb94d4cd28b818b}\\\texttt{f29ef9fb2a5e3aa246e003cc2cd2afa4}\end{center}
+Constant-child partial all-shift bound:
+\begin{center}\texttt{44bc3f2865ba81486e1f23a5b7576614}\\\texttt{224ca9d40e8e6d0eecae97d25177437e}\end{center}
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "compiler": "Tectonic 0.17.0+20260731",
+  "exit": 0,
+  "cached_only": true,
+  "tex_warnings": 0,
+  "diagnostic": "Fontconfig default configuration unavailable; nonfatal, PDF produced",
+  "paper_tex_sha256": "a242be5117e54a823d760c5fbef4dbe531b30ce8c3405f8601a9262674b456fa",
+  "temporary_pdf_sha256": "dc8bf3b1fb4cf95b9d8c875230951233b169ed59fae1a56fcaf7e61418a5e2d3",
+  "scope": "compile-only evidence; no PDF inclusion or visual audit"
+}

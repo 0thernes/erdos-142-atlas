@@ -1,0 +1,54 @@
+{
+  "pins": {
+    "Dot-C07-ShiftedReservoirIDD-2026-12-26": "1f0dbd89fd7733f85aff3e776a730595068894c9c341cfa20a8c505ee1ee276b",
+    "Dot-C07-ShiftedReservoirFiniteRenewal-2026-12-26": "796792f2c1a153f29be382ed6bae64ce3f4c605cb6a56a2a192353ec98c9f3c8",
+    "Dot-C07-ShiftedReservoirFiniteRenewal-IndependentReview-2026-12-26": "0e3e03d81e03b5d337cd7da9fc473d064ebc174137de75ba126f467a775416db"
+  },
+  "manifest_members": [
+    4,
+    4,
+    3
+  ],
+  "original_replay": "exact",
+  "alternate_stages": [
+    {
+      "stage": 0,
+      "volume": "1/50",
+      "reusable": "1/50"
+    },
+    {
+      "stage": 1,
+      "volume": "3/200",
+      "reusable": "3/200"
+    },
+    {
+      "stage": 2,
+      "volume": "9/800",
+      "reusable": "1/800"
+    },
+    {
+      "stage": 3,
+      "volume": "19/3200",
+      "reusable": "3/3200"
+    },
+    {
+      "stage": 4,
+      "volume": "41/12800",
+      "reusable": "1/12800"
+    },
+    {
+      "stage": 5,
+      "volume": "83/51200",
+      "reusable": "47/819200"
+    },
+    {
+      "stage": 6,
+      "volume": "2703/3276800",
+      "reusable": "9/20971520"
+    }
+  ],
+  "shape_transition_checks": 6,
+  "immediate_max_controls": 275,
+  "synthetic_2D_sum_cells": 35,
+  "scope": "finite open-box measure equivalence with pointwise-safe Borel child; immediate shift only; no asymptotic cycle"
+}

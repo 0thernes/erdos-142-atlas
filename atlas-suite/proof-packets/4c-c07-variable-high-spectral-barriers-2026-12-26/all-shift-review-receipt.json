@@ -1,0 +1,14 @@
+{
+  "primary_manifest": "8239eac93b481f53fd8049766088accb8c1d174339eaa1984e1bafdae712ca4e",
+  "manifest_members": 12,
+  "actual_root_controls": 9559,
+  "own_diagonal_controls": 3940,
+  "O_wrap_controls": 5619,
+  "actual_variable_high_two_step_cases": 16,
+  "exact_arrangement_cells": 4808,
+  "first_shift_diagonal_checks": 96,
+  "inverse_root_checks": 96,
+  "elimination_controls": 378,
+  "Q57_prefactor_recurrence": 160,
+  "scope": "constant low variable high full inverse and arbitrary allowed shifts, no global or attainment"
+}

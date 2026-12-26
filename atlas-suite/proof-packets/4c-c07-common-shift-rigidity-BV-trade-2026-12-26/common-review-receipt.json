@@ -1,0 +1,20 @@
+{
+  "pins": {
+    "Dot-C07-OptimalPartialSheetRigidity-2026-12-26": "c70cfb3785ab259743fdecead4ff157086988cdfd71a08f0065deafc7e631acb",
+    "Dot-C07-PhysicalSheetCrossFiber-2026-12-26": "281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9",
+    "Dot-C07-OptimalBorelSheetHole-2026-12-26": "188d33ab58c1b1a477adb1d7772929f26f42c65f94032054b91d8ad8e7e8dd01",
+    "Dot-C07-OptimalBorelSheetHole-IndependentReview-2026-12-26": "e398653faa8354f33c2d9ed9afdb0c2a3bfde18499a9636fad84ccc8031cb26d"
+  },
+  "manifest_members": [
+    4,
+    7,
+    4,
+    3
+  ],
+  "physical_lift_controls": 8096,
+  "saturated_mass_controls": 36,
+  "cross_inequality_controls": 7084,
+  "endpoint_positive_interval_controls": 100,
+  "exact_grid_extremal_interval_controls": 5,
+  "scope": "common plateau shift, fixed optimal profiles, actual strong negative gate; sharp whole-hole1/288"
+}

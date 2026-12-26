@@ -1,0 +1,20 @@
+{
+  "binary_coefficient_formula": "sqrt(2 log2(165888/14161))",
+  "exact_amendment_replay": true,
+  "manifest_members": [
+    5,
+    4,
+    3,
+    3
+  ],
+  "nonzero_map_preimage_checks": 333,
+  "pins": {
+    "Dot-C07-DynamicPartialSheetDownward4-SecondReview-2026-12-26": "c27bc7f1ad1e63f55a6fe8e12e18df984c64dfecf8cd81b1df4ce62767f04bae",
+    "Dot-C07-RefinedStateSignedTransfer-2026-12-26": "45fa7e18e6cf2c3afebd69f071e616a44b8cb968597ffba32ad4766274893acc",
+    "Dot-C07-RefinedStateSignedTransfer-Amendment-2026-12-26": "0d30994ecbb508522561bf4ef640d5b7208f0b2e2b25e83ae81e3687ce2527e7",
+    "Dot-C07-RefinedStateSignedTransfer-IndependentReview-2026-12-26": "b9e90749bbe8d6f42236183c6cc27a1065af93e51add78614d3eece219f78671"
+  },
+  "scope": "corrected source-specific all-N transfer with nonzero history-fixed coordinate maps; weaker incumbent; original prescribed-score failure preserved",
+  "single_premise_diff": true,
+  "volume": "14161/165888"
+}

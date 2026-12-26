@@ -1,0 +1,531 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title[Shifted maximal reservoir depletion]{Shifted reflected-hole reservoirs: finite renewal, exact decision diagrams, and uniform maximal depletion}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+An exact shifted-root transition gives a finite three-step renewal, and exact interval decision diagrams extend the diagnostic through six prepends with a pointwise-safe open-box convention. A uniform two-step theorem shows that even adaptive shifts cannot evade depletion under maximal-measure constant-child use from a fixed positive seed: $q_{n+2}\le3q_n/16$ and $2^nV_n\le V_0+5q_0$. This yields volume root $1/2$ only for this maximal policy. Partial use and general arithmetic-progression-free constructions are excluded from this conclusion.
+\end{abstract}
+Let $T(x)=1/2-2x\pmod1$ coordinatewise and $\tau$
+be the all-half vector. For Borel $A\subset\mathbb T^d$
+put $Q_A=A\cap(\tau-(\mathbb T^d\setminus(A+A)))$.
+For $B\subset Q_A$ Borel, prepend the shifted root
+$a\in[0,1/4]$: $L=(a,a+1/2)$ attaches $A$, and
+$H=(a+1/2,a+3/4)$ attaches full $T^{-1}B$.
+Write $Z=P_a(A,B)$.
+By the same physical negative-root relation as the
+zero-shift theorem, root negative splits are excluded;
+the child gate follows from $B\subset A$.
+Volume is $V_Z=|A|/2+|B|/4$.
+
+\section{Exact shifted transition}
+For a reflected target $\tau-c$ with root relative value
+$r=c_0-a$, the first sum coordinate relative to $2a$ is
+$x=1/2-3a-r\pmod1$.
+Apart from null first-coordinate endpoints,
+the low+low root sum is always available, high+high
+is available for $x\in(0,1/2)$, and mixed low+high
+for $x\in(0,1/4)\cup(1/2,1)$.
+Set
+\[
+\begin{aligned}
+D&=Q_A\cap\{c':\tau-c'\notin T^{-1}B+T^{-1}B\},\\
+E&=Q_A\cap\{c':\tau-c'\notin A+T^{-1}B\},\\
+F&=T^{-1}B\cap\{c':\tau-c'\notin A+A\}.
+\end{aligned}
+\]
+For low points, the reusable suffix set is exactly
+$D\cap E,D,E$ when $x$ lies in $(0,1/4),(1/4,1/2),(1/2,1)$,
+respectively.
+For high points, a mixed sum always covers the reflected
+suffix target: write $b=T(c')\in B\subset A$ and take
+low suffix $b$ and high suffix $z=\tau-c'-b$, so $T(z)=b$.
+Conversely high+high cannot cover the target suffix:
+if $z_1+z_2=\tau-c'$ with $T(z_i)\in B$, then
+$T(z_1)+T(z_2)=2c'=\tau-b\notin A+A$.
+Consequently high points are reusable precisely for
+$x\in(1/4,1/2)$ with $c'\in F$.
+This accounts for every root category and wrap interval;
+all set sums are analytic and the measures use completed Haar.
+For $a=0$ the earlier depletion bound follows.
+For $a=1/6$ specifically, low targets all have $x\in(1/2,1)$
+and high targets all $x\in(1/4,1/2)$, so the exact transition is
+\[
+ Q_Z=(L\times E)\cup(H\times F)\quad\text{a.e.},\qquad
+ |Q_Z|=|E|/2+|F|/4.\tag{R}
+\]
+
+\section{Finite exact renewal at shift $1/6$}
+Use $a=1/6$ for the remainder. Let
+$I=(-1/100,1/100)\pmod1$, of measure $v_0=1/50$,
+and set $A_0=I$. Recursively form $A_{n+1}=P_a(A_n,B_n)$ for
+three steps, taking the explicitly displayed pointwise contained Borel
+child $B_n\subset Q_{A_n}$ of full reusable measure. In particular
+$B_2$ is the high subset displayed below, not an arbitrary almost-everywhere
+representative of $Q_{A_2}$. The exceptional low root $r=1/4$ in the
+mixed-coverage argument can be a genuine null slice. We never assume
+arbitrary null changes preserve future sumsets. Section~\ref{sec:open}
+explains the safe open-box measure convention for later stages.
+
+\begin{theorem}
+The first two prepends have full $3/4$ relative volume factor.
+The actual reusable masses and third step satisfy
+\[
+\begin{array}{c|c|c}
+n&|A_n|&|Q_{A_n}|\\\hline
+0&v_0&v_0\\
+1&(3/4)v_0&(3/4)v_0\\
+2&(9/16)v_0&v_0/16\\
+3&(19/64)v_0&3v_0/64
+\end{array}
+\]
+The third relative volume factor is $19/36$, not $3/4$.
+There is no established periodic renewal or asymptotic rate
+from this finite calculation.
+\end{theorem}
+\begin{proof}
+The seed satisfies $\tau\notin I+I+I$ and
+$\tau\notin I+I+T^{-1}I$, by the explicit short arcs
+($T^{-1}I$ consists of the two arcs centered at $1/4,3/4$
+of radius $1/200$). Therefore $Q_{A_0}=I$.
+For $B=A_0$ the latter triple-sum exclusion makes
+$E=A_0$ and $F=T^{-1}A_0$ in (R).
+Hence $Q_{A_1}=A_1$ and the first two volume factors
+are $3/4$.
+
+We prove $Q_{A_2}$ explicitly. For any $c\in A_1$,
+a mixed reflected suffix sum exists a.e.
+(that is, $E=\varnothing$ a.e. for $A=B=A_1$ in (R)).
+Equivalently we exhibit $p,b\in A_1$ with
+$b=T(\tau-c-p)=\tau+2(c+p)$.
+If $c$ has low root $a+r$, $0<r<1/2$, choose the
+root of $p$ high, $a+s$ with $1/2<s<3/4$, and require
+the root of $b$ low. Its relative root is
+$2(r+s)\pmod1$, and as $s$ varies this is an open
+half-circle, meeting $(0,1/2)$ unless $r=1/4$.
+That isolated exceptional first root is null.
+For the terminal coordinate, $c'\in I$; choose any
+$p'\in T^{-1}\{c'\}$ and $b'=c'\in I$.
+The equality $b'=\tau+2(c'+p')$ holds modulo one.
+If $c$ has high root, choose $p$ and $b$ low roots
+(the root range $2(r+s)$ with low $s$ covers the circle
+up to one point), and terminal coordinates
+$p'=b'=T(c')\in I$. The same equality holds.
+Thus all high and almost all low $c$ are mixed-covered.
+Since $c\in Q_{A_1}=A_1$, the low part of $Q_{A_2}$
+vanishes in measure.
+
+For the high part, let $b=T(c)\in A_1$.
+If $b$ has high root, its terminal is in the inverse
+seed arc $T^{-1}I$; $c$ has terminal in $T^{-2}I$,
+centered at odd eighths. The reflected terminal target
+$1/2-c'$ stays at odd eighths, and misses all terminal
+sum intervals from $A_1+A_1$, centered at
+$0,1/4,1/2,3/4$ with radii at most $2/100$.
+Their centers are separated by at least $1/8$ and the
+radii are too small to meet. Thus all these $c$ lie in $F$.
+If $b$ has low root, its root lies in $(1/6,2/3)$;
+the possible reflected root targets from $T^{-1}b$ are
+$(1/3,7/12)$ or its half translate.
+Both lie in the mixed physical root sum range of $A_1$,
+namely $(5/6,1)\cup(0,7/12)$ modulo one.
+Moreover $T(1/2-c')=-b'\in I$ by symmetry of $I$,
+so the reflected terminal is in $T^{-1}I$ and can be
+realized by a mixed terminal sum with low seed value zero.
+The root and terminal choices are independent within
+their category products. Thus no such $c$ is in $F$.
+It follows that the actual reusable high part at stage two
+is exactly (up to null sets)
+\[
+ B_2=H\times T^{-1}(H\times T^{-1}I)\subset Q_{A_2}.
+\tag{2}
+\]
+In particular it has the full reusable measure $v_0/16$, all terminal
+centers at odd eighths (radius $1/400$).
+
+For stage three, use the pointwise-safe child $B=B_2$ of full reusable mass. All terminal coordinates
+of $A_2$ are centered at dyadic grid points with denominator
+dividing eight (levels zero, one or two); radii at most $1/100$.
+The inverse $T^{-1}B$ has terminal centers at odd sixteenths,
+radius $1/800$. Therefore
+$A_2+T^{-1}B$ has terminal centers at odd sixteenths
+with radius at most $1/100+1/800$.
+It cannot meet any reflected terminal of $B$ at odd
+eighths with radius $1/400$; center distance at least $1/16$
+exceeds these summed radii. Thus $E=B$.
+Also $A_2+A_2$ has terminal centers on the denominator-eight
+grid with radii at most $2/100$, and cannot meet
+the odd-sixteenth reflected terminal of $T^{-1}B$.
+Hence $F=T^{-1}B$.
+Equation (R) gives $|Q_{A_3}|=(3/4)|B|=3v_0/64$,
+while the volume identity gives
+$|A_3|=|A_2|/2+|B|/4=19v_0/64$.
+
+These three exact volume transitions also follow from the
+included rational axis-aligned box subtraction replay.
+The next stage may involve multiple terminal levels in $B$,
+so the terminal gap argument no longer uniformly applies.
+There is no implicit induction beyond the three proved steps.
+\end{proof}
+The gate and volume statements are finite geometric; a
+general rate claim would require an actual repeated-state
+construction with quantified volumes. This is not a global
+4c bound or record.
+\section{Set semantics and pointwise safety}\label{sec:open}
+The earlier shifted prepend transition computes the
+reusable reflected-hole measure for constant low child $A$
+and high child the full $T^{-1}$ preimage of $B\subset Q_A$,
+$T(t)=1/2-2t\pmod1$. All finite examples here are represented
+as finite unions of Cartesian open interval boxes on the
+torus, after splitting wrapped arcs at a conventional seam.
+The interval decision diagram (IDD) is a finite recursive
+partition of the first coordinate into disjoint intervals,
+each with a child ID representing the remaining-dimensional
+set. It has a zero (empty) node and a full zero-dimensional
+leaf, merges adjacent intervals with identical child IDs,
+and hash-conses identical nodes.
+
+The IDD represents an exact Haar-measure equivalence class,
+not a pointwise boundary convention. This is sufficient for
+the finite volume calculation but we make the physical
+safety issue explicit. At each step keep the actual low child as the previously constructed
+finite union of open boxes, and choose the reusable high child inside
+\[
+ A\setminus(\tau-\overline{A+A}),
+ \qquad \tau=(1/2,\ldots,1/2).
+\]
+This is open (intersection of an open set with the
+complement of a closed one), and differs from the actual
+reflected-hole selection only on the finite sumset boundary
+hyperplanes. It has exactly the represented reusable
+measure. Taking the interior after finite box difference
+or deleting partition seams only removes finite
+lower-dimensional faces, which are Haar-null.
+The resulting selected high child is pointwise inside
+$Q_A$, not an arbitrary a.e. representative. Thus the
+physical root negative gate remains valid.
+Full preimages preserve the open form, and finite
+unions/partitions retain this finite box structure.
+
+Why are Minkowski sums safe to compute on these equivalence
+classes rather than on arbitrary measurable sets?
+A finite union of open boxes and its closure differ in
+a finite union of null faces. Two such open unions equal
+a.e. have the same closure (any open portion missing from
+the other's closure would have positive measure).
+The closure of a sumset of such unions equals the sum
+of their compact closures by continuity of addition and
+compactness, and the sum itself is a finite union of
+open box sums. Each resulting boundary is again Haar-null.
+Thus closing or reopening these particular finite box sets
+does not change sumset measure. We do not use the false
+assertion that arbitrary a.e.-equal measurable sets have
+a.e.-equal sumsets. If a particular open arc sum has
+length exactly one, a possible seam point is immaterial
+and its closure is the whole circle.
+
+\section{Recursive operations}
+For addition of two represented sets, each pair of first
+intervals contributes their torus interval sum and the
+Minkowski sum of their children. Partition the first
+coordinate at all such interval endpoints. On each
+partition interval the set of active pair contributions
+is constant, so union their child sumsets recursively.
+This equals the actual box Minkowski sum up to null faces,
+by product distributivity and the interval sum rule.
+Union and difference use the combined first-coordinate
+breakpoint partition and corresponding child operations.
+Reflection $x\mapsto\tau-x$ reflects each first interval
+and each child. Full $T$ preimage replaces each first
+interval by its two half-separated inverse arcs and
+recursively applies the same operation to the child.
+These operations terminate by decreasing dimension,
+and memoization/hash-consing changes no set semantics.
+Volume satisfies the exact recursion
+$|A|=\sum_i |I_i|\,|A_i|$ over disjoint first intervals.
+Thus the represented reusable measure is exactly
+$|A\setminus(\tau-(A+A))|$ and admits the pointwise-safe
+choice above. All arithmetic is rational for rational
+initial intervals and root shifts.
+
+\section{Exact immediate shift optimization}
+Retain the earlier notation
+$D=Q_A\cap\{c:\tau-c\notin T^{-1}B+T^{-1}B\}$,
+$E=Q_A\cap\{c:\tau-c\notin A+T^{-1}B\}$,
+$F=T^{-1}B\cap\{c:\tau-c\notin A+A\}$.
+The exact first-relative reflected target is
+$x=1/2-3a-r\pmod1$ for root relative coordinate $r$.
+Available pair classes are LL everywhere a.e.,
+HH for $0<x<1/2$ and LH for
+$x\in(0,1/4)\cup(1/2,1)$.
+Consequently low root target suffix sets are
+$D\cap E,D,E$ on the three ranges
+$(0,1/4),(1/4,1/2),(1/2,1)$.
+High root target suffix set is $F$ only on $(1/4,1/2)$.
+The coefficients of these four measures are simply the
+lengths of overlaps between the rotating low/high first
+intervals and those fixed ranges.
+
+\begin{theorem}
+The reusable mass $q(a)$ is piecewise affine on
+$[0,1/4]$ with possible breakpoints
+$0,1/12,1/6,1/4$. Its maximum is
+\[
+ \max\left\{\frac{|D|+|E|}{4},\,
+ \frac{|E|}{2}+\frac{|F|}{4}\right\},
+\]
+attained at $a=1/4$ or $a=1/6$.
+If $B=Q_A$ pointwise up to a null set then
+$|D|=0$ and $a=1/6$ is an immediate maximizer.
+\end{theorem}
+\begin{proof}
+A coefficient changes slope only when an endpoint of an
+interval of length $1/2$ or $1/4$ rotating at speed $3$
+meets a fixed multiple-of-$1/4$ breakpoint.
+Since the initial endpoints are multiples of $1/4$,
+the possible root-shift breakpoints are multiples of
+$1/12$. At $a=0$,
+$q=(|D\cap E|+|D|)/4$; at $a=1/12$,
+$q=(|D\cap E|+|E|)/4$; at $a=1/6$,
+$q=|E|/2+|F|/4$; at $a=1/4$,
+$q=(|D|+|E|)/4$. The first two are dominated by the
+last because $|D\cap E|\le\min(|D|,|E|)$.
+A piecewise affine function has a maximum at one of
+its breakpoints. Finally any $c\in B$ has repeated
+high-sheet witness $z+z=\tau-c$ with $T(z)=c$,
+so $D\cap B=\varnothing$. If $B$ uses the entire
+reusable measure then $|D|=0$.
+\end{proof}
+This is only immediate optimization: the entire new set
+shape may differ between shifts, so no multistep greedy
+optimality is asserted.
+
+\section{Exact finite diagnostics}
+Use maximally reusable $B$ at each step and shift $a=1/6$,
+starting from $I=(-1/100,1/100)\pmod1$. The
+independently reviewed earlier exact three steps serve as
+regression. The IDD computes the following continuation
+as finite rational measures (pointwise-safe open reusable
+selections as described above):
+\[
+\begin{array}{c|r|r}
+ n& |A_n|&|Q_{A_n}|\\\hline
+0&1/50&1/50\\
+1&3/200&3/200\\
+2&9/800&1/800\\
+3&19/3200&3/3200\\
+4&41/12800&1/12800\\
+5&83/51200&47/819200\\
+6&2703/3276800&9/20971520
+\end{array}
+\]
+The retained reservoir becomes small in this finite
+sequence. No asymptotic decay claim follows by extrapolation,
+nor a theorem that no other shift schedule or partial use
+can produce a renewable cycle. In particular changing
+the seed, root shift, or child selection changes the
+actual geometry; these diagnostics are not a global 4c
+bound. The replay archives no huge state arrays, only
+the exact algorithms and small rational receipts.
+\section{Uniform maximal-consumption depletion}
+Use the exact shifted prepend $Z=P_a(A,B)$ from the
+preceding transition theorem, with $B\subset Q_A$ Borel,
+where $Q_A=A\cap(\tau-(\mathbb T^d\setminus(A+A)))$.
+Now assume throughout this packet the \emph{maximal-measure}
+policy $|B|=|Q_A|=q$ (pointwise $B\subset Q_A$).
+All sumsets below are computed from the actual chosen
+$A,B,Z,B'$, not from substitute a.e.-equal sets. Null
+differences are handled only by full-measure witness sections
+and Haar-preserving preimages; we do not assume sums
+are invariant under arbitrary null changes. A canonical
+pointwise-safe open representative in the finite-box class
+satisfies the maximal-measure premise, as does exact Borel
+$B=Q_A$ when available. When such a Borel choice is unavailable,
+the theorem is about cases admitting it.
+The proof does not change arbitrary partial-use reservoirs.
+Write $\tau$ for the all-half vector and $T(z)=\tau-2z$.
+The root shift $a\in[0,1/4]$ may change arbitrarily at
+each iteration.
+
+\section{Exact reusable root ranges}
+Set $t=1/2-3a\in[-1/4,1/2]$.
+The earlier LL/LH/HH transition gives
+$D\subset Q_A\setminus B$, so $D$ is null under the
+maximal policy. Define
+\[
+ \begin{aligned}
+ E&=Q_A\cap\{c:\tau-c\notin A+T^{-1}B\},\\
+ F&=T^{-1}B\cap\{c:\tau-c\notin A+A\},\\
+ e&=|E|,\quad f=|F|.
+ \end{aligned}
+\]
+Then up to null sets the low reusable part of $Z$ is
+$\{a+r:r\in I\}\times E$, and the high reusable
+part is $\{a+1/2+v:v\in J\}\times F$, where
+\[
+ I=\begin{cases}(t,1/2),&t\ge0,\\(0,1/2+t),&t<0,\end{cases}
+ \qquad
+ J=(0,1/4)\cap(t,t+1/4).
+\]
+Indeed the relative reflected first sum is $t-r$ modulo one;
+the low targets must lie in the LH-only range $(1/2,1)$,
+and high targets in the HH-only range $(1/4,1/2)$.
+Let $\ell=|I|$ and $h=|J|\le1/4$.
+Thus $q_Z=\ell e+hf\le3q/4$ since $e,f\le q$.
+We treat $\ell=0$ as trivial ($h=0$ too, so all
+subsequent reusable mass is zero).
+All roots and sums are considered away from the finitely
+many first-coordinate cutpoints, of zero Haar measure.
+
+\section{Two-step resource loss}
+\begin{theorem}
+Suppose two consecutive prepends both use maximal-measure
+reflected holes, with arbitrary shifts in $[0,1/4]$.
+Then
+\[
+ q_{P_{a'}(Z,B')}\le\tfrac3{16}q_A,
+ \qquad B'\subset Q_Z,\quad |B'|=q_Z.
+ \tag{1}
+\]
+Consequently an arbitrary shift schedule using maximal
+reservoir consumption at every step, starting from any
+fixed positive-volume seed, has asymptotic volume root
+exactly $1/2$ as the number of prepended rows grows.
+\end{theorem}
+\begin{proof}
+Define the next mixed and low-sum survivor sets
+\[
+ E'=Q_Z\cap\{c:\tau-c\notin Z+T^{-1}B'\},\qquad
+ F'=T^{-1}B'\cap\{c:\tau-c\notin Z+Z\}.
+\]
+Here the all-half vector and $T$ are in the enlarged
+dimension. Put
+\[
+ \phi=\begin{cases}
+ \tfrac12\min(t,1/2-t),&t\ge0,\\
+ -t/2,&t<0.
+ \end{cases}
+ \qquad 0\le\phi\le1/8.
+\]
+We prove
+\[
+ |E'|\le\phi e+h(q-e),\qquad
+ |F'|\le\phi e+hf.\tag{2}
+\]
+
+First consider a reusable low point $c=(a+r,c_s)$ of $Z$
+with $r\in I$ and $c_s\in E$. Since $E\subset Q_A$,
+almost every such suffix belongs to $B$.
+To realize a mixed sum at its reflected target, seek
+$a_1\in Z$ and $b_1\in B'$ with
+$b_1=T(\tau-c-a_1)=\tau+2(c+a_1)$.
+Choose $a_1$ a high root of relative value $s\in(1/2,3/4)$,
+suffix any physical preimage of $c_s\in B$.
+Then $b_1$ has suffix $c_s\in E$, and its root
+relative value runs through the open half-circle
+$(2r-t,2r-t+1/2)\pmod1$ as $s$ varies.
+If this meets $I$ in positive length, $b_1$ can be chosen
+in the actual maximal $B'$: for almost every suffix $c_s\in E$,
+its low root section contains almost every point of $a+I$
+by Fubini and maximal measure. With $b_1$ so chosen, the
+equation certifies $\tau-c\in Z+T^{-1}B'$.
+
+The measure of $r\in I$ for which that half-circle
+fails to meet $I$ in positive length is exactly $\phi$.
+For $t\ge0$, write its left endpoint as $d=2r-t$
+in $(t,1-t)$. Failure is $d\in[1/2,1/2+t]$,
+intersected with this range, whose $r$-length is
+$\min(t,1/2-t)/2$.
+For $t<0$ put $s_0=-t\in(0,1/4]$; then
+$d=2r+s_0\in(s_0,1-s_0)$ and failure lies in
+$[1/2-s_0,1/2]$, of $r$-length $s_0/2$.
+Thus at most $\phi e$ low mass can survive in $E'$.
+
+For a reusable high point of $Z$, write its suffix
+$c_s\in F\subset T^{-1}B$. If $b_s=T(c_s)\in E$
+(up to the same full-measure good sections), choose
+$a_1$ low with suffix $b_s\in A$ and choose its
+root relative $s\in(0,1/2)$. Now $b_1$ as above
+has suffix $b_s$ because $T(c_s)=b_s$ and
+$T(\tau-c_s-b_s)=b_s$.
+Its relative root $2r-t+2s\pmod1$ traverses the whole
+circle except one point, hence meets $I$ with positive length.
+A root section of $B'$ with suffix $b_s\in E$ supplies
+the actual witness. Therefore high survivor mass in
+$E'$ is at most $h|B\setminus E|=h(q-e)$, proving
+the first inequality of (2).
+
+For $F'$, write $b_1=T(c)\in B'\subset Q_Z$.
+If $b_1$ is a low reusable point, its root is $a+r$
+with $r\in I$, suffix $b_s\in E\subset B$ a.e.
+The two physical inverse-root lifts of $b_1$ give
+relative first-sum targets of $\tau-c$ equal to
+$(t+r)/2$ and its half translate modulo one, since
+twice that relative target is $t+r\pmod1$.
+Whenever this relative target lies in the mixed sum
+range $(0,1/4)\cup(1/2,1)$, choose a low and high
+root realizing it, and low suffix $b_s\in A$, high
+suffix $z=\tau-c_s-b_s$ with $T(z)=b_s\in B$.
+This realizes the reflected target in $Z+Z$.
+
+At least one of the two inverse-root targets lies
+in the mixed range a.e.; both do if
+$t+r\pmod1\in(0,1/2)$.
+The exceptional $r$-range with only one guaranteed
+mixed target has length $2\phi$:
+for $t\ge0$ this is $r>1/2-t$ inside $(t,1/2)$,
+and for $t<0$ it is $r<-t$ inside $(0,1/2+t)$,
+where the negative value wraps.
+Each inverse-root sheet scales length by $1/2$.
+Hence at most $\phi e$ low-$b_1$ preimage mass survives.
+All high-$b_1$ preimages have total measure at most $hf$
+by Haar preservation. This proves the second inequality
+of (2). Any remaining null exceptional sections remain
+null under full inverse maps.
+
+At the second prepend with maximal $B'$, the earlier
+immediate shift bound yields
+$q_2\le |E'|/2+|F'|/4$ for every shift $a'$.
+Using (2),
+\[
+ q_2\le
+ (3\phi/4-h/2)e+(h/2)q+(h/4)f
+ \le \max(3h/4,3\phi/4+h/4)q
+ \le3q/16.
+\]
+Here $e,f\le q$, $h\le1/4$, $\phi\le1/8$;
+indeed the second candidate is at most $5/32$.
+This is (1).
+
+Iterating the two-step bound gives
+\[
+q_{2k}\le(3/16)^k q_0,\qquad q_{2k+1}\le(3/4)(3/16)^k q_0.
+\]
+The exact volume recurrence is $V_{n+1}=V_n/2+q_n/4$.
+Consequently
+\[
+ V_0\le2^nV_n
+ =V_0+\tfrac12\sum_{i=0}^{n-1}2^i q_i
+ \le V_0+5q_0,
+\]
+since the even weighted terms sum at most $4q_0$ and
+the odd terms at most $6q_0$. This proves the limit
+volume root $1/2$ (including any fixed seed dimension).
+All sums and holes are completed-Haar measurable as before.
+The actual pointwise contained Borel high choices guarantee
+root safety; the depletion inequality is a geometric
+measure statement independent of that safety interpretation.
+\end{proof}
+
+The result covers maximal consumption even with adaptively
+varying root shifts and arbitrary actual suffix seed.
+It does not cover partial reservoir choices, root-dependent
+low/high continuation families, other row architectures,
+or a global 4c upper/lower bound. In particular a partial
+consumption strategy may avoid the specific diagonal witnesses
+by withholding some low reusable sections, and remains open here.
+
+\section*{Evidence and boundaries}
+The original renewal, IDD and all-shift depletion proofs are preserved in their pinned manifests. Independent reviews reconstructed all four finite initial shapes by coordinate compression, the full seven-stage sequence by a separate active endpoint-sweep recursive representation, and verified the exact root-interval and witness inequalities. The executable controls in this packet repeat exact finite diagnostics rather than substitute for the general analytical proofs. No new Lean statement, claim about arbitrary partial children, or global 4c coefficient is made.
+\end{document}

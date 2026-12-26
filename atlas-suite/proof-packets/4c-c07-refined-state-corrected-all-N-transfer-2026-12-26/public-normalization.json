@@ -1,0 +1,20 @@
+{
+  "reviewed_packet_manifest_sha256": "230f3c440f70afb997a4741871a9851176c631207dbf05c65ae0b04be2772edd",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "ERRATA.md",
+      "reviewed_packet_sha256": "d074c0a6a6fee38e95755463a3162eb7aa3f1ac167916bf392436f495d32c3b8",
+      "public_sha256": "1271d296fc10a72ba13f577b8054c99c476808b11c5679b7f119105fecbd4688",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "verify.py",
+      "reviewed_packet_sha256": "118284ca0827016f744e60166b6c410decf74e7db6422500f7a45ac1159ba7da",
+      "public_sha256": "b6d57e70603f22b6531129da8640483ed61251d6d3d8bed3b469d5e45331bc1c",
+      "scope": "Outer atlas SHA256SUMS excluded from inner payload enumeration; all inner payload members still checked and outer manifest independently checked by index."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

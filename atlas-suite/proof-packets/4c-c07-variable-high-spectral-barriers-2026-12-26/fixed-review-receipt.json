@@ -1,0 +1,11 @@
+{
+  "primary_manifest": "0c9d0205bfaa9767ebb94d4cd28b818bf29ef9fb2a5e3aa246e003cc2cd2afa4",
+  "manifest_members": 12,
+  "continuous_open_box_two_step_cases": 4,
+  "exact_arrangement_cells": 950,
+  "disconnected_section_pullbacks": 765,
+  "inverse_actual_root_checks": 1200,
+  "inverse_endpoint_cases": 48,
+  "sharper_prefactor_recurrence_checks": 160,
+  "scope": "constant low, variable high full inverse fibers, fixed shift 1/6; no global or attainment"
+}

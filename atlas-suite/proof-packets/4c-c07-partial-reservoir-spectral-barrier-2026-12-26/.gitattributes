@@ -1,0 +1,2 @@
+primary-receipt.json -text !eol whitespace=cr-at-eol
+tex-compile-receipt.json -text !eol whitespace=cr-at-eol

@@ -1,0 +1,285 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title[Dynamic partial-sheet repair]{An actual asymmetric partial-sheet optimal block and a larger finite downward repair}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Actual dynamic two-row block}
+Use $T(t)=1/2-2t\pmod1$, where the first root uses low interval $(0,1/2)$ and high interval $(1/2,3/4)$. At each head with shift $a\in[0,1/4]$, the selected representatives have low range $(a,a+1/2)$ or high range $(a+1/2,a+3/4)$, with seams deleted. Each high label increments the accumulated power of the integer affine torus map $T$; low labels leave it unchanged. Such a common map preserves torus arithmetic progressions and normalized Haar measure.
+The gate used here excludes negative real carry at the
+\emph{first differing low/high history label} of any ordered
+physical torus AP, including repeated endpoints. Shifts may
+depend on the actual earlier physical coordinate, not merely
+on its binary label. This gate is not asserted to exclude
+same-label nonzero earlier carries; an explicit negative
+control below distinguishes it from the older signed-height
+transfer hypothesis.
+
+Let the first shift be zero. For low first root $u\in(0,1/2)$
+choose the physical second arc
+\[
+ (\theta(u),\theta(u)+f(u)),\qquad
+ \theta(u)=2/3-u/2,\quad f(u)=\min(1/2,1/6+u).
+\]
+It fits in the allowed second interval $(1/4,1)$ with shift
+$1/4$. For first high root $1/2+v$, $0<v<1/4$, use the
+following transformed second fibres, specifying a sheet index
+$j=0,1$ by physical lift $t=(1/2-U+j)/2\pmod1$.
+Remove internal seams throughout (a null set):
+\begin{description}
+\item[Left plateau:] $0<v<b=1/36$.
+The second shift is $a=11/90$. On sheet $j=0$ take the
+upper low interval of length $67/180$ and the lower high
+interval of length $1/10$. On sheet $j=1$ use low length
+$77/180$ and the same high length $1/10$.
+Equivalently the complete transformed sheet intervals are
+$(1/4,13/18)$ for $j=0$ and $(7/36,13/18)$ for $j=1$
+(with the internal branch seam removed).
+The physical sheet arcs are $(-1/9,1/8)$ and
+$(7/18,47/72)$ modulo one.
+\item[Right plateau:] $b<v<1/12$.
+Second shift $1/4$, both full sheets of the transformed
+low interval $(1/4,3/4)$.
+\item[Above plateau:] $1/12<v<1/4$.
+Second shift $1/4$, both full sheets of
+$(1/6+v,5/6-v)$, contained in the low interval $(1/4,3/4)$.
+\end{description}
+At isolated cutpoints delete the whole fibre, which does not
+change Haar volume. All shifts lie in $[0,1/4]$.
+The high-root physical mass is
+$g(v)=\min(1/2,2/3-2v)$ almost everywhere.
+The left plateau has imbalance magnitude $1/36$ (opposite
+sheet orientation from the smaller-hole alternative).
+The two-row set $Y$ has exact volume
+$\int f+\int g=7/24$.
+
+\section{Actual label gate}
+\begin{theorem}
+The dynamic block $Y$ satisfies the stated first-differing-label
+negative gate.
+\end{theorem}
+\begin{proof}
+At a negative first-root split the low endpoints $u,w$ and
+high midpoint $1/2+v$ have $u+w=2v$. Their second low sum
+arc starts at $\beta=1/3-v$ modulo one and has length
+at most $1/3+2v$, ending at most $2/3+v<1$.
+The doubled physical high fibre on the left plateau is
+the arc $(-2/9,11/36)$ modulo one: its endpoint
+$11/36$ is no larger than $\beta$ for $v<b$ and its
+wrapped start $7/9$ exceeds $2/3+v$.
+On the right plateau the doubled arc is $(-1/4,1/4)$,
+disjoint from the low sum since $\beta\ge1/4$ and
+$2/3+v\le3/4$. Above the plateau it is the arc of
+length $g(v)$ ending at $\beta$; the low sum length
+is at most $1-g(v)$. Thus no negative first-root split
+can extend to an actual physical AP.
+
+When all first roots have low history, they lie in one
+interval of length $1/2$, so their real first midpoint
+defect is zero. The affine starts $\theta$ cancel in
+the second defect; all relative deviations belong to $(0,1/2)$,
+so the integer second defect lies strictly between $-1$
+and $1$, hence zero.
+
+When all first roots have high history and the first differing
+label is on row two, a negative split with low endpoints and
+high midpoint could only have midpoint $v<b$; the other
+high-root regions select second lows only. All first
+relative coordinates satisfy $u+w=2v$, so $u,w<2b<1/12$.
+If both endpoints are left, their opposite-sheet relative
+low lengths sum to $4/5$, so the sum of the two low values
+exceeds $1/5$, while twice the high relative midpoint is
+below $1/5$. If one endpoint is right, the shift defect is
+$1/4-11/90=23/180=1/10+1/36$.
+The endpoint low lengths sum to at most $77/180+1/2$,
+so their relative values sum to more than $13/180$.
+After adding the shift defect the sum exceeds $36/180=1/5$.
+The actual negative split requires this shifted sum to equal
+twice the high relative value, impossible.
+The opposite-sheet condition follows exactly by substituting
+the two physical lifts into the midpoint equation:
+$j+l\equiv2h+1\pmod2$. Two right endpoints cannot center
+a left root.
+
+For completeness, consider any other differing-label
+orientation with at least one high endpoint, whether the
+midpoint is low or high. In the common high-root case
+the high endpoint can occur only at a left root, and its
+transformed value exceeds $a+1/2=28/45$.
+The other endpoint is at least $7/36$ and any midpoint
+is below $3/4$. Hence the real defect is strictly greater
+than $28/45+7/36-3/2=-41/60>-1$.
+With two high endpoints it is larger still.
+For low-root same-history no negative defect at all was
+already proved. At the first root itself the fixed shift
+allows a negative differing split only with two lows and
+a high midpoint. This covers all ordered orientations,
+including repeated endpoints. No claim is made about
+same-label negative row-two carries.
+\end{proof}
+
+\section{Entire hole, exact}
+\begin{theorem}
+Up to null seams the entire physical $Y+Y$ hole is
+\[
+ H=\{(1/2+r,y):0<r<7/72, -1/24+r/2<y<1/18-r/2\pmod1\}.
+\]
+In particular $|H|=49/10368>1/288$.
+\end{theorem}
+\begin{proof}
+First prove the displayed $H$ is absent from the actual sumset.
+At $x=1/2+r$, two low endpoints must sum to $x$;
+their second sum starts at $1/12-r/2$, has length at most
+$5/6+r$, and is outside $H$.
+Two high first roots cannot sum modulo one to $x$.
+Thus consider mixed roots $u=r-v$, $0<v<r$, with $u>0$.
+Since $r<7/72<1/6$, $f(u)=1/6+u$.
+
+On the left plateau the physical second intervals listed
+above give mixed sum arcs, lifted to the real line,
+\[
+ (5/9-u/2,\ 23/24+u/2),\qquad
+ (19/18-u/2,\ 107/72+u/2).
+\]
+The first ends no later than $1-1/24+r/2$; the second
+starts no earlier than $1+1/18-r/2$. Their other endpoints
+stay outside the displayed gap and its integer translates.
+
+On the right plateau the high physical intervals are
+$(-1/8,1/8)$ and $(3/8,5/8)$. The first mixed sum
+ends at $23/24+u/2$ as above, the second starts at
+$25/24-u/2\ge1+1/18-r/2$ because $v\ge b=1/36$;
+the other ends lie on the covered side.
+Above the plateau the high physical intervals are
+$(-1/6+v/2,1/6-v/2)$ and their half translate.
+The first mixed sum ends at $1+r/2-v\le1+r/2-1/12$,
+and the second starts at $1+v-r/2\ge1+1/12-r/2$,
+again outside the gap. These inequalities exclude all
+mixed sums. Thus the open torus triangular region $H$
+is absent, and its area is
+$\int_0^{7/72}(7/72-r)dr=49/10368$.
+
+For equality up to null boundaries, the accompanying exact
+affine-band certificate provides a separate finite polygon proof.
+Use the eight unwrapped physical bands specified above, splitting
+the low root at $1/3$. For bands with first-coordinate supports
+$(a,b),(e,f)$ and affine lower and upper endpoints, fix a first sum
+$x+k$ for $k=0,1$. The feasible first endpoint lies between
+$max(a,x+k-f)$ and $min(b,x+k-e)$. The two extremal second sums
+are extrema of affine functions over that interval, hence occur
+at one of its endpoints. The Minkowski image is an interval, by
+convexity; it may be wrapped by integer translates and intersected
+with $[0,1]$. This yields 177 positive affine interval pieces.
+Partition at support endpoints, active bound switches, clipping
+crossings and every pairwise endpoint crossing, including the
+proposed hole boundary and wrap seam. There are 25 open slabs.
+The exact rational support checker compares the actual and
+proposed gap endpoints at two distinct interior points in each
+slab. Inside each slab endpoint order is fixed and the gap
+endpoints are affine, so these comparisons establish equality
+throughout, not merely at samples. Removed internal seams do
+not alter positive interval interiors of the Minkowski images:
+the domain is an open convex band and its omitted seams have
+codimension one; any interior image point has a positive-length
+choice of first endpoint and an open interval of second
+decompositions, permitting avoidance of all seams. Exceptional
+vertical slab boundaries have Haar measure zero. A second
+independent polygon Minkowski-hull certificate confirms the
+same exact area. The earlier Borel sheet argument gives another
+analytic proof; the included certificate is self-contained.
+\end{proof}
+
+\section{A larger finite downward repair}
+Translate $Y$ by first coordinate $t=5/27$ only, giving $Y'$.
+The first-root shift becomes $t\in[0,1/4]$ and every
+relative root and second shift is unchanged; translation
+preserves physical AP equations and the label gate.
+The omitted sumset triangle becomes $H'=H+(2t,0)$.
+Put $C=(1/2,1/2)-H'$. Its first coordinate is
+$17/27-r$, a low root of $Y'$ with relative
+$u=4/9-r\in(1/3,1/2)$; its second interval is
+\[
+ (4/9+r/2,13/24-r/2).
+\]
+The low start of $Y'$ at that relative root is
+$\theta(u)=4/9+r/2$ and its length is $f(u)=1/2$.
+Thus $C\subset Y'$ pointwise (the branch seams are not met).
+In particular $C$ inherits the label gate.
+By the omitted-hole definition,
+$(1/2,1/2)\notin Y'+Y'+C$, and since $C\subset Y'$,
+the same exclusion holds whenever one or more of the three
+summands are $C$ and the others $Y'$.
+
+Define the standard two-row base prefix $P$ of area $7/24$ by first shift zero, second shift $1/4$, second transformed intervals $(1/2,1/2+f(u))$ for a low first root or $(1/2,1/2+g(v))$ for a high first root. Both intervals are strictly above $1/2$ and below $1$. For a negative first split with low endpoints and high midpoint, $u+w=2v$ and the transformed second sum target is $1/2$ modulo one. Its sum is strictly between $3/2$ and $3/2+f(u)+f(w)+g(v)\le5/2$, so the base prefix excludes this event. Define the disjoint added high-low category $E$ of area $1/16$:
+first high root $v\in(0,1/4)$ and transformed second
+value $V\in(1/4,1/2)$. Attach the full coordinatewise
+$T^k$ physical preimage of $Y'$ to each base prefix, and
+of $C$ to each added prefix, where $k$ is its accumulated
+high count. These are disjoint prefix categories.
+For a negative first-root split the midpoint must be added,
+since the base prefix excludes it, and the endpoints must be
+base. The second transformed representatives $U,W>1/2$ and
+$1/4<V<1/2$ satisfy $U+W+V\equiv1/2\pmod1$. Their sum lies
+strictly between $5/4$ and $5/2$, hence equals $3/2$.
+Consequently $U+W<5/4$ and both endpoints are below $3/4$:
+all second labels are low and accumulated counts are $(0,1,0)$.
+With common low first history the base second representatives
+lie in $(1/2,1)$, so no negative second split occurs. With
+common high first history a negative second split has low
+endpoints and high midpoint, who must be base; two base
+endpoints have sum greater than one, whereas $2V-1<1$.
+Thus one or both endpoints are added, giving counts $(1,2,1)$.
+In either case the transformed suffix coordinates satisfy the
+three-positive sum target $1/2$ modulo one: writing the common
+earlier map as $T^k$, apply it to the original AP and apply
+$T$ once more at the midpoint, so that $x+z+T(y)\equiv1/2$
+when $x+z-2y\equiv0$. This contradicts the omitted target
+relation above.
+If a differing label first occurs later, the first two
+histories coincide, hence the earlier accumulated maps agree.
+All transformed suffix points are in $Y'$ (including $C$),
+whose label gate excludes the negative split. Thus the full
+four-row dynamic block satisfies that label gate.
+Haar preservation and Fubini give exact volume
+\[
+ V=(7/24)^2+\frac1{16}\frac{49}{10368}
+ =\frac{14161}{165888}
+ >\frac{131}{1536}=\frac{14148}{165888}.
+\]
+The finite gain over the earlier downward repair is
+$13/165888$. The volume root remains below the incumbent
+4c geometric rate; no asymptotic coefficient improvement is claimed.
+
+\section{Important negative control: same-label carries}
+The dynamic labels here concatenate in the physical sense:
+when earlier histories agree, the common integer affine
+map preserves the torus AP equation, so the first
+differing-label gate transfers to an attached common safe
+block. This does \emph{not} imply the older signed-height
+first-exception premise that same-label earlier real carries
+are zero. In fact use high first relative roots
+$u=1/100$, $v=7/200$, $w=3/50$ in AP.
+Choose transformed second low values $1/5$ on left sheet
+$j=1$, $73/100$ at the right midpoint on sheet $j=0$,
+and $13/50$ on right sheet $j=0$. All belong to the stated
+low fibres, and their real defect is
+$1/5+13/50-2(73/100)=-1$.
+The physical second-coordinate representatives are explicitly $13/20,177/200,3/25$; their real AP defect is $-1$.
+The opposite endpoint sheets satisfy the exact physical lift
+congruence, so this is an actual torus AP with both history
+labels equal throughout and a negative same-label carry.
+The earlier fixed-history common-interval observation is
+not available at this dynamic shift. Therefore this packet
+claims only finite geometric volume and first-differing-label
+capacity under the stated dynamic shifts, not an application
+of the old signed-height transfer, a general 4c result or a
+new leaderboard entry. A new signed score mechanism would
+be required to justify a corresponding integer transfer.
+
+\section*{Provenance}
+Borel sheet lemma and hole ceiling:
+\par\noindent\texttt{188d33ab58c1b1a477adb1d7772929f2}\\\texttt{6f42c65f94032054b91d8ad8e7e8dd01}.
+Actual downward prefix geometry:
+\par\noindent\texttt{6cb70e72c2d1977921fb742e840c3396}\\\texttt{b7d38f5afca86804b3687bb4db0b5079}.
+
+\end{document}

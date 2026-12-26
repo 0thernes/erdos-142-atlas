@@ -1,0 +1,22 @@
+{
+  "actual_v65_source_scope": "Named actual transfer source fingerprints bound by original private independent review; separate public context repository is not asserted to contain these exact modules.",
+  "all_six_public_math": "https://github.com/0thernes/erdos-142-atlas/tree/f6d30cace203d16fa78e67916f9183669b0ba44b/atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26",
+  "baseline_public_git": {
+    "commit": "a3687fd4597b627217557359760cfba3929c1304",
+    "git_blobs": {
+      "Params.lean": "0473b3799e4b3922f0fd6f050160f82b65887099",
+      "RowTowerGeom.lean": "292d2be0be31b6954a47d1578b41150c89e7f099",
+      "RowTowerVol.lean": "ac1c01e8030179163eb8db961d1be68d1bd0e1e0"
+    },
+    "repo": "https://github.com/0thernes/erdos142-row-memory-behrend-2505332611"
+  },
+  "gu_public_construction": "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant",
+  "independent_manifest_sha256": "0c06309137c71158304c94050ae9a19525d75477eb6c2e001ae7aac04a16b09a",
+  "original_independent_receipt_sha256": "bad6a24f65731431aef4b9cebe8b562d5ecbe96beffd868412a30fbc96d55624",
+  "original_independent_replay_sha256": "fe90c933665baadee6d11d8045613e7460d48c3e27e1bd98630d1225434a5818",
+  "original_receipt_sha256": "fe1be027ba06a2b0cab74a64a49b99d81f5375c9cfd49742ea2f182ed53c3cb3",
+  "original_tex_sha256": "c3046af1be527b594f8bf1dcb6d15711e7b5e07f454220fdd5e8ad399f9491c6",
+  "primary_manifest_sha256": "d899f095644f712a6ce08c608ea4f29bd4b1e763c16ef8add624d0dfaa29bbfe",
+  "public_normalization": "Own TeX expanded with special transfer proof, attribution and precise integer multiplier/real shift and empty-separation convention; source fingerprints reduced to filenames, predecessor IDs renamed, raw source omitted. Portable replay reuses independent synthetic exact controls, not original private source re-read.",
+  "v65_public_context": "https://github.com/0thernes/erdos-142-battlespace-campaign-v65/tree/a9ab6ac1d4cf198053bd355991e308de1209ec28"
+}

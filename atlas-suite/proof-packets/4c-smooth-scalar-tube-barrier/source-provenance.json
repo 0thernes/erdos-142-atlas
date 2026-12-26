@@ -1,0 +1,27 @@
+{
+  "fixed-level": {
+    "manifest_sha256": "9133fa446353353f47c043cc46acf8b17ca43c8ca8ed7a6166fe361a74ebec4b",
+    "members": {
+      "README.md": "d0f2f0019ab1fd11af5d95dc189bd43b359eb4957b91220d69dd155e404570c7",
+      "RESULT.json": "c781ec68dcffdc928576d13bcfc296271b824fc3ab6d875e33bae9910ba3ddf1",
+      "verify.py": "c8387b183c6b1644aef18f33ea2bba8fdfc9051f47d16f59a5ea51e55ea2958e"
+    }
+  },
+  "independent": {
+    "manifest_sha256": "c47a3e5c8052817d853bc8a57e2182c3124b66fbf7ef573ccad4ebbc8ded2468",
+    "members": {
+      "README.md": "a9ebb6a85691718249924d3b6dc5877ebda39825dcfcb1c76e8a49a1f3cbfaa2",
+      "result.json": "ac9727223f8c04bb56c49c0b0e37fc406d03f498ca2fa726201d6b7524c063b5",
+      "review.py": "2526c6b2947d749ac4e8ac1cdd3bfbc8fb620f721fc00037e53609a228e86c68"
+    }
+  },
+  "primary": {
+    "manifest_sha256": "e3c70e3eef1093bcc0360f3b5dfe601b768d2c323723746703b4481792f84500",
+    "members": {
+      "README.md": "bd7a109535f7e663f8f88eaf11250dd7b99d776496c3b9392c86b340e233b062",
+      "RESULT.json": "d2c18f1b45be7ac07218fe0d7e9a4b0ad3e96f51cffcc3f8e4c37ad0e4fc2657",
+      "verify.py": "bc114b71cf021f756682796d036df9a199c216ff3706ea71776d7807ba166c44"
+    }
+  },
+  "scope": "Source originals hash checked and exact replayed during preparation; portable mathematical controls need no inaccessible source objects. Local fixed-score charts and sufficient first-moment certificates; no global coefficient."
+}

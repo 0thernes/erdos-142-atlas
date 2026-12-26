@@ -1,0 +1,200 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title[Variable high spectral barrier]{Spectral depletion with root-dependent high fibres at the one-sixth shift}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\email{ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+We generalize the constant-child partial-reservoir barrier
+in one direction. Fix the root shift $a=1/6$ at every
+prepend. The low interval $(a,a+1/2)$ attaches the same
+Borel physical suffix set $A\subset\mathbb T^d$.
+Each high root $a+1/2+v$, $0<v<1/4$, attaches the full
+$T^{-1}B_v$ physical preimage, where
+$T(x)=\tau-2x$ coordinatewise and $\tau$ is the all-half
+vector. The family $B_v\subset Q_A$ is jointly Borel,
+arbitrary partial use varying with the actual root, with
+$Q_A=\{c\in A:\tau-c\notin A+A\}$.
+All containment is pointwise; completion of Haar is used
+for the actual measurable reflected hole.
+This preserves root negative safety by the same physical
+all-positive suffix target for a negative root split.
+Continuation safety at each fixed root follows from
+$B_v\subset A$ as appropriate. No claim of general
+arbitrary-shift variable-child transfer is made here.
+
+Write $q=|Q_A|$, $V=|A|$, and
+$b=4\int_0^{1/4}|B_v|\,dv\le q$.
+The actual new block $Z$ has
+$V_1=V/2+b/4$. Decompose $Q_Z$ into its low and high
+root subsets, and set
+\[
+ d=q/2-|Q_{Z,L}|\ge0.
+\]
+Indeed LL root sums are available for almost all first
+targets, so the reusable low suffix belongs to $Q_A$;
+hence the deficit is nonnegative.
+High reusable mass is at most the entire high block
+$b/4$, giving
+\[
+ q_1\le q/2+b/4-d.\tag{1}
+\]
+Define the suffix support of the variable reservoir by
+\[
+ U=\{c:\left|\{v:c\in B_v\}\right|>0\}.
+\]
+It is Borel by Fubini on the jointly Borel family, lies
+in $Q_A$, and $|U|\ge b$ since each $v$ section has
+length at most $1/4$.
+
+\section{A second variable high prepend}
+At the next step use any jointly Borel
+$B'_w\subset Q_Z$, $0<w<1/4$, and set
+$b'=4\int |B'_w|dw$. Let $t_w$ denote the mass of points
+of $B'_w$ which are low-root points of $Z$ with suffix
+in $U$; write $t=4\int t_w,dw$.
+Every high-root point of $Z$ belongs to a block of mass
+$b/4$, and low reusable points with suffix outside $U$
+have mass at most $(q-|U|)/2$. Thus
+\[
+ t\ge b'+b/4-q/2.\tag{2}
+\]
+
+\begin{theorem}
+For these two consecutive variable-high prepends at shift
+$1/6$, the reusable mass $q_2$ of the final block obeys
+$q_2\le(q_1+q)/4$.
+Consequently the volume sequence for any iteration in
+this architecture satisfies
+\[
+ V_n\le4V_0R^n,\qquad R=(1+\sqrt{17})/8<1/\sqrt2.
+\]
+\end{theorem}
+\begin{proof}
+We give two separate diagonal witness estimates, with all
+choices in the actual specified fibres.
+
+For a fixed $w$, consider the mixed suffix sum
+$Z+T^{-1}B'_w$.
+For each $c_s\in U$, write
+\[
+ S=\{s\in(0,1/2):(a+s,c_s)\in B'_w\},\qquad\beta=|S|.
+\]
+This is the actual low-root section of $B'_w$.
+Choose any $v_0$ with $c_s\in B_{v_0}$, possible since
+its root section has positive measure. Take a high point
+$p$ of $Z$ with root $a+1/2+v_0$ and suffix
+a physical inverse preimage of $c_s$.
+For a low-root point $c=(a+r,c_s)$ of $Z$,
+$b_1=T(\tau-c-p)$ has suffix exactly $c_s$.
+Its relative root value modulo one is
+$2r+2v_0$ (because $3a=1/2$).
+As $r$ varies in $(0,1/2)$ this is a bijection mod one
+up to endpoints, with measure scaling two.
+The set of $r$ for which $b_1$ has relative root in $S$
+therefore has measure $\beta/2$ and gives the actual
+mixed cover $\tau-c=p+z$ with $T(z)=b_1\in B'_w$.
+
+Only the $r$ that also belong to the actual low reusable
+section $L_{c_s}=\{r:(a+r,c_s)\in Q_Z\}$ count as
+removed reservoir. Their mass is at least
+$\beta/2-(1/2-|L_{c_s}|)$.
+Integrating over $U\subset Q_A$ gives removal at least
+$t_w/2-d$, since $d$ is the integral low deficit over
+all $Q_A$. If this bound is negative it remains valid.
+There is no need for a measurable selection of $v_0$:
+for each fixed $c_s$ its existence proves a lower
+bound for the actual measurable covered section.
+Thus
+\[
+ |Q_Z\cap(\tau-(Z+T^{-1}B'_w))|\ge t_w/2-d.
+ \tag{3}
+\]
+For the second prepend, a reflected target at a new low
+root $u\in(0,1/4)$ has relative first sum $1-u$.
+Every high root $w\in(0,1/4)$ can participate in
+a mixed pair here, by taking the low relative root
+$1/2-u-w\in(0,1/2)$. Any suffix covered in (3)
+is therefore unavailable for reusable mass at every
+such new low root. Choose $w$ with $t_w\ge t-\varepsilon$
+for arbitrary $\varepsilon>0$ (by the average, or
+take an approaching sequence).
+The new low reservoir is otherwise at most $q_1/2$
+by LL coverage. Taking $\varepsilon\downarrow0$ yields
+\[
+ q_{2,L}\le q_1/2-t/8+d/4.\tag{4}
+\]
+
+For new high roots $w$, the physical suffix lies in
+$T^{-1}B'_w$. Write $b_1=T(c)\in B'_w$ for any such
+suffix point. If $b_1$ is a prior low-root point of $Z$
+whose suffix $b_s$ is in $U$, choose $v_0$ with
+$b_s\in B_{v_0}$. The two physical inverse-root lifts
+of $b_1$ yield reflected first-sum targets, relative to
+the earlier $2a$, separated by $1/2$.
+With the chosen high root $v_0$, the mixed root sum
+range is the open half-circle $(1/2+v_0,1+v_0)$ modulo one.
+At least one of the two inverse-root targets lies in
+that interval except possibly if both are its endpoints.
+Since $b_s$ has a positive-measure section of permissible
+$v_0$, choose one avoiding those finitely many endpoints.
+For that inverse-root sheet, pick the corresponding
+actual low root in $(0,1/2)$ relative coordinates.
+Give the low point suffix $b_s\in A$ and high point
+suffix $z=\tau-c_s-b_s$, where $c_s$ is the physical
+inverse suffix of $b_s$ in the target point.
+Then $T(z)=b_s$ since $T(c_s)=b_s$, so the high point
+is in the chosen actual fibre $T^{-1}B_{v_0}$.
+This realizes the reflected sum in $Z+Z$ for every
+corresponding physical inverse suffix lift.
+At least half of the preimage measure of the measured
+$t_w$ subset is therefore not reusable (the two
+inverse-root sheets have equal Haar scaling).
+Thus the new high reusable mass satisfies
+\[
+ q_{2,H}\le\int_0^{1/4}(|B'_w|-t_w/2)dw=b'/4-t/8.
+ \tag{5}
+\]
+All sections and sums are Borel or analytic and hence
+completed-Haar measurable; Tonelli/Fubini and the
+finite covering maps justify these integrated bounds.
+The existential root choices above are used pointwise
+only for section lower estimates, not as measurable
+selector assumptions. No null modifications of sumsets
+are made.
+
+Adding (4) and (5), then substituting (1) and (2)
+in the directions appropriate to their signs, gives
+\[
+ \begin{aligned}
+ q_2&\le q_1/2+b'/4-t/4+d/4\\
+ &\le q_1/2-b/16+q/8+d/4\\
+ &\le q_1/4+q/4.
+ \end{aligned}
+\]
+The exact volume recurrence is $V_{n+1}=V_n/2+b_n/4$
+with $b_n\le q_n$ and the one-step
+$q_{n+1}\le q_n/2+b_n/4$.
+Since $R^2=(R+1)/4$, the preceding constant-child
+spectral induction applies verbatim:
+$q_n\le(3/2)V_0R^n$ and the geometric convolution
+gives $V_n\le4V_0R^n$ using $R>5/8$.
+The exact comparison $R<13/20<1/\sqrt2$ follows
+as before. This is a sub-two obstruction only for the
+fixed-shift constant-low, variable-high operator and
+any volume-root transfer of its iterates. It is not a
+general obstruction to arbitrary root-dependent low
+fibres, changing shifts, higher-memory coupled geometries,
+or unrestricted 4c; and it remains above the incumbent
+geometric rate. No attainment is asserted.
+\end{proof}
+
+\section*{Provenance}
+Constant-child partial reservoir barrier:
+\begin{center}\texttt{44bc3f2865ba81486e1f23a5b7576614}\\\texttt{224ca9d40e8e6d0eecae97d25177437e}\end{center}
+Shifted root transition:
+\begin{center}\texttt{796792f2c1a153f29be382ed6bae64ce}\\\texttt{3f4c605cb6a56a2a192353ec98c9f3c8}\end{center}
+\end{document}

@@ -1,0 +1,57 @@
+{
+  "primary": "796792f2c1a153f29be382ed6bae64ce3f4c605cb6a56a2a192353ec98c9f3c8",
+  "manifest_members": 4,
+  "primary_replay": "exact",
+  "wrap_length_controls": 1204,
+  "compressed_geometry": [
+    {
+      "stage": 0,
+      "shape": [
+        8
+      ],
+      "elementary_cells": 8,
+      "volume": "1/50",
+      "reusable": "1/50",
+      "predicted_shape_exact_ae": true
+    },
+    {
+      "stage": 1,
+      "shape": [
+        4,
+        26
+      ],
+      "elementary_cells": 104,
+      "volume": "3/200",
+      "reusable": "3/200",
+      "predicted_shape_exact_ae": true
+    },
+    {
+      "stage": 2,
+      "shape": [
+        4,
+        16,
+        78
+      ],
+      "elementary_cells": 4992,
+      "volume": "9/800",
+      "reusable": "1/800",
+      "predicted_shape_exact_ae": true
+    },
+    {
+      "stage": 3,
+      "shape": [
+        4,
+        9,
+        30,
+        214
+      ],
+      "elementary_cells": 231120,
+      "volume": "19/3200",
+      "reusable": "3/3200",
+      "predicted_shape_exact_ae": true
+    }
+  ],
+  "third_factor": "19/36",
+  "null_exception": "safe Borel B2 subset only; exceptional low slice may exist; no arbitrary a.e. representative iteration",
+  "scope": "three exact finite prepends at shift 1/6, no periodic/asymptotic claim"
+}

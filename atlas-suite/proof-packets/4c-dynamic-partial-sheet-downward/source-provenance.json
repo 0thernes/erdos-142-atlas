@@ -1,0 +1,23 @@
+{
+  "independent_review": {
+    "manifest_sha256": "c27bc7f1ad1e63f55a6fe8e12e18df984c64dfecf8cd81b1df4ce62767f04bae",
+    "members": {
+      "README.md": "a738cb25f813c2b34277d1a2745fd60a754f6462268513edd1846bdad3a45907",
+      "result.json": "51ee50897db93245384efeabf223cfdc64e3d6f91379e3230da24420e51dc339",
+      "review.py": "f659a3df15c754da2bafae1d836a93fb011cf207538b8b568e67931f537d4c25"
+    }
+  },
+  "primary": {
+    "manifest_sha256": "14aadacd1909378fdf7e477289533fab0e52617095b4a51ba54ce085a6184349",
+    "members": {
+      "README.md": "0835ad63def65e8d7b4eac01ec11cb8c8b0b04e6b390ddd26cd0e72f0ed76db2",
+      "paper.tex": "9109a7145d901705ce5ce781dc3a65baf28e1258ed039527c4df5adeb96e4e55",
+      "result.json": "6ba5a88c05fb635fc5a5c2e275366629b0a39fe0e88610e3b833826606d5ed44",
+      "verify.py": "79f5dfa65dbdaa811d62360e5aaa2c3a43790ad6356eb9285b1f2c97bc9a547e"
+    }
+  },
+  "prior_borel_sheet_hole": "188d33ab58c1b1a477adb1d7772929f26f42c65f94032054b91d8ad8e7e8dd01",
+  "prior_bv_review": "404303277af09a3313c1e01645a6321bfa0174f456d1637dbb4d6e18e0305b39",
+  "prior_downward_prefix": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+  "scope": "Original proof and independent exact geometry review; local source packets hash checked in preparation, portable arithmetic does not need inaccessible source objects. Finite geometric scope, no signed-height transfer or rank promotion."
+}

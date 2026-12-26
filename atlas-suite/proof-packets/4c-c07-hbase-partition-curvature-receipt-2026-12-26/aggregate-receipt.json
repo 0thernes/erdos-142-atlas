@@ -1,0 +1,48 @@
+{
+  "pins": {
+    "source": "b9be33c2b442ddd2ad8c39fddc185178441893f0eda5ca4e23b45caaa4d5a429",
+    "curvature": "ed9eefdd191c13f04da835087b4d21887353f317790eb73d51c8663b5d1ff5c2",
+    "primitive": "6211a9ec055f434621118906224b3fff74235eba2cb9557cb410fdb3e43b5f9e",
+    "chart": "bb9d33bdc38bb96faa5953052210a268c949f7760c113ee0d60e228f5a424993"
+  },
+  "manifest_members": {
+    "source": 26,
+    "curvature": 94,
+    "primitive": 106,
+    "chart": 70
+  },
+  "local_modules": {
+    "source": 6,
+    "curvature": 23
+  },
+  "named_reports": {
+    "source": 39,
+    "curvature": 105
+  },
+  "partition_cells": 89735,
+  "source_joins": 89734,
+  "positive_jumps": 48,
+  "zero_jumps": 89686,
+  "raw_jump_total": 19549406521,
+  "packed_nodes": 89617,
+  "W_blocks": 88,
+  "W_adjacent_cells": 89616,
+  "chart_terms": 42,
+  "guard_checks": 421,
+  "actual_positive_overlap_cells": 143715,
+  "integer_micro_caps": [
+    740238,
+    547140,
+    337504,
+    -13784,
+    -672177,
+    -257821,
+    -1525417,
+    -2116748
+  ],
+  "exact_term_ceilings": 42,
+  "exact_static_ceilings": 8,
+  "max_argument": "98369/124212",
+  "exact_chart_seams": 7,
+  "scope": "recorded local source partition/derivative and raw/exact Horner arithmetic; not actual real secant/jump binding or continuous hBase; no fresh Lean"
+}

@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Refined-state signed height and an all-integer transfer for the dynamic partial-sheet construction}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Scope and finite state refinement}
+The preceding dynamic four-row block has exact physical Haar
+volume $V=14161/165888$ and excludes negative real carry at the
+first differing ordinary low/high history label. Its dynamic
+high-root shift changes at relative root $v=1/36$. The
+counterexample in that packet has equal ordinary labels but
+negative second-row real carry. Thus it cannot simply invoke
+the earlier common-label signed-height argument.
+
+We refine the ordinary high label of that suffix's first root
+into two labels: left ($0<v<1/36$) and right
+($1/36<v<1/4$). Both retain the same ordinary high
+transformation $T(t)=1/2-2t\pmod1$.
+The next shift is now determined by the preceding refined
+label, namely $11/90$ on the left and $1/4$ on the right.
+The upper plateau cut $v=1/12$ does not affect the shift and
+need not create another state. All other shifts in the
+four-row prefix/attachment are determined by preceding
+refined history (indeed they are fixed or already determined
+by the ordinary branch). The added continuation is a subset
+$C$ of the same underlying $Y'$, so no distinct shift rule
+is required for an added vs base prefix of the same history.
+Refining a label changes no selected points or maps.
+It is a state partition for the score, not a modification of
+the physical AP condition.
+
+\begin{lemma}[Refined state signed height]
+Consider any fixed positive-measure finite-dimensional
+physical head block with finitely many refined labels which
+project to ordinary low/high labels. Assume:
+\begin{enumerate}
+\item for each fixed preceding refined history and row $i$,
+the transformed coordinate is a scalar integer affine map
+$m_i x_i+b_i\pmod1$ with $m_i\in\mathbb Z\setminus\{0\}$;
+this map and the allowed row shift depend only on the
+preceding refined history;
+\item for any fixed preceding refined history, the real
+transformed representative belongs to its ordinary low or
+high interval of width at most $1/2$, and refined labels
+subdivide these intervals into disjoint intervals;
+\item the actual block excludes negative real carry at
+the first differing ordinary history label of every ordered
+physical torus AP, including repeated endpoints.
+\end{enumerate}
+After compact trimming with arbitrarily small Haar loss
+away from the finite refined/ordinary boundary seams, there
+is a bounded Borel height $H$ whose AP defect is nonnegative
+and whose small defect step tube in dimension $D$ (including
+a final common terminal arc if used) has measure $O(s^{D/2})$.
+The same weight ratio can be used for arbitrarily many
+repetitions of a fixed compactly trimmed block, although
+the tube constant may depend on the final finite dimension.
+\end{lemma}
+\begin{proof}
+In fixed dimension trim each of the finitely many charts
+and label interval boundaries to compact subsets with
+arbitrarily small loss. All current labels available with
+a fixed preceding refined history have disjoint transformed
+representative ranges separated by a positive distance
+$\epsilon>0$ after trimming. This can be done with positive
+measure arbitrarily close to the original one by Haar
+inner regularity and deletion of decreasing neighborhoods
+of the finitely many interval boundaries and affine lift
+seams, each null. For the concrete block these are finite
+piecewise affine chart boundaries; no general regularity
+of arbitrary Borel sets is used. When repeating this same
+trimmed block, inherit its positive minimum separation;
+the transformed representatives always return to the same
+finite chart family. Adding a common terminal arc inside
+$(0,1)$ of width less than $1/2$ preserves this property.
+
+At each row let $r_i(x)\in[0,1]$ be the transformed real
+representative of physical point $x$, using the actual
+predecessor history. Consider any ordered physical AP
+$x+z=2y$ modulo one. Before the first differing refined
+label, all preceding maps and shifts agree. At every row
+where the current refined labels also agree, their ordinary
+labels agree; the three real representatives belong to
+one interval of width at most $1/2$, strictly inside its
+endpoints, so their real midpoint defect is zero (it is an
+integer strictly between $-1$ and $1$). Their square
+defect is nonnegative.
+
+At the first differing refined label, maps and shifts
+still agree at that row. If ordinary labels differ, this
+is the first differing ordinary label, and the actual
+gate excludes negative real carry. If only the refined
+subdivision differs, the ordinary interval is common,
+so real carry is zero. Positive real carry is necessarily
+$+1$ and yields, writing the real endpoint and midpoint
+representatives as $u,w$ and $v$ respectively,
+\[
+ u^2+w^2-2v^2=(u-w)^2/2+2v+1/2\ge1/2.
+\]
+When the carry is zero the defect equals $(u-w)^2/2$.
+Differing labels with separated intervals imply at least
+two representatives differ by $\epsilon$. For a real AP,
+the maximum pair difference is $|u-w|$, hence this square
+defect is at least $\epsilon^2/2$.
+In particular the first differing refined label already
+has a positive uniform defect
+$\eta=\min(1/2,\epsilon^2/2)$, even when ordinary labels
+agree. Later square defects are bounded below by $-2$.
+
+Choose $0<\rho<1$ with $2\rho/(1-\rho)<\eta/2$ and define
+\[
+ H(x)=\sum_{i=1}^D \rho^{i-1}r_i(x)^2.
+\]
+The score is bounded Borel. The first differing refined
+label at row $i$ has contribution at least
+$\rho^{i-1}\eta$; the sum of magnitudes of all possible
+later negative contributions is at most
+$2\rho^i/(1-\rho)<\rho^{i-1}\eta/2$.
+Thus any such exception has total defect at least
+$\rho^{i-1}\eta/2$, despite arbitrary later carry signs.
+If no labels differ, all head rows are ordinary; any
+common terminal arc also has zero real carry and
+nonnegative square defect. The whole AP defect is therefore
+nonnegative. The ratio $\rho$ depends on the fixed trimmed
+chart family, not on the number of repetitions.
+
+For fixed $D$, a total defect $s<\eta\rho^{D-1}/2$
+forces no differing refined labels. Then every row carries
+zero, and each nonnegative square defect bounds the
+endpoint-to-midpoint transformed difference by
+$O_D(\sqrt s)$, since the weights are all positive.
+For each common history the transformed step in coordinate
+$i$ is the physical torus step multiplied by a fixed
+nonzero integer $m_i$ (the affine constant cancels).
+Consequently the step lies in the inverse image of an arc
+about zero of length $O_D(\sqrt s)$ under multiplication
+by $m_i$; its Haar measure is that arc length, also allowing
+nonzero torsion lifts. The product of the $D$ such
+conditions has Haar measure $O_D(s^{D/2})$.
+There are finitely many histories, so their union is a
+Borel step tube with the same bound (constant depending
+on $D$). This proves the stated properties. No uniform
+tube constant as $D\to\infty$ is asserted or used below.
+\end{proof}
+
+\section{Actual block application}
+For the dynamic four-row construction, the ordinary gate
+was proved separately by the exact first-root and second-root
+negative split tests, and the actual suffix attachment
+$C\subset Y'$ does not create an additional shift rule.
+Before the first differing refined label all accumulated
+$T$ counts agree and the shifts are determined by the
+refined state as above. Its explicit old negative test
+has high first relative roots $1/100,7/200,3/50$;
+their left/right refined labels differ already at the
+first of these rows. The real first-row square defect
+is $(3/50-1/100)^2/2=1/800>0$.
+The later negative same-ordinary-label square contribution
+can therefore be dominated by the refined first defect;
+we do not deny its existence.
+
+For each fixed integer $m\ge1$, repeat compactly trimmed
+copies of the four-row block using the usual physical
+accumulated $T$ maps. Full transformed preimages preserve
+Haar; the volume of $m$ repetitions of a block of volume
+$V_\epsilon$ is exactly $V_\epsilon^m$.
+The ordinary first-differing-label gate concatenates:
+if the first ordinary divergence is in an earlier block,
+that block excludes its negative carry; otherwise all
+earlier ordinary histories agree, and their common affine
+map preserves the AP equation in the next block.
+The repeated refined-state rules are unchanged.
+Append a common transformed terminal arc of length
+$\ell_\epsilon<1/4$ (arbitrarily close to $1/4$).
+The final fixed dimension is $D=4m+1$ and volume
+$w=V_\epsilon^m\ell_\epsilon$.
+The preceding lemma supplies a score with tube bound
+in that dimension; all preimage/real-lift seams can be
+compactly trimmed further if needed, with arbitrarily small
+extra volume loss. This does not affect the limiting w used
+below. We do not assume a tube constant independent of m.
+
+\section{Self-contained all-N transfer}
+\begin{theorem}
+Let $K\subset\mathbb T^D$ be Borel of positive Haar
+measure $w<1$ and let $H:K\to\mathbb R$ be bounded Borel.
+Suppose every physical AP in $K$ has nonnegative height
+defect, and a defect at most $s$ implies its step belongs
+to a measurable set of Haar measure at most $C s^{D/2}$
+for sufficiently small $s>0$. Then, writing $r_3(N)$
+for the maximum 3AP-free subset size of $\{1,\ldots,N\}$,
+\[
+ \limsup_{N\to\infty}
+ \frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}}
+ \le 2\sqrt{\frac{2}{D}\log_2(1/w)}.
+\]
+\end{theorem}
+\begin{proof}
+Translate the height to range $[0,M]$ for some fixed $M>0$.
+Take the Cartesian power $K^j\subset\mathbb T^{Dj}$
+with score $H_j=\sum_{k=1}^j H(x_k)$.
+All its component AP defects are nonnegative.
+Choose independent uniform Haar $a,b\in\mathbb T^{Dj}$,
+map $n\in\{1,\ldots,N\}$ to $a+nb$, and choose uniformly
+one of $B\le jM/\Delta+2$ half-open score bins of width
+$\Delta>0$ covering $[0,jM]$ (assign any right endpoint
+to a final bin). Retain indices mapped into $K^j$
+with score in the chosen bin.
+
+For each index the map is Haar via $a$; expected retained
+count is $Nw^j/B$.
+For each nonconstant integer AP $n,n+d,n+2d$ ($d\ge1$),
+if all three indices fall into one bin then their total
+height defect is at most $2\Delta$ and nonnegative.
+Each component defect is at most $2\Delta$; therefore
+every component of the physical step $db$ belongs to
+the corresponding step tube. Since $db$ is Haar
+(multiplication by the nonzero integer $d$ is surjective),
+the probability of this event is bounded by
+$(C'\Delta^{D/2})^j$ with $C'=2^{D/2}C$ increased to
+at least one if necessary. The random bin must moreover
+be the unique bin containing all three scores; averaging
+that independent bin gives an additional factor $1/B$.
+There are at most $N^2$ such integer APs, so their expected
+count is at most $N^2(C'\Delta^{D/2})^j/B$.
+
+Choose
+\[
+ \Delta=(w/C')^{2/D}(2N)^{-2/(Dj)}.
+\]
+For $j$ proportional to $\sqrt{\log N}$ this tends to zero,
+so the stipulated small-defect tube estimate applies for all
+sufficiently large $N$. Then the AP expectation is at most
+half the retained-count expectation. For some choice of
+all random parameters the difference of actual count and
+AP count is at least $Nw^j/(2B)$.
+Delete one retained point from each remaining nonconstant
+integer AP (processing the finite list), never requiring
+more deletions than the original AP count. The result is
+3AP-free with size at least that difference.
+Using the number-of-bins bound gives
+\[
+ \log_2(N/r_3(N))\le
+ j\log_2(1/w)+\frac{2\log_2 N}{Dj}+O(\log j+1)
+\]
+where constants depend only on the fixed $K,D,H,C$.
+With $j$ the nearest positive integer to
+$\sqrt{2\log_2 N/(D\log_2(1/w))}$, the displayed
+leading coefficient is the one asserted. The construction
+works for every sufficiently large integer $N$, not just
+a subsequence. No dimension-dependent constants are
+silently taken uniform: $D$ is fixed before $N$ grows.
+\end{proof}
+
+For the actual refined block, first fix $m$ and any trimming
+loss and apply this theorem to the fixed $D=4m+1$ block.
+Then let the permissible trim loss tend to zero for that fixed
+$m$, and finally let $m\to\infty$. This yields the genuine
+upper bound under the standard binary-log coefficient definition
+\[
+ C_{4c}\le 2\sqrt{(2/4)\log_2(1/V)}
+ =\sqrt{2\log_2(165888/14161)}.
+\]
+It is strictly weaker than the previously known incumbent
+geometric rate (the exact rational comparison is
+$V<(580518528116805469012/10^{21})^4$).
+This is a self-contained transfer for the new dynamic
+state-refined construction, not a record or solution of
+Erd\H{o}s 142. It does not retroactively validate the old
+unrefined signed-height premise for arbitrary dynamic shifts.
+
+\section*{Provenance}
+The random affine torus and square-defect approach follows
+the established geometric Behrend-transfer framework, with
+a complete proof of the required special transfer given here.
+Dynamic geometric block manifest:
+\texttt{14aadacd1909378fdf7e477289533fab0e52617095b4a51ba54ce085a6184349}.
+Earlier physical terminal signed-height framework:
+\texttt{c066a9e54a9ed7a64ad261ec000359175d6b8d309a83949f8597267825fb74be}.
+\end{document}

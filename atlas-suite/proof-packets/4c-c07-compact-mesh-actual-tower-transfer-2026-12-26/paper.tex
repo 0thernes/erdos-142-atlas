@@ -1,0 +1,341 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.82in]{geometry}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\usepackage[breaklinks=true]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Compact mesh transfer]{Compact transformed-prefix mesh localization: an alternate transfer for actual dynamic towers}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted mathematical reconstruction and independent internal review.}
+\subjclass[2020]{11B25, 11B30, 28A75, 05D40}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+History-fixed nonzero integer multipliers permit compact localization of real representative carries in dynamic torus towers. This gives an alternate all-integer transfer for the source Gu row-memory tower and actual v65 extension conditional on the existing literal all-depth volume premise. No new numerical rate, joined Lean proof, priority claim or global extremal closure is asserted.
+\end{abstract}
+\maketitle
+\section{General fixed-dimensional theorem}
+Let $X\subset\mathbb T^D$ be Borel, positive measure,
+with finitely many ordinary history words $\alpha$ giving
+a Borel partition. At row $i$ for a preceding ordinary
+history $p$ the real representative $r_i(x)\in[0,1)$
+is that of a history-fixed scalar affine circle map with integer multiplier and fixed real shift
+$m_{i,p}x_i+b_{i,p}\pmod1$, $m_{i,p}\ne0$.
+In particular its affine constant must be common when
+preceding ordinary history is common, not a varying
+row shift. Dynamic row shifts may instead determine
+membership and label intervals; they do not enter this map.
+The last row may have a single terminal label.
+
+Assume the following two exact local conditions on ordered
+physical torus APs in $X$, including repeated endpoints.
+For each row $i$, if preceding ordinary histories are
+common and all preceding three real representatives agree
+coordinatewise, then:
+\begin{enumerate}
+\item[(L1)] the current integer real carry cannot be $-1$;
+\item[(L2)] if the current three real representatives also
+agree, their current ordinary labels agree.
+\end{enumerate}
+No global negative-first-differing-label premise is needed.
+The conditions are asserted on actual APs in the complete
+selection, not projections that remove a repairing suffix.
+
+\begin{theorem}
+For every $0<w<|X|$ there is a compact $K\subset X$
+of measure greater than $w$ and a bounded Borel height
+with nonnegative AP defect and step tube $O(s^{D/2})$
+for total defect at most small $s>0$.
+Consequently the random affine score-bin transfer yields
+\[
+ \limsup_{N\to\infty}
+ \frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}}
+ \le 2\sqrt{(2/D)\log_2(1/w)}.
+\]
+No uniform mesh size or tube constant in dimension is asserted.
+\end{theorem}
+\begin{proof}
+Delete the representative seam $r_i=0$ for every possible
+row and preceding history. Each seam has Haar zero because
+the scalar multiplier is a nonzero integer, and there
+are finitely many. By inner regularity choose a compact
+core $K_\alpha$ inside each history piece of the remaining
+Borel set; choose their union $K_0$ with volume larger than $w$,
+leaving positive room for further trimming.
+On each compact $K_\alpha$, every real representative
+is continuous: the circle affine map is continuous, and
+the compact image avoids the singular representative seam.
+No continuity of the state or shift functions themselves
+is required. Each $K_\alpha$ retains its actual assigned
+history exactly.
+
+For any three fixed history words, the triples in
+$K_\alpha\times K_\beta\times K_\gamma$ satisfying the
+physical torus AP equation form a compact set (the equation
+is closed on the torus). For a row $i$ and triples with
+common preceding ordinary history define
+\[
+ d_i=\max_{j<i}
+ (\max r_j-\min r_j),
+ \qquad e_i=\max r_i-\min r_i,
+\]
+where maxima/minima are over the three points and $d_1=0$.
+Both functions are continuous on each compact triple set.
+The current integer real defect belongs to $(-2,2)$,
+hence may be only $-1,0,1$.
+
+On the compact subset with negative current carry $-1$,
+condition (L1) forces $d_i>0$.
+Thus it has a strictly positive minimum of $d_i$ if
+nonempty. On any compact triple set whose current ordinary
+labels differ, (L2) forces $\max(d_i,e_i)>0$, again with
+positive minimum if nonempty. Since the rows and triples
+of words are finite, choose a common $\delta>0$, smaller
+than $1/2$ and all these positive minima.
+We have proved the two uniform implications:
+when preceding ordinary histories agree and $d_i<\delta$,
+the current carry cannot be negative, and current ordinary
+label disagreement implies $e_i\ge\delta$.
+This is compactness of actual triples, not a quantitative
+Lipschitz claim about a discontinuous state function.
+
+Refine each ordinary label by the half-open mesh interval
+of its current transformed representative, choosing a
+finite partition of $[0,1)$ into intervals of diameter
+strictly less than $\delta$. All mesh boundary preimages
+are null by the nonzero scalar maps and finitely many
+ordinary histories. Inside each compact core delete a
+small open neighborhood of these boundaries, retaining
+a compact union $K$ still with volume greater than $w$.
+Distinct retained mesh cells are separated by a positive
+distance $\epsilon>0$ (choose any positive $\epsilon$ if
+there are no two such retained cells).
+
+For an actual AP in $K$, before its first differing
+refined label all earlier ordinary histories agree and
+their representative spans are less than $\delta$.
+A row whose current refined labels agree has all three
+current representatives in one mesh cell of diameter
+less than $1/2$, so its real carry is zero. Notice that
+this is true even if the actual row shifts differ.
+At the first differing refined label the preceding maps
+are common; the current carry is nonnegative by the
+compactness implication.
+If carry is $+1$, square defect is
+$(r_i(x)-r_i(z))^2/2+2r_i(y)+1/2\ge1/2$.
+If carry is zero and ordinary labels differ, the span
+is at least $\delta$; if only mesh cells differ, it is
+at least $\epsilon$. For a real AP the endpoint span
+equals the full span. Thus the first differing refined
+label has a positive square defect at least
+$\eta=\min(1/2,\delta^2/2,\epsilon^2/2)$.
+All earlier square defects are nonnegative, and all later
+ones have magnitude at most two.
+
+Choose $0<\rho<1$ with $2\rho/(1-\rho)<\eta/2$ and
+$H(x)=\sum_{i=1}^D\rho^{i-1}r_i(x)^2$.
+The same geometric tail budget as in the refined-state
+theorem yields nonnegative AP defect; any first differing
+refined label gives defect at least $\eta\rho^{D-1}/2$.
+If the total defect is smaller, all refined histories
+agree, every carry is zero, and each transformed step
+has magnitude $O_D(\sqrt s)$.
+For a common ordinary history, the physical coordinate
+step is in an inverse image of an arc around zero under
+multiplication by the fixed nonzero integer multiplier.
+Haar preservation of these maps and the finite history
+union give a Borel step tube of measure $O_D(s^{D/2})$.
+All constants are fixed for this finite block.
+For completeness, write $W=|K|>w$ and translate the bounded height into
+$[0,M]$ with $M>0$. Take $j$ Cartesian copies and summed height. Sample
+independent Haar intercept and slope in $\mathbb T^{Dj}$ and a uniform
+score bin of width $\Delta$ among $B\le jM/\Delta+2$ bins.
+The expected retained index count is $NW^j/B$. For each proper index AP,
+a common bin implies total defect at most $2\Delta$; every component
+defect is nonnegative, hence at most $2\Delta$. The physical step of
+each proper index AP is Haar on the product torus, giving probability
+at most $(C'\Delta^{D/2})^j/B$ after independent bin selection, where
+$C'\ge1$ absorbs the fixed tube constant and $2^{D/2}$. This does not
+assume membership independence or exclude torsion steps.
+There are at most $N^2$ index APs. Set
+$\Delta=(W/C')^{2/D}(2N)^{-2/(Dj)}$; expected AP count is at most
+half the expected retained count. Some choice leaves size at least
+$NW^j/(2B)$ after deleting at most one vertex per original AP.
+Taking $j$ nearest positive integer to
+$\sqrt{2\log_2 N/(D\log_2(1/W))}$ if $W<1$ gives
+\[
+ \log_2(N/r_3(N))\le
+ j\log_2(1/W)+\frac{2\log_2N}{Dj}+O(\log j+1).
+\]
+Here $\Delta\to0$ and $D$ is fixed. If $W=1$, use a smaller positive
+core measure arbitrarily close to one (or thin by a positive-measure
+loss using regularity). This proves the all-$N$ bound stated using $w<W$.
+\end{proof}
+
+This theorem requires local *transformed-prefix* equality,
+not merely physical prefix equality for arbitrary partial
+sheets. A sufficient way to derive (L1) from a physical
+local gate is if the entire membership and state path are
+unchanged by replacing earlier physical lifts while keeping
+their transformed representatives and ordinary history:
+one can replace the three earlier prefixes by common lifts,
+preserving their actual suffixes and AP equation, and apply
+the physical local gate. A selection without this lift
+invariance need not permit the replacement. The actual
+towers below have an even more direct common-state argument.
+
+\section{Pinned baseline Gu row-memory tower}
+In the pinned \texttt{RowTowerGeom.\allowbreak lean}, the branch recursion
+\texttt{inRowTower} (line 74) takes its first actual head
+$X_0$, computes relative $y=X_0-1/10-q$, and chooses
+low/high branches by the disjoint state intervals.
+The low branch keeps the tail; the high branch applies
+$G(u)=\operatorname{fract}(4/5-2u)$ coordinatewise
+(lines 59--63). The child state is deterministic in the
+current state, $y$, and ordinary branch
+(\texttt{xChildLow}, \texttt{xChildHigh}, \texttt{tNext},
+\texttt{hNext}). All are Borel, including the piecewise
+memory rule (\texttt{Params.\allowbreak lean} lines 94--102).
+Valid-state propagation is supplied by
+\texttt{validState\_\allowbreak child\_\allowbreak low}, \texttt{validState\_\allowbreak child\_\allowbreak high}.
+The source \texttt{inRowTower\_\allowbreak head\_\allowbreak bounds} and
+\texttt{inRowTower\_\allowbreak subset\_\allowbreak unitCube} place every
+transformed head in $(.09,.95)$ and the complete tower
+in the fundamental cube. For fixed ordinary history,
+the effective representative at row $i$ is the representative
+of $G^{k_i}(X_i)$ with multiplier $(-2)^{k_i}$, where
+$k_i$ counts earlier highs. Thus the affine constant depends
+on count only, not on the dynamic shift.
+
+If prior transformed representatives are equal and prior
+ordinary history is common, induction through the deterministic
+recurrence gives the same valid state for all three at the
+current head. Their remaining transformed suffixes are
+members of the complete source tower in that common state.
+The common integer affine map applied to the suffix preserves
+the torus AP equation. The actual source theorem
+\texttt{lemma2\_\allowbreak midpoint\_\allowbreak carry\_\allowbreak excluded} (line 584)
+then supplies (L1) directly. No need to replace physical
+lifts or to assert global negative exclusion across different
+states. Equal current representative in this common state
+has uniquely determined branch by the disjoint intervals,
+so (L2) holds.
+Finally \texttt{RowTowerVol.\allowbreak lean} supplies
+\texttt{measurableSet\_\allowbreak inRowTower} (line 241).
+The complete untrimmed source tower thus meets our theorem.
+For each fixed dimension, compact history cores and mesh
+trimming suffice; no continuity of \texttt{hNext} at its
+threshold is needed. This is an alternate mathematical
+derivation from pinned existing local source facts, not a
+replacement Lean proof, new theorem priority claim or
+assertion of an independently replayed source kernel.
+
+The Gu construction is credited to Gu\cite{gu}, and the pinned row-memory formalization to Donahue and collaborators\cite{row}. The same source already proves
+\texttt{exists\_\allowbreak closedTrimTower\_\allowbreak isLatticeBlock} and
+\texttt{exists\_\allowbreak rowTower\_\allowbreak latticeBlock}, using a specific
+closed trim and its measure estimate. Our arbitrary compact
+history-core route avoids those additional hypotheses
+without implying a different source rate.
+
+\section{Actual v65 C07 source crosswalk}
+The actual extended tower uses
+\texttt{TowerCarry.\allowbreak tail} (line 32): identity on low tail,
+$1/2-2P_{j+1}$ on high tail. The canonical representative
+\texttt{TowerMeasurablePath.\allowbreak rep} (line 13) is in
+$[-1/10,9/10)$, Borel, congruent, and unique there.
+Use score representatives $r_i=\texttt{angle}(i,P)+1/10$
+in $[0,1)$. This leaves the linear AP carry unchanged. The squared defect is formed from these shifted representatives,
+and on a fixed ordinary history the shifted representative
+is the usual circle representative of a scalar affine map
+with multiplier $(-2)^{k_i}\ne0$. In particular the
+v65 continuous state and its row shift do not change
+this affine multiplier or constant on a fixed history.
+
+The finite set is the actual
+\texttt{TowerCompactTrace.\allowbreak towerCube} (line 49), defined
+by the fundamental cube and entire source path for the
+given valid state (using \texttt{extendCoord}).
+Its measurable-set theorem (line 52), canonical equivalence
+\texttt{path\_\allowbreak iff\_\allowbreak canon}, \texttt{headLow\_\allowbreak meas},
+\texttt{trace\_\allowbreak meas}, and \texttt{angle\_\allowbreak meas}
+give its Borel ordinary-history partition.
+The actual theorem \texttt{TowerEnergyTrace.\allowbreak trace\_\allowbreak states\_\allowbreak equal}
+states exactly that equal preceding effective angle prefix
+and equal initial state imply equal state after the prefix;
+\texttt{trace\_\allowbreak AP} gives the actual common-branch AP propagation.
+Most importantly,
+\texttt{TowerEnergyPrefix.\allowbreak prior\_\allowbreak equal\_\allowbreak no\_\allowbreak negative}
+supplies (L1) for the exact \texttt{canon} paths under
+the same initial valid state and actual physical AP,
+with all earlier effective angles equal.
+State equality and deterministic \texttt{low} at the
+same current angle give (L2); the final terminal row
+uses one label. These are pinned existing locally checked
+interfaces; no fresh Lean build or new formal lemma is
+claimed here. The abstract localization theorem applies
+to the actual *untrimmed* \texttt{towerCube} directly.
+
+\section{Rate normalization and all-six volume premise}
+Suppose the actual tower volume hypothesis is
+\[
+ \exists a>0\quad\forall d\ge0:\qquad
+ |\texttt{towerCube}(d+1,\texttt{root})|
+ \ge a\mu^d,\quad0<\mu<1.
+\]
+This is the precise input of
+\texttt{TowerEnergyRate.\allowbreak v65\_\allowbreak roth\_\allowbreak of\_\allowbreak actual\_\allowbreak tower\_\allowbreak volume},
+not an additional inferred geometric rate.
+For each fixed $d$, apply the preceding alternate transfer
+to compact cores arbitrarily close to the actual volume,
+then let the approximation loss tend to zero for that
+fixed dimension. The binary-log coefficient is at most
+$2\sqrt{2\log_2(1/(a\mu^d))/(d+1)}$ for sufficiently
+large fixed $d$ (where the volume lower bound is below one).
+Let $d\to\infty$ after the all-$N$ limsup for each fixed
+dimension. Since the fixed $\log_2(1/a)$ term divided by
+$d+1$ tends to zero, the coefficient is at most
+$2\sqrt{2\log_2(1/\mu)}$. No terminal dimension or
+finite prefactor is dropped at a finite step.
+
+The independently reviewed all-six mathematical assembly\cite{assembly}
+supplies the actual volume premise with
+$\mu=580518528116805469013/10^{21}$ (mathematical premise,
+not all six Lean proof terms joined).
+Its exact rational logarithm conversion uses
+$r_*=580518528116805469012/10^{21}<\mu$ and gives
+\[
+ 2\sqrt{2\log_2(1/\mu)}
+ <2\sqrt{2\log_2(1/r_*)}
+ < C_*=25053318842698252/10^{16}.
+\]
+The strict second inequality is replayed using the same
+exact exponential bounds below. Therefore the alternative
+analytic transfer yields the same eventual binary-normalized
+inequality $r_3(N)\ge N2^{-C_*\sqrt{\log_2N}}$ for all
+sufficiently large integers $N$, provided the stated actual
+volume premise. This is the prior all-six mathematical
+result through a different geometric transfer proof.
+The random affine geometry-to-integer framework follows Green and Wolf\cite{greenwolf}; the exact special transfer from the corrected signed-state packet is reproduced in the cited proof route. The usual $[0,N)$ versus $\{1,\ldots,N\}$ convention differs by translation and leaves the extremal size unchanged. This is
+not a new numerical rate, a new Lean proof, nor independent
+acceptance of the all-six volume theorem.
+
+\section*{Evidence}
+\raggedright
+The original source-bound verifier checked pinned source hashes and actual named interfaces. The public portable verifier checks archived aggregate receipt metadata and replays the strict numerical comparison and independent exact finite controls; it does not rerun the protected source inputs. The abstract transfer used is the corrected
+refined-state packet
+\texttt{0d30994ecbb50852\allowbreak 2561bf4ef640d5b7\allowbreak 208f0b2e2b25e83a\allowbreak e81e3687ce2527e7}.
+All-six mathematical assembly manifest:
+\texttt{600251843b55d7e5\allowbreak db5eabe74582b2db\allowbreak 5fc556b61017a02d\allowbreak 972c8ec17c9f7ff6};
+independent review:
+\texttt{ac098c5a2dfbaf4f\allowbreak 9c03c000dcf31600\allowbreak 8a44b307f7483d6e\allowbreak 3b0696bb29e1c802}.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gu} Alex Gu, row-memory geometric construction (Gu2026), pinned repository revision \texttt{313f0c257094b1c4\allowbreak 8ebd01b0a9d8598a\allowbreak e73de5a9}. Public source link in the accompanying README.
+\bibitem{row} Alexander Stephen Donahue with AI-assisted formalization, \emph{Row-memory lower bounds for three-term progression-free sets}, pinned source revision \texttt{a3687fd4597b6272\allowbreak 17557359760cfba3\allowbreak 929c1304}. Public source links and exact fingerprints in the source ledger.
+\bibitem{assembly} Alexander Stephen Donahue with AI assistance, \emph{C07 literal all-six mathematical assembly and formal incoming gate}, source-bound mathematical-computational proof companion, public central atlas revision \texttt{f6d30cace203d16f\allowbreak a78e67916f918366\allowbreak 9b0ba44b}. Not a joined unconditional Lean theorem.
+\bibitem{greenwolf} Ben Green and Julia Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, 2010, DOI \href{https://doi.org/10.1007/978-0-387-68361-4_9}{10.1007/978-0-387-68361-4\_9}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,239 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title[Partial-reservoir spectral barrier]{A universal partial-reservoir spectral barrier for constant-child prepends}
+\date{26 December 2026}
+\begin{document}\maketitle
+Let $\tau$ be the all-half vector, $T(x)=\tau-2x$,
+and $Q_A=\{c\in A:\tau-c\notin A+A\}$ the reusable
+reflected-hole set of a Borel suffix $A$.
+At each step choose an arbitrary Borel subset $B\subset Q_A$
+(pointwise contained, not necessarily maximal), and arbitrary
+root shift $a\in[0,1/4]$. The low root interval
+$(a,a+1/2)$ attaches constant child $A$; the high root
+interval $(a+1/2,a+3/4)$ attaches full $T^{-1}B$.
+Call this $Z=P_a(A,B)$. The following result is only about
+this specific constant-child operator, not root-dependent
+suffix families, arbitrary two-row repairs or unrestricted 4c.
+All actual sums use the actual Borel selections, not arbitrary
+a.e.-equivalent substitutes.
+
+\section{Two consecutive arbitrary partial uses}
+Write $q=|Q_A|$, $b=|B|$, $q_1=|Q_Z|$.
+Choose any next Borel $B'\subset Q_Z$ of mass $b'$.
+In the next shifted prepend define $q_2$ as its reusable mass.
+We use the exact shifted transition and immediate maximum theorem:
+with
+\[
+ \begin{aligned}
+ D&=Q_A\cap\{c:\tau-c\notin T^{-1}B+T^{-1}B\},\\
+ E&=Q_A\cap\{c:\tau-c\notin A+T^{-1}B\},\\
+ F&=T^{-1}B\cap\{c:\tau-c\notin A+A\}.
+ \end{aligned}
+\]
+the maximum over any root shift is
+$\max((|D|+|E|)/4,\ |E|/2+|F|/4)$.
+Since $D\cap B=\varnothing$ by the repeated high
+preimage witness, $|D|\le q-b$; also $|E|\le q$,
+$|F|\le b$. Consequently every single step satisfies
+\[
+ q_1\le q/2+b/4.\tag{1}
+\]
+
+Let $t_B$ denote the mass of those points of the next
+selected set $B'$ which have a low first root in $Z$ and
+suffix in the original actual $B$. The high-root reusable
+part of $Z$ has mass at most $b/4$: its suffix must belong
+to $T^{-1}B$, with high root width $1/4$.
+A low-root reusable point with suffix outside $B$ must
+still have suffix in $Q_A\setminus B$ by the LL sum
+witness, and such mass is at most $(q-b)/2$.
+Thus
+\[
+ t_B\ge b'+b/4-q/2.\tag{2}
+\]
+This estimate and the estimates below do not require
+$B$ or $B'$ to cover their available reservoirs.
+
+Write
+$E'=Q_Z\cap\{c:\tau-c\notin Z+T^{-1}B'\}$ and
+$F'=T^{-1}B'\cap\{c:\tau-c\notin Z+Z\}$,
+where the half vector is in the enlarged dimension.
+We prove the quantitative diagonal losses
+\[
+ |E'|\le q_1-t_B/2,\qquad
+ |F'|\le b'-t_B/2.\tag{3}
+\]
+
+\begin{proof}[Proof of the mixed loss in (3)]
+Put $t=1/2-3a\in[-1/4,1/2]$.
+A reusable low point $(a+r,c_s)$ of $Z$ with suffix
+$c_s\in B$ cannot have a reflected first sum admitting
+HH, because a repeated high lift of $c_s$ would cover
+the target. Thus its relative root belongs to
+$I=(t,1/2)$ when $t\ge0$, or $I=(0,1/2+t)$ when $t<0$:
+these are precisely the LH-only target ranges.
+Such a suffix necessarily lies in $E$, and all low
+root values $r\in I$ with this suffix are reusable,
+apart from null first cutpoints, by the exact transition.
+
+For a fixed such suffix $c_s\in B$, write
+$S=\{r\in I:(a+r,c_s)\in B'\}$, and let $\beta=|S|$.
+If $\beta=0$ there is no claimed loss from this section.
+Otherwise let $m,M$ be its essential infimum and supremum.
+For any $r\in I$ choose a high point $p$ of $Z$ with
+relative root $s\in(1/2,3/4)$ and suffix a physical
+$T^{-1}$ preimage of $c_s$ (exists because $c_s\in B$).
+Then $b_1=T(\tau-c-p)$ has suffix $c_s$ and its
+relative root traverses the half-circle
+$(2r-t,2r-t+1/2)$ modulo one.
+If this meets $S$ in positive length, choose $s$ realizing
+a point in $S$. We have $b_1\in B'$ and hence
+$\tau-c\in Z+T^{-1}B'$. This is an actual pointwise
+mixed-sum witness.
+
+If $t\ge0$, then $I=(t,1/2)$.
+For $t<r<(M+t)/2$, the half-circle covers $(2r-t,1/2)$
+in $I$, which meets $S$ positively by essential supremum.
+This set of $r$ has length $(M-t)/2\ge\beta/2$.
+If $t<0$, put $s_0=-t$, $I=(0,1/2-s_0)$.
+For $(m+1/2-s_0)/2<r<1/2-s_0$, the half-circle
+wraps and covers $(0,2r+s_0-1/2)$ in $I$,
+meeting $S$ positively by essential infimum.
+This root range has length $(1/2-s_0-m)/2\ge\beta/2$.
+The inequalities use only $S\subset I$ and its measure.
+If $I$ is empty there is no section to consider.
+Fubini over the actual measurable $B'$ sections proves
+that at least $t_B/2$ mass from $Q_Z$ is mixed-covered,
+giving the first inequality of (3). No substitution of
+a.e.-equal sets inside sumsets is used.
+\end{proof}
+
+\begin{proof}[Proof of the inverse-sheet loss in (3)]
+For a low point $b_1=(a+r,b_s)\in B'$ with $b_s\in B$,
+let $c\in T^{-1}\{b_1\}$.
+The two inverse-root lifts give relative first-sum targets
+of $\tau-c$ separated by $1/2$. At least one belongs
+to the mixed root sum range $(0,1/4)\cup(1/2,1)$
+except isolated root cutpoints (null under the root
+coordinate measure). For this root lift choose one low
+and one high actual root summing to the reflected target,
+and low suffix $b_s\in A$, high suffix
+$z=\tau-c_s-b_s$. Directly $T(z)=b_s\in B$ because
+$T(c_s)=b_s$. Hence the reflected target is in $Z+Z$
+for every corresponding inverse suffix sheet. One of
+the two inverse-root sheets is thus removed from $F'$.
+The full preimage of the relevant low $B'$ subset has mass
+$t_B$ and each root lift takes exactly half its measure
+(weight $1/2$ and full suffix preimages preserving Haar).
+Deleting measure-zero sections does not affect this count.
+We obtain the second inequality of (3).
+\end{proof}
+
+For the second root shift, the immediate maximum theorem
+with $|D'|\le q_1-b'$ yields
+\[
+ q_2\le\max((q_1-b'+|E'|)/4,\ |E'|/2+|F'|/4).
+\]
+By (3) the second candidate is at most
+$q_1/2+b'/4-3t_B/8$.
+The first is at most $q_1/2-b'/4-t_B/8$,
+no greater than that same upper bound since $0\le t_B\le b'$.
+Use (2) to obtain
+\[
+ q_2\le q_1/2+b'/4-\tfrac38(b'+b/4-q/2)
+ =q_1/2-b'/8-3b/32+3q/16.\tag{4}
+\]
+Even if the subtracted lower bound is negative, the
+inequality remains valid, since $t_B$ is nonnegative.
+From (1) for the two steps, $b\ge4q_1-2q$ and
+$b'\ge4q_2-2q_1$. Substituting these lower bounds into
+the negative coefficients in (4) gives
+\[
+ q_2\le 3q_1/8+3q/8-q_2/2,
+ \qquad\boxed{q_2\le(q_1+q)/4}.\tag{5}
+\]
+No stationarity, maximal consumption, finite state assumption
+or fixed shift was used.
+
+\section{Spectral consequence and scope}
+\begin{theorem}
+For every sequence of the stated prepends with arbitrary
+shifts and arbitrary pointwise-contained partial reservoir
+choices, let $V_n,q_n$ be actual physical volume and reusable
+mass after $n$ new rows. Put $R=(1+\sqrt{17})/8$.
+Then
+\[
+ q_n\le\tfrac32 V_0 R^n,\qquad
+ V_n\le 4 V_0 R^n.
+\]
+In particular the asymptotic volume root of the prepend
+chain is at most $R<1/\sqrt2$.
+\end{theorem}
+\begin{proof}
+$R^2=(R+1)/4$, and $q_0\le V_0$, $q_1\le3q_0/4$.
+Since $R>1/2$, the stated initial bounds hold with
+$C=3V_0/2$. Induction using (5) proves $q_n\le C R^n$.
+The exact recurrence is $V_{n+1}=V_n/2+b_n/4$ with
+$b_n\le q_n$. Summing the geometric convolution gives
+\[
+ V_n\le2^{-n}V_0+\frac{3V_0}{8}
+ \frac{R^n-2^{-n}}{R-1/2}
+ \le\left(1+\frac{3}{8(R-1/2)}\right)V_0R^n<4V_0R^n,
+\]
+because $R>5/8$ (as $\sqrt{17}>4$).
+The explicit root bound follows, including any fixed seed
+dimension. The prefactor is even uniform in the seed volume;
+for growing seed dimensions it bounds the effect of the
+additional prepend rows relative to their seed density.
+Finally $R<13/20$ since $\sqrt{17}<21/5$, and
+$(13/20)^2<1/2$. Thus this constant-child reflected-hole
+prepend architecture cannot attain a strict sub-two
+binary loss coefficient via a volume-root transfer (whose
+threshold is a volume root above $1/\sqrt2$).
+\end{proof}
+This is an upper bound for the stipulated repeated geometric
+operator, not a general 4c lower bound or an obstruction
+to all dynamic states. It is not a sharp attained rate
+and it is still above the incumbent geometric rate.
+Root-dependent low/high continuations, correlated prefixes
+beyond the constant-child form, changes of the forbidden
+mechanism, and other transfer constructions are outside scope.
+
+\section{Boundary of the constant-child hypothesis}
+Even the old zero-shift maximal depletion witness fails
+if the high child is not constant in its root category.
+Take a one-dimensional symmetric terminal seed
+$A=(-1/100,1/100)\pmod1$, for which $Q_A=A$.
+Use root shift zero and all low fibres equal to $A$,
+but attach $T^{-1}A$ only at high roots
+$1/2+v$ with $0<v<1/100$; leave all other high
+fibres empty. This still excludes a negative root
+split since $A+A+A$ does not meet $1/2$.
+For a low point with $0<u<1/4$ and suffix $c\in A$,
+the reflected first sum $x=1/2-u\in(1/4,1/2)$
+is not in the restricted HH range $(0,1/50)$
+or restricted LH range $(1/2,1)\cup(0,1/100)$.
+The only available root pairing is LL, whose terminal
+sum $A+A$ misses $1/2-c$. The open rectangle gives reusable mass at least $|A|/4>0$;
+in fact the exact reusable mass is $6/625$ up to null root seams.
+Indeed for a low point with reflected root $x\in(1/50,1/2)$,
+only LL is available, whereas for $x\in(0,1/50)$ equal high roots
+and a full repeated child preimage cover every reflected suffix,
+using $B=A$. The first root interval has length $12/25$ and
+suffix measure $1/50$, giving $6/625$. No high point is reusable:
+for high relative $v\in(0,1/100)$, take mixed roots $1/2-2v$
+and $1/2+v$ and the usual low suffix $b=T(c)$, high suffix
+$z=\tau-c-b$, so the latter has $T(z)=b$ and its root is active.
+The constant-child maximal zero-shift conclusion would have
+yielded zero. This example refutes transposing that depletion
+premise to variable fibres; it is not a spectral disproof and
+supplies no outside-architecture iterative rate.
+
+\section*{Provenance}
+Exact source-manifest pins for the shifted transition, immediate
+optimization, maximal all-shift predecessor, primary spectral proof
+and separate independent review appear in the accompanying
+\texttt{source-provenance.json}. The portable exact controls also
+check the stronger variable-root hole calculation.
+\end{document}

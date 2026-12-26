@@ -1,0 +1,13 @@
+{
+  "primary": "12daa0e2aba6ca214b6cca6e2bc1847bb7431aede296897488a7fa779e7bb958",
+  "manifest_members": 4,
+  "primary_replay": "exact",
+  "suffix_lift_controls": 140,
+  "strict_root_controls": 158,
+  "exact_rectangle_cells": 288,
+  "zero_shift_hole": "0",
+  "shift_quarter_hole": "1/48",
+  "slack_telescope_controls": 24576,
+  "product_seed_controls": 40,
+  "scope": "zero-shift depletion valid; quarter-shift counterexample to extension only; no global rate"
+}

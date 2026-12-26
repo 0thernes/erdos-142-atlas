@@ -1,0 +1,19 @@
+{
+  "source_manifest_members": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "primary_replay": "exact",
+  "actual_shifted_sheet_lift_equations": 55736,
+  "actual_negative_lifts": 27868,
+  "ignored_shift_negative_controls": 42288,
+  "shifted_interval_union_tests": 53248,
+  "saturated_interval_shape_cases": 16,
+  "positive_core_cases": 16,
+  "signed_jump_variation_controls": 1000,
+  "overlapping_signed_cancellation_cells": 479,
+  "AC_second_difference_controls": 1000,
+  "exact_hole_trade_controls": 101
+}

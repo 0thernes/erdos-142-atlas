@@ -1,0 +1,21 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\title{Piecewise affine anchor error and monotone propagation of residual reserves}
+\begin{document}\maketitle
+\section{Envelope lemma}
+Suppose $V$ is piecewise affine almost everywhere on a compact interval, with possibly different one-sided values at its finitely many seams. Let $L_i$ be its affine extension from an anchor cell. Use the actual initial values of the first three primitives to define anchor polynomial approximants. After $k$ integrations, for $k=1,2,3$, the absolute primitive discrepancy at $x=i\pm T$ is at most
+\[
+E_k(T)=\frac{1}{(k-1)!}\int_0^T |V(i\pm u)-L_i(i\pm u)|(T-u)^{k-1}\,du.
+\]
+This follows by repeated integration, zero initial discrepancies and the triangle inequality. The finite seam set is irrelevant to the integral. On each side the right hand side increases in $T$, so the maximum of the two endpoints bounds the whole closed parameter interval. For common-anchor averages this same bound holds on the joint endpoint hull, including reversed and identical endpoints; a difference quotient retains its separate existing guarded inverse and endpoint error sum.
+On each path segment $[l,r]$, split the affine signed discrepancy at its rational interior zero if any. Its absolute value is then affine with nonnegative endpoint values $a,b$. Put $L=r-l$, $B=T-l$, $C=T-r$. The positive Bernstein product formula yields exact contribution
+\[
+\frac{L}{(k-1)!(k+1)!}\sum_{j=0}^{k-1}\binom{k-1}{j}B^{k-1-j}C^j
+\left[a\,j!(k-j)!+b\,(j+1)!(k-1-j)!\right].
+\]
+Indeed substitute $u=l+Ls$, expand $[B(1-s)+Cs]^{k-1}$, and integrate each monomial using the beta integral. Ignoring a sign change would be invalid; the chord connecting absolute endpoints before splitting is a valid convex upper majorant. The resulting exact absolute or chord integral is bounded by the prior uniform error $\varepsilon T^k/k!$ whenever the signed discrepancy is bounded in absolute magnitude by $\varepsilon$. Apply the original normalization $\operatorname{unit}\,n^k$ to move from raw coordinates to physical units.
+\section{Error propagation}
+Suppose a source-specific chart enclosure has approximation $A$, nonnegative error expression $E$, and unchanged target $R$ with $A-E-R\ge m\ge0$. If the error expression is built only from nonnegative constants, nonnegative range magnitudes, primitive budgets, addition and multiplication, then replacing each primitive budget by a smaller certified nonnegative budget gives $E'\le E$. Since the actual value is bounded below by $A-E'$, the new certified reserve is $m+(E-E')$. This preserves all original chart guards, approximants, target and denominators. A new proof of their original source binding remains a separate dependency, not an implication of monotonicity.
+\section{Exact aggregate replay and scope}
+The independent replay matched all 4634 receipt bounds, 27804 endpoint inequalities, 222 chart errors (both serialized and typed trace expressions), 3996 actual subinterval identities, 85227 Bernstein guard coefficient lists, and 2000 residual rows. All 1504 premarked and 496 marked rows strictly improve at the existing source rate. The exact rational aggregate proof reserves are in the accompanying receipts. The reported premarked and marked minima are about $4.5180451588269886\cdot10^{-17}$ and $3.424709857310324\cdot10^{-16}$ respectively. These are lower bounds on reserves, not measured signal extrema, nor a new rate. No new formal Lean, all-state geometry or asymptotic conclusion is claimed. The source-bound previous identities are privately pinned and no protected chart data is included.
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title[Reusable reservoir depletion]{Exact depletion and a shift-sensitive counterexample for the reusable reflected-hole reservoir}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the fixed one-root zero-shift prepend with constant children, the reusable reflected-hole mass obeys an exact two-set identity. It implies a telescoping reservoir depletion law and volume root $1/2$ for iteration from a fixed seed. A quarter-root shift gives an explicit counterexample to extending the depletion inequality unchanged. These statements concern this operator only, not general arithmetic-progression-free constructions or the global coefficient of Erd\H{o}s Problem 142.
+\end{abstract}
+\section{Setup and exact identity}
+In $\mathbb T^d$ use normalized Haar measure and let $\tau$ denote the vector whose entries are $1/2$. Define $T(c)=\tau-2c$ modulo one and, for Borel $A\subset\mathbb T^d$,
+\[
+ Q_A=\{c\in A:\tau-c\notin A+A\},\qquad q_A=|Q_A|,\quad V_A=|A|.
+\]
+Sumsets of Borel sets are analytic and universally measurable, so measures below are taken in the completion of Haar measure. Choose a Borel $B\subset Q_A$. Let $Z=P(A,B)$ consist of two disjoint root categories, $(0,1/2)\times A$ and $(1/2,3/4)\times T^{-1}B$, with full preimage in the second. In dimension $d+1$ use the corresponding vector of halves to define $Q_Z$.
+\begin{theorem}
+Define the two suffix sets
+\[
+ D=\{c\in Q_A:2c\notin B+B\},\qquad
+ E=\{c\in D:\tau-c\notin A+T^{-1}B\}.
+\]
+Then
+\[
+ V_Z=\frac{V_A}{2}+\frac{|B|}{4},\qquad
+ q_Z=\frac{|D|+|E|}{4}\le\frac{q_A-|B|}{2}.
+\]
+If the child $A$ satisfies the usual ordinary first-differing-label negative gate, $Z$ does as well with the same continuation rules on $B\subset A$.
+\end{theorem}
+\begin{proof}
+The full preimage under $T$ preserves Haar measure, proving the volume formula. At a negative differing root split, the two endpoints must have low roots and the midpoint a high root. The suffix AP equation would read $a_1+a_2=2z=\tau-b$ with $b=T(z)\in B$, contradicting $B\subset Q_A$. When the root labels agree the child map is common and affine, preserving the physical torus AP equation; the transformed child set is $A$ or its subset $B$. This verifies the stated gate. The reservoir identity itself does not require the gate.
+
+For a high-root point $(1/2+v,c')\in Z$, put $b=T(c')\in B$. Its reflected target has first coordinate $1-v$. The mixed roots $1/2-2v$ and $1/2+v$ lie in their strict respective intervals and sum to $1-v$. Choose low suffix $b\in A$ and high suffix $z=\tau-c'-b$. Since $2c'=\tau-b$,
+\[
+ T(z)=\tau-2(\tau-c'-b)=b\pmod1.
+\]
+Their suffix sum is the reflected target, hence no high-root point belongs to $Q_Z$.
+
+For a low-root point $(u,c')$, put $x=1/2-u\in(0,1/2)$. Low-low and high-high root-sum representations of $x$ exist throughout this interval, using respectively two equal roots $x/2$ and $1/2+x/2$. Their possible suffix sums are exactly $A+A$ and $T^{-1}B+T^{-1}B$. The low-low suffix obstruction is therefore precisely $c'\in Q_A$. The high-high suffix representation exists if and only if $2c'\in B+B$: applying $T$ to the summands gives necessity because $2\tau=0$ modulo one. For sufficiency, if $b_1+b_2=2c'$, choose any $z_1$ with $T(z_1)=b_1$ and put $z_2=\tau-c'-z_1$. Direct substitution gives $T(z_2)=b_2$ and the desired reflected sum.
+
+The mixed root-sum interval before reduction is $(1/2,5/4)$, so within $(0,1/2)$ mixed roots can represent precisely $x\in(0,1/4)$. There the additional suffix obstruction is $\tau-c'\notin A+T^{-1}B$. Because the child sets are constant across each root category, root and suffix choices are independent. Thus, outside the null seam $x=1/4$, the reusable low-root suffix set is $D$ for $x\in(1/4,1/2)$ and $E$ for $x\in(0,1/4)$. Completed Haar Fubini yields the identity. Since $c'\in B$ entails $2c'\in B+B$ using repeated summands, $D\subset Q_A\setminus B$ and $E\subset D$, proving the inequality.
+\end{proof}
+\section{Telescoping law and product seeds}
+\begin{corollary}
+Fix a positive-volume seed $A_0$ in fixed dimension. For $A_i=P(A_{i-1},B_i)$, $B_i\subset Q_{A_{i-1}}$, write $b_i=|B_i|$, $q_i=q_{A_i}$, and $V_i=V_{A_i}$. Then
+\[
+ 2^n q_n+\sum_{i=1}^n2^{i-1}b_i\le q_0,
+ \qquad 2^nV_n=V_0+\tfrac12\sum_{i=1}^n2^{i-1}b_i,
+\]
+so $V_0\le 2^nV_n\le V_0+q_0/2$. The volume root tends to $1/2$ when repeated prepends go to infinity, whether or not the fixed seed dimension is included.
+\end{corollary}
+\begin{proof}
+Multiply each depletion inequality and volume recurrence by $2^i$, then telescope. Positivity of $V_0$ gives the limit by squeezing. Empty children achieve the lower recurrence equality. Choosing all reusable mass at one step exhausts it (up to arbitrary Borel approximation if necessary).
+\end{proof}
+If a set $C\subset Q_A$ is Borel of positive mass, then the product seed $A^m$ admits a Borel child consisting of points with at least one component in $C$. Such points remain reusable because the corresponding component misses $A+A$. The child has mass $V_A^m-(V_A-|C|)^m$, so the relative volume factor for this \emph{single} prepend is
+\[
+ \frac34-\frac14\left(1-\frac{|C|}{V_A}\right)^m\longrightarrow\frac34.
+\]
+This is not repeated gain from a fixed seed and does not defeat the telescope.
+\section{A counterexample to a shift-independent assertion}
+Take $d=1$, $A=B=(0,1/6)\pmod1$. Then $Q_A=A$ exactly. Translate only the two root intervals by $1/4$: the low root lies in $(1/4,3/4)$ and the high in $(3/4,1)$. The transformed child preimage is
+\[
+ C=T^{-1}B=(1/6,1/4)\cup(2/3,3/4).
+\]
+The sumsets of suffix categories are
+\[
+ \begin{aligned}
+ A+A&=(0,1/3),\\
+ A+C&=(1/6,5/12)\cup(2/3,11/12),\\
+ C+C&=(1/3,1/2)\cup(5/6,1).
+\end{aligned}
+\]
+all modulo one. For a low-root point with $u\in(1/4,1/2)$ and $c'\in(0,1/12)$, the reflected root is in $(0,1/4)$, not in the high-high root-sum interval $(1/2,1)$. Its reflected suffix is in $(5/12,1/2)$, unavailable in either low-low or mixed suffix sums. Thus the entire open rectangle of area $1/48$ remains reusable. In fact this is the whole reusable set up to null boundaries: for the remaining low points with $u<1/2$, mixed sums cover; for low points with $u>1/2$, high-high sums cover. For high points, the reflected root is in $(1/2,3/4)$; reflected suffixes from the first component of $C$ are covered by low-low sums, and those from the second by mixed sums. Hence $q_Z=1/48$ for this shifted operator.
+
+Since $B=Q_A$, the unshifted depletion right hand side would be zero. The shifted example therefore disproves any direct shift-independent extension of the same inequality. The negative first-root gate is unchanged by common translation, but the reusable reflected target itself changes. This example does not supply a repeatable shifted rate, a general variable-fibre bound, or a global 4c result.
+\section*{Evidence}
+The original zero-shift proof and independently reviewed strengthened identity and counterexample are pinned by source manifests in the accompanying provenance and exact aggregate receipts. Portable exact checks validate these formulas on finite rational controls and the explicit interval construction. No new Lean theorem or unconditional global asymptotic improvement is claimed.
+\end{document}

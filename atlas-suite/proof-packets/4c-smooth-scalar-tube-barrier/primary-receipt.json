@@ -1,0 +1,22 @@
+{
+  "fixed_center_tube_controls": 8736,
+  "model_dimension_overhead_controls": 998,
+  "one_dimensional_projection_to_sqrt_ratios": [
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/32",
+    "1/64",
+    "1/128",
+    "1/256",
+    "1/512",
+    "1/1024",
+    "1/2048"
+  ],
+  "projected_cone_controls": 9600,
+  "quadratic_identity_upper_controls": 24000,
+  "random_offset_exact_controls": 5000,
+  "same_bin_positives": 463,
+  "scope": "Analytic fixed score/regular local chart and first-moment certificates only, no global 4c claim."
+}

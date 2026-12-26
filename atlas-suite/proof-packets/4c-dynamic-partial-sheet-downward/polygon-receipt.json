@@ -1,0 +1,35 @@
+{
+  "first_gate_interval_controls": 46968,
+  "gain_over_prior": "13/165888",
+  "hole_slabs": [
+    [
+      "1/2",
+      "19/36",
+      "1/12"
+    ],
+    [
+      "19/36",
+      "41/72",
+      "7/144"
+    ],
+    [
+      "41/72",
+      "7/12",
+      "1/48"
+    ],
+    [
+      "7/12",
+      "43/72",
+      "1/144"
+    ]
+  ],
+  "repaired_volume": "14161/165888",
+  "same_label_negative_control": "caught",
+  "second_gate_interval_controls": 1632,
+  "shape_controls": 70,
+  "slabs": 35,
+  "source_regions": 11,
+  "source_volume": "7/24",
+  "sum_polygons": 115,
+  "whole_hole": "49/10368"
+}

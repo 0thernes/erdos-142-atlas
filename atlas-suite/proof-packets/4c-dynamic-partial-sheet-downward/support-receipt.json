@@ -1,0 +1,22 @@
+{
+  "V4": "14161/165888",
+  "exact_hole": "49/10368",
+  "first_negative_interval_controls": 102410,
+  "gain": "13/165888",
+  "independent_slice_slabs": 25,
+  "literal_negative_physical_second_points": [
+    "13/20",
+    "177/200",
+    "3/25"
+  ],
+  "physical_support_affine_slices": 177,
+  "reflected_C_containment_controls": 999,
+  "same_label_negative_interval_examples": 1764,
+  "same_label_negative_patterns": {
+    "(False, False, True)": 890,
+    "(True, False, False)": 874
+  },
+  "second_differing_label_controls": 11928,
+  "source_affine_bands": 8,
+  "two_point_shape_controls": 50
+}

@@ -1,0 +1,23 @@
+{
+  "fixed-primary": {
+    "tex_sha256": "11d87fd8b7c31e37f3eb6f05d3fa4dcafd762ba4dd909353047caa61bd4ae141",
+    "pdf_sha256": "bb8418d7e057a1d1c2d7ba2f174b7cc69bba88932b5b81ea35f0390f0ee84bff",
+    "isolated_tex_build_exit": 0,
+    "hbox_alerts": 0,
+    "scope": "typesetting only; PDF not a proof checker; benign Fontconfig notice"
+  },
+  "all-shift-primary": {
+    "tex_sha256": "17cae026994ea2f235062a51acebe7232932f74cc84bb430bfc9958207dce7d8",
+    "pdf_sha256": "f0537cbf426a2c05edf5d60d78c74ef6f3c390be4dc8558328e1736c65b98035",
+    "isolated_tex_build_exit": 0,
+    "hbox_alerts": 0,
+    "scope": "typesetting only; PDF not a proof checker; benign Fontconfig notice"
+  },
+  "prefactor-addendum": {
+    "tex_sha256": "91e617ca1beec2fbcc091703ca764f067fde8b5e449c6da71b9bf3cc642ab712",
+    "pdf_sha256": "7f40db0ebf1fa46a93de6b3a8af8936776798f80e23a5470a85b98d6f6fb5e57",
+    "isolated_tex_build_exit": 0,
+    "hbox_alerts": 0,
+    "scope": "typesetting only; PDF not a proof checker; benign Fontconfig notice"
+  }
+}
