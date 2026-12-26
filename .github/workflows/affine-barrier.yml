@@ -5,6 +5,7 @@ on:
     paths:
       - 'lab/ag3q_farkas_records/**'
       - 'lab/ag3q_barrier/**'
+      - 'lab/ag3q_plane_profiles/**'
       - '.github/workflows/affine-barrier.yml'
   workflow_dispatch:
 
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   kernel:
-    name: Seven Lean modules, 15 axiom reports and 63 weighted patterns
+    name: Certificate limits and local plane profiles at 734 points
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -36,4 +37,7 @@ jobs:
       - name: Install the project toolchain
         run: elan toolchain install "$(cat ../ag3q_farkas_records/lean-toolchain)"
       - name: Check the impossibility of the three certificate formats at size 734
+        run: python3 -I -B -X utf8 replay.py
+      - name: Check strictness and feasibility of the plane-profile extension
+        working-directory: lab/ag3q_plane_profiles
         run: python3 -I -B -X utf8 replay.py

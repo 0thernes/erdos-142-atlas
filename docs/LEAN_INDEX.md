@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1531 |
+| `.lean` files indexed | 1534 |
 | Lake projects | 43 |
-| Files in no Lake project | 731 |
-| `theorem` + `lemma` declarations | 25208 |
+| Files in no Lake project | 734 |
+| `theorem` + `lemma` declarations | 25221 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 213 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 731 | 9163 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 734 | 9176 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1097,6 +1097,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/ag3q_farkas_records/ParityFarkasCerts.lean` | _(none)_ | _(none)_ | 23 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/ResidueEnvelope.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/VerifyAxioms.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/ag3q_plane_profiles/PlaneProfiles.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/ag3q_plane_profiles/ProfileWitness.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/ag3q_plane_profiles/VerifyProfiles.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/angle16/Angle16Cyclic.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
 | `lab/angle16/Angle16Interval.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
 | `lab/angle16/Angle16Primal.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
@@ -1774,7 +1777,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-731 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+734 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
@@ -1941,6 +1944,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/ag3q_farkas_records/ParityFarkasCerts.lean` | 23 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/ResidueEnvelope.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/VerifyAxioms.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_plane_profiles/PlaneProfiles.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_plane_profiles/ProfileWitness.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_plane_profiles/VerifyProfiles.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/Angle16Cyclic.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/Angle16Interval.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/Angle16Primal.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
@@ -2523,6 +2529,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1531 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1534 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

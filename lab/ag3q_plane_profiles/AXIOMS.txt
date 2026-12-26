@@ -1,0 +1,11 @@
+'AG3Q.Profiles.incidence' depends on axioms: [propext, Quot.sound]
+'AG3Q.Profiles.exterior_cut' depends on axioms: [propext, Quot.sound]
+'AG3Q.Profiles.first_profile' does not depend on any axioms
+'AG3Q.Profiles.frequency_dilate' depends on axioms: [propext]
+'AG3Q.Profiles.scaled_not_extendible' depends on axioms: [propext, Quot.sound]
+'AG3Q.Profiles.original_not_extendible' depends on axioms: [propext, Quot.sound]
+'AG3Q.Profiles.upper_balanced' does not depend on any axioms
+'AG3Q.Profiles.all_incidents' does not depend on any axioms
+'AG3Q.Profiles.sizes' does not depend on any axioms
+'AG3Q.Profiles.no_plane_count' depends on axioms: [propext, Quot.sound]
+'AG3Q.Profiles.strict_and_feasible' depends on axioms: [propext, Quot.sound]

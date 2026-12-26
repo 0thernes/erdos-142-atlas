@@ -962,6 +962,9 @@ lab/ag3q_farkas_records/Order19.lean	-	-	no	4	0	0	no	no
 lab/ag3q_farkas_records/ParityFarkasCerts.lean	-	-	no	23	0	0	no	no
 lab/ag3q_farkas_records/ResidueEnvelope.lean	-	-	no	5	0	0	no	no
 lab/ag3q_farkas_records/VerifyAxioms.lean	-	-	no	0	0	0	no	no
+lab/ag3q_plane_profiles/PlaneProfiles.lean	-	-	no	8	0	0	no	no
+lab/ag3q_plane_profiles/ProfileWitness.lean	-	-	no	5	0	0	no	no
+lab/ag3q_plane_profiles/VerifyProfiles.lean	-	-	no	0	0	0	no	no
 lab/angle16/Angle16Cyclic.lean	-	-	no	5	0	0	no	no
 lab/angle16/Angle16Interval.lean	-	-	no	2	0	0	no	no
 lab/angle16/Angle16Primal.lean	-	-	no	4	0	0	no	no

@@ -1,0 +1,698 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Local incidence profiles at 734 points in AG(3,19)},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\ff}[1]{#1(#1-1)}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\title[Local incidence profiles at 734 points]{Local incidence profiles at 734 points\\ in $\AG(3,19)$}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\date{26 December 2026}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Unrefereed research note. AI assisted the search, formalization and writing.}
+\subjclass[2020]{Primary 51E21, 05B25. Secondary 90C05, 68V20}
+\keywords{Affine blocking set, line-free set, linear programming, formal verification}
+\begin{document}
+\begin{abstract}
+We strengthen a relaxation for affine blocking sets by retaining the
+line-size distributions of three kinds of local partitions.
+A congruence at an exterior point rules out the previous 63-pattern
+solution at every positive scale. A different rational solution
+with 61 upper patterns and 194 local rows satisfies all 1,824 new
+incidence equations. We prove strictness and feasibility in Lean~4,
+print the complete new witness, and describe the remaining geometric
+compatibility problem.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A blocking set in $\AG(3,19)=\mathbb F_{19}^3$ meets every affine line.
+Its complement contains no complete line. The order-19 proof
+in~\cite{base} gives the upper bound 6125 on such complements.
+To reach 6124 one could exclude a blocking set of size
+$19^3-6125=734$. See~\cite{linefree} for the wider line-free problem.
+
+The obstruction in~\cite{old} assigns fractional weights to 63 patterns
+of plane sizes. Its equations count lines in planes but do not retain
+which line sizes can occur together through one point. The omission is
+detectable in a plane with 66 blocker points. Every line in that part of
+the old solution has occupancy $2$, $5$ or $11$. The 20 lines through
+an exterior point would have total occupancy congruent to $40$ modulo
+3, which is inconsistent with a total of 66. This suggests adding
+explicit distributions of line sizes to the relaxation.
+
+\begin{theorem}\label{thm}
+The plane-profile system of Section~\ref{sec:local} strictly strengthens
+the upper system of Section~\ref{sec:upper} after projection onto the
+upper pattern weights. The 63-pattern solution in~\cite{old} admits
+no rational extension. The strengthened system nevertheless has a
+nonnegative rational solution with 14 class patterns, 47 pencil
+patterns and 194 local rows.
+\end{theorem}
+
+The new solution assigns a nonintegral count to planes of size 37.
+Thus the existence of an actual blocking set of size 734 is left
+undecided. Neither conclusion gives an asymptotic formula for
+progression-free sets in integer intervals.
+
+\section{Preliminaries and the upper system}\label{sec:upper}
+Write $b=734$, $Q=381$ and $(a)_2=a(a-1)$. Each plane meets a
+blocker in at least 37 points by the planar blocking bound~\cite{planar}.
+A class of 19 parallel planes covers space once, so each plane size
+$s$ belongs to $\{37,\ldots,68\}$. We call $x=s-37$ its excess.
+\newpage
+An upper pattern is a group $i$ and a multiset of excesses.
+A class has group zero, length 19 and total excess 31. A pencil
+through an $i$-point line, $1\le i\le19$, has length 20 and total
+excess $19i-6$. Indeed each point on the line is counted 20 times,
+and every other point is counted once.
+
+Assign nonnegative rational weights to these patterns. Let $N_i$ be
+the total weight in group $i$, let $M_s$ count occurrences of size
+$s$ in the classes and let $T_{si}$ count them in group $i>0$.
+All occurrences include multiplicity and weight. In the following
+normalized equations the sums over $i$ run from 1 through 19.
+\begin{equation}\label{glob}
+ \left(N_0,\sum_s(s)_2M_s,\sum_i N_i,\sum_i iN_i,\sum_i(i)_2N_i\right)
+ =\left(Q,20(b)_2,361Q,bQ,(b)_2\right).
+\end{equation}
+There are $Q$ directions and 361 parallel lines in each. An ordered
+pair of distinct points determines a line and lies in 20 planes.
+These facts give the global equations. The local conditions of
+the upper system are
+\begin{align}
+ \sum_i(1,i,(i)_2)T_{si}&=(380,20s,(s)_2)M_s,\label{mom}\\
+ \sum_{i\equiv s\bmod 2} T_{si}&\ge20M_s,\label{par1}\\
+ \sum_{i\ {\rm even}} w_{si}T_{si}&\ge r_s M_s,\label{par2}
+\end{align}
+where $(w_{si},r_s)$ is $(i,s)$ for even $s$ and $(19-i,361-s)$
+for odd $s$. These are the balance and parity conditions checked
+by \texttt{Barrier.check} after clearing denominators.
+
+\section{The plane-profile extension}\label{sec:local}
+A plane of size $s$ has 20 directions, $361-s$ points outside the
+blocker and $s$ points in it. We call these points exterior and
+interior, respectively. A local row is a multiset of line occupancies in
+$\{1,\ldots,19\}$ of one of the following types.
+\begin{center}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+$k$ & Lines grouped together & Length & Sum & $d_{sk}$ & $f_{ik}$\\
+\midrule
+0 & One parallel class & 19 & $s$ & 20 & 1\\
+1 & Through an exterior point & 20 & $s$ & $361-s$ & $19-i$\\
+2 & Through an interior point & 20 & $s+19$ & $s$ & $i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $u_U$ for a nonnegative rational weight on a local row $U$ and
+$m_i(U)$ for the multiplicity of $i$ in that row. For each fixed
+$(s,k)$ impose
+\begin{equation}\label{eq:inc}
+  \sum_U u_U=d_{sk}M_s,\qquad
+  \sum_U m_i(U)u_U=f_{ik}T_{si}\quad(1\le i\le19).
+\end{equation}
+Both sums range only over rows of that size and type. This adds
+$32\cdot3=96$ mass equations and $96\cdot19=1824$ incidence equations.
+\newpage
+\begin{lemma}\label{lem:local}
+Every geometric blocker of the target size gives a solution.
+Moreover the local equations~\eqref{eq:inc} alone imply
+\eqref{mom}--\eqref{par2} for nonnegative profile weights on legal rows.
+\end{lemma}
+\begin{proof}
+For a blocker take the actual multiplicities. Each line in a plane
+belongs to one parallel class, passes through $19-i$ exterior points
+and through $i$ interior points. An interior point lies on all 20 of
+its lines, accounting for the extra 19. This proves the table and
+\eqref{eq:inc}. Double counting gives~\eqref{glob} as above.
+
+Sum the incidence equations for $k=0$, first with coefficient 1,
+then with coefficient $i$. The results are $19\cdot20 M_s$ and
+$20s M_s$. For $k=2$ use coefficients $i-1$. The row sum after
+subtracting one from each entry is $s-1$, giving $(s)_2 M_s$.
+This proves~\eqref{mom}.
+
+A row of length 19 and sum $s$ must contain an entry of the same
+parity as $s$. This gives~\eqref{par1}. If $s$ is even, each interior
+row has odd sum $s+19$ and even length, so it has an even entry.
+If $s$ is odd, the same argument applies to each exterior row.
+Adding the relevant incidence counts yields~\eqref{par2}.
+\end{proof}
+
+\section{Formal proof of strictness and feasibility}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+The old solution has $M_{66}>0$ and
+$\{i:T_{66,i}>0\}=\{2,5,11\}$, directly from its printed
+weights~\cite{old}. The exterior rows at this size would have total
+mass $295 M_{66}>0$. Every entry of every positive row must belong
+to the indicated support by~\eqref{eq:inc} and nonnegativity. Thus a
+row of length 20 and total 66 would satisfy
+\[
+       0\equiv66\equiv20\cdot2\equiv1\pmod3.
+\]
+This argument is unchanged by multiplication of all weights by any
+positive integer. In particular it applies after clearing denominators
+of any proposed rational extension. An extended solution projects to
+an upper solution by definition, so the projection is a proper subset.
+
+For feasibility use the appendix, with all integer weights divided by
+\[
+ D=\text{\small\ttfamily 22093803175893636999886613393708995213286108469144524890320}.
+\]
+For each upper row with weight $z$ add $z$ to its group total.
+For each excess $x$ of multiplicity $a$ add $az$ to the class or
+pencil count at $37+x$. The five resulting global totals equal
+\[
+ D(381,10760440,137541,279654,538022).
+\]
+For each local row add its weight to the $(s,k)$ mass, then its weight
+times each multiplicity to the $(s,k,i)$ counts. Subtraction of the
+right sides of~\eqref{eq:inc} gives zero in all 1,920 positions.
+The exact evaluations are the Lean lemmas \texttt{upper\_balanced}
+and \texttt{all\_incidents}. This proves feasibility.
+\end{proof}
+\newpage
+\section{Reproduction and interpretation}
+The local support consists of 62 parallel classes, 66 exterior pencils
+and 66 interior pencils. The following table gives the numbers of
+positive rows at each active plane size, in that order. Omitted sizes
+have zero mass.
+\begin{center}
+\begin{tabular}{@{}cr@{\qquad\qquad}cr@{\qquad\qquad}cr@{}}
+\toprule
+$s$ & $(0,1,2)$ & $s$ & $(0,1,2)$ & $s$ & $(0,1,2)$\\
+\midrule
+37 & $(8,8,8)$ & 43 & $(2,2,2)$ & 49 & $(3,3,3)$\\
+38 & $(7,7,7)$ & 44 & $(3,3,3)$ & 50 & $(2,3,3)$\\
+39 & $(5,5,5)$ & 45 & $(2,2,2)$ & 64 & $(3,4,3)$\\
+40 & $(4,4,4)$ & 46 & $(2,2,2)$ & 66 & $(3,3,4)$\\
+41 & $(2,2,2)$ & 47 & $(2,3,3)$ & 67 & $(3,4,4)$\\
+42 & $(5,5,5)$ & 48 & $(3,3,3)$ & 68 & $(3,3,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, one new exterior row at size 66 has eleven 2s, one 4
+and eight 5s. It has length 20 and total 66. The 4 breaks the old
+congruence. The new solution satisfies $6272<M_{37}<6273$, which
+rules out its realization by an actual point set. The rows record
+aggregates over all planes of a given size. Requiring consistency
+inside one plane, or across planes sharing a line, could be stronger.
+
+\medskip
+\noindent\textbf{Search and exact recovery.}
+We added inequalities from residues modulo 3 to a restricted linear
+program on upper patterns. We recovered the 61 positive weights
+over the rationals from the tight rows. For each active size and type
+we enumerated admissible local multisets on the available line sizes
+and solved the incidence equations on a candidate support. A common
+scale clears all denominators. The proof uses only integer equalities
+and inequalities, independently of the search procedure.
+
+\medskip
+{\raggedright
+\noindent\textbf{Lean 4 verification architecture.}
+The file \texttt{PlaneProfiles.lean} defines the extra equations
+and proves \texttt{scaled\_not\_extendible}. The companion
+\texttt{ProfileWitness.lean} contains both lists and proves
+\texttt{strict\_and\_feasible} and \texttt{no\_plane\_count}.
+The geometric interpretation in Lemma~\ref{lem:local} is a written
+counting argument. The formal theorems concern the specified systems.
+The replay checks eight modules and eleven named axiom reports.\par}
+
+\medskip
+\noindent\textbf{Reproduction.}
+In \texttt{lab/ag3q\_plane\_profiles}, with Lean 4.35.0 available, run
+\begin{center}
+\texttt{python3 -I -B -X utf8 replay.py}
+\end{center}
+Adding \texttt{--arithmetic-only} checks digests and counts without Lean.
+
+\begin{thebibliography}{9}
+\bibitem{planar}
+A.~E.~Brouwer and A.~Schrijver, \emph{The blocking number of an affine space},
+J. Combin. Theory Ser. A \textbf{24} (1978), 251--253.
+\bibitem{base}
+A.~S.~Donahue, \emph{Cubic flag weights and finite certificates for
+line-free sets in $\AG(3,q)$}, Erd\H{o}s 142 Atlas, version 0.28.0
+(2026), \href{https://github.com/0thernes/erdos-142-atlas/tree/21f22b1c764a89bd4ce1d6d0611f06d8a8612543/lab/ag3q_farkas_records}{paper and Lean sources at commit \texttt{21f22b1c}}.
+\bibitem{old}
+A.~S.~Donahue, \emph{A certificate barrier at 734 points in $\AG(3,19)$},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/b73c282d1c22dd955e2048ac2823c547130e0258/lab/ag3q_barrier}{Atlas note and sources at commit \texttt{b73c282d}} (2026).
+\bibitem{linefree}
+C.~Elsholtz, J.~F\"uhrer, E.~F\"uredi, B.~Kov\'acs, P.~P.~Pach,
+D.~G.~Simon and N.~Velich, \emph{Maximal line-free sets in $\mathbb F_p^n$},
+Period. Math. Hungar. \textbf{90} (2025), 7--21,
+\href{https://arxiv.org/abs/2310.03382v2}{arXiv:2310.03382v2}.
+\end{thebibliography}
+\newpage
+\appendix
+
+\section*{Appendix. Upper patterns, part 1 of 8}
+Group 0 is a class. A positive group $i$ is the occupancy of the pencil
+line. The multiset gives excesses $x=s-37$. A superscript indicates
+multiplicity, with omitted superscript equal to one. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+Row & $i$ & Excesses & Integer weight $z$\\
+\midrule
+1 & 0 & $0^{3},\,1,\,2^{15}$ & \texttt{163912813200605640539112981572641356411513676962596155480944}\\
+2 & 0 & $0^{8},\,1,\,3^{10}$ & \texttt{92651070429368632027862621445555374236604517396427257197616}\\
+3 & 0 & $0^{12},\,1,\,5^{6}$ & \texttt{7116376998340697438904926557815641085634978605848374574400}\\
+4 & 0 & $0^{13},\,1,\,6^{5}$ & \texttt{85417342208785656378945652731305989936909434494060435494920}\\
+5 & 0 & $0^{15},\,7,\,8^{3}$ & \texttt{111737471558620005785860033114606441148423039439147836986380}\\
+6 & 0 & $0^{15},\,1,\,10^{3}$ & \texttt{54731866521368888983392631710231318229300009689180880430400}\\
+7 & 0 & $0^{16},\,9,\,11^{2}$ & \texttt{641000482234095465855713152122601518218197899031317084598800}\\
+8 & 0 & $0^{16},\,7,\,12^{2}$ & \texttt{367417260319892153877181323346636061921493473781971939839020}\\
+9 & 0 & $0^{16},\,5,\,13^{2}$ & \texttt{1668253679546642269594569389106867416199771871823515463440800}\\
+10 & 0 & $0^{17},\,4,\,27$ & \texttt{1041976378910003559878409266267055973837192854841608491775000}\\
+11 & 0 & $0^{17},\,2,\,29$ & \texttt{613657001878856583638494125254384257630340492586229361830080}\\
+12 & 0 & $0^{17},\,1,\,30$ & \texttt{1088274275628104263004465370826822375655032750200453932428800}\\
+13 & 0 & $0^{18},\,31$ & \texttt{2454703196858858770032808453072927946867528735176212492759600}\\
+14 & 0 & $1^{17},\,2,\,12$ & \texttt{26889793721933109921079775873675504884063592715494276375160}\\
+\addlinespace[2pt]
+15 & 1 & $0^{13},\,1,\,2^{6}$ & \texttt{66547729160857943381641247642895496241392656150848029395314000}\\
+16 & 1 & $0^{16},\,1,\,4^{3}$ & \texttt{34567734984719921641362347886985775627189288126249828087074000}\\
+17 & 1 & $0^{17},\,3,\,5^{2}$ & \texttt{99656449401899400276353222682870100801457903337432715429971000}\\
+18 & 1 & $0^{18},\,6,\,7$ & \texttt{85844428919829584660840380994962519886593981666530737672394600}\\
+19 & 1 & $0^{18},\,5,\,8$ & \texttt{63690358788413403297940218875325671454601132480314267082236600}\\
+20 & 1 & $0^{18},\,4,\,9$ & \texttt{118585089213307661183306933142681280870366611320793660650778000}\\
+21 & 1 & $0^{18},\,3,\,10$ & \texttt{29596256821430226717769565597307585332493980239424561092738800}\\
+22 & 1 & $0^{18},\,2,\,11$ & \texttt{224473660246716435738437023026942632040444707770257283595832600}\\
+23 & 1 & $0^{18},\,1,\,12$ & \texttt{128966037529047525242672237682845132217572703258609262660405200}\\
+24 & 1 & $0^{19},\,13$ & \texttt{554694348449258554640194321878033415886424147381318891594066000}\\
+\addlinespace[2pt]
+25 & 2 & $0^{18},\,5,\,27$ & \texttt{214863865142274014075407017978397078253019864211178403871939200}\\
+26 & 2 & $0^{18},\,3,\,29$ & \texttt{123405987860106229993400715755943727837647550831791018118382400}\\
+27 & 2 & $0^{18},\,2,\,30$ & \texttt{214524303179216758004000482341284138236801052998737456410976000}\\
+28 & 2 & $0^{18},\,1,\,31$ & \texttt{455149468651702172228976399776692740162289143845577255321741600}\\
+\addlinespace[2pt]
+29 & 3 & $0^{3},\,3^{17}$ & \texttt{4256607449269951519859637754443477744907702618242886767881025}\\
+30 & 3 & $0^{7},\,3,\,4^{12}$ & \texttt{5209881894550017799392046331335279869185964274208042458875000}\\
+31 & 3 & $0^{11},\,3,\,6^{8}$ & \texttt{2321867273674631609412261582414849183506925967440671294332875}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Upper patterns, part 2 of 8}
+Group 0 is a class. A positive group $i$ is the occupancy of the pencil
+line. The multiset gives excesses $x=s-37$. A superscript indicates
+multiplicity, with omitted superscript equal to one. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+Row & $i$ & Excesses & Integer weight $z$\\
+\midrule
+32 & 3 & $0^{12},\,2,\,7^{7}$ & \texttt{6965380391163633453426207269532376860646656274037980517760600}\\
+33 & 3 & $0^{13},\,3,\,8^{6}$ & \texttt{2793436788965500144646500827865161028710575985978695924659500}\\
+34 & 3 & $0^{14},\,6,\,9^{5}$ & \texttt{5769004340106859192701418369103413663963781091281853761389200}\\
+35 & 3 & $0^{14},\,1,\,10^{5}$ & \texttt{1297145236556442668906405371532482242034410229633586866200480}\\
+36 & 3 & $0^{15},\,7,\,11^{4}$ & \texttt{11993771965273279817852420214281277850032595417650568627998300}\\
+37 & 3 & $0^{16},\,12,\,13^{3}$ & \texttt{30584650791688441609233772133625902630329150983431116829748000}\\
+\addlinespace[2pt]
+38 & 4 & $0^{2},\,2,\,4^{17}$ & \texttt{4188314836221699752017071436426312831082755930939033686418800}\\
+39 & 4 & $0^{8},\,4,\,6^{11}$ & \texttt{4736779886123568217377895287826968532864977731034260513809200}\\
+40 & 4 & $0^{12},\,7,\,9^{7}$ & \texttt{13735724619302045696908138974055746818961383550671080384260000}\\
+41 & 4 & $0^{13},\,4,\,11^{6}$ & \texttt{35206014981841249052028878694745017214695409292773739273071200}\\
+42 & 4 & $0^{14},\,10,\,12^{5}$ & \texttt{23888852393621234939553497980958080668021466357737803473123200}\\
+43 & 4 & $0^{14},\,5,\,13^{5}$ & \texttt{120114264927358243410808996015694453966383574771293113367737600}\\
+44 & 4 & $0^{17},\,12,\,29^{2}$ & \texttt{4308655545106865374483043858169080957830050267094801902211200}\\
+45 & 4 & $0^{17},\,10,\,30^{2}$ & \texttt{2382443536635831772474965239952952082042538293069019133468800}\\
+46 & 4 & $0^{17},\,8,\,31^{2}$ & \texttt{46929738054620402430061213908134705282337676564442091534279600}\\
+47 & 4 & $2^{18},\,7,\,27$ & \texttt{17871978851064381059034475735012544063255531846243268850924800}\\
+\addlinespace[2pt]
+48 & 5 & $0^{12},\,5,\,12^{7}$ & \texttt{878804803357658827501653856572797110062852715480328648890800}\\
+49 & 5 & $0^{13},\,11,\,13^{6}$ & \texttt{3475528499055504728322019560639307117082858066298990548835000}\\
+50 & 5 & $0^{17},\,29,\,30^{2}$ & \texttt{88218634241733496101789190914229566682035473650516802583657600}\\
+51 & 5 & $0^{17},\,27,\,31^{2}$ & \texttt{158447096082570781329350426665633599605578894278634353693273600}\\
+52 & 5 & $1^{2},\,2,\,5^{17}$ & \texttt{2848189111152330879230895162890089539538700024548301792827800}\\
+53 & 5 & $2^{13},\,3,\,10^{6}$ & \texttt{6841483315171111122924078963778914778662501211147610053800}\\
+\addlinespace[2pt]
+54 & 6 & $0^{16},\,27^{4}$ & \texttt{900267591378243075734945606054736361395334626583149736893600}\\
+55 & 6 & $1^{16},\,5,\,29^{3}$ & \texttt{2654828164156755432762279548972868064925586528209928444796800}\\
+\addlinespace[2pt]
+56 & 7 & $0^{15},\,7,\,30^{4}$ & \texttt{3875231020219895263336848650233424523198188624663996033750100}\\
+57 & 7 & $0^{15},\,3,\,31^{4}$ & \texttt{16721019470070448216166882810870817467884658458807650367950000}\\
+58 & 7 & $2^{16},\,5,\,30^{3}$ & \texttt{227502264992352062587771002594687207094344715607567383520400}\\
+\addlinespace[2pt]
+59 & 8 & $0^{14},\,1,\,29^{5}$ & \texttt{996648605888355728036986912647191453881900516327989530915520}\\
+\addlinespace[2pt]
+60 & 9 & $1^{15},\,30^{5}$ & \texttt{326867025373513789611467731165113453975915908956941638430720}\\
+\addlinespace[2pt]
+61 & 16 & $0^{8},\,1,\,27^{11}$ & \texttt{106092140398109453369438034383554790063423272492963773708000}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Local rows, part 3 of 8}
+Here $s$ is the plane size. Type $k$ is 0 for a parallel class, 1 for an
+exterior point and 2 for an interior point. The multiset gives line
+occupancies. A superscript indicates multiplicity. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+Row & $s$ & $k$ & Occupancies & Integer weight $z$\\
+\midrule
+1 & 37 & 0 & $1^{4},\,2^{14},\,5$ & \texttt{266330028695005920477048255991951979947031126381493461064076530}\\
+2 & 37 & 0 & $1^{10},\,2^{5},\,4^{3},\,5$ & \texttt{1108097946116842428253188775725018372198222289625538017479885770}\\
+3 & 37 & 0 & $1^{8},\,2^{8},\,3,\,5^{2}$ & \texttt{962865864789996519258413302707012501558328432014683722469328420}\\
+4 & 37 & 0 & $1^{12},\,2^{3},\,4,\,5^{3}$ & \texttt{257677512956298947025406646083391697525915117147052627875766290}\\
+5 & 37 & 0 & $1^{10},\,2^{6},\,4,\,5,\,6$ & \texttt{14404281462051889211759129696875781782325354025330395790297600}\\
+6 & 37 & 0 & $1^{14},\,2^{2},\,5,\,7^{2}$ & \texttt{147495338435959086000019077569751474755948049511741421296342110}\\
+7 & 37 & 0 & $1^{15},\,2,\,5,\,7,\,8$ & \texttt{13953080482436980192517816777060680354346607228591853432817280}\\
+8 & 37 & 0 & $1^{15},\,2^{3},\,16$ & \texttt{848737123184875626955504275068438320507386179943710189664000}\\
+9 & 37 & 1 & $1^{5},\,2^{14},\,4$ & \texttt{14344825488085682748028027081983181446440598572466131063881875840}\\
+10 & 37 & 1 & $1^{10},\,2^{6},\,3^{2},\,4,\,5$ & \texttt{7609299088816634874190872078626407430881512654952822207117692960}\\
+11 & 37 & 1 & $1^{12},\,2^{4},\,4^{3},\,5$ & \texttt{10499095495003522022914607242855176643418547970652562316596800080}\\
+12 & 37 & 1 & $1^{15},\,2,\,5^{4}$ & \texttt{8584523942166318785491257279146919130375608155102124937258114640}\\
+13 & 37 & 1 & $1^{14},\,2^{3},\,5^{2},\,7$ & \texttt{3520069429245587266557802976939378395224682872695601207032149200}\\
+14 & 37 & 1 & $1^{15},\,2,\,3,\,4,\,6,\,7$ & \texttt{187255659006674559752868686059385163170229602329295145273868800}\\
+15 & 37 & 1 & $1^{13},\,2^{4},\,4^{2},\,8$ & \texttt{153483885306806782117695984547667483897812679514510387760990080}\\
+16 & 37 & 1 & $1^{17},\,2^{2},\,16$ & \texttt{2546211369554626880866512825205314961522158539831130568992000}\\
+17 & 37 & 2 & $1^{6},\,2^{4},\,3,\,4^{6},\,5^{3}$ & \texttt{1881411866964426213410182351724906986509432015416283007863567450}\\
+18 & 37 & 2 & $1,\,2^{13},\,4,\,5^{5}$ & \texttt{1776725452473529713326463967608017528785332516626095542122475600}\\
+19 & 37 & 2 & $1^{5},\,2^{8},\,3,\,5^{4},\,6^{2}$ & \texttt{43212844386155667635277389090627345346976062075991187370892800}\\
+20 & 37 & 2 & $1^{7},\,2^{5},\,3,\,4,\,5^{5},\,7$ & \texttt{705670236272288094483246728844773273092040099364714370326425820}\\
+21 & 37 & 2 & $1^{11},\,2,\,4,\,5^{5},\,7^{2}$ & \texttt{462271614770767524082116865599287180458537257241447428226168440}\\
+22 & 37 & 2 & $1^{8},\,2^{6},\,3,\,5,\,7^{4}$ & \texttt{133098208916665730675102835843149443763646082479228411349936950}\\
+23 & 37 & 2 & $1^{8},\,2^{4},\,3,\,4,\,5^{5},\,8$ & \texttt{111624643859495841540142534216485442834772857828734827462538240}\\
+24 & 37 & 2 & $1^{8},\,2^{6},\,3,\,4^{3},\,5,\,16$ & \texttt{13579793970958010031288068401095013128118178879099363034624000}\\
+\addlinespace[2pt]
+25 & 38 & 0 & $1,\,2^{17},\,3$ & \texttt{1297145236556442668906405371532482242034410229633586866200480}\\
+26 & 38 & 0 & $1^{4},\,2^{14},\,6$ & \texttt{28837085361755187736065319680973037191730880968436484889333160}\\
+27 & 38 & 0 & $1^{11},\,2^{5},\,5,\,6^{2}$ & \texttt{3841276645876286238107628439571336738214075765322234573993560}\\
+28 & 38 & 0 & $1^{14},\,2^{2},\,5,\,6,\,9$ & \texttt{1855101576428375520354161886208842340863324283774369011662040}\\
+29 & 38 & 0 & $1^{15},\,2,\,6^{2},\,9$ & \texttt{2051255198285975595780867168620668014893513834251766033883240}\\
+30 & 38 & 0 & $1^{13},\,2^{4},\,8,\,9$ & \texttt{996648605888355728036986912647191453881900516327989530915520}\\
+31 & 38 & 0 & $1^{14},\,2^{4},\,16$ & \texttt{106092140398109453369438034383554790063423272492963773708000}\\
+32 & 38 & 1 & $1^{5},\,2^{14},\,5$ & \texttt{79749295112265264618465064560922507107083600687352450199178400}\\
+33 & 38 & 1 & $1^{6},\,2^{13},\,6$ & \texttt{468786283168636379859823160704605359823743965052248362092901600}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Local rows, part 4 of 8}
+Here $s$ is the plane size. Type $k$ is 0 for a parallel class, 1 for an
+exterior point and 2 for an interior point. The multiset gives line
+occupancies. A superscript indicates multiplicity. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+Row & $s$ & $k$ & Occupancies & Integer weight $z$\\
+\midrule
+34 & 38 & 1 & $1^{11},\,2^{6},\,3,\,6^{2}$ & \texttt{20754323784903082702502485944519715872550563674137389859207680}\\
+35 & 38 & 1 & $1^{8},\,2^{11},\,8$ & \texttt{10963134664771913008406856039119105992700905679607884840070720}\\
+36 & 38 & 1 & $1^{9},\,2^{10},\,9$ & \texttt{28075390102945776066857152878411135128548933609970258411399280}\\
+37 & 38 & 1 & $1^{17},\,6^{2},\,9$ & \texttt{20954663703081292374863006796355882967838452733570987353208720}\\
+38 & 38 & 1 & $1^{16},\,2^{3},\,16$ & \texttt{318276421194328360108314103150664370190269817478891321124000}\\
+39 & 38 & 2 & $1^{2},\,2^{13},\,5,\,6^{4}$ & \texttt{28481891111523308792308951628900895395387000245483017928278000}\\
+40 & 38 & 2 & $1^{7},\,2^{7},\,6^{6}$ & \texttt{3919477422884311177010168560891117022922022426141740211045200}\\
+41 & 38 & 2 & $1,\,2^{15},\,6^{3},\,8$ & \texttt{7973188847106845824295895301177531631055204130623916247324160}\\
+42 & 38 & 2 & $1^{2},\,2^{14},\,6^{3},\,9$ & \texttt{24064504716488385513636082912804572612735094329795205839278880}\\
+43 & 38 & 2 & $1^{7},\,2^{7},\,3,\,6^{4},\,9$ & \texttt{3891435709669328006719216114597446726103230688900760598601440}\\
+44 & 38 & 2 & $1^{15},\,6,\,9^{4}$ & \texttt{4042776999816662019298211169972074236977580672622788687566720}\\
+45 & 38 & 2 & $1,\,2^{17},\,6,\,16$ & \texttt{1697474246369751253911008550136876641014772359887420379328000}\\
+\addlinespace[2pt]
+46 & 39 & 0 & $1,\,2^{17},\,4$ & \texttt{4375356684294453829884921097591109458559424723550141083112320}\\
+47 & 39 & 0 & $1^{8},\,2^{6},\,3,\,4^{4}$ & \texttt{6965380391163633453426207269532376860646656274037980517760600}\\
+48 & 39 & 0 & $1^{11},\,2^{2},\,4^{6}$ & \texttt{45886896282551026925083167917053402766120033532071438015824680}\\
+49 & 39 & 0 & $1^{12},\,2,\,4^{5},\,5$ & \texttt{2937128394249555323828908189419215431661312540293220723527200}\\
+50 & 39 & 0 & $1^{13},\,2^{2},\,4^{2},\,7^{2}$ & \texttt{1820018119938816500702168020757497656754757724860539068163200}\\
+51 & 39 & 1 & $1^{3},\,2^{16},\,4$ & \texttt{160149294199156180915752094315434883917921231493160785049017360}\\
+52 & 39 & 1 & $1^{12},\,2,\,3^{3},\,4^{4}$ & \texttt{23442096246374786907071533886883004575696041606834199384929600}\\
+53 & 39 & 1 & $1^{13},\,2,\,4^{6}$ & \texttt{772390222191008842279254381689469114554088256588211752076207040}\\
+54 & 39 & 1 & $1^{10},\,2^{7},\,3,\,5,\,7$ & \texttt{41119797519493774533604714651869016043258375564105090129380800}\\
+55 & 39 & 1 & $1^{16},\,2,\,7^{3}$ & \texttt{853545786345940494415772615436975906285269944182615835512000}\\
+56 & 39 & 2 & $1^{6},\,2^{2},\,4^{12}$ & \texttt{81435213250008019462110300083178493861719079995804706659842160}\\
+57 & 39 & 2 & $1^{3},\,2^{7},\,4^{9},\,5$ & \texttt{13954853821633647292263823990206063182511572206033719232229640}\\
+58 & 39 & 2 & $1,\,2^{11},\,4^{7},\,7$ & \texttt{3853324356038401322671013525117822636831648830501221015596640}\\
+59 & 39 & 2 & $1^{4},\,2^{6},\,3,\,4^{8},\,7$ & \texttt{20896141173490900360278621808597130581939968822113941553281800}\\
+60 & 39 & 2 & $1^{8},\,2,\,4^{9},\,5,\,7$ & \texttt{730788149614129326880716956890013975794990495432384385406360}\\
+\addlinespace[2pt]
+61 & 40 & 0 & $1^{8},\,2,\,3^{10}$ & \texttt{1806914121364887819031333451918997741176690853407418534888600}\\
+62 & 40 & 0 & $1^{11},\,2,\,3^{4},\,5^{3}$ & \texttt{2280494438390370374308026321259638259554167070382536684600}\\
+63 & 40 & 0 & $1^{3},\,2^{15},\,7$ & \texttt{7491126698159464541987727961916618070737617668036111905632800}\\
+64 & 40 & 0 & $1^{10},\,2,\,3^{7},\,7$ & \texttt{9229892771910983674179154848954199397147040790771538462317200}\\
+65 & 40 & 1 & $1^{10},\,3^{10}$ & \texttt{96757702437427930215436421109782941684884599336839691188947360}\\
+66 & 40 & 1 & $1^{6},\,2^{12},\,3,\,7$ & \texttt{123218871506966918061808323054607676484220925532206251442701800}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Local rows, part 5 of 8}
+Here $s$ is the plane size. Type $k$ is 0 for a parallel class, 1 for an
+exterior point and 2 for an interior point. The multiset gives line
+occupancies. A superscript indicates multiplicity. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+Row & $s$ & $k$ & Occupancies & Integer weight $z$\\
+\midrule
+67 & 40 & 1 & $1^{8},\,2^{8},\,3^{3},\,7$ & \texttt{77385471750672262754333802123095680726944338465007519702321600}\\
+68 & 40 & 1 & $1^{12},\,2^{4},\,3,\,5^{2},\,7$ & \texttt{47890383206197777860468552746452403450637508478033270376600}\\
+69 & 40 & 2 & $1^{2},\,2,\,3^{16},\,7$ & \texttt{14069087801944425261177568234537332007583649184050285957783800}\\
+70 & 40 & 2 & $1^{2},\,2^{13},\,3,\,7^{4}$ & \texttt{17450789448558870968292514915456363353476680803704479404585700}\\
+71 & 40 & 2 & $1^{4},\,2^{11},\,5,\,7^{4}$ & \texttt{34207416575855555614620394818894573893312506055738050269000}\\
+72 & 40 & 2 & $1^{12},\,2,\,3,\,7^{6}$ & \texttt{5506343504668301026060345033409559759688164464760399466407900}\\
+\addlinespace[2pt]
+73 & 41 & 0 & $1^{8},\,3^{11}$ & \texttt{2315503064244452355285353925037902164082650788536907759500000}\\
+74 & 41 & 0 & $1^{11},\,3^{2},\,4^{6}$ & \texttt{18524024513955618842282831400303217312661206308295262076000000}\\
+75 & 41 & 1 & $1^{10},\,3^{9},\,4$ & \texttt{111144147083733713053696988401819303875967237849771572456000000}\\
+76 & 41 & 1 & $1^{13},\,4^{7}$ & \texttt{222288294167467426107393976803638607751934475699543144912000000}\\
+77 & 41 & 2 & $1,\,3^{17},\,4^{2}$ & \texttt{6807579008878689924538940539611432362402993318298508812930000}\\
+78 & 41 & 2 & $1^{6},\,3^{2},\,4^{12}$ & \texttt{35913452526431456030475839377337862564921913730207439349845000}\\
+\addlinespace[2pt]
+79 & 42 & 0 & $1^{5},\,2^{10},\,4^{3},\,5$ & \texttt{20670673952220555716542886222977701379369327083206893824010000}\\
+80 & 42 & 0 & $1^{12},\,4^{5},\,5^{2}$ & \texttt{11024718415549674691996925648868612884796149076123019183733200}\\
+81 & 42 & 0 & $1^{11},\,2^{3},\,4,\,5^{3},\,6$ & \texttt{2116802214878342203767454367464901642054927727246986517322200}\\
+82 & 42 & 0 & $1^{10},\,2^{5},\,4,\,6^{3}$ & \texttt{179341983092804409664941727169322140956886266987647309158200}\\
+83 & 42 & 0 & $1^{10},\,2^{4},\,4^{3},\,5,\,7$ & \texttt{227502264992352062587771002594687207094344715607567383520400}\\
+84 & 42 & 1 & $2^{19},\,4$ & \texttt{96422988232956975042168349807288580586674662798877160976634400}\\
+85 & 42 & 1 & $1^{12},\,2,\,4^{7}$ & \texttt{205988982385540589533232534429867846297162099397574355874937200}\\
+86 & 42 & 1 & $1^{9},\,2^{7},\,4,\,5^{3}$ & \texttt{223395288484778279259322711220133527014647364946188361428021200}\\
+87 & 42 & 1 & $1^{13},\,2^{2},\,4^{2},\,5,\,6^{2}$ & \texttt{17256383067018910312954817068323642422016312433364534891179200}\\
+88 & 42 & 1 & $1^{10},\,2^{6},\,4^{2},\,5,\,7$ & \texttt{2730027179908224751053252031136246485132136587290808602244800}\\
+89 & 42 & 2 & $1^{7},\,4^{11},\,5^{2}$ & \texttt{24412045315092199327899362082655922484755114601066993909737100}\\
+90 & 42 & 2 & $1,\,2^{10},\,4^{5},\,5^{4}$ & \texttt{41058685363877452916458577607424666592679950340256750800418500}\\
+91 & 42 & 2 & $1^{6},\,2^{2},\,4^{10},\,5,\,6$ & \texttt{26875950940037513425788552384661290365879832023785701627000}\\
+92 & 42 & 2 & $1^{8},\,2^{3},\,4,\,5^{5},\,6^{3}$ & \texttt{4769859059684676881677830574429912216509075442660937760837000}\\
+93 & 42 & 2 & $1^{8},\,2^{3},\,4,\,5^{6},\,6,\,7$ & \texttt{1592515854946464438114397018162810449660413009252971684642800}\\
+\addlinespace[2pt]
+94 & 43 & 0 & $1^{7},\,3^{12}$ & \texttt{2028661877458659338999959252368517261001599069233935343004350}\\
+95 & 43 & 0 & $1^{11},\,4^{8}$ & \texttt{6513072343419906298894606020762081732689344380172108206487650}\\
+96 & 43 & 1 & $1^{9},\,3^{10},\,4$ & \texttt{28187722928899266605052065401330976679180113383039943713323600}\\
+97 & 43 & 1 & $1^{12},\,3,\,4^{7}$ & \texttt{107625851183069927037471522441445547320505887462516148723599200}\\
+98 & 43 & 2 & $1^{3},\,3^{9},\,4^{8}$ & \texttt{8114647509834637355999837009474069044006396276935741372017400}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Local rows, part 6 of 8}
+Here $s$ is the plane size. Type $k$ is 0 for a parallel class, 1 for an
+exterior point and 2 for an interior point. The multiset gives line
+occupancies. A superscript indicates multiplicity. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+Row & $s$ & $k$ & Occupancies & Integer weight $z$\\
+\midrule
+99 & 43 & 2 & $1^{6},\,4^{14}$ & \texttt{10250081065054278765473478327756718792429132139287252259390400}\\
+\addlinespace[2pt]
+100 & 44 & 0 & $1^{7},\,3^{11},\,4$ & \texttt{201711409151302039253531584030565332995495356635411078088700}\\
+101 & 44 & 0 & $1^{9},\,3^{5},\,4^{5}$ & \texttt{5506152208199045890670446894960860205204646283122988424669200}\\
+102 & 44 & 0 & $1^{9},\,3^{8},\,4,\,7$ & \texttt{3875231020219895263336848650233424523198188624663996033750100}\\
+103 & 44 & 1 & $1^{8},\,3^{12}$ & \texttt{72872791329572287723327573225543146267621246198809096165689800}\\
+104 & 44 & 1 & $1^{11},\,3^{3},\,4^{6}$ & \texttt{32516486433277323729814352969869632927164024996317920682960800}\\
+105 & 44 & 1 & $1^{13},\,4^{6},\,7$ & \texttt{46502772242638743160042183802801094278378263495967952405001200}\\
+106 & 44 & 2 & $1^{5},\,3^{2},\,4^{13}$ & \texttt{8779000473234264333216386595998207782815944583827343896701800}\\
+107 & 44 & 2 & $1,\,3^{17},\,4,\,7$ & \texttt{7362871258713938641490597267183959248884735872986577632737500}\\
+108 & 44 & 2 & $1^{7},\,3^{8},\,4,\,7^{4}$ & \texttt{4940936470706332050466835821112503103375646124915348650878300}\\
+\addlinespace[2pt]
+109 & 45 & 0 & $1^{6},\,3^{13}$ & \texttt{838031036689650043393950248359548308613172795793608777397850}\\
+110 & 45 & 0 & $1^{10},\,3,\,4^{8}$ & \texttt{5866217256827550303757651738516838160292209570555261441784950}\\
+111 & 45 & 1 & $1^{8},\,3^{11},\,4$ & \texttt{6257298407282720324008161854417960704311690208592278871237280}\\
+112 & 45 & 1 & $1^{11},\,3^{2},\,4^{7}$ & \texttt{99669824630289045160987149538228945504393351179719870591850960}\\
+113 & 45 & 2 & $1,\,3^{13},\,4^{6}$ & \texttt{2933108628413775151878825869258419080146104785277630720892475}\\
+114 & 45 & 2 & $1^{5},\,3,\,4^{14}$ & \texttt{12151450031999925629212278601213450474891005539007327272268825}\\
+\addlinespace[2pt]
+115 & 46 & 0 & $1^{6},\,3^{12},\,4$ & \texttt{2403751808377857996958924320459755693318242121367439067245500}\\
+116 & 46 & 0 & $1^{10},\,4^{9}$ & \texttt{10416257836304051320155338721992274671045715859258902624730500}\\
+117 & 46 & 1 & $1^{7},\,3^{13}$ & \texttt{21633766275400721972630318884137801239864179092306951605209500}\\
+118 & 46 & 1 & $1^{11},\,3,\,4^{8}$ & \texttt{180281385628339349771919324034481676998868159102557930043412500}\\
+119 & 46 & 2 & $3^{15},\,4^{5}$ & \texttt{5769004340106859192701418369103413663963781091281853761389200}\\
+120 & 46 & 2 & $1^{5},\,4^{15}$ & \texttt{23717017842661532236661386628536256174073322264158732130155600}\\
+\addlinespace[2pt]
+121 & 47 & 0 & $1^{9},\,3^{2},\,4^{8}$ & \texttt{3242863091391106672266013428831205605086025574083967165501200}\\
+122 & 47 & 0 & $1^{10},\,4^{8},\,5$ & \texttt{41048899891026666737544473782673488671975007266885660322800}\\
+123 & 47 & 1 & $1^{7},\,3^{12},\,4$ & \texttt{8168731078314306680771350282752024245723026446110246404237200}\\
+124 & 47 & 1 & $1^{11},\,4^{9}$ & \texttt{42814002586340813407258886155328448684869932579361743716680400}\\
+125 & 47 & 1 & $1^{8},\,3^{10},\,4,\,5$ & \texttt{574684598474373334325622632957428841407650101736399244519200}\\
+126 & 47 & 2 & $1,\,3^{11},\,4^{8}$ & \texttt{396806032279924445129596579899177057162425070246561383120400}\\
+127 & 47 & 2 & $1^{4},\,3^{2},\,4^{14}$ & \texttt{7279338247342062234791220017460765324496901288661057097243200}\\
+128 & 47 & 2 & $1^{2},\,3^{13},\,5^{5}$ & \texttt{41048899891026666737544473782673488671975007266885660322800}\\
+\addlinespace[2pt]
+129 & 48 & 0 & $1^{5},\,3^{13},\,4$ & \texttt{702746214625606810324423044138651850255919453679469077725100}\\
+130 & 48 & 0 & $1^{9},\,3,\,4^{9}$ & \texttt{21461744575682707095582083480126101761389138441274223757391900}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Local rows, part 7 of 8}
+Here $s$ is the plane size. Type $k$ is 0 for a parallel class, 1 for an
+exterior point and 2 for an interior point. The multiset gives line
+occupancies. A superscript indicates multiplicity. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+Row & $s$ & $k$ & Occupancies & Integer weight $z$\\
+\midrule
+131 & 48 & 0 & $1^{8},\,3^{5},\,4^{5},\,5$ & \texttt{3475528499055504728322019560639307117082858066298990548835000}\\
+132 & 48 & 1 & $1^{9},\,3^{5},\,4^{6}$ & \texttt{20794533331318839161406191651468426957074120999599712547191200}\\
+133 & 48 & 1 & $1^{10},\,3^{2},\,4^{8}$ & \texttt{331814369560447856267761967728329823808357750865818914727967600}\\
+134 & 48 & 1 & $1^{11},\,4^{8},\,5$ & \texttt{48657398986777066196508273848950299639160012928185867683690000}\\
+135 & 48 & 2 & $1^{4},\,3,\,4^{15}$ & \texttt{48831532391830935413775282021379181669063170548804854733825300}\\
+136 & 48 & 2 & $1^{2},\,3^{8},\,4^{9},\,5$ & \texttt{11769888184115170441725797138229369778777735243542911916356400}\\
+137 & 48 & 2 & $1^{6},\,3,\,4^{7},\,5^{6}$ & \texttt{934625718527058866647383444161194301106092514658673471303100}\\
+\addlinespace[2pt]
+138 & 49 & 0 & $1^{9},\,4^{10}$ & \texttt{9082852663730736560997271455329372804101041797226462578828400}\\
+139 & 49 & 0 & $1^{7},\,3^{7},\,4^{4},\,5$ & \texttt{4072169528030804969453699189602720476648196995844802714585400}\\
+140 & 49 & 0 & $1^{9},\,3,\,4^{8},\,5$ & \texttt{2079464095472806823057877806406859293791772012517497827650200}\\
+141 & 49 & 1 & $1^{10},\,3,\,4^{9}$ & \texttt{167000958073479107377516956809988490913715472000208441393604000}\\
+142 & 49 & 1 & $1^{9},\,3^{5},\,4^{5},\,5$ & \texttt{62924106646539807858250579574281695480606661791928291146842400}\\
+143 & 49 & 1 & $1^{11},\,3,\,4^{5},\,5^{3}$ & \texttt{7732921360836919078970499456617473768517634775047972148152000}\\
+144 & 49 & 2 & $1^{3},\,3^{3},\,4^{14}$ & \texttt{27214730485670585680802318847548637041680988238300440421318600}\\
+145 & 49 & 2 & $1^{4},\,3,\,4^{14},\,5$ & \texttt{3226958518232070726206518150959762737192702633252204729991600}\\
+146 & 49 & 2 & $1^{5},\,3,\,4^{10},\,5^{4}$ & \texttt{6882802399821497059087841707272034028751785602139824495296600}\\
+\addlinespace[2pt]
+147 & 50 & 0 & $1^{8},\,3^{2},\,4^{9}$ & \texttt{45876976187532662413850658200438853945493726475146675244622000}\\
+148 & 50 & 0 & $1^{9},\,4^{9},\,5$ & \texttt{20853170994333028369932117363835842702497148397793943293010000}\\
+149 & 50 & 1 & $1^{10},\,4^{10}$ & \texttt{745709394757349094508772516930769735041298026705111412158037600}\\
+150 & 50 & 1 & $1^{8},\,3^{7},\,4^{4},\,5$ & \texttt{196019807346730466677361903220056921403473194939263066954294000}\\
+151 & 50 & 1 & $1^{10},\,3,\,4^{8},\,5$ & \texttt{95924586573931930501687739873644876431486882629852139147846000}\\
+152 & 50 & 2 & $1^{3},\,3^{2},\,4^{15}$ & \texttt{62559512982999085109796352091507528107491445193381829879030000}\\
+153 & 50 & 2 & $1^{2},\,3^{6},\,4^{11},\,5$ & \texttt{25023805193199634043918540836603011242996578077352731951612000}\\
+154 & 50 & 2 & $1^{4},\,4^{15},\,5$ & \texttt{79242049778465507805742045982576202269489163911616984513438000}\\
+\addlinespace[2pt]
+155 & 64 & 0 & $2^{10},\,4,\,5^{8}$ & \texttt{17871978851064381059034475735012544063255531846243268850924800}\\
+156 & 64 & 0 & $2^{11},\,5^{6},\,6^{2}$ & \texttt{1800535182756486151469891212109472722790669253166299473787200}\\
+157 & 64 & 0 & $2^{14},\,5^{4},\,16$ & \texttt{1167013544379203987063818378219102690697655997422601510788000}\\
+158 & 64 & 1 & $2^{9},\,4^{9},\,5^{2}$ & \texttt{22640062760956557349038076537450592199534526349998469309287200}\\
+159 & 64 & 1 & $2^{12},\,5^{8}$ & \texttt{267721242891620674660918963237592293693832983351583519442701400}\\
+160 & 64 & 1 & $2^{12},\,4^{3},\,5^{2},\,6^{3}$ & \texttt{15604638250556213312739057171615430264185800194107928772822400}\\
+161 & 64 & 1 & $2^{14},\,4^{5},\,16$ & \texttt{3501040633137611961191455134657308072092967992267804532364000}\\
+162 & 64 & 2 & $2^{5},\,4^{2},\,5^{13}$ & \texttt{26407849347095130221558404444272266600929815713105725615545600}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Local rows, part 8 of 8}
+Here $s$ is the plane size. Type $k$ is 0 for a parallel class, 1 for an
+exterior point and 2 for an interior point. The multiset gives line
+occupancies. A superscript indicates multiplicity. Divide $z$ by $D$.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8}{9.3}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.56}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+Row & $s$ & $k$ & Occupancies & Integer weight $z$\\
+\midrule
+163 & 64 & 2 & $2^{6},\,5^{13},\,6$ & \texttt{21606422193077833817638694545313672673488031037995593685446400}\\
+164 & 64 & 2 & $2^{9},\,4,\,5^{9},\,16$ & \texttt{18672216710067263793021094051505643051162495958761624172608000}\\
+\addlinespace[2pt]
+165 & 66 & 0 & $2^{9},\,4^{2},\,5^{8}$ & \texttt{4308655545106865374483043858169080957830050267094801902211200}\\
+166 & 66 & 0 & $2^{10},\,5^{8},\,6$ & \texttt{6303403482656340084891860459173285104973592057416469449531200}\\
+167 & 66 & 0 & $2^{13},\,5^{2},\,6,\,8^{3}$ & \texttt{1661081009813926213394978187745319089803167527213315884859200}\\
+168 & 66 & 1 & $2^{11},\,4,\,5^{8}$ & \texttt{128498035322505252708698858497416278060537610238357602184632000}\\
+169 & 66 & 1 & $2^{13},\,5^{4},\,6^{2},\,8$ & \texttt{51769149201056730938864451204970927266048937300093604673537600}\\
+170 & 66 & 1 & $2^{15},\,4,\,8^{4}$ & \texttt{761631030700708525792457247656150674363897774486454881704000}\\
+171 & 66 & 2 & $2^{5},\,4,\,5^{13},\,6$ & \texttt{20971691771065604664487165661175836473532392815192746228405760}\\
+172 & 66 & 2 & $2^{7},\,4,\,5^{5},\,6^{7}$ & \texttt{2219610432327779132309446836026496251003359228503382798108800}\\
+173 & 66 & 2 & $2^{6},\,5^{13},\,8$ & \texttt{6032117763149611524276261401436713340962070373932722663095680}\\
+174 & 66 & 2 & $2^{8},\,4,\,5^{7},\,6,\,8^{3}$ & \texttt{11277942157461539199067738368150314938104650093062286191175040}\\
+\addlinespace[2pt]
+175 & 67 & 0 & $2^{9},\,4,\,5^{9}$ & \texttt{4764887073271663544949930479905904164085076586138038266937600}\\
+176 & 67 & 0 & $2^{10},\,5^{8},\,7$ & \texttt{16183430875856637241110707608717759714075788645478686285561600}\\
+177 & 67 & 0 & $2^{12},\,5^{5},\,9^{2}$ & \texttt{817167563433784474028669327912783634939789772392354096076800}\\
+178 & 67 & 1 & $2^{11},\,5^{9}$ & \texttt{220498910652427326980404745149848103633320560747763798376108800}\\
+179 & 67 & 1 & $2^{12},\,4,\,5^{5},\,7^{2}$ & \texttt{71473306099074953174248957198588562461276148792070574004064000}\\
+180 & 67 & 1 & $2^{13},\,5^{4},\,7^{3}$ & \texttt{11637069014484683688085730116393439649187123571252001832358400}\\
+181 & 67 & 1 & $2^{13},\,5^{5},\,7,\,9$ & \texttt{16343351268675689480573386558255672698795795447847081921536000}\\
+182 & 67 & 2 & $2^{5},\,4,\,5^{13},\,7$ & \texttt{19059548293086654179799721919623616656340306344552153067750400}\\
+183 & 67 & 2 & $2^{6},\,5^{12},\,7^{2}$ & \texttt{36490338069932646793982008140891052554475860325454740412265600}\\
+184 & 67 & 2 & $2^{10},\,5^{2},\,7^{8}$ & \texttt{2655473962255564115001401882452324529154811690361146263331200}\\
+185 & 67 & 2 & $2^{6},\,5^{13},\,9$ & \texttt{14709016141808120532516047902430105428916215903062373729382400}\\
+\addlinespace[2pt]
+186 & 68 & 0 & $2^{7},\,4^{8},\,5^{3},\,7$ & \texttt{2243560362998511920470241979229500604027043808923672495797200}\\
+187 & 68 & 0 & $2^{9},\,4^{2},\,5^{7},\,7$ & \texttt{37955496602626354748180245991216702866229501328747401551090800}\\
+188 & 68 & 0 & $2^{11},\,5^{5},\,7^{3}$ & \texttt{8895006971552308732005681091012355467094029565853175808304000}\\
+189 & 68 & 1 & $2^{10},\,4^{4},\,5^{5},\,7$ & \texttt{236503109809966808990440971678843702514837933060222241656861500}\\
+190 & 68 & 1 & $2^{11},\,4,\,5^{7},\,7$ & \texttt{461879702398744836940072530528666348410778564692373779400942000}\\
+191 & 68 & 1 & $2^{14},\,5,\,7^{5}$ & \texttt{20845224470933973689099374542857837506569421654034239320759300}\\
+192 & 68 & 2 & $2,\,4^{10},\,5^{9}$ & \texttt{37543790443696321944048971126507764225870141251553673227423680}\\
+193 & 68 & 2 & $2^{5},\,5^{14},\,7$ & \texttt{72907273906161661812433551178796077337847042056064537276500640}\\
+194 & 68 & 2 & $2^{9},\,5^{4},\,7^{7}$ & \texttt{56468753036544412605748452503655258823274770684364239003728480}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\end{document}

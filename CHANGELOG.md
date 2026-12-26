@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Prove that [local line counts](lab/ag3q_plane_profiles/README.md) exclude every positive rescaling of the original 63-pattern witness and still admit a solution with 61 upper patterns and 194 local rows. The [paper](lab/ag3q_plane_profiles/PlaneProfiles734.pdf) prints all 255 rows. The independent integer replay checks 96 family totals and 1,824 incidence equations.
+
 - Prove that the dynamic-programming, residue-envelope and parity-affine checkers cannot exclude blocker size 734 at order 19. The [witness and replay](lab/ag3q_barrier/README.md) include the full rational data, a paper, 15 Lean axiom reports and nine negative controls. The upper bound remains 6,125.
 
 ## 0.28.0 · 26 December 2026
