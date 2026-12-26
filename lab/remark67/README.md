@@ -2,6 +2,15 @@
 
 Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 
+## Reading copies
+
+| Paper | Source and formal scope |
+|---|---|
+| [A four-site obstruction · 4 pages](FourSite.pdf) | [TeX](FourSite.tex) · [FourSite](FourSite.lean) covers the pointwise obstruction. |
+| [The cost of thinning · 4 pages](Seam.pdf) | [TeX](Seam.tex) · [Seam](Seam.lean) gives the deletion lower bounds. [Hinge](Hinge.lean) gives the first-floor construction. The paper takes the infimum. |
+
+For these reading copies, run `python -I -B scripts/render_lab_papers.py paper-output` from the Atlas root with Python 3.12, Tectonic 0.17.0 and a fresh output directory. The [renderer](../../scripts/render_lab_papers.py) checks the archived TeX digests, then adjusts the last page height in a temporary copy of Seam. It also renders the [progression papers](../erdos142_sa_suite/README.md). The original sources and their identifiers below are unchanged. The [repository inventory](../../MANIFEST.sha256) covers the PDFs. TeX distributions and fonts can affect the output bytes.
+
 ## What is proved
 
 **FS67 · gap · proof-checked.** Neither exact domain in [Elsholtz and Roth, Remark 6.7](https://arxiv.org/html/2611.40206v1#S6) admits a real-valued pointwise potential. [FourSite.tex](FourSite.tex) and [FourSite.lean](FourSite.lean) treat the full parameter ranges, including the endpoints. The proof allows unbounded functions and uses the original convention that endpoints may coincide.
