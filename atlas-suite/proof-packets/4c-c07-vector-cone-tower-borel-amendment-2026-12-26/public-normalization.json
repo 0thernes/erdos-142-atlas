@@ -1,0 +1,26 @@
+{
+  "reviewed_packet_manifest_sha256": "008b4c36463bc51905e0e813114763ead011b1dacf6d7ab6382060d77fada81f",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "ERRATUM.md",
+      "reviewed_packet_sha256": "075ca99d105e5acdcd3653841fc57fe7e625f1a1e9b009d37703726c094affad",
+      "public_sha256": "8be045703663a7d535b29b9c840ba076611b67f094bd8d2047415f67c79d511e",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "independent-review.md",
+      "reviewed_packet_sha256": "10b9252384cc5dc1f10a484844f9daa26b2c5cf8766d75d4d22992d5278cfe84",
+      "public_sha256": "4ec25d1d0ffeb60c7df33de24e97a7d3742afff74f6d88174a3b16deeac24a3e",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "6b974c238ac4833d8320f4208144aa4f574f4fc1b85ce1c3e905c5744144fdd0",
+      "public_sha256": "55f38baf62bd7c6f54baf290a6a5eb61216918f23e55bcc29ad2bf3bb92bfb44",
+      "scope": "Rebind normalized public digest only; original source digest unchanged."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

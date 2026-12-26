@@ -1,0 +1,71 @@
+{
+  "packets": {
+    "primary": {
+      "manifest": "72597cb2b7137af62fb14ebd53f3370d30ee88c543d2011f5f2030a5b07f4ba6",
+      "members": {
+        "paper.tex": "5aebbf73e3aa81cea636c6675ba377999d536527207855b4220ec18ab3e461a5",
+        "README.md": "53162dfdd9d135d4967a3fdaff837378ec7a3b223436b38c83d025c5b859785a",
+        "verify.py": "10d93a5a18c9b7b5c1a9d4ebcd29f95b6ebb94f3585b428824c0b4de36cf627f",
+        "result.json": "2b60f7a0e0b46d804fe6be1344ca97b98b40a6a32cf11c10662aa0dda10796c5"
+      }
+    },
+    "review": {
+      "manifest": "043bd6b76499b5065eee0373710188f61c1a85e3511a43885510c44e560c076a",
+      "members": {
+        "README.md": "7ebd806f8b18a440dadabfe82b246d7432623c21fb1e74260b0c044081968e8a",
+        "result.json": "5f0256f1be272586557ce7b325d2dadd581438694c86d568ba3737fddea516b3",
+        "verify.py": "f9aa39809b51958939332d9da56091aef2069364431a1cdc0384c17ecb70b49f"
+      }
+    }
+  },
+  "projections": [
+    {
+      "packet": "primary",
+      "original": "paper.tex",
+      "original_sha256": "5aebbf73e3aa81cea636c6675ba377999d536527207855b4220ec18ab3e461a5",
+      "public": "paper.tex",
+      "public_sha256": "cf4afb8a2918cef8a118448f0265ab217cb50a65a4fb1b11d90fba475a104a2a",
+      "transformation": "typesetting and attribution metadata only; proof unchanged"
+    },
+    {
+      "packet": "primary",
+      "original": "verify.py",
+      "original_sha256": "10d93a5a18c9b7b5c1a9d4ebcd29f95b6ebb94f3585b428824c0b4de36cf627f",
+      "public": "verify-primary.py",
+      "public_sha256": "10d93a5a18c9b7b5c1a9d4ebcd29f95b6ebb94f3585b428824c0b4de36cf627f",
+      "transformation": "exact"
+    },
+    {
+      "packet": "primary",
+      "original": "result.json",
+      "original_sha256": "2b60f7a0e0b46d804fe6be1344ca97b98b40a6a32cf11c10662aa0dda10796c5",
+      "public": "primary-receipt.json",
+      "public_sha256": "2b60f7a0e0b46d804fe6be1344ca97b98b40a6a32cf11c10662aa0dda10796c5",
+      "transformation": "exact"
+    },
+    {
+      "packet": "review",
+      "original": "README.md",
+      "original_sha256": "7ebd806f8b18a440dadabfe82b246d7432623c21fb1e74260b0c044081968e8a",
+      "public": "independent-review.md",
+      "public_sha256": "7ebd806f8b18a440dadabfe82b246d7432623c21fb1e74260b0c044081968e8a",
+      "transformation": "exact"
+    },
+    {
+      "packet": "review",
+      "original": "verify.py",
+      "original_sha256": "f9aa39809b51958939332d9da56091aef2069364431a1cdc0384c17ecb70b49f",
+      "public": "verify-independent.py",
+      "public_sha256": "6249e4650cd82d855a7ceeaa33440d8ad1928894db371796a03dec9c3dc7447f",
+      "transformation": "remove private original manifest file traversal only; exact arithmetic unchanged and member count explicitly receipt"
+    },
+    {
+      "packet": "review",
+      "original": "result.json",
+      "original_sha256": "5f0256f1be272586557ce7b325d2dadd581438694c86d568ba3737fddea516b3",
+      "public": "review-receipt.json",
+      "public_sha256": "5f0256f1be272586557ce7b325d2dadd581438694c86d568ba3737fddea516b3",
+      "transformation": "exact"
+    }
+  ]
+}

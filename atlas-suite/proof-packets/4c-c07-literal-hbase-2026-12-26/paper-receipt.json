@@ -1,0 +1,13 @@
+{
+  "tex_sha256": "632808daeb6a2b17bafc546d538f2a95d10e5a773d30b934f06a680eb254da36",
+  "pdf_sha256": "3ff92e50f6204379604aecfe9f9a3d0aebc87fe57390b71fceac0256d38a2d6e",
+  "compiler": "Tectonic",
+  "compile_exit": 0,
+  "overfull": 0,
+  "underfull": 0,
+  "undefined": 0,
+  "log_sha256": "b2e3f347b434e7f5b237407ba774e8ee2a1b1ab7324dd2a220b4cdc55070eff6",
+  "scope": "Local clean paper compile, benign system Fontconfig notice; no Lean claim.",
+  "pdf_pages": 4,
+  "pdf_text_extraction": "PASS; all pages contain text, first and last checked"
+}

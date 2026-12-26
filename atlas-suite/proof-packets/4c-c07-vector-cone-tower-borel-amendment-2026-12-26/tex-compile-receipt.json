@@ -1,0 +1,9 @@
+{
+  "paper": {
+    "tex_sha256": "bd2981dfe2f17ba8b4ae11a983c592e7ab1e6ab044a8d1d43a60250ad45bb90b",
+    "pdf_sha256": "5451936c6b749d935cac0ea43194dfce0ca13670286deac487262fcf3d889e09",
+    "isolated_tex_build_exit": 0,
+    "hbox_alerts": 0,
+    "scope": "typesetting only"
+  }
+}

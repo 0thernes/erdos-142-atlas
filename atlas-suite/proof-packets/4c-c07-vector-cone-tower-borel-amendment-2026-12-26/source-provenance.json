@@ -1,0 +1,144 @@
+{
+  "packets": {
+    "primary": {
+      "manifest": "c6a06da9663e8a6b8ff7bd0e6ed887207142ae642c1a1d4e007c7fb87f916e0b",
+      "members": {
+        "certificate.json": "ad90fb8134b0cec08a9c735491eab0cc972d5235b9c29fb44c89b0b1a983ae6d",
+        "paper.tex": "14d6a335d67786aebf7f9aba5ab050cc18f1aceb8d685a39c018db3c429df1a8",
+        "README.md": "c462711bce63d246f1d033e6694c6b57bc34a5b053379fb1e3d2b626878cdb6a",
+        "result.json": "3028dd3777a474df9c882abdf9e66ba2c5dc0c87d5c5f85ccbc86122997e4a4f",
+        "verify.py": "053e3a2adee4a4186f6a964e90cd1930a4769b01f81c92f71bd48135f84aab1b"
+      }
+    },
+    "review": {
+      "manifest": "76b7fdab9ad2ad5d12a53e1afe60480f887b10d2f8c80a44bdd4e4676929c30c",
+      "members": {
+        "README.md": "10b9252384cc5dc1f10a484844f9daa26b2c5cf8766d75d4d22992d5278cfe84",
+        "result.json": "68119d76e4181e3cb4587dfc819c275b0aab10977ccd4487bc52c366f8250b0d",
+        "verify.py": "ac658ba9579b2a5ef2e9d17d70338e65a9e590b535591c74661739713d844179"
+      }
+    },
+    "amendment": {
+      "manifest": "84677f985fd90de7b97ce3a646230947abd2046f3ebbc71ab714058d9caf0e5a",
+      "members": {
+        "paper.tex": "f2482015f76b0527ff5bebb780d28e101eff3389cde06b93b0b6428b669a4aa9",
+        "amendment.md": "075ca99d105e5acdcd3653841fc57fe7e625f1a1e9b009d37703726c094affad",
+        "verify.py": "a7246b49022919232dbeefdc468acf7136074738d7bd938d69c0b589814e1d88",
+        "result.json": "24f11ac8bd2817cf9ba58f5d1cf8a24543ea4ed576407ca7e526ac3e135255b6"
+      }
+    },
+    "amendment-review": {
+      "manifest": "c6b94bbb01f95ed60526b9c506e6ed9c2c09de9f1ee8fcfebf146485f888d935",
+      "members": {
+        "README.md": "00fdd3103c7864e60aac828789b13c96ad060dbe07628a373f309581622bd5da",
+        "result.json": "4b4ee69d90d964b3ebe447a15e4be34f27fadfb02d073d249b285f84ef751d4a"
+      }
+    }
+  },
+  "projections": [
+    {
+      "packet": "primary",
+      "original": "paper.tex",
+      "original_sha256": "14d6a335d67786aebf7f9aba5ab050cc18f1aceb8d685a39c018db3c429df1a8",
+      "public": "historical-unamended.tex",
+      "public_sha256": "14d6a335d67786aebf7f9aba5ab050cc18f1aceb8d685a39c018db3c429df1a8",
+      "transformation": "exact"
+    },
+    {
+      "packet": "primary",
+      "original": "certificate.json",
+      "original_sha256": "ad90fb8134b0cec08a9c735491eab0cc972d5235b9c29fb44c89b0b1a983ae6d",
+      "public": "certificate.json",
+      "public_sha256": "ad90fb8134b0cec08a9c735491eab0cc972d5235b9c29fb44c89b0b1a983ae6d",
+      "transformation": "exact"
+    },
+    {
+      "packet": "primary",
+      "original": "verify.py",
+      "original_sha256": "053e3a2adee4a4186f6a964e90cd1930a4769b01f81c92f71bd48135f84aab1b",
+      "public": "verify-primary.py",
+      "public_sha256": "053e3a2adee4a4186f6a964e90cd1930a4769b01f81c92f71bd48135f84aab1b",
+      "transformation": "exact"
+    },
+    {
+      "packet": "primary",
+      "original": "result.json",
+      "original_sha256": "3028dd3777a474df9c882abdf9e66ba2c5dc0c87d5c5f85ccbc86122997e4a4f",
+      "public": "result.json",
+      "public_sha256": "3028dd3777a474df9c882abdf9e66ba2c5dc0c87d5c5f85ccbc86122997e4a4f",
+      "transformation": "exact"
+    },
+    {
+      "packet": "review",
+      "original": "README.md",
+      "original_sha256": "10b9252384cc5dc1f10a484844f9daa26b2c5cf8766d75d4d22992d5278cfe84",
+      "public": "independent-review.md",
+      "public_sha256": "4ec25d1d0ffeb60c7df33de24e97a7d3742afff74f6d88174a3b16deeac24a3e",
+      "transformation": "exact"
+    },
+    {
+      "packet": "review",
+      "original": "result.json",
+      "original_sha256": "68119d76e4181e3cb4587dfc819c275b0aab10977ccd4487bc52c366f8250b0d",
+      "public": "independent-result.json",
+      "public_sha256": "68119d76e4181e3cb4587dfc819c275b0aab10977ccd4487bc52c366f8250b0d",
+      "transformation": "exact"
+    },
+    {
+      "packet": "review",
+      "original": "verify.py",
+      "original_sha256": "ac658ba9579b2a5ef2e9d17d70338e65a9e590b535591c74661739713d844179",
+      "public": "verify-independent.py",
+      "public_sha256": "cf6161d94263eb7524c2e2a25685b0af021ea376be78fc21e66bd56f163f4c26",
+      "transformation": "replace private predecessor path traversal with historical manifest pins; use co-located exact own certificate data; arithmetic unchanged"
+    },
+    {
+      "packet": "amendment",
+      "original": "paper.tex",
+      "original_sha256": "f2482015f76b0527ff5bebb780d28e101eff3389cde06b93b0b6428b669a4aa9",
+      "public": "amended-source.tex",
+      "public_sha256": "f2482015f76b0527ff5bebb780d28e101eff3389cde06b93b0b6428b669a4aa9",
+      "transformation": "exact"
+    },
+    {
+      "packet": "amendment",
+      "original": "amendment.md",
+      "original_sha256": "075ca99d105e5acdcd3653841fc57fe7e625f1a1e9b009d37703726c094affad",
+      "public": "ERRATUM.md",
+      "public_sha256": "8be045703663a7d535b29b9c840ba076611b67f094bd8d2047415f67c79d511e",
+      "transformation": "exact"
+    },
+    {
+      "packet": "amendment",
+      "original": "result.json",
+      "original_sha256": "24f11ac8bd2817cf9ba58f5d1cf8a24543ea4ed576407ca7e526ac3e135255b6",
+      "public": "amendment-receipt.json",
+      "public_sha256": "24f11ac8bd2817cf9ba58f5d1cf8a24543ea4ed576407ca7e526ac3e135255b6",
+      "transformation": "exact"
+    },
+    {
+      "packet": "amendment",
+      "original": "paper.tex",
+      "original_sha256": "f2482015f76b0527ff5bebb780d28e101eff3389cde06b93b0b6428b669a4aa9",
+      "public": "paper.tex",
+      "public_sha256": "bd2981dfe2f17ba8b4ae11a983c592e7ab1e6ab044a8d1d43a60250ad45bb90b",
+      "transformation": "corrected source; attribution and typesetting only, no mathematical change beyond original amendment"
+    },
+    {
+      "packet": "amendment-review",
+      "original": "README.md",
+      "original_sha256": "00fdd3103c7864e60aac828789b13c96ad060dbe07628a373f309581622bd5da",
+      "public": "amendment-independent-review.md",
+      "public_sha256": "00fdd3103c7864e60aac828789b13c96ad060dbe07628a373f309581622bd5da",
+      "transformation": "exact"
+    },
+    {
+      "packet": "amendment-review",
+      "original": "result.json",
+      "original_sha256": "4b4ee69d90d964b3ebe447a15e4be34f27fadfb02d073d249b285f84ef751d4a",
+      "public": "amendment-independent-receipt.json",
+      "public_sha256": "4b4ee69d90d964b3ebe447a15e4be34f27fadfb02d073d249b285f84ef751d4a",
+      "transformation": "exact"
+    }
+  ]
+}

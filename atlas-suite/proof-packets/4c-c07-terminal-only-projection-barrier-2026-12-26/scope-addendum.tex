@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{Scope sharpness of the terminal-only projection barrier}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+The accompanying theorem gives $|X|\le2^{-d}$ when each head row excludes a common terminal point among the three negative-carry head projections, with a fixed common nonzero signed integer affine map per actual prefix. This is a terminal-only hypothesis, stronger than excluding actual complete APs.
+\section{Actual correlated counterexample to a broader claim}
+Our earlier exact two-row attainment construction has $d=2,e=0$. At the first head use identity map and shift zero; retain all low roots $u\in(0,1/2)$ and high roots $1/2+v$ with $v\in(0,1/4)$. Low second-head selection is the interval $(1/2,1/2+f(u))$ with
+\[
+f(u)=\min(1/2,1/6+u).
+\]
+High second selection is its actual full inverse under $T(x)=1/2-2x\pmod1$ of $(1/2,1/2+g(v))$, with
+\[
+g(v)=\min(1/2,2/3-2v).
+\]
+Both second shifts are $1/4$ and the seam at $3/4$ and its inverse images are deleted. The sets are Borel and each interval lies in the allowed transformed arc. For a physical AP with identical first-history bits, the second common map transforms all three points into an arc of width $1/2$, and no negative integer midpoint defect is possible. For a negative first carry, the endpoints are low and midpoint high with $u+w=2v$. An actual physical second AP would require transformed reps $U,W,V$ to satisfy $U+W+V\equiv1/2\pmod1$. But all three intervals start at $1/2$ and
+\[
+f(u)+f(w)+g(v)\le1/3+u+w+2/3-2v=1.
+\]
+Their strict open sum interval lies in $(3/2,5/2)$, excluding this congruence, including two-torsion endpoints. Therefore the actual complete negative-carry gate holds. Exact volume by Haar preservation is
+\[
+\int_0^{1/2}f(u)du+\int_0^{1/4}g(v)dv=7/36+7/72=7/24>1/4.
+\]
+Yet the first negative physical AP with repeated endpoints $x=z=1/8$, midpoint $y=5/8$ has all three nonempty second fibers. Since $e=0$, each terminal projection contains the unique terminal point. Thus the terminal-only premise fails. This is an actual scope counterexample to extending the numerical cap beyond its stated hypothesis, not a contradiction of that theorem.
+\section{Terminal overhead}
+For any family satisfying the terminal-only premise, the full dimension is $d+e$ and the bound gives $|X|^{1/(d+e)}\le2^{-d/(d+e)}$. If $d\to\infty$ and $\limsup e/d\le\gamma<\infty$, then the upper limit of the volume root is at most $2^{-1/(1+\gamma)}$. For $\gamma=0$ this is $1/2$, and for $\gamma\le1$ it is at most $1/\sqrt2$, still below the strict-sub-two requirement of a root strictly greater than $1/\sqrt2$ under the standard volume-root transfer. No conclusion for arbitrary overhead or other transfers. The original $7/24$ construction and both projection review scope statements are preserved; no new global 4c result or Lean proof.
+\section*{Source provenance}
+Prior exact two-row attainment manifest (also bound in the independent review):
+\begin{center}\texttt{22097f8eeacd34ab7d1222e132466de52}\\\texttt{f8a75d1b8b295cf7270b865362c9ba1}\end{center}
+\end{document}

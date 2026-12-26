@@ -1,0 +1,279 @@
+{
+  "schema": "C07-hBase-public-receipt-projection-v1",
+  "scope": "actual ordinary low zero-memory local theorem only; not raw source release or fresh proof replay",
+  "primary_pins": {
+    "source_profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+    "source_node_digest": "3751a19571893675ec04bf20ba3e627a27596084d57d3019c2e47d243d1485e0",
+    "Lean": "4.35.0",
+    "Mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source_repository": "https://github.com/0thernes/erdos-142-battlespace-campaign-v65",
+    "source_checkout_head": "a9ab6ac1d4cf198053bd355991e308de1209ec28",
+    "source_profile_current_byte_match": true,
+    "source_checkout_scope": "local HEAD and clean profile path inspected; no remote refresh in this packet"
+  },
+  "predecessors": [
+    {
+      "evidence": "ActualChartClosure-Sealed",
+      "sha256": "bb9d33bdc38bb96faa5953052210a268c949f7760c113ee0d60e228f5a424993",
+      "members": 70,
+      "bytes": 24148389,
+      "scope": "eight literal chart identities",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "IntegerSemanticBinding-Sealed",
+      "sha256": "084fdfef022317e8b06b9eea1aa0204d3837245835e1f6d59f5d3d3ffd696719",
+      "members": 75,
+      "bytes": 5203895,
+      "scope": "source-bound integer and real node semantics",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "NodeSweep-Prefix89616-Sealed",
+      "sha256": "986dfac1ae148c7c6b4787d14538d39822632b6a206b967d77fd4bd2e82d149c",
+      "members": 286,
+      "bytes": 55650592,
+      "scope": "71 batches / 1694 checks / 89617 nodes",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "AllActualNodeResidual-Sealed",
+      "sha256": "019e28f824488715fc6223ca2af53e93e1ca1ca693e153a8bbaa7858dcedaaaa",
+      "members": 50,
+      "bytes": 1939960,
+      "scope": "all-node local aggregate",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "GlobalHinge-AnalyticCore-LocalLean-Sealed",
+      "sha256": "4bff53a905cabff4f28e6753435982bdd917d2e64574edb7b1f81522b68209cc",
+      "members": 26,
+      "bytes": 2140887,
+      "scope": "generic finite-exception concavity and hinge chord",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "ActualSource-PartitionDerivative-Sealed",
+      "sha256": "b9be33c2b442ddd2ad8c39fddc185178441893f0eda5ca4e23b45caaa4d5a429",
+      "members": 26,
+      "bytes": 2398767,
+      "scope": "actual partition and derivative",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "ActualCurvature-IntegerHorner-Sealed",
+      "sha256": "ed9eefdd191c13f04da835087b4d21887353f317790eb73d51c8663b5d1ff5c2",
+      "members": 94,
+      "bytes": 2032374,
+      "scope": "exact source curvature enclosure",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "ActualDerivative-Curvature-LocalLean-Sealed",
+      "sha256": "3af81e2451f4ddd22f560bf8549e14321a328802ffca661f5a054c5cabdd36df",
+      "members": 42,
+      "bytes": 4251218,
+      "scope": "actual derivative secants",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "ActualDerivative-Jumps-LocalLean-Sealed",
+      "sha256": "09cf2ede0639e5c8c0f302cf2b382c2043a26fb89f426cc648ea09b5afbad032",
+      "members": 62,
+      "bytes": 6434642,
+      "scope": "all actual chart/seam derivative jumps",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "LiteralComplete-LocalLean-Sealed",
+      "sha256": "66b8b9cdceddf17deea9c37af2f7da12d11112aa04839ab9b594aab1d5c82244",
+      "members": 14,
+      "bytes": 1899411,
+      "scope": "final actual hBase local proof",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "LiteralComplete-IndependentReview",
+      "sha256": "12120447032b178d6f1c42356795789222226be6d3d42418edd0433e618324ba",
+      "members": 4,
+      "bytes": 190444,
+      "scope": "independent static semantic audit",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "FreshAttempt-Interrupted-Sealed",
+      "sha256": "4f9cc236cd5817d0dca3f00517939891b7eb1c31dc84ddefbe91913702396278",
+      "members": 5,
+      "bytes": 4201,
+      "scope": "fresh attempt interrupted; not pass",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "UniformGlobalChord-MathematicalProof",
+      "sha256": "71be71fc6a6e7543423e3beec8df2a9b3e10a3d9166855d48c425e27e715a24e",
+      "members": 9,
+      "bytes": 49395,
+      "scope": "independent mathematical chord chain",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "UniformGlobalChord-IndependentReview",
+      "sha256": "76bd7178a520370017f1dc974d1b2e83c0c00e18e93490704a4ed8b581369ed2",
+      "members": 3,
+      "bytes": 7832,
+      "scope": "independent exact arithmetic mathematical review",
+      "private_manifest_reverified": true
+    },
+    {
+      "evidence": "ActualDerivative-Curvature-IndependentReview",
+      "sha256": "4d78f5e5132bef441ed228595a6d29a7a6879f394bd53997b166eb8f8be71e95",
+      "members": 3,
+      "bytes": 21464,
+      "scope": "independent derivative scope review",
+      "private_manifest_reverified": true
+    }
+  ],
+  "final_receipts": {
+    "scope": "unconditional actual ordinary low zero-memory hBase for all reachable source states; local Lean only, no fresh recursive checker; high gates remain separate",
+    "modules": [
+      {
+        "module": "C07HBaseGlobalConcavityDraft",
+        "source": "c8b4149c794f94a66da42c93105f7bee140c37f05364386125951fcd2300397d",
+        "log": "530d1a90ac79e0049aa0024909e4d7fa47e7162dd8105e707f0ac4753cc90b7a",
+        "olean": "29104375efc9f6e07e9f5e891ce5bc88762692ba854bc4683e36b6028a9f364a",
+        "receipt": "83f31b786794046dab80d150a1ad4dc67b136edb6f2547f732047f1555203dfe",
+        "axioms": {
+          "C07HBaseGlobalConcavity.F_deriv": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "C07HBaseGlobalConcavity.FD_jump": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "C07HBaseGlobalConcavity.FD_global_antitone": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "C07HBaseGlobalConcavity.actual_global_concave": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "exit": 0,
+        "elapsedSeconds": 16.8229776
+      },
+      {
+        "module": "C07HBaseFinalScalarDraft",
+        "source": "b6cea373ee6f1c2478f117c6800d714dc40560773d1837038a3c7e08a2a920f2",
+        "log": "578dbc8f8690f352d038a80b728f6a5bed864c0f15c50c6d008a469e0033c7b9",
+        "olean": "1885873f356bf4923a291c2f5c7c05f8eb1831cd743e889116933ee70fc635c8",
+        "receipt": "530eb8021460ecf9b119e9e9a287da997faf7c1ecbbaaf95fc13902c08495dff",
+        "axioms": {
+          "C07HBaseFinalScalar.actual_fine_index": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "C07HBaseFinalScalar.W_mix": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "C07HBaseFinalScalar.bin_loss": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "C07HBaseFinalScalar.hBase_from_actual_chord": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "exit": 0,
+        "elapsedSeconds": 17.8543829
+      },
+      {
+        "module": "C07HBaseCompleteDraft",
+        "source": "e35f14bd1791b43f11b9055d52b2e898d8145e3d3d60cd6771b97087065510a4",
+        "log": "623c314607cc99ad48d1d77fc7ae25528159f8d7b02b83eb7778bd2a41db7f8d",
+        "olean": "2a19145268ed4107128f75d33d384a09392cae3d2c33051adb5a04adbb5da4de",
+        "receipt": "fe4b4c789252090cb3f603449cf6bd82bb9358f5de0b7a649b1f04322530e9eb",
+        "axioms": {
+          "C07HBaseComplete.actual_chord": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "C07HBaseComplete.hBase_literal": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "exit": 0,
+        "elapsedSeconds": 16.7968831
+      }
+    ],
+    "named": 10
+  },
+  "independent_review": {
+    "verified_manifests": 17,
+    "manifest_members": 1004,
+    "manifest_bytes": 124702903,
+    "earlier_tower_manifests": 7,
+    "earlier_tower_members": 377,
+    "local_transitive_modules": 311,
+    "manifest_bound_both": 242,
+    "receipt_bound": 272,
+    "union_bound": 310,
+    "legacy_selector_receipt_without_contemporaneous_manifest": 1,
+    "package_core_import_boundary": 32,
+    "exact_floor_controls": 358464,
+    "semantic_result": "PASS; not independent fresh recursive replay"
+  },
+  "fresh_attempt": {
+    "command": "leanchecker --fresh C07HBaseCompleteDraft",
+    "thread_count": 1,
+    "result": "INTERRUPTED_TIME_GUARD",
+    "elapsed_seconds": 300.7609858,
+    "physical_free_kib": 11462340,
+    "virtual_free_kib": 11967152,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "successful_fresh": false,
+    "reported_mathematical_rejection": false
+  },
+  "aggregate": {
+    "fine_cells": 89616,
+    "nodes": 89617,
+    "chunks": 1694,
+    "batches": 71,
+    "charts": 8,
+    "source_cells": 89735,
+    "source_jumps": 48,
+    "affine_terms": 42,
+    "seams": 7,
+    "curvature_cap_millionths": 750000,
+    "curvature_upper_millionths": [
+      740238,
+      547140,
+      337504,
+      -13784,
+      -672177,
+      -257821,
+      -1525417,
+      -2116748
+    ],
+    "actual_source_jump_integer_sum": 19549406521,
+    "source_jump_pull_factor": "6144/10351",
+    "seam_allowance": "25/1000000000",
+    "global_weight_cap": "4/10000000",
+    "node_floor_gap": 1430
+  }
+}

@@ -1,0 +1,1 @@
+{"bound": "(7+sqrt(97))/32 < .53", "exact_bracket_controls": 1681, "reachable_pairs": 2882, "scope": "finite deterministic constant-profile tags, nonnegative U-p and relation endpoint compatibility", "signed_offset_control": true, "tag_graphs": 746, "uncapped_mutation_fails": true}

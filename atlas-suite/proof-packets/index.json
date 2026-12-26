@@ -668,6 +668,34 @@
       "scope": "Variable-high constant-low operator fixed and arbitrary shift recurrence roots, sharpened uniform prefactors; no variable-low, other operator or general coefficient claim.",
       "members": 23,
       "manifestSha256": "ffa54f9009f445361b928d8d0d44d5a306a95d7b743af4ebf9b82a891a630ff6"
+    },
+    {
+      "slug": "4c-c07-literal-hbase-2026-12-26",
+      "title": "4c: literal continuous ordinary hBase",
+      "scope": "Actual ordinary-low zero-memory reachable-state hBase literal theorem locally compiled; independent static review, no full fresh replay or other five gates/global coefficient.",
+      "members": 8,
+      "manifestSha256": "b4ce0964f0b62afd39e7285e76d279a6d0161d7b6c069417fcc29a7f407ad5e4"
+    },
+    {
+      "slug": "4c-c07-terminal-only-projection-barrier-2026-12-26",
+      "title": "4c: terminal-only projection barrier",
+      "scope": "Signed affine sheet map under common terminal-only prefix assumption: volume cap 2^(-d); actual correlated later-head counterexample excludes broader scope.",
+      "members": 16,
+      "manifestSha256": "76de98ea19e262ab07aa25f5a1df67802b37b557c89074e5b795e4266ba4e2e9"
+    },
+    {
+      "slug": "4c-c07-vector-cone-tower-borel-amendment-2026-12-26",
+      "title": "4c: corrected vector/cone tower",
+      "scope": "Borel amendment for actual vector-cone family, scalar rate .580505 weaker incumbent; historical unamended premise explicit erratum, no global or full Lean.",
+      "members": 21,
+      "manifestSha256": "ec9cb913112eba0f9f31a161b2edfc9056095894834b388c17af89c1b5e4bf69"
+    },
+    {
+      "slug": "4c-c07-finite-tag-spectral-ceiling-2026-12-26",
+      "title": "4c: finite deterministic tag spectral ceiling",
+      "scope": "Constant-profile L/H deterministic tag operator under low closure, reversed-empty extension, generator-only counterexample; exact spectral cap (7+sqrt97)/32, no continuous-state or global claim.",
+      "members": 16,
+      "manifestSha256": "25f0071e0cdf84a61344238d9f258065cce2c855ce3c92dc68a4caa0e8671422"
     }
   ]
 }

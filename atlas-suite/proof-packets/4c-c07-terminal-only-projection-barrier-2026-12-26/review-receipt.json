@@ -1,0 +1,15 @@
+{
+  "primary_manifest": "21c5f91b28b85f80752b2318ed44039d15c1dc064f867f4896eb93fc559b7e53",
+  "manifest_members": 18,
+  "signed_lift_controls": 18150,
+  "repeated_endpoint_controls": 2310,
+  "even_sheet_repeated_exclusions": 180,
+  "continuous_sheet_union_cases": 900,
+  "continuous_high_rows": 4500,
+  "continuous_partner_bounds": 28500,
+  "two_row_profile_cases": 253,
+  "actual_later_AP_exclusions": 430056,
+  "actual_gate_volume": "7/24",
+  "terminal_only_cap_d2": "1/4",
+  "scope": "terminal-only local certificate; actual later-head correlation counterexample to extending cap, no global/Lean"
+}

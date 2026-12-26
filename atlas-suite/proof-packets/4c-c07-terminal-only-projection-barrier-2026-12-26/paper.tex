@@ -1,0 +1,147 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Terminal-only projection barrier]{A terminal-only local-certificate projection barrier with arbitrary affine lifts}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\email{ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+Let $X\subset\mathbb T^{d+e}$ be Borel, where the
+first $d$ physical coordinates are successive heads and
+the last $e$ are terminals. At each fixed actual physical
+head prefix $p$ the current head is constrained by a
+common integer affine map $m x+b\pmod1$ with $m\ne0$.
+Its transformed real representative belongs to an allowed
+arc of width $3/4$, with low and high relative intervals
+$(0,1/2)$ and $(1/2,3/4)$ before deletion of seams.
+The integer $m$, affine constant and real arc shift may
+depend on $p$ in arbitrary measurable ways; there is no
+restriction to $(-2)^k$ or to a particular reflection constant.
+The following is a restriction on a particular kind of
+negative-step certificate, not an assertion about all
+geometric AP-safe sets.
+
+For a fixed prefix $p$ and next physical root value $x$,
+let $R(p,x)\subset\mathbb T^e$ be the projection onto
+the terminal coordinates of all actual points of $X$
+extending that prefix and root, forgetting the remaining
+heads. Assume:
+\begin{quote}
+For any physical torus AP $x+z=2y$ in a current head row
+with fixed earlier actual prefix $p$, whose common
+transformed real representatives have negative midpoint
+carry $-1$, the intersection
+$R(p,x)\cap R(p,y)\cap R(p,z)$ is empty.
+\end{quote}
+In particular a certificate excluding every compatible terminal
+AP solely from these projections satisfies this assumption,
+since the constant terminal triple is a terminal AP.
+Actual later-head constraints are deliberately ignored
+in this assumption. Repeated endpoints are included.
+
+\section{One-row cap for general integer affine maps}
+\begin{lemma}
+For a fixed affine map and arc shift as above, a
+measurable physical head set $S$ excluding every physical
+negative AP has Haar measure at most $1/2$, even with
+arbitrary partial lift sheets.
+\end{lemma}
+\begin{proof}
+Put $N=|m|$. For transformed real representative $a+u$
+in the low relative interval and $a+1/2+v$ in the high
+interval, the physical preimage sheets are
+\[
+ x_j(u)=(a+u-b+j)/m\pmod1,\qquad
+ y_h(v)=(a+1/2+v-b+h)/m\pmod1,
+ \quad j,h\in\mathbb Z/N\mathbb Z .
+\]
+Each scales physical Haar length by $1/N$, independent
+of the sign of $m$. Let $A_j\subset(0,1/2)$ be the
+low selection on sheet $j$ and $C_h\subset(0,1/4)$ the
+high relative selection on sheet $h$. Define
+$L=N^{-1}\sum_j|A_j|$, $H=N^{-1}\sum_h|C_h|$.
+A relative negative split $u+w=2v$ physically lifts
+to an AP exactly when
+\[
+ j+l\equiv2h+1\pmod N,
+\]
+by subtracting twice the midpoint in the displayed
+lifts ($(-1+j+l-2h)/m$ must be an integer).
+Thus for fixed $h,j$ with $l=2h+1-j$, the real sum
+$(A_j+A_l)\cap2\cdot C_h$ is empty.
+
+The elementary truncated sumset bound gives
+$|A_j|+|A_l|+2|C_h|\le1$.
+Indeed if either low set is null the claim follows from
+the widths. Otherwise take $t$ in the second low set
+arbitrarily close to its essential infimum
+$\beta\le1/2-|A_l|$. The translate
+$(A_j+t)\cap(0,1/2)$ has measure at least $|A_j|-t$,
+and is disjoint from $2\cdot C_h$.
+Hence $2|C_h|\le1/2-|A_j|+\beta$, implying the bound.
+The low-sheet partner map $j\mapsto2h+1-j$ permutes
+all sheets, so averaging over $j$ yields
+$2L+2|C_h|\le1$ for each $h$. Averaging over $h$
+gives $L+H\le1/2$, the physical measure of $S$.
+The proof applies to completed-Haar measurable sheet
+sets; no whole sumset measurability is needed in the
+translate argument.
+\end{proof}
+
+\section{Projection induction}
+\begin{theorem}
+Under the stated terminal-only local certificate,
+$|X|\le2^{-d}$, irrespective of the terminal dimension $e$.
+In particular with fixed or sublinear terminal overhead
+this architecture has asymptotic volume root at most $1/2$,
+not a route to a strict sub-two binary loss coefficient.
+\end{theorem}
+\begin{proof}
+Fix a physical terminal $q\in\mathbb T^e$.
+The slice $X_q$ in the head coordinates is Borel.
+Let $P_i(q)$ be its projection onto the first $i$
+head coordinates (and the trivial one-point prefix for $i=0$
+when nonempty). These finite-dimensional projections are
+analytic, hence universally measurable, not necessarily
+Borel. Their fixed-prefix sections are analytic too.
+At any actual prefix $p$ the feasible next-coordinate fibre
+$S_{p,q}=\{x:(p,x)\in P_i(q)\}$ consists exactly of roots
+with terminal $q$ in the corresponding projection $R(p,x)$.
+If this fibre has a physical negative AP, each of the
+three projections contains the same $q$, contradicting
+the terminal-only condition. Thus the one-row lemma
+gives $|S_{p,q}|\le1/2$.
+Completed product Haar Fubini now gives
+$|P_i(q)|\le(1/2)|P_{i-1}(q)|$.
+Iterating yields $|X_q|=|P_d(q)|\le2^{-d}$.
+Finally Fubini for the original Borel set $X$ and
+normalized terminal Haar gives $|X|\le2^{-d}$.
+If the terminal dimension $e=o(d)$, including fixed $e$,
+the full-dimensional volume root is at most
+$\lim 2^{-d/(d+e)}=1/2$. (For terminal overhead proportional
+to head depth this displayed bound alone does not
+assert that root.)
+\end{proof}
+
+A usual local negative-root gate only excludes actual
+complete APs in the selection. It permits three projected
+terminal sets to share a terminal point if the
+intervening head completions cannot be chosen in AP.
+That is precisely the correlation intentionally
+discarded by the terminal-only certificate and is outside
+this theorem. The result does not imply a global 4c bound,
+or the same barrier for arbitrary stateful signed-height
+constructions. It establishes why varying terminal phases
+or affine constants alone, without actual later-head AP
+geometry, cannot produce a high head-volume rate in this
+model.
+
+\section*{Provenance}
+The general integer-sheet argument is a direct extension of
+the previously independently reviewed arbitrary physical
+sheet cross-fibre inequality (binary powers special case):
+\begin{center}\texttt{281d42e8e6c35762b4fc4544ca0fff95}\\\texttt{4a4ba7b15285940c252ff5d95f2f82a9}\end{center}
+\end{document}

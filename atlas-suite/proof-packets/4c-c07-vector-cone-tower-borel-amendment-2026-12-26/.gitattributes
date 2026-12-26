@@ -1,0 +1,4 @@
+amended-source.tex -text !eol whitespace=cr-at-eol
+amendment-receipt.json -text !eol whitespace=cr-at-eol
+independent-result.json -text !eol whitespace=cr-at-eol
+result.json -text !eol whitespace=cr-at-eol

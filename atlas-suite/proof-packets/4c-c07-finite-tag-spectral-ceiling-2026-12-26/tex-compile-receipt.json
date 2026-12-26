@@ -1,0 +1,16 @@
+{
+  "paper": {
+    "tex_sha256": "cf4afb8a2918cef8a118448f0265ab217cb50a65a4fb1b11d90fba475a104a2a",
+    "pdf_sha256": "3da72ded339c9b4d8b7bba481972a49a6c4043fc897f78b5c678b91fa98a50c3",
+    "isolated_tex_build_exit": 0,
+    "hbox_alerts": 0,
+    "scope": "typesetting only"
+  },
+  "extension": {
+    "tex_sha256": "50eab846cd3ec269f7fdd4a0b441991e2f3696a57a0267b51c0036731519a081",
+    "pdf_sha256": "ff730ea4d54dfe7d5c67cc694cb7ff7d96a90843a5f262331b78dfb711dbb58a",
+    "isolated_tex_build_exit": 0,
+    "hbox_alerts": 0,
+    "scope": "typesetting only"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "packets": {
+    "primary": {
+      "manifest": "21c5f91b28b85f80752b2318ed44039d15c1dc064f867f4896eb93fc559b7e53",
+      "members": {
+        "paper.tex": "a537ae33720b440967b1e04b1400454f139bd2678efe4814bcdfb3d7b3e5f951",
+        "README.md": "2f7fec0366307b710f3cb8c34f47e3abb930a0b2727503784819e1b592cc638c",
+        "result.json": "9a3ebfebbb8024b26e28d0ffdd0dd99119c4c502e756c38f08fdc94ef4de5cec",
+        "verify.py": "b049b76f10e7f20223a70099591698659efff3894234af52c9c5214e811aac0f"
+      }
+    },
+    "review": {
+      "manifest": "d047eb3b15ed865fa6600ace10a24795128b099d2c1beb2bf843956dc3a95d88",
+      "members": {
+        "README.md": "9ef1739aa166a17fb8476932e0f9a0f6fe50ce88027049011faff4eee48dfd57",
+        "result.json": "f2f444ec8af08c4cac1028dfbfb2c50f26b86db6028a83ede1c5cc60a46fe329",
+        "verify.py": "c2396df405426fa50562b2fab1e4847c2eb1df187ecb44065c3609710061afab"
+      }
+    }
+  },
+  "projections": [
+    {
+      "packet": "primary",
+      "original": "paper.tex",
+      "original_sha256": "a537ae33720b440967b1e04b1400454f139bd2678efe4814bcdfb3d7b3e5f951",
+      "public": "paper.tex",
+      "public_sha256": "45b3953ecb2d86b9006b8c3f53bf64c33a5cc5cc724c2199607c9ee2bf42030b",
+      "transformation": "typesetting and attribution metadata only; proof unchanged"
+    },
+    {
+      "packet": "primary",
+      "original": "verify.py",
+      "original_sha256": "b049b76f10e7f20223a70099591698659efff3894234af52c9c5214e811aac0f",
+      "public": "verify-primary.py",
+      "public_sha256": "cc5b33c504c69d50f1f5f8e41f116d4653de26b68d2c261124a13b40d6250dc6",
+      "transformation": "remove private predecessor file traversal; arithmetic unchanged"
+    },
+    {
+      "packet": "primary",
+      "original": "result.json",
+      "original_sha256": "9a3ebfebbb8024b26e28d0ffdd0dd99119c4c502e756c38f08fdc94ef4de5cec",
+      "public": "primary-receipt.json",
+      "public_sha256": "9a3ebfebbb8024b26e28d0ffdd0dd99119c4c502e756c38f08fdc94ef4de5cec",
+      "transformation": "exact"
+    },
+    {
+      "packet": "review",
+      "original": "README.md",
+      "original_sha256": "9ef1739aa166a17fb8476932e0f9a0f6fe50ce88027049011faff4eee48dfd57",
+      "public": "independent-review.md",
+      "public_sha256": "9ef1739aa166a17fb8476932e0f9a0f6fe50ce88027049011faff4eee48dfd57",
+      "transformation": "exact"
+    },
+    {
+      "packet": "review",
+      "original": "verify.py",
+      "original_sha256": "c2396df405426fa50562b2fab1e4847c2eb1df187ecb44065c3609710061afab",
+      "public": "verify-review.py",
+      "public_sha256": "446e8348ceb1c3e61fddb5aeec8aad4d71dad6e8cd6b7fa41f17effe4cf44dc7",
+      "transformation": "remove private predecessor file traversal; arithmetic unchanged"
+    },
+    {
+      "packet": "review",
+      "original": "result.json",
+      "original_sha256": "f2f444ec8af08c4cac1028dfbfb2c50f26b86db6028a83ede1c5cc60a46fe329",
+      "public": "review-receipt.json",
+      "public_sha256": "f2f444ec8af08c4cac1028dfbfb2c50f26b86db6028a83ede1c5cc60a46fe329",
+      "transformation": "exact"
+    }
+  ]
+}

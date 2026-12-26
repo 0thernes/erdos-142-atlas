@@ -96,7 +96,11 @@ groups=[
 ('4c-c07-zero-shift-reservoir-depletion-2026-12-26', '4c: zero-shift reservoir depletion', 'Exact fixed constant-child zero-shift prepend depletion; quarter-shift counterexample to broader formula, no global claim.'),
 ('4c-c07-shifted-reservoir-maximal-depletion-2026-12-26', '4c: shifted finite reservoir renewal and maximal depletion', 'Exact finite stages 0–6 and adaptive all-shift maximal constant-child asymptotic volume root 1/2; partial choice excluded from maximal theorem.'),
 ('4c-c07-partial-reservoir-spectral-barrier-2026-12-26', '4c: partial reservoir spectral barrier', 'Arbitrary shifts/partial measurable choices under constant-child operator imply R=(1+sqrt17)/8; variable-root control outside premise, no global or improved rate.'),
-('4c-c07-variable-high-spectral-barriers-2026-12-26', '4c: variable-high spectral barriers', 'Variable-high constant-low operator fixed and arbitrary shift recurrence roots, sharpened uniform prefactors; no variable-low, other operator or general coefficient claim.')]
+('4c-c07-variable-high-spectral-barriers-2026-12-26', '4c: variable-high spectral barriers', 'Variable-high constant-low operator fixed and arbitrary shift recurrence roots, sharpened uniform prefactors; no variable-low, other operator or general coefficient claim.'),
+('4c-c07-literal-hbase-2026-12-26', '4c: literal continuous ordinary hBase', 'Actual ordinary-low zero-memory reachable-state hBase literal theorem locally compiled; independent static review, no full fresh replay or other five gates/global coefficient.'),
+('4c-c07-terminal-only-projection-barrier-2026-12-26', '4c: terminal-only projection barrier', 'Signed affine sheet map under common terminal-only prefix assumption: volume cap 2^(-d); actual correlated later-head counterexample excludes broader scope.'),
+('4c-c07-vector-cone-tower-borel-amendment-2026-12-26', '4c: corrected vector/cone tower', 'Borel amendment for actual vector-cone family, scalar rate .580505 weaker incumbent; historical unamended premise explicit erratum, no global or full Lean.'),
+('4c-c07-finite-tag-spectral-ceiling-2026-12-26', '4c: finite deterministic tag spectral ceiling', 'Constant-profile L/H deterministic tag operator under low closure, reversed-empty extension, generator-only counterexample; exact spectral cap (7+sqrt97)/32, no continuous-state or global claim.')]
 records=[]
 for slug,title,scope in groups:
  d=P/slug; raw=(d/'SHA256SUMS').read_bytes(); manifest={}

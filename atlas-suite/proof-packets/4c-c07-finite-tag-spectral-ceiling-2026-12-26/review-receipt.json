@@ -1,0 +1,58 @@
+{
+  "primary_manifest": "72597cb2b7137af62fb14ebd53f3370d30ee88c543d2011f5f2030a5b07f4ba6",
+  "primary_members": 4,
+  "tag_graphs": 746,
+  "valid_quarter_width_cases": 129242,
+  "valid_distinct_matrices": 7035,
+  "principal_minor_checks": 902696,
+  "zero_width_cases": 60974,
+  "bracket_controls": 14641,
+  "without_low_closure_counterexample": {
+    "L": [
+      0,
+      0
+    ],
+    "H": [
+      1,
+      1
+    ],
+    "widths_quarters": [
+      5,
+      1
+    ],
+    "raw_relation": [
+      [
+        0,
+        1
+      ]
+    ],
+    "closed_relation": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "matrix_times4": [
+      [
+        4,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "det_scaled": [
+      18,
+      -2
+    ]
+  },
+  "negative_raw_width_counterexample": null,
+  "negative_raw_width_cases": 552976,
+  "negative_width_principal_minor_checks": 3866776,
+  "scope": "exact quarter-grid model controls; general theorem proof separate, no continuous-state/global ceiling"
+}

@@ -1,0 +1,7 @@
+# Mandatory measurability amendment
+
+The immutable original (c6a06da9663e8a6b8ff7bd0e6ed887207142ae642c1a1d4e007c7fb87f916e0b) is corrected by an explicit componentwise Borel hypothesis on F on its relevant convex domain. Alternatively, a finite convex function on an open convex neighborhood is continuous there. Convexity alone on arbitrary non-open domains does not imply Borel measurability.
+
+For a counterexample, choose a non-Borel subset A of the unit circle. On the closed unit disk times R let F(x,w)=1_A(x). It is finite and convex: for distinct disk points a strict convex combination is interior, where F=0; for coincident disk points equality holds. It satisfies F(0,1/6)=0 but is not Borel, since restriction to the closed boundary at fixed w is not Borel. This refutes the automatic Borel implication, not the geometric inequalities, not the existence of other Borel tower families, and not any assertion that a given root reaches pathological states.
+
+With the amendment all deterministic child maps are Borel, hence all finite-depth accepted history sets and operator integrals satisfy the compact-mesh transfer's measurability requirements. The actual scalar member has s=0, so F is absent and the original exact rate 116101/200000 is unaffected. This rate is weaker than the incumbent; no record or new Lean claim. Independent review 76b7fdab9ad2ad5d12a53e1afe60480f887b10d2f8c80a44bdd4e4676929c30c verified the exact scalar arithmetic and proposed this amendment.

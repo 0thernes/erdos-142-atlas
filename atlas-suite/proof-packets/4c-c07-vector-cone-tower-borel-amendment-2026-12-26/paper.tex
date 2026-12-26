@@ -1,0 +1,220 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Vector/cone sum-state tower]{Vector and convex-cone sum-state towers with an exact scalar sub-eigenfunction}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\email{ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Generic geometric family}
+This is a generalization of the linear sum-state mechanism
+of geometric Behrend constructions, not a claim that
+state-memory towers are new. Work with physical representatives
+$X=w+1/10\in(0,1)$, so $w\in(-1/10,9/10)$.
+The ordinary high tail map in physical coordinates is
+$G(X)=4/5-2X\pmod1$, which acts as $w\mapsto
+1/2-2w\pmod1$ in the shifted coordinates.
+The low tail map is identity.
+
+Let $D$ be a compact state domain in $\mathbb R^r\times
+\mathbb R^s$, with state $(x,h)$, containing a root state
+$(0,0)$. Let $M$ be a real $r\times r$ matrix, $b\in
+\mathbb R^r$, and $B$ an entrywise nonnegative
+$s\times s$ matrix. Let each component of the function
+$F(x,w)$ be Borel measurable on the relevant convex domain, and convex
+on that domain containing all
+arguments and their averages used below, with
+$F(0,1/6)\ge0$ componentwise.
+When $s=0$, omit the memory quantities.
+Choose Borel lower endpoint $p(x,h)$ and upper endpoint
+$U(x,h)$ with
+\[
+ p(x,h)\ge\ell\cdot x+\alpha\cdot h,\qquad
+ U(x,h)\le1/2+u\cdot x-\beta\cdot h,\qquad
+ \alpha,\beta\ge0
+\]
+componentwise. Low heads have
+$w\in(p,p+1/2)$, high heads
+$w\in(p+1/2,p+3/4)$, both additionally restricted by
+$-1/10<w<9/10$ and $w<U$.
+Use the child maps
+\[
+ \begin{aligned}
+ S_L(x,h,w)&=(Mx+b(w-1/6),\ Bh+F(x,w)),\\
+ S_H(x,h,w)&=(-2Mx-2b(w-2/3),\ -2Bh-2F(x,w-1/2)).
+ \end{aligned}
+\]
+Accept each head only when its child state lies in $D$.
+The tower of $d$ heads plus one terminal is defined
+recursively by these intervals and child maps, attaching
+the complete next tower through the low or high tail map.
+The terminal interval is $w\in(1/6,1/2)$, of physical
+length $1/3$, independent of state.
+All selections are Borel, all high tail maps preserve
+Haar, and finite-depth membership uses only deterministic
+state transitions and fixed integer affine maps along
+ordinary histories.
+
+\begin{lemma}[Triple-sum invariant]
+If three states in $D$ satisfy
+$\sum_i x_i=0$ and $\sum_i h_i\ge0$ componentwise,
+then no three points in their respective complete towers
+sum, coordinatewise modulo one in shifted $w$ coordinates,
+to the all-half vector.
+\end{lemma}
+\begin{proof}
+For the terminal interval the three-coordinate sum lies
+strictly between $1/2$ and $3/2$, excluding a sum
+congruent to $1/2$.
+Induct on remaining heads. At the first heads the
+assumed state conditions give $\sum p_i\ge0$ and
+$\sum U_i\le3/2$. Thus the three selected real heads
+sum strictly between zero and $3/2$; congruence to
+$1/2$ forces sum exactly $1/2$.
+If any selected head is high, it exceeds its $p_i+1/2$
+while the others exceed their $p_j$, forcing sum
+strictly greater than $1/2$, contradiction.
+All three heads are therefore low.
+Their next $x$-states sum to zero by the displayed
+linear child formula. Their next $h$ sum is
+$B\sum h_i+\sum F(x_i,w_i)\ge0$ by nonnegativity of
+$B$ and Jensen at mean $(0,1/6)$.
+Every child is in $D$ by acceptance.
+Low tails leave the congruent triple-sum target unchanged,
+so induction excludes the remaining triple.
+\end{proof}
+
+\begin{lemma}[Actual common-prefix negative gate]
+For three physical AP points in a tower with any common
+state in $D$, the current shifted real head carry cannot
+be $-1$. The same holds at any later row where preceding
+effective representatives are equal.
+\end{lemma}
+\begin{proof}
+For a common state, a negative real head AP has endpoint
+heads $w_1,w_3$ and midpoint $v$ with
+$w_1+w_3=2v-1$. Within the common $3/4$-window it forces
+both endpoints low and midpoint high: a low midpoint
+would make the right side below $2p$; a high endpoint
+would make the left side above $2p+1/2$ while the
+right side is below $2p+1/2$.
+The shifted suffixes, after the midpoint high transformation
+and the two endpoint low transformations, must have
+coordinatewise sum congruent to $1/2$.
+The two low child $x$-states plus the high child $x$-state
+sum to zero because $w_1+w_3=2v-1$.
+Their $h$ sum equals
+$F(x,w_1)+F(x,w_3)-2F(x,v-1/2)$, nonnegative by
+convexity (the $Bh$ terms cancel).
+Apply the triple-sum lemma to the actual complete child
+towers. At equal preceding effective representatives
+and common initial state, deterministic transitions give
+the same current state and earlier ordinary history;
+their common affine maps preserve the actual AP equation.
+This is precisely the local transformed-prefix condition.
+Current label is also deterministic at equal state and rep.
+\end{proof}
+The hypotheses of the preceding compact mesh localization
+then yield an all-$N$ transfer for any positive fixed-depth
+tower volume: nonzero history-fixed multipliers are
+$(-2)^k$, score representatives are $w+1/10$, and finite
+Borel ordinary histories admit compact history cores.
+No global earlier-real-carry assumption is required.
+
+\section{Volume operator and exact sub-eigenfunction}
+For $g:D\to[0,1]$ Borel let
+\[
+ Rg(x,h)=\int_{I_L(x,h)}g(S_L(x,h,w))\,dw+
+          \int_{I_H(x,h)}g(S_H(x,h,w))\,dw,
+\]
+where the intervals (possibly clipped to smaller Borel sets)
+include the physical and child-domain restrictions.
+The operator is positive and monotone. Haar preservation
+gives $V_0=1/3$, $V_{d+1}=R V_d$ for the tower volumes.
+If $g$ is nonnegative, bounded by one, $g(0,0)>0$,
+and $Rg\ge\lambda g$ everywhere on $D$,
+induction gives $V_d(0,0)\ge\lambda^d g(0,0)/3$.
+The actual all-$N$ compact mesh transfer, fixed depth
+first and then depth going to infinity, yields
+$C_{4c}\le2\sqrt{2\log_2(1/\lambda)}$.
+
+\begin{theorem}
+The included exact scalar state member (no $h$ memory)
+has a rational piecewise-affine endpoint policy and
+rational piecewise-linear sub-eigenfunction attaining
+$\lambda=116101/200000=0.580505$.
+This is a valid all-scale lower volume rate for this
+specific state tower; it is weaker than the existing
+incumbent rate, not a leaderboard improvement.
+\end{theorem}
+\begin{proof}
+State interval and scalar parameters are
+\[
+\begin{gathered}
+ L=-10413/10000,\quad R=4091/5000,\quad M=-5107/20000,\\
+ b=2,\quad u=14343/20000,\quad \ell=4493/100000.
+\end{gathered}
+\]
+The certificate file contains $601$ uniformly spaced
+state knots, exact rational $g_i$ with common denominator
+$10^9$, and endpoint offsets with denominator $800$.
+On each cell let $g$ interpolate its neighboring $g_i$,
+and $p(x)=\ell x+$ the linear interpolation of its
+nonnegative offsets. Thus $p(x)\ge\ell x$ and
+$U(x)=1/2+ux$ identically.
+The verifier checks $0\le g\le1$ and exact positive
+root value.
+
+For transparency the continuous verification is not
+a grid-only test. The child-domain clipping makes each
+low/high interval endpoint a maximum or minimum of
+explicit rational affine functions of $x$ (including
+$-1/10,9/10,p,p+1/2,p+3/4,U$ and the bounds
+obtained by solving the affine child constraint).
+Split each state cell at every pairwise breakpoint
+of its endpoint functions. On the resulting intervals
+the active bounds, and the empty/nonempty branch
+condition, are exact. Every child endpoint is affine;
+split additionally where a child endpoint crosses
+a knot of $g$. The integral of the piecewise-linear
+$g$ from $L$ to a child endpoint is a quadratic
+polynomial on each resulting subinterval, computed
+exactly by its trapezoid cumulative and local linear
+antiderivative. Low branch integral is half the
+primitive difference (slope $2$), high branch is
+one quarter of the reversed primitive difference
+(slope $-4$).
+Thus $Rg-\lambda g$ is a rational quadratic on
+each subinterval. Its minimum is at an endpoint
+or the interior vertex when the quadratic term
+is positive. The verifier checks all such extrema.
+Cells identically zero for $g$ are automatically
+valid by positivity of $R$. Endpoint choices of
+the continuous piecewise affine policy agree.
+The archived exact all-cell replay passes with
+504 positive cells and 1,512 refined subintervals.
+The data were conservatively adjusted at small
+boundary values after numerical discovery; no
+floating eigenvalue is used as proof.
+The higher mutation $0.580519$ is rejected by the
+same exact verifier, as expected from this certificate's
+scope.
+\end{proof}
+The exact comparison is $0.580505<
+580518528116805469013/10^{21}$.
+Hence this new state policy is near-competitive but weaker
+than the incumbent; no novelty or priority claim about
+the underlying scalar construction is made.
+The higher-dimensional and nonlinear-cone family has a
+rigorous geometric invariant but no certified better
+sub-eigenfunction here.
+
+\section*{Provenance}
+The compact transformed-prefix mesh transfer is sealed
+at \begin{center}\texttt{d899f095644f712a6ce08c608ea4f29b}\\\texttt{d4b1e763c16ef8add624d0dfaa29bbfe}\end{center}
+This standalone packet contains its own exact scalar arithmetic
+and proof. No new Lean kernel claim is made.
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Uniform Hinge Correction for the Literal Ordinary Zero-Memory Gain Gate in C07}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID: 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We report a source-bound locally compiled Lean proof of the ordinary-low zero-memory gain gate of the existing C07 construction. A uniform global concavity correction replaces a fine-cell-by-fine-cell continuous enclosure: an upper derivative increment bound and a total positive derivative jump budget give a single lower-chord allowance. Combined with the exact finite residual at every ordinary node and the true piecewise affine profile, this implies the source state inequality. We give the mathematical argument, exact scalar summaries, and fingerprints of the verified local proof and independent semantic review. The raw private source tables are not reproduced. This is a scoped proof receipt, not an independently fresh recursive kernel replay, an external registry acceptance, or a complete 4c theorem.
+\end{abstract}
+\noindent MSC2020: 11B25, 26A51, 68V15, 03B35.
+
+\section{The actual theorem and evidence scope}
+The literal C07 source defines a reachable-state predicate, a classification \texttt{nonOrd}, an effective coordinate \texttt{zEff}, an old base mass, an enabled cut mass, and a nonnegative kernel. The exact exported local theorem is
+\begin{verbatim}
+C07HBaseComplete.hBase_literal
+  (s : State) (hs : Reachable s)
+  (ho : nonOrd s = false) (hz : zEff s < z1) :
+  oldBase s + cutGain s <= kernel s.x 0
+\end{verbatim}
+Here \texttt{<=} is typographical transliteration of Lean's order relation. The conclusion refers to the actual source kernel at zero memory, not the kernel with the state's actual memory parameter. The hypotheses are the ordinary-low source gate's defining scope; no extra continuous approximation hypothesis occurs in the final theorem. The separate signed corrections and two high-state gates are outside this result. In particular, this receipt does not certify any change in an accepted lower-bound coefficient for Problem 4c.
+
+\section{Continuous lemma}
+\begin{lemma}[Uniform hinge chord]
+Let $K$ be continuous on a compact interval $I$, and differentiable off a finite exceptional set. Suppose the derivative $D$ satisfies $D(y)-D(x)\le M(y-x)$ for $x<y$ in an event-free interval, and at each interior event $s$ has one-sided limits with jump at most $w_s\ge0$. Assume the events are finite, all non-event exceptions can be crossed using the same derivative increment inequality, and $\sum_s w_s\le J$. For $a\le b$ in $I$ and $0\le t\le1$,
+\[
+ K((1-t)a+tb)\ge(1-t)K(a)+tK(b)
+ -\frac{M(b-a)^2}{8}-\frac{J(b-a)}{4},
+\]
+provided $M\ge0$.
+\end{lemma}
+\begin{proof}
+Put $F(x)=K(x)-Mx^2/2-\sum_s w_s\max(0,x-s)$. Away from exceptions its derivative is $D(x)-Mx-\sum_{s<x}w_s$. It is antitone between events, since the step sum is constant and the derivative increment assumption bounds the first difference. At every event its right-minus-left limit is at most zero. Thus comparison across the finitely many events, using the one-sided limits, proves antitonicity on nonexceptional points. Continuity and the finite-exception mean value theorem give concavity of $F$: adjacent secant slopes can be compared by splitting at the finite exceptional set and comparing the derivatives from each resulting open interval, then averaging by the subinterval lengths. The Jensen gap of $Mx^2/2$ is $M t(1-t)(b-a)^2/2\le M(b-a)^2/8$. A hinge outside $[a,b]$ has zero gap; for an inside hinge the gap is bounded by $t(1-t)(b-a)\le(b-a)/4$, by splitting according to the side of the mixture. Summing its nonnegative weighted gaps yields the displayed inequality.
+\end{proof}
+
+\section{Source binding and global constants}
+Set $N=98304$, $U=37000000000000000$, $\lambda=580518527690/10^{12}$ and $\epsilon=82/10^{12}$. The source primitive $P$ is the integral of a profile $V$ on its literal cells. The actual clipped zero-memory kernel $K$ is continuous on the ordinary interval $[-1/2,40464/N]$ and is represented by eight exact chart formulas with polynomial terms, affine pulls of $P$, and memory-linear multiples of such pulls. Their literal data are retained in the private proof corpus, not in this receipt.
+
+The proof bounds source secants across all complete and partial affine cells, joining equal one-sided values whenever no actual jump is crossed. For a nonzero affine pull $u=ax+b$, its signed change of $V$ over an event-free segment equals the argument change times a source secant slope. The primitive change is the same argument change times an interval-averaged profile value. Both formulas remain valid for $a<0$. Linear memory factors are treated by the product rule; signed interval products are bounded through minimum and maximum of endpoint products. A polynomial Horner enclosure bounds the remaining second derivative. The eight aggregate outward upper bounds, in units of $10^{-6}$, are
+\[
+\begin{gathered}
+740238,\ 547140,\ 337504,\ -13784,\\
+-672177,\ -257821,\ -1525417,\ -2116748.
+\end{gathered}
+\]
+Every one is at most $750000$. The actual derivative increment theorem therefore uses $M=3/4$ on event-free chart intervals, including arbitrary affine-cell crossings when no value jump occurs. This is a real inequality, not a derivative estimate from sampled nodes.
+
+The exact source partition has 89735 cells and 48 positive source value jumps. The source jump integer total is $19549406521$ in units $1/U$. Sign and argument-range guards for all 42 pulled terms, and exact symbolic bounds for all seven chart seams, give the total positive weight upper bound
+\[
+ \frac{6144}{10351}\frac{19549406521}{U}+\frac{25}{10^9}
+ =\frac{2026347322891}{5984171875000000000}<\frac4{10^7}=J.
+\]
+Thus the generic lemma directly applies to the actual continuous kernel. Its real derivative, every interior jump inequality, and corrected global concavity were locally compiled separately before the final scalar theorem. The source-bound exact proof checks both signs of affine pulls, including reversed one-sided limits, so an absolute slope factor is used for the value jump while the coefficient's sign is retained.
+
+\section{Finite node binding and exact scalar absorption}
+Write $x_i=i/N-1/2$ for $0\le i\le89616$. All 89617 actual node residuals were source-bound in 1694 local address-range checks (71 guarded batches), with a 12-module aggregate. Their theorem gives
+\[
+ K(x_i)-\lambda W(x_i)\ge\epsilon W(x_i)+G,
+ \qquad G=(\lambda+\epsilon)\frac{1430}{U}.
+\]
+This includes the final closed endpoint, although the ordinary-low state hypothesis is strict. For each lawful state, the actual source coordinate satisfies $|x|\le1/2$ and $Bx<z_1$ with the actual source factor $B=12288/10351$; the source threshold then gives $x<40464/N$. Thus $i=\lfloor N(x+1/2)\rfloor<89616$, and the source coarse index is $\lfloor i/8\rfloor$. To see the floor identity, write $i=8k+r$, $0\le r\le7$. Then $8k+r\le N(x+1/2)<8k+r+1\le8(k+1)$, and hence $k\le (N/8)(x+1/2)<k+1$. The source saturation is inactive in this domain. The actual profile $W$ is the affine interpolation of its two fine endpoints, each at least the actual nine-node coarse minimum $m$; consequently $W(x)\ge m$. The actual global bound $W(x)\ge79/500$ also holds here.
+
+For width $1/N$ the lemma gives the uniform loss
+\[
+ L_* = \frac{3/4}{8N^2}+\frac{4/10^7}{4N}.
+\]
+This is strictly smaller than each of the two official coarse-bin allowances
+\[
+ L_k=\frac{M_k}{8N^2}+\frac{25/10^9}{4N},\qquad
+ M_k=\begin{cases}995/1000,&k<6144,\\1217/1000,&k\ge6144.\end{cases}
+\]
+Exact arithmetic gives
+\[
+ \epsilon\frac{79}{500}+G-L_*=
+ \frac{12843502516351736131}{5683200000000000000000000000000}>0.
+\]
+The node inequalities, actual chord and actual interpolation therefore imply
+\begin{align*}
+ K(x)-\lambda W(x)&\ge\epsilon W(x)+G-L_*\\
+ &\ge\max\{0,\epsilon m-L_k\}.
+\end{align*}
+The two branches of the actual conservative cut rule are handled separately; even if the effective coordinate is below $z_1$, the conservative upper endpoint can cross that threshold and disable the cut. The displayed maximum bounds either branch. Actual child integrability and the signed primitive identity identify this scalar expression with the signed real kernel. Taking the nonnegative part yields the required order comparison with the actual nonnegative kernel: no equality between signed and positive-part integrands is needed. This establishes the named source-state theorem.
+
+\section{Proof architecture and verification boundary}
+The final three Lean modules supply corrected global concavity, the exact source-state scalar bridge, and the actual lower chord plus final theorem. The final axiom reports have only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. All ten named reports have local exit zero. The independently inspected semantic proof includes 358464 exact floor/physical-domain controls (all fine cells, four rational positions each). Of 311 locally inspected transitive modules, 310 had source and compiled-artifact provenance through a selected manifest or current local receipts; one older selector proof has historical exit-zero evidence but lacked a contemporaneous standalone manifest. This is a provenance limitation, not a demonstrated mathematical error. The package/core import boundary was inspected but the entire Mathlib dependency tree was not independently reconstructed.
+
+The exact fresh attempt was interrupted by the 300-second time guard, at 300.7609858 seconds, with empty standard output and error. No fresh success and no reported mathematical rejection occurred. A full independent fresh recursive replay and the complete joined all-state transfer theorem are separate milestones. The companion \texttt{source-provenance.json} lists immutable predecessor manifests, final source/compiled-artifact/log fingerprints and the independent semantic audit. The portable script checks the public arithmetic summaries and generic synthetic chord and index controls; it does not rerun the private source proof or Lean kernel. No private source arrays, chart coefficients, binaries or environment paths are part of this release candidate.
+
+\section*{Attribution and references}
+Original mathematical exposition and proof-development coordination: Alexander Stephen Donahue, with OpenAI ChatGPT/Dot AI assistance, using the prior literal C07 construction and proof corpus. This is an additive report of an ordinary source gate and does not claim authorship of all underlying methods or external results. The mathematical context is Erd\H{o}s Problem 142 (\url{https://www.erdosproblems.com/142}) and the source construction in the project's existing row-memory work. The repo and profile digests are provenance, not a new DOI, software archive identifier, external peer review or priority finding. The relevant Lean 4 and Mathlib environment is pinned in the companion provenance record.
+\end{document}

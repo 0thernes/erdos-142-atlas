@@ -1,0 +1,16 @@
+{
+  "status": "PASS_WITH_GENERIC_BOREL_AMENDMENT",
+  "primary_manifest": "c6a06da9663e8a6b8ff7bd0e6ed887207142ae642c1a1d4e007c7fb87f916e0b",
+  "transfer_manifest": "d899f095644f712a6ce08c608ea4f29bd4b1e763c16ef8add624d0dfaa29bbfe",
+  "exact_interpolated_subintervals": 1512,
+  "extra_1_3_controls": 1512,
+  "mutation_rejected": 1428,
+  "positive_cells": 504,
+  "zero_cells": 96,
+  "margin": "2855895466476670573643930263/186802524122368970368800000000000000",
+  "root_f": "2479333330671/3719000000000",
+  "negative_carry_identity_controls": 165,
+  "lambda": "116101/200000",
+  "coefficient_approx_diagnostic": 2.505385561603101,
+  "scope": "Scalar certificate independently exact; vector family requires Borel F (or open-domain finite convex F). No new record or Lean."
+}

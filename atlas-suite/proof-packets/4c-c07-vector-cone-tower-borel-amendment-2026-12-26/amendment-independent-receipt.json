@@ -1,0 +1,42 @@
+{
+  "manifest_members": 12,
+  "pins": {
+    "original": "c6a06da9663e8a6b8ff7bd0e6ed887207142ae642c1a1d4e007c7fb87f916e0b",
+    "review": "76b7fdab9ad2ad5d12a53e1afe60480f887b10d2f8c80a44bdd4e4676929c30c",
+    "amendment": "84677f985fd90de7b97ce3a646230947abd2046f3ebbc71ab714058d9caf0e5a"
+  },
+  "single_exact_premise_replacement": true,
+  "amendment_original_replay": {
+    "arithmetic_replay": {
+      "exact_quadratic_subintervals": 1512,
+      "min_positive_margin": "2855895466476670573643930263/186802524122368970368800000000000000",
+      "mutation_rate": "580519/1000000",
+      "mutation_rejected_subintervals": 1428,
+      "positive_cells": 504,
+      "proof_scope": "scalar member of vector/cone state family, exact subeigenfunction, weaker than incumbent",
+      "rate": "116101/200000",
+      "root_f": "2479333330671/3719000000000",
+      "zero_minima": 0
+    },
+    "original_manifest": "c6a06da9663e8a6b8ff7bd0e6ed887207142ae642c1a1d4e007c7fb87f916e0b",
+    "review_manifest": "76b7fdab9ad2ad5d12a53e1afe60480f887b10d2f8c80a44bdd4e4676929c30c",
+    "single_premise_replacement": true
+  },
+  "independent_scalar_replay": {
+    "status": "PASS_WITH_GENERIC_BOREL_AMENDMENT",
+    "primary_manifest": "c6a06da9663e8a6b8ff7bd0e6ed887207142ae642c1a1d4e007c7fb87f916e0b",
+    "transfer_manifest": "d899f095644f712a6ce08c608ea4f29bd4b1e763c16ef8add624d0dfaa29bbfe",
+    "exact_interpolated_subintervals": 1512,
+    "extra_1_3_controls": 1512,
+    "mutation_rejected": 1428,
+    "positive_cells": 504,
+    "zero_cells": 96,
+    "margin": "2855895466476670573643930263/186802524122368970368800000000000000",
+    "root_f": "2479333330671/3719000000000",
+    "negative_carry_identity_controls": 165,
+    "lambda": "116101/200000",
+    "coefficient_approx_diagnostic": 2.505385561603101,
+    "scope": "Scalar certificate independently exact; vector family requires Borel F (or open-domain finite convex F). No new record or Lean."
+  },
+  "scope": "Borel evaluation qualification only, scalar s=0 unchanged, no Lean/global"
+}
