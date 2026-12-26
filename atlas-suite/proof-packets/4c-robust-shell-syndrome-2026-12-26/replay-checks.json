@@ -1,0 +1,71 @@
+{
+  "scope": "Python finite controls only, not analytical proof; disposable private copy; original staged source unchanged",
+  "results": [
+    {
+      "path": "robust-base/verify.py",
+      "result": "robust-base/result.json",
+      "exit": 0,
+      "seconds": 4.125,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "17be988bed47c74497436f4f305fb736217190138333a759b84465b2e1d56b84",
+      "stdout_sha256": "17be988bed47c74497436f4f305fb736217190138333a759b84465b2e1d56b84",
+      "stderr_empty": true
+    },
+    {
+      "path": "robust-refinement/verify-refinement.py",
+      "result": "robust-refinement/refinement-result.json",
+      "exit": 0,
+      "seconds": 3.141,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "32f0ca7bbb99ea14c8825cf90a27c9fda77858db6396c83d40f0f101bc641b03",
+      "stdout_sha256": "32f0ca7bbb99ea14c8825cf90a27c9fda77858db6396c83d40f0f101bc641b03",
+      "stderr_empty": true
+    },
+    {
+      "path": "robust-refinement/verify-topstep.py",
+      "result": "robust-refinement/topstep-result.json",
+      "exit": 0,
+      "seconds": 0.25,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "d712f46641ea8e4bbc53452e99d4a4dc39463d962fccfe3b42acbbecc68e3f2e",
+      "stdout_sha256": "d712f46641ea8e4bbc53452e99d4a4dc39463d962fccfe3b42acbbecc68e3f2e",
+      "stderr_empty": true
+    },
+    {
+      "path": "proper-syndrome/verify.py",
+      "result": "proper-syndrome/replay.json",
+      "exit": 0,
+      "seconds": 1.39,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "10450fe3208dce3d1b53d7815903fcec12948cf9df918bcda073a804b2fa9cfc",
+      "stdout_sha256": "3abe08b64290fd8706d9f5af29533e698d3d3bfc060a60dc8083b2c9dfe72dc0",
+      "stderr_empty": true
+    },
+    {
+      "path": "proper-syndrome/moment-replay.py",
+      "result": "proper-syndrome/moment-replay.json",
+      "exit": 0,
+      "seconds": 1.157,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "becb291def780d325f0fc38b265880f6502df0d69e502fb299351e077ada4a7a",
+      "stdout_sha256": "c2749c43e42db4e92c68435a3757ddd960b5b0d39be6593c0b45c47d4a1c8810",
+      "stderr_empty": true
+    },
+    {
+      "path": "reflected-blocks/verify.py",
+      "result": "reflected-blocks/result.json",
+      "exit": 0,
+      "seconds": 0.093,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "c3614561742e107393766340627c1524901ffb6d6220cf0156eeeea6a3d966e0",
+      "stdout_sha256": "5aded87fe11461e23ae775262dbab709c7d8c786d91e90fd1ee4d986b7d2749b",
+      "stderr_empty": true
+    }
+  ]
+}

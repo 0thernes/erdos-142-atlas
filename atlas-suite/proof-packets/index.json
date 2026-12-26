@@ -388,6 +388,20 @@
       "scope": "Exact leading AP incidence exponent 1 extends to all radices divisible by four for the specified complete near-largest shells, exact finite invariant core spectral brackets and adaptive lower approximation with errata, and original corners-theorem bridge for restricted nonlinear parity scores. No unrestricted obstruction or improved global coefficient.",
       "members": 34,
       "manifestSha256": "09bfde6599505312be492b56eddd9ad04516c900b93a4db83fe480066ef68d9b"
+    },
+    {
+      "slug": "4c-robust-shell-syndrome-2026-12-26",
+      "title": "4c: central full-digit shell deletion and proper parity-state checksum experiments",
+      "scope": "Central complete full-digit even-radix shells require asymptotically at least one-third deletion under the stated central band; constant fraction, not density exponent. Separately exact finite proper-subfibre and carry-moment certificates in 3/4 parity-state parent and reflected block interface. No new global coefficient or unrestricted obstruction.",
+      "members": 32,
+      "manifestSha256": "3642aa4bb7fbdfe5fbb78b6c57ae1774576b33cae1197f7b832eaba530f16923"
+    },
+    {
+      "slug": "4c-selected-checksum-parity-cube-2026-12-26",
+      "title": "4c: selected odd-group checksum incidence and nonlinear parity-profile obstructions",
+      "scope": "Every attained odd-order subexponential position-linear checksum label in the specified complete central 3/4 parent shell has high AP incidence; nonlinear parity-only label complexity and restricted canonical profile-count losses. Not an independence-number or mass bound, no arbitrary proper-subfibre obstruction or new global coefficient.",
+      "members": 27,
+      "manifestSha256": "024517565a0cd8ebb6f5ae79d11ed00959a4da1ba1e66710225dcadaff59b165"
     }
   ]
 }

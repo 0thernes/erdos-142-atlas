@@ -1,0 +1,451 @@
+{
+  "status": "PASS",
+  "modular_zero_checksum_vector_checks": 1300,
+  "group_cases": [
+    {
+      "moduli": [
+        1
+      ],
+      "mode": "zero",
+      "reserve": 3,
+      "exponent": 1,
+      "targets": 1
+    },
+    {
+      "moduli": [
+        1
+      ],
+      "mode": "random",
+      "reserve": 3,
+      "exponent": 1,
+      "targets": 1
+    },
+    {
+      "moduli": [
+        1
+      ],
+      "mode": "sparse",
+      "reserve": 3,
+      "exponent": 1,
+      "targets": 1
+    },
+    {
+      "moduli": [
+        1
+      ],
+      "mode": "repeated",
+      "reserve": 3,
+      "exponent": 1,
+      "targets": 1
+    },
+    {
+      "moduli": [
+        3
+      ],
+      "mode": "zero",
+      "reserve": 7,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3
+      ],
+      "mode": "random",
+      "reserve": 7,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3
+      ],
+      "mode": "sparse",
+      "reserve": 7,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3
+      ],
+      "mode": "repeated",
+      "reserve": 7,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        9
+      ],
+      "mode": "zero",
+      "reserve": 11,
+      "exponent": 9,
+      "targets": 81
+    },
+    {
+      "moduli": [
+        9
+      ],
+      "mode": "random",
+      "reserve": 11,
+      "exponent": 9,
+      "targets": 81
+    },
+    {
+      "moduli": [
+        9
+      ],
+      "mode": "sparse",
+      "reserve": 11,
+      "exponent": 9,
+      "targets": 81
+    },
+    {
+      "moduli": [
+        9
+      ],
+      "mode": "repeated",
+      "reserve": 11,
+      "exponent": 9,
+      "targets": 81
+    },
+    {
+      "moduli": [
+        3,
+        3
+      ],
+      "mode": "zero",
+      "reserve": 11,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3,
+        3
+      ],
+      "mode": "random",
+      "reserve": 11,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3,
+        3
+      ],
+      "mode": "sparse",
+      "reserve": 11,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3,
+        3
+      ],
+      "mode": "repeated",
+      "reserve": 11,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        5,
+        9
+      ],
+      "mode": "zero",
+      "reserve": 15,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        5,
+        9
+      ],
+      "mode": "random",
+      "reserve": 15,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        5,
+        9
+      ],
+      "mode": "sparse",
+      "reserve": 15,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        5,
+        9
+      ],
+      "mode": "repeated",
+      "reserve": 15,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        27
+      ],
+      "mode": "zero",
+      "reserve": 19,
+      "exponent": 27,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        27
+      ],
+      "mode": "random",
+      "reserve": 19,
+      "exponent": 27,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        27
+      ],
+      "mode": "sparse",
+      "reserve": 19,
+      "exponent": 27,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        27
+      ],
+      "mode": "repeated",
+      "reserve": 19,
+      "exponent": 27,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        3
+      ],
+      "mode": "zero",
+      "reserve": 13,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        3
+      ],
+      "mode": "random",
+      "reserve": 13,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        3
+      ],
+      "mode": "sparse",
+      "reserve": 13,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        3
+      ],
+      "mode": "repeated",
+      "reserve": 13,
+      "exponent": 3,
+      "targets": 9
+    },
+    {
+      "moduli": [
+        5,
+        7
+      ],
+      "mode": "zero",
+      "reserve": 15,
+      "exponent": 35,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        5,
+        7
+      ],
+      "mode": "random",
+      "reserve": 15,
+      "exponent": 35,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        5,
+        7
+      ],
+      "mode": "sparse",
+      "reserve": 15,
+      "exponent": 35,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        5,
+        7
+      ],
+      "mode": "repeated",
+      "reserve": 15,
+      "exponent": 35,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        9,
+        5
+      ],
+      "mode": "zero",
+      "reserve": 19,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        9,
+        5
+      ],
+      "mode": "random",
+      "reserve": 19,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        9,
+        5
+      ],
+      "mode": "sparse",
+      "reserve": 19,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        9,
+        5
+      ],
+      "mode": "repeated",
+      "reserve": 19,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        25
+      ],
+      "mode": "zero",
+      "reserve": 19,
+      "exponent": 225,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        25
+      ],
+      "mode": "random",
+      "reserve": 19,
+      "exponent": 225,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        25
+      ],
+      "mode": "sparse",
+      "reserve": 19,
+      "exponent": 225,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        9,
+        25
+      ],
+      "mode": "repeated",
+      "reserve": 19,
+      "exponent": 225,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        9,
+        5
+      ],
+      "mode": "zero",
+      "reserve": 21,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        9,
+        5
+      ],
+      "mode": "random",
+      "reserve": 21,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        9,
+        5
+      ],
+      "mode": "sparse",
+      "reserve": 21,
+      "exponent": 45,
+      "targets": 36
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        9,
+        5
+      ],
+      "mode": "repeated",
+      "reserve": 21,
+      "exponent": 45,
+      "targets": 36
+    }
+  ],
+  "scope": "exact finite modular lemma controls, not asymptotic proof"
+}

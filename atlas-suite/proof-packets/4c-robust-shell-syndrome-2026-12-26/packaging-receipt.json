@@ -1,0 +1,12 @@
+{
+  "source_member_hashes_verified": 25,
+  "selected_files_verified": 21,
+  "changed_portable_or_review_prose": 3,
+  "finite_replays_passed": 6,
+  "result_json_exact": 6,
+  "result_bytes_equal": 6,
+  "displayed_private_path_or_secret_patterns": [],
+  "control_chars": [],
+  "private_worker_names": [],
+  "scope": "private staged candidate only; no public push, no canonical edits, no Lean claim"
+}

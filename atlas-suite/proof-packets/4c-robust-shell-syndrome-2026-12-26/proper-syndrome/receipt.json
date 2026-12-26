@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-26T01:17:57.039950+00:00",
+  "ordinaryAndOptimizedReplay": "byte equal",
+  "replaySha256": "10450fe3208dce3d1b53d7815903fcec12948cf9df918bcda073a804b2fa9cfc",
+  "momentReplaySha256": "becb291def780d325f0fc38b265880f6502df0d69e502fb299351e077ada4a7a",
+  "sourceIncidenceManifest": "d68cad1d5db896a8fb06cdc16e2fc7eb3334c9ebcb599225389abff146b75147",
+  "reflectedFamilyManifest": "8a2500bd0dfc1c4a3c989aae2bde2063d394c4ab283878eae6cfc8de43de1868",
+  "scope": "finite proper subfibres, exact carry moment theorem and aggregate checksum barrier; chosen label incidence asymptotic open"
+}

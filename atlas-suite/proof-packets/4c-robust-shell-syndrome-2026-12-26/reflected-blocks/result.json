@@ -1,0 +1,486 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "B": 16384,
+      "plus_score": 2592543553,
+      "minus_score": 733703800,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2564078613,
+      "minus_score": 776275548,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2555027709,
+      "minus_score": 785442540,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2591837037,
+      "minus_score": 731293452,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2570935281,
+      "minus_score": 760851336,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2574422641,
+      "minus_score": 772268068,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2573306177,
+      "minus_score": 762960104,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2566233189,
+      "minus_score": 769976496,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2571719125,
+      "minus_score": 769826680,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2577794637,
+      "minus_score": 751589820,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2553287417,
+      "minus_score": 789403532,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2567059797,
+      "minus_score": 781746948,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2571387077,
+      "minus_score": 768904844,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2615557665,
+      "minus_score": 701867628,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2599562865,
+      "minus_score": 720932448,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2590892129,
+      "minus_score": 734739188,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2600675597,
+      "minus_score": 720800072,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2601159621,
+      "minus_score": 718990476,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2572783029,
+      "minus_score": 772332288,
+      "length": 22
+    },
+    {
+      "B": 16384,
+      "plus_score": 2603464917,
+      "minus_score": 716708532,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2617537405,
+      "minus_score": 701806980,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2560810005,
+      "minus_score": 784631272,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2580695581,
+      "minus_score": 750570844,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2626167529,
+      "minus_score": 691362636,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2562569581,
+      "minus_score": 780360432,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2553267953,
+      "minus_score": 791706424,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2551692149,
+      "minus_score": 807107552,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2596816289,
+      "minus_score": 729132548,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2588717545,
+      "minus_score": 738469572,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2582743217,
+      "minus_score": 764482668,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2562957881,
+      "minus_score": 779306676,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2582685421,
+      "minus_score": 748037872,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2555998317,
+      "minus_score": 790503908,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2563650533,
+      "minus_score": 790290364,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2563941125,
+      "minus_score": 774325052,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2553178477,
+      "minus_score": 798892776,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2581860477,
+      "minus_score": 749965944,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2552746333,
+      "minus_score": 792954600,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2563906593,
+      "minus_score": 773569492,
+      "length": 22
+    },
+    {
+      "B": 16388,
+      "plus_score": 2625938597,
+      "minus_score": 691461444,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10298979965,
+      "minus_score": 3088093728,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10300604305,
+      "minus_score": 3096402536,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10362979725,
+      "minus_score": 2950510904,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10348982305,
+      "minus_score": 2964430968,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10374594609,
+      "minus_score": 2917038396,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10290792861,
+      "minus_score": 3087377500,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10335960373,
+      "minus_score": 2969758556,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10393820477,
+      "minus_score": 2896681728,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10182423857,
+      "minus_score": 3238261000,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10336574449,
+      "minus_score": 3024634784,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10357286937,
+      "minus_score": 2945080252,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10403177697,
+      "minus_score": 2881791368,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10261462057,
+      "minus_score": 3124891376,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10278495457,
+      "minus_score": 3076783980,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10404483813,
+      "minus_score": 2878772240,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10455636957,
+      "minus_score": 2818517584,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10179363393,
+      "minus_score": 3248569472,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10299470357,
+      "minus_score": 3059355956,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10360732281,
+      "minus_score": 2954816860,
+      "length": 22
+    },
+    {
+      "B": 32768,
+      "plus_score": 10390923709,
+      "minus_score": 2910299528,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10469954561,
+      "minus_score": 2802146828,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10245722717,
+      "minus_score": 3128205616,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10212768653,
+      "minus_score": 3217028588,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10415945633,
+      "minus_score": 2867948676,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10399175033,
+      "minus_score": 2890503276,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10496159417,
+      "minus_score": 2771723396,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10296109533,
+      "minus_score": 3057732984,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10302520561,
+      "minus_score": 3021017376,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10404820745,
+      "minus_score": 2890512376,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10250579521,
+      "minus_score": 3158754884,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10333689305,
+      "minus_score": 2995951084,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10402891121,
+      "minus_score": 2886747576,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10307629361,
+      "minus_score": 3017998968,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10377819161,
+      "minus_score": 2925382440,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10327994033,
+      "minus_score": 3024599820,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10343415053,
+      "minus_score": 2970808488,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10287066245,
+      "minus_score": 3118164216,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10407249937,
+      "minus_score": 2879308832,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10381455677,
+      "minus_score": 2914206464,
+      "length": 22
+    },
+    {
+      "B": 32772,
+      "plus_score": 10265915261,
+      "minus_score": 3088754940,
+      "length": 22
+    }
+  ],
+  "scope": "reflected paired block identity and carry/linear-checksum signs, not selected-fiber conclusion"
+}

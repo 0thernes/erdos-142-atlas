@@ -1,0 +1,89 @@
+[
+  {
+    "source_artifact": "Dot-4c-Central-Norm-Robust-Thinning-2026-12-26",
+    "source_manifest_sha256": "dc4bbc36062f32791ff508df0e3c6c11c2ecb62a314ec44b83e9c29bcf01b87c",
+    "source_members": 3,
+    "selected_members": [
+      "README.md",
+      "result.json",
+      "verify.py"
+    ],
+    "omitted_members": [],
+    "changed": [
+      {
+        "file": "README.md",
+        "original_sha256": "16ff3b11a354ff74a2be091d1c46374bcbb34696c1dd017230f632ac4f9163f8",
+        "staged_sha256": "5d2ff450739dd77d40c554ee634ff5ecc460ef5e1e874c5d002d8273de6d2ed9",
+        "reason": "anonymized review/chronology prose"
+      }
+    ],
+    "staged_subdir": "robust-base"
+  },
+  {
+    "source_artifact": "Dot-4c-Central-Norm-Robust-Refinement-2026-12-26",
+    "source_manifest_sha256": "523986038d307a0b0bf893d224aba4034de6bc0717d45626bd751e7a1952fcbb",
+    "source_members": 5,
+    "selected_members": [
+      "README.md",
+      "refinement-result.json",
+      "topstep-result.json",
+      "verify-refinement.py",
+      "verify-topstep.py"
+    ],
+    "omitted_members": [],
+    "changed": [
+      {
+        "file": "README.md",
+        "original_sha256": "cfc069433d28d183f62ee82ac2d0b1f1ef60c18042a87762edef533ef0d5b6b6",
+        "staged_sha256": "8d0dd65c03a1eaeb49644a2be941bd6fbe5025b4640897b74388222f74aba8e5",
+        "reason": "anonymized review/chronology prose"
+      }
+    ],
+    "staged_subdir": "robust-refinement"
+  },
+  {
+    "source_artifact": "Dot-4c-CarryIncidence-Syndrome-2026-12-26",
+    "source_manifest_sha256": "01d5546ae3ff1315b2bee3876c1cbfc05bf15baf0fc86735cc2a1acd43482a78",
+    "source_members": 14,
+    "selected_members": [
+      "README.md",
+      "exhaustive-fibres.json",
+      "moment-replay.json",
+      "moment-replay.py",
+      "receipt.json",
+      "repaired-unions.json",
+      "replay.json",
+      "result.json",
+      "union-fibres.json",
+      "verify.py"
+    ],
+    "omitted_members": [
+      "fibres.py",
+      "repair.py",
+      "search.py",
+      "union.py"
+    ],
+    "changed": [
+      {
+        "file": "verify.py",
+        "original_sha256": "6baab1ff427cf0cb1c4ec76d2a057733c65b8b8b4c0b3257075ced6783fb49a5",
+        "staged_sha256": "06956e569e796fa7c92fb65f13550b76f6d41437d44bb3cd7bb6aadd4d060d02",
+        "reason": "unused private-relative directory removed or source receipt made portable; mathematical control body unchanged"
+      }
+    ],
+    "staged_subdir": "proper-syndrome"
+  },
+  {
+    "source_artifact": "Dot-4c-ThreeQuarterReflectedChecksum-2026-12-26",
+    "source_manifest_sha256": "8a2500bd0dfc1c4a3c989aae2bde2063d394c4ab283878eae6cfc8de43de1868",
+    "source_members": 3,
+    "selected_members": [
+      "README.md",
+      "result.json",
+      "verify.py"
+    ],
+    "omitted_members": [],
+    "changed": [],
+    "staged_subdir": "reflected-blocks"
+  }
+]

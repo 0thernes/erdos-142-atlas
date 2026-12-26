@@ -1,0 +1,61 @@
+{
+  "transfer_vs_direct_score_count_checks": 15,
+  "exact_covariance_checks": 279,
+  "zerozero_uniform_checks": 75,
+  "rational_gauge_denominators": 12,
+  "odd_B_gauge_negative_control": "PASS",
+  "midpoint_opposite_transition_negative_control": "PASS",
+  "finite_shells": [
+    {
+      "B": 4,
+      "n": 7,
+      "Q": 12,
+      "size": 1715,
+      "proper_APs": 75454,
+      "max_degree": 202,
+      "sum_degrees_squared": 31670480,
+      "CS_deletion_lower": "1423326529/13578718300"
+    },
+    {
+      "B": 6,
+      "n": 5,
+      "Q": 14,
+      "size": 560,
+      "proper_APs": 5441,
+      "max_degree": 52,
+      "sum_degrees_squared": 511293,
+      "CS_deletion_lower": "29604481/286324080"
+    },
+    {
+      "B": 8,
+      "n": 5,
+      "Q": 27,
+      "size": 1520,
+      "proper_APs": 23298,
+      "max_degree": 87,
+      "sum_degrees_squared": 3458156,
+      "CS_deletion_lower": "135699201/1314099280"
+    },
+    {
+      "B": 10,
+      "n": 4,
+      "Q": 30,
+      "size": 480,
+      "proper_APs": 1960,
+      "max_degree": 29,
+      "sum_degrees_squared": 81556,
+      "CS_deletion_lower": "12005/122334"
+    },
+    {
+      "B": 12,
+      "n": 4,
+      "Q": 42,
+      "size": 672,
+      "proper_APs": 2924,
+      "max_degree": 44,
+      "sum_degrees_squared": 132352,
+      "CS_deletion_lower": "534361/5558784"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "Python finite controls only, not analytical proof; disposable private copy; original staged source unchanged",
+  "results": [
+    {
+      "path": "selected-checksum/verify.py",
+      "result": "selected-checksum/result.json",
+      "exit": 0,
+      "seconds": 4.687,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "a0cee13e8419dc49768942526aa2b0cbc0646d8f19d62587492ba8e0a7b58f2d",
+      "stdout_sha256": "20d599ef249790d520a100bab8cf4df59ed29e6966afb427692a7133b4713139",
+      "stderr_empty": true
+    },
+    {
+      "path": "selected-checksum/verify-group.py",
+      "result": "selected-checksum/result-group.json",
+      "exit": 0,
+      "seconds": 0.5,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "775fa7746c50d3bb03b0092d153b6b605c8def41f99a700ce5cfc91f5ecfd186",
+      "stdout_sha256": "5fe87b95a7137074a38abf932ca25746ab64969afcb5ecdb9f98d0206acbe77c",
+      "stderr_empty": true
+    },
+    {
+      "path": "parity-cube/verify.py",
+      "result": "parity-cube/result.json",
+      "exit": 0,
+      "seconds": 0.109,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "f01f01e774ef66e617774627d71f2c624d4510580babcceb62a56642dda49edf",
+      "stdout_sha256": "fdfb45775538252ce7e928b39aa07150b88f09923001ee2abe6bbe0e88e9da9e",
+      "stderr_empty": true
+    },
+    {
+      "path": "parity-cube-extension/verify.py",
+      "result": "parity-cube-extension/result.json",
+      "exit": 0,
+      "seconds": 0.343,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "1cd0a98244674cb67bbc656ac02c6f7b67171902ceb149eed36511a58c91c659",
+      "stdout_sha256": "235b033cc4f294d1cc935daba41af0977d5f5ffe7d38a606ee9661de6de7d3ba",
+      "stderr_empty": true
+    },
+    {
+      "path": "independent-review/verify-independent.py",
+      "result": "independent-review/independent-controls.json",
+      "exit": 0,
+      "seconds": 3.813,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_expected_sha256": "cdd96f887c7252ac13fd121eff58e575cbe33394acf152445c1647c72045c58b",
+      "stdout_sha256": "451a5c55b4c72bc46fada9093b20f210526f0564942e2eb62b361f3f6d3bc445",
+      "stderr_empty": true
+    }
+  ]
+}

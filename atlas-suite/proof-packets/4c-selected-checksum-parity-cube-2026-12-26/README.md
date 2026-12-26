@@ -1,0 +1,3 @@
+# Every selected odd-group checksum incidence and nonlinear parity-profile obstructions
+
+Read REVIEW.md for exact statements, credited source dependencies, limitations and independent mathematical review. Read source-provenance.json for original source digests, selected/omitted files and documented portable adjustments. Each proof/replay subfolder has its original source-SHA256SUMS for provenance. replay-checks.json records fresh Python finite controls from disposable copies; not a formal proof of analytic theorems. SHA256SUMS binds this staged packet. No new global 4c coefficient or external verification/priority claim.

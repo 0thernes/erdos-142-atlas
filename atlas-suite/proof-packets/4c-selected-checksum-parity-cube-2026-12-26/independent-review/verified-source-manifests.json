@@ -1,0 +1,32 @@
+[
+  {
+    "path": "Dot-4c-Selected-CyclicChecksum-2026-12-26",
+    "sha256": "6849e9b30afc60c2b824d19a2c50a357b71d7e002891c5ed3a34dc6166292fb2",
+    "members": 6
+  },
+  {
+    "path": "Dot-4c-NonlinearParityCube-2026-12-26",
+    "sha256": "f2d34e061771c36df651130b561b371d279f1d350f65551e41326649034d1f6e",
+    "members": 3
+  },
+  {
+    "path": "Dot-4c-NonlinearParityCube-Extension-2026-12-26",
+    "sha256": "d775fc25eafdeb3d793a88ea97e23d53033a335a2f4dea843a8cc98f57e4507b",
+    "members": 3
+  },
+  {
+    "path": "Dot-4c-ThreeQuarterReflectedChecksum-2026-12-26",
+    "sha256": "8a2500bd0dfc1c4a3c989aae2bde2063d394c4ab283878eae6cfc8de43de1868",
+    "members": 3
+  },
+  {
+    "path": "Dot-4c-CarryIncidence-Syndrome-2026-12-26",
+    "sha256": "01d5546ae3ff1315b2bee3876c1cbfc05bf15baf0fc86735cc2a1acd43482a78",
+    "members": 14
+  },
+  {
+    "path": "Dot-4c-ThreeQuarterCompositeExtension-2026-12-26",
+    "sha256": "915e95a59025f011236b0c11ae513dc0dedb2dc6ca68282fb5ce086e18802d8b",
+    "members": 3
+  }
+]

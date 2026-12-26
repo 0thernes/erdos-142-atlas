@@ -1,0 +1,2 @@
+# Preserve exact source manifest byte identities (reviewed originals use CRLF).
+*/source-SHA256SUMS -text !eol whitespace=cr-at-eol

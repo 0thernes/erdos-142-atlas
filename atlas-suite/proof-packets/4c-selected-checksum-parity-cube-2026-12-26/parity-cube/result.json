@@ -1,0 +1,6 @@
+{
+  "schema": "4c-nonlinear-parity-cube-controls-v1",
+  "block_certificates": 66,
+  "ordered_cube_pairs_including_diagonals": 128,
+  "status": "PASS"
+}

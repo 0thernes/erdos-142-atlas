@@ -1,0 +1,7 @@
+{
+  "schema": "4c-nonlinear-parity-cube-extension-v1",
+  "quotient_block_profiles": 8192,
+  "exact_active_blocks": 192,
+  "exact_padded_pairs": 600,
+  "status": "PASS"
+}

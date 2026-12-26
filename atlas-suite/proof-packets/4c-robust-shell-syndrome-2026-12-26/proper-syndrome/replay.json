@@ -1,0 +1,40 @@
+{
+  "carryCoefficientVectorsChecked": 13082,
+  "sourceAPEdges": 850,
+  "explicitFibreAndUnionCertificates": 156,
+  "independentFullOptima": [
+    {
+      "B": 10,
+      "n": 5,
+      "q": 3,
+      "tested": 1701,
+      "maxSafe": 158,
+      "halfMassMinRatio": [
+        15,
+        227
+      ]
+    },
+    {
+      "B": 8,
+      "n": 6,
+      "q": 3,
+      "tested": 5103,
+      "maxSafe": 243,
+      "halfMassMinRatio": [
+        15,
+        429
+      ]
+    },
+    {
+      "B": 10,
+      "n": 5,
+      "q": 4,
+      "tested": 15360,
+      "maxSafe": 155,
+      "halfMassMinRatio": [
+        4,
+        192
+      ]
+    }
+  ]
+}
