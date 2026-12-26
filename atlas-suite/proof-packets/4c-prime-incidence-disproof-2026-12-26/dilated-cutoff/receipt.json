@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-26T01:03:09.719942+00:00",
+  "ordinaryAndOptimizedReplay": "byte equal",
+  "dilationReplaySha256": "d12e3179418d440bd416d620eac4f8bcc8dbec19a71323060d082494e315c4e1",
+  "localizationReplaySha256": "07ddb0f99197ea7af935be223f7092a833262feb11fd952b4d7a1019a377a56d",
+  "witnessSha256": "4e80c4aa89a0b2c0e6bb620b1edb5396b5cbb60877011e277a680ec7375edf8c",
+  "sourceIncidenceManifest": "d68cad1d5db896a8fb06cdc16e2fc7eb3334c9ebcb599225389abff146b75147",
+  "scope": "analytical transfer and score localization; incidence antecedent open"
+}

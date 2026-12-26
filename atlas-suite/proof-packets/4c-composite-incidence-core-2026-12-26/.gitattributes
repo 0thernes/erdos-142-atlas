@@ -1,0 +1,2 @@
+# Preserve exact hash-pinned certificate bytes.
+invariant-core/lower-cert.json -text !eol whitespace=cr-at-eol

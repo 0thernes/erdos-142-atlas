@@ -374,6 +374,20 @@
       "scope": "Independently reviewed quantitative analytic entropy penalty for high-mass full norm/parity-score bins under strict scattered-support aspect margin, and all-even low-rank binary parity extension. No unrestricted lower bound, proper thinning obstruction or new global coefficient.",
       "members": 17,
       "manifestSha256": "2bbb3361b4a419d1cb3ba0ae1de3cd4d3071d71cb5ced893c6bfe9b2399ff9bc"
+    },
+    {
+      "slug": "4c-prime-incidence-disproof-2026-12-26",
+      "title": "4c: prime dilation transfer and full-shell incidence disproof",
+      "scope": "Exact conditional cutoff transfer and independent padding proof; independently reviewed leading incidence exponent 1 in every near-largest raw norm shell of the specified three-quarter state parent along B=16P, P odd prime. Falsifies the sparsity premise there, not arbitrary bases or proper subfibres or global 4c.",
+      "members": 29,
+      "manifestSha256": "6d1b779b02d0b7ea81bf479b789cb918de9c0524681ad328863bb68543e7928e"
+    },
+    {
+      "slug": "4c-composite-incidence-core-2026-12-26",
+      "title": "4c: composite incidence disproof, invariant core, corners transfer",
+      "scope": "Exact leading AP incidence exponent 1 extends to all radices divisible by four for the specified complete near-largest shells, exact finite invariant core spectral brackets and adaptive lower approximation with errata, and original corners-theorem bridge for restricted nonlinear parity scores. No unrestricted obstruction or improved global coefficient.",
+      "members": 34,
+      "manifestSha256": "09bfde6599505312be492b56eddd9ad04516c900b93a4db83fe480066ef68d9b"
     }
   ]
 }

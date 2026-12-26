@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "M": 4096,
+      "B": 16384,
+      "parity_counts": [
+        [
+          6144,
+          6144
+        ],
+        [
+          6144,
+          6144
+        ]
+      ],
+      "examples": 12,
+      "first_score": 1447964537
+    },
+    {
+      "M": 4097,
+      "B": 16388,
+      "parity_counts": [
+        [
+          6146,
+          6145
+        ],
+        [
+          6145,
+          6146
+        ]
+      ],
+      "examples": 12,
+      "first_score": 1539448197
+    },
+    {
+      "M": 5000,
+      "B": 20000,
+      "parity_counts": [
+        [
+          7500,
+          7500
+        ],
+        [
+          7500,
+          7500
+        ]
+      ],
+      "examples": 12,
+      "first_score": 2182784481
+    },
+    {
+      "M": 5001,
+      "B": 20004,
+      "parity_counts": [
+        [
+          7502,
+          7501
+        ],
+        [
+          7501,
+          7502
+        ]
+      ],
+      "examples": 12,
+      "first_score": 2280006381
+    },
+    {
+      "M": 8191,
+      "B": 32764,
+      "parity_counts": [
+        [
+          12287,
+          12286
+        ],
+        [
+          12286,
+          12287
+        ]
+      ],
+      "examples": 12,
+      "first_score": 5977988197
+    },
+    {
+      "M": 8192,
+      "B": 32768,
+      "parity_counts": [
+        [
+          12288,
+          12288
+        ],
+        [
+          12288,
+          12288
+        ]
+      ],
+      "examples": 12,
+      "first_score": 5740606569
+    },
+    {
+      "M": 10000,
+      "B": 40000,
+      "parity_counts": [
+        [
+          15000,
+          15000
+        ],
+        [
+          15000,
+          15000
+        ]
+      ],
+      "examples": 12,
+      "first_score": 8743627393
+    },
+    {
+      "M": 10001,
+      "B": 40004,
+      "parity_counts": [
+        [
+          15002,
+          15001
+        ],
+        [
+          15001,
+          15002
+        ]
+      ],
+      "examples": 12,
+      "first_score": 8297302249
+    }
+  ],
+  "exact_blocks": 96,
+  "scope": "finite controls of all-multiple-four theorem, analytic proof separately"
+}

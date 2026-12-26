@@ -1,0 +1,23 @@
+{
+  "reviewed_packet_manifest_sha256": "f564c3ff36e6783c92c71808b8d5841c0c05b1d8990d0caca09b27743e7b599f",
+  "original_source_manifests": [
+    "915e95a59025f011236b0c11ae513dc0dedb2dc6ca68282fb5ce086e18802d8b",
+    "d6a2732c44241959b312080efb377e3436c1d9bf0aeb316cca35d848c02bb704",
+    "3ebc912fde1d868ded3ca454b9f34842e3310146264d4ead90e8078f976b556e",
+    "dc9302a5ee9b958e53ecabf1783ca49183f69d138ddec58719a18ebf5755e554"
+  ],
+  "changes": [
+    {
+      "file": "composite-incidence/README.md",
+      "reviewed_packet_sha256": "e645819205455b22319f09761ff6ee97d14642e8d16dfbdaa01657ef6aecfd21",
+      "public_sha256": "74f9b35f4ffe8ac60a6da0862535c55a0d9fd0edfde6c16cf9fa59776994a476",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "invariant-core/README.md",
+      "reviewed_packet_sha256": "7032525748f42ed502c322cc88ffe639903b2ae91a17d439eb8be9dd953f3443",
+      "public_sha256": "f131e7c391530b50543dbc1a4b1261b9070236feb83f5345b96e69f797341ab4",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    }
+  ]
+}

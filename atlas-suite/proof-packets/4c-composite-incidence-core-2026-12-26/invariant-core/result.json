@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "core_indices": [
+    325,
+    3957
+  ],
+  "core_size": 3633,
+  "domain": [
+    "-1211/3072",
+    "1211/1536"
+  ],
+  "original_full_graph_size": 4608,
+  "image_core_exact": true,
+  "target": "4535301/7812500",
+  "baseline": {
+    "min_ratio": "2265238261758816154409/3902815400542848000000",
+    "max_ratio": "2794913502745322400133/4815401384412000000000",
+    "min_decimal": 0.5804113259991085,
+    "max_decimal": 0.5804113259992768,
+    "strict_below_target": true,
+    "cap_checks": 3633
+  },
+  "expanded_caps": {
+    "min_ratio": "14207819825112288565057/24478879839955200000000",
+    "max_ratio": "123627907931033397489/213000498342400000000",
+    "min_decimal": 0.5804113553399546,
+    "max_decimal": 0.5804113553401201,
+    "strict_below_target": true,
+    "cap_checks": 3633
+  },
+  "optimized_l": {
+    "min_ratio": "93828964310744871481/161658847837008000000",
+    "max_ratio": "20066995177471959854269/34573623867321600000000",
+    "min_decimal": 0.5804134173054828,
+    "max_decimal": 0.5804134173056398,
+    "strict_below_target": true,
+    "cap_checks": 3633
+  },
+  "scope": "exact spectral brackets for these three specific finite matrices, no upper bound for arbitrary revised geometry"
+}

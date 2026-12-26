@@ -1,0 +1,303 @@
+{
+  "histograms": [
+    {
+      "B": 8,
+      "n": 1,
+      "total": 6,
+      "mean": "55/6",
+      "maxCount": 1,
+      "peakScores": [
+        0,
+        4,
+        16,
+        1,
+        9,
+        25
+      ]
+    },
+    {
+      "B": 8,
+      "n": 2,
+      "total": 36,
+      "mean": "76/3",
+      "maxCount": 3,
+      "peakScores": [
+        25
+      ]
+    },
+    {
+      "B": 8,
+      "n": 3,
+      "total": 216,
+      "mean": "83/2",
+      "maxCount": 10,
+      "peakScores": [
+        29
+      ]
+    },
+    {
+      "B": 8,
+      "n": 4,
+      "total": 1296,
+      "mean": "173/3",
+      "maxCount": 42,
+      "peakScores": [
+        54
+      ]
+    },
+    {
+      "B": 8,
+      "n": 5,
+      "total": 7776,
+      "mean": "443/6",
+      "maxCount": 178,
+      "peakScores": [
+        70
+      ]
+    },
+    {
+      "B": 8,
+      "n": 6,
+      "total": 46656,
+      "mean": "90",
+      "maxCount": 826,
+      "peakScores": [
+        95
+      ]
+    },
+    {
+      "B": 16,
+      "n": 1,
+      "total": 12,
+      "mean": "253/6",
+      "maxCount": 1,
+      "peakScores": [
+        0,
+        4,
+        16,
+        36,
+        64,
+        100,
+        1,
+        9,
+        25,
+        49,
+        81,
+        121
+      ]
+    },
+    {
+      "B": 16,
+      "n": 2,
+      "total": 144,
+      "mean": "343/3",
+      "maxCount": 4,
+      "peakScores": [
+        100,
+        65
+      ]
+    },
+    {
+      "B": 16,
+      "n": 3,
+      "total": 1728,
+      "mean": "373/2",
+      "maxCount": 20,
+      "peakScores": [
+        101
+      ]
+    },
+    {
+      "B": 16,
+      "n": 4,
+      "total": 20736,
+      "mean": "776/3",
+      "maxCount": 154,
+      "peakScores": [
+        210
+      ]
+    },
+    {
+      "B": 16,
+      "n": 5,
+      "total": 248832,
+      "mean": "1985/6",
+      "maxCount": 1229,
+      "peakScores": [
+        286
+      ]
+    },
+    {
+      "B": 16,
+      "n": 6,
+      "total": 2985984,
+      "mean": "403",
+      "maxCount": 11677,
+      "peakScores": [
+        395
+      ]
+    },
+    {
+      "B": 24,
+      "n": 1,
+      "total": 18,
+      "mean": "595/6",
+      "maxCount": 1,
+      "peakScores": [
+        0,
+        4,
+        16,
+        36,
+        64,
+        100,
+        144,
+        196,
+        256,
+        1,
+        9,
+        25,
+        49,
+        81,
+        121,
+        169,
+        225,
+        289
+      ]
+    },
+    {
+      "B": 24,
+      "n": 2,
+      "total": 324,
+      "mean": "802/3",
+      "maxCount": 5,
+      "peakScores": [
+        325
+      ]
+    },
+    {
+      "B": 24,
+      "n": 3,
+      "total": 5832,
+      "mean": "871/2",
+      "maxCount": 32,
+      "peakScores": [
+        341
+      ]
+    },
+    {
+      "B": 24,
+      "n": 4,
+      "total": 104976,
+      "mean": "1811/3",
+      "maxCount": 378,
+      "peakScores": [
+        630
+      ]
+    },
+    {
+      "B": 24,
+      "n": 5,
+      "total": 1889568,
+      "mean": "4631/6",
+      "maxCount": 4105,
+      "peakScores": [
+        694
+      ]
+    },
+    {
+      "B": 24,
+      "n": 6,
+      "total": 34012224,
+      "mean": "940",
+      "maxCount": 58781,
+      "peakScores": [
+        895
+      ]
+    },
+    {
+      "B": 32,
+      "n": 1,
+      "total": 24,
+      "mean": "1081/6",
+      "maxCount": 1,
+      "peakScores": [
+        0,
+        4,
+        16,
+        36,
+        64,
+        100,
+        144,
+        196,
+        256,
+        324,
+        400,
+        484,
+        1,
+        9,
+        25,
+        49,
+        81,
+        121,
+        169,
+        225,
+        289,
+        361,
+        441,
+        529
+      ]
+    },
+    {
+      "B": 32,
+      "n": 2,
+      "total": 576,
+      "mean": "1453/3",
+      "maxCount": 6,
+      "peakScores": [
+        425
+      ]
+    },
+    {
+      "B": 32,
+      "n": 3,
+      "total": 13824,
+      "mean": "1577/2",
+      "maxCount": 44,
+      "peakScores": [
+        545,
+        689
+      ]
+    },
+    {
+      "B": 32,
+      "n": 4,
+      "total": 331776,
+      "mean": "3278/3",
+      "maxCount": 664,
+      "peakScores": [
+        990
+      ]
+    },
+    {
+      "B": 32,
+      "n": 5,
+      "total": 7962624,
+      "mean": "8381/6",
+      "maxCount": 9713,
+      "peakScores": [
+        1114
+      ]
+    },
+    {
+      "B": 32,
+      "n": 6,
+      "total": 191102976,
+      "mean": "1701",
+      "maxCount": 183700,
+      "peakScores": [
+        1555
+      ]
+    }
+  ],
+  "scope": "finite controls of exact mean and rank representation; no asymptotic proof from data"
+}
