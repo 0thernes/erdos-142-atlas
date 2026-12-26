@@ -1,0 +1,30 @@
+{
+  "source": "BlockArithmetic.lean",
+  "original_sha256": "b8d4212bcb62d77216c1af7d677a7f96bab7206fa2c5b91e59e0d84163b32554",
+  "staged_sha256": "b8d4212bcb62d77216c1af7d677a7f96bab7206fa2c5b91e59e0d84163b32554",
+  "compiler": "Lean 4.36.0",
+  "named_axioms": {
+    "QuarterStateWidth.boundary_sequence_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "QuarterStateWidth.greedy_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "QuarterStateWidth.suffix_step_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "QuarterStateWidth.period_step_forbidden": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "stored_fresh_exit": 0,
+  "stored_fresh_seconds": 69.933049,
+  "fresh_log_sha256": "a50159c471987cddfbbfe7374c7e6340a0fbbce86942a5f23aa551d8b89e4bad",
+  "lean_log_sha256": "668215a9c9b6b9b323d68fec215466d87d51a194df415428bddc6526be136b4e",
+  "new_kernel_replay": false,
+  "scope": "Supporting integer arithmetic or integer periodic aliasing only; not complete analytic proof."
+}

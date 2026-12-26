@@ -1,0 +1,171 @@
+{
+  "original_manifests": [
+    {
+      "artifact": "Dot-Gemini-4c-QuarterStateWidth-2026-12-26",
+      "manifest_name": "SHA256SUMS",
+      "manifest_sha256": "56060640febf21bb8513048664959cb89ee2df04e9c7b31cca15832c4d1f7bd3",
+      "members": {
+        "registry.json": "8aa7463df676e5197f26743e39450fe6be9b26fedacf13a40f1e97dbdca4b5aa",
+        "Challenge.lean": "7d3f8b72a6a5587aa1e72ae84ca602b442a6138789a0a81ab13e93456a04b519",
+        "Solution.lean": "8e6a3d76d8282821c030399752946e517355a108bea69cb924e58a6e9d8da2ab",
+        "comparator.json": "256948cc25956e0a795bf86f32a28acd8bf8cbe54773e184d2206dccb63ae5cc",
+        "formalization.yaml": "72da6c4982b7b66c753d3fe4667f9ffa44c576ce507a54c04c9fc9e014563247",
+        "README.md": "1a119af3ec33f09e05b4a430f53556d9d646f29f238583767725a1a61333684d",
+        "mechanical-report.zip": "12ff54f262187ddf93f3a06aa514f69bc9f2240d6f3a7dca7eef1c66c5b402b3",
+        "paper.tex": "8096b2beb1097b8c62da11f630be294ebd7809725bd2e04d52fcd0241ab0d494",
+        "paper.pdf": "82c83218b673b4d6901cb9756c441adf395891ec1d13a24756d3c534e4cf08ed"
+      }
+    },
+    {
+      "artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "manifest_name": "SHA256SUMS",
+      "manifest_sha256": "c88df59cb863d81abb39aedde3fa77043687bc18928be88bff2e859c81814f07",
+      "members": {
+        "BlockArithmetic.lean": "b8d4212bcb62d77216c1af7d677a7f96bab7206fa2c5b91e59e0d84163b32554",
+        "fresh.log": "a50159c471987cddfbbfe7374c7e6340a0fbbce86942a5f23aa551d8b89e4bad",
+        "lean.log": "668215a9c9b6b9b323d68fec215466d87d51a194df415428bddc6526be136b4e",
+        "README.md": "37e120d3056e175b5e26788f337af779ad1372836f9084f373c77aa0e7dbe34d",
+        "result.json": "80761fda79814739f90b304392ac4bd280afb9b5c29b5f6b13fdf2399d313d63",
+        "SOURCE-REVIEW.json": "17d1c7e27d243762946df6674754d228d131ea2a2ad6b94644a40c4b18c8bb24",
+        "verify.py": "713356086c9263da5cc792a3700fb6f497c5f9b46f93d5f99b07dd65f0cf9132"
+      }
+    },
+    {
+      "artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "manifest_name": "DYADIC-SHA256SUMS",
+      "manifest_sha256": "0f58a660cc39054443dbe3cba5aa75db99e21870cb4d8c9b071f7fb8ee8afe10",
+      "members": {
+        "DYADIC-REVIEW.md": "9285a9f9d6667d1c46ed01f80d1698f4d53108223c8dc4a88815f850d15eea20",
+        "DYADIC-SOURCE-RECEIPT.json": "e4d0115228e4c7a3c37a3f980f097f54c4edc7c6d59dc1d6a5c95afa2e1e94f4",
+        "SHA256SUMS": "c88df59cb863d81abb39aedde3fa77043687bc18928be88bff2e859c81814f07"
+      }
+    },
+    {
+      "artifact": "Dot-Gemini-4c-DyadicSingular-NoGo-2026-12-26",
+      "manifest_name": "SHA256SUMS",
+      "manifest_sha256": "da2a865ae1012bea7e15b7f7844a32f66c6b221d5ca4a4da7ca037a5f6440c17",
+      "members": {
+        "paper.tex": "d6e8b6dfcbe1676f30026eadb6b9c9ec8c4eb0e08b1b533ef3b013643d18e390",
+        "paper.pdf": "c15dd4fc7993ecb799bbbe1b14434db3a9df50f2bdbd20a5e59f6173d404ef9b",
+        "verify.py": "63b0011838d077c4986af0d71d492a2cb7c4333c459af6a2a9dfef4293a2bc6c",
+        "result.json": "105773720781cb40a0278e402e4ea7ea8739f00e4a60dcee1af04b8e40c96d73",
+        "DyadicAlias.lean": "a1214e38cff45b4f90a0c9043ddd22f78c759b85078f6c82dd3203f87aec26ca",
+        "lean.log": "b00ff4d58bab72eea44fd66e6da834cecf40b7f5ecc0a4e40b98ad3ebacfbad9",
+        "fresh.log": "c8508f21fdc24644935ba22364c767bd2440d92b9543ded819fc1cf67f4e3cc0"
+      }
+    }
+  ],
+  "copied_source_mapping": [
+    {
+      "destination": "quarter-statewidth/paper.tex",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-2026-12-26",
+      "source_name": "paper.tex",
+      "source_sha256": "8096b2beb1097b8c62da11f630be294ebd7809725bd2e04d52fcd0241ab0d494",
+      "staged_sha256": "7f75e16c5b20d970f4dc6e37ffa3e30450a3d356833f1b8209c56b6b9083923c",
+      "normalization_only": true
+    },
+    {
+      "destination": "quarter-statewidth/paper.pdf",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-2026-12-26",
+      "source_name": "paper.pdf",
+      "source_sha256": "82c83218b673b4d6901cb9756c441adf395891ec1d13a24756d3c534e4cf08ed",
+      "staged_sha256": "82c83218b673b4d6901cb9756c441adf395891ec1d13a24756d3c534e4cf08ed",
+      "normalization_only": false
+    },
+    {
+      "destination": "quarter-statewidth/BlockArithmetic.lean",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "source_name": "BlockArithmetic.lean",
+      "source_sha256": "b8d4212bcb62d77216c1af7d677a7f96bab7206fa2c5b91e59e0d84163b32554",
+      "staged_sha256": "b8d4212bcb62d77216c1af7d677a7f96bab7206fa2c5b91e59e0d84163b32554",
+      "normalization_only": false
+    },
+    {
+      "destination": "quarter-statewidth/README.md",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "source_name": "README.md",
+      "source_sha256": "37e120d3056e175b5e26788f337af779ad1372836f9084f373c77aa0e7dbe34d",
+      "staged_sha256": "386b26d37dff77f02d8cc8a6ef39cd7a25f2e4b97cf2b713e31537018432292c",
+      "normalization_only": true,
+      "presentation_normalization": "ASCII math comparisons converted to Unicode typography, no mathematical content change"
+    },
+    {
+      "destination": "quarter-statewidth/result.json",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "source_name": "result.json",
+      "source_sha256": "80761fda79814739f90b304392ac4bd280afb9b5c29b5f6b13fdf2399d313d63",
+      "staged_sha256": "80761fda79814739f90b304392ac4bd280afb9b5c29b5f6b13fdf2399d313d63",
+      "normalization_only": false
+    },
+    {
+      "destination": "quarter-statewidth/SOURCE-REVIEW.json",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "source_name": "SOURCE-REVIEW.json",
+      "source_sha256": "17d1c7e27d243762946df6674754d228d131ea2a2ad6b94644a40c4b18c8bb24",
+      "staged_sha256": "17d1c7e27d243762946df6674754d228d131ea2a2ad6b94644a40c4b18c8bb24",
+      "normalization_only": false
+    },
+    {
+      "destination": "dyadic-singular/paper.tex",
+      "source_artifact": "Dot-Gemini-4c-DyadicSingular-NoGo-2026-12-26",
+      "source_name": "paper.tex",
+      "source_sha256": "d6e8b6dfcbe1676f30026eadb6b9c9ec8c4eb0e08b1b533ef3b013643d18e390",
+      "staged_sha256": "90481b605033dbecbf6673cb31b30b635280ddc096be1d6a2f108f10f263f06a",
+      "normalization_only": true
+    },
+    {
+      "destination": "dyadic-singular/paper.pdf",
+      "source_artifact": "Dot-Gemini-4c-DyadicSingular-NoGo-2026-12-26",
+      "source_name": "paper.pdf",
+      "source_sha256": "c15dd4fc7993ecb799bbbe1b14434db3a9df50f2bdbd20a5e59f6173d404ef9b",
+      "staged_sha256": "c15dd4fc7993ecb799bbbe1b14434db3a9df50f2bdbd20a5e59f6173d404ef9b",
+      "normalization_only": false
+    },
+    {
+      "destination": "dyadic-singular/DyadicAlias.lean",
+      "source_artifact": "Dot-Gemini-4c-DyadicSingular-NoGo-2026-12-26",
+      "source_name": "DyadicAlias.lean",
+      "source_sha256": "a1214e38cff45b4f90a0c9043ddd22f78c759b85078f6c82dd3203f87aec26ca",
+      "staged_sha256": "37fc023b2c4625c8c80601de8440557230425603a730f5cdd764de66df830baa",
+      "normalization_only": true
+    },
+    {
+      "destination": "dyadic-singular/verify.py",
+      "source_artifact": "Dot-Gemini-4c-DyadicSingular-NoGo-2026-12-26",
+      "source_name": "verify.py",
+      "source_sha256": "63b0011838d077c4986af0d71d492a2cb7c4333c459af6a2a9dfef4293a2bc6c",
+      "staged_sha256": "cd0949629c90edbe564e7de4812247af791e945fe924b78e10e79849ae5701cb",
+      "normalization_only": true
+    },
+    {
+      "destination": "dyadic-singular/result.json",
+      "source_artifact": "Dot-Gemini-4c-DyadicSingular-NoGo-2026-12-26",
+      "source_name": "result.json",
+      "source_sha256": "105773720781cb40a0278e402e4ea7ea8739f00e4a60dcee1af04b8e40c96d73",
+      "staged_sha256": "ff0984684db06c5f3aa124b478bfd0a6a32a89f1bf2738a9253ec53be1a8f82e",
+      "normalization_only": true
+    },
+    {
+      "destination": "dyadic-singular/DYADIC-REVIEW.md",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "source_name": "DYADIC-REVIEW.md",
+      "source_sha256": "9285a9f9d6667d1c46ed01f80d1698f4d53108223c8dc4a88815f850d15eea20",
+      "staged_sha256": "2d9d9c2a859faf1c1a59ff939c8e1a8b465361507301eeba1b3de25bddac04bf",
+      "normalization_only": true,
+      "presentation_normalization": "ASCII math comparisons converted to Unicode typography, no mathematical content change"
+    },
+    {
+      "destination": "dyadic-singular/DYADIC-SOURCE-RECEIPT.json",
+      "source_artifact": "Dot-Gemini-4c-QuarterStateWidth-IndependentReview-2026-12-26",
+      "source_name": "DYADIC-SOURCE-RECEIPT.json",
+      "source_sha256": "e4d0115228e4c7a3c37a3f980f097f54c4edc7c6d59dc1d6a5c95afa2e1e94f4",
+      "staged_sha256": "e4d0115228e4c7a3c37a3f980f097f54c4edc7c6d59dc1d6a5c95afa2e1e94f4",
+      "normalization_only": false
+    }
+  ],
+  "quarter_finite_replay_derivation": {
+    "original_verify_sha256": "713356086c9263da5cc792a3700fb6f497c5f9b46f93d5f99b07dd65f0cf9132",
+    "portable_verify_sha256": "66de21d3f0e72ec8afec45cb3e10a0d9570e8533e48dff3dabbe6641319db525",
+    "scope": "Preserved original finite control loops, replaced source-file verification and output with standalone finite result comparison; external source checks separately verified in private audit."
+  }
+}

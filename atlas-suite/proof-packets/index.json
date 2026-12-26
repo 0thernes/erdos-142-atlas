@@ -402,6 +402,20 @@
       "scope": "Every attained odd-order subexponential position-linear checksum label in the specified complete central 3/4 parent shell has high AP incidence; nonlinear parity-only label complexity and restricted canonical profile-count losses. Not an independence-number or mass bound, no arbitrary proper-subfibre obstruction or new global coefficient.",
       "members": 27,
       "manifestSha256": "024517565a0cd8ebb6f5ae79d11ed00959a4da1ba1e66710225dcadaff59b165"
+    },
+    {
+      "slug": "4c-apwalk-height-robust-shortstep-2026-12-26",
+      "title": "4c: exact finite AP-walk height, robust deletion, and short-step periodic traps",
+      "scope": "Finite scalar height/lifetime equivalence, actual thick-rectangle and sparse-deletion bounds with exponent capped at four, all-N transfer conditional on qualifying dense low-range alphabets, and exact finite periodic trap criterion. No achieved new coefficient, general AP-free obstruction or Lean claim.",
+      "members": 24,
+      "manifestSha256": "222337f65fe9bbf8e08a26b6b15c096228043e72839de49262142249c46b6856"
+    },
+    {
+      "slug": "4c-quarter-statewidth-dyadic-singular-2026-12-26",
+      "title": "4c: quarter-exponent state-width and dyadic singular-potential obstructions",
+      "scope": "Scoped mixed-radix NFA obstruction conditional on the exact externally registered quarter interval inequality; no independent analytic kernel replay. Separate signed-defect no-go for uniform C2 periodic seeds and fixed or L1-convergent positive-measure domains at fixed exponent in (0,2). Eight prior supporting arithmetic/aliasing Lean declarations, not whole proofs. No global coefficient claim.",
+      "members": 21,
+      "manifestSha256": "039a1f16d8a51cb9daafe580bf3e8ee18d770e3be105d1f43b16b12f3a67fe5e"
     }
   ]
 }

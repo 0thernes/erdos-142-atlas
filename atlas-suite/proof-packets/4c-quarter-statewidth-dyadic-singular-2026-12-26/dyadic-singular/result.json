@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "seed": "periodic t^3(1-t)^3, C^2",
+  "exponents": "gamma=log2(a), a=2,5/2,3,7/2",
+  "checks": {
+    "identities": 4064,
+    "finite_tail_zero": 4064,
+    "tail": 28672,
+    "mean_zero": 28,
+    "triple_overlap": 28,
+    "arbitrary_truncation": 16256
+  },
+  "scope": "Exact finite identity and geometric-tail checks only; asymptotic measure argument in paper."
+}

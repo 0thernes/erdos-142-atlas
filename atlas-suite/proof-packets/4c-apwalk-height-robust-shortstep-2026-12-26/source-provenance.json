@@ -1,0 +1,88 @@
+[
+  {
+    "source_artifact": "Dot-4c-APWalk-Height-2026-12-26",
+    "source_manifest_sha256": "0c34c98b1c6a3285d27d2ff0985b6e2d4567379ae32c7d6d49e2f69f41c01d59",
+    "source_members": 3,
+    "selected_members": [
+      "README.md",
+      "result.json",
+      "verify.py"
+    ],
+    "omitted_members": [],
+    "changed": [
+      {
+        "file": "README.md",
+        "original_sha256": "8ba4aaea2ecedf569f9c1bf5199790544ca08c5c45390d1512b0335f68ac46e1",
+        "staged_sha256": "ab2c7c3d37a32d636cc781523f6f5c2f5bdc8bc69ed99e172301964cb3ca1670",
+        "reason": "Unicode mathematical comparison and arrow notation in prose only."
+      }
+    ],
+    "staged_subdir": "height"
+  },
+  {
+    "source_artifact": "Dot-4c-APWalk-RobustDeletion-2026-12-26",
+    "source_manifest_sha256": "9de495f77670c1b7a31850a22c8c4ba27ba1e3498fd67f2c6f50be496403eca4",
+    "source_members": 3,
+    "selected_members": [
+      "README.md",
+      "result.json",
+      "verify.py"
+    ],
+    "omitted_members": [],
+    "changed": [
+      {
+        "file": "README.md",
+        "original_sha256": "940415eac4069967d7d07735a00f55d7bdf407a6c3bf97abdcff9615356390b2",
+        "staged_sha256": "9633d4ae3e3d3d0f61a73eb6990693e99d6904c8a75891876bd3be6d089b01fb",
+        "reason": "Mathematical boundary erratum: cap exponent at min(4,2+2epsilon); actual quantified lifetime and deletion inequality unchanged. Unicode mathematical comparison and arrow notation in prose only."
+      }
+    ],
+    "staged_subdir": "robust-deletion"
+  },
+  {
+    "source_artifact": "Dot-4c-ShortStepHeight-2026-12-26",
+    "source_manifest_sha256": "faa6c98d88944ba553dca1606a37c9203dec8df39f31b804cb0c00fe9f58d44e",
+    "source_members": 3,
+    "selected_members": [
+      "README.md",
+      "result.json",
+      "verify.py"
+    ],
+    "omitted_members": [],
+    "changed": [
+      {
+        "file": "README.md",
+        "original_sha256": "f72cc55e9bdccfaada8f1022703adf0a36f13d007e5d769c3faf99017158e0c1",
+        "staged_sha256": "ef05731bad8c89ec0994925b97c8bea08ace148f5d2570bf0c0f33c29d3741a5",
+        "reason": "Unicode mathematical comparison and arrow notation in prose only."
+      }
+    ],
+    "staged_subdir": "short-step"
+  },
+  {
+    "source_artifact": "Dot-4c-APWalk-IndependentReview-2026-12-26",
+    "source_manifest_sha256": "fb1ea9ea144db7d8222b30709ff5c89ab14f7495c75439f6f72b4cfbce5ae05d",
+    "source_members": 3,
+    "selected_members": [
+      "README.md",
+      "result.json",
+      "verify.py"
+    ],
+    "omitted_members": [],
+    "changed": [
+      {
+        "file": "README.md",
+        "original_sha256": "0bd0fc997513cdeb9c33a8b4db83b53f7607634dd5c803a9bf282e62fe02c598",
+        "staged_sha256": "9c05dd09237da54b574d91121cb194eb80d19144c1cb05ea75b02a53ecbed7ec",
+        "reason": "Unicode mathematical comparison and arrow notation in prose only."
+      },
+      {
+        "file": "verify.py",
+        "original_sha256": "1e24240b5535b209555fea343834e0c015f29ede9263d4f8f4cbdd7bbb7d9187",
+        "staged_sha256": "dc90aedb74f1d056d27afbea750ca95ec07a65b574409a58a23c92e632123f8f",
+        "reason": "Portable source subfolder and original manifest path; verify documented staged source-prose changes, then execute identical proof-control body. Supports separately receipt-bound future LF/public normalization."
+      }
+    ],
+    "staged_subdir": "independent-review"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "scope": "Python finite controls in disposable copy only, not proof of asymptotic construction",
+  "results": [
+    {
+      "path": "height/verify.py",
+      "result": "height/result.json",
+      "exit": 0,
+      "seconds": 1.156,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_result_sha256": "b6ae0a08169474b89ee22b060067320437080deb06ff72e7f27bda271fdc927a",
+      "stdout_sha256": "5feef7cb93eb79e23089bd98561f6a0466a4986eb9a7d9a9af37bb52c8322486",
+      "stderr_empty": true
+    },
+    {
+      "path": "robust-deletion/verify.py",
+      "result": "robust-deletion/result.json",
+      "exit": 0,
+      "seconds": 1.578,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_result_sha256": "48866e520733755b353a8bc2f27fd467f25c6f32d69a18bd7c92eb7326cf8241",
+      "stdout_sha256": "c08ff6addac8cdff5c9a5b77ac14bfb5f48d930f15de891692860c7f1655226a",
+      "stderr_empty": true
+    },
+    {
+      "path": "short-step/verify.py",
+      "result": "short-step/result.json",
+      "exit": 0,
+      "seconds": 0.063,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_result_sha256": "4f7c82945ab5058dd700eca619e9c6216fa49f994662f9bdb4639b6ed73df0b1",
+      "stdout_sha256": "810a99a6ec66297d13c374e39664a69fc65cf75882aa9688fd1872e8aac4b6e6",
+      "stderr_empty": true
+    },
+    {
+      "path": "independent-review/verify.py",
+      "result": "independent-review/result.json",
+      "exit": 0,
+      "seconds": 3.578,
+      "result_json_exact": true,
+      "result_bytes_equal": true,
+      "source_result_sha256": "3cbbf2170b67187078e71494abff188d07b71afc35755134fd45cb21d72024a5",
+      "stdout_sha256": "f06d623130ee330eb8686d38cdaad2c8a8190a52e1c83aec0f0da839af290694",
+      "stderr_empty": true
+    }
+  ]
+}

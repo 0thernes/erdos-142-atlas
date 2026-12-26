@@ -1,0 +1,153 @@
+{
+  "schema": "4c-adaptive-apwalk-height-v1",
+  "exact_local_transition_checks": 202536,
+  "exact_boundary_displacement_checks": 205668,
+  "bounds": [
+    {
+      "B": 32,
+      "expected_lifetime_lower": "3248",
+      "height_lower": "1624"
+    },
+    {
+      "B": 40,
+      "expected_lifetime_lower": "7955",
+      "height_lower": "7955/2"
+    },
+    {
+      "B": 48,
+      "expected_lifetime_lower": "16524",
+      "height_lower": "8262"
+    },
+    {
+      "B": 56,
+      "expected_lifetime_lower": "153223/5",
+      "height_lower": "153223/10"
+    },
+    {
+      "B": 64,
+      "expected_lifetime_lower": "261568/5",
+      "height_lower": "130784/5"
+    },
+    {
+      "B": 72,
+      "expected_lifetime_lower": "83835",
+      "height_lower": "83835/2"
+    },
+    {
+      "B": 80,
+      "expected_lifetime_lower": "127820",
+      "height_lower": "63910"
+    },
+    {
+      "B": 88,
+      "expected_lifetime_lower": "187187",
+      "height_lower": "187187/2"
+    },
+    {
+      "B": 96,
+      "expected_lifetime_lower": "1325808/5",
+      "height_lower": "662904/5"
+    },
+    {
+      "B": 104,
+      "expected_lifetime_lower": "1826383/5",
+      "height_lower": "1826383/10"
+    },
+    {
+      "B": 112,
+      "expected_lifetime_lower": "491372",
+      "height_lower": "245686"
+    },
+    {
+      "B": 120,
+      "expected_lifetime_lower": "647595",
+      "height_lower": "647595/2"
+    },
+    {
+      "B": 128,
+      "expected_lifetime_lower": "838400",
+      "height_lower": "419200"
+    },
+    {
+      "B": 136,
+      "expected_lifetime_lower": "5342743/5",
+      "height_lower": "5342743/10"
+    },
+    {
+      "B": 144,
+      "expected_lifetime_lower": "6715548/5",
+      "height_lower": "3357774/5"
+    },
+    {
+      "B": 152,
+      "expected_lifetime_lower": "1667459",
+      "height_lower": "1667459/2"
+    },
+    {
+      "B": 160,
+      "expected_lifetime_lower": "2047280",
+      "height_lower": "1023640"
+    },
+    {
+      "B": 168,
+      "expected_lifetime_lower": "2488563",
+      "height_lower": "2488563/2"
+    },
+    {
+      "B": 176,
+      "expected_lifetime_lower": "14988028/5",
+      "height_lower": "7494014/5"
+    },
+    {
+      "B": 184,
+      "expected_lifetime_lower": "17905063/5",
+      "height_lower": "17905063/10"
+    },
+    {
+      "B": 192,
+      "expected_lifetime_lower": "4245696",
+      "height_lower": "2122848"
+    },
+    {
+      "B": 200,
+      "expected_lifetime_lower": "4998875",
+      "height_lower": "4998875/2"
+    },
+    {
+      "B": 208,
+      "expected_lifetime_lower": "5848076",
+      "height_lower": "2924038"
+    },
+    {
+      "B": 216,
+      "expected_lifetime_lower": "34005663/5",
+      "height_lower": "34005663/10"
+    },
+    {
+      "B": 224,
+      "expected_lifetime_lower": "39330928/5",
+      "height_lower": "19665464/5"
+    },
+    {
+      "B": 232,
+      "expected_lifetime_lower": "9051683",
+      "height_lower": "9051683/2"
+    },
+    {
+      "B": 240,
+      "expected_lifetime_lower": "10366380",
+      "height_lower": "5183190"
+    },
+    {
+      "B": 248,
+      "expected_lifetime_lower": "11819339",
+      "height_lower": "11819339/2"
+    },
+    {
+      "B": 256,
+      "expected_lifetime_lower": "67099648/5",
+      "height_lower": "33549824/5"
+    }
+  ],
+  "status": "PASS"
+}

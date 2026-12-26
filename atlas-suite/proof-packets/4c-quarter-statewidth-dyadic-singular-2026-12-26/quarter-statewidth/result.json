@@ -1,0 +1,44 @@
+{
+  "schema": "quarter-statewidth-review-v1",
+  "registry": "PALOMAR-2026-12-19-000108",
+  "registry_sha256": "8aa7463df676e5197f26743e39450fe6be9b26fedacf13a40f1e97dbdca4b5aa",
+  "challenge_sha256": "7d3f8b72a6a5587aa1e72ae84ca602b442a6138789a0a81ab13e93456a04b519",
+  "solution_sha256": "8e6a3d76d8282821c030399752946e517355a108bea69cb924e58a6e9d8da2ab",
+  "mechanical_report_json_sha256": "ddf2415efb9bc417bf110f9d7462f8c3a9fe61542dd73c5cd52b7f16ca3f7174",
+  "mechanical_report_zip_sha256": "12ff54f262187ddf93f3a06aa514f69bc9f2240d6f3a7dca7eef1c66c5b402b3",
+  "kernel_attempts": [
+    {
+      "name": "con-ron",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "name": "nanoda",
+      "status": "accepted",
+      "exit_code": 0
+    }
+  ],
+  "r3_small_exact": {
+    "1": 1,
+    "2": 2,
+    "3": 2,
+    "4": 3,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "9": 5,
+    "10": 5,
+    "11": 6,
+    "12": 6
+  },
+  "nfa_graph_cases": 6000,
+  "accepted_apfree_cases": 5550,
+  "multiple_terminal_state_path_cases": 646,
+  "distinct_block_checks": 62061,
+  "periodic_admissible_cases": 12802,
+  "fixed_prefix_suffix_checks": 37672,
+  "greedy_block_controls": 35675,
+  "status": "PASS",
+  "scope": "external registry receipt and finite controls; no local analytical replay"
+}

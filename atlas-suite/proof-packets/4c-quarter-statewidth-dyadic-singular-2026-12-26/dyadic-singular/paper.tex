@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\emergencystretch=3em
+\title[Dyadic singular potentials]{A signed-defect obstruction for dyadic singular potentials on measurable domains}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted research and typesetting; no literature-priority claim.}
+\subjclass[2020]{26A16, 28A33, 11B25}
+\keywords{Dyadic series, midpoint defect, measurable set, progression-free construction}
+\begin{document}
+\begin{abstract}
+We rule out a uniform positive signed midpoint defect of order $|h|^\gamma$ for a class of dyadic Weierstrass-type potentials on any fixed positive-measure subset of the circle, for $0<\gamma<2$. No regularity of the domain is assumed. The proof uses the exact cancellation of fine scales at dyadic steps, uniform control of the remaining tail, and elementary oscillatory averaging. This addresses a proposed singular-score mechanism, not arbitrary measurable functions or the unrestricted Behrend constant.
+\end{abstract}
+\maketitle
+\section{Setup}
+Use normalized Lebesgue measure $\mu$ on $\mathbb T=\mathbb R/\mathbb Z$. Let $\psi:\mathbb T\to\mathbb R$ be a twice continuously differentiable periodic function, and $0<\gamma<2$. Set
+\[
+ \Phi(x)=\sum_{j=0}^\infty 2^{-\gamma j}\psi(2^j x),\qquad
+ \Delta_h f(x)=f(x+h)+f(x-h)-2f(x).
+\]
+The series converges uniformly, since $\psi$ is bounded and $\gamma>0$. Let $K\subseteq\mathbb T$ be measurable with $\mu(K)>0$, and define the set of supported midpoint triples $K_h=K\cap(K-h)\cap(K+h)$.
+\begin{theorem}\label{thm:no}
+There is no $c>0$ and $h_0>0$ such that $\Delta_h\Phi(x)\ge c|h|^\gamma$ for almost every $x\in K_h$ and every $0<|h|<h_0$. The same is true with $\Delta_h\Phi$ replaced by $-\Delta_h\Phi$. In fact, if $h_m=2^{-m}$, then
+\begin{equation}\label{eq:int}
+ \lim_{m\to\infty} \int_{K_{h_m}} h_m^{-\gamma}\Delta_{h_m}\Phi(x)\,d\mu(x)=0.
+\end{equation}
+The conclusion also holds for truncations $\Phi_{J_m}(x)=\sum_{j=0}^{J_m}2^{-\gamma j}\psi(2^j x)$ for arbitrary nonnegative integers $J_m$. It holds for varying domains $K_m$ whose indicators converge in $L^1$ to $1_K$, with $\mu(K)>0$.
+\end{theorem}
+\begin{proof}
+For $j\ge m$, the step $2^jh_m$ is an integer, so the corresponding defect is zero. Put $\ell=m-j$. Then
+\begin{equation}\label{eq:exact}
+ h_m^{-\gamma}\Delta_{h_m}\Phi(x)
+ =\sum_{\ell=1}^{m}2^{\gamma\ell}\Delta_{2^{-\ell}}\psi(2^{m-\ell}x).
+\end{equation}
+For a truncation $J_m$, the sum retains precisely the terms $\ell\ge\max(1,m-J_m)$; all finer terms still vanish. The integral second-difference formula gives $|\Delta_t\psi(u)|\le M t^2$ for $M=\|\psi''\|_\infty$. Thus all normalized defects are bounded in absolute value by $M\sum_{\ell\ge1}2^{-(2-\gamma)\ell}=:B<\infty$. For fixed $L\le m$, write the first $L$ terms as $F_L(2^{m-L}x)$, where
+\[
+ F_L(u)=\sum_{\ell=1}^L2^{\gamma\ell}\Delta_{2^{-\ell}}\psi(2^{L-\ell}u).
+\]
+For a truncation the first $L$ terms comprise one of finitely many suffix sums of $F_L$, including the empty sum; each is evaluated at $2^{m-L}x$. Every summand and hence each such partial sum has integral zero on $\mathbb T$, by periodic translation invariance and the measure-preserving integer multiplier. The remaining terms have absolute value at most
+\[\epsilon_L=M\sum_{\ell>L}2^{-(2-\gamma)\ell}\longrightarrow0.\]
+For fixed $L$, $\int_K F_L(2^{m-L}x)d\mu(x)\to0$. One elementary proof is to approximate $1_K$ in $L^1$ by a finite interval step function. On any interval the integral against the periodic function $F_L(2^n x)$ is bounded by $2\|F_L\|_\infty 2^{-n}$, since each complete period integrates to zero. The approximation error is bounded by the $L^1$ error times $\|F_L\|_\infty$. The convergence is uniform over this finite family, independently of $J_m$. Consequently
+\[
+ \limsup_{m\to\infty}\left|\int_K h_m^{-\gamma}\Delta_{h_m}\Phi\,d\mu\right|\le\mu(K)\epsilon_L.
+\]
+Letting $L\to\infty$ gives zero. Translation continuity in $L^1(\mathbb T)$ yields $\mu(K\setminus K_{h_m})\to0$, so the uniform bound $B$ gives \eqref{eq:int}. If the asserted signed lower bound held for all sufficiently small steps, the left side of \eqref{eq:int} would be at least $c\mu(K_{h_m})\to c\mu(K)>0$, a contradiction. Replacing $\Phi$ by $-\Phi$ is immediate.
+For varying $K_m$, the integral over $K_m$ differs from that over $K$ by at most $B\|1_{K_m}-1_K\|_1$. The same $L^1$ convergence, applied after translation, implies $\|1_{(K_m)_{h_m}}-1_{K_{h_m}}\|_1\le3\|1_{K_m}-1_K\|_1$. These tend to zero; the asserted positive-measure conclusion follows unchanged.
+\end{proof}
+\begin{theorem}[Uniformly smooth variable seeds]
+The averaging conclusion remains valid for finite potentials $\Phi_m(x)=\sum_{j=0}^{J_m}2^{-\gamma j}\psi_{m,j}(2^jx)$ with arbitrary finite $J_m\ge0$ and periodic $C^2$ seeds satisfying $\sup_{m,j}\|\psi_{m,j}''\|_\infty<\infty$. It also holds for infinite such sums if each series converges uniformly. The same fixed or $L^1$-convergent domain condition applies.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:exact} now uses the seed $\psi_{m,m-\ell}$ in term $\ell$. Each summand has mean zero by translation invariance; its normalized magnitude is bounded by the same summable geometric tail. For a fixed $L$, the retained head is $F_{m,L}(2^{m-L}x)$ where the periodic mean-zero functions $F_{m,L}$ are uniformly bounded by $B$. The interval averaging bound in the preceding proof is uniform in every such mean-zero function; the $L^1$ approximation of $K$ is therefore uniform in $m$. The remainder and supported-triple errors are unchanged. This proves the result without requiring the head functions themselves to converge.
+\end{proof}
+\section{Precise scope and counterexample to overreach}
+The theorem rejects a uniform signed $\gamma$-order defect for the specific dyadic series with a fixed smooth periodic seed and measurable domain. It is stronger than testing isolated smooth points: the set $K$ need not contain any interval. It is not a universal measurable-score obstruction. Seeds without a uniform second-derivative bound, a scale-dependent domain with no $L^1$ limit, missing dyadic progressions, lexicographic scores with nonuniform cone separation, and unsigned criteria are outside its scope. In particular, $\gamma\ge2$ is outside the geometric-tail estimate. No choice of finite cutoff $J_m\ge0$ escapes the theorem on a fixed or $L^1$-convergent positive-measure domain; its fine-scale terms vanish exactly at the tested dyadic step. This is not a proof that every non-dyadic or fractal construction fails, or that $C_{4c}>0$.
+\section*{Formal companion}
+The accompanying standalone Lean file verifies the exact integer-grid periodicity, signed defect cancellation, and dyadic divisibility identities for arbitrary scale indices in the one-dimensional integer grid. Its standard axiom report and fresh-replay receipt are separate from the analytic proof. The measurable averaging and continuous second-derivative bound are not formalized by these declarations.
+\end{document}

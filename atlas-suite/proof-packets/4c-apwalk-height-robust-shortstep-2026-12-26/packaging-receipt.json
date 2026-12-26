@@ -1,0 +1,13 @@
+{
+  "original_source_members_verified": 12,
+  "source_manifests": 4,
+  "source_file_changes": 5,
+  "portable_replays": 4,
+  "exact_result_json": 4,
+  "exact_result_bytes": 4,
+  "private_path_control_secret_scan": "PASS",
+  "prose_lint": "PASS",
+  "erratum": "min(4,2+2epsilon)",
+  "no_canonical_edit": true,
+  "scope": "private staged safe-public candidate, no push"
+}

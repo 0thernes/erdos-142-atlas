@@ -1,0 +1,32 @@
+{
+  "source": "DyadicAlias.lean",
+  "original_sha256": "a1214e38cff45b4f90a0c9043ddd22f78c759b85078f6c82dd3203f87aec26ca",
+  "staged_sha256": "37fc023b2c4625c8c80601de8440557230425603a730f5cdd764de66df830baa",
+  "compiler": "Lean 4.36.0",
+  "named_axioms": {
+    "DyadicSingular.period_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DyadicSingular.period_mul_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DyadicSingular.period_defect_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DyadicSingular.dyadic_multiple": [
+      "propext"
+    ]
+  },
+  "stored_fresh_exit": 0,
+  "stored_fresh_seconds": 82.4581405,
+  "fresh_log_sha256": "c8508f21fdc24644935ba22364c767bd2440d92b9543ded819fc1cf67f4e3cc0",
+  "lean_log_sha256": "b00ff4d58bab72eea44fd66e6da834cecf40b7f5ecc0a4e40b98ad3ebacfbad9",
+  "new_kernel_replay": false,
+  "scope": "Supporting integer arithmetic or integer periodic aliasing only; not complete analytic proof."
+}

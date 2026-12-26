@@ -1,0 +1,62 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\emergencystretch=3em
+\title[Quarter-exponent state-width obstruction]{A quarter-exponent obstruction to small-state mixed-radix constructions}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted research, proof reconstruction, and typesetting.}
+\subjclass[2020]{11B25, 11B30, 68Q45}
+\keywords{Roth bound, mixed radix, layered automata, progression-free sets}
+\begin{document}
+\begin{abstract}
+We strengthen an earlier state-width obstruction for one-pass mixed-radix automata using the registered quarter-exponent interval bound of F. E. \c{C}\i rac\i o\u{g}lu. The improvement is from exponent $9/16$ to $2/3$ in the joint state-width/radix budget, up to a logarithmic factor. We handle nondeterministic paths and the incomplete terminal block explicitly. The argument also transfers to bounded-step periodic words of arbitrarily large period, under the same mixed-radix representation. This is a scoped obstruction, not a new unrestricted bound on Roth's extremal function or the constant in Tao's optimization row 4c.
+\end{abstract}
+\maketitle
+\section{Externally verified quantitative input}
+Write $r_3(Q)$ for the maximum cardinality of a proper three-term arithmetic-progression-free subset of $[Q]$. The registered theorem \texttt{RothQuarter.interval} asserts, for $Q\ge100$,
+\begin{equation}\label{eq:quarter}
+ r_3(Q)\le Q\exp\left(1-c_0(\log Q/\log\log Q)^{1/4}\right),
+ \qquad c_0=10^{-1038}.
+\end{equation}
+This is the statement at source commit\[\texttt{e7d475bf19b9e104f01e3bed2ec3d5b202236d6b}.\]
+It is registered as PALOMAR-2026-12-19-000108, version 1. The source challenge and solution bytes match the registry's declared SHA-256 hashes. The external verification is not a fresh independent local replay by the present author. The following argument is conditional only on \eqref{eq:quarter}; it is not a proof of that external bound.
+\section{The exact block inequality}
+Consider a trimmed layered directed graph with each edge from layer $i-1$ to $i$ labeled by a digit in $[0,B_i)\cap\mathbb Z$, $B_i\ge2$. An accepted word is counted once, regardless of the number of its paths. Let $A\subset[0,N)$ be the set of accepted mixed-radix integers, with $N=\prod_i B_i$, and let $s\ge1$ bound the width of each layer. A contiguous block of positions has product $Q$. For any specified reachable entry state and co-reachable exit state, the set of distinct block words along paths between them is 3-AP-free if $A$ is 3-AP-free. Indeed, fixed prefix and suffix paths append the same digits to each block word, so the numerical map is $z\mapsto a+uz$ with $u\ge1$ integral, preserving a proper progression.
+\begin{lemma}\label{lem:blocks}
+For disjoint consecutive complete blocks with products $Q_1,\ldots,Q_m$ and unrestricted remaining terminal product $Q_0$, if $m\ge1$ then
+\[
+ |A|\le(s+1)^{2m}Q_0\prod_{j=1}^m r_3(Q_j).
+\]
+\end{lemma}
+\begin{proof}
+Fix a boundary-state sequence. Each block has at most $r_3(Q_j)$ distinct possible words; the uncounted tail has at most $Q_0$ words. Union over at most $s^{m+1}\le(s+1)^{2m}$ sequences. This overcounts when a word has multiple accepting paths, which is harmless for the upper bound. The argument uses no independence of digits.
+\end{proof}
+\section{The upgraded state-width obstruction}
+\begin{theorem}\label{thm:width}
+For a sequence of such accepted 3-AP-free sets with $N\to\infty$ and $|A|\ge N\exp(-C\sqrt{\log N})$ for fixed $C>0$, put $X=\log N$, $w=\log(s+1)$, $h=\max_i\log B_i$. Then
+\begin{equation}\label{eq:main}
+ \max\{w^4\log(w+2),h\}=\Omega_{C,c_0}\left(\frac{X^{2/3}}{(\log X)^{1/3}}\right).
+\end{equation}
+If $h=o(X^{2/3}/(\log X)^{1/3})$, then $w=\Omega_{C,c_0}(X^{1/6}/(\log X)^{1/3})$.
+\end{theorem}
+\begin{proof}
+Choose a threshold $T=\max\{T_0,h,K(w+1)^4\log(w+2)\}$, where fixed $K,T_0>0$ are large enough that $T\ge\log100$ and $c_0(T/\log T)^{1/4}\ge 4w+2$. Such constants exist: $T/\log T$ is increasing for $T>e$ and at $K(w+1)^4\log(w+2)$ its fourth root is bounded below by a positive multiple of $w+1$, with the multiple tending to infinity with $K$.
+Greedily finish a block when its cumulative log-radix first reaches $T$. Each finished block has $T\le\log Q_j\le2T$ and the final tail has logarithmic product less than $T$. If $T>X/4$, the desired scale is immediate. Otherwise there are $m\ge (X-T)/(2T)\ge X/(4T)$ finished blocks. From \eqref{eq:quarter} and Lemma~\ref{lem:blocks},
+\begin{align*}
+ \log(N/|A|) &\ge \sum_{j=1}^m\left(c_0\left(\frac{\log Q_j}{\log\log Q_j}\right)^{1/4}-1-2w\right)\\
+ &\ge \frac{c_0m}{2}(T/\log T)^{1/4}
+ \ge \frac{c_0X}{8T^{3/4}(\log T)^{1/4}}.
+\end{align*}
+Combining with $\log(N/|A|)\le C\sqrt X$ gives $T^3\log T\ge(c_0/(8C))^4 X^2$. Since $T\le X/4$, this implies $T\gg X^{2/3}/(\log X)^{1/3}$. The additive constant and the shift $w+1$ do not change \eqref{eq:main}, since $w\ge\log2$. If $h$ is smaller than the stated scale, $w^4\log(w+2)$ is at least that scale. If $w\ge X^{1/6}$ the final claim follows; otherwise $\log(w+2)=O(\log X)$, and taking fourth roots gives the displayed state-width bound.
+\end{proof}
+\section{Periodic bounded-step transfer}
+Let $A$ be a nonempty periodic binary word of period $P$ represented by such an automaton on $[0,P)$, with no proper progression of step $1\le d\le D$ in the periodic word, where $D\to\infty$. Necessarily $P>D$. Suppose $\log(P/|A|)\le C\sqrt{\log D}$. Choose the largest least-significant suffix product $Q\le2D+1$ (allowing the empty product). If $P\le2D+1$, take $Q=P>D$. Otherwise maximality gives $\log Q>\log(2D+1)-h$. If $h$ is at least half of $\log D$, the radix side of the conclusion is immediate. In the other case $\log Q\ge\tfrac12\log D$ for large $D$. Every proper AP within the numerical suffix interval $[0,Q)$ has step at most $(Q-1)/2\le D$. Its fixed-prefix extension is therefore forbidden. Partition just this suffix into finished blocks and one tail as before, with unrestricted prefix counted by its radix product and at most $s$ entry states. The same boundary-sequence estimate, including that entry state in the $m+1$ states, applies. Replacing $X$ by $\log Q\asymp\log D$ in the proof yields \eqref{eq:main} with $X=\log D$. This does not impose any state representation on general periodic words or restrict unrestricted density.
+\section{Limitations and evidence}
+The result depends on the external quarter-exponent theorem, on contiguous place-value order, a single layered pass, and explicit finite states. It does not rule out large radix, unbounded state, noncontiguous/multipass representations, or an unusually dense individual color class in a different construction. The greedy remainder must not be assumed absent. The exponent improvement concerns state memory, not a smaller $C_{4c}$. The source theorem's constant is extremely small; this is an eventual asymptotic statement. The finite certificate and exact arithmetic checks in the accompanying packet test the block logic and exponent inversion, not the external analytic proof or a full end-to-end Lean proof of this result.
+\begin{thebibliography}{9}
+\bibitem{quarter} F. E. \c{C}\i rac\i o\u{g}lu, Three-term progression-free sets of integers: an upper bound with exponent $1/4$, Palomar Registry, PALOMAR-2026-12-19-000108, v1. \url{https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000108-v1.json}.
+\bibitem{prior} A. S. Donahue, Layered digit-state memory vs progression-free density, December 25, 2026, 4c D-Flow state-width proof packet, Erd\H{o}s 142 Atlas. Earlier proof used Bloom--Sisask's $1/9$ bound.
+\end{thebibliography}
+\end{document}

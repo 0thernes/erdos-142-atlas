@@ -1,0 +1,44 @@
+{
+  "registry_url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000108-v1.json",
+  "registry_sha256": "8aa7463df676e5197f26743e39450fe6be9b26fedacf13a40f1e97dbdca4b5aa",
+  "source": {
+    "bytes": 616161,
+    "commit": "e7d475bf19b9e104f01e3bed2ec3d5b202236d6b",
+    "repository": "erenciracioglu-dotcom/r3-quarter-exponent-lean",
+    "repository_url": "https://github.com/erenciracioglu-dotcom/r3-quarter-exponent-lean",
+    "tree_url": "https://github.com/erenciracioglu-dotcom/r3-quarter-exponent-lean/tree/e7d475bf19b9e104f01e3bed2ec3d5b202236d6b"
+  },
+  "registered_theorem": "RothQuarter.interval",
+  "statement": "For n>=100 and A subset [1,n] of integers with x+y=2z in A implying y=z, card A <= n exp(1-(log n/log log n)^(1/4)/10^1038), natural logarithms.",
+  "challenge_solution_header_match": true,
+  "challenge_sha256": "7d3f8b72a6a5587aa1e72ae84ca602b442a6138789a0a81ab13e93456a04b519",
+  "solution_sha256": "8e6a3d76d8282821c030399752946e517355a108bea69cb924e58a6e9d8da2ab",
+  "comparator_sha256": "256948cc25956e0a795bf86f32a28acd8bf8cbe54773e184d2206dccb63ae5cc",
+  "formalization_sha256": "72da6c4982b7b66c753d3fe4667f9ffa44c576ce507a54c04c9fc9e014563247",
+  "protected_config_sha256": "f7f256923681f90be7df1d363f411b3158625282f4b524913db85f874478d568",
+  "mechanical_report_json_sha256": "ddf2415efb9bc417bf110f9d7462f8c3a9fe61542dd73c5cd52b7f16ca3f7174",
+  "mechanical_report_zip_sha256": "12ff54f262187ddf93f3a06aa514f69bc9f2240d6f3a7dca7eef1c66c5b402b3",
+  "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49613756079",
+  "verification_status": "pass",
+  "kernel_attempts": [
+    {
+      "name": "con-ron",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "name": "nanoda",
+      "status": "accepted",
+      "exit_code": 0
+    }
+  ],
+  "comparator_accepted": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "scope": "External registered theorem and exact source/receipt byte audit; no local analytic proof replay."
+}

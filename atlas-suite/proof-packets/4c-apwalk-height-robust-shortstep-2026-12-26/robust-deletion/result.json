@@ -1,0 +1,7 @@
+{
+  "schema": "4c-apwalk-robust-deletion-v1",
+  "exact_transition_checks": 267922,
+  "boundary_checks": 14700,
+  "status": "PASS",
+  "note": "Four base values, two deletion regimes each; seeded arbitrary missing-value fixtures; no simulation."
+}

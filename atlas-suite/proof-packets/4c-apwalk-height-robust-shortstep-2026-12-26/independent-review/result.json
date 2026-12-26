@@ -1,0 +1,32 @@
+{
+  "schema": "apwalk-independent-review-v1",
+  "originals": [
+    {
+      "packet": "Dot-4c-APWalk-Height-2026-12-26",
+      "manifest": "0c34c98b1c6a3285d27d2ff0985b6e2d4567379ae32c7d6d49e2f69f41c01d59",
+      "members": 3,
+      "copied_replay": "PASS"
+    },
+    {
+      "packet": "Dot-4c-APWalk-RobustDeletion-2026-12-26",
+      "manifest": "9de495f77670c1b7a31850a22c8c4ba27ba1e3498fd67f2c6f50be496403eca4",
+      "members": 3,
+      "copied_replay": "PASS"
+    },
+    {
+      "packet": "Dot-4c-ShortStepHeight-2026-12-26",
+      "manifest": "faa6c98d88944ba553dca1606a37c9203dec8df39f31b804cb0c00fe9f58d44e",
+      "members": 3,
+      "copied_replay": "PASS"
+    }
+  ],
+  "robust_boundary_endpoint_controls": 73728,
+  "robust_parameter_budget_controls": 2304,
+  "short_step_profile_cases": 19783,
+  "short_step_full_actual_AP_controls": 27684,
+  "periodic_trap_bruteforce_cases": 3048,
+  "periodic_trap_present": 1097,
+  "periodic_finite_lifetime_cases": 1951,
+  "status": "PASS",
+  "scope": "finite controls plus separate mathematical proofs; no Lean or global 4c result"
+}

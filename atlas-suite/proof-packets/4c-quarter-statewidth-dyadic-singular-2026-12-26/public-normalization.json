@@ -1,0 +1,32 @@
+{
+  "reviewed_packet_manifest_sha256": "e0d7f0e0474da9fc943ffffff7a83a1cfe43dfcaed9f52dd75adc04737ba8557",
+  "original_source_manifests": [
+    "56060640febf21bb8513048664959cb89ee2df04e9c7b31cca15832c4d1f7bd3",
+    "c88df59cb863d81abb39aedde3fa77043687bc18928be88bff2e859c81814f07",
+    "0f58a660cc39054443dbe3cba5aa75db99e21870cb4d8c9b071f7fb8ee8afe10",
+    "da2a865ae1012bea7e15b7f7844a32f66c6b221d5ca4a4da7ca037a5f6440c17"
+  ],
+  "changes": [
+    {
+      "file": "dyadic-singular/paper.tex",
+      "reviewed_packet_sha256": "90481b605033dbecbf6673cb31b30b635280ddc096be1d6a2f108f10f263f06a",
+      "public_sha256": "117e11476917f45a356a7f788ecc36124c0ab0568e033803f8862b76bd86078f",
+      "scope": "Line endings (CRLF or CR to LF), terminal markdown whitespace, trailing empty lines only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "dyadic-singular/verify.py",
+      "reviewed_packet_sha256": "cd0949629c90edbe564e7de4812247af791e945fe924b78e10e79849ae5701cb",
+      "public_sha256": "5f4275c6d9b033971470a87881fb18ffd2c956d97d54c961b13e37742bed1843",
+      "scope": "Line endings (CRLF or CR to LF), terminal markdown whitespace, trailing empty lines only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "quarter-statewidth/paper.tex",
+      "reviewed_packet_sha256": "7f75e16c5b20d970f4dc6e37ffa3e30450a3d356833f1b8209c56b6b9083923c",
+      "public_sha256": "d6da120d895824a08ffa61f42ef0b2069f2636faa4f8e5b61c07f2b2b4de9d95",
+      "scope": "Line endings (CRLF or CR to LF), terminal markdown whitespace, trailing empty lines only; no changed mathematical statement or executable code token."
+    }
+  ],
+  "exact_source_manifest_bytes_preserved": false,
+  "source_provenance_kind": "Exact original manifest hash and member fingerprint record; third-party raw source omitted",
+  "note": "Public LF normalization only after prior reviewed corrections; author PDFs unchanged."
+}

@@ -1,0 +1,116 @@
+{
+  "reviewed_packet_manifest_sha256": "141a384dc3e48ebc027e5e72dfdad204a015b94fdd87437799ad70cdd54c99c9",
+  "original_source_manifests": [
+    "0c34c98b1c6a3285d27d2ff0985b6e2d4567379ae32c7d6d49e2f69f41c01d59",
+    "9de495f77670c1b7a31850a22c8c4ba27ba1e3498fd67f2c6f50be496403eca4",
+    "faa6c98d88944ba553dca1606a37c9203dec8df39f31b804cb0c00fe9f58d44e",
+    "fb1ea9ea144db7d8222b30709ff5c89ab14f7495c75439f6f72b4cfbce5ae05d"
+  ],
+  "changes": [
+    {
+      "file": "ERRATUM.md",
+      "reviewed_packet_sha256": "8ec206da3d85a34dde337d99cbb733bee386ba605f58618440575e056252427a",
+      "public_sha256": "c5261e26949b988c2037748b466e1aa1bb488fc0da050f34b44d274ec61de856",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "c68c3b85f062f927085a4bec0cf70a327cb1ee53d7646f6282e5b6bd9781e905",
+      "public_sha256": "90e8790736f9064d1f39d3a0eeecf931cc08ed728a0ab1e15df567a43a97b738",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "REVIEW.md",
+      "reviewed_packet_sha256": "d7224cebea79479a090689567ac96f153a0f20d5a5d7d0985786cefb12d89416",
+      "public_sha256": "bb12ed93f49ec33d27542b19346d47a1b0381206c05bd9e7fad63fa3b00d09be",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "height/README.md",
+      "reviewed_packet_sha256": "ab2c7c3d37a32d636cc781523f6f5c2f5bdc8bc69ed99e172301964cb3ca1670",
+      "public_sha256": "abf6b1c8e7ae70fb39c00eca9434ba2c6a9817d2a363d9aaa4ba7aa4620985ab",
+      "scope": "Line endings (CRLF or CR to LF), terminal markdown whitespace, trailing empty lines only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "height/result.json",
+      "reviewed_packet_sha256": "b6ae0a08169474b89ee22b060067320437080deb06ff72e7f27bda271fdc927a",
+      "public_sha256": "9a7bcaf74e5646b1fe5a78f16e6d63d6d44ce969370a8c1495c0547902e4e75b",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "height/verify.py",
+      "reviewed_packet_sha256": "1a8bf395128711375905544579843efc0001c439c3ae7c4e9362c9d2edb8b31a",
+      "public_sha256": "42c13d85e6daf71fbc049bc5dfaf9bb51699b6a8c2e959343a9b3cb1d903f921",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "independent-review/README.md",
+      "reviewed_packet_sha256": "9c05dd09237da54b574d91121cb194eb80d19144c1cb05ea75b02a53ecbed7ec",
+      "public_sha256": "274b4b96efa03238127c1ffb558aa7c4f309ac29a9a858b86b0ea5794f564b78",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "independent-review/verify.py",
+      "reviewed_packet_sha256": "dc90aedb74f1d056d27afbea750ca95ec07a65b574409a58a23c92e632123f8f",
+      "public_sha256": "45664e33be320fe4d54bcedd4956ee6b793dd8af5d1920a7591a5070a6d1a02b",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "packaging-receipt.json",
+      "reviewed_packet_sha256": "658e66ad15fb11dac11fee539e362dfe96d2a99e39286aa0a7e722cb131ae835",
+      "public_sha256": "70d3b5161fd7828a4ee52cad79445a4cb9f36f1a71e40a7057951a07b6ec9a44",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "replay-checks.json",
+      "reviewed_packet_sha256": "9b7055d485747458f38b8cecfeb06f592cdc4fccd9297d6aab1c0a510a04ef9c",
+      "public_sha256": "527e6eff53fb1ad8c2b71ee631d0fd08b2599231e4189f00deab1d1e38728f31",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "robust-deletion/README.md",
+      "reviewed_packet_sha256": "9633d4ae3e3d3d0f61a73eb6990693e99d6904c8a75891876bd3be6d089b01fb",
+      "public_sha256": "97cb1842cc21034c164b63c1445f534b8135f337feab39e6dfbc97a6d7a01715",
+      "scope": "Line endings (CRLF or CR to LF), terminal markdown whitespace, trailing empty lines only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "robust-deletion/result.json",
+      "reviewed_packet_sha256": "48866e520733755b353a8bc2f27fd467f25c6f32d69a18bd7c92eb7326cf8241",
+      "public_sha256": "00c3b94691f7efb435c763fabcd79ff033a85bafd43e556b5dc194590564d488",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "robust-deletion/verify.py",
+      "reviewed_packet_sha256": "29cb0c574ef63f8ef7da3d09849f716d27f1c08450e184d00a8421f915996fa3",
+      "public_sha256": "bbde7580df80706351eb181327819c68aba9784da182b3c7a53470ee79328de2",
+      "scope": "Line endings (CRLF or CR to LF), terminal markdown whitespace, trailing empty lines only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "short-step/README.md",
+      "reviewed_packet_sha256": "ef05731bad8c89ec0994925b97c8bea08ace148f5d2570bf0c0f33c29d3741a5",
+      "public_sha256": "b2d91053e1cf353fb5167e79bb084b3b150e4131d3795fd27f00ae2085b35bda",
+      "scope": "Line endings (CRLF or CR to LF), terminal markdown whitespace, trailing empty lines only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "short-step/result.json",
+      "reviewed_packet_sha256": "4f7c82945ab5058dd700eca619e9c6216fa49f994662f9bdb4639b6ed73df0b1",
+      "public_sha256": "6f627912d2025bedcd3cb1618607a906e745e0c5f7a09cbf22774574a8c355ff",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "short-step/verify.py",
+      "reviewed_packet_sha256": "fcc6ab6557568a89cd897c0c48eb07f39fcd875bd5a4709779c5f0aa6d818d01",
+      "public_sha256": "f10cbebd8f584028f1076b788ebbe5738e4d5e8c2dc0304b0f1be4367de791d0",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "93634acea251979c5963fb7bff3cfaf478c57e619619e59b9ea5d727c80a4200",
+      "public_sha256": "0d9b3633c6242f0ce959f3ef51b077b8d095d0f459a3550fed2ff53d00c4ef73",
+      "scope": "Line endings (CRLF or CR to LF) and terminal markdown whitespace only; no changed mathematical statement or executable code token."
+    }
+  ],
+  "exact_source_manifest_bytes_preserved": true,
+  "source_provenance_kind": "Exact original source manifests copied",
+  "note": "Public LF normalization only after prior reviewed corrections; author PDFs unchanged."
+}

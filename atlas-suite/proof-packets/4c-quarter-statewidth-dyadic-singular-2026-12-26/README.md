@@ -1,0 +1,15 @@
+# Quarter state-width and dyadic singular-potential obstructions
+
+Alexander Stephen Donahue, Independent Researcher, Spokane, Washington, USA; ORCID 0009-0006-8168-9648. AI-assisted research, formal arithmetic support, review, and typesetting; no priority claim. Two independent ordinary mathematical proofs with scoped exact supporting checks. Neither gives a new unconditional 4c coefficient, an unrestricted lower bound on C4c, or a resolution of Erdős 142.
+
+## Quarter exponent state-width
+
+[Paper](quarter-statewidth/paper.pdf), [TeX](quarter-statewidth/paper.tex), [independent mathematical review](quarter-statewidth/README.md). The exact externally registered RothQuarter.interval bound of F. E. Çıracıoğlu (source commit e7d475bf19b9e104f01e3bed2ec3d5b202236d6b, registry PALOMAR-2026-12-19-000108-v1) gives exponent 1/4 with explicit c0=10^-1038. The registered external comparator, con-ron and nanoda accepted. Exact primary source/receipt matching is documented; we did not locally replay the external analytic proof. The new state-width obstruction is an ordinary written consequence of that exact interval bound, for contiguous one-pass mixed-radix layered automata with near-Behrend density, including nondeterminism and the suffix reduction for bounded-step periodic words. It improves the joint radix/state-width budget obstruction from exponent 9/16 to 2/3 up to logarithmic factors, not the true extremal constant. Four supporting integer combinatorial/accounting Lean declarations have stored fresh exit0 (69.933049 seconds). This does not formalize the entire NFA or logarithmic argument.
+
+## Dyadic singular-potential no-go
+
+[Paper](dyadic-singular/paper.pdf), [TeX](dyadic-singular/paper.tex), [independent mathematical review](dyadic-singular/DYADIC-REVIEW.md). For fixed gamma in (0,2), uniformly C^2 periodic seeds, arbitrary truncations, and fixed positive-measure supported domains or domains with indicators converging in L1 to a positive-measure set, dyadic normalized signed midpoint defects have vanishing supported average. This rules out an eventual uniform strictly positive signed lower bound at those steps. No arbitrary measurable potential, non-L1-varying domain, unbounded derivative, gamma≥2 or unrestricted global coefficient claim. Four supporting Lean aliasing declarations have stored fresh exit0 (82.4581405 seconds), not a full analytic proof.
+
+## Reproduce
+
+Run `python -B quarter-statewidth/verify.py` and `python -B dyadic-singular/verify.py`. The first is the original finite-control core in standalone form, compares against frozen expected counts; the second emits the stored JSON result. External raw registry source and mechanical logs are not redistributed; exact fingerprint metadata and official source URLs are supplied in quarter-statewidth/external-source-receipt.json. Source provenance includes all 26 exact source-manifest entries across four manifests, including one nested manifest reference. No new Lean kernel runs were made for this package; both historical fresh receipts are tied to exact source hashes and named axiom reports. All source and review credits retained.

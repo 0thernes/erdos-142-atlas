@@ -1,0 +1,9 @@
+{
+  "statewidth_manifest": "56060640febf21bb8513048664959cb89ee2df04e9c7b31cca15832c4d1f7bd3",
+  "statewidth_paper_sha256": "8096b2beb1097b8c62da11f630be294ebd7809725bd2e04d52fcd0241ab0d494",
+  "local_arithmetic_lean_sha256": "b8d4212bcb62d77216c1af7d677a7f96bab7206fa2c5b91e59e0d84163b32554",
+  "local_arithmetic_olean_sha256": "06e0adc2eba863821e67c428b09cb261098a5fbd942fa54973771f6cefa6c49a",
+  "local_fresh_log_sha256": "a50159c471987cddfbbfe7374c7e6340a0fbbce86942a5f23aa551d8b89e4bad",
+  "local_lean_log_sha256": "668215a9c9b6b9b323d68fec215466d87d51a194df415428bddc6526be136b4e",
+  "scope": "exact stored source receipts; local fresh core arithmetic only"
+}

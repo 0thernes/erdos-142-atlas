@@ -1,0 +1,8 @@
+{
+  "schema": "4c-short-step-height-bridge-v1",
+  "finite_cases": 91,
+  "exact_ap_checks": 1076,
+  "short": 200,
+  "long": 876,
+  "status": "PASS"
+}

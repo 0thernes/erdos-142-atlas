@@ -1,0 +1,24 @@
+{
+  "original_source_manifest_entries": 26,
+  "primary_source_manifest_count": 4,
+  "public_portable_replays": [
+    {
+      "subdir": "quarter-statewidth",
+      "returncode": 0,
+      "result_json_matches_frozen_record": true,
+      "stdout_sha256": "fbe2f8121755a011a91643476049c4d4a5ffbe84a7f5988b2347f692fed19c4b"
+    },
+    {
+      "subdir": "dyadic-singular",
+      "returncode": 0,
+      "result_json_matches_frozen_record": true,
+      "stdout_sha256": "ff0984684db06c5f3aa124b478bfd0a6a32a89f1bf2738a9253ec53be1a8f82e"
+    }
+  ],
+  "stored_lean_fresh_declarations": 8,
+  "new_kernel_replays": 0,
+  "external_source_header_and_receipt": "PASS",
+  "text_private_path_control_secret_scan": "PASS",
+  "prose_lint": "PASS",
+  "scope": "Public-safe reviewed mathematical proofs with original source fingerprints; no full analytic Lean replay or global claim."
+}
