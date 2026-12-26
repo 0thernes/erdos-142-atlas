@@ -1,0 +1,329 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A sharp capacity obstruction for ordered ternary one-hot blocks}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+The delayed-blocking problem for ternary one-hot
+macro-words has an exact ordered-code formulation.
+We prove an all-length bound $2^n$, attained by the
+binary subalphabet, via a Boolean face union inequality.
+The central linear algebra lemma uses an invertible
+two-dimensional matrix near the complement permutation
+to obtain independent kernel vectors on prescribed
+faces while retaining full row rank on another
+prescribed set. This rules out gain from the ordered
+one-hot macro architecture, including arbitrary
+delayed blocking across its blocks under the stated
+shift constraints. It does not bound arbitrary
+prefix-dependent binary word codes or the global
+4c constant.
+\end{abstract}
+\maketitle
+
+\section{Exact ordered-code problem}
+For $F\subset\{0,1,2\}^n$, with the usual
+lexicographic order, impose the following condition:
+whenever $A<B<C$ are distinct words and at their
+first varying coordinate the largest word $C$ has
+a strictly larger digit than both other words, there
+exists a coordinate $j$ with
+\[
+ A_j=B_j<C_j.\tag{1}
+\]
+If the earliest varying coordinate already has the
+two lower digits equal, (1) holds automatically.
+In particular the only nontrivial case has all
+three digits distinct at their first varying coordinate.
+
+Associate a Boolean face to a ternary word:
+\[
+ Q_h=\prod_{i=1}^n S(h_i),\quad
+ S(0)=\{0\},\quad S(1)=\{1\},\quad
+ S(2)=\{0,1\}.
+\]
+Write $U(F)=\bigcup_{h\in F}Q_h$.
+
+\section{A Boolean face kernel lemma}
+\begin{lemma}[Opposite projection inequality]
+Let $U\subset\{0,1\}^m$ and $D_0,D_1\subset U$.
+For each $x\in D_0$, suppose there is a Boolean
+face $C_x\subset U$ containing $x$, with free
+coordinate set $S_x$, such that the opposite
+projection cylinder
+\[
+ \{y\in\{0,1\}^m:y|_{S_x}=1-x|_{S_x}\}
+\]
+is disjoint from $D_1$.
+Then $|D_0|+|D_1|\le|U|$.
+The sets $D_0,D_1$ need not be disjoint.
+\end{lemma}
+\begin{proof}
+Let
+\[
+ K(t)=\begin{pmatrix}t&1\\1&t\end{pmatrix}
+ \quad (t\ne\pm1),\qquad
+ L(t)=K(t)^{\otimes m}.
+\]
+Use the standard basis vectors $e_0,e_1$ of
+$\mathbb R^2$ and their tensor products $e_y$
+indexed by Boolean words. For $x\in D_0$ set
+\[
+ w_x(t)=\bigotimes_{i=1}^m v_i(t),\qquad
+ v_i(t)=\begin{cases}
+ K(t)^{-1}e_{1-x_i},&i\in S_x,\\
+ e_{x_i},&i\notin S_x.
+ \end{cases}
+\]
+The vector is supported on $C_x\subset U$.
+As $t\to0$, the matrix $K(t)^{-1}$ tends to the
+coordinate-swap permutation, so $w_x(t)\to e_x$.
+In particular for all sufficiently small real $t$
+these $|D_0|$ vectors are linearly independent:
+their coordinate minor on rows $D_0$ tends to the
+identity. On applying $L(t)$, each free-coordinate
+factor becomes exactly $e_{1-x_i}$.
+Thus $L(t)w_x(t)$ is supported on the stated opposite
+projection cylinder, and vanishes on $D_1$.
+These independent vectors belong to the kernel
+of the submatrix of $L(t)$ on rows $D_1$,
+columns $U$.
+
+This submatrix has rank $|D_1|$ for a suitable such
+small $t$. Indeed the principal $D_1\times D_1$
+submatrix has entries
+$L(t)_{y,z}=t^{m-d_H(y,z)}$.
+Its determinant is a polynomial with unique
+highest-degree term $t^{m|D_1|}$ from the identity
+permutation: any nonidentity permutation moves at
+least one index and strictly lowers the exponent.
+The polynomial is therefore nonzero. Choose a
+sufficiently small $t$ outside its finitely many
+roots (and $t\ne\pm1$).
+Rank-nullity on the row-restricted matrix now gives
+$|D_0|\le|U|-|D_1|$. Empty sets and $m=0$ are
+included with the usual empty tensor convention.
+\end{proof}
+
+The use of small $t$ and a generic determinant
+condition is essential. The ordinary face incidence
+vectors can be dependent even in a valid ordered
+family, so simple independence of face indicators
+would not prove the desired bound.
+
+\section{Sharp ordered-code bound}
+\begin{theorem}
+Every family satisfying (1) obeys the stronger face
+union bound
+\[
+ |F|\le |U(F)|\le2^n.
+\tag{2}
+\]
+In particular its exact maximum cardinality is $2^n$.
+\end{theorem}
+\begin{proof}
+Induct on $n$, with the empty-word case immediate.
+For $a=0,1,2$, let $F_a$ be the suffix family of
+words with first digit $a$, and write $U_a=U(F_a)$.
+Each suffix family satisfies (1), since a common
+first digit is irrelevant to the first varying row
+and cannot itself be a strict blocker.
+
+We claim
+\[
+ |U_0\cap U_2|+|U_1\cap U_2|\le|U_2|.
+\tag{3}
+\]
+Apply the lemma with $U=U_2$,
+$D_0=U_0\cap U_2$, $D_1=U_1\cap U_2$.
+For each $x\in D_0$ select a word $A\in F_0$
+whose Boolean face contains $x$ and a word
+$C\in F_2$ whose face $Q_C$ contains $x$.
+Use $Q_C$ as $C_x$.
+If some $y\in D_1$ belonged to the opposite
+projection cylinder on the free coordinates of
+$Q_C$, take $B\in F_1$ with $y\in Q_B$.
+The words $0A,1B,2C$ have three distinct first
+digits, with unique largest first digit at $2C$.
+Condition (1) therefore requires some suffix
+coordinate $j$ with $A_j=B_j<C_j$.
+If $C_j=0$ this is impossible.
+If $C_j=1$, both $A_j,B_j$ would be zero, whereas
+$x\in Q_C$ fixes $x_j=1$ and $x\in Q_A$.
+If $C_j=2$, the common smaller digit is zero or
+one, so $x_j=y_j$ by membership in $Q_A,Q_B$.
+But $j$ is then free in $Q_C$, where $y_j=1-x_j$
+by assumption. All possibilities are impossible;
+the opposite cylinder avoids $D_1$, proving (3).
+
+By induction and (3),
+\begin{align*}
+ |F|&=\sum_{a=0}^2 |F_a|\le |U_0|+|U_1|+|U_2|\\
+ &\le |U_0\cup U_2|+|U_1\cup U_2|
+   =|U(F)| .
+\end{align*}
+The last equality is the partition by the first
+Boolean coordinate. This proves (2). Finally
+all $2^n$ words on the binary subalphabet
+$\{0,1\}$ satisfy (1): any first varying row
+with unique strict largest digit already has
+equal lower digits there. Hence the bound is sharp.
+\end{proof}
+
+The property is inherited by subfamilies, so (2)
+also proves the Hall inequalities for their
+associated Boolean faces and, equivalently, the
+existence of a distinct Boolean representative for
+each word. The kernel argument proves the required
+cross-face inequality without assuming independent
+or irredundant face indicators.
+
+\section{Application to the actual delayed physical blocks}
+Represent digit $2,1,0$ respectively by one high in
+row $1,2,3$ of a three-head macro-block, all other
+heads low. Every macro-word has exactly one high
+per block, so the three preceding high counts of
+any physical triple agree at every macro boundary.
+Allow arbitrary prefix-dependent maximal shifts
+in $[0,1/6]$ on every physical row (in particular
+$\{0,1/6\}$). Use the common identity/negative
+doubling affine tail transforms. Exclusion of a
+negative-first-carry proper torus progression is
+the required safety condition; terminal constraints
+are not used in the head-block test below.
+
+For the uniform exceptional-shift schedule
+$a=1/6$, the only possible blocker within a macro
+block is the norm-three two-high case, with the
+midpoint already high in an earlier row and the
+two endpoints high together in a later row.
+Indeed, at the beginning of each macro the counts
+agree; before any row each local high count is
+zero or one. The norm-three state is precisely
+midpoint count one more than both endpoints,
+and a three-high pattern cannot occur there
+because the midpoint already spent its unique high.
+Norm-four all-high can only arise when all three
+have not yet spent their high, so their counts
+agree. For differing shifts in $[0,1/6]$, its
+signed interval has length one with shift offset
+$a_1+a_2-2a_3\in[-1/3,1/3]$, hence contains
+the target zero strictly; it cannot block.
+Other norm-four patterns and norms at least five
+have interval length greater than one.
+The norm-three two-high blocker needs all three
+shifts exceptional in this palette, since their
+sum must equal $1/2$. In particular for uniform
+exceptional shift it is blocked exactly when
+the two endpoint digits equal and are smaller
+than the midpoint digit. No state-dependent
+shift from this palette adds a blocker to that
+list.
+
+At the first differing macro digit, the earliest
+physical high is the largest digit. A negative
+first head carry is possible precisely when that
+largest digit is unique; choose its history as the
+physical midpoint and the other two as endpoints.
+For three distinct macro-words $A<B<C$ with unique
+largest at their first variation, exclusion of
+a negative-first route using head blockers therefore
+requires (1). With uniform exceptional shifts,
+condition (1) is also sufficient for three distinct
+macro-words. Repeated endpoint words are blocked
+at their first differing macro with uniquely
+larger midpoint; two-high first splits cannot
+be negative. All actual physical feasibility
+in this argument is via primitive circle interval
+relations and the history-only affine B\'ezout
+lift, as in the pinned earlier proofs.
+
+Consequently any family safe by head blockers alone
+in this one-hot macro model has at most $2^n$ words,
+even with unrestricted delayed blockers in later
+macros. This necessity also holds for arbitrary
+prefix shifts in $[0,1/6]$.
+Each macro has head weight
+$(1/4)(1/2)^2=1/16$, so the maximal head volume
+is exactly
+\[
+ 2^n16^{-n}=2^{-3n}
+\]
+for the uniform exceptional schedule, attained by
+the binary choice of two one-hot words per macro.
+The asymptotic head root per physical row is one
+half. Thus no finite-state or general nonregular
+macro language in this architecture can exceed
+one half by delayed cross-block blocking alone.
+
+This does not exclude additional head-dependent
+terminal geometry that blocks otherwise feasible
+head routes, macros with unequal counts or multiple
+highs, or shifts outside this palette: in particular
+prefix-dependent opposite extreme shifts can create
+new norm-four all-high blockers. The earlier
+nine-history positive example is outside this
+one-hot equal-length macro architecture.
+No unrestricted bound on the Behrend constant
+or on all prefix-shift constructions is asserted.
+
+\section{More one-hot symbols: a nonsharp extension}
+Let the ordered alphabet have $q\ge3$ symbols, with
+the same first-varying and blocker condition (1).
+Set $r=q-1$ and now associate an $r$-ary face to a
+word: each of the lower $r$ symbols is its own
+singleton, while the largest symbol is the full
+$r$-letter set. The kernel lemma generalizes by
+replacing the swap matrix by a cyclic permutation
+matrix $P$ of the $r$ symbols (a derangement) and
+$K(t)=tI+P$. On each free coordinate use
+$K(t)^{-1}e_{\sigma(x_i)}$, where $\sigma$ is that
+cyclic successor. The vector tends to $e_x$ as
+before, and its transform is supported on the
+successor projection cylinder. The highest-degree
+principal determinant term is again uniquely the
+diagonal; nonzero off-diagonal factors have lower
+degree. Thus the same opposite-cylinder size
+inequality holds with successor in place of
+Boolean opposition.
+
+Split a family by its first digit. For each pair
+of distinct lower symbols $a<b<q-1$, the same
+cross argument with the largest branch gives
+$|U_a\cap U_{q-1}|+|U_b\cap U_{q-1}|\le|U_{q-1}|$:
+a blocker at a free coordinate would force equal
+symbols of the two representatives, contradicting
+successor separation, and at a fixed coordinate
+the first representative precludes a strictly
+smaller common symbol. Summing over the
+$\binom r2$ pairs gives
+\[
+ \sum_{a<q-1}|U_a\cap U_{q-1}|
+ \le(r/2)|U_{q-1}|\le(r-1)|U_{q-1}|.
+\]
+Induction as above therefore bounds the ordered
+code by the cardinality of the union of its
+$r$-ary faces, hence by $(q-1)^n$.
+For $q>3$ no sharpness is claimed.
+
+The same physical macro analysis works for a
+one-hot block of $q$ heads: relative counts within
+each block are still zero or one. Its uniform
+exceptional shift code rate per physical head row
+is therefore at most
+$((q-1)/2^{q+1})^{1/q}$ under this bound, and the
+bound remains necessary with prefix shifts in
+$[0,1/6]$ for head-blocker-only safety.
+It is below $3/5$ for every integer $q\ge3$:
+$(q-1)/2<(6/5)^q$ holds by exact comparison
+for $3\le q\le6$ and propagates from $q=6$ since
+$q/(q-1)\le6/5$.
+The sharp ternary conclusion remains the primary
+result; this larger-alphabet bound does not
+exclude all possible improvements over known
+rates in larger macro architectures.
+\end{document}

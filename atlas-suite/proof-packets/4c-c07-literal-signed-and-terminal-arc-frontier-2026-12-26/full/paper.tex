@@ -1,0 +1,343 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A full-support obstruction for head-dependent terminal arcs}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+We allow the terminal arc to depend arbitrarily on
+the continuous physical head tuple, as well as on a
+history, in the maximal contiguous binary affine
+architecture with arbitrary prefix-dependent shifts.
+If every binary history has its full head product
+and nonempty terminal fibers almost everywhere, then
+a fixed-endpoint carry completion test forces severe
+terminal width loss on histories containing runs of
+three lows. An exact weighted run automaton bounds
+the resulting asymptotic volume root by $0.66525$,
+strictly below the sub-two threshold. Under the
+additional standard terminal arc width $1/2$ condition,
+every finite-depth block is excluded as well.
+The proof permits null empty-fiber exceptions and
+some positive-measure holes with dense open nonempty
+fiber support, but not arbitrary thinning or
+disconnected terminal sets.
+\end{abstract}
+\maketitle
+
+\section{Full-support geometry}
+At each preceding binary prefix choose an arbitrary
+shift $a\in[0,1/4]$, depending only on that prefix.
+The low and high heads are
+$L=(a,a+1/2)$ and $H=(a+1/2,a+3/4)$.
+Low applies the identity to each subsequent circle
+coordinate; high applies $T(X)=1/2-2X\pmod1$.
+For each binary history $A$ of length $d$, the physical
+head product $P_A\subset\mathbb T^d$ is given by its
+open head intervals under the prescribed preceding
+affine transformations. The $P_A$ have disjoint
+interiors and total Haar measure $(3/4)^d$.
+In particular the head measure of $A$ is
+$2^{-\#0(A)}4^{-\#1(A)}$.
+
+For a physical head tuple $x\in P_A$, let
+$J_A(x)\subset\mathbb T$ be a measurable single
+terminal arc, of length $\ell_A(x)\in[0,1]$.
+Allow arbitrary dependence on the continuous physical
+tuple $x$, not just on the history.
+The physical terminal fiber is the \emph{full}
+preimage of $J_A(x)$ under $T^{k_A}$, where $k_A$
+is the total count of highs. Assume the fiber is
+nonempty for almost every $x\in P_A$, for every
+binary history; a topological weakening is proved
+below. Length zero singleton fibers and
+null empty-fiber exceptions are harmless. The width
+function and accepted set are assumed measurable.
+The physical volume is therefore
+\[
+ V=\sum_A\int_{P_A}\ell_A(x)\,dx .\tag{1}
+\]
+This is the full-support hypothesis; the proof also
+works if the nonempty-fiber support of each history
+either has full measure or contains a relatively dense
+open subset of $P_A$. Another valid alternative is to
+require all the supports to be residual in $P_A$.
+Arbitrary positive-measure deletions of heads or
+empty terminal fibers need not satisfy these hypotheses.
+
+Assume exclusion of all proper physical torus APs
+whose first differing head branch has negative real
+head carry. This is the necessary negative-first-carry
+safety condition in the signed-height construction.
+We do not impose a terminal width condition until
+the finite-depth corollary.
+
+\section{Fixed-endpoint physical completion}
+\begin{lemma}
+Suppose $A$ has a run $000$ starting at row $i$.
+Define $B$ to agree with $A$ before row $i$ and to
+have high at every row from $i$ onward. Write
+$\Delta$ for the number of zeros of $A$ from row $i$
+through the end (thus $\Delta\ge3$).
+There is a good set of first physical endpoint heads
+$x\in P_A$ defined by a restriction on only row $i+1$,
+of relative measure at least $1/2$, such that almost
+every such $x$ satisfies
+\[
+ \ell_A(x)\le2^{1-\Delta}.\tag{2}
+\]
+The restriction is on the transformed low head at
+row $i+1$; if different runs are used their good sets
+involve distinct coordinates.
+\end{lemma}
+\begin{proof}
+Fix the first endpoint $x$ and seek a second endpoint
+$z\in P_A$ and midpoint $y\in P_B$ that make a proper
+physical head AP with negative first differing carry.
+At each row before the split the preceding histories
+and intervals agree. Given $x$ in the open interval,
+choose $z$ in a small open interval near it and let
+the real midpoint be $(x+z)/2$ in those transformed
+representatives. The corresponding physical lifts
+exist with $x$ fixed, as justified below.
+
+At row $i$ the shift is common, say $a$. The fixed
+transformed endpoint $u\in(a,a+1/2)$ permits a second
+low head $v$ in the nonempty open interval
+$(a,2a+1/2-u)$. The transformed midpoint
+$(u+v+1)/2$ lies in $(a+1/2,a+3/4)$.
+Their real head defect is $-1$. This is the first
+differing branch.
+
+After this split let $\delta$ be the current difference
+between the midpoint and endpoint preceding high
+counts. When $\delta=1$, the primitive signed
+coefficients of the transformed circle AP relation
+are all equal up to global sign, with target $1/2$
+modulo one. At the second split (row $i+1$)
+write $a,b$ for the shifts on the endpoint and midpoint
+prefixes, and $u\in(a,a+1/2)$ for the fixed endpoint.
+The sum of the other low and high intervals is
+$(a+b+1/2,a+b+5/4)$.
+A target $1/2$ is attained modulo one after adding $u$
+precisely when
+\[
+ u+a+b\pmod1\in(1/4,1).
+\tag{3}
+\]
+The excluded arc, including its boundary, has length
+$1/4$. Since $u$ ranges over an open interval of
+length $1/2$, the good set has measure at least
+$1/4$, a relative fraction at least one half.
+This test depends only on the fixed endpoint's
+transformed coordinate and the two predetermined
+history shifts. It is independent of the terminal
+fiber centers.
+
+At the third split row $i+2$, the count difference
+before the row is two. The primitive endpoint
+coefficient magnitudes are both two, and the
+midpoint coefficient has magnitude one. With the
+first endpoint fixed, the signed sum of the other
+low and high intervals has length
+$2(1/2)+1/4>1$, so every circle target is feasible.
+At every subsequent row the count difference is
+at least three: the midpoint now always uses high,
+and the endpoint never gains highs faster.
+The primitive endpoint magnitudes are then
+$p=2^{\delta-1}\ge4$ and the midpoint magnitude one.
+For the free endpoint and midpoint heads the signed
+sum length is at least $p/4+1/4>1$ regardless of shifts
+and of the fixed first endpoint. All these completions
+can be made in the interiors of the intervals.
+
+We justify the fixed physical endpoint lifts and
+avoidance of null empty fibers. At a row write the
+affine transformed representatives as
+$U_j=M_jX_j+c_j$ with $M_j=(-2)^{k_j}$ and $c_j$
+zero if $k_j=0$, otherwise $1/2$.
+Let $a_j=(1,1,-2)_j$ and choose the primitive integer
+vector $b_j$ proportional to $a_j/M_j$.
+If the transformed circle relation is satisfied, then
+$\sum_j b_j(U_j-c_j)$ is an integer. Keeping the
+physical first endpoint fixes its integer lift
+$r_1$. The two remaining integer lifts can be
+chosen by B\'ezout to cancel the integer discrepancy:
+before the split their coefficient gcd is
+$\gcd(1,2)=1$, and after the first high split the
+midpoint coefficient has magnitude one, so the gcd
+is again one. This includes the first split itself,
+which has the ordinary coefficient magnitudes
+$(1,1,2)$ before applying its affine branch.
+The lifted representatives
+$X_j=(U_j-c_j+r_j)/M_j\pmod1$ give an actual
+physical torus AP with precisely the fixed endpoint.
+
+Furthermore, each feasible row admits a nonempty
+open interval of the free endpoint variable, with
+midpoint representative a nonconstant affine
+function on a subinterval. The integer lifts can
+be fixed on a sufficiently small open chart: the
+integer discrepancy is constant there. The product
+of these open row intervals gives a full-dimensional
+parameter region for the free endpoint; its
+projection to each of the two other physical head
+tuples is locally a nondegenerate diagonal affine
+map. This holds even in the common prefix, by the
+small open choices near the fixed endpoint above.
+The preimages of null empty-fiber exceptional sets
+are therefore null. Alternatively, the preimages of
+relatively dense open nonempty-fiber subsets are open
+dense on the parameter chart (both maps are local
+homeomorphisms with open image). Two such open dense
+sets intersect; one such set also intersects a full
+measure subset of the nonempty open chart. If all
+supports are residual, their preimages are residual
+and intersect by the Baire category theorem. These
+arguments verify the stated topological weakenings
+without treating arbitrary dense measurable sets as
+open or residual. Thus we can choose both other head
+tuples with nonempty fibers. If the fixed first endpoint
+itself has an empty fiber, its width is zero and (2)
+holds trivially. The head AP is proper
+because of its first negative split.
+
+At the terminal coordinate the endpoint count
+difference is $\Delta$, so the primitive first
+endpoint coefficient has magnitude $2^{\Delta-1}$.
+If $\ell_A(x)>2^{1-\Delta}$, multiplication of its
+terminal circle arc by that coefficient covers the
+whole circle. Thus for any chosen points in the
+other two nonempty terminal arcs there exists a
+first endpoint terminal representative satisfying
+the primitive terminal circle relation. The
+ordinary integer B\'ezout correction gives a
+physical terminal AP lift; the full-preimage
+hypothesis ensures all three terminal points are
+accepted. This completes the prohibited proper
+physical AP with the chosen negative head split.
+Consequently (2) is necessary.
+\end{proof}
+
+\section{Run survival and the exact volume bound}
+Under normalized head measure on $P_A$, the
+transformed head representatives are independent
+uniform variables in their prescribed intervals.
+Different runs have different middle coordinates.
+Thus, conditional on the full history $A$, the
+probability that none of its $000$ runs gives a
+good endpoint test is at most $2^{-K(A)}$, where
+$K(A)$ counts all overlapping occurrences of $000$.
+This independence is of the coordinate tests,
+not of the terminal arcs; their arbitrary continuous
+dependence is already absorbed in the width inequality.
+
+After normalizing all head volume by $(3/4)^d$,
+the history bits are independent, low with
+probability $2/3$ and high with probability $1/3$.
+Let $K_n$ count the overlapping $000$ runs in
+the first $n$ bits and set
+$E_n=\mathbb E[2^{-K_n}]$.
+Partition the endpoints of a given history according
+to the earliest good run, or no good run.
+On the latter event use $\ell_A\le1$.
+For a run starting at row $i$, the probability of
+no earlier good run is at most
+$2^{-K_{i-1}}$ conditional on the whole history,
+since the runs entirely in the prefix of length
+$i-1$ are earlier. On this event (2) gives
+$\ell_A\le2^{-2-Z}$, where $Z$ counts zeros in
+the suffix from row $i+3$ to row $d$.
+After integrating also over the histories, the prefix,
+the event of three zero bits at rows $i,i+1,i+2$,
+and the suffix are independent. The event has
+probability $8/27$, and the suffix gives expectation
+$(2/3)^{d-i-2}$ for $2^{-Z}$.
+Therefore
+\[
+ V\le(3/4)^d\left(
+ E_d+\frac{2}{27}\sum_{i=1}^{d-2}
+ E_{i-1}(2/3)^{d-i-2}\right).\tag{4}
+\]
+For $d<3$ the sum is empty.
+If all terminal arcs have length at most $1/2$,
+the first summand in (4) improves to $E_d/2$.
+
+The run expectation is given exactly by the
+three-state trailing-zero automaton with states
+$0,1,2$ (two means at least two):
+\[
+ E_n=e_0^\top M^n\mathbf1,\qquad
+ M=\begin{pmatrix}
+ 1/3&2/3&0\\1/3&0&2/3\\1/3&0&1/3
+ \end{pmatrix}.
+\]
+The last low transition completes one additional
+overlapping run and thus receives factor one half.
+Set $\rho=887/1000$ and
+$W=(1,83/100,603/1000)^\top$.
+Exact rational arithmetic gives $MW\le\rho W$.
+Since $\mathbf1\le(1000/603)W$,
+\[
+ E_n\le(1000/603)\rho^n.
+\]
+As $\rho>2/3$, the sum in (4) has a uniform
+geometric bound, yielding
+\begin{theorem}[Full-support terminal arc obstruction]
+Under the hypotheses above,
+\[
+ V\le C\lambda^d,\quad
+ \lambda=\tfrac34\rho=\tfrac{2661}{4000},\qquad
+ C=\frac{6680488781000}{2822334734943}.
+\tag{5}
+\]
+In particular $\limsup V^{1/d}\le0.66525<1/\sqrt2$.
+\end{theorem}
+\begin{proof}
+The geometric convolution in (4) is at most
+$(1000/603)\rho^{d-3}/(1-2/(3\rho))$.
+Insert this with its prefactor $2/27$ and the
+bound for $E_d$ to obtain
+\[
+ C=\frac{1000}{603}
+ \left(1+\frac{2}{27}\frac{\rho^{-3}}{1-2/(3\rho)}\right),
+\]
+the stated exact fraction. The formula also bounds
+the empty-sum cases. The strict rate comparison is
+the rational inequality $2\lambda^2<1$.
+\end{proof}
+
+For the signed block transfer with $d$ head dimensions
+plus one terminal dimension, strict sub-two requires
+$V>2^{-(d+1)/2}$. Bound (5) excludes this for
+$d\ge20$: the exact inequality
+$2^{21}C^2\lambda^{40}<1$ holds, and $2\lambda^2<1$
+propagates it. Direct rational evaluation of (4)
+also excludes $15\le d\le19$.
+If terminal arcs are additionally required to have
+length at most $1/2$ (as in a real terminal
+midpoint-safe signed-height block), the improved
+bound with $E_d/2$ passes the same squared comparison
+at every $1\le d\le19$; hence every finite depth
+is excluded under that added condition.
+
+\section{Scope and escape}
+The result applies to arbitrary measurable
+continuous head-dependent terminal arc centers and
+lengths, and arbitrary prefix-dependent maximal
+shifts, provided every history has essentially
+full nonempty support (or satisfies the stated
+topological alternative) and the terminal fiber is the
+full affine preimage of a single arc.
+It is not a bound on arbitrary proper head subfamilies,
+arbitrary positive-measure empty fibers, disconnected terminal
+sets, or the unrestricted Behrend constant.
+The full-support condition enables the fixed-endpoint
+completion: a sufficiently thinned partner head set
+could remove all such completions, and the theorem
+does not preclude that different mechanism.
+No claim is made that the upper bound is attainable.
+\end{document}

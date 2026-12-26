@@ -1,0 +1,80 @@
+{
+  "source_scope": "primary links and private readback fingerprints; no source-copy bytes distributed or independently rebuilt",
+  "openai_commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "actual_lean": "OAI.Combinatorics.Sunflower.fixedBase_words and OAI.Combinatorics.Sunflower.erdosRadoSunflower (implementations in FixedBase.lean)",
+  "scope": "actual implementation read, comparator stub read, no fresh Lean replay; no numeric C3 extracted",
+  "bhl": "arXiv:2610.26686v1 Definition and Theorem 2",
+  "ns": "arXiv:1606.09575 Theorem 2, published Forum of Mathematics Sigma 5 (2017) e15",
+  "primary_links": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/379.md",
+      "sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c",
+      "bytes": 9679
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sunflower/Basic.lean",
+      "sha256": "bb7eac01bc2fa775f231300d848596a36cda0456b943d4b5ac88fc72bc7ea85a",
+      "bytes": 3359
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Sunflower.lean",
+      "sha256": "43317822d09ffe789c5596b3a0fa29c277cb4151a12bbdc274958f5ac9452589",
+      "bytes": 616
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/filter.tex",
+      "sha256": "9351d195600dca84d03e4def404631a7145b2fc6fbd451ef9f085085f5aedba7",
+      "bytes": 11105
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sunflower/FixedBase.lean",
+      "sha256": "989d293114bb6a8873f8038a4196e515ada94dfac46f06c6a79cffd48ea19a52",
+      "bytes": 2314
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/intro.tex",
+      "sha256": "c28b44293f448e417d27f9a7e48b1b71f330c6184605f2b798ee7ef632d111ea",
+      "bytes": 8425
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/main.tex",
+      "sha256": "49c5b259819011908ff1a5610d847ecda9b22ce74fc0a3549e0834635530d286",
+      "bytes": 1262
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/plane.tex",
+      "sha256": "a2be0a2d58c5a1300af18d4ce18fb07f8fc302eccf45a56e35fa8d6e1d010ab1",
+      "bytes": 8911
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/recurrence.tex",
+      "sha256": "27a9f06895ff598539dbabe6193bf1e53727018d9b0ed03be1d6b0702726ab19",
+      "bytes": 14498
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sunflower/RuleDevices.lean",
+      "sha256": "c3006e1774edaf73106e82cacdc3c64e67b7c2c09bd3dd81b8579db270d3ab53",
+      "bytes": 4350
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sunflower/Transfer.lean",
+      "sha256": "5c2738b806425ce2ef3a67f3cfbab356c43413bb78ed3567b9aeea81969912d2",
+      "bytes": 5028
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/words.tex",
+      "sha256": "715bb74a8f04678dfa8ac12f8add076ca2d3c37dfd62d9603efa0e0ca3a8bedc",
+      "bytes": 8503
+    },
+    {
+      "url": "https://arxiv.org/pdf/2610.26686v1",
+      "sha256": "e6dc57e3991624625b184550d15fdc4f188b25d1f143359444a62d8b44fca6e5",
+      "bytes": 521448
+    },
+    {
+      "url": "https://arxiv.org/pdf/1606.09575",
+      "sha256": "3ff6de6019afcb9583d8328ec31ee2c8af32e8a39890aef84a0eb5f8c61fed59",
+      "bytes": 163621
+    }
+  ]
+}

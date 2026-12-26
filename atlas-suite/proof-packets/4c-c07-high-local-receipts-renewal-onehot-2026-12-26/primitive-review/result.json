@@ -1,0 +1,150 @@
+{
+  "status": "PASS scoped local-receipt review",
+  "source_manifest": "1284d92cabdff296c9d3ce78b8e5b5cb4cbc6f9f06a8ea6138d8f4e09af66428",
+  "source_members": 26,
+  "modules": [
+    {
+      "module": "C07HighActualPrimitiveChain",
+      "source_sha": "b44ff539e41179afcff1ba2e9259d65b5d904f6527fa300740ffbe154f72a232",
+      "log_sha": "26eae6344a5f1676e58351ef69fcf9b488be0e98a35446e7604c7d738498db36",
+      "olean_sha": "b48dc0175c33716c09bff1193f0c2d45d7a5f6d86ac57819831766ee34d75543",
+      "receipt_sha": "03330c2965c39affcb14a5480131bf87f425fd4cdea64899c44b874e1e7d8270",
+      "exit": 0
+    },
+    {
+      "module": "C07HighChartBlock0",
+      "source_sha": "0c0da307de60ab969828b4d4edd3a319b36ac7c26ce9eff01847a5e8e93412fe",
+      "log_sha": "0d8568845fb3e31490cdaea56f5698841d18af880a901fc14adc84a33ccee5a9",
+      "olean_sha": "4b392ca53c798feb5170bf43517b4c662b25914a375544e03e1b02bf9a2780bd",
+      "receipt_sha": "576bc3c486dd972cf76d13a14c749413163ebe7457b96d9a5af4d454379844bf",
+      "exit": 0
+    },
+    {
+      "module": "C07HighErrorCalculusDraft",
+      "source_sha": "8b6f97fdfc4f95f94c2ae4c0b7a161a17b8650b1ef174e7a350f32e96fa959b1",
+      "log_sha": "701e0404697846402763ff3a90d3dd26ab291504ba694a08c03859ddac47d9fa",
+      "olean_sha": "c3b807e2ebe511661718775a7cbf398634b084114d3f10427b93a49f431f33a4",
+      "receipt_sha": "55c97d959b3ea5e992e07716f684c155c914c3b4601d53520ef1b4fbcb7487b4",
+      "exit": 0
+    },
+    {
+      "module": "C07LiteralHighPrimitiveDraft",
+      "source_sha": "a79e84bb48d3cf56d0d76fdc7c8a4b367e9413e646150bc756a1af2f1b0d1ff2",
+      "log_sha": "0b18473ccda36c611f5a9e871352b65456801b5e1fa4084e377c7b1774eea767",
+      "olean_sha": "b52052c9c6b7c3c412cdde1d1f5f2d6655a2aaed37e791626af421d88e8b3ec9",
+      "receipt_sha": "e11d4de3ece248e72aa264fc8db678ccab9d49c69d78d6960601ce1f4462c050",
+      "exit": 0
+    }
+  ],
+  "reports": [
+    {
+      "name": "C07HighActualPrimitiveChain.Pext_actual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighActualPrimitiveChain.Hext_deriv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighActualPrimitiveChain.Jext_deriv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighActualPrimitiveChain.actualChain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighChartBlock0.ok0",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "C07HighChartBlock0.ok1",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "C07HighErrorCalculusDraft.err_add",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighErrorCalculusDraft.err_scaled",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighErrorCalculusDraft.err_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighErrorCalculusDraft.err_div",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07HighErrorCalculusDraft.lower_after_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07LiteralHighPrimitiveDraft.affine_P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07LiteralHighPrimitiveDraft.affine_yP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "C07LiteralHighPrimitiveDraft.integral_error_forward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "fresh_kernel_replay": false
+}

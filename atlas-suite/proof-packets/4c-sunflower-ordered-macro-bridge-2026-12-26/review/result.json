@@ -1,0 +1,478 @@
+{
+  "primary": "c6836724bfa526d612fb360c9c9aa4c7e3e4416c61c134492168378479a935e4",
+  "members": 9,
+  "private_source_copies": 14,
+  "git_source_blobs": 12,
+  "independent_uniform_mixed_finite": 476,
+  "primary_replay": {
+    "pinned_members": 22,
+    "primary_source_copies": 14,
+    "ns_no_sub2_exact": true,
+    "bhl_above_incumbent_possible_pairs": [
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        17,
+        3
+      ],
+      [
+        17,
+        4
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        20,
+        3
+      ],
+      [
+        20,
+        4
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        21,
+        3
+      ],
+      [
+        21,
+        4
+      ],
+      [
+        21,
+        5
+      ],
+      [
+        22,
+        3
+      ],
+      [
+        22,
+        4
+      ],
+      [
+        22,
+        5
+      ],
+      [
+        23,
+        3
+      ],
+      [
+        23,
+        4
+      ],
+      [
+        23,
+        5
+      ],
+      [
+        24,
+        4
+      ],
+      [
+        24,
+        5
+      ],
+      [
+        25,
+        4
+      ],
+      [
+        25,
+        5
+      ]
+    ],
+    "bhl_max_possible_L": 25,
+    "bhl_large_L_threshold": 48,
+    "uniform_incumbent_finite_table": {
+      "1": {
+        "trivial": 2
+      },
+      "2": {
+        "trivial": 3
+      },
+      "3": {
+        "trivial": 4
+      },
+      "4": {
+        "trivial": 4,
+        "ternary restriction": 1
+      },
+      "5": {
+        "trivial": 4,
+        "ternary restriction": 1,
+        "interpolation": 1
+      },
+      "6": {
+        "trivial": 4,
+        "ternary restriction": 1,
+        "interpolation": 2
+      },
+      "7": {
+        "trivial": 5,
+        "ternary restriction": 1,
+        "interpolation": 2
+      },
+      "8": {
+        "trivial": 5,
+        "interpolation": 4
+      },
+      "9": {
+        "trivial": 5,
+        "interpolation": 5
+      },
+      "10": {
+        "trivial": 6,
+        "interpolation": 5
+      },
+      "11": {
+        "trivial": 6,
+        "interpolation": 6
+      },
+      "12": {
+        "trivial": 7,
+        "interpolation": 6
+      },
+      "13": {
+        "trivial": 8,
+        "interpolation": 6
+      },
+      "14": {
+        "trivial": 8,
+        "interpolation": 7
+      },
+      "15": {
+        "trivial": 8,
+        "interpolation": 8
+      },
+      "16": {
+        "trivial": 9,
+        "interpolation": 8
+      },
+      "17": {
+        "trivial": 9,
+        "interpolation": 9
+      },
+      "18": {
+        "trivial": 9,
+        "interpolation": 10
+      },
+      "19": {
+        "trivial": 10,
+        "interpolation": 10
+      },
+      "20": {
+        "trivial": 10,
+        "interpolation": 11
+      },
+      "21": {
+        "trivial": 10,
+        "interpolation": 12
+      },
+      "22": {
+        "trivial": 11,
+        "interpolation": 12
+      },
+      "23": {
+        "trivial": 11,
+        "interpolation": 13
+      },
+      "24": {
+        "trivial": 11,
+        "interpolation": 14
+      }
+    },
+    "uniform_large_L_threshold": 25,
+    "mixed_59_finite_table": {
+      "1": {
+        "trivial": 2
+      },
+      "2": {
+        "trivial": 3
+      },
+      "3": {
+        "trivial": 4
+      },
+      "4": {
+        "trivial": 4,
+        "interpolation": 1
+      },
+      "5": {
+        "trivial": 4,
+        "interpolation": 2
+      },
+      "6": {
+        "trivial": 5,
+        "interpolation": 2
+      },
+      "7": {
+        "trivial": 5,
+        "interpolation": 3
+      },
+      "8": {
+        "trivial": 5,
+        "interpolation": 4
+      },
+      "9": {
+        "trivial": 6,
+        "interpolation": 4
+      },
+      "10": {
+        "trivial": 7,
+        "interpolation": 4
+      },
+      "11": {
+        "trivial": 7,
+        "interpolation": 5
+      },
+      "12": {
+        "trivial": 8,
+        "interpolation": 5
+      },
+      "13": {
+        "trivial": 8,
+        "interpolation": 6
+      },
+      "14": {
+        "trivial": 8,
+        "interpolation": 7
+      },
+      "15": {
+        "trivial": 9,
+        "interpolation": 7
+      },
+      "16": {
+        "trivial": 9,
+        "interpolation": 8
+      }
+    },
+    "mixed_large_L_threshold": 17,
+    "interpolation_tensor_cases": 1287,
+    "weighted_basis_controls": [
+      {
+        "q": [
+          3,
+          10
+        ],
+        "t": [
+          "1",
+          "1/6"
+        ],
+        "y_count": 3,
+        "z_count": 6,
+        "balanced_squared": "450",
+        "subset_cover_cases": 4
+      },
+      {
+        "q": [
+          3,
+          10,
+          51
+        ],
+        "t": [
+          "1",
+          "1/6",
+          "1/35"
+        ],
+        "y_count": 30,
+        "z_count": 60,
+        "balanced_squared": "130050",
+        "subset_cover_cases": 8
+      },
+      {
+        "q": [
+          10,
+          10,
+          3
+        ],
+        "t": [
+          "1/6",
+          "1/6",
+          "1"
+        ],
+        "y_count": 57,
+        "z_count": 12,
+        "balanced_squared": "22500",
+        "subset_cover_cases": 8
+      }
+    ],
+    "equal_count_pairs": 8533,
+    "physical_rows_checked": 65278,
+    "ordered_sunflower_controls": 840,
+    "repeated_tuple_controls": 456,
+    "scope": "sufficient ordered outer code over equal-count inner macros; uniform incumbent excluded; mixed <.59; no unrestricted claim"
+  },
+  "status": "PASS scope"
+}

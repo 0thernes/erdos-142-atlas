@@ -1,0 +1,12 @@
+{
+  "primary": "5e904b99a719db0a61001c09a18e360e5db07f115252919d4725b8cd68d62f79",
+  "members": 8,
+  "prior_members": 10,
+  "replay": true,
+  "independent_word_cases": 32766,
+  "rate": "2661/4000",
+  "prefactor": "6680488781000/2822334734943",
+  "finite_exclusion_from": 15,
+  "all_finite_with_width_half": true,
+  "scope": "full head support single full-preimage arc, topological alternatives; not arbitrary thinning or global 4c"
+}

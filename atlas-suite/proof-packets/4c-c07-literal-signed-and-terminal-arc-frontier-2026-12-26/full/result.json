@@ -1,0 +1,48 @@
+{
+  "pinned_members": 10,
+  "shift_grid_pairs": 961,
+  "shift_good_samples": 56699,
+  "min_good_length": "1/4",
+  "fixed_endpoint_exact_lifts": 2965,
+  "norm3_bad_controls": 35,
+  "run_word_enumeration": 2046,
+  "matrix_rho": "887/1000",
+  "matrix_W": [
+    "1",
+    "83/100",
+    "603/1000"
+  ],
+  "prefactor": "6680488781000/2822334734943",
+  "rate": "2661/4000",
+  "unconditional_finite_direct": [
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "width_half_finite_direct": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "prefactor_depth_threshold": 20,
+  "disconnected_negative_control": true,
+  "scope": "full head support, nonempty almost everywhere, single arc full affine preimage"
+}

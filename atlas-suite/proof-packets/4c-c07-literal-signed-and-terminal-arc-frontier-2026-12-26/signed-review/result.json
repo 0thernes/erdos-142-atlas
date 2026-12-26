@@ -1,0 +1,18 @@
+{
+  "primary": "b061c353dff89f00333506430c6afc0de22484f362297d442a9ffc0ef136b08a",
+  "members": 23,
+  "receipt_sets": 5,
+  "axiom_free": 6,
+  "standard_reports": 12,
+  "row_bridge_members": 415,
+  "raw_slope_comparisons": 1463,
+  "distinct_cells": 1462,
+  "actual_hPlus": true,
+  "actual_hMinus": true,
+  "remaining": [
+    "hBase",
+    "hPre",
+    "hMark"
+  ],
+  "fresh_whole_lean": false
+}

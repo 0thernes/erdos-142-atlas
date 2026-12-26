@@ -1,0 +1,10 @@
+# Full-support head-dependent terminal arc obstruction
+Private mathematical audit, 26 December 2026.
+
+This result is deliberately distinct from the history-only cap coding results. All binary branch histories are present with essentially full nonempty head support. Terminal arcs may depend arbitrarily on the entire continuous physical head tuple, but must be single circle arcs with full affine preimage. For every 000 run in an endpoint history A, the companion history B flips all subsequent zeros. A negative-first physical AP can be completed while fixing one A endpoint, on a good set that restricts only the middle zero coordinate with relative measure at least one half. The resulting terminal endpoint coefficient forces exponentially small width independently of terminal centers. Null empty-fiber exceptions can be avoided by nondegenerate local partner parameterizations. A dense OPEN nonempty-fiber subset in each history also suffices, including mixed full-measure/open-dense supports; all residual supports suffice by Baire. Arbitrary positive-measure thinning or merely dense measurable supports are not covered.
+
+The exact run survival automaton yields V ≤ C*(2661/4000)^d, C=6680488781000/2822334734943. This rate is below 1/sqrt(2). The finite bound excludes strict sub-two at d≥15, and under the additional arc length ≤1/2 condition every finite d≥1. No unrestricted lower bound on the Behrend constant, no claim about arbitrary proper head selections or disconnected fibers, and no Lean claim.
+
+Prior packet verified: Dot-C07-PrefixShift-ConstructiveBlock-2026-12-26 SHAfd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db (actual binary affine geometry, primitive lifts and signed-height transfer threshold). The prior block is a proper head subfamily and is not contradicted by this full-support bound.
+
+Replay: python verify.py --compare result.json. Independent rational interval grid controls, explicit fixed-endpoint primitive Bezout lifts, exact weighted run matrix/finite threshold comparisons, and a disconnected-fiber negative control. Finite tests corroborate, not replace, the general theorem.

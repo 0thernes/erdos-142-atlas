@@ -1,0 +1,447 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Equal-count inner macros, ordered outer codes, and sunflower capacity}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+Every equal-count binary head layer under uniform
+exceptional shifts is pair-safe. An ordered outer
+code over this large alphabet therefore provides a
+valid delayed-blocking construction. We show that
+this specific sufficient mechanism has a sunflower
+capacity obstruction: the classical uniform exponential
+sunflower bound would preclude any large-inner-length
+gain above one half. The fixed-petal result is now
+reported in a November 2026 OpenAI preprint with an
+existential Lean statement; we distinguish the exact
+source statement from independent replay.
+More strongly, a self-contained specialization of
+the Buci\'c--He--Lee interpolation idea gives a mixed
+alphabet product bound. Exact finite comparisons
+and the large-length entropy bound show that the
+uniform equal-count-inner/ordered-outer construction
+cannot beat the conservative C07 mathematical transfer comparison. Nonuniform
+synchronized macro widths have root at most $0.59$.
+These statements concern a sufficient ordered-code
+mechanism only, not all multiple-high head masks
+or the unrestricted Behrend constant.
+\end{abstract}
+\maketitle
+
+\section{Physical inner macros and ordered outer lift}
+For an ordered alphabet of size $q$, call
+$F\subset[q]^n$ an ordered code if, whenever
+$A<B<C$ in lexicographic order have unique largest
+digit at $C$ at their first varying coordinate,
+some coordinate has $A_j=B_j<C_j$.
+Let $R(q)=\sup_n\max_F|F|^{1/n}$.
+
+Fix an inner length $L$ and high count $k$.
+The inner alphabet is the entire layer of binary
+words of length $L$ with exactly $k$ highs, ordered
+lexicographically, of size $q=\binom Lk$.
+Every head row has the maximal contiguous intervals
+with common exceptional shift $1/6$ and low
+identity/high $T(X)=1/2-2X$ affine tail maps.
+Every inner word has head weight $2^{-(L+k)}$.
+
+For two distinct inner words $a<b$, a repeated
+endpoint triple $a,a,b$ is physically blocked.
+At their first differing bit, $a$ is low and $b$
+high; afterward the difference $\delta$ of the
+midpoint and endpoint high counts is one.
+Their final counts agree. At the first return of
+$\delta$ to zero the preceding difference was one,
+and both endpoints are high whereas midpoint is low.
+This is the primitive norm-three two-high blocker
+at common shift $1/6$: the signed open sum is
+$(3a_0+1,3a_0+2)=(3/2,5/2)$ with $a_0=1/6$,
+up to global sign, missing target $1/2$ modulo one.
+Earlier blockers only strengthen this conclusion.
+
+Replace each outer-code symbol by its inner word.
+Every macro boundary has common high count across
+all inner histories because $k$ is fixed.
+In a putative negative-first head AP, its first
+differing macro has the physical midpoint's inner
+word uniquely lex largest (the first differing
+physical row has a unique high). If the two
+endpoint symbols agree and are smaller, the
+inner pair blocker applies directly. Otherwise
+the ordered code supplies a later macro whose
+endpoint symbols equal and are smaller than
+the midpoint symbol. At its boundary all three
+physical suffix tuples have the common affine
+transformation $T^{k(j-1)}$, which preserves the
+AP equation. The inner pair blocker therefore
+contradicts the physical relation, regardless
+of what carry occurred earlier.
+This proves the sufficiency of the outer ordered
+condition. It is not a necessary condition for
+general multiple-high inner words: their distinct
+inner triples may block by other mechanisms.
+
+For a finite outer code, the exact head volume
+is $|F|2^{-n(L+k)}$. Repeating the whole block
+preserves safety, and the fixed-block signed-height
+transfer with a transformed terminal arc of
+length $1/4$ and full affine preimage applies,
+as in the previous explicit block proofs.
+Consequently the supremal head rate delivered
+by this ordered outer mechanism at fixed $L,k$
+is
+\[
+ \mu_{L,k}=2^{-1-k/L}R\left(\binom Lk\right)^{1/L}.
+\tag{1}
+\]
+The same sufficient construction works for
+synchronized nonuniform widths and fixed counts
+$L_i,k_i$ in each macro column, with the product
+of the corresponding head weights and alphabet sizes.
+The signed-height transfer conclusion concerns
+only the indicated head-blocker route and its
+standard terminal-volume conversion.
+
+\section{Sunflower implication and source status}
+For a word $w\in[q]^n$, consider the $n$-element
+set $S_w=\{(i,w_i):1\le i\le n\}$.
+A three-petal sunflower among distinct such sets
+has every coordinate either all equal or all
+distinct: precisely two equal would produce an
+element in just one pairwise intersection.
+Sort the three words lexicographically.
+Their first varying coordinate is all distinct,
+with uniquely largest digit at the last word, and
+no coordinate has equal lower endpoints.
+This contradicts the ordered condition. Thus
+every ordered code is vector-sunflower-free and
+its associated uniform set family is
+three-sunflower-free. In the explicit upstream
+notion of \texttt{WordFree}, every coordinate is
+constant or injective among the three word indices;
+if two words repeat then admissibility forces all
+three equal. The argument above therefore also
+verifies the exact word-free hypothesis.
+
+The classical Erd\H{o}s--Rado uniform sunflower
+conjecture~\cite{ER,ALWZ} asserts an absolute
+exponential base for each fixed petal count,
+independent of the ground set and uniformity.
+For three petals this would give a constant $C_3$
+with $R(q)\le C_3$ for every $q$.
+Hence (1) would imply
+$\mu_{L,k}\le(1/2)C_3^{1/L}$, uniformly in $k$.
+Any sequence $L\to\infty$ yielding via (1) a
+fixed rate strictly above $1/2$ would consequently
+contradict that exponential bound (and imply
+unbounded ordered-code capacity in the alphabet).
+This is a conditional cross-problem implication,
+not a proof or a refutation of the conjectural
+statement.
+
+The precise new source status matters.
+OpenAI's November 24, 2026 preprint~\cite{OAI}
+at pinned commit \texttt{3344da59} (full hash in the
+source receipt) reports the fixed-petal exponential theorem
+(Theorem 1.1 for distinct sets of size at most $k$).
+Its actual Lean implementation in\texttt{ FixedBase.lean} (namespace of the sunflower modules)
+contains \texttt{fixedBase\_words} with an existential
+natural $D\ge1$ chosen for each $r\ge3$ before
+all word lengths and alphabet sizes:
+the cardinality of every finite word family
+satisfying \texttt{WordFree r} is at most $D^k$.
+The same implementation contains
+\texttt{erdosRadoSunflower}, with an existential
+natural $C\ge1$, uniform across ground types
+and $k$-uniform finite set families.
+The formalization scope document explicitly
+distinguishes this existential uniform result
+from the manuscript's quantitative dependence
+on the petal count and nonuniform-family statement.
+The comparator challenge file is a statement
+stub; the implementation file has its proof term.
+We inspected these exact pinned source declarations
+and the manuscript theorem, not a fresh kernel
+build or independently reproved their theorem.
+No explicit numerical $C_3$ suitable for a finite
+$L$ threshold is supplied by that statement.
+Accordingly the implication above is literature-linked
+and does not claim independent verification of the
+new uniform sunflower proof.
+
+\section{A published no-sub-two bound}
+Naslund--Sawin's published vector sunflower
+bound~\cite[Theorem 2]{NS} for alphabet size
+$q\ge3$ gives
+$R(q)\le 3((q-1)/2)^{2/3}$.
+This is the vector (coordinatewise all-equal
+or all-distinct) result, not their different
+fixed-ground-set sunflower bound.
+Its direct consequence for (1), with
+$\alpha=k/L$, is
+\[
+ \mu_{L,k}\le
+ (3/2^{2/3})^{1/L}\,
+ 2^{-1-\alpha+(2/3)H_2(\alpha)} ,
+\tag{2}
+\]
+using $\binom Lk\le2^{L H_2(\alpha)}$,
+where $H_2$ denotes binary entropy.
+For any $\theta>0$,
+\[
+ \max_{0\le p\le1}\{\theta H_2(p)-p\}
+ =\theta\log_2(1+2^{-1/\theta}) .
+\tag{3}
+\]
+This follows by strict concavity and the derivative
+condition $\theta\log_2((1-p)/p)=1$.
+Since $3/2^{2/3}<2$ and
+$1+2^{-3/2}<11/8$, for $L\ge6$ the bound (2)
+is strictly below
+$2^{1/6}(1/2)(11/8)^{2/3}$, whose sixth power
+$14641/131072$ is below $1/8$.
+For $L\le5$, the full inner layer alone has
+head rate below $1/\sqrt2$ (direct exact
+binomial checks). Thus this ordered outer route
+cannot attain strict sub-two even using the
+published theorem alone. We do not independently
+reprove the entire cited paper.
+
+For orientation, a hypothetical bound
+$R(q)\ge q^\theta$ along a growing sequence
+$q=\binom Lk$ with $k/L\to p$ would deliver
+liminf rate at least $2^{-1-p+\theta H_2(p)}$,
+by the usual binomial entropy asymptotic and (1).
+At $\theta=3/5$, $p=1/4$ this is
+$(2\cdot3^9)^{-1/20}$, strictly above the
+conservative incumbent $r_*=580518528116805469012/10^{21}$.
+At $\theta=91/100$, $p=1/3$, it is above
+$1/\sqrt2$ by $3^{91}>2^{144}$.
+These are counterfactual rate thresholds, not
+constructive witnesses; such polynomial alphabet
+growth would already contradict the uniform
+sunflower assertion above.
+
+\section{A sharper three-variable interpolation bound}
+The October 19, 2026 preprint of
+Buci\'c--He--Lee~\cite[Theorem 2]{BHL} reports,
+for $k$-sunflower-free vector sets over alphabet
+size $D$, the bound
+$((2k)^{2/(k-1)}D^{1-1/(k-1)})^n$.
+For $k=3$ this is $(6\sqrt D)^n$.
+That precisely stated estimate together with (3)
+gives $\mu_{L,k}\le6^{1/L}\sqrt5/4$:
+already below sub-two for $L\ge8$ and below
+$r_*$ for $L\ge48$, by exact powers.
+For smaller $L$, applying the minimum of $q$, $6\sqrt q$,
+and $2q/3$ (the last for $q\ge3$) to the actual binomial
+alphabet gives the still sharper exact finite conclusion
+that above-incumbent candidates under these upper
+bounds could occur only at $L\le25$. The verifier checks
+all $L<48$ and every $k$ by squared rational comparisons.
+This is a literature-dependent use of their primary
+preprint, not fresh verification of their general theorem.
+
+We next give a self-contained three-variable
+specialization of the interpolation method, with
+a sharper product count for nonuniform alphabets.
+Let alphabet $i$ have $q_i\ge3$ distinct real
+symbols. Define
+\[
+ P_{x,y}(z)=\begin{cases}
+ (z-y)/(x-y),&x\ne y,\\0,&x=y ,
+ \end{cases}
+ \qquad
+ T(x,y,z)=\mathbf1_{x=z}
+ +(\mathbf1_{x=y}-1)P_{x,y}(z).
+\]
+The local tensor equals one on constant triples,
+zero on exactly-two-equal triples, and is nonzero
+on all-distinct triples. This is checked directly:
+if $x=y$ only the first term remains; otherwise
+$P_{x,y}$ equals one at $x$, zero at $y$, and
+is nonzero at every other distinct symbol.
+Each term in the displayed formula is either
+independent of $y$ or of degree at most one in
+$z$. Multiplying across all coordinates and
+restricting to a vector-sunflower-free family
+gives the diagonal tensor with diagonal one:
+a nonconstant triple with repeated words is also
+zero at a coordinate where the third word differs.
+
+We recall why the slice rank of a nonzero
+diagonal three-tensor on a set of size $N$ is $N$.
+If it is decomposed into $r_x,r_y,r_z$ slices
+along the three axes with sum less than $N$,
+choose a vector orthogonal to the $r_x$ first-axis
+slice functions and of support at least $N-r_x$.
+Such a vector exists by a row-echelon basis of that
+orthogonal subspace and generic coefficients over
+the infinite field. Contracting the first axis
+gives a diagonal matrix with rank at least $N-r_x$,
+but the remaining slices give rank at most
+$r_y+r_z$, a contradiction.
+
+\begin{theorem}[Mixed-alphabet bound]
+Every vector-sunflower-free family over coordinate
+sizes $q_i\ge3$ satisfies
+\[
+ |F|\le\prod_{i=1}^n
+    \bigl(\sqrt{q_i-2}+\sqrt{2(q_i-1)}\bigr).
+\tag{4}
+\]
+\end{theorem}
+\begin{proof}
+Expand the tensor product of the displayed local
+interpolation formula. In each term, at every
+coordinate either the factor is independent of
+$y_i$, or it has degree at most one in $z_i$.
+In the other variable one may use the entire
+basis of univariate polynomial degrees
+$0,1,\ldots,q_i-1$, since interpolation on the
+distinct alphabet symbols spans all functions.
+
+Choose $t_i\in(0,1]$ and $w_i=-\log t_i\ge0$,
+and let $W=\sum_iw_i$.
+In a term where $S$ is the set of second-term
+choices, the $y$ vector may have nonconstant
+factors only on $S$, whereas the $z$ vector
+may have degree at least two only outside $S$.
+For any real cutoff $B$, assign the term to
+the $y$ slice space if $\sum_{i\in S}w_i\le B$,
+otherwise to the $z$ slice space (where the
+complementary cost is less than $W-B$).
+Expanding into polynomial basis products and
+collecting identical one-vector factors gives
+slice counts bounded by
+\[
+ e^B\prod_i(1+t_i(q_i-1)),\qquad
+ e^{W-B}\prod_i(2+t_i(q_i-2))
+\]
+respectively, with natural exponentials and
+logarithms in this paragraph.
+Indeed a $y$ basis word has one constant choice
+of cost zero or $q_i-1$ nonconstant choices of
+cost $w_i$; a $z$ basis word has two low-degree
+choices of cost zero or $q_i-2$ higher-degree
+choices of cost $w_i$. Every word under the
+cutoff contributes at most the corresponding
+exponential-weight upper estimate. The bound
+also covers zero weights $t_i=1$.
+
+Balance the two expressions by choosing
+$B=(W+\log\prod_i(2+t_i(q_i-2))
+-\log\prod_i(1+t_i(q_i-1)))/2$.
+The common upper bound is
+\[
+ \prod_i\sqrt{(1+t_i(q_i-1))(2+t_i(q_i-2))/t_i}.
+\]
+Choose $t_i=\sqrt{2/((q_i-1)(q_i-2))}\le1$.
+The factor is exactly
+$\sqrt{q_i-2}+\sqrt{2(q_i-1)}$.
+The preliminary slice-rank bound is twice
+the displayed product. Cartesian powers of
+a sunflower-free family remain sunflower-free:
+in an admissible triple each block must have
+all three words equal, hence so do the full words.
+Applying the bound to every power and taking
+roots removes the factor two. This proves (4).
+\end{proof}
+
+This proof makes explicit the asymmetric
+two-axis low-degree mechanism of the cited
+interpolation idea. It supplies the required
+three-variable bound here, without assuming
+any unverified uniform sunflower result.
+We claim no priority over the cited interpolation
+method.
+
+\section{Exact incumbent comparison}
+For uniform $L,k$, use $R(q)\le
+\min(q,\sqrt{q-2}+\sqrt{2(q-1)})$ when $q\ge3$
+and the trivial $R(q)\le q$ for $q<3$.
+In addition random ternary restriction gives
+$R(q)\le2q/3$ when $q\ge3$.
+The radical bound is less than $(5/2)\sqrt q$.
+Using (3) with $\theta=1/2$ gives the uniform
+large-length head rate bound
+$(5/2)^{1/L}\sqrt5/4$.
+It is strictly below $r_*$ for all $L\ge25$:
+the exact inequality is
+$(25/4)(5/16)^{25}<r_*^{50}$, and
+$5/16<r_*^2$ propagates it.
+
+For $1\le L\le24$, compare each $0\le k\le L$
+exactly. For $k=1$ use the ordered one-hot
+random restriction bound (or the trivial two-symbol
+case); otherwise compare the minimum of the trivial
+and radical bounds. For the radical comparison
+with target $T=r_*^L2^{L+k}$ use
+\[
+ T^2-(3q-4)>0,\qquad
+ (T^2-(3q-4))^2>8(q-2)(q-1),
+\]
+which is equivalent to
+$T>\sqrt{q-2}+\sqrt{2(q-1)}$.
+The accompanying standard-library verifier checks
+every pair and confirms strict inequality in all
+cases. Thus (1), for every fixed uniform inner
+length/count, is below the conservative C07
+rate $r_*$, not merely below sub-two.
+The rate is that of the sufficient ordered-code
+route; no such upper bound is asserted for all
+actual multiple-high head masks.
+
+For arbitrary synchronized nonuniform $L_i,k_i$,
+use (4) on the coordinates where its factor is
+smaller than the trivial alphabet size, fixing
+the other coordinates and summing their choices.
+Fixed-coordinate slices remain vector-sunflower-free,
+so this gives the product of the minimum bounds.
+Using target $59/100$ instead of $r_*$, every
+$L\ge17$ passes the same large-length inequality
+and every $1\le L\le16$, $0\le k\le L$ passes the
+exact finite comparator even without random
+ternary restriction. Consequently the mixed-width
+ordered macro mechanism has a uniform head root
+at most $0.59<1/\sqrt2$. We do not claim this
+mixed bound excludes the incumbent; the uniform
+comparison used the one-hot restriction
+for the remaining $k=1$ cases.
+
+All comparisons concern head volume under these
+macro weights and the standard block transfer.
+Appending a terminal factor at most $1/2$
+cannot increase a finite geometric root above
+any of the present ceilings larger than $1/2$.
+Nothing here constrains mechanisms that use
+different outer conditions, distinct inner
+triple blockers beyond the sufficient ordered
+test, or arbitrary correlated physical heads.
+
+\begin{thebibliography}{9}
+\bibitem{ER} P. Erd\H{o}s and R. Rado,
+Intersection theorems for systems of sets,
+J. London Math. Soc. 35 (1960), 85--90.
+DOI 10.1112/jlms/s1-35.1.85.
+\bibitem{ALWZ} R. Alweiss, S. Lovett, K. Wu,
+J. Zhang, Improved bounds for the sunflower lemma,
+Annals of Mathematics 194 (2021), 795--815.
+DOI 10.4007/annals.2021.194.3.5.
+\bibitem{NS} E. Naslund and W. Sawin,
+Upper bounds for sunflower-free sets,
+Forum of Mathematics, Sigma 5 (2017), e15.
+arXiv:1606.09575, Theorem 2.
+\bibitem{BHL} M. Buci\'c, F. He, H. Lee,
+Proof of the Erd\H{o}s--Szemer\'edi sunflower conjecture,
+arXiv:2610.26686v1 (19 October 2026), Theorem 2.
+\bibitem{OAI} OpenAI, An exponential bound for
+sunflowers, November 24, 2026 preprint,
+\texttt{openai/math}, pinned commit and formalization
+scope listed in the accompanying primary-links.json.
+\end{thebibliography}
+\end{document}

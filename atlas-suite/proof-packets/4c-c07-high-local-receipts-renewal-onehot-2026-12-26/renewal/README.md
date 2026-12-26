@@ -1,0 +1,10 @@
+# Missing suffix partners and prefix renewal
+Private mathematical audit, 26 December 2026.
+
+The terminal arc bounds apply unchanged to any retained history family closed under the suffix-high partner operation for eligible runs, including inclusion-upward-closed families. With at most m absent eligible partners per retained history, the bound incurs at most q^(-m). Exact linear omission tolerances are d/12, d/128, d/256 in the full and the two thick-product models. Any above-sub-two rate must get above-threshold weighted mass from histories exceeding the relevant missing-tail allowance. A count-layer entropy lower bound identifies the necessary high-count proportion and rate deficit.
+
+Separately, negative-safe prefix-free words compose with variable length and total high count, provided any negative first differing codeword triple is blocked before the earliest differing word terminates. The renewal root is exact; fixed-dimensional signed-height transfer uses common affine maps before the first differing word and, when histories all coincide, at the terminal. An explicit mixed-count length-ten block (one count1, nine count4) has head volume 17/16384 > 2^-10. The related variable code has root in (.504,.505). Both are weaker than the known d8 code; neither is a global record. A substitution bound identifies why independent locally safe code stacking cannot improve the best component root.
+
+Pinned source packets: FullSupportTerminalArcBarrier SHA5e904b99a719db0a61001c09a18e360e5db07f115252919d4725b8cd68d62f79; ProductThinningTerminalArcBarrier SHA62a45a9beee65a6b6ff576cc16835150f8a085d9053e05c99b0f71f2ca6be67e; PrefixShift-ConstructiveBlock SHAfd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db and independent review SHAe7c6a36107dce095bc21d64675e286b9620592d3d6d4e7557fd6ddab7700aab8. All have Dot-C07- prefix and -2026-12-26 suffix.
+
+Replay python verify.py --compare result.json with sibling pinned folders. Direct primitive interval tests for both explicit code examples, exact count/omission comparisons, and independent small renewal enumeration. No end-to-end Lean or arbitrary correlated thinning theorem.

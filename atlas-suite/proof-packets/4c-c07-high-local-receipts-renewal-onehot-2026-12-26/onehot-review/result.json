@@ -1,0 +1,12 @@
+{
+  "status": "PASS scoped math",
+  "source_manifest": "917b0152795c06679ab03f08bc37c61121fb15adcd5e595beae472253034d921",
+  "source_members": 8,
+  "independent_rational_physical_cases": 42000,
+  "independent_blockers": 178,
+  "independent_safe_subsets_depth2": 812,
+  "independent_maxima": {
+    "3": 4,
+    "4": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS scoped math",
+  "source_manifests": {
+    "primary": "25d248861202eef05874977919c1d33d5ad1ee3ae44b1fea807932433bc47cca",
+    "precision": "2d5389ce6b38e17de3bc0bb97db22cece5810cb778eebaf36f245219f2240e41"
+  },
+  "source_member_counts": {
+    "primary": 8,
+    "precision": 4
+  },
+  "independent_negative_orientation_cases": 128,
+  "independent_reset_route_checks": 2304,
+  "independent_restrictions": 16,
+  "independent_thresholds": 997,
+  "strict_comparison_rate": "145129632029201367253/250000000000000000000",
+  "mu_minus_rstar": "1/1000000000000000000000"
+}

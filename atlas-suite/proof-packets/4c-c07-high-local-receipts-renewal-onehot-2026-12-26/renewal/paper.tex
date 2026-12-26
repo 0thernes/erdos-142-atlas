@@ -1,0 +1,293 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.85in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Missing suffix partners, history entropy, and prefix-renewal constructions}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+We quantify how a retained history family must evade
+the suffix-high completion mechanism of the terminal-arc
+obstructions, and give a necessary count-layer entropy
+condition for a sub-two density rate. Independently,
+prefix-free safe word families compose even with unequal
+lengths or high counts, giving a renewal growth equation.
+An explicit mixed-count ten-head block and a variable
+length code demonstrate a positive gain over the
+half-rate, but remain inferior to the earlier
+nine-history block and to existing 4c bounds.
+A substitution inequality identifies why merely stacking
+individually safe codes cannot improve their best rate.
+\end{abstract}
+\maketitle
+\section{Missing suffix partners}
+Let $\mathcal F_d\subset\{0,1\}^d$ be a retained
+family; omitted histories have zero accepted volume.
+For each retained history $A$ and each eligible run
+$000$ starting at row $i$, let $B(A,i)$ be the suffix-high
+partner that agrees with $A$ before $i$ and is all high
+from $i$ onward. Let $m(A)$ count those eligible run
+starts for which $B(A,i)\notin\mathcal F_d$.
+In the full-support terminal arc theorem all starts
+are eligible; in the product-thinning theorem only
+odd starts are eligible.
+Retain the corresponding hypotheses on the head
+supports and single full-preimage terminal arcs of
+every history in $\mathcal F_d$, and the same
+negative-first-carry exclusion.
+
+\begin{theorem}[Quantitative closure extension]
+If $m(A)\le m_d$ on a subfamily of retained histories,
+its total accepted volume is bounded by the previous
+terminal-arc estimate multiplied by $q^{-m_d}$,
+where $q=1/2$ in the full-support model and
+$q=1373/2500$ or $523/900$ in the two product-thinning
+models. Partners may belong to the entire retained
+family, not merely this subfamily.
+\end{theorem}
+\begin{proof}
+Every previously proved fixed-endpoint completion
+remains valid if the particular partner $B(A,i)$
+is retained with the required support hypothesis.
+Drop the tests whose partner is absent.
+On a fixed history the no-good-test probability loses
+at most $q^{-m(A)}$, since the surviving tests are
+still independent on their checked coordinates.
+For the earliest-good-run sum the same factor
+bounds the probability of no earlier available good
+test; the terminal width forced by a surviving test
+is unchanged. Integrating over just the chosen
+subfamily gives an upper bound by dropping its
+indicator and applying the earlier full Bernoulli
+history calculation. Thus every term of the previous
+convolution estimate incurs at most $q^{-m_d}$.
+The proof does not replace removed partners by
+nonexistent head tuples.
+\end{proof}
+In particular any family closed under $B(A,i)$ has
+the original bounds, and every inclusion-upward-closed
+family is of this form. Arbitrary many histories
+may be omitted under this closure. The earlier
+bounds also persist asymptotically if $m_d=o(d)$.
+
+For a concrete quantitative margin, in the full-support
+case $m_d\le d/12$ still excludes the strict sub-two
+asymptotic root because
+$128(2661/4000)^{12}<1$.
+For the product-thinning cases the omission rates
+$d/128$ and $d/256$ respectively still suffice:
+the exact comparisons are
+\[
+ (99/100)^{64}<1373/2500,
+ \qquad (1593/1600)^{128}<523/900 .
+\]
+Here the squared rates of the previous models are
+$99/200$ and $1593/3200$.
+Consequently, if a family in one of these models
+achieves an accepted volume root strictly above
+$1/\sqrt2$, then the part with more than the respective
+linear missing-partner allowance must itself supply
+a volume root above threshold. Otherwise the sum
+of the low-missing and high-missing contributions
+cannot exceed that threshold in the exponential
+limit. Its full head weight must be at least its
+accepted volume. Thus it is not enough that just
+one isolated history misses many partners.
+A fixed-count family, for example, omits every
+such suffix-high partner and is outside this
+closure method.
+
+\section{Necessary count-layer entropy}
+Irrespective of the terminal model, terminal volume
+is at most one per head tuple in the maximal
+history-only head architecture. Writing
+$F_{d,k}=\{A\in\mathcal F_d:|A|=k\}$ gives
+\[
+ V_d\le4^{-d}\sum_{k=0}^d2^{d-k}|F_{d,k}|.
+\]
+If $V_d\ge(\lambda)^d$ with fixed
+$\lambda>1/\sqrt2$ along infinitely many depths,
+some $k$ at each such depth satisfies
+\[
+ |F_{d,k}|\ge\frac{(2\lambda)^d2^k}{d+1}.
+\tag{1}
+\]
+Taking a subsequence with $k/d\to\alpha$ and using
+$|F_{d,k}|\le\binom dk\le2^{dH_2(k/d)}$ gives
+\[
+ H_2(\alpha)\ge\alpha+\log_2(2\lambda)
+ >\alpha+1/2 .\tag{2}
+\]
+Here $H_2$ is binary entropy. The strictly concave
+function $H_2(\alpha)-\alpha-1/2$ is positive
+only between its lower zero (between $17/100$
+and $19/100$, as verified by exact integer powers)
+and its upper zero $1/2$. Its maximum occurs at
+$\alpha=1/3$.
+At such typical counts an above-sub-two block
+requires a family of nearly the full layer in
+exponential entropy: the available margin between
+$H_2(1/3)$ and $1/3+1/2$ is only
+$\log_2(3/2)-1/2$ bits per row.
+Equation (1) also applies to the above-threshold
+high-missing-partner subfamily from the first theorem.
+This quantifies the much larger coding task than
+the known small-depth gain.
+
+\section{Safe prefix renewal}
+A word $w\in\{0,1\}^\ell$ selects the prescribed
+maximal head intervals along its prefixes, with
+weight $p_w=2^{-\#0(w)}4^{-\#1(w)}$.
+Let $\mathcal C$ be a finite nonempty prefix-free
+family of positive-length words with a shift assigned
+at each of its internal prefixes.
+Call it synchronously negative-safe before termination
+if for every two or three distinct words (the two-word
+case repeats one as appropriate), a negative first
+differing branch of their ordered head triple is
+blocked by actual primitive interval infeasibility
+at or before the earliest of the three word endings.
+A first differing row with two highs is not a negative
+first split. This is a local physical condition, not
+a mere pairwise prefix-code distance.
+
+\begin{theorem}[Renewal transfer]
+Concatenate the words of such a family, resetting
+their internal prefix state at each codeword boundary.
+For every fixed total length $n$, the resulting
+head family is negative-first-carry-safe, even when
+the words have different lengths and high counts.
+Its volume $z_n$ satisfies
+\[
+ z_0=1,\quad
+ z_n=\sum_{w\in\mathcal C,\ |w|\le n}
+                  p_w z_{n-|w|}.
+\]
+Let $\lambda>0$ be the unique solution of
+$\sum_w p_w\lambda^{-|w|}=1$. Then
+$\limsup_n z_n^{1/n}=\lambda$.
+With a terminal interval of fixed length $1/4$
+in each history's transformed coordinate and its
+full affine preimage, the same fixed-block signed-height
+transfer as the nine-history construction gives
+\[
+ C_{4c}\le2\sqrt{2\log_2(1/\lambda)}
+\]
+from this family alone.
+\end{theorem}
+\begin{proof}
+Parse the three histories simultaneously until the
+first differing codeword. All earlier codewords
+agree (prefix-freeness and determinism), so their
+affine transformations at that first differing
+word boundary are common. Applying that common
+integer affine map preserves the physical AP
+relation. If a negative first split occurs, the
+word-family hypothesis blocks an actual row before
+any of the differing words ends. Subsequent
+asynchronous boundaries cannot repair that
+infeasible row. Thus the complete fixed-length
+family is safe; equal terminal high count is
+not necessary. The prefix-free parse is unique,
+and disjoint history weights multiply, proving
+the exact recurrence.
+
+The positive decreasing function
+$\sum_w p_w\lambda^{-|w|}$ ranges from infinity
+to zero. Its normalized weights sum to one,
+and the recurrence gives $z_n/\lambda^n\le1$
+by induction. Furthermore, nonnegative summation
+over all concatenation lengths gives
+\[
+ \sum_{n\ge0}z_n\lambda^{-n}
+ =\sum_{m\ge0}\left(\sum_w p_w\lambda^{-|w|}\right)^m
+ =\infty .
+\]
+Hence the limsup of the roots cannot be smaller
+than $\lambda$.
+For each fixed $n$ with nonzero volume, append the
+history-dependent full affine preimage of a single
+transformed terminal interval of length $1/4$.
+Its volume factor is $1/4$. The earlier signed-height
+argument applies: the first exceptional head row
+has positive defect because a negative first split
+is excluded and compact trimming separates
+distinct head branches; geometric score weights
+control later bounded defects. With no exceptional
+row all three histories coincide, hence the
+terminal transform is common even though total
+high count may differ across histories. A real
+terminal midpoint triple has nonnegative square
+defect, and the step tube bound in dimension
+$n+1$ follows on the finite affine charts.
+Apply the fixed-block transfer at this fixed
+dimension with arbitrarily small trim loss, then
+take a subsequence realizing the limsup as
+$n\to\infty$. This order of limits does not
+require a renewal length at every integer scale.
+\end{proof}
+
+\section{Actual mixed examples and substitution boundary}
+Use the earlier verified depth-eight nine-history
+code $\mathcal H$, volume $9/2048$ and high count
+three. The outer two-word prefix code $01,10$
+is negative-safe: use shift zero at its root,
+and exceptional shift $1/6$ after either prefix.
+A potential negative split at row one has repeated
+$01$ endpoints and $10$ midpoint; at row two
+the norm-three two-high sum has both open endpoints
+at target half-integers and misses the target.
+
+Retain the ten length-ten histories
+\[
+ \{01\,0^8\}\ \cup\ \{10h:h\in\mathcal H\},
+\]
+resetting the earlier depth-eight shifts after $10$
+and choosing zero shifts along the low-only suffix.
+The cross-outer-word negative route is already
+blocked at row two, and within the $10$ suffix the
+prior code applies. This is a genuinely mixed-count
+block: one history has one high, the other nine
+each have four. Its exact head volume is
+$17/16384>2^{-10}$.
+The same outer code gives a variable-length
+prefix family
+\[
+ \{01\}\ \cup\ \{10h:h\in\mathcal H\}.
+\]
+The differing outer words are blocked before the
+shorter word ends, so the renewal theorem applies.
+Its rate is the unique positive solution of
+\[
+ \frac{1}{8\lambda^2}
+ +\frac{9}{16384\lambda^{10}}=1,
+\]
+and exact rational comparisons give
+$0.504<\lambda<0.505$.
+Both examples are below the original nine-history
+rate, not new records. They illustrate actual
+mixed-count and variable-length transfer, rather
+than a conjectural rate improvement.
+
+More generally if a safe outer prefix code has
+root at most $\Lambda$ and every conditional safe
+inner code has root at most $\Lambda$, their
+substitution cannot improve this: summing at
+$\Lambda$ yields
+\[\sum_w p_w\Lambda^{-|w|}
+\sum_{v\in\mathcal C_w}p_v\Lambda^{-|v|}\le1.\]
+Thus the composite root is at most $\Lambda$.
+For a deterministic graph-directed version with
+prefix-free outgoing words, the same local
+negative-route hypothesis gives safe path
+concatenation; if every row of its nonnegative
+length-weight transfer matrix at $\Lambda$ has
+sum at most one, induction bounds accepted
+path volume by $\Lambda^n$ (for fixed start
+and fixed total length $n$). Such locally safe
+substitutions cannot produce super-growth;
+genuine delayed cross-block blocking or improved
+primitive word families are needed.
+\end{document}

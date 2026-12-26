@@ -1,0 +1,12 @@
+{
+  "receipts": 34,
+  "named_axiom_reports": 96,
+  "standard_reports": 10,
+  "propext_only_reports": 60,
+  "no_axioms_reports": 26,
+  "elapsed_sum_seconds": 591.029355,
+  "rows": 2000,
+  "all_row_index_replay": true,
+  "whole_fresh_replay": false,
+  "monolithic_guard_stopped": true
+}

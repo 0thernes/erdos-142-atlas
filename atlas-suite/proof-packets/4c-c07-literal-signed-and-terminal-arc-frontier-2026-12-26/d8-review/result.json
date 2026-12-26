@@ -1,0 +1,15 @@
+{
+  "primary": "fd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db",
+  "members": 10,
+  "pinned_members": 18,
+  "original_replay": true,
+  "ordered_history_triples": 729,
+  "negative_oriented": 128,
+  "blocked": 128,
+  "added_common_reset_checks": 4032,
+  "weighted_count": 288,
+  "head_volume": "9/2048",
+  "repeatable": true,
+  "coefficient": "sqrt(log2(2048/9))",
+  "scope": "constructive positive fixed architecture, weaker bound, no record"
+}

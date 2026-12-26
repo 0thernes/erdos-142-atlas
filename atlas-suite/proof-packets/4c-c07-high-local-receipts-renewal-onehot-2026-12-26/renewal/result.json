@@ -1,0 +1,61 @@
+{
+  "pinned_members": 28,
+  "exact_omission_thresholds": true,
+  "entropy_root_bracket": [
+    "17/100",
+    "19/100"
+  ],
+  "mixed_count_histories": [
+    "0100000000",
+    "1000011001",
+    "1000101001",
+    "1001001010",
+    "1001001100",
+    "1001100001",
+    "1010010010",
+    "1010010100",
+    "1010100010",
+    "1010100100"
+  ],
+  "mixed_count_weights": [
+    1,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "mixed_block_volume": "17/16384",
+  "mixed_block_route_counts": [
+    45,
+    46,
+    74
+  ],
+  "variable_code": [
+    "01",
+    "1000011001",
+    "1000101001",
+    "1001001010",
+    "1001001100",
+    "1001100001",
+    "1010010010",
+    "1010010100",
+    "1010100010",
+    "1010100100"
+  ],
+  "variable_route_counts": [
+    45,
+    46,
+    74
+  ],
+  "variable_root_bracket": [
+    "63/125",
+    "101/200"
+  ],
+  "exact_renewal_enumeration": 21,
+  "scope": "suffix-high closure and missing partner bounds; negative-safe prefix renewal, not a global record"
+}

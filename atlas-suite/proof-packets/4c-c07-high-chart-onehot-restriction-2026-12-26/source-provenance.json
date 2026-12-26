@@ -1,0 +1,102 @@
+{
+  "high-chart": {
+    "derived_receipt_index": {
+      "file": "high-chart/receipt-index.json",
+      "method": "privately verified 34 exact source/log/olean/receipt hashes, exits, stderr and named axiom lines; only metadata included",
+      "sha256": "51cf741d3a85b359201cb315d1cc6fe7df79366d34ec77f4001287febcdf548a"
+    },
+    "included": {
+      "summary.json": {
+        "change": "UTF-8 LF and trailing whitespace normalization",
+        "original_sha256": "165d36d053c15e6115bd384b4c51371235e9e28ff10e81f4eff900612b2c4cf1",
+        "public_sha256": "e06c42b81e89ba112cfdb83aad4f5dfd1359677993164cef02c842ce207cd56e",
+        "source_file": "summary.json"
+      }
+    },
+    "source_manifest_sha256": "6c49e2a15a49315c7c638edd161f011062bce05a1b80122373b29f7bb12a8e37",
+    "source_member_count": 216,
+    "source_packet": "Dot-C07-LiteralHighChartCertified-Sealed-2026-12-26"
+  },
+  "high-chart-review": {
+    "included": {
+      "README.md": {
+        "change": "explicit scope/precision or portable path-free rewrite",
+        "original_sha256": "5d51c02012e1a2c4bed60d8df257dd90ebc3a1716c50d7cf15306d21d656923e",
+        "public_sha256": "7d26ff0977ca73bef07ec9a57d39d2518e8984542d109100399c053505c9b65a",
+        "source_file": "README.md"
+      },
+      "result.json": {
+        "change": "none",
+        "original_sha256": "956a704ac3aaf02dfe94be7b46990167337f5e0efda0edd8b255336be7dd9dbd",
+        "public_sha256": "956a704ac3aaf02dfe94be7b46990167337f5e0efda0edd8b255336be7dd9dbd",
+        "source_file": "result.json"
+      }
+    },
+    "source_manifest_sha256": "07f398753d1afbb145ff25418d704f47f1a74770d7c605dd9e3dd8b97342be55",
+    "source_member_count": 3,
+    "source_packet": "Dot-C07-LiteralHighChartCertified-IndependentReview-2026-12-26"
+  },
+  "onehot": {
+    "included": {
+      "paper.tex": {
+        "change": "explicit scope/precision or portable path-free rewrite",
+        "original_sha256": "f6c0a8e9aeff977e9ab971ea65515cea5fb5412dadc64ad10cabf9867a8ac3d6",
+        "public_sha256": "f4b9a04dca9d9ac1e9c475d38982af58c4605bba29f92ece614d02e301803725",
+        "source_file": "paper.tex"
+      },
+      "result.json": {
+        "change": "regenerated from portable exact arithmetic; all witness rows identical; historical predecessor count and exact r* distinguished; UTF-8 LF and trailing whitespace normalization",
+        "original_sha256": "64ced99286fe616ce54639a0d80b14cb1de808c876dac663417bbfb3390addbf",
+        "public_sha256": "6647ea24027a02fab9fd7e09c31a729bdbb2d2ca2d615780a821277ed3fda74f",
+        "source_file": "result.json"
+      },
+      "verify.py": {
+        "change": "explicit scope/precision or portable path-free rewrite",
+        "original_sha256": "6b6970ad5963c03d69253b7322d1638d18baf4a850fb9df18b51f82274bbd0b5",
+        "public_sha256": "60342801ca710cb5ba29f926d9a9146b40f986c34a61784c636446397bdf85ee",
+        "source_file": "verify.py"
+      }
+    },
+    "source_manifest_sha256": "25d248861202eef05874977919c1d33d5ad1ee3ae44b1fea807932433bc47cca",
+    "source_member_count": 8,
+    "source_packet": "Dot-C07-OneHot-RestrictionAndFixedShiftGain-2026-12-26"
+  },
+  "onehot-precision": {
+    "included": {
+      "README.md": {
+        "change": "explicit scope/precision or portable path-free rewrite",
+        "original_sha256": "a634e8f78c12032be3d44536802b58b414340a22f5bcb09bcd91e01001b0bc13",
+        "public_sha256": "fbcf7219fe7ca08ba3f9268f14e42ebd5080c886c52b8a276ea46104694c4143",
+        "source_file": "README.md"
+      },
+      "result.json": {
+        "change": "UTF-8 LF and trailing whitespace normalization",
+        "original_sha256": "542e56578f15dc7aae3931b445cfc0979c52896875be0c3e3282d733209ae3bd",
+        "public_sha256": "c5388dd27f905b697f00b07a2a0c987aed73313619e8b694b3cce8d24be32c6c",
+        "source_file": "result.json"
+      }
+    },
+    "source_manifest_sha256": "2d5389ce6b38e17de3bc0bb97db22cece5810cb778eebaf36f245219f2240e41",
+    "source_member_count": 4,
+    "source_packet": "Dot-C07-OneHot-RestrictionAndFixedShiftGain-Precision-2026-12-26"
+  },
+  "onehot-review": {
+    "included": {
+      "README.md": {
+        "change": "none",
+        "original_sha256": "c9a29fd58f6f1bc8a544b5bde2131460990595a6aa30e8528d8cba6f30a547e5",
+        "public_sha256": "c9a29fd58f6f1bc8a544b5bde2131460990595a6aa30e8528d8cba6f30a547e5",
+        "source_file": "README.md"
+      },
+      "result.json": {
+        "change": "none",
+        "original_sha256": "35289ef52a1362b7675258e81491affac34dd310b95b1b94a86ab402d54f938a",
+        "public_sha256": "35289ef52a1362b7675258e81491affac34dd310b95b1b94a86ab402d54f938a",
+        "source_file": "result.json"
+      }
+    },
+    "source_manifest_sha256": "8f1834594a700d7bf204e9b688e03372070a5e82abc827070f83585a03697547",
+    "source_member_count": 2,
+    "source_packet": "Dot-C07-OneHot-RestrictionAndFixedShiftGain-IndependentReview-2026-12-26"
+  }
+}

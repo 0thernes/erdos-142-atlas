@@ -1,0 +1,56 @@
+{
+  "pinned_members": 32,
+  "kernel_rational_cases": 179,
+  "kernel_columns": 518,
+  "finite_ordered_families": [
+    {
+      "q": 3,
+      "n": 0,
+      "maximum": 1,
+      "nodes": 2,
+      "all_safe_subsets": true
+    },
+    {
+      "q": 3,
+      "n": 1,
+      "maximum": 2,
+      "nodes": 7,
+      "all_safe_subsets": true
+    },
+    {
+      "q": 3,
+      "n": 2,
+      "maximum": 4,
+      "nodes": 131,
+      "all_safe_subsets": true
+    },
+    {
+      "q": 3,
+      "n": 3,
+      "maximum": 8,
+      "nodes": 11486,
+      "all_safe_subsets": false
+    },
+    {
+      "q": 4,
+      "n": 1,
+      "maximum": 2,
+      "nodes": 11,
+      "all_safe_subsets": true
+    },
+    {
+      "q": 4,
+      "n": 2,
+      "maximum": 4,
+      "nodes": 681,
+      "all_safe_subsets": true
+    }
+  ],
+  "ordinary_incidence_dependency_rank": 3,
+  "opposite_point_only_negative_control": true,
+  "physical_local_cases": 129870,
+  "physical_blockers": 95,
+  "binary_macro_negative_routes": 65,
+  "q_ary_uniform_rate_lt_3_over_5": true,
+  "scope": "ordered one-hot macro head-only blocking, prefix shifts in [0,1/6]; q3 exact capacity 2"
+}

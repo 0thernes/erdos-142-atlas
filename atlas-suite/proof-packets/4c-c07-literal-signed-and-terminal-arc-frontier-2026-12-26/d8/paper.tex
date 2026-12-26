@@ -1,0 +1,202 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\title{A repeatable nine-history positive construction with prefix-dependent shifts}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+An explicit eight-head block in the maximal contiguous
+binary affine architecture, with shifts only $0$ and
+$1/6$ depending on the preceding prefix, retains nine
+weight-three histories. Exact primitive interval
+checks exclude every negative-first-carry progression.
+The head volume $9/2048$ is greater than $2^{-8}$,
+and equal total high counts allow repeatable composition.
+This is a concrete finite and asymptotic construction,
+rather than mere failure of the local cap certificate.
+Its rate remains substantially inferior to existing
+4c constructions.
+\end{abstract}
+\maketitle
+\section{Explicit block}
+Use $L=(a,a+1/2)$, $H=(a+1/2,a+3/4)$ at each
+prefix, the low affine tail map identity, and the high
+map $T(X)=1/2-2X$ on the circle. At each prefix listed
+below use shift $a=1/6$; at every other prefix use shift
+zero. Retain only the following nine binary histories:
+\[
+\begin{array}{lll}
+00011001&00101001&01001010\\
+01001100&01100001&10010010\\
+10010100&10100010&10100100
+\end{array}
+\]
+The exceptional prefixes are:
+\[
+\begin{array}{c|l}
+ \text{length}&\text{prefixes with shift }1/6\\\hline
+ 1&0,1\\
+ 3&000,001,100,101\\
+ 4&0001,0010,0100,0110,1001,1010\\
+ 6&010010,010011,100100,100101,101000,101001\\
+ 7&0001100,0010100,0100101,0100110,0110000,\\
+   &1001001,1001010,1010001,1010010
+\end{array}
+\]
+Each of the nine histories has exactly three high
+and five low branches. The disjoint head volumes are
+$(1/4)^3(1/2)^5=1/2048$. Independence of the transformed
+coordinate restrictions and Haar preservation give
+head volume $9/2048$.
+
+\section{Certificate of negative first-carry exclusion}
+For a candidate physical torus AP, consider the
+first differing history row. If two histories are
+identical and one differs, a negative carry is
+possible only when the distinct history has the unique
+high at this row, and is the physical midpoint.
+For three distinct histories the same unique-high
+criterion holds. Indeed at the first differing row
+all preceding prefixes and current shifts agree.
+The common intervals of lengths $1/2,1/4$ have
+a negative unit defect only for low-low endpoints and
+high midpoint. A zero or positive first carry is not
+prohibited by this test.
+
+For every ordered potential negative triple, compute
+the preceding high counts $k_1,k_2,k_3$ at each row,
+where the third is the midpoint. The primitive signed
+coefficients $b_j$ are proportional to
+\[(1,1,-2)_j/(-2)^{k_j}.\]
+Their exact circle target is
+\[\tau=\sum_{j:k_j>0}b_j/2\pmod1.\]
+This follows from the affine transform
+$U_j=(-2)^{k_j}X_j+c_j$, with $c_j=0$ for $k_j=0$
+and $c_j=1/2$ otherwise. At a prescribed row, choose
+the relevant open head intervals $I_j$ of its three
+prefixes (which can now have different shifts).
+The signed Minkowski sum $\sum_jb_jI_j$ is an open
+interval. The row is blocked if and only if it contains
+no representative of the target $\tau$.
+The certificate directly computes this interval at
+the actual prefixes, using integers scaled by twelve;
+it does not depend on the SAT solver that discovered
+the witness.
+
+For each of the 36 unordered pairs of distinct
+histories the lower lexicographic history is repeated
+as endpoint and the larger history is midpoint.
+Every one has a blocked row. Of the 84 unordered
+triples of distinct histories, 38 first differ with
+two highs and cannot have a negative first carry;
+the remaining 46 all have a blocked row.
+The exact distribution of the first blocked rows
+among the 82 tested potentially negative APs is
+\[
+ \begin{array}{c|rrrrrr}
+ \text{row}&2&3&4&5&7&8\\\hline
+ \text{count}&24&3&7&31&3&14 .
+ \end{array}
+\]
+The machine-readable certificate lists the actual
+head bits, prefixes, scaled signed interval, target,
+counts and coefficients for each of these cases.
+All three identical histories cannot have a differing
+branch. Therefore no physical torus AP in the block
+has negative carry at its first differing branch.
+This is a universal check of the head intervals,
+not a test on sampled heads.
+
+\section{Composition and rate}
+\begin{theorem}
+Repeating the block $m$ times, resetting its prefix
+state after eight rows, gives a negative-first-carry-safe
+head set of volume $(9/2048)^m$ in dimension $8m$.
+\end{theorem}
+\begin{proof}
+Every block history has three highs, so at each block
+boundary all histories have the same accumulated
+multiplier and affine translation. Applying this
+common integer affine circle map to any physical AP
+preserves its AP equation. Consequently the block-local
+transformed coordinates are themselves a physical
+circle AP in the sense used by the primitive interval
+test. In a putative negative-first-carry triple,
+its first differing block has the same preceding
+history state in all three branches, and its first
+differing row is a negative split. The standalone block
+certificate then supplies an impossible row relation,
+contradiction. All block history choices are independent
+in their coordinate restrictions, and every composed
+history has exactly $3m$ highs, so the Haar volume
+product is exact.
+\end{proof}
+
+The single-block head growth rate strictly exceeds
+one half: exactly
+\[(9/2048)^{1/8}\in(507/1000,51/100),\]
+whereas half to the eighth is $1/256$. The weighted
+history count is 288 rather than 256.
+This disproves the stronger (previously open)
+universal weighted bound $2^d$ for arbitrary
+prefix-sensitive shifts in the two-value palette.
+It does not beat the earlier asymptotic cap ceiling,
+or the actual C07 rate exceeding $0.58$.
+
+For the signed-height block transfer used in the
+companion history-coding paper, we may append one
+terminal coordinate restricted, after the common
+$T^{3m}$ transform, to a fixed open real interval of
+length $1/4$. Its physical preimage has the same Haar
+measure. For each fixed $m$, the resulting open set
+has dimension $n=8m+1$ and volume
+$V_m=(9/2048)^m/4$.
+To justify the signed-height condition, compactly trim
+each of the finitely many affine coordinate charts
+with arbitrarily small volume loss. At the first
+exceptional row of a torus AP (nonzero carry or
+different labels), all earlier rows are ordinary.
+The preceding histories agree and hence the shift
+on this row is common. A negative carry would be a
+prohibited first branch split; a positive carry gives
+positive square defect of at least $1/2$ (the heads
+are nonnegative). A zero carry with differing labels
+has strictly positive square defect, uniformly away
+from zero on the trimmed charts because the two head
+intervals are separated there. Subsequent defects
+are bounded; a sufficiently rapidly decreasing
+finite sequence of positive score weights makes this
+first exceptional defect dominate them.
+If there is no exceptional row, all histories coincide
+and the terminal interval admits only real midpoint
+triples, since its length is below $1/2$. The score
+defect is then a positive weighted sum of squared
+endpoint differences. Thus small defect constrains
+each coordinate step to a bounded union of intervals
+of width $O(\sqrt v)$ after the integer affine
+maps, yielding the dimension-$n$ step tube
+$O(v^{n/2})$.
+These are the hypotheses of the previously established
+fixed-block signed-height to integer all-$N$ transfer
+(the precise formula is in the manifest-bound
+companion, not a newly asserted general theorem).
+
+Applied to the trimmed volume and then taking its
+loss to zero, that transfer gives the binary
+coefficient upper bound
+\[
+ 2\sqrt{\frac{2}{8m+1}\log_2(4(2048/9)^m)} .
+\]
+Since each $m$ is fixed before the integer-scale limit,
+taking the infimum along $m\to\infty$ yields
+$C_{4c}\le\sqrt{\log_2(2048/9)}\approx2.798$ by this
+construction alone. This is weaker than known upper
+bounds and is not a new numerical record, nor strict
+sub-two. The asymptotic construction only demonstrates
+that genuine finite head gains from prefix-dependent
+intermediate shifts can compose without a hidden
+carry or terminal cost. No asymptotic optimality or
+SAT-based upper bound is asserted.
+\end{document}

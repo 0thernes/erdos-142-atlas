@@ -1,0 +1,201 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\title{A genuine fixed-shift macro gain and a uniform larger-alphabet ceiling}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+An explicit nine-word ordered code on macro alphabets
+of sizes $4,3,4$ gives a negative-first-carry-safe
+eleven-head block with uniform exceptional shifts
+and head volume $9/16384>2^{-11}$.
+This disproves the universal half-rate conjecture
+for fixed shifts. Conversely restricting each
+larger alphabet to a random ternary subset and
+applying the sharp ternary ordered capacity yields
+a uniform head root below $0.57$ for all synchronized
+one-hot macro widths. The construction is real
+and repeatable, but weaker than previous
+prefix-dependent and existing 4c bounds.
+\end{abstract}
+\maketitle
+\section{Larger alphabets via random restriction}
+Use the ordered condition from the companion
+sharp ternary theorem:
+for three lex-ordered distinct words $A<B<C$,
+if the first varying digit has a unique largest
+digit at $C$, then some coordinate satisfies
+$A_i=B_i<C_i$.
+The sharp binary-face theorem gives a maximum of
+$2^n$ words over the ternary alphabet in length $n$.
+This property is hereditary, and order-preserving
+relabeling separately at each coordinate preserves
+all its equality and strict-order tests.
+
+\begin{theorem}
+For coordinate alphabets of sizes $q_i\ge3$,
+an ordered family $F$ in length $n$ satisfies
+\[
+ |F|\le2^n\prod_{i=1}^n(q_i/3).
+\tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Independently select a uniform three-element subset
+of each coordinate's alphabet. The restriction of
+$F$ to these subsets, after their coordinatewise
+order-preserving relabeling as $0,1,2$, is a ternary
+ordered family, of size at most $2^n$.
+Each fixed word survives with probability
+$\prod_i3/q_i$, giving (1) by expectation.
+For $q_i=2$ keep that coordinate unchanged and embed
+its binary alphabet into the ternary one; in (1)
+its factor $q_i/3$ is then replaced by one.
+\end{proof}
+
+Now encode digit $q_i-1$ by one high at the first
+position of macro $i$, and digit zero by one high
+at the last position, with all other rows low.
+The ordered alphabet size is its synchronized
+macro width $q_i$. Each history has one high per
+macro, independent of the selected digit, so all
+three preceding high counts reset to a common
+value at a macro boundary. The companion primitive
+interval argument applies to every width:
+with prefix shifts in $[0,1/6]$ a negative-first
+route can only be blocked at a norm-three
+two-high row, with midpoint already high and
+both endpoints high together afterward.
+In particular the necessary ordered blocker is
+exactly equal endpoint digits smaller than the
+midpoint digit; for uniform exceptional shift
+$1/6$ this is sufficient as a local physical
+blocker. Norm-three all-high cannot occur
+because the midpoint has spent its sole high;
+norm-four all-high is feasible in this shift
+palette. Thus (1) applies to any head-safe
+macro family, even with arbitrarily delayed
+blockers in later macros.
+
+Macro $i$ contributes head weight $2^{-(q_i+1)}$.
+Writing $D=\sum q_i$ for the total number of head
+rows, (1) yields
+\[
+ V_{\rm head}\le
+ \prod_i \frac{q_i}{3}\,2^{-q_i}
+ \ <\ (57/100)^D
+\tag{2}
+\]
+for $q_i\ge3$. Indeed $q/3<(57/50)^q$ holds
+for $3\le q\le9$ by rational checks and
+propagates thereafter because $(q+1)/q\le57/50$
+for $q\ge9$. A macro of width two has corresponding
+factor $2^{-2}$ and also satisfies (2).
+Macros of width one may simply be removed from
+the ordered coordinates (they have no choice and
+head weight $1/4$).
+Therefore no such synchronized one-hot head-blocker
+scheme in this palette can give a head root
+exceeding the conservative C07 mathematical transfer comparison $r_*=580518528116805469012/10^{21}>57/100$. The literal volume subeigenvalue $\mu=580518528116805469013/10^{21}$ exceeds $r_*$ by $10^{-21}$; this does not certify the complete formal transfer.
+If a single terminal coordinate is appended with
+volume at most $1/2$, the root in total dimension
+$D+1$ is also below $0.57$.
+This is a bound only on the stated one-hot architecture,
+not a global 4c bound.
+
+\section{An actual fixed-shift gain}
+The following nine ordered words have coordinate
+alphabets $\{0,1,2,3\}$, $\{0,1,2\}$,
+$\{0,1,2,3\}$:
+\[
+ F=\{000,100,201,203,220,312,313,322,323\}.
+\]
+We give a direct analytic check.
+Split by first symbol. Groups zero and one each
+have the singleton suffix $00$.
+Group two has suffixes $01,03,20$; each contains a
+zero and a positive digit. Group three is
+the positive binary product of suffixes
+$12,13,22,23$.
+For a triple across three different leading symbols:
+if the first two groups are zero and one, their
+suffixes coincide at $00$, and the largest group
+has a positive suffix coordinate, giving the
+required equal-lower blocker.
+If the groups are zero or one, two, and three,
+group two has some zero coordinate where group three
+is positive; again the first two suffix digits
+are equal and lower. These exhaust the possible
+strictly increasing leading group triples.
+If the first differing leading symbols have two
+equal lower digits, the ordered condition is
+immediate, and if there are two equal largest
+digits no negative first split occurs there.
+Within group three the suffix is binary so every
+unique-largest first variation already has the
+lower digits equal. Within group two the only
+distinct suffix triple is $01,03,20$, whose first
+variation has two equal lower digits.
+Thus the entire family satisfies the ordered
+condition.
+
+Use the one-hot physical macros of widths $4,3,4$
+with uniform shift $1/6$ on all eleven head rows.
+Every history has exactly three highs and eight lows.
+The ordered proof and the actual local primitive
+interval blockers give full head negative-first-carry
+exclusion, including repeated endpoint histories
+(which block in their first differing macro).
+The head weight of each word is $2^{-14}$, so
+$V_{\rm head}=9/16384>2^{-11}$.
+This is an actual fixed common shift counterexample
+to the stronger all-depth weighted-half-rate
+conjecture, not a counterexample to the earlier
+weighted cap rate ceiling $0.689$.
+
+Repeating this eleven-head block resets all
+macro counts and preserves negative-first-carry
+safety. The exact asymptotic head rate of this
+construction is $(9/16384)^{1/11}$, strictly
+between $0.505$ and $0.506$.
+Append one transformed terminal interval of length
+$1/4$, take full affine preimages and compactly
+trim the open head charts as in the earlier
+manifest-bound signed-height transfer proof.
+The first exceptional row has a positive square
+defect (negative first branch is excluded);
+finite geometric score weights dominate subsequent
+bounded defects, and an entirely ordinary triple
+has the real midpoint terminal property and the
+step tube $O(v^{(D+1)/2})$.
+Applying the fixed-dimensional transfer for
+each repeated-block dimension before taking the
+block count to infinity gives the coefficient
+\[
+ 2\sqrt{\frac{2}{11}\log_2(16384/9)}
+ \approx 2.806 .
+\]
+This is weaker than the previous prefix-dependent
+nine-history construction ($\approx2.798$) and
+well short of the existing best 4c bounds.
+No optimality claim for the fixed-shift model
+is made. The actual gain is structural: delayed
+cross-block coding in a larger alphabet can
+beat the half-rate even without changing shifts,
+while the random restriction ceiling excludes
+this entire synchronized one-hot mechanism from
+beating the incumbent.
+
+\section{Scope}
+The estimates and witness concern one high per
+synchronized macro, with primitive head blockers
+only, and shifts in $[0,1/6]$.
+They do not cover delayed norm-four extreme-shift
+blockers, extra terminal-dependent exclusion,
+multiple-high macro patterns, arbitrary correlated
+head support, or unrestricted 4c.
+The finite replay checks actual primitive physical
+intervals, not merely the ordered symbol relation.
+\end{document}

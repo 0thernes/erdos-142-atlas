@@ -1,0 +1,5 @@
+# Independent Lean receipt and source-scope audit
+
+PASS exact local receipt scope. Actual Vext below grid0 padded zero, interval-integrable everywhere by uIoo congruence; Pext equals P on physical grid0≤x, continuous; Hext/Jext derivatives Pext/Hext by FTC, no derivative of discontinuous V required. actualChain packs these exact proofs. Generic affine integral and weighted affine formula correct sign/a and a² terms including a=0, error integral only ordered a≤b, product/div bounds with explicit caps and strictly positive denominator magnitudes. Two rowOK sample proofs propext only, independent Python exact integer residual and Bernstein expansions for N/D/G lengths8/1/8 each, positivity and 22 rational points PASS. This validates 2 packed rows as recorded, not all2000, no real comparator premise conversion/universal source function binding. 12 named standard and2 propext only, no fresh whole replay, hPre/hMark still open in these packets. No new 4c coefficient claim.
+
+Source manifest 1284d92cabdff296c9d3ce78b8e5b5cb4cbc6f9f06a8ea6138d8f4e09af66428. All members hash-bound, no Lean launched.

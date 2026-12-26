@@ -1,0 +1,5 @@
+# Independent Lean receipt and source-scope audit
+
+PASS exact local receipt scope. Actual pre_F_actual on Reachable and z1≤zEff≤1/2, mark_F_actual zEff>1/2 with min T saturation. Nested actual child Reachable on literal open low/high affine interval, Oreal/f bound, integrability and exact ENNReal→real inner/outer; highChild_eq actual child branch. pre_volume_real/mark_volume_real actual volume operator equal ofReal pre/mark expressions. pre_from_actual_scalar and mark_from_actual_scalar explicitly require ActualPreScalar and ActualMarkScalar universally; hPre/hMark not established by them. Class retag invariance f, shared mark fields numeric parameter and not state equality (explicit counterexample); 94 indexed pre rows and normalized closed subcell coverage. Integer Row/rowOK definitions compiled but do not certify any actual source row in this packet; real comparator requires ExpandedRow, exact Bernstein polynomial expansion and residual identities. All 21 named reports standard only. No fresh whole replay or all-N/global result.
+
+Source manifest 262862e88c571099c2b78dc55b4dc3fbaa6b22a595e60f48fea4f20737a571e2. All members hash-bound, no Lean launched.

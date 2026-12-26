@@ -1,0 +1,55 @@
+{
+  "pinned_members": 10,
+  "periodic_measure_cases": 4000,
+  "second_margin_cases": 13471,
+  "first_margin_cases": 13454,
+  "parameters": [
+    {
+      "epsilon": "1/200",
+      "margin": "1/100",
+      "q": "1373/2500",
+      "rho_squared": "22/25",
+      "lambda_squared": "99/200",
+      "W": [
+        "1",
+        "1",
+        "18/25"
+      ],
+      "max_deletion_union_bound": "3/4",
+      "prefactor_threshold": 217,
+      "raw_checked_range": [
+        81,
+        216
+      ],
+      "width_half_checked_range": [
+        1,
+        216
+      ],
+      "word_enumeration": 2046
+    },
+    {
+      "epsilon": "1/100",
+      "margin": "1/60",
+      "q": "523/900",
+      "rho_squared": "177/200",
+      "lambda_squared": "1593/3200",
+      "W": [
+        "1",
+        "1",
+        "37/50"
+      ],
+      "max_deletion_union_bound": "9/10",
+      "prefactor_threshold": 497,
+      "raw_checked_range": [
+        211,
+        496
+      ],
+      "width_half_checked_range": [
+        1,
+        496
+      ],
+      "word_enumeration": 2046
+    }
+  ],
+  "scope": "thick Cartesian head subsets and single full-preimage terminal arcs"
+}

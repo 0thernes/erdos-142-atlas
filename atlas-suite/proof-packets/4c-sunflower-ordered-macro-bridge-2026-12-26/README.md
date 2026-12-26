@@ -1,0 +1,15 @@
+# Sunflower capacity and the equal-count inner / ordered outer macro mechanism
+
+A uniform fixed-shift equal-count binary inner layer is pair-safe by the first return of the midpoint/endpoint count difference. An ordered outer code on q=binomial(L,k) symbols provides a sufficient delayed-head-blocker construction; its head rate is 2^(-1-k/L) R(q)^(1/L). This is sufficient, **not necessary** for all multiple-high history masks.
+
+The accompanying original mathematical paper gives a self-contained three-variable specialization of the Bucic–He–Lee interpolation technique, including the diagonal slice-rank lemma, mixed-alphabet weighted cutoff, and the tensor-power argument removing a factor two:
+
+|F| ≤ product_i (sqrt(q_i-2) + sqrt(2(q_i-1))) for vector-sunflower-free families with q_i ≥3.
+
+This applies to the ordered-code route because coordinatewise all-equal/all-distinct triples are forbidden by its ordered blocker condition. Coordinate slices and trivial alphabet bounds handle small alphabets and mixed macros. The exact comparator proves every **uniform** inner length/count of this route stays below conservative C07 mathematical transfer comparison r*=580518528116805469012/10^21, using the one-hot ternary restriction for the few k=1 finite cases. Nonuniform synchronized widths/counts have head root ≤.59 only; this is not asserted below r*. Both are restricted head-volume statements, not unrestricted 4c bounds.
+
+The literature-linked results are distinguished explicitly: the published Naslund–Sawin vector-sunflower theorem gives no-sub-two for this route; Bucić–He–Lee Theorem 2 is a reported primary preprint result; OpenAI's pinned reported exponential sunflower theorem and implementation declarations fixedBase_words and erdosRadoSunflower were read without new Lean replay. The comparator challenge is a stub, not the implementation. No numeric C3 is extracted. Counterfactual q-power growth thresholds are not constructions. The public proof does not redistribute outside papers or source copies; primary URLs and byte fingerprints alone are in primary/primary-links.json.
+
+Exact arithmetic: 324 uniform finite comparisons, 152 mixed comparisons, large-length rational inequalities, 1,287 interpolation tensor cases, 8,533 equal-count pairs and 65,278 physical row checks, three weighted-basis controls and sunflower orientation/repeated-tuple controls. The independent review separately checked all 476 finite cases using directed square roots. The portable replay reproduces these arithmetic tables and independently checks the finite comparisons again via directed rational square roots; it does not access withheld original source files. The prior exact precision distinction mu-r*=10^-21 is included to prevent rounding or incumbent misinterpretation.
+
+Run python -B verify.py. No global coefficient change, unrestricted multiple-high upper bound, fresh formal or registry claim, or priority assertion. Original paper LaTeX supplied with neutral attribution and conservative comparison wording; no unverified PDF rebuild.

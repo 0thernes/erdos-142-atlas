@@ -1,0 +1,72 @@
+{
+  "precision": {
+    "archived_source_packet": "Dot-C07-OneHot-RestrictionAndFixedShiftGain-Precision-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8 LF and whitespace normalization",
+        "public_sha256": "91eac64a3343996728908da1bef77cb6d3561c890bd9a74258356aa45f3dfa15",
+        "source_file": "README.md",
+        "source_sha256": "a634e8f78c12032be3d44536802b58b414340a22f5bcb09bcd91e01001b0bc13"
+      },
+      "result.json": {
+        "change": "UTF-8 LF and whitespace normalization",
+        "public_sha256": "c5388dd27f905b697f00b07a2a0c987aed73313619e8b694b3cce8d24be32c6c",
+        "source_file": "result.json",
+        "source_sha256": "542e56578f15dc7aae3931b445cfc0979c52896875be0c3e3282d733209ae3bd"
+      }
+    },
+    "source_manifest_sha256": "2d5389ce6b38e17de3bc0bb97db22cece5810cb778eebaf36f245219f2240e41",
+    "verified_original_members": 4
+  },
+  "primary": {
+    "archived_source_packet": "Dot-C07-SunflowerOrderedMacroBridge-2026-12-26",
+    "derived_links": {
+      "file": "primary/primary-links.json",
+      "method": "all 14 archived external source bytes privately revalidated, only URLs and fingerprints distributed",
+      "sha256": "974eca8a7e736a46852d67d7c05ab7c9a047db42a3f48fbc7747d1996d04552f",
+      "source_file": "source_receipt.json",
+      "source_sha256": "66a7b71715575b8678130b487797212acc896f211462e24d46d27b71a6529021"
+    },
+    "included": {
+      "paper.tex": {
+        "change": "neutral attribution, exact conservative comparison scope and primary links reference; proof unchanged",
+        "public_sha256": "afc3e4d89ea18cdf5df1d4124a85c18ce86bd8b7037962475c55cd3a6cefc998",
+        "source_file": "paper.tex",
+        "source_sha256": "fbfd59f52df65174eee5fc68fc8f526b5f98c78894365d433f16c9b30ff47f0e"
+      },
+      "result.json": {
+        "change": "portable exact regeneration; only archived receipt count field names changed",
+        "public_sha256": "1ac35e2103a97552215bea7d67fa4415a0a4773f2a9611c4a9ea67cd218e4006",
+        "source_file": "result.json",
+        "source_sha256": "8ce9c4525ae16d1b7f5d512f689cbdf9f52c63d8b7f3f4252900c8fc3c536cbc"
+      },
+      "verify.py": {
+        "change": "portable exact arithmetic; absent predecessor/external source reads replaced by clearly labeled archived counts",
+        "public_sha256": "712b6a59830949e4af9d37ac2dd14dd14aa1a9b6d1e9b7029a3fc18fb1427716",
+        "source_file": "verify.py",
+        "source_sha256": "ddbf198142314095bcb3d22a922e74b99efc40fb6c3952d5175de3120c0016dc"
+      }
+    },
+    "source_manifest_sha256": "c6836724bfa526d612fb360c9c9aa4c7e3e4416c61c134492168378479a935e4",
+    "verified_original_members": 9
+  },
+  "review": {
+    "archived_source_packet": "Dot-C07-SunflowerOrderedMacroBridge-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "none",
+        "public_sha256": "277fbb940db4c11b14dd558d5bdec3d61678fbdfb6ecc2d8bdc581c3121625db",
+        "source_file": "README.md",
+        "source_sha256": "f09fc2012e8a7e1955966ee23812ebb5edb8f786930f21cddd391d1741fb8135"
+      },
+      "result.json": {
+        "change": "none",
+        "public_sha256": "007d156456d5efdba75a2a84e60e5e735808b224b36a1c8d7f1ea8d07208a07b",
+        "source_file": "result.json",
+        "source_sha256": "007d156456d5efdba75a2a84e60e5e735808b224b36a1c8d7f1ea8d07208a07b"
+      }
+    },
+    "source_manifest_sha256": "c3acb65a490cea33b2531e9f77b312872c9f0ecdb8d002d1351a060b4c6b3423",
+    "verified_original_members": 3
+  }
+}

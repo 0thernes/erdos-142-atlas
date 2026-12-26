@@ -1,0 +1,304 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\title{A robust terminal-arc obstruction under thick product thinning}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+We extend the full-support head-dependent arc obstruction
+to positive-measure deletions in each history, provided
+the remaining physical head support is a sufficiently
+thick Cartesian product. Direct physical midpoint
+sampling gives uniform control of both partner marginals.
+One percent deletion per head coordinate is allowed,
+even when the total deleted head measure tends to one.
+A parity-restricted run automaton then gives an asymptotic
+head-plus-terminal volume root below $1/\sqrt2$; exact
+finite checks give the corresponding all-depth
+exclusion with the usual terminal arc width bound.
+Arbitrary correlated head thinning is not covered.
+\end{abstract}
+\maketitle
+\section{Product support hypothesis}
+Retain the maximal contiguous binary affine architecture
+of the companion full-support arc theorem:
+prefix-dependent shifts $a\in[0,1/4]$,
+head intervals $(a,a+1/2)$ and $(a+1/2,a+3/4)$,
+and low identity/high $T(X)=1/2-2X\pmod1$.
+Each full physical history head domain is
+$P_A=\prod_j P_{A,j}$, where the one-coordinate
+physical domain is the full affine preimage of its
+specified head interval. Now retain an arbitrary
+measurable Cartesian subset
+$S_A=\prod_j S_{A,j}\subset P_A$ with
+\[
+ \mu(S_{A,j})\ge(1-\varepsilon)\mu(P_{A,j})
+ \qquad\text{for every }A,j.\tag{1}
+\]
+The retained head tuples carry a measurable single
+transformed terminal arc $J_A(x)$, with full affine
+preimage as their physical terminal fiber, nonempty
+for almost every $x\in S_A$.
+Set its width to zero outside $S_A$.
+As before exclude every proper torus AP whose first
+differing head branch has negative real head carry.
+We impose no other terminal-width bound unless stated.
+The physical volume remains
+$V=\sum_A\int_{P_A}\ell_A(x)\,dx$.
+Condition (1) may allow the total relative head count
+retained in one history to be as low as
+$(1-\varepsilon)^d$, but the deletions have product
+structure. It is not a hypothesis on arbitrary
+joint-measurable head subsets.
+
+\section{Quantitative fixed-endpoint completion}
+Let $A$ have a run of three zeros beginning at row $i$,
+and let $B$ agree before row $i$ and use high at every
+subsequent row. Fix $x\in S_A$ (otherwise its width
+is zero). We seek a physical head AP with endpoints
+$x,z$ in $S_A$ and midpoint $y$ in $S_B$.
+At a single row, sample the physical midpoint $y$
+uniformly on the circle and define $z=2y-x\pmod1$.
+The map to $z$ preserves normalized Haar measure.
+If a feasible physical midpoint region has measure
+$m>0$, condition on that region. The conditional
+midpoint density relative to Haar is at most $1/m$;
+the same bound holds for its image $z$, since
+$y\mapsto2y-x$ preserves Haar measure.
+Therefore the marginal densities relative to the
+uniform full physical head domains, of lengths
+$L$ for $z$ and $H$ for $y$, are at most $L/m,H/m$.
+Removing $\varepsilon$ relative measure from each domain
+removes at most $(L+H)\varepsilon/m$ conditional
+probability by a union bound.
+
+Fix a margin $0<\eta<1/16$ and consider the first three
+run rows.
+\begin{itemize}
+\item Before the first split, the transformed heads
+have a common preceding affine map and common interval
+$I=(l,r)$, length $L$. Given the transformed fixed
+endpoint $u$, choose transformed midpoint
+$w\in((u+l)/2,(u+r)/2)\subset I$,
+so transformed second endpoint $2w-u$ lies in $I$.
+This feasible physical region has measure $L/2$,
+giving relative marginal bounds $2,2$.
+
+\item At the first split (row $i$) the common shift
+is $a$. Restrict the fixed transformed low endpoint
+to $u\le a+1/2-\eta$.
+With second endpoint $v\in(a,2a+1/2-u)$, the midpoint
+$w=(u+v+1)/2$ is high and the real defect is $-1$.
+The midpoint interval has length
+$(a+1/2-u)/2\ge\eta/2$. All transforms at this row
+are common, so the physical midpoint region has this
+same measure. The relative marginal bounds are
+$1/\eta$ and $1/(2\eta)$.
+
+\item At the second split the preceding high-count
+difference is one. Write $a,b$ for the endpoint and
+midpoint shifts and $u$ for the fixed low transformed
+endpoint. The physical AP relation on the other
+transformed heads is $v+w+u=1/2\pmod1$.
+Restrict
+$u+a+b\pmod1\in(1/4+\eta,1-\eta)$.
+The signed interval of $v+w$ has length $3/4$, and
+this condition puts the target at least $\eta$
+from its endpoints. Intersecting the two open
+interval constraints gives a feasible physical
+midpoint region of measure at least $\eta$:
+the midpoint transform is Haar-preserving and
+$v$ is determined by $w$.
+Relative marginal bounds are $1/(2\eta)$ and
+$1/(4\eta)$.
+
+\item At the third split and every later row the
+preceding high-count difference is $\delta\ge2$.
+Write its physical affine multipliers as $M_A,M_B$
+with $M_B/(2M_A)=\pm p$, $p=2^{\delta-1}$.
+As physical midpoint $y$ varies uniformly,
+the transformed second endpoint $v$ is uniform on
+the circle and its transformed midpoint $w$ is
+$\pm p v+c$ for a fixed circle phase $c$.
+The endpoint head interval has length $L=1/2$ at
+the third split, where $p=2$; afterward
+$p\ge4$ and $L\in\{1/2,1/4\}$.
+Thus $pL$ is always an integer.
+The condition $\pm p v+c\in J$ for the midpoint's
+high interval $J$ of length $H=1/4$ is periodic
+in $v$ with period $1/p$, so its intersection with
+the endpoint interval has measure exactly $LH$.
+The feasible physical midpoint region therefore
+has measure $LH$ and the relative marginal bounds
+are at most $4,4$.
+\end{itemize}
+The before-split and first-split calculations use
+the common affine head map; the negative real
+split condition is imposed explicitly on its
+transformed representatives. The later rows are
+actual physical completions by construction
+$z=2y-x$ and the affine interval constraints
+derived from it, not merely primitive relation
+tests without a fixed-endpoint lift.
+
+If
+\[
+ 4\varepsilon<1,\quad
+ \frac{3\varepsilon}{2\eta}<1,\quad
+ \frac{3\varepsilon}{4\eta}<1,\quad
+ 8\varepsilon<1,\tag{2}
+\]
+the stated marginal bounds and union bound give
+a positive-measure physical midpoint region in
+every row with both partners retained in their
+coordinate subsets (1). The product of these
+regions permits both entire partners to belong to
+their retained product supports. Under the
+coordinatewise map $y\mapsto2y-x$, null sets of
+second endpoints have null preimages. Thus the
+chosen partners can avoid null exceptions where
+their terminal fibers are empty. Removing the
+single equality of the two endpoint heads at
+the first split also preserves positive measure.
+The result is a proper physical head AP with
+the required negative-first split and nonempty
+partner terminal fibers.
+
+If $\Delta$ is the number of zeros of $A$ at or
+after row $i$, the primitive terminal endpoint
+coefficient has magnitude $2^{\Delta-1}$.
+As in the companion theorem, if
+$\ell_A(x)>2^{1-\Delta}$ its single transformed
+terminal arc covers the whole circle after
+multiplication by that coefficient. The actual
+circle relation lifts by primitive B\'ezout correction
+and the full-affine-preimage hypothesis, contradicting
+negative-first-carry exclusion.
+Hence on the two robust good endpoint conditions
+above, $\ell_A(x)\le2^{1-\Delta}$. This inequality
+also holds for $x$ outside $S_A$, by setting the
+width to zero.
+
+\section{Disjoint good tests and weighted run automaton}
+Under the normalized full head measure for a fixed
+history, transformed coordinates are independent
+uniform variables in their head intervals.
+The first robust test keeps relative fraction
+at least $1-2\eta$ of the low interval.
+The excluded circle arc in the second robust test
+has length $1/4+2\eta$, so the second test keeps
+relative fraction at least $1/2-4\eta$.
+Their combined good probability is at least
+\[
+ p=(1-2\eta)(1/2-4\eta),\qquad q=1-p .
+\]
+Use only run starts $i$ of odd index, so all
+pairs of checked coordinates $(i,i+1)$ are disjoint
+even when the actual runs of zeros overlap.
+Conditional on the entire history, these good tests
+are independent. This independence refers to
+the full head product, not the support after
+thinning; the width bound holds there including
+the zero widths outside the support.
+
+Under normalized total full-head measure $(3/4)^d$,
+the history bits have independent low probability
+$2/3$. Let $K_n$ count $000$ runs ending at an odd
+index at most $n$ (equivalently starting at odd index).
+Write $E_n=\mathbb E[q^{K_n}]$.
+Partition the width expectation by the earliest
+robust good run or no good run. The first case at
+row $i$ gives width at most $(1/4)2^{-Z}$
+for the number $Z$ of zeros after row $i+2$.
+The probability, conditional on the full history,
+of no earlier good run is at most $q^{K_{i-1}}$.
+The independent event of three zeros has probability
+$8/27$; ignoring the extra good-test factor can only
+increase the upper bound. Thus
+\[
+ V\le(3/4)^d\left(E_d+
+ \frac2{27}\sum_{\substack{1\le i\le d-2\\i\text{ odd}}}
+ E_{i-1}(2/3)^{d-i-2}\right).\tag{3}
+\]
+If all terminal arcs have length at most $1/2$,
+the first term improves to $E_d/2$.
+
+The trailing-zero states $0,1,2$ (two means at
+least two) give alternating row-transition matrices
+\[
+ A=\begin{pmatrix}1/3&2/3&0\\1/3&0&2/3\\1/3&0&2/3\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}1/3&2/3&0\\1/3&0&2/3\\1/3&0&2q/3\end{pmatrix}.
+\]
+Odd rows use $B$ and even rows use $A$. Thus
+$E_{2m}=e_0^\top(BA)^m\mathbf1$ and
+$E_{2m+1}=e_0^\top(BA)^mB\mathbf1$.
+
+\section{Two explicit tolerances}
+\begin{theorem}
+For the model above, the following two explicit
+parameter choices imply $V\le(21/10)\lambda^d$:
+\[
+\begin{array}{c|c|c|c}
+ \varepsilon&\eta&q&\lambda^2\\\hline
+ 1/200&1/100&1373/2500&99/200\\
+ 1/100&1/60&523/900&1593/3200
+\end{array}
+\]
+Both asymptotic roots $\lambda$ are strictly less than
+$1/\sqrt2$. With the first tolerance, strict sub-two
+is excluded for every $d\ge81$, and with the second for
+every $d\ge211$. If terminal widths are bounded by
+$1/2$, it is excluded for every finite $d\ge1$
+under either tolerance.
+\end{theorem}
+\begin{proof}
+The four inequalities (2) hold strictly for both
+parameter choices (the maximum is $3/4$ for the
+first tolerance and $9/10$ for the second).
+For the first choice set
+$\rho^2=22/25$ and $W=(1,1,18/25)^\top$.
+For the second set
+$\rho^2=177/200$ and $W=(1,1,37/50)^\top$.
+In each case rational multiplication gives
+$BAW\le\rho^2W$, and $B\mathbf1\le\mathbf1$.
+Also $(\min W)\rho>2/3$ by squaring the positive
+rationals. Therefore $E_n\le(3/2)\rho^n$ for even
+and odd $n$, using $W_0=1$.
+Replace the restricted sum in (3) by the sum over
+all $i$ and bound the resulting geometric
+convolution. Since $\rho>9/10$,
+\[
+ V\le\frac32\left(1+\frac2{27}
+     \frac{\rho^{-3}}{1-2/(3\rho)}\right)
+      (3\rho/4)^d
+ <\frac{21}{10}(3\rho/4)^d .
+\]
+This gives the displayed squared rates.
+For finite depth, strict sub-two requires
+$V>2^{-(d+1)/2}$. The prefactor bound excludes
+it from $d=217$ for the first tolerance
+and from $d=497$ for the second, since
+$2(21/10)^2(2\lambda^2)^d<1$ at those endpoints
+and $2\lambda^2<1$. Direct exact rational
+evaluation of (3) checks the smaller depths:
+for the first tolerance all $81\le d\le216$,
+and for the second all $211\le d\le496$,
+pass the squared threshold. With first term
+$E_d/2$, every $1\le d\le216$ or respectively
+$1\le d\le496$ passes. These finite comparisons
+are included in the standard-library exact replay.
+\end{proof}
+\paragraph{Boundary.}
+The theorem allows nonempty product subsets whose
+joint volume relative to the full heads can decay
+exponentially, and terminal arcs depending on the
+entire retained physical head tuple.
+It does not imply the same conclusion for arbitrary
+correlated head deletions, histories omitted altogether,
+disconnected terminal fibers, or an unrestricted
+4c construction. The rate ceiling is not asserted
+to be attained.
+\end{document}

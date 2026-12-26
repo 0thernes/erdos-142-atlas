@@ -1,0 +1,179 @@
+{
+  "modules": [
+    {
+      "exit": 0,
+      "log_sha256": "76321c8cadd8731d5996e90f905dcd4981b9988f4648dad577652f21788d4c03",
+      "module": "C07HighBridgeAxioms",
+      "named_axioms": {
+        "C07LiteralHighAssemblyDraft.mark_from_actual_scalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighAssemblyDraft.mark_volume_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighAssemblyDraft.pre_from_actual_scalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighAssemblyDraft.pre_volume_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighNestedDraft.highChild_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighNestedDraft.inner_ennreal_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighNestedDraft.nonOrd_low_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighNestedDraft.outer_ennreal_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighSelectorDraft.mark_shared_fields": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "58b28e13be4647254608b9ac3c4c8640280dcd628fe3755be7ea4e3a13f89ded",
+      "receipt_sha256": "7b5c212dae4fdaf29b347244a34eec11f09106002129bf3a6b9acdd458e19b24",
+      "source_sha256": "af075870f99073c816696c461ef04b107bbe9f01ea9ddd9e48c64ece159be517"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "module": "C07HighChartIntDraft",
+      "named_axioms": {},
+      "olean_sha256": "3df2bc6bc74fcfaf95e27925dee0007b0875679e8822bd76969ba58eb8b88db3",
+      "receipt_sha256": "42a97e14d705295383ddf87de6c49a324d59cb14f0b2978ce4f64f563f7affdf",
+      "source_sha256": "19a8cf73c0901fead3de4b0f1b7ce2eab150c04bfd0b2855621290008ff5e4d6"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "41531eb7f55ff88984c4bf6f164afba8e2f14be821f8d336de302579444fc4cb",
+      "module": "C07HighChartRealDraft",
+      "named_axioms": {
+        "C07HighChartRealDraft.comparator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "a79a59f3aaac2fe70498ccbdefaef1e1fe3107f50d49b328deb58e58cfa6918e",
+      "receipt_sha256": "232674e05d9564000f9eee147920633d61784f8cfa6a3b0fc3178790bfff1ddf",
+      "source_sha256": "35d4b5664c423e1dd4e5724c80b9b25c5f108cf0d71def9c342c9a29f4a1b9f2"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "module": "C07LiteralHighAssemblyDraft",
+      "named_axioms": {},
+      "olean_sha256": "d9c7afb4dab09d58d5ddb6e4f94fa188a7ccf8216ae28c6a4a52a1d8cc36e835",
+      "receipt_sha256": "67535dfab4556b2c1fb06e9e66b572aa1c052699e3ab7ea68241c830a0aa7f8d",
+      "source_sha256": "1f84cf8579ebd8a252ff348a0905e1093de40554e1cd1e2529a91f07a5a85684"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "e4a36a7d70289fcb4f2d28712e0a7a4cb1c8ca3e30c93351e73e58494aadd800",
+      "module": "C07LiteralHighNestedDraft",
+      "named_axioms": {
+        "C07LiteralHighNestedDraft.child_reachable_high": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighNestedDraft.child_reachable_low": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighNestedDraft.inner_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighNestedDraft.outer_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "ca4b28d6be3ed43823a075e37d9eb33bf7409e005a8ae73915381227af827328",
+      "receipt_sha256": "977de370d3ce1bc32d72f0724c112e366c52ca8a846596e3b7d1b365f8b8d91b",
+      "source_sha256": "dea6d5de36c4d81bf747a803ac0926bcc3e0830b904dff76e559bed8fcb57c8d"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "eb9e13f522b137825534328c5e6747d5238e09ac168f9e4450a16b481aa63134",
+      "module": "C07LiteralHighParentDraft",
+      "named_axioms": {
+        "C07LiteralHighParentDraft.mark_F_actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighParentDraft.pre_F_actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "c5c79051fb97a45d2e79bf223fe04bba11eac5287aaea89bc5ce96e99b5bd971",
+      "receipt_sha256": "02f93af2b3990861f04780ed33948d7fc4398d5e5c321c37654456bc54fb6252",
+      "source_sha256": "23c2dc23539561637db4dcce4f77ea65ba12c0775c0c8636a13b93279fd735cf"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "815ea8e3766377a3b5f3a9d229b65e9d3c0fcedb8f301467761121c96ca9aba1",
+      "module": "C07LiteralHighSelectorDraft",
+      "named_axioms": {
+        "C07LiteralHighSelectorDraft.actual_subcell_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighSelectorDraft.marked_class_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighSelectorDraft.marked_parameters_shared": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighSelectorDraft.pre_row_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralHighSelectorDraft.retag_f": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "79ac43b5b119bc4a941192bffda4ae5c27020a2b7a0aa4eafa8ac0c165c6ce96",
+      "receipt_sha256": "898dc65b5e3cbb028095a0dc31ed6fbcb4475d7af85b2022ff8e490158435819",
+      "source_sha256": "bbbe0cedf742e0d2bd07ceede5263bf0d5742a68d6bb5af88f078d3c115cee1e"
+    }
+  ],
+  "scope": "local scoped compiled receipts; no fresh whole-source replay; no distributed raw private source or compiled artifacts",
+  "source_manifest_sha256": "262862e88c571099c2b78dc55b4dc3fbaa6b22a595e60f48fea4f20737a571e2"
+}

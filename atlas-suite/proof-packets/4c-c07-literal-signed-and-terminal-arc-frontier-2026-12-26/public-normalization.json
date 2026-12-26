@@ -1,0 +1,44 @@
+{
+  "reviewed_packet_manifest_sha256": "59c3db98e9a48b4d5d03ca2ac064c522c9aafe49c7cd9e620130f7831452b19d",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "b4b3fa97c163714b6900e598cf4db0e8327af2ea1a13db12c6f1f8222b6fc1f0",
+      "public_sha256": "b360b029bfff6bcc5356b21a87c93096c75ac2e6e4acd67c634a0e49f39ae1dd",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "full/README.md",
+      "reviewed_packet_sha256": "2197462279dfd541154e60ec5679568b946f8f561b4763b850277e0f65644541",
+      "public_sha256": "7f497e33d0b860f9c5bf283438582159947ec0dec7baa0b31576487dda8d9d2e",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "product/README.md",
+      "reviewed_packet_sha256": "2e46da2f49767fd74c1c75b5b8b54748a0e4e7957d63ae09f6049fa371e5849e",
+      "public_sha256": "bf50fba653a01a92be38b282631722ed7fb3e313c4df3661acf76906243e6069",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "product-review/README.md",
+      "reviewed_packet_sha256": "589a11e49b8044e3c867dffb6b984cfdc51822833d1daeb1acb5f75ca840e119",
+      "public_sha256": "a9db14679e4235faa53020043918b68df6cadbed5b2aae1d7282018603b5795b",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "signed-review/README.md",
+      "reviewed_packet_sha256": "26892d7c56a2751701203d97ea6db81f15eb0c87d74cc85a1d4d2a3b2274635e",
+      "public_sha256": "4ddc8e17475282f5de6911bfae19348ebb1e871c378bd1aae8abe6f6310dfba2",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "807c855316457073b14454cf0cf2a17ac374a48909ed3b823079ecdee3fbf2a6",
+      "public_sha256": "612b2b3c588dcb6469e7ba0151d7e6d6a9eb7727dfff5597f445ee75247d1f4a",
+      "scope": "Rebind normalized public digest only; original source digest unchanged."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}
