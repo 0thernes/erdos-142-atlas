@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "exact_lp_depths": 256,
+  "small_exact_lp": [
+    {
+      "d": 1,
+      "cutoff": 0,
+      "optimum": "1/2"
+    },
+    {
+      "d": 2,
+      "cutoff": 0,
+      "optimum": "5/16"
+    },
+    {
+      "d": 3,
+      "cutoff": 0,
+      "optimum": "27/128"
+    },
+    {
+      "d": 4,
+      "cutoff": 0,
+      "optimum": "155/1024"
+    },
+    {
+      "d": 5,
+      "cutoff": 1,
+      "optimum": "407/4096"
+    },
+    {
+      "d": 6,
+      "cutoff": 1,
+      "optimum": "2299/32768"
+    },
+    {
+      "d": 7,
+      "cutoff": 2,
+      "optimum": "6279/131072"
+    },
+    {
+      "d": 8,
+      "cutoff": 2,
+      "optimum": "34867/1048576"
+    },
+    {
+      "d": 9,
+      "cutoff": 3,
+      "optimum": "97855/4194304"
+    },
+    {
+      "d": 10,
+      "cutoff": 3,
+      "optimum": "535387/33554432"
+    },
+    {
+      "d": 11,
+      "cutoff": 4,
+      "optimum": "1533767/134217728"
+    },
+    {
+      "d": 12,
+      "cutoff": 4,
+      "optimum": "8285859/1073741824"
+    }
+  ],
+  "relaxed_single_class_lower_depths": 448,
+  "binary_matrix_sequences": 315,
+  "binary_equality_cases": 123,
+  "negative_carry_countermodel": "identity-tail product, volume (3/4)^(d-1)/2, proper negative head carry",
+  "scope": "Analytic theorem for open history-dependent rank-one architecture; LP lower not physical construction, no global coefficient"
+}

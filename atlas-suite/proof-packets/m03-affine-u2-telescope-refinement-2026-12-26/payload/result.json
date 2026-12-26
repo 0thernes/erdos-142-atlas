@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "empty_constant": "104/25",
+  "relative_constant": "213/50",
+  "empty_residual": "52/525",
+  "empty_margin_above_half": "1/1050",
+  "relative_squared_reserve": "10566/244140625",
+  "relative_previous_squared_deficit": "-3575322/9765625",
+  "ceil_controls": 1140,
+  "scope": "Same hypotheses, minimal integer denominators for these particular upper coefficients and sufficient thresholds, not global optimality or improved inverse exponent"
+}

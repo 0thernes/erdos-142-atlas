@@ -1,0 +1,172 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=.85in}\setlength{\emergencystretch}{3em}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\title[Affine-spread Fourier tail]{Affine-spread Fourier-energy tail and a smaller inverse argument for adaptive M03 mixing}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID 0009-0006-8168-9648. AI-assisted mathematical derivation and independent internal review.}
+\subjclass[2020]{11B25,11B30,42A16}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+A top-frequency energy bound under explicit affine spread reduces one inverse-theorem input exponent in an adaptive finite-field four-progression mixing theorem. The revised residual tolerances rely on strengthened affine tests and a large existing inverse loss. No new asymptotic bound or Lean proof is claimed.
+\end{abstract}\maketitle
+\begin{lemma}
+Let $A\subset\F_5^n$ have absolute density $\rho>0$.
+Suppose on every affine subspace of codimension at most
+$s\ge1$ its density is at most $(1+\eta)\rho$, $\eta\ge0$.
+Then
+\[
+ \|1_A\|_{U^2}^4
+ \le(1+\eta^2)\rho^4+\eta\rho^3/s.
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+For any at most $s$ nonzero dual frequencies, their span
+has dimension at most $s$. Let $\pi$ record a basis of
+that span. The conditional mean of $1_A$ on
+the affine fibers of $\pi$ is nonnegative, bounded by
+$(1+\eta)\rho$ and has mean $\rho$. Parseval on this
+linear factor, whose Fourier support is the chosen span,
+bounds its nonzero Fourier energy by $\eta\rho^2$.
+In particular select the $s$ largest nonzero individual
+Fourier squared magnitudes (or all if fewer); their sum is
+at most $\eta\rho^2$. The sum of their fourth powers is
+at most $\eta^2\rho^4$. Outside these top coefficients
+each squared magnitude is at most $\eta\rho^2/s$
+(if there is no tail the following bound is automatic).
+The total squared mass over all nonzero frequencies
+is $\rho-\rho^2\le\rho$, so the fourth-power tail is
+at most $\eta\rho^3/s$. Include the zero contribution
+$\rho^4$, proving (1). Frequencies need not be linearly
+independent; only their span dimension matters.
+\end{proof}
+
+\section{Absolute and relative affine probes}
+For $W=V$ the adaptive theorem's constant spread,
+together with affine codimension
+$s=\lceil\alpha^{-1}\rceil$, gives (1) with
+$\rho=\alpha$, $\eta=1/10$.
+For $W=\{Q_0=c\}$ of $d\ge1$ quadratics, write
+$\nu=5^{-d}$, $\mu=|W|/|V|$, $\rho=\alpha\mu$.
+Choose
+\[
+ s=\left\lceil\frac{25}{24\alpha\nu}\right\rceil,
+ \qquad R_0\ge6d+4+2s .
+\]
+Every affine slice $L$ of codimension at most $s$
+retains base rank at least $6d+4$; hence its density
+of $W$ is at most $26\nu/25$ by the one-point
+Gauss estimate. Globally $\mu\ge24\nu/25$.
+The relative one-sided spread assumption on $W\cap L$
+therefore gives
+\[
+ \Pr(A\mid L)\le(11/10)\alpha(26/25)\nu
+ \le(143/120)\rho\le(1+1/5)\rho.
+\]
+Empty $W\cap L$ is harmless. Thus (1) applies to $A$
+on the entire ambient $V$, with $\eta=1/5$ and
+$s\ge1/\rho$.
+In both settings $\|1_A\|_{U^2}^4\le
+(31/25)\rho^4$, giving
+$\|1_A\|_{U^2}^{1/2}\le(21/20)\rho^{1/2}$
+by the exact eighth-power inequality.
+
+\section{Sharper adaptive residual and cost}
+In the sealed constant-spread adaptive theorem, the
+conditional mean $f$ satisfies
+$0\le f\le(11/10)\alpha1_W$,
+$\E f=\rho$, $\E f^2\le\rho$.
+For four-term telescoping $1_A$ versus $f$, use the
+support-sensitive generalized von Neumann estimate
+with $g=1_A-f$ in the residual slot.
+For any term containing at least one $1_A$, choose
+that $1_A$ as the last $c$ factor; the other two
+squared $L^2$ masses are at most $\rho$.
+Its absolute value is at most
+$(21/20)\rho^{3/2}\|g\|_{U^3}$, by (1) and
+$|1_A|^2=1_A$.
+For the all-$f$ remaining term, the cap gives
+$\||f|^2\|_{U^2}^{1/2}
+\le(11/10)\alpha\|1_W\|_{U^2}^{1/2}$,
+using nonnegative physical $U^2$ products.
+Thus its bound is
+$(11/10)\alpha\rho\|1_W\|_{U^2}^{1/2}\|g\|_{U^3}$.
+For $W=V$ this is at most
+$(11/10)\rho^{3/2}\|g\|_{U^3}$ because $\alpha\le1$.
+For relative $W$, the prior high-rank bounds
+$\|1_W\|_{U^2}\le27\nu/25$ and
+$\mu\ge24\nu/25$ imply the ratio to
+$\rho^{3/2}\|g\|_{U^3}$ is at most
+$(11/10)\sqrt{9/8}\sqrt\alpha\le6/5$.
+Also $\rho^{3/2}\le(26/25)^{3/2}
+\alpha^{3/2}\nu^{3/2}$ and
+$(6/5)(26/25)^{3/2}\le13/10$.
+All four terms are therefore bounded by
+$(11/10)\alpha^{3/2}\|g\|_{U^3}$ in the empty case,
+and $(13/10)\alpha^{3/2}\nu^{3/2}\|g\|_{U^3}$
+in the relative case.
+
+\begin{theorem}
+The prior constant-spread adaptive half-count theorems (under their same stated hypotheses)
+remain true with the following improved tolerances and
+integer inverse arguments:
+\[
+ \begin{array}{c|cc}
+ &\xi&M\\ \hline
+ W=V&\alpha^{5/2}/44&\lceil44^8\alpha^{-20}\rceil\\
+ \text{relative}&\alpha^{5/2}\nu^{3/2}/144&
+ \lceil144^8\alpha^{-20}\nu^{-12}\rceil .
+ \end{array}
+\]
+Use the same energy budget
+$m=\lfloor\alpha^2\bar\mu L(M)/10\rfloor+1$,
+where $\bar\mu=1$ for $W=V$ and
+$\bar\mu=\min(1,26\nu/25)$ otherwise, with the same
+exact inverse loss $L(M)$.
+The additional spread tests are affine slices up to
+the stated $s$.
+For the rank-adaptive variant use affine budget
+$\max(s,m C_R)$, at most $m$ added quadratic equations,
+and in the relative case ambient rank
+$R_0\ge\max(6d+4+2s,R+2\max(s,m C_R))$.
+\end{theorem}
+\begin{proof}
+The unchanged adaptive energy argument supplies
+$\|1_A-f\|_{U^3}\le\xi$ with the same cap and mean;
+the affine tests supply (1) on $A$ independently of
+the chosen factor. No extra tests on the square of
+the conditional mean or on arbitrary intersections
+of its atoms with affine slices are required.
+In the empty case error is at most
+$4(11/10)\alpha^{3/2}\xi=\alpha^4/10$; subtract
+from the prior structured bound $3\alpha^4/5$.
+In the relative case error at most
+$4(13/10)\alpha^{3/2}\nu^{3/2}\xi
+=(13/360)\alpha^4\nu^3$.
+Since $\Lambda(1_W)\ge24\nu^3/25$ the relative
+loss is at most $65/1728$. The structured bound
+$339/625$ proved previously hence leaves
+\[
+ 339/625-65/1728=545167/1080000>1/2 .
+\]
+The rank-adaptive reduction of arbitrary factor atoms
+is unchanged, and the extra affine slices retain base
+rank by the new explicit hypothesis.
+\end{proof}
+These alternatives lower the inverse argument's
+density exponent from 24 to 20, with stated different
+constants. For densities near one the original theorem
+may be numerically cheaper; one may use either bound
+with its own hypotheses. The new affine budget is itself
+inverse-density scale, not polylogarithmic, and the
+source inverse loss remains enormous. This is not a
+global density bound or solution of the actual
+polylogarithmic/quasipolynomial complexity wall.
+No new Lean proof or fresh kernel replay. The prior adaptive proof, including the exact named source inverse theorem, is cited at the immutable public source revision in the accompanying source-pins.json.
+\end{document}

@@ -1,0 +1,6 @@
+{
+  "sum_difference_controls": 63,
+  "graph_cover_controls": 677,
+  "loss_budget_controls": 42,
+  "scope": "finite controls only; PFR is literature dependency"
+}

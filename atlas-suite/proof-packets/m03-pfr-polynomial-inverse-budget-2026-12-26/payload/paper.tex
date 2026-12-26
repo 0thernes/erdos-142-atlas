@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[margin=0.75in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Polynomial inverse loss for an adaptive relative four-progression mixing budget}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle\raggedright
+\begin{abstract}The existing effective finite-field inverse chain has an exponential Freiman covering loss. We give a literature-dependent replacement using bounded-torsion polynomial Freiman--Ruzsa, with an exact source-specific power. The resulting adaptive mixing refinement budget becomes polynomial in inverse density at fixed baseline complexity. It does not become polylogarithmic, nor does it furnish a relative density iteration with controlled total complexity.
+\end{abstract}
+\noindent MSC2020: 11B25, 11B30.
+\section{Pinned interfaces}
+Let $V=\mathbb F_5^n$, $N=|V|$, and $M\ge1$ an integer. At commit \path{1a96242e3076355162e8c8a36a5cefbeb871a871} of \path{0thernes/erdos-142-m03-f5-r4-effective}, the theorem
+\path{phase_graph_to_affine_map} in {\small\path{M03Effective/BSGAndRuzsaFreiman.lean}} has popular-shift hypotheses $N\le2M|H|$, $|H|^3\le K_0 E(H,\phi)$, with $K_0=32M^5$. Its BSG prefix finds a translated graph subset $B$ satisfying $N\le16MK_0|B|$ and
+\[
+ |B-B|\le K|B|,\qquad K=4194304K_0^{10}=2^{72}M^{50}.
+\]
+Translation preserves the property of being a graph over the first coordinate. The remaining source proof uses a subspace containing $B$ of size at most $5^{K^5}K|B|$. We only replace that covering section; the other source lemmas are dependencies, not new proofs here.
+
+\section{Polynomial graph extraction}
+\begin{lemma}
+For a nonempty finite graph $B\subset V\times V$ with $|B-B|\le K|B|$, there is an affine map $L:V\to V$ agreeing with at least $|B|/(2K^2)^{2c}$ points, where $c\ge1$ is an absolute integer for $\mathbb F_5$.
+\end{lemma}
+\begin{proof}
+Here is the elementary sum-difference conversion. Choose a nonempty $X\subseteq B$ minimizing $r=|X-B|/|X|\le K$. For every finite $C$, $|X-B+C|\le r|X+C|$. Indeed inductively adjoin $c_0$ to $C'$ and let $X'=\{x\in X:x+c_0\in X+C'\}$. Then $X'-B+c_0$ is already contained in $X-B+C'$; the increase is at most $|X-B|-|X'-B|\le r(|X|-|X'|)$, including empty $X'$. The initial singleton gives equality. Apply with $C=-B$ to obtain $|X-2B|\le r^2|X|$ (here $2B=B+B$); fixing any element of $X$ bounds $|B+B|\le K^2|B|$.
+
+Theorem 1.1 of Gowers--Green--Manners--Tao, \emph{Marton's conjecture in abelian groups with bounded torsion}, arXiv:2404.02244v2, yields a cover of $B$ by at most $t=(2K^2)^c$ cosets of a subgroup $J$ with $|J|\le |B|$. Their implied constant is absolute for torsion five, and can be enlarged to an integer $c\ge1$. No numerical value of $c$ is asserted. As $J$ is an $\mathbb F_5$-subspace, the projection $\pi:J\to V$ has a linear section $s:\pi(J)\to J$.
+
+A coset $w+J$ contains at least $|B|/t$ points of $B$. These have distinct first coordinates, so $|\pi J|\ge |B|/t$ and $|\ker\pi|=|J|/|\pi J|\le t$. Write each such point uniquely as $w+s(x-\pi w)+k$, where $k\in\ker\pi$. One common $k$ occurs at least $|B|/t^2$ times. Its second-coordinate formula is affine on $\pi w+\pi J$, extended to all $V$ by extending a linear map on a subspace. Undo the initial graph translation if applicable.
+\end{proof}
+\begin{theorem}
+Under the pinned source hypotheses for the inverse theorem, its squared-correlation loss can be replaced in the mathematical proof by
+\[
+ L_{\rm PFR}(M)=2^{30+870c}M^{21+600c}.
+\]
+The new quantitative estimate depends on bounded-torsion PFR; it is not a new Lean theorem.
+\end{theorem}
+\begin{proof}
+The agreement density above gives $|H_1|\ge N/L_1$ with
+\[
+ L_1=16MK_0t^2=2^{9+290c}M^{6+200c}.
+\]
+Here $2K^2=2^{145}M^{100}$. The affine map has exactly the signature and agreement hypotheses of the source graph-to-affine output. In {\small\path{M03Effective/DarbouxSymplecticTwirl.lean}}, the proof of \path{u3_inverse_f5_unconditional} after that output uses a positive $L_1$ and $N\le L_1|H_1|$; its final comparison (Step 8) has multiplier $8M^3L_1^3$. Substitution gives the displayed loss. In normalized form, for a rational real $1$-bounded $g$ with $M\|g\|_{U^3}^8\ge1$, the result is quadratic correlation at least $L_{\rm PFR}(M)^{-1/2}$; clear a common denominator to apply the integer chain. Corollary 1.2 of the same PFR paper separately supplies a polynomial $U^3$ inverse estimate for odd primes (even for complex bounded functions). No novelty for the existence of such a polynomial inverse is claimed.
+\end{proof}
+
+\section{Consequence for the actual adaptive mixing budget}
+Let $W$ be the high-rank baseline quadratic cell with $d$ equations, $\nu=5^{-d}$, $\alpha=|A|/|W|$. The earlier adaptive theorem with affine-spread Fourier tail uses $M=\lceil144^8\alpha^{-20}\nu^{-12}\rceil$ ($44^8$ and $\nu=1$ for the empty baseline). It takes
+\[
+ m=\left\lfloor\frac{\alpha^2\bar\mu L(M)}{10}\right\rfloor+1,
+ \qquad \bar\mu=\min(1,26\nu/25),
+\]
+where $L(M)^{-1}$ is the guaranteed energy increment when the residual has large $U^3$. All later inequalities are unchanged by improving this loss: the active test must hold on every cell of the adaptive factor until a residual of the required small norm is found. Write $P=21+600c$, $A_c=2^{30+870c}$. Since $M\le2\cdot144^8\alpha^{-20}\nu^{-12}$ for $0<\alpha,\nu\le1$,
+\[
+ m\le1+\frac{13}{125} A_c(2\cdot144^8)^P
+ \alpha^{-(20P-2)}\nu^{-(12P-1)}.
+\]
+Thus at fixed $d$ the sufficient degree budget is polynomial in $\alpha^{-1}$. The relative affine budget remains $\max(s,mC_R)$, with $s=\lceil25/(24\alpha\nu)\rceil$, $C_R=\min(R,\lfloor(R-1)/2\rfloor+2)$; choose $R=6(d+m)+4$ for the usual high-rank cell guarantee. The ambient rank $R_0$ is required to satisfy $R_0\ge\max(6d+4+2s,R+2\max(s,mC_R))$. Hence at fixed $d$ this budget and the required baseline rank are also polynomial in inverse density; the bound can be made entirely explicit once an admissible PFR exponent is supplied.
+
+\section{What this does not close}
+There is no polylogarithmic density complexity here: the displayed choice of $m$ itself scales as a power of inverse density, even for $d=0$ and fixed admissible $c$. The factor $\nu^{-(12P-1)}=5^{(12P-1)d}$ is exponential in baseline depth. A failure of spread produces a cell with density greater than $1.1\alpha$, but it need not be a linear subspace. Reapplying the relative estimate to this cell requires controlling its rank, its enlarged baseline complexity, and affine-codimension losses. A budget of the form just proved does not supply that control. In particular, inserting it naively in a depth recurrence yields an exponential-in-current-depth allowance, not a polylogarithmic complexity proof after $O(\log(1/\alpha))$ multiplicative increments. This is a limitation of the sufficient certificate, not a lower bound on what any proof or adaptive algorithm must cost.
+
+The next missing mechanism is a genuinely normalized relative inverse or density-increment argument that avoids inverse powers of the baseline measure and controls the rank/complexity growth. The all-rank direct-residual obstruction in the associated research programme also explains why merely strengthening unconditional absolute correlation estimates is insufficient. None of these results decides the desired polylogarithmic M03 engine or an unrestricted four-AP density bound.
+
+\begin{thebibliography}{9}
+\bibitem{pfr} W.\ T.\ Gowers, B.\ Green, F.\ Manners, T.\ Tao, \emph{Marton's conjecture in abelian groups with bounded torsion}, arXiv:2404.02244v2, Theorem 1.1 and Corollary 1.2, \url{https://arxiv.org/abs/2404.02244v2}.
+\bibitem{source} 0thernes, \emph{M03 effective finite-field pipeline}, pinned source commit specified above.
+\end{thebibliography}
+\end{document}

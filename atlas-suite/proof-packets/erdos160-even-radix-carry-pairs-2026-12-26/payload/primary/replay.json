@@ -1,0 +1,101 @@
+{
+  "local_maps": 15,
+  "local_AP": 5440,
+  "local_antipodes": 270,
+  "local_carry_pairs": 11960,
+  "mixed_product_checks": 2302852,
+  "mixed_mod3_checks": 766692,
+  "higher_sampled_checks": 14000,
+  "exact_small_capacity": [
+    {
+      "q": 4,
+      "K": 3,
+      "node_attempts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "valid_canonical_partitions": 0,
+      "first": null
+    },
+    {
+      "q": 6,
+      "K": 5,
+      "node_attempts": [
+        1,
+        2,
+        3,
+        7,
+        13,
+        10
+      ],
+      "valid_canonical_partitions": 0,
+      "first": null
+    },
+    {
+      "q": 8,
+      "K": 5,
+      "node_attempts": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        38,
+        75,
+        90
+      ],
+      "valid_canonical_partitions": 0,
+      "first": null
+    },
+    {
+      "q": 10,
+      "K": 5,
+      "node_attempts": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        51,
+        135,
+        230,
+        235,
+        45
+      ],
+      "valid_canonical_partitions": 0,
+      "first": null
+    },
+    {
+      "q": 10,
+      "K": 6,
+      "node_attempts": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        52,
+        150,
+        339,
+        671,
+        798
+      ],
+      "valid_canonical_partitions": 45,
+      "first": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        3,
+        4,
+        5,
+        3
+      ]
+    }
+  ],
+  "scope": "Every listed map passes full local conditions; mixed products analytic theorem and exact selected scans. Exhaustion only q4,6,8,10 local interface; not h(N) optimum. Source wrap witnesses bound to exact Git bytes separately."
+}

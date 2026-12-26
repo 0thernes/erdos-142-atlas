@@ -1,0 +1,28 @@
+{
+  "manifests_reverified": [
+    {
+      "role": "primary",
+      "sha256": "afa4684897eb6c48ea22af8bbd07bbc3f33f0385576d52ba1ac162e178d2b705",
+      "members": 5
+    },
+    {
+      "role": "review",
+      "sha256": "6344e49447e571dcbdfa416a4b468e22128863f4f74b2555d90a70215ca6dd7a",
+      "members": 3
+    },
+    {
+      "role": "matrix predecessor",
+      "sha256": "658ccf62a552f05cdadbc6aaab83995278725dfd81a3b0c4dde979f4a3086815",
+      "members": 3
+    },
+    {
+      "role": "selective transfer",
+      "sha256": "f0599fb4873d315c1e3e4dd958fb9fdafe2a6440d8141ac9947444656069c462",
+      "members": 4
+    }
+  ],
+  "original_primary_verifier_sha256": "e47103f4e5720c170e9a45d133489d132b3a61e88a8a38bd0019c612e2ecf093",
+  "original_review_verifier_sha256": "23904e2d58308f218f1ab70d017c02457cf26894c29ef0ad367faee356826ae4",
+  "original_paper_sha256": "15e9222a8f269735d6d3e1ac4b00718fa4e7f1d71118eb1bda366859a66fec9c",
+  "scope": "Own mathematical derivations and synthetic exact controls. Historical predecessor source hashes only, not a fresh replay of private source or Lean."
+}

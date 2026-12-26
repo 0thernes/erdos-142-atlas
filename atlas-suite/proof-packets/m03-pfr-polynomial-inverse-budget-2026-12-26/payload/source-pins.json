@@ -1,0 +1,34 @@
+{
+  "primary": "c0d3fc134108c26fe2a1a75abb0fb21e278cf76f5d792f3777274bb63025f4a5",
+  "literature": {
+    "url": "https://arxiv.org/pdf/2404.02244v2",
+    "sha256": "721a5bded3b2190969cda7d7a64ebba373e79721b1ed890072b8ddee9b8f1956",
+    "bytes": 354355,
+    "theorem": "Theorem 1.1 and Corollary 1.2, author revision v2"
+  },
+  "source_commit": "1a96242e3076355162e8c8a36a5cefbeb871a871",
+  "source_pins": [
+    {
+      "file": "M03Effective/BSGAndRuzsaFreiman.lean",
+      "blob": "dd164bd00f571dc83e94b679890e5f53c10291cc",
+      "sha256": "103747d01d265b816c1a7c61656f745fe39e84b9ac3d36e562cba7252adaf28f"
+    },
+    {
+      "file": "M03Effective/DarbouxSymplecticTwirl.lean",
+      "blob": "69348e24ee25243027e27726fddd55b3f84bdd22",
+      "sha256": "6eef4db68878e61372542c2eab6522b1eb5f7b04988d32fc8c8c55309b1f5c18"
+    }
+  ],
+  "prior": [
+    {
+      "name": "Dot-M03-AffineSpread-U2Tail-2026-12-26",
+      "manifest": "44cf12d4249655b037ea62dd5b60e92109e669bb244993af68439767322f47fe",
+      "members": 6
+    },
+    {
+      "name": "Dot-M03-AffineSpread-U2Tail-IndependentReview-2026-12-26",
+      "manifest": "280eeee87434ca783cd6fb533c1cec3e301d88e4839d9c510e8a4e2a00825afc",
+      "members": 7
+    }
+  ]
+}

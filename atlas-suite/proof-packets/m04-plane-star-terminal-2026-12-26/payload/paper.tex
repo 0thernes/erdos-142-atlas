@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=.9in}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Cubic plane-star counting and lower density terminal gates for five-progressions over $\mathbb F_7$}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026. AI-assisted research, not peer reviewed.}
+\begin{document}\maketitle
+\begin{abstract}
+We extend a shared-origin polar-rank star estimate from rays to multivariate affine-flat coefficient arrays. A conditional second moment controls the distribution of incidences with contained injective flats, including quantitative removal of dependent bases. In a high-rank cubic atom over $\mathbb F_7$, the previously sufficient terminal density $101/125$ is replaced by $7/12$ using lines under the same rank hypothesis; a stronger two-plane rank hypothesis gives density $23/50$ using the exact affine-plane 5-AP cap 22. Both statements give explicit positive counts of proper progressions. The argument does not assume that sampling a plane makes its lines uniformly distributed in the ambient atom. No density increment, inverse theorem, integer transfer, or global asymptotic claim follows.
+\end{abstract}
+\section{Setting and shared-origin flat coefficients}
+Let $V=\mathbb F_7^n$, $N=7^n$. For each $1\le r\le3$ let $P_{r,i}$ ($1\le i\le d_r$) have degree at most $r$, and set $d=\sum_r d_r$. Write $T_{r,i}$ for the polar multilinear derivative of its degree-$r$ homogeneous part. Assume independent leading linears, and for every nonzero vector $a\in\mathbb F_7^{d_r}$ ($r=2,3$ present), assume
+\[
+ b\left(\sum_i a_i T_{r,i}\right)\le7^{-R_r},
+ \qquad b(T)=\mathbb E_{v_1,\ldots,v_r}e_7(T(v_1,\ldots,v_r)).
+\]
+Here $b$ is nonnegative by averaging in the last variable, and equals the probability of zero contraction. Missing degree blocks are vacuous. This is the exact joint polar-rank hypothesis of the earlier ray-star packet, not individual rank or slice rank. Fix any atom $W=\{P_{r,i}=c_{r,i}\}$.
+
+For flat dimension $t\ge1$, put
+\[
+ s_t=\sum_{r=1}^3 d_r\left(\binom{r+t}{t}-1\right).
+\]
+For $\ell=0,1,2$ shared-origin flat legs with ordered vectors $h_{j,1},\ldots,h_{j,t}$, record the common constant $P_{r,i}(x)$ and the coefficients of all nonconstant monomials $z^\beta$ (total degree at most $r$) in each
+\[
+ P_{r,i}\left(x+\sum_{a=1}^t z_a h_{j,a}\right).
+\]
+The coefficient array has $m=d+\ell s_t$ entries.
+\begin{lemma}
+Every prescribed array has probability $7^{-m}(1+\theta)$ with
+$|\theta|\le(7^m-1)\max_{r=2,3}7^{-R_r/2^r}$, where an empty maximum is zero.
+\end{lemma}
+\begin{proof}
+Expand Fourier characters of all coefficients. For any nonzero character combination, select its highest degree $r$ with a nonzero coefficient vector. Restrict the variables to the diagonal direction $x=u$, $h_{j,a}=\lambda_{j,a}u$. The highest homogeneous part of the resulting polynomial is a linear combination of the $P_{r,i}^{[r]}(u)$, whose coefficients are
+\[
+ a_{r,i,0}+\sum_{j=1}^\ell\sum_{0<|\beta|\le r}
+ a_{r,i,j,\beta}\binom r{r-|\beta|,\beta_1,\ldots,\beta_t}
+ \lambda_j^\beta.
+\]
+At least one bracket polynomial is nonzero: the monomials are distinct in the full $\lambda$ variables (including disjoint-variable legs), and every multinomial coefficient is nonzero in characteristic seven because $r\le3$. The variable degrees are below seven, so a nonzero polynomial cannot vanish on the full finite grid, by univariate root bound and induction. Choose $\lambda$ with nonzero combination. On every affine coset of this diagonal subspace the highest homogeneous part is unchanged, as translation contributes only lower degree. For $r=1$ the linear bias vanishes by independence. For $r=2,3$, the $r$ repeated Cauchy--Schwarz estimate for the mean of a phase, obtained by expanding difference cubes and applying Cauchy--Schwarz in the previous shifts, gives $|\mathbb E_u e_7(F)|^{2^r}\le b(\sum_i \gamma_i T_{r,i})$. The derivative is independent of $u$ and is the polar of the selected homogeneous part; changing overall phase sign does not change its real bias. The rank hypothesis bounds this by $7^{-R_r}$. Average over affine cosets and apply the triangle inequality. Fourier inversion has its zero term exactly $7^{-m}$ and at most $7^m-1$ other terms, proving the estimate under the actual joint hypothesis.
+\end{proof}
+
+Since a polynomial of coordinate degrees below seven is identically constant on the whole $\mathbb F_7^t$ grid iff all nonconstant coefficients vanish, $\tau_\ell$, the probability that all $\ell$ (possibly degenerate) flat legs lie in $W$, satisfies
+\[
+ \tau_\ell=7^{-(d+\ell s_t)}(1+\theta_\ell),\qquad
+ |\theta_\ell|<\epsilon=7^{-5},
+\]
+whenever $R_r\ge2^r(d+2s_t+5)$. The same statement includes $\ell=0$, so each atom is nonempty. This generalizes the ray arrays without pretending that all $7^t$ labels are independent.
+\section{Injective flat incidence and covariance}
+For $x\in W$ let $a(x)$ be the probability that $x+\sum z_i h_i\in W$ for all $z\in\mathbb F_7^t$, with independently uniform ordered $h_i\in V$. Put $Z(x)=7^{s_t}a(x)$.
+Then
+\[
+ \mathbb E_W Z=\frac{1+\theta_1}{1+\theta_0}=:m_1\ge m_0=\frac{1-\epsilon}{1+\epsilon},\qquad
+ \mathbb E_W(Z-1)^2\le \frac{4\epsilon}{1-\epsilon}.
+\]
+The latter follows by expanding the square using $\tau_0,\tau_1,\tau_2$, since two independent direction tuples at fixed $x$ give the square of $a(x)$. Consequently $\sigma=\sqrt{\operatorname{Var}_W Z}<2/125$ (strict rational comparison).
+Let $z(x)$ be $7^{s_t}$ times the probability of a contained but linearly dependent direction tuple. For independent uniform direction draws the chance that draw $j+1$ belongs to the span of the first $j$ is at most $7^j/N$. Thus
+\[
+ 0\le z(x)\le \Delta=7^{s_t-n}\sum_{j=0}^{t-1}7^j.
+\]
+Write $Y=Z-z$; this counts only injective ordered bases after normalization. Every contained $t$-flat has $7^t$ possible origins and precisely $b_t=\prod_{j=0}^{t-1}(7^t-7^j)$ ordered bases at each origin.
+For $A\subset W$ of relative density $\alpha$, the incidence mean $\rho$ of $|A\cap F|/7^t$ over uniform contained $t$-flats $F$ is therefore exactly $\mathbb E_W(1_A Y)/\mathbb E_W Y$ whenever the denominator is positive. No assumption on the distribution of lines within those flats is needed.
+
+Let $\kappa=B/7^t$ where $B$ is a valid 5-AP-free capacity bound in $\mathbb F_7^t$. We have
+\[
+ \mathbb E_W[(1_A-\kappa)Y]
+ \ge (\alpha-\kappa)(m_0-\Delta)-
+ \sigma\sqrt{\alpha(1-\alpha)}-\Delta\alpha(1-\alpha)
+\tag{I}
+\]
+provided $\alpha\ge\kappa$ and $m_0>\Delta$.
+Indeed $\mathbb E Y\ge m_0-\Delta$; Cauchy--Schwarz bounds the covariance of $1_A$ with $Z$ by $\sigma\sqrt{\alpha(1-\alpha)}$. For $z\in[0,\Delta]$ its covariance with $1_A$ is $\alpha(1-\alpha)$ times the difference of its conditional means on $A$ and its complement, whose absolute value is at most $\Delta$. The endpoints $\alpha=1$ or 0 have zero covariance. In particular replace the last terms by $1/125+\Delta/4$. If the resulting margin is positive, some contained flat has more than $B$ points of $A$.
+
+\section{Line terminal at density $7/12$}
+Take $t=1$, $s_1=d_1+2d_2+3d_3$, and the existing rank budget $R_r\ge2^r(d+2s_1+5)$, $n\ge s_1+1$. Every five-element subset of a seven-point line is a proper 5-AP: its two missing points are consecutive under a unique step up to orientation, and the other five points are the remaining consecutive terms. There are $42$ oriented proper 5-APs per line and exactly two per five-subset. Thus maximum 5-AP-free occupancy is four, and a line with $b$ points of $A$ contains $2\binom b5\ge2(b-4)$ ordered proper APs. Here dependent direction means exactly zero, so $z=7^{s_1-n}$ is constant, and its covariance vanishes. Let $\mu_1=m_0-1/7$.
+For $\alpha\ge7/12$,
+\[
+ (\alpha-4/7)\mu_1-1/125\ge
+ \frac{1360573}{617694000}>0.
+\]
+This is stricter than the old sufficient density $101/125$ at the same rank and dimension. With proper W pairs counted by $\tau_0 7^{-s_1}\mathbb E_W Y$, the oriented AP ratio on a uniform contained line is at least $(7\rho-4)/21=(\rho-4/7)/3$. Each contained line corresponds to exactly 42 oriented pairs, so this is a valid direct global count (not an assumption about higher-flat lines). Combining gives
+\[
+ \Pr_{x,h}[h\ne0,\ x,x+h,\ldots,x+4h\in A]
+ >\frac{3810964973}{5190791529000}\,7^{-(d+s_1)}.
+\]
+The normalization is over all ambient pairs, including the diagonal in the denominator but not the numerator.
+\section{The exact 22-point cap for the affine plane}
+An AP-free subset of $\mathbb F_7^2$ has at most four points on every line by the preceding equivalence. A 22-point witness using index $7x+y$ is
+\[
+\begin{gathered}
+0,1,2,3,9,10,11,12,14,16,17,18,21,26,28,29,32,33,44,45,46,48.
+\end{gathered}
+\]
+It has maximum line occupancy four, checked across all 56 affine lines.
+
+For the upper bound, suppose a 23-point subset $S$ has line occupancy at most four. Through each point eight lines partition the other 22 points; their deficits from three total two. Hence no populated line has occupancy one. Let $t_i$ be the numbers of lines of size $i$ for $i=2,3,4$. Counting incidences and deficits gives
+$2t_2+3t_3+4t_4=184$, $4t_2+3t_3=46$. The only feasible nonnegative triples are $(1,14,35)$ and $(7,6,38)$; each parallel direction partitions the odd-sized set, so it has an odd number of three-point lines, implying $t_3\ge8$ and leaving $(1,14,35)$.
+In any direction, the counts of 2-,3-,4-,0-point lines must be one of
+$(0,1,5,1),(0,5,2,0),(1,3,3,0),(2,1,4,0)$,
+by the seven-line and 23-point equations. Total $t_2=1$ forces one third type, zero fourth type; $t_3=14$ then forces one second type and six first types. There are six empty lines in distinct directions. Every pair intersects once; their union has at least $42-15=27$ points by the first two Bonferroni terms, but the complement has only 26. Contradiction. Hence $r_5(\mathbb F_7^2)=22$.
+
+This is the previous exact finite proof, independently reconstructed and source-bound here. The numerical value is known also from projective arc tables (Bouyukliev--Cheon--Maruta--Okazaki, Mathematics 8 (2020), 320, Table 1; Hill--Love, Discrete Mathematics 266 (2003), 253--261). No new priority is claimed; the affine proof avoids assuming projective attainment in a particular affine chart.
+
+\section{Plane terminal at density $23/50$}
+Take $t=2$, $s_2=2d_1+5d_2+9d_3$, and the stronger explicit rank budget $R_r\ge2^r(d+2s_2+5)$, $n\ge s_2+4$. Then $\Delta\le8/2401=:\Delta_2$. At $\alpha\ge23/50$ and $\kappa=22/49$, (I) gives the constant lower margin
+\[
+ (23/50-22/49)(m_0-\Delta_2)-1/125-\Delta_2/4
+ =\frac{531287693}{247180549000}>0.
+\]
+Thus some contained plane has at least 23 points of $A$ and a proper 5-AP. For the alternative dimension $n\ge s_2+3$, density $47/100$ suffices by the same formula with $\Delta=8/343$.
+
+A global proper AP count also follows without requiring that a random contained plane induces a uniform line. Let $\mathcal G$ be the contained planes with at least 23 points of $A$, and $\gamma$ the positive displayed margin. The normalized excess from (I) converts by ordered basis incidences to
+\[
+ 27|\mathcal G|\ge\sum_{F\subset W,\ \dim F=2}(|A\cap F|-22)
+ =\frac{|W|N^2 7^{-s_2}}{2016}\mathbb E_W[(1_A-22/49)Y]
+ \ge\frac{|W|N^2 7^{-s_2}}{2016}\gamma,
+\]
+since there are $2016=(49-1)(49-7)$ ordered bases per origin. Every good plane contains at least two ordered proper APs (a progression and its reversal); every such AP is contained in at most $(7^{n-1}-1)/6<N/42$ ambient planes, by quotienting its line's direction. Therefore the global ordered proper AP probability is strictly greater than
+\[
+ \frac{(1-\epsilon)\gamma}{648}\,7^{-(d+s_2)}.
+\]
+Here we only divide by an upper bound on line-to-plane multiplicity, not an assumed uniform marginal distribution.
+
+\section{Scope and reproducibility}
+The new plane-star proof and terminal gates are analytic. Exact controls independently reconstruct the line/5-AP correspondence, affine-plane cap, coefficient-grid pivots, arithmetic margins and selected flat incidence identities. Existing source packet M04 joint polar rank and the prior independently reviewed $101/125$ terminal remain intact. The proof is a finite-field terminal improvement for actual high joint polar rank: it does not create that rank on arbitrary cubic labels, imply a U4 inverse theorem, provide the density-increment/complexity iteration, settle the distinct integer nil-Bohr transfer, or prove a global $r_5$ or Erdős \#142 bound. W06/Killer C and OP-14 receive a stronger scoped terminal gate; W04/W05/W07/W08 and OP-15 remain separate open gates. No fresh Lean.
+\end{document}

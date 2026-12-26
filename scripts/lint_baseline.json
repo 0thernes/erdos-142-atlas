@@ -22,6 +22,78 @@
         "ascii-operator": 77
       }
     },
+    "atlas-suite/proof-packets/4c-history-rank-one-coarea-lp-2026-12-26/payload/README.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 5c84178e164f99856c5dc78b5e5055b315f6ddc3b2cb0d9ca116cd868b5d425d; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
+    "atlas-suite/proof-packets/4c-history-rank-one-coarea-lp-2026-12-26/payload/independent-review.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 5c84178e164f99856c5dc78b5e5055b315f6ddc3b2cb0d9ca116cd868b5d425d; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 4
+      }
+    },
+    "atlas-suite/proof-packets/erdos160-even-radix-carry-pairs-2026-12-26/payload/independent-review/README.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest e88094b088204e342907a9c10b360d5a4113e51a561a4bb2f36c0ea12dd238b8; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 2
+      }
+    },
+    "atlas-suite/proof-packets/erdos160-even-radix-carry-pairs-2026-12-26/payload/primary/README.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest e88094b088204e342907a9c10b360d5a4113e51a561a4bb2f36c0ea12dd238b8; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
+    "atlas-suite/proof-packets/m03-affine-spread-u2-tail-2026-12-26/payload/INDEPENDENT-REVIEW.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 209d647fd3037ea020857b7b621445dd6a09c6a30d5501a6a429ace3956d5d7e; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 5
+      }
+    },
+    "atlas-suite/proof-packets/m03-affine-spread-u2-tail-2026-12-26/payload/README.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 209d647fd3037ea020857b7b621445dd6a09c6a30d5501a6a429ace3956d5d7e; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
+    "atlas-suite/proof-packets/m03-affine-u2-telescope-refinement-2026-12-26/payload/INDEPENDENT-REVIEW.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest e8213d5124a38c6c86aa69853d6b1d2698021483252121a20225b2a1efeaf1f7; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
+    "atlas-suite/proof-packets/m03-diagonal-kelley-integrability-barrier-2026-12-26/payload/independent-review/REVIEW.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 29a04da1d2b9912becf2989d9d264606050cd236d4347f376db9a0bdb089c119; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 2
+      }
+    },
+    "atlas-suite/proof-packets/m03-diagonal-kelley-integrability-barrier-2026-12-26/payload/primary/README.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 29a04da1d2b9912becf2989d9d264606050cd236d4347f376db9a0bdb089c119; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
+    "atlas-suite/proof-packets/m03-pfr-polynomial-inverse-budget-2026-12-26/payload/INDEPENDENT-REVIEW.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest edecaf617f802de6d27b933d53bff8b5e96b9d66bf3e93e1269d36e11671557a; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 6
+      }
+    },
+    "atlas-suite/proof-packets/m04-plane-star-terminal-2026-12-26/payload/INDEPENDENT-REVIEW.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 4b3bc0407980c6585a0fe83e65959bbf10e9c604e5a125a2e0588d8abc4edeae; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 5
+      }
+    },
+    "atlas-suite/proof-packets/m04-plane-star-terminal-2026-12-26/payload/README.md": {
+      "reason": "Immutable exact reviewed proof-packet quotation; original reviewed manifest 4b3bc0407980c6585a0fe83e65959bbf10e9c604e5a125a2e0588d8abc4edeae; retain source bytes and exact nested evidence, no structural exemption.",
+      "counts": {
+        "ascii-operator": 1
+      }
+    },
     "google-ai-search/FIDELITY.md": {
       "reason": "the search dump of another lane",
       "counts": {

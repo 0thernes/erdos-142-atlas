@@ -1,0 +1,59 @@
+{
+  "independent_full_partition_census": {
+    "4": {
+      "all_partitions": 15,
+      "minimum": 4,
+      "count_minimum": 1
+    },
+    "6": {
+      "all_partitions": 203,
+      "minimum": 6,
+      "count_minimum": 1
+    },
+    "8": {
+      "all_partitions": 4140,
+      "minimum": 6,
+      "count_minimum": 36
+    },
+    "10": {
+      "all_partitions": 115975,
+      "minimum": 6,
+      "count_minimum": 45
+    }
+  },
+  "exact_weak_cyclic_two_digit_seams_q4_q6": 15,
+  "mixed_3AP_controls": 45872,
+  "local_maps": 15,
+  "pinned_wrap": [
+    [
+      16641,
+      [
+        16637,
+        16640,
+        2,
+        5
+      ],
+      [
+        5,
+        5,
+        2,
+        5
+      ]
+    ],
+    [
+      66049,
+      [
+        66000,
+        66044,
+        39,
+        83
+      ],
+      [
+        30,
+        3,
+        3,
+        3
+      ]
+    ]
+  ]
+}

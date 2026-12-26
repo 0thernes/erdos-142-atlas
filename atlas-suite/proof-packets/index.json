@@ -745,6 +745,69 @@
       "scope": "High-joint-rank F7 cubic atom proper terminal at .808 with exact count margin; lower-order spread no-go with positive limiting count. No AP-free construction, integer transfer or complete density theorem.",
       "members": 20,
       "manifestSha256": "280b6d5ede7ad0b5a7a16514de7ebc8e8ce9ae38cd409df6131c471027abf760"
+    },
+    {
+      "slug": "m03-constant-spread-adaptive-mixing-2026-12-26",
+      "title": "M03: constant-spread adaptive half-count",
+      "scope": "Actual finite-field half-count at 10% spread under huge explicit adaptive probes, relative factor 90757/180000; no polylog iteration or integer transfer.",
+      "members": 15,
+      "manifestSha256": "22e1ea4cf0bec22d65694dfc4bfbeefdef9824eef079854d47241386b40dd369"
+    },
+    {
+      "slug": "m03-affine-spread-u2-tail-2026-12-26",
+      "title": "M03: affine-spread Fourier-tail gate",
+      "scope": "Extra affine probes and rank, inverse argument density exponent 20 rather than 24; original 44/144 sufficient constants only. No polylog or global claim.",
+      "members": 16,
+      "manifestSha256": "ac39482d7e392b4e742de4ebdd723a88bcbe5ff380ea89db18a08c803051d8dd"
+    },
+    {
+      "slug": "m03-pfr-polynomial-inverse-budget-2026-12-26",
+      "title": "M03: PFR polynomial inverse budget",
+      "scope": "Source-aligned graph/BSG/twirl substitution using Gowers\u2013Green\u2013Manners\u2013Tao arXiv:2404.02244v2. Existential c; sufficient polynomial complexity in inverse density at fixed baseline depth, exponential in depth. No new Lean or polylog.",
+      "members": 16,
+      "manifestSha256": "f3faca8b59e42fb8579f085b9534750cf71f1cc6349788e8285a87695b5921d3"
+    },
+    {
+      "slug": "m03-affine-u2-telescope-refinement-2026-12-26",
+      "title": "M03: separate 42/111 telescope refinement",
+      "scope": "Same affine-tail hypotheses; separate 42/111 sufficient constants, no lower exponent and not substituted into previous PFR paper.",
+      "members": 13,
+      "manifestSha256": "d7a30fb1ca83723f9eb081dc05bd62d66c34cbfc3b1449b78c1c6e05437750ed"
+    },
+    {
+      "slug": "m03-diagonal-kelley-integrability-barrier-2026-12-26",
+      "title": "M03: diagonal Kelley\u2013Meka integrability barrier",
+      "scope": "Synthetic pair families satisfy separate bounded-complexity spread but lack ordinary higher moments and fail actual-set mixed-direction compatibility. Not a counterexample to actual AP mixing.",
+      "members": 19,
+      "manifestSha256": "d09a85ad5ccfb05aafe215d5ba4b6de09aa58336a38629c3b30fd97e675a11c0"
+    },
+    {
+      "slug": "m04-plane-star-terminal-2026-12-26",
+      "title": "M04: plane-star terminal and affine cap22",
+      "scope": "7/12 terminal under prior line-star rank; 23/50 under stronger two-plane joint polar rank and dimension. Exact proper-count lower bound and exact finite plane cap22, no new rank creation, global or integer theorem.",
+      "members": 15,
+      "manifestSha256": "792c202483e8a04be5012f25dbe7f20b735e276e6e4ff7e7ae6cc86f23454012"
+    },
+    {
+      "slug": "4c-c07-actual-address-crossok-2026-12-26",
+      "title": "4c: actual high source address and endpoint CrossOK",
+      "scope": "Historical local Lean proof receipts for 8817 addresses and 71430 distinct keys, independent static/arithmetic review; portable synthetic controls, no fresh recursive replay, continuum hPre/hMark or global rate.",
+      "members": 13,
+      "manifestSha256": "474b51b8661149dceeaecadea99792ce94ad6ff619f33653dd89f81ffc270671"
+    },
+    {
+      "slug": "4c-history-rank-one-coarea-lp-2026-12-26",
+      "title": "4c: history-uniform rank-one coarea allocation",
+      "scope": "Negative-carry-free history-only rank-one affine tails under stated bounds; coefficient floor above 2 for its separate scalar transfer, relaxed allocation is not physical witness. No global lower or actual incumbent change.",
+      "members": 15,
+      "manifestSha256": "6ad80bab7c93458c5a3c940f45c9c58a1cbaa6262f86d8e946a26d62e4470c24"
+    },
+    {
+      "slug": "erdos160-even-radix-carry-pairs-2026-12-26",
+      "title": "Erd\u0151s #160: even-radix carry pairs",
+      "scope": "Exact weak cyclic mixed-radix closure and two-layer necessity, local radix-10 interface min six, not ordinary h(10). Public ordinary map wrap countercontrols separate; no global rate.",
+      "members": 22,
+      "manifestSha256": "9a11a24d8301e85b31bb8a095291f0b500d42dd66cfd879192789a43502faed2"
     }
   ]
 }

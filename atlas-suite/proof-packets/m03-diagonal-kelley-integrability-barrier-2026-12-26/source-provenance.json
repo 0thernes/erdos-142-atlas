@@ -1,0 +1,7 @@
+{
+  "reviewed_packet_manifest_sha256": "29a04da1d2b9912becf2989d9d264606050cd236d4347f376db9a0bdb089c119",
+  "reviewed_manifest_name": "SHA256SUMS",
+  "reviewed_members": 14,
+  "payload_bytes_unchanged": true,
+  "scope": "Outer atlas wrapper, original payload exact; no proof or original algorithm rewritten. Source-linked historical receipts separate."
+}

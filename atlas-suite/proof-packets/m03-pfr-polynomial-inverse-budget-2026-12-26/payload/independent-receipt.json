@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "primary_members": 6,
+  "prior_members": 13,
+  "source_blobs": 2,
+  "literature_sha256": "721a5bded3b2190969cda7d7a64ebba373e79721b1ed890072b8ddee9b8f1956",
+  "primary_replay": {
+    "sum_difference_controls": 63,
+    "graph_cover_controls": 677,
+    "loss_budget_controls": 42,
+    "scope": "finite controls only; PFR is literature dependency"
+  },
+  "minimizer_controls": 63,
+  "petridis_all_C_controls": 2016,
+  "actual_induction_controls": 5040,
+  "all_partial_graph_cover_controls": 26525,
+  "actual_affine_agreement_points_total": 46625,
+  "loss_and_budget_controls": 96,
+  "scope": "written source-specific PFR substitution, c existential, fixed-d polynomial inverse-density sufficient complexity, exponential baseline-depth dependence, no full density theorem/Lean"
+}

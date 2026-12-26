@@ -1,0 +1,7 @@
+{
+  "producer_manifest": "280eeee87434ca783cd6fb533c1cec3e301d88e4839d9c510e8a4e2a00825afc",
+  "independent_addendum_manifest": "432564859800976222a719b142b9ad517a1ce5d16b40e898d0766cd66de3c08e",
+  "original_control_sha256": "1093a57e9631c57e39f1feff1b564172e1a8518b696c7c61c5fa2613aab82b6b",
+  "predecessor_public_manifest": "209d647fd3037ea020857b7b621445dd6a09c6a30d5501a6a429ace3956d5d7e",
+  "scope": "Original addendum paper bytes; independent arithmetic only, removed private historical manifest traversal after review"
+}

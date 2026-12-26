@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "original_manifests": {
+    "Dot-M04-PlaneStarTerminal-2026-12-26": "b1fb77a4caa91ba85c948e13cdba3b1c7ee022477b000552a6ac7f1d959fd454",
+    "Dot-M04-F7-Exact22-2026-12-25": "7f764510e3215e3d7ef78d16c789d5f899fad98c2e1e04f97063d694c88926b9",
+    "Dot-M04-CubicPolarStarTerminal-2026-12-26": "f0e3b08a14a818f835d264343721bf6d53989368ec647d93972732d423be4bf3",
+    "Dot-M04-CubicPolarStarTerminal-IndependentReview-2026-12-26": "cf91ab50bfc288fb48753c3f6e7b2f1e02785ea48fa05ddf2602ac98645c03cb",
+    "Dot-M04-CubicPolarStarTerminal-AddendumReview-2026-12-26": "67ce23ba280459a385b8eea75650ea9cbe0a8ecd0bed895c719018d0db41a87b"
+  },
+  "authenticated_members": 27,
+  "primary_immutable_replay": "PASS",
+  "source_claim_blob_sha256": "23272fa765f65b7ed7da1fef4224704746bec47aa7482e9c079c0ac3d025389d",
+  "line_occupancy_controls": 128,
+  "six_line_Bonferroni_controls": 1792,
+  "signed_moment_corners": 8,
+  "normalization_dimension_controls": 24,
+  "actual_AP_incidence_controls": 256,
+  "line_margin": "1360573/617694000",
+  "line_proper_bound": "3810964973/5190791529000",
+  "plane_margin": "531287693/247180549000",
+  "plane_proper_bound": "1488136828093/448671256600644000",
+  "alternate_plane_margin": "472943343/70623014000",
+  "scope": "High joint polar rank only; no inverse output rank, global or integer claim; no fresh Lean."
+}

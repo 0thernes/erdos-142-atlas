@@ -1,0 +1,30 @@
+{
+  "primary_manifest": "c0d3fc134108c26fe2a1a75abb0fb21e278cf76f5d792f3777274bb63025f4a5",
+  "independent_manifest": "aaca224744af106826ad7f8de4bc2a228bea78f772f20ed1abb13cb3e26152db",
+  "scope": "Own proof version with author and rank-choice clarification; independent arithmetic preserved, private paths and optional network fetch removed",
+  "primary_original": {
+    "paper.tex": "c3ea961cb08508961f3f76ae74e8cf7fc1fd81e43750940a28b8b84b41b143b7",
+    "paper.pdf": "43663f91f2984525ec8798aaf37b752a05332f34db78a447170970221e8cbb77",
+    "README.md": "d7ca9bf07d0d7f3f4c90464935c96eb2d14efc7d498c4e01909594a87507aad4",
+    "verify.py": "3aaddf705d16e91f6f16c3325538fde25150b8bc96c7e20c53afdc320cd21046",
+    "result.json": "8cc17f4664ed32c4f6e4a5ce9dba350af5815e049eabcc1b5a48d12f18520fe7"
+  },
+  "independent_original": {
+    "README.md": "06ed270be777ff7a45005533b91e661438e542ef796df15a27811860d34d4e6f",
+    "pins.json": "d13fceb5121b47ae26e5beaae4cfb8edda4e5af7cc5d84735ab41e9de575b9af",
+    "result.json": "7d3272e525e4f715a76b36e57ab652c817151d405dd2f560e645313350584e51",
+    "verify.py": "61c3205a5846c2bb4a511808bbb3078102be1935e7d6b71bc2f10e7a8add8659"
+  },
+  "public_sha256": {
+    "independent-controls.py": "9eda839061405b2bbc00cb2bf2fd88b1ceae5c2a68dad96885462c978e8817b6",
+    "independent-receipt.json": "7d3272e525e4f715a76b36e57ab652c817151d405dd2f560e645313350584e51",
+    "INDEPENDENT-REVIEW.md": "06ed270be777ff7a45005533b91e661438e542ef796df15a27811860d34d4e6f",
+    "paper.pdf": "537396871b2b84115a73caaa18c169410063dd6ddd2fd3d2fe60597a0bc0037d",
+    "paper.tex": "0a49af687039af687f3dd63181b762ca31a6388406f62617e9c049c287deb89d",
+    "primary-controls.py": "3aaddf705d16e91f6f16c3325538fde25150b8bc96c7e20c53afdc320cd21046",
+    "primary-receipt.json": "8cc17f4664ed32c4f6e4a5ce9dba350af5815e049eabcc1b5a48d12f18520fe7",
+    "README.md": "e22666c20f721a32389c0a90aa5c11f52267c64b724d726c441e922abb8981db",
+    "source-pins.json": "d13fceb5121b47ae26e5beaae4cfb8edda4e5af7cc5d84735ab41e9de575b9af",
+    "verify.py": "c6fe061c976ba78fc535d8b62cb5e47f456558b463a2a688e649f6ad0a8a8d72"
+  }
+}

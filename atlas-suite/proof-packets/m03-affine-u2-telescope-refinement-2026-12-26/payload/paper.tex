@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{A separate three-plus-one telescope refinement of the M03 affine Fourier-tail gate}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+\noindent MSC2020: 11B25,11B30. Use the reviewed M03 affine-spread Fourier tail theorem with precisely its additional affine probe and (for a nonempty base) joint base rank requirements. This independent addendum only changes numerical tolerance constants, not the $\alpha^{-20}$ exponent or the source inverse theorem.
+\paragraph{Empty baseline.}
+Since $s\ge1/\rho$ and $\eta=1/10$, the exact fourth-power tail lemma gives $\|1_A\|_{U^2}^4\le111\rho^4/100$. The inequality $(51/50)^8>111/100$ bounds the last-factor half-norm of $1_A$. Exactly three of the four telescoping terms have at least one $1_A$ outside the residual slot, which may be chosen for this factor. Thus each of those terms costs at most $(51/50)\alpha^{3/2}\|g\|_{U^3}$. The remaining all-$f$ term costs at most $(11/10)\alpha^{3/2}\|g\|_{U^3}$, as in the reviewed proof. The sum of constants is $104/25$. Consequently $\xi=\alpha^{5/2}/42$ gives total error at most $(52/525)\alpha^4<\alpha^4/10$. Subtraction from the structured $3\alpha^4/5$ gives strictly more than half count.
+\paragraph{Relative high-rank baseline.}
+Use the reviewed $\|1_A\|_{U^2}^4\le31\rho^4/25$ and $(103/100)^8>31/25$ for the first three terms. For the fourth use $(11/10)^2(9/8)<(117/100)^2$ to bound the all-$f$ constant by $117/100$ after factoring out $\rho^{3/2}\|g\|_{U^3}$. The sum is $213/50$. Using $\rho\le(26/25)\alpha\nu$, the combined residual error is at most
+\[
+ \frac{213}{50}\left(\frac{26}{25}\right)^{3/2}
+ \alpha^{3/2}\nu^{3/2}\xi .
+\]
+Take $\xi=\alpha^{5/2}\nu^{3/2}/111$. The exact squared comparison
+\[
+ \left(111\left(\frac{339}{625}-\frac12\right)
+ \frac{24}{25}\right)^2
+ -\left(\frac{213}{50}\right)^2
+  \left(\frac{26}{25}\right)^3
+ =\frac{10566}{244140625}>0
+\]
+and positivity imply error strictly less than $(339/625-1/2)(24/25)\alpha^4\nu^3$. Since $\Lambda(1_W)\ge(24/25)\nu^3$ and structured count is at least $(339/625)\alpha^4\Lambda(1_W)$, actual count strictly exceeds half the relative random benchmark.
+\paragraph{Budget.}
+The respective exact source inverse arguments become
+\[
+ M=\lceil42^8\alpha^{-20}\rceil,\qquad
+ M=\lceil111^8\alpha^{-20}\nu^{-12}\rceil .
+\]
+Set $m=\lfloor\alpha^2\bar\mu L(M)/10\rfloor+1$ as before, with the same two possible values of $\bar\mu$. All added affine probes, rank-adaptive partition budget $\max(s,m C_R)$, and relative rank hypotheses from the reviewed theorem are retained with the corresponding new $m$. This is a separate sufficient alternative only; it does not turn inverse-density or enormous inverse-theorem complexity into polylogarithmic complexity. No new global $r_4$ estimate, integer transfer, independent Lean proof or priority claim.
+\end{document}

@@ -1,0 +1,5 @@
+{
+  "rational_inequality_checks": 26984,
+  "set_identity_cases": 52,
+  "scope": "supporting scalar and actual mixed incidence controls; abstract existence proof reviewed analytically, not Lean"
+}

@@ -1,0 +1,7 @@
+# M04 plane-star terminal gate (analytic development)
+
+[Proof PDF](paper.pdf), [editable TeX](paper.tex), [independent mathematical review](INDEPENDENT-REVIEW.md). The existing 101/125 terminal under high joint polar-rank assumptions improves to 7/12 under the very same line-star rank and dimension budget. With stronger two-plane rank budget `R_r >= 2^r(d+2s_2+5)` for each r=2,3 present, `s_2=2d_1+5d_2+9d_3`, independent leading linears, and `n>=s_2+4`, relative density 23/50 suffices. The exact affine-plane proper 5-AP cap 22 has a self-contained proof; the value is not claimed as new. Both proper AP probability lower bounds count over all ambient pairs, numerator excludes zero step. The plane proof uses upper multiplicity, not uniform induced line sampling.
+
+Alternate n>=s_2+3 and density 47/100 also suffices. The stronger rank hypothesis must not be silently substituted into the preceding line theorem. These are independently reviewed analytic terminal statements; neither produces the required rank on arbitrary inverse outputs, closes a low-density iteration, improves global r5 or settles integer transfer. No fresh Lean or new Lean declaration. Earlier releases and proof packets unchanged.
+
+Run `python -B verify.py` for portable exact arithmetic and incidence controls; `--source-repo PATH` additionally checks the pinned public claims Git blob. Historical receipt counts and manifest pins are retained as metadata; prior protected source and compiled objects are not distributed.

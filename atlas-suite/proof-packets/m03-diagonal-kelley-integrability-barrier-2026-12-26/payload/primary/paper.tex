@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A diagonal Kelley--Meka moment obstruction for pair-fiber four-progression arguments}
+\author{Research note, AI-assisted reconstruction}
+\date{December 2026}
+\begin{document}\maketitle\sloppy
+\begin{abstract}
+The four-progression obstruction in pair fibers is a missing correlation at a direction-dependent shift. We prove that such a diagonal constraint, even with pair reversal and simultaneous strong affine and quadratic spread, does not imply large ordinary Kelley--Meka moments on the individual fibers. The construction is an abstract random pair family, not a subset without progressions. Its failure to integrate into a single set is detected by an explicit mixed-direction cubic density identity. This locates an additional needed premise for a higher-order density-normalized inverse argument.
+\end{abstract}
+\section{The actual pair-fiber reduction}
+Write $V=\mathbb F_5^n$, $N=5^n$, and use normalized counting measure. If $A\subset V$ has density $\alpha$ and $B_h=A\cap(A-h)$, then
+\[
+ B_{-h}=B_h+h,\qquad
+ \Lambda_4(A)=\mathbb E_{x,h}1_{B_h}(x)1_{B_h}(x+2h).
+\]
+Thus absence of proper four-progressions implies $B_h\cap(B_h-2h)=\varnothing$ for every $h\ne0$; in characteristic five all four points are distinct. The absent pair shift depends on the fiber. In contrast, the Kelley--Meka norm of a real function $f$ uses all shifts:
+\[
+ \|f\|_{\mathsf U^{2,s}}^{2s}=\mathbb E_d
+  |(f\circ f)(d)|^s,\qquad
+ (f\circ f)(d)=\mathbb E_x f(x)f(x+d).
+\]
+We use the absolute-moment convention, which bounds the corresponding signed moment as well. Leng--Mili\'cevi\'c, arXiv:2612.23392v1, Theorem 2, gives a powerful dichotomy from a large such norm. It applies only when a large ordinary moment has actually been established. The local source \texttt{M03Effective/KelleyMekaU2rAndB18.lean}, at commit \texttt{1a96242e3076355162e8c8a36a5cefbeb871a871}, includes the exact difference-convolution positivity and $\mathsf U^{2,r}$ bridge; these do not replace the missing implication in the four-progression setting.
+
+\section{A simultaneous counterfamily to the fiberwise implication}
+A test cell is the solution set of at most $r$ affine and at most $r$ quadratic equations over $\mathbb F_5$; equations may have arbitrary constants and ranks, and only nonempty cells are tested. Put
+\[
+ C_n=1+n+n(n+1)/2,\qquad T_n=(r+1)^2 5^{r(n+C_n+3)}.
+\]
+There are at most $T_n$ such test cells (ordered lists, including constants, suffice as an upper count).
+\begin{theorem}
+Fix $0<\beta\le1/5$, integers $R\ge1,r\ge0$, and $0<\zeta<1$. Choose $0<\epsilon\le\min(1/100,\zeta^2/8)$ and $n$ sufficiently large that
+\[
+ N\ge\max\{100/\beta^2,5(4/(\beta\zeta^2))^R\},
+\]
+and
+\[
+ 2NT_n e^{-2\epsilon^2\beta^2 5^{n-12r}}
+ +2N^2 e^{-5N\epsilon^2\beta^4/8}
+ +e^{-N\beta^4/400}<1. \tag{1}
+\]
+Then there is a family $(B_h)_{h\in V\setminus\{0\}}$ of subsets satisfying all of the following simultaneously:
+\begin{enumerate}
+\item $B_{-h}=B_h+h$ and $B_h\cap(B_h+d)=\varnothing$ for every nonzero $d\in\langle h\rangle$, stronger than the diagonal constraint.
+\item Densities $\alpha_h=|B_h|/N$ lie in $[(1-\epsilon)\beta,(1+\epsilon)\beta]$; every nonempty test cell $D$ has $|B_h\cap D|/|D|$ in the same interval. In particular its density ratio to $\alpha_h$ is at most $1+3\epsilon$.
+\item For $f_h=1_{B_h}/\alpha_h-1$, all $1\le s\le R$ satisfy $\|f_h\|_{\mathsf U^{2,s}}\le\zeta$.
+\item No set $A$ integrates this family via $B_h=A\cap(A-h)$ for every $h\ne0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For each unoriented pair $\{h,-h\}$ choose one representative $h$. Independently for each of its $N/5$ cosets of $\langle h\rangle$, choose no point with probability $1-5\beta$, otherwise choose a uniform single point of that five-point line. Put the selected points in $B_h$, and define $B_{-h}=B_h+h$. Use independent choices for distinct unoriented pairs. Every point has inclusion probability $\beta$. Each line contains at most one selected point, giving (i) automatically.
+
+For clarity, the lower size estimate for a nonempty cell is elementary. Its indicator over $\mathbb F_5$ is a product of factors $1-(P-c)^4$, so has total degree at most $12r$. Reduce each variable's powers modulo $X^5-X$ without increasing degree. A nonzero reduced polynomial of total degree $D$ in $n$ variables has support at least $5^{n-D}$: induct on variables, using the highest nonzero coefficient of degree at most $D-k$ in the preceding variables if last-variable degree $k\ge1$; each nonzero specialized polynomial has at least one nonzero value since its degree is at most four. For $k=0$ multiply support by five. Nonzero reduced polynomials represent nonzero functions (the same induction verifies this fact); the bound is trivial when it is below one. Thus $|D|\ge5^{n-12r}$.
+
+The count in a fixed cell is the sum of independent $\{0,1\}$ variables from lines meeting that cell, at most $|D|$ variables, and mean $\beta|D|$. Hoeffding's inequality bounds the probability of a deviation exceeding $\epsilon\beta |D|$ by $2\exp(-2\epsilon^2\beta^2|D|)$. This includes $D=V$. Translation of a cell by $h$ is again a test cell, so the same bounds apply to both orientations. A union over all fibers and test cells is bounded by the first term of (1).
+
+For any shift $d\notin\langle h\rangle$, $x$ and $x+d$ belong to distinct lines, hence
+\[
+ C_h(d)=\mathbb E_x1_{B_h}(x)1_{B_h}(x+d)
+\]
+has mean $\beta^2$. Changing one line's choice removes at most one point and adds at most one, affecting at most four ordered pair contributions. The bounded differences constant for $C_h(d)$ is therefore $4/N$ per independent line. The two-sided McDiarmid bound with $N/5$ variables gives
+\[
+ \mathbb P(|C_h(d)-\beta^2|>\epsilon\beta^2)
+ \le2e^{-5N\epsilon^2\beta^4/8}.
+\]
+Convolution is translation invariant, and the union over all $h,d$ is bounded by the second term of (1).
+On the resulting good event the density ratio bound is $(1+\epsilon)/(1-\epsilon)\le1+3\epsilon$. Also, for off-line $d$,
+\[
+ |(f_h\circ f_h)(d)|=|C_h(d)/\alpha_h^2-1|
+ \le\frac{3\epsilon+\epsilon^2}{(1-\epsilon)^2}\le4\epsilon.
+\]
+The five on-line shifts have absolute autocorrelation at most $2/\beta$: at the four nonzero shifts it is exactly $-1$, and at zero it is $\alpha_h^{-1}-1$. Consequently for every $s\le R$,
+\[
+ \mathbb E_d |(f_h\circ f_h)(d)|^s
+ \le(4\epsilon)^s+\frac5N(2/\beta)^s
+ \le 2(\zeta^2/2)^s\le\zeta^{2s},
+\]
+using the displayed bound on $N$. This proves (ii)--(iii) outside the first two failure events.
+
+To prove (iv), use a mixed observable. Set
+\[
+ T=\mathbb E_{x,h,k}1_{h\ne0,\ k\notin\{0,h,-h\}}
+ 1_{B_h}(x)1_{B_k}(x+h),
+\]
+where the expectation is over all of $V^3$ and undefined zero-fiber terms are omitted by the indicator. The two fiber families in each term are independent. Thus
+$\mathbb E T=\beta^2(N-1)(N-3)/N^2\le\beta^2$.
+Changing one entire unoriented direction family can affect only contributions where $h$ or $k$ is one of its two orientations; the bounded differences constant is at most $4/N$. There are $(N-1)/2$ independent family objects. The one-sided McDiarmid bound gives
+\[
+ \mathbb P(T>11\beta^2/10)\le e^{-N\beta^4/400}.
+\]
+All three good events coexist by (1). For an entirely integer-checkable choice of dimension, put $D=r(n+C_n+3)$. As $5<2^3$, $r+1\le2^{r+1}$ and $e>2$, it suffices in addition to the displayed size bound to require
+\[
+ \begin{split}
+ 2\epsilon^2\beta^2 5^{n-12r}&\ge4+3n+2(r+1)+3D,\\
+ 5N\epsilon^2\beta^4/8&\ge4+6n,\quad N\beta^4/400\ge3.
+ \end{split}
+\]
+Each failure term is then at most $1/8$; these rational inequalities are easily checked by increasing $n$, with no numerical approximation to an exponential.
+
+Suppose now a single set $A$ integrated this family. Define $B_0=A$. Since $(x,x+h)$ is uniform on $V^2$, $\mathbb E_h |B_h|/N=\alpha^2$, and hence
+\[
+ \alpha^2\ge (1-1/N)(1-\epsilon)\beta\ge49\beta/50 .
+\]
+Moreover, $(x,x+h,x+h+k)$ is uniform on $V^3$, so the actual pair-fiber identity is
+\[
+ \mathbb E_{x,h,k}1_{B_h}(x)1_{B_k}(x+h)=\alpha^3.
+\]
+Removing the excluded directions from this expectation costs at most $4/N$ by the union bound. Thus
+\[
+ T\ge\alpha^3-4/N
+ \ge(24/25)\beta^{3/2}-(1/25)\beta^2
+ \ge(47/50)\beta^{3/2}.
+\]
+Here $\beta^{1/2}\le1/2$, $N\ge100/\beta^2$, and $(49/50)^{3/2}\ge24/25$. But our good event yields $T\le(11/10)\beta^2\le(11/20)\beta^{3/2}$, a contradiction. This proves nonintegrability. For each fixed $\beta,\zeta,R,r,\epsilon$, the bounds (1) eventually hold, since $5^n$ grows exponentially while $\log T_n=O_r(n^2)$.
+\end{proof}
+
+\section{Research consequence and scope}
+These abstract fibers may possess arbitrarily small ordinary high moments simultaneously, despite perfect diagonal exclusion and stringent spread on all bounded-complexity planar or quadratic probes. This is a concrete obstruction to deducing the premise of the ordinary $\mathsf U^{2,r}$ inverse theorem solely from fiberwise diagonal exclusion plus those spread conditions and reversal. In particular, $R,r$ may be predetermined functions of inverse density, including polylogarithmic budgets; dimension is chosen afterwards.
+
+It emphatically does not produce a set $A$ of deficient four-progression count: item (iv) proves the opposite about representability. An actual pair-fiber proof can exploit relations absent here. Beyond the aggregate identity above, actual fibers satisfy the pointwise relation
+\[
+ 1_{B_h}(x)1_{B_k}(x+h)=1_{B_h}(x)1_{B_{h+k}}(x),
+\]
+with $B_0=A$. A viable mixed-direction or higher-order analogue of the Kelley--Meka strategy must preserve this integrability or employ another genuine property of actual pair intersections. The counterfamily does not show which extra property suffices, nor does it refute the desired M03 relative mixing theorem or provide a new asymptotic bound.
+
+\begin{thebibliography}{9}
+\bibitem{LM} J. Leng, L. Mili\'cevi\'c, \emph{Inverse theorem for a Kelley--Meka uniformity norm}, arXiv:2612.23392v1 (14 December 2026), Theorem 2 and introductory proof outline.
+\bibitem{M03} 0thernes, M03 effective finite-field pipeline, pinned source commit specified above.
+\bibitem{hoeffding} W. Hoeffding, Probability inequalities for sums of bounded random variables, J. Amer. Statist. Assoc. 58 (1963), 13--30.
+\bibitem{mcdiarmid} C. McDiarmid, On the method of bounded differences, Surveys in Combinatorics (1989), 148--188.
+\end{thebibliography}
+\end{document}

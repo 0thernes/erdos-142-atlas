@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A History-Uniform Rank-One Carry Ceiling and Exact Coarea Allocation}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID: 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A restricted torus-recursive construction with rank-one even tail maps obeys an exact weighted doubling-fiber budget. Combining it with row-width caps yields a finite-dimensional linear program and an elementary Cauchy--Schwarz ceiling ruling out a sub-two coefficient via the usual fixed-block scalar tube transfer. The bound holds for arbitrary nonstationary, prefix-dependent state spaces, not only finite-state Perron operators. A binomial estimate strengthens the finite-volume upper bound by a polynomial prefactor, and the relaxed allocation problem has the matching order. Thus the rank/width information alone cannot prove a stronger exponential obstruction. This is a method-specific theorem, not a global lower bound on the progression-free constant.
+\end{abstract}
+\noindent MSC2020: 11B25, 05D10, 37A35, 52C99, 90C05.
+
+\section{Actual architecture and assumptions}
+We extend the earlier exact matrix half-fiber rank budget (private manifest \texttt{658ccf62...}; full digest in README) beyond its finite-state spectral argument. Our hypotheses concern a specific recursive geometry and are not asserted for arbitrary C07 source states. Let $K_e(s)\subset\mathbb T^e$ be open retained sets, for all admissible states $s$ and remaining dimensions $e\ge1$. States can contain the entire previous coordinate history and can vary with depth; no finite number or stationarity is required. Membership and branch classification have measurable sections and define a jointly measurable recursion, so repeated Haar Fubini is valid.
+
+At each state, the head coordinate has a real representative in a common unit interval, with all retained head representatives interior to that interval and lying in disjoint open branch domains. For every state/dimension the following are required:
+\begin{itemize}
+\item Low branches have total head length at most $1/2$, high branches at most $1/4$. At a chosen head $x$, the tail preimage of the child set is taken under $u\mapsto M(s,x)u+t(s,x)$ on the remaining torus, with nonsingular square integer $M$. The branch classification, matrix, translation and child state depend only on $s,x$, not on unobserved tail values. They may be arbitrary measurable functions. Low matrices have binary nullity zero; high matrices have binary nullity at most one.
+\item Every admissible state at every remaining dimension excludes a proper torus 3-AP with real first-coordinate defect $-1$: if $X+Z=2Y$ in the torus, $X\ne Z$, and all points retained in that state, then the chosen real head representatives do not satisfy $x+z-2y=-1$.
+\item At dimension one, terminal sets are open in their chosen unit representative interval and obey the same negative-carry exclusion.
+\end{itemize}
+The assumptions include every descendant encountered by any retained point, not merely the initial state. For a fixed head the nonsingular integer torus map is surjective and Haar-preserving in the preimage sense. This is enough for section volumes; continuity of state dependence in the head is not assumed. The opening and representative-interior assumption is used below for perturbation while earlier heads are held fixed.
+
+At the terminal row, no two retained heads can differ by $1/2$ mod 1. Indeed if lower $u$ and higher $u+1/2$ are retained, open membership lets $u-\epsilon,u+\epsilon$ remain retained in the same representative interval; midpoint $u+1/2$ gives a proper torus AP of real defect $-1$. Hence the terminal measure is at most $1/2$. This cap is sharp for an ordinary open half interval.
+
+\section{Weighted coarea for arbitrary history states}
+Fix $d$ and an initial state; write $K=K_d(s_0)$, $\mu=|K|$ and $n=d-1$. Let $h(X)$ be the number of high branches in the first $n$ rows of a retained path; the terminal is not counted. For $0\le h\le n$ set $V_h=|\{X\in K:h(X)=h\}|$.
+
+\begin{lemma}
+Each retained doubling fiber through $X\in K$ contains at most $2^{h(X)}$ retained points. Therefore
+\[
+ \sum_{h=0}^{n}2^{d-h}V_h\le1.\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+The other lifts of $2X$ are $X+e/2$ for $e\in\mathbb F_2^d$. Follow the fixed path of $X$. Each row observes the first remaining coordinate's half-bit, then truncates that coordinate and applies the tail matrix mod 2. For a lift $Y\in K$ in the same doubling fiber, consider the earliest row whose observed bit differs. Earlier heads agree because the earlier bits vanish and the shared unit interval gives unique representatives. Earlier states, branch choices and their affine maps thus agree exactly; there is no need to compare matrices under varied heads.
+
+At the earliest differing row, both transformed retained points belong to the same suffix state, and their head representatives differ by $1/2$. Perturb the lower original point by opposite small displacements, keeping all preceding heads fixed and changing the current transformed head. These displacements exist: prescribe the small head/tail displacement in that suffix chart, pull it back through each earlier fixed nonsingular real matrix, and prepend zero in each previously split-off coordinate. Along these fixed earlier heads the translations and state updates are identical; the pullbacks preserve the desired torus relation. Both perturbed originals remain in the open retained set for sufficiently small nonzero displacement. Their suffix images form a proper AP with the original higher point as midpoint, since the lower and higher points differ by half bits and earlier maps preserve the torus group relation. The differing head has real defect $-1$, contradicting the exclusion in that suffix state.
+
+Thus every observed bit is zero for every retained lift. Over $\mathbb F_2$, restrict the still-unobserved subspace by the head functional (loss either zero or one), truncate its now-zero head (injectively), and apply the next tail matrix (loss at most its nullity). Observe the final head, after which no dimension remains. If $r(X)$ is the rank of the total observed map from initial bits, these losses give $d-r(X)\le h(X)$: each low matrix loses none and each high loses at most one. The number of possible initial bits having every observation zero is $2^{d-r(X)}\le2^{h(X)}$. We only need inclusion in this kernel; no assertion about extra retained lifts is required.
+
+Let $m(y)$ be the finite number of retained preimages in the $2^d$-sheet Haar covering $X\mapsto2X$. Splitting into half-fundamental cubes gives
+\[
+ \int_K\frac{2^d}{m(2X)}\,dX=|2K|\le1
+\]
+(with division only on retained $X$, where $m\ge1$). Since $m(2X)\le2^{h(X)}$, the weighted inequality follows. Measurability of all factors follows from finite sheet counts and measurable path labels.
+\end{proof}
+
+\begin{lemma}
+The branch width restrictions imply all the pointwise allocation bounds
+\[
+ 0\le V_h\le A_h:=\binom{n}{h}2^{-d-h}.\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+For any given binary low/high path word, bound its volume from the terminal upwards. The terminal cap is $1/2$. At each earlier row, the child-tail affine map takes the preimage of a set of Haar volume bounded uniformly for that remaining word in every child state; its nonsingular integer linear part preserves that volume. Integrating over the head domain costs at most $1/2$ or $1/4$ according to its required label, regardless of the history or dependence on the head. Thus a word with $h$ high labels in $n$ rows occupies volume at most $2^{-d-h}$. Sum over the $\binom nh$ words, which are disjoint by the branch classification.
+\end{proof}
+
+\section{All fixed depths and exact allocation optimum}
+\begin{theorem}
+Under the stated assumptions, for every $d\ge1$,
+\[
+ \mu\le2^{-(d+1)/2},\qquad
+ \mu\le 3\,2^{-(d+1)/2}d^{-1/4}.\tag{3}
+\]
+The exact upper bound from (1)--(2) is the following finite linear program. Put
+\[
+ c_h=2^{d-h},\qquad b_h=c_h A_h=\binom{n}{h}4^{-h}.
+\]
+Choose $m\in\{0,\ldots,n\}$ with
+$\sum_{h>m}b_h<1\le\sum_{h\ge m}b_h$. Then
+\[
+ \mu\le L_d:=\sum_{h>m}A_h+\frac{1-\sum_{h>m}b_h}{c_m}.\tag{4}
+\]
+No finite-state or asymptotic regularity assumption appears.
+\end{theorem}
+\begin{proof}
+By Cauchy--Schwarz and (1)--(2),
+\[
+ \mu^2=\left(\sum_h\sqrt{c_hV_h}\sqrt{V_h/c_h}\right)^2
+ \le\sum_hA_h/c_h=2^{-2d}\sum_h\binom nh=2^{-d-1}.
+\]
+For (4), the total $\sum b_h=(5/4)^n\ge1$ ensures a cutoff. Fill all available capacity at higher $h$ (cheapest cost), then fill the remaining weighted budget at $m$. This gives the displayed allocation as a feasible point. For any feasible allocation, using $\lambda=1/c_m$,
+\[
+ \sum V_h\le\lambda+\sum_{h>m}(1-\lambda c_h)A_h,
+\]
+because for $h<m$ coefficients $1-\lambda c_h$ are negative, and for $h>m$ each $V_h\le A_h$. This dual bound equals the displayed feasible value. Hence it is the exact optimum of the relaxed allocation, not merely a heuristic numerical bound.
+
+For the second estimate in (3), put $B_n=\binom{n}{\lfloor n/2\rfloor}$. Each $V_h\le\min(2^{-d}2^h,2^{-d}B_n2^{-h})$. For $A,B>0$, summing $\min(A2^h,B2^{-h})$ over all integer $h$ is at most $3\sqrt{AB}$: split at the real crossing $u=\tfrac12\log_2(B/A)$; writing fractional part $f=u-\lfloor u\rfloor\in[0,1)$ yields $2\sqrt{AB}(2^{-f}+2^{f-1})\le3\sqrt{AB}$, by convexity and the endpoint values. Thus $\mu\le3\cdot2^{-d}\sqrt{B_n}$.
+
+The elementary central bound $B_n/2^n\le1/\sqrt{n+1}$ follows for even $n=2k$ by multiplying the recurrence ratio $(2k-1)/(2k)$ and comparing its square with the inductive bound; for odd $n=2k+1$ the additional ratio is $(2k+1)/(2k+2)$, giving the same inequality. It holds at $n=0$. Since $n=d-1$, the second estimate follows.
+\end{proof}
+
+The standard fixed-block scalar quadratic tube transfer uses a certified volume $\mu>0$ at dimension $d$ and produces a sufficient coefficient $\sqrt{8\log_2(1/\mu)/d}$. Within the present architecture (and only under that transfer's separate hypotheses), (3) requires this coefficient to be at least $\sqrt{4+4/d}>2$ for every fixed $d$. For a growing sequence of such blocks its volume root is at most $1/\sqrt2$ asymptotically. This is not a lower bound on the true optimal progression-free constant; other mechanisms or transfer exponents may escape it.
+
+\section{Why these two constraints cannot prove a smaller exponential rate}
+\begin{theorem}[Relaxation-order sharpness, not physical attainment]
+For every $d\ge65$, the relaxed optimum in (4) satisfies
+\[
+ L_d\ge\tfrac1{64}d^{-1/4}2^{-d/2}.
+\]
+\end{theorem}
+\begin{proof}
+Write $n=d-1\ge64$ and set $q=\lfloor n/2\rfloor$, $k=\lfloor\log_2 d/4\rfloor$, $h=q-k$. We use $\binom n h/2^n\ge1/(8\sqrt n)$. Indeed the central ratio is at least $1/(4\sqrt n)$: for even $2q$, the central ratio is at least $1/(2\sqrt q)$ by induction using $(2q-1)/(2q)\ge\sqrt{(q-1)/q}$; the additional odd ratio is at least $1/2$. The displacement from the center reduces multiplicity by a factor at most two, since
+\[
+ \frac{\binom n{q-k}}{\binom n q}
+ =\prod_{j=0}^{k-1}\frac{q-j}{n-q+j+1}
+ \ge 1-\frac{k(k+1)}{q+1}\ge\tfrac12.
+\]
+Here every factor is at least $1-(2j+2)/(q+1)$, and $k\le\sqrt n/4$ for $n\ge64$. The latter follows by setting $u=\lfloor\log_2 d\rfloor\ge6$ and noting $(u+1)^2\le2^u-1\le n$, with the first inequality by induction. Hence $k(k+1)/(q+1)\le1/8+1/(2\sqrt n)<1/2$.
+
+Use a feasible allocation with all volume in this single class, of value $\min(A_h,2^{h-d})$. The bounds on the floor give
+\[
+ h\ge n/2-1/2-\tfrac14\log_2 d,qquad
+ h\le n/2+1-\tfrac14\log_2 d.
+\]
+Consequently $2^{h-d}\ge\frac12\,2^{-d/2}d^{-1/4}$ and
+\[
+ A_h\ge\frac{2^{-1-h}}{8\sqrt n}
+ \ge \frac{\sqrt2}{32}\,2^{-d/2}d^{-1/4}.
+\]
+Both exceed the stated weaker constant. This feasible vector is only a point of the necessary linear constraints (1)--(2); it is not shown to arise from a valid geometric recursion.
+\end{proof}
+
+This sharp order demonstrates that any stronger exponential ceiling for this architecture must use additional geometric restrictions coupling the high-count classes, rather than just the row-width and half-fiber budget. Matrices of binary nullity at least two, compensated negative carries, state choices depending on unseen tail variables, or other transfer procedures are deliberately outside the theorem. Dropping negative-carry exclusion is substantive: the product of low interval $(0,1/2)$ and high interval $(1/2,3/4)$ at each nonterminal row, all tail maps identity, and terminal $(0,1/2)$ has volume $(3/4)^{d-1}/2$ and satisfies the nullity/row caps, but a pair of heads separated by $1/2$ supplies a proper negative-carry AP. Thus the omitted hypothesis cannot be inferred from the numerical caps.
+
+\section{Reproducibility and boundary}
+Exact standard-library controls implement primal and dual allocation (4), small-depth exact values, the all-depth finite ceilings, the matching-order relaxed feasible allocation, elementary central binomial estimates, and an independent finite binary-matrix loss test. They support rather than substitute for the analytic proof. The earlier selective finite-rank block bridge (private manifest \texttt{f0599fb4...}; full digest in README) approximates its input rate by higher finite-rank maps, and is not contradicted by the rank-one result. The actual C07 high endpoint finite proof is separate and does not imply that every source row uses this rank-one architecture. No Lean run, no global result or physical sharpness claim, and no new source coefficient.
+\end{document}

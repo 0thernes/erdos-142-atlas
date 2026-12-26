@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{3em}
+\hypersetup{hidelinks}
+\newtheorem{lemma}{Lemma}
+\title{Actual High Source-Address Binding and Endpoint Cross-Product Certificates for C07}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID: 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This scoped reproducibility receipt records two linked local Lean 4.35.0 theorems in the C07 construction: actual source-address equality on 8,817 distinct addresses, and the exact endpoint cross-product inequality for each of 71,430 deduplicated keys in 301 finite packed shards. The latter eliminates the previously explicit source-value matching premise using universal getter equality and complete finite membership routing. The private source arrays and compiled objects are not reproduced. We provide self-contained generic finite-routing and arithmetic arguments, exact synthetic executable controls, and aggregate historical receipt provenance. This does not prove old-key budget restoration, continuum integration, high-state inequalities, or a new global coefficient.
+\end{abstract}
+\noindent MSC2020: 05D10, 11B25, 03B35, 68W30.
+
+\section{Arithmetic and exact statement}
+A raw line is represented by four integers $(\ell,w,L,H)$, corresponding to its left index, width and two endpoint values. Set
+\[
+ N_c(j)=w_c L_c+(H_c-L_c)(j-\ell_c).
+\]
+For raw lines $c,a$ and integers $j,e$, the predicate in the actual formal source is
+\[
+ \operatorname{CrossOK}(c,a,j,e)
+ \iff |N_c(j)w_a-N_a(j)w_c|\le e w_cw_a.
+\]
+This is a division-free exact integer comparison. A packed row $k$ contains an addressed anchor line $k.a$, an addressed target line $k.c$, an endpoint index $k.j$ and an integer budget $k.\mathrm{eps}$. The line payload is distinct from its address; proving that it comes from the actual source getter is essential.
+
+The earlier source-bound aggregate named theorem, written with mathematical membership notation, is
+\[
+ \begin{split}
+ &\texttt{C07HighActualRawBoundAggregate.bound}:\\
+ &\forall g<149,\ \forall l\in\operatorname{rows}_{\rm source}(g),\quad
+ \operatorname{sourceRaw}_{\rm actual}(l.\mathrm{address})=l.\mathrm{line}.
+ \end{split}
+\]
+The new concluding named theorem is
+\[
+ \begin{gathered}
+ \texttt{C07HighActualEndpointJoinUnified.actual\_cross},\\
+ \forall i<301,\ \forall k\in\operatorname{rows}_{\rm packed}(i),\\
+ \operatorname{CrossOK}\bigl(
+ \operatorname{sourceRaw}_{\rm actual}(k.c.\mathrm{address}),
+ \operatorname{sourceRaw}_{\rm actual}(k.a.\mathrm{address}),
+ k.j,k.\mathrm{eps}\bigr).
+ \end{gathered}
+\]
+The index and row-membership conditions are the domain of the theorem; there is no additional user-supplied source matching condition. This is a literal actual getter theorem, not a synthetic data theorem or a statement about every unlisted key or every real argument.
+
+\section{Generic route and arithmetic proof principles}
+Consider a finite array of source tables $T_g$ and a deterministic function $S$ on addresses. Suppose that every record in each valid $T_g$ satisfies $S(l.a)=l.v$. A local table is a list of valid table identifiers and the corresponding lists. A local line list $L$ is matched with a same-length list of pairs of local table/record indices. Matching means genuine in-range lookup and equality of both address and every line field. An arithmetic row list $K$ is matched with a same-length list of pairs of indices in $L$ for the anchor and target payloads.
+\begin{lemma}[Generic finite source routing]
+If every local line matches its designated table record and every arithmetic row endpoint matches its designated local line, then for every $k\in K$,
+\[
+ S(k.a.\mathrm{address})=k.a.\mathrm{line},\qquad
+ S(k.c.\mathrm{address})=k.c.\mathrm{line}.
+\]
+\end{lemma}
+\begin{proof}
+The table identity and validity hypotheses give source equality for each local table member. An in-range local line lookup equal in all fields to that member transfers the equality. Induct over the local line list and its matched index list, with failure if either list ends first. Induct again over the row list and paired index list, transferring both endpoint equalities from $L$. Equal length prevents silently omitting a suffix. Out-of-range lookup is rejection, not a zero/default record.
+\end{proof}
+\begin{lemma}[Generic integer arithmetic transport]
+If every row in $K$ passes its exact integer CrossOK comparison on its two literal payloads, and the preceding routing hypothesis holds, then every $k\in K$ satisfies CrossOK on the actual source values at its addresses.
+\end{lemma}
+\begin{proof}
+Take the list-member check at $k$. Replace both payloads by the equal source values in the division-free predicate. No positivity assumption is needed for the substitution itself. For the distinct mathematical corollary that the rational endpoint-value difference is at most $e$, require $w_a,w_c>0$: divide the cross inequality by $w_aw_c$. This corollary is a pointwise statement, not a continuous integral bound. A different larger budget requires its own monotonicity comparison, and retrieving an omitted or previously compressed key requires a certified lookup.
+\end{proof}
+These elementary proofs describe the actual dependency shape without distributing the underlying source tables. The actual construction uses finite Boolean comparisons followed by kernel lemmas; the synthetic controls exercise these generic implications, not the unavailable private table values.
+
+\section{Actual source binding and proof dependency}
+The historical local source proof establishes the actual-to-lite getter equality for all natural indices by definitional equality (reflexivity), not only at sample addresses. The raw-lite membership proof covers all 149 dispatch chunks: 148 ordinary chunks and a genuine plateau chunk. Five range joins and the plateau transport give the full lite membership bound. Rewriting the getter equality gives the actual-source membership theorem above. Independently reviewed literal count: 8,817 distinct source addresses, including 8,816 ordinary addresses and one plateau address. The 8,850 ordinary endpoint nodes are a different count. Of the 8,817 addresses, 548 were previously covered in the initial prefix, leaving 8,269 newly covered addresses; none of these counts is added to the full total.
+
+There are 301 packed shards indexed $0,\ldots,300$. A quotient/remainder dispatch uses 38 blocks of length eight except the final block of length five: $37\cdot8+5=301$. Each shard's source-routing proof attaches the equality of local table lists, line locations, endpoint locations and actual source equality to the packed arithmetic list. The four named reports per shard are table identity, line check, row check, and shard bound. The independent literal review checked the 18,652 per-shard line occurrences (not globally distinct addresses), 71,430 packed rows, and 142,860 endpoint routes. The independent final sweep also established that the ordered keys (anchor address, target address, endpoint index) are all distinct and that every integer cross-product comparison passes; all 142,860 involved widths are positive.
+
+A previous aggregate could not import both the legacy arithmetic bundles and the separately compiled arithmetic dispatcher modules, because exactly 38 namespace bodies were defined twice. The actual import failure named one duplicated row declaration. The source-identical repair uses the 38 individual arithmetic dispatchers only, while retaining the source join bundles (which are import-only). The independent source-resolution audit traversed 283 custom modules and 577 import edges, checked the absence of legacy arithmetic bundles in that dependency graph, and verified all four new module bodies against their old versions up to the prescribed module renames and arithmetic import replacement. This was a dependency repair, not a change to a mathematical predicate or to the data.
+
+All four repaired modules subsequently compiled locally, establishing the following path:
+\begin{enumerate}
+\item \texttt{C07PackedArithmeticAggregateUnified}: the aggregate all-checked and sound theorems for each of 301 row lists.
+\item \texttt{C07HighSourceJoinAggregateUnified}: the aggregate source routing bound, still explicit in its general source-equality premise.
+\item \texttt{C07HighRawLiteEndpointJoinUnified}: instantiate the general bound with the already proved full raw-lite source membership theorem; apply exact integer transport.
+\item \texttt{C07HighActualEndpointJoinUnified}: rewrite the two getters by the universal actual-to-lite equality, obtaining the final actual CrossOK theorem without an extra source premise.
+\end{enumerate}
+Thus actual source-row binding is no longer an additional hypothesis for these finite keys. This does not automatically prove the separate old-key/cell receipt correspondence, budget-relaxation steps, or a global real-valued geometric inequality.
+
+\section{Evidence classes and replay boundary}
+The public projection records source, compiled-object and log digests of the selected concluding modules, and eight exact private manifest pins reverified during preparation. The source data, full source code, compiled objects and original logs are not distributed. The original local Lean runs and subsequent independent static/arithmetic reviews are historical evidence; neither this paper nor this public executable packet launches a fresh recursive kernel replay.
+
+For the actual-source primary packet, 34 final named modules have 487 distinct local named reports, of which 328 are axiom-free and 159 use standard \texttt{propext} and \texttt{Quot.sound}. The earlier 40-report pilot overlaps in 34 names (493 distinct in their union, not 527). For the routing packet, 135 local module receipts give 1,320 report occurrences but only 1,282 distinct names, including 301 axiom-free names; the 38 repeated report identities correspond to duplicate bundles. These are separately scoped counts across related proof packages; we do not sum the categories to claim a total number of new results. Four final unified module receipts contain five distinct named reports, each with exactly \texttt{propext} and \texttt{Quot.sound}. All four local runs completed within their guarded time and memory conditions.
+
+The portable exact verifier checks this packet's own manifest, aggregate count identities and independently generated generic integer/route examples. It cannot replay protected actual originals from hashes alone. Actual local source theorem receipts and exact independent checks of actual rows are preserved by the listed immutable private pins, not inferred from synthetic tests. No new asymptotic 4c coefficient, ranking, integer-to-continuum closure or high-state $h_{\rm Pre}/h_{\rm Mark}$ theorem is claimed. The prior local ordinary-low $h_{\rm Base}$ theorem and actual high endpoint result are distinct interfaces, and the remaining continuum and all-scale argument must be proved separately.
+\end{document}

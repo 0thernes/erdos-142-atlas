@@ -1,0 +1,31 @@
+{
+  "primary-controls.py": {
+    "all_slot_polynomial_controls": 781200,
+    "atom_count": 125,
+    "disjoint_regularization_points": 15625,
+    "energy_identities": 150,
+    "exact_final_relative_margin": "90757/180000",
+    "exact_structured_margin": "339/625",
+    "exception_union_controls": 36,
+    "integer_budget_controls": 36,
+    "participation_controls": 1860,
+    "scope": "actual constant spread relative half AP under huge adaptive probe budget; no polylog/global claim",
+    "source_pins_recorded_not_rechecked": {
+      "M03Effective/BSGAndRuzsaFreiman.lean": "103747d01d265b816c1a7c61656f745fe39e84b9ac3d36e562cba7252adaf28f",
+      "M03Effective/DarbouxSymplecticTwirl.lean": "6eef4db68878e61372542c2eab6522b1eb5f7b04988d32fc8c8c55309b1f5c18",
+      "M03Effective/F5Vec.lean": "e689a9404cf28cf3914b967f258de641ed6991fef888064f8eebcbc612140d3d"
+    }
+  },
+  "independent-controls.py": {
+    "bad_derivative_witnesses": 71,
+    "clip_product_controls": 82944,
+    "derivative_kernel_controls": 2750,
+    "energy_refinement_controls": 3000,
+    "every_slot_AP_coefficient_controls": 1275000,
+    "exception_union_controls": 60,
+    "final_margin": "90757/180000",
+    "rank_budget_controls": 19900,
+    "structured_margin": "339/625",
+    "transfer_error": "11/288"
+  }
+}

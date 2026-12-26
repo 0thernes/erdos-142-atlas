@@ -1,0 +1,43 @@
+{
+  "primary": {
+    "manifest_sha256": "44cf12d4249655b037ea62dd5b60e92109e669bb244993af68439767322f47fe",
+    "members": {
+      "paper.tex": "c10dffe9038ba07b0f23ed10ba76c3d9b764342257a200df6f3bea8676a6bfe4",
+      "paper.pdf": "495c90dc1fa00392688fd0ebb4c1cb28cb8a615612a2a90459e50de7cbe8d600",
+      "README.md": "5908d9a0187603ccc4ec7e9ebb97b0cc9ed6064c114d1c5b5c213dd0c6453712",
+      "verify.py": "f5d8fe96c9990fbae79ed6a506127c352854adadf4bcde4f434deea61dd9ec0b",
+      "result.json": "2f08b9e87345e297cb33e86723a2ceb1188127eb753fff15b7a583808844403c",
+      "tex-build-final.log": "c32a8369bff8e1cb9707bb38d6b5b35a25877cb7962a5f12bccd4a139c1e98d5"
+    }
+  },
+  "independent": {
+    "manifest_sha256": "280eeee87434ca783cd6fb533c1cec3e301d88e4839d9c510e8a4e2a00825afc",
+    "members": {
+      "addendum.pdf": "9ce96159dc1def53e8ebffec449a3679cb9d95f2ec4e8d273f05dc05f0bda9ad",
+      "addendum.tex": "a82de44dd70bd490335ecd3b44ea42cc6ab9d8b9525085b63aff526bcf33c449",
+      "pins.json": "c7f27a83da481de27ca922e14df6b3266a70dcd72887b6b0b50bf12eb1b3301d",
+      "README.md": "d58d1f1961dae26e3c59d489d8fd69ab2255b0a6b8f1269aa5a5e3d39768f4b6",
+      "result.json": "43e51b87ed4dd04d570eff30255bf0b18efdf6f6c5151f8681c73fdd33a3690f",
+      "tex.log": "2ed8a56ccc87709b7f08958a89fa3abf33fa564840bd7a9978fbab88c0c18e64",
+      "verify.py": "0a70b5a8b61c4c242fdf6bc247107c0e801970e579657b02ae6f66918c5a7743"
+    }
+  },
+  "editorial": {
+    "paper.tex": "Academic author/abstract/MSC and source attribution added to original reviewed theorem; original numerical tolerances44/144 unchanged.",
+    "INDEPENDENT-REVIEW.md": "Separate unreviewed numerical refinement section excluded; original theorem review unchanged.",
+    "primary-controls.py": "Private predecessor path traversal replaced by historical source receipt. Arithmetic unchanged.",
+    "independent-controls.py": "Private original source/predecessor traversal replaced by exact historical receipt, separate refinement controls excluded. Primary replay separately executed.",
+    "independent-receipt.json": "Projection of independently sealed receipt excluding separate refinement fields.",
+    "omitted": "No raw private source or source proof arrays, compiled artifacts, other-party materials, TeX logs, or separate refinement paper/code/results."
+  },
+  "public_sha256": {
+    "paper.tex": "b63f487adaf642717448e4f85d6d50689a8884c157e7b17d3a4db9602c538d4d",
+    "INDEPENDENT-REVIEW.md": "395857ce320be470e681c562da2bdfdcf6cc173cc71cec5c795044bcf251ee28",
+    "primary-controls.py": "7954a027204d83617a7bb8868b4d04f1e036df694eb537d3328a1a16ca6d3e42",
+    "independent-controls.py": "85a057b8dc0b9064acd70ab36ec7210c92f70982f565e57efc7d076fcdc9be06",
+    "primary-receipt.json": "2f08b9e87345e297cb33e86723a2ceb1188127eb753fff15b7a583808844403c",
+    "independent-receipt.json": "da348bb0640f090346503f3642c180e80f24a4eac003a17863082bbe8a4305b8",
+    "source-pins.json": "9b20d74e9a8ae6446402745f36f7855791b4ec3bea5ce8fa8566bc41dd8b64f6",
+    "paper.pdf": "b4fe9c72073513b5483b1077536e19ed9f43438787a17e23558655eb41bbf29e"
+  }
+}

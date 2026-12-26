@@ -1,0 +1,12 @@
+# Constant one-sided spread: actual adaptive finite-field half-count
+
+Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · ORCID 0009-0006-8168-9648. AI-assisted mathematics, independently mathematically reviewed, not peer reviewed.
+
+This is a positive result distinct from the constant-spread direct-residual obstruction. With one-sided 10% density spread on at most m arbitrary quadratic added labels, a carefully chosen adaptive factor reaches the support-sensitive U3 residual tolerance and retains an actual half-density-fourth-power ordered four-progression count. For a nonempty high-rank baseline W with d labels, ν=5^(−d), μ=|W|/|V|, the exact relative count factor is 90757/180000>1/2, a surplus 757/180000. Empty baseline gives at least half count.
+
+The large explicit budget is m=floor((1/10)α² barμ L(M))+1, M=ceil(120⁸ α^(−24)ν^(−12)) relative, barμ=min(1,26ν/25); for W=V, M=ceil(40⁸α^(−24)), barμ=1. L(M) is the exact existing inverse theorem loss (see paper). The alternative rank-adaptive test budget allows at most m added high-rank quadratic labels, affine codimension ≤m C_R, C_R=min(R,floor((R−1)/2)+2), and retained base rank R0≥R+2m C_R in addition to R0≥6d+4. This condition is sufficient for the original atom cap, not a claimed converse. The affine-leaf regularization verifies the cap only; counted progressions remain global.
+
+The previous all-rank constant-spread obstruction remains valid for direct/fixed-factor residual before adaptive selection; it is not a counterexample to this theorem. The new adaptive theorem is not a polylogarithmic or quasipolynomial iteration, practical density increment, new global r4 bound, all-N integer transfer, or #142 closure. **OP-13 remains WIP; S4 remains open.** No new Lean proof or fresh replay is claimed.
+
+## Reproduce
+python -B verify.py checks this edition's manifest and runs both adapted exact primary and independent synthetic controls against the sealed complete result. Optional --source-repo <checkout> checks four actual public source blobs via read-only git show at the pinned commit. This verifies source bytes, not a Lean build. Python standard library only. Run tectonic paper.tex for the paper. Source receipts identify the immutable earlier primary/review packets and existing public source names, no third-party PDF/code or private data. Editorial change: Section 5 now says sufficiency, not equivalence.

@@ -9,7 +9,7 @@ the diagram shows the structure and this table shows the size.
 | Directory | Tracked files |
 |---|---:|
 | lab | 3534 |
-| atlas-suite | 2655 |
+| atlas-suite | 2808 |
 | lean | 657 |
 | research_notes | 343 |
 | papers | 341 |
@@ -37,4 +37,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **9007** |
+| **total** | **9160** |

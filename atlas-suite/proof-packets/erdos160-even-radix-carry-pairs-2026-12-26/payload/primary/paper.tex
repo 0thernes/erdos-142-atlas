@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=.9in}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An exact even-radix carry-pair criterion for three-color four-progressions}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026. AI-assisted research; unrefereed.}
+\begin{document}\maketitle
+\begin{abstract}
+Odd cyclic blocks lift to ordinary three-color four-progression colorings by the least differing radix digit. Even blocks have an order-two obstruction. We isolate an exact additional two-pair condition at the next digit; it is necessary and sufficient for the two-layer lift within the stipulated weak cyclic architecture, and it is preserved under arbitrary mixed products of even radices. Exact finite maps include radix ten with six colors, below the eight required by parity-refining blocks there; this value is optimal for the local interface by complete finite enumeration. Radix thirty-two with nine colors yields an actual all-length construction, weaker than known bounds. The source's published ordinary 138- and 258-color maps fail cyclic wrap checks and do not directly enter this composition. No global asymptotic improvement or priority is claimed.
+\end{abstract}
+\section{Definitions}
+For positive $N$, $h(N)$ is the minimum number of colors on $[1,N]$ such that every proper ordinary four-term arithmetic progression has at least three distinct colors. Let $q\ge4$ be even. A map $c:\mathbb Z/q\to\mathcal C$ is \emph{admissible} here if the following three exact requirements hold, with all residue indices modulo $q$:
+\begin{enumerate}
+\item (Weak cyclic) For every $a$ and $d\notin\{0,q/2\}$, the four labels $c(a+jd)$, $0\le j\le3$, contain at least three distinct values, including if order three causes a repetition.
+\item (Antipodes) $c(a)\ne c(a+q/2)$ for every $a$.
+\item (Carry pairs) For every $b,l\in\mathbb Z/q$ and $e\in\{0,1\}$, putting $u=2l+1$,
+\[
+ c(b)\ne c(b+u)\quad\text{or}\quad c(b+l+e)\ne c(b+l+e+u).
+\tag{C}
+\]
+\end{enumerate}
+Equivalently, if $E_u=\{b:c(b)=c(b+u)\}$, requirement (C) says $E_u\cap(E_u-l-e)=\varnothing$. It tests precise paired starts with their carry offset, rather than separately demanding that every odd-step pair separates. In particular odd-step equality itself is allowed. A genuine cyclic good-four map on even $q$ is impossible since $d=q/2$ repeats two vertices; the weak condition explicitly excludes just that case.
+\section{Exact mixed-product closure}
+\begin{theorem}
+For admissible maps $c_i$ on even radices $q_i$, $i=0,\ldots,D-1$, their mixed-radix product on $Q=\prod_i q_i$ is admissible (the same three conditions at modulus $Q$). It has exactly $\prod_i |\operatorname{im}c_i|$ labels. Its restriction to any interval of length $\le Q$ is an ordinary good-four coloring; each color class has no nonzero-step cyclic three-progression.
+\end{theorem}
+\begin{proof}
+Read digits from least significant to most. For a nonzero step $d$ modulo $Q$, let $i$ be the first nonzero digit of $d$, and $P=\prod_{j<i}q_j$. The lower digits of all four vertices agree, and in digit $i$ the progression is modulo $q_i$ with step $d/P\bmod q_i$. If this is not $q_i/2$, weak cyclic validity already gives three product colors.
+
+Otherwise write $d/P=q_i l+q_i/2$ as an ordinary integer representative and the start quotient as $a+q_i b$ modulo the next two digits, $0\le a<q_i$. At digit $i$ the two pairs of vertices $(0,2),(1,3)$ are antipodal and have different labels from one another. If a next digit exists, its four values modulo $q_{i+1}$ are
+\[
+ b,\quad b+l+e,\quad b+2l+1,\quad b+3l+1+e,
+ \qquad e=\lfloor(a+q_i/2)/q_i\rfloor\in\{0,1\}.
+\]
+By (C) for $c_{i+1}$, at least one same-low-label pair splits at the next digit. Thus there are at least three product labels. All computations are unaffected by later digit carries. If no next digit exists, the step is exactly $Q/2$ modulo $Q$, the single weak exception. For this step the top digit shifts by its antipode, proving antipodal separation of the product.
+
+For the product's own (C), reduce the pair-start equations modulo the first, even radix $q_0$. Its digit map satisfies (C) with $b,l$ reduced modulo $q_0$. If both product pairs were equal, both first-digit pairs would be equal, a contradiction. This argument applies to mixed radices without identical maps. All label tuples are attained because all digit tuples occur.
+
+A proper ordinary four-AP in representatives $0,\ldots,Q-1$ has positive step with $3d\le Q-1$, so cannot be the exceptional $Q/2$. For any nonzero cyclic step $d\ne Q/2$, a monochromatic triple could be extended by a fourth cyclic term to at most two colors, impossible by weak validity. For $d=Q/2$, antipodal separation excludes a monochromatic repeated triple directly. Thus the modular three-AP statement includes repeated endpoints; no odd-modulus assumption is hidden.
+\end{proof}
+\begin{theorem}[Exact two-layer seam test]
+Suppose $c$ is weak cyclic and separates antipodes on even $q$. The two-digit product $c\otimes c$ is weak cyclic at modulus $q^2$ if and only if (C) holds for $c$.
+\end{theorem}
+\begin{proof}
+Sufficiency is the preceding digit argument (only the next-digit use of (C) is needed). If (C) fails at $b,l,e$, take $a=e q/2$ and cyclic step $d=q l+q/2$ with $0\le l<q$, start $a+q b$. This step is neither zero nor $q^2/2$ modulo $q^2$, since its least digit is nonzero. The low digit alternates between antipodes. The two high-digit pairs are equal by failure of (C) at precisely the next-digit values displayed above. The product has exactly two colors; this contradicts weak cyclic validity. In general the two-layer seam necessity is imposed on the upper block map, not on an arbitrary coupled non-product labeling.
+\end{proof}
+\section{Exact finite maps and a parity-only barrier}
+For $q=2p$ with $p$ odd, a parity-refining map (every color lies in a single parity class) that is weak cyclic must restrict to cyclic good-four maps on both parity classes, identified with $\mathbb Z/p$ via $a+2j$. Any nonzero even step descends to a nonzero step modulo $p$ and is not the order-two exception. Therefore its palette has size at least twice the minimum cyclic palette at $p$. Conversely two disjoint copies of any such cyclic map, attached to parity, give admissibility: even steps are separated as required by the cyclic map; odd steps other than $p$ have nonzero projection modulo $p$, antipodal step $p$ changes parity, and in (C) both paired steps are odd and hence both split. This exact barrier concerns the parity-refining architecture, not arbitrary maps.
+
+At $q=10$, $p=5$, a cyclic map at $p$ needs at least four colors: every four-element subset of the five vertices occurs as four consecutive cyclic terms. With at most three colors, one can choose four vertices using at most two colors (the two largest classes have combined size at least four). Four colors, with only one class of size two, suffice. Thus parity refinement needs eight colors at $q=10$.
+
+The admissible six-color map
+\[
+ (0,1,2,3,4,2,4,0,5,3)
+\]
+is strictly better within this block interface and shares colors across parity classes. Complete canonical-partition enumeration using the three direct conditions proves no map of this interface with at most five colors at $q=10$ and finds 45 canonical six-color solutions. It also certifies minima 4,6,6 at radices 4,6,8. The enumeration is not used for larger radices, nor is it an ordinary $h(10)$ lower bound. The supplied positive maps at all even $q=4,6,\ldots,32$ pass every local condition. In particular the radix 32 map with nine colors has the concrete vector
+\[
+\begin{split}
+ &(0,1,2,0,3,4,3,5,6,7,2,7,3,4,6,5,\\
+ &\hspace{2em}8,5,6,8,7,2,7,1,2,0,4,3,8,1,4,8).
+\end{split}
+\]
+These are finite constructions, not global records. The finite search's unsuccessful or exhausted-budget cases do not supply any unsupported optimality assertion.
+\section{Actual all-scale interpretation and source countercontrols}
+Repeat an admissible $q$-block with $K$ colors to obtain $h(q^D)\le K^D$. For arbitrary $N$ choose least $D\ge0$ with $q^D\ge N$, then restrict to $[N]$. Writing $\theta=\log_q K$, for $N>1$ one has $q^D<qN$ and hence $h(N)\le K N^\theta$; the $N=1$ case is immediate. The same construction partitions into ordinary three-AP-free classes, giving $r_3(N)\ge N/(K N^\theta)$. For even radix 32 with nine colors, $\theta=\log_2(9)/5$ (about $0.634$). This fixed-power bound is much weaker than the existing own quarter-plus result and the registered subpower bound; it is not an improved global $h$ or $4c$ estimate.
+
+The exact source comparison is repository \texttt{0thernes/erdos-160-}\allowbreak\texttt{three-color-4ap}, commit \texttt{6b70ad89e5480a64aa6af}\allowbreak\texttt{98b510b8032fc0419d8}. The finite ordinary maps $h(16641)\le138$ and $h(66049)\le258$ are pinned to the final integer witness data, not cyclic data. Their actual cyclic wrap countercontrols, using zero-based vertex indices, are:
+\[
+\begin{array}{c|c|c}
+N&\text{cyclic vertices}&\text{labels}\\\hline
+16641&(16637,16640,2,5)&(5,5,2,5)\\
+66049&(66000,66044,39,83)&(30,3,3,3)
+\end{array}
+\]
+These four vertices are distinct in each case. The source labels were checked directly from pinned Git objects, with exact hashes in the companion receipt. Therefore those precise ordinary maps cannot be directly substituted as cyclic blocks (whether odd or even architecture); ordinary finite correctness survives unchanged.
+
+The published own quarter-plus-power theorem gives eventually $h(N)\le N^{1/4+1/j}$ for each positive integer $j$ (source commit below). The registered Danil Pokulevskii bound PALOMAR-2026-12-18-000083-v1 improves this asymptotically to $\exp(O((\log N)^{3/4}(\log\log N)^{1/4}))$, as documented in the source-pinned repository.
+
+The own power theorem source commit is \texttt{c9108b495baa4848452c7e}\allowbreak\texttt{10135c2bf1ce915886}. The exact source bridge $r_3(N)\ge N/(2h(N))$ would imply Tao 4c coefficient zero from a true all-$N$ $\log h(N)=o(\sqrt{\log N})$ estimate. Our product route also has no factor two because each cyclic class is already three-AP-free. However a fixed radix/palette gives log loss proportional to $\log N$, not sub-root-log. A growing family of admissible maps with the required sub-root-log palette and sufficiently dense logarithmic scales would be needed; this is open, not provided by the finite witnesses.
+\section{Verification scope}
+The theorem is analytical and the finite tables are checked with independent direct conditions, physical two-digit carry computation, complete small local-interface partition enumeration through radix ten, actual selected mixed-product cyclic AP scans and higher-depth sampled controls. The source-countercontrol script reads only pinned public Git witness bytes. The full quantified product theorem does not rely on SAT or finite testing. No fresh Lean, source priority or arbitrary-map impossibility is claimed.
+\end{document}

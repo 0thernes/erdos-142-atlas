@@ -1,0 +1,80 @@
+{
+  "actual_source_review": {
+    "final_manifest_members": 142,
+    "final_modules": 34,
+    "final_named_reports": 487,
+    "final_axiom_free": 328,
+    "final_standard_propext_quot": 159,
+    "pilot_named_reports": 40,
+    "overlap_pilot_named_reports": 34,
+    "actual_source_addresses": 8817,
+    "ordinary_addresses": 8816,
+    "ordinary_endpoint_nodes": 8850,
+    "plateau_addresses": 1,
+    "source_dispatch_chunks": 149,
+    "previous_actual_address_overlap": 548,
+    "new_actual_address_coverage": 8269,
+    "prior_pure_smoke_only": 10,
+    "prior_true64_pilot": 64,
+    "min_physical_kib": 13000700,
+    "min_virtual_kib": 13583088,
+    "stale_summary_draft_label": true,
+    "scope": "Read-only exact hashes, definitions, receipt and data coverage; no new Lean, no whole source arithmetic route or hPre/hMark."
+  },
+  "routing_review": {
+    "status": "PASS",
+    "manifest_members": [
+      549,
+      7,
+      142,
+      120
+    ],
+    "local_receipts": 135,
+    "unique_reports": 1282,
+    "total_reports": 1320,
+    "axiom_free": 301,
+    "arithmetic_shard_receipts": 38,
+    "arithmetic_report_count": 301,
+    "shards": 301,
+    "line_routes": 18652,
+    "arithmetic_rows": 71430,
+    "endpoint_route_checks": 142860,
+    "matched_data_modules": 23,
+    "actual_tables": 149,
+    "actual_addresses": 8817,
+    "duplicate_namespace_bodies": 38,
+    "normalized_new_modules": 4,
+    "custom_dag_modules": 283,
+    "custom_dag_edges": 577,
+    "external_import_roots": [
+      "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.MeasureTheory.Integral.Bochner.Set",
+      "Mathlib.MeasureTheory.Integral.IntegrableOn",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Tactic",
+      "Std"
+    ],
+    "missing_existing_oleans": [],
+    "scope": "Source and receipt audit only. Unified imports not compiled, no fresh recursive Lean replay nor actual CrossOK theorem yet."
+  },
+  "actual_cross_review": {
+    "status": "PASS",
+    "new_module_receipts": 4,
+    "new_named_reports": 5,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_physical_kib": 17685496,
+    "min_virtual_kib": 15271232,
+    "unchanged_prior_route_replay": "PASS",
+    "shards": 301,
+    "unique_actual_address_pair_j_keys": 71430,
+    "independent_integer_cross_checks": 71430,
+    "positive_widths": 142860,
+    "source_equality": "universal rfl actual getter to lite, then literal membership theorem; no added source premise",
+    "scope": "Local named actual CrossOK receipts, not fresh Lean replay, no old-key or continuous integration/closure/global coefficient"
+  },
+  "scope": "Historical local Lean and independent source/receipt/arithmetic reviews; counts overlap and are not summed."
+}

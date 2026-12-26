@@ -1,0 +1,8 @@
+{
+  "tex_sha256": "38523f420839020eddf407486df51f6de535c267fd2ff21bcf250aa64ba97e82",
+  "pdf_sha256": "909154ee869ea3f9a2036e0b42445186f5a73c444bb587f7e486f5f0e547aad3",
+  "pages": 4,
+  "compile": "cached Tectonic; no TeX warning except host Fontconfig notice",
+  "visual_review": "all four pages inspected",
+  "scope": "Own scholarly explanation and generic theorem proofs; source receipt, no new Lean"
+}

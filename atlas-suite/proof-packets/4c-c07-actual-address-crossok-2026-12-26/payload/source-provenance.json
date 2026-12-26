@@ -1,0 +1,164 @@
+{
+  "private_manifests_reverified": [
+    {
+      "role": "address-pilot",
+      "manifest_sha256": "c1e75052391d65f45fc2d1f15b2bc70349362d7cf12dbb18e5cf29cc7aea1aa6",
+      "verified_members": 120
+    },
+    {
+      "role": "actual-source-primary",
+      "manifest_sha256": "c2ce3854b5b98b2b3d94d89e79913a06e01db94bec74afdb1854f185de3df6ad",
+      "verified_members": 142
+    },
+    {
+      "role": "actual-source-review",
+      "manifest_sha256": "532251947b908cf79e2dd24a06115028ad763e535bd0ba127c28f793b0e63ca4",
+      "verified_members": 3
+    },
+    {
+      "role": "routing-primary",
+      "manifest_sha256": "6a6e8861e940786632fca14b75db3c1b612bac41a4e54390b3b423166e6d1caf",
+      "verified_members": 549
+    },
+    {
+      "role": "unified-draft",
+      "manifest_sha256": "af4d210cd67b28b180e158d1d6b74f8f6d86be6733e6e98c64da5f5b106dfdc0",
+      "verified_members": 7
+    },
+    {
+      "role": "routing-review",
+      "manifest_sha256": "e27f59e546939f17a8026be11518d0c0cc4846c2ed10933cce6242073f64de97",
+      "verified_members": 3
+    },
+    {
+      "role": "actual-cross-primary",
+      "manifest_sha256": "936523133bc6a428572b2bb5812b92b59dc5629d7f21a3024a56308feca5ac9f",
+      "verified_members": 20
+    },
+    {
+      "role": "actual-cross-review",
+      "manifest_sha256": "42eb1f65593963e73ff0f8c3fb4a9d7a382860c05f7e8cdf16bd1afa3b21ea7b",
+      "verified_members": 3
+    }
+  ],
+  "actual_source_concluding_module_receipts": [
+    {
+      "module": "C07HighActualRawLiteEquality",
+      "source": "eb1e3b6a561fa44f529d76717f170db105a4b3523b38dac7966ca4344be89acd",
+      "log": "5278f8e369144e2733364f0fdf69eeb9edfa8f4088b77fa25cef46c8d2b400ee",
+      "olean": "3223c078a1fe118b3e07032dd8b8993eaf7f907ce1dc440cedf6609008f8c38e",
+      "axioms": {
+        "C07HighActualRawLiteEquality.sourceRaw_eq_lite": []
+      }
+    },
+    {
+      "module": "C07HighRawLiteBoundAggregate",
+      "source": "b89f5cb70686a421e141ebe95e203cf5a4afe2bcc64800fc12d6233dd212804c",
+      "log": "af86aadddb8a1fc9fa061524f953de378ce55833e8a0e84278d96d6bee73f68e",
+      "olean": "f5fdfe3597a63c8607a4879f9c7467bf0c2668ab112bd3943b8366f9a00aa230",
+      "axioms": {
+        "C07HighRawLiteBoundAggregate.bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "C07HighActualRawBoundAggregate",
+      "source": "4a10b0e4a9e67e5bf67a450d3401ff632713efa85fb49726cf46650f5dc13993",
+      "log": "b60d51b3454561a4606b97c4f0981862d2296305eeeb624e330869e3a0f25bf1",
+      "olean": "29cad52e1ebdda502da352baf7e538a80320d055b7fc14dfcd776c6ea23a6908",
+      "axioms": {
+        "C07HighActualRawBoundAggregate.bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "actual_cross_concluding_module_receipts": [
+    {
+      "module": "C07HighActualEndpointJoinUnified",
+      "source": "2f28f14255bf88a500cc4f736d19f9968ecc6d98e2542000d8276c1da2008db5",
+      "log": "e5d2b8b23074d0f08c8c5f783913bd87eba3d9312182d52fcd925372a8593473",
+      "olean": "3dcabadd51e001afbe8d9542662c28564d907bea76b3ee1cc4c05fb1ab41b28f",
+      "axioms": {
+        "C07HighActualEndpointJoinUnified.actual_cross": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "C07HighRawLiteEndpointJoinUnified",
+      "source": "f3aac7ba76caa1f4a0b980428bd91214325e11f37e49ddb3fe6ca6d68ea3fb67",
+      "log": "cfdc3f138f18fd78eb9bd70c406f3a83d7e9ded2ff5862c0c519674443c29785",
+      "olean": "f684c5ac3a09f3d5afb7b13f8314f8b67a03292d503419fe765074354cac525d",
+      "axioms": {
+        "C07HighRawLiteEndpointJoinUnified.lite_cross": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "C07HighSourceJoinAggregateUnified",
+      "source": "ee8321bfd253647b84b0f9308a97c1d7f48d8fabe6f3a07d9b1da1bfc3519738",
+      "log": "e053a2205f44bedab9f3a30230932e90f241ad84c0bd7bfa0ff6194aa825659b",
+      "olean": "e337e76995fcaa28fe6e4f66d2bd1361883858924a14183cba3145ade92d9132",
+      "axioms": {
+        "C07HighSourceJoinAggregateUnified.bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "C07PackedArithmeticAggregateUnified",
+      "source": "aa4b2b9819b310710028bddd682b42f40f09468410026a7c1f16a4e6154b40b3",
+      "log": "d864643e6cdb31e1df291a287f8a2bc33fccf4163aa11fc5fc4daf7ae3e9343b",
+      "olean": "8792f4241e70edb800888ef6ce7297790db03bc6df2e46d849f996d6418e3299",
+      "axioms": {
+        "C07PackedArithmeticAggregateUnified.all_checked": [
+          "propext",
+          "Quot.sound"
+        ],
+        "C07PackedArithmeticAggregateUnified.sound": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "actual_cross_prior_draft_normalization": [
+    {
+      "original_module": "C07PackedArithmeticAggregateDraft",
+      "original_sha256": "5ad2ec2cce73810bdcc3be54ca2ab14d3d539f2bd1d608cca72e6ec9b48c5526",
+      "unified_module": "C07PackedArithmeticAggregateUnified",
+      "unified_sha256": "aa4b2b9819b310710028bddd682b42f40f09468410026a7c1f16a4e6154b40b3",
+      "normalized_exact": true
+    },
+    {
+      "original_module": "C07HighSourceJoinAggregateDraft",
+      "original_sha256": "f0936f31352dc4db6537a249b62573f511f8201dc1f0db10ed1c6c286394fdb7",
+      "unified_module": "C07HighSourceJoinAggregateUnified",
+      "unified_sha256": "ee8321bfd253647b84b0f9308a97c1d7f48d8fabe6f3a07d9b1da1bfc3519738",
+      "normalized_exact": true
+    },
+    {
+      "original_module": "C07HighRawLiteEndpointJoinDraft",
+      "original_sha256": "8800ae4c3b36fd4d94a23bedb4478d79475f52bc02b87ec4489d59bea0d3a961",
+      "unified_module": "C07HighRawLiteEndpointJoinUnified",
+      "unified_sha256": "f3aac7ba76caa1f4a0b980428bd91214325e11f37e49ddb3fe6ca6d68ea3fb67",
+      "normalized_exact": true
+    },
+    {
+      "original_module": "C07HighActualEndpointJoinLiteDraft",
+      "original_sha256": "f0943976a10a4215d06d8146243b63a187efef6ea8a30bfd89aa04207ece7859",
+      "unified_module": "C07HighActualEndpointJoinUnified",
+      "unified_sha256": "2f28f14255bf88a500cc4f736d19f9968ecc6d98e2542000d8276c1da2008db5",
+      "normalized_exact": true
+    }
+  ],
+  "scope": "Private exact source/log/object digests as provenance only. No raw tables, source arrays, protected Lean source, compiled objects, or local paths. No fresh recursive replay."
+}

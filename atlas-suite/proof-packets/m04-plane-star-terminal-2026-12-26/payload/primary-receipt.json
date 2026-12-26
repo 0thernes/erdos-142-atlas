@@ -1,0 +1,114 @@
+{
+  "exact22_manifest_sha256": "7f764510e3215e3d7ef78d16c789d5f899fad98c2e1e04f97063d694c88926b9",
+  "affine_lines": 56,
+  "five_AP_sets": 1176,
+  "line_intersections": 1372,
+  "upper_profiles": [
+    [
+      0,
+      1,
+      5,
+      1
+    ],
+    [
+      0,
+      5,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
+      3,
+      0
+    ],
+    [
+      2,
+      1,
+      4,
+      0
+    ]
+  ],
+  "epsilon": "1/16807",
+  "line_margin": "1360573/617694000",
+  "line_normalized_proper_lower": "3810964973/5190791529000",
+  "plane_margin": "531287693/247180549000",
+  "pivot_matrix_ranks": [
+    [
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      1,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      1,
+      3
+    ],
+    [
+      1,
+      2,
+      2,
+      5
+    ],
+    [
+      1,
+      2,
+      3,
+      7
+    ],
+    [
+      2,
+      1,
+      1,
+      3
+    ],
+    [
+      2,
+      1,
+      2,
+      6
+    ],
+    [
+      2,
+      1,
+      3,
+      10
+    ],
+    [
+      2,
+      2,
+      1,
+      5
+    ],
+    [
+      2,
+      2,
+      2,
+      11
+    ],
+    [
+      2,
+      2,
+      3,
+      19
+    ]
+  ],
+  "F7_3_lines": 2793,
+  "F7_3_planes": 399,
+  "incidence_controls": 8,
+  "scope": "Analytic t-plane star and terminal existence; controls not high-rank experiments or global density bound."
+}

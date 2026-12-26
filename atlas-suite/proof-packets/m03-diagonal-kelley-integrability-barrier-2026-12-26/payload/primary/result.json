@@ -1,0 +1,66 @@
+{
+  "dimension_budget_controls": 54,
+  "dimension_examples": [
+    {
+      "beta": "1/5",
+      "zeta": "1/4",
+      "r": 0,
+      "R": 1,
+      "n": 14
+    },
+    {
+      "beta": "1/5",
+      "zeta": "1/4",
+      "r": 0,
+      "R": 4,
+      "n": 16
+    },
+    {
+      "beta": "1/5",
+      "zeta": "1/4",
+      "r": 0,
+      "R": 8,
+      "n": 30
+    },
+    {
+      "beta": "1/5",
+      "zeta": "1/4",
+      "r": 2,
+      "R": 1,
+      "n": 37
+    },
+    {
+      "beta": "1/125",
+      "zeta": "1/10",
+      "r": 2,
+      "R": 8,
+      "n": 55
+    },
+    {
+      "beta": "1/125",
+      "zeta": "1/10",
+      "r": 5,
+      "R": 1,
+      "n": 81
+    },
+    {
+      "beta": "1/125",
+      "zeta": "1/10",
+      "r": 5,
+      "R": 4,
+      "n": 81
+    },
+    {
+      "beta": "1/125",
+      "zeta": "1/10",
+      "r": 5,
+      "R": 8,
+      "n": 81
+    }
+  ],
+  "independent_line_pair_controls": 6000,
+  "line_change_autocorrelation_controls": 9000,
+  "direction_family_bounded_difference_controls": 12,
+  "actual_pair_fiber_identity_controls": 30,
+  "scope": "synthetic pair families, not actual 4AP-free sets; no M03 global claim"
+}

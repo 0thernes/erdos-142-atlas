@@ -1,0 +1,52 @@
+[
+  {
+    "path": "research/vertex-split-evacuation/primary/final-138.txt",
+    "commit": "6b70ad89e5480a64aa6af98b510b8032fc0419d8",
+    "git_blob": "7f4c8ec7e6fda180aaddde89a07639a1743147e7",
+    "sha256": "22e6bc76ec7f2145fc5921e9d17f946822f6e8c510540909cab152f6406bd1b4",
+    "q": 16641,
+    "k": 138,
+    "bad_wrapped_AP": {
+      "a": 16637,
+      "d": 3,
+      "vertices": [
+        16637,
+        16640,
+        2,
+        5
+      ],
+      "labels": [
+        5,
+        5,
+        2,
+        5
+      ]
+    },
+    "checked_before_witness": 15
+  },
+  {
+    "path": "research/vertex-split-evacuation/primary/final-258.txt",
+    "commit": "6b70ad89e5480a64aa6af98b510b8032fc0419d8",
+    "git_blob": "f50b0c076fda77841a5e090ac8b40fe4e0cb8552",
+    "sha256": "07b8b186ef34aa39a23dafb2ac5828b59ed9aff015cb0ee5c32c3414f461d120",
+    "q": 66049,
+    "k": 258,
+    "bad_wrapped_AP": {
+      "a": 66000,
+      "d": 44,
+      "vertices": [
+        66000,
+        66044,
+        39,
+        83
+      ],
+      "labels": [
+        30,
+        3,
+        3,
+        3
+      ]
+    },
+    "checked_before_witness": 2922
+  }
+]

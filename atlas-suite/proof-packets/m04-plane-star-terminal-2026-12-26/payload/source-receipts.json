@@ -1,0 +1,34 @@
+{
+  "primary_manifest": "b1fb77a4caa91ba85c948e13cdba3b1c7ee022477b000552a6ac7f1d959fd454",
+  "independent_manifest": "17635dc9e637494cccc87cd7b59165b56a615959201ea215d9942b9b738976ef",
+  "source_commit": "99939f8194ca3b39851c5cbd8f005d13a80422be",
+  "source_claim_blob_sha256": "23272fa765f65b7ed7da1fef4224704746bec47aa7482e9c079c0ac3d025389d",
+  "source_scope": "exact own paper PDF and LF TeX; private replay traversal replaced by historically authenticated receipt pins; all arithmetic preserved",
+  "original_sha256": {
+    "Dot-M04-PlaneStarTerminal-2026-12-26": {
+      "paper.pdf": "25104e6bf92be7e43b9e1da6445a54ae62bc83570984fa6ae94aa8ee43dd3079",
+      "paper.tex": "3df1e463a5ee0d506a472f5e9b41757f217aef3c61f0d85aeaac72092773dc47",
+      "README.md": "d25338f9484fc1216c65645e4d7a1c4e1f4df7e9a4b098a71f0555959c50afc6",
+      "replay.json": "1db074e6c8bd87ac45219bcfe6d40beabb0e4f7ab07706d8b7fff7718cb0f1bd",
+      "SHA256SUMS": "b1fb77a4caa91ba85c948e13cdba3b1c7ee022477b000552a6ac7f1d959fd454",
+      "verify.py": "e23366ab8ca0342ebf2bcf1277e295de564616a85b696a1063843e6e5afa9887"
+    },
+    "Dot-M04-PlaneStarTerminal-IndependentReview-2026-12-26": {
+      "README.md": "497ebd726cf9ae4396aef54c9172814f81294d62d6a4d5215af946d6962f478c",
+      "result.json": "ea4900c10bcd593a2bb5526146b72368c88cffd750551f651074f22a5373d422",
+      "SHA256SUMS": "17635dc9e637494cccc87cd7b59165b56a615959201ea215d9942b9b738976ef",
+      "verify.py": "400574a64922fe408778a6eda8f99227e642ce7b4675af73c99cb7cc886c22a2"
+    }
+  },
+  "public_sha256": {
+    "independent-receipt.json": "cad34be689432b618787dd2b1a85f1c76ada984ac3b17cb37616cba30f768361",
+    "INDEPENDENT-REVIEW.md": "988890d8b1fbcb1cb34e600a534090844b2b146417e27c49702251d8713e0a5c",
+    "paper.pdf": "25104e6bf92be7e43b9e1da6445a54ae62bc83570984fa6ae94aa8ee43dd3079",
+    "paper.tex": "c4b5a230edd6d31a035f9596cc762cf82ef310b174718f7fe398b038b45c2fa2",
+    "primary-controls.py": "9d783bba40dfb1c359b314552770b1f43b386834cb0e335a1ee264e1e027cc5a",
+    "primary-receipt.json": "57ecd8dedc93372225a156c62a1312047a938482a75bc038681c2e5c29dabf86",
+    "README.md": "c7b19e2bb0b8c1c0dab60ef8d79accb818b59c80e40cae0f534e39a1d7e6967a",
+    "review-controls.py": "f5060431c17e58875301f5d5bfb37728a3f3d43fdfbdd678b0a47f06faceecec",
+    "verify.py": "212e6b32f9a2fbc78f031622d73c5bd01aae38c330a1545dab03ca1b6d67694c"
+  }
+}

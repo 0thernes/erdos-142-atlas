@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "synthetic_controls": {
+    "source_line_routes": 1200,
+    "integer_inequalities": 8000,
+    "rational_equivalences": 8000,
+    "tight_budget_controls": 8000,
+    "transported_rows": 8000,
+    "negative_route_controls": 1200,
+    "width_negative_control": 1
+  },
+  "aggregate_counts": "Verified arithmetic identities and five exact final named report fingerprints; actual proof replay is historical only"
+}

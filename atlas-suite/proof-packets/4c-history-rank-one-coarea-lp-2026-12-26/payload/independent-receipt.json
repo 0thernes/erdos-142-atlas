@@ -1,0 +1,9 @@
+{
+  "exact_source_members": 12,
+  "alternative_dual_depths": 180,
+  "lower_controls": 116,
+  "actual_grid_fiber_point_checks": 1023,
+  "coarea_controls": 5,
+  "original_replay": "PASS",
+  "scope": "restricted rank-one history-recursive architecture; no global coefficient or physical relaxation attainment"
+}
