@@ -837,6 +837,8 @@ atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/Carr
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean	-	-	no	4	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean	-	-	no	10	0	0	no	no
 atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/growing-period/GrowingPeriod.lean	-	-	no	17	0	0	no	no
+atlas-suite/proof-packets/4c-quarter-statewidth-dyadic-singular-2026-12-26/dyadic-singular/DyadicAlias.lean	-	-	no	4	0	0	no	no
+atlas-suite/proof-packets/4c-quarter-statewidth-dyadic-singular-2026-12-26/quarter-statewidth/BlockArithmetic.lean	-	-	no	4	0	0	no	no
 atlas-suite/proof-packets/4c-scattered-norm-largest-bin-2026-12-25/Dot-4c-Scattered-Norm-Largest-Bin-2026-12-25/ScatteredNormLargestBin.lean	-	-	no	7	0	0	no	no
 atlas-suite/proof-packets/4c-selected-bin-refined-full-rows-2026-12-25/Dot-4c-Selected-Norm-Bin-2026-12-25/SelectedNormBin.lean	-	-	yes	4	0	0	no	no
 atlas-suite/proof-packets/4c-selective-rank-m04-exact22-2026-12-25/Dot-M04-F7-Exact22-2026-12-25/F7Exact22.lean	-	-	no	5	0	0	no	no
