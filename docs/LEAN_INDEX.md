@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1527 |
+| `.lean` files indexed | 1531 |
 | Lake projects | 43 |
-| Files in no Lake project | 727 |
-| `theorem` + `lemma` declarations | 25183 |
+| Files in no Lake project | 731 |
+| `theorem` + `lemma` declarations | 25208 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 213 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 727 | 9138 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 731 | 9163 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1085,6 +1085,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/affine_ceiling/Shape.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/affine_ceiling/Suffix.lean` | _(none)_ | _(none)_ | 1 | 0 | yes | not in any Lake project |
 | `lab/affine_ceiling/Tight.lean` | _(none)_ | _(none)_ | 18 | 0 | yes | not in any Lake project |
+| `lab/ag3q_barrier/Barrier.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
+| `lab/ag3q_barrier/NoCertificate734.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `lab/ag3q_barrier/NoParity734.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/ag3q_barrier/VerifyBarrier.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/Affine3DGeom.lean` | _(none)_ | _(none)_ | 46 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/AsymptoticBound.lean` | _(none)_ | _(none)_ | 24 | 0 | no | not in any Lake project |
 | `lab/ag3q_farkas_records/FiniteFieldBridge.lean` | _(none)_ | _(none)_ | 110 | 0 | no | not in any Lake project |
@@ -1770,7 +1774,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-727 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+731 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
@@ -1925,6 +1929,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/affine_ceiling/Shape.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/affine_ceiling/Suffix.lean` | 1 | 0 | yes | _not referenced by a CI driver_ |
 | `lab/affine_ceiling/Tight.lean` | 18 | 0 | yes | _not referenced by a CI driver_ |
+| `lab/ag3q_barrier/Barrier.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_barrier/NoCertificate734.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_barrier/NoParity734.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/ag3q_barrier/VerifyBarrier.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/Affine3DGeom.lean` | 46 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/AsymptoticBound.lean` | 24 | 0 | no | _not referenced by a CI driver_ |
 | `lab/ag3q_farkas_records/FiniteFieldBridge.lean` | 110 | 0 | no | _not referenced by a CI driver_ |
@@ -2515,6 +2523,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1527 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1531 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

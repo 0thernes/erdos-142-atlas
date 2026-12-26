@@ -950,6 +950,10 @@ lab/affine_ceiling/Setup.lean	-	-	no	0	0	0	no	no
 lab/affine_ceiling/Shape.lean	-	-	no	4	0	0	no	no
 lab/affine_ceiling/Suffix.lean	-	-	yes	1	0	0	no	no
 lab/affine_ceiling/Tight.lean	-	-	yes	18	0	0	no	no
+lab/ag3q_barrier/Barrier.lean	-	-	no	14	0	0	no	no
+lab/ag3q_barrier/NoCertificate734.lean	-	-	no	5	0	0	no	no
+lab/ag3q_barrier/NoParity734.lean	-	-	no	6	0	0	no	no
+lab/ag3q_barrier/VerifyBarrier.lean	-	-	no	0	0	0	no	no
 lab/ag3q_farkas_records/Affine3DGeom.lean	-	-	no	46	0	0	no	no
 lab/ag3q_farkas_records/AsymptoticBound.lean	-	-	no	24	0	0	no	no
 lab/ag3q_farkas_records/FiniteFieldBridge.lean	-	-	no	110	0	0	no	no

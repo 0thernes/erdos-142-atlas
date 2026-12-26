@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Prove that the dynamic-programming, residue-envelope and parity-affine checkers cannot exclude blocker size 734 at order 19. The [witness and replay](lab/ag3q_barrier/README.md) include the full rational data, a paper, 15 Lean axiom reports and nine negative controls. The upper bound remains 6,125.
+
 ## 0.28.0 · 26 December 2026
 
 - [Line-free sets](lab/ag3q_farkas_records/README.md) now has a Lean proof of the order-19 upper bound 6125, including a concrete field instance. The previous 6126 theorem remains available. The proof compresses the partition check into 20 residue tables. A separate program evaluates the original dynamic programs.

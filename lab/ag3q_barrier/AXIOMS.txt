@@ -1,0 +1,15 @@
+'AG3Q.Barrier.extract' depends on axioms: [propext, Quot.sound]
+'AG3Q.Barrier.cover_sum' depends on axioms: [propext, Quot.sound]
+'AG3Q.Barrier.linear_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.end_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.witness' does not depend on any axioms
+'AG3Q.Barrier.support_facts' does not depend on any axioms
+'AG3Q.Barrier.no_integral_full_count' depends on axioms: [propext, Quot.sound]
+'AG3Q.Barrier.no_dp_certificate_734' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.no_residue_certificate_734' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.pa_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.pa_coeff' depends on axioms: [propext, Quot.sound]
+'AG3Q.Barrier.pa_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.pa_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AG3Q.Barrier.no_pa_certificate_734' depends on axioms: [propext, Classical.choice, Quot.sound]

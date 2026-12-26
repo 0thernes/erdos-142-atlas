@@ -1,0 +1,357 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A certificate barrier at 734 points in AG(3,19)},
+ pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\ff}[1]{#1(#1-1)}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\title[A certificate barrier at 734 points]{A certificate barrier at 734 points\\ in $\AG(3,19)$}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\date{26 December 2026}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Unrefereed research note. AI assisted the search, formalization and writing.}
+\subjclass[2020]{Primary 51E21, 05B25. Secondary 90C05, 68V20}
+\keywords{Affine blocking set, line-free set, linear programming, formal verification}
+\begin{document}
+\begin{abstract}
+Can the same certificate that excludes a 733-point affine blocking set
+exclude 734 points? We give an exact negative answer for the specified
+dynamic-programming, residue-envelope and parity-affine checkers. A
+rational combination of 12 parallel-class patterns and 51 pencil patterns
+satisfies their moment and parity constraints. The resulting contradiction
+applies to every choice of certificate coefficients. We give the complete
+integer witness and a Lean~4 proof. The geometric feasibility of 734
+points remains undecided by this argument.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A line-free set contains no complete affine line. Its complement meets
+every line and is called a blocking set. For context on finite-field
+line-free sets see Elsholtz et al.~\cite{linefree}. At order 19 the
+upper bound in~\cite{base} is $19^3-734=6125$. That proof first excludes
+a blocker of size 733. Any smaller blocker could be enlarged to that size.
+An analogous exclusion at 734 would improve the bound to 6124.
+
+\begin{theorem}\label{thm:main}
+For $q=19$ and $b=734$, each of the functions
+\texttt{checkDPCert}, \texttt{Residue.check} and \texttt{checkPACert}
+in~\cite{base} returns false on every input with those parameters.
+\end{theorem}
+
+The theorem concerns the expressive power of three specified tests.
+The witness assigns fractional multiplicities to patterns. In particular,
+it gives no example attaining 6125 and has no direct implication for the
+asymptotic integer problem of Erd\H{o}s.
+
+\section{Preliminaries}
+Put $b=734$, $Q=19^2+19+1=381$ and $s=37+x$.
+A blocker cuts each plane in a planar blocking set of size at least
+$2\cdot19-1=37$ by~\cite{planar}. In a parallel class the 19 plane sizes
+sum to $b$, so that $0\le x\le31$. A pencil through a line containing
+$i$ blocker points has 20 planes. Each point off the line occurs once and
+each point on it occurs 20 times. Hence the plane sizes sum to $b+19i$.
+
+A \emph{pattern} is a group $i$ and a multiset of excesses $x$ in
+$\{0,\ldots,31\}$. Group zero denotes a class with 19 entries summing to 31.
+Group $1\le i\le19$ denotes a pencil with 20 entries summing to $19i-6$.
+We impose no compatibility between different patterns at this stage.
+\newpage
+\section{The inequalities forced by acceptance}
+Write $(u)_2=u(u-1)$ and use brackets for indicators. Define
+\[
+\begin{aligned}
+ r_s&=\begin{cases}s & s\text{ even},\\361-s & s\text{ odd},\end{cases}
+& w_{si}&=[i\text{ even}]
+ \begin{cases}i & s\text{ even},\\19-i & s\text{ odd},\end{cases}\\
+ P_s&=(380,20s,(s)_2,20,r_s),
+& L_{si}&=(1,i,(i)_2,[i\equiv s\bmod 2],w_{si}).
+\end{aligned}
+\]
+The first three entries count lines, incidences and ordered pairs within
+a plane. The final two implement the parity constraints used in the
+checkers. Let $Y_s\in\R^5$ have its last two coordinates nonnegative.
+For global coefficients $G=(\ell,g,h_0,h_1,h_2)$ put
+\[
+ H_i=h_0+ih_1+(i)_2h_2,\qquad
+ R=(Q,20(b)_2,361Q,bQ,(b)_2).
+\]
+For a class $C$ or pencil $T$ the sums below run over its plane sizes
+with multiplicities. Define
+\begin{align}
+ A(C)&=\ell+\sum_{s\in C}\bigl(g(s)_2+Y_s\cdot P_s\bigr),\label{eq:c}\\
+ A(T)&=H_i-\sum_{s\in T}Y_s\cdot L_{si}.\label{eq:t}
+\end{align}
+\begin{lemma}\label{lem:accept}
+Acceptance by any of the three checkers gives coefficients as above
+such that $G\cdot R<0$ and every legal pattern has $A\ge0$.
+\end{lemma}
+\begin{proof}
+For the dynamic program let $\mu_x,\nu_{ix}$ denote its two families of
+weights. The inner rows of the checker impose
+\[
+ -\mu_x\le g(s)_2+Y_s\cdot P_s,\qquad Y_s\cdot L_{si}\le\nu_{ix}.
+\]
+The second comparison is required only when $s+19\cdot37\le b+19i$,
+which follows from the pencil sum. The class and pencil tests give
+$\sum_C\mu_x\le\ell$ and $\sum_T\nu_{ix}\le H_i$. Indeed each displayed
+pattern itself reaches the designated dynamic-programming cell, whose
+minimum on the negated weights is at most the negative of the displayed
+sum. Thus the unreachable-cell branch cannot omit such a pattern.
+Adding the comparisons gives \eqref{eq:c} and \eqref{eq:t} with
+nonnegative values. The last test gives the strict global inequality.
+The residue checker implies this dynamic-programming test by
+\texttt{Residue.check\_sound} in~\cite{base}.
+
+For the parity-affine checker, set $\mu_x=a+ds$ and
+$\ell=19a+734d$. In pencil group $i$, let
+$\nu_{ix}=a_i+d_i s+e_i[s\text{ odd}]$. Here $e_i\ge0$ and
+$e_i\ne0$ requires $b+19i$ to be odd. Then at most 19 of the 20
+sizes are odd, since 20 odd sizes have even sum. Thus
+\[
+ \sum_T \nu_{ix}\le20a_i+(b+19i)d_i+19e_i\le H_i.
+\]
+The class sum equals $\ell$. The inner rows and final inequality now
+yield the same conclusion.
+\end{proof}
+\newpage
+\section{Formal proof by a rational combination}
+Give each row of the appendix its displayed integer weight $z$.
+Write $M_s$ for the weighted number of occurrences of $s$ in classes
+and $T_{si}$ for that in pencils of group $i$. Let $N_i$ be the sum
+of the row weights in group $i$. The common denominator is
+\[
+ D=\text{\small\ttfamily 55000853687347565604274236559596951259232985816468505650240}.
+\]
+\begin{lemma}\label{lem:balance}
+The 63 rows are legal with positive weights. Their totals satisfy
+\begin{equation}\label{eq:glob}
+ \left(N_0,\ \sum_s (s)_2 M_s,\ \sum_{i>0}N_i,\
+ \sum_{i>0}iN_i,\ \sum_{i>0}(i)_2N_i\right)=D R .
+\end{equation}
+For each $37\le s\le68$, the vector
+$V_s=M_s P_s-\sum_{i>0}T_{si}L_{si}$ has its first three entries
+zero and its last two entries nonpositive.
+\end{lemma}
+\begin{proof}
+The following gives the finite calculation explicitly. Start all
+accumulators at zero. For each row add $z$ to $N_i$. For every pair
+$x^m$ in its multiset column add $mz$ to $M_{37+x}$ if $i=0$ and
+to $T_{37+x,i}$ otherwise. For example, row 1 contributes
+$8z,z,10z$ to $M_{37},M_{38},M_{40}$. Dividing the five totals in
+\eqref{eq:glob} by $D$ gives
+\[
+ (381,\ 10760440,\ 137541,\ 279654,\ 538022).
+\]
+For the 32 local vectors, computing the differences in the order
+$M_s P_s-\sum_i T_{si}L_{si}$ gives 96 zeros in columns 1--3 and
+37 zeros and 27 negative entries in columns 4--5. These integer
+identities and all pattern checks are evaluated in the kernel by
+\texttt{witness}. The accompanying \texttt{replay.py} checks the same
+data independently by incidence counts.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose a checker accepts. By Lemma~\ref{lem:accept} each term of
+$\sum_U z_U A(U)$ is nonnegative, where $U$ runs over the rows.
+Collecting terms by size and using Lemma~\ref{lem:balance} gives
+\[
+ 0\le \sum_U z_U A(U)
+   = D\,G\cdot R+\sum_s Y_s\cdot V_s
+   \le D\,G\cdot R <0 .
+\]
+Indeed the last two entries of $Y_s$ are nonnegative. This contradiction
+proves all three assertions.
+\end{proof}
+
+\section{What the witness represents}
+Only 18 plane sizes have positive mass. The total weight of group 19
+obeys $3D<N_{19}<4D$ by the last two rows, so the normalized number of
+fully occupied lines is fractional. Consequently this particular
+solution cannot be the incidence data of a blocking set. Any attempt to
+prove the next bound by this route must use additional information,
+for instance joint compatibility of pencils meeting a common plane.
+\newpage
+\section{Lean 4 verification architecture}
+The formal statements refer directly to the Boolean tests of the earlier
+source edition~\cite{base}. The values of $q$ and $b$ are the only
+external restrictions on a proposed certificate. The Boolean result is
+specified even for incorrectly shaped weight arrays.
+
+\medskip
+\noindent\textbf{From a checker to a linear inequality.}
+\texttt{Barrier.lean} uses a function from natural indices to integer
+five-tuples. Slots 0 through 31 represent $Y_{37+x}$. Slot 32 represents
+$G$. The lemma \texttt{cover\_sum} derives a bound for each explicit
+list from the minimum on the negated weights. The lemma
+\texttt{linear\_nonneg} proves the nonnegativity of each weighted form.
+The proof of \texttt{end\_negative} depends only on its global and local
+coefficients and the sign conditions. This separation lets both formats
+share the final argument.
+
+\medskip
+\noindent\textbf{Exact evaluation.}
+\texttt{NoCertificate734.lean} gives the 63 lists, their integer weights
+and $D$. The kernel reduces \texttt{check denominator patterns} to true
+using \texttt{decide +kernel}. The lemma
+\texttt{no\_integral\_full\_count} rules out an integer normalized count
+of full lines for this witness. The file proves the assertions for
+\texttt{checkDPCert} and the residue test. In \texttt{NoParity734.lean},
+\texttt{pa\_budget} proves the odd-entry bound, and \texttt{pa\_linear}
+establishes the companion inequality for the same lists. The three final
+declarations in namespace \texttt{AG3Q.Barrier} are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Format & Declaration\\
+\midrule
+Dynamic program & \texttt{no\_dp\_certificate\_734}\\
+Residue envelope & \texttt{no\_residue\_certificate\_734}\\
+Parity-affine & \texttt{no\_pa\_certificate\_734}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Reproduction.}
+From \texttt{lab/ag3q\_barrier} run
+\texttt{python3 -I -B -X utf8 replay.py} with Lean 4.35.0 installed.
+The script checks file digests, recomputes the five global and 160 local
+comparisons, runs nine negative controls, builds seven modules in a clean
+directory, checks 15 named axiom reports and replays each module with
+\texttt{leanchecker --fresh}. The option \texttt{--arithmetic-only}
+runs the digest and integer checks alone. No optimizer is needed for
+either replay.
+
+\begin{thebibliography}{9}
+\bibitem{planar}
+A.~E.~Brouwer and A.~Schrijver, \emph{The blocking number of an affine space},
+J. Combin. Theory Ser. A \textbf{24} (1978), 251--253.
+\bibitem{base}
+A.~S.~Donahue, \emph{Cubic flag weights and finite certificates for
+line-free sets in $\AG(3,q)$}, Erd\H{o}s 142 Atlas, version 0.28.0
+(2026), \href{https://github.com/0thernes/erdos-142-atlas/tree/21f22b1c764a89bd4ce1d6d0611f06d8a8612543/lab/ag3q_farkas_records}{paper and Lean sources at commit \texttt{21f22b1c}}.
+\bibitem{linefree}
+C.~Elsholtz, J.~F\"uhrer, E.~F\"uredi, B.~Kov\'acs, P.~P.~Pach,
+D.~G.~Simon and N.~Velich, \emph{Maximal line-free sets in $\mathbb F_p^n$},
+Period. Math. Hungar. \textbf{90} (2025), 7--21,
+\href{https://arxiv.org/abs/2310.03382v2}{arXiv:2310.03382v2}.
+\end{thebibliography}
+\newpage
+\appendix
+
+\section*{Appendix. Integer witness, part 1 of 2}
+The group $i=0$ denotes a parallel class. A positive $i$ gives the number
+of blocker points on the pencil line. In the third column $x^m$ means
+$m$ copies of the excess $x$. An omitted exponent means one copy.
+Divide the last column by $D$ for the corresponding rational weight.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8.3}{9.4}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.58}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+Row & $i$ & Excess multiset & Integer weight $z$\\
+\midrule
+1 & 0 & $0^{8},\,1,\,3^{10}$ & \texttt{338034897715287355117748520435965813965591069361791580544000}\\
+2 & 0 & $0^{13},\,1,\,6^{5}$ & \texttt{13589201262670553221481615795189375871547971198290001471480}\\
+3 & 0 & $0^{15},\,1,\,10^{3}$ & \texttt{245739428877627773150156693769842181769506174608528238854400}\\
+4 & 0 & $0^{16},\,9,\,11^{2}$ & \texttt{116779002829898503140821610784358595302128923305047916828160}\\
+5 & 0 & $0^{16},\,7,\,12^{2}$ & \texttt{70529077627744689447028551399825851630844015806000999372640}\\
+6 & 0 & $0^{16},\,5,\,13^{2}$ & \texttt{6655556547456459521730975288326624214649431052889912375096256}\\
+7 & 0 & $0^{17},\,11,\,20$ & \texttt{31167573381326896574326957658026416886855308606949013304000}\\
+8 & 0 & $0^{17},\,4,\,27$ & \texttt{3879793172311482330133686716102275091622973517597684008929696}\\
+9 & 0 & $0^{17},\,2,\,29$ & \texttt{285051072136232937297171135104061459761352722399863062100416}\\
+10 & 0 & $0^{17},\,1,\,30$ & \texttt{81399156393250720676718803513012193954780105596459708565504}\\
+11 & 0 & $0^{18},\,31$ & \texttt{8472812676648228105095686778933663064548658238681146653789568}\\
+12 & 0 & $1^{17},\,2,\,12$ & \texttt{764873448239213109642681457383594169804098496022827093885320}\\
+\addlinespace[3pt]
+13 & 1 & $0^{7},\,1^{13}$ & \texttt{155982326333923721350381537220629030154619434469973286554493724}\\
+14 & 1 & $0^{13},\,1,\,2^{6}$ & \texttt{29861531943789420723453767033373111466493569916489263558889956}\\
+15 & 1 & $0^{16},\,1,\,4^{3}$ & \texttt{253753794265278332803316866034478483930110227332324597712966784}\\
+16 & 1 & $0^{17},\,3,\,5^{2}$ & \texttt{518065083843575767137744000833989422656534973075652265936302080}\\
+17 & 1 & $0^{18},\,6,\,7$ & \texttt{12801027589435661134635682079068392070998188868789181386134160}\\
+18 & 1 & $0^{18},\,4,\,9$ & \texttt{19706456727545372405013646819860512957234255807726835964752000}\\
+19 & 1 & $0^{18},\,3,\,10$ & \texttt{120068284949608929961166560575944890012580716913726897504259840}\\
+20 & 1 & $0^{18},\,2,\,11$ & \texttt{41561915909456452748387318138598746376104765369076040972770240}\\
+21 & 1 & $0^{18},\,1,\,12$ & \texttt{136475339291133295281827044403282306848709342212052186026984560}\\
+22 & 1 & $0^{19},\,13$ & \texttt{2207584024573016045421676942713876773198176863243587226322033680}\\
+\addlinespace[3pt]
+23 & 2 & $0^{18},\,12,\,20$ & \texttt{1672048642574713510340363846124711305930120085266911772544000}\\
+24 & 2 & $0^{18},\,5,\,27$ & \texttt{813387227418713119093909379775794613326133977454008576930908032}\\
+25 & 2 & $0^{18},\,3,\,29$ & \texttt{56904639956085019704879719192995972893099673101305996471157120}\\
+26 & 2 & $0^{18},\,2,\,30$ & \texttt{15643437874121093046416686420591616183673194839174165809770496}\\
+27 & 2 & $0^{18},\,1,\,31$ & \texttt{1616929014741685414626979456068035629573796483945986299422939136}\\
+\addlinespace[3pt]
+28 & 3 & $0^{3},\,3^{17}$ & \texttt{22191377204246236861135303984261571618927172109116078795643391}\\
+29 & 3 & $0^{7},\,3,\,4^{12}$ & \texttt{41091866751087826428655728688491969371608627512173359141333824}\\
+30 & 3 & $0^{11},\,3,\,6^{8}$ & \texttt{710179857062308680791111920607042029590703823784050668248585}\\
+31 & 3 & $0^{14},\,6,\,9^{5}$ & \texttt{3328201580652107339513415907354219966110674314193865629602560}\\
+32 & 3 & $0^{14},\,1,\,10^{5}$ & \texttt{21202397923561724267395519538461983443072992745223816448357632}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\newpage
+\section*{Appendix. Integer witness, part 2 of 2}
+The group $i=0$ denotes a parallel class. A positive $i$ gives the number
+of blocker points on the pencil line. In the third column $x^m$ means
+$m$ copies of the excess $x$. An omitted exponent means one copy.
+Divide the last column by $D$ for the corresponding rational weight.
+
+\medskip
+\begin{center}
+\begingroup
+\fontsize{8.3}{9.4}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.58}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+Row & $i$ & Excess multiset & Integer weight $z$\\
+\midrule
+33 & 3 & $0^{15},\,7,\,11^{4}$ & \texttt{9662483635001022454242911541776141673425630165422136914051680}\\
+34 & 3 & $0^{16},\,12,\,13^{3}$ & \texttt{132795591615881915672812561595439666947424159654265670338374240}\\
+35 & 3 & $0^{18},\,20,\,31$ & \texttt{10067126202168587593507607323542532654454264680044531297192000}\\
+36 & 3 & $1^{18},\,2,\,31$ & \texttt{25349160103829834025544526522876691261291610323806245956620736}\\
+37 & 3 & $2^{9},\,3^{11}$ & \texttt{10586291588239761889119602900809179861088653036582692701459864}\\
+\addlinespace[3pt]
+38 & 4 & $0^{2},\,2,\,4^{17}$ & \texttt{4809150113389003021703257708731175839842065337743027430753904}\\
+39 & 4 & $0^{8},\,4,\,6^{11}$ & \texttt{130950484894825331043368297662733985671280449728976377816080}\\
+40 & 4 & $0^{10},\,7^{10}$ & \texttt{107692725875518377996679499718406390318222624953416879651520}\\
+41 & 4 & $0^{12},\,7,\,9^{7}$ & \texttt{333654293799710008973776030812453129434654066585851190937600}\\
+42 & 4 & $0^{13},\,10^{7}$ & \texttt{1720394050756285266265831966215055344645068051873597768069952}\\
+43 & 4 & $0^{13},\,4,\,11^{6}$ & \texttt{882418596803746342853233930755812024970377184056816156534400}\\
+44 & 4 & $0^{14},\,10,\,12^{5}$ & \texttt{3389677778221027289969016605240701602609511402300389023566656}\\
+45 & 4 & $0^{14},\,5,\,13^{5}$ & \texttt{470465771280675635296132686397279938484660291168053003048474624}\\
+46 & 4 & $3^{19},\,13$ & \texttt{563281030893286911508946573378799468422028461634332612507520}\\
+\addlinespace[3pt]
+47 & 5 & $0^{2},\,4,\,5^{17}$ & \texttt{11805816094198560336688523127576923877743001147293262661361808}\\
+48 & 5 & $0^{5},\,5,\,6^{14}$ & \texttt{183454217046052468490001813235056574265897611176915019864980}\\
+49 & 5 & $0^{7},\,5,\,7^{12}$ & \texttt{175746274481479535527773400483615555114061413332037020334188}\\
+50 & 5 & $0^{12},\,5,\,12^{7}$ & \texttt{8051805841041697818447942856940462664269671648306905991984560}\\
+51 & 5 & $0^{13},\,11,\,13^{6}$ & \texttt{15089358005344062462790300215924385626993449847371556276738240}\\
+52 & 5 & $0^{16},\,2,\,29^{3}$ & \texttt{14319145933595669957160578911279220766570584128234845376036032}\\
+53 & 5 & $0^{17},\,29,\,30^{2}$ & \texttt{7559946650023160682850258876271007513550202307271195433021184}\\
+54 & 5 & $0^{17},\,27,\,31^{2}$ & \texttt{658456326958005858314117116961357544121156076986578371801211264}\\
+55 & 5 & $1^{17},\,10,\,31^{2}$ & \texttt{38630238219563085939204632260619190974166370648460639147911680}\\
+56 & 5 & $2^{13},\,9^{7}$ & \texttt{813282341136793146873579075105354502996969287303012277910400}\\
+57 & 5 & $2^{15},\,7,\,13^{4}$ & \texttt{818001427773650185718404077289386181311289695964597229954304}\\
+58 & 5 & $4^{19},\,13$ & \texttt{5551885468817005163638795463556278714188915819962093300870864}\\
+\addlinespace[3pt]
+59 & 7 & $0^{15},\,3,\,31^{4}$ & \texttt{43287596430876238795921471909095910212075719119730157466259520}\\
+60 & 11 & $0^{13},\,29^{7}$ & \texttt{128197572124760844816188076634101714707486674095176509410240}\\
+61 & 13 & $0^{11},\,1,\,30^{8}$ & \texttt{21043531908482430629492645226375311505355084117266572384832}\\
+62 & 19 & $0^{6},\,4,\,27^{13}$ & \texttt{190603930895716003290342721670182874572298634348690358551168}\\
+63 & 19 & $5^{3},\,20^{17}$ & \texttt{6147237656524682023310161198987909212978382666422469752000}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\end{document}
