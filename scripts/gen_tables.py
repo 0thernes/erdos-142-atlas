@@ -464,11 +464,11 @@ BOUNDS.extend([
      "Antigravity/Neon v0.18.0 lane 2026-12-02; AGL(1, Z_p) Lasserre hierarchy", "two-sided separation",
      "zero-Mathlib Lean 4.35.0 (lean/Lasserre3CyclicSOS.lean + 6 support modules: strict_L3_lt_L2_separation_Z13) + zero-float Safe Rust i128 verifier (lab/lasserre3_agl/verify_l3_sos.rs: ALL PILLAR A CHECKS PASSED + tamper rejection)",
      "proof-checked", "lean/Lasserre3CyclicSOS.lean; lab/lasserre3_agl/verify_l3_sos.rs; lab/lasserre3_agl/README.md; priority: unverified"),
-    ("NW18B5", "Unconditional all-N Order-2 Lasserre barrier L_2(H_3(N)) ≥ N^{2/3}/2, exact cyclic L_2(Z_p) = cap_3(Z_p) (p = 5..37), first prime gap p = 41, & 0-axiom 3-AP AE parity paradox",
-     "L_2(H_3(N)) ≥ N^{2/3}/2 (all N ≥ 1000); L_2(Z_p) = cap_3(Z_p) for all 10 primes p = 5..37; first prime gap 9 < 10.293788 ≤ L_2(Z_41) ≤ 10.848255; interval L_2(H_3(N)) < 0.400 at N = 28, 29; 0-axiom 3-AP Avoider–Enforcer parity paradox",
-     "Antigravity/Neon v0.18.0 lane 2026-12-02; standalone 18-module Spectral/SoS suite", "lower, exact, and separation",
-     "Standalone 5-kernel 18-module zero-Mathlib Lean 4.35.0 package lab/neon_spectral_sos/ (46 audited theorems, 8 zero-axiom, 0 warnings, tamper rejected) + Safe Rust verifiers (verify_cyclic_sos.rs, verify_p41_primal_gap.rs) + 4-figure preprint; linear Omega(N) fixed-level SDP Q7 remains open",
-     "proof-checked", "lab/neon_spectral_sos/README.md; lab/neon_spectral_sos/results/six_kernel_audit.txt; lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf; priority: unverified"),
+    ("NW18B5", "Order-two Lasserre barrier and cyclic capacity after rounding",
+     "L_2(H_3(N)) ≥ N^{2/3}/2 for N ≥ 1000. For primes 5 through 37, floor(L_2(Z_p)) = cap_3(Z_p). At 23 and 29 the unrounded inequality is strict.",
+     "Spectral/SoS suite, 2 Dec 2026. Rounding correction and transfer, 26 Dec 2026", "lower and integer floor",
+     "The earlier paper states the floor explicitly. At 41 the separate computer-assisted result is a gap that survives taking the floor. For the later linear lower bound see lab/q7_linear_l2/.",
+     "proof-checked", "lab/neon_spectral_sos/README.md, lab/neon_spectral_sos/paper/main.tex, lab/angle16_kernel/Floor23.lean, lab/angle16_kernel/Floor29.lean"),
     ("NW18B6", "Infinite non-abelian dihedral/quaternion 4-AP laws (D_{2n}, Q_{4n}) & complete 51-group order-32 non-abelian atlas (Q_32 = 8 < 9 ≤ alpha_3(A))",
      "alpha_4(D_{2n}) = 2 alpha_4(Z_n) (all n ≥ 1, D_64 = 26); alpha_4(Q_{4n}) = alpha_4(Z_{2n}) + alpha_4^{anti}(Z_{2n}) (all n ≥ 2, Q_64 = 24); order-32 Q_32 = 8 < 9 ≤ alpha_3(A) (beating all 7 abelian), 2.0x quadruple 3-AP split (8<10<12<16), Pauli 2_-^{1+4} = 18 < 20",
      "Antigravity/Neon v0.18.0 lane 2026-12-02; finite-group AP-free framework of Elsholtz–Pach 2020", "exact and separation",
@@ -1127,6 +1127,16 @@ BOUNDS.append(("SCSTB1", "k=5", "For q=15s with s positive odd, m≥2, d,t≥0 a
 # December 14-15, 2026 beyond-the-frontier records and transfer closures.
 BOUNDS.extend([
     ("CAP27R", "cap set F_3^n (Tao 4a)", "If LuRecursiveCapSetStep holds for round0, round1 and round2, the one-dimensional certificate implies C_4 ≥ 2.2297163214. Dated 15 Dec 2026 candidate. The live teorth 4a table accessed 21 Dec 2026 UTC lists a later starred candidate, Tir2026-4a-v2 at > 2.2304323250. Starred table entries are not refereed world records. Erdős #142 remains open.", "Alexander Stephen Donahue, 15 Dec 2026", "lower", "Lean checks the implication for the 10-row flag table, 833 pivot words and 27-step walk. The separate two-dimensional matrix target 2.2297163382 uses an exact Python count and a Lean Perron estimate. Its growth interpretation also needs analytic transfer.", "proof-checked", "lab/capset_world_record/CapSetTransfer.lean, lab/capset_world_record/CapSetWorldRecord.pdf, lab/capset_packing/README.md"),
+    ("A16C23", "Cyclic 3-AP positive-moment relaxations at p = 23",
+     "6 ≤ L3+ ≤ 94875586135/13750022385 < 69208495/10000000 ≤ L2+ ≤ L2 < 7. The exact integral maximum is 6.",
+     "Alexander Stephen Donahue, 26 Dec 2026", "strict separation",
+     "Integer scales in Lean. The paper extends the signed upper bound to real moments by rational approximation.", "proof-checked",
+     "lab/angle16_kernel/Gap23.lean, lab/angle16_kernel/Floor23.lean, lab/angle16_kernel/CyclicGaps.pdf"),
+    ("A16C29", "Cyclic 3-AP positive-moment relaxations at p = 29",
+     "8 ≤ L3+ ≤ 146822797541/17499266953 < 84286180/10000000 ≤ L2+ ≤ L2 < 9. The exact integral maximum is 8.",
+     "Alexander Stephen Donahue, 26 Dec 2026", "strict separation",
+     "Integer scales in Lean. The paper extends the signed upper bound to real moments by rational approximation.", "proof-checked",
+     "lab/angle16_kernel/Gap29.lean, lab/angle16_kernel/Floor29.lean, lab/angle16_kernel/CyclicGaps.pdf"),
     ("AG3Q27", "AG(3,q) line-free sets (all prime powers q)", "For q ≥ 15000, a line-free set A satisfies |A| ≤ q³ − 2q² − floor(119q/200) − 1. Ten finite Lean bounds at nine orders include r_19 ≤ 6125.", "Alexander Stephen Donahue, 15 and 26 Dec 2026", "upper", "Lean also checks the coefficients 7/12 for q ≥ 300 and 59/100 for q ≥ 600. The asymptotic upper-bound coefficient 0.595901… is paper-only. At q = 19 the parity-affine bound is 6126. A residue certificate and a separate integer computation give 6125.", "proof-checked", "lab/ag3q_farkas_records/FiniteFieldBridge.lean, lab/ag3q_farkas_records/Order19.lean, lab/ag3q_farkas_records/AG3QFarkasRecords.pdf, lab/ag3q_farkas_records/verify_ag3q_records.py"),
     ("AG35D71", "AG(3,5) line-free sets r_5(F_5^3)", "r_5(F_5^3) ≤ 71 (2,759/2,759 canonical pairs verified by drat-trim: 1.485B steps, 26.16 GB, 0 failures) and concrete zero-Mathlib Lean 4.35.0 AG(3,5) geometry + OrbitCover5; paired with 3x C++/Rust r_5(F_5^3) = 70", "Alexander Stephen Donahue, 15 Dec 2026", "upper and exact", "ConcreteAG35 discharges all abstract incidence/parity/pencil hypotheses directly on Fin 5^3; OrbitCover5 closes all 6 single-blocker and 2,759 pair orbits in pure Lean kernel", "computer-assisted", "lab/omni_ag35_concrete_drat_71/README.md; lab/h5_five/OrbitCover5.lean, rust_verify_log.txt"),
     ("MBND27", "k=5,6,7,8 lower bounds", "C_5 = C_6 = 6(log_2(28/17))^(1/3) = 5.377417 (Lean kernel ≤ 5.37744) via 3-band 17/28 lift; C_7 = C_8 = 6(log_2(48/31))^(1/3) = 5.145656 (Lean kernel ≤ 5.145666) via 2-band 31/48 lift", "Alexander Stephen Donahue, 15 Dec 2026", "lower", "End-to-end zero-Mathlib Lean 4.35.0 asymptotic bounds directly on r_5..r_8 (MultibandAsymptotic.lean); beats FiveTerms 5.4196 and Candido 5.6791; Zachary J. Lewis (Dec 13) leads unformalized C_5 at 5.017961", "proof-checked", "lab/multiband_lifts/MultibandAsymptotic.lean, MultibandBound.lean, MultiBandLifts.pdf"),
@@ -2433,9 +2443,9 @@ add("NW18F4", "gap", "Relaxations",
     "lean/Lasserre3CyclicSOS.lean; lab/lasserre3_agl/verify_l3_sos.rs; lab/lasserre3_agl/README.md; NW18B4; priority: unverified",
     "Extend pure-kernel L_3^+ certification to Z_23 and interval instances.", "fixed", "proof-checked")
 add("NW18F5", "gap", "Relaxations",
-    "Built and 5-kernel audited the standalone 18-module zero-Mathlib Lean 4.35.0 Spectral/SoS frontier suite (lab/neon_spectral_sos/, 46 audited theorems, 8 zero-axiom, 0 warnings, 4-figure AMS-LaTeX preprint): proves unconditional all-N L_2(H_3(N)) ≥ N^{2/3}/2 (all N ≥ 1000), exact cyclic L_2(Z_p) = cap_3(Z_p) for all 10 primes p = 5..37, first prime integrality gap at p = 41 (9 < 10.293788 ≤ L_2(Z_41) ≤ 10.848255, Safe Rust corroborated), interval L_2(H_3(N)) < 0.400 at N = 28, 29, and the 0-axiom 3-AP Avoider–Enforcer parity paradox in both move orders.",
-    "lab/neon_spectral_sos/README.md; lab/neon_spectral_sos/results/six_kernel_audit.txt; lab/neon_spectral_sos/paper/Donahue_2026_erdos142_spectral_sos_frontier.pdf; NW18B5; priority: unverified",
-    "Determine whether fixed-level Lasserre L_2(H_3(N)) achieves Omega(N) or decays as o(N) (Q7 SDP half).", "fixed", "proof-checked")
+    "The original spectral theorem proves equality after rounding down for primes 5 through 37. The positive and signed second relaxations strictly exceed capacity at 23 and 29. At 41 the paper reports a computer-assisted gap surviving the floor.",
+    "lab/neon_spectral_sos/paper/main.tex, lab/angle16_kernel/Transfer.lean, Floor23.lean and Floor29.lean. See NW18B5 and A16F4.",
+    "Distinguish a fractional gap from a gap after rounding. The later linear interval bound has separate evidence in lab/q7_linear_l2/.", "fixed", "proof-checked")
 add("NW18F6", "gap", "Unusual",
     "Proved exact infinite non-abelian 4-AP laws alpha_4(D_{2n}) = 2 alpha_4(Z_n) (all n ≥ 1, D_64 = 26) and alpha_4(Q_{4n}) = alpha_4(Z_{2n}) + alpha_4^{anti}(Z_{2n}) (all n ≥ 2, Q_64 = 24) in lean/NonAbelianInfiniteAP4.lean ([propext, Quot.sound] only), and closed the complete 51-group order-32 non-abelian atlas in lean/NonAbelianOrder32Splitting.lean (+ 6 shards) and Zig 0.17.0 (lab/nonabelian_atlas/verify_order32.zig: 51/51 groups, 102 witnesses, 7 LRAT proofs + tamper), proving Q_32 = 8 < 9 ≤ alpha_3(A) beating all 7 order-32 abelian groups, 2.0x quadruple 3-AP isospectral splitting (8<10<12<16), bidirectional 4-AP splitting, and Pauli 2_-^{1+4} = 18 < 20.",
     "lean/NonAbelianInfiniteAP4.lean; lean/NonAbelianOrder32Splitting.lean; lab/nonabelian_atlas/verify_order32.zig; lab/nonabelian_atlas/README.md; NW18B6; NW15F3; doi:10.1007/s10623-020-00769-0; priority: unverified",
@@ -3081,13 +3091,34 @@ add("A16F1", "gap", "Formalization",
     "lab/angle16/Angle16Interval.lean, Angle16.strict_interval_eight and Angle16.minimal_interval. Axioms and replay in lab/angle16/replay.txt.",
     "Preserve the signed upper and nonnegative lower conventions when comparing other models.", "fixed", "proof-checked")
 add("A16F2", "gap", "Formalization",
-    "Cyclic L3+ < L2+ holds at 23 and 29 by exact integer checks. Lean proves soundness, with both large certificate evaluations still outside the kernel.",
-    "lab/angle16/receipt.json, Angle16Cyclic.lean and replay.txt. Additional two-square bounds in ANCHORS.md.",
-    "Discharge the accepts hypotheses of Angle16.replay23 and Angle16.replay29 by closed Lean kernel proofs.", "open", "computer-assisted")
+    "Closed Lean proofs give cyclic L3+ < L2+ at orders 23 and 29 using anchored squares. Both level-two witnesses and the two new upper bounds are kernel checked.",
+    "lab/angle16_kernel/Gap23.lean, Gap29.lean, PackedDot.lean, Anchor.lean and CyclicGaps.pdf. Entries A16C23 and A16C29.",
+    "Keep the sharper executable upper bounds separate as A16F5.", "fixed", "proof-checked")
 add("A16F3", "error", "Formalization",
     "The archived order-23 cyclic dual rounds upwards to 6.025724 at six decimals. The older summary used 6.025723 and treated the numerical 6.9218 as an exact level-two optimum.",
     "lab/lasserre3_agl/l3_exact_certs.json and verify_l3_sos.rs. Exact recomputation in lab/angle16/verify.py and receipt.json.",
     "Use the rational primal lower bound 6.9208495 and retain the distinction between a feasible value and an optimum.", "fixed", "verified")
+
+add("A16F4", "error", "Formalization",
+    "The unrounded equality L2(Z_p) = cap_3(Z_p) for every prime from 5 through 37 in earlier NW18 summaries is false. Counterexamples at 23 and 29 retain equality after taking floors, as the original spectral theorem states.",
+    "lab/angle16_kernel/Transfer.lean, Floor23.lean and Floor29.lean. The exact feasible values are 6.9208495 and 8.428618.",
+    "Use floor(L2) in the integer comparison and reserve the order-41 threshold for a gap after rounding.", "refuted", "proof-checked")
+add("A16F5", "gap", "Formalization",
+    "The sharper cyclic upper bounds 6.025724 and 8.010331 use executable integer evaluations. The unconditional gap proofs in A16F2 use different upper certificates.",
+    "lab/angle16/receipt.json, Angle16Cyclic.lean, RunCyclic.lean and CYCLIC.md.",
+    "Check the sharper dual bounds in the kernel or supply stronger closed upper proofs.", "open", "computer-assisted")
+add("A16F6", "gap", "Formalization",
+    "For 1 ≤ M < n, every set of at most M sites admits consistent empty and singleton laws with total expected size n/M on n sites. The global square (1 - sum x_i)^2 has value 1 - n/M on those moments.",
+    "lab/angle16_kernel/LocalLimit.lean, Angle16.Local.witness, local_limit and fails_global. CyclicGaps.pdf page 2.",
+    "Bounded-size local tests alone cannot give o(n) for fixed M. The example fails global square positivity.", "fixed", "proof-checked")
+add("AG319B", "gap", "Formalization",
+    "Three existing checks cannot certify exclusion of a 734-point blocking set in affine three-space of order 19. A 63-pattern rational witness rules out acceptance by all three.",
+    "lab/ag3q_barrier/NoCertificate734.lean and Barrier734.pdf.",
+    "Strengthen the constraints. No geometric realization is claimed.", "fixed", "proof-checked")
+add("AG319P", "gap", "Formalization",
+    "Local line profiles exclude every positive rescaling of the 63-pattern witness. A replacement with 61 upper patterns and 194 local rows satisfies the stronger system with fractional plane counts.",
+    "lab/ag3q_plane_profiles/PlaneProfiles.lean, ProfileWitness.lean and PlaneProfiles734.pdf.",
+    "Decide whether a 734-point blocking set exists. See issue 29 for the geometric question.", "fixed", "proof-checked")
 
 add("TWR6F1", "gap", "Formalization",
     "The base-2 coefficient from growth 0.58050963 is below 2.5053671906. Full geometric and spectral verification remains separate.",

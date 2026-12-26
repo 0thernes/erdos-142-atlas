@@ -1,0 +1,55 @@
+name: Cyclic Lasserre gap certificates
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/angle16_kernel/**'
+      - 'lab/angle16/**'
+      - 'lab/neon_spectral_sos/lean/NeonSpectralSos/Lasserre2*.lean'
+      - 'lean/Lasserre3Theory.lean'
+      - '.github/workflows/angle16-kernel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    name: Cyclic gap at order ${{ matrix.prime }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        prime: [23, 29]
+    defaults:
+      run:
+        working-directory: lab/angle16_kernel
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned elan release
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the project toolchain
+        run: elan toolchain install "$(cat lean-toolchain)"
+      - name: Reconstruct the matrices from the paper and test damaged inputs
+        if: matrix.prime == 23
+        run: |
+          python3 -I -B -X utf8 check_tables.py
+          python3 -I -B -X utf8 check_local.py
+      - name: Regenerate, compile and replay the proofs
+        env:
+          PRIME: ${{ matrix.prime }}
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          python3 -I -B -X utf8 replay.py --prime "$PRIME"

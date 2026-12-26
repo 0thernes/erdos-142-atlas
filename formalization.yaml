@@ -3,7 +3,7 @@
 # does not indicate registry approval or a third-party audit.
 schema: palomar-formalization-v1
 package: erdos-142-atlas
-version: "0.28.0"
+version: "0.29.0"
 date: "2026-12-26"
 scope: "The version identifies the base release. The date records this review on main. Cite the exact Git revision for subsequent work."
 repository: "https://github.com/0thernes/erdos-142-atlas"
@@ -135,6 +135,29 @@ lean_projects:
     axiom_audit_files:
       - "lab/ag3q_farkas_records/VerifyAxioms.lean"
     scope: "Line-free sets in affine three-space. Two proofs at order 19 give upper bounds 6126 and 6125. The limiting coefficient remains paper-only."
+
+  - path: "lab/ag3q_barrier/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    build: "python3 -I -B -X utf8 lab/ag3q_barrier/replay.py"
+    axiom_audit_files:
+      - "lab/ag3q_barrier/VerifyBarrier.lean"
+    scope: "Nonacceptance of three order-19 tests at size 734."
+
+  - path: "lab/ag3q_plane_profiles/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    build: "python3 -I -B -X utf8 lab/ag3q_plane_profiles/replay.py"
+    axiom_audit_files:
+      - "lab/ag3q_plane_profiles/VerifyProfiles.lean"
+    scope: "Strictness and rational feasibility of the local line-count conditions at size 734."
+
+  - path: "lab/angle16_kernel/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    build: "python3 -I -B -X utf8 lab/angle16_kernel/replay.py && python3 -I -B -X utf8 lab/angle16_kernel/check_local.py"
+    axiom_audit_files:
+      - "lab/angle16_kernel/Audit23.lean"
+      - "lab/angle16_kernel/Audit29.lean"
+      - "lab/angle16_kernel/LocalLimit.lean"
+    scope: "Strict positive cyclic Lasserre gaps and the difference between fractional and rounded bounds at orders 23 and 29."
 
 # These controls belong to separate builds. A failure needs the intended diagnostic.
 standalone_controls:

@@ -9,6 +9,8 @@ For the Boolean 3-AP hypergraph on the indicated prime cyclic groups, the follow
 
 These are finite bounds. The intervals of possible optima do not overlap. No optimum, interval-hypergraph claim, priority claim, or asymptotic conclusion follows here.
 
+The [closed kernel proofs](../angle16_kernel/README.md) now certify both strict separations and the same lower values. They use different upper bounds. The two sharper upper entries above remain computer-assisted.
+
 ## Replay
 
 Run `python -B lab/angle16/verify.py` from the repository root. Python 3.9 or newer suffices. The checker uses arbitrary-precision integers and the Python standard library. It expands all squares in the pre-existing [AGL certificate](../lasserre3_agl/l3_exact_certs.json), checks both new compressed primal witnesses, rejects three mutations per prime, and compares all results to [the receipt](receipt.json). The receipt hashes the dual JSON with CRLF converted to LF, the exact gzip bytes, and the results encoded as sorted compact JSON. The `--record` option prints a fresh receipt to standard output without modifying files.

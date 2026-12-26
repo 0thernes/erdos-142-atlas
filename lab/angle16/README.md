@@ -10,6 +10,8 @@
 | Cyclic group of order 23 | 6.025724 with positive moments | 6.9208495 with positive moments | computer-assisted |
 | Cyclic group of order 29 | 8.010331 with positive moments | 8.4286180 with positive moments | computer-assisted |
 
+**Kernel update, 26 December 2026.** The [new proofs](../angle16_kernel/README.md) certify strict cyclic gaps at both orders. They use the same level-two witnesses and upper bounds below 6.901 and 8.391. The cyclic rows above retain the sharper executable bounds. See the [paper](../angle16_kernel/CyclicGaps.pdf) for the correction about integer floors and the complete input tables.
+
 ## Interval proof
 
 The gap of at least 19/6250 persists even when level three allows signed moments and level two requires positive moments. The integer model clears denominators. The paper proves the real statement directly. For the shorter lengths 0 through 7 the four optima agree at 0, 1, 2, 2, 3, 4, 4, 4 respectively.
@@ -22,9 +24,11 @@ The gap of at least 19/6250 persists even when level three allows signed moments
 
 [CYCLIC.md](CYCLIC.md) gives the full-matrix primal verification and the sharper dual inequalities. [ANCHORS.md](ANCHORS.md) proves a second pair of upper bounds using two squares per prime, each supported on monomials containing the origin. The reduced products have degree at most five.
 
-The [Lean implication](Angle16Cyclic.lean) uses the same [Atlas theory](../../lean/Lasserre3Theory.lean) as the order-13 proof. The [driver](RunCyclic.lean) evaluates `accepts` on the large inputs produced from the two compressed primals and the [existing cyclic data](../lasserre3_agl/l3_exact_certs.json). A Python implementation recomputes the inequalities independently. **Open formal step** — replace each executable evaluation by a closed kernel proof of `accepts = true`. The two conditional theorems alone do not discharge these hypotheses. No exact cyclic optimum or three-way integrality gap is claimed here.
+The [Lean implication](Angle16Cyclic.lean) uses the same [Atlas theory](../../lean/Lasserre3Theory.lean) as the order-13 proof. The [driver](RunCyclic.lean) evaluates `accepts` on the large inputs produced from the two compressed primals and the [existing cyclic data](../lasserre3_agl/l3_exact_certs.json). A Python implementation recomputes the inequalities independently. The original `accepts` evaluations for the sharper bounds still lack closed kernel proofs. The [new unconditional theorems](../angle16_kernel/README.md) use a different upper certificate to prove the requested strict inequalities. No exact cyclic optimum or three-way integrality gap is claimed here.
 
 ## Reproduction
+
+For the closed cyclic theorems use `python -I -B -X utf8 lab/angle16_kernel/replay.py` with Python 3.10 or newer. The following commands reproduce the earlier study.
 
 Run from the Atlas root with Python 3.9 or newer and Lean 4.35.0. The first command builds from source in a temporary directory, runs the interval proofs, verifies the cyclic inputs in Python and runs both Lean evaluations. The second is the independent interval check.
 

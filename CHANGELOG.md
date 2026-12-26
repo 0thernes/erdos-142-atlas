@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## 0.29.0 · 26 December 2026
+
+- Complete [Angle 16](lab/angle16_kernel/README.md) for the strict cyclic gaps at orders 23 and 29. The [eight-page note](lab/angle16_kernel/CyclicGaps.pdf) includes every input to the independent calculation. The [shortest interval](lab/angle16/README.md) has length eight.
+- Show [why bounded-size local laws alone cannot force sublinear growth](lab/angle16_kernel/LocalLimit.lean). A square using all sites detects the obstruction.
+- Correct the unrounded equality in NW18B5 and NW18F5. The integer floor is essential, as stated in the original spectral theorem. The [transfer proof](lab/angle16_kernel/Transfer.lean) connects the positive mask and signed list formulations.
+- Keep the sharper bounds 6.025724 and 8.010331 under their [original computational evidence](lab/angle16/CYCLIC.md). The new kernel theorems use different upper certificates.
+
 - Prove that [local line counts](lab/ag3q_plane_profiles/README.md) exclude every positive rescaling of the original 63-pattern witness and still admit a solution with 61 upper patterns and 194 local rows. The [paper](lab/ag3q_plane_profiles/PlaneProfiles734.pdf) prints all 255 rows. The independent integer replay checks 96 family totals and 1,824 incidence equations.
 
 - Prove that the dynamic-programming, residue-envelope and parity-affine checkers cannot exclude blocker size 734 at order 19. The [witness and replay](lab/ag3q_barrier/README.md) include the full rational data, a paper, 15 Lean axiom reports and nine negative controls. The upper bound remains 6,125.

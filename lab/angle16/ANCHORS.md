@@ -1,6 +1,6 @@
 # Two anchored squares for each of the primes 23 and 29
 
-The file pair `anchor23.json` and `anchor29.json` supplies exact dual certificates for the cyclic 3-AP problem. The script `python -B verify_anchors.py --self-test` checks them independently with standard-library integers. These bounds trade numerical sharpness for two squares and products of degree at most five. The certificates are computational evidence until their identities and inference rules have been checked in a proof assistant.
+The file pair `anchor23.json` and `anchor29.json` supplies exact dual certificates for the cyclic 3-AP problem. The script `python -B verify_anchors.py --self-test` checks them independently with standard-library integers. These bounds trade numerical sharpness for two squares and products of degree at most five. The [26 December proof](../angle16_kernel/Anchor.lean) combines these two squares with a third in the objective. The [closed conclusions](../angle16_kernel/README.md) check the bounds at both orders in Lean.
 
 ## Convention and conclusion
 

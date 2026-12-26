@@ -618,7 +618,7 @@ jobs:
         run: |
           {
             find white-paper papers/suite -maxdepth 1 -type f \( -name '*.pdf' -o -name '*.md' -o -path 'white-paper/*' \) -print0
-            git ls-files -z -- lab/ag3q_farkas_records MANIFEST.sha256 RELEASE_MANIFEST.sha256 CITATION.cff
+            git ls-files -z -- lab/ag3q_farkas_records lab/ag3q_barrier lab/ag3q_plane_profiles lab/angle16_kernel MANIFEST.sha256 RELEASE_MANIFEST.sha256 CITATION.cff
           } | sort -zu | xargs -0 sha256sum > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/attest-build-provenance@v4

@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1534 |
+| `.lean` files indexed | 1560 |
 | Lake projects | 43 |
-| Files in no Lake project | 734 |
-| `theorem` + `lemma` declarations | 25221 |
+| Files in no Lake project | 760 |
+| `theorem` + `lemma` declarations | 26375 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 213 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 734 | 9176 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 760 | 10330 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -1106,6 +1106,32 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/angle16/IntervalEightLower.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `lab/angle16/IntervalEightUpper.lean` | _(none)_ | _(none)_ | 13 | 0 | no | not in any Lake project |
 | `lab/angle16/RunCyclic.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Anchor.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Audit23.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Audit29.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Controls23.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Controls29.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Digits23.lean` | _(none)_ | _(none)_ | 25 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Digits29.lean` | _(none)_ | _(none)_ | 38 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Dominance23.lean` | _(none)_ | _(none)_ | 48 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Dominance29.lean` | _(none)_ | _(none)_ | 74 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Floor23.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Floor29.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Gap23.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Gap29.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Kernel23.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Kernel29.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/LocalLimit.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Lower23.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Lower29.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/PackedDot.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Preflight23.lean` | _(none)_ | _(none)_ | 271 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Preflight29.lean` | _(none)_ | _(none)_ | 530 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Squares23.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Squares29.lean` | _(none)_ | _(none)_ | 0 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Transfer.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Upper23.lean` | _(none)_ | _(none)_ | 29 | 0 | no | not in any Lake project |
+| `lab/angle16_kernel/Upper29.lean` | _(none)_ | _(none)_ | 63 | 0 | no | not in any Lake project |
 | `lab/angle23/P23Doubling.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `lab/angle23/RothInterval59.lean` | _(none)_ | _(none)_ | 82 | 0 | no | not in any Lake project |
 | `lab/angle28/Ceiling.lean` | _(none)_ | _(none)_ | 11 | 0 | yes | not in any Lake project |
@@ -1777,7 +1803,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-734 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+760 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
@@ -1953,6 +1979,32 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/angle16/IntervalEightLower.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/IntervalEightUpper.lean` | 13 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle16/RunCyclic.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Anchor.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Audit23.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Audit29.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Controls23.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Controls29.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Digits23.lean` | 25 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Digits29.lean` | 38 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Dominance23.lean` | 48 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Dominance29.lean` | 74 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Floor23.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Floor29.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Gap23.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Gap29.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Kernel23.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Kernel29.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/LocalLimit.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Lower23.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Lower29.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/PackedDot.lean` | 18 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Preflight23.lean` | 271 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Preflight29.lean` | 530 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Squares23.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Squares29.lean` | 0 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Transfer.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Upper23.lean` | 29 | 0 | no | _not referenced by a CI driver_ |
+| `lab/angle16_kernel/Upper29.lean` | 63 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle23/P23Doubling.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle23/RothInterval59.lean` | 82 | 0 | no | _not referenced by a CI driver_ |
 | `lab/angle28/Ceiling.lean` | 11 | 0 | yes | _not referenced by a CI driver_ |
@@ -2529,6 +2581,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1534 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1560 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

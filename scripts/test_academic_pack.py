@@ -194,6 +194,31 @@ class EvidenceScopeTests(unittest.TestCase):
         self.assertEqual(len(matches), 1, key)
         return matches[0]
 
+    def test_cyclic_gap_scope_and_values(self):
+        from fractions import Fraction
+        from lean_source import mask_noncode
+        import re
+        root = Path(__file__).resolve().parents[1]
+        for p, capacity in [(23, 6), (29, 8)]:
+            row = self.entry(self.bounds, f"A16C{p}")
+            text = (root / "lab/angle16_kernel" / f"Gap{p}.lean").read_text("utf8")
+            gap = re.search(r"theorem gap\s*:\s*Angle16\.Gap (\d+) (\d+) (\d+) (\d+) (\d+) :=",
+                            mask_noncode(text))
+            self.assertIsNotNone(gap)
+            prime, n, q, d, v = map(int, gap.groups())
+            self.assertEqual(prime, p)
+            self.assertLess(capacity, Fraction(n, q))
+            self.assertLess(Fraction(n, q), Fraction(v, d))
+            self.assertLess(Fraction(v, d), capacity+1)
+            self.assertIn(f"{capacity} ≤ L3+ ≤ {n}/{q} < {v}/{d} ≤ L2+ ≤ L2 < {capacity+1}", row["bound"])
+            self.assertEqual(row["label"], "proof-checked")
+        for code, status, label in [("A16F2", "fixed", "proof-checked"),
+                                    ("A16F4", "refuted", "proof-checked"),
+                                    ("A16F5", "open", "computer-assisted")]:
+            row = self.entry(self.findings, code)
+            self.assertEqual((row["status"], row["label"]), (status, label))
+        self.assertIn("floor(L_2", self.entry(self.bounds, "NW18B5")["bound"])
+
     def check_cap(self, row, finding):
         from fractions import Fraction
         import re

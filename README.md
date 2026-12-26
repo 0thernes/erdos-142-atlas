@@ -1,5 +1,7 @@
 # Erdős #142 — The Joint Fixed Point
 
+**26 December 2026 · Cyclic Lasserre gaps at 23 and 29.** [Two Lean proofs](lab/angle16_kernel/README.md) establish $L_3^+ < L_2^+$ at both orders. The [paper](lab/angle16_kernel/CyclicGaps.pdf) prints every input for a [short independent check](lab/angle16_kernel/tables.py). The level-two optima strictly exceed the integer maxima 6 and 8. Taking floors recovers those maxima.
+
 **26 December 2026 · Proof-checked upper bound in affine three-space.** A line-free set over a field of order 19 has at most **6,125** points in three dimensions. [Lean proof](lab/ag3q_farkas_records/Order19.lean) · [Paper](lab/ag3q_farkas_records/AG3QFarkasRecords.pdf) · [Reproduce the computation](lab/ag3q_farkas_records/README.md). The proof verifies a previously computational bound. It leaves equality and the interval problem open.
 
 **What would it take to reach 6,124?** A [six-page note](lab/ag3q_barrier/Barrier734.pdf) and [Lean proofs](lab/ag3q_barrier/README.md) show that all three current tests reject every certificate at blocker size 734. A [stronger test](lab/ag3q_plane_profiles/README.md) eliminates that 63-pattern witness yet admits a [different fractional solution](lab/ag3q_plane_profiles/PlaneProfiles734.pdf). The [geometric question](https://github.com/0thernes/erdos-142-atlas/issues/29) remains open.
@@ -12,7 +14,7 @@
 
 **Square scales · 20 December 2026 · proof-checked.** For triples and $n\ge137$, the [packing proof](https://github.com/0thernes/erdos-142-frontier-dossier/tree/98b2abf9fe8f4608e1fd79570b5126626229a6c2/lab/orbit_transfer) gives $r_3(n^2)\le\min\{(n-1)r_3(n),n r_3(n-1)\}$. The [sliding progression estimate](https://github.com/0thernes/erdos-142-frontier-dossier/tree/98b2abf9fe8f4608e1fd79570b5126626229a6c2/lab/square_increment) bounds total shortfall for every positive step. The stronger density drop is a manuscript proposal. The cube test reduces to one sequence under explicit growth and square-mean hypotheses. [Both limits remain open](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5).
 
-**Atlas source v0.28.0 · 26 December 2026 · Erdős #142 remains open · Unrefereed.**
+**Atlas source v0.29.0 · 26 December 2026 · Erdős #142 remains open · Unrefereed.**
 
 [Version history](CHANGELOG.md) · [Current edition](white-paper/INDEX.md) · [Machine-readable registers](BOUND_ZOO.csv). Cite the commit used. The five-paper series has its own [research snapshot](papers/suite/generated/facts.json).
 
@@ -248,7 +250,7 @@ For a fixed integer $k\ge3$, let $r_k(N)$ be the largest size of a subset of $\{
 
 **Item 26 · Deleting to a matching, 17 December 2026.** The [real bound](lab/entropy_distance/real_endpoint.pdf) and [Lean proof](lab/entropy_distance/RealEndpoint.lean) give the factor $(2+\sqrt{22})/7$ per necessary deletion for triples, the exact threshold for this branching proof. [Eight integers](lab/entropy_distance/README.md) rule out $46/49$ per deletion. The packing estimate stands. [Review of items 8–28](lab/entropy_distance/ROADMAP.md). Erdős #142 remains open.
 
-**Angle 16 · 11 December 2026.** The [interval proof and cyclic certificates](lab/angle16/README.md) show that eight is the shortest interval with a strict gap between levels three and two. Lean proves the interval result. Exact executable checks establish positive-moment gaps at cyclic orders 23 and 29. The two closed cyclic kernel proofs remain open.
+**Angle 16 · 11–26 December 2026.** The [interval proof](lab/angle16/README.md) gives $L_3=4<4.00304\le L_2^+$ on eight sites and excludes shorter intervals. The [cyclic proofs](lab/angle16_kernel/README.md) use three squares and rational level-two witnesses. The [sharper executable upper bounds](lab/angle16/CYCLIC.md) have separate evidence.
 
 **Item 26 · Overlapping progressions, 11 December 2026.** For triples, each vertex-disjoint pair of overlapping progressions in a packing multiplies the cover bound by 46/49. The [paper](lab/entropy_e1/crossing.pdf) gives equality examples for every fixed k ≥ 3. [Lean and exact tests](lab/entropy_e1/README.md) check the finite counting argument. The all-length ratio and Erdős #142 remain open.
 

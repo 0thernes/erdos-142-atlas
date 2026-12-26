@@ -1,0 +1,566 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[vmargin=1in,hmargin=1.15in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{20,57,89}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Strict cyclic Lasserre gaps at 23 and 29},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\capthree}{\alpha_3}
+\newcommand{\LP}{L_2^+}
+\newcommand{\UP}{L_3^+}
+\newcommand{\term}[1]{\texttt{#1}}
+\newcommand{\Sobj}{\mathcal S}
+\title[Strict cyclic Lasserre gaps at 23 and 29]{Strict cyclic Lasserre gaps at 23 and 29\\ and the effect of integer rounding}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\date{26 December 2026}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Unrefereed research note. AI tools assisted the computation, formalization and writing.}
+\subjclass[2020]{Primary 90C22, 11B25. Secondary 05D10, 68V20}
+\keywords{Three-term arithmetic progression, cyclic group, moment matrix,
+sum of squares, Lean}
+\linespread{1.16}
+\begin{document}
+\begin{abstract}
+For three-term progressions in the cyclic groups of orders 23 and 29
+we prove a strict decrease from the second to the third positive
+moment relaxation. Two anchored squares and a square of an affine
+function of the objective give short rational upper bounds. An exact
+digit identity makes it possible to check the full lower certificates
+in the Lean kernel. At both orders the second relaxation strictly
+exceeds the largest progression-free cardinality, although its floor
+equals that cardinality. We give a transfer proof between two moment
+conventions and print enough integer data to reconstruct the strict
+separations independently of the stored matrix factors.
+We also prove a linear obstruction for tests confined to a fixed number of sites.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\capthree(p)$ be the maximum cardinality of a subset of $\FF_p$
+containing no nonconstant three-term arithmetic progression. At level
+$r$ we test positivity on squares of polynomials of degree at most $r$.
+We write $L_r(p)$ for the optimum with the Boolean progression relations
+and $L_r^+(p)$ for the version also bounding every moment between zero
+and one. The definition in Section~\ref{sec:model} specifies the
+truncation. It matters here that a bound on a real supremum and the
+integer consequence of that bound answer different questions.
+
+\begin{theorem}\label{thm:main}
+For $p=23,29$ let $k,N,Q,v$ have the values below. Then
+\[
+ k=\capthree(p)\le \UP(p)\le \frac{N}{Q}
+ <\frac{v}{10^7}\le \LP(p)\le L_2(p)<k+1 .
+\]
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $k$ & $N$ & $Q$ & $v$\\
+\midrule
+23&6&94\,875\,586\,135&13\,750\,022\,385&69\,208\,495\\
+29&8&146\,822\,797\,541&17\,499\,266\,953&84\,286\,180\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gap exceeds $0.0208181$ at order 23 and $0.0383924$ at order 29.
+In both groups, rounding down the level-two optimum gives the exact
+capacity even though the optimum is strictly larger. We do not
+determine either real optimum.
+The proof uses separate certificates for the two sides. The last
+two pages contain all 119 rows needed to check the strict inequalities
+between the positive levels.
+
+\newpage
+\section{Preliminaries and verification scope}\label{sec:model}
+Write $x_A=\prod_{i\in A}x_i$ and $\Sobj=\sum_{i\in\FF_p}x_i$.
+Work modulo $x_i^2=x_i$, so $x_Ax_B=x_{A\cup B}$. A forbidden set
+contains distinct $a,b,c$ with $a+c=2b$ in $\FF_p$. A normalized
+functional $F$ is specified on all $x_A$ with $|A|\le 2r$. We impose
+\[
+ F(1)=1,\qquad F(x_A)=0\quad(A\text{ forbidden}),\qquad
+ F(f^2)\ge0\quad(\deg f\le r).
+\]
+The objective is $F(\Sobj)$. The superscript $+$ adds
+$0\le F(x_A)\le1$ throughout this degree range. No invariance
+assumption is imposed. This is an ideal-based moment model in the
+sum-of-squares hierarchy \cite{las,laurent}. Point evaluations at
+indicators of progression-free sets are feasible. Positivity is
+equivalent to positive semidefiniteness of
+$M_r=(F(x_{A\cup B}))_{|A|,|B|\le r}$.
+
+\subsection*{What changes relative to earlier certificates}
+The cyclic certificates in \cite{angle} already supplied the two
+rational lower witnesses and a pair of anchored squares per prime.
+An earlier executable calculation gives sharper upper bounds,
+$6.025724$ and $8.010331$ rounded up. Its Lean soundness theorem
+has a certificate-acceptance hypothesis. We prove the strict gaps with
+different upper certificates, avoiding those two large evaluations.
+The older interval proof establishes the first separation at eight
+sites, with $L_3=4<4.00304\le L_2^+$ on that interval. No reduction
+between the cyclic and interval problems is used here.
+
+The capacity theorems in \cite{spectral} conclude an integer statement.
+The literal equality of the unrounded optimum and the capacity in
+some accompanying summaries is false. Section~\ref{sec:floor}
+checks the definitions and gives the corrected conclusion. This result concerns two finite cyclic groups. It leaves the
+asymptotic formula in Erd\H{o}s problem \#142 open and makes no
+priority claim.
+
+\subsection*{Formal proof conventions}
+Lean uses an integer scale $D>0$ and integer moments $\mu(A)$ with
+$\mu(\varnothing)=D$. It tests all lists of monomials with integer
+coefficients. For rational data this captures square positivity over
+the reals by clearing denominators and continuity. Masks store a set
+$A$ as $\sum_{i\in A}2^i$. In the positive model the extension to
+larger masks need only respect the stated zero conditions. The
+theorems \term{Kernel23.gap} and \term{Kernel29.gap} have no
+remaining certificate hypotheses. They quantify over all feasible
+scaled level-three inputs and exhibit scaled level-two witnesses.
+We give the real version of the argument on paper. The distinction
+matters for the last, signed upper bound.
+
+\subsection*{Why fixed-size tests alone stop short}
+There is a simple obstruction, formalized in \term{LocalLimit.lean}.
+Fix integers $1\le M<n$. On every set $I$ of at most $M$ sites,
+put probability $1/M$ on each singleton and $1-|I|/M$ on the empty
+set. All outcomes avoid progressions. Restrictions to intersections
+agree, since a singleton outside the intersection becomes empty.
+The common moments have singleton value $1/M$ and vanish on two or more
+distinct sites. They pass every test of these local laws, even at
+unrestricted local degree, and give objective $n/M$. A bound deduced
+solely from such tests cannot be $o(n)$ for fixed $M$.
+This argument does not apply to global moment positivity. On these
+same moments the square $(1-\sum_{i=1}^n x_i)^2$ has value
+$1-n/M<0$. Global squares can therefore distinguish data invisible
+to exact bounded-size marginals.
+
+\newpage
+\section{Three squares for the upper bound}\label{sec:upper}
+Average $F$ over the $p(p-1)$ invertible affine maps of $\FF_p$.
+The resulting functional $G$ preserves normalization, the objective,
+all progression zeros and square positivity. Its singleton and
+distinct-pair moments are constants $u$ and $w$, with
+\[
+ G(\Sobj)=pu=F(\Sobj),\qquad
+ G(\Sobj^2)=pu+p(p-1)w.
+\]
+For each triple $(m,c,d)$ printed in Table~\ref{tab:squares}, let
+$A_m$ be the support of the mask $m$ and let
+$z_m=\sum_{A\in\langle h\rangle A_m}x_A$ sum over distinct images.
+The multiplier $h$ is $2$ at 23 and $7$ at 29. Define
+$f=\sum_m c z_m$ and $g=\sum_m d z_m$. All supports contain
+zero and have at most three elements.
+
+\begin{lemma}\label{lem:dual}
+For the data below, $0\le G(f^2+g^2)\le Cu-Qw$.
+\end{lemma}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & Supports & $C$ & $Q$ & Other classes & Largest other coefficient\\
+\midrule
+23 &221&3\,687\,525\,625&13\,750\,022\,385&25&$-329\,890$\\
+29 &365&4\,618\,697\,521&17\,499\,266\,953&64&$-965\,062$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+There are $221^2$ or $365^2$ ordered products. Add $c_i c_j+d_i d_j$
+to the class of the union of supports $i,j$, discarding forbidden
+unions. For a reproducible labeling rule, send each ordered pair
+of distinct elements of the union to $(0,1)$ and use the least
+resulting mask. A singleton has label 1. Equivalent unions have
+identical sets of normalized images, and a common image proves
+equivalence. The totals at labels 1 and 3 are $C$ and $-Q$.
+The table gives the count and maximum of the remaining totals from
+this finite calculation. The coefficient is a sum over ordered products. No multiplication
+by the size of the affine orbit is called for, since the functional
+already has equal values at all members of that orbit.
+The union has size at most five because
+the two supports meet at zero. Each remaining moment is nonnegative.
+The lower inequality follows by positivity on squares.
+\end{proof}
+
+\begin{proof}[Proof of the level-three bound]
+Set $N=Q+(p-1)C$ and $W=Qp(p-1)$. By the lemma,
+\begin{align*}
+ 0&\le W G(f^2+g^2)+G((Q\Sobj-N)^2)\\
+  &\le W(Cu-Qw)+Q^2(pu+p(p-1)w)-2NQpu+N^2\\
+  &=N^2-NQ F(\Sobj).
+\end{align*}
+Both $N$ and $Q$ are positive. The argument works also when
+$F(\Sobj)=0$.
+\end{proof}
+
+\newpage
+\section{A small independent lower certificate}\label{sec:lower}
+Expand each row $(m,t)$ of Table~\ref{tab:moments} by assigning $t$
+to every invertible affine image of its support. Omitted masks have
+value zero. The printed orbits are disjoint, their nonzero values
+are at most $D=10^7$, and none contains a progression. This is
+checked by testing the representatives against all progressions and
+enumerating their images. The two objectives before division by $D$
+are $23\cdot3009065$ and $29\cdot2906420$.
+
+Index rows in order by the empty set, singletons and lexicographically
+ordered pairs. Set $M_{ij}=\mu(A_i\cup A_j)$ and
+$m=1+p+\binom p2$. The matrix here includes the integer scale.
+The following algorithm checks strict positivity directly from the
+short table, without a supplied triangular factor.
+
+\begin{lemma}\label{lem:factor}
+Both integer moment matrices $M$ are positive definite.
+\end{lemma}
+\begin{proof}
+Let $s=10^7$. Construct a lower triangular integer matrix $B$ in
+increasing row order and, within each row, increasing column order.
+For $j\le i$ put
+\[
+ z_{ij}=s^2(M_{ij}-[i=j])-\sum_{t<j}B_{it}B_{jt},\qquad
+ B_{ij}=\begin{cases}
+ \lfloor z_{ij}/B_{jj}\rfloor & j<i,\\
+ \lfloor\sqrt{z_{ii}}\rfloor & j=i .
+ \end{cases}
+\]
+Here division rounds toward negative infinity. The square root is an
+integer square root. The finite calculation gives
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$&$m$&$\min_i z_{ii}$&$b=\max_i B_{ii}$\\
+\midrule
+23&277&29\,093\,683\,885\,723\,573&31\,622\,775\,020\\
+29&436&20\,265\,619\,666\,645\,884&31\,622\,775\,020\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every pivot is positive. In $R=s^2M-BB^\top$ each diagonal is at
+least $s^2$, while $0\le R_{ij}<B_{jj}\le b$ for $j<i$ by the
+division remainder. In both cases $s^2-(m-1)b>0$. Using
+$2|y_i y_j|\le y_i^2+y_j^2$ gives
+$y^\top R y\ge(s^2-(m-1)b)\|y\|_2^2$. This proves the assertion.
+\end{proof}
+
+Consequently the normalized moments are feasible at level two. The
+cross-product differences $Qv-10^7N$ are respectively
+$2862494132160575$ and $6718388858609540$, both strictly positive.
+The standalone checker \term{tables.py} implements precisely these
+two finite calculations and reads only the printed data in
+\term{tables.json}. The Lean proof checks a separate factorization
+of the same moments.
+
+\newpage
+\section{Integer rounding and the two formulations}\label{sec:floor}
+In the list formulation of \cite{spectral}, a monomial is encoded
+by a list of natural numbers reduced modulo $p$. Moments depend
+only on the resulting residue set. The quadratic form uses list
+concatenation, and a forbidden list contains $a,a+d,a+2d$ modulo
+$p$ with $0<d<p$. There are no extra positivity constraints on
+individual moments.
+
+\begin{proposition}
+At both orders, every feasible positive level-two mask functional
+induces a feasible list functional with the same objective.
+\end{proposition}
+\begin{proof}
+Send a list $U$ to the mask $\pi(U)$ of its residues. The bit at $i$
+is set exactly when $x\bmod p=i$ for some $x\in U$. Thus lists
+with the same residue set have the same mask. Concatenation goes to
+union and $|\pi(U)|\le |U|$. For an odd prime the three residues
+$a,a+d,a+2d$ are distinct, and their endpoints sum to twice their
+middle element modulo $p$. A forbidden list therefore maps to a
+forbidden support. Pulling the mask moments back through $\pi$
+respects normalization and the entire quadratic form, including
+repetitions. Each singleton $[i]$ for $0\le i<p$ maps to $2^i$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The spectral certificates \cite{spectral} provide the respective
+inequalities \term{lasserre2\_cyclic\_ub\_p23} for order 23 and
+\term{lasserre2\_cyclic\_ub\_p29} for order 29. Dividing the list
+objectives by their positive scales gives the upper bounds
+\[
+ \frac{498175377345428762389}{71876108455047545920}<7,\qquad
+ \frac{85434934275313406456}{10069376639083481111}<9.
+\]
+These inequalities apply to rational moment vectors after clearing
+denominators. To pass to a real signed vector, mix it with weight
+$\epsilon>0$ of the normalized witness of Lemma~\ref{lem:factor}.
+On distinct supports of size at most two, the mixed matrix is
+positive definite. The affine space of normalized moments with the
+prescribed zeros is defined over the rationals. Rational approximants
+inside this space preserve positive definiteness when sufficiently
+close. Extend each approximant to lists by residue supports, with
+moments of size greater than four set to zero. Repeated supports in
+a list polynomial can be collected, so its quadratic form is
+nonnegative. Take the approximation limit and then let
+$\epsilon$ tend to zero. Thus the same uniform rational upper
+bounds hold for the real suprema.
+
+The six residues $0,1,3,4,9,10$ at 23 and the same residues with
+$12,13$ added at 29 contain no progression. The upper bounds
+and integrality give the exact capacities. The remaining
+inequalities follow from Sections~\ref{sec:upper} and~\ref{sec:lower}.
+\end{proof}
+
+\newpage
+\section{Lean 4 verification architecture}
+\subsection*{A checked digit identity}
+The lower proof uses the original integer factor $L$ at scale
+$10^5$. It checks diagonal dominance of $10^{10}M-LL^\top$.
+For the two orders the ordinary integer replays give minimum
+diagonal margins $166330204544$ and $70181066604$. The kernel needs
+only nonnegative margins. The strict-positivity argument of
+Lemma~\ref{lem:factor} uses a different factor.
+
+Let $R=2^{80}$, $C_0=2^{30}$ and $U=2^{31}$. Pad rows with zeros
+to the same length $m\le512$. Bias each signed entry by $C_0$ to
+obtain digits $0\le a_i,b_i<U$. Define
+\[
+ A=\sum_{i=0}^{m-1}a_iR^i,\qquad
+ B=\sum_{i=0}^{m-1}b_iR^{m-1-i}.
+\]
+In $RAB$ the coefficient at $R^m$ is $\sum_i a_i b_i$.
+Every coefficient is at most $m U^2\le2^{71}<R$, so no carry
+reaches the target digit. Therefore the original signed dot product is
+\[
+ \left(\left\lfloor RAB/R^m\right\rfloor\bmod R\right)
+ -C_0\Big(\sum_i a_i+\sum_i b_i\Big)+m C_0^2 .
+\]
+The proof in \term{PackedDot.lean} bounds the low remainder by
+induction. Each packed field and row sum is checked against the
+31-bit digits. Separate proofs check the tree of moments, all
+forbidden supports with nonzero value excluded, the basis and
+its distinctness, and every residual row.
+
+\subsection*{A checked orbit reduction}
+\term{Anchor.lean} puts the two anchored polynomials and
+$Q\Sobj-N$ on one column list. For a column with coefficient
+triple $(c,d,e)$ and another with $(c',d',e')$ it uses the
+coefficient $W(cc'+dd')+ee'$. Multiplication by $h$ rotates
+each block, including the singleton and constant blocks. After
+averaging, rotating both indices leaves each entry unchanged.
+Thus all row sums in a block are equal. Lean checks the rotations
+and one full row per block. This requires $25\cdot245=6125$ and
+$59\cdot395=23305$ product witnesses, respectively. Each product
+comes with a forbidden triple or an affine map to a checked
+representative. The totals at the empty set and singleton are
+bounded by $N^2$ and $-NQp$, with nonpositive bounds elsewhere.
+
+\subsection*{Replay}
+Use \term{python -I -B replay.py} with Python 3.10 or later
+and Lean 4.35.0. Each run regenerates the certificate modules,
+builds in an empty directory and checks the imported declarations
+with \term{leanchecker --fresh}. The endpoints use only
+\term{propext}, \term{Classical.choice} and \term{Quot.sound}.
+The real approximation argument in Section~\ref{sec:floor} is a
+paper argument. No formal claim is made for the stronger executable
+upper values.
+
+\newpage
+\linespread{1.02}\selectfont
+\appendix
+\section{Complete input for the independent check}
+Each moment pair gives a mask and its scaled value. In the square
+table each triple gives a mask and the coefficients in $f,g$. The
+integer mask of the empty support is zero. A representative is
+expanded by the full affine group in the first table and only by
+the indicated multiplier in the second.
+\begin{table}[ht]
+\caption{Moment representatives at scale $10^7$.}\label{tab:moments}
+\centering
+\small
+\begin{tabular}[t]{@{}rr@{}}
+\toprule
+\multicolumn{2}{c}{$p=23$}\\
+$m$&$t$\\ \midrule
+0&10000000\\
+1&3009065\\
+3&809888\\
+11&269582\\
+19&202632\\
+35&192141\\
+27&71294\\
+139&86963\\
+267&67830\\
+1035&111458\\
+16395&80072\\
+32779&45978\\
+262155&76437\\
+524299&64670\\
+2097163&74067\\
+51&41430\\
+1048595&49505\\
+\bottomrule
+\end{tabular}\hspace{.65in}
+\begin{tabular}[t]{@{}rr@{}}
+\toprule
+\multicolumn{2}{c}{$p=29$}\\
+$m$&$t$\\ \midrule
+0&10000000\\
+1&2906420\\
+3&771171\\
+11&248079\\
+19&216859\\
+35&185542\\
+515&175940\\
+27&108458\\
+139&65951\\
+267&43139\\
+523&90506\\
+2059&59857\\
+4107&65146\\
+8203&60853\\
+131083&51446\\
+262155&40951\\
+1048587&103980\\
+4194315&62516\\
+16777227&80329\\
+33554443&41547\\
+134217739&86066\\
+51&53314\\
+531&61322\\
+8211&63780\\
+8388627&69955\\
+67108883&14169\\
+99&44350\\
+2097667&29905\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{las}
+J.~B. Lasserre, \emph{An explicit equivalent positive semidefinite program
+for nonlinear 0--1 programs}, SIAM J. Optim. \textbf{12} (2002), 756--769.
+\bibitem{laurent}
+M. Laurent, \emph{A comparison of the Sherali--Adams, Lov\'asz--Schrijver,
+and Lasserre relaxations for 0--1 programming},
+Math. Oper. Res. \textbf{28} (2003), 470--496.
+\bibitem{angle}
+A.~S. Donahue and contributors, \emph{Erd\H{o}s \#142 Atlas},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/6140edf01e760e3a4d2b8382eb90b51175336caa/lab/angle16}{Angle 16,
+original cyclic moments, anchored squares and interval proofs},
+revision \term{6140edf0}.
+\bibitem{spectral}
+A.~S. Donahue and contributors, \emph{Erd\H{o}s \#142 Atlas},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/6140edf01e760e3a4d2b8382eb90b51175336caa/lab/neon_spectral_sos/lean/NeonSpectralSos}{spectral
+certificates, modules Lasserre2Certs23 and Lasserre2Certs29},
+revision \term{6140edf0}.
+\end{thebibliography}
+
+\clearpage
+\begin{table}[t]
+\caption{Anchored square data. The two blocks on the right together form
+the order-29 list, read down each block.}\label{tab:squares}
+\centering
+\small
+\begin{tabular}[t]{@{}rrr@{}}
+\toprule
+\multicolumn{3}{c}{$p=23,\ h=2$}\\
+$m$&$c$&$d$\\ \midrule
+1&60725&0\\
+3&$-10331$&8137\\
+4194305&$-2114$&$-9167$\\
+11&1753&$-10007$\\
+3145729&$-3793$&$-1296$\\
+4194309&10962&$-9783$\\
+32801&$-5328$&4023\\
+8449&$-397$&$-741$\\
+263169&$-10757$&$-291$\\
+19&749&$-1142$\\
+1572865&2771&2287\\
+4194313&3742&4737\\
+1048609&$-2463$&5029\\
+265&$-7439$&1620\\
+294913&$-7336$&$-8048$\\
+35&$-5080$&11260\\
+786433&8726&6310\\
+4194321&14411&$-16756$\\
+37&$-3981$&18722\\
+1310721&$-7591$&3432\\
+2097161&$-13814$&3343\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}rrr@{}}
+\toprule
+\multicolumn{3}{c}{$p=29,\ h=7$}\\
+$m$&$c$&$d$\\ \midrule
+1&67961&0\\
+3&$-9640$&11794\\
+268435457&$-8598$&$-1828$\\
+5&$-1778$&3046\\
+134217729&$-1158$&7419\\
+11&2549&$-779$\\
+201326593&$-1901$&2564\\
+268435461&$-2903$&6663\\
+69&3480&$-4593$\\
+41943041&757&$-10412$\\
+134217745&6227&$-8885$\\
+4113&$-9277$&$-9965$\\
+2228225&$-8991$&2766\\
+33554689&$-6892$&$-7367$\\
+16777473&$-3595$&2848\\
+8225&7319&2533\\
+2162689&2779&2941\\
+19&3098&$-801$\\
+100663297&$-9085$&$-4145$\\
+268435465&$-1080$&$-2503$\\
+261&2897&39\\
+10485761&$-4785$&11147\\
+134217793&$-1792$&5354\\
+65553&$-4954$&3783\\
+139265&$-6667$&$-7061$\\
+33558529&$-1727$&$-8240$\\
+265&$-2666$&$-12954$\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}rrr@{}}
+\toprule
+\multicolumn{3}{c}{$p=29$ (continued)}\\
+$m$&$c$&$d$\\ \midrule
+18874369&3067&$-11573$\\
+67108897&12173&$-2135$\\
+35&$-6380$&$-7715$\\
+50331649&4349&1699\\
+268435473&$-572$&19419\\
+1029&6183&$-1720$\\
+2621441&$-3909$&1745\\
+134217985&$-2472$&$-10512$\\
+1048593&$-13577$&$-2645$\\
+8705&237&$-3088$\\
+33619969&1385&$-4078$\\
+2305&$-16528$&1183\\
+67371009&8555&$-4196$\\
+2097161&2228&$-7895$\\
+515&$-157$&1806\\
+3145729&$-6851$&5623\\
+268435713&$-4919$&1801\\
+262149&$-3507$&$-35$\\
+10241&$-518$&$-4000$\\
+134283265&5714&2454\\
+145&1404&$-2862$\\
+71303169&$-930$&$-10563$\\
+33554441&9350&$-4752$\\
+16641&$-7741$&$-2946$\\
+8421377&2464&4038\\
+2097217&$-6965$&6331\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent
+\textbf{Checks on the transcription.}
+The multiplier orders are 11 and 7. Expansion gives $1+20\cdot11$
+and $1+52\cdot7$ distinct supports. The singleton at zero is fixed
+and is counted once. The moment table gives 6349 and 18097 nonzero
+entries, including the empty support. To check the data with no
+Lean installation, run \term{python -I -B tables.py} alongside
+\term{tables.json}. The coefficient totals in Lemma~\ref{lem:dual}
+and the minimum radicands in Lemma~\ref{lem:factor} are useful
+intermediate comparisons.
+\end{document}

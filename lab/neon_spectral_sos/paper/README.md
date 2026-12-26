@@ -12,7 +12,7 @@
 ## Summary of Machine-Checked Results
 
 1. **Unconditional All-$N$ Lasserre Lower Bound:** $L_2(H_3(N)) \ge N^{2/3}/2$ for every $N \ge 1{,}000$, proved inside zero-Mathlib Lean 4.35.0 across 5 independent Lean kernels.
-2. **Exact Cyclic Prime Landscape & First Prime Integrality Gap:** $L_2(\mathbb{Z}_p) = \operatorname{cap}_3(\mathbb{Z}_p)$ for every prime $5 \le p \le 37$, and the first prime integrality gap occurs at $p = 41$ ($9 < 10.293788 \le L_2(\mathbb{Z}_{41}) \le 10.848255$).
+2. **Cyclic capacities and integer floors.** For primes from 5 through 37, $\lfloor L_2(\mathbb{Z}_p)\rfloor = \operatorname{cap}_3(\mathbb{Z}_p)$. The first prime gap surviving the floor occurs at 41. [The unrounded optimum exceeds capacity at 23 and 29](../../angle16_kernel/README.md).
 3. **Interval Thresholds & 0-Axiom Avoider–Enforcer Parity Paradox:** Interval $L_2(H_3(N))/N < 0.400$ at $N = 28, 29$ and a zero-axiom formalization of the non-monotone 3-AP Avoider–Enforcer parity flip.
 
 ## Rebuild Command
