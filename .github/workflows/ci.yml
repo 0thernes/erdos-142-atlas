@@ -290,8 +290,7 @@ jobs:
       - name: Install elan and Lean 4.35.0
         run: |
           free -h || true
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          bash "$GITHUB_WORKSPACE/scripts/install_ci_lean.sh" leanprover/lean4:v4.35.0
       - name: Check the finite cutoff-doubling theorems
         working-directory: lean
         run: lake env lean -DwarningAsError=true ../lab/CutoffDoubling.lean

@@ -2,6 +2,7 @@ name: Cutoff 19 rigidity
 on:
   push:
     paths:
+      - "scripts/install_ci_lean.sh"
       - "lean/lakefile.toml"
       - "lean/lean-toolchain"
       - "lean/Erdos142Core.lean"
@@ -32,5 +33,5 @@ jobs:
       - name: Build the pinned Lean proof
         working-directory: lean
         run: |
-          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          bash "$GITHUB_WORKSPACE/scripts/install_ci_lean.sh" "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lake" build Cutoff19LayerFull

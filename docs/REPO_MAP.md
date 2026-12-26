@@ -41,7 +41,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `.editorconfig` | config | 1 | 355 | editor whitespace and encoding settings |
 | `.env.example` | config | 1 | 521 | an example of local environment settings |
 | `.gitattributes` | config | 1 | 960 | Git file and line-ending rules |
-| `.github` | config | 34 | 102,092 | the workflows, issue templates and labels |
+| `.github` | config | 34 | 101,358 | the workflows, issue templates and labels |
 | `.gitignore` | config | 1 | 1,479 | files excluded from version control |
 | `.gitleaks.toml` | config | 1 | 845 | rules for scanning the tree for exposed credentials |
 | `.python-version` | config | 1 | 5 | the Python version used by the project |
@@ -56,7 +56,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `BOUND_ZOO.csv` | generated | 1 | 258,924 | the live bound register with proof status |
 | `CHANGELOG.md` | front-door | 1 | 268,763 | the version history |
 | `CITATION.cff` | config | 1 | 2,248 | the citation metadata |
-| `CLAIMS.md` | generated | 1 | 682,439 | the falsifiable claim ledger |
+| `CLAIMS.md` | generated | 1 | 682,811 | the falsifiable claim ledger |
 | `CLAUDE.md` | front-door | 1 | 11 | agent entry point for Claude-family tools |
 | `CODE_OF_CONDUCT.md` | config | 1 | 1,583 | the contributor covenant |
 | `CONTRIBUTING.md` | front-door | 1 | 3,182 | the direct-to-main contribution workflow |
@@ -73,12 +73,12 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `HARDENING_LOG.md` | register | 1 | 119,125 | the record of hardening runs and issues |
 | `HYPOTHESES.md` | register | 1 | 12,051 | the hypotheses T1-T5, O-C1, D1/D2 and the conjectures |
 | `INDEX.md` | front-door | 1 | 22,986 | index of canonical files and their roles |
-| `LEAN_WILLS.md` | generated | 1 | 979,057 | the disposition ledger: a lean will for every open item |
+| `LEAN_WILLS.md` | generated | 1 | 979,235 | the disposition ledger: a lean will for every open item |
 | `LICENSE` | config | 1 | 11,358 | the Apache-2.0 licence for the whole repository |
 | `LICENSES` | config | 1 | 149 | the licence texts of vendored material |
 | `LIMITATIONS.md` | front-door | 1 | 5,386 | what the atlas does not claim |
 | `LINK_STATUS.tsv` | config | 1 | 2,237 | the link-check record of the white-paper pack |
-| `MANIFEST.sha256` | config | 1 | 1,166,612 | the SHA-256 manifest of every tracked file |
+| `MANIFEST.sha256` | config | 1 | 1,170,775 | the SHA-256 manifest of every tracked file |
 | `MEGA_REPORT.md` | archive | 1 | 26,439 | retained output or note without a current generator |
 | `MYTHS.md` | register | 1 | 5,831 | the misreadings the atlas corrects |
 | `NOTICE` | config | 1 | 2,538 | the copyright notice and third-party licence summary |
@@ -87,7 +87,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `PREREGISTRATION.md` | archive | 1 | 2,140 | retained output or note without a current generator |
 | `PROGRAMS.md` | register | 1 | 13,582 | the research programs with first experiments and value of information |
 | `README.md` | front-door | 1 | 146,207 | the front door: the problem, the frontier and the map |
-| `RELEASE_MANIFEST.sha256` | config | 1 | 1,166,771 | the SHA-256 manifest of the release assets |
+| `RELEASE_MANIFEST.sha256` | config | 1 | 1,170,934 | the SHA-256 manifest of the release assets |
 | `RELEASE_v0.11.0.md` | archive | 1 | 2,046 | retained output or note without a current generator |
 | `REPLICATION.md` | front-door | 1 | 5,372 | how to reproduce the verification chain |
 | `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 53,562 | the prior GLM atlas sweep |
@@ -108,7 +108,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `atlas-suite` | site | 2808 | 142,668,227 | the public four-atlas views, shared catalogue ledger and refresh tooling |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 3,127 | the machine-readable registers and their manifests |
-| `docs` | front-door | 142 | 2,962,548 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 142 | 2,962,792 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,654 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 306 | 5,625,052 | another lane's code, data and certificates |
@@ -121,7 +121,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
 | `justfile` | tooling | 1 | 5,486 | the one-word command recipes |
-| `lab` | tooling | 3602 | 131,526,117 | the computational lab: exact values, certificates and regression tests |
+| `lab` | tooling | 3602 | 131,527,480 | the computational lab: exact values, certificates and regression tests |
 | `lean` | tooling | 657 | 61,170,705 | the canonical Lean project and its finite theorems |
 | `llms.txt` | archive | 1 | 5,713 | retained output or note without a current generator |
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
@@ -138,14 +138,14 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `requirements.lock` | config | 1 | 24,027 | the hash-locked dependency set |
 | `requirements.txt` | config | 1 | 969 | the pinned build and audit dependencies |
 | `research_notes` | evidence | 343 | 18,121,062 | the research notes of another lane, kept as written |
-| `scripts` | tooling | 81 | 1,461,629 | the generators, checkers and audit scripts |
+| `scripts` | tooling | 82 | 1,462,934 | the generators, checkers and audit scripts |
 | `seats` | seat | 61 | 2,085,685 | one charter and report per contributing lane |
 | `site` | site | 21 | 1,556,264 | the GitHub Pages sources for the research dossier |
 | `tests` | tooling | 1 | 5,478 | regression tests for the replay scripts, including SP-13(c) negative controls |
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
 | `verify_halves.py` | evidence | 1 | 3,362 | the independent verifier of that experiment |
-| `white-paper` | publication | 19 | 15,222,940 | the canonical multi-format white-paper pack |
+| `white-paper` | publication | 19 | 15,249,255 | the canonical multi-format white-paper pack |
 
 ## Duplicate content
 

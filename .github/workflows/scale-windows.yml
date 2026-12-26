@@ -4,6 +4,7 @@ on:
     branches: [main]
     tags: ['v*']
     paths:
+      - "scripts/install_ci_lean.sh"
       - 'lab/scale_windows/**'
       - '.github/workflows/scale-windows.yml'
       - 'lab/verify_scale_package.py'
@@ -27,8 +28,7 @@ jobs:
       - name: Install the Lean version pinned by the package
         working-directory: lab/scale_windows
         run: |
-          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          bash "$GITHUB_WORKSPACE/scripts/install_ci_lean.sh" "$(cat lean-toolchain)"
           "$HOME/.elan/bin/lean" --version
       - name: Rebuild the 16 Lean core modules and compare axiom reports
         working-directory: lab/scale_windows

@@ -17,7 +17,7 @@ the diagram shows the structure and this table shows the size.
 | erdos142-opus-computation | 306 |
 | neon4-dossier | 269 |
 | docs | 142 |
-| scripts | 81 |
+| scripts | 82 |
 | (root files) | 80 |
 | seats | 61 |
 | mcode-lab | 48 |
@@ -37,4 +37,4 @@ the diagram shows the structure and this table shows the size.
 | examples | 1 |
 | reports | 1 |
 | tests | 1 |
-| **total** | **9233** |
+| **total** | **9234** |

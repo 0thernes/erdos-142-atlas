@@ -7,7 +7,7 @@ on:
             "docs/research/interrupted-audit/FullLimit.lean", "docs/research/interrupted-audit/check_full.py",
             "docs/research/interrupted-audit/CountDoubling.lean", "docs/research/interrupted-audit/RawCount.*",
             "docs/research/interrupted-audit/AtlasStatements.lean", "docs/research/HistoricalFindings.lean",
-            ".github/workflows/grok-lean-mathlib.yml"]
+            "scripts/install_ci_lean.sh", ".github/workflows/grok-lean-mathlib.yml"]
 permissions:
   contents: read
 jobs:
@@ -23,13 +23,11 @@ jobs:
       - name: Cache the Lean toolchain
         uses: actions/cache@v6
         with:
-          path: ~/.elan
-          key: elan-${{ hashFiles('grok-dossier/lean-ci/lean-toolchain') }}-${{ runner.os }}
+          path: ~/.elan/toolchains
+          key: lean-toolchains-${{ hashFiles('grok-dossier/lean-ci/lean-toolchain') }}-${{ runner.os }}
       - name: Install elan
         run: |
-          if [ -x "$HOME/.elan/bin/lake" ]; then echo "$HOME/.elan/bin" >> "$GITHUB_PATH"; exit 0; fi
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          bash "$GITHUB_WORKSPACE/scripts/install_ci_lean.sh" "$(cat lean-toolchain)"
       - uses: actions/cache@v6
         with:
           path: grok-dossier/lean-ci/.lake
