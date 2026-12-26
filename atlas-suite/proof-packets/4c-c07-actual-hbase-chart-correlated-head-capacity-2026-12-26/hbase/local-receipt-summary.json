@@ -1,0 +1,459 @@
+{
+  "aggregate_actual_chart": true,
+  "continuous_hbase_closed": false,
+  "modules": [
+    {
+      "exit": 0,
+      "log_sha256": "d0d8ff8c8965e417c31ee91287dfcc0e1545a8f431cacf586b2cfaab2005bbe6",
+      "module": "C07HBaseIntegerNodeDraft",
+      "named_axioms": {
+        "C07HBaseIntegerNode.cellNum_rat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseIntegerNode.node_check_from_int_contract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "9580cb0c862c6159389afb024584daea8176b7eca86c3ea3bef01e15fb9fa8d4",
+      "receipt_sha256": "cc368652ff29c2bcecc4472bae24495dfa0c41aa7661b26c0f580ec4b9e6a070",
+      "source_sha256": "bec5db273822701e886e9db98d6c66146d843c20ee728ee88b2692e17ede9333"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "9ed2b633206f3acc2fe0b51162365fad49f76a15132af85681ba888ca8e9ea92",
+      "module": "C07HBaseCorrectionDraft",
+      "named_axioms": {
+        "C07HBaseCorrectionDraft.anti_deriv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionDraft.antiterm_deriv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionDraft.signed_chart_from_correction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "af056fdfe129d01facbf45424ea3e52a08a6711285960db5513b79b3ca944afd",
+      "receipt_sha256": "91e14fba7e4d1f7e05a925a64e341d886609bd8a46265699f823c83b3daeb2c3",
+      "source_sha256": "38e0382e79c65242d68c77d15f48b85686f790cec5b52dd910bb67855a92c9d6"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "0331fbf1d7fb70a922518a0e04ad755e007cc78cec1d4d3295ce4ead78f3205e",
+      "module": "C07HBaseCorrectionPieces",
+      "named_axioms": {
+        "C07HBaseCorrectionPieces.chiMinusPoly_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPieces.chiPlusPoly_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPieces.minusNegY_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPieces.minusPosY_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPieces.plusNegY_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPieces.plusPosY_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "22881af2c379bada4987ded37049b169add065258f7c2068fb976dee6fc2b8b1",
+      "receipt_sha256": "58be174f1ffd7cecae00fde7a8246378fb9bd673d41a173a3d95743d4126f334",
+      "source_sha256": "8cbddcfe6606af999a88ea5352f468285df0f2e3f29a794a8897028fad484543"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "9c67dd4a77a2009f4202b02f1a27054b11a359198d15efb0c50712a4b6b2e4f9",
+      "module": "C07HBasePieceIntegral",
+      "named_axioms": {
+        "C07HBasePieceIntegral.W_main_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBasePieceIntegral.W_poly_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBasePieceIntegral.clip_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBasePieceIntegral.poly_Ioo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBasePieceIntegral.poly_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBasePieceIntegral.poly_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBasePieceIntegral.term_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "42eface8c551047d8f886f3021d87351e20d895b0d34ecded42098f04761d7d2",
+      "receipt_sha256": "ad296992c97546aba3d2719d37a5b6bd7514c544e51cafba898fb135002a2d34",
+      "source_sha256": "7157470f1a6a6e4a3a5a0bb95d2cd59125880952ee3cc39c113cc2ec22e9214a"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "8d1fe9b32233bfaece3ba05107eb825312bcaee30273ab379983069c1787a6a6",
+      "module": "C07HBaseCorrectionPartition",
+      "named_axioms": {
+        "C07HBaseCorrectionPartition.chiPart_negative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPartition.chiPart_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPartition.correction_partition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPartition.mainPart_negative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseCorrectionPartition.mainPart_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "c5ce93beec24cdf800864b1567befcb704c219e2929b965032fcaa95e19a8b8f",
+      "receipt_sha256": "67b704617dc2330400cc331662bcfd41367f3081e48dba2ec97fcd40ed76b760",
+      "source_sha256": "e47f4c10acb56cd521f748215a262b4982dc4f68777ea0c7c16668217032faa6"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "7e01a75964312bf0b5d89502529d48ff807aaa0f862741957af435755d33c32e",
+      "module": "C07HBaseClippedCorrection",
+      "named_axioms": {
+        "C07HBaseClippedCorrection.W_domain_on_main": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClippedCorrection.chi_indicator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClippedCorrection.correction_clipped": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClippedCorrection.correction_indicators": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClippedCorrection.mainEval_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClippedCorrection.main_indicator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClippedCorrection.mfunc_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClippedCorrection.poly_Ioo_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "5e23c89b4f8ff08d690168ee1d7732d1c047a39e56414c28254bd8519e6648da",
+      "receipt_sha256": "8101f550c43eeb79277fabab02026ba5e952b3c0aa17cd493b28b3c340df4efc",
+      "source_sha256": "d953beaf1838a805be57665b541d5b964f1af767d68813dd72ea76d09c8c25cd"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "c442cb43dea836c5e6ef9140c8fd31b184b89c329c62ac266eebf3bca25e9525",
+      "module": "C07HBaseKernelClipped",
+      "named_axioms": {
+        "C07HBaseKernelClipped.signedKernel_clipped": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "d8f7895f70f56bf88d02ef1e0650e7d0fbe5c779b881314e3f1de4fc90c2c2dc",
+      "receipt_sha256": "955dbe602f06ddb9c0aa8180a5ca41b68601d992b0f543afb6344496959dadd9",
+      "source_sha256": "5efdd361733e79809fc44698cd70f76ccbb9f45d17d21da1f3d4aa24b443b911"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "0794e72fe0b30db5e0758f00d89162670d15b58b1dce4418d3cb406a7c228314",
+      "module": "C07HBaseClipEval",
+      "named_axioms": {
+        "C07HBaseClipEval.clippedEval_empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClipEval.mainEval_empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClipEval.negative_geom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseClipEval.polyEval_empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "f584e08f2d78c613c73d3cf18197517552d684d02ba7de5eb73b6caae2dd9092",
+      "receipt_sha256": "7e3cb3b1d8e9c5066fa82a79f8542bc849ac14ab43a5c20afd2d633a8983175d",
+      "source_sha256": "2bdcf6669c00fbf8298568fb75edc14e3b442afc651259fa0babf13e366e4fe5"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "3e0f7de80724615cb5f496593041d28ab70a4ddc2574c7623dfd49fb2b4e8e55",
+      "module": "C07HBaseChartLow",
+      "named_axioms": {
+        "C07HBaseChartLow.chart0_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartLow.clipped_pos_low": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "37a6ac44b44648d94aea3e07bcfeef3983c05dd5044b0814729f30cbe31c8f6c",
+      "receipt_sha256": "e68cec197e6425b6e81dfc4799e8d9ee07309281b9fbd3767163be88e6ae8556",
+      "source_sha256": "f43e7b709c0eb73572d5322221c131c56f45a0f8ab71745eda3e4a0fb4de22d8"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "cc1523ff2929112272a8081be79a22e6647ae98f8098bb80de0c701bf9801ca5",
+      "module": "C07HBaseChartNeg",
+      "named_axioms": {
+        "C07HBaseChartNeg.chart1_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartNeg.chart2_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartNeg.clipped_pos_above": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "a12e2e67869be0ca46a582a16c8f24353ca5ee328b6e85f232baa9122fbb9c6d",
+      "receipt_sha256": "afa01056e0c73f6ee38045a67951f57f3e6b9e69e610057b30f6a1a4e85e9cc8",
+      "source_sha256": "3aa89ba719e9d2e4972e852b89f5601ef46b0093d3f16374df2eab036cbfaf3d"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "8da27483a89ce281b2f8f9cd29eda51630002482c6ba02f2c0b0227338f1b0ed",
+      "module": "C07HBaseChartPosHelpers",
+      "named_axioms": {
+        "C07HBaseChartPosHelpers.clipped_neg_above": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartPosHelpers.clipped_pos_after": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartPosHelpers.clipped_pos_inside": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartPosHelpers.clipped_pos_strip": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartPosHelpers.positive_geom_high": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseChartPosHelpers.positive_geom_low": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "f6ee30d1a0322bb3da9059d470ffcc88094384722308615d74c7c6e351eda45c",
+      "receipt_sha256": "4cbc54a6485e206742842e120509c4c856f140f11980621c5f9e0c0a3d356bb2",
+      "source_sha256": "11f58004221ab8cfc9fd2208c95ba9e260a2a66b91c3fa4f36dae0cedfb2699f"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "dbd445bf5b32edd9e38e48d293fab7c542f45fb05ec43ea0d1ba403865e0f983",
+      "module": "C07HBaseChartPos3",
+      "named_axioms": {
+        "C07HBaseChartPos3.chart3_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "9c9917fa97a4d4be9fc7ab89e4ee84a83c9d967b3c3e3110d9573ac47b1e3afb",
+      "receipt_sha256": "99364baa077f3b7d2b1fdcf367347147bccf52b58f0131b1b0a7ac51afc5143f",
+      "source_sha256": "7b430a646529d2c332f5366c9d69da5db9f7b8d950877f53020bf957644ef18f"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "ca46d3f237532e05c22dcd06235d0771ead89ae094accb2e6909bcd4d05e47b2",
+      "module": "C07HBaseChartPos4",
+      "named_axioms": {
+        "C07HBaseChartPos4.chart4_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "3c0279d878fd77624086723e42255e791c9a2322e59fd45505b05ccf1dca1d7e",
+      "receipt_sha256": "ad376841e3d84acdca4fe24c0c4aafd8576e20c947676d341d7486f17737dfb8",
+      "source_sha256": "3a1a74362bc5b9d0e5dd90d0186f34d47ed4bb2f88abc74ae1fa4ba6807dc6e0"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "6a9b12a65aa11c79183609dfe6a2a788f135c1d60ed3a5cac7cb6388f5cc9292",
+      "module": "C07HBaseChartPos5",
+      "named_axioms": {
+        "C07HBaseChartPos5.chart5_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "59b2f82b28efa37f5f81d41c67218dfc5758219b74b0205eb10decf85258f725",
+      "receipt_sha256": "dac710f3790a39e25128a65def432f7d4cd4e6c4a217f0138ba6d58ba98553cf",
+      "source_sha256": "5cf4098a6ca2df0fcaf5e811ceb67b78ca1eaf6be383d934355f37084fb9f6ca"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "7f100bf8530b36b33fd9ce3429325133ef95d822779d5c015a32c850d1e20439",
+      "module": "C07HBaseChartPos6",
+      "named_axioms": {
+        "C07HBaseChartPos6.chart6_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "dde5329eb7c75fbba3af8713dd03b14fb63a59024364c264491169e8de673b49",
+      "receipt_sha256": "8530f6f2104585c6314af6547de389c6c055961efe664d439da37821fc8a8666",
+      "source_sha256": "e821b7068f196ebccc2be8f135c9cc2aec72ffea152d349f12a52303dd393018"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "b8027106ed22d218be695765be95fe68c3dac33f259752b648ab1a88be599545",
+      "module": "C07HBaseChartPos7",
+      "named_axioms": {
+        "C07HBaseChartPos7.chart7_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "2c0a7ab873d83f9852610f505d0c90296fcee0a9099222b7bb94f354d1212386",
+      "receipt_sha256": "37bf1e23628a367383cfad822ff031d5d79fa322238ba7262ceb24419fccc09d",
+      "source_sha256": "f2aff8dc7abe7576610fae0b7df18bc5abc990d1d0ab1324c65bc9ab29c17d5b"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "d2e974a45beec2f6ac8116faaaf8d30d753d35068d3f381ca88e65b54d11cc36",
+      "module": "C07HBaseActualChartIdentity",
+      "named_axioms": {
+        "C07HBaseActualChartIdentity.actualChartIdentity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseActualChartIdentity.actual_node_floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseActualChartIdentity.chartAt_identity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07HBaseActualChartIdentity.choose3_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "cd977452b9951d96bea11a654055cc5e7345294b994e4cb5cdfeb1e3748d8ea5",
+      "receipt_sha256": "041a2fb99cea57be38c3fba5d7ecf76d5ae7fd614ccace4ed53d8598a9adc9ce",
+      "source_sha256": "9d1760e519a393897133b10687567952003ababc0ff3bafc537cebed37daba70"
+    }
+  ],
+  "node_reflection_closed": false,
+  "scope": "Exact recorded local compilation fingerprint metadata only; no fresh kernel replay or raw source/draft publication",
+  "source_manifest_sha256": "bb9d33bdc38bb96faa5953052210a268c949f7760c113ee0d60e228f5a424993"
+}

@@ -1,0 +1,33 @@
+{
+  "arbitrary_terminal_volume_count": 861,
+  "arc_lift_count": 268,
+  "grid3_cases": 360,
+  "head_points": 144,
+  "negative_edges": 1252,
+  "negative_mutation_rejected": true,
+  "ordered_APs": 11104,
+  "slice_sizes": [
+    53,
+    57,
+    51,
+    52,
+    58,
+    56,
+    47,
+    53,
+    43,
+    53,
+    49,
+    58,
+    67,
+    51,
+    60,
+    53
+  ],
+  "source_manifests": {
+    "Dot-C07-FullSupportTerminalArcBarrier-2026-12-26": "5e904b99a719db0a61001c09a18e360e5db07f115252919d4725b8cd68d62f79",
+    "Dot-C07-HistoryTerminalCoding-2026-12-26": "2eb838f7d89e6d08655a23abb5bbe3cfd2ba000c24fc119da5f560736550c2d0",
+    "Dot-C07-PrefixShift-ConstructiveBlock-2026-12-26": "fd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db"
+  },
+  "two_point_edges": 104
+}

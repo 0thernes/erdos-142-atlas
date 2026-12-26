@@ -1,0 +1,93 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact two-row attainment in correlated physical head geometry}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+We realize the sharp scalar profile of the preceding
+two-row upper bound in an actual correlated continuous
+head set. The exact two-row optimum is $7/24$ even
+with arbitrary initial high count. This proves a new
+finite-block constructive volume rate, but remains
+strictly below the incumbent asymptotic transfer rate.
+\end{abstract}
+\maketitle
+\section{Actual two-row optimum}
+Use the preceding negative-first-head-carry-safe geometry,
+including arbitrary physical preimage-sheet selections,
+all ordered AP orientations and nonconstant two-torsion
+triples. Allow any fixed common initial $k\ge0$ highs.
+The companion upper bound $7/24$ is a theorem for
+all such two-row sets. We now attain it.
+
+Choose first-row shift $a=0$. At a first low relative
+coordinate $u\in(0,1/2)$ retain the full physical
+preimage, under the current suffix map $T^k$, of
+the second transformed interval
+\[
+ (1/2,1/2+f(u)),\qquad
+ f(u)=\min(1/2,1/6+u).
+\]
+At a first high relative coordinate $v\in(0,1/4)$
+(first representative $1/2+v$), retain instead the
+full preimage under $T^{k+1}$ of
+\[
+ (1/2,1/2+g(v)),\qquad
+ g(v)=\min(1/2,2/3-2v).
+\]
+Retain all physical first-row sheets. Both second-row
+shifts are $1/4$: their allowed upper-low and high
+union is $(1/2,1)$, apart from the common boundary
+$3/4$. Remove that boundary and any preimages
+(point fibers of zero measure); this changes no
+volume and only makes safety easier.
+
+If the first-row histories in a physical AP agree,
+the second-row affine map is common across the three,
+and all the transformed representatives belong to an
+interval of length $1/2$. Hence the integer real
+midpoint defect lies strictly between $-1$ and $1$,
+and cannot be negative. If instead the first-row
+carry is negative at a differing bit, the root pattern
+is low-high-low, and $u+w=2v$ for the relative first
+coordinates. At the second physical AP coordinate,
+apply the common $T^k$ to all three points.
+Writing $U,W$ for endpoint representatives and $V$
+for the midpoint after its additional high map,
+the AP equation becomes
+\[
+ U+W+V\equiv1/2\pmod1.\tag{1}
+\]
+But those three transformed intervals all start at
+$1/2$, so their sum lies strictly between $3/2$ and
+$3/2+f(u)+f(w)+g(v)\le5/2$. The last inequality is
+the exact scalar witness condition, since
+$f(u)+f(w)\le1/3+u+w$ and
+$g(v)\le2/3-2v$. There is no number congruent to
+$1/2$ in this open range. Thus the purported negative
+root AP is impossible.
+
+Haar preservation gives total physical volume
+$\int f+\int g=7/36+7/72=7/24$,
+independently of $k$. This is an actual head-safe set,
+not a claim about the previously analyzed scalar
+relaxation alone. We have proved
+\[
+ S_2^{(k)}=7/24 \quad(k\ge0),
+\]
+where the superscript denotes common initial high count
+and optimization includes all allowed two-row trees.
+The strict improvement $\sqrt{7/24}>1/2$ in the
+block's head-volume rate is still below $r_*$.
+The mixed-count concatenation capacity theorem applies:
+repetition need not have fixed high count.
+Appending one final fixed transformed arc and trimming
+gives the geometric signed-height requirements as
+in the earlier Fubini theorem; the separate fixed-block
+integer transfer is not reproved here.
+
+\end{document}

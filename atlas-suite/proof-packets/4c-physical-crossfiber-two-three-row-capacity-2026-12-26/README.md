@@ -1,0 +1,9 @@
+# Correlated physical head fibers: exact local cap, two-row optimum, and three-row cap
+
+Four independently reviewed exact mathematical components, with own TeX proof sources and standalone exact arithmetic.
+
+1. Physical sheet cross-fiber: for actual common-history preceding APs, negative low-high-low physical lift requires j+l=2h+1 modulo 2^k; truncated translate argument and sheet averaging prove L_x+L_z+2H_y≤1 and final-row volume cap1/2. Local sharpness and pointwise saturation midpoint concavity, not iteration.
+2. Two-row cap and actual attainment: compact prime-grid circle sumset inequality, arbitrary physical sheets and exact f/g integration give ≤7/24. Actual correlated open-head intervals (.5,.5+f/g) with common lower endpoint produce matching volume. Thus S2^(k)=7/24 for EVERY common initial high count k within stipulated negative-first-head-carry architecture, including repeated endpoints. Repeat rate sqrt(7/24) below conservative r*, not a global record. Conditional fixed-block signed-height transfer not reproved.
+3. Three-row cap: exact uniform-marginal prescribed-sum coupling for translated three-quarter arcs, four residue laws and physical sheet lifting; cross-history two-row suffix mass ≤3/4. With exact two-row cap yields S3≤19/96, scalar relaxation sharp but actual attainment NOT established. Root >r* and <1/sqrt2. Last-row/last-two/last-three slicing cannot tensorize into asymptotic cap, and no global 4c lower or upper bound.
+
+The three-row source includes a separately sealed editorial target equation clarification, not changed proof. Source fingerprints and review provenance revalidated. Four portable arithmetic tables match exact archived results; original predecessor reads performed privately and represented by archived pins only. Own mathematical TeX source, no unverified PDF rebuild, raw protected source, binaries, external acceptance or Lean claim. Run python -B verify.py.

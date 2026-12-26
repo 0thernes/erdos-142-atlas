@@ -1,0 +1,49 @@
+{
+  "mixed_reset_rows": [
+    [
+      1,
+      8,
+      {
+        "0": 4,
+        "1": 4
+      },
+      32
+    ],
+    [
+      2,
+      64,
+      {
+        "0": 16,
+        "1": 32,
+        "2": 16
+      },
+      1024
+    ],
+    [
+      3,
+      512,
+      {
+        "0": 64,
+        "1": 192,
+        "2": 192,
+        "3": 64
+      },
+      32768
+    ]
+  ],
+  "restored_lower_quarter_mutation": [
+    144,
+    {
+      "0": 64,
+      "1": 64,
+      "2": 16
+    },
+    11104,
+    2400,
+    104
+  ],
+  "source_manifests": {
+    "Dot-C07-PhysicalTerminalFubini-2026-12-26": "c066a9e54a9ed7a64ad261ec000359175d6b8d309a83949f8597267825fb74be",
+    "Dot-C07-PrefixShift-ConstructiveBlock-2026-12-26": "fd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db"
+  }
+}

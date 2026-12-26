@@ -1,0 +1,171 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{An exact capacity characterization for correlated head safety}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+We prove unrestricted correlated head-safe blocks concatenate
+with exactly multiplicative physical volume, even when their
+histories have different high counts. The optimal volume
+therefore has a genuine asymptotic capacity, equal to the
+supremum of finite-block volume roots. Restricting to
+single-count blocks loses only a subexponential factor.
+This sharpens the preceding physical-terminal slicing
+reduction and separates delayed carry repair from safe-prefix
+renewal. It does not evaluate the remaining capacity or
+improve the present numerical 4c bound.
+\end{abstract}
+\maketitle
+
+\section{Definitions}
+Use exactly the maximal binary affine geometry of the
+companion physical-terminal Fubini reduction: arbitrary
+prefix shifts $a\in[0,1/4]$, disjoint transformed heads
+$L=(a,a+1/2)$, $H=(a+1/2,a+3/4)$, high suffix map
+$T(u)=1/2-2u\pmod1$ and low suffix identity.
+A measurable head set $X$ of depth $d$ is safe if no
+ordered physical torus progression (including
+nonconstant two-torsion triples) has negative real carry
+at its first differing history bit. This property is
+intrinsic to the first differing bit: all preceding
+history bits are common and earlier real carries are zero.
+Write $S_d$ for the supremum of physical Haar volumes
+of such $X$, now optimized over all depth-$d$ trees.
+For a fixed total high count $k$, write $R_{d,k}$ for
+the corresponding supremum restricted to points with
+exactly $k$ highs, and $R_d=\max_{0\le k\le d}R_{d,k}$.
+Set $S_0=R_0=1$.
+
+\section{Exact concatenation}
+\begin{theorem}
+For any safe depth-$d$ block $X$, and any choice, for
+each history $A\in\{0,1\}^d$, of a safe depth-$e$ block
+$Y_A$ (on its own arbitrary prefix tree), the set
+\[
+ Z=\bigcup_A \{(x,y): x\in X\cap P_A,\quad
+              (T^{\#1(A)})^{\times e}(y)\in Y_A\}
+\]
+is safe in a depth-$(d+e)$ tree, with exact volume
+\[
+ |Z|=\sum_A|X\cap P_A|\,|Y_A|.
+\]
+In particular a common choice $Y$ gives $|Z|=|X||Y|$,
+without any condition on the counts of $X$ or $Y$.
+\end{theorem}
+\begin{proof}
+Use $X$'s first $d$ rows. After each complete history
+$A$, attach $Y_A$'s tree, with transformed coordinates
+as in the definition. This is an allowed prefix tree:
+the full transformation at each later row is the
+composition of $T^{\#1(A)}$ with the accumulated high
+maps in that attached subtree.
+
+Suppose a physical torus AP in $Z$ had negative first
+differing bit. If that bit occurs in the initial $d$ rows,
+the three physical head projections are a negative triple
+in $X$, contradiction. They are nonconstant because
+their histories diverge. Otherwise their initial complete
+histories coincide, say $A$; their later physical
+coordinates are transformed by the same affine map
+$(T^{\#1(A)})^{\times e}$. Integer affine maps preserve
+the midpoint equation even on the torus. If the alleged
+first differing bit occurs in the attached block, its
+real carry in those transformed representatives is
+precisely the offending real carry in $Y_A$.
+The transformed AP cannot be constant since its
+histories diverge. This contradicts safety of $Y_A$.
+There is no third possibility. Notably, when initial
+histories differ with a nonnegative first carry, later
+signs are irrelevant to this gate; requiring their
+three accumulated maps to agree would be unnecessary.
+
+For each fixed initial head $x$, the attached suffix
+physical volume is $|Y_A|$ by Haar preservation of
+the surjective integer affine map. The initial
+history pieces are disjoint. Fubini gives the stated
+formula, including arbitrary correlated measurable
+$X$ and $Y_A$.
+\end{proof}
+
+\begin{corollary}
+$S_{d+e}\ge S_dS_e$ and
+$R_{d+e,k+l}\ge R_{d,k}R_{e,l}$.
+Moreover
+\[
+ \mathcal R:=\lim_{d\to\infty} S_d^{1/d}
+ =\lim_{d\to\infty}R_d^{1/d}
+ =\sup_{d\ge1}S_d^{1/d}=\sup_{d\ge1}R_d^{1/d},
+ \qquad 1/2\le\mathcal R\le3/4.
+\]
+\end{corollary}
+\begin{proof}
+Take the common suffix block and approach each
+supremum arbitrarily closely. Counts add for the
+single-count case, yielding supermultiplicativity of
+both $S_d$ and $R_d$. The all-low history gives
+$2^{-d}\le R_d\le S_d$, and total head volume is
+$(3/4)^d$. Every measurable safe head set partitions into
+$d+1$ count layers, themselves safe. Thus
+\[
+ R_d\le S_d\le(d+1)R_d .
+\]
+Apply the elementary superadditive limit lemma to
+$\log S_d$ and $\log R_d$: for fixed $m$ write
+$d=qm+r$, $0\le r<m$, use $S_d\ge S_m^qS_r$,
+and likewise for $R_d$. Taking the supremum over $m$
+proves each limit equals its respective supremum.
+The polynomial comparison gives equality of limits.
+\end{proof}
+
+\section{Consequences for the remaining search}
+The physical-terminal Fubini theorem identifies the
+arbitrary-fiber negative-head volume supremum with
+$S_d$. Its restricted-arc lower comparison $S_d/4$
+and upper comparison $S_d$ therefore share exactly
+the same capacity $\mathcal R$. One uniform-count
+correlated finite block is enough to approximate this
+capacity as closely as desired. Even without extracting
+a count layer, one mixed-count safe block of volume $v$
+repeats at rate $v^{1/d}$ by the concatenation theorem.
+Appending the same transformed arc of width $1/4$ only
+once, after the final repetition, costs exactly $1/4$,
+not $4^{-m}$.
+
+For the previously used signed-height block-to-integer
+transfer, compact trimming of the fixed final block
+gives a positive first-exception gap and the small
+defect step tube, as established in the Fubini companion.
+If the transfer theorem is applied with those arbitrary
+compact measurable sets, a finite safe block of volume
+$v>2^{-d/2}$ yields an asymptotic volume root
+$v^{1/d}>1/\sqrt2$. The corresponding binary coefficient
+from that transfer approaches
+$2\sqrt{(2/d)\log_2(1/v)}<2$ as the number of repetitions
+grows. Each repeated block is fixed before the
+integer-scale limit; no uniformity in dimension is used.
+This is a sufficient criterion, not a claim that such
+a block exists, that compact-measurable transfer has been
+reproved here, or that all possible 4c improvements
+must use this geometry.
+
+The theorem also identifies a limited renewal principle:
+if the first block is already head-safe and the attached
+suffix is chosen solely from its history and is separately
+safe of fixed length $e$, then its total volume cannot
+exceed $|X|S_e$. Such a choice provides no improvement
+beyond optimizing the two safe blocks separately.
+Any better joint design at a prescribed cut must
+depart from these assumptions: e.g. allow an unsafe
+first block whose negative triples are repaired by
+later coordinates, or couple the actual continuous
+head values with the suffix rather than just their
+histories. This statement is only about that product
+factorization, not a general upper bound on correlated
+thinning. In particular our arguments do not show
+$\mathcal R\le1/\sqrt2$, still less any global lower bound
+on the unrestricted Behrend constant.
+\end{document}

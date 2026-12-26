@@ -1,0 +1,20 @@
+{
+  "primary": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df",
+  "members": 7,
+  "exact_replay": {
+    "finite_plus_one_needed": 491,
+    "prime_no_AP_controls": 40383,
+    "prime_sumset_controls": 17139,
+    "saturated_slice_controls": 119,
+    "scalar_witness_controls": 1711,
+    "source_manifests": {
+      "Dot-C07-CorrelatedHeadCapacity-2026-12-26": "de35a69879b5f9b6779566cf009ca9026a90d4c27700a8d21316fd351bfb572e",
+      "Dot-C07-PhysicalSheetCrossFiber-2026-12-26": "281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9"
+    },
+    "two_row_cap": "7/24"
+  },
+  "independent_scalar_controls": 2526,
+  "exact_low_integral": "7/36",
+  "exact_high_integral": "7/72",
+  "status": "PASS scoped local theorem"
+}

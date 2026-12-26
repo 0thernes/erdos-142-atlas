@@ -1,0 +1,12 @@
+{
+  "physical_lift_phase_cases": 49149,
+  "random_high_sheets": 1512,
+  "sharp_interval_cases": 441,
+  "source_manifests": {
+    "Dot-C07-CorrelatedHeadCapacity-2026-12-26": "de35a69879b5f9b6779566cf009ca9026a90d4c27700a8d21316fd351bfb572e",
+    "Dot-C07-PhysicalTerminalFubini-2026-12-26": "c066a9e54a9ed7a64ad261ec000359175d6b8d309a83949f8597267825fb74be",
+    "Dot-C07-PrefixShift-ConstructiveBlock-2026-12-26": "fd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db"
+  },
+  "truncated_sum_controls": 1024,
+  "unequal_cross_configurations": 144
+}

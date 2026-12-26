@@ -1,0 +1,299 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Quantitative cross-fiber rigidity and an exact three-row dual cap}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+We strengthen the preceding cross-history quantile bound
+by a quantitative penalty for a two-row suffix fiber
+whose volume exceeds $1/4$. The penalty coefficient
+$23/42$ follows from an elementary positive/negative
+deviation estimate and a rank-shift inequality.
+An exact rational nonnegative linear-programming dual
+on continuous bin averages gives a new finite three-row
+upper bound strictly below the cube of the incumbent
+transfer rate. This excludes any isolated three-row
+construction in this specific head geometry from
+improving that rate; it neither multiplies across
+arbitrary cuts nor bounds the global capacity.
+\end{abstract}
+\maketitle
+
+\section{Individual two-row profile constraints}
+Retain the maximal binary affine negative-first-head-carry
+safety convention of the preceding proofs, including
+nonconstant repeated-endpoint physical torus APs.
+All sets may be taken Borel by inner measure
+approximation, preserving safety and volume.
+
+Consider any individual two-row safe physical fiber
+after an arbitrary fixed earlier history with $k\ge0$
+highs. Its first physical head domain has Haar measure
+$p=3/4$. Let $\psi$ on that domain be the physical
+last-row fiber mass (zero if empty). Write
+$Q(u)$, $0<u<1$, for the decreasing quantile of $\psi$
+under the normalized domain measure. Then
+$0\le Q\le1/2$ by the one-row cap.
+Let $X=\int\psi$ be the two-row volume and
+\[
+ m=X/p,\qquad e=m-1/3,\qquad
+ P=\int_0^1 (Q-1/3)_+,\quad
+ N=\int_0^1(1/3-Q)_+.
+\tag{1}
+\]
+Here $P-N=e$ by layer cake and quantile equimeasurability.
+
+Across first-row physical sheets, let $f(u),g(v)$
+be the normalized sheet averages of $\psi$ on the
+low relative coordinate $u\in(0,1/2)$ and high
+relative coordinate $v\in(0,1/4)$, respectively.
+The preceding exact two-row sumset proof gives
+\[
+ f(u)+f(w)+g((u+w)/2)\le1
+ \quad(0<u,w<1/2,\ u+w<1/2).
+\tag{2}
+\]
+First, its affine cover $u=t,w=t+1/6$,
+$0<t<1/6$, proves
+\[
+ \int_0^{1/3}f+\int_{1/12}^{1/4}g\le1/6.
+\]
+These covered relative intervals across all physical
+sheets correspond to a measurable subdomain of
+physical measure $1/2=2p/3$. In normalized measure,
+its integral is at most $2/9$. The decreasing
+rearrangement minimizes subdomain integrals of a
+fixed measure by taking the bottom quantile interval:
+indeed the layer-cake intersection bound
+$\Pr(D\cap\{\psi>t\})\ge
+\max(0,\Pr(D)+\Pr(\psi>t)-1)$ proves this directly.
+Consequently
+\[
+ \int_{1/3}^1 (Q(u)-1/3)\,du\le0.
+\tag{3}
+\]
+
+Second, put $a=f-1/3$ and $b=g-1/3$.
+Let $N_a,N_b$ and $P_a,P_b$ be their respective
+negative- and positive-part integrals over their
+relative intervals (not normalized).
+The repeated-low choice $u=w=t<1/4$ in
+(2) gives $2a(t)+b(t)\le0$. Therefore
+\[
+ \int_0^{1/4}a_+\le\tfrac12 N_b,
+ \qquad P_b\le2\int_0^{1/4}a_- .
+\]
+For $w\in(1/4,1/2)$ choose
+$u=(1/2-w)/2\in(0,1/8)$ and
+$v=(1/2+w)/4\in(3/16,1/4)$.
+They satisfy $u+w=2v<1/2$.
+Thus $a_+(w)\le a_-(u)+b_-(v)$, including
+when $a(w)\le0$. Integrating with the explicit
+Jacobians gives
+\[
+ \int_{1/4}^{1/2}a_+\le
+ 2\int_0^{1/8}a_-+4\int_{3/16}^{1/4}b_-.
+\]
+Combining,
+$P_a+P_b\le4N_a+(9/2)N_b\le(9/2)(N_a+N_b)$.
+The integral of $a,b$ combined equals $pe$.
+Moreover the average of the negative parts on
+the physical lift sheets dominates the negative
+part of the sheet average, by convexity.
+Hence $pN\ge N_a+N_b$ and
+\[
+ pe=P_a+P_b-N_a-N_b\le (7/2)(N_a+N_b)
+ \quad\Longrightarrow\quad N\ge(2/7)e.
+\tag{4}
+\]
+Only $e>0$ is needed in (4).
+
+\section{Quantile rank-shift rigidity}
+Let three two-row physical suffix fibers (with
+possibly different accumulated maps, shifts, sheets,
+and continuous-value choices) stand above an already
+negative physical prefix AP. Let $X_i$ be their volumes
+and $Q_i$ the preceding last-row mass quantiles on
+their respective next physical domains of measure
+$p=3/4$.
+
+Whenever three next physical coordinates form a torus AP,
+their remaining physical last-row fibers cannot admit
+an AP extending it. By the one-row cap and circle
+sumset theorem their three masses sum to at most one,
+including if some fiber is null.
+The quantile superlevel argument previously proved
+therefore yields
+\[
+ Q_1(u)+Q_2(v)+Q_3(w)\le1
+ \quad(u,v,w\in(0,1),\ u+v+w\ge4/3).
+\tag{5}
+\]
+Here equality of rank sum is allowed: at strict
+superlevels an epsilon below each generalized
+quantile the domain masses are strictly larger
+than $pu,pv,pw$, hence total mass exceeds one.
+The positive-rank sets are nonempty, and the
+circle sumset implication forces the actual AP.
+Let epsilon tend to zero. No assumption of
+continuity, atom-free distributions, or positive
+fiber masses enters (5).
+
+Choose the uniform rank coupling with real sum
+$3/2$ from the preceding theorem, and let
+$\Delta=1-Q_1(u)-Q_2(v)-Q_3(w)\ge0$.
+Its expectation is
+\[
+ d=1-\sum_i X_i/p\ge0.
+\]
+For the first rank $u>1/6$, lower it by $1/6$,
+keeping the others fixed. The new rank sum is
+$4/3$ and all ranks remain positive, so (5) gives
+$Q_1(u-1/6)-Q_1(u)\le\Delta$.
+Integrating over that event, using the uniform
+first-rank marginal and nonnegativity of $\Delta$,
+yields
+\[
+ D_1:=\int_0^{1/6} Q_1-
+           \int_{5/6}^1 Q_1\le d.
+\tag{6}
+\]
+The same argument applies to every coordinate,
+since each rank marginal is uniform.
+
+Fix one profile $Q$ and write $\phi=Q-1/3$.
+With $e>0$ as in (1), equation (3) implies
+$\int_0^{1/3}\phi\ge e$.
+Since $\phi$ is decreasing,
+$\int_0^{1/6}\phi\ge e/2$.
+For the bottom sixth, write $n$ for the measure
+of the negative-support interval of $\phi$.
+If $n\ge1/6$, its negative part is largest at the
+bottom, so
+$\int_{5/6}^1\phi\le -N/(6n)\le-N/6$.
+If $0<n<1/6$, the bottom sixth contains all the
+negative integral $-N$. In the rest of the bottom
+two-thirds, the integral of the nonnegative part
+is at most $N$ by (3). Monotonicity bounds the
+nonnegative contribution in the bottom sixth by
+$N(1/6-n)/(2/3-n)\le N/4$.
+Thus its total is at most $-3N/4\le-N/6$.
+If $n=0$, (3) forces the bottom quantile interval
+to vanish, and the same bound holds.
+
+Subtracting, and using (4), gives
+\[
+ D_i\ge e_i/2+N_i/6\ge (23/42)e_i
+ \qquad(e_i>0).
+\]
+Together with (6), this proves the following.
+\begin{theorem}
+Writing $U=X_1+X_2+X_3$, one has, for each $i$,
+\[
+ U\le3/4,\qquad
+ U+\frac{23}{42}(X_i-1/4)\le3/4.
+\tag{7}
+\]
+This is a cross-history constraint for two-row
+suffix fibers above an already negative physical AP.
+\end{theorem}
+Indeed when $X_i>1/4$, $e_i=(X_i-1/4)/p$
+and $p d=p-U$ give (7); otherwise the first
+bound alone proves it. All sheet and Borel hypotheses
+are those used in the companion theorems.
+
+\section{A continuous-bin dual, not sampled pointwise LP}
+For a safe three-row set with arbitrary initial common
+high count $k$, let $f_j(u),g_h(v)$ denote the physical
+two-row suffix masses over a first-row low/high
+relative coordinate and physical sheet, as before.
+Every such mass is at most $c=7/24$.
+For a negative first-row AP $u+w=2v<1/2$,
+$j+l\equiv2h+1\pmod{2^k}$, the three two-row suffix
+masses satisfy (7). Averaging over $j,h$ preserves
+each linear inequality because the second endpoint
+sheet is a permutation for fixed $h$. For their
+normalized means $f,g$, write $t_*=23/42$ and
+$S=f(u)+f(w)+g(v)$. Then
+\[
+ \begin{split}
+ S&\le3/4,\\
+ S+t_*f(u),\quad S+t_*f(w),\quad S+t_*g(v)
+    &\le3/4+t_*/4
+ \end{split}
+\tag{8}
+\]
+(the second line denotes three separate inequalities).
+All variables are between zero and $c$.
+
+Partition the low interval into $M=32$ bins of
+width $h=1/(2M)$ and the high interval into $M$
+bins of width $h/2$. Denote their Lebesgue averages
+by $F_i,G_i$ for $0\le i<M$. For indices
+$i+j+2\le M$ use the exact family
+\[
+ u=ih+s,\quad w=jh+s,\quad
+ v=(i+j)h/2+s,\qquad 0<s<h.
+\]
+The first two coordinates each traverse one whole
+low bin, while the last traverses exactly two
+adjacent high bins. Integrating (8) over $s$ and
+dividing by $h$ gives base expression
+\[
+ S_{ij}=F_i+F_j+\tfrac12(G_{i+j}+G_{i+j+1})
+\]
+bounded by $3/4$, and three separate bounds on
+$S_{ij}$ plus $t_*$ times the corresponding
+$F_i,F_j,\tfrac12(G_{i+j}+G_{i+j+1})$,
+each with right side $3/4+t_*/4$.
+This is an exact finite collection of inequalities
+for bin averages of arbitrary measurable functions,
+not a sampling approximation or a discretization
+error assumption.
+The physical head volume is exactly
+\[
+ \frac1{2M}\sum_iF_i+\frac1{4M}\sum_iG_i.
+\tag{9}
+\]
+
+The accompanying rational dual certificate
+\texttt{dual.json} gives 35 nonnegative weights
+on these integrated inequalities and 17 cap
+weights on individual variable upper bounds.
+All indices, coefficient signs, coverage of every
+coefficient of (9), and the weighted right-hand
+side are independently verified by a short
+standard-library rational checker. In particular
+the weighted coefficient of every bin variable
+is at least its nonnegative coefficient in (9)
+and each bin variable is nonnegative. Taking
+this nonnegative linear combination gives
+\[
+ |X|\le
+ \frac{98554357129183}{504000000000000}
+ \; <\; r_*^3,
+\qquad
+ r_*=\frac{580518528116805469012}{10^{21}}.
+\tag{10}
+\]
+The strict comparison is an exact integer
+cross-multiplication (gap exceeds $9/10^5$).
+No floating-point solver is trusted for (10);
+it was used only to discover candidate rational
+dual weights.
+
+Thus no isolated three-row correlated-head block
+in this entire model reaches the current incumbent
+head-volume transfer rate. This is a finite-depth
+upper bound, not a global rate bound: the projection
+to earlier heads may be unsafe and repaired by
+the suffix. In depth $d\ge3$ fixing the earlier
+physical coordinates yields only the ordinary bound
+$(3/4)^{d-3}$ times (10), not multiplication of
+(10) across blocks. There is no claimed numerical
+4c improvement or evaluation of the full capacity.
+\end{document}

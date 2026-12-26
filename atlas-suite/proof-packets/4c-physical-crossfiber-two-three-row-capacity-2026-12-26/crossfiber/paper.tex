@@ -1,0 +1,195 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A sharp cross-fiber inequality with arbitrary physical lift sheets}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+We establish a sharp one-row half-volume cap in the
+binary affine head geometry even for arbitrary measurable
+subsets of individual physical preimage sheets, after
+any number of high transformations. The same proof
+couples low and high conditional measures across
+three distinct preceding heads in progression with
+the same history. Saturation forces midpoint concavity
+of the low-volume function. This is a necessary local
+condition for correlated thinning, not a tensorized
+capacity bound or a global 4c result.
+\end{abstract}
+\maketitle
+
+\section{Exact physical lifts}
+Use the preceding physical head geometry with a common
+shift $a\in[0,1/4]$, low interval $(a,a+1/2)$, high
+interval $(a+1/2,a+3/4)$ and $T(t)=1/2-2t\pmod1$.
+After $k\ge0$ common highs let
+\[
+ m=(-2)^k,\quad N=2^k,\quad b=(1-m)/6.
+\]
+Then $T^k(t)=mt+b\pmod1$. A transformed coordinate
+$u$ has exactly the physical lifts
+$t_j(u)=(u-b+j)/m\pmod1$, $j\in\mathbb Z/N\mathbb Z$.
+This is a measurable decomposition of its preimage,
+each sheet scaling Lebesgue lengths by $1/N$.
+The sign of $m$ is immaterial to lengths.
+
+Take three earlier physical head tuples $x,y,z$
+forming a torus AP, with the same earlier history.
+Thus their earlier real representatives had zero
+carry, and the shift and exponent $k$ at the next
+row are common. Let the current physical selections
+at each earlier tuple be arbitrary measurable subsets
+of the low and high preimages. For the first endpoint
+$x$ denote by $A_j\subset(0,1/2)$ its low relative
+transformed selections on sheet $j$. For the other
+endpoint $z$ use $B_l\subset(0,1/2)$. For midpoint
+$y$ use $C_h\subset(0,1/4)$ on the high sheets,
+where high relative coordinates are measured from
+$a+1/2$. These sets can be empty and may be unrelated
+across sheets and tuples.
+Write
+\[
+ L_x=N^{-1}\sum_j |A_j|,\quad
+ L_z=N^{-1}\sum_l |B_l|,\quad
+ H_y=N^{-1}\sum_h |C_h|
+\]
+for their actual physical masses.
+
+If $u\in A_j,w\in B_l,v\in C_h$,
+the transformed representatives are
+$a+u,a+1/2+v,a+w$. Their negative carry is exactly
+$-1$ iff $u+w=2v$. In this case their physical midpoint
+equation holds iff
+\[
+ j+l\equiv2h+1\pmod N.\tag{1}
+\]
+Indeed subtracting twice the midpoint from the sum of
+endpoints on the chosen lifts gives
+$(-1+j+l-2h)/m\pmod1$. This computation includes
+$m=1,N=1$ and all signs and torsion cases.
+The differing labels are low, high, low, so if these
+points occur they give a nonconstant progression
+prohibited by negative-first-head-carry safety (even
+when the earlier prefix AP is constant).
+
+\section{Truncated sumset and the inequality}
+\begin{lemma}
+For measurable $A,B\subset(0,1/2)$ and measurable
+$C\subset(0,1/4)$ such that
+$(A+B)\cap 2C=\varnothing$, one has
+\[
+ |C|\le\frac14-\frac12
+ \max\{0,|A|+|B|-1/2\}.\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+If either set is null, or the sum of their lengths
+is at most $1/2$, the claim follows from $|C|\le1/4$.
+Otherwise let $\beta$ be the essential infimum of $B$.
+Since $B\subset(0,1/2)$, $\beta\le1/2-|B|$.
+For every $\eta>0$ choose $t\in B$ with
+$t<\beta+\eta$. The measurable translate
+$(A+t)\cap(0,1/2)$ has length at least $|A|-t$,
+because only the upper truncation can remove points.
+It is disjoint from $2C$ by hypothesis. Hence
+$2|C|\le1/2-|A|+t$. Let $\eta\downarrow0$.
+This uses only individual measurable translates:
+measurability of the complete sumset is not required.
+\end{proof}
+
+\begin{theorem}
+In the above three-fiber configuration, if no
+negative physical AP is admitted then
+\[
+ L_x+L_z+2H_y\le1.\tag{3}
+\]
+In particular, on one fixed earlier physical head
+tuple (all three earlier tuples equal), the total
+current physical mass satisfies $L_x+H_x\le1/2$.
+This holds for every $k\ge0$ and arbitrary independent
+sheet selections.
+\end{theorem}
+\begin{proof}
+Fix a midpoint sheet $h$. The map
+$j\mapsto2h+1-j\pmod N$ permutes the endpoint sheets.
+The average over $j$ of
+$|A_j|+|B_{2h+1-j}|$ is exactly $L_x+L_z$,
+so some pair has sum at least that average.
+By (1) any element of
+$(A_j+B_{2h+1-j})\cap2C_h$ would be a prohibited physical
+progression. Applying (2) gives
+\[
+ |C_h|\le1/4-(1/2)\max(0,L_x+L_z-1/2).
+\]
+This is uniform in $h$; average over $h$.
+If $L_x+L_z\le1/2$, (3) follows from $H_y\le1/4$.
+Otherwise substitute the displayed bound. Finally
+take $x=y=z$ as earlier head tuples. The resulting
+current low-high-low AP is still nonconstant when
+its endpoints coincide, so the conclusion requires
+the strong safety including two-torsion, as in the
+companion Fubini and capacity proofs.
+\end{proof}
+
+The bound is sharp at the level of the three-fiber
+condition, for any $L_x,L_z\in[0,1/2]$. On every sheet
+use upper low intervals
+$A_j=(1/2-L_x,1/2)$ and
+$B_l=(1/2-L_z,1/2)$, interpreted as empty at zero.
+Their sum intersects the target interval $(0,1/2)$
+in an upper interval of length
+$\max(0,L_x+L_z-1/2)$.
+Take every $C_h$ to be the complementary lower high
+relative interval, of length
+$1/4-(1/2)\max(0,L_x+L_z-1/2)$.
+This saturates the stated high-mass inequality
+and admits no negative lift of this configuration.
+It is an isolated local construction, not a claim
+of simultaneous sharpness across all earlier tuples.
+For a single tuple the choices $L=1/4,H=1/4$
+are exactly safe (only upper low quarter retained),
+with total $1/2$.
+
+\section{Approximate midpoint concavity}
+For a Borel safe set at depth $d$, consider its final
+row fibers over the earlier physical heads. They have
+measurable sections; on each fixed previous history
+write $L(x),H(x)$ for their physical conditional masses
+and $e(x)=1/2-L(x)-H(x)\ge0$ for the deficit.
+For every earlier physical AP $(x,y,z)$ of this history,
+(3) gives the nontrivial necessary condition
+\[
+ L(x)+L(z)-2L(y)\le2e(y).\tag{4}
+\]
+For a merely Haar measurable set one may take a Borel
+subset of equal measure, preserving safety and obtaining
+measurable sections pointwise. Equation (4) then holds
+for the chosen representative.
+If $e=0$ everywhere in a convex real affine chart of
+the earlier history, $L$ is midpoint concave there:
+real APs in that chart are physical torus APs and
+the history is constant. The bounded measurable
+midpoint-concave function is concave in the relative
+interior of that chart, by the usual dyadic
+approximation and interior continuity argument.
+This conclusion is pointwise saturation; no false
+claim about an arbitrary a.e. equality on every
+exceptional AP is made.
+
+Integrating the one-row cap over all earlier heads
+gives $|X|\le\tfrac12(3/4)^{d-1}$ for every depth-$d$
+safe set in the maximal tree. The projection to
+earlier heads may itself admit negative triples
+repaired by its final fibers, so this cannot be
+iterated to obtain $2^{-d}$. For example, the prior
+actual nine-history constructive block already
+exceeds $2^{-8}$. The new constraint is the
+cross-fiber coupling (4), not a claimed asymptotic
+root improvement beyond $3/4$. Any tensorization
+would need to use the compatible earlier APs and
+their actual conditional selections simultaneously.
+\end{document}

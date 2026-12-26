@@ -1,0 +1,222 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A quantile tensorization for arbitrary cross-history repairs}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+A quantile argument propagates cross-fiber measure
+inequalities through any number of subsequent physical
+head coordinates, without needing compatible transformed
+carry coefficients or uniform sheet lifts. It is based on
+the circle sumset lower bound and the equal-marginal
+constant-sum coupling of three real uniform ranks.
+We obtain an explicit finite-depth upper recurrence
+for arbitrary measurable negative-first-head-carry-safe
+sets, uniformly over initial high count and all
+prefix-dependent shifts. The recurrence approaches
+exponential root $3/4$ and does not solve the remaining
+capacity or the unrestricted 4c problem.
+\end{abstract}
+\maketitle
+
+\section{A general quantile lemma}
+Use probability Haar measure on $\mathbb T$ and the
+companion circle sumset implication:
+if measurable $A',B',C'\subset\mathbb T$ have positive
+measure and $|A'|+|B'|+|C'|>1$, then some physical
+torus AP has endpoints in $A',B'$ and midpoint in
+$C'$. This follows from the compact approximation
+and prime grid sumset proof previously given; the
+image $2C'$ has measure at least $|C'|$.
+
+\begin{lemma}
+Let measurable $A,B,C\subset\mathbb T$ each have
+the same measure $p\ge2/3$. Let $f,g,h$ be bounded
+nonnegative measurable functions on their respective
+domains. Suppose for every physical AP with
+$x\in A,z\in B,y\in C$ one has
+$f(x)+g(z)+h(y)\le M$.
+Then
+\[
+ \int_A f+\int_B g+\int_C h\le pM.
+\tag{1}
+\]
+No assumption of intervals or affine structure is
+made on the domains.
+\end{lemma}
+\begin{proof}
+For $f$ let $F(u)$ denote its decreasing quantile,
+$0<u<1$, with respect to normalized measure on
+$A$. Explicitly it is
+\[
+ F(u)=\inf\{a\ge0:\ |\{x\in A:f(x)>a\}|\le pu\}.
+\]
+This is bounded, nonnegative and measurable,
+and equimeasurable with $f$ under normalized
+measure. For completeness, for $t\ge0$,
+$|\{u:F(u)>t\}|=p^{-1}|\{x:f(x)>t\}|$:
+the superlevel tail in $t$ is right-continuous by
+continuity of measure on the increasing sets
+$\{f>t+1/n\}$, so its generalized inverse has this
+distribution. Layer cake then gives
+$\int_0^1 F(u)\,du=p^{-1}\int_A f$.
+Define $G,H$ similarly.
+
+For each $u\in(0,1)$ and $\varepsilon>0$, the
+strict superlevel set
+$A'=\{x\in A:f(x)>F(u)-\varepsilon\}$ has measure
+strictly greater than $pu$: if the threshold is
+negative, it is all of $A$, and otherwise the
+definition of the infimum gives the strict
+inequality. Analogous statements hold for $B',C'$.
+
+If $u+v+w=3/2$ with all ranks strictly between zero
+and one, the combined superlevel measures are
+strictly greater than $(3/2)p\ge1$, and each is
+positive. There is therefore an AP in
+$A',B',C'$. Its mass inequality gives
+$F(u)+G(v)+H(w)-3\varepsilon<M$ (or the weak
+inequality suffices). Let $\varepsilon\downarrow0$.
+
+Finally choose $t$ uniform on $(0,1)$ and put
+$u=t$, $v=(t+1/2)\pmod1$ and
+$w=(-2t)\pmod1$, all with representatives in $[0,1)$.
+All three are individually uniform and
+$u+v+w=3/2$ except the null endpoint seams.
+Integrating the rank inequality gives
+$\int_0^1(F+G+H)\le M$.
+The equimeasurability identities yield (1).
+\end{proof}
+
+\section{Negative-prefix cross-fiber tensorization}
+Use exactly the preceding maximal binary affine
+geometry with each next head domain a physical
+preimage of its contiguous transformed arc of length
+$3/4$ (its branch or affine seams may be omitted,
+without changing measure). The history for each
+prefix is unique. Arbitrary measurable accepted head
+sets may be replaced by Borel subsets of equal Haar
+measure, preserving safety. All finite-coordinate
+sections and their volume functions are then
+measurable throughout the proof.
+
+Suppose three physical prefix tuples form an ordered
+torus AP whose first differing history bit has
+negative real carry. Let $A_e,B_e,C_e$ be their
+respective physical suffix selection sets of length
+$e\ge1$ in a full safe accepted set. These suffix
+sets may be empty, depend on the entire continuous
+prefix, and use different remaining prefix trees and
+different accumulated affine counts. Within each
+suffix fiber all actual APs with a negative first
+differing suffix bit are prohibited, because fixing
+the earlier physical prefix preserves the AP
+equation and introduces no earlier divergence.
+Across the three distinct prefixes, no full
+physical AP can extend the already-negative triple.
+
+\begin{theorem}
+For every such negative prefix AP and every remaining
+suffix length $e\ge1$,
+\[
+ |A_e|+|B_e|+|C_e|\le(3/4)^{e-1}.
+\tag{2}
+\]
+This requires no common accumulated high count
+among the three prefixes.
+\end{theorem}
+\begin{proof}
+For $e=1$, each physical suffix fiber has mass
+at most $1/2$ by the companion arbitrary-sheet
+one-row theorem, applied individually at its own
+fixed earlier prefix. If all three masses are
+positive, the lack of any physical suffix AP gives
+sum at most one by the circle sumset implication.
+If one mass is zero, the other two are each at
+most $1/2$; again sum at most one.
+
+For $e>1$, the three next physical head domains
+$A,B,C$ all have measure $3/4$, irrespective of their
+actual shifts and accumulated high counts.
+For a fixed next coordinate in each domain
+let $f,g,h$ be the measures of the subsequent
+$(e-1)$-row physical selection fibers, taken as
+zero if empty. Whenever the next coordinates form
+a physical AP, the extended prefix is still an
+already-negative prefix: its first differing bit
+occurred before these coordinates and cannot be
+changed by any later selection. Apply the induction
+hypothesis to its three suffix fibers to obtain
+$f(x)+g(z)+h(y)\le(3/4)^{e-2}$.
+This assertion also covers empty suffix fibers;
+the induction statement explicitly allows them.
+The quantile lemma with $p=3/4$ and Fubini now
+give (2).
+\end{proof}
+
+This is a cross-fiber bound on the sum of three
+different repaired suffix volumes, not a bound
+multiplying the volume of one safe set row-by-row.
+In particular it does not assume that the projection
+to earlier physical head coordinates is itself safe.
+
+\section{Explicit finite-depth cap recurrence}
+Let $S_d^{(k)}$ be the supremum of safe physical
+head volumes for depth $d$ following a common
+initial $k$ high transforms, with arbitrary allowed
+prefix shifts and all coherent measurable sheet
+and continuous-value selections. Let
+$B_d=\sup_{k\ge0} S_d^{(k)}$.
+The previous one-row theorem gives $B_1=1/2$.
+
+For depth $d\ge2$, write $f_j(u),g_h(v)$ for the
+physical subsequent $(d-1)$-row suffix fiber volumes
+on first-row low relative coordinate $u\in(0,1/2)$
+and high relative coordinate $v\in(0,1/4)$ with
+physical lift indices $j,h\pmod N$, $N=2^k$.
+The shift at the first row can be arbitrary.
+All those fiber volumes are at most $B_{d-1}$ by
+their individual safety. If $u+w=2v<1/2$ and
+$j+l\equiv2h+1\pmod N$, the first-row physical
+triple has negative carry; hence (2) with $e=d-1$
+gives
+\[
+ f_j(u)+f_l(w)+g_h(v)\le(3/4)^{d-2}.
+\]
+Average over $j,h$ (the endpoint permutation is
+bijective for fixed $h$) to obtain
+$f(u)+f(w)+g(v)\le(3/4)^{d-2}$ for the normalized
+sheet means. Integrate over
+$u=t,w=t+1/6,v=t+1/12$, $0<t<1/6$,
+as in the earlier two-row theorem. The covered
+integrals have upper bound $(3/4)^{d-2}/6$; the
+uncovered low and high lengths sum to $1/4$ and
+their integrands are at most $B_{d-1}$. Thus
+\[
+ B_d\le\frac16(3/4)^{d-2}+\frac14B_{d-1}.
+\tag{3}
+\]
+Solving this explicit linear recurrence yields
+\[
+ B_d\le\frac13(3/4)^{d-1}+\frac16(1/4)^{d-1}.
+\tag{4}
+\]
+In particular $B_2=7/24$ by actual attainment,
+$B_3\le19/96$ and $B_4\le55/384$.
+The upper bound (4) is uniform in initial counts,
+all shifts, and correlations. It supplies a smaller
+constant prefactor than simply bounding the last
+three rows and ignoring all earlier constraints.
+
+Its exponential root tends to $3/4$.
+The recurrence has not evaluated the capacity
+of the previous Fekete theorem, cannot exclude
+strict sub-two at arbitrary finite lengths, and
+does not multiply the individual safe volume.
+Neither a new asymptotic 4c record nor a universal
+lower bound on its constant is claimed.
+\end{document}

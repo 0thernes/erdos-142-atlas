@@ -1,0 +1,9 @@
+# Independent arbitrary physical sheet cross-fiber review
+
+PASS final-row/local three-fiber inequality. Seven primary members and three predecessor manifests verified by exact original replay. Independent actual signed integer-affine lift checks, including repeated physical endpoints.
+
+T^k affine multiplier m=(-2)^k and offset (1-m)/6, N=2^k sheets each scale1/N. Negative transformed low-high-low requires u+w=2v, physical lift sum-minus-twice midpoint (-1+j+l-2h)/m, so exact j+l=2h+1 mod N, including sign m, k=0 and order-two torsion. Common earlier history fixes prefix transform and shift. On final accepted row every such physical AP would be prohibited; no claim projected intermediate fiber safe independently of suffix.
+
+For positive A,B measures with sum>1/2, essential inf beta of B ≤1/2-|B| (B contained in interval); choose a point t<beta+eta. Translate A+t and truncate at upper half removes at most t, disjoint 2C forces 2|C|≤1/2-|A|+t. Limit gives high cap 1/4-max(0,|A|+|B|-1/2)/2. Null or small sum obvious. No arbitrary sumset measurability assumption. For each midpoint sheet, endpoint partner j permutation gives a pair with total at least average L_x+L_z, bound every C_h then average. Thus L_x+L_z+2H_y≤1; identical earlier tuple gives L+H≤1/2. Upper low intervals and complementary lower high interval show local sharpness (including empty endpoints and repeated tuple upper quarters). No simultaneous global geometric sharpness claimed.
+
+Deficit e_y=1/2-L_y-H_y gives L_x+L_z-2L_y≤2e_y. Pointwise saturation on a convex chart yields bounded midpoint-concave function, hence concavity on relative interior. A.e. saturation does not guarantee pointwise constraints without representative; Borel subset of equal measure retains safety. Integrating FINAL row cap over full earlier maximal support gives .5*(.75)^(d-1), not iterated projection cap. No global 4c or Lean.

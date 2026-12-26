@@ -1,0 +1,219 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Physical-terminal slicing reduces arbitrary fiber coding to correlated head safety}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+In the maximal binary affine head geometry underlying
+the prior signed-height constructions, disconnected and
+head-dependent terminal sets cannot improve the optimal
+exponential volume rate beyond arbitrary correlated
+head thinning. We prove a constant-factor comparison
+between the two suprema by slicing at a common physical
+terminal coordinate, and give an explicit reverse construction
+with one fixed transformed arc. This is a reduction of the
+search space, not an upper bound on the remaining correlated
+head problem or on the unrestricted Behrend constant.
+\end{abstract}
+\maketitle
+\section{Physical head space and safety}
+Work in $\mathbb T=\mathbb R/\mathbb Z$ with probability Haar
+measure. Fix depth $d\ge1$ and, for every preceding binary
+prefix, choose a shift $a\in[0,1/4]$. At each row the low and
+high intervals in transformed coordinates are respectively
+$L=(a,a+1/2)$ and $H=(a+1/2,a+3/4)$, with subsequent
+coordinates transformed by the identity or
+$T(u)=1/2-2u\pmod1$ respectively. Write $P_A\subset\mathbb T^d$
+for the open physical head product of history $A\in\{0,1\}^d$,
+and $P=\bigcup_A P_A$. Histories are unambiguous (intervals
+are disjoint), and the open physical products are disjoint.
+Haar preservation of each surjective integer affine circle
+map gives $|P_A|=2^{-d-\#1(A)}$, hence $|P|=(3/4)^d$.
+
+Consider any ordered physical torus progression
+$(x,y,z)$ satisfying $x+z=2y$ in $\mathbb T^d$.
+We allow repeated endpoints $x=z\ne y$ (two-torsion);
+we exclude only constant triples. At every row preceding
+the first differing history bit, the three transformed
+coordinates use the same preceding affine map, so their
+real representatives $u,v,w$ satisfy
+$u+w-2v\in\mathbb Z$. Because their heads belong to the
+same interval of length at most $1/2$, this integer must be zero.
+At the first differing history bit, the affine map is still
+common. Call the triple negative if there
+$u+w-2v=-1$, where $v$ denotes the midpoint's real head.
+The integer is necessarily in $\{-1,0,1\}$ by the
+total interval length $3/4$. In a negative triple the
+history bits in endpoint, midpoint, endpoint order are
+$(0,1,0)$: two high endpoints or a high endpoint with a
+low midpoint make the defect strictly greater than $-1$,
+as does one high endpoint and one high midpoint
+(the combined interval lengths give a strict bound).
+A triple with all histories equal never has a negative
+first differing row. All ordered midpoint orientations are
+tested; no ordering of physical representatives is assumed.
+
+Say a measurable $X\subset P$ is head-safe if it contains
+no negative triple. Say $E\subset P\times\mathbb T$ is
+terminal-safe if it contains no ordered physical torus
+progression in dimension $d+1$ with negative head triple.
+The terminal-safe definition permits arbitrary measurable
+fibers, including empty, disconnected and continuously
+head-dependent fibers. It imposes no condition on APs
+whose head triple is constant, or whose first differing head
+bit is nonnegative. This is the exact gate discussed here,
+not the assertion that the continuum set itself is AP-free.
+Let $S_d$ and $V_d$ be the suprema of the respective physical
+Haar measures, for this fixed head tree.
+\begin{theorem}
+One has the exact identity
+\[
+ V_d=S_d.
+\]
+If the terminal is required to be a full affine preimage
+of a single transformed arc of length at most $1/4$ for
+every retained head, with empty fibers allowed elsewhere,
+let $W_d$ be that smaller supremum. Then
+\[
+ S_d/4\le W_d\le S_d.
+\]
+In particular these suprema have the same limsup and liminf
+of exponential roots, including after optimizing the tree at
+each depth. Existence of the optimized limit is established
+in the companion correlated-head capacity theorem.
+\end{theorem}
+\begin{proof}
+For almost every physical terminal coordinate $t$, the
+section $E_t=\{x\in P:(x,t)\in E\}$ is measurable.
+It is head-safe: every negative physical head triple
+$(x,y,z)$ in the section would lift to the progression
+$((x,t),(y,t),(z,t))$, independently of its three histories
+and independently of the three transformed terminal
+representatives. The head defect is literally unchanged.
+This argument uses one common physical coordinate $t$,
+not one common transformed coordinate. By Fubini,
+$|E|=\int|E_t|\,dt\le S_d$.
+Conversely if $X$ is head-safe then $X\times\mathbb T$ is
+terminal-safe, proving equality of suprema with no
+attainment assumption.
+
+For the restricted arc model, the upper bound follows
+from the first part. The stronger bound $S_d/4$ is not
+asserted: different sections may use different head supports.
+To establish the lower inequality, use the same
+transformed arc $J=(1/8,3/8)$ for all retained heads.
+For $x\in X\cap P_A$ let the terminal fiber be
+$(T^{\#1(A)})^{-1}(J)$, and otherwise empty. Each is measurable
+and has physical Haar measure $1/4$, by preservation.
+The resulting set is terminal-safe since its projection
+is contained in $X$. The total measure is exactly $|X|/4$.
+Taking suprema gives the lower inequality. For the root statement, the factor $4^{-1/d}$ tends to one,
+and $S_d\in[2^{-d},(3/4)^d]$ (the all-low history suffices).
+The same conclusion holds if using exponent $1/(d+1)$.
+All inequalities are uniform in the chosen tree.
+\end{proof}
+
+\section{Signed-height applicability of the reverse construction}
+The reverse construction is not merely a volume bookkeeping
+identity. For a fixed $d$, replace any measurable $X$ by a
+compact subset $K\subset X$ of arbitrarily close measure,
+using Haar inner regularity. There are finitely many
+affine head charts (the $T^k$ maps have finitely many
+integer-affine lifts). Remove their seams and trim the
+terminal arc to a closed subinterval of length
+$1/4-\varepsilon$. A second compact approximation retains
+arbitrarily close measure inside these finitely many
+charts. Restricting to subsets preserves head safety.
+One may keep each chart at a positive distance from
+its interval endpoints, since only finitely many
+charts occur in fixed dimension.
+
+For any physical torus AP in this trimmed set consider
+the first exceptional head row, namely nonzero real carry
+or differing labels. Earlier rows are ordinary and
+nonnegative in square defect. At this row the transforms
+are common. Negative carry is excluded by head safety
+and the same-label observation. Positive carry gives
+\[
+ u^2+w^2-2v^2=(u-w)^2/2+2v+1/2\ge1/2
+\]
+because $v$ is a nonnegative representative. A zero-carry
+row with differing labels gives $(u-w)^2/2>0$.
+Indeed equality forces $u=v=w$, impossible for disjoint
+trimmed low/high representatives. Compactness and finite
+charts give a positive uniform lower bound for this
+first defect. Later square defects have absolute value
+at most $2$. Pick geometrically decreasing positive
+weights so that every first exceptional contribution
+dominates the sum of all later possible negative ones
+(e.g. $2\rho/(1-\rho)$ below the minimum first defect).
+When no exceptional head row exists all histories coincide.
+The common terminal map sends the three terminal
+points to the same real interval of width below $1/2$,
+so their terminal midpoint relation has carry zero.
+All square defects are then nonnegative.
+
+Consequently, sufficiently small total weighted square
+defect forces every row ordinary, and constrains all
+transformed endpoint differences to $O(\sqrt v)$.
+For earlier ordinary rows the real midpoint equation
+constrains the transformed endpoint-to-midpoint
+difference as well. Each common nonzero integer affine
+multiplier has finitely many preimages; the torus AP step
+in each physical coordinate therefore lies in a union
+of finitely many intervals of length $O(\sqrt v)$.
+There are finitely many chart histories, so the Haar
+step tube is $O(v^{(d+1)/2})$, including near nonzero
+torsion steps. This bound does not require $K$ to have
+interior or regular boundary. The constants may be
+arbitrarily poor in fixed $d$; no uniform-in-depth
+constant is asserted.
+
+These are the geometric signed-height hypotheses of
+the previously used fixed-dimensional block-volume
+transfer. We assert the volume comparison independently
+of that external transfer theorem. In applications where
+the latter is invoked with arbitrary compact measurable
+sets (as in the prior lattice averaging and tube
+argument), the reverse construction has the required
+height and small-defect tube. If one instead requires
+open blocks, the volume identity remains valid, but
+approximating arbitrary measurable $X$ by open safe
+supersets is not justified here.
+
+\section{Finite torus cap obstruction and remaining search}
+A further necessary condition is visible on the odd
+three-grid. For each coset of $(\tfrac13\mathbb Z/\mathbb Z)^d$,
+write its head intersection as a subset of $\mathbb F_3^d$.
+It is a cap set. Otherwise three distinct vectors sum
+to zero, and in the first varying physical coordinate their
+three representatives form a three-grid. The prior
+physical coordinates coincide exactly, hence their prior
+histories coincide. Applying the common $T^k$ permutes
+the three-grid (its multiplier is coprime to 3).
+All three transformed representatives lie in the
+common interval of length $3/4$, so their increasing
+real representatives differ by $1/3$ and have span
+$2/3$. Taking the largest as the midpoint and the
+other two as endpoints gives defect $-1$. This is a
+valid physical midpoint orientation, since every
+orientation of a three-grid cap-set violation is an AP.
+All three histories before this row are common. The
+negative carry implies a varying history at this row,
+contradicting head safety.
+
+Integrating cosets gives $S_d\le\operatorname{cap}_3(d)/3^d$.
+Using the usual general cap-set upper estimate gives no
+improvement over the elementary head volume $(3/4)^d$: it is a genuine necessary
+condition, not a sub-two obstruction or a new 4c bound.
+The remaining target is arbitrary correlated thinning of
+the actual head tree, outside previous full-history
+and product-thinning barriers. Optimizing disconnected
+terminal codes alone cannot bypass that target at the
+exponential volume scale.
+\end{document}
+

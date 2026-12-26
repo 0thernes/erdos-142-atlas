@@ -1,0 +1,47 @@
+{
+  "schema": "4c-safe-receipt-summary-v1",
+  "source": {
+    "commit": "98fc98548185f391bccb8c0db36ca92de371645b",
+    "file_sha256": "84c664f225da18904e753b2914ee212a08296e7578703f9590d191aa2f1b8d9b",
+    "profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b"
+  },
+  "paired_trace": {
+    "primary_manifest_sha256": "0daaa1bb5926e0a55068ae4025eb9070297c65a590dde29cbe9c1ea9ab6120aa",
+    "review_manifest_sha256": "b988b44c05a282db5569629f485caa5a890d7896375a5f69b62a45217126ebdc",
+    "primary_members": 230,
+    "physical_charts": 219,
+    "restricted_corrections": 3,
+    "chart_receipts": 222,
+    "source_rows": 2000,
+    "actual_subintervals": 3996,
+    "branch_partitions": 444,
+    "primitive_uses": 65236,
+    "signed_memory_uses": 15984,
+    "review_upstream_member_checks": 232,
+    "review_chart_midpoints": 222,
+    "review_row_midpoints": 2000,
+    "review_full_range_budgets": 3996,
+    "review_distinct_anchors": 4634,
+    "review_distinct_anchor_endpoint_checks": 322192,
+    "primary_mutations_rejected": 4,
+    "review_mutations_rejected": 4,
+    "typed_ast_elaborated": false,
+    "full_source_volume_lean_binding": false
+  },
+  "integer_semantic_binding": {
+    "primary_manifest_sha256": "084fdfef022317e8b06b9eea1aa0204d3837245835e1f6d59f5d3d3ffd696719",
+    "review_manifest_sha256": "c77f60fc2efbaafae361f01bfba8a240036f491105678e8a240b4a32eb00e140",
+    "local_successful_modules": 18,
+    "named_standard_axiom_subset_reports": 41,
+    "actual_chart_bindings": 8,
+    "metadata_chunks": 1694,
+    "metadata_node_cover": 89617,
+    "all_node_kernel_completed": false,
+    "fresh_whole_kernel_replay": false
+  },
+  "full_hBase_claim": false,
+  "full_hPre_hMark_claim": false,
+  "global_coefficient_claim": false,
+  "upstream_acceptance_claim": false,
+  "portable_raw_replay": false
+}

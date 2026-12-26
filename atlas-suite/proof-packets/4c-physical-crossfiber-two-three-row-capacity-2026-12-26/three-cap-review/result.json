@@ -1,0 +1,19 @@
+{
+  "primary": "03033c18e2f96bad8723489ea62ca7498f1c291da3b6d5782ce46acf1de7e94e",
+  "members": 7,
+  "exact_replay": {
+    "coarse_laws": 4,
+    "exact_fine_coupling_outcomes": 11789,
+    "physical_lift_phase_controls": 84258,
+    "scalar_controls": 2485,
+    "source_manifests": {
+      "Dot-C07-PhysicalSheetCrossFiber-2026-12-26": "281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9",
+      "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+      "Dot-C07-TwoRowCorrelatedCap-2026-12-26": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df"
+    },
+    "three_row_cap": "19/96"
+  },
+  "independent_shifted_fine_outcomes": 2764,
+  "independent_physical_lifts": 6138,
+  "status": "PASS scoped three-row cap, not attained"
+}

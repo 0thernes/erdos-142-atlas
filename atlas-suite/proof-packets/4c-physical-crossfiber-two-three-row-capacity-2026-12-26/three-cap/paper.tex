@@ -1,0 +1,179 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Uniform three-quarter sum coupling and a three-row correlated cap}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+A uniform-marginal coupling of three arbitrary
+arcs of length $3/4$ with prescribed torus sum is obtained
+by a coarse four-residue construction and continuous
+fine coordinate. Lifting it through the physical
+affine maps across a negative first row gives the
+cross-history two-row fiber inequality with right side
+$3/4$. Combining this with the exact two-row cap
+$7/24$ yields the three-row upper bound $19/96$.
+The scalar relaxation is sharp, but we neither assert
+its geometric attainment nor a global asymptotic bound.
+\end{abstract}
+\maketitle
+\section{Scope}
+Use the preceding negative-first-head-carry-safe
+geometry, including arbitrary physical preimage-sheet
+selections and all nonconstant torus AP orientations.
+The companion two-row theorem bounds every two-row
+volume by $7/24$ for all common initial high counts,
+with the separate attainment construction realizing it.
+The companion one-row cap is $1/2$ in the same scope.
+\section{A uniform sum coupling on three-quarter arcs}
+\begin{lemma}
+For any $s\in\mathbb T$ there exists a joint law of
+$(R_1,R_2,R_3)$ with each marginal uniform (probability
+measure) on $(0,3/4)$ and
+$R_1+R_2+R_3=s\pmod1$ almost surely.
+This remains true for three translated arcs of that
+length, with any prescribed total torus sum.
+\end{lemma}
+\begin{proof}
+Take $t_1,t_2$ independent uniform on $(0,1)$ and
+$t_3=(4s-t_1-t_2)\pmod1$ with its representative
+in $[0,1)$. All three fine coordinates are uniform
+and avoid endpoints almost surely. Then the integer
+$c=4s-t_1-t_2-t_3$ is well-defined (using any fixed
+real lift of $s$).
+Conditional on the fine coordinates choose a coarse
+triple $(i_1,i_2,i_3)$ of symbols in $\{0,1,2\}$ with
+sum $c\pmod4$ and each marginal uniform on those
+three symbols. Such laws for every residue are given
+below: choose a listed unordered multiset with the
+indicated weight, then permute its three entries
+uniformly.
+\[
+\begin{array}{c|c|c}
+c\pmod4&\text{multisets}&\text{weights}\\\hline
+0&000,022,112&1/4,1/4,1/2\\
+1&001,122&1/2,1/2\\
+2&222,002,011&1/4,1/4,1/2\\
+3&012&1
+\end{array}
+\]
+For each residue the expected count of each symbol is
+exactly one, so all three one-symbol marginals are uniform.
+In particular each coarse coordinate is individually
+independent of its own fine coordinate, despite the
+joint conditional dependence.
+Set $R_j=(i_j+t_j)/4$. Its marginal is uniform on
+$(0,3/4)$ and the coarse congruence forces the desired
+torus sum. For translated arcs, subtract their
+three translations from the target before applying
+the construction, then add the translations.
+\end{proof}
+
+\section{Physical lifting across a negative first row}
+Suppose an already negative physical prefix AP has
+just diverged low-high-low at the first row (or after
+a common history), so at the next row its endpoint
+maps are $T^k$ and midpoint map is $T^{k+1}$ for
+some common previous count $k$. Let next-row shifts
+be arbitrary, with transformed allowed arcs of width
+$3/4$, after removing their low/high seams (null).
+Use the uniform sum coupling on these three transformed
+arcs with target $1/2$, because the transformed endpoint and midpoint coordinates satisfy $U+W+V=1/2\pmod1$: apply the common $T^k$ map to the physical AP, then apply $T$ to the midpoint.
+
+To lift this law to physical coordinate APs with all
+sheet marginals uniform, write $m=(-2)^k$, $N=2^k$,
+$b=(1-m)/6$ and $b'=1/2-2b$. The physical endpoint
+lifts of transformed values $U,W$ are
+$(U-b+j)/m$ and $(W-b+l)/m$ modulo one.
+The physical midpoint lift of $V$ is
+$(V-b'+h)/(-2m)$ modulo one, where $h\pmod{2N}$.
+If $q=U+W+V-1/2\in\mathbb Z$, their original
+physical AP relation is equivalent to
+\[
+ q+j+l+h\equiv0\pmod N.\tag{2}
+\]
+This follows by subtracting twice the midpoint
+from the endpoints and using $2b+b'=1/2$.
+Choose $j,l$ independently uniform modulo $N$,
+then choose $h$ uniformly over the two solutions
+modulo $2N$ of (2). Each sheet marginal is uniform
+conditional on the transformed coordinates, including
+$N=1$. The marginal of each physical coordinate is
+therefore uniform over the full physical preimage
+of its own transformed allowed arc.
+
+Let $A,B,C$ be the three remaining two-row physical
+fiber sets, one above each of these earlier negative
+prefix points. The next head choices at coupled
+physical coordinates are a physical AP; their final-row
+fibers cannot contain a physical AP or the original
+negative prefix would already make the full AP
+prohibited. The companion one-row cap gives the
+three final-row masses each at most $1/2$,
+regardless of their current history. The circle
+sumset theorem therefore gives their sum at most
+one, even if one is null (the other two are capped).
+Fubini with the uniform physical marginals yields
+\[
+ \frac{|A|+|B|+|C|}{3/4}\le1,
+ \qquad\text{that is}\qquad |A|+|B|+|C|\le3/4.\tag{3}
+\]
+Here each final fiber mass is a measurable function
+of its own physical coordinate for a Borel
+representative of the whole set. Empty sections
+are allowed; seams have probability zero. This argument
+does not presume any common shift after divergence,
+nor restrict sheets or correlations.
+
+\section{Three-row finite-depth cap}
+\begin{theorem}
+The optimized volume of any three-row safe set
+with arbitrary common initial high count is at most
+$19/96$.
+\end{theorem}
+\begin{proof}
+As in the two-row proof, define $f_j(u),g_h(v)$ to be
+the physical remaining fiber volumes over first-row
+low and high relative coordinate sheets. Now those
+fibers have depth two, and each is at most
+$7/24$ by the preceding exact two-row theorem.
+For a negative first-row AP $u+w=2v<1/2$ and
+$j+l=2h+1\pmod N$, the cross-history bound (3) gives
+$f_j(u)+f_l(w)+g_h(v)\le3/4$.
+Average over $j,h$ to obtain the same inequality for
+their normalized sheet means $f,g$.
+Integrate over $u=t,w=t+1/6,v=t+1/12$,
+$0<t<1/6$, yielding
+\[
+ \int_0^{1/3}f+\int_{1/12}^{1/4}g\le(3/4)/6=1/8.
+\]
+The uncovered lengths are $1/6$ and $1/12$,
+and their integrands are at most $7/24$.
+Thus the physical volume is at most
+$1/8+(1/4)(7/24)=19/96$.
+\end{proof}
+
+The three-row scalar volume relaxation alone is sharp:
+the profiles
+$f(u)=\min(7/24,5/24+u/4)$,
+$g(v)=\min(7/24,1/3-v/2)$
+satisfy the constraint (3) in its first-row relative
+form and integrate to $19/96$.
+We do not exhibit an actual three-row set attaining them.
+Moreover $19/96>r_*^3$ for
+$r_*=580518528116805469012/10^{21}$:
+the cube root of the new upper bound is still above
+the incumbent transfer rate. It is below
+$1/\sqrt2$ (exactly $(19/96)^2<1/8$),
+so no isolated three-row block reaches strict sub-two.
+
+Fixing earlier physical rows similarly gives
+$S_d\le(19/96)(3/4)^{d-3}$ for $d\ge3$.
+This is not an iterative bound: the earlier projection
+may contain negative triples repaired by the suffix.
+In particular no stronger asymptotic coefficient or
+global lower bound on the Behrend constant follows.
+\end{document}

@@ -1,0 +1,103 @@
+{
+  "primary": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+  "members": 7,
+  "exact_replay": {
+    "AP_total": 33935,
+    "repeated_total": 2070,
+    "rows": [
+      {
+        "APs": 402,
+        "Q": 12,
+        "accepted": 38,
+        "k": 0,
+        "repeated_nonconstant": 12
+      },
+      {
+        "APs": 320,
+        "Q": 12,
+        "accepted": 32,
+        "k": 1,
+        "repeated_nonconstant": 96
+      },
+      {
+        "APs": 512,
+        "Q": 12,
+        "accepted": 32,
+        "k": 2,
+        "repeated_nonconstant": 96
+      },
+      {
+        "APs": 512,
+        "Q": 12,
+        "accepted": 32,
+        "k": 3,
+        "repeated_nonconstant": 96
+      },
+      {
+        "APs": 1555,
+        "Q": 16,
+        "accepted": 75,
+        "k": 0,
+        "repeated_nonconstant": 26
+      },
+      {
+        "APs": 1616,
+        "Q": 16,
+        "accepted": 76,
+        "k": 1,
+        "repeated_nonconstant": 228
+      },
+      {
+        "APs": 2304,
+        "Q": 16,
+        "accepted": 80,
+        "k": 2,
+        "repeated_nonconstant": 240
+      },
+      {
+        "APs": 4096,
+        "Q": 16,
+        "accepted": 64,
+        "k": 3,
+        "repeated_nonconstant": 192
+      },
+      {
+        "APs": 6970,
+        "Q": 24,
+        "accepted": 160,
+        "k": 0,
+        "repeated_nonconstant": 52
+      },
+      {
+        "APs": 6432,
+        "Q": 24,
+        "accepted": 152,
+        "k": 1,
+        "repeated_nonconstant": 456
+      },
+      {
+        "APs": 5120,
+        "Q": 24,
+        "accepted": 128,
+        "k": 2,
+        "repeated_nonconstant": 384
+      },
+      {
+        "APs": 4096,
+        "Q": 24,
+        "accepted": 64,
+        "k": 3,
+        "repeated_nonconstant": 192
+      }
+    ],
+    "scalar_controls": 2485,
+    "source_manifests": {
+      "Dot-C07-CorrelatedHeadCapacity-2026-12-26": "de35a69879b5f9b6779566cf009ca9026a90d4c27700a8d21316fd351bfb572e",
+      "Dot-C07-TwoRowCorrelatedCap-2026-12-26": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df"
+    }
+  },
+  "independent_actual_APs": 15930,
+  "independent_repeated_endpoints": 2072,
+  "independent_differing_root": 7080,
+  "status": "PASS exact scoped two-row optimum"
+}

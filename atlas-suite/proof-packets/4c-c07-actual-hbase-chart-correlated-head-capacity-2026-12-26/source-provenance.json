@@ -1,0 +1,176 @@
+{
+  "capacity": {
+    "archived_source_packet": "Dot-C07-CorrelatedHeadCapacity-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe replay scope and Markdown operators",
+        "public_sha256": "a48e35e0e7ee71cbdcf66ae52bc1dd13dc31dee06b65489d504f72c103cf0714",
+        "source_file": "README.md",
+        "source_sha256": "f190603555773e9abceaae1a0d53923b6d7d8e8a69d5d38433e3bb5bca8e2dcd"
+      },
+      "paper.tex": {
+        "change": "Neutral audit attribution; Fubini root limit/constant-factor clarification from independent review; proof unchanged",
+        "public_sha256": "526880722d3dd562388f72455621aae78e85b016cd39666a9c590e47f88a2c5c",
+        "source_file": "paper.tex",
+        "source_sha256": "d77b6a0373e0c6c28363d33adb1638de3f56517eafe77aa6154f24c06ebf80e4"
+      },
+      "result.json": {
+        "change": "UTF-8 LF and whitespace normalization",
+        "public_sha256": "ea3ebed995e0a69d6bdb12a6026170ece2149eb85b73022e6ce6bb60d41a5e24",
+        "source_file": "result.json",
+        "source_sha256": "a254a422392c014fe99302f933e6c24bf9e2fe5b9b6e9f33a601900bbc2f4d61"
+      },
+      "verify.py": {
+        "change": "Exact original predecessor readback replaced by explicitly labeled archived pins; arithmetic unchanged",
+        "public_sha256": "dd39101e259f2b20a83608f8d93cb5595a921810c90a9206f9f406961b74f414",
+        "source_file": "verify.py",
+        "source_sha256": "c3e199ef84fc0f88eb33e8b15adc7bcd91c73f194942c7590e8838a6b98732da"
+      }
+    },
+    "original_and_portable_replay": "both exit0, exact result equality; portable skips absent private predecessor files only",
+    "source_manifest_sha256": "de35a69879b5f9b6779566cf009ca9026a90d4c27700a8d21316fd351bfb572e",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-PhysicalTerminalFubini-2026-12-26": {
+        "manifest_sha256": "c066a9e54a9ed7a64ad261ec000359175d6b8d309a83949f8597267825fb74be",
+        "members": 7
+      },
+      "Dot-C07-PrefixShift-ConstructiveBlock-2026-12-26": {
+        "manifest_sha256": "fd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db",
+        "members": 10
+      }
+    }
+  },
+  "capacity-review": {
+    "archived_source_packet": "Dot-C07-CorrelatedHeadCapacity-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8 LF and whitespace normalization",
+        "public_sha256": "473c33b3fee3523f91947da8f8449bbd071421d85ea7a05521cc1f77ce1fcf65",
+        "source_file": "README.md",
+        "source_sha256": "143c3ed0e477918dbe6eae6ab1d5a581be74646daf317403a7fede3965e6dccd"
+      },
+      "result.json": {
+        "change": "none",
+        "public_sha256": "478c30e09a932b77cc4f8d12640cbdc58be42d8d7439df5138f7b483d73418e2",
+        "source_file": "result.json",
+        "source_sha256": "478c30e09a932b77cc4f8d12640cbdc58be42d8d7439df5138f7b483d73418e2"
+      }
+    },
+    "source_manifest_sha256": "23c4b75c55570ab16091205a6f8cf86154908b684049c6f4c15cb3711d467b6a",
+    "verified_original_members": 3
+  },
+  "fubini": {
+    "archived_source_packet": "Dot-C07-PhysicalTerminalFubini-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe replay scope and Markdown operators",
+        "public_sha256": "cd9141867ab47d298de7e41fb4f8fe2581510c0d36352ede8f62cdfbf0712d03",
+        "source_file": "README.md",
+        "source_sha256": "b1073bd8ad7c7e6c8ff6cced98a45de2bd7ed1289138ea5186ca85ac8aa783ca"
+      },
+      "paper.tex": {
+        "change": "Neutral audit attribution; Fubini root limit/constant-factor clarification from independent review; proof unchanged",
+        "public_sha256": "675e8ca697bcb74f415b10e6a1373d0a67344b58c0381b20cba228919c766461",
+        "source_file": "paper.tex",
+        "source_sha256": "386e58daff2dda9529026092969868a299dd5c37a55044b3bb29d285f6c38b7d"
+      },
+      "result.json": {
+        "change": "UTF-8 LF and whitespace normalization",
+        "public_sha256": "d62e6ba3eac19c90cdb9c23430ca091a395f558d97a634ce0c9da3278db75709",
+        "source_file": "result.json",
+        "source_sha256": "82763ccea6aea6ae46c22a57fa882ac1aa653bf1e82c476fb4e7674b9bda667f"
+      },
+      "verify.py": {
+        "change": "Exact original predecessor readback replaced by explicitly labeled archived pins; arithmetic unchanged",
+        "public_sha256": "bfc9f2f1ae3d195dbe25128fe9ada1b6842ac0f5d5d85380ba4916f1ecdae9ec",
+        "source_file": "verify.py",
+        "source_sha256": "ca3e8dce735e7423e21710e3656c3997d6a2ab9a22635e48fed6571c1ab43028"
+      }
+    },
+    "original_and_portable_replay": "both exit0, exact result equality; portable skips absent private predecessor files only",
+    "source_manifest_sha256": "c066a9e54a9ed7a64ad261ec000359175d6b8d309a83949f8597267825fb74be",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-FullSupportTerminalArcBarrier-2026-12-26": {
+        "manifest_sha256": "5e904b99a719db0a61001c09a18e360e5db07f115252919d4725b8cd68d62f79",
+        "members": 8
+      },
+      "Dot-C07-HistoryTerminalCoding-2026-12-26": {
+        "manifest_sha256": "2eb838f7d89e6d08655a23abb5bbe3cfd2ba000c24fc119da5f560736550c2d0",
+        "members": 8
+      },
+      "Dot-C07-PrefixShift-ConstructiveBlock-2026-12-26": {
+        "manifest_sha256": "fd8732384e9019002975853cefc1fd9a7900bbe8319288bd3dfc46274478e7db",
+        "members": 10
+      }
+    }
+  },
+  "fubini-review": {
+    "archived_source_packet": "Dot-C07-PhysicalTerminalFubini-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8 LF and whitespace normalization",
+        "public_sha256": "e83fc1260a4655255283e1c43bfb5800d3c3110c4c35d7447736a26d4f0b5c7b",
+        "source_file": "README.md",
+        "source_sha256": "1d3cbb8601d20fd31dcb37dce5fafd473de23b0b32417a765b7df035395e7a0d"
+      },
+      "result.json": {
+        "change": "none",
+        "public_sha256": "4ecc90e8a18857420cc6751d2a90d05f4d720c6af1fd2a1ba35ca56d2a536f95",
+        "source_file": "result.json",
+        "source_sha256": "4ecc90e8a18857420cc6751d2a90d05f4d720c6af1fd2a1ba35ca56d2a536f95"
+      }
+    },
+    "source_manifest_sha256": "f9b1f70d2d33fba59c4efc1c0e50bc0d44fc875f81ff46282b836c886914dd8b",
+    "verified_original_members": 3
+  },
+  "hbase": {
+    "archived_source_packet": "Dot-C07-HBase-ActualChartClosure-Sealed-2026-12-26",
+    "derived_summary": {
+      "file": "hbase/local-receipt-summary.json",
+      "method": "17 source/log/olean/receipt hashes and 56 exact named reports independently revalidated; metadata only",
+      "sha256": "0bf0bf58ee6cb2ed4389046fb280066ec80b3803adebc3e833e8ef709764bf89",
+      "source_sha256": "b381a9bb55f37a51ab7da573ea25bb3bac63e21eae08ef4ee6f9dfa8b8d9b367"
+    },
+    "included": {
+      "README.md": {
+        "change": "Public-safe local receipt scope and Markdown typography; no source theorem changed",
+        "public_sha256": "69ae19129f204a914ec023f781d3833dd6c6e3aca34a3600897db7147ffa831c",
+        "source_file": "README.md",
+        "source_sha256": "1506741d1889fc31bdc43963e89d1d9d7032e25d2685678af34e87331e81ee79"
+      }
+    },
+    "source_manifest_sha256": "bb9d33bdc38bb96faa5953052210a268c949f7760c113ee0d60e228f5a424993",
+    "verified_original_members": 70,
+    "verified_predecessors": {
+      "Dot-C07-HBase-IntegerNode-EvaluatorDraft-2026-12-26": {
+        "manifest_sha256": "652b49c672fb2df6601f01e5f956fb82cc41346f7a84319fdb81b0aecf88dd2a",
+        "members": 5
+      },
+      "Dot-C07-LiteralHBase-Primitive-Continuation-2026-12-26": {
+        "manifest_sha256": "6211a9ec055f434621118906224b3fff74235eba2cb9557cb410fdb3e43b5f9e",
+        "members": 106
+      }
+    }
+  },
+  "hbase-review": {
+    "archived_source_packet": "Dot-C07-HBase-ActualChartClosure-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8 LF and whitespace normalization",
+        "public_sha256": "0f63afcbd4a133f4bc32633b01f78ee6171b2b774cbf17cd35090ea1392c8a0d",
+        "source_file": "README.md",
+        "source_sha256": "e8e90cb0e857377e71448ff7297ffdf4a3bea225f4adbcd8c9351c6cc418cf05"
+      },
+      "result.json": {
+        "change": "none",
+        "public_sha256": "0da1e06dea162988a6aee769d50e20544170d29aaeb22cfbb631a476ea3cb086",
+        "source_file": "result.json",
+        "source_sha256": "0da1e06dea162988a6aee769d50e20544170d29aaeb22cfbb631a476ea3cb086"
+      }
+    },
+    "source_manifest_sha256": "a906cd1ab180bdf55696b3511e827a398b05f2bcd14f54dc61e9fe4bd68116e9",
+    "verified_original_members": 2
+  }
+}

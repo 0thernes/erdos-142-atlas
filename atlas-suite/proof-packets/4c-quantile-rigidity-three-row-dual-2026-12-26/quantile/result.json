@@ -1,0 +1,13 @@
+{
+  "finite_APs": 129890,
+  "finite_quantile_cases": 400,
+  "rank_controls": 73,
+  "rank_integrals": 100,
+  "recurrence_cases": 100,
+  "source_manifests": {
+    "Dot-C07-PhysicalSheetCrossFiber-2026-12-26": "281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9",
+    "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+    "Dot-C07-TwoRowAttainment-ThreeRowCoupling-2026-12-26": "03033c18e2f96bad8723489ea62ca7498f1c291da3b6d5782ce46acf1de7e94e",
+    "Dot-C07-TwoRowCorrelatedCap-2026-12-26": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "bin_cases": 256,
+  "cap_weights": 17,
+  "coverage_coordinates": 64,
+  "inequality_weights": 35,
+  "min_coverage_slack": "0",
+  "mutations_rejected": [
+    "sign",
+    "index",
+    "omission",
+    "right_hand_side"
+  ],
+  "rank_controls": 38,
+  "source_manifests": {
+    "Dot-C07-PhysicalSheetCrossFiber-2026-12-26": "281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9",
+    "Dot-C07-QuantileCrossHistoryRecurrence-2026-12-26": "5b1f12766e45e37d4b11bf69e7dedc26f1d6d80d34e4a6b5e4e5938a799c2b94",
+    "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+    "Dot-C07-TwoRowCorrelatedCap-2026-12-26": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df"
+  },
+  "strict_gap": "89978930850018636772334030243278966131955146219478690506451/984375000000000000000000000000000000000000000000000000000000000",
+  "upper": "98554357129183/504000000000000"
+}
