@@ -23,6 +23,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  angle14:
+    name: Angle 14 upper certificate and rational Cauchy window
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check the 35 lifted rows and dependency report controls
+        working-directory: lab/sa3-angle14
+        run: |
+          python3 -B check_upper.py
+          python3 -B test_window.py
+      - name: Install the pinned elan release
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build five modules and replay RationalWindow in a fresh kernel
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+        run: |
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          sha256sum lean/SAHierarchyExact.lean lean/RookFolnerSA.lean \
+            lab/sa3-angle14/Angle14.lean lab/sa3-angle14/SubadditiveLimit.lean \
+            lab/sa3-angle14/RationalWindow.lean lab/sa3-angle14/replay_lean.py
+          python3 -B lab/sa3-angle14/replay_lean.py
+
   publication:
     name: Verify the committed white-paper edition
     runs-on: ubuntu-24.04
@@ -54,7 +92,6 @@ jobs:
   lab:
     name: lab (ubuntu, python 3.12)
     runs-on: ubuntu-24.04
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -231,7 +268,6 @@ jobs:
   cross-platform:
     name: cross-platform (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
@@ -249,7 +285,6 @@ jobs:
   lean-neon4:
     name: lean 4.35.0 kernel audit (neon4-dossier)
     runs-on: ubuntu-24.04
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - name: Install elan and Lean 4.35.0
@@ -572,7 +607,6 @@ jobs:
   release:
     name: release hashes and attestation
     runs-on: ubuntu-24.04
-    continue-on-error: true
     if: github.event_name == 'release'
     permissions:
       contents: write

@@ -41,6 +41,8 @@ For a dual row [w,u,d,x,y,z,m], use weight w, edge (u,u+d,u+2d) and conditioning
 
 The [window tests](test_window.py) check the comparison fractions, 1,600 rounding cases, a varying-denominator example and 33 corruptions of the dependency reports. The [Lean replay](replay_lean.py) builds five modules in a temporary directory, checks 11 named reports, then invokes `leanchecker --fresh RationalWindow`. Typeset the supplement with `tectonic rational-window.tex`.
 
+The [Atlas workflow](../../.github/workflows/ci.yml) runs these checks in the **Angle 14 upper certificate and rational Cauchy window** job. It records the five Lean input hashes, verifies the 35 lifted rows and tests the dependency parser before the fresh kernel replay. The two lower-bound enumerations and the passage to the real LP remain separate from this job.
+
 ## Open question
 
 Can one raise the twelve-ratio lower bound or decrease the unrestricted interval upper bound? Keep the extra relations behind the 19-row obstruction explicit when testing new assignments.

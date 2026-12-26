@@ -1487,9 +1487,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/sa2_sparse_steps/Rate.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
 | `lab/sa2_step_budget/StepBudget.lean` | _(none)_ | _(none)_ | 188 | 0 | no | not in any Lake project |
 | `lab/sa3-angle14/AffineReductionSoundness.lean` | _(none)_ | _(none)_ | 28 | 0 | no | not in any Lake project |
-| `lab/sa3-angle14/Angle14.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
-| `lab/sa3-angle14/RationalWindow.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
-| `lab/sa3-angle14/SubadditiveLimit.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `lab/sa3-angle14/Angle14.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/sa3-angle14/RationalWindow.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/sa3-angle14/SubadditiveLimit.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project; CI driver reference: .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/saturation_powers/Branch.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `lab/saturation_powers/Center.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
 | `lab/saturation_powers/Compress.lean` | _(none)_ | _(none)_ | 2 | 0 | no | not in any Lake project |
@@ -2325,9 +2325,9 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lab/sa2_sparse_steps/Rate.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa2_step_budget/StepBudget.lean` | 188 | 0 | no | _not referenced by a CI driver_ |
 | `lab/sa3-angle14/AffineReductionSoundness.lean` | 28 | 0 | no | _not referenced by a CI driver_ |
-| `lab/sa3-angle14/Angle14.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
-| `lab/sa3-angle14/RationalWindow.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
-| `lab/sa3-angle14/SubadditiveLimit.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `lab/sa3-angle14/Angle14.lean` | 5 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/sa3-angle14/RationalWindow.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
+| `lab/sa3-angle14/SubadditiveLimit.lean` | 7 | 0 | no | .github/workflows/ci.yml (leanprover/lean4:v4.35.0) |
 | `lab/saturation_powers/Branch.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `lab/saturation_powers/Center.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
 | `lab/saturation_powers/Compress.lean` | 2 | 0 | no | _not referenced by a CI driver_ |
