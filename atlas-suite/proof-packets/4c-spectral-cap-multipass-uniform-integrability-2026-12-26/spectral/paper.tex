@@ -1,0 +1,258 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\title{A positive supersolution for the literal two-regime C07 operator}
+\author{Private exact mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a rational step-function supersolution to a continuous
+upper relaxation of the actual C07 row operator. It yields a uniform
+spectral ceiling $2937/5000=0.5874$, and, importantly, the same
+normalized-volume bound for every finite original root tower dimension.
+The proof also bounds nonstationary positive operators preserving the
+same enclosures. This is an architecture-specific obstruction to
+obtaining a sub-two coefficient through the existing volume mechanism,
+not a lower bound on the true Behrend constant.
+\end{abstract}
+
+\section{Actual row envelopes}
+Write $I=[-1/2,5/6]$, $c\in\{0,1\}$ for the current ordinary/nonordinary
+class, and $x,z,h$ for the source state coordinates
+$(\texttt{s.x},\texttt{zEff s},\texttt{s.h})$.
+Use the exact constants
+\[
+\begin{gathered}
+ B=12288/10351,\quad b_0=114894/10^5,\quad
+ g=-63737856/374882167,\\
+ \Delta=1984/10^6,\qquad
+ \kappa=743/10^5,\qquad H=8885/10^6,\qquad z_1=5058/10351.
+\end{gathered}
+\]
+The existing literal source theorem \texttt{verifier\_enclosures}
+gives, on any parent interval $[l,u]\subset I$,
+\[
+\begin{array}{c|ccc}
+ c & Z_- & Z_+ & |h|\le m\\\hline
+ 0 & Bl & Bu & \kappa\\
+ 1 & \min(Bl,b_0l)-2\Delta & \max(Bu,b_0u)+4\Delta & H .
+\end{array}
+\]
+Thus $Z_-\le z\le Z_+$. No interpolation idealization is imposed: the
+source derives these bounds from every valid state's mixture of actual
+parent vertices. The root-generated states remain valid under all actual
+accepted transitions.
+
+In the actual low-selector case $z<z_1$, the child class is zero on
+both branches. For every such state the actual coordinate images are
+\[
+ (A,U),\ (E,D),\quad
+ \begin{cases}
+ A=\max(gx+h,z-1/2)-1/3,\\
+ U=\min(A+1,z+2/3),\\
+ E=\max(-2A-1,2/3-2z),\\
+ D=-2A.
+ \end{cases}
+\]
+The branch factors are $1/2$ and $1/4$. These equalities are the
+low case of the literal \texttt{selector\_t}, \texttt{actualA\_formula},
+\texttt{operator\_ends} and \texttt{volumeOp\_split}.
+For a bin with $Z_-<z_1$ put $q=\min(Z_+,z_1)$ and
+\[
+ A_-=\max(gu-m,Z_--1/2)-1/3,\qquad
+ A_+=\max(gl+m,q-1/2)-1/3.
+\]
+Because $g<0$, $l\le x\le u$ and $Z_-\le z\le q$, we have
+$A_-\le A\le A_+$. Monotonicity of min and max then proves that
+both actual physical intervals are contained in the respective envelopes
+\[
+ (A_-,\min(A_++1,q+2/3)),\quad
+ (\max(-2A_+-1,2/3-2q),-2A_-).
+\]
+The inclusion is also valid if the actual interval is empty or reversed.
+
+For the actual high-selector case $z\ge z_1$, the child class is one
+on both branches. Let $v=\min(z,1/2)$. By the literal
+\texttt{pre\_child\_intervals} and \texttt{mark\_child\_intervals}
+the physical intervals are
+\[
+ (v-5/6,v+1/6),\qquad (2/3-2v,5/3-2v).
+\]
+This includes the saturated marked plateau and does not require
+assuming a fixed child memory. If $Z_+\ge z_1$, set
+$v_-=\min(1/2,\max(Z_-,z_1))$, $v_+=\min(1/2,Z_+)$. Both actual
+intervals are respectively contained in
+\[
+ (v_--5/6,v_++1/6),\qquad (2/3-2v_+,5/3-2v_-).
+\]
+Intersect every envelope with $I$; actual nonempty child intervals
+already lie inside $I$ by source child validity. Open versus closed
+endpoints do not affect their Lebesgue integrals.
+The child class is independent of the integration variable and
+branch sign, as follows from the literal selected child state formula;
+the height-source integration theorem explicitly uses this same class.
+
+\section{Rational supersolution}
+Divide $I$ into $n=8192$ equal cells of width $(4/3)/n$, half-open
+except the inclusive last endpoint. Let $W(c,x)$ equal the positive
+integer $w_{ci}$ on cell $i$ of class $c$. The accompanying literal
+\texttt{weights.json} supplies all $2n=16384$ values, between
+$156079315$ and $10^9$.
+
+For each bin/class row and each possible selector class $j$, define
+the upper row value
+\[
+ U_j(W)=\tfrac12\int_{I\cap(a,b)}W(j,y)\,dy+
+             \tfrac14\int_{I\cap(e,d)}W(j,y)\,dy,
+\]
+where $(a,b),(e,d)$ are the relevant pair of envelopes from the
+previous section. Define $\U W=\max_j U_j(W)$ for available selectors.
+It is crucial to take the maximum rather than sum or combine their
+endpoints with incompatible child classes: an actual parent selects
+exactly one of the two cases. Positivity and containment prove, for
+every valid actual state,
+\[
+ \V W(s)\le\U W(c_s,i_s).
+\]
+No statement that $\V W$ itself is constant in each bin is used.
+
+For any rational endpoint $y$ clip it to $I$ and write
+$t=n(y+1/2)/(4/3)=k+\theta$, $k=\lfloor t\rfloor$,
+$0\le\theta<1$. The exact raw primitive is
+\[
+ P_j(t)=\sum_{a<k}w_{ja}+\theta w_{jk},
+\]
+where the final cell contribution at $t=n$ is zero. Thus the integral
+is the positive part of the corresponding primitive difference
+times $(4/3)/n$. Reversed intervals contribute zero, and fractional
+endpoints are treated exactly, not by a sampled integral.
+
+The rational verifier evaluates all 16,384 rows (16,533 possible
+selector envelopes, including 149 mixed rows). It obtains
+\[
+ \max_{c,i}\frac{\U W(c,i)}{w_{ci}}
+ =
+ \frac{1380730890608900560861529}{2350709643111283660800000}
+ <\rho:=\frac{2937}{5000}.
+\]
+This strict inequality follows by exact cross multiplication. The
+minimum absolute row slack is
+$36302003194448727697/7197737606400000>0$.
+The search program used numerical iteration only to propose the
+integer weights; it is not part of the proof. The independent
+rational verifier uses standard-library arithmetic and exact source
+member hashes. Its 21,690 geometry controls are regressions; the
+containment argument in Section~1 proves the full continuous claim.
+
+\begin{theorem}[Common spectral upper envelope]
+For the actual C07 positive transfer operator, $\V W\le\rho W$ on
+every reachable state. The same inequality holds for any changed
+row operator obeying the same envelope containment, branch weights,
+child-class selection and coordinate-domain conditions. Products of
+any such nonstationary operators satisfy
+\[
+ R_1\cdots R_d W\le\rho^d W .
+\]
+\end{theorem}
+\begin{proof}
+The pointwise inequality was just proved. All operators in the
+stated class are positive and homogeneous on nonnegative functions,
+and the actual child domain is invariant. Induction therefore
+gives the product inequality. Since $W$ is uniformly positive and
+bounded, it bounds the exponential rate of every fixed bounded
+nonnegative terminal function by $\rho$.
+\end{proof}
+
+\section{Finite-dimensional root blocks}
+A spectral ceiling alone would not rule out an exceptional finite
+root block: an unknown exponential prefactor could hide a
+finite-dimensional higher normalized rate. The actual terminal
+volume is exactly $1/3$ (\texttt{tower\_volume\_one}), and the
+root is ordinary at $x=0$ (actual \texttt{root}).
+The same rational envelope, applied to the constant terminal
+function $1/3$, gives the exact comparison
+\[
+ \frac{\U(1/3)(c,i)}{w_{ci}}
+ \le a:=\frac{1191809231}{3391634730813000000}.
+\]
+The actual root bin is $3072$, with $W(0,0)=655508231$, and
+\[
+ aW(0,0)=\frac{111605822957468623}{484519247259000000}
+ <\rho^2.
+\]
+Its ratio to $\rho^2$ is
+$2790145573936715575/4179448006759468971<1$.
+
+\begin{corollary}[No finite root block exception]
+For every $d\ge0$, the actual original root block satisfies
+\[
+ \operatorname{vol}(\mathrm{towerCube}(d+1,\mathrm{root}))
+ < \rho^{d+1}.
+\]
+The same bound holds for any product of row operators satisfying
+the preceding hypotheses with this root and terminal $1/3$.
+\end{corollary}
+\begin{proof}
+For $d=0$ the terminal value is $1/3<\rho$. For $d\ge1$ the last
+operator applied to $1/3$ is at most $aW$; applying the other
+$d-1$ operators gives at most $a\rho^{d-1}W$. At the stated root
+this is strictly less than $\rho^{d+1}$. The literal Tonelli
+recurrence identifies the iteration with the actual root block
+volume. Independent direct products of these root blocks multiply
+volumes and add dimensions, preserving the bound.
+\end{proof}
+
+The usual single-block volume-transfer coefficient
+$2\sqrt{(2/k)\log_2(1/v)}$ with block dimension $k$ and volume $v$
+is therefore larger than $2\sqrt{2\log_2(1/\rho)}$ within this class.
+Since $\rho^2<1/2$, the resulting lower barrier for this method
+is strictly above two (approximately $2.47804$). This does not
+bound the true 4c constant from below, and is not an argument
+against all AP-free constructions from these states. It concerns
+the present volume mechanism and stated row constraints only.
+
+\section{A quantitative escape criterion}
+Any genuinely new operator $S_i$ on the same coordinates with
+nonnegative action can be evaluated against the common test $W$.
+Suppose $S_iW\le (\rho+\epsilon_i)W$ uniformly, $\epsilon_i\ge0$.
+Then positivity gives
+\[
+ S_1\cdots S_d W\le W\prod_{i=1}^d(\rho+\epsilon_i).
+\]
+To support a family with exponential volume rate at least
+$\tau>\rho$ by this mechanism and a uniformly bounded terminal
+function, the limsup geometric mean of these upper factors
+must be at least $\tau$. By the arithmetic-geometric mean
+inequality, the limsup average weighted excess must be at least
+$\tau-\rho$. Thus sub-two requires an excess exceeding approximately
+$0.1197$ per step in this weighted metric. Changes that only
+restrict the actual windows or reweight a certificate profile
+do not supply such excess. The same diagnostic applies to
+thresholds $2^{-1/8}$ for sub-one and $2^{-0.00125}$ for sub-0.1.
+A changed transition geometry, child-class relationship, operator
+weights or different transfer mechanism must violate some
+hypothesis; satisfying a necessary excess threshold would not
+itself establish AP-freeness or a new lower construction.
+
+\section{Scope and provenance}
+The operator geometry and class identities are those in the actual
+Tower8 and literal C07 development, pinned by exact archived source
+hashes. The actual original Gu--Lewis two-regime approach and v65
+refinements retain their prior attribution. The earlier broad
+signed-row upper envelope $13/20$ in the companion
+Signed-Row-Envelope packet is not conflated with this sharper
+class-specific bound: the latter uses the explicit source
+$z$- and memory-enclosures and class-transition split.
+It does not rule out changing these constraints, using different
+terminal volumes or root families in finite dimensions, a changed
+lattice-transfer architecture, or constructions outside the
+operator. No claim of novelty, universal lower coefficient, or
+external approval is made. This new analytic argument is supported
+by exact finite rational checks, not a new Lean compilation.
+\end{document}

@@ -1,0 +1,192 @@
+{
+  "original_manifests": [
+    {
+      "id": "Dot-4c-TranscriptPartitionOptimizer-r2-2026-12-26",
+      "manifest_sha256": "093ad702d890d5b260f02024736bd8b88543b3658ad57e9e768a3c0833b6ddba",
+      "source_members": 5,
+      "members": {
+        "paper.pdf": {
+          "original_sha256": "6194f75f0642726586fa8b1186e4044253ea182d53190243ac12a279afd172e2",
+          "public_sha256": "6194f75f0642726586fa8b1186e4044253ea182d53190243ac12a279afd172e2"
+        },
+        "paper.tex": {
+          "original_sha256": "2a6602fb1081ae2e791ac380a0fa0759d3e0dab0211708f15b71bbee21b76235",
+          "public_sha256": "3f265925fdf016389c4371a757b55c4ee668f287b07fe28dfaa2acae5fed5757"
+        },
+        "README.md": {
+          "original_sha256": "8f73ca8e5a11cd2c4ebad2ecc538762bd2e29fec5181bed2fc64d4ce2c5a7fb1",
+          "public_sha256": "671522d3bc33d7ead9e69953c713056bb6de653fc13518d0fd88288e837b302a"
+        },
+        "result.json": {
+          "original_sha256": "6ab0a6ea6a0ddae4b9dabd49ca9866e105b3bf80c10d2bca1dfad37824d99b9b",
+          "public_sha256": "3c58ac8a0b44271b75626bddc3a7e08ab5171a1ffddcb4c53bee4aceff78da55"
+        },
+        "verify.py": {
+          "original_sha256": "535fab1d504a2bb3b9dd1bac8778f40973d101d57f0958efc399ed3ff720b1f4",
+          "public_sha256": "422a51544dc9bf2347d4bcbeb4bb15d9c42dadf59d84ced8400b8200b6f7a0e9"
+        }
+      }
+    },
+    {
+      "id": "Dot-4c-TranscriptPartitionOptimizer-IndependentReview-2026-12-26",
+      "manifest_sha256": "fc14bfc4336aaae17125bba8e9ac97287d6498dea37a964debd856daa90ccb57",
+      "source_members": 3,
+      "members": {
+        "README.md": {
+          "original_sha256": "6e0b751c76773783c4dc3c1f0a1f1e0c7f7e46dac469edd5d13116d32d43c877",
+          "public_sha256": "1e0ccdc5f9081971e5a5793471d6628fd61f813843fc4a12fc578a132fc04e42"
+        },
+        "result.json": {
+          "original_sha256": "5c8c88ec6483186d2aa39d85cd4240c0b84ead6a912bb3519252cac41ddea670",
+          "public_sha256": "ae0d57a47b639b31aea5bcbddaa2ed1cb2ad1958de9a1870dfdcae1af859eff0"
+        },
+        "verify.py": {
+          "original_sha256": "ed8a9538c7419d34d0047e0b104cd84a899fb55001807d53cdfd7b13598424d4",
+          "public_sha256": "b3a9f03f175acaf37b1718871b1c17ccece6bec3a9d8eeee4e69e9642fd3a102"
+        }
+      }
+    },
+    {
+      "id": "Dot-4c-MovingDomainDefectSharpness-2026-12-26",
+      "manifest_sha256": "84f813574f1c98b812f4a5b3d70218887aad2dc2b8abbdfb3cf1ce7b5c2ca1b2",
+      "source_members": 5,
+      "members": {
+        "paper.pdf": {
+          "original_sha256": "f41d6d88e9224b432baa31567dca9538bf81b37f31b07580bd5cca68eacfa3b9",
+          "public_sha256": "f41d6d88e9224b432baa31567dca9538bf81b37f31b07580bd5cca68eacfa3b9"
+        },
+        "paper.tex": {
+          "original_sha256": "92950535376a2c6285ff7e5ae6c31cf178837fa4679e35337bdd9da511c169c4",
+          "public_sha256": "6b6a82e6203e910e8782706feeb61e3eb18c3be409b59cc051705704baf4344c"
+        },
+        "README.md": {
+          "original_sha256": "eff56ae2bd9f0018c7085dcc9e01042478014c39596baacccf44d71d60a5b1f3",
+          "public_sha256": "3ba1c8391d9923fd65f8b6cce8de5991977dbc9598787935063b7c23c4208a52"
+        },
+        "result.json": {
+          "original_sha256": "5de13d2e6ca0788a16745bbd49f39bb58b667949fdc4d02aa3a4e9dbf37ba305",
+          "public_sha256": "f00e722266279b3df0e064369e5c7925681a0bace9dab491465f1bfb3dbc93e9"
+        },
+        "verify.py": {
+          "original_sha256": "7ec8ffbf272856424613207da3f9df5916da65cac74331b0275da57acc9677d2",
+          "public_sha256": "a654fae12972913fe9314facbc374203d700312b4e6024aed8fa08f3bb5c107c"
+        }
+      }
+    },
+    {
+      "id": "Dot-4c-MovingDomainDefectSharpness-IndependentReview-2026-12-26",
+      "manifest_sha256": "3a019eda168768e521694edb02e65c0ffc5bf1acfbc02305900cfffb11cf8aa4",
+      "source_members": 3,
+      "members": {
+        "README.md": {
+          "original_sha256": "16d0e8267e59b4445e954a7de43838619b67aece2a2eae5ccc355a4dae0a2864",
+          "public_sha256": "69704e5f91b26ac9d747d2f88b760bd5f93707b25d92cc9d6e9ad2f34b7f6b7b"
+        },
+        "result.json": {
+          "original_sha256": "0ab07b86f8ce7582ef28aa144e0042d51da75aaa06ec108c4885a335327012f6",
+          "public_sha256": "29de5672ddfe9fa976bc4926f52f7d0e16b5e6e35f423d34e58c0024fe49f8a8"
+        },
+        "verify.py": {
+          "original_sha256": "164eb9cffdefac62e99e89f8fab096850a7ce59fd8a7e105728134cf10030841",
+          "public_sha256": "9af7c2b755f5df24e4548f9c7ee6fc610a515667bf6d2dc8e9aaa4b84c2beda7"
+        }
+      }
+    },
+    {
+      "id": "Dot-4c-FixedLacunaryMovingDomainEscape-2026-12-26",
+      "manifest_sha256": "c66dac6fbf88fdda1b9702b85c827710656341f2c2818f0dacb530f39008c893",
+      "source_members": 5,
+      "members": {
+        "paper.pdf": {
+          "original_sha256": "1039d10081f07aa959973347690d8556b8ce9e1a5e238545253b8ae72afbf2b3",
+          "public_sha256": "1039d10081f07aa959973347690d8556b8ce9e1a5e238545253b8ae72afbf2b3"
+        },
+        "paper.tex": {
+          "original_sha256": "9800edc087bb1d472f515078071bdec99b2f71ca283f08e5ed2c041c5024e20d",
+          "public_sha256": "f6d331f921955b34cc0a13200c5f66588e0593649d11e2f6262de2b7e012a27b"
+        },
+        "README.md": {
+          "original_sha256": "92a8520f4e2bcf36f63a8ef2000b67bbf7177b8fd98df14c59ab86589aad49f5",
+          "public_sha256": "0a755abd98f813e0747bfa86d2396567cb317610a69aba63f67c513d6431a2bd"
+        },
+        "result.json": {
+          "original_sha256": "245bc931b60da9c9afd1937f3408e40062c3d30b179fe9022459f2bd8b67372f",
+          "public_sha256": "59c0d75059bac1d6c06aa79637eedfaae72497c436c34bee08f237727f66554b"
+        },
+        "verify.py": {
+          "original_sha256": "b91eee4a9ff365212bc2e5bfcacc9bb4d4d1c692ac05dafd3ed0cbbdda37cd51",
+          "public_sha256": "aafd2a402d07227825d04ca2a69ad48159ffdb7ff85143c888152bdd4bbfa776"
+        }
+      }
+    },
+    {
+      "id": "Dot-4c-FixedLacunaryMovingDomainEscape-IndependentReview-2026-12-26",
+      "manifest_sha256": "e65f17c0d6c9247a22176ff484728ebe7a5f8dcfb10c1c6859b2f9e2921d4c8a",
+      "source_members": 3,
+      "members": {
+        "README.md": {
+          "original_sha256": "e203cfe7a72ccf0996fa92a68a3c3c09e300f5cce05262caf11140c750fa4f69",
+          "public_sha256": "19526d129c091a2dd9c9ad7d3b42e8041ae7819336b2d147d5f43402b12f1230"
+        },
+        "result.json": {
+          "original_sha256": "b7d3b2551ec57f57c3da6b9a78d5d2eebdc28a571c16654b9c994a7f2164b263",
+          "public_sha256": "d5d9e1d779430efe9f0a7215179afa007e16d3934703463013924de06fdd14e0"
+        },
+        "verify.py": {
+          "original_sha256": "978605c78f7bde9632b2a327b8c9f1ccdb37ae025aba1273ffe51572108cb161",
+          "public_sha256": "955b8fcd22533a40703d546ef9af4c6665d11abcaaf646a044e05cb4aeb9c279"
+        }
+      }
+    },
+    {
+      "id": "Dot-4c-MultiscaleMaskDensityBarrier-r2-2026-12-26",
+      "manifest_sha256": "c6cf21391170560c456b9806d2a4d870a4ebf2488930edf0d181de8648c1b595",
+      "source_members": 5,
+      "members": {
+        "paper.pdf": {
+          "original_sha256": "8bac76d6a56bcfead22ad57c3951a2f0909d1ca5261640fead4eb4faf1cacedf",
+          "public_sha256": "8bac76d6a56bcfead22ad57c3951a2f0909d1ca5261640fead4eb4faf1cacedf"
+        },
+        "paper.tex": {
+          "original_sha256": "f089e2484bf5a71bfcbd6e65dbe7830727e891cd0ec0a1adbd5a88365a2daf81",
+          "public_sha256": "05f85c448213d32aa699f0d50d8ecf4d2023d4d132e1e08f5aeac6d6c2a03387"
+        },
+        "README.md": {
+          "original_sha256": "fbafac995f197afb4f594275f4d3f1e23f9006c68359e668f57a43e8716d46b5",
+          "public_sha256": "1813f78efc4b4d95dbf1dafbd921fa9fb0d8fb2b7f660c897f4c9a397924496a"
+        },
+        "result.json": {
+          "original_sha256": "6e9303030f39f6669b0befec0d5924a96e7c90c88f5f1e77ad2fdef47648fb02",
+          "public_sha256": "56ed929b9ea501ff1bdf734ce78ea57c76f0a2e257ba382de768634a6c0941e7"
+        },
+        "verify.py": {
+          "original_sha256": "c18919cd4b449957dae7b442bdd9c21d91b9749204827d7dbf98ece64f1582de",
+          "public_sha256": "97da63a61a871305fbed53b2d34594f51fbd3f2758159373df8911ee780ce5ad"
+        }
+      }
+    },
+    {
+      "id": "Dot-4c-MultiscaleMaskDensityBarrier-r2-IndependentReview-2026-12-26",
+      "manifest_sha256": "879e21da6896f0443c6d149e9efcf5886ebbcd96dc057c3119711919ecff84a0",
+      "source_members": 3,
+      "members": {
+        "README.md": {
+          "original_sha256": "3d78e48e7a858155fa698d31f2a33cf78d397f083fbc4db40e938998fc204869",
+          "public_sha256": "11a7c2628f938bf465bbeb9edc6bf47afff0978506a90745c1a52bb497306a07"
+        },
+        "result.json": {
+          "original_sha256": "ebc610824891cbb72efde2566ab292bcc5c26769caa1317b2c04979267634980",
+          "public_sha256": "df04e1fdd941a29e17d764f447f9126e701cba97a226561254861664aae9fd4d"
+        },
+        "verify.py": {
+          "original_sha256": "bcd7d72018e8299c8077acb8777d642e770953492f11a3f4b01320935ae38cf4",
+          "public_sha256": "0431976addd1b4ddcf23d472caedf306067987270712fdc3225b818e055eb2d0"
+        }
+      }
+    }
+  ],
+  "c07_original_manifest": "cd8b4d9b2b866ceb6677b06f517e5fa6519684b96b62bd98176b99fa24a60f0e",
+  "c07_original_members": 168,
+  "c07_receipts": 33,
+  "note": "Text-only LF normalization and portable independent verifier path/manifest adapter; no mathematics changed. Full original source manifests independently verified before curation. No raw C07 or third-party source."
+}

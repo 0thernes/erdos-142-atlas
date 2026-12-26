@@ -1,0 +1,99 @@
+{
+  "exact_grid_controls": 4260,
+  "limited_independence": [
+    {
+      "assignments": 9,
+      "k": 2,
+      "moment": "2/3",
+      "p": 3,
+      "zero_probability": "2/9"
+    },
+    {
+      "assignments": 25,
+      "k": 2,
+      "moment": "4/5",
+      "p": 5,
+      "zero_probability": "4/25"
+    },
+    {
+      "assignments": 625,
+      "k": 4,
+      "moment": "244/125",
+      "p": 5,
+      "zero_probability": "204/625"
+    },
+    {
+      "assignments": 49,
+      "k": 2,
+      "moment": "6/7",
+      "p": 7,
+      "zero_probability": "6/49"
+    },
+    {
+      "assignments": 2401,
+      "k": 4,
+      "moment": "834/343",
+      "p": 7,
+      "zero_probability": "804/2401"
+    },
+    {
+      "assignments": 117649,
+      "k": 6,
+      "moment": "258306/16807",
+      "p": 7,
+      "zero_probability": "39990/117649"
+    }
+  ],
+  "mask_cases": 120,
+  "pairwise": [
+    {
+      "M": 3,
+      "d": 2,
+      "mean": "3/2",
+      "variance": "3/4",
+      "zero_probability": "1/4"
+    },
+    {
+      "M": 7,
+      "d": 3,
+      "mean": "7/2",
+      "variance": "7/4",
+      "zero_probability": "1/8"
+    },
+    {
+      "M": 15,
+      "d": 4,
+      "mean": "15/2",
+      "variance": "15/4",
+      "zero_probability": "1/16"
+    },
+    {
+      "M": 31,
+      "d": 5,
+      "mean": "31/2",
+      "variance": "31/4",
+      "zero_probability": "1/32"
+    },
+    {
+      "M": 63,
+      "d": 6,
+      "mean": "63/2",
+      "variance": "63/4",
+      "zero_probability": "1/64"
+    },
+    {
+      "M": 127,
+      "d": 7,
+      "mean": "127/2",
+      "variance": "127/4",
+      "zero_probability": "1/128"
+    },
+    {
+      "M": 255,
+      "d": 8,
+      "mean": "255/2",
+      "variance": "255/4",
+      "zero_probability": "1/256"
+    }
+  ]
+}

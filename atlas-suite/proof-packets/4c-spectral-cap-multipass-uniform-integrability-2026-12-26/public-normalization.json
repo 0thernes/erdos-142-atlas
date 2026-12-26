@@ -1,0 +1,50 @@
+{
+  "reviewed_packet_manifest_sha256": "f32e816386f219758d599309e3986ca74cc8177527ab694e772ca756f1acb48e",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_reviewed_members_byte_exact": false,
+  "changes": [
+    {
+      "file": "multipass/README.md",
+      "reviewed_packet_sha256": "ba4ff50cc67aa2dd1c85be491f637ade7f91c08d6cb7bc7471eb453607291445",
+      "public_sha256": "58ac59c9bce430e13fcfb525b0d277a406eebe40fd6b999ea0ecef2c6cf2eb16",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "multipass-review/README.md",
+      "reviewed_packet_sha256": "d4ece94caa5c0c379bf37fb16153f7e23975aafffad260d72f0d8d6883a4927e",
+      "public_sha256": "bccce65c7d0434e3ae5487c90e2e9d1ea177ae2414b263d841ccfd5bd87e3231",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "spectral/README.md",
+      "reviewed_packet_sha256": "3f1a1e6657abd7e0b61bc7f42aaa2e089f82683ad4cbb3325e0ed03dee1398cf",
+      "public_sha256": "4b181bec0124ac3ad562a18d1a3f4e7fc0796a05f9232bf95b64fa9ad3aa2263",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "spectral-review/README.md",
+      "reviewed_packet_sha256": "43e590e02706e53defa1b3d1e5d0531381fc7852df4c698fed749986296411ec",
+      "public_sha256": "81c33135120deac26031e646b5443b3c0281b8ed529b3029dbaa58a1a66976a2",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "ui-review/README.md",
+      "reviewed_packet_sha256": "492e0e42d599070544f51d18cecfb7b8db0b0b8146757086237b11d065fc607d",
+      "public_sha256": "c38759bd13164851bb86ddbe2c6a9c085bce71e5e584a772a7d3d173fc2a6946",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "d1007b4907965a5d71a78cd045ca2a27bfe2d314c5ba92fe9ea07cb2820c1309",
+      "public_sha256": "e03a0917f76528419290f08a7c379048abea97d722059038725030c07f8e6402",
+      "scope": "Rebind public normalized text digests only; original source pins unchanged."
+    },
+    {
+      "file": "MANIFEST.sha256",
+      "reviewed_packet_sha256": "f32e816386f219758d599309e3986ca74cc8177527ab694e772ca756f1acb48e",
+      "public_sha256": "c62eb0246bbfe1ff96c4675dc0f575ba3459ae6d4ebaf02f2a0169bd7f27ec7d",
+      "scope": "Rebound exact portable member hashes after typography normalization."
+    }
+  ],
+  "scope": "Unicode prose math operators and trailing whitespace only; original source provenance retained. Original positive test weight payload unchanged. No proof or executable token change."
+}

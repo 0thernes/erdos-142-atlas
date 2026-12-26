@@ -1,0 +1,346 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,geometry}
+\geometry{margin=1in}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb R_{\ge0}\cup\{\infty\}}
+\newcommand{\pos}{\operatorname{ofReal}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\reach}{\mathcal S}
+\newcommand{\RR}{\operatorname{rothNumberNat}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Assembly of the literal C07 two-regime volume certificate}
+\author{Private mathematical verification dossier}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the six exact outstanding inequalities in the locally compiled
+literal C07 reduction and join their source-bound rational and analytic
+verification packets. The resulting mathematical assembly yields the eventual
+Roth-number inequality at the exact rational coefficient
+\(2.5053318842698252\), under the certified source geometry and proof
+dependencies specified below. This is an assembly of mathematical arguments and
+exact computations, not an assertion that the six lemmas have been implemented
+as Lean proof terms, nor that a complete fresh kernel replay or external
+acceptance has occurred.
+\end{abstract}
+
+\section{Literal target and domain}
+Use the source terms of
+\texttt{C07LiteralFinalReduction}.\\
+\texttt{literal\_v65\_from\_remaining}.
+Let \(\reach\) be the inductively root-generated reachable states of the
+actual tower, not a finite sample of its continuous super-domain. Reachability
+implies validity and is preserved under every accepted child. Write \(x,h,z\)
+for the source coordinates \texttt{s.x}, \texttt{s.h}, \texttt{zEff s};
+\(c_s\) is the Boolean \texttt{nonOrd s}. Let \(\V\) be the positive
+literal \texttt{volumeOp}, including the actual child geometry and normalized
+Haar measure. The following constants are exact rationals, not rounded
+measurements:
+\[
+\begin{gathered}
+\lambda=580518527690/10^{12},\quad
+\mu=580518528116805469013/10^{21},\\
+r_*=580518528116805469012/10^{21},\quad
+ C=25053318842698252/10^{16},\\
+ z_1=5058/10351,\quad g_p=137000/10^{15},\quad
+ g_m=28265/10^{15}.
+\end{gathered}
+\]
+The extended-nonnegative embedding \(\pos(t)=\max(0,t)\) is implicit for
+finite real nonnegative constants in the following expressions. Define
+\(F=f+P\), \(U=\texttt{rowUpper}\), \(G=\texttt{rowGain}\),
+\(H=\texttt{height}\), \(I=(\texttt{rowIncoming}).\texttt{toReal}\).
+These are the exact source functions, not differently interpolated surrogates.
+The row correction profile is \(Z=F+\pos(H)\).
+
+\begin{theorem}[Mathematical certificate assembly]
+The six inequalities in Table~1, interpreted for every \(s\in\reach\)
+with the listed restrictions, imply
+\[
+\exists N_0\in\N\ \forall N\in\N,\quad N\ge N_0\Longrightarrow
+N\,2^{-C\sqrt{\log_2N}}\le\RR(N).
+\]
+In the manifest-bound source and companion analytical certificates specified
+in this dossier, each listed inequality has an exact mathematical proof
+argument and an independently rerun certificate. The conclusion is therefore
+the mathematical consequence of those verified inputs; the separate
+end-to-end Lean implementation remains unfinished.
+\end{theorem}
+
+\begin{table}[h]
+\caption{Entire outstanding premise list; all quantify over reachable states.}
+\centering
+\begin{tabular}{lll}
+\toprule
+Name & Domain restriction & Inequality in literal notation\\
+\midrule
+hBase & $c_s=0,\ z<z_1$ & $B_0+K_c\le K(x,0)$\\
+hPlus & $c_s=0,\ z<z_1,\ h\ge0$ &
+ $\lambda F+M_-\le B_0$\\
+hMinus & $c_s=0,\ z<z_1,\ h\le0$ &
+ $\lambda F\le B_0+M_+$\\
+hPre & $z_1\le z\le 1/2$ & $\lambda F+g_p\le\V f$\\
+hMark & $1/2<z$ & $\lambda F+g_m\le\V f$\\
+hRows & none & $(\mu-\lambda)U+\mu H\le G+I$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Here \(B_0=\texttt{oldBase}\), \(K_c=\texttt{cutGain}\),
+\(K=\texttt{kernel}\), \(M_-=\texttt{removedMass}\) and
+\(M_+=\texttt{addedMass}\). The first five lines are inequalities in
+extended nonnegative reals, with the source \texttt{ofReal} embeddings;
+the sixth line is a real inequality. In particular, hPre and hMark are
+about \(\V f\), not \(\V F\).
+
+\section{Why the six certificates apply}
+\subsection{Ordinary zero memory}
+Reachable ordinary states satisfy \(z=Bx\) with \(B=12288/10351\),
+thus \(-1/2\le x<40464/98304\), and \(|h|\le743/100000\).
+The literal zero-memory kernel has two intervals with weights \(1/2,1/4\).
+The HBase certificate reconstructs actual piecewise-affine values and
+integrates all signed polynomial and clipped chi contributions. More
+precisely, putting \(n=98304\), the anchored base primitive on cell
+\(i\) at local coordinate \(\tau\in[0,1]\) is
+\[
+ \frac{\sum_{j<i}(u_j+v_j)+2u_i\tau+(v_i-u_i)\tau^2}{2n\,\mathrm{unit}},
+\]
+where the endpoints \(u_i,v_i\) are actual source scaled ordinates.
+This primitive plus the exact polynomial correction integrals gives the
+real signed lower kernel \(K_{\rm real}\le K(x,0)\), since nonnegative
+clipping can only increase the integrals. Eight closed affine charts
+cover the whole interval, with right endpoint used only as a limit;
+594 endpoint sign/order guards verify each entire affine chart.
+At all 89,617 nodes, exact rational comparison gives the required relative
+base residual. On every one of 89,616 cells, a curvature upper bound
+\(Q\) and sum \(J\) of positive derivative jumps imply a residual
+lower chord after subtracting both \(Q/(8n^2)\) and \(J/(4n)\).
+Indeed subtracting the quadratic curvature term and positive hinge jumps
+makes the residual concave, whose value lies above its chord; the two
+sharp elementary chord losses follow from the length \(1/n\).
+The resulting pointwise lower bound dominates the literal cutGain
+including the eight zero-cut seam cells. This proves hBase over the
+whole ordinary domain, not only its nodes. See HBaseDirect and
+OrdinaryGain-IndependentReview.
+
+\subsection{Ordinary signed memory}
+The SignedGainDirect certificate first proves positivity of the literal
+real ordinary child profile \(O\) from actual \(W\ge79/500\) and
+all correction coefficient bounds; consequently the finite signed
+real integral agrees with its embedded nonnegative value where needed.
+Write \(a=gx-1/3\), \(d=(B-g)x\), \(m=-\kappa x\),
+\(A_0=a+\max(0,d-1/2)\), \(A_h=a+\max(h,d-1/2)\).
+The exact source inequality is
+\[
+ -\tfrac12\int_{A_0}^{A_h}O(y,m)\,dy
+ \ge\lambda\bigl(O(x,h)-W(x)+P_{\rm mem}(x,h)\bigr).
+\]
+Here \(P_{\rm mem}\) is the actual nonnegative memory bonus, and the
+integral is oriented. The exact proof uses the source cubic slope bound
+on \(W\), signed Taylor-integrated terms, the quadratic proxy for \(S\),
+and separately allocated positive/reversed remainder budgets. It checks
+15,977 slope cells, 2,717 cubic proxy pieces, 14,515 full-S bounds and
+250 chi pieces. The truncated intervals crossing \(x=r\) are paid from
+the actual chi terms without charging unused main reserves twice;
+\(x=r,h=0\) and vanishing strips are covered. The two unsigned masses
+\(M_-,M_+\) are the source half-integrals in opposite directions. For
+\(h\ge0\), \(A_h\ge A_0\), so the signed integral gives hPlus;
+for \(h\le0\), \(A_h\le A_0\), giving hMinus. At \(h=0\) equality
+holds. These are precisely the two signed source premises, with no
+assumed improved rate. The independent ordinary review reran both
+certificates and verified the orientation, signs and separate budgets.
+
+\subsection{Pre and marked selector regions}
+Let \(z=z_{\rm eff}\). If \(z_1\le z\le1/2\), the actual
+half-open class-tier selector chooses the unique one of 47 tiers per
+class, right endpoint assigned to the following tier except final tier.
+The physical outer intervals are
+\((z-5/6,z+1/6)\) and \((2/3-2z,5/3-2z)\).
+If \(z>1/2\), the parameter is exactly
+\(t=\min(T,z-1/2)\), \(T=111/10351\), and both outer intervals
+are \((-1/3,2/3)\). Both have weights \(1/2,1/4\).
+The marked affine transition at \(t_*=7T/24\) is joined at its shared
+endpoint, and the plateau uses the fixed \(t=T\) at every larger \(z\).
+The actual high child is nonordinary: its low profile is
+\(\lambda^{-1}\V O\), otherwise its actual class-one high profile.
+Hence \(\V f\) is exactly the source nested integral, not an extra
+outgoing bonus. The previous static proof establishes all 219 source
+chart integral identities with exact primitive, cutoff and sign maps.
+The HighGainDirect packet binds those immutable proofs to all 94 actual
+pre rows, six marked vertices, 96 affine endpoint checks, 90,043
+literal profile values and 118 bonus coefficients.
+On each normalized closed subcell, the exact lower residual is a
+rational polynomial \(N/D\); subtract the actual required affine chord
+\(L\), after the applicable gap threshold. Bernstein coefficients of
+\(D\) are positive and those of \(N-DL\) are nonnegative, proving
+the full continuous inequality. This covers all 1,504 pre and 496
+unique marked subcells and all 236 physical class instances, including
+the three tightened patches. The source pre cap covers \(z=1/2\);
+marked \(t=0\) is only a limit, not incorrectly a physical marked
+state. The final chord at \(t=T\) proves the saturated plateau since
+the parent profile is then one and its bonus zero. Thus hPre and hMark
+hold with their stated inclusive and strict endpoints. The independent
+high-gain review reran the source binding and additionally checked all
+2,000 rational subcell comparisons; it explicitly reuses earlier
+source-integral identities and enclosures rather than claiming to have
+rederived every nested polynomial integral.
+
+\subsection{Exact finite row residual}
+The compiled row determinacy theorem identifies all four real quantities
+\(U,G,H,I\) by the actual bin and Boolean class of a valid state.
+Consequently only \(16384\times2=32768\) canonical dummy rows are
+needed; there is no assumption that every continuous operator value is
+constant on a bin. The actual incoming height is the nonnegative
+weighted physical-cell overlap. After clipping physical endpoints \(a,b\)
+to the support, it vanishes for reversed intervals. Otherwise with
+\(u=12288(a+1/2),v=12288(b+1/2)\), it is the difference of exact
+piecewise-linear prefix sums of the nonnegative raw cell heights. The
+terminal prefix has no nonexistent final-cell contribution. Mixed
+class uses the pointwise lower of actual two height arrays. In the
+encoded representation floor-right minus ceil-left (positive part)
+is a conservative lower bound, never a surrogate equality.
+The directed certificate verifies all actual rowGain, rowUpper, and
+incoming comparisons, and also directly verifies the strict real
+residual in hRows on all 32,768 canonical bin/class rows, with minimum
+\[
+\frac{2778897093281865926530045052912244030088279264653445782740533}
+{6126932641781424200108106679543003392000000000000000000000000000000000000000000}>0.
+\]
+The independently rerun review verifies equality of physical/encoded
+intervals or joint emptiness (53,060 exact, 12,476 empty), and all
+three non-strict directed comparisons. Some directed comparisons have
+zero slack; strictness is asserted only for the final residual. The
+actual row reduction makes hRows hold for every reachable state.
+
+\section{Assembly, positivity, and all scales}
+\begin{proof}[Proof of the theorem]
+The already compiled \texttt{ordinary\_gain\_from\_signed\_corrections}
+uses the physical shift identities. For positive memory the zero-memory
+kernel is \(\V f+M_-\); the finite mass may be cancelled because hPlus
+bounds it by the finite \(B_0\). For negative memory the physical
+operator is the zero-memory kernel plus \(M_+\).
+Combining hBase with the applicable signed inequality yields
+\(\lambda F+K_c\le\V f\). This avoids subtracting infinite
+extended-nonnegative numbers.
+
+For nonordinary low states the compiled \texttt{weak\_f\_equality}
+gives \(\lambda F=\V f\). The compiled
+\texttt{literal\_row\_RP\_lower} supplies the low-row bonus as a lower
+bound on \(\V P\): memory and complete selector cells are disjoint,
+and actual included chord integrals pay their full assigned bonus.
+For pure high rows hPre or hMark applies; if the row spans \(1/2\),
+\(g_m<g_p\) safely bounds the pre side too. Mixed rows have zero
+rowGain; discard the nonnegative bonus. By positive additivity and
+measurability of the actual integrands, these cases prove
+\[
+ \lambda F+\pos(G)\le\V F.
+\]
+That precise assembly is \texttt{literal\_gain\_remaining}.
+
+The independently compiled \texttt{literal\_row\_upper\_unconditional}
+gives \(F\le\pos(U)\); here \(U,G,H\ge0\), \(U\le12968/10^4\),
+and \(H\le3131775882656928/10^{24}\).
+Thus \(Z=F+\pos(H)\le2\) is finite and measurable, and the
+source \texttt{refined\_root\_positive} gives \(Z(\mathrm{root})>0\).
+Since \(\mu>\lambda\), hRows implies
+\[
+ \mu(F+H)
+ =\lambda F+(\mu-\lambda)F+\mu H
+ \le\lambda F+G+I\le\V F+\V H=\V Z.
+\]
+The displayed algebra is in finite nonnegative real values;
+the source \texttt{rowIncoming\_finite} and
+\texttt{actual\_row\_incoming} ensure the real-to-ENNReal step and
+\(I\le\V H\) are legitimate. This is
+\texttt{literal\_row\_rate}, with no pointwise eigenvector claim.
+
+Normalize \(W=Z/2\), so \(0\le W\le1\) on the child-invariant reachable
+domain and \(W(\mathrm{root})>0\). The compiled literal Tonelli recurrence,
+terminal volume \(1/3\), and induction along accepted children yield for
+every integer \(d\ge0\)
+\[
+ \operatorname{vol}(\mathrm{towerCube}(d+1,\mathrm{root}))
+ \ge \tfrac13\mu^d W(\mathrm{root}).
+\]
+\begingroup\sloppy
+The already compiled tower energy/lattice-block bridge gives the actual
+lattice-block family by compact trimming with loss at most half of
+the tower lower bound, as in the source theorem\\
+\texttt{v65\_roth\_of\_actual\_tower\_volume}; this is not an assumed new
+profile family. With \(a=W(\mathrm{root})/6>0\) and \(r_*<\mu\),
+there is a fixed finite dimension \(d+1\) for which
+\(a\mu^d>r_*^{d+1}\), since \((\mu/r_*)^d\to\infty\).
+The source lattice-block-to-Roth theorem transfers this single strict
+volume witness to all sufficiently large integer \(N\), for every
+coefficient strictly exceeding \(2\sqrt{2\log_2(1/r_*)}\).
+The exact comparison below supplies precisely this strict inequality.
+This is the source path \texttt{literal\_v65\_of\_rows} to
+\texttt{v65\_roth\_reachable\_bounded}, then the rate transfer.\par\endgroup
+\end{proof}
+
+\section{Exact rate conversion}
+The strict gap \(\mu-r_*=10^{-21}\) is not rounded away. Put
+\[
+ L=543833560839667094753659/10^{24},\quad
+ B_2=693147180559945309417232/10^{24}.
+\]
+Let \(S(x)=\sum_{i=0}^{20}x^i/i!\). Exact rational arithmetic gives
+\[
+ 1/r_*<S(L)\le e^L,\qquad
+ e^{B_2}\le S(B_2)+B_2^{21}\frac{22}{21\cdot21!}<2.
+\]
+These are the explicit estimates in \texttt{v65\_real\_conversion}.
+In particular \(\log(1/r_*)<L\), \(0<B_2<\log2\), and
+\[
+ C^2-8L/B_2=
+\frac{28251692523210828843741116100675061113}
+{270760617406228636491106250000000000000000000000000000}>0.
+\]
+All comparisons are exact fractions, with no machine floating point.
+The strict square-root coefficient follows since \(C>0\).
+This proves the exact \(C\) in the theorem, not merely a rounded
+\(2.505331884270\) bound.
+
+Under the convention
+\[ C_{4c}=\limsup_{N\to\infty}\frac{\log_2(N/r_3(N))}{\sqrt{\log_2N}},\]
+with \(r_3(N)=\RR(N)\) (the integer interval convention is equivalent
+by translation), the displayed eventual inequality implies
+\(C_{4c}\le C\). It is an upper bound on the loss coefficient,
+not an upper bound on \(r_3\), not equality, not a solution of
+Erd\H{o}s \#142, and not an assertion about lower coefficients or
+other architectures.
+
+\section{Evidence and claim boundary}
+The accompanying exact join manifest binds the four proof packets, three
+independent mathematical reviews and twelve prior scoped Lean/source
+packets. The verifier confirms all member hashes, seven exact source
+signatures (six premises and the final conclusion), the source receipt,
+and the rational rate inequalities above. It does not rerun every
+underlying symbolic engine anew. The ordinary and high independent
+reviews and directed row review each reran their actual original
+certificate. The high review, like its primary packet, explicitly
+reuses the previous static source identity proof and primitive estimates.
+These are mathematical computational certificates, not trusted Lean
+oracle calls.
+
+The local source final theorem has exactly six explicit parameters
+hBase, hPlus, hMinus, hPre, hMark, and hRows. Its recorded compile passed
+with standard axioms, but existential proof terms for the six parameters
+are not all implemented and joined. Earlier fresh recursive verification
+of part of the tower timed out; no fresh complete kernel theorem or
+registry acceptance is claimed. Thus there is no additional unresolved
+mathematical premise in the six-parameter interface after accepting the
+linked verified mathematical lemmas, but the mechanical discharge and
+fresh replay are unfinished. This document is private and does not
+assert a newly published record or priority.
+
+\paragraph{Attribution.}
+The construction is the Gu--Lewis two-regime tower technique, with
+the actual v65 refinement and exact source data from Alexander S.Donahue's research repository. The source-bound mathematical work and
+independent verification across the companion packets are AI-assisted
+research; this assembly claims no external endorsement. Source byte
+pins and prior original-source credit are retained in the linked
+receipts.
+\end{document}

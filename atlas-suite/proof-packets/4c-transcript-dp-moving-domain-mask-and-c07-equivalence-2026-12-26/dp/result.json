@@ -1,0 +1,4680 @@
+{
+  "cases": [
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 48,
+      "radices": [
+        5,
+        5,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 15,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "min_bound": 2376,
+      "radices": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 64,
+      "radices": [
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 1152,
+      "radices": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "min_bound": 53248,
+      "radices": [
+        5,
+        2,
+        4,
+        3,
+        6,
+        4,
+        4,
+        6,
+        5,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        3
+      ],
+      "min_bound": 768,
+      "radices": [
+        4,
+        3,
+        3,
+        6,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 336,
+      "radices": [
+        6,
+        2,
+        6,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 8,
+      "radices": [
+        6,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [],
+      "min_bound": 486000,
+      "radices": [
+        6,
+        5,
+        3,
+        3,
+        5,
+        3,
+        4,
+        5,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 19,
+      "chosen_cuts": [],
+      "min_bound": 144,
+      "radices": [
+        4,
+        4,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "min_bound": 256,
+      "radices": [
+        6,
+        3,
+        6,
+        3,
+        3,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 108,
+      "radices": [
+        6,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        2,
+        4,
+        5
+      ],
+      "min_bound": 672,
+      "radices": [
+        5,
+        6,
+        6,
+        2,
+        3,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 2880,
+      "radices": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 21,
+      "chosen_cuts": [
+        1,
+        3
+      ],
+      "min_bound": 96,
+      "radices": [
+        6,
+        4,
+        2,
+        5,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "min_bound": 21632,
+      "radices": [
+        5,
+        5,
+        3,
+        5,
+        5,
+        6,
+        4,
+        2,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "min_bound": 3024,
+      "radices": [
+        3,
+        2,
+        5,
+        4,
+        3,
+        3,
+        2,
+        6,
+        2,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 3008,
+      "radices": [
+        5,
+        5,
+        3,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 34560,
+      "radices": [
+        2,
+        6,
+        6,
+        4,
+        5,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 19,
+      "chosen_cuts": [],
+      "min_bound": 128,
+      "radices": [
+        3,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2
+      ],
+      "min_bound": 384,
+      "radices": [
+        3,
+        6,
+        6,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "min_bound": 275184,
+      "radices": [
+        4,
+        6,
+        2,
+        5,
+        5,
+        6,
+        6,
+        6,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 12,
+      "radices": [
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [],
+      "min_bound": 388800,
+      "radices": [
+        4,
+        5,
+        3,
+        3,
+        6,
+        5,
+        4,
+        3,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [],
+      "min_bound": 414,
+      "radices": [
+        3,
+        6,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        4
+      ],
+      "min_bound": 144,
+      "radices": [
+        4,
+        3,
+        4,
+        6,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        2,
+        4
+      ],
+      "min_bound": 1024,
+      "radices": [
+        5,
+        6,
+        5,
+        6,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [],
+      "min_bound": 23040,
+      "radices": [
+        6,
+        4,
+        4,
+        6,
+        5,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        1,
+        2,
+        3
+      ],
+      "min_bound": 96,
+      "radices": [
+        3,
+        3,
+        3,
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 11,
+      "chosen_cuts": [],
+      "min_bound": 9720,
+      "radices": [
+        2,
+        3,
+        6,
+        2,
+        5,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "min_bound": 48048,
+      "radices": [
+        3,
+        5,
+        4,
+        5,
+        5,
+        3,
+        6,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 15,
+      "chosen_cuts": [
+        1,
+        3
+      ],
+      "min_bound": 396,
+      "radices": [
+        3,
+        4,
+        5,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [],
+      "min_bound": 2764800,
+      "radices": [
+        4,
+        3,
+        4,
+        4,
+        5,
+        5,
+        2,
+        3,
+        2,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 2416,
+      "radices": [
+        2,
+        6,
+        5,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [
+        2,
+        3
+      ],
+      "min_bound": 384,
+      "radices": [
+        4,
+        4,
+        6,
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        5
+      ],
+      "min_bound": 5544,
+      "radices": [
+        6,
+        2,
+        5,
+        4,
+        5,
+        6,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 23,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 4096,
+      "radices": [
+        3,
+        3,
+        5,
+        2,
+        4,
+        6,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "min_bound": 384,
+      "radices": [
+        2,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 7,
+      "chosen_cuts": [],
+      "min_bound": 48000,
+      "radices": [
+        2,
+        4,
+        3,
+        2,
+        5,
+        5,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [
+        8
+      ],
+      "min_bound": 1166400,
+      "radices": [
+        4,
+        2,
+        6,
+        6,
+        5,
+        5,
+        2,
+        6,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 256,
+      "radices": [
+        5,
+        6,
+        4,
+        2,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [],
+      "min_bound": 8,
+      "radices": [
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 720,
+      "radices": [
+        4,
+        6,
+        5,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 259200,
+      "radices": [
+        3,
+        5,
+        4,
+        5,
+        3,
+        6,
+        3,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [],
+      "min_bound": 3072000,
+      "radices": [
+        2,
+        5,
+        4,
+        5,
+        4,
+        6,
+        2,
+        5,
+        2,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        4,
+        6
+      ],
+      "min_bound": 4368,
+      "radices": [
+        4,
+        4,
+        5,
+        5,
+        6,
+        2,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 25,
+      "chosen_cuts": [],
+      "min_bound": 4,
+      "radices": [
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        2,
+        4
+      ],
+      "min_bound": 128,
+      "radices": [
+        5,
+        3,
+        4,
+        4,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        2,
+        3
+      ],
+      "min_bound": 104,
+      "radices": [
+        5,
+        5,
+        3,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [],
+      "min_bound": 5760,
+      "radices": [
+        2,
+        3,
+        4,
+        6,
+        5,
+        2,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        4,
+        5
+      ],
+      "min_bound": 1792,
+      "radices": [
+        2,
+        4,
+        2,
+        4,
+        6,
+        2,
+        3,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 324,
+      "radices": [
+        2,
+        5,
+        2,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "min_bound": 6144,
+      "radices": [
+        2,
+        4,
+        6,
+        5,
+        3,
+        5,
+        2,
+        4,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [],
+      "min_bound": 1244160,
+      "radices": [
+        6,
+        4,
+        4,
+        3,
+        6,
+        6,
+        6,
+        5,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        2,
+        3
+      ],
+      "min_bound": 112,
+      "radices": [
+        2,
+        6,
+        3,
+        4,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 28,
+      "radices": [
+        6,
+        2,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 7,
+      "chosen_cuts": [
+        2,
+        4,
+        6
+      ],
+      "min_bound": 6144,
+      "radices": [
+        5,
+        3,
+        5,
+        3,
+        2,
+        5,
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [],
+      "min_bound": 124416,
+      "radices": [
+        2,
+        6,
+        6,
+        4,
+        2,
+        3,
+        4,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 31104,
+      "radices": [
+        2,
+        2,
+        6,
+        2,
+        6,
+        2,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [
+        3,
+        4
+      ],
+      "min_bound": 96,
+      "radices": [
+        6,
+        2,
+        2,
+        3,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3
+      ],
+      "min_bound": 66,
+      "radices": [
+        3,
+        2,
+        2,
+        5,
+        2,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 32,
+      "radices": [
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 736,
+      "radices": [
+        6,
+        3,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 1,
+      "chosen_cuts": [],
+      "min_bound": 36,
+      "radices": [
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 816,
+      "radices": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        5
+      ],
+      "min_bound": 1008,
+      "radices": [
+        6,
+        6,
+        2,
+        5,
+        2,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 22,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        7,
+        8
+      ],
+      "min_bound": 532224,
+      "radices": [
+        6,
+        5,
+        6,
+        4,
+        5,
+        5,
+        2,
+        3,
+        6,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 304,
+      "radices": [
+        6,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 12,
+      "radices": [
+        4,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [
+        1,
+        9
+      ],
+      "min_bound": 8640256,
+      "radices": [
+        6,
+        2,
+        5,
+        5,
+        5,
+        3,
+        5,
+        3,
+        6,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        4
+      ],
+      "min_bound": 2304,
+      "radices": [
+        5,
+        4,
+        4,
+        6,
+        2,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [
+        1,
+        2,
+        4
+      ],
+      "min_bound": 4608,
+      "radices": [
+        4,
+        3,
+        5,
+        6,
+        4,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [],
+      "min_bound": 1866240,
+      "radices": [
+        4,
+        4,
+        6,
+        3,
+        6,
+        5,
+        2,
+        4,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 496,
+      "radices": [
+        5,
+        3,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [],
+      "min_bound": 64,
+      "radices": [
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 2048,
+      "radices": [
+        3,
+        3,
+        6,
+        4,
+        2,
+        3,
+        6,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        2,
+        3,
+        5
+      ],
+      "min_bound": 336,
+      "radices": [
+        2,
+        2,
+        3,
+        2,
+        6,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [],
+      "min_bound": 7776,
+      "radices": [
+        3,
+        4,
+        6,
+        2,
+        2,
+        3,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 1,
+      "chosen_cuts": [],
+      "min_bound": 64,
+      "radices": [
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [
+        6
+      ],
+      "min_bound": 60777,
+      "radices": [
+        5,
+        2,
+        5,
+        6,
+        3,
+        5,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 16,
+      "radices": [
+        5,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [
+        2,
+        3,
+        4
+      ],
+      "min_bound": 2048,
+      "radices": [
+        5,
+        6,
+        3,
+        3,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 18,
+      "radices": [
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [],
+      "min_bound": 9720,
+      "radices": [
+        6,
+        5,
+        6,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [],
+      "min_bound": 61440,
+      "radices": [
+        4,
+        2,
+        4,
+        4,
+        6,
+        5,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 3,
+      "radices": [
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 11,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        7,
+        9
+      ],
+      "min_bound": 129024,
+      "radices": [
+        2,
+        4,
+        2,
+        6,
+        5,
+        3,
+        5,
+        4,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 16,
+      "radices": [
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 12,
+      "radices": [
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 288128,
+      "radices": [
+        4,
+        4,
+        5,
+        5,
+        2,
+        5,
+        6,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "min_bound": 32768,
+      "radices": [
+        3,
+        6,
+        5,
+        6,
+        3,
+        2,
+        3,
+        4,
+        2,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 92928,
+      "radices": [
+        6,
+        5,
+        4,
+        5,
+        4,
+        3,
+        2,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "min_bound": 18432,
+      "radices": [
+        3,
+        2,
+        3,
+        6,
+        6,
+        4,
+        4,
+        4,
+        5,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 208,
+      "radices": [
+        5,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [],
+      "min_bound": 27,
+      "radices": [
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "min_bound": 4096,
+      "radices": [
+        4,
+        2,
+        6,
+        6,
+        3,
+        4,
+        2,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 23,
+      "chosen_cuts": [
+        2,
+        3,
+        4
+      ],
+      "min_bound": 3584,
+      "radices": [
+        2,
+        4,
+        6,
+        3,
+        6,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 612,
+      "radices": [
+        5,
+        3,
+        3,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 6,
+      "radices": [
+        3,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 32400,
+      "radices": [
+        5,
+        6,
+        2,
+        3,
+        2,
+        2,
+        5,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "min_bound": 1728,
+      "radices": [
+        5,
+        2,
+        3,
+        6,
+        2,
+        5,
+        5,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 17,
+      "chosen_cuts": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "min_bound": 14336,
+      "radices": [
+        2,
+        6,
+        3,
+        3,
+        6,
+        4,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 36,
+      "radices": [
+        4,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 7776,
+      "radices": [
+        3,
+        6,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [
+        2,
+        4
+      ],
+      "min_bound": 3024,
+      "radices": [
+        6,
+        4,
+        4,
+        3,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3
+      ],
+      "min_bound": 1056,
+      "radices": [
+        5,
+        3,
+        6,
+        4,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [],
+      "min_bound": 4,
+      "radices": [
+        2,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 5760,
+      "radices": [
+        6,
+        4,
+        6,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "min_bound": 33792,
+      "radices": [
+        5,
+        4,
+        4,
+        4,
+        3,
+        4,
+        6,
+        3,
+        6,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 22,
+      "chosen_cuts": [],
+      "min_bound": 2332800,
+      "radices": [
+        4,
+        6,
+        5,
+        6,
+        6,
+        3,
+        3,
+        5,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 7168,
+      "radices": [
+        6,
+        6,
+        3,
+        4,
+        2,
+        6,
+        2,
+        3,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "min_bound": 33792,
+      "radices": [
+        2,
+        5,
+        2,
+        2,
+        5,
+        6,
+        3,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 4,
+      "radices": [
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 259200,
+      "radices": [
+        5,
+        4,
+        3,
+        4,
+        6,
+        5,
+        6,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "min_bound": 75264,
+      "radices": [
+        3,
+        2,
+        4,
+        6,
+        2,
+        6,
+        3,
+        2,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        6
+      ],
+      "min_bound": 576,
+      "radices": [
+        3,
+        5,
+        2,
+        2,
+        6,
+        2,
+        4,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "min_bound": 1944,
+      "radices": [
+        4,
+        3,
+        4,
+        3,
+        4,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [],
+      "min_bound": 73728,
+      "radices": [
+        4,
+        4,
+        6,
+        2,
+        4,
+        6,
+        2,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 345600,
+      "radices": [
+        6,
+        3,
+        5,
+        2,
+        6,
+        5,
+        2,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "min_bound": 10752,
+      "radices": [
+        6,
+        2,
+        4,
+        4,
+        2,
+        4,
+        6,
+        2,
+        3,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "min_bound": 384,
+      "radices": [
+        3,
+        3,
+        3,
+        6,
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 224,
+      "radices": [
+        6,
+        2,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 6,
+      "radices": [
+        2,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 1,
+      "chosen_cuts": [],
+      "min_bound": 18,
+      "radices": [
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        2,
+        3,
+        5
+      ],
+      "min_bound": 2048,
+      "radices": [
+        5,
+        3,
+        3,
+        5,
+        3,
+        5,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 8,
+      "radices": [
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 23,
+      "chosen_cuts": [],
+      "min_bound": 16,
+      "radices": [
+        6,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [],
+      "min_bound": 87480,
+      "radices": [
+        3,
+        3,
+        6,
+        2,
+        5,
+        6,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 880,
+      "radices": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 24,
+      "radices": [
+        4,
+        4,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 128,
+      "radices": [
+        5,
+        3,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 15,
+      "chosen_cuts": [
+        2,
+        3,
+        5
+      ],
+      "min_bound": 2288,
+      "radices": [
+        5,
+        4,
+        6,
+        5,
+        5,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "min_bound": 4004,
+      "radices": [
+        5,
+        4,
+        5,
+        5,
+        6,
+        2,
+        3,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 7216,
+      "radices": [
+        5,
+        6,
+        6,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 21,
+      "chosen_cuts": [],
+      "min_bound": 207360,
+      "radices": [
+        3,
+        6,
+        2,
+        2,
+        2,
+        4,
+        3,
+        3,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 96,
+      "radices": [
+        4,
+        6,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 28224,
+      "radices": [
+        3,
+        6,
+        6,
+        2,
+        6,
+        3,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [],
+      "min_bound": 6912000,
+      "radices": [
+        2,
+        6,
+        3,
+        5,
+        2,
+        4,
+        5,
+        4,
+        5,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 288,
+      "radices": [
+        4,
+        6,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [],
+      "min_bound": 184,
+      "radices": [
+        3,
+        5,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "min_bound": 36864,
+      "radices": [
+        6,
+        4,
+        3,
+        4,
+        3,
+        6,
+        5,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [
+        2,
+        3
+      ],
+      "min_bound": 112,
+      "radices": [
+        2,
+        6,
+        6,
+        4,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        1,
+        3
+      ],
+      "min_bound": 48,
+      "radices": [
+        3,
+        2,
+        5,
+        4,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [],
+      "min_bound": 5760,
+      "radices": [
+        4,
+        4,
+        3,
+        5,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 42,
+      "radices": [
+        2,
+        5,
+        6,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "min_bound": 292864,
+      "radices": [
+        4,
+        4,
+        3,
+        6,
+        5,
+        4,
+        5,
+        6,
+        5,
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [
+        1,
+        2,
+        3
+      ],
+      "min_bound": 64,
+      "radices": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 48,
+      "radices": [
+        4,
+        6,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 12,
+      "radices": [
+        4,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        1,
+        3,
+        5
+      ],
+      "min_bound": 1152,
+      "radices": [
+        4,
+        3,
+        5,
+        4,
+        2,
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 16,
+      "radices": [
+        5,
+        3,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [
+        1,
+        3
+      ],
+      "min_bound": 42,
+      "radices": [
+        3,
+        2,
+        6,
+        2,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "min_bound": 4032,
+      "radices": [
+        6,
+        2,
+        6,
+        4,
+        6,
+        2,
+        4,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 192,
+      "radices": [
+        4,
+        4,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [
+        2,
+        3,
+        4
+      ],
+      "min_bound": 64,
+      "radices": [
+        4,
+        2,
+        3,
+        3,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2
+      ],
+      "min_bound": 192,
+      "radices": [
+        6,
+        6,
+        4,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 21,
+      "chosen_cuts": [],
+      "min_bound": 27,
+      "radices": [
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 48,
+      "radices": [
+        4,
+        2,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        1,
+        2
+      ],
+      "min_bound": 64,
+      "radices": [
+        6,
+        6,
+        3,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 1,
+      "chosen_cuts": [],
+      "min_bound": 48,
+      "radices": [
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 33,
+      "radices": [
+        5,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "min_bound": 3072,
+      "radices": [
+        3,
+        6,
+        6,
+        4,
+        4,
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        2,
+        4,
+        6
+      ],
+      "min_bound": 784,
+      "radices": [
+        2,
+        6,
+        4,
+        2,
+        2,
+        3,
+        6,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "min_bound": 3456,
+      "radices": [
+        5,
+        4,
+        2,
+        3,
+        2,
+        2,
+        5,
+        2,
+        2,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [],
+      "min_bound": 2304,
+      "radices": [
+        4,
+        6,
+        6,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "min_bound": 89856,
+      "radices": [
+        5,
+        5,
+        2,
+        3,
+        5,
+        5,
+        6,
+        4,
+        3,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 25,
+      "chosen_cuts": [
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "min_bound": 360448,
+      "radices": [
+        5,
+        4,
+        3,
+        5,
+        6,
+        6,
+        6,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "min_bound": 6144,
+      "radices": [
+        4,
+        4,
+        4,
+        6,
+        3,
+        4,
+        4,
+        2,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [],
+      "min_bound": 1920,
+      "radices": [
+        5,
+        3,
+        4,
+        2,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 19,
+      "chosen_cuts": [
+        8
+      ],
+      "min_bound": 1244160,
+      "radices": [
+        6,
+        3,
+        3,
+        5,
+        2,
+        2,
+        6,
+        6,
+        2,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "min_bound": 1344,
+      "radices": [
+        4,
+        3,
+        3,
+        2,
+        2,
+        4,
+        6,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "min_bound": 384,
+      "radices": [
+        6,
+        6,
+        2,
+        4,
+        4,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 2464,
+      "radices": [
+        3,
+        6,
+        3,
+        4,
+        5,
+        3,
+        6,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        1,
+        2
+      ],
+      "min_bound": 96,
+      "radices": [
+        6,
+        3,
+        4,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 8,
+      "radices": [
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        4
+      ],
+      "min_bound": 384,
+      "radices": [
+        5,
+        4,
+        4,
+        3,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 110592,
+      "radices": [
+        5,
+        3,
+        6,
+        5,
+        3,
+        4,
+        6,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 360,
+      "radices": [
+        4,
+        4,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 19456,
+      "radices": [
+        3,
+        3,
+        3,
+        3,
+        6,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [],
+      "min_bound": 16,
+      "radices": [
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2
+      ],
+      "min_bound": 96,
+      "radices": [
+        6,
+        6,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 21,
+      "chosen_cuts": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "min_bound": 4608,
+      "radices": [
+        2,
+        6,
+        2,
+        2,
+        5,
+        6,
+        2,
+        4,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 36,
+      "radices": [
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [],
+      "min_bound": 1458000,
+      "radices": [
+        3,
+        5,
+        2,
+        4,
+        6,
+        3,
+        3,
+        2,
+        5,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 23,
+      "chosen_cuts": [],
+      "min_bound": 324000,
+      "radices": [
+        6,
+        3,
+        5,
+        5,
+        2,
+        5,
+        6,
+        3,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "min_bound": 1152,
+      "radices": [
+        3,
+        4,
+        2,
+        2,
+        2,
+        6,
+        3,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 23,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "min_bound": 9216,
+      "radices": [
+        6,
+        5,
+        4,
+        2,
+        6,
+        3,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "min_bound": 6048,
+      "radices": [
+        5,
+        2,
+        5,
+        2,
+        6,
+        2,
+        3,
+        2,
+        2,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 495,
+      "radices": [
+        3,
+        6,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 7,
+      "chosen_cuts": [],
+      "min_bound": 652,
+      "radices": [
+        2,
+        3,
+        3,
+        3,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 16,
+      "radices": [
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 25,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 1008,
+      "radices": [
+        2,
+        6,
+        6,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 36,
+      "radices": [
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [],
+      "min_bound": 155520,
+      "radices": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        2,
+        5,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 15,
+      "chosen_cuts": [],
+      "min_bound": 64,
+      "radices": [
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "min_bound": 4032,
+      "radices": [
+        2,
+        5,
+        3,
+        2,
+        4,
+        2,
+        6,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        1,
+        2,
+        4
+      ],
+      "min_bound": 224,
+      "radices": [
+        6,
+        3,
+        6,
+        2,
+        2,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [],
+      "min_bound": 622080,
+      "radices": [
+        3,
+        2,
+        5,
+        3,
+        3,
+        2,
+        6,
+        4,
+        3,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        1,
+        3,
+        4
+      ],
+      "min_bound": 176,
+      "radices": [
+        3,
+        4,
+        5,
+        3,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 6,
+      "radices": [
+        3,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 8,
+      "radices": [
+        3,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 25,
+      "chosen_cuts": [
+        1,
+        2
+      ],
+      "min_bound": 288,
+      "radices": [
+        6,
+        3,
+        4,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 496,
+      "radices": [
+        5,
+        6,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 1152,
+      "radices": [
+        2,
+        4,
+        2,
+        2,
+        2,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 15,
+      "chosen_cuts": [],
+      "min_bound": 20,
+      "radices": [
+        3,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 64,
+      "radices": [
+        4,
+        4,
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [
+        2,
+        3,
+        6
+      ],
+      "min_bound": 12672,
+      "radices": [
+        2,
+        3,
+        3,
+        2,
+        3,
+        5,
+        4,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [],
+      "min_bound": 1948,
+      "radices": [
+        3,
+        3,
+        2,
+        6,
+        3,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 1024,
+      "radices": [
+        4,
+        2,
+        4,
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [],
+      "min_bound": 3240,
+      "radices": [
+        4,
+        5,
+        6,
+        2,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "min_bound": 2304,
+      "radices": [
+        2,
+        2,
+        3,
+        3,
+        5,
+        6,
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        2,
+        3,
+        4
+      ],
+      "min_bound": 2772,
+      "radices": [
+        4,
+        5,
+        3,
+        3,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [],
+      "min_bound": 24000,
+      "radices": [
+        4,
+        5,
+        5,
+        2,
+        3,
+        5,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 144,
+      "radices": [
+        5,
+        3,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [],
+      "min_bound": 220,
+      "radices": [
+        3,
+        6,
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "min_bound": 151008,
+      "radices": [
+        5,
+        4,
+        4,
+        5,
+        6,
+        3,
+        6,
+        5,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 1,
+      "chosen_cuts": [],
+      "min_bound": 18,
+      "radices": [
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [],
+      "min_bound": 691200,
+      "radices": [
+        6,
+        4,
+        4,
+        3,
+        2,
+        5,
+        5,
+        6,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 76,
+      "radices": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 1296000,
+      "radices": [
+        2,
+        3,
+        3,
+        5,
+        6,
+        5,
+        5,
+        2,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "min_bound": 2016,
+      "radices": [
+        3,
+        6,
+        2,
+        5,
+        3,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 192,
+      "radices": [
+        6,
+        4,
+        4,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 27,
+      "radices": [
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 12960,
+      "radices": [
+        4,
+        2,
+        6,
+        3,
+        5,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 15,
+      "chosen_cuts": [],
+      "min_bound": 21616,
+      "radices": [
+        5,
+        3,
+        6,
+        5,
+        2,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 64,
+      "radices": [
+        5,
+        3,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "min_bound": 64512,
+      "radices": [
+        6,
+        3,
+        6,
+        2,
+        6,
+        6,
+        5,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 8,
+      "chosen_cuts": [],
+      "min_bound": 1728,
+      "radices": [
+        3,
+        6,
+        6,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        1,
+        3,
+        4
+      ],
+      "min_bound": 352,
+      "radices": [
+        6,
+        5,
+        4,
+        6,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [],
+      "min_bound": 3240,
+      "radices": [
+        6,
+        4,
+        6,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 169,
+      "radices": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [],
+      "min_bound": 192,
+      "radices": [
+        4,
+        3,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [],
+      "min_bound": 14400,
+      "radices": [
+        4,
+        5,
+        3,
+        5,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 6,
+      "radices": [
+        3,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [
+        8
+      ],
+      "min_bound": 691200,
+      "radices": [
+        2,
+        2,
+        2,
+        6,
+        5,
+        5,
+        3,
+        6,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "min_bound": 559104,
+      "radices": [
+        6,
+        6,
+        6,
+        5,
+        2,
+        5,
+        5,
+        6,
+        2,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 252,
+      "radices": [
+        2,
+        6,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [],
+      "min_bound": 3317760,
+      "radices": [
+        4,
+        2,
+        6,
+        4,
+        6,
+        4,
+        5,
+        6,
+        6,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        1,
+        2,
+        3
+      ],
+      "min_bound": 48,
+      "radices": [
+        4,
+        3,
+        3,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 13,
+      "chosen_cuts": [],
+      "min_bound": 101259,
+      "radices": [
+        2,
+        3,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 96,
+      "radices": [
+        6,
+        3,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 24,
+      "chosen_cuts": [
+        2,
+        4
+      ],
+      "min_bound": 5616,
+      "radices": [
+        5,
+        5,
+        3,
+        5,
+        2,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [],
+      "min_bound": 76800,
+      "radices": [
+        4,
+        6,
+        2,
+        5,
+        4,
+        4,
+        5,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [
+        2,
+        3,
+        4
+      ],
+      "min_bound": 726,
+      "radices": [
+        4,
+        5,
+        3,
+        4,
+        5,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "min_bound": 14976,
+      "radices": [
+        5,
+        2,
+        5,
+        2,
+        4,
+        5,
+        5,
+        6,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 8,
+      "radices": [
+        3,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 24,
+      "radices": [
+        6,
+        4,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [
+        2
+      ],
+      "min_bound": 64,
+      "radices": [
+        5,
+        6,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 5,
+      "chosen_cuts": [],
+      "min_bound": 11664,
+      "radices": [
+        6,
+        6,
+        3,
+        6,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 15,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 1026,
+      "radices": [
+        4,
+        5,
+        5,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        8
+      ],
+      "min_bound": 9984,
+      "radices": [
+        5,
+        3,
+        5,
+        5,
+        3,
+        2,
+        2,
+        4,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "min_bound": 8192,
+      "radices": [
+        6,
+        6,
+        6,
+        3,
+        6,
+        6,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [],
+      "min_bound": 1440,
+      "radices": [
+        4,
+        4,
+        3,
+        3,
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 1,
+      "chosen_cuts": [],
+      "min_bound": 64,
+      "radices": [
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        2,
+        4
+      ],
+      "min_bound": 192,
+      "radices": [
+        5,
+        2,
+        5,
+        3,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3
+      ],
+      "min_bound": 1664,
+      "radices": [
+        6,
+        4,
+        4,
+        5,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [
+        2,
+        4
+      ],
+      "min_bound": 10752,
+      "radices": [
+        6,
+        5,
+        6,
+        2,
+        5,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        1,
+        2,
+        4
+      ],
+      "min_bound": 256,
+      "radices": [
+        3,
+        3,
+        4,
+        2,
+        6,
+        5
+      ],
+      "width": 1
+    },
+    {
+      "L": 7,
+      "chosen_cuts": [],
+      "min_bound": 8640,
+      "radices": [
+        5,
+        3,
+        2,
+        4,
+        3,
+        3,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 13,
+      "chosen_cuts": [],
+      "min_bound": 324,
+      "radices": [
+        4,
+        3,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "min_bound": 202752,
+      "radices": [
+        4,
+        6,
+        2,
+        5,
+        4,
+        5,
+        6,
+        6,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 17,
+      "chosen_cuts": [
+        2,
+        3
+      ],
+      "min_bound": 112,
+      "radices": [
+        5,
+        3,
+        3,
+        2,
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [],
+      "min_bound": 28800,
+      "radices": [
+        5,
+        3,
+        2,
+        2,
+        3,
+        4,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [
+        2,
+        4
+      ],
+      "min_bound": 352,
+      "radices": [
+        4,
+        5,
+        2,
+        4,
+        4,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [],
+      "min_bound": 324,
+      "radices": [
+        6,
+        6,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 4,
+      "radices": [
+        6
+      ],
+      "width": 1
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "min_bound": 22464,
+      "radices": [
+        5,
+        5,
+        4,
+        2,
+        6,
+        3,
+        2,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 16,
+      "radices": [
+        6
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 512,
+      "radices": [
+        4,
+        4,
+        2,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 18,
+      "radices": [
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "min_bound": 2496,
+      "radices": [
+        3,
+        2,
+        4,
+        4,
+        4,
+        2,
+        5,
+        5,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 23,
+      "chosen_cuts": [],
+      "min_bound": 27,
+      "radices": [
+        2,
+        2
+      ],
+      "width": 3
+    },
+    {
+      "L": 2,
+      "chosen_cuts": [],
+      "min_bound": 48,
+      "radices": [
+        4
+      ],
+      "width": 4
+    },
+    {
+      "L": 1,
+      "chosen_cuts": [],
+      "min_bound": 2,
+      "radices": [
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 23,
+      "chosen_cuts": [],
+      "min_bound": 1216,
+      "radices": [
+        5,
+        5,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [],
+      "min_bound": 26,
+      "radices": [
+        5,
+        5
+      ],
+      "width": 2
+    },
+    {
+      "L": 14,
+      "chosen_cuts": [
+        1,
+        3,
+        4
+      ],
+      "min_bound": 9504,
+      "radices": [
+        6,
+        4,
+        6,
+        3,
+        4,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 12,
+      "chosen_cuts": [
+        3,
+        4
+      ],
+      "min_bound": 168,
+      "radices": [
+        2,
+        2,
+        6,
+        3,
+        6,
+        2
+      ],
+      "width": 1
+    },
+    {
+      "L": 9,
+      "chosen_cuts": [],
+      "min_bound": 311040,
+      "radices": [
+        4,
+        3,
+        2,
+        4,
+        3,
+        6,
+        2,
+        4,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 13,
+      "chosen_cuts": [
+        7
+      ],
+      "min_bound": 518400,
+      "radices": [
+        2,
+        6,
+        5,
+        6,
+        4,
+        4,
+        5,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "min_bound": 28672,
+      "radices": [
+        2,
+        2,
+        4,
+        3,
+        6,
+        3,
+        3,
+        6,
+        2,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 16,
+      "chosen_cuts": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "min_bound": 3744,
+      "radices": [
+        5,
+        5,
+        2,
+        5,
+        4,
+        3,
+        3,
+        2,
+        4
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [],
+      "min_bound": 480,
+      "radices": [
+        2,
+        5,
+        3,
+        4,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 4,
+      "chosen_cuts": [],
+      "min_bound": 2176,
+      "radices": [
+        5,
+        3,
+        3,
+        6
+      ],
+      "width": 4
+    },
+    {
+      "L": 22,
+      "chosen_cuts": [],
+      "min_bound": 1843200,
+      "radices": [
+        3,
+        6,
+        5,
+        2,
+        4,
+        4,
+        2,
+        4,
+        2,
+        5
+      ],
+      "width": 4
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        2,
+        4
+      ],
+      "min_bound": 768,
+      "radices": [
+        6,
+        3,
+        5,
+        6,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 19,
+      "chosen_cuts": [
+        3
+      ],
+      "min_bound": 64,
+      "radices": [
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [],
+      "min_bound": 1084,
+      "radices": [
+        2,
+        5,
+        3,
+        6,
+        3
+      ],
+      "width": 2
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [],
+      "min_bound": 192,
+      "radices": [
+        4,
+        3,
+        2
+      ],
+      "width": 4
+    },
+    {
+      "L": 25,
+      "chosen_cuts": [],
+      "min_bound": 414,
+      "radices": [
+        5,
+        2,
+        3,
+        3
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        9
+      ],
+      "min_bound": 32256,
+      "radices": [
+        4,
+        6,
+        6,
+        2,
+        6,
+        5,
+        2,
+        3,
+        6,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 3,
+      "chosen_cuts": [
+        1,
+        2
+      ],
+      "min_bound": 936,
+      "radices": [
+        3,
+        6,
+        5,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 279,
+      "radices": [
+        5,
+        2,
+        6
+      ],
+      "width": 3
+    },
+    {
+      "L": 6,
+      "chosen_cuts": [],
+      "min_bound": 1920,
+      "radices": [
+        3,
+        2,
+        5,
+        4,
+        4,
+        2
+      ],
+      "width": 2
+    },
+    {
+      "L": 22,
+      "chosen_cuts": [
+        7
+      ],
+      "min_bound": 648000,
+      "radices": [
+        5,
+        6,
+        5,
+        4,
+        3,
+        4,
+        5,
+        5
+      ],
+      "width": 3
+    },
+    {
+      "L": 0,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "min_bound": 49152,
+      "radices": [
+        6,
+        5,
+        2,
+        5,
+        6,
+        3,
+        3,
+        5,
+        2,
+        4
+      ],
+      "width": 2
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [
+        1
+      ],
+      "min_bound": 216,
+      "radices": [
+        4,
+        4,
+        4
+      ],
+      "width": 3
+    },
+    {
+      "L": 18,
+      "chosen_cuts": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "min_bound": 7392,
+      "radices": [
+        6,
+        5,
+        2,
+        5,
+        4,
+        3,
+        6,
+        2,
+        3
+      ],
+      "width": 1
+    },
+    {
+      "L": 10,
+      "chosen_cuts": [],
+      "min_bound": 6220800,
+      "radices": [
+        4,
+        5,
+        2,
+        6,
+        6,
+        6,
+        3,
+        5,
+        2,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "L": 20,
+      "chosen_cuts": [],
+      "min_bound": 360000,
+      "radices": [
+        5,
+        3,
+        2,
+        2,
+        5,
+        6,
+        2,
+        5,
+        5,
+        2
+      ],
+      "width": 2
+    }
+  ],
+  "intervals_checked": 6434,
+  "partitions": 28927,
+  "small_r3": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 2,
+    "4": 3,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "9": 5
+  }
+}

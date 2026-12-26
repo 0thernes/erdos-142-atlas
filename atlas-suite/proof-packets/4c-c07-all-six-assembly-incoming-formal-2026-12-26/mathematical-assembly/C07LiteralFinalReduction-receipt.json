@@ -1,0 +1,10 @@
+{
+  "module": "C07LiteralFinalReduction",
+  "source": "0B935CE4F4385263379CB60B2DDB303A99E91D9D865B75E1BE4B90B70463A5AD",
+  "log": "C0D49FAAE8EB641B7D2B39EDF2C836BC074CA92543DF21ED36202AF007980B97",
+  "logFile": "C07LiteralFinalReduction-attempt-170240.log",
+  "olean": "7686DFF96C11E57D5003939875506ADB056472AFED07C8DA9F39F54E7588367E",
+  "exit": 0,
+  "elapsedSeconds": 15.8562559,
+  "scope": "local scoped Lean named reports, not fresh independent replay"
+}

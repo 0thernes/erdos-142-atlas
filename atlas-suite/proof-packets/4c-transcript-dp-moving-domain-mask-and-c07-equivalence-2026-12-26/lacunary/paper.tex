@@ -1,0 +1,33 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title[Fixed-potential multiscale escape]{A fixed lacunary potential with signed-defect escape on moving step annuli}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted derivation and exact verification.}
+\subjclass[2020]{26A16, 42A55, 28A33, 11B25}
+\begin{document}\begin{abstract}We exhibit a single continuous periodic potential of globally bounded normalized second differences at any given subquadratic exponent. On a sequence of moving positive-measure domains it has uniformly positive signed defects for every step in successive geometric annuli, in any fixed dimension. It evades the fixed-domain weak-convergence obstruction without violating its hypotheses. It does not assert an integer progression-free construction or a bound on the unrestricted extremal coefficient.\end{abstract}\maketitle
+\section{Statement}
+Write $\Delta_h f(x)=f(x+h)+f(x-h)-2f(x)$ on the probability torus $\mathbb T^d$. Fix real $0<\gamma<2$, integer $d\ge1$, and $t=24$. Choose an integer $B\ge2$ sufficiently large that
+\[ B^{2-\gamma}-1\ge128,\qquad B^\gamma-1\ge 2dt^2.\tag{1}\]
+Set
+\[\begin{aligned}f(x)&=\sum_{j=1}^{\infty} B^{-\gamma j}\sum_{i=1}^d\cos(2\pi B^j x_i),\\
+K_m&=\{x:\cos(2\pi B^m x_i)\le-1/2\text{ for every }i\}.\end{aligned}\]
+\begin{theorem}\label{thm:escape} The potential $f$ is continuous, bounded, and has a global second-difference estimate $\|\Delta_h f\|_\infty\le C_{d,B,\gamma}|h|^\gamma$ for all sufficiently small $h\ne0$. For every $m\ge1$ and every real vector step $h$ satisfying
+\[\frac{1}{t B^m}\le |h|\le\frac{2}{t B^m},\tag{2}\]
+we have
+\[ |h|^{-\gamma}\Delta_h f(x)\ge4t^{\gamma-2}\qquad(x\in K_m).\tag{3}\]
+In particular (3) holds on the supported midpoint region $E_{m,h}=K_m\cap(K_m-h)\cap(K_m+h)$, which has measure at least $(1/6)^d$. The domain $K_m$ has measure $(1/3)^d$, independent of $m$. All statements concern this same fixed $f$ for the whole sequence of annuli.\end{theorem}
+\begin{proof} Uniform convergence follows from $\sum B^{-\gamma j}<\infty$. Each coordinate cosine has second difference $-4\sin^2(\pi B^j h_i)\cos(2\pi B^j x_i)$. For the frequency $j=m$ on $K_m$, $|\pi B^m h_i|\le2\pi/t<\pi/2$, so $|\sin u|\ge2|u|/\pi$ implies a positive normalized contribution at least
+\[8 B^{(2-\gamma)m}|h|^{2-\gamma}\ge8t^{\gamma-2}.\]
+For $j<m$, use $|\sin u|\le |u|$, sum the squared coordinate steps, and the geometric series. The absolute normalized contribution from all lower frequencies is at most
+\[4\pi^2 B^{(2-\gamma)m}|h|^{2-\gamma}/(B^{2-\gamma}-1)\le 16\pi^2 t^{\gamma-2}/(B^{2-\gamma}-1) < 2t^{\gamma-2},\]
+where we used $2^{2-\gamma}<4$, $\pi^2<16$, and (1) (the strict inequality gives $<2$ even with the weaker bound $\pi^2<16$). Frequencies $j>m$ contribute at most
+\[4d B^{-\gamma m}|h|^{-\gamma}/(B^\gamma-1)\le 4d t^\gamma/(B^\gamma-1)\le2t^{\gamma-2}.\]
+Subtracting the errors proves (3). Each coordinate interval of the phase $B^m x_i$ is $[1/3,2/3]$ modulo one. Its erosion by shifts $\pm B^m h_i$ leaves length $1/3-2 B^m|h_i|\ge1/3-4/t=1/6$ and the coordinates are independent under product Haar measure. Thus the supported midpoint region has the claimed measure.
+
+For the global estimate, choose $J\ge0$ with $B^J|h|\le1<B^{J+1}|h|$ for $|h|\le1$. For $1\le j\le J$, upper bound the absolute difference by $4\pi^2 B^{(2-\gamma)j}|h|^2$ and sum the increasing geometric series, bounded by $4\pi^2 |h|^\gamma/(1-B^{-(2-\gamma)})$; if $J=0$ the sum is empty. For $j>J$, use the bound $4d B^{-\gamma j}$ and sum, giving at most $4d|h|^\gamma/(1-B^{-\gamma})$. This proves global uniform integrability of all normalized differences in the stated range.\end{proof}
+\section{Scope and relation to the quantitative obstruction}
+The previous fixed-domain no-go assumes indicator convergence (or, in the quantitative extension, sufficiently small translation modulus on the defect scale). Those hypotheses are absent here. Indeed $K_m$ has repeated disjoint intervals in each coordinate at geometric scale $B^{-m}$; in dimension one $P(K_m)=2B^m$, which is larger than the minimal moving-domain perimeter requirement $\Omega(|h|^{-(1-\gamma/2)})$ proved previously. This example sacrifices that minimal scale to keep the potential itself fixed and accommodate every direction in a full annulus. No claim of sharp boundary growth for a fixed potential is made. The gap between neighbouring annuli is real: we do not obtain all sufficiently small steps simultaneously on the same domain. In particular the signed defect on a geometric family of varying domains does not by itself prove integer 3-AP exclusion, a lower construction for Roth's extremal problem, or any 4c constant. It is an exact admissible escape from one analytic obstruction, not a completed transfer.
+
+The finite script verifies the rational power conditions and exact annulus containment/phase erosion for representative rational exponents, dimensions, and scales; the trigonometric proof is analytic, not a Lean certificate.\end{document}

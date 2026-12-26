@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "source_manifest_entries_verified": 125,
+  "source_bound_assembly_replay": true,
+  "independent_assembly_review_replay": true,
+  "portable_controls": {
+    "status": "PASS",
+    "scalar_margin_checks": 4,
+    "dependency_manifest_receipt": 19,
+    "dependency_member_receipt": 345,
+    "incoming_module_receipts": 21,
+    "incoming_named_reports": 333,
+    "scope": "Exact portable arithmetic and byte/receipt controls only; not private-source replay or fresh Lean kernel."
+  },
+  "source_log_receipts_checked": 21,
+  "private_path_secret_control_scan": "PASS",
+  "prose_lint": "PASS",
+  "new_lean_launches": 0,
+  "scope": "Reviewed assembly with private dependencies explicitly excluded; incoming final theorem local compile evidence only."
+}

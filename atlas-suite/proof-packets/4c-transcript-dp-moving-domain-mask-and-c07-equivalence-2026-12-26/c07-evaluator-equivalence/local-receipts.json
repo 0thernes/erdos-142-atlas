@@ -1,0 +1,564 @@
+{
+  "source_manifest_sha256": "cd8b4d9b2b866ceb6677b06f517e5fa6519684b96b62bd98176b99fa24a60f0e",
+  "source_members": 168,
+  "verified_module_receipts": [
+    {
+      "module": "C07FinalEquivalence",
+      "receipt_sha256": "a7560635210f8e0791c89e01677f6e471097166288c7f7526a47c61a15c481aa",
+      "source_sha256": "c6a395414ed20779dc4dbf51d2ae9da545f7b4d933ea41542361b39154a0f4de",
+      "log_sha256": "1bd600f81207bed2a0cca95804fa30ee99c25251f2044ebee24abd81572592e0",
+      "olean_sha256": "7947e6f04154e5932ec4115fc1e2bd58a503405d67ea4689b8fe4f3f1f620111",
+      "exit": 0,
+      "elapsedSeconds": 14.7751446,
+      "named_axiom_reports": [
+        "'C07FinalEquivalence.check_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07FinalTest",
+      "receipt_sha256": "d02868eec08db9677677f1ad8a2f8456e90d7d937ca3f5206664398ac69daa49",
+      "source_sha256": "fc830b2d690cb55f5bf8abf98ffc86e1357fa97fff2e8b1aedc9d7932f3ff26b",
+      "log_sha256": "a9f5362e80beb41460b0bffcba07f0a6a5af841b7133c6914cf3fbd17edf1e65",
+      "olean_sha256": "f0bb9a05fffeab2f2d7640565202a75c95d5c58d21474f9d80e025eb0cdc1a97",
+      "exit": 0,
+      "elapsedSeconds": 8.3734456,
+      "named_axiom_reports": [
+        "'C07FinalTest.block12' does not depend on any axioms",
+        "'C07FinalTest.block13' does not depend on any axioms",
+        "'C07FinalTest.block4_0' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07FractionBinding",
+      "receipt_sha256": "05b3608d46c991ae77da83a6646a70f653bc377e0bef765abf8a412e4d44a08d",
+      "source_sha256": "85a775c0ad59eed67acb6cbc0e5b70c81a182ce8954eabe6488a94401d41f57e",
+      "log_sha256": "0d8c50b994f186ee93f1e9726d3e50fe6d82da08d6f633388f6a21d84c5a3cb1",
+      "olean_sha256": "f750df47b8c9d5b98fdc38c2bc2833132dd34cff5f71ba518d7581d31258dfcf",
+      "exit": 0,
+      "elapsedSeconds": 15.9906503,
+      "named_axiom_reports": [
+        "'C07FractionBinding.selector_val' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07FractionBinding.memory_val' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07FractionBinding.bonus_val' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07FractionCheck",
+      "receipt_sha256": "e7df1283a54b4ed6a6dddf93d6ae804dca4ceb73ab7e69effb4e637dcfba5baf",
+      "source_sha256": "b2723c02aaaa0886d9f3dfeb506f8b58dc0def20165ea0dd490fbc44a613762f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "8fd6a673471d31c00861deb8e10647a2963ba4c87726ad4ec110230be0492b38",
+      "exit": 0,
+      "elapsedSeconds": 2.1281754,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07FractionFast",
+      "receipt_sha256": "8c456d323ccd3921279070feb76fc0483f66797c8c37c6488fae3cc32dcf4436",
+      "source_sha256": "fceb5eae070dcc682cffd4403ff2ac47973b698d0f62cf3dc550f4ac03ee4d55",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "95930a5cc2475d89159d89ec2172ccdebceac571b6dcba22bb626f6380c2e44b",
+      "exit": 0,
+      "elapsedSeconds": 1.0492155,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07FractionFinal",
+      "receipt_sha256": "bc6652b3f92dff3275dd94faea766faf60cb49bd74ec3fcbe3ab26595f920560",
+      "source_sha256": "eadbb5c3432953ce00e23aedece92550876bb258f646aade6f95c2497b5eb8eb",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "501880bb294a68eff766503601d1196bd040056db05e8536bf7fbbe3b5321e23",
+      "exit": 0,
+      "elapsedSeconds": 1.1355612,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07FractionSourceRows",
+      "receipt_sha256": "9c15df7ea67a0131b316284a63b0fcda5a2c1b49b3ac21ef39f118d952a1e7e7",
+      "source_sha256": "456578dfda4666999b688856db891a751807236d5b3f14c99447e80ef55bffe3",
+      "log_sha256": "90911c96df9e9ac0386ef1194698913f6df21bc75d8ab2858a20b9ab699398f3",
+      "olean_sha256": "838423ab905ac88acab87db0b45ac873f6323e34b0311791b9983d30b2e1b903",
+      "exit": 0,
+      "elapsedSeconds": 45.6522903,
+      "named_axiom_reports": [
+        "'C07FractionSourceRows.base_val' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07FractionSourceRows.gain_val' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07FractionSourceRows.upper_val' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07FractionUltra",
+      "receipt_sha256": "9b3ff2c81caf12dac50b76a8f057c5bbb5972597a91440df37f7a328c6fab43e",
+      "source_sha256": "3b78c27cd2291dfd6e4290cefca866e98ae02c765788d5b18e7fa3f5f998b916",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "0d31e10f611b92ee1cf13e25a0c303cbbee4fd6adda50985deddc7c8da8d4a73",
+      "exit": 0,
+      "elapsedSeconds": 1.0996921,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07GainFast",
+      "receipt_sha256": "92d2e5f66a4c47ebc276df10df2b6e8da9f1f4bc2594e70b6180d2f228995f61",
+      "source_sha256": "d4be32f934a4d7f17ab592bb7c0af5ed33a0b67b02a09aad5ff2dec98f81270e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "b38d8c2ed2f5b9821e48ec7c8e5c42683436aaeac17c5daa5c8ce3466eb4a0d6",
+      "exit": 0,
+      "elapsedSeconds": 2.106286,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07GainUpperGeometry",
+      "receipt_sha256": "a085bfb9b8b50d63cdd63a52bd4e29cdb1cf0845d1c747422309522973e268cf",
+      "source_sha256": "64f6e5b6424adb153baca701d2587b78d82919e20c9e8fef999776b30aa749c4",
+      "log_sha256": "fbdce58f7494e275b80ed0482490854fe3559ed449c00fead7f71fab8f9631fa",
+      "olean_sha256": "66b8a22de7afea600a2d0c9f42b65902efd5ad61ef797cd0bb6934e7c8f18634",
+      "exit": 0,
+      "elapsedSeconds": 17.0803201,
+      "named_axiom_reports": [
+        "'C07GainUpperGeometry.da_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07GainUpperGeometry.db_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07GainUpperGeometry.ra_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07GainUpperGeometry.rb_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07GainUpperGeometry.mass_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07GainUpperGeometry.Wmax_eq' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07GainUpperPure",
+      "receipt_sha256": "7f680b5e83dcaeef0907874c03e5d32b9fdeb1015b3164bc8924221d52561831",
+      "source_sha256": "6fe37ad0e6ec88faa3471da5d1355c65b123cf4bcab1b8ff86de00419660a461",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "3d46ff1970a2eedade5db674d7ecea37fabfa2e20302448d83d022677f042d75",
+      "exit": 0,
+      "elapsedSeconds": 2.1226441,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07PackedWBinding",
+      "receipt_sha256": "67ec4ae05d12e24610be59a21bf54081d651281ae3ec7529bc8ab2b4c759fa0b",
+      "source_sha256": "892464b7ad240810c5511dc1897050e1d67b6a743a8aea7b10d83df36c1a7b24",
+      "log_sha256": "b8fc1faf7f3aa294e20a6d2ba2848ab78298c0c030de1d82445535e2da3f3791",
+      "olean_sha256": "46089d63c9089c2bfd259a9d0610fac968a8821a2bd9b107168017c594d6d2e4",
+      "exit": 0,
+      "elapsedSeconds": 9.6877813,
+      "named_axiom_reports": [
+        "'C07PackedWBinding.getW_eq' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07PackedWChecks",
+      "receipt_sha256": "7a181a8aeaed3308c069f15d5ac9b50b6ec149d414127e7ea4009e1211c50dda",
+      "source_sha256": "3983c7fc9967b3f16c77148f380a487dc76ecccd03fa8a305139b7526d60813d",
+      "log_sha256": "38052aca0f43a400a67fe8991f2350bea3802468468bdc0f4835b5426bc0587d",
+      "olean_sha256": "8413e604670f8828242d4f2a92fe8bd17a390d185cb2948cde4305e2f2d04c23",
+      "exit": 0,
+      "elapsedSeconds": 73.3778709,
+      "named_axiom_reports": [
+        "'C07PackedWChecks.w0_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w1_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w2_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w3_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w4_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w5_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w6_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w7_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w8_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w9_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w10_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w11_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w12_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w13_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w14_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w15_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w16_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w17_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w18_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w19_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w20_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w21_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w22_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w23_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w24_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w25_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w26_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w27_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w28_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w29_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w30_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w31_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w32_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w33_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w34_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w35_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w36_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w37_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w38_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w39_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w40_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w41_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w42_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w43_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w44_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w45_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w46_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w47_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w48_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w49_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w50_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w51_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w52_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w53_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w54_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w55_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w56_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w57_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w58_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w59_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w60_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w61_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w62_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w63_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w64_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w65_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w66_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w67_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w68_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w69_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w70_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w71_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w72_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w73_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w74_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w75_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w76_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w77_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w78_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w79_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w80_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w81_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w82_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w83_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w84_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w85_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w86_decode' does not depend on any axioms",
+        "'C07PackedWChecks.w87_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07PackedWData",
+      "receipt_sha256": "aa3a2e278f7788f5a693746cedcebcd7156f01e7a3cc520c61d8c9638c5a328e",
+      "source_sha256": "0ba4bac33883b46c52d4d92be442ab3ab81118dd9a7abe9b1c49495791b8c43d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "5074f64e71e41d96907c44e7889adeca07bd3e296cca982da5784ee2b210fb31",
+      "exit": 0,
+      "elapsedSeconds": 4.1958725,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07SelectorCountCast",
+      "receipt_sha256": "b9298fe436579be2b5b4eacb536f5b1ef34e9e9a89d9daf93fcd1c2cc4445c61",
+      "source_sha256": "d3f1bd632e4e17998bd0398fa837467392616a2ffcd9a01b1653fe70fc63b2e5",
+      "log_sha256": "8af27b654defdcc2cfa21f2f3b6c49641368ca59c60d46c84dbd6e1f48902e55",
+      "olean_sha256": "f22208f927041d8554526dea5d143ff041cd06920a04c9935e9d89cc513bff88",
+      "exit": 0,
+      "elapsedSeconds": 14.8421939,
+      "named_axiom_reports": [
+        "'C07SelectorCountCast.preCount_cast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07SelectorCountCast.markCount_cast' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07SelectorPrefix",
+      "receipt_sha256": "cdec91291336f9a6febbdf62fa6479a930a930fd2c8aab099ffaaa91db0fb3f5",
+      "source_sha256": "8de5622380996fa82386d9ea9522afa96effe89e84df737f35990054b877e666",
+      "log_sha256": "2e49acbf04f7686a1d8008810be14b9f106861919f7056361a122ef72667f6cf",
+      "olean_sha256": "c5c3fec133b234f6414d47d19dfd2e43a4d4393633908ed2a9a291103c67c126",
+      "exit": 0,
+      "elapsedSeconds": 1.1448879,
+      "named_axiom_reports": [
+        "'C07SelectorPrefix.pre_source' does not depend on any axioms",
+        "'C07SelectorPrefix.mark_source' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07SelectorPrefixBinding",
+      "receipt_sha256": "8617cf44bdeb4710d8bf58abd5cf0585c93a3081c703d3885eab4b82bba46ad5",
+      "source_sha256": "f0516e6272690dd773c1fc6e3b1a75ba0b945c620ebee0f18e21cfdbf68c6dd9",
+      "log_sha256": "c21e8a569764ae40f769922555d1ec5050a05030a9e5c67db6ee003194af5319",
+      "olean_sha256": "3f8aa0c949f20db9931ceb6c5ef86d516b732bf0b00cec1ea8e03ffe0b0f2557",
+      "exit": 0,
+      "elapsedSeconds": 15.4303512,
+      "named_axiom_reports": [
+        "'C07SelectorPrefixBinding.pre_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07SelectorPrefixBinding.mark_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07SelectorWindow",
+      "receipt_sha256": "2093346f9ccf4d4b1be9a79fb040958b5885316b40dfc3c26f0fe3813d6e3561",
+      "source_sha256": "1f768db5d16e98b2a1dc607b2c6e6fbcae384a330ac61a7ea9aca890422c2ea5",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "98fb5cc1e8310c8c40d446cc7b4296c9275043efccfa5e014408ee3628f5da1d",
+      "exit": 0,
+      "elapsedSeconds": 1.071639,
+      "named_axiom_reports": []
+    },
+    {
+      "module": "C07SelectorWindowBinding",
+      "receipt_sha256": "213d199992f8df4f122f453ac8ea91f08bbe089c991c98118a418473fb593940",
+      "source_sha256": "cef6e7b6747b73a57d31c72da288493dd02bb0365010c25855cefca9148c6fb5",
+      "log_sha256": "5edf8070422121f6e994cc0e1314aecf7cc91bf8527fb492f15ff8682b122c12",
+      "olean_sha256": "57719a75ac85c9ffd48fed2231da1470c25589b2b24e1b752c2ee8d0fd168e6c",
+      "exit": 0,
+      "elapsedSeconds": 15.1553016,
+      "named_axiom_reports": [
+        "'C07SelectorWindowBinding.pre_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'C07SelectorWindowBinding.mark_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07UltraEquivalence",
+      "receipt_sha256": "4899237ce6e19c47499c211b47f46bfc82ef907e5cae4d9c63c988dec87c2609",
+      "source_sha256": "524d0b66adc32e55031b47514957b2a5b1d6fcb9d858cb874c9041e1be92c437",
+      "log_sha256": "16fb1aec934099acdfaa2bc1da52091908c766b1174b376e4dc8eee9dbd29d37",
+      "olean_sha256": "f16db0c61026b4197797e6ed65744dcc7849f2e4427630e7966621aafabdb31f",
+      "exit": 0,
+      "elapsedSeconds": 1.0652749,
+      "named_axiom_reports": [
+        "'C07UltraEquivalence.check_eq' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07WExtremaBinding",
+      "receipt_sha256": "e26debe3b7112d3f78a21cbf70a5c39bba0ae78d1a4bc3ebf3d452812ff2e414",
+      "source_sha256": "97c91ad5d10547992261ebe86dfa7d97ba642b16fa1eb7d9738776745d6ce5d6",
+      "log_sha256": "e514d1e8bae746b16e9d4f2a5e4674a63929b1c359a1d2adb3a52f33144183f5",
+      "olean_sha256": "ab944aa064b9382c4520a82c114c0345d08bfcea09c8a0d972a67f8d6b5ac44c",
+      "exit": 0,
+      "elapsedSeconds": 5.2680175,
+      "named_axiom_reports": [
+        "'C07WExtremaBinding.extrema_eq' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks0",
+      "receipt_sha256": "ae9fb0060a1103e99b266520fef446fab6a71e2f23beb60cad41b43113e15f8a",
+      "source_sha256": "3f71273fbcb3796347311a685da5b0c33a7be8789d642c511c18528ac7025e2f",
+      "log_sha256": "e15f3e81989773f7a5164c679f847dadee67349be40c0e2dabb74e24cf4438c2",
+      "olean_sha256": "ce603d4471d4e58c014506c9cb29591f1c7a4e9a731886bdd1026bfc7ee96ebe",
+      "exit": 0,
+      "elapsedSeconds": 9.507805,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks0.w0_decode' does not depend on any axioms",
+        "'C07WExtremaChecks0.w1_decode' does not depend on any axioms",
+        "'C07WExtremaChecks0.w2_decode' does not depend on any axioms",
+        "'C07WExtremaChecks0.w3_decode' does not depend on any axioms",
+        "'C07WExtremaChecks0.w4_decode' does not depend on any axioms",
+        "'C07WExtremaChecks0.w5_decode' does not depend on any axioms",
+        "'C07WExtremaChecks0.w6_decode' does not depend on any axioms",
+        "'C07WExtremaChecks0.w7_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks1",
+      "receipt_sha256": "797764ba08c17401fb917948848c92a8ce2b9f09b92020208685f163e4c732e5",
+      "source_sha256": "fa2127756dfcfe83f9f0a2501ec35cf473a25e20b14237da0fd5c19d634d1204",
+      "log_sha256": "49a5a2d1a656fabe22e7d822d5dbbb4f592ff7b44f2a7c6c99630d85a3eb8837",
+      "olean_sha256": "d4fd85ace66675fd10af5eedbc8872530fa0ca38ac8ad7f63b76111334615df5",
+      "exit": 0,
+      "elapsedSeconds": 10.5255443,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks1.w8_decode' does not depend on any axioms",
+        "'C07WExtremaChecks1.w9_decode' does not depend on any axioms",
+        "'C07WExtremaChecks1.w10_decode' does not depend on any axioms",
+        "'C07WExtremaChecks1.w11_decode' does not depend on any axioms",
+        "'C07WExtremaChecks1.w12_decode' does not depend on any axioms",
+        "'C07WExtremaChecks1.w13_decode' does not depend on any axioms",
+        "'C07WExtremaChecks1.w14_decode' does not depend on any axioms",
+        "'C07WExtremaChecks1.w15_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks10",
+      "receipt_sha256": "27586f06ec195cc0b890144b402977594304c19c6ae3d05926f5ed96f4f8c423",
+      "source_sha256": "048b3365290e570c497142cf1e7239bd3d3835d7c4755b0df9d32f3ff09a6543",
+      "log_sha256": "61db113e3664dfb45e47d50d4598144f0f06ff53a7a204a809b3e91e8762690e",
+      "olean_sha256": "ce073027632dd08def9c4a115adbc5c2ec3623c73b883e1f3cf22e68a69f9cc8",
+      "exit": 0,
+      "elapsedSeconds": 10.5345239,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks10.w80_decode' does not depend on any axioms",
+        "'C07WExtremaChecks10.w81_decode' does not depend on any axioms",
+        "'C07WExtremaChecks10.w82_decode' does not depend on any axioms",
+        "'C07WExtremaChecks10.w83_decode' does not depend on any axioms",
+        "'C07WExtremaChecks10.w84_decode' does not depend on any axioms",
+        "'C07WExtremaChecks10.w85_decode' does not depend on any axioms",
+        "'C07WExtremaChecks10.w86_decode' does not depend on any axioms",
+        "'C07WExtremaChecks10.w87_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks2",
+      "receipt_sha256": "96e0a7bb1fd0d651ea166d0a690d0dc4fb26f5fe1d61945e220ef75a50105288",
+      "source_sha256": "2b296e00cdd6abb899a07b7d7155aea4c0dde50053b7e4a6edbb60b75c565aea",
+      "log_sha256": "2b8612d28c0984e8e2b567aae53b0c62e1b4d70985ee47bca93462a919df5196",
+      "olean_sha256": "7f663fcdf79fa3342c329f3aadde59864f9d70d13c2cd5c15e31c46400a278f8",
+      "exit": 0,
+      "elapsedSeconds": 10.490853,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks2.w16_decode' does not depend on any axioms",
+        "'C07WExtremaChecks2.w17_decode' does not depend on any axioms",
+        "'C07WExtremaChecks2.w18_decode' does not depend on any axioms",
+        "'C07WExtremaChecks2.w19_decode' does not depend on any axioms",
+        "'C07WExtremaChecks2.w20_decode' does not depend on any axioms",
+        "'C07WExtremaChecks2.w21_decode' does not depend on any axioms",
+        "'C07WExtremaChecks2.w22_decode' does not depend on any axioms",
+        "'C07WExtremaChecks2.w23_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks3",
+      "receipt_sha256": "446aa14995a4ed9c3e1d4b66a472c8169a6df8ed710a67e4f83ed692f17dc5be",
+      "source_sha256": "85b1905647d5295156213e75b320b081b3b0cc661c32f07c8118f5eac2e1e300",
+      "log_sha256": "b8bea7c402396fd343954990cdcb2645d42bc2469992a704f9c19bdc1db3a1f4",
+      "olean_sha256": "a24d31f6638f17e5841893237aac005bf203954646842507c6df788e603dffe2",
+      "exit": 0,
+      "elapsedSeconds": 9.4373147,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks3.w24_decode' does not depend on any axioms",
+        "'C07WExtremaChecks3.w25_decode' does not depend on any axioms",
+        "'C07WExtremaChecks3.w26_decode' does not depend on any axioms",
+        "'C07WExtremaChecks3.w27_decode' does not depend on any axioms",
+        "'C07WExtremaChecks3.w28_decode' does not depend on any axioms",
+        "'C07WExtremaChecks3.w29_decode' does not depend on any axioms",
+        "'C07WExtremaChecks3.w30_decode' does not depend on any axioms",
+        "'C07WExtremaChecks3.w31_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks4",
+      "receipt_sha256": "097326c3e3f080ffd8d66cc5b66c4b51dcefe46d4155646b8393a6a82b52cd19",
+      "source_sha256": "4fa453b1a6cbcb97021d0ac3fc325c3bc5305895aa9a3fefeaf95c79d865657f",
+      "log_sha256": "fa397f0917c151fd78bd2f185aaf6eb64957ea5ea2abed9068334e3fe1e73058",
+      "olean_sha256": "c839dc09951a16d3a745e51cd090d34a6e6244b20b5c2548773afb5310d5c7b9",
+      "exit": 0,
+      "elapsedSeconds": 10.5108526,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks4.w32_decode' does not depend on any axioms",
+        "'C07WExtremaChecks4.w33_decode' does not depend on any axioms",
+        "'C07WExtremaChecks4.w34_decode' does not depend on any axioms",
+        "'C07WExtremaChecks4.w35_decode' does not depend on any axioms",
+        "'C07WExtremaChecks4.w36_decode' does not depend on any axioms",
+        "'C07WExtremaChecks4.w37_decode' does not depend on any axioms",
+        "'C07WExtremaChecks4.w38_decode' does not depend on any axioms",
+        "'C07WExtremaChecks4.w39_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks5",
+      "receipt_sha256": "a7cfd1c8b2dee4541ac9771ab376cdbb30e3f1cf8d94c50e2fd98f9128327619",
+      "source_sha256": "df116f697b86879b8b3a56c5afa639568bbcd2969b18bdb0e600857d8fb0e455",
+      "log_sha256": "93045e221fc96f6505d0c150854ab4e62cdab9638b6793601eb089eb760b195b",
+      "olean_sha256": "61e3b030efa1878c4205a6593892526006d478cec5e32778ebbeeef14c6bb2cc",
+      "exit": 0,
+      "elapsedSeconds": 9.5175316,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks5.w40_decode' does not depend on any axioms",
+        "'C07WExtremaChecks5.w41_decode' does not depend on any axioms",
+        "'C07WExtremaChecks5.w42_decode' does not depend on any axioms",
+        "'C07WExtremaChecks5.w43_decode' does not depend on any axioms",
+        "'C07WExtremaChecks5.w44_decode' does not depend on any axioms",
+        "'C07WExtremaChecks5.w45_decode' does not depend on any axioms",
+        "'C07WExtremaChecks5.w46_decode' does not depend on any axioms",
+        "'C07WExtremaChecks5.w47_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks6",
+      "receipt_sha256": "8c1d7e2893a8cf9478033d94b0f49e3b99f1b2213330e3d0a759fa78cbb3a23e",
+      "source_sha256": "92b3f487cf7c15cbc6732a3c5409fc3fb7fd4ba99afa5bf27a44a7f3b1b91dbc",
+      "log_sha256": "e3f3b8b92ac53e66411c4df69d9cabae3970c6af9a57420c08a7f12c584d90f8",
+      "olean_sha256": "6bcd84d4ca054af7f0628df0a56c850163e26ad2d6a85638509b02e79fac3eeb",
+      "exit": 0,
+      "elapsedSeconds": 9.438905,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks6.w48_decode' does not depend on any axioms",
+        "'C07WExtremaChecks6.w49_decode' does not depend on any axioms",
+        "'C07WExtremaChecks6.w50_decode' does not depend on any axioms",
+        "'C07WExtremaChecks6.w51_decode' does not depend on any axioms",
+        "'C07WExtremaChecks6.w52_decode' does not depend on any axioms",
+        "'C07WExtremaChecks6.w53_decode' does not depend on any axioms",
+        "'C07WExtremaChecks6.w54_decode' does not depend on any axioms",
+        "'C07WExtremaChecks6.w55_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks7",
+      "receipt_sha256": "4f69648924a24b8e1337198f91187e209ec7079e64a5872e91bb8efe4c085df5",
+      "source_sha256": "95a4c61cfe0275555f3a823d0448fb084f519bdf9c26310007966d9092a2bcb6",
+      "log_sha256": "1751b55abdf20c8cbb952feccbffd8bbdf78a21acb695ad87ef0ded874bfa7a7",
+      "olean_sha256": "d56eb192f7a26bc191c40e730fe333eaa3117b11c566a606c76e974db518d591",
+      "exit": 0,
+      "elapsedSeconds": 10.5859879,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks7.w56_decode' does not depend on any axioms",
+        "'C07WExtremaChecks7.w57_decode' does not depend on any axioms",
+        "'C07WExtremaChecks7.w58_decode' does not depend on any axioms",
+        "'C07WExtremaChecks7.w59_decode' does not depend on any axioms",
+        "'C07WExtremaChecks7.w60_decode' does not depend on any axioms",
+        "'C07WExtremaChecks7.w61_decode' does not depend on any axioms",
+        "'C07WExtremaChecks7.w62_decode' does not depend on any axioms",
+        "'C07WExtremaChecks7.w63_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks8",
+      "receipt_sha256": "c9c606a862733c38dc3826fde1da9db37316385b19021e02d1420d4af2cc9a76",
+      "source_sha256": "a84c016e5e5150e127db8fd941a765b74a6c6e2632bbbed857e2d5a37a37dd63",
+      "log_sha256": "7438b36a556c91c911cb85ed7cc22c83dc4ea6f76e49d2b3d83fc6747f32f5d2",
+      "olean_sha256": "3749042a1508178d796446e52559512fca587701a5cb82e3f120ab25c6cb8874",
+      "exit": 0,
+      "elapsedSeconds": 10.5382165,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks8.w64_decode' does not depend on any axioms",
+        "'C07WExtremaChecks8.w65_decode' does not depend on any axioms",
+        "'C07WExtremaChecks8.w66_decode' does not depend on any axioms",
+        "'C07WExtremaChecks8.w67_decode' does not depend on any axioms",
+        "'C07WExtremaChecks8.w68_decode' does not depend on any axioms",
+        "'C07WExtremaChecks8.w69_decode' does not depend on any axioms",
+        "'C07WExtremaChecks8.w70_decode' does not depend on any axioms",
+        "'C07WExtremaChecks8.w71_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaChecks9",
+      "receipt_sha256": "3d0d3132d177c36dce130011a7850308c944e1d12a22bad96260bfbe3e3df7aa",
+      "source_sha256": "86a5f887acafd9fc972dba8fd40f7afe51cfbdeba7e84ae548b0c4c65f71b003",
+      "log_sha256": "7db6906ad6203496599490095efd5b0190791877bbf5e22c70d290d0da03f4ee",
+      "olean_sha256": "1b339ef0d418e50c3f45428549ceed7b3fd9f08f01fd2510374a0f1262da6920",
+      "exit": 0,
+      "elapsedSeconds": 10.4880877,
+      "named_axiom_reports": [
+        "'C07WExtremaChecks9.w72_decode' does not depend on any axioms",
+        "'C07WExtremaChecks9.w73_decode' does not depend on any axioms",
+        "'C07WExtremaChecks9.w74_decode' does not depend on any axioms",
+        "'C07WExtremaChecks9.w75_decode' does not depend on any axioms",
+        "'C07WExtremaChecks9.w76_decode' does not depend on any axioms",
+        "'C07WExtremaChecks9.w77_decode' does not depend on any axioms",
+        "'C07WExtremaChecks9.w78_decode' does not depend on any axioms",
+        "'C07WExtremaChecks9.w79_decode' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "C07WExtremaData",
+      "receipt_sha256": "923d1d17d6f9b36487e4d6becf7a4a2ca6657e9ab837c04771d7e02071f07ef9",
+      "source_sha256": "ce57b3fa9856eabbee144ef2b89947946a89a07e29b209148ef73aacc8d58d70",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "87eb8b5c8ab6477c6252ac09c904383556a55420597ab19bb86d89687e8502d1",
+      "exit": 0,
+      "elapsedSeconds": 2.1259753,
+      "named_axiom_reports": []
+    }
+  ],
+  "scope": "Local compile source/log/olean hash-bound statements only; not fresh kernel or full row comparisons. No raw data, source code, raw logs, or compiled binaries redistributed."
+}

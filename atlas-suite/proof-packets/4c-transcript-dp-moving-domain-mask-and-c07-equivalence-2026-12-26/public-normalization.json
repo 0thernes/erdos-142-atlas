@@ -1,0 +1,75 @@
+{
+  "reviewed_packet_manifest_sha256": "64cc39ea0ec0e432e42e44ee2ce0cdd830c2b37a3f857c28a3d58786ba698311",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_reviewed_members_byte_exact": false,
+  "changes": [
+    {
+      "file": "c07-evaluator-equivalence/STATEMENTS.md",
+      "reviewed_packet_sha256": "4091e95f298a97313ec66ad3c8704f2b264b9456e3dd1ef889a5598d43bfdc61",
+      "public_sha256": "6e24abcaf44d0483bc7d7ab225e49c271437cf566d3f67c4bb2b69e5709cfd47",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "dp/README.md",
+      "reviewed_packet_sha256": "8aa87d5949497c89fc1c7c8cb557f3fff832a0cf3d02c93cad7ebc993bd3e0c0",
+      "public_sha256": "671522d3bc33d7ead9e69953c713056bb6de653fc13518d0fd88288e837b302a",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "dp-review/README.md",
+      "reviewed_packet_sha256": "f6e3af1cae3bc4229b78fbea9b6fcc2a41b5697891295a1cab25c357460789d6",
+      "public_sha256": "1e0ccdc5f9081971e5a5793471d6628fd61f813843fc4a12fc578a132fc04e42",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "lacunary/README.md",
+      "reviewed_packet_sha256": "fc546c5e0c37b758bd814c9183f1e0dc16814a07de33ce2906823b9098d6e5d2",
+      "public_sha256": "0a755abd98f813e0747bfa86d2396567cb317610a69aba63f67c513d6431a2bd",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "lacunary-review/README.md",
+      "reviewed_packet_sha256": "2a8e14fd860406fd72251d8d1c920623806e8a8650692a5aa5887c753999ec70",
+      "public_sha256": "19526d129c091a2dd9c9ad7d3b42e8041ae7819336b2d147d5f43402b12f1230",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "moving-domain/README.md",
+      "reviewed_packet_sha256": "4769cb0e15d95ad26a66761b395a21ba3912fdc67bac1a34c7d75a5df1ad1c5c",
+      "public_sha256": "3ba1c8391d9923fd65f8b6cce8de5991977dbc9598787935063b7c23c4208a52",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "moving-domain-review/README.md",
+      "reviewed_packet_sha256": "6fb5527bc47faeb31777715b4a169d399bec62296c8e5f48947edc9e21e783e5",
+      "public_sha256": "69704e5f91b26ac9d747d2f88b760bd5f93707b25d92cc9d6e9ad2f34b7f6b7b",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "multiscale/README.md",
+      "reviewed_packet_sha256": "4cf4e360954b5762780bd82f014b1ff25031e64343267da8d26165344e83e9b4",
+      "public_sha256": "1813f78efc4b4d95dbf1dafbd921fa9fb0d8fb2b7f660c897f4c9a397924496a",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "multiscale-review/README.md",
+      "reviewed_packet_sha256": "afd4c0ad11ae4c8403f012b99aa9f0a9c162d3ef35be9114caf11be7252c3314",
+      "public_sha256": "11a7c2628f938bf465bbeb9edc6bf47afff0978506a90745c1a52bb497306a07",
+      "scope": "Unicode mathematical operator typography and trailing whitespace, no mathematical change."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "ce5af6ea9edbcd220a448ddc2256cea9d1912f5427d3e8304048120bde9a62dc",
+      "public_sha256": "72cc35823c132a26dc73870c401b7b7e51af03474acfe73f780c437beda6e40d",
+      "scope": "Rebind public normalized text digests only; original source pins unchanged."
+    },
+    {
+      "file": "MANIFEST.sha256",
+      "reviewed_packet_sha256": "64cc39ea0ec0e432e42e44ee2ce0cdd830c2b37a3f857c28a3d58786ba698311",
+      "public_sha256": "a8b533a3fc2e1d418cdc72bb913ea1e184e1bb67972dc23463422ec95d5137c5",
+      "scope": "Rebound exact portable member hashes after typography normalization."
+    }
+  ],
+  "scope": "Unicode prose math operators and trailing whitespace only; original source provenance retained. Original positive test weight payload unchanged. No proof or executable token change.",
+  "corrected_private_manifest_sha256": "b0ce26d0f5508b5fc5c640b5b62e17801d817af1ec9d3883731e940ab667cc4d"
+}

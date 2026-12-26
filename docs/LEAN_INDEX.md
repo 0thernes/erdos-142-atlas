@@ -24,10 +24,10 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1519 |
+| `.lean` files indexed | 1525 |
 | Lake projects | 43 |
-| Files in no Lake project | 719 |
-| `theorem` + `lemma` declarations | 25153 |
+| Files in no Lake project | 725 |
+| `theorem` + `lemma` declarations | 25174 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
 | Files importing Mathlib | 213 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 719 | 9108 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 725 | 9129 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -936,6 +936,12 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `palomar-package/Solution.lean` | `palomar-package` | `leanprover/lean4:v4.35.0` | 88 | 0 | no | lake target (lean_lib Solution) |
 | `atlas-suite/proof-packets/4c-affine-defect-moments-2026-12-25/Dot-4c-DFlow-Carry-Moments-2026-12-25/CarryMoments.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-bohr-slope-potential-2026-12-25/Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25/OddCyclicModulus.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07ActualPackedIncoming.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07ActualPrefixBinding.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07IncomingPrefixInduction.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07PackedLookupBinding.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07PackedPrefixCode.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/mathematical-assembly/C07LiteralFinalReduction.lean` | _(none)_ | _(none)_ | 1 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-carry-automaton-2026-12-25/PermutationTraps.lean` | _(none)_ | _(none)_ | 16 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-DFlow-Torus-Box-Height-2026-12-25/TorusBox.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-Factorized-Matrix-Carry-2026-12-25/Gaussian.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
@@ -1762,12 +1768,18 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-719 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+725 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
 | `atlas-suite/proof-packets/4c-affine-defect-moments-2026-12-25/Dot-4c-DFlow-Carry-Moments-2026-12-25/CarryMoments.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-bohr-slope-potential-2026-12-25/Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25/OddCyclicModulus.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07ActualPackedIncoming.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07ActualPrefixBinding.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07IncomingPrefixInduction.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07PackedLookupBinding.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07PackedPrefixCode.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/mathematical-assembly/C07LiteralFinalReduction.lean` | 1 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-carry-automaton-2026-12-25/PermutationTraps.lean` | 16 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-DFlow-Torus-Box-Height-2026-12-25/TorusBox.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-Factorized-Matrix-Carry-2026-12-25/Gaussian.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
@@ -2499,6 +2511,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1519 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1525 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

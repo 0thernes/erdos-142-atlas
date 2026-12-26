@@ -1,0 +1,99 @@
+{
+  "c": "6263329710674563/2500000000000000",
+  "final_local_receipt": {
+    "elapsedSeconds": 15.8562559,
+    "exit": 0,
+    "log": "C0D49FAAE8EB641B7D2B39EDF2C836BC074CA92543DF21ED36202AF007980B97",
+    "logFile": "C07LiteralFinalReduction-attempt-170240.log",
+    "module": "C07LiteralFinalReduction",
+    "olean": "7686DFF96C11E57D5003939875506ADB056472AFED07C8DA9F39F54E7588367E",
+    "scope": "local scoped Lean named reports, not fresh independent replay",
+    "source": "0B935CE4F4385263379CB60B2DDB303A99E91D9D865B75E1BE4B90B70463A5AD"
+  },
+  "final_source_sha256": "0b935ce4f4385263379cb60b2ddb303a99e91d9d865b75e1be4b90b70463a5ad",
+  "mu": "580518528116805469013/1000000000000000000000",
+  "mu_minus_r": "1/1000000000000000000000",
+  "packets": {
+    "Dot-4c-Tower7-Energy-2026-12-24": {
+      "manifest_sha256": "c529a020f5f13c31db471734e1d6b32795574a39d55cecbb8acae395e18ba31c",
+      "members": 69
+    },
+    "Dot-4c-Tower8-Volume-2026-12-24": {
+      "manifest_sha256": "3f4a778cf7a6a4a719fd11c5e3a504b175fe544ec43e6562a57c2e3253c4e5df",
+      "members": 114
+    },
+    "Dot-4c-Transfer-2026-12-24": {
+      "manifest_sha256": "7c343f0de6e2acc1d3df3884c0765a5ea8b5253f7b4f3814393a16fe6232a4e8",
+      "members": 37
+    },
+    "Dot-C07-DirectedSemanticDirect-2026-12-26": {
+      "manifest_sha256": "f04831d60e7206127a6cb60ea00dbd1d45cddc6a565b71a6d942bd9788d047f1",
+      "members": 4
+    },
+    "Dot-C07-DirectedSemanticIndependent-2026-12-26": {
+      "manifest_sha256": "1c8f86c1b7c58b7716b9f10e2e5027782a5890817bb41f357144a473b7107817",
+      "members": 3
+    },
+    "Dot-C07-EncodedHeightBridgeLean-2026-12-25": {
+      "manifest_sha256": "3c3623830b79192fa9a00332eda050d44c6b064c30794af716de83176856a392",
+      "members": 17
+    },
+    "Dot-C07-LiteralAllUpperLean-2026-12-25": {
+      "manifest_sha256": "e03f9031090341fe54707ae6c4fe167c438405e8457c3e5eff87905cd1e774b0",
+      "members": 6
+    },
+    "Dot-C07-LiteralFinalReductionLean-2026-12-25": {
+      "manifest_sha256": "db108aa822786c85edbf1d2fb9a51cb9435f857b93bd222f29623f32a9bcdf37",
+      "members": 6
+    },
+    "Dot-C07-LiteralGainCasesLean-2026-12-25": {
+      "manifest_sha256": "bdacbcf3a0cb56c5e54bcdfc10b17f11e497c5d063650bb21fba540d9fa76bae",
+      "members": 6
+    },
+    "Dot-C07-LiteralGainRemainingLean-2026-12-25": {
+      "manifest_sha256": "1cef9e0e511df5674280af70202b33d530aae9d65cf61edf63e7f11b882866e0",
+      "members": 6
+    },
+    "Dot-C07-LiteralHBaseDirect-2026-12-26": {
+      "manifest_sha256": "46a4ec879b5678d31be2c27828b700691318d9cf00e472c0408a41a077f7b971",
+      "members": 4
+    },
+    "Dot-C07-LiteralHighGain-IndependentReview-2026-12-26": {
+      "manifest_sha256": "e02dcd3154cc05b346198c87dc3f6cad2c56a7c48926b61f8c40c40e99666818",
+      "members": 3
+    },
+    "Dot-C07-LiteralHighGainDirect-2026-12-26": {
+      "manifest_sha256": "050e8911413cfc16ae3b7ab51ccf56f2ccd5e5be1f266d501469d02a3d130727",
+      "members": 4
+    },
+    "Dot-C07-LiteralOrdinaryGain-IndependentReview-2026-12-26": {
+      "manifest_sha256": "f51b4cb02b772fc7d43e8c8f331effba9b5af3f7b6c3c14e1dadbd53d64c6a75",
+      "members": 3
+    },
+    "Dot-C07-LiteralOrdinaryGainLean-2026-12-25": {
+      "manifest_sha256": "5b51a049b29882daba97ebfb17e04a700ab2638909ec33c844e9a2bd2d8aa345",
+      "members": 6
+    },
+    "Dot-C07-LiteralRPCompleteLean-2026-12-25": {
+      "manifest_sha256": "d1a91cd8013fabd5598c964e7903cf014301148dc8ac1da1b8b51c50fea691ab",
+      "members": 26
+    },
+    "Dot-C07-LiteralRateAssemblyLean-2026-12-25": {
+      "manifest_sha256": "81f8954ff32634e386c3021a23ea83f7e11bb9dfa90a8f8c9d22cbe9b964014f",
+      "members": 6
+    },
+    "Dot-C07-LiteralScalarRangesLean-2026-12-25": {
+      "manifest_sha256": "e8cf5cc15067861b6770c772acb8daf08a3479449a513e8ae003b07acd7e8a83",
+      "members": 21
+    },
+    "Dot-C07-LiteralSignedGainDirect-2026-12-26": {
+      "manifest_sha256": "ab2828ad802bf746a89cb59eab30379c1d09f7792a0a1aa6532051802109d6fe",
+      "members": 4
+    }
+  },
+  "r": "145129632029201367253/250000000000000000000",
+  "scope": "manifests and exact source/rate joins, not new Lean or a full rerun of dependent symbolic engines",
+  "source_signatures_checked": 7,
+  "strict_squared_slack": "28251692523210828843741116100675061113/270760617406228636491106250000000000000000000000000000",
+  "total_manifest_members": 345
+}

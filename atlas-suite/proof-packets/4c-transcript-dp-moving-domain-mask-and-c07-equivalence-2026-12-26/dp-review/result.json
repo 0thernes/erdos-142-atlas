@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "source_manifest": "42b0f05fca5496b5a59c2c0cc97adefe875128209d1034f1107af254d2c80309",
+  "members": 5,
+  "fixtures": 300,
+  "partitions": 28927,
+  "intervals": 6434,
+  "independent_charging_controls": 3279
+}

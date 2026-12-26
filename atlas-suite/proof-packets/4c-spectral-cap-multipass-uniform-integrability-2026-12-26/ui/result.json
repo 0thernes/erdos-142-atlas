@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": {
+    "adjoint_identity": 600,
+    "constant_sum_zero": 600,
+    "support_intersection_bound": 600,
+    "pointwise_approximation_bound": 600,
+    "uniform_Lp_holder_finite": 600
+  },
+  "scope": "Exact finite identities and inequalities, not continuous weak convergence or an asymptotic theorem verification."
+}

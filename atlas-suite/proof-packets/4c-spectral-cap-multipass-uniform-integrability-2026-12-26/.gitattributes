@@ -1,0 +1,2 @@
+# Original exact user-created positive test weight certificate is hash-bound.
+spectral/weights.json -text !eol whitespace=cr-at-eol

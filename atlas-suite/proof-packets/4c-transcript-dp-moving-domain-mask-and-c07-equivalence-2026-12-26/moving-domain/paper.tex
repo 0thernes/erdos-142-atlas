@@ -1,0 +1,36 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title[Moving-domain signed defects]{Quantitative moving-domain obstruction and sharp oscillatory escape for signed midpoint defects}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted research and verification.}
+\subjclass[2020]{26A16, 28A33, 46E30, 11B25}
+\begin{document}\begin{abstract}We quantify the boundary oscillations required to evade the previous uniform-integrability obstruction for signed subquadratic second differences. Varying positive-measure domains with bounded translation modulus cannot escape; if their normalized midpoint defects stay positive, their translation modulus is bounded below at scale $|h|^{1-\gamma/2}$. A cosine example shows the resulting perimeter-growth exponent is sharp for this class. This separates a genuine moving-domain escape from a universal signed-defect no-go, without establishing any progression-free extremal bound.\end{abstract}\maketitle
+\section{The quantitative moving-domain gate}
+On the probability torus $\mathbb T^d$ write $\Delta_h f(x)=f(x+h)+f(x-h)-2f(x)$. Let $0<\gamma<2$, $h_m\ne0$, $h_m\to0$, $f_m\in L^1$ with $\sup_m\|f_m\|_1\le B$, and $g_m=|h_m|^{-\gamma}\Delta_{h_m} f_m$ uniformly integrable. For measurable $K\subset\mathbb T^d$ set
+\[\omega_K(\varepsilon)=\sup_{|y|\le\varepsilon}\|1_K(\cdot+y)-1_K\|_1.\]
+\begin{theorem}\label{thm:gate} Suppose $\mu(K_m)\ge\nu>0$ and $g_m\ge c>0$ almost everywhere on $E_m=K_m\cap(K_m-h_m)\cap(K_m+h_m)$ for all sufficiently large $m$. There exist fixed $A,\delta>0$ such that
+\[ \omega_{K_m}(A |h_m|^{1-\gamma/2})\ge\delta\qquad\text{for all sufficiently large }m.\tag{1}\]
+The same holds with $-g_m$. No convergence assumption on $K_m$ is made.\end{theorem}
+\begin{proof} Fix a nonnegative smooth Euclidean mollifier $\psi$ supported on the unit ball and of integral one. Let $C_d=\int\|D^2\psi\|_{\rm op}$, and periodize its rescaling $\psi_\varepsilon$. For $0<\varepsilon<1/4$ and any measurable $E$, $\varphi=1_E*\psi_\varepsilon$ satisfies $0\le\varphi\le1$, $\|1_E-\varphi\|_1\le\omega_E(\varepsilon)$, and $\|D^2\varphi\|_{\infty,\rm op}\le C_d\varepsilon^{-2}$. The exact adjoint second-difference identity and Taylor's integral remainder imply
+\[ \left|\int g_m\varphi\right|\le B C_d |h_m|^{2-\gamma}\varepsilon^{-2}.\]
+For any $M>0$, truncation gives
+\[\left|\int g_m(1_E-\varphi)\right|\le M\omega_E(\varepsilon)+\int_{\{|g_m|>M\}}|g_m|.\]
+Uniform integrability and bounded $L^1$ imply that the last term can be made at most $c\nu/8$ uniformly in $m$ by fixed $M\ge1$ (Markov's inequality bounds the measure of the truncated set). Also $\omega_{E_m}(\varepsilon)\le3\omega_{K_m}(\varepsilon)$, by the indicator product inequality and translation invariance. Choose $A\ge1$ with $BC_d/A^2\le c\nu/8$, and let $\varepsilon_m=A|h_m|^{1-\gamma/2}$. Eventually $|h_m|\le\varepsilon_m<1/4$. If $\omega_{K_m}(|h_m|)\ge\nu/4$, monotonicity gives (1) with $\delta\le\nu/4$. Otherwise $\mu(E_m)\ge\mu(K_m)-2\omega_{K_m}(|h_m|)>\nu/2$, so
+\[ c\nu/2\le\int_{E_m}g_m\le c\nu/4+3M\omega_{K_m}(\varepsilon_m).\]
+Thus (1) holds with $\delta=\min\{\nu/4,c\nu/(12M)\}$. Replace $f_m$ by its negative for the opposite sign.\end{proof}
+\begin{corollary}\label{cor:per} If $\omega_{K_m}(\varepsilon)\le H_m\varepsilon^\sigma$ for all sufficiently small $\varepsilon$ with a common validity range and $0<\sigma\le1$, then $H_m\ge\delta A^{-\sigma}|h_m|^{-\sigma(1-\gamma/2)}$ eventually. In particular finite-perimeter domains require $P(K_m)=\Omega(|h_m|^{-(1-\gamma/2)})$.\end{corollary}
+\begin{proof} Apply (1). For finite perimeter, the standard translation inequality $\|1_K(\cdot+y)-1_K\|_1\le |y|P(K)$ follows by mollifying $1_K$, using the fundamental theorem along the line segment for its smooth convolution and the total variation bound on its gradient, then passing to the $L^1$ limit.\end{proof}
+\section{Sharpness and genuine escape}
+The exponent in the perimeter bound cannot be increased under the stated hypotheses. In $d=1$, for integers $k\to\infty$ choose $h_k=k^{-1/(1-\gamma/2)}$, $f_k(x)=\cos(2\pi k x)$, and
+\[K_k=\{x:\cos(2\pi k x)\le-1/2\}.\]
+Then $\mu(K_k)=1/3$ and $P(K_k)=2k=2h_k^{-(1-\gamma/2)}$. The normalized defect is exactly
+\[ g_k(x)=-4 h_k^{-\gamma}\sin^2(\pi k h_k)\cos(2\pi kx).\]
+Because $k^2h_k^{2-\gamma}=1$ and $kh_k\to0$, for all sufficiently large $k$ the amplitude lies between $16$ and $4\pi^2$: use $2t/\pi\le\sin t\le t$ on $[0,\pi/2]$. Thus $\|g_k\|_\infty\le4\pi^2$, and $g_k\ge8$ throughout $K_k$, hence on its supported midpoint subset. The subset has measure $1/3-2kh_k>0$ eventually, tending to $1/3$, since each interval in the $k$-periodic set loses exactly $h_k$ at both ends. The potentials are uniformly bounded in $L^1$. This is an explicit counterexample to removing domain compactness from the earlier qualitative uniformly integrable signed-defect theorem without compensation. It works in arbitrary $d$ by taking the cylinder in other coordinates and $h_k$ along the first coordinate. For no Weyl-equidistribution assumption, all statements follow from the exact trigonometric identity and interval measure. The moving domains oscillate at precisely the necessary perimeter scale.
+
+This example is a signed midpoint-defect construction for a prescribed sequence of shrinking steps, not a construction forbidding every 3-AP in an integer lift. It does not prove that a fixed positive-measure $K$ works on all sufficiently small steps. It does not prove a sub-2 or zero 4c coefficient, nor a universal no-go for arbitrary measurable scores. Rather, it identifies a possible escape mechanism and an optimal regularity cost within the stated signed-defect model.
+\section{Evidence}
+The exact finite regression script covers rational parameter choices with $k^2 h^{2-\gamma}=1$ and calculates the interval erosions for supported midpoints, checking the exponent scaling and rational sine bounds symbolically through their hypotheses. The general analysis is not formalized in Lean. The earlier fixed-domain weak-convergence theorem is in the independently audited December 26 signed-defect packet; this proof supplies the moving-domain replacement directly.
+\end{document}

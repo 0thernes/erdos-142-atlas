@@ -1,0 +1,50 @@
+{
+  "bins": 8192,
+  "first_iterate_max_exact": "1191809231/3391634730813000000",
+  "first_iterate_max_row": [
+    0,
+    0
+  ],
+  "first_iterate_root_bound": "111605822957468623/484519247259000000",
+  "first_iterate_root_ratio": "2790145573936715575/4179448006759468971",
+  "geometry_controls": 21690,
+  "low_high_mixed_counts": [
+    11159,
+    5076,
+    149
+  ],
+  "maximum_display": 0.5873676890104697,
+  "maximum_exact": "1380730890608900560861529/2350709643111283660800000",
+  "maximum_row": [
+    0,
+    55
+  ],
+  "minimum_slack_exact": "36302003194448727697/7197737606400000",
+  "minimum_slack_row": [
+    0,
+    0
+  ],
+  "negative_control": "rho-1/10000 fails",
+  "operator_envelopes": 16533,
+  "rho": "2937/5000",
+  "root_index": 3072,
+  "root_weight": 655508231,
+  "rows": 16384,
+  "source_hashes": {
+    "Dot-4c-Signed-Row-Envelope-2026-12-25/README.md": "29527bc59be9d327638102b5f06244644ce5413d823a73245d7938a11ad4c490",
+    "Dot-4c-Tower4-2026-12-24/TowerConcreteCarry.lean": "4e20cfbf4ca306fe041af2784f13fcf8c4488a0d5ce7be14d6d0e457aab383ac",
+    "Dot-4c-Tower7-Energy-2026-12-24/TowerVolumeInterface.lean": "6d3263b69887efd0ae9c78ce84900849d146d9f406217b722777119b8e07a426",
+    "Dot-4c-Tower8-Volume-2026-12-24/TowerHeightIntegral.lean": "cd7b16ac9964b5ec5765d0d1b98e77f212bc0198f55bd23275adf1264f055731",
+    "Dot-4c-Tower8-Volume-2026-12-24/TowerVolumeReachable.lean": "409a7e3d8c89ee49525bb785ed3862a535affc96cd9a6bab7bf23a68ce89e6e4",
+    "Dot-4c-Tower8-Volume-2026-12-24/TowerVolumeRowEnclosures.lean": "7f35218a8de23753a620cca7ccf0c2a44d3a745e31b4a8b9e04d79ec4fe76e74",
+    "Dot-4c-Tower8-Volume-2026-12-24/TowerVolumeRowIntervals.lean": "dfc238169b14576b6b50d9bff9de07fd518278a027bf4aa5cbd7de7192162755",
+    "Dot-4c-Tower8-Volume-2026-12-24/TowerVolumeSplit.lean": "9bac9e34846bccffea302cf7f1b64fdaa57a0d4a7c1c3c8fa91cbfb28ce2c6b4",
+    "Dot-C07-LiteralSubstitutionLean-2026-12-25/C07LiteralSubstitution.lean": "89f9d95cbbc61c0d53ee9dbd99ca3e7adcb4044fcc04b8fe6587e547cc545cc3",
+    "Dot-C07-PhysicalStateBridge-2026-12-25/C07PhysicalLiteral.lean": "8fbf870f4249bda44e0bcada79781a65aa0d3c9e457a0d6eb9944d28065bd4a7",
+    "Dot-C07-PhysicalStateBridge-2026-12-25/C07PhysicalReduction.lean": "f8d9b6ebe2db93dfc31115371295513f54ef4de9e2d2bf4691d0b58f2e15a1c7",
+    "Dot-C07-RefinedPhysicalRowsLean-2026-12-25/C07RefinedRows.lean": "2d2b55c97f86648b28b5712f5c125c553f60eea20afcab58fcd59763c81e9dfc"
+  },
+  "weight_hash": "c055029c615445f01ddb02b970c0a3d79cf5d577e94ce1aeabbe263048f91319",
+  "weight_max": 1000000000,
+  "weight_min": 156079315
+}

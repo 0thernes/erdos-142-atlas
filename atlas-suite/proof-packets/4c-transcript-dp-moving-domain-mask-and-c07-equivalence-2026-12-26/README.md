@@ -1,0 +1,9 @@
+# Scoped transcript DP, moving-domain escapes, independent-mask barriers, C07 source equivalence
+
+- Exact transcript partition optimizer r2: O(d²+L) arithmetic preprocessing, O(d²) integer product/comparison recurrence over consecutive partitions and certified interval bounds, not bit complexity or general extremal optimum.
+- Moving-domain sharpness: under bounded L1 potential and uniformly integrable normalized signed defects, a fixed positive supported gap forces translation-modulus lower bound at scale A |h|^(1−gamma/2) and corresponding finite-perimeter lower. Varying cosine example attains exponent for a prescribed step per potential/domain.
+- Fixed lacunary escape: a single continuous potential with global normalized bound and moving oscillating domains of measure 3^(−d) supports uniformly positive signed defect for all directions in prescribed geometric annuli; erosion retains ≥6^(−d). Domains not L1 precompact, gaps between annuli uncontrolled; no integer lift.
+- Multiscale mask barrier r2: fixed positive supported signed defect under UI imposes a uniform mask density loss. Independent masks lose exponentially, pairwise-independent intersection ≤(1−delta)/(M delta+1−delta), 2r-wise independence bound 2(r!)(2 delta² M)^(−r). With fixed delta and r≫sqrt(M)/log M, M=Theta(log N), loss exceeds Behrend order. Correlated masks not excluded.
+- C07 source evaluator equivalence, exact local named-statement receipts only. Does not establish all directed row comparisons, hRows, complete formal proof, or a global coefficient.
+
+All analytical scopes remain explicit, no new Lean launch; exact finite tests and independent reviewers supplied. Run python verify.py for portable arithmetic and receipt checks. The original source-bound review and C07 dependency artifacts were independently hash-checked but not redistributed.

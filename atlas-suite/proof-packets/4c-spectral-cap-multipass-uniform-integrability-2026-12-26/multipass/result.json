@@ -1,0 +1,329 @@
+{
+  "adaptive_traces": 100,
+  "adaptive_wordchecks": 972,
+  "r3_9": 5,
+  "tests": [
+    {
+      "accepted": 10,
+      "good": true,
+      "kind": "random",
+      "runs": 5,
+      "traces": 12,
+      "trial": 0
+    },
+    {
+      "accepted": 66,
+      "good": false,
+      "kind": "random",
+      "runs": 5,
+      "traces": 8,
+      "trial": 1
+    },
+    {
+      "accepted": 16,
+      "good": true,
+      "kind": "random",
+      "runs": 4,
+      "traces": 7,
+      "trial": 2
+    },
+    {
+      "accepted": 75,
+      "good": false,
+      "kind": "random",
+      "runs": 4,
+      "traces": 8,
+      "trial": 3
+    },
+    {
+      "accepted": 6,
+      "good": true,
+      "kind": "random",
+      "runs": 4,
+      "traces": 7,
+      "trial": 4
+    },
+    {
+      "accepted": 41,
+      "good": false,
+      "kind": "random",
+      "runs": 3,
+      "traces": 4,
+      "trial": 5
+    },
+    {
+      "accepted": 16,
+      "good": true,
+      "kind": "random",
+      "runs": 6,
+      "traces": 32,
+      "trial": 6
+    },
+    {
+      "accepted": 69,
+      "good": false,
+      "kind": "random",
+      "runs": 6,
+      "traces": 32,
+      "trial": 7
+    },
+    {
+      "accepted": 0,
+      "good": true,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 0,
+      "trial": 0
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 4,
+      "trial": 1
+    },
+    {
+      "accepted": 4,
+      "good": true,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 4,
+      "trial": 2
+    },
+    {
+      "accepted": 54,
+      "good": false,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 4,
+      "trial": 3
+    },
+    {
+      "accepted": 8,
+      "good": true,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 4,
+      "trial": 4
+    },
+    {
+      "accepted": 36,
+      "good": false,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 4,
+      "trial": 5
+    },
+    {
+      "accepted": 16,
+      "good": true,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 4,
+      "trial": 6
+    },
+    {
+      "accepted": 48,
+      "good": false,
+      "kind": "forward-backward",
+      "runs": 3,
+      "traces": 4,
+      "trial": 7
+    },
+    {
+      "accepted": 8,
+      "good": true,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 4,
+      "trial": 0
+    },
+    {
+      "accepted": 75,
+      "good": false,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 4,
+      "trial": 1
+    },
+    {
+      "accepted": 0,
+      "good": true,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 0,
+      "trial": 2
+    },
+    {
+      "accepted": 48,
+      "good": false,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 4,
+      "trial": 3
+    },
+    {
+      "accepted": 8,
+      "good": true,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 4,
+      "trial": 4
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 4,
+      "trial": 5
+    },
+    {
+      "accepted": 12,
+      "good": true,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 4,
+      "trial": 6
+    },
+    {
+      "accepted": 63,
+      "good": false,
+      "kind": "repeated",
+      "runs": 3,
+      "traces": 4,
+      "trial": 7
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 7,
+      "trial": 0
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 8,
+      "trial": 1
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 8,
+      "trial": 2
+    },
+    {
+      "accepted": 54,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 8,
+      "trial": 3
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 7,
+      "trial": 4
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 8,
+      "trial": 5
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 8,
+      "trial": 6
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "unqueried",
+      "runs": 4,
+      "traces": 8,
+      "trial": 7
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 0
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 1
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 2
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 3
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 4
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 5
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 6
+    },
+    {
+      "accepted": 81,
+      "good": false,
+      "kind": "empty",
+      "runs": 0,
+      "traces": 1,
+      "trial": 7
+    }
+  ],
+  "tracechecks": 236,
+  "wordchecks": 3240
+}

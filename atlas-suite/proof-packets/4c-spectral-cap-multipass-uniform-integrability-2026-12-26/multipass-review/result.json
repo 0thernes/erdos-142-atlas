@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "primary_members": 5,
+  "prior_quarter_members": 9,
+  "oblivious_fixtures": 40,
+  "adaptive_fixtures": 12,
+  "oblivious_words": 3240,
+  "adaptive_words": 972,
+  "oblivious_transcripts": 236,
+  "adaptive_transcripts": 100,
+  "count_bound_controls": 8400,
+  "source_quarter_challenge_sha": "7d3f8b72a6a5587aa1e72ae84ca602b442a6138789a0a81ab13e93456a04b519",
+  "source_quarter_solution_sha": "8e6a3d76d8282821c030399752946e517355a108bea69cb924e58a6e9d8da2ab"
+}

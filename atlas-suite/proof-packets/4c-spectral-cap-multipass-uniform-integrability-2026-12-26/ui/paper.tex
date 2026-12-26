@@ -1,0 +1,80 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\emergencystretch=3em
+\title[Uniformly integrable signed defects]{A general subquadratic signed-defect obstruction by weak convergence}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted research and typesetting; no literature-priority claim.}
+\subjclass[2020]{26A16, 28A33, 46E30, 11B25}
+\keywords{Second differences, uniform integrability, measurable domains, progression-free sets}
+\begin{document}
+\begin{abstract}
+We give a measure-theoretic obstruction to uniformly positive subquadratic signed midpoint defects. It applies to arbitrary dimension, each nonzero step in a sequence tending to zero, varying potentials with uniformly bounded $L^1$ norms, and uniformly integrable normalized second differences. It covers all globally uniform $C^{1,\gamma-1}$ potentials for $1<\gamma<2$, including nowhere-$C^{1,1}$ examples, and extends a previous dyadic periodic-seed obstruction. The result requires global control of normalized second differences and does not settle arbitrary measurable potentials or the unrestricted Behrend constant.
+\end{abstract}
+\maketitle
+\section{Statement and exact scope}
+Let $\mu$ be normalized Haar measure on $\mathbb T^d$, $d\ge1$. For $f\in L^1(\mathbb T^d)$ and $h\in\mathbb R^d$, write
+\[
+ \Delta_h f(x)=f(x+h)+f(x-h)-2f(x),
+\]
+where addition is modulo $\mathbb Z^d$. Fix $0<\gamma<2$. A sequence $g_m\in L^1$ is called uniformly integrable here if $\sup_m\|g_m\|_1<\infty$ and
+\[
+ \lim_{\delta\downarrow0}\sup_m\sup_{\mu(E)\le\delta}\int_E|g_m|\,d\mu=0.
+\]
+\begin{theorem}\label{thm:ui}
+Let $h_m\ne0$ satisfy $h_m\to0$ in $\mathbb R^d$, and let $f_m\in L^1(\mathbb T^d)$ with $\sup_m\|f_m\|_1<\infty$. Suppose
+\[
+ g_m=\|h_m\|^{-\gamma}\Delta_{h_m} f_m
+\]
+is uniformly integrable. Let measurable sets $K_m$ satisfy $1_{K_m}\to1_K$ in $L^1$, where $\mu(K)>0$. Define the supported midpoint sets
+\[ E_m=K_m\cap(K_m-h_m)\cap(K_m+h_m).\]
+Then $\mu(E_m)\to\mu(K)$ and
+\[ \int_{E_m}g_m\,d\mu\longrightarrow0.\]
+In particular, there is no fixed $c>0$ for which $g_m\ge c$ almost everywhere on $E_m$ for every sufficiently large $m$. The same conclusion holds for $-g_m$.
+\end{theorem}
+\begin{proof}
+For every smooth periodic $\varphi$, invariance of Haar measure gives the exact adjoint identity
+\[
+ \int g_m\varphi\,d\mu
+ =\|h_m\|^{-\gamma}\int f_m\Delta_{h_m}\varphi\,d\mu.
+\]
+Taylor's formula with an integral remainder gives
+\[|\Delta_h\varphi|\le\|h\|^2\sup_x\|D^2\varphi(x)\|_{\mathrm{op}}.\]
+Hence the last expression tends to zero, because $2-\gamma>0$ and the $L^1$ norms of $f_m$ are uniformly bounded.
+
+To pass from smooth tests to the arbitrary indicator $1_K$, choose smooth $0\le\varphi\le1$ approximating $1_K$ in $L^1$ (for example by periodic convolution with a smooth approximate identity). Fix $\varepsilon>0$ and let $E=\{|1_K-\varphi|>\varepsilon\}$. Then
+\begin{align*}
+ \left|\int (1_K-\varphi)g_m\,d\mu\right|
+ &\le\varepsilon\sup_j\|g_j\|_1+\int_E|g_m|\,d\mu,\\
+ \mu(E)&\le\frac{\|1_K-\varphi\|_1}{\varepsilon}.
+\end{align*}
+For fixed $\varepsilon$ uniform integrability makes the second term arbitrarily small by choosing the approximation sufficiently accurate, independently of $m$. The smooth-test convergence, followed by $\varepsilon\downarrow0$, proves $\int_K g_m\to0$.
+
+Translation continuity in $L^1$ gives $\|1_{K\pm h_m}-1_K\|_1\to0$. Also
+\[
+ \|1_{K_m\pm h_m}-1_K\|_1
+ \le\|1_{K_m}-1_K\|_1+\|1_{K\pm h_m}-1_K\|_1.
+\]
+The indicator of an intersection differs from $1_K$ in absolute value by at most the sum of the three corresponding individual indicator differences. Thus $\|1_{E_m}-1_K\|_1\to0$, proving the measure conclusion. Uniform integrability then gives $\int_{E_m\triangle K}|g_m|\to0$. This proves the integral conclusion. The asserted lower bound would imply $\int_{E_m}g_m\ge c\mu(E_m)\to c\mu(K)>0$, a contradiction. Replace $f_m$ by $-f_m$ for the other sign.
+\end{proof}
+\begin{corollary}[Uniform second-difference class]\label{cor:uniform}
+The hypotheses hold if the $f_m$ are uniformly bounded in $L^1$ and there is a fixed $A<\infty$ such that $\|\Delta_{h_m}f_m\|_\infty\le A\|h_m\|^\gamma$. The same conclusion holds under a uniform $L^p$ bound on the normalized differences, for any fixed $p>1$.
+\end{corollary}
+\begin{proof}
+A uniform $L^\infty$ bound implies uniform integrability immediately. A uniform $L^p$ bound implies it by H\"older's inequality, since $\int_E|g_m|\le\|g_m\|_p\mu(E)^{1-1/p}$.
+\end{proof}
+\begin{corollary}[H\"older and Zygmund potentials]
+For a fixed $\gamma\in(1,2)$, no globally $C^{1,\gamma-1}$ potential with uniform gradient H\"older constant admits such a positive signed $\gamma$-order defect on all sufficiently small supported steps of a fixed positive-measure $K$. The same holds for a family with uniform $L^1$ norm and uniform gradient H\"older bound and $L^1$-convergent domains. For $0<\gamma\le1$, a uniform ordinary H\"older bound suffices. More generally a uniform second-difference bound of order $\gamma$ suffices without any differentiability.
+\end{corollary}
+\begin{proof}
+For $1<\gamma<2$, use the identity
+\[
+ \Delta_h f(x)=\int_0^1 h\cdot\bigl(\nabla f(x+th)-\nabla f(x-th)\bigr)\,dt.
+\]
+If the gradient H\"older constant is $H$ at exponent $\gamma-1$, this is bounded in absolute value by $2^{\gamma-1}H\|h\|^\gamma/\gamma$. For $\gamma\le1$, the two one-sided differences each have absolute value at most $H\|h\|^\gamma$. Apply Corollary~\ref{cor:uniform}.
+\end{proof}
+\section{What this rules out, and what it does not}
+A uniformly H\"older singular potential does not escape merely because it is nowhere $C^{1,1}$. The proposed signed lower bound at the same subquadratic exponent as its global regularity contradicts Theorem~\ref{thm:ui}. The argument is not restricted to dyadic or periodic-seed series or to intervals in $K$. It does not apply when the normalized defects are not uniformly integrable, when the domain can move without $L^1$ convergence, or when a construction requires only unsigned separation, restricted step families not tending to zero, or nonuniform defects. It does not prove a universal measurable-score obstruction, nor any unconditional improvement or lower bound for Tao row 4c. The measure-theoretic proof is not yet formalized in Lean. The exact adjoint identity and finite-grid stress tests can be checked independently of this analytic argument.
+\end{document}

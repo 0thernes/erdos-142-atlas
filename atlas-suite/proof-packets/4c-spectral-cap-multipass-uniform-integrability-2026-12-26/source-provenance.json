@@ -1,0 +1,158 @@
+{
+  "sources": {
+    "spectral": {
+      "source_id": "Dot-C07-SpectralUpper-2026-12-26",
+      "manifest_sha256": "285a283d693b169656a139b73f491bbb092debb844c589639ee6ac9e492e44f9",
+      "verified_source_members": 10,
+      "copies": {
+        "paper.pdf": {
+          "original": "1bc89663f9b6fbd14f6ef64cde27082153e9f888138f69939b7a594609a82c32",
+          "published": "1bc89663f9b6fbd14f6ef64cde27082153e9f888138f69939b7a594609a82c32"
+        },
+        "paper.tex": {
+          "original": "486e4faf1aa059d315a9f20a9a72e55bc72d6f47ee09df4b55dd30cc27b3c0a9",
+          "published": "7ab7ffb2907cac6b8ab28cdc5c75bcb9e3298bde08fe1f050440f980cf75d49e"
+        },
+        "README.md": {
+          "original": "7fce2941528aa81457f5f03098d1a1bd2b0ebb560a4a22ba06b15877012e96fd",
+          "published": "4b181bec0124ac3ad562a18d1a3f4e7fc0796a05f9232bf95b64fa9ad3aa2263"
+        },
+        "result.json": {
+          "original": "3812d0bde356423df9a64979105cf86b9d60a41e1d6e21c5d67909a95d91f717",
+          "published": "3141476a7820cec4db9f2feb97361799b281b7e68d672874c5b4702b72a6d894"
+        },
+        "verify.py": {
+          "original": "e3d6413f63b5f4acf86dad64d2ef9eb94d95b95f17f2a7abd0dfe0389724a986",
+          "published": "aac4298adb784ec466db24c807dae748eda94b483a271076c27537871c5a586e"
+        },
+        "weights.json": {
+          "original": "c055029c615445f01ddb02b970c0a3d79cf5d577e94ce1aeabbe263048f91319",
+          "published": "c055029c615445f01ddb02b970c0a3d79cf5d577e94ce1aeabbe263048f91319"
+        }
+      },
+      "omitted": [
+        "pdf-check.log",
+        "replay.log",
+        "search.py",
+        "tex-build.log"
+      ]
+    },
+    "spectral-review": {
+      "source_id": "Dot-C07-SpectralUpper-IndependentReview-2026-12-26",
+      "manifest_sha256": "68b049586bd880c21b8bd29467b777d2f534f4fa94c09f1e64a8e4f134462e60",
+      "verified_source_members": 3,
+      "copies": {
+        "README.md": {
+          "original": "f5f2ded270462d7e12548208eaddca9588a464f2dbe927bf19319f1dbbcdd767",
+          "published": "81c33135120deac26031e646b5443b3c0281b8ed529b3029dbaa58a1a66976a2"
+        },
+        "result.json": {
+          "original": "2f6d1a7b70234940194934fe55c933b78775abdff041201910447706b111ab21",
+          "published": "66def4d435530ed34351d19e407ab607e8dd0a18e328c318155c33b8b1d64c24"
+        },
+        "verify.py": {
+          "original": "16cf0f0ab9006b7ab60e6e089fc9727b5783918f162334f850c84b87f0ae5400",
+          "published": "3faf5b57a2d737809bf13beb96920a1ca28f6255c089fa4779564bd9d09e86e6",
+          "adaptation": "Portable replay; authorized original source seal separately checked"
+        }
+      },
+      "omitted": []
+    },
+    "multipass": {
+      "source_id": "Dot-4c-MultipassBoundaryTranscript-r2-2026-12-26",
+      "manifest_sha256": "1cf1330706daf103b5c86287cf237d50637100d0407a1a49d031f1b5c09e17a0",
+      "verified_source_members": 5,
+      "copies": {
+        "paper.pdf": {
+          "original": "21db302d5c9d2c72a15b637423e7bac202d64e3c26c056da11dc6b99836d2aa7",
+          "published": "21db302d5c9d2c72a15b637423e7bac202d64e3c26c056da11dc6b99836d2aa7"
+        },
+        "paper.tex": {
+          "original": "b96808c6514560d8a934126cd929cb243661d02da9bd49c3862ccaf7f4d0fc1f",
+          "published": "25eda889aae6a61fe098ecb28a8a7ad86a2439a99c3f307daae167d46bbbb10e"
+        },
+        "README.md": {
+          "original": "877bae3a18036806c1e990a53916189b4d471d9e394fcbe03cad5a1dd8cbfa52",
+          "published": "58ac59c9bce430e13fcfb525b0d277a406eebe40fd6b999ea0ecef2c6cf2eb16"
+        },
+        "result.json": {
+          "original": "30798b339f71254282f648c1542efc1ef219811412d390bfae4cee6ab5c7e019",
+          "published": "5e45ce628d8b330c3c434de2889f598b0f1bf6e75ae528e29e4a73479c9dcb99"
+        },
+        "verify.py": {
+          "original": "3d202cd70d12c87405159c6c601aa69bbddcfede29406fadbc463f395429151a",
+          "published": "d184f26c13135a3c6dfd0161250761d4bf3f6741383423530c95eed673f05cf3"
+        }
+      },
+      "omitted": []
+    },
+    "multipass-review": {
+      "source_id": "Dot-4c-MultipassBoundaryTranscript-IndependentReview-2026-12-26",
+      "manifest_sha256": "2b2598c1f19d6a01e09eea307b33c5702f211b109162ff819df3001e92789daa",
+      "verified_source_members": 3,
+      "copies": {
+        "README.md": {
+          "original": "a5ee4c5b833d923c30fb5a4bb863cb1170c92ab76ccf9741dfae00bc49b9f6a2",
+          "published": "bccce65c7d0434e3ae5487c90e2e9d1ea177ae2414b263d841ccfd5bd87e3231"
+        },
+        "result.json": {
+          "original": "09741ca71e11f9bad4ea261e008aa9db6c22988897cc0f6713d7c62138d4bc4b",
+          "published": "e5491995eede4cf41a4dd61bd39172b57241064df1cfe882b2b676737365e44c"
+        },
+        "verify.py": {
+          "original": "f4c7d2426da027e9c234e7dc43dc71c9a4e37f9b256cf585ce7e0734ab927bfd",
+          "published": "1f4243f9ab7a8145bfe5923c64aa87a88cf11f2966f6f7eda76d61e210b34963",
+          "adaptation": "Portable replay; authorized original source seal separately checked"
+        }
+      },
+      "omitted": []
+    },
+    "ui": {
+      "source_id": "Dot-Gemini-4c-UniformIntegrableDefect-NoGo-2026-12-26",
+      "manifest_sha256": "de2b1c0b572c03e200368a3c6135680b09bf4ef42d167f8823abaa5d76d4f80c",
+      "verified_source_members": 4,
+      "copies": {
+        "paper.tex": {
+          "original": "02fe8e288798945bd4bddda3d2ad216b742f3677d6fe38cc0228956fd4ec2e1d",
+          "published": "357343504ab15d658f2b9e8566182f8965190ebeda1c3408218eed142a0e774f"
+        },
+        "paper.pdf": {
+          "original": "1f208b50aeab3b3b6836342c4094fdfb08bb29c225b2118fba5cdd7f7c4998e1",
+          "published": "1f208b50aeab3b3b6836342c4094fdfb08bb29c225b2118fba5cdd7f7c4998e1"
+        },
+        "verify.py": {
+          "original": "bf47b42679468fc690ab8677d6d0b4cb0ef1d7a33c8e6f2019bbbc70493196f7",
+          "published": "f84942d7a05757494718a0970cda47ed2df6a83b7f6c68be2edf5949edb626f9"
+        },
+        "result.json": {
+          "original": "62a2966f7b250ddfafa35d29b819c280b1b7172ca521fa2aa22b07a6f6532752",
+          "published": "17005096c0a71f7afacacf1b8a7da272d1430e533cb39dc996904835314b86fd"
+        }
+      },
+      "omitted": []
+    },
+    "ui-review": {
+      "source_id": "Dot-Gemini-4c-UniformIntegrableDefect-IndependentReview-2026-12-26",
+      "manifest_sha256": "5709ae43b073fadc7022f68c4956fe3d02e01f1138bc977d791bc31aef1747e4",
+      "verified_source_members": 3,
+      "copies": {
+        "README.md": {
+          "original": "637f763bfaeaf165b0ba4e0dc8cd7607f06673f4c638337fc6a82e1fed11340a",
+          "published": "c38759bd13164851bb86ddbe2c6a9c085bce71e5e584a772a7d3d173fc2a6946"
+        },
+        "result.json": {
+          "original": "b355abd00cdc89b164ce0ba4899fd1f10afaa5271ebc9ae7feccaee2e881b464",
+          "published": "89d8d2dfca5486d518a16b0494b3956baa8bc7576e95fcb34243d5e58abd10a1"
+        },
+        "verify.py": {
+          "original": "167b5b72dbb86a9d31b555a1e944b78d7a13ca7ef8eed65a28c1c499417828d9",
+          "published": "d179cdf3e2c1f3ea73e2dc611d730b3633af46685cc6ab1e6d6183904a41d257",
+          "adaptation": "Portable replay; authorized original source seal separately checked"
+        }
+      },
+      "omitted": []
+    }
+  },
+  "policy": "Exact original source seals checked against all members. Normalized text whitespace only, explicit portable verifier changes documented. No raw external inputs or private source data. Spectral weights are positive test-function candidate computed from analytic envelope operator; not source profile or raw third-party array.",
+  "external_quarter_pin": "e7d475bf19b9e104f01e3bed2ec3d5b202236d6b"
+}

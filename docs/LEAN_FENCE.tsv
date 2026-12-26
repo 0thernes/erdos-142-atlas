@@ -801,6 +801,12 @@ palomar-package/NonVacuity.lean	palomar-package	leanprover/lean4:v4.35.0	no	1	0	
 palomar-package/Solution.lean	palomar-package	leanprover/lean4:v4.35.0	no	88	0	0	no	yes
 atlas-suite/proof-packets/4c-affine-defect-moments-2026-12-25/Dot-4c-DFlow-Carry-Moments-2026-12-25/CarryMoments.lean	-	-	no	3	0	0	no	no
 atlas-suite/proof-packets/4c-bohr-slope-potential-2026-12-25/Dot-4c-Odd-Cyclic-Modulus-Potential-2026-12-25/OddCyclicModulus.lean	-	-	no	5	0	0	no	no
+atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07ActualPackedIncoming.lean	-	-	no	6	0	0	no	no
+atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07ActualPrefixBinding.lean	-	-	no	3	0	0	no	no
+atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07IncomingPrefixInduction.lean	-	-	no	4	0	0	no	no
+atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07PackedLookupBinding.lean	-	-	no	6	0	0	no	no
+atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/incoming-formal/C07PackedPrefixCode.lean	-	-	no	1	0	0	no	no
+atlas-suite/proof-packets/4c-c07-all-six-assembly-incoming-formal-2026-12-26/mathematical-assembly/C07LiteralFinalReduction.lean	-	-	no	1	0	0	no	no
 atlas-suite/proof-packets/4c-carry-automaton-2026-12-25/PermutationTraps.lean	-	-	no	16	0	0	no	no
 atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-DFlow-Torus-Box-Height-2026-12-25/TorusBox.lean	-	-	no	3	0	0	no	no
 atlas-suite/proof-packets/4c-carry-height-amplification-2026-12-25/Dot-4c-Factorized-Matrix-Carry-2026-12-25/Gaussian.lean	-	-	no	6	0	0	no	no
