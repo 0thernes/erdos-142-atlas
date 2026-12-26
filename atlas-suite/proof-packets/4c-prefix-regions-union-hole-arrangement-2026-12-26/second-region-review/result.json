@@ -1,0 +1,12 @@
+{
+  "affine_parallelogram_vertices": 4,
+  "distinct_qualifying_pairs": 1080,
+  "full_relative_upper": "1151/1148",
+  "original_exact_replay": true,
+  "original_members": 7,
+  "primary": "5e89c49c2ee5823c8172087f2366200d4e6c61fc2f4804b756667a349890363d",
+  "qualifying_ordered_pairs": 1100,
+  "recurrences": 100,
+  "scope": "fixed prefix operator, two identified regions only, conditional transfer",
+  "targeted_grid_left_checks": 378620
+}

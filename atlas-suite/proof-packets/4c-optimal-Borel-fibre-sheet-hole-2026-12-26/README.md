@@ -1,0 +1,2 @@
+# Optimal Borel fibre whole-hole bounds
+Independently reviewed sharp 1/288 full-sheet ceiling for arbitrary Borel shapes at the specified optimal fibre profiles and strong repeated-endpoint gate; arbitrary partial high sheets have upper bound 1/72, not asserted attainable. Distinguishes dilation and essential sumsets using circle Haar convolution. No later-operator or general 4c claim. Run Python 3.9+ with -B verify.py for exact portable controls and source/review member checks.

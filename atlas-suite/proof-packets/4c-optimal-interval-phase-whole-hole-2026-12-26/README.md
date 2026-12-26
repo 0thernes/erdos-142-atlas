@@ -1,0 +1,2 @@
+# Optimal interval-phase entire initial hole
+Independently reviewed exact 1/288 maximum whole initial physical sumset hole for arbitrary Borel phases at the specified optimal interval lengths and full high sheets, under the strong negative root gate. The affine example attains. No noninterval or partial-sheet conclusion in this packet, no general 4c or global operator claim. Run Python 3.9+ with -B verify.py for exact portable controls and source/review member checks.

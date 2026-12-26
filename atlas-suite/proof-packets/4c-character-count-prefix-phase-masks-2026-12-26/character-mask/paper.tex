@@ -1,0 +1,81 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{A dimension-free character mask for count-dependent suffix coupling}
+\author{Research note}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Mixed-sum holes without a full-preimage assumption}
+Use normalized Haar measure on $\mathbb T^d$ and write
+$\chi_m(x)=mx_d\pmod 1$ for integers $m\ge1$.
+For every Borel $U\subset\mathbb T^d$ and arc $I\subset\mathbb T$,
+\[
+ |U\cap\chi_m^{-1}I|\longrightarrow |U||I|.\tag{1}
+\]
+Indeed Fubini reduces this to $\int_0^1 f(t)1_I(mt)\,dt$, with
+$f\in L^1$. For a step interval of length $s$, integration over
+the complete $1/m$ periods gives $s|I|$ with error at most $2/m$.
+Approximate $f$ in $L^1$ by step functions; multiplication by
+the bounded indicator costs at most the approximation error.
+This is for each fixed dimension and finite collection of sets;
+there is no uniform convergence claim in growing dimension.
+
+Let $U_i$ be arbitrary Borel suffix sets (for example the distinct
+physical preimages after count $i$) and let
+$A_i=U_i\cap\chi_m^{-1}I_i$. For integers $p,q$,
+\[
+ \chi_m(pA_i+qA_j)\subset pI_i+qI_j.
+\]
+Here the left denotes actual torus scalar multiplication and
+sumset, not iterated Minkowski sums of $p$ independent points.
+Consequently
+\[
+ |\mathbb T^d\setminus(pA_i+qA_j)|
+ \ge \max(0,1-|p||I_i|-|q||I_j|).\tag{2}
+\]
+The right follows because the sum of two real intervals of
+the indicated lifted lengths projects to an arc or the full circle.
+For example arcs of length $1/10$ force holes of measure at least
+$1/2$ simultaneously in $4A_i+A_j$ and $2A_i-A_j$;
+by (1) the relative retained mass approaches $1/10$ for every
+positive-volume $U_i$ in a fixed finite collection. The mask is
+one character, irrespective of suffix dimension. This is a genuine
+way to invalidate the mixed-sum fullness premise of the
+fixed entire-hole operator, at a constant relative cost. It is
+not a construction of an improved asymptotic rate.
+
+\section{Exact safe union under a terminal mask}
+Let $B,E\subset\mathbb T^d$ be Borel selections each separately
+satisfying a specified forbidden-AP gate: no ordered torus
+progression $x+z=2y$ with the designated unsafe physical property.
+The property may depend on branch history. Choose open arcs
+$I=(-1/12,1/12)$ and $J=(1/4,5/12)$ modulo one, both of length $1/6$.
+They have centers $0,1/3$. For a triple containing both colors,
+the signed center defect $c_x+c_z-2c_y$ equals one of
+$\pm1/3,\pm2/3$ modulo one, hence has circular distance $1/3$
+from zero. The sum of the radii weighted by $1,1,2$ is $1/3$.
+Strict openness therefore prohibits every mixed-color torus AP
+(including repeated endpoint configurations).
+Thus
+\[
+ (B\cap\chi_m^{-1}I)\cup(E\cap\chi_m^{-1}J)
+\]
+satisfies the same gate as the two separate selections. Its volume
+approaches $(|B|+|E|)/6$ by (1), with no assumed disjointness of
+$B,E$ (the masks themselves are disjoint). The same proof applies
+after arbitrary Borel prefix-dependent physical suffix selection,
+provided the forbidden gate has already been established within
+each complete color class. Since $\chi_m$ is a character on the actual
+physical torus, it does not require synchronized accumulated counts
+or coincidence of transformed score variables.
+
+This lemma supplies an exact finite-block union mechanism and shows
+why an entire-hole contraction need not survive partial character
+masks. It is not an exponential-rate improvement: repeating this
+specific union incurs its explicit factor $1/6$ per application.
+A one-time mask has constant cost but cannot cure progressions
+internal to its color class. A scalable construction would need
+an actual high-entropy safe-color state decomposition or much
+more selective cross-color constraints, with a quantified score
+transfer. Neither is proved here. No global bound or record is claimed.
+\end{document}

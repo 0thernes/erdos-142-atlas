@@ -1,0 +1,3 @@
+# Character-masked count-dependent suffix coupling
+
+Exact mathematical note and finite controls. The one high-frequency character can preserve holes in all count-dependent mixed physical sumsets at constant relative mass cost for each fixed finite collection of suffix sets. Two separately safe complete classes can also be joined using disjoint terminal phases, with all cross-color physical APs excluded. This escape changes the full-preimage hypothesis of the earlier fixed-operator ceiling; it does not yet beat the incumbent or establish an all-scale gain. Standard Python exact rational and residue tests are finite corroboration only, not a Lean proof.

@@ -1,0 +1,15 @@
+{
+  "exact_cap": "1/288",
+  "exact_original_replay": true,
+  "general_circular_gap_bitset_controls": 205320,
+  "original_members": 4,
+  "primary": "1d9eace11f9e9aa2adeb1343d185f54d36674f8154961da48a78c9c2a23ac556",
+  "scope": "optimal fixed interval lengths/full high lifts/strong gate; phase Borel, no regularity or global",
+  "slice_regime_controls": [
+    299,
+    299,
+    99,
+    99,
+    399
+  ]
+}

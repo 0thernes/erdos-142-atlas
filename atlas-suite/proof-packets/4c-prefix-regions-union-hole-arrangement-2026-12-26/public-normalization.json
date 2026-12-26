@@ -1,0 +1,50 @@
+{
+  "reviewed_packet_manifest_sha256": "9b9a744e56b33d056b08b32d319a04b1c08408325310a348653809ec5a6bb4be",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "second-region/paper.tex",
+      "reviewed_packet_sha256": "1ea85f97d554590a53d3562aa458e8c0b65c0ec27dd150b70ec70976e9e9fee7",
+      "public_sha256": "488f44a608fc6676367aaf571dbe6612748b01481d3f9147376bb0f78d036d82",
+      "scope": "Four mandatory reviewed R2 parallelogram/region editorial phrase substitutions only, archived source preserved; reviewed correction 63379961b5d5e9e7614f5d0a520a6f0611dd06ddc6e3f8bf1be6911e0aed210b"
+    },
+    {
+      "file": "second-region/README.md",
+      "reviewed_packet_sha256": "bafe93059ba97e4024950dbe1e09753026e0ebd805b38be90dd959d02447b0f4",
+      "public_sha256": "1de3eb69c19adb8ee51f8781cf67863e9e5baa43d6fe8827811707677c212f11",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "second-region-review/README.md",
+      "reviewed_packet_sha256": "b90743fcc923b37b684287714691fde01983c3e67bcd873d71ff0f60e67cde81",
+      "public_sha256": "0c599bb7c3f6bd7720a4733814ec3d27fddf581c95586bb5f66b0cf35a803284",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "union-hole/README.md",
+      "reviewed_packet_sha256": "cce8ca5117a4a0b6dbd7a12c3db05976624cae6d6e5f6a932c9092fe0ef313c6",
+      "public_sha256": "9bfb5e25cb264e41a8044ebbc5739d88d006a846128e016782ed9d620ca109b9",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "union-hole-review/README.md",
+      "reviewed_packet_sha256": "8f1f88008becd4643f23dba487028490fa19b4cb23959f37ed7335270f6c1893",
+      "public_sha256": "667aadfad8c39c942525a5f569f99e8bf33cf8ca7b66031e3978b96ee3422115",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "verify.py",
+      "reviewed_packet_sha256": "0ace6ccc572098cfba7eba8d8885474c0e666e5f16756009fa51479125030c66",
+      "public_sha256": "b464fec37db15a836980c5fd37905f30efeb355c1d5bc56bbf20b40d451f6175",
+      "scope": "Outer atlas SHA256SUMS excluded from inner payload enumeration; all inner payload members still checked and outer manifest independently checked by index."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "c25046e20dbbf8d632e63c87d84ef75f7caeee5a7c578aa1d09834cdf1c47cf2",
+      "public_sha256": "bd7cc11fe87adcbe47a610583ce32ef71d9d7c48765c9c8757a88979e1b073fb",
+      "scope": "Rebind normalized public digest only; original source digest unchanged."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

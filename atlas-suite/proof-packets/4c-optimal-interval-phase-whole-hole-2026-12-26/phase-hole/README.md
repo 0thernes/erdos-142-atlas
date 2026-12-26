@@ -1,0 +1,2 @@
+# Optimal interval phase entire initial hole
+Exact upper bound 1/288 for any Borel-dependent low/high interval phases with the specified optimal lengths, full high preimages, and strong negative root gate (including repeated endpoints). Original affine shear attains. This does not bound noninterval fibers, partial sheets, changed length profiles or general 4c. Exact finite overlap controls; independent mathematical review archived in companion directory.

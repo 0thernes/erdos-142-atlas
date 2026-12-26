@@ -1,0 +1,63 @@
+{
+  "independent-review": {
+    "archived_source_packet": "Dot-C07-OptimalPhaseEntireInitialHole-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "7628c6a5749e256308744c5eb26be893aa15f8043c5bc9c90596def90c6ad661",
+        "source_file": "README.md",
+        "source_sha256": "0fae866390aa5dc55735785e36fab5a22908e2129bbfbc3ca8189e7678e3742d"
+      },
+      "result.json": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "b7c6c8e32e2e54a6c7a66810644b8e7fa31bc1f6e8d87f30932c885a094ec773",
+        "source_file": "result.json",
+        "source_sha256": "b7c6c8e32e2e54a6c7a66810644b8e7fa31bc1f6e8d87f30932c885a094ec773"
+      }
+    },
+    "source_manifest_sha256": "64be09060720038e1f6e3fb3ce43f2b8de15d568e0720393fe2064a2f1e0f4c1",
+    "verified_original_members": 3
+  },
+  "phase-hole": {
+    "archived_source_packet": "Dot-C07-OptimalPhaseEntireInitialHole-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Review status updated; no theorem change",
+        "public_sha256": "7d373b0d273de9d986e1e142bc443480acb69360a45cd7319c1c5b53e454998e",
+        "source_file": "README.md",
+        "source_sha256": "64ba947cfc254a325b89889f7906b1e9b660440db31c01707f8dd386bda86bbf"
+      },
+      "paper.tex": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "dcc093de15fa29e171274068f29938e8a768d4a9d8f4e82239c5cc056c46fdd5",
+        "source_file": "paper.tex",
+        "source_sha256": "dcc093de15fa29e171274068f29938e8a768d4a9d8f4e82239c5cc056c46fdd5"
+      },
+      "result.json": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "436d0f9da783fe2832637cac0fedf27ef3843047b90b28bca72f4a152953f61b",
+        "source_file": "result.json",
+        "source_sha256": "ed615fdeda0f7efa2f2d2ceac733033892484bd41e029e9a1a64fb5535b95c06"
+      },
+      "verify.py": {
+        "change": "Portable exact controls; archived immutable predecessor fingerprints replace local filesystem reads",
+        "public_sha256": "8b9d6777991c98321fc8273e642ca9e8a48f66baa85b62f7c9470bb8bfb21ad1",
+        "source_file": "verify.py",
+        "source_sha256": "504b74a9d082dbfabacc1ea92535178c0b26120db17af2ce7a37fb798db1392f"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality",
+    "source_manifest_sha256": "1d9eace11f9e9aa2adeb1343d185f54d36674f8154961da48a78c9c2a23ac556",
+    "verified_original_members": 4,
+    "verified_predecessors": {
+      "Dot-C07-FixedOperatorWholeHoleCeiling-2026-12-26": {
+        "manifest_sha256": "5b290f717a77a53e769ed0f879ff414a4bbdd8982d40e1e934759941fb074985",
+        "members": 7
+      },
+      "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": {
+        "manifest_sha256": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+        "members": 7
+      }
+    }
+  }
+}

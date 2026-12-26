@@ -1,0 +1,10 @@
+{
+  "members": 4,
+  "original_exact_replay": true,
+  "primary": "f9756a176189183c052868a16865c0e132dea83dc823c80b42741ddee1fb6813",
+  "rational_box_equidistribution_controls": 1050,
+  "safe_mask_cases": 107811,
+  "safe_prefix_capacity": "4/5",
+  "scope": "phase exclusion common phase test only; fixed masks and Haar joint maps, actual geometry escapes",
+  "weighted_affine_repeated_endpoint_masks": 331776
+}

@@ -1,0 +1,219 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\title{A larger recursive prefix hole preserved under the repair union}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A third explicit prefix region allows mixed base and
+added endpoint categories, but every feasible pair
+still has the same accumulated high count. The
+recursive sumset hole remains valid for these mixed
+suffix pairs because its reflection repair preserves
+a stronger invariant: the entire union of the base
+block and the repair has self-sumset disjoint from
+the same hole. This increases the certified prefix-hole
+area to $13/1152$ and enlarges further nested volumes.
+Even full retention of these identified holes cannot
+beat the existing four-row construction within this
+same base recursion.
+\end{abstract}
+
+\section{A third compatible-count region}
+Use exactly the prior downward repair prefix
+geometry. Base prefix $P$ has volume $c=7/24$,
+first shift zero, second shift $1/4$, and the
+second transformed intervals
+$(1/2,1/2+f(u))$ and $(1/2,1/2+g(v))$ for relative
+first low and high representatives, respectively.
+The added high-root prefix uses the second
+transformed interval $(1/4,1/2)$, hence total high
+count one.
+ 
+The earlier two disjoint regions
+\[
+\begin{split}
+ R_1&=\{5/12<x<1/2,\quad 3/4<z<1/3+x\},\\
+ R_2&=\{11/24<x<1/2,\quad 1/3+x<z<5/12+x\}
+\end{split}
+\]
+force both endpoint prefixes to be base of total
+high count one. Each has area $1/288$.
+Consider
+\[
+ R_3=\{11/24<x<1/2,\quad 5/12+x<z<1\}.
+\]
+\begin{theorem}
+Every physical two-prefix pair summing into
+$R_3$ modulo one has total accumulated high count
+one at both endpoints, even if one belongs to the
+added category.
+\end{theorem}
+\begin{proof}
+For $x\in(1/4,1/2)$ the first root pair cannot be
+mixed low-high. If low-low, both are base and the
+raw second sum is between one and two, at most
+$1+1/3+x$ as in the preceding proofs. This cannot
+yield $z>5/12+x$ modulo one.
+ 
+So the first roots are high-high with relative
+values $v+w=x$ and $v,w>x-1/4>5/24$.
+For either base endpoint $g(v)<1/4$ or $g(w)<1/4$,
+ensuring its second label is low. The added
+endpoints by definition also have second label
+low. Thus in all cases each total high count
+is one. (Two added endpoints cannot actually
+reach this $z$-range because their physical
+second sum is in $(0,1/4)\cup(1/2,3/4)$ modulo one.)
+\end{proof}
+ 
+Area of $R_3$ is
+$\int_{11/24}^{1/2}(7/12-x)\,dx=5/1152$.
+Put $R=R_1\cup R_2\cup R_3$, a disjoint union
+up to null boundaries, of total area
+\[
+ q=13/1152.
+\]
+This theorem identifies a sufficient region;
+we do not assert all compatible-count regions
+are exactly those three.
+
+\section{Stronger union-hole invariant}
+Let $Y_1$ be the previously constructed translated
+sheared optimal block, and $H_1$ its actual
+physical sumset hole of area $h=1/288$.
+Let $s_n$ denote the vector all of whose $2n$
+coordinates equal $1/2$ in the torus.
+The initial repair $C_1=s_1-H_1$ satisfies
+$C_1\subset Y_1$ as established in the strong-gate
+addendum. Hence
+\[
+ \bigl((Y_1\cup C_1)+(Y_1\cup C_1)\bigr)
+ \cap H_1=\varnothing.
+\tag{1}
+\]
+Suppose this union invariant holds for $Y_n,C_n$.
+Form $Y_{n+1}$ by the same downward operator,
+attaching $Y_n$ above the base prefix and $C_n$
+above the added high-low prefix, after the
+appropriate accumulated map.
+We claim that
+\[
+ H_{n+1}=R\times(-2)^{-1}H_n
+\tag{2}
+\]
+is a hole for its self-sumset.
+Indeed, for any pair with physical first-two
+sum in $R$, both accumulated suffix counts
+are one, regardless of their categories.
+The common map $T$ then sends their physical
+suffix points into $Y_n\cup C_n$.
+If their physical suffix sum belonged to
+$(-2)^{-1}H_n$, its transformed sum would
+belong to $H_n$ because $T(a)+T(b)\equiv-2(a+b)$
+coordinatewise, contradicting (1).
+
+Choose $C_{n+1}$ inside the reflection
+$s_{n+1}-H_{n+1}$ by the all-low half-arc lifts
+of the preceding construction. The first
+reflected prefix pair $(u,w)$ now lies in
+\[
+ 0<u<1/12,\qquad 1/2<w<3/4
+\tag{3}
+\]
+for all three regions. This follows from
+$(u,w)=(1/2-x,3/2-z)$ for $(x,z)\in R$.
+All such first two representatives are low
+under the fixed shifts zero and $1/4$.
+
+\begin{theorem}
+For every $n$, the recursion preserves the actual
+physical union invariant
+\[
+ \bigl((Y_n\cup C_n)+(Y_n\cup C_n)\bigr)
+ \cap H_n=\varnothing .
+\tag{4}
+\]
+\end{theorem}
+\begin{proof}
+The base case and $Y_{n+1}+Y_{n+1}$ exclusion
+were shown above.
+For $C_{n+1}+C_{n+1}$, the first coordinate
+sum is in $(0,1/6)$ by (3), disjoint from
+the first-prefix range of $R$.
+ 
+For $C_{n+1}+Y_{n+1}$, suppose its first sum
+lies in the first-coordinate range of $R$.
+The first coordinate of the $C_{n+1}$ point
+is $u\in(0,1/12)$ and that of the $Y_{n+1}$ point
+is in $(0,3/4)$. Their actual sum does not wrap.
+Since the target $x\in(5/12,1/2)$, the
+$Y_{n+1}$ first coordinate $x-u$ is strictly
+between $1/3$ and $1/2$, in its low root.
+Its second physical value is then a base
+representative in $(1/2,1)$, because the added
+category is exclusively high-root.
+The $C_{n+1}$ second coordinate in (3) is in
+$(1/2,3/4)$. Their actual second sum lies in
+$(1,7/4)$, and its torus representative is
+therefore less than $3/4$. But every point
+in $R$ has second representative greater
+than $3/4$. This contradiction excludes the
+mixed sum without assumptions on subsequent
+coordinates. Together the three possibilities
+prove (4).
+\end{proof}
+
+\section{Admissible repairs, recurrence, limitations}
+The reflected coordinates (3) are the first low-low
+pair of $C_n$ for $n\ge2$. All later coordinate
+pairs use the same all-low half-arc inverse
+selections as the previous addendum, retaining
+a fraction $1/4$ per pair outside finite null
+seams. These repairs are strongly safe, with
+\[
+ |H_n|=h q^{n-1},\qquad
+ |C_n|=h(q/4)^{n-1}.
+\]
+Furthermore $C_n+C_n+Y_n$ cannot contain the
+target $s_n$ for $n\ge2$: two first coordinates
+in (3) sum to a value $<1/6$, so a third at
+target $1/2$ would be low-root between $1/3$
+and $1/2$. The two second coordinates sum in
+$(1,3/2)$, requiring that low-root third
+coordinate in $(0,1/2)$ modulo one, which is
+not in its base interval above $1/2$.
+For $n=1$, the original repair relation applies.
+Thus the downward repair exclusions remain
+valid and the same actual volume formula
+\[
+ V_1=c,\qquad V_{n+1}=cV_n+|C_n|/16
+\]
+and compact score induction apply.
+The separate fixed-dimensional lattice transfer
+is not reproved; no assertion of strong safety
+for mixed later categories is added here.
+
+The relative increments now decay with ratio
+$q/(4c)=13/1344$. Even retaining all the identified
+reflected hole mass instead of all-low selections
+would give upper relative ratio $q/c=13/336$,
+and relative total factor at most
+$1+(336/323)a_1$, where $a_1=1/392$.
+The strict rational comparison
+\[
+ (1+(336/323)a_1)^2 < (1+a_1)^3
+\]
+still shows that every $n\ge3$ nested root is
+less than the attained $n=2$ four-row root,
+if using this same fixed base operator and
+these identified holes, regardless of repair
+sheet losses. The asymptotic root of the
+nested family retaining the base remains $\sqrt c$.
+This is not a claim of exhaustive hole
+classification, nor a ceiling for different
+prefix operators or arbitrary 4c constructions.
+\end{document}

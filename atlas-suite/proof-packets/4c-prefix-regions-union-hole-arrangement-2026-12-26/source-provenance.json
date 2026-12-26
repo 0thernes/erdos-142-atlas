@@ -1,0 +1,193 @@
+{
+  "prefix-arrangement": {
+    "archived_source_packet": "Dot-C07-PrefixPairArrangement-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Own proof/replay prose, normalized; no mathematical change",
+        "public_sha256": "171dc3fefa332dbe57844ae6d977580bc4c6b91ea78978f14d650362c9f5501d",
+        "source_file": "README.md",
+        "source_sha256": "c273f7c0a9921f31e4c8c12918b6ca6f4014e019c8760857a75cf5ebb7f5669d"
+      },
+      "paper.tex": {
+        "change": "Own proof/replay prose, normalized; no mathematical change",
+        "public_sha256": "dc59b863067ac7b8c0548fb1c8cf98d166e5e1aea602138a5aa42010383806a9",
+        "source_file": "paper.tex",
+        "source_sha256": "a526a3314b9e550afa2a34a01d64ea32767452583dcc6ef653a54239bdef1796"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized original exact result",
+        "public_sha256": "5f008604885567df7c54ce6ff55022a2cef02f7ca1c6791989fa7bae9c8b3d41",
+        "source_file": "result.json",
+        "source_sha256": "3b55bca3f0f53c4f944d72516b4b94f7636becb51127dece3b09c70cb2cc75f7"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "393057a042e5f284ec8191cee9cd3a99565bd4b3813a6a637e341dfa31e63a5a",
+        "source_file": "verify.py",
+        "source_sha256": "8fecfa6c063e0ea18e118923e7d7d41eaabc26d61c787c54202e18d7d29cfe19"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality",
+    "source_manifest_sha256": "605ecd0af79a569ff159cacb191cc871206d66b2bc90346ad82b4889ab1fd2aa",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-PhaseShear-DownwardRepair4-2026-12-26": {
+        "manifest_sha256": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+        "members": 7
+      },
+      "Dot-C07-WholeHoleSecondTriangle-2026-12-26": {
+        "manifest_sha256": "5e89c49c2ee5823c8172087f2366200d4e6c61fc2f4804b756667a349890363d",
+        "members": 7
+      },
+      "Dot-C07-WholeHoleUnionInvariant-2026-12-26": {
+        "manifest_sha256": "3d725a6a262e89e8cb3665fa1c5d5291ab825e77eb54039e06c98e30b97ee4e9",
+        "members": 7
+      }
+    }
+  },
+  "prefix-arrangement-review": {
+    "archived_source_packet": "Dot-C07-PrefixPairArrangement-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "f550d90dba5e22b273d7415735446f8d9d97720ae6ae913b70a98920cb639d8f",
+        "source_file": "README.md",
+        "source_sha256": "f550d90dba5e22b273d7415735446f8d9d97720ae6ae913b70a98920cb639d8f"
+      },
+      "result.json": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "e08a6a0a16081baa832d0ea5ef85662067174edb24e75b6286dd9d60e87a3509",
+        "source_file": "result.json",
+        "source_sha256": "e08a6a0a16081baa832d0ea5ef85662067174edb24e75b6286dd9d60e87a3509"
+      }
+    },
+    "source_manifest_sha256": "1d997aa25e2b24f0a26d3da3c3522ed46ea2953c2663a0813eb114447bba33ac",
+    "verified_original_members": 3
+  },
+  "second-region": {
+    "archived_source_packet": "Dot-C07-WholeHoleSecondTriangle-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Own proof/replay prose, normalized; no mathematical change; editorial R2 parallelogram/region (not triangle), review correction only",
+        "public_sha256": "1de3eb69c19adb8ee51f8781cf67863e9e5baa43d6fe8827811707677c212f11",
+        "source_file": "README.md",
+        "source_sha256": "9ac427904685f3285516d8f0587741659375705ab1f48d8954c057560f6d387a"
+      },
+      "paper.tex": {
+        "change": "Own proof/replay prose, normalized; no mathematical change; editorial R2 parallelogram/region (not triangle), review correction only",
+        "public_sha256": "488f44a608fc6676367aaf571dbe6612748b01481d3f9147376bb0f78d036d82",
+        "source_file": "paper.tex",
+        "source_sha256": "b910da4407a806218a1f362a6a16681bbd54e2b53efddbcc9335ce858f370f93"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized original exact result",
+        "public_sha256": "a9425d436a780b2b90a2b00ef2d18aaccd657cf1773a1be541d7477b97ca9b1a",
+        "source_file": "result.json",
+        "source_sha256": "396e4bd3a9b8aefa575711d6037bd1b603ba4c954c473541fcac8dbd11cb72fc"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "427010b25c64842782140e52a1f66a0286178200d9aa7d0cca5102adf49ddc62",
+        "source_file": "verify.py",
+        "source_sha256": "dd3b3c7aebf91ec3b8ad8e104d96a6f8736ad703faf01160446c5e0abd2b3258"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality",
+    "source_manifest_sha256": "5e89c49c2ee5823c8172087f2366200d4e6c61fc2f4804b756667a349890363d",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-WholeHoleAllLow-2026-12-26": {
+        "manifest_sha256": "e2e6a7aaadb8461cafa1d01ff4d3abd4aa04d959b9d001805227d4d71b6663c2",
+        "members": 3
+      },
+      "Dot-C07-WholeHoleRecursiveRepair-2026-12-26": {
+        "manifest_sha256": "855e03bf8ca24d95040a5699e3884cb01ae55ef0fc21260806409af21336a368",
+        "members": 7
+      }
+    }
+  },
+  "second-region-review": {
+    "archived_source_packet": "Dot-C07-WholeHoleSecondTriangle-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "0c599bb7c3f6bd7720a4733814ec3d27fddf581c95586bb5f66b0cf35a803284",
+        "source_file": "README.md",
+        "source_sha256": "b90743fcc923b37b684287714691fde01983c3e67bcd873d71ff0f60e67cde81"
+      },
+      "result.json": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "d13189f051609dae0808c97f93ea748f87e402188d1154b47a53e5ec0621ccef",
+        "source_file": "result.json",
+        "source_sha256": "d13189f051609dae0808c97f93ea748f87e402188d1154b47a53e5ec0621ccef"
+      }
+    },
+    "source_manifest_sha256": "167b014f6280fcc39c3c01bb4323d0b549bd781505c569fc8aed8863aef4c8a3",
+    "verified_original_members": 3
+  },
+  "union-hole": {
+    "archived_source_packet": "Dot-C07-WholeHoleUnionInvariant-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Own proof/replay prose, normalized; no mathematical change",
+        "public_sha256": "9bfb5e25cb264e41a8044ebbc5739d88d006a846128e016782ed9d620ca109b9",
+        "source_file": "README.md",
+        "source_sha256": "f2553b2395df05acaeb2ae444bafce9b70f70aeb0b99fc456a5e7ee548b80275"
+      },
+      "paper.tex": {
+        "change": "Own proof/replay prose, normalized; no mathematical change",
+        "public_sha256": "e61d0ac042909029dfe0b5d1430c07e7b1ae99bd90972b70ca7aca828ed451b0",
+        "source_file": "paper.tex",
+        "source_sha256": "d6a34e011995210b97dab3be4b81d15d286f7fca9cd899c0eb94804247e670e6"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized original exact result",
+        "public_sha256": "77919f777c11880f5ea194ed8a86d3f3c9acf3b63a59af4e12caa695f86ad27d",
+        "source_file": "result.json",
+        "source_sha256": "8f5953a1cf628975e6ef43c89b97aa4eece4ca7d6f0e5688defa5ee01e75f8bb"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "1282496423aa9cd11caf63904c21762b46f4bf4ce2cd146da22b91247475bcc6",
+        "source_file": "verify.py",
+        "source_sha256": "e53344790821cb8801c9bc0745d0f0510cd89c5fecdb20b81a4249ef00ddb986"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality",
+    "source_manifest_sha256": "3d725a6a262e89e8cb3665fa1c5d5291ab825e77eb54039e06c98e30b97ee4e9",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-DownwardRepair-StrongGate-2026-12-26": {
+        "manifest_sha256": "b33659095e14c0164f72dbe02aa663502cb0651689518f66e03f41b022bcd2d3",
+        "members": 3
+      },
+      "Dot-C07-WholeHoleAllLow-2026-12-26": {
+        "manifest_sha256": "e2e6a7aaadb8461cafa1d01ff4d3abd4aa04d959b9d001805227d4d71b6663c2",
+        "members": 3
+      },
+      "Dot-C07-WholeHoleSecondTriangle-2026-12-26": {
+        "manifest_sha256": "5e89c49c2ee5823c8172087f2366200d4e6c61fc2f4804b756667a349890363d",
+        "members": 7
+      }
+    }
+  },
+  "union-hole-review": {
+    "archived_source_packet": "Dot-C07-WholeHoleUnionInvariant-SecondReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "667aadfad8c39c942525a5f569f99e8bf33cf8ca7b66031e3978b96ee3422115",
+        "source_file": "README.md",
+        "source_sha256": "7d60e06e290556c726e88005721eb29bad00010f0a3a45f3f53bac434ed4d452"
+      },
+      "result.json": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "0371752277a1218595667ed5b831e345964c49f273d2ece1955801bd71194ae4",
+        "source_file": "result.json",
+        "source_sha256": "f4014a7249171f613ec7b67dbfdad685e9b9967063d955c49cab809a21baa7af"
+      }
+    },
+    "source_manifest_sha256": "ae75ad43cbb849ad18627c2c821e3685c2bc39b34e7a65bf2b9f6cb87d48c510",
+    "verified_original_members": 3
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "ceiling": {
+    "archived_source_packet": "Dot-C07-FixedOperatorWholeHoleCeiling-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Own mathematical source and public-safe replay scope; review status updated in README, no theorem change",
+        "public_sha256": "13d4009d5c5ceb9627a8d63cbe0e9a4f24a6516e3a7ec1c9a9cc87cae61110b9",
+        "source_file": "README.md",
+        "source_sha256": "3e6c62d4204ce7767f6b147f6bb26b6529a696ab7c8867c7f08ab9b47816d7d8"
+      },
+      "paper.tex": {
+        "change": "Own mathematical source and public-safe replay scope; review status updated in README, no theorem change",
+        "public_sha256": "86bdb11d3f794ea7998f5c70f9c6ed5f6d781b75134f558580ba086339244c49",
+        "source_file": "paper.tex",
+        "source_sha256": "e91dffc8332b072c127066041c701f01e26fdf1150a28e0df9580100ca71f7a7"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized original exact result",
+        "public_sha256": "525cf76b64e2f272460b7c5981c7e801c2a2a4f2f34a535a2b15a42f64e96225",
+        "source_file": "result.json",
+        "source_sha256": "616c18a2c47daa6af25b01acc58cffc26f35181c904372df4b2bd93437bbb5cb"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "f25e28941856e7181e7a6231fd0655513d8559c5c2ae7c5aeab2d1751ab3b01d",
+        "source_file": "verify.py",
+        "source_sha256": "b5b4f8ca6100ef5c69a1245857ad8814c968087e86c6fb45c3b17f4420a59550"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality",
+    "source_manifest_sha256": "5b290f717a77a53e769ed0f879ff414a4bbdd8982d40e1e934759941fb074985",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-DownwardRepair-StrongGate-2026-12-26": {
+        "manifest_sha256": "b33659095e14c0164f72dbe02aa663502cb0651689518f66e03f41b022bcd2d3",
+        "members": 3
+      },
+      "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": {
+        "manifest_sha256": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+        "members": 7
+      },
+      "Dot-C07-PhaseShear-DownwardRepair4-2026-12-26": {
+        "manifest_sha256": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+        "members": 7
+      },
+      "Dot-C07-PrefixPairArrangement-2026-12-26": {
+        "manifest_sha256": "605ecd0af79a569ff159cacb191cc871206d66b2bc90346ad82b4889ab1fd2aa",
+        "members": 7
+      }
+    }
+  },
+  "independent-review": {
+    "archived_source_packet": "Dot-C07-FixedOperatorWholeHoleCeiling-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "c1013f0826171478fc63df238c19a1bdd80acf1632d8fa2f6f41d1c41c905262",
+        "source_file": "README.md",
+        "source_sha256": "8190cfa01294cc73c6cc59fd44af4c8189059ad37fa2ceccddb57208083a8db1"
+      },
+      "result.json": {
+        "change": "Archived independent review own prose/result metadata; normalized",
+        "public_sha256": "7adb59c57bbc6c9b6c839257d07369190e26cc5e6bb158f95c7b88ac07cc36ac",
+        "source_file": "result.json",
+        "source_sha256": "7adb59c57bbc6c9b6c839257d07369190e26cc5e6bb158f95c7b88ac07cc36ac"
+      }
+    },
+    "source_manifest_sha256": "9cec4fab949583caaba43ec1e76e9c916c38faf2870ffb045838db99b1cc1b77",
+    "verified_original_members": 3
+  }
+}

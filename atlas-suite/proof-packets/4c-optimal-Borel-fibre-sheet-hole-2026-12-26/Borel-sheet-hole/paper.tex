@@ -1,0 +1,217 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Optimal Borel fibre whole-hole bounds with full or partial high sheets}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Physical hypotheses and sumset facts}
+Use normalized Haar measure on $\mathbb T$ and the two-row
+binary low/high geometry. First low roots $u\in(0,1/2)$ have
+arbitrary Borel physical second-coordinate fibres $L_u$;
+first high roots $1/2+v$, $v\in(0,1/4)$ have arbitrary Borel
+physical second-coordinate fibres $H_v$. Assume the entire
+selection $Y\subset\mathbb T^2$ is Borel and satisfies the
+strong negative first-history gate including repeated endpoints.
+At a fixed first low root the second row is contained
+in the stipulated allowed arc of length $3/4$, partitioned
+into a low interval of length $1/2$ and a high interval
+of length $1/4$. Shifts may vary measurably with the actual
+root. Assume the actual physical fibre measures have the
+optimal profiles almost everywhere:
+\[
+ |L_u|=f(u)=\min(1/2,1/6+u),\qquad
+ |H_v|=g(v)=\min(1/2,2/3-2v).
+\]
+This is a conditional statement on the exact profiles, not a
+claim about all near-optimal selections.
+
+Notation $2\cdot A=\{2a:a\in A\}$ denotes dilation on the
+circle, distinct from the Minkowski sum $A+A$.
+Write $A\mathbin{+_e}B=\{s:(1_A*1_B)(s)>0\}$
+for the essential sumset. It is contained in the actual
+sumset and Borel (convolution is continuous for these bounded
+$L^2$ functions). We use
+\[
+ |A+_e B|\ge\min(1,|A|+|B|)\tag{1}
+\]
+for positive-measure sets. Here is a direct reduction to
+Cauchy--Davenport, the classical prime cyclic group sumset
+inequality. The sum of any density points of $A,B$ lies in
+$A+_e B$: the two translated small intervals around the
+density points have relative density tending to one and
+hence positive overlap. Take compact subsets $K,L$ of these
+density-point sets approximating the two measures from below.
+Then $K+L$ is compact inside the open essential sumset.
+Sufficiently small open neighborhoods $K_\epsilon,L_\epsilon$
+have their sums inside that open set with a positive distance
+from its complement (if the open set is already the full
+circle there is nothing to prove).
+For large primes $p$, their $p$-grid subsets have normalized
+cardinalities with lower limits at least their open Haar
+measures, by finite interval approximation from within.
+Cauchy--Davenport on this grid bounds the normalized cardinality
+of their sum from below by the smaller of one and their summed
+normalized sizes minus $1/p$. Disjoint grid cells of length
+$1/p$ centered at these sum points are inside the essential
+sumset for large $p$, using the positive distance. Let
+$p\to\infty$ and then the compact approximation errors vanish.
+This proves (1). In addition, if $|A|+|B|>1$ the essential
+sumset is the whole circle pointwise, since every translate
+intersection has positive measure.
+
+\begin{lemma}[Antipodal and full-sheet identities]
+Each low-root fibre $L=L_u$ is antipodal-free up to null seams:
+$L\cap(L+1/2)=\varnothing$ apart from boundary choices.
+Thus $|2\cdot L|=2|L|$. If $|L|>1/4$, the complement
+$C=\mathbb T\setminus(L+_eL)$ is antipodal-free up to null
+sets. For $H$ invariant under translation by $1/2$ almost
+everywhere, the complement $D=\mathbb T\setminus(L+_eH)$
+is half-invariant, and
+\[
+ |D|\le \max(0,1-|2\cdot L|-|2\cdot H|).
+ \tag{2}
+\]
+Consequently $|C\cap D|\le|D|/2$ whenever the preceding
+hypotheses on $C,D$ hold.
+\end{lemma}
+\begin{proof}
+An antipodal pair inside the allowed $3/4$-arc must consist
+of a low point and its high antipodal counterpart in relative
+representatives (ignoring finitely many seams).
+The repeated low point as both endpoints and the high point
+as midpoint form a negative physical AP with identical earlier
+head. This is forbidden by the strong gate. The dilation
+identity follows from the two-to-one covering.
+
+The pushforward under dilation of the measure of density
+$1_L$ has density
+$\tfrac12(1_L(s/2)+1_L((s+1)/2))
+=\tfrac12 1_{2\cdot L}(s)$ almost everywhere by antipodal
+freeness. Dilation is a group homomorphism, so it pushes a
+convolution to the convolution of the pushforward densities.
+When $|L|>1/4$, the convolution of the latter density with
+itself is positive everywhere because $|2\cdot L|>1/2$.
+Thus at almost every $s$, at least one of $s/2,(s+1)/2$
+lies in $L+_eL$; this is the asserted antipodal property of $C$.
+
+If $H$ is half-invariant a.e., its pushforward density is
+$1_{2\cdot H}$ a.e., and $1_L*1_H$ is half-invariant
+(by translating $H$ inside the integral).
+Its pushforward is therefore positive exactly on the doubled
+image of the essential mixed sumset, up to null sets.
+Haar preservation, (1), and the positive constant factors in
+the pushforward densities give (2).
+Finally translation by $1/2$ preserves $D$, while
+$(C\cap D)$ and its half translate are disjoint a.e.;
+their masses sum to at most $|D|$.
+\end{proof}
+
+\section{Exact full-sheet ceiling}
+\begin{theorem}
+If additionally $H_v$ is half-invariant a.e. for almost every $v$
+(for example a full physical $T$ preimage of an arbitrary
+Borel transformed fibre), then
+$|\mathbb T^2\setminus(Y+Y)|\le1/288$.
+The known affine interval example shows sharpness within
+this larger Borel full-sheet class.
+\end{theorem}
+\begin{proof}
+We estimate each first-sum slice at $x\pmod1$.
+All selected fibre indices below may be restricted to their
+full-measure good sets; a nonempty open interval of choices
+remains available after deleting a null set and its translates.
+Equal-root choices at $x/2$ need only work for almost every $x$.
+
+For $0<x<1/4$, choose mixed roots $u+v=1/2+x$ with
+$u\in(1/3,1/2)$ and $v\in(0,1/4)$.
+Then $|2\cdot L_u|=1$, and $|2\cdot H_v|=g(v)>0$,
+so the mixed essential sum fills the circle by (2).
+
+For $1/4<x<1/2$, use the repeated root $v=x/2$.
+A negative-root AP would occur if
+$(L_v+L_v)\cap(2\cdot H_v)$ were nonempty.
+These sets must be disjoint by the actual physical gate.
+Their essential low sum and doubled high image have
+combined measure at least $2f(v)+g(v)=1$.
+They both occur in the $Y+Y$ slice at $x$ (the latter via
+repeated high endpoints), hence fill up to null sets.
+
+For $x=1/2+r$, $0<r<1/12$, take $u=w=x/2$.
+Its low fibre has measure $f(u)>1/4$, so the complement of
+its essential selfsum is antipodal-free by the lemma.
+Choose mixed roots $u'=r-v$, $0<v<r$, with good indices.
+Their mixed essential sum complement is half-invariant and
+has measure at most
+\[
+ 1-2f(r-v)-g(v)=1/6-2r+2v.
+\]
+The missing slice, lying in both complements, has measure
+at most half this amount. Let $v\downarrow0$ through good
+indices; no limit of any shapes is needed.
+Thus its measure is at most $1/12-r$.
+
+For $1/12<r<1/6$, choose small good $v>0$ with
+$r-v>1/12$ and $v<1/12$; then
+$2f(r-v)+g(v)>1$, and (2) covers the circle a.e.
+For $2/3<x<1$, repeated low roots $x/2$ have measure $1/2$,
+so their essential sum has measure one by (1).
+Consequently integration of the only possible positive
+hole-slice bound gives $\int_0^{1/12}(1/12-r)dr=1/288$.
+The Borel actual sumset is analytic and universally measurable,
+so completed Haar Fubini applies; the boundaries of the finitely
+many first-coordinate ranges are null.
+The previous independently verified affine example has exactly
+this hole measure, proving sharpness. No general claim is made
+about whole-hole contraction of subsequent operators from
+arbitrary new initial shapes.
+\end{proof}
+
+\section{Arbitrary partial high sheets}
+\begin{theorem}
+Without the full-sheet assumption, under the same exact optimal
+profiles and strong gate, the whole initial selfsum hole is
+at most $1/72$. Furthermore $H_v$ is necessarily half-invariant
+a.e. for almost every $v\in(1/12,1/4)$.
+\end{theorem}
+\begin{proof}
+The repeated-root negative AP test at $v$ implies
+$(L_v+L_v)\cap(2\cdot H_v)=\varnothing$; using (1),
+$|2\cdot H_v|\le 1-2f(v)$.
+Always $|2\cdot H_v|=|H_v\cup(H_v+1/2)|\ge|H_v|$.
+For $v>1/12$, the two bounds coincide at $g(v)$ and equality
+in the latter forces half-invariance up to null sets.
+For smaller $v$, the half-invariant symmetric core satisfies
+$|H_v\cap(H_v+1/2)|=2g(v)-|2\cdot H_v|\ge2f(v)$,
+since $g(v)=1/2$. This does not imply the entire fibre is
+half-invariant there.
+
+For $0<x<1/4$ the earlier mixed choice can be made with
+$1/12<v<1/4$: the intersection
+$(x,x+1/6)\cap(1/12,1/4)$ is nonempty.
+The high fibre is then half-invariant, and the low fibre
+has $f=1/2$, giving full coverage as before.
+The repeated-root coverage for $1/4<x<1/2$ already uses
+only the actual disjointness and lower bound $|2\cdot H_v|\ge g(v)$.
+For $x=1/2+r$, $0<r<1/6$, the equal low roots alone give
+essential selfsum measure at least $5/6+r$, hence missing
+measure at most $1/6-r$. For $x>2/3$ the equal low roots
+give measure one. Integration yields
+$\int_0^{1/6}(1/6-r)dr=1/72$.
+This is an upper bound, not an attained or sharp partial-sheet
+value. The full-sheet example provides a lower witness $1/288$;
+closing this factor-four gap remains open here.
+\end{proof}
+No result bounds all optimal length-profile changes, variable
+prefix operators, higher-dimensional initial geometries, or
+global Erd\H{o}s 142. The distinction between actual physical
+gate, equality of volume profiles, and full/partial sheets is
+essential.
+
+\section*{Provenance}
+Prior optimal-profile rigidity and two-row cap are pinned by
+\texttt{caf68e7aba6762615edc72a241533bfd55c8f0627e7880bbf973fb8f42f5669f}
+and \texttt{2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df}.
+Original entire-hole equality:
+\texttt{5b290f717a77a53e769ed0f879ff414a4bbdd8982d40e1e934759941fb074985}.
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "identified_prefix_area": "13/1152",
+  "physical_prefix_pairs": 170185,
+  "qualifying_R3_pairs": 0,
+  "recurrence_controls": 30,
+  "source_manifests": {
+    "Dot-C07-DownwardRepair-StrongGate-2026-12-26": "b33659095e14c0164f72dbe02aa663502cb0651689518f66e03f41b022bcd2d3",
+    "Dot-C07-WholeHoleAllLow-2026-12-26": "e2e6a7aaadb8461cafa1d01ff4d3abd4aa04d959b9d001805227d4d71b6663c2",
+    "Dot-C07-WholeHoleSecondTriangle-2026-12-26": "5e89c49c2ee5823c8172087f2366200d4e6c61fc2f4804b756667a349890363d"
+  },
+  "targeted_base_pairs": 119,
+  "targeted_mixed_pairs": 119,
+  "union_prefix_controls": 2737
+}

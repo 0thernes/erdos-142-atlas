@@ -1,0 +1,53 @@
+{
+  "included_public_copies": {
+    "INDEPENDENT-REVIEW.md": {
+      "public_sha256": "c49dd3bfe63601ba9bc76af5da7a9a93e34233d580776ae0d2ed99f3012387c8",
+      "scope": "Own independent review exposition; public scope sentence.",
+      "source_sha256": "6d93ef58dc8ffe440519437651457cd95b5249156eede6b4e9fec27554e6a7e6"
+    },
+    "PROOF.md": {
+      "public_sha256": "3ab3899d7c4186440fc522b0ea0a9d683c18514105c07fe027b5e301c384135a",
+      "scope": "Own prose; public wording and status clarity; one raw source W-cell value/argument removed. No mathematical change.",
+      "source_sha256": "20bd4148c79b05c31b65375ac34a5fda5e2bdf54de8faea0792f1f02db0d58aa"
+    },
+    "arithmetic-receipt.json": {
+      "public_sha256": "b319dc1acdcaea855d21a7edbbec3167d39c1e5314b489026edb30d05d9f61e1",
+      "scope": "Aggregate derived arithmetic receipt; exact seven seam fractions replaced with sign categories, no raw source.",
+      "source_sha256": "59ce365567ebf157f42fb5a451c2f887608bdd9f4ba2e4e24d75e3f9515db80e"
+    }
+  },
+  "scope": "Only own prose and aggregate receipts. Protected raw arrays, chart coefficients, source/event values, node table, Lean drafts, binaries, private paths and logs excluded. No source replay in portable checker.",
+  "source_binding": {
+    "chart_closure_manifest": "bb9d33bdc38bb96faa5953052210a268c949f7760c113ee0d60e228f5a424993",
+    "chart_data_sha256": "0f0e918fcb7fe70cfacf7149ba2dd1f9e7007790ae805391b3af2e19e30145c3",
+    "integer_semantic_binding_manifest": "084fdfef022317e8b06b9eea1aa0204d3837245835e1f6d59f5d3d3ffd696719",
+    "literal_data_sha256": "105f7ba312f722cbc4ffdbb366f5d7a170131c2c9d772a02a3d746b96ac6dca6",
+    "source_nodes_digest": "3751a19571893675ec04bf20ba3e627a27596084d57d3019c2e47d243d1485e0"
+  },
+  "sources": {
+    "Dot-C07-HBase-UniformGlobalChord-IndependentReview-2026-12-26": {
+      "archived_file_fingerprints": {
+        "README.md": "6d93ef58dc8ffe440519437651457cd95b5249156eede6b4e9fec27554e6a7e6",
+        "node-replay.log": "44b437ed52b4cc7d89cd2e9141e22888f4eb6f2e3c7e033197b46f559006cfdd",
+        "result.json": "59ce365567ebf157f42fb5a451c2f887608bdd9f4ba2e4e24d75e3f9515db80e"
+      },
+      "source_manifest_sha256": "76bd7178a520370017f1dc974d1b2e83c0c00e18e93490704a4ed8b581369ed2",
+      "verified_original_members": 3
+    },
+    "Dot-C07-HBase-UniformGlobalChord-MathematicalProof-2026-12-26": {
+      "archived_file_fingerprints": {
+        "PROOF.md": "20bd4148c79b05c31b65375ac34a5fda5e2bdf54de8faea0792f1f02db0d58aa",
+        "chart-seam-symbolic-jumps.json": "f2b78a9e0b78d38467d5c2e8ab736f621f1e8ce53cff265d8021c7d0251c2ca4",
+        "curvature-horner-enclosure.json": "89da25dbf5c4bd0b2b8fc111943c584f38840eb9f4a3c84187bfdb913346c2d5",
+        "curvature-outward-millionths.json": "cae33bd5deb83c126d0ac7b36a7a5e8e7a482653ed5503220b980d1a1aa68b94",
+        "global-hinge-budget.json": "14eb291fdb2fcc73817974a89cee071935584ddfefc730357f149e2f49e7e208",
+        "global-hinge-coarse-argument-budget.json": "e33a357446a10aff2b31ee184fec4de3dffe5a1ae4d01d6a79543177f258a8b9",
+        "global-hinge-integer-ceilings.json": "527b88f2553f2d4e6f258e9f28d5dbe801e83f5ef4effee3245a4b80dbf52531",
+        "positive-source-jump-sign-guards.json": "83e0dc985331c89b2119e4f4c29edb71bd8f020fa4841bfc3476e023d6cba7a2",
+        "source-jump-integers.json": "a4caf435e086a09fbb5d0742ca819217bcdde20b0cd9feca35a23719544ed2c5"
+      },
+      "source_manifest_sha256": "71be71fc6a6e7543423e3beec8df2a9b3e10a3d9166855d48c425e27e715a24e",
+      "verified_original_members": 9
+    }
+  }
+}

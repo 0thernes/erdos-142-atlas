@@ -1,0 +1,7 @@
+# Actual hBase uniform global chord: mathematical proof and aggregate receipt
+
+The literal ordinary zero-memory C07 chart derivative has uniform upper slope 3/4 between its finite source events. Exact one-sided derivative jumps are controlled by a nonnegative hinge budget of 4/10^7. Subtracting these corrections yields concavity, so each ordinary fine cell has one uniform chord loss. This loss lies below both official allowances and leaves a strictly positive scalar reserve, including zero-cut states. The independent mathematical review reconstructs all 42 affine term guards, all eight curvature caps, all 103 events (96 pulled plus seven seams), and exact source node arithmetic at all 89,617 nodes. The minimum floor surplus is 1430/U, with the source node digest retained.
+
+This is a mathematically proved hBase scalar interpolation step from pinned actual source chart and exact finite-node certificates; the local Lean sweep and new global-chord formalization carry separate dated statuses. No fresh complete kernel proof of the new step, integrated coefficient, hPlus/hMinus or high-gain closure is claimed here.
+
+Run `python -B verify.py`. The portable checker verifies this immutable public payload and aggregate arithmetic, including derived global budget, exact loss, allowances/reserve and negative controls. Source data, actual chart coefficients and node/event arrays are not redistributed; their prior verified source hashes and archived receipt fingerprints are retained. It is not a portable replay of those protected source arrays.

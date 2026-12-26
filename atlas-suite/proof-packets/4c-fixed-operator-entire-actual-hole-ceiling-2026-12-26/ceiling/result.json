@@ -1,0 +1,21 @@
+{
+  "extra_prefix_negative_controls": 12482,
+  "initial_exact_slice_partition": [
+    179,
+    179,
+    59,
+    59,
+    239
+  ],
+  "initial_hole": "1/288",
+  "mixed_lift_controls": 8214,
+  "prefix_rectangle_difference_controls": 14013,
+  "relative_upper": "3/805",
+  "sigma": "53/576",
+  "source_manifests": {
+    "Dot-C07-DownwardRepair-StrongGate-2026-12-26": "b33659095e14c0164f72dbe02aa663502cb0651689518f66e03f41b022bcd2d3",
+    "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+    "Dot-C07-PhaseShear-DownwardRepair4-2026-12-26": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+    "Dot-C07-PrefixPairArrangement-2026-12-26": "605ecd0af79a569ff159cacb191cc871206d66b2bc90346ad82b4889ab1fd2aa"
+  }
+}

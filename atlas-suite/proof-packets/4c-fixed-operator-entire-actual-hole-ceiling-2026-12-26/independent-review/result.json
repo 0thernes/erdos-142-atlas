@@ -1,0 +1,15 @@
+{
+  "actual_extra_prefix_checks": 216,
+  "covered_and_empty_cells": 449,
+  "discrete_lift_independent_checks": 25056,
+  "empty_cells": 1,
+  "exact_entire_initial_hole": "1/288",
+  "exact_original_replay": true,
+  "global_line_slabs": 20,
+  "independent_initial_source_polygons": 4,
+  "independent_initial_sum_polygons": 19,
+  "original_members": 7,
+  "primary": "5b290f717a77a53e769ed0f879ff414a4bbdd8982d40e1e934759941fb074985",
+  "recurrence_controls": 100,
+  "scope": "fixed base and initial block; arbitrary added sheets and correlations; no general 4c"
+}

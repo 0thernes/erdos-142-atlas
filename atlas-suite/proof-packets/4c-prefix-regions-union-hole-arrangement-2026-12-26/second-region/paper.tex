@@ -1,0 +1,199 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\title{A second actual prefix region in recursive hole repair}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify a second disjoint physical prefix-sum
+parallelogram in which every possible endpoint pair of
+the recursive downward-repair construction belongs to
+the base category with total high count one. Combining
+it with the earlier region doubles the certified
+prefix-hole area. The reflected all-low repairs remain
+admissible and improve the deeper recursive volumes,
+but even retaining these whole identified holes cannot
+improve the best four-row repeated rate of this same
+base operator. No exhaustive hole classification or
+global capacity bound is claimed.
+\end{abstract}
+
+\section{Second actual parallelogram}
+Use the previous recursive downward-repair operator:
+the two-row base prefix $P$ is the attained standard
+optimal block with first shift zero and second
+shift $1/4$, lengths
+$f(u)=\min(1/2,1/6+u)$ and
+$g(v)=\min(1/2,2/3-2v)$.
+The added high-root prefix has second transformed
+interval $(1/4,1/2)$, attached repair after one high.
+ 
+The preceding recursion proved that in the physical
+first-two-sum triangle
+\[
+ R_1=\{5/12<x<1/2,\quad 3/4<z<1/3+x\}
+\]
+every feasible pair belongs to base low-root/second-high
+prefixes, both with total high count one.
+Its area is $h=1/288$.
+ 
+\begin{theorem}
+In the second region
+\[
+ R_2=\{11/24<x<1/2,\quad
+                    1/3+x<z<5/12+x\}
+\tag{1}
+\]
+every feasible physical prefix pair belongs to base
+high-root/second-low prefixes, both with total high
+count one. This parallelogram also has area $h$.
+\end{theorem}
+\begin{proof}
+The first sum $x$ is in $(1/4,1/2)$, so mixed
+low/high first roots are impossible, as in the
+preceding prefix classification.
+ 
+For low-low roots $u+w=x$, both second physical
+representatives belong to their base intervals
+starting at $1/2$ with lengths $f(u),f(w)$.
+Their raw sum is between one and two and its
+upper bound is $1+1/3+x$.
+Thus the second sum cannot be $z>1/3+x$ on
+the torus.
+ 
+For high-high roots $v+w=x$, each relative
+coordinate is greater than $x-1/4>5/24$,
+so $g(v),g(w)<1/4$. Their base second transformed
+intervals are contained in the low region
+$(1/2,3/4)$, and any base pair therefore has
+high-root/second-low labels.
+It remains to exclude any added component.
+ 
+The added second physical arcs are
+$(0,1/8)$ and $(1/2,5/8)$.
+An added-added sum lies in
+$(0,1/4)\cup(1/2,3/4)$ modulo one,
+never (1).
+For a mixed high-root base/added pair, the
+base physical arcs end at zero and $1/2$,
+with length $g(v)/2$ or $g(w)/2$.
+For either relative coordinate,
+\[
+ g(v)/2=1/3-v<1/3-(x-1/4)=7/12-x
+\]
+(and the same for $w$).
+Hence the mixed sums lie in
+$(-(7/12-x),1/8)$ and its half translate modulo
+one. In the range $z>1/3+x>3/4$ these can reach
+only values at least $1-(7/12-x)=5/12+x$;
+the half translate's upper end is only $5/8$.
+All those cases are excluded by (1).
+Only a base pair of equal count one remains.
+ 
+Finally $R_2$ has constant vertical width $1/12$
+over horizontal length $1/24$, so area $1/288$.
+It is disjoint from $R_1$ by the strict
+inequalities across their common boundary.
+\end{proof}
+
+\section{Larger identified holes and repair sets}
+Let $R=R_1\cup R_2$, now of area $q=2h=1/144$.
+Whatever the selected repaired suffix sets of the
+same preceding operator, if $H_n$ is a hole of
+$Y_n+Y_n$ then the actual physical sumset of the
+next block omits
+\[
+ H_{n+1}=R\times(-2)^{-1}H_n .
+\]
+Indeed both summands over either region
+have base suffix fibers with one common high map,
+so a physical suffix sum in $(-2)^{-1}H_n$
+would give a sum of two points of $Y_n$ in $H_n$.
+Thus starting with the same $H_1$ of measure $h$,
+the identified hole volumes become
+$|H_n|=h q^{n-1}$.
+ 
+Reflect $R$ about the two-coordinate target
+$(1/2,1/2)$, modulo one. For $R_1$, the first
+coordinate is $u=1/2-x\in(0,1/12)$ and the
+second lies in $(2/3+u,3/4)$, as previously.
+For $R_2$ the first is $u\in(0,1/24)$ and
+the second lies in $(7/12+u,2/3+u)$.
+All reflected prefix points therefore have the
+low-low history for shifts zero and $1/4$.
+In both regions their first coordinates are
+less than $1/12$ and second greater than $7/12$.
+If two such prefixes summed with the prefix
+of $Y_n$ to $(1/2,1/2)$, the latter would need
+first root low in $(1/3,1/2)$ and second
+physical coordinate in $(0,1/3)$ (two second
+coordinates sum strictly between $7/6$ and $3/2$).
+This is impossible for the low-root base prefix,
+whose second physical representatives are
+greater than $1/2$. This argument applies for
+$n\ge2$ when that prefix geometry is present.
+
+At each later inverse-image coordinate pair,
+retain all reflected sheets lying in its fixed
+low half-arcs. As in the independently established
+all-low addendum, for almost every source value
+exactly half the $2^j$ physical preimages of
+each coordinate lie in the designated half arc,
+regardless of source shift or wrap. Hence each
+pair after the first retains exactly $1/4$
+of its Haar mass. All retained histories are low,
+so there is no downstream transformation of
+their own coordinates; the repair is strongly
+safe. For $n=1$ retain the original hole
+reflection $C_1$.
+The resulting $C_n\subset s_n-H_n$ has
+\[
+ |C_n|=h (q/4)^{n-1}.
+\]
+By the first-pair exclusion just proved, and the
+$n=1$ base exclusion, these sets also obey
+$s_n\notin C_n+C_n+Y_n$. The same downward
+operator is therefore valid with these larger
+repairs. Its first two negative exclusions
+and compact mixed-category score induction are
+unchanged; conditional fixed-dimensional transfer
+remains the preceding one, not reproved here.
+ 
+\section{Rate decay even with the entire identified hole}
+With $c=7/24$, the actual new volumes satisfy
+\[
+ V_1=c,\qquad V_{n+1}=c V_n+\frac1{16}|C_n|.
+\]
+The relative increment terms are
+$a_j=|C_j|/(16c^{j+1})$, now with
+$a_{j+1}/a_j=q/(4c)=1/168$ exactly.
+Since the $n=1$ repair is unchanged, $V_2=131/1536$,
+and $V_3$ and all subsequent nested volumes
+strictly improve on the earlier one-triangle
+all-low variant.
+ 
+More generally even if a valid repair retained
+every point of each of these larger identified
+reflected holes (no sheet loss),
+$|C_j|\le h q^{j-1}$. With $a_1=1/392$ and
+$q/c=1/42$, this bounds the relative volume
+factor uniformly by $1+(42/41)a_1$.
+The exact rational comparison
+\[
+ \left(1+\frac{42}{41}\frac1{392}\right)^2
+ < \left(1+\frac1{392}\right)^3
+\]
+therefore still gives, for every $n\ge3$,
+$V_n^{1/(2n)}<V_2^{1/4}$, the attained four-row rate.
+The limiting root of any such nested family
+retaining the base is $\sqrt c$.
+This is an intrinsic decay result for the same
+base operator and these two identified regions,
+not a bound on any other possible holes,
+other pair state allocations, or general
+correlated head capacity. No incumbent or global
+4c improvement is claimed.
+\end{document}

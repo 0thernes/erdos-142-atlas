@@ -1,0 +1,16 @@
+{
+  "all_area_partition_exact_match": true,
+  "exclusive_B1B1": "1/144",
+  "exclusive_B1B1_B1E1": "5/1152",
+  "global_support_line_cells": 307,
+  "global_support_line_slabs": 19,
+  "independent_source_polygons": 8,
+  "label_classes": 67,
+  "no_mixed_base_area": "53/576",
+  "no_mixed_classes": 8,
+  "original_exact_replay": true,
+  "original_members": 7,
+  "primary": "605ecd0af79a569ff159cacb191cc871206d66b2bc90346ad82b4889ab1fd2aa",
+  "scope": "fixed prefix possible support a.e., no full suffix hole inference",
+  "support_sum_torus_polygons": 56
+}

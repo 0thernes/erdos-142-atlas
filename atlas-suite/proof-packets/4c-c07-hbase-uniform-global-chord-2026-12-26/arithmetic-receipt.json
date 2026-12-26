@@ -1,0 +1,62 @@
+{
+  "ceil_after_sum_caps": [
+    740235,
+    547139,
+    337502,
+    -13785,
+    -672178,
+    -257823,
+    -1525419,
+    -2116750
+  ],
+  "events": 103,
+  "exact_node_replay": {
+    "charts": 8,
+    "chunks": 465,
+    "digest": "3751a19571893675ec04bf20ba3e627a27596084d57d3019c2e47d243d1485e0",
+    "max_chunk": 1024,
+    "min_gap": 1430,
+    "negative_controls": 2,
+    "nodes": 89617,
+    "seams": 3
+  },
+  "global_budget_bound": "2026347322891/5984171875000000000",
+  "literal_source_cells": 89735,
+  "loss": "86317/8053063680000000",
+  "official_slack": [
+    "21409/9663676416000000",
+    "49159/9663676416000000"
+  ],
+  "outward_upper_caps": [
+    740238,
+    547140,
+    337504,
+    -13784,
+    -672177,
+    -257821,
+    -1525417,
+    -2116748
+  ],
+  "positive_jumps": 49,
+  "positive_source_jumps": 48,
+  "primary": "71be71fc6a6e7543423e3beec8df2a9b3e10a3d9166855d48c425e27e715a24e",
+  "receipt_scope": "Aggregate exact mathematical review receipt; no raw source arrays, event map, chart coefficients or node values. Portable verification does not reopen source.",
+  "reserve": "12843502516351736131/5683200000000000000000000000000",
+  "scope": "source-bound analytical hBase scalar stage, no integrated or fresh Lean claim",
+  "seam_signs": [
+    "negative",
+    "zero",
+    "negative",
+    "zero",
+    "positive",
+    "zero",
+    "negative"
+  ],
+  "sum_positive_jumps": "1785609451094460643743405576776959198632386262287980960853774744405521079/5285981565096527760511221935061361494575301237329851412643840000000000000000000",
+  "term_classes": [
+    23,
+    18,
+    1
+  ],
+  "total_source_mass": "19549406521/37000000000000000"
+}

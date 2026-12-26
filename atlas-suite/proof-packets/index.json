@@ -542,6 +542,48 @@
       "scope": "Downward strong gate and mixed-count repeated rate, actual single-sheet and all-low multi-sheet hole recurrences. Full identified-hole upper1165/1162 implies d4 best for this fixed operator/identified hole only, not global. Prior transfer remains conditional.",
       "members": 22,
       "manifestSha256": "fcac5706bdf9a6fb2b4a6f49ee8b323a231c1b608b015aa98706f77a92e2f507"
+    },
+    {
+      "slug": "4c-prefix-regions-union-hole-arrangement-2026-12-26",
+      "title": "4c: larger prefix regions, union-hole invariant and exact arrangement",
+      "scope": "R1 triangle and R2 parallelogram, fixed downward operator; exact pair-state arrangement and identified-hole recursion only.",
+      "members": 25,
+      "manifestSha256": "6e4171fe671592b68ee7fd9f5e259e86d3027725637e3b8e84e984acc4c72dda"
+    },
+    {
+      "slug": "4c-fixed-operator-entire-actual-hole-ceiling-2026-12-26",
+      "title": "4c: entire actual hole ceiling for fixed operator",
+      "scope": "All correlated extra fibres in specified downward prefix operator and initial block only; not alternate geometry or global ceiling.",
+      "members": 12,
+      "manifestSha256": "5049123384bcdbdf0c50f1a29d3b296e809c9a88a34219ce99b9d6679e2c37a8"
+    },
+    {
+      "slug": "4c-c07-hbase-uniform-global-chord-2026-12-26",
+      "title": "4c: actual hBase uniform global chord envelope",
+      "scope": "Analytical actual source zero-memory interpolation, eight curvature caps, 103 events and all-node arithmetic; separate local formal status; no integrated coefficient.",
+      "members": 8,
+      "manifestSha256": "26574106c65a89db890539464483c2ac6901fa2acf0d32b29125c3b1f342bd14"
+    },
+    {
+      "slug": "4c-character-count-prefix-phase-masks-2026-12-26",
+      "title": "4c: character, count and prefix phase masks",
+      "scope": "Sharp phase-only Fubini limitation, exact count-dependent rate loss; no arbitrary suffix geometry or global coefficient.",
+      "members": 23,
+      "manifestSha256": "0ce5dc6d1b38c0669a11001c70465326e4acd50e694f2c992a6b306728655a7e"
+    },
+    {
+      "slug": "4c-optimal-interval-phase-whole-hole-2026-12-26",
+      "title": "4c: optimal interval phase entire initial hole",
+      "scope": "Sharp whole-hole 1/288 for specified optimal interval-length and full-sheet strong gate; no noninterval or partial-sheet claim.",
+      "members": 11,
+      "manifestSha256": "77428e8b87e022752c4e7c2ae70b08ce8d2ed7a4624ba2548ce2898da0385629"
+    },
+    {
+      "slug": "4c-optimal-Borel-fibre-sheet-hole-2026-12-26",
+      "title": "4c: optimal Borel fibre whole-hole bounds",
+      "scope": "Sharp full-sheet 1/288 for arbitrary Borel shapes under specified optimal gate; partial-sheet upper 1/72 not asserted attained.",
+      "members": 11,
+      "manifestSha256": "e0ddff2d3e712bb62bd9edba9b4a90a67e434534f5f015e0622d64d633eb5784"
     }
   ]
 }

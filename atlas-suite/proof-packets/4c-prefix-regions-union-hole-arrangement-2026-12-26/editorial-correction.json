@@ -1,0 +1,29 @@
+{
+  "correction_manifest_sha256": "63379961b5d5e9e7614f5d0a520a6f0611dd06ddc6e3f8bf1be6911e0aed210b",
+  "reviewed_result": {
+    "after_sha256": "488f44a608fc6676367aaf571dbe6612748b01481d3f9147376bb0f78d036d82",
+    "archived_group78_manifest": "9b9a744e56b33d056b08b32d319a04b1c08408325310a348653809ec5a6bb4be",
+    "before_sha256": "1ea85f97d554590a53d3562aa458e8c0b65c0ec27dd150b70ec70976e9e9fee7",
+    "line_replacements": {
+      "111": [
+        "either triangle",
+        "either region"
+      ],
+      "12": [
+        "triangle",
+        "parallelogram"
+      ],
+      "127": [
+        "both triangles",
+        "both regions"
+      ],
+      "24": [
+        "triangle",
+        "parallelogram"
+      ]
+    },
+    "relative_file": "second-region/paper.tex",
+    "scope": "Editorial correction only. R2 parallelogram, R1 triangle. Preserve original stage, rebind public copy only upon later publication."
+  },
+  "source_packet_preserved": true
+}

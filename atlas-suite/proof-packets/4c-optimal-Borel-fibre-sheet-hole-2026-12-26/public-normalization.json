@@ -1,0 +1,14 @@
+{
+  "reviewed_packet_manifest_sha256": "45d8cb3c11c8772a8a94a46e6af22b60a6fa1a5453d4ec912e33dc6cc503217f",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "verify.py",
+      "reviewed_packet_sha256": "8533d495e1bf9ba0b36ea6c242f9db427881c8ec8e8854c7733634cc42f43c51",
+      "public_sha256": "5f11f3e41705525ef8a873afa8fc666abcd434a134bc750680c0e9a305e542ca",
+      "scope": "Outer atlas SHA256SUMS excluded from inner payload enumeration; all inner payload members still checked and outer manifest independently checked by index."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

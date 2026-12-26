@@ -1,0 +1,25 @@
+{
+  "R3": "5/1152",
+  "full_retention_rate_ratio": "13/336",
+  "null_seam_controls": 15,
+  "original_replay": "exact",
+  "q": "13/1152",
+  "qualifying_patterns": {
+    "(1, 'BB')": 91,
+    "(2, 'BB')": 811,
+    "(3, 'BB')": 973,
+    "(3, 'BE')": 897,
+    "(3, 'EB')": 540
+  },
+  "recurrence_controls": 50,
+  "reflected_sheet_controls": 744,
+  "selected_rate_ratio": "13/1344",
+  "source_manifest_counts": [
+    7,
+    7,
+    3,
+    3
+  ],
+  "targeted_pair_checks": 45000,
+  "union_and_cross_target_controls": 18000
+}

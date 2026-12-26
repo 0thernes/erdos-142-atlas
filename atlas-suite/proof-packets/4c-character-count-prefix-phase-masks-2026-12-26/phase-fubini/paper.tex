@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{Prefix-selective phase masks cannot improve the safe prefix capacity by phase exclusion alone}
+\date{26 December 2026}
+\begin{document}\maketitle
+\section{Abstract exact statement}
+Let $P_*$ be a Borel finite-dimensional torus prefix domain,
+with a designated relation $\mathcal F$ of ordered forbidden
+physical prefix APs (for example a negative first-history split,
+including repeated endpoints where permitted). Write
+$S=\sup\{|A|:A\subset P_*\text{ Borel and contains no tuple in }
+\mathcal F\}$. Let $G$ be a compact metrizable phase group
+with normalized Haar measure, and let $M_p:G\to G$ be
+a jointly Borel family of Haar-preserving maps, indexed by
+physical prefixes $p$. In the count model $M_p(t)=(-2)^{k(p)}t$
+on $\mathbb T^r$, with a possible affine offset.
+Let $\mathcal I\subset P_*\times G$ be Borel with phase masks
+$I_p=\{s:(p,s)\in\mathcal I\}$.
+Suppose phase exclusion alone certifies safety in the following
+precise sense:
+\[
+ \forall(p_0,p_1,p_2)\in\mathcal F,\quad
+ \not\exists t\in G:\ M_{p_i}(t)\in I_{p_i}\ (i=0,1,2).
+ \tag{1}
+\]
+Thus any forbidden prefix triple must fail at least the
+common-physical-phase test. In particular a certificate
+excluding every compatible transformed AP phase triple
+satisfies (1), since the equal physical phases $(t,t,t)$
+form an ordinary AP.
+
+\begin{theorem}
+Under (1),
+\[
+ \int_{P_*}|I_p|\,dp\le S.
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+For each fixed $t\in G$ let
+$A_t=\{p\in P_*:M_p(t)\in I_p\}$.
+The Borel assumption ensures measurability of the two-variable
+selection and each fixed-$t$ section.
+By (1), $A_t$ contains no tuple in $\mathcal F$.
+Thus $|A_t|\le S$. Tonelli and Haar preservation give
+\[
+ \int_{P_*}|I_p|\,dp
+ =\int_G\int_{P_*}1_{I_p}(M_p(t))\,dp\,dt
+ =\int_G |A_t|\,dt\le S.
+\]
+No independence, constancy of count, continuity of phases,
+arc geometry, or finite-state assumption is required.
+\end{proof}
+This bound is sharp in the supremum sense: choose a safe prefix
+set of measure arbitrarily close to $S$, and give it the full
+phase group, leaving all other masks empty.
+
+\section{High-frequency actual continuation mass}
+Let $Y_p\subset\mathbb T^d$ be a jointly Borel family of
+continuation sets in transformed coordinates; take
+$\chi_m(x)=m(x_{d-r+1},\ldots,x_d)\pmod1$, $1\le r\le d$.
+For each fixed $p$ and Borel mask $I_p\subset\mathbb T^r$,
+\[
+ |Y_p\cap\chi_m^{-1}I_p|\longrightarrow |Y_p||I_p|.
+ \tag{3}
+\]
+For clarity this holds without regularity of mask boundaries.
+Fubini gives an $L^1$ density in the final $r$ coordinates
+for $Y_p$. Approximate this density by step functions constant
+on finitely many axis-aligned boxes. A box is tiled, up to
+boundary boxes of total measure $O_r(1/m)$, by complete
+$1/m$ cubes. On each such cube the map $\chi_m$ pushes
+normalized Lebesgue measure exactly to Haar, so the assertion
+holds for box indicators and hence step functions.
+The error from the $L^1$ approximation is bounded by its
+norm, since masks are bounded by one. The proof is pointwise
+in $p$; no uniform convergence is assumed.
+If a physical suffix is selected as the full $T^{k(p)}$
+preimage of $Y_p\cap\chi_m^{-1}I_p$, Haar preservation
+makes its mass exactly the left side of (3).
+Dominated convergence now gives limiting block volume
+$\int |Y_p||I_p|\,dp$, hence at most $S\sup_p|Y_p|$.
+For common continuation $Y$, this is at most $S|Y|$.
+
+For the actual two-row downward $P/E$ experiment, the
+independently reviewed two-row negative-safe prefix capacity
+is $S_2=7/24$ even with arbitrary physical sheets and
+correlations. Therefore no common-continuation repair by
+phase-only exclusion can increase the limiting volume over the
+unmasked optimal base $7|Y|/24$, even using arbitrary selective
+prefix masks or several characters. More generally (2)
+applies with the corresponding actual safe-prefix capacity.
+
+This is a reformulation and extension of the physical
+terminal Fubini principle, not a global result on 4c and
+not a new upper bound for general negative-safe blocks.
+Crucially, if the proof uses actual continuation geometry to
+exclude some phase-compatible triple, condition (1) need
+not hold. Such geometry, or a different gate, is the required
+escape; failure of phase-only exclusion does not disprove it.
+
+\section*{Provenance}
+Two-row cap manifest
+\texttt{2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df};
+attainment manifest
+\texttt{22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1}.
+Physical terminal Fubini manifest
+\texttt{c066a9e54a9ed7a64ad261ec000359175d6b8d309a83949f8597267825fb74be}.
+\end{document}

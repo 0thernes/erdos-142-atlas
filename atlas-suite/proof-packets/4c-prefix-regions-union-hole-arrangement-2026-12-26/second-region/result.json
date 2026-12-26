@@ -1,0 +1,12 @@
+{
+  "exact_geometry_controls": 2261,
+  "physical_prefix_pairs": 170185,
+  "prefix_area": "1/144",
+  "qualifying_R2_pairs": 0,
+  "recurrence_controls": 30,
+  "source_manifests": {
+    "Dot-C07-WholeHoleAllLow-2026-12-26": "e2e6a7aaadb8461cafa1d01ff4d3abd4aa04d959b9d001805227d4d71b6663c2",
+    "Dot-C07-WholeHoleRecursiveRepair-2026-12-26": "855e03bf8ca24d95040a5699e3884cb01ae55ef0fc21260806409af21336a368"
+  },
+  "targeted_R2_actual_pairs": 119
+}

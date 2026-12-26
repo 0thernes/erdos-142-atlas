@@ -1,0 +1,111 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{Whole initial sumset holes for arbitrary optimal interval phases}
+\date{26 December 2026}
+\begin{document}\maketitle
+Write $T(t)=1/2-2t\pmod1$. Consider the actual two-row
+binary low/high architecture: root low coordinate $u\in(0,1/2)$
+and high coordinate $1/2+v$, $v\in(0,1/4)$.
+For every low root select one open physical second-coordinate arc
+of length $f(u)=\min(1/2,1/6+u)$, of arbitrary Borel-dependent
+phase. For every high root select the full $T$ preimage of one
+open transformed second-coordinate arc of length
+$g(v)=\min(1/2,2/3-2v)$, also of arbitrary Borel-dependent phase.
+Equivalently its physical fiber consists of two half-separated
+arcs of length $g(v)/2$. Null internal branch seams may be
+removed (finitely many points of each fiber). Let $Y$ denote
+the resulting Borel physical selection, and assume its strong
+negative first-history gate, including repeated endpoints.
+This is the optimal fixed length profile; the theorem does not
+classify all optimal measurable selections or require affine phases.
+
+\begin{theorem}
+Under these hypotheses
+$|\mathbb T^2\setminus(Y+Y)|\le1/288$.
+The previously constructed affine-sheared optimal block attains
+equality. Thus arbitrary, even nonlinear, changes of interval
+phase within the stated optimal profiles and full high sheets
+cannot enlarge the entire initial self-sum hole.
+\end{theorem}
+\begin{proof}
+We estimate the complement of the second-coordinate slice of
+$Y+Y$ at each first sum $x\pmod1$. Arc sums of positive length
+have their usual lifted interval lengths, capped at one when
+projected to the circle. Deleting finitely many internal seam
+points of each summand cannot remove any interior point of such
+an interval sum: an interior sum has a continuum of interval
+decompositions. Endpoints may be ignored for slice measure.
+
+For $0<x<1/4$, choose mixed endpoints with
+$u+v=1/2+x$, $1/3<u<1/2$, and $0<v<1/4$.
+Such a pair exists throughout the open range.
+The low arc has length $1/2$, and the high physical fiber has
+two positive-length half-separated arcs. Their two mixed sum
+arcs each have length greater than $1/2$ and cover the circle.
+
+For $1/4<x<1/2$, set $u=v=x/2$.
+The root triple with repeated low endpoint $u$ and high
+midpoint $1/2+v$ is a negative split.
+By the assumed gate, the sum of the low second arc with itself
+is disjoint from the doubled physical high fiber at $v$.
+The respective lengths are $2f(v)$ and $g(v)$, and
+$2f(v)+g(v)=1$. Thus their union covers the circle up to null
+seams. Both second sets are realized within the $Y+Y$ slice at
+first sum $x$: the first by two low root values $v$ and the
+second by repeated high root values $1/2+v$ (first sum
+$1+2v\equiv x$). Deleting internal seams changes the doubled
+image by at most finitely many points.
+
+For $x=1/2+r$, $0<r<1/12$, the equal low endpoints
+$u=w=x/2$ give a sum arc of length $5/6+r$, so its complement
+is one complementary arc of length $L=1/6-r$ up to seams.
+For any sufficiently small $v>0$, choose the mixed pair
+$u=r-v,v$. Its two half-separated sum arcs have length
+$l=f(u)+g(v)/2=5/12+r-v<1/2$.
+Their complement consists of two half-separated gaps,
+each of length $1/2-l=1/12-r+v$.
+Since $L<l$ for all sufficiently small $v$, an arc of length
+$L$ cannot meet both gaps in sets of positive measure:
+the two gaps are separated in both directions by a sum arc of
+length $l$. The intersection of the low and mixed sum
+complements therefore has measure at most $1/12-r+v$.
+The whole $Y+Y$ slice contains both sums, so letting
+$v\downarrow0$ gives the bound $1/12-r$ independently of
+their phases; no limiting phase need exist.
+
+For $1/12<r<1/6$, choose $v>0$ small with $u=r-v>1/12$
+and $v<1/12$. Then $f(u)>1/4$, $g(v)=1/2$,
+and each mixed sum arc has length greater than $1/2$.
+They again cover the circle. For $2/3<x<1$, equal low
+endpoints $x/2$ both give length $1/2$, so the low sum arc
+covers the circle up to seams.
+
+The only possible positive-measure missing first-sum range is
+therefore $(1/2,7/12)$, and integration yields
+\[
+ |\mathbb T^2\setminus(Y+Y)|
+ \le\int_0^{1/12}(1/12-r)\,dr=1/288.
+\]
+Borel torus sumsets are analytic and universally measurable;
+completed Haar and Fubini (or compact inner approximation of
+the Borel selection) justify this slice integral. Boundary
+first-sum cutpoints are null.
+The original specified phase shear has exact hole area
+$1/288$ by the independently reviewed entire-hole calculation.
+\end{proof}
+
+The theorem gives an exact phase-family optimum for the initial
+whole-sumset hole, not a new general rate upper bound. Noninterval
+low fibers, partial high sheets, different length profiles,
+nonoptimal volume tradeoffs, or count-dependent suffix geometry
+are not excluded. In particular a compatible-phase triple may
+be excluded by its actual multidimensional geometry beyond
+this restricted two-row setting.
+
+\section*{Provenance}
+Optimal profile and shear: manifest
+\texttt{2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4};
+exact entire-hole equality:
+\texttt{5b290f717a77a53e769ed0f879ff414a4bbdd8982d40e1e934759941fb074985}.
+\end{document}

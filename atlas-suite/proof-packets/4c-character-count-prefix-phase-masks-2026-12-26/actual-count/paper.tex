@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\title{Actual negative-count phase masks for the downward prefix geometry}
+\date{26 December 2026}
+\begin{document}\maketitle
+Use the standard two-row base $P$ and additional high-low prefix
+$E$ of the exact downward repair construction. The original
+proof packet is pinned below. The accumulated high counts of base
+regions $B_0,B_1,B_2$ have Haar areas
+$70/576,77/576,21/576$; the additional region $E_1$ has area $36/576$.
+The sum of base areas is $7/24$.
+For each count $k=0,1,2$ attach the entire physical preimage of
+$Y\cap\chi_m^{-1} I_k$ under coordinatewise $T^k$,
+where $Y\subset\mathbb T^d$ is any strongly first-history
+negative-safe continuation and $T(t)=1/2-2t\pmod 1$.
+Here $\chi_m(u)=2m u_d\pmod1$ and $I_k$ is an open arc
+of center $1/6$ and width $w_k\in[0,1]$ (width zero is empty).
+The character kills the constant half vector and obeys
+$\chi_m(T^k u)=(-2)^k\chi_m(u)$.
+Each attached physical fiber has Haar mass
+$|Y\cap\chi_m^{-1}I_k|$ because $T^k$ preserves Haar.
+The count masks genuinely change the full-base-continuation
+premise of the earlier entire-hole ceiling.
+
+\begin{theorem}
+If $2w_0+w_1\le1$ and $2w_1+w_2\le1$, the resulting
+physical block is strongly first-history negative-safe.
+The supremum of its limiting volume factor relative to $|Y|$
+under these two scalar arc inequalities is exactly $37/288$,
+strictly below the unmasked base factor $7/24$.
+\end{theorem}
+\begin{proof}
+The first-root negative split has first low endpoints and first high
+midpoint. As shown in the pinned downward repair geometry, a base
+midpoint is impossible because $P$ itself excludes the negative
+split. An added midpoint has its transformed second coordinate
+strictly between $1/4$ and $1/2$. The two endpoint second
+values exceed $1/2$ and lie below $3/4$ in the forced physical
+progression; hence their second labels are low.
+The counts after two rows are precisely $(0,1,0)$.
+The remaining transformed physical coordinates therefore satisfy
+$u+v+w=(1/2,\ldots,1/2)$ modulo one, by applying the
+midpoint reflection $T$ to the ordinary suffix AP.
+
+A negative second-row split with common first history cannot
+occur in the low-first case, whose transformed second values all
+exceed $1/2$ and are below $1$. In the high-first case the
+midpoint must be a base high, while at least one endpoint is
+added: two base second lows above $1/2$ cannot sum to
+$2V-1<1$. Thus its counts are exactly $(1,2,1)$.
+Applying the common first transform and then the midpoint
+reflection gives the same physical sum target.
+This argument includes two added endpoints and repeated endpoints.
+The primitive sum relation is stronger than multiplying all
+coefficients up to the largest count, which would lose the
+two-torsion distinction.
+
+In either negative case applying $\chi_m$ requires that the
+three phases sum to $0$ modulo one. But their arc centers sum
+to $1/2$ and their total radius is at most $1/2$ by the relevant
+width inequality. Strict openness rules out the target.
+If the first differing history occurs later, all three earlier
+histories agree, so their accumulated counts agree. The common
+affine map $T^k$ preserves the AP equation. The continuation
+is a subset of $Y$, and its strong gate excludes the negative
+split. No same-transform assertion for different histories is
+used.
+
+For each fixed Borel $Y$, the elementary periodic averaging
+lemma in the preceding character packet gives
+$|Y\cap\chi_m^{-1}I_k|\to w_k|Y|$ as $m\to\infty$.
+The limiting weighted factor is
+\[
+ C=\frac{70w_0+113w_1+21w_2}{576}.
+\]
+On the specified closed width region $0\le w_1\le1/2$,
+$w_0\le(1-w_1)/2$, $w_2\le1-2w_1$. Consequently
+$576C\le56+36w_1\le74$.
+Equality is attained in the width optimization at
+$(w_0,w_1,w_2)=(1/4,1/2,0)$.
+This means a limiting geometric factor, not a finite-frequency
+equality assertion. The numerical comparison is
+$37/288<7/24$. If a different phase construction or empty
+categories remove constraints, this restricted optimization
+does not bound it.
+\end{proof}
+The character realizes a different count-dependent suffix coupling
+with the strong physical gate and a dimension-independent
+single-application cost. Naive iteration loses exponentially
+through the stated factor, and one-time masks do not cure
+internal unsafe histories. No new asymptotic 4c coefficient,
+complete transfer, or general architecture ceiling follows.
+
+\section*{Provenance}
+The downward repair geometry is pinned by manifest
+\texttt{6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079}.
+The prefix region arrangement and exact weights are pinned by
+\texttt{605ecd0af79a569ff159cacb191cc871206d66b2bc90346ad82b4889ab1fd2aa}.
+The preceding character packet is pinned by
+\texttt{21d25ac933e87dade981fd5e4fbdcce8a0f2664bd9f314995fd35902b2624285}.
+\end{document}

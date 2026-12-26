@@ -1,0 +1,67 @@
+{
+  "Borel-sheet-hole": {
+    "archived_source_packet": "Dot-C07-OptimalBorelSheetHole-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Review status updated; no theorem change",
+        "public_sha256": "5075ea5bd1ca35f3bad30edfd845c2e11a858ee85becba878f29d5d5345f5b47",
+        "source_file": "README.md",
+        "source_sha256": "4604f74f89f337488bcd824199adac58595fab57ce0c2bccb6f9c48f495cc76b"
+      },
+      "paper.tex": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "1538c93e9fb86fd875c0c0977aabf1270ed3e52bbb69b7be52407d77bd6d2eef",
+        "source_file": "paper.tex",
+        "source_sha256": "1538c93e9fb86fd875c0c0977aabf1270ed3e52bbb69b7be52407d77bd6d2eef"
+      },
+      "result.json": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "fddb3ec51df5fcfa73009cdd1313d11a178a8ac38337962a2f3d4343181f0e05",
+        "source_file": "result.json",
+        "source_sha256": "7e19373c528e884660ea99fe62786038944c16ce6a802d3ed1a2cc4b25240a67"
+      },
+      "verify.py": {
+        "change": "Portable exact controls; archived immutable predecessor fingerprints replace local filesystem reads",
+        "public_sha256": "4649f725579db8f810f1134ff3e95642f8d8fc89ff52014f768d1a550e7cd228",
+        "source_file": "verify.py",
+        "source_sha256": "98a2713a3f69117da1895f62ce85c05fc4b4c11fb074924dbf832bdbf299ffa8"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality",
+    "source_manifest_sha256": "188d33ab58c1b1a477adb1d7772929f26f42c65f94032054b91d8ad8e7e8dd01",
+    "verified_original_members": 4,
+    "verified_predecessors": {
+      "Dot-C07-FixedOperatorWholeHoleCeiling-2026-12-26": {
+        "manifest_sha256": "5b290f717a77a53e769ed0f879ff414a4bbdd8982d40e1e934759941fb074985",
+        "members": 7
+      },
+      "Dot-C07-TwoRowCorrelatedCap-2026-12-26": {
+        "manifest_sha256": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df",
+        "members": 7
+      },
+      "Dot-C07-TwoRowOptimalProfileRigidity-2026-12-26": {
+        "manifest_sha256": "caf68e7aba6762615edc72a241533bfd55c8f0627e7880bbf973fb8f42f5669f",
+        "members": 7
+      }
+    }
+  },
+  "independent-review": {
+    "archived_source_packet": "Dot-C07-OptimalBorelSheetHole-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "efd8e923ff8f29cbb6b0d23b837c79aae17f7b4437a7f1b0535cff60407abf98",
+        "source_file": "README.md",
+        "source_sha256": "efd8e923ff8f29cbb6b0d23b837c79aae17f7b4437a7f1b0535cff60407abf98"
+      },
+      "result.json": {
+        "change": "UTF-8/LF normalization; original verified",
+        "public_sha256": "16e3140ec932c1ce9ee6ed509a38a3af24e8ef2a50089ee6f7dc05e0d11a0605",
+        "source_file": "result.json",
+        "source_sha256": "16e3140ec932c1ce9ee6ed509a38a3af24e8ef2a50089ee6f7dc05e0d11a0605"
+      }
+    },
+    "source_manifest_sha256": "e398653faa8354f33c2d9ed9afdb0c2a3bfde18499a9636fad84ccc8031cb26d",
+    "verified_original_members": 3
+  }
+}

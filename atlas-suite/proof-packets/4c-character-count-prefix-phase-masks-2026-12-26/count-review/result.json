@@ -1,0 +1,36 @@
+{
+  "pins": {
+    "Dot-C07-ActualCountPhaseMask-2026-12-26": "3ad85c6177d7a5f21887ce1610e6100204ca569045388a9bfb428bb732838d5b",
+    "Dot-C07-PhaseShear-DownwardRepair4-2026-12-26": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+    "Dot-C07-PrefixPairArrangement-2026-12-26": "605ecd0af79a569ff159cacb191cc871206d66b2bc90346ad82b4889ab1fd2aa",
+    "Dot-C07-CharacterMaskedCountCoupling-2026-12-26": "21d25ac933e87dade981fd5e4fbdcce8a0f2664bd9f314995fd35902b2624285"
+  },
+  "members": [
+    4,
+    7,
+    7,
+    4
+  ],
+  "areas": [
+    "35/288",
+    "77/576",
+    "7/192",
+    "1/16"
+  ],
+  "prefix_grid": 48,
+  "prefix_points": 668,
+  "negative_first": 6006,
+  "negative_second": 2416,
+  "negative_second_two_added": 1832,
+  "repeated_endpoints": 110,
+  "primitive_lift_checks": 4608,
+  "lp_vertices": 6,
+  "maximum": "37/288",
+  "unique_maximizer": [
+    "1/4",
+    "1/2",
+    "0"
+  ],
+  "arc_controls": 210,
+  "scope": "fixed strong count mask under two inequalities, no rate improvement or global ceiling"
+}

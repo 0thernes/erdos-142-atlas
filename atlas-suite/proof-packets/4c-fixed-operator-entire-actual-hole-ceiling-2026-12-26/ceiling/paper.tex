@@ -1,0 +1,363 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A whole-sumset-hole ceiling for the fixed downward repair operator}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the fixed downward prefix operator, starting at
+the explicit translated sheared optimum two-row block,
+we bound the measure of the entire physical self-sumset
+complement, not merely the previously identified
+product holes. The exact prefix pair-state arrangement
+and two mixed-count sumset surjectivity inductions
+give a contraction factor $53/576$ for all holes.
+Moreover each individual added prefix fiber, even
+arbitrarily correlated with the actual prefix and
+using arbitrary physical sheets, is bounded by the
+entire preceding hole measure. These facts prove
+that every higher nested volume root remains strictly
+below the attained four-row downward root under this
+fixed operator. This is a genuine architecture-specific
+ceiling, not a bound on unrestricted 4c.
+\end{abstract}
+
+\section{Fixed operator scope}
+Write $c=7/24$, and $T(u)=1/2-2u\pmod1$.
+Let $Y_1$ be the explicit translated phase-sheared
+optimal block of the downward construction.
+For each $n\ge1$, let $Y_{n+1}$ be a physical
+selection set of dimension $2n+2$ with exactly
+the following base category:
+the same standard optimal two-row prefix $P$
+of volume $c$, attaching the \emph{entire}
+coordinatewise transformed preimage of $Y_n$
+after its accumulated highs (count zero, one or two).
+ 
+Outside that base allow any Borel measurable added
+selection with first high relative coordinate
+$v\in(0,1/4)$ and second transformed coordinate
+$V\in(1/4,1/2)$, i.e. the same downward added prefix
+domain of Haar area $1/16$. Its remaining physical
+suffix fibers may depend arbitrarily on the actual
+first two physical coordinates, may be empty, and
+need not be full preimages or share one repair set.
+Assume $Y_{n+1}$ excludes any physical AP with
+negative first-root carry (in particular any local
+negative-safe or strong-safe model does).
+No extra last-row safety is needed for the upper
+bounds in this paper. Base and added categories
+are disjoint. The base prefix and base suffix
+attachment are never optimized or altered here.
+
+For Borel versions let
+\[
+ V_n=|Y_n|,\qquad \eta_n=1-|Y_n+Y_n|.
+\]
+The sumset of Borel sets in the torus is analytic and
+universally measurable, so use completed Haar.
+All slice inequalities below may equivalently be
+read using compact inner approximations of the
+relevant summands (with Fubini on their measurable
+sumsets). In particular only measures, not exact
+pointwise fullness of arbitrary sumsets, are needed.
+
+\section{Exact initial entire hole}
+\begin{lemma}
+For the specified $Y_1$, $\eta_1=h=1/288$ exactly.
+\end{lemma}
+\begin{proof}
+The first coordinate translate by $1/4$ changes
+only the origin of its physical sumset, so analyze
+the original sheared $Y$ of the previous packet.
+Write
+$\theta(u)=7/12-u/3$,
+$f(u)=\min(1/2,1/6+u)$,
+$g(v)=\min(1/2,2/3-2v)$.
+The first low-root second arc starts at $\theta(u)$
+with length $f(u)$. The first high-root second arcs
+end at $\theta(v)$ and $\theta(v)+1/2$, each length
+$g(v)/2$. Deleted internal seam points do not remove
+interior sum-interval points because they remove
+only finitely many decompositions in a continuum.
+ 
+For first sum $0<x<1/4$, use mixed endpoints
+with $u+v=1/2+x$, choose $1/3<u<1/2$,
+$0<v<1/4$. Then the low second length is $1/2$,
+the two high intervals have positive length and
+half separation, so mixed sums cover the full
+second circle. For $1/4<x<1/2$, use both
+low-low and high-high endpoints with
+$u=w=v=x/2$. Low sums start at
+$z_0=7/6-x/3$ and length $1/3+x$; high sums
+include the arc ending at $z_0$ of length
+$2/3-x$. Together they cover the second circle
+up to endpoints.
+
+For $x=1/2+r$, $0<r<1/12$, low-low sums
+start at $z_0$ with length at most $5/6+r$,
+attained by equal endpoints $u=w=x/2$.
+High-high first sums are impossible. Mixed
+first sums have $u+v=r$ with $u,v>0$,
+so $g(v)=1/2$, $f(u)=1/6+u$.
+The relative second sum intervals are
+$(-1/12,1/3+u)$ and its half translate.
+As $v\downarrow0$, their union gives the
+entire open arcs $(-1/12,1/3+r)$ and
+$(5/12,5/6+r)$, modulo one, up to their endpoints.
+Combined with the low-low arc, the entire
+complement is, up to seams, exactly
+$5/6+r<y-z_0<11/12$ modulo one.
+Thus its slice hole length is $1/12-r$.
+ 
+For $1/12<r<1/6$ use mixed endpoints with
+$v>0$ sufficiently small, $u=r-v>1/12$.
+Then $g(v)=1/2$, $f(u)>1/4$, so the two
+mixed sum arcs have lengths exceeding $1/2$;
+they cover the second circle. For $2/3<x<1$,
+equal low endpoints $u=w=x/2$ give both
+second lengths $1/2$, covering modulo-one
+measure one. The finite first cutpoints and
+all slice endpoints are null. Therefore the
+entire hole measure is exactly
+$\int_0^{1/12}(1/12-r)\,dr=1/288$.
+\end{proof}
+
+\section{Two mixed-count fullness lemmas}
+For a physical set $A$ write $jA$ for the image
+under coordinatewise multiplication by the integer
+$j$, and $A+B$ for its sumset.
+\begin{theorem}
+For every $n$ in the fixed operator, both $4Y_n$
+and $2Y_n-Y_n$ have full Haar measure.
+This holds for arbitrary added suffix selections,
+even if all added fibers are empty.
+\end{theorem}
+\begin{proof}
+First prove the statements for $Y_1$.
+Its translated first low root coordinates are
+$1/4+u$, $u\in(0,1/2)$.
+For $u\in(1/12,1/2)$ the second interval length
+$f(u)>1/4$ and the first coordinate range has
+length $5/12>1/4$.
+Multiplication by four maps the first range
+onto the circle, and each such second interval
+onto full circle measure. Hence $4Y_1$ has full
+measure (indeed except possible seam effects).
+ 
+For $2Y_1-Y_1$, take the first point's low-root
+coordinate $u\in(1/3,1/2)$, on which $f=1/2$.
+Doubling maps those first coordinates to an arc
+of length $1/3$, and their second fibers to
+full circle measure. The subtracted point can
+use any first head of the allowed arc of $Y_1$,
+of length $3/4$, with nonempty second fiber.
+The sum of the first arc lengths exceeds one,
+so for every first target there is an interior
+first-coordinate decomposition. For it choose
+any one second value of the subtracted fiber;
+subtracting that from the doubled first fiber
+still covers full second measure.
+This proves the initial second assertion.
+
+Inductively, in the base prefix $P$ of $Y_{n+1}$,
+restrict its first low coordinate to $(1/12,1/2)$
+and its second low coordinate to $(1/2,3/4)$.
+These rectangles qualify as base low-low
+because $f(u)>1/4$, and their high count is zero.
+Their coordinatewise multiplication by four
+covers full two-coordinate prefix measure
+(first length $5/12$, second length $1/4$).
+The suffix is the full untransformed $Y_n$,
+whose multiplied-by-four image has full measure
+by induction. Thus $4Y_{n+1}$ has full measure,
+regardless of the added category.
+
+For $2Y_{n+1}-Y_{n+1}$ take the doubled point from
+that same base low-low rectangle. Its doubled
+first coordinate range before reduction is
+$(1/6,1)$, and doubled second range is $(1,3/2)$.
+If the target physical second representative
+lies in $(1/4,1)$, take the subtracted point
+also from the same base low-low rectangle:
+the second differences cover exactly that
+open interval, and the first differences lie
+in $(-1/3,11/12)$, covering the circle.
+The suffix difference $2Y_n-Y_n$ has full measure
+by induction. All prefix decompositions here
+can be selected independently in the two
+coordinates because the rectangles are products.
+
+If the target second representative lies in
+$(0,1/4)$, take the subtracted point from the
+base low-high rectangle with first low
+$u\in(1/3,1/2)$ and second high
+$z\in(3/4,1)$. These are valid base points
+because $f(u)=1/2$, and have accumulated count one.
+Now second differences cover $(0,3/4)$;
+first differences range over $(-1/3,2/3)$,
+covering the circle except a seam.
+The doubled point's suffix is $Y_n$ and the
+subtracted point's suffix is $T^{-1}Y_n$.
+For any specified physical suffix difference $s$,
+the equation $2a-b=s$ with $a\in Y_n$ and
+$T(b)\in Y_n$ is equivalent to
+\[
+ 4a+T(b)=\tfrac12\mathbf 1+2s\pmod1
+\]
+with $b=2a-s$.
+Since $4Y_n$ has full measure and $Y_n$ has
+positive measure, their sum is the entire torus:
+for every prescribed target the translate of
+the reflected $Y_n$ has positive measure and
+therefore intersects $4Y_n$.
+Thus this suffix equation has a solution for
+every $s$. Combining the prefix regimes, and
+omitting their null seams, proves the second
+assertion. No added points were needed.
+\end{proof}
+
+\section{Entire self-sumset hole contraction}
+Let $A_k=(T^k)^{-1}Y_n$ denote the full physical
+suffix fibers above a base prefix of count $k$.
+Write $T^k(a)=m_k a+b_k$ coordinatewise with
+$m_k=(-2)^k$ and $b_k=(1-m_k)/6$.
+For $k\le l$ and $r=m_l/m_k$, a physical sum
+$s=a+b$ of such fiber points necessarily has
+\[
+ m_l s+r b_k+b_l\in rY_n+Y_n .
+\tag{2}
+\]
+Conversely if a pair of transformed values in
+$Y_n,Y_n$ realizes (2), choose any physical
+lift $a$ of the first under $T^k$ and put
+$b=s-a$; the equation ensures $T^l(b)$ is the
+second transformed value. This proves exact
+equivalence. For $k\ne l$ with counts $0,1,2$,
+the ratio $r$ is $-2$ or $4$. The preceding theorem
+gives $Y_n-2Y_n$ full measure and $4Y_n+Y_n$
+full measure. Haar preservation in (2) therefore
+gives $A_k+A_l$ full physical suffix measure.
+For $k=l$, equation (2) says the complement
+measure of $A_k+A_k$ is exactly $\eta_n$.
+
+The independently checkable prefix arrangement
+certificate of the previous packet gives the
+following fact for the actual standard base
+prefix $P$: the region of physical first-two sums
+with no mixed-count base pair has measure
+$\sigma=53/576$, and at a.e. point of that region
+there is some same-count base pair.
+All other prefix points outside finitely many
+arrangement boundaries have a mixed-count base
+pair. This fact concerns base pair availability
+only; the possible added category in the arrangement
+does not affect it.
+ 
+At any such first-two target sum, choose one of
+the asserted physical base endpoint pairs.
+The actual suffix sumset slice of $Y_{n+1}+Y_{n+1}$
+contains the corresponding $A_k+A_l$.
+Thus for a mixed-count target its complement
+slice has measure zero, while in the exceptional
+region it has measure at most $\eta_n$.
+No measurable choice of endpoint pairs is needed:
+this is a slice-wise bound at each available target.
+Fubini for the measurable sumset then proves
+\[
+ \eta_{n+1}\le \sigma\eta_n,
+ \qquad \eta_n\le h\sigma^{n-1}.
+\tag{3}
+\]
+This bounds the entire actual hole measure, not
+just the known product subregions.
+
+\section{Every added physical fiber is constrained by the hole}
+Fix an arbitrary physical added prefix of $Y_{n+1}$.
+Its first head is $1/2+v$, $0<v<1/4$, and its second
+physical point has transformed $V\in(1/4,1/2)$.
+Take both endpoint prefixes to be the identical
+standard base low-root prefix: first head $u=v$,
+second physical representative
+$U=(3/2-V)/2\in(1/2,5/8)$.
+It belongs to the base low-low domain since
+$f(v)>1/6$, hence $1/2+f(v)>2/3>5/8$.
+The root real carry is $-1$.
+The physical second midpoint lift satisfies
+$2y_2\equiv1/2-V\equiv 2U\pmod1$,
+so the two identical base prefixes and this
+added prefix make an actual physical AP.
+ 
+Their base suffix map is the identity.
+For any actual added suffix point $b$, if
+$\tfrac12\mathbf1-T(b)\in Y_n+Y_n$,
+choose two physical suffix endpoint points
+$a,a'\in Y_n$ summing to that target.
+Equivalently $a+a'\equiv2b$, so the full
+physical AP extends the negative root prefix,
+forbidden by hypothesis. Consequently every
+added suffix physical point satisfies
+\[
+T(b)\in\{\tfrac12\mathbf1-z:
+                        z\notin Y_n+Y_n\}.
+\tag{4}
+\]
+This is a reflected entire actual hole, not merely one identified earlier product subset.
+Its preimage under $T$ has measure $\eta_n$,
+so the physical added fiber has volume at most
+$\eta_n$, even if it is not a full preimage,
+uses arbitrary lift sheets or depends on the
+whole actual prefix.
+ 
+The base volume is $cV_n$. Integrate the added
+fiber bound across the extra prefix area $1/16$:
+\[
+ V_{n+1}\le c V_n+\eta_n/16
+ \le c V_n+h\sigma^{n-1}/16.
+\tag{5}
+\]
+
+\section{Exact whole-hole rate ceiling}
+Let $a_1=h/(16c^2)=1/392$.
+Equations (3)--(5) give, with $V_1=c$,
+\[
+ \frac{V_n}{c^n}\le
+ 1+a_1\sum_{j=0}^{n-2}(\sigma/c)^j
+ \le1+\frac{168}{115}a_1=1+\frac3{805},
+\]
+because $\sigma/c=53/168$.
+The exact integer comparison
+\[
+ (1+3/805)^2<(1+1/392)^3
+\]
+shows that for every $n\ge3$
+\[
+ V_n^{1/(2n)}\le\sqrt c\,(1+3/805)^{1/(2n)}
+ <\sqrt c\,(1+1/392)^{1/4}.
+\]
+The right side equals the actual attained four-row
+downward construction's root, since it retains
+the entire initial reflected hole as its added
+repair ($V_2=c^2+h/16=131/1536$).
+The one-step upper (5) is attained there.
+Moreover retaining the entire base guarantees
+$V_n\ge c^n$, so any such nested family has
+limiting volume root $\sqrt c$.
+
+This is a ceiling on all actual-hole repair choices
+within the specified fixed downward prefix/base
+operator and initial block, including arbitrary
+correlations across actual added fibers. It is
+not merely a limitation of the earlier identified
+product-hole recursions. It does not constrain
+other base operators, different initial blocks,
+different prefix support, mechanisms allowing
+negative root carries, or unrestricted 4c.
+The incumbent geometric transfer rate exceeds
+the attained $n=2$ root already. No global
+asymptotic improvement or 4c lower bound follows.
+\end{document}

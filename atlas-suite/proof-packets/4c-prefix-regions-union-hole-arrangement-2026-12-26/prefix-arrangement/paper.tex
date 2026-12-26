@@ -1,0 +1,191 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.84in}
+\newtheorem{theorem}{Theorem}
+\title{Exact physical prefix pair-state arrangement for the downward operator}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact rational finite arrangement of all
+physical first-two-coordinate sums of the standard
+base and added prefixes in the downward-repair
+operator, retaining their two accumulated high counts.
+In particular mixed-count base pairs exist over
+measure $523/576$ of the physical prefix torus.
+The remaining measure $53/576$ always admits a
+same-count base pair, up to null boundaries.
+This certificate is solely a prefix-state arrangement;
+it does not classify actual higher-dimensional sumset
+holes without separate suffix arguments.
+\end{abstract}
+
+\section{Exact input polygons}
+Let $x,z$ denote the two physical prefix coordinates
+in $(0,1)$. The base category is the standard
+optimal two-row prefix $P$ of volume $7/24$,
+and the added category is first high root with
+second transformed interval $(1/4,1/2)$.
+Use the labels $B_0,B_1,B_2$ for base prefix
+total high counts zero, one, two, and $E_1$
+for the added prefix with count one.
+ 
+For a first low root, $0<x<1/2$ and
+$1/2<z<\min(1,2/3+x)$, split at $z=3/4$ into
+$B_0$ and $B_1$. For first high root,
+$1/2<x<3/4$ and the second transformed
+representative is
+$V=1/2-2z+j$ for $j=0,1,2$.
+Base intervals satisfy
+$1/2<V<\min(1,13/6-2x)$; split at $V=3/4$
+into $B_1,B_2$. Added intervals satisfy
+$1/4<V<1/2$ and have label $E_1$.
+Take these inequalities and the containing
+unit square. They give exactly eight nonempty
+two-dimensional open polygons, with closures
+formed by replacing strict inequalities by weak
+ones. Boundaries have measure zero.
+ 
+The exact checker derives these rational inequalities
+rather than loading precomputed vertices.
+Clipping the unit square against their successive
+half-planes yields the vertices, and removes
+zero-area pieces. Their total physical areas
+by state are
+\[
+ \begin{array}{c|cccc}
+ \text{state}&B_0&B_1&B_2&E_1\\\hline
+ \text{area}&35/288&77/576&7/192&1/16 .
+ \end{array}
+\]
+In particular the three base areas sum to $7/24$,
+and the added area is $1/16$ as required by the
+downward operator.
+
+\section{Exact torus Minkowski arrangement}
+For each unordered pair of positive-area source
+polygons, form the convex hull of all sums of
+vertices. This is exactly their closed Minkowski
+sum: each convex combination gives a sum of
+convex combinations, and conversely distribute
+the products of coefficients of two convex
+combinations. Its interior consists of sums of
+points in the original interiors, as follows
+also from the equality
+$\operatorname{int}(A+B)=\operatorname{int}(A)+
+\operatorname{int}(B)$ for full-dimensional convex
+sets (or directly by expanding small balls around
+interior points and taking a convex combination
+with any boundary decomposition).
+Translate the sum by the four possible integer
+offsets in $\{0,1\}^2$ and clip to the unit square.
+This computes its torus image up to the finite
+polygon boundary segments.
+Keep each positive-area polygon with its unordered
+pair-state label. There are exactly 56 such
+polygon occurrences, including overlaps.
+
+For the vertical arrangement, collect all vertex
+first coordinates and all intersection first
+coordinates of nonvertical polygon edges that lie
+strictly inside both edge ranges. An edge in its
+active range is $z=mx+b$ with rational slope
+and intercept. Between consecutive critical
+first coordinates, the active edges and their
+vertical ordering cannot change. A nonempty
+convex polygon's slice there is one interval,
+and its two boundaries are affine.
+At each slab midpoint, sweep these interval
+endpoints in vertical order, recording the set
+of all active pair-state labels. The area between
+consecutive affine boundaries is their midpoint
+height times the exact slab width.
+Repeat for every slab, accumulating areas for
+each set of labels. All omitted boundaries are
+finite line segments, hence null.
+ 
+The attached standard-library Fraction checker
+implements this procedure. It also verifies every
+positive-area vertical cell's label set by an
+independent direct intersection calculation at
+its rational interior midpoint: for each original
+pair $P,Q$, for each torus lift $(x+k,z+l)$, clip
+$P$ by the original half-planes of
+$(x+k,z+l)-Q$. Positive area of that intersection
+is equivalent to the target lying in the
+interior sum of this pair. The equivalence follows
+from existence of a decomposition into both
+interiors (then an open ball of decompositions
+exists) and the converse from positive area of
+the convex intersection with boundaries excluded
+(up to equality-boundary degeneracy, absent at
+the cell's interior).
+ 
+There are 100 distinct nonvertical edge segments
+(distinguished by active ranges and affine lines),
+16 open first-coordinate slabs and 190 positive
+vertical cells. The direct intersection check is
+performed for all 190 cells, not a random scan.
+The exact accumulated area is one; thus every
+prefix target admits some endpoint state pair
+outside the null arrangement boundaries.
+
+\section{The no-mixed-base invariant}
+\begin{theorem}
+The region where no feasible endpoint pair consists
+of two base states of different total high counts
+has exact measure $53/576$. At a.e. point of this
+region there exists a feasible same-count base
+endpoint pair.
+\end{theorem}
+\begin{proof}
+The exact area table below lists all label sets
+in the partition with no mixed-count base pair.
+Write $ij=B_i+B_j$ and $iE=B_i+E_1$ for
+compact notation, $EE=E_1+E_1$.
+The full table is in the exact checker output.
+\[
+\begin{array}{l|r}
+ \text{possible labels}&1152\times\text{area}\\\hline
+ 11,1E,2E&31\\
+ 00,1E,EE&35\\
+ 00,1E,22,EE&1\\
+ 1E,22,EE&1\\
+ 00,EE&21\\
+ 11&8\\
+ 11,1E&5\\
+ 00,0E&4\\\hline
+ \text{total}&106
+\end{array}
+\]
+Every listed class contains $00$, $11$ or $22$.
+The area is $106/1152=53/576$.
+All other partition classes contain a mixed-count
+base pair by their exact label sets.
+\end{proof}
+
+As useful controls, the region with only label
+$11$ has area $1/144$, matching the two previously
+identified regions $R_1,R_2$; the label set
+$11,1E$ has area $5/1152$, matching the
+third region $R_3$. Here we assert the areas of
+the corresponding label classes; the earlier
+explicit inclusions and equal areas identify their
+relationship up to null sets.
+
+This certificate verifies finite physical prefix
+geometry for the fixed base/added prefix operator.
+Availability of a base pair is independent of
+which higher-dimensional suffix sets are attached,
+so long as they are nonempty and attached as
+prescribed. In contrast, availability of an added
+pair can disappear if its selected suffix is empty;
+the table uses the possible added prefix domain,
+and the no-mixed-base and same-base assertions
+do not rely on added fibers being nonempty.
+No inference that a full physical sumset hole
+exists on every listed region, or fails elsewhere,
+is made here without separate suffix theorems.
+No global 4c claim or Lean verification is asserted.
+\end{document}

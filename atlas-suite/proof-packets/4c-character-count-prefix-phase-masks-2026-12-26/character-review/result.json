@@ -1,0 +1,18 @@
+{
+  "source_manifest_members": [
+    4,
+    7
+  ],
+  "primary_replay": "exact",
+  "mixed_phase_color_patterns": 48,
+  "strict_endpoint_negative_controls": 8,
+  "scalar_hole_grid_controls": 48,
+  "complete_count_affine_forward_checks": 3000,
+  "period_interval_controls": 1200,
+  "max_m_scaled_step_error": "1213/5005",
+  "finite_union_equidistribution_controls": 140,
+  "optimal_center_grid_controls": 120,
+  "equal_arc_length_controls": 2736,
+  "unequal_arc_length_controls": 66384,
+  "scope": "two nonempty open arc phase families; total length <=1/3; no global capacity claim"
+}
