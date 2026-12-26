@@ -1,16 +1,16 @@
-# Hardening log — Erdős #142 atlas white paper 0.27.0
+# Hardening log — Erdős #142 atlas white paper 0.28.0
 
-**Edition date:** 2026-12-15, from the release citation. The paper uses the canonical atlas, appendices, findings register and bounds register.
+**Edition date:** 2026-12-26, from the release citation. The paper uses the canonical atlas, appendices, findings register and bounds register.
 
 **Outputs:** 10 formats (`.md .html .pdf .txt .csv .json .xml .xsd .yaml .xlsx`),
 `INDEX.md`, `MANIFEST.sha256`, `CHANGELOG.md`, `HARDENING_LOG.md`,
-`LINK_STATUS.tsv`, and `ERDOS_142_ATLAS.zip`.
+`LINK_STATUS.tsv`, `README.md`, `LICENSE` and `NOTICE`.
 
 **Checks:**
 - The builder refuses broken local links in the source chapters.
 - The verifier compares the edition metadata, abstract, chapters, citation targets and registers with the identified research inputs. The Markdown and index give the Git revision for pinned editions.
 - The PDF is typeset locally by the builder; the text formats preserve the same source.
-- The verifier compares every uncompressed ZIP member with the corresponding file. The inner manifest hashes all other files in the pack.
+- The inner manifest covers every other file in this edition. The verifier checks each digest and compares the guide, licence and attribution with the recorded source.
 
 **Known limits (kept, not hidden):**
 - Not peer reviewed. No human has checked every argument.
