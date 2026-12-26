@@ -1,0 +1,33 @@
+{
+  "reviewed_packet_manifest_sha256": "f3198d4d9098c720641d7d126e876fd97ffac361a65ec988d9ebb66cc0f4efcb",
+  "original_source_manifests": [
+    "3dbd1758f9b9c626caebe9e77dc76cbf058934730150d349c44eef5ade89257f",
+    "1c1a93d5f1d024500ffb80d17bd250133b8ec977823c8f805c6d27f68d83b87d"
+  ],
+  "changes": [
+    {
+      "file": "REVIEW.md",
+      "reviewed_packet_sha256": "bf0b169e43acb5ca952b3695b570d25a3f0c61d425848da81fcdafe9e9ac9949",
+      "public_sha256": "5585075e80d58fb05e42b240a76095eefb1b75b320ac0b183ddf6bf506022f22",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "crtcover/mask-collision.py",
+      "reviewed_packet_sha256": "d116e8e07c9f490484fc06c41733ee0cc61f6cb4b1cb00cd7202f41f0301c445",
+      "public_sha256": "64b442d3d72c019cbcbff2e38e3128a5e037608d2b644218df1031f360abc1c9",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "crtcover/README.md",
+      "reviewed_packet_sha256": "d32be9165d3b6493c8ed23fad5a877e1d62b36c6935f64ccf69fedcf966199bc",
+      "public_sha256": "6cc65faabb395603e04333ad7da2629bdb0e8b46e47621342078026ce4494c91",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "variable-seam/README.md",
+      "reviewed_packet_sha256": "8b38122650aad63d623b29de1f1e3bb4983aaa6affc6811f671bb7e1188f437e",
+      "public_sha256": "4758a64bd658c2bdfefdde75e697b12f07a5f8e25922f5fe54762e8d090d9f02",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    }
+  ]
+}

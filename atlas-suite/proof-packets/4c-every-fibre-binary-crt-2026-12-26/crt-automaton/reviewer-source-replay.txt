@@ -1,0 +1,1 @@
+{'uniqueAlphabetsGE7': 36630, 'profiles': 191, 'sharpIndependentProduct': '10*8^(n-1)', 'twoStateTransitionChecks': 2629, 'wordSizes': [1, 10, 98, 956], 'twoStateMatrix': [[8, 2], [5, 4]], 'fixedBaseGrowth': '6+sqrt(14)'}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_sha256": "9b773016f1684ee8f4f226c6607d028fab7c1b81c32e13a44572e9bf6a30d89c",
+  "lambda": "580392545131/1000000000000",
+  "lambda_decimal": "0.580392545131",
+  "minimum_exact_ratio": "5549792534996209973/9562136146560000000",
+  "all_state_cells": 4608,
+  "distinct_seams": 21,
+  "changed_actual_seam_cells": 20,
+  "positive_weights": true,
+  "zero_sum_grid_triples": 1801,
+  "closed_cell_slack_checks": 4608,
+  "pair_diagonals": 9215,
+  "C4c_upper_expression": "sqrt(8 log2(1000000000000/580392545131))",
+  "C4c_upper_decimal": "2.5058317678603924456423177762264989915527286957568",
+  "scope": "analytic all-N construction; weaker than source benchmark; no record"
+}

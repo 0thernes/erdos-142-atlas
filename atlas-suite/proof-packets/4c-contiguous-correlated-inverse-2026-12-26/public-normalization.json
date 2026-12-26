@@ -1,0 +1,28 @@
+{
+  "reviewed_packet_manifest_sha256": "c2545cc0e0d1d6156515de6e19fa7edd5a473b083366c80360c7fd2694ab7b8a",
+  "original_source_manifests": [
+    "89df8e626d90e013926656b1c65867c70a39fac2178134386085c05fe8acf7a9",
+    "26395bf62467c0ee517e0bf4b35e7bcb22545d1787800bd73ede0c5567e93ccb",
+    "5b057bccad8fe67d4bccbb5da18b43ed033b63e809640113daa8fffacb0d4ef2"
+  ],
+  "changes": [
+    {
+      "file": "cap-inverse/README.md",
+      "reviewed_packet_sha256": "ba64478800a9c5ec8bef73934cd2e066ab0aa1e5dca13ea78ea3c28e3786679e",
+      "public_sha256": "4fc8be6d4c08f1185f5f56ea1f2e3da84a522318dc52e2b3e119bee2304d710c",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "cap-inverse/verify.py",
+      "reviewed_packet_sha256": "4dbdd5b1a76d54d62dac6dbd2ce3582a5246e133bd83e7ee5ac7b1508835cdf5",
+      "public_sha256": "a25d3c9b10724a19cdee5fc2563c8292a3d5ae429b9d98d5fc75694201c90eea",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "correlated-reachability/README.md",
+      "reviewed_packet_sha256": "e808e397eb8756afeab2b920db001c6111bbf0205a85a57b3b03de0f6667a24f",
+      "public_sha256": "d44409e7ac05d06fddf66e8bfa5f876325038300842d58d8040f8d5e0c592aeb",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    }
+  ]
+}

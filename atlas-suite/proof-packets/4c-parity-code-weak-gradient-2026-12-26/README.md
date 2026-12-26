@@ -1,0 +1,3 @@
+# Parity-code packing and weak gradient ceiling
+
+Two independently reviewed architecture-specific analytical results. [Review and exact tests](REVIEW.md). The [parity-code result](parity-code/README.md) establishes the classical coefficient floor under the stated even-radix radius-distance certificate, not a general AP-free bound. The [weak-gradient result](weak-gradient/README.md) gives an exact density ceiling for measurable piecewise smooth weak-potential systems with finite gradient matching fibers, subject to its stated hypotheses. No global coefficient, exact optimum, or new formal Lean proof is claimed.

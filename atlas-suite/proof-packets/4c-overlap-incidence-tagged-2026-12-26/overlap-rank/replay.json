@@ -1,0 +1,835 @@
+{
+  "scope": "ordinary AP plus arbitrary fourth; any base, any modulus via integral peeling; overlap-one counterexample for local width below word length",
+  "controls": [
+    {
+      "base": 2,
+      "length": 3,
+      "ordinary3AP": 12,
+      "ordinary4AP": 7,
+      "overlapTwo": 15,
+      "allAPplusFourth": 45
+    },
+    {
+      "base": 2,
+      "length": 5,
+      "ordinary3AP": 240,
+      "ordinary4AP": 155,
+      "overlapTwo": 379,
+      "allAPplusFourth": 6581
+    },
+    {
+      "base": 3,
+      "length": 3,
+      "ordinary3AP": 169,
+      "ordinary4AP": 108,
+      "overlapTwo": 264,
+      "allAPplusFourth": 3792
+    },
+    {
+      "base": 3,
+      "length": 4,
+      "ordinary3AP": 1600,
+      "ordinary4AP": 1053,
+      "overlapTwo": 2613,
+      "allAPplusFourth": 122187
+    },
+    {
+      "base": 4,
+      "length": 3,
+      "ordinary3AP": 992,
+      "ordinary4AP": 651,
+      "overlapTwo": 1611,
+      "allAPplusFourth": 58901
+    },
+    {
+      "base": 4,
+      "length": 4,
+      "ordinary3AP": 16256,
+      "ordinary4AP": 10795,
+      "overlapTwo": 26923,
+      "allAPplusFourth": 0
+    },
+    {
+      "base": 5,
+      "length": 3,
+      "ordinary3AP": 3844,
+      "ordinary4AP": 2542,
+      "overlapTwo": 6324,
+      "allAPplusFourth": 0
+    },
+    {
+      "base": 5,
+      "length": 4,
+      "ordinary3AP": 97344,
+      "ordinary4AP": 64792,
+      "overlapTwo": 161824,
+      "allAPplusFourth": 0
+    },
+    {
+      "base": 6,
+      "length": 3,
+      "ordinary3AP": 11556,
+      "ordinary4AP": 7668,
+      "overlapTwo": 19116,
+      "allAPplusFourth": 0
+    }
+  ],
+  "aggregate": {
+    "ordinary3AP": 132013,
+    "ordinary4AP": 87771,
+    "overlapTwo": 219069,
+    "allAPplusFourth": 191506
+  },
+  "widthCounterexamples": [
+    {
+      "base": 3,
+      "width": 1,
+      "words": [
+        0,
+        8,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "base": 3,
+      "width": 2,
+      "words": [
+        0,
+        20,
+        2,
+        18,
+        10
+      ]
+    },
+    {
+      "base": 3,
+      "width": 3,
+      "words": [
+        0,
+        56,
+        2,
+        54,
+        28
+      ]
+    },
+    {
+      "base": 3,
+      "width": 4,
+      "words": [
+        0,
+        164,
+        2,
+        162,
+        82
+      ]
+    },
+    {
+      "base": 3,
+      "width": 5,
+      "words": [
+        0,
+        488,
+        2,
+        486,
+        244
+      ]
+    },
+    {
+      "base": 3,
+      "width": 6,
+      "words": [
+        0,
+        1460,
+        2,
+        1458,
+        730
+      ]
+    },
+    {
+      "base": 3,
+      "width": 7,
+      "words": [
+        0,
+        4376,
+        2,
+        4374,
+        2188
+      ]
+    },
+    {
+      "base": 3,
+      "width": 8,
+      "words": [
+        0,
+        13124,
+        2,
+        13122,
+        6562
+      ]
+    },
+    {
+      "base": 4,
+      "width": 1,
+      "words": [
+        0,
+        10,
+        2,
+        8,
+        5
+      ]
+    },
+    {
+      "base": 4,
+      "width": 2,
+      "words": [
+        0,
+        34,
+        2,
+        32,
+        17
+      ]
+    },
+    {
+      "base": 4,
+      "width": 3,
+      "words": [
+        0,
+        130,
+        2,
+        128,
+        65
+      ]
+    },
+    {
+      "base": 4,
+      "width": 4,
+      "words": [
+        0,
+        514,
+        2,
+        512,
+        257
+      ]
+    },
+    {
+      "base": 4,
+      "width": 5,
+      "words": [
+        0,
+        2050,
+        2,
+        2048,
+        1025
+      ]
+    },
+    {
+      "base": 4,
+      "width": 6,
+      "words": [
+        0,
+        8194,
+        2,
+        8192,
+        4097
+      ]
+    },
+    {
+      "base": 4,
+      "width": 7,
+      "words": [
+        0,
+        32770,
+        2,
+        32768,
+        16385
+      ]
+    },
+    {
+      "base": 4,
+      "width": 8,
+      "words": [
+        0,
+        131074,
+        2,
+        131072,
+        65537
+      ]
+    },
+    {
+      "base": 5,
+      "width": 1,
+      "words": [
+        0,
+        12,
+        2,
+        10,
+        6
+      ]
+    },
+    {
+      "base": 5,
+      "width": 2,
+      "words": [
+        0,
+        52,
+        2,
+        50,
+        26
+      ]
+    },
+    {
+      "base": 5,
+      "width": 3,
+      "words": [
+        0,
+        252,
+        2,
+        250,
+        126
+      ]
+    },
+    {
+      "base": 5,
+      "width": 4,
+      "words": [
+        0,
+        1252,
+        2,
+        1250,
+        626
+      ]
+    },
+    {
+      "base": 5,
+      "width": 5,
+      "words": [
+        0,
+        6252,
+        2,
+        6250,
+        3126
+      ]
+    },
+    {
+      "base": 5,
+      "width": 6,
+      "words": [
+        0,
+        31252,
+        2,
+        31250,
+        15626
+      ]
+    },
+    {
+      "base": 5,
+      "width": 7,
+      "words": [
+        0,
+        156252,
+        2,
+        156250,
+        78126
+      ]
+    },
+    {
+      "base": 5,
+      "width": 8,
+      "words": [
+        0,
+        781252,
+        2,
+        781250,
+        390626
+      ]
+    },
+    {
+      "base": 6,
+      "width": 1,
+      "words": [
+        0,
+        14,
+        2,
+        12,
+        7
+      ]
+    },
+    {
+      "base": 6,
+      "width": 2,
+      "words": [
+        0,
+        74,
+        2,
+        72,
+        37
+      ]
+    },
+    {
+      "base": 6,
+      "width": 3,
+      "words": [
+        0,
+        434,
+        2,
+        432,
+        217
+      ]
+    },
+    {
+      "base": 6,
+      "width": 4,
+      "words": [
+        0,
+        2594,
+        2,
+        2592,
+        1297
+      ]
+    },
+    {
+      "base": 6,
+      "width": 5,
+      "words": [
+        0,
+        15554,
+        2,
+        15552,
+        7777
+      ]
+    },
+    {
+      "base": 6,
+      "width": 6,
+      "words": [
+        0,
+        93314,
+        2,
+        93312,
+        46657
+      ]
+    },
+    {
+      "base": 6,
+      "width": 7,
+      "words": [
+        0,
+        559874,
+        2,
+        559872,
+        279937
+      ]
+    },
+    {
+      "base": 6,
+      "width": 8,
+      "words": [
+        0,
+        3359234,
+        2,
+        3359232,
+        1679617
+      ]
+    },
+    {
+      "base": 7,
+      "width": 1,
+      "words": [
+        0,
+        16,
+        2,
+        14,
+        8
+      ]
+    },
+    {
+      "base": 7,
+      "width": 2,
+      "words": [
+        0,
+        100,
+        2,
+        98,
+        50
+      ]
+    },
+    {
+      "base": 7,
+      "width": 3,
+      "words": [
+        0,
+        688,
+        2,
+        686,
+        344
+      ]
+    },
+    {
+      "base": 7,
+      "width": 4,
+      "words": [
+        0,
+        4804,
+        2,
+        4802,
+        2402
+      ]
+    },
+    {
+      "base": 7,
+      "width": 5,
+      "words": [
+        0,
+        33616,
+        2,
+        33614,
+        16808
+      ]
+    },
+    {
+      "base": 7,
+      "width": 6,
+      "words": [
+        0,
+        235300,
+        2,
+        235298,
+        117650
+      ]
+    },
+    {
+      "base": 7,
+      "width": 7,
+      "words": [
+        0,
+        1647088,
+        2,
+        1647086,
+        823544
+      ]
+    },
+    {
+      "base": 7,
+      "width": 8,
+      "words": [
+        0,
+        11529604,
+        2,
+        11529602,
+        5764802
+      ]
+    },
+    {
+      "base": 8,
+      "width": 1,
+      "words": [
+        0,
+        18,
+        2,
+        16,
+        9
+      ]
+    },
+    {
+      "base": 8,
+      "width": 2,
+      "words": [
+        0,
+        130,
+        2,
+        128,
+        65
+      ]
+    },
+    {
+      "base": 8,
+      "width": 3,
+      "words": [
+        0,
+        1026,
+        2,
+        1024,
+        513
+      ]
+    },
+    {
+      "base": 8,
+      "width": 4,
+      "words": [
+        0,
+        8194,
+        2,
+        8192,
+        4097
+      ]
+    },
+    {
+      "base": 8,
+      "width": 5,
+      "words": [
+        0,
+        65538,
+        2,
+        65536,
+        32769
+      ]
+    },
+    {
+      "base": 8,
+      "width": 6,
+      "words": [
+        0,
+        524290,
+        2,
+        524288,
+        262145
+      ]
+    },
+    {
+      "base": 8,
+      "width": 7,
+      "words": [
+        0,
+        4194306,
+        2,
+        4194304,
+        2097153
+      ]
+    },
+    {
+      "base": 8,
+      "width": 8,
+      "words": [
+        0,
+        33554434,
+        2,
+        33554432,
+        16777217
+      ]
+    },
+    {
+      "base": 9,
+      "width": 1,
+      "words": [
+        0,
+        20,
+        2,
+        18,
+        10
+      ]
+    },
+    {
+      "base": 9,
+      "width": 2,
+      "words": [
+        0,
+        164,
+        2,
+        162,
+        82
+      ]
+    },
+    {
+      "base": 9,
+      "width": 3,
+      "words": [
+        0,
+        1460,
+        2,
+        1458,
+        730
+      ]
+    },
+    {
+      "base": 9,
+      "width": 4,
+      "words": [
+        0,
+        13124,
+        2,
+        13122,
+        6562
+      ]
+    },
+    {
+      "base": 9,
+      "width": 5,
+      "words": [
+        0,
+        118100,
+        2,
+        118098,
+        59050
+      ]
+    },
+    {
+      "base": 9,
+      "width": 6,
+      "words": [
+        0,
+        1062884,
+        2,
+        1062882,
+        531442
+      ]
+    },
+    {
+      "base": 9,
+      "width": 7,
+      "words": [
+        0,
+        9565940,
+        2,
+        9565938,
+        4782970
+      ]
+    },
+    {
+      "base": 9,
+      "width": 8,
+      "words": [
+        0,
+        86093444,
+        2,
+        86093442,
+        43046722
+      ]
+    },
+    {
+      "base": 10,
+      "width": 1,
+      "words": [
+        0,
+        22,
+        2,
+        20,
+        11
+      ]
+    },
+    {
+      "base": 10,
+      "width": 2,
+      "words": [
+        0,
+        202,
+        2,
+        200,
+        101
+      ]
+    },
+    {
+      "base": 10,
+      "width": 3,
+      "words": [
+        0,
+        2002,
+        2,
+        2000,
+        1001
+      ]
+    },
+    {
+      "base": 10,
+      "width": 4,
+      "words": [
+        0,
+        20002,
+        2,
+        20000,
+        10001
+      ]
+    },
+    {
+      "base": 10,
+      "width": 5,
+      "words": [
+        0,
+        200002,
+        2,
+        200000,
+        100001
+      ]
+    },
+    {
+      "base": 10,
+      "width": 6,
+      "words": [
+        0,
+        2000002,
+        2,
+        2000000,
+        1000001
+      ]
+    },
+    {
+      "base": 10,
+      "width": 7,
+      "words": [
+        0,
+        20000002,
+        2,
+        20000000,
+        10000001
+      ]
+    },
+    {
+      "base": 10,
+      "width": 8,
+      "words": [
+        0,
+        200000002,
+        2,
+        200000000,
+        100000001
+      ]
+    }
+  ],
+  "compositePivotChecks": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    9
+  ],
+  "exceptionalLinearShellAP": {
+    "words": [
+      7,
+      11,
+      15
+    ],
+    "linearMonoCount": 4,
+    "linearAssignments": 16
+  },
+  "exactMoments": [
+    {
+      "values": [
+        7,
+        11,
+        15
+      ],
+      "width": 1,
+      "modulus": 2,
+      "assignments": 128,
+      "sizeExpectation": "3/2",
+      "APExpectation": "1/8",
+      "mixedExpectation": "3/8"
+    },
+    {
+      "values": [
+        6,
+        36,
+        66,
+        96
+      ],
+      "width": 2,
+      "modulus": 2,
+      "assignments": 4096,
+      "sizeExpectation": "2",
+      "APExpectation": "1/4",
+      "mixedExpectation": "7/8"
+    }
+  ]
+}

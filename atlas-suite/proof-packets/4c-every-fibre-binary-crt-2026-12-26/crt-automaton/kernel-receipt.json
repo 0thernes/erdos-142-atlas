@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-26T00:42:37.170315+00:00",
+  "Lean": "4.36.0",
+  "modules": [
+    {
+      "module": "CRTCarryRepair",
+      "compileExit": 0,
+      "freshKernelExit": 0,
+      "sourceSha256": "066a4a0940421680ce14b3add855f81b7afbfb3efcae7e9a5c9f0c40877540af",
+      "oleanSha256": "b46bdfcad2787dae0fd957941ec105389fba372bb8d28fa14113f65dd745e476",
+      "buildLogSha256": "301f6b6bd58c393ec974d0b2be39ccf6cc17deee28096ed406ace23cee4a19e7",
+      "namedDeclarations": 7
+    },
+    {
+      "module": "AllLength",
+      "compileExit": 0,
+      "freshKernelExit": 0,
+      "sourceSha256": "d83e376a84ffc1d4aae26fc739cdce25b572906af5e0869f798be52cf7991a91",
+      "oleanSha256": "e546d3a37f3fde9b33d19ab6294d38e9920d65abff983851b5c2e87983252177",
+      "buildLogSha256": "2d179a8e5bae71459aac25a3edcccf1f836d6fbaae175fe7958c6cf93a41ea6f",
+      "namedDeclarations": 7
+    }
+  ],
+  "axiomFreeNamedDeclarations": 4,
+  "standardAxiomsNamedDeclarations": 10,
+  "actualAllLengthAPFree": "Lean theorem on Valid and Int encoding",
+  "injectivityAndRange": "Lean",
+  "countAndPadding": "analytic, independently checked",
+  "freshOutput": "CRTCarryRepair fresh exit=0; AllLength fresh exit=0; no checker diagnostics",
+  "pythonOrdinaryAndOptimized": "byte-equal",
+  "directReceiptSha256": "935c78e595e6a4f8962222ed0b51134365384d08f7c859634a593f1838441dbc"
+}

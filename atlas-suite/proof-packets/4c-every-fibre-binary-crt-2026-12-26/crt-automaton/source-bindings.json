@@ -1,0 +1,12 @@
+[
+  {
+    "packet": "Dot-4c-DFlow-AllN-2026-12-25",
+    "manifestSha256": "8f4705bc30f4f83e728e870052dca52906760366d29de374930e270d88be522a",
+    "readmeSha256": "120ae64c6868a38d5a20fce8547bd54429841b7200d54dfaaba0b9d17281858a"
+  },
+  {
+    "packet": "Dot-4c-DFlow-CRTCover-2026-12-26",
+    "manifestSha256": "3dbd1758f9b9c626caebe9e77dc76cbf058934730150d349c44eef5ade89257f",
+    "readmeSha256": "81bc041a4295ea4e25938ca007624e35fb04a5ba1469f57c8e97f60927d0f61c"
+  }
+]

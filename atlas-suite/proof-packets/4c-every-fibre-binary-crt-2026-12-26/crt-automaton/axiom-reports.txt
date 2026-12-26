@@ -1,0 +1,14 @@
+'FourC.CRTCarryRepair.diagonalT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.diagonalU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.flagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.Tcounts' does not depend on any axioms
+'FourC.CRTCarryRepair.Ucounts' does not depend on any axioms
+'FourC.CRTCarryRepair.Tcrt' does not depend on any axioms
+'FourC.CRTCarryRepair.Ucrt' does not depend on any axioms
+'FourC.CRTCarryRepair.value_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.digit_bound' depends on axioms: [propext, Quot.sound]
+'FourC.CRTCarryRepair.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.checked_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.path_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourC.CRTCarryRepair.all_length_AP_free' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -809,6 +809,7 @@ atlas-suite/proof-packets/4c-carry-score-lexicographic-slice-2026-12-25/Dot-4c-U
 atlas-suite/proof-packets/4c-complete-level-tower-2026-12-25/Dot-4c-Independent-Free-Operator-2026-12-25/FreeOperator.lean	-	-	no	9	0	0	no	no
 atlas-suite/proof-packets/4c-dflow-alln-direction-2026-12-25/Dot-4c-DFlow-AllN-2026-12-25/DFlowAllN.lean	-	-	yes	45	0	0	no	no
 atlas-suite/proof-packets/4c-dflow-alln-direction-2026-12-25/Dot-4c-DFlow-AllN-2026-12-25/WordRothJoin.lean	-	-	yes	8	0	0	no	no
+atlas-suite/proof-packets/4c-dflow-crtcover-variable-seam-2026-12-26/crtcover/CRTCover.lean	-	-	no	8	0	0	no	no
 atlas-suite/proof-packets/4c-dflow-cubic-state-width-2026-12-25/Dot-4c-DFlow-State-Width-2026-12-25/StateWidth.lean	-	-	no	5	0	0	no	no
 atlas-suite/proof-packets/4c-dflow-hybrid-structured-low-2026-12-25/Dot-4c-DFlow-Hybrid-Chunks-2026-12-25/HybridCarry.lean	-	-	no	1	0	0	no	no
 atlas-suite/proof-packets/4c-dflow-joint-shell-skew-2026-12-25/Dot-4c-DFlow-Joint-Shell-Concentration-2026-12-25/ScalarChecks.lean	-	-	no	4	0	0	no	no
@@ -819,12 +820,15 @@ atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/ExactScaleTransfer.lean	-
 atlas-suite/proof-packets/4c-earlier-2026-12-25/formal/SeparableShellBarrier.lean	-	-	yes	5	0	0	no	no
 atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-DFlow-Periodic-Composition-2026-12-25/PeriodicComposition.lean	-	-	no	10	0	0	no	no
 atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean	-	-	no	14	0	0	no	no
+atlas-suite/proof-packets/4c-every-fibre-binary-crt-2026-12-26/crt-automaton/AllLength.lean	-	-	no	7	0	0	no	no
+atlas-suite/proof-packets/4c-every-fibre-binary-crt-2026-12-26/crt-automaton/CRTCarryRepair.lean	-	-	no	7	0	0	no	no
 atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean	-	-	no	11	0	0	no	no
 atlas-suite/proof-packets/4c-hill112-2026-12-25/formal/Hill112.lean	-	-	no	12	0	0	no	no
 atlas-suite/proof-packets/4c-joint-kl-block-rank-shuffle-2026-12-26/Dot-4c-Joint-Linear-Quadratic-Bins-2026-12-25/JointLinearQuadraticBins.lean	-	-	no	8	0	0	no	no
 atlas-suite/proof-packets/4c-joint-kl-block-rank-shuffle-2026-12-26/Dot-4c-Joint-Linear-Quadratic-Bins-2026-12-25/ScalarCertificate.lean	-	-	no	18	0	0	no	no
 atlas-suite/proof-packets/4c-memory-envelope-signed-badstep-2026-12-25/Dot-4c-Edge-Feature-Circulation-2026-12-25/EdgeFeatureCirculation.lean	-	-	no	8	0	0	no	no
 atlas-suite/proof-packets/4c-ordinary-residue-halffiber-2026-12-25/Dot-4c-Partial-Residue-Marker-2026-12-25/PartialResidueMarker.lean	-	-	no	7	0	0	no	no
+atlas-suite/proof-packets/4c-overlap-incidence-tagged-2026-12-26/overlap-rank/OverlapHash.lean	-	-	no	4	0	0	no	no
 atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-Odd-Shell-Rate-2026-12-25/OddShell.lean	-	-	no	10	0	0	no	no
 atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-ParitySignatureBarrier-2026-12-25/ParitySignature.lean	-	-	no	3	0	0	no	no
 atlas-suite/proof-packets/4c-physical-child-integration-cyclic-reset-2026-12-25/Dot-4c-Cyclic-Reset-Order-2026-12-25/CyclicResetOrder.lean	-	-	no	5	0	0	no	no

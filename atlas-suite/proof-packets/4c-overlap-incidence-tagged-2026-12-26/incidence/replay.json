@@ -1,0 +1,405 @@
+{
+  "cases": 44,
+  "parentPoints": 16435,
+  "parentAPOccurrences": 59752,
+  "retainedEndpointPairs": 1052375,
+  "allWitnessesExceedHalfBox": true,
+  "stats": [
+    {
+      "B": 6,
+      "n": 4,
+      "kind": "full",
+      "count": 38,
+      "halfBox": 12,
+      "ratioToHalfBox": "19/6",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 6,
+      "n": 4,
+      "kind": "majority",
+      "count": 27,
+      "halfBox": 12,
+      "ratioToHalfBox": "9/4",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 6,
+      "n": 4,
+      "kind": "state",
+      "count": 26,
+      "halfBox": 12,
+      "ratioToHalfBox": "13/6",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 6,
+      "n": 4,
+      "kind": "scattered",
+      "count": 32,
+      "halfBox": 12,
+      "ratioToHalfBox": "8/3",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 8,
+      "n": 4,
+      "kind": "full",
+      "count": 74,
+      "halfBox": 24,
+      "ratioToHalfBox": "37/12",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 8,
+      "n": 4,
+      "kind": "majority",
+      "count": 44,
+      "halfBox": 24,
+      "ratioToHalfBox": "11/6",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 8,
+      "n": 4,
+      "kind": "state",
+      "count": 41,
+      "halfBox": 24,
+      "ratioToHalfBox": "41/24",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 8,
+      "n": 4,
+      "kind": "scattered",
+      "count": 54,
+      "halfBox": 24,
+      "ratioToHalfBox": "9/4",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 10,
+      "n": 4,
+      "kind": "full",
+      "count": 96,
+      "halfBox": 30,
+      "ratioToHalfBox": "16/5",
+      "parentSizeToLargest": "4/5"
+    },
+    {
+      "B": 10,
+      "n": 4,
+      "kind": "majority",
+      "count": 76,
+      "halfBox": 30,
+      "ratioToHalfBox": "38/15",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 10,
+      "n": 4,
+      "kind": "state",
+      "count": 73,
+      "halfBox": 30,
+      "ratioToHalfBox": "73/30",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 10,
+      "n": 4,
+      "kind": "scattered",
+      "count": 82,
+      "halfBox": 30,
+      "ratioToHalfBox": "41/15",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 12,
+      "n": 4,
+      "kind": "full",
+      "count": 150,
+      "halfBox": 48,
+      "ratioToHalfBox": "25/8",
+      "parentSizeToLargest": "16/17"
+    },
+    {
+      "B": 12,
+      "n": 4,
+      "kind": "majority",
+      "count": 102,
+      "halfBox": 48,
+      "ratioToHalfBox": "17/8",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 12,
+      "n": 4,
+      "kind": "state",
+      "count": 77,
+      "halfBox": 48,
+      "ratioToHalfBox": "77/48",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 12,
+      "n": 4,
+      "kind": "scattered",
+      "count": 106,
+      "halfBox": 48,
+      "ratioToHalfBox": "53/24",
+      "parentSizeToLargest": "31/33"
+    },
+    {
+      "B": 16,
+      "n": 4,
+      "kind": "full",
+      "count": 254,
+      "halfBox": 84,
+      "ratioToHalfBox": "127/42",
+      "parentSizeToLargest": "55/64"
+    },
+    {
+      "B": 16,
+      "n": 4,
+      "kind": "majority",
+      "count": 187,
+      "halfBox": 84,
+      "ratioToHalfBox": "187/84",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 16,
+      "n": 4,
+      "kind": "state",
+      "count": 149,
+      "halfBox": 84,
+      "ratioToHalfBox": "149/84",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 16,
+      "n": 4,
+      "kind": "scattered",
+      "count": 179,
+      "halfBox": 84,
+      "ratioToHalfBox": "179/84",
+      "parentSizeToLargest": "26/33"
+    },
+    {
+      "B": 20,
+      "n": 4,
+      "kind": "full",
+      "count": 375,
+      "halfBox": 150,
+      "ratioToHalfBox": "5/2",
+      "parentSizeToLargest": "44/49"
+    },
+    {
+      "B": 20,
+      "n": 4,
+      "kind": "majority",
+      "count": 291,
+      "halfBox": 150,
+      "ratioToHalfBox": "97/50",
+      "parentSizeToLargest": "13/14"
+    },
+    {
+      "B": 20,
+      "n": 4,
+      "kind": "state",
+      "count": 221,
+      "halfBox": 150,
+      "ratioToHalfBox": "221/150",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 20,
+      "n": 4,
+      "kind": "scattered",
+      "count": 295,
+      "halfBox": 150,
+      "ratioToHalfBox": "59/30",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 6,
+      "n": 5,
+      "kind": "full",
+      "count": 99,
+      "halfBox": 30,
+      "ratioToHalfBox": "33/10",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 6,
+      "n": 5,
+      "kind": "majority",
+      "count": 90,
+      "halfBox": 30,
+      "ratioToHalfBox": "3",
+      "parentSizeToLargest": "12/13"
+    },
+    {
+      "B": 6,
+      "n": 5,
+      "kind": "state",
+      "count": 87,
+      "halfBox": 30,
+      "ratioToHalfBox": "29/10",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 6,
+      "n": 5,
+      "kind": "scattered",
+      "count": 85,
+      "halfBox": 30,
+      "ratioToHalfBox": "17/6",
+      "parentSizeToLargest": "2/3"
+    },
+    {
+      "B": 8,
+      "n": 5,
+      "kind": "full",
+      "count": 192,
+      "halfBox": 70,
+      "ratioToHalfBox": "96/35",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 8,
+      "n": 5,
+      "kind": "majority",
+      "count": 161,
+      "halfBox": 70,
+      "ratioToHalfBox": "23/10",
+      "parentSizeToLargest": "20/21"
+    },
+    {
+      "B": 8,
+      "n": 5,
+      "kind": "state",
+      "count": 150,
+      "halfBox": 70,
+      "ratioToHalfBox": "15/7",
+      "parentSizeToLargest": "167/178"
+    },
+    {
+      "B": 8,
+      "n": 5,
+      "kind": "scattered",
+      "count": 216,
+      "halfBox": 70,
+      "ratioToHalfBox": "108/35",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 10,
+      "n": 5,
+      "kind": "full",
+      "count": 247,
+      "halfBox": 130,
+      "ratioToHalfBox": "19/10",
+      "parentSizeToLargest": "42/47"
+    },
+    {
+      "B": 10,
+      "n": 5,
+      "kind": "majority",
+      "count": 229,
+      "halfBox": 130,
+      "ratioToHalfBox": "229/130",
+      "parentSizeToLargest": "47/48"
+    },
+    {
+      "B": 10,
+      "n": 5,
+      "kind": "state",
+      "count": 295,
+      "halfBox": 130,
+      "ratioToHalfBox": "59/26",
+      "parentSizeToLargest": "16/17"
+    },
+    {
+      "B": 10,
+      "n": 5,
+      "kind": "scattered",
+      "count": 257,
+      "halfBox": 130,
+      "ratioToHalfBox": "257/130",
+      "parentSizeToLargest": "1"
+    },
+    {
+      "B": 6,
+      "n": 6,
+      "kind": "full",
+      "count": 217,
+      "halfBox": 90,
+      "ratioToHalfBox": "217/90",
+      "parentSizeToLargest": "18/19"
+    },
+    {
+      "B": 6,
+      "n": 6,
+      "kind": "majority",
+      "count": 228,
+      "halfBox": 90,
+      "ratioToHalfBox": "38/15",
+      "parentSizeToLargest": "32/35"
+    },
+    {
+      "B": 6,
+      "n": 6,
+      "kind": "state",
+      "count": 272,
+      "halfBox": 90,
+      "ratioToHalfBox": "136/45",
+      "parentSizeToLargest": "11/12"
+    },
+    {
+      "B": 6,
+      "n": 6,
+      "kind": "scattered",
+      "count": 194,
+      "halfBox": 90,
+      "ratioToHalfBox": "97/45",
+      "parentSizeToLargest": "31/33"
+    },
+    {
+      "B": 8,
+      "n": 6,
+      "kind": "full",
+      "count": 428,
+      "halfBox": 240,
+      "ratioToHalfBox": "107/60",
+      "parentSizeToLargest": "54/55"
+    },
+    {
+      "B": 8,
+      "n": 6,
+      "kind": "majority",
+      "count": 497,
+      "halfBox": 240,
+      "ratioToHalfBox": "497/240",
+      "parentSizeToLargest": "18/19"
+    },
+    {
+      "B": 8,
+      "n": 6,
+      "kind": "state",
+      "count": 391,
+      "halfBox": 240,
+      "ratioToHalfBox": "391/240",
+      "parentSizeToLargest": "807/826"
+    },
+    {
+      "B": 8,
+      "n": 6,
+      "kind": "scattered",
+      "count": 529,
+      "halfBox": 240,
+      "ratioToHalfBox": "529/240",
+      "parentSizeToLargest": "80/93"
+    }
+  ]
+}

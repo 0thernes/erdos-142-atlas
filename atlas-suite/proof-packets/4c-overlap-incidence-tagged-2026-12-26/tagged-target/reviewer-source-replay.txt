@@ -1,0 +1,1 @@
+{"status": "PASS", "checks": [{"tag": "9/20", "states": 5, "relation": 1764, "full": 14228, "outside_tests": 128574458}, {"tag": "1/2", "states": 91, "relation": 2066, "full": 3168, "outside_tests": 14016186}], "terminal_length": "19/60", "lambda_": "71988499/125000000", "scope": "actual tagged-target finite graph, no rate improvement; no global claim"}

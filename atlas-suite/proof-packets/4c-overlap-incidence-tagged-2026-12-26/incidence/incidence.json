@@ -1,0 +1,475 @@
+[
+  {
+    "B": 6,
+    "n": 4,
+    "baselineHalf": 12,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 42,
+        "size": 48,
+        "T": 10,
+        "q": 1,
+        "lower": 38,
+        "ratio": 0.20833333333333334
+      },
+      {
+        "kind": "majority",
+        "score": 18,
+        "size": 30,
+        "T": 4,
+        "q": 1,
+        "lower": 26,
+        "ratio": 0.13333333333333333
+      },
+      {
+        "kind": "state",
+        "score": 30,
+        "size": 28,
+        "T": 2,
+        "q": 1,
+        "lower": 26,
+        "ratio": 0.07142857142857142
+      },
+      {
+        "kind": "scattered",
+        "score": 26,
+        "size": 36,
+        "T": 4,
+        "q": 1,
+        "lower": 32,
+        "ratio": 0.1111111111111111
+      }
+    ]
+  },
+  {
+    "B": 8,
+    "n": 4,
+    "baselineHalf": 24,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 54,
+        "size": 84,
+        "T": 12,
+        "q": 1,
+        "lower": 72,
+        "ratio": 0.14285714285714285
+      },
+      {
+        "kind": "majority",
+        "score": 30,
+        "size": 48,
+        "T": 4,
+        "q": 1,
+        "lower": 44,
+        "ratio": 0.08333333333333333
+      },
+      {
+        "kind": "state",
+        "score": 54,
+        "size": 42,
+        "T": 1,
+        "q": 1,
+        "lower": 41,
+        "ratio": 0.023809523809523808
+      },
+      {
+        "kind": "scattered",
+        "score": 75,
+        "size": 64,
+        "T": 12,
+        "q": 1,
+        "lower": 52,
+        "ratio": 0.1875
+      }
+    ]
+  },
+  {
+    "B": 10,
+    "n": 4,
+    "baselineHalf": 30,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 114,
+        "size": 120,
+        "T": 32,
+        "q": 1,
+        "lower": 88,
+        "ratio": 0.26666666666666666
+      },
+      {
+        "kind": "majority",
+        "score": 66,
+        "size": 84,
+        "T": 8,
+        "q": 1,
+        "lower": 76,
+        "ratio": 0.09523809523809523
+      },
+      {
+        "kind": "state",
+        "score": 90,
+        "size": 80,
+        "T": 10,
+        "q": 1,
+        "lower": 70,
+        "ratio": 0.125
+      },
+      {
+        "kind": "scattered",
+        "score": 90,
+        "size": 96,
+        "T": 18,
+        "q": 1,
+        "lower": 78,
+        "ratio": 0.1875
+      }
+    ]
+  },
+  {
+    "B": 12,
+    "n": 4,
+    "baselineHalf": 48,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 126,
+        "size": 192,
+        "T": 78,
+        "q": 1,
+        "lower": 114,
+        "ratio": 0.40625
+      },
+      {
+        "kind": "majority",
+        "score": 90,
+        "size": 126,
+        "T": 34,
+        "q": 1,
+        "lower": 92,
+        "ratio": 0.2698412698412698
+      },
+      {
+        "kind": "state",
+        "score": 126,
+        "size": 80,
+        "T": 3,
+        "q": 1,
+        "lower": 77,
+        "ratio": 0.0375
+      },
+      {
+        "kind": "scattered",
+        "score": 147,
+        "size": 124,
+        "T": 22,
+        "q": 1,
+        "lower": 102,
+        "ratio": 0.1774193548387097
+      }
+    ]
+  },
+  {
+    "B": 16,
+    "n": 4,
+    "baselineHalf": 84,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 234,
+        "size": 330,
+        "T": 142,
+        "q": 1,
+        "lower": 188,
+        "ratio": 0.4303030303030303
+      },
+      {
+        "kind": "majority",
+        "score": 150,
+        "size": 204,
+        "T": 22,
+        "q": 1,
+        "lower": 182,
+        "ratio": 0.10784313725490197
+      },
+      {
+        "kind": "state",
+        "score": 210,
+        "size": 154,
+        "T": 7,
+        "q": 1,
+        "lower": 147,
+        "ratio": 0.045454545454545456
+      },
+      {
+        "kind": "scattered",
+        "score": 243,
+        "size": 208,
+        "T": 42,
+        "q": 1,
+        "lower": 166,
+        "ratio": 0.20192307692307693
+      }
+    ]
+  },
+  {
+    "B": 20,
+    "n": 4,
+    "baselineHalf": 150,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 378,
+        "size": 528,
+        "T": 256,
+        "q": 1,
+        "lower": 272,
+        "ratio": 0.48484848484848486
+      },
+      {
+        "kind": "majority",
+        "score": 210,
+        "size": 312,
+        "T": 22,
+        "q": 1,
+        "lower": 290,
+        "ratio": 0.07051282051282051
+      },
+      {
+        "kind": "state",
+        "score": 390,
+        "size": 238,
+        "T": 20,
+        "q": 1,
+        "lower": 218,
+        "ratio": 0.08403361344537816
+      },
+      {
+        "kind": "scattered",
+        "score": 435,
+        "size": 360,
+        "T": 86,
+        "q": 1,
+        "lower": 274,
+        "ratio": 0.2388888888888889
+      }
+    ]
+  },
+  {
+    "B": 6,
+    "n": 5,
+    "baselineHalf": 30,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 51,
+        "size": 210,
+        "T": 242,
+        "q": 2,
+        "lower": 75,
+        "ratio": 1.1523809523809523
+      },
+      {
+        "kind": "majority",
+        "score": 26,
+        "size": 120,
+        "T": 36,
+        "q": 1,
+        "lower": 84,
+        "ratio": 0.3
+      },
+      {
+        "kind": "state",
+        "score": 34,
+        "size": 97,
+        "T": 10,
+        "q": 1,
+        "lower": 87,
+        "ratio": 0.10309278350515463
+      },
+      {
+        "kind": "scattered",
+        "score": 42,
+        "size": 120,
+        "T": 43,
+        "q": 1,
+        "lower": 77,
+        "ratio": 0.35833333333333334
+      }
+    ]
+  },
+  {
+    "B": 8,
+    "n": 5,
+    "baselineHalf": 70,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 90,
+        "size": 480,
+        "T": 866,
+        "q": 2,
+        "lower": 132,
+        "ratio": 1.8041666666666667
+      },
+      {
+        "kind": "majority",
+        "score": 43,
+        "size": 200,
+        "T": 49,
+        "q": 1,
+        "lower": 151,
+        "ratio": 0.245
+      },
+      {
+        "kind": "state",
+        "score": 58,
+        "size": 167,
+        "T": 20,
+        "q": 1,
+        "lower": 147,
+        "ratio": 0.11976047904191617
+      },
+      {
+        "kind": "scattered",
+        "score": 75,
+        "size": 280,
+        "T": 88,
+        "q": 1,
+        "lower": 192,
+        "ratio": 0.3142857142857143
+      }
+    ]
+  },
+  {
+    "B": 10,
+    "n": 5,
+    "baselineHalf": 130,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 135,
+        "size": 840,
+        "T": 2076,
+        "q": 3,
+        "lower": 204,
+        "ratio": 2.4714285714285715
+      },
+      {
+        "kind": "majority",
+        "score": 70,
+        "size": 470,
+        "T": 300,
+        "q": 2,
+        "lower": 198,
+        "ratio": 0.6382978723404256
+      },
+      {
+        "kind": "state",
+        "score": 114,
+        "size": 384,
+        "T": 138,
+        "q": 1,
+        "lower": 246,
+        "ratio": 0.359375
+      },
+      {
+        "kind": "scattered",
+        "score": 115,
+        "size": 570,
+        "T": 540,
+        "q": 2,
+        "lower": 218,
+        "ratio": 0.9473684210526315
+      }
+    ]
+  },
+  {
+    "B": 6,
+    "n": 6,
+    "baselineHalf": 90,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 59,
+        "size": 1080,
+        "T": 7036,
+        "q": 4,
+        "lower": 161,
+        "ratio": 6.514814814814815
+      },
+      {
+        "kind": "majority",
+        "score": 35,
+        "size": 480,
+        "T": 344,
+        "q": 2,
+        "lower": 197,
+        "ratio": 0.7166666666666667
+      },
+      {
+        "kind": "state",
+        "score": 43,
+        "size": 374,
+        "T": 140,
+        "q": 1,
+        "lower": 234,
+        "ratio": 0.37433155080213903
+      },
+      {
+        "kind": "scattered",
+        "score": 51,
+        "size": 620,
+        "T": 1224,
+        "q": 3,
+        "lower": 162,
+        "ratio": 1.9741935483870967
+      }
+    ]
+  },
+  {
+    "B": 8,
+    "n": 6,
+    "baselineHalf": 240,
+    "bestAmongFiveLargest": [
+      {
+        "kind": "full",
+        "score": 91,
+        "size": 3240,
+        "T": 42938,
+        "q": 6,
+        "lower": 342,
+        "ratio": 13.25246913580247
+      },
+      {
+        "kind": "majority",
+        "score": 59,
+        "size": 1080,
+        "T": 1204,
+        "q": 2,
+        "lower": 390,
+        "ratio": 1.114814814814815
+      },
+      {
+        "kind": "state",
+        "score": 83,
+        "size": 807,
+        "T": 499,
+        "q": 2,
+        "lower": 342,
+        "ratio": 0.6183395291201983
+      },
+      {
+        "kind": "scattered",
+        "score": 76,
+        "size": 1200,
+        "T": 1108,
+        "q": 2,
+        "lower": 462,
+        "ratio": 0.9233333333333333
+      }
+    ]
+  }
+]

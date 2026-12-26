@@ -1,0 +1,1 @@
+{'cases': 44, 'parentPoints': 16435, 'parentAPOccurrences': 59752, 'retainedEndpointPairs': 1052375, 'allWitnessesExceedHalfBox': True}

@@ -1,0 +1,8 @@
+'FourC.CRTCover.strong_exact' does not depend on any axioms
+'FourC.CRTCover.strong_safe' does not depend on any axioms
+'FourC.CRTCover.strong_bad22' does not depend on any axioms
+'FourC.CRTCover.coarse_bad8' does not depend on any axioms
+'FourC.CRTCover.same_profiles' does not depend on any axioms
+'FourC.CRTCover.same_sizes' does not depend on any axioms
+'FourC.CRTCover.low_bad1' does not depend on any axioms
+'FourC.CRTCover.high_safe4' does not depend on any axioms

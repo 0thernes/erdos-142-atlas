@@ -1,0 +1,9 @@
+{
+  "exception_residue_checks": 2040,
+  "unit_subgroup_checks": 1200,
+  "weighted_minor_inequality_checks": 2027,
+  "scattered_exact_padding_AP_success": 110,
+  "scattered_exact_padding_finite_miss": 0,
+  "no_good_orbit_finite_miss": 50,
+  "status": "PASS finite arithmetic controls; misses retained"
+}

@@ -1,0 +1,11 @@
+{
+  "exact_state_cells": 4608,
+  "diagonals": 9215,
+  "cap_triples": 1801,
+  "distinct_seams": 21,
+  "changed_seams": 20,
+  "exact_min": "5549792534996209973/9562136146560000000",
+  "lambda_cert": "580392545131/1000000000000",
+  "negative_controls": 2,
+  "status": "PASS"
+}

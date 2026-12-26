@@ -1,0 +1,1 @@
+{"cases": 44, "parent_points": 16435, "actual_APs": 59752, "retained_endpoint_pairs": 1052375, "gamma_AP_subtriple_counterexample": [264, 516, 768], "status": "PASS"}

@@ -1,0 +1,27 @@
+{
+  "reviewed_packet_manifest_sha256": "abb3a98d9d79ed089c9a2994ccacd4cad740093ba698927e2171984f6217a870",
+  "original_source_manifests": [
+    "a7b30a79de1d46707ad0490e99a42c3193c34dc548b92560572cf4d31fe565f1",
+    "61b6ef97fed93735a2419278cc24071d69a417483bf8add93dc805f9c8cdcc0b"
+  ],
+  "changes": [
+    {
+      "file": "parity-code/README.md",
+      "reviewed_packet_sha256": "5e91abdb46ecc745eb1eea5d8deaebe0addcccd492cb9a195f8ca0d6680009f5",
+      "public_sha256": "0e7bd14e8a51a68b1a124d53d4d18dd93ab2eb70df296474b3821bd05518d687",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "parity-code/verify.py",
+      "reviewed_packet_sha256": "af130efd0bcda2e3e47e8274a2800e9a726f7dcbe6b122954c34202cb41d356e",
+      "public_sha256": "9246f060a474455776551a9e9965f50dd3679129de433fb262ce02066b014b27",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "weak-gradient/README.md",
+      "reviewed_packet_sha256": "dad33690537498ff2abe58ff33bba353ef1ea238f77d9cb12c416d484e54f68a",
+      "public_sha256": "c433dca29acd685c5a03b140cded4f00dde763c12cc878d0534b94442d0daca3",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    }
+  ]
+}

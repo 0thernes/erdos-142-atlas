@@ -1,0 +1,28 @@
+{
+  "copied": {
+    "M": 24,
+    "T": [
+      12,
+      0
+    ],
+    "cells": 136,
+    "area": "17/72",
+    "triples": 39924,
+    "min_defect": "0"
+  },
+  "offset": {
+    "M": 16,
+    "T": [
+      8,
+      0
+    ],
+    "cells": 36,
+    "area": "9/64",
+    "triples": 1224,
+    "min_defect": "0"
+  },
+  "distinct_coordinate_polygons": 1138,
+  "strict_endpoint_pairs": 14884,
+  "strict_area": "61/256",
+  "status": "PASS"
+}

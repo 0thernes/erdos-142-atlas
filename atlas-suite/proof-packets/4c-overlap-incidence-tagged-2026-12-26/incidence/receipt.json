@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-26T00:57:10.067830+00:00",
+  "pythonOrdinaryAndOptimizedReplay": "byte equal",
+  "replaySha256": "16cf4cf8666cc3fc8383b2c33062628da3913172bb648d273ce588adc61efa59",
+  "witnessSha256": "e46a96451f96f85f4bc6faeec59f2c18e40082f1476ce6eabef896f215483a97",
+  "scope": "finite exact witnessed construction; conditional sparse-incidence target not established",
+  "hashPacketManifest": "981738443eff893c12225239c87364007baa7112ecf324fe8998d8202f4f1b93"
+}

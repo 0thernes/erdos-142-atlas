@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-26T00:54:14.079980+00:00",
+  "Lean": "4.36.0",
+  "compileExit": 0,
+  "freshKernelExit": 0,
+  "namedStandard": 3,
+  "namedAxiomFree": 1,
+  "sourceSha256": "b1b53e7960f46a9ad5416f8d1cf9984c854186a5da06f026ac8d0d7d51b822d9",
+  "oleanSha256": "7e1a171c8d45ffca6e454ef438d9c81118ebd749a1e671b3703897150c71c6b0",
+  "buildLogSha256": "eb2fa94e452eba9c3d4fcca245a7931f73471027a9fafaa93a1bdb22b5b110ba",
+  "freshOutput": "empty, process exit0",
+  "scope": "supporting structural lemmas; full proof analytical",
+  "ordinaryAndOptimizedExactReplay": "byte equal",
+  "replaySha256": "ad0cc38e7113398f319a066880a430cfc4cc916ca2c7fae396090e2bc89be4fd"
+}

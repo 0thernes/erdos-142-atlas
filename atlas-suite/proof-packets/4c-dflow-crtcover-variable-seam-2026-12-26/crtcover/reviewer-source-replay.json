@@ -1,0 +1,24 @@
+{
+  "eligibleFactorCounts": [
+    342,
+    4095
+  ],
+  "normalizedPairsSizeAtLeast9": 189000,
+  "actualMax": {
+    "18": 10,
+    "19": 10,
+    "20": 10,
+    "21": 10
+  },
+  "naiveMax": {
+    "18": 8,
+    "19": 8,
+    "20": 8,
+    "21": 8
+  },
+  "smallCyclicCaps": {
+    "3": 2,
+    "5": 2
+  },
+  "scope": "fixed (9,15) intersecting-period products, not all period45 words or beta3(D)"
+}

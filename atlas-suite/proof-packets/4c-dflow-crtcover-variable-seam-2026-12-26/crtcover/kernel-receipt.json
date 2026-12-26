@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-26T00:32:08.032009+00:00",
+  "Lean": "4.36.0",
+  "compileExit": 0,
+  "freshKernelExit": 0,
+  "freshOutput": "no output; tool process exit 0",
+  "axiomFreeNamedDeclarations": 8,
+  "fullCRTProof": "analytic",
+  "exhaustiveUpper": "exact independent Python",
+  "sourceSha256": "03c106a2209ce15011a641bda5a4a7fc944e2cc343321ef4fb87343ad3f50141",
+  "oleanSha256": "fd370a7c9c87a819003cef4abd93c060cae1aa80fde7ce259ce5732790125597",
+  "buildLogSha256": "ae7d64c638ab85d3dd1aa1df362a22944053b2682ba3405534b9443bbf7f84e4",
+  "exactOrdinaryAndOptimizedReplay": "byte-equal",
+  "directReceiptSha256": "48c91ee7c3f75b3c6724c0559532163b4fe130706e838d1497fe80729b32e473"
+}

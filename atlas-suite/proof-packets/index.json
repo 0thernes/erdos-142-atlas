@@ -311,6 +311,69 @@
       "scope": "Exact 1890 scalar cells and 81 axiom-free fresh Lean arithmetic declarations; independently reviewed analytic full single-bin even-radix restriction, lower coefficient greater than 2.5054 up to limiting support density .5809. Not a global bound or arbitrary thinning result.",
       "members": 16,
       "manifestSha256": "66b98c73692e55f7bb30c15a801387c3f44295e793ce51c995e51eedf0e747af"
+    },
+    {
+      "slug": "4c-parity-code-weak-gradient-2026-12-26",
+      "title": "4c: parity-code packing and weak gradient potential ceilings",
+      "scope": "Independent analytic review and exact controls for stated parity radius-distance and finite gradient fiber weak-potential architectures. No unrestricted 4c lower bound or improved construction.",
+      "members": 15,
+      "manifestSha256": "ede89f9d55745a71ce2b0e87f2e25b16d91874b902dc5babfae9ec4a70f2fb16"
+    },
+    {
+      "slug": "4c-half-translate-cover-2026-12-26",
+      "title": "4c: half-translate cover and positional-score entropy",
+      "scope": "Independent analytic review and exact continuous half-translate controls, plus positional-score entropy showing existence of a contaminated fibre under stated range conditions. No improved construction or unrestricted 4c bound.",
+      "members": 17,
+      "manifestSha256": "3a172f964cf941cc58eaa0428f9e6a3d4bd2b6102a396f951f52b6bd21f3d175"
+    },
+    {
+      "slug": "4c-dflow-crtcover-variable-seam-2026-12-26",
+      "title": "4c: exact shared-state CRT cover and variable seams",
+      "scope": "Independent exact finite architecture gain 10/45 versus 8/45, a scoped common-modulus transfer limitation, and exact variable-seam all-N construction weaker than benchmark. No improved global coefficient.",
+      "members": 25,
+      "manifestSha256": "93411f6f45865f12f06b7489aa8ad399ac5c3ecfdc250e43e0946d6a95410487"
+    },
+    {
+      "slug": "4c-local-gates-block-graph-2026-12-26",
+      "title": "4c: local mask gates, block score and rectangular graph barriers",
+      "scope": "Independent proofs and exact controls for restricted outgoing-residue convex masks, boundary-window potentials, fixed nonlinear block histograms, and arbitrary finite rectangular seam graph rate below .542. No global coefficient or arbitrary proper thinning claim.",
+      "members": 29,
+      "manifestSha256": "fd1681ac5cfc1c55598d41742641cf29a2d03d9aeb5b8099281943feb4dfb6d8"
+    },
+    {
+      "slug": "4c-every-fibre-binary-crt-2026-12-26",
+      "title": "4c: every-fibre obstruction, sharp binary threshold and stateful CRT language",
+      "scope": "General finite additive score stabilization; sharp binary-score threshold for a fixed same-histogram rectangle product; fresh Lean arbitrary-length radix45 integer AP-free language with stateful growth 6+sqrt(14). Fixed-radix lower bound weaker than Behrend; no new global coefficient.",
+      "members": 31,
+      "manifestSha256": "3796e2cd637d99be4b8c5a62d7131c920b23fd93ddde075d4d0760b103ee35fd"
+    },
+    {
+      "slug": "4c-thicklift-correlated-norm-2026-12-26",
+      "title": "4c: thick lift obstruction, correlated finite graph, selected norm parity",
+      "scope": "Exact all-dilation equal-histogram and equal-score counterexample, certified correlated graph outside rectangular closure, and selected central norm/parity-bin obstruction under explicit hypotheses. Actual correlated construction weaker than benchmark; no unrestricted 4c bound.",
+      "members": 28,
+      "manifestSha256": "3e04e308f364acde408fab42cfa28c0d3c9cd825cc897c7456f8282ebb7bcf4a"
+    },
+    {
+      "slug": "4c-contiguous-correlated-inverse-2026-12-26",
+      "title": "4c: super-half interval parity, reachable correlation, inverse cap",
+      "scope": "Exact selected central norm/parity contamination on contiguous super-half digit support under explicit hypotheses; actual closed reachable relation relaxes 15 full-band cap restrictions; exact fixed-weight rational cap optimum. No global improvement or unrestricted obstruction.",
+      "members": 27,
+      "manifestSha256": "3a46e7a56bebd8a1726d170d6bb1d047874894ba163d7910b61c6ab5a441de64"
+    },
+    {
+      "slug": "4c-overlap-incidence-tagged-2026-12-26",
+      "title": "4c: integral overlap hash, exact finite incidence, tagged-graph geometry",
+      "scope": "Position-specific integral rank for ordinary AP plus fourth word; exact retained finite witnesses and conditional sub-2 incidence transfer with explicitly unproved sparseness hypothesis; tagged source shifts and closed relations at unchanged weaker rate. No new global coefficient.",
+      "members": 33,
+      "manifestSha256": "c5a3f08ecf4133d8b90c7a18f85b0ae725ee36f2b5babcc939ebc7016e44c37d"
+    },
+    {
+      "slug": "4c-scattered-selected-all-even-2026-12-26",
+      "title": "4c: scattered selected parity entropy and all-even binary obstruction",
+      "scope": "Independently reviewed quantitative analytic entropy penalty for high-mass full norm/parity-score bins under strict scattered-support aspect margin, and all-even low-rank binary parity extension. No unrestricted lower bound, proper thinning obstruction or new global coefficient.",
+      "members": 17,
+      "manifestSha256": "2bbb3361b4a419d1cb3ba0ae1de3cd4d3071d71cb5ced893c6bfe9b2399ff9bc"
     }
   ]
 }

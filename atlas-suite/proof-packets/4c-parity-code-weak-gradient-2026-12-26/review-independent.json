@@ -1,0 +1,10 @@
+{
+  "quotient_pairs": 820,
+  "original_even_div4_noninjective_control": true,
+  "large_radius_prefix_two_label_control": true,
+  "ratio_checks": 4995,
+  "weak_grid_slices": 135,
+  "bad_prime_slices": 18,
+  "weak_ap_checks": 3852,
+  "status": "PASS"
+}

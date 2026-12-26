@@ -1,0 +1,1 @@
+{'ordinary3AP': 132013, 'ordinary4AP': 87771, 'overlapTwo': 219069, 'allAPplusFourth': 191506} 64

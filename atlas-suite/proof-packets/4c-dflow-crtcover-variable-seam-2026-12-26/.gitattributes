@@ -1,0 +1,2 @@
+# The source certificate is hash-pinned in the replay; preserve its original bytes.
+variable-seam/lower-cert.json -text !eol whitespace=cr-at-eol

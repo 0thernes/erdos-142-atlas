@@ -1,0 +1,40 @@
+{
+  "reviewed_packet_manifest_sha256": "ecfc5870f15dec6ddbde46bb0fdcb15618b5ed3e1daf317464ba907896cad144",
+  "original_source_manifests": [
+    "981738443eff893c12225239c87364007baa7112ecf324fe8998d8202f4f1b93",
+    "d68cad1d5db896a8fb06cdc16e2fc7eb3334c9ebcb599225389abff146b75147",
+    "0cf1b47ef648fef20418b13b5c98a6fafac87bbdc24cd3dc29bc9aa475b2e121"
+  ],
+  "changes": [
+    {
+      "file": "REVIEW.md",
+      "reviewed_packet_sha256": "a64cf06da2a4ef193743d40b9b6d78d305aa873ef714e5d6c123fb2658a0af07",
+      "public_sha256": "dc8608c6fc88eac9d2a7afd1e6f586aed31d6fa8e4ebdeabeea3ddd1a8da2300",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "incidence/README.md",
+      "reviewed_packet_sha256": "7add3dd1e43e6c065830034b56364f828c3aef9fbd7e235efefc4de6609042c1",
+      "public_sha256": "0e2e005a507156c4510c1878eeb89d7c3cf2714a5c9d32ba7ce35256fe7c37fa",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "overlap-rank/README.md",
+      "reviewed_packet_sha256": "88b7fc73ce79d686d6d4e8ee77775498c8a353de8dbe813bc51142fa09a82441",
+      "public_sha256": "2876c355861699b88f5f02aefdb50092a26f1f3cc819c977534d583b17c52b0b",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "overlap-rank/verify.py",
+      "reviewed_packet_sha256": "65df03033a9faca8f3b4bfc06d8daefee8c1f3f2e7cdc29adb9b228d7d3d0bf8",
+      "public_sha256": "4b1b4c55a261344dd16833c4c8bdab4a939b8e56b83a0db6ccd7182aa35dbb93",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "tagged-target/README.md",
+      "reviewed_packet_sha256": "ae8f26e758d77b8e9fe824ea8a9d558f6ea62b43ae1e55d67b469f2e67151737",
+      "public_sha256": "6d342adc328cbb01fd35ae9238c49cb427f887ef28792ec8edb8dec7d92f4d9f",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    }
+  ]
+}

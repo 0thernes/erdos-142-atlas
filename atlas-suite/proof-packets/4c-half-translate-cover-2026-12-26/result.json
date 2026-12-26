@@ -1,0 +1,1 @@
+{"copied_height": {"M": 24, "T": [12, 0], "cells": 136, "area": "17/72", "triples": 39924, "min_defect": "0"}, "cell_offset": {"M": 16, "T": [8, 0], "cells": 36, "area": "9/64", "triples": 1224, "min_defect": "0"}, "strict_shift": {"M": 32, "T": [0, 16], "retained": 122, "doubled_area": "61/256", "triples": 1815848}, "status": "PASS"}

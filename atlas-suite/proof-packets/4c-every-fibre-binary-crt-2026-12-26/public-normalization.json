@@ -1,0 +1,34 @@
+{
+  "reviewed_packet_manifest_sha256": "e144c2e45dfe3eb095a101da3a8e392b5db1bb06051d33184e70b66c7ddf4122",
+  "original_source_manifests": [
+    "956dc4349984a0e0c02c7f039d917fcce5d1be8b7cb4a20dddfe58e1909bcf6c",
+    "e5ff1119b88292471223f988d2a4d5d9ef61e7c35ee81336681ecc332a23181f",
+    "716952e7599caad856a87301ff6c973b97d536cea71995f810f6b614bf014f01"
+  ],
+  "changes": [
+    {
+      "file": "binary-sharp/README.md",
+      "reviewed_packet_sha256": "1a1a7eb796adf2a074c6a63a72ca958c91b7ffc35a9c2b576bea7bcdab7187ed",
+      "public_sha256": "2d8b254b89b03e4d9078bd1296ce555c7df053b8170cc9f96eb6a0b9b8e2db58",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "crt-automaton/AllLength.lean",
+      "reviewed_packet_sha256": "dc5316a4d263c3c2908b2d4a92a4648e9c5f115488252fd0b6f0878007c88a3e",
+      "public_sha256": "5b8326e9c5d5e540ce3988359f4a3eca6e80b4dbedd5a14c08daecddce5b9842",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "crt-automaton/CRTCarryRepair.lean",
+      "reviewed_packet_sha256": "208478aa295d8778019cdd40246d2812e1cb08d1eabf96eb50a4b2440bcdf0f8",
+      "public_sha256": "877859a9c854c939335794d8a84574d7e89885abececedf160152565f71372e5",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    },
+    {
+      "file": "crt-automaton/README.md",
+      "reviewed_packet_sha256": "876adb938bedd965ba58df305987dd6c95c8807e0c08bf57fe3d3d97bc832e57",
+      "public_sha256": "dea2aacb846366381364cc2763f1941a712b2e05ab39b2c310c64ea118e6cbe6",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Position-specific overlapping-window hash: integral AP rank and structured alteration
+
+26 December 2026 UTC. Private analytical proof and exact finite replay. The theorem concerns position-specific one-hot features, not position-independent window histograms, not universal separation of all score fibres, and not a global 4c improvement.
+
+## Integral singleton peeling
+
+Use base B≥2 and length n≥1. For each position of an adjacent window (length 2; for n=1 use its one digit) and each possible ordered local symbol, introduce a feature coordinate. A word has entry 1 exactly at its own window symbol at that position. The window position is part of the coordinate label. If among a collection of rows some window symbol occurs exactly once, its column restricted to those rows is a unit vector. Remove that row, recurse, and select the columns exposed. If all rows peel, these columns in peeling order form a triangular integer matrix with unit diagonal (a pivot may be nonzero only on already removed rows, not remaining ones). Thus columns span all integer row coordinates, and evaluating uniformly independently random weights on them gives a uniformly random score-vector on any finite abelian group G^k. Other weights merely add a translation conditional on their values.
+
+Every set of ≤3 distinct words peels completely, even for position-specific unary symbol features: some position distinguishes the rows, and any nontrivial partition of ≤3 items has a singleton. Recurse on the distinct remaining words. The same holds for adjacent windows because every differing digit is seen by some window.
+
+## Four rows containing an ordinary AP
+
+Let four distinct length-n words contain three forming an actual integer 3AP under radix-B positional encoding (not merely modular AP). They peel completely under adjacent-window features.
+
+Proof: n=1 follows since all digits distinct. Suppose n≥2 and no singleton window exists. Every window partition of four rows is either one group of four or two pairs. Every digit belongs to a window; thus each digit column is either common to all rows or split into two different symbols with a 2+2 pairing. On consecutive noncommon columns the pairing must agree: two different 2+2 pairings have singleton intersections in their joint window. Hence each maximal consecutive run of noncommon digit columns has a fixed pairing (the actual digit symbols may vary).
+
+For the three rows constituting the real AP, local second difference delta_i=x_i+z_i-2y_i satisfies delta_i+c_i=B c_(i+1), with c_0=c_n=0 and integer |c_i|≤1. Indeed each prefix positional residual is divisible by B^i because the full positional residual is zero; divide for the carries. Their bound follows inductively from |delta_i|≤2(B-1) and integrality: starting at zero, |delta_i+c_i|≤2B-1, so |c_(i+1)|≤1. A common digit column has delta_i=0; divisibility and |c_i|≤1<B force c_i=c_(i+1)=0. Each run therefore has zero carries at both boundaries (including word endpoints). The three encoded values within each run satisfy an ordinary integer AP equation internally. But across the four rows the run has exactly two distinct encoded values (same pairing throughout, distinct digit symbols at every noncommon position). An integer AP with at most two distinct terms is constant. A triple of three row indices cannot all lie in one two-element pairing class, so its run values cannot all be equal. Contradiction. Some noncommon column exists since the four words are distinct. A singleton window thus exists; remove its row and peel remaining ≤3. QED.
+
+This yields unit integral pivots, not merely real rank. Consequences: exact independent scores on every ordinary 4AP; on any two distinct ordinary 3APs sharing two vertices; and more generally one ordinary AP plus any fourth distinct word. Unary features on the actual 4AP [6,36,66,96] at base4 length4 have rank3 in all tested fields; adjacent windows have rank4. This escapes the previous specific position-additive rectangle identity, not a proof any particular deterministic adjacent score separates APs.
+
+## Sharp limitation for finite-width interactions
+
+For B≥3 and width r≥1 use length n=r+1. Consider four endpoints 0,2+2B^r,2,2B^r, shared midpoint 1+B^r. The two endpoint pairs respectively form proper APs with that midpoint. No width-r window sees both active digit positions 0,r. At every position the two endpoint-pair window multisets coincide. Any score F summing arbitrary position-specific width-r features into an abelian group satisfies F(0)+F(2+2B^r)=F(2)+F(2B^r). The five scores cannot be jointly independent in any nontrivial group. Four independent coordinates are verified in finite fields; for r≥2 the four-row AP-plus-fourth singleton theorem applies since the feature family contains all adjacent windows (their counts are linearly recovered from wider windows), and the stated relation gives the upper rank. For r=1 direct pivots in the explicit example give rank4. This is a limitation on AP pairs sharing ONE vertex. Position-independent profiles have further identifications not covered by the positive rank theorem.
+
+## Actual structured D-flow alteration interface
+
+Let P>D≥1, P odd; S subset of [0,P) of size s>0, periodically interpreted mod P; T the number of listed cyclic forbidden AP occurrences (x,x+d,x+2d) within S, 1≤d≤D. These are three distinct sites. Encode sites as radix words of common length with leading zeros. Choose independent uniform weights modulo any q≥1 on position-specific unary or adjacent symbols; define F(x)=sum corresponding weights. Fix a score target t. Triple independence gives exact expected retained size s/q and retained AP occurrence count T/q^3. Delete one site per remaining forbidden occurrence if necessary. Averaging proves a deterministic choice of weights and deletion with D-safe periodic word of density at least
+  beta_3(D) ≥ (1/P) max(0, s/q - T/q^3).
+Finite exhaustive search gives a constructive algorithm, not asserted efficient. Unary features suffice for the expectation; adjacent features supply the extra four-row property. For even P with d=P/2 allowed, repeated-endpoint triples require a different term q^-2; this theorem uses odd P.
+
+Choose q=max(1,ceil(sqrt(2T/s))); density≥s/(2Pq). If actual cyclic parents have s/P≥2^(-(c+o(1))*sqrt(log2 D)) and T/s≤2^(o(sqrt(log2 D))), structured score alteration retains the same coefficient c, on all D or dense logarithmic scales using canonical all-N transfer. In particular c=0 suffices for sub-sqrt-log loss. NO such growing family is proved here: the gate concerns actual sparse incidence, not merely few carry directions or a favourable parent density. This is a constructive sufficient interface for arbitrary proper correlated parents, not a global extremal result. It avoids exceptional-prime costs of coordinate-linear hash. Example ordinary AP (7,11,15) in base3 length3 has equal square score5, but coordinate-linear hash mod2 with random target has monochromatic probability1/4 (rank1), versus exact 1/8 for categorical hash.
+
+For ordinary AP incidence on finite S, write A_t for fixed retained score class and T_t for retained AP count from list of T proper APs. Adjacent-window hash gives exact mixed moment
+  E[|A_t| T_t]=T(3/q^3+(s-3)/q^4),
+  Cov(|A_t|,T_t)=3T(q^-3-q^-4).
+Each AP gives three terms of probability q^-3 and s-3 external vertices with probability q^-4. Two ordinary APs sharing two vertices both retained in fixed t have probability q^-4. No claim about wraparound four-row sets or all variance terms.
+
+## Evidence and replay
+
+verify.py checks exact singleton peeling:132013 ordinary 3APs,87771 4APs,219069 unions of two APs sharing two vertices,191506 AP-plus-arbitrary-fourth sets; six exact integral pivot uniformity tests over moduli2,3,4,6,8,9. Also64 base/width endpoint counterexamples over tested prime fields, the explicit exceptional linear square-shell AP and exact finite score mixed moments. These are regression controls; proof of arbitrary bases is above.
+
+OverlapHash.lean contains four supporting declarations: equal-column reset, two-value ordinary-AP degeneracy, endpoint relation, and finite pairing-switch singleton. These support lemmas do not purport to formalize the full run proof or alteration integration. Replay Lean4.36.0 build and leanchecker --fresh OverlapHash; py -3.12 -B verify.py and compare replay.json. No external input, priority claim, public edit or global coefficient improvement.
