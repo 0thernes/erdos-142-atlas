@@ -1,0 +1,152 @@
+{
+  "packets": {
+    "Dot-4c-Joint-Linear-Quadratic-Bins-2026-12-25": {
+      "original_manifest_sha256": "03379f705a63a47fd4a5bee48230b75b01163f58a2aa86114e21f5daeb34b1df",
+      "source_member_count": 23,
+      "copied": {
+        "README.md": {
+          "original_sha256": "645e05bf779a1d5e22622a09e91667b2ebc3a465a6c75e60f9c97f0bcc37a70e",
+          "packaged_sha256": "1357f6f40a9907a3e5e9a78fc65637de11608d3cf65625f4a72a32cc3a246516"
+        },
+        "JointLinearQuadraticBins.lean": {
+          "original_sha256": "3c6068643bb4a8223cdfc7b17583ac052759e9329850fc9617d75a7d01112ef1",
+          "packaged_sha256": "42bdc75bceefe29b428d38838caf96b821767cace276b765e07ac489bc5341eb"
+        },
+        "ScalarCertificate.lean": {
+          "original_sha256": "aeea55ac09870fda8a021c6c21d6a26b12c7d735827bf2f7c6a35fca7d1438f5",
+          "packaged_sha256": "7f81135e61cae793bf9f86e5b60a38d8bc65bae09fb4ce99ee92dce8283c6886"
+        },
+        "paper.tex": {
+          "original_sha256": "bee2240b37ef40098b5cf1eef0977ba32d3baadb12a8471429aa408c735b9c74",
+          "packaged_sha256": "9368cb62fbf83be084462ac76d98694eb880bbbd5bf754aa2cc633b8570353a8",
+          "before_prose_normalization_sha256": "8739aac6234a834e41ea65f03cdf53225547319b308f9e52dcc2ed30bc25192e",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        },
+        "verify.py": {
+          "original_sha256": "fce9528079456d7f56e24cc2c54314c46516b6f587b578fa4f7b9402e299b0d4",
+          "packaged_sha256": "d33a8bc8738b0459721c435a7e506661d204dd8660104e277e707d57cf6b41e0",
+          "before_prose_normalization_sha256": "f3b0ae96a2afbddc6c11713432c725dfa36ba4ba1d04721d30b679dc45c6260d",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        },
+        "replay.json": {
+          "original_sha256": "a0280feef5bd82e30238009f3bc0933831c562920aba55825a060135e7e4eec1",
+          "packaged_sha256": "b25535477e4a340463570872e72d9b4b0ff2a173ea95a72218e78eb3b9fe5f78"
+        },
+        "scalar-certify.py": {
+          "original_sha256": "25acab8897ca128869160c43c64f9d1c37458f7ed000739136a4ff4c3412fa9c",
+          "packaged_sha256": "4c235b99c3827c1ab323b4c165abde652ac685c3e3c3232bfcab34cc20b50d24"
+        },
+        "scalar-certificate.json": {
+          "original_sha256": "3bc60210ecbcc5752d8c06177268fee56f97e537ebbb4f7393e36570ceee18c6",
+          "packaged_sha256": "468b142dc926caa3f0891586b59c6e36e0583304d7fe3cb5ec04e4c01f330036"
+        },
+        "scalar-replay.json": {
+          "original_sha256": "d16c030c459f4761ad7622d276e80e004c0e6089ce287d9e10486fe22beedf9d",
+          "packaged_sha256": "981796e05cdad2b93785a366203deffeac7d10e5386dbc2ad07ade063298c7e1"
+        },
+        "verify-scalar.py": {
+          "original_sha256": "604daeedc41aafe4b975d24e56bb97f8213f94a15a6b2fcf6ef5ba8ddc233582",
+          "packaged_sha256": "dcd3dddae1c6cdcd700614debe35c57ead1ba6cc6db9403f32adf5a72e4fd926"
+        },
+        "scalar-independent.json": {
+          "original_sha256": "38dda9411a764b77c839c229ded3a64a4d5ee00b3a089b4ccd86949e55458798",
+          "packaged_sha256": "0fd909480094d4dcb4271b8d3be0091a8017c2e3e3c64594e481d33ea0c6c209"
+        },
+        "make-scalar-lean.py": {
+          "original_sha256": "1737bd9cf07aa948865a986225534e61954aaa6ad71e63e3cf1748d9647ef9fd",
+          "packaged_sha256": "3a147b1d10c4ee96780a6810f5e77ac1cd67a47a41fcdc34e11061263a25c824"
+        }
+      },
+      "omitted": [
+        "JointLinearQuadraticBins.olean",
+        "ScalarCertificate.olean",
+        "lean-build.log",
+        "lean-fresh-exit.txt",
+        "lean-fresh.log",
+        "paper.log",
+        "paper.pdf",
+        "scalar-lean-build.log",
+        "scalar-lean-fresh-exit.txt",
+        "scalar-lean-fresh.log",
+        "tectonic.log"
+      ]
+    },
+    "Dot-4c-Joint-KL-RedTeam-2026-12-25": {
+      "original_manifest_sha256": "2dce4c22cf72568826a031b87c918077e412fca2c68737f6db861a9277a4d54d",
+      "source_member_count": 1,
+      "copied": {
+        "REVIEW.md": {
+          "original_sha256": "bb1b83b2812253800fa2ce02a83a8d3ed88a00559a5bcd8c12cecb743ca695a5",
+          "packaged_sha256": "c120c59e21163a5b86f39a95a2b0d00e249cb3f989b7a67a21266bd803662da5",
+          "before_prose_normalization_sha256": "c3b68dbf89ef15be1ad4053f360bd57b49f054abe41d60e6ef0fd62388241521",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        }
+      },
+      "omitted": []
+    },
+    "Dot-4c-ShiftedCategoryDegeneration-2026-12-25": {
+      "original_manifest_sha256": "9c54a06a6eff2fffa835155c8375c50a71119e6a7c2b0741efc4f350beff5d3c",
+      "source_member_count": 3,
+      "copied": {
+        "README.md": {
+          "original_sha256": "3ef34b2251e86ebb68ceed2e22eb8db1806152baa8dd6b94726ab75840a1eaac",
+          "packaged_sha256": "3e679c35198a2d9becb1dd99ddfd151b5dd301bd221ae4afd1e97c93a360e594",
+          "before_prose_normalization_sha256": "02f03bb0238b16289dd718a04e7b1e812b8d2ff76b2cd2830e2c3ef9d50c2115",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        },
+        "verify.py": {
+          "original_sha256": "3d1db77fcbfd05e22646742deffbd0e34a36a38ab68383b6fc0f546ba50ac33a",
+          "packaged_sha256": "9d196b0d1df54b4f8d0c6c4cc8df2ad6bf97344aa60a07c5cbe27d848265f85b"
+        },
+        "result.json": {
+          "original_sha256": "6f43476e5bd0ef38d6d7bda38b9acfa6f83583e0c88b488228067047e9d19e08",
+          "packaged_sha256": "46460f91a45cec5840b6b9436d6419d79f47e5aa524a2e354170953a1d2d7930"
+        }
+      },
+      "omitted": []
+    },
+    "Dot-4c-ScoreAwareRankAlteration-2026-12-25": {
+      "original_manifest_sha256": "76f8171a9ccb60c1bd773f121047a8ca929aab539c8d9561317af690cb0eeb3d",
+      "source_member_count": 3,
+      "copied": {
+        "README.md": {
+          "original_sha256": "7d510aa78f074641738148b231b6900a98e6c5b805ccc28a8641a4555a6b377b",
+          "packaged_sha256": "515861263631674c1a88ec0245417b6c1a58da829959d51b9da6450225c9c25d",
+          "before_prose_normalization_sha256": "64bbebf090cef1da7c324e27e4d49089f6b7071cc61bfd264be1ff64d0c94402",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        },
+        "verify.py": {
+          "original_sha256": "c222b0455d07aadfc9ccd451ffbb38aaf364643146719b69602eb0114382a56e",
+          "packaged_sha256": "e5fef2751bc49dc00df89ed94b34bbeaf6bcb13b9c678a16f4773469dc37356a"
+        },
+        "result.json": {
+          "original_sha256": "6d475d92a896a335b4a677ce04d22fb668e64ace23dc0523c3482c0aae0f1008",
+          "packaged_sha256": "f10c6c8f8530b9abc9f785cbbf30cb8ce8cf2c4f8894f6b84f67d6ac946e3f93"
+        }
+      },
+      "omitted": []
+    },
+    "Dot-4c-CarryShuffleIncidence-2026-12-25": {
+      "original_manifest_sha256": "25516c379becb70ff597a36718480bac051bd872ba9db7b504220f24ca98b08b",
+      "source_member_count": 3,
+      "copied": {
+        "README.md": {
+          "original_sha256": "86e20925b219f96dc1843f1505a09c1329822ce9d731ef56ca56c7d29bfdc7f4",
+          "packaged_sha256": "efbebabf58b398b4d04806ecf21017205fabcdd48ea097dc01ee82ffbee2e75f",
+          "before_prose_normalization_sha256": "b6c5a1b4d344f05abd0d21eb8c40d1592f9bd27eb2ee356926b366df06c5e0ba",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        },
+        "verify.py": {
+          "original_sha256": "81a50f314f571e16fd311a93f621e1cb2a58686838b11590a502aa092e19b666",
+          "packaged_sha256": "c5bf99dcde831ece6e696088e9cc99178d74492f449b3a64e84b76b58a33611a"
+        },
+        "result.json": {
+          "original_sha256": "870aa95ed9265552c0abb358cdf36976c14bbd6cef73f0a30fae93bfa74abb5b",
+          "packaged_sha256": "510056a240660e91d168a34bd7e8760f363e5a9782b17e911722861370a40253"
+        }
+      },
+      "omitted": []
+    }
+  },
+  "scope": "Authored analytical proofs and exact finite arithmetic. Joint-KL RedTeam note is author-side review only; additional independent analytical check included. Prime number theorem and classical binomial/divisor estimates are cited classical facts."
+}

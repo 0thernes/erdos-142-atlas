@@ -1,0 +1,1 @@
+{"word_shuffle_controls": 722, "all_original_AP_checks": 3888, "all_score_shell_checks": 118, "largest_shell_incidence": [[2, 3, 4, 12, 0], [4, 2, 3, 8, 0], [6, 2, 3, 18, 6], [4, 3, 3, 16, 0], [6, 1, 4, 18, 6], [8, 2, 2, 8, 4]], "repeated_negative_carry_controls": 7, "status": "PASS"}

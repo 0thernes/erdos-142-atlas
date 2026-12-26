@@ -1,0 +1,40 @@
+{
+  "original_manifest_sha256": "fe7c67d61cf1390340a9ec1267b1abb53d5ccf05d18bc22709bb8b42bc9bdab0",
+  "source_member_count": 12,
+  "copied": {
+    "README.md": {
+      "original_sha256": "802281d2d4b5fbc0a9b3abb82cfda3b464ce9bd1e09cefc9ecf41d6d3eb37c32",
+      "packaged_sha256": "f4f4136e90739b17e54901060cd89bd45cc203fa0cd0c9cc6421d727abb25592"
+    },
+    "ScatteredNormLargestBin.lean": {
+      "original_sha256": "ce7d3d9548deca22d40a65f1078e8798836efb55e66f5849ff00291ef357c4a5",
+      "packaged_sha256": "ab04da31a2a08311000952ce866e6ef7ce3e50666271a868d2d951e293405b28"
+    },
+    "paper.tex": {
+      "original_sha256": "edfd27d3e9290e7c8c8b521d34aab47b97331ee9d403fadc996bcf3069ece5fd",
+      "packaged_sha256": "2ba3af836e5aa6a2a1ff6d93aeb5f63f1ee49b084e5c2135c35ad00d92dc7d9f",
+      "before_prose_normalization_sha256": "a6f04f25dd09c7fe09daeb1eec258400a4430aa50d553d510d9e1a6d2a2658b7",
+      "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+    },
+    "verify.py": {
+      "original_sha256": "951631791e640272c02b8b1bd9031ca9fc725e50b15df82de53227e86f2e7617",
+      "packaged_sha256": "601ba3fe903664b2e98f3fb7631bf270bf302292a3b4dbedec521b7b4c09ae6e",
+      "before_prose_normalization_sha256": "4a8c59b7b3a7114edc9b0cd9a83fff7cb9fab2cde82afebd002010cee14076f1",
+      "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+    },
+    "replay.json": {
+      "original_sha256": "9977bb06d915655542973f818e9b0d9767531c1e0d9e46de1d35c64344a86fe7",
+      "packaged_sha256": "678becc42efc2ead214ea177040a06bb120c32623ce3bb3fbf8b7a0ee3aac994"
+    }
+  },
+  "omitted": [
+    "ScatteredNormLargestBin.olean",
+    "lean-build.log",
+    "lean-fresh-exit.txt",
+    "lean-fresh.log",
+    "paper.log",
+    "paper.pdf",
+    "tectonic.log"
+  ],
+  "scope": "Authored selected norm-fibre analytical proof and exact finite arithmetic; no global bound."
+}

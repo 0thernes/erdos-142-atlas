@@ -1,0 +1,9 @@
+{
+  "exact_cells": 1890,
+  "coverage": "[1/100,5/4]",
+  "natural": "20859/10000",
+  "base2": "25054/10000",
+  "alpha": "5809/10000",
+  "endpoint_and_gap_controls": 2,
+  "all_pass": true
+}

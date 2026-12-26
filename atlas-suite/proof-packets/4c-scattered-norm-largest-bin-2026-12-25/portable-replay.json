@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "independent_semantic_match": true,
+  "result": {
+    "square_residue_controls": 999,
+    "gauss_orthogonality_controls": 5022,
+    "spacing_controls": 87024,
+    "finite_convolution_instances": 48,
+    "peak_bins_checked": 48,
+    "contaminated_peak_bins": 48,
+    "central_targets_checked": 12639,
+    "contaminated_central_targets": 12634,
+    "primitive_root_controls": 4911,
+    "two_square_count_controls": 2940
+  },
+  "complete_finite_results_match": true
+}

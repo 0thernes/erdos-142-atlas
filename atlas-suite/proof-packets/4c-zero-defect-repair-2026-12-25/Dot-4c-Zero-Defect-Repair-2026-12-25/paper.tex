@@ -1,0 +1,198 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Selected-fibre alteration]{A quantitative zero-defect repair criterion for selected digit-score fibres}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a precise alteration budget for one selected score bin,
+an exact local-matrix way to certify its progression degree, and
+a mixed-radix construction with nonzero but bounded repair cost.
+A dense reset-language countertrade forces failure of uniform
+all-bin positive-curvature repair there. No improved unrestricted
+Behrend coefficient is asserted.
+\end{abstract}
+
+\section{Exact selected-bin alteration budget}
+Let $A$ be a \emph{specific} finite selected score fibre of
+integer words, and let $K$ be a uniform upper bound on the number
+of ordered proper endpoint pairs $(x,z)$ in $A$ with
+$x+z=2y$ for each fixed $y\in A$.
+The requirement concerns this same fibre, not a typical
+midpoint or an average over unrelated bins.
+
+\begin{theorem}
+There is an AP-free subset $A'$ with
+\[
+ |A'|\ge \frac23|A|\min\{1,\sqrt{2/(3K)}\}
+\]
+when $K>0$; if $K=0$ then $A$ is already AP-free.
+\end{theorem}
+\begin{proof}
+Every unordered proper AP has a unique midpoint and two
+orientations. Its three vertices are distinct, so the number
+$H$ of AP hyperedges is at most $|A|K/2$. Independently
+keep each vertex with probability $p$. The expected number of
+kept vertices minus surviving hyperedges is
+$p|A|-p^3H\ge p|A|(1-p^2 K/2)$. Delete one vertex from
+each surviving hyperedge, costing at most that many vertices;
+the resulting size in some outcome is at least this expectation.
+Take $p=\min\{1,\sqrt{2/(3K)}\}$, for which the factor
+$1-p^2K/2\ge2/3$.
+\end{proof}
+The bound also holds for a rationally chosen $p$ with
+$p^2K\le2/3$ without invoking an approximate optimum.
+
+\paragraph{Asymptotic budget.}
+Suppose the parent word count is
+$\ge c_B(\lambda_B B)^n$ with $\lambda_B\to\lambda>0$
+and negligible prefactor loss on the chosen scale.
+A score range of at most $\operatorname{poly}(n) B^\eta$
+gives a selected bin of at least the corresponding average
+size. Suppose the required degree bound for \emph{that bin}
+is verified as $K\le C n^u B^v\kappa^n$,
+$\kappa\ge1$, with fixed exponents. Alteration gives
+base-two log-density loss bounded by
+\[
+ n\left(\log_2\frac1\lambda+\tfrac12\log_2\kappa\right)
+ +(\eta+v/2)\log_2B+o(n+\log B).
+\]
+Under actual all-$N$ interpolation at $B^n\sim N$ in log scale,
+optimization gives coefficient
+\[
+ 2\sqrt{\left(\log_2(1/\lambda)+\tfrac12\log_2\kappa\right)
+          (\eta+v/2)}.
+\]
+As usual, repeat with $D$ zeros appended to a word of length
+$2D+1$ for a $D$-safe periodic word, losing at most a constant
+factor. The coefficient is a sufficient construction bound and
+requires the stated score count, selected-bin degree and scale
+hypotheses. If $K$ grows like $B^{\epsilon n}$ for fixed
+$\epsilon>0$, this alteration estimate incurs a power-law
+loss, not a Behrend-scale budget. When $\eta=2,v=0$,
+the effective normalized rate is $\lambda/\sqrt\kappa$:
+the admissible degree growth may be quite close to one.
+
+\section{Certifying zero-defect branching}
+For a finite reset digit transducer, consider its exact
+integer AP triple-state carry graph. Let an additive score
+have a local edge feature $f(e,d)$ and let a state potential
+$\Phi$ define the local defect
+\[
+ \delta=f(e_X,x)+f(e_Z,z)-2f(e_Y,y)
+       +\Phi(\text{next})-\Phi(\text{previous}).
+\]
+If every relevant transition has $\delta\ge0$, then an
+equal-score reset AP has every local defect zero, by
+telescoping and summing nonnegative terms. This uses exact
+inequalities on actual integer transitions, not sampled
+or limiting continuous constraints without a bridge.
+
+Fix a midpoint digit word together with its state path.
+For its position $i$, define $M_i$ on endpoint-state pairs,
+carry, and a proper-endpoint flag, with entries the number
+of actual ordered endpoint digit pairs realizing a zero-defect
+transition for this particular midpoint digit and edge.
+The number of possible ordered endpoint paths is the
+root-to-accepting entry sum of the product
+$M_0\cdots M_{n-1}$. Dropping endpoint score membership is
+an upper bound. A common positive vector $w$ satisfying
+$M_i w\le\kappa w$ entrywise for all possible midpoint
+transitions gives the degree bound $C_w\kappa^n$,
+where $C_w$ is controlled by the root weight and accepting
+weights. If $C_w=O(B^v\operatorname{poly}(n))$ it contributes
+the exponent $v$ above. The proper flag and final carry zero
+give the exact count; overcounting nonproper paths is safe.
+
+For a quadratic local score $f(e,d)=a_e d^2+b_e d+c_e$,
+fix $y,e_X,e_Y,e_Z$, incoming and outgoing carries, and
+previous/next states. The radix equation expresses
+$z=2y+Be-c-x$. The zero-defect equation is then a univariate
+quadratic in $x$ with leading coefficient $a_{e_X}+a_{e_Z}$.
+If that sum is nonzero it has at most two real roots, hence
+at most two admissible integer roots. This is only a bound
+per fixed state/carry/edge choice: one must still sum actual
+choices in the matrices. If the polynomial is identically
+zero there may be order-$B$ endpoint choices.
+
+\section{An exact nontrivial repair example}
+Let $B=2b\ge4$ and $P=B^n$. Use lower digits in
+$\{0,\ldots,b-1\}$, together with one top ternary digit
+$e\in\{0,1,2\}$. Select a full squared-norm bin on the
+lower digits, leaving the ternary digit unscored. Every
+such selected set has exactly three integers over each
+allowed lower word.
+
+For an integer AP among these words the lower second
+difference is a multiple of $P$ and has absolute value
+$<P$ (the maximal lower value is
+$(b-1)(P-1)/(B-1)<P/2$). Hence the lower words form an
+ordinary AP. Their digits have second differences
+of absolute value $<B$, so this AP is carry-free within
+the lower word, and equal lower norm forces identical
+lower words. The only proper AP over a given lower word
+is the ternary $(0,1,2)$ triple. The selected fibre
+therefore consists of disjoint AP triples; its exact
+proper ordered degree is at most two and its maximum
+AP-free subset retains exactly two thirds. Choosing
+top digits $0,2$ attains it.
+
+The lower bin can have size
+$\ge b^n/(n(b-1)^2+1)$ by pigeonhole, giving a genuine
+all-length mixed-radix repair with one constant-radix
+coordinate. Relative to $3B^n$ the two-thirds deletion
+cost is constant, and the all-$N$ construction coefficient
+is the ordinary $\sqrt8$, not an improvement.
+
+\section{A failure of uniform all-bin curvature repair}
+On the even-tail-run reset language (central even singletons
+$C$ strictly within $(B/4,3B/4)$, odd pairs $TT$),
+let $B=20+44k$. The explicit carried trade
+\[
+ X=(a,a,t,u,c),\quad Y=(t,u,c,b,a),\quad
+ Z=(b,t,u,c,b)
+\]
+with $a=8+18k,b=10+22k,c=6+14k,t=19+42k,u=13+30k$
+has zero feature second difference for every additive
+actual return-block feature (its block histograms balance).
+In particular its total local defect is zero for any
+per-transition score with a telescoping potential.
+At the last position all three states are the central
+reset state with zero incoming and outgoing carry.
+The actual coordinate triple $(c,a,b)$ has nonzero
+endpoint difference and is an ordinary AP.
+If the local central edge score is quadratic with
+coefficient $a_C$ and every defect is nonnegative,
+this transition has defect
+$a_C(b-c)^2/2$ and potential difference zero.
+It must vanish, forcing $a_C=0$. Thus the central
+edge score is affine. The same conclusion holds for
+each feature that independently satisfies this
+nonnegative-defect condition.
+
+Now at even length $n$, the all-central constant word
+$y=(b,\ldots,b)$ has in its affine-score fibre both
+endpoints $x_i=b+e_i$, $z_i=b-e_i$, with paired deviations
+$e_{2j}=2r_j$, $e_{2j+1}=-2r_j$ and
+$|r_j|\le\lfloor(B-1)/8\rfloor$.
+These digits are central even, their sums coincide,
+and their AP is coordinatewise. Except for the all-zero
+choice they are proper. The single midpoint degree in
+this explicit bin is at least
+\[
+ (2\lfloor(B-1)/8\rfloor+1)^{n/2}-1.
+\]
+Consequently a degree bound of the form
+$\operatorname{poly}(n) B^v\kappa^n$ with constants
+cannot hold uniformly across all such affine central
+bins at growing $B,n$. This defeats the uniform-all-bin
+positive-curvature repair strategy on this untrimmed
+support. It does not assert that the largest selected
+bin has this degree, nor apply if additional
+non-affine features or cross-block state couplings
+are imposed. Those require a new selected-bin proof.
+\end{document}

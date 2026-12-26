@@ -1,0 +1,12 @@
+{
+  "reviewed_packet_manifest_sha256": "8c62c616642413569e69f2d983b273cc4b86036272cbd5565619ade2dd16dc33",
+  "original_source_manifest_sha256": "3a9d8b124ba888a4df0fa9f16afe0a0cbc7c751ee1701fb2d30c34c07db33f6e",
+  "changes": [
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "4a04a493a9eb5c1c8bf302e666262030e0ea0ff6fa8bc614c97689a46265f797",
+      "public_sha256": "33ebb322ce8b62d18325bc43623761bebabc59f4735caea9c3b8ee2f8a71b739",
+      "scope": "Unicode mathematical prose or terminal whitespace only; no changed statement or code tokens."
+    }
+  ]
+}

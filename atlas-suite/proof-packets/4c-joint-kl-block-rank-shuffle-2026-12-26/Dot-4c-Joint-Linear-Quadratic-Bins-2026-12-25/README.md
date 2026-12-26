@@ -1,0 +1,20 @@
+# Joint linear/quadratic full-bin architecture and 0.76 density exclusion
+
+25 December 2026 UTC. Private analytic and exact arithmetic research. No public edit, literature-priority claim or unrestricted 4c lower bound.
+
+## Main results
+For growing even radix B and arbitrary scattered digit supports of limiting density α∈(1/2,1), study one FULL joint bin of (sum d_i, sum d_i²), with state-independent additive scores. Integer-centered quadratic combined with the sum is equivalent. Four-digit equal-histogram carry trade gives exact padding mechanism.
+
+* Two-dimensional Fourier localization isolates bounded rational denominator and B^(-1),B^(-2) scaled arcs. Dense near-unit phase classification is exactly denominators 1,2,3,6, with universal parity U=V mod2 and in a dominant pair of mod-three digit residues excluding r, V−2rU=m(1−r²) mod3. Tilted local limits with exact lattice and conditioning on up to two minority digits give central-window contamination and exponential safe-bin mass penalty under strict aspect ratio margin.
+* Entropy-limited tilt theorem strengthens this: for τ=n/log B, any c0>0 with (1−α)/α+sqrt(2c0)<exp(−2/τ) gives exponential penalty e^(−c0 n)/(B³ n) for safe full bins. Low-KL tilt parameters are uniformly bounded by a dense-measure compactness argument; minority conditioning changes KL by o(1). For larger target KL truncate along the tilt ray at c0. Boundary means use at most two digit values.
+* Last-three-digit score multiplicity B^o(1) follows from the exact identity (x+y−2z)²+3(x−y)²=6Q−2T² and primitive roots of −3 plus divisor subpower bound. Combined with the entropy penalty, the explicit natural-log normalized architecture lower frontier is F2(α,τ)=log(1/α) sqrtτ+3/sqrtτ+0.5 sqrtτ·max(exp(−2/τ)−(1−α)/α,0)^2.
+* Quantitative result: F2 decreases with α. For any limiting α≤19/25=.76 (above half), independent exact rational interval proof gives F2>209/100 natural for all τ>0. The atanh bound on log2 then certifies base-two coefficient ≥251/100=2.51. This lies above the supplied incumbent target ~2.50533. Thus this restricted FULL two-score construction cannot beat that target with support density up to .76, even for arbitrary scattered supports/selected bins. No corresponding claim for larger density, odd radix, proper subsets, union of selected bins, arbitrary nonadditive/state-dependent features, or unrestricted 4c.
+
+## Exact arithmetic and finite evidence
+- verify.py: 179,717 primitive rational character controls found exactly the 14 exceptional rational centers (q=1,2,3,6); 6,007 primitive roots −3, 5,808 representation bounds, 8,000 three-score identities. 36 small exact joint convolution instances: 36/37 peak bins and 17,646/28,511 central targets padded by the finite chosen trades/conditioning. Finite misses are retained; no asymptotic claim inferred from sampling.
+- scalar-certify.py: exact rational adaptive certificate of 242 cells covering [1/100,1/2], with log(25/19) lower and exp(-2u) odd Taylor lower, outer tails and base-two conversion. scalar-certificate.json holds all cells/slacks; verify-scalar.py independently checks integer cross-products, coverage and conversion.
+- JointLinearQuadraticBins.lean: eight local arithmetic declarations (five axiom-free, three standard), ordinary and independent fresh exit0.
+- ScalarCertificate.lean: all 242 cell comparisons in 16 groups, adjacency coverage, tail and conversion inequalities, pure kernel decide (18 axiom-free declarations). Generated from exact certificate by make-scalar-lean.py. No native_decide or custom axioms. See fresh receipt.
+- The analytic proof and continuous interval logic remain ordinary rigorous proofs in paper.tex, not claimed fully Lean formalized. Tectonic AMS paper no TeX warnings, machine Fontconfig notice only.
+
+Reproduce Python with py -3.12 -B verify.py, scalar-certify.py, verify-scalar.py and make-scalar-lean.py. Compile each Lean file with lean +leanprover/lean4:v4.36.0 -o NAME.olean NAME.lean; LEAN_PATH=this directory; leanchecker +leanprover/lean4:v4.36.0 --fresh NAME. Build paper with tectonic --keep-logs paper.tex.

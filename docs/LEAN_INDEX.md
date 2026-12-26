@@ -24,13 +24,13 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 | Metric | Value |
 | --- | --- |
-| `.lean` files indexed | 1507 |
+| `.lean` files indexed | 1513 |
 | Lake projects | 43 |
-| Files in no Lake project | 707 |
-| `theorem` + `lemma` declarations | 24997 |
+| Files in no Lake project | 713 |
+| `theorem` + `lemma` declarations | 25119 |
 | Files with at least one real `sorry` | 12 |
 | Real `sorry` occurrences | 91 |
-| Files importing Mathlib | 212 |
+| Files importing Mathlib | 213 |
 | Files importing FormalConjectures | 1 |
 | Files using `native_decide` | 4 |
 | Files declaring a custom `axiom` | 0 |
@@ -84,7 +84,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `lean/palomar_z4_hadamard` | `leanprover/lean4:v4.35.0` | no | 4 | 88 | 0 |
 | `neon4-dossier/lean` | `leanprover/lean4:v4.35.0` | no | 27 | 701 | 0 |
 | `palomar-package` | `leanprover/lean4:v4.35.0` | no | 4 | 90 | 0 |
-| _(no Lake project)_ | _(none)_ | yes | 707 | 8952 | 61 |
+| _(no Lake project)_ | _(none)_ | yes | 713 | 9074 | 61 |
 
 - `grok-dossier/lean-ci` requires: formal_conjectures
 - `lab/behrend_4c_signed_asymmetric/lean` requires: none
@@ -956,6 +956,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean` | _(none)_ | _(none)_ | 11 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-hill112-2026-12-25/formal/Hill112.lean` | _(none)_ | _(none)_ | 12 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-joint-kl-block-rank-shuffle-2026-12-26/Dot-4c-Joint-Linear-Quadratic-Bins-2026-12-25/JointLinearQuadraticBins.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-joint-kl-block-rank-shuffle-2026-12-26/Dot-4c-Joint-Linear-Quadratic-Bins-2026-12-25/ScalarCertificate.lean` | _(none)_ | _(none)_ | 18 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-memory-envelope-signed-badstep-2026-12-25/Dot-4c-Edge-Feature-Circulation-2026-12-25/EdgeFeatureCirculation.lean` | _(none)_ | _(none)_ | 8 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-ordinary-residue-halffiber-2026-12-25/Dot-4c-Partial-Residue-Marker-2026-12-25/PartialResidueMarker.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-Odd-Shell-Rate-2026-12-25/OddShell.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
@@ -966,11 +968,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean` | _(none)_ | _(none)_ | 10 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/growing-period/GrowingPeriod.lean` | _(none)_ | _(none)_ | 17 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-scattered-norm-largest-bin-2026-12-25/Dot-4c-Scattered-Norm-Largest-Bin-2026-12-25/ScatteredNormLargestBin.lean` | _(none)_ | _(none)_ | 7 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-selected-bin-refined-full-rows-2026-12-25/Dot-4c-Selected-Norm-Bin-2026-12-25/SelectedNormBin.lean` | _(none)_ | _(none)_ | 4 | 0 | yes | not in any Lake project |
 | `atlas-suite/proof-packets/4c-selective-rank-m04-exact22-2026-12-25/Dot-M04-F7-Exact22-2026-12-25/F7Exact22.lean` | _(none)_ | _(none)_ | 5 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-single-norm-kl-frontier-2026-12-26/ScalarCertificate.lean` | _(none)_ | _(none)_ | 81 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-symbolic-coloring-2026-12-25/Dot-4c-CyclicColoringBridge-2026-12-25/CyclicColoring.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-symbolic-coloring-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean` | _(none)_ | _(none)_ | 14 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-ChecksumCapacity-2026-12-25/ChecksumCapacity.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-LabelSequence-2026-12-25/CellUnion.lean` | _(none)_ | _(none)_ | 3 | 0 | no | not in any Lake project |
+| `atlas-suite/proof-packets/4c-zero-defect-repair-2026-12-25/Dot-4c-Zero-Defect-Repair-2026-12-25/ZeroDefectRepair.lean` | _(none)_ | _(none)_ | 4 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B17/PairwiseMajorant.lean` | _(none)_ | _(none)_ | 19 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RankRounding.lean` | _(none)_ | _(none)_ | 6 | 0 | no | not in any Lake project |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RealCalibration.lean` | _(none)_ | _(none)_ | 5 | 0 | yes | not in any Lake project |
@@ -1750,7 +1756,7 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Files not in any Lake project
 
-707 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
+713 files lie outside the detected Lake projects. This table lists references in the build scripts and workflows inspected by the index. For Five Fronts, the index reads the module lists in `lab/five_fronts/replay.py` and the selected projects in `.github/workflows/five-fronts.yml`. Check the logs for the revision in question to establish whether a build passed. A blank entry leaves the build status undetermined.
 
 | Path | Declarations | `sorry` | Mathlib | CI driver reference |
 | --- | --- | --- | --- | --- |
@@ -1776,6 +1782,8 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-gamma-targets-2026-12-25/targets/CarryTargets.lean` | 11 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-hill112-2026-12-25/formal/Hill112.lean` | 12 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-joint-kl-block-rank-shuffle-2026-12-26/Dot-4c-Joint-Linear-Quadratic-Bins-2026-12-25/JointLinearQuadraticBins.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-joint-kl-block-rank-shuffle-2026-12-26/Dot-4c-Joint-Linear-Quadratic-Bins-2026-12-25/ScalarCertificate.lean` | 18 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-memory-envelope-signed-badstep-2026-12-25/Dot-4c-Edge-Feature-Circulation-2026-12-25/EdgeFeatureCirculation.lean` | 8 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-ordinary-residue-halffiber-2026-12-25/Dot-4c-Partial-Residue-Marker-2026-12-25/PartialResidueMarker.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-parity-lifts-2026-12-25/Dot-4c-Odd-Shell-Rate-2026-12-25/OddShell.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
@@ -1786,11 +1794,15 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/atg-labelled-carry/CarryInvariant.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/cyclic-product/CyclicProduct.lean` | 10 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-profile-geometry-2026-12-25/growing-period/GrowingPeriod.lean` | 17 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-scattered-norm-largest-bin-2026-12-25/Dot-4c-Scattered-Norm-Largest-Bin-2026-12-25/ScatteredNormLargestBin.lean` | 7 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-selected-bin-refined-full-rows-2026-12-25/Dot-4c-Selected-Norm-Bin-2026-12-25/SelectedNormBin.lean` | 4 | 0 | yes | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-selective-rank-m04-exact22-2026-12-25/Dot-M04-F7-Exact22-2026-12-25/F7Exact22.lean` | 5 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-single-norm-kl-frontier-2026-12-26/ScalarCertificate.lean` | 81 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-symbolic-coloring-2026-12-25/Dot-4c-CyclicColoringBridge-2026-12-25/CyclicColoring.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-symbolic-coloring-2026-12-25/Dot-4c-Universal-Additive-Score-2026-12-25/ScoreBarrier.lean` | 14 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-ChecksumCapacity-2026-12-25/ChecksumCapacity.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/4c-value-coupling-2026-12-25/Dot-4c-LabelSequence-2026-12-25/CellUnion.lean` | 3 | 0 | no | _not referenced by a CI driver_ |
+| `atlas-suite/proof-packets/4c-zero-defect-repair-2026-12-25/Dot-4c-Zero-Defect-Repair-2026-12-25/ZeroDefectRepair.lean` | 4 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B17/PairwiseMajorant.lean` | 19 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RankRounding.lean` | 6 | 0 | no | _not referenced by a CI driver_ |
 | `atlas-suite/proof-packets/auxiliary-2026-12-25/B19/RealCalibration.lean` | 5 | 0 | yes | _not referenced by a CI driver_ |
@@ -2475,6 +2487,6 @@ Read this as an inventory of the source tree, not as a proof of anything. A file
 
 ## Provenance
 
-- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1507 files.
+- Enumeration: every `.lean` file Git knows about (tracked, plus untracked-but-not-ignored), excluding `.lake` build output. 1513 files.
 - Lexer: `scripts/lean_source.py::mask_noncode`, the same masking used by `scripts/lean_sorry_fence_audit.py`.
 - Machine-readable twin of this document: `docs/LEAN_FENCE.tsv` (one row per `.lean` file).

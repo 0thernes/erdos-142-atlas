@@ -1,0 +1,5 @@
+# Group 40: scattered norm-bin contamination and strict score loss
+
+The exact source proof covers arbitrary scattered dense digit supports in even radix, under a strict logarithmic aspect/density margin. Largest full centered norm bins are contaminated, every sufficiently central nonempty full bin is contaminated by a tilted local limit, and every safe full bin has exponentially small mass relative to the naive bin scale. A strict existential gap above the naive density coefficient follows at densities satisfying alpha^3>(1-alpha)^2, not a bound against the incumbent or arbitrary constructions.
+
+Read analytic-review.md for the independent proof audit, including a bounded-length n=1 clarification. Exact finite replay retained all five finite central padding misses. Seven original fresh arithmetic reports hash-bound (four axiom-free), not a heavy rerun. Python 3.12: run python verify.py in packet directory; compare full stdout JSON to replay.json. Lean 4.36.0 and TeX commands in packet README. Logs, compiled artifacts and PDF omitted, no external data.

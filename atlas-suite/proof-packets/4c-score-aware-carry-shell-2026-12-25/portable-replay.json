@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "independent_semantic_match": true,
+  "result": {
+    "actual_digit_gadgets": 815,
+    "exact_padding_controls": 56753,
+    "tail_controls": 35747,
+    "status": "PASS"
+  }
+}

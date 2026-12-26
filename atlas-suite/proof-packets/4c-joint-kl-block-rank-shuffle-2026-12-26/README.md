@@ -1,0 +1,5 @@
+# Group 43: joint KL fibre exclusion, shifted block degeneration, rank alteration and shuffle incidence
+
+Four separately scoped authored results and an author-side red-team note. Independent exact Python replays matched all original receipts. Joint full linear+quadratic digit-score fibre exclusion gives base-two loss >2.51 for limiting support density ≤.76 under stated growing even radix assumptions, not proper subsets or unrestricted 4c. Block degeneration and random-prime rank alteration are conditional construction interfaces with no improved family. Digit shuffle gives genuine all-N classical 2sqrt2 with bounded AP incidence and exact fibre selection, not a record.
+
+Reproduction: in each nested proof folder, Python 3.12, python verify.py; compare replay.json or result.json. Joint also run scalar-certify.py, verify-scalar.py, make-scalar-lean.py in a disposable copy; regenerated cells and Lean source compared. Two original Lean arithmetic fresh receipts hash-bound (8 and 18 reports). See analytic-review.md for independent argument review. Logs, compiled binaries, third-party raw data and optional numerical searches excluded. No global coefficient claim.

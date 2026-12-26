@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "independent_semantic_match": true,
+  "packets": {
+    "Dot-4c-Selected-Norm-Bin": {
+      "status": "PASS",
+      "result": {
+        "exhaustive_selected_bins": 209440,
+        "large_selected_bins": 1200,
+        "exact_peak_controls": 882,
+        "successor_supports": 87372,
+        "affine_alignment_triples": 323190,
+        "centered_selected_bins": 816,
+        "partial_core_bins": 432
+      }
+    },
+    "Dot-C07-RefinedFullRowAudit": {
+      "status": "PASS",
+      "result": {
+        "status": "PASS",
+        "rows": 32768,
+        "height_entries_exact_Lean_match": 32768,
+        "height_data_source_sha": "49b5e0ced515fd1a102864e7a6eaf35996dcc1157697ff0e9cd15f8595442cec",
+        "profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+        "certificate_sha256": "aa4a4cf7fbceaeda367a0d4beeeaea6c7b76bc745ae96fd87b6c1b50dff2353e",
+        "ordinary_minimum_node_floor_gap": 1430,
+        "ordinary_curvature_max_negative": "138090121599253746067867066865207499329019043510966342227137448800984347890840119015795531/186557500716684863092459775302369308193946686577136712876682337652763616000000000000000000",
+        "ordinary_max_microcell_positive_jump_sum": "127831358291260669411722731264970187125240135586669541703927454221841079/5285981565096527760511221935061361494575301237329851412643840000000000000000000",
+        "selector_integrals": 118,
+        "incoming_calls": 65536,
+        "row_classes": {
+          "(True, 0)": 11201,
+          "(True, 2)": 1,
+          "(True, 1)": 5182,
+          "(False, 0)": 11119,
+          "(False, 2)": 294,
+          "(False, 1)": 4971
+        },
+        "exact_minimum_ratio": "351711513784087542021224833972413252559350022858144195696473411373407898730753/605857516598195588753080967794281606754996452524587962829946880000000000000000",
+        "ratio_row": 16384,
+        "exact_minimum_slack": "2778897093281865926530045052912244030088279264653445782740533/6126932641781424200108106679543003392000000000000000000000000000000000000000000000",
+        "slack_row": 16384,
+        "analytic_row_digest": "e85e64f87f10403023e5cefe07e3be465ca4432cb69b33d3eaf96925bf1ee288",
+        "integer_rows": 32768,
+        "integer_bin_file_hashes": [
+          "b6ff56d84f33bc66787e0ffa1d2e83a14854246a7b26e03add8baaa0223190c6",
+          "0351db858259a9290e96290e9c298844a85a33d394acea5b82219ea8fd7f63e4",
+          "3da6bb0e11225d421cf73a5cca3c860e476ad67500a8b0f2cccd8b7b93d4c299",
+          "11443b1732636c923ae9458eca102243d1d0ff7bd78bbea6aa7f0e0ee5842ac1",
+          "812a630901c646f6d24124135d98e35905ce799fc3579227f88490eab50cd12e",
+          "b155c0c30a5dcd1fe84d24cf3392f6154a0d6449bb41df40a94381a299ec7bc5",
+          "76d815d7f0822734b21f66347449d3e096631a85df3872236a3aaa83d037a368",
+          "7e100926030c6ff393bd1a6eb33874a34eb3415ac51547e2ad7ccd3234ebaa68"
+        ],
+        "integer_minimum_ratio": "215265656373667726966128400641374719/370816168558799850190950000000000000",
+        "integer_ratio_row": 16384,
+        "integer_minimum_slack": "10866138996533332839353/24000000000000000000000000000000000000000000",
+        "integer_slack_row": 16384,
+        "scope": "Independent exact row arithmetic and prefix overlap algebra, plus ordinary cell source bound. Actual profile theorem remains analytic and Lean binding requires row theorem."
+      }
+    }
+  }
+}

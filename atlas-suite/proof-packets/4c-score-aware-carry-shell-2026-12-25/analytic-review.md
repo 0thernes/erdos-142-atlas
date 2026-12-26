@@ -1,0 +1,10 @@
+# Independent review
+
+Let s be a nonnegative integer cap and k=s+1. If a stated cap is noninteger it may instead be replaced by floor(s). Assume d≥4k+4.
+
+- The four columns give residuals -B,+1,+B,-1 and carry itinerary 0,-1,0,+1,0; weighted sum is zero and the words differ. Their exact common histogram yields M=B^2/4+1, independent of role and lower endpoint a. Concatenating k copies preserves zero boundary carries and equal score.
+- For 0≤R≤(d-4k-4)w^2, perform Euclidean division R=t w^2+R0, 0≤R0<w^2. Since t≤d-4k-4, four-square expansion of R0 uses four nonnegative distances strictly less than w, and t+4≤d-4k. Zero-distance padding fills exactly d-4k slots. Both endpoints included, including the top exact quotient with R0=0. Thus the closed bad-score interval [kM,kM+(d-4k-4)w^2] really consists of complete shells containing a proper AP with k negative carries.
+- Low safe energies are at most k(w^2+1). The upper safe-score deficit is at most (4k+4)w^2 (dropping the favorable kM term). The common epsilon_d bounds both, and tends to zero as s=o(d) in the growing w regime.
+- For each fixed theta>0, any low energy word has at most epsilon_d*d/theta^2 coordinates at distance ≥theta w; high energy has at most epsilon_d*d/theta coordinates at distance ≤(1-theta)w because 1-(1-theta)^2≥theta. The remaining digits have proportion ≤(theta w+2)/(w+1), approaching theta as w grows. Summing over at most o(d) exceptional positions costs 2^o(d); their unrestricted choices are already absorbed by normalization by (w+1)^d. Both tails therefore have dth-root limsup≤theta. Only after taking limsup with theta fixed, let theta decrease to zero. Multiplication by two for tail union and by ((w+1)/B)^d for cube normalization does not alter the zero rate conclusion.
+
+No substantive gap found in the stated analytic argument. Conclusion concerns complete shells with score centered at interval lower endpoint, growing even radix, majority-width integer interval, and sparse negative carries. Not arbitrary selected subfibres, odd radix, other centers, nonlinear or multivariate scores, unrestricted 4c, or an actual improved constructive coefficient.

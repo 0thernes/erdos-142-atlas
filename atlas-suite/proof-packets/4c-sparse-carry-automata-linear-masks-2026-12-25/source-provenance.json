@@ -1,0 +1,45 @@
+{
+  "packets": {
+    "Dot-4c-SparseCarryStateAutomata": {
+      "original_manifest_sha256": "3b44508a7332c53728230d89cad6dc08d4ceb2789bf18a9eb839f0b06cbe2bbc",
+      "source_member_count": 3,
+      "copied": {
+        "README.md": {
+          "original_sha256": "793672e8c788feab28569842ea07b52d64210be7a58e54807dc16939210da2ae",
+          "packaged_sha256": "7549119b00104b1e00767674e887d6aee846dded6b5646ae7340b60bf9cded7b",
+          "before_prose_normalization_sha256": "93aff9d5bc0b862192e7ae7b2064d321b5a97150983c9a6f0aecefc21a39329c",
+          "normalization_note": "Unicode mathematical prose/whitespace only; no changed mathematical statements."
+        },
+        "verify.py": {
+          "original_sha256": "ea0dfeaaec8bdef72a4ca4e1c0f24cce243c039d5fad198f9250e21e684af0f1",
+          "packaged_sha256": "4c51baed67d55d469f91d1f386ed871dfc7c5d0aebc30c2c9e89be0326d5429d"
+        },
+        "result.json": {
+          "original_sha256": "94b9ae096f6ef9ce07cc97170a05c92689e8f830039f74517e42216c9f832eff",
+          "packaged_sha256": "959385029e94550017d4221783da9d7990ebcce0f9a7348f4c466843cb1a9f8a"
+        }
+      }
+    },
+    "Dot-4c-SparseCarryLinearMasks": {
+      "original_manifest_sha256": "4e5918d10c62732c205502751516cfcfefafa73b494f29089e30a60a98c05d43",
+      "source_member_count": 3,
+      "copied": {
+        "README.md": {
+          "original_sha256": "16dddafec592fc0e55360d0124b4f75719ad6b75deac5d977337708285bd2e79",
+          "packaged_sha256": "11fbdfa50640d493073b10a8d890c1a0d4914c6c2f7640dbb47b410c4839e4ff",
+          "before_prose_normalization_sha256": "edeaf87cd07a99d3353c86e42124d5a418f331b2b85b54b81e5873a839006af1",
+          "normalization_note": "Unicode mathematical prose/whitespace only; no changed mathematical statements."
+        },
+        "verify.py": {
+          "original_sha256": "4058dcf48100bb23bee75157db48e385181973abc68f94b87b4dd5990e0ed261",
+          "packaged_sha256": "5ca2158c4701b84b5ece80b0cf312a8f9b69a01343bbc0b81f1984bd43b2f695"
+        },
+        "result.json": {
+          "original_sha256": "5920315f280db3e3992b61a35c1a9a2f7ce8dbb0c3c5f470c0ce9e4467211a2d",
+          "packaged_sha256": "0ed97dc8387742054e45dd9d4a41225655ec157634fcfde67965c82dff2c6187"
+        }
+      }
+    }
+  },
+  "scope": "Original authored analytic proofs, exact finite controls only; optional numeric search excluded."
+}

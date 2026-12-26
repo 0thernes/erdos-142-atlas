@@ -1,0 +1,40 @@
+{
+  "original_manifest_sha256": "0dfb6d21296630e93131946c162fb00d8d2ea1d6c62277f5da15d54c52d0438f",
+  "source_member_count": 12,
+  "copied": {
+    "README.md": {
+      "original_sha256": "96155f48fd0b34a01dcb33f2772ffc195961dae8de6fb60572807c2627189f2b",
+      "packaged_sha256": "746fd4f6bdd89a6e04b0efcea47cc877c13bb751965d96a9ae0951aa33dc996e"
+    },
+    "ZeroDefectRepair.lean": {
+      "original_sha256": "16c18c112114ae2b3098ab718457ee797eb40f626f2f8cc6421cc8a5dd391dd2",
+      "packaged_sha256": "bcfd2490dfb14722984eeaec473d0b7611f433b68067f3d1d4001ecb601f0aa6",
+      "before_prose_normalization_sha256": "6b908803855909f584506e2d7bd614b8d1789a82144df388f9a30eed353630eb",
+      "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+    },
+    "paper.tex": {
+      "original_sha256": "806d0e47fa70601c405a7ce0ede4de377c2913dc0b04bf5f44fbf01270db7e33",
+      "packaged_sha256": "5bf23abe9db6e4a692af8588dca704d58f61b205bf56e4df7d3865a63e1a8056"
+    },
+    "verify.py": {
+      "original_sha256": "6367c28ec2866a463d9ddf2c2a6044e1787f702673db6fc4e2b913bb86a32447",
+      "packaged_sha256": "90ae14d55c9c9d77179eac58414ceabd5c8a8e98f1da926bc69f834a4c402706",
+      "before_prose_normalization_sha256": "e90ce54361a9547bccdc0ced68c38c4c1b9f8eaca40fd8b4f3c0b1b999531cca",
+      "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+    },
+    "replay.json": {
+      "original_sha256": "920586b4cf4fb9e0e8d7d0609b9e18e4ebfc84658e9e85e501179e4aeff1dbad",
+      "packaged_sha256": "87dc0a6a5afb359be5f2c476ba380848e46540614dc9f18828563b5164755d84"
+    }
+  },
+  "omitted": [
+    "ZeroDefectRepair.olean",
+    "lean-build.log",
+    "lean-fresh-exit.txt",
+    "lean-fresh.log",
+    "paper.log",
+    "paper.pdf",
+    "tectonic.log"
+  ],
+  "scope": "Authored selected-fibre zero-defect analytical theorem and exact finite arithmetic controls; no global bound."
+}

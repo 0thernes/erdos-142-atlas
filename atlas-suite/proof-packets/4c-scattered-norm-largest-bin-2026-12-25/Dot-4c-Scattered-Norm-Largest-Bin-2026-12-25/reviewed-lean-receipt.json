@@ -1,0 +1,28 @@
+{
+  "source_manifest_sha256": "fe7c67d61cf1390340a9ec1267b1abb53d5ccf05d18bc22709bb8b42bc9bdab0",
+  "source_build_receipt_sha256": "64d7a0456dd2793bf994fa5af900b6cec1a53fd0ef5b2604cfb8edf34d899e02",
+  "fresh_exit_receipt_sha256": "996e2504a789d8f025121cca1963d6d11a4c558838e3da67569f7bca3f4db7f3",
+  "fresh_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fresh_exit": 0,
+  "reports": {
+    "square_parity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "even_four_trade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "padded_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mod_nine_fibre": [],
+    "density_threshold_58": [],
+    "density_threshold_57": [],
+    "density_threshold_56": []
+  },
+  "scope": "Original manifest-bound fresh arithmetic receipt verified; no additional heavy rerun."
+}

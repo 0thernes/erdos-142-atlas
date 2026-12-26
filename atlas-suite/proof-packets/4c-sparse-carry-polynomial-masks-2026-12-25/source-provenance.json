@@ -1,0 +1,21 @@
+{
+  "original_manifest_sha256": "3cd8f0cb7492df24eb970274271e3878c419792323fb2c80c3ac868fdf73e559",
+  "source_member_count": 3,
+  "copied": {
+    "README.md": {
+      "original_sha256": "91c9c96a052d9b85d94659f65893cff3867f06dcc5d3eac4f723a469b05bcae5",
+      "packaged_sha256": "25f1f9c9d94f8118c7a282ecf7a615a9f01135e37867254bec9d1db562f3b7a2",
+      "before_prose_normalization_sha256": "b6ee1d5501b8908ebd0eabc0f6e58bab976cc80da8d60f9cf4f90385a814d3c8",
+      "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+    },
+    "verify.py": {
+      "original_sha256": "d51bec18ba9b953bc6fc16ade8677ed0fc60c97a36f599c3172fb51e082847da",
+      "packaged_sha256": "67eedff7bbb9567d81c8b82ab362a12a96ad68e3beef41ed8473f9faa1beeeae"
+    },
+    "result.json": {
+      "original_sha256": "e92efd3d6a500664ac20c556789a5b567fcb6ec52e57622ca703e85fdbd69cbd",
+      "packaged_sha256": "073c5f6fe4079d77d7d6719ffe74c9233d8e6b9288427d6d8a195bd7f1fa0796"
+    }
+  },
+  "scope": "Authored polynomial-mask analytic theorem and exact finite controls; no global bound or Lean."
+}

@@ -1,0 +1,659 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Joint digit-score fibres]{A strict selected-bin loss for joint linear and quadratic digit scores on dense scattered supports}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+For scattered dense supports at growing even radix, we prove a
+central-window contamination theorem and an exponential mass
+penalty for AP-free full joint digit-sum and squared-norm fibres.
+The proof tracks the exact two-dimensional parity and mod-three
+lattices. It gives a strict gap above the naive density-based score
+coefficient under a stated aspect-ratio margin, not an unrestricted
+bound or a numerically optimized record comparison.
+\end{abstract}
+
+Use least significant first digits, ordinary radix $B$, natural
+logarithms, and $e(t)=\exp(2\pi i t)$. Let $B\to\infty$ through
+even integers, $S_B\subseteq[0,B)$, $s=|S_B|$, and
+$s/B\to\alpha\in(1/2,1)$. For a uniform digit $d\in S_B$,
+let $\mu_B$ be the law of the integer vector $(d,d^2)$.
+The full joint fibre $A_{U,V}$ at length $n$ consists of all
+words over $S_B$ whose digit sum is $U$ and squared norm is $V$.
+Its relative mass is $\mu_B^{*n}(U,V)$.
+An integer-centered quadratic score, when combined with the
+linear score, is equivalent to this score pair by an invertible
+linear change of target and a length-dependent constant.
+
+Throughout the analytic argument assume $n=n(B)\to\infty$ and
+the strict margin
+\[
+ \liminf_{B\to\infty}\frac{n}{\log B}
+                 \log\frac{\alpha}{1-\alpha}>2. \tag{H}
+\]
+Denote $Z=(d/B,d^2/B^2)\in[0,1]^2$ and its mean by $\mu_0$.
+
+\begin{theorem}[Joint central-window contamination]
+There exist constants $\delta,c,C>0$, depending on the density
+and aspect-ratio margins, such that for all sufficiently large
+$B$, every nonempty full joint fibre with
+\[
+             \left\|(U/(nB),V/(nB^2))-\mu_0\right\|\le\delta
+\]
+contains a proper carried ordinary integer AP. Every AP-free
+full joint fibre has mass at most $C e^{-cn}/(B^3n)$.
+\end{theorem}
+
+\section{Carry trade and exact lattices}
+Any support of size $>B/2$ contains an antipodal pair
+$a,b=a+B/2$ and adjacent pair $u,v=u+1$ by the respective
+disjoint pairings. The length-four words
+\[
+ (b,u,a,v),\qquad(a,v,b,u),\qquad(b,v,a,u)
+\]
+have identical whole digit histograms and second differences
+$(B,-1,-B,1)$. Thus they form a proper carried ordinary
+integer AP with common joint score $(U_0,V_0)$. Appending
+identical padding words preserves this AP. Representability
+of $(U-U_0,V-V_0)$ by $n-4$ digits proves contamination.
+
+The universal lattice condition is $V\equiv U\pmod2$.
+If all support digits lie in the two mod-three classes other
+than $r$, an additional condition at length $m$ is
+\[
+       V-2rU\equiv m(1-r^2)\pmod3. \tag{L}
+\]
+A digit in the missing class $r$ changes the right side by
+$-1$. These are actual necessary congruences, not heuristic
+parity conditions. The analysis below proves that in the
+stated regime the corresponding local limits are positive
+at compatible central targets.
+
+\section{Two-dimensional major arcs}
+Put
+\[
+ \phi(t_1,t_2)=s^{-1}\sum_{d\in S_B}e(t_1d+t_2d^2),
+ \qquad
+ \psi(t_1,t_2)=B^{-1}\sum_{d=0}^{B-1}e(t_1d+t_2d^2).
+\]
+\begin{lemma}[Full sum localization]
+For each $\epsilon>0$, all sufficiently large $B$ have the
+following property: if $|\psi(t_1,t_2)|\ge\epsilon$, then
+\[
+ t_1=b/q+v/B,\qquad t_2=a/q+u/B^2
+\]
+on the two-dimensional circle, with $(a,q)=1$, and
+$q,|u|,|v|$ bounded by constants depending only on $\epsilon$.
+\end{lemma}
+\begin{proof}
+Dirichlet pigeonhole approximation yields $(a,q)=1$,
+$q\le\lfloor B^{3/2}\rfloor$,
+$|\beta|=|t_2-a/q|\le1/(q\lfloor B^{3/2}\rfloor)$.
+Quadratic differencing, in which the linear coefficient
+is irrelevant to the absolute bound, gives
+\[
+ B^2|\psi|^2\le B+2\sum_{h=1}^{B-1}
+                 \min\{B,(2\|2t_2h\|)^{-1}\}.
+\]
+Reduce $2a/q$ to denominator $q'\ge q/2$.
+Within successive blocks of at most
+$\lfloor q'/4\rfloor+1$ integers $h$, distinct phases
+$2t_2 h$ have circular separation at least $1/(2q')$:
+their rational differences have distance at least $1/q'$,
+and the perturbation is at most half this because
+$|2t_2-a'/q'|\le2/(q')^2$.
+Distance shells give $O(B+q'\log(2q'))$ per block.
+Thus
+$|\psi|^2\ll q^{-1}+\log(2q)/B+q\log(2q)/B^2$,
+which tends to zero for $q\ge(\log B)^2$ in the
+Dirichlet range.
+
+Now assume $q<(\log B)^2$. Split by residue $d=r+qk$.
+On a progression of length $N=B/q+O(1)$ the nonconstant
+quadratic coefficient is $A=\beta q^2$; the linear
+coefficient is arbitrary. For $1\le h<N$ we have
+$|2Ah|=O(B^{-1/2})$, so no circular wrap occurs.
+Differencing that progression yields
+\[
+ |S_N|^2\le N+2\sum_{h=1}^{N-1}
+                     \min\{N,(4|A|h)^{-1}\}.
+\]
+Put $u=\beta B^2$. If $|u|\ge1$, then
+$|A|N^2\asymp |u|$, and $|u|/N=O(B^{-1/2})$.
+Splitting the harmonic sum at a constant multiple
+of $N/|u|$ shows
+$|S_N|^2/N^2\ll N^{-1}+(1+\log|u|)/|u|$.
+This is uniform in the linear coefficient.
+Thus $|\psi|\ge\epsilon$ forces $|u|$ bounded.
+
+On each residue progression, the geometric factor
+$e(qt_1k)$ has partial sums bounded by
+$\min(N,O(\|qt_1\|^{-1}))$. Its multiplying factor
+$e(\beta(r+qk)^2)$ has total variation $O(1+|u|)$.
+Summation by parts and averaging the progressions
+therefore force $\|qt_1\|=O(q/B)$ when $|\psi|\ge\epsilon$.
+Choose $b\in\mathbb Z$ with $t_1=b/q+v/B$ and bounded $v$.
+
+Finally the normalized residue Riemann sums give
+\[
+ \psi(t_1,t_2)=q^{-1}G(b,a;q)\int_0^1 e(vx+ux^2)dx
+                    +O(q/B),
+\]
+uniformly for bounded $u,v$. The Gauss sum
+$G(b,a;q)=\sum_{r\bmod q}e((br+ar^2)/q)$ satisfies
+$|G|^2\le2q$, by differencing over residue classes:
+the inner complete sum vanishes unless $2ah\equiv0\pmod q$.
+Since $(a,q)=1$, at most two residues contribute.
+This forces bounded $q$ and proves the localization.
+\end{proof}
+
+\begin{lemma}[Classification of near-unit centers]
+For support density bounded below above $1/2$, within the
+bounded arcs of the previous lemma, a sequence with
+$|\phi|\to1$ must have $(u,v)\to(0,0)$ and a rational
+center of one of the following kinds:
+\begin{enumerate}
+\item the origin, or the universal parity center $(1/2,1/2)$;
+\item a denominator-three center $(b/3,a/3)$,
+$a=1,2$, where the support is asymptotically concentrated
+on the two classes other than $r=-b/(2a)\pmod3$;
+\item the preceding center plus $(1/2,1/2)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Pass to fixed $a,b,q$ and limits of bounded $u,v$.
+For each residue modulo $q$, take weak limits of the
+measures putting mass $1/B$ at $d/B$ for allowed digits
+in that residue. They are dominated by Lebesgue measure
+divided by $q$, by comparison with the full residue grid.
+Their total mass is $>1/2$.
+A unit-modulus average requires all its mass to have the
+same phase $e((a r^2+b r)/q+u x^2+v x)$.
+If $(u,v)\ne(0,0)$, each residue has only finitely many
+preimages of a fixed phase, hence measure zero.
+Therefore $u=v=0$ and more than half of the residues
+must solve one congruence $a r^2+b r\equiv c\pmod q$.
+
+A prime $p\ge5$ dividing $q$ allows at most two roots
+modulo $p$, since $(a,q)=1$. If $4\mid q$:
+when $b$ is even the parity condition fixes half the
+residues, and when $b$ is odd shifting $r$ by two changes
+the polynomial by two modulo four, so again at most half.
+If $9\mid q$, modulo three the quadratic either has two
+distinct simple roots (each has one lift modulo nine),
+or at most one double root (at most three lifts); in either
+case at most three out of nine residues qualify.
+The simple-root lift follows by substituting $r+3j$.
+Thus $q\in\{1,2,3,6\}$.
+For $q=2$ unit phase on more than half requires both
+coefficients odd, the universal parity center.
+For $q=3$, completing the square gives
+$a(r-r_0)^2-a r_0^2$ with $r_0=-b/(2a)$, so the larger
+phase class consists of two residues other than $r_0$.
+For $q=6$, the mod-two part must be the universal parity
+character and the mod-three part one of these quadratic
+centers, by the Chinese remainder decomposition.
+Concentration on the larger class follows from the
+equality condition for the limiting phase average.
+\end{proof}
+In particular two different missing mod-three residues
+cannot simultaneously have asymptotically full support
+mass: their common class has density at most $1/3$.
+
+\section{Uniform tilted local limit}
+For a real tilt vector $\theta\in\mathbb R^2$ weight the
+digit $d$ proportionally to $\exp(\theta\cdot Z)$.
+Its characteristic function is $\phi_\theta$,
+mean $\mu_\theta$, and normalized covariance $\Sigma_\theta$.
+
+\begin{lemma}[Uniform joint local limit]
+Under (H) there is $\theta_0>0$ such that for
+$\|\theta\|\le\theta_0$ and $m=n-O(1)$, every mass of
+the sum of $m$ tilted integer score vectors is
+$O(B^{-3}/m)$.
+Moreover, at a target vector whose normalized components
+$(U/B,V/B^2)$ differ from $m\mu_\theta$ by $O(1)$,
+the probability is positive for all sufficiently large $B$
+in either case:
+\begin{enumerate}
+\item every mod-three digit class has unweighted mass
+at least $n^{-1/3}$, and $V\equiv U\pmod2$;
+\item the support lies in two classes modulo three excluding
+$r$, and both parity and (L) hold.
+\end{enumerate}
+These conclusions also hold for dense subsets having
+the same limiting density and margin.
+\end{lemma}
+\begin{proof}
+Choose $\alpha_*<\alpha$ and small $\epsilon>0$ so
+$\rho=(1-\alpha_*+\epsilon)/\alpha_*<1$ with
+$\liminf(n/\log B)\log(1/\rho)>2$.
+Outside the finitely many bounded arcs of full-sum
+localization, $|\psi|<\epsilon$, hence $|\phi|\le\rho$.
+Small bounded tilts change the characteristic function
+uniformly by $O(\|\theta\|)$ (the weights are comparable),
+so by reducing $\theta_0$ retain a strict exponent margin.
+Parseval gives $\int_{[0,1]^2}|\phi_\theta|^2=\sum p_d^2
+\ll1/B$ because the joint vectors are distinct.
+Consequently the integral of $|\phi_\theta|^m$ off
+the arcs is $o(B^{-3}/m)$.
+
+Within the arcs, outside fixed small neighborhoods of
+the near-unit centers, the classification lemma gives
+a uniform gap below one; comparable tilt weights transfer
+this gap via the pair-phase identity
+$1-|\phi|^2=\mathbb E(1-\cos(\text{phase difference}))$.
+Each arc has area $O(B^{-3})$, so their contribution
+is negligible.
+
+Covariance of $Z$ is uniformly bounded below as a
+positive matrix on dense supports and comparable tilt
+weights. Otherwise take a subsequence of unit directions,
+normalized digit measures and their variances tending to
+zero. The limiting nonzero linear combination of $x,x^2$
+would be constant on a set of positive Lebesgue measure,
+impossible for a nonconstant polynomial. Boundedness of
+$Z$ gives the uniform upper bound.
+The same argument applies to a residue phase class
+containing a fixed positive fraction of the support.
+
+Near a rational center use the phase class of maximal mass
+(one of at most six, hence of positive relative mass at
+the relevant denominators). Restrict the pair-phase identity
+to pairs in that class. For small fixed
+$\|(v,u)\|$ it gives
+$|\phi_\theta|\le e^{-c(v^2+u^2)}$
+using the covariance lower bound inside the class.
+The change of variables has Jacobian $B^{-3}$,
+so integration gives the claimed uniform mass upper bound.
+
+In case 1 every denominator-three phase center, and its
+parity translate, has a singleton residue class of mass
+at least $n^{-1/3}$ and a complementary phase class of
+mass bounded below (one residue class can contain at most
+$(B/3+1)/s$ of the unweighted mass). On a sufficiently
+small neighborhood the phase separation remains bounded
+below. With comparable tilt weights this gives
+$|\phi_\theta|\le e^{-c n^{-1/3}}$, negligible after
+raising to power $m$. Only the origin and universal parity
+center contribute, adding equal terms for compatible
+targets.
+
+In case 2 the two allowed residue classes both have
+mass bounded below by density above $1/2$. The only
+possible near-unit centers are the origin, parity,
+the two denominator-three characters with missing
+class $r$, and their two parity translates.
+At these centers the character is constant on the
+whole support, so shifting to a small neighborhood
+gives exactly the origin integral multiplied by a phase.
+For compatible targets (L) and parity make all six
+phases one. The other centers have uniform gaps.
+
+It remains to evaluate the origin integral. For
+$w=(v,u)$ Taylor expansion gives
+\[
+ e(-w\cdot\mu_\theta)
+       \phi_\theta(v/B,u/B^2)
+  =1-2\pi^2 w^T\Sigma_\theta w+O(\|w\|^3),
+\]
+uniformly by bounded $Z$. Rescale $w=h/\sqrt m$.
+For the specified targets the residual inversion phase
+tends uniformly to one on bounded $h$. The integrand
+has Gaussian domination and is asymptotic there to
+$e^{-2\pi^2h^T\Sigma_\theta h}$.
+The resulting origin integral is
+\[
+ \frac1{B^3m}
+       \left(\frac{1}{2\pi\sqrt{\det\Sigma_\theta}}+o(1)\right)
+\]
+uniformly; its leading constant is bounded above and
+below. Summing the two or six identical positive leading
+terms and the negligible remainder proves positivity.
+\end{proof}
+
+\section{Selected central targets and entropy penalty}
+\begin{proof}[Proof of the central-window theorem]
+Set $F(\theta)=\log\mathbb E\exp(\theta\cdot Z)$.
+Its gradient is the mean, and its Hessian satisfies
+$\Sigma_\theta\ge cI$
+for small tilts. Minimize $F(\theta)-w\cdot\theta$
+on a closed ball of radius $r\le\theta_0$.
+At the boundary its increase above the value at zero is at least
+$cr^2/2-r\|w-\mu_0\|$, positive for nearby $w$.
+The minimizer lies inside the ball and its gradient is $w$.
+Thus a uniform neighborhood of the original mean can be
+attained by small tilts, also for dense subsets differing
+by $o(B)$ digits. Choose $\delta$ smaller than its radius.
+
+If every mod-three residue has mass at least $n^{-1/3}$,
+take any four-digit trade. The normalized average of the
+residual score $(U-U_0,V-V_0)$ over $n-4$ digits differs
+from the target average by $O(1/n)$; hence tilt the
+original support to match it. Parity compatibility of
+the residual follows from that of the actual target and
+trade. Case 1 of the local lemma gives positive padding
+probability, proving contamination.
+
+Otherwise there is a residue $r$ with mass $<n^{-1/3}$.
+Remove that class to get the dense support $S'$ with the
+same limiting density, excluding $r$. Take the trade in
+$S'$; then $V_0-2rU_0\equiv4(1-r^2)\pmod3$.
+If no removed digit exists, the nonempty target already
+satisfies (L) for length $n$. Take $k=0$. Otherwise choose
+one removed digit $d\equiv r\pmod3$ and
+$k\in\{0,1,2\}$ so
+\[
+ V-2rU\equiv n(1-r^2)-k\pmod3.
+\]
+The residual vector
+$(U-U_0-kd,V-V_0-kd^2)$ is compatible with parity
+and (L) at length $m=n-4-k$.
+Its normalized mean differs from the original target
+average by $O(1/n)$ and the unweighted mean of $S'$
+differs from $\mu_0$ by $O(n^{-1/3})$.
+Tilt $S'$ to match this mean and apply case 2 of the lemma.
+Padding by those majority digits and the $k$ fixed minority
+copies proves the central assertion.
+
+For a safe target outside the central window, put
+$w=(U/(nB),V/(nB^2))$ and choose a small fixed tilt
+magnitude $\theta_1$ in direction $w-\mu_0$.
+Since $\|Z\|\le\sqrt2$, the Hessian of $F$ has bounded
+operator norm, so
+$F(\theta)\le\theta\cdot\mu_0+C_1\|\theta\|^2$.
+Choosing $\theta_1$ small relative to $\delta$ gives
+$F(\theta)-\theta\cdot w\le-c<0$.
+Undoing the tilt multiplies its score mass by at most
+$e^{-cn}$. The lemma's uniform mass upper bound supplies
+the factor $C/(B^3n)$.
+\end{proof}
+
+\section{Strict gap above the naive two-feature coefficient}
+\begin{lemma}[Three-digit score multiplicity]
+A joint digit-sum and squared-sum fibre over $[0,B)$
+contains at most $s^{n-3}B^{o(1)}$ words over any support
+of size $s$, for $n\ge3$.
+\end{lemma}
+\begin{proof}
+Fix the first $n-3$ digits. The last three $x,y,z$ have
+prescribed sum $T$ and squared sum $Q$.
+Put $p=x+y-2z$, $q=x-y$. Then
+$p^2+3q^2=6Q-2T^2$; conversely the values of $T,p,q$
+determine $x,y,z$ uniquely if integral. The right side
+is $O(B^2)$. Its zero case is immediate.
+For a nonzero norm $N$, remove the common gcd $g$
+of $|p|,|q|$. A primitive positive pair of norm
+$m=N/g^2$ has $q$ invertible modulo $m$ and hence
+$pq^{-1}$ is a root of $-3$ modulo $m$.
+Distinct primitive positive pairs of equal norm with
+the same residue have determinant divisible by $m$
+and of absolute value at most $m/\sqrt3<m$ by
+weighted Cauchy--Schwarz, so are identical.
+Zero-coordinate primitive cases and signs cost constants.
+At primes other than two and three the roots of $-3$
+number at most two, with unique lifts to prime powers
+because the derivative is a unit. At three there are
+no roots modulo nine; at two there are no roots modulo
+eight and at most two modulo four. The Chinese remainder
+theorem bounds the root count by a constant times $d(m)$,
+and there are at most $d(N)$ possible gcds.
+Thus the multiplicity is $O(d(N)^2)=B^{o(1)}$:
+for any fixed positive exponent, use
+$e+1\le p^{\epsilon e}$ for sufficiently large primes
+and absorb the finitely many smaller primes into
+a constant. This proves the lemma uniformly.
+\end{proof}
+
+\begin{theorem}[Strict architecture gap]
+Fix $\alpha\in(1/2,1)$ with
+$\alpha^5>(1-\alpha)^3$. For even radices tending to
+infinity, arbitrary supports of limiting density $\alpha$,
+arbitrary lengths, and nonempty AP-free full joint score
+fibres, the natural-log loss divided by $\sqrt{n\log B}$
+is bounded away above the naive coefficient
+$2\sqrt{3\log(1/\alpha)}$.
+\end{theorem}
+\begin{proof}
+Write $a=\log(1/\alpha)>0$. By the multiplicity lemma
+the loss is at least $n(a+o(1))+3\log B-o(\log B)$.
+For bounded lengths the claim follows from this bound
+when $n\ge3$, and for $n=1,2$ directly from fixed sum
+and square (at most two possibilities at length two).
+For unbounded lengths, approaching the naive minimum
+forces $n/\log B\to3/a$, by strict minimization of
+$a\sqrt\tau+3/\sqrt\tau$; scale limits zero and infinity
+diverge under the same bound.
+At this aspect ratio (H) is strict precisely under
+$\alpha^5>(1-\alpha)^3$.
+The selected-bin theorem then supplies an extra $cn$
+loss uniformly in a neighborhood of this ratio, since
+its tail probability is exponentially small in $n$
+in addition to the $B^{-3}$ factor. This contradicts
+approach to the naive minimum, or quantitatively yields
+some positive gap from the minimum on that neighborhood.
+Outside it the baseline function already has a positive
+gap. This proves the result.
+\end{proof}
+
+For a target base-two coefficient $C_0$ with nominal
+joint-score density $\alpha_0=2^{-C_0^2/12}$ satisfying
+the strict margin condition, the gap excludes some
+unoptimized neighborhood of densities above $\alpha_0$:
+otherwise take a diagonal sequence tending to $\alpha_0$
+with coefficient approaching $C_0$.
+No numerical width is claimed.
+
+\section{Explicit entropy-limited tilt frontier}
+The preceding neighborhood has an explicit strengthening
+if we control the tilt by relative entropy rather than by
+Euclidean mean displacement. This gives a numerical
+architecture exclusion using certified rational inequalities.
+
+For a real tilt $\theta$, write
+$D(\theta)=\theta\cdot\mu_\theta-F(\theta)$, the relative
+entropy of the tilted law with respect to the uniform digit law.
+We use the elementary inequality
+$\|P-Q\|_1\le\sqrt{2D(P\Vert Q)}$.
+Indeed aggregate the event on which $P\ge Q$, use the
+log-sum inequality, and then the binary divergence lower
+bound $2(p-q)^2$ (its second derivative in $p$ is at least
+four and it vanishes with zero derivative at $p=q$).
+
+\begin{lemma}[Bounded low-entropy tilts]
+On supports with density uniformly bounded below by a
+positive constant, if $D(\theta)\le c_0<2$ uniformly
+as $B\to\infty$, then $\|\theta\|$ is uniformly bounded.
+\end{lemma}
+\begin{proof}
+Otherwise pass to unit directions $\theta/\|\theta\|\to w$
+and a weak limit of the uniform normalized digit measures
+$\nu$; it is absolutely continuous with bounded density.
+The polynomial $p(x)=w\cdot(x,x^2)$ is nonconstant.
+Let $M$ be its essential supremum under $\nu$.
+For each fixed $h>0$ the set $p>M-h$ has positive
+$\nu$-mass; by uniform convergence of the directional
+polynomials and weak convergence, the analogous event
+$p_B>M-2h$ has a positive lower mass along the sequence.
+The exponential tilt then has mass tending to zero
+on $p_B\le M-3h$, by comparing numerator and denominator
+with a factor $\exp(-h\|\theta\|)$.
+But the original law's mass on $p_B>M-3h$ has
+limsup at most $\nu(p\ge M-4h)$, which tends to zero
+as $h\downarrow0$ because the nonconstant polynomial
+has finite level sets. The total variation distance
+between the tilted and original law tends to one.
+Pinsker's inequality would then force
+$\liminf D(\theta)\ge2$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Entropy-window contamination]
+Let $n/\log B\to\tau\in(0,\infty)$ and let
+$\rho=(1-\alpha)/\alpha$. For any fixed $c_0>0$ such that
+\[
+                 \rho+\sqrt{2c_0}<e^{-2/\tau},
+                 \tag{E}
+\]
+every nonempty full joint bin whose normalized mean
+is interior to the convex hull of the digit vectors and
+has relative-entropy tilt cost at most $c_0$ is contaminated.
+Every AP-free full joint bin has normalized mass
+$O(e^{-c_0 n}/(B^3n))$, or, at a boundary mean, at most
+$2^n/s^n$.
+\end{theorem}
+\begin{proof}
+The mean in the interior of a full-dimensional finite
+convex hull is attained by an exponential tilt:
+minimize $F(\theta)-\theta\cdot w$. It is coercive
+because the maximum directional difference from an
+interior point is uniformly positive over unit directions
+for this fixed finite support, and $F$ is bounded below
+by the maximal exponent minus $\log s$. The gradient
+equation holds at the minimizer. The Hessian is positive
+definite because no nonzero linear combination of
+$(d/B,d^2/B^2)$ is constant on three distinct digits.
+
+For entropy-limited tilts, Pinsker gives
+$|\phi_\theta-\phi|\le\sqrt{2D(\theta)}$.
+The strict margin (E) thus retains the minor-arc bound
+with a small slack, including $D\le c_0+o(1)$.
+The bounded-tilt lemma ensures weight comparability
+and covariance bounds; therefore the previous tilted
+local limit and uniform mass upper bound hold for these
+tilts, with the same lattice cases and $m=n-O(1)$.
+There is no claim that the numerical bound on
+$\|\theta\|$ is small.
+
+Suppose the target has tilt cost $D\le c_0$. When no
+mod-three residue is scarce, take the short trade and
+adjust the tilted mean to the residual average, changing
+it by $O(1/n)$. Uniform covariance lower bounds in
+a fixed neighborhood of the bounded tilt permit a new
+parameter differing by $o(1)$ (the same strong-convexity
+ball argument), so the new entropy cost is $D+o(1)$.
+The strict slack in (E) and the parity-compatible local
+limit give positive padding probability.
+
+If a residue is scarce, remove it to form $S'$ and
+choose the trade in $S'$. Conditioning the original
+bounded tilt to $S'$ changes its mean and log normalizer
+by $O(\gamma)$, with $\gamma=o(1)$ the removed uniform
+mass; thus its relative entropy with respect to the
+uniform law on $S'$ changes by $o(1)$ as well.
+Choose $k=0,1,2$ rare digits as in the preceding
+lattice argument. The residual target mean differs
+from the conditional tilted mean by $o(1)$.
+Adjusting the bounded tilt locally again changes its
+entropy by $o(1)$; the same margin and compatible
+lattice local limit give positive padding probability.
+Hence a safe interior target must have cost $>c_0$.
+
+For such a target $w$, take its exact tilt $\theta_*$.
+Along the ray $t\theta_*$, $0\le t\le1$, put
+$f(t)=F(t\theta_*)$. The entropy
+$t f'(t)-f(t)$ is continuous and nondecreasing, from
+zero to $D(\theta_*)>c_0$. Choose $t_0$ with entropy
+$c_0$. Since $f'(1)=\theta_*\cdot w$ and $f'$ is
+nondecreasing,
+\[
+ t_0\theta_*\cdot w-F(t_0\theta_*)
+      =c_0+t_0(f'(1)-f'(t_0))\ge c_0.
+\]
+This bounded entropy-limited tilt has all target masses
+$O(B^{-3}/n)$. Undoing the tilt at the original target
+multiplies by at most $e^{-c_0 n}$.
+At a boundary mean every digit in a realizing word
+lies on one supporting line of the convex hull; a line
+intersects the parabola in at most two points, giving
+the stated separate bound.
+\end{proof}
+
+\begin{theorem}[Explicit architecture frontier]
+At fixed $\alpha\in(1/2,1)$ and aspect ratio
+$n/\log B\to\tau\in(0,\infty)$, the natural-log normalized
+loss of AP-free single full joint fibres has lower limit
+at least
+\[
+ F_2(\alpha,\tau)=
+ \log(1/\alpha)\sqrt\tau+\frac3{\sqrt\tau}
+ +\frac{\sqrt\tau}{2}
+ \left(e^{-2/\tau}-\frac{1-\alpha}{\alpha}\right)_+^2.
+\]
+For $\alpha\le19/25$ and all aspect ratios, the resulting
+base-two loss coefficient exceeds or equals $2.51$.
+This is a bound on the stated construction class only.
+\end{theorem}
+\begin{proof}
+When the positive part is nonzero, apply the entropy-window
+theorem with any strict $c_0$ below
+$\tfrac12(e^{-2/\tau}-\rho)^2$ and take a supremum over
+such $c_0$. Density loss is
+$n\log(1/\alpha)+3\log B+c_0 n+o(n+\log B)$.
+When the positive part vanishes, use the three-digit
+multiplicity baseline. Boundary means have diverging
+normalized loss. If scales tend to zero or infinity,
+the baseline diverges too; subsequences with finite
+positive aspect ratios are covered by the displayed bound.
+
+For fixed $\tau$, the bound decreases with $\alpha$.
+Indeed where the positive part $r_+=e^{-2/\tau}-(1-\alpha)/\alpha$
+is positive, the derivative of the first and last
+terms divided by $\sqrt\tau$ is
+$(r_+-\alpha)/\alpha^2<0$, since
+$\alpha+1/\alpha\ge2>1+e^{-2/\tau}$.
+Else it is simply $-1/\alpha$.
+It suffices to check the endpoint $\alpha=19/25$.
+With $u=1/\tau$ and $a=\log(25/19)$, the expression is
+\[
+       \frac{a+3u+\tfrac12(e^{-2u}-6/19)_+^2}{\sqrt u}.
+\]
+We certify it above $209/100$ for all $u>0$.
+For $u\le1/100$, use $10a>209/100$; for $u\ge1/2$,
+use $3\sqrt{1/2}>209/100$.
+On $[1/100,1/2]$ the attached exact rational interval
+certificate contains 242 cells. It uses the lower
+bound
+$a_-=2\sum_{j=0}^5(3/22)^{2j+1}/(2j+1)<a$
+from the positive atanh series, and the degree-nine
+odd Taylor truncation $E_-(x)\le e^{-x}$ for
+$0\le x\le1$ (alternating remainder).
+On a cell $[l,h]$ the numerator is bounded below
+by $a_-+3l+\tfrac12(E_-(2h)-6/19)_+^2$,
+and the squared target by $(209/100)^2 h$.
+Each exact squared comparison is strictly positive,
+with the cells forming a complete partition.
+The supplied independent rational replay validates
+all cells and the positive minimum slack.
+Finally the atanh series at $1/3$ with geometric tail
+gives a rational upper bound on $\log2$ for which
+$(209/100)^2>(251/100)^2\log2$.
+Dividing the natural-log coefficient by $\sqrt{\log2}$
+converts it to base two, proving the claimed $2.51$
+lower bound.
+\end{proof}
+
+Thus, within this particular full two-score even-radix
+architecture, support density up to $0.76$ is excluded
+from any target below $2.51$, even though its naive
+largest-bin rate could look substantially stronger.
+For higher densities the frontier may not exclude a
+target of interest; no impossibility beyond the certified
+range is asserted.
+\paragraph{Scope.}
+The results concern full joint fibres of one linear and
+one quadratic additive digit score over dense even-radix
+supports. Arbitrary proper subsets, unions across bins,
+state-coupled scores, general odd radices, and unrestricted
+Roth sets are not constrained.
+
+The strict gap is relative to the naive density-based
+two-score coefficient. No numerical gap above the actual
+incumbent for every density is asserted. The proof uses
+ordinary analysis; finite exact arithmetic controls
+are supplied, without a claim of full analytic Lean
+formalization.\end{document}

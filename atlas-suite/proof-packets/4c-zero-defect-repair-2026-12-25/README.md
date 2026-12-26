@@ -1,0 +1,5 @@
+# Group 39: selected-fibre zero-defect repair budget
+
+Exact selected-bin alteration bound by a uniform midpoint endpoint-pair count K; sufficient construction criterion only. Nonnegative local defect plus telescoping potential restricts equal-score reset APs to zero-defect transitions. A positive mixed-radix fixture with K=2 and optimal retention 2/3 preserves the baseline coefficient; no improvement. Equal-block trade forces central-edge curvature zero in specified dense even-tail-run architecture; the untrimmed affine-score all-central bin has high endpoint degree. This excludes the stated uniform-all-bin repair route, not arbitrary selected fibres or global C4c.
+
+Python controls independently reproduced. Original four fresh arithmetic declarations checked by hash-bound receipts and standard-axiom report, not a heavy rerun. Probability, path counting and asymptotics are ordinary proof in paper.tex. No novel global claim. Reproduction: Python 3.12, python verify.py in nested packet directory, compare output with replay.json. Lean 4.36.0 and TeX commands in packet README. Logs, compiled artifacts, optional search and PDF omitted.

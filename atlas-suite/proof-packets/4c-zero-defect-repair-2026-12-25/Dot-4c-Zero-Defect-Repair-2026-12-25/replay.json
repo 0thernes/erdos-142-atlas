@@ -1,0 +1,9 @@
+{
+  "alteration_rational_controls": 8000,
+  "mixed_radix_actual_score_bins": 211,
+  "midpoint_endpoint_pair_checks": 70446,
+  "mixed_radix_exact_AP_hyperedges": 1270,
+  "even_run_parametric_checks": 23,
+  "central_affine_degree_samples": 2760,
+  "quadratic_root_controls": 1350
+}

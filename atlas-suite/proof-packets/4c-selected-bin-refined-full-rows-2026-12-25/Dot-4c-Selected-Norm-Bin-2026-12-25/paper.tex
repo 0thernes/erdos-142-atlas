@@ -1,0 +1,295 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Selected norm fibres and prefix gates]{A selected squared-norm fibre obstruction at super-half radix, and two noncyclic prefix gates}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a single AP-free full squared-norm fibre on an ordinary
+super-half integer digit interval has loss beyond the Behrend scale,
+even when the radix grows. Two independent prefix-state mechanisms
+also have exact row-growth ceilings. These are restricted construction
+results, not bounds on general Roth sets.
+\end{abstract}
+
+\section{Contamination of selected norm bins}
+Let $B\ge2$ and $\lceil B/2\rceil\le W<B$ be integers.
+For length $n$, consider the full norm fibre
+\[
+ H_Q=\{(d_0,\ldots,d_{n-1})\in\{0,\ldots,W\}^n:
+ \sum_i d_i^2=Q\},
+\]
+interpreted as ordinary base-$B$ integers (least significant
+first). Unlike an existential all-fibre counterexample, the
+following theorem specifies an entire band of contaminated
+selected targets.
+
+\begin{theorem}[Selected target interval]
+Set $Q_0=\lceil B/2\rceil^2+1$ and $l=4$ if $B$ is even,
+$l=3$ if $B$ is odd. If $n\ge l+4$ and
+\[
+ Q_0\le Q\le Q_0+(n-l-4)W^2,
+\]
+then $H_Q$ contains a proper carried integer AP.
+\end{theorem}
+\begin{proof}
+For $B=2b$ the length-four words $(b,0,0,1)$, $(0,1,b,0)$,
+$(b,1,0,0)$ have the same squared norm $Q_0$ and coordinate
+second differences $(B,-1,-B,1)$. They are a proper ordinary
+integer AP. For $B=2b+1$ the length-three words
+$(1,b+1,0),(b+1,0,1),(0,b+1,1)$ have the same norm
+$Q_0$ and second differences $(-B,B+1,-1)$. They too
+form a proper integer AP. Let $R=Q-Q_0=q W^2+r$
+with $0\le r<W^2$. Then $q\le n-l-4$. By Lagrange's four-square theorem,
+$r=a_1^2+\cdots+a_4^2$ for nonnegative integer $a_j$.
+Each $a_j<W$ since $r<W^2$.
+Append identically to all three words $q$ copies of $W$,
+the four $a_j$, and $n-l-4-q$ zeros. The appended length is
+$n-l$, its squared norm is $R$, and its digits lie in the
+allowed interval. The result is a proper carried integer AP
+in the exact chosen fibre.
+\end{proof}
+The Lean file proves the bounded padding and selected target
+theorems on actual digit lists using the existing Mathlib theorem
+\texttt{Nat.sum\_four\_squares} rather than a postulated premise.
+The pinned source is Mathlib commit 56a005855ea17 (full hash and
+source digest in the verification receipt). It proves list
+lengths, digit bounds, norm equality, integer AP equality and
+unequal endpoints.
+\begin{theorem}[Selected-norm architecture loss]
+Along any sequence $B^n\to\infty$ of nonempty AP-free
+fibres $H_Q$ with $\lceil B/2\rceil\le W<B$,
+\[
+ \frac{\log(B^n/|H_Q|)}{\sqrt{n\log B}}\longrightarrow\infty.
+\]
+Here and below logarithms in loss ratios are natural.
+\end{theorem}
+\begin{proof}
+A norm bin contains at most $B^{n-1}$ words, since the
+nonnegative last digit is uniquely determined by the first
+$n-1$ and the norm, if it exists. Thus the loss is at least
+$\log B$. For $n\ge8$ the previous theorem leaves only
+extreme targets (using the weaker common $n-8$ boundary).
+
+If $Q<Q_0\le W^2+1$, use an exponential counting bound
+with $\theta=n/(2(W^2+1))$:
+\[
+ |H_Q|\le e^{\theta Q_0}
+    \left(\sum_{d=0}^W e^{-\theta d^2}\right)^n
+ \le \left[e^{1/2}\left(1+\frac{C W}{\sqrt n}\right)\right]^n.
+\]
+The last inequality follows by integrating the decreasing Gaussian
+and $W\ge1$; $C$ is an absolute constant.
+Dividing by $B^n\ge(W+1)^n$ gives loss at least
+$n\log\min(W+1,\sqrt n)-O(n)$.
+
+If $Q>Q_0+(n-8)W^2$, then
+$\sum_i(W^2-d_i^2)<8W^2$. Since
+$W^2-d_i^2\ge W(W-d_i)$,
+$\sum_i(W-d_i)<8W$. Applying the exponential counting
+bound to these nonnegative deficits with $\theta=n/(8W)$,
+and $1/(1-e^{-\theta})\le1+1/\theta$, gives
+\[
+ |H_Q|\le [e(1+8W/n)]^n.
+\]
+The loss is at least $n\log\min(W+1,n)-O(n)$, which also
+implies the preceding weaker bound with $\sqrt n$.
+
+If both $n,B\to\infty$, then $\min(W+1,\sqrt n)\to\infty$.
+Combining the two lower bounds on loss by multiplication shows
+that its square divided by $n\log B$ tends to infinity.
+If $n$ stays bounded, the bound $\log B$ suffices.
+If $B$ stays bounded, each extreme bin has only polynomially
+many words in $n$: a low bin has at most $Q_0$ nonzero
+digits, and a high bin at most $8W$ digits below $W$.
+The loss is then $n\log B-O(\log n)$.
+These alternatives give the claimed uniform sequential limit.
+\end{proof}
+
+This does not constrain a partial subset of a norm bin, a
+union of selected bins, noninterval digit supports, additional
+features, or a support of at most $\lceil B/2\rceil$ digits. It is stronger than an existence
+obstruction to universal fibre safety, but it remains a theorem
+about one full norm fibre only.
+
+\begin{theorem}[Translated interval and integer center]
+The same divergent loss ratio holds for a full fibre of
+$\sum_i(d_i-M)^2$ on any contiguous digit interval
+$[L,L+W]\subseteq[0,B)$ with $W\ge\lceil B/2\rceil$
+and integer center $M\in[L,L+W]$.
+\end{theorem}
+\begin{proof}
+Translate the even or odd trade by $L$ in every coordinate.
+It still has equal histograms and an ordinary integer AP.
+Let $R=\max(M-L,L+W-M)\ge W/2$ and let $Q_0$ be
+the shared centered norm of the trade of length $l\le4$,
+so $Q_0\le lR^2$. On a longest side of $M$ every square
+$h^2$ with $0\le h\le R$ is attained by a valid digit.
+The same four-square padding, using the distant endpoint
+and center, contaminates every target from $Q_0$ through
+$Q_0+(n-l-4)R^2$. For lower extremes apply the Gaussian
+counting bound with $\theta=n/(2lR^2)$: at most two
+digits realize each nonnegative distance from $M$, and
+the count has the same bound $[C(1+R/\sqrt n)]^n$.
+For upper extremes,
+$R^2-(d_i-M)^2\ge R(R-|d_i-M|)$ and total deficit
+is less than $8R^2$. Exponential counting bounds the
+number by $[2e(1+8R/n)]^n$. A fixed bin has at most
+$2B^{n-1}$ words because the last square has at most
+two preimages. Since $R\ge W/2\ge B/4$, the same
+growth argument applies for unbounded $B,n$.
+For bounded $B$, a lower extreme has polynomial
+cardinality, while an upper extreme has at most
+polynomially many choices of the positions not
+attaining maximum squared norm, and at most two
+maximizers per remaining position. Thus its size is
+$O_B(\operatorname{poly}(n)2^n)$, sufficient for $B\ge3$.
+When $B=2$ the integer center is one endpoint and
+there is only one distant maximizer. Bounded $n$
+is again covered by the last-coordinate bound.
+\end{proof}
+This extension is for an integer center inside the interval,
+not an arbitrary real or external center. It is an ordinary
+proof using the same four-square theorem; the Lean list theorem
+above certifies the unshifted case.
+\begin{theorem}[Partial support with a contiguous core]
+Let $S\subseteq[0,B)$ contain an integer center $M$. Put
+$R=\max_{d\in S}|d-M|$. Suppose $S$ contains every digit
+on one side of $M$ through distance $r\ge\rho R>0$ for
+a fixed $\rho>0$. Suppose also that there exists a proper
+integer AP of words over $S$ of length at most a fixed
+$L_0$ with identical centered squared norm. Then, under
+these uniform hypotheses along any sequence $B^n\to\infty$,
+every AP-free single full centered-norm fibre has loss
+divided by $\sqrt{n\log B}$ tending to infinity.
+\end{theorem}
+\begin{proof}
+Use the trade of length $l\le L_0$ and norm $Q_0\le lR^2$.
+Given a target residual $J=Q-Q_0\ge0$, write
+$J=qR^2+d$ with $0\le d<R^2$, and then
+$d=pr^2+h$ with $0\le h<r^2$.
+Here $p<\rho^{-2}$. Append $q$ copies of a farthest
+endpoint, $p$ copies of the core endpoint at distance $r$,
+four core digits whose squared distances sum to $h$,
+and center digits as padding. If
+$J\le(n-l-\lceil\rho^{-2}\rceil-4)R^2$, there are
+enough positions. Every such norm target is contaminated.
+Outside this band the low target is $O(R^2)$ or the
+upper deficit is $O(R^2)$ with constants independent of
+$B,n$. The preceding centered-count proof applies using
+$R\le B$ (no lower bound $R\gg B$ is needed for the
+upper count after dividing by $B^n$).
+For bounded $B$ the same finite-extrema argument applies:
+if $B=2$, the integer center has only one nonzero distant
+digit. For unbounded $B$ the per-bin last-coordinate
+bound $2B^{n-1}$ and the extreme counting bounds again
+force the divergent ratio.
+\end{proof}
+In particular, for even $B$ and $|S|>B/2$, an equal
+histogram trade of length four always exists: choose an
+antipodal pair $a,b=a+B/2$ and adjacent pair $u,v=u+1$
+in $S$, possible by the two disjoint pairings. The words
+$(b,u,a,v),(a,v,b,u),(b,v,a,u)$ have second differences
+$(B,-1,-B,1)$ and equal histograms. Thus adding scattered
+tail digits to a substantial contiguous core does not
+avoid the selected-bin obstruction in this even-radix
+architecture. No result is asserted for supports without
+such a core or without a uniformly short trade.
+\section{Two noncyclic prefix mechanisms}
+These two independent limits concern actual-value-dependent
+state restrictions rather than fixed histogram scores.
+
+\begin{theorem}[Affine telescoping prefix correction]
+Consider a deterministic digit transducer at a reachable state
+$s$, with allowed digit row $S\subseteq[0,B)$,
+target map $t:S\to\{1,\ldots,q\}$ and real state potential
+$\alpha$. Suppose every locally feasible AP transition from the
+diagonal prefix state with incoming carry zero obeys
+\[
+ x+z-2y=B e
+ \quad\Longrightarrow\quad
+ \alpha(t(x))+\alpha(t(z))-2\alpha(t(y))=e.
+\]
+Then $|S|\le(B+q)/2$. Applied at every reachable row,
+with $q=o(B)$ uniformly, this gives normalized row-growth
+ceiling $1/2+o(1)$.
+\end{theorem}
+\begin{proof}
+Define $F(d)=d-B\alpha(t(d))$. The hypothesis states
+that $F$ preserves the midpoint equation on all modular
+APs of the row, including an antipodal endpoint pair
+when $B$ is even. Choose $y\in S$ maximizing $F(y)$.
+For every $x\in S\cap(2y-S)$ modulo $B$, its reflected
+endpoint $z$ also lies in $S$. The midpoint equation
+forces $F(x)=F(y)=F(z)$, because both endpoint values
+are at most the maximum. The reflection intersection
+has size at least $2|S|-B$. But each fibre of $F$ has
+size at most $q$, since fixing a target state and the
+value of $F$ fixes the digit. Thus $2|S|-B\le q$.
+For deterministic paths the number of words is bounded
+by the product of maximum row sizes, giving the stated
+growth ceiling, including varying radices with $q_i/B_i\to0$
+uniformly.
+\end{proof}
+The usual telescoping transformed coordinate
+$d_i+\alpha(s_i)-B_i\alpha(s_{i+1})$ is the mechanism
+this gate tests. The theorem does not assume that the
+single-coordinate map is injective. It requires local
+alignment at all diagonal transitions; alignment only
+on globally accepting/co-reachable paths is outside
+its scope, as are growing state count comparable to $B$
+and nonaffine features.
+
+\begin{theorem}[One-step actual-value parity repair]
+Let $B$ be even and $S\subseteq[0,B)$ arbitrary.
+Let $A$ be the set of digits that participate as an endpoint
+in any local carried AP $x+z-2y=\pm B$ over $S$ with
+incoming carry zero, and let $I=S\setminus A$.
+Restrict a digit following a digit of $A$ to one fixed
+parity, leaving digits following $I$ unrestricted.
+Every accepted integer AP is carry-free, but the parent
+word count at length $n$ is at most $2(B/2+1)^n$.
+Thus this particular state-dependent parity repair cannot
+give a normalized growth limit above $1/2$ as $B\to\infty$.
+\end{theorem}
+\begin{proof}
+In any integer AP a first nonzero outgoing carry has both
+endpoint digits in $A$. If it is not terminal, the next
+endpoint digits have the same parity by the restriction.
+For even $B$ the next carry equation then cannot have
+odd incoming carry. Terminal nonzero carry is excluded by
+integer AP equality. This proves carry-freedom.
+
+Let $M=B/2$. For parity $p$, map $S_p$ and $I_p$ to
+$[0,M)$ via $d\mapsto(d-p)/2$. Any wrapped modular AP
+within this parity class would give an integer carry
+$\pm B$ in the original digits, so no such AP can have
+an endpoint in $I_p$. If $S_p$ is nonempty, take its
+smallest mapped digit $y$. The reflected intersection
+$I_p\cap(2y-S_p)$ modulo $M$ has at most one member:
+every nontrivial reflected pair would be a wrapped AP,
+since a proper ordinary AP cannot be centered at the
+smallest digit. Hence $|I_p|+|S_p|\le M+1$ by
+pigeonhole; the empty case is immediate.
+
+Assign weight $v(d)=1$ on $I$ and $v(d)=1/2$ on $A$.
+For each parity the weight sum is at most $B/4+1/2$,
+and over both parities at most $B/2+1$.
+The nonnegative successor matrix $M_0$ has
+$M_0v\le(B/2+1)v$ entrywise: a row of $I$ may use both
+parities, and a row of $A$ only one. Since $1\le2v$ and
+$\sum v\le B/2+1$, the total path count is bounded by
+$2(B/2+1)^n$. The same growth bound holds if singleton
+parities vary by digit, provided the pairwise restrictions
+actually prevent the carry.
+\end{proof}
+
+The last theorem uses actual digit sets, including arbitrary thin
+sets, not merely full intervals or full residue fibres. It
+only excludes this pairwise successor restriction, not general
+prefix-state selection or carried APs repaired by a score.
+\end{document}

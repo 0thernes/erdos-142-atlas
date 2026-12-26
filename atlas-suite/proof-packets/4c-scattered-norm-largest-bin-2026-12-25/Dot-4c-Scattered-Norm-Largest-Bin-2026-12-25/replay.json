@@ -1,0 +1,1815 @@
+{
+  "square_residue_controls": 999,
+  "gauss_orthogonality_controls": 5022,
+  "spacing_controls": 87024,
+  "finite_convolution_instances": 48,
+  "peak_bins_checked": 48,
+  "contaminated_peak_bins": 48,
+  "central_targets_checked": 12639,
+  "contaminated_central_targets": 12634,
+  "primitive_root_controls": 4911,
+  "two_square_count_controls": 2940,
+  "finite_results": [
+    {
+      "B": 8,
+      "s": 5,
+      "support": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "center": 0,
+      "n": 9,
+      "dominant_trade": false,
+      "peak_targets": [
+        149
+      ],
+      "contaminated_peak_targets": [
+        149
+      ],
+      "central_targets": 23,
+      "contaminated_central_targets": 19,
+      "central_missing": [
+        141,
+        144,
+        151,
+        153
+      ],
+      "safe_max_count": 15121,
+      "peak_count": 23310,
+      "normalized_uniform_error_times_B2n": [
+        29846016,
+        1953125
+      ]
+    },
+    {
+      "B": 8,
+      "s": 5,
+      "support": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "center": 4,
+      "n": 9,
+      "dominant_trade": false,
+      "peak_targets": [
+        41
+      ],
+      "contaminated_peak_targets": [
+        41
+      ],
+      "central_targets": 23,
+      "contaminated_central_targets": 23,
+      "central_missing": [],
+      "safe_max_count": 21504,
+      "peak_count": 82674,
+      "normalized_uniform_error_times_B2n": [
+        42190848,
+        1953125
+      ]
+    },
+    {
+      "B": 8,
+      "s": 6,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": false,
+      "peak_targets": [
+        188
+      ],
+      "contaminated_peak_targets": [
+        188
+      ],
+      "central_targets": 36,
+      "contaminated_central_targets": 36,
+      "central_missing": [],
+      "safe_max_count": 34002332,
+      "peak_count": 635715444,
+      "normalized_uniform_error_times_B2n": [
+        360463518464,
+        78364164096
+      ]
+    },
+    {
+      "B": 8,
+      "s": 6,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "center": 4,
+      "n": 14,
+      "dominant_trade": false,
+      "peak_targets": [
+        76
+      ],
+      "contaminated_peak_targets": [
+        76
+      ],
+      "central_targets": 36,
+      "contaminated_central_targets": 36,
+      "central_missing": [],
+      "safe_max_count": 230437571,
+      "peak_count": 1567073690,
+      "normalized_uniform_error_times_B2n": [
+        917712762624,
+        78364164096
+      ]
+    },
+    {
+      "B": 8,
+      "s": 8,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": false,
+      "peak_targets": [
+        239
+      ],
+      "contaminated_peak_targets": [
+        239
+      ],
+      "central_targets": 35,
+      "contaminated_central_targets": 35,
+      "central_missing": [],
+      "safe_max_count": 327039804,
+      "peak_count": 28347923604,
+      "normalized_uniform_error_times_B2n": [
+        17102249356416,
+        4398046511104
+      ]
+    },
+    {
+      "B": 8,
+      "s": 8,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "center": 4,
+      "n": 14,
+      "dominant_trade": false,
+      "peak_targets": [
+        75
+      ],
+      "contaminated_peak_targets": [
+        75
+      ],
+      "central_targets": 35,
+      "contaminated_central_targets": 35,
+      "central_missing": [],
+      "safe_max_count": 13538686616,
+      "peak_count": 92225028896,
+      "normalized_uniform_error_times_B2n": [
+        57826872356736,
+        4398046511104
+      ]
+    },
+    {
+      "B": 8,
+      "s": 5,
+      "support": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "center": 0,
+      "n": 9,
+      "dominant_trade": true,
+      "peak_targets": [
+        177
+      ],
+      "contaminated_peak_targets": [
+        177
+      ],
+      "central_targets": 7,
+      "contaminated_central_targets": 6,
+      "central_missing": [
+        168
+      ],
+      "safe_max_count": 44226,
+      "peak_count": 50697,
+      "normalized_uniform_error_times_B2n": [
+        31981824,
+        1953125
+      ]
+    },
+    {
+      "B": 8,
+      "s": 6,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": true,
+      "peak_targets": [
+        219
+      ],
+      "contaminated_peak_targets": [
+        219
+      ],
+      "central_targets": 36,
+      "contaminated_central_targets": 36,
+      "central_missing": [],
+      "safe_max_count": 145849704,
+      "peak_count": 521496976,
+      "normalized_uniform_error_times_B2n": [
+        305903227392,
+        78364164096
+      ]
+    },
+    {
+      "B": 12,
+      "s": 8,
+      "support": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        10,
+        11
+      ],
+      "center": 0,
+      "n": 12,
+      "dominant_trade": false,
+      "peak_targets": [
+        502
+      ],
+      "contaminated_peak_targets": [
+        502
+      ],
+      "central_targets": 69,
+      "contaminated_central_targets": 69,
+      "central_missing": [],
+      "safe_max_count": 78495252,
+      "peak_count": 192039804,
+      "normalized_uniform_error_times_B2n": [
+        369190158336,
+        68719476736
+      ]
+    },
+    {
+      "B": 12,
+      "s": 8,
+      "support": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        10,
+        11
+      ],
+      "center": 6,
+      "n": 12,
+      "dominant_trade": false,
+      "peak_targets": [
+        170
+      ],
+      "contaminated_peak_targets": [
+        170
+      ],
+      "central_targets": 69,
+      "contaminated_central_targets": 69,
+      "central_missing": [],
+      "safe_max_count": 120034959,
+      "peak_count": 651770460,
+      "normalized_uniform_error_times_B2n": [
+        879474827520,
+        68719476736
+      ]
+    },
+    {
+      "B": 12,
+      "s": 9,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10
+      ],
+      "center": 0,
+      "n": 17,
+      "dominant_trade": false,
+      "peak_targets": [
+        513
+      ],
+      "contaminated_peak_targets": [
+        513
+      ],
+      "central_targets": 97,
+      "contaminated_central_targets": 97,
+      "central_missing": [],
+      "safe_max_count": 25027493738,
+      "peak_count": 50097475198872,
+      "normalized_uniform_error_times_B2n": [
+        61887477461361984,
+        16677181699666569
+      ]
+    },
+    {
+      "B": 12,
+      "s": 9,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10
+      ],
+      "center": 6,
+      "n": 17,
+      "dominant_trade": false,
+      "peak_targets": [
+        205
+      ],
+      "contaminated_peak_targets": [
+        205
+      ],
+      "central_targets": 98,
+      "contaminated_central_targets": 98,
+      "central_missing": [],
+      "safe_max_count": 5547954718452,
+      "peak_count": 141973608169144,
+      "normalized_uniform_error_times_B2n": [
+        233071854841315152,
+        16677181699666569
+      ]
+    },
+    {
+      "B": 12,
+      "s": 11,
+      "support": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "center": 0,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        1267
+      ],
+      "contaminated_peak_targets": [
+        1267
+      ],
+      "central_targets": 161,
+      "contaminated_central_targets": 161,
+      "central_missing": [],
+      "safe_max_count": 6635058775778160,
+      "peak_count": 274749903895968796241409456,
+      "normalized_uniform_error_times_B2n": [
+        506444805814339425346513143552,
+        144209936106499234037676064081
+      ]
+    },
+    {
+      "B": 12,
+      "s": 11,
+      "support": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "center": 6,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        327
+      ],
+      "contaminated_peak_targets": [
+        327
+      ],
+      "central_targets": 161,
+      "contaminated_central_targets": 161,
+      "central_missing": [],
+      "safe_max_count": 43060963403653684185060,
+      "peak_count": 938589721481659859550822240,
+      "normalized_uniform_error_times_B2n": [
+        2004682324060696050898374610944,
+        144209936106499234037676064081
+      ]
+    },
+    {
+      "B": 12,
+      "s": 8,
+      "support": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "center": 0,
+      "n": 12,
+      "dominant_trade": true,
+      "peak_targets": [
+        558
+      ],
+      "contaminated_peak_targets": [
+        558
+      ],
+      "central_targets": 23,
+      "contaminated_central_targets": 23,
+      "central_missing": [],
+      "safe_max_count": 55567908,
+      "peak_count": 577620120,
+      "normalized_uniform_error_times_B2n": [
+        833846489856,
+        68719476736
+      ]
+    },
+    {
+      "B": 12,
+      "s": 9,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": true,
+      "peak_targets": [
+        586
+      ],
+      "contaminated_peak_targets": [
+        586
+      ],
+      "central_targets": 81,
+      "contaminated_central_targets": 81,
+      "central_missing": [],
+      "safe_max_count": 5061724668,
+      "peak_count": 67414160814,
+      "normalized_uniform_error_times_B2n": [
+        96975078786432,
+        22876792454961
+      ]
+    },
+    {
+      "B": 16,
+      "s": 10,
+      "support": [
+        0,
+        2,
+        4,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "center": 0,
+      "n": 12,
+      "dominant_trade": false,
+      "peak_targets": [
+        1325
+      ],
+      "contaminated_peak_targets": [
+        1325
+      ],
+      "central_targets": 123,
+      "contaminated_central_targets": 123,
+      "central_missing": [],
+      "safe_max_count": 333648744,
+      "peak_count": 1902346524,
+      "normalized_uniform_error_times_B2n": [
+        4983473141760,
+        1000000000000
+      ]
+    },
+    {
+      "B": 16,
+      "s": 10,
+      "support": [
+        0,
+        2,
+        4,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "center": 8,
+      "n": 12,
+      "dominant_trade": false,
+      "peak_targets": [
+        300
+      ],
+      "contaminated_peak_targets": [
+        300
+      ],
+      "central_targets": 123,
+      "contaminated_central_targets": 123,
+      "central_missing": [],
+      "safe_max_count": 668293098,
+      "peak_count": 6107175361,
+      "normalized_uniform_error_times_B2n": [
+        15661311430656,
+        1000000000000
+      ]
+    },
+    {
+      "B": 16,
+      "s": 12,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "center": 0,
+      "n": 19,
+      "dominant_trade": false,
+      "peak_targets": [
+        1376
+      ],
+      "contaminated_peak_targets": [
+        1376
+      ],
+      "central_targets": 194,
+      "contaminated_central_targets": 194,
+      "central_missing": [],
+      "safe_max_count": 19963181374716,
+      "peak_count": 423376855458358230,
+      "normalized_uniform_error_times_B2n": [
+        1014634430097012292608,
+        319479999370622926848
+      ]
+    },
+    {
+      "B": 16,
+      "s": 12,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "center": 8,
+      "n": 19,
+      "dominant_trade": false,
+      "peak_targets": [
+        448
+      ],
+      "contaminated_peak_targets": [
+        448
+      ],
+      "central_targets": 195,
+      "contaminated_central_targets": 195,
+      "central_missing": [],
+      "safe_max_count": 3335711040637632,
+      "peak_count": 1559725799009554920,
+      "normalized_uniform_error_times_B2n": [
+        4319229563315267214336,
+        319479999370622926848
+      ]
+    },
+    {
+      "B": 16,
+      "s": 15,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "center": 0,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        2103
+      ],
+      "contaminated_peak_targets": [
+        2103
+      ],
+      "central_targets": 287,
+      "contaminated_central_targets": 287,
+      "central_missing": [],
+      "safe_max_count": 575064136771427268,
+      "peak_count": 866069447297852982975745040856,
+      "normalized_uniform_error_times_B2n": [
+        2535136327418808557481733521788928,
+        852226929923929274082183837890625
+      ]
+    },
+    {
+      "B": 16,
+      "s": 15,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "center": 8,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        628
+      ],
+      "contaminated_peak_targets": [
+        628
+      ],
+      "central_targets": 287,
+      "contaminated_central_targets": 287,
+      "central_missing": [],
+      "safe_max_count": 6937498765776334731624432,
+      "peak_count": 3273688075751231187535024252896,
+      "normalized_uniform_error_times_B2n": [
+        12493758063942170707507953862072320,
+        852226929923929274082183837890625
+      ]
+    },
+    {
+      "B": 16,
+      "s": 10,
+      "support": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14
+      ],
+      "center": 0,
+      "n": 12,
+      "dominant_trade": true,
+      "peak_targets": [
+        882
+      ],
+      "contaminated_peak_targets": [
+        882
+      ],
+      "central_targets": 41,
+      "contaminated_central_targets": 41,
+      "central_missing": [],
+      "safe_max_count": 181917648,
+      "peak_count": 5333602692,
+      "normalized_uniform_error_times_B2n": [
+        12422035562496,
+        1000000000000
+      ]
+    },
+    {
+      "B": 16,
+      "s": 11,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": true,
+      "peak_targets": [
+        946
+      ],
+      "contaminated_peak_targets": [
+        946
+      ],
+      "central_targets": 143,
+      "contaminated_central_targets": 143,
+      "central_missing": [],
+      "safe_max_count": 16556920380,
+      "peak_count": 741084785532,
+      "normalized_uniform_error_times_B2n": [
+        1658289415552000,
+        379749833583241
+      ]
+    },
+    {
+      "B": 20,
+      "s": 12,
+      "support": [
+        0,
+        1,
+        7,
+        9,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "center": 0,
+      "n": 12,
+      "dominant_trade": false,
+      "peak_targets": [
+        2055
+      ],
+      "contaminated_peak_targets": [
+        2055
+      ],
+      "central_targets": 193,
+      "contaminated_central_targets": 193,
+      "central_missing": [],
+      "safe_max_count": 4999773240,
+      "peak_count": 8998465356,
+      "normalized_uniform_error_times_B2n": [
+        48076068787200,
+        8916100448256
+      ]
+    },
+    {
+      "B": 20,
+      "s": 12,
+      "support": [
+        0,
+        1,
+        7,
+        9,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "center": 10,
+      "n": 12,
+      "dominant_trade": false,
+      "peak_targets": [
+        459
+      ],
+      "contaminated_peak_targets": [
+        459
+      ],
+      "central_targets": 193,
+      "contaminated_central_targets": 193,
+      "central_missing": [],
+      "safe_max_count": 8620206210,
+      "peak_count": 31850801532,
+      "normalized_uniform_error_times_B2n": [
+        139661693884800,
+        8916100448256
+      ]
+    },
+    {
+      "B": 20,
+      "s": 15,
+      "support": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19
+      ],
+      "center": 0,
+      "n": 21,
+      "dominant_trade": false,
+      "peak_targets": [
+        2411
+      ],
+      "contaminated_peak_targets": [
+        2411
+      ],
+      "central_targets": 336,
+      "contaminated_central_targets": 336,
+      "central_missing": [],
+      "safe_max_count": 1263830001157164,
+      "peak_count": 4013548183985160521946,
+      "normalized_uniform_error_times_B2n": [
+        16435937145000159437868000,
+        4987885095119476318359375
+      ]
+    },
+    {
+      "B": 20,
+      "s": 15,
+      "support": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19
+      ],
+      "center": 10,
+      "n": 21,
+      "dominant_trade": false,
+      "peak_targets": [
+        627
+      ],
+      "contaminated_peak_targets": [
+        627
+      ],
+      "central_targets": 336,
+      "contaminated_central_targets": 336,
+      "central_missing": [],
+      "safe_max_count": 78410589761324513280,
+      "peak_count": 15815692247127140847360,
+      "normalized_uniform_error_times_B2n": [
+        74439120947916691667232000,
+        4987885095119476318359375
+      ]
+    },
+    {
+      "B": 20,
+      "s": 18,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "center": 0,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        3344
+      ],
+      "contaminated_peak_targets": [
+        3344
+      ],
+      "central_targets": 449,
+      "contaminated_central_targets": 449,
+      "central_missing": [],
+      "safe_max_count": 8013767448900776472,
+      "peak_count": 92817846394313091873952869956763,
+      "normalized_uniform_error_times_B2n": [
+        441632891724806994062185964187216000,
+        140485060518220186283313934500888576
+      ]
+    },
+    {
+      "B": 20,
+      "s": 18,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "center": 10,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        952
+      ],
+      "contaminated_peak_targets": [
+        952
+      ],
+      "central_targets": 448,
+      "contaminated_central_targets": 448,
+      "central_missing": [],
+      "safe_max_count": 8081640161985694241459009844,
+      "peak_count": 334152953823691473574041602384436,
+      "normalized_uniform_error_times_B2n": [
+        2041182653852579316893828219022451200,
+        140485060518220186283313934500888576
+      ]
+    },
+    {
+      "B": 20,
+      "s": 13,
+      "support": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": true,
+      "peak_targets": [
+        1748
+      ],
+      "contaminated_peak_targets": [
+        1748
+      ],
+      "central_targets": 75,
+      "contaminated_central_targets": 75,
+      "central_missing": [],
+      "safe_max_count": 102864920522,
+      "peak_count": 11101344912112,
+      "normalized_uniform_error_times_B2n": [
+        43261658192261600,
+        3937376385699289
+      ]
+    },
+    {
+      "B": 20,
+      "s": 14,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": true,
+      "peak_targets": [
+        1603
+      ],
+      "contaminated_peak_targets": [
+        1603
+      ],
+      "central_targets": 225,
+      "contaminated_central_targets": 225,
+      "central_missing": [],
+      "safe_max_count": 572237037372,
+      "peak_count": 12806447836364,
+      "normalized_uniform_error_times_B2n": [
+        62119101834350400,
+        11112006825558016
+      ]
+    },
+    {
+      "B": 24,
+      "s": 15,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        13,
+        14,
+        15,
+        16,
+        19,
+        21,
+        22,
+        23
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": false,
+      "peak_targets": [
+        2597
+      ],
+      "contaminated_peak_targets": [
+        2597
+      ],
+      "central_targets": 323,
+      "contaminated_central_targets": 323,
+      "central_missing": [],
+      "safe_max_count": 231086296441,
+      "peak_count": 17438336496140,
+      "normalized_uniform_error_times_B2n": [
+        104330274985101312,
+        29192926025390625
+      ]
+    },
+    {
+      "B": 24,
+      "s": 15,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        13,
+        14,
+        15,
+        16,
+        19,
+        21,
+        22,
+        23
+      ],
+      "center": 12,
+      "n": 14,
+      "dominant_trade": false,
+      "peak_targets": [
+        825
+      ],
+      "contaminated_peak_targets": [
+        825
+      ],
+      "central_targets": 322,
+      "contaminated_central_targets": 322,
+      "central_missing": [],
+      "safe_max_count": 3377161646950,
+      "peak_count": 67053052033968,
+      "normalized_uniform_error_times_B2n": [
+        373091289391037952,
+        29192926025390625
+      ]
+    },
+    {
+      "B": 24,
+      "s": 18,
+      "support": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23
+      ],
+      "center": 0,
+      "n": 22,
+      "dominant_trade": false,
+      "peak_targets": [
+        4211
+      ],
+      "contaminated_peak_targets": [
+        4211
+      ],
+      "central_targets": 507,
+      "contaminated_central_targets": 507,
+      "central_missing": [],
+      "safe_max_count": 279894251309732136,
+      "peak_count": 2207607159141960339903612,
+      "normalized_uniform_error_times_B2n": [
+        15399768879822544957899194112,
+        4130428534112329328517709824
+      ]
+    },
+    {
+      "B": 24,
+      "s": 18,
+      "support": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23
+      ],
+      "center": 12,
+      "n": 22,
+      "dominant_trade": false,
+      "peak_targets": [
+        875
+      ],
+      "contaminated_peak_targets": [
+        875
+      ],
+      "central_targets": 507,
+      "contaminated_central_targets": 507,
+      "central_missing": [],
+      "safe_max_count": 31673874031399808151735,
+      "peak_count": 7975388416286403676008456,
+      "normalized_uniform_error_times_B2n": [
+        44564133271958868204662876928,
+        4130428534112329328517709824
+      ]
+    },
+    {
+      "B": 24,
+      "s": 22,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23
+      ],
+      "center": 0,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        4862
+      ],
+      "contaminated_peak_targets": [
+        4862
+      ],
+      "central_targets": 645,
+      "contaminated_central_targets": 645,
+      "central_missing": [],
+      "safe_max_count": 310232477854856297160,
+      "peak_count": 18269894566635918706235796609823092,
+      "normalized_uniform_error_times_B2n": [
+        129826227891648825740654995999121952768,
+        38711059958478986452554295441868455936
+      ]
+    },
+    {
+      "B": 24,
+      "s": 22,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23
+      ],
+      "center": 12,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        1270
+      ],
+      "contaminated_peak_targets": [
+        1270
+      ],
+      "central_targets": 645,
+      "contaminated_central_targets": 645,
+      "central_missing": [],
+      "safe_max_count": 6988554648979238085433363075248,
+      "peak_count": 65261324269287600274904892293009784,
+      "normalized_uniform_error_times_B2n": [
+        635218645215520411819954178937256378368,
+        38711059958478986452554295441868455936
+      ]
+    },
+    {
+      "B": 24,
+      "s": 16,
+      "support": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23
+      ],
+      "center": 0,
+      "n": 16,
+      "dominant_trade": true,
+      "peak_targets": [
+        3016
+      ],
+      "contaminated_peak_targets": [
+        3016
+      ],
+      "central_targets": 123,
+      "contaminated_central_targets": 123,
+      "central_missing": [],
+      "safe_max_count": 4653224190800,
+      "peak_count": 32302075577973868,
+      "normalized_uniform_error_times_B2n": [
+        188046335586418163712,
+        18446744073709551616
+      ]
+    },
+    {
+      "B": 24,
+      "s": 17,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": true,
+      "peak_targets": [
+        2579
+      ],
+      "contaminated_peak_targets": [
+        2579
+      ],
+      "central_targets": 322,
+      "contaminated_central_targets": 322,
+      "central_missing": [],
+      "safe_max_count": 1397816824404,
+      "peak_count": 144183053176344,
+      "normalized_uniform_error_times_B2n": [
+        1065062708645999616,
+        168377826559400929
+      ]
+    },
+    {
+      "B": 28,
+      "s": 17,
+      "support": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "center": 0,
+      "n": 13,
+      "dominant_trade": false,
+      "peak_targets": [
+        3620
+      ],
+      "contaminated_peak_targets": [
+        3620
+      ],
+      "central_targets": 407,
+      "contaminated_central_targets": 407,
+      "central_missing": [],
+      "safe_max_count": 241930705302,
+      "peak_count": 4640207882310,
+      "normalized_uniform_error_times_B2n": [
+        41466391204792736,
+        9904578032905937
+      ]
+    },
+    {
+      "B": 28,
+      "s": 17,
+      "support": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "center": 14,
+      "n": 13,
+      "dominant_trade": false,
+      "peak_targets": [
+        888
+      ],
+      "contaminated_peak_targets": [
+        888
+      ],
+      "central_targets": 407,
+      "contaminated_central_targets": 407,
+      "central_missing": [],
+      "safe_max_count": 2292164887584,
+      "peak_count": 19072356747444,
+      "normalized_uniform_error_times_B2n": [
+        152119177345830240,
+        9904578032905937
+      ]
+    },
+    {
+      "B": 28,
+      "s": 21,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        25,
+        26,
+        27
+      ],
+      "center": 0,
+      "n": 23,
+      "dominant_trade": false,
+      "peak_targets": [
+        5564
+      ],
+      "contaminated_peak_targets": [
+        5564
+      ],
+      "central_targets": 721,
+      "contaminated_central_targets": 721,
+      "central_missing": [],
+      "safe_max_count": 819010725722416381,
+      "peak_count": 942225548426607600647838999,
+      "normalized_uniform_error_times_B2n": [
+        8357320001127460212975811502432,
+        2576580875108218291929075869661
+      ]
+    },
+    {
+      "B": 28,
+      "s": 21,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        25,
+        26,
+        27
+      ],
+      "center": 14,
+      "n": 23,
+      "dominant_trade": false,
+      "peak_targets": [
+        1520
+      ],
+      "contaminated_peak_targets": [
+        1520
+      ],
+      "central_targets": 721,
+      "contaminated_central_targets": 721,
+      "central_missing": [],
+      "safe_max_count": 7697731642090742166399980,
+      "peak_count": 3332282990629646056764697244,
+      "normalized_uniform_error_times_B2n": [
+        36602515642351644871758049805264,
+        2576580875108218291929075869661
+      ]
+    },
+    {
+      "B": 28,
+      "s": 26,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "center": 0,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        7223
+      ],
+      "contaminated_peak_targets": [
+        7223
+      ],
+      "central_targets": 878,
+      "contaminated_central_targets": 878,
+      "central_missing": [],
+      "safe_max_count": 43489541819931363547692,
+      "peak_count": 1361170019586218884887362679483259140,
+      "normalized_uniform_error_times_B2n": [
+        13593403410036200111203664493546087416448,
+        4161536836220038342098551818958537752576
+      ]
+    },
+    {
+      "B": 28,
+      "s": 26,
+      "support": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "center": 14,
+      "n": 28,
+      "dominant_trade": false,
+      "peak_targets": [
+        1903
+      ],
+      "contaminated_peak_targets": [
+        1903
+      ],
+      "central_targets": 878,
+      "contaminated_central_targets": 878,
+      "central_missing": [],
+      "safe_max_count": 41898943484621472839644529548002,
+      "peak_count": 5212264617503272675725347014533110400,
+      "normalized_uniform_error_times_B2n": [
+        64834797219568158899467548278130912629760,
+        4161536836220038342098551818958537752576
+      ]
+    },
+    {
+      "B": 28,
+      "s": 18,
+      "support": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26
+      ],
+      "center": 0,
+      "n": 15,
+      "dominant_trade": true,
+      "peak_targets": [
+        3564
+      ],
+      "contaminated_peak_targets": [
+        3564
+      ],
+      "central_targets": 156,
+      "contaminated_central_targets": 156,
+      "central_missing": [],
+      "safe_max_count": 4854833369115,
+      "peak_count": 9622981067576175,
+      "normalized_uniform_error_times_B2n": [
+        71237373860293189920,
+        6746640616477458432
+      ]
+    },
+    {
+      "B": 28,
+      "s": 19,
+      "support": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26
+      ],
+      "center": 0,
+      "n": 14,
+      "dominant_trade": true,
+      "peak_targets": [
+        3299
+      ],
+      "contaminated_peak_targets": [
+        3299
+      ],
+      "central_targets": 439,
+      "contaminated_central_targets": 439,
+      "central_missing": [],
+      "safe_max_count": 4192197808890,
+      "peak_count": 581266932785084,
+      "normalized_uniform_error_times_B2n": [
+        5596378296227907552,
+        799006685782884121
+      ]
+    }
+  ]
+}

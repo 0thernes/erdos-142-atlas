@@ -1,0 +1,89 @@
+{
+  "packets": {
+    "Dot-4c-Selected-Norm-Bin": {
+      "original_manifest_sha256": "7ac7303ec6e9e7d462c3da97f96ad89137e550173dbdf2ecc44d12b4c6716358",
+      "all_source_member_count": 13,
+      "copied": {
+        "README.md": {
+          "original_sha256": "615636366b8f5dde00b25d558ee97a0d9c07737fd88f38a81e8277eec56a1e94",
+          "packaged_sha256": "e126905ad43d5884f936931b5e55ec224924d73b7a9d177c3284681d4d1d0df7"
+        },
+        "SelectedNormBin.lean": {
+          "original_sha256": "741337de9f701a4c0920c0d8e3895132f5247ec0787a7568bacb6884a120e552",
+          "packaged_sha256": "6019e590c705cd41b22ecdf07046fb82f11ce8a6ffa39afe8a27d190b64694cf",
+          "before_prose_normalization_sha256": "986701747256c1aaf2faa93b8985dd42df4e06512a0b3632727841bd6b923505",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        },
+        "paper.tex": {
+          "original_sha256": "305dc6f0d576b37baeb64a9b6008be997ecd52b67835d4d5eb414c89a899c797",
+          "packaged_sha256": "97af1d48a57ea1e3d3062cdd3ece040d2d1dac122cdd672e6737876e9a7cdaed",
+          "before_prose_normalization_sha256": "1f0bffae43d895b3a84f3ba392e7eca0154f8d39fd40f22e09d67e10d9501f72",
+          "normalization_note": "Unicode mathematical prose/whitespace only; no changed mathematical statements."
+        },
+        "verify.py": {
+          "original_sha256": "ac7604c74730ed99e0f5b061622a4538fc7ed793101af5630da9c14ce8dbba46",
+          "packaged_sha256": "f4d299c0b4e2ede9c11c5ba43d466ca17c93849254b8ac6622fe619e8770c1a9",
+          "before_prose_normalization_sha256": "03ccc6bf3756f49d113d1f9e5f583e56d0074ca2c731d120ada08bedc47b21b8",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        },
+        "replay.json": {
+          "original_sha256": "13d9deb509840b0e5d795f2d9b839eea56da78f45c7e7f15fb95a0e4d3af1535",
+          "packaged_sha256": "3e175480b36fc746dab6458011dc1ff34c26637f21932ed810fe8f971df38b7b"
+        }
+      },
+      "omitted": [
+        "SelectedNormBin.olean",
+        "lean-build.log",
+        "lean-fresh-err.log",
+        "lean-fresh-exit.txt",
+        "lean-fresh.log",
+        "paper.log",
+        "paper.pdf",
+        "tectonic.log"
+      ]
+    },
+    "Dot-C07-RefinedFullRowAudit": {
+      "original_manifest_sha256": "fb051b6d5c0661135dd50b784167221f0897e52488113cdbbdabeace0355b547",
+      "all_source_member_count": 3,
+      "copied": {
+        "README.md": {
+          "original_sha256": "db5455d15db23e167d80979eeebe0946cff14a5ec1c5692a3d7c2f9d49a81dd4",
+          "packaged_sha256": "f22207e958f017e53bdf4eb2eab48ace39c2097577cebe6f5c70987a55325cca",
+          "before_prose_normalization_sha256": "93951911662660897d31c633cf3769a308372e527c78513a3fb15f315ce6311a",
+          "normalization_note": "Unicode mathematical prose/whitespace only; no changed mathematical statements."
+        },
+        "result.json": {
+          "original_sha256": "8b97ee7fc01a23106f17dbd56582b1d444b670ad4d029ac8270a6092050ea8ce",
+          "packaged_sha256": "bb87c1ada2a630d484b96af9d613f6b28347baebef02bbead13544b79458b923"
+        },
+        "verify.py": {
+          "original_sha256": "03d268054b84bc296c8e4fcb03f6e40acea3ae20aa543408a579c99d4cf4c7bb",
+          "packaged_sha256": "3aec29c8aac2da4b06224b63d7cf13e1d757bc757496643b40167aa772d0936d",
+          "before_prose_normalization_sha256": "dea8ad6326c0a11557cdb23384eee934d5f904ef193811e09160be20de9f7e27",
+          "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+        }
+      },
+      "omitted": []
+    }
+  },
+  "public_source": {
+    "repo": "0thernes/erdos-142-battlespace-campaign-v65",
+    "commit": "67b940d126e6a5996c187634c2cc902e290dd00e",
+    "profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+    "coefficient_sha256": "aa4a4cf7fbceaeda367a0d4beeeaea6c7b76bc745ae96fd87b6c1b50dff2353e",
+    "source_height_sha256": "49b5e0ced515fd1a102864e7a6eaf35996dcc1157697ff0e9cd15f8595442cec",
+    "public_height_files_sha256": {
+      "HeightsOrd.lean": "da0773e5c74fdc213335dae7df535232bcea8c716c3c2bc112e9bd8681327749",
+      "HeightsOth.lean": "104aab706359ca77b4a8e84ee22a8135dec9f005fc7ea26a5ae5ce8730286b9f",
+      "HeightsMin.lean": "746bee23319b1fd4c8fc2014e9b9b9d942c54ef9abdeacd632f0c48a63194f5c"
+    }
+  },
+  "ordinary_dependency": {
+    "group": 28,
+    "original_manifest_sha256": "459701a4964851230dc405c1b1ea005f4501e8ed3f8c7c0d445ed12439480298",
+    "receipt_sha256": {
+      "ordinary-continuum.json": "0f0e918fcb7fe70cfacf7149ba2dd1f9e7007790ae805391b3af2e19e30145c3",
+      "node-floors.json": "6d04eb229f9af7aee0da1797cc46b5ed400cd47fb126ee81437f6e9532cec78e"
+    }
+  }
+}

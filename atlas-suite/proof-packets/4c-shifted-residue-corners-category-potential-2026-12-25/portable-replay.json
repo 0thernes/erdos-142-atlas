@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "independent_semantic_match": true,
+  "packets": {
+    "Dot-4c-ShiftedResidueCorners": {
+      "status": "PASS",
+      "result": {
+        "local_transition_controls": 7200,
+        "proper_integer_AP_controls": 728,
+        "diagonal_cornerfree_allnegative_controls": 7,
+        "status": "PASS"
+      }
+    },
+    "Dot-4c-MixedCategoryPotential": {
+      "status": "PASS",
+      "result": {
+        "majority_alphabet_controls": 6183,
+        "repeated_gadget_controls": 61,
+        "status": "PASS"
+      }
+    }
+  }
+}

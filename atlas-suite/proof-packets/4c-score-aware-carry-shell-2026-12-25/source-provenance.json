@@ -1,0 +1,21 @@
+{
+  "original_manifest_sha256": "7019503cc51b12987b1ebe5f54ae11c37213709bd9b5866cdbf137bc92e724fb",
+  "source_member_count": 3,
+  "copied": {
+    "README.md": {
+      "original_sha256": "0567a641bf63b37f32fb511f368949eebe5bee2a223b12cdad86363e11ca53dd",
+      "packaged_sha256": "c6a8bb746cfbf628eaf9a243c436ed9c9f53972f480aad80207ba3c3869afa54",
+      "before_prose_normalization_sha256": "3871547b3a9c3243b099bc2d78a919071f891519c2b4bc7b212278132c06df76",
+      "normalization_note": "Unicode mathematical prose/terminal whitespace only; no changed mathematical statements or code tokens."
+    },
+    "verify.py": {
+      "original_sha256": "c7e2b56dc54939313e60e493cabac241bc131d384b4e1bf03f63d0140f593722",
+      "packaged_sha256": "c52bc7f3f4beaa2f0a7ad140a54ee04fc5f2a9d0a289ddba6baaf1e83416cbd5"
+    },
+    "result.json": {
+      "original_sha256": "ba128ab1a1157092c31e1df0517ba179d84a8a2fbe43f5140dd32894b633e2d1",
+      "packaged_sha256": "83d1ea8eef36917bc604b640af021955659270577ccc0a0324b9dd89940e47c2"
+    }
+  },
+  "scope": "Authored analytic theorem and exact finite controls. Uses classical Lagrange four-square theorem; no claim of new proof of that theorem or Lean."
+}

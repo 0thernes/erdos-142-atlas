@@ -1,0 +1,27 @@
+{
+  "source_manifest_sha256": "7ac7303ec6e9e7d462c3da97f96ad89137e550173dbdf2ecc44d12b4c6716358",
+  "lean_build_receipt_sha256": "e33af52cdb46d051182863b15a289e859f9bafd34448c4572846cf38d8ba437a",
+  "lean_fresh_exit_receipt_sha256": "584441c91a63c6d6b37803cdb3f214c5d1470cc4db38640ba56e2bfa72097615",
+  "lean_fresh_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "lean_fresh_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fresh_exit": 0,
+  "elapsed_seconds": 210.1,
+  "reports": {
+    "boundedPadding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedNormBad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedNormBadOdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Original fresh kernel receipt hash verified; no additional fresh rerun in this packaging pass."
+}

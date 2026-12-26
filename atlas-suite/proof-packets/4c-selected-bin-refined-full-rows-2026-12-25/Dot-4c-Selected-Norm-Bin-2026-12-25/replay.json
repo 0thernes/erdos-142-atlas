@@ -1,0 +1,9 @@
+{
+  "exhaustive_selected_bins": 209440,
+  "large_selected_bins": 1200,
+  "exact_peak_controls": 882,
+  "successor_supports": 87372,
+  "affine_alignment_triples": 323190,
+  "centered_selected_bins": 816,
+  "partial_core_bins": 432
+}

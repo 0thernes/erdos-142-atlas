@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ee}{\mathrm e}
+\title[Scattered digit norm bins]{Largest squared-norm bins on scattered dense even-radix supports contain a carried progression}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary scattered digit supports of density above one half in
+even radix, a four-digit carry trade contaminates largest squared-norm
+bins at a specified logarithmic word-length scale. An elementary
+quadratic exponential-sum localization and residue-measure argument
+give a uniform convolution comparison. Rare selected bins and
+unrestricted AP-free sets are not excluded.
+\end{abstract}
+
+Write $e(t)=\exp(2\pi i t)$ and use natural logarithms.
+Let $B$ run through unbounded even integers, $S_B\subseteq[0,B)$
+be a set of integer digits, $s=|S_B|$, and $\alpha_B=s/B$.
+Fix any integer center $M_B\in[0,B)$. For $n$ digits,
+let $\mu_B$ be the probability law of $(d-M_B)^2$ for uniform $d\in S_B$. The mass of the norm bin $Q$ is
+$\mu_B^{*n}(Q)$.
+
+\begin{theorem}
+Suppose $\alpha_B\to\alpha$ with $1/2<\alpha<1$, and
+$n=n(B)\to\infty$ satisfies
+\[
+ \liminf_{B\to\infty}\frac{n}{\log B}
+       \log\frac{\alpha}{1-\alpha}>1.
+\]
+For every sufficiently large $B$ there is a four-digit proper
+carried integer AP over $S_B$ with shared squared norm $Q_0$
+such that, uniformly for all integer $Q$,
+\[
+ \left|\mu_B^{*n}(Q)-\mu_B^{*(n-4)}(Q-Q_0)\right|
+          =O\left(\frac1{B^2 n}\right).
+\]
+Consequently every AP-free full squared-norm bin has mass
+$O(1/(B^2n))$. Every largest bin, and every bin of mass at
+least a fixed positive fraction of the largest, is contaminated
+for all sufficiently large $B$.
+\end{theorem}
+
+\begin{proof}[Carry trade and Fourier reduction]
+Any even-radix support of size $>B/2$ contains an antipodal
+pair $a,b=a+B/2$ (pair opposite digits), and an adjacent
+pair $u,v=u+1$ (pair consecutive digits).
+The words $(b,u,a,v),(a,v,b,u),(b,v,a,u)$ have identical
+histograms and coordinate second differences $(B,-1,-B,1)$.
+They are a proper ordinary integer AP with internal carries.
+Padding all three words by the same $n-4$ digits preserves
+the AP and increases the common norm by the norm of the
+padding. Thus positive mass at $Q-Q_0$ under $\mu_B^{*(n-4)}$
+proves contamination of the chosen bin.
+
+Write
+\[
+ \phi(t)=\frac1s\sum_{d\in S_B}e(t(d-M_B)^2),\qquad
+ \psi(t)=\frac1B\sum_{d=0}^{B-1}e(t(d-M_B)^2).
+\]
+Fourier inversion bounds the asserted uniform difference by
+\[
+ \int_0^1 |\phi(t)|^{n-4}|\phi(t)^4-e(tQ_0)|\,dt.
+ \tag{1}
+\]
+Here $0\le Q_0<4B^2$. We will choose the trade carefully
+only when one square-residue class modulo three dominates.
+\end{proof}
+
+\begin{lemma}[Localization of the full quadratic sum]
+For any fixed $\epsilon>0$, there are constants $Q_*,U_*$
+such that for all large $B$, every $t\in\mathbb R/\mathbb Z$
+with $|\psi(t)|\ge\epsilon$ belongs to an arc
+$t=a/q+u/B^2$ with coprime $a,q$, $q\le Q_*$,
+$|u|\le U_*$. The constants do not depend on $B$.
+\end{lemma}
+\begin{proof}
+Dirichlet's pigeonhole approximation gives coprime $a,q$,
+$1\le q\le\lfloor B^{3/2}\rfloor$ and
+$|t-a/q|\le 1/(q\lfloor B^{3/2}\rfloor)$.
+Indeed, compare the fractional parts of the first
+$\lfloor B^{3/2}\rfloor+1$ multiples of $t$.
+Write $\beta=t-a/q$ in this representative.
+
+Differencing the full sum and bounding the resulting
+geometric sums gives
+\[
+ B^2|\psi(t)|^2\le B+2\sum_{h=1}^{B-1}
+                \min\{B,(2\|2th\|)^{-1}\},
+\]
+with the term interpreted as $B$ when the denominator is zero.
+Reduce $2a/q$ to denominator $q'\ge q/2$. Then
+$|2t-a'/q'|\le2/(q')^2$. On a block of at most
+$\lfloor q'/4\rfloor+1$ consecutive $h$, distinct
+phases $2th$ have circular separation at least
+$1/(2q')$ (the rational difference has distance at least
+$1/q'$ and the approximation error is at most half that).
+Summing over distance shells gives
+$O(B+q'\log(2q'))$ per block. There are
+$O(1+B/q')$ blocks (bounded denominators can also use
+the trivial sum bound). Consequently
+\[
+ |\psi(t)|^2\ll q^{-1}+\frac{\log(2q)}B+
+                      \frac{q\log(2q)}{B^2}.
+\]
+If $q\ge(\log B)^2$ this tends to zero uniformly over
+the Dirichlet range.
+
+Otherwise split $d$ by residue modulo $q$. For
+$f(x)=e(\beta(x-M_B)^2)$, a step-$q$ Riemann sum on each
+residue approximates $q^{-1}\int_0^B f(x)dx$ with
+error $O(1+\int_0^B|f'(x)|dx)$ (compare each interval
+with its left endpoint, with bounded end effects).
+Shifting the residue classes by the integer center leaves the
+complete Gauss sum unchanged. The total normalized error is
+$O(q/B+q|\beta|B)=O((\log B)^2/B+B^{-1/2})$.
+Thus
+\[
+ \begin{aligned}
+ \psi(t)&=q^{-1}G(a,q)\int_0^1 e(\beta B^2(x-M_B/B)^2)dx+o(1),\\
+ G(a,q)&=\sum_{r\bmod q}e(ar^2/q).
+\end{aligned}
+\]
+Squaring $G$ and differencing over residues shows
+$|G|^2\le2q$: the inner complete geometric sum
+vanishes unless $2ah\equiv0\pmod q$, which has at most
+two solutions since $(a,q)=1$. Also
+$|\int_0^1e(u(x-M_B/B)^2)dx|\ll\min(1,|u|^{-1/2})$,
+by scaling and integrating by parts beyond one.
+These estimates force bounded $q$ and bounded
+$u=\beta B^2$ whenever $|\psi(t)|\ge\epsilon$.
+\end{proof}
+
+\begin{lemma}[Dense-support major arcs]
+Fix $\alpha_*>1/2$ and bounded $q,u$. If
+$|\phi(a/q+u/B^2)|\to1$ along a sequence of supports
+of density at least $\alpha_*$, then after a subsequence
+$u\to0$ and the fixed reduced denominator is $q=1$ or $3$.
+\end{lemma}
+\begin{proof}
+Pass to a subsequence with fixed $a,q$, $u\to u_0$,
+$M_B\bmod q=m_q$ fixed, and $M_B/B\to m\in[0,1]$.
+For each residue $r$ modulo $q$, take the measure having
+mass $1/B$ at $d/B$ for $d\in S_B$, $d\equiv r\pmod q$.
+Along a further subsequence these finite measures converge
+weakly on $[0,1]$ to measures $\nu_r$ dominated by
+$dx/q$ (the bound follows by comparing with the full
+residue grid on nonnegative continuous test functions).
+Their total mass is at least $\alpha_*$. The limiting
+normalized Fourier value is the average of
+$e(a(r-m_q)^2/q+u_0(x-m)^2)$ against these measures.
+A unit-modulus average of unit-modulus values requires
+all positive mass to lie at one phase.
+If $u_0\ne0$, for each $r$ that phase has only finitely
+many preimages in $[0,1]$ and hence measure zero.
+Therefore $u_0=0$. The admissible residue classes now
+satisfy one congruence $(r-m_q)^2\equiv c\pmod q$, a translated square-residue class.
+
+If $q$ is even, the congruence fixes parity and at most
+$q/2$ residues qualify. If $q$ has a prime factor
+$p\ge5$, reduction modulo $p$ allows at most two
+roots and hence at most $2q/p$. The remaining odd
+denominators are powers of three; for $q\ge9$ the
+square-root count modulo nine is at most three out
+of nine, as direct residue enumeration shows.
+Since the total mass exceeds $1/2$, only $q=1,3$
+are possible.
+\end{proof}
+
+\begin{proof}[Completion of the theorem]
+Choose $\alpha_*<\alpha$ close enough and $\epsilon>0$
+small enough that
+$\rho=(1-\alpha_*+\epsilon)/\alpha_*<1$ and
+$\liminf (n/\log B)\log(1/\rho)>1$.
+On the complement of the finitely many arcs of the
+localization lemma, $|\psi|<\epsilon$. Since
+$\psi=\alpha_B\phi+(1-\alpha_B)\phi_{\rm complement}$,
+we have $|\phi|\le\rho$ there. Parseval gives
+$\int_0^1|\phi|^2\le2/s$ because each centered square
+has at most two digit preimages. Thus the contribution
+to (1) is at most $4\rho^{n-6}/s=o(1/(B^2n))$.
+The latter follows directly from the strict exponent
+margin and $\log n=o(n)$.
+
+Within the finitely many bounded-$u$ arcs, except fixed
+small neighborhoods $|u|\le u_0$ of centers $q=1,3$,
+the dense-support lemma gives a uniform gap
+$|\phi|\le1-\delta$, for some $\delta>0$.
+Otherwise take a contradicting convergent subsequence.
+The neighborhoods can be chosen with $u_0<1/12$.
+The contribution from these gapped arcs is
+$O(B^{-2}(1-\delta)^{n-4})$.
+
+In the main arc $t=u/B^2$ with $|u|\le u_0$, uniformly
+$|\phi(t)|\le e^{-c u^2}$ for some $c>0$.
+For justification, let $D,D'$ be independent uniform
+digits in $S_B$ and use
+$1-|\phi|^2=\mathbb E[1-\cos(2\pi t((D-M_B)^2-(D'-M_B)^2))]$.
+The variance of $((D-M_B)/B)^2$ is bounded below by
+a positive constant depending only on $\alpha_*$:
+order the distances from $M_B$, with at most two digits
+per integer distance. The lower and upper distance quartiles
+are separated by a fixed multiple of $B$, so their squared
+normalized values are separated.
+On this small arc $1-\cos v\gg v^2$. Also
+$|\phi^4-e(tQ_0)|\ll|u|$. Integrating in $u$ gives
+$O(B^{-2}/n)$.
+
+For the arcs $t=a/3+u/B^2$, $a=1,2$, let $\gamma$
+be the minority mass among the square-residue classes
+zero and one modulo three.
+If $\gamma\ge n^{-1/2}$, the squared-modulus pair
+identity has a contribution $\gg\gamma$ from pairs
+in different residue classes: their phase distance
+remains bounded below for $|u|\le u_0<1/12$.
+Thus $|\phi|\le e^{-c\gamma}$ and their contribution
+is $O(B^{-2}e^{-c'\sqrt n})$.
+In this case choose any short trade in $S_B$.
+
+If $\gamma<n^{-1/2}$, the dominant square-residue
+subset still has density above $1/2$ for all large $B$.
+Choose the four-digit trade entirely within it, so its
+norm $Q_0$ satisfies $Q_0\equiv4r\pmod3$ for the
+dominant residue $r$. Then
+$|\phi(t)^4-e(tQ_0)|\ll\gamma+|u|$ by comparison
+with $e(ar/3)$ and the uniform digit bound.
+The same-residue pairs alone give
+$|\phi(t)|\le e^{-c u^2}$: their conditional
+digit-square variance stays uniformly positive by
+the density argument above. Integration in $u$ now
+gives $O(B^{-2}(\gamma/\sqrt n+1/n))=O(B^{-2}/n)$.
+These estimates prove the uniform comparison (1).
+
+Finally the variance of a sum of $n$ digit squares is
+at most $nB^4$. By Chebyshev, at least three quarters
+of its probability lies in an interval of length
+$4B^2\sqrt n$ about its mean. Some bin therefore has
+mass $\gg1/(B^2\sqrt n)$.
+Any bin of mass exceeding the comparison error
+has positive padded-trade mass and is contaminated.
+The asserted bounds and largest-bin consequence follow.
+\end{proof}
+
+\section{Tilted local limit and a positive selected-bin loss}
+The same analysis gives a strictly stronger conclusion than
+largest-bin contamination. We retain the hypotheses of the
+main theorem throughout this section.
+
+\begin{lemma}[Uniform small tilts]
+Let $Z=(d-M_B)^2/B^2\in[0,1]$ under the uniform digit law and
+allow the tilted probability law proportional to $e^{\theta Z}$,
+with real $|\theta|\le\theta_0$ for some sufficiently small
+fixed $\theta_0>0$. Let $m=n-O(1)$.
+Uniformly over these tilts, every mass of the sum of $m$
+integer digit squares is $O(B^{-2}m^{-1/2})$.
+Moreover, writing $\xi_\theta=\mathbb E_\theta Z$,
+the mass at any integer target with
+$|Q/B^2-m\xi_\theta|=O(1)$ is positive for all large $B$
+in either of the following cases:
+\begin{enumerate}
+\item the unweighted minority square-residue mass modulo
+three is at least $n^{-1/3}$;
+\item all squares lie in one residue class $r$ modulo three
+and $Q\equiv mr\pmod3$.
+\end{enumerate}
+The conclusion also holds for a sequence of dense digit
+subsets with the same limiting density and aspect-ratio
+margin.
+\end{lemma}
+\begin{proof}
+The tilted digit weights relative to uniform lie between
+$e^{-2\theta_0}$ and $e^{2\theta_0}$. Hence the tilted
+characteristic function differs from $\phi$ by at most
+$e^{2\theta_0}-1$. Choose $\theta_0$ sufficiently small to
+retain the strict minor-arc exponent margin. Parseval is
+now at most $2e^{2\theta_0}/s$.
+All gapped-arc estimates remain uniform by the pair-phase
+identity: their lower bounds on $1-|\phi|^2$ are multiplied
+by at least $e^{-4\theta_0}$. The Gaussian estimate on the
+small arc at zero also remains uniform, using variance
+bounded below under comparable weights. At the two small
+arcs around one third and two thirds the majority-residue
+pairs alone give the same Gaussian bound, even without a
+minority lower bound. Absolute Fourier integration thus
+gives the uniform upper mass bound.
+
+For positivity in case 1, the minority cross-residue gap
+is $\gg n^{-1/3}$ under the tilt and the arcs at one third
+and two thirds make negligible contributions. In case 2
+their integrals equal the zero-arc integral multiplied by
+$e(a(mr-Q)/3)=1$ for the compatible residue $Q$.
+The other arcs are negligible as before.
+It remains to evaluate the zero-arc integral.
+
+For normalized variance $\sigma_\theta^2=\operatorname{Var}_\theta Z$
+bounded above and below, Taylor expansion gives
+\[
+ e(-u\xi_\theta)\phi_\theta(u/B^2)
+       =1-2\pi^2\sigma_\theta^2u^2+O(|u|^3),
+\]
+uniformly, by $0\le Z\le1$.
+After setting $u=v/\sqrt m$, the centered inversion
+integrand tends uniformly on bounded $v$ to
+$\exp(-2\pi^2\sigma_\theta^2 v^2)$, with $o(1)$ error;
+the target shift factor tends to one under the displayed
+$O(1)$ assumption. The Gaussian bound dominates the
+tails, so the zero-arc integral equals
+\[
+ \frac{1}{B^2\sqrt m}
+ \left(\frac{1}{\sqrt{2\pi}\sigma_\theta}+o(1)\right).
+\]
+The assertion is uniform even if $\sigma_\theta$ varies,
+since it stays in a fixed compact positive interval.
+In case 2 the total leading term is three times this
+positive quantity. In either case the desired probability
+is positive.
+\end{proof}
+
+\begin{theorem}[Linear central-window contamination]
+There exist constants $\delta,c,C>0$ depending on the
+density and aspect-ratio margins such that every nonempty
+norm bin with
+$|Q/(nB^2)-\mathbb E Z|\le\delta$
+is contaminated for all sufficiently large $B$.
+Every AP-free full norm bin has mass at most
+\[
+                    C e^{-cn}/(B^2\sqrt n).
+\]
+\end{theorem}
+\begin{proof}
+Uniformly for small tilts,
+$d\xi_\theta/d\theta=\operatorname{Var}_\theta Z$
+is bounded below by a positive constant. Thus every
+normalized mean in a sufficiently small fixed neighborhood
+of the unweighted mean can be attained by a tilt inside
+$[-\theta_0/2,\theta_0/2]$. Fix $\delta>0$ substantially
+smaller than the radius of that neighborhood, uniformly
+also for dense subsets whose relative mass tends to one.
+
+If the minority square-residue mass is at least
+$n^{-1/3}$, choose any four-digit trade in $S_B$.
+The residual average $(Q-Q_0)/((n-4)B^2)$ differs from
+$Q/(nB^2)$ by $O(1/n)$. Tilt the original support to
+match that average exactly. Case 1 of the lemma proves
+that the residual has positive probability. Since tilting
+does not change support, it is representable by ordinary
+padding digits, giving contamination.
+
+Otherwise let $S'$ be the dominant square-residue subset,
+with residue $r$. Its density still tends to $\alpha$,
+and its normalized mean differs from the original by
+$O(n^{-1/3})$. Take a four-digit trade in $S'$, so
+$Q_0\equiv4r\pmod3$. If there are no minority digits,
+the nonempty target must have $Q\equiv nr\pmod3$.
+Otherwise pick one minority digit $d$ of square-residue
+$r'\ne r$ and choose $k\in\{0,1,2\}$ with
+$Q\equiv nr+k(r'-r)\pmod3$. In the no-minority case
+take $k=0$. The adjusted residual
+$Q'=Q-Q_0-k(d-M_B)^2$ (with the last term zero if $k=0$)
+now has the required residue $(n-4-k)r$ and average
+within the fixed tilt neighborhood for $S'$.
+Tilt $S'$ to match that mean and apply case 2 of the lemma
+with $m=n-4-k$. Padding by the $m$ resulting majority
+digits and the $k$ fixed minority copies proves the
+central-window assertion.
+
+For a safe target outside this window, take a fixed
+small tilt $\theta$ of the sign of $Q/(nB^2)-\mathbb E Z$,
+of magnitude $\theta_1\le\min(\delta,\theta_0/2)$.
+The tilted mass is uniformly $O(B^{-2}/\sqrt n)$ by
+the lemma. The log normalizer satisfies
+$\log\mathbb E e^{\theta Z}\le\theta\mathbb E Z+\theta^2/2$
+by integrating its second derivative
+$\operatorname{Var}_\theta Z\le1$.
+Undoing the tilt at target $Q$ multiplies by
+$\exp(n\log\mathbb E e^{\theta Z}-\theta Q/B^2)
+\le e^{-\theta_1\delta n/2}$.
+This gives the claimed bound.
+\end{proof}
+
+\section{Rate interpretation without a record claim}
+For the ordinary largest-bin score estimate with density
+$\alpha^n$ and norm range $O(n B^2)$, the formal log loss is
+$n\log(1/\alpha)+2\log B$ at total log scale $n\log B$.
+Its optimizing aspect ratio is $n/\log B\sim2/\log(1/\alpha)$.
+At that ratio the Fourier margin reduces to
+$\alpha^3>(1-\alpha)^2$ (in particular $\alpha=.58$
+satisfies it).
+
+Even without Fourier analysis a single norm bin has size at most
+$s^{n-2}B^{o(1)}$ for $n\ge2$: fixing the first $n-2$ digits,
+the last two squares have a prescribed sum $N_0\le2B^2$.
+Each pair of nonnegative distances has at most four digit
+sign choices. The number of representations of $N_0>0$ as two
+squares is at most $O(d(N_0)^2)$, where $d$ counts divisors.
+For an elementary proof remove the common gcd $g$ of the pair.
+A primitive positive pair $(x,y)$ of norm $m=N_0/g^2$ has
+$y$ invertible modulo $m$, so $xy^{-1}$ is a root of $-1$.
+Two primitive positive pairs of the same norm and residue
+have determinant divisible by $m$ and strictly smaller
+than $m$ in absolute value (positive first-quadrant vectors
+of equal radius), hence determinant zero and identical pairs.
+Zero-coordinate cases have primitive norm one and are trivial.
+For each odd prime power there are at most two roots of
+$-1$ (at a root the derivative $2t$ is invertible,
+so the lift at each prime-power step is unique); for powers
+of two there is at most one root and no roots modulo four.
+The Chinese remainder theorem bounds roots by $2^{\omega(m)}
+\le d(m)$; summing over at most $d(N_0)$ possible gcds proves
+the bound. Finally $d(N)=N^{o(1)}$ follows from prime
+factorization: for each fixed $\epsilon>0$,
+$e+1\le p^{\epsilon e}$ for large primes, and for the
+finitely many smaller primes $e+1\le C_p p^{\epsilon e}$.
+This gives the uniform $B^{o(1)}$ bound. Norm zero is trivial.
+
+\begin{theorem}[Strict gap above the naive score coefficient]
+Fix $\alpha$ with $1/2<\alpha<1$ and
+$\alpha^3>(1-\alpha)^2$. For any sequence of even radices
+$B\to\infty$, supports with $|S_B|/B\to\alpha$, arbitrary
+lengths $n$, and nonempty AP-free full squared-norm fibres,
+the asymptotic natural-log loss divided by $\sqrt{n\log B}$
+is bounded away above the naive coefficient
+$2\sqrt{2\log(1/\alpha)}$.
+\end{theorem}
+\begin{proof}
+Set $a=\log(1/\alpha)>0$. The representation bound gives
+loss at least $n(a+o(1))+2\log B-o(\log B)$.
+If $n$ stays bounded the ratio diverges; for $n\to\infty$
+approaching the naive minimum forces $n/\log B\to2/a$
+by the strict unique minimum of $a\sqrt\tau+2/\sqrt\tau$.
+(The same bound diverges if the ratio of scales tends to
+zero or infinity.) At this optimum the Fourier margin is
+strict. The preceding theorem gives extra loss $cn$ with
+a uniform $c>0$ on a neighborhood of the optimal aspect
+ratio and density, contradicting approach to the naive
+minimum. Equivalently the scale complement has a positive
+gap by strict minimization, and inside the neighborhood the
+exponential penalty gives one. This proves the assertion.
+\end{proof}
+
+\paragraph{Qualitative target neighborhood.}
+For any fixed base-two loss target $C_0$ such that
+$\alpha_0=2^{-C_0^2/8}>1/2$ satisfies
+$\alpha_0^3>(1-\alpha_0)^2$, there is some unoptimized
+$\epsilon>0$ for which this norm-bin architecture cannot
+beat $C_0$ at limiting support densities in
+$[\alpha_0,\alpha_0+\epsilon]$. Otherwise choose a diagonal
+sequence of radices and bins with densities tending to
+$\alpha_0$ and coefficient at most $C_0+o(1)$; the
+strict-gap theorem at $\alpha_0$ contradicts it.
+The interval width is not evaluated here.
+The gap constants here are existential and not numerically
+optimized. This is not a proof that every such architecture
+lies above the actual current 4c coefficient, and no global
+lower bound is asserted. Partial subsets, unions, different
+scores, odd radices without suitable short trades and
+unrestricted Roth sets remain outside these theorems.
+This proof is self-contained analysis; finite convolution tests
+and modular arithmetic controls are supplied separately.
+No complete analytic Lean formalization is asserted.
+\end{document}

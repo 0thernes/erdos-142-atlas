@@ -1,0 +1,7 @@
+{
+  "integer_cell_checks": 1890,
+  "coverage": "[1/100,5/4]",
+  "scalar_natural_lower": "20859/10000",
+  "base_two_lower": "25054/10000",
+  "maximum_support_density": "5809/10000"
+}

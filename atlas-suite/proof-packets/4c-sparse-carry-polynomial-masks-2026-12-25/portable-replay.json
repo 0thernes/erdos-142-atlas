@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "independent_semantic_match": true,
+  "result": {
+    "exact_kernel_controls": 12312,
+    "matching_labels": 5149,
+    "rank_controls": 540,
+    "identity_subcode_controls": 540,
+    "status": "PASS"
+  }
+}

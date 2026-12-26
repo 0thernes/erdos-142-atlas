@@ -1,0 +1,245 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title[Single norm KL frontier]{An explicit relative-entropy frontier for single centered-norm fibres}
+\date{25 December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+Specializing the entropy-limited tilt method to a single centered
+squared norm gives a numerical exclusion for even-radix full
+score fibres of scattered digit supports with limiting density
+at most $0.5809$. The certified base-two coefficient lower bound
+is $2.5054$, a restricted architecture result.
+\end{abstract}
+
+This addendum uses the quadratic Fourier localization, centered
+residue classification and Gaussian local-arc estimates from
+the separate companion manuscript \emph{Largest squared-norm
+bins on scattered dense even-radix supports contain a carried
+progression}, and specializes the bounded-relative-entropy tilt
+argument from \emph{A strict selected-bin loss for joint linear
+and quadratic digit scores on dense scattered supports}.
+Those proofs and their immutable local evidence packets remain
+unchanged. We give the entropy-limited univariate extension and
+its exact numerical certification here.
+
+Let $B\to\infty$ through even integers, $S_B\subseteq[0,B)$
+with $|S_B|/B\to\alpha\in(1/2,1)$, and let $M_B\in[0,B)$
+be any integer center. A full score fibre at length $n$ consists
+of all words over $S_B$ with prescribed score
+$Q=\sum_i(d_i-M_B)^2$. The digits encode ordinary integers,
+least significant first. Set $Z=(d-M_B)^2/B^2\in[0,1]$
+under the uniform digit law, and let $F(\theta)=
+\log\mathbb E\exp(\theta Z)$. The probability tilt
+proportional to $\exp(\theta Z)$ has mean $F'(\theta)$
+and relative entropy $D(\theta)=\theta F'(\theta)-F(\theta)$.
+Write $\rho=(1-\alpha)/\alpha$ and use natural logarithms
+unless specified.
+
+\begin{theorem}[Single norm entropy window]
+Suppose $n/\log B\to\tau\in(0,\infty)$.
+For any fixed $c_0>0$ such that
+\[
+                   \rho+\sqrt{2c_0}< e^{-1/\tau},
+                   \tag{E}
+\]
+every nonempty selected full norm bin whose normalized mean
+$Q/(nB^2)$ is interior and has tilt cost at most $c_0$
+is contaminated by a proper carried integer AP. Every
+AP-free full bin has mass at most
+$O(e^{-c_0n}/(B^2\sqrt n))$, or at a boundary mean
+at most $(2/|S_B|)^n$.
+\end{theorem}
+\begin{proof}
+The low-entropy bound on tilt parameters is uniform even
+with a varying center. To recall the argument, suppose
+$|\theta|\to\infty$ with $D(\theta)\le c_0<2$.
+Pass to a limit of $M_B/B$, a fixed sign of $\theta$,
+and a weak limit of the uniform normalized digit measures.
+That limit is absolutely continuous with bounded density
+because the supports have positive density. The directional
+polynomial $\pm(x-M_B/B)^2$ converges uniformly to a
+nonconstant polynomial. The tilted measure concentrates
+on arbitrarily small level neighborhoods of its essential
+maximum on the limiting support: the denominator has
+a positive original mass just below that maximum, and all
+points a further fixed distance below have exponentially
+small tilted mass. The original mass of those maximum
+neighborhoods tends to zero, since a nonconstant
+polynomial has finite level sets. Total variation would
+tend to one. Pinsker's inequality
+$D\ge2\operatorname{TV}^2$ contradicts $c_0<2$.
+Thus tilt parameters stay bounded, and tilted digit weights
+are uniformly comparable to the original weights.
+
+For the minor arcs use the companion full quadratic-sum
+localization. The unweighted dense-set Fourier modulus
+is at most $(1-\alpha_*+\epsilon)/\alpha_*$ away from
+finitely many bounded major arcs, for density
+$\alpha_*$ close to $\alpha$. Under an entropy-limited tilt
+the characteristic function differs by at most
+$\sqrt{2D}$ by Pinsker. The strict slack in (E) bounds
+the minor-arc modulus by some $r<e^{-1/\tau}$.
+The tilted square law has Parseval integral $O(1/B)$
+(at most two digit preimages per centered square).
+Thus its $n-O(1)$ power has minor-arc integral
+$o(B^{-2}/\sqrt n)$.
+
+On the finitely many bounded major arcs, the companion
+dense-residue classification leaves only the origin and
+one-third/two-thirds as possible near-unit centers.
+Bounded tilts transfer the gap on the remaining arcs,
+and all three small arcs have Gaussian domination
+$\exp(-c u^2)$ in the scaled offset $u=B^2(t-t_0)$,
+by pairs within a majority phase class and the uniform
+positive variance of normalized squared distances.
+Therefore every tilted score mass is $O(B^{-2}/\sqrt n)$.
+
+For a target at the tilted mean up to bounded normalized
+error, the origin has positive main term of this order:
+after scaling $u$ by $1/\sqrt n$, bounded-variable Taylor
+expansion gives the Gaussian integral with variance
+bounded above and below. If the minority square-residue
+mass modulo three is at least $n^{-1/3}$, the mod-three
+arcs have an exponentially small gap contribution.
+If the support is contained in one square-residue
+class, the three origin translates contribute equally
+and positively at compatible targets. This is exactly
+the one-dimensional local-limit argument of the companion
+paper, with the new strict entropy-limited minor margin;
+all bounds remain uniform for $D\le c_0+o(1)$.
+
+Every interior normalized mean of the finite square
+support is realized by an exponential tilt (strict
+monotonicity of the mean map). Suppose its cost is
+at most $c_0$. If the minority mod-three mass is at
+least $n^{-1/3}$, use any four-digit equal-histogram
+carry trade in $S_B$. Subtracting its score changes the
+residual average by $O(1/n)$; the bounded tilt's variance
+is bounded below, so a nearby tilt matches the residual
+mean and its cost differs by $o(1)$. The local limit
+gives a positive padding probability.
+
+Otherwise remove the minority residue to form a dense
+majority subset $S'$ whose relative size tends to one.
+Choose the four-digit trade within $S'$; for even radix,
+any support of size above half contains both an antipodal
+and adjacent pair, whose length-four trade has identical
+histograms and second differences $(B,-1,-B,1)$.
+If minority digits exist choose one and append zero, one
+or two copies as required to match the target score
+modulo three; otherwise compatibility follows from
+the nonempty bin. Conditioning the bounded tilt on $S'$
+changes its mean and relative entropy by $o(1)$, and
+the fixed trade and at most two minority digits alter the
+remaining mean by $O(1/n)$. A nearby tilt on $S'$
+attains the residual mean and retains entropy cost
+$\le c_0+o(1)$. The compatible mod-three local limit
+gives positive padding probability, proving contamination.
+
+Thus any safe interior target has $D(\theta_*)>c_0$.
+Along the ray $t\theta_*$, the entropy
+$t\theta_*F'(t\theta_*)-F(t\theta_*)$ is continuous
+nondecreasing from zero. Truncate the tilt at entropy
+exactly $c_0$. If the target mean is $F'(\theta_*)$,
+convexity shows that the log change-of-measure penalty
+of this truncated tilt at the target is at least $c_0$.
+Explicitly, for $f(t)=F(t\theta_*)$ and the truncation
+$t_0$, it is
+$t_0 f'(1)-f(t_0)=c_0+t_0(f'(1)-f'(t_0))\ge c_0$.
+Undoing the tilt and using its uniform pointwise mass
+upper bound proves the claimed exponential penalty.
+Boundary means permit only digits with the corresponding
+extreme centered square, at most two, giving the
+separate elementary bound.
+\end{proof}
+
+\begin{theorem}[Explicit single-norm frontier]
+At fixed limiting density $\alpha\in(1/2,1)$ and finite
+positive aspect ratio $\tau=n/\log B$, the natural-log
+normalized loss of AP-free full single centered-norm
+fibres is at least
+\[
+ F_1(\alpha,\tau)=
+ \log(1/\alpha)\sqrt\tau+\frac2{\sqrt\tau}
+ +\frac{\sqrt\tau}{2}
+ \left(e^{-1/\tau}-\frac{1-\alpha}{\alpha}\right)_+^2.
+\]
+For limiting densities $1/2<\alpha\le5809/10000$,
+over every aspect ratio, the base-two loss coefficient
+is at least $2.5054$.
+\end{theorem}
+\begin{proof}
+For a positive bracket in the expression, take the
+supremum of admissible $c_0$ in the entropy-window theorem.
+For a zero bracket use the two-square multiplicity bound
+from the first companion paper: fixing all but two digits,
+the prescribed sum of two centered squares has at most
+$B^{o(1)}$ representations (including sign choices), via
+primitive representations, roots of $-1$ modulo the norm,
+and the elementary divisor subpower estimate.
+This gives baseline loss
+$n\log(1/\alpha)+2\log B-o(\log B)$, also divergent
+after normalization at aspect ratios zero or infinity.
+Bounded lengths are trivial (at length one at most two
+digit values). Boundary means have diverging normalized
+loss when $n,B$ both grow.
+
+For fixed $\tau$ the displayed frontier decreases with
+$\alpha$: on the positive-bracket region the derivative
+of the first and last terms divided by $\sqrt\tau$ is
+$(r-\alpha)/\alpha^2<0$, where
+$r=e^{-1/\tau}-(1-\alpha)/\alpha$, since
+$1+e^{-1/\tau}<2\le\alpha+1/\alpha$.
+Otherwise the derivative is $-1/\alpha$.
+It is enough to certify the endpoint
+$\alpha=5809/10000$. Set $u=1/\tau$,
+$a=\log(10000/5809)$ and $\rho=4191/5809$.
+Then the frontier is
+\[
+              \frac{a+2u+\tfrac12(e^{-u}-\rho)_+^2}{\sqrt u}.
+\]
+It exceeds $20859/10000$ for every $u>0$.
+For $u\le1/100$ use $10a>20859/10000$;
+for $u\ge5/4$ use $2\sqrt{5/4}>20859/10000$.
+For the remaining interval the attached exact certificate uses
+\[
+ a_-=2\sum_{j=0}^9\frac{x^{2j+1}}{2j+1},
+ \qquad x=4191/15809,
+\]
+a strict lower bound by the positive atanh series, and
+the odd degree-eleven Taylor truncation $E_-(u)\le e^{-u}$
+(Taylor remainder sign, valid over this nonnegative interval).
+For each of 1,890 rational cells $[l,h]$ in a complete
+partition of $[1/100,5/4]$, exact cross multiplication
+certifies
+\[
+ [a_-+2l+\tfrac12(E_-(h)-\rho)_+^2]^2
+               >(20859/10000)^2h.
+\]
+Each numerator is positive, so monotonicity gives the
+claim over every cell. The rational upper bound on
+$\log2$ from the atanh series at $1/3$ with geometric
+tail also satisfies
+$(20859/10000)^2>(25054/10000)^2\log2$.
+Converting natural-log loss to base two divides the
+coefficient by $\sqrt{\log2}$ and proves the bound.
+\end{proof}
+
+\paragraph{Scope.}
+This rigorously excludes the stated full single-centered-norm
+even-radix architecture at limiting density up to $0.5809$
+from targets below $2.5054$. It is a modest explicit
+extension above the nominal density threshold of about
+$0.5805$, not an unrestricted 4c lower bound.
+No claim is made for greater densities, arbitrary proper
+subsets of a norm bin, unions, different scores, varying
+per-position supports, odd radices or general AP-free sets.
+The continuous analytic ingredients are those proved in the
+companion manuscripts, with no new unverified localization
+hypothesis. The scalar interval comparisons have independent
+exact rational replay and a kernel integer certificate.
+\end{document}

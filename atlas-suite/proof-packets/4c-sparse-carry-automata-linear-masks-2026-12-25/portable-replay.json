@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "independent_semantic_match": true,
+  "packets": {
+    "Dot-4c-SparseCarryStateAutomata": {
+      "status": "PASS",
+      "result": {
+        "half_partner_controls": 4155,
+        "category_transition_controls": 34965,
+        "trim_controls": 4,
+        "status": "PASS"
+      }
+    },
+    "Dot-4c-SparseCarryLinearMasks": {
+      "status": "PASS",
+      "result": {
+        "label_completion": 12752,
+        "matching_labels": 4170,
+        "residue_trim": 197910,
+        "status": "PASS"
+      }
+    }
+  }
+}
