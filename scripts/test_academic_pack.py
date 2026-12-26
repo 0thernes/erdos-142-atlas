@@ -169,6 +169,112 @@ class CutoffComparisonTests(unittest.TestCase):
                 cutoff_totals(self.frontier.replace(row, bad, 1))
 
 
+class EvidenceScopeTests(unittest.TestCase):
+    """Check the scope of register claims against signatures, separately from Lean replay."""
+
+    @classmethod
+    def setUpClass(cls):
+        from build_white_paper import read_registers
+        from lean_source import mask_noncode
+
+        root = Path(__file__).resolve().parents[1]
+        cls.findings, cls.bounds = read_registers(root)
+
+        def lean(path):
+            return " ".join(mask_noncode((root / path).read_text(encoding="utf-8")).split())
+
+        cls.cap = lean("lab/capset_world_record/CapSetTransfer.lean")
+        cls.ag = lean("lab/ag3q_farkas_records/FiniteFieldBridge.lean")
+        cls.dp = json.loads((root / "lab/ag3q_farkas_records/dp_cert_q19_b733.json").read_bytes())
+
+    def entry(self, rows, key):
+        matches = [row for row in rows if row["id"] == key]
+        self.assertEqual(len(matches), 1, key)
+        return matches[0]
+
+    def check_cap(self, row, finding):
+        from fractions import Fraction
+        import re
+
+        theorem = re.search(
+            r"\btheorem capset_world_record_1d_end_to_end \(\w+ : LuRecursiveCapSetStep\) : "
+            r"CapGrowthAtLeast (\d+) (\d+) :=", self.cap)
+        self.assertIsNotNone(theorem)
+        self.assertIn("def LuRecursiveCapSetStep : Prop := ∀ rc : RoundCert, "
+                      "(rc = round0 ∨ rc = round1 ∨ rc = round2) →", self.cap)
+        endpoint = Fraction(*map(int, theorem.groups()))
+        self.assertEqual(row["type"], "lower")
+        self.assertIn("If LuRecursiveCapSetStep holds for round0, round1 and round2", row["bound"])
+        self.assertIn("Under LuRecursiveCapSetStep for its three rounds", finding["finding"])
+        for text in (row["bound"], finding["finding"]):
+            values = re.findall(r"C_4 ≥ (\d+\.\d+)", text)
+            self.assertEqual([Fraction(v) for v in values], [endpoint])
+        for text in (row["shape"], finding["finding"]):
+            self.assertRegex(text, r"two-dimensional matrix target 2\.2297163382\b[^.]*Python count")
+        self.assertIn("needs analytic transfer", row["shape"])
+        self.assertIn("priority claim is withdrawn", finding["finding"])
+        self.assertIn("conditional", finding["finding"])
+
+    def check_affine(self, row, finding):
+        self.assertEqual(row["type"], "upper")
+        for name, q, num, den in (("7_12", 300, 7, 12), ("059", 600, 59, 100),
+                                  ("0595", 15000, 119, 200)):
+            self.assertIn(
+                f"theorem r_ag3_le_{name} (hq : {q} ≤ fOrder F) (A : Pt3 F → Bool) "
+                "(hA : IsLineFree3 F A) : countBool3 F A ≤ fOrder F * fOrder F * fOrder F "
+                f"- (2 * fOrder F * fOrder F + ({num} * fOrder F) / {den}) - 1 :=", self.ag)
+            if q == 15000:
+                self.assertIn(f"q ≥ {q}", row["bound"])
+                self.assertIn(f"|A| ≤ q³ − 2q² − floor({num}q/{den}) − 1", row["bound"])
+            else:
+                self.assertIn(f"{num}/{den} for q ≥ {q}", row["shape"])
+        self.assertIn("theorem r_ag3_19_le_6126 (hq : fOrder F = 19) (A : Pt3 F → Bool) "
+                      "(hA : IsLineFree3 F A) : countBool3 F A ≤ 6126 :=", self.ag)
+        q, b, bound = (self.dp[k] for k in ("q", "b", "bound"))
+        self.assertEqual((q, b, bound), (19, 733, 6125))
+        self.assertEqual(bound, q**3 - b - 1)
+        self.assertIn("finite Lean bounds include r_19 ≤ 6126.", row["bound"])
+        self.assertIn(f"integer computation gives r_19 ≤ {bound}.", row["shape"])
+        self.assertIn("0.595901… is paper-only", row["shape"])
+        text = finding["finding"]
+        self.assertIn("6126 at q = 19", text)
+        self.assertIn(f"integer calculation gives {bound}.", text)
+        self.assertIn("0.595901… comes from the paper", text)
+        self.assertIn("one component of the computer-assisted value 70", text)
+
+    def test_conditional_cap_growth(self):
+        self.check_cap(self.entry(self.bounds, "CAP27R"), self.entry(self.findings, "CAPSET27"))
+
+    def test_affine_lean_integer_and_paper_bounds(self):
+        self.check_affine(self.entry(self.bounds, "AG3Q27"), self.entry(self.findings, "AG3Q27F"))
+
+    def test_reject_duplicate_or_missing_records(self):
+        for rows, key in ((self.bounds, "CAP27R"), (self.findings, "AG3Q27F")):
+            row = self.entry(rows, key)
+            for copies in (0, 2):
+                with self.subTest(key=key, copies=copies), self.assertRaises(AssertionError):
+                    self.entry([row] * copies, key)
+
+    def test_reject_overstatements(self):
+        for check, key, fid, field, old, new in (
+            (self.check_cap, "CAP27R", "CAPSET27", "bound", "≥", ">"),
+            (self.check_cap, "CAP27R", "CAPSET27", "finding", "Under LuRecursiveCapSetStep", "Always"),
+            (self.check_affine, "AG3Q27", "AG3Q27F", "bound", "6126", "6125"),
+            (self.check_affine, "AG3Q27", "AG3Q27F", "shape", "paper-only", "proof-checked"),
+            (self.check_affine, "AG3Q27", "AG3Q27F", "finding", "6125", "6126"),
+            (self.check_affine, "AG3Q27", "AG3Q27F", "bound", "15000", "1500"),
+            (self.check_cap, "CAP27R", "CAPSET27", "shape", "Python count", "Lean count"),
+        ):
+            with self.subTest(key=key, field=field):
+                row = self.entry(self.bounds, key).copy()
+                finding = self.entry(self.findings, fid).copy()
+                record = finding if field == "finding" else row
+                self.assertIn(old, record[field])
+                record[field] = record[field].replace(old, new)
+                with self.assertRaises(AssertionError):
+                    check(row, finding)
+
+
 class FormulaRenderingTests(unittest.TestCase):
     def test_refresh_preserves_locally_edited_reader_guide(self):
         from build_white_paper import publish
