@@ -1,3 +1,4 @@
+import Order19
 import Affine3DGeom
 import AsymptoticBound
 import ParityFarkasCerts
@@ -56,3 +57,12 @@ import FiniteFieldBridge
 #print axioms AG3Q.concrete_fin7_le_241
 #print axioms AG3Q.concrete_fin19_le_6126
 #print axioms AG3Q.concrete_fin23_le_11096
+
+#print axioms AG3Q.Residue.step
+#print axioms AG3Q.Residue.table
+#print axioms AG3Q.Residue.valid_sound
+#print axioms AG3Q.Residue.check_sound
+#print axioms AG3Q.check_order19
+#print axioms AG3Q.ag3_19_le_6125
+#print axioms AG3Q.r_ag3_19_le_6125
+#print axioms AG3Q.concrete_fin19_le_6125

@@ -4,7 +4,7 @@
 Outputs (white-paper/):
   ERDOS_142_ATLAS.md  .html  .pdf  .txt
   ERDOS_142_ATLAS.csv .json .xml .xsd .yaml .xlsx
-  INDEX.md  CHANGELOG.md  HARDENING_LOG.md  LINK_STATUS.tsv  .zip  MANIFEST.sha256
+  INDEX.md  CHANGELOG.md  HARDENING_LOG.md  LINK_STATUS.tsv  MANIFEST.sha256
 
 The prose paper is ATLAS.md + the live appendices; the data formats export the
 findings/bounds/sections registers so the pack is both readable and machine-checkable.
@@ -776,7 +776,7 @@ def publish_pack(*, rebuild: bool, refresh_links: bool, source_ref: str = "HEAD"
                 distribution_root = snapshot.root
         finalize(stage, source_root=distribution_root, cached_links=None if refresh_links else OUT / "LINK_STATUS.tsv")
         subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / "verify_academic_pack.py"),
-                        str(ROOT), "--pack", str(stage), "--require-zip"], cwd=ROOT, check=True)
+                        str(ROOT), "--pack", str(stage)], cwd=ROOT, check=True)
         OUT.mkdir(exist_ok=True)
         publish(stage)
 

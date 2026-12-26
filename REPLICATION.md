@@ -81,7 +81,7 @@ environment. Installation may require a network connection.
 
     python -m pip install --require-hashes -r requirements.lock
     python -B -m unittest discover -s scripts -p test_academic_pack.py
-    python -B scripts/verify_academic_pack.py . --require-zip --strict-current
+    python -B scripts/verify_academic_pack.py . --strict-current
     python -B papers/suite/tools/verify_appendices.py --pdf
     python -B papers/suite/tools/verify_glyphs.py
 

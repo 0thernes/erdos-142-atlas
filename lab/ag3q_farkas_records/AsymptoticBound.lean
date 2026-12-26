@@ -1,7 +1,7 @@
 import Affine3DGeom
 
 /-!
-# AsymptoticBound.lean — Infinite-Family Asymptotic World Record for `AG(3, q)` (All `q`)
+# AsymptoticBound.lean — Infinite-Family Asymptotic Bound for `AG(3, q)` (All `q`)
 
 Zero-Mathlib Lean 4.35.0 formalization of a new infinite-family asymptotic upper bound on
 line-free sets in `AG(3, q)` (equivalently, lower bound on line-blocking sets in `AG(3, q)`
@@ -11,9 +11,9 @@ whose affine planes satisfy Jamison–Brouwer–Schrijver `|P ∩ B| ≥ 2q - 1`
 - `no_blocker_059`:    for all `q ≥ 600`,   no `Affine3DBlocker q (2*q^2 + (59*q)/100)` exists.
 - `no_blocker_0595`:   for all `q ≥ 15000`, no `Affine3DBlocker q (2*q^2 + (119*q)/200)` exists.
 
-This improves the published linear coefficient `√2 - 1 ≈ 0.41421` of Elsholtz–Führer–Füredi–
-Kovács–Pach–Simon–Velich (2025, *Period. Math. Hungar.*, `arXiv:2310.03382v2`, Theorem 1.5)
-to `0.595` (`+43.65%`, approaching the exact quartic root `α* = 0.59590101...` of
+Compare with the prime-field linear coefficient `√2 - 1 ≈ 0.41421` of Elsholtz–Führer–Füredi–
+Kovács–Pach–Simon–Velich (2025, *Period. Math. Hungar.*, `arXiv:2310.03382v2`, Corollary 1.4)
+and the coefficient `0.595` (`+43.65%`, approaching the exact quartic root `α* = 0.59590101...` of
 `a^4 - 8a^3 + 2a^2 + 35a - 20 = 0`) across **all** prime powers `q` (even and odd), using
 zero parity assumptions, zero search, zero `sorry`, zero custom axioms, and zero Mathlib.
 
@@ -967,7 +967,7 @@ theorem checkAsympCert_sound (p : AsympParams) (dMax : Nat)
 
 end BernsteinCert
 
-/-! ## Section 3: Kernel-Verified Infinite-Family Asymptotic World Records (All `q`) -/
+/-! ## Section 3: Kernel-Verified Infinite-Family Asymptotic Bounds (All `q`) -/
 
 def params_7_12 : AsympParams :=
   { c_num := 7, c_den := 12, den := 3, D1n := -30, dp1n := -136, q0 := 300 }
@@ -1016,8 +1016,8 @@ theorem no_blocker_059 (q : Nat) (hq : 600 ≤ q) :
 
 /-- **Infinite-Family Theorem 3 (`c = 119/200 = 0.595`, all `q ≥ 15000`, even and odd):**
 No `Affine3DBlocker q (2*q^2 + (119*q)/200)` exists for any `q ≥ 15000`.
-Improves Elsholtz–Führer–Füredi–Kovács–Pach–Simon–Velich (2025, `√2 - 1 ≈ 0.41421`)
-by `+43.65%` in the linear term for all sufficiently large prime powers `q`! -/
+The coefficient exceeds the prime-field comparison `√2 - 1` by about 43.65%.
+The theorem applies to all prime powers in the stated range. -/
 theorem no_blocker_0595 (q : Nat) (hq : 15000 ≤ q) :
     ¬ Nonempty (Affine3DBlocker q (2 * q * q + (119 * q) / 200)) := by
   have h := checkAsympCert_sound params_0595 4 cert_0595_ok q (by dsimp [params_0595]; omega) (by omega)

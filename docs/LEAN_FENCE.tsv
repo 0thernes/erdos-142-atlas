@@ -954,7 +954,9 @@ lab/ag3q_farkas_records/Affine3DGeom.lean	-	-	no	46	0	0	no	no
 lab/ag3q_farkas_records/AsymptoticBound.lean	-	-	no	24	0	0	no	no
 lab/ag3q_farkas_records/FiniteFieldBridge.lean	-	-	no	110	0	0	no	no
 lab/ag3q_farkas_records/JamisonBrouwerSchrijver.lean	-	-	no	111	0	0	no	no
+lab/ag3q_farkas_records/Order19.lean	-	-	no	4	0	0	no	no
 lab/ag3q_farkas_records/ParityFarkasCerts.lean	-	-	no	23	0	0	no	no
+lab/ag3q_farkas_records/ResidueEnvelope.lean	-	-	no	5	0	0	no	no
 lab/ag3q_farkas_records/VerifyAxioms.lean	-	-	no	0	0	0	no	no
 lab/angle16/Angle16Cyclic.lean	-	-	no	5	0	0	no	no
 lab/angle16/Angle16Interval.lean	-	-	no	2	0	0	no	no

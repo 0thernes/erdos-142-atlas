@@ -16,14 +16,14 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\ub}{\_\allowbreak}
 
-\title[Cubic Flag Weights and Parity-Farkas Bounds for Line-Free Sets in AG(3,q)]%
-{A $+43.86\%$ Asymptotic Improvement and Nine Machine-Checked\\
-Finite Upper Bounds for Line-Free Sets in $\AG(3,q)$}
+\title[Cubic Flag Weights and Finite Certificates]%
+{Cubic Flag Weights and Finite Certificates\\
+for Line-Free Sets in $\AG(3,q)$}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Status: Not peer reviewed. Developed with AI-assisted formalization and computational search; every formal theorem is independently checked by the Lean~4.35.0 kernel and \texttt{leanchecker --fresh} (zero \texttt{sorry}, zero custom axioms, zero Mathlib) and cross-checked by a standalone zero-dependency exact-integer Python oracle. The asymptotic formula for $r_k(N)$ sought in Erd\H{o}s Problem~\#142 remains open.}
+\date{26 December 2026}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Unrefereed. AI assisted the formalization, computational search and writing. The asymptotic argument is analytic. The finite bounds and three explicit thresholds have Lean proofs.}
 
 \subjclass[2020]{Primary 51E21; Secondary 05B25, 11B25, 68V20}
 \keywords{Erd\H{o}s Problem \#142, line-free sets, Moser sets, blocking sets in $\AG(3,q)$, Farkas duality, Bernstein certificates, Lean~4 formalization}
@@ -31,12 +31,12 @@ Finite Upper Bounds for Line-Free Sets in $\AG(3,q)$}
 \begin{document}
 
 \begin{abstract}
-Let $r_q(\AG(3,q))$ denote the maximum size of a subset of $\F_q^3$ containing no full affine line (equivalently, $q^3 - \tau(\AG(3,q))$, where $\tau(\AG(3,q))$ is the minimum size of a line-blocking set). For odd primes $p$, the published state-of-the-art asymptotic upper bound of Elsholtz, F\"uhrer, F\"uredi, Kov\'acs, Pach, Simon, and Velich (\emph{Period.\ Math.\ Hungar.}\ 2025, Theorem~1.5) is
+Let $r_q(\AG(3,q))$ denote the maximum size of a subset of $\F_q^3$ containing no full affine line (equivalently, $q^3 - \tau(\AG(3,q))$, where $\tau(\AG(3,q))$ is the minimum size of a line-blocking set). For odd primes $p$, a comparison bound of Elsholtz, F\"uhrer, F\"uredi, Kov\'acs, Pach, Simon, and Velich (\emph{Period.\ Math.\ Hungar.}\ 2025, Corollary~1.4) is
 \[
   r_p(\F_p^3) \le p^3 - 2p^2 - (\sqrt{2}-1)\,p + 2,
   \qquad \sqrt{2}-1 \approx 0.41421356.
 \]
-We introduce a closed-form \emph{cubic-cancelling quadratic-plus-delta} 3D line-plane flag weight combined with the discrete $1$-secant envelope $(i-4)(i-5)\ge 0$ and low-secant pencil exclusion. Without using parity, dynamic programming, or computer search, this yields a one-page proof that for \emph{all} prime powers $q$ (both even and odd),
+We introduce a closed-form \emph{cubic-cancelling quadratic-plus-delta} 3D line-plane flag weight combined with the discrete $1$-secant envelope $(i-4)(i-5)\ge 0$ and low-secant pencil exclusion. Without using parity, dynamic programming, or computer search, we prove that for \emph{all} prime powers $q$ (both even and odd),
 \[
   r_q(\AG(3,q)) \le q^3 - 2q^2 - (\alpha^* - o(1))\,q,
 \]
@@ -44,27 +44,27 @@ where $\alpha^* = 0.595901014827307\ldots$ is the unique root in $(0,1)$ of the 
 \[
   \alpha^4 - 8\alpha^3 + 2\alpha^2 + 35\alpha - 20 = 0,
 \]
-an improvement of $+43.86\%$ in the second-order linear coefficient over $\sqrt{2}-1$. Using a zero-Mathlib reflected trivariate Bernstein positivity engine together with a first-principles finite-field proof of the Jamison--Brouwer--Schrijver theorem and a complete concrete $\F_q^3$ incidence bridge in Lean~4.35.0, we machine-check three completely unconditional all-$q$ theorems directly on line-free subsets $A \subseteq \F_q^3$: $r_q(\AG(3,q)) \le q^3 - 2q^2 - \lfloor \frac{7}{12}q \rfloor - 1$ for all $q\ge 300$, $r_q(\AG(3,q)) \le q^3 - 2q^2 - \lfloor 0.59\,q \rfloor - 1$ for all $q\ge 600$, and $r_q(\AG(3,q)) \le q^3 - 2q^2 - \lfloor 0.595\,q \rfloor - 1$ for all $q\ge 15000$ ($+43.65\%$ over Elsholtz et~al.).
+so its value exceeds the comparison coefficient $\sqrt{2}-1$ by about $43.86\%$. The analytic proof uses the concavity of two cubic functions on distinct ranges of plane sizes. In Lean~4.35.0 we prove the explicit bounds $r_q\le q^3-2q^2-\lfloor cq\rfloor-1$ for $(c,q_0)=(7/12,300),(59/100,600),(119/200,15000)$ and every prime power $q\ge q_0$.
 
-In the finite regime for odd prime powers $q \in \{5,7,9,11,13,17,19,23,25\}$, we prove from first principles an Odd/Even-Plane Parity Lemma and pair it with exact integer Farkas dual certificates. Composing with our concrete $\F_q^3$ bridge yields nine unconditional machine-checked finite upper bounds directly on line-free subsets of $\F_q^3$ in Lean~4.35.0 (eight zero-DP parity-affine records $r_7 \le 241$, $r_9 \le 562$, $r_{11} \le 1083$, $r_{13} \le 1852$, $r_{17} \le 4325$, $r_{19} \le 6126$, $r_{23} \le 11096$, $r_{25} \le 14361$, plus the exact-DP benchmark $r_5 \le 72$), together with a tenth exact-integer DP record $r_{19} \le 6125$ ($-6$ below Theorem~1.5 of Elsholtz et~al.). All 47 exported Lean theorems across five standalone modules are verified by \texttt{leanchecker --fresh} strictly within the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+For nine odd field orders we obtain finite upper bounds in Lean. In particular, every line-free subset of affine three-space of order $19$ has at most $6125$ points. We certify the partition inequalities of an integer dual by a linear function with a periodic correction. Twenty tables with $214$ entries suffice. The resulting proof applies to an arbitrary finite field of order $19$ and to the explicit field on $\mathrm{Fin}\,19$. A separate integer implementation evaluates the uncompressed dynamic programs.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-A subset $A \subseteq \AG(3,q) = \F_q^3$ is \emph{line-free} (a 3D Moser set) if it contains no affine line of $q$ collinear points; equivalently, its complement $B = \F_q^3 \setminus A$ is a \emph{line-blocking set} meeting every affine line in at least one point. Understanding the maximum cardinality $r_q(\AG(3,q))$ of a line-free set (and the corresponding minimum blocking-set size $\tau(\AG(3,q)) = q^3 - r_q(\AG(3,q))$) is a central finite-geometry benchmark connected to Erd\H{o}s Problem~\#142 on arithmetic-progression-free sets via base-$q$ digit lifting (e.g., Moser~\cite{Moser1970}, Elsholtz--Pach~\cite{ElsholtzPach2020}, Elsholtz et~al.~\cite{Elsholtz2025}, and Kov\'acs~\cite{Kovacs2026}).
+Let $F$ be a finite field with $q$ elements. We call $A\subseteq F^3$ \emph{line-free} if for each $p\in F^3$ and nonzero $v\in F^3$ there exists $t\in F$ with $p+tv\notin A$. Equivalently, the complement $B$ meets every affine line. We write $\tau(\AG(3,q))$ for the smallest cardinality of such a blocker. The complementary extremal quantity $r_q=q^3-\tau$ is studied in~\cite{Elsholtz2025}. For a construction giving a lower bound in prime fields, see Kov\'acs~\cite{Kovacs2026}. A full affine line in a finite field and a progression of fixed length in an integer interval are different objects. We draw no conclusion here about the asymptotic formula in Erd\H{o}s Problem~\#142.
 
-By the Jamison--Brouwer--Schrijver theorem~\cite{Jamison1977,BrouwerSchrijver1978}, every affine blocking set in $\AG(2,q)$ has size at least $2q-1$. Averaging over a parallel class of $q$ affine planes immediately yields $\tau(\AG(3,q)) \ge 2q^2 - q$. In 2025, Elsholtz, F\"uhrer, F\"uredi, Kov\'acs, Pach, Simon, and Velich~\cite[Theorem~1.5]{Elsholtz2025} improved this via a 3D double-counting analysis to
+By the Jamison--Brouwer--Schrijver theorem~\cite{Jamison1977,BrouwerSchrijver1978}, every affine blocking set in $\AG(2,q)$ has size at least $2q-1$. Averaging over a parallel class of $q$ affine planes immediately yields $\tau(\AG(3,q)) \ge 2q^2 - q$. In 2025, Elsholtz, F\"uhrer, F\"uredi, Kov\'acs, Pach, Simon, and Velich~\cite[Corollary~1.4]{Elsholtz2025} improved this via a 3D double-counting analysis to
 \begin{equation}\label{eq:elsholtz}
   r_p(\F_p^3) \le p^3 - 2p^2 - (\sqrt{2}-1)\,p + 2
   \qquad (\sqrt{2}-1 = 0.41421356\ldots),
 \end{equation}
-which remains the published asymptotic benchmark in~\cite{Kovacs2026}. On the small-prime side, exact computer-assisted results are known for $q=3$ ($r_3(\F_3^3) = 9$, $\tau = 18$) and $q=5$ ($r_5(\F_5^3) = 70$, $\tau = 55$, with a linear-programming bound $r_5 \le 72$ by Bronder~2026).
+for odd primes $p$. This is the simplified estimate in that corollary. For numerical comparisons we use its first, sharper inequality and the separate small-prime bounds, as detailed in Table~\ref{tab:finite}.
 
-\subsection{Universal Asymptotic Breakthrough (All Prime Powers \texorpdfstring{$q$}{q})}
+\subsection{An asymptotic bound for all prime powers}
 
-Our first main theorem breaks the $\sqrt{2}-1$ barrier across \emph{all} prime powers $q$ (both even and odd) by $+43.86\%$ using a completely elementary, closed-form cubic-cancelling flag weight.
+The coefficient in the following bound exceeds $\sqrt{2}-1$ by approximately $43.86\%$. The proof uses a cubic-cancelling flag weight.
 
 \begin{theorem}[Universal Quartic Bound]\label{thm:quartic}
 Let $\alpha^* = 0.595901014827307\ldots$ be the unique root in $(0,1)$ of
@@ -88,38 +88,44 @@ Let $F$ be any finite field of order $q$ (even or odd) and let $A \subseteq F^3$
 \end{enumerate}
 \end{theorem}
 
-\subsection{Nine Machine-Checked Finite Upper Bounds (\texorpdfstring{$q \in \{5,\dots,25\}$}{q = 5..25})}
+\subsection{Finite bounds for nine field orders}
 
-For odd prime powers $q$, an elementary mod-$2$ incidence argument (Section~\ref{sec:parity}) enforces two exact linear parity inequalities on every affine plane $\pi$ together with an odd-plane-count upper bound on every line pencil whose total sum $b + qi$ is odd. Coupling these constraints with 3D line-plane flag duality produces compact exact integer Farkas certificates verified in seconds inside the Lean~4.35.0 kernel:
+For odd prime powers $q$, an elementary mod-$2$ incidence argument (Section~\ref{sec:parity}) enforces two exact linear parity inequalities on every affine plane $\pi$ together with an odd-plane-count upper bound on every line pencil whose total sum $b + qi$ is odd. Coupling these constraints with 3D line-plane flag duality produces compact exact integer Farkas certificates checked by the Lean~4.35.0 kernel:
 
-\begin{theorem}[Unconditional Finite Upper Bounds]\label{thm:finite}
-For every $q \in \{5,7,9,11,13,17,19,23,25\}$ and every finite field $F$ of order $q$, the blocking-set lower bound $\tau(\AG(3,q)) \ge b+1$ and concrete line-free upper bound $|A| \le q^3 - b - 1$ of Table~\ref{tab:finite} hold. Nine of these bounds (the DP benchmark $q=5$ and all eight zero-DP parity-affine bounds for $q \ge 7$) are certified unconditionally on concrete line-free subsets $A \subseteq F^3$ in Lean~4 by \texttt{ParityFarkasCerts.lean} and \texttt{FiniteFieldBridge.lean} (\texttt{AG3Q.r\ub ag3\ub 5\ub le\ub 72} through \texttt{AG3Q.r\ub ag3\ub 25\ub le\ub 14361}, together with concrete \texttt{Fin p} instantiations for $p \in \{7,19,23\}$), while the sharpened DP bound $r_{19}(\AG(3,19)) \le 6125$ is verified in exact integer arithmetic by \texttt{verify\ub ag3q\ub records.py}.
+\begin{theorem}[Finite line-free bounds]\label{thm:finite}
+For every $q\in\{5,7,9,11,13,17,19,23,25\}$ and every field $F$ of order $q$, each indicated size $b$ in Table~\ref{tab:finite} is impossible for a line blocker in $F^3$. Consequently $\tau\ge b+1$ and $r_q\le q^3-b-1$. Both rows at order 19 are retained to distinguish the parity-affine proof from the stronger partition proof.
 \end{theorem}
 
 \begin{table}[ht]
 \centering
-\caption{Comparison of our exact Farkas bounds against Elsholtz et~al.~\cite[Theorem~1.5]{Elsholtz2025} ($\lfloor q^3 - 2q^2 - (\sqrt{2}-1)q + 2 \rfloor$). Every finite theorem for $q\ge 7$ improves Theorem~1.5 by $3$ to $6$ points. For $q=5$, the exact value $r_5(\AG(3,5))=70$ is proved separately via orbit-reduced SAT/DRAT and Lean~4 orbit coverage in \texttt{lab/h5\ub five}.}
+\caption{Finite bounds and comparison with Elsholtz et~al.~\cite{Elsholtz2025}. For $q=5,7$ we use Theorems~1.5 and~1.6, respectively. For primes $q\ge 11$ we take the floor of the first bound in Corollary~1.4. A dash marks a nonprime order outside the stated domain. The gap is the comparison bound minus our upper bound.}
 \label{tab:finite}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rrrrrrrrl@{}}
 \toprule
-$q$ & $q^3$ & Excl.\ $b$ & $\tau \ge$ & \textbf{New $r_q \le$} & Elsholtz & Gain & Method & Verification \\
+$q$ & $q^3$ & Excl.\ $b$ & $\tau \ge$ & $r_q \le$ & Ref. & Gap & Method & Verification \\
 \midrule
-$5$  & $125$   & $52$   & $53$   & $72$             & $74$    & $-2$ & Exact DP      & Lean~4.35 (\texttt{ag3\_5\_le\_72}) \\
-$7$  & $343$   & $101$  & $102$  & $\mathbf{241}$   & $244$   & $-3$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_7\_le\_241}) \\
-$9$  & $729$   & $166$  & $167$  & $\mathbf{562}$   & $565$   & $-3$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_9\_le\_562}) \\
-$11$ & $1331$  & $247$  & $248$  & $\mathbf{1083}$  & $1086$  & $-3$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_11\_le\_1083}) \\
-$13$ & $2197$  & $344$  & $345$  & $\mathbf{1852}$  & $1855$  & $-3$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_13\_le\_1852}) \\
-$17$ & $4913$  & $587$  & $588$  & $\mathbf{4325}$  & $4329$  & $-4$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_17\_le\_4325}) \\
-$19$ & $6859$  & $732$  & $733$  & $\mathbf{6126}$  & $6131$  & $-5$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_19\_le\_6126}) \\
-$19$ & $6859$  & $733$  & $734$  & $\mathbf{6125}$  & $6131$  & $-6$ & Exact DP      & Python (\texttt{dp\_cert\_q19\_b733.json}) \\
-$23$ & $12167$ & $1070$ & $1071$ & $\mathbf{11096}$ & $11101$ & $-5$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_23\_le\_11096}) \\
-$25$ & $15625$ & $1263$ & $1264$ & $\mathbf{14361}$ & $14366$ & $-5$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_25\_le\_14361}) \\
+$5$  & $125$   & $52$   & $53$   & $72$             & $73$ & $1$ & Exact DP      & Lean~4.35 (\texttt{ag3\_5\_le\_72}) \\
+$7$  & $343$   & $101$  & $102$  & $\mathbf{241}$   & $242$ & $1$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_7\_le\_241}) \\
+$9$  & $729$   & $166$  & $167$  & $\mathbf{562}$   & --- & --- & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_9\_le\_562}) \\
+$11$ & $1331$  & $247$  & $248$  & $\mathbf{1083}$  & $1085$ & $2$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_11\_le\_1083}) \\
+$13$ & $2197$  & $344$  & $345$  & $\mathbf{1852}$  & $1855$ & $3$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_13\_le\_1852}) \\
+$17$ & $4913$  & $587$  & $588$  & $\mathbf{4325}$  & $4329$ & $4$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_17\_le\_4325}) \\
+$19$ & $6859$  & $732$  & $733$  & $\mathbf{6126}$  & $6130$ & $4$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_19\_le\_6126}) \\
+$19$ & $6859$  & $733$  & $734$  & $\mathbf{6125}$  & $6130$ & $5$ & Residue DP    & Lean~4.35 (\texttt{ag3\_19\_le\_6125}) \\
+$23$ & $12167$ & $1070$ & $1071$ & $\mathbf{11096}$ & $11100$ & $4$ & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_23\_le\_11096}) \\
+$25$ & $15625$ & $1263$ & $1264$ & $\mathbf{14361}$ & --- & --- & Zero-DP PA    & Lean~4.35 (\texttt{ag3\_25\_le\_14361}) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+For example, at $q=19$ the first inequality in Corollary~1.4 gives an upper bound between $6130$ and $6131$, whereas the simplified expression in~\eqref{eq:elsholtz} has floor $6131$. The checker evaluates the first floor using integer square roots. For integer $a$, positive integer $m$ and nonnegative integer $D$,
+\[
+  \left\lfloor\frac{a-\sqrt{D}}{m}\right\rfloor
+  =\left\lfloor\frac{a-\lceil\sqrt{D}\rceil}{m}\right\rfloor.
+\]
+The finite bounds at $q=9,25$ use the finite-field argument here without extrapolating a prime-field reference.
 \section{Preliminaries: 3D Affine Blocking-Set Identities}\label{sec:prelim}
 
 Let $B \subseteq \AG(3,q)$ be a line-blocking set of size $|B| = b$. Notice that if no blocking set of size $b$ exists, then no blocking set of size $b' \le b$ exists either (since adding arbitrary points to a blocking set preserves the blocking property). Set $Q_2 \coloneqq q^2 + q + 1$ and $s_{\min} \coloneqq 2q - 1$.
@@ -141,7 +147,7 @@ For each affine plane $\pi$, write $s(\pi) \coloneqq |\pi \cap B|$ and let $t_i(
   \begin{equation}\label{eq:low_secant}
     s(\pi) \ge s_c + 1 \implies t_1(\pi) = 0.
   \end{equation}
-  \item \textbf{3D line-plane flag coupling:} For \emph{any} weight function $W : \{1,\dots,q\} \times \Z \to \Z$,
+  \item \textbf{3D line-plane flag coupling:} For \emph{any} weight function $W : \{1,\dots,q\} \times \Z \to \mathbb{R}$,
   \begin{equation}\label{eq:flag_coupling}
     \sum_{\pi} \sum_{i=1}^q W(i, s(\pi))\,t_i(\pi) = \sum_{\ell} \sum_{\pi \in P(\ell)} W(i(\ell), s(\pi)).
   \end{equation}
@@ -149,7 +155,7 @@ For each affine plane $\pi$, write $s(\pi) \coloneqq |\pi \cap B|$ and let $t_i(
 
 \section{Proof of Theorem~\ref{thm:quartic}: The Cubic-Cancelling Flag Weight}\label{sec:asymp}
 
-The key obstacle to improving~\eqref{eq:elsholtz} via standard double-counting is that weighting flags $(\ell, \pi)$ by an affine function of $i$ only exploits the first two planar moments, stalling at $\sqrt{2}-1$. A quadratic function $D(i) = D_1 i - i^2$ accesses the second moment $\sum i^2 t_i$, but multiplying $((q+1)s - b - qi)$ by $D(i)$ introduces a cubic term $+q i^3$ whose planar sum $\sum i^3 t_i$ is unknown. Our discovery is that subtracting the non-negative discrete cubic $q(i-2)(i-5)(i-6)$ \emph{simultaneously cancels $+q i^3$ identically for all $i \ge 2$ and maintains a non-positive pencil sum on every line}.
+An affine weight in $i$ uses only the first two planar moments. A quadratic $D(i)=D_1i-i^2$ accesses $\sum i^2t_i$, but the product $((q+1)s-b-qi)D(i)$ contains $qi^3$. For $i\ge2$ the nonnegative correction $q(i-2)(i-5)(i-6)$ cancels that cubic without increasing the pencil sum.
 
 \begin{proof}[Proof of Theorem~\ref{thm:quartic}]
 Fix real parameters $D_1, d_1$ and suppose $B \subseteq \AG(3,q)$ is a line-blocking set of size $b = 2q^2 + \lfloor \alpha q \rfloor$ with $0 < \alpha < 1$. Write $d_s \coloneqq (q+1)s - b$, and define the flag weight
@@ -205,34 +211,47 @@ Define the unique affine chord $L(s) = A_C + D_C s$ satisfying $L(s_m) = -F_+(s_
   D_C = \frac{F_+(s_m) - F_-(s_c)}{s_c - s_m}, \qquad
   A_C = -D_C s_m - F_+(s_m).
 \]
-Set $D_1 - 1 - d_1 = 20/\alpha + \eta$ (with tiny $\eta > 0$ so $N(s_m) < 0$ and $N(2q) > 0$). Taking $q \to \infty$:
+Set $\delta=D_1-1-d_1=20/\alpha+\eta$. For fixed $\eta>0$, $N(s_m)/q\to-\alpha\eta$ and $N(2q)/q\to20+(1-\alpha)\delta>0$. Taking $q \to \infty$:
 \begin{align*}
   q^{-3} F_+(s_m) &\to (-4 - 2\alpha) D_1 + (28 + 6\alpha),\\
   q^{-4} F_-(s_c) &\to \alpha(2+\alpha) D_1 - \alpha(2+\alpha)(3+\alpha) - \tfrac{5}{3}(\alpha^2 - 4\alpha + 8) + O(\eta),\\
   q^{-4} F_+(s_{\mathrm{hi}}) &\to (1+\alpha)(3+\alpha) D_1 - (1+\alpha)(3+\alpha)(4+\alpha).
 \end{align*}
-Since $s_c - s_m \sim \alpha q$ and $s_{\mathrm{hi}} - s_m \sim (1+\alpha)q$, non-negativity at the high endpoint $L(s_{\mathrm{hi}}) + F_+(s_{\mathrm{hi}}) \ge 0$ simplifies (after dividing by $1+\alpha > 0$) to
+We give the endpoint and curvature checks explicitly. Put
 \begin{equation}\label{eq:D1_bound}
-  D_1 \ge 2(3+\alpha) - \frac{5}{3\alpha}(\alpha^2 - 4\alpha + 8).
+ D_* = 2(3+\alpha)-\frac{5}{3\alpha}(\alpha^2-4\alpha+8)
+     = \frac{38+\alpha-40/\alpha}{3}.
 \end{equation}
-On both intervals $[2q, s_c]$ and $[s_c+1, s_{\mathrm{hi}}]$, the cubic $L(s) + F_-(s)$ (resp.\ $L(s) + F_+(s)$) has strictly negative leading and second-order coefficients for $D_1 < 0$ (hence is strictly concave and non-negative throughout each interval once non-negative at its endpoints; at $s_c$, $L(s_c) + F_+(s_c) = \frac{1}{12} N(s_c) E_4(s_c) \ge 0$). Thus every plane satisfies $L(s(\pi)) + \sum_i \nu(i, s(\pi))\,t_i(\pi) \ge 0$.
+First evaluate the limiting coefficients at $\eta=0$. With $G_\pm=L+F_\pm$, the upper endpoint satisfies
+\[
+ q^{-4}G_+(s_{\mathrm{hi}})\longrightarrow (1+\alpha)(D_1-D_*).
+\]
+At $D_1=D_*$ the lower endpoint and the curvatures satisfy
+\begin{align*}
+ q^{-3}G_-(2q)&\longrightarrow \tfrac{2}{3}(\alpha^2-9\alpha+10)>0,\\
+ (2q^2)^{-1}G_+''(2q)&\longrightarrow D_*-5<0,\\
+ (2q^2)^{-1}G_-''(2q)&\longrightarrow (23+\alpha-20/\alpha)/3<0.
+\end{align*}
+These signs hold for $0<\alpha<\alpha^*<3/5$, since $Q(3/5)>0$ and $Q$ is increasing as shown below. They follow by substituting $b=2q^2+\alpha q+z$ with $-1<z\le0$ into $F_\pm$ and the chord. The bounded rounding term drops out of each leading coefficient. For example, $L(2q)=-F_+(s_m)+D_C$ and $q^{-3}D_C$ tends to $-\lim q^{-4}F_-(s_c)/\alpha$.
+
+The cubic coefficients of $G_+$ and $G_-$ are $-(q+1)$ and $-(q+1)(1+\delta/12)$, respectively. Thus their second derivatives decrease from $2q$ onward. At $s_c$ we have $G_-(s_c)=0$ and $G_+(s_c)=N(s_c)E_4(s_c)/12\ge0$ for large $q$, since $q^{-2}E_4(s_c)\to\alpha^2-4\alpha+8>0$. At $s_m$ we have $G_+(s_m)=0$. Hence, once the displayed strict signs and a positive upper endpoint hold, concavity on $[2q,s_c]$ and $[s_c,s_{\mathrm{hi}}]$ proves the required nonnegativity throughout the two intervals. We choose the perturbations after checking the global sum.
 
 On the other hand, summing $L(s(\pi))$ over all $q Q_2$ planes gives $Q_2 (q A_C + b D_C)$, and using~\eqref{eq:global_le0} we obtain a contradiction whenever $q A_C + b D_C < 0$. Because $b - q s_m = (1+\alpha)q + O(1)$,
 \[
   -\lim_{q\to\infty} \frac{q A_C + b D_C}{q^4}
   = \frac{1+\alpha}{\alpha}\lim_{q\to\infty}\frac{F_-(s_c)}{q^4} + \lim_{q\to\infty}\frac{F_+(s_m)}{q^3}.
 \]
-Substituting $F_-(s_c)$ and $F_+(s_m)$, the coefficient of $D_1$ is $(1+\alpha)(2+\alpha) - 4 - 2\alpha = (\alpha-1)(\alpha+2) < 0$. Setting $D_1$ to its tight lower bound~\eqref{eq:D1_bound} yields the exact positivity condition $\Psi(\alpha) > 0$, where
+Substituting $F_-(s_c)$ and $F_+(s_m)$, the coefficient of $D_1$ is $(1+\alpha)(2+\alpha) - 4 - 2\alpha = (\alpha-1)(\alpha+2) < 0$. Setting $\eta=0$ and $D_1=D_*$ in this limit yields the exact positivity condition $\Psi(\alpha) > 0$, where
 \begin{align*}
   3\alpha\,\Psi(\alpha)
   &= 3\alpha(\alpha^3 + 2\alpha^2 - 3\alpha + 10) - 5(\alpha^2 + 2\alpha - 1)(\alpha^2 - 4\alpha + 8)\\
   &= -2\big(\alpha^4 - 8\alpha^3 + 2\alpha^2 + 35\alpha - 20\big).
 \end{align*}
-Since $Q'(\alpha) = 4\alpha^3 - 24\alpha^2 + 4\alpha + 35 \ge 11 > 0$ on $[0,1]$, $Q(0) = -20 < 0$, and $Q(1) = 10 > 0$, the quartic $Q$ has a unique root $\alpha^* \in (0,1)$, verified in exact rational arithmetic to satisfy $0.595901014827307 < \alpha^* < 0.595901014827308$. For every $\alpha < \alpha^*$, $\Psi(\alpha) > 0$, so choosing $D_1$ slightly above~\eqref{eq:D1_bound} gives $q A_C + b D_C < 0$ for all sufficiently large $q$, a contradiction.
+Since $Q'(\alpha) = 4\alpha^3 - 24\alpha^2 + 4\alpha + 35 \ge 11 > 0$ on $[0,1]$, $Q(0) = -20 < 0$, and $Q(1) = 10 > 0$, the quartic $Q$ has a unique root $\alpha^* \in (0,1)$, verified in exact rational arithmetic to satisfy $0.595901014827307 < \alpha^* < 0.595901014827308$. Fix $\max(0,\alpha^*-\varepsilon)<\alpha<\alpha^*$. Then $\Psi(\alpha)>0$. First increase $D_1$ slightly above $D_*$ to make the upper endpoint strictly positive at the limiting scale. Next take $\eta>0$ sufficiently small. Continuity preserves all strict signs, including the global contradiction. For sufficiently large $q$, summing the plane lower estimates now gives $0\le Q_2(q A_C+bD_C)+\sum_{\pi,i}\nu(i,s(\pi))t_i(\pi)<0$. Any smaller blocker could be enlarged to size $b$, so $\tau\ge b+1>2q^2+\alpha q$.
 \end{proof}
 
 \begin{remark}
-Notice how Elsholtz et~al.'s constant $\sqrt{2}-1$ appears canonically inside $3\alpha\,\Psi(\alpha)$ as the root of $\alpha^2 + 2\alpha - 1$. At $\alpha = \sqrt{2}-1$, the negative term $-5(\alpha^2+2\alpha-1)(\alpha^2-4\alpha+8)$ vanishes identically, leaving $3\alpha(\alpha^3+2\alpha^2-3\alpha+10) > 0$ and revealing the substantial reserve harvested by the quadratic weight $D_1 i - i^2$.
+The factor $\alpha^2+2\alpha-1$ in the expression for $3\alpha\Psi(\alpha)$ vanishes at the comparison coefficient $\sqrt{2}-1$.
 \end{remark}
 
 \section{Odd/Even-Plane Parity and Finite Farkas Certificates}\label{sec:parity}
@@ -267,7 +286,26 @@ using the three planar moments, Lemma~\ref{lem:parity}, and low-secant exclusion
 \[
   (q\,\mathrm{ac} + b\,\mathrm{dc})\,Q_2 + \mathrm{gsq}\,(q+1)b(b-1) + h_0\,q^2 Q_2 + h_1\,Q_2 b + h_2\,b(b-1) < 0.
 \]
-This single zero-DP verifier proves all eight records $q \in \{7,9,11,13,17,19,23,25\}$ in Table~\ref{tab:finite} in under $15$ seconds in Lean~4.35.0. For $q=5$ ($b=52$, matching Bronder~2026) and the further sharpening $q=19$ ($b=733 \Rightarrow r_{19} \le 6125$), relaxing the affine weights to arbitrary integer tables $\mu_s, \nu_{i,s}$ bounded via exact \texttt{Option Int} partition dynamic programming closes the remaining gap.
+The parity-affine argument gives eight rows of Table~\ref{tab:finite}. The two remaining rows use arbitrary integer weights $\mu_s$ in place of $\mathrm{ac}+\mathrm{dc}\,s$ and $\nu_{i,s}$ in place of $\nu(i,s)$. For each parallel class the sum of the $\mu$ weights must be at most $\ell_0$. For each line of occupancy $i$ the sum of the $\nu$ weights over its pencil must be at most $h_0+i h_1+i(i-1)h_2$. The global objective then has first term $\ell_0 Q_2$. The other terms are unchanged. At order five these inequalities can be evaluated directly by dynamic programming.
+
+\subsection{A residue certificate for order 19}
+Take $q=19$, $b=733$. Plane sizes range from $37$ to $67$. Write $x=s-37$ and use the index $x$ for each row of weights $w$. The parallel-class row has $n=19$ entries per class and total excess $d=733-19\cdot37=30$. A pencil of occupancy $i$ has $n=20$ entries and total excess $d=733+19i-20\cdot37=19i-7$. Thus each required estimate is of the form
+\[
+  \sum_{j=1}^n w(x_j)\le H,\qquad 0\le x_j\le30,\qquad \sum_j x_j=d.
+\]
+For a positive period $k$, an integer slope $m$ and integer offsets $u_0,\dots,u_{k-1}$ with $u_0=0$, put
+\[
+ V(t,r)=840t\,w(0)+mr+u_{r\bmod k}.
+\]
+The integer scale $840$ clears denominators in the chosen slopes. For each residue $a$ and $0\le x\le\min(30,d)$ the certificate checks
+\[
+ u_a+840w(x)\le840w(0)+mx+u_{(a+x)\bmod k}.
+\]
+Applying this inequality to the residue of the running total shows by induction that $840\sum_{j=1}^t w(x_j)\le V(t,\sum_{j=1}^t x_j)$. Checking $V(n,d)\le840H$ finishes the row. In the order of the parallel class followed by occupancies $1$ through $19$, the periods are
+\[
+ 31,1,32,12,12,30,30,15,7,7,4,4,7,7,1,1,1,1,1,10.
+\]
+They require $214$ offsets and $6616$ transition inequalities. The proof in \texttt{ResidueEnvelope.lean} applies the induction to every reachable cell of the original minimization program for $-w$. It implies acceptance by \texttt{checkDPCert}. The integer inputs and offsets appear in \texttt{Order19.lean}, with a separate direct evaluation of all twenty programs in Python. The objective is $-23\,686\,266\,408$. This excludes size $733$, giving $\tau\ge734$ and $r_{19}\le19^3-734=6125$.
 
 \section{First-Principles Lean~4 Proof of Jamison--Brouwer--Schrijver and the Concrete \texorpdfstring{$\F_q^3$}{Fq3} Bridge}\label{sec:bridge}
 
@@ -275,27 +313,27 @@ To eliminate every formalization gap between the abstract incidence structures \
 \begin{enumerate}\setlength{\emergencystretch}{2em}
   \item \textbf{Jamison--Brouwer--Schrijver over any finite field (\texttt{JamisonBrouwerSchrijver.lean}):} Starting from an axiomatic finite field typeclass \texttt{FiniteField F} (supporting every prime power $q = \mathrm{fOrder}\,F \ge 2$, even or odd, and concretely instantiated for prime fields via \texttt{mkPrimeField}), we prove Fermat's Little Theorem ($x^{q-1} = 1$ for $x \ne 0$, \texttt{fermat\ub pow\ub pred}), univariate Horner root-counting (\texttt{univar\ub zero\ub of\ub vanish\ub all}), bivariate exponent reduction modulo $x^q - x$ and $y^q - y$ (\texttt{bivar\ub coeff\ub zero\ub of\ub vanish\ub all}), and the Jamison--Brouwer--Schrijver polynomial method bound (\texttt{AG3Q.jbs\ub 2d\ub blocking}): every affine line-blocking set $B : F \times F \to \mathrm{Bool}$ satisfies $|B| \ge 2q - 1$. Translating a point outside $B$ to $(0,0)$ and forming the Brouwer--Schrijver polynomial $\prod_{(a,b)\in B}(a x + b y - 1)$ (which vanishes on $F^2 \setminus \{(0,0)\}$ and evaluates to $\pm 1 \ne 0$ at $(0,0)$), reduction modulo $x^q - x$ and $y^q - y$ matches $1 - (1 - x^{q-1})(1 - y^{q-1})$ and forces $|B| \ge 2q - 2$, refined to $|B| \ge 2q - 1$ via the top-degree $(q-1, q-1)$ monomial coefficient.
   \item \textbf{Concrete 3D incidence engine (\texttt{FiniteFieldBridge.lean}):} We develop a reusable list-bijection and integer double-counting library, construct the projective direction types $\mathrm{Dir}_2(F)$ ($q+1$ directions) and $\mathrm{Dir}_3(F)$ ($q^2+q+1$ directions), prove the 3D vector triple product identity $n \times (u \times w) = (n \cdot w)u - (n \cdot u)w$ (\texttt{cross3\ub triple}), establish the exact bijection between affine lines in a 3D plane $\pi \subset F^3$ and affine lines in $F^2$ (\texttt{planeLine\ub bij}), prove every planar moment, parallel-class partition, pencil sum, and 3D flag-coupling identity, and verify exact blocking-set enlargement (\texttt{blocker\ub enlarge\ub exact}) so that ruling out a blocking set of size $b$ rules out every concrete line-free set $A : F^3 \to \mathrm{Bool}$ of size $> q^3 - b - 1$.
-  \item \textbf{Twelve unconditional crown theorems:} Composing \texttt{toAffine3DBlocker} and \texttt{toOdd\allowbreak Affine3DBlocker} with \texttt{Asymptotic\allowbreak Bound.lean} and \texttt{ParityFarkas\allowbreak Certs.lean} yields the three all-$q$ bounds (\texttt{AG3Q.\allowbreak r\ub ag3\ub le\ub 7\ub 12}, \texttt{r\ub ag3\ub le\ub 059}, \texttt{r\ub ag3\ub le\ub 0595}) and all nine finite bounds (\texttt{r\ub ag3\ub 5\ub le\ub 72} through \texttt{r\ub ag3\ub 25\ub le\ub 14361}) directly on concrete line-free subsets of $F^3$, plus non-vacuity corollaries on concrete \texttt{Fin 7}, \texttt{Fin 19}, and \texttt{Fin 23} (\texttt{concrete\ub fin7\ub le\ub 241}, \texttt{concrete\ub fin19\ub le\ub 6126}, \texttt{concrete\ub fin23\ub le\ub 11096}).
+  \item \textbf{Concrete bounds.} The two blocker constructions give three explicit thresholds and nine finite bounds in \texttt{FiniteFieldBridge.lean}. Applying the same bridge to the residue certificate gives \texttt{AG3Q.r\ub ag3\ub 19\ub le\ub 6125} for any field of order 19 and \texttt{AG3Q.concrete\ub fin19\ub le\ub 6125} for the explicit field on \texttt{Fin 19}.
 \end{enumerate}
 
-\section{Lean~4 Verification Architecture and Honest Boundaries}\label{sec:lean}
+\section{Lean~4 Verification and Scope}\label{sec:lean}
 
 The entire formalization in \texttt{lab/ag3q\_farkas\_records/} compiles standalone under Lean~4.35.0 with \textbf{zero Mathlib dependencies}, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}/\texttt{bv\_decide}:
 \begin{itemize}\setlength{\emergencystretch}{2em}
   \item \texttt{Affine3DGeom.lean}: Abstract structures \texttt{Affine3DBlocker q b} and \texttt{OddAffine3DBlocker q b}; first-principles proofs of Lemma~\ref{lem:parity} (\texttt{odd\ub even\ub plane\ub parity\ub even} and \texttt{odd\ub even\ub plane\ub parity\ub odd}); and the reflected trivariate polynomial Bernstein engine (\texttt{PExpr.\allowbreak bernstein\ub nonneg}, \texttt{PExpr.\allowbreak bernstein\ub pos}).
   \item \texttt{AsymptoticBound.lean}: General theorem \texttt{cubic\ub flag\ub contradiction}, soundness theorem \texttt{checkAsympCert\ub sound}, and kernel-checked \texttt{by decide} Bernstein proofs of \texttt{no\ub blocker\ub 7\ub 12} ($q \ge 300$), \texttt{no\ub blocker\ub 059} ($q \ge 600$), and \texttt{no\ub blocker\ub 0595} ($q \ge 15000$, using $(D_1, d_1) = (-191/20, -884/20)$).
-  \item \texttt{ParityFarkasCerts.lean}: Soundness theorems \texttt{checkPACert\ub sound} and \texttt{checkDPCert\ub sound} (with verified \texttt{Option Int} DP \texttt{dpTable\ub le\ub sum}), certifying all nine Lean theorems in Table~\ref{tab:finite}.
-  \item \texttt{JamisonBrouwerSchrijver.lean} (1{,}244 lines): Zero-Mathlib proof of Fermat's Little Theorem, univariate/bivariate polynomial vanishing over any \texttt{FiniteField F}, the Jamison--Brouwer--Schrijver theorem \texttt{AG3Q.jbs\ub 2d\ub blocking} ($|B| \ge 2q-1$), and concrete prime-field instances \texttt{ff5}--\texttt{ff23}.
-  \item \texttt{FiniteFieldBridge.lean} (2{,}933 lines): Concrete 2D and 3D affine geometry over $F^3$, constructing \texttt{toAffine3DBlocker} and \texttt{toOddAffine3DBlocker} from any concrete line-free set \texttt{IsLineFree3 F A}, and proving all 12 unconditional crown theorems plus concrete \texttt{Fin 7}, \texttt{Fin 19}, and \texttt{Fin 23} instantiations.
-  \item \texttt{VerifyAxioms.lean} / \texttt{AXIOMS.txt}: Confirms all 47 exported theorems depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} (with key algebraic and enlargement lemmas strictly constructive in \texttt{[propext, Quot.sound]}); all five \texttt{.olean} binaries pass \texttt{leanchecker --fresh} with exit code~0.
-  \item \texttt{verify\ub ag3q\ub records.py}: Zero-dependency Python stdlib exact-integer oracle independently verifying the quartic root bracket, all 3 all-$q$ Bernstein certificates, all 9 Lean-embedded certificates, the $q=19$ ($b=733$) DP certificate, geometric sanity tests on concrete blocking sets in $\AG(3,3)$ ($b=18$) and $\AG(3,5)$ ($b=61$), and 3 negative tamper controls.
+  \item \texttt{ParityFarkasCerts.lean}: Soundness theorems \texttt{checkPACert\ub sound} and \texttt{checkDPCert\ub sound} (with verified \texttt{Option Int} DP \texttt{dpTable\ub le\ub sum}), certifying the original nine bounds in Table~\ref{tab:finite}.
+  \item For a blocking set in the plane, the theorem \texttt{AG3Q.jbs\ub 2d\ub blocking} gives the lower bound $2q-1$. The proof uses polynomial vanishing over a finite field.
+  \item \texttt{FiniteFieldBridge.lean} derives blocker data from a concrete subset of $F^3$ with no full affine line. It proves twelve bounds and supplies examples over the fields of orders 7, 19 and 23.
+  \item The two files for the sharper bound are \texttt{Order19.lean} and \texttt{ResidueEnvelope.lean}. The audit lists 55 declarations. The only axioms that occur are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. See the report in \texttt{AXIOMS.txt}.
+  \item From the study directory run \texttt{python -I -B replay.py} with Python 3.10 or later and the pinned Lean toolchain. This checks the manifest, arithmetic and seven negative controls. It then builds seven modules, compares the axiom reports and runs \texttt{leanchecker --fresh} on each module.
 \end{itemize}
 
 {\setlength{\emergencystretch}{2em}
 \noindent\textbf{Explicit Verification Boundaries.}
-(1)~All twelve headline bounds in Theorems~\ref{thm:explicit_allq} and~\ref{thm:finite} (the three explicit all-$q$ bounds for $q \ge 300, 600, 15000$ and the nine finite bounds for $q \in \{5,7,9,11,13,17,19,23,25\}$) are now \textbf{100\% unconditional inside Lean~4.35.0} on concrete line-free subsets $A : F^3 \to \mathrm{Bool}$ over any finite field $F$, with Jamison--Brouwer--Schrijver and every $\AG(3,F)$ incidence identity proved from first principles.
-(2)~The asymptotic limit $\alpha^* = 0.595901\ldots$ is proved analytically in Section~\ref{sec:asymp}, while Lean certifies the three explicit rational milestones $7/12$, $59/100$, and $119/200 = 0.595$ for all $q \ge q_0$.
-(3)~The sharp $q=19$ bound $r_{19} \le 6125$ ($b=733$) is verified by the standalone exact-integer DP oracle (\texttt{dp\ub cert\ub q19\ub b733.json}), while $r_{19} \le 6126$ ($b=732$) is verified unconditionally inside the Lean~4 kernel.
+(1)~Lean proves three rational thresholds and ten finite upper bounds at nine field orders for concrete line-free sets.
+(2)~The asymptotic upper-bound coefficient $\alpha^* = 0.595901\ldots$ is proved analytically in Section~\ref{sec:asymp}, while Lean certifies the three explicit rational milestones $7/12$, $59/100$, and $119/200 = 0.595$ for all $q \ge q_0$.
+(3)~At $q=19$ the parity-affine argument gives $6126$. The residue proof and the independent full dynamic programs give $6125$. No equality or priority claim is made.
 (4)~Erd\H{o}s Problem~\#142 on the asymptotic formula for $r_k(N)$ remains open.\par}
 
 \begin{thebibliography}{9}
@@ -305,15 +343,10 @@ A.~E.~Brouwer and A.~Schrijver,
 \emph{The blocking number of an affine space},
 J.\ Combin.\ Theory Ser.\ A \textbf{24} (1978), 251--253.
 
-\bibitem{ElsholtzPach2020}
-C.~Elsholtz and J.~Pach,
-\emph{Caps and progression-free sets in $\Z_m^n$},
-Des.\ Codes Cryptogr.\ \textbf{88} (2020), 2133--2170.
-
 \bibitem{Elsholtz2025}
 C.~Elsholtz, J.~F\"uhrer, E.~F\"uredi, B.~Kov\'acs, P.~P.~Pach, D.~G.~Simon, and N.~Velich,
 \emph{Maximal line-free sets in $\F_p^n$},
-Period.\ Math.\ Hungar.\ (2025), \texttt{arXiv:2310.03382v2}.
+Period.\ Math.\ Hungar.\ \textbf{90} (2025), 7--21, \href{https://arxiv.org/abs/2310.03382v2}{arXiv:2310.03382v2}.
 
 \bibitem{Jamison1977}
 R.~E.~Jamison,
@@ -322,13 +355,8 @@ J.\ Combin.\ Theory Ser.\ A \textbf{22} (1977), 253--266.
 
 \bibitem{Kovacs2026}
 B.~Kov\'acs,
-\emph{Lower bounds for line-free sets in $\F_p^n$},
-preprint (2026), \texttt{arXiv:2605.23437}.
-
-\bibitem{Moser1970}
-L.~Moser,
-\emph{Problem 170},
-Canad.\ Math.\ Bull.\ \textbf{13} (1970), 268.
+\emph{A superlinear improvement on line-free sets in $\F_p^3$},
+preprint (2026), \href{https://arxiv.org/abs/2605.23437v2}{arXiv:2605.23437v2}.
 
 \end{thebibliography}
 

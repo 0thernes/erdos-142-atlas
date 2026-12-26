@@ -1,5 +1,7 @@
 # ERDŐS #142 — THE JOINT FIXED POINT
 
+**26 December 2026 · Proof-checked upper bound in affine three-space.** A line-free set over a field of order 19 has at most **6,125** points in three dimensions. [Lean proof](lab/ag3q_farkas_records/Order19.lean) · [Paper](lab/ag3q_farkas_records/AG3QFarkasRecords.pdf) · [Reproduce the computation](lab/ag3q_farkas_records/README.md). The proof verifies a previously computational bound. It leaves equality and the interval problem open.
+
 **Three verification studies · 20 December 2026.** The [mixed threshold proof](lab/prime_thresholds/allprime/README.md) covers every prime from five using native evaluation in four cases. The [cap-set calculation](lab/capset_packing/README.md) checks a matrix root to 15 decimal places and identifies two packing hypotheses. The [three-term review](lab/upper_comparison/README.md) compares four drafts and gives a failing test for the proposed 0.27 parameters. These results leave the integer asymptotic open.
 
 **Five research questions · 17 December 2026.** [Proofs, papers and replay](lab/five_fronts/README.md) · The single-count digit test admits density $38/63$ with three intervals. For two intervals the optimal uniform allowance is $+1$. The [formal five-term lower bound](lab/five_fronts/concentration/SharpReal.lean) now has the factor $(\log_2 N)^{-1/3}$ with the previous exponential coefficient. The [three-term transfer draft](lab/five_fronts/transfer/README.md) and [conditional upper-bound calculation](lab/five_fronts/matching/README.md) leave the asymptotic gap open.

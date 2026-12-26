@@ -66,7 +66,10 @@ def table(path, delimiter=","):
 
 def manifest(pack):
     files = {p.name for p in pack.iterdir() if p.is_file()}
-    required = {f"{STEM}.{ext}" for ext in FORMATS} | {"INDEX.md", "MANIFEST.sha256"}
+    required = {f"{STEM}.{ext}" for ext in FORMATS} | {
+        "INDEX.md", "MANIFEST.sha256", "CHANGELOG.md", "HARDENING_LOG.md", "LINK_STATUS.tsv",
+        "README.md", "LICENSE", "NOTICE",
+    }
     require(required <= files, f"Missing pack files: {required - files}")
     entries = {}
     for line in (pack / "MANIFEST.sha256").read_text(encoding="utf-8-sig").splitlines():
@@ -383,8 +386,7 @@ def main():
                 record("current_research_inputs", lambda: require(not drift, f"Changed research inputs: {', '.join(drift)}"))
         else:
             details.update(verification_source="checkout (legacy edition without a source commit)")
-        if args.require_zip or (pack / f"{STEM}.zip").exists():
-            record("distribution_guide_and_licence", lambda: check_distribution_files(repo, pack))
+        record("distribution_guide_and_licence", lambda: check_distribution_files(repo, pack))
         fh, findings = table(repo / "FINDINGS.tsv", "\t")
         bh, bounds = table(repo / "BOUND_ZOO.csv")
         raw = file("md").read_text(encoding="utf-8")

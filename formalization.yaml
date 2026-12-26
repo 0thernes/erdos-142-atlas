@@ -3,8 +3,8 @@
 # does not indicate registry approval or a third-party audit.
 schema: palomar-formalization-v1
 package: erdos-142-atlas
-version: "0.27.0"
-date: "2026-12-20"
+version: "0.28.0"
+date: "2026-12-26"
 scope: "The version identifies the base release. The date records this review on main. Cite the exact Git revision for subsequent work."
 repository: "https://github.com/0thernes/erdos-142-atlas"
 homepage: "https://0thernes.github.io/erdos-142-atlas/"
@@ -128,6 +128,13 @@ lean_projects:
     toolchain: "leanprover/lean4:v4.33.1"
     dependencies:
       - "mathlib (pinned in grok-dossier/lean-ci/lake-manifest.json)"
+
+  - path: "lab/ag3q_farkas_records/"
+    toolchain: "leanprover/lean4:v4.35.0"
+    build: "python3 -I -B -X utf8 lab/ag3q_farkas_records/replay.py"
+    axiom_audit_files:
+      - "lab/ag3q_farkas_records/VerifyAxioms.lean"
+    scope: "Line-free sets in affine three-space. Two proofs at order 19 give upper bounds 6126 and 6125. The limiting coefficient remains paper-only."
 
 # These controls belong to separate builds. A failure needs the intended diagnostic.
 standalone_controls:

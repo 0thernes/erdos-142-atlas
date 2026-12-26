@@ -81,7 +81,7 @@ jobs:
           python -B -m unittest discover -s scripts -p test_academic_pack.py
           python -B -m unittest discover -s lab/tests -p test_paper_appendices.py
       - name: Compare committed publication files to the checkout
-        run: python -B scripts/verify_academic_pack.py . --require-zip --strict-current
+        run: python -B scripts/verify_academic_pack.py . --strict-current
       - name: Verify all five papers against their recorded build revision
         run: |
           python -B papers/suite/tools/verify_appendices.py --pdf
@@ -616,7 +616,10 @@ jobs:
       - uses: actions/checkout@v7
       - name: Write SHA256SUMS for the release assets
         run: |
-          find white-paper papers/suite -maxdepth 1 -type f \( -name '*.pdf' -o -name '*.md' -o -path 'white-paper/*' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          {
+            find white-paper papers/suite -maxdepth 1 -type f \( -name '*.pdf' -o -name '*.md' -o -path 'white-paper/*' \) -print0
+            git ls-files -z -- lab/ag3q_farkas_records MANIFEST.sha256 RELEASE_MANIFEST.sha256 CITATION.cff
+          } | sort -zu | xargs -0 sha256sum > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/attest-build-provenance@v4
         with:

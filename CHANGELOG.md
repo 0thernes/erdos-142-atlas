@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## 0.28.0 · 26 December 2026
+
+- [Line-free sets](lab/ag3q_farkas_records/README.md) now has a Lean proof of the order-19 upper bound 6125, including a concrete field instance. The previous 6126 theorem remains available. The proof compresses the partition check into 20 residue tables. A separate program evaluates the original dynamic programs.
+- Correct the comparison with Elsholtz et al. The first inequality in Corollary 1.4 gives 6130 at order 19. Theorems 1.5 and 1.6 give 73 and 242 at orders 5 and 7. The prime-field comparison excludes orders 9 and 25. The paper now gives the endpoint and curvature calculations in the analytic argument.
+- Publish the ten white-paper formats directly. Keep the previous archive under `white-paper/history` and verify the reader guide, licence and attribution on every build.
+- Update AG3Q27 and AG3Q27F, the edition, and tests of the two theorem signatures. The limiting coefficient remains paper-only. The new replay checks all seven modules and 55 named axiom reports.
+
 - **21 December 2026 · honesty pass.** The [README](README.md) and [cross-registry index](docs/CROSS_REGISTRY_SCHOLARLY_INDEX.md) now record the live Tao 4c table accessed 21 December 2026 UTC, including later starred smaller candidates after the 4c3 entry 2.505332199. The [signed-asymmetric](lab/behrend_4c_signed_asymmetric/README.md) and [v2](lab/behrend_4c_world_record_v2/README.md) Behrend notes keep their certified witness conversions and no longer present those dated candidates as current world records. Starred table entries are not refereed records. Erdős #142 remains open. Source version remains `0.27.0`; the [v0.27.1 tag](https://github.com/0thernes/erdos-142-atlas/releases/tag/v0.27.1) packages that source edition.
 
 - **21 December 2026 · remaining dated-candidate labels.** The [original 4c note](lab/behrend_4c_world_record/README.md), the [signed-tower formalization](lab/omni_end_to_end_behrend_25053376/README.md), the [row-memory formalization](lab/omni_end_to_end_row_memory_behrend_2505332611/README.md), [Appendix V](docs/DEC15_WORLD_RECORDS_ADDENDUM.md), the [odd-cycle note](lab/odd_cycle_infinite_family/README.md), and the [affine-space note](lab/ag3q_farkas_records/README.md) now describe those studies as dated candidates or unrefereed bounds. The matching paper sources, verification receipts, and rebuilt study PDFs use the same wording. Certified figures are unchanged. Erdős #142 remains open.

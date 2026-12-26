@@ -1,24 +1,24 @@
 import Affine3DGeom
 
 /-!
-# ParityFarkasCerts.lean — Kernel-Verified Finite World Records for Line-Free Sets in `AG(3, q)`
+# ParityFarkasCerts.lean — Kernel-Verified Finite Bounds for Line-Free Sets in `AG(3, q)`
 
 Zero-Mathlib Lean 4.35.0 formalization of exact integer Farkas-dual certificates proving
 strict upper bounds on line-free sets `r_q(AG(3, q))` (equivalently lower bounds on
 3D affine line-blocking sets `|B| >= b + 1`) for ALL 9 finite prime-power benchmarks:
 
-1. **Exact-DP Parity-Farkas Certificate (matching Bronder Dec 2026):**
+1. **Exact-DP Parity-Farkas Certificate (order five):**
    - `ag3_5_le_72`  : `¬ Nonempty (OddAffine3DBlocker 5 52)`   (`r_5(AG(3,5)) <= 72`)
 
-2. **Zero-DP Parity-Affine Farkas World Records (beating Elsholtz et al. 2025 Thm 1.5):**
-   - `ag3_7_le_241`   : `¬ Nonempty (OddAffine3DBlocker 7 101)`  (`r_7(AG(3,7))  <= 241`,   `-3` vs Elsholtz et al.)
-   - `ag3_9_le_562`   : `¬ Nonempty (OddAffine3DBlocker 9 166)`  (`r_9(AG(3,9))  <= 562`,   `-3` vs Elsholtz et al.)
-   - `ag3_11_le_1083` : `¬ Nonempty (OddAffine3DBlocker 11 247)` (`r_11(AG(3,11)) <= 1083`, `-3` vs Elsholtz et al.)
-   - `ag3_13_le_1852` : `¬ Nonempty (OddAffine3DBlocker 13 344)` (`r_13(AG(3,13)) <= 1852`, `-3` vs Elsholtz et al.)
-   - `ag3_17_le_4325` : `¬ Nonempty (OddAffine3DBlocker 17 587)` (`r_17(AG(3,17)) <= 4325`, `-4` vs Elsholtz et al.)
-   - `ag3_19_le_6126` : `¬ Nonempty (OddAffine3DBlocker 19 732)` (`r_19(AG(3,19)) <= 6126`, `-5` vs Elsholtz et al.)
-   - `ag3_23_le_11096`: `¬ Nonempty (OddAffine3DBlocker 23 1070)`(`r_23(AG(3,23)) <= 11096`,`-5` vs Elsholtz et al.)
-   - `ag3_25_le_14361`: `¬ Nonempty (OddAffine3DBlocker 25 1263)`(`r_25(AG(3,25)) <= 14361`,`-5` vs Elsholtz et al.)
+2. **Zero-DP Parity-Affine Farkas Bounds (see the separate prime-field comparisons in the paper):**
+   - `ag3_7_le_241`   : `¬ Nonempty (OddAffine3DBlocker 7 101)`  (`r_7(AG(3,7))  <= 241`)
+   - `ag3_9_le_562`   : `¬ Nonempty (OddAffine3DBlocker 9 166)`  (`r_9(AG(3,9))  <= 562`)
+   - `ag3_11_le_1083` : `¬ Nonempty (OddAffine3DBlocker 11 247)` (`r_11(AG(3,11)) <= 1083`)
+   - `ag3_13_le_1852` : `¬ Nonempty (OddAffine3DBlocker 13 344)` (`r_13(AG(3,13)) <= 1852`)
+   - `ag3_17_le_4325` : `¬ Nonempty (OddAffine3DBlocker 17 587)` (`r_17(AG(3,17)) <= 4325`)
+   - `ag3_19_le_6126` : `¬ Nonempty (OddAffine3DBlocker 19 732)` (`r_19(AG(3,19)) <= 6126`)
+   - `ag3_23_le_11096`: `¬ Nonempty (OddAffine3DBlocker 23 1070)`(`r_23(AG(3,23)) <= 11096`)
+   - `ag3_25_le_14361`: `¬ Nonempty (OddAffine3DBlocker 25 1263)`(`r_25(AG(3,25)) <= 14361`)
 
 Every certificate is checked purely by `decide` (zero `native_decide`, zero `bv_decide`,
 zero `sorry`, zero custom axioms) and audited strictly within `[propext, Classical.choice, Quot.sound]`.
@@ -711,7 +711,7 @@ theorem checkDPCert_sound (c : DPCert) (hcert : checkDPCert c = true) :
     omega
   omega
 
-/-! ## Section 5: Certified Finite World Records (`q = 5, 7, 9, 11, 13, 17, 19, 23, 25`) -/
+/-! ## Section 5: Certified Finite Bounds (`q = 5, 7, 9, 11, 13, 17, 19, 23, 25`) -/
 
 def cert_dp_q5 : DPCert := {
   q := 5,
@@ -741,7 +741,7 @@ def cert_dp_q5 : DPCert := {
   ]
 }
 
-/-- `AG(3, 5)` parity-DP Farkas bound (matching Bronder Dec 2026): no blocker of size 52 (`r_5 <= 72`). -/
+/-- `AG(3, 5)` parity-DP Farkas bound (order five): no blocker of size 52 (`r_5 <= 72`). -/
 theorem ag3_5_le_72 : ¬ Nonempty (OddAffine3DBlocker 5 52) :=
   checkDPCert_sound cert_dp_q5 (by decide)
 
@@ -773,7 +773,7 @@ def cert_pa_q7 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 7)`: no blocker of size 101 (`r_7(AG(3, 7)) <= 241`). -/
+/-- Upper bound for `AG(3, 7)`: no blocker of size 101 (`r_7(AG(3, 7)) <= 241`). -/
 theorem ag3_7_le_241 : ¬ Nonempty (OddAffine3DBlocker 7 101) :=
   checkPACert_sound cert_pa_q7 (by decide)
 
@@ -808,7 +808,7 @@ def cert_pa_q9 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 9)`: no blocker of size 166 (`r_9(AG(3, 9)) <= 562`). -/
+/-- Upper bound for `AG(3, 9)`: no blocker of size 166 (`r_9(AG(3, 9)) <= 562`). -/
 theorem ag3_9_le_562 : ¬ Nonempty (OddAffine3DBlocker 9 166) :=
   checkPACert_sound cert_pa_q9 (by decide)
 
@@ -846,7 +846,7 @@ def cert_pa_q11 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 11)`: no blocker of size 247 (`r_11(AG(3, 11)) <= 1083`). -/
+/-- Upper bound for `AG(3, 11)`: no blocker of size 247 (`r_11(AG(3, 11)) <= 1083`). -/
 theorem ag3_11_le_1083 : ¬ Nonempty (OddAffine3DBlocker 11 247) :=
   checkPACert_sound cert_pa_q11 (by decide)
 
@@ -887,7 +887,7 @@ def cert_pa_q13 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 13)`: no blocker of size 344 (`r_13(AG(3, 13)) <= 1852`). -/
+/-- Upper bound for `AG(3, 13)`: no blocker of size 344 (`r_13(AG(3, 13)) <= 1852`). -/
 theorem ag3_13_le_1852 : ¬ Nonempty (OddAffine3DBlocker 13 344) :=
   checkPACert_sound cert_pa_q13 (by decide)
 
@@ -935,7 +935,7 @@ def cert_pa_q17 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 17)`: no blocker of size 587 (`r_17(AG(3, 17)) <= 4325`). -/
+/-- Upper bound for `AG(3, 17)`: no blocker of size 587 (`r_17(AG(3, 17)) <= 4325`). -/
 theorem ag3_17_le_4325 : ¬ Nonempty (OddAffine3DBlocker 17 587) :=
   checkPACert_sound cert_pa_q17 (by decide)
 
@@ -986,7 +986,7 @@ def cert_pa_q19 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 19)`: no blocker of size 732 (`r_19(AG(3, 19)) <= 6126`). -/
+/-- Upper bound for `AG(3, 19)`: no blocker of size 732 (`r_19(AG(3, 19)) <= 6126`). -/
 theorem ag3_19_le_6126 : ¬ Nonempty (OddAffine3DBlocker 19 732) :=
   checkPACert_sound cert_pa_q19 (by decide)
 
@@ -1043,7 +1043,7 @@ def cert_pa_q23 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 23)`: no blocker of size 1070 (`r_23(AG(3, 23)) <= 11096`). -/
+/-- Upper bound for `AG(3, 23)`: no blocker of size 1070 (`r_23(AG(3, 23)) <= 11096`). -/
 theorem ag3_23_le_11096 : ¬ Nonempty (OddAffine3DBlocker 23 1070) :=
   checkPACert_sound cert_pa_q23 (by decide)
 
@@ -1103,7 +1103,7 @@ def cert_pa_q25 : PACert := {
   ]
 }
 
-/-- World record `AG(3, 25)`: no blocker of size 1263 (`r_25(AG(3, 25)) <= 14361`). -/
+/-- Upper bound for `AG(3, 25)`: no blocker of size 1263 (`r_25(AG(3, 25)) <= 14361`). -/
 theorem ag3_25_le_14361 : ¬ Nonempty (OddAffine3DBlocker 25 1263) :=
   checkPACert_sound cert_pa_q25 (by decide)
 

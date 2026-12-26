@@ -1,25 +1,11 @@
 #!/usr/bin/env python3
 """
-verify_ag3q_records.py — Independent Zero-Dependency Exact-Integer Oracle
-for Breakthrough #4: Universal Asymptotic & Finite World Records for Line-Free Sets in AG(3, q).
+Verify the finite and rational certificates for line-free sets in AG(3,q).
 
-Independently verifies (using strictly Python stdlib exact arbitrary-precision integers):
-  1. The exact universal asymptotic quartic constant alpha* = 0.595901014827307...
-     (unique root in (0, 1) of a^4 - 8 a^3 + 2 a^2 + 35 a - 20 = 0), beating
-     Elsholtz-Fuhrer-Furedi-Kovacs-Pach-Simon-Velich (2025, sqrt(2) - 1 = 0.41421356...)
-     by +43.86% for ALL prime powers q (even and odd).
-  2. All 3 explicit all-q Bernstein certificates (c = 7/12 for q >= 300,
-     c = 59/100 for q >= 600, c = 119/200 = 0.595 for q >= 15000) via exact
-     trivariate polynomial arithmetic and homogenized Bernstein expansion in (u, r, rp).
-  3. All 8 zero-DP Parity-Affine finite world records (q = 7, 9, 11, 13, 17, 19, 23, 25)
-     parsed directly from ParityFarkasCerts.lean (zero hidden data files).
-  4. The exact-DP finite certificate for q = 5 (b = 52 -> r_5 <= 72) parsed directly
-     from ParityFarkasCerts.lean, PLUS the extra DP world record q = 19 (b = 733 -> r_19 <= 6125)
-     from exact_dp_q19.json (when present).
-  5. Geometric sanity checks on real constructed blocking sets in AG(3, 3) (paraboloid
-     complement b = 18, b = 19) and AG(3, 5) (b = 61) confirming every single
-     global/planar/flag/low-secant/parity identity holds with 0 error.
-  6. Negative tamper controls confirming perturbed certificates are REJECTED.
+The certificate tests use integer and rational arithmetic. The limiting
+argument is in the paper. Decimal approximations are for display only.
+The finite inputs are the nine certificates in ParityFarkasCerts.lean,
+the JSON at order 19 and the residue tables in Order19.lean.
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington
@@ -340,6 +326,110 @@ def verify_dp_cert(c: dict) -> Tuple[bool, int]:
     return exact_rhs < 0, exact_rhs
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate certificate field {key!r}")
+        result[key] = value
+    return result
+
+
+def check_q19(c: dict) -> Tuple[int, int]:
+    """Check the precise claim made in the paper and the full integer dual."""
+    scalars = {"q", "b", "s_min", "s_hi", "bound", "exact_rhs", "l0", "gsq", "h0", "h1", "h2"}
+    if type(c) is not dict or c.keys() != scalars | {"mu", "nu", "inner_duals"}:
+        raise ValueError("Unexpected field set in the q=19 certificate")
+    if any(type(c[k]) is not int for k in scalars):
+        raise ValueError("Certificate scalars must be integers")
+    q, b = c["q"], c["b"]
+    if (q, b) != (19, 733):
+        raise ValueError("Expected q=19 and blocker size 733")
+
+    # A smaller blocker can be enlarged to size b. Its complement is line-free.
+    bound = q**3 - b - 1
+    lo = 2 * q - 1
+    hi = b - (q - 1) * lo
+    if (c["bound"], c["s_min"], c["s_hi"]) != (bound, lo, hi):
+        raise ValueError("Incorrect line-free bound or plane-size range")
+
+    def integer_row(row, size):
+        return type(row) is list and len(row) == size and all(type(x) is int for x in row)
+
+    width = hi - lo + 1
+    if not integer_row(c["mu"], width):
+        raise ValueError("Expected one integer mu per plane size")
+    for key, count, length in (("nu", q, width), ("inner_duals", width, 5)):
+        rows = c[key]
+        if type(rows) is not list or len(rows) != count or not all(integer_row(row, length) for row in rows):
+            raise ValueError(f"Incorrect shape or non-integer entry in {key}")
+    ok, rhs = verify_dp_cert(dict(c, inner=c["inner_duals"]))
+    if not ok or rhs != c["exact_rhs"]:
+        raise ValueError("Invalid q=19 dual certificate or incorrect reported right-hand side")
+    return bound, rhs
+
+
+def load_q19(path: pathlib.Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+
+
+def verify_residues(c: dict, path: pathlib.Path) -> None:
+    """Match the order-19 Lean literals to the JSON and check the compressed DP."""
+    text = path.read_text(encoding="utf-8")
+    cert = ["def cert19 : DPCert := {"]
+    for field in ("q", "b", "l0", "gsq", "h0", "h1", "h2", "mu"):
+        cert.append(f"  {field} := {c[field]}")
+    for name, rows in (("nu", c["nu"]), ("inner", list(map(tuple, c["inner_duals"])))):
+        cert.append(f"  {name} := [")
+        cert.append(",\n".join("    " + str(row) for row in rows) + "]")
+    cert.append("}")
+    if text.count("\n".join(cert)) != 1:
+        raise ValueError("Lean certificate differs from the JSON data")
+
+    pattern = r"^def env(\d+) : Envelope := ⟨(-?\d+), (\[[^\n]+\])⟩$"
+    entries = re.findall(pattern, text, re.MULTILINE)
+    if [int(e[0]) for e in entries] != list(range(20)):
+        raise ValueError("Missing or repeated residue table")
+    scale = 840
+    cells = inequalities = 0
+    for (label, slope, offsets), w in zip(entries, [c["mu"], *c["nu"]]):
+        j, m, a = int(label), int(slope), json.loads(offsets)
+        if not a or a[0] != 0 or any(type(value) is not int for value in a):
+            raise ValueError(f"Invalid residue offsets for row {j}")
+        k = len(a)
+        cells += k
+        n = 19 if j == 0 else 20
+        d = c["b"] + 19 * j - n * c["s_min"]
+        upper = c["l0"] if j == 0 else c["h0"] + j*c["h1"] + j*(j-1)*c["h2"]
+        for r in range(k):
+            for i, weight in enumerate(w[:d+1]):
+                inequalities += 1
+                if a[r] + scale * weight > scale * w[0] + i*m + a[(r+i) % k]:
+                    raise ValueError(f"Invalid transition at row {j}, residue {r}, index {i}")
+        if scale * n * w[0] + d*m + a[d % k] > scale * upper:
+            raise ValueError(f"Invalid terminal bound at row {j}")
+    print(f"[PASS] 20 residue tables, {cells} entries, {inequalities} transitions.")
+
+
+def prime_comparison(p: int) -> int | None:
+    """Elsholtz et al. (2025), Corollary 1.4 and Theorems 1.5 and 1.6."""
+    if p < 3 or any(p % k == 0 for k in range(2, math.isqrt(p) + 1)):
+        return None
+    # The two separate small-prime theorems give strict integer bounds.
+    if p in (5, 7):
+        return {5: 73, 7: 242}[p]
+    a = 2*p**5 - 4*p**4 + 2*p**3 - p**2 + 4*p - 2
+    d = 8*p**6 - 20*p**5 + 17*p**4 - 12*p**3 + 20*p**2 - 16*p + 4
+    # For integral a and positive integral m, floor((a - sqrt(d))/m)
+    # equals (a - ceil(sqrt(d))) // m. Check the floor by squaring.
+    ceiling = math.isqrt(d - 1) + 1
+    m = 2*p**2
+    bound = (a - ceiling) // m
+    assert a - m*bound >= 0 and (a - m*bound)**2 >= d
+    assert a - m*(bound + 1) < 0 or (a - m*(bound + 1))**2 < d
+    return bound
+
+
 def parse_lean_certs(lean_path: pathlib.Path) -> Tuple[dict, List[dict]]:
     text = lean_path.read_text(encoding="utf-8")
 
@@ -452,8 +542,10 @@ def verify_real_geometry(q: int, B: set) -> None:
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("Run without -O so every assertion is checked")
     print("=" * 78)
-    print("EXACT-INTEGER VERIFICATION ORACLE — AG(3, q) ASYMPTOTIC & FINITE WORLD RECORDS")
+    print("Arithmetic checks for affine three-space")
     print("=" * 78)
 
     # 1. Universal quartic constant
@@ -474,6 +566,10 @@ def main() -> int:
     lean_file = ROOT / "ParityFarkasCerts.lean"
     dp5, pa_list = parse_lean_certs(lean_file)
 
+    expected = {(7, 101), (9, 166), (11, 247), (13, 344),
+                (17, 587), (19, 732), (23, 1070), (25, 1263)}
+    if (dp5["q"], dp5["b"]) != (5, 52) or {(c["q"], c["b"]) for c in pa_list} != expected:
+        raise ValueError("Unexpected targets in ParityFarkasCerts.lean")
     ok5, rhs5 = verify_dp_cert(dp5)
     assert ok5, "q=5 DP cert failed!"
     print(f"[PASS] Lean DP cert  AG(3,  5): b=  52 -> r_5  <=    72  (exact_rhs={rhs5})")
@@ -482,23 +578,17 @@ def main() -> int:
         ok, rhs = verify_pa_cert(c)
         q, b = c["q"], c["b"]
         assert ok, f"q={q} PA cert failed!"
-        elsh = math.floor(q**3 - 2*q**2 - (math.sqrt(2) - 1)*q + 2)
         bnd = q**3 - b - 1
-        print(f"[PASS] Lean PA cert  AG(3, {q:2d}): b={b:4d} -> r_{q:<2d} <= {bnd:5d} "
-              f"(vs Elsholtz {elsh:5d}, gain {bnd - elsh:+d}, exact_rhs={rhs})")
+        comparison = prime_comparison(q)
+        note = f", prime comparison={comparison}" if comparison is not None else ""
+        print(f"[PASS] Lean PA cert AG(3, {q}): b={b} -> r_{q} <= {bnd} "
+              f"(exact_rhs={rhs}{note})")
 
-    # 4. Extra DP record for q = 19, b = 733 -> r_19 <= 6125 (if JSON present)
-    extra_dp_path = ROOT / "dp_cert_q19_b733.json"
-    if extra_dp_path.exists():
-        c19 = json.loads(extra_dp_path.read_text(encoding="utf-8"))
-        # Normalize key name if needed
-        if "inner_duals" in c19 and "inner" not in c19:
-            c19["inner"] = c19["inner_duals"]
-        ok19, rhs19 = verify_dp_cert(c19)
-        assert ok19, "q=19 b=733 DP cert failed!"
-        elsh19 = math.floor(19**3 - 2*19**2 - (math.sqrt(2) - 1)*19 + 2)
-        print(f"[PASS] Exact DP cert AG(3, 19): b= 733 -> r_19 <=  6125 "
-              f"(vs Elsholtz {elsh19:5d}, gain {6125 - elsh19:+d}, exact_rhs={rhs19})")
+    c19 = load_q19(ROOT / "dp_cert_q19_b733.json")
+    bound19, rhs19 = check_q19(c19)
+    verify_residues(c19, ROOT / "Order19.lean")
+    print(f"[PASS] Exact DP certificate q=19 b=733 bound={bound19} "
+          f"exact_rhs={rhs19} prime comparison={prime_comparison(19)}")
 
     # 5. Real geometric sanity checks (AG(3, 3) b = 18 paraboloid cap complement, AG(3, 5) b = 61)
     # In F_3^3, cap of size 9: z = x^2 + y^2 (mod 3) has no 3 collinear points! Complement size = 18!
@@ -524,9 +614,14 @@ def main() -> int:
     bad_dp["l0"] = bad_dp["l0"] - 10**9
     ok_bad3, _ = verify_dp_cert(bad_dp)
     assert not ok_bad3, "Negative control 3 (tampered DP l0) was NOT rejected!"
-    print("[PASS] All 3 negative tamper controls cleanly REJECTED.")
-    print("=" * 78)
-    print("ALL VERIFICATION CHECKS PASSED (100% EXACT INTEGER ARITHMETIC).")
+    for field in ("q", "b", "bound", "exact_rhs"):
+        try:
+            check_q19({**c19, field: c19[field] + 1})
+        except ValueError:
+            continue
+        raise AssertionError(f"Accepted a changed q=19 field: {field}")
+    print("[PASS] Rejected three invalid certificates and four changed q=19 fields.")
+    print("All certificate checks passed.")
     return 0
 
 

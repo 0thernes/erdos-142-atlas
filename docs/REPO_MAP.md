@@ -41,7 +41,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `.editorconfig` | config | 1 | 355 | editor whitespace and encoding settings |
 | `.env.example` | config | 1 | 521 | an example of local environment settings |
 | `.gitattributes` | config | 1 | 960 | Git file and line-ending rules |
-| `.github` | config | 30 | 93,555 | the workflows, issue templates and labels |
+| `.github` | config | 32 | 98,032 | the workflows, issue templates and labels |
 | `.gitignore` | config | 1 | 1,479 | files excluded from version control |
 | `.gitleaks.toml` | config | 1 | 845 | rules for scanning the tree for exposed credentials |
 | `.python-version` | config | 1 | 5 | the Python version used by the project |
@@ -78,7 +78,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `LICENSES` | config | 1 | 149 | the licence texts of vendored material |
 | `LIMITATIONS.md` | front-door | 1 | 5,386 | what the atlas does not claim |
 | `LINK_STATUS.tsv` | config | 1 | 2,237 | the link-check record of the white-paper pack |
-| `MANIFEST.sha256` | config | 1 | 698,557 | the SHA-256 manifest of every tracked file |
+| `MANIFEST.sha256` | config | 1 | 1,164,147 | the SHA-256 manifest of every tracked file |
 | `MEGA_REPORT.md` | archive | 1 | 26,439 | retained output or note without a current generator |
 | `MYTHS.md` | register | 1 | 5,831 | the misreadings the atlas corrects |
 | `NOTICE` | config | 1 | 2,538 | the copyright notice and third-party licence summary |
@@ -87,7 +87,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `PREREGISTRATION.md` | archive | 1 | 2,140 | retained output or note without a current generator |
 | `PROGRAMS.md` | register | 1 | 13,582 | the research programs with first experiments and value of information |
 | `README.md` | front-door | 1 | 144,816 | the front door: the problem, the frontier and the map |
-| `RELEASE_MANIFEST.sha256` | config | 1 | 698,716 | the SHA-256 manifest of the release assets |
+| `RELEASE_MANIFEST.sha256` | config | 1 | 1,164,306 | the SHA-256 manifest of the release assets |
 | `RELEASE_v0.11.0.md` | archive | 1 | 2,046 | retained output or note without a current generator |
 | `REPLICATION.md` | front-door | 1 | 5,386 | how to reproduce the verification chain |
 | `REPORT FROM ABLITERATED GLM 5.3.txt` | evidence | 1 | 53,562 | the prior GLM atlas sweep |
@@ -105,10 +105,10 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `VERSION` | config | 1 | 7 | the single source of the version number |
 | `ZONES.csv` | generated | 1 | 10,058 | the 80 views: 20 zones by 4 lenses |
 | `_site` | scratch | 0 | 0 | the generated Pages build output; git-ignored, rebuilt by the site build |
-| `atlas-suite` | site | 29 | 133,965 | the public four-atlas views, shared catalogue ledger and refresh tooling |
+| `atlas-suite` | site | 2808 | 142,668,227 | the public four-atlas views, shared catalogue ledger and refresh tooling |
 | `build_report.py` | evidence | 1 | 3,297 | the generator of the prior PDF report |
 | `data` | register | 1 | 3,127 | the machine-readable registers and their manifests |
-| `docs` | front-door | 142 | 2,909,793 | architecture, methods, notation, verification and the research record |
+| `docs` | front-door | 142 | 2,954,128 | architecture, methods, notation, verification and the research record |
 | `e2e-results.txt` | archive | 1 | 3,654 | retained output or note without a current generator |
 | `erdos142-codex-computation` | evidence | 6 | 42,953 | the verified finite-range certificates |
 | `erdos142-opus-computation` | evidence | 306 | 5,625,052 | another lane's code, data and certificates |
@@ -121,7 +121,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `half_extension.json` | evidence | 1 | 44,674 | the output of the local-maxima experiment |
 | `half_extension.py` | evidence | 1 | 5,652 | the local-maxima experiment generator |
 | `justfile` | tooling | 1 | 5,483 | the one-word command recipes |
-| `lab` | tooling | 3534 | 116,502,829 | the computational lab: exact values, certificates and regression tests |
+| `lab` | tooling | 3543 | 117,123,240 | the computational lab: exact values, certificates and regression tests |
 | `lean` | tooling | 657 | 61,170,705 | the canonical Lean project and its finite theorems |
 | `llms.txt` | archive | 1 | 5,713 | retained output or note without a current generator |
 | `mcode-lab` | evidence | 48 | 574,763 | an independent re-implementation and its cross-validation |
@@ -138,9 +138,9 @@ build directories have no tracked files. Unstaged edits are excluded.
 | `requirements.lock` | config | 1 | 24,027 | the hash-locked dependency set |
 | `requirements.txt` | config | 1 | 969 | the pinned build and audit dependencies |
 | `research_notes` | evidence | 343 | 18,121,062 | the research notes of another lane, kept as written |
-| `scripts` | tooling | 80 | 1,437,248 | the generators, checkers and audit scripts |
+| `scripts` | tooling | 81 | 1,450,970 | the generators, checkers and audit scripts |
 | `seats` | seat | 61 | 2,085,685 | one charter and report per contributing lane |
-| `site` | site | 21 | 1,552,087 | the GitHub Pages sources for the research dossier |
+| `site` | site | 21 | 1,554,506 | the GitHub Pages sources for the research dossier |
 | `tests` | tooling | 1 | 5,478 | regression tests for the replay scripts, including SP-13(c) negative controls |
 | `tsotchke` | evidence | 33 | 545,536 | a vendored third-party tree, mapped but not modified |
 | `tsotchke_repos.py` | tooling | 1 | 632 | the script that maps the vendored third-party repositories |
@@ -151,7 +151,7 @@ build directories have no tracked files. Unstaged edits are excluded.
 
 Byte-identical files of at least 1 KiB are kept where each lane's copy carries
 its own provenance. The groups below are the largest; the tree holds
-3,854,286 redundant bytes in duplicated content.
+5,612,997 redundant bytes in duplicated content.
 
 | Group | Copies | Paths |
 |---|---:|---|
@@ -165,27 +165,27 @@ its own provenance. The groups below are the largest; the tree holds
 | `6285238d3db8` | 4 | `erdos142-opus-computation/cross_model_audit/copies/half_extension_run/verify_halves.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_half/verify_halves.py`<br>`mcode-lab/probe/verify_halves.py`<br>`verify_halves.py` |
 | `a4e95b1de410` | 4 | `lab/adjacent_coefficients/LICENSES/MIT.txt`<br>`lab/joint_frontier_v3/LICENSES/MIT.txt`<br>`lab/local_curvature/LICENSES/MIT.txt`<br>`lab/prime_thresholds/LICENSES/MIT.txt` |
 | `a30d030b11a7` | 3 | `NOTICE`<br>`lab/triangle_criterion/NOTICE`<br>`white-paper/NOTICE` |
-| `ab482bff27f2` | 3 | `erdos142-codex-computation/critical_orbit.py`<br>`erdos142-opus-computation/cross_model_audit/copies/codex_verify/critical_orbit.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_verify/critical_orbit.py` |
-| `823b34d66c10` | 3 | `erdos142-opus-computation/cross_model_audit/copies/period19_run/period19.py`<br>`erdos142-opus-computation/cross_model_audit/verify_rerun/codex_p19/period19.py`<br>`period19.py` |
+| `9b773016f168` | 3 | `atlas-suite/proof-packets/4c-composite-incidence-core-2026-12-26/invariant-core/lower-cert.json`<br>`atlas-suite/proof-packets/4c-dflow-crtcover-variable-seam-2026-12-26/variable-seam/lower-cert.json`<br>`atlas-suite/proof-packets/4c-thicklift-correlated-norm-2026-12-26/quantized-graph/lower-cert.json` |
+| `d253e020ce09` | 3 | `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Triangle11-DualClasses-2026-12-25/line-rows.json`<br>`atlas-suite/proof-packets/4c-radial-triangle-c07-cover-2026-12-25/Dot-4c-Triangle12-ConvexOrder-2026-12-25/line-rows.json`<br>`atlas-suite/proof-packets/4c-radial-triangle-c07-cover-2026-12-25/Dot-4c-Triangle12-ExactFarkas-2026-12-25/line-rows.json` |
 
 ## Largest files
 
 | Path | Bytes |
 |---|---:|
+| `atlas-suite/proof-packets/m03-2026-12-25/density-band/upper57.drup` | 18,182,510 |
+| `atlas-suite/proof-packets/4c-physical-child-integration-cyclic-reset-2026-12-25/Dot-C07-PhysicalChildIntegrationAudit-2026-12-25/guard-dictionary.json` | 9,609,118 |
+| `atlas-suite/proof-packets/4c-radial-triangle-c07-cover-2026-12-25/Dot-C07-Interval7-EventCover-Sealed-2026-12-25/cover.json` | 7,149,939 |
+| `atlas-suite/proof-packets/4c-enclosure-composition-score-2026-12-25/Dot-4c-Triangle11-DualClasses-2026-12-25/pertriangle-dual-certs.json` | 5,732,556 |
 | `lab/neon_frontier_chain/k5_N28_MF_dag.json` | 5,133,672 |
-| `white-paper/ERDOS_142_ATLAS.zip` | 4,207,600 |
+| `white-paper/history/893e2a61c8d2/ERDOS_142_ATLAS.zip` | 4,207,600 |
 | `lab/neon_spectral_sos/results/lrat/z4_3_ge37.lrat.xz` | 3,618,488 |
 | `lab/cutoff22-future/cutoff22.ap4.xz` | 3,593,468 |
 | `neon4-dossier/paper/NEON4_ERDOS142_WHITE_PAPER.pdf` | 3,537,542 |
 | `lab/neon_spectral_sos/results/lrat/z2_z4_z8_ge33.lrat.xz` | 3,324,112 |
+| `atlas-suite/proof-packets/4c-physical-child-integration-cyclic-reset-2026-12-25/Dot-C07-PhysicalChildIntegrationAudit-2026-12-25/audit-receipt.json` | 3,324,034 |
+| `atlas-suite/proof-packets/4c-radial-triangle-c07-cover-2026-12-25/Dot-4c-RadialHalfFiberGrid-2026-12-25/q4-n2-target17.drup` | 3,254,326 |
 | `lab/interval_l2_13/upper59.txt` | 3,150,934 |
 | `lab/behrend_depth5/upper.txt.xz` | 2,853,508 |
 | `lab/nonabelian_atlas/order32_z0_lrat.json` | 2,769,967 |
-| `neon4-dossier/tsotchke-bridge/results/cutoff69_k3_1_5.ap3w` | 2,384,604 |
-| `neon4-dossier/tsotchke-bridge/results/cutoff27_k4_2_5.ap4` | 2,355,636 |
-| `lab/behrend_4c/fine.txt.gz` | 2,332,881 |
-| `white-paper/ERDOS_142_ATLAS.pdf` | 2,112,214 |
-| `lean/Order64DataZ4xZ16.lean` | 2,052,773 |
-| `white-paper/ERDOS_142_ATLAS.xlsx` | 1,994,992 |
 
 Every top-level path is classified.

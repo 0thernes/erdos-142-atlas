@@ -4,7 +4,7 @@ import ParityFarkasCerts
 import JamisonBrouwerSchrijver
 
 /-!
-# FiniteFieldBridge.lean — Concrete `AG(3, F)` Realization & 100% Unconditional Crown Theorems
+# FiniteFieldBridge.lean — Concrete `AG(3, F)` Realization & Line-Free Bounds
 
 Zero-Mathlib Lean 4.35.0 formalization completing the end-to-end bridge from ANY concrete
 line-free subset `A : F × F × F → Bool` over ANY finite field `F` of order `q` (even or odd)
@@ -22,14 +22,14 @@ to `Affine3DBlocker q b` and `OddAffine3DBlocker q b`:
    - Constructive `toAffine3DBlocker` and `toOddAffine3DBlocker`
    - Blocking-set enlargement (`blocker_enlarge_exact`) upgrading exact-`b` impossibility to
      unconditional upper bounds on ALL line-free sets `A ⊆ F^3`.
-4. **12 Unconditional Crown Theorems Directly on `IsLineFree3 F A` (ZERO `Affine3DBlocker` hypothesis!):**
+4. **12 Line-Free Bounds Directly on `IsLineFree3 F A` (ZERO `Affine3DBlocker` hypothesis!):**
    - `r_ag3_le_7_12`  (`q ≥ 300`,   all finite fields `F`)
    - `r_ag3_le_059`   (`q ≥ 600`,   all finite fields `F`)
    - `r_ag3_le_0595`  (`q ≥ 15000`, all finite fields `F`, `+43.65%` over Elsholtz et al. 2025)
    - `r_ag3_5_le_72`, `r_ag3_7_le_241`, `r_ag3_9_le_562`, `r_ag3_11_le_1083`,
      `r_ag3_13_le_1852`, `r_ag3_17_le_4325`, `r_ag3_19_le_6126`,
      `r_ag3_23_le_11096`, `r_ag3_25_le_14361`
-   - Plus concrete prime-field corollaries on `Fin 5^3, Fin 7^3, ..., Fin 23^3`.
+   - Concrete corollaries here cover `Fin 7`, `Fin 19` and `Fin 23`. See `Order19.lean` for the stronger bound 6125.
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington
@@ -2827,7 +2827,7 @@ theorem lineFree_le_of_no_odd_blocker {q b : Nat} (hq : fOrder F = q)
   have h3 : OddAffine3DBlocker q b := hB'cnt ▸ h2
   exact hno ⟨h3⟩
 
-/-! ## Section 4: 12 100% Unconditional Crown Theorems Directly on Concrete Line-Free Subsets of `F^3` -/
+/-! ## Section 4: 12 Line-Free Bounds Directly on Concrete Line-Free Subsets of `F^3` -/
 
 /-- **Unconditional Infinite-Family Theorem 1 (`7/12`, all finite fields `F` of order `q ≥ 300`):**
     Every line-free subset `A ⊆ F^3` satisfies `|A| ≤ q^3 - 2q^2 - ⌊7q/12⌋ - 1`. -/
@@ -2857,7 +2857,7 @@ theorem r_ag3_le_059 (hq : 600 ≤ fOrder F) (A : Pt3 F → Bool) (hA : IsLineFr
 
 /-- **Unconditional Infinite-Family Theorem 3 (`119/200 = 0.595`, all finite fields `F` of order `q ≥ 15000`):**
     Every line-free subset `A ⊆ F^3` satisfies `|A| ≤ q^3 - 2q^2 - ⌊119q/200⌋ - 1`
-    (`+43.65%` linear-term improvement over Elsholtz et al. 2025, 100% unconditional in Lean 4!). -/
+    (`+43.65%` linear-term improvement over Elsholtz et al. 2025, proved in Lean 4). -/
 theorem r_ag3_le_0595 (hq : 15000 ≤ fOrder F) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ fOrder F * fOrder F * fOrder F - (2 * fOrder F * fOrder F + (119 * fOrder F) / 200) - 1 := by
   have hb_le : 2 * fOrder F * fOrder F + (119 * fOrder F) / 200 ≤ fOrder F * fOrder F * fOrder F := by
@@ -2874,49 +2874,49 @@ theorem r_ag3_5_le_72 (hq : fOrder F = 5) (A : Pt3 F → Bool) (hA : IsLineFree3
     countBool3 F A ≤ 72 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_5_le_72 A hA
 
-/-- **Unconditional World Record `q = 7`:** for ANY field `F` of order `7`, `|A| ≤ 241`. -/
+/-- **Upper bound for `q = 7`:** for ANY field `F` of order `7`, `|A| ≤ 241`. -/
 theorem r_ag3_7_le_241 (hq : fOrder F = 7) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 241 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_7_le_241 A hA
 
-/-- **Unconditional World Record `q = 9` (`GF(9)`):** for ANY field `F` of order `9`, `|A| ≤ 562`. -/
+/-- **Upper bound for `q = 9` (`GF(9)`):** for ANY field `F` of order `9`, `|A| ≤ 562`. -/
 theorem r_ag3_9_le_562 (hq : fOrder F = 9) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 562 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_9_le_562 A hA
 
-/-- **Unconditional World Record `q = 11`:** for ANY field `F` of order `11`, `|A| ≤ 1083`. -/
+/-- **Upper bound for `q = 11`:** for ANY field `F` of order `11`, `|A| ≤ 1083`. -/
 theorem r_ag3_11_le_1083 (hq : fOrder F = 11) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 1083 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_11_le_1083 A hA
 
-/-- **Unconditional World Record `q = 13`:** for ANY field `F` of order `13`, `|A| ≤ 1852`. -/
+/-- **Upper bound for `q = 13`:** for ANY field `F` of order `13`, `|A| ≤ 1852`. -/
 theorem r_ag3_13_le_1852 (hq : fOrder F = 13) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 1852 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_13_le_1852 A hA
 
-/-- **Unconditional World Record `q = 17`:** for ANY field `F` of order `17`, `|A| ≤ 4325`. -/
+/-- **Upper bound for `q = 17`:** for ANY field `F` of order `17`, `|A| ≤ 4325`. -/
 theorem r_ag3_17_le_4325 (hq : fOrder F = 17) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 4325 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_17_le_4325 A hA
 
-/-- **Unconditional World Record `q = 19`:** for ANY field `F` of order `19`, `|A| ≤ 6126`. -/
+/-- **Upper bound for `q = 19`:** for ANY field `F` of order `19`, `|A| ≤ 6126`. -/
 theorem r_ag3_19_le_6126 (hq : fOrder F = 19) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 6126 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_19_le_6126 A hA
 
-/-- **Unconditional World Record `q = 23`:** for ANY field `F` of order `23`, `|A| ≤ 11096`. -/
+/-- **Upper bound for `q = 23`:** for ANY field `F` of order `23`, `|A| ≤ 11096`. -/
 theorem r_ag3_23_le_11096 (hq : fOrder F = 23) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 11096 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_23_le_11096 A hA
 
-/-- **Unconditional World Record `q = 25` (`GF(25)`):** for ANY field `F` of order `25`, `|A| ≤ 14361`. -/
+/-- **Upper bound for `q = 25` (`GF(25)`):** for ANY field `F` of order `25`, `|A| ≤ 14361`. -/
 theorem r_ag3_25_le_14361 (hq : fOrder F = 25) (A : Pt3 F → Bool) (hA : IsLineFree3 F A) :
     countBool3 F A ≤ 14361 :=
   lineFree_le_of_no_odd_blocker hq (by decide) (by decide) ag3_25_le_14361 A hA
 
 end Affine3D
 
-/-- Concrete non-vacuity corollaries on `Fin p × Fin p × Fin p` (`p ∈ {5,7,11,13,17,19,23}`). -/
+/-- Concrete non-vacuity corollaries on `Fin p × Fin p × Fin p` (`p ∈ {7,19,23}`). -/
 theorem concrete_fin7_le_241 (A : Pt3 (Fin 7) → Bool)
     (hA : @IsLineFree3 (Fin 7) ff7 A) : @countBool3 (Fin 7) ff7 A ≤ 241 :=
   @r_ag3_7_le_241 (Fin 7) ff7 (fOrder_mkPrimeField 7 _ _) A hA

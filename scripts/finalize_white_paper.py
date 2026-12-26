@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the link observations and finalize the existing academic edition in this checkout.
 
-The ten format files, extras, ZIP and inner manifest are verified in staging before publication.
+The ten format files, extras and inner manifest are verified in staging before publication.
 """
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ import json
 from datetime import datetime, timezone
 import urllib.error
 import urllib.request
-import zipfile
 from pathlib import Path
 
 LINKS = [
@@ -77,13 +76,13 @@ HARDENING = """# Hardening log — Erdős #142 atlas white paper {version}
 
 **Outputs:** 10 formats (`.md .html .pdf .txt .csv .json .xml .xsd .yaml .xlsx`),
 `INDEX.md`, `MANIFEST.sha256`, `CHANGELOG.md`, `HARDENING_LOG.md`,
-`LINK_STATUS.tsv`, and `ERDOS_142_ATLAS.zip`.
+`LINK_STATUS.tsv`, `README.md`, `LICENSE` and `NOTICE`.
 
 **Checks:**
 - The builder refuses broken local links in the source chapters.
 - The verifier compares the edition metadata, abstract, chapters, citation targets and registers with the identified research inputs. The Markdown and index give the Git revision for pinned editions.
 - The PDF is typeset locally by the builder; the text formats preserve the same source.
-- The verifier compares every uncompressed ZIP member with the corresponding file. The inner manifest hashes all other files in the pack.
+- The inner manifest covers every other file in this edition. The verifier checks each digest and compares the guide, licence and attribution with the recorded source.
 
 **Known limits (kept, not hidden):**
 - Not peer reviewed. No human has checked every argument.
@@ -156,7 +155,6 @@ def finalize(pack: Path, *, cached_links: Path | None, source_root: Path) -> Non
 | `LINK_STATUS.tsv` | HTTP observations for the listed sources, dated by row |
 | `README.md` | reader's guide and reproduction instructions |
 | `LICENSE` and `NOTICE` | repository licence, attribution, and third-party terms |
-| `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `MANIFEST.sha256` | SHA-256 of every pack file except itself |
 
 ## Appendices in this edition
@@ -165,20 +163,12 @@ def finalize(pack: Path, *, cached_links: Path | None, source_root: Path) -> Non
     text += appendix_index(paper["sections"]) + "\n"
     idx.write_text(text, encoding="utf-8", newline="\n")
 
-    zip_path = pack / "ERDOS_142_ATLAS.zip"
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(pack.iterdir()):
-            if p.is_file() and p.name not in {"ERDOS_142_ATLAS.zip", "MANIFEST.sha256"}:
-                item = zipfile.ZipInfo(p.name, date_time=(1980, 1, 1, 0, 0, 0))
-                item.compress_type = zipfile.ZIP_DEFLATED
-                z.writestr(item, p.read_bytes())
-
     manifest = []
     for p in sorted(pack.iterdir()):
         if p.is_file() and p.name != "MANIFEST.sha256":
             manifest.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}")
     (pack / "MANIFEST.sha256").write_text("\n".join(manifest) + "\n", encoding="utf-8", newline="\n")
-    print(f"finalized {len(manifest)} pack files; zip {zip_path.stat().st_size:,} bytes")
+    print(f"finalized {len(manifest)} pack files")
 
 
 if __name__ == "__main__":

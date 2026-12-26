@@ -43,7 +43,7 @@ python -B papers/suite/tools/check_numbers.py
 python -B papers/suite/tools/check_constants.py
 python -B papers/suite/tools/verify_appendices.py --pdf
 python -B papers/suite/tools/verify_glyphs.py
-python -B scripts/verify_academic_pack.py . --strict-current --require-zip
+python -B scripts/verify_academic_pack.py . --strict-current
 python -B scripts/make_manifest.py --check
 python -B -m unittest discover -s site
 python -B -m unittest discover -s lab/sat

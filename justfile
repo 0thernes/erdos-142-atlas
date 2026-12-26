@@ -64,7 +64,7 @@ pack: tables
 
 # check the published edition in place
 verify-pack:
-    {{py}} -B scripts/verify_academic_pack.py . --require-zip
+    {{py}} -B scripts/verify_academic_pack.py . --strict-current
 
 # refresh the SHA-256 manifests from the committed content
 manifest:

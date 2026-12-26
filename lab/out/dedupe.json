@@ -32514,12 +32514,12 @@
       "seat": "GLM",
       "zone": "Distorted",
       "cls": "gap",
-      "statement": "For line-free subsets of affine three-space, Lean checks three explicit rational thresholds and nine finite upper bounds, including 6126 at q = 19. The separate integer calculation gives 6125. The asymptotic coefficient 0.595901\u2026 comes from the paper. At q = 5 the Lean orbit cover is one component of the computer-assisted value 70.",
+      "statement": "For line-free subsets of affine three-space, Lean checks three explicit rational thresholds and ten finite upper bounds at nine orders. At q = 19 the parity-affine proof gives 6126 and the residue proof gives 6125. The separate integer calculation gives 6125. The asymptotic coefficient 0.595901\u2026 comes from the paper. At q = 5 the Lean orbit cover is one component of the computer-assisted value 70.",
       "quantifiers": "unspecified",
       "conditions": "unspecified",
       "proof_status": "proof-checked",
       "evidence": [
-        "lab/ag3q_farkas_records/FiniteFieldBridge.lean, lab/omni_ag35_concrete_drat_71/README.md, lab/h5_five/OrbitCover5.lean"
+        "lab/ag3q_farkas_records/FiniteFieldBridge.lean, lab/ag3q_farkas_records/Order19.lean, lab/omni_ag35_concrete_drat_71/README.md, lab/h5_five/OrbitCover5.lean"
       ],
       "confidence": 0.5,
       "supports": [],
@@ -32534,11 +32534,11 @@
       "error_guarantee": "unspecified",
       "comparison_target": "",
       "bound_direction": "",
-      "witness_dep": "sources:[\"lab/ag3q_farkas_records/FiniteFieldBridge.lean, lab/omni_ag35_concrete_drat_71/README.md, lab/h5_five/OrbitCover5.lean\"]",
+      "witness_dep": "sources:[\"lab/ag3q_farkas_records/FiniteFieldBridge.lean, lab/ag3q_farkas_records/Order19.lean, lab/omni_ag35_concrete_drat_71/README.md, lab/h5_five/OrbitCover5.lean\"]",
       "cycle_hint": "",
       "formula_class_guarded": true,
       "stratum": "meta",
-      "fingerprint_hash": "f6eed7735934599d5d9dfd138038460a332dcfc7e795a1a2a867c4f89d0a6f38",
+      "fingerprint_hash": "e5fdd81d6567b6f00925580eb13b3ba676d4c8647758e4d4ade3ae125072a7a2",
       "merged_from": [],
       "lattice_state": "in",
       "schema_errors": []

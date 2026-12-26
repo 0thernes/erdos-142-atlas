@@ -14,7 +14,6 @@ Build from a checkout of [the Atlas](https://github.com/0thernes/erdos-142-atlas
 | `CHANGELOG.md` | version history |
 | `HARDENING_LOG.md` | build checks, limits, AI disclosure |
 | `LINK_STATUS.tsv` | primary-source HTTP status |
-| `ERDOS_142_ATLAS.zip` | the whole pack as one archive |
 | `LICENSE`, `NOTICE` | distribution terms, source credits, and third-party exceptions |
 | `README.md` | this file |
 
@@ -42,7 +41,7 @@ From the repository root, regenerate the tables and commit the research inputs b
 
 ```powershell
 python -B scripts/build_white_paper.py --source-ref HEAD
-python -B scripts/verify_academic_pack.py . --require-zip --strict-current
+python -B scripts/verify_academic_pack.py . --strict-current
 ```
 
-The builder renders ten formats, assembles the ZIP and verifies the staged edition. It reads the findings, bounds, abstract and chapters from the recorded revision. To verify an older release from a full-history clone, run `python -B scripts/verify_academic_pack.py . --pack PATH_TO_EDITION --require-zip`. The report lists any differences between the recorded inputs and the current checkout. The verifier also compares citation destinations, archive membership, file digests and distribution terms. Use `--refresh-links` with the builder to collect fresh HTTP observations.
+The builder renders ten formats and verifies the individual files before publication. The [previous archive](history/893e2a61c8d2/ERDOS_142_ATLAS.zip) preserves the earlier edition byte for byte. It is outside the current edition and its inner manifest. It reads the findings, bounds, abstract and chapters from the recorded revision. To verify an older release from a full-history clone, run `python -B scripts/verify_academic_pack.py . --pack PATH_TO_EDITION --require-zip`. The report lists any differences between the recorded inputs and the current checkout. The verifier compares citation destinations, file digests and distribution terms. Legacy archives also receive a byte comparison of every member. Use `--refresh-links` with the builder to collect fresh HTTP observations.

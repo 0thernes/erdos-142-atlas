@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-from zipfile import ZipFile
+from unittest.mock import patch as patch_for_legacy_archive
 
 from lxml import etree
 from paper_snapshot import BASE_INPUTS, SOURCE_LIST, paper_snapshot
@@ -184,7 +184,9 @@ class EvidenceScopeTests(unittest.TestCase):
             return " ".join(mask_noncode((root / path).read_text(encoding="utf-8")).split())
 
         cls.cap = lean("lab/capset_world_record/CapSetTransfer.lean")
+        cls.folder = root / "lab/ag3q_farkas_records"
         cls.ag = lean("lab/ag3q_farkas_records/FiniteFieldBridge.lean")
+        cls.order19 = lean("lab/ag3q_farkas_records/Order19.lean")
         cls.dp = json.loads((root / "lab/ag3q_farkas_records/dp_cert_q19_b733.json").read_bytes())
 
     def entry(self, rows, key):
@@ -233,14 +235,118 @@ class EvidenceScopeTests(unittest.TestCase):
         q, b, bound = (self.dp[k] for k in ("q", "b", "bound"))
         self.assertEqual((q, b, bound), (19, 733, 6125))
         self.assertEqual(bound, q**3 - b - 1)
-        self.assertIn("finite Lean bounds include r_19 ≤ 6126.", row["bound"])
-        self.assertIn(f"integer computation gives r_19 ≤ {bound}.", row["shape"])
+        self.assertIn("theorem r_ag3_19_le_6125 {F : Type} [FiniteField F] (hq : fOrder F = 19) "
+                      "(A : Pt3 F → Bool) (hA : IsLineFree3 F A) : countBool3 F A ≤ 6125 :=", self.order19)
+        self.assertIn("theorem concrete_fin19_le_6125 (A : Pt3 (Fin 19) → Bool) "
+                      "(hA : @IsLineFree3 (Fin 19) ff19 A) : @countBool3 (Fin 19) ff19 A ≤ 6125 :=", self.order19)
+        self.assertIn(f"Ten finite Lean bounds at nine orders include r_19 ≤ {bound}.", row["bound"])
+        self.assertIn("parity-affine bound is 6126.", row["shape"])
+        self.assertIn(f"residue certificate and a separate integer computation give {bound}.", row["shape"])
+        for references in (row["source"], finding["evidence"]):
+            self.assertIn("lab/ag3q_farkas_records/Order19.lean", references)
         self.assertIn("0.595901… is paper-only", row["shape"])
         text = finding["finding"]
-        self.assertIn("6126 at q = 19", text)
+        self.assertIn("At q = 19 the parity-affine proof gives 6126 and the residue proof gives 6125.", text)
         self.assertIn(f"integer calculation gives {bound}.", text)
         self.assertIn("0.595901… comes from the paper", text)
         self.assertIn("one component of the computer-assisted value 70", text)
+
+    def test_affine_certificate_replay(self):
+        import importlib.util
+
+        script = self.folder / "verify_ag3q_records.py"
+        spec = importlib.util.spec_from_file_location("affine_check", script)
+        checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(checker)
+        path = self.folder / "dp_cert_q19_b733.json"
+        data = checker.load_q19(path)
+        self.assertEqual(checker.check_q19(data), (6125, -23686266408))
+        for k in ("q", "b", "bound", "s_min", "s_hi", "exact_rhs"):
+            with self.subTest(field=k), self.assertRaises(ValueError):
+                checker.check_q19({**data, k: data[k] + 1})
+        for k, value in (("mu", data["mu"][:-1]), ("nu", data["nu"] + [data["nu"][0]]),
+                         ("gsq", float(data["gsq"])), ("l0", True), ("other", 1)):
+            with self.subTest(field=k), self.assertRaises(ValueError):
+                checker.check_q19({**data, k: value})
+        with self.assertRaises(ValueError):
+            checker.check_q19({**data, "mu": [-10**40] + data["mu"][1:]})
+        with TemporaryDirectory() as tmp:
+            duplicate = Path(tmp) / path.name
+            with self.assertRaises(FileNotFoundError):
+                checker.load_q19(duplicate)
+            duplicate.write_text('{"q":19,"q":19}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                checker.load_q19(duplicate)
+        lean = self.folder / "Order19.lean"
+        checker.verify_residues(data, lean)
+        with TemporaryDirectory() as tmp:
+            trial = Path(tmp) / lean.name
+            for old, new in (("h0 := 100000048", "h0 := 100000049"),
+                             ("env0 : Envelope := ⟨", "env0 : Envelope := ⟨123")):
+                raw = lean.read_text(encoding="utf-8")
+                self.assertIn(old, raw)
+                trial.write_text(raw.replace(old, new, 1), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    checker.verify_residues(data, trial)
+        reference = {5: 73, 7: 242, 9: None, 11: 1085, 13: 1855, 17: 4329,
+                     19: 6130, 23: 11100, 25: None}
+        self.assertEqual({q: checker.prime_comparison(q) for q in reference}, reference)
+
+    def test_affine_cli_requires_certificate(self):
+        import sys
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("verify_ag3q_records.py", "ParityFarkasCerts.lean", "Order19.lean"):
+                (root / name).write_bytes((self.folder / name).read_bytes())
+            cmd = [sys.executable, "-I", "-B", "-Xutf8", str(root / "verify_ag3q_records.py")]
+            bad = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn("dp_cert_q19_b733.json", bad.stderr)
+            certificate = "dp_cert_q19_b733.json"
+            (root / certificate).write_bytes((self.folder / certificate).read_bytes())
+            good = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(good.returncode, 0, good.stderr)
+            self.assertIn("bound=6125 exact_rhs=-23686266408", good.stdout)
+            self.assertIn("All certificate checks passed.", good.stdout)
+            self.assertIn("214 entries, 6616 transitions", good.stdout)
+            optimized = subprocess.run([cmd[0], "-O", *cmd[1:]], capture_output=True, text=True, encoding="utf-8")
+            self.assertNotEqual(optimized.returncode, 0)
+            self.assertIn("without -O", optimized.stderr)
+
+    def test_affine_tables_match_theorems_and_comparison(self):
+        import re
+
+        source = (self.folder / "FiniteFieldBridge.lean").read_text(encoding="utf-8")
+        source += (self.folder / "Order19.lean").read_text(encoding="utf-8")
+        proofs = re.findall(r"^theorem r_ag3_(\d+)_le_(\d+)\b", source, re.MULTILINE)
+        self.assertEqual(len(proofs), 10)
+        baseline = {5: 73, 7: 242, 9: None, 11: 1085, 13: 1855, 17: 4329,
+                    19: 6130, 23: 11100, 25: None}
+        expected = set()
+        for q, bound in proofs:
+            q, bound = int(q), int(bound)
+            ref = baseline[q]
+            expected.add((q, q**3 - bound - 1, bound, ref, None if ref is None else ref - bound))
+        self.assertEqual(len(expected), 10)
+
+        def numbers(cells):
+            return tuple(int(n[0]) if (n := re.search(r"\d+", cell)) is not None
+                         else None for cell in cells)
+
+        md = (self.folder / "README.md").read_text(encoding="utf-8")
+        rows = [line for line in md.splitlines() if re.match(r"^\| \d+ \| \d+ \|", line)]
+        self.assertEqual(len(rows), 10)
+        self.assertEqual({numbers(row.split("|")[1:6]) for row in rows}, expected)
+        tex = (self.folder / "AG3QFarkasRecords.tex").read_text(encoding="utf-8")
+        rows = [line.split("&") for line in tex.splitlines() if re.match(r"^\$\d+\$\s*&", line)]
+        self.assertEqual(len(rows), 10)
+        self.assertEqual({numbers([row[i] for i in (0, 2, 4, 5, 6)]) for row in rows}, expected)
+        for row in rows:
+            q, cube, blocker, minimum, upper = numbers(row[:5])
+            self.assertEqual((cube, minimum, upper), (q**3, blocker + 1, cube - minimum))
+        self.assertIn("Corollary~1.4", tex)
+        self.assertIn("Theorems~1.5 and~1.6", tex)
 
     def test_conditional_cap_growth(self):
         self.check_cap(self.entry(self.bounds, "CAP27R"), self.entry(self.findings, "CAPSET27"))
@@ -259,7 +365,7 @@ class EvidenceScopeTests(unittest.TestCase):
         for check, key, fid, field, old, new in (
             (self.check_cap, "CAP27R", "CAPSET27", "bound", "≥", ">"),
             (self.check_cap, "CAP27R", "CAPSET27", "finding", "Under LuRecursiveCapSetStep", "Always"),
-            (self.check_affine, "AG3Q27", "AG3Q27F", "bound", "6126", "6125"),
+            (self.check_affine, "AG3Q27", "AG3Q27F", "bound", "6125", "6124"),
             (self.check_affine, "AG3Q27", "AG3Q27F", "shape", "paper-only", "proof-checked"),
             (self.check_affine, "AG3Q27", "AG3Q27F", "finding", "6125", "6126"),
             (self.check_affine, "AG3Q27", "AG3Q27F", "bound", "15000", "1500"),
@@ -513,10 +619,22 @@ class EditionTests(unittest.TestCase):
                 check_all_chapters(self.repo, changed)
 
     def test_archive_and_directory_both_omit_finalization_record(self):
-        with ZipFile(self.repo / f"{STEM}.zip", "w"):
-            pass
-        with self.assertRaisesRegex(ValueError, "Final edition lacks"):
+        with patch_for_legacy_archive.object(Path, "is_file", return_value=True):
+            with self.assertRaisesRegex(ValueError, "Final edition lacks"):
+                zip_check(self.repo, True)
+
+    def test_plain_edition_and_explicit_legacy_mode(self):
+        self.assertIsNone(zip_check(self.repo, False))
+        with self.assertRaisesRegex(ValueError, "Final ZIP is required"):
             zip_check(self.repo, True)
+
+    def test_plain_edition_must_include_attribution(self):
+        from verify_academic_pack import manifest
+        for name in [*(f"{STEM}.{ext}" for ext in FORMATS), "INDEX.md", "MANIFEST.sha256",
+                     "CHANGELOG.md", "HARDENING_LOG.md", "LINK_STATUS.tsv", "README.md", "LICENSE"]:
+            (self.repo / name).touch()
+        with self.assertRaisesRegex(ValueError, "NOTICE"):
+            manifest(self.repo)
 
     def test_index_format_digest_and_size(self):
         rows = []

@@ -1,0 +1,38 @@
+name: Line-free sets in affine three-space
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/ag3q_farkas_records/**'
+      - '.github/workflows/affine-proof.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    name: Seven Lean modules, 55 axiom reports and integer certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: lab/ag3q_farkas_records
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned elan release
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the project toolchain
+        run: elan toolchain install "$(cat lean-toolchain)"
+      - name: Check both proofs at order 19 and all earlier bounds
+        run: python3 -I -B -X utf8 replay.py
