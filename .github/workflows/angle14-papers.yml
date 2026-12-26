@@ -1,0 +1,53 @@
+name: Angle 14 paper and certificate agreement
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/sa3-angle14/**'
+      - '.github/workflows/angle14-papers.yml'
+  pull_request:
+    paths:
+      - 'lab/sa3-angle14/**'
+      - '.github/workflows/angle14-papers.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Check both tables, reflected Lean templates and comparison width
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: lab/sa3-angle14
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare JSON, TeX and Lean and run the negative controls
+        run: python3 -B check_papers.py
+      - name: Build the paper and supplement and check both sets of PDFs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended poppler-utils
+          out=$(mktemp -d)
+          for name in paper rational-window; do
+            for pass in 1 2; do
+              pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
+                -output-directory="$out" "$name.tex"
+            done
+            test -s "$out/$name.log"
+            if grep -E 'undefined (references|citations)|multiply defined|Overfull \\[hv]box|Missing character:' "$out/$name.log"; then
+              exit 1
+            fi
+            pdftotext -layout "$name.pdf" "$out/$name-archived.txt"
+            pdftotext -layout "$out/$name.pdf" "$out/$name-built.txt"
+          done
+          python3 -B check_papers.py \
+            --pdf-text "$out/paper-archived.txt" "$out/rational-window-archived.txt" \
+            --pdf-text "$out/paper-built.txt" "$out/rational-window-built.txt"
+          git diff --exit-code

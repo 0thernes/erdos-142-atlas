@@ -43,6 +43,12 @@ The [window tests](test_window.py) check the comparison fractions, 1,600 roundin
 
 The [Atlas workflow](../../.github/workflows/ci.yml) runs these checks in the **Angle 14 upper certificate and rational Cauchy window** job. It records the five Lean input hashes, verifies the 35 lifted rows and tests the dependency parser before the fresh kernel replay. The two lower-bound enumerations and the passage to the real LP remain separate from this job.
 
+### Does the printed certificate match the proof?
+
+Run `python3 -B check_papers.py` with Python 3.10 or newer. The [checker](check_papers.py) compares all 35 printed rows, in order, with `upper.json`. It splits each three-bit mask into positive and negative sites and reflects each template by `x ↦ 30 − x`. This gives 70 terms. The checker compares the resulting multiset, including multiplicities, with the literal list in `Angle14.lean`. It also checks the comparison width in the supplement using rational arithmetic.
+
+[Paper checks](../../.github/workflows/angle14-papers.yml) typeset both manuscripts twice and repeat the row and fraction checks on text extracted from both the committed and rebuilt PDFs. For a local PDF check, export each document with `pdftotext -layout` and pass `--pdf-text paper.txt rational-window.txt` to the checker. Six negative controls cover changes to weights, row count, signs, multiplicity, width and template syntax. The separate Lean job checks the theorem. These comparisons do not establish optimality or the twelve-ratio lower bound.
+
 ## Open question
 
 Can one raise the twelve-ratio lower bound or decrease the unrestricted interval upper bound? Keep the extra relations behind the 19-row obstruction explicit when testing new assignments.
