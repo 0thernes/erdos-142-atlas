@@ -1,0 +1,11 @@
+{
+  "V2": "131/1536",
+  "exact_R_target_left_checks": 169848,
+  "original_members": 7,
+  "original_replay": "PASS",
+  "primary_manifest": "855e03bf8ca24d95040a5699e3884cb01ae55ef0fc21260806409af21336a368",
+  "qualifying_ordered_prefix_pairs": 2226,
+  "recurrence_controls": 50,
+  "scope": "explicit recursive family; conditional prior transfer; no record",
+  "single_sheet_vertex_congruence_checks": 366
+}

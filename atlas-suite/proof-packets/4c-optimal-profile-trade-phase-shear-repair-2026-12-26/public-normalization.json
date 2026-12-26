@@ -1,0 +1,76 @@
+{
+  "reviewed_packet_manifest_sha256": "cad09e7165c772ebcd2eb2bd4774692f9e77a97c163de682aeb719327e48f16c",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "e46587324b2a6eff2f013e99d550240b9ceb612001a6f171762dc104c75615c1",
+      "public_sha256": "0a38ccac1d109ca7baa35548ccc6cc26d451edf5e075ffece1067111423ea05e",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "downward-independent-review/README.md",
+      "reviewed_packet_sha256": "5bb700ae5df5a8167630a287afc4ca118f6051439fd457251f4d2fc1565d5e11",
+      "public_sha256": "b34a683231a17a1dc089d26d8fc1b29869d83a560744d5a9470fc2b5feef70d4",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "downward-review/README.md",
+      "reviewed_packet_sha256": "b3da76dd408002fef776f791b7c69c4a032847b810d722868230fa29ab97d7ec",
+      "public_sha256": "8ecaba604a08654f2e320facfe875c89919e407609b2739011ba2aa2febd7670",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "phase-shear-repair/README.md",
+      "reviewed_packet_sha256": "0eb3ac2e3ef85fdadaaab778c73b964ead728d29fb6e07cd728c587dcc7c2471",
+      "public_sha256": "204bd70f27d9c0e50e0b27d10501eb7af4eafc0850498dd895d9a86ef0a57ac3",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "phase-shear-review/README.md",
+      "reviewed_packet_sha256": "d8a59475f08fb967902e7d73140659412f34f53e29bfa9c51373737fe579619e",
+      "public_sha256": "855b5f65d6693d7c2d1ee00809db77c05f55c7bf5436114d0de0578f2cf8244e",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "phase-shear-second-review/README.md",
+      "reviewed_packet_sha256": "004950c4f6005a748e527d22a40d1198d8d65fa73beb3bda03d10baa1ea12358",
+      "public_sha256": "e70a264d57919e2eb823a49cde2f482924b93b4712b4cc21924233b57b0daeff",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "rigidity/README.md",
+      "reviewed_packet_sha256": "a339d305ccb1c7a9db528882a2a1a445d7444a1500840982c398b3ab3bdd3178",
+      "public_sha256": "abac07e07441e576ad68b139fb456408854cec22d4d6bef055ae0d22fc695a80",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "trade/README.md",
+      "reviewed_packet_sha256": "e265ca0c1d9aaccfcdc547a3f5b3d8860adb5b1c0aad91901c8515e5d90c7f52",
+      "public_sha256": "8225acc50bd29349bb87ca0564a6cfb1479540699ae301b7968271d6dbef2c6f",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "verify.py",
+      "reviewed_packet_sha256": "03140621cd9e30c931fc3df7781d4b70c1185693ff67a01f72d015cf949ba42d",
+      "public_sha256": "e673cf506f29fc8a1b00dc1087aac7e9f1cd596dbf649ce67f884193a5a89dfe",
+      "scope": "Outer atlas SHA256SUMS excluded from inner payload enumeration; all inner payload members still checked and outer manifest independently checked by index."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "e05cc1d2d601f117eeecab1922ad4269687f077386c3283d91730455a0073ab6",
+      "public_sha256": "a5c3a54731627916d7b7a4c1c4be52a979df5f4938daa508fa8007a990bb4ef7",
+      "scope": "Rebind normalized public digest only; original source digest unchanged."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered.",
+  "exact_whitespace_attributes": {
+    "paths": [
+      "phase-shear-repair/paper.tex",
+      "rigidity/paper.tex",
+      "downward-repair/paper.tex"
+    ],
+    "reason": "Preserve source-reviewed TeX bytes including blank space lines; no proof modification."
+  }
+}

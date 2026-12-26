@@ -1,0 +1,22 @@
+{
+  "actual_volume": "131/1536",
+  "independent_first_root_lift_cases": 4800,
+  "independent_second_one_extra_lift_cases": 32000,
+  "independent_second_two_extra_lift_cases": 32000,
+  "original_replay": {
+    "actual_volume": "131/1536",
+    "first_negative_repairs": 2000,
+    "hole_controls": 119,
+    "negative_mutation": true,
+    "second_one_extra_repairs": 8000,
+    "second_two_extra_repairs": 8000,
+    "source_manifests": {
+      "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+      "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1"
+    }
+  },
+  "predecessor_members": 14,
+  "primary_manifest": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+  "primary_members": 7,
+  "scope": "actual downward four-row repaired block and compact weighted score, conditional prior transfer, below incumbent"
+}

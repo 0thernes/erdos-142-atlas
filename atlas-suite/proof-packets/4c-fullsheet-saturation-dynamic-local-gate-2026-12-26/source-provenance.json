@@ -1,0 +1,201 @@
+{
+  "dynamic-gate": {
+    "archived_source_packet": "Dot-C07-DynamicLocalNegativeScope-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe replay scope and typography",
+        "public_sha256": "051ee8df454d4327f943ca4aab46ce691d0079f2ac4acb4fd0f044bdbd243ee4",
+        "source_file": "README.md",
+        "source_sha256": "79046ae08f8f4a55e642d2a01069b78c3e4bdbc0658f40a92527e3963cfd09c9"
+      },
+      "paper.tex": {
+        "change": "Neutral research audit attribution; dynamic Borel wording corrected per independent review, no mathematical theorem change",
+        "public_sha256": "2cab4456758c25e4889592477130e0b38cbec993310e14feb3cc320687ae7725",
+        "source_file": "paper.tex",
+        "source_sha256": "ee963fc2ea0990a3e98d37656eb6d361234c112d46465aa042e9d82226f6bb29"
+      },
+      "result.json": {
+        "change": "UTF-8 LF normalization",
+        "public_sha256": "738db8eb3a46a623da3bed385b2574f2ad910aae587bee12b559f10337780d88",
+        "source_file": "result.json",
+        "source_sha256": "642f60f5e8efb3e2bb1d511144387b81398e8746d69e9f4acdcb83f63ae226d8"
+      },
+      "verify.py": {
+        "change": "Portable arithmetic; exact source/anchor and predecessor fingerprints replace omitted local source paths",
+        "public_sha256": "ec9d97f305f7ca20d3ba1e21dc4d9a13b02fd4f748c2992073c060975e1f4ee0",
+        "source_file": "verify.py",
+        "source_sha256": "c74e0d2e2026ef4a5ec3edf95ad35aaf69b5b07fbb884688072b0aab691165aa"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality; archived source and predecessor files not reopened in portable replay",
+    "source_manifest_sha256": "588423a14ad25473ab148a819e88e9a3905654a859c6f4b94c1add7949c3034e",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-4c-Signed-Row-Envelope-2026-12-25": {
+        "manifest_sha256": "ab578dd56737262f71b8bd340652f9fa32f112b4684413e4707fb3796deb6e25",
+        "members": 10
+      },
+      "Dot-C07-PhysicalSheetCrossFiber-2026-12-26": {
+        "manifest_sha256": "281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9",
+        "members": 7
+      },
+      "Dot-C07-QuantileCrossHistoryRecurrence-2026-12-26": {
+        "manifest_sha256": "5b1f12766e45e37d4b11bf69e7dedc26f1d6d80d34e4a6b5e4e5938a799c2b94",
+        "members": 7
+      },
+      "Dot-C07-ThreeRowRigidityDual-2026-12-26": {
+        "manifest_sha256": "5a7baf5b322587c5db3b1de6fd8e9f8718f1d338b6ddeb75727c6c8cf00b52aa",
+        "members": 9
+      },
+      "Dot-C07-TwoRowAttainment-2026-12-26": {
+        "manifest_sha256": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+        "members": 7
+      }
+    }
+  },
+  "dynamic-gate-review": {
+    "archived_source_packet": "Dot-C07-DynamicLocalNegativeScope-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "none",
+        "public_sha256": "72c8fefa5e6f943ec88a357bcc0dc35c7b48edc762fc961304eed9a9edcc69f7",
+        "source_file": "README.md",
+        "source_sha256": "72c8fefa5e6f943ec88a357bcc0dc35c7b48edc762fc961304eed9a9edcc69f7"
+      },
+      "result.json": {
+        "change": "none",
+        "public_sha256": "84dcb47a8fcd1f3b531444f560c4b5e339b0b7f0088a8badbedc1f4c162c97d8",
+        "source_file": "result.json",
+        "source_sha256": "84dcb47a8fcd1f3b531444f560c4b5e339b0b7f0088a8badbedc1f4c162c97d8"
+      }
+    },
+    "source_manifest_sha256": "1b16175e393c590bd2345cd68e7c82bdd31511cee4ac4ec8886cd6f7ad755e31",
+    "verified_original_members": 2
+  },
+  "fullsheet": {
+    "archived_source_packet": "Dot-C07-FullSheetMixedCarryGap-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe replay scope and typography",
+        "public_sha256": "54aa398423a1ed7b977f9051e5f174676db778ce832b9430b3fecf535809c1ed",
+        "source_file": "README.md",
+        "source_sha256": "6ebc83284bd1d4b05706cdfff3b46643d3ece4290dff3c5cca515e347f1d3a1b"
+      },
+      "paper.tex": {
+        "change": "Neutral research audit attribution; dynamic Borel wording corrected per independent review, no mathematical theorem change",
+        "public_sha256": "8e437c8be23a45afb2cdbb6ba1a87817009265bb438ae19cf51ceed5027b460d",
+        "source_file": "paper.tex",
+        "source_sha256": "7fda0d6c17fe9262cc0ad41b05d64419976280af52787834c3217ffbf262a249"
+      },
+      "result.json": {
+        "change": "UTF-8 LF normalization",
+        "public_sha256": "30e9fef31fb03277128617ae628c7fde019eb51d6d2af4eea5e8b7e2b1e06e88",
+        "source_file": "result.json",
+        "source_sha256": "3a2b4d8b0357a5c04c66be87c86258345dcc125f52444160314d4ba6b92a64c2"
+      },
+      "verify.py": {
+        "change": "Portable arithmetic; exact source/anchor and predecessor fingerprints replace omitted local source paths",
+        "public_sha256": "3550e8c343e50eead18cdf7419633d30e8b3a60e8e151bac8079ed71ddf8aece",
+        "source_file": "verify.py",
+        "source_sha256": "07f7b2e129dc9a2a660b89cd555dee92214ee3d294030b16897500a6ad83b4d7"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality; archived source and predecessor files not reopened in portable replay",
+    "source_manifest_sha256": "76a26dc5ad0f7cc306a96a13d4553e88f9b214778b61b859cf39baffdc9426f5",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-QuantileCrossHistoryRecurrence-2026-12-26": {
+        "manifest_sha256": "5b1f12766e45e37d4b11bf69e7dedc26f1d6d80d34e4a6b5e4e5938a799c2b94",
+        "members": 7
+      },
+      "Dot-C07-ThreeRowRigidityDual-2026-12-26": {
+        "manifest_sha256": "5a7baf5b322587c5db3b1de6fd8e9f8718f1d338b6ddeb75727c6c8cf00b52aa",
+        "members": 9
+      },
+      "Dot-C07-TwoRowAttainment-ThreeRowCoupling-2026-12-26": {
+        "manifest_sha256": "03033c18e2f96bad8723489ea62ca7498f1c291da3b6d5782ce46acf1de7e94e",
+        "members": 7
+      }
+    }
+  },
+  "fullsheet-review": {
+    "archived_source_packet": "Dot-C07-FullSheetMixedCarryGap-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8 LF normalization",
+        "public_sha256": "7a2965693e18af8b52eb6037c7f74bcf1a395204846dc703bfb1ab201042b89d",
+        "source_file": "README.md",
+        "source_sha256": "21df994347dab2e2ea66b914e4530aa66c35115ebe6ec21123a8b4c419108143"
+      },
+      "result.json": {
+        "change": "none",
+        "public_sha256": "a0fb0f02b3beefe21cd0030886a23412b85ad8227ce1df1ce2761f5e104354ba",
+        "source_file": "result.json",
+        "source_sha256": "a0fb0f02b3beefe21cd0030886a23412b85ad8227ce1df1ce2761f5e104354ba"
+      }
+    },
+    "source_manifest_sha256": "4346a4a4c0b0f9ef9108193da31cacf7efaa446ec6da06b6bb0ec1a2e3aa0ce2",
+    "verified_original_members": 2
+  },
+  "saturation": {
+    "archived_source_packet": "Dot-C07-TwoRowSumsetSaturation-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe replay scope and typography",
+        "public_sha256": "0c81fa30bf61078886d3101ea8f4061f4eeb73a948f820d551effa62657d3656",
+        "source_file": "README.md",
+        "source_sha256": "7ba9374c9bc615f83878c3b508ebe2c93250a42e7c2f697b684ef1229b845aed"
+      },
+      "paper.tex": {
+        "change": "Neutral research audit attribution; dynamic Borel wording corrected per independent review, no mathematical theorem change",
+        "public_sha256": "e8870b552ff90af0de152bd43524859271ecd562f3b2e447f47adbafda2cc600",
+        "source_file": "paper.tex",
+        "source_sha256": "c3fadafa4f024c6f99347bf919bb238affcef57af768a875be48fe2dab2a73e6"
+      },
+      "result.json": {
+        "change": "UTF-8 LF normalization",
+        "public_sha256": "00dcd16b31fb6949f7231ece309c7247d1cf4e4194d029337093a612f0948734",
+        "source_file": "result.json",
+        "source_sha256": "cc098a32b0f8736ca099dd51ad8b4bfb19a67a4a52f197041d267375d0807ed8"
+      },
+      "verify.py": {
+        "change": "Portable arithmetic; exact source/anchor and predecessor fingerprints replace omitted local source paths",
+        "public_sha256": "aca825d987165c47398c0a55c7101f7818d8565a2ffee0b174468e1ca3cf1a9a",
+        "source_file": "verify.py",
+        "source_sha256": "81d29745e0dce5a4e89e99d6a8919d5bf265891140085379181d0043d222bce1"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality; archived source and predecessor files not reopened in portable replay",
+    "source_manifest_sha256": "cbb274ddd8548da1bf0bba437ee19a608ef308079bf223decde3998d33905e68",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-TwoRowAttainment-2026-12-26": {
+        "manifest_sha256": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+        "members": 7
+      },
+      "Dot-C07-TwoRowCorrelatedCap-2026-12-26": {
+        "manifest_sha256": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df",
+        "members": 7
+      }
+    }
+  },
+  "saturation-review": {
+    "archived_source_packet": "Dot-C07-TwoRowSumsetSaturation-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "UTF-8 LF normalization",
+        "public_sha256": "1f36ffa4386c511ff07cefd4cabe27fb79d36bc06fd0455c2aad0d497f6130cb",
+        "source_file": "README.md",
+        "source_sha256": "b1d967d386fe8d511f1d4cf12fe3d4a01a1c387b480b295ac8ddf7f6b441699d"
+      },
+      "result.json": {
+        "change": "none",
+        "public_sha256": "9e9901ab937e1d8025950785af283731ff58d92419ef76364c6552684ebeb56d",
+        "source_file": "result.json",
+        "source_sha256": "9e9901ab937e1d8025950785af283731ff58d92419ef76364c6552684ebeb56d"
+      }
+    },
+    "source_manifest_sha256": "fe79d759696b30ea2de1bb29b973e3bb79f3d88b5d9693119b5a2588a90374ba",
+    "verified_original_members": 2
+  }
+}

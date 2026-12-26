@@ -1,0 +1,9 @@
+{
+  "source_manifests": {
+    "Dot-C07-CorrelatedHeadCapacity-2026-12-26": "de35a69879b5f9b6779566cf009ca9026a90d4c27700a8d21316fd351bfb572e",
+    "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+    "Dot-C07-PhaseShear-DownwardRepair4-2026-12-26": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079"
+  },
+  "strict_subset_controls": 119,
+  "volume": "131/1536"
+}

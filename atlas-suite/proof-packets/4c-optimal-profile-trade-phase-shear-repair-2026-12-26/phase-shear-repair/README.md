@@ -1,0 +1,11 @@
+# Phase-sheared optimal block and actual four-row delayed repair
+
+Constructive proof. Y uses fixed shifts0,1/4, same exact optimal profiles f,g, low tail phase theta=7/12−u/3 and high transformed phase tau=1/3+2v/3. Strong negative-first-history safety proved by affine phase cancellation on common root histories and complementary sum/doubling arcs on negative root. Actual volume7/24. Its physical self-sumset has explicit positive hole area1/288; not all optimal blocks saturate full sumset. C is an explicit physical midpoint triangle in doubling preimage of hole, single LH history, area1/1152.
+
+Four-row W: base standard S2 prefix P times transformed sheared Y; add high-root v>5/24 extra low second interval (.5+g(v),.75) with transformed C suffix. Area1/576 times1/1152. Exact total V=56449/663552 > (7/24)^2 but V<r*^4. Any negative root AP with extra midpoint surviving row2 forces endpoint second high, midpoint second low, so all accumulated count1 and forbidden Y,Y,C suffix AP. Same root history second reps in (.5,1), no nonzero carry. Mixed base/extra categories may permit later negative history first divergence, so do NOT assert full strong safety of W.
+
+Compact proof: charts/seams/category boundaries trimmed; each AP before first differing history has zero carry. If first divergence r≤2 or all same category, negative excluded and positive/zero-with-label gap. If r≥3 mixed category, earlier two ordinary head tuples have uniform separation, hence earlier square-defect gap. Decreasing weights give nonnegative score and positive gap for any differing history. Small step tube ordinary paths. Repeat via first differing HISTORY block with gap and block weights; compact score/step hypotheses for earlier lattice transfer (not reproved). Genuine delayed-repair construction and slight repeatable gain, still below incumbent. No global 4c result.
+
+Replay python verify.py vs result.json: 33802 physical sheared APs including184 nonconstant repeated endpoints; 1309 exact hole controls; 1638 actual negative-root repair targeted AP tests; replace C by Y negative mutation exhibits forbidden AP. Exact volume comparison and four prior manifests. Tests support analytic proof; no Lean/public writes.
+
+Portable replay uses retained predecessor manifest fingerprints; archived predecessor bytes are not reopened.

@@ -1,0 +1,251 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\title{Dynamic physical-prefix shifts and the local negative gate}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the weaker safety property sufficient for
+the preceding finite-depth upper proofs: a negative
+real head carry is forbidden whenever the earlier
+physical coordinates of the three points are identical.
+This allows arbitrary continuous physical-prefix
+dependence of shifts, smaller head domains and
+seam-crossing lifted intervals. The exact two-row
+optimum, quantitative three-row cap, and cross-history
+quantile recurrence remain valid. The pinned Gu
+one-row-memory source realizes this local geometry and
+gate through its explicit head intervals, affine
+conjugation, valid-state induction and named negative
+carry theorem. No claim is made for arbitrary other
+tower models or for initial projections of longer
+towers without their repairing suffix.
+\end{abstract}
+
+\section{The generalized local model}
+At each earlier physical prefix $p$ of a depth-$d$
+head architecture, allow an arbitrary Borel-dependent
+real shift $a(p)\in\mathbb R$.
+The current transformed real coordinate is taken in
+the lifted interval $(a(p),a(p)+3/4)$, whose image
+modulo one is injective even if it crosses the
+conventional coordinate seam. Its low and high
+domains may be arbitrary measurable subsets of
+$(a(p),a(p)+1/2)$ and
+$(a(p)+1/2,a(p)+3/4)$ respectively.
+These two labels apply the identity or
+$T(u)=1/2-2u\pmod1$ to all subsequent physical
+coordinates. Initially there may be any common
+fixed number $k$ of high maps. Thus after any
+fixed physical prefix its state (including shift,
+high count and label) is unambiguous.
+Domains or complete suffix fibers may be empty.
+We work with Borel accepted sets and measurable
+state updates; a Haar measurable accepted set may
+instead be replaced by a Borel subset of equal
+measure retaining these stated local properties.
+
+The only safety hypothesis is the \emph{local negative
+gate}: if three accepted points make a physical
+torus AP, then at a row where all earlier physical
+coordinates coincide, the common row's real
+head representative defect cannot be $-1$.
+Repeated endpoints are included when the AP is
+nonconstant. A negative head defect is itself
+enough to ensure nonconstancy.
+We do not require the shifts to agree at distinct
+continuous prefixes that happen to share a binary
+history. Nor do we impose safety against all
+negative first history divergences with distinct
+earlier physical coordinates.
+
+\begin{theorem}
+All the following previous bounds hold in this
+generalized model, uniformly over initial high count
+and dynamic shifts:
+\[
+ B_1=1/2,\qquad B_2=7/24,
+ \qquad
+ B_3\le\frac{98554357129183}{504000000000000}<r_*^3,
+ \qquad
+ B_d\le \frac13(3/4)^{d-1}+\frac16(1/4)^{d-1},
+\]
+where $B_d$ denotes the supremum of the full
+depth-$d$ physical volumes, with
+\[r_*=\frac{580518528116805469012}{10^{21}}.\]
+The first two attainments are already constructions
+in the smaller model, hence still allowed.
+\end{theorem}
+\begin{proof}
+At a fixed physical prefix the shift and affine
+map are common, regardless of how they depend
+on other prefixes. The arbitrary-sheet one-row cap
+uses only this fixed-prefix case: if the common
+initial map is $T^k$, the phase for a negative
+low-high-low head relation is
+$j+l\equiv2h+1\pmod{2^k}$, since subtracting the
+common shift cancels and the real representative
+defect is $-1$. The signed multiplier
+$(-2)^k$ and translation cancel exactly as before;
+no assumption on the absolute shift or its seam
+is used. Thus the previous one-row half-volume
+upper proof applies. We do not infer the stronger
+same-history cross-fiber Jensen inequality for
+distinct physical prefixes with different shifts.
+
+For every actual next coordinate domain, enlarge
+it provisionally to the maximal low/high preimage
+arc of total measure $3/4$, assign its label by
+the common lifted boundary, and define subsequent
+fiber mass to be zero on added points. On any
+unaccepted prefix define all future geometry
+arbitrarily and its selected suffix empty.
+This is a mathematical zero extension, not an
+addition of accepted points; it preserves actual
+volume and is measurable in the stated Borel
+model. Every individual fiber retains local safety
+because its earlier physical prefix is fixed.
+
+Now fix a physical AP of earlier prefixes with
+a negative local head defect at a row where the
+preceding physical coordinates coincided.
+No complete physical AP in the accepted set can
+extend it by the local gate, independently of its
+later shifts or histories. At any subsequent
+coordinate AP in the maximal domains, the same
+negative prefix persists. If one next head belongs
+to an added zero domain its remaining selection
+is empty, so extension is still impossible.
+The cross-history quantile theorem applies exactly
+in this situation: for suffix length one, either
+all three fiber masses are positive and no
+physical AP gives the circle sumset total bound
+one, or a fiber is null and the two others each
+have mass at most $1/2$.
+The induction for longer suffixes uses the rank
+coupling lemma on three arbitrary physical domains
+of measure $3/4$ and includes empty fibers.
+It gives the same sum upper $(3/4)^{e-1}$ for
+three suffixes of length $e$ above the negative
+prefix AP, without any common-shift hypothesis
+after that prefix.
+
+For a fixed starting block the first shift is
+common. The low relative coordinates $u,w$ and
+high relative coordinate $v$ satisfy
+$u+w=2v$ in the negative first AP, and the exact
+physical-sheet phase above. The preceding
+two-row proof, recurrence, and three-row rigidity
+dual use just this AP condition and the individual
+suffix and cross-history bounds, so still apply.
+In particular the rigidity bottom-two-thirds
+quantile integral estimate uses the same affine
+family $u=t,w=t+1/6,v=t+1/12$ and zero-extended
+maximal domains. The positive/negative deviation
+estimate uses the same scalar two-row inequality,
+which is unaffected by subsequent shifts.
+The rank-lowering argument uses only actual
+physical APs in the enlarged domains, including
+zero fibers as above. Thus the coefficient $23/42$
+and the exact continuous-bin inequalities of the
+pinned dual remain valid without alteration.
+This proves all the stated upper bounds.
+\end{proof}
+
+\section{Exact source check for the pinned Gu geometry}
+In the local primary-source implementation
+\texttt{RowMemoryBehrend/RowTowerGeom.lean}, SHA-256
+\begin{center}
+\texttt{5ce979057829eb0271eb6e52350c6d0e090f5432fe257c1a0f7d3bc2aec8d100},
+\end{center}
+the relevant definitions are
+\begin{itemize}
+\item \texttt{reflCoord}, \texttt{inRowTower} (lines 59 and 74);
+\item \texttt{validState\_child\_low} (line 282);
+\item \texttt{validState\_child\_high} (line 333);
+\item \texttt{inRowTower\_head\_bounds} (line 358);
+\item \texttt{lemma2\_midpoint\_carry\_excluded} (line 584).
+\end{itemize}
+The associated \texttt{Params.lean} hash is
+\begin{center}
+\texttt{8b0cd225c9bcd23c0b31f59dc1777f5d6851a9dc4bca83ed9ebfa7f109e4ff47}.
+\end{center}
+We cite those actual local source statements;
+this note does not recompile them or claim a
+fresh independent kernel replay.
+
+Write $w=X_0-1/10$ in its source representative,
+and $q=\texttt{qShift}$, $p=\texttt{pFun}$,
+$u=\texttt{uFun}$. The source low relative
+representative $y=w-q$ satisfies
+$p<y<\min(1/2+p,1/2+u)$, and high satisfies
+$1/2+p<y<\min(3/4+p,1/2+u)$.
+These are subsets of the generalized domains
+with raw shift $a=q+p$; if empty the branch
+contributes zero. This is the same low/high
+adjacency and length bound as the earlier signed
+row envelope, now directly from the raw source
+coordinates rather than inferred from next-state
+Jacobians.
+The source terminal base uses $1/6<w<1/2$,
+a subset of a low interval of length $1/2$
+with the high interval empty.
+
+Source reflection-doubling on unshifted coordinates
+is $X\mapsto\operatorname{fract}(4/5-2X)$.
+Under the coordinate translation $w=X-1/10$ it is
+conjugate modulo one to
+\[
+ w\mapsto1/2-2w\pmod1.
+\]
+Indeed $4/5-2(w+1/10)-1/10=1/2-2w$.
+The source real head bounds
+$9/100<X_0<95/100$ ensure its representatives
+$w\in(-1/100,85/100)$ lie in the intended lifted
+intervals; no forced reduction to $[0,1)$ of
+the real head defect is made.
+The common source translation cancels in
+$X_0+Z_0-2Y_0=w_X+w_Z-2w_Y$.
+
+For a valid starting state the two named child-validity
+lemmas give a valid child state at every accepted
+head step. At a fixed earlier physical prefix the
+seam-free inequalities select a unique branch
+at each step, and the source child states and
+subsequent tail transforms are deterministic.
+Inductively the three transformed remaining tails
+of a physical AP with this common earlier prefix
+use the same affine integer map, so they still
+form a torus AP, and belong to the same valid
+source remaining tower. The named source
+\texttt{lemma2\_midpoint\_carry\_excluded}
+states that three such points with integer
+coordinate defects cannot have head defect $-1$.
+It assumes no distinctness hypothesis. This gives
+the exact local negative gate, including two-torsion
+cases, at every fixed earlier physical prefix.
+
+The definitions are Borel from finite recursion
+with their algebraic min/max, branch tests and strict
+inequalities. Therefore the preceding finite
+upper bounds apply to this pinned source's
+\emph{complete remaining} finite head towers
+with valid common initial state, or arbitrary
+measurable accepted subsets of such whole towers,
+and to full-dimensional physical suffix sections
+after fixing earlier accepted coordinates.
+One must not project away repairing coordinates:
+an initial head projection of a longer tower
+need not itself satisfy the local gate for its
+shorter APs. No inference about that projection,
+all Lewis variants, the literal v65 state machine,
+or arbitrary 4c constructions is made without
+their own exact source geometry and safety proofs.
+Likewise the dynamic generalization here does not
+claim the earlier strong-gate concatenation
+capacity or signed-height transfer for arbitrary
+new shifts; it is solely an upper-bound extension.
+\end{document}

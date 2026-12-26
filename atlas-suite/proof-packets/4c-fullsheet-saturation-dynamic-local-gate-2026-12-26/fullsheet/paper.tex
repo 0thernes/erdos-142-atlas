@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A strict cross-history gap for full transformed final preimages}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+For a negative physical prefix that has just diverged
+low-high-low, we prove a strict upper bound on the sum
+of its three remaining two-row fiber volumes when the
+final row selections are full transformed preimages.
+A mixed subsequent high pattern forces an even primitive
+coefficient; antipodal exclusion doubles the measure
+of the corresponding transformed one-row selection
+under that coefficient. The previous quantile rigidity
+and an explicit mixed-pattern coupling yield a uniform
+strict cross-fiber gap. Arbitrary independent final
+physical lift-sheet choices are outside this theorem,
+and the gap does not imply an asymptotic capacity result.
+\end{abstract}
+\maketitle
+
+\section{Full preimages and primitive physical lifts}
+Use the preceding maximal binary affine negative-first
+head safety geometry. Fix a physical prefix AP that has
+just had its first negative differing bit, hence low-high-low.
+Before that bit all histories are common. Let the endpoint
+next-row transformations be $T^k$ and the midpoint's
+$T^{k+1}$. We consider the three remaining two-row
+physical selection fibers. Their final-row selection above
+each actual next physical head is assumed to be the
+\emph{full} preimage under its current $T^n$ of some
+measurable transformed subset $P$ of its own allowed
+head arc; $P$ can vary arbitrarily with the continuous
+earlier coordinates and be empty. This is the only
+additional full-sheet assumption. No arbitrary independent removal of sheets is allowed
+at that final row. We state the theorem for Borel
+physical selection sets with this property, or for
+measurable ones admitting a safe Borel full-preimage
+subset of equal measure. Arbitrary Borel inner
+approximation is not used to infer full-sheet structure.
+
+For a general triple of current affine maps
+$T^{k_i}(x_i)=m_i x_i+b_i\pmod1$, with
+$m_i=(-2)^{k_i}$ and $b_i=(1-m_i)/6$, let
+$w_i=(1,-2,1)$ in endpoint-midpoint-endpoint order.
+Put $D=\max_i |m_i|$ (their least common multiple),
+$a_i=w_iD/m_i$ and $g=\gcd(|a_1|,|a_2|,|a_3|)$.
+Set $c_i=a_i/g$, $M=D/g$.
+The primitive real representative congruence
+\[
+ \sum_i c_i(u_i-b_i)\equiv0\pmod1\tag{1}
+\]
+is exactly the condition that the transformed
+coordinates $u_i$ admit some physical lift AP.
+Indeed physical lifts are
+$(u_i-b_i+j_i)/m_i$ with $j_i\pmod{|m_i|}$.
+Their AP condition after clearing denominators is
+$\sum_i c_i(u_i-b_i+j_i)\equiv0\pmod M$.
+If (1) holds the first sum is an integer.
+The homomorphism
+$(j_i)\mapsto\sum_i c_i j_i\pmod M$
+is well-defined since
+$c_i |m_i|=\pm M w_i$, and surjective by the
+primitivity of the $c_i$.
+Thus the required integer residual can be canceled.
+In this dyadic AP case $g$ divides $D$:
+if an endpoint has maximal count then $|a_i|=1$;
+otherwise the midpoint does and $|a_i|=2$ with
+$D\ge2$ unless all counts vanish, where $g=1$.
+The congruence is consequently well-defined also
+when $M=1$. Necessity is immediate.
+
+Each individual final transformed set $P$ of a
+full preimage safe fiber contains no antipodal pair:
+the only antipodal pair within its allowed contiguous
+arc of length $3/4$ consists of one low point and
+one high point. Repeating the low as both transformed
+endpoints and taking the high as midpoint gives real
+defect $-1$; (1) with common map guarantees some
+physical lift AP, prohibited by final-row safety
+when earlier physical coordinates are fixed.
+Thus doubling is injective on $P$, and
+\[
+ |2P|=2|P|,\qquad |2^j P|\ge2|P|\quad(j\ge1),
+\tag{2}
+\]
+where these denote images under multiplication,
+not sumsets. The first identity follows by
+partitioning into the two half-circle inverse
+branches and applying their constant Jacobian;
+the latter from Haar preservation under multiplication
+and containment in the preimage of the image.
+Compact approximation suffices for any measurable
+set when using these image measures.
+
+If a triple of such full-preimage final sections
+has no physical AP extending the negative prefix,
+then their transformed subsets cannot satisfy (1).
+The circle sumset theorem applied to the three
+signed coefficient images $c_i P_i$ gives
+$\sum_i |c_iP_i|\le1$ whenever all three masses
+are positive. One may first take positive-measure
+compact subsets and apply compact sumset bounds,
+then take the approximations to full measure.
+By (2), every even primitive coefficient (a signed
+power of two here) doubles the corresponding mass
+in this inequality.
+
+\section{Mixed next-row patterns}
+Across the already-negative first split, the three
+next transformed heads obey $U+W+V\equiv1/2\pmod1$.
+Apply the preceding explicit uniform three-quarter
+arc sum coupling for arbitrary shifts: each relative
+coordinate is $(i+t)/4$ with $i\in\{0,1,2\}$ and
+fine $t$ uniform on $(0,1)$. A high next head occurs
+exactly for coarse symbol $2$.
+The four conditional coarse laws assign probability
+of a mixed low/high triple (at least one of each)
+as follows:
+\[
+\begin{array}{c|rrrr}
+\text{residue}&0&1&2&3\\\hline
+\text{mixed probability}&3/4&1/2&1/4&1
+\end{array}
+\]
+by the same explicit multisets and weights as the
+coupling theorem. Therefore mixed probability is at
+least $1/4$ for any shifts and fine target.
+Lift this law to actual physical-coordinate APs
+with uniform physical sheets as previously proved:
+if $q=U+W+V-1/2\in\mathbb Z$, choose endpoint sheets
+$j,l\pmod{2^k}$ uniformly and midpoint sheet
+$h\pmod{2^{k+1}}$ uniformly among the two residues
+satisfying $q+j+l+h\equiv0\pmod{2^k}$.
+Thus the three physical head marginals are uniform
+on their own allowed domains, each of measure $p=3/4$.
+
+After these next bits $p_i\in\{0,1\}$, the absolute
+primitive final coefficients are $2^{\max_j p_j-p_i}$:
+before the bits the three transformed coefficient
+magnitudes were all one; applying a high subtracts
+one from that coefficient's dyadic exponent and flips
+its sign, then all are normalized by the common
+minimum exponent. Equivalently substitute the
+updated counts in (1). If the pattern is mixed at
+least one coefficient is even. If additionally all
+three selected final-fiber masses are at least $1/6$,
+their sum is at most $5/6$ by the weighted image
+sumset inequality. Empty or null fibers are handled
+separately: without this threshold the ordinary sum
+bound one holds by the previous one-row circle
+sumset argument and individual half caps.
+
+\section{Quantitative deficit}
+\begin{theorem}
+For the three two-row physical suffix volumes $X_i$
+above the negative split with full final preimage
+selections as stipulated,
+\[
+ X_1+X_2+X_3\le\frac34\left(1-\frac1{528}\right).
+\tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Write $U=\sum_i X_i$ and $\delta=1-U/p$, with
+$p=3/4$. The previous general arbitrary-sheet
+quantile theorem gives $\delta\ge0$ and its rigidity
+penalty $t_*=23/42$ gives
+$m_i=X_i/p\le1/3+\delta/t_*$ for each $i$.
+Since their sum is $1-\delta$, each also satisfies
+$m_i\ge1/3-(1+2/t_*)\delta\ge1/3-5\delta$.
+
+Let $Q_i$ be the decreasing quantile of the last-row
+mass profile at each next physical head. The earlier
+rank-shift proof bounds its top-bottom sixth integral
+difference $D_i$ by $\delta$. If $b_i=Q_i(1/2)$ is
+a median, monotonicity gives
+$\int_0^{1/2}(Q_i-b_i)\le3\int_0^{1/6}(Q_i-b_i)$,
+and symmetrically
+$\int_{1/2}^1(b_i-Q_i)\le3\int_{5/6}^1(b_i-Q_i)$.
+Hence $\int|Q_i-b_i|\le3D_i$, and replacing the median
+by the mean costs at most another $3D_i$:
+\[
+ \int|Q_i-m_i|\le6\delta.
+\]
+If $\delta\ge1/210$, (3) already follows.
+Otherwise $m_i-1/6\ge1/6-5\delta>1/7$.
+By Markov's inequality the marginal probability
+that any particular final-fiber mass is below $1/6$
+is at most $42\delta$. This bound is valid under
+the uniform physical marginal coupling from the
+previous section, by equimeasurability of quantiles.
+The union bound for the three bad events costs at
+most $126\delta$. Therefore the probability of a
+mixed pattern with all masses at least $1/6$ is at
+least $1/4-126\delta$ (a possibly negative lower
+bound is still valid).
+
+For every coupled physical AP the sum of final
+masses is at most one, and on the good mixed event
+it is at most $5/6$. Its expected deficit is exactly
+$1-U/p=\delta$, so
+\[
+ \delta\ge\tfrac16(1/4-126\delta),
+ \qquad \delta\ge1/528 .
+\]
+This proves (3).
+\end{proof}
+
+The strict gap mechanism is the extra even-coefficient
+image expansion created by mixed next highs. It
+requires full final transformed preimages, not
+arbitrary physical sheet selections. It is a bound
+on the sum of three suffix volumes after a specified
+negative split, not an asymptotic contraction of
+individual safe block volume. The preceding general
+three-row dual already gives a stronger isolated
+three-row upper than using this gap alone.
+No new asymptotic 4c conclusion is asserted.
+\end{document}

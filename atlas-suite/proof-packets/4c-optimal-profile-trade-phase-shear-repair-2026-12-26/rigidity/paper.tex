@@ -1,0 +1,280 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Rigidity of optimal two-row profiles and a general sumset obstruction}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show uniqueness, up to null sets, of the maximizing
+scalar profiles in the exact two-row volume theorem.
+The result holds for arbitrary initial high count, lift
+sheets and dynamic physical-prefix shifts under the
+weaker local-negative property. For zero initial highs
+it forces the physical self-sumset of any actual optimal
+two-row block to cover at least $5/6$ of the torus,
+and the corresponding qualitative lower bound persists
+near optimality. Thus the obstruction to retaining
+optimal endpoint suffixes in a delayed midpoint repair
+is not confined to the specific attained phase-aligned
+example. The full-measure saturation of that example
+is not claimed for all optimizers.
+\end{abstract}
+
+\section{Scalar optimality and equality conditions}
+Let $d=1/6$ throughout this proof (a length, not the
+tower dimension). In the two-row setting, $f$ on
+$(0,3d)$ and $g$ on $(0,3d/2)$ denote the normalized
+physical sheet-average final-fiber volumes over the
+first low and high relative transformed coordinates.
+They obey $0\le f,g\le1/2$ and
+\[
+ f(u)+f(w)+g((u+w)/2)\le1
+ \quad(0<u,w<3d,\ u+w<3d).
+\tag{1}
+\]
+These conditions were established for arbitrary
+initial common high count, and for the generalized
+dynamic local-negative model. The volume is $\int f+\int g$.
+ 
+The upper bound $7/24$ follows by integrating (1)
+over $u=t,w=t+d$, $0<t<d$, and bounding the
+uncovered intervals by $1/2$.
+If volume is exactly $7/24$, all nonnegative
+deficits in this calculation vanish, so
+\[
+\begin{gathered}
+ f=1/2\ \text{a.e. on }(2d,3d),\qquad
+ g=1/2\ \text{a.e. on }(0,d/2),\\
+ f(t)+f(t+d)+g(t+d/2)=1\quad\text{for a.e. }0<t<d.
+\tag{2}
+\end{gathered}
+\]
+
+\begin{theorem}
+The only maximizer of the scalar relaxation is, up
+to null changes,
+\[
+ f(u)=\min(1/2,1/6+u),\qquad
+ g(v)=\min(1/2,2/3-2v).
+\]
+In particular these are the exact normalized
+sheet-average profiles of every actual optimal
+two-row block in the stated model.
+\end{theorem}
+\begin{proof}
+On $(0,d)$ put $F(t)=f(t)$, $G(t)=f(t+d)$,
+$H=F+G$. For $x,y\in(0,d)$ use the low endpoint
+pair $x,y+d$, whose sum is $<3d$.
+Equation (1), followed by (2) at $t=(x+y)/2$, gives
+\[
+ F(x)+G(y)\le H((x+y)/2)
+\tag{3}
+\]
+whenever that midpoint belongs to the full-measure
+good set of (2).
+
+To justify ordinary concavity arguments for measurable
+functions, let $\rho_\varepsilon$ be a nonnegative
+smooth mollifier of integral one supported in
+$(-\varepsilon,\varepsilon)$, and convolve $F,G,H$
+on the common interior interval
+$(\varepsilon,d-\varepsilon)$.
+For any fixed $x,y$ in that interval, apply (3) to
+$x-z,y-z$ for the common translation $z$ in the
+mollifier's support. The bad midpoint set excludes
+only a null set of such $z$. Integrating gives
+$F_\varepsilon(x)+G_\varepsilon(y)\le
+H_\varepsilon((x+y)/2)$ pointwise, with equality
+when $x=y$ by definition of $H_\varepsilon$.
+For each interior $t$, the function
+$h\mapsto F_\varepsilon(t+h)+G_\varepsilon(t-h)$
+has a local maximum at $h=0$. Its first derivative
+vanishes and its second derivative is nonpositive:
+$F_\varepsilon'=G_\varepsilon'$,
+$F_\varepsilon''+G_\varepsilon''\le0$.
+Thus the two profiles differ by a constant and
+each is concave on the interior.
+Their uniform boundedness gives uniform local
+Lipschitz bounds on every compact subinterval
+strictly inside $(0,d)$ (by the secant-slope
+bounds for concave functions).
+By local compactness and mollifier convergence
+at Lebesgue points, pass to a subsequence to obtain
+concave continuous representatives of $F,G$ on
+$(0,d)$ with
+\[
+ G(t)=F(t)+c
+\]
+for some constant $c$. All subsequent equalities
+of original functions may be read a.e.
+
+For $0<s<d/2$, the diagonal pair $u=w=s+d/2$
+in (1), using (2) at $t=s$, gives
+$2F(s+d/2)\le H(s)=2F(s)+c$ a.e.
+The diagonal pair $u=w=s+d$ with (2) at
+$t=s+d/2$ gives
+$2G(s)\le H(s+d/2)=2F(s+d/2)+c$.
+Hence $F(s+d/2)-F(s)=c/2$ a.e., and then
+everywhere by continuity. A concave function
+with this constant half-interval increment must
+be affine: its a.e. derivative is nonincreasing,
+and agrees at $s$ and $s+d/2$ for a.e. $s$.
+For two points strictly between zero and $d/2$,
+monotonicity sandwiches the derivative at the
+second between that at the first and its identical
+translate by $d/2$, so the derivative is constant
+a.e. on both halves.
+Thus $F(t)=A+Bt$ with $Bd=c$, and
+$f(u)=A+Bu$ a.e. on $(0,2d)$.
+
+By (2),
+$g(v)=1-2A-2Bv$ a.e. on $(d/2,3d/2)$.
+As $v\downarrow d/2$ there, $g\le1/2$ gives
+$2A+Bd\ge1/2$. From below, use $g(v)=1/2$ and
+the diagonal constraint $2f(v)+g(v)\le1$:
+$2A+Bd\le1/2$. Hence $A+Bd/2=1/4$.
+Similarly $f\le1/2$ as $u\uparrow2d$ gives
+$A+2Bd\le1/2$.
+For $u>2d$ sufficiently near $2d$ and
+$0<w<3d-u$ with $w<d$, we may use the plateau
+$f(u)=1/2$ and the determined formulas for $f(w)$
+and $g((u+w)/2)$. For a.e. such $u,w$ (1) becomes
+$3/2-A-Bu\le1$.
+Letting $u\downarrow2d$ gives $A+2Bd\ge1/2$.
+Solve the two equalities: because $d=1/6$,
+$B=1$ and $A=1/6$. Together with (2) this is the
+claimed unique profile.
+\end{proof}
+
+\section{Sumset consequence for zero initial count}
+\begin{theorem}
+For any actual optimal two-row safe set $Y$ with
+zero common initial high count, its physical
+self-sumset covers Haar measure at least $5/6$
+in $\mathbb T^2$. If $C$ is a midpoint suffix
+fiber such that no physical AP with endpoints
+in $Y,Y$ and midpoint in $C$ is admitted,
+then $|C|\le1/6$.
+\end{theorem}
+\begin{proof}
+Translate the first physical coordinate by the root
+shift so that its real relative low coordinates are
+$u$ and high coordinates $1/2+v$; translations do
+not affect sumset measure. Because the initial count
+is zero, each such transformed first coordinate
+has a single physical first sheet.
+Denote the actual physical last-row fibers by
+$A_u,B_v$, with measures $f(u),g(v)$.
+At a repeated-low first coordinate $u=v<1/4$ and
+high midpoint $1/2+v$, the real carry is $-1$.
+Thus $(A_v+A_v)\cap 2B_v=\varnothing$ physically:
+otherwise we would extend a forbidden local
+negative first AP.
+
+For a.e. $v\in(1/12,1/4)$, the unique profiles
+satisfy $2f(v)+g(v)=1$.
+The circle sumset lower bound gives
+$|A_v+A_v|\ge2f(v)$ and
+$|2B_v|\ge g(v)$; both are positive.
+Their disjoint union therefore fills the second
+circle in measure. It lies in the second-coordinate
+slice of $Y+Y$ at first sum $x=2v\pmod1$,
+because $2B_v\subset B_v+B_v$ and the corresponding
+first-coordinate high-high sum is $1+2v$.
+Hence a.e. first sum $x\in(1/6,1/2)$ has
+full-measure second slice.
+
+For $0<x<1/6$ use high-high endpoints at
+$v=x/2$; their last-row mass is $g(v)=1/2$
+for a.e. such $v$, so their sumset has full
+circle measure by the circle sumset theorem.
+For $2/3<x<1$ use low-low endpoints at $u=x/2$
+whose last-row mass is $f(u)=1/2$.
+The resulting full-slice first-coordinate intervals
+have total length $1/2+1/3=5/6$.
+
+For complete measure-theoretic precision take
+a Borel subset of $Y$ of equal measure, preserving
+optimality and safety. Its sumset is analytic in
+the compact metrizable torus, hence universally
+measurable (alternatively use the standard Haar
+completion of Lebesgue measure on the torus).
+Fubini applies to its measurable slices up to
+the usual null exceptional sets. The compact
+circle sumset approximation also suffices in
+each of the above individual fiber bounds.
+Thus $|Y+Y|\ge5/6$.
+ 
+If $C$ is a midpoint fiber with no admitted AP,
+choose a Borel positive-measure subset if needed.
+Its doubling image is analytic and has measure
+at least $|C|$ by Haar preservation and preimage
+containment. Since it is disjoint from $Y+Y$,
+$|C|\le1-|Y+Y|\le1/6$.
+\end{proof}
+This improves a necessary condition for a delayed
+repair strategy with \emph{any} optimal zero-initial-count
+endpoint block repeated twice, not merely the
+particular phase-aligned optimal set whose self-sumset
+was shown to have full measure. It does not assert
+full-measure saturation of every optimizer, or the
+same $5/6$ lower bound for arbitrary-sheet blocks
+with a nonzero initial high count.
+
+\section{Qualitative near-optimal extension}
+The same statement is stable in the following
+nonquantitative form: if a sequence of zero-initial-count
+actual safe blocks $Y_n$ has volumes tending to $7/24$,
+then
+\[
+ \liminf_n |Y_n+Y_n|\ge5/6.
+\]
+Indeed their bounded profiles admit weak-star
+convergent subsequences in $L^\infty$ on the two
+intervals (the underlying $L^1$ spaces are separable).
+All scalar constraints used above pass to the weak-star
+limit in integrated form. For instance (1)
+integrated against an arbitrary nonnegative
+integrable test of $(u,w)$ yields integrable marginal
+weights for $f$ and $g$ by Fubini and the fixed
+linear midpoint map; thus it remains true a.e.
+The diagonal constraints $2f(v)+g(v)\le1$ on
+$0<v<1/4$ and the affine-cover inequalities pass
+likewise by integration against tests of their
+single parameter. Consequently the limit satisfies
+(2) a.e. by optimal total volume.
+The preceding uniqueness proof still works from
+these integrated/a.e. conditions: in mollifying (3)
+by common shifts, for arbitrary a.e. $x,y$ the
+inequality holds for a.e. shift by Fubini, and the
+smoothed inequality then holds everywhere by
+continuity. Diagonal constraints are separately
+preserved as noted. Thus every limit is the unique
+optimal profile.
+
+For each $Y_n$ the proof of the sumset theorem
+gives a lower bound
+\[
+\begin{split}
+ |Y_n+Y_n|\ge{}&5/6
+ -2\int_{1/12}^{1/4}(1-2f_n(v)-g_n(v))\,dv\\
+ &-4\int_0^{1/12}(1/2-g_n(v))\,dv
+ -4\int_{1/3}^{1/2}(1/2-f_n(u))\,du .
+\end{split}
+\]
+Here the first term uses disjoint low-low sums and
+doubled high images, and the other two use high-high
+or low-low self-sumsets. Each displayed integral
+tends to zero along any weak-star convergent
+subsequence with optimal limit. The bound on
+the liminf follows by choosing a subsequence
+approaching it, and then a convergent subsubsequence.
+In particular any cross midpoint fiber in such a
+sequence has limsup volume at most $1/6$.
+No explicit stability modulus or new asymptotic
+capacity estimate is obtained.
+\end{document}

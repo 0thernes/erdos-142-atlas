@@ -1,0 +1,12 @@
+{
+  "actual_volume": "131/1536",
+  "first_negative_repairs": 2000,
+  "hole_controls": 119,
+  "negative_mutation": true,
+  "second_one_extra_repairs": 8000,
+  "second_two_extra_repairs": 8000,
+  "source_manifests": {
+    "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+    "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1"
+  }
+}

@@ -1,0 +1,7 @@
+# Larger downward delayed-repair four-row block
+
+Exact construction, preserve previous upward variant. Translate phase-sheared optimal Y by1/4 in first suffix coordinate (both shifts1/4); reflect its translated sumset hole about target(.5,.5), yielding C' volume1/288, single low-low history. Both Y'+Y'+C' and C'+C'+Y' exclude target (second latter relation first target low and required tail below low interval). Base prefix S2 ×Y'. Add entire high-root second transformed lower quarter(.25,.5), attach C' after T. First negative root: added midpoint forces both second endpoints low, high counts0,1,0 ⇒ transformed physical AP sum relation target(.5,.5), blocked by two Y' plus C'. Second negative with common first high: at least one endpoint added, midpoint base high, counts1,2,1 ⇒ same target; either one or two C' exclusions. Repeated endpoints covered. Same compact category-separated first-two ordinary gap/positive first-history divergence score and repetition as previous reviewed theorem; not strong negative safety for mixed later suffixes.
+
+Exact V=131/1536=49/576+1/4608, gain144× prior upward extra, but V<r*^4. Transfer conditional as prior, no incumbent/global claim. Replay python verify.py vs result.json: 2000 targeted actual negative first repairs,8000 one-extra and8000 two-extra actual negative second repair cases,119 hole controls, explicit mutation C'→Y' produces negative AP. Two source manifests checked; clean PDF. No Lean or global claim.
+
+Portable replay retains archived predecessor fingerprints without reopening original files.

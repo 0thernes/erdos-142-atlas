@@ -1,0 +1,9 @@
+# Strong downward gate, actual recursive sumset holes, and all-low/full-hole decay
+
+Three independently reviewed additions to the phase-shear delayed repair study.
+
+1. Downward repair subset simplification: its reflected repair C' is strictly contained in Y', so the entire downward four-row block is strongly negative-first-history-safe, not merely the prior mixed-category compact score result. It concatenates directly by the earlier mixed-count theorem at exact modeled volume 131/1536 and rate .540405823, below incumbent. Upward variant retains its separate compact score argument.
+2. Actual whole-hole recursion: a first-two physical sum in the explicitly identified triangle R forces base low/high endpoints, accumulated count one. Thus H_(n+1)=R×(-2)^(-1)H_n is a genuine physical sumset hole. Explicit single-sheet all-low reflected repair C_n gives exact volume recursion; V3=132049/5308416. All n≥3 nested rates are strictly below n2 and limiting root sqrt(7/24). Compact score induction handles later mixed categories; no strong gate inferred for all deeper n. Earlier fixed-dimensional lattice transfer remains conditional.
+3. All-low multi-sheet improvement: keep all preimages in prescribed half-arcs, exactly half of lifts per coordinate outside finite null seams. C_n volume improves to h^n/4^(n-1) (V2,V3 unchanged, V4 onward larger). Even retaining the entire identified hole would upper-bound the relative factor by 1165/1162 and leave n≥3 strictly worse; this is a ceiling for this fixed base operator and identified holes only, not any possible repair or true 4c capacity.
+
+Run python -B verify.py. Three exact portable source replays, independent review metadata, archived predecessor manifest fingerprints. The original all-low map arrow is valid UTF-8 and remains byte-identical; the public copy adds portable replay wording. No raw protected source, private paths, binaries/logs, Lean or new global coefficient claims.

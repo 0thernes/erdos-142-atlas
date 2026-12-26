@@ -1,0 +1,21 @@
+{
+  "exact_volume": "56449/663552",
+  "finite_grid_min_mixed_prefix_gap": "1/800",
+  "finite_grid_rho": "1/6400",
+  "independent_checks": {
+    "actual_Y_Y_C_all_doubling_lifts": 3580,
+    "actual_prefix_AP": 73718,
+    "alternate_sheared_AP": 45126,
+    "alternate_two_torsion": 98,
+    "exact_hole_C_controls": 5000,
+    "mixed_category_prefix_gap": 168,
+    "negative_prefix_common_T": 28,
+    "same_first_history_second_zero": 37054,
+    "worst_tail_score_domination": 168
+  },
+  "members": 7,
+  "original_replay_equal": true,
+  "predecessor_members": 28,
+  "primary": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+  "scope": "PASS actual finite construction and compact score proof; fixed-dimensional transfer remains conditional; no Lean"
+}

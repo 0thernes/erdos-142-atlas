@@ -1,0 +1,68 @@
+{
+  "reviewed_packet_manifest_sha256": "5b43861f29dc3bbf868a7a0b466e0fd12aaaa8492010ed894656bc8c10df8325",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "64cc516cafaa861931697a6d75d89710d768c3838500a7289be9e12190968626",
+      "public_sha256": "481ae8bd28e3d841f2065563c846d5316f74ffbfc7787393c89871170c0da0fc",
+      "scope": "Editorial provenance correction only: original arrow verified valid UTF-8; no mathematical change."
+    },
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "481ae8bd28e3d841f2065563c846d5316f74ffbfc7787393c89871170c0da0fc",
+      "public_sha256": "8f1bbcd56e492c0aa47cba36f2bb485aa02efab4ba1e6207b19915ef1227e2fb",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "all-low/ADDENDUM.md",
+      "reviewed_packet_sha256": "279e9cd5eff04d55024033ff18f54ab6429ed90480921ac89d5b2a744a94052f",
+      "public_sha256": "68364fa567b509d8e8997616c7fc2c72a08d1c0db2468802bcdff020f6022d60",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "all-low-review/README.md",
+      "reviewed_packet_sha256": "b7e3e77d5d6b12867dfc5b4b61206a249d3748ae0346437d966bc3f6c9a64801",
+      "public_sha256": "86a5444ce10735177afda159858b18f97fd953d897e9585e430343a6ed63703f",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "recursion/README.md",
+      "reviewed_packet_sha256": "4df206dfdfa3bb7016001f21b06b372be8a9f4102fd09d79ecc1db8dd07b9e5a",
+      "public_sha256": "a5ba54f2407d95ad5273a3e164563497c83111b926a67838811e4c0a633c6882",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "recursion-review/README.md",
+      "reviewed_packet_sha256": "6df9339884dae9a77d8c1a61ae18b89ded55a4142f5f160026f3aae0be98ae34",
+      "public_sha256": "ed914bd2be803bde7c58465fd7f70884bffef64536cc1dd744f0b6dd8b51705b",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "strong-gate-review/README.md",
+      "reviewed_packet_sha256": "f1f2446b13f6e05cb5dd32751448ee54e35681276a8f75e5b4585f3fc91452b4",
+      "public_sha256": "40d264f17b2160766c7d2bedbb073b19279728fc8f0a9cb72de6dc1b8f329277",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "verify.py",
+      "reviewed_packet_sha256": "b28656a1cf53ac801f130d94953f508e8e4241458855140cc06d34d881e3a6ea",
+      "public_sha256": "5d591c43b0a4dd81b482d7cd3e20d07e38bdb4cc413eeef002f1d31a0cfd2100",
+      "scope": "Outer atlas SHA256SUMS excluded from inner payload enumeration; all inner payload members still checked and outer manifest independently checked by index."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "4f1d37be9d486397ba629fc89d463f4bf05ef01e11655791ad5f7d2ab01675b9",
+      "public_sha256": "5c09f35e6de881fa99fd82d966d769230d3c1592f325af4a5b090feb6abcc3f5",
+      "scope": "Rebind normalized public digest only; original source digest unchanged."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered.",
+  "exact_whitespace_attributes": {
+    "paths": [
+      "recursion/paper.tex"
+    ],
+    "reason": "Preserve source-reviewed TeX bytes including blank space lines; no proof modification."
+  }
+}

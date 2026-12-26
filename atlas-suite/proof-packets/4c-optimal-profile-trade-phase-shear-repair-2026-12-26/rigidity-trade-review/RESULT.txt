@@ -1,0 +1,3 @@
+Dot-C07-TwoRowOptimalProfileRigidity-2026-12-26 all manifest members and original result exact
+Dot-C07-TwoRowSumsetQuantitativeTrade-2026-12-26 all manifest members and original result exact
+24 dual coefficients ['1/3', '1/3', '1/6', '1/6', '1/6', '1/6', '1/3', '1/3', '1/6', '1/6', '1/6', '1/6', '1/12', '1/12', '1/12', '1/12', '1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '1/8', '1/8'] RHS 3/2 constant -4/3 profile integral 7/24 scalar checks 7021 PASS

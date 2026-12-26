@@ -1,0 +1,230 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\title{A larger downward delayed-repair four-row block}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use the explicit sumset hole of the phase-sheared
+optimal two-row block in a different transformed
+relation, with three positive coefficients rather than
+a doubled midpoint, to admit an entire additional
+quarter-width branch at the second row. The resulting
+actual four-row volume gain over the product of two
+optimal two-row blocks is $1/4608$, 144 times the
+previous upward repair gain. All negative first- and
+second-row events are repaired, and the same compact
+score separation handles the remaining mixed-category
+suffix events. The repeatable rate remains below the
+incumbent; no new asymptotic 4c bound is asserted.
+\end{abstract}
+
+\section{The three-positive-coefficient repair}
+Use the exact sheared optimal two-row $Y$ of the
+preceding packet, with first shift zero, second
+shift $1/4$, low second phase
+$\theta(u)=7/12-u/3$, high transformed phase
+$\tau(v)=1/3+2v/3$, lengths
+$f(u)=\min(1/2,1/6+u)$ and
+$g(v)=\min(1/2,2/3-2v)$.
+Let $Y'$ be its physical translate by $1/4$ in the
+first coordinate only. This is an allowed head block
+with both shifts $1/4$, retaining the same relative
+first-head variables and same second phase profiles.
+Its first head interval is $(1/4,1)$, so the
+translation does not introduce a wrap of the chosen
+first representatives. Strong safety and volume
+$7/24$ are unchanged.
+
+The explicit hole proved in the preceding sheet
+geometry has first sum
+$x=1/2+r$, $0<r<1/12$, and second sum
+$y\in(5/6+2r/3,11/12-r/3)$ in standard
+representatives. Translating both copies of $Y$
+by $1/4$ on the first coordinate shifts that hole
+in the self-sumset by $1/2$ on the first coordinate,
+i.e. to first sum $r$ modulo one.
+Reflect this translated hole about the prescribed
+coordinatewise sum target $(1/2,1/2)$ on the
+physical torus. The resulting subset $C'$ is
+\[
+ X=1/2-r,\quad 0<r<1/12,qquad
+ 7/12+r/3<Z<2/3-2r/3.
+\tag{1}
+\]
+It has volume $1/288$, exactly the hole area.
+In the same two-row head geometry with both shifts
+$1/4$, it has one history (low-low): first
+coordinates lie in $(5/12,1/2)$ and second in
+$(7/12,2/3)$. Each interval is narrower than $1/2$,
+so no negative carry is possible in this block.
+By construction
+\[
+ (1/2,1/2)\notin Y'+Y'+C'.\tag{2}
+\]
+
+There is a second useful relation:
+\[
+ (1/2,1/2)\notin C'+C'+Y'.\tag{3}
+\]
+Indeed first sums of two $C'$ points lie in
+$(5/6,1)$, so the first coordinate of any purported
+third point in $Y'$ would belong to $(1/2,2/3)$.
+This lies in the first low branch of $Y'$ with
+relative coordinate in $(1/4,5/12)$.
+Every second physical value in such a low-root
+fiber is above $5/12$ (indeed its start is
+$\theta(u)\ge5/12$).
+But the second sum of two $C'$ points lies in
+$(7/6,4/3)$, requiring the third second coordinate
+to be in $(1/6,1/3)$ modulo one. These intervals
+are disjoint. This proves (3) without assumptions
+on the exact last-fiber shape of $C'$ beyond (1).
+
+\section{Four-row extension and all early AP cases}
+Use the standard exact two-row base prefix $P$ of
+volume $7/24$ (shifts zero, $1/4$, second transformed
+intervals $(1/2,1/2+f(u))$ or
+$(1/2,1/2+g(v))$). Attach $Y'$ after the accumulated
+high maps above every base prefix.
+ 
+For every first high relative $v\in(0,1/4)$,
+add instead the second transformed interval
+$(1/4,1/2)$ below the former base interval.
+These added prefix points are all high-low.
+Attach $C'$ above each such point after its
+accumulated map $T$. The added prefix domain is
+a disjoint rectangle in the first two transformed
+coordinates of area $1/16$.
+All four row shifts are common across the
+categories (zero, $1/4$, $1/4$, $1/4$).
+
+\begin{theorem}
+The resulting actual four-row set has physical volume
+\[
+ V'=\frac{49}{576}+\frac1{4608}=\frac{131}{1536},
+\]
+with no negative first-row carry in any full
+physical AP, and with no negative second-row carry
+when first-row histories agree.
+\end{theorem}
+\begin{proof}
+The volume formula is Haar preservation, as the
+added category has disjoint prefix domain of area
+$1/16$ and attached $C'$ volume $1/288$.
+
+If the full AP has a negative first-root split,
+its endpoints have first low histories and so are
+base. If midpoint is base, $P$ excludes it.
+Otherwise at row two the transformed midpoint
+$V\in(1/4,1/2)$ and endpoint representatives
+$U,W\in(1/2,1)$ must satisfy
+$U+W+V\equiv1/2\pmod1$. Their entire possible
+sum range is strictly $(5/4,5/2)$, so the
+sum is $3/2$. Thus $U+W<5/4$ and both endpoints
+are below $3/4$ (each already exceeds $1/2$).
+All second labels are low; endpoint counts are
+zero, midpoint count is one. The remaining
+transformed triples must satisfy the
+coordinatewise sum target $(1/2,1/2)$, with
+two endpoints in $Y'$ and midpoint in $C'$.
+This contradicts (2).
+
+Consider instead a negative second-row carry with
+common first history. If the common first history
+is low, the second choices all belong to
+$(1/2,1)$ and negative carry is impossible.
+If it is high, any negative second carry has
+low endpoints and high midpoint; the midpoint
+must be in the base category. Two base endpoints
+with second representatives $>1/2$ cannot have
+negative carry with a midpoint $<1$, because
+the endpoint sum is $>1$ while $2V-1<1$.
+At least one endpoint is therefore added.
+The common first map is $T$; after the second
+low-high-low split the endpoints still have count
+one and midpoint count two.
+As at a negative first split, the remaining
+transformed coordinates must sum to
+$(1/2,1/2)$ coordinatewise.
+If one endpoint is added, their suffix sets
+are $C',Y',Y'$; if both, $C',C',Y'$.
+Relations (2) and (3) exclude both possibilities.
+This covers every negative second event with
+common first history, including repeated endpoints
+and arbitrary distinct earlier head values.
+\end{proof}
+
+\section{Compact weighted score and repetition}
+The compact score argument in the preceding upward
+repair theorem applies with the same details and
+should be distinguished from strong first-history
+negative safety. In particular the entire block
+need not exclude negative later divergences in
+mixed categories.
+ 
+For clarity, trim into finitely many compact
+history, affine lift and category charts, avoiding
+all head/affine seams and separating the base and
+added prefix domains by positive distance from
+their boundary $V=1/2$.
+The transformed head representatives are nonnegative
+and less than one and continuous on the finite
+disjoint chart pieces.
+At a physical AP before its first history difference
+the maps agree and each row's same-label interval
+has width at most $1/2$, so its real carry is zero and
+its square defect is $(u-w)^2/2\ge0$.
+If its first differing history is in row one or two,
+the preceding theorem excludes negative carry.
+If it is later and categories agree, the chosen
+suffix $Y'$ or $C'$ is itself strongly safe.
+In both cases positive carry has uniform square
+gap at least $1/2$, and zero carry with differing
+labels has positive uniform gap by compact seam
+separation.
+
+If the first differing history is later and
+categories are mixed, the initial two rows are
+ordinary and their transformed prefix tuples
+are not all equal, by compact category separation.
+Their sum of square defects thus has a positive
+uniform gap. Decreasing positive row weights
+sufficiently rapidly makes the earlier gap dominate
+all bounded subsequent adverse square defects,
+exactly as in the preceding proof.
+The weighted height has nonnegative AP defect
+and a positive uniform gap whenever histories
+differ. For all common histories every row is
+ordinary; small total defect constrains every
+transformed step to $O(\sqrt t)$, hence physical
+Haar tube $O(t^2)$ in four dimensions.
+ 
+Use independent repeats of such fixed compact
+trimmed blocks after the accumulated high map.
+At the first block with differing histories its
+positive score gap dominates all bounded later
+defects by a decreasing hierarchy of block weights;
+prior common histories preserve the AP equation.
+If no history differs, all rows are ordinary and
+the dimension-$4m$ step tube follows.
+Volume product is exact, and an optional fixed
+transformed final arc costs a single constant.
+The separate lattice block transfer is not
+reproved here; the construction supplies its
+geometric signed-height requirements as in the
+previous packet.
+
+The volume gain over $S_2^2$ is $1/4608$,
+strictly larger than the earlier upward gain
+$1/663552$ by factor $144$.
+Its fourth root remains strictly below
+$r_*=580518528116805469012/10^{21}$,
+as checked by exact rational powers.
+This is a demonstrably larger actual
+delayed-repair mechanism, not an incumbent
+asymptotic record.
+\end{document}

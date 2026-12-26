@@ -1,0 +1,357 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Phase shear and an actual delayed-repair four-row construction}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit different optimal two-row block,
+in the original fixed-shift binary affine geometry,
+whose self-sumset has a positive-measure hole. A
+small but actual midpoint suffix can occupy a physical
+doubling preimage of that hole. This repairs negative
+first-root progressions admitted by a new extension
+of the preceding optimal two-row prefix, yielding a
+genuine four-row volume improvement over the product
+of two optimal two-row blocks. A compact signed-height
+argument handles the remaining mixed-category suffix
+events and permits block repetition. The gain is
+strict but remains below the incumbent asymptotic
+rate; it is a mechanism demonstration, not a 4c record.
+\end{abstract}
+
+\section{The phase-sheared optimal block}
+Use the original maximal fixed row shifts: shift
+zero on the first row and $1/4$ on the second.
+Low and high respectively use the identity and
+$T(u)=1/2-2u\pmod1$ on all subsequent coordinates.
+Delete the internal branch seams throughout.
+Put
+\[
+ f(u)=\min(1/2,1/6+u),\quad
+ g(v)=\min(1/2,2/3-2v),\quad
+ \theta(t)=7/12-t/3.
+\]
+For first low relative coordinate $u\in(0,1/2)$,
+select the second physical interval
+$(\theta(u),\theta(u)+f(u))$.
+For first high relative coordinate $v\in(0,1/4)$
+(first physical representative $1/2+v$),
+select the second transformed interval
+\[
+ (\tau(v),\tau(v)+g(v)),\qquad
+ \tau(v)=1/3+2v/3,
+\]
+and its full physical preimage under $T$.
+Equivalently the second physical high-root fiber
+consists of two intervals of length $g(v)/2$
+ending at $\theta(v)$ and $\theta(v)+1/2$, modulo one.
+Write $Y$ for this phase-sheared two-row set.
+Both transformed second choices fit strictly into
+$(1/4,1)$: low starts are at least $5/12$ and
+upper endpoints at most $35/36$; high starts are
+at least $1/3$ and upper endpoints at most $8/9$.
+The seam $3/4$ is removed at zero measure.
+ 
+\begin{lemma}
+$Y$ is negative-first-history-carry-safe (the
+strong gate, including repeated endpoints), and
+$|Y|=7/24$.
+\end{lemma}
+\begin{proof}
+With common root history, all three actual first
+representatives are in one interval of width at
+most $1/2$, so the real carry there is zero.
+The affine starting phase $\theta$ or $\tau$ therefore
+cancels in the real second-row midpoint defect,
+and the remaining relative deviations are all
+strictly between zero and $1/2$. The defect is
+an integer, hence zero. Thus no negative carry
+can occur if the first differing label is on
+the second row.
+ 
+At a negative root split, low endpoints $u,w$
+and high midpoint $1/2+v$ satisfy $u+w=2v$.
+The physical second AP would require the sum
+of its endpoint representatives to lie in the
+doubling image of the high-root second fiber.
+But the low-low second sum interval starts at
+$\theta(u)+\theta(w)=2\theta(v)$ and has length
+$f(u)+f(w)\le1-g(v)$.
+The doubled high-root fiber is the interval of
+length $g(v)$ ending at $2\theta(v)$ modulo one.
+They are disjoint (open endpoints); no AP extends
+that negative root split.
+This proves strong safety. The physical measure
+is $\int f+\int g=7/24$ by Haar preservation.
+\end{proof}
+
+\section{An actual sumset hole and its midpoint preimage}
+For a first sum coordinate $x=1/2+r$ with
+$0<r<1/12$, consider second sum coordinates
+relative to the common origin
+$z_0=7/6-x/3=2\theta(x/2)$ modulo one.
+First low-low sums require $u+w=x$. Their second
+sum arc starts at $z_0$ and has length at most
+$1/3+x=5/6+r$.
+First high-high sums modulo one belong to $(0,1/2)$,
+so are impossible here.
+First mixed sums require $u+v=r$, $u,v>0$,
+with no other wrap possibility.
+Then $v<1/12$, $g(v)=1/2$ and $f(u)=1/6+u$.
+Their two second sum arcs relative to $z_0$ are
+contained in
+\[
+ (-1/12,1/3+r),
+ \qquad (5/12,5/6+r)
+ \pmod1.
+\]
+Indeed the sum of the phases is
+$7/6-r/3=z_0+1/6$, and the two high physical
+intervals end at its value or its half translate,
+each length $1/4$; also $f(u)<1/6+r$.
+Consequently the open region
+\[
+ 0<r<1/12,\qquad 5/6+r<y-z_0\pmod1<11/12
+\tag{1}
+\]
+is disjoint from the physical $Y+Y$ and has
+Haar area $1/288$. The inequalities specify
+the representative of $y-z_0$ in $[0,1)$.
+Only an explicit hole is needed; no claim of
+an exact total sumset measure is made.
+ 
+Define the two-row physical midpoint set $C$ by
+\[
+ \frac14<X<\frac7{24},\qquad
+ \frac34+\frac{2X}{3}<Z<\frac{25}{24}-\frac X3.
+\tag{2}
+\]
+For these points $r=2X-1/2\in(0,1/12)$ and
+$2Z-z_0$ (with $x=2X$) lies in the interval of (1).
+Thus $2C$ in the coordinatewise doubling image
+is disjoint from $Y+Y$: no ordered physical AP
+has both endpoints in $Y$ and midpoint in $C$.
+Each point of $C$ has first low and second high
+label under the same fixed shifts zero and $1/4$;
+both coordinates are in intervals of length
+less than $1/2$. Hence $C$ is strongly safe
+as a head block. Its physical volume is
+\[
+ |C|=\int_{1/4}^{7/24}(7/24-X)\,dX=1/1152.
+\]
+The internal head seams do not meet this open
+rectangle-with-affine-boundary construction.
+
+\section{Four-row delayed repair}
+Let $P$ be the preceding standard optimum two-row
+prefix, with first shift zero, second shift $1/4$:
+low transformed second interval $(1/2,1/2+f(u))$
+and high transformed second interval
+$(1/2,1/2+g(v))$, with their usual physical lifts.
+Above every point of $P$, attach the whole sheared
+block $Y$ after the accumulated suffix transform
+$T^{k(A)}$, where $k(A)$ is its two-row high count.
+ 
+Add a second, disjoint category of prefix points:
+first high relative value $v\in(5/24,1/4)$,
+second transformed value
+\[
+ 1/2+g(v)<V<3/4 .
+\]
+Both root and second-row shifts remain unchanged.
+This added prefix has history high-low, so attach
+$C$ in its remaining two coordinates after the
+accumulated map $T$. Denote the full resulting
+four-row physical set by $W$; the choices in its
+final two rows use precisely the same fixed shifts
+zero and $1/4$ in both categories.
+
+\begin{theorem}
+$W$ has physical measure
+\[
+ V=\left(\frac7{24}\right)^2+\frac1{663552}.
+\tag{3}
+\]
+No physical AP in $W$ can have negative first-row
+carry. With a common first-row history no negative
+second-row carry is possible. If the earlier
+effective head coordinates and histories coincide,
+the corresponding suffix safety is the same as
+that of its selected block $Y$ or $C$.
+\end{theorem}
+\begin{proof}
+Haar preservation makes the base category volume
+$|P||Y|=(7/24)^2$. The added prefix area is
+\[
+ \int_{5/24}^{1/4} (1/4-g(v))\,dv
+ =\int_{5/24}^{1/4}(2v-5/12)\,dv=1/576.
+\]
+Multiplying by $|C|=1/1152$ gives (3).
+ 
+For a negative first-root AP, its endpoint first
+heads must be low and midpoint high. Both
+endpoints belong to the base category. If the
+midpoint also belongs to it, the standard
+two-row block $P$ already forbids this negative
+AP on its first two rows.
+Otherwise the midpoint's second transformed head
+$V$ lies strictly between $1/2$ and $3/4$.
+The two endpoint second transformed heads $U,W'$
+and midpoint $V$ must satisfy
+$U+W'+V\equiv1/2\pmod1$.
+All three are $>1/2$ and $<1$, so the only
+possible value is $5/2$. Because $V<3/4$ and
+$U,W'<1$, necessarily $U,W'>3/4$, both second
+labels high. Thus the accumulated high count
+after the two rows is exactly one for \emph{all
+three} points (endpoint low-high, midpoint
+high-low). The remaining coordinates transformed
+by that same $T$ must form a physical AP with
+both endpoints in $Y$ and midpoint in $C$,
+contradicting (1)--(2).
+
+If first history is common, second transforms
+are common and all second representatives in
+either category belong to $(1/2,1)$, of width
+$1/2$. No nonzero real carry in that row can occur.
+Finally the category is determined by the first
+two effective head representatives, so where
+those and their histories coincide the suffix
+is the same selected block. Its strong safety
+was proved above.
+\end{proof}
+
+This explicitly allows delayed repair of previously
+negative first-root APs: the added two-row
+prefix alone is not safe. We do not claim that
+all negative first-history divergences in the
+full block are forbidden: mixed base/added
+categories may have later negative carries.
+The following signed-height proof addresses
+exactly that issue.
+
+\section{Compact signed-height and repetition}
+Inside each of the finitely many history, affine
+lift and category charts of $W$, take compact
+subsets approaching full measure, with positive
+distance from label seams and category boundaries.
+This is possible by inner regularity of the
+measurable open interval inequalities; charts
+with their affine modulo representatives are
+finite at fixed depth. Keep a finite union $K$
+of these compact sets. Distinct finitely many trimmed
+charts are disjoint compact pieces, so the effective
+representatives and the score are continuous on their
+union. Its volume can approach
+(3) arbitrarily closely.
+In these charts all effective head representatives
+are nonnegative and less than one. The projections
+to the first two effective head representatives
+of compact base and added category pieces with
+a common first two history are disjoint compact
+sets, separated by a positive distance (the
+strict category inequality at the second value
+has been trimmed away from equality).
+
+For any physical AP in $K$ write the row square
+defects $D_i=u_i^2+w_i^2-2v_i^2$ with $v_i$
+the midpoint representative. At every row
+preceding the first differing history label,
+the transformations are common and the
+same-label representative interval has width
+at most $1/2$. Thus all these rows have real
+carry zero, and
+$D_i=(u_i-w_i)^2/2\ge0$.
+ 
+If first differing row is one or two, negative
+carry is excluded by the preceding theorem.
+If it is in the remaining two rows and all three
+categories agree, the common earlier maps make
+that suffix a physical AP in its selected
+strongly safe block. Negative first differing
+carry is again excluded. A positive carry gives
+$D_i=(u_i-w_i)^2/2+2v_i+1/2\ge1/2$;
+zero carry with differing labels gives a positive
+uniform lower bound for $D_i$ on compactly
+separated label intervals. There is therefore
+a common positive first-exception gap over
+these cases.
+
+If instead first differing label is in the last
+two rows and categories are mixed, the first
+two rows are ordinary. Their effective head
+tuple projections cannot all coincide by
+category separation, so $D_1+D_2$ has a positive
+uniform lower bound: if its sum were zero,
+both endpoint differences and then midpoint
+differences would vanish, forcing the equal
+prefixes. Equivalently use compactness and
+the strict separation of the category projections.
+Thus any possible negative tail contribution is
+preceded by an ordinary square-defect gap.
+
+Choose weights $\rho^{i-1}$ with $0<\rho<1$
+small enough that every positive first-exception
+gap dominates the sum of later bounded defects
+($|D_i|\le2$), and so the mixed case's weighted
+first-two gap (at least $\rho$ times its
+unweighted gap) dominates $2\rho^2/(1-\rho)$.
+Then the weighted score defect is nonnegative
+on every AP in $K$ and has a positive uniform
+gap whenever any history differs.
+When all histories agree, all rows are ordinary
+and the defect is a positively weighted sum of
+squares. Hence sufficiently small total defect
+forces common histories, and constrains all
+transformed midpoint-to-endpoint differences
+to $O(\sqrt t)$ for defect threshold $t$.
+The physical step lies in a finite union of
+preimage intervals in each coordinate, so the
+Haar step tube is $O(t^2)$ for the four-dimensional
+block. Constants depend on the chosen compact trim.
+
+For repetition attach an independent copy of
+$K$ after the accumulated transform of each
+previous four-row block, regardless of its
+high count. Volume product is exact by Haar
+preservation. This is not an invocation of
+the earlier strong head-safe concatenation theorem
+for the mixed categories. Rather use the
+block score just proved, with a further decreasing
+hierarchy of positive block weights.
+Before the first block with any differing
+history labels, the affine maps are common
+at block boundaries and the block AP score
+defects are nonnegative. At that first differing
+block the score has the established positive
+uniform gap. All later score defects are bounded,
+so sufficiently rapid decrease dominates them.
+If no block history differs, all rows are
+ordinary. Thus for each fixed number $m$ of
+repeated blocks the signed-height score and
+step tube $O(t^{2m})$ hold; compact chart trimming
+may again be performed with arbitrarily small loss.
+If using an additional common transformed
+terminal arc of width below $1/2$ from the
+companion transfer, append it once with small
+weight and compact trim: earlier differing
+block gap dominates its defect, while on common
+histories the terminal relation is ordinary.
+ 
+This supplies the geometric score and small-step
+tube hypotheses for the previous fixed-dimensional
+lattice block transfer, which is not reproved in
+this note. Applied where that transfer admits
+these compact sets, the repeated rate approaches
+$V^{1/4}$ (the final arc costs a constant only),
+strictly above $\sqrt{7/24}$. The exact inequality
+$V<r_*^4$ still holds. We claim a genuine
+delayed-repair finite construction and its
+weaker repeatable rate, not an incumbent
+improvement or global asymptotic solution.
+\end{document}

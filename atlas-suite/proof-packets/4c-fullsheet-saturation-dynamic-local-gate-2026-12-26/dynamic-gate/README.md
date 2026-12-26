@@ -1,0 +1,9 @@
+# Dynamic physical-prefix local-negative scope extension
+
+Private exact theorem. The one-/two-row caps, quantitative three-row dual and quantile recurrence require only that a negative real carry is prohibited in a physical AP at a row whose earlier physical coordinates coincide. Dynamic Borel physical-prefix shifts, arbitrary real lifted arcs (including conventional seam crossings), smaller measurable heads and zero-extended domains are allowed. Individual suffix fibers fixed-prefix safe, cross-history suffix AP above already negative local prefix remains forbidden; empty fibers handled at base and induction. Same-history Jensen across different dynamic shifts and strong-gate concatenation/height are not inferred.
+
+Pinned Gu RowTowerGeom.lean 5ce979... definitions reflCoord line59, inRowTower74, child validity282/333, head bounds358, lemma2 midpoint negative carry excluded584. Low/high raw intervals exactly y=w−q with split p+.5 and lengths≤.5/.25; w=X−.1 conjugates source fract(.8−2X) to .5−2w modulo1. Source real X bounds provide chosen representative, translation cancels carry. Valid common state and deterministic fixed physical prefix imply local negative gate by named source theorem. Applies pinned complete remaining source towers or same-dimension subsets, NOT projection of longer tower (repairing suffix may be essential), NOT all Lewis/v65 variants absent exact geometry check. No fresh Lean compile or redistributed third-party source.
+
+Replay python verify.py vs result.json: two source hashes and six anchors,401 conjugation controls,56,172 arbitrary-shift actual lift phase cases,200 finite zero-extended quantile checks; five predecessor manifests. Clean PDF. Scope extension only, no new global 4c claim.
+
+Portable arithmetic retains archived predecessor fingerprints; omitted original private source files are not reopened. No fresh Lean.

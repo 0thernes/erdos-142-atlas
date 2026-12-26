@@ -1,0 +1,13 @@
+{
+  "affine_equality_points": 119,
+  "boundary_A": "1/6",
+  "boundary_B": "1",
+  "diagonal_saturated_points": 23,
+  "scalar_points": 2485,
+  "source_manifests": {
+    "Dot-C07-DynamicLocalNegativeScope-2026-12-26": "588423a14ad25473ab148a819e88e9a3905654a859c6f4b94c1add7949c3034e",
+    "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+    "Dot-C07-TwoRowCorrelatedCap-2026-12-26": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df",
+    "Dot-C07-TwoRowSumsetSaturation-2026-12-26": "cbb274ddd8548da1bf0bba437ee19a608ef308079bf223decde3998d33905e68"
+  }
+}

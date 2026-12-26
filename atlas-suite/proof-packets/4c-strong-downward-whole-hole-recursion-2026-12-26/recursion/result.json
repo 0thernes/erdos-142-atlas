@@ -1,0 +1,12 @@
+{
+  "V3": "132049/5308416",
+  "physical_prefix_pair_controls": 170185,
+  "qualifying_R_pairs": 27,
+  "recurrence_controls": 30,
+  "single_sheet_controls": 5500,
+  "source_manifests": {
+    "Dot-C07-DownwardRepair-StrongGate-2026-12-26": "b33659095e14c0164f72dbe02aa663502cb0651689518f66e03f41b022bcd2d3",
+    "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+    "Dot-C07-PhaseShear-DownwardRepair4-2026-12-26": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079"
+  }
+}

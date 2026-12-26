@@ -1,0 +1,4 @@
+downward-repair/paper.tex whitespace=-blank-at-eol
+phase-shear-repair/paper.tex whitespace=-blank-at-eol
+rigidity-trade-review/verify.py whitespace=-blank-at-eof
+rigidity/paper.tex whitespace=-blank-at-eol

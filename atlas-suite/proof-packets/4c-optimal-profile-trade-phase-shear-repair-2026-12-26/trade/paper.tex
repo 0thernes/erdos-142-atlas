@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\title{An explicit near-optimal endpoint--midpoint volume trade}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{theorem}
+For a two-row safe physical block $Y$ with zero common
+initial high count, let $C$ be any physical midpoint
+fiber admitting no AP with both endpoint fibers $Y$.
+With $D=7/24-|Y|\ge0$,
+\[
+ |C|\le1/6+8D .
+\]
+The shifts may depend on the earlier physical head,
+with the local negative gate as in the preceding
+dynamic model.
+\end{theorem}
+\begin{proof}
+Use its normalized last-row volume profiles $f,g$.
+Because the initial count is zero, there is only one
+physical first-coordinate lift per transformed
+representative. The preceding sumset rigidity proof,
+without assuming optimality, gives
+\[
+ |C|\le 1/6+2R+4U,
+\]
+where
+\[
+\begin{split}
+ R&=\int_{1/12}^{1/4}(1-2f(v)-g(v))\,dv,\\
+ U&=\int_{1/3}^{1/2}(1/2-f(u))\,du+
+       \int_0^{1/12}(1/2-g(v))\,dv.
+\end{split}
+\]
+For clarity this follows directly by lower bounding
+the physical sumset slices at first sum $x=2v$:
+for $v\in(1/12,1/4)$ the low-low and doubled-high
+last-row sum/image sets are disjoint by negative
+first carry, and cover measure at least $2f(v)+g(v)$.
+For $v\in(0,1/12)$ the high-high sum covers at least
+$2g(v)$; for $u\in(1/3,1/2)$ the low-low sum covers
+at least $2f(u)$. Integrate and use the disjoint
+doubling image of $C$, as before.
+
+Expand the asserted upper bound:
+\[
+\begin{split}
+ 1/6+2R+4U-8D={}&-4/3+8\int f+8\int g\\
+ &-4\int_{1/12}^{1/4}f
+  -2\int_{1/12}^{1/4}g
+  -4\int_{1/3}^{1/2}f
+  -4\int_0^{1/12}g.
+\end{split}
+\]
+Here $\int f$ and $\int g$ without limits are over
+their full relative low/high intervals.
+Set $M=12$, use low bins width $h=1/(2M)=1/24$
+with averages $F_i$, and high bins width $h/2$
+with averages $G_i$, $0\le i<M$.
+All integration endpoints align with these bins.
+As in the exact continuous-bin proof, the affine
+families $u=ih+s,w=jh+s$, $0<s<h$, for
+$i+j+2\le M$, yield
+\[
+ F_i+F_j+(G_{i+j}+G_{i+j+1})/2\le1.
+\]
+All bin averages also lie in $[0,1/2]$.
+Use the following nonnegative integrated inequality
+weights:
+\[
+\begin{array}{c|rrrrrrrr}
+(i,j)&(0,4)&(0,6)&(1,3)&(1,7)&(2,2)&(3,7)&(4,6)&(5,5)\\\hline
+\text{weight}&1/12&1/4&1/12&1/4&1/12&1/12&1/12&1/12
+\end{array}
+\]
+and cap weights $1/6$ on each $F_8,F_9,F_{10},F_{11}$
+and $1/12$ on each $G_0,G_1,G_2,G_3$.
+A direct coefficient sum equals the coefficient
+vector of the displayed integral expression
+after its constant $-4/3$.
+The inequality weights total one, and the cap
+weights total one. Their weighted right-hand
+side is $1+1/2=3/2$.
+Thus the expression is at most $-4/3+3/2=1/6$,
+proving the claim. All coefficients are exact;
+the attached checker simply verifies the rational
+linear combination.
+\end{proof}
+
+This quantitative trade concerns two identical endpoint
+fibers with zero initial high count. It does not
+assert the same bound for different fibers, arbitrary
+nonzero initial count with sheet thinning, or an
+asymptotic contraction for general correlated head
+sets. In particular the slope eight does not,
+on its own, rule out every nonoptimal endpoint trade.
+\end{document}

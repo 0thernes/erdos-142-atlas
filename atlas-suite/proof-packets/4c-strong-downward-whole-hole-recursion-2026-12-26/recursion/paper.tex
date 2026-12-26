@@ -1,0 +1,298 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Recursive whole-hole delayed repair and its exact rate decay}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify an explicit Cartesian-product hole in the
+physical self-sumset of every block of a recursively
+defined delayed-repair construction. Its prefix
+classification forces both summands into the base
+low-high history, so the remaining hole condition
+is an actual dyadic inverse image of the previous
+sumset hole. Reflected single-sheet subregions yield
+further repairs and exact volume recurrence in
+arbitrarily many even dimensions. However their
+selected lift volumes decay superexponentially with
+the number of nested repairs. The best repeated rate
+in this particular family is already the four-row
+downward repair; no stronger asymptotic conclusion
+follows.
+\end{abstract}
+
+\section{Recursive construction}
+Put $c=7/24$, $h=1/288$ and let
+$T(u)=1/2-2u\pmod1$.
+For any dimension $2n$ denote the vector all of whose
+coordinates are $1/2$ by $s_n$.
+Let $Y_1$ be the translated sheared optimal two-row
+block $Y'$ from the downward repair packet. Its explicit
+physical sumset hole $H_1$ has coordinates
+\[
+ 0<x<1/12,\qquad
+ 5/6+2x/3<z<11/12-x/3,
+ \qquad |H_1|=h.
+\]
+The previous chosen repair $C_1=s_1-H_1$ modulo one
+has a single low-low history for shifts $1/4,1/4$,
+$|C_1|=h$, and
+\[
+ s_1\notin Y_1+Y_1+C_1,qquad
+ s_1\notin C_1+C_1+Y_1.
+\]
+The latter also follows from $C_1\subset Y_1$.
+ 
+Inductively suppose $Y_n\subset\mathbb T^{2n}$ has
+a known hole $H_n$ disjoint from $Y_n+Y_n$,
+and a repair $C_n\subset s_n-H_n$ satisfying
+$s_n\notin C_n+C_n+Y_n$.
+Make $Y_{n+1}$ by the downward construction:
+the standard optimal two-row base prefix $P$ of
+volume $c$ attaches $Y_n$ after its accumulated
+high maps; the distinct added high-root prefix,
+with second transformed interval $(1/4,1/2)$,
+attaches $C_n$ after $T$.
+That extra prefix domain has Haar area $1/16$.
+Use first two fixed shifts $0,1/4$ and thereafter
+the shifts of $Y_n$.
+ 
+Exactly the same first/second negative AP proof as
+in the downward four-row theorem applies in any
+suffix dimension: surviving negative first row has
+endpoint base low-root/second-low counts zero and
+midpoint added high-low count one, so requires
+two $Y_n$ and one $C_n$ summing to $s_n$ in
+transformed suffixes. Negative second with common
+high root requires one or two added endpoints and
+base high midpoint, hence the same target with one
+or two $C_n$. Both relations are excluded by
+the two hypotheses (the first also by $C_n\subset
+s_n-H_n$). No assumption about the later histories
+or number of suffix rows was used in those physical
+affine equations.
+Volume is exactly
+\[
+ V_{n+1}:=|Y_{n+1}|=c V_n+|C_n|/16.
+\tag{1}
+\]
+
+\section{Actual physical sumset hole}
+Define the two-coordinate open prefix triangle
+\[
+ R=\{(x,z):5/12<x<1/2,\quad
+                      3/4<z<1/3+x\},
+ \qquad |R|=h .
+\]
+\begin{lemma}
+Whenever two points of $Y_{n+1}$ have their physical
+first-two-coordinate sum in $R$ modulo one, both
+must belong to the base prefix, with first label
+low and second label high. In particular their
+accumulated suffix count is exactly one.
+\end{lemma}
+\begin{proof}
+For $x\in(5/12,1/2)$, a first sum of mixed low/high
+root coordinates is impossible: its range modulo
+one is contained in $(1/2,1)\cup(0,1/4)$.
+Thus the pair is low-low or high-high.
+ 
+In the low-low case the first coordinates satisfy
+$u+w=x$ and the second physical representatives
+belong to $(1/2,1)$, since both points are base.
+Their raw second sum must be $1+z>7/4$ (the
+two representatives sum strictly between one and
+two), so both are greater than $3/4$.
+This is exactly the desired low-high history.
+
+In the high-high case the first relative high
+coordinates satisfy $v+w=x$. Since both are less
+than $1/4$, each exceeds $x-1/4>1/6$.
+For base points the physical second intervals
+are the two arcs of lengths $g(v)/2$ and $g(w)/2$
+ending at zero and $1/2$.
+Their base-base sums are arcs ending at zero and
+$1/2$ of length
+$(g(v)+g(w))/2=2/3-x$.
+On the $z$-range above $3/4$, these can reach
+only $(1/3+x,1)$, disjoint from $R$.
+An added high-root point's physical second
+intervals are $(0,1/8)$ and $(1/2,5/8)$,
+the preimages of $(1/4,1/2)$.
+In a mixed base-added pair, the base arc length is
+at most $1/6$ because its relative $v>1/6$.
+Their sum arcs are contained in
+$(-1/6,1/8)$ and its half translate modulo one.
+They cannot reach $3/4<z<1/3+x<5/6$.
+The added-added sums belong to $(0,1/4)$ or
+$(1/2,3/4)$, again excluded.
+This exhausts high-high pairs, proving the lemma.
+\end{proof}
+
+\begin{theorem}
+The physical sumset $Y_{n+1}+Y_{n+1}$ omits
+\[
+ H_{n+1}=R\times(-2)^{-1}H_n .
+\tag{2}
+\]
+Here the inverse image is under coordinatewise
+multiplication by $-2$ on the remaining $2n$
+coordinates.
+\end{theorem}
+\begin{proof}
+If a sum lay in (2), both summands would have the
+base low-high prefix by the lemma. Their respective
+physical suffixes $a,b$ satisfy $T(a),T(b)\in Y_n$.
+Consequently $-2(a+b)\equiv T(a)+T(b)\pmod1$
+would belong to $Y_n+Y_n$, contrary to
+$-2(a+b)\in H_n$.
+\end{proof}
+By Haar preservation, $|H_n|=h^n$. In particular
+the actual four-row $Y_2$ has a certified physical
+sumset hole of volume $1/82944$, not just the
+predecessor two-row hole.
+
+\section{Single-sheet reflected repair and induction}
+Repeatedly applying (2) gives a product expansion
+in coordinate pairs
+\[
+ H_n=R\times(-2)^{-1}R\times\cdots\times
+ (-2)^{-(n-2)}R\times(-2)^{-(n-1)}H_1
+\]
+for $n\ge2$, interpreted with just $H_1$ at $n=1$.
+Choose one dyadic sheet in every coordinate pair
+of $s_n-H_n$ to form $C_n$, as follows.
+For the first $R$ pair ($j=0$), reflecting
+$(x,z)\in R$ about $(1/2,1/2)$ gives first
+$u=1/2-x\in(0,1/12)$ and second
+$w=3/2-z\in(2/3+u,3/4)$.
+These are both low under shifts $0,1/4$.
+
+For any later $R$ pair at index $j\ge1$, its
+reflected chosen lift $t$ satisfies
+$(-2)^j t\equiv-\xi\pmod1$ coordinatewise,
+where $\xi$ ranges in $R$ (the $(-2)^j/2$ term is
+an integer). For odd $j$ choose the first coordinate
+$x/2^j$ and the second $z/2$ if $j=1$, or
+$1/2+z/2^j$ if $j\ge3$.
+For even $j\ge2$ choose first
+$(1-x)/2^j$ and second
+$1/2+(1-z)/2^j$.
+All lie strictly in low intervals $(0,1/2)$ and
+$(1/4,3/4)$ respectively for these pair shifts.
+
+For the last pair from $H_1$ the shifts are
+both $1/4$. At $j=0$ its reflected coordinates
+are those of the previous $C_1$.
+For odd $j\ge1$ choose first $1/2+x/2^j$,
+second $z/2$ if $j=1$ or $1/2+z/2^j$ if $j\ge3$.
+For even $j\ge2$ choose first $1/2-x/2^j$,
+second $1/2+(1-z)/2^j$.
+Again these satisfy the reflected inverse congruence
+and lie strictly in $(1/4,3/4)$.
+Every selected pair uses a single affine sheet and
+all labels of $C_n$ are low; in particular its
+effective coordinates equal its original physical
+ones. Integer real AP defects in each same-label
+interval of width $1/2$ must vanish.
+Thus $C_n$ is strongly head-safe. Its volume is
+\[
+ |C_n|=h^n\,4^{-n(n-1)/2},
+\tag{3}
+\]
+since the two coordinates of pair index $j$
+both scale by $2^{-j}$ on the chosen sheet.
+ 
+For $n\ge2$, $s_n\notin C_n+C_n+Y_n$ follows
+already from the first two physical coordinates.
+Two first coordinates of $C_n$ have sum in
+$(0,1/6)$, so the required first coordinate of
+$Y_n$ lies in $(1/3,1/2)$, in the first low root.
+Its second physical representatives must be
+greater than $1/2$ (standard prefix base, only
+high-root category can be added).
+But the second representatives of two $C_n$
+points sum in $(4/3,3/2)$, requiring the third
+point's second coordinate to be in $(0,1/6)$
+modulo one. Contradiction.
+This proves both induction hypotheses and the
+construction for all $n$.
+ 
+\section{Signed score induction and exact rate comparison}
+For $n=1,2$ the previous packets give strongly
+safe blocks. At higher $n$ do not infer
+strong safety under mixed base and added
+categories in later histories.
+Use compact trims in all finitely many affine,
+history and category charts at each fixed $n$.
+The two prefix rows have the same early negative
+carry exclusions as the downward theorem.
+If a first history divergence occurs there,
+its positive score gap on compact label-separated
+charts dominates remaining bounded defects by
+small suffix weights.
+If those histories agree and categories differ,
+the first two rows are ordinary and their effective
+tuple projections from the two compact categories
+are disjoint. Their squared-defect sum has a positive
+uniform gap, which can dominate the suffix score.
+If first two histories and categories agree,
+the common accumulated transform makes a physical
+suffix AP in the same selected compact $Y_n$
+or $C_n$. Inductively its score is nonnegative
+and has a uniform positive gap whenever histories
+differ. Scale those fixed row weights sufficiently
+small relative to the two prefix weights.
+A single choice works across the finitely many
+categories, using the induction's $Y_n$ row
+weights also for $C_n$ (which has only ordinary
+same-label rows).
+If all histories agree every row is ordinary,
+independently of categories. The weighted square
+score and the usual small-defect step tube follow.
+Compact volumes approach the exact volumes
+arbitrarily closely; repetition and the optional
+one final short arc use the previous block-score
+argument. This supplies the signed-height geometry
+for the separate earlier fixed-dimensional transfer
+where applicable, not a new proof of that transfer.
+
+By (1)--(3),
+\[
+ V_n=c^n\left(1+\sum_{j=1}^{n-1} a_j\right),
+ \qquad
+ a_j=\frac{h^j 4^{-j(j-1)/2}}{16c^{j+1}},
+ \quad
+ \frac{a_{j+1}}{a_j}=\frac1{84}4^{-j}\le\frac1{336}.
+\]
+In particular $V_1=c$, $V_2=131/1536$, and
+$V_3=132049/5308416$. Every $V_n>c^n$ for $n\ge2$,
+but the relative factor stays bounded by
+$1+(336/335)a_1$. Thus the limiting volume root
+$V_n^{1/(2n)}$ tends to $\sqrt c$, not a stronger
+rate. A finite number of repeated optimal nested
+blocks is preferable to indefinitely increasing
+nesting depth in this family.
+ 
+More exactly, the rational comparison
+\[
+ \bigl(1+(336/335)a_1\bigr)^2<(1+a_1)^3
+\]
+is strict (verified by the exact checker).
+Therefore for every $n\ge3$,
+$V_n^{1/(2n)}<\sqrt c\,(1+a_1)^{1/4}
+=V_2^{1/4}$.
+The four-row downward repair already maximizes
+the repeatable rate among these nested constructions.
+Its rate is below the actual incumbent.
+The decay comes from the small prefix triangle
+measure and the cascading choice of single dyadic
+sheets, not from a general lower bound on the
+volume of all possible repair strategies.
+No optimality outside this explicit family or
+global 4c result is asserted.
+\end{document}

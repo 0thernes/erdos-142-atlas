@@ -1,0 +1,26 @@
+{
+  "independent_phase_cases": 420,
+  "independent_slice_cases": [
+    728,
+    729,
+    486,
+    972
+  ],
+  "original_replay": {
+    "exact_slice_partition_counts": [
+      179,
+      179,
+      119,
+      239
+    ],
+    "full_preimage_finite_controls": 16,
+    "source_manifests": {
+      "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+      "Dot-C07-TwoRowCorrelatedCap-2026-12-26": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df"
+    }
+  },
+  "predecessor_members": 14,
+  "primary_manifest": "cbb274ddd8548da1bf0bba437ee19a608ef308079bf223decde3998d33905e68",
+  "primary_members": 7,
+  "scope": "full-measure self-sumset of specified attained two-row block, full common initial lifts and admissible phase translates only"
+}

@@ -1,0 +1,24 @@
+{
+  "arbitrary_shift_phase_controls": 56172,
+  "conjugation_controls": 401,
+  "source_anchors": {
+    "def inRowTower": 74,
+    "def reflCoord": 59,
+    "lemma inRowTower_head_bounds": 358,
+    "lemma validState_child_high": 333,
+    "lemma validState_child_low": 282,
+    "theorem lemma2_midpoint_carry_excluded": 584
+  },
+  "source_files": {
+    "Params.lean": "8b0cd225c9bcd23c0b31f59dc1777f5d6851a9dc4bca83ed9ebfa7f109e4ff47",
+    "RowTowerGeom.lean": "5ce979057829eb0271eb6e52350c6d0e090f5432fe257c1a0f7d3bc2aec8d100"
+  },
+  "source_manifests": {
+    "Dot-4c-Signed-Row-Envelope-2026-12-25": "ab578dd56737262f71b8bd340652f9fa32f112b4684413e4707fb3796deb6e25",
+    "Dot-C07-PhysicalSheetCrossFiber-2026-12-26": "281d42e8e6c35762b4fc4544ca0fff954a4ba7b15285940c252ff5d95f2f82a9",
+    "Dot-C07-QuantileCrossHistoryRecurrence-2026-12-26": "5b1f12766e45e37d4b11bf69e7dedc26f1d6d80d34e4a6b5e4e5938a799c2b94",
+    "Dot-C07-ThreeRowRigidityDual-2026-12-26": "5a7baf5b322587c5db3b1de6fd8e9f8718f1d338b6ddeb75727c6c8cf00b52aa",
+    "Dot-C07-TwoRowAttainment-2026-12-26": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1"
+  },
+  "zero_extension_finite_controls": 200
+}

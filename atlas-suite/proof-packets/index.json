@@ -521,6 +521,27 @@
       "scope": "222 distinct source receipts (219 physical charts,3 restricted corrections), 2,000 encoded subcells,3,996 actual subinterval budgets,4,634 anchor checks,322,192 microcell endpoint checks. Separate 18 local integer semantic modules/41 named reports, 1,694 chunk metadata only. Receipt consistency, no source replay in portable checker, no all-node/continuous/high-volume/global Lean theorem.",
       "members": 6,
       "manifestSha256": "ea7a3f3416286b6d497f6f358ccc8cf308829d9fec68f5504900d901f5005024"
+    },
+    {
+      "slug": "4c-fullsheet-saturation-dynamic-local-gate-2026-12-26",
+      "title": "4c: full-sheet mixed carry gap, two-row sumset saturation and dynamic local gate",
+      "scope": "Scoped full final preimages, exact optimal two-row sumset saturation, dynamic actual local prefix gate. No projection to arbitrary longer tower or global bound.",
+      "members": 23,
+      "manifestSha256": "197d301ac7604ffd614b348e168a4ef2fc1c4b7044b93a41ea3f6cc4c17fe101"
+    },
+    {
+      "slug": "4c-optimal-profile-trade-phase-shear-repair-2026-12-26",
+      "title": "4c: optimal-profile rigidity, quantitative trade and phase-shear repair",
+      "scope": "Exact scalar rigidity and midpoint trade. Actual upward delayed repair56449/663552 and downward131/1536, compact signed-score and prior conditional transfer; below incumbent, no global.",
+      "members": 33,
+      "manifestSha256": "af2aea8fc2e52cda537168fade3cb0bb264da448087979efe0fa402986e5d46f"
+    },
+    {
+      "slug": "4c-strong-downward-whole-hole-recursion-2026-12-26",
+      "title": "4c: strong downward gate, recursive holes and all-low decay",
+      "scope": "Downward strong gate and mixed-count repeated rate, actual single-sheet and all-low multi-sheet hole recurrences. Full identified-hole upper1165/1162 implies d4 best for this fixed operator/identified hole only, not global. Prior transfer remains conditional.",
+      "members": 22,
+      "manifestSha256": "fcac5706bdf9a6fb2b4a6f49ee8b323a231c1b608b015aa98706f77a92e2f507"
     }
   ]
 }

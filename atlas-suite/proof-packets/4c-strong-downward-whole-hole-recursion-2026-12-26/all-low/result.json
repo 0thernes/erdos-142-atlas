@@ -1,0 +1,11 @@
+{
+  "a1": "1/392",
+  "full_hole_relative_upper": "3/1162",
+  "half_arc_preimage_controls": 992,
+  "null_seam_controls": 15,
+  "recurrence_controls": 20,
+  "source_manifests": {
+    "Dot-C07-DownwardRepair-StrongGate-2026-12-26": "b33659095e14c0164f72dbe02aa663502cb0651689518f66e03f41b022bcd2d3",
+    "Dot-C07-WholeHoleRecursiveRepair-2026-12-26": "855e03bf8ca24d95040a5699e3884cb01ae55ef0fc21260806409af21336a368"
+  }
+}

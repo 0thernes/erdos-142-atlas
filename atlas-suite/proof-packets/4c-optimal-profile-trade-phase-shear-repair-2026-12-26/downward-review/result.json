@@ -1,0 +1,22 @@
+{
+  "exact_volume": "131/1536",
+  "finite_grid_min_mixed_prefix_gap": "1/200",
+  "finite_grid_rho": "1/1600",
+  "independent_checks": {
+    "actual_Y_Y_C_target_exclusions": 1241,
+    "actual_prefix_AP": 132496,
+    "count_mismatch_target": 5000,
+    "mixed_category_prefix_gap": 5672,
+    "negative_first_count_mismatch": 5966,
+    "negative_second_both_extra": 1952,
+    "negative_second_distinct_first_values": 2320,
+    "negative_second_one_extra": 984,
+    "reflected_hole_and_C_C_Y": 5000,
+    "worst_tail_domination": 5672
+  },
+  "members": 7,
+  "original_replay_equal": true,
+  "predecessor_members": 14,
+  "primary": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+  "scope": "PASS scoped downward delayed-repair geometry and score; conditional transfer, no new global bound or Lean"
+}

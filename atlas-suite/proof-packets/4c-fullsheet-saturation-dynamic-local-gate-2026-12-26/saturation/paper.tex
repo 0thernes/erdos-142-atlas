@@ -1,0 +1,172 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.86in}
+\newtheorem{theorem}{Theorem}
+\title{Sumset saturation of the attained two-row optimal block}
+\author{Research audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The actual correlated head block attaining two-row
+volume $7/24$ has physical self-sumset of full Haar
+measure in $\mathbb T^2$. Hence no positive-measure
+middle fiber can repair an already-negative prefix AP
+whose two endpoint suffix fibers are this same optimal
+block. The result extends to the full-preimage lifts
+with any common initial high count and to its
+phase-aligned translates. It does not characterize
+all possible two-row optimizers or exclude alternative
+nonoptimal endpoint trades.
+\end{abstract}
+
+\section{The actual block}
+Use the attained two-row construction with first shift
+zero and no initial highs, denoting its physical
+head set by $Y$. Write
+$f(u)=\min(1/2,1/6+u)$ for first low
+$u\in(0,1/2)$, and
+$g(v)=\min(1/2,2/3-2v)$ for first high
+$1/2+v$, $v\in(0,1/4)$.
+At a low first head its second physical interval is
+$(1/2,1/2+f(u))$.
+At a high first head the second transformed interval
+is $(1/2,1/2+g(v))$ and the physical second domain
+is its full preimage under
+$T(t)=1/2-2t\pmod1$, namely the union of two arcs
+\[
+ (-g(v)/2,0),\qquad
+ (1/2-g(v)/2,1/2)
+ \pmod1.
+\]
+In both cases the transformed internal boundary at
+$3/4$ can be deleted as previously prescribed.
+Deleting those finitely many points in any fixed
+second-coordinate fiber does not change the open
+interval of sums of two fibers: every interior sum has
+an interval of decompositions, and only finitely many
+of those are lost.
+
+\begin{theorem}
+$|Y+Y|=1$ in $\mathbb T^2$.
+In particular there is no positive-measure $C$ in the
+physical two-coordinate torus for which the endpoint
+fibers $Y,Y$ and midpoint fiber $C$ admit no
+physical AP.
+\end{theorem}
+\begin{proof}
+Consider the first physical sum coordinate
+$x\in(0,1)$; we give exact second-coordinate coverage
+for every $x$ except finitely many cutpoints.
+
+\paragraph{$0<x<1/4$.}
+Use mixed low-high first endpoints with
+$u+1/2+v=1+x$, i.e. $u+v=1/2+x$.
+Choose $u$ strictly between
+$\max(1/3,x+1/4)$ and $1/2$.
+This is possible since $x<1/4$, and gives
+$0<v<1/4$ and $f(u)=1/2$.
+The low second interval is width $1/2$ and the
+two high second arcs are separated by $1/2$ and
+each have length $g(v)/2>0$.
+Their sums are two arcs separated by $1/2$ each of
+length strictly greater than $1/2$, hence they cover
+the full second circle.
+
+\paragraph{$1/4<x<1/2$.}
+Use both low-low endpoints $u=w=x/2$ and both
+high-high endpoints $v=w=x/2$ (the latter first sum
+is $1+x$ modulo one).
+Low-low second sums include $(0,1/3+x)$ modulo one,
+since $2f(x/2)=1/3+x$.
+High-high second sums include $(-g(x/2),0)$ modulo
+one, using the two arcs ending at zero, and
+$g(x/2)=2/3-x$ on this range.
+Thus they include $(1/3+x,1)$.
+Together they cover the second circle except for a
+finite seam set of zero measure.
+
+\paragraph{$1/2<x<2/3$.}
+Low-low endpoints $u=w=x/2$ again supply
+$(0,1/3+x)$.
+For mixed low-high choose
+$v=\min(1/24,(x-1/2)/2)$ and
+$u=x-1/2-v\in(0,1/2)$.
+Then $g(v)=1/2$ and the mixed second sums include
+$(3/4,1+f(u))$ modulo one, using the high second
+arc ending at $1/2$ and the low interval starting
+at $1/2$.
+This covers every point of $(1/3+x,1)$ and also
+the seam at $1/3+x$, since $1/3+x>3/4$.
+The second circle thus has full measure coverage.
+
+\paragraph{$2/3<x<1$.}
+Low-low endpoints $u=w=x/2$ have $f(u)=f(w)=1/2$.
+Their second sum interval is $(1,2)$, full-circle
+measure modulo one.
+
+All omitted first-coordinate cutpoints are null,
+and all second-coordinate slice omissions are null.
+The set $Y$ can be taken Borel; for Fubini one can
+also use the explicit measurable union of the
+displayed open coverage regions, each contained in
+$Y+Y$, so no arbitrary sumset measurability issue
+arises. This proves full Haar measure (or equivalently
+its complement has outer measure zero).
+
+If $C$ has positive measure, the doubling map on
+$\mathbb T^2$ preserves Haar and its image of $C$
+has measure at least $|C|$ (use a positive-measure
+compact subset if desired). It meets $Y+Y$.
+The intersection gives an actual physical AP
+with endpoints in $Y$ and midpoint in $C$.
+\end{proof}
+
+\section{Initial high counts and phase translations}
+For a common initial $k$ highs, the same attained
+block is exactly the full preimage of $Y$ under the
+coordinatewise affine map $\Phi=T^k\times T^k$,
+because a first high simply adds one further $T$
+on the later coordinate.
+Write $\Phi(x)=Lx+b$ with surjective integer
+multiplication $L$ and fixed translation vector $b$.
+Then its full-preimage sumset is
+\[
+ \Phi^{-1}(Y)+\Phi^{-1}(Y)
+ =\{z:\Phi(z)+b\in Y+Y\}.
+\]
+The forward inclusion is immediate; for the reverse
+choose a lift $u$ of one of the two summands, and
+$z-u$ automatically lifts the other.
+Haar preservation therefore yields saturation
+for every $k$.
+
+One may also translate the first physical coordinate
+by a common root shift and vary the two-row phase
+starts, keeping exactly the attained lengths $f,g$.
+If the low and high transformed second intervals
+start at $c_L,c_H$ with $2c_L+c_H\equiv1/2\pmod1$,
+this is just a common translate of $Y$ in the second
+physical coordinate: relative to the standard
+$c_L=c_H=1/2$, translation by $d=c_L-1/2$ changes
+the low start by $d$ and the high transformed start
+by $-2d$ modulo one.
+This statement concerns the phase-aligned full-preimage
+profile construction, assuming the chosen starts and
+lengths are admissible in their prescribed allowed arcs.
+Boundary deletions need not be identical after
+translation, but at each fixed first fiber only finitely
+many seam points are involved, which do not alter the
+open sum coverage above.
+
+A translate (or two different translates) of a
+full-measure sumset remains full measure. Hence
+this particular strategy for delayed repair cannot
+keep two endpoint copies of the optimal attained
+block and add any positive midpoint suffix above
+an already-negative prefix AP. More general
+correlated suffix sets, other possible optimal blocks,
+nonoptimal endpoint volume trades or altered
+geometry are not excluded. No global capacity
+or 4c bound is inferred.
+\end{document}

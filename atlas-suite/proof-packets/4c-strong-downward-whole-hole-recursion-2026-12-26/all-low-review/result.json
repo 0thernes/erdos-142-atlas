@@ -1,0 +1,12 @@
+{
+  "V2": "131/1536",
+  "exact_seam_checks": 60,
+  "full_upper_strict_test": true,
+  "original_exact_replay": true,
+  "original_members": 3,
+  "physical_grid_congruence_arc_checks": 900,
+  "primary": "e2e6a7aaadb8461cafa1d01ff4d3abd4aa04d959b9d001805227d4d71b6663c2",
+  "recurrence_controls": 100,
+  "relative_full_identified_hole_upper": "1165/1162",
+  "scope": "same fixed base and identified holes, not arbitrary repair; prior transfer conditional"
+}

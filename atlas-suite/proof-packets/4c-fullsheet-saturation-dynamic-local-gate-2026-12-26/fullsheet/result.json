@@ -1,0 +1,18 @@
+{
+  "antipodal_cases": 72,
+  "gap": "1/528",
+  "mixed_coefficient_cases": 36,
+  "mixed_probabilities": [
+    "3/4",
+    "1/2",
+    "1/4",
+    "1"
+  ],
+  "primitive_cases": 1728,
+  "source_manifests": {
+    "Dot-C07-QuantileCrossHistoryRecurrence-2026-12-26": "5b1f12766e45e37d4b11bf69e7dedc26f1d6d80d34e4a6b5e4e5938a799c2b94",
+    "Dot-C07-ThreeRowRigidityDual-2026-12-26": "5a7baf5b322587c5db3b1de6fd8e9f8718f1d338b6ddeb75727c6c8cf00b52aa",
+    "Dot-C07-TwoRowAttainment-ThreeRowCoupling-2026-12-26": "03033c18e2f96bad8723489ea62ca7498f1c291da3b6d5782ce46acf1de7e94e"
+  },
+  "surjective_sheet_cases": 64
+}

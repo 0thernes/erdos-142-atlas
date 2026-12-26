@@ -1,0 +1,283 @@
+{
+  "downward-independent-review": {
+    "archived_source_packet": "Dot-C07-PhaseShear-DownwardRepair4-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review metadata/own prose; normalized",
+        "public_sha256": "b34a683231a17a1dc089d26d8fc1b29869d83a560744d5a9470fc2b5feef70d4",
+        "source_file": "README.md",
+        "source_sha256": "5bb700ae5df5a8167630a287afc4ca118f6051439fd457251f4d2fc1565d5e11"
+      },
+      "result.json": {
+        "change": "Archived independent review metadata/own prose; normalized",
+        "public_sha256": "006911b98e28fe739e39378ba80115977500bb5f24ed74be861603d3bee781af",
+        "source_file": "result.json",
+        "source_sha256": "006911b98e28fe739e39378ba80115977500bb5f24ed74be861603d3bee781af"
+      }
+    },
+    "source_manifest_sha256": "1bb3c35ed91d8618a69bdf5a012ae54b22a7346c229fe341c8de396494ad6f5e",
+    "verified_original_members": 2
+  },
+  "downward-repair": {
+    "archived_source_packet": "Dot-C07-PhaseShear-DownwardRepair4-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe replay scope",
+        "public_sha256": "f0cd0d0bf684e0bd888ce698a8871de6e5cf140936e65b358cf346f13d67991e",
+        "source_file": "README.md",
+        "source_sha256": "e868e1104de05ea53145fbe1334c7dc31fa4a101ff466a9dd8f8b37ce645346b"
+      },
+      "paper.tex": {
+        "change": "Original own mathematical proof; neutral attribution",
+        "public_sha256": "a6b85020df863fec8513c6aadc8cbeceb87d3e911f612f1e802fa433b6f95afd",
+        "source_file": "paper.tex",
+        "source_sha256": "f41ab7b346abb6ea51ba1e6332d78e1959a8b3b342ab210f7ed7f7cc25efda7f"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized exact archived result",
+        "public_sha256": "7834f74b80dcbbffe76ced7361012ed6ff82ba4cec685d24b3a902c178eeeac7",
+        "source_file": "result.json",
+        "source_sha256": "14b71e698cd74a5e1a583e591328b119f54a80477390960190618c6d12b2299e"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "215a4a611ed8efdf8b50231cfe4433c683496352d9ad1476a0ce4bb563a8d704",
+        "source_file": "verify.py",
+        "source_sha256": "9410fdaa896069b2b6367e4f0a6bb3198f963ef621ba2f588069441a7d217a79"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality",
+    "source_manifest_sha256": "6cb70e72c2d1977921fb742e840c3396b7d38f5afca86804b3687bb4db0b5079",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26": {
+        "manifest_sha256": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+        "members": 7
+      },
+      "Dot-C07-TwoRowAttainment-2026-12-26": {
+        "manifest_sha256": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+        "members": 7
+      }
+    }
+  },
+  "downward-review": {
+    "archived_source_packet": "Dot-C07-PhaseShear-DownwardRepair4-SecondReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review metadata/own prose; normalized",
+        "public_sha256": "8ecaba604a08654f2e320facfe875c89919e407609b2739011ba2aa2febd7670",
+        "source_file": "README.md",
+        "source_sha256": "fd8df200027a8673edd626e62a26cac02db2627784366e953924eee720abbb86"
+      },
+      "result.json": {
+        "change": "Archived independent review metadata/own prose; normalized",
+        "public_sha256": "179c7ab2665a2af8533df882a031f763358f2bcd1bee6d08ef96700af941b6e9",
+        "source_file": "result.json",
+        "source_sha256": "d7a0b998d4c565b81994ee5d28d15650a3d4e31bd4fef24208faaa4e48c97bbc"
+      }
+    },
+    "source_manifest_sha256": "69c00b9945e94feda152cee4c9cb2fb37e4dc7c0a78380ebc84952682a074f04",
+    "verified_original_members": 3
+  },
+  "phase-shear-repair": {
+    "archived_source_packet": "Dot-C07-PhaseShear-DelayedRepair4-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe portable replay scope; original mathematical scope unchanged",
+        "public_sha256": "204bd70f27d9c0e50e0b27d10501eb7af4eafc0850498dd895d9a86ef0a57ac3",
+        "source_file": "README.md",
+        "source_sha256": "292891ff2c93d7a3669090c3d8e39b389812d3e4498dfb50bc05269fa2b71bab"
+      },
+      "paper.tex": {
+        "change": "Original own proof source; neutral research audit attribution, no mathematical change",
+        "public_sha256": "d8c097fe693e441ed8d76bc3da55878383f30c26065ac87496ab893cc4e51c1f",
+        "source_file": "paper.tex",
+        "source_sha256": "dcd4c9b5ada1d046a9b0f1a7457997b364f9d99b2108506428ff8a86aada460e"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized original exact result",
+        "public_sha256": "680a3b7eff0e35e112b444eee08c62e819eb5ec806277514ffd4af8aafc31733",
+        "source_file": "result.json",
+        "source_sha256": "c2187592d76cab223238a1cdbd13bab22b00c7d3e0810a217b58f0c57458bac9"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "44873f855f452d973ab8fada2742834025a910049200ca8c555db5fa35b4e249",
+        "source_file": "verify.py",
+        "source_sha256": "b1cc24fe8fff3e7930a0b9187038b28c4138ce4edd21d9258255291c94adba8c"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality; archived predecessor bytes verified before staging, not reopened by portable replay",
+    "source_manifest_sha256": "2137067ba0ee0813e49c141ffa930856e731b854544be91da854d357dcc572f4",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-CorrelatedHeadCapacity-2026-12-26": {
+        "manifest_sha256": "de35a69879b5f9b6779566cf009ca9026a90d4c27700a8d21316fd351bfb572e",
+        "members": 7
+      },
+      "Dot-C07-PhysicalTerminalFubini-2026-12-26": {
+        "manifest_sha256": "c066a9e54a9ed7a64ad261ec000359175d6b8d309a83949f8597267825fb74be",
+        "members": 7
+      },
+      "Dot-C07-TwoRowAttainment-2026-12-26": {
+        "manifest_sha256": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+        "members": 7
+      },
+      "Dot-C07-TwoRowSumsetSaturation-2026-12-26": {
+        "manifest_sha256": "cbb274ddd8548da1bf0bba437ee19a608ef308079bf223decde3998d33905e68",
+        "members": 7
+      }
+    }
+  },
+  "phase-shear-review": {
+    "archived_source_packet": "Dot-C07-PhaseShear-DelayedRepair4-IndependentReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review metadata/own prose; normalized public-safe scope",
+        "public_sha256": "855b5f65d6693d7c2d1ee00809db77c05f55c7bf5436114d0de0578f2cf8244e",
+        "source_file": "README.md",
+        "source_sha256": "d8a59475f08fb967902e7d73140659412f34f53e29bfa9c51373737fe579619e"
+      },
+      "result.json": {
+        "change": "Archived independent review metadata/own prose; normalized public-safe scope",
+        "public_sha256": "da458e91e8b9773b0eba581272b4a1b52115def5c0802b300c3a910117e2464a",
+        "source_file": "result.json",
+        "source_sha256": "da458e91e8b9773b0eba581272b4a1b52115def5c0802b300c3a910117e2464a"
+      }
+    },
+    "source_manifest_sha256": "59b0d7f8a6adca02b33948e51b62e40cdb3bdccd9d71a2125185c3d542fc01f4",
+    "verified_original_members": 2
+  },
+  "phase-shear-second-review": {
+    "archived_source_packet": "Dot-C07-PhaseShear-DelayedRepair4-SecondReview-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Archived independent review metadata/own prose; normalized public-safe scope",
+        "public_sha256": "e70a264d57919e2eb823a49cde2f482924b93b4712b4cc21924233b57b0daeff",
+        "source_file": "README.md",
+        "source_sha256": "ab7e858f948d6314206a7ef6f4609fee9ba8bcae6201aa62687e397c24c83f6e"
+      },
+      "result.json": {
+        "change": "Archived independent review metadata/own prose; normalized public-safe scope",
+        "public_sha256": "cbd2de030a7ee76f252b1bca3bae9b0a245570dae5a4708a87dfd87de781b040",
+        "source_file": "result.json",
+        "source_sha256": "7160610b8b671e2725f0f947a2294f5e7d9f26557de30516ca991632bc36958c"
+      }
+    },
+    "source_manifest_sha256": "74c2b131542b26f358227acdcbd52cfb311442d3b358ec8e924a645923776f21",
+    "verified_original_members": 3
+  },
+  "rigidity": {
+    "archived_source_packet": "Dot-C07-TwoRowOptimalProfileRigidity-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe portable replay scope; original mathematical scope unchanged",
+        "public_sha256": "abac07e07441e576ad68b139fb456408854cec22d4d6bef055ae0d22fc695a80",
+        "source_file": "README.md",
+        "source_sha256": "70cd6f4c55336a824cbd383620298181d735434c4a4ea5c9935529d5996fae0c"
+      },
+      "paper.tex": {
+        "change": "Original own proof source; neutral research audit attribution, no mathematical change",
+        "public_sha256": "e4b164a9cb04d7813af1fd218dcee8b21bba09d47cd25608daee43ebf6cc2cfa",
+        "source_file": "paper.tex",
+        "source_sha256": "f3d99c008ae0e01d2dec95b76c70b950d2c8627b2f5cf191d681580b100754c6"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized original exact result",
+        "public_sha256": "f711d2a0c6efaf0d530201f21ccdedcb7b8851bffa1636a33dad42b9fe8e83d1",
+        "source_file": "result.json",
+        "source_sha256": "08cf601d26e7c0c335fb794be3f26f821b6a42b31677b37cd4684f60cf16bafb"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "2492e8bda8556b720bcc83afb2084c9f71aa408b6c2c23dd82d4a1e82fe980af",
+        "source_file": "verify.py",
+        "source_sha256": "4f59dacd00d789953fca7854cbdd1ded0a08ed4c1cec3586cd34cda341a2f9ed"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality; archived predecessor bytes verified before staging, not reopened by portable replay",
+    "source_manifest_sha256": "caf68e7aba6762615edc72a241533bfd55c8f0627e7880bbf973fb8f42f5669f",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-DynamicLocalNegativeScope-2026-12-26": {
+        "manifest_sha256": "588423a14ad25473ab148a819e88e9a3905654a859c6f4b94c1add7949c3034e",
+        "members": 7
+      },
+      "Dot-C07-TwoRowAttainment-2026-12-26": {
+        "manifest_sha256": "22097f8eeacd34ab7d1222e132466de52f8a75d1b8b295cf7270b865362c9ba1",
+        "members": 7
+      },
+      "Dot-C07-TwoRowCorrelatedCap-2026-12-26": {
+        "manifest_sha256": "2aa42226b3e4f57e48ae133f6b0c48532f4f5691ed4d49fef0b4b424198a79df",
+        "members": 7
+      },
+      "Dot-C07-TwoRowSumsetSaturation-2026-12-26": {
+        "manifest_sha256": "cbb274ddd8548da1bf0bba437ee19a608ef308079bf223decde3998d33905e68",
+        "members": 7
+      }
+    }
+  },
+  "rigidity-trade-review": {
+    "archived_source_packet": "Dot-C07-TwoRowRigidityTrade-IndependentReview-2026-12-26",
+    "included": {
+      "RESULT.txt": {
+        "change": "Archived independent review metadata/own prose; normalized public-safe scope",
+        "public_sha256": "016c743979fbd41011f009609e01c091721da7227f08d37a5e306ac2d159af73",
+        "source_file": "RESULT.txt",
+        "source_sha256": "87dd8e4a8b10cc2e6390a6201014ff286741b1822055c5de78bd52e94c6341a7"
+      },
+      "REVIEW.md": {
+        "change": "Archived independent review metadata/own prose; normalized public-safe scope",
+        "public_sha256": "c181d9fd26e2a7b5a9023f493e75d7e5b866b6ee4f450adc1d9254a358a29af2",
+        "source_file": "REVIEW.md",
+        "source_sha256": "21959fd8f1ca6dec4ec187a53204b7b1562ab0b7018b507ea68e40e2c771d3db"
+      },
+      "verify.py": {
+        "change": "Portable independent arithmetic and primary-result replay; archived manifests verified before staging",
+        "public_sha256": "c9489eeb63abba22851bb6b7045f98e805d81fa4857a8c7a3a7759381d730c86",
+        "source_file": "verify.py",
+        "source_sha256": "944c03ca53f7408dd0398ba179a79dc77b74e456d4c15080417b121a8093ec3b"
+      }
+    },
+    "source_manifest_sha256": "a558e2968c7c61bdd84c8ca1d5e651d0c5a7d9d7b50e3c2f33403e184a473f8e",
+    "verified_original_members": 3
+  },
+  "trade": {
+    "archived_source_packet": "Dot-C07-TwoRowSumsetQuantitativeTrade-2026-12-26",
+    "included": {
+      "README.md": {
+        "change": "Public-safe portable replay scope; original mathematical scope unchanged",
+        "public_sha256": "8225acc50bd29349bb87ca0564a6cfb1479540699ae301b7968271d6dbef2c6f",
+        "source_file": "README.md",
+        "source_sha256": "85383a373415ed165e5c7abc8e87cb2eea216a0dd75dcd6dbbbb66c3c8c1e00d"
+      },
+      "paper.tex": {
+        "change": "Original own proof source; neutral research audit attribution, no mathematical change",
+        "public_sha256": "c079fc08dac2d0537925b92d0f95e469ff5e2e8c26cc58a5f105c3a329557f86",
+        "source_file": "paper.tex",
+        "source_sha256": "91a9f4961b14ff77b93f3484496c8c759ab48ec470d3c0109fbbe4809bcf3092"
+      },
+      "result.json": {
+        "change": "UTF-8 normalized original exact result",
+        "public_sha256": "37ca99850bef5975205d18399cf671932610b48ec76a2d4dd131235858b3a9ad",
+        "source_file": "result.json",
+        "source_sha256": "dd6c790bd1b4eefa0ebeb2dcf0222f1aab71865915736cd8c835bc4c6278b591"
+      },
+      "verify.py": {
+        "change": "Portable own exact arithmetic; archived predecessor fingerprints replace filesystem reads",
+        "public_sha256": "3664fe9cbbc775d4090dbbe9a0d0e472c6eccfd8376c50404bd7bc090be272a7",
+        "source_file": "verify.py",
+        "source_sha256": "f3b5f0711208c02e53fbae66e81964ce82305b10fc8ee44ea61e8977ffba6067"
+      }
+    },
+    "original_and_portable_replay": "exit0 exact result equality; archived predecessor bytes verified before staging, not reopened by portable replay",
+    "source_manifest_sha256": "42481cdf219bce53217e0a4c684a32af2fcfc3fca77bb34b20a64c5751ad4dbc",
+    "verified_original_members": 7,
+    "verified_predecessors": {
+      "Dot-C07-TwoRowOptimalProfileRigidity-2026-12-26": {
+        "manifest_sha256": "caf68e7aba6762615edc72a241533bfd55c8f0627e7880bbf973fb8f42f5669f",
+        "members": 7
+      }
+    }
+  }
+}
